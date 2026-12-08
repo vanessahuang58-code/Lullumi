@@ -33,10 +33,9 @@ need a check on a device.
   `useServerDocumentContext()`, or the site ships without its scripts and styles.
 - **Browser-only libraries** (a library that needs the DOM) run in an Expo DOM component, so the
   iPhone app keeps the feature.
-- **State**: Reactive Data Client for all data, on-device work included; no other state library.
-  This app manages server state (fetching, caching, mutations and real-time updates) with Reactive
-  Data Client. Use it for all server data, and read the matching `data-client-*` skill before
-  writing, changing or debugging code that loads or changes data. After adding, removing or
+- **State**: Reactive Data Client manages all data: server state (fetching, caching, mutations and
+  real-time updates) and on-device work alike; no other state library. Read the matching
+  `data-client-*` skill before writing, changing or debugging code that loads or changes data. After adding, removing or
   upgrading `@data-client/*` packages, run `yarn data-client-skills` and commit the skill links.
 - **UI**: Silk (`@reactive/silk-native`), from tarballs in `vendor/silk/` until it is on npm
   (`PROJECTS.md`, "Upstream fixes", says how to rebuild them). Use Silk components and the theme in
@@ -50,6 +49,11 @@ need a check on a device.
   way to change what it shows; motion is springs, and gestures run on the UI thread.
 - **Storage**: everything saved in the browser is named through `storageKey()`
   (`src/storage/key.ts`), which adds the app's prefix and a preview's own.
+
+## Keeping this file useful
+
+When you work out a non-obvious procedure or trap, write it down briefly in that same task, where
+its topic lives, linked from here if nothing else leads there, or here if nothing owns it.
 
 ## Checks
 
