@@ -1,0 +1,13 @@
+dist
+vendor
+.expo
+.yarn
+yarn.lock
+assets/brand
+public/fonts
+test-results
+playwright-report
+.agents
+.claude
+PROJECTS.md
+docs/plans

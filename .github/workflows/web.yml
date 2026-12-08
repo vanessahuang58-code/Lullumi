@@ -1,0 +1,75 @@
+# Publishes the web app to GitHub Pages (the gh-pages branch): main at the
+# site root, and each open pull request at /pr-preview/pr-<N>/.
+name: Web
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    types: [opened, reopened, synchronize, closed]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: pages-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Deploy site
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: corepack enable
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: yarn
+      - run: yarn install --immutable
+      - run: yarn export:web
+        env:
+          EXPO_BASE_URL: /${{ github.event.repository.name }}
+      - run: cp dist/+not-found.html dist/404.html && touch dist/.nojekyll
+      - uses: JamesIves/github-pages-deploy-action@v4
+        with:
+          folder: dist
+          branch: gh-pages
+          clean-exclude: pr-preview
+
+  preview:
+    name: PR preview
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: corepack enable
+        if: github.event.action != 'closed'
+      - uses: actions/setup-node@v5
+        if: github.event.action != 'closed'
+        with:
+          node-version: 22
+          cache: yarn
+      - run: yarn install --immutable
+        if: github.event.action != 'closed'
+      - run: yarn export:web
+        if: github.event.action != 'closed'
+        env:
+          EXPO_BASE_URL: /${{ github.event.repository.name }}/pr-preview/pr-${{ github.event.number }}
+          EXPO_PUBLIC_PREVIEW: ${{ github.event.number }}
+      - uses: rossjrw/pr-preview-action@v1
+        with:
+          source-dir: dist
+          preview-branch: gh-pages
+          umbrella-dir: pr-preview
+          comment: false
+      - uses: marocchino/sticky-pull-request-comment@v2
+        if: github.event.action != 'closed'
+        with:
+          header: pr-preview
+          message: |
+            **Preview:** https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/pr-preview/pr-${{ github.event.number }}/
+
+            Built from ${{ github.event.pull_request.head.sha }}. It is live once the latest GitHub Pages build finishes.

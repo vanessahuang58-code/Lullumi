@@ -1,0 +1,108 @@
+{
+  "expo": {
+    "name": "Lullumi",
+    "slug": "lullumi",
+    "version": "0.1.0",
+    "orientation": "default",
+    "icon": "./assets/brand/icon.png",
+    "scheme": "lullumi",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "bundleIdentifier": "app.lullumi",
+      "supportsTablet": true
+    },
+    "web": {
+      "output": "static",
+      "favicon": "./assets/brand/favicon.png",
+      "name": "Lullumi",
+      "themeColor": "#1b1748"
+    },
+    "plugins": [
+      [
+        "expo-router",
+        {
+          "asyncRoutes": false
+        }
+      ],
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#fff8ee",
+          "image": "./assets/brand/splash.png",
+          "imageWidth": 160,
+          "dark": {
+            "backgroundColor": "#141235",
+            "image": "./assets/brand/splash.png"
+          }
+        }
+      ],
+      [
+        "expo-font",
+        {
+          "ios": {
+            "fonts": [
+              "./public/fonts/Nunito_400Regular.ttf",
+              "./public/fonts/Nunito_500Medium.ttf",
+              "./public/fonts/Nunito_600SemiBold.ttf",
+              "./public/fonts/Nunito_700Bold.ttf",
+              "./public/fonts/Nunito_800ExtraBold.ttf",
+              "./public/fonts/Fredoka_500Medium.ttf",
+              "./public/fonts/Fredoka_600SemiBold.ttf",
+              "./public/fonts/Fredoka_700Bold.ttf"
+            ]
+          },
+          "android": {
+            "fonts": [
+              {
+                "fontFamily": "Nunito",
+                "fontDefinitions": [
+                  {
+                    "path": "./public/fonts/Nunito_400Regular.ttf",
+                    "weight": 400
+                  },
+                  {
+                    "path": "./public/fonts/Nunito_500Medium.ttf",
+                    "weight": 500
+                  },
+                  {
+                    "path": "./public/fonts/Nunito_600SemiBold.ttf",
+                    "weight": 600
+                  },
+                  {
+                    "path": "./public/fonts/Nunito_700Bold.ttf",
+                    "weight": 700
+                  },
+                  {
+                    "path": "./public/fonts/Nunito_800ExtraBold.ttf",
+                    "weight": 800
+                  }
+                ]
+              },
+              {
+                "fontFamily": "Fredoka",
+                "fontDefinitions": [
+                  {
+                    "path": "./public/fonts/Fredoka_500Medium.ttf",
+                    "weight": 500
+                  },
+                  {
+                    "path": "./public/fonts/Fredoka_600SemiBold.ttf",
+                    "weight": 600
+                  },
+                  {
+                    "path": "./public/fonts/Fredoka_700Bold.ttf",
+                    "weight": 700
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true,
+      "reactCompiler": true
+    }
+  }
+}

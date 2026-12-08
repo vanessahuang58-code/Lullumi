@@ -1,0 +1,32 @@
+# Builds the iPhone app on Expo's build service (EAS) for every push to main.
+# It runs once the repository has an EXPO_TOKEN secret and the Apple
+# developer account is connected to the Expo project; until then it skips.
+name: iOS
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    name: iOS build
+    runs-on: ubuntu-latest
+    env:
+      EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+    steps:
+      - name: Skip without Expo access
+        if: env.EXPO_TOKEN == ''
+        run: echo "::notice::No EXPO_TOKEN secret yet, so the iOS build is skipped."
+      - uses: actions/checkout@v5
+        if: env.EXPO_TOKEN != ''
+      - run: corepack enable
+        if: env.EXPO_TOKEN != ''
+      - uses: actions/setup-node@v5
+        if: env.EXPO_TOKEN != ''
+        with:
+          node-version: 22
+          cache: yarn
+      - run: yarn install --immutable
+        if: env.EXPO_TOKEN != ''
+      - run: npx eas-cli@latest build --platform ios --profile preview --non-interactive --no-wait
+        if: env.EXPO_TOKEN != ''
