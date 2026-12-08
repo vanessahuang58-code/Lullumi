@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0" stop-color="#1b1748"/>
+      <stop offset="1" stop-color="#5a46c8"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop offset="0" stop-color="#ffb59a" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#ffb59a" stop-opacity="0"/>
+    </radialGradient>
+  </defs><rect width="1024" height="1024" rx="232" fill="url(#sky)"/>
+  <circle cx="512" cy="512" r="330" fill="url(#glow)"/>
+  <mask id="crescent"><rect width="1024" height="1024" fill="#fff"/><circle cx="604" cy="430" r="230" fill="#000"/></mask>
+  <circle cx="500" cy="520" r="270" fill="#f6b94a" mask="url(#crescent)"/>
+  <polygon points="612.00,352.00 645.29,424.18 724.22,433.54 665.87,487.50 681.36,565.46 612.00,526.64 542.64,565.46 558.13,487.50 499.78,433.54 578.71,424.18" fill="#fff6e3" stroke="#fff6e3" stroke-width="25.96" stroke-linejoin="round"/>
+  <polygon points="282.00,228.00 291.59,248.80 314.34,251.49 297.52,267.04 301.98,289.51 282.00,278.32 262.02,289.51 266.48,267.04 249.66,251.49 272.41,248.80" fill="#fff6e3" stroke="#fff6e3" stroke-width="7.48" stroke-linejoin="round"/>
+  <polygon points="742.00,716.00 749.34,731.90 766.73,733.97 753.87,745.86 757.28,763.03 742.00,754.48 726.72,763.03 730.13,745.86 717.27,733.97 734.66,731.90" fill="#fff6e3" stroke="#fff6e3" stroke-width="5.72" stroke-linejoin="round"/></svg>
