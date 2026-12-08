@@ -11,13 +11,10 @@ project on this repo. Plain agent sessions follow `AGENTS.md` alone.
 
 - Repository: `vanessahuang58-code/Lullumi`, default branch `main`.
 
-- Required checks: `Format, lint, typecheck, tests`, `Layout check`, `PR preview`, `Cursor Bugbot`.
+- Required checks: `Format, lint, typecheck, tests`, `Layout check`, `PR preview`.
 
-- Sign-off review: Staff, posting on the person's account. Its verdict is the most recently edited
-  comment that starts with `**Staff Reviewer:**`, not counting those that go on `superseded by` or
-  `adversarial`. It approves when it reads `LGTM <head>` or `LGTM+FOLLOW_UP <head>` (`at <head>`
-  also counts; `<head>` is 7 or more characters of the head SHA). `reviewing` means wait, and so
-  does an `adversarial` comment that reads `CHANGE_THIS_PR`.
+- Sign-off review: none. No reviewer posts on PRs; the [Autoland](.agents/projects/autoland.md)
+  review (a GOALS review and an adversarial review, Sonnet subagents) decides alone.
 
 - PR preview: `https://vanessahuang58-code.github.io/Lullumi/pr-preview/pr-<N>/`. It serves the head when the `github-actions[bot]` comment that starts with `**Preview:**` names the head SHA (`Built from <head>`) and the latest Pages build (`GET /repos/vanessahuang58-code/Lullumi/pages/builds/latest`) is `built` with its `commit` equal to the head of the `gh-pages` branch.
 
@@ -36,8 +33,8 @@ project on this repo. Plain agent sessions follow `AGENTS.md` alone.
 
 1. Branch from `main`. Stack a PR on another only when it needs that PR's unmerged code; then rebase your own branches (`--force-with-lease`) and say "merge #N first". Rebasing applies only to your own stacked branches; update any other PR from its base with a merge commit, because force-pushing a shared branch drops others' commits.
 2. Never push throwaway branches (workers cannot delete remote branches).
-3. Open the PR and watch it right away (`subscribe_pr_activity`). Mark it ready for review once validated; Bugbot skips drafts.
-4. Address every Bugbot comment and every comment from the sign-off reviewer ("This repository"). Verify each claim against the code first; push back on the PR when it is wrong. Reply on each Bugbot thread with the fix or the answer, then resolve it.
+3. Open the PR and watch it right away (`subscribe_pr_activity`). Mark it ready for review once validated.
+4. Address every review comment on the PR. Verify each claim against the code first; push back on the PR when it is wrong. Reply on each thread with the fix or the answer, then resolve it.
 5. Keep the PR mergeable, but act only on a real conflict with its base. Simple conflicts (lockfiles, adjacent edits, generated files): hand to a Sonnet subagent with branch, base and how to validate. Logic conflicts: resolve yourself.
 6. After every push, run workflow `factory:post-push-review` with the Workflow tool, passing `{ range: "<sha before push>..HEAD", goals: "<project goal>", repo: "<checkout path>" }`. The Skill tool lists it too and points to the workflow. Without the Workflow tool or that workflow, run Haiku subagents in parallel to report problems, not fixes, in the code changes (not text written for agents; step 7 covers it) for goals, repo rules, engineering, adversarial, reuse and, where the repository has React, React data flow. Verify each finding against the code before acting on it: these reviewers are often wrong, so a finding is a lead, not a request. Fix real ones, reject the rest with a reason. Do not launch them while the person is actively writing in your thread: subagents can pick up the message and reply in your name.
 7. Once the change is verified correct, run these passes in order. Verify each pass's findings and push the fixes (each push reruns step 6) before calling the PR done.
