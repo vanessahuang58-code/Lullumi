@@ -1,0 +1,43 @@
+# Builds the iPhone app on Expo's build service (EAS) for every push to main.
+# It runs once the repository has an EXPO_TOKEN secret and the Apple
+# developer account is connected to the Expo project; until then it skips.
+name: iOS
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    name: iOS build
+    runs-on: ubuntu-latest
+    env:
+      EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+    steps:
+      - name: Skip without Expo access
+        if: env.EXPO_TOKEN == ''
+        run: echo "::notice::No EXPO_TOKEN secret yet, so the iOS build is skipped."
+      - name: Check out (SHA-256)
+        if: env.EXPO_TOKEN != ''
+        # This repository uses SHA-256 object IDs, which actions/checkout can't
+        # fetch (it starts a SHA-1 repository), so check out the commit by hand.
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q --object-format=sha256 .
+          git remote add origin "https://github.com/${{ github.repository }}"
+          git config http.https://github.com/.extraheader \
+            "AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)"
+          git fetch -q --depth=1 origin "${{ github.sha }}"
+          git checkout -q FETCH_HEAD
+      - run: corepack enable
+        if: env.EXPO_TOKEN != ''
+      - uses: actions/setup-node@v5
+        if: env.EXPO_TOKEN != ''
+        with:
+          node-version: 22
+          cache: yarn
+      - run: yarn install --immutable
+        if: env.EXPO_TOKEN != ''
+      - run: npx eas-cli@latest build --platform ios --profile preview --non-interactive --no-wait
+        if: env.EXPO_TOKEN != ''
