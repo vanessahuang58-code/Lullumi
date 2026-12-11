@@ -43,8 +43,7 @@ need a check on a device.
   the look described in `src/theme/palette.ts`.
 - **Brand**: colors in `src/theme/palette.ts`, fonts Nunito (body) and Fredoka (display) in
   `public/fonts/`, logo and icons drawn by `scripts/brand.mjs` (`yarn brand`). Change generated
-  assets in `assets/brand/` only through that script. The home sky and story covers in `assets/art/`
-  are painted by `scripts/story-art.mjs` (`node scripts/story-art.mjs`) the same way.
+  assets in `assets/brand/` only through that script.
 - **UI rules**: explanations live in tooltips (a tap on a phone), not text blocks; a control that
   does nothing right now is shown disabled; icons over text labels; each area of a screen has one
   way to change what it shows; motion is springs, and gestures run on the UI thread.
