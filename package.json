@@ -64,7 +64,7 @@
   "jest": {
     "preset": "jest-expo/web",
     "transformIgnorePatterns": [
-      "node_modules/(?!((jest-)?react-native|@react-native(-community)?)|expo(nent)?|@expo(nent)?/.*|@expo-google-fonts/.*|react-navigation|@react-navigation/.*|@reactive/.*|@data-client/.*|react-native-svg)"
+      "node_modules/(?!((jest-)?react-native|@react-native(-community)?)|expo(nent)?|@expo(nent)?/.*|@expo-google-fonts/.*|react-navigation|@react-navigation/.*|@reactive/.*|@data-client/.*|react-native-svg|standard-navigation)"
     ],
     "testPathIgnorePatterns": [
       "/node_modules/",
