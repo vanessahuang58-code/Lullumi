@@ -74,7 +74,35 @@ export const stories: readonly Story[] = [
   },
 ];
 
-export const moods: Readonly<Record<Mood, { readonly label: string; readonly icon: string }>> = {
-  bedtime: { label: 'Bedtime', icon: '🌙' },
-  daytime: { label: 'Daytime', icon: '☀️' },
+interface MoodInfo {
+  readonly label: string;
+  readonly icon: string;
+  /** What this kind of story feels like, in one line. */
+  readonly feel: string;
+  /** A cover that shows the kind at a glance. */
+  readonly cover: number;
+}
+
+export const moods: Readonly<Record<Mood, MoodInfo>> = {
+  bedtime: {
+    label: 'Bedtime',
+    icon: '🌙',
+    feel: 'Slow and cozy, ending with goodnight.',
+    cover: sleepyStar,
+  },
+  daytime: {
+    label: 'Daytime',
+    icon: '☀️',
+    feel: 'Playful adventures full of choices.',
+    cover: kite,
+  },
 };
+
+export function isMood(value: unknown): value is Mood {
+  return typeof value === 'string' && Object.hasOwn(moods, value);
+}
+
+/** The mood's icon and name, as shown on tags and filters. */
+export function moodLabel(mood: Mood): string {
+  return `${moods[mood].icon} ${moods[mood].label}`;
+}

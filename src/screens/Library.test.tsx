@@ -1,23 +1,24 @@
 import { describe, expect, it, jest } from '@jest/globals';
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 
 import { stories } from '@/stories/catalog';
 import { ThemeRoot } from '@/theme/ThemeRoot';
 
 import { Library } from './Library';
 
-const params: { mood?: string } = {};
+const mockParams: { mood?: string } = {};
+const mockSetParams = jest.fn();
 
 jest.mock('expo-router', () => ({
   ...jest.requireActual<object>('expo-router'),
-  useLocalSearchParams: () => params,
-  useRouter: () => ({ setParams: jest.fn() }),
+  useLocalSearchParams: () => mockParams,
+  useRouter: () => ({ setParams: mockSetParams }),
   // The page title needs the app's navigator, which this test leaves out.
   Stack: { Screen: () => null },
 }));
 
 function renderLibrary(mood?: string) {
-  params.mood = mood;
+  mockParams.mood = mood;
   render(
     <ThemeRoot>
       <Library />
@@ -41,8 +42,19 @@ describe('Library', () => {
     );
   });
 
-  it('shows everything for a kind it does not know', () => {
-    renderLibrary('spooky');
-    expect(screen.getAllByRole('img', { name: /^Cover of / })).toHaveLength(stories.length);
+  it.each(['spooky', 'toString', '__proto__'])(
+    'shows everything for an unknown kind (%s)',
+    (mood) => {
+      renderLibrary(mood);
+      expect(screen.getAllByRole('img', { name: /^Cover of / })).toHaveLength(stories.length);
+    },
+  );
+
+  it('puts the chosen kind in the address', () => {
+    renderLibrary();
+    fireEvent.click(screen.getByRole('radio', { name: /Daytime/ }));
+    expect(mockSetParams).toHaveBeenLastCalledWith({ mood: 'daytime' });
+    fireEvent.click(screen.getByRole('radio', { name: /All/ }));
+    expect(mockSetParams).toHaveBeenLastCalledWith({ mood: undefined });
   });
 });

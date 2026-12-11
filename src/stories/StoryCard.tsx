@@ -1,21 +1,14 @@
 import { Badge, Inline, Stack, Text } from '@reactive/silk-native';
 import { Image } from 'expo-image';
-import { StyleSheet, type StyleProp, type ViewStyle } from 'react-native';
+import { StyleSheet } from 'react-native';
 
-import { moods, type Story } from './catalog';
+import { moodLabel, type Story } from './catalog';
 
 /** A book on the shelf: its painted cover, title and what kind of story it is. */
-export function StoryCard({
-  story,
-  style,
-}: {
-  readonly story: Story;
-  /** Sizes the card; the cover fills its width. */
-  readonly style?: StyleProp<ViewStyle>;
-}) {
-  const mood = moods[story.mood];
+/** Its parent sets the width; the cover fills it. */
+export function StoryCard({ story }: { readonly story: Story }) {
   return (
-    <Stack gap="2" style={style}>
+    <Stack gap="2">
       <Image
         source={story.cover}
         style={styles.cover}
@@ -27,7 +20,7 @@ export function StoryCard({
       </Text>
       <Inline gap="2" wrap="wrap">
         <Badge tone={story.mood === 'bedtime' ? 'accent' : 'neutral'} variant="soft" size="sm">
-          {`${mood.icon} ${mood.label}`}
+          {moodLabel(story.mood)}
         </Badge>
         <Text role="caption" tone="secondary">
           {story.pages} pages
