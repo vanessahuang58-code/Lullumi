@@ -4,8 +4,10 @@ import { StyleSheet } from 'react-native';
 
 import { moodLabel, type Story } from './catalog';
 
-/** A book on the shelf: its painted cover, title and what kind of story it is. */
-/** Its parent sets the width; the cover fills it. */
+/**
+ * A book on the shelf: its painted cover, title and what kind of story it is.
+ * Its parent sets the width; the cover fills it.
+ */
 export function StoryCard({ story }: { readonly story: Story }) {
   return (
     <Stack gap="2">

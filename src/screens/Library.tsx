@@ -1,17 +1,17 @@
-import { Button, Heading, Inline, Stack, Text } from '@reactive/silk-native';
+import { a11yState, Button, Heading, Inline, Stack, Text } from '@reactive/silk-native';
 import { Link, Stack as Screen, useLocalSearchParams, useRouter } from 'expo-router';
 import { StyleSheet } from 'react-native';
 
 import { Bookshelf } from '@/stories/Bookshelf';
-import { isMood, moodLabel, moods, stories, type Mood } from '@/stories/catalog';
-import { Page, pageColumn } from '@/ui/Page';
+import { isMood, moodLabel, moodList, stories, type Mood } from '@/stories/catalog';
+import { Page } from '@/ui/Page';
 import { useHydrated } from '@/ui/useHydrated';
 
 type Shelf = Mood | 'all';
 
 const shelves: readonly { value: Shelf; label: string }[] = [
   { value: 'all', label: '📚 All' },
-  ...(Object.keys(moods) as Mood[]).map((mood) => ({ value: mood, label: moodLabel(mood) })),
+  ...moodList.map((mood) => ({ value: mood, label: moodLabel(mood) })),
 ];
 
 /** Every saved story, filtered by kind; the filter lives in the address (`?mood=`). */
@@ -25,7 +25,7 @@ export function Library() {
   return (
     <Page>
       <Screen.Screen options={{ title: 'My story library' }} />
-      <Stack gap="5" style={pageColumn}>
+      <Stack gap="5">
         <Inline gap="2" align="center" wrap="nowrap">
           <Link href="/" asChild>
             <Button variant="ghost" tone="neutral" size="lg" accessibilityLabel="Back home">
@@ -52,7 +52,7 @@ export function Library() {
                 variant={selected ? 'solid' : 'soft'}
                 size="sm"
                 accessibilityRole="radio"
-                aria-checked={selected}
+                {...a11yState({ checked: selected })}
                 onPress={() => router.setParams({ mood: value === 'all' ? undefined : value })}
               >
                 {label}

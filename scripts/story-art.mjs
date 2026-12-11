@@ -1,7 +1,7 @@
 // Paints the home page sky and the story covers as soft, layered SVG scenes.
 // Run `node scripts/story-art.mjs` after changing it; never edit the files in
-// assets/art by hand. Stars twinkle on the web unless the reader asks for
-// reduced motion.
+// assets/art by hand. The home sky's stars twinkle on the web unless the
+// reader asks for reduced motion; the covers stay still.
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -35,9 +35,12 @@ function random(seed) {
 
 const f = (n) => Number(n.toFixed(1));
 
-/** Shared paint: grain for a brushed-paper feel, blur for glows, twinkle. */
-const defs = `
-<style>
+/** Shared paint: grain for a brushed-paper feel and blur for glows. */
+/**
+ * Twinkle and float, for the home sky only: an animated SVG repaints all its
+ * filters every frame, so the many covers on a shelf stay still.
+ */
+const motion = `<style>
 .tw{animation:tw 5s ease-in-out infinite}
 .tw.b{animation-delay:-1.7s;animation-duration:6.5s}
 .tw.c{animation-delay:-3.1s;animation-duration:4.2s}
@@ -45,7 +48,10 @@ const defs = `
 @keyframes tw{0%,100%{opacity:1}50%{opacity:.3}}
 @keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 @media (prefers-reduced-motion:reduce){.tw,.fl{animation:none}}
-</style>
+</style>`;
+
+const defs = `
+
 <filter id="grain" x="0" y="0" width="100%" height="100%">
   <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="7"/>
   <feColorMatrix values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.07 0"/>
@@ -57,6 +63,9 @@ const defs = `
 <radialGradient id="ember"><stop offset="0" stop-color="#fff3c4"/><stop offset="0.35" stop-color="${c.honey}" stop-opacity="0.9"/><stop offset="1" stop-color="${c.honey}" stop-opacity="0"/></radialGradient>
 <radialGradient id="moonface" cx="0.38" cy="0.35" r="0.75"><stop offset="0" stop-color="#fffaf0"/><stop offset="0.6" stop-color="#ffe6b0"/><stop offset="1" stop-color="#f3c779"/></radialGradient>`;
 
+/** The twinkle classes, staggered so neighbours don't pulse together. */
+const twinkle = (i) => ['tw', 'tw b', 'tw c'][i % 3];
+
 /** A sky of stars: small dots, a few twinkling, a few with soft halos. */
 function stars(rand, n, w, h) {
   const out = [];
@@ -64,10 +73,10 @@ function stars(rand, n, w, h) {
     const x = f(rand() * w);
     const y = f(rand() * h);
     const r = f(0.5 + rand() * rand() * 2.4);
-    const twinkle = rand() < 0.35 ? ` class="tw ${['a', 'b', 'c'][i % 3]}"` : '';
+    const cls = rand() < 0.35 ? ` class="${twinkle(i)}"` : '';
     const halo = r > 1.9 ? `<circle cx="${x}" cy="${y}" r="${f(r * 4)}" fill="url(#halo)"/>` : '';
     out.push(
-      `<g${twinkle}>${halo}<circle cx="${x}" cy="${y}" r="${r}" fill="${c.moonlight}" opacity="${f(0.55 + rand() * 0.45)}"/></g>`,
+      `<g${cls}>${halo}<circle cx="${x}" cy="${y}" r="${r}" fill="${c.moonlight}" opacity="${f(0.55 + rand() * 0.45)}"/></g>`,
     );
   }
   return out.join('');
@@ -114,8 +123,8 @@ function sparkle(x, y, s, cls = 'tw') {
   return `<path class="${cls}" d="M${x} ${f(y - s)}Q${f(x + s * 0.18)} ${f(y - s * 0.18)} ${f(x + s)} ${y}Q${f(x + s * 0.18)} ${f(y + s * 0.18)} ${x} ${f(y + s)}Q${f(x - s * 0.18)} ${f(y + s * 0.18)} ${f(x - s)} ${y}Q${f(x - s * 0.18)} ${f(y - s * 0.18)} ${x} ${f(y - s)}Z" fill="${c.moonlight}"/>`;
 }
 
-const svg = (w, h, body) =>
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}"><defs>${defs}<clipPath id="frame"><rect width="${w}" height="${h}"/></clipPath></defs><g clip-path="url(#frame)">${body}<rect width="${w}" height="${h}" filter="url(#grain)"/></g></svg>\n`;
+const svg = (w, h, body, { animate = false } = {}) =>
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}"><defs>${animate ? motion : ''}${defs}<clipPath id="frame"><rect width="${w}" height="${h}"/></clipPath></defs><g clip-path="url(#frame)">${body}<rect width="${w}" height="${h}" filter="url(#grain)"/></g></svg>\n`;
 
 /** Vertical sky gradient from stops. */
 function sky(id, stops) {
@@ -161,6 +170,7 @@ ${clouds(rand, { y: 660, w, puffs: 16, r: 70, base: '#4a3699', light: '#b79cf0' 
   <ellipse cx="600" cy="520" rx="110" ry="60" fill="url(#ember)" opacity="0.35"/>
   ${sparkle(555, 495, 10)}${sparkle(645, 480, 13, 'tw b')}${sparkle(600, 460, 8, 'tw c')}${sparkle(695, 505, 7)}${sparkle(510, 485, 6, 'tw b')}
 </g>`,
+      { animate: true },
     );
   })(),
 
@@ -319,12 +329,7 @@ ${[210, 240, 270].map((y, i) => `<path d="M${196 + (i % 2) * 6} ${y} l-8 -5 l0 1
       )
       .join('');
     const flies = Array.from({ length: 16 }, (_, i) =>
-      ember(
-        f(40 + rand() * 220),
-        f(140 + rand() * 170),
-        f(1.6 + rand() * 1.6),
-        `tw ${['a', 'b', 'c'][i % 3]}`,
-      ),
+      ember(f(40 + rand() * 220), f(140 + rand() * 170), f(1.6 + rand() * 1.6), twinkle(i)),
     ).join('');
     return svg(
       W,

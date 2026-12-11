@@ -11,8 +11,6 @@ export type Mood = 'bedtime' | 'daytime';
 export interface Story {
   readonly id: string;
   readonly title: string;
-  /** One line a parent reads to choose. */
-  readonly blurb: string;
   readonly mood: Mood;
   readonly pages: number;
   /** Painted by `scripts/story-art.mjs`. */
@@ -27,7 +25,6 @@ export const stories: readonly Story[] = [
   {
     id: 'sleepy-star',
     title: 'The Sleepy Little Star',
-    blurb: 'A tired star looks for the softest cloud to sleep on.',
     mood: 'bedtime',
     pages: 8,
     cover: sleepyStar,
@@ -35,7 +32,6 @@ export const stories: readonly Story[] = [
   {
     id: 'moonlit-lantern-path',
     title: 'The Moonlit Lantern Path',
-    blurb: 'Follow the glowing lanterns home under a big round moon.',
     mood: 'bedtime',
     pages: 8,
     cover: lanterns,
@@ -43,7 +39,6 @@ export const stories: readonly Story[] = [
   {
     id: 'rainbow-kite',
     title: 'The Rainbow Kite',
-    blurb: 'A kite that flies to the end of the rainbow, and back.',
     mood: 'daytime',
     pages: 8,
     cover: kite,
@@ -51,7 +46,6 @@ export const stories: readonly Story[] = [
   {
     id: 'jade-rabbit',
     title: "The Jade Rabbit's Moon Garden",
-    blurb: 'Visit the gentle rabbit who tends a garden on the moon.',
     mood: 'bedtime',
     pages: 8,
     cover: jadeRabbit,
@@ -59,7 +53,6 @@ export const stories: readonly Story[] = [
   {
     id: 'firefly-forest',
     title: 'Picnic in Firefly Forest',
-    blurb: 'Share a picnic with friendly fireflies at golden hour.',
     mood: 'daytime',
     pages: 8,
     cover: firefly,
@@ -67,7 +60,6 @@ export const stories: readonly Story[] = [
   {
     id: 'star-whale',
     title: 'The Whale Who Swam in the Stars',
-    blurb: 'Ride a kind whale across a sea of sparkling stars.',
     mood: 'bedtime',
     pages: 8,
     cover: whale,
@@ -97,6 +89,9 @@ export const moods: Readonly<Record<Mood, MoodInfo>> = {
     cover: kite,
   },
 };
+
+/** Every kind of story, in shelf order. */
+export const moodList = Object.keys(moods) as readonly Mood[];
 
 export function isMood(value: unknown): value is Mood {
   return typeof value === 'string' && Object.hasOwn(moods, value);

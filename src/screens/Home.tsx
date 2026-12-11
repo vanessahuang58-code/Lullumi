@@ -5,15 +5,15 @@ import { StyleSheet, View } from 'react-native';
 
 import sky from '@/assets/art/home-sky.svg';
 import { Bookshelf } from '@/stories/Bookshelf';
-import { moodLabel, moods, stories, type Mood } from '@/stories/catalog';
+import { moodLabel, moodList, moods, stories } from '@/stories/catalog';
 import { brand } from '@/theme/palette';
 import { ComingSoon } from '@/ui/ComingSoon';
-import { Page, pageColumn } from '@/ui/Page';
+import { Page } from '@/ui/Page';
 
 export function Home() {
   return (
     <Page>
-      <Stack gap="6" style={pageColumn}>
+      <Stack gap="6">
         <View style={styles.hero}>
           <Image
             source={sky}
@@ -49,7 +49,7 @@ export function Home() {
             What kind of story?
           </Heading>
           <Inline gap="3" wrap="wrap">
-            {(Object.keys(moods) as Mood[]).map((mood) => (
+            {moodList.map((mood) => (
               <Link key={mood} href={{ pathname: '/library', params: { mood } }} asChild>
                 <Card interactive="true" padding="3" radius="lg" style={styles.kind}>
                   <Inline gap="3" align="center" wrap="nowrap">
