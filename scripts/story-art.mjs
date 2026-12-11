@@ -35,7 +35,6 @@ function random(seed) {
 
 const f = (n) => Number(n.toFixed(1));
 
-/** Shared paint: grain for a brushed-paper feel and blur for glows. */
 /**
  * Twinkle and float, for the home sky only: an animated SVG repaints all its
  * filters every frame, so the many covers on a shelf stay still.
@@ -50,8 +49,8 @@ const motion = `<style>
 @media (prefers-reduced-motion:reduce){.tw,.fl{animation:none}}
 </style>`;
 
+/** Shared paint: grain for a brushed-paper feel and blur for glows. */
 const defs = `
-
 <filter id="grain" x="0" y="0" width="100%" height="100%">
   <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="7"/>
   <feColorMatrix values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.07 0"/>
