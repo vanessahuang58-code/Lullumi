@@ -46,9 +46,18 @@ describe('starter stories', () => {
     });
   });
 
-  it("puts the child's name in place", () => {
-    const pages = storyPages(starterStories[0], '4-5', 'simple', 'Arya');
-    expect(pages.join(' ')).toContain('Arya');
-    expect(pages.join(' ')).not.toContain('{name}');
+  it.each(starterStories.map((story) => [story.id, story] as const))(
+    "%s: puts the child's name in place",
+    (_id, story) => {
+      const text = storyPages(story, '4-5', 'simple', 'Arya').join(' ');
+      expect(text).toContain('Arya');
+      expect(text).not.toContain('{name}');
+    },
+  );
+
+  it('keeps names with special characters as typed', () => {
+    const story = starterStories[0];
+    const text = storyPages(story, '2-3', 'simple', "Ann$'x$&").join(' ');
+    expect(text).toContain("Ann$'x$&");
   });
 });

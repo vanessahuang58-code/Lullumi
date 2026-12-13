@@ -44,7 +44,15 @@ export const starterStories: readonly StarterStory[] = [
   cinderella,
 ];
 
-export const ageGroups: readonly AgeGroup[] = ['2-3', '4-5', '6-7', '8-9'];
+/** Each age group and what the parent sees it called, youngest first. */
+export const ageGroupLabels: Readonly<Record<AgeGroup, string>> = {
+  '2-3': 'Ages 2-3',
+  '4-5': 'Ages 4-5',
+  '6-7': 'Ages 6-7',
+  '8-9': 'Ages 8-9',
+};
+
+export const ageGroups = Object.keys(ageGroupLabels) as readonly AgeGroup[];
 
 /** Each reading level and what the parent sees it called. */
 export const readingLevels: Readonly<Record<ReadingLevel, string>> = {
@@ -60,5 +68,5 @@ export function storyPages(
   level: ReadingLevel,
   childName: string,
 ): readonly string[] {
-  return story.text[age][level].map((page) => page.replaceAll('{name}', childName));
+  return story.text[age][level].map((page) => page.replaceAll('{name}', () => childName));
 }
