@@ -13,8 +13,8 @@ import {
   Text,
 } from '@reactive/silk-native';
 import { Link } from 'expo-router';
-import { useState, type ReactNode } from 'react';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { useState } from 'react';
+import { StyleSheet } from 'react-native';
 
 import {
   ageGroupLabels,
@@ -25,6 +25,7 @@ import {
   type ReadingLevel,
 } from '@/stories/starter';
 import { themes } from '@/theme/themes';
+import { Page } from '@/ui/Page';
 
 import type { Book } from './books';
 import { MovingPicture } from './MovingPicture';
@@ -70,6 +71,8 @@ function BookFlow({ book, night }: { readonly book: Book; readonly night: boolea
   const [progress, setProgress] = useState<Progress>({ picks: [], keptGoing: false });
 
   const steps = bookSteps(story);
+  // A place saved before the book changed shape may no longer exist: start over then.
+  const resumeAt = bookmark.step < steps.length - 1 ? bookmark.step : 0;
   const restAt = steps.findIndex((step) => step.kind === 'rest');
 
   function open(from: number, picks: readonly number[]) {
@@ -81,7 +84,7 @@ function BookFlow({ book, night }: { readonly book: Book; readonly night: boolea
   function goTo(step: number) {
     setPlace({ at: 'step', step });
     // Reaching the end finishes the book, so it opens from the cover next time.
-    if (steps[step]?.kind === 'end' && bookmark.step > 0) {
+    if (steps[step]?.kind === 'end' && resumeAt > 0) {
       void ctrl.fetch(saveBookmark, { id: story.id, step: 0, picks: [] });
     }
   }
@@ -111,23 +114,23 @@ function BookFlow({ book, night }: { readonly book: Book; readonly night: boolea
         book={book}
         hero={hero}
         onHeroChange={setHero}
-        resumeAt={bookmark.step}
+        resumeAt={resumeAt}
         onOpen={() => open(0, [])}
-        onResume={() => open(bookmark.step, bookmark.picks)}
+        onResume={() => open(resumeAt, bookmark.picks)}
       />
     );
   }
 
   if (place.at === 'saved') {
     return (
-      <Frame>
+      <Page>
         <Ending
           icon="🔖"
           title={`Sweet dreams, ${name}.`}
           note="Your place is saved. Tomorrow the story starts right where you stopped."
           onAgain={undefined}
         />
-      </Frame>
+      </Page>
     );
   }
 
@@ -197,9 +200,7 @@ function BookFlow({ book, night }: { readonly book: Book; readonly night: boolea
       >
         {shown.map((step, at) => (
           <Pager.Page key={at} value={String(at)} style={styles.fill}>
-            <ScrollView contentContainerStyle={styles.scroll}>
-              <View style={styles.column}>{renderStep(step, at)}</View>
-            </ScrollView>
+            <Page>{renderStep(step, at)}</Page>
           </Pager.Page>
         ))}
       </Pager.Root>
@@ -258,7 +259,7 @@ function Cover({
   const { story } = book;
   const ready = hero.name.trim().length > 0;
   return (
-    <Frame>
+    <Page>
       <Stack gap="5">
         <Inline gap="2" align="center" wrap="nowrap">
           <Link href="/library" asChild>
@@ -326,7 +327,7 @@ function Cover({
           </Button>
         </Inline>
       </Stack>
-    </Frame>
+    </Page>
   );
 }
 
@@ -517,21 +518,8 @@ function Ending({
   );
 }
 
-/** A screen of its own: the theme's surface, scrolling, content in one centered column. */
-function Frame({ children }: { readonly children: ReactNode }) {
-  return (
-    <Surface elevation="flat" radius="none" style={styles.fill}>
-      <ScrollView contentContainerStyle={styles.scroll}>
-        <View style={styles.column}>{children}</View>
-      </ScrollView>
-    </Surface>
-  );
-}
-
 const styles = StyleSheet.create({
   fill: { flex: 1 },
-  scroll: { alignItems: 'center', padding: 16, paddingBottom: 32 },
-  column: { width: '100%', maxWidth: 620 },
   shrink: { flexShrink: 1 },
   center: { textAlign: 'center' },
   words: { fontSize: 22, lineHeight: 34 },

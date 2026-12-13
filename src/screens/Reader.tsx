@@ -20,7 +20,7 @@ export function Reader() {
     <>
       <Screen.Screen options={{ title: book.story.title }} />
       <Suspense fallback={<Waiting />}>
-        <BookReader book={book} />
+        <BookReader key={book.story.id} book={book} />
       </Suspense>
     </>
   );

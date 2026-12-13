@@ -53,6 +53,19 @@ export class Bookmark extends Entity {
   readonly picks: readonly number[] = [];
 
   static override key = 'Bookmark';
+
+  /** Drops a saved place this version of the app can't read, so the book starts from its cover. */
+  static override process(input: Partial<Bookmark>): Partial<Bookmark> {
+    const step = input.step;
+    const picks = input.picks;
+    const valid =
+      Number.isInteger(step) &&
+      Array.isArray(picks) &&
+      picks.every((p) => p === null || Number.isInteger(p));
+    return valid
+      ? { id: input.id, step, picks: picks.map((p) => p ?? -1) }
+      : { id: input.id, step: 0, picks: [] };
+  }
 }
 
 export type BookmarkValues = Pick<Bookmark, 'id' | 'step' | 'picks'>;

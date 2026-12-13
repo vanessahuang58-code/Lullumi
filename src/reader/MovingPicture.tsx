@@ -1,4 +1,4 @@
-import { useReducedMotion } from '@reactive/silk-native';
+import { usePagerIsActive, useReducedMotion } from '@reactive/silk-native';
 import { Image } from 'expo-image';
 import { StyleSheet, View } from 'react-native';
 import Animated, { css } from 'react-native-reanimated';
@@ -44,10 +44,14 @@ export function MovingPicture({
   readonly label: string;
   readonly night: boolean;
 }) {
-  const still = useReducedMotion();
+  // Pages out of sight in a pager stay still, so only the shown picture animates.
+  const reduced = useReducedMotion();
+  const shown = usePagerIsActive();
+  const still = reduced || !shown;
   const pace = night ? 1.5 : 1;
   return (
-    <View style={styles.frame}>
+    // The frame carries the label: the painting inside it moves past its edges.
+    <View style={styles.frame} accessibilityLabel={label} accessibilityRole="image">
       <Animated.View
         style={[
           StyleSheet.absoluteFill,
@@ -59,8 +63,7 @@ export function MovingPicture({
           source={picture}
           style={StyleSheet.absoluteFill}
           contentFit="cover"
-          accessibilityLabel={label}
-          accessibilityRole="image"
+          accessible={false}
         />
       </Animated.View>
       {still
@@ -93,7 +96,7 @@ const styles = StyleSheet.create({
     height: 10,
     borderRadius: 5,
     backgroundColor: brand.moonlight,
-    boxShadow: '0 0 12px 4px rgba(255, 230, 170, 0.8)',
+    boxShadow: `0 0 12px 4px ${brand.starGlow}`,
   },
 });
 
