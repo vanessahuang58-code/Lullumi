@@ -1,10 +1,14 @@
-import birthdayCake from './birthday-cake-that-ran-away';
+import birthdayCakeThatRanAway from './birthday-cake-that-ran-away';
+import captainWhiskers from './captain-whiskers';
 import cinderella from './cinderella';
-import dinosaurHomework from './dinosaur-who-ate-the-homework';
-import glowingForest from './forest-that-forgot-to-glow';
-import pumpkinStreet from './haunted-house-pumpkin-street';
+import collectedClouds from './collected-clouds';
+import dinosaurWhoAteTheHomework from './dinosaur-who-ate-the-homework';
+import forestThatForgotToGlow from './forest-that-forgot-to-glow';
+import hauntedHousePumpkinStreet from './haunted-house-pumpkin-street';
 import lionAndMouse from './lion-and-mouse';
-import fallingStars from './night-the-stars-fell-down';
+import mermaidWhoLostHerVoice from './mermaid-who-lost-her-voice';
+import nightTheStarsFellDown from './night-the-stars-fell-down';
+import secretGardenKingdom from './secret-garden-kingdom';
 import tortoiseAndHare from './tortoise-and-hare';
 import type { AgeGroup, ReadingLevel, StarterStory } from './types';
 
@@ -12,11 +16,15 @@ export type { AgeGroup, ReadingLevel, StarterStory } from './types';
 
 /** The starter stories a parent picks from, in shelf order; bonus classics last. */
 export const starterStories: readonly StarterStory[] = [
-  glowingForest,
-  pumpkinStreet,
-  dinosaurHomework,
-  birthdayCake,
-  fallingStars,
+  forestThatForgotToGlow,
+  hauntedHousePumpkinStreet,
+  dinosaurWhoAteTheHomework,
+  birthdayCakeThatRanAway,
+  nightTheStarsFellDown,
+  mermaidWhoLostHerVoice,
+  collectedClouds,
+  secretGardenKingdom,
+  captainWhiskers,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
