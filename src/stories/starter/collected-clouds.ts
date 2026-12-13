@@ -150,4 +150,38 @@ export default {
       ],
     },
   },
+  choices: [
+    {
+      afterPage: 2,
+      ask: 'Before chasing the storm cloud, does {name} grab a raincoat or an umbrella?',
+      options: [
+        {
+          icon: '🧥',
+          label: 'A raincoat',
+          line: '{name} zips up a sunny yellow raincoat, ready for anything.',
+        },
+        {
+          icon: '☂️',
+          label: 'An umbrella',
+          line: '{name} pops open a big umbrella. Pitter-patter, pitter-patter!',
+        },
+      ],
+    },
+    {
+      afterPage: 6,
+      ask: 'How should {name} cheer up the storm cloud: a big hug, or a silly song?',
+      options: [
+        {
+          icon: '🤗',
+          label: 'A big hug',
+          line: '{name} gives the storm cloud a big, soft hug. It feels like a damp pillow!',
+        },
+        {
+          icon: '🎵',
+          label: 'A silly song',
+          line: '{name} sings a silly song about puddles, and the storm cloud almost smiles.',
+        },
+      ],
+    },
+  ],
 } satisfies StarterStory;

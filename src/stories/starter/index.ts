@@ -19,7 +19,7 @@ import secretGardenKingdom from './secret-garden-kingdom';
 import tortoiseAndHare from './tortoise-and-hare';
 import type { AgeGroup, ReadingLevel, StarterStory } from './types';
 
-export type { AgeGroup, ReadingLevel, StarterStory } from './types';
+export type { AgeGroup, ChoiceMoment, ChoiceOption, ReadingLevel, StarterStory } from './types';
 
 /** The starter stories a parent picks from, in shelf order; bonus classics last. */
 export const starterStories: readonly StarterStory[] = [
@@ -61,6 +61,11 @@ export const readingLevels: Readonly<Record<ReadingLevel, string>> = {
   challenging: 'More challenging',
 };
 
+/** Story words with the child's name where they say `{name}`, the name exactly as typed. */
+export function withName(text: string, childName: string): string {
+  return text.replaceAll('{name}', () => childName);
+}
+
 /** The story's pages for one age and reading level, with the child's name in place. */
 export function storyPages(
   story: StarterStory,
@@ -68,5 +73,5 @@ export function storyPages(
   level: ReadingLevel,
   childName: string,
 ): readonly string[] {
-  return story.text[age][level].map((page) => page.replaceAll('{name}', () => childName));
+  return story.text[age][level].map((page) => withName(page, childName));
 }

@@ -175,4 +175,38 @@ export default {
       ],
     },
   },
+  choices: [
+    {
+      afterPage: 2,
+      ask: 'How should {name} carry the little star: in a cozy pocket, or in cupped hands?',
+      options: [
+        {
+          icon: '👖',
+          label: 'In a pocket',
+          line: "The little star snuggles into {name}'s pocket and glows like a tiny lamp.",
+        },
+        {
+          icon: '🤲',
+          label: 'In cupped hands',
+          line: '{name} carries the little star in cupped hands, warm as a cup of cocoa.',
+        },
+      ],
+    },
+    {
+      afterPage: 6,
+      ask: 'How should {name} say goodnight to the owls: with a wave, or a soft hoot?',
+      options: [
+        {
+          icon: '👋',
+          label: 'A wave',
+          line: '{name} waves goodnight, and the owls wave their soft wings back.',
+        },
+        {
+          icon: '🦉',
+          label: 'A soft hoot',
+          line: '“Hoo-hoo,” {name} whispers, and the owls hoot back, very softly.',
+        },
+      ],
+    },
+  ],
 } satisfies StarterStory;

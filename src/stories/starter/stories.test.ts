@@ -20,6 +20,17 @@ describe('starter stories', () => {
       expect([8, 10]).toContain(story.scenes.length);
     });
 
+    it("asks its questions by the child's name, between pages, in order", () => {
+      const after = (story.choices ?? []).map((choice) => choice.afterPage);
+      expect(after).toEqual([...after].sort((a, b) => a - b));
+      expect(new Set(after).size).toBe(after.length);
+      for (const choice of story.choices ?? []) {
+        expect(choice.afterPage).toBeGreaterThanOrEqual(1);
+        expect(choice.afterPage).toBeLessThan(story.scenes.length);
+        expect(choice.ask).toContain('{name}');
+      }
+    });
+
     it.each(ageGroups)(
       'ages %s: every level has a page for each picture and names the child',
       (age) => {

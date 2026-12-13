@@ -46,6 +46,8 @@ for (const path of pages) {
   test(`"/${path}" fits the screen`, async ({ page }) => {
     await page.goto(`./${path}`);
     await page.evaluate(() => document.fonts.ready);
+    // Pages that need the address or saved data show "waiting" until they've read them.
+    await expect(page.getByTestId('waiting')).toHaveCount(0);
 
     const width = page.viewportSize()!.width;
     const scrollWidth = await page.evaluate(() => document.documentElement.scrollWidth);

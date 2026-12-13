@@ -9,6 +9,28 @@ export type ReadingLevel = 'simple' | 'harder' | 'challenging';
 /** One version of a story: the words for each page, in order. */
 export type PageTexts = readonly string[];
 
+/** One answer at a choice moment. */
+export interface ChoiceOption {
+  /** An emoji a child who can't read yet can pick by. */
+  readonly icon: string;
+  /** The answer, short enough for a button. */
+  readonly label: string;
+  /** What the story says on the next page when this answer is picked. */
+  readonly line: string;
+}
+
+/**
+ * A moment where the story asks the child, by name, what to do next. Both
+ * answers lead to the same next page, so the ending and the lesson stay fixed.
+ */
+export interface ChoiceMoment {
+  /** The page (counted from 1) after which the question is asked. */
+  readonly afterPage: number;
+  /** The question, with the child as `{name}`. */
+  readonly ask: string;
+  readonly options: readonly [ChoiceOption, ChoiceOption];
+}
+
 /**
  * A starter story on the shelf when a family signs up: an original Lullumi
  * story, or a public-domain fable or fairy tale retold as a bonus. The child is
@@ -33,4 +55,6 @@ export interface StarterStory {
   /** What each page's picture shows; every version shares these pages. */
   readonly scenes: readonly string[];
   readonly text: Readonly<Record<AgeGroup, Readonly<Record<ReadingLevel, PageTexts>>>>;
+  /** Questions the story asks the child along the way, in page order. */
+  readonly choices?: readonly ChoiceMoment[];
 }

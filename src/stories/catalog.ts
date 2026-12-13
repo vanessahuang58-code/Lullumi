@@ -4,6 +4,7 @@ import lanterns from '@/assets/art/moonlit-lantern-path.svg';
 import kite from '@/assets/art/rainbow-kite.svg';
 import sleepyStar from '@/assets/art/sleepy-star.svg';
 import whale from '@/assets/art/star-whale.svg';
+import { books } from '@/reader/books';
 
 /** Night stories are slow and end with goodnight; day stories are playful. */
 export type Mood = 'bedtime' | 'daytime';
@@ -13,8 +14,12 @@ export interface Story {
   readonly title: string;
   readonly mood: Mood;
   readonly pages: number;
-  /** Painted by `scripts/story-art.mjs`. */
+  /** Painted by `scripts/story-art.mjs`, or a book's first page. */
   readonly cover: number;
+  /** One line on what happens, for a book that can be opened and read. */
+  readonly blurb?: string;
+  /** Whether the book opens in the reader; the others are placeholders until written. */
+  readonly readable?: boolean;
 }
 
 /**
@@ -22,6 +27,15 @@ export interface Story {
  * stories, the shelf holds Lullumi's hand-written starter stories.
  */
 export const stories: readonly Story[] = [
+  ...books.map(({ story, pictures }) => ({
+    id: story.id,
+    title: story.title,
+    mood: story.mood,
+    pages: pictures.length,
+    cover: pictures[0]!,
+    blurb: story.blurb,
+    readable: true,
+  })),
   {
     id: 'sleepy-star',
     title: 'The Sleepy Little Star',
