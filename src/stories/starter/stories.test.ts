@@ -1,0 +1,54 @@
+import { describe, expect, it } from '@jest/globals';
+
+import { ageGroups, readingLevels, starterStories, storyPages } from '.';
+import type { PageTexts, ReadingLevel } from './types';
+
+const levels = Object.keys(readingLevels) as ReadingLevel[];
+
+function averageWords(pages: PageTexts): number {
+  return pages.reduce((sum, page) => sum + page.split(/\s+/).length, 0) / pages.length;
+}
+
+describe('starter stories', () => {
+  it('have unique ids', () => {
+    const ids = starterStories.map((story) => story.id);
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+
+  describe.each(starterStories.map((story) => [story.id, story] as const))('%s', (_id, story) => {
+    it('has 8 or 10 pages', () => {
+      expect([8, 10]).toContain(story.scenes.length);
+    });
+
+    it.each(ageGroups)(
+      'ages %s: every level has a page for each picture and names the child',
+      (age) => {
+        for (const level of levels) {
+          const pages = story.text[age][level];
+          expect(pages).toHaveLength(story.scenes.length);
+          expect(pages.some((page) => page.includes('{name}'))).toBe(true);
+          for (const page of pages) expect(page.replace(/\{name\}/g, '')).not.toMatch(/[{}]/);
+        }
+      },
+    );
+
+    it.each(ageGroups)('ages %s: levels get longer from simple to challenging', (age) => {
+      const [simple, harder, challenging] = levels.map((level) =>
+        averageWords(story.text[age][level]),
+      );
+      expect(simple).toBeLessThan(harder);
+      expect(harder).toBeLessThan(challenging);
+    });
+
+    it.each(levels)('%s level gets longer with each older age group', (level) => {
+      const lengths = ageGroups.map((age) => averageWords(story.text[age][level]));
+      for (let i = 1; i < lengths.length; i++) expect(lengths[i]).toBeGreaterThan(lengths[i - 1]);
+    });
+  });
+
+  it("puts the child's name in place", () => {
+    const pages = storyPages(starterStories[0], '4-5', 'simple', 'Arya');
+    expect(pages.join(' ')).toContain('Arya');
+    expect(pages.join(' ')).not.toContain('{name}');
+  });
+});
