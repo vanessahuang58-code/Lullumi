@@ -6,8 +6,11 @@ import collectedClouds from './collected-clouds';
 import dinosaurWhoAteTheHomework from './dinosaur-who-ate-the-homework';
 import easterEggMystery from './easter-egg-mystery';
 import forestThatForgotToGlow from './forest-that-forgot-to-glow';
+import halloweenCostumeCameAlive from './halloween-costume-came-alive';
 import hauntedHousePumpkinStreet from './haunted-house-pumpkin-street';
 import lionAndMouse from './lion-and-mouse';
+import littleLampDiwali from './little-lamp-diwali';
+import lunarNewYearDragon from './lunar-new-year-dragon';
 import mermaidWhoLostHerVoice from './mermaid-who-lost-her-voice';
 import nightTheStarsFellDown from './night-the-stars-fell-down';
 import penguinWhoWantedToBeAFlamingo from './penguin-who-wanted-to-be-a-flamingo';
@@ -33,6 +36,9 @@ export const starterStories: readonly StarterStory[] = [
   captainWhiskers,
   christmasStar,
   easterEggMystery,
+  halloweenCostumeCameAlive,
+  littleLampDiwali,
+  lunarNewYearDragon,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
