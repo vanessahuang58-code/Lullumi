@@ -27,7 +27,9 @@ async function leafBoxes(page: Page) {
       let [left, top, right, bottom] = [r.left, r.top, r.right, r.bottom];
       for (let a = el.parentElement; a; a = a.parentElement) {
         const s = getComputedStyle(a);
-        if (s.overflowX === 'visible' && s.overflowY === 'visible') continue;
+        // A scroll container's content is reachable by scrolling, so it doesn't count as cut off.
+        const clips = [s.overflowX, s.overflowY].every((o) => o === 'hidden' || o === 'clip');
+        if (!clips) continue;
         const c = a.getBoundingClientRect();
         [left, top] = [Math.max(left, c.left), Math.max(top, c.top)];
         [right, bottom] = [Math.min(right, c.right), Math.min(bottom, c.bottom)];

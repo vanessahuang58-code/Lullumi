@@ -60,6 +60,7 @@ export class Bookmark extends Entity {
     const picks = input.picks;
     const valid =
       Number.isInteger(step) &&
+      step! >= 0 &&
       Array.isArray(picks) &&
       picks.every((p) => p === null || Number.isInteger(p));
     return valid

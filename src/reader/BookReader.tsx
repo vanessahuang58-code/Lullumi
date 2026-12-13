@@ -84,7 +84,7 @@ function BookFlow({ book, night }: { readonly book: Book; readonly night: boolea
   function goTo(step: number) {
     setPlace({ at: 'step', step });
     // Reaching the end finishes the book, so it opens from the cover next time.
-    if (steps[step]?.kind === 'end' && resumeAt > 0) {
+    if (steps[step]?.kind === 'end' && bookmark.step !== 0) {
       void ctrl.fetch(saveBookmark, { id: story.id, step: 0, picks: [] });
     }
   }

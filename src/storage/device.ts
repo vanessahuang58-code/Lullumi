@@ -7,13 +7,14 @@ import { storageKey } from './key';
 const memory = new Map<string, string>();
 
 function read(key: string): string | null {
+  // This visit's own saves first: they are here even when the browser refused them.
+  const saved = memory.get(key);
+  if (saved !== undefined) return saved;
   try {
-    return globalThis.localStorage
-      ? globalThis.localStorage.getItem(key)
-      : (memory.get(key) ?? null);
+    return globalThis.localStorage?.getItem(key) ?? null;
   } catch {
-    // Storage can be switched off (private browsing); nothing is saved then.
-    return memory.get(key) ?? null;
+    // Storage can be switched off (private browsing).
+    return null;
   }
 }
 
