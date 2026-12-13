@@ -1,13 +1,17 @@
 import birthdayCakeThatRanAway from './birthday-cake-that-ran-away';
 import captainWhiskers from './captain-whiskers';
+import christmasStar from './christmas-star';
 import cinderella from './cinderella';
 import collectedClouds from './collected-clouds';
 import dinosaurWhoAteTheHomework from './dinosaur-who-ate-the-homework';
+import easterEggMystery from './easter-egg-mystery';
 import forestThatForgotToGlow from './forest-that-forgot-to-glow';
 import hauntedHousePumpkinStreet from './haunted-house-pumpkin-street';
 import lionAndMouse from './lion-and-mouse';
 import mermaidWhoLostHerVoice from './mermaid-who-lost-her-voice';
 import nightTheStarsFellDown from './night-the-stars-fell-down';
+import penguinWhoWantedToBeAFlamingo from './penguin-who-wanted-to-be-a-flamingo';
+import robotWhoCouldntFollowInstructions from './robot-who-couldnt-follow-instructions';
 import secretGardenKingdom from './secret-garden-kingdom';
 import tortoiseAndHare from './tortoise-and-hare';
 import type { AgeGroup, ReadingLevel, StarterStory } from './types';
@@ -24,7 +28,11 @@ export const starterStories: readonly StarterStory[] = [
   mermaidWhoLostHerVoice,
   collectedClouds,
   secretGardenKingdom,
+  penguinWhoWantedToBeAFlamingo,
+  robotWhoCouldntFollowInstructions,
   captainWhiskers,
+  christmasStar,
+  easterEggMystery,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
