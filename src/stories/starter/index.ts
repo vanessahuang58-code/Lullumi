@@ -79,6 +79,7 @@ import tallestTreeInTheWorld from './tallest-tree-in-the-world';
 import teapotWhoCouldntStopSinging from './teapot-who-couldnt-stop-singing';
 import tigerTooShyToRoar from './tiger-too-shy-to-roar';
 import tortoiseAndHare from './tortoise-and-hare';
+import turtleWhoCarriedTheNight from './turtle-who-carried-the-night';
 import upsideDownDay from './upside-down-day';
 import veryPoliteVolcano from './very-polite-volcano';
 import wellOfTinyWishes from './well-of-tiny-wishes';
@@ -179,6 +180,7 @@ export const starterStories: readonly StarterStory[] = [
   moonsBedtimeBath,
   owlWhoReadBedtimeStories,
   cloudPillowFactory,
+  turtleWhoCarriedTheNight,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
