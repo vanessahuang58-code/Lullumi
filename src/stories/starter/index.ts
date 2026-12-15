@@ -43,6 +43,7 @@ import hauntedHousePumpkinStreet from './haunted-house-pumpkin-street';
 import hedgehogWhoCarriedEverything from './hedgehog-who-carried-everything';
 import hiccupingHotAirBalloon from './hiccuping-hot-air-balloon';
 import houseThatWhispered from './house-that-whispered';
+import islandThatWasATurtle from './island-that-was-a-turtle';
 import jungleDrumMystery from './jungle-drum-mystery';
 import kindnessValentines from './kindness-valentines';
 import kingdomInsideARaindrop from './kingdom-inside-a-raindrop';
@@ -221,6 +222,7 @@ export const starterStories: readonly StarterStory[] = [
   secretTunnelUnderTheGarden,
   toyTrainToToyboxKingdom,
   greatDinosaurFossilHunt,
+  islandThatWasATurtle,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
