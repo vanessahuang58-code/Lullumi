@@ -56,6 +56,7 @@ import libraryOfLostYawns from './library-of-lost-yawns';
 import lighthouseThatHummed from './lighthouse-that-hummed';
 import lionAndMouse from './lion-and-mouse';
 import lionWhoHatedLosing from './lion-who-hated-losing';
+import littleKangaroosFirstDay from './little-kangaroos-first-day';
 import littleLampDiwali from './little-lamp-diwali';
 import lostBabyPenguin from './lost-baby-penguin';
 import lostCityOfTheAnts from './lost-city-of-the-ants';
@@ -227,6 +228,7 @@ export const starterStories: readonly StarterStory[] = [
   islandThatWasATurtle,
   giraffeWhoFeltTooTall,
   lionWhoHatedLosing,
+  littleKangaroosFirstDay,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
