@@ -23,6 +23,7 @@ import forestThatForgotToGlow from './forest-that-forgot-to-glow';
 import greatJellyWobble from './great-jelly-wobble';
 import greatSpaghettiEscape from './great-spaghetti-escape';
 import grumpyStormInDreamsTeacup from './grumpy-storm-in-dreams-teacup';
+import haircutThatGrewAGarden from './haircut-that-grew-a-garden';
 import halloweenCostumeCameAlive from './halloween-costume-came-alive';
 import hauntedHousePumpkinStreet from './haunted-house-pumpkin-street';
 import hedgehogWhoCarriedEverything from './hedgehog-who-carried-everything';
@@ -161,6 +162,7 @@ export const starterStories: readonly StarterStory[] = [
   greatJellyWobble,
   dayTheShoesWalkedAway,
   hiccupingHotAirBalloon,
+  haircutThatGrewAGarden,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
