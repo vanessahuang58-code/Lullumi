@@ -27,6 +27,7 @@ import elephantWhoSneezedGlitter from './elephant-who-sneezed-glitter';
 import fireflyLanternWalk from './firefly-lantern-walk';
 import forestThatForgotToGlow from './forest-that-forgot-to-glow';
 import fridgeThatSnowed from './fridge-that-snowed';
+import friendlyYetiOfFrostyPeak from './friendly-yeti-of-frosty-peak';
 import giantCarrotTugOfWar from './giant-carrot-tug-of-war';
 import glassFlowerGarden from './glass-flower-garden';
 import goatWhoAteTheMayorsHat from './goat-who-ate-the-mayors-hat';
@@ -211,6 +212,7 @@ export const starterStories: readonly StarterStory[] = [
   musicBoxDancer,
   kiteThatPulledUsAcrossTheSea,
   lostCityOfTheAnts,
+  friendlyYetiOfFrostyPeak,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
