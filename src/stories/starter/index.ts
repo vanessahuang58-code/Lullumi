@@ -4,6 +4,7 @@ import birthdayBalloonThatGrew from './birthday-balloon-that-grew';
 import birthdayCakeThatRanAway from './birthday-cake-that-ran-away';
 import blanketMadeOfNightSky from './blanket-made-of-night-sky';
 import bookThatHatchedADragon from './book-that-hatched-a-dragon';
+import breakfastInBedSurprise from './breakfast-in-bed-surprise';
 import bubbleThatWouldntPop from './bubble-that-wouldnt-pop';
 import camelAndTheMovingOasis from './camel-and-the-moving-oasis';
 import captainWhiskers from './captain-whiskers';
@@ -249,6 +250,7 @@ export const starterStories: readonly StarterStory[] = [
   dreidelThatSpunTooLong,
   reindeerAfraidOfHeights,
   holiColorCloud,
+  breakfastInBedSurprise,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
