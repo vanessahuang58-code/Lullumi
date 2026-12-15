@@ -20,6 +20,7 @@ import dayTheShoesWalkedAway from './day-the-shoes-walked-away';
 import deepSeaTeacupSubmarine from './deep-sea-teacup-submarine';
 import dinosaurUnderTheBed from './dinosaur-under-the-bed';
 import dinosaurWhoAteTheHomework from './dinosaur-who-ate-the-homework';
+import dreamBoatOnTheMilkyWay from './dream-boat-on-the-milky-way';
 import easterEggMystery from './easter-egg-mystery';
 import elephantWhoSneezedGlitter from './elephant-who-sneezed-glitter';
 import fireflyLanternWalk from './firefly-lantern-walk';
@@ -189,6 +190,7 @@ export const starterStories: readonly StarterStory[] = [
   bearWhoCouldntHibernate,
   lullabyGarden,
   goodnightQuilt,
+  dreamBoatOnTheMilkyWay,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
