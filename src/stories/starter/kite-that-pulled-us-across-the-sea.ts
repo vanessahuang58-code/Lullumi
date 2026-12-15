@@ -149,7 +149,7 @@ export default {
       ask: 'What should {name} shout to the island: “Ahoy!” or “We brought your kite home!”?',
       options: [
         {
-          icon: '🏴‍☠️',
+          icon: '⚓',
           label: '“Ahoy!”',
           line: '“Ahoy, Kite Island!” shouts {name}. Every kite on the island turns to look.',
         },

@@ -52,6 +52,7 @@ import lighthouseThatHummed from './lighthouse-that-hummed';
 import lionAndMouse from './lion-and-mouse';
 import littleLampDiwali from './little-lamp-diwali';
 import lostBabyPenguin from './lost-baby-penguin';
+import lostCityOfTheAnts from './lost-city-of-the-ants';
 import lullabyGarden from './lullaby-garden';
 import lunaAndTheMissingEcho from './luna-and-the-missing-echo';
 import lunarNewYearDragon from './lunar-new-year-dragon';
@@ -209,6 +210,7 @@ export const starterStories: readonly StarterStory[] = [
   mirrorThatLaughed,
   musicBoxDancer,
   kiteThatPulledUsAcrossTheSea,
+  lostCityOfTheAnts,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
