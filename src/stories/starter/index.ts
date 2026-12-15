@@ -24,6 +24,7 @@ import dinosaurUnderTheBed from './dinosaur-under-the-bed';
 import dinosaurWhoAteTheHomework from './dinosaur-who-ate-the-homework';
 import dreamBoatOnTheMilkyWay from './dream-boat-on-the-milky-way';
 import easterEggMystery from './easter-egg-mystery';
+import elephantWhoForgotToSaySorry from './elephant-who-forgot-to-say-sorry';
 import elephantWhoSneezedGlitter from './elephant-who-sneezed-glitter';
 import fireflyLanternWalk from './firefly-lantern-walk';
 import forestThatForgotToGlow from './forest-that-forgot-to-glow';
@@ -231,6 +232,7 @@ export const starterStories: readonly StarterStory[] = [
   lionWhoHatedLosing,
   littleKangaroosFirstDay,
   mouseAndTheNewBaby,
+  elephantWhoForgotToSaySorry,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
