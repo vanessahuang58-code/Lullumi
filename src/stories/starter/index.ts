@@ -34,6 +34,7 @@ import robotWhoCouldntFollowInstructions from './robot-who-couldnt-follow-instru
 import secretGardenKingdom from './secret-garden-kingdom';
 import sheepWhoWouldntBeCounted from './sheep-who-wouldnt-be-counted';
 import shoppingCartThatWouldntStop from './shopping-cart-that-wouldnt-stop';
+import sleepySnowGlobe from './sleepy-snow-globe';
 import slowestBoatInTheWorld from './slowest-boat-in-the-world';
 import sockMonsterWhoWantedAPair from './sock-monster-who-wanted-a-pair';
 import starWhoCouldntFallAsleep from './star-who-couldnt-fall-asleep';
@@ -95,6 +96,7 @@ export const starterStories: readonly StarterStory[] = [
   pillowFortThatFloatedAway,
   nightTrainToDreamland,
   sheepWhoWouldntBeCounted,
+  sleepySnowGlobe,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
