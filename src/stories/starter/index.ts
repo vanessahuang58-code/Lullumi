@@ -3,6 +3,7 @@ import bearWhoWouldntShareTheSwing from './bear-who-wouldnt-share-the-swing';
 import birthdayBalloonThatGrew from './birthday-balloon-that-grew';
 import birthdayCakeThatRanAway from './birthday-cake-that-ran-away';
 import blanketMadeOfNightSky from './blanket-made-of-night-sky';
+import bookThatHatchedADragon from './book-that-hatched-a-dragon';
 import bubbleThatWouldntPop from './bubble-that-wouldnt-pop';
 import captainWhiskers from './captain-whiskers';
 import cardboardRocket from './cardboard-rocket';
@@ -191,6 +192,7 @@ export const starterStories: readonly StarterStory[] = [
   lullabyGarden,
   goodnightQuilt,
   dreamBoatOnTheMilkyWay,
+  bookThatHatchedADragon,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
