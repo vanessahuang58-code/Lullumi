@@ -1,0 +1,197 @@
+import type { PageTexts, StarterStory } from './types';
+
+/** Ages 4-5 at the hardest level and ages 6-7 at the easiest share these words. */
+const fourToFiveChallenging: PageTexts = [
+  'Deep in the woods stands an old crooked house. Every evening, when {name}, Lumi the fox and Dream the bunny walk past, it whispers their names: “{name}… Lumi… Dream…”',
+  'Tonight, curiosity wins. The three friends climb the mossy steps, and the front door opens all by itself. Creeeak. “Hello?” calls {name}. “Is anybody home?”',
+  'Inside, candles flicker in the hallway. Old paintings hang on the walls, and as the friends tiptoe past, the painted cat in the biggest picture blinks. Then it winks!',
+  'Tap. Tap. Tap. Something is tapping upstairs. Dream holds {name}’s hand very tight. Lumi’s tail glows a little brighter. “Let’s go and see,” whispers {name}.',
+  'Up the creaky staircase they go, one step at a time. Creak. Creak. Creak. The tapping gets louder. Tap, tap, tap. And then it stops.',
+  'At the top of the stairs floats a tiny ghost, round as a dumpling, holding a teacup. “Oh! H-hello,” it whispers. “I’m Whisp. I’m sorry. I’m too shy to talk out loud.”',
+  '“The house is lonely,” Whisp explains. “No one has visited for a hundred years. So I whispered your names, and tapped, to ask you to come in.”',
+  'So the friends stay for tea. The kettle pours itself. Cookies float over on little plates. Even the paintings lean out of their frames to listen.',
+  'They tell jokes and stories. Whisp giggles. The house giggles too: its shutters flap, its floorboards creak with laughter, and every window glows warm and gold.',
+  'Walking home under the stars, the friends hear the house whisper one more time: “Goodnight, {name}. Please come back soon.” “We will,” {name} promises. Goodnight, house.',
+];
+
+/** Ages 6-7 at the middle level and ages 8-9 at the easiest share these words. */
+const sixToSevenHarder: PageTexts = [
+  'Deep in the glowing woods stands an old crooked house with a pointy roof and ivy climbing up its walls. Every evening, when {name}, Lumi the fox and Dream the bunny walk past, it whispers their names: “{name}… Lumi… Dream…”',
+  'Tonight, curiosity wins. The three friends climb the mossy steps, and before they can even knock, the front door swings open all by itself. Creeeeak. “Hello?” calls {name}. “Is anybody home?”',
+  'Inside, candles flicker along the hallway, and dust sparkles in their light like tiny stars. Old paintings hang on every wall. As the friends tiptoe past, the painted cat in the biggest picture blinks. Then it winks, very slowly!',
+  'Tap. Tap. Tap. Something is tapping upstairs. Dream holds {name}’s hand very tight, and her ears flatten. Lumi’s tail glows a little brighter, like a night-light. “Let’s go and see,” whispers {name}. “Together.”',
+  'Up the creaky staircase they climb, one step at a time. Creak. Creak. Creak. The tapping gets louder and louder. Tap, tap, tap. Then, just as they reach the very top step, it stops.',
+  'At the top of the stairs floats a tiny ghost, as round and soft as a dumpling, holding a chipped teacup. “Oh! H-hello,” it whispers, blushing pale pink. “I’m Whisp. I’m sorry. I’m much too shy to talk out loud.”',
+  '“You see, the house is lonely,” Whisp explains. “No one has visited for a hundred years, and an empty house gets very quiet and very sad. So I whispered your names, and tapped, and hoped you’d come in.”',
+  'So the friends stay for tea. The kettle tips itself and pours. Cookies float over on little flowered plates. Even the paintings lean out of their frames to listen, and the painted cat asks for milk.',
+  'They tell jokes and stories until Whisp giggles out loud for the very first time. Then the house giggles too: its shutters flap, its floorboards creak with laughter, and every window glows warm and gold.',
+  'Walking home under the stars, the friends hear the house whisper one last time: “Goodnight, {name}. Please come back soon.” “We will,” {name} promises, and means it. Behind them, the windows twinkle goodnight.',
+];
+
+export default {
+  id: 'house-that-whispered',
+  title: 'The House That Whispered',
+  mood: 'bedtime',
+  blurb:
+    'An old crooked house in the woods whispers your name every evening. Inside, paintings blink and something taps upstairs, and it turns out to be the shyest little ghost.',
+  lesson:
+    'Something that seems spooky might just be lonely, and kindness can turn whispers into laughter.',
+  artStyle:
+    'Glowing, richly painted enchanted-forest picture-book art: tall mossy trees in deep teal and emerald, soft beams of turquoise light, golden fireflies and sparkles drifting everywhere, a cozy crooked storybook house with a pointy roof, ivy and warm glowing arched windows; tiny round friendly ghosts like soft white dumplings with rosy cheeks; inside, warm candlelight, old gold-framed paintings with friendly faces, flowered teacups. Lumi is a small orange fox with a softly glowing tail, Dream a white bunny. Magical, cozy, gently mysterious, never scary.',
+  scenes: [
+    'Dusk in a glowing teal forest: the child, Lumi the orange fox and Dream the white bunny walk past an old crooked house with warm windows; soft swirly whisper lines float from its door.',
+    'The three friends on the mossy front steps as the door swings open by itself, warm candlelight spilling out; fireflies drift around them.',
+    'A candlelit hallway lined with old gold-framed paintings; the painted cat in the biggest frame winks at the friends as they tiptoe past.',
+    'At the bottom of a creaky staircase: Dream holds the child’s hand tightly, ears down; Lumi’s tail glows brighter; little “tap tap” marks drift down from above.',
+    'The friends climbing the winding staircase step by step, candle shadows on the walls; the landing above glows softly.',
+    'At the top of the stairs: a tiny round ghost like a soft dumpling with rosy cheeks, holding a chipped teacup, blushing shyly; the friends smile up at it.',
+    'Whisp the little ghost explaining, eyes downcast; the friends sit on a faded rug listening; the house’s walls and windows look gently sad.',
+    'A cozy tea party: a kettle pouring by itself, cookies floating on flowered plates, paintings leaning out of their frames to listen, the painted cat holding a saucer of milk.',
+    'Everyone laughing: Whisp giggling, shutters flapping happily, every window glowing warm gold; sparkles fill the room.',
+    'The friends walk home under the stars along a forest path; behind them, the crooked house glows warmly, little whisper swirls saying goodnight.',
+  ],
+  text: {
+    '2-3': {
+      simple: [
+        'A crooked house. “{name}…”',
+        'Creak! The door opens.',
+        'The picture cat winks!',
+        'Tap, tap, tap!',
+        'Up, up the stairs.',
+        'A tiny ghost! Hello!',
+        'The house is lonely.',
+        'Tea time!',
+        'Ha ha ha! Happy house!',
+        'Goodnight, house. Goodnight, {name}.',
+      ],
+      harder: [
+        'An old house in the woods whispers, “{name}!”',
+        'The friends go in. Creak goes the door.',
+        'A cat in a picture winks at them!',
+        'Tap, tap, tap. Something is upstairs.',
+        'Up the creaky stairs they go. Creak, creak!',
+        'It’s a tiny ghost named Whisp. He is shy.',
+        '“The house is lonely,” Whisp whispers.',
+        'The friends stay for tea and cookies.',
+        'Everyone laughs. Now the house is happy!',
+        '“Come back soon,” says the house. Goodnight!',
+      ],
+      challenging: [
+        'An old crooked house in the woods whispers, “{name}… Lumi… Dream…”',
+        'The friends walk up the steps. Creak! The door opens all by itself.',
+        'Inside, candles flicker. A cat in a painting blinks and winks!',
+        'Tap, tap, tap. Something is tapping upstairs. Dream holds {name}’s hand.',
+        'Up the creaky stairs they go. Creak, creak. Then the tapping stops.',
+        'A tiny round ghost is at the top. “Hello,” he whispers. “I’m Whisp.”',
+        '“The house is lonely,” says Whisp. “Nobody comes to visit.”',
+        'So the friends stay for tea. The kettle pours all by itself!',
+        'They tell jokes. Whisp giggles. The whole house laughs and glows.',
+        '“Come back soon, {name},” whispers the house. “We will. Goodnight!”',
+      ],
+    },
+    '4-5': {
+      simple: [
+        'An old crooked house in the woods whispers their names: “{name}… Lumi… Dream…”',
+        'Tonight, the friends climb the steps. Creak! The door opens all by itself.',
+        'Inside, candles flicker. A cat in an old painting blinks, and then it winks!',
+        'Tap, tap, tap! Something is upstairs. Dream holds {name}’s hand tight.',
+        'Up the creaky stairs they go, one step at a time. Then the tapping stops.',
+        'At the top floats a tiny ghost holding a teacup. “Hello,” he whispers. “I’m Whisp.”',
+        '“The house is lonely,” says Whisp. “No one has visited for a hundred years.”',
+        'So the friends stay for tea. The kettle pours itself, and cookies float over.',
+        'They tell jokes. Whisp giggles, and the whole house laughs and glows gold.',
+        '“Come back soon, {name},” the house whispers. “We will,” says {name}. Goodnight!',
+      ],
+      harder: [
+        'Deep in the woods, an old crooked house whispers their names every evening: “{name}… Lumi… Dream…”',
+        'Tonight, the three friends climb the mossy steps. Creeeak! The front door opens all by itself.',
+        'Inside, candles flicker along the hall. A painted cat in a big picture blinks at them. Then it winks!',
+        'Tap, tap, tap! Something is tapping upstairs. Dream holds {name}’s hand tight, and Lumi’s tail glows.',
+        'Up the creaky staircase they go, one step at a time. Creak, creak, creak. Then the tapping stops.',
+        'At the top floats a tiny ghost, round as a dumpling. “H-hello,” he whispers. “I’m Whisp. I’m very shy.”',
+        '“The house is lonely,” Whisp explains. “No one has visited for a hundred years, so I whispered to you.”',
+        'So the friends stay for tea. The kettle pours itself, cookies float over, and the paintings lean in to listen.',
+        'They tell jokes and stories. Whisp giggles, the shutters flap, and every window in the house glows gold.',
+        'Walking home under the stars, they hear the house whisper, “Goodnight, {name}. Come back soon.” And they will.',
+      ],
+      challenging: fourToFiveChallenging,
+    },
+    '6-7': {
+      simple: fourToFiveChallenging,
+      harder: sixToSevenHarder,
+      challenging: [
+        'Deep in the glowing woods stands an old crooked house with a pointy roof, a wonky chimney and ivy climbing all the way up its walls. Every evening, when {name}, Lumi the fox and Dream the bunny walk past on their way home, it whispers their names: “{name}… Lumi… Dream…”',
+        'Tonight, curiosity wins. The three friends climb the mossy steps, and before they can even lift the heavy knocker, the front door swings open all by itself. Creeeeak. “Hello?” calls {name}, peeking inside. “Is anybody home?”',
+        'Inside, candles flicker along the hallway, and dust sparkles in their light like tiny floating stars. Old paintings in golden frames hang on every wall. As the friends tiptoe past, the painted cat in the very biggest picture blinks. Then it winks, very slowly, as if it knows a secret!',
+        'Tap. Tap. Tap. Something is tapping upstairs. Dream holds {name}’s hand very tight, and her long ears flatten against her back. Lumi’s tail glows a little brighter, like a night-light. “Let’s go and see,” whispers {name}. “Together, and slowly.”',
+        'Up the creaky staircase they climb, one careful step at a time. Creak. Creak. Creak. The tapping gets louder and louder, until it seems to be right above their heads. Tap, tap, tap. Then, just as they reach the very top step, it stops.',
+        'At the top of the stairs floats a tiny ghost, as round and soft as a dumpling, holding a chipped teacup with both little hands. “Oh! H-hello,” it whispers, blushing a pale shade of pink. “I’m Whisp. I’m sorry. I’m much too shy to talk out loud, so I whisper instead.”',
+        '“You see, the house is lonely,” Whisp explains. “No one has visited for a hundred years, and an empty house gets very quiet and very sad. So I whispered your names, and tapped on the floor, and hoped and hoped that you would come in.”',
+        'So the friends stay for tea. The kettle tips itself and pours, steaming and fragrant. Cookies float over on little flowered plates. Even the paintings lean out of their frames to listen, and the painted cat politely asks for a saucer of milk.',
+        'They tell jokes and stories until Whisp giggles out loud for the very first time. Then the house giggles too: its shutters flap like clapping hands, its floorboards creak with laughter, its chimney puffs a happy smoke ring, and every window glows warm and gold.',
+        'Walking home under the stars, the friends hear the house whisper one last time: “Goodnight, {name}. Please come back soon.” “We will,” {name} promises, and really means it. Behind them, in the dark woods, every window of the crooked house twinkles goodnight.',
+      ],
+    },
+    '8-9': {
+      simple: sixToSevenHarder,
+      harder: [
+        'Deep in the glowing woods stands an old crooked house with a pointy roof, a wonky chimney and ivy creeping up its walls. Every evening, as {name}, Lumi the fox and Dream the bunny pass by on their way home, it whispers their names: “{name}… Lumi… Dream…”',
+        'Tonight, curiosity wins. The three friends climb the mossy steps, and before they can even lift the heavy knocker, the front door swings open on its own. Creeeeak. “Hello?” calls {name}, peering into the dim hallway. “Is anybody home?”',
+        'Inside, candles flicker along the hallway, and dust glitters in their light like tiny floating stars. Old paintings in golden frames line every wall. As the friends tiptoe past, the painted cat in the grandest picture blinks. Then it winks, very slowly, as if it knows a secret.',
+        'Tap. Tap. Tap. Something is tapping upstairs. Dream grips {name}’s hand, her long ears flattening. Lumi’s tail glows a little brighter, like a night-light. “Let’s go and see,” whispers {name}. “Together, and slowly.”',
+        'Up the creaky staircase they climb, one careful step at a time. Creak. Creak. Creak. The tapping grows louder until it seems to come from right above their heads. Tap, tap, tap. Then, just as they reach the top step, it stops.',
+        'At the top of the stairs floats a tiny ghost, as round and soft as a dumpling, clutching a chipped teacup in both hands. “Oh! H-hello,” it whispers, blushing pale pink. “I’m Whisp. I’m sorry. I’m far too shy to speak out loud, so I whisper instead.”',
+        '“You see, the house is lonely,” Whisp explains. “No one has visited for a hundred years, and an empty house grows very quiet and very sad. So I whispered your names, and tapped on the floor, and hoped you might come in.”',
+        'So the friends stay for tea. The kettle tips itself and pours, steaming and fragrant. Cookies drift over on little flowered plates. Even the paintings lean out of their frames to listen, and the painted cat politely requests a saucer of milk.',
+        'They swap jokes and stories until Whisp giggles out loud for the very first time. Then the house giggles too: its shutters flap like clapping hands, its floorboards creak with laughter, and every window glows warm and gold.',
+        'Walking home beneath the stars, the friends hear the house whisper once more: “Goodnight, {name}. Please come back soon.” “We will,” {name} promises, meaning every word. Behind them, every window of the crooked house twinkles goodnight.',
+      ],
+      challenging: [
+        'Deep in the glowing woods stands an old crooked house with a pointy roof, a wonky chimney and ivy creeping all the way up its walls. Every evening, as {name}, Lumi the fox and Dream the bunny pass by on their way home, it whispers their names into the twilight: “{name}… Lumi… Dream…”',
+        'Tonight, curiosity finally wins. The three friends climb the mossy steps, and before they can even lift the heavy brass knocker, the front door swings open on its own. Creeeeak. “Hello?” calls {name}, peering into the dim, candlelit hallway. “Is anybody home?”',
+        'Inside, candles flicker along the hallway, and dust glitters in their light like tiny floating stars. Old paintings in heavy golden frames line every wall: duchesses, ducks and one very serious turnip. As the friends tiptoe past, the painted cat in the grandest picture blinks. Then it winks, very slowly, as if it knows a secret.',
+        'Tap. Tap. Tap. Something is tapping upstairs. Dream grips {name}’s hand, her long ears flattening against her back. Lumi’s tail glows a little brighter, like a night-light in a dark hallway. “Let’s go and see,” whispers {name}, more bravely than {name} feels. “Together, and slowly.”',
+        'Up the creaky staircase they climb, one careful step at a time. Creak. Creak. Creak. The tapping grows louder and louder until it seems to come from right above their heads. Tap, tap, tap. Then, just as they reach the very top step, it stops completely.',
+        'At the top of the stairs floats a tiny ghost, as round and soft as a dumpling, clutching a chipped teacup in both little hands. “Oh! H-hello,” it whispers, blushing pale pink from top to bottom. “I’m Whisp. I’m terribly sorry. I’m far too shy to speak out loud, so I whisper instead.”',
+        '“You see, the house is lonely,” Whisp explains, gazing at the faded wallpaper. “No one has visited for a hundred years, and an empty house grows very quiet and very sad. So I whispered your names, and tapped on the floor, and hoped with all my might that you might come in.”',
+        'So the friends stay for tea. The kettle tips itself and pours, steaming and smelling of honey and lavender. Cookies drift over on little flowered plates. Even the paintings lean out of their frames to listen, and the painted cat politely requests a saucer of milk, with a splash of cream if it isn’t too much trouble.',
+        'They swap jokes and stories until Whisp giggles out loud for the very first time in a hundred years. Then the house giggles too: its shutters flap like clapping hands, its floorboards creak with laughter, its chimney puffs a happy smoke ring, and every single window glows warm and gold.',
+        'Walking home beneath the stars, the friends hear the house whisper once more: “Goodnight, {name}. Please come back soon.” “We will,” {name} promises, meaning every word. Behind them, deep in the sleepy woods, every window of the crooked house twinkles goodnight, and for the first time in a long while, it doesn’t feel lonely at all.',
+      ],
+    },
+  },
+  choices: [
+    {
+      afterPage: 4,
+      ask: 'How should {name} go up the stairs: tiptoeing very slowly, or calling out, “Hello up there?”',
+      options: [
+        {
+          icon: '🤫',
+          label: 'Tiptoe slowly',
+          line: '{name} tiptoes, so quietly that even the mice don’t hear.',
+        },
+        {
+          icon: '👋',
+          label: 'Call “Hello?”',
+          line: '“Hello up there?” {name} calls in a friendly voice. Something squeaks in surprise.',
+        },
+      ],
+    },
+    {
+      afterPage: 8,
+      ask: 'What should {name} share at the tea party: a silly joke, or a little song?',
+      options: [
+        {
+          icon: '😆',
+          label: 'A silly joke',
+          line: '{name} tells a joke about a cookie that fell asleep and became a sleepy crumb.',
+        },
+        {
+          icon: '🎵',
+          label: 'A little song',
+          line: '{name} sings a little song, and the teacups clink along in time.',
+        },
+      ],
+    },
+  ],
+} satisfies StarterStory;
