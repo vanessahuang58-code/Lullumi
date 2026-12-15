@@ -29,6 +29,7 @@ import lighthouseThatHummed from './lighthouse-that-hummed';
 import lionAndMouse from './lion-and-mouse';
 import littleLampDiwali from './little-lamp-diwali';
 import lostBabyPenguin from './lost-baby-penguin';
+import lunaAndTheMissingEcho from './luna-and-the-missing-echo';
 import lunarNewYearDragon from './lunar-new-year-dragon';
 import mapThatDrewItself from './map-that-drew-itself';
 import mermaidWhoLostHerVoice from './mermaid-who-lost-her-voice';
@@ -125,6 +126,7 @@ export const starterStories: readonly StarterStory[] = [
   tallestTreeInTheWorld,
   pirateShipInTheBathtub,
   jungleDrumMystery,
+  lunaAndTheMissingEcho,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
