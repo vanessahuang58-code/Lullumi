@@ -53,6 +53,7 @@ import sheepWhoWouldntBeCounted from './sheep-who-wouldnt-be-counted';
 import shoppingCartThatWouldntStop from './shopping-cart-that-wouldnt-stop';
 import sleepySnowGlobe from './sleepy-snow-globe';
 import slowestBoatInTheWorld from './slowest-boat-in-the-world';
+import snowmanWhoWantedToSeeSummer from './snowman-who-wanted-to-see-summer';
 import sockMonsterWhoWantedAPair from './sock-monster-who-wanted-a-pair';
 import starSeeds from './star-seeds';
 import starWhoCouldntFallAsleep from './star-who-couldnt-fall-asleep';
@@ -139,6 +140,7 @@ export const starterStories: readonly StarterStory[] = [
   grumpyStormInDreamsTeacup,
   crayonWhoColoredOutsideTheLines,
   bearWhoWouldntShareTheSwing,
+  snowmanWhoWantedToSeeSummer,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
