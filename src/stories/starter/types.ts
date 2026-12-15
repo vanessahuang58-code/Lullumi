@@ -14,6 +14,7 @@ export const genres = {
   adventure: 'Big Adventures',
   feelings: 'Friends and Feelings',
   seasons: 'Holidays and Seasons',
+  learn: 'Learn and Discover',
 } as const;
 
 export type Genre = keyof typeof genres;
