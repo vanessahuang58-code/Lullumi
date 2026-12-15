@@ -43,6 +43,7 @@ import pancakeMountain from './pancake-mountain';
 import penguinWhoWantedToBeAFlamingo from './penguin-who-wanted-to-be-a-flamingo';
 import pillowFortThatFloatedAway from './pillow-fort-that-floated-away';
 import pirateShipInTheBathtub from './pirate-ship-in-the-bathtub';
+import porcupineWhoWantedAHug from './porcupine-who-wanted-a-hug';
 import robotWhoCouldntFollowInstructions from './robot-who-couldnt-follow-instructions';
 import secretGardenKingdom from './secret-garden-kingdom';
 import sheepWhoWouldntBeCounted from './sheep-who-wouldnt-be-counted';
@@ -129,6 +130,7 @@ export const starterStories: readonly StarterStory[] = [
   jungleDrumMystery,
   lunaAndTheMissingEcho,
   deepSeaTeacupSubmarine,
+  porcupineWhoWantedAHug,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
