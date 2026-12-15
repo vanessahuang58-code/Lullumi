@@ -26,6 +26,7 @@ import hauntedHousePumpkinStreet from './haunted-house-pumpkin-street';
 import hedgehogWhoCarriedEverything from './hedgehog-who-carried-everything';
 import houseThatWhispered from './house-that-whispered';
 import jungleDrumMystery from './jungle-drum-mystery';
+import kindnessValentines from './kindness-valentines';
 import kingdomInsideARaindrop from './kingdom-inside-a-raindrop';
 import lanternThatWouldntLetGo from './lantern-that-wouldnt-let-go';
 import leafWhoDidntWantToFall from './leaf-who-didnt-want-to-fall';
@@ -149,6 +150,7 @@ export const starterStories: readonly StarterStory[] = [
   seedWhoWasScaredToGrow,
   sandcastleThatWantedToSwim,
   mooncakeAndTheJadeRabbit,
+  kindnessValentines,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
