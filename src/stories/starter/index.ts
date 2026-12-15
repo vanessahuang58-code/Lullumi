@@ -33,6 +33,7 @@ import giantCarrotTugOfWar from './giant-carrot-tug-of-war';
 import glassFlowerGarden from './glass-flower-garden';
 import goatWhoAteTheMayorsHat from './goat-who-ate-the-mayors-hat';
 import goodnightQuilt from './goodnight-quilt';
+import greatDinosaurFossilHunt from './great-dinosaur-fossil-hunt';
 import greatJellyWobble from './great-jelly-wobble';
 import greatSpaghettiEscape from './great-spaghetti-escape';
 import grumpyStormInDreamsTeacup from './grumpy-storm-in-dreams-teacup';
@@ -219,6 +220,7 @@ export const starterStories: readonly StarterStory[] = [
   camelAndTheMovingOasis,
   secretTunnelUnderTheGarden,
   toyTrainToToyboxKingdom,
+  greatDinosaurFossilHunt,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
