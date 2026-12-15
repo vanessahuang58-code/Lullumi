@@ -10,6 +10,7 @@ import camelAndTheMovingOasis from './camel-and-the-moving-oasis';
 import captainWhiskers from './captain-whiskers';
 import cardboardRocket from './cardboard-rocket';
 import carnivalAfterMidnight from './carnival-after-midnight';
+import chameleonWhoFeltEveryColor from './chameleon-who-felt-every-color';
 import christmasStar from './christmas-star';
 import cinderella from './cinderella';
 import clockThatRanBackwards from './clock-that-ran-backwards';
@@ -261,6 +262,7 @@ export const starterStories: readonly StarterStory[] = [
   fibThatGrewALongTail,
   tummyButterflies,
   mistakeMuseum,
+  chameleonWhoFeltEveryColor,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
