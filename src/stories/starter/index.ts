@@ -93,6 +93,7 @@ import upsideDownDay from './upside-down-day';
 import veryPoliteVolcano from './very-polite-volcano';
 import wellOfTinyWishes from './well-of-tiny-wishes';
 import whaleWithTheHiccups from './whale-with-the-hiccups';
+import windWhoCollectedWhistles from './wind-who-collected-whistles';
 import wizardsRunawayHat from './wizards-runaway-hat';
 import type { AgeGroup, ReadingLevel, StarterStory } from './types';
 
@@ -201,6 +202,7 @@ export const starterStories: readonly StarterStory[] = [
   seashellThatHeldTheSea,
   rainbowWhoLostHerColors,
   glassFlowerGarden,
+  windWhoCollectedWhistles,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
