@@ -10,6 +10,7 @@ import easterEggMystery from './easter-egg-mystery';
 import forestThatForgotToGlow from './forest-that-forgot-to-glow';
 import halloweenCostumeCameAlive from './halloween-costume-came-alive';
 import hauntedHousePumpkinStreet from './haunted-house-pumpkin-street';
+import hedgehogWhoCarriedEverything from './hedgehog-who-carried-everything';
 import houseThatWhispered from './house-that-whispered';
 import libraryOfLostYawns from './library-of-lost-yawns';
 import lionAndMouse from './lion-and-mouse';
@@ -57,6 +58,7 @@ export const starterStories: readonly StarterStory[] = [
   houseThatWhispered,
   slowestBoatInTheWorld,
   cloudThatFollowedLumi,
+  hedgehogWhoCarriedEverything,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
