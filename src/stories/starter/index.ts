@@ -33,6 +33,7 @@ import slowestBoatInTheWorld from './slowest-boat-in-the-world';
 import sockMonsterWhoWantedAPair from './sock-monster-who-wanted-a-pair';
 import teapotWhoCouldntStopSinging from './teapot-who-couldnt-stop-singing';
 import tortoiseAndHare from './tortoise-and-hare';
+import veryPoliteVolcano from './very-polite-volcano';
 import whaleWithTheHiccups from './whale-with-the-hiccups';
 import type { AgeGroup, ReadingLevel, StarterStory } from './types';
 
@@ -81,6 +82,7 @@ export const starterStories: readonly StarterStory[] = [
   elephantWhoSneezedGlitter,
   shoppingCartThatWouldntStop,
   teapotWhoCouldntStopSinging,
+  veryPoliteVolcano,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
