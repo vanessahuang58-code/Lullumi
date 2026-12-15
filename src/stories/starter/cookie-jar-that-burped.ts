@@ -130,17 +130,17 @@ export default {
   choices: [
     {
       afterPage: 1,
-      ask: 'What should {name} put in the cookies: chocolate chips, or rainbow sprinkles?',
+      ask: 'What shape should {name} make the cookies: stars, or hearts?',
       options: [
         {
-          icon: '🍫',
-          label: 'Chocolate chips',
-          line: '{name} stirs in a big handful of chocolate chips, and sneaks one into {name}’s mouth too.',
+          icon: '⭐',
+          label: 'Stars',
+          line: '{name} cuts out star cookies. One comes out wonky, so Lumi eats it right away.',
         },
         {
-          icon: '🌈',
-          label: 'Rainbow sprinkles',
-          line: '{name} adds rainbow sprinkles, so the cookies look like little party hats.',
+          icon: '❤️',
+          label: 'Hearts',
+          line: '{name} cuts out heart cookies, and makes an extra-big one just for Grandma.',
         },
       ],
     },
