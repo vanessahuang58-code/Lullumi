@@ -3,6 +3,7 @@ import captainWhiskers from './captain-whiskers';
 import christmasStar from './christmas-star';
 import cinderella from './cinderella';
 import collectedClouds from './collected-clouds';
+import dinosaurUnderTheBed from './dinosaur-under-the-bed';
 import dinosaurWhoAteTheHomework from './dinosaur-who-ate-the-homework';
 import easterEggMystery from './easter-egg-mystery';
 import forestThatForgotToGlow from './forest-that-forgot-to-glow';
@@ -15,6 +16,7 @@ import lunarNewYearDragon from './lunar-new-year-dragon';
 import mermaidWhoLostHerVoice from './mermaid-who-lost-her-voice';
 import moonWhoLostHerSlippers from './moon-who-lost-her-slippers';
 import nightTheStarsFellDown from './night-the-stars-fell-down';
+import pancakeMountain from './pancake-mountain';
 import penguinWhoWantedToBeAFlamingo from './penguin-who-wanted-to-be-a-flamingo';
 import robotWhoCouldntFollowInstructions from './robot-who-couldnt-follow-instructions';
 import secretGardenKingdom from './secret-garden-kingdom';
@@ -47,6 +49,8 @@ export const starterStories: readonly StarterStory[] = [
   libraryOfLostYawns,
   whaleWithTheHiccups,
   sockMonsterWhoWantedAPair,
+  dinosaurUnderTheBed,
+  pancakeMountain,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
