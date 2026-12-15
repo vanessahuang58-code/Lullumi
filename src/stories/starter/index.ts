@@ -55,6 +55,7 @@ import leafWhoDidntWantToFall from './leaf-who-didnt-want-to-fall';
 import libraryOfLostYawns from './library-of-lost-yawns';
 import lighthouseThatHummed from './lighthouse-that-hummed';
 import lionAndMouse from './lion-and-mouse';
+import lionWhoHatedLosing from './lion-who-hated-losing';
 import littleLampDiwali from './little-lamp-diwali';
 import lostBabyPenguin from './lost-baby-penguin';
 import lostCityOfTheAnts from './lost-city-of-the-ants';
@@ -225,6 +226,7 @@ export const starterStories: readonly StarterStory[] = [
   greatDinosaurFossilHunt,
   islandThatWasATurtle,
   giraffeWhoFeltTooTall,
+  lionWhoHatedLosing,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
