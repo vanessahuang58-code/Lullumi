@@ -32,6 +32,7 @@ export default {
   id: 'lantern-that-wouldnt-let-go',
   title: 'The Lantern That Wouldn’t Let Go',
   mood: 'bedtime',
+  genre: 'feelings',
   blurb:
     'Lumi carries an old lantern from Grandmother Owl everywhere, even to bath time. When it cracks, you help Lumi find out where memories really live.',
   lesson:

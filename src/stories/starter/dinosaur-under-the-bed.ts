@@ -32,6 +32,7 @@ export default {
   id: 'dinosaur-under-the-bed',
   title: 'The Dinosaur Under the Bed',
   mood: 'bedtime',
+  genre: 'funny',
   blurb:
     'There’s a dinosaur under the bed, and he’s more scared than anyone. A firefly night-light goes wonderfully wrong, and the whole bedroom starts to glow.',
   lesson: 'Being scared doesn’t make you any less brave.',

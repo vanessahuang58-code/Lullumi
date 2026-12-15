@@ -32,6 +32,7 @@ export default {
   id: 'slowest-boat-in-the-world',
   title: 'The Slowest Boat in the World',
   mood: 'bedtime',
+  genre: 'sleepy',
   blurb:
     'Your little wooden boat is the slowest one in the Lantern Boat Race. Lumi wants to win, but going slow means you see the glowing river, and the friend who needs help.',
   lesson:

@@ -32,6 +32,7 @@ export default {
   id: 'house-that-whispered',
   title: 'The House That Whispered',
   mood: 'bedtime',
+  genre: 'magic',
   blurb:
     'An old crooked house in the woods whispers your name every evening. Inside, paintings blink and something taps upstairs, and it turns out to be the shyest little ghost.',
   lesson:

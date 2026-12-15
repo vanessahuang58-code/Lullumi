@@ -32,6 +32,7 @@ export default {
   id: 'cloud-that-followed-lumi',
   title: 'The Cloud That Followed Lumi',
   mood: 'bedtime',
+  genre: 'feelings',
   blurb:
     'A little gray rain cloud is following Lumi the fox everywhere. Running and hiding only make it bigger, so you and Dream find out what is really wrong.',
   lesson:

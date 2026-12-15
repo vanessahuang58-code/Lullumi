@@ -31,7 +31,15 @@ import tortoiseAndHare from './tortoise-and-hare';
 import whaleWithTheHiccups from './whale-with-the-hiccups';
 import type { AgeGroup, ReadingLevel, StarterStory } from './types';
 
-export type { AgeGroup, ChoiceMoment, ChoiceOption, ReadingLevel, StarterStory } from './types';
+export { genres } from './types';
+export type {
+  AgeGroup,
+  ChoiceMoment,
+  ChoiceOption,
+  Genre,
+  ReadingLevel,
+  StarterStory,
+} from './types';
 
 /** The starter stories a parent picks from, in shelf order; bonus classics last. */
 export const starterStories: readonly StarterStory[] = [

@@ -32,6 +32,7 @@ export default {
   id: 'pancake-mountain',
   title: 'The Pancake Mountain',
   mood: 'daytime',
+  genre: 'funny',
   blurb:
     'Dream the bunny only wanted one pancake, but the batter won’t stop growing. Soon it’s a buttery mountain to slide down, and it’s leaning toward the village.',
   lesson: 'Big problems feel smaller when everyone helps.',

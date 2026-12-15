@@ -32,6 +32,7 @@ export default {
   id: 'carnival-after-midnight',
   title: 'The Carnival After Midnight',
   mood: 'bedtime',
+  genre: 'magic',
   blurb:
     'When the midnight bell rings, the sleepy old carnival on the hill lights up all by itself. Someone is running the rides, and it turns out to be a lonely little puppet who wants a friend.',
   lesson:

@@ -32,6 +32,7 @@ export default {
   id: 'hedgehog-who-carried-everything',
   title: 'The Hedgehog Who Carried Everything',
   mood: 'daytime',
+  genre: 'feelings',
   blurb:
     'Bramble the hedgehog carries a giant backpack full of rocks, broken umbrellas and one lonely roller skate. When a storm makes it too heavy, you help Bramble decide what to keep.',
   lesson: 'It’s easier when you don’t carry everything alone, and asking for help is brave.',
