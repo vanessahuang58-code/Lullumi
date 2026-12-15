@@ -20,6 +20,7 @@ import dinosaurWhoAteTheHomework from './dinosaur-who-ate-the-homework';
 import easterEggMystery from './easter-egg-mystery';
 import elephantWhoSneezedGlitter from './elephant-who-sneezed-glitter';
 import forestThatForgotToGlow from './forest-that-forgot-to-glow';
+import giantCarrotTugOfWar from './giant-carrot-tug-of-war';
 import greatJellyWobble from './great-jelly-wobble';
 import greatSpaghettiEscape from './great-spaghetti-escape';
 import grumpyStormInDreamsTeacup from './grumpy-storm-in-dreams-teacup';
@@ -163,6 +164,7 @@ export const starterStories: readonly StarterStory[] = [
   dayTheShoesWalkedAway,
   hiccupingHotAirBalloon,
   haircutThatGrewAGarden,
+  giantCarrotTugOfWar,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
