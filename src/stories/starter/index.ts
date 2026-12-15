@@ -11,6 +11,7 @@ import clockThatRanBackwards from './clock-that-ran-backwards';
 import cloudThatFollowedLumi from './cloud-that-followed-lumi';
 import collectedClouds from './collected-clouds';
 import dayGravityTookANap from './day-gravity-took-a-nap';
+import deepSeaTeacupSubmarine from './deep-sea-teacup-submarine';
 import dinosaurUnderTheBed from './dinosaur-under-the-bed';
 import dinosaurWhoAteTheHomework from './dinosaur-who-ate-the-homework';
 import easterEggMystery from './easter-egg-mystery';
@@ -127,6 +128,7 @@ export const starterStories: readonly StarterStory[] = [
   pirateShipInTheBathtub,
   jungleDrumMystery,
   lunaAndTheMissingEcho,
+  deepSeaTeacupSubmarine,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
