@@ -24,6 +24,7 @@ import littleLampDiwali from './little-lamp-diwali';
 import lunarNewYearDragon from './lunar-new-year-dragon';
 import mermaidWhoLostHerVoice from './mermaid-who-lost-her-voice';
 import moonWhoLostHerSlippers from './moon-who-lost-her-slippers';
+import moonmothsLostLullaby from './moonmoths-lost-lullaby';
 import nightTheStarsFellDown from './night-the-stars-fell-down';
 import pancakeMountain from './pancake-mountain';
 import penguinWhoWantedToBeAFlamingo from './penguin-who-wanted-to-be-a-flamingo';
@@ -87,6 +88,7 @@ export const starterStories: readonly StarterStory[] = [
   veryPoliteVolcano,
   birthdayBalloonThatGrew,
   starWhoCouldntFallAsleep,
+  moonmothsLostLullaby,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
