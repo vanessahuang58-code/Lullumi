@@ -28,6 +28,7 @@ import fireflyLanternWalk from './firefly-lantern-walk';
 import forestThatForgotToGlow from './forest-that-forgot-to-glow';
 import fridgeThatSnowed from './fridge-that-snowed';
 import giantCarrotTugOfWar from './giant-carrot-tug-of-war';
+import glassFlowerGarden from './glass-flower-garden';
 import goatWhoAteTheMayorsHat from './goat-who-ate-the-mayors-hat';
 import goodnightQuilt from './goodnight-quilt';
 import greatJellyWobble from './great-jelly-wobble';
@@ -199,6 +200,7 @@ export const starterStories: readonly StarterStory[] = [
   wizardsRunawayHat,
   seashellThatHeldTheSea,
   rainbowWhoLostHerColors,
+  glassFlowerGarden,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
