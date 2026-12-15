@@ -21,6 +21,7 @@ import pancakeMountain from './pancake-mountain';
 import penguinWhoWantedToBeAFlamingo from './penguin-who-wanted-to-be-a-flamingo';
 import robotWhoCouldntFollowInstructions from './robot-who-couldnt-follow-instructions';
 import secretGardenKingdom from './secret-garden-kingdom';
+import slowestBoatInTheWorld from './slowest-boat-in-the-world';
 import sockMonsterWhoWantedAPair from './sock-monster-who-wanted-a-pair';
 import tortoiseAndHare from './tortoise-and-hare';
 import whaleWithTheHiccups from './whale-with-the-hiccups';
@@ -53,6 +54,7 @@ export const starterStories: readonly StarterStory[] = [
   dinosaurUnderTheBed,
   pancakeMountain,
   houseThatWhispered,
+  slowestBoatInTheWorld,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
