@@ -20,6 +20,7 @@ import hedgehogWhoCarriedEverything from './hedgehog-who-carried-everything';
 import houseThatWhispered from './house-that-whispered';
 import lanternThatWouldntLetGo from './lantern-that-wouldnt-let-go';
 import libraryOfLostYawns from './library-of-lost-yawns';
+import lighthouseThatHummed from './lighthouse-that-hummed';
 import lionAndMouse from './lion-and-mouse';
 import littleLampDiwali from './little-lamp-diwali';
 import lunarNewYearDragon from './lunar-new-year-dragon';
@@ -99,6 +100,7 @@ export const starterStories: readonly StarterStory[] = [
   sheepWhoWouldntBeCounted,
   sleepySnowGlobe,
   blanketMadeOfNightSky,
+  lighthouseThatHummed,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
