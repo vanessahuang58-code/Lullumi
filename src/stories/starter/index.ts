@@ -1,5 +1,6 @@
 import birthdayCakeThatRanAway from './birthday-cake-that-ran-away';
 import captainWhiskers from './captain-whiskers';
+import carnivalAfterMidnight from './carnival-after-midnight';
 import christmasStar from './christmas-star';
 import cinderella from './cinderella';
 import cloudThatFollowedLumi from './cloud-that-followed-lumi';
@@ -59,6 +60,7 @@ export const starterStories: readonly StarterStory[] = [
   slowestBoatInTheWorld,
   cloudThatFollowedLumi,
   hedgehogWhoCarriedEverything,
+  carnivalAfterMidnight,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
