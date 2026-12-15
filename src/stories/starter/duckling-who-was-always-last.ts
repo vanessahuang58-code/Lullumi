@@ -128,7 +128,7 @@ export default {
   },
   choices: [
     {
-      afterPage: 3,
+      afterPage: 4,
       ask: 'How should {name} cheer Daisy up: give her a gentle wing hug, or tell her a duck joke?',
       options: [
         {
