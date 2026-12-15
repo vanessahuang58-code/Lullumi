@@ -26,6 +26,7 @@ import dinosaurWhoAteTheHomework from './dinosaur-who-ate-the-homework';
 import dreamBoatOnTheMilkyWay from './dream-boat-on-the-milky-way';
 import dreidelThatSpunTooLong from './dreidel-that-spun-too-long';
 import ducklingWhoWasAlwaysLast from './duckling-who-was-always-last';
+import earthDayGarden from './earth-day-garden';
 import easterEggMystery from './easter-egg-mystery';
 import elephantWhoForgotToSaySorry from './elephant-who-forgot-to-say-sorry';
 import elephantWhoSneezedGlitter from './elephant-who-sneezed-glitter';
@@ -251,6 +252,7 @@ export const starterStories: readonly StarterStory[] = [
   reindeerAfraidOfHeights,
   holiColorCloud,
   breakfastInBedSurprise,
+  earthDayGarden,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
