@@ -115,6 +115,7 @@ import thankYouFeast from './thank-you-feast';
 import tigerTooShyToRoar from './tiger-too-shy-to-roar';
 import tortoiseAndHare from './tortoise-and-hare';
 import toyTrainToToyboxKingdom from './toy-train-to-toybox-kingdom';
+import tummyButterflies from './tummy-butterflies';
 import turtleWhoCarriedTheNight from './turtle-who-carried-the-night';
 import upsideDownDay from './upside-down-day';
 import veryPoliteVolcano from './very-polite-volcano';
@@ -257,6 +258,7 @@ export const starterStories: readonly StarterStory[] = [
   earthDayGarden,
   lanternThatWaitedForTheMoon,
   fibThatGrewALongTail,
+  tummyButterflies,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
