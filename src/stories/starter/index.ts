@@ -27,6 +27,7 @@ import forestThatForgotToGlow from './forest-that-forgot-to-glow';
 import fridgeThatSnowed from './fridge-that-snowed';
 import giantCarrotTugOfWar from './giant-carrot-tug-of-war';
 import goatWhoAteTheMayorsHat from './goat-who-ate-the-mayors-hat';
+import goodnightQuilt from './goodnight-quilt';
 import greatJellyWobble from './great-jelly-wobble';
 import greatSpaghettiEscape from './great-spaghetti-escape';
 import grumpyStormInDreamsTeacup from './grumpy-storm-in-dreams-teacup';
@@ -187,6 +188,7 @@ export const starterStories: readonly StarterStory[] = [
   fireflyLanternWalk,
   bearWhoCouldntHibernate,
   lullabyGarden,
+  goodnightQuilt,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
