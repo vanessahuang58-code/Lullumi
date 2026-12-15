@@ -81,6 +81,7 @@ import robotWhoCouldntFollowInstructions from './robot-who-couldnt-follow-instru
 import sandcastleThatWantedToSwim from './sandcastle-that-wanted-to-swim';
 import seashellThatHeldTheSea from './seashell-that-held-the-sea';
 import secretGardenKingdom from './secret-garden-kingdom';
+import secretTunnelUnderTheGarden from './secret-tunnel-under-the-garden';
 import seedWhoWasScaredToGrow from './seed-who-was-scared-to-grow';
 import sheepWhoWouldntBeCounted from './sheep-who-wouldnt-be-counted';
 import shoppingCartThatWouldntStop from './shopping-cart-that-wouldnt-stop';
@@ -215,6 +216,7 @@ export const starterStories: readonly StarterStory[] = [
   lostCityOfTheAnts,
   friendlyYetiOfFrostyPeak,
   camelAndTheMovingOasis,
+  secretTunnelUnderTheGarden,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
