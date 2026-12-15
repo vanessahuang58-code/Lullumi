@@ -3,6 +3,7 @@ import birthdayCakeThatRanAway from './birthday-cake-that-ran-away';
 import blanketMadeOfNightSky from './blanket-made-of-night-sky';
 import bubbleThatWouldntPop from './bubble-that-wouldnt-pop';
 import captainWhiskers from './captain-whiskers';
+import cardboardRocket from './cardboard-rocket';
 import carnivalAfterMidnight from './carnival-after-midnight';
 import christmasStar from './christmas-star';
 import cinderella from './cinderella';
@@ -115,6 +116,7 @@ export const starterStories: readonly StarterStory[] = [
   bubbleThatWouldntPop,
   clockThatRanBackwards,
   mapThatDrewItself,
+  cardboardRocket,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,

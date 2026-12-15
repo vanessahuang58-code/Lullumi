@@ -1,0 +1,198 @@
+import type { PageTexts, StarterStory } from './types';
+
+/** Ages 4-5 at the hardest level and ages 6-7 at the easiest share these words. */
+const fourToFiveChallenging: PageTexts = [
+  'A giant cardboard box arrives at {name}’s house. {name}, Lumi the fox and Dream the bunny turn it into a rocket, with paper-plate windows, shiny foil, and a colander for a space helmet.',
+  '“Three… two… one… BLAST OFF!” The box begins to rumble. It shakes. And whoooosh! It really flies, straight up past the treetops, past the clouds, into the sky!',
+  'Out in space, stars twinkle everywhere. Earth looks like a big blue marble. Inside the rocket, everything floats: crayons, cookies, even Dream’s ears float straight up!',
+  'Bump! They land on the moon. Everything is silver and quiet. When they jump, they bounce high, boing, boing. And beside a crater, they meet a moon rabbit named Mochi, making little moon cakes.',
+  'Mochi shows them around. They whoosh down a giant crater slide and walk through a sea of soft silver dust. Their footprints look like little stars. “Best day ever!” says Lumi.',
+  'But back at the rocket, there’s a problem. One cardboard fin has fallen off, and the tape is peeling. “Oh no,” says Dream. “How will we get home?”',
+  'Everyone helps. Mochi brings sticky moon-honey to use as glue. Lumi holds the fin in place. {name} draws big orange flames on the back with a crayon. The rocket looks better than ever.',
+  'They climb in and press the big button. But the engine just sputters. Pfft… pfft… “This rocket runs on imagination,” says {name}. “We all have to imagine home, really hard!”',
+  'So they close their eyes and imagine: the kitchen, the sofa, the smell of dinner. “Three… two… one!” WHOOSH! They zoom home through a sparkly shower of shooting stars.',
+  'Bump! They land in the living room, just as someone calls, “Dinnertime!” “Where have you been?” “The moon!” says {name}. Everyone smiles. But in the box, there’s a little silver dust, and one moon cake from Mochi.',
+];
+
+/** Ages 6-7 at the middle level and ages 8-9 at the easiest share these words. */
+const sixToSevenHarder: PageTexts = [
+  'A giant cardboard box arrives at {name}’s house, big enough to sit in. {name}, Lumi the fox and Dream the bunny turn it into a rocket, with paper-plate windows, shiny foil wings, and a colander for a space helmet.',
+  '“Three… two… one… BLAST OFF!” The box begins to rumble. It shakes and shudders. And whoooosh! It really flies, straight up past the treetops, past the birds, past the clouds, into the deep blue sky!',
+  'Out in space, stars twinkle in every direction. Earth looks like a big blue-and-green marble. Inside the rocket, everything floats: crayons, cookies, socks, and even Dream’s long ears float straight up!',
+  'Bump! They land on the moon. Everything is silver and grey and very quiet. When they jump, they bounce up high, boing, boing, boing. And beside a crater, they meet a moon rabbit named Mochi, making little moon cakes.',
+  'Mochi shows them all around. They whoosh down a giant crater slide and wade through a sea of soft silver dust. Their footprints look like little stars. “This is the best day ever!” says Lumi.',
+  'But back at the rocket, there’s a problem. One cardboard fin has fallen off, and the tape is peeling at every corner. “Oh no,” says Dream, her ears drooping. “How will we ever get home?”',
+  'Everyone helps. Mochi brings a jar of sticky moon-honey to use as glue. Lumi holds the fin steady. {name} draws big orange flames on the back with a crayon. The rocket looks even better than before.',
+  'They climb in and press the big red button. But the engine only sputters. Pfft… pfft… pfft… “I know!” says {name}. “This rocket runs on imagination. We all have to imagine home, really, really hard!”',
+  'So they close their eyes and imagine: the kitchen, the squishy sofa, the smell of dinner cooking. “Three… two… one!” WHOOSH! They zoom home through a sparkling shower of shooting stars.',
+  'Bump! They land in the living room, just as someone calls, “Dinnertime!” “Where have you been?” “The moon!” says {name}. Everyone smiles. But inside the box is a little silver dust, and one moon cake from Mochi.',
+];
+
+export default {
+  id: 'cardboard-rocket',
+  title: 'The Cardboard Rocket',
+  mood: 'daytime',
+  genre: 'adventure',
+  blurb:
+    'You, Lumi and Dream turn a giant cardboard box into a rocket, and it actually blasts off! On the moon you meet Mochi the moon rabbit, but then your rocket loses a fin.',
+  lesson:
+    'With teamwork and a big imagination, you can fix almost anything, and find your way home.',
+  artStyle:
+    'Bold, adventurous painted picture-book art with crayon and cardboard textures: a homemade cardboard-box rocket with paper-plate windows, foil wings and hand-drawn crayon flames, a colander space helmet, deep starry space with a blue-and-green Earth like a marble, floating crayons and cookies, a silver-grey moon with craters, soft dust and starry footprints, a friendly white moon rabbit named Mochi with moon cakes, a sparkling shower of shooting stars. Space navies and silvers with warm cardboard browns and crayon oranges. Lumi is a small orange fox with a softly glowing tail, Dream a white bunny. Exciting, playful and warm.',
+  scenes: [
+    'A living room: the child, Lumi the orange fox and Dream the white bunny turning a giant cardboard box into a rocket with paper-plate windows, foil and a colander helmet.',
+    'The cardboard rocket rumbling and blasting off, whooshing up past treetops and clouds.',
+    'Inside the rocket in space: crayons, cookies and Dream’s ears floating; Earth like a blue marble through the window.',
+    'The rocket landed on the silver moon; the friends bouncing high; Mochi the moon rabbit making moon cakes beside a crater.',
+    'The friends sliding down a giant crater slide and leaving starry footprints in silver dust.',
+    'The rocket with one cardboard fin fallen off and tape peeling; Dream’s ears drooping.',
+    'Mochi bringing a jar of moon-honey glue, Lumi holding the fin, the child drawing crayon flames on the rocket.',
+    'Inside the rocket, the engine sputtering; the child explaining with a big idea.',
+    'The friends with eyes closed imagining home; the rocket zooming through a sparkling shower of shooting stars.',
+    'The rocket landing in the living room at dinnertime; inside the box, silver dust and a moon cake.',
+  ],
+  text: {
+    '2-3': {
+      simple: [
+        'A big box. A rocket!',
+        '3, 2, 1, BLAST OFF!',
+        'Space! Float, float!',
+        'The moon! Boing!',
+        'Slide! Wheee!',
+        'Oh no! It broke!',
+        'Fix it. Stick, stick.',
+        'Pfft… Imagine home!',
+        'WHOOSH! Home!',
+        'A moon cake! Yum, {name}!',
+      ],
+      harder: [
+        'The friends make a box rocket.',
+        '3, 2, 1, BLAST OFF! It flies!',
+        'In space, everything floats!',
+        'On the moon, they meet Mochi!',
+        'They slide down a moon slide.',
+        'Oh no! The rocket broke!',
+        'Everyone helps fix it.',
+        'They imagine home very hard.',
+        'Whoosh! Back home for dinner!',
+        'Mochi left a moon cake for {name}!',
+      ],
+      challenging: [
+        'The friends turn a big box into a rocket. Cool!',
+        '“3, 2, 1, blast off!” Whoosh! It really flies!',
+        'In space, crayons and cookies float. So do Dream’s ears!',
+        'On the moon, they bounce and meet Mochi the moon rabbit.',
+        'They slide down a crater and play in silver dust.',
+        'Oh no! A rocket fin fell off. How will they get home?',
+        'Mochi brings moon-honey glue. {name} draws flames.',
+        'The engine sputters. “Imagine home!” says {name}.',
+        'Whoosh! They zoom home through shooting stars!',
+        'They’re home for dinner, with a moon cake. Yum, {name}!',
+      ],
+    },
+    '4-5': {
+      simple: [
+        '{name}, Lumi and Dream turn a giant box into a rocket, with a colander for a helmet!',
+        '“Three, two, one, BLAST OFF!” Whoosh! The rocket really flies!',
+        'In space, everything floats: crayons, cookies and Dream’s ears!',
+        'On the moon, they bounce. Boing! They meet Mochi, a moon rabbit.',
+        'Mochi shows them a crater slide and soft silver moon dust.',
+        'Oh no! A fin fell off the rocket. How will they get home?',
+        'Mochi brings sticky moon-honey. {name} draws crayon flames. Fixed!',
+        'But the engine sputters. “It runs on imagination!” says {name}.',
+        'They all imagine home. WHOOSH! They zoom through shooting stars!',
+        'They land just in time for dinner, with a moon cake from Mochi!',
+      ],
+      harder: [
+        'A giant box arrives. {name}, Lumi and Dream turn it into a rocket with foil, paper plates and a colander helmet!',
+        '“Three… two… one… BLAST OFF!” The box rumbles and shakes. Whoosh! It flies up past the clouds!',
+        'In space, Earth looks like a blue marble. Inside the rocket, crayons, cookies and Dream’s ears all float!',
+        'Bump! They land on the moon and bounce, boing, boing! A moon rabbit named Mochi is making moon cakes.',
+        'Mochi takes them down a giant crater slide and through soft silver dust. “Best day ever!” says Lumi.',
+        'But a cardboard fin has fallen off the rocket, and the tape is peeling. “How will we get home?”',
+        'Mochi brings sticky moon-honey for glue. Lumi holds the fin. {name} draws orange crayon flames.',
+        'The engine only sputters. Pfft! “This rocket runs on imagination,” says {name}. “Imagine home!”',
+        'They close their eyes and imagine home. “Three, two, one!” WHOOSH! Through a shower of shooting stars!',
+        'They land in the living room just in time for dinner. And in the box: silver dust and a moon cake!',
+      ],
+      challenging: fourToFiveChallenging,
+    },
+    '6-7': {
+      simple: fourToFiveChallenging,
+      harder: sixToSevenHarder,
+      challenging: [
+        'A giant cardboard box arrives at {name}’s house, big enough to sit in with room to spare. {name}, Lumi the fox and Dream the bunny spend the whole afternoon turning it into a rocket, with paper-plate windows, shiny foil wings, a bottle-cap control panel, and a colander for a space helmet.',
+        '“Three… two… one… BLAST OFF!” they shout together. The box begins to rumble. It shakes and shudders and wobbles. And whoooosh! It really flies, straight up through the open window, past the treetops, past the birds, past the clouds, and up into the deep blue sky!',
+        'Out in space, stars twinkle in every direction, more than anyone could ever count. Earth looks like a big blue-and-green marble hanging in the dark. Inside the rocket, everything floats: crayons, cookies, a sock, and even Dream’s long ears float straight up, which makes everyone laugh.',
+        'Bump! They land on the moon. Everything is silver and grey and very, very quiet. When they jump, they bounce up so high, boing, boing, boing, like being on a trampoline. And beside a big round crater, they meet a fluffy moon rabbit named Mochi, busy making little moon cakes.',
+        'Mochi shows them all around the moon. They whoosh down a giant crater slide on their bottoms and wade through a sea of soft, powdery silver dust. Their footprints look like little stars behind them. “This is the best day ever!” shouts Lumi.',
+        'But back at the rocket, there’s a big problem. One cardboard fin has fallen right off, and the tape is peeling at every corner. The rocket leans to one side, looking sad. “Oh no,” says Dream, her ears drooping. “How will we ever get home now?”',
+        'Everyone helps fix it. Mochi hops off and brings a jar of sticky golden moon-honey to use as glue. Lumi holds the fin perfectly steady. {name} draws big, bold orange flames on the back with a crayon, for extra power. The rocket looks even better than before.',
+        'They climb in and press the big red button. But the engine only sputters. Pfft… pfft… pfft… Then {name} remembers something. “I know! This rocket doesn’t run on fuel. It runs on imagination. We all have to imagine home, really, really hard!”',
+        'So they close their eyes tight and imagine: the warm kitchen, the squishy sofa, the smell of dinner cooking. “Three… two… one!” WHOOOSH! The rocket zooms home through a sparkling shower of shooting stars, faster than ever.',
+        'Bump! They land right in the living room, just as someone calls, “Dinnertime!” “Where have you three been?” “The moon!” says {name}. Everyone smiles, the way grown-ups do. But inside the box is a little pile of silver dust, and one moon cake from Mochi.',
+      ],
+    },
+    '8-9': {
+      simple: sixToSevenHarder,
+      harder: [
+        'A giant cardboard box arrives at {name}’s house, big enough to sit in. {name}, Lumi the fox and Dream the bunny spend the afternoon turning it into a rocket, with paper-plate windows, foil wings, a bottle-cap control panel and a colander space helmet.',
+        '“Three… two… one… BLAST OFF!” they shout together. The box begins to rumble, shake and shudder. And whoooosh! It really flies, straight up through the open window, past the treetops and clouds, into the deep blue sky!',
+        'Out in space, stars twinkle in every direction. Earth looks like a big blue-and-green marble hanging in the dark. Inside the rocket, everything floats: crayons, cookies, a sock, and even Dream’s long ears float straight up!',
+        'Bump! They land on the moon. Everything is silver and grey and very quiet. When they jump, they bounce up incredibly high, boing, boing. And beside a big round crater, they meet a fluffy moon rabbit named Mochi, busy making moon cakes.',
+        'Mochi gives them a tour of the moon. They whoosh down a giant crater slide and wade through a sea of soft, powdery silver dust. Their footprints look like little stars behind them. “This is the best day ever!” shouts Lumi.',
+        'But back at the rocket, there’s a big problem. One cardboard fin has fallen off, and the tape is peeling at every corner. The rocket leans sadly to one side. “Oh no,” says Dream, ears drooping. “How will we ever get home?”',
+        'Everyone helps. Mochi brings a jar of sticky golden moon-honey to use as glue. Lumi holds the fin perfectly steady. {name} draws big, bold orange flames on the back with a crayon, for extra power. It looks better than ever.',
+        'They climb in and press the big red button. But the engine only sputters. Pfft… pfft… Then {name} realizes something. “This rocket doesn’t run on fuel. It runs on imagination. We all have to imagine home, really hard!”',
+        'So they squeeze their eyes shut and imagine: the warm kitchen, the squishy sofa, the smell of dinner cooking. “Three… two… one!” WHOOOSH! The rocket zooms home through a sparkling shower of shooting stars.',
+        'Bump! They land in the living room just as someone calls, “Dinnertime!” “Where have you been?” “The moon!” says {name}. The grown-ups smile. But inside the box is a little silver dust, and one moon cake from Mochi.',
+      ],
+      challenging: [
+        'A giant cardboard box arrives at {name}’s house, big enough to sit in with room to spare. {name}, Lumi the fox and Dream the bunny spend the entire afternoon turning it into a rocket, complete with paper-plate windows, shiny foil wings, a bottle-cap control panel and a colander for a space helmet.',
+        '“Three… two… one… BLAST OFF!” they shout together. The box begins to rumble. It shakes and shudders and wobbles alarmingly. And whoooosh! It really flies, straight up through the open window, past the treetops, past the birds, past the clouds, and up into the deep blue sky!',
+        'Out in space, stars twinkle in every direction, far more than anyone could ever count. Earth looks like a big blue-and-green marble hanging in the darkness. Inside the rocket, everything floats: crayons, cookies, one sock, and even Dream’s long ears float straight up, which makes everyone giggle.',
+        'Bump! They land on the moon. Everything is silver and grey and very, very quiet. When they jump, they bounce up astonishingly high, boing, boing, boing, as if they’re on a giant trampoline. And beside a big round crater, they meet a fluffy moon rabbit named Mochi, busily making little moon cakes.',
+        'Mochi gives them a grand tour of the moon. They whoosh down a giant crater slide on their bottoms and wade through a sea of soft, powdery silver dust that glitters when it moves. Their footprints look like little stars trailing behind them. “This is the best day ever!” shouts Lumi.',
+        'But back at the rocket, there’s a serious problem. One cardboard fin has fallen right off, and the tape is peeling at every corner. The rocket leans sadly to one side, like it needs a nap. “Oh no,” says Dream, ears drooping. “How will we ever get home now?”',
+        'Everyone pitches in to fix it. Mochi hops off and returns with a jar of sticky golden moon-honey to use as glue. Lumi holds the fin perfectly steady while it dries. {name} draws big, bold orange flames on the back with a crayon, for extra power. The rocket looks even better than before.',
+        'They climb in and press the big red button. But the engine only sputters. Pfft… pfft… pfft… Then {name} realizes something important. “I know! This rocket doesn’t run on fuel. It runs on imagination. We all have to imagine home, really, really hard!”',
+        'So they squeeze their eyes shut and imagine as hard as they can: the warm kitchen, the squishy sofa, the smell of dinner cooking. “Three… two… one!” WHOOOSH! The rocket zooms home through a sparkling shower of shooting stars, faster than ever before.',
+        'Bump! They land right in the middle of the living room, just as someone calls, “Dinnertime!” “Where have you three been?” “The moon!” says {name}. The grown-ups smile, the way grown-ups do. But inside the box is a small pile of silver dust, and one moon cake from Mochi.',
+      ],
+    },
+  },
+  choices: [
+    {
+      afterPage: 4,
+      ask: 'What should {name} do first on the moon: help Mochi make moon cakes, or jump as high as possible?',
+      options: [
+        {
+          icon: '🥮',
+          label: 'Make moon cakes',
+          line: '{name} helps Mochi press the moon cakes into little star shapes. They smell like honey.',
+        },
+        {
+          icon: '🦘',
+          label: 'Jump super high',
+          line: '{name} jumps so high on the moon that it takes ages to float back down. Boiiing!',
+        },
+      ],
+    },
+    {
+      afterPage: 7,
+      ask: 'What should {name} add to the rocket for luck: a drawing of Mochi, or a big shiny star sticker?',
+      options: [
+        {
+          icon: '🐰',
+          label: 'A drawing of Mochi',
+          line: '{name} draws Mochi on the side of the rocket. Mochi is very proud.',
+        },
+        {
+          icon: '⭐',
+          label: 'A star sticker',
+          line: '{name} sticks a big shiny star on the front. Now the rocket sparkles.',
+        },
+      ],
+    },
+  ],
+} satisfies StarterStory;
