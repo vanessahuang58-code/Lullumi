@@ -32,6 +32,7 @@ import secretGardenKingdom from './secret-garden-kingdom';
 import shoppingCartThatWouldntStop from './shopping-cart-that-wouldnt-stop';
 import slowestBoatInTheWorld from './slowest-boat-in-the-world';
 import sockMonsterWhoWantedAPair from './sock-monster-who-wanted-a-pair';
+import starWhoCouldntFallAsleep from './star-who-couldnt-fall-asleep';
 import teapotWhoCouldntStopSinging from './teapot-who-couldnt-stop-singing';
 import tortoiseAndHare from './tortoise-and-hare';
 import veryPoliteVolcano from './very-polite-volcano';
@@ -85,6 +86,7 @@ export const starterStories: readonly StarterStory[] = [
   teapotWhoCouldntStopSinging,
   veryPoliteVolcano,
   birthdayBalloonThatGrew,
+  starWhoCouldntFallAsleep,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
