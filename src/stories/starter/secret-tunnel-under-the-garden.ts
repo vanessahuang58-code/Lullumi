@@ -150,7 +150,7 @@ export default {
       options: [
         {
           icon: '🧒',
-          label: '{name} first',
+          label: 'Me first',
           line: '{name} climbs up first, bravely, with Lumi and Dream right behind.',
         },
         {
