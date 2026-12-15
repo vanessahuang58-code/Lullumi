@@ -145,17 +145,17 @@ export default {
     },
     {
       afterPage: 10,
-      ask: 'What should {name} put on top of the new giant sandcastle: a flag made of a leaf, or a shiny pebble?',
+      ask: 'What should {name} find for the top of the new sandcastle: a leaf flag, or a shiny pebble?',
       options: [
         {
           icon: '🍃',
           label: 'A leaf flag',
-          line: '{name} puts a leaf flag on the very top. It flutters proudly in the breeze.',
+          line: '{name} finds a big green leaf to be the flag on top. It flutters in the breeze.',
         },
         {
           icon: '🪨',
           label: 'A shiny pebble',
-          line: '{name} puts a shiny pebble on the very top. It sparkles in the sun.',
+          line: '{name} finds a shiny pebble to go on top. It sparkles in the sun.',
         },
       ],
     },

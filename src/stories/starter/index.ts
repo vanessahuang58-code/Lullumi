@@ -75,6 +75,7 @@ import mouseAndTheNewBaby from './mouse-and-the-new-baby';
 import musicBoxDancer from './music-box-dancer';
 import nightTheStarsFellDown from './night-the-stars-fell-down';
 import nightTrainToDreamland from './night-train-to-dreamland';
+import octopusWhoDidTooMuch from './octopus-who-did-too-much';
 import owlWhoReadBedtimeStories from './owl-who-read-bedtime-stories';
 import paintbrushThatPaintedDoors from './paintbrush-that-painted-doors';
 import pancakeMountain from './pancake-mountain';
@@ -233,6 +234,7 @@ export const starterStories: readonly StarterStory[] = [
   littleKangaroosFirstDay,
   mouseAndTheNewBaby,
   elephantWhoForgotToSaySorry,
+  octopusWhoDidTooMuch,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
