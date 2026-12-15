@@ -9,6 +9,7 @@ import dayGravityTookANap from './day-gravity-took-a-nap';
 import dinosaurUnderTheBed from './dinosaur-under-the-bed';
 import dinosaurWhoAteTheHomework from './dinosaur-who-ate-the-homework';
 import easterEggMystery from './easter-egg-mystery';
+import elephantWhoSneezedGlitter from './elephant-who-sneezed-glitter';
 import forestThatForgotToGlow from './forest-that-forgot-to-glow';
 import greatSpaghettiEscape from './great-spaghetti-escape';
 import halloweenCostumeCameAlive from './halloween-costume-came-alive';
@@ -75,6 +76,7 @@ export const starterStories: readonly StarterStory[] = [
   lanternThatWouldntLetGo,
   greatSpaghettiEscape,
   dayGravityTookANap,
+  elephantWhoSneezedGlitter,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
