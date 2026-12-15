@@ -11,6 +11,7 @@ import cinderella from './cinderella';
 import clockThatRanBackwards from './clock-that-ran-backwards';
 import cloudThatFollowedLumi from './cloud-that-followed-lumi';
 import collectedClouds from './collected-clouds';
+import cookieJarThatBurped from './cookie-jar-that-burped';
 import crayonWhoColoredOutsideTheLines from './crayon-who-colored-outside-the-lines';
 import dayGravityTookANap from './day-gravity-took-a-nap';
 import dayTheShoesWalkedAway from './day-the-shoes-walked-away';
@@ -165,6 +166,7 @@ export const starterStories: readonly StarterStory[] = [
   hiccupingHotAirBalloon,
   haircutThatGrewAGarden,
   giantCarrotTugOfWar,
+  cookieJarThatBurped,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
