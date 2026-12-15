@@ -1,3 +1,4 @@
+import bearWhoCouldntHibernate from './bear-who-couldnt-hibernate';
 import bearWhoWouldntShareTheSwing from './bear-who-wouldnt-share-the-swing';
 import birthdayBalloonThatGrew from './birthday-balloon-that-grew';
 import birthdayCakeThatRanAway from './birthday-cake-that-ran-away';
@@ -183,6 +184,7 @@ export const starterStories: readonly StarterStory[] = [
   cloudPillowFactory,
   turtleWhoCarriedTheNight,
   fireflyLanternWalk,
+  bearWhoCouldntHibernate,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
