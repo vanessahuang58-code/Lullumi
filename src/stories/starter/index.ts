@@ -125,6 +125,7 @@ import wellOfTinyWishes from './well-of-tiny-wishes';
 import whaleWithTheHiccups from './whale-with-the-hiccups';
 import windWhoCollectedWhistles from './wind-who-collected-whistles';
 import wizardsRunawayHat from './wizards-runaway-hat';
+import worryMonsterWhoAteTheWhatIfs from './worry-monster-who-ate-the-what-ifs';
 import type { AgeGroup, ReadingLevel, StarterStory } from './types';
 
 export { genres } from './types';
@@ -263,6 +264,7 @@ export const starterStories: readonly StarterStory[] = [
   tummyButterflies,
   mistakeMuseum,
   chameleonWhoFeltEveryColor,
+  worryMonsterWhoAteTheWhatIfs,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
