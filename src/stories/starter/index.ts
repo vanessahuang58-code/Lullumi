@@ -1,3 +1,4 @@
+import birthdayBalloonThatGrew from './birthday-balloon-that-grew';
 import birthdayCakeThatRanAway from './birthday-cake-that-ran-away';
 import captainWhiskers from './captain-whiskers';
 import carnivalAfterMidnight from './carnival-after-midnight';
@@ -83,6 +84,7 @@ export const starterStories: readonly StarterStory[] = [
   shoppingCartThatWouldntStop,
   teapotWhoCouldntStopSinging,
   veryPoliteVolcano,
+  birthdayBalloonThatGrew,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
