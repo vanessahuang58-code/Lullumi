@@ -21,6 +21,7 @@ import dinosaurUnderTheBed from './dinosaur-under-the-bed';
 import dinosaurWhoAteTheHomework from './dinosaur-who-ate-the-homework';
 import easterEggMystery from './easter-egg-mystery';
 import elephantWhoSneezedGlitter from './elephant-who-sneezed-glitter';
+import fireflyLanternWalk from './firefly-lantern-walk';
 import forestThatForgotToGlow from './forest-that-forgot-to-glow';
 import fridgeThatSnowed from './fridge-that-snowed';
 import giantCarrotTugOfWar from './giant-carrot-tug-of-war';
@@ -181,6 +182,7 @@ export const starterStories: readonly StarterStory[] = [
   owlWhoReadBedtimeStories,
   cloudPillowFactory,
   turtleWhoCarriedTheNight,
+  fireflyLanternWalk,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
