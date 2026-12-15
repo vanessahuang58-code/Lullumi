@@ -31,6 +31,7 @@ import secretGardenKingdom from './secret-garden-kingdom';
 import shoppingCartThatWouldntStop from './shopping-cart-that-wouldnt-stop';
 import slowestBoatInTheWorld from './slowest-boat-in-the-world';
 import sockMonsterWhoWantedAPair from './sock-monster-who-wanted-a-pair';
+import teapotWhoCouldntStopSinging from './teapot-who-couldnt-stop-singing';
 import tortoiseAndHare from './tortoise-and-hare';
 import whaleWithTheHiccups from './whale-with-the-hiccups';
 import type { AgeGroup, ReadingLevel, StarterStory } from './types';
@@ -79,6 +80,7 @@ export const starterStories: readonly StarterStory[] = [
   dayGravityTookANap,
   elephantWhoSneezedGlitter,
   shoppingCartThatWouldntStop,
+  teapotWhoCouldntStopSinging,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
