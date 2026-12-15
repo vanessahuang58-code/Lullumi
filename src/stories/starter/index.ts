@@ -27,6 +27,7 @@ import libraryOfLostYawns from './library-of-lost-yawns';
 import lighthouseThatHummed from './lighthouse-that-hummed';
 import lionAndMouse from './lion-and-mouse';
 import littleLampDiwali from './little-lamp-diwali';
+import lostBabyPenguin from './lost-baby-penguin';
 import lunarNewYearDragon from './lunar-new-year-dragon';
 import mapThatDrewItself from './map-that-drew-itself';
 import mermaidWhoLostHerVoice from './mermaid-who-lost-her-voice';
@@ -117,6 +118,7 @@ export const starterStories: readonly StarterStory[] = [
   clockThatRanBackwards,
   mapThatDrewItself,
   cardboardRocket,
+  lostBabyPenguin,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
