@@ -8,15 +8,19 @@ import easterEggMystery from './easter-egg-mystery';
 import forestThatForgotToGlow from './forest-that-forgot-to-glow';
 import halloweenCostumeCameAlive from './halloween-costume-came-alive';
 import hauntedHousePumpkinStreet from './haunted-house-pumpkin-street';
+import libraryOfLostYawns from './library-of-lost-yawns';
 import lionAndMouse from './lion-and-mouse';
 import littleLampDiwali from './little-lamp-diwali';
 import lunarNewYearDragon from './lunar-new-year-dragon';
 import mermaidWhoLostHerVoice from './mermaid-who-lost-her-voice';
+import moonWhoLostHerSlippers from './moon-who-lost-her-slippers';
 import nightTheStarsFellDown from './night-the-stars-fell-down';
 import penguinWhoWantedToBeAFlamingo from './penguin-who-wanted-to-be-a-flamingo';
 import robotWhoCouldntFollowInstructions from './robot-who-couldnt-follow-instructions';
 import secretGardenKingdom from './secret-garden-kingdom';
+import sockMonsterWhoWantedAPair from './sock-monster-who-wanted-a-pair';
 import tortoiseAndHare from './tortoise-and-hare';
+import whaleWithTheHiccups from './whale-with-the-hiccups';
 import type { AgeGroup, ReadingLevel, StarterStory } from './types';
 
 export type { AgeGroup, ChoiceMoment, ChoiceOption, ReadingLevel, StarterStory } from './types';
@@ -39,6 +43,10 @@ export const starterStories: readonly StarterStory[] = [
   halloweenCostumeCameAlive,
   littleLampDiwali,
   lunarNewYearDragon,
+  moonWhoLostHerSlippers,
+  libraryOfLostYawns,
+  whaleWithTheHiccups,
+  sockMonsterWhoWantedAPair,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
