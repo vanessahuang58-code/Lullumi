@@ -2,6 +2,7 @@ import birthdayCakeThatRanAway from './birthday-cake-that-ran-away';
 import captainWhiskers from './captain-whiskers';
 import christmasStar from './christmas-star';
 import cinderella from './cinderella';
+import cloudThatFollowedLumi from './cloud-that-followed-lumi';
 import collectedClouds from './collected-clouds';
 import dinosaurUnderTheBed from './dinosaur-under-the-bed';
 import dinosaurWhoAteTheHomework from './dinosaur-who-ate-the-homework';
@@ -55,6 +56,7 @@ export const starterStories: readonly StarterStory[] = [
   pancakeMountain,
   houseThatWhispered,
   slowestBoatInTheWorld,
+  cloudThatFollowedLumi,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,

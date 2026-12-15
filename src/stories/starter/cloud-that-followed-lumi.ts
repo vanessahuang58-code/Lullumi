@@ -1,0 +1,197 @@
+import type { PageTexts, StarterStory } from './types';
+
+/** Ages 4-5 at the hardest level and ages 6-7 at the easiest share these words. */
+const fourToFiveChallenging: PageTexts = [
+  'One afternoon, {name} and Dream the bunny notice something odd. A tiny gray cloud is floating over Lumi the fox. Pitter-patter. It rains only on Lumi, and nobody else.',
+  '“Go away, cloud!” says Lumi, and runs across the meadow. But the cloud follows, pitter-patter, and with every step it grows a little bigger. {name} and Dream run after them.',
+  'Lumi hides inside a hollow log. “It can’t find me here,” Lumi whispers. But the cloud just waits outside the log. It gets bigger and grayer, and it rumbles: grumble, grumble.',
+  'Next, Lumi tries ignoring it. “I’m fine! Let’s play!” Lumi says, much too loudly. But now the cloud is huge, and it is drizzling on everyone. Even Dream’s ears are dripping.',
+  'Dream sits down in the wet grass, right next to Lumi, and says gently, “Lumi, the cloud isn’t going away. I think something is wrong. Do you want to tell us?”',
+  'Lumi is quiet for a long time. Then Lumi says, “My best friend Pip moved far away, over the mountains. I miss Pip so much.” The cloud rains softly, like tears.',
+  '{name} holds Lumi’s paw. “It’s okay to feel sad,” says {name}. “When you miss someone, it means they really matter.” Lumi cries a little. And the cloud gets a little smaller.',
+  '“Let’s make a memory box,” says Dream. In it they put the acorn Pip gave Lumi, a drawing of Pip’s fluffy tail and a feather from their treehouse. With each memory, the cloud shrinks.',
+  'Soon the cloud is tiny and soft, and a little rainbow peeks out of it. “I still miss Pip,” says Lumi. “Of course,” says {name}. “Missing someone is remembering how much they matter.”',
+  'That night, the tiny cloud curls up beside Lumi like a fluffy pillow. Lumi hugs the memory box. Tomorrow they will write Pip a letter. Lumi’s tail glows softly. Goodnight, little cloud.',
+];
+
+/** Ages 6-7 at the middle level and ages 8-9 at the easiest share these words. */
+const sixToSevenHarder: PageTexts = [
+  'One sunny afternoon, {name} and Dream the bunny notice something very odd. A tiny gray cloud is floating right over Lumi the fox’s head. Pitter-patter, pitter-patter. It rains only on Lumi, and nowhere else in the whole bright meadow.',
+  '“Go away, cloud!” says Lumi, and dashes across the meadow. But the cloud follows, pitter-patter, and with every step Lumi runs, it grows a little bigger. {name} and Dream hurry after them, puffing.',
+  'Lumi crawls inside a hollow log. “It can’t find me in here,” Lumi whispers. But the cloud simply waits outside the log, getting bigger and grayer, and it starts to rumble: grumble, grumble, grumble.',
+  'Next, Lumi tries ignoring it. “I’m fine! Totally fine! Let’s play tag!” Lumi says, much too loudly. But now the cloud is huge, and it is drizzling on everyone. Even Dream’s long ears are dripping.',
+  'Dream sits down in the wet grass, right next to Lumi, and says gently, “Lumi, running and hiding didn’t make the cloud go away. I think something is wrong. Do you want to tell us about it?”',
+  'Lumi is quiet for a long, long time. Then Lumi whispers, “My best friend Pip the squirrel moved far away, over the mountains. I miss Pip so much.” Above them, the cloud rains softly, like tears.',
+  '{name} holds Lumi’s paw. “It’s okay to feel sad,” says {name}. “When you miss someone, it means they really matter to you.” Lumi cries a little, and that’s okay too. And the cloud gets a little bit smaller.',
+  '“Let’s make a memory box,” says Dream. Into a little wooden box they put the acorn Pip gave Lumi, a drawing of Pip’s fluffy tail and a feather from their old treehouse. With each memory, the cloud shrinks.',
+  'Soon the cloud is tiny and soft as a cotton ball, and a little rainbow peeks out of it. “I still miss Pip,” says Lumi. “Of course you do,” says {name}. “Missing someone is just remembering how much they matter.”',
+  'That night, the tiny cloud curls up beside Lumi like a fluffy pillow. Lumi hugs the memory box close. Tomorrow, they will all write Pip a letter. Lumi’s tail glows softly in the dark. Goodnight, little cloud.',
+];
+
+export default {
+  id: 'cloud-that-followed-lumi',
+  title: 'The Cloud That Followed Lumi',
+  mood: 'bedtime',
+  blurb:
+    'A little gray rain cloud is following Lumi the fox everywhere. Running and hiding only make it bigger, so you and Dream find out what is really wrong.',
+  lesson:
+    'Missing someone is remembering how much they matter, and sharing a sad feeling makes it lighter.',
+  artStyle:
+    'Soft, gentle watercolor picture-book art: a wide green meadow with wildflowers, round hills and far blue mountains, soft afternoon light turning to a calm starry evening; a small round gray cloud with a sweet sleepy face and tiny raindrops, which grows and shrinks; later a tiny rainbow. Lumi is a small orange fox with a softly glowing tail, Dream a white bunny with long ears. A small wooden memory box with an acorn, a drawing and a feather. Tender, comforting, quiet, never gloomy.',
+  scenes: [
+    'A sunny meadow: the child and Dream the white bunny stare at Lumi the orange fox, who has a tiny gray rain cloud floating over just Lumi’s head, drizzling.',
+    'Lumi running across the meadow with the cloud following, a little bigger now; the child and Dream run behind.',
+    'Lumi peeking out of a hollow log; the gray cloud, bigger and grumbly, waits patiently outside.',
+    'Lumi pretending to play with a big forced smile while a huge cloud drizzles on everyone; Dream’s ears drip.',
+    'Dream sitting down in the wet grass beside Lumi, speaking gently; the child sits on Lumi’s other side.',
+    'Lumi looking down sadly, thinking of a fluffy squirrel friend, shown in a soft dream bubble with far mountains; the cloud rains softly.',
+    'The child holding Lumi’s paw while Lumi cries a little; the cloud above is a bit smaller.',
+    'The friends filling a small wooden memory box with an acorn, a drawing of a squirrel and a feather; the cloud shrinks with each one.',
+    'A tiny soft cloud with a little rainbow peeking out; Lumi gives a small brave smile; golden evening light.',
+    'Nighttime under the stars: Lumi asleep hugging the memory box, the tiny cloud curled beside Lumi like a pillow, Lumi’s tail glowing softly.',
+  ],
+  text: {
+    '2-3': {
+      simple: [
+        'A little rain cloud!',
+        'Run, Lumi! It follows.',
+        'Hide! It waits.',
+        'Big cloud. Drip, drip.',
+        'Dream sits close.',
+        'Lumi misses Pip.',
+        'Hold hands. Sad is okay.',
+        'A memory box.',
+        'A tiny rainbow!',
+        'Goodnight, little cloud. Goodnight, {name}.',
+      ],
+      harder: [
+        'A little gray cloud rains on Lumi.',
+        'Lumi runs. The cloud follows and gets big.',
+        'Lumi hides in a log. The cloud waits.',
+        'Now the cloud rains on everyone!',
+        '“What’s wrong, Lumi?” asks Dream.',
+        '“I miss my friend Pip,” says Lumi.',
+        '{name} holds Lumi’s paw. The cloud gets small.',
+        'They make a box of happy memories.',
+        'The cloud is tiny now. A rainbow!',
+        'The little cloud is a pillow. Goodnight!',
+      ],
+      challenging: [
+        'A tiny gray cloud follows Lumi the fox. Pitter-patter! It rains on Lumi.',
+        'Lumi runs away. The cloud follows and gets bigger and bigger.',
+        'Lumi hides in a log. The cloud waits outside. Grumble, grumble.',
+        '“I’m fine!” says Lumi. Now the cloud rains on everyone!',
+        'Dream sits next to Lumi. “What’s wrong?” she asks gently.',
+        '“My best friend Pip moved away,” says Lumi. “I miss Pip.”',
+        '{name} holds Lumi’s paw. “Sad is okay.” The cloud gets smaller.',
+        'They make a memory box with an acorn, a drawing and a feather.',
+        'The cloud is tiny now, with a little rainbow. Lumi smiles.',
+        'The tiny cloud curls up like a pillow. Goodnight, {name}!',
+      ],
+    },
+    '4-5': {
+      simple: [
+        'A tiny gray cloud is following Lumi the fox. Pitter-patter! It rains only on Lumi.',
+        '“Go away!” says Lumi, running. But the cloud follows and grows bigger and bigger.',
+        'Lumi hides inside a log. The cloud just waits outside. Grumble, grumble.',
+        '“I’m fine! Let’s play!” says Lumi. Now the big cloud rains on everyone.',
+        'Dream sits next to Lumi and asks gently, “Lumi, what’s wrong?”',
+        '“My best friend Pip moved far away,” says Lumi. “I miss Pip so much.”',
+        '{name} holds Lumi’s paw. “It’s okay to be sad.” The cloud gets smaller.',
+        'They make a memory box: an acorn from Pip, a drawing and a feather. The cloud shrinks.',
+        'The cloud is tiny now, with a little rainbow. “Missing Pip means Pip matters,” says {name}.',
+        'That night, the tiny cloud curls up beside Lumi like a pillow. Goodnight, little cloud!',
+      ],
+      harder: [
+        'One afternoon, a tiny gray cloud starts following Lumi the fox. Pitter-patter! It rains only on Lumi.',
+        '“Go away, cloud!” says Lumi, running across the meadow. But the cloud follows and grows bigger.',
+        'Lumi hides inside a hollow log. But the cloud just waits outside, getting grayer. Grumble, grumble.',
+        '“I’m fine! Let’s play!” says Lumi, too loudly. Now the cloud is huge, and it rains on everyone.',
+        'Dream sits down next to Lumi in the wet grass and asks gently, “Lumi, what’s really wrong?”',
+        '“My best friend Pip moved far away, over the mountains,” says Lumi. “I miss Pip so much.”',
+        '{name} holds Lumi’s paw. “It’s okay to feel sad.” Lumi cries a little, and the cloud gets smaller.',
+        'They make a memory box with Pip’s acorn, a drawing of Pip and a treehouse feather. The cloud shrinks.',
+        'Now the cloud is tiny, with a little rainbow. “Missing someone means they really matter,” says {name}.',
+        'That night, the tiny cloud curls up beside Lumi like a pillow. Tomorrow they’ll write to Pip. Goodnight!',
+      ],
+      challenging: fourToFiveChallenging,
+    },
+    '6-7': {
+      simple: fourToFiveChallenging,
+      harder: sixToSevenHarder,
+      challenging: [
+        'One sunny afternoon, {name} and Dream the bunny notice something very odd. A tiny gray cloud is floating right over Lumi the fox’s head, like a little hat made of weather. Pitter-patter, pitter-patter. It rains only on Lumi, and nowhere else in the whole bright, buttercup meadow.',
+        '“Go away, cloud!” says Lumi, and dashes across the meadow as fast as four paws can go. But the cloud follows, pitter-patter, and with every step Lumi runs, it grows a little bigger and a little heavier. {name} and Dream hurry after them, puffing and calling, “Lumi, wait!”',
+        'Lumi crawls inside a hollow log and curls up tight. “It can’t find me in here,” Lumi whispers. But the cloud simply waits outside the log, getting bigger and grayer, until it starts to rumble like a grumpy tummy: grumble, grumble, grumble.',
+        'Next, Lumi tries ignoring it. “I’m fine! Totally, completely fine! Let’s play tag!” Lumi says, much too loudly, with a smile that doesn’t reach Lumi’s eyes. But now the cloud is huge, and it is drizzling on everyone. Even Dream’s long ears are dripping.',
+        'Dream sits down in the wet grass, right next to Lumi, and says gently, “Lumi, running didn’t make the cloud go away. Hiding didn’t, and pretending didn’t either. I think something is wrong. Do you want to tell us about it? We’re right here.”',
+        'Lumi is quiet for a long, long time. Then Lumi whispers, “My best friend Pip the squirrel moved far away, over the blue mountains. We used to play in our treehouse every single day. I miss Pip so much.” Above them, the cloud rains softly, like tears.',
+        '{name} holds Lumi’s paw. “It’s okay to feel sad,” says {name}. “When you miss someone, it means they really matter to you.” Lumi cries a little, and that is okay too. And as Lumi lets the sad feeling out, the cloud gets a little bit smaller.',
+        '“Let’s make a memory box,” says Dream. Into a little wooden box they put the shiny acorn Pip gave Lumi, a drawing of Pip’s fluffy tail, and a striped feather from their old treehouse. With each memory Lumi shares, the cloud shrinks a little more.',
+        'Soon the cloud is tiny and soft as a cotton ball, and a little rainbow peeks shyly out of it. “I still miss Pip,” says Lumi. “Of course you do,” says {name}. “Missing someone isn’t bad. It’s just remembering how much they matter.”',
+        'That night, the tiny cloud curls up beside Lumi like a fluffy pillow, no rain at all. Lumi hugs the memory box close. Tomorrow, they will all write Pip a letter, with a drawing of the little cloud. Lumi’s tail glows softly in the dark. Goodnight, little cloud.',
+      ],
+    },
+    '8-9': {
+      simple: sixToSevenHarder,
+      harder: [
+        'One sunny afternoon, {name} and Dream the bunny notice something very odd. A tiny gray cloud is floating right above Lumi the fox’s head. Pitter-patter, pitter-patter. It rains only on Lumi, and nowhere else in the entire bright meadow.',
+        '“Go away, cloud!” cries Lumi, and dashes across the meadow. But the cloud follows, pitter-patter, and with every step Lumi takes, it swells a little bigger. {name} and Dream hurry after them, calling, “Lumi, wait for us!”',
+        'Lumi crawls inside a hollow log and curls up tight. “It can’t find me in here,” Lumi whispers. But the cloud simply waits outside, growing bigger and grayer, until it begins to rumble: grumble, grumble, grumble.',
+        'Next, Lumi tries ignoring it. “I’m fine! Totally fine! Let’s play tag!” Lumi says, much too loudly. But now the cloud is enormous, and it drizzles on everyone. Even Dream’s long ears are dripping.',
+        'Dream sits down in the wet grass beside Lumi and says gently, “Running didn’t make the cloud go away, and neither did hiding or pretending. I think something is wrong. Do you want to tell us?”',
+        'Lumi is quiet for a long, long time. Then Lumi whispers, “My best friend Pip the squirrel moved far away, over the mountains. I miss Pip so much.” Above them, the cloud rains softly, like tears.',
+        '{name} holds Lumi’s paw. “It’s okay to feel sad,” says {name}. “When you miss someone, it means they really matter to you.” Lumi cries a little, which is okay too. And the cloud shrinks a little.',
+        '“Let’s make a memory box,” Dream suggests. Into a little wooden box go the acorn Pip gave Lumi, a drawing of Pip’s fluffy tail and a feather from their old treehouse. With each memory, the cloud grows smaller.',
+        'Soon the cloud is tiny and soft as a cotton ball, and a small rainbow peeks out of it. “I still miss Pip,” says Lumi. “Of course you do,” says {name}. “Missing someone is just remembering how much they matter.”',
+        'That night, the tiny cloud curls up beside Lumi like a fluffy pillow, without a single raindrop. Lumi hugs the memory box close. Tomorrow, they will all write Pip a letter. Lumi’s tail glows softly. Goodnight, little cloud.',
+      ],
+      challenging: [
+        'One sunny afternoon, {name} and Dream the bunny notice something very odd. A tiny gray cloud is floating right above Lumi the fox’s head, like a little hat made of weather. Pitter-patter, pitter-patter. It rains only on Lumi, and nowhere else in the entire bright, buttercup-yellow meadow.',
+        '“Go away, cloud!” cries Lumi, and dashes across the meadow as fast as four paws can carry a fox. But the cloud follows, pitter-patter, and with every step Lumi takes, it swells a little bigger and heavier. {name} and Dream hurry after them, puffing and calling, “Lumi, wait for us!”',
+        'Lumi crawls inside a hollow log and curls up tight. “It can’t possibly find me in here,” Lumi whispers. But the cloud simply waits outside the log, patient and gray, growing bigger and darker until it begins to rumble like a grumpy tummy: grumble, grumble, grumble.',
+        'Next, Lumi tries ignoring it. “I’m fine! Totally, completely, absolutely fine! Let’s play tag!” Lumi announces, much too loudly, with a smile that doesn’t quite reach Lumi’s eyes. But now the cloud is enormous, and it drizzles on everyone. Even Dream’s long ears are dripping.',
+        'Dream sits down in the wet grass right beside Lumi and says gently, “Lumi, running didn’t make the cloud go away. Hiding didn’t, and pretending didn’t either. I think something is wrong inside. Do you want to tell us about it? We’re right here, and we’re staying.”',
+        'Lumi is quiet for a long, long time. Then Lumi whispers, “My best friend Pip the squirrel moved far away, over the blue mountains. We used to play in our treehouse every single day, and now it’s just empty. I miss Pip so much.” Above them, the cloud rains softly, like tears.',
+        '{name} holds Lumi’s paw. “It’s okay to feel sad,” says {name}. “When you miss someone, it means they really, truly matter to you.” Lumi cries a little, which is perfectly okay too. And as Lumi lets the sad feeling out instead of running from it, the cloud shrinks a little.',
+        '“Let’s make a memory box,” Dream suggests. Into a little carved wooden box go the shiny acorn Pip once gave Lumi, a drawing of Pip’s magnificent fluffy tail, and a striped feather from their old treehouse. With each memory Lumi shares out loud, the cloud grows smaller and lighter.',
+        'Soon the cloud is tiny and soft as a cotton ball, and a little rainbow peeks shyly out of its middle. “I still miss Pip,” says Lumi. “Of course you do,” says {name}. “Missing someone isn’t a bad thing. It’s just your heart remembering how much they matter.”',
+        'That night, the tiny cloud curls up beside Lumi like a fluffy pillow, without a single raindrop. Lumi hugs the memory box close. Tomorrow, they will all write Pip a long letter, with a drawing of the little cloud that followed Lumi home. Lumi’s tail glows softly in the dark. Goodnight, little cloud.',
+      ],
+    },
+  },
+  choices: [
+    {
+      afterPage: 4,
+      ask: 'How can {name} help Lumi in the rain: hold a big leaf over Lumi like an umbrella, or just sit close beside Lumi?',
+      options: [
+        {
+          icon: '🍃',
+          label: 'A leaf umbrella',
+          line: '{name} holds a big leaf over Lumi. Drip, drop. It helps a tiny bit.',
+        },
+        {
+          icon: '🤗',
+          label: 'Sit close',
+          line: '{name} sits close beside Lumi, rain and all. Lumi leans in, just a little.',
+        },
+      ],
+    },
+    {
+      afterPage: 8,
+      ask: 'What should {name} add to the memory box: a picture of Pip and Lumi, or a pressed flower from the meadow?',
+      options: [
+        {
+          icon: '🖍️',
+          label: 'A picture',
+          line: '{name} draws Lumi and Pip holding paws in the treehouse. Lumi smiles at it for a long time.',
+        },
+        {
+          icon: '🌼',
+          label: 'A pressed flower',
+          line: '{name} adds a yellow flower from the meadow where Lumi and Pip used to play.',
+        },
+      ],
+    },
+  ],
+} satisfies StarterStory;
