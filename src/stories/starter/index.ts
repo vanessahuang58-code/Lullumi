@@ -71,6 +71,7 @@ import porcupineWhoWantedAHug from './porcupine-who-wanted-a-hug';
 import rainyDayPuddleParade from './rainy-day-puddle-parade';
 import robotWhoCouldntFollowInstructions from './robot-who-couldnt-follow-instructions';
 import sandcastleThatWantedToSwim from './sandcastle-that-wanted-to-swim';
+import seashellThatHeldTheSea from './seashell-that-held-the-sea';
 import secretGardenKingdom from './secret-garden-kingdom';
 import seedWhoWasScaredToGrow from './seed-who-was-scared-to-grow';
 import sheepWhoWouldntBeCounted from './sheep-who-wouldnt-be-counted';
@@ -195,6 +196,7 @@ export const starterStories: readonly StarterStory[] = [
   dreamBoatOnTheMilkyWay,
   bookThatHatchedADragon,
   wizardsRunawayHat,
+  seashellThatHeldTheSea,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
