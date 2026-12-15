@@ -5,6 +5,7 @@ import birthdayCakeThatRanAway from './birthday-cake-that-ran-away';
 import blanketMadeOfNightSky from './blanket-made-of-night-sky';
 import bookThatHatchedADragon from './book-that-hatched-a-dragon';
 import bubbleThatWouldntPop from './bubble-that-wouldnt-pop';
+import camelAndTheMovingOasis from './camel-and-the-moving-oasis';
 import captainWhiskers from './captain-whiskers';
 import cardboardRocket from './cardboard-rocket';
 import carnivalAfterMidnight from './carnival-after-midnight';
@@ -213,6 +214,7 @@ export const starterStories: readonly StarterStory[] = [
   kiteThatPulledUsAcrossTheSea,
   lostCityOfTheAnts,
   friendlyYetiOfFrostyPeak,
+  camelAndTheMovingOasis,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
