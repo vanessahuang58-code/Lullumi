@@ -28,6 +28,7 @@ import houseThatWhispered from './house-that-whispered';
 import jungleDrumMystery from './jungle-drum-mystery';
 import kingdomInsideARaindrop from './kingdom-inside-a-raindrop';
 import lanternThatWouldntLetGo from './lantern-that-wouldnt-let-go';
+import leafWhoDidntWantToFall from './leaf-who-didnt-want-to-fall';
 import libraryOfLostYawns from './library-of-lost-yawns';
 import lighthouseThatHummed from './lighthouse-that-hummed';
 import lionAndMouse from './lion-and-mouse';
@@ -141,6 +142,7 @@ export const starterStories: readonly StarterStory[] = [
   crayonWhoColoredOutsideTheLines,
   bearWhoWouldntShareTheSwing,
   snowmanWhoWantedToSeeSummer,
+  leafWhoDidntWantToFall,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
