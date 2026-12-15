@@ -55,6 +55,7 @@ import starSeeds from './star-seeds';
 import starWhoCouldntFallAsleep from './star-who-couldnt-fall-asleep';
 import tallestTreeInTheWorld from './tallest-tree-in-the-world';
 import teapotWhoCouldntStopSinging from './teapot-who-couldnt-stop-singing';
+import tigerTooShyToRoar from './tiger-too-shy-to-roar';
 import tortoiseAndHare from './tortoise-and-hare';
 import veryPoliteVolcano from './very-polite-volcano';
 import wellOfTinyWishes from './well-of-tiny-wishes';
@@ -131,6 +132,7 @@ export const starterStories: readonly StarterStory[] = [
   lunaAndTheMissingEcho,
   deepSeaTeacupSubmarine,
   porcupineWhoWantedAHug,
+  tigerTooShyToRoar,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
