@@ -29,6 +29,7 @@ import jungleDrumMystery from './jungle-drum-mystery';
 import kindnessValentines from './kindness-valentines';
 import kingdomInsideARaindrop from './kingdom-inside-a-raindrop';
 import lanternThatWouldntLetGo from './lantern-that-wouldnt-let-go';
+import lastNightOfTheYear from './last-night-of-the-year';
 import leafWhoDidntWantToFall from './leaf-who-didnt-want-to-fall';
 import libraryOfLostYawns from './library-of-lost-yawns';
 import lighthouseThatHummed from './lighthouse-that-hummed';
@@ -151,6 +152,7 @@ export const starterStories: readonly StarterStory[] = [
   sandcastleThatWantedToSwim,
   mooncakeAndTheJadeRabbit,
   kindnessValentines,
+  lastNightOfTheYear,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
