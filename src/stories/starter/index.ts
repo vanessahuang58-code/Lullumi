@@ -43,6 +43,7 @@ import houseThatWhispered from './house-that-whispered';
 import jungleDrumMystery from './jungle-drum-mystery';
 import kindnessValentines from './kindness-valentines';
 import kingdomInsideARaindrop from './kingdom-inside-a-raindrop';
+import kiteThatPulledUsAcrossTheSea from './kite-that-pulled-us-across-the-sea';
 import lanternThatWouldntLetGo from './lantern-that-wouldnt-let-go';
 import lastNightOfTheYear from './last-night-of-the-year';
 import leafWhoDidntWantToFall from './leaf-who-didnt-want-to-fall';
@@ -207,6 +208,7 @@ export const starterStories: readonly StarterStory[] = [
   windWhoCollectedWhistles,
   mirrorThatLaughed,
   musicBoxDancer,
+  kiteThatPulledUsAcrossTheSea,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
