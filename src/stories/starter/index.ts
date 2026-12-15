@@ -13,6 +13,7 @@ import cloudThatFollowedLumi from './cloud-that-followed-lumi';
 import collectedClouds from './collected-clouds';
 import crayonWhoColoredOutsideTheLines from './crayon-who-colored-outside-the-lines';
 import dayGravityTookANap from './day-gravity-took-a-nap';
+import dayTheShoesWalkedAway from './day-the-shoes-walked-away';
 import deepSeaTeacupSubmarine from './deep-sea-teacup-submarine';
 import dinosaurUnderTheBed from './dinosaur-under-the-bed';
 import dinosaurWhoAteTheHomework from './dinosaur-who-ate-the-homework';
@@ -157,6 +158,7 @@ export const starterStories: readonly StarterStory[] = [
   lastNightOfTheYear,
   rainyDayPuddleParade,
   greatJellyWobble,
+  dayTheShoesWalkedAway,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
