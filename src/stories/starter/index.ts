@@ -61,6 +61,7 @@ import moonWhoLostHerSlippers from './moon-who-lost-her-slippers';
 import mooncakeAndTheJadeRabbit from './mooncake-and-the-jade-rabbit';
 import moonmothsLostLullaby from './moonmoths-lost-lullaby';
 import moonsBedtimeBath from './moons-bedtime-bath';
+import musicBoxDancer from './music-box-dancer';
 import nightTheStarsFellDown from './night-the-stars-fell-down';
 import nightTrainToDreamland from './night-train-to-dreamland';
 import owlWhoReadBedtimeStories from './owl-who-read-bedtime-stories';
@@ -205,6 +206,7 @@ export const starterStories: readonly StarterStory[] = [
   glassFlowerGarden,
   windWhoCollectedWhistles,
   mirrorThatLaughed,
+  musicBoxDancer,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
