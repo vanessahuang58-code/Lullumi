@@ -44,6 +44,7 @@ import starWhoCouldntFallAsleep from './star-who-couldnt-fall-asleep';
 import teapotWhoCouldntStopSinging from './teapot-who-couldnt-stop-singing';
 import tortoiseAndHare from './tortoise-and-hare';
 import veryPoliteVolcano from './very-polite-volcano';
+import wellOfTinyWishes from './well-of-tiny-wishes';
 import whaleWithTheHiccups from './whale-with-the-hiccups';
 import type { AgeGroup, ReadingLevel, StarterStory } from './types';
 
@@ -103,6 +104,7 @@ export const starterStories: readonly StarterStory[] = [
   blanketMadeOfNightSky,
   lighthouseThatHummed,
   paintbrushThatPaintedDoors,
+  wellOfTinyWishes,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
