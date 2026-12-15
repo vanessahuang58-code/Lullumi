@@ -1,5 +1,6 @@
 import birthdayBalloonThatGrew from './birthday-balloon-that-grew';
 import birthdayCakeThatRanAway from './birthday-cake-that-ran-away';
+import blanketMadeOfNightSky from './blanket-made-of-night-sky';
 import captainWhiskers from './captain-whiskers';
 import carnivalAfterMidnight from './carnival-after-midnight';
 import christmasStar from './christmas-star';
@@ -97,6 +98,7 @@ export const starterStories: readonly StarterStory[] = [
   nightTrainToDreamland,
   sheepWhoWouldntBeCounted,
   sleepySnowGlobe,
+  blanketMadeOfNightSky,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
