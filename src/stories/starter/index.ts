@@ -29,6 +29,7 @@ import moonWhoLostHerSlippers from './moon-who-lost-her-slippers';
 import moonmothsLostLullaby from './moonmoths-lost-lullaby';
 import nightTheStarsFellDown from './night-the-stars-fell-down';
 import nightTrainToDreamland from './night-train-to-dreamland';
+import paintbrushThatPaintedDoors from './paintbrush-that-painted-doors';
 import pancakeMountain from './pancake-mountain';
 import penguinWhoWantedToBeAFlamingo from './penguin-who-wanted-to-be-a-flamingo';
 import pillowFortThatFloatedAway from './pillow-fort-that-floated-away';
@@ -101,6 +102,7 @@ export const starterStories: readonly StarterStory[] = [
   sleepySnowGlobe,
   blanketMadeOfNightSky,
   lighthouseThatHummed,
+  paintbrushThatPaintedDoors,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
