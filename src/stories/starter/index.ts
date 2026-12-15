@@ -40,6 +40,7 @@ import shoppingCartThatWouldntStop from './shopping-cart-that-wouldnt-stop';
 import sleepySnowGlobe from './sleepy-snow-globe';
 import slowestBoatInTheWorld from './slowest-boat-in-the-world';
 import sockMonsterWhoWantedAPair from './sock-monster-who-wanted-a-pair';
+import starSeeds from './star-seeds';
 import starWhoCouldntFallAsleep from './star-who-couldnt-fall-asleep';
 import teapotWhoCouldntStopSinging from './teapot-who-couldnt-stop-singing';
 import tortoiseAndHare from './tortoise-and-hare';
@@ -105,6 +106,7 @@ export const starterStories: readonly StarterStory[] = [
   lighthouseThatHummed,
   paintbrushThatPaintedDoors,
   wellOfTinyWishes,
+  starSeeds,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
