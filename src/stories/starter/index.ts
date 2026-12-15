@@ -47,6 +47,7 @@ import lighthouseThatHummed from './lighthouse-that-hummed';
 import lionAndMouse from './lion-and-mouse';
 import littleLampDiwali from './little-lamp-diwali';
 import lostBabyPenguin from './lost-baby-penguin';
+import lullabyGarden from './lullaby-garden';
 import lunaAndTheMissingEcho from './luna-and-the-missing-echo';
 import lunarNewYearDragon from './lunar-new-year-dragon';
 import mapThatDrewItself from './map-that-drew-itself';
@@ -185,6 +186,7 @@ export const starterStories: readonly StarterStory[] = [
   turtleWhoCarriedTheNight,
   fireflyLanternWalk,
   bearWhoCouldntHibernate,
+  lullabyGarden,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
