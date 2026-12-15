@@ -9,6 +9,7 @@ import carnivalAfterMidnight from './carnival-after-midnight';
 import christmasStar from './christmas-star';
 import cinderella from './cinderella';
 import clockThatRanBackwards from './clock-that-ran-backwards';
+import cloudPillowFactory from './cloud-pillow-factory';
 import cloudThatFollowedLumi from './cloud-that-followed-lumi';
 import collectedClouds from './collected-clouds';
 import cookieJarThatBurped from './cookie-jar-that-burped';
@@ -177,6 +178,7 @@ export const starterStories: readonly StarterStory[] = [
   goatWhoAteTheMayorsHat,
   moonsBedtimeBath,
   owlWhoReadBedtimeStories,
+  cloudPillowFactory,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
