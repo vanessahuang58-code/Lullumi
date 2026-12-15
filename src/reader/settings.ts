@@ -1,15 +1,35 @@
 import { Endpoint, Entity } from '@data-client/endpoint';
 
+import type { PassLevel } from '@/reading/match';
 import { ageGroups, readingLevels, type AgeGroup, type ReadingLevel } from '@/stories/starter';
 import { loadSaved, save } from '@/storage/device';
 
-/** Who the hero is and how the words read: set once, used by every book. */
+/** How often a page waits for the child to read it aloud before the next one opens. */
+export type ReadAloudOften = 'off' | 'some' | 'every';
+export const readAloudOften: readonly ReadAloudOften[] = ['off', 'some', 'every'];
+
+/** What the child reads aloud at a read-aloud turn: the page's trickiest word, or the whole page. */
+export type ReadAloudWhat = 'word' | 'page';
+export const readAloudWhat: readonly ReadAloudWhat[] = ['word', 'page'];
+
+export const passLevels: readonly PassLevel[] = ['try', 'close', 'every'];
+
+/** Who the hero is, how the words read, and the grown-up's reading help: set once, used by every book. */
 export class ReaderSettings extends Entity {
   readonly id = 'reader';
   /** The child's name, which the story uses wherever it says `{name}`. */
   readonly name: string = '';
   readonly age: AgeGroup = '4-5';
   readonly level: ReadingLevel = 'simple';
+  /** A tap on a word says it, sounds it out and tells what it means. */
+  readonly wordHelp: boolean = true;
+  /** A soft dotted line under words that may be new. */
+  readonly markNewWords: boolean = true;
+  readonly readAloud: ReadAloudOften = 'off';
+  readonly readAloudWhat: ReadAloudWhat = 'page';
+  readonly passLevel: PassLevel = 'try';
+  /** Read-aloud turns in bedtime books too; off keeps Night mode calm. */
+  readonly readAloudAtBedtime: boolean = false;
 
   static override key = 'ReaderSettings';
 
@@ -20,11 +40,30 @@ export class ReaderSettings extends Entity {
       name: typeof input.name === 'string' ? input.name : '',
       ...(ageGroups.includes(input.age as AgeGroup) && { age: input.age }),
       ...(Object.hasOwn(readingLevels, input.level ?? '') && { level: input.level }),
+      ...(typeof input.wordHelp === 'boolean' && { wordHelp: input.wordHelp }),
+      ...(typeof input.markNewWords === 'boolean' && { markNewWords: input.markNewWords }),
+      ...(readAloudOften.includes(input.readAloud!) && { readAloud: input.readAloud }),
+      ...(readAloudWhat.includes(input.readAloudWhat!) && { readAloudWhat: input.readAloudWhat }),
+      ...(passLevels.includes(input.passLevel!) && { passLevel: input.passLevel }),
+      ...(typeof input.readAloudAtBedtime === 'boolean' && {
+        readAloudAtBedtime: input.readAloudAtBedtime,
+      }),
     };
   }
 }
 
-export type ReaderSettingsValues = Pick<ReaderSettings, 'name' | 'age' | 'level'>;
+export type ReaderSettingsValues = Pick<
+  ReaderSettings,
+  | 'name'
+  | 'age'
+  | 'level'
+  | 'wordHelp'
+  | 'markNewWords'
+  | 'readAloud'
+  | 'readAloudWhat'
+  | 'passLevel'
+  | 'readAloudAtBedtime'
+>;
 
 const settingsName = 'reader-settings';
 

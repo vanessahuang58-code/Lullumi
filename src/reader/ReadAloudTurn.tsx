@@ -1,0 +1,283 @@
+import { Button, Dialog, Inline, Spinner, Stack, Text } from '@reactive/silk-native';
+import { useEffect, useRef, useState } from 'react';
+import { StyleSheet } from 'react-native';
+
+import { hearingSupport, listen, prepareHearing, type Hearing } from '@/reading/listen';
+import { heardWords, passes, type PassLevel } from '@/reading/match';
+import { say } from '@/reading/speech';
+import { isNewWord, soundParts, tokens } from '@/reading/words';
+
+import type { ReadAloudWhat } from './settings';
+import { PageWords } from './WordHelp';
+
+/** Words a child practises after a read that didn't pass, at most. */
+const practiceAtMost = 3;
+
+type Phase =
+  | { readonly at: 'ask'; readonly note?: string }
+  | { readonly at: 'readying' }
+  | { readonly at: 'listening' }
+  | { readonly at: 'practice'; readonly words: readonly string[]; readonly word: number }
+  | { readonly at: 'passed' };
+
+/**
+ * The child's turn to read before the next page opens. Lullumi listens where
+ * the device can hear on its own; elsewhere a grown-up taps "We read it!". A
+ * real try counts, "Read it together" and "Skip for now" are always there, and
+ * nothing ever scolds.
+ */
+export function ReadAloudTurn({
+  name,
+  text,
+  what,
+  passLevel,
+  onPass,
+  onClose,
+}: {
+  readonly name: string;
+  /** The page's words. */
+  readonly text: string;
+  readonly what: ReadAloudWhat;
+  readonly passLevel: PassLevel;
+  /** The child read (or skipped): open the next page. */
+  readonly onPass: () => void;
+  /** Put the turn away without turning the page. */
+  readonly onClose: () => void;
+}) {
+  const target = what === 'word' ? trickiestWord(text, name) : text;
+  const words = tokens(target).map((token) => token.word);
+  const [hearing, setHearing] = useState<Hearing | undefined>(undefined);
+  const [phase, setPhase] = useState<Phase>({ at: 'ask' });
+  const [heard, setHeard] = useState<readonly boolean[]>(() => words.map(() => false));
+  const transcript = useRef('');
+  const listener = useRef<{ stop: () => void } | undefined>(undefined);
+
+  useEffect(() => {
+    let live = true;
+    void hearingSupport().then((support) => live && setHearing(support));
+    return () => {
+      live = false;
+      listener.current?.stop();
+    };
+  }, []);
+
+  function finish(failed: boolean) {
+    listener.current = undefined;
+    if (failed) {
+      setHearing('unavailable');
+      setPhase({ at: 'ask' });
+      return;
+    }
+    const said = transcript.current;
+    const flags = heardWords(words, said);
+    setHeard(flags);
+    if (!said.trim()) {
+      setPhase({ at: 'ask', note: 'Lumi didn’t hear anything. Try again, a little louder?' });
+    } else if (passes(passLevel, flags, said)) {
+      setPhase({ at: 'passed' });
+    } else {
+      // New words first: they're the ones worth sounding out.
+      const missed = [...new Set(words.filter((word, at) => word && !flags[at]))].sort(
+        (a, b) => Number(isNewWord(b)) - Number(isNewWord(a)),
+      );
+      setPhase({ at: 'practice', words: missed.slice(0, practiceAtMost), word: 0 });
+    }
+  }
+
+  async function start() {
+    if (hearing === 'needs-download') {
+      setPhase({ at: 'readying' });
+      if (!(await prepareHearing())) {
+        setHearing('unavailable');
+        setPhase({ at: 'ask' });
+        return;
+      }
+      setHearing('ready');
+    }
+    transcript.current = '';
+    setHeard(words.map(() => false));
+    setPhase({ at: 'listening' });
+    listener.current = listen({
+      onHeard: (said) => {
+        transcript.current = said;
+        const flags = heardWords(words, said);
+        setHeard(flags);
+        if (flags.every(Boolean)) listener.current?.stop();
+      },
+      onEnd: finish,
+    });
+  }
+
+  function nextPractice(phase: Extract<Phase, { at: 'practice' }>) {
+    setPhase(
+      phase.word + 1 < phase.words.length ? { ...phase, word: phase.word + 1 } : { at: 'passed' },
+    );
+  }
+
+  const canListen = hearing === 'ready' || hearing === 'needs-download';
+
+  return (
+    <Dialog.Root open onOpenChange={(open) => !open && onClose()}>
+      <Dialog.Content placement="bottom">
+        <Stack gap="4" align="center">
+          {phase.at === 'passed' ? (
+            <>
+              <Text role="headingXl" accessible={false}>
+                ⭐
+              </Text>
+              <Dialog.Title size="lg" style={styles.center}>
+                {`Beautiful reading, ${name}!`}
+              </Dialog.Title>
+              <Button tone="accent" size="lg" style={styles.wide} onPress={onPass}>
+                Next page →
+              </Button>
+            </>
+          ) : phase.at === 'practice' ? (
+            <Practice
+              name={name}
+              word={phase.words[phase.word]!}
+              onSaidIt={() => nextPractice(phase)}
+              onAgain={() => void start()}
+            />
+          ) : (
+            <>
+              <Dialog.Title size="lg" style={styles.center}>
+                {phase.at === 'listening'
+                  ? 'Lumi is listening…'
+                  : canListen || hearing === undefined
+                    ? `Your turn, ${name}!`
+                    : `Read to your grown-up, ${name}!`}
+              </Dialog.Title>
+              {phase.at === 'ask' && phase.note ? (
+                <Text role="body" tone="secondary" style={styles.center}>
+                  {phase.note}
+                </Text>
+              ) : null}
+              {what === 'word' ? (
+                <Text role="headingXl" style={styles.center}>
+                  {target}
+                </Text>
+              ) : (
+                <PageWords
+                  text={target}
+                  onWord={undefined}
+                  markNewWords={false}
+                  glowing={phase.at === 'listening' ? heard : undefined}
+                />
+              )}
+              {phase.at === 'readying' ? (
+                <Inline gap="2" align="center">
+                  <Spinner size="sm" />
+                  <Text role="bodySm" tone="secondary">
+                    Getting Lumi’s ears ready…
+                  </Text>
+                </Inline>
+              ) : phase.at === 'listening' ? (
+                <Button
+                  tone="accent"
+                  size="lg"
+                  style={styles.wide}
+                  onPress={() => listener.current?.stop()}
+                >
+                  ✋ I’m done reading
+                </Button>
+              ) : hearing === undefined ? (
+                <Spinner size="sm" />
+              ) : canListen ? (
+                <Button tone="accent" size="lg" style={styles.wide} onPress={() => void start()}>
+                  🎤 Start reading
+                </Button>
+              ) : (
+                <Button
+                  tone="accent"
+                  size="lg"
+                  style={styles.wide}
+                  accessibilityHint="For a grown-up to tap once the child has read"
+                  onPress={() => setPhase({ at: 'passed' })}
+                >
+                  ⭐ We read it!
+                </Button>
+              )}
+            </>
+          )}
+          {phase.at === 'passed' ? null : (
+            <Inline gap="2" justify="center" wrap="wrap">
+              <Button tone="neutral" variant="soft" size="md" onPress={() => say(target)}>
+                📖 Read it together
+              </Button>
+              <Button tone="neutral" variant="ghost" size="md" onPress={onPass}>
+                Skip for now
+              </Button>
+            </Inline>
+          )}
+        </Stack>
+      </Dialog.Content>
+    </Dialog.Root>
+  );
+}
+
+/** A missed word, sounded out together, then said by the child. */
+function Practice({
+  name,
+  word,
+  onSaidIt,
+  onAgain,
+}: {
+  readonly name: string;
+  readonly word: string;
+  readonly onSaidIt: () => void;
+  readonly onAgain: () => void;
+}) {
+  return (
+    <>
+      <Dialog.Title size="lg" style={styles.center}>
+        {`So close, ${name}! Let’s try this one together.`}
+      </Dialog.Title>
+      <Text role="headingXl">{word}</Text>
+      <Inline gap="2" wrap="wrap" justify="center">
+        {soundParts(word).map((part, at) => (
+          <Button
+            key={at}
+            tone="accent"
+            variant="outline"
+            size="lg"
+            accessibilityLabel={`Hear ${part}`}
+            onPress={() => say(part, { slow: true })}
+          >
+            {part}
+          </Button>
+        ))}
+        <Button
+          tone="accent"
+          variant="soft"
+          size="lg"
+          accessibilityLabel={`Hear ${word}`}
+          onPress={() => say(word)}
+        >
+          🔊
+        </Button>
+      </Inline>
+      <Button tone="accent" size="lg" style={styles.wide} onPress={onSaidIt}>
+        🗣️ I said it!
+      </Button>
+      <Button tone="accent" variant="soft" size="md" onPress={onAgain}>
+        🎤 Try again
+      </Button>
+    </>
+  );
+}
+
+/** The word on a page most worth practising: the longest new word, else the longest word. */
+export function trickiestWord(text: string, name: string): string {
+  const words = tokens(text)
+    .map((token) => token.word)
+    .filter((word) => word && word !== name.trim().toLowerCase());
+  const fresh = words.filter(isNewWord);
+  const pool = fresh.length > 0 ? fresh : words;
+  return pool.reduce((best, word) => (word.length > best.length ? word : best), pool[0] ?? text);
+}
+
+const styles = StyleSheet.create({
+  center: { textAlign: 'center' },
+  wide: { width: '100%', maxWidth: 360 },
+});

@@ -25,10 +25,14 @@ import {
   type ReadingLevel,
 } from '@/stories/starter';
 import { themes } from '@/theme/themes';
+import { say } from '@/reading/speech';
 import { Page } from '@/ui/Page';
 
 import type { Book } from './books';
+import { Choices } from './Choices';
 import { MovingPicture } from './MovingPicture';
+import { ReadAloudTurn } from './ReadAloudTurn';
+import { ReadingHelpSettings } from './ReadingHelpSettings';
 import {
   getBookmark,
   getReaderSettings,
@@ -37,6 +41,7 @@ import {
   type ReaderSettingsValues,
 } from './settings';
 import { bookSteps, pickedLine, reachableSteps, type Progress, type Step } from './steps';
+import { PageWords, WordCard } from './WordHelp';
 
 const levelList = Object.keys(readingLevels) as readonly ReadingLevel[];
 
@@ -62,13 +67,15 @@ function BookFlow({ book, night }: { readonly book: Book; readonly night: boolea
   const ctrl = useController();
   const settings = useSuspense(getReaderSettings);
   const bookmark = useSuspense(getBookmark, { book: story.id });
-  const [hero, setHero] = useState<ReaderSettingsValues>({
-    name: settings.name,
-    age: settings.age,
-    level: settings.level,
-  });
+  const [hero, setHero] = useState<ReaderSettingsValues>(() => settingsValues(settings));
   const [place, setPlace] = useState<Place>({ at: 'cover' });
   const [progress, setProgress] = useState<Progress>({ picks: [], keptGoing: false });
+  /** Steps whose page the child has read aloud (or skipped), so they turn freely now. */
+  const [readSteps, setReadSteps] = useState<ReadonlySet<number>>(() => new Set());
+  /** The step whose read-aloud turn is showing, if one is. */
+  const [turnAt, setTurnAt] = useState<number | undefined>(undefined);
+  /** The word whose card is open; empty for none. */
+  const [helpWord, setHelpWord] = useState('');
 
   const steps = bookSteps(story);
   // A place saved before the book changed shape may no longer exist: start over then.
@@ -138,6 +145,40 @@ function BookFlow({ book, night }: { readonly book: Book; readonly night: boolea
   const shown = steps.slice(0, reachableSteps(steps, progress));
   const current = Math.min(place.step, shown.length - 1);
   const next = current + 1 < shown.length ? current + 1 : undefined;
+  const readAloudHere = hero.readAloud !== 'off' && (!night || hero.readAloudAtBedtime);
+
+  /** Whether the page at this step waits for the child to read it before the next one opens. */
+  function waitsForReading(at: number): boolean {
+    const step = shown[at];
+    if (step?.kind !== 'page' || !readAloudHere || readSteps.has(at)) return false;
+    return hero.readAloud === 'every' || step.page % 3 === 1;
+  }
+
+  /** Turns to a step, unless the page showing waits to be read first: then it's the child's turn. */
+  function turnTo(target: number) {
+    if (target > current && waitsForReading(current)) {
+      setTurnAt(current);
+      return;
+    }
+    goTo(target);
+  }
+
+  function readIt(at: number) {
+    setReadSteps(new Set(readSteps).add(at));
+    setTurnAt(undefined);
+    if (at + 1 < shown.length) goTo(at + 1);
+  }
+
+  const locked = next !== undefined && waitsForReading(current);
+  const currentStep = shown[current];
+  const currentText = currentStep?.kind === 'page' ? pageWords(currentStep.page) : undefined;
+
+  /** The words of a page as read aloud: an answer's line, then the page's own words. */
+  function pageWords(page: number): string {
+    const line = pickedLine(story, page, progress.picks);
+    const text = pages[page]!;
+    return line === undefined ? text : `${withName(line, name)} ${text}`;
+  }
 
   function renderStep(step: Step, at: number) {
     switch (step.kind) {
@@ -150,6 +191,8 @@ function BookFlow({ book, night }: { readonly book: Book; readonly night: boolea
             pageLabel={`Page ${step.page + 1} of ${pages.length}`}
             line={line === undefined ? undefined : withName(line, name)}
             text={pages[step.page]!}
+            onWord={hero.wordHelp ? setHelpWord : undefined}
+            markNewWords={hero.markNewWords}
           />
         );
       }
@@ -195,7 +238,7 @@ function BookFlow({ book, night }: { readonly book: Book; readonly night: boolea
     <Surface elevation="flat" radius="none" style={styles.fill}>
       <Pager.Root
         value={String(current)}
-        onValueChange={(value) => goTo(Number(value))}
+        onValueChange={(value) => turnTo(Number(value))}
         style={styles.fill}
       >
         {shown.map((step, at) => (
@@ -225,16 +268,38 @@ function BookFlow({ book, night }: { readonly book: Book; readonly night: boolea
           ✕
         </Button>
         <Button
-          variant="soft"
+          variant="ghost"
+          tone="neutral"
+          size="lg"
+          accessibilityLabel="Read this page to me"
+          disabled={currentText === undefined}
+          onPress={() => currentText !== undefined && say(currentText)}
+        >
+          🔊
+        </Button>
+        <Button
+          variant={locked ? 'outline' : 'soft'}
           tone="accent"
           size="lg"
-          accessibilityLabel="Next page"
+          accessibilityLabel={locked ? 'Read this page aloud to open the next one' : 'Next page'}
           disabled={next === undefined}
-          onPress={() => next !== undefined && goTo(next)}
+          onPress={() => next !== undefined && turnTo(next)}
         >
-          →
+          {locked ? '🔒' : '→'}
         </Button>
       </Inline>
+      <WordCard word={helpWord} onClose={() => setHelpWord('')} />
+      {turnAt !== undefined && shown[turnAt]?.kind === 'page' ? (
+        <ReadAloudTurn
+          key={turnAt}
+          name={name}
+          text={pageWords((shown[turnAt] as { readonly page: number }).page)}
+          what={hero.readAloudWhat}
+          passLevel={hero.passLevel}
+          onPass={() => readIt(turnAt)}
+          onClose={() => setTurnAt(undefined)}
+        />
+      ) : null}
     </Surface>
   );
 }
@@ -310,6 +375,8 @@ function Cover({
           onChange={(level) => onHeroChange({ ...hero, level })}
         />
 
+        <ReadingHelpSettings settings={hero} onChange={onHeroChange} />
+
         <Inline gap="3" wrap="wrap">
           {resumeAt > 0 ? (
             <Button tone="accent" size="lg" disabled={!ready} onPress={onResume}>
@@ -331,43 +398,6 @@ function Cover({
   );
 }
 
-/** A row of buttons that picks one value, for a grown-up setting. */
-function Choices<V extends string>({
-  label,
-  options,
-  value,
-  onChange,
-}: {
-  readonly label: string;
-  readonly options: readonly { readonly value: V; readonly text: string }[];
-  readonly value: V;
-  readonly onChange: (value: V) => void;
-}) {
-  return (
-    <Stack gap="2">
-      <Text role="label">{label}</Text>
-      <Inline gap="2" wrap="wrap" accessibilityRole="radiogroup" accessibilityLabel={label}>
-        {options.map((option) => {
-          const selected = option.value === value;
-          return (
-            <Button
-              key={option.value}
-              tone="accent"
-              variant={selected ? 'solid' : 'soft'}
-              size="sm"
-              accessibilityRole="radio"
-              {...a11yState({ checked: selected })}
-              onPress={() => onChange(option.value)}
-            >
-              {option.text}
-            </Button>
-          );
-        })}
-      </Inline>
-    </Stack>
-  );
-}
-
 /** One page: its painting, then the words, big enough to read together. */
 function BookPage({
   picture,
@@ -375,6 +405,8 @@ function BookPage({
   pageLabel,
   line,
   text,
+  onWord,
+  markNewWords,
 }: {
   readonly picture: number;
   readonly night: boolean;
@@ -382,18 +414,17 @@ function BookPage({
   /** A line the child's last answer added, read before the page's own words. */
   readonly line: string | undefined;
   readonly text: string;
+  /** Opens a tapped word's card; leave out when word help is off. */
+  readonly onWord: ((word: string) => void) | undefined;
+  readonly markNewWords: boolean;
 }) {
   return (
     <Stack gap="4">
       <MovingPicture picture={picture} label={pageLabel} night={night} />
       {line === undefined ? null : (
-        <Text role="body" tone="secondary" style={[styles.words, styles.line]}>
-          {line}
-        </Text>
+        <PageWords text={line} onWord={onWord} markNewWords={markNewWords} secondary />
       )}
-      <Text role="body" style={styles.words}>
-        {text}
-      </Text>
+      <PageWords text={text} onWord={onWord} markNewWords={markNewWords} />
     </Stack>
   );
 }
@@ -522,9 +553,33 @@ const styles = StyleSheet.create({
   fill: { flex: 1 },
   shrink: { flexShrink: 1 },
   center: { textAlign: 'center' },
-  words: { fontSize: 22, lineHeight: 34 },
-  line: { fontStyle: 'italic' },
   moment: { marginTop: 24 },
   answers: { width: '100%', maxWidth: 360 },
   bar: { paddingHorizontal: 16, paddingVertical: 8 },
 });
+
+/** The saved settings as the values the cover edits. */
+function settingsValues(settings: ReaderSettingsValues): ReaderSettingsValues {
+  const {
+    name,
+    age,
+    level,
+    wordHelp,
+    markNewWords,
+    readAloud,
+    readAloudWhat,
+    passLevel,
+    readAloudAtBedtime,
+  } = settings;
+  return {
+    name,
+    age,
+    level,
+    wordHelp,
+    markNewWords,
+    readAloud,
+    readAloudWhat,
+    passLevel,
+    readAloudAtBedtime,
+  };
+}

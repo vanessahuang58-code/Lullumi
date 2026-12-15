@@ -1,6 +1,6 @@
 import { describe, expect, it } from '@jest/globals';
 
-import { Bookmark } from './settings';
+import { Bookmark, ReaderSettings } from './settings';
 
 describe('Bookmark', () => {
   it('keeps a saved place, reading unanswered questions as not yet', () => {
@@ -22,6 +22,27 @@ describe('Bookmark', () => {
       id: 'b',
       step: 0,
       picks: [],
+    });
+  });
+});
+
+describe('ReaderSettings', () => {
+  it('keeps saved reading help and drops values it does not know', () => {
+    expect(
+      ReaderSettings.process({
+        name: 'Arya',
+        wordHelp: false,
+        readAloud: 'every',
+        readAloudWhat: 'sometimes' as never,
+        passLevel: 'close',
+        readAloudAtBedtime: 'yes' as never,
+      }),
+    ).toEqual({
+      id: 'reader',
+      name: 'Arya',
+      wordHelp: false,
+      readAloud: 'every',
+      passLevel: 'close',
     });
   });
 });

@@ -8,6 +8,8 @@ import { Reader } from './Reader';
 
 const mockParams: { book?: string } = {};
 
+jest.mock('expo-speech', () => ({ speak: jest.fn(), stop: jest.fn(async () => {}) }));
+
 jest.mock('expo-router', () => ({
   ...jest.requireActual<object>('expo-router'),
   useLocalSearchParams: () => mockParams,
@@ -33,6 +35,18 @@ async function openAs(name: string) {
   fireEvent.click(screen.getByRole('button', { name: /Open the book/ }));
 }
 
+/**
+ * Finds story words, which word help prints one tappable word at a time: the
+ * smallest element whose whole text matches.
+ */
+function words(match: string | RegExp) {
+  const fits = (text: string) => (typeof match === 'string' ? text === match : match.test(text));
+  return (_: string, element: Element | null) =>
+    element !== null &&
+    fits(element.textContent ?? '') &&
+    !Array.from(element.children).some((child) => fits(child.textContent ?? ''));
+}
+
 const next = () => fireEvent.click(screen.getByRole('button', { name: 'Next page' }));
 
 describe('Reader', () => {
@@ -48,7 +62,7 @@ describe('Reader', () => {
     const open = await screen.findByRole('button', { name: /Open the book/ });
     expect(open.getAttribute('aria-disabled')).toBe('true');
     await openAs('Arya');
-    expect(await screen.findByText(/^Arya collects clouds in glass jars!/)).toBeTruthy();
+    expect(await screen.findByText(words(/^Arya collects clouds in glass jars!/))).toBeTruthy();
   });
 
   it('asks the child by name and opens the next page with the answer', async () => {
@@ -64,7 +78,7 @@ describe('Reader', () => {
     );
     fireEvent.click(screen.getByRole('radio', { name: /An umbrella/ }));
     expect(
-      screen.getByText('Arya pops open a big umbrella. Pitter-patter, pitter-patter!'),
+      screen.getByText(words('Arya pops open a big umbrella. Pitter-patter, pitter-patter!')),
     ).toBeTruthy();
   });
 
@@ -84,6 +98,44 @@ describe('Reader', () => {
     cleanup();
     renderReader('night-the-stars-fell-down');
     fireEvent.click(await screen.findByRole('button', { name: /Keep reading/ }));
-    expect(await screen.findByText(/The giant smiles/)).toBeTruthy();
+    expect(await screen.findByText(words(/The giant smiles/))).toBeTruthy();
+  });
+
+  it('says a tapped word and shows its sound parts and meaning', async () => {
+    renderReader('collected-clouds');
+    await openAs('Arya');
+    fireEvent.click(screen.getAllByRole('button', { name: 'Hear the word elephant' })[0]!);
+    expect(await screen.findByText('⭐ A huge gray animal with a long trunk.')).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Hear phant' })).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Close' }));
+  });
+
+  it('waits for the page to be read aloud when a grown-up asks for it', async () => {
+    renderReader('collected-clouds');
+    fireEvent.click(await screen.findByRole('radio', { name: 'Every page' }));
+    await openAs('Arya');
+    fireEvent.click(
+      screen.getByRole('button', { name: 'Read this page aloud to open the next one' }),
+    );
+    // This browser can't listen on its own, so a grown-up says when the child has read.
+    fireEvent.click(await screen.findByRole('button', { name: /We read it!/ }));
+    fireEvent.click(await screen.findByRole('button', { name: /Next page →/ }));
+    expect(await screen.findByText(words(/^Bump! The shelf wobbles/))).toBeTruthy();
+
+    // A page read once turns freely after that.
+    fireEvent.click(screen.getByRole('button', { name: 'Back a page' }));
+    next();
+    expect(await screen.findByText(words(/^Bump! The shelf wobbles/))).toBeTruthy();
+  });
+
+  it('always lets the child skip the read-aloud turn', async () => {
+    renderReader('collected-clouds');
+    fireEvent.click(await screen.findByRole('radio', { name: 'Every page' }));
+    await openAs('Arya');
+    fireEvent.click(
+      screen.getByRole('button', { name: 'Read this page aloud to open the next one' }),
+    );
+    fireEvent.click(await screen.findByRole('button', { name: 'Skip for now' }));
+    expect(await screen.findByText(words(/^Bump! The shelf wobbles/))).toBeTruthy();
   });
 });
