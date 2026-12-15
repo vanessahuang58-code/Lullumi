@@ -28,6 +28,7 @@ import moonmothsLostLullaby from './moonmoths-lost-lullaby';
 import nightTheStarsFellDown from './night-the-stars-fell-down';
 import pancakeMountain from './pancake-mountain';
 import penguinWhoWantedToBeAFlamingo from './penguin-who-wanted-to-be-a-flamingo';
+import pillowFortThatFloatedAway from './pillow-fort-that-floated-away';
 import robotWhoCouldntFollowInstructions from './robot-who-couldnt-follow-instructions';
 import secretGardenKingdom from './secret-garden-kingdom';
 import shoppingCartThatWouldntStop from './shopping-cart-that-wouldnt-stop';
@@ -89,6 +90,7 @@ export const starterStories: readonly StarterStory[] = [
   birthdayBalloonThatGrew,
   starWhoCouldntFallAsleep,
   moonmothsLostLullaby,
+  pillowFortThatFloatedAway,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
