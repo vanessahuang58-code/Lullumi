@@ -48,6 +48,7 @@ import slowestBoatInTheWorld from './slowest-boat-in-the-world';
 import sockMonsterWhoWantedAPair from './sock-monster-who-wanted-a-pair';
 import starSeeds from './star-seeds';
 import starWhoCouldntFallAsleep from './star-who-couldnt-fall-asleep';
+import tallestTreeInTheWorld from './tallest-tree-in-the-world';
 import teapotWhoCouldntStopSinging from './teapot-who-couldnt-stop-singing';
 import tortoiseAndHare from './tortoise-and-hare';
 import veryPoliteVolcano from './very-polite-volcano';
@@ -119,6 +120,7 @@ export const starterStories: readonly StarterStory[] = [
   mapThatDrewItself,
   cardboardRocket,
   lostBabyPenguin,
+  tallestTreeInTheWorld,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
