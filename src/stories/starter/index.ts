@@ -185,6 +185,7 @@ import tallestTreeInTheWorld from './tallest-tree-in-the-world';
 import teapotWhoCouldntStopSinging from './teapot-who-couldnt-stop-singing';
 import thankYouEcho from './thank-you-echo';
 import thankYouFeast from './thank-you-feast';
+import thumbelinaAndTheStarSwallow from './thumbelina-and-the-star-swallow';
 import tigerTooShyToRoar from './tiger-too-shy-to-roar';
 import tiniestSuperhero from './tiniest-superhero';
 import tinyPlanetCouldntSleep from './tiny-planet-couldnt-sleep';
@@ -423,6 +424,7 @@ export const starterStories: readonly StarterStory[] = [
   diggerWhoDugToTheOtherSide,
   soccerBallThatWouldntGoIn,
   dragonWhoOnlyBlewBubbles,
+  thumbelinaAndTheStarSwallow,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
