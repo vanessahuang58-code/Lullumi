@@ -165,6 +165,7 @@ import teapotWhoCouldntStopSinging from './teapot-who-couldnt-stop-singing';
 import thankYouEcho from './thank-you-echo';
 import thankYouFeast from './thank-you-feast';
 import tigerTooShyToRoar from './tiger-too-shy-to-roar';
+import tiniestSuperhero from './tiniest-superhero';
 import tinyPlanetCouldntSleep from './tiny-planet-couldnt-sleep';
 import toasterThatLaunchedBreakfast from './toaster-that-launched-breakfast';
 import tortoiseAndHare from './tortoise-and-hare';
@@ -377,6 +378,7 @@ export const starterStories: readonly StarterStory[] = [
   lumiAndTheLostSuperGlow,
   heroSchoolTestDay,
   superSneeze,
+  tiniestSuperhero,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
