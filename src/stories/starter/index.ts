@@ -54,6 +54,7 @@ import glassFlowerGarden from './glass-flower-garden';
 import goatWhoAteTheMayorsHat from './goat-who-ate-the-mayors-hat';
 import goodnightQuilt from './goodnight-quilt';
 import greatDinosaurFossilHunt from './great-dinosaur-fossil-hunt';
+import greatGalaxyBubble from './great-galaxy-bubble';
 import greatJellyWobble from './great-jelly-wobble';
 import greatSpaghettiEscape from './great-spaghetti-escape';
 import greatToothFairyMixUp from './great-tooth-fairy-mix-up';
@@ -349,6 +350,7 @@ export const starterStories: readonly StarterStory[] = [
   giantCupcakeThatAteTheTown,
   nightTheStarsWentMissing,
   tinyPlanetCouldntSleep,
+  greatGalaxyBubble,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
