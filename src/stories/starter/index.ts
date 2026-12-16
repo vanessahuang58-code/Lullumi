@@ -1,3 +1,5 @@
+import { schoolGrades, stretchSteps, type SchoolGrade, type WordStretch } from '@/words/grades';
+
 import badgerAndTheBigMad from './badger-and-the-big-mad';
 import bearWhoCouldntHibernate from './bear-who-couldnt-hibernate';
 import bearWhoWouldntShareTheSwing from './bear-who-wouldnt-share-the-swing';
@@ -165,7 +167,6 @@ import windWhoCollectedWhistles from './wind-who-collected-whistles';
 import wizardsRunawayHat from './wizards-runaway-hat';
 import worryMonsterWhoAteTheWhatIfs from './worry-monster-who-ate-the-what-ifs';
 import zebraWhoWantedSpots from './zebra-who-wanted-spots';
-import { schoolGrades, stretchSteps, type SchoolGrade, type WordStretch } from '@/words/grades';
 
 import type { AgeGroup, ReadingLevel, StarterStory } from './types';
 
@@ -350,22 +351,11 @@ export const starterStories: readonly StarterStory[] = [
   cinderella,
 ];
 
-/** Each age group and what the parent sees it called, youngest first. */
-export const ageGroupLabels: Readonly<Record<AgeGroup, string>> = {
-  '2-3': 'Ages 2-3',
-  '4-5': 'Ages 4-5',
-  '6-7': 'Ages 6-7',
-  '8-9': 'Ages 8-9',
-};
+/** The age groups stories are written for, youngest first. */
+export const ageGroups: readonly AgeGroup[] = ['2-3', '4-5', '6-7', '8-9'];
 
-export const ageGroups = Object.keys(ageGroupLabels) as readonly AgeGroup[];
-
-/** Each reading level and what the parent sees it called. */
-export const readingLevels: Readonly<Record<ReadingLevel, string>> = {
-  simple: 'Super simple',
-  harder: 'Harder',
-  challenging: 'More challenging',
-};
+/** The reading levels inside each age group, easiest first. */
+export const readingLevels: readonly ReadingLevel[] = ['simple', 'harder', 'challenging'];
 
 /** One written version of a story: the age group and reading level it was written for. */
 export interface StoryVersion {
@@ -374,26 +364,40 @@ export interface StoryVersion {
 }
 
 /**
- * The version each school grade reads, youngest first. Every story has all of
- * them, from short pages of a few words to long pages with richer words.
+ * The version each school grade reads. Every story has all of them, from
+ * short pages of a few words to long pages with richer words.
  */
-const versionLadder: readonly StoryVersion[] = [
-  { age: '2-3', level: 'simple' },
-  { age: '4-5', level: 'simple' },
-  { age: '4-5', level: 'harder' },
-  { age: '6-7', level: 'harder' },
-  { age: '6-7', level: 'challenging' },
-  { age: '8-9', level: 'harder' },
-  { age: '8-9', level: 'challenging' },
-];
+const gradeVersions: Readonly<Record<SchoolGrade, StoryVersion>> = {
+  pre: { age: '2-3', level: 'simple' },
+  K: { age: '4-5', level: 'simple' },
+  '1': { age: '4-5', level: 'harder' },
+  '2': { age: '6-7', level: 'harder' },
+  '3': { age: '6-7', level: 'challenging' },
+  '4': { age: '8-9', level: 'harder' },
+  '5': { age: '8-9', level: 'challenging' },
+};
 
 /**
- * The version a child reads: the one for their grade, or the one a grade
+ * The version a child reads: the one for their grade, or the one for a grade
  * below or above when the parent asks for easier or harder words.
  */
 export function storyVersion(grade: SchoolGrade, stretch: WordStretch): StoryVersion {
-  const rung = schoolGrades.indexOf(grade) + stretchSteps[stretch];
-  return versionLadder[Math.min(Math.max(rung, 0), versionLadder.length - 1)]!;
+  const shifted = schoolGrades.indexOf(grade) + stretchSteps[stretch];
+  return gradeVersions[schoolGrades[Math.min(Math.max(shifted, 0), schoolGrades.length - 1)]!];
+}
+
+/**
+ * The grade that reads a version, for settings an older version of the app
+ * saved as an age group and reading level; the nearest younger grade when no
+ * grade reads exactly that version.
+ */
+export function gradeForVersion({ age, level }: StoryVersion): SchoolGrade {
+  // Versions in order from easiest to hardest: by age group, then by level.
+  const rank = (version: StoryVersion) =>
+    ageGroups.indexOf(version.age) * readingLevels.length + readingLevels.indexOf(version.level);
+  return (
+    schoolGrades.findLast((grade) => rank(gradeVersions[grade]) <= rank({ age, level })) ?? 'pre'
+  );
 }
 
 /** Story words with the child's name where they say `{name}`, the name exactly as typed. */

@@ -3,12 +3,14 @@
  * grade. They stack up: a 2nd grader knows every kindergarten, 1st and 2nd
  * grade word.
  */
-export type WordGrade = 'K' | '1' | '2' | '3' | '4' | '5';
+export const wordGrades = ['K', '1', '2', '3', '4', '5'] as const;
+export type WordGrade = (typeof wordGrades)[number];
 
-/** A child's school grade: preschool, then the grades that have word groups. */
-export type SchoolGrade = 'pre' | WordGrade;
+/** A child's school grade, youngest first: preschool, then the grades that have word groups. */
+export const schoolGrades = ['pre', ...wordGrades] as const;
+export type SchoolGrade = (typeof schoolGrades)[number];
 
-/** Each school grade and what the parent sees it called, youngest first. */
+/** What the parent sees each school grade called. */
 export const schoolGradeLabels: Readonly<Record<SchoolGrade, string>> = {
   pre: 'Preschool',
   K: 'Kindergarten',
@@ -19,20 +21,16 @@ export const schoolGradeLabels: Readonly<Record<SchoolGrade, string>> = {
   '5': '5th',
 };
 
-/** The school grades, youngest first. (`Object.keys` would put the number-like keys first.) */
-export const schoolGrades: readonly SchoolGrade[] = ['pre', 'K', '1', '2', '3', '4', '5'];
-
 /** How far a book's words step from the child's grade. */
-export type WordStretch = 'easier' | 'right' | 'harder';
+export const wordStretches = ['easier', 'right', 'harder'] as const;
+export type WordStretch = (typeof wordStretches)[number];
 
-/** Each word stretch and what the parent sees it called. */
+/** What the parent sees each word stretch called. */
 export const wordStretchLabels: Readonly<Record<WordStretch, string>> = {
   easier: '🐢 Easier',
   right: '⭐ Just right',
   harder: '🚀 Harder',
 };
-
-export const wordStretches = Object.keys(wordStretchLabels) as readonly WordStretch[];
 
 /** How many grades each stretch moves the words: one grade down, none, or one up. */
 export const stretchSteps: Readonly<Record<WordStretch, number>> = {

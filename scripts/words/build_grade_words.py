@@ -7,7 +7,8 @@ How a word gets its grade:
   share of new words (TARGETS). Grown-up and specialist words are held back (lowest-grade.txt and a
   penalty for science and jargon endings).
 - Rare words that are still real words go to 5th grade as "stretch" words.
-- Words in kept-out.txt, in the LDNOOBW list, or built on a rude or hurtful root are left out.
+- Words in kept-out.txt or the LDNOOBW list, and words that start with or contain a rude or
+  hurtful word, are left out.
 
 Run it again after changing a hand list (see data/words/README.md for the inputs):
 
@@ -38,35 +39,30 @@ NOT_A_BASE = set(
     'politic outstand trig din lad doe mar shim bet sum'.split()
 )
 
-# Word parts that make any word containing them unfit for children.
-BAD_ROOTS = (
-    'sexis sexual kraut spic chink gook nigg fuck shit cunt bitch whore slut penis vagin dick cock '
-    'pussy tits boob porn masturb anal anus rectum clitor semen sperm orgas sodom pedo paedo '
-    'bastard asshole arse wank twat bollock scrot testic fellat cum jizz dildo vibrat genital '
-    'pubic erect ejacul incest bestial heroin cocain rapist molest fag dyke tranny retard nazi '
-    'hitler sadis masoch bondage fetish kink nympho hooker pimp harlot strumpet trollop hussy smut '
-    'lewd obscen horny crotch groin nipple buttock urin feces faeces excrem vomit puke diarrh enema '
+# Word parts that make a word unfit for children wherever they appear (bullshit, motherfucker).
+BAD_ANYWHERE = (
+    'fuck shit cunt bitch whore cocksuck nigger sexual sexis abortion terroris diarrh syphil '
+    'dickhead orgasm masoch genital'
+).split()
+# Word starts that make a word unfit for children (porn, pornography); slurs that are also the
+# start of innocent words (spic: spice) are whole words in kept-out.txt instead.
+BAD_STARTS = (
+    'sexis sexual nigg slut penis vagin pussy tits boob porn masturb anal anus rectum clitor semen '
+    'sperm orgas sodom pedo paedo bastard asshole arse wank twat bollock scrot testic fellat jizz '
+    'dildo genital pubic ejacul incest bestial heroin cocain rapist molest fag dyke tranny retard '
+    'nazi hitler sadis masoch bondage fetish kink nympho hooker pimp harlot strumpet trollop hussy '
+    'smut lewd obscen horny crotch groin nipple buttock feces faeces excrem vomit puke diarrh enema '
     'condom contracept abort syphil gonorr herpes venereal lynch suicid homicid murder massacre '
     'slaughter genocid terroris torture behead decapit dismember mutilat corpse cadaver necro gore '
-    'satan demon devil exorc occult witchcraft voodoo'
+    'satan demon devil exorc occult witchcraft voodoo cock'
 ).split()
-# Innocent words that happen to contain a bad root.
-SAFE_WITH_ROOT = {
-    'cum': ['cucumber', 'circum', 'document', 'accumul', 'cumber', 'cumul', 'incumb', 'succumb'],
-    'anal': ['analog', 'analy', 'banal', 'canal', 'analgesic'],
-    'arse': ['parse', 'sparse', 'arsen', 'farsee'],
-    'cock': ['cockatoo', 'cockpit', 'peacock', 'cockle', 'cockroach', 'cocky', 'cocker',
-             'shuttlecock', 'cockerel', 'woodcock', 'gamecock', 'stopcock', 'weathercock'],
-    'dick': ['dickens'],
-    'pedo': ['pedometer'],
-    'urin': ['during', 'urinal'],
-    'tits': ['titmouse', 'constitutes', 'institutes'],
-    'demon': ['demonstr'],
-    'pimp': ['pimple'],
-    'crotch': ['crotchet'],
-    'heroin': ['heroine'],
-    'anus': ['manuscript', 'janus'],
-}
+# Innocent words that start with a bad word start.
+SAFE_STARTS = (
+    'analog analy analgesic arsen cockatoo cockatiel cockpit cockle '
+    'cockroach cocky cockier cockiest cockily cockiness cocker cockerel cockscomb pedometer pimple '
+    'demonstr crotchet heroine condominium'
+).split()
+
 
 # How common SCOWL says a word is (10 = most common) nudges its grade.
 SCOWL_BONUS = {10: 1.0, 20: 0.7, 35: 0.3, 40: 0.0, 50: -0.4, 55: -0.6, 60: -0.9, 70: -1.5}
@@ -154,6 +150,111 @@ def base_of(word, words):
     return None
 
 
+class HandLists:
+    """The hand-made inputs in data/words/hand/."""
+
+    def __init__(self):
+        self.dolch = set()
+        for line in (HAND / 'dolch-sight-words.txt').open():
+            if not line.startswith('#'):
+                self.dolch |= {w.replace("'", '') for w in line.split()[1:]}
+        self.kindergarten = set(hand_words('kindergarten.txt'))
+        self.first = set(hand_words('first-grade.txt')) | set(hand_words('first-grade-more.txt'))
+        self.lowest, self.dropped = {}, set()
+        for line in (HAND / 'lowest-grade.txt').open():
+            if line.startswith('#') or ':' not in line:
+                continue
+            grade, words = line.split(':', 1)
+            for w in words.split():
+                if grade == 'DROP':
+                    self.dropped.add(w)
+                elif w not in self.kindergarten and w not in self.first:
+                    self.lowest[w] = max(self.lowest.get(w, 0), int(grade))
+
+    def fixed_grade(self, base):
+        """0 for kindergarten, 1 for 1st grade, or None for a word the hand lists don't place."""
+        if base in self.kindergarten or base in self.dolch:
+            return 0
+        return 1 if base in self.first else None
+
+
+def keeper(bad):
+    """A test for whether a word, with its base word, must stay out of the list."""
+
+    def kept_out(word, base):
+        if word in bad or base in bad or any(part in word for part in BAD_ANYWHERE):
+            return True
+        return (any(word.startswith(start) for start in BAD_STARTS)
+                and not any(word.startswith(safe) for safe in SAFE_STARTS))
+
+    return kept_out
+
+
+def score(base, forms, hand, level_of):
+    """How early a child meets a word family: higher is earlier."""
+    frequency = sum(word_frequency(w, 'en') for w in forms)
+    s = math.log10(frequency * 1e9) if frequency > 0 else 0
+    if base in hand.kindergarten:
+        s += 1.6
+    elif base in hand.first:
+        s += 0.9
+    if syllables(base) > 2:
+        s -= 0.3 * (syllables(base) - 2)
+    if len(base) > 9:
+        s -= 0.1 * (len(base) - 9)
+    s += SCOWL_BONUS.get(level_of.get(base, 70), -1.5)
+    if JARGON.search(base) and base not in hand.kindergarten | hand.first and len(base) > 6:
+        s -= 0.6
+    if base in hand.dolch:
+        s += 5
+    return s
+
+
+def assign_grades(families, hand, kept_out, level_of):
+    """Each word's (base, grade, tag), most common families first, filling grades 2 to 5 in turn."""
+    out = {}
+    bases = [b for b in families if not kept_out(b, b) and b not in hand.dropped]
+    scores = {b: score(b, families[b], hand, level_of) for b in bases}
+    filling, added = 2, defaultdict(int)
+    for base in sorted(bases, key=lambda b: -scores[b]):
+        forms = [w for w in families[base] if not kept_out(w, base)
+                 and (zipf_frequency(w, 'en') >= 1.0 or w == base)]
+        fixed = hand.fixed_grade(base)
+        grade = fixed if fixed is not None else max(filling, hand.lowest.get(base, 2))
+        if grade > 5 or (fixed is None and zipf_frequency(base, 'en') < 0.9):
+            for w in forms:
+                out.setdefault(w, (base, '5', 'stretch'))
+            continue
+        for w in forms:
+            if w in out:
+                continue
+            if w in hand.dolch:
+                out[w] = (base, 'K', 'sight')
+            elif syllables(w) == 1 and grade <= 1:
+                out[w] = (base, GRADES[grade], 'easy')
+            else:
+                out[w] = (base, GRADES[grade], '')
+                added[grade] += 1
+        while 2 <= filling <= 5 and added[filling] >= TARGETS[filling]:
+            filling += 1
+    # Hand-picked words the dictionary lacks, such as "don't" and story sounds.
+    for w in sorted(hand.kindergarten | hand.first | hand.dolch):
+        if w not in out and not kept_out(w, w):
+            tag = 'sight' if w in hand.dolch else 'easy' if syllables(w) == 1 and "'" not in w else ''
+            out[w] = (w, GRADES[hand.fixed_grade(w)], tag)
+    return out
+
+
+def write(out):
+    order = {g: i for i, g in enumerate(GRADES)}
+    rows = sorted(out.items(), key=lambda kv: (order[kv[1][1]], kv[1][2] == 'stretch', kv[0]))
+    with OUT.open('w') as f:
+        f.write('word\tgrade\tbase\ttag\n')
+        for w, (base, g, tag) in rows:
+            f.write(f'{w}\t{g}\t{base}\t{tag}\n')
+    print(f'{len(rows)} words written to {OUT.relative_to(ROOT)}')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     parser.add_argument('--scowl', type=Path, required=True,
@@ -163,103 +264,14 @@ def main():
 
     core = (scowl_words(args.scowl, ['english', 'american'], [10, 20, 35, 40, 50, 55, 60])
             | scowl_words(args.scowl, ['british', 'canadian', 'australian'], [10, 20, 35, 40, 50]))
-    rare = scowl_words(args.scowl, ['english', 'american'], [70]) - core
-    every = core | rare
-    level_of = scowl_levels(args.scowl)
-
-    dolch = set()
-    for line in (HAND / 'dolch-sight-words.txt').open():
-        if not line.startswith('#'):
-            dolch |= {w.replace("'", '') for w in line.split()[1:]}
-    kindergarten = set(hand_words('kindergarten.txt'))
-    first = set(hand_words('first-grade.txt')) | set(hand_words('first-grade-more.txt'))
-    lowest, dropped = {}, set()
-    for line in (HAND / 'lowest-grade.txt').open():
-        if line.startswith('#') or ':' not in line:
-            continue
-        grade, words = line.split(':', 1)
-        for w in words.split():
-            if grade == 'DROP':
-                dropped.add(w)
-            elif w not in kindergarten and w not in first:
-                lowest[w] = max(lowest.get(w, 0), int(grade))
-
-    bad = {line.strip().lower() for line in args.bad.open() if line.strip() and ' ' not in line}
-    bad |= set(hand_words('kept-out.txt'))
-
-    def kept_out(word, base):
-        if word in bad or base in bad:
-            return True
-        return any(root in word and not any(s in word for s in SAFE_WITH_ROOT.get(root, []))
-                   for root in BAD_ROOTS)
-
+    every = core | scowl_words(args.scowl, ['english', 'american'], [70])
     families = defaultdict(list)
     for w in every:
         families[base_of(w, every) or w].append(w)
 
-    def score(base):
-        frequency = sum(word_frequency(w, 'en') for w in families[base])
-        s = math.log10(frequency * 1e9) if frequency > 0 else 0
-        if base in kindergarten:
-            s += 1.6
-        elif base in first:
-            s += 0.9
-        if syllables(base) > 2:
-            s -= 0.3 * (syllables(base) - 2)
-        if len(base) > 9:
-            s -= 0.1 * (len(base) - 9)
-        s += SCOWL_BONUS.get(level_of.get(base, 70), -1.5)
-        if JARGON.search(base) and base not in kindergarten | first and len(base) > 6:
-            s -= 0.6
-        if base in dolch:
-            s += 5
-        return s
-
-    bases = [b for b in families if not kept_out(b, b) and b not in dropped]
-    scores = {b: score(b) for b in bases}
-    out = {}
-    grade, added = 2, defaultdict(int)
-    for base in sorted(bases, key=lambda b: -scores[b]):
-        forms = [w for w in families[base] if not kept_out(w, base)
-                 and (zipf_frequency(w, 'en') >= 1.0 or w == base)]
-        if not forms:
-            continue
-        known = base in kindergarten | first | dolch
-        if (zipf_frequency(base, 'en') < 0.9 and not known) or grade > 5:
-            for w in forms:
-                out.setdefault(w, (base, '5', 'stretch'))
-            continue
-        g = 0 if base in kindergarten or base in dolch else 1 if base in first else max(
-            grade, lowest.get(base, 2))
-        if g > 5:
-            for w in forms:
-                out.setdefault(w, (base, '5', 'stretch'))
-            continue
-        for w in forms:
-            if w in out:
-                continue
-            if w in dolch:
-                out[w] = (base, 'K', 'sight')
-            elif syllables(w) == 1 and g <= 1:
-                out[w] = (base, GRADES[g], 'easy')
-            else:
-                out[w] = (base, GRADES[g], '')
-                added[g] += 1
-        while 2 <= grade <= 5 and added[grade] >= TARGETS[grade]:
-            grade += 1
-    # Hand-picked words the dictionary lacks, such as "don't" and story sounds.
-    for w in sorted(kindergarten | first | dolch):
-        if w not in out and not kept_out(w, w):
-            tag = 'sight' if w in dolch else 'easy' if syllables(w) == 1 and "'" not in w else ''
-            out[w] = (w, 'K' if w in kindergarten | dolch else '1', tag)
-
-    order = {g: i for i, g in enumerate(GRADES)}
-    rows = sorted(out.items(), key=lambda kv: (order[kv[1][1]], kv[1][2] == 'stretch', kv[0]))
-    with OUT.open('w') as f:
-        f.write('word\tgrade\tbase\ttag\n')
-        for w, (base, g, tag) in rows:
-            f.write(f'{w}\t{g}\t{base}\t{tag}\n')
-    print(f'{len(rows)} words written to {OUT.relative_to(ROOT)}')
+    bad = {line.strip().lower() for line in args.bad.open() if line.strip() and ' ' not in line}
+    bad |= set(hand_words('kept-out.txt'))
+    write(assign_grades(families, HandLists(), keeper(bad), scowl_levels(args.scowl)))
 
 
 if __name__ == '__main__':

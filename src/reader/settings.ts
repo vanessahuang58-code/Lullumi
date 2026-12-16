@@ -1,5 +1,12 @@
 import { Endpoint, Entity } from '@data-client/endpoint';
 
+import {
+  ageGroups,
+  gradeForVersion,
+  readingLevels,
+  type AgeGroup,
+  type ReadingLevel,
+} from '@/stories/starter';
 import { loadSaved, save } from '@/storage/device';
 import { schoolGrades, wordStretches, type SchoolGrade, type WordStretch } from '@/words/grades';
 
@@ -19,7 +26,7 @@ export class ReaderSettings extends Entity {
   static override process(input: Partial<ReaderSettings> & SavedBefore): Partial<ReaderSettings> {
     const grade = schoolGrades.includes(input.grade as SchoolGrade)
       ? input.grade
-      : gradeForAge[input.age ?? ''];
+      : gradeSavedBefore(input);
     return {
       id: 'reader',
       name: typeof input.name === 'string' ? input.name : '',
@@ -29,18 +36,21 @@ export class ReaderSettings extends Entity {
   }
 }
 
-/** What an older version of the app saved: an age group instead of a grade. */
+/** What an older version of the app saved instead of a grade: an age group and reading level. */
 interface SavedBefore {
-  readonly age?: string;
+  readonly age?: unknown;
+  readonly level?: unknown;
 }
 
-/** The grade that matches an age group an older version of the app saved. */
-const gradeForAge: Readonly<Record<string, SchoolGrade>> = {
-  '2-3': 'pre',
-  '4-5': 'K',
-  '6-7': '1',
-  '8-9': '3',
-};
+/** The grade that reads what an older version of the app saved, if it saved one we know. */
+function gradeSavedBefore({ age, level }: SavedBefore): SchoolGrade | undefined {
+  if (!ageGroups.includes(age as AgeGroup)) return undefined;
+  const known = readingLevels.includes(level as ReadingLevel);
+  return gradeForVersion({
+    age: age as AgeGroup,
+    level: known ? (level as ReadingLevel) : 'simple',
+  });
+}
 
 export type ReaderSettingsValues = Pick<ReaderSettings, 'name' | 'grade' | 'words'>;
 

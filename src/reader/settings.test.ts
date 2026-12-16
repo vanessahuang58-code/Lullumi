@@ -36,11 +36,18 @@ describe('ReaderSettings', () => {
     });
   });
 
-  it('turns the age group an older version saved into a grade', () => {
-    expect(ReaderSettings.process({ name: 'Arya', age: '6-7' } as never)).toEqual({
+  it('turns the age group and level an older version saved into a grade', () => {
+    expect(ReaderSettings.process({ name: 'Arya', age: '6-7', level: 'harder' } as never)).toEqual({
       id: 'reader',
       name: 'Arya',
-      grade: '1',
+      grade: '2',
+    });
+  });
+
+  it('ignores an age it does not know, even one named like an object property', () => {
+    expect(ReaderSettings.process({ age: 'constructor' } as never)).toEqual({
+      id: 'reader',
+      name: '',
     });
   });
 

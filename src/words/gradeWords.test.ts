@@ -7,10 +7,9 @@ import { describe, expect, it } from '@jest/globals';
 
 import { starterStories, storyPages, storyVersion } from '@/stories/starter';
 
-import { schoolGrades, type WordGrade } from './grades';
+import { schoolGrades, wordGrades, type SchoolGrade, type WordGrade } from './grades';
 
 const wordsDir = join(__dirname, '../../data/words');
-const wordGrades: readonly WordGrade[] = ['K', '1', '2', '3', '4', '5'];
 
 interface Row {
   readonly word: string;
@@ -32,6 +31,11 @@ const gradeOf = new Map(
   rows.map((row) => [row.word, row.tag === 'stretch' ? 6 : wordGrades.indexOf(row.grade)]),
 );
 
+/** A child's grade counted like `gradeOf`; preschoolers count as kindergarten. */
+function childGrade(grade: SchoolGrade): number {
+  return grade === 'pre' ? 0 : wordGrades.indexOf(grade);
+}
+
 /** New words in a grade, not counting sight words, easy one-syllable words or stretch words. */
 function countedIn(grade: WordGrade): number {
   return rows.filter((row) => row.grade === grade && row.tag === '').length;
@@ -43,9 +47,9 @@ function countedIn(grade: WordGrade): number {
  */
 function listedWords(text: string): readonly string[] {
   const tokens = text.match(/[A-Za-z’']+/g) ?? [];
-  const lowercase = new Set(tokens.filter((token) => token === token.toLowerCase()));
+  const seenLowercase = new Set(tokens.filter((token) => token === token.toLowerCase()));
   return tokens
-    .filter((token) => lowercase.has(token.toLowerCase()))
+    .filter((token) => seenLowercase.has(token.toLowerCase()))
     .map((token) => token.toLowerCase().replace(/’/g, "'").replace(/'s$/, ''))
     .map((word) => (gradeOf.has(word) ? word : word.replace(/'/g, '')))
     .filter((word) => gradeOf.has(word));
@@ -60,10 +64,13 @@ describe('grade words', () => {
     }
   });
 
-  it('reaches 10,000 words by 1st grade, and each later grade adds over 10,000', () => {
+  it('has over 10,000 words, sight words included, by the end of 1st grade', () => {
     expect(rows.filter((row) => row.grade === 'K' || row.grade === '1').length).toBeGreaterThan(
       10_000,
     );
+  });
+
+  it('adds over 10,000 new words in each grade from 2nd to 5th', () => {
     for (const grade of ['2', '3', '4', '5'] as const) {
       expect(countedIn(grade)).toBeGreaterThan(10_000);
     }
@@ -81,10 +88,11 @@ describe('grade words', () => {
   describe.each(starterStories.map((story) => [story.title, story] as const))('%s', (_, story) => {
     it.each(schoolGrades)('reads at grade %s with almost no words two grades above', (grade) => {
       const words = listedWords(storyPages(story, storyVersion(grade, 'right'), '').join(' '));
-      const ceiling = Math.max(schoolGrades.indexOf(grade) - 1, 0) + 1;
-      const tooHard = words.filter((word) => gradeOf.get(word)! > ceiling);
-      // A few new words help a child grow; more than 1 in 20 makes the page a struggle.
-      if (tooHard.length > Math.ceil(words.length * 0.05)) expect(tooHard).toEqual([]);
+      // Words one grade up are new words to learn; two or more grades up are too hard.
+      const tooHard = words.filter((word) => gradeOf.get(word)! >= childGrade(grade) + 2);
+      // More than 1 word in 20 too hard makes the page a struggle.
+      const allowed = Math.ceil(words.length / 20);
+      expect(tooHard.length <= allowed ? [] : tooHard).toEqual([]);
     });
   });
 });

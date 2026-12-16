@@ -2,10 +2,17 @@ import { describe, expect, it } from '@jest/globals';
 
 import { schoolGrades } from '@/words/grades';
 
-import { ageGroups, readingLevels, starterStories, storyPages, storyVersion } from '.';
-import type { PageTexts, ReadingLevel } from './types';
+import {
+  ageGroups,
+  gradeForVersion,
+  readingLevels,
+  starterStories,
+  storyPages,
+  storyVersion,
+} from '.';
+import type { PageTexts } from './types';
 
-const levels = Object.keys(readingLevels) as ReadingLevel[];
+const levels = readingLevels;
 
 function averageWords(pages: PageTexts): number {
   return pages.reduce((sum, page) => sum + page.split(/\s+/).length, 0) / pages.length;
@@ -77,7 +84,7 @@ describe('starter stories', () => {
 });
 
 describe('storyVersion', () => {
-  it('reads a longer version in each older grade', () => {
+  it('gives each grade its own version, from the shortest to the longest', () => {
     const versions = schoolGrades.map((grade) => storyVersion(grade, 'right'));
     expect(versions[0]).toEqual({ age: '2-3', level: 'simple' });
     expect(versions.at(-1)).toEqual({ age: '8-9', level: 'challenging' });
@@ -87,6 +94,13 @@ describe('storyVersion', () => {
   it('moves one grade down for easier words and one up for harder words', () => {
     expect(storyVersion('2', 'easier')).toEqual(storyVersion('1', 'right'));
     expect(storyVersion('2', 'harder')).toEqual(storyVersion('3', 'right'));
+  });
+
+  it('finds the grade that reads a version an older app saved', () => {
+    for (const grade of schoolGrades)
+      expect(gradeForVersion(storyVersion(grade, 'right'))).toBe(grade);
+    expect(gradeForVersion({ age: '2-3', level: 'challenging' })).toBe('pre');
+    expect(gradeForVersion({ age: '8-9', level: 'simple' })).toBe('3');
   });
 
   it('stays at the shortest and longest versions at the ends', () => {
