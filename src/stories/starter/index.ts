@@ -106,6 +106,7 @@ import octopusWhoDidTooMuch from './octopus-who-did-too-much';
 import owlWhoReadBedtimeStories from './owl-who-read-bedtime-stories';
 import paintbrushThatPaintedDoors from './paintbrush-that-painted-doors';
 import pancakeMountain from './pancake-mountain';
+import pantsThatWouldntStopDancing from './pants-that-wouldnt-stop-dancing';
 import penguinWhoWantedToBeAFlamingo from './penguin-who-wanted-to-be-a-flamingo';
 import pillowFortThatFloatedAway from './pillow-fort-that-floated-away';
 import pirateShipInTheBathtub from './pirate-ship-in-the-bathtub';
@@ -317,6 +318,7 @@ export const starterStories: readonly StarterStory[] = [
   sandwichAsTallAsATower,
   popcornThatWouldntStopPopping,
   dayTheColorsGotMixedUp,
+  pantsThatWouldntStopDancing,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
