@@ -61,6 +61,7 @@ import goodnightQuilt from './goodnight-quilt';
 import greatDinosaurFossilHunt from './great-dinosaur-fossil-hunt';
 import greatGalaxyBubble from './great-galaxy-bubble';
 import greatJellyWobble from './great-jelly-wobble';
+import greatRescueRace from './great-rescue-race';
 import greatSpaghettiEscape from './great-spaghetti-escape';
 import greatToothFairyMixUp from './great-tooth-fairy-mix-up';
 import grumpyMorningHair from './grumpy-morning-hair';
@@ -385,6 +386,7 @@ export const starterStories: readonly StarterStory[] = [
   captainTidyAndTheMessMonster,
   sidekickWhoSavedTheDay,
   superheroAfraidOfTheDark,
+  greatRescueRace,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
