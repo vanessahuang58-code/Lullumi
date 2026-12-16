@@ -23,6 +23,7 @@ import captainTidyAndTheMessMonster from './captain-tidy-and-the-mess-monster';
 import captainWhiskers from './captain-whiskers';
 import cardboardRocket from './cardboard-rocket';
 import carnivalAfterMidnight from './carnival-after-midnight';
+import carpStreamerThatWouldntSwim from './carp-streamer-that-wouldnt-swim';
 import chameleonWhoFeltEveryColor from './chameleon-who-felt-every-color';
 import chompyTheRecyclingRobot from './chompy-the-recycling-robot';
 import christmasStar from './christmas-star';
@@ -477,6 +478,7 @@ export const starterStories: readonly StarterStory[] = [
   sleepyUnicornLullaby,
   newYearMessNobodyCouldSweep,
   soupThatMadeEveryoneOlder,
+  carpStreamerThatWouldntSwim,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
