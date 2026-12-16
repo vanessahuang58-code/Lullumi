@@ -165,6 +165,8 @@ import windWhoCollectedWhistles from './wind-who-collected-whistles';
 import wizardsRunawayHat from './wizards-runaway-hat';
 import worryMonsterWhoAteTheWhatIfs from './worry-monster-who-ate-the-what-ifs';
 import zebraWhoWantedSpots from './zebra-who-wanted-spots';
+import { schoolGrades, stretchSteps, type SchoolGrade, type WordStretch } from '@/words/grades';
+
 import type { AgeGroup, ReadingLevel, StarterStory } from './types';
 
 export { genres } from './types';
@@ -365,16 +367,44 @@ export const readingLevels: Readonly<Record<ReadingLevel, string>> = {
   challenging: 'More challenging',
 };
 
+/** One written version of a story: the age group and reading level it was written for. */
+export interface StoryVersion {
+  readonly age: AgeGroup;
+  readonly level: ReadingLevel;
+}
+
+/**
+ * The version each school grade reads, youngest first. Every story has all of
+ * them, from short pages of a few words to long pages with richer words.
+ */
+const versionLadder: readonly StoryVersion[] = [
+  { age: '2-3', level: 'simple' },
+  { age: '4-5', level: 'simple' },
+  { age: '4-5', level: 'harder' },
+  { age: '6-7', level: 'harder' },
+  { age: '6-7', level: 'challenging' },
+  { age: '8-9', level: 'harder' },
+  { age: '8-9', level: 'challenging' },
+];
+
+/**
+ * The version a child reads: the one for their grade, or the one a grade
+ * below or above when the parent asks for easier or harder words.
+ */
+export function storyVersion(grade: SchoolGrade, stretch: WordStretch): StoryVersion {
+  const rung = schoolGrades.indexOf(grade) + stretchSteps[stretch];
+  return versionLadder[Math.min(Math.max(rung, 0), versionLadder.length - 1)]!;
+}
+
 /** Story words with the child's name where they say `{name}`, the name exactly as typed. */
 export function withName(text: string, childName: string): string {
   return text.replaceAll('{name}', () => childName);
 }
 
-/** The story's pages for one age and reading level, with the child's name in place. */
+/** The story's pages in one version, with the child's name in place. */
 export function storyPages(
   story: StarterStory,
-  age: AgeGroup,
-  level: ReadingLevel,
+  { age, level }: StoryVersion,
   childName: string,
 ): readonly string[] {
   return story.text[age][level].map((page) => withName(page, childName));

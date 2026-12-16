@@ -16,16 +16,10 @@ import { Link } from 'expo-router';
 import { useState } from 'react';
 import { StyleSheet } from 'react-native';
 
-import {
-  ageGroupLabels,
-  ageGroups,
-  readingLevels,
-  storyPages,
-  withName,
-  type ReadingLevel,
-} from '@/stories/starter';
+import { storyPages, storyVersion, withName } from '@/stories/starter';
 import { themes } from '@/theme/themes';
 import { Page } from '@/ui/Page';
+import { schoolGradeLabels, schoolGrades, wordStretches, wordStretchLabels } from '@/words/grades';
 
 import type { Book } from './books';
 import { MovingPicture } from './MovingPicture';
@@ -37,8 +31,6 @@ import {
   type ReaderSettingsValues,
 } from './settings';
 import { bookSteps, pickedLine, reachableSteps, type Progress, type Step } from './steps';
-
-const levelList = Object.keys(readingLevels) as readonly ReadingLevel[];
 
 /**
  * A book from cover to ending. Bedtime books read in Night mode: always the
@@ -64,8 +56,8 @@ function BookFlow({ book, night }: { readonly book: Book; readonly night: boolea
   const bookmark = useSuspense(getBookmark, { book: story.id });
   const [hero, setHero] = useState<ReaderSettingsValues>({
     name: settings.name,
-    age: settings.age,
-    level: settings.level,
+    grade: settings.grade,
+    words: settings.words,
   });
   const [place, setPlace] = useState<Place>({ at: 'cover' });
   const [progress, setProgress] = useState<Progress>({ picks: [], keptGoing: false });
@@ -134,7 +126,7 @@ function BookFlow({ book, night }: { readonly book: Book; readonly night: boolea
     );
   }
 
-  const pages = storyPages(story, hero.age, hero.level, name);
+  const pages = storyPages(story, storyVersion(hero.grade, hero.words), name);
   const shown = steps.slice(0, reachableSteps(steps, progress));
   const current = Math.min(place.step, shown.length - 1);
   const next = current + 1 < shown.length ? current + 1 : undefined;
@@ -298,16 +290,16 @@ function Cover({
         </Stack>
 
         <Choices
-          label="Age"
-          options={ageGroups.map((age) => ({ value: age, text: ageGroupLabels[age] }))}
-          value={hero.age}
-          onChange={(age) => onHeroChange({ ...hero, age })}
+          label="School grade"
+          options={schoolGrades.map((grade) => ({ value: grade, text: schoolGradeLabels[grade] }))}
+          value={hero.grade}
+          onChange={(grade) => onHeroChange({ ...hero, grade })}
         />
         <Choices
-          label="Reading level"
-          options={levelList.map((level) => ({ value: level, text: readingLevels[level] }))}
-          value={hero.level}
-          onChange={(level) => onHeroChange({ ...hero, level })}
+          label="Words"
+          options={wordStretches.map((words) => ({ value: words, text: wordStretchLabels[words] }))}
+          value={hero.words}
+          onChange={(words) => onHeroChange({ ...hero, words })}
         />
 
         <Inline gap="3" wrap="wrap">

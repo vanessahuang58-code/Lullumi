@@ -1,6 +1,6 @@
 import { describe, expect, it } from '@jest/globals';
 
-import { Bookmark } from './settings';
+import { Bookmark, ReaderSettings } from './settings';
 
 describe('Bookmark', () => {
   it('keeps a saved place, reading unanswered questions as not yet', () => {
@@ -22,6 +22,32 @@ describe('Bookmark', () => {
       id: 'b',
       step: 0,
       picks: [],
+    });
+  });
+});
+
+describe('ReaderSettings', () => {
+  it('keeps a saved grade and word stretch', () => {
+    expect(ReaderSettings.process({ name: 'Arya', grade: '2', words: 'harder' })).toEqual({
+      id: 'reader',
+      name: 'Arya',
+      grade: '2',
+      words: 'harder',
+    });
+  });
+
+  it('turns the age group an older version saved into a grade', () => {
+    expect(ReaderSettings.process({ name: 'Arya', age: '6-7' } as never)).toEqual({
+      id: 'reader',
+      name: 'Arya',
+      grade: '1',
+    });
+  });
+
+  it('drops a grade or stretch this version does not know', () => {
+    expect(ReaderSettings.process({ grade: '9', words: 'wild' } as never)).toEqual({
+      id: 'reader',
+      name: '',
     });
   });
 });

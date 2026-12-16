@@ -1,30 +1,48 @@
 import { Endpoint, Entity } from '@data-client/endpoint';
 
-import { ageGroups, readingLevels, type AgeGroup, type ReadingLevel } from '@/stories/starter';
 import { loadSaved, save } from '@/storage/device';
+import { schoolGrades, wordStretches, type SchoolGrade, type WordStretch } from '@/words/grades';
 
 /** Who the hero is and how the words read: set once, used by every book. */
 export class ReaderSettings extends Entity {
   readonly id = 'reader';
   /** The child's name, which the story uses wherever it says `{name}`. */
   readonly name: string = '';
-  readonly age: AgeGroup = '4-5';
-  readonly level: ReadingLevel = 'simple';
+  /** The child's school grade, which picks how hard a book's words are. */
+  readonly grade: SchoolGrade = 'K';
+  /** Easier or harder words than the child's grade, or just right. */
+  readonly words: WordStretch = 'right';
 
   static override key = 'ReaderSettings';
 
   /** Drops saved values this version of the app doesn't know. */
-  static override process(input: Partial<ReaderSettings>): Partial<ReaderSettings> {
+  static override process(input: Partial<ReaderSettings> & SavedBefore): Partial<ReaderSettings> {
+    const grade = schoolGrades.includes(input.grade as SchoolGrade)
+      ? input.grade
+      : gradeForAge[input.age ?? ''];
     return {
       id: 'reader',
       name: typeof input.name === 'string' ? input.name : '',
-      ...(ageGroups.includes(input.age as AgeGroup) && { age: input.age }),
-      ...(Object.hasOwn(readingLevels, input.level ?? '') && { level: input.level }),
+      ...(grade && { grade }),
+      ...(wordStretches.includes(input.words as WordStretch) && { words: input.words }),
     };
   }
 }
 
-export type ReaderSettingsValues = Pick<ReaderSettings, 'name' | 'age' | 'level'>;
+/** What an older version of the app saved: an age group instead of a grade. */
+interface SavedBefore {
+  readonly age?: string;
+}
+
+/** The grade that matches an age group an older version of the app saved. */
+const gradeForAge: Readonly<Record<string, SchoolGrade>> = {
+  '2-3': 'pre',
+  '4-5': 'K',
+  '6-7': '1',
+  '8-9': '3',
+};
+
+export type ReaderSettingsValues = Pick<ReaderSettings, 'name' | 'grade' | 'words'>;
 
 const settingsName = 'reader-settings';
 

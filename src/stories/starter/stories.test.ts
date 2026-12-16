@@ -1,6 +1,8 @@
 import { describe, expect, it } from '@jest/globals';
 
-import { ageGroups, readingLevels, starterStories, storyPages } from '.';
+import { schoolGrades } from '@/words/grades';
+
+import { ageGroups, readingLevels, starterStories, storyPages, storyVersion } from '.';
 import type { PageTexts, ReadingLevel } from './types';
 
 const levels = Object.keys(readingLevels) as ReadingLevel[];
@@ -61,7 +63,7 @@ describe('starter stories', () => {
   it.each(starterStories.map((story) => [story.id, story] as const))(
     "%s: puts the child's name in place",
     (_id, story) => {
-      const text = storyPages(story, '4-5', 'simple', 'Arya').join(' ');
+      const text = storyPages(story, { age: '4-5', level: 'simple' }, 'Arya').join(' ');
       expect(text).toContain('Arya');
       expect(text).not.toContain('{name}');
     },
@@ -69,7 +71,26 @@ describe('starter stories', () => {
 
   it('keeps names with special characters as typed', () => {
     const story = starterStories[0];
-    const text = storyPages(story, '2-3', 'simple', "Ann$'x$&").join(' ');
+    const text = storyPages(story, { age: '2-3', level: 'simple' }, "Ann$'x$&").join(' ');
     expect(text).toContain("Ann$'x$&");
+  });
+});
+
+describe('storyVersion', () => {
+  it('reads a longer version in each older grade', () => {
+    const versions = schoolGrades.map((grade) => storyVersion(grade, 'right'));
+    expect(versions[0]).toEqual({ age: '2-3', level: 'simple' });
+    expect(versions.at(-1)).toEqual({ age: '8-9', level: 'challenging' });
+    expect(new Set(versions.map((v) => `${v.age} ${v.level}`)).size).toBe(versions.length);
+  });
+
+  it('moves one grade down for easier words and one up for harder words', () => {
+    expect(storyVersion('2', 'easier')).toEqual(storyVersion('1', 'right'));
+    expect(storyVersion('2', 'harder')).toEqual(storyVersion('3', 'right'));
+  });
+
+  it('stays at the shortest and longest versions at the ends', () => {
+    expect(storyVersion('pre', 'easier')).toEqual(storyVersion('pre', 'right'));
+    expect(storyVersion('5', 'harder')).toEqual(storyVersion('5', 'right'));
   });
 });

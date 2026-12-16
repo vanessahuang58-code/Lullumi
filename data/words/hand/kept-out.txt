@@ -1,0 +1,20 @@
+# Extra words kept out of Lullumi stories (on top of the LDNOOBW list). Whole words and their forms.
+# violence and weapons
+kill killer killing murder murderer murderous slaughter massacre stab stabbing strangle choke behead execute execution assassin assassinate torture torment gun guns gunfire gunman gunshot rifle shotgun pistol revolver handgun machinegun bullet bullets ammo ammunition bomb bombing grenade explosive dynamite missile terrorist terrorism hostage kidnap kidnapper warfare genocide corpse corpses carcass coffin gore gory bloody bloodshed bloodbath brutal brutality violent violence abuse abuser abusive assault rape rapist suicide suicidal homicide manslaughter lynch hanged noose molest victim
+# drugs alcohol tobacco
+alcohol alcoholic beer booze whiskey whisky vodka rum gin tequila liquor wine wines drunk drunken hangover tipsy cocktail cigarette cigarettes cigar cigars tobacco nicotine vape vaping marijuana cannabis weed heroin cocaine meth opium opiate narcotic narcotics overdose junkie stoned
+# adult and body (grown-up)
+sex sexy sexual sexuality naked nude nudity porn erotic orgasm horny condom pregnant pregnancy abortion breast breasts bra lingerie seduce seductive prostitute brothel mistress affair kinky stripper
+# mean words
+stupid idiot idiotic moron dumb dummy loser ugly fatso freak retard retarded 
+# mild swears and rude
+piss goddamn dope bum babe jeez
+damn damned dammit hell crap crappy pee fart farting butt
+# slurs and terms (kept here so they never appear)
+pickaninny darky darkie coon wetback chink gook kike spic spick dago wop raghead towelhead redskin squaw gypsy gyp tranny faggot fag dyke homo negro negroes mulatto paki jap honky 
+# scary for little ones
+demon demonic devil satan satanic hellfire zombie zombies undead possessed exorcism bloodthirsty horror horrific terror terrifying 
+# more slurs and or crude terms
+kraut krauts limey yid hymie jigaboo sambo golliwog nigra negress injun halfbreed beaner gringo greaser hebe heeb polack bohunk hunky poofter shemale spaz spastic mongoloid gimp lesbo queer queers skank bimbo floozy hussy wench chinaman coolie gyppo pikey jewed jewing gypped welshed zipperhead stoner crackhead pothead dopehead boozer dyke dykes
+# grown-up topics: not rude words, but kept out of the kids' word lists (story writers can still decide case by case)
+ death deaths deadly deadlier deadliest deathbed weapon weapons weaponry drug drugs drugged drugging drugstore slave slaves slaved slavery enslave enslaved bomber bombers bombard bombardment bombshell gunmen gunner gunners gunpoint gunpowder terrorize drunkard damnation painkiller overkill lesbian
