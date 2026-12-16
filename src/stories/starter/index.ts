@@ -9,6 +9,7 @@ import bookThatHatchedADragon from './book-that-hatched-a-dragon';
 import boredomBlob from './boredom-blob';
 import bouncyCastleThatBouncedAway from './bouncy-castle-that-bounced-away';
 import breakfastInBedSurprise from './breakfast-in-bed-surprise';
+import briarRoseAndTheThirteenthPlate from './briar-rose-and-the-thirteenth-plate';
 import bubbleThatWouldntPop from './bubble-that-wouldnt-pop';
 import bubblegumBubbleRide from './bubblegum-bubble-ride';
 import butterflysBigChange from './butterflys-big-change';
@@ -355,6 +356,7 @@ export const starterStories: readonly StarterStory[] = [
   greatGalaxyBubble,
   starQueenAndTheFrozenGarden,
   rapunzelAndTheCometTower,
+  briarRoseAndTheThirteenthPlate,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
