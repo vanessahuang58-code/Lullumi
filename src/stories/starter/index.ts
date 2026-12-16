@@ -110,6 +110,7 @@ import lionWhoHatedLosing from './lion-who-hated-losing';
 import littleKangaroosFirstDay from './little-kangaroos-first-day';
 import littleLampDiwali from './little-lamp-diwali';
 import littleRedAndTheKindWolf from './little-red-and-the-kind-wolf';
+import littlestFairyBallerina from './littlest-fairy-ballerina';
 import lostBabyPenguin from './lost-baby-penguin';
 import lostCityOfTheAnts from './lost-city-of-the-ants';
 import lullabyGarden from './lullaby-garden';
@@ -451,6 +452,7 @@ export const starterStories: readonly StarterStory[] = [
   kaguyaTheMoonPrincess,
   weaverGirlAndTheMagpieBridge,
   unicornWhoLostHerSparkle,
+  littlestFairyBallerina,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
