@@ -194,6 +194,9 @@ function BookFlow({ book, night }: { readonly book: Book; readonly night: boolea
   return (
     <Surface elevation="flat" radius="none" style={styles.fill}>
       <Pager.Root
+        // A new page joins once a question is answered. Start a fresh pager then: changing
+        // the pages while one is still sliding in can leave it stuck part-way off-screen.
+        key={shown.length}
         value={String(current)}
         onValueChange={(value) => goTo(Number(value))}
         style={styles.fill}
