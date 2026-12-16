@@ -106,6 +106,7 @@ import jackAndTheStarstalk from './jack-and-the-starstalk';
 import journeyOfARaindrop from './journey-of-a-raindrop';
 import jungleDrumMystery from './jungle-drum-mystery';
 import kaguyaTheMoonPrincess from './kaguya-the-moon-princess';
+import kinaraCandleThatWentMissing from './kinara-candle-that-went-missing';
 import kindnessValentines from './kindness-valentines';
 import kingdomInsideARaindrop from './kingdom-inside-a-raindrop';
 import kitchenWithRoomForEveryone from './kitchen-with-room-for-everyone';
@@ -513,6 +514,7 @@ export const starterStories: readonly StarterStory[] = [
   goldfishAndTheSevenS,
   dayTheChildrenRanTheCountry,
   lostSlipperInTheMarket,
+  kinaraCandleThatWentMissing,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
