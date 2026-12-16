@@ -5,6 +5,7 @@ import { bookSteps, pagesBeforeRest, pickedLine, reachableSteps, withStoryPicks 
 
 const stars = books.find((b) => b.story.id === 'night-the-stars-fell-down')!.story;
 const clouds = books.find((b) => b.story.id === 'collected-clouds')!.story;
+const night = { rest: true, questions: Infinity };
 
 describe('books', () => {
   it.each(books.map((b) => [b.story.title, b] as const))(
@@ -17,23 +18,23 @@ describe('books', () => {
 
 describe('bookSteps', () => {
   it('asks each question right after its page and ends with the ending', () => {
-    const steps = bookSteps(clouds);
+    const steps = bookSteps(clouds, night);
     expect(steps.filter((s) => s.kind === 'page')).toHaveLength(8);
     expect(steps[2]).toEqual({ kind: 'choice', choice: 0 });
     expect(steps.at(-1)).toEqual({ kind: 'end' });
   });
 
-  it('pauses a long bedtime book after eight pages, and only that', () => {
-    const steps = bookSteps(stars);
+  it('pauses a long book after eight pages, and only that', () => {
+    const steps = bookSteps(stars, night);
     const rest = steps.findIndex((s) => s.kind === 'rest');
     const pagesBefore = steps.slice(0, rest).filter((s) => s.kind === 'page').length;
     expect(pagesBefore).toBe(pagesBeforeRest);
-    expect(bookSteps(clouds).some((s) => s.kind === 'rest')).toBe(false);
+    expect(bookSteps(clouds, night).some((s) => s.kind === 'rest')).toBe(false);
   });
 });
 
 describe('reachableSteps', () => {
-  const steps = bookSteps(stars);
+  const steps = bookSteps(stars, night);
 
   it('stops at the first question until it is answered', () => {
     expect(reachableSteps(steps, { picks: [], keptGoing: false })).toBe(3);

@@ -3,9 +3,9 @@ import { Image } from 'expo-image';
 import { StyleSheet, View } from 'react-native';
 
 import { stories } from '@/stories/catalog';
-import { brand } from '@/theme/palette';
+import { brand, modeColors } from '@/theme/palette';
 
-import type { Sticker } from './treasure';
+import { stickerParts, type Sticker } from './treasure';
 
 /** Sticker slots in a row of the book. */
 const perRow = 5;
@@ -16,13 +16,15 @@ const perRow = 5;
  * row, waiting to be filled.
  */
 export function Stickers({
-  stickers,
+  stickers: earned,
   fresh,
 }: {
   readonly stickers: readonly Sticker[];
   /** A sticker just earned, ringed in gold. */
   readonly fresh?: Sticker;
 }) {
+  // A story's sticker stays saved if the story leaves the library, but shows only while it's here.
+  const stickers = earned.filter((sticker) => coverOf(sticker) !== null);
   const empty = stickers.length === 0 ? perRow : (perRow - (stickers.length % perRow)) % perRow;
   return (
     <Stack gap="2">
@@ -42,13 +44,9 @@ export function Stickers({
 }
 
 function StickerFace({ sticker, fresh }: { readonly sticker: Sticker; readonly fresh: boolean }) {
-  const [kind, what] = [
-    sticker.slice(0, sticker.indexOf(':')),
-    sticker.slice(sticker.indexOf(':') + 1),
-  ];
-  if (kind === 'story') {
-    const story = stories.find((s) => s.id === what);
-    if (!story) return null;
+  const { kind, what } = stickerParts(sticker);
+  const story = coverOf(sticker);
+  if (story) {
     return (
       <Image
         source={story.cover}
@@ -97,5 +95,12 @@ const styles = StyleSheet.create({
   shiny: { borderColor: brand.honey },
   rare: { borderColor: brand.twilight, boxShadow: `0 0 10px 2px ${brand.starGlow}` },
   fresh: { borderColor: brand.honey },
-  slot: { borderStyle: 'dashed', borderColor: '#c9b48f', borderWidth: 2 },
+  slot: { borderStyle: 'dashed', borderColor: modeColors.stickerSlot, borderWidth: 2 },
 });
+
+/** The story a story sticker shows; undefined for other stickers, null for a story no longer here. */
+function coverOf(sticker: Sticker) {
+  const { kind, what } = stickerParts(sticker);
+  if (kind !== 'story') return undefined;
+  return stories.find((story) => story.id === what) ?? null;
+}

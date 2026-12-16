@@ -1,10 +1,11 @@
-import { Button, Card, Inline, Stack, Switch, Text } from '@reactive/silk-native';
+import { Button, Card, Inline, Stack, Text } from '@reactive/silk-native';
 import { StyleSheet } from 'react-native';
 
 import { Choices } from '@/reader/Choices';
+import { SettingLabel, SettingSwitch } from '@/ui/InfoTip';
 
 import { modeChoiceText, useModeChoice } from './ModeSwitch';
-import { nightHours } from './time';
+import { clockHour, nightHours } from './time';
 import {
   modeChoices,
   nightInteractions,
@@ -18,11 +19,8 @@ const nightInteractionText: Readonly<Record<NightInteraction, string>> = {
   full: '✨ Full',
 };
 
-const nightInteractionNote: Readonly<Record<NightInteraction, string>> = {
-  listen: 'The narrator reads and the pages turn by themselves. No tapping, no choices.',
-  little: 'The narrator reads every page. One gentle choice, then the story picks its own path.',
-  full: 'The narrator reads every page, and your child makes every choice.',
-};
+const nightInteractionAbout =
+  'The narrator reads every page at night. Just listen: the pages turn by themselves, no tapping and no choices. A little: one gentle choice, then the story picks its own path. Full: your child makes every choice.';
 
 /** The grown-up's Day and Night settings. */
 export function ModeSettingsPanel() {
@@ -31,46 +29,35 @@ export function ModeSettingsPanel() {
   return (
     <Stack gap="4">
       <Card padding="4" radius="lg">
-        <Stack gap="3">
-          <Choices
-            label="Day or Night"
-            options={modeChoices.map((value) => ({ value, text: modeChoiceText[value] }))}
-            value={settings.choice}
-            onChange={choose}
-          />
-          <Text role="bodySm" tone="secondary">
-            {`Auto turns to Night at ${nightHours.from - 12}:00 pm and back to Day at ${nightHours.to}:00 am.`}
-          </Text>
-        </Stack>
+        <Choices
+          label="Day or Night"
+          options={modeChoices.map((value) => ({ value, text: modeChoiceText[value] }))}
+          value={settings.choice}
+          onChange={choose}
+          about={`Auto turns to Night at ${clockHour(nightHours.from)} and back to Day at ${clockHour(nightHours.to)}.`}
+        />
       </Card>
 
       <Card padding="4" radius="lg">
-        <Stack gap="3">
-          <Choices
-            label="At night, how much your child does"
-            options={nightInteractions.map((value) => ({
-              value,
-              text: nightInteractionText[value],
-            }))}
-            value={settings.nightInteraction}
-            onChange={(nightInteraction) => update({ nightInteraction })}
-          />
-          <Text role="bodySm" tone="secondary">
-            {nightInteractionNote[settings.nightInteraction]}
-          </Text>
-        </Stack>
+        <Choices
+          label="At night, how much your child does"
+          options={nightInteractions.map((value) => ({
+            value,
+            text: nightInteractionText[value],
+          }))}
+          value={settings.nightInteraction}
+          onChange={(nightInteraction) => update({ nightInteraction })}
+          about={nightInteractionAbout}
+        />
       </Card>
 
       <Card padding="4" radius="lg">
         <Inline justify="between" align="center" gap="3" wrap="nowrap">
-          <Stack gap="1" style={styles.shrink}>
-            <Text role="label" nativeID="per-night">
-              📚 Stories per night
-            </Text>
-            <Text role="bodySm" tone="secondary">
-              Then the stories go to sleep until tomorrow.
-            </Text>
-          </Stack>
+          <SettingLabel
+            label="📚 Stories per night"
+            about="Then the stories go to sleep until tomorrow."
+            nativeID="per-night"
+          />
           <Inline gap="2" align="center" wrap="nowrap">
             <Button
               tone="accent"
@@ -99,27 +86,27 @@ export function ModeSettingsPanel() {
 
       <Card padding="4" radius="lg">
         <Stack gap="4">
-          <Toggle
+          <SettingSwitch
             label="🎵 Background music"
-            note="Lullabies at night, playful tunes by day."
+            about="Lullabies at night, playful tunes by day."
             checked={settings.music}
             onChange={(music) => update({ music })}
           />
-          <Toggle
+          <SettingSwitch
             label="🌑 Lights-off listening"
-            note="At night the screen fades dark on the last page while the voice keeps reading."
+            about="At night the screen fades dark on the last page while the voice keeps reading."
             checked={settings.lightsOff}
             onChange={(lightsOff) => update({ lightsOff })}
           />
-          <Toggle
+          <SettingSwitch
             label="🕯️ Extra-warm night light"
-            note="A warm filter over Night mode that takes out much of the screen’s blue light."
+            about="A warm filter over Night mode that takes out much of the screen’s blue light."
             checked={settings.warmLight}
             onChange={(warmLight) => update({ warmLight })}
           />
-          <Toggle
+          <SettingSwitch
             label="🌙 Night Shift reminder"
-            note="When you switch to Night, show how to turn on the device’s Night Shift too."
+            about="When you switch to Night, show how to turn on the device’s Night Shift too."
             checked={settings.askNightShift}
             onChange={(askNightShift) => update({ askNightShift })}
           />
@@ -130,31 +117,6 @@ export function ModeSettingsPanel() {
   );
 }
 
-function Toggle({
-  label,
-  note,
-  checked,
-  onChange,
-}: {
-  readonly label: string;
-  readonly note: string;
-  readonly checked: boolean;
-  readonly onChange: (checked: boolean) => void;
-}) {
-  return (
-    <Inline justify="between" align="center" gap="3" wrap="nowrap">
-      <Stack gap="1" style={styles.shrink}>
-        <Text role="label">{label}</Text>
-        <Text role="bodySm" tone="secondary">
-          {note}
-        </Text>
-      </Stack>
-      <Switch checked={checked} accessibilityLabel={label} onCheckedChange={onChange} />
-    </Inline>
-  );
-}
-
 const styles = StyleSheet.create({
-  shrink: { flexShrink: 1 },
   count: { minWidth: 32, textAlign: 'center' },
 });

@@ -24,17 +24,8 @@ export interface StepOptions {
   readonly questions: number;
 }
 
-/** A bedtime book rests and asks every question; a daytime book only asks. */
-const byMood = (story: StarterStory): StepOptions => ({
-  rest: story.mood === 'bedtime',
-  questions: Infinity,
-});
-
 /** Every step of the book, in reading order. Pages count from 0. */
-export function bookSteps(
-  story: StarterStory,
-  { rest, questions }: StepOptions = byMood(story),
-): readonly Step[] {
+export function bookSteps(story: StarterStory, { rest, questions }: StepOptions): readonly Step[] {
   const steps: Step[] = [];
   const pageCount = story.scenes.length;
   for (let page = 0; page < pageCount; page++) {

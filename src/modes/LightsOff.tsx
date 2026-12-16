@@ -4,7 +4,7 @@ import { StyleSheet, View } from 'react-native';
 import Animated, { css } from 'react-native-reanimated';
 
 import { hush, say } from '@/reading/speech';
-import { brand } from '@/theme/palette';
+import { brand, modeColors } from '@/theme/palette';
 
 import { useMusicFadeOut } from './music';
 
@@ -84,7 +84,7 @@ const styles = StyleSheet.create({
     left: 0,
     right: 0,
     bottom: 0,
-    backgroundColor: '#04051a',
+    backgroundColor: modeColors.lightsOff,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -93,8 +93,8 @@ const styles = StyleSheet.create({
     width: 84,
     height: 84,
     borderRadius: 42,
-    backgroundColor: '#e0b787',
-    boxShadow: `0 0 40px 12px rgba(236, 179, 125, 0.25), inset -16px -8px 0 0 #04051a`,
+    backgroundColor: modeColors.moon,
+    boxShadow: `0 0 40px 12px ${modeColors.moonGlow}, inset -16px -8px 0 0 ${modeColors.lightsOff}`,
   },
   words: { color: brand.moonlight, opacity: 0.75, textAlign: 'center' },
   soft: { opacity: 0.55 },

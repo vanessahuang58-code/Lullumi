@@ -7,7 +7,14 @@ import { loadSaved, save } from '@/storage/device';
  * shiny reading sticker for pages read aloud (`read:<emoji>`), or a prize from
  * the galaxy claw machine (`prize:<emoji>`, now and then a `rare:<emoji>`).
  */
-export type Sticker = `story:${string}` | `read:${string}` | `prize:${string}` | `rare:${string}`;
+export type StickerKind = 'story' | 'read' | 'prize' | 'rare';
+export type Sticker = `${StickerKind}:${string}`;
+
+/** A sticker's kind, and what it shows: a story's id, or an emoji. */
+export function stickerParts(sticker: Sticker): { kind: StickerKind; what: string } {
+  const colon = sticker.indexOf(':');
+  return { kind: sticker.slice(0, colon) as StickerKind, what: sticker.slice(colon + 1) };
+}
 
 /** Reading stickers, given in turn: one for every few pages read aloud. */
 export const readingStickers = [

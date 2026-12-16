@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 
+import { modeColors } from '@/theme/palette';
 import { ThemeRoot } from '@/theme/ThemeRoot';
 
 import { BackgroundMusic } from './music';
@@ -30,14 +31,13 @@ export function ModeRoot({ children }: { readonly children: ReactNode }) {
 
 const styles = StyleSheet.create({
   fill: { flex: 1 },
-  /** Multiplying by this peach keeps reds, softens greens and cuts blue to about half. */
   warm: {
     position: 'absolute',
     top: 0,
     left: 0,
     right: 0,
     bottom: 0,
-    backgroundColor: '#ffc78a',
+    backgroundColor: modeColors.warmFilter,
     mixBlendMode: 'multiply',
   },
   off: { display: 'none' },

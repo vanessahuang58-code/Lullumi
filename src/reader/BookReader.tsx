@@ -54,6 +54,7 @@ import {
 } from './settings';
 import {
   bookSteps,
+  pagesBeforeRest,
   pickedLine,
   reachableSteps,
   withStoryPicks,
@@ -135,8 +136,12 @@ function BookFlow({
   const questions = night ? nightQuestions[modes.nightInteraction] : Infinity;
   const steps = bookSteps(story, { rest: night, questions });
   const asleep = night && tonight.finished >= modes.storiesPerNight;
-  // A place saved before the book changed shape may no longer exist: start over then.
-  const resumeAt = bookmark.step < steps.length - 1 ? bookmark.step : 0;
+  // A bookmark is only ever saved at the rest moment, and Day and Night lay a
+  // book out in different steps, so it reopens on the first page after the rest.
+  const afterRest = steps.findIndex(
+    (step) => step.kind === 'page' && step.page === pagesBeforeRest,
+  );
+  const resumeAt = bookmark.step > 0 && afterRest > 0 ? afterRest : 0;
   const restAt = steps.findIndex((step) => step.kind === 'rest');
 
   function open(from: number, picks: readonly number[]) {
@@ -225,7 +230,10 @@ function BookFlow({
   const shown = steps.slice(0, reachableSteps(steps, progress));
   const current = Math.min(place.step, shown.length - 1);
   const next = current + 1 < shown.length ? current + 1 : undefined;
-  const readAloudHere = hero.readAloud !== 'off' && (!night || hero.readAloudAtBedtime);
+  // Just-listen nights never stop for reading aloud: the pages turn by themselves.
+  const listening = night && modes.nightInteraction === 'listen';
+  const readAloudHere =
+    hero.readAloud !== 'off' && (!night || hero.readAloudAtBedtime) && !listening;
 
   /** Whether the page at this step waits for the child to read it before the next one opens. */
   function waitsForReading(at: number): boolean {
@@ -246,7 +254,7 @@ function BookFlow({
 
   /** In Just-listen nights, a page the narrator finished turns by itself. */
   function listenOn(at: number) {
-    if (modes.nightInteraction === 'listen' && at + 1 < shown.length) turnTo(at + 1);
+    if (listening && at + 1 < shown.length) turnTo(at + 1);
   }
 
   /** Counts the child's word stars on a page they read, once per page each reading. */

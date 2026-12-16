@@ -33,7 +33,7 @@ export function useModeChoice() {
   const device = nightShiftDevice();
 
   function update(values: Partial<ModeSettingsValues>) {
-    void ctrl.fetch(saveModeSettings, { ...settingsValues(settings), ...values });
+    void ctrl.fetch(saveModeSettings, { ...modeValues(settings), ...values });
   }
 
   function choose(choice: ModeChoice) {
@@ -59,7 +59,7 @@ export function useModeChoice() {
   return { settings, now, choose, update, help };
 }
 
-export function settingsValues(settings: ModeSettingsValues): ModeSettingsValues {
+function modeValues(settings: ModeSettingsValues): ModeSettingsValues {
   const { choice, nightInteraction, storiesPerNight, music, lightsOff, warmLight, askNightShift } =
     settings;
   return { choice, nightInteraction, storiesPerNight, music, lightsOff, warmLight, askNightShift };

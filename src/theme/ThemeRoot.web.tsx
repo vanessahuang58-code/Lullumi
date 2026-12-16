@@ -1,6 +1,7 @@
 import { SilkProvider } from '@reactive/silk-native';
-import type { ReactNode } from 'react';
+import { useEffect, type ReactNode } from 'react';
 
+import { schemeSurfaces } from './palette';
 import { themes } from './themes';
 import { webTheme } from './web';
 
@@ -15,5 +16,14 @@ export function ThemeRoot({
   readonly night?: boolean;
   readonly children: ReactNode;
 }) {
+  // The page behind the app (seen past short screens and when a phone
+  // overscrolls) follows the device's look, so Night paints it too.
+  useEffect(() => {
+    if (!night) return;
+    document.body.style.backgroundColor = schemeSurfaces.dark.surface;
+    return () => {
+      document.body.style.backgroundColor = '';
+    };
+  }, [night]);
   return <SilkProvider theme={night ? themes.dark : webTheme.theme}>{children}</SilkProvider>;
 }

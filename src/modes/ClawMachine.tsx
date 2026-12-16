@@ -2,16 +2,14 @@ import { useController } from '@data-client/react';
 import { Pressable, Stack, Text, useReducedMotion } from '@reactive/silk-native';
 import { useEffect, useRef, useState } from 'react';
 import { StyleSheet, View, type LayoutChangeEvent } from 'react-native';
-import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
+import Animated, { useAnimatedStyle, useSharedValue, withSpring } from 'react-native-reanimated';
 
-import { brand } from '@/theme/palette';
+import { brand, modeColors } from '@/theme/palette';
 
-import { clawPrizes, grabPrize, type Sticker } from './treasure';
+import { clawPrizes, grabPrize, stickerParts, type Sticker } from './treasure';
 
-/** Capsules in the machine. */
-const capsuleCount = 5;
-/** Capsule colors, one per slot. */
-const capsuleColors = ['#f6b94a', '#8f7cf0', '#ff9db5', '#5fc3e4', '#9ee39b'] as const;
+/** Capsules in the machine: one per capsule color. */
+const capsuleCount = modeColors.capsules.length;
 
 const machineHeight = 230;
 const capsuleSize = 48;
@@ -22,6 +20,8 @@ const dropPx = machineHeight - capsuleSize - 64;
 const slideMs = 700;
 const dropMs = 600;
 const liftMs = 700;
+/** A spring that settles without a bounce in about `duration` ms. */
+const settle = (duration: number) => ({ duration, dampingRatio: 1 });
 
 type Phase =
   | { readonly at: 'ready' }
@@ -62,14 +62,14 @@ export function ClawMachine() {
       return;
     }
     setPhase({ at: 'grabbing', slot });
-    clawX.value = withTiming(slotX(slot), { duration: slideMs });
+    clawX.value = withSpring(slotX(slot), settle(slideMs));
     const later = (ms: number, run: () => void) => timers.current.push(setTimeout(run, ms));
     later(slideMs, () => {
-      drop.value = withTiming(1, { duration: dropMs });
+      drop.value = withSpring(1, settle(dropMs));
     });
     later(slideMs + dropMs, () => {
       carried.value = 1;
-      drop.value = withTiming(0, { duration: liftMs });
+      drop.value = withSpring(0, settle(liftMs));
     });
     later(slideMs + dropMs + liftMs, win);
   }
@@ -114,13 +114,13 @@ export function ClawMachine() {
                   onPress={() => grab(slot)}
                   style={[
                     styles.capsule,
-                    { backgroundColor: capsuleColors[slot] },
+                    { backgroundColor: modeColors.capsules[slot] },
                     phase.at === 'won' && !open && styles.dim,
                     open && styles.open,
                   ]}
                 >
                   <Text role="headingLg" accessible={false}>
-                    {open ? prize.slice(prize.indexOf(':') + 1) : '?'}
+                    {open ? stickerParts(prize).what : '?'}
                   </Text>
                 </Pressable>
               </Animated.View>
@@ -133,8 +133,8 @@ export function ClawMachine() {
 }
 
 function wonText(prize: Sticker): string {
-  const what = prize.slice(prize.indexOf(':') + 1);
-  return prize.startsWith('rare:') ? `Wow, a rare sticker ${what}!` : `You got a sticker ${what}!`;
+  const { kind, what } = stickerParts(prize);
+  return kind === 'rare' ? `Wow, a rare sticker ${what}!` : `You got a sticker ${what}!`;
 }
 
 const styles = StyleSheet.create({
@@ -155,10 +155,10 @@ const styles = StyleSheet.create({
     marginTop: 10,
     marginHorizontal: 12,
     borderRadius: 4,
-    backgroundColor: '#3b3480',
+    backgroundColor: modeColors.clawRail,
   },
   claw: { position: 'absolute', top: 14, left: 0, width: 40, alignItems: 'center' },
-  string: { width: 3, backgroundColor: '#c9c0ea' },
+  string: { width: 3, backgroundColor: modeColors.clawString },
   head: { width: 28, height: 10, borderRadius: 5, backgroundColor: brand.honey },
   prongs: { flexDirection: 'row', gap: 14 },
   prong: { width: 4, height: 16, borderRadius: 2, backgroundColor: brand.honey },

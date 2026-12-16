@@ -1,8 +1,18 @@
-import { describe, expect, it } from '@jest/globals';
+import { beforeEach, describe, expect, it } from '@jest/globals';
 
-import { ModeSettings, nightOf } from './settings';
-import { timeOfDay } from './time';
-import { clawPrizes, Treasure } from './treasure';
+import { save } from '@/storage/device';
+
+import { finishNightStory, getTonight, ModeSettings, nightOf } from './settings';
+import { clockHour, timeOfDay } from './time';
+import {
+  clawPrizes,
+  finishDayStory,
+  getTreasure,
+  grabPrize,
+  readingStickers,
+  readPageAloud,
+  Treasure,
+} from './treasure';
 
 describe('timeOfDay', () => {
   const at = (hour: number) => new Date(2026, 11, 16, hour, 30);
@@ -24,6 +34,48 @@ describe('nightOf', () => {
   it('counts the small hours as the night before', () => {
     expect(nightOf(new Date(2026, 11, 17, 1, 30))).toBe(nightOf(new Date(2026, 11, 16, 20)));
     expect(nightOf(new Date(2026, 11, 17, 20))).not.toBe(nightOf(new Date(2026, 11, 16, 20)));
+  });
+
+  it('keeps a Night-all-day morning and afternoon in the same night', () => {
+    expect(nightOf(new Date(2026, 11, 17, 11, 30))).toBe(nightOf(new Date(2026, 11, 17, 13)));
+  });
+});
+
+describe('clockHour', () => {
+  it('says hours the way people do', () => {
+    expect([0, 6, 12, 19].map(clockHour)).toEqual(['12 am', '6 am', '12 pm', '7 pm']);
+  });
+});
+
+describe('treasure', () => {
+  beforeEach(() => {
+    save('treasure', {});
+    save('tonight', {});
+  });
+
+  it('gives a star for every page read aloud and a reading sticker every third', async () => {
+    for (let page = 0; page < 6; page++) await readPageAloud.fetch();
+    const treasure = await getTreasure.fetch();
+    expect(treasure.stars).toBe(6);
+    expect(treasure.stickers).toEqual([`read:${readingStickers[0]}`, `read:${readingStickers[1]}`]);
+  });
+
+  it('sticks a finished story in once, and keeps every prize', async () => {
+    await finishDayStory.fetch({ story: 'collected-clouds' });
+    await finishDayStory.fetch({ story: 'collected-clouds' });
+    await grabPrize.fetch({ prize: 'prize:🪐' });
+    await grabPrize.fetch({ prize: 'prize:🪐' });
+    expect((await getTreasure.fetch()).stickers).toEqual([
+      'story:collected-clouds',
+      'prize:🪐',
+      'prize:🪐',
+    ]);
+  });
+
+  it('starts each night with no stories finished', async () => {
+    await finishNightStory.fetch({ night: '2026-12-16' });
+    expect((await getTonight.fetch({ night: '2026-12-16' })).finished).toBe(1);
+    expect((await getTonight.fetch({ night: '2026-12-17' })).finished).toBe(0);
   });
 });
 

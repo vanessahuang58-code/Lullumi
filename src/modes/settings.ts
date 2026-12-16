@@ -2,6 +2,8 @@ import { Endpoint, Entity } from '@data-client/endpoint';
 
 import { loadSaved, save } from '@/storage/device';
 
+import { nightHours } from './time';
+
 /** Day or Night, as a grown-up set it: Auto follows the clock. */
 export type ModeChoice = 'auto' | 'day' | 'night';
 export const modeChoices: readonly ModeChoice[] = ['auto', 'day', 'night'];
@@ -102,10 +104,12 @@ const tonightName = 'tonight';
 
 /**
  * Names the night a moment belongs to, by the day the evening started: half
- * past one in the morning still counts as the night before.
+ * past one in the morning still counts as the night before. A night ends when
+ * Night mode's hours do, so a whole day counts as one night when a grown-up
+ * keeps Night on.
  */
 export function nightOf(now: Date): string {
-  const evening = new Date(now.getTime() - 12 * 60 * 60 * 1000);
+  const evening = new Date(now.getTime() - nightHours.to * 60 * 60 * 1000);
   return `${evening.getFullYear()}-${evening.getMonth() + 1}-${evening.getDate()}`;
 }
 
