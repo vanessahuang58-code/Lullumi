@@ -53,6 +53,20 @@ export const books: readonly Book[] = [
   },
 ];
 
+/** A round clock face painted in a picture, as fractions of the picture's width. */
+export interface ClockFace {
+  readonly x: number;
+  readonly y: number;
+  readonly radius: number;
+}
+
+/** Clock faces that gently tick, keyed by the picture they sit in. */
+export const clockFaces: ReadonlyMap<number, ClockFace> = new Map([
+  [stars01, { x: 0.512, y: 0.45, radius: 0.17 }],
+  [stars04, { x: 0.41, y: 0.5, radius: 0.16 }],
+  [stars10, { x: 0.7, y: 0.39, radius: 0.085 }],
+]);
+
 export function findBook(id: unknown): Book | undefined {
   return books.find((book) => book.story.id === id);
 }
