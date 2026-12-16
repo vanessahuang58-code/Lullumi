@@ -32,6 +32,7 @@ import dayTheShoesWalkedAway from './day-the-shoes-walked-away';
 import deepSeaTeacupSubmarine from './deep-sea-teacup-submarine';
 import dinosaurUnderTheBed from './dinosaur-under-the-bed';
 import dinosaurWhoAteTheHomework from './dinosaur-who-ate-the-homework';
+import dragonWhoSnoredTooLoud from './dragon-who-snored-too-loud';
 import dreamBoatOnTheMilkyWay from './dream-boat-on-the-milky-way';
 import dreidelThatSpunTooLong from './dreidel-that-spun-too-long';
 import ducklingWhoWasAlwaysLast from './duckling-who-was-always-last';
@@ -339,6 +340,7 @@ export const starterStories: readonly StarterStory[] = [
   ottersWhoHeldHands,
   moonGardenTeaParty,
   hushGoesTheWheat,
+  dragonWhoSnoredTooLoud,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
