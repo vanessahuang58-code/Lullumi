@@ -115,7 +115,7 @@ export default {
   },
   choices: [
     {
-      afterPage: 3,
+      afterPage: 4,
       ask: 'What should {name} do inside the cloud: bounce on it, or count the tiny droplets?',
       options: [
         {
