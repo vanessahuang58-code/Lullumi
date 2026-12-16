@@ -26,6 +26,7 @@ import {
 } from '@/stories/starter';
 import { themes } from '@/theme/themes';
 import { say } from '@/reading/speech';
+import { getWordBank, meetWords, saveWordBank, toggleWord } from '@/reading/wordBank';
 import { Page } from '@/ui/Page';
 
 import type { Book } from './books';
@@ -66,6 +67,8 @@ function BookFlow({ book, night }: { readonly book: Book; readonly night: boolea
   const { story } = book;
   const ctrl = useController();
   const settings = useSuspense(getReaderSettings);
+  const bank = useSuspense(getWordBank);
+  const savedWords = new Set(bank.words.map((saved) => saved.word));
   const bookmark = useSuspense(getBookmark, { book: story.id });
   const [hero, setHero] = useState<ReaderSettingsValues>(() => settingsValues(settings));
   const [place, setPlace] = useState<Place>({ at: 'cover' });
@@ -76,6 +79,8 @@ function BookFlow({ book, night }: { readonly book: Book; readonly night: boolea
   const [turnAt, setTurnAt] = useState<number | undefined>(undefined);
   /** The word whose card is open; empty for none. */
   const [helpWord, setHelpWord] = useState('');
+  /** Steps whose page already counted toward the child's word stars this reading. */
+  const [metSteps, setMetSteps] = useState<ReadonlySet<number>>(() => new Set());
 
   const steps = bookSteps(story);
   // A place saved before the book changed shape may no longer exist: start over then.
@@ -86,6 +91,7 @@ function BookFlow({ book, night }: { readonly book: Book; readonly night: boolea
     void ctrl.fetch(saveReaderSettings, { ...hero, name: hero.name.trim() });
     setProgress({ picks, keptGoing: restAt >= 0 && from > restAt });
     setReadSteps(new Set());
+    setMetSteps(new Set());
     setPlace({ at: 'step', step: from });
   }
 
@@ -161,10 +167,21 @@ function BookFlow({ book, night }: { readonly book: Book; readonly night: boolea
       setTurnAt(current);
       return;
     }
+    if (target > current) meetSavedWords(current);
     goTo(target);
   }
 
+  /** Counts the child's word stars on a page they read, once per page each reading. */
+  function meetSavedWords(at: number) {
+    const step = shown[at];
+    if (step?.kind !== 'page' || metSteps.has(at)) return;
+    setMetSteps(new Set(metSteps).add(at));
+    const words = meetWords(bank.words, pageWords(step.page));
+    if (words !== bank.words) void ctrl.fetch(saveWordBank, words);
+  }
+
   function readIt(at: number) {
+    meetSavedWords(at);
     setReadSteps(new Set(readSteps).add(at));
     setTurnAt(undefined);
     if (at + 1 < shown.length) goTo(at + 1);
@@ -194,6 +211,7 @@ function BookFlow({ book, night }: { readonly book: Book; readonly night: boolea
             text={pages[step.page]!}
             onWord={hero.wordHelp ? setHelpWord : undefined}
             markNewWords={hero.markNewWords}
+            saved={savedWords}
           />
         );
       }
@@ -289,7 +307,12 @@ function BookFlow({ book, night }: { readonly book: Book; readonly night: boolea
           {locked ? '🔒' : '→'}
         </Button>
       </Inline>
-      <WordCard word={helpWord} onClose={() => setHelpWord('')} />
+      <WordCard
+        word={helpWord}
+        saved={savedWords.has(helpWord)}
+        onToggleSave={() => void ctrl.fetch(saveWordBank, toggleWord(bank.words, helpWord))}
+        onClose={() => setHelpWord('')}
+      />
       {turnAt !== undefined && shown[turnAt]?.kind === 'page' ? (
         <ReadAloudTurn
           key={turnAt}
@@ -408,6 +431,7 @@ function BookPage({
   text,
   onWord,
   markNewWords,
+  saved,
 }: {
   readonly picture: number;
   readonly night: boolean;
@@ -418,14 +442,21 @@ function BookPage({
   /** Opens a tapped word's card; leave out when word help is off. */
   readonly onWord: ((word: string) => void) | undefined;
   readonly markNewWords: boolean;
+  readonly saved: ReadonlySet<string>;
 }) {
   return (
     <Stack gap="4">
       <MovingPicture picture={picture} label={pageLabel} night={night} />
       {line === undefined ? null : (
-        <PageWords text={line} onWord={onWord} markNewWords={markNewWords} secondary />
+        <PageWords
+          text={line}
+          onWord={onWord}
+          markNewWords={markNewWords}
+          saved={saved}
+          secondary
+        />
       )}
-      <PageWords text={text} onWord={onWord} markNewWords={markNewWords} />
+      <PageWords text={text} onWord={onWord} markNewWords={markNewWords} saved={saved} />
     </Stack>
   );
 }

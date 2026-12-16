@@ -1,4 +1,4 @@
-import { Button, Dialog, Inline, Stack, Text, useTheme } from '@reactive/silk-native';
+import { a11yState, Button, Dialog, Inline, Stack, Text, useTheme } from '@reactive/silk-native';
 import { StyleSheet, Text as Words } from 'react-native';
 
 import { say } from '@/reading/speech';
@@ -13,6 +13,7 @@ export function PageWords({
   text,
   onWord,
   markNewWords,
+  saved,
   glowing,
   secondary = false,
 }: {
@@ -20,6 +21,8 @@ export function PageWords({
   /** Opens a word's card; leave out when word help is off. */
   readonly onWord: ((word: string) => void) | undefined;
   readonly markNewWords: boolean;
+  /** The child's word stars, shown with a little star so they stand out. */
+  readonly saved?: ReadonlySet<string> | undefined;
   /** One flag per word, true for the words heard so far. */
   readonly glowing?: readonly boolean[] | undefined;
   /** For the line an answer added: read softer, in italics. */
@@ -35,17 +38,21 @@ export function PageWords({
     >
       {tokens(text).map((token, at) => {
         const lit = glowing?.[at] === true;
-        const dotted = onWord !== undefined && markNewWords && isNewWord(token.word);
+        const star = saved?.has(token.word) === true;
+        const dotted = onWord !== undefined && markNewWords && !star && isNewWord(token.word);
         const style = [
           dotted && [styles.dotted, { textDecorationColor: accent.border }],
+          star && { color: accent.text, fontWeight: '700' as const },
           lit && { backgroundColor: accent.subtle, color: accent.text },
         ];
+        const mark = star ? <Words style={styles.star}>⭐</Words> : null;
         const space = at > 0 ? ' ' : '';
         if (!onWord || !token.word) {
           return (
             <Words key={at} style={style}>
               {space}
               {token.text}
+              {mark}
             </Words>
           );
         }
@@ -59,6 +66,7 @@ export function PageWords({
               onPress={() => onWord(token.word)}
             >
               {token.text}
+              {mark}
             </Words>
           </Words>
         );
@@ -73,10 +81,15 @@ export function PageWords({
  */
 export function WordCard({
   word,
+  saved,
+  onToggleSave,
   onClose,
 }: {
   /** The word to help with; empty keeps the card closed. */
   readonly word: string;
+  /** Whether the word is in the child's word stars. */
+  readonly saved: boolean;
+  readonly onToggleSave: () => void;
   readonly onClose: () => void;
 }) {
   const parts = soundParts(word);
@@ -136,6 +149,21 @@ export function WordCard({
           ) : note.kind === 'sight' ? (
             <Text role="body">👀 A word we see a lot. Look at it, then say it!</Text>
           ) : null}
+          {/* Easy words children know by sight ("the", "and") aren't saved. */}
+          {note.kind === 'sight' ? null : (
+            <Button
+              tone="accent"
+              variant={saved ? 'solid' : 'outline'}
+              size="lg"
+              accessibilityRole="switch"
+              {...a11yState({ checked: saved })}
+              accessibilityLabel="Save to my word stars"
+              onPress={onToggleSave}
+              style={styles.save}
+            >
+              {saved ? '⭐ In my word stars!' : '☆ Save to my word stars'}
+            </Button>
+          )}
         </Stack>
       </Dialog.Content>
     </Dialog.Root>
@@ -145,6 +173,8 @@ export function WordCard({
 const styles = StyleSheet.create({
   words: { fontSize: 22, lineHeight: 34 },
   line: { fontStyle: 'italic' },
+  star: { fontSize: 13 },
+  save: { minHeight: 64 },
   dotted: {
     textDecorationLine: 'underline',
     textDecorationStyle: 'dotted',

@@ -138,4 +138,13 @@ describe('Reader', () => {
     fireEvent.click(await screen.findByRole('button', { name: 'Skip for now' }));
     expect(await screen.findByText(words(/^Bump! The shelf wobbles/))).toBeTruthy();
   });
+
+  it('saves a tapped word to the word stars, where it shows with a star', async () => {
+    renderReader('collected-clouds');
+    await openAs('Arya');
+    fireEvent.click(screen.getAllByRole('button', { name: 'Hear the word elephant' })[0]!);
+    fireEvent.click(await screen.findByRole('switch', { name: 'Save to my word stars' }));
+    expect(await screen.findByText('⭐ In my word stars!')).toBeTruthy();
+    expect(JSON.stringify(localStorage)).toContain('elephant');
+  });
 });
