@@ -55,6 +55,7 @@ import haircutThatGrewAGarden from './haircut-that-grew-a-garden';
 import halloweenCostumeCameAlive from './halloween-costume-came-alive';
 import hauntedHousePumpkinStreet from './haunted-house-pumpkin-street';
 import hedgehogWhoCarriedEverything from './hedgehog-who-carried-everything';
+import helloPlanets from './hello-planets';
 import hiccupingHotAirBalloon from './hiccuping-hot-air-balloon';
 import hippoAndTheGreenFrogFeeling from './hippo-and-the-green-frog-feeling';
 import holiColorCloud from './holi-color-cloud';
@@ -297,6 +298,7 @@ export const starterStories: readonly StarterStory[] = [
   nightLightWhoFeltForgotten,
   grumpyMorningHair,
   insideTheBeehive,
+  helloPlanets,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
