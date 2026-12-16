@@ -95,6 +95,7 @@ import hushGoesTheWheat from './hush-goes-the-wheat';
 import iceCreamThatFell from './ice-cream-that-fell';
 import insideTheBeehive from './inside-the-beehive';
 import islandThatWasATurtle from './island-that-was-a-turtle';
+import islandWhereEveryoneWhispered from './island-where-everyone-whispered';
 import jackAndTheStarstalk from './jack-and-the-starstalk';
 import journeyOfARaindrop from './journey-of-a-raindrop';
 import jungleDrumMystery from './jungle-drum-mystery';
@@ -485,6 +486,7 @@ export const starterStories: readonly StarterStory[] = [
   squareCakeThatKeptGoingRound,
   littleBoatThatKeptFloatingBack,
   starLanternThatWasTooBig,
+  islandWhereEveryoneWhispered,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
