@@ -7,6 +7,7 @@ import birthdayCakeThatRanAway from './birthday-cake-that-ran-away';
 import blanketMadeOfNightSky from './blanket-made-of-night-sky';
 import bookThatHatchedADragon from './book-that-hatched-a-dragon';
 import boredomBlob from './boredom-blob';
+import bouncyCastleThatBouncedAway from './bouncy-castle-that-bounced-away';
 import breakfastInBedSurprise from './breakfast-in-bed-surprise';
 import bubbleThatWouldntPop from './bubble-that-wouldnt-pop';
 import bubblegumBubbleRide from './bubblegum-bubble-ride';
@@ -329,6 +330,7 @@ export const starterStories: readonly StarterStory[] = [
   snailWhoWasTooFast,
   greatToothFairyMixUp,
   mustacheThatRanAway,
+  bouncyCastleThatBouncedAway,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
