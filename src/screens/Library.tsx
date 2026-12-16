@@ -40,6 +40,11 @@ export function Library() {
           <Heading level="1" size="lg" style={styles.shrink}>
             My story library
           </Heading>
+          <Link href="/words" asChild>
+            <Button tone="accent" variant="soft" size="lg" accessibilityLabel="My word stars">
+              ⭐
+            </Button>
+          </Link>
         </Inline>
 
         <Inline
