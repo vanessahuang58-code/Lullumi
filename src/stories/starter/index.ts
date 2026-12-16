@@ -47,6 +47,7 @@ import dinosaurWhoBurpedRainbows from './dinosaur-who-burped-rainbows';
 import dragonWhoOnlyBlewBubbles from './dragon-who-only-blew-bubbles';
 import dragonWhoSnoredTooLoud from './dragon-who-snored-too-loud';
 import dreamBoatOnTheMilkyWay from './dream-boat-on-the-milky-way';
+import dreamsCousinTheMoonRabbit from './dreams-cousin-the-moon-rabbit';
 import dreidelThatSpunTooLong from './dreidel-that-spun-too-long';
 import ducklingWhoWasAlwaysLast from './duckling-who-was-always-last';
 import earthDayGarden from './earth-day-garden';
@@ -493,6 +494,7 @@ export const starterStories: readonly StarterStory[] = [
   littlestRiderAtNaadam,
   openHouseWithAHundredGuests,
   nightTheDrummerLostHisVoice,
+  dreamsCousinTheMoonRabbit,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
