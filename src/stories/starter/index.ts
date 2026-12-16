@@ -146,6 +146,7 @@ import toyTrainToToyboxKingdom from './toy-train-to-toybox-kingdom';
 import tummyButterflies from './tummy-butterflies';
 import turtleWhoCarriedTheNight from './turtle-who-carried-the-night';
 import upsideDownDay from './upside-down-day';
+import vacuumThatAteTheLivingRoom from './vacuum-that-ate-the-living-room';
 import veryPoliteVolcano from './very-polite-volcano';
 import wellOfTinyWishes from './well-of-tiny-wishes';
 import whaleWithTheHiccups from './whale-with-the-hiccups';
@@ -321,6 +322,7 @@ export const starterStories: readonly StarterStory[] = [
   dayTheColorsGotMixedUp,
   pantsThatWouldntStopDancing,
   bubblegumBubbleRide,
+  vacuumThatAteTheLivingRoom,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
