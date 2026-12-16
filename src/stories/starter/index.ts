@@ -165,6 +165,7 @@ import robotWhoCouldntFollowInstructions from './robot-who-couldnt-follow-instru
 import robotWhoLearnedToSaySorry from './robot-who-learned-to-say-sorry';
 import robotWhoWantedToDance from './robot-who-wanted-to-dance';
 import rocketThatForgotHowToLand from './rocket-that-forgot-how-to-land';
+import royalTeaPartyAndTheDragon from './royal-tea-party-and-the-dragon';
 import rumpelstiltskinAndTheStardustWheel from './rumpelstiltskin-and-the-stardust-wheel';
 import sandcastleThatWantedToSwim from './sandcastle-that-wanted-to-swim';
 import sandwichAsTallAsATower from './sandwich-as-tall-as-a-tower';
@@ -457,6 +458,7 @@ export const starterStories: readonly StarterStory[] = [
   littlestFairyBallerina,
   mermaidSleepover,
   princessPoppysBakery,
+  royalTeaPartyAndTheDragon,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
