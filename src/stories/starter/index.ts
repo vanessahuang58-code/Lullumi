@@ -133,6 +133,7 @@ import whaleWithTheHiccups from './whale-with-the-hiccups';
 import windWhoCollectedWhistles from './wind-who-collected-whistles';
 import wizardsRunawayHat from './wizards-runaway-hat';
 import worryMonsterWhoAteTheWhatIfs from './worry-monster-who-ate-the-what-ifs';
+import zebraWhoWantedSpots from './zebra-who-wanted-spots';
 import type { AgeGroup, ReadingLevel, StarterStory } from './types';
 
 export { genres } from './types';
@@ -279,6 +280,7 @@ export const starterStories: readonly StarterStory[] = [
   giggleThatWouldntStop,
   bestFriendWhoMovedToTheMoon,
   slothWhoWasToldToHurry,
+  zebraWhoWantedSpots,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
