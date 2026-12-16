@@ -204,6 +204,7 @@ import tigerTooShyToRoar from './tiger-too-shy-to-roar';
 import tiniestSuperhero from './tiniest-superhero';
 import tinyPlanetCouldntSleep from './tiny-planet-couldnt-sleep';
 import toasterThatLaunchedBreakfast from './toaster-that-launched-breakfast';
+import toothFairysFirstNight from './tooth-fairys-first-night';
 import tortoiseAndHare from './tortoise-and-hare';
 import toyTrainToToyboxKingdom from './toy-train-to-toybox-kingdom';
 import tummyButterflies from './tummy-butterflies';
@@ -461,6 +462,7 @@ export const starterStories: readonly StarterStory[] = [
   princessPoppysBakery,
   royalTeaPartyAndTheDragon,
   greatUnicornRainbowRace,
+  toothFairysFirstNight,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
