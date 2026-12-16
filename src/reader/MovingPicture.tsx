@@ -1,7 +1,7 @@
-import { usePagerIsActive, useReducedMotion } from '@reactive/silk-native';
+import { Pressable, usePagerIsActive, useReducedMotion } from '@reactive/silk-native';
 import { Image } from 'expo-image';
-import { useRef, useState } from 'react';
-import { Pressable, StyleSheet, View, type GestureResponderEvent } from 'react-native';
+import { useEffect, useRef, useState } from 'react';
+import { StyleSheet, View, type GestureResponderEvent } from 'react-native';
 import Animated, { css } from 'react-native-reanimated';
 
 import { brand } from '@/theme/palette';
@@ -64,6 +64,9 @@ const burstKeyframes = burstDirections.map(({ x, y }) =>
 /** How long a tap's sparkles last, in milliseconds. */
 const burstMs = 900;
 
+/** The most sparkle puffs on screen at once, so fast tapping stays light. */
+const maxBursts = 4;
+
 /** A sparkle that fades in and out; each one starts at its own time. */
 const twinkle = css.keyframes({
   from: { opacity: 0.1, transform: [{ scale: 0.6 }] },
@@ -103,8 +106,15 @@ export function MovingPicture({
   const clock = clockFaces.get(picture);
   const [bursts, setBursts] = useState<readonly Burst[]>([]);
   const nextBurst = useRef(0);
+  const timers = useRef(new Set<ReturnType<typeof setTimeout>>());
+  // Timers that would clear a puff stop with the picture.
+  useEffect(() => {
+    const pending = timers.current;
+    return () => {
+      for (const timer of pending) clearTimeout(timer);
+    };
+  }, []);
   const sparkle = (event: GestureResponderEvent) => {
-    if (still) return;
     const id = nextBurst.current++;
     // iOS gives the tap's spot as locationX/Y; the web's click gives offsetX/Y.
     const tap = event.nativeEvent as Partial<
@@ -112,8 +122,12 @@ export function MovingPicture({
     >;
     const x = tap.locationX ?? tap.offsetX ?? 0;
     const y = tap.locationY ?? tap.offsetY ?? 0;
-    setBursts((shown) => [...shown.slice(-3), { id, x, y }]);
-    setTimeout(() => setBursts((shown) => shown.filter((burst) => burst.id !== id)), burstMs);
+    setBursts((current) => [...current.slice(1 - maxBursts), { id, x, y }]);
+    timers.current.add(
+      setTimeout(() => {
+        setBursts((current) => current.filter((burst) => burst.id !== id));
+      }, burstMs),
+    );
   };
   return (
     // The frame carries the label: the painting inside it moves past its edges.
@@ -174,23 +188,28 @@ export function MovingPicture({
       <Pressable
         style={StyleSheet.absoluteFill}
         onPress={sparkle}
+        // A sparkle is a treat for fingers, not a control: keep it out of the tab order.
         accessible={false}
+        focusable={false}
+        focusRing={false}
         disabled={still}
       />
-      {bursts.map((burst) => (
-        <View
-          key={burst.id}
-          pointerEvents="none"
-          style={[styles.burst, { left: burst.x, top: burst.y }]}
-        >
-          {burstKeyframes.map((keyframes, index) => (
-            <Animated.View
-              key={index}
-              style={[styles.burstSparkle, motion.burst, { animationName: keyframes }]}
-            />
+      {still
+        ? null
+        : bursts.map((burst) => (
+            <View
+              key={burst.id}
+              pointerEvents="none"
+              style={[styles.burst, { left: burst.x, top: burst.y }]}
+            >
+              {burstKeyframes.map((keyframes, index) => (
+                <Animated.View
+                  key={index}
+                  style={[styles.burstSparkle, motion.burst, { animationName: keyframes }]}
+                />
+              ))}
+            </View>
           ))}
-        </View>
-      ))}
     </View>
   );
 }
@@ -204,7 +223,8 @@ interface Burst {
 /**
  * A round piece of the painting cut out over its clock face, rocking a little
  * about the clock's middle. Being round, it covers the same spot at any angle,
- * so only the hands and numbers seem to move.
+ * so the face with its hands and numbers rocks, tick and tock, while the
+ * painting around it stays put.
  */
 function TickingClock({
   picture,

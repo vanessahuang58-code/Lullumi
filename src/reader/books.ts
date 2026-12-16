@@ -53,7 +53,7 @@ export const books: readonly Book[] = [
   },
 ];
 
-/** A round clock face painted in a picture, as fractions of the picture's width. */
+/** A round clock face painted in a (square) picture, as fractions of its side. */
 export interface ClockFace {
   readonly x: number;
   readonly y: number;
