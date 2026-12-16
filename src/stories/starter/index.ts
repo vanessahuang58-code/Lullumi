@@ -33,6 +33,7 @@ import easterEggMystery from './easter-egg-mystery';
 import elephantWhoForgotToSaySorry from './elephant-who-forgot-to-say-sorry';
 import elephantWhoSneezedGlitter from './elephant-who-sneezed-glitter';
 import fibThatGrewALongTail from './fib-that-grew-a-long-tail';
+import fireflyAfraidOfTheDark from './firefly-afraid-of-the-dark';
 import fireflyLanternWalk from './firefly-lantern-walk';
 import forestThatForgotToGlow from './forest-that-forgot-to-glow';
 import fridgeThatSnowed from './fridge-that-snowed';
@@ -267,6 +268,7 @@ export const starterStories: readonly StarterStory[] = [
   chameleonWhoFeltEveryColor,
   worryMonsterWhoAteTheWhatIfs,
   badgerAndTheBigMad,
+  fireflyAfraidOfTheDark,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
