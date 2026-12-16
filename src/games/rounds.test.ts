@@ -1,6 +1,8 @@
 import { describe, expect, it } from '@jest/globals';
 
-import { sayWords } from './content';
+import { meanings } from '@/reading/meanings';
+
+import { meaningWords, sayWords, sentences } from './content';
 import {
   meaningRound,
   roundLength,
@@ -63,11 +65,15 @@ describe('rounds by grade', () => {
     for (const word of sayRound(4, seeded())) expect(sayWords[4]).toContain(word);
   });
 
-  it('gives longer sentences from 3rd grade', () => {
-    const short = sentenceRound(1, seeded()).map((s) => sentenceWords(s).length);
-    const long = sentenceRound(4, seeded()).map((s) => sentenceWords(s).length);
-    expect(Math.max(...short)).toBeLessThan(Math.min(...long) + 3);
-    expect(Math.min(...long)).toBeGreaterThanOrEqual(7);
+  it('switches to the longer sentences at 3rd grade', () => {
+    expect(sentenceRound(2, seeded()).every((s) => sentences.easy.includes(s))).toBe(true);
+    expect(sentenceRound(3, seeded()).every((s) => sentences.harder.includes(s))).toBe(true);
+  });
+
+  it('has a story meaning for every Meaning Match word', () => {
+    for (const words of Object.values(meaningWords)) {
+      for (const word of words) expect(meanings[word]).toBeTruthy();
+    }
   });
 
   it('offers the right meaning among the choices', () => {

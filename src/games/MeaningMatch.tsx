@@ -9,14 +9,11 @@ import type { GameInfo } from './games';
 import { meaningRound } from './rounds';
 import { useRound } from './useRound';
 
-/** Misses before "Next one" shows, so nobody gets stuck. */
-const missesBeforeSkip = 2;
-
 /** Meaning Match: read a word, then pick what it means. */
 export function MeaningMatch({ game, grade }: { readonly game: GameInfo; readonly grade: Grade }) {
   const round = useRound(() => meaningRound(grade));
   const question = round.question;
-  if (!question || round.stars !== undefined) {
+  if (!question) {
     return (
       <GameShell game={game} at={round.of} of={round.of}>
         <RoundDone stars={round.stars ?? 0} onAgain={round.again} />
@@ -46,6 +43,7 @@ export function MeaningMatch({ game, grade }: { readonly game: GameInfo; readonl
               variant="soft"
               size="lg"
               style={styles.choice}
+              disabled={round.cheering}
               onPress={() => {
                 if (choice === answer) round.correct();
                 else round.miss(`Hmm, that one means “${choice.word}”. Try another!`);
@@ -56,7 +54,7 @@ export function MeaningMatch({ game, grade }: { readonly game: GameInfo; readonl
           ))}
         </Stack>
         {round.feedback ? <Feedback {...round.feedback} /> : null}
-        {round.misses >= missesBeforeSkip && !round.feedback?.good ? (
+        {round.canSkip ? (
           <Button variant="ghost" tone="neutral" onPress={round.skip}>
             {`It means: ${answer.meaning} Next one →`}
           </Button>

@@ -10,9 +10,6 @@ import type { GameInfo } from './games';
 import { sentenceRound, sentenceWords, shuffle } from './rounds';
 import { useRound } from './useRound';
 
-/** Misses before "Next one" shows, so nobody gets stuck. */
-const missesBeforeSkip = 2;
-
 /** Sentence Builder: hear a sentence, then tap its word tiles in order. */
 export function SentenceBuilder({
   game,
@@ -28,7 +25,7 @@ export function SentenceBuilder({
     if (sentence) say(sentence);
   }, [sentence]);
 
-  if (!sentence || round.stars !== undefined) {
+  if (!sentence) {
     return (
       <GameShell game={game} at={round.of} of={round.of}>
         <RoundDone stars={round.stars ?? 0} onAgain={round.again} />
@@ -44,7 +41,7 @@ export function SentenceBuilder({
         onWrong={() => round.miss('Almost! Listen again and fix the order.')}
       />
       {round.feedback ? <Feedback {...round.feedback} /> : null}
-      {round.misses >= missesBeforeSkip && !round.feedback?.good ? (
+      {round.canSkip ? (
         <Button variant="ghost" tone="neutral" onPress={round.skip}>
           {`It was: “${sentence}” Next one →`}
         </Button>
@@ -67,14 +64,14 @@ function Tiles({
   // Tiles are told apart by place, since a sentence can use a word twice.
   const [order] = useState(() => shuffle(words.map((_, i) => i)));
   const [placed, setPlaced] = useState<readonly number[]>([]);
-  const [done, setDone] = useState(false);
+  // A wrong order clears the row, so a full row is always the right sentence.
+  const done = placed.length === words.length;
 
   function place(tile: number) {
     const next = [...placed, tile];
     setPlaced(next);
     if (next.length < words.length) return;
     if (next.map((i) => words[i]).join(' ') === words.join(' ')) {
-      setDone(true);
       onRight();
     } else {
       onWrong();

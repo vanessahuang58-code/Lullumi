@@ -1,23 +1,16 @@
 import { useController, useSuspense } from '@data-client/react';
-import {
-  Button,
-  Card,
-  Heading,
-  Inline,
-  Stack,
-  Text,
-  Tooltip,
-  Spinner,
-} from '@reactive/silk-native';
+import { Button, Card, Heading, Inline, Stack, Text, Tooltip } from '@reactive/silk-native';
 import { Link, Stack as Screen } from 'expo-router';
 import { Suspense } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet } from 'react-native';
 
 import { getArcade, saveArcade } from '@/games/arcade';
 import { gradeLabel, grades, type Grade } from '@/games/content';
 import { games, type GameInfo } from '@/games/games';
 import { mightHear } from '@/reading/listen';
+import { Choices } from '@/reader/Choices';
 import { Page } from '@/ui/Page';
+import { Waiting } from '@/ui/Waiting';
 import { useHydrated } from '@/ui/useHydrated';
 
 /** The Star Arcade: short reading games that earn stars, picked by the child's grade. */
@@ -60,29 +53,16 @@ function Machines() {
   const canListen = mightHear();
   return (
     <Stack gap="5">
-      <Inline gap="3" align="center" justify="between" wrap="wrap">
+      <Inline gap="3" align="end" justify="between" wrap="wrap">
         <Text role="headingSm" accessibilityLabel={`${arcade.stars} stars`}>
           {`⭐ ${arcade.stars}`}
         </Text>
-        <Inline gap="2" align="center" wrap="wrap" accessibilityRole="radiogroup">
-          <Text role="bodySm" tone="secondary">
-            Grade
-          </Text>
-          {grades.map((grade) => (
-            <Button
-              key={grade}
-              size="sm"
-              tone="accent"
-              variant={grade === arcade.grade ? 'solid' : 'soft'}
-              accessibilityRole="radio"
-              accessibilityState={{ checked: grade === arcade.grade }}
-              accessibilityLabel={grade === 0 ? 'Kindergarten' : `Grade ${grade}`}
-              onPress={() => pickGrade(grade)}
-            >
-              {gradeLabel(grade)}
-            </Button>
-          ))}
-        </Inline>
+        <Choices
+          label="Grade"
+          options={grades.map((grade) => ({ value: String(grade), text: gradeLabel(grade) }))}
+          value={String(arcade.grade)}
+          onChange={(value) => pickGrade(Number(value) as Grade)}
+        />
       </Inline>
       <Stack gap="3">
         {forGrade.map((game) => (
@@ -122,8 +102,8 @@ function Machine({ game, canPlay }: { readonly game: GameInfo; readonly canPlay:
         <Tooltip.Trigger>{card}</Tooltip.Trigger>
         <Tooltip.Content>
           <Text role="bodySm">
-            This game listens to your child read. It works in the iPhone app and in Chrome on a
-            computer, where listening stays on the device.
+            This game listens to your child read. It works in Chrome on a computer, where listening
+            stays on the device. The iPhone app gets it soon.
           </Text>
         </Tooltip.Content>
       </Tooltip.Root>
@@ -140,12 +120,3 @@ const styles = StyleSheet.create({
   shrink: { flexShrink: 1 },
   off: { opacity: 0.5 },
 });
-
-function Waiting() {
-  return (
-    // The layout check waits for this to go before it measures the page.
-    <View testID="waiting">
-      <Spinner size="lg" />
-    </View>
-  );
-}

@@ -895,4 +895,19 @@ export const meanings: Readonly<Record<string, string>> = {
   tremble: 'To shake a little.',
   squishy: 'Soft and easy to squeeze.',
   pole: 'A long stick.',
+
+  // Bigger words for older readers (the Star Arcade's Meaning Match)
+  curious: 'Wanting to find out about things.',
+  invisible: 'Not able to be seen.',
+  journey: 'A long trip from one place to another.',
+  fragile: 'Easy to break, so you hold it carefully.',
+  patient: 'Able to wait calmly.',
+  constellation: 'A group of stars that makes a picture in the sky.',
+  magnificent: 'Grand and wonderful to see.',
+  peculiar: 'Strange or unusual.',
+  determined: 'Not giving up until you finish.',
+  atmosphere: 'The layer of air around a planet.',
+  reluctant: 'Not wanting to do something.',
+  luminous: 'Giving off light; glowing.',
+  generous: 'Happy to share and give.',
 };

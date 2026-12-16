@@ -167,41 +167,21 @@ export const sentences: Readonly<Record<'easy' | 'harder', readonly string[]>> =
   ],
 };
 
-/** A word and a short meaning a child can follow, for "Meaning match". */
-export interface WordMeaning {
-  readonly word: string;
-  readonly meaning: string;
-}
-
-export const meaningsByGrade: Readonly<Record<3 | 4 | 5, readonly WordMeaning[]>> = {
-  3: [
-    { word: 'whisper', meaning: 'To talk very, very quietly.' },
-    { word: 'gentle', meaning: 'Soft and kind, not rough.' },
-    { word: 'meadow', meaning: 'A big field of grass and flowers.' },
-    { word: 'giggle', meaning: 'A small, silly laugh.' },
-    { word: 'lantern', meaning: 'A light you can carry around.' },
-    { word: 'brave', meaning: 'Ready to do something even when it feels scary.' },
-    { word: 'cozy', meaning: 'Warm, snug and comfy.' },
-    { word: 'sparkle', meaning: 'To shine with tiny flashes of light.' },
-  ],
-  4: [
-    { word: 'enormous', meaning: 'Very, very big.' },
-    { word: 'curious', meaning: 'Wanting to find out about things.' },
-    { word: 'invisible', meaning: 'Not able to be seen.' },
-    { word: 'shimmer', meaning: 'To shine with a soft, wavy light.' },
-    { word: 'journey', meaning: 'A long trip from one place to another.' },
-    { word: 'fragile', meaning: 'Easy to break, so you hold it carefully.' },
-    { word: 'patient', meaning: 'Able to wait calmly.' },
-    { word: 'echo', meaning: 'A sound that bounces back to you.' },
-  ],
+/**
+ * Words for "Meaning match", by grade. Their meanings come from the story
+ * meanings in `@/reading/meanings`, so a word means the same in every place.
+ */
+export const meaningWords: Readonly<Record<3 | 4 | 5, readonly string[]>> = {
+  3: ['whisper', 'gentle', 'meadow', 'giggle', 'lantern', 'brave', 'cozy', 'sparkle'],
+  4: ['enormous', 'curious', 'invisible', 'shimmer', 'journey', 'fragile', 'patient', 'echo'],
   5: [
-    { word: 'constellation', meaning: 'A group of stars that makes a picture in the sky.' },
-    { word: 'magnificent', meaning: 'Grand and wonderful to see.' },
-    { word: 'peculiar', meaning: 'Strange or unusual.' },
-    { word: 'determined', meaning: 'Not giving up until you finish.' },
-    { word: 'atmosphere', meaning: 'The layer of air around a planet.' },
-    { word: 'reluctant', meaning: 'Not wanting to do something.' },
-    { word: 'luminous', meaning: 'Giving off light; glowing.' },
-    { word: 'generous', meaning: 'Happy to share and give.' },
+    'constellation',
+    'magnificent',
+    'peculiar',
+    'determined',
+    'atmosphere',
+    'reluctant',
+    'luminous',
+    'generous',
   ],
 };

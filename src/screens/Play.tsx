@@ -1,8 +1,7 @@
 import { useSuspense } from '@data-client/react';
-import { Button, Heading, Stack, Spinner } from '@reactive/silk-native';
+import { Button, Heading, Stack } from '@reactive/silk-native';
 import { Link, Stack as Screen, useLocalSearchParams } from 'expo-router';
 import { Suspense } from 'react';
-import { View } from 'react-native';
 
 import { getArcade } from '@/games/arcade';
 import { findGame, type GameInfo } from '@/games/games';
@@ -11,6 +10,7 @@ import { SayIt } from '@/games/SayIt';
 import { SentenceBuilder } from '@/games/SentenceBuilder';
 import { SoundPop } from '@/games/SoundPop';
 import { Page } from '@/ui/Page';
+import { Waiting } from '@/ui/Waiting';
 import { useHydrated } from '@/ui/useHydrated';
 
 /** Plays one Star Arcade game, named in the address (`?game=`), at the child's grade. */
@@ -62,14 +62,5 @@ function NoGame() {
         </Button>
       </Link>
     </Stack>
-  );
-}
-
-function Waiting() {
-  return (
-    // The layout check waits for this to go before it measures the page.
-    <View testID="waiting">
-      <Spinner size="lg" />
-    </View>
   );
 }

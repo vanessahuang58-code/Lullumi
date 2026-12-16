@@ -11,9 +11,6 @@ import { soundRound } from './rounds';
 import { playClip } from './sounds';
 import { useRound } from './useRound';
 
-/** Misses before "Next one" shows, so nobody gets stuck. */
-const missesBeforeSkip = 2;
-
 /** Sound Pop: hear a letter's sound, then pop the bubble with that letter. */
 export function SoundPop({ game, grade }: { readonly game: GameInfo; readonly grade: Grade }) {
   const round = useRound(() => soundRound(grade));
@@ -23,7 +20,7 @@ export function SoundPop({ game, grade }: { readonly game: GameInfo; readonly gr
     if (question) playClip(question.answer.clip);
   }, [question]);
 
-  if (!question || round.stars !== undefined) {
+  if (!question) {
     return (
       <GameShell game={game} at={round.of} of={round.of}>
         <RoundDone stars={round.stars ?? 0} onAgain={round.again} />
@@ -50,6 +47,7 @@ export function SoundPop({ game, grade }: { readonly game: GameInfo; readonly gr
               variant="soft"
               size="lg"
               style={styles.bubble}
+              disabled={round.cheering}
               accessibilityLabel={`Letter ${choice.letters}`}
               onPress={() => {
                 if (choice === answer) {
@@ -66,7 +64,7 @@ export function SoundPop({ game, grade }: { readonly game: GameInfo; readonly gr
           ))}
         </Inline>
         {round.feedback ? <Feedback {...round.feedback} /> : null}
-        {round.misses >= missesBeforeSkip && !round.feedback?.good ? (
+        {round.canSkip ? (
           <Button variant="ghost" tone="neutral" onPress={round.skip}>
             {`It was “${answer.letters}”. Next one →`}
           </Button>
