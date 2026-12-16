@@ -98,6 +98,7 @@ import littleLampDiwali from './little-lamp-diwali';
 import lostBabyPenguin from './lost-baby-penguin';
 import lostCityOfTheAnts from './lost-city-of-the-ants';
 import lullabyGarden from './lullaby-garden';
+import lumiAndTheLostSuperGlow from './lumi-and-the-lost-super-glow';
 import lunaAndTheMissingEcho from './luna-and-the-missing-echo';
 import lunarNewYearDragon from './lunar-new-year-dragon';
 import mapThatDrewItself from './map-that-drew-itself';
@@ -371,6 +372,7 @@ export const starterStories: readonly StarterStory[] = [
   villainWhoStoleTheGiggles,
   captainCozyAndTheWideAwakeTown,
   dayOfTheIceCreamMeteor,
+  lumiAndTheLostSuperGlow,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
