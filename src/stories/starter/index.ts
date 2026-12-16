@@ -39,6 +39,7 @@ import dandiyaSticksThatDancedAway from './dandiya-sticks-that-danced-away';
 import dayGravityTookANap from './day-gravity-took-a-nap';
 import dayOfTheIceCreamMeteor from './day-of-the-ice-cream-meteor';
 import dayTheColorsGotMixedUp from './day-the-colors-got-mixed-up';
+import dayTheDogsWoreFlowers from './day-the-dogs-wore-flowers';
 import dayTheShoesWalkedAway from './day-the-shoes-walked-away';
 import deepSeaTeacupSubmarine from './deep-sea-teacup-submarine';
 import diggerWhoDugToTheOtherSide from './digger-who-dug-to-the-other-side';
@@ -503,6 +504,7 @@ export const starterStories: readonly StarterStory[] = [
   goatWhoAteTheFlowerCarpet,
   dandiyaSticksThatDancedAway,
   kitchenWithRoomForEveryone,
+  dayTheDogsWoreFlowers,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
