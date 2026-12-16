@@ -203,6 +203,7 @@ import toyTrainToToyboxKingdom from './toy-train-to-toybox-kingdom';
 import tummyButterflies from './tummy-butterflies';
 import turtleWhoCarriedTheNight from './turtle-who-carried-the-night';
 import twelvePrincessesWhoDancedWithTheStars from './twelve-princesses-who-danced-with-the-stars';
+import twigTheLittleStarSwan from './twig-the-little-star-swan';
 import upsideDownDay from './upside-down-day';
 import vacuumThatAteTheLivingRoom from './vacuum-that-ate-the-living-room';
 import veryPoliteVolcano from './very-polite-volcano';
@@ -443,6 +444,7 @@ export const starterStories: readonly StarterStory[] = [
   rumpelstiltskinAndTheStardustWheel,
   elsieAndTheFallingStars,
   motherHolleAndTheSnowQuilts,
+  twigTheLittleStarSwan,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
