@@ -129,18 +129,18 @@ export default {
   },
   choices: [
     {
-      afterPage: 6,
+      afterPage: 7,
       ask: 'How should {name} help the little frog feel welcome at supper: give him a teacup to sit in, or a tiny napkin?',
       options: [
         {
           icon: '☕',
           label: 'A teacup seat',
-          line: '{name} puts a teacup on the table, and the frog hops in. It’s just his size.',
+          line: '{name} pulls a teacup up to the table. It’s just the right size for a frog.',
         },
         {
           icon: '🧻',
           label: 'A tiny napkin',
-          line: '{name} folds a tiny napkin for the frog, and he tucks it under his chin.',
+          line: '{name} folds a tiny napkin, just the right size for a frog, and sets it by Marigold’s plate.',
         },
       ],
     },
