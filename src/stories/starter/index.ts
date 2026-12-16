@@ -68,6 +68,7 @@ import holiColorCloud from './holi-color-cloud';
 import houseThatWhispered from './house-that-whispered';
 import howAnimalsTalk from './how-animals-talk';
 import hugMachine from './hug-machine';
+import hushGoesTheWheat from './hush-goes-the-wheat';
 import iceCreamThatFell from './ice-cream-that-fell';
 import insideTheBeehive from './inside-the-beehive';
 import islandThatWasATurtle from './island-that-was-a-turtle';
@@ -337,6 +338,7 @@ export const starterStories: readonly StarterStory[] = [
   toasterThatLaunchedBreakfast,
   ottersWhoHeldHands,
   moonGardenTeaParty,
+  hushGoesTheWheat,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
