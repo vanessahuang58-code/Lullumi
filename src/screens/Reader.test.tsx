@@ -1,5 +1,5 @@
 import { DataProvider } from '@data-client/react';
-import { beforeEach, describe, expect, it, jest } from '@jest/globals';
+import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 
 import { nightOf, type ModeSettingsValues } from '@/modes/settings';
@@ -62,6 +62,18 @@ function finishSaying() {
   act(() => options?.onDone?.());
 }
 
+/** At night: the narrator finishes the page, and the pause after it passes. */
+function hearPage() {
+  finishSaying();
+  act(() => jest.advanceTimersByTime(5000));
+}
+
+/** At night: hear the page out, then turn it. */
+function hearAndTurn() {
+  hearPage();
+  next();
+}
+
 /** Day or Night for the next book, as a grown-up would set it. */
 function setMode(values: Partial<ModeSettingsValues>) {
   save('mode-settings', { choice: 'day', ...values });
@@ -73,6 +85,10 @@ describe('Reader', () => {
     // This visit's saves outlive the browser's storage, so start each test afresh.
     for (const name of ['reader-settings', 'treasure', 'tonight']) save(name, {});
     setMode({ choice: 'day' });
+  });
+
+  afterEach(() => {
+    jest.useRealTimers();
   });
 
   it('says so when the book is not on the shelf', () => {
@@ -106,16 +122,17 @@ describe('Reader', () => {
   });
 
   it('saves the place at bedtime and offers it next time', async () => {
+    jest.useFakeTimers();
     setMode({ choice: 'night', nightInteraction: 'full' });
     renderReader('night-the-stars-fell-down');
     await openAs('Arya');
-    next();
-    next();
+    hearAndTurn();
+    hearAndTurn();
     fireEvent.click(screen.getByRole('radio', { name: /In a pocket/ }));
-    for (let i = 0; i < 4; i++) next();
+    for (let i = 0; i < 4; i++) hearAndTurn();
     fireEvent.click(screen.getByRole('radio', { name: /A wave/ }));
-    next();
-    next();
+    hearAndTurn();
+    hearAndTurn();
     fireEvent.click(screen.getByRole('button', { name: /Save my place/ }));
     expect(await screen.findByText('Sweet dreams, Arya.')).toBeTruthy();
 
@@ -164,12 +181,15 @@ describe('Reader', () => {
   });
 
   it('reads every page aloud at night, and asks no questions in Just listen', async () => {
+    jest.useFakeTimers();
     setMode({ choice: 'night', nightInteraction: 'listen', lightsOff: false });
     renderReader('collected-clouds');
     await openAs('Arya');
     expect(lastSaid()).toMatch(/^Arya collects clouds in glass jars!/);
-    next();
-    next();
+    // The next page waits for the narrator, then turns by itself.
+    expect(screen.queryByRole('button', { name: 'Next page' })).toBeNull();
+    hearPage();
+    hearPage();
     // The story picked its own path: no question, and its first answer's line.
     expect(screen.queryByRole('radiogroup')).toBeNull();
     expect(lastSaid()).toMatch(/^Arya zips up a sunny yellow raincoat/);
@@ -184,10 +204,11 @@ describe('Reader', () => {
   });
 
   it('turns the lights off for the last page at night, then says goodnight', async () => {
+    jest.useFakeTimers();
     setMode({ choice: 'night', nightInteraction: 'listen', lightsOff: true });
     renderReader('collected-clouds');
     await openAs('Arya');
-    for (let i = 0; i < 7; i++) next();
+    for (let i = 0; i < 7; i++) hearPage();
     expect(await screen.findByText('Lights off. Just listen.')).toBeTruthy();
     finishSaying();
     expect(lastSaid()).toBe('Goodnight, Arya. Sleep tight.');

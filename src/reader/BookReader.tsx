@@ -88,8 +88,12 @@ const nightQuestions: Readonly<Record<ModeSettings['nightInteraction'], number>>
   full: Infinity,
 };
 
-/** The pause after the narrator finishes a page before the next one turns by itself. */
-const pageTurnPauseMs = 1500;
+/**
+ * At night a page stays until the narrator has read it and this long after,
+ * so the words can settle; then the next page opens (or, in Just-listen
+ * nights, turns by itself).
+ */
+const heardPauseMs = 5000;
 
 /** Which screen shows: the cover, a step of the book, or goodnight after a bookmark. */
 type Place =
@@ -132,6 +136,8 @@ function BookFlow({
   const [finished, setFinished] = useState(false);
   /** Steps whose page already counted toward the child's word stars this reading. */
   const [metSteps, setMetSteps] = useState<ReadonlySet<number>>(() => new Set());
+  /** Night: steps whose page the narrator has finished reading, pause included. */
+  const [heardSteps, setHeardSteps] = useState<ReadonlySet<number>>(() => new Set());
 
   const questions = night ? nightQuestions[modes.nightInteraction] : Infinity;
   const steps = bookSteps(story, { rest: night, questions });
@@ -155,6 +161,7 @@ function BookFlow({
     setFresh(undefined);
     setFinished(false);
     setMetSteps(new Set());
+    setHeardSteps(new Set());
     setPlace({ at: 'step', step: from });
   }
 
@@ -242,8 +249,12 @@ function BookFlow({
     return hero.readAloud === 'every' || step.page % 3 === 1;
   }
 
-  /** Turns to a step, unless the page showing waits to be read first: then it's the child's turn. */
+  /**
+   * Turns to a step, unless the page showing waits: at night for the narrator
+   * to finish it, or for the child to read it first, which makes it their turn.
+   */
   function turnTo(target: number) {
+    if (target > current && hearing) return;
     if (target > current && waitsForReading(current)) {
       setTurnAt(current);
       return;
@@ -252,9 +263,12 @@ function BookFlow({
     goTo(target);
   }
 
-  /** In Just-listen nights, a page the narrator finished turns by itself. */
-  function listenOn(at: number) {
-    if (listening && at + 1 < shown.length) turnTo(at + 1);
+  /** The narrator finished a page: the next one opens, and in Just-listen nights turns by itself. */
+  function heard(at: number) {
+    setHeardSteps(new Set(heardSteps).add(at));
+    if (!listening || at + 1 >= shown.length) return;
+    meetSavedWords(at);
+    goTo(at + 1);
   }
 
   /** Counts the child's word stars on a page they read, once per page each reading. */
@@ -286,6 +300,8 @@ function BookFlow({
   const inTheDark = lightsOffHere && (current === lastPageAt || (current > lastPageAt && finished));
   // At night the narrator reads every page aloud, except the one heard in the dark.
   const narration = night && !inTheDark ? currentText : undefined;
+  // ...and the next page waits until it has.
+  const hearing = narration !== undefined && next !== undefined && !heardSteps.has(current);
 
   /** The words of a page as read aloud: an answer's line, then the page's own words. */
   function pageWords(page: number): string {
@@ -403,14 +419,20 @@ function BookFlow({
           🔊
         </Button>
         <Button
-          variant={locked ? 'outline' : 'soft'}
+          variant={locked || hearing ? 'outline' : 'soft'}
           tone="accent"
           size="lg"
-          accessibilityLabel={locked ? 'Read this page aloud to open the next one' : 'Next page'}
-          disabled={next === undefined}
+          accessibilityLabel={
+            hearing
+              ? 'Listen to this page: the next one opens after it'
+              : locked
+                ? 'Read this page aloud to open the next one'
+                : 'Next page'
+          }
+          disabled={next === undefined || hearing}
           onPress={() => next !== undefined && turnTo(next)}
         >
-          {locked ? '🔒' : '→'}
+          {hearing ? '🎧' : locked ? '🔒' : '→'}
         </Button>
       </Inline>
       <WordCard
@@ -431,7 +453,7 @@ function BookFlow({
           cheer={!night}
         />
       ) : null}
-      <Narrator text={narration} at={current} onRead={() => listenOn(current)} />
+      <Narrator text={narration} at={current} onRead={() => heard(current)} />
       {inTheDark && lastPage?.kind === 'page' ? (
         <LightsOff
           text={pageWords(lastPage.page)}
@@ -446,7 +468,7 @@ function BookFlow({
 
 /**
  * Reads the page aloud with the device's voice whenever the page changes.
- * Once it has finished, and after a short pause, `onRead` runs.
+ * Once it has finished, and after the settling pause, `onRead` runs.
  */
 function Narrator({
   text,
@@ -466,7 +488,7 @@ function Narrator({
     let pause: ReturnType<typeof setTimeout> | undefined;
     say(text, {
       onDone: () => {
-        if (live) pause = setTimeout(() => live && read(), pageTurnPauseMs);
+        if (live) pause = setTimeout(() => live && read(), heardPauseMs);
       },
     });
     return () => {
