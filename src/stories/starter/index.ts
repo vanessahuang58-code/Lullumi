@@ -39,6 +39,7 @@ import dayOfTheIceCreamMeteor from './day-of-the-ice-cream-meteor';
 import dayTheColorsGotMixedUp from './day-the-colors-got-mixed-up';
 import dayTheShoesWalkedAway from './day-the-shoes-walked-away';
 import deepSeaTeacupSubmarine from './deep-sea-teacup-submarine';
+import diggerWhoDugToTheOtherSide from './digger-who-dug-to-the-other-side';
 import dinosaurUnderTheBed from './dinosaur-under-the-bed';
 import dinosaurWhoAteTheHomework from './dinosaur-who-ate-the-homework';
 import dinosaurWhoBurpedRainbows from './dinosaur-who-burped-rainbows';
@@ -417,6 +418,7 @@ export const starterStories: readonly StarterStory[] = [
   pirateWhoCouldntSayArrr,
   ninjaWhoWasTooLoud,
   alienWhoCameForPizza,
+  diggerWhoDugToTheOtherSide,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
