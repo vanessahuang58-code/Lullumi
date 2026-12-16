@@ -22,6 +22,7 @@ import cloudPillowFactory from './cloud-pillow-factory';
 import cloudThatFollowedLumi from './cloud-that-followed-lumi';
 import collectedClouds from './collected-clouds';
 import cookieJarThatBurped from './cookie-jar-that-burped';
+import coralReefDay from './coral-reef-day';
 import crayonWhoColoredOutsideTheLines from './crayon-who-colored-outside-the-lines';
 import dayGravityTookANap from './day-gravity-took-a-nap';
 import dayTheShoesWalkedAway from './day-the-shoes-walked-away';
@@ -303,6 +304,7 @@ export const starterStories: readonly StarterStory[] = [
   helloPlanets,
   journeyOfARaindrop,
   butterflysBigChange,
+  coralReefDay,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
