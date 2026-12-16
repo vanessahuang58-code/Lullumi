@@ -1,6 +1,7 @@
 import badgerAndTheBigMad from './badger-and-the-big-mad';
 import bearWhoCouldntHibernate from './bear-who-couldnt-hibernate';
 import bearWhoWouldntShareTheSwing from './bear-who-wouldnt-share-the-swing';
+import beautyAndTheMoonBeast from './beauty-and-the-moon-beast';
 import bestFriendWhoMovedToTheMoon from './best-friend-who-moved-to-the-moon';
 import birthdayBalloonThatGrew from './birthday-balloon-that-grew';
 import birthdayCakeThatRanAway from './birthday-cake-that-ran-away';
@@ -357,6 +358,7 @@ export const starterStories: readonly StarterStory[] = [
   starQueenAndTheFrozenGarden,
   rapunzelAndTheCometTower,
   briarRoseAndTheThirteenthPlate,
+  beautyAndTheMoonBeast,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
