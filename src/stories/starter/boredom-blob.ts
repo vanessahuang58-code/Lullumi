@@ -130,7 +130,7 @@ export default {
       ],
     },
     {
-      afterPage: 6,
+      afterPage: 7,
       ask: 'What should {name} try to wiggle while stuck in the blob: toes, or nose?',
       options: [
         {
