@@ -9,6 +9,7 @@ import bookThatHatchedADragon from './book-that-hatched-a-dragon';
 import boredomBlob from './boredom-blob';
 import breakfastInBedSurprise from './breakfast-in-bed-surprise';
 import bubbleThatWouldntPop from './bubble-that-wouldnt-pop';
+import butterflysBigChange from './butterflys-big-change';
 import camelAndTheMovingOasis from './camel-and-the-moving-oasis';
 import captainWhiskers from './captain-whiskers';
 import cardboardRocket from './cardboard-rocket';
@@ -301,6 +302,7 @@ export const starterStories: readonly StarterStory[] = [
   insideTheBeehive,
   helloPlanets,
   journeyOfARaindrop,
+  butterflysBigChange,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
