@@ -194,6 +194,7 @@ import snowmanWhoWantedToSeeSummer from './snowman-who-wanted-to-see-summer';
 import soccerBallThatWouldntGoIn from './soccer-ball-that-wouldnt-go-in';
 import sockMonsterWhoWantedAPair from './sock-monster-who-wanted-a-pair';
 import soupThatMadeEveryoneOlder from './soup-that-made-everyone-older';
+import squareCakeThatKeptGoingRound from './square-cake-that-kept-going-round';
 import squirrelsWhoFoughtOverAnAcorn from './squirrels-who-fought-over-an-acorn';
 import starQueenAndTheFrozenGarden from './star-queen-and-the-frozen-garden';
 import starSeeds from './star-seeds';
@@ -479,6 +480,7 @@ export const starterStories: readonly StarterStory[] = [
   newYearMessNobodyCouldSweep,
   soupThatMadeEveryoneOlder,
   carpStreamerThatWouldntSwim,
+  squareCakeThatKeptGoingRound,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
