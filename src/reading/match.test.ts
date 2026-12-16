@@ -17,6 +17,18 @@ describe('heardWords', () => {
     expect(heardWords(page, '')).toEqual([false, false, false, false, false]);
   });
 
+  it('hears a hyphenated word said as two words, and numbers written as digits', () => {
+    expect(heardWords(['brandnew', 'three', 'stars'], 'brand new 3 stars')).toEqual([
+      true,
+      true,
+      true,
+    ]);
+  });
+
+  it('hears names with letters beyond a to z', () => {
+    expect(heardWords(['zoë', 'smiles'], 'Zoë smiles')).toEqual([true, true]);
+  });
+
   it('does not take a short word for a different one', () => {
     expect(heardWords(['cat'], 'hat')).toEqual([false]);
   });

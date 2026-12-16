@@ -2,10 +2,16 @@ import { Button, Dialog, Inline, Spinner, Stack, Text } from '@reactive/silk-nat
 import { useEffect, useRef, useState } from 'react';
 import { StyleSheet } from 'react-native';
 
-import { hearingSupport, listen, prepareHearing, type Hearing } from '@/reading/listen';
+import {
+  hearingSupport,
+  listen,
+  prepareHearing,
+  type Hearing,
+  type Listener,
+} from '@/reading/listen';
 import { heardWords, passes, type PassLevel } from '@/reading/match';
-import { say } from '@/reading/speech';
-import { isNewWord, soundParts, tokens } from '@/reading/words';
+import { hush, say } from '@/reading/speech';
+import { isNewWord, plainWord, soundParts, tokens } from '@/reading/words';
 
 import type { ReadAloudWhat } from './settings';
 import { PageWords } from './WordHelp';
@@ -45,19 +51,22 @@ export function ReadAloudTurn({
   readonly onClose: () => void;
 }) {
   const target = what === 'word' ? trickiestWord(text, name) : text;
-  const words = tokens(target).map((token) => token.word);
+  const printed = tokens(target);
+  // Marks alone, like "—", are not words to read.
+  const words = printed.map((token) => token.word).filter(Boolean);
   const [hearing, setHearing] = useState<Hearing | undefined>(undefined);
   const [phase, setPhase] = useState<Phase>({ at: 'ask' });
   const [heard, setHeard] = useState<readonly boolean[]>(() => words.map(() => false));
   const transcript = useRef('');
-  const listener = useRef<{ stop: () => void } | undefined>(undefined);
+  const listener = useRef<Listener | undefined>(undefined);
 
   useEffect(() => {
     let live = true;
     void hearingSupport().then((support) => live && setHearing(support));
     return () => {
       live = false;
-      listener.current?.stop();
+      listener.current?.cancel();
+      hush();
     };
   }, []);
 
@@ -85,6 +94,9 @@ export function ReadAloudTurn({
   }
 
   async function start() {
+    if (listener.current || phase.at === 'readying') return;
+    // The app's own voice must not be heard as the child reading.
+    hush();
     if (hearing === 'needs-download') {
       setPhase({ at: 'readying' });
       if (!(await prepareHearing())) {
@@ -162,7 +174,7 @@ export function ReadAloudTurn({
                   text={target}
                   onWord={undefined}
                   markNewWords={false}
-                  glowing={phase.at === 'listening' ? heard : undefined}
+                  glowing={phase.at === 'listening' ? glowing(printed, heard) : undefined}
                 />
               )}
               {phase.at === 'readying' ? (
@@ -200,7 +212,7 @@ export function ReadAloudTurn({
               )}
             </>
           )}
-          {phase.at === 'passed' ? null : (
+          {phase.at === 'passed' || phase.at === 'listening' ? null : (
             <Inline gap="2" justify="center" wrap="wrap">
               <Button tone="neutral" variant="soft" size="md" onPress={() => say(target)}>
                 📖 Read it together
@@ -267,11 +279,17 @@ function Practice({
   );
 }
 
+/** Which printed words glow: each word heard so far, never a mark alone. */
+function glowing(printed: readonly { readonly word: string }[], heard: readonly boolean[]) {
+  let next = 0;
+  return printed.map((token) => (token.word ? heard[next++] === true : false));
+}
+
 /** The word on a page most worth practising: the longest new word, else the longest word. */
 export function trickiestWord(text: string, name: string): string {
   const words = tokens(text)
     .map((token) => token.word)
-    .filter((word) => word && word !== name.trim().toLowerCase());
+    .filter((word) => word && word !== plainWord(name));
   const fresh = words.filter(isNewWord);
   const pool = fresh.length > 0 ? fresh : words;
   return pool.reduce((best, word) => (word.length > best.length ? word : best), pool[0] ?? text);

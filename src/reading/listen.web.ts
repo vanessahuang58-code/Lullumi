@@ -5,7 +5,7 @@
  * reader falls back to a grown-up's "We read it!" tap.
  */
 
-import type { Hearing, ListenHandlers } from './listen';
+import type { Hearing, Listener, ListenHandlers } from './listen';
 
 const options: HearingOptions = { langs: ['en-US'], processLocally: true };
 
@@ -41,12 +41,15 @@ export async function prepareHearing(): Promise<boolean> {
   }
 }
 
-/** Starts listening; the browser asks for the microphone the first time. */
-export function listen({ onHeard, onEnd }: ListenHandlers): { readonly stop: () => void } {
+/**
+ * Starts listening; the browser asks for the microphone the first time.
+ * `onEnd` always comes later, never during this call.
+ */
+export function listen({ onHeard, onEnd }: ListenHandlers): Listener {
   const Recognition = recognitionClass();
   if (!Recognition) {
-    onEnd(true);
-    return { stop: () => {} };
+    queueMicrotask(() => onEnd(true));
+    return { stop: () => {}, cancel: () => {} };
   }
   const recognition = new Recognition();
   recognition.lang = 'en-US';
@@ -66,8 +69,20 @@ export function listen({ onHeard, onEnd }: ListenHandlers): { readonly stop: () 
     if (event.error !== 'no-speech' && event.error !== 'aborted') failed = true;
   };
   recognition.onend = () => onEnd(failed);
-  recognition.start();
-  return { stop: () => recognition.stop() };
+  try {
+    recognition.start();
+  } catch {
+    queueMicrotask(() => onEnd(true));
+  }
+  return {
+    stop: () => recognition.stop(),
+    cancel: () => {
+      recognition.onresult = null;
+      recognition.onerror = null;
+      recognition.onend = null;
+      recognition.abort();
+    },
+  };
 }
 
 /** The parts of the Web Speech API this file uses, which TypeScript's DOM types lack. */
@@ -82,6 +97,7 @@ interface Recognition {
   onend: (() => void) | null;
   start(): void;
   stop(): void;
+  abort(): void;
 }
 
 interface RecognitionClass {

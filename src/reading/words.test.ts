@@ -12,6 +12,11 @@ describe('tokens', () => {
     ]);
   });
 
+  it('keeps letters beyond a to z and joins hyphenated words', () => {
+    expect(plainWord('Zoë,')).toBe('zoë');
+    expect(plainWord('brand-new')).toBe('brandnew');
+  });
+
   it('makes a lone dash an empty word', () => {
     expect(plainWord('—')).toBe('');
   });
