@@ -38,6 +38,7 @@ import crayonWhoColoredOutsideTheLines from './crayon-who-colored-outside-the-li
 import dandiyaSticksThatDancedAway from './dandiya-sticks-that-danced-away';
 import dayGravityTookANap from './day-gravity-took-a-nap';
 import dayOfTheIceCreamMeteor from './day-of-the-ice-cream-meteor';
+import dayTheChildrenRanTheCountry from './day-the-children-ran-the-country';
 import dayTheColorsGotMixedUp from './day-the-colors-got-mixed-up';
 import dayTheDogsWoreFlowers from './day-the-dogs-wore-flowers';
 import dayTheShoesWalkedAway from './day-the-shoes-walked-away';
@@ -509,6 +510,7 @@ export const starterStories: readonly StarterStory[] = [
   dayTheDogsWoreFlowers,
   rakhiThatRolledAway,
   goldfishAndTheSevenS,
+  dayTheChildrenRanTheCountry,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
