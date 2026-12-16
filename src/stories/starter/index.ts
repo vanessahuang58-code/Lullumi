@@ -49,6 +49,7 @@ import goodnightQuilt from './goodnight-quilt';
 import greatDinosaurFossilHunt from './great-dinosaur-fossil-hunt';
 import greatJellyWobble from './great-jelly-wobble';
 import greatSpaghettiEscape from './great-spaghetti-escape';
+import grumpyMorningHair from './grumpy-morning-hair';
 import grumpyStormInDreamsTeacup from './grumpy-storm-in-dreams-teacup';
 import haircutThatGrewAGarden from './haircut-that-grew-a-garden';
 import halloweenCostumeCameAlive from './halloween-costume-came-alive';
@@ -293,6 +294,7 @@ export const starterStories: readonly StarterStory[] = [
   iceCreamThatFell,
   hugMachine,
   nightLightWhoFeltForgotten,
+  grumpyMorningHair,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
