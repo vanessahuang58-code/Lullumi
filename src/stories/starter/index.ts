@@ -62,6 +62,7 @@ import hiccupingHotAirBalloon from './hiccuping-hot-air-balloon';
 import hippoAndTheGreenFrogFeeling from './hippo-and-the-green-frog-feeling';
 import holiColorCloud from './holi-color-cloud';
 import houseThatWhispered from './house-that-whispered';
+import howAnimalsTalk from './how-animals-talk';
 import hugMachine from './hug-machine';
 import iceCreamThatFell from './ice-cream-that-fell';
 import insideTheBeehive from './inside-the-beehive';
@@ -307,6 +308,7 @@ export const starterStories: readonly StarterStory[] = [
   butterflysBigChange,
   coralReefDay,
   seedsThatHitchhike,
+  howAnimalsTalk,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
