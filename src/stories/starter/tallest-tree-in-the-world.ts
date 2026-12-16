@@ -156,17 +156,17 @@ export default {
   choices: [
     {
       afterPage: 3,
-      ask: 'Which bird should {name} visit on the way up: the drumming woodpecker, or the hummingbird mail carrier?',
+      ask: 'Who should {name} say hello to on the way up: the birds in the little round doors, or the squirrel bakers?',
       options: [
         {
-          icon: '🥁',
-          label: 'The woodpecker',
-          line: '{name} taps a rhythm on the bark, and the woodpecker drums it right back. Rat-a-tat!',
+          icon: '🐦',
+          label: 'The birds',
+          line: '{name} waves to the birds, and a little bird waves a wing right back.',
         },
         {
-          icon: '✉️',
-          label: 'The hummingbird',
-          line: '{name} sends a leaf postcard home. The hummingbird zooms off with it, quick as a wink.',
+          icon: '🐿️',
+          label: 'The squirrels',
+          line: '{name} waves down to the squirrel bakers, who wave back with a muffin.',
         },
       ],
     },

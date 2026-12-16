@@ -68,7 +68,7 @@ const step4: PageTexts = [
 const step5: PageTexts = [
   '{name}, Lumi the fox and Dream the bunny arrive at Dino Cliffs with Professor Pebble the tortoise, carrying sun hats, brushes, spades, buckets and a very big picnic.',
   '“Somewhere here,” says Professor Pebble, tapping the rock, “are the bones of the biggest dinosaur ever found!” Lumi picks up a long, knobbly stick to dig with, and off they go.',
-  'Dig, dig, dig. Scrape, scrape, scrape. {name} spots something pointy and shiny poking out of the dirt. It’s a dinosaur tooth, as big as a banana and much, much older!',
+  'Dig, dig, dig. Scrape, scrape, scrape. {name} spots something pointy and shiny poking out of the dirt. It’s a dinosaur tooth, as big as a banana and millions of years old!',
   'Then Dream hops into a big, round dip in the rock and sits down for a rest. It’s a giant dinosaur footprint! Dream fits inside it, ears and all, with room to spare.',
   'Brush, brush, brush. Very slowly and carefully, they uncover a long, curved neck bone. Then a row of ribs, like the keys of a giant’s xylophone. Ding, dong, ding!',
   'Then they find a leg bone as long as a canoe. It takes all of them, and Professor Pebble too, to heave it onto the cart. Heave! Ho! Heave! Ho!',
@@ -82,7 +82,7 @@ const step5: PageTexts = [
 
 /** Ages 8-9 at the most challenging level. */
 const step6: PageTexts = [
-  '{name}, Lumi the fox and Dream the bunny arrive at Dino Cliffs, tall and stripy in the morning sun, with Professor Pebble the tortoise. They’re carrying sun hats, brushes, spades, buckets and a very big picnic.',
+  '{name}, Lumi the fox and Dream the bunny arrive at the tall, stripy Dino Cliffs in the morning sun, with Professor Pebble the tortoise. They’re carrying sun hats, brushes, spades, buckets and a very big picnic.',
   '“Somewhere in these cliffs,” says Professor Pebble, tapping the rock with his walking stick, “are the bones of the biggest dinosaur ever found!” Lumi picks up a long, knobbly stick to dig with, and off they go.',
   'Dig, dig, dig. Scrape, scrape, scrape. After a while, {name} spots something pointy and shiny poking out of the dusty dirt. It’s a dinosaur tooth, as big as a banana and millions of years old!',
   'Then Dream hops into a big, round dip in the rock and plops down for a rest. Professor Pebble gasps. It’s a giant dinosaur footprint! Dream fits inside it, ears and all, with plenty of room to spare.',
@@ -130,7 +130,7 @@ export default {
   choices: [
     {
       afterPage: 2,
-      ask: 'Where should {name} start digging: at the bottom of the cliff, or up on a ledge?',
+      ask: 'Where should {name} start digging: at the bottom of the cliff, or by a big rock?',
       options: [
         {
           icon: '⛏️',
@@ -139,8 +139,8 @@ export default {
         },
         {
           icon: '🧗',
-          label: 'Up on a ledge',
-          line: '{name} climbs up onto a ledge to dig, with a great view of the whole cliff.',
+          label: 'By a big rock',
+          line: '{name} sets up a digging spot by a big rock, with a great view of the whole cliff.',
         },
       ],
     },

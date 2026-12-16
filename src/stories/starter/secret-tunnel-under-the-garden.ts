@@ -130,17 +130,17 @@ export default {
   choices: [
     {
       afterPage: 4,
-      ask: 'How should {name} cross the stream: with big brave jumps, or tiny careful hops?',
+      ask: 'How should {name} walk along the treasure tunnel: with big brave strides, or tiny careful steps?',
       options: [
         {
           icon: '🦘',
-          label: 'Big brave jumps',
-          line: '{name} takes big, brave jumps from stone to stone. Boing! Boing!',
+          label: 'Big brave strides',
+          line: '{name} takes big, brave strides along the tunnel. Boing! Boing!',
         },
         {
           icon: '🐾',
-          label: 'Tiny careful hops',
-          line: '{name} takes tiny, careful hops from stone to stone, just like Dream.',
+          label: 'Tiny careful steps',
+          line: '{name} takes tiny, careful steps along the tunnel, one at a time.',
         },
       ],
     },

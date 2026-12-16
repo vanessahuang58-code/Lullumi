@@ -24,7 +24,7 @@ const sixToSevenHarder: PageTexts = [
   'Now the whole bedroom glows like a starry sky. The fireflies twirl through the air and make shapes: a moon, a fish, a teacup, and then a dinosaur with a very long tail. Wobble giggles so hard that all his spikes jiggle.',
   'But when the fireflies settle down, Wobble’s lip starts to wobble too. “I’m a dinosaur,” he whispers. “Dinosaurs are supposed to be big and brave. And I’m scared of something I can’t even see.”',
   '{name} sits down beside him on the rug. “I get scared too, sometimes,” {name} says. “Being scared doesn’t make you any less brave. Telling us how you feel was a really brave thing to do.” Lumi wraps a warm, glowing tail around his shoulders.',
-  'The fireflies decide to stay. They gather on the windowsill in a soft, golden cluster, glowing like a night-light made just for Wobble. Now the dark doesn’t look sneaky at all. It looks quiet and gentle, like a big soft blanket.',
+  'The fireflies decide to stay. They gather on the windowsill in a soft cluster, glowing like a night-light made just for Wobble. Now the dark doesn’t look sneaky at all. It looks quiet and gentle, like a big soft blanket.',
   'Wobble doesn’t go back under the bed. He curls up at the foot of it instead, snuggled next to Lumi, and snores tiny dinosaur snores. “Goodnight, Wobble,” whispers {name}. “Goodnight, fireflies.” On the windowsill, the fireflies blink goodnight back.',
 ];
 
@@ -42,12 +42,12 @@ export default {
     'A cozy dark bedroom: the child lies in bed, eyes half open; Lumi the small orange fox sits up at the foot of the bed, the tip of the fox’s tail starting to glow; little wobbly lines come from under the bed.',
     'Lumi peeks under the bed with that glowing tail; underneath, a small round dinosaur in star-covered pajamas and a nightcap hugs a little orange toy, shaking, eyes wide.',
     'Wobble the dinosaur sits half out from under the bed, explaining with a worried face, one claw pointing at the shadows; the child and Lumi listen from the edge of the bed.',
-    'The child holds an open jar at the window while a cloud of tiny golden fireflies blinks inside; Lumi watches excitedly; Wobble peeks out hopefully.',
+    'The child holds an open jar at the window while a cloud of tiny glowing fireflies blinks inside; Lumi watches excitedly; Wobble peeks out hopefully.',
     'Fireflies escaping the jar: on the ceiling, on the curtains, and one sitting on the end of Wobble’s snout, making him go cross-eyed; the child laughs.',
     'The whole bedroom glowing like a starry sky; fireflies form glowing shapes in the air: a moon, a fish and a dinosaur with a long tail; Wobble giggles, spikes jiggling.',
     'Wobble sitting on the rug with his lip wobbling, hugging his toy, looking small; fireflies resting quietly around the room.',
     'The child sits beside Wobble on the rug, an arm around him; Lumi curls a warm glowing tail around his shoulders.',
-    'The fireflies gather in a soft golden cluster on the windowsill like a night-light; the dark room looks gentle and calm.',
+    'The fireflies gather in a soft cluster on the windowsill like a night-light; the dark room looks gentle and calm.',
     'Wobble asleep at the foot of the bed, curled up next to Lumi, a tiny Zzz above his snout; the child asleep under the covers; the firefly night-light glowing on the windowsill.',
   ],
   text: {
@@ -128,7 +128,7 @@ export default {
         'Now the whole bedroom glows like a starry sky. The fireflies twirl through the air and make shapes: a moon, a fish, a teacup, a wobbly bicycle, and then a dinosaur with a very long tail. Wobble giggles so hard that all his spikes jiggle and his nightcap slides over one eye.',
         'But when the fireflies settle down, Wobble’s lip starts to wobble too. “I’m a dinosaur,” he whispers, looking at his claws. “Dinosaurs are supposed to be big and brave and roar at things. And I’m scared of something I can’t even see.”',
         '{name} sits down beside him on the rug. “I get scared too, sometimes,” {name} says. “Being scared doesn’t make you any less brave. Telling us how you really feel was a very brave thing to do.” Lumi wraps a warm, glowing tail around his shoulders like a scarf.',
-        'The fireflies decide to stay. They gather on the windowsill in a soft, golden cluster, glowing like a night-light made just for Wobble. Now the dark doesn’t look sneaky at all. It looks quiet and gentle, like a big soft blanket pulled over the whole world.',
+        'The fireflies decide to stay. They gather on the windowsill in a soft cluster, glowing like a night-light made just for Wobble. Now the dark doesn’t look sneaky at all. It looks quiet and gentle, like a big soft blanket pulled over the whole world.',
         'Wobble doesn’t go back under the bed. He curls up at the foot of it instead, snuggled next to Lumi, and snores tiny dinosaur snores that sound like a kettle humming. “Goodnight, Wobble,” whispers {name}. “Goodnight, fireflies.” On the windowsill, the fireflies blink goodnight back, slowly, one by one.',
       ],
     },
@@ -143,7 +143,7 @@ export default {
         'Now the whole bedroom glows like a starry sky. The fireflies swirl through the air, forming shapes: a moon, a fish, a teacup, a wobbly bicycle and finally a dinosaur with an extremely long tail. Wobble giggles so hard that his spikes jiggle and his nightcap slips over one eye.',
         'But as the fireflies settle, Wobble’s lip begins to wobble too. “I’m a dinosaur,” he whispers, staring at his claws. “Dinosaurs are meant to be big and brave and roar at things. And I’m afraid of something I can’t even see.”',
         '{name} sits beside him on the rug. “I get scared too, sometimes,” {name} says. “Being scared doesn’t make you any less brave. Telling us how you really feel took a lot of courage.” Lumi wraps a warm, glowing tail around his shoulders like a scarf.',
-        'The fireflies decide to stay. They gather on the windowsill in a soft golden cluster, glowing like a night-light made especially for Wobble. Now the dark doesn’t seem sneaky at all. It seems quiet and gentle, like a big soft blanket drawn over the world.',
+        'The fireflies decide to stay. They gather on the windowsill in a soft cluster, glowing like a night-light made especially for Wobble. Now the dark doesn’t seem sneaky at all. It seems quiet and gentle, like a big soft blanket drawn over the world.',
         'Wobble doesn’t return to the shadows under the bed. He curls up at the foot of it instead, snuggled beside Lumi, snoring tiny dinosaur snores like a humming kettle. “Goodnight, Wobble,” whispers {name}. “Goodnight, fireflies.” On the windowsill, the fireflies blink goodnight in return.',
       ],
       challenging: [
@@ -155,25 +155,25 @@ export default {
         'Now the whole bedroom glows like a starry sky. The fireflies swirl through the air, forming shapes: a moon, a fish, a teacup, a wobbly bicycle and finally a dinosaur with an extremely long and rather fancy tail. Wobble giggles so hard that his spikes jiggle and his nightcap slips down over one eye.',
         'But as the fireflies settle, Wobble’s lip begins to wobble too. “I’m a dinosaur,” he whispers, staring down at his claws. “Dinosaurs are meant to be big and brave and roar at things. And here I am, afraid of something I can’t even see.”',
         '{name} sits down beside him on the rug. “I get scared too, sometimes,” {name} says. “Being scared doesn’t make you any less brave. Brave is being scared and saying so anyway, and that’s exactly what you just did.” Lumi wraps a warm, glowing tail around his shoulders like a scarf.',
-        'The fireflies decide to stay. They gather on the windowsill in a soft golden cluster, glowing like a night-light made especially for Wobble. Now the dark doesn’t seem sneaky at all. It seems quiet and gentle, like a big soft blanket drawn over the whole sleepy world.',
+        'The fireflies decide to stay. They gather on the windowsill in a soft cluster, glowing like a night-light made especially for Wobble. Now the dark doesn’t seem sneaky at all. It seems quiet and gentle, like a big soft blanket drawn over the whole sleepy world.',
         'Wobble doesn’t return to the shadows under the bed. He curls up at the foot of it instead, snuggled beside Lumi, snoring tiny dinosaur snores that sound like a kettle humming on a low flame. “Goodnight, Wobble,” whispers {name}. “Goodnight, fireflies.” On the windowsill, the fireflies blink goodnight in return, slowly, one by one.',
       ],
     },
   },
   choices: [
     {
-      afterPage: 4,
-      ask: 'Which fireflies should {name} invite in: the golden ones, or the silvery-blue ones?',
+      afterPage: 3,
+      ask: 'Which fireflies should {name} wish for: the golden ones, or the silvery-blue ones?',
       options: [
         {
           icon: '💛',
           label: 'Golden ones',
-          line: '{name} picked the golden fireflies, warm as tiny toast crumbs.',
+          line: '{name} wishes for golden fireflies, warm as tiny toast crumbs.',
         },
         {
           icon: '💙',
           label: 'Silvery-blue ones',
-          line: '{name} picked the silvery-blue fireflies, cool as little moon drops.',
+          line: '{name} wishes for silvery-blue fireflies, cool as little moon drops.',
         },
       ],
     },

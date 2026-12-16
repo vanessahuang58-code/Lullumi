@@ -135,12 +135,12 @@ export default {
         {
           icon: '⭐',
           label: 'Stars',
-          line: '{name} cuts out star cookies. One comes out wonky, so Lumi eats it right away.',
+          line: '{name}’s star cookies are all ready. One came out wonky, so Lumi ate it right away.',
         },
         {
           icon: '❤️',
           label: 'Hearts',
-          line: '{name} cuts out heart cookies, and makes an extra-big one just for Grandma.',
+          line: '{name}’s heart cookies are all ready, with an extra-big one just for Grandma.',
         },
       ],
     },

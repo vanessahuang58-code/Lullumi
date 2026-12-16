@@ -146,7 +146,7 @@ export default {
     },
     {
       afterPage: 7,
-      ask: 'How should {name} help the village fall asleep: hum a soft song, or whisper “goodnight” to every house?',
+      ask: 'How should {name} help the night settle in: hum a soft song, or whisper “goodnight” to every house?',
       options: [
         {
           icon: '🎵',

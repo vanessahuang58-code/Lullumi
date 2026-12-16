@@ -155,13 +155,13 @@ export default {
   },
   choices: [
     {
-      afterPage: 3,
-      ask: 'How should {name} jump into the leaf pile: a giant cannonball, or a slow backwards flop?',
+      afterPage: 4,
+      ask: 'How should {name} jump back into the leaf pile: a giant cannonball, or a slow backwards flop?',
       options: [
         {
           icon: '💥',
           label: 'A cannonball',
-          line: '{name} does a giant cannonball. CRUNCH! Leaves fly up higher than the fence.',
+          line: '{name} jumps in again with a giant cannonball. CRUNCH! Leaves fly up higher than the fence.',
         },
         {
           icon: '🍂',

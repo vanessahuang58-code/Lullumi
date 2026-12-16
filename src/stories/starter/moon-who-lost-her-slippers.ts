@@ -16,7 +16,7 @@ const fourToFiveChallenging: PageTexts = [
 const sixToSevenHarder: PageTexts = [
   'At bedtime, the moon peeks in at {name}’s window. Tonight she looks wobbly and a little grumpy, and her glow keeps flickering. “I can’t go to sleep,” she whispers. “My slippers fell down to Earth!”',
   '“I was tiptoeing over the rooftops,” the moon explains, “and plop, plop, off they slipped! Now my toes are freezing. And when the moon can’t sleep, the whole sky stays awake.” Above her, a hundred stars yawn at once.',
-  '{name} wraps up in a cozy blanket, grabs a flashlight and tiptoes into the moonlit garden. Under the rosebush lies the first silver slipper. But a little hedgehog is curled up inside it, snoring like a tiny teakettle.',
+  '{name} wraps up in a cozy blanket and tiptoes into the moonlit garden. Under the rosebush lies the first silver slipper. But a little hedgehog is curled up inside it, snoring like a tiny teakettle.',
   '“It’s the coziest bed I’ve ever had,” the hedgehog mumbles without opening his eyes. {name} thinks for a moment, then offers him a fuzzy striped sock instead. The hedgehog wriggles in, sighs happily, and {name} carries off the slipper.',
   'The second slipper is drifting across the pond, and a frog is sitting in it like a captain in a boat. “Row, row, row your shoe!” he croaks. {name} guides a lily pad over to him, and the frog hops aboard his new ship.',
   'Now {name} holds both slippers, damp and a little prickly. But how can they reach the moon, so very far away? The moon smiles and lowers a long, shimmering moonbeam, like a silver string dangling from the sky.',
@@ -36,7 +36,7 @@ export default {
   scenes: [
     'A cozy bedroom at night: the child in pajamas sits up in bed, holding a soft blanket; outside the window, a big round moon with a sleepy, slightly grumpy face peeks in, her bare silver toes dangling below a cloud.',
     'The moon leans close to the window, pointing down at the rooftops; around her, many little stars with tiny faces are yawning; the child listens, chin on the windowsill.',
-    'A moonlit garden: the child, wrapped in a blanket and holding a flashlight, kneels by a rosebush; a fluffy silver slipper lies underneath with a small hedgehog curled up asleep inside it.',
+    'A moonlit garden: the child, wrapped in a blanket, kneels by a rosebush; a fluffy silver slipper lies underneath with a small hedgehog curled up asleep inside it.',
     'The hedgehog, eyes still closed and smiling, snuggles into a fuzzy striped sock; the child holds the silver slipper and smiles.',
     'A round pond lit by the moon: a silver slipper floats like a little boat with a cheerful green frog sitting in it; the child gently pushes a lily pad toward him.',
     'The child holds both silver slippers up toward the sky; a long shimmering moonbeam comes down from the smiling moon like a silver string.',
@@ -105,7 +105,7 @@ export default {
       challenging: [
         'At bedtime, the moon peeks in at {name}’s window. Tonight she looks wobbly and rather grumpy, and her silvery glow keeps flickering like a tired lamp. “I can’t go to sleep,” she whispers. “My slippers fell all the way down to Earth!”',
         '“I was tiptoeing over the rooftops, trying not to wake anyone,” the moon explains, “and plop, plop, off they slipped! Now my toes are freezing. And you know, when the moon can’t sleep, the whole sky stays awake.” Above her, a hundred stars yawn at once.',
-        '{name} wraps up in a cozy blanket, grabs a flashlight and tiptoes into the moonlit garden. Under the rosebush lies the first silver slipper, soft as a cloud. But a little hedgehog is curled up inside it, snoring like a tiny teakettle.',
+        '{name} wraps up in a cozy blanket and tiptoes into the moonlit garden. Under the rosebush lies the first silver slipper, soft as a cloud. But a little hedgehog is curled up inside it, snoring like a tiny teakettle.',
         '“It’s the coziest bed I’ve ever had,” the hedgehog mumbles, without even opening his eyes. {name} thinks for a moment, then offers him a fuzzy striped sock from the washing line. The hedgehog wriggles in, sighs happily, and {name} gently carries off the slipper.',
         'The second slipper is drifting across the pond, and a frog is sitting in it like a proud captain. “Row, row, row your shoe!” he croaks. {name} guides a wide lily pad over with a stick, and the frog leaps aboard his splendid new ship.',
         'Now {name} holds both slippers, a little damp and a little prickly. But how can they possibly reach the moon, so very far away? The moon smiles and lowers a long, shimmering moonbeam, like a silver string dangling all the way from the sky.',
@@ -118,7 +118,7 @@ export default {
       harder: [
         'At bedtime, the moon peeks in at {name}’s window. Tonight she looks wobbly and rather grumpy, and her silvery glow keeps flickering like a tired lamp. “I can’t possibly sleep,” she whispers. “My slippers have fallen all the way down to Earth!”',
         '“I was tiptoeing over the rooftops, trying not to wake anyone,” the moon explains, “when plop, plop, off they slipped! Now my toes are freezing. And when the moon can’t sleep, nobody in the sky can.” Above her, a hundred stars yawn at once, as if to prove it.',
-        '{name} wraps up in a cozy blanket, grabs a flashlight and tiptoes into the moonlit garden. Beneath the rosebush lies the first silver slipper, soft as a cloud. Unfortunately, a little hedgehog is curled up inside it, snoring like a tiny teakettle.',
+        '{name} wraps up in a cozy blanket and tiptoes into the moonlit garden. Beneath the rosebush lies the first silver slipper, soft as a cloud. Unfortunately, a little hedgehog is curled up inside it, snoring like a tiny teakettle.',
         '“It’s the coziest bed I’ve ever had,” the hedgehog mumbles, without opening a single eye. {name} considers the problem, then offers him a fuzzy striped sock from the washing line. The hedgehog wriggles in, sighs contentedly, and {name} carries off the slipper.',
         'The second slipper is drifting across the pond, and a frog is perched in it like a proud ship’s captain. “Row, row, row your shoe!” he croaks. {name} nudges a wide lily pad toward him with a stick, and the frog leaps aboard his splendid new vessel.',
         'Now {name} holds both slippers, slightly damp and slightly prickly. But how can they possibly reach the moon, so impossibly far away? The moon smiles and lowers a long, shimmering moonbeam, like a silver string dangling from the sky.',
@@ -128,7 +128,7 @@ export default {
       challenging: [
         'At bedtime, the moon peeks in at {name}’s window. Tonight she looks wobbly and rather grumpy, and her silvery glow keeps flickering like a lamp that badly needs a rest. “I can’t possibly sleep,” she whispers mournfully. “My slippers have fallen all the way down to Earth!”',
         '“I was tiptoeing over the rooftops, trying very hard not to wake anyone,” the moon explains, “when plop, plop, off they slipped! Now my toes are freezing. And everyone knows that when the moon can’t sleep, nobody in the sky can.” Above her, a hundred stars yawn at once, as if to prove her point.',
-        '{name} wraps up in a cozy blanket, grabs a flashlight and tiptoes into the moonlit garden, where the grass is cool and the crickets are humming. Beneath the rosebush lies the first silver slipper, soft as a cloud. Unfortunately, a little hedgehog is curled up inside it, snoring like a tiny teakettle.',
+        '{name} wraps up in a cozy blanket and tiptoes into the moonlit garden, where the grass is cool and the crickets are humming. Beneath the rosebush lies the first silver slipper, soft as a cloud. Unfortunately, a little hedgehog is curled up inside it, snoring like a tiny teakettle.',
         '“It’s the coziest bed I’ve ever had,” the hedgehog mumbles, without opening a single eye. {name} considers the problem carefully, then offers him a fuzzy striped sock from the washing line. The hedgehog wriggles in, sighs contentedly, and declares it even cozier. {name} carries off the slipper.',
         'The second slipper is drifting across the pond, and a frog is perched in it like a proud ship’s captain surveying the seas. “Row, row, row your shoe!” he croaks. {name} nudges a wide lily pad toward him with a stick, and the frog leaps aboard his splendid new vessel without a moment’s regret.',
         'Now {name} holds both slippers, slightly damp and slightly prickly. But how could anyone reach the moon, so impossibly far away? The moon smiles and lowers a long, shimmering moonbeam, like a silver string dangling from the sky, swaying gently in the night breeze.',

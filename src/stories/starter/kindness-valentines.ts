@@ -80,7 +80,7 @@ export default {
         'Love you, {name}!',
       ],
       harder: [
-        'They make heart cards.',
+        '{name}, Lumi and Dream make heart cards.',
         'Whoosh! The cards blow away!',
         'Grumpy Goose gets a card.',
         'The bus driver smiles.',

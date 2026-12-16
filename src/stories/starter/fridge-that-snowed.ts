@@ -21,7 +21,7 @@ const step2: PageTexts = [
   'It’s a very hot summer day.',
   '{name} opens the fridge. Snow!',
   'Snow falls all over the kitchen!',
-  'They build a snowman by the sink!',
+  'They build a snowman at the kitchen table!',
   'Snow blows out into the street!',
   'Everyone sleds in their swimsuits!',
   'But the flowers are shivering.',

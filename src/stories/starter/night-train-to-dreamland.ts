@@ -162,8 +162,8 @@ export default {
   },
   choices: [
     {
-      afterPage: 4,
-      ask: 'Where should {name} sit on the Night Train: by the window to watch the sleeping sea, or next to Luna at the front?',
+      afterPage: 3,
+      ask: 'Where should {name} sit on the Night Train: by the window, or next to Luna at the front?',
       options: [
         {
           icon: '🪟',

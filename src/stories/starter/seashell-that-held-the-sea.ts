@@ -74,10 +74,10 @@ const step5: PageTexts = [
   '“I’m sorry,” says the shell in a small, echoey voice. “Everyone always picks up the pretty shells. Nobody ever listens to me. I just wanted the sea to stay close, so I wouldn’t be lonely.”',
   '{name} picks up the shell gently and holds it to one ear. Inside, the sea sings a soft, swooshing, whispering song. It’s the most beautiful sound {name} has ever heard.',
   '“If you let the sea go home,” says {name} kindly, “we promise we’ll come and listen to you every single day. You won’t be lonely anymore.” The shell goes quiet, thinking it over.',
-  'Then the shell gives a long, happy sigh and slowly tips over onto its side. Whoosh! The sea pours out, growing bigger and bigger and bigger as it rushes across the sand.',
+  'Then the shell gives a long, happy sigh and slowly tips over onto its side. Whoosh! The sea pours out, growing bigger and bigger and bigger as it flows gently back across the sand.',
   'The waves roll all the way back up the beach, sparkling. The fishing boats bob and float again. The crabs do a happy sideways dance, and the seagulls cheer.',
   'They carry the shell to a special flat rock at the edge of the beach, where everyone who passes can stop, pick it up and listen to its swooshing song.',
-  '{name} visits every single day, just as they promised. And one tiny wave decided to stay behind in {name}’s bucket. It still splashes everybody when they least expect it. Splish, splash!',
+  '{name} visits every single day, just as promised. And one tiny wave decided to stay behind in {name}’s bucket. It still splashes everybody when they least expect it. Splish, splash!',
 ];
 
 /** Ages 8-9 at the most challenging level. */
@@ -90,10 +90,10 @@ const step6: PageTexts = [
   '“I’m sorry,” says the shell in a small, echoey voice. “Everyone always picks up the pretty shells, the shiny ones. Nobody ever stops to listen to me. I just wanted the sea to stay close to me, so I wouldn’t be so lonely.”',
   '{name} picks up the shell very gently and holds it to one ear. Inside, the sea sings a soft, swooshing, whispering song, rising and falling like someone breathing. It’s the most beautiful sound {name} has ever, ever heard.',
   '“If you let the sea go home,” says {name} kindly, “we promise we’ll come and listen to you every single day. Then you won’t be lonely anymore.” The shell goes very quiet, thinking it over for a long moment.',
-  'Then the shell gives a long, happy sigh and slowly tips over onto its side. Whoosh! The sea pours out of the spiral, growing bigger and bigger and bigger as it rushes out across the sand, back to where it belongs.',
+  'Then the shell gives a long, happy sigh and slowly tips over onto its side. Whoosh! The sea pours out of the spiral, growing bigger and bigger and bigger as it flows gently back across the sand, to where it belongs.',
   'The waves roll all the way back up the beach, sparkling in the sunshine. The fishing boats bob up and float again. The crabs do a happy sideways dance, clacking their claws, and the seagulls cheer from the sky.',
   'Together, they carry the shell to a special flat rock at the edge of the beach and set it down carefully. Now everyone who passes can stop, pick it up, hold it to their ear and listen to its swooshing song.',
-  '{name} visits every single day, just as they promised. And here’s the funny thing: one tiny wave decided to stay behind in {name}’s bucket. It still lives there, and it still splashes everybody when they least expect it. Splish, splash!',
+  '{name} visits every single day, just as promised. And here’s the funny thing: one tiny wave decided to stay behind in {name}’s bucket. It still lives there, and it still splashes everybody when they least expect it. Splish, splash!',
 ];
 
 export default {

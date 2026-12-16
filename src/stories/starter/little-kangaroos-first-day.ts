@@ -140,7 +140,7 @@ export default {
         {
           icon: '📖',
           label: '“A story mat!”',
-          line: '“There’s a story mat with cushions,” {name} tells Kip. Kip peeks out a bit more.',
+          line: '“There’s a story mat with cushions,” {name} tells Kip. Kip’s eyes grow wide.',
         },
       ],
     },

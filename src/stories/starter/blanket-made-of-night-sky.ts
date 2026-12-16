@@ -178,7 +178,7 @@ export default {
       ],
     },
     {
-      afterPage: 8,
+      afterPage: 9,
       ask: 'How should {name} hold the mended blanket tonight: hug the starry corner, or wrap it all the way up to the chin?',
       options: [
         {
@@ -189,7 +189,7 @@ export default {
         {
           icon: '🛌',
           label: 'Wrap up tight',
-          line: '{name} wraps the blanket all the way up to the chin, snug as a bug.',
+          line: '{name} pulls the blanket all the way up to the chin, snug as a bug.',
         },
       ],
     },

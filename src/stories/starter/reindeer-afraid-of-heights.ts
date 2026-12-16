@@ -156,7 +156,7 @@ export default {
         {
           icon: '🤝',
           label: '“I’m right here”',
-          line: '“I’m right here with you,” whispers {name}. Juniper’s legs stop wobbling.',
+          line: '“I’m right here with you,” whispers {name}. Juniper takes a steadying breath.',
         },
       ],
     },

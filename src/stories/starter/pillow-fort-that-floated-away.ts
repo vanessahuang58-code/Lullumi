@@ -184,12 +184,12 @@ export default {
         {
           icon: '🐋',
           label: 'Flying whale',
-          line: '{name} picks the flying whale dream. Inside, a gentle whale swims slowly through the stars.',
+          line: '{name} points at the flying whale dream. Inside, a gentle whale swims slowly through the stars.',
         },
         {
           icon: '🍰',
           label: 'Cake castle',
-          line: '{name} picks the cake castle dream. Inside, the towers are frosted pink and smell like vanilla.',
+          line: '{name} points at the cake castle dream. Inside, the towers are frosted pink and smell like vanilla.',
         },
       ],
     },

@@ -80,7 +80,7 @@ export default {
         'Happy New Year, {name}!',
       ],
       harder: [
-        'They want to stay up late.',
+        '{name}, Lumi and Dream want to stay up late.',
         'Yawn! Everyone is sleepy.',
         'The Old Year says hello.',
         'His scarf shows memories.',
@@ -171,7 +171,7 @@ export default {
       ],
     },
     {
-      afterPage: 5,
+      afterPage: 6,
       ask: 'What should {name} wish for on a paper star: a brand-new friend, or a big adventure?',
       options: [
         {

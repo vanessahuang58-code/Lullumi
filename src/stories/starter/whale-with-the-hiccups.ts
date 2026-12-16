@@ -139,7 +139,7 @@ export default {
   },
   choices: [
     {
-      afterPage: 2,
+      afterPage: 3,
       ask: 'How should {name} say hello to Mabel: with a big wave, or a tiny whisper?',
       options: [
         {

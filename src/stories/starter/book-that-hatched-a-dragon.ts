@@ -145,7 +145,7 @@ export default {
       ],
     },
     {
-      afterPage: 8,
+      afterPage: 9,
       ask: 'What should {name} write Pip’s story with: a sparkly pen, or a fat green crayon?',
       options: [
         {

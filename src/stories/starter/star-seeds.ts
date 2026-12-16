@@ -163,17 +163,17 @@ export default {
   choices: [
     {
       afterPage: 4,
-      ask: 'Where should {name} plant the very last seed: right in the middle of the row, or by the garden gate?',
+      ask: 'How should {name} tuck in the very last seed: a soft pat, or a whispered goodnight?',
       options: [
         {
-          icon: '🌱',
-          label: 'In the middle',
-          line: '{name} plants the last seed right in the middle, so it’s never lonely.',
+          icon: '🤲',
+          label: 'A soft pat',
+          line: '{name} gives the last seed a soft pat, snug in the soil.',
         },
         {
-          icon: '🚪',
-          label: 'By the gate',
-          line: '{name} plants the last seed by the gate, so it can greet everyone who comes in.',
+          icon: '🤫',
+          label: 'Whisper goodnight',
+          line: '{name} whispers to the last seed, “Grow well, little star.”',
         },
       ],
     },

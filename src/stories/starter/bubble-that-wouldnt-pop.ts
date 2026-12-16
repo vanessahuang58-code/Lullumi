@@ -7,7 +7,7 @@ const fourToFiveChallenging: PageTexts = [
   'Up they go, over the town. The rooftops look like tiny toy blocks. The baker waves a loaf of bread from far below. A flock of geese honks hello as they fly past the bubble.',
   'Higher still, over the mountains. Snowy peaks sparkle in the sun. A big golden eagle glides right beside the bubble and gives them a friendly wink.',
   'Then over the sea. Far below, a family of whales swims along. When they blow air out of their blowholes, the spray makes little rainbows. Whoosh!',
-  'The bubble floats right through a big fluffy cloud. Inside, everything is white and cool and quiet. Then pop out the other side, into the golden glow of sunset.',
+  'The bubble floats right through a big fluffy cloud. Inside, everything is white and cool and quiet. Then they pop out the other side, into the golden glow of sunset.',
   '“It’s getting late,” says Dream softly. “How will we get home?” Lumi notices something: whenever they look in one direction, the bubble floats that way. It’s listening!',
   'So {name} looks toward home and thinks about it: the garden, the swing, the kitchen window. Slowly, the bubble turns around, and floats back the way they came, over the sea and the mountains.',
   'It lands gently in {name}’s garden, as softly as a leaf. “Thank you, bubble,” says {name}. Then it pops, ever so gently, into a thousand tiny bubbles that float up like stars.',
@@ -189,7 +189,7 @@ export default {
         {
           icon: '⭐',
           label: 'The first star',
-          line: '{name} looks up and spots the first star of the evening, twinkling just for them.',
+          line: '{name} looks up and spots the first star of the evening, twinkling just for everyone.',
         },
       ],
     },

@@ -171,7 +171,7 @@ export default {
       ],
     },
     {
-      afterPage: 6,
+      afterPage: 7,
       ask: 'How should {name} help Pip be heard: lift Pip up high, or hush the crowd first?',
       options: [
         {

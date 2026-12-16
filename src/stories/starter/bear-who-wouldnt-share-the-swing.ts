@@ -85,7 +85,7 @@ export default {
         'The friends wait and wait.',
         'They make a sand castle.',
         'Bruno swings all alone.',
-        'He’s scared of no more turns.',
+        'He’s scared he won’t get another turn.',
         '{name} says, “Let’s take turns!”',
         'Lumi pushes Bruno up high!',
         'Everyone takes a turn!',

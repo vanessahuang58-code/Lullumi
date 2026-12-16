@@ -179,17 +179,17 @@ export default {
     },
     {
       afterPage: 9,
-      ask: 'What should {name} bring Pondly tomorrow: a shiny new pebble, or a buttercup to wear?',
+      ask: 'What should {name} do while Pondly thinks about his wish: wait quietly, or hum a tiny tune?',
       options: [
         {
-          icon: '🪨',
-          label: 'A shiny pebble',
-          line: '{name} decides to bring a shiny pebble, so Pondly can make a wish of his own anytime.',
+          icon: '🤫',
+          label: 'Wait quietly',
+          line: '{name} waits quietly, hardly making a sound.',
         },
         {
-          icon: '🌼',
-          label: 'A buttercup',
-          line: '{name} decides to bring a buttercup. Pondly says he will wear it like a crown.',
+          icon: '🎵',
+          label: 'Hum a tune',
+          line: '{name} hums a tiny tune while Pondly thinks.',
         },
       ],
     },

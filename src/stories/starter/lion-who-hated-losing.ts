@@ -134,12 +134,12 @@ export default {
         {
           icon: '🎽',
           label: 'A stripy sweatband',
-          line: '{name} puts on a stripy sweatband, ready to run and jump.',
+          line: '{name} puts on a stripy sweatband to cheer on the racers.',
         },
         {
           icon: '🦸',
           label: 'A sparkly cape',
-          line: '{name} puts on a sparkly cape that flaps when {name} runs.',
+          line: '{name} puts on a sparkly cape that flaps when {name} claps.',
         },
       ],
     },

@@ -6,7 +6,7 @@ const fourToFiveChallenging: PageTexts = [
   'Whoosh! Suddenly {name}, Lumi the fox and Dream the bunny are standing in the snowy village square. Snowflakes are swirling all around them, fast and busy, like a hundred spinning tops.',
   'The little village is getting ready for bed. An old owl is lighting the street lanterns, one by one. The friends help. Each lantern glows warm and orange in the snowy blue night.',
   'At the bakery, a kind baker in a floury apron gives them warm cinnamon rolls. “Last ones of the day,” she says, and turns the sign on the door to CLOSED. Mmm. Sweet and warm.',
-  'In the middle of the square stands a snowman with a carrot nose, yawning. “I can’t fall asleep until the snow settles,” he sighs. “But tonight it just keeps swirling and swirling.”',
+  'In the middle of the square stands a snowman with a carrot nose and a red scarf, yawning. “I can’t fall asleep until the snow settles,” he sighs. “But tonight it just keeps swirling and swirling.”',
   'A tiny mouse in a mayor’s hat hurries over. “The snow settles when everyone is still,” she says. So the whole village stands very still, and breathes slowly. In… and out. In… and out.',
   'And the snow begins to slow down. The busy flakes stop spinning. Now they drift, gently, like feathers. Lumi holds out a paw, and one lands softly on it.',
   'Slower and slower falls the snow, until the very last snowflake floats down and lands on the snowman’s carrot nose. The snowman smiles. The whole village yawns.',
@@ -107,7 +107,7 @@ export default {
         'Whoosh! {name}, Lumi and Dream are standing in the village square. Snowflakes swirl fast all around!',
         'The village is getting ready for bed. An old owl lights the lanterns, and the friends help.',
         'At the bakery, a kind baker gives them warm cinnamon rolls, then turns the sign to CLOSED.',
-        'A snowman with a carrot nose yawns. “I can’t sleep until the snow settles. But it keeps swirling!”',
+        'A snowman with a carrot nose and a red scarf yawns. “I can’t sleep until the snow settles. But it keeps swirling!”',
         '“The snow settles when everyone is still,” says a tiny mouse mayor. So they all breathe slowly.',
         'The busy snow slows down. Now it drifts gently, like feathers. One lands on Lumi’s paw.',
         'The very last snowflake lands on the snowman’s carrot nose. He smiles. The whole village yawns.',
@@ -162,7 +162,7 @@ export default {
   },
   choices: [
     {
-      afterPage: 4,
+      afterPage: 5,
       ask: 'What should {name} do with the warm cinnamon roll: eat it slowly, or save half for the sleepy snowman?',
       options: [
         {

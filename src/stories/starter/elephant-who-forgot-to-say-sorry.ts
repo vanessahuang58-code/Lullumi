@@ -129,22 +129,22 @@ export default {
   choices: [
     {
       afterPage: 6,
-      ask: 'How should {name} help Ellie remember: walk back along her footprints, or close their eyes and think?',
+      ask: 'How should {name} help Ellie remember: walk back along Ellie’s footprints, or sit quietly and think?',
       options: [
         {
           icon: '👣',
           label: 'Follow the footprints',
-          line: '{name} and Ellie walk back along her big footprints, all the way to the water hole.',
+          line: '{name} and Ellie walk back along the big footprints, all the way to the water hole.',
         },
         {
           icon: '🤔',
-          label: 'Close eyes and think',
-          line: '{name} and Ellie close their eyes and think back, very quietly, to the morning.',
+          label: 'Sit quietly and think',
+          line: '{name} and Ellie sit quietly and think back to the morning.',
         },
       ],
     },
     {
-      afterPage: 10,
+      afterPage: 11,
       ask: 'What should {name} find for the top of the new sandcastle: a leaf flag, or a shiny pebble?',
       options: [
         {

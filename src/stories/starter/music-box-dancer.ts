@@ -129,7 +129,7 @@ export default {
   },
   choices: [
     {
-      afterPage: 3,
+      afterPage: 4,
       ask: 'How should {name} search quietly: on tiptoes, or crawling on hands and knees?',
       options: [
         {
