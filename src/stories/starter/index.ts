@@ -145,6 +145,7 @@ import teapotWhoCouldntStopSinging from './teapot-who-couldnt-stop-singing';
 import thankYouEcho from './thank-you-echo';
 import thankYouFeast from './thank-you-feast';
 import tigerTooShyToRoar from './tiger-too-shy-to-roar';
+import toasterThatLaunchedBreakfast from './toaster-that-launched-breakfast';
 import tortoiseAndHare from './tortoise-and-hare';
 import toyTrainToToyboxKingdom from './toy-train-to-toybox-kingdom';
 import tummyButterflies from './tummy-butterflies';
@@ -331,6 +332,7 @@ export const starterStories: readonly StarterStory[] = [
   greatToothFairyMixUp,
   mustacheThatRanAway,
   bouncyCastleThatBouncedAway,
+  toasterThatLaunchedBreakfast,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
