@@ -1,5 +1,3 @@
-import kite from '@/assets/art/rainbow-kite.svg';
-import sleepyStar from '@/assets/art/sleepy-star.svg';
 import { allBooks } from '@/reader/books';
 
 import { withName } from './starter';
