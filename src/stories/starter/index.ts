@@ -110,6 +110,7 @@ import newBunnyAtTheBurrow from './new-bunny-at-the-burrow';
 import nightBakery from './night-bakery';
 import nightLightWhoFeltForgotten from './night-light-who-felt-forgotten';
 import nightTheStarsFellDown from './night-the-stars-fell-down';
+import nightTheStarsWentMissing from './night-the-stars-went-missing';
 import nightTrainToDreamland from './night-train-to-dreamland';
 import octopusWhoDidTooMuch from './octopus-who-did-too-much';
 import ottersWhoHeldHands from './otters-who-held-hands';
@@ -345,6 +346,7 @@ export const starterStories: readonly StarterStory[] = [
   dragonWhoSnoredTooLoud,
   nightBakery,
   giantCupcakeThatAteTheTown,
+  nightTheStarsWentMissing,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
