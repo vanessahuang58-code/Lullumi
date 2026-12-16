@@ -18,6 +18,7 @@ export const genres = {
   robots: 'Robots and Gadgets',
   feelings: 'Friends and Feelings',
   seasons: 'Holidays and Seasons',
+  cultures: 'Celebrations Around the World',
   learn: 'Learn and Discover',
 } as const;
 

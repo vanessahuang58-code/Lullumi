@@ -22,6 +22,7 @@ const genreScenes: Readonly<Record<Genre, number>> = {
   robots: lanterns,
   feelings: firefly,
   seasons: jadeRabbit,
+  cultures: lanterns,
   learn: whale,
 };
 

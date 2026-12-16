@@ -135,6 +135,7 @@ import mouseAndTheNewBaby from './mouse-and-the-new-baby';
 import musicBoxDancer from './music-box-dancer';
 import mustacheThatRanAway from './mustache-that-ran-away';
 import newBunnyAtTheBurrow from './new-bunny-at-the-burrow';
+import newYearMessNobodyCouldSweep from './new-year-mess-nobody-could-sweep';
 import nightBakery from './night-bakery';
 import nightLightWhoFeltForgotten from './night-light-who-felt-forgotten';
 import nightTheStarsFellDown from './night-the-stars-fell-down';
@@ -473,6 +474,7 @@ export const starterStories: readonly StarterStory[] = [
   unicornHairSalon,
   snowflakeFairyBall,
   sleepyUnicornLullaby,
+  newYearMessNobodyCouldSweep,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
