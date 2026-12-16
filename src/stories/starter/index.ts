@@ -105,6 +105,7 @@ import jungleDrumMystery from './jungle-drum-mystery';
 import kaguyaTheMoonPrincess from './kaguya-the-moon-princess';
 import kindnessValentines from './kindness-valentines';
 import kingdomInsideARaindrop from './kingdom-inside-a-raindrop';
+import kitchenWithRoomForEveryone from './kitchen-with-room-for-everyone';
 import kiteThatPulledUsAcrossTheSea from './kite-that-pulled-us-across-the-sea';
 import lanternThatWaitedForTheMoon from './lantern-that-waited-for-the-moon';
 import lanternThatWouldntLetGo from './lantern-that-wouldnt-let-go';
@@ -501,6 +502,7 @@ export const starterStories: readonly StarterStory[] = [
   potThatBubbledOver,
   goatWhoAteTheFlowerCarpet,
   dandiyaSticksThatDancedAway,
+  kitchenWithRoomForEveryone,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
