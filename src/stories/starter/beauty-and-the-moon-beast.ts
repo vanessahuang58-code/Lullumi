@@ -159,7 +159,7 @@ export default {
         {
           icon: '🔭',
           label: 'The stars',
-          line: '{name} reads about the stars, and the Beast points out his favourite one through the window.',
+          line: '{name} reads about the stars, and the Beast points out his favorite one through the window.',
         },
       ],
     },

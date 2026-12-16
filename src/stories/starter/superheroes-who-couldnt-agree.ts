@@ -130,17 +130,17 @@ export default {
   choices: [
     {
       afterPage: 4,
-      ask: 'What super move should Hero {name} practise: a super-speedy zoom, or a super-high jump?',
+      ask: 'What super move should Hero {name} practice: a super-speedy zoom, or a super-high jump?',
       options: [
         {
           icon: '💨',
           label: 'Speedy zoom',
-          line: 'Hero {name} practises a super-speedy zoom, so fast that Lumi’s whiskers flap.',
+          line: 'Hero {name} practices a super-speedy zoom, so fast that Lumi’s whiskers flap.',
         },
         {
           icon: '🦘',
           label: 'High jump',
-          line: 'Hero {name} practises a super-high jump, boing, right over the clubhouse roof.',
+          line: 'Hero {name} practices a super-high jump, boing, right over the clubhouse roof.',
         },
       ],
     },
