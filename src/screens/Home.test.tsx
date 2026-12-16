@@ -1,10 +1,22 @@
-import { describe, expect, it } from '@jest/globals';
+import { describe, expect, it, jest } from '@jest/globals';
 import { fireEvent, render, screen } from '@testing-library/react';
 
 import { stories } from '@/stories/catalog';
 import { ThemeRoot } from '@/theme/ThemeRoot';
 
 import { Home } from './Home';
+
+// Enough bedtime books to pass the home page's cap of 8.
+jest.mock('@/stories/catalog', () => {
+  const actual = jest.requireActual<typeof import('@/stories/catalog')>('@/stories/catalog');
+  const bedtime = actual.stories.find((s) => s.mood === 'bedtime')!;
+  const extra = Array.from({ length: 10 }, (_, i) => ({
+    ...bedtime,
+    id: `extra-${i}`,
+    title: `Extra bedtime ${i}`,
+  }));
+  return { ...actual, stories: [...actual.stories, ...extra] };
+});
 
 function renderHome() {
   render(
@@ -35,8 +47,14 @@ describe('Home', () => {
     expect(screen.queryAllByRole('img', { name: /^Cover of / })).toHaveLength(0);
 
     fireEvent.click(screen.getByRole('radio', { name: /Time for bed/ }));
-    const covers = screen.getAllByRole('img', { name: /^Cover of / });
-    expect(covers).toHaveLength(stories.filter((s) => s.mood === 'bedtime').length);
+    expect(stories.filter((s) => s.mood === 'bedtime').length).toBeGreaterThan(8);
+    expect(screen.getAllByRole('img', { name: /^Cover of / })).toHaveLength(8);
+    expect(screen.getByRole('radio', { name: /Time for bed/ }).getAttribute('aria-checked')).toBe(
+      'true',
+    );
+
+    // Tapping the picked time again keeps it picked.
+    fireEvent.click(screen.getByRole('radio', { name: /Time for bed/ }));
     expect(screen.getByRole('radio', { name: /Time for bed/ }).getAttribute('aria-checked')).toBe(
       'true',
     );
