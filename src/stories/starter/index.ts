@@ -146,6 +146,7 @@ import snailWhoWasTooFast from './snail-who-was-too-fast';
 import snowmanWhoWantedToSeeSummer from './snowman-who-wanted-to-see-summer';
 import sockMonsterWhoWantedAPair from './sock-monster-who-wanted-a-pair';
 import squirrelsWhoFoughtOverAnAcorn from './squirrels-who-fought-over-an-acorn';
+import starQueenAndTheFrozenGarden from './star-queen-and-the-frozen-garden';
 import starSeeds from './star-seeds';
 import starWhoCouldntFallAsleep from './star-who-couldnt-fall-asleep';
 import tallestTreeInTheWorld from './tallest-tree-in-the-world';
@@ -351,6 +352,7 @@ export const starterStories: readonly StarterStory[] = [
   nightTheStarsWentMissing,
   tinyPlanetCouldntSleep,
   greatGalaxyBubble,
+  starQueenAndTheFrozenGarden,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
