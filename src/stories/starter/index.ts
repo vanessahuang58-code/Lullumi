@@ -53,6 +53,7 @@ import goodnightQuilt from './goodnight-quilt';
 import greatDinosaurFossilHunt from './great-dinosaur-fossil-hunt';
 import greatJellyWobble from './great-jelly-wobble';
 import greatSpaghettiEscape from './great-spaghetti-escape';
+import greatToothFairyMixUp from './great-tooth-fairy-mix-up';
 import grumpyMorningHair from './grumpy-morning-hair';
 import grumpyStormInDreamsTeacup from './grumpy-storm-in-dreams-teacup';
 import haircutThatGrewAGarden from './haircut-that-grew-a-garden';
@@ -325,6 +326,7 @@ export const starterStories: readonly StarterStory[] = [
   bubblegumBubbleRide,
   vacuumThatAteTheLivingRoom,
   snailWhoWasTooFast,
+  greatToothFairyMixUp,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
