@@ -125,6 +125,7 @@ import moonWhoLostHerSlippers from './moon-who-lost-her-slippers';
 import mooncakeAndTheJadeRabbit from './mooncake-and-the-jade-rabbit';
 import moonmothsLostLullaby from './moonmoths-lost-lullaby';
 import moonsBedtimeBath from './moons-bedtime-bath';
+import motherHolleAndTheSnowQuilts from './mother-holle-and-the-snow-quilts';
 import mouseAndTheNewBaby from './mouse-and-the-new-baby';
 import musicBoxDancer from './music-box-dancer';
 import mustacheThatRanAway from './mustache-that-ran-away';
@@ -441,6 +442,7 @@ export const starterStories: readonly StarterStory[] = [
   shoemakerAndTheStarElves,
   rumpelstiltskinAndTheStardustWheel,
   elsieAndTheFallingStars,
+  motherHolleAndTheSnowQuilts,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
