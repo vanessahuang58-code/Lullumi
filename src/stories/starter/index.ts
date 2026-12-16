@@ -110,6 +110,7 @@ import libraryOfLostYawns from './library-of-lost-yawns';
 import lighthouseThatHummed from './lighthouse-that-hummed';
 import lionAndMouse from './lion-and-mouse';
 import lionWhoHatedLosing from './lion-who-hated-losing';
+import littleBoatThatKeptFloatingBack from './little-boat-that-kept-floating-back';
 import littleKangaroosFirstDay from './little-kangaroos-first-day';
 import littleLampDiwali from './little-lamp-diwali';
 import littleRedAndTheKindWolf from './little-red-and-the-kind-wolf';
@@ -481,6 +482,7 @@ export const starterStories: readonly StarterStory[] = [
   soupThatMadeEveryoneOlder,
   carpStreamerThatWouldntSwim,
   squareCakeThatKeptGoingRound,
+  littleBoatThatKeptFloatingBack,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
