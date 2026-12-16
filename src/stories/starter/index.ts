@@ -100,6 +100,7 @@ import moonmothsLostLullaby from './moonmoths-lost-lullaby';
 import moonsBedtimeBath from './moons-bedtime-bath';
 import mouseAndTheNewBaby from './mouse-and-the-new-baby';
 import musicBoxDancer from './music-box-dancer';
+import mustacheThatRanAway from './mustache-that-ran-away';
 import newBunnyAtTheBurrow from './new-bunny-at-the-burrow';
 import nightLightWhoFeltForgotten from './night-light-who-felt-forgotten';
 import nightTheStarsFellDown from './night-the-stars-fell-down';
@@ -327,6 +328,7 @@ export const starterStories: readonly StarterStory[] = [
   vacuumThatAteTheLivingRoom,
   snailWhoWasTooFast,
   greatToothFairyMixUp,
+  mustacheThatRanAway,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
