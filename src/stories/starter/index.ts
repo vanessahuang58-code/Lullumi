@@ -65,6 +65,7 @@ import giggleThatWouldntStop from './giggle-that-wouldnt-stop';
 import giraffeWhoFeltTooTall from './giraffe-who-felt-too-tall';
 import glassFlowerGarden from './glass-flower-garden';
 import goatWhoAteTheMayorsHat from './goat-who-ate-the-mayors-hat';
+import goldilocksAndTheThreeMoonBears from './goldilocks-and-the-three-moon-bears';
 import goodnightQuilt from './goodnight-quilt';
 import greatDinosaurFossilHunt from './great-dinosaur-fossil-hunt';
 import greatGalaxyBubble from './great-galaxy-bubble';
@@ -429,6 +430,7 @@ export const starterStories: readonly StarterStory[] = [
   thumbelinaAndTheStarSwallow,
   princessAndTheStarPea,
   twelvePrincessesWhoDancedWithTheStars,
+  goldilocksAndTheThreeMoonBears,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
