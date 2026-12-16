@@ -119,6 +119,7 @@ import seashellThatHeldTheSea from './seashell-that-held-the-sea';
 import secretGardenKingdom from './secret-garden-kingdom';
 import secretTunnelUnderTheGarden from './secret-tunnel-under-the-garden';
 import seedWhoWasScaredToGrow from './seed-who-was-scared-to-grow';
+import seedsThatHitchhike from './seeds-that-hitchhike';
 import sheepWhoWouldntBeCounted from './sheep-who-wouldnt-be-counted';
 import shoppingCartThatWouldntStop from './shopping-cart-that-wouldnt-stop';
 import sleepySnowGlobe from './sleepy-snow-globe';
@@ -305,6 +306,7 @@ export const starterStories: readonly StarterStory[] = [
   journeyOfARaindrop,
   butterflysBigChange,
   coralReefDay,
+  seedsThatHitchhike,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
