@@ -118,6 +118,7 @@ import lumiAndTheLostSuperGlow from './lumi-and-the-lost-super-glow';
 import lunaAndTheMissingEcho from './luna-and-the-missing-echo';
 import lunarNewYearDragon from './lunar-new-year-dragon';
 import mapThatDrewItself from './map-that-drew-itself';
+import mermaidSleepover from './mermaid-sleepover';
 import mermaidWhoLostHerVoice from './mermaid-who-lost-her-voice';
 import mirrorThatLaughed from './mirror-that-laughed';
 import mistakeMuseum from './mistake-museum';
@@ -453,6 +454,7 @@ export const starterStories: readonly StarterStory[] = [
   weaverGirlAndTheMagpieBridge,
   unicornWhoLostHerSparkle,
   littlestFairyBallerina,
+  mermaidSleepover,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
