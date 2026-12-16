@@ -137,6 +137,7 @@ import pantsThatWouldntStopDancing from './pants-that-wouldnt-stop-dancing';
 import penguinWhoWantedToBeAFlamingo from './penguin-who-wanted-to-be-a-flamingo';
 import pillowFortThatFloatedAway from './pillow-fort-that-floated-away';
 import pirateShipInTheBathtub from './pirate-ship-in-the-bathtub';
+import pirateWhoCouldntSayArrr from './pirate-who-couldnt-say-arrr';
 import popcornThatWouldntStopPopping from './popcorn-that-wouldnt-stop-popping';
 import porcupineWhoWantedAHug from './porcupine-who-wanted-a-hug';
 import princessAndTheMoonPondFrog from './princess-and-the-moon-pond-frog';
@@ -411,6 +412,7 @@ export const starterStories: readonly StarterStory[] = [
   robotWhoLearnedToSaySorry,
   dinosaurWhoBurpedRainbows,
   monsterTruckAfraidOfMud,
+  pirateWhoCouldntSayArrr,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
