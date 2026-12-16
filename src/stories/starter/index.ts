@@ -149,6 +149,7 @@ import seedWhoWasScaredToGrow from './seed-who-was-scared-to-grow';
 import seedsThatHitchhike from './seeds-that-hitchhike';
 import sheepWhoWouldntBeCounted from './sheep-who-wouldnt-be-counted';
 import shoppingCartThatWouldntStop from './shopping-cart-that-wouldnt-stop';
+import sidekickWhoSavedTheDay from './sidekick-who-saved-the-day';
 import sleepySnowGlobe from './sleepy-snow-globe';
 import slothWhoWasToldToHurry from './sloth-who-was-told-to-hurry';
 import slowestBoatInTheWorld from './slowest-boat-in-the-world';
@@ -381,6 +382,7 @@ export const starterStories: readonly StarterStory[] = [
   superSneeze,
   tiniestSuperhero,
   captainTidyAndTheMessMonster,
+  sidekickWhoSavedTheDay,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
