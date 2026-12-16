@@ -99,6 +99,7 @@ import houseThatWhispered from './house-that-whispered';
 import howAnimalsTalk from './how-animals-talk';
 import hugMachine from './hug-machine';
 import hushGoesTheWheat from './hush-goes-the-wheat';
+import hutWithARoofOfStars from './hut-with-a-roof-of-stars';
 import iceCreamThatFell from './ice-cream-that-fell';
 import insideTheBeehive from './inside-the-beehive';
 import islandThatWasATurtle from './island-that-was-a-turtle';
@@ -519,6 +520,7 @@ export const starterStories: readonly StarterStory[] = [
   kinaraCandleThatWentMissing,
   ohNoWheresMyDreidel,
   greatAfikomanHideAndSeek,
+  hutWithARoofOfStars,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
