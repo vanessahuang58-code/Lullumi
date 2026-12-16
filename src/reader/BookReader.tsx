@@ -262,7 +262,7 @@ function Cover({
     <Page>
       <Stack gap="5">
         <Inline gap="2" align="center" wrap="nowrap">
-          <Link href="/library" asChild>
+          <Link href="/library" replace asChild>
             <Button variant="ghost" tone="neutral" size="lg" accessibilityLabel="Back to the shelf">
               ←
             </Button>
@@ -276,10 +276,11 @@ function Cover({
           picture={book.pictures[0]!}
           label={`Cover of ${story.title}`}
           night={story.mood === 'bedtime'}
+          sticker={book.sticker}
         />
 
         <Text role="body" tone="secondary">
-          {story.blurb}
+          {withName(story.blurb, hero.name.trim() || 'your child')}
         </Text>
 
         <Stack gap="2">
@@ -507,7 +508,7 @@ function Ending({
               ↺ Read again
             </Button>
           ) : null}
-          <Link href="/library" asChild>
+          <Link href="/library" replace asChild>
             <Button tone="accent" size="lg">
               📚 Back to the shelf
             </Button>

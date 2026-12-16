@@ -16,19 +16,25 @@ import stars07 from '@/assets/books/night-the-stars-fell-down/page-07.webp';
 import stars08 from '@/assets/books/night-the-stars-fell-down/page-08.webp';
 import stars09 from '@/assets/books/night-the-stars-fell-down/page-09.webp';
 import stars10 from '@/assets/books/night-the-stars-fell-down/page-10.webp';
-import type { StarterStory } from '@/stories/starter';
+import { placeholderScene, placeholderSticker } from '@/stories/covers';
+import { starterStories, type StarterStory } from '@/stories/starter';
 import collectedClouds from '@/stories/starter/collected-clouds';
 import nightTheStarsFellDown from '@/stories/starter/night-the-stars-fell-down';
 
-/** A starter story with a painted picture for every page, ready to read in the app. */
+/** A starter story with a picture for every page, ready to read in the app. */
 export interface Book {
   readonly story: StarterStory;
   /** One picture per page, in page order; the first is the cover. */
   readonly pictures: readonly number[];
+  /**
+   * For a book whose pages are not painted yet: the picture sticker shown on
+   * its cover, over its genre's soft scene.
+   */
+  readonly sticker?: string;
 }
 
 /**
- * The books a child can open today. Pictures are painted in Google Flow in
+ * The books with their own painted pages. Pictures are painted in Google Flow in
  * each book's own style, then shrunk to web size into `assets/books/<id>/`.
  */
 export const books: readonly Book[] = [
@@ -67,6 +73,27 @@ export const clockFaces: ReadonlyMap<number, ClockFace> = new Map([
   [stars10, { x: 0.7, y: 0.39, radius: 0.085 }],
 ]);
 
+/**
+ * A story read before its pages are painted: every page shows its genre's
+ * soft scene, which drifts and twinkles like a painting.
+ */
+export function plainBook(story: StarterStory): Book {
+  const scene = placeholderScene(story);
+  return {
+    story,
+    pictures: story.scenes.map(() => scene),
+    sticker: placeholderSticker(story),
+  };
+}
+
+const painted = new Set(books.map((book) => book.story.id));
+
+/** Every book on the shelf: the painted ones first, then the rest in library order. */
+export const allBooks: readonly Book[] = [
+  ...books,
+  ...starterStories.filter((story) => !painted.has(story.id)).map(plainBook),
+];
+
 export function findBook(id: unknown): Book | undefined {
-  return books.find((book) => book.story.id === id);
+  return allBooks.find((book) => book.story.id === id);
 }
