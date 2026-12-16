@@ -5751,6 +5751,18 @@ __metadata:
   languageName: node
   linkType: hard
 
+"expo-audio@npm:~58.0.12":
+  version: 58.0.12
+  resolution: "expo-audio@npm:58.0.12"
+  peerDependencies:
+    expo: "*"
+    expo-asset: "*"
+    react: "*"
+    react-native: "*"
+  checksum: 10c0/c1ffbe74fd80d752678b66ad8196c951e4ced452dd5f8d8d6e2885d083ae573075b5aa123feee5d5f18a78a576d4aaa8e55ab874c4ae4f54962025cdba7cf618
+  languageName: node
+  linkType: hard
+
 "expo-constants@npm:~58.0.16":
   version: 58.0.16
   resolution: "expo-constants@npm:58.0.16"
@@ -8324,6 +8336,7 @@ __metadata:
     eslint-config-expo: "npm:^58.0.4"
     eslint-config-prettier: "npm:^10.1.9"
     expo: "npm:~58.1.1"
+    expo-audio: "npm:~58.0.12"
     expo-constants: "npm:~58.0.16"
     expo-font: "npm:~58.0.12"
     expo-image: "npm:~58.0.19"

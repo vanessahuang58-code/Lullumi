@@ -42,6 +42,11 @@ export function Home() {
               📚 My library
             </Button>
           </Link>
+          <Link href="/arcade" asChild>
+            <Button tone="accent" variant="soft" size="lg">
+              🕹️ Star Arcade
+            </Button>
+          </Link>
         </Inline>
 
         <Stack gap="3">
