@@ -113,6 +113,7 @@ import mapThatDrewItself from './map-that-drew-itself';
 import mermaidWhoLostHerVoice from './mermaid-who-lost-her-voice';
 import mirrorThatLaughed from './mirror-that-laughed';
 import mistakeMuseum from './mistake-museum';
+import monsterTruckAfraidOfMud from './monster-truck-afraid-of-mud';
 import moonGardenTeaParty from './moon-garden-tea-party';
 import moonWhoLostHerSlippers from './moon-who-lost-her-slippers';
 import mooncakeAndTheJadeRabbit from './mooncake-and-the-jade-rabbit';
@@ -409,6 +410,7 @@ export const starterStories: readonly StarterStory[] = [
   rocketThatForgotHowToLand,
   robotWhoLearnedToSaySorry,
   dinosaurWhoBurpedRainbows,
+  monsterTruckAfraidOfMud,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
