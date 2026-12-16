@@ -76,6 +76,7 @@ import goatWhoAteTheMayorsHat from './goat-who-ate-the-mayors-hat';
 import goldfishAndTheSevenS from './goldfish-and-the-seven-s';
 import goldilocksAndTheThreeMoonBears from './goldilocks-and-the-three-moon-bears';
 import goodnightQuilt from './goodnight-quilt';
+import greatAfikomanHideAndSeek from './great-afikoman-hide-and-seek';
 import greatDinosaurFossilHunt from './great-dinosaur-fossil-hunt';
 import greatGalaxyBubble from './great-galaxy-bubble';
 import greatJellyWobble from './great-jelly-wobble';
@@ -517,6 +518,7 @@ export const starterStories: readonly StarterStory[] = [
   lostSlipperInTheMarket,
   kinaraCandleThatWentMissing,
   ohNoWheresMyDreidel,
+  greatAfikomanHideAndSeek,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
