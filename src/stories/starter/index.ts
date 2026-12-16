@@ -112,6 +112,7 @@ import seedWhoWasScaredToGrow from './seed-who-was-scared-to-grow';
 import sheepWhoWouldntBeCounted from './sheep-who-wouldnt-be-counted';
 import shoppingCartThatWouldntStop from './shopping-cart-that-wouldnt-stop';
 import sleepySnowGlobe from './sleepy-snow-globe';
+import slothWhoWasToldToHurry from './sloth-who-was-told-to-hurry';
 import slowestBoatInTheWorld from './slowest-boat-in-the-world';
 import snowmanWhoWantedToSeeSummer from './snowman-who-wanted-to-see-summer';
 import sockMonsterWhoWantedAPair from './sock-monster-who-wanted-a-pair';
@@ -277,6 +278,7 @@ export const starterStories: readonly StarterStory[] = [
   hippoAndTheGreenFrogFeeling,
   giggleThatWouldntStop,
   bestFriendWhoMovedToTheMoon,
+  slothWhoWasToldToHurry,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
