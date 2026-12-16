@@ -43,6 +43,7 @@ import diggerWhoDugToTheOtherSide from './digger-who-dug-to-the-other-side';
 import dinosaurUnderTheBed from './dinosaur-under-the-bed';
 import dinosaurWhoAteTheHomework from './dinosaur-who-ate-the-homework';
 import dinosaurWhoBurpedRainbows from './dinosaur-who-burped-rainbows';
+import dragonWhoOnlyBlewBubbles from './dragon-who-only-blew-bubbles';
 import dragonWhoSnoredTooLoud from './dragon-who-snored-too-loud';
 import dreamBoatOnTheMilkyWay from './dream-boat-on-the-milky-way';
 import dreidelThatSpunTooLong from './dreidel-that-spun-too-long';
@@ -421,6 +422,7 @@ export const starterStories: readonly StarterStory[] = [
   alienWhoCameForPizza,
   diggerWhoDugToTheOtherSide,
   soccerBallThatWouldntGoIn,
+  dragonWhoOnlyBlewBubbles,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
