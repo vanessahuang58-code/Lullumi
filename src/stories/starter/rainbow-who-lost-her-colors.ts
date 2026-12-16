@@ -145,17 +145,17 @@ export default {
     },
     {
       afterPage: 8,
-      ask: 'Where should {name} look for purple first: under the bridge, or up in the clouds?',
+      ask: 'Where should {name} look for purple one last time: under the bridge, or up in the clouds?',
       options: [
         {
           icon: '🌉',
           label: 'Under the bridge',
-          line: '{name} peeks under the bridge. Only a sleepy troll-shaped rock. No purple.',
+          line: '{name} peeks under the bridge one more time. Only a sleepy troll-shaped rock. No purple.',
         },
         {
           icon: '☁️',
           label: 'Up in the clouds',
-          line: '{name} peeks up into the clouds from the top of the ladder. Only fluff. No purple.',
+          line: '{name} peeks up into the clouds one more time from the top of the ladder. Only fluff. No purple.',
         },
       ],
     },
