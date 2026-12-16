@@ -108,6 +108,7 @@ import jackAndTheStarstalk from './jack-and-the-starstalk';
 import journeyOfARaindrop from './journey-of-a-raindrop';
 import jungleDrumMystery from './jungle-drum-mystery';
 import kaguyaTheMoonPrincess from './kaguya-the-moon-princess';
+import kenteClothPatternPuzzle from './kente-cloth-pattern-puzzle';
 import kinaraCandleThatWentMissing from './kinara-candle-that-went-missing';
 import kindnessValentines from './kindness-valentines';
 import kingdomInsideARaindrop from './kingdom-inside-a-raindrop';
@@ -521,6 +522,7 @@ export const starterStories: readonly StarterStory[] = [
   ohNoWheresMyDreidel,
   greatAfikomanHideAndSeek,
   hutWithARoofOfStars,
+  kenteClothPatternPuzzle,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
