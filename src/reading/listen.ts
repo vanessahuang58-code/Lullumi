@@ -14,6 +14,11 @@ export interface ListenHandlers {
   readonly onEnd: (failed: boolean) => void;
 }
 
+/** Whether this device has on-device listening at all; `hearingSupport` gives the full answer. */
+export function mightHear(): boolean {
+  return false;
+}
+
 export async function hearingSupport(): Promise<Hearing> {
   return 'unavailable';
 }

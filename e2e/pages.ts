@@ -5,5 +5,10 @@ export const pages = [
   'read',
   'read?book=night-the-stars-fell-down',
   'words',
+  'arcade',
+  'play',
+  'play?game=sound-pop',
+  'play?game=sentence-builder',
+  'play?game=meaning-match',
   '+not-found',
 ] as const;
