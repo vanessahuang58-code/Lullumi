@@ -128,6 +128,7 @@ import pumpkinWhoWantedToGlow from './pumpkin-who-wanted-to-glow';
 import puzzlePieceWhoDidntFit from './puzzle-piece-who-didnt-fit';
 import rainbowWhoLostHerColors from './rainbow-who-lost-her-colors';
 import rainyDayPuddleParade from './rainy-day-puddle-parade';
+import rapunzelAndTheCometTower from './rapunzel-and-the-comet-tower';
 import reindeerAfraidOfHeights from './reindeer-afraid-of-heights';
 import robotWhoCouldntFollowInstructions from './robot-who-couldnt-follow-instructions';
 import sandcastleThatWantedToSwim from './sandcastle-that-wanted-to-swim';
@@ -353,6 +354,7 @@ export const starterStories: readonly StarterStory[] = [
   tinyPlanetCouldntSleep,
   greatGalaxyBubble,
   starQueenAndTheFrozenGarden,
+  rapunzelAndTheCometTower,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
