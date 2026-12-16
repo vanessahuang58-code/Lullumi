@@ -28,6 +28,7 @@ import { themes } from '@/theme/themes';
 import { Page } from '@/ui/Page';
 
 import type { Book } from './books';
+import { keepUnscrolled } from './keepUnscrolled';
 import { MovingPicture } from './MovingPicture';
 import {
   getBookmark,
@@ -194,9 +195,7 @@ function BookFlow({ book, night }: { readonly book: Book; readonly night: boolea
   return (
     <Surface elevation="flat" radius="none" style={styles.fill}>
       <Pager.Root
-        // A new page joins once a question is answered. Start a fresh pager then: changing
-        // the pages while one is still sliding in can leave it stuck part-way off-screen.
-        key={shown.length}
+        ref={keepUnscrolled}
         value={String(current)}
         onValueChange={(value) => goTo(Number(value))}
         style={styles.fill}
