@@ -77,6 +77,7 @@ import hushGoesTheWheat from './hush-goes-the-wheat';
 import iceCreamThatFell from './ice-cream-that-fell';
 import insideTheBeehive from './inside-the-beehive';
 import islandThatWasATurtle from './island-that-was-a-turtle';
+import jackAndTheStarstalk from './jack-and-the-starstalk';
 import journeyOfARaindrop from './journey-of-a-raindrop';
 import jungleDrumMystery from './jungle-drum-mystery';
 import kindnessValentines from './kindness-valentines';
@@ -359,6 +360,7 @@ export const starterStories: readonly StarterStory[] = [
   rapunzelAndTheCometTower,
   briarRoseAndTheThirteenthPlate,
   beautyAndTheMoonBeast,
+  jackAndTheStarstalk,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
