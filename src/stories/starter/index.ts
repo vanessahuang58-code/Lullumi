@@ -167,6 +167,7 @@ import secretTunnelUnderTheGarden from './secret-tunnel-under-the-garden';
 import seedWhoWasScaredToGrow from './seed-who-was-scared-to-grow';
 import seedsThatHitchhike from './seeds-that-hitchhike';
 import sheepWhoWouldntBeCounted from './sheep-who-wouldnt-be-counted';
+import shoemakerAndTheStarElves from './shoemaker-and-the-star-elves';
 import shoppingCartThatWouldntStop from './shopping-cart-that-wouldnt-stop';
 import sidekickWhoSavedTheDay from './sidekick-who-saved-the-day';
 import sleepySnowGlobe from './sleepy-snow-globe';
@@ -435,6 +436,7 @@ export const starterStories: readonly StarterStory[] = [
   goldilocksAndTheThreeMoonBears,
   littleRedAndTheKindWolf,
   snowWhiteAndRoseRedOnTheSnowyMoon,
+  shoemakerAndTheStarElves,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
