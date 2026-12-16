@@ -86,6 +86,7 @@ function BookFlow({ book, night }: { readonly book: Book; readonly night: boolea
   function open(from: number, picks: readonly number[]) {
     void ctrl.fetch(saveReaderSettings, { ...hero, name: hero.name.trim() });
     setProgress({ picks, keptGoing: restAt >= 0 && from > restAt });
+    setReadSteps(new Set());
     setPlace({ at: 'step', step: from });
   }
 

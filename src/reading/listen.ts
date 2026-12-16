@@ -22,7 +22,14 @@ export async function prepareHearing(): Promise<boolean> {
   return false;
 }
 
-export function listen({ onEnd }: ListenHandlers): { readonly stop: () => void } {
-  onEnd(true);
-  return { stop: () => {} };
+/** A listener that is running: `stop` ends it and reports, `cancel` ends it silently. */
+export interface Listener {
+  readonly stop: () => void;
+  readonly cancel: () => void;
+}
+
+/** Starts listening. `onEnd` always comes later, never during this call. */
+export function listen({ onEnd }: ListenHandlers): Listener {
+  queueMicrotask(() => onEnd(true));
+  return { stop: () => {}, cancel: () => {} };
 }

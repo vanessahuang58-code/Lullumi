@@ -16,12 +16,16 @@ export function tokens(text: string): readonly Token[] {
     .map((part) => ({ text: part, word: plainWord(part) }));
 }
 
-/** The word in lower case with curly apostrophes made straight and punctuation dropped. */
+/**
+ * The word in lower case with curly apostrophes made straight and punctuation
+ * dropped. Letters of any language stay, so "Zoë" is "zoë"; a hyphenated word
+ * like "brand-new" becomes "brandnew".
+ */
 export function plainWord(text: string): string {
   return text
     .toLowerCase()
     .replaceAll('’', "'")
-    .replace(/[^a-z']/g, '')
+    .replace(/[^\p{L}\p{N}']/gu, '')
     .replace(/^'+|'+$/g, '');
 }
 

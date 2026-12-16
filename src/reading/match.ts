@@ -15,20 +15,35 @@ export const closeShare = 0.7;
  * "Arya") count, and words may be skipped or repeated.
  */
 export function heardWords(expected: readonly string[], transcript: string): readonly boolean[] {
-  const said = transcript.split(/\s+/).map(plainWord).filter(Boolean);
+  const said = transcript
+    .split(/[\s-]+/)
+    .map(plainWord)
+    .filter(Boolean)
+    .map((word) => numberWords[word] ?? word);
   let from = 0;
   return expected.map((word) => {
-    if (!word) return true;
     // Look a few words ahead, so a repeated or extra word doesn't lose the place.
     for (let at = from; at < Math.min(said.length, from + 4); at++) {
       if (sameWord(word, said[at]!)) {
         from = at + 1;
         return true;
       }
+      // "brand-new" on the page is often heard as "brand new".
+      if (at + 1 < said.length && sameWord(word, said[at]! + said[at + 1]!)) {
+        from = at + 2;
+        return true;
+      }
     }
     return false;
   });
 }
+
+/** Listeners often write small numbers as digits: "3" for "three". */
+const numberWords: Readonly<Record<string, string>> = Object.fromEntries(
+  'zero one two three four five six seven eight nine ten eleven twelve'
+    .split(' ')
+    .map((word, at) => [String(at), word]),
+);
 
 /** Whether a read passes at this level: a real try, most words, or every word. */
 export function passes(level: PassLevel, heard: readonly boolean[], transcript: string): boolean {
