@@ -9,6 +9,7 @@ import bookThatHatchedADragon from './book-that-hatched-a-dragon';
 import boredomBlob from './boredom-blob';
 import breakfastInBedSurprise from './breakfast-in-bed-surprise';
 import bubbleThatWouldntPop from './bubble-that-wouldnt-pop';
+import bubblegumBubbleRide from './bubblegum-bubble-ride';
 import butterflysBigChange from './butterflys-big-change';
 import camelAndTheMovingOasis from './camel-and-the-moving-oasis';
 import captainWhiskers from './captain-whiskers';
@@ -319,6 +320,7 @@ export const starterStories: readonly StarterStory[] = [
   popcornThatWouldntStopPopping,
   dayTheColorsGotMixedUp,
   pantsThatWouldntStopDancing,
+  bubblegumBubbleRide,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
