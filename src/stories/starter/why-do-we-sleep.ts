@@ -131,7 +131,7 @@ export default {
       ],
     },
     {
-      afterPage: 6,
+      afterPage: 8,
       ask: 'Which sleepy animal should {name} pretend to be: a one-legged flamingo, or a tree-hugging koala?',
       options: [
         {
