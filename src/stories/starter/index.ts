@@ -146,6 +146,7 @@ import rapunzelAndTheCometTower from './rapunzel-and-the-comet-tower';
 import reindeerAfraidOfHeights from './reindeer-afraid-of-heights';
 import robotDogWhoCouldntFetch from './robot-dog-who-couldnt-fetch';
 import robotWhoCouldntFollowInstructions from './robot-who-couldnt-follow-instructions';
+import robotWhoLearnedToSaySorry from './robot-who-learned-to-say-sorry';
 import robotWhoWantedToDance from './robot-who-wanted-to-dance';
 import rocketThatForgotHowToLand from './rocket-that-forgot-how-to-land';
 import sandcastleThatWantedToSwim from './sandcastle-that-wanted-to-swim';
@@ -405,6 +406,7 @@ export const starterStories: readonly StarterStory[] = [
   giantRobotAfraidOfMice,
   chompyTheRecyclingRobot,
   rocketThatForgotHowToLand,
+  robotWhoLearnedToSaySorry,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
