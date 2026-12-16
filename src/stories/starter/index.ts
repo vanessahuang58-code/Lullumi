@@ -16,6 +16,7 @@ import bubblegumBubbleRide from './bubblegum-bubble-ride';
 import butterflysBigChange from './butterflys-big-change';
 import camelAndTheMovingOasis from './camel-and-the-moving-oasis';
 import captainCozyAndTheWideAwakeTown from './captain-cozy-and-the-wide-awake-town';
+import captainTidyAndTheMessMonster from './captain-tidy-and-the-mess-monster';
 import captainWhiskers from './captain-whiskers';
 import cardboardRocket from './cardboard-rocket';
 import carnivalAfterMidnight from './carnival-after-midnight';
@@ -379,6 +380,7 @@ export const starterStories: readonly StarterStory[] = [
   heroSchoolTestDay,
   superSneeze,
   tiniestSuperhero,
+  captainTidyAndTheMessMonster,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
