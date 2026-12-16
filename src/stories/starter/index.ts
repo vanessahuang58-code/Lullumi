@@ -122,6 +122,7 @@ import starSeeds from './star-seeds';
 import starWhoCouldntFallAsleep from './star-who-couldnt-fall-asleep';
 import tallestTreeInTheWorld from './tallest-tree-in-the-world';
 import teapotWhoCouldntStopSinging from './teapot-who-couldnt-stop-singing';
+import thankYouEcho from './thank-you-echo';
 import thankYouFeast from './thank-you-feast';
 import tigerTooShyToRoar from './tiger-too-shy-to-roar';
 import tortoiseAndHare from './tortoise-and-hare';
@@ -285,6 +286,7 @@ export const starterStories: readonly StarterStory[] = [
   zebraWhoWantedSpots,
   squirrelsWhoFoughtOverAnAcorn,
   boredomBlob,
+  thankYouEcho,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
