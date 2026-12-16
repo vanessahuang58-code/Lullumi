@@ -155,6 +155,7 @@ import porcupineWhoWantedAHug from './porcupine-who-wanted-a-hug';
 import princessAndTheMoonPondFrog from './princess-and-the-moon-pond-frog';
 import princessAndTheStarPea from './princess-and-the-star-pea';
 import princessPoppysBakery from './princess-poppys-bakery';
+import princessWhoLovedMuddyBoots from './princess-who-loved-muddy-boots';
 import pumpkinWhoWantedToGlow from './pumpkin-who-wanted-to-glow';
 import puzzlePieceWhoDidntFit from './puzzle-piece-who-didnt-fit';
 import rainbowWhoLostHerColors from './rainbow-who-lost-her-colors';
@@ -463,6 +464,7 @@ export const starterStories: readonly StarterStory[] = [
   royalTeaPartyAndTheDragon,
   greatUnicornRainbowRace,
   toothFairysFirstNight,
+  princessWhoLovedMuddyBoots,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
