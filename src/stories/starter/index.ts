@@ -152,6 +152,7 @@ import teapotWhoCouldntStopSinging from './teapot-who-couldnt-stop-singing';
 import thankYouEcho from './thank-you-echo';
 import thankYouFeast from './thank-you-feast';
 import tigerTooShyToRoar from './tiger-too-shy-to-roar';
+import tinyPlanetCouldntSleep from './tiny-planet-couldnt-sleep';
 import toasterThatLaunchedBreakfast from './toaster-that-launched-breakfast';
 import tortoiseAndHare from './tortoise-and-hare';
 import toyTrainToToyboxKingdom from './toy-train-to-toybox-kingdom';
@@ -347,6 +348,7 @@ export const starterStories: readonly StarterStory[] = [
   nightBakery,
   giantCupcakeThatAteTheTown,
   nightTheStarsWentMissing,
+  tinyPlanetCouldntSleep,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
