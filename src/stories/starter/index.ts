@@ -169,6 +169,7 @@ import turtleWhoCarriedTheNight from './turtle-who-carried-the-night';
 import upsideDownDay from './upside-down-day';
 import vacuumThatAteTheLivingRoom from './vacuum-that-ate-the-living-room';
 import veryPoliteVolcano from './very-polite-volcano';
+import villainWhoStoleTheGiggles from './villain-who-stole-the-giggles';
 import wellOfTinyWishes from './well-of-tiny-wishes';
 import whaleWithTheHiccups from './whale-with-the-hiccups';
 import whyDoWeSleep from './why-do-we-sleep';
@@ -365,6 +366,7 @@ export const starterStories: readonly StarterStory[] = [
   jackAndTheStarstalk,
   princessAndTheMoonPondFrog,
   superheroesWhoCouldntAgree,
+  villainWhoStoleTheGiggles,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
