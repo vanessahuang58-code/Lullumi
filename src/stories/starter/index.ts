@@ -61,6 +61,7 @@ import holiColorCloud from './holi-color-cloud';
 import houseThatWhispered from './house-that-whispered';
 import hugMachine from './hug-machine';
 import iceCreamThatFell from './ice-cream-that-fell';
+import insideTheBeehive from './inside-the-beehive';
 import islandThatWasATurtle from './island-that-was-a-turtle';
 import jungleDrumMystery from './jungle-drum-mystery';
 import kindnessValentines from './kindness-valentines';
@@ -295,6 +296,7 @@ export const starterStories: readonly StarterStory[] = [
   hugMachine,
   nightLightWhoFeltForgotten,
   grumpyMorningHair,
+  insideTheBeehive,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
