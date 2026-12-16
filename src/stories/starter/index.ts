@@ -25,6 +25,7 @@ import cookieJarThatBurped from './cookie-jar-that-burped';
 import coralReefDay from './coral-reef-day';
 import crayonWhoColoredOutsideTheLines from './crayon-who-colored-outside-the-lines';
 import dayGravityTookANap from './day-gravity-took-a-nap';
+import dayTheColorsGotMixedUp from './day-the-colors-got-mixed-up';
 import dayTheShoesWalkedAway from './day-the-shoes-walked-away';
 import deepSeaTeacupSubmarine from './deep-sea-teacup-submarine';
 import dinosaurUnderTheBed from './dinosaur-under-the-bed';
@@ -315,6 +316,7 @@ export const starterStories: readonly StarterStory[] = [
   whyDoWeSleep,
   sandwichAsTallAsATower,
   popcornThatWouldntStopPopping,
+  dayTheColorsGotMixedUp,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
