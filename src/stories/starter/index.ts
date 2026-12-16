@@ -52,6 +52,7 @@ import halloweenCostumeCameAlive from './halloween-costume-came-alive';
 import hauntedHousePumpkinStreet from './haunted-house-pumpkin-street';
 import hedgehogWhoCarriedEverything from './hedgehog-who-carried-everything';
 import hiccupingHotAirBalloon from './hiccuping-hot-air-balloon';
+import hippoAndTheGreenFrogFeeling from './hippo-and-the-green-frog-feeling';
 import holiColorCloud from './holi-color-cloud';
 import houseThatWhispered from './house-that-whispered';
 import islandThatWasATurtle from './island-that-was-a-turtle';
@@ -271,6 +272,7 @@ export const starterStories: readonly StarterStory[] = [
   badgerAndTheBigMad,
   fireflyAfraidOfTheDark,
   puzzlePieceWhoDidntFit,
+  hippoAndTheGreenFrogFeeling,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
