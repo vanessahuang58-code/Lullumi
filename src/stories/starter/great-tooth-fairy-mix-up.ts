@@ -131,18 +131,18 @@ export default {
       ],
     },
     {
-      afterPage: 6,
-      ask: 'What should {name} do about Grandpa’s falling trousers: lend him a belt, or a long piece of string?',
+      afterPage: 5,
+      ask: 'What should sleepy {name} do while the fairy flutters about: stay snuggled up, or peek with one eye?',
       options: [
         {
-          icon: '🪢',
-          label: 'A piece of string',
-          line: '{name} ties Grandpa’s trousers up with string. “Very stylish,” he says. Meanwhile, at the zoo…',
+          icon: '😴',
+          label: 'Stay snuggled',
+          line: '{name} stays snuggled up, snug as a bug. Zzz. The fairy keeps fluttering.',
         },
         {
-          icon: '👖',
-          label: 'Lend a belt',
-          line: '{name} lends Grandpa a belt. It’s pink with ducks on. “Very stylish,” he says. Meanwhile, at the zoo…',
+          icon: '👁️',
+          label: 'Peek with one eye',
+          line: '{name} peeks with one eye and sees only a blur of sparkles. Then back to sleep.',
         },
       ],
     },
