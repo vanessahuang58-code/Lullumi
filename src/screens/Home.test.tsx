@@ -1,9 +1,22 @@
-import { describe, expect, it } from '@jest/globals';
-import { render, screen } from '@testing-library/react';
+import { describe, expect, it, jest } from '@jest/globals';
+import { fireEvent, render, screen } from '@testing-library/react';
 
+import { stories } from '@/stories/catalog';
 import { ThemeRoot } from '@/theme/ThemeRoot';
 
 import { Home } from './Home';
+
+// Enough bedtime books to pass the home page's cap of 8.
+jest.mock('@/stories/catalog', () => {
+  const actual = jest.requireActual<typeof import('@/stories/catalog')>('@/stories/catalog');
+  const bedtime = actual.stories.find((s) => s.mood === 'bedtime')!;
+  const extra = Array.from({ length: 10 }, (_, i) => ({
+    ...bedtime,
+    id: `extra-${i}`,
+    title: `Extra bedtime ${i}`,
+  }));
+  return { ...actual, stories: [...actual.stories, ...extra] };
+});
 
 function renderHome() {
   render(
@@ -17,7 +30,7 @@ describe('Home', () => {
   it('shows the brand and what Lullumi is for', () => {
     renderHome();
     expect(screen.getByRole('heading', { level: 1, name: 'Lullumi' })).toBeTruthy();
-    expect(screen.getByText('Stories where your child is the hero.')).toBeTruthy();
+    expect(screen.getByText(/where your child is the hero/)).toBeTruthy();
   });
 
   it('keeps the story maker disabled until it is built', () => {
@@ -27,10 +40,28 @@ describe('Home', () => {
     );
   });
 
-  it('offers both kinds of story and a peek at the shelf', () => {
+  it('offers two vibes and shows stories only once one is picked', () => {
     renderHome();
-    expect(screen.getByRole('heading', { level: 3, name: /Bedtime/ })).toBeTruthy();
-    expect(screen.getByRole('heading', { level: 3, name: /Daytime/ })).toBeTruthy();
-    expect(screen.getAllByRole('img', { name: /^Cover of / })).toHaveLength(4);
+    expect(screen.getByRole('heading', { level: 3, name: 'Time for bed' })).toBeTruthy();
+    expect(screen.getByRole('heading', { level: 3, name: 'Time for adventure' })).toBeTruthy();
+    expect(screen.queryAllByRole('img', { name: /^Cover of / })).toHaveLength(0);
+
+    fireEvent.click(screen.getByRole('radio', { name: /Time for bed/ }));
+    expect(stories.filter((s) => s.mood === 'bedtime').length).toBeGreaterThan(8);
+    expect(screen.getAllByRole('img', { name: /^Cover of / })).toHaveLength(8);
+    expect(screen.getByRole('radio', { name: /Time for bed/ }).getAttribute('aria-checked')).toBe(
+      'true',
+    );
+
+    // Tapping the picked time again keeps it picked.
+    fireEvent.click(screen.getByRole('radio', { name: /Time for bed/ }));
+    expect(screen.getByRole('radio', { name: /Time for bed/ }).getAttribute('aria-checked')).toBe(
+      'true',
+    );
+
+    fireEvent.click(screen.getByRole('radio', { name: /Time for adventure/ }));
+    expect(screen.getAllByRole('img', { name: /^Cover of / })).toHaveLength(
+      stories.filter((s) => s.mood === 'daytime').length,
+    );
   });
 });

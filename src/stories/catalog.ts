@@ -60,24 +60,24 @@ export function shelfOf(story: Story): ShelfName {
 interface MoodInfo {
   readonly label: string;
   readonly icon: string;
+  /** How the home page offers this kind, as a feeling rather than a time of day. */
+  readonly vibe: string;
   /** What this kind of story feels like, in one line. */
   readonly feel: string;
-  /** A cover that shows the kind at a glance. */
-  readonly cover: number;
 }
 
 export const moods: Readonly<Record<Mood, MoodInfo>> = {
   bedtime: {
     label: 'Bedtime',
     icon: '🌙',
+    vibe: 'Time for bed',
     feel: 'Slow and cozy, ending with goodnight.',
-    cover: sleepyStar,
   },
   daytime: {
     label: 'Daytime',
     icon: '☀️',
+    vibe: 'Time for adventure',
     feel: 'Playful adventures full of choices.',
-    cover: kite,
   },
 };
 
