@@ -15,6 +15,7 @@ import bubbleThatWouldntPop from './bubble-that-wouldnt-pop';
 import bubblegumBubbleRide from './bubblegum-bubble-ride';
 import butterflysBigChange from './butterflys-big-change';
 import camelAndTheMovingOasis from './camel-and-the-moving-oasis';
+import captainBubbleWrap from './captain-bubble-wrap';
 import captainCozyAndTheWideAwakeTown from './captain-cozy-and-the-wide-awake-town';
 import captainTidyAndTheMessMonster from './captain-tidy-and-the-mess-monster';
 import captainWhiskers from './captain-whiskers';
@@ -389,6 +390,7 @@ export const starterStories: readonly StarterStory[] = [
   superheroAfraidOfTheDark,
   greatRescueRace,
   superPetsForADay,
+  captainBubbleWrap,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
