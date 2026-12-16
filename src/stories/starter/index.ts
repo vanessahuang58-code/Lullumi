@@ -126,6 +126,7 @@ import littlestFairyBallerina from './littlest-fairy-ballerina';
 import littlestRiderAtNaadam from './littlest-rider-at-naadam';
 import lostBabyPenguin from './lost-baby-penguin';
 import lostCityOfTheAnts from './lost-city-of-the-ants';
+import lostSlipperInTheMarket from './lost-slipper-in-the-market';
 import lullabyGarden from './lullaby-garden';
 import lumiAndTheLostSuperGlow from './lumi-and-the-lost-super-glow';
 import lunaAndTheMissingEcho from './luna-and-the-missing-echo';
@@ -511,6 +512,7 @@ export const starterStories: readonly StarterStory[] = [
   rakhiThatRolledAway,
   goldfishAndTheSevenS,
   dayTheChildrenRanTheCountry,
+  lostSlipperInTheMarket,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
