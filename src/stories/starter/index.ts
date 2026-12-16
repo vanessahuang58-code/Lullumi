@@ -95,6 +95,7 @@ import heroSchoolTestDay from './hero-school-test-day';
 import hiccupingHotAirBalloon from './hiccuping-hot-air-balloon';
 import hippoAndTheGreenFrogFeeling from './hippo-and-the-green-frog-feeling';
 import holiColorCloud from './holi-color-cloud';
+import houseThatWantedPatterns from './house-that-wanted-patterns';
 import houseThatWhispered from './house-that-whispered';
 import howAnimalsTalk from './how-animals-talk';
 import hugMachine from './hug-machine';
@@ -527,6 +528,7 @@ export const starterStories: readonly StarterStory[] = [
   kenteClothPatternPuzzle,
   yamTooBigToCarry,
   yellowFlowersOfNewYear,
+  houseThatWantedPatterns,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
