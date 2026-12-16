@@ -159,6 +159,7 @@ import robotWhoCouldntFollowInstructions from './robot-who-couldnt-follow-instru
 import robotWhoLearnedToSaySorry from './robot-who-learned-to-say-sorry';
 import robotWhoWantedToDance from './robot-who-wanted-to-dance';
 import rocketThatForgotHowToLand from './rocket-that-forgot-how-to-land';
+import rumpelstiltskinAndTheStardustWheel from './rumpelstiltskin-and-the-stardust-wheel';
 import sandcastleThatWantedToSwim from './sandcastle-that-wanted-to-swim';
 import sandwichAsTallAsATower from './sandwich-as-tall-as-a-tower';
 import seashellThatHeldTheSea from './seashell-that-held-the-sea';
@@ -437,6 +438,7 @@ export const starterStories: readonly StarterStory[] = [
   littleRedAndTheKindWolf,
   snowWhiteAndRoseRedOnTheSnowyMoon,
   shoemakerAndTheStarElves,
+  rumpelstiltskinAndTheStardustWheel,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
