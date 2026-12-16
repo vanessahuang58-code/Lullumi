@@ -58,6 +58,7 @@ import hiccupingHotAirBalloon from './hiccuping-hot-air-balloon';
 import hippoAndTheGreenFrogFeeling from './hippo-and-the-green-frog-feeling';
 import holiColorCloud from './holi-color-cloud';
 import houseThatWhispered from './house-that-whispered';
+import iceCreamThatFell from './ice-cream-that-fell';
 import islandThatWasATurtle from './island-that-was-a-turtle';
 import jungleDrumMystery from './jungle-drum-mystery';
 import kindnessValentines from './kindness-valentines';
@@ -287,6 +288,7 @@ export const starterStories: readonly StarterStory[] = [
   squirrelsWhoFoughtOverAnAcorn,
   boredomBlob,
   thankYouEcho,
+  iceCreamThatFell,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
