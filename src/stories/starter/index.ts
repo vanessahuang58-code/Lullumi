@@ -1,3 +1,4 @@
+import alienWhoCameForPizza from './alien-who-came-for-pizza';
 import badgerAndTheBigMad from './badger-and-the-big-mad';
 import bearWhoCouldntHibernate from './bear-who-couldnt-hibernate';
 import bearWhoWouldntShareTheSwing from './bear-who-wouldnt-share-the-swing';
@@ -415,6 +416,7 @@ export const starterStories: readonly StarterStory[] = [
   monsterTruckAfraidOfMud,
   pirateWhoCouldntSayArrr,
   ninjaWhoWasTooLoud,
+  alienWhoCameForPizza,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
