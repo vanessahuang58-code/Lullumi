@@ -1,6 +1,7 @@
 import { describe, expect, it } from '@jest/globals';
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 
+import { stories } from '@/stories/catalog';
 import { ThemeRoot } from '@/theme/ThemeRoot';
 
 import { Home } from './Home';
@@ -17,7 +18,7 @@ describe('Home', () => {
   it('shows the brand and what Lullumi is for', () => {
     renderHome();
     expect(screen.getByRole('heading', { level: 1, name: 'Lullumi' })).toBeTruthy();
-    expect(screen.getByText('Stories where your child is the hero.')).toBeTruthy();
+    expect(screen.getByText(/where your child is the hero/)).toBeTruthy();
   });
 
   it('keeps the story maker disabled until it is built', () => {
@@ -27,10 +28,20 @@ describe('Home', () => {
     );
   });
 
-  it('offers both kinds of story and a peek at the shelf', () => {
+  it('offers two vibes and shows stories only once one is picked', () => {
     renderHome();
-    expect(screen.getByRole('heading', { level: 3, name: /Bedtime/ })).toBeTruthy();
-    expect(screen.getByRole('heading', { level: 3, name: /Daytime/ })).toBeTruthy();
-    expect(screen.getAllByRole('img', { name: /^Cover of / })).toHaveLength(4);
+    expect(screen.getByRole('heading', { level: 3, name: 'Time for bed' })).toBeTruthy();
+    expect(screen.getByRole('heading', { level: 3, name: 'Time for adventure' })).toBeTruthy();
+    expect(screen.queryAllByRole('img', { name: /^Cover of / })).toHaveLength(0);
+
+    fireEvent.click(screen.getByRole('radio', { name: /Time for bed/ }));
+    const covers = screen.getAllByRole('img', { name: /^Cover of / });
+    expect(covers).toHaveLength(stories.filter((s) => s.mood === 'bedtime').length);
+    expect(screen.getByRole('radio', { name: /Time for bed/ }).getAttribute('aria-checked')).toBe(
+      'true',
+    );
+
+    fireEvent.click(screen.getByRole('radio', { name: /Time for bed/ }));
+    expect(screen.queryAllByRole('img', { name: /^Cover of / })).toHaveLength(0);
   });
 });
