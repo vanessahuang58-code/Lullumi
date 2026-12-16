@@ -77,7 +77,7 @@ export const clockFaces: ReadonlyMap<number, ClockFace> = new Map([
  * A story read before its pages are painted: every page shows its genre's
  * soft scene, which drifts and twinkles like a painting.
  */
-export function plainBook(story: StarterStory): Book {
+function plainBook(story: StarterStory): Book {
   const scene = placeholderScene(story);
   return {
     story,

@@ -33,6 +33,23 @@ describe('Library', () => {
     expect(screen.getByRole('radio', { name: /All/ }).getAttribute('aria-checked')).toBe('true');
   });
 
+  it('puts each story on its genre shelf, and the first stories on Lullumi Favorites', () => {
+    renderLibrary();
+    expect(screen.getByRole('heading', { level: 2, name: 'Lullumi Favorites' })).toBeTruthy();
+    expect(
+      screen.getByRole('heading', { level: 2, name: 'Celebrations Around the World' }),
+    ).toBeTruthy();
+    const celebrations = stories.filter((s) => s.genre === 'cultures');
+    expect(celebrations.length).toBeGreaterThan(0);
+    expect(
+      screen.getByLabelText(`Celebrations Around the World, ${celebrations.length} stories`),
+    ).toBeTruthy();
+  });
+
+  it('starts every shelf blurb with a capital letter', () => {
+    for (const story of stories) expect(story.blurb?.[0]).toBe(story.blurb?.[0]?.toUpperCase());
+  });
+
   it('shows only bedtime stories when asked', () => {
     renderLibrary('bedtime');
     const bedtime = stories.filter((s) => s.mood === 'bedtime');

@@ -103,7 +103,7 @@ export default {
   genre: 'fairytales',
   source: { tale: 'The Snow Queen', origin: 'Hans Christian Andersen, Denmark, 1844' },
   blurb:
-    'A frosty speck makes Tobin grumpy and the lonely Star Queen whisks him away, so {name}, Lumi and his best friend Wren ride a starlight reindeer to bring him home.',
+    'A frosty speck makes Tobin grumpy and the lonely Star Queen whisks him away, so {name}, Lumi and Tobin’s best friend Wren ride a starlight reindeer to bring him home.',
   lesson:
     'A warm heart melts the coldest frost, and friends are something you ask for, never something you take.',
   artStyle:
