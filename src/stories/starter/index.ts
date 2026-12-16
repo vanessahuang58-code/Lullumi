@@ -74,6 +74,7 @@ import greatJellyWobble from './great-jelly-wobble';
 import greatRescueRace from './great-rescue-race';
 import greatSpaghettiEscape from './great-spaghetti-escape';
 import greatToothFairyMixUp from './great-tooth-fairy-mix-up';
+import greatUnicornRainbowRace from './great-unicorn-rainbow-race';
 import grumpyMorningHair from './grumpy-morning-hair';
 import grumpyStormInDreamsTeacup from './grumpy-storm-in-dreams-teacup';
 import haircutThatGrewAGarden from './haircut-that-grew-a-garden';
@@ -459,6 +460,7 @@ export const starterStories: readonly StarterStory[] = [
   mermaidSleepover,
   princessPoppysBakery,
   royalTeaPartyAndTheDragon,
+  greatUnicornRainbowRace,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
