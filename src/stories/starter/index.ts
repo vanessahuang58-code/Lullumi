@@ -1,3 +1,4 @@
+import badgerAndTheBigMad from './badger-and-the-big-mad';
 import bearWhoCouldntHibernate from './bear-who-couldnt-hibernate';
 import bearWhoWouldntShareTheSwing from './bear-who-wouldnt-share-the-swing';
 import birthdayBalloonThatGrew from './birthday-balloon-that-grew';
@@ -265,6 +266,7 @@ export const starterStories: readonly StarterStory[] = [
   mistakeMuseum,
   chameleonWhoFeltEveryColor,
   worryMonsterWhoAteTheWhatIfs,
+  badgerAndTheBigMad,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
