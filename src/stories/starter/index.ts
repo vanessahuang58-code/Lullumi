@@ -116,6 +116,7 @@ import rainyDayPuddleParade from './rainy-day-puddle-parade';
 import reindeerAfraidOfHeights from './reindeer-afraid-of-heights';
 import robotWhoCouldntFollowInstructions from './robot-who-couldnt-follow-instructions';
 import sandcastleThatWantedToSwim from './sandcastle-that-wanted-to-swim';
+import sandwichAsTallAsATower from './sandwich-as-tall-as-a-tower';
 import seashellThatHeldTheSea from './seashell-that-held-the-sea';
 import secretGardenKingdom from './secret-garden-kingdom';
 import secretTunnelUnderTheGarden from './secret-tunnel-under-the-garden';
@@ -311,6 +312,7 @@ export const starterStories: readonly StarterStory[] = [
   seedsThatHitchhike,
   howAnimalsTalk,
   whyDoWeSleep,
+  sandwichAsTallAsATower,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
