@@ -6,6 +6,7 @@ import birthdayBalloonThatGrew from './birthday-balloon-that-grew';
 import birthdayCakeThatRanAway from './birthday-cake-that-ran-away';
 import blanketMadeOfNightSky from './blanket-made-of-night-sky';
 import bookThatHatchedADragon from './book-that-hatched-a-dragon';
+import boredomBlob from './boredom-blob';
 import breakfastInBedSurprise from './breakfast-in-bed-surprise';
 import bubbleThatWouldntPop from './bubble-that-wouldnt-pop';
 import camelAndTheMovingOasis from './camel-and-the-moving-oasis';
@@ -283,6 +284,7 @@ export const starterStories: readonly StarterStory[] = [
   slothWhoWasToldToHurry,
   zebraWhoWantedSpots,
   squirrelsWhoFoughtOverAnAcorn,
+  boredomBlob,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
