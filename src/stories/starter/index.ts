@@ -254,6 +254,7 @@ import windWhoCollectedWhistles from './wind-who-collected-whistles';
 import wizardsRunawayHat from './wizards-runaway-hat';
 import wonkyTheBackwardsRobot from './wonky-the-backwards-robot';
 import worryMonsterWhoAteTheWhatIfs from './worry-monster-who-ate-the-what-ifs';
+import yamTooBigToCarry from './yam-too-big-to-carry';
 import zebraWhoWantedSpots from './zebra-who-wanted-spots';
 import type { AgeGroup, ReadingLevel, StarterStory } from './types';
 
@@ -523,6 +524,7 @@ export const starterStories: readonly StarterStory[] = [
   greatAfikomanHideAndSeek,
   hutWithARoofOfStars,
   kenteClothPatternPuzzle,
+  yamTooBigToCarry,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
