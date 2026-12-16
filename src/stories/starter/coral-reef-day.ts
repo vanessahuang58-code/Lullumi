@@ -131,7 +131,7 @@ export default {
       ],
     },
     {
-      afterPage: 6,
+      afterPage: 7,
       ask: 'What should {name} try to spot next: the octopus’s eyes, or its curly arms?',
       options: [
         {
