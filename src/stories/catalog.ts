@@ -21,6 +21,11 @@ export interface Story {
   readonly blurb?: string;
 }
 
+/** Uppercases the first letter, so a blurb that opens with "your child" starts a sentence. */
+function capitalizeFirst(text: string): string {
+  return text.charAt(0).toUpperCase() + text.slice(1);
+}
+
 /**
  * The stories on the shelf, every one ready to read: the painted books first,
  * then the starter library. Until the story maker saves the family's own
@@ -35,13 +40,8 @@ export const stories: readonly Story[] = allBooks.map(({ story, pictures, sticke
   cover: pictures[0]!,
   ...(sticker ? { sticker } : {}),
   // The shelf is for grown-ups choosing, before a hero is named.
-  blurb: sentenceCase(withName(story.blurb, 'your child')),
+  blurb: capitalizeFirst(withName(story.blurb, 'your child')),
 }));
-
-/** Capitalizes the first letter, for a blurb that opens with the child's name. */
-function sentenceCase(text: string): string {
-  return text.charAt(0).toUpperCase() + text.slice(1);
-}
 
 /** A shelf row: a genre's books, or the first stories, which have no genre. */
 export type ShelfName = Genre | 'favorites';

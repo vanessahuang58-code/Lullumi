@@ -27,8 +27,7 @@ const styles = StyleSheet.create({
     position: 'absolute',
     alignItems: 'center',
     justifyContent: 'center',
-    // Moonlight cream at 85%.
-    backgroundColor: `${brand.moonlight}d9`,
+    backgroundColor: brand.moonlightSoft,
     boxShadow: `0 0 18px 4px ${brand.starGlow}`,
   },
   sm: { right: 10, bottom: 10, width: 52, height: 52, borderRadius: 26 },
