@@ -3,7 +3,7 @@ import type { PageTexts, StarterStory } from './types';
 /** Ages 2-3 at the simplest level. */
 const step1: PageTexts = [
   'A big balloon!',
-  'Up, up, up!',
+  'Up, up, up! A tiny Ferris wheel!',
   'A fizzy cloud!',
   'HIC! Up!',
   'HIC! Sideways!',
@@ -19,7 +19,7 @@ const step1: PageTexts = [
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
   '{name} rides a hot-air balloon!',
-  'It floats up over the fair.',
+  'It floats up over the fair and the tiny Ferris wheel.',
   'They fly through a fizzy pink cloud.',
   'HIC! The balloon hiccups up!',
   'HIC! It jumps sideways!',
@@ -35,7 +35,7 @@ const step2: PageTexts = [
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
 const step3: PageTexts = [
   'At the fair, {name}, Lumi and Dream ride a stripy hot-air balloon called Bessie.',
-  'Captain Puff the badger lights the burner. Whoosh! Up they float, over the fair.',
+  'Captain Puff the badger lights the burner. Whoosh! Up they float, over the fair and its tiny Ferris wheel.',
   'Then they float through a pink cloud that smells like fizzy soda. Gulp!',
   'HIC! The balloon jumps up high. “Oh dear,” says Captain Puff. “Hiccups!”',
   'HIC! Sideways! HIC! Backwards! Everyone holds on tight.',

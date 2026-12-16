@@ -129,7 +129,7 @@ export default {
         "The baby dinosaur dashes outside and hugs Mama's enormous leg. {name} tells the teacher the whole true story, even the messy parts, then draws new homework: the happy dinosaur family. It gets a shiny gold star.",
       ],
       harder: [
-        '{name} finishes the homework and holds it up proudly. It took the whole evening! Pop! The toy box lid flies open, and out leaps a tiny green dinosaur with stubby arms and an enormous grin. Chomp! The homework vanishes in a single, crunchy bite.',
+        '{name} finishes the homework and holds it up proudly. It took ages! Pop! The toy box lid flies open, and out leaps a tiny green dinosaur with stubby arms and an enormous grin. Chomp! The homework vanishes in a single, crunchy bite.',
         '“Wow, a real live dinosaur!” {name} gasps. At first, it seems like the most amazing thing that has ever happened. But the dinosaur is still hungry. In the kitchen, it gobbles the toast, slurps the cereal and licks the bowl until it squeaks.',
         "Next, it gnaws on the backpack strap, shreds Dad's newspaper into confetti, and burps out a tiny blizzard of paper snow. Then it sniffs the dog's fluffy tail with great curiosity. Woof! The dog bolts out of the room like a furry rocket.",
         '“Oh no, what a disaster!” {name} scoops the dinosaur into the laundry basket, piles socks on top, and tiptoes past the grown-ups. Everything seems perfectly normal, apart from the green tail wagging cheerfully out of the socks.',
@@ -139,7 +139,7 @@ export default {
         "The baby dinosaur dashes outside and wraps its arms around Mama's enormous leg. {name} tells the teacher the whole true story, even the messiest parts, and then draws brand-new homework: a portrait of the happy dinosaur family. The teacher laughs and awards it a shiny gold star.",
       ],
       challenging: [
-        '{name} finishes the homework and holds it up proudly. It took the entire evening, and every answer is neat! Pop! The toy box lid flies open, and out leaps a tiny green dinosaur with stubby arms, curious eyes and an enormous grin. Chomp! The homework vanishes in a single, crunchy bite.',
+        '{name} finishes the homework and holds it up proudly. It took ages, and every answer is neat! Pop! The toy box lid flies open, and out leaps a tiny green dinosaur with stubby arms, curious eyes and an enormous grin. Chomp! The homework vanishes in a single, crunchy bite.',
         '“Wow, a real live dinosaur!” {name} gasps. For one wonderful minute, it seems like the most amazing thing that has ever happened. But the dinosaur is still hungry. In the kitchen, it gobbles the toast, slurps the cereal, and licks the bowl so thoroughly that it squeaks.',
         "Next, it gnaws on the backpack strap, shreds Dad's newspaper into confetti, and burps out a tiny blizzard of paper snow. Then it sniffs the dog's fluffy tail with tremendous curiosity. Woof! The dog bolts out of the room like a furry rocket and hides under the bed.",
         '“Oh no, what a disaster!” {name} scoops the dinosaur into the laundry basket, piles socks on top, and tiptoes past the grown-ups, trying to look casual. Everything seems perfectly normal, apart from the green tail wagging cheerfully out of the socks.',

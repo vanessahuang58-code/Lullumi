@@ -131,7 +131,7 @@ export default {
       ],
     },
     {
-      afterPage: 6,
+      afterPage: 7,
       ask: 'Which way should {name} follow Drizzle: down the river, or into the ground to a tree root?',
       options: [
         {

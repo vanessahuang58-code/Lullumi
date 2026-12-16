@@ -36,7 +36,7 @@ const step2: PageTexts = [
 const step3: PageTexts = [
   'It’s Saturday! {name} goes to put on shoes for the park.',
   'But the shoes aren’t there. Just tiny muddy footprints going out the door!',
-  'Dream read a silly poem from Grandpa’s old book: “Shoes, shoes, go for a walk!”',
+  'Dream reads a silly poem from Grandpa’s old book: “Shoes, shoes, go for a walk!”',
   'Now every shoe in town is walking away: boots, slippers, sneakers and flip-flops!',
   'In the park, the shoes swing on the swings and play hopscotch.',
   'Everyone chases them on bare feet. Ouch, pebbles! Tickle, grass!',

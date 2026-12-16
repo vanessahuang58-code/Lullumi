@@ -146,17 +146,17 @@ export default {
     },
     {
       afterPage: 10,
-      ask: 'What should {name} help Millie make for special time: a cheese sandwich, or a paper crown?',
+      ask: 'While {name} waves goodbye, what should Millie make for special time with Mum: a cheese sandwich, or a paper crown?',
       options: [
         {
           icon: '🧀',
           label: 'A cheese sandwich',
-          line: '{name} helps Millie make a cheese sandwich, cut into tiny triangles.',
+          line: 'Millie makes a cheese sandwich, cut into tiny triangles.',
         },
         {
           icon: '👑',
           label: 'A paper crown',
-          line: '{name} helps Millie make a paper crown that says “Big Sister.”',
+          line: 'Millie makes a paper crown that says “Big Sister.”',
         },
       ],
     },

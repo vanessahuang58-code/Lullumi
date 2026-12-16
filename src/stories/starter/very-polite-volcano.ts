@@ -179,8 +179,8 @@ export default {
       ],
     },
     {
-      afterPage: 8,
-      ask: 'What should {name} build for the Sandcastle Contest now: a tall tower, or a sand turtle?',
+      afterPage: 9,
+      ask: 'What should {name} build next: a tall tower, or a sand turtle?',
       options: [
         {
           icon: '🏰',

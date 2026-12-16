@@ -107,7 +107,7 @@ export default {
         'But Lumi is curious and turns the key the wrong way. Click! Tick… tock… kcot… kcit. Uh-oh.',
         'Time runs backwards! Dream’s spilled cocoa jumps into her cup, and Lumi’s sneeze goes back in. Hcooo-ah!',
         'Outside, the rain falls up, birds fly tail first and the cat walks backwards. Everyone giggles.',
-        'Then {name} sees their tall sunflower shrinking. Its petals fold up. It’s turning back into a seed!',
+        'Then {name} sees the tall sunflower shrinking. Its petals fold up. It’s turning back into a seed!',
         'Grandma’s cake turns back into eggs and flour, and {name}’s drawing un-draws itself. Oh no!',
         'Cuckoo! The little bird pops out. “Wind me forward. But each turn needs a happy memory.”',
         'Lumi remembers the first snow. Dream remembers carrot cake. {name} remembers Grandma’s warm hug. Click!',

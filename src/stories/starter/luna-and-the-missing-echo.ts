@@ -156,12 +156,12 @@ export default {
   choices: [
     {
       afterPage: 2,
-      ask: 'What should {name} shout to the mountains: “Hello!” or {name}’s very own name?',
+      ask: 'What should {name} shout next to the mountains: “Good morning!” or {name}’s very own name?',
       options: [
         {
           icon: '👋',
-          label: '“Hello!”',
-          line: '“Hello!” shouts {name}. “Hello-ello-ello!” say the mountains, one after another.',
+          label: '“Good morning!”',
+          line: '“Good morning!” shouts {name}. “Morning-orning-orning!” say the mountains, one after another.',
         },
         {
           icon: '📣',

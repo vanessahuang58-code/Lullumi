@@ -11,7 +11,7 @@ const step1: PageTexts = [
   '{name} untangles.',
   'Ask for help.',
   'Breathe. One thing.',
-  'Friends help!',
+  'Crab, Seahorse, Fish help!',
   'Party time!',
   'Rest, Ollie.',
 ];
@@ -27,7 +27,7 @@ const step2: PageTexts = [
   '{name} untangles him, one arm at a time.',
   '“You can ask for help,” says {name}.',
   'Ollie breathes slowly and picks one job.',
-  'His friends help with the other jobs.',
+  'Crab, Seahorse and Fish help with the other jobs.',
   'The party is wonderful!',
   'Ollie rests. One thing at a time is best.',
 ];

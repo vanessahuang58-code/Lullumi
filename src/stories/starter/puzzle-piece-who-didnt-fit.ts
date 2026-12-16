@@ -141,7 +141,7 @@ export default {
         {
           icon: '🥿',
           label: 'Inside a slipper',
-          line: '{name} peeks in a slipper. Just a toe-warm cozy spot! So {name} keeps looking.',
+          line: '{name} peeks in a slipper. Just a warm, cozy spot! So {name} keeps looking.',
         },
       ],
     },

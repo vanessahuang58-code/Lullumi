@@ -136,12 +136,12 @@ export default {
         {
           icon: '🦶',
           label: 'Wiggle toes',
-          line: '{name} wiggles {name}’s toes inside the squishy blob. It’s ticklish, but nobody can move!',
+          line: '{name} wiggles some toes inside the squishy blob. It’s ticklish, but nobody can move!',
         },
         {
           icon: '👃',
           label: 'Wiggle nose',
-          line: '{name} wiggles {name}’s nose like a bunny. But nobody can move!',
+          line: '{name} twitches like a bunny, nose and all. But nobody can move!',
         },
       ],
     },

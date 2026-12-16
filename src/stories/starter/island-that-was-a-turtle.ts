@@ -145,7 +145,7 @@ export default {
     },
     {
       afterPage: 10,
-      ask: 'What should {name} say to Old Mossback: “Good morning!” or “What a cozy shell!”?',
+      ask: 'What should {name} say to the turtle: “Good morning!” or “What a cozy shell!”?',
       options: [
         {
           icon: '🌅',

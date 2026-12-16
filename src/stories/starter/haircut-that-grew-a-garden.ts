@@ -28,7 +28,7 @@ const step2: PageTexts = [
   'Snip! It grows back even more!',
   'Now there’s a little apple tree!',
   '{name} sees roots looking for soil.',
-  'They plant the garden in the empty lot.',
+  'The plants hop down into the empty lot.',
   'One daisy still grows on {name}!',
 ];
 
@@ -38,7 +38,7 @@ const step3: PageTexts = [
   'Madame Curl grabs the wrong bottle: Super-Grow Plant Food! Squirt!',
   '{name}’s head tingles. Pop! A tiny green sprout pokes out!',
   'Pop! A daisy. Pop! A tulip. Pop! A wiggly pea plant!',
-  'By the walk home, {name}’s hair is a whole flower garden!',
+  'On the walk home, {name}’s hair is a whole flower garden!',
   'Bees buzz around it. A butterfly lands. A bird builds a nest on top!',
   'The garden grows so tall that {name} can’t fit through the front door!',
   'Grandma snips it with big scissors. Snip! It grows back twice as fast!',
@@ -53,7 +53,7 @@ const step4: PageTexts = [
   'It’s haircut day. {name} goes to Madame Curl, a very fancy poodle with a very fancy salon. Lumi the fox and Dream the bunny come along to watch.',
   'Madame Curl reaches for the shampoo. But she grabs the wrong bottle: Super-Grow Plant Food, for the flowers in her window! Squirt, squirt, rub, rub.',
   '{name}’s head starts to tingle. Then, pop! A tiny green sprout pokes out of {name}’s hair and waves its little leaves. “Oh my,” says Madame Curl.',
-  'Pop! A white daisy. Pop! A red tulip. Pop! A curly pea plant, twirling round and round. Dream giggles so hard she falls off her chair.',
+  'Pop! A white daisy. Pop! A red tulip. Pop! A curly pea plant, twirling round and round. Dream giggles so hard she falls off the sofa.',
   'By the time they walk home, {name}’s hair is a whole flower garden, with roses, bluebells and one enormous sunflower nodding on top.',
   'Bees buzz happily around {name}’s head. A butterfly stops for a rest. A little bird builds a nest right on top, and a squirrel plants an acorn.',
   'At home, the garden is so tall that {name} can’t fit through the front door! Ivy curls around the doorframe and tickles Lumi’s tail.',
@@ -69,7 +69,7 @@ const step5: PageTexts = [
   'It’s haircut day. {name} goes to Madame Curl, a very fancy poodle with a very fancy salon full of mirrors and shiny bottles. Lumi the fox and Dream the bunny come along to watch.',
   'Madame Curl reaches for the shampoo. But she isn’t wearing her glasses, and she grabs the wrong bottle: Super-Grow Plant Food, for the flowers in her window! Squirt, squirt, rub, rub, rinse.',
   '{name}’s head starts to tingle all over. Then, pop! A tiny green sprout pokes right out of {name}’s hair and waves its two little leaves. “Oh my,” says Madame Curl, putting on her glasses.',
-  'Pop! A white daisy. Pop! A red tulip. Pop! A curly pea plant, twirling round and round like a corkscrew. Dream giggles so hard that she falls right off her chair.',
+  'Pop! A white daisy. Pop! A red tulip. Pop! A curly pea plant, twirling round and round like a corkscrew. Dream giggles so hard that she falls right off the sofa.',
   'By the time they walk home, {name}’s hair is a whole flower garden, with roses, bluebells, lavender and one enormous sunflower nodding on top. People stop and stare.',
   'Bees buzz happily around {name}’s head. A butterfly stops for a rest on a rose. A little bird builds a nest right on top, and a busy squirrel plants an acorn for later.',
   'At home, the garden is so tall that {name} can’t fit through the front door, not even by ducking! Ivy curls around the doorframe and tickles Lumi’s tail.',
@@ -146,7 +146,7 @@ export default {
     },
     {
       afterPage: 8,
-      ask: 'How should {name} keep the garden’s visitors happy: hum a song for the bees, or share an apple with the squirrel?',
+      ask: 'How should {name} keep the garden’s visitors happy: hum a song for the bees, or share a crunchy snack with the squirrel?',
       options: [
         {
           icon: '🐝',
@@ -154,9 +154,9 @@ export default {
           line: '{name} hums a buzzy song, and the bees buzz along in perfect harmony.',
         },
         {
-          icon: '🍎',
-          label: 'Share an apple',
-          line: '{name} shares an apple with the squirrel, who nibbles it very neatly and says thank you.',
+          icon: '🥜',
+          label: 'Share a snack',
+          line: '{name} shares a crunchy snack with the squirrel, who nibbles it very neatly and says thank you.',
         },
       ],
     },

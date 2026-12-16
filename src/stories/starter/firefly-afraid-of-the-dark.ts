@@ -136,12 +136,12 @@ export default {
         {
           icon: '🎵',
           label: 'Sing a song',
-          line: '{name} sings a soft firefly song as they walk between the trees.',
+          line: '{name} sings a soft firefly song while searching between the trees.',
         },
         {
           icon: '🗣️',
           label: 'Call softly',
-          line: '{name} calls her name softly as they walk between the trees.',
+          line: '{name} calls her name softly while searching between the trees.',
         },
       ],
     },

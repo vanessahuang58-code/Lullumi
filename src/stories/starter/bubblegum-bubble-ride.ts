@@ -19,7 +19,7 @@ const step2: PageTexts = [
   'Grandma gives {name} some super stretchy gum.',
   '{name} blows a bubble. It gets so big!',
   'The bubble lifts {name} into the sky!',
-  'Lumi and Dream hold on to {name}’s feet!',
+  'Lumi holds {name}’s feet. Dream holds Lumi’s tail!',
   'They float over the zoo. A giraffe licks it!',
   'Pigeons try to peck the bubble. Shoo!',
   'Oh no! They float toward a prickly roof!',

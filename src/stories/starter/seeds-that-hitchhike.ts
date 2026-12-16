@@ -132,17 +132,17 @@ export default {
     },
     {
       afterPage: 6,
-      ask: 'Where should {name} look for seed hitchhikers next: under the oak tree, or by the berry bush?',
+      ask: 'Where should {name} look for seed hitchhikers next: under a big tree, or by a bush?',
       options: [
         {
           icon: '🌳',
-          label: 'Under the oak',
-          line: '{name} looks under the oak tree. A busy squirrel is digging there!',
+          label: 'Under a big tree',
+          line: '{name} looks under a big tree. A busy squirrel is digging there!',
         },
         {
           icon: '🫐',
-          label: 'By the berry bush',
-          line: '{name} heads for the berry bush. On the way, a busy squirrel scurries past!',
+          label: 'By a bush',
+          line: '{name} heads for a bush. On the way, a busy squirrel scurries past!',
         },
       ],
     },

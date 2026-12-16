@@ -130,7 +130,7 @@ export default {
       ],
     },
     {
-      afterPage: 6,
+      afterPage: 7,
       ask: 'How should {name} reach Bix up in the tree: climb a ladder, or ask the tall giraffe from the zoo cart?',
       options: [
         {

@@ -115,7 +115,7 @@ export default {
   },
   choices: [
     {
-      afterPage: 3,
+      afterPage: 4,
       ask: 'What should {name} do about all the balloons: catch some, or open the gate to let them float away?',
       options: [
         {

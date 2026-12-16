@@ -4,7 +4,7 @@ import type { PageTexts, StarterStory } from './types';
 const step1: PageTexts = [
   'Toast, {name}?',
   'POP! Up, up!',
-  'Through the roof!',
+  'Out the window!',
   'Flying waffles!',
   'Bagel hats!',
   'Toast rain!',
@@ -18,7 +18,7 @@ const step1: PageTexts = [
 const step2: PageTexts = [
   '{name} puts bread in the toaster.',
   'POP! The toast shoots up to the ceiling!',
-  'The next toast flies through the roof!',
+  'The next toast flies out of the window!',
   'Waffles fly out like frisbees!',
   'Bagels land on people’s heads!',
   'Toast rains down on the whole town!',

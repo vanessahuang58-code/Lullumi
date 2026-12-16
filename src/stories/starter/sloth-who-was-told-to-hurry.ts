@@ -114,7 +114,7 @@ export default {
   },
   choices: [
     {
-      afterPage: 3,
+      afterPage: 4,
       ask: 'What should {name} help Sami with: pulling Sami out of the bush, or picking up the lanterns?',
       options: [
         {

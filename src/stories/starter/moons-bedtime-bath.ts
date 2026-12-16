@@ -128,18 +128,18 @@ export default {
   },
   choices: [
     {
-      afterPage: 3,
+      afterPage: 4,
       ask: 'What should {name} put in the moon’s bath: soft lavender, or pink rose petals?',
       options: [
         {
           icon: '💜',
           label: 'Soft lavender',
-          line: '{name} sprinkles in lavender. It smells like sleep, and the water turns a little purple.',
+          line: '{name} sprinkles in a little lavender. It smells like sleep, and the water turns a little purple.',
         },
         {
           icon: '🌹',
           label: 'Rose petals',
-          line: '{name} scatters pink rose petals. They float like tiny boats on the water.',
+          line: '{name} scatters pink rose petals too. They drift like little pink clouds on the water.',
         },
       ],
     },

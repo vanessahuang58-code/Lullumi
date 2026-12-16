@@ -127,7 +127,7 @@ export default {
         '{name} finds a mooncake in the lantern basket! Grandma tucked it in. They cut a piece for everyone.',
         'They share it at the edge of the moon. “It’s round like the moon,” says Chang’e, “because it means together.”',
         'Far below, {name}’s family waves from the garden. “With the full moon, you’re never far from those you love.”',
-        'Sleepy and happy, they walk back down. On the windowsill is a moon flower. Goodnight, {name}.',
+        'Sleepy and happy, they walk back down. On the windowsill is a sprig of sweet osmanthus from the moon. Goodnight, {name}.',
       ],
       challenging: fourToFiveChallenging,
     },

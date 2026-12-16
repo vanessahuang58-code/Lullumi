@@ -156,7 +156,7 @@ export default {
   choices: [
     {
       afterPage: 3,
-      ask: 'What should {name} save from the rain first: the cakes, or Teddy, the tea-party guest?',
+      ask: 'What should {name} save from the rain first: the cakes, or the tiny teacups?',
       options: [
         {
           icon: '🧁',
@@ -164,9 +164,9 @@ export default {
           line: '{name} grabs the plate of cakes and tucks it under the table. Only one cake got soggy.',
         },
         {
-          icon: '🧸',
-          label: 'Teddy',
-          line: '{name} scoops up Teddy and wraps him in a napkin. Teddy looks very grateful.',
+          icon: '🫖',
+          label: 'The teacups',
+          line: '{name} scoops up the tiny teacups and wraps them in a napkin. Not one cup got wet.',
         },
       ],
     },

@@ -161,7 +161,7 @@ export default {
         {
           icon: '🔍',
           label: 'A magnifying glass',
-          line: '{name} peers through the magnifying glass and spots a tiny muddy pawprint. A clue!',
+          line: '{name} peers through the magnifying glass and spots a tiny muddy footprint. A clue!',
         },
         {
           icon: '🍃',
@@ -172,7 +172,7 @@ export default {
     },
     {
       afterPage: 8,
-      ask: 'What should {name} play in the jungle band: coconut maracas, or a big leaf trumpet?',
+      ask: 'Tiko loves music! What could {name} play to join in: coconut maracas, or a big leaf trumpet?',
       options: [
         {
           icon: '🥥',

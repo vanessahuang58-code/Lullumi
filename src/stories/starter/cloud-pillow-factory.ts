@@ -44,7 +44,7 @@ const step3: PageTexts = [
   'Lumi yawns. Dream yawns. The lambs yawn. The jar fills with soft, glowing yawns.',
   'The lambs stuff a new pillow. The Moonmoths stitch a cover out of moonlight.',
   'The little cloud carries everyone home, drifting slowly, slowly through the stars.',
-  '{name} lays down on the new pillow. It is soft as a cloud, because it is one.',
+  '{name} lies down on the new pillow. It is soft as a cloud, because it is one.',
   'And every time {name} yawns, it gets a little softer. Goodnight, {name}.',
 ];
 
@@ -60,7 +60,7 @@ const step4: PageTexts = [
   'Lumi yawns too. Then Dream. Then all the lambs, one after another. Every yawn floats into the jar as a soft, glowing puff, until the jar is full.',
   'The lambs stuff a brand-new pillow full of yawns. The Moonmoths flutter around it, stitching a pillowcase from a thread of silver moonlight.',
   'Then the little cloud carries everyone home, drifting slowly, slowly through the stars, with the new pillow held safe in {name}’s arms.',
-  'Back in bed, {name} lays down on the new pillow. It is the softest pillow in the whole world, as soft as a cloud, because it is one.',
+  'Back in bed, {name} lies down on the new pillow. It is the softest pillow in the whole world, as soft as a cloud, because it is one.',
   'And here is the secret: every time {name} yawns, the pillow gets a little bit softer and a little bit sleepier. Yawn. Goodnight, {name}.',
 ];
 
@@ -76,7 +76,7 @@ const step5: PageTexts = [
   'Lumi yawns too. Then Dream. Then all the lambs, one after another, until the whole factory is yawning. Every yawn floats into the jar as a soft, glowing puff, until the jar is full to the top.',
   'The lambs stuff a brand-new pillow full of yawns, as plump as can be. The Moonmoths flutter around it in a circle, stitching a pillowcase from a fine thread of silver moonlight.',
   'Then the little cloud carries everyone home, drifting slowly, slowly through the quiet stars, with the new pillow held safe and warm in {name}’s arms the whole way.',
-  'Back in bed, {name} lays down on the new pillow. It is the softest pillow in the whole wide world, as soft as a cloud, because, of course, it is one.',
+  'Back in bed, {name} lies down on the new pillow. It is the softest pillow in the whole wide world, as soft as a cloud, because, of course, it is one.',
   'And here is the secret of cloud pillows: every time {name} yawns, the pillow gets a little bit softer and a little bit sleepier. Yaaawn. Goodnight, {name}.',
 ];
 
@@ -92,7 +92,7 @@ const step6: PageTexts = [
   'Lumi yawns too. Then Dream. Then all the lambs, one after another, until the whole factory is full of yawning. Yawns are catching, after all. Every yawn floats into the jar as a soft, glowing puff, until the jar is full to the very top.',
   'The lambs stuff a brand-new pillow full of yawns, as plump and round as can be. The Moonmoths flutter around it in a slow circle, stitching a pillowcase from a fine thread of silver moonlight, with tiny stars along the edge.',
   'Then the little cloud carries everyone home, drifting slowly, slowly through the quiet stars, rocking like a boat on a calm sea, with the new pillow held safe and warm in {name}’s arms the whole way down.',
-  'Back in bed, {name} lays down on the new pillow. It is the softest pillow in the whole wide world, softer than kittens, softer than snow, as soft as a cloud, because, of course, it is one.',
+  'Back in bed, {name} lies down on the new pillow. It is the softest pillow in the whole wide world, softer than kittens, softer than snow, as soft as a cloud, because, of course, it is one.',
   'And here is the secret of cloud pillows, which only a few people know: every time {name} yawns, the pillow gets a little bit softer and a little bit sleepier. Like right now. Yaaawn. Goodnight, {name}.',
 ];
 
@@ -128,7 +128,7 @@ export default {
   },
   choices: [
     {
-      afterPage: 4,
+      afterPage: 5,
       ask: 'Which job should {name} try first: bouncing on clouds, or patting pillows?',
       options: [
         {
@@ -150,12 +150,12 @@ export default {
         {
           icon: '⭐',
           label: 'Little stars',
-          line: 'The Moonmoths stitch little stars all over it. They twinkle when {name} smiles.',
+          line: 'Before the cloud sets off, the Moonmoths stitch little stars all over it. They twinkle when {name} smiles.',
         },
         {
           icon: '🌙',
           label: 'Tiny moons',
-          line: 'The Moonmoths stitch tiny moons all over it, each one a sleepy crescent.',
+          line: 'Before the cloud sets off, the Moonmoths stitch tiny moons all over it, each one a sleepy crescent.',
         },
       ],
     },

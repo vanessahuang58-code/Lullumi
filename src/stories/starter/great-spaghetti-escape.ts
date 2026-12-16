@@ -163,7 +163,7 @@ export default {
   },
   choices: [
     {
-      afterPage: 4,
+      afterPage: 5,
       ask: 'How should {name} try to catch the runaway spaghetti: with a giant fork, or with the biggest colander in town?',
       options: [
         {

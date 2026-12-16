@@ -13,7 +13,7 @@ const step1: PageTexts = [
   'Look! A tag!',
   'Snip! Open!',
   'Clover! Yum!',
-  'A hat for you, {name}!',
+  'Look, {name}! Clover hat!',
 ];
 
 /** Ages 2-3 harder and ages 4-5 simple. */
@@ -156,7 +156,7 @@ export default {
         {
           icon: '🪶',
           label: 'A new feather',
-          line: '{name} gives the mayor a new purple feather. He tucks it into his clover hat proudly.',
+          line: '{name} gives the mayor a new purple feather. He grins and holds the feather up proudly.',
         },
       ],
     },

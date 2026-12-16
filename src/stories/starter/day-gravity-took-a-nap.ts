@@ -162,7 +162,7 @@ export default {
   },
   choices: [
     {
-      afterPage: 4,
+      afterPage: 5,
       ask: 'How should {name} move through the air: swim like a fish, or flap like a bird?',
       options: [
         {

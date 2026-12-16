@@ -7,7 +7,7 @@ const step1: PageTexts = [
   'Little Mercury!',
   'Hot Venus!',
   'Hello, Earth!',
-  'Red Mars!',
+  'Red Mars! A volcano! A rover!',
   'Big Jupiter!',
   'Saturn’s rings!',
   'Blue and windy!',
@@ -21,7 +21,7 @@ const step2: PageTexts = [
   'Mercury is the smallest planet.',
   'Venus is the hottest planet.',
   'Earth is our home. Hello, Earth!',
-  'Mars is red, with rusty dust.',
+  'Mars is red with rusty dust. It has a giant volcano and a robot rover.',
   'Jupiter is the biggest planet.',
   'Saturn has rings of ice and rock.',
   'Uranus rolls. Neptune is very windy.',
@@ -35,7 +35,7 @@ const step3: PageTexts = [
   'Next is Mercury, the smallest planet and the closest to the Sun. It zooms around the Sun so fast that its year is only 88 days long!',
   'Then Venus, the hottest planet. Its thick clouds trap the heat like a giant blanket. And it spins the other way from Earth!',
   'There’s Earth, our home, with blue oceans and white clouds. It’s the only planet we know of with living things. Hello, Earth!',
-  'Mars is red because its dust is rusty, like an old bike. It has the tallest volcano in the solar system!',
+  'Mars is red because its dust is rusty, like an old bike. It has the tallest volcano in the solar system! A little robot rover explores it!',
   'Jupiter is the biggest planet of all. Its Great Red Spot is a giant storm, bigger than the whole Earth!',
   'Saturn has beautiful rings, made of lots of pieces of ice and rock. Some are as small as sand, some as big as houses!',
   'Uranus spins on its side, rolling like a ball. Neptune, far away, is blue and super windy. That’s eight planets!',
@@ -116,12 +116,12 @@ export default {
   choices: [
     {
       afterPage: 3,
-      ask: 'What should {name} do as the comet zooms past Mercury: count its craters, or wave at the Sun?',
+      ask: 'What should {name} do as the comet zooms past Mercury: count the bumps on Mercury, or wave at the Sun?',
       options: [
         {
           icon: '🔭',
-          label: 'Count craters',
-          line: '{name} counts craters: one, two, three… too many to count! On to the next planet!',
+          label: 'Count the bumps',
+          line: '{name} counts bumps: one, two, three… too many to count! On to the next planet!',
         },
         {
           icon: '☀️',
@@ -132,17 +132,17 @@ export default {
     },
     {
       afterPage: 6,
-      ask: 'What should {name} do on the way past Mars: wave to the robot rover, or spot the giant volcano?',
+      ask: 'What should {name} do as the comet leaves Mars: wave to the robot rover, or spot the giant volcano?',
       options: [
         {
           icon: '🤖',
           label: 'Wave to the rover',
-          line: '{name} waves to a little robot rover far below. It keeps busily exploring.',
+          line: '{name} looks back and waves to a little robot rover far below. It keeps busily exploring.',
         },
         {
           icon: '🌋',
           label: 'Spot the volcano',
-          line: '{name} spots the giant volcano poking up through the dusty red clouds.',
+          line: '{name} looks back and spots the giant volcano poking up above the dusty red plains.',
         },
       ],
     },

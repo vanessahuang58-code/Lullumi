@@ -114,18 +114,18 @@ export default {
   },
   choices: [
     {
-      afterPage: 3,
-      ask: 'Which tiny cup should {name} choose: the acorn cup, or the snail-shell cup?',
+      afterPage: 4,
+      ask: 'What should {name} try first: a sip of warm milk, or a tiny twinkly cake?',
       options: [
         {
-          icon: '🌰',
-          label: 'The acorn cup',
-          line: '{name} picks the acorn cup and holds it with both hands, warm and cozy.',
+          icon: '🥛',
+          label: 'Warm milk',
+          line: '{name} sips the warm milk with both hands, warm and cozy.',
         },
         {
-          icon: '🐚',
-          label: 'The shell cup',
-          line: '{name} picks a little swirly shell cup and holds it with both hands, warm and cozy.',
+          icon: '🧁',
+          label: 'A tiny cake',
+          line: '{name} nibbles a tiny twinkly cake. It tastes like a little star.',
         },
       ],
     },

@@ -130,7 +130,7 @@ export default {
       ],
     },
     {
-      afterPage: 6,
+      afterPage: 7,
       ask: 'What should {name} bring under the table for Coco: a slice of cake, or a quiet song?',
       options: [
         {

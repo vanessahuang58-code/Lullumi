@@ -179,18 +179,18 @@ export default {
       ],
     },
     {
-      afterPage: 6,
-      ask: 'How should {name} get everyone moving: count “One, two, three, GO!”, or start a marching song?',
+      afterPage: 7,
+      ask: 'How should {name} cheer the kingdom on as the raindrop rolls: shout “Go, go, go!”, or start a marching song?',
       options: [
         {
           icon: '3️⃣',
-          label: '“One, two, three, GO!”',
-          line: '“One, two, three, GO!” calls {name}, and the whole kingdom runs at once.',
+          label: '“Go, go, go!”',
+          line: '“Go, go, go!” cries {name}, and the whole kingdom cheers as the raindrop rolls on.',
         },
         {
           icon: '🥁',
           label: 'A marching song',
-          line: '{name} starts a marching song, and the whole kingdom marches to one side in step.',
+          line: '{name} starts a marching song, and the whole kingdom hums along as the raindrop rolls on.',
         },
       ],
     },

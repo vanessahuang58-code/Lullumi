@@ -179,12 +179,12 @@ export default {
     },
     {
       afterPage: 8,
-      ask: 'What should {name} do with the broken umbrella: make it a roof for a bird’s nest, or a little boat for the mice?',
+      ask: 'What should {name} do with the broken umbrella: make a cozy tent for the mice, or a little boat for the mice?',
       options: [
         {
-          icon: '🐦',
-          label: 'A bird’s nest roof',
-          line: '{name} tucks the umbrella over a bird’s nest. Now the baby birds stay dry. Tweet!',
+          icon: '⛺',
+          label: 'A mouse tent',
+          line: '{name} props the umbrella open like a tent. The mouse family snuggles underneath, snug and dry.',
         },
         {
           icon: '⛵',

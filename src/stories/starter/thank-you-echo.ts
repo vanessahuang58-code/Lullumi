@@ -131,7 +131,7 @@ export default {
     },
     {
       afterPage: 6,
-      ask: 'Where should {name} help everyone wait safely: behind a big boulder, or under a shady ledge?',
+      ask: 'Where should {name} help everyone wait safely: behind a big boulder, or behind a big tree?',
       options: [
         {
           icon: '🪨',
@@ -139,9 +139,9 @@ export default {
           line: '{name} leads everyone behind a big boulder, where it’s quiet and safe.',
         },
         {
-          icon: '⛰️',
-          label: 'Under a ledge',
-          line: '{name} leads everyone under a shady ledge, where it’s quiet and safe.',
+          icon: '🌳',
+          label: 'Behind a tree',
+          line: '{name} leads everyone behind a big tree, where it’s quiet and safe.',
         },
       ],
     },

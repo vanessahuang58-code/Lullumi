@@ -23,7 +23,7 @@ const step2: PageTexts = [
   'She takes Grandpa’s false teeth too!',
   'She takes the zipper teeth! Zip!',
   'She flies to the zoo, to the crocodile!',
-  '{name} finds her tiny glasses on the windowsill!',
+  '{name} finds Twinkle’s tiny glasses on the windowsill!',
   'Twinkle puts them on. She gives everything back!',
   'Grandpa finds coins under his pillow!',
 ];
@@ -142,7 +142,7 @@ export default {
         {
           icon: '👁️',
           label: 'Peek with one eye',
-          line: '{name} peeks with one eye and sees only a blur of sparkles. Then back to sleep.',
+          line: '{name} peeks with one eye and sees a faint sparkle in the doorway. Then back to sleep.',
         },
       ],
     },

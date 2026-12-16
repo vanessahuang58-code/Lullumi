@@ -76,7 +76,7 @@ const step6: PageTexts = [
   'A few days later, out wiggles a teeny caterpillar. His very first meal is his own eggshell, crunch by crunch! “Hello,” he squeaks. “I’m Munch. I’m very hungry. And I wonder what I’ll be when I grow up.”',
   'Munch eats milkweed leaves all day and all night. Munch, munch, munch! Soon he has bold stripes of yellow, black and white. “Maybe I’ll be a dragon,” he says, between bites. “Or a pirate. Or possibly a dragon pirate.”',
   'Munch grows so fast that his skin gets too tight, like a sweater that’s much too small. So he wriggles right out of it, and there’s a new, bigger skin waiting underneath! Caterpillars do this a few times as they grow, and it’s called molting.',
-  'In about two weeks, Munch is thousands of times heavier than he was when he first hatched. That’s like a human baby growing as big as a blue whale! “Now,” Munch yawns, stretching all his little legs, “I feel very, very sleepy.”',
+  'In about two weeks, Munch is thousands of times heavier than he was when he first hatched. That’s like a human baby growing as big as an elephant! “Now,” Munch yawns, stretching all his little legs, “I feel very, very sleepy.”',
   'Munch hangs upside down from a twig, curled like the letter J. Then he wriggles out of his skin one last time, and underneath is a smooth, green case called a chrysalis, dotted with tiny shiny gold spots, like a little jade lantern.',
   'Inside the chrysalis, something truly amazing is happening. Munch’s body is changing completely, taking itself apart and rebuilding into something brand new. This big change is called metamorphosis. Everyone waits and watches, for about two weeks. “Is he a dragon yet?” whispers Lumi.',
   'One morning, the chrysalis turns see-through, and they can see orange and black patterns folded up inside like a secret letter. Crack! Out climbs Munch, holding on tight, with damp, crumpled wings, like a brand-new umbrella that hasn’t been opened.',
@@ -121,7 +121,7 @@ export default {
         {
           icon: '🐉',
           label: 'A dragon!',
-          line: '“A dragon!” guesses {name}. Munch grins. “That’s what I said!”',
+          line: '“A dragon!” guesses {name}. Munch grins. “Maybe!”',
         },
         {
           icon: '🤔',

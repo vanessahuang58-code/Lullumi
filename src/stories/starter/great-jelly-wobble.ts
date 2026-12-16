@@ -87,7 +87,7 @@ const step6: PageTexts = [
   'Then Dream decides to add sprinkles on top, to make it extra special. But she grabs the wrong jar from the high shelf: Grandpa’s Extra-Bouncy Sprinkles, the ones with the warning label! They fizz and sparkle as they sink right into the jelly.',
   'Someone turns the music on for the party. And the jelly starts to wobble, all by itself. Wibble, wobble, wibble, wobble, faster and faster, until the plates rattle, the forks jump and the whole table shakes like a washing machine!',
   'Boing! It bounces right off the plate. Boing! Across the table, over the presents, past the birthday cake, which wobbles nervously. BOING! Straight out of the open window and into the street, where a cat watches it go with enormous eyes.',
-  '“After it!” shouts {name}, and off they all run. The jelly bounces down the street, and with every single bounce it gets a little bit bigger. Boing! As big as a dog. Boing! As big as a car. Boing! As big as a garden shed, and still growing!',
+  '“After it!” shouts {name}, and off they all go. The jelly bounces down the street, and with every single bounce it gets a little bit bigger. Boing! As big as a dog. Boing! As big as a car. Boing! As big as a garden shed, and still growing!',
   'In the park, the children think it’s the best thing that has ever happened and bounce on it like a giant pink trampoline. A dog bounces too, ears flapping. Even the mail carrier has a go, with letters flying everywhere like confetti. Wheee!',
   'By the time it reaches the town square, it’s as big as a double-decker bus. It wobbles so hard that the fountain sloshes over its edges, the café chairs rattle across the cobbles, and all the pigeons fly up at once in a flapping grey cloud.',
   'Then, to everyone’s horror, it starts bouncing straight toward the duck pond! “If it falls in,” cries Lumi, “it will melt into a giant pink puddle of goo!” The ducks quack in alarm and paddle as fast as their little feet can go.',
@@ -146,7 +146,7 @@ export default {
     },
     {
       afterPage: 10,
-      ask: 'What should {name} play for the jelly’s dance party: a jumpy, bouncy song, or a twirly, swirly waltz?',
+      ask: 'What should {name} play for the jelly: a jumpy, bouncy song, or a twirly, swirly waltz?',
       options: [
         {
           icon: '🎶',

@@ -3,7 +3,7 @@ import type { PageTexts, StarterStory } from './types';
 /** Ages 4-5 at the hardest level and ages 6-7 at the easiest share these words. */
 const fourToFiveChallenging: PageTexts = [
   'One afternoon, {name} and Dream the bunny notice something odd. A tiny gray cloud is floating over Lumi the fox. Pitter-patter. It rains only on Lumi, and nobody else.',
-  '“Go away, cloud!” says Lumi, and runs across the meadow. But the cloud follows, pitter-patter, and with every step it grows a little bigger. {name} and Dream run after them.',
+  '“Go away, cloud!” says Lumi, and runs across the meadow. But the cloud follows, pitter-patter, and with every step it grows a little bigger. {name} and Dream run after Lumi.',
   'Lumi hides inside a hollow log. “It can’t find me here,” Lumi whispers. But the cloud just waits outside the log. It gets bigger and grayer, and it rumbles: grumble, grumble.',
   'Next, Lumi tries ignoring it. “I’m fine! Let’s play!” Lumi says, much too loudly. But now the cloud is huge, and it is drizzling on everyone. Even Dream’s ears are dripping.',
   'Dream sits down in the wet grass, right next to Lumi, and says gently, “Lumi, the cloud isn’t going away. I think something is wrong. Do you want to tell us?”',
@@ -17,7 +17,7 @@ const fourToFiveChallenging: PageTexts = [
 /** Ages 6-7 at the middle level and ages 8-9 at the easiest share these words. */
 const sixToSevenHarder: PageTexts = [
   'One sunny afternoon, {name} and Dream the bunny notice something very odd. A tiny gray cloud is floating right over Lumi the fox’s head. Pitter-patter, pitter-patter. It rains only on Lumi, and nowhere else in the whole bright meadow.',
-  '“Go away, cloud!” says Lumi, and dashes across the meadow. But the cloud follows, pitter-patter, and with every step Lumi runs, it grows a little bigger. {name} and Dream hurry after them, puffing.',
+  '“Go away, cloud!” says Lumi, and dashes across the meadow. But the cloud follows, pitter-patter, and with every step Lumi runs, it grows a little bigger. {name} and Dream hurry after Lumi, puffing.',
   'Lumi crawls inside a hollow log. “It can’t find me in here,” Lumi whispers. But the cloud simply waits outside the log, getting bigger and grayer, and it starts to rumble: grumble, grumble, grumble.',
   'Next, Lumi tries ignoring it. “I’m fine! Totally fine! Let’s play tag!” Lumi says, much too loudly. But now the cloud is huge, and it is drizzling on everyone. Even Dream’s long ears are dripping.',
   'Dream sits down in the wet grass, right next to Lumi, and says gently, “Lumi, running and hiding didn’t make the cloud go away. I think something is wrong. Do you want to tell us about it?”',
@@ -122,7 +122,7 @@ export default {
       harder: sixToSevenHarder,
       challenging: [
         'One sunny afternoon, {name} and Dream the bunny notice something very odd. A tiny gray cloud is floating right over Lumi the fox’s head, like a little hat made of weather. Pitter-patter, pitter-patter. It rains only on Lumi, and nowhere else in the whole bright, buttercup meadow.',
-        '“Go away, cloud!” says Lumi, and dashes across the meadow as fast as four paws can go. But the cloud follows, pitter-patter, and with every step Lumi runs, it grows a little bigger and a little heavier. {name} and Dream hurry after them, puffing and calling, “Lumi, wait!”',
+        '“Go away, cloud!” says Lumi, and dashes across the meadow as fast as four paws can go. But the cloud follows, pitter-patter, and with every step Lumi runs, it grows a little bigger and a little heavier. {name} and Dream hurry after Lumi, puffing and calling, “Lumi, wait!”',
         'Lumi crawls inside a hollow log and curls up tight. “It can’t find me in here,” Lumi whispers. But the cloud simply waits outside the log, getting bigger and grayer, until it starts to rumble like a grumpy tummy: grumble, grumble, grumble.',
         'Next, Lumi tries ignoring it. “I’m fine! Totally, completely fine! Let’s play tag!” Lumi says, much too loudly, with a smile that doesn’t reach Lumi’s eyes. But now the cloud is huge, and it is drizzling on everyone. Even Dream’s long ears are dripping.',
         'Dream sits down in the wet grass, right next to Lumi, and says gently, “Lumi, running didn’t make the cloud go away. Hiding didn’t, and pretending didn’t either. I think something is wrong. Do you want to tell us about it? We’re right here.”',
@@ -137,7 +137,7 @@ export default {
       simple: sixToSevenHarder,
       harder: [
         'One sunny afternoon, {name} and Dream the bunny notice something very odd. A tiny gray cloud is floating right above Lumi the fox’s head. Pitter-patter, pitter-patter. It rains only on Lumi, and nowhere else in the entire bright meadow.',
-        '“Go away, cloud!” cries Lumi, and dashes across the meadow. But the cloud follows, pitter-patter, and with every step Lumi takes, it swells a little bigger. {name} and Dream hurry after them, calling, “Lumi, wait for us!”',
+        '“Go away, cloud!” cries Lumi, and dashes across the meadow. But the cloud follows, pitter-patter, and with every step Lumi takes, it swells a little bigger. {name} and Dream hurry after Lumi, calling, “Lumi, wait for us!”',
         'Lumi crawls inside a hollow log and curls up tight. “It can’t find me in here,” Lumi whispers. But the cloud simply waits outside, growing bigger and grayer, until it begins to rumble: grumble, grumble, grumble.',
         'Next, Lumi tries ignoring it. “I’m fine! Totally fine! Let’s play tag!” Lumi says, much too loudly. But now the cloud is enormous, and it drizzles on everyone. Even Dream’s long ears are dripping.',
         'Dream sits down in the wet grass beside Lumi and says gently, “Running didn’t make the cloud go away, and neither did hiding or pretending. I think something is wrong. Do you want to tell us?”',
@@ -149,7 +149,7 @@ export default {
       ],
       challenging: [
         'One sunny afternoon, {name} and Dream the bunny notice something very odd. A tiny gray cloud is floating right above Lumi the fox’s head, like a little hat made of weather. Pitter-patter, pitter-patter. It rains only on Lumi, and nowhere else in the entire bright, buttercup-yellow meadow.',
-        '“Go away, cloud!” cries Lumi, and dashes across the meadow as fast as four paws can carry a fox. But the cloud follows, pitter-patter, and with every step Lumi takes, it swells a little bigger and heavier. {name} and Dream hurry after them, puffing and calling, “Lumi, wait for us!”',
+        '“Go away, cloud!” cries Lumi, and dashes across the meadow as fast as four paws can carry a fox. But the cloud follows, pitter-patter, and with every step Lumi takes, it swells a little bigger and heavier. {name} and Dream hurry after Lumi, puffing and calling, “Lumi, wait for us!”',
         'Lumi crawls inside a hollow log and curls up tight. “It can’t possibly find me in here,” Lumi whispers. But the cloud simply waits outside the log, patient and gray, growing bigger and darker until it begins to rumble like a grumpy tummy: grumble, grumble, grumble.',
         'Next, Lumi tries ignoring it. “I’m fine! Totally, completely, absolutely fine! Let’s play tag!” Lumi announces, much too loudly, with a smile that doesn’t quite reach Lumi’s eyes. But now the cloud is enormous, and it drizzles on everyone. Even Dream’s long ears are dripping.',
         'Dream sits down in the wet grass right beside Lumi and says gently, “Lumi, running didn’t make the cloud go away. Hiding didn’t, and pretending didn’t either. I think something is wrong inside. Do you want to tell us about it? We’re right here, and we’re staying.”',

@@ -42,7 +42,7 @@ export default {
     'A cozy cottage kitchen: Dream the white bunny ties on a flowery apron, holding up one finger; the child and Lumi the orange fox stand at the door, smiling.',
     'A small frying pan on the stove: the golden pancake bubbles with a big “Bloop!” and starts spilling over the edges; Dream’s eyes go wide.',
     'The pancake fills the kitchen and pushes out through the window like a puffy golden cloud; Dream waves a spatula; the child and Lumi giggle.',
-    'Outside, a giant pancake mountain taller than the cottage; Lumi zooms down its buttery side on her tummy, arms out, a lump of butter flying.',
+    'Outside, a giant pancake mountain taller than the cottage; Lumi zooms down the pancake mountain’s buttery side on the tummy, paws out, a lump of butter flying.',
     'The child slides down the pancake mountain, laughing, while a syrup waterfall pours over the edge; Dream and Lumi cheer at the bottom.',
     'The pancake mountain leans dramatically toward a little village of round houses; worried faces; a long “Creeeak” drawn in the air.',
     'The child points up at the leaning pancake with a big idea, a lightbulb-shaped star above; Lumi and Dream listen.',

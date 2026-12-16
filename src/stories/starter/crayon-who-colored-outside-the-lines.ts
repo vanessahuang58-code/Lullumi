@@ -112,7 +112,7 @@ export default {
         'They make Grandma a big castle picture for her birthday.',
         'ACHOO! Dream sneezes, and Wiggles makes a giant wobbly line!',
         'Everyone gasps. Wiggles cries little waxy tears.',
-        '{name} sees the line curls up like a tail. “It’s a dragon!”',
+        '{name} sees that the line curls up like a tail. “It’s a dragon!”',
         'They add eyes, wings and scales. A purple dragon!',
         'Grandma loves it. “The dragon is my favorite part!”',
         'Now Wiggles calls mistakes “beautiful oopses.” Wink, {name}!',

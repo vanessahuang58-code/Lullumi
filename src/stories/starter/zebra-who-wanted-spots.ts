@@ -131,17 +131,17 @@ export default {
     },
     {
       afterPage: 6,
-      ask: 'How should {name} help Zuri’s mama look: climb on a rock to see, or call out Zuri’s name?',
+      ask: 'What should {name} say to the staring animals: “It’s Zuri!” or “Guess who this is!”?',
       options: [
         {
-          icon: '🪨',
-          label: 'Climb a rock',
-          line: '{name} climbs a big rock to look. There’s Zuri, but she looks nothing like a zebra!',
+          icon: '🦓',
+          label: 'It’s Zuri!',
+          line: '“It’s Zuri!” says {name}. But nobody believes it, because Zuri looks so silly.',
         },
         {
-          icon: '📣',
-          label: 'Call her name',
-          line: '“Zuri!” calls {name}. A spotty thing on stilts waves its hose. That’s her!',
+          icon: '❓',
+          label: 'Guess who!',
+          line: '“Guess who this is!” says {name}. Nobody can guess.',
         },
       ],
     },

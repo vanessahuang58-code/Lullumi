@@ -163,12 +163,12 @@ export default {
   choices: [
     {
       afterPage: 4,
-      ask: 'What should {name} do while everyone dances: join the cows’ conga line, or clap along to the beat?',
+      ask: 'What should {name} do while everyone dances: join the dancing, or clap along to the beat?',
       options: [
         {
           icon: '🐄',
-          label: 'Join the conga',
-          line: '{name} joins the end of the cows’ conga line. Moo, moo, cha-cha-cha!',
+          label: 'Join the dancing',
+          line: '{name} joins the dancing at the end of the line. Cha-cha-cha!',
         },
         {
           icon: '👏',
@@ -189,7 +189,7 @@ export default {
         {
           icon: '🍫',
           label: 'Chocolate cake',
-          line: '{name} hands out chocolate cake. The cows ask for seconds.',
+          line: '{name} hands out chocolate cake. Everyone asks for seconds.',
         },
       ],
     },

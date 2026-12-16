@@ -115,7 +115,7 @@ export default {
   choices: [
     {
       afterPage: 3,
-      ask: 'What should {name} shout to the squirrels: “Stop!” or “Look out for the stream!”?',
+      ask: 'What should {name} shout to the squirrels: “Stop!” or “Look out below!”?',
       options: [
         {
           icon: '✋',
@@ -125,13 +125,13 @@ export default {
         {
           icon: '🌊',
           label: 'Look out!',
-          line: '“Look out for the stream!” shouts {name}. Too late!',
+          line: '“Look out below!” shouts {name}. Too late!',
         },
       ],
     },
     {
       afterPage: 6,
-      ask: 'How should {name} get the squirrels to stop arguing: whistle loudly, or offer them a muddy carrot?',
+      ask: 'How should {name} get the squirrels to stop arguing: whistle loudly, or offer them a snack?',
       options: [
         {
           icon: '😙',
@@ -140,8 +140,8 @@ export default {
         },
         {
           icon: '🥕',
-          label: 'Offer a carrot',
-          line: '{name} holds out the muddy carrot. “We don’t eat carrots!” they both shout. Then they keep arguing.',
+          label: 'Offer a snack',
+          line: '{name} holds out a crunchy snack. “Not now!” they both shout. Then they keep arguing.',
         },
       ],
     },

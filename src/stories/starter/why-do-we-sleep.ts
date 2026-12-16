@@ -45,7 +45,7 @@ const step3: PageTexts = [
 /** Ages 4-5 challenging, ages 6-7 harder and ages 8-9 simple. */
 const step4: PageTexts = [
   'At bedtime, {name} snuggles under the blanket and asks, “Why do we have to sleep, anyway?” Luna the star pup curls up at the end of the bed, glowing softly. “Let me tell you some sleepy secrets,” she whispers.',
-  '“When the sky gets dark,” says Luna, “your brain notices and makes a special sleepy signal. Your body gets warm and heavy, and your eyelids start to droop. Yaaawn!”',
+  '“When the sky gets dark,” says Luna, “your brain notices and makes a special sleepy signal. Your body gets cozy and heavy, and your eyelids start to droop. Yaaawn!”',
   '“While you sleep, your brain is busy tidying up the day,” says Luna. “It sorts everything you learned and saw, like putting toys back in the right boxes. That’s why sleep helps you remember things!”',
   '“And here’s a good one,” says Luna. “You grow while you sleep! In deep sleep, your body makes a special growing helper. Every night, you get a tiny bit taller.”',
   '“Sleep helps your body fix little scrapes and bruises, and it helps fight off germs, too,” says Luna. “That’s why you feel stronger and brighter after a good night’s sleep.”',
@@ -59,7 +59,7 @@ const step4: PageTexts = [
 /** Ages 6-7 challenging and ages 8-9 harder. */
 const step5: PageTexts = [
   'At bedtime, {name} snuggles down under the blanket and asks, “Why do we have to sleep, anyway? There’s so much to do!” Luna the star pup curls up at the end of the bed, glowing softly. “Let me tell you some sleepy secrets,” she whispers.',
-  '“When the sky gets dark,” says Luna, “your brain notices and starts making a special sleepy signal called melatonin. Your body gets warm and heavy, and your eyelids start to droop. Yaaawn!”',
+  '“When the sky gets dark,” says Luna, “your brain notices and starts making a special sleepy signal called melatonin. Your body gets cozy and heavy, and your eyelids start to droop. Yaaawn!”',
   '“While you sleep, your brain is busy tidying up the whole day,” says Luna. “It sorts out everything you learned and saw, like putting toys back in the right boxes. That’s why sleeping helps you remember things!”',
   '“And here’s a good one,” says Luna. “You grow while you sleep! In deep sleep, your body makes a special growing helper. Every night, while you’re dreaming, you get a tiny bit bigger.”',
   '“Sleep also helps your body fix little scrapes and bruises, and it helps you fight off germs,” says Luna. “That’s why you wake up feeling stronger and brighter after a good night’s sleep.”',
@@ -73,7 +73,7 @@ const step5: PageTexts = [
 /** Ages 8-9 at the most challenging level. */
 const step6: PageTexts = [
   'At bedtime, {name} snuggles down under the blanket and asks, “Why do we have to sleep, anyway? There’s so much to do, and sleeping just wastes time.” Luna the star pup curls up at the end of the bed, glowing softly. “Let me tell you some sleepy secrets,” she whispers.',
-  '“When the sky gets dark,” says Luna, “your brain notices and starts making a special sleepy signal called melatonin. Your body gets warm and heavy, your thoughts slow down and your eyelids start to droop. Yaaawn!”',
+  '“When the sky gets dark,” says Luna, “your brain notices and starts making a special sleepy signal called melatonin. Your body gets cozy and heavy, your thoughts slow down and your eyelids start to droop. Yaaawn!”',
   '“While you sleep, your brain is busy tidying up the whole day,” says Luna. “It sorts out everything you learned and saw and heard, like putting toys back in the right boxes. That’s why sleeping after you learn something helps you remember it!”',
   '“And here’s a good one,” says Luna. “You grow while you sleep! In deep sleep, your body makes a special growing helper called growth hormone. Every night, while you’re dreaming, you get a tiny bit bigger.”',
   '“Sleep also helps your body fix little scrapes and bruises, and it helps your body fight off germs,” says Luna. “That’s why you wake up feeling stronger and brighter after a good night’s sleep, and grumpy after a bad one.”',
@@ -132,12 +132,12 @@ export default {
     },
     {
       afterPage: 8,
-      ask: 'Which sleepy animal should {name} pretend to be: a one-legged flamingo, or a tree-hugging koala?',
+      ask: 'Which sleepy animal should {name} pretend to be: a gently swimming dolphin, or a tree-hugging koala?',
       options: [
         {
-          icon: '🦩',
-          label: 'A flamingo',
-          line: '{name} tucks up one leg like a flamingo. Wobble! Then back under the blanket.',
+          icon: '🐬',
+          label: 'A dolphin',
+          line: '{name} wiggles like a dolphin, swimming slowly under the blanket. Then still and cozy.',
         },
         {
           icon: '🐨',

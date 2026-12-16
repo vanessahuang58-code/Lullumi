@@ -129,7 +129,7 @@ export default {
   choices: [
     {
       afterPage: 5,
-      ask: 'What should {name} add to Lumpkin’s smiley face: a cheeky wink, or big rosy cheeks?',
+      ask: 'What should {name} draw on Lumpkin’s face: a cheeky wink, or big rosy cheeks?',
       options: [
         {
           icon: '😉',

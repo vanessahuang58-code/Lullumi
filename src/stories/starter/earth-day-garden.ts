@@ -146,7 +146,7 @@ export default {
     },
     {
       afterPage: 6,
-      ask: 'What should {name} make to keep the birds off the seeds: a scarecrow, or a jingly wind chime?',
+      ask: 'What should {name} make to keep hungry beaks off the seeds: a scarecrow, or a jingly wind chime?',
       options: [
         {
           icon: '👒',

@@ -129,23 +129,23 @@ export default {
   },
   choices: [
     {
-      afterPage: 4,
-      ask: 'Who should {name} run to ask for help first: Grandpa, or the big brown cow?',
+      afterPage: 6,
+      ask: 'Who should {name} line up behind first: Grandpa, or the big brown cow?',
       options: [
         {
           icon: '👴',
           label: 'Grandpa',
-          line: '{name} fetches Grandpa, who rolls up his sleeves and says, “Leave it to me!”',
+          line: 'Grandpa rolls up his sleeves and says, “Leave it to me!”',
         },
         {
           icon: '🐄',
           label: 'The big brown cow',
-          line: '{name} fetches the cow, who moos, “Moo-ve over!” and grabs the rope with her teeth.',
+          line: 'The cow moos, “Moo-ve over!” and gets in line.',
         },
       ],
     },
     {
-      afterPage: 10,
+      afterPage: 11,
       ask: 'What should {name} make for the moles’ new home: a welcome sign, or a tiny doormat?',
       options: [
         {

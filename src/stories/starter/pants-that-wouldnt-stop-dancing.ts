@@ -24,7 +24,7 @@ const step2: PageTexts = [
   'The whole town starts dancing after them!',
   'The pants dance up the clock tower!',
   '{name} hears music in the pocket. A music box!',
-  '{name} closes the lid. Click. The pants stop!',
+  'Lumi climbs up and closes the lid. Click. The pants stop!',
   'Grandma opens it again. One more dance!',
 ];
 
@@ -38,7 +38,7 @@ const step3: PageTexts = [
   'Everyone chases them, but the music is so catchy that the whole town starts dancing too. Even the mail carrier!',
   'The pants dance all the way up the clock tower and do a high kick on the top. Everyone gasps!',
   '{name} hears a tinkly tune coming from the pants. There’s a tiny music box in the back pocket, still playing!',
-  '{name} climbs up, reaches into the pocket and closes the lid. Click. The music stops. The pants flop down.',
+  '{name} calls up from the square, and Lumi climbs the tower, reaches into the pocket and closes the lid. Click. The music stops. The pants flop down.',
   'Grandpa puts his pants back on, laughing. Then Grandma opens the music box. “One more dance!” Everyone dances!',
 ];
 
@@ -52,7 +52,7 @@ const step4: PageTexts = [
   'Everyone chases after the pants. But the music is so catchy that soon the whole town is dancing too: the baker, the mail carrier, a dog and three grandmas in a conga line!',
   'The pants dance all the way up the stairs of the clock tower, out onto the very top, and do a high kick right on the edge. Everyone in the square gasps. “Come down, pants!”',
   'Then {name} notices something. Even when the band stops playing, a tinkly little tune keeps coming from the pants. {name} looks closer. There’s a tiny music box in the back pocket, still playing!',
-  '{name} climbs the tower, very carefully, reaches into the pocket and closes the music box lid. Click. The music stops. The pants give a happy sigh and flop down, still and quiet.',
+  '{name} stays safely in the square and calls up, “Lumi, close the lid!” Lumi climbs the tower, very carefully, reaches into the pocket and closes the music box lid. Click. The music stops. The pants give a happy sigh and flop down, still and quiet.',
   'Grandpa laughs and puts his pants back on, with cream still on his nose. Then Grandma winks, takes the music box and opens the lid. “One more dance!” she says. And everybody dances.',
 ];
 
@@ -66,7 +66,7 @@ const step5: PageTexts = [
   'Everyone chases after the pants. But the music is so catchy that soon the whole town is dancing too: the baker, the mail carrier, a dog on its back legs and three grandmas in a long, wiggly conga line!',
   'The pants dance all the way up the winding stairs of the clock tower, out onto the very top, and do an enormous high kick right on the edge. Everyone in the square gasps. “Come down, pants! It’s dangerous!”',
   'Then {name} notices something. Even when the band stops playing, a tinkly little tune keeps coming from the pants. {name} looks closer. There’s a tiny music box tucked in the back pocket, still playing away!',
-  '{name} climbs the tower, very carefully, step by step, reaches into the pocket and closes the music box lid. Click. The music stops. The pants give a happy little sigh and flop down, still and quiet at last.',
+  '{name} stays safely in the square and calls up, “Lumi, please close the lid!” Lumi climbs the tower, very carefully, step by step, reaches into the pocket and closes the music box lid. Click. The music stops. The pants give a happy little sigh and flop down, still and quiet at last.',
   'Grandpa laughs and laughs and puts his pants back on, with cream still on his nose. Then Grandma winks, takes the little music box and opens the lid. “One more dance!” she says. And everybody in the whole town dances.',
 ];
 
@@ -80,7 +80,7 @@ const step6: PageTexts = [
   'Everyone chases after the pants. But the music is so catchy that soon the whole town is dancing too: the baker in his apron, the mail carrier with her bag, a dog on its back legs and three grandmas in a long, wiggly conga line!',
   'The pants dance all the way up the winding stairs of the clock tower, out onto the very top, and do an enormous high kick right on the edge, next to the clock hands. Everyone in the square gasps. “Come down, pants! It’s dangerous up there!”',
   'Then {name} notices something that nobody else has. Even when the band stops playing, a tinkly little tune keeps coming from the pants. {name} listens carefully, then looks closer. There’s a tiny silver music box tucked in the back pocket, still playing away all by itself!',
-  '{name} climbs the tower, very carefully, step by winding step, reaches into the back pocket and closes the music box lid. Click. The music stops. The pants give a happy little sigh, as if they’d had the best day ever, and flop down, still and quiet at last.',
+  '{name} stays safely in the square and calls up, “Lumi, please close the lid in the back pocket!” Lumi climbs the tower, very carefully, step by winding step, reaches into the pocket and closes the music box lid. Click. The music stops. The pants give a happy little sigh, as if they’d had the best day ever, and flop down, still and quiet at last.',
   'Grandpa laughs and laughs and puts his pants back on, with cream still on his nose. “I left that music box in there fifty years ago!” Then Grandma winks, takes the little music box and opens the lid. “One more dance!” she says. And everybody in the whole town dances.',
 ];
 
@@ -104,7 +104,7 @@ export default {
     'The whole town dancing in a conga line after the pants.',
     'The pants high-kicking on top of the clock tower; the crowd gasping.',
     'The child listening closely, spotting a tiny music box in the back pocket.',
-    'The child at the top of the tower closing the music box; the pants flopping still.',
+    'The child calling up from the square while Lumi at the top of the tower closes the music box; the pants flopping still.',
     'Grandpa in his pants with cream on his nose; Grandma opening the music box; everyone dancing at sunset.',
   ],
   text: {

@@ -173,7 +173,7 @@ export default {
         {
           icon: '🧣',
           label: 'A little blanket',
-          line: '{name} tucks a little blanket around Woolly. Only the ears and nose peek out.',
+          line: '{name} fetches a little blanket for Woolly. It is soft and warm.',
         },
       ],
     },

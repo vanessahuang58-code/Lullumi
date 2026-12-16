@@ -173,7 +173,7 @@ export default {
         {
           icon: '🤲',
           label: 'A gentle pat',
-          line: '{name} pats the old wall gently. Hum gives a soft, happy creak.',
+          line: '{name} pats the old wall gently. It feels warm and a little bumpy.',
         },
       ],
     },

@@ -68,7 +68,7 @@ const step4: PageTexts = [
 const step5: PageTexts = [
   'At last the rain stops, drip, drop, drip, plop. {name}, Lumi the fox and Dream the bunny splash outside in their boots and look up at the sky, waiting for the rainbow to come out.',
   'Out she comes, slowly, stretching right across the sky. But she is all grey, like a dull, cloudy day. “The storm shook all my colors off,” she sniffs sadly. “Now I’m just plain grey.”',
-  'Her colors have splashed down all over the land below, like spilled paint pots. So {name} grabs a stack of buckets, and Lumi and Dream grab paintbrushes as tall as they are.',
+  'Her colors have splashed down all over the land below, like spilled paint pots. So {name} grabs some buckets, and Lumi and Dream grab paintbrushes as tall as they are.',
   'First they scoop up red from the strawberry patch, where it has puddled between the berries. Then they scoop orange from the pumpkin field, all warm and glowing like a sunset.',
   'Next they scoop yellow from the tall, nodding sunflowers, and green from the frog pond. “Ribbit,” says a frog, looking down at itself, now slightly less green than before.',
   'Then they scoop blue from the bluebell wood, cool and bright as the sea. On the way back, Dream stops to sniff a big purple lavender bush, very, very deeply. Sniiiiff.',
@@ -84,7 +84,7 @@ const step5: PageTexts = [
 const step6: PageTexts = [
   'At last the rain stops, drip, drop, drip, plop, and the clouds begin to drift apart. {name}, Lumi the fox and Dream the bunny splash outside in their wellington boots and look up at the sky, waiting eagerly for the rainbow to come out.',
   'Out she comes, slowly, stretching her long arc right across the sky. But she is all grey, like a dull, drizzly day. “The storm shook all my colors right off,” she sniffs sadly, with a wobble in her voice. “Now I’m just plain grey.”',
-  'Her colors have splashed down all over the land below, like paint pots knocked off a shelf. So {name} grabs a whole stack of buckets, and Lumi and Dream grab paintbrushes that are taller than they are, and off they go.',
+  'Her colors have splashed down all over the land below, like paint pots knocked off a shelf. So {name} grabs some buckets, and Lumi and Dream grab paintbrushes that are taller than they are, and off they go.',
   'First they scoop up red from the strawberry patch, where it has puddled in shiny pools between the berries. Then they scoop orange from the pumpkin field, all warm and glowing like a sunset that has fallen to the ground.',
   'Next they scoop yellow from the tall, nodding sunflowers, careful not to bump the bees, and green from the frog pond. “Ribbit,” says a frog, looking down at itself with some concern, now slightly less green than it was before.',
   'Then they scoop blue from the bluebell wood, cool and bright as the sea on a summer morning. On the way back, Dream stops to sniff a big, bushy lavender plant, very, very deeply, nose right in the flowers. Sniiiiiff.',
@@ -144,7 +144,7 @@ export default {
       ],
     },
     {
-      afterPage: 7,
+      afterPage: 8,
       ask: 'Where should {name} look for purple first: under the bridge, or up in the clouds?',
       options: [
         {

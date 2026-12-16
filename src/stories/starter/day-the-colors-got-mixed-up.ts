@@ -24,7 +24,7 @@ const step2: PageTexts = [
   'The traffic lights are all mixed up!',
   'The sun turns blue. Brr! Everyone is chilly!',
   '{name} sees the paint pots are in the wrong order.',
-  'They put them back in rainbow order!',
+  'The friends put them back in rainbow order!',
   'All fixed! But Lumi’s tail tip stays blue.',
 ];
 
@@ -38,7 +38,7 @@ const step3: PageTexts = [
   'The traffic lights are all mixed up. Cars stop and go at the wrong times. Honk! Honk!',
   'Then the sun turns blue. Everyone feels chilly. Bees can’t find the yellow flowers. Uh-oh!',
   '{name} looks at the paint box. The pots spun around in the sneeze. They’re in the wrong order!',
-  'So they put them back in rainbow order: red, orange, yellow, green, blue, indigo, violet. Swish goes the brush!',
+  'So the friends put them back in rainbow order: red, orange, yellow, green, blue, indigo, violet. Swish goes the brush!',
   'Every color jumps back to its place. Hooray! But the tip of Lumi’s tail stays blue.',
 ];
 
@@ -52,7 +52,7 @@ const step4: PageTexts = [
   'The traffic lights are all mixed up too. Nobody knows when to stop or go. Cars go when they should stop and stop when they should go. HONK! HONK! A bus drives in a circle.',
   'Then the sun turns cold, icy blue. Everyone starts to shiver. The bees buzz around in a panic because they can’t find any yellow flowers. This is getting serious!',
   '{name} looks carefully at the paint box. All seven pots spun around in the sneeze, and now they’re in a jumbled-up order. “That’s it!” says {name}. “The colors are in the wrong places!”',
-  'So they line the pots up again, in rainbow order: red, orange, yellow, green, blue, indigo, violet. Then {name} gives the magic brush one big swish through the air!',
+  'So the friends line the pots up again, in rainbow order: red, orange, yellow, green, blue, indigo, violet. Then {name} gives the magic brush one big swish through the air!',
   'WHOOSH! Every color flies back to where it belongs. The sun is golden, the grass is green and Dream is white again. Hooray! But the very tip of Lumi’s tail stays bright blue.',
 ];
 
@@ -66,7 +66,7 @@ const step5: PageTexts = [
   'The traffic lights are all mixed up too. Nobody knows when to stop or go. Cars go when they should stop and stop when they should go. HONK! HONK! A confused bus drives round and round in a circle.',
   'Then the sun turns a cold, icy blue. Everyone starts to shiver and reach for their scarves. The bees buzz around in a panic because they can’t find a single yellow flower. This is getting serious!',
   '{name} looks carefully at the paint box. All seven pots spun around during the sneeze, and now they’re in a jumbled-up order. “That’s it!” says {name}. “The paints got mixed up, so the colors went to all the wrong places!”',
-  'So they line the pots up again, carefully, in rainbow order: red, orange, yellow, green, blue, indigo and violet. Then {name} lifts the magic brush and gives it one big swish through the air!',
+  'So the friends line the pots up again, carefully, in rainbow order: red, orange, yellow, green, blue, indigo and violet. Then {name} lifts the magic brush and gives it one big swish through the air!',
   'WHOOSH! Every color flies back to where it belongs, like birds going home. The sun is warm and golden, the grass is green and Dream is fluffy white again. Hooray! But the very tip of Lumi’s tail stays bright blue.',
 ];
 
@@ -80,7 +80,7 @@ const step6: PageTexts = [
   'The traffic lights are all mixed up too. Nobody knows when to stop or go. Cars go when they should stop and stop when they should go. HONK! HONK! A very confused bus drives round and round the roundabout in a circle.',
   'Then the sun turns a cold, icy blue. Everyone starts to shiver and reach for their woolly scarves. The bees buzz around in a panic because they can’t find a single yellow flower anywhere. This is getting very serious indeed!',
   '{name} looks carefully at the paint box. All seven pots spun around during the sneeze, and now they’re in a jumbled-up order. “That’s it!” says {name}. “The paints got mixed up in the box, so all the colors went to the wrong places!”',
-  'So they line the pots up again, carefully, in rainbow order: red, orange, yellow, green, blue, indigo and violet, just like a real rainbow. Then {name} lifts the magic brush high and gives it one big swish through the air!',
+  'So the friends line the pots up again, carefully, in rainbow order: red, orange, yellow, green, blue, indigo and violet, just like a real rainbow. Then {name} lifts the magic brush high and gives it one big swish through the air!',
   'WHOOSH! Every color flies back to where it belongs, like birds flying home to their nests. The sun is warm and golden, the grass is green and Dream is fluffy white again. Hooray! But the very tip of Lumi’s tail stays bright blue, and Lumi decides it looks rather fashionable.',
 ];
 
@@ -114,7 +114,7 @@ export default {
   },
   choices: [
     {
-      afterPage: 3,
+      afterPage: 4,
       ask: 'What should {name} do first in the mixed-up town: taste a blue banana, or roll in the purple grass?',
       options: [
         {

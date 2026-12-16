@@ -180,17 +180,17 @@ export default {
     },
     {
       afterPage: 8,
-      ask: 'As the Moonmoths sing, what should {name} do: hum along very softly, or just lie back and listen?',
+      ask: 'As the Moonmoths get ready to hum the lullaby, what should {name} do: hum along very softly, or just lie back and listen?',
       options: [
         {
           icon: '🎵',
           label: 'Hum along',
-          line: '{name} hums along very softly. The Moonmoths smile. It sounds just right.',
+          line: '{name} hums along very softly as the Moonmoths begin. It sounds just right.',
         },
         {
           icon: '👂',
           label: 'Just listen',
-          line: '{name} lies back and listens, eyes half closed. Every note feels like a soft blanket.',
+          line: '{name} lies back to listen, eyes half closed, ready for the lullaby.',
         },
       ],
     },

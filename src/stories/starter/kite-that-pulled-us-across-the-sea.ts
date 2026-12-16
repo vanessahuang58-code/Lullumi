@@ -130,7 +130,7 @@ export default {
   choices: [
     {
       afterPage: 3,
-      ask: 'How should {name} fly: holding the string with both hands, or swinging on the kite’s tail?',
+      ask: 'How should {name} fly: holding the string with both hands, or holding on with one hand and waving?',
       options: [
         {
           icon: '🪁',
@@ -138,9 +138,9 @@ export default {
           line: '{name} holds the string tight with both hands, feet dangling over the sea.',
         },
         {
-          icon: '🎀',
-          label: 'Swing on the tail',
-          line: '{name} swings on the kite’s tail of bows, like a swing in the sky. Wheee!',
+          icon: '👋',
+          label: 'Hold on with one hand and wave',
+          line: '{name} holds on with one hand and waves hello to the clouds. Wheee!',
         },
       ],
     },

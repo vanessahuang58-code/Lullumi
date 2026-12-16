@@ -114,7 +114,7 @@ export default {
   },
   choices: [
     {
-      afterPage: 3,
+      afterPage: 2,
       ask: 'What should {name} whisper to Nell before the box closes: “Thank you,” or “See you someday”?',
       options: [
         {

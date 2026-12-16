@@ -131,7 +131,7 @@ export default {
       ],
     },
     {
-      afterPage: 6,
+      afterPage: 7,
       ask: 'What should {name} try to catch: the bouncing giggles, or the dancing letters?',
       options: [
         {

@@ -32,7 +32,7 @@ const step2: PageTexts = [
 const step3: PageTexts = [
   '{name} and Benny the bear cub are best friends. They swing together, share snacks and build the best dens.',
   'One day, Benny has big news. “My mom has a new job, polishing the moon. We’re moving there!”',
-  '{name} doesn’t want Benny to go. So {name} hides his suitcase under the bed. But his mom finds it.',
+  '{name} doesn’t want Benny to go. So {name} hides Benny’s suitcase under the bed. But Benny’s mom finds it.',
   'Then {name}, Lumi the fox and Dream the bunny tie a hundred ribbons to the rocket, to hold it down!',
   'But the rocket goes WHOOSH! The ribbons flutter like a tail. Benny waves from the window. Bye, Benny!',
   'The next day, the swing next to {name} is empty. Nothing feels fun. {name} misses Benny so much.',
@@ -90,7 +90,7 @@ export default {
   mood: 'daytime',
   genre: 'feelings',
   blurb:
-    '{name}’s best friend Benny the bear is moving away, all the way to the moon! {name} hides his suitcase and ties the rocket down with ribbons, but the rocket goes WHOOSH.',
+    '{name}’s best friend Benny the bear is moving away, all the way to the moon! {name} hides Benny’s suitcase and ties the rocket down with ribbons, but the rocket goes WHOOSH.',
   lesson: 'When a friend moves far away, you can miss them and still stay friends.',
   artStyle:
     'Tender, whimsical picture-book art in soft watercolor and colored pencil with a storybook-space feel: a cozy street with two swings and a blanket den, a sweet bear cub and his mom, a little round-windowed rocket tied to a garden fence with a hundred colorful ribbons that flutter behind it like a rainbow tail as it lifts off, an empty swing creaking, a big silver moon over rooftops, a child at a bedroom window blinking a flashlight, a tiny light blinking back from a little house on the moon’s edge, a parcel with a moon stamp and a bouncing moon rock. Soft blues, silver, warm lamp gold and ribbon brights. Lumi is a small orange fox with a softly glowing tail, Dream a white bunny. Bittersweet, hopeful and clear.',
