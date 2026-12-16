@@ -197,6 +197,7 @@ import sockMonsterWhoWantedAPair from './sock-monster-who-wanted-a-pair';
 import soupThatMadeEveryoneOlder from './soup-that-made-everyone-older';
 import squareCakeThatKeptGoingRound from './square-cake-that-kept-going-round';
 import squirrelsWhoFoughtOverAnAcorn from './squirrels-who-fought-over-an-acorn';
+import starLanternThatWasTooBig from './star-lantern-that-was-too-big';
 import starQueenAndTheFrozenGarden from './star-queen-and-the-frozen-garden';
 import starSeeds from './star-seeds';
 import starWhoCouldntFallAsleep from './star-who-couldnt-fall-asleep';
@@ -483,6 +484,7 @@ export const starterStories: readonly StarterStory[] = [
   carpStreamerThatWouldntSwim,
   squareCakeThatKeptGoingRound,
   littleBoatThatKeptFloatingBack,
+  starLanternThatWasTooBig,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
