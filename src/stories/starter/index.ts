@@ -1,6 +1,7 @@
 import badgerAndTheBigMad from './badger-and-the-big-mad';
 import bearWhoCouldntHibernate from './bear-who-couldnt-hibernate';
 import bearWhoWouldntShareTheSwing from './bear-who-wouldnt-share-the-swing';
+import bestFriendWhoMovedToTheMoon from './best-friend-who-moved-to-the-moon';
 import birthdayBalloonThatGrew from './birthday-balloon-that-grew';
 import birthdayCakeThatRanAway from './birthday-cake-that-ran-away';
 import blanketMadeOfNightSky from './blanket-made-of-night-sky';
@@ -275,6 +276,7 @@ export const starterStories: readonly StarterStory[] = [
   puzzlePieceWhoDidntFit,
   hippoAndTheGreenFrogFeeling,
   giggleThatWouldntStop,
+  bestFriendWhoMovedToTheMoon,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
