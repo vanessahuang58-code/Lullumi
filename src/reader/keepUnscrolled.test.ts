@@ -8,8 +8,10 @@ describe('keepUnscrolled (web)', () => {
     const letGo = keepUnscrolled(frame);
 
     frame.scrollLeft = 38;
+    frame.scrollTop = 12;
     frame.dispatchEvent(new Event('scroll'));
     expect(frame.scrollLeft).toBe(0);
+    expect(frame.scrollTop).toBe(0);
 
     letGo?.();
     frame.scrollLeft = 38;
