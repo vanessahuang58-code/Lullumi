@@ -96,6 +96,7 @@ import pillowFortThatFloatedAway from './pillow-fort-that-floated-away';
 import pirateShipInTheBathtub from './pirate-ship-in-the-bathtub';
 import porcupineWhoWantedAHug from './porcupine-who-wanted-a-hug';
 import pumpkinWhoWantedToGlow from './pumpkin-who-wanted-to-glow';
+import puzzlePieceWhoDidntFit from './puzzle-piece-who-didnt-fit';
 import rainbowWhoLostHerColors from './rainbow-who-lost-her-colors';
 import rainyDayPuddleParade from './rainy-day-puddle-parade';
 import reindeerAfraidOfHeights from './reindeer-afraid-of-heights';
@@ -269,6 +270,7 @@ export const starterStories: readonly StarterStory[] = [
   worryMonsterWhoAteTheWhatIfs,
   badgerAndTheBigMad,
   fireflyAfraidOfTheDark,
+  puzzlePieceWhoDidntFit,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
