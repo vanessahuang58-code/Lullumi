@@ -123,11 +123,11 @@ export function MovingPicture({
     const x = tap.locationX ?? tap.offsetX ?? 0;
     const y = tap.locationY ?? tap.offsetY ?? 0;
     setBursts((current) => [...current.slice(1 - maxBursts), { id, x, y }]);
-    timers.current.add(
-      setTimeout(() => {
-        setBursts((current) => current.filter((burst) => burst.id !== id));
-      }, burstMs),
-    );
+    const timer = setTimeout(() => {
+      timers.current.delete(timer);
+      setBursts((current) => current.filter((burst) => burst.id !== id));
+    }, burstMs);
+    timers.current.add(timer);
   };
   return (
     // The frame carries the label: the painting inside it moves past its edges.
