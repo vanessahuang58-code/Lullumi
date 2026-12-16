@@ -174,6 +174,7 @@ import pumpkinWhoWantedToGlow from './pumpkin-who-wanted-to-glow';
 import puzzlePieceWhoDidntFit from './puzzle-piece-who-didnt-fit';
 import rainbowWhoLostHerColors from './rainbow-who-lost-her-colors';
 import rainyDayPuddleParade from './rainy-day-puddle-parade';
+import rakhiThatRolledAway from './rakhi-that-rolled-away';
 import rapunzelAndTheCometTower from './rapunzel-and-the-comet-tower';
 import reindeerAfraidOfHeights from './reindeer-afraid-of-heights';
 import robotDogWhoCouldntFetch from './robot-dog-who-couldnt-fetch';
@@ -505,6 +506,7 @@ export const starterStories: readonly StarterStory[] = [
   dandiyaSticksThatDancedAway,
   kitchenWithRoomForEveryone,
   dayTheDogsWoreFlowers,
+  rakhiThatRolledAway,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
