@@ -182,6 +182,7 @@ import shoemakerAndTheStarElves from './shoemaker-and-the-star-elves';
 import shoppingCartThatWouldntStop from './shopping-cart-that-wouldnt-stop';
 import sidekickWhoSavedTheDay from './sidekick-who-saved-the-day';
 import sleepySnowGlobe from './sleepy-snow-globe';
+import sleepyUnicornLullaby from './sleepy-unicorn-lullaby';
 import slothWhoWasToldToHurry from './sloth-who-was-told-to-hurry';
 import slowestBoatInTheWorld from './slowest-boat-in-the-world';
 import snailWhoWasTooFast from './snail-who-was-too-fast';
@@ -471,6 +472,7 @@ export const starterStories: readonly StarterStory[] = [
   fairyWhoCouldntFlyYet,
   unicornHairSalon,
   snowflakeFairyBall,
+  sleepyUnicornLullaby,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
