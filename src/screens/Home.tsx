@@ -4,6 +4,7 @@ import { Link } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
 
 import sky from '@/assets/art/home-sky.svg';
+import { HomeMode } from '@/modes/HomeMode';
 import { Bookshelf } from '@/stories/Bookshelf';
 import { moodLabel, moodList, moods, stories } from '@/stories/catalog';
 import { brand } from '@/theme/palette';
@@ -30,6 +31,8 @@ export function Home() {
             </Text>
           </Stack>
         </View>
+
+        <HomeMode />
 
         <Inline gap="3" justify="center" wrap="wrap">
           <ComingSoon what="The story maker">

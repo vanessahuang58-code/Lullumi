@@ -1,6 +1,8 @@
 import { describe, expect, it, jest } from '@jest/globals';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { DataProvider } from '@data-client/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 
+import { save } from '@/storage/device';
 import { stories } from '@/stories/catalog';
 import { ThemeRoot } from '@/theme/ThemeRoot';
 
@@ -56,5 +58,23 @@ describe('Library', () => {
     expect(mockSetParams).toHaveBeenLastCalledWith({ mood: 'daytime' });
     fireEvent.click(screen.getByRole('radio', { name: /All/ }));
     expect(mockSetParams).toHaveBeenLastCalledWith({ mood: undefined });
+  });
+
+  it('opens on the bedtime shelf in Night mode', async () => {
+    save('mode-settings', { choice: 'night' });
+    mockParams.mood = undefined;
+    render(
+      <DataProvider>
+        <ThemeRoot>
+          <Library />
+        </ThemeRoot>
+      </DataProvider>,
+    );
+    await waitFor(() =>
+      expect(screen.getByRole('radio', { name: /Bedtime/ }).getAttribute('aria-checked')).toBe(
+        'true',
+      ),
+    );
+    save('mode-settings', {});
   });
 });

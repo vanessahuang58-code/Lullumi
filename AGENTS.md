@@ -44,6 +44,9 @@ need a check on a device.
 - **Brand**: colors in `src/theme/palette.ts`, fonts Nunito (body) and Fredoka (display) in
   `public/fonts/`, logo and icons drawn by `scripts/brand.mjs` (`yarn brand`). Change generated
   assets in `assets/brand/` only through that script.
+- **Day and Night**: the time of day (`src/modes/`) sets the look, music, narration and rewards.
+  Background music is Lullumi's own, written by `python3 scripts/music.py` into `assets/music/`;
+  change it only through that script. Stars come only from reading aloud, and never from paying.
 - **UI rules**: explanations live in tooltips (a tap on a phone), not text blocks; a control that
   does nothing right now is shown disabled; icons over text labels; each area of a screen has one
   way to change what it shows; motion is springs, and gestures run on the UI thread.

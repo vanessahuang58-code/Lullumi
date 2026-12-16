@@ -1,7 +1,7 @@
 import { describe, expect, it } from '@jest/globals';
 
 import { books } from './books';
-import { bookSteps, pagesBeforeRest, pickedLine, reachableSteps } from './steps';
+import { bookSteps, pagesBeforeRest, pickedLine, reachableSteps, withStoryPicks } from './steps';
 
 const stars = books.find((b) => b.story.id === 'night-the-stars-fell-down')!.story;
 const clouds = books.find((b) => b.story.id === 'collected-clouds')!.story;
@@ -57,5 +57,27 @@ describe('pickedLine', () => {
   it('adds nothing before an answer, or where no question was asked', () => {
     expect(pickedLine(stars, 2, [])).toBeUndefined();
     expect(pickedLine(stars, 3, [1])).toBeUndefined();
+  });
+});
+
+describe('Night mode steps', () => {
+  it('asks only the questions a grown-up allows, and the story picks the rest', () => {
+    const one = bookSteps(clouds, { rest: false, questions: 1 });
+    expect(one.filter((s) => s.kind === 'choice')).toEqual([{ kind: 'choice', choice: 0 }]);
+    expect(bookSteps(clouds, { rest: false, questions: 0 }).some((s) => s.kind === 'choice')).toBe(
+      false,
+    );
+    expect(withStoryPicks(clouds, 1, [1])).toEqual([1, 0]);
+    expect(withStoryPicks(clouds, 0, [])).toEqual([0, 0]);
+    expect(withStoryPicks(clouds, Infinity, [])).toEqual([-1, -1]);
+  });
+
+  it('rests only when asked to', () => {
+    expect(
+      bookSteps(stars, { rest: false, questions: Infinity }).some((s) => s.kind === 'rest'),
+    ).toBe(false);
+    expect(
+      bookSteps(clouds, { rest: true, questions: Infinity }).some((s) => s.kind === 'rest'),
+    ).toBe(false);
   });
 });

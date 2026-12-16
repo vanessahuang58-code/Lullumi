@@ -16,16 +16,33 @@ export type Step =
  */
 export const pagesBeforeRest = 8;
 
+/** How a book reads: Night mode has the rest moment and asks fewer questions. */
+export interface StepOptions {
+  /** Pause for rest-or-continue after eight pages. */
+  readonly rest: boolean;
+  /** How many of the book's questions the child answers; the story picks the rest. */
+  readonly questions: number;
+}
+
+/** A bedtime book rests and asks every question; a daytime book only asks. */
+const byMood = (story: StarterStory): StepOptions => ({
+  rest: story.mood === 'bedtime',
+  questions: Infinity,
+});
+
 /** Every step of the book, in reading order. Pages count from 0. */
-export function bookSteps(story: StarterStory): readonly Step[] {
+export function bookSteps(
+  story: StarterStory,
+  { rest, questions }: StepOptions = byMood(story),
+): readonly Step[] {
   const steps: Step[] = [];
   const pageCount = story.scenes.length;
   for (let page = 0; page < pageCount; page++) {
     steps.push({ kind: 'page', page });
     const read = page + 1;
     const choice = story.choices?.findIndex((c) => c.afterPage === read) ?? -1;
-    if (choice >= 0) steps.push({ kind: 'choice', choice });
-    if (story.mood === 'bedtime' && read === pagesBeforeRest && pageCount > read) {
+    if (choice >= 0 && choice < questions) steps.push({ kind: 'choice', choice });
+    if (rest && read === pagesBeforeRest && pageCount > read) {
       steps.push({ kind: 'rest' });
     }
   }
@@ -65,4 +82,18 @@ export function pickedLine(
   const choice = story.choices?.findIndex((c) => c.afterPage === page) ?? -1;
   if (choice < 0) return undefined;
   return story.choices?.[choice]?.options[picks[choice] ?? -1]?.line;
+}
+
+/**
+ * The answers so far, with the story's own pick (the first answer) for each
+ * question the child isn't asked.
+ */
+export function withStoryPicks(
+  story: StarterStory,
+  questions: number,
+  picks: readonly number[],
+): readonly number[] {
+  return (story.choices ?? []).map((_, choice) =>
+    choice >= questions && (picks[choice] ?? -1) < 0 ? 0 : (picks[choice] ?? -1),
+  );
 }
