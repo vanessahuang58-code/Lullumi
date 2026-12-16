@@ -3,6 +3,7 @@ import bearWhoCouldntHibernate from './bear-who-couldnt-hibernate';
 import bearWhoWouldntShareTheSwing from './bear-who-wouldnt-share-the-swing';
 import beautyAndTheMoonBeast from './beauty-and-the-moon-beast';
 import bestFriendWhoMovedToTheMoon from './best-friend-who-moved-to-the-moon';
+import bigRobotRace from './big-robot-race';
 import birthdayBalloonThatGrew from './birthday-balloon-that-grew';
 import birthdayCakeThatRanAway from './birthday-cake-that-ran-away';
 import blanketMadeOfNightSky from './blanket-made-of-night-sky';
@@ -393,6 +394,7 @@ export const starterStories: readonly StarterStory[] = [
   superPetsForADay,
   captainBubbleWrap,
   robotWhoWantedToDance,
+  bigRobotRace,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
