@@ -161,6 +161,7 @@ import squirrelsWhoFoughtOverAnAcorn from './squirrels-who-fought-over-an-acorn'
 import starQueenAndTheFrozenGarden from './star-queen-and-the-frozen-garden';
 import starSeeds from './star-seeds';
 import starWhoCouldntFallAsleep from './star-who-couldnt-fall-asleep';
+import superPetsForADay from './super-pets-for-a-day';
 import superSneeze from './super-sneeze';
 import superheroAfraidOfTheDark from './superhero-afraid-of-the-dark';
 import superheroesWhoCouldntAgree from './superheroes-who-couldnt-agree';
@@ -387,6 +388,7 @@ export const starterStories: readonly StarterStory[] = [
   sidekickWhoSavedTheDay,
   superheroAfraidOfTheDark,
   greatRescueRace,
+  superPetsForADay,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
