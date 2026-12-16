@@ -161,6 +161,7 @@ import pirateShipInTheBathtub from './pirate-ship-in-the-bathtub';
 import pirateWhoCouldntSayArrr from './pirate-who-couldnt-say-arrr';
 import popcornThatWouldntStopPopping from './popcorn-that-wouldnt-stop-popping';
 import porcupineWhoWantedAHug from './porcupine-who-wanted-a-hug';
+import potThatBubbledOver from './pot-that-bubbled-over';
 import princessAndTheMoonPondFrog from './princess-and-the-moon-pond-frog';
 import princessAndTheStarPea from './princess-and-the-star-pea';
 import princessPoppysBakery from './princess-poppys-bakery';
@@ -495,6 +496,7 @@ export const starterStories: readonly StarterStory[] = [
   openHouseWithAHundredGuests,
   nightTheDrummerLostHisVoice,
   dreamsCousinTheMoonRabbit,
+  potThatBubbledOver,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
