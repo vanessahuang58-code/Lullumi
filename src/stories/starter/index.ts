@@ -209,6 +209,7 @@ import upsideDownDay from './upside-down-day';
 import vacuumThatAteTheLivingRoom from './vacuum-that-ate-the-living-room';
 import veryPoliteVolcano from './very-polite-volcano';
 import villainWhoStoleTheGiggles from './villain-who-stole-the-giggles';
+import weaverGirlAndTheMagpieBridge from './weaver-girl-and-the-magpie-bridge';
 import wellOfTinyWishes from './well-of-tiny-wishes';
 import whaleWithTheHiccups from './whale-with-the-hiccups';
 import whyDoWeSleep from './why-do-we-sleep';
@@ -447,6 +448,7 @@ export const starterStories: readonly StarterStory[] = [
   motherHolleAndTheSnowQuilts,
   twigTheLittleStarSwan,
   kaguyaTheMoonPrincess,
+  weaverGirlAndTheMagpieBridge,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
