@@ -64,6 +64,7 @@ import hugMachine from './hug-machine';
 import iceCreamThatFell from './ice-cream-that-fell';
 import insideTheBeehive from './inside-the-beehive';
 import islandThatWasATurtle from './island-that-was-a-turtle';
+import journeyOfARaindrop from './journey-of-a-raindrop';
 import jungleDrumMystery from './jungle-drum-mystery';
 import kindnessValentines from './kindness-valentines';
 import kingdomInsideARaindrop from './kingdom-inside-a-raindrop';
@@ -299,6 +300,7 @@ export const starterStories: readonly StarterStory[] = [
   grumpyMorningHair,
   insideTheBeehive,
   helloPlanets,
+  journeyOfARaindrop,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
