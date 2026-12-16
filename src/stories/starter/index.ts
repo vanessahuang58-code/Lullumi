@@ -158,6 +158,7 @@ import squirrelsWhoFoughtOverAnAcorn from './squirrels-who-fought-over-an-acorn'
 import starQueenAndTheFrozenGarden from './star-queen-and-the-frozen-garden';
 import starSeeds from './star-seeds';
 import starWhoCouldntFallAsleep from './star-who-couldnt-fall-asleep';
+import superSneeze from './super-sneeze';
 import superheroesWhoCouldntAgree from './superheroes-who-couldnt-agree';
 import tallestTreeInTheWorld from './tallest-tree-in-the-world';
 import teapotWhoCouldntStopSinging from './teapot-who-couldnt-stop-singing';
@@ -375,6 +376,7 @@ export const starterStories: readonly StarterStory[] = [
   dayOfTheIceCreamMeteor,
   lumiAndTheLostSuperGlow,
   heroSchoolTestDay,
+  superSneeze,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
