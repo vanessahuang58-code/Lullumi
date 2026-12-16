@@ -17,13 +17,15 @@ Run it again after changing a hand list (see data/words/README.md for the inputs
 """
 
 import argparse
+import functools
 import json
 import math
 import re
 from collections import defaultdict
 from pathlib import Path
 
-from wordfreq import word_frequency, zipf_frequency
+from wordfreq import word_frequency
+from wordfreq import zipf_frequency as _zipf_frequency
 
 ROOT = Path(__file__).resolve().parents[2]
 HAND = ROOT / 'data/words/hand'
@@ -46,7 +48,7 @@ BAD_ANYWHERE = (
 ).split()
 # Word starts that make a word unfit for children (porn, pornography); slurs that are also the
 # start of innocent words (spic: spice) are whole words in kept-out.txt instead.
-BAD_STARTS = (
+BAD_STARTS = tuple((
     'sexis sexual nigg slut penis vagin pussy tits boob porn masturb anal anus rectum clitor semen '
     'sperm orgas sodom pedo paedo bastard asshole arse wank twat bollock scrot testic fellat jizz '
     'dildo pubic ejacul incest bestial heroin cocain rapist molest fag dyke tranny retard '
@@ -55,13 +57,13 @@ BAD_STARTS = (
     'condom contracept abort syphil gonorr herpes venereal lynch suicid homicid murder massacre '
     'slaughter genocid terroris torture behead decapit dismember mutilat corpse cadaver necro gore '
     'satan demon devil exorc occult witchcraft voodoo cock'
-).split()
+).split())
 # Innocent words that start with a bad word start.
-SAFE_STARTS = (
+SAFE_STARTS = tuple((
     'analog analy analgesic arsen cockatoo cockatiel cockpit cockle '
     'cockroach cocky cockier cockiest cockily cockiness cocker cockerel cockscomb pedometer pimple '
     'demonstr crotchet heroine condominium'
-).split()
+).split())
 
 
 # How common SCOWL says a word is (10 = most common) nudges its grade.
@@ -78,11 +80,23 @@ def hand_words(name):
     return [w for line in path.open() if not line.startswith('#') for w in line.split()]
 
 
+@functools.cache
+def zipf_frequency(word, lang):
+    """wordfreq's zipf frequency, looked up once per word."""
+    return _zipf_frequency(word, lang)
+
+
+@functools.cache
+def scowl_file(scowl, spelling, level):
+    """One SCOWL word file, read once."""
+    return tuple(json.loads((scowl / f'{spelling}-words-{level}.json').read_text()))
+
+
 def scowl_words(scowl, spellings, levels):
     words = set()
     for level in levels:
         for spelling in spellings:
-            words |= set(json.loads((scowl / f'{spelling}-words-{level}.json').read_text()))
+            words.update(scowl_file(scowl, spelling, level))
     return {w for w in words if w.isalpha() and w.islower() and w.isascii() and len(w) > 1}
 
 
@@ -90,7 +104,7 @@ def scowl_levels(scowl):
     level_of = {}
     for level in SCOWL_BONUS:
         for spelling in ('english', 'american'):
-            for w in json.loads((scowl / f'{spelling}-words-{level}.json').read_text()):
+            for w in scowl_file(scowl, spelling, level):
                 level_of.setdefault(w, level)
     return level_of
 
@@ -184,8 +198,7 @@ def kept_out_test(bad):
     def kept_out(word, base):
         if word in bad or base in bad or any(part in word for part in BAD_ANYWHERE):
             return True
-        return (any(word.startswith(start) for start in BAD_STARTS)
-                and not any(word.startswith(safe) for safe in SAFE_STARTS))
+        return word.startswith(BAD_STARTS) and not word.startswith(SAFE_STARTS)
 
     return kept_out
 
@@ -198,12 +211,13 @@ def score(base, forms, hand, level_of):
         s += 1.6
     elif base in hand.first:
         s += 0.9
-    if syllables(base) > 2:
-        s -= 0.3 * (syllables(base) - 2)
+    syllable_count = syllables(base)
+    if syllable_count > 2:
+        s -= 0.3 * (syllable_count - 2)
     if len(base) > 9:
         s -= 0.1 * (len(base) - 9)
     s += SCOWL_BONUS.get(level_of.get(base, 70), -1.5)
-    if JARGON.search(base) and base not in hand.kindergarten | hand.first and len(base) > 6:
+    if JARGON.search(base) and base not in hand.kindergarten and base not in hand.first and len(base) > 6:
         s -= 0.6
     if base in hand.dolch:
         s += 5

@@ -12,8 +12,6 @@ import {
 } from '.';
 import type { PageTexts } from './types';
 
-const levels = readingLevels;
-
 function averageWords(pages: PageTexts): number {
   return pages.reduce((sum, page) => sum + page.split(/\s+/).length, 0) / pages.length;
 }
@@ -44,7 +42,7 @@ describe('starter stories', () => {
     it.each(ageGroups)(
       'ages %s: every level has a page for each picture and names the child',
       (age) => {
-        for (const level of levels) {
+        for (const level of readingLevels) {
           const pages = story.text[age][level];
           expect(pages).toHaveLength(story.scenes.length);
           expect(pages.some((page) => page.includes('{name}'))).toBe(true);
@@ -54,14 +52,14 @@ describe('starter stories', () => {
     );
 
     it.each(ageGroups)('ages %s: levels get longer from simple to challenging', (age) => {
-      const [simple, harder, challenging] = levels.map((level) =>
+      const [simple, harder, challenging] = readingLevels.map((level) =>
         averageWords(story.text[age][level]),
       );
       expect(simple).toBeLessThan(harder);
       expect(harder).toBeLessThan(challenging);
     });
 
-    it.each(levels)('%s level gets longer with each older age group', (level) => {
+    it.each(readingLevels)('%s level gets longer with each older age group', (level) => {
       const lengths = ageGroups.map((age) => averageWords(story.text[age][level]));
       for (let i = 1; i < lengths.length; i++) expect(lengths[i]).toBeGreaterThan(lengths[i - 1]);
     });

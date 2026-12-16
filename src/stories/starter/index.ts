@@ -391,13 +391,12 @@ export function storyVersion(grade: SchoolGrade, stretch: WordStretch): StoryVer
  * saved as an age group and reading level; the nearest younger grade when no
  * grade reads exactly that version.
  */
-export function gradeForVersion({ age, level }: StoryVersion): SchoolGrade {
+export function gradeForVersion(version: StoryVersion): SchoolGrade {
   // Versions in order from easiest to hardest: by age group, then by level.
-  const rank = (version: StoryVersion) =>
-    ageGroups.indexOf(version.age) * readingLevels.length + readingLevels.indexOf(version.level);
-  return (
-    schoolGrades.findLast((grade) => rank(gradeVersions[grade]) <= rank({ age, level })) ?? 'pre'
-  );
+  const rank = ({ age, level }: StoryVersion) =>
+    ageGroups.indexOf(age) * readingLevels.length + readingLevels.indexOf(level);
+  const wanted = rank(version);
+  return schoolGrades.findLast((grade) => rank(gradeVersions[grade]) <= wanted) ?? 'pre';
 }
 
 /** Story words with the child's name where they say `{name}`, the name exactly as typed. */
