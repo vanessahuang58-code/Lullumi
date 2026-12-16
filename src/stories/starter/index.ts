@@ -131,6 +131,7 @@ import shoppingCartThatWouldntStop from './shopping-cart-that-wouldnt-stop';
 import sleepySnowGlobe from './sleepy-snow-globe';
 import slothWhoWasToldToHurry from './sloth-who-was-told-to-hurry';
 import slowestBoatInTheWorld from './slowest-boat-in-the-world';
+import snailWhoWasTooFast from './snail-who-was-too-fast';
 import snowmanWhoWantedToSeeSummer from './snowman-who-wanted-to-see-summer';
 import sockMonsterWhoWantedAPair from './sock-monster-who-wanted-a-pair';
 import squirrelsWhoFoughtOverAnAcorn from './squirrels-who-fought-over-an-acorn';
@@ -323,6 +324,7 @@ export const starterStories: readonly StarterStory[] = [
   pantsThatWouldntStopDancing,
   bubblegumBubbleRide,
   vacuumThatAteTheLivingRoom,
+  snailWhoWasTooFast,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
