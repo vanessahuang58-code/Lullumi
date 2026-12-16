@@ -4,6 +4,7 @@ export default {
   id: 'lion-and-mouse',
   title: 'The Lion and the Little Mouse',
   mood: 'bedtime',
+  genre: 'fairytales',
   source: { tale: 'The Lion and the Mouse', origin: "Aesop's Fables, ancient Greece" },
   blurb: 'A tiny mouse frees a mighty lion from a rope net on a moonlit night.',
   lesson: 'No one is too small to help, and kindness comes back to you.',

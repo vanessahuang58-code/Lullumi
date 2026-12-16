@@ -12,7 +12,7 @@ export interface Story {
   readonly id: string;
   readonly title: string;
   readonly mood: Mood;
-  /** The genre shelf it sits on; the first starter stories and classics have none. */
+  /** The genre shelf it sits on; the first starter stories have none. */
   readonly genre?: Genre;
   readonly pages: number;
   /** Its first painted page, or its genre's soft scene until it is painted. */
@@ -40,7 +40,7 @@ export const stories: readonly Story[] = allBooks.map(({ story, pictures, sticke
   blurb: withName(story.blurb, 'your child'),
 }));
 
-/** A shelf row: a genre's books, or the first stories and classics with no genre. */
+/** A shelf row: a genre's books, or the first stories, which have no genre. */
 export type ShelfName = Genre | 'favorites';
 
 /** What each shelf row is called, in shelf order. */

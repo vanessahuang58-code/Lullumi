@@ -11,7 +11,9 @@ export const genres = {
   funny: 'Funny and Wonderfully Weird',
   sleepy: 'Sleepy Time',
   magic: 'Magic and Wonder',
+  fairytales: 'Fairy Tales Among the Stars',
   adventure: 'Big Adventures',
+  heroes: 'Kind Superheroes',
   feelings: 'Friends and Feelings',
   seasons: 'Holidays and Seasons',
   learn: 'Learn and Discover',
@@ -54,7 +56,7 @@ export interface StarterStory {
   readonly id: string;
   readonly title: string;
   readonly mood: Mood;
-  /** The genre shelf of a library story; the first starter stories and bonus classics have none. */
+  /** The genre shelf of a library story; the first starter stories have none. */
   readonly genre?: Genre;
   /** For a bonus classic: the public-domain tale it retells, and where it comes from. */
   readonly source?: { readonly tale: string; readonly origin: string };

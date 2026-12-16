@@ -4,6 +4,7 @@ export default {
   id: 'tortoise-and-hare',
   title: 'The Starry Race',
   mood: 'daytime',
+  genre: 'fairytales',
   source: { tale: 'The Tortoise and the Hare', origin: "Aesop's Fables, ancient Greece" },
   blurb: 'A boastful hare races a patient tortoise to the top of Moon Hill.',
   lesson: 'Slow and steady wins the race, and bragging never helps.',
