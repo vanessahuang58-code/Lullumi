@@ -186,6 +186,7 @@ import slothWhoWasToldToHurry from './sloth-who-was-told-to-hurry';
 import slowestBoatInTheWorld from './slowest-boat-in-the-world';
 import snailWhoWasTooFast from './snail-who-was-too-fast';
 import snowWhiteAndRoseRedOnTheSnowyMoon from './snow-white-and-rose-red-on-the-snowy-moon';
+import snowflakeFairyBall from './snowflake-fairy-ball';
 import snowmanWhoWantedToSeeSummer from './snowman-who-wanted-to-see-summer';
 import soccerBallThatWouldntGoIn from './soccer-ball-that-wouldnt-go-in';
 import sockMonsterWhoWantedAPair from './sock-monster-who-wanted-a-pair';
@@ -469,6 +470,7 @@ export const starterStories: readonly StarterStory[] = [
   princessWhoLovedMuddyBoots,
   fairyWhoCouldntFlyYet,
   unicornHairSalon,
+  snowflakeFairyBall,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
