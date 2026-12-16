@@ -11,6 +11,9 @@ import { brand } from '@/theme/palette';
 import { ComingSoon } from '@/ui/ComingSoon';
 import { Page } from '@/ui/Page';
 
+/** At most this many books show on the home page; "See all" opens the rest. */
+const shelfPeek = 8;
+
 export function Home() {
   // Nothing is picked at first, so the page offers the two vibes and no stories yet.
   const [mood, setMood] = useState<Mood>();
@@ -23,7 +26,7 @@ export function Home() {
             source={hero}
             style={styles.heroArt}
             contentFit="cover"
-            accessibilityLabel="Lumi the fox reads a glowing storybook on the clouds under the moon. Personalized stories, read-along learning, builds reading skills."
+            accessibilityLabel="Lumi the fox reads a glowing storybook on the clouds under the moon."
           />
           {/* The picture already shows the name and promise; these keep them for screen readers and search. */}
           <View style={styles.srOnly} testID="sr-only">
@@ -59,29 +62,29 @@ export function Home() {
             accessibilityRole="radiogroup"
             accessibilityLabel="Story vibe"
           >
-            {moodList.map((m) => {
-              const selected = m === mood;
+            {moodList.map((kind) => {
+              const selected = kind === mood;
               return (
                 <Card
-                  key={m}
+                  key={kind}
                   interactive="true"
                   padding="4"
                   radius="lg"
                   accessibilityRole="radio"
                   {...a11yState({ checked: selected })}
-                  onPress={() => setMood(selected ? undefined : m)}
+                  onPress={() => setMood(kind)}
                   style={[styles.vibe, selected && styles.picked]}
                 >
                   <Inline gap="3" align="center" wrap="nowrap">
                     <Text role="body" style={styles.vibeIcon} accessible={false}>
-                      {moods[m].icon}
+                      {moods[kind].icon}
                     </Text>
                     <Stack gap="1" style={styles.shrink}>
                       <Heading level="3" size="sm">
-                        {moods[m].vibe}
+                        {moods[kind].vibe}
                       </Heading>
                       <Text role="bodySm" tone="secondary">
-                        {moods[m].feel}
+                        {moods[kind].feel}
                       </Text>
                     </Stack>
                   </Inline>
@@ -103,7 +106,7 @@ export function Home() {
                 </Button>
               </Link>
             </Inline>
-            <Bookshelf stories={stories.filter((s) => s.mood === mood)} />
+            <Bookshelf stories={stories.filter((s) => s.mood === mood).slice(0, shelfPeek)} />
           </Stack>
         )}
       </Stack>

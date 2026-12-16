@@ -41,7 +41,9 @@ describe('Home', () => {
       'true',
     );
 
-    fireEvent.click(screen.getByRole('radio', { name: /Time for bed/ }));
-    expect(screen.queryAllByRole('img', { name: /^Cover of / })).toHaveLength(0);
+    fireEvent.click(screen.getByRole('radio', { name: /Time for adventure/ }));
+    expect(screen.getAllByRole('img', { name: /^Cover of / })).toHaveLength(
+      stories.filter((s) => s.mood === 'daytime').length,
+    );
   });
 });
