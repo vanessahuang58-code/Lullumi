@@ -72,6 +72,7 @@ import giraffeWhoFeltTooTall from './giraffe-who-felt-too-tall';
 import glassFlowerGarden from './glass-flower-garden';
 import goatWhoAteTheFlowerCarpet from './goat-who-ate-the-flower-carpet';
 import goatWhoAteTheMayorsHat from './goat-who-ate-the-mayors-hat';
+import goldfishAndTheSevenS from './goldfish-and-the-seven-s';
 import goldilocksAndTheThreeMoonBears from './goldilocks-and-the-three-moon-bears';
 import goodnightQuilt from './goodnight-quilt';
 import greatDinosaurFossilHunt from './great-dinosaur-fossil-hunt';
@@ -507,6 +508,7 @@ export const starterStories: readonly StarterStory[] = [
   kitchenWithRoomForEveryone,
   dayTheDogsWoreFlowers,
   rakhiThatRolledAway,
+  goldfishAndTheSevenS,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
