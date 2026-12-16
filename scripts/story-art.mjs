@@ -1,7 +1,6 @@
-// Paints the home page sky and the story covers as soft, layered SVG scenes.
+// Paints the story covers as soft, layered SVG scenes.
 // Run `node scripts/story-art.mjs` after changing it; never edit the files in
-// assets/art by hand. The home sky's stars twinkle on the web unless the
-// reader asks for reduced motion; the covers stay still.
+// assets/art by hand.
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -34,20 +33,6 @@ function random(seed) {
 }
 
 const f = (n) => Number(n.toFixed(1));
-
-/**
- * Twinkle and float, for the home sky only: an animated SVG repaints all its
- * filters every frame, so the many covers on a shelf stay still.
- */
-const motion = `<style>
-.tw{animation:tw 5s ease-in-out infinite}
-.tw.b{animation-delay:-1.7s;animation-duration:6.5s}
-.tw.c{animation-delay:-3.1s;animation-duration:4.2s}
-.fl{animation:fl 7s ease-in-out infinite}
-@keyframes tw{0%,100%{opacity:1}50%{opacity:.3}}
-@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-@media (prefers-reduced-motion:reduce){.tw,.fl{animation:none}}
-</style>`;
 
 /** Shared paint: grain for a brushed-paper feel and blur for glows. */
 const defs = `
@@ -122,8 +107,8 @@ function sparkle(x, y, s, cls = 'tw') {
   return `<path class="${cls}" d="M${x} ${f(y - s)}Q${f(x + s * 0.18)} ${f(y - s * 0.18)} ${f(x + s)} ${y}Q${f(x + s * 0.18)} ${f(y + s * 0.18)} ${x} ${f(y + s)}Q${f(x - s * 0.18)} ${f(y + s * 0.18)} ${f(x - s)} ${y}Q${f(x - s * 0.18)} ${f(y - s * 0.18)} ${x} ${f(y - s)}Z" fill="${c.moonlight}"/>`;
 }
 
-const svg = (w, h, body, { animate = false } = {}) =>
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}"><defs>${animate ? motion : ''}${defs}<clipPath id="frame"><rect width="${w}" height="${h}"/></clipPath></defs><g clip-path="url(#frame)">${body}<rect width="${w}" height="${h}" filter="url(#grain)"/></g></svg>\n`;
+const svg = (w, h, body) =>
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}"><defs>${defs}<clipPath id="frame"><rect width="${w}" height="${h}"/></clipPath></defs><g clip-path="url(#frame)">${body}<rect width="${w}" height="${h}" filter="url(#grain)"/></g></svg>\n`;
 
 /** Vertical sky gradient from stops. */
 function sky(id, stops) {
@@ -136,43 +121,6 @@ const W = 300;
 const H = 400;
 
 const scenes = {
-  // The home page's window onto the night: nebula, moon, and a glowing book on the clouds.
-  'home-sky': (() => {
-    const w = 1200;
-    const h = 700;
-    const rand = random(11);
-    return svg(
-      w,
-      h,
-      `<defs>${sky('s', [
-        [0, c.deep],
-        [0.55, c.night],
-        [1, c.twilight],
-      ])}<radialGradient id="page" cx="0.5" cy="0.2" r="0.9"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#f2dcb6"/></radialGradient></defs>
-<rect width="${w}" height="${h}" fill="url(#s)"/>
-<g filter="url(#haze)" opacity="0.75">
-  <ellipse cx="300" cy="260" rx="320" ry="120" fill="${c.violet}" opacity="0.55" transform="rotate(-18 300 260)"/>
-  <ellipse cx="700" cy="200" rx="380" ry="90" fill="${c.lilac}" opacity="0.25" transform="rotate(-12 700 200)"/>
-  <ellipse cx="880" cy="420" rx="260" ry="140" fill="${c.peach}" opacity="0.22"/>
-  <ellipse cx="160" cy="520" rx="240" ry="120" fill="#8e5bd6" opacity="0.35"/>
-</g>
-${stars(rand, 230, w, h * 0.8)}
-${moon(905, 150, 70, 0.42)}
-${clouds(rand, { y: 600, w, puffs: 14, r: 80, base: '#3a2c86', light: '#7d68d8', opacity: 0.9 })}
-${clouds(rand, { y: 660, w, puffs: 16, r: 70, base: '#4a3699', light: '#b79cf0' })}
-<g class="fl">
-  <ellipse cx="600" cy="590" rx="150" ry="22" fill="url(#ember)" opacity="0.45" filter="url(#glow)"/>
-  <path d="M600 600 Q530 560 460 575 L470 520 Q535 505 600 545Z" fill="url(#page)"/>
-  <path d="M600 600 Q670 560 740 575 L730 520 Q665 505 600 545Z" fill="url(#page)"/>
-  <path d="M600 545 L600 600" stroke="#d9b98a" stroke-width="2"/>
-  <path d="M490 545 Q540 535 585 552 M492 560 Q540 550 585 567 M715 545 Q665 535 615 552 M713 560 Q665 550 615 567" stroke="#d9b98a" stroke-width="2" fill="none" opacity="0.7"/>
-  <ellipse cx="600" cy="520" rx="110" ry="60" fill="url(#ember)" opacity="0.35"/>
-  ${sparkle(555, 495, 10)}${sparkle(645, 480, 13, 'tw b')}${sparkle(600, 460, 8, 'tw c')}${sparkle(695, 505, 7)}${sparkle(510, 485, 6, 'tw b')}
-</g>`,
-      { animate: true },
-    );
-  })(),
-
   // Bedtime: a winding path of lanterns under a big moon.
   'moonlit-lantern-path': (() => {
     const rand = random(21);
