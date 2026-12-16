@@ -10,13 +10,13 @@ import {
   Spinner,
 } from '@reactive/silk-native';
 import { Link, Stack as Screen } from 'expo-router';
-import { Suspense, useEffect, useState } from 'react';
+import { Suspense } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { getArcade, saveArcade } from '@/games/arcade';
 import { gradeLabel, grades, type Grade } from '@/games/content';
 import { games, type GameInfo } from '@/games/games';
-import { hearingSupport, type Hearing } from '@/reading/listen';
+import { mightHear } from '@/reading/listen';
 import { Page } from '@/ui/Page';
 import { useHydrated } from '@/ui/useHydrated';
 
@@ -55,14 +55,9 @@ function Machines() {
   const ctrl = useController();
   const pickGrade = (grade: Grade) => void ctrl.fetch(saveArcade, { grade, stars: arcade.stars });
   const forGrade = games.filter((game) => game.grades.includes(arcade.grade));
-  const [hearing, setHearing] = useState<Hearing | undefined>(undefined);
-  useEffect(() => {
-    let live = true;
-    void hearingSupport().then((support) => live && setHearing(support));
-    return () => {
-      live = false;
-    };
-  }, []);
+  // Only whether the browser can listen on the device at all: asking whether its
+  // English listener is downloaded waits until the child opens the game.
+  const canListen = mightHear();
   return (
     <Stack gap="5">
       <Inline gap="3" align="center" justify="between" wrap="wrap">
@@ -91,11 +86,7 @@ function Machines() {
       </Inline>
       <Stack gap="3">
         {forGrade.map((game) => (
-          <Machine
-            key={game.id}
-            game={game}
-            canPlay={!game.listens || (hearing !== undefined && hearing !== 'unavailable')}
-          />
+          <Machine key={game.id} game={game} canPlay={!game.listens || canListen} />
         ))}
       </Stack>
     </Stack>
