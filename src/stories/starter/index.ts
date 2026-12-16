@@ -95,6 +95,7 @@ import mapThatDrewItself from './map-that-drew-itself';
 import mermaidWhoLostHerVoice from './mermaid-who-lost-her-voice';
 import mirrorThatLaughed from './mirror-that-laughed';
 import mistakeMuseum from './mistake-museum';
+import moonGardenTeaParty from './moon-garden-tea-party';
 import moonWhoLostHerSlippers from './moon-who-lost-her-slippers';
 import mooncakeAndTheJadeRabbit from './mooncake-and-the-jade-rabbit';
 import moonmothsLostLullaby from './moonmoths-lost-lullaby';
@@ -335,6 +336,7 @@ export const starterStories: readonly StarterStory[] = [
   bouncyCastleThatBouncedAway,
   toasterThatLaunchedBreakfast,
   ottersWhoHeldHands,
+  moonGardenTeaParty,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
