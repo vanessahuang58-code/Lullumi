@@ -108,7 +108,7 @@ export default {
   artStyle:
     'Bright, bold galaxy comic-book picture art in glowing gouache: a friendly Star City of rounded towers under a purple sky, a festival with rubber-chicken bunting, a silly blimp with a giant vacuum nozzle, giggles drawn as little rainbow bubbles, a crooked tower on a grey cloud full of jars, motion lines and sparkles, warm and joyful, never scary. Lumi is a small orange fox with a softly glowing tail and a tiny cape; Dream a white bunny with long ears and a mask. Professor Grumbleton is small and round with an enormous curly mustache, grumpy-sad, never mean-looking. The child wears a hero cape and mask.',
   scenes: [
-    'Star City decorated for the Giggle Festival; the child, Lumi and Dream in capes practising jokes.',
+    'Star City decorated for the Giggle Festival; the child, Lumi and Dream in capes practicing jokes.',
     'A blimp with a giant vacuum nozzle sucking up rainbow giggle-bubbles from the town.',
     'A silent town: a clown juggling pies to no laughs; Dream mid-joke; serious ducks.',
     'PROFESSOR GRUMBLETON painted on the blimp; Lumi standing tall in a cape.',
