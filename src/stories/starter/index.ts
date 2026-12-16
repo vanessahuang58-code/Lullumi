@@ -95,6 +95,7 @@ import islandThatWasATurtle from './island-that-was-a-turtle';
 import jackAndTheStarstalk from './jack-and-the-starstalk';
 import journeyOfARaindrop from './journey-of-a-raindrop';
 import jungleDrumMystery from './jungle-drum-mystery';
+import kaguyaTheMoonPrincess from './kaguya-the-moon-princess';
 import kindnessValentines from './kindness-valentines';
 import kingdomInsideARaindrop from './kingdom-inside-a-raindrop';
 import kiteThatPulledUsAcrossTheSea from './kite-that-pulled-us-across-the-sea';
@@ -445,6 +446,7 @@ export const starterStories: readonly StarterStory[] = [
   elsieAndTheFallingStars,
   motherHolleAndTheSnowQuilts,
   twigTheLittleStarSwan,
+  kaguyaTheMoonPrincess,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
