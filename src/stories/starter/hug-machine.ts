@@ -131,7 +131,7 @@ export default {
       ],
     },
     {
-      afterPage: 6,
+      afterPage: 7,
       ask: 'What should {name} do for sad Bolt: pat its teapot hat, or polish its dim lights?',
       options: [
         {
