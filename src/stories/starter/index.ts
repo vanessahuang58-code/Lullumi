@@ -107,6 +107,7 @@ import lionAndMouse from './lion-and-mouse';
 import lionWhoHatedLosing from './lion-who-hated-losing';
 import littleKangaroosFirstDay from './little-kangaroos-first-day';
 import littleLampDiwali from './little-lamp-diwali';
+import littleRedAndTheKindWolf from './little-red-and-the-kind-wolf';
 import lostBabyPenguin from './lost-baby-penguin';
 import lostCityOfTheAnts from './lost-city-of-the-ants';
 import lullabyGarden from './lullaby-garden';
@@ -172,6 +173,7 @@ import sleepySnowGlobe from './sleepy-snow-globe';
 import slothWhoWasToldToHurry from './sloth-who-was-told-to-hurry';
 import slowestBoatInTheWorld from './slowest-boat-in-the-world';
 import snailWhoWasTooFast from './snail-who-was-too-fast';
+import snowWhiteAndRoseRedOnTheSnowyMoon from './snow-white-and-rose-red-on-the-snowy-moon';
 import snowmanWhoWantedToSeeSummer from './snowman-who-wanted-to-see-summer';
 import soccerBallThatWouldntGoIn from './soccer-ball-that-wouldnt-go-in';
 import sockMonsterWhoWantedAPair from './sock-monster-who-wanted-a-pair';
@@ -431,6 +433,8 @@ export const starterStories: readonly StarterStory[] = [
   princessAndTheStarPea,
   twelvePrincessesWhoDancedWithTheStars,
   goldilocksAndTheThreeMoonBears,
+  littleRedAndTheKindWolf,
+  snowWhiteAndRoseRedOnTheSnowyMoon,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
