@@ -168,9 +168,15 @@ import wizardsRunawayHat from './wizards-runaway-hat';
 import worryMonsterWhoAteTheWhatIfs from './worry-monster-who-ate-the-what-ifs';
 import zebraWhoWantedSpots from './zebra-who-wanted-spots';
 
-import type { AgeGroup, ReadingLevel, StarterStory } from './types';
+import {
+  ageGroups,
+  readingLevels,
+  type AgeGroup,
+  type ReadingLevel,
+  type StarterStory,
+} from './types';
 
-export { genres } from './types';
+export { ageGroups, genres, readingLevels } from './types';
 export type {
   AgeGroup,
   ChoiceMoment,
@@ -350,12 +356,6 @@ export const starterStories: readonly StarterStory[] = [
   lionAndMouse,
   cinderella,
 ];
-
-/** The age groups stories are written for, youngest first. */
-export const ageGroups: readonly AgeGroup[] = ['2-3', '4-5', '6-7', '8-9'];
-
-/** The reading levels inside each age group, easiest first. */
-export const readingLevels: readonly ReadingLevel[] = ['simple', 'harder', 'challenging'];
 
 /** One written version of a story: the age group and reading level it was written for. */
 export interface StoryVersion {

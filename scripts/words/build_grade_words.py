@@ -49,8 +49,8 @@ BAD_ANYWHERE = (
 BAD_STARTS = (
     'sexis sexual nigg slut penis vagin pussy tits boob porn masturb anal anus rectum clitor semen '
     'sperm orgas sodom pedo paedo bastard asshole arse wank twat bollock scrot testic fellat jizz '
-    'dildo genital pubic ejacul incest bestial heroin cocain rapist molest fag dyke tranny retard '
-    'nazi hitler sadis masoch bondage fetish kink nympho hooker pimp harlot strumpet trollop hussy '
+    'dildo pubic ejacul incest bestial heroin cocain rapist molest fag dyke tranny retard '
+    'nazi hitler sadis bondage fetish kink nympho hooker pimp harlot strumpet trollop hussy '
     'smut lewd obscen horny crotch groin nipple buttock feces faeces excrem vomit puke diarrh enema '
     'condom contracept abort syphil gonorr herpes venereal lynch suicid homicid murder massacre '
     'slaughter genocid terroris torture behead decapit dismember mutilat corpse cadaver necro gore '
@@ -178,7 +178,7 @@ class HandLists:
         return 1 if base in self.first else None
 
 
-def keeper(bad):
+def kept_out_test(bad):
     """A test for whether a word, with its base word, must stay out of the list."""
 
     def kept_out(word, base):
@@ -271,7 +271,7 @@ def main():
 
     bad = {line.strip().lower() for line in args.bad.open() if line.strip() and ' ' not in line}
     bad |= set(hand_words('kept-out.txt'))
-    write(assign_grades(families, HandLists(), keeper(bad), scowl_levels(args.scowl)))
+    write(assign_grades(families, HandLists(), kept_out_test(bad), scowl_levels(args.scowl)))
 
 
 if __name__ == '__main__':

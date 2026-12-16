@@ -44,6 +44,12 @@ describe('ReaderSettings', () => {
     });
   });
 
+  it('reads an age saved with no level, or a level it does not know, as the simple version', () => {
+    const grade = { id: 'reader', name: '', grade: '1' };
+    expect(ReaderSettings.process({ age: '6-7' } as never)).toEqual(grade);
+    expect(ReaderSettings.process({ age: '6-7', level: 'toString' } as never)).toEqual(grade);
+  });
+
   it('ignores an age it does not know, even one named like an object property', () => {
     expect(ReaderSettings.process({ age: 'constructor' } as never)).toEqual({
       id: 'reader',
