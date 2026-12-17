@@ -2,7 +2,7 @@
  * How a story is told (its voice) and the small things kids love right now
  * that it uses (its touches). Both are studied from popular picture books and
  * kids' shows, as techniques only: no names, characters, plots or sentences.
- * The voice deck for writers is in project files `story-voices/voice-deck.md`.
+ * Writers get a longer guide to each voice outside the repository.
  */
 
 /** The ways a story can be told. One per book, so books sound different. */
@@ -39,7 +39,7 @@ export type Voice = keyof typeof voices;
 
 /**
  * Touches: small, popular ingredients kids love in books and shows today. A
- * story uses a few, never all; the Story mixer can add them to made stories.
+ * story uses a few, never all.
  */
 export const touches = {
   'talks-to-reader': 'The story speaks to the child and asks them to act: tap, shake, whisper.',
