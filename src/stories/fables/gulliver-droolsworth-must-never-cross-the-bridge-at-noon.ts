@@ -118,7 +118,8 @@ export default {
   source: { tale: 'The Dog and the Shadow', origin: "Aesop's Fables (Townsend no. 16)" },
   blurb:
     'Rule One: Gulliver the bloodhound loves bones. Rule Two: he must have the biggest, so he measures everything. Rule Three: NEVER cross the bridge at noon, because the Other Dog lives in the river… Plus two fishing otters, a very heavy net and one surprising teapot.',
-  lesson: 'If you grab for more, you can lose what you already have. What you’ve got can be just right.',
+  lesson:
+    'If you grab for more, you can lose what you already have. What you’ve got can be just right.',
   artStyle:
     'Cheerful, chunky risograph-style prints in three inks (tomato red, mustard yellow and teal) on warm cream paper, with slightly offset colors and speckled grain, like a handmade village poster. Puddingford is a tumbledown riverside village of crooked cottages, a striped bakery awning on Custard Lane and a big clock on the church; a pale lemon-yellow moon hangs in the daytime sky. Wobblebottom Bridge is a humpbacked stone bridge with a slightly wobbly railing over a slow, shiny river. Gulliver Droolsworth is a big, droopy, tan-and-brown bloodhound with heavy wrinkles, sad-looking eyes that are actually cheerful, a red collar with a yellow tape measure clipped to it, and very long ears that he ties up in a bow on top of his head whenever he measures something. The Other Dog is his exact upside-down reflection, wobbly with ripple lines. Mrs Crustwell is a round, floury hen in a striped apron. Winkle and Fen are sleek brown otters; Winkle wears a knitted rainbow waistcoat, Fen wears yellow wellies, and they share a big rope net. The Saturday bone is a huge, glossy, gravy-brown bone as long as a loaf. The child walks Gulliver on a long red lead.',
   scenes: [

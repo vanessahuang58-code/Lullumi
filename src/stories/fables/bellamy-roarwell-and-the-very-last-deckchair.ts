@@ -118,7 +118,8 @@ export default {
   source: { tale: 'The Lion, the Bear, and the Fox', origin: 'Aesop’s Fables (Townsend no. 153)' },
   blurb:
     'A sunburnt lion and a lifeguard bear both want the last deckchair on a beach with two suns, so they tug, and tug, and SNAP. Guess who strolls up with a flask of tea? {name} helps them finally finish their grabby-paws song.',
-  lesson: 'When two friends squabble over one thing, they can both end up with nothing. Taking turns is better.',
+  lesson:
+    'When two friends squabble over one thing, they can both end up with nothing. Taking turns is better.',
   artStyle:
     'Sun-bleached cut-paper collage with crayon texture on top, big flat shapes and lots of hot white sand, so the one patch of shade always stands out. Palette: lemon and tangerine for the two suns, turquoise sea, candy-stripe red and white for the deckchair and sunshade, sandy beige, with a pop of flamingo pink for Bellamy’s nose. Twinkle Sands is a wide beach on a planet with two suns side by side in the sky and a ringed planet faint on the horizon. Bellamy Roarwell is a big golden lion with a fluffy sand-coloured mane, a blue-and-white striped beach towel tied on like a cape, and a nose that is pink with sunburn with one thick stripe of white sun cream down it; the pink gets brighter the crosser he is, and fades to plain on the last page. Gwendolyn Hummock is a huge, round brown bear lifeguard in a red swimsuit, with a red float tucked under one arm and black binoculars on a cord round her neck that she lifts to her eyes in almost every picture. Lowell Nappsworth is a skinny, elderly red fox with grey whiskers, a white-and-red spotty hanky knotted on his head, rolled-up green trousers, a tartan flask of tea and a folded crossword. The deckchair is red-and-white striped and very wobbly. A tiny orange crab watches from the corner of many pages and finally takes the chair.',
   scenes: [
