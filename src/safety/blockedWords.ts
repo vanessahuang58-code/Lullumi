@@ -85,14 +85,16 @@ function blockedRuns(words: readonly Word[]): (readonly [number, number])[] {
 /** Every blocked word and phrase in a piece of text, lowercase. */
 export function findBlocked(text: string): readonly string[] {
   const words = wordsOf(text);
-  return blockedRuns(words).map((run) => runText(words, run));
+  return blockedRuns(words).map((run) => runText(text, words, run));
 }
 
-function runText(words: readonly Word[], [first, last]: readonly [number, number]): string {
-  return words
-    .slice(first, last + 1)
-    .map((w) => w.lower)
-    .join(' ');
+/** What a run says, as typed (lowercase). */
+function runText(
+  text: string,
+  words: readonly Word[],
+  [first, last]: readonly [number, number],
+): string {
+  return text.slice(words[first]!.start, words[last]!.end).toLowerCase();
 }
 
 /**
@@ -121,6 +123,6 @@ export function removeBlocked(
   for (const [first, last] of cuts.reverse()) {
     out = out.slice(0, words[first]!.start) + out.slice(words[last]!.end);
   }
-  const removed = runs.map((run) => runText(words, run));
+  const removed = runs.map((run) => runText(text, words, run));
   return { text: out.replace(/ {2,}/g, ' '), removed };
 }

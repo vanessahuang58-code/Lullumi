@@ -1,6 +1,7 @@
-import { isBlockedWord } from '@/safety/blockedWords';
+import { findBlocked, isBlockedWord } from '@/safety/blockedWords';
 
 import { rawDecks, rawSettings } from './ingredientsData';
+import { storyText } from './storyText';
 import { isStoryKind, type StoryKind } from './types';
 
 /** The ingredient lists in `data/story-ingredients/`, by the name the mixer uses. */
@@ -86,14 +87,10 @@ const seaAnimal =
 
 /** Where an animal lives; none for animals found in many places (birds, rare animals). */
 export function habitatOfAnimal(animal: Pick<Ingredient, 'text' | 'group'>): Habitat | undefined {
-  const key = `${animal.group}|${animal.text}`;
-  if (!habitats.has(key)) {
-    const own = animalHabitats[animal.group];
-    habitats.set(key, own !== 'water' && seaAnimal.test(animal.text.toLowerCase()) ? 'ocean' : own);
-  }
-  return habitats.get(key);
+  const own = animalHabitats[animal.group];
+  if (own !== 'water' && seaAnimal.test(animal.text.toLowerCase())) return 'ocean';
+  return own;
 }
-const habitats = new Map<string, Habitat | undefined>();
 
 /** Animals only met in their own place, the way ocean friends stay in the sea. */
 export function staysHome(habitat: Habitat | undefined): boolean {
@@ -189,4 +186,7 @@ const placeFillerWords = new Set([
 ]);
 
 /** The places from `settings-sample.csv`. */
-export const sampleSettings: readonly Setting[] = rawSettings.map(settingFromRaw);
+/** The sample places, without any whose words have a blocked word. */
+export const sampleSettings: readonly Setting[] = rawSettings
+  .map(settingFromRaw)
+  .filter((place) => !findBlocked(storyText(place).join('\n')).length);

@@ -2,6 +2,7 @@ import { describe, expect, it } from '@jest/globals';
 
 import { findBlocked } from '@/safety/blockedWords';
 
+import { places } from '../places';
 import { storyText } from '../storyText';
 import { fill, Mentions, type Cast, type Mention } from '../template';
 
@@ -48,8 +49,8 @@ describe('the hand-written story parts', () => {
     }
   });
 
-  it('never use a blocked word', () => {
-    for (const text of storyText({ recipes, shared })) {
+  it('never use a blocked word, and nor do the places', () => {
+    for (const text of storyText({ recipes, shared, places })) {
       expect([text, findBlocked(text.replace(/\{[^}]*\}/g, ''))]).toEqual([text, []]);
     }
   });

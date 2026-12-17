@@ -114,7 +114,11 @@ class Picker {
     const pool = fresh.length ? fresh : items;
     if (!weight) return this.random.pick(pool);
     let roll = this.random.next() * pool.reduce((sum, item) => sum + weight(item), 0);
-    return pool.find((item) => (roll -= weight(item)) < 0) ?? pool[pool.length - 1]!;
+    for (const item of pool) {
+      roll -= weight(item);
+      if (roll < 0) return item;
+    }
+    return pool[pool.length - 1]!;
   }
 
   /** Like `draw`, and writes it down. */
@@ -153,24 +157,29 @@ export function mixStory(request: MixRequest, dictionary: Dictionary): MadeStory
   );
   const fits = gradeFilter(dictionary, request.grade);
 
-  const premise = pickPremise(recipe, idea, picker);
-  const place = pickPlace(kind, night, premise, idea, picker);
-  const cast = castStory({ night, premise, place, idea, picker, fits, request });
-  // Lines that need something this place doesn't have ("past {place.see}" at a made-up place).
-  const usable = (line: Line) => !needsMissing(line.core, cast);
-
-  // Story parts, with a shape (plot, climax, solution, ending) the child has never had.
-  const tone = pickTone(recipe, night, random);
+  // The plot and its parts, with a shape (plot, climax, solution, ending) the
+  // child has never had. Each try draws them all again; after many tries
+  // (thousands of stories of one kind) a shape may come back.
   const mystery = kind === 'mystery';
   const styles: readonly SolutionStyle[] = mystery
     ? recipe.styles.filter((s) => s !== 'clever')
     : recipe.styles;
   const shapes = new Set(request.notebook.combos);
-  let parts = pickParts(recipe, styles, tone, picker, premise);
-  for (let tries = 0; tries < 30 && shapes.has(parts.combo); tries++) {
-    parts = pickParts(recipe, styles, tone, picker, premise);
-  }
+  const drawShape = () => {
+    const premise = drawPremise(recipe, idea, picker);
+    const tone = pickTone(recipe, night, random);
+    return { premise, tone, parts: pickParts(recipe, styles, tone, picker, premise) };
+  };
+  let shape = drawShape();
+  for (let tries = 0; tries < 30 && shapes.has(shape.parts.combo); tries++) shape = drawShape();
+  const { premise, tone, parts } = shape;
+  picker.note(premiseKey(recipe, premise));
   for (const key of parts.keys) picker.note(key);
+
+  const place = pickPlace(kind, night, premise, idea, picker);
+  const cast = castStory({ night, premise, place, idea, picker, fits, request });
+  // Lines that need something this place doesn't have ("past {place.see}" at a made-up place).
+  const usable = (line: Line) => !needsMissing(line.core, cast);
 
   const openings = night ? nightOpenings : dayOpenings;
   const opening = pickToned(openings, tone, picker, `${night ? 'night' : 'day'}:opening`);
@@ -343,16 +352,18 @@ function pickParts(
     style,
     aftermath,
     ending: ending.line,
-    combo: [`${kind}/${premise.id}`, climaxKey, solutionKey, endingKey].join('|'),
+    combo: [premiseKey(recipe, premise), climaxKey, solutionKey, endingKey].join('|'),
     keys: [climaxKey, solutionKey, aftermathKey, endingKey],
   };
 }
 
+const premiseKey = (recipe: Recipe, premise: Premise) => `${recipe.kind}/${premise.id}`;
+
 /** Plots that match the idea's words, or lean on what the idea named, come up more often. */
-function pickPremise(recipe: Recipe, idea: Idea, picker: Picker): Premise {
-  return picker.pick(
+function drawPremise(recipe: Recipe, idea: Idea, picker: Picker): Premise {
+  return picker.draw(
     recipe.premises,
-    (p) => `${recipe.kind}/${p.id}`,
+    (p) => premiseKey(recipe, p),
     (p) => {
       const hits = p.words.filter((w) => idea.words.has(w)).length;
       const leans = (p.leansOn ?? []).filter((slot) => ideaHas(idea, slot)).length;

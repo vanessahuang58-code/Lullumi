@@ -20,14 +20,14 @@ describe('blocked words', () => {
   });
 
   it('catches a phrase however its words are joined', () => {
-    expect(findBlocked('a dragon who loves blue-waffle')).toContain('blue waffle');
+    expect(findBlocked('a dragon who loves blue-waffle')).toContain('blue-waffle');
     expect(removeBlocked('a dragon who loves blue-waffle!').text).toBe('a dragon who loves !');
   });
 
   it('sees blocked words with digits stuck on, and glued-together ones', () => {
     expect(findBlocked('a dragon named gun2')).toEqual(['gun']);
     expect(removeBlocked('a dragon named Stupid123 flew').text).toBe('a dragon named 123 flew');
-    expect(findBlocked('2g1c')).toHaveLength(1);
+    expect(findBlocked('2g1c')).toEqual(['2g1c']);
     expect(findBlocked('2 girls 1 cup')).toEqual(['2 girls 1 cup']);
   });
 

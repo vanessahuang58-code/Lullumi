@@ -24,7 +24,6 @@ import { BookReader } from '@/reader/BookReader';
 import type { Book } from '@/reader/books';
 import { getReaderSettings } from '@/reader/settings';
 import { removeBlocked } from '@/safety/blockedWords';
-import { brand } from '@/theme/palette';
 import {
   getMadeStory,
   getStoryMakerReady,
@@ -32,10 +31,11 @@ import {
   type MadeStory,
 } from '@/storyMaker/endpoints';
 import { storyKindInfo, storyKinds, type StoryKind } from '@/storyMaker/types';
+import { brand } from '@/theme/palette';
 import { Page } from '@/ui/Page';
 import { useHydrated } from '@/ui/useHydrated';
-import { stretchedGrade } from '@/words/grades';
 import { Waiting } from '@/ui/Waiting';
+import { stretchedGrade } from '@/words/grades';
 
 const gettingReady = 'Getting the story mixer ready…';
 

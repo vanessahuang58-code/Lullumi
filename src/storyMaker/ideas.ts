@@ -2,8 +2,8 @@ import { removeBlocked } from '@/safety/blockedWords';
 import type { Dictionary, WordKind } from '@/words/dictionary';
 
 import { decks, type DeckName, type Ingredient, type Setting } from './ingredients';
-import { withArticle } from './template';
 import { places } from './places';
+import { withArticle } from './template';
 import type { StoryKind } from './types';
 
 /** A new friend the idea asked for: "a dragon named Sparkle who loves pancakes". */
