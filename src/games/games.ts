@@ -1,6 +1,6 @@
 import type { Grade } from './content';
 
-export type GameId = 'sound-pop' | 'say-it' | 'sentence-builder' | 'meaning-match';
+export type GameId = 'word-catch' | 'sound-pop' | 'say-it' | 'sentence-builder' | 'meaning-match';
 
 /** A machine in the Star Arcade. */
 export interface GameInfo {
@@ -15,6 +15,14 @@ export interface GameInfo {
 }
 
 export const games: readonly GameInfo[] = [
+  {
+    id: 'word-catch',
+    title: 'Word Catch',
+    icon: '🌠',
+    blurb: 'Hear a word from your books, catch its star.',
+    grades: [0, 1, 2, 3, 4, 5],
+    listens: false,
+  },
   {
     id: 'sound-pop',
     title: 'Sound Pop',

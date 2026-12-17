@@ -8,6 +8,7 @@ import { getArcade, saveArcade } from '@/games/arcade';
 import { gradeLabel, grades, type Grade } from '@/games/content';
 import { games, type GameInfo } from '@/games/games';
 import { mightHear } from '@/reading/listen';
+import { getVocab, saveVocab, startLevel, vocabValues } from '@/reading/vocab';
 import { Choices } from '@/reader/Choices';
 import { Page } from '@/ui/Page';
 import { Waiting } from '@/ui/Waiting';
@@ -46,7 +47,12 @@ export function Arcade() {
 function Machines() {
   const arcade = useSuspense(getArcade);
   const ctrl = useController();
-  const pickGrade = (grade: Grade) => void ctrl.fetch(saveArcade, { grade, stars: arcade.stars });
+  const vocab = useSuspense(getVocab);
+  function pickGrade(grade: Grade) {
+    void ctrl.fetch(saveArcade, { grade, stars: arcade.stars });
+    // A new grade starts the word games over at that grade's words.
+    void ctrl.fetch(saveVocab, { ...vocabValues(vocab), level: startLevel(grade), wins: 0 });
+  }
   const forGrade = games.filter((game) => game.grades.includes(arcade.grade));
   // Only whether the browser can listen on the device at all: asking whether its
   // English listener is downloaded waits until the child opens the game.
@@ -65,6 +71,11 @@ function Machines() {
         />
       </Inline>
       <Stack gap="3">
+        <Link href="/words" asChild>
+          <Button tone="accent" variant="soft" size="lg" style={styles.words}>
+            ⭐ My word stars
+          </Button>
+        </Link>
         {forGrade.map((game) => (
           <Machine key={game.id} game={game} canPlay={!game.listens || canListen} />
         ))}
@@ -119,4 +130,5 @@ function Machine({ game, canPlay }: { readonly game: GameInfo; readonly canPlay:
 const styles = StyleSheet.create({
   shrink: { flexShrink: 1 },
   off: { opacity: 0.5 },
+  words: { alignSelf: 'flex-start' },
 });

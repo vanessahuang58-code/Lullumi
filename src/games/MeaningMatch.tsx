@@ -2,16 +2,19 @@ import { Button, Heading, Stack } from '@reactive/silk-native';
 import { StyleSheet } from 'react-native';
 
 import { say } from '@/reading/speech';
+import { isPracticeWord } from '@/reading/vocab';
 
 import type { Grade } from './content';
 import { Feedback, GameShell, RoundDone } from './GameShell';
 import type { GameInfo } from './games';
 import { meaningRound } from './rounds';
+import { usePractice } from './usePractice';
 import { useRound } from './useRound';
 
 /** Meaning Match: read a word, then pick what it means. */
 export function MeaningMatch({ game, grade }: { readonly game: GameInfo; readonly grade: Grade }) {
-  const round = useRound(() => meaningRound(grade));
+  const practice = usePractice(grade, isPracticeWord);
+  const round = useRound(() => meaningRound(practice()), { words: true });
   const question = round.question;
   if (!question) {
     return (

@@ -4,6 +4,8 @@ import { meanings } from '@/reading/meanings';
 
 import { meaningWords, sayWords, sentences } from './content';
 import {
+  catchChoices,
+  catchRound,
   meaningRound,
   roundLength,
   saidWord,
@@ -61,8 +63,8 @@ describe('saidWord', () => {
 });
 
 describe('rounds by grade', () => {
-  it('uses the grade’s own words', () => {
-    for (const word of sayRound(4, seeded())) expect(sayWords[4]).toContain(word);
+  it('says the first words of the practice pool', () => {
+    expect(sayRound(sayWords[4])).toEqual(sayWords[4].slice(0, roundLength));
   });
 
   it('switches to the longer sentences at 3rd grade', () => {
@@ -77,7 +79,19 @@ describe('rounds by grade', () => {
   });
 
   it('offers the right meaning among the choices', () => {
-    for (const question of meaningRound(5, seeded())) {
+    for (const question of meaningRound(meaningWords[5], seeded())) {
+      expect(question.choices).toContain(question.answer);
+    }
+  });
+
+  it('leaves words without a meaning out of Meaning Match', () => {
+    const round = meaningRound([...meaningWords[4], 'zzyzx'], seeded());
+    expect(round.some((q) => q.choices.some((c) => c.word === 'zzyzx'))).toBe(false);
+  });
+
+  it('puts the heard word among the Word Catch stars', () => {
+    for (const question of catchRound(sayWords[2], seeded())) {
+      expect(question.choices).toHaveLength(catchChoices);
       expect(question.choices).toContain(question.answer);
     }
   });

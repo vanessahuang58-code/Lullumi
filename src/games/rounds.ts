@@ -2,14 +2,7 @@ import { plainWord } from '@/reading/words';
 
 import { meanings } from '@/reading/meanings';
 
-import {
-  letterSounds,
-  meaningWords,
-  sayWords,
-  sentences,
-  type Grade,
-  type LetterSound,
-} from './content';
+import { letterSounds, sentences, type Grade, type LetterSound } from './content';
 
 /** Questions in one round of a game: short, so a round never drags. */
 export const roundLength = 5;
@@ -72,9 +65,23 @@ export function soundRound(grade: Grade, random: Random = Math.random): readonly
   return pickRound(pool, soundChoices, random);
 }
 
-/** A round of "Say it!": words at the child's grade. */
-export function sayRound(grade: Grade, random: Random = Math.random): readonly string[] {
-  return shuffle(sayWords[grade], random).slice(0, roundLength);
+/** A round of "Say it!": the first words of the child's practice pool. */
+export function sayRound(pool: readonly string[]): readonly string[] {
+  return pool.slice(0, roundLength);
+}
+
+/** A "Word catch" question: hear `answer`, catch its star among `choices`. */
+export type CatchQuestion = PickQuestion<string>;
+
+/** Stars to pick from in "Word catch". */
+export const catchChoices = 3;
+
+/** A round of "Word catch": words from the child's practice pool, the others as wrong choices. */
+export function catchRound(
+  pool: readonly string[],
+  random: Random = Math.random,
+): readonly CatchQuestion[] {
+  return pickRound(pool, catchChoices, random);
 }
 
 /**
@@ -111,21 +118,15 @@ export interface WordMeaning {
 /** A "Meaning match" question: pick the meaning of `answer.word` among `choices`. */
 export type MeaningQuestion = PickQuestion<WordMeaning>;
 
-/** The "Meaning match" words for a grade: 3rd grade's for younger children. */
-function meaningLevel(grade: Grade): 3 | 4 | 5 {
-  return grade <= 3 ? 3 : grade === 4 ? 4 : 5;
-}
-
-/** A round of "Meaning match": words at the child's grade, with their story meanings. */
+/** A round of "Meaning match": words from the child's practice pool, with their story meanings. */
 export function meaningRound(
-  grade: Grade,
+  pool: readonly string[],
   random: Random = Math.random,
 ): readonly MeaningQuestion[] {
-  const pool = meaningWords[meaningLevel(grade)].map((word) => ({
-    word,
-    meaning: meanings[word]!,
-  }));
-  return pickRound(pool, meaningChoices, random);
+  const withMeanings = pool
+    .filter((word) => Object.hasOwn(meanings, word))
+    .map((word) => ({ word, meaning: meanings[word]! }));
+  return pickRound(withMeanings, meaningChoices, random);
 }
 
 /**
