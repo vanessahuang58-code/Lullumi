@@ -162,17 +162,17 @@ export default {
   choices: [
     {
       afterPage: 6,
-      ask: 'How should {name} welcome Opal: with a gentle pat, or a big smile?',
+      ask: 'How should {name} make Opal feel at home: a gentle pat, or a cozy spot in the circle?',
       options: [
         {
           icon: '🤚',
           label: 'Gentle pat',
-          line: '{name} gave Opal a gentle pat on his soft nose. Opal folded his legs and lay down in the middle of the circle.',
+          line: '{name} gave Opal a gentle pat on his soft nose. Opal stepped inside and lay down in the middle of the circle.',
         },
         {
-          icon: '😊',
-          label: 'Big smile',
-          line: '{name} gave Opal the biggest smile. Opal folded his legs and lay down in the middle of the circle.',
+          icon: '🛋️',
+          label: 'Cozy spot',
+          line: '{name} made room in the circle. Opal stepped inside and lay down right in the middle.',
         },
       ],
     },

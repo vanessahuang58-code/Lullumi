@@ -12,7 +12,7 @@ const step1: PageTexts = [
   '“A princess! A mermaid! A knight!”',
   '“And a goat, and THEN…”',
   '“STOP! What happened?”',
-  'The stairs became a slide!',
+  '“Why was she stuck?” asks Dream. The stairs became a slide!',
   'Sparky’s tail is a staircase.',
   'Whoosh! A wave for the mermaid.',
   'Tickle, tickle! BOING!',
@@ -183,12 +183,12 @@ export default {
         {
           icon: '⭐',
           label: 'A star',
-          line: '“Was it a star?” asks {name}. Sparky shakes his head and smiles.',
+          line: '“Was it a star?” asks {name}. “Close!” says Sparky, smiling. “But it was something even better.”',
         },
         {
           icon: '✨',
           label: 'A firefly',
-          line: '“Was it a firefly?” asks {name}. Sparky shakes his head and smiles.',
+          line: '“Was it a firefly?” asks {name}. “Close!” says Sparky, smiling. “But it was something even better.”',
         },
       ],
     },
