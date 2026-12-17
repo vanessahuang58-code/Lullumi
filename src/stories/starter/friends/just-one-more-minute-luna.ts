@@ -130,7 +130,8 @@ export default {
   genre: 'friends',
   blurb:
     'Five more minutes. Four more. Three… The Firefly Fair is ending, and Luna the star pup can’t bear it. Can {name} find a way to make goodnight feel less like goodbye?',
-  lesson: 'Endings are hard, but the good things we share stay with us, and every goodnight is a see-you-tomorrow.',
+  lesson:
+    'Endings are hard, but the good things we share stay with us, and every goodnight is a see-you-tomorrow.',
   artStyle:
     'Soft, glowing night-fair art in watercolour and ink, in the Lullumi Storybook Galaxy look (Night mode): deep blue and violet sky, warm amber paper lanterns strung between trees, a pond with floating candles, a swing hanging down from a big crescent moon, fireflies. Each countdown page shows the number large and soft in the scene (five swings, four lanterns, three songs, two hugs, one moment). Luna is a small lavender star pup with a silver star patch; Dream is a white bunny with a pink nose; Mochi is a round calm giant panda; Barnaby is a big sleepy brown bear in a striped nightcap. Gentle and cozy.',
   scenes: [

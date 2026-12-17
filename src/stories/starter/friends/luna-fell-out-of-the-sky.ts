@@ -130,7 +130,8 @@ export default {
   genre: 'friends',
   blurb:
     'One night a little star pup leans too far over the edge of the sky and tumbles down into {name}’s meadow. Luna wants to go home, but goodbye turns out to be the hardest part.',
-  lesson: 'Goodnight isn’t goodbye, and the people and places we love are still there when we can’t touch them.',
+  lesson:
+    'Goodnight isn’t goodbye, and the people and places we love are still there when we can’t touch them.',
   artStyle:
     'Hushed, dreamy bedtime art in soft watercolour and ink, in the Lullumi Storybook Galaxy look (Night mode): deep indigo and violet skies, warm amber window light, lots of calm empty space. A silver-blue meadow with tall flowers and a winding river; a small cottage with one lit window. Luna is a small soft lavender star pup with a silver star-shaped patch that glows and flickers with her feelings. Star paths are drawn as thin glowing silver lines joining stars like dot-to-dot. Low contrast, gentle, slow.',
   scenes: [

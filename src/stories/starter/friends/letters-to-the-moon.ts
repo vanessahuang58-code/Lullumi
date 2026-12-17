@@ -130,7 +130,8 @@ export default {
   genre: 'friends',
   blurb:
     'Dream the bunny misses her cousin Yutu, who lives on the moon, so with {name}’s help she writes him letters. But when the moon gets thinner and thinner, the letters stop coming…',
-  lesson: 'People we love who live far away are still with us, and we can feel close under the same moon.',
+  lesson:
+    'People we love who live far away are still with us, and we can feel close under the same moon.',
   artStyle:
     'Tender, glowing bedtime art in soft watercolour and ink with a gentle Chinese brush-painting touch, in the Lullumi Storybook Galaxy look (Night mode). Many pages show a handwritten letter on pale paper (with small doodles in the margins) laid over the scene. Places: the Jade Moon Garden with a peach tree, round moon gate and green leaves; a long silver moonbeam; the moon with a small white rabbit and the kind moon lady Chang’e in flowing robes among osmanthus flowers. The moon changes over the book: full, thinner, gone (new moon), then a thin silver crescent. Dream is a white bunny with a pink nose; Yutu is a smaller white rabbit with a tiny pestle; the Moonmoths are three small pale-green moths with long twirly tails.',
   scenes: [
