@@ -134,7 +134,11 @@ export default {
       afterPage: 5,
       ask: 'Gaspard fell into Gulp Gully! What should {name} do first?',
       options: [
-        { icon: '🔦', label: 'Shine the torch', line: '{name} shines the big torch down. There he is!' },
+        {
+          icon: '🔦',
+          label: 'Shine the torch',
+          line: '{name} shines the big torch down. There he is!',
+        },
         { icon: '🔔', label: 'Ring the bell', line: '{name} rings the rescue bell. Clang, clang!' },
       ],
     },

@@ -160,7 +160,7 @@ export default {
   choices: [
     {
       afterPage: 4,
-      ask: 'How should {name} say goodnight to the two new friends?',
+      ask: 'How should {name} say goodnight to the two friends?',
       options: [
         {
           icon: '👋',

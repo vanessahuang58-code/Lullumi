@@ -142,7 +142,8 @@ export default {
   source: { tale: 'The Widow and Her Little Maidens', origin: 'Aesop’s Fables (Townsend no. 77)' },
   blurb:
     'Three sleepy dormice send the dawn-singing rooster on a pretend prize holiday so they can sleep in. Brilliant plan! Except Mrs Thimblebrisk’s three watches can’t agree on anything, and now breakfast is at midnight. Stretch up high and wiggle too!',
-  lesson: 'A sneaky trick to dodge a problem can make a bigger one. It’s better to just say what’s wrong.',
+  lesson:
+    'A sneaky trick to dodge a problem can make a bigger one. It’s better to just say what’s wrong.',
   artStyle:
     'Warm, bouncy gouache with chunky crayon outlines and splashes of jam-coloured texture, like a sing-along songbook: big musical notes floating around Alonso, action lines on every stretch and wiggle, and the chorus lettered in curly hand-drawn type. Palette: raspberry red, plum purple, gooseberry green, butter yellow and a soft pink night sky for the Pudding Moon, with deep navy for the midnight clanging pages. Marmalade Steps is a crooked lane of little stone cottages climbing a hill, jam jars glowing in every window. Mrs Thimblebrisk is a round, bustling brown hedgehog in a cherry-print apron with wooden spoons poking out of its pocket and three mismatched wristwatches (a red one, a blue one, a yellow one, each with a tiny face) on one arm. Snoozanna is a golden dormouse with a long fluffy tail; Dozimir is slightly rounder with a pink nose; Tiny Buttonpip is the smallest, always half hidden in a quilted green oven mitt. Alonso Brassbellow is a tall rooster with a red-and-gold striped waistcoat, a floppy red comb and a tail like a fountain; after his holiday he wears a necklace of pale shells. The child wears a jam-splattered apron.',
   scenes: [

@@ -106,7 +106,8 @@ export default {
   source: { tale: 'The Fighting Cocks and the Eagle', origin: 'Aesop’s Fables (Townsend no. 72)' },
   blurb:
     'Two roosters, one Top Perch. Rexley wins the standing-on-one-leg contest and shouts about it from the barn roof, which is exactly when an eagle who collects the Best of Everything flies past. A bedtime squabble with a very clinky ending.',
-  lesson: 'Showing off can land you in a pickle. Being a good friend matters more than being the best.',
+  lesson:
+    'Showing off can land you in a pickle. Being a good friend matters more than being the best.',
   artStyle:
     'Soft ink-and-wash bedtime pictures on creamy paper, with loose brown ink lines and gentle washes of indigo, moonlight silver and warm lantern amber, plenty of quiet empty sky so the two roosters’ speech bubbles can breathe. Hennaby Farm is a small red barn with a wonky weathervane, a henhouse with one round window full of stars, and a single polished Top Perch. Rexley Plumetop is a big, puffy chestnut-and-gold rooster with a tall red comb and a row of bottle-cap medals on ribbons across his chest (each with a tiny scratched word: CROW, STRUT, STILL), always mid-swagger. Pennick Softscratch is small, round and speckled grey, with a stubby tail and a little blue star-counting notebook under one wing. Dame Grizelda Hookwing is an enormous brown eagle with a white head, a kindly but very determined face and purple knitted mittens on her talons; her nest on Crag Top is lined with neat shelves of labelled treasures. The child carries an old barn lantern.',
   scenes: [

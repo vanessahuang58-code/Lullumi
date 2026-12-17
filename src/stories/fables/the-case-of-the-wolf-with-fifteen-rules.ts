@@ -38,7 +38,7 @@ const step2: PageTexts = [
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
 const step3: PageTexts = [
-  'Case file, Willowfoot Stream. Detectives: {name} and Norma Dribble, an otter who floats on her back to think.',
+  'Case file, Willowfoot Stream. Detectives: {name} and Norma Dribble, an otter who floats belly-up to think.',
   'The complaint: Mordecai Scowlby, a wolf with a rule book. “That lamb muddied my water! Rule 12: no muddying a wolf’s water!”',
   'The suspect: Snowdrop Tuftley, a tiny lamb. “I am nine weeks and four days old,” she says. Clue one: where is everybody standing?',
   'Mordecai drinks up the stream. Snowdrop drinks down. Norma floats to think, and drifts down, down, down. Fact: water flows downhill!',
@@ -56,7 +56,7 @@ const step3: PageTexts = [
 
 /** Ages 4-5 challenging, ages 6-7 harder and ages 8-9 simple. */
 const step4: PageTexts = [
-  'Case file, Willowfoot Stream, under the daytime moon. Detectives: {name} and Norma Dribble, a sleek otter with a notebook who floats on her back whenever she needs to think.',
+  'Case file, Willowfoot Stream, under the daytime moon. Detectives: {name} and Norma Dribble, a sleek otter with a notebook who floats belly-up for all the hardest thinking.',
   'The complaint: Mordecai Scowlby, a long grey wolf with a red rule book. “That lamb muddied my drinking water! Rule 12 says so: no muddying a wolf’s water!”',
   'The suspect: Snowdrop Tuftley, a tiny lamb with a pompom tail, sitting in the only sunny patch of buttercups. “I am nine weeks and four days old,” she says. She always says that.',
   'Clue one: Mordecai drinks up the stream. Snowdrop drinks further down. Norma floats on her back to think, and drifts down, down, down, past the lamb. Fact: water only flows downhill!',
@@ -74,7 +74,7 @@ const step4: PageTexts = [
 
 /** Ages 6-7 challenging and ages 8-9 harder. */
 const step5: PageTexts = [
-  'Case file, Willowfoot Stream, under the pale daytime moon. Detectives: {name} and Norma Dribble, a sleek brown otter with a soggy notebook who floats on her back whenever she needs to think hard.',
+  'Case file, Willowfoot Stream, under the pale daytime moon. Detectives: {name} and Norma Dribble, a sleek brown otter with a soggy notebook who floats belly-up for all the hardest thinking.',
   'The complaint: Mordecai Scowlby, a long grey wolf with a red rule book he writes in all day. “That lamb muddied my drinking water! It’s against Rule 12: no muddying a wolf’s water!”',
   'The suspect: Snowdrop Tuftley, a tiny lamb with a pompom tail, sitting in the only sunny patch of buttercups on the bank. “I am nine weeks and four days old,” she says. She always says that.',
   'Clue one: Mordecai drinks at the top of the stream. Snowdrop drinks further down. Norma floats on her back to think, and drifts down, down, down, right past the lamb. Fact: water only flows downhill!',
@@ -92,7 +92,7 @@ const step5: PageTexts = [
 
 /** Ages 8-9 at the most challenging level. */
 const step6: PageTexts = [
-  'Case file, Willowfoot Stream, under the pale daytime moon. Detectives: {name} and Norma Dribble, a sleek brown otter with a very soggy notebook who floats on her back whenever she needs to think really hard.',
+  'Case file, Willowfoot Stream, under the pale daytime moon. Detectives: {name} and Norma Dribble, a sleek brown otter with a very soggy notebook who floats belly-up for all the hardest thinking.',
   'The complaint: Mordecai Scowlby, a long grey wolf with a red rule book he writes in all day long. “That lamb has muddied my drinking water! It’s strictly against Rule 12: no muddying a wolf’s water!”',
   'The suspect: Snowdrop Tuftley, a tiny lamb with a pompom tail, sitting in the only sunny patch of buttercups on the whole bank. “I am nine weeks and four days old,” she says. She always says that.',
   'Clue one: Mordecai drinks at the top of the stream. Snowdrop drinks further down. Norma floats on her back to think, and drifts down, down, down, right past the lamb, without paddling once. Fact: water only flows downhill!',

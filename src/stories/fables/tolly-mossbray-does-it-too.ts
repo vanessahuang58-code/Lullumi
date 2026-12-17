@@ -136,7 +136,8 @@ export default {
   source: { tale: 'The Playful Ass', origin: "Aesop's Fables (Townsend no. 99)" },
   blurb:
     'Tolly the donkey copies the hen (the gate folds flat), copies the cat (forty rolls escape) and copies the dancing lamp-lighter monkey on the bakery roof. CLATTER! Help {name} guess what Tolly will do next, and find the one thing only Tolly can do.',
-  lesson: 'What is fun for one friend can be a big mess for another, so find the thing that is just right for you.',
+  lesson:
+    'What is fun for one friend can be a big mess for another, so find the thing that is just right for you.',
   artStyle:
     'Soft, glowing gouache with chunky crayon texture and warm lamplight, like a cosy old picture book at dusk. Yeastwick Hill is a tiny round moon covered in crooked bakery cottages whose chimneys puff steam shaped like five-pointed stars; deep plum sky, buttery yellow windows, flour-white dust everywhere. Tolly Mossbray is a big, shaggy grey-brown donkey with a cream muzzle and a mustard-yellow knitted cardigan buttoned one hole off, so one side always hangs lower (until the last pages, when it is buttoned straight). Mr Kneadle is a stout badger baker with a striped face, a flour-dusted apron, and eyebrows so floury they look like two little snowdrifts; he holds loaves gently, like babies. Tamsin Tiptail is a small, nimble brown monkey in red-and-white stripy socks with a long lighting pole tucked under her arm. A small brown hen and a round ginger bakery cat appear on several pages. Every loaf has a tiny, sleepy face drawn into its crust.',
   scenes: [
