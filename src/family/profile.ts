@@ -50,7 +50,7 @@ const oldestIn: Readonly<Record<AgeGroup, number>> = { '2-3': 3, '4-5': 5, '6-7'
 /** The story age group for a child's age. */
 export function ageGroupFor(age: number): AgeGroup {
   // `ageGroups` runs youngest first, so the first group old enough is the child's.
-  return ageGroups.find((g) => age <= oldestIn[g]) ?? '8-9';
+  return ageGroups.find((g) => age <= oldestIn[g]) ?? ageGroups.at(-1)!;
 }
 
 /** The story age group for a child, from their birth month and year. */

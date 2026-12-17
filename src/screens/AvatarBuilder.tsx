@@ -112,6 +112,7 @@ function Builder() {
           disabled={saving}
         />
       </View>
+      {/* The failure belongs to Done, so it shows only beside it. */}
       {page === 1 && failed ? (
         <Text role="bodySm" style={styles.failed}>
           {saveFailedMessage}

@@ -174,11 +174,11 @@ const accessoryNames: readonly string[] = accessories.map((a) => a.name);
 const choiceKeys = Object.keys(choiceNames) as (keyof typeof choiceNames)[];
 
 /** A look as the device keeps it: the kid, and every pick by its option's name. */
-export type SavedLook = { readonly kid?: unknown; readonly accessories?: unknown } & {
+type SavedLook = { readonly kid?: unknown; readonly accessories?: unknown } & {
   readonly [key in keyof typeof choiceNames]?: unknown;
 };
 
-/** A look as the device keeps it: every pick by its option's name. */
+/** The look to save on the device. */
 export function lookToSaved(look: LookValues): SavedLook {
   const saved: Record<string, unknown> = { kid: look.kid };
   for (const key of choiceKeys) saved[key] = choiceNames[key][look[key]];
@@ -189,7 +189,8 @@ export function lookToSaved(look: LookValues): SavedLook {
 /** Reads a saved look back; a name no longer offered is left out, so it starts as the painting. */
 export function lookFromSaved(saved: SavedLook | null | undefined): Partial<LookValues> {
   if (typeof saved !== 'object' || saved === null) return {};
-  const look: Record<string, unknown> = { kid: saved.kid };
+  const look: Record<string, unknown> = {};
+  if (typeof saved.kid === 'string') look.kid = saved.kid;
   for (const key of choiceKeys) {
     const value = saved[key];
     const i = typeof value === 'string' ? choiceNames[key].indexOf(value) : -1;
