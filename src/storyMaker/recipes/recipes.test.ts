@@ -43,6 +43,7 @@ const templates = storyText({ recipes, shared }).filter((text) => text.includes(
 
 describe('the hand-written story parts', () => {
   it('only use slots the story mixer can fill', () => {
+    // About 410 today: a guard that the walk finds the lists at all.
     expect(templates.length).toBeGreaterThan(400);
     for (const template of templates) {
       expect(() => fill(template, cast, Mentions.everyoneMet())).not.toThrow();

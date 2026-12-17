@@ -69,14 +69,18 @@ export const makeStory = new Endpoint(
     const made = await makeSafely(input);
     // Read the notebook again: another story may have been made meanwhile.
     save(notebookName, writeInNotebook(savedNotebook(), made.entry));
-    // The story's name on this device, whoever wrote it.
-    const id = `made-${Date.now().toString(36)}-${Math.floor(Math.random() * 36 ** 4).toString(36)}`;
+    const id = newStoryId();
     const values = { id, story: { ...made.story, id }, kind: made.kind, heard: made.heard };
     save(storyName(values.id), values);
     return values;
   },
   { schema: MadeStory, name: 'makeStory', sideEffect: true },
 );
+
+/** A name no other story on this device has: the time it was made, plus a few random letters. */
+function newStoryId(): string {
+  return `made-${Date.now().toString(36)}-${Math.floor(Math.random() * 36 ** 4).toString(36)}`;
+}
 
 /**
  * Asks the story maker for a story and checks every word of it against the

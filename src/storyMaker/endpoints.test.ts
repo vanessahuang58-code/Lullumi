@@ -2,7 +2,7 @@ import { describe, expect, it, jest } from '@jest/globals';
 
 import { loadSaved } from '@/storage/device';
 
-import { makeStory, storyMaker } from './endpoints';
+import { getMadeStory, makeStory, storyMaker } from './endpoints';
 import type { MadeStory, Notebook } from './types';
 
 const input = { idea: '', mood: 'daytime', grade: 'K' } as const;
@@ -23,7 +23,8 @@ describe('makeStory', () => {
     make.mockResolvedValueOnce(madeWith('The gun', 1));
     make.mockResolvedValueOnce(madeWith('The kite', 2));
     const kept = await makeStory(input);
-    expect(kept).toMatchObject({ story: { title: 'The kite', id: kept.id } });
+    expect(kept.story).toMatchObject({ title: 'The kite', id: kept.id });
+    await expect(getMadeStory({ id: kept.id })).resolves.toMatchObject({ story: kept.story });
     expect(loadSaved<Notebook>('story-notebook')?.combos).toEqual(['combo-2']);
 
     make.mockResolvedValue(madeWith('The gun', 3));
