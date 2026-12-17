@@ -77,7 +77,7 @@ export const makeStory = new Endpoint(
   { schema: MadeStory, name: 'makeStory', sideEffect: true },
 );
 
-/** A name no other story on this device has: the time it was made, plus a few random letters. */
+/** A name for a new story: the time it was made, plus random letters so two made at once differ. */
 function newStoryId(): string {
   return `made-${Date.now().toString(36)}-${Math.floor(Math.random() * 36 ** 4).toString(36)}`;
 }
