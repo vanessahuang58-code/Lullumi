@@ -27,7 +27,7 @@ const step2: PageTexts = [
   'Tikoni, by the door, whispers, “Sorry! The wind comes from the sea.”',
   '{name} sees it: a triangle sits steady, and wind slides past a point.',
   '“Touch each corner,” says {name}. “Crisp. Warm. Brave.”',
-  'Tikoni stands by each lamp. {name} lights it. One by one, they glow.',
+  'Tikoni stands by each lamp. Aaji lights it. One by one, they glow.',
   'Fireworks bloom over the sea, and neighbors come up to share sweets.',
   'Nobody eats a friend. Small can be brave, {name}.',
 ];
@@ -43,7 +43,7 @@ const step3: PageTexts = [
   'Tikoni, who has scooted all the way to the door, feels it first. “Sorry,” she says, “but the wind comes from the sea.”',
   '{name} looks at Tikoni: a flat bottom that sits steady, a pointy top. Wind slides around a point, like water round a boat.',
   'Tikoni trembles, so {name} kneels close. “Touch each corner,” {name} says. “One for crisp. One for warm. One for brave.”',
-  'Tikoni stands in front of each diya, point to the sea. {name} relights it. One flame, then two, then nine.',
+  'Tikoni stands in front of each diya, point to the sea. Aaji relights it, and {name} counts. One flame, then two, then nine.',
   'Fireworks bloom over the sea. Neighbors bring sweets, and Mr. Fernandes lights one tiny sparkler. “Enough excitement,” he says.',
   'Nobody eats Tikoni; you never eat a friend. Jalebi Ji makes room on the plate. Small and pointy can be brave, {name}.',
 ];
@@ -59,7 +59,7 @@ const step4: PageTexts = [
   'Tikoni, who has scooted all the way to the balcony door, feels the wind first. “Sorry,” she whispers, “so sorry, but it always comes from the sea side.”',
   '{name} looks at Tikoni: a flat bottom that sits steady, a pointy top that does not wobble. Wind slides around a point, like water around the front of a boat.',
   'But Tikoni trembles. So {name} kneels close. “Touch each corner,” {name} says softly. “One for crisp. One for warm. One for brave.” Tikoni touches all three.',
-  'Tikoni stands in front of each diya, point to the sea, and the wind slides by. {name} relights each wick from the one before. One, then two, then nine. The balcony glows.',
+  'Tikoni stands in front of each diya, point to the sea, and the wind slides by. Aaji relights each wick from the one before, and {name} counts. One, then two, then nine. The balcony glows.',
   'Fireworks bloom over the sea. Neighbors come up the stairs with boxes of sweets to share, and Mr. Fernandes lights one very small sparkler. “That is enough excitement,” he says.',
   'Nobody eats Tikoni; you never eat a friend. Jalebi Ji makes room in the middle of the plate. Small and pointy can be brave, {name}. Tikoni knows it now. So do you.',
 ];
@@ -118,7 +118,7 @@ export default {
     'Tikoni by the balcony door, corners fluttering in the breeze, pointing toward the sea.',
     'The child looking closely at Tikoni’s flat bottom and pointy top; a little boat on the sea behind.',
     'The child kneeling, Tikoni touching each of her three corners.',
-    'Tikoni standing point-first before a diya as the child relights the wicks; the balcony glowing.',
+    'Tikoni standing point-first before a diya as Grandma relights the wicks and the child counts; the balcony glowing.',
     'Fireworks over the sea; neighbors with sweet boxes; Mr. Fernandes with one tiny sparkler.',
     'Tikoni in the middle of the brass plate beside the brightest diya, Jalebi Ji sniffing beside her.',
   ],
@@ -147,17 +147,17 @@ export default {
     },
     {
       afterPage: 9,
-      ask: 'Which diya should {name} light first?',
+      ask: 'Which diya should Aaji light first, {name}?',
       options: [
         {
           icon: '🚪',
           label: 'The one by the door',
-          line: '{name} kneels by the first diya, the one near the door.',
+          line: '{name} points to the first diya, the one near the door.',
         },
         {
           icon: '🌿',
           label: 'The one by the basil',
-          line: '{name} kneels by the first diya, the one beside the basil pot.',
+          line: '{name} points to the first diya, the one beside the basil pot.',
         },
       ],
     },

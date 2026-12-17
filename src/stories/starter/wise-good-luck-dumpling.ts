@@ -139,9 +139,9 @@ export default {
           line: '{name} carries Jin in a little teacup, warm and safe.',
         },
         {
-          icon: '🐰',
-          label: 'Between Dream’s ears',
-          line: 'Jin rides between Dream’s soft ears, like a tiny hat.',
+          icon: '🧥',
+          label: 'In a coat pocket',
+          line: '{name} tucks Jin into a coat pocket, snug as a nap.',
         },
       ],
     },

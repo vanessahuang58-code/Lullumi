@@ -131,17 +131,17 @@ export default {
   choices: [
     {
       afterPage: 3,
-      ask: 'What should the muffin say to Cinnamon Bun, {name}: “Nice twirl!” or “Wow, so swirly!”?',
+      ask: 'What should the muffin try to say to the other treats tonight, {name}?',
       options: [
         {
-          icon: '🌀',
-          label: 'Nice twirl!',
-          line: 'I try: “Nice twirl!” But a brag slips out after.',
+          icon: '💛',
+          label: 'Something kind',
+          line: 'Tonight, I tell myself, I will say something kind.',
         },
         {
-          icon: '🤩',
-          label: 'Wow, so swirly!',
-          line: 'I try: “Wow, so swirly!” But a brag slips out after.',
+          icon: '🌟',
+          label: 'Something nice',
+          line: 'Tonight, I tell myself, I will say something nice.',
         },
       ],
     },

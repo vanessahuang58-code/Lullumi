@@ -157,7 +157,7 @@ export default {
         {
           icon: '🦆',
           label: 'Duck on shaker',
-          line: 'Duck leads the band, shake, shake, with the button box.',
+          line: 'Duck leads the band, shake, shake, with the button box, while Hubert keeps the beat.',
         },
       ],
     },
