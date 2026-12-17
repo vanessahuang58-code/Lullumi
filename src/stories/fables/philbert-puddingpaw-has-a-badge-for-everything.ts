@@ -133,8 +133,7 @@ export default {
   },
   blurb:
     'A game of Forest Rangers with Grandad leads {name} through the hedge to Philbert Puddingpaw, a bear with homemade badges for being kind to daisies, who keeps stepping right past everyone who actually needs a hand. Over!',
-  lesson:
-    'Saying you’re kind isn’t the same as being kind: help the ones who need you, right now.',
+  lesson: 'Saying you’re kind isn’t the same as being kind: help the ones who need you, right now.',
   artStyle:
     'Warm cut-paper collage with crayon and pencil texture on top, like a scrapbook come alive: torn-paper bluebells, layered green paper trees, a cardboard-box ranger hut drawn with real box texture, and a crooked signpost reading Thimblethorn Wood. Palette of bluebell violet, moss green, honey brown, poppy red and cream, with a faint pale crescent moon in the daytime sky. Grandad is a cheerful round-faced grandfather with a white beard, a khaki ranger waistcoat over a knitted jumper, rolled-up trousers and a wooden spoon walkie-talkie; little click-click lines appear by his knees whenever he bends. Philbert Puddingpaw is a big, round, honey-brown bear with a cream tummy, a pink nose and a bright red sash covered edge to edge in jam-jar-lid badges with wobbly crayon writing; he carries a huge golden notebook titled My Big Book of Being Kind and a stubby pencil. Gussie Brushwick is a tall, very thin rust-red fox with a white chin, red-and-white stripy knee socks and a round red-and-white lollipop sign that says STOP, which rises higher every time Philbert boasts. The duckling is small and yellow with a blue kite, the squirrel is grey with an acorn tower, and the hedgehog is tiny and brown. Funny, cosy and kind.',
   scenes: [

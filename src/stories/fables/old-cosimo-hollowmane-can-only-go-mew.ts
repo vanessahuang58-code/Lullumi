@@ -27,8 +27,8 @@ const step2: PageTexts = [
   'Here comes Thudwick the bull. Thud, thud. Dusty slippers.',
   'Here comes Maudie the donkey. HEE-HAW in his ear!',
   '“Now I’m old, everyone teases,” Cosimo whispers sadly.',
-  '{name} finds his lost slipper pompom. Pop, back on.',
-  '{name} asks softly, “Is it brave to tease him?”',
+  '{name} finds the lost slipper pompom. Pop, back on.',
+  '{name} asks softly, “Is it brave to tease Cosimo?”',
   'Cosimo reads his Sorry List. He was sorry all along.',
   'Here are three sorries, very soft.',
   'Here is a grass bed. Here is a quiet song.',
@@ -121,8 +121,7 @@ export default {
   },
   blurb:
     'Old Cosimo Hollowmane’s once-mighty roar now comes out as a tiny “mew”, so the animals he used to scare line up to tease him. Then {name} asks one gentle question, and a crinkled Sorry List turns the evening into the softest bedtime on the plain.',
-  lesson:
-    'Teasing someone who is old or tired isn’t brave: being gentle with them is.',
+  lesson: 'Teasing someone who is old or tired isn’t brave: being gentle with them is.',
   artStyle:
     'Soft, glowing watercolor on rough cotton paper with loose wet-in-wet skies and fine ink details, growing darker and quieter page by page: the Hush Plain is a wide savannah of long golden grass, flat-topped acacia trees and a big flat sun-warmed rock, under a purple-and-gold dusk sky with two moons, one large and creamy, one small and pink, rising higher with each page until the last page is deep blue and nearly still. Palette of lavender, apricot, honey gold, dusky rose and deep indigo, with the child’s small lantern glowing warm orange on every page. Cosimo Hollowmane is a big, bony, gentle old lion with a thin, wispy silver mane like dandelion fluff, droopy kind eyes, a single gold tooth that glints when he mews, and soft brown slippers with a fluffy orange pompom on each (one pompom missing until page 8). Snortimer is a stout brown boar with a muddy snout, small tusks and a pink flower tucked behind one tusk. Thudwick is a big black-and-white bull with a brass bell on a leather collar. Maudie is a grey donkey with a pale nose and white daisies tucked behind her long ears. Cosimo’s Sorry List is a long, crinkled, cream scroll in shaky handwriting. Calm, tender, with a small smile on every page.',
   scenes: [
