@@ -20,7 +20,8 @@ export const voices = {
   'repeat-predict': 'A repeating question and answer kids guess before the page turns.',
   cumulative: 'Each page adds one more thing and repeats the growing list.',
   'counting-days': 'Built on days of the week or counting, with a reveal at the end.',
-  'silly-rules': 'Everything you need to know about a creature, and the one thing it must never have.',
+  'silly-rules':
+    'Everything you need to know about a creature, and the one thing it must never have.',
   'cool-and-calm': 'A laid-back hero stays calm through every mishap, with a short sung line.',
   'how-to': 'Instructions to the reader, step by step, that keep going funny-wrong.',
   'tender-lyrical': 'Warm, wonder-filled words to "you" that make the child feel big and loved.',
