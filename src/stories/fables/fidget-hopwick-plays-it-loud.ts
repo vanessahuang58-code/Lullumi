@@ -139,7 +139,7 @@ export default {
   genre: 'fablesClever',
   voice: 'hushed-list',
   touches: ['slow-down', 'grumpy-heart'],
-  source: { tale: 'The Grasshopper and the Owl', origin: 'Aesop’s Fables (Townsend no. 222)' },
+  source: { tale: 'The Grasshopper and the Owl', origin: "Aesop's Fables (Townsend no. 222)" },
   blurb:
     'Fidget Hopwick, a grasshopper in an enormous bow tie, only plays songs with a big finish, right under the nose of a sleeping owl. Then the owl says he’s the best fiddler in the sky. Hmm. A hushed, soft goodnight story for {name}.',
   lesson:

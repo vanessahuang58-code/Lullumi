@@ -139,7 +139,7 @@ export default {
   genre: 'fablesCareful',
   voice: 'argues-with-reader',
   touches: ['talks-to-reader', 'grumpy-heart'],
-  source: { tale: 'The Fox and the Hedgehog', origin: 'Aesop’s Fables (Townsend no. 179)' },
+  source: { tale: 'The Fox and the Hedgehog', origin: "Aesop's Fables (Townsend no. 179)" },
   blurb:
     'Horace Pickering-Plum, a very dignified fox, is absolutely NOT stuck upside down in a bramble with jam-gnats on his nose. He has one request: do not blow on him. (You will blow on him.) {name} finds the polite way out.',
   lesson:

@@ -118,7 +118,8 @@ export default {
   source: { tale: 'Mercury and the Workmen', origin: 'Aesop’s Fables (Townsend no. 269)' },
   blurb:
     'Dentworth is a dented, rusty, slightly wobbly spade, and he would like you to know he is NOT grumpy. When a buttercup sneeze sends him into the river, an otter offers his mole a gold spade instead, and {name} remembers the one detail that brings him home.',
-  lesson: 'Telling the truth is worth more than gold. Fibbing to get more can leave you with nothing.',
+  lesson:
+    'Telling the truth is worth more than gold. Fibbing to get more can leave you with nothing.',
   artStyle:
     'Chunky, textured linocut-style prints with hand-inked outlines and printed color layers slightly off-register, in a riverside palette of mossy green, river teal, rust orange, buttercup yellow and a single bright gold. Puddingstone Valley has a carrot patch on a grassy riverbank, a garden shed, and under the water the Lost Property Office: rows of wooden shelves holding lost kites, boots, umbrellas and three hundred odd socks, with labelled drawers A to Z. Dentworth the narrator is an old garden spade with a rust-brown dented blade, a wobbly wooden handle with a small heart scratched near the top, and a face on the blade with heavy grumpy eyebrows; he always looks out at the reader. Dulcie Burrowdown is a round, velvety dark-grey mole with pink paws, huge round spectacles as thick as jam-jar bottoms, a straw hat crowned with buttercups and a green apron with carrot-shaped pockets. Constance Underburble is a sleek brown otter in a mustard cardigan, a whistle on a cord and a big rubber stamp. Fenwick Sniffwhistle is a slim, chestnut-and-cream stoat in a plum velvet waistcoat with a pocket mirror, always glancing at his own reflection. The gold spade is gleaming and smug; the silver one is prim. Visual gag: pictures always contradict Dentworth when he says he is not grumpy or not crying; a little frog keeps turning up on him.',
   scenes: [

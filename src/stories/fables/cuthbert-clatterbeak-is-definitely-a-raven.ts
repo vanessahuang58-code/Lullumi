@@ -103,7 +103,7 @@ export default {
   genre: 'fablesYourself',
   voice: 'rhyme-chant',
   touches: ['shout-along', 'oops-to-wow'],
-  source: { tale: 'The Crow and the Raven', origin: 'Aesop’s Fables (Townsend no. 171)' },
+  source: { tale: 'The Crow and the Raven', origin: "Aesop's Fables (Townsend no. 171)" },
   blurb:
     'Everyone asks Raven about the weather, so Cuthbert the crow puts on a cape and a sock for a hat and croaks his deepest KRONK. It comes out as a hiccup. Shout along with {name}: Crow, crow, be a crow!',
   lesson:
