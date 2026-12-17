@@ -179,6 +179,7 @@ import nightTrainToDreamland from './night-train-to-dreamland';
 import ninjaWhoWasTooLoud from './ninja-who-was-too-loud';
 import octopusWhoDidTooMuch from './octopus-who-did-too-much';
 import ohNoWheresMyDreidel from './oh-no-wheres-my-dreidel';
+import opalAndTheGreyDay from './opal-and-the-grey-day';
 import openHouseWithAHundredGuests from './open-house-with-a-hundred-guests';
 import ottersWhoHeldHands from './otters-who-held-hands';
 import owlWhoReadBedtimeStories from './owl-who-read-bedtime-stories';
@@ -235,6 +236,7 @@ import soccerBallThatWouldntGoIn from './soccer-ball-that-wouldnt-go-in';
 import sockMonsterWhoWantedAPair from './sock-monster-who-wanted-a-pair';
 import soupThatMadeEveryoneOlder from './soup-that-made-everyone-older';
 import soupThatMeansFreedom from './soup-that-means-freedom';
+import sparkysGreatBigTale from './sparkys-great-big-tale';
 import squareCakeThatKeptGoingRound from './square-cake-that-kept-going-round';
 import squareDanceInStrawHats from './square-dance-in-straw-hats';
 import squirrelsWhoFoughtOverAnAcorn from './squirrels-who-fought-over-an-acorn';
@@ -575,6 +577,8 @@ export const starterStories: readonly StarterStory[] = [
   crownOfCandles,
   eggThatNeededOneMoreColor,
   weekOfAHundredPancakes,
+  sparkysGreatBigTale,
+  opalAndTheGreyDay,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
