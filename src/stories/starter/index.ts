@@ -71,6 +71,7 @@ import fireflyAfraidOfTheDark from './firefly-afraid-of-the-dark';
 import fireflyLanternWalk from './firefly-lantern-walk';
 import firstFootAtMidnight from './first-foot-at-midnight';
 import forestThatForgotToGlow from './forest-that-forgot-to-glow';
+import { friendsBooks } from './friends';
 import fridgeThatSnowed from './fridge-that-snowed';
 import friendlyYetiOfFrostyPeak from './friendly-yeti-of-frosty-peak';
 import giantCarrotTugOfWar from './giant-carrot-tug-of-war';
@@ -579,6 +580,7 @@ export const starterStories: readonly StarterStory[] = [
   weekOfAHundredPancakes,
   sparkysGreatBigTale,
   opalAndTheGreyDay,
+  ...friendsBooks,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,

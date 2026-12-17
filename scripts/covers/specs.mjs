@@ -3,6 +3,8 @@
 // Subjects: { kind, x, y, s (scale), r (tilt), ...look }. kind is an animal
 // preset, a special character (whale, robot, mermaid...), a story object, or 'child'.
 
+import { friendsSpecs } from './friends-specs.mjs';
+
 /** Shorthands: a subject, the child, and a companion standing at the side. */
 const S = (kind, x, y, s = 1, o = {}) => ({ kind, x, y, s, ...o });
 const kid = (x = 115, y = 585, s = 0.6, o = {}) => ({ kind: 'child', x, y, s, ...o });
@@ -2905,4 +2907,5 @@ export const specs = {
     ],
     props: ['rain', 'sparkles'],
   },
+  ...friendsSpecs,
 };

@@ -20,6 +20,7 @@ export const genres = {
   seasons: 'Holidays and Seasons',
   cultures: 'Celebrations Around the World',
   learn: 'Learn and Discover',
+  friends: 'Meet the Lullumi Friends',
 } as const;
 
 export type Genre = keyof typeof genres;
