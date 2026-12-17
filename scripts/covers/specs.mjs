@@ -5,6 +5,7 @@
 
 import { S, kid, pal } from './shorthands.mjs';
 import batchCovers from './batches/index.mjs';
+import { friendsSpecs } from './friends-specs.mjs';
 
 const fox = (x, y, s, o) => pal('fox', x, y, s, o);
 const bunny = (x, y, s, o) => pal('bunny', x, y, s, o);
@@ -2904,6 +2905,7 @@ const library = {
     ],
     props: ['rain', 'sparkles'],
   },
+  ...friendsSpecs,
 };
 
 /** Every cover, by story id. */

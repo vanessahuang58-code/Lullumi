@@ -48,6 +48,7 @@ describe('Library', () => {
   it.each([
     ['birthday-cake-that-ran-away', 'Lullumi Favorites'],
     ['week-of-a-hundred-pancakes', 'Celebrations Around the World'],
+    ['cheddars-grand-plan-to-eat-the-moon', 'Meet the Lullumi Friends'],
   ])('puts %s on the %s row', (id, shelf) => {
     renderLibrary();
     const story = stories.find((s) => s.id === id);

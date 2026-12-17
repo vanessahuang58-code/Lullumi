@@ -129,6 +129,7 @@ import floorIsLavaKingdom from './floor-is-lava-kingdom';
 import forestThatForgotToGlow from './forest-that-forgot-to-glow';
 import foxCubWhoFollowedTheMoon from './fox-cub-who-followed-the-moon';
 import freezeDanceAtTheZoo from './freeze-dance-at-the-zoo';
+import { friendsBooks } from './friends';
 import fridgeThatSnowed from './fridge-that-snowed';
 import friendlyYetiOfFrostyPeak from './friendly-yeti-of-frosty-peak';
 import garbageTrucksBirthday from './garbage-trucks-birthday';
@@ -1029,6 +1030,7 @@ export const starterStories: readonly StarterStory[] = [
   braveLittleSamosa,
   sparkysGreatBigTale,
   opalAndTheGreyDay,
+  ...friendsBooks,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,

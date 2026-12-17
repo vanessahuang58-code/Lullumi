@@ -60,6 +60,7 @@ import coverCaseOfTheSnoringMountain from '@/assets/covers/case-of-the-snoring-m
 import coverCaseOfTheUpsideDownSloth from '@/assets/covers/case-of-the-upside-down-sloth.webp';
 import coverCaseOfTheVanishingChameleon from '@/assets/covers/case-of-the-vanishing-chameleon.webp';
 import coverChameleonWhoFeltEveryColor from '@/assets/covers/chameleon-who-felt-every-color.webp';
+import coverCheddarsGrandPlanToEatTheMoon from '@/assets/covers/cheddars-grand-plan-to-eat-the-moon.webp';
 import coverCheekyMouseAndPatientBear from '@/assets/covers/cheeky-mouse-and-patient-bear.webp';
 import coverChompyTheRecyclingRobot from '@/assets/covers/chompy-the-recycling-robot.webp';
 import coverChristmasStar from '@/assets/covers/christmas-star.webp';
@@ -151,6 +152,7 @@ import coverGoldilocksAndTheThreeMoonBears from '@/assets/covers/goldilocks-and-
 import coverGoodnightPlayground from '@/assets/covers/goodnight-playground.webp';
 import coverGoodnightQuilt from '@/assets/covers/goodnight-quilt.webp';
 import coverGoodnightSpaceship from '@/assets/covers/goodnight-spaceship.webp';
+import coverGrandmaSaysTheMoonIsNotCheese from '@/assets/covers/grandma-says-the-moon-is-not-cheese.webp';
 import coverGrandmasTaxiToNowhere from '@/assets/covers/grandmas-taxi-to-nowhere.webp';
 import coverGrandparentsPretendParade from '@/assets/covers/grandparents-pretend-parade.webp';
 import coverGrandpasWobblyBoatDay from '@/assets/covers/grandpas-wobbly-boat-day.webp';
@@ -187,6 +189,7 @@ import coverHouseThatWantedPatterns from '@/assets/covers/house-that-wanted-patt
 import coverHouseThatWhispered from '@/assets/covers/house-that-whispered.webp';
 import coverHowAnimalsTalk from '@/assets/covers/how-animals-talk.webp';
 import coverHowDoesARainbowGetMade from '@/assets/covers/how-does-a-rainbow-get-made.webp';
+import coverHowLumisTailLearnedToGlow from '@/assets/covers/how-lumis-tail-learned-to-glow.webp';
 import coverHowToBuildATrapForABirthdayWish from '@/assets/covers/how-to-build-a-trap-for-a-birthday-wish.webp';
 import coverHowToCatchAFallingStar from '@/assets/covers/how-to-catch-a-falling-star.webp';
 import coverHowToCatchASnowSprite from '@/assets/covers/how-to-catch-a-snow-sprite.webp';
@@ -208,6 +211,7 @@ import coverJollofRiceParty from '@/assets/covers/jollof-rice-party.webp';
 import coverJourneyOfARaindrop from '@/assets/covers/journey-of-a-raindrop.webp';
 import coverJuneteenthPicnicParade from '@/assets/covers/juneteenth-picnic-parade.webp';
 import coverJungleDrumMystery from '@/assets/covers/jungle-drum-mystery.webp';
+import coverJustOneMoreMinuteLuna from '@/assets/covers/just-one-more-minute-luna.webp';
 import coverKaguyaTheMoonPrincess from '@/assets/covers/kaguya-the-moon-princess.webp';
 import coverKenteClothPatternPuzzle from '@/assets/covers/kente-cloth-pattern-puzzle.webp';
 import coverKinaraCandleThatWentMissing from '@/assets/covers/kinara-candle-that-went-missing.webp';
@@ -226,6 +230,7 @@ import coverLastNightOfTheYear from '@/assets/covers/last-night-of-the-year.webp
 import coverLeafWhoDidntWantToFall from '@/assets/covers/leaf-who-didnt-want-to-fall.webp';
 import coverLeiDayFlowerChase from '@/assets/covers/lei-day-flower-chase.webp';
 import coverLetterThatLostItsSound from '@/assets/covers/letter-that-lost-its-sound.webp';
+import coverLettersToTheMoon from '@/assets/covers/letters-to-the-moon.webp';
 import coverLibraryBookThatOpenedAVolcano from '@/assets/covers/library-book-that-opened-a-volcano.webp';
 import coverLibraryOfLostYawns from '@/assets/covers/library-of-lost-yawns.webp';
 import coverLifeguardSeals from '@/assets/covers/lifeguard-seals.webp';
@@ -247,7 +252,9 @@ import coverLostLeafBoat from '@/assets/covers/lost-leaf-boat.webp';
 import coverLostSlipperInTheMarket from '@/assets/covers/lost-slipper-in-the-market.webp';
 import coverLullabyGarden from '@/assets/covers/lullaby-garden.webp';
 import coverLumiAndTheLostSuperGlow from '@/assets/covers/lumi-and-the-lost-super-glow.webp';
+import coverLumiCanDoItAllByMyself from '@/assets/covers/lumi-can-do-it-all-by-myself.webp';
 import coverLunaAndTheMissingEcho from '@/assets/covers/luna-and-the-missing-echo.webp';
+import coverLunaFellOutOfTheSky from '@/assets/covers/luna-fell-out-of-the-sky.webp';
 import coverLunarNewYearDragon from '@/assets/covers/lunar-new-year-dragon.webp';
 import coverLunasStarRescueSquad from '@/assets/covers/lunas-star-rescue-squad.webp';
 import coverLunchboxDetectives from '@/assets/covers/lunchbox-detectives.webp';
@@ -447,6 +454,7 @@ import coverThankYouEcho from '@/assets/covers/thank-you-echo.webp';
 import coverThankYouFeast from '@/assets/covers/thank-you-feast.webp';
 import coverTheChalkDoor from '@/assets/covers/the-chalk-door.webp';
 import coverTheDancingChurro from '@/assets/covers/the-dancing-churro.webp';
+import coverTheDayLumiMetLuna from '@/assets/covers/the-day-lumi-met-luna.webp';
 import coverTheDayLumiWasBraveIsh from '@/assets/covers/the-day-lumi-was-brave-ish.webp';
 import coverThisBookIsNotSleepy from '@/assets/covers/this-book-is-not-sleepy.webp';
 import coverThumbelinaAndTheStarSwallow from '@/assets/covers/thumbelina-and-the-star-swallow.webp';
@@ -571,6 +579,7 @@ export const coverArt: Readonly<Record<string, number>> = {
   'case-of-the-upside-down-sloth': coverCaseOfTheUpsideDownSloth,
   'case-of-the-vanishing-chameleon': coverCaseOfTheVanishingChameleon,
   'chameleon-who-felt-every-color': coverChameleonWhoFeltEveryColor,
+  'cheddars-grand-plan-to-eat-the-moon': coverCheddarsGrandPlanToEatTheMoon,
   'cheeky-mouse-and-patient-bear': coverCheekyMouseAndPatientBear,
   'chompy-the-recycling-robot': coverChompyTheRecyclingRobot,
   'christmas-star': coverChristmasStar,
@@ -662,6 +671,7 @@ export const coverArt: Readonly<Record<string, number>> = {
   'goodnight-playground': coverGoodnightPlayground,
   'goodnight-quilt': coverGoodnightQuilt,
   'goodnight-spaceship': coverGoodnightSpaceship,
+  'grandma-says-the-moon-is-not-cheese': coverGrandmaSaysTheMoonIsNotCheese,
   'grandmas-taxi-to-nowhere': coverGrandmasTaxiToNowhere,
   'grandparents-pretend-parade': coverGrandparentsPretendParade,
   'grandpas-wobbly-boat-day': coverGrandpasWobblyBoatDay,
@@ -698,6 +708,7 @@ export const coverArt: Readonly<Record<string, number>> = {
   'house-that-whispered': coverHouseThatWhispered,
   'how-animals-talk': coverHowAnimalsTalk,
   'how-does-a-rainbow-get-made': coverHowDoesARainbowGetMade,
+  'how-lumis-tail-learned-to-glow': coverHowLumisTailLearnedToGlow,
   'how-to-build-a-trap-for-a-birthday-wish': coverHowToBuildATrapForABirthdayWish,
   'how-to-catch-a-falling-star': coverHowToCatchAFallingStar,
   'how-to-catch-a-snow-sprite': coverHowToCatchASnowSprite,
@@ -719,6 +730,7 @@ export const coverArt: Readonly<Record<string, number>> = {
   'journey-of-a-raindrop': coverJourneyOfARaindrop,
   'juneteenth-picnic-parade': coverJuneteenthPicnicParade,
   'jungle-drum-mystery': coverJungleDrumMystery,
+  'just-one-more-minute-luna': coverJustOneMoreMinuteLuna,
   'kaguya-the-moon-princess': coverKaguyaTheMoonPrincess,
   'kente-cloth-pattern-puzzle': coverKenteClothPatternPuzzle,
   'kinara-candle-that-went-missing': coverKinaraCandleThatWentMissing,
@@ -737,6 +749,7 @@ export const coverArt: Readonly<Record<string, number>> = {
   'leaf-who-didnt-want-to-fall': coverLeafWhoDidntWantToFall,
   'lei-day-flower-chase': coverLeiDayFlowerChase,
   'letter-that-lost-its-sound': coverLetterThatLostItsSound,
+  'letters-to-the-moon': coverLettersToTheMoon,
   'library-book-that-opened-a-volcano': coverLibraryBookThatOpenedAVolcano,
   'library-of-lost-yawns': coverLibraryOfLostYawns,
   'lifeguard-seals': coverLifeguardSeals,
@@ -758,7 +771,9 @@ export const coverArt: Readonly<Record<string, number>> = {
   'lost-slipper-in-the-market': coverLostSlipperInTheMarket,
   'lullaby-garden': coverLullabyGarden,
   'lumi-and-the-lost-super-glow': coverLumiAndTheLostSuperGlow,
+  'lumi-can-do-it-all-by-myself': coverLumiCanDoItAllByMyself,
   'luna-and-the-missing-echo': coverLunaAndTheMissingEcho,
+  'luna-fell-out-of-the-sky': coverLunaFellOutOfTheSky,
   'lunar-new-year-dragon': coverLunarNewYearDragon,
   'lunas-star-rescue-squad': coverLunasStarRescueSquad,
   'lunchbox-detectives': coverLunchboxDetectives,
@@ -958,6 +973,7 @@ export const coverArt: Readonly<Record<string, number>> = {
   'thank-you-feast': coverThankYouFeast,
   'the-chalk-door': coverTheChalkDoor,
   'the-dancing-churro': coverTheDancingChurro,
+  'the-day-lumi-met-luna': coverTheDayLumiMetLuna,
   'the-day-lumi-was-brave-ish': coverTheDayLumiWasBraveIsh,
   'this-book-is-not-sleepy': coverThisBookIsNotSleepy,
   'thumbelina-and-the-star-swallow': coverThumbelinaAndTheStarSwallow,
