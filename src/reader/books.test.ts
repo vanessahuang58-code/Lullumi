@@ -1,5 +1,6 @@
 import { describe, expect, it } from '@jest/globals';
 
+import { coverArt } from '@/stories/coverArt';
 import { starterStories } from '@/stories/starter';
 
 import { allBooks, books, clockFaces, findBook } from './books';
@@ -26,10 +27,15 @@ describe('allBooks', () => {
     expect(allBooks).toHaveLength(starterStories.length);
   });
 
-  it('gives an unpainted book one picture per page and a sticker', () => {
+  it('shows an unpainted book its own drawn cover on every page', () => {
     const book = findBook('night-bakery');
     expect(book?.pictures).toHaveLength(book?.story.scenes.length ?? -1);
-    expect(book?.sticker).toBeTruthy();
-    expect(findBook('night-the-stars-fell-down')?.sticker).toBeUndefined();
+    expect(new Set(book?.pictures)).toEqual(new Set([coverArt['night-bakery']]));
+  });
+
+  it('has a drawn cover for every unpainted story, and none left over', () => {
+    const painted = new Set(books.map((book) => book.story.id));
+    const unpainted = starterStories.filter((story) => !painted.has(story.id));
+    expect(new Set(Object.keys(coverArt))).toEqual(new Set(unpainted.map((story) => story.id)));
   });
 });

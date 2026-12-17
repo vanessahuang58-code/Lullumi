@@ -13,10 +13,8 @@ export interface Story {
   /** The genre shelf it sits on; the first starter stories have none. */
   readonly genre?: Genre;
   readonly pages: number;
-  /** Its first painted page, or its genre's soft scene until it is painted. */
+  /** Its first painted page, or its drawn cover until it is painted. */
   readonly cover: number;
-  /** A picture sticker over a cover that is only its genre's scene. */
-  readonly sticker?: string;
   /** One line on what happens. */
   readonly blurb?: string;
 }
@@ -31,14 +29,13 @@ function capitalizeFirst(text: string): string {
  * then the starter library. Until the story maker saves the family's own
  * stories, the shelf holds Lullumi's hand-written starter stories.
  */
-export const stories: readonly Story[] = allBooks.map(({ story, pictures, sticker }) => ({
+export const stories: readonly Story[] = allBooks.map(({ story, pictures }) => ({
   id: story.id,
   title: story.title,
   mood: story.mood,
   ...(story.genre ? { genre: story.genre } : {}),
   pages: pictures.length,
   cover: pictures[0]!,
-  ...(sticker ? { sticker } : {}),
   // The shelf is for grown-ups choosing, before a hero is named.
   blurb: capitalizeFirst(withName(story.blurb, 'your child')),
 }));
