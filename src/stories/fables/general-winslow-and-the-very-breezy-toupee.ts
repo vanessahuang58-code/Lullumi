@@ -82,11 +82,11 @@ const step4: PageTexts = [
 
 /** Ages 6-7 challenging and ages 8-9 harder. */
 const step5: PageTexts = [
-  'High on Frostpeak, under three tiny moons, lives Winslow Wintergreen, the calmest mouse in Burrow Row. His head is bald as a pebble, so he wears a fluffy thistledown toupee called Reginald, and sips pine-needle cocoa.',
+  'High on Frostpeak, under three tiny moons, lives Winslow Wintergreen, the calmest mouse in Burrow Row. His head is bald as a pebble, so he wears a fluffy thistledown toupee called Reginald.',
   'Every winter, the mice play the weasels in the Great Snowball Showdown, and every winter the mice lose. Weasels grow white coats in winter, so they vanish against the snow. Splat! Winslow wipes his whiskers. “Cool, cool, cool as snow.”',
   '“We need generals!” the mice grumble. So they choose three: calm Winslow, twitchy Major Tilly Twitchett with her nine maps, and Brigadier Pomeroy Crumblecheek, who hums his own trumpet tune wherever he goes. “Da-da-DAAA!”',
   '“Generals must be SEEN,” announces Pomeroy, polishing a medal shaped like a cheese. So each general gets a tall banner pole strapped to their back, with a flag on top. Pomeroy’s is tallest, with tassels. Winslow’s wobbles. “Cool as snow.”',
-  'Then {name} arrives, wrapped up warm, to be the official snowball maker. Winslow’s flag is still blank. “Plenty of time,” says Winslow, pouring {name} a cocoa. Tilly is not so sure. “Four minutes!” she squeaks. “I have a chart!”',
+  'Then {name} arrives, wrapped up warm, to be the official snowball maker. Winslow’s flag is still blank. “Plenty of time,” says Winslow, pouring {name} a cocoa. “Four minutes!” squeaks Tilly.',
   'The Showdown begins! Mice charge out, flags flapping. Then an icy gust swoops down the mountain, lifts Reginald off Winslow’s head and drops him, flump, on the nose of Slinka Snowbody, captain of the weasels.',
   'Everyone freezes. The weasels howl with laughter. Pomeroy gasps, “Disgraceful!” But Winslow pats his shiny head and chuckles. “That fluff ran away from a dandelion first. Why would it stay with me?” “Cool, cool, cool as snow.”',
   'Then Pomeroy forgets himself. “Da-da-DAAA!” The weasels hear exactly where the generals are and charge with armfuls of snowballs. “Retreat!” squeaks Tilly, flapping map number seven. “Plan B! Everybody into the snow fort!”',
@@ -95,9 +95,9 @@ const step5: PageTexts = [
   'Because Winslow stays so calm, {name} can think. {name} looks at the tiny door, then up at the wide flags. “Your banners are too big for the door! Take them off!” “Never!” cries Pomeroy. “Then nobody will know I’m important!”',
   'Winslow unbuckles his banner. “A general isn’t a flag, old chap,” he says, and pops through. Tilly pops through too. Pomeroy holds on for one more splat. Then, with a grumpy “Hmph,” he unbuckles and tumbles in, straight into the cocoa pot.',
   'Pomeroy sits there, dripping cocoa, and sighs. “I was so busy looking important, I forgot to be useful.” {name} has an idea. “What are mice best at?” “Squeezing through tiny places,” says Winslow slowly. “Exactly,” says {name}.',
-  'Round two! No banners this time, just mice. They scurry through secret tunnels under the snow. Pomeroy gives the signal, a soft “Da-da-DAAA,” and fifty mice pop up everywhere at once. “Where did they all come from?” gasps Slinka.',
+  'Round two! No banners this time, just mice. They scurry through secret tunnels under the snow. Pomeroy gives the signal, a soft “Da-da-DAAA,” and fifty mice pop up everywhere at once.',
   'For the first time ever, the Great Snowball Showdown is a draw. Everybody, weasels too, shares cocoa by the fort, toasting marshmallows on the old banner poles. Slinka hands back Reginald, but Winslow tucks him into a chilly little bird’s nest instead.',
-  '“Show-off things can get you stuck,” says Winslow, his bald head shining under three moons, “and a good laugh at yourself keeps you warm.” Pomeroy hums the quietest fanfare ever. {name} sips cocoa, and everyone sings, “Cool, cool, cool as snow.”',
+  '“Show-off things can get you stuck,” says Winslow, his bald head shining under three moons, “and a good laugh at yourself keeps you warm.” {name} sips cocoa, and everyone sings, “Cool, cool, cool as snow.”',
 ];
 
 /** Ages 8-9 at the most challenging level. */
@@ -106,7 +106,7 @@ const step6: PageTexts = [
   'Every winter, the mice play the weasels in the Great Snowball Showdown, and every winter the mice lose. Weasels grow pure white coats in winter, so they vanish against the snow. Splat! Splat! Winslow wipes his whiskers. “Cool, cool, cool as snow.”',
   '“We need generals!” the mice grumble. “Important ones!” So they choose three: calm Winslow, twitchy Major Tilly Twitchett with her nine maps, and Brigadier Pomeroy Crumblecheek, who hums his own trumpet fanfare wherever he goes. “Da-da-DAAA!”',
   '“Generals must be SEEN,” announces Pomeroy, polishing a medal shaped like a wedge of cheese. So each general gets a tall banner pole strapped to their back, with a flag flapping on top. Pomeroy’s is tallest, with tassels. Winslow’s wobbles. “Cool as snow.”',
-  'Then {name} arrives, wrapped up warm, to be the official snowball maker. Winslow’s flag is still blank. “Plenty of time,” says Winslow, pouring {name} a cocoa. Tilly is not so sure. “The Showdown starts in four minutes!” she squeaks. “I have a chart!”',
+  'Then {name} arrives, wrapped up warm, to be the official snowball maker. Winslow’s flag is still blank. “Plenty of time,” says Winslow, pouring {name} a cocoa. “The Showdown starts in four minutes!” squeaks Tilly. “I have a chart!”',
   'The Showdown begins! Mice charge out, flags flapping. Then an icy gust swoops down the mountain, lifts Reginald clean off Winslow’s head, flutters him over the snowfield and drops him, flump, on the nose of Slinka Snowbody, captain of the weasels.',
   'Everyone freezes. The weasels howl with laughter. Pomeroy gasps, “Disgraceful!” But Winslow pats his shiny head and chuckles. “That fluff already ran away from a dandelion. Why would it stay with me?” Then he sings, “Cool, cool, cool as snow.”',
   'Then Pomeroy forgets himself. “Da-da-DAAA!” Now the weasels know exactly where the generals are, and they charge with armfuls of snowballs. “Retreat!” squeaks Tilly, flapping map number seven. “Plan B! Everybody into the snow fort, quick!”',
@@ -114,8 +114,8 @@ const step6: PageTexts = [
   'Splat! Splat! Soft snowballs bounce off three stuck mouse bottoms. “This is a catastrophe!” wails Pomeroy. “This is not on any of my maps!” wails Tilly. Winslow, squashed in the middle, just smiles up at the moons. “Cool, cool, cool as snow.”',
   'Because Winslow is so calm, {name} can think. {name} looks at the tiny door, then up at the great wide flags. “Your banners are the problem! They’re too big for the door. Take them off!” “Never!” cries Pomeroy. “Then nobody will know I’m important!”',
   'Winslow unbuckles his banner. “A general isn’t a flag, old chap,” he says, and pops through. Tilly unbuckles hers and pops through too. Pomeroy holds on for one more snowball. Splat. Then, with a grumpy “Hmph,” he unbuckles and tumbles in, straight into the cocoa pot.',
-  'Pomeroy sits there, dripping cocoa, and sighs. “I was so busy looking important, I forgot to be useful.” {name} has an idea. “What are mice best at?” Winslow thinks slowly, the way he does everything. “Squeezing through tiny places.” “Exactly,” says {name}.',
-  'Round two! No banners this time, just mice. They scurry through secret tunnels under the snow. Pomeroy gives the signal, a soft and very proud “Da-da-DAAA,” and fifty mice pop up everywhere at once. “Where did they all come from?” gasps Slinka.',
+  'Pomeroy sits there, dripping cocoa, and sighs. “I was so busy looking important, I forgot to be useful.” {name} has an idea. “What are mice best at?” “Squeezing through tiny places,” says Winslow, slowly, the way he does everything. “Exactly,” says {name}.',
+  'Round two! No banners this time, just mice. They scurry through secret tunnels under the snow. Pomeroy gives the signal, a soft and very proud “Da-da-DAAA,” and fifty mice pop up everywhere at once.',
   'For the first time ever, the Great Snowball Showdown is a draw. Everybody, weasels too, shares cocoa by the fort, toasting marshmallows on the old banner poles. Slinka hands back Reginald, but Winslow tucks him into a chilly little bird’s nest instead. “He was never really mine.”',
   '“Show-off things can get you stuck,” says Winslow, his bald head shining under three moons, “and a good laugh at yourself keeps you warm.” Pomeroy hums the quietest fanfare in the world. {name} sips cocoa, and everyone sings, “Cool, cool, cool as snow.”',
 ];
@@ -129,7 +129,7 @@ export default {
   touches: ['shout-along', 'grumpy-heart', 'oops-to-wow'],
   source: {
     tale: 'The Mice and the Weasels + The Bald Knight',
-    origin: 'Aesop’s Fables (two fables woven together)',
+    origin: "Aesop's Fables (two fables woven together)",
   },
   blurb:
     'The mice of Frostpeak keep losing the Great Snowball Showdown, so they pick three generals with enormous banner poles. Then the wind steals General Winslow’s thistledown toupee, the poles meet a very small door, and {name} spots what mice are actually good at. Cool, cool, cool as snow.',

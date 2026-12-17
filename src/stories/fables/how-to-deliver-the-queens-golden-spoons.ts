@@ -133,7 +133,7 @@ export default {
   genre: 'fablesTruth',
   voice: 'how-to',
   touches: ['grumpy-heart', 'kind-heroes', 'silly-food'],
-  source: { tale: 'The Mules and the Robbers', origin: 'Aesop’s Fables (Townsend no. 291)' },
+  source: { tale: 'The Mules and the Robbers', origin: "Aesop's Fables (Townsend no. 291)" },
   blurb:
     'A step-by-step guide for {name}: take one show-off mule with fourteen bells, one plain mule who talks to his oat sacks, and a chest of golden spoons. Do not jingle through Bramble Gulch. (They jingle through Bramble Gulch.) The raccoons who pop out have a reason, and the soup has a secret.',
   lesson: 'Showing off your treasures can bring you trouble; quiet and humble keeps you safe.',

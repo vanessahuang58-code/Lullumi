@@ -177,15 +177,27 @@ export default {
       ask: 'What should {name} bring for the new chick: a tiny sock for a sleeping bag, or a thimble for a bath?',
       options: [
         { icon: '🧦', label: 'A tiny sock', line: '{name} brings a tiny sock, just in time.' },
-        { icon: '🛁', label: 'A thimble bath', line: '{name} brings a thimble bath, just in time.' },
+        {
+          icon: '🛁',
+          label: 'A thimble bath',
+          line: '{name} brings a thimble bath, just in time.',
+        },
       ],
     },
     {
       afterPage: 9,
       ask: 'Snore is snoring very loudly. Should {name} sing a quiet song, or tickle Snore’s toes?',
       options: [
-        { icon: '🎵', label: 'Sing a quiet song', line: '{name} sings a quiet song. Snore keeps snoring.' },
-        { icon: '🪶', label: 'Tickle the toes', line: '{name} tickles some toes. Snore keeps snoring.' },
+        {
+          icon: '🎵',
+          label: 'Sing a quiet song',
+          line: '{name} sings a quiet song. Snore keeps snoring.',
+        },
+        {
+          icon: '🪶',
+          label: 'Tickle the toes',
+          line: '{name} tickles some toes. Snore keeps snoring.',
+        },
       ],
     },
     {

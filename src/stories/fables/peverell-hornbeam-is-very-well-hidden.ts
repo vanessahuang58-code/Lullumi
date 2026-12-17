@@ -118,7 +118,8 @@ export default {
   source: { tale: 'The Stag in the Ox-Stall', origin: 'Aesop’s Fables (Townsend no. 100)' },
   blurb:
     'Peverell the stag hides from bath time in the ox stall. He covers his eyes, so nobody can see him. The beagles miss him. The goose misses him. The farmer does not. (Also, there is a robin.)',
-  lesson: 'Whoever cares about something most notices the most, so look after your own things yourself.',
+  lesson:
+    'Whoever cares about something most notices the most, so look after your own things yourself.',
   artStyle:
     'Quiet, flat digital-style gouache with soft grain and a lot of empty space, in barn browns, hay golds, dusky teal and one slow green moon, lit by a single warm lantern glow; the pictures carry the jokes and the faces stay very still. Haverstock Farm is a wooden barn on a dark hill. Peverell Hornbeam is a slim young red-brown stag with a pale chest and enormous, branching antlers, who covers his eyes with his front hooves when hiding. Ogden and Other Ogden are two huge, identical cream oxen who chew slowly and are never surprised. Lather and Rinse are two small tan-and-white beagles in little rubber aprons, carrying sponges. Constance is a white night goose who walks with her head tipped up at the stars. Bristleby is a tiny hedgehog with a feather duster. Farmer Haverstock is a tall, old grey heron in a long patched coat with a lantern. Running gag never mentioned in the words until page 13: on every page, a small robin adds a little more to a nest in Peverell’s antlers, from one twig to a finished nest with three blue eggs.',
   scenes: [
@@ -149,7 +150,11 @@ export default {
       ask: 'Peverell thinks he is very well hidden. What should {name} whisper: “Good luck,” or “Your antlers are showing”?',
       options: [
         { icon: '🤞', label: 'Good luck', line: '“Good luck,” whispers {name}.' },
-        { icon: '🦌', label: 'Antlers are showing', line: '“Your antlers are showing,” whispers {name}.' },
+        {
+          icon: '🦌',
+          label: 'Antlers are showing',
+          line: '“Your antlers are showing,” whispers {name}.',
+        },
       ],
     },
     {

@@ -103,7 +103,7 @@ export default {
   genre: 'fablesYourself',
   voice: 'pals-dialogue',
   touches: ['opposite-pals', 'oops-to-wow', 'slow-down'],
-  source: { tale: 'The Kites and the Swans', origin: 'Aesop’s Fables (Townsend no. 181)' },
+  source: { tale: 'The Kites and the Swans', origin: "Aesop's Fables (Townsend no. 181)" },
   blurb:
     'Kitto the sock-collecting kite hears a horse neigh, sees everyone clap, and decides he is a horse now. Ondine the swan says “Mm.” By moonrise his singing voice has gone, and it’s {name} who hears the small silvery whistle that saves the Night Song.',
   lesson: 'Trying so hard to be someone else can make you lose what’s special about you.',
