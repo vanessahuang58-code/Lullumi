@@ -281,6 +281,7 @@ import worryMonsterWhoAteTheWhatIfs from './worry-monster-who-ate-the-what-ifs';
 import yamTooBigToCarry from './yam-too-big-to-carry';
 import yellowFlowersOfNewYear from './yellow-flowers-of-new-year';
 import zebraWhoWantedSpots from './zebra-who-wanted-spots';
+import { friendsBooks } from './friends';
 import type { AgeGroup, ReadingLevel, StarterStory } from './types';
 
 export { genres } from './types';
@@ -575,6 +576,7 @@ export const starterStories: readonly StarterStory[] = [
   crownOfCandles,
   eggThatNeededOneMoreColor,
   weekOfAHundredPancakes,
+  ...friendsBooks,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,
