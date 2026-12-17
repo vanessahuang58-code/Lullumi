@@ -31,6 +31,8 @@ import { Page } from '@/ui/Page';
 import { useHydrated } from '@/ui/useHydrated';
 import { Waiting } from '@/ui/Waiting';
 
+const gettingReady = 'Getting the story mixer ready…';
+
 /**
  * The Story mixer: the family types an idea and picks a kind of story, and a
  * new book is made for them. `?story=` opens a book made earlier.
@@ -39,7 +41,7 @@ export function MakeStory() {
   const params = useLocalSearchParams<{ story?: string }>();
   const hydrated = useHydrated();
   // The address and saved stories are only known once the page is running.
-  if (!hydrated) return <Waiting text="Getting the story mixer ready…" />;
+  if (!hydrated) return <Waiting text={gettingReady} />;
   if (params.story) {
     return (
       <Suspense fallback={<Waiting text="Opening your story…" />}>
@@ -48,7 +50,7 @@ export function MakeStory() {
     );
   }
   return (
-    <Suspense fallback={<Waiting text="Getting the story mixer ready…" />}>
+    <Suspense fallback={<Waiting text={gettingReady} />}>
       <IdeaForm />
     </Suspense>
   );
@@ -80,8 +82,8 @@ function IdeaForm() {
   const [idea, setIdea] = useState('');
   const [kind, setKind] = useState<StoryKind | undefined>(undefined);
   const [tuckedAway, setTuckedAway] = useState(false);
-  const [making, setMaking] = useState(false);
-  const [failed, setFailed] = useState(false);
+  const [status, setStatus] = useState<'ready' | 'making' | 'failed'>('ready');
+  const making = status === 'making';
 
   function changeIdea(text: string) {
     // A finished blocked word vanishes as soon as the child types past it.
@@ -92,8 +94,7 @@ function IdeaForm() {
   }
 
   async function make() {
-    setMaking(true);
-    setFailed(false);
+    setStatus('making');
     try {
       const made: MadeStory = await ctrl.fetch(makeStory, {
         idea,
@@ -103,9 +104,9 @@ function IdeaForm() {
       });
       // Stay "mixing" while the new story opens.
       router.push({ pathname: '/make', params: { story: made.id } });
-    } catch {
-      setMaking(false);
-      setFailed(true);
+    } catch (error) {
+      console.warn('Could not make a story', error);
+      setStatus('failed');
     }
   }
 
@@ -183,7 +184,7 @@ function IdeaForm() {
           </Button>
           {making ? <Spinner size="sm" /> : null}
         </Inline>
-        {failed ? (
+        {status === 'failed' ? (
           <Text role="body" tone="secondary" testID="make-failed">
             🦊 Lumi dropped the story pages. Tap Make my story to try again.
           </Text>

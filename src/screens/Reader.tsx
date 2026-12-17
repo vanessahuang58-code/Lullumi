@@ -8,18 +8,20 @@ import { Page } from '@/ui/Page';
 import { useHydrated } from '@/ui/useHydrated';
 import { Waiting } from '@/ui/Waiting';
 
+const opening = 'Opening the book…';
+
 /** Reads one book, named in the address (`?book=`), from its cover to goodnight. */
 export function Reader() {
   const params = useLocalSearchParams<{ book?: string }>();
   const hydrated = useHydrated();
   // The address and saved settings are only known once the page is running.
-  if (!hydrated) return <Waiting text="Opening the book…" />;
+  if (!hydrated) return <Waiting text={opening} />;
   const book = findBook(params.book);
   if (!book) return <NoBook />;
   return (
     <>
       <Screen.Screen options={{ title: book.story.title }} />
-      <Suspense fallback={<Waiting text="Opening the book…" />}>
+      <Suspense fallback={<Waiting text={opening} />}>
         <BookReader key={book.story.id} book={book} />
       </Suspense>
     </>

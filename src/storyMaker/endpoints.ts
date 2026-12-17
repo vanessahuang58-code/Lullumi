@@ -4,6 +4,7 @@ import type { StarterStory } from '@/stories/starter';
 import { findBlocked } from '@/safety/blockedWords';
 import { loadSaved, save } from '@/storage/device';
 
+import { storyText } from './storyText';
 import {
   emptyNotebook,
   writeInNotebook,
@@ -77,16 +78,9 @@ async function makeSafely(input: MakeStoryInput): Promise<MadeStoryValues> {
   for (let i = 0; i < safeTries; i++) {
     const seed = Math.floor(Math.random() * 2 ** 32);
     const made = await storyMaker.make({ ...input, notebook, seed });
-    if (!findBlocked(allText(made.story)).length) return made;
+    if (!findBlocked(storyText(made.story).join('\n')).length) return made;
   }
   throw new Error('Could not make a story with only kind words');
-}
-
-/** Every piece of text in a value, one per line. */
-function allText(value: unknown): string {
-  if (typeof value === 'string') return value;
-  if (value && typeof value === 'object') return Object.values(value).map(allText).join('\n');
-  return '';
 }
 
 /** A story made earlier on this device. */

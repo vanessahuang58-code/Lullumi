@@ -7,6 +7,7 @@ import words from '@/words/dictionaryData';
 import type { SchoolGrade } from '@/words/grades';
 
 import { mixStory } from './mixer';
+import { storyText } from './storyText';
 import {
   emptyNotebook,
   storyKinds,
@@ -38,20 +39,6 @@ function make(request: Partial<StoryRequest> & { seed: number }): MadeStory {
   );
 }
 
-/** Every piece of text a reader can see in a made story. */
-function allText({ story }: MadeStory): string[] {
-  return [
-    story.title,
-    story.blurb,
-    story.lesson,
-    ...ageGroups.flatMap((age) => readingLevels.flatMap((level) => story.text[age][level])),
-    ...(story.choices ?? []).flatMap((c) => [
-      c.ask,
-      ...c.options.flatMap((o) => [o.label, o.line]),
-    ]),
-  ];
-}
-
 describe('the Story mixer', () => {
   // Many stories of every kind, mood, grade and idea, checked as a reader would see them.
   const made: MadeStory[] = [];
@@ -80,7 +67,7 @@ describe('the Story mixer', () => {
 
   it('fills every slot, and leaves only the child’s name for the reader', () => {
     for (const story of made) {
-      for (const text of allText(story)) {
+      for (const text of storyText(story.story)) {
         expect(text.replaceAll('{name}', '')).not.toMatch(/[{}]/);
         expect(text).not.toMatch(/\s{2,}|\s[.,!?]|\bundefined\b/);
       }
@@ -89,7 +76,7 @@ describe('the Story mixer', () => {
 
   it('never uses a blocked word, even when the idea had one', () => {
     for (const story of made) {
-      for (const text of allText(story)) {
+      for (const text of storyText(story.story)) {
         expect(findBlocked(text.replaceAll('{name}', 'Mia'))).toEqual([]);
       }
     }

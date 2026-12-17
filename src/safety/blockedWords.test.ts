@@ -24,6 +24,17 @@ describe('blocked words', () => {
     expect(removeBlocked('a dragon who loves blue-waffle!').text).toBe('a dragon who loves !');
   });
 
+  it('sees blocked words with digits stuck on, and glued-together ones', () => {
+    expect(findBlocked('a dragon named gun2')).toEqual(['gun']);
+    expect(removeBlocked('a dragon named Stupid123 flew').text).toBe('a dragon named 123 flew');
+    expect(findBlocked('2g1c')).toHaveLength(1);
+    expect(findBlocked('2 girls 1 cup')).toEqual(['2 girls 1 cup']);
+  });
+
+  it('takes out a blocked word inside a blocked phrase once', () => {
+    expect(removeBlocked('a bullet vibe dragon').text).toBe('a dragon');
+  });
+
   it('takes blocked words out, and waits for a word still being typed', () => {
     expect(removeBlocked('a stupid dragon')).toEqual({ text: 'a dragon', removed: ['stupid'] });
     expect(removeBlocked('a dragon with a gu', { finished: false }).removed).toEqual([]);

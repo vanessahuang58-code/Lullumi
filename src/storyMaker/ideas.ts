@@ -228,7 +228,7 @@ export function readIdea(text: string, dictionary: Dictionary): Idea {
   const heard: string[] = [];
   const words = new Set<string>();
   const found: { deck: DeckName; group: string; text: string; end: number }[] = [];
-  const dictionaryFinds: { kind: WordKind; word: string; at: number }[] = [];
+  const dictionaryFinds: { kind: WordKind; word: string; end: number }[] = [];
   let name: string | undefined;
   let place: Setting | undefined;
 
@@ -270,7 +270,7 @@ export function readIdea(text: string, dictionary: Dictionary): Idea {
     // Rare words (and names of real people and towns, which the dictionary also lists) don't
     // become friends or places, except animals: an idea about a kinkajou gets a kinkajou.
     if (known?.kind && !notFriends.has(word) && (known.grade || known.kind === 'animal')) {
-      dictionaryFinds.push({ kind: known.kind, word: singular(word, dictionary), at: i });
+      dictionaryFinds.push({ kind: known.kind, word: singular(word, dictionary), end: i });
     }
   }
 
@@ -296,8 +296,8 @@ export function readIdea(text: string, dictionary: Dictionary): Idea {
   }
   if (friend) {
     // Where the friend's words end, so "a polar bear who..." reads its clause too.
-    const at = listed?.end ?? fromDictionary?.at ?? -1;
-    const about = at >= 0 ? clauseAfter(lower, at, dictionary) : undefined;
+    const end = listed?.end ?? fromDictionary?.end ?? -1;
+    const about = end >= 0 ? clauseAfter(lower, end, dictionary) : undefined;
     friend = { ...friend, ...(name && { name }), ...(about && { about }) };
   }
 

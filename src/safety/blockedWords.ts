@@ -9,8 +9,14 @@ import {
 const blocked = new Set(blockedWords);
 const phrases = blockedPhrases.map((phrase) => phrase.split(' '));
 
-/** Words in a piece of text, with apostrophes kept (don't). Hyphens and commas split words. */
-const wordPattern = /[A-Za-z0-9]+(?:['’][A-Za-z]+)*/g;
+/**
+ * Words in a piece of text, with apostrophes kept (don't). Hyphens and commas
+ * split words, and so do digits, so "gun2" is still "gun"; words glued
+ * together ("2g1c") are also checked as one.
+ */
+const wordPattern = /[A-Za-z]+(?:['’][A-Za-z]+)*|[0-9]+/g;
+
+const normalize = (word: string) => word.toLowerCase().replace(/’/g, "'");
 
 /**
  * Whether a single word must never appear in a Lullumi story: a blocked word
@@ -18,7 +24,7 @@ const wordPattern = /[A-Za-z0-9]+(?:['’][A-Za-z]+)*/g;
  * word that starts with or contains a rude part.
  */
 export function isBlockedWord(word: string): boolean {
-  const w = word.toLowerCase().replace(/’/g, "'");
+  const w = normalize(word);
   if (blocked.has(w)) return true;
   if (blockedParts.some((part) => w.includes(part))) return true;
   return (
@@ -36,7 +42,7 @@ interface Word {
 function wordsOf(text: string): Word[] {
   return [...text.matchAll(wordPattern)].map((m) => ({
     text: m[0],
-    lower: m[0].toLowerCase().replace(/’/g, "'"),
+    lower: normalize(m[0]),
     start: m.index,
     end: m.index + m[0].length,
   }));
@@ -50,6 +56,12 @@ function blockedRuns(words: readonly Word[]): (readonly [number, number])[] {
   const runs: (readonly [number, number])[] = [];
   words.forEach((word, i) => {
     if (isBlockedWord(word.lower)) runs.push([i, i]);
+    // Words with nothing between them, read as one ("2g1c").
+    let glued = word.lower;
+    for (let j = i + 1; words[j]?.start === words[j - 1]!.end; j++) {
+      glued += words[j]!.lower;
+      if (isBlockedWord(glued)) runs.push([i, j]);
+    }
     for (const phrase of phrases) {
       if (phrase.every((part, j) => words[i + j]?.lower === part)) {
         runs.push([i, i + phrase.length - 1]);
@@ -62,12 +74,14 @@ function blockedRuns(words: readonly Word[]): (readonly [number, number])[] {
 /** Every blocked word and phrase in a piece of text, lowercase. */
 export function findBlocked(text: string): readonly string[] {
   const words = wordsOf(text);
-  return blockedRuns(words).map(([first, last]) =>
-    words
-      .slice(first, last + 1)
-      .map((w) => w.lower)
-      .join(' '),
-  );
+  return blockedRuns(words).map((run) => runText(words, run));
+}
+
+function runText(words: readonly Word[], [first, last]: readonly [number, number]): string {
+  return words
+    .slice(first, last + 1)
+    .map((w) => w.lower)
+    .join(' ');
 }
 
 /**
@@ -96,11 +110,6 @@ export function removeBlocked(
   for (const [first, last] of cuts.reverse()) {
     out = out.slice(0, words[first]!.start) + out.slice(words[last]!.end);
   }
-  const removed = runs.map(([first, last]) =>
-    words
-      .slice(first, last + 1)
-      .map((w) => w.lower)
-      .join(' '),
-  );
+  const removed = runs.map((run) => runText(words, run));
   return { text: out.replace(/ {2,}/g, ' '), removed };
 }

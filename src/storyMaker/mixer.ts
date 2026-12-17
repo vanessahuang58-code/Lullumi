@@ -101,13 +101,13 @@ class Picker {
 
   /** One of the items whose key is not resting, or any item when all are resting. */
   pick<T>(items: readonly T[], key: (item: T) => string): T {
-    const item = this.choose(items, key);
+    const item = this.draw(items, key);
     this.used.push(key(item));
     return item;
   }
 
   /** Like `pick`, without writing it down: for a try that may be thrown away. */
-  choose<T>(items: readonly T[], key: (item: T) => string): T {
+  draw<T>(items: readonly T[], key: (item: T) => string): T {
     const fresh = items.filter((item) => !this.isResting(key(item)));
     return this.random.pick(fresh.length ? fresh : items);
   }
@@ -253,16 +253,31 @@ export function mixStory(request: StoryRequest, dictionary: Dictionary): MadeSto
 /** The pages (counted from 1) after which the story asks the child a question. */
 const choicePages = [2, 6] as const;
 
-/** Picks a list item by its place in the list, keyed `prefix:index`, from those `usable` allows. */
-function pickIndexed<T>(
+/**
+ * Draws a list item by its place in the list, keyed `prefix:index`, from those
+ * `usable` allows (any item when none is), without writing it down.
+ */
+function drawIndexed<T>(
   items: readonly T[],
   picker: Picker,
   prefix: string,
   usable: (item: T) => boolean = () => true,
-): T {
-  const numbered = items.map((item, i) => [item, i] as const);
+): readonly [T, string] {
+  const numbered = items.map((item, i) => [item, `${prefix}:${i}`] as const);
   const fitting = numbered.filter(([item]) => usable(item));
-  return picker.pick(fitting.length ? fitting : numbered, ([, i]) => `${prefix}:${i}`)[0];
+  return picker.draw(fitting.length ? fitting : numbered, ([, key]) => key);
+}
+
+/** Like `drawIndexed`, and writes it down. */
+function pickIndexed<T>(
+  items: readonly T[],
+  picker: Picker,
+  prefix: string,
+  usable?: (item: T) => boolean,
+): T {
+  const [item, key] = drawIndexed(items, picker, prefix, usable);
+  picker.note(key);
+  return item;
 }
 
 /** Whether a template needs a detail of the place that this place doesn't have. */
@@ -272,11 +287,10 @@ function needsMissing(template: string, cast: Cast): boolean {
   );
 }
 
+const fitsTone = (tone: Tone) => (item: Toned) => !item.tones || item.tones.includes(tone);
+
 function pickToned(items: readonly Toned[], tone: Tone, picker: Picker, prefix: string): Line {
-  const fitting = items
-    .map((item, i) => [item, i] as const)
-    .filter(([item]) => !item.tones || item.tones.includes(tone));
-  return picker.pick(fitting, ([, i]) => `${prefix}:${i}`)[0].line;
+  return pickIndexed(items, picker, prefix, fitsTone(tone)).line;
 }
 
 function pickTone(recipe: Recipe, night: boolean, random: Random): Tone {
@@ -307,30 +321,27 @@ function pickParts(
   premise: Premise,
 ): Parts {
   const { kind } = recipe;
-  const choose = <T>(items: readonly T[], prefix: string): readonly [T, string] => {
-    const numbered = items.map((item, i) => [item, `${prefix}:${i}`] as const);
-    return picker.choose(numbered, ([, key]) => key);
-  };
-  const [climax, climaxKey] = choose(recipe.climaxes, `${kind}:climax`);
+  const [climax, climaxKey] = drawIndexed(recipe.climaxes, picker, `${kind}:climax`);
   const style = picker.random.pick(styles);
-  const [solution, solutionKey] =
-    style === 'clever'
-      ? (([start, key]) => [[start, premise.clever], key] as const)(
-          choose(cleverStarts, 'solution:clever'),
-        )
-      : (([line, key]) => [[line], key] as const)(choose(solutions[style], `solution:${style}`));
-  const [aftermath, aftermathKey] = choose(recipe.aftermaths, `${kind}:aftermath`);
-  const fitting = recipe.endings.filter((item) => !item.tones || item.tones.includes(tone));
-  const [ending, endingKey] = choose(
-    fitting.map((item) => item.line),
-    `${kind}:ending:${tone}`,
-  );
+  let solution: readonly Line[];
+  let solutionKey: string;
+  if (style === 'clever') {
+    const [start, key] = drawIndexed(cleverStarts, picker, 'solution:clever');
+    solution = [start, premise.clever];
+    solutionKey = key;
+  } else {
+    const [line, key] = drawIndexed(solutions[style], picker, `solution:${style}`);
+    solution = [line];
+    solutionKey = key;
+  }
+  const [aftermath, aftermathKey] = drawIndexed(recipe.aftermaths, picker, `${kind}:aftermath`);
+  const [ending, endingKey] = drawIndexed(recipe.endings, picker, `${kind}:ending`, fitsTone(tone));
   return {
     climax,
     solution,
     style,
     aftermath,
-    ending,
+    ending: ending.line,
     combo: [`${kind}/${premise.id}`, climaxKey, solutionKey, endingKey].join('|'),
     keys: [climaxKey, solutionKey, aftermathKey, endingKey],
   };
@@ -540,7 +551,6 @@ function pickExtras(
   random: Random,
 ): readonly (readonly string[])[] {
   const usedTemplates = new Set<string>();
-  const empty = (template: string) => needsMissing(template, cast);
   return pages.map((page) => {
     const chosen: string[] = [];
     // Not what the page already says: a page about the sounds there gets no extra sound sentence.
@@ -552,7 +562,9 @@ function pickExtras(
     const pools = [...page.extras, 'buddy', 'happy'] as ExtraPool[];
     for (let round = 0; chosen.length < 3 && round < 6; round++) {
       const pool = pools[round % pools.length]!;
-      const options = extras[pool].filter((t) => !usedTemplates.has(t) && !empty(t) && !repeats(t));
+      const options = extras[pool].filter(
+        (t) => !usedTemplates.has(t) && !needsMissing(t, cast) && !repeats(t),
+      );
       if (options.length === 0) continue;
       const template = random.pick(options);
       usedTemplates.add(template);
