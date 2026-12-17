@@ -173,8 +173,13 @@ const choiceNames: Readonly<
 const accessoryNames: readonly string[] = accessories.map((a) => a.name);
 const choiceKeys = Object.keys(choiceNames) as (keyof typeof choiceNames)[];
 
+/** A look as the device keeps it: the kid, and every pick by its option's name. */
+export type SavedLook = { readonly kid?: unknown; readonly accessories?: unknown } & {
+  readonly [key in keyof typeof choiceNames]?: unknown;
+};
+
 /** A look as the device keeps it: every pick by its option's name. */
-export function lookToSaved(look: LookValues): Record<string, unknown> {
+export function lookToSaved(look: LookValues): SavedLook {
   const saved: Record<string, unknown> = { kid: look.kid };
   for (const key of choiceKeys) saved[key] = choiceNames[key][look[key]];
   saved.accessories = look.accessories.map((a) => accessoryNames[a]);
@@ -182,15 +187,17 @@ export function lookToSaved(look: LookValues): Record<string, unknown> {
 }
 
 /** Reads a saved look back; a name no longer offered is left out, so it starts as the painting. */
-export function lookFromSaved(saved: Readonly<Record<string, unknown>> = {}): Partial<LookValues> {
+export function lookFromSaved(saved: SavedLook | null | undefined): Partial<LookValues> {
+  if (typeof saved !== 'object' || saved === null) return {};
   const look: Record<string, unknown> = { kid: saved.kid };
   for (const key of choiceKeys) {
-    const i = choiceNames[key].indexOf(saved[key] as string);
+    const value = saved[key];
+    const i = typeof value === 'string' ? choiceNames[key].indexOf(value) : -1;
     if (i >= 0) look[key] = i;
   }
   if (Array.isArray(saved.accessories))
     look.accessories = saved.accessories
-      .map((name) => accessoryNames.indexOf(name as string))
+      .map((name: unknown) => (typeof name === 'string' ? accessoryNames.indexOf(name) : -1))
       .filter((i) => i >= 0);
   return look as Partial<LookValues>;
 }
@@ -198,7 +205,7 @@ export function lookFromSaved(saved: Readonly<Record<string, unknown>> = {}): Pa
 const lookName = 'avatar';
 
 export const getAvatarLook = new Endpoint(
-  async () => ({ id: 'avatar', ...lookFromSaved(loadSaved<Record<string, unknown>>(lookName)) }),
+  async () => ({ id: 'avatar', ...lookFromSaved(loadSaved<SavedLook>(lookName)) }),
   { schema: AvatarLook, name: 'getAvatarLook' },
 );
 

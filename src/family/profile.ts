@@ -44,13 +44,14 @@ export function ageOn(today: Date, month: number, year: number): number {
   return today.getMonth() + 1 < month ? age - 1 : age;
 }
 
-/** The story age group for a child's age. */
-export function ageGroupFor(age: number): AgeGroup {
-  return ageGroups.find((g) => age <= oldestIn[g]) ?? ageGroups.at(-1)!;
-}
-
 /** The oldest age in each story age group. */
 const oldestIn: Readonly<Record<AgeGroup, number>> = { '2-3': 3, '4-5': 5, '6-7': 7, '8-9': 9 };
+
+/** The story age group for a child's age. */
+export function ageGroupFor(age: number): AgeGroup {
+  // `ageGroups` runs youngest first, so the first group old enough is the child's.
+  return ageGroups.find((g) => age <= oldestIn[g]) ?? '8-9';
+}
 
 /** The story age group for a child, from their birth month and year. */
 export function ageGroupOn(

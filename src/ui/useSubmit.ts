@@ -1,5 +1,8 @@
 import { useRef, useState } from 'react';
 
+/** What a screen says when `useSubmit`'s action failed. */
+export const saveFailedMessage = 'That didn’t save. Please try again.';
+
 /**
  * Runs `action` when a button is pressed, once at a time: presses while it
  * runs are ignored, and `busy` is true meanwhile so the button can show it.

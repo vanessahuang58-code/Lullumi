@@ -42,7 +42,7 @@ import {
 } from '@/avatar/swatches';
 import { storybook } from '@/theme/palette';
 import { Loaded } from '@/ui/Loaded';
-import { useSubmit } from '@/ui/useSubmit';
+import { saveFailedMessage, useSubmit } from '@/ui/useSubmit';
 
 /** Wider than this, the stage stands beside the choices; narrower, above them. */
 const sideBySide = 760;
@@ -112,9 +112,9 @@ function Builder() {
           disabled={saving}
         />
       </View>
-      {failed ? (
+      {page === 1 && failed ? (
         <Text role="bodySm" style={styles.failed}>
-          That didn’t save. Please try again.
+          {saveFailedMessage}
         </Text>
       ) : null}
     </Parchment>

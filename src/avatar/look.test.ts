@@ -103,6 +103,14 @@ describe('saved looks', () => {
     expect(lookFromSaved(saved)).toEqual(look);
   });
 
+  it('start over from anything unreadable', () => {
+    expect(lookFromSaved(null)).toEqual({});
+    expect(lookFromSaved({ kid: 'boy', skin: 3, accessories: [2] })).toEqual({
+      kid: 'boy',
+      accessories: [],
+    });
+  });
+
   it('leave out names no longer offered', () => {
     expect(lookFromSaved({ kid: 'girl', skin: 'Moon dust', accessories: ['Cape', 'Bow'] })).toEqual(
       {

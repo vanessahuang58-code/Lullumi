@@ -32,7 +32,7 @@ import { brand } from '@/theme/palette';
 import { Page } from '@/ui/Page';
 import { ChoiceChips } from '@/ui/ChoiceChips';
 import { Loaded } from '@/ui/Loaded';
-import { useSubmit } from '@/ui/useSubmit';
+import { saveFailedMessage, useSubmit } from '@/ui/useSubmit';
 
 type Step = 'who' | 'kid' | 'check' | 'child' | 'goals' | 'handover';
 
@@ -334,7 +334,7 @@ function AboutChild({
 function SaveFailed() {
   return (
     <Text role="bodySm" tone="secondary" style={styles.center}>
-      That didn’t save. Please try again.
+      {saveFailedMessage}
     </Text>
   );
 }
