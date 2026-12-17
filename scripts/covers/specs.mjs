@@ -3,16 +3,14 @@
 // Subjects: { kind, x, y, s (scale), r (tilt), ...look }. kind is an animal
 // preset, a special character (whale, robot, mermaid...), a story object, or 'child'.
 
+import { S, kid, pal } from './shorthands.mjs';
+import batchCovers from './batches/index.mjs';
 import { friendsSpecs } from './friends-specs.mjs';
 
-/** Shorthands: a subject, the child, and a companion standing at the side. */
-const S = (kind, x, y, s = 1, o = {}) => ({ kind, x, y, s, ...o });
-const kid = (x = 115, y = 585, s = 0.6, o = {}) => ({ kind: 'child', x, y, s, ...o });
-const pal = (kind, x = 490, y = 615, s = 0.45, o = {}) => ({ kind, x, y, s, ...o });
 const fox = (x, y, s, o) => pal('fox', x, y, s, o);
 const bunny = (x, y, s, o) => pal('bunny', x, y, s, o);
 
-export const specs = {
+const library = {
   'birthday-cake-that-ran-away': {
     sky: 'sunny',
     ground: 'castle',
@@ -2909,3 +2907,6 @@ export const specs = {
   },
   ...friendsSpecs,
 };
+
+/** Every cover, by story id. */
+export const specs = { ...library, ...batchCovers };

@@ -52,6 +52,13 @@ describe('starter stories', () => {
       expect(harder).toBeLessThan(challenging);
     });
 
+    it('names its voice when it uses touches, and only a few different ones', () => {
+      const used = story.touches ?? [];
+      expect(new Set(used).size).toBe(used.length);
+      expect(used.length).toBeLessThanOrEqual(3);
+      if (used.length) expect(story.voice).toBeDefined();
+    });
+
     it.each(levels)('%s level gets longer with each older age group', (level) => {
       const lengths = ageGroups.map((age) => averageWords(story.text[age][level]));
       for (let i = 1; i < lengths.length; i++) expect(lengths[i]).toBeGreaterThan(lengths[i - 1]);
