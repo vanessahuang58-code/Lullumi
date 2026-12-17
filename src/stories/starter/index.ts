@@ -1,5 +1,6 @@
 import alienWhoCameForPizza from './alien-who-came-for-pizza';
 import badgerAndTheBigMad from './badger-and-the-big-mad';
+import beanInTheKingsCake from './bean-in-the-kings-cake';
 import bearWhoCouldntHibernate from './bear-who-couldnt-hibernate';
 import bearWhoWouldntShareTheSwing from './bear-who-wouldnt-share-the-swing';
 import beautyAndTheMoonBeast from './beauty-and-the-moon-beast';
@@ -35,6 +36,8 @@ import collectedClouds from './collected-clouds';
 import cookieJarThatBurped from './cookie-jar-that-burped';
 import coralReefDay from './coral-reef-day';
 import crayonWhoColoredOutsideTheLines from './crayon-who-colored-outside-the-lines';
+import crownOfCandles from './crown-of-candles';
+import dancingShoesThatClickedTooLoud from './dancing-shoes-that-clicked-too-loud';
 import dandiyaSticksThatDancedAway from './dandiya-sticks-that-danced-away';
 import dayGravityTookANap from './day-gravity-took-a-nap';
 import dayOfTheIceCreamMeteor from './day-of-the-ice-cream-meteor';
@@ -42,6 +45,7 @@ import dayTheChildrenRanTheCountry from './day-the-children-ran-the-country';
 import dayTheColorsGotMixedUp from './day-the-colors-got-mixed-up';
 import dayTheDogsWoreFlowers from './day-the-dogs-wore-flowers';
 import dayTheShoesWalkedAway from './day-the-shoes-walked-away';
+import dayTheWholeCityPlayedMusic from './day-the-whole-city-played-music';
 import deepSeaTeacupSubmarine from './deep-sea-teacup-submarine';
 import diggerWhoDugToTheOtherSide from './digger-who-dug-to-the-other-side';
 import dinosaurUnderTheBed from './dinosaur-under-the-bed';
@@ -55,13 +59,17 @@ import dreidelThatSpunTooLong from './dreidel-that-spun-too-long';
 import ducklingWhoWasAlwaysLast from './duckling-who-was-always-last';
 import earthDayGarden from './earth-day-garden';
 import easterEggMystery from './easter-egg-mystery';
+import eggThatNeededOneMoreColor from './egg-that-needed-one-more-color';
 import elephantWhoForgotToSaySorry from './elephant-who-forgot-to-say-sorry';
 import elephantWhoSneezedGlitter from './elephant-who-sneezed-glitter';
 import elsieAndTheFallingStars from './elsie-and-the-falling-stars';
+import everythingTurnedOrange from './everything-turned-orange';
+import fairOfTinyWishes from './fair-of-tiny-wishes';
 import fairyWhoCouldntFlyYet from './fairy-who-couldnt-fly-yet';
 import fibThatGrewALongTail from './fib-that-grew-a-long-tail';
 import fireflyAfraidOfTheDark from './firefly-afraid-of-the-dark';
 import fireflyLanternWalk from './firefly-lantern-walk';
+import firstFootAtMidnight from './first-foot-at-midnight';
 import forestThatForgotToGlow from './forest-that-forgot-to-glow';
 import fridgeThatSnowed from './fridge-that-snowed';
 import friendlyYetiOfFrostyPeak from './friendly-yeti-of-frosty-peak';
@@ -106,19 +114,24 @@ import insideTheBeehive from './inside-the-beehive';
 import islandThatWasATurtle from './island-that-was-a-turtle';
 import islandWhereEveryoneWhispered from './island-where-everyone-whispered';
 import jackAndTheStarstalk from './jack-and-the-starstalk';
+import jingleDressDance from './jingle-dress-dance';
 import journeyOfARaindrop from './journey-of-a-raindrop';
+import juneteenthPicnicParade from './juneteenth-picnic-parade';
 import jungleDrumMystery from './jungle-drum-mystery';
 import kaguyaTheMoonPrincess from './kaguya-the-moon-princess';
 import kenteClothPatternPuzzle from './kente-cloth-pattern-puzzle';
 import kinaraCandleThatWentMissing from './kinara-candle-that-went-missing';
+import kindOldLadyWithTheBroom from './kind-old-lady-with-the-broom';
 import kindnessValentines from './kindness-valentines';
 import kingdomInsideARaindrop from './kingdom-inside-a-raindrop';
 import kitchenWithRoomForEveryone from './kitchen-with-room-for-everyone';
+import kiteAsBigAsAHouse from './kite-as-big-as-a-house';
 import kiteThatPulledUsAcrossTheSea from './kite-that-pulled-us-across-the-sea';
 import lanternThatWaitedForTheMoon from './lantern-that-waited-for-the-moon';
 import lanternThatWouldntLetGo from './lantern-that-wouldnt-let-go';
 import lastNightOfTheYear from './last-night-of-the-year';
 import leafWhoDidntWantToFall from './leaf-who-didnt-want-to-fall';
+import leiDayFlowerChase from './lei-day-flower-chase';
 import libraryOfLostYawns from './library-of-lost-yawns';
 import lighthouseThatHummed from './lighthouse-that-hummed';
 import lionAndMouse from './lion-and-mouse';
@@ -137,9 +150,11 @@ import lumiAndTheLostSuperGlow from './lumi-and-the-lost-super-glow';
 import lunaAndTheMissingEcho from './luna-and-the-missing-echo';
 import lunarNewYearDragon from './lunar-new-year-dragon';
 import mapThatDrewItself from './map-that-drew-itself';
+import mapleTaffyOnTheSnow from './maple-taffy-on-the-snow';
 import marigoldPath from './marigold-path';
 import mermaidSleepover from './mermaid-sleepover';
 import mermaidWhoLostHerVoice from './mermaid-who-lost-her-voice';
+import midnightSongSurprise from './midnight-song-surprise';
 import mirrorThatLaughed from './mirror-that-laughed';
 import mistakeMuseum from './mistake-museum';
 import monsterTruckAfraidOfMud from './monster-truck-afraid-of-mud';
@@ -157,6 +172,7 @@ import newYearMessNobodyCouldSweep from './new-year-mess-nobody-could-sweep';
 import nightBakery from './night-bakery';
 import nightLightWhoFeltForgotten from './night-light-who-felt-forgotten';
 import nightTheDrummerLostHisVoice from './night-the-drummer-lost-his-voice';
+import nightTheMatarikiStarsCameBack from './night-the-matariki-stars-came-back';
 import nightTheStarsFellDown from './night-the-stars-fell-down';
 import nightTheStarsWentMissing from './night-the-stars-went-missing';
 import nightTrainToDreamland from './night-train-to-dreamland';
@@ -177,6 +193,7 @@ import pirateWhoCouldntSayArrr from './pirate-who-couldnt-say-arrr';
 import popcornThatWouldntStopPopping from './popcorn-that-wouldnt-stop-popping';
 import porcupineWhoWantedAHug from './porcupine-who-wanted-a-hug';
 import potThatBubbledOver from './pot-that-bubbled-over';
+import potatoWhoWantedToBeSpecial from './potato-who-wanted-to-be-special';
 import princessAndTheMoonPondFrog from './princess-and-the-moon-pond-frog';
 import princessAndTheStarPea from './princess-and-the-star-pea';
 import princessPoppysBakery from './princess-poppys-bakery';
@@ -217,12 +234,15 @@ import snowmanWhoWantedToSeeSummer from './snowman-who-wanted-to-see-summer';
 import soccerBallThatWouldntGoIn from './soccer-ball-that-wouldnt-go-in';
 import sockMonsterWhoWantedAPair from './sock-monster-who-wanted-a-pair';
 import soupThatMadeEveryoneOlder from './soup-that-made-everyone-older';
+import soupThatMeansFreedom from './soup-that-means-freedom';
 import squareCakeThatKeptGoingRound from './square-cake-that-kept-going-round';
+import squareDanceInStrawHats from './square-dance-in-straw-hats';
 import squirrelsWhoFoughtOverAnAcorn from './squirrels-who-fought-over-an-acorn';
 import starLanternThatWasTooBig from './star-lantern-that-was-too-big';
 import starQueenAndTheFrozenGarden from './star-queen-and-the-frozen-garden';
 import starSeeds from './star-seeds';
 import starWhoCouldntFallAsleep from './star-who-couldnt-fall-asleep';
+import steelDrumThatPlayedBackwards from './steel-drum-that-played-backwards';
 import superPetsForADay from './super-pets-for-a-day';
 import superSneeze from './super-sneeze';
 import superheroAfraidOfTheDark from './superhero-afraid-of-the-dark';
@@ -250,6 +270,7 @@ import vacuumThatAteTheLivingRoom from './vacuum-that-ate-the-living-room';
 import veryPoliteVolcano from './very-polite-volcano';
 import villainWhoStoleTheGiggles from './villain-who-stole-the-giggles';
 import weaverGirlAndTheMagpieBridge from './weaver-girl-and-the-magpie-bridge';
+import weekOfAHundredPancakes from './week-of-a-hundred-pancakes';
 import wellOfTinyWishes from './well-of-tiny-wishes';
 import whaleWithTheHiccups from './whale-with-the-hiccups';
 import whyDoWeSleep from './why-do-we-sleep';
@@ -533,6 +554,27 @@ export const starterStories: readonly StarterStory[] = [
   houseThatWantedPatterns,
   marigoldPath,
   pinataThatWouldntOpen,
+  kiteAsBigAsAHouse,
+  fairOfTinyWishes,
+  potatoWhoWantedToBeSpecial,
+  squareDanceInStrawHats,
+  steelDrumThatPlayedBackwards,
+  midnightSongSurprise,
+  soupThatMeansFreedom,
+  juneteenthPicnicParade,
+  jingleDressDance,
+  mapleTaffyOnTheSnow,
+  leiDayFlowerChase,
+  nightTheMatarikiStarsCameBack,
+  firstFootAtMidnight,
+  dancingShoesThatClickedTooLoud,
+  beanInTheKingsCake,
+  dayTheWholeCityPlayedMusic,
+  kindOldLadyWithTheBroom,
+  everythingTurnedOrange,
+  crownOfCandles,
+  eggThatNeededOneMoreColor,
+  weekOfAHundredPancakes,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,

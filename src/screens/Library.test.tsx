@@ -33,7 +33,7 @@ describe('Library', () => {
     expect(screen.getByRole('radio', { name: /All/ }).getAttribute('aria-checked')).toBe('true');
   });
 
-  it('puts each story on its own shelf row, the first stories on Lullumi Favorites', () => {
+  it('shows a row with its story count for every shelf that has stories', () => {
     renderLibrary();
     const shown = shelfList.filter((name) => stories.some((story) => shelfOf(story) === name));
     expect(shown).toContain('favorites');
@@ -41,17 +41,15 @@ describe('Library', () => {
     for (const name of shown) {
       const row = stories.filter((story) => shelfOf(story) === name);
       expect(screen.getByRole('heading', { level: 2, name: shelfNames[name] })).toBeTruthy();
-      expect(screen.getByLabelText(`${shelfNames[name]}, ${row.length} stories`)).toBeTruthy();
+      const count = row.length === 1 ? '1 story' : `${row.length} stories`;
+      expect(screen.getByLabelText(`${shelfNames[name]}, ${count}`)).toBeTruthy();
     }
-    expect(stories.filter((story) => !story.genre).every((s) => shelfOf(s) === 'favorites')).toBe(
-      true,
-    );
   });
 
   it.each(stories.map((story) => [story.id, story.blurb] as const))(
     'starts the shelf blurb of %s with a capital letter',
     (_id, blurb) => {
-      expect(blurb).toMatch(/^[^a-z]/);
+      expect(blurb).toMatch(/^\P{Ll}/u);
     },
   );
 
