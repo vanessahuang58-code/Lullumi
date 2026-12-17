@@ -185,6 +185,7 @@ import coverNightTrainToDreamland from '@/assets/covers/night-train-to-dreamland
 import coverNinjaWhoWasTooLoud from '@/assets/covers/ninja-who-was-too-loud.webp';
 import coverOctopusWhoDidTooMuch from '@/assets/covers/octopus-who-did-too-much.webp';
 import coverOhNoWheresMyDreidel from '@/assets/covers/oh-no-wheres-my-dreidel.webp';
+import coverOpalAndTheGreyDay from '@/assets/covers/opal-and-the-grey-day.webp';
 import coverOpenHouseWithAHundredGuests from '@/assets/covers/open-house-with-a-hundred-guests.webp';
 import coverOttersWhoHeldHands from '@/assets/covers/otters-who-held-hands.webp';
 import coverOwlWhoReadBedtimeStories from '@/assets/covers/owl-who-read-bedtime-stories.webp';
@@ -241,6 +242,7 @@ import coverSoccerBallThatWouldntGoIn from '@/assets/covers/soccer-ball-that-wou
 import coverSockMonsterWhoWantedAPair from '@/assets/covers/sock-monster-who-wanted-a-pair.webp';
 import coverSoupThatMadeEveryoneOlder from '@/assets/covers/soup-that-made-everyone-older.webp';
 import coverSoupThatMeansFreedom from '@/assets/covers/soup-that-means-freedom.webp';
+import coverSparkysGreatBigTale from '@/assets/covers/sparkys-great-big-tale.webp';
 import coverSquareCakeThatKeptGoingRound from '@/assets/covers/square-cake-that-kept-going-round.webp';
 import coverSquareDanceInStrawHats from '@/assets/covers/square-dance-in-straw-hats.webp';
 import coverSquirrelsWhoFoughtOverAnAcorn from '@/assets/covers/squirrels-who-fought-over-an-acorn.webp';
@@ -477,6 +479,7 @@ export const coverArt: Readonly<Record<string, number>> = {
   'ninja-who-was-too-loud': coverNinjaWhoWasTooLoud,
   'octopus-who-did-too-much': coverOctopusWhoDidTooMuch,
   'oh-no-wheres-my-dreidel': coverOhNoWheresMyDreidel,
+  'opal-and-the-grey-day': coverOpalAndTheGreyDay,
   'open-house-with-a-hundred-guests': coverOpenHouseWithAHundredGuests,
   'otters-who-held-hands': coverOttersWhoHeldHands,
   'owl-who-read-bedtime-stories': coverOwlWhoReadBedtimeStories,
@@ -533,6 +536,7 @@ export const coverArt: Readonly<Record<string, number>> = {
   'sock-monster-who-wanted-a-pair': coverSockMonsterWhoWantedAPair,
   'soup-that-made-everyone-older': coverSoupThatMadeEveryoneOlder,
   'soup-that-means-freedom': coverSoupThatMeansFreedom,
+  'sparkys-great-big-tale': coverSparkysGreatBigTale,
   'square-cake-that-kept-going-round': coverSquareCakeThatKeptGoingRound,
   'square-dance-in-straw-hats': coverSquareDanceInStrawHats,
   'squirrels-who-fought-over-an-acorn': coverSquirrelsWhoFoughtOverAnAcorn,

@@ -2883,5 +2883,29 @@ export const specs = {
     ],
     props: ['stardust'],
   },
+  'sparkys-great-big-tale': {
+    sky: 'sunny',
+    ground: 'meadow',
+    sun: [500, 110, 38],
+    backdrop: [S('kite', 470, 200, 0.5, { r: 12 }), S('tower', 120, 330, 0.55)],
+    subjects: [
+      S('dragon', 300, 450, 1.1, { color: '#6cc48a', wingColor: '#b8f0d0', mouth: 'open' }),
+      S('backpack', 450, 560, 0.36, { r: 10 }),
+      kid(110, 610, 0.5, { pose: 'up', mouth: 'o' }),
+      fox(490, 630, 0.4),
+    ],
+    props: ['stardust', 'sparkles'],
+  },
+  'opal-and-the-grey-day': {
+    sky: 'day',
+    ground: 'meadow',
+    backdrop: [S('rainbow', 300, 330, 1.3)],
+    subjects: [
+      S('unicorn', 300, 470, 1.05, { maneColor: '#ffb38a', mouth: 'smile' }),
+      kid(110, 615, 0.48, { pose: 'hug' }),
+      fox(490, 630, 0.38),
+    ],
+    props: ['rain', 'sparkles'],
+  },
   ...friendsSpecs,
 };
