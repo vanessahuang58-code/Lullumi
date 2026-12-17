@@ -106,7 +106,8 @@ export default {
   source: { tale: 'The Peasant and the Apple-Tree', origin: "Aesop's Fables (Townsend no. 270)" },
   blurb:
     'Farmer Crumbleboot, a sneezy rhino, wants to dig up the apple tree that never grows apples. Detective {name} has three clues (a hum, a drip and some petals), one wrong guess, and one real bee fact that changes everything.',
-  lesson: 'Look closely before you decide something is useless. It may be busy in ways you can’t see.',
+  lesson:
+    'Look closely before you decide something is useless. It may be busy in ways you can’t see.',
   artStyle:
     'Warm, textured cut-paper collage with pencil-crayon details, like a detective’s scrapbook: each page has a small torn-paper “clue card” label stuck in a corner (CLUE ONE, CLUE TWO, WRONG GUESS, REAL FACT, CASE CLOSED). Clover Farm has rolling green fields, a muddy turnip patch and a little red farmhouse. Old Gnarlington is a short, very twisty apple tree with a knotted trunk, a dark round hollow halfway up, and a sparrow nest on one branch; its leaves hide small green apples that a sharp-eyed reader can spot from the first page. Palette: leaf green, honey gold, blossom pink, farmhouse red and denim blue. Farmer Osbert Crumbleboot is a huge grey rhino with a round tummy, small squinty eyes and a big nose horn, in faded blue dungarees with one strap always flapping undone, and a red spotted hanky in his pocket for sneezing; in the last scene he wears a white beekeeper’s veil. The Twitterly sparrows are a round brown mother and four fluffy babies; Mr. Longshanks is a tall, thin green grasshopper with knees higher than his head. The bees are small, round, gold-and-brown and busy.',
   scenes: [

@@ -53,6 +53,23 @@ const step3: PageTexts = [
 
 /** Ages 4-5 challenging, ages 6-7 harder and ages 8-9 simple. */
 const step4: PageTexts = [
+  'Bedtime on Lanternwell Lane, on the Little Moon. {name} and Dilly Thimblenose, a dormouse who counts everything, are counting stars. Then they hear: rattle, clink, jingle!',
+  'Here comes Rollo Snitchpocket, a round raccoon in a coat covered in pockets. “Rollo, Rollo, what’s in your pocket?” “The baker’s bell! Finders keepers!” But it was never lost.',
+  '“Rollo, Rollo, what’s in your pocket?” “Granny Mole’s soup ladle! Finders keepers!” Rollo hums as he sneaks, which isn’t very sneaky. The ladle was only cooling on her windowsill.',
+  '“Rollo, Rollo, what’s in your pocket?” “A goose’s left slipper!” A goose hops crossly behind him. Dilly counts every clink. “Forty-five things, and not one of them is yours!”',
+  '{name} and Dilly follow Rollo to the old wishing well. Rollo flops down with a clank. “Everyone hears me rattle and shuts their doors. So I keep things.”',
+  '{name} peeks into the well. Down in the dark water, something round and golden glows. {name} whispers to Dilly, and Dilly calls, “Rollo! Something golden is down there!”',
+  '“Golden? Finders keepers!” But Rollo’s coat is so heavy the rope groans. “Rollo, what’s in your pocket?” “Too much!” He hangs the coat on the hook and down he goes.',
+  'Squeak, squeak, down goes the rope. Quick and quiet, {name} and Dilly lift the jangling coat off its hook. Dilly counts: forty-four pockets, plus one inside the collar.',
+  'Bell back on the bakery. Ladle back on the sill. Slipper back on the goose. “Coat, coat, what’s in your pocket?” Nothing at all. Not one clink.',
+  'Splish! At the bottom, Rollo grabs for the golden thing. It wobbles into ripples and slides through his paws. It is only the moon, shining in the water!',
+  'Rollo climbs up, dripping. “I tricked the whole lane, and the lane tricked me back,” he grumbles. Then, smaller: “I didn’t like that.” {name} asks, “Want to say sorry?”',
+  'In his empty coat, Rollo makes no sound. He knocks at every door. “Sorry.” Nobody shuts one. “Come to breakfast,” says Granny Mole, tucking something in his pocket.',
+  '“Rollo, Rollo, what’s in your pocket?” “One warm bun, and it’s mine.” He curls up in his tree. Dilly counts sleepy stars: one, two, thr… Goodnight, {name}.',
+];
+
+/** Ages 6-7 challenging and ages 8-9 harder. */
+const step5: PageTexts = [
   'It is bedtime on the Little Moon, along Lanternwell Lane. {name} and Dilly Thimblenose, a tiny dormouse who counts everything, are counting stars. Then they hear it: rattle, clink, jingle!',
   'Here comes Rollo Snitchpocket, a round raccoon in a long coat with pockets all over. “Rollo, Rollo, what’s in your pocket?” “The baker’s bell! Finders keepers!” But it was never lost.',
   '“Rollo, Rollo, what’s in your pocket?” “Granny Mole’s soup ladle! Finders keepers!” Rollo hums as he sneaks, which is not very sneaky. The ladle was only cooling on her windowsill.',
@@ -68,8 +85,8 @@ const step4: PageTexts = [
   '“Rollo, Rollo, what’s in your pocket?” “One warm bun, and it’s mine.” He curls up in his tree. Dilly counts sleepy stars: one, two, thr… and snores. Goodnight, {name}.',
 ];
 
-/** Ages 6-7 challenging and ages 8-9 harder. */
-const step5: PageTexts = [
+/** Ages 8-9 at the most challenging level. */
+const step6: PageTexts = [
   'It is bedtime on the Little Moon, along a crooked street called Lanternwell Lane. {name} and Dilly Thimblenose, a tiny dormouse who counts absolutely everything, are counting stars from Dilly’s doorstep. Then they hear it: rattle, clink, jingle!',
   'Here comes Rollo Snitchpocket, a round, pot-bellied raccoon in a long patchwork coat with pockets all over it. “Rollo, Rollo, what’s in your pocket?” “The baker’s bell! Finders keepers!” But that bell was never lost.',
   '“Rollo, Rollo, what’s in your pocket?” “Granny Mole’s soup ladle! Finders keepers!” Rollo hums while he sneaks, which is not a very sneaky thing to do. The ladle had only been cooling on her windowsill.',
@@ -83,23 +100,6 @@ const step5: PageTexts = [
   'Rollo climbs back up the rope, dripping and sniffy. “I tricked the whole lane, and the lane tricked me right back,” he grumbles. Then, in a smaller voice: “I didn’t like how that felt.” {name} asks, “Want to say sorry?”',
   'In his empty coat, Rollo makes no sound at all. He knocks softly at every door and says, “Sorry.” For the first time ever, nobody shuts one. “Come for breakfast tomorrow,” says Granny Mole, and she tucks something in his pocket.',
   '“Rollo, Rollo, what’s in your pocket?” “One warm bun, and this time it’s really mine.” He curls up in his tree. Dilly counts sleepy stars: one, two, thr… and she’s snoring. Goodnight, {name}.',
-];
-
-/** Ages 8-9 at the most challenging level. */
-const step6: PageTexts = [
-  'It is bedtime on the Little Moon, along a crooked, cobbly street called Lanternwell Lane, where every round door has a lantern. {name} and Dilly Thimblenose, a tiny dormouse who counts absolutely everything, are counting stars from Dilly’s doorstep. Then they hear it: rattle, clink, jingle!',
-  'Here comes Rollo Snitchpocket, a round, pot-bellied raccoon in a long patchwork coat with pockets all over it, every one of them bulging. “Rollo, Rollo, what’s in your pocket?” “The baker’s bell! Finders keepers!” But that bell was never lost. It was hanging on the bakery door.',
-  '“Rollo, Rollo, what’s in your pocket?” “Granny Mole’s soup ladle! Finders keepers!” Rollo hums a tune while he sneaks, which is not a very sneaky thing to do at all. The ladle had only been cooling on Granny Mole’s windowsill.',
-  '“Rollo, Rollo, what’s in your pocket?” “A goose’s left slipper!” Behind him, a goose wearing only one slipper hops crossly down the lane, honking. Dilly counts every clink and jingle. “That’s forty-five things, and not one of them belongs to you!”',
-  '{name} and Dilly tiptoe after Rollo to the old stone wishing well at the very end of the lane. Rollo flops down beside it with a grumpy clank. “Everybody hears me rattling and shuts their doors before I even say hello,” he mutters. “So I keep things instead.”',
-  '{name} peeks over the mossy edge of the well. Far down in the dark water, something round and golden is glowing like a brand-new coin. {name} whispers an idea to Dilly, and Dilly calls out, perfectly truthfully, “Rollo! There’s something round and golden down there!”',
-  '“Golden? Finders keepers!” Rollo leaps into the bucket, but his coat is so heavy that the rope groans and the wheel creaks. “Rollo, Rollo, what’s in your pocket?” “Far too much!” He hangs the clanking coat on the hook, and down he goes.',
-  'Squeak, squeak, goes the rope, lower and lower into the cool dark. Quick and quiet as two shadows, {name} and Dilly lift the jangling coat off its hook. Dilly counts the pockets: forty-four on the outside, plus one secret pocket sewn inside the collar.',
-  'The bell goes back on the bakery door. The ladle goes back on the windowsill. The slipper goes back on the goose, who sighs with enormous relief. Forty-two more things find their way home. “Coat, coat, what’s in your pocket?” Nothing at all. Not one single clink.',
-  'Splish! At the bottom of the well, Rollo reaches for the golden thing with both greedy paws. It wobbles into ripples and slips straight through his fingers. It isn’t treasure at all. It is only the moon, shining in the water and smiling up at him.',
-  'Rollo climbs back up the rope, dripping, sniffy and very cross. “I tricked the whole lane, and the lane tricked me right back,” he grumbles. Then, in a much smaller voice: “I didn’t like how that felt one bit.” {name} asks gently, “Do you want to say sorry?”',
-  'In his empty coat, Rollo makes no sound at all, so this time nobody hears him coming. He knocks softly at every door and says, “Sorry.” For the first time ever, nobody shuts one. “Come for breakfast tomorrow,” says Granny Mole, and she tucks something warm into his pocket.',
-  '“Rollo, Rollo, what’s in your pocket?” “One warm bun, and this time it’s really mine.” He hangs his quiet coat on a branch and curls up in his tree. Dilly counts sleepy stars: one, two, thr… and she’s snoring. Goodnight, {name}.',
 ];
 
 export default {

@@ -106,7 +106,8 @@ export default {
   source: { tale: 'The Camel and the Arab', origin: "Aesop's Fables (Townsend no. 143)" },
   blurb:
     'Ebenezer the camel would like you to know that his hump is full of grumbles, and he counts every one on his saddle beads. Up the hill? Down the hill? Hmph. Then {name} suggests counting something else, and the beads run out.',
-  lesson: 'If you grumble about every road, every road feels uphill. Count the good things instead.',
+  lesson:
+    'If you grumble about every road, every road feels uphill. Count the good things instead.',
   artStyle:
     'Soft, glowing gouache on deep blue paper, with chalky pastel highlights for starlight and lantern light; a quiet, cosy night palette of indigo, plum, warm sand, lantern gold and a little rose pink, getting darker and softer toward the end. A rolling desert of moonlit dunes, a big pale moon, a sky crowded with stars, and the Night Bazaar under striped awnings strung with lanterns. Ebenezer Grumpleton is a tall, shaggy, sand-coloured camel with one big hump, heavy-lidded eyes, very expressive eyebrows, knobbly knees and a long-suffering mouth; a wooden counting frame with red beads (the grumble-counter) hangs from his woven saddle, and the beads slide from left to right as the story goes. Forty-two round paper moon-lanterns hang off him in a jangling cluster at the start, fewer on each later page. Mrs. Perpetua Rattlescale is a small, round pangolin in a purple shawl, her overlapping scales the colour of toffee; when surprised she curls into a neat scaly ball. The child rides on the hump in boots.',
   scenes: [
