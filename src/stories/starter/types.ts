@@ -1,5 +1,7 @@
 import type { Mood } from '../catalog';
 
+import type { Touch, Voice } from './craft';
+
 /** The four age bands a parent picks from. */
 export type AgeGroup = '2-3' | '4-5' | '6-7' | '8-9';
 
@@ -77,4 +79,8 @@ export interface StarterStory {
   readonly text: Readonly<Record<AgeGroup, Readonly<Record<ReadingLevel, PageTexts>>>>;
   /** Questions the story asks the child along the way, in page order. */
   readonly choices?: readonly ChoiceMoment[];
+  /** How the story is told, so books sound different from each other. */
+  readonly voice?: Voice;
+  /** The popular touches the story uses (a few, never all). */
+  readonly touches?: readonly Touch[];
 }
