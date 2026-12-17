@@ -157,60 +157,12 @@ export function mixStory(request: MixRequest, dictionary: Dictionary): MadeStory
   );
   const fits = gradeFilter(dictionary, request.grade);
 
-  // The plot and its parts, with a shape (plot, climax, solution, ending) the
-  // child has never had. Each try draws them all again; after many tries
-  // (thousands of stories of one kind) a shape may come back.
-  const mystery = kind === 'mystery';
-  const styles: readonly SolutionStyle[] = mystery
-    ? recipe.styles.filter((s) => s !== 'clever')
-    : recipe.styles;
-  const shapes = new Set(request.notebook.combos);
-  const drawShape = () => {
-    const premise = drawPremise(recipe, idea, picker);
-    const tone = pickTone(recipe, night, random);
-    return { premise, tone, parts: pickParts(recipe, styles, tone, picker, premise) };
-  };
-  let shape = drawShape();
-  for (let tries = 0; tries < 30 && shapes.has(shape.parts.combo); tries++) shape = drawShape();
-  const { premise, tone, parts } = shape;
-  picker.note(premiseKey(recipe, premise));
-  for (const key of parts.keys) picker.note(key);
+  const { premise, tone, parts } = pickShape(recipe, idea, night, picker, request.notebook.combos);
 
   const place = pickPlace(kind, night, premise, idea, picker);
   const cast = castStory({ night, premise, place, idea, picker, fits, request });
-  // Lines that need something this place doesn't have ("past {place.see}" at a made-up place).
-  const usable = (line: Line) => !needsMissing(line.core, cast);
 
-  const openings = night ? nightOpenings : dayOpenings;
-  const opening = pickToned(openings, tone, picker, `${night ? 'night' : 'day'}:opening`);
-  // Page 5: a mystery spends it searching or on a first try (its clever find comes on page 6).
-  const lively = !night && !mystery && random.chance(0.15);
-  const middle = mystery
-    ? pickKeyed([...recipe.middles, ...recipe.tries], picker, `${kind}:middle`, usable)
-    : lively
-      ? pickKeyed(wildcards, picker, 'wildcard')
-      : pickKeyed(recipe.middles, picker, `${kind}:middle`, usable);
-
-  const pages: PagePlan[] = [
-    { lines: [opening], extras: ['place', 'smell'] },
-    { lines: [premise.trigger], extras: ['sound', 'buddy'] },
-    { lines: [premise.grow[0]], extras: ['buddy', 'worry'] },
-    { lines: [premise.grow[1]], extras: ['worry', 'place'] },
-    { lines: [middle], extras: ['place', 'smell'] },
-    {
-      lines: mystery
-        ? [random.pick(cleverStarts), premise.clever]
-        : [pickKeyed(recipe.tries, picker, `${kind}:try`)],
-      extras: ['buddy', 'worry'],
-    },
-    {
-      lines: mystery && premise.reveal ? [parts.climax, premise.reveal] : [parts.climax],
-      extras: ['worry'],
-    },
-    { lines: parts.solution, extras: ['happy'] },
-    { lines: [parts.aftermath], extras: ['food', 'happy'] },
-    { lines: [parts.ending], extras: ['happy'] },
-  ];
+  const pages = planPages({ recipe, premise, parts, tone, night, cast, picker });
   const pageExtras = pickExtras(pages, cast, random);
 
   // The two questions come after pages 2 and 6: once the trouble starts, and before the big moment.
@@ -251,6 +203,90 @@ export function mixStory(request: MixRequest, dictionary: Dictionary): MadeStory
     heard: idea.heard,
     entry: { keys: picker.keys(), combo: parts.combo },
   };
+}
+
+/**
+ * The plot and its parts, with a shape (plot, climax, solution, ending) the
+ * child has never had. Each try draws them all again; after many tries
+ * (thousands of stories of one kind) a shape may come back. Writes down what
+ * it keeps.
+ */
+function pickShape(
+  recipe: Recipe,
+  idea: Idea,
+  night: boolean,
+  picker: Picker,
+  combos: readonly string[],
+): { premise: Premise; tone: Tone; parts: Parts } {
+  // A mystery's clever moment is its own (page 6), so it is solved another way.
+  const styles: readonly SolutionStyle[] =
+    recipe.kind === 'mystery' ? recipe.styles.filter((s) => s !== 'clever') : recipe.styles;
+  const shapes = new Set(combos);
+  const draw = () => {
+    const premise = drawPremise(recipe, idea, picker);
+    const tone = pickTone(recipe, night, picker.random);
+    return { premise, tone, parts: pickParts(recipe, styles, tone, picker, premise) };
+  };
+  let shape = draw();
+  for (let tries = 0; tries < 30 && shapes.has(shape.parts.combo); tries++) shape = draw();
+  picker.note(premiseKey(recipe, shape.premise));
+  for (const key of shape.parts.keys) picker.note(key);
+  return shape;
+}
+
+/** The ten pages: what each says, and where its extra sentences for older readers come from. */
+function planPages({
+  recipe,
+  premise,
+  parts,
+  tone,
+  night,
+  cast,
+  picker,
+}: {
+  recipe: Recipe;
+  premise: Premise;
+  parts: Parts;
+  tone: Tone;
+  night: boolean;
+  cast: Cast;
+  picker: Picker;
+}): PagePlan[] {
+  const { kind } = recipe;
+  const { random } = picker;
+  const isMystery = kind === 'mystery';
+  // Lines that need something this place doesn't have ("past {place.see}" at a made-up place).
+  const usable = (line: Line) => !needsMissing(line.core, cast);
+  const openings = night ? nightOpenings : dayOpenings;
+  const opening = pickToned(openings, tone, picker, `${night ? 'night' : 'day'}:opening`);
+  // Page 5: a mystery spends it searching or on a first try (its clever find comes on page 6).
+  const lively = !night && !isMystery && random.chance(0.15);
+  const middle = isMystery
+    ? pickKeyed([...recipe.middles, ...recipe.tries], picker, `${kind}:middle`, usable)
+    : lively
+      ? pickKeyed(wildcards, picker, 'wildcard')
+      : pickKeyed(recipe.middles, picker, `${kind}:middle`, usable);
+
+  return [
+    { lines: [opening], extras: ['place', 'smell'] },
+    { lines: [premise.trigger], extras: ['sound', 'buddy'] },
+    { lines: [premise.grow[0]], extras: ['buddy', 'worry'] },
+    { lines: [premise.grow[1]], extras: ['worry', 'place'] },
+    { lines: [middle], extras: ['place', 'smell'] },
+    {
+      lines: isMystery
+        ? [random.pick(cleverStarts), premise.clever]
+        : [pickKeyed(recipe.tries, picker, `${kind}:try`)],
+      extras: ['buddy', 'worry'],
+    },
+    {
+      lines: isMystery && premise.reveal ? [parts.climax, premise.reveal] : [parts.climax],
+      extras: ['worry'],
+    },
+    { lines: parts.solution, extras: ['happy'] },
+    { lines: [parts.aftermath], extras: ['food', 'happy'] },
+    { lines: [parts.ending], extras: ['happy'] },
+  ];
 }
 
 /** The pages (counted from 1) after which the story asks the child a question. */
