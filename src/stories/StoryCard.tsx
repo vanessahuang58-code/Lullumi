@@ -1,10 +1,9 @@
 import { Badge, Inline, Pressable, Stack, Text } from '@reactive/silk-native';
 import { Image } from 'expo-image';
 import { Link } from 'expo-router';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet } from 'react-native';
 
 import { moodLabel, type Story } from './catalog';
-import { Sticker } from './Sticker';
 
 /**
  * A book on the shelf: its cover, title, what happens and what kind of story
@@ -15,15 +14,12 @@ export function StoryCard({ story }: { readonly story: Story }) {
     <Link href={{ pathname: '/read', params: { book: story.id } }} asChild>
       <Pressable accessibilityRole="link" accessibilityLabel={`Open ${story.title}`}>
         <Stack gap="2">
-          <View>
-            <Image
-              source={story.cover}
-              style={styles.cover}
-              accessibilityLabel={`Cover of ${story.title}`}
-              accessibilityRole="image"
-            />
-            {story.sticker ? <Sticker glyph={story.sticker} size="sm" /> : null}
-          </View>
+          <Image
+            source={story.cover}
+            style={styles.cover}
+            accessibilityLabel={`Cover of ${story.title}`}
+            accessibilityRole="image"
+          />
           <Text role="label" numberOfLines={2}>
             {story.title}
           </Text>

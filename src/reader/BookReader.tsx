@@ -278,7 +278,6 @@ function Cover({
           picture={book.pictures[0]!}
           label={`Cover of ${story.title}`}
           night={story.mood === 'bedtime'}
-          sticker={book.sticker}
         />
 
         <Text role="body" tone="secondary">

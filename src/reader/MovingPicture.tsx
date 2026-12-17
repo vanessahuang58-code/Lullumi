@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from 'react';
 import { StyleSheet, View, type GestureResponderEvent } from 'react-native';
 import Animated, { css } from 'react-native-reanimated';
 
-import { Sticker } from '@/stories/Sticker';
 import { brand } from '@/theme/palette';
 
 import { clockFaces, type ClockFace } from './books';
@@ -94,13 +93,10 @@ export function MovingPicture({
   picture,
   label,
   night,
-  sticker,
 }: {
   readonly picture: number;
   readonly label: string;
   readonly night: boolean;
-  /** A picture sticker shown on a cover that is only its genre's scene. */
-  readonly sticker?: string | undefined;
 }) {
   // Pages out of sight in a pager stay still, so only the shown picture animates.
   const reduced = useReducedMotion();
@@ -189,7 +185,6 @@ export function MovingPicture({
               ]}
             />
           ))}
-      {sticker === undefined ? null : <Sticker glyph={sticker} size="lg" />}
       <Pressable
         style={StyleSheet.absoluteFill}
         onPress={sparkle}

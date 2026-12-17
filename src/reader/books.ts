@@ -16,7 +16,7 @@ import stars07 from '@/assets/books/night-the-stars-fell-down/page-07.webp';
 import stars08 from '@/assets/books/night-the-stars-fell-down/page-08.webp';
 import stars09 from '@/assets/books/night-the-stars-fell-down/page-09.webp';
 import stars10 from '@/assets/books/night-the-stars-fell-down/page-10.webp';
-import { placeholderScene, placeholderSticker } from '@/stories/covers';
+import { coverArt } from '@/stories/coverArt';
 import { starterStories, type StarterStory } from '@/stories/starter';
 import collectedClouds from '@/stories/starter/collected-clouds';
 import nightTheStarsFellDown from '@/stories/starter/night-the-stars-fell-down';
@@ -26,11 +26,6 @@ export interface Book {
   readonly story: StarterStory;
   /** One picture per page, in page order; the first is the cover. */
   readonly pictures: readonly number[];
-  /**
-   * For a book whose pages are not painted yet: the picture sticker shown on
-   * its cover, over its genre's soft scene.
-   */
-  readonly sticker?: string;
 }
 
 /**
@@ -74,16 +69,17 @@ export const clockFaces: ReadonlyMap<number, ClockFace> = new Map([
 ]);
 
 /**
- * A story read before its pages are painted: every page shows its genre's
- * soft scene, which drifts and twinkles like a painting.
+ * A story read before its pages are painted: every page shows its drawn
+ * cover (from `scripts/covers/`), which drifts and twinkles like a painting.
  */
 function plainBook(story: StarterStory): Book {
-  const scene = placeholderScene(story);
-  return {
-    story,
-    pictures: story.scenes.map(() => scene),
-    sticker: placeholderSticker(story),
-  };
+  const cover = coverArt[story.id];
+  if (cover === undefined) {
+    throw new Error(
+      `No drawn cover for ${story.id}: add it to scripts/covers/specs.mjs and run scripts/covers/render.mjs`,
+    );
+  }
+  return { story, pictures: story.scenes.map(() => cover) };
 }
 
 const painted = new Set(books.map((book) => book.story.id));
