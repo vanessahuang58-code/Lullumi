@@ -51,8 +51,6 @@ export interface StoryRequest {
   readonly companion?: Companion;
   /** What this child's earlier stories used, so nouns, places and story parts get a rest. */
   readonly notebook: Notebook;
-  /** Picks every random choice; the same request and seed make the same story. */
-  readonly seed: number;
 }
 
 /** A story made from a request, ready to read like any book on the shelf. */
@@ -70,7 +68,7 @@ export interface NotebookEntry {
   /**
    * What the story used: ingredients and names ("food:pancakes", "name:Pip"),
    * its place ("place:tide-pools") and story parts ("silly/runaway-food",
-   * "silly:climax:2", "day:opening:4").
+   * "silly:climax:1x9k2c", named by a fingerprint of their words).
    */
   readonly keys: readonly string[];
   /** The plot, climax, solution and ending together: this never comes back. */
@@ -110,4 +108,6 @@ export function writeInNotebook(notebook: Notebook, entry: NotebookEntry): Noteb
  */
 export interface StoryMaker {
   make(request: StoryRequest): Promise<MadeStory>;
+  /** Starts loading what making needs, so a story comes quicker when asked for. */
+  prepare?(): Promise<unknown>;
 }

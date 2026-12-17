@@ -73,9 +73,14 @@ const artStyle =
  */
 export const storyMixer: StoryMaker = {
   async make(request) {
-    return mixStory(request, await loadDictionary());
+    const seed = Math.floor(Math.random() * 2 ** 32);
+    return mixStory({ ...request, seed }, await loadDictionary());
   },
+  prepare: loadDictionary,
 };
+
+/** A request with the seed that picks every random choice: the same seed makes the same story. */
+export type MixRequest = StoryRequest & { readonly seed: number };
 
 /** One page: its lines, and where its extra sentences for older readers come from. */
 interface PagePlan {
@@ -136,7 +141,7 @@ class Picker {
 }
 
 /** Makes one story. Exported for tests, which pass the dictionary in. */
-export function mixStory(request: StoryRequest, dictionary: Dictionary): MadeStory {
+export function mixStory(request: MixRequest, dictionary: Dictionary): MadeStory {
   const random = seededRandom(request.seed);
   const idea = readIdea(request.idea, dictionary);
   const kind: StoryKind = request.kind ?? idea.kindHint ?? random.pick(storyKinds);
@@ -169,14 +174,13 @@ export function mixStory(request: StoryRequest, dictionary: Dictionary): MadeSto
 
   const openings = night ? nightOpenings : dayOpenings;
   const opening = pickToned(openings, tone, picker, `${night ? 'night' : 'day'}:opening`);
-  const attempt = pickIndexed(recipe.tries, picker, `${kind}:try`);
-  // Page 5: a mystery spends it on a first try (its clever find comes on page 6).
+  // Page 5: a mystery spends it searching or on a first try (its clever find comes on page 6).
   const lively = !night && !mystery && random.chance(0.15);
   const middle = mystery
-    ? attempt
+    ? pickKeyed([...recipe.middles, ...recipe.tries], picker, `${kind}:middle`, usable)
     : lively
-      ? pickIndexed(wildcards, picker, 'wildcard')
-      : pickIndexed(recipe.middles, picker, `${kind}:middle`, usable);
+      ? pickKeyed(wildcards, picker, 'wildcard')
+      : pickKeyed(recipe.middles, picker, `${kind}:middle`, usable);
 
   const pages: PagePlan[] = [
     { lines: [opening], extras: ['place', 'smell'] },
@@ -185,7 +189,9 @@ export function mixStory(request: StoryRequest, dictionary: Dictionary): MadeSto
     { lines: [premise.grow[1]], extras: ['worry', 'place'] },
     { lines: [middle], extras: ['place', 'smell'] },
     {
-      lines: mystery ? [random.pick(cleverStarts), premise.clever] : [attempt],
+      lines: mystery
+        ? [random.pick(cleverStarts), premise.clever]
+        : [pickKeyed(recipe.tries, picker, `${kind}:try`)],
       extras: ['buddy', 'worry'],
     },
     {
@@ -200,8 +206,8 @@ export function mixStory(request: StoryRequest, dictionary: Dictionary): MadeSto
 
   // The two questions come after pages 2 and 6: once the trouble starts, and before the big moment.
   const choiceTemplates = [
-    pickIndexed(firstChoices, picker, 'choice:first'),
-    pickIndexed(secondChoices, picker, 'choice:second'),
+    pickKeyed(firstChoices, picker, 'choice:first'),
+    pickKeyed(secondChoices, picker, 'choice:second'),
   ];
 
   const text = Object.fromEntries(
@@ -243,28 +249,40 @@ export function mixStory(request: StoryRequest, dictionary: Dictionary): MadeSto
 const choicePages = [2, 6] as const;
 
 /**
- * Draws a list item by its place in the list, keyed `prefix:index`, from those
- * `usable` allows (any item when none is), without writing it down.
+ * Draws a list item from those `usable` allows (any item when none is),
+ * without writing it down. Its key is `prefix:` and a short fingerprint of the
+ * item's words, so adding or moving a hand-written line never changes what a
+ * child's notebook means.
  */
-function drawIndexed<T>(
+function drawKeyed<T>(
   items: readonly T[],
   picker: Picker,
   prefix: string,
   usable: (item: T) => boolean = () => true,
 ): readonly [T, string] {
-  const numbered = items.map((item, i) => [item, `${prefix}:${i}`] as const);
-  const fitting = numbered.filter(([item]) => usable(item));
-  return picker.draw(fitting.length ? fitting : numbered, ([, key]) => key);
+  const keyed = items.map((item) => [item, `${prefix}:${fingerprint(item)}`] as const);
+  const fitting = keyed.filter(([item]) => usable(item));
+  return picker.draw(fitting.length ? fitting : keyed, ([, key]) => key);
 }
 
-/** Like `drawIndexed`, and writes it down. */
-function pickIndexed<T>(
+/** A short, stable name for a story part, from its words (FNV-1a). */
+function fingerprint(item: unknown): string {
+  const text = JSON.stringify(item);
+  let hash = 0x811c9dc5;
+  for (let i = 0; i < text.length; i++) {
+    hash = Math.imul(hash ^ text.charCodeAt(i), 0x01000193);
+  }
+  return (hash >>> 0).toString(36);
+}
+
+/** Like `drawKeyed`, and writes it down. */
+function pickKeyed<T>(
   items: readonly T[],
   picker: Picker,
   prefix: string,
   usable?: (item: T) => boolean,
 ): T {
-  const [item, key] = drawIndexed(items, picker, prefix, usable);
+  const [item, key] = drawKeyed(items, picker, prefix, usable);
   picker.note(key);
   return item;
 }
@@ -279,7 +297,7 @@ function needsMissing(template: string, cast: Cast): boolean {
 const fitsTone = (tone: Tone) => (item: Toned) => !item.tones || item.tones.includes(tone);
 
 function pickToned(items: readonly Toned[], tone: Tone, picker: Picker, prefix: string): Line {
-  return pickIndexed(items, picker, prefix, fitsTone(tone)).line;
+  return pickKeyed(items, picker, prefix, fitsTone(tone)).line;
 }
 
 function pickTone(recipe: Recipe, night: boolean, random: Random): Tone {
@@ -310,15 +328,15 @@ function pickParts(
   premise: Premise,
 ): Parts {
   const { kind } = recipe;
-  const [climax, climaxKey] = drawIndexed(recipe.climaxes, picker, `${kind}:climax`);
+  const [climax, climaxKey] = drawKeyed(recipe.climaxes, picker, `${kind}:climax`);
   const style = picker.random.pick(styles);
   const [solutionLine, solutionKey] =
     style === 'clever'
-      ? drawIndexed(cleverStarts, picker, 'solution:clever')
-      : drawIndexed(solutions[style], picker, `solution:${style}`);
+      ? drawKeyed(cleverStarts, picker, 'solution:clever')
+      : drawKeyed(solutions[style], picker, `solution:${style}`);
   const solution = style === 'clever' ? [solutionLine, premise.clever] : [solutionLine];
-  const [aftermath, aftermathKey] = drawIndexed(recipe.aftermaths, picker, `${kind}:aftermath`);
-  const [ending, endingKey] = drawIndexed(recipe.endings, picker, `${kind}:ending`, fitsTone(tone));
+  const [aftermath, aftermathKey] = drawKeyed(recipe.aftermaths, picker, `${kind}:aftermath`);
+  const [ending, endingKey] = drawKeyed(recipe.endings, picker, `${kind}:ending`, fitsTone(tone));
   return {
     climax,
     solution,

@@ -3,7 +3,6 @@ import { Endpoint, Entity } from '@data-client/endpoint';
 import type { StarterStory } from '@/stories/starter';
 import { findBlocked } from '@/safety/blockedWords';
 import { loadSaved, save } from '@/storage/device';
-import { loadDictionary } from '@/words/dictionary';
 
 import { storyText } from './storyText';
 import {
@@ -21,17 +20,19 @@ import {
  * here and every screen keeps working. Loaded on first use, so its story
  * parts stay out of the app's first download.
  */
+const mixer = () => import('./mixer').then((m) => m.storyMixer);
 export const storyMaker: StoryMaker = {
-  make: async (request) => (await import('./mixer')).storyMixer.make(request),
+  make: async (request) => (await mixer()).make(request),
+  prepare: async () => (await mixer()).prepare?.(),
 };
 
 /** Starts loading the story maker and its word list, so a story comes quicker when asked for. */
 export function getStoryMakerReady(): void {
-  void import('./mixer').catch(() => {});
-  void loadDictionary().catch(() => {});
+  // A failure here is fine: making tries again.
+  void storyMaker.prepare?.().catch(() => {});
 }
 
-/** Tries with a new seed before giving up when a made story has a blocked word. */
+/** Tries again before giving up when a made story has a blocked word. */
 const safeTries = 5;
 
 /** A story the family made, saved on this device. */
@@ -56,8 +57,8 @@ function savedNotebook(): Notebook {
     : emptyNotebook;
 }
 
-/** What the screen asks for; the notebook and the random seed are added here. */
-export type MakeStoryInput = Omit<StoryRequest, 'notebook' | 'seed'>;
+/** What the screen asks for; the notebook is added here. */
+export type MakeStoryInput = Omit<StoryRequest, 'notebook'>;
 
 /**
  * Makes a new story from the family's idea, writes what it used in the
@@ -68,7 +69,9 @@ export const makeStory = new Endpoint(
     const made = await makeSafely(input);
     // Read the notebook again: another story may have been made meanwhile.
     save(notebookName, writeInNotebook(savedNotebook(), made.entry));
-    const values = { id: made.story.id, story: made.story, kind: made.kind, heard: made.heard };
+    // The story's name on this device, whoever wrote it.
+    const id = `made-${Date.now().toString(36)}-${Math.floor(Math.random() * 36 ** 4).toString(36)}`;
+    const values = { id, story: { ...made.story, id }, kind: made.kind, heard: made.heard };
     save(storyName(values.id), values);
     return values;
   },
@@ -83,8 +86,7 @@ export const makeStory = new Endpoint(
 async function makeSafely(input: MakeStoryInput): Promise<MadeStoryValues> {
   const notebook = savedNotebook();
   for (let i = 0; i < safeTries; i++) {
-    const seed = Math.floor(Math.random() * 2 ** 32);
-    const made = await storyMaker.make({ ...input, notebook, seed });
+    const made = await storyMaker.make({ ...input, notebook });
     if (!findBlocked(storyText(made.story).join('\n')).length) return made;
   }
   throw new Error('Could not make a story with only kind words');

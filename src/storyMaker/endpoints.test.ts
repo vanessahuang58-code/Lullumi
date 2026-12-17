@@ -22,7 +22,7 @@ describe('makeStory', () => {
     const make = jest.spyOn(storyMaker, 'make');
     make.mockResolvedValueOnce(madeWith('The gun', 1));
     make.mockResolvedValueOnce(madeWith('The kite', 2));
-    await expect(makeStory(input)).resolves.toMatchObject({ id: 'made-2' });
+    await expect(makeStory(input)).resolves.toMatchObject({ story: { title: 'The kite' } });
     expect(loadSaved<Notebook>('story-notebook')?.combos).toEqual(['combo-2']);
 
     make.mockResolvedValue(madeWith('The gun', 3));
