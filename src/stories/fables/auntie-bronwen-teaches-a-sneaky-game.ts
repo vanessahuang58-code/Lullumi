@@ -118,7 +118,8 @@ export default {
   source: { tale: 'The Shepherd and the Wolf', origin: 'Aesop’s Fables (Townsend no. 84)' },
   blurb:
     'Auntie Bronwen teaches her lanky wolf pup a cheeky game called Sneaky Paws, and claps when he nabs a strawberry. Then her toast goes missing. And her welly. And her hair peg… Luckily {name} invents a much better game.',
-  lesson: 'Be careful what you teach others, because they might do it right back to you, so teach them good things.',
+  lesson:
+    'Be careful what you teach others, because they might do it right back to you, so teach them good things.',
   artStyle:
     'Loose, lively ink-and-watercolor with scratchy pen lines and splashy washes in grass green, strawberry red, wool cream and a soft twilight lilac, on a breezy hill farm called Wobblecombe Hill, where two small pale moons hang in the daytime sky and the dry-stone walls zigzag. Auntie Bronwen is a tall, rosy shepherd with a wild cloud of silver curls held up by a wooden clothes peg, a gap in her front teeth, a mustard knitted jumper with darned elbows, and odd wellies (one green, one white with red spots). Scrumble is a lanky grey wolf pup with huge too-big paws, a white sock on one back leg, ears that flop at the tips and shoot up when excited; when he howls a hiccup bubble pops out (“Aw-hic-OOO!”). Mrs Gruntle is a stout white nanny goat with a long beard, a strawberry-print pinafore and a garden of strawberries with little name flags (one, “Big Barbara”, is enormous). The sheep are woolly and deeply unimpressed in every picture. Cheeky, warm and windy.',
   scenes: [
@@ -149,7 +150,11 @@ export default {
       ask: 'How should {name} say hello to the wolf pup: “Here, boy!” or a polite “How do you do?”',
       options: [
         { icon: '🐺', label: 'Here, boy!', line: 'Scrumble bounds over and howls. “Aw-hic-OOO!”' },
-        { icon: '🎩', label: 'How do you do?', line: 'Scrumble bows, trips on his paws, and howls. “Aw-hic-OOO!”' },
+        {
+          icon: '🎩',
+          label: 'How do you do?',
+          line: 'Scrumble bows, trips on his paws, and howls. “Aw-hic-OOO!”',
+        },
       ],
     },
     {

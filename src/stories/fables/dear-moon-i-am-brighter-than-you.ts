@@ -136,14 +136,13 @@ export default {
   source: { tale: 'The Lamp', origin: 'Aesop’s Fables (Townsend no. 142)' },
   blurb:
     'Lionel Flickerwick, a very polished bedside lamp, writes to the Moon to say he is brighter. The Moon, busy trying to get a nightie that fits, writes back kindly. Then a small puff of wind blows in, and {name} has to help a lamp, a Moon and a knitting Mother Night.',
-  lesson:
-    'You don’t need to boast about how bright you are: just shine quietly, like the stars.',
+  lesson: 'You don’t need to boast about how bright you are: just shine quietly, like the stars.',
   artStyle:
     'Soft watercolour and coloured pencil on textured paper, laid out like a bedtime scrapbook: every page shows the actual letter or note (folded paper planes, a silvery moonbeam envelope, lavender-scented knitting-pattern paper, a note on string) over a small painted scene of a cosy seaside cottage bedroom. Palette: deep indigo night, lamplight amber, pearl silver and dusty lavender, growing softer and dimmer towards the end. Lionel Flickerwick is a small, round, polished brass oil lamp with a curly handle, a glass chimney and a flame that changes with his mood (tall and wobbly when he boasts, a tiny blue dot when he is out, a small soft golden glow at the end); his letters are in big gold loopy handwriting with a long list of titles that grows, then is crossed out. The Moon is a gentle silvery face who changes shape through the book (thin slice, half, nearly round, round) and writes in curly silver ink, signing with her shape. Mother Night is a tall, kind, indigo-blue figure with a starry shawl and glowing starlight knitting needles, seen in the sky. The cloud nightie is a fluffy, stretchy cloud with knitted edges. Grandad wears a striped dressing gown and slippers. The child has a paper-plane habit and a box of crayons on the windowsill.',
   scenes: [
     'Cosy bedroom at night by the sea: Lionel on the bedside table, flame proud; the child throwing a paper-plane letter out of the window towards a thin moon.',
     'A silvery letter floating down on a moonbeam onto the windowsill; the thin Moon smiling in the sky.',
-    'The child carefully topping up Lionel with oil from a small can, right to the brim; Lionel’s flame puffed up; his letter with a growing list of titles.',
+    'Grandad topping up Lionel with oil right to the brim while the child holds the little can steady; Lionel’s flame puffed up; his letter with a growing list of titles.',
     'A half Moon looking flustered; a letter addressed to MOTHER NIGHT landing on the child’s windowsill by mistake; Lionel rolling his flame.',
     'Mother Night in the sky with starlight knitting needles, holding up a nightie that is too small for a round moon and too big for a thin one; her letter on the sill.',
     'Lionel blazing proudly; the child at the window, hand on the latch, sea air outside; his letter in large letters.',

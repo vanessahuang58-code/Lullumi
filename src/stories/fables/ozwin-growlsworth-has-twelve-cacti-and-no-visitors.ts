@@ -133,7 +133,8 @@ export default {
   },
   blurb:
     'A grumpy lion who prefers cacti to company slams the door on a mouse with a very big parcel. One week, one thorn, seven knots and three hundred popcorn-munching neighbours later, {name} finds out what was in the parcel.',
-  lesson: 'Be kind, even to someone very small: kindness keeps coming back, and the smallest friend can help the most.',
+  lesson:
+    'Be kind, even to someone very small: kindness keeps coming back, and the smallest friend can help the most.',
   artStyle:
     'Warm, sunny crayon and gouache on cream paper with dusty cactus greens, terracotta pots, mustard yellows and a pink-orange sky with two pale daytime moons; each day of the week painted in big hand-lettered words in the corner of its page. Prickle Hill is a round sandy hill with a stone cottage and a round red door, twelve potted cacti in a row (each a different shape, each with a tiny name tag), and Marrowby Market at its foot with striped awnings, pie stalls and pigeons. Ozwin Growlsworth is a huge, heavy-browed tawny lion with his shaggy mane tied up in a messy bun, wearing a red-and-white striped gardening apron; his scowl softens a little each day. Midge Haulwhisker is a tiny brown mouse in a little blue delivery cap and satchel, always hauling a lumpy brown-paper parcel much bigger than herself, tied with string, getting more squashed every day. Inspector Stiffwhisker is a thin white stoat with a black tail tip, a whistle on a cord and a clipboard of complaints. The child is a market visitor who keeps turning up at the right moment.',
   scenes: [

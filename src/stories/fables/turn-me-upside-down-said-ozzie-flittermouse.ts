@@ -142,8 +142,7 @@ export default {
   source: { tale: 'The Bat And The Weasels', origin: 'Aesop’s Fables (Townsend no. 6)' },
   blurb:
     'Ozzie the bat reads his map upside down and lands in a weasel’s burrow, then another one. To get out he needs {name} to squeak like a mouse, flap like a bird, and keep turning the book over. A wriggly, interactive read where the reader has the final word.',
-  lesson:
-    'When you’re in a tight spot, stay calm and think fast: a clever idea can get you out.',
+  lesson: 'When you’re in a tight spot, stay calm and think fast: a clever idea can get you out.',
   artStyle:
     'Loose ink-and-wash with bold black brush lines and soft washes of dusk violet, moss green and warm cheese-yellow, on cream paper with lots of white space; some pages are deliberately drawn upside down when Ozzie asks the reader to turn the book. Ozzie Flittermouse is a small brown bat with a fluffy chestnut body, huge pink-lined ears, leathery dark wings he gestures with like hands, a wide cheeky grin with one tiny tooth, and red-and-white stripy socks on his feet; he usually hangs upside down and talks straight out of the page. Edwina Quickfur is a slim, tidy cream-and-brown weasel in yellow rubber gloves and small round spectacles, holding a fluffy dandelion duster; her burrow is spotless with a sign NO BIRDS. NOT ONE FEATHER. Fairfax Quickfur, her twin, is the same weasel shape in a green velvet waistcoat, guarding tall shelves of cheeses, each with a name label and a tiny pillow (Big Brenda the Brie, Little Colin the Cheddar, Wobbly Maureen); his sign says NO MICE. MY CHEESE. The two burrows share one long twisty hall with matching round doors.',
   scenes: [
