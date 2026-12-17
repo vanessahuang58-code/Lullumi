@@ -29,6 +29,7 @@ import { getMadeStory, makeStory, type MadeStory } from '@/storyMaker/endpoints'
 import { storyKindInfo, storyKinds, type StoryKind } from '@/storyMaker/types';
 import { Page } from '@/ui/Page';
 import { useHydrated } from '@/ui/useHydrated';
+import { Waiting } from '@/ui/Waiting';
 
 /**
  * The Story mixer: the family types an idea and picks a kind of story, and a
@@ -80,16 +81,19 @@ function IdeaForm() {
   const [kind, setKind] = useState<StoryKind | undefined>(undefined);
   const [tuckedAway, setTuckedAway] = useState(false);
   const [making, setMaking] = useState(false);
+  const [failed, setFailed] = useState(false);
 
   function changeIdea(text: string) {
     // A finished blocked word vanishes as soon as the child types past it.
     const cleaned = removeBlocked(text, { finished: false });
     if (cleaned.removed.length) setTuckedAway(true);
+    else if (!cleaned.text.trim()) setTuckedAway(false);
     setIdea(cleaned.text);
   }
 
   async function make() {
     setMaking(true);
+    setFailed(false);
     try {
       const made: MadeStory = await ctrl.fetch(makeStory, {
         idea,
@@ -97,9 +101,11 @@ function IdeaForm() {
         mood: kind === 'bedtime' ? 'bedtime' : 'daytime',
         grade: settings.grade,
       });
+      // Stay "mixing" while the new story opens.
       router.push({ pathname: '/make', params: { story: made.id } });
-    } finally {
+    } catch {
       setMaking(false);
+      setFailed(true);
     }
   }
 
@@ -177,25 +183,17 @@ function IdeaForm() {
           </Button>
           {making ? <Spinner size="sm" /> : null}
         </Inline>
+        {failed ? (
+          <Text role="body" tone="secondary" testID="make-failed">
+            🦊 Lumi dropped the story pages. Tap Make my story to try again.
+          </Text>
+        ) : null}
       </Stack>
     </Page>
   );
 }
 
-function Waiting({ text }: { readonly text: string }) {
-  return (
-    // The layout check waits for this to go before it measures the page.
-    <View style={styles.waiting} testID="waiting">
-      <Spinner size="lg" />
-      <Text role="bodySm" tone="secondary">
-        {text}
-      </Text>
-    </View>
-  );
-}
-
 const styles = StyleSheet.create({
-  waiting: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 12 },
   kinds: { flexDirection: 'row', flexWrap: 'wrap', gap: 12 },
   kind: { flexGrow: 1, flexBasis: 260 },
   selected: { borderWidth: 2, borderColor: brand.violet },

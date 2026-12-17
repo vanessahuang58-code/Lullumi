@@ -37,6 +37,7 @@ import {
   wildcards,
   type ChoiceTemplate,
   type ExtraPool,
+  type LeanSlot,
   type Premise,
   type Recipe,
   type SolutionStyle,
@@ -84,7 +85,7 @@ interface PagePlan {
 
 /** Keeps track of what this story uses and what is resting. */
 class Picker {
-  readonly used: string[] = [];
+  private readonly used: string[] = [];
   private readonly resting: ReadonlySet<string>;
 
   constructor(
@@ -100,10 +101,25 @@ class Picker {
 
   /** One of the items whose key is not resting, or any item when all are resting. */
   pick<T>(items: readonly T[], key: (item: T) => string): T {
-    const fresh = items.filter((item) => !this.isResting(key(item)));
-    const item = this.random.pick(fresh.length ? fresh : items);
+    const item = this.choose(items, key);
     this.used.push(key(item));
     return item;
+  }
+
+  /** Like `pick`, without writing it down: for a try that may be thrown away. */
+  choose<T>(items: readonly T[], key: (item: T) => string): T {
+    const fresh = items.filter((item) => !this.isResting(key(item)));
+    return this.random.pick(fresh.length ? fresh : items);
+  }
+
+  /** Whether this story already used it. */
+  hasUsed(key: string): boolean {
+    return this.used.includes(key);
+  }
+
+  /** Everything this story used. */
+  keys(): readonly string[] {
+    return [...new Set(this.used)];
   }
 
   /** Like `pick`, but items with more weight are picked more often. */
@@ -124,7 +140,7 @@ class Picker {
     return last;
   }
 
-  /** Writes down something the child asked for, which never rests. */
+  /** Writes down something used without picking: a part kept after a try, or the child's own word. */
   note(key: string): void {
     this.used.push(key);
   }
@@ -145,7 +161,9 @@ export function mixStory(request: StoryRequest, dictionary: Dictionary): MadeSto
 
   const premise = pickPremise(recipe, idea, picker);
   const place = pickPlace(kind, night, premise, idea, picker);
-  const cast = castStory({ kind, night, premise, place, idea, picker, fits, request });
+  const cast = castStory({ night, premise, place, idea, picker, fits, request });
+  // Lines that need something this place doesn't have ("past {place.see}" at a made-up place).
+  const usable = (line: Line) => !needsMissing(line.core, cast);
 
   // Story parts, with a shape (plot, climax, solution, ending) the child has never had.
   const tone = pickTone(recipe, night, random);
@@ -154,28 +172,29 @@ export function mixStory(request: StoryRequest, dictionary: Dictionary): MadeSto
     ? recipe.styles.filter((s) => s !== 'clever')
     : recipe.styles;
   const shapes = new Set(request.notebook.combos);
-  let parts = pickParts(recipe, styles, tone, picker, premise, kind);
+  let parts = pickParts(recipe, styles, tone, picker, premise);
   for (let tries = 0; tries < 30 && shapes.has(parts.combo); tries++) {
-    parts = pickParts(recipe, styles, tone, picker, premise, kind);
+    parts = pickParts(recipe, styles, tone, picker, premise);
   }
+  for (const key of parts.keys) picker.note(key);
 
   const openings = night ? nightOpenings : dayOpenings;
   const opening = pickToned(openings, tone, picker, `${night ? 'night' : 'day'}:opening`);
-  const lively = !night && kind !== 'mystery' && random.chance(0.15);
-  const middle = lively
-    ? picker.pick(
-        wildcards.map((l, i) => [l, i] as const),
-        ([, i]) => `wildcard:${i}`,
-      )[0]
-    : pickIndexed(recipe.middles, picker, `${kind}:middle`);
   const attempt = pickIndexed(recipe.tries, picker, `${kind}:try`);
+  // Page 5: a mystery spends it on a first try (its clever find comes on page 6).
+  const lively = !night && !mystery && random.chance(0.15);
+  const middle = mystery
+    ? attempt
+    : lively
+      ? pickIndexed(wildcards, picker, 'wildcard')
+      : pickIndexed(recipe.middles, picker, `${kind}:middle`, usable);
 
   const pages: PagePlan[] = [
     { lines: [opening], extras: ['place', 'smell'] },
     { lines: [premise.trigger], extras: ['sound', 'buddy'] },
     { lines: [premise.grow[0]], extras: ['buddy', 'worry'] },
     { lines: [premise.grow[1]], extras: ['worry', 'place'] },
-    { lines: [mystery ? attempt : middle], extras: ['place', 'smell'] },
+    { lines: [middle], extras: ['place', 'smell'] },
     {
       lines: mystery ? [random.pick(cleverStarts), premise.clever] : [attempt],
       extras: ['buddy', 'worry'],
@@ -190,6 +209,7 @@ export function mixStory(request: StoryRequest, dictionary: Dictionary): MadeSto
   ];
   const pageExtras = pickExtras(pages, cast, random);
 
+  // The two questions come after pages 2 and 6: once the trouble starts, and before the big moment.
   const choiceTemplates = [
     pickIndexed(firstChoices, picker, 'choice:first'),
     pickIndexed(secondChoices, picker, 'choice:second'),
@@ -204,19 +224,8 @@ export function mixStory(request: StoryRequest, dictionary: Dictionary): MadeSto
     ]),
   ) as StarterStory['text'];
 
-  const allSaid = new Mentions();
-  for (const slot of [
-    'buddy',
-    'pal',
-    'friend',
-    'thing',
-    'toy',
-    'helper',
-    'ride',
-    'instrument',
-  ] as const) {
-    allSaid.use(slot, cast[slot]);
-  }
+  // Titles and questions name everyone briefly ("Pip"), as if met already.
+  const allSaid = Mentions.everyoneMet();
   const title = titleCase(fill(random.pick(premise.titles), cast, allSaid.copy()));
   const story: StarterStory = {
     id: `made-${request.seed.toString(36)}`,
@@ -225,10 +234,11 @@ export function mixStory(request: StoryRequest, dictionary: Dictionary): MadeSto
     blurb: premise.blurb,
     lesson: random.pick(lessons[parts.style]),
     artStyle,
+    // What each page's picture shows: the plain full version of the page.
     scenes: text['4-5'].simple,
     text,
     choices: choiceTemplates.map((choice, i) =>
-      choiceMoment(choice, i === 0 ? 2 : 6, cast, allSaid),
+      choiceMoment(choice, choicePages[i]!, cast, allSaid),
     ),
   };
 
@@ -236,16 +246,30 @@ export function mixStory(request: StoryRequest, dictionary: Dictionary): MadeSto
     story,
     kind,
     heard: idea.heard,
-    entry: { keys: [...new Set(picker.used)], combo: parts.combo },
+    entry: { keys: picker.keys(), combo: parts.combo },
   };
 }
 
-/** Picks a list item by its place in the list, keyed `prefix:index`. */
-function pickIndexed<T>(items: readonly T[], picker: Picker, prefix: string): T {
-  return picker.pick(
-    items.map((item, i) => [item, i] as const),
-    ([, i]) => `${prefix}:${i}`,
-  )[0];
+/** The pages (counted from 1) after which the story asks the child a question. */
+const choicePages = [2, 6] as const;
+
+/** Picks a list item by its place in the list, keyed `prefix:index`, from those `usable` allows. */
+function pickIndexed<T>(
+  items: readonly T[],
+  picker: Picker,
+  prefix: string,
+  usable: (item: T) => boolean = () => true,
+): T {
+  const numbered = items.map((item, i) => [item, i] as const);
+  const fitting = numbered.filter(([item]) => usable(item));
+  return picker.pick(fitting.length ? fitting : numbered, ([, i]) => `${prefix}:${i}`)[0];
+}
+
+/** Whether a template needs a detail of the place that this place doesn't have. */
+function needsMissing(template: string, cast: Cast): boolean {
+  return (['see', 'hear', 'smell', 'food'] as const).some(
+    (field) => template.includes(`{place.${field}}`) && cast.place[field] === '',
+  );
 }
 
 function pickToned(items: readonly Toned[], tone: Tone, picker: Picker, prefix: string): Line {
@@ -267,42 +291,48 @@ interface Parts {
   readonly aftermath: Line;
   readonly ending: Line;
   readonly combo: string;
+  /** What to write down once this shape is kept. */
+  readonly keys: readonly string[];
 }
 
+/**
+ * A climax, solution, aftermath and ending, preferring ones that are resting
+ * least. Nothing is written down: the caller keeps or throws away the shape.
+ */
 function pickParts(
   recipe: Recipe,
   styles: readonly SolutionStyle[],
   tone: Tone,
   picker: Picker,
   premise: Premise,
-  kind: StoryKind,
 ): Parts {
-  const random = picker.random;
-  const climaxAt = random.below(recipe.climaxes.length);
-  const style = random.pick(styles);
-  let solution: readonly Line[];
-  let solutionKey: string;
-  if (style === 'clever') {
-    const start = random.below(cleverStarts.length);
-    solution = [cleverStarts[start]!, premise.clever];
-    solutionKey = `clever:${start}`;
-  } else {
-    const at = random.below(solutions[style].length);
-    solution = [solutions[style][at]!];
-    solutionKey = `${style}:${at}`;
-  }
-  const aftermath = pickIndexed(recipe.aftermaths, picker, `${kind}:aftermath`);
-  const endings = recipe.endings
-    .map((item, i) => [item, i] as const)
-    .filter(([item]) => !item.tones || item.tones.includes(tone));
-  const [ending, endingAt] = random.pick(endings);
+  const { kind } = recipe;
+  const choose = <T>(items: readonly T[], prefix: string): readonly [T, string] => {
+    const numbered = items.map((item, i) => [item, `${prefix}:${i}`] as const);
+    return picker.choose(numbered, ([, key]) => key);
+  };
+  const [climax, climaxKey] = choose(recipe.climaxes, `${kind}:climax`);
+  const style = picker.random.pick(styles);
+  const [solution, solutionKey] =
+    style === 'clever'
+      ? (([start, key]) => [[start, premise.clever], key] as const)(
+          choose(cleverStarts, 'solution:clever'),
+        )
+      : (([line, key]) => [[line], key] as const)(choose(solutions[style], `solution:${style}`));
+  const [aftermath, aftermathKey] = choose(recipe.aftermaths, `${kind}:aftermath`);
+  const fitting = recipe.endings.filter((item) => !item.tones || item.tones.includes(tone));
+  const [ending, endingKey] = choose(
+    fitting.map((item) => item.line),
+    `${kind}:ending:${tone}`,
+  );
   return {
-    climax: recipe.climaxes[climaxAt]!,
+    climax,
     solution,
     style,
     aftermath,
-    ending: ending.line,
-    combo: `${kind}/${premise.id}|climax:${climaxAt}|${solutionKey}|ending:${endingAt}`,
+    ending,
+    combo: [`${kind}/${premise.id}`, climaxKey, solutionKey, endingKey].join('|'),
+    keys: [climaxKey, solutionKey, aftermathKey, endingKey],
   };
 }
 
@@ -319,7 +349,7 @@ function pickPremise(recipe: Recipe, idea: Idea, picker: Picker): Premise {
   );
 }
 
-function ideaHas(idea: Idea, slot: NonNullable<Premise['leansOn']>[number]): boolean {
+function ideaHas(idea: Idea, slot: LeanSlot): boolean {
   switch (slot) {
     case 'friend':
       return idea.friend !== undefined;
@@ -386,7 +416,6 @@ function gradeFilter(dictionary: Dictionary, grade: SchoolGrade): (text: string)
 }
 
 interface CastInputs {
-  readonly kind: StoryKind;
   readonly night: boolean;
   readonly premise: Premise;
   readonly place: Setting;
@@ -405,7 +434,7 @@ function castStory({ night, premise, place, idea, picker, fits, request }: CastI
 
   /** An ingredient from the idea when it named one, else a fresh one that fits the child's grade. */
   const choose = (said: readonly string[], items: readonly Ingredient[], slot: string): string => {
-    const asked = said.find((text) => !picker.used.includes(`${slot}:${text.toLowerCase()}`));
+    const asked = said.find((text) => !picker.hasUsed(`${slot}:${text.toLowerCase()}`));
     if (asked) {
       picker.note(`${slot}:${asked.toLowerCase()}`);
       return asked;
@@ -480,11 +509,14 @@ function castFriend(
   const random = picker.random;
   let kind: string;
   if (idea.friend) {
-    kind = idea.friend.kind;
+    // Only a name ("a friend called Bo"): a new friend of no particular kind.
+    kind = idea.friend.kind ?? 'new friend';
     picker.note(`friend:${kind.toLowerCase()}`);
   } else {
     const local = decks.animals.filter((a) => {
       const home = habitatOfAnimal(a);
+      // At a place with no habitat (a town), anyone but sea and long-ago animals can visit;
+      // animals that live in many places (birds) visit anywhere but under the sea.
       if (place.habitat === undefined) return !staysHome(home);
       return home === place.habitat || (home === undefined && place.habitat !== 'ocean');
     });
@@ -498,8 +530,7 @@ function castFriend(
   const name = idea.friend?.name ?? picker.pick(friendNames, (n) => `name:${n}`);
   if (idea.friend?.name) picker.note(`name:${name}`);
   const about = idea.friend?.about ? ` ${idea.friend.about}` : '';
-  const what = kind === 'friend' ? 'new friend' : kind;
-  return { first: `${withArticle(what)} named ${name}${about}`, later: name, kind: what };
+  return { first: `${withArticle(kind)} named ${name}${about}`, later: name, kind };
 }
 
 /** Up to three extra sentences per page for older readers, none used twice in a story. */
@@ -509,10 +540,7 @@ function pickExtras(
   random: Random,
 ): readonly (readonly string[])[] {
   const usedTemplates = new Set<string>();
-  const empty = (template: string) =>
-    (['see', 'hear', 'smell', 'food'] as const).some(
-      (field) => template.includes(`{place.${field}}`) && cast.place[field] === '',
-    );
+  const empty = (template: string) => needsMissing(template, cast);
   return pages.map((page) => {
     const chosen: string[] = [];
     // Not what the page already says: a page about the sounds there gets no extra sound sentence.

@@ -1,7 +1,7 @@
 import { isBlockedWord } from '@/safety/blockedWords';
 
 import { rawDecks, rawSettings } from './ingredientsData';
-import type { StoryKind } from './types';
+import { isStoryKind, type StoryKind } from './types';
 
 /** The ingredient lists in `data/story-ingredients/`, by the name the mixer uses. */
 export type DeckName =
@@ -152,17 +152,13 @@ function settingFromRaw(raw: RawSetting): Setting {
     smell: raw.smell.startsWith('nothing') ? '' : raw.smell,
     food: raw.food,
     time: raw.time === 'day' || raw.time === 'night' ? raw.time : 'both',
-    fits: raw.fits.filter((fit): fit is StoryKind => fit !== '' && isKind(fit)),
+    fits: raw.fits.filter(isStoryKind),
     ...(habitat && { habitat }),
     words: raw.name
       .toLowerCase()
       .split(/[^a-z]+/)
       .filter((w) => w.length > 2 && !placeFillerWords.has(w)),
   };
-}
-
-function isKind(fit: string): fit is StoryKind {
-  return ['silly', 'mystery', 'teamwork', 'galaxy', 'bedtime'].includes(fit);
 }
 
 /** Words in a place's name that don't point to it on their own. */

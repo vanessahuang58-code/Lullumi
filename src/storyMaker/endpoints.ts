@@ -1,9 +1,9 @@
 import { Endpoint, Entity } from '@data-client/endpoint';
 
 import type { StarterStory } from '@/stories/starter';
+import { findBlocked } from '@/safety/blockedWords';
 import { loadSaved, save } from '@/storage/device';
 
-import { storyMixer } from './mixer';
 import {
   emptyNotebook,
   writeInNotebook,
@@ -16,9 +16,15 @@ import {
 
 /**
  * Who makes stories. The free Story mixer today; swap in a live AI writer
- * here and every screen keeps working.
+ * here and every screen keeps working. Loaded on first use, so its story
+ * parts stay out of the app's first download.
  */
-export const storyMaker: StoryMaker = storyMixer;
+export const storyMaker: StoryMaker = {
+  make: async (request) => (await import('./mixer')).storyMixer.make(request),
+};
+
+/** Tries with a new seed before giving up when a made story has a blocked word. */
+const safeTries = 5;
 
 /** A story the family made, saved on this device. */
 export class MadeStory extends Entity {
@@ -51,16 +57,37 @@ export type MakeStoryInput = Omit<StoryRequest, 'notebook' | 'seed'>;
  */
 export const makeStory = new Endpoint(
   async (input: MakeStoryInput) => {
-    const notebook = savedNotebook();
-    const seed = Math.floor(Math.random() * 2 ** 32);
-    const made: MadeStoryValues = await storyMaker.make({ ...input, notebook, seed });
-    save(notebookName, writeInNotebook(notebook, made.entry));
+    const made = await makeSafely(input);
+    // Read the notebook again: another story may have been made meanwhile.
+    save(notebookName, writeInNotebook(savedNotebook(), made.entry));
     const values = { id: made.story.id, story: made.story, kind: made.kind, heard: made.heard };
     save(storyName(values.id), values);
     return values;
   },
   { schema: MadeStory, name: 'makeStory', sideEffect: true },
 );
+
+/**
+ * Asks the story maker for a story and checks every word of it against the
+ * blocked-words list, whoever wrote it. A live AI writer can slip; the mixer
+ * should never, so a miss here is a bug in its parts.
+ */
+async function makeSafely(input: MakeStoryInput): Promise<MadeStoryValues> {
+  const notebook = savedNotebook();
+  for (let i = 0; i < safeTries; i++) {
+    const seed = Math.floor(Math.random() * 2 ** 32);
+    const made = await storyMaker.make({ ...input, notebook, seed });
+    if (!findBlocked(allText(made.story)).length) return made;
+  }
+  throw new Error('Could not make a story with only kind words');
+}
+
+/** Every piece of text in a value, one per line. */
+function allText(value: unknown): string {
+  if (typeof value === 'string') return value;
+  if (value && typeof value === 'object') return Object.values(value).map(allText).join('\n');
+  return '';
+}
 
 /** A story made earlier on this device. */
 export const getMadeStory = new Endpoint(

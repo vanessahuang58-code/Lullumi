@@ -7,8 +7,8 @@ import type { StoryKind } from './types';
 
 /** A new friend the idea asked for: "a dragon named Sparkle who loves pancakes". */
 export interface IdeaFriend {
-  /** What the friend is: "dragon". */
-  readonly kind: string;
+  /** What the friend is: "dragon"; none when the idea only gave a name. */
+  readonly kind?: string;
   /** The animal group or creature list it came from, when it is in our lists. */
   readonly ingredient?: Ingredient;
   /** The name the child gave it. */
@@ -227,7 +227,7 @@ export function readIdea(text: string, dictionary: Dictionary): Idea {
 
   const heard: string[] = [];
   const words = new Set<string>();
-  const found: { deck: DeckName; group: string; text: string; at: number }[] = [];
+  const found: { deck: DeckName; group: string; text: string; end: number }[] = [];
   const dictionaryFinds: { kind: WordKind; word: string; at: number }[] = [];
   let name: string | undefined;
   let place: Setting | undefined;
@@ -253,7 +253,7 @@ export function readIdea(text: string, dictionary: Dictionary): Idea {
       const run = lower.slice(i, i + length).join(' ');
       const item = findIngredient(run);
       if (item) {
-        found.push({ deck: item.deck, group: item.group, text: item.text, at: i });
+        found.push({ deck: item.deck, group: item.group, text: item.text, end: i + length - 1 });
         heard.push(item.text);
         i += length - 1;
         matched = true;
@@ -292,10 +292,11 @@ export function readIdea(text: string, dictionary: Dictionary): Idea {
     friend = { kind: fromDictionary.word };
     heard.push(fromDictionary.word);
   } else if (name) {
-    friend = { kind: 'friend' };
+    friend = {};
   }
   if (friend) {
-    const at = listed?.at ?? fromDictionary?.at ?? -1;
+    // Where the friend's words end, so "a polar bear who..." reads its clause too.
+    const at = listed?.end ?? fromDictionary?.at ?? -1;
     const about = at >= 0 ? clauseAfter(lower, at, dictionary) : undefined;
     friend = { ...friend, ...(name && { name }), ...(about && { about }) };
   }

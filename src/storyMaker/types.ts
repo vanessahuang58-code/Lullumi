@@ -67,7 +67,11 @@ export interface MadeStory {
 
 /** What one made story used. */
 export interface NotebookEntry {
-  /** Ingredients ("food:pancakes"), places and story parts ("silly:climax:2"). */
+  /**
+   * What the story used: ingredients and names ("food:pancakes", "name:Pip"),
+   * its place ("place:tide-pools") and story parts ("silly/runaway-food",
+   * "silly:climax:2", "day:opening:4").
+   */
   readonly keys: readonly string[];
   /** The plot, climax, solution and ending together: this never comes back. */
   readonly combo: string;

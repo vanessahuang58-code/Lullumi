@@ -19,6 +19,11 @@ describe('blocked words', () => {
     expect(findBlocked('a stupid dragon with a gun')).toEqual(['stupid', 'gun']);
   });
 
+  it('catches a phrase however its words are joined', () => {
+    expect(findBlocked('a dragon who loves blue-waffle')).toContain('blue waffle');
+    expect(removeBlocked('a dragon who loves blue-waffle!').text).toBe('a dragon who loves !');
+  });
+
   it('takes blocked words out, and waits for a word still being typed', () => {
     expect(removeBlocked('a stupid dragon')).toEqual({ text: 'a dragon', removed: ['stupid'] });
     expect(removeBlocked('a dragon with a gu', { finished: false }).removed).toEqual([]);

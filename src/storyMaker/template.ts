@@ -124,6 +124,13 @@ export class Mentions {
     return out;
   }
 
+  /** Mentions where everyone has been met, for titles and questions ("Pip", not "a narwhal named Pip"). */
+  static everyoneMet(): Mentions {
+    const out = new Mentions();
+    for (const slot of mentions) out.named.add(slot);
+    return out;
+  }
+
   has(slot: string): boolean {
     return this.named.has(slot as MentionSlot);
   }
@@ -201,8 +208,3 @@ const plainSlots = {
   fixed: true,
 } as const;
 type PlainSlot = keyof typeof plainSlots;
-
-/** Every slot name a template uses, to check templates in tests. */
-export function slotsIn(template: string): readonly string[] {
-  return [...template.matchAll(slotPattern)].map((m) => m[0]);
-}

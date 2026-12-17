@@ -17,6 +17,9 @@ export type Tone = (typeof tones)[number];
 /** Tones calm enough for a bedtime story. */
 export const calmTones: readonly Tone[] = ['cozy', 'dreamy', 'bittersweet'];
 
+/** Slots a plot can lean on, which an idea can fill. */
+export type LeanSlot = 'friend' | 'food' | 'thing' | 'toy' | 'ride' | 'instrument' | 'helper';
+
 /** How the problem gets solved: never by fighting or running away. */
 export const solutionStyles = ['kindness', 'clever', 'patience', 'together'] as const;
 export type SolutionStyle = (typeof solutionStyles)[number];
@@ -48,9 +51,7 @@ export interface Premise {
   /** Places this plot needs, when it can't happen anywhere. */
   readonly habitats?: readonly Habitat[];
   /** Slots the plot leans on, so an idea that names one picks it more often. */
-  readonly leansOn?: readonly (
-    'friend' | 'food' | 'thing' | 'toy' | 'ride' | 'instrument' | 'helper'
-  )[];
+  readonly leansOn?: readonly LeanSlot[];
 }
 
 /** A question the story asks the child, with two answers that both lead on. */

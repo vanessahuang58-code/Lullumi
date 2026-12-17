@@ -78,6 +78,13 @@ let loading: Promise<Dictionary> | undefined;
  * big (about 2 MB), so it stays out of the app until then.
  */
 export function loadDictionary(): Promise<Dictionary> {
-  loading ??= import('./dictionaryData').then((data) => readDictionary(data.default));
+  loading ??= import('./dictionaryData').then(
+    (data) => readDictionary(data.default),
+    (error: unknown) => {
+      // Try again next time: the network may be back.
+      loading = undefined;
+      throw error;
+    },
+  );
   return loading;
 }
