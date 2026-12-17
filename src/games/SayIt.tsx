@@ -16,6 +16,7 @@ import type { Grade } from './content';
 import { Feedback, GameShell, RoundDone } from './GameShell';
 import type { GameInfo } from './games';
 import { sayRound, saidWord } from './rounds';
+import { usePractice } from './usePractice';
 import { useRound } from './useRound';
 
 /** Where the listener is: off, getting the device's listener ready, or listening. */
@@ -27,7 +28,8 @@ type Mic = 'off' | 'readying' | 'listening';
  */
 export function SayIt({ game, grade }: { readonly game: GameInfo; readonly grade: Grade }) {
   // Reading a word aloud is harder than tapping, so one more try before "Next one".
-  const round = useRound(() => sayRound(grade), { missesBeforeSkip: 3 });
+  const practice = usePractice(grade);
+  const round = useRound(() => sayRound(practice()), { missesBeforeSkip: 3, words: true });
   const word = round.question;
   const [hearing, setHearing] = useState<Hearing | undefined>(undefined);
   const [mic, setMic] = useState<Mic>('off');

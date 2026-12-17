@@ -13,7 +13,7 @@ import {
   Text,
 } from '@reactive/silk-native';
 import { Link } from 'expo-router';
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { StyleSheet } from 'react-native';
 
 import {
@@ -26,11 +26,13 @@ import {
 } from '@/stories/starter';
 import { themes } from '@/theme/themes';
 import { say } from '@/reading/speech';
+import { finishBook, getVocab, meetPage, saveVocab, vocabValues } from '@/reading/vocab';
 import { getWordBank, meetWords, saveWordBank, toggleWord } from '@/reading/wordBank';
 import { Page } from '@/ui/Page';
 
 import type { Book } from './books';
 import { Choices } from './Choices';
+import { HowItFelt } from './HowItFelt';
 import { MovingPicture } from './MovingPicture';
 import { ReadAloudTurn } from './ReadAloudTurn';
 import { ReadingHelpSettings } from './ReadingHelpSettings';
@@ -68,6 +70,7 @@ function BookFlow({ book, night }: { readonly book: Book; readonly night: boolea
   const ctrl = useController();
   const settings = useSuspense(getReaderSettings);
   const bank = useSuspense(getWordBank);
+  const vocab = useSuspense(getVocab);
   const savedWords = new Set(bank.words.map((saved) => saved.word));
   const bookmark = useSuspense(getBookmark, { book: story.id });
   const [hero, setHero] = useState<ReaderSettingsValues>(() => settingsValues(settings));
@@ -81,6 +84,8 @@ function BookFlow({ book, night }: { readonly book: Book; readonly night: boolea
   const [helpWord, setHelpWord] = useState('');
   /** Steps whose page already counted toward the child's word stars this reading. */
   const [metSteps, setMetSteps] = useState<ReadonlySet<number>>(() => new Set());
+  /** Whether this reading reached the end and counted as a finished book. */
+  const [finished, setFinished] = useState(false);
 
   const steps = bookSteps(story);
   // A place saved before the book changed shape may no longer exist: start over then.
@@ -92,6 +97,7 @@ function BookFlow({ book, night }: { readonly book: Book; readonly night: boolea
     setProgress({ picks, keptGoing: restAt >= 0 && from > restAt });
     setReadSteps(new Set());
     setMetSteps(new Set());
+    setFinished(false);
     setPlace({ at: 'step', step: from });
   }
 
@@ -167,21 +173,36 @@ function BookFlow({ book, night }: { readonly book: Book; readonly night: boolea
       setTurnAt(current);
       return;
     }
-    if (target > current) meetSavedWords(current);
+    if (target > current) leavePage(current, target);
     goTo(target);
   }
 
-  /** Counts the child's word stars on a page they read, once per page each reading. */
-  function meetSavedWords(at: number) {
+  /**
+   * Counts the words on a page the child read, once per page each reading: as
+   * word stars met, and as words the games can quiz. Turning to the end
+   * counts the book as finished, once each reading.
+   */
+  function leavePage(at: number, to: number) {
     const step = shown[at];
-    if (step?.kind !== 'page' || metSteps.has(at)) return;
-    setMetSteps(new Set(metSteps).add(at));
-    const words = meetWords(bank.words, pageWords(step.page));
-    if (words !== bank.words) void ctrl.fetch(saveWordBank, words);
+    const finishing = shown[to]?.kind === 'end' && !finished;
+    let met = vocabValues(vocab);
+    if (step?.kind === 'page' && !metSteps.has(at)) {
+      setMetSteps(new Set(metSteps).add(at));
+      const text = pageWords(step.page);
+      const words = meetWords(bank.words, text);
+      if (words !== bank.words) void ctrl.fetch(saveWordBank, words);
+      met = meetPage(met, text);
+    }
+    if (finishing) {
+      setFinished(true);
+      met = finishBook(met);
+    }
+    // One save for both, so the finished book can't overwrite the page's words.
+    if (finishing || met.met !== vocab.met) void ctrl.fetch(saveVocab, met);
   }
 
   function readIt(at: number) {
-    meetSavedWords(at);
+    leavePage(at, at + 1);
     setReadSteps(new Set(readSteps).add(at));
     setTurnAt(undefined);
     if (at + 1 < shown.length) goTo(at + 1);
@@ -241,14 +262,18 @@ function BookFlow({ book, night }: { readonly book: Book; readonly night: boolea
             title={`Goodnight, ${name}.`}
             note={`For grown-ups: ${story.lesson}`}
             onAgain={() => setPlace({ at: 'cover' })}
-          />
+          >
+            <HowItFelt />
+          </Ending>
         ) : (
           <Ending
             icon="🎉"
             title={`Adventure complete, ${name}!`}
             note={`For grown-ups: ${story.lesson}`}
             onAgain={() => setPlace({ at: 'cover' })}
-          />
+          >
+            <HowItFelt />
+          </Ending>
         );
     }
   }
@@ -545,12 +570,15 @@ function Ending({
   title,
   note,
   onAgain,
+  children,
 }: {
   readonly icon: string;
   readonly title: string;
   readonly note: string;
   /** Read the book again from its cover; leave out where that makes no sense. */
   readonly onAgain: (() => void) | undefined;
+  /** Anything asked after the book, above the buttons. */
+  readonly children?: ReactNode;
 }) {
   return (
     <Card padding="5" radius="lg" style={styles.moment}>
@@ -564,6 +592,7 @@ function Ending({
         <Text role="bodySm" tone="secondary" style={styles.center}>
           {note}
         </Text>
+        {children}
         <Inline gap="3" wrap="wrap" justify="center">
           {onAgain ? (
             <Button tone="accent" variant="soft" size="lg" onPress={onAgain}>

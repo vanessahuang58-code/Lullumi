@@ -9,6 +9,7 @@ import { MeaningMatch } from '@/games/MeaningMatch';
 import { SayIt } from '@/games/SayIt';
 import { SentenceBuilder } from '@/games/SentenceBuilder';
 import { SoundPop } from '@/games/SoundPop';
+import { WordCatch } from '@/games/WordCatch';
 import { Page } from '@/ui/Page';
 import { Waiting } from '@/ui/Waiting';
 import { useHydrated } from '@/ui/useHydrated';
@@ -39,6 +40,8 @@ function Game({ game }: { readonly game: GameInfo }) {
   const { grade } = useSuspense(getArcade);
   // A new grade starts a fresh round.
   switch (game.id) {
+    case 'word-catch':
+      return <WordCatch key={grade} game={game} grade={grade} />;
     case 'sound-pop':
       return <SoundPop key={grade} game={game} grade={grade} />;
     case 'say-it':
