@@ -176,7 +176,7 @@ export default {
     },
     {
       afterPage: 12,
-      ask: 'What should the three friends play in the twilight: a game, or making star pictures?',
+      ask: 'What should {name} and the friends play in the twilight: a game, or star pictures?',
       options: [
         {
           icon: '🎲',
