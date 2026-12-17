@@ -26,7 +26,7 @@ const step1: PageTexts = [
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
   '{name} sleeps over at the windmill. “Bedtime,” says Grandma.',
-  '“The moon is rock,” says Grandma. “Cheese!” says Cheddar.',
+  '“The moon is rock,” says Grandma. “Cheese!” says Cheddar. Grandma can’t whisper. Her whisper is LOUD!',
   '“Why do you think it’s cheese?” asks {name}.',
   '“I’ll tell you,” says Grandma. “I’ll tell it!” says Cheddar.',
   'When Cheddar was tiny, he could not sleep.',
@@ -40,12 +40,12 @@ const step2: PageTexts = [
   'Grandma gives them seed cake. Cheddar loves it.',
   '“Rock.” “Cheese.” They both laugh.',
   'Grandma tucks in {name} and Cheddar.',
-  '“Cheese,” whispers Cheddar. “Rock,” whispers Grandma. Goodnight!',
+  '“Cheese,” whispers Cheddar. “Rock,” whispers Grandma. Goodnight! An owl outside hoots back!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
 const step3: PageTexts = [
-  '{name} is sleeping over at the old windmill. “Bedtime, mice and guests,” says Grandma. “Not until you say it,” says Cheddar. “Say what?” “That the moon is cheese.”',
+  '{name} is sleeping over at the old windmill. “Bedtime, mice and guests,” says Grandma. “Not until you say it,” says Cheddar. “Say what?” “That the moon is cheese.” (Grandma has one problem: she cannot whisper. Her whisper is louder than most mice shouting.)',
   '“The moon is rock,” says Grandma. “Cheese,” says Cheddar. “Rock.” “Cheese.” “ROCK.” “CHEESE!” Outside the window, the moon comes up, big and yellow.',
   '{name} giggles. “Cheddar, how did you ever start thinking the moon was cheese?” Grandma’s eyes twinkle. “Ooh, I know that story.”',
   '“I’ll tell it,” says Cheddar. “You were a baby,” says Grandma. “You don’t remember.” “I remember everything.” “Then what color was your blanket?” Cheddar is quiet. Grandma tells it.',
@@ -58,14 +58,14 @@ const step3: PageTexts = [
   'Grandma opens an old trunk and takes out Grandpa’s telescope, made from a paper tube and a drop of dew. “He’d want you to have this.”',
   'They take turns looking at the moon. It is covered in round holes. “Holes!” cries Cheddar. “Holey cheese!” Grandma laughs. “I never said it wasn’t holey.”',
   'Grandma brings out a seed cake with berries on top. “Mice like seeds and berries best, you know.” Cheddar eats three slices. “Don’t tell anyone,” he says.',
-  '“You know,” says Grandma, “we don’t have to agree to love each other.” Cheddar thinks. “Rock,” he says, very softly. Then: “Cheese.” And they both laugh.',
+  '“You know,” says Grandma, “we don’t have to agree to love each other.” Cheddar thinks. “Rock,” he says, very softly. Then: “Cheese.” And they both laugh. “SHH,” whispers Grandma, so loudly that the curtains flutter.',
   'Grandma tucks {name} and Cheddar into the cozy bed by the round window. “Say it, Grandma,” whispers Cheddar. “The moon is… very beautiful.” “That’s not cheese.” “It’s close.”',
-  '“Cheese,” whispers Cheddar. “Rock,” whispers Grandma. The moon glows over the windmill like a big round cheese, or a big round rock. Goodnight, {name}.',
+  '“Cheese,” whispers Cheddar. “Rock,” whispers Grandma. The moon glows over the windmill like a big round cheese, or a big round rock. Outside, an owl hoots back. Grandma’s whispers carry a very long way. Goodnight, {name}.',
 ];
 
 /** Ages 4-5 challenging, ages 6-7 harder and ages 8-9 simple. */
 const step4: PageTexts = [
-  '{name} is sleeping over at the old windmill, where Cheddar the mouse lives with his grandma. “Bedtime, mice and guests,” says Grandma. “Not until you say it,” says Cheddar. “Say what?” “That the moon is cheese.”',
+  '{name} is sleeping over at the old windmill, where Cheddar the mouse lives with his grandma. “Bedtime, mice and guests,” says Grandma. “Not until you say it,” says Cheddar. “Say what?” “That the moon is cheese.” (Grandma has one problem: she cannot whisper. Her whisper is louder than most mice shouting.)',
   '“The moon is rock,” says Grandma, fluffing a pillow. “Cheese,” says Cheddar. “Rock.” “Cheese.” “ROCK.” “CHEESE!” Outside the little round window, the moon comes up, big and yellow, as if it wants to hear who wins.',
   '{name} giggles. “Cheddar, how did you ever start thinking the moon was made of cheese?” Grandma’s eyes begin to twinkle. “Ooh,” she says. “I know that story.”',
   '“I’ll tell it,” says Cheddar. “You were a baby,” says Grandma. “You don’t remember.” “I remember everything.” “Then what color was your blanket?” Cheddar opens his mouth. Then he closes it. Grandma tells the story.',
@@ -78,14 +78,14 @@ const step4: PageTexts = [
   'Grandma opens an old wooden trunk and lifts out Grandpa’s telescope. He made it himself, from a paper tube and one perfect drop of morning dew. “He would want you to have this, Cheddar.”',
   'They take turns peeking at the moon. Up close, it is covered in round dips and holes. “Holes!” cries Cheddar. “Look, Grandma! Holey cheese!” Grandma laughs her crinkly laugh. “Well, I never said it wasn’t holey.”',
   'Grandma brings out a seed cake with berries on top. “Mice like seeds and berries best, you know,” she says. “Much more than cheese.” Cheddar eats three slices and licks his whiskers. “Don’t tell anyone,” he whispers.',
-  '“You know,” says Grandma, “we don’t have to agree about everything to love each other.” Cheddar thinks about that. “Rock,” he says, very softly, to be kind. Then, even more softly: “Cheese.” And they both laugh until they snort.',
+  '“You know,” says Grandma, “we don’t have to agree about everything to love each other.” Cheddar thinks about that. “Rock,” he says, very softly, to be kind. Then, even more softly: “Cheese.” And they both laugh until they snort. “SHH,” whispers Grandma, so loudly that the curtains flutter.',
   'Grandma tucks {name} and Cheddar into the cozy bed by the round window and pulls up the patchwork quilt. “Say it, Grandma,” whispers Cheddar. Grandma looks out at the moon. “The moon is… very, very beautiful.” “That’s not cheese.” “It’s close.”',
-  '“Cheese,” whispers Cheddar, with his eyes closed. “Rock,” whispers Grandma, kissing his ears. The moon glows over the old windmill like a big round cheese, or a big round rock, or a little of both. Goodnight, {name}.',
+  '“Cheese,” whispers Cheddar, with his eyes closed. “Rock,” whispers Grandma, kissing his ears. The moon glows over the old windmill like a big round cheese, or a big round rock, or a little of both. Outside, an owl hoots back. Grandma’s whispers carry a very long way. Goodnight, {name}.',
 ];
 
 /** Ages 6-7 challenging and ages 8-9 harder. */
 const step5: PageTexts = [
-  '{name} is sleeping over at the old windmill at the edge of the wheat field, where Cheddar the mouse lives with his grandma. “Bedtime, mice and guests,” says Grandma, clapping her paws. “Not until you say it,” says Cheddar, folding his arms. “Say what?” “That the moon is cheese.”',
+  '{name} is sleeping over at the old windmill at the edge of the wheat field, where Cheddar the mouse lives with his grandma. “Bedtime, mice and guests,” says Grandma, clapping her paws. “Not until you say it,” says Cheddar, folding his arms. “Say what?” “That the moon is cheese.” (Grandma has one problem: she cannot whisper. Her whisper is louder than most mice shouting.)',
   '“The moon is rock,” says Grandma, fluffing a pillow. “Cheese,” says Cheddar. “Rock.” “Cheese.” “ROCK.” “CHEESE!” Outside the little round window, the moon slowly comes up over the fields, big and yellow, as if it wants to hear who wins this time.',
   '{name} giggles into the pillow. “Cheddar, how did you ever start thinking that the moon was made of cheese?” Grandma’s eyes begin to twinkle behind her spectacles. “Ooh,” she says, settling into her rocking chair. “I know that story.”',
   '“I’ll tell it,” says Cheddar. “You were only a baby,” says Grandma. “You don’t remember.” “I remember everything.” “Then what color was your blanket?” Cheddar opens his mouth. Then he closes it again. Grandma rocks, and tells the story.',
@@ -98,14 +98,14 @@ const step5: PageTexts = [
   'Grandma opens an old wooden trunk at the foot of the bed and carefully lifts out Grandpa’s telescope. He made it himself, from a paper tube, a bit of string and one perfect drop of morning dew for the glass. “He would want you to have this, Cheddar.”',
   'They take turns peeking at the moon through Grandpa’s telescope. Up close, it is covered all over in round dips and holes. “Holes!” cries Cheddar. “Look, Grandma! Holey cheese!” Grandma laughs her crinkly, rustly laugh. “Well, I never said it wasn’t holey.”',
   'Grandma brings out a seed cake with berries on top. “Mice like seeds and berries best, you know,” she says. “Much more than cheese. Scientists say so.” Cheddar eats three slices and licks every crumb off his whiskers. “Don’t tell anyone,” he whispers to {name}.',
-  '“You know,” says Grandma, “we don’t have to agree about everything to love each other very much.” Cheddar thinks about that for a while. “Rock,” he says, very softly, just to be kind. Then, even more softly: “Cheese.” And they both laugh until they snort.',
+  '“You know,” says Grandma, “we don’t have to agree about everything to love each other very much.” Cheddar thinks about that for a while. “Rock,” he says, very softly, just to be kind. Then, even more softly: “Cheese.” And they both laugh until they snort. “SHH,” whispers Grandma, so loudly that the curtains flutter.',
   'Grandma tucks {name} and Cheddar into the cozy bed by the round window and pulls the patchwork quilt up to their chins. “Say it, Grandma,” whispers Cheddar. Grandma looks out at the moon for a long moment. “The moon is… very, very beautiful.” “That’s not cheese.” “It’s close.”',
-  '“Cheese,” whispers Cheddar, with his eyes already closed. “Rock,” whispers Grandma, and kisses him between the ears. The moon glows over the old windmill like a big round cheese, or a big round rock, or maybe a little bit of both. Goodnight, {name}.',
+  '“Cheese,” whispers Cheddar, with his eyes already closed. “Rock,” whispers Grandma, and kisses him between the ears. The moon glows over the old windmill like a big round cheese, or a big round rock, or maybe a little bit of both. Outside, an owl hoots back. Grandma’s whispers carry a very long way. Goodnight, {name}.',
 ];
 
 /** Ages 8-9 challenging. */
 const step6: PageTexts = [
-  '{name} is sleeping over at the old windmill at the edge of the wheat field, where Cheddar the mouse lives with his grandma, three hundred dried peas and a great many opinions. “Bedtime, mice and guests,” says Grandma, clapping her paws. “Not until you say it,” says Cheddar, folding his arms. “Say what?” “That the moon is cheese.”',
+  '{name} is sleeping over at the old windmill at the edge of the wheat field, where Cheddar the mouse lives with his grandma, three hundred dried peas and a great many opinions. “Bedtime, mice and guests,” says Grandma, clapping her paws. “Not until you say it,” says Cheddar, folding his arms. “Say what?” “That the moon is cheese.” (Grandma has one problem: she cannot whisper. Her whisper is louder than most mice shouting.)',
   '“The moon is rock,” says Grandma, fluffing a pillow without looking up. “Cheese,” says Cheddar. “Rock.” “Cheese.” “ROCK.” “CHEESE!” Outside the little round window, the moon slowly lifts itself over the fields, big and yellow, as if it would quite like to know who wins this time.',
   '{name} giggles into the pillow. “Cheddar, how did you ever start thinking that the moon was made of cheese?” Grandma’s eyes begin to twinkle behind her tiny spectacles. “Ooh,” she says, settling into her creaky rocking chair. “Now that is a story I know very well.”',
   '“I’ll tell it,” says Cheddar quickly. “You were only a baby,” says Grandma. “You don’t remember.” “I remember everything.” “Then what color was your blanket?” Cheddar opens his mouth. Then he closes it again, and his ears go pink. Grandma rocks, creak, creak, and tells the story.',
@@ -118,9 +118,9 @@ const step6: PageTexts = [
   'Grandma opens the old wooden trunk at the foot of the bed and carefully lifts out Grandpa’s telescope. He made it himself, from a paper tube, a bit of string and one perfect drop of morning dew for the glass, and he polished it every night. “He would want you to have this, Cheddar.”',
   'They take turns peeking at the moon through Grandpa’s telescope. Up close, it is covered all over in round dips and holes and bumpy craters. “Holes!” cries Cheddar, bouncing on the bed. “Look, Grandma! Holey cheese!” Grandma laughs her crinkly, rustly, paper-bag laugh. “Well, I never said it wasn’t holey.”',
   'Grandma brings out a seed cake with sticky berries on top. “Mice like seeds and berries best, you know,” she says. “Much more than cheese. Scientists say so.” Cheddar eats three slices and carefully licks every last crumb off his whiskers. “Don’t tell anyone,” he whispers to {name}. “It would ruin my reputation.”',
-  '“You know,” says Grandma, “we don’t have to agree about everything to love each other very, very much.” Cheddar thinks about that for a while, the way you think about a puzzle. “Rock,” he says, very softly, just to be kind. Then, even more softly: “Cheese.” And they both laugh until they snort.',
+  '“You know,” says Grandma, “we don’t have to agree about everything to love each other very, very much.” Cheddar thinks about that for a while, the way you think about a puzzle. “Rock,” he says, very softly, just to be kind. Then, even more softly: “Cheese.” And they both laugh until they snort. “SHH,” whispers Grandma, so loudly that the curtains flutter.',
   'Grandma tucks {name} and Cheddar into the cozy bed by the round window and pulls the patchwork quilt right up to their chins. “Say it, Grandma,” whispers Cheddar. Grandma looks out at the moon for a long, quiet moment. “The moon is… very, very beautiful.” “That’s not cheese.” “It’s close.”',
-  '“Cheese,” whispers Cheddar, with his eyes already closed. “Rock,” whispers Grandma, and kisses him softly between the ears. The moon glows over the old windmill like a big round cheese, or a big round rock, or maybe, just maybe, a little bit of both. Goodnight, {name}.',
+  '“Cheese,” whispers Cheddar, with his eyes already closed. “Rock,” whispers Grandma, and kisses him softly between the ears. The moon glows over the old windmill like a big round cheese, or a big round rock, or maybe, just maybe, a little bit of both. Outside, an owl hoots back. Grandma’s whispers carry a very long way. Goodnight, {name}.',
 ];
 
 export default {

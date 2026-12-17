@@ -46,11 +46,11 @@ const step2: PageTexts = [
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
 const step3: PageTexts = [
   'It is the last night of the Firefly Fair in Starlight Meadow. There are lanterns and music and a swing that hangs from the moon. Luna the star pup loves it more than anything.',
-  '“Five more minutes, then it’s bedtime,” says Dream the bunny. Luna’s tummy goes tight and fluttery. Endings are the hardest thing of all for Luna.',
-  'Five more minutes. Five rides on the moon swing, whoosh, up to the stars and back. “Just one more!” says Luna.',
-  'Four more minutes. Four paper lanterns float up into the sky like little moons. “Just one more!” says Luna.',
-  'Three more minutes. Three silly songs with Barnaby the bear, who falls asleep in the middle of the third one. “Just one more!” says Luna.',
-  'Two more minutes. Two great big hugs for everyone. “Just one more!” says Luna, and squeezes tight.',
+  '“Five more minutes, then it’s bedtime,” says Dream the bunny. Luna’s tummy goes tight and fluttery. Endings are the hardest thing of all for Luna. Dream loves a plan, and she has a little silver bell to tell everyone what the plan is. Ding!',
+  'Five more minutes. Five rides on the moon swing, whoosh, up to the stars and back. “Just one more!” says Luna. Ding! goes Dream’s bell.',
+  'Four more minutes. Four paper lanterns float up into the sky like little moons. “Just one more!” says Luna. Ding! goes Dream’s bell.',
+  'Three more minutes. Three silly songs with Barnaby the bear, who falls asleep in the middle of the third one. “Just one more!” says Luna. Ding! goes Dream’s bell.',
+  'Two more minutes. Two great big hugs for everyone. “Just one more!” says Luna, and squeezes tight. Ding! goes Dream’s bell.',
   'One more minute. The music stops. The lanterns go dim. “NO!” cries Luna. “I don’t want it to end!” And a big, sad howl comes out.',
   'Mochi the panda sits down beside her, calm as a cloud. “Breathe with me,” says Mochi. “Smell the flower. Blow out the candle.” Luna breathes. In. Out.',
   '“When fun things end,” says Luna quietly, “it feels like they’re gone forever. Like they never even happened.”',
@@ -60,17 +60,17 @@ const step3: PageTexts = [
   'Then Luna hums her sleepy hum and joins the stars into a picture of the fair: a swing, a lantern and all her friends. Now it’s in the sky, too.',
   '“Every goodnight is really a see-you-tomorrow,” says Dream. “And tomorrow, there are pancakes.” Luna’s tail gives a little wag.',
   'Just then, a tiny firefly starts to cry. “I don’t want the fair to end!” Luna smiles. “I know,” she says. “Want to learn the pocket trick?”',
-  'Then Luna leads the countdown, soft and slow. “Three stars. Two yawns. One hug. See you tomorrow.” Goodnight, {name}.',
+  'Then Luna leads the countdown, soft and slow. “Three stars. Two yawns. One hug. See you tomorrow.” Dream lets Luna ring the little bell. Ding, very softly. Goodnight, {name}.',
 ];
 
 /** Ages 4-5 challenging, ages 6-7 harder and ages 8-9 simple. */
 const step4: PageTexts = [
   'It is the very last night of the Firefly Fair in Starlight Meadow. There are paper lanterns, fiddle music, honey cakes and a swing that hangs all the way down from the moon. Luna the star pup loves it more than anything in the world.',
-  '“Five more minutes, then it’s bedtime,” says Dream the bunny gently. Luna’s tummy goes tight and fluttery, like it’s full of moths. Endings are the very hardest thing of all for Luna.',
-  'Five more minutes. Five rides on the moon swing: whoosh, up to the stars, and whoosh, back down again. “Just one more!” says Luna.',
-  'Four more minutes. Four paper lanterns float up into the sky like little glowing moons, getting smaller and smaller. “Just one more!” says Luna.',
-  'Three more minutes. Three silly songs with Barnaby the bear, who yawns through the first, mumbles through the second, and snores right through the third. “Just one more!” says Luna.',
-  'Two more minutes. Two great big hugs for every single friend. “Just one more!” says Luna, and squeezes extra tight.',
+  '“Five more minutes, then it’s bedtime,” says Dream the bunny gently. Luna’s tummy goes tight and fluttery, like it’s full of moths. Endings are the very hardest thing of all for Luna. Dream loves a plan, and she has a little silver bell to tell everyone what the plan is. Ding!',
+  'Five more minutes. Five rides on the moon swing: whoosh, up to the stars, and whoosh, back down again. “Just one more!” says Luna. Ding! goes Dream’s bell.',
+  'Four more minutes. Four paper lanterns float up into the sky like little glowing moons, getting smaller and smaller. “Just one more!” says Luna. Ding! goes Dream’s bell.',
+  'Three more minutes. Three silly songs with Barnaby the bear, who yawns through the first, mumbles through the second, and snores right through the third. “Just one more!” says Luna. Ding! goes Dream’s bell.',
+  'Two more minutes. Two great big hugs for every single friend. “Just one more!” says Luna, and squeezes extra tight. Ding! goes Dream’s bell.',
   'One more minute. The fiddle stops. The lanterns go dim. “NO!” cries Luna. “I don’t want it to end!” And a big, sad, wobbly howl comes out before she can stop it.',
   'Mochi the panda sits down beside her, calm as a cloud. “Breathe with me,” says Mochi. “Smell the flower,” and they breathe in slowly. “Blow out the candle,” and they breathe out slowly. In. Out. In. Out.',
   '“When fun things end,” says Luna in a small voice, “it feels like they’re gone forever. Like they disappear, and never even happened at all.”',
@@ -80,17 +80,17 @@ const step4: PageTexts = [
   'Then Luna hums her sleepy little hum and joins the stars, one by one, into a picture of the whole fair: a swing, a lantern, and all her friends holding paws. Now the fair is in the sky, too.',
   '“You know what?” says Dream. “Every goodnight is really a see-you-tomorrow. And tomorrow, there are pancakes.” Luna’s tail gives a little wag, all by itself.',
   'Just then, a tiny firefly starts to cry. “I don’t want the fair to end!” Luna smiles a soft smile. “I know just how you feel,” she says. “Do you want to learn the pocket trick?”',
-  'Then Luna leads the countdown, soft and slow, for everyone. “Three twinkly stars. Two big yawns. One goodnight hug. See you tomorrow.” Goodnight, {name}.',
+  'Then Luna leads the countdown, soft and slow, for everyone. “Three twinkly stars. Two big yawns. One goodnight hug. See you tomorrow.” Dream lets Luna ring the little bell. Ding, very softly. Goodnight, {name}.',
 ];
 
 /** Ages 6-7 challenging and ages 8-9 harder. */
 const step5: PageTexts = [
   'It is the very last night of the Firefly Fair in Starlight Meadow. There are paper lanterns, fiddle music, sticky honey cakes and a swing that hangs all the way down from the moon. Luna the star pup loves it more than anything else in the whole world.',
-  '“Five more minutes, then it’s bedtime,” says Dream the bunny gently. Luna’s tummy goes tight and fluttery, like it’s full of moths. Endings are the very hardest thing of all for Luna, even harder than waiting.',
-  'Five more minutes. Five rides on the moon swing: whoosh, up and up to the stars, and whoosh, all the way back down again, with her ears flying out behind. “Just one more!” says Luna.',
-  'Four more minutes. Four paper lanterns float up into the sky like little glowing moons, getting smaller and smaller and smaller. “Just one more!” says Luna.',
-  'Three more minutes. Three silly songs with Barnaby the bear, who yawns through the first one, mumbles through the second one, and snores right through the third. “Just one more!” says Luna.',
-  'Two more minutes. Two great big hugs for every single friend at the fair. “Just one more!” says Luna, and squeezes extra, extra tight.',
+  '“Five more minutes, then it’s bedtime,” says Dream the bunny gently. Luna’s tummy goes tight and fluttery, like it’s full of moths. Endings are the very hardest thing of all for Luna, even harder than waiting. Dream loves a plan, and she has a little silver bell to tell everyone what the plan is. Ding!',
+  'Five more minutes. Five rides on the moon swing: whoosh, up and up to the stars, and whoosh, all the way back down again, with her ears flying out behind. “Just one more!” says Luna. Ding! goes Dream’s bell.',
+  'Four more minutes. Four paper lanterns float up into the sky like little glowing moons, getting smaller and smaller and smaller. “Just one more!” says Luna. Ding! goes Dream’s bell.',
+  'Three more minutes. Three silly songs with Barnaby the bear, who yawns through the first one, mumbles through the second one, and snores right through the third. “Just one more!” says Luna. Ding! goes Dream’s bell.',
+  'Two more minutes. Two great big hugs for every single friend at the fair. “Just one more!” says Luna, and squeezes extra, extra tight. Ding! goes Dream’s bell.',
   'One more minute. The fiddle stops. The lanterns go dim, one after another. “NO!” cries Luna. “I don’t want it to end!” And a big, sad, wobbly howl comes out of her before she can stop it.',
   'Mochi the panda sits down beside her, calm as a cloud. “Breathe with me,” says Mochi. “Smell the flower,” and they breathe in slowly through their noses. “Blow out the candle,” and they breathe out slowly. In. Out. In. Out.',
   '“When fun things end,” says Luna in a small voice, “it feels like they’re gone forever. Like they just disappear, and never even happened at all.”',
@@ -100,17 +100,17 @@ const step5: PageTexts = [
   'Then Luna hums her sleepy little hum and joins the stars, one by one, into a picture of the whole fair: a swing, a lantern, and all her friends holding paws. Now the fair is up in the sky, too, where everyone can see it.',
   '“You know what?” says Dream. “Every goodnight is really a see-you-tomorrow, wearing pajamas. And tomorrow, there are pancakes.” Luna’s tail gives a little wag, all by itself.',
   'Just then, a tiny firefly starts to cry. “I don’t want the fair to end!” Luna smiles a soft smile and bends down. “I know just how you feel,” she says. “Do you want to learn the pocket trick?”',
-  'Then Luna leads the countdown, soft and slow, for everyone in the meadow. “Three twinkly stars. Two big yawns. One goodnight hug. See you tomorrow.” Goodnight, {name}.',
+  'Then Luna leads the countdown, soft and slow, for everyone in the meadow. “Three twinkly stars. Two big yawns. One goodnight hug. See you tomorrow.” Dream lets Luna ring the little bell. Ding, very softly. Goodnight, {name}.',
 ];
 
 /** Ages 8-9 challenging. */
 const step6: PageTexts = [
   'It is the very last night of the Firefly Fair in Starlight Meadow. There are paper lanterns strung between the trees, fiddle music, sticky honey cakes, a pond full of floating candles, and a swing that hangs all the way down from the moon. Luna the star pup loves it more than anything else in the whole world.',
-  '“Five more minutes, then it’s bedtime,” says Dream the bunny gently. Luna’s tummy goes tight and fluttery, as if it’s full of moths bumping into each other. Endings are the very hardest thing of all for Luna, even harder than waiting, even harder than being brave.',
-  'Five more minutes. Five rides on the moon swing: whoosh, up and up and up to the stars, close enough to say hello, and whoosh, all the way back down again, with her ears flying out behind her. “Just one more!” says Luna.',
-  'Four more minutes. Four paper lanterns float up into the sky like little glowing moons, getting smaller and smaller and smaller until they are only freckles of light. “Just one more!” says Luna.',
-  'Three more minutes. Three silly songs with Barnaby the bear, who yawns all the way through the first one, mumbles the words to the second one, and snores right through the third. “Just one more!” says Luna.',
-  'Two more minutes. Two great big hugs for every single friend at the fair, even the shy ones. “Just one more!” says Luna, and squeezes extra, extra tight, as if hugging hard enough could stop the clock.',
+  '“Five more minutes, then it’s bedtime,” says Dream the bunny gently. Luna’s tummy goes tight and fluttery, as if it’s full of moths bumping into each other. Endings are the very hardest thing of all for Luna, even harder than waiting, even harder than being brave. Dream loves a plan, and she has a little silver bell to tell everyone what the plan is. Ding!',
+  'Five more minutes. Five rides on the moon swing: whoosh, up and up and up to the stars, close enough to say hello, and whoosh, all the way back down again, with her ears flying out behind her. “Just one more!” says Luna. Ding! goes Dream’s bell.',
+  'Four more minutes. Four paper lanterns float up into the sky like little glowing moons, getting smaller and smaller and smaller until they are only freckles of light. “Just one more!” says Luna. Ding! goes Dream’s bell.',
+  'Three more minutes. Three silly songs with Barnaby the bear, who yawns all the way through the first one, mumbles the words to the second one, and snores right through the third. “Just one more!” says Luna. Ding! goes Dream’s bell.',
+  'Two more minutes. Two great big hugs for every single friend at the fair, even the shy ones. “Just one more!” says Luna, and squeezes extra, extra tight, as if hugging hard enough could stop the clock. Ding! goes Dream’s bell.',
   'One more minute. The fiddle stops. The lanterns go dim, one after another, like a row of tired eyes closing. “NO!” cries Luna. “I don’t want it to end!” And a big, sad, wobbly howl comes out of her before she can stop it.',
   'Mochi the panda sits down beside her in the grass, calm as a cloud. She doesn’t say “Don’t be sad.” She says, “Breathe with me. Smell the flower,” and they breathe in slowly through their noses. “Blow out the candle,” and they breathe out slowly. In. Out. In. Out.',
   '“When fun things end,” says Luna in a very small voice, “it feels like they’re gone forever. Like they just disappear, poof, and never even happened at all. And I can’t get them back.”',
@@ -120,7 +120,7 @@ const step6: PageTexts = [
   'Then Luna hums her sleepy little hum and joins the stars, one by one, into a picture of the whole fair: a swing, a lantern, and all her friends holding paws in a long, wiggly line. Now the fair is up in the sky, too, where anyone can see it.',
   '“You know what?” says Dream, snuggling close. “Every goodnight is really just a see-you-tomorrow, wearing pajamas. And tomorrow, there are pancakes. With blueberries.” Luna’s tail gives a little wag, all by itself, without asking her first.',
   'Just then, a tiny firefly by the pond starts to cry. “I don’t want the fair to end!” Luna smiles a soft smile and bends down close. “I know exactly how you feel,” she says. “It’s the hardest thing. Do you want to learn the pocket trick?”',
-  'Then Luna leads the countdown, soft and slow, for everyone in the meadow, and this time it doesn’t feel like an ending at all. “Three twinkly stars. Two big yawns. One goodnight hug. See you tomorrow.” Goodnight, {name}.',
+  'Then Luna leads the countdown, soft and slow, for everyone in the meadow, and this time it doesn’t feel like an ending at all. “Three twinkly stars. Two big yawns. One goodnight hug. See you tomorrow.” Dream lets Luna ring the little bell. Ding, very softly. Goodnight, {name}.',
 ];
 
 export default {
