@@ -142,7 +142,8 @@ export default {
   source: { tale: 'The Thief and the Innkeeper', origin: 'Aesop’s Fables (Townsend no. 193)' },
   blurb:
     'A very vain velvet coat tells how a yawning stoat claimed he would turn into the Great Tickle-Wolf, and how {name} spotted the peek that gave the whole trick away.',
-  lesson: 'Don’t believe every story you hear, especially from someone who wants something from you.',
+  lesson:
+    'Don’t believe every story you hear, especially from someone who wants something from you.',
   artStyle:
     'Warm, cosy linocut-and-gouache picture-book art with chunky carved outlines, soft printed textures and a glowing lamplit palette of plum, honey gold, ember orange, oatmeal and midnight blue, with an enormous pale moon always in a window or over the road. The Lantern and Ladle Inn is a crooked timber inn with a ladle-shaped sign, a big hearth, a bubbling soup pot and a pantry door. Bellisande the coat is a long plum velvet frock coat with gold braid on the cuffs and twelve brass buttons shaped like little crescent moons; when she speaks, her buttons glint and her collar perks up like eyebrows. Mr Ganderly is a round, soft badger with a dusting of flour on his nose and a striped apron under the coat; when scared he wears a tin colander on his head. The stoat is long and very thin, with a pointy face, a sly half-smile and a grey cloak covered in holes; after the ending his cloak is neatly patched and fastened with one brass moon button. Visual gags: a tiny tally of admirers chalked by the hearth, the stoat peeking with one eye mid-yawn, sleeves dragging like tails.',
   scenes: [
