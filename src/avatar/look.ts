@@ -35,7 +35,10 @@ export interface LookValues {
   readonly bottomColor: number;
   readonly shoes: number;
   readonly shoeColor: number;
-  /** Worn accessories, at most one in each place. */
+  /**
+   * Worn accessories, at most one in each place, never one the kid's painting
+   * already wears (`AvatarLook.process` and `switchKid` keep it so).
+   */
   readonly accessories: readonly number[];
   readonly companion: number;
 }

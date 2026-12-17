@@ -7,7 +7,7 @@ import { kidPlace, stage, stageSize } from './art';
 import { Companion, type Trick } from './Companion';
 import { Hero } from './Hero';
 import type { LookValues } from './look';
-import { companionLabel, companions, kids } from './options';
+import { companionLabel, companions, kidInfo } from './options';
 
 /**
  * The kid and their companion standing on the moonlit pedestal, scaled to
@@ -27,7 +27,7 @@ export function Stage({
   const scale = Math.min(height / stageSize.h, maxWidth / stageSize.w);
   const place = kidPlace[look.kid];
   const companion = companions[look.companion];
-  const label = `Your character, the ${kids.find((k) => k.id === look.kid)?.name.toLowerCase()} look${
+  const label = `Your character, the ${kidInfo(look.kid).name.toLowerCase()} look${
     companion ? `, with ${companionLabel(companion)}` : ''
   }`;
 

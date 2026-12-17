@@ -1,4 +1,4 @@
-import { useController, useLoading, useSuspense } from '@data-client/react';
+import { useController, useSuspense } from '@data-client/react';
 import {
   a11yState,
   Button,
@@ -32,6 +32,7 @@ import { brand } from '@/theme/palette';
 import { Page } from '@/ui/Page';
 import { ChoiceChips } from '@/ui/ChoiceChips';
 import { Loaded } from '@/ui/Loaded';
+import { useSubmit } from '@/ui/useSubmit';
 
 type Step = 'who' | 'kid' | 'check' | 'child' | 'goals' | 'handover';
 
@@ -70,7 +71,7 @@ function Setup() {
   const reader = useSuspense(getReaderSettings);
   const name = family.name.trim();
 
-  const [finish, saving] = useLoading(async () => {
+  const [finish, saving] = useSubmit(async () => {
     await Promise.all([
       ctrl.fetch(saveFamilyProfile, family),
       // The books call the child by name and pitch the words to their age.

@@ -1,4 +1,4 @@
-import { useController, useLoading, useSuspense } from '@data-client/react';
+import { useController, useSuspense } from '@data-client/react';
 import { a11yState, Pressable, Text } from '@reactive/silk-native';
 import { Image } from 'expo-image';
 import { Stack as Screen, useRouter } from 'expo-router';
@@ -42,6 +42,7 @@ import {
 } from '@/avatar/swatches';
 import { storybook } from '@/theme/palette';
 import { Loaded } from '@/ui/Loaded';
+import { useSubmit } from '@/ui/useSubmit';
 
 /** Wider than this, the stage stands beside the choices; narrower, above them. */
 const sideBySide = 760;
@@ -75,7 +76,7 @@ function Builder() {
     (value: LookValues[K]) =>
       setLook((l) => ({ ...l, [key]: value }));
 
-  const [done, saving] = useLoading(async () => {
+  const [done, saving] = useSubmit(async () => {
     await ctrl.fetch(saveAvatarLook, look);
     router.replace('/');
   });

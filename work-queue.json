@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "n": 1,
+      "title": "Split the character builder's tall sprite sheets for iPhone",
+      "brief": "The character builder (PR 19, src/avatar/*) draws each painted kid from one sprite sheet about 640×12000 px (assets/avatar/girl.webp, boy.webp, boy2.webp), ~800 KB each and ~32 MB decoded, and every recolour layer (skin, hair, eyes, garments in assets/avatar/garments/*.png) is cropped from a full-height sheet with an overflow-hidden View (src/avatar/Crop.tsx). Problems: sheets taller than 8192 px exceed many mobile GPU texture limits (iPhone is the second platform), the whole sheet downloads before the kid shows, switching kid pulls another sheet with a blank flash, and expo-image's web tintColor filter runs over the full sheet. Fix: have the generators (scripts/avatar/garments.py, the sprite cutter) write one small image per layer variant (or per-layer sheets sized to the layer box), load only the picked ones, and prefetch the other kids' base paintings while the builder is open. Also consider: blink animating height (src/avatar/Hero.tsx) → transform; OptionRow measuring each row separately; companion remount on trick taps (key change in Companion.tsx). Check on an iPhone afterwards.",
+      "state": "queued",
+      "waits": [],
+      "priority": "normal",
+      "repo": "vanessahuang58-code/Lullumi",
+      "source": "PR 19 simplify review (efficiency)"
+    }
+  ],
+  "lastN": 0
+}
