@@ -36,7 +36,7 @@ const step2: PageTexts = [
   'Down below, Barnaby and Gumdrop are sad. “Nova doesn’t like us.”',
   '{name} goes to the roof. “Nova, can I sit next to you?”',
   'Nova blinks. “Nobody ever asked me before. Thank you!”',
-  '{name} has an idea. They make a sign: ASK FIRST!',
+  '{name} has an idea. {name} and Nova make a sign: ASK FIRST!',
   'Barnaby asks, “Can I hug you?” “Not now,” says Nova. “Okay!” says Barnaby.',
   'Gumdrop learns the cat slow blink. It means “I like you.”',
   'New rule: always ask first. “No” and “not now” are okay.',

@@ -161,12 +161,12 @@ export default {
   choices: [
     {
       afterPage: 3,
-      ask: 'Gumdrop offers {name} a leaf. What should {name} do: take a tiny nibble, or just sniff it?',
+      ask: 'Gumdrop offers {name} a leaf. What should {name} do: give it a pat, or just sniff it?',
       options: [
         {
           icon: '🌿',
-          label: 'A tiny nibble',
-          line: '{name}: (nibble) “Hmm. Very… leafy.” Gumdrop: “Isn’t it wonderful?”',
+          label: 'Give it a pat',
+          line: '{name}: (pat, pat) “Hmm. Very… leafy.” Gumdrop: “Isn’t it wonderful?”',
         },
         {
           icon: '👃',

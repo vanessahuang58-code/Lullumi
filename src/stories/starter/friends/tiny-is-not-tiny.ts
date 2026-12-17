@@ -47,7 +47,7 @@ const step2: PageTexts = [
 const step3: PageTexts = [
   'This is Tiny. Tiny is a dinosaur. And as you can see, Tiny is very, very tiny. (Don’t look at the picture.)',
   'Tiny lives in Fern Valley. He eats little ferns. Just a few. About a thousand a day. Long-necked dinosaurs like Tiny could be as tall as four houses stacked up.',
-  'Today Tiny is visiting Lantern Meadow to play with Lumi, Storm and {name}. He tiptoes in very quietly. BOOM. BOOM. BOOM. “Sorry,” says Tiny. “Tiny feet.”',
+  'Today Tiny is visiting Lantern Meadow to play with Lumi, Storm and {name}. Tiny tiptoes in very quietly. BOOM. BOOM. BOOM. “Sorry,” says Tiny. “Tiny feet.”',
   '“Let’s play hide-and-seek!” says Lumi. Tiny hides behind a little bush. The bush is on his foot. “Found you,” says Storm.',
   'Tiny hides behind a tree. Tiny is behind the tree, and above the tree, and on both sides of the tree. “Found you,” says Lumi.',
   'Tiny’s head droops. Way, way, way down. “I’m too big for everything,” he says. “I wish I was really tiny.”',
@@ -67,7 +67,7 @@ const step3: PageTexts = [
 const step4: PageTexts = [
   'This is Tiny. Tiny is a dinosaur. And as you can clearly see, Tiny is very, very, very tiny. (Please don’t look too closely at the picture.)',
   'Tiny lives in Fern Valley. He eats little ferns for breakfast. Just a few. About a thousand a day. Long-necked dinosaurs like Tiny could grow as tall as four houses stacked on top of each other.',
-  'Today Tiny is visiting Lantern Meadow to play with Lumi, Storm and {name}. He tiptoes in very, very quietly. BOOM. BOOM. BOOM. “Sorry,” says Tiny. “Tiny feet.”',
+  'Today Tiny is visiting Lantern Meadow to play with Lumi, Storm and {name}. Tiny tiptoes in very, very quietly. BOOM. BOOM. BOOM. “Sorry,” says Tiny. “Tiny feet.”',
   '“Let’s play hide-and-seek!” says Lumi. Tiny hides behind a little bush. The bush is under his foot. “Found you,” says Storm, without even counting.',
   'Tiny hides behind a tree. Tiny is behind the tree, and above the tree, and on both sides of the tree, all at once. “Found you,” says Lumi.',
   'Tiny’s head droops. Way, way, way down, until his chin is on the grass. “I’m too big for everything,” he says sadly. “I wish I was really tiny.”',
@@ -87,7 +87,7 @@ const step4: PageTexts = [
 const step5: PageTexts = [
   'This is Tiny. Tiny is a dinosaur. And as you can clearly see, Tiny is very, very, very tiny. Probably the tiniest dinosaur there ever was. (Please don’t look too closely at the picture.)',
   'Tiny lives in Fern Valley. He eats little ferns for breakfast. Just a few. About a thousand a day, with a few trees for pudding. Long-necked dinosaurs like Tiny could grow as tall as four houses stacked on top of each other.',
-  'Today Tiny is visiting Lantern Meadow to play with Lumi, Storm and {name}. He tiptoes in very, very quietly, so as not to bother anyone. BOOM. BOOM. BOOM. “Sorry,” says Tiny. “Tiny feet.”',
+  'Today Tiny is visiting Lantern Meadow to play with Lumi, Storm and {name}. Tiny tiptoes in very, very quietly, so as not to bother anyone. BOOM. BOOM. BOOM. “Sorry,” says Tiny. “Tiny feet.”',
   '“Let’s play hide-and-seek!” says Lumi. Tiny hides behind a little bush. The bush is under his foot. “Found you,” says Storm, without even opening her eyes to count.',
   'Tiny hides behind a tree. Tiny is behind the tree, and above the tree, and on both sides of the tree, all at once, like a tree wearing a dinosaur. “Found you,” says Lumi.',
   'Tiny’s head droops. Way, way, way down, until his chin is resting on the grass. “I’m too big for everything,” he says sadly. “Too big for hiding. Too big for houses. I wish I was really tiny.”',
@@ -107,7 +107,7 @@ const step5: PageTexts = [
 const step6: PageTexts = [
   'This is Tiny. Tiny is a dinosaur. And as you can clearly see, Tiny is very, very, very tiny. Probably the tiniest dinosaur there ever was, in the whole history of dinosaurs. (Please don’t look too closely at the picture.)',
   'Tiny lives in Fern Valley. He eats little ferns for breakfast. Just a few. About a thousand a day, with a few treetops for pudding. Long-necked dinosaurs like Tiny could grow as tall as four houses stacked on top of each other.',
-  'Today Tiny is visiting Lantern Meadow to play with Lumi, Storm and {name}. He tiptoes in very, very quietly, so as not to bother anyone at all. BOOM. BOOM. BOOM. “Sorry,” says Tiny. “Tiny feet.”',
+  'Today Tiny is visiting Lantern Meadow to play with Lumi, Storm and {name}. Tiny tiptoes in very, very quietly, so as not to bother anyone at all. BOOM. BOOM. BOOM. “Sorry,” says Tiny. “Tiny feet.”',
   '“Let’s play hide-and-seek!” says Lumi. Tiny hides behind a little bush. The bush is under his foot. “Found you,” says Storm, without even opening her eyes to count to ten.',
   'Tiny hides behind a tree. Tiny is behind the tree, and above the tree, and on both sides of the tree, all at once, like a tree wearing a dinosaur costume. “Found you,” says Lumi.',
   'Tiny’s head droops. Way, way, way down, until his chin is resting on the grass. “I’m too big for everything,” he says sadly. “Too big for hiding. Too big for houses. Too big for swings. I wish I was really tiny.”',
