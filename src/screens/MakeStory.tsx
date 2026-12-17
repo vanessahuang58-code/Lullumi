@@ -11,7 +11,7 @@ import {
   Text,
 } from '@reactive/silk-native';
 import { Stack as Screen, useLocalSearchParams, useRouter } from 'expo-router';
-import { Suspense, useState } from 'react';
+import { Suspense, useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import firefly from '@/assets/art/firefly-forest.svg';
@@ -25,10 +25,16 @@ import type { Book } from '@/reader/books';
 import { getReaderSettings } from '@/reader/settings';
 import { removeBlocked } from '@/safety/blockedWords';
 import { brand } from '@/theme/palette';
-import { getMadeStory, makeStory, type MadeStory } from '@/storyMaker/endpoints';
+import {
+  getMadeStory,
+  getStoryMakerReady,
+  makeStory,
+  type MadeStory,
+} from '@/storyMaker/endpoints';
 import { storyKindInfo, storyKinds, type StoryKind } from '@/storyMaker/types';
 import { Page } from '@/ui/Page';
 import { useHydrated } from '@/ui/useHydrated';
+import { stretchedGrade } from '@/words/grades';
 import { Waiting } from '@/ui/Waiting';
 
 const gettingReady = 'Getting the story mixer ready…';
@@ -82,6 +88,8 @@ function IdeaForm() {
   const [idea, setIdea] = useState('');
   const [kind, setKind] = useState<StoryKind | undefined>(undefined);
   const [tuckedAway, setTuckedAway] = useState(false);
+  // Load the word list while the child types, not after they tap Make.
+  useEffect(getStoryMakerReady, []);
   const [status, setStatus] = useState<'ready' | 'making' | 'failed'>('ready');
   const making = status === 'making';
 
@@ -100,7 +108,8 @@ function IdeaForm() {
         idea,
         ...(kind && { kind }),
         mood: kind === 'bedtime' ? 'bedtime' : 'daytime',
-        grade: settings.grade,
+        // Words the child is reading now: the parent's easier or harder setting counts.
+        grade: stretchedGrade(settings.grade, settings.words),
       });
       // Stay "mixing" while the new story opens.
       router.push({ pathname: '/make', params: { story: made.id } });

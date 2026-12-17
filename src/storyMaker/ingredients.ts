@@ -86,10 +86,14 @@ const seaAnimal =
 
 /** Where an animal lives; none for animals found in many places (birds, rare animals). */
 export function habitatOfAnimal(animal: Pick<Ingredient, 'text' | 'group'>): Habitat | undefined {
-  const own = animalHabitats[animal.group];
-  if (own !== 'water' && seaAnimal.test(animal.text.toLowerCase())) return 'ocean';
-  return own;
+  const key = `${animal.group}|${animal.text}`;
+  if (!habitats.has(key)) {
+    const own = animalHabitats[animal.group];
+    habitats.set(key, own !== 'water' && seaAnimal.test(animal.text.toLowerCase()) ? 'ocean' : own);
+  }
+  return habitats.get(key);
 }
+const habitats = new Map<string, Habitat | undefined>();
 
 /** Animals only met in their own place, the way ocean friends stay in the sea. */
 export function staysHome(habitat: Habitat | undefined): boolean {

@@ -85,7 +85,7 @@ interface PagePlan {
 
 /** Keeps track of what this story uses and what is resting. */
 class Picker {
-  private readonly used: string[] = [];
+  private readonly used = new Set<string>();
   private readonly resting: ReadonlySet<string>;
 
   constructor(
@@ -96,53 +96,42 @@ class Picker {
   }
 
   isResting(key: string): boolean {
-    return this.resting.has(key) || this.used.includes(key);
+    return this.resting.has(key) || this.used.has(key);
   }
 
-  /** One of the items whose key is not resting, or any item when all are resting. */
-  pick<T>(items: readonly T[], key: (item: T) => string): T {
-    const item = this.draw(items, key);
-    this.used.push(key(item));
-    return item;
-  }
-
-  /** Like `pick`, without writing it down: for a try that may be thrown away. */
-  draw<T>(items: readonly T[], key: (item: T) => string): T {
+  /**
+   * One of the items whose key is not resting, or any item when all are
+   * resting, without writing it down: for a try that may be thrown away.
+   * Items with more weight come up more often.
+   */
+  draw<T>(items: readonly T[], key: (item: T) => string, weight?: (item: T) => number): T {
     const fresh = items.filter((item) => !this.isResting(key(item)));
-    return this.random.pick(fresh.length ? fresh : items);
+    const pool = fresh.length ? fresh : items;
+    if (!weight) return this.random.pick(pool);
+    let roll = this.random.next() * pool.reduce((sum, item) => sum + weight(item), 0);
+    return pool.find((item) => (roll -= weight(item)) < 0) ?? pool[pool.length - 1]!;
+  }
+
+  /** Like `draw`, and writes it down. */
+  pick<T>(items: readonly T[], key: (item: T) => string, weight?: (item: T) => number): T {
+    const item = this.draw(items, key, weight);
+    this.used.add(key(item));
+    return item;
   }
 
   /** Whether this story already used it. */
   hasUsed(key: string): boolean {
-    return this.used.includes(key);
+    return this.used.has(key);
   }
 
   /** Everything this story used. */
   keys(): readonly string[] {
-    return [...new Set(this.used)];
-  }
-
-  /** Like `pick`, but items with more weight are picked more often. */
-  pickWeighted<T>(items: readonly T[], key: (item: T) => string, weight: (item: T) => number): T {
-    const fresh = items.filter((item) => !this.isResting(key(item)));
-    const pool = fresh.length ? fresh : items;
-    const total = pool.reduce((sum, item) => sum + weight(item), 0);
-    let roll = this.random.next() * total;
-    for (const item of pool) {
-      roll -= weight(item);
-      if (roll < 0) {
-        this.used.push(key(item));
-        return item;
-      }
-    }
-    const last = pool[pool.length - 1]!;
-    this.used.push(key(last));
-    return last;
+    return [...this.used];
   }
 
   /** Writes down something used without picking: a part kept after a try, or the child's own word. */
   note(key: string): void {
-    this.used.push(key);
+    this.used.add(key);
   }
 }
 
@@ -323,17 +312,11 @@ function pickParts(
   const { kind } = recipe;
   const [climax, climaxKey] = drawIndexed(recipe.climaxes, picker, `${kind}:climax`);
   const style = picker.random.pick(styles);
-  let solution: readonly Line[];
-  let solutionKey: string;
-  if (style === 'clever') {
-    const [start, key] = drawIndexed(cleverStarts, picker, 'solution:clever');
-    solution = [start, premise.clever];
-    solutionKey = key;
-  } else {
-    const [line, key] = drawIndexed(solutions[style], picker, `solution:${style}`);
-    solution = [line];
-    solutionKey = key;
-  }
+  const [solutionLine, solutionKey] =
+    style === 'clever'
+      ? drawIndexed(cleverStarts, picker, 'solution:clever')
+      : drawIndexed(solutions[style], picker, `solution:${style}`);
+  const solution = style === 'clever' ? [solutionLine, premise.clever] : [solutionLine];
   const [aftermath, aftermathKey] = drawIndexed(recipe.aftermaths, picker, `${kind}:aftermath`);
   const [ending, endingKey] = drawIndexed(recipe.endings, picker, `${kind}:ending`, fitsTone(tone));
   return {
@@ -349,7 +332,7 @@ function pickParts(
 
 /** Plots that match the idea's words, or lean on what the idea named, come up more often. */
 function pickPremise(recipe: Recipe, idea: Idea, picker: Picker): Premise {
-  return picker.pickWeighted(
+  return picker.pick(
     recipe.premises,
     (p) => `${recipe.kind}/${p.id}`,
     (p) => {
@@ -415,15 +398,23 @@ function pickPlace(
 /** Whether every word of an ingredient is one a child of this grade knows (or one grade up). */
 function gradeFilter(dictionary: Dictionary, grade: SchoolGrade): (text: string) => boolean {
   const reach = Math.min(schoolGrades.indexOf(grade), wordGrades.length - 1);
-  return (text) =>
-    text
-      .toLowerCase()
-      .split(/[\s-]+/)
-      .every((word) => {
-        const known = dictionary.lookup(word);
-        if (!known?.grade || known.grade === 'stretch') return false;
-        return wordGrades.indexOf(known.grade) <= reach;
-      });
+  // Each story checks the same lists many times over.
+  const checked = new Map<string, boolean>();
+  return (text) => {
+    let fits = checked.get(text);
+    if (fits === undefined) {
+      fits = text
+        .toLowerCase()
+        .split(/[\s-]+/)
+        .every((word) => {
+          const known = dictionary.lookup(word);
+          if (!known?.grade || known.grade === 'stretch') return false;
+          return wordGrades.indexOf(known.grade) <= reach;
+        });
+      checked.set(text, fits);
+    }
+    return fits;
+  };
 }
 
 interface CastInputs {
@@ -490,7 +481,7 @@ function castStory({ night, premise, place, idea, picker, fits, request }: CastI
     ride: named(choose(idea.rides, rides, 'ride')),
     instrument: named(choose(idea.instruments, instruments, 'instrument')),
     food: choose(idea.foods, decks.foods, 'food'),
-    place: { at: place.at, see: place.see, hear: place.hear, smell: place.smell, food: place.food },
+    place,
     sound: choose([], decks.sounds, 'sound'),
     game: choose([], games, 'game').toLowerCase(),
     plant: choose(

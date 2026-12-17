@@ -38,3 +38,9 @@ export const stretchSteps: Readonly<Record<WordStretch, number>> = {
   right: 0,
   harder: 1,
 };
+
+/** The grade whose words a child reads: their own, moved by the parent's stretch. */
+export function stretchedGrade(grade: SchoolGrade, stretch: WordStretch): SchoolGrade {
+  const shifted = schoolGrades.indexOf(grade) + stretchSteps[stretch];
+  return schoolGrades[Math.min(Math.max(shifted, 0), schoolGrades.length - 1)]!;
+}

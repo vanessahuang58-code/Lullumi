@@ -3,6 +3,7 @@ import { Endpoint, Entity } from '@data-client/endpoint';
 import type { StarterStory } from '@/stories/starter';
 import { findBlocked } from '@/safety/blockedWords';
 import { loadSaved, save } from '@/storage/device';
+import { loadDictionary } from '@/words/dictionary';
 
 import { storyText } from './storyText';
 import {
@@ -23,6 +24,12 @@ import {
 export const storyMaker: StoryMaker = {
   make: async (request) => (await import('./mixer')).storyMixer.make(request),
 };
+
+/** Starts loading the story maker and its word list, so a story comes quicker when asked for. */
+export function getStoryMakerReady(): void {
+  void import('./mixer').catch(() => {});
+  void loadDictionary().catch(() => {});
+}
 
 /** Tries with a new seed before giving up when a made story has a blocked word. */
 const safeTries = 5;

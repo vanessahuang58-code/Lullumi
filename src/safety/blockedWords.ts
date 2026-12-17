@@ -7,7 +7,14 @@ import {
 } from './blockedWordsData';
 
 const blocked = new Set(blockedWords);
-const phrases = blockedPhrases.map((phrase) => phrase.split(' '));
+/** Blocked phrases by their first word, so each word checks only the phrases it can start. */
+const phrasesByFirst = new Map<string, string[][]>();
+for (const phrase of blockedPhrases) {
+  const parts = phrase.split(' ');
+  phrasesByFirst.set(parts[0]!, [...(phrasesByFirst.get(parts[0]!) ?? []), parts]);
+}
+/** Glued words longer than this are never one blocked word. */
+const longestBlocked = Math.max(...blockedWords.map((w) => w.length));
 
 /**
  * Words in a piece of text, with apostrophes kept (don't). Hyphens and commas
@@ -58,11 +65,15 @@ function blockedRuns(words: readonly Word[]): (readonly [number, number])[] {
     if (isBlockedWord(word.lower)) runs.push([i, i]);
     // Words with nothing between them, read as one ("2g1c").
     let glued = word.lower;
-    for (let j = i + 1; words[j]?.start === words[j - 1]!.end; j++) {
+    for (
+      let j = i + 1;
+      words[j]?.start === words[j - 1]!.end && glued.length < longestBlocked;
+      j++
+    ) {
       glued += words[j]!.lower;
       if (isBlockedWord(glued)) runs.push([i, j]);
     }
-    for (const phrase of phrases) {
+    for (const phrase of phrasesByFirst.get(word.lower) ?? []) {
       if (phrase.every((part, j) => words[i + j]?.lower === part)) {
         runs.push([i, i + phrase.length - 1]);
       }

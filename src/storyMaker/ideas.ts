@@ -2,6 +2,7 @@ import { removeBlocked } from '@/safety/blockedWords';
 import type { Dictionary, WordKind } from '@/words/dictionary';
 
 import { decks, type DeckName, type Ingredient, type Setting } from './ingredients';
+import { withArticle } from './template';
 import { places } from './places';
 import type { StoryKind } from './types';
 
@@ -187,30 +188,28 @@ export function isNamedThing(item: Ingredient): boolean {
   return true;
 }
 
+/** The words a plural may have come from ("ponies": "pony", "boxes": "box", "cats": "cat"). */
+function singulars(word: string): string[] {
+  return (
+    [
+      ['ies', 'y'],
+      ['es', ''],
+      ['s', ''],
+    ] as const
+  )
+    .filter(([ending]) => word.endsWith(ending) && word.length > ending.length + 2)
+    .map(([ending, swap]) => word.slice(0, -ending.length) + swap);
+}
+
 /** The ingredient a run of words names, trying the plural's singular too. */
 function findIngredient(words: string): Ingredient | undefined {
   const map = ingredientLexicon();
-  return (
-    map.get(words) ??
-    (words.endsWith('ies') ? map.get(`${words.slice(0, -3)}y`) : undefined) ??
-    (words.endsWith('es') ? map.get(words.slice(0, -2)) : undefined) ??
-    (words.endsWith('s') ? map.get(words.slice(0, -1)) : undefined)
-  );
+  return [words, ...singulars(words)].map((w) => map.get(w)).find(Boolean);
 }
 
 /** The singular of a plural the dictionary knows ("dragons": "dragon"), or the word itself. */
 function singular(word: string, dictionary: Dictionary): string {
-  for (const [ending, swap] of [
-    ['ies', 'y'],
-    ['es', ''],
-    ['s', ''],
-  ] as const) {
-    if (word.endsWith(ending) && word.length > ending.length + 2) {
-      const base = word.slice(0, -ending.length) + swap;
-      if (dictionary.lookup(base)) return base;
-    }
-  }
-  return word;
+  return singulars(word).find((base) => dictionary.lookup(base)) ?? word;
 }
 
 /**
@@ -373,10 +372,9 @@ function clauseAfter(
 
 /** A place from a dictionary word the place lists don't have: "a volcano". */
 function customPlace(word: string): Setting {
-  const article = /^[aeiou]/.test(word) ? 'an' : 'a';
   return {
     id: `place:word:${word}`,
-    at: `near ${article} ${word}`,
+    at: `near ${withArticle(word)}`,
     see: '',
     hear: '',
     smell: '',
