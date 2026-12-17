@@ -1,7 +1,7 @@
-import { findBlocked, isBlockedWord } from '@/safety/blockedWords';
+import { isBlockedWord } from '@/safety/blockedWords';
 
 import { rawDecks, rawSettings } from './ingredientsData';
-import { storyText } from './storyText';
+import { blockedIn } from './storyText';
 import { isStoryKind, type StoryKind } from './types';
 
 /** The ingredient lists in `data/story-ingredients/`, by the name the mixer uses. */
@@ -185,8 +185,7 @@ const placeFillerWords = new Set([
   'house',
 ]);
 
-/** The places from `settings-sample.csv`. */
-/** The sample places, without any whose words have a blocked word. */
+/** The places from `settings-sample.csv`, without any that has a blocked word. */
 export const sampleSettings: readonly Setting[] = rawSettings
   .map(settingFromRaw)
-  .filter((place) => !findBlocked(storyText(place).join('\n')).length);
+  .filter((place) => !blockedIn(place).length);

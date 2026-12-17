@@ -6,8 +6,8 @@ import { places } from '../places';
 import { storyText } from '../storyText';
 import { fill, Mentions, type Cast, type Mention } from '../template';
 
-import * as shared from './index';
 import { recipes } from './index';
+import * as shared from './shared';
 
 const someone = (name: string, kind: string): Mention => ({
   first: `a ${kind} named ${name}`,
@@ -43,7 +43,7 @@ const templates = storyText({ recipes, shared }).filter((text) => text.includes(
 
 describe('the hand-written story parts', () => {
   it('only use slots the story mixer can fill', () => {
-    expect(templates.length).toBeGreaterThan(500);
+    expect(templates.length).toBeGreaterThan(400);
     for (const template of templates) {
       expect(() => fill(template, cast, Mentions.everyoneMet())).not.toThrow();
     }

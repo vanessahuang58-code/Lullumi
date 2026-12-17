@@ -231,8 +231,7 @@ export function mixStory(request: MixRequest, dictionary: Dictionary): MadeStory
   // Titles and questions name everyone briefly ("Pip"), as if met already.
   const allSaid = Mentions.everyoneMet();
   const title = titleCase(fill(random.pick(premise.titles), cast, allSaid.copy()));
-  const story: StarterStory = {
-    id: `made-${request.seed.toString(36)}`,
+  const story: MadeStory['story'] = {
     title,
     mood: night ? 'bedtime' : 'daytime',
     blurb: premise.blurb,

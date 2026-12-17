@@ -1,10 +1,9 @@
 import { Endpoint, Entity } from '@data-client/endpoint';
 
 import type { StarterStory } from '@/stories/starter';
-import { findBlocked } from '@/safety/blockedWords';
 import { loadSaved, save } from '@/storage/device';
 
-import { storyText } from './storyText';
+import { blockedIn } from './storyText';
 import {
   emptyNotebook,
   writeInNotebook,
@@ -15,12 +14,13 @@ import {
   type StoryRequest,
 } from './types';
 
+/** The mixer, loaded on first use, so its story parts stay out of the app's first download. */
+const mixer = () => import('./mixer').then((m) => m.storyMixer);
+
 /**
  * Who makes stories. The free Story mixer today; swap in a live AI writer
- * here and every screen keeps working. Loaded on first use, so its story
- * parts stay out of the app's first download.
+ * here and every screen keeps working.
  */
-const mixer = () => import('./mixer').then((m) => m.storyMixer);
 export const storyMaker: StoryMaker = {
   make: async (request) => (await mixer()).make(request),
   prepare: async () => (await mixer()).prepare?.(),
@@ -87,7 +87,7 @@ async function makeSafely(input: MakeStoryInput): Promise<MadeStoryValues> {
   const notebook = savedNotebook();
   for (let i = 0; i < safeTries; i++) {
     const made = await storyMaker.make({ ...input, notebook });
-    if (!findBlocked(storyText(made.story).join('\n')).length) return made;
+    if (!blockedIn(made.story).length) return made;
   }
   throw new Error('Could not make a story with only kind words');
 }

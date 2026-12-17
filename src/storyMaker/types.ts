@@ -55,7 +55,8 @@ export interface StoryRequest {
 
 /** A story made from a request, ready to read like any book on the shelf. */
 export interface MadeStory {
-  readonly story: StarterStory;
+  /** The book; whoever saves it gives it its id. */
+  readonly story: Omit<StarterStory, 'id'>;
   readonly kind: StoryKind;
   /** The idea's words the story used. */
   readonly heard: readonly string[];
