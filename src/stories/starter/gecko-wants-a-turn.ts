@@ -12,8 +12,8 @@ const step1: PageTexts = [
   'Breathe. Count. Ten!',
   'Waiting tricks! Ta-da!',
   'MY TURN! Wheee!',
-  'Oh. Kipper flops.',
-  'You go next, Kipper!',
+  'Oh. Tuppy flops.',
+  'You go next, Tuppy!',
 ];
 
 /** Ages 2-3 harder and ages 4-5 simple. */
@@ -28,8 +28,8 @@ const step2: PageTexts = [
   'Okay. Big breath in, slow breath out. Let’s count to ten.',
   'Look at my waiting tricks! Dotty is laughing. Waiting is… funny?',
   'The sand is all down! MY TURN! Wheeeee!',
-  'Oh. Kipper the kiwi is doing a big sad flop. That’s MY flop!',
-  'Kipper, you go next. {name}, I’m a waiting expert now!',
+  'Oh. Tuppy the kiwi is doing a big sad flop. That’s MY flop!',
+  'Tuppy, you go next. {name}, I’m a waiting expert now!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
@@ -44,8 +44,8 @@ const step3: PageTexts = [
   'Okay. Okay. Breathe in like smelling a flower. Breathe out like cooling soup. Count with me! One… two… all the way to ten!',
   'Look at my waiting tricks! And my sad-flop face at the sand! Dotty is laughing so hard. Waiting is kind of… funny?',
   'The sand is all at the bottom! IT’S MY TURN! Wheeeee! Higher! Higher! Look at me, {name}!',
-  'Oh. Who’s that? It’s Kipper the kiwi, flat on the grass by the tree. A big, sad flop. I know that flop. It’s mine!',
-  '“Kipper, you can go next. Here, hold the timer.” Me? Wait again? Easy. I’m a waiting expert now.',
+  'Oh. Who’s that? It’s Tuppy the kiwi, flat on the grass by the tree. A big, sad flop. I know that flop. It’s mine!',
+  '“Tuppy, you can go next. Here, hold the timer.” Me? Wait again? Easy. I’m a waiting expert now.',
 ];
 
 /** Ages 4-5 challenging, ages 6-7 harder and ages 8-9 simple. */
@@ -60,8 +60,8 @@ const step4: PageTexts = [
   'Okay. Okay. Breathe in like I’m smelling a flower. Breathe out like I’m cooling soup. That helps. Now count with me, nice and slow. One… two… three… all the way to ten!',
   'Look at me, doing tricks while I wait! And I can do my sad flop at the sand. The sand doesn’t laugh, but Dotty does, all the way up and down. Waiting is kind of… funny?',
   'The sand is all at the bottom! IT’S MY TURN! Wheeeee! Higher! Higher! My tail is flying! My tummy is tickly! Look at me, {name}! Look at me!',
-  'Oh. Who’s that? It’s Kipper the kiwi, lying flat on the grass by the tree, staring at the swing. A big, sad, floppy flop. I know that flop. It’s MY flop. Kipper learned it from me.',
-  '“Kipper, you can go next. Here, hold the timer. It helps.” Me? Wait for another turn? Easy. Thanks to you, {name}, I’m a waiting expert now.',
+  'Oh. Who’s that? It’s Tuppy the kiwi, lying flat on the grass by the tree, staring at the swing. A big, sad, floppy flop. I know that flop. It’s MY flop. Tuppy learned it from me.',
+  '“Tuppy, you can go next. Here, hold the timer. It helps.” Me? Wait for another turn? Easy. Thanks to you, {name}, I’m a waiting expert now.',
 ];
 
 /** Ages 6-7 challenging and ages 8-9 harder. */
@@ -76,8 +76,8 @@ const step5: PageTexts = [
   'Okay. Okay. Breathe in like I’m smelling a flower. Breathe out like I’m cooling hot soup. Oh. That helps. Now count with me, nice and slow, so the sand can hear us. One… two… three… all the way to ten!',
   'Look at me, doing tricks while I wait! And I can do my best sad flop at the sand. The sand doesn’t laugh, but Dotty does, all the way up and all the way down. Waiting is kind of… funny?',
   'The sand is all at the bottom! IT’S MY TURN! Wheeeee! Higher! Higher! My tail is flying! My tummy is tickly! I can see over the fence! Look at me, {name}! Look at me!',
-  'Oh. Who’s that? It’s Kipper the kiwi, lying flat on the grass by the tree, staring at the swing. A big, sad, floppy flop. I know that flop. It’s MY flop. Kipper must have been watching me practice.',
-  '“Kipper, you can go next. Here, hold the timer, and breathe like soup. It helps, I promise.” Me? Wait for another turn? Easy peasy. Thanks to you, {name}, I’m a waiting expert now.',
+  'Oh. Who’s that? It’s Tuppy the kiwi, lying flat on the grass by the tree, staring at the swing. A big, sad, floppy flop. I know that flop. It’s MY flop. Tuppy must have been watching me practice.',
+  '“Tuppy, you can go next. Here, hold the timer, and breathe like soup. It helps, I promise.” Me? Wait for another turn? Easy peasy. Thanks to you, {name}, I’m a waiting expert now.',
 ];
 
 /** Ages 8-9 challenging. */
@@ -92,8 +92,8 @@ const step6: PageTexts = [
   'Okay. Okay. Breathe in like I’m smelling a flower. Breathe out like I’m cooling a bowl of hot soup. Oh. That actually helps. Now count with me, nice and slow, so the sand can hear us. One… two… three… all the way to ten!',
   'Look at me, doing tricks while I wait! And I can do my best sad flop at the sand. The sand doesn’t laugh, but Dotty does, all the way up and all the way down. I forgot I was waiting. Waiting is kind of… funny?',
   'The sand is all at the bottom! IT’S MY TURN! Wheeeee! Higher! Higher! My tail is flying! My tummy is tickly! I can see over the fence and all the way to the pond! Look at me, {name}! Look at me!',
-  'Oh. Who’s that? It’s Kipper the kiwi, lying flat on the grass by the tree, staring at the swing. A big, sad, floppy flop, with one leg in the air. I know that flop. It’s MY flop. Kipper must have been watching me practice.',
-  '“Kipper, you can go next. Here, hold the timer, and breathe like soup. It helps, I promise.” Me? Wait for another turn? Easy peasy. Thanks to you, {name}, I’m a waiting expert now. And Kipper’s flop needs work.',
+  'Oh. Who’s that? It’s Tuppy the kiwi, lying flat on the grass by the tree, staring at the swing. A big, sad, floppy flop, with one leg in the air. I know that flop. It’s MY flop. Tuppy must have been watching me practice.',
+  '“Tuppy, you can go next. Here, hold the timer, and breathe like soup. It helps, I promise.” Me? Wait for another turn? Easy peasy. Thanks to you, {name}, I’m a waiting expert now. And Tuppy’s flop needs work.',
 ];
 
 export default {
@@ -119,8 +119,8 @@ export default {
     'Fig breathing in with eyes closed, counting on sticky fingers.',
     'Fig doing a waiting trick while Dotty laughs on the swing.',
     'Fig swinging high on the tire swing, tail flying.',
-    'Kipper the kiwi flopped flat by the tree, one leg up.',
-    'Fig handing Kipper the sand timer, both smiling.',
+    'Tuppy the kiwi flopped flat by the tree, one leg up.',
+    'Fig handing Tuppy the sand timer, both smiling.',
   ],
   text: {
     '2-3': { simple: step1, harder: step2, challenging: step3 },

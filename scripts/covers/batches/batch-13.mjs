@@ -1,5 +1,4 @@
-const S = (kind, x, y, s = 1, o = {}) => ({ kind, x, y, s, ...o });
-const kid = (x = 115, y = 585, s = 0.6, o = {}) => ({ kind: 'child', x, y, s, ...o });
+import { S, kid } from '../shorthands.mjs';
 
 export default {
   'dollhouse-where-every-room-was-a-world': {

@@ -1,4 +1,4 @@
-const S = (kind, x, y, s = 1, o = {}) => ({ kind, x, y, s, ...o });
+import { S } from '../shorthands.mjs';
 const kid = (x = 115, y = 590, s = 0.58, o = {}) => ({ kind: 'child', x, y, s, ...o });
 export default {
   'why-is-the-sky-blue-ask-the-bots': {

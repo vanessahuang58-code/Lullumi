@@ -2,7 +2,6 @@
  * How a story is told (its voice) and the small things kids love right now
  * that it uses (its touches). Both are studied from popular picture books and
  * kids' shows, as techniques only: no names, characters, plots or sentences.
- * Writers get a longer guide to each voice outside the repository.
  */
 
 /** The ways a story can be told. One per book, so books sound different. */

@@ -1,4 +1,4 @@
-const S = (kind, x, y, s = 1, o = {}) => ({ kind, x, y, s, ...o });
+import { S } from '../shorthands.mjs';
 const kid = (x, y, s = 0.5, o = {}) => ({ kind: 'child', x, y, s, ...o });
 const pomPom = { color: '#c8e04a', belly: '#f0f08a' };
 export default {

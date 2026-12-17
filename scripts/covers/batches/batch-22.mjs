@@ -1,7 +1,5 @@
-const S = (kind, x, y, s = 1, o = {}) => ({ kind, x, y, s, ...o });
-const kid = (x = 115, y = 585, s = 0.6, o = {}) => ({ kind: 'child', x, y, s, ...o });
+import { S, kid, luna } from '../shorthands.mjs';
 const lumi = (x, y, s, o = {}) => S('fox', x, y, s, o);
-const luna = (x, y, s, o = {}) => S('pup', x, y, s, { color: '#f6e6a0', belly: '#fff6d8', ...o });
 
 export default {
   'baguette-band': {
