@@ -19,7 +19,7 @@ const step1: PageTexts = [
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
   'The new bridge is ready. {name} is here.',
-  'The mayor has a very tall hat.',
+  'The mayor has a very tall hat. He talks a lot.',
   'A goat eats the hat. All of it.',
   'The goat takes the ribbon. She runs.',
   'She eats flags. She eats flowers.',
@@ -35,7 +35,7 @@ const step2: PageTexts = [
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
 const step3: PageTexts = [
   'Today the new bridge opens. {name}, Lumi and Dream stand at the front.',
-  'There is a band. There are flags. The mayor wears a very tall hat.',
+  'There is a band. There are flags. The mayor wears a very tall hat. He talks a lot.',
   'A goat walks up. She looks at the hat. Munch. There is no hat.',
   'Then the goat takes the big red ribbon. She runs. Nobody says anything.',
   'She eats flowers. She eats flags. She eats the music. The goat keeps chewing.',
@@ -43,15 +43,15 @@ const step3: PageTexts = [
   'The goat jumps on the stage. “Not my speech!” says the mayor.',
   'Goats are good at jumping. Munch, munch, munch. The speech is gone.',
   '{name} sees a tag on her collar. “Gertie, Meadow Farm.” Hmm.',
-  '“Her farm is over the bridge!” says {name}. “She is hungry!” Snip!',
+  '“Her farm is over the bridge!” says {name}. “She is hungry!” Snip! The mayor does not give a speech.',
   'Gertie crosses first. She eats clover. She looks happy. Everyone cheers.',
-  'The mayor has a new hat now. It is made of clover. Gertie keeps looking at it.',
+  'The mayor has a new hat now. It is made of clover. Gertie keeps looking at it. His new speech is one word: “Clover!”',
 ];
 
 /** Ages 4-5 challenging, ages 6-7 harder and ages 8-9 simple. */
 const step4: PageTexts = [
   'Today is a big day. The new bridge is finally ready, and the whole town has come to the party. {name}, Lumi the fox and Dream the bunny squeeze to the very front. It is a very good spot.',
-  'There is a brass band. There are flags. There are flowers. And there is the mayor, in his tallest, fanciest hat. It has a purple feather on top. The feather bobs when he talks. He talks a lot.',
+  'There is a brass band. There are flags. There are flowers. And there is the mayor, in his tallest, fanciest hat. It has a purple feather on top. The feather bobs when he talks. He talks a lot. He was going to open the bridge weeks ago. He was still talking.',
   'A goat walks up behind him. She sniffs the hat. She nibbles the feather. Munch, munch, GULP. There is no hat now. There is no feather either. “My hat!” says the mayor.',
   'Then the goat takes the big red ribbon from the bridge in her teeth. She runs away with it. The ribbon flaps behind her like a kite tail. Nobody says anything for a while.',
   'She eats the flowers. She eats the little flags. She eats a lady’s sun hat. She eats the band’s music, page by page. The trumpets go toot… toot… toot? The goat keeps chewing.',
@@ -59,15 +59,15 @@ const step4: PageTexts = [
   'The goat jumps up onto the stage. The mayor runs up too. He holds his speech up high. “Not my speech!” he says. “It took all week. It has seven jokes in it.”',
   'Goats are very good at jumping. Munch. Munch. Munch. She eats the speech, page by page, and looks right at him the whole time. The mayor sits down on the steps. The goat keeps chewing.',
   'Then {name} notices something small. A tag hangs from the goat’s collar. It says, “Gertie, Meadow Farm.” Meadow Farm is across the river. Right behind the fence that has blocked the bridge for weeks.',
-  '“She is not being naughty,” says {name}. “She can’t get home to her field. She is just very, very hungry.” The mayor stands up. He gets the big golden scissors. Snip! The bridge is open.',
+  '“She is not being naughty,” says {name}. “She can’t get home to her field. She is just very, very hungry.” The mayor stands up. He gets the big golden scissors. Snip! The bridge is open. He does not give a speech first. This is new.',
   'Gertie is the first one across. Clip, clop, clip, clop. She walks into her big green clover field and starts to eat. Her eyes are half closed. Everyone cheers, louder than the band.',
-  'The mayor laughs until he cries. He makes Gertie the town’s Official Bridge Tester, with a medal. Then everyone has a picnic in the meadow. The mayor has a new hat. It is made of clover. Gertie keeps looking at it.',
+  'The mayor laughs until he cries. He makes Gertie the town’s Official Bridge Tester, with a medal. Then everyone has a picnic in the meadow. The mayor has a new hat. It is made of clover. Gertie keeps looking at it. Later he gives a speech. It is three words long: “Thank you, Gertie.” It is his best speech ever.',
 ];
 
 /** Ages 6-7 challenging and ages 8-9 harder. */
 const step5: PageTexts = [
   'Today is a big day in town. The shiny new bridge over the river is finally ready, and everyone has come to the opening party. {name}, Lumi the fox and Dream the bunny squeeze through the crowd to the very front. It is a very good spot. This will matter later.',
-  'There is a brass band in red jackets. There are flags. There are baskets of flowers. And there is the mayor, in his tallest, fanciest top hat. It has a shiny purple feather on top. The feather bobs up and down when he talks. He talks a lot.',
+  'There is a brass band in red jackets. There are flags. There are baskets of flowers. And there is the mayor, in his tallest, fanciest top hat. It has a shiny purple feather on top. The feather bobs up and down when he talks. He talks a lot. He was going to open the bridge weeks ago. He was still talking.',
   'A goat walks up quietly behind him. She sniffs the hat. She nibbles the feather. Munch, munch, GULP. There is no hat now. There is no feather either. “My hat!” says the mayor, patting his shiny head. The goat says nothing.',
   'Then the goat takes the big red ribbon from across the bridge in her teeth. She gives it a tug. She runs away with it, and the ribbon flaps behind her like the tail of a kite. Nobody says anything for quite a while.',
   'She eats the flower baskets. She eats the little paper flags. She eats a lady’s straw sun hat. She eats the band’s music, one page at a time. The trumpets go toot… toot… toot? Nobody knows what to play. The goat keeps chewing.',
@@ -75,15 +75,15 @@ const step5: PageTexts = [
   'The goat leaps up onto the stage, light as a feather. The mayor rushes up after her. He holds his speech up high, out of reach. “Not my speech!” he says. “It took me all week to write. It has seven jokes in it.”',
   'Goats are very, very good at jumping. Munch. Munch. Munch. She eats the speech, page by page, looking right at him the whole time. The crowd gasps. The mayor sits down on the steps and puts his head in his hands. The goat keeps chewing.',
   'Then {name} notices something small. A little tag hangs from the goat’s collar. It says, “Gertie, Meadow Farm.” Meadow Farm is on the other side of the river. Right behind the tall fence that has blocked the new bridge for weeks.',
-  '“She isn’t being naughty,” says {name}. “The bridge has been fenced off for ages, so she can’t get to her field. She is just very, very hungry.” The mayor stands up. He picks up the big golden scissors. Snip! The bridge is open.',
+  '“She isn’t being naughty,” says {name}. “The bridge has been fenced off for ages, so she can’t get to her field. She is just very, very hungry.” The mayor stands up. He picks up the big golden scissors. Snip! The bridge is open. He does not give a speech first. This is new.',
   'Gertie is the very first one across. Clip, clop, clip, clop, over the shiny new bridge. She walks into her big green clover field and starts to eat, with her eyes half closed. Everyone cheers, louder than the band.',
-  'The mayor laughs until he cries. He names Gertie the town’s Official Bridge Tester and gives her a medal. Then everyone crosses for a picnic in the meadow. The mayor has a new hat now. It is woven from fresh clover. Gertie keeps looking at it.',
+  'The mayor laughs until he cries. He names Gertie the town’s Official Bridge Tester and gives her a medal. Then everyone crosses for a picnic in the meadow. The mayor has a new hat now. It is woven from fresh clover. Gertie keeps looking at it. Later he gives a speech. It is three words long: “Thank you, Gertie.” It is his best speech ever.',
 ];
 
 /** Ages 8-9 at the most challenging level. */
 const step6: PageTexts = [
   'Today is a big day in town. The shiny new bridge over the river is finally ready, after months of hammering and drilling, and everyone has come to the opening party. {name}, Lumi the fox and Dream the bunny squeeze through the crowd to a spot right at the very front. It is a very good spot. This will matter later.',
-  'There is a brass band in red jackets. There are rows of fluttering flags. There are baskets of bright flowers. And there is the mayor, in his tallest, fanciest top hat. It has a shiny purple feather on top, which bobs up and down whenever he talks. He talks a lot. He is talking now.',
+  'There is a brass band in red jackets. There are rows of fluttering flags. There are baskets of bright flowers. And there is the mayor, in his tallest, fanciest top hat. It has a shiny purple feather on top, which bobs up and down whenever he talks. He talks a lot. He is talking now. He was going to open the bridge weeks ago. He was still talking.',
   'A goat trots up quietly behind him. She sniffs the hat, thoughtfully. She nibbles the feather. Munch, munch, GULP. There is no hat now. There is no feather either. “My hat!” cries the mayor, patting his shiny bald head in disbelief. The goat says nothing at all.',
   'Then the goat takes the big red ribbon stretched across the bridge in her teeth. She gives it one tug. She runs off with it, and the ribbon flaps behind her like the tail of a kite. Nobody says anything for quite a while. The band stops playing.',
   'She munches her way through everything in her path. The flower baskets. The little paper flags. A lady’s straw sun hat. Every page of the band’s sheet music. The trumpets go toot… toot… toot? The band has no idea what to play next. The goat keeps chewing.',
@@ -91,9 +91,9 @@ const step6: PageTexts = [
   'The goat leaps up onto the stage, light as a feather. The mayor rushes up after her and holds his speech up high, out of reach. “Not my speech!” he says. “It took me all week to write. It has seven jokes in it. Seven.”',
   'Goats are very, very good at jumping. Munch. Munch. Munch. She eats the speech, page by page, very calmly, looking the mayor straight in the eye the whole time. The crowd gasps. The mayor sits down on the steps and puts his head in his hands. The goat keeps chewing.',
   'Then {name} notices something small: a little tag hanging from the goat’s collar. It says, “Gertie, Meadow Farm.” Meadow Farm is on the other side of the river. Right behind the tall fence that has blocked the new bridge for weeks. {name} looks at the fence. Then at Gertie.',
-  '“She isn’t being naughty at all,” says {name}. “The bridge has been fenced off for ages, so she can’t get to her field. She is just really, really hungry.” The mayor stands up slowly. He picks up the big golden scissors. Snip! The bridge is open.',
+  '“She isn’t being naughty at all,” says {name}. “The bridge has been fenced off for ages, so she can’t get to her field. She is just really, really hungry.” The mayor stands up slowly. He picks up the big golden scissors. Snip! The bridge is open. He does not give a speech first. This is new.',
   'Gertie is the very first one across. Clip, clop, clip, clop, over the shiny new bridge. She walks into her big green clover field and starts to munch, with her eyes half closed. It is the happiest anyone has seen a goat. Everyone cheers, louder than the band.',
-  'The mayor laughs until he cries. He names Gertie the town’s Official Bridge Tester and gives her a medal, which she does not eat. Then everyone crosses for a picnic in the meadow. The mayor has a new hat now. It is woven from fresh green clover. Gertie keeps looking at it.',
+  'The mayor laughs until he cries. He names Gertie the town’s Official Bridge Tester and gives her a medal, which she does not eat. Then everyone crosses for a picnic in the meadow. The mayor has a new hat now. It is woven from fresh green clover. Gertie keeps looking at it. Later he gives a speech. It is three words long: “Thank you, Gertie.” It is his best speech ever.',
 ];
 
 export default {

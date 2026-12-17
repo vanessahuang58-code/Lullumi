@@ -30,10 +30,10 @@ const step2: PageTexts = [
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
 const step3: PageTexts = [
-  'Shh! Please whisper. Grandpa is napping under the apple tree. {name}, Lumi and Dream tiptoe past. You tiptoe too.',
+  'Shh! Please whisper. Grandpa is napping under the apple tree. {name}, Lumi and Dream tiptoe past. You tiptoe too. Grandpa loves looking fancy.',
   'Grandpa wakes up with a big, fluffy, gingery mustache! “Magnificent!” he says. Wait. Was that there before? I don’t think so.',
   'Then the mustache wiggles. It hops off Grandpa’s lip and runs across the lawn! Say “Come back!” Louder! Oh, it didn’t work.',
-  'Everyone chases it into town. It hops onto the mayor’s lip. “I look important!” she says. Please tell her it isn’t hers.',
+  'Everyone chases it into town. It hops onto the mayor’s lip. “I look important!” she says. Please tell her it isn’t hers. Grandpa spots it in a shop window.',
   'Then it jumps onto a sleepy dog. His nose twitches. ACHOO! Off it goes again. Don’t sneeze, you. One sneeze is plenty.',
   'It climbs up a tall cake in the bakery and sits on the top. The baker drops the buns. Don’t laugh! Okay, you can laugh.',
   'Then a magpie swoops down! It wants the mustache for its nest. Quick, turn the page and help {name}. Hurry!',
@@ -44,10 +44,10 @@ const step3: PageTexts = [
 
 /** Ages 4-5 challenging, ages 6-7 harder and ages 8-9 simple. */
 const step4: PageTexts = [
-  'Shh! Please whisper. Grandpa is asleep in his stripy chair under the apple tree, snoring like a little motorboat. {name}, Lumi the fox and Dream the bunny tiptoe past. You tiptoe too. Quietly, please.',
+  'Shh! Please whisper. Grandpa is asleep in his stripy chair under the apple tree, snoring like a little motorboat. {name}, Lumi the fox and Dream the bunny tiptoe past. You tiptoe too. Quietly, please. Grandpa loves looking fancy. He checks his reflection in every window he passes. Every single one.',
   'When Grandpa wakes up, he has a huge, fluffy, gingery mustache! “Magnificent!” he says, twirling the ends. “I look like a sea captain!” Now wait a minute. Was that there before his nap? I don’t think so.',
   'Then the mustache wiggles. It does a little shimmy. And it hops off Grandpa’s lip and runs away across the lawn! Say “Come back!” Louder than that! Hmm. It didn’t listen to you either.',
-  'Everyone chases it into town. It hops onto the mayor’s lip, right in the middle of her speech. “I look very important,” she says. Please tell her that isn’t her mustache. Tell her nicely.',
+  'Everyone chases it into town. It hops onto the mayor’s lip, right in the middle of her speech. “I look very important,” she says. Please tell her that isn’t her mustache. Tell her nicely. It was Grandpa who spotted it, of course, while checking his reflection in a shop window.',
   'Then it jumps onto a sleepy old dog. His nose twitches, and twitches, and ACHOO! Off it goes again, down the street. And you, don’t you sneeze. One sneeze on this page is plenty.',
   'It scurries into the bakery, climbs a tall birthday cake and sits right on top, like a fuzzy decoration. The baker drops a tray of buns. Don’t laugh! This is serious. Fine. You can laugh a little.',
   'Then a big magpie swoops down from the rooftops. It wants the soft mustache for its nest! “No!” shouts {name}. Quick, turn the page and help. Hurry, hurry, hurry!',
@@ -58,10 +58,10 @@ const step4: PageTexts = [
 
 /** Ages 6-7 challenging and ages 8-9 harder. */
 const step5: PageTexts = [
-  'Shh! Please whisper. Grandpa is asleep in his stripy deck chair under the apple tree, snoring like a little motorboat, with his newspaper on his tummy. {name}, Lumi the fox and Dream the bunny tiptoe past. You tiptoe too. Quietly, please.',
+  'Shh! Please whisper. Grandpa is asleep in his stripy deck chair under the apple tree, snoring like a little motorboat, with his newspaper on his tummy. {name}, Lumi the fox and Dream the bunny tiptoe past. You tiptoe too. Quietly, please. Grandpa loves looking fancy. He checks his reflection in every window he passes. Every single one.',
   'When Grandpa wakes up, he has a huge, fluffy, gingery mustache! He looks in the kitchen window and gasps. “Magnificent!” he says, twirling the ends. “I look exactly like a sea captain!” Now wait just a minute. Was that there before his nap? I don’t think so.',
   'Then the mustache wiggles. It wriggles. It does a little shimmy from side to side. And it hops right off Grandpa’s lip and runs away across the lawn! Say “Come back!” Louder than that! Hmm. It didn’t listen to you either.',
-  'Everyone chases it out of the gate and into town. It hops onto the mayor’s lip, right in the middle of her very serious speech. “Goodness,” she says. “I look very important.” Please tell her that isn’t her mustache. Tell her nicely.',
+  'Everyone chases it out of the gate and into town. It hops onto the mayor’s lip, right in the middle of her very serious speech. “Goodness,” she says. “I look very important.” Please tell her that isn’t her mustache. Tell her nicely. It was Grandpa who spotted it, of course, while checking his reflection in a shop window.',
   'Then it jumps onto a sleepy old dog outside the post office. His nose twitches, and twitches, and ACHOO! Off it hops again, wiggling down the street. And you, don’t you dare sneeze. One sneeze on this page is plenty.',
   'It scurries into the bakery, climbs a tall three-layer birthday cake and sits right on the top, like a fuzzy ginger decoration. The baker drops a whole tray of buns. Don’t laugh! This is very serious. Fine. You can laugh a little.',
   'Then a big black-and-white magpie swoops down from the rooftops, eyes gleaming. It wants the soft, fluffy mustache for its nest! “No!” shouts {name}, leaping forward. Quick, turn the page and help. Hurry, hurry, hurry!',
@@ -72,10 +72,10 @@ const step5: PageTexts = [
 
 /** Ages 8-9 at the most challenging level. */
 const step6: PageTexts = [
-  'Shh! Please whisper. Grandpa is fast asleep in his stripy deck chair under the apple tree, snoring gently like a little motorboat, with his newspaper over his tummy. {name}, Lumi the fox and Dream the bunny tiptoe past so they don’t wake him. You tiptoe too. Quietly, please. Quieter.',
+  'Shh! Please whisper. Grandpa is fast asleep in his stripy deck chair under the apple tree, snoring gently like a little motorboat, with his newspaper over his tummy. {name}, Lumi the fox and Dream the bunny tiptoe past so they don’t wake him. You tiptoe too. Quietly, please. Quieter. Grandpa loves looking fancy. He checks his reflection in every window he passes. Every single one.',
   'When Grandpa wakes up, he has a huge, fluffy, gingery mustache! He looks at his reflection in the kitchen window and gasps. “Magnificent!” he says, twirling the ends. “I look exactly like a sea captain!” Now wait just a minute. Was that there before his nap? I really don’t think so.',
   'Then the mustache wiggles. It wriggles. It does a little shimmy from side to side. And then it hops right off Grandpa’s lip and runs away across the lawn, rippling as it goes! Say “Come back!” Louder than that! Hmm. It didn’t listen to you either. Rude.',
-  'Everyone chases it out of the gate and into town. The mustache hops onto the mayor’s lip, right in the middle of her very serious speech in the square. “Goodness me,” she says, admiring her reflection. “I look very important indeed.” Please tell her that isn’t her mustache. Tell her nicely.',
+  'Everyone chases it out of the gate and into town. The mustache hops onto the mayor’s lip, right in the middle of her very serious speech in the square. “Goodness me,” she says, admiring her reflection. “I look very important indeed.” Please tell her that isn’t her mustache. Tell her nicely. It was Grandpa who spotted it, of course, while checking his reflection in a shop window.',
   'Then it jumps onto a sleepy old dog lying outside the post office. His nose twitches, and twitches, and twitches, and ACHOO! Off it hops again, wiggling down the cobbled street as fast as it can go. And you, don’t you dare sneeze. One sneeze on this page is plenty.',
   'It scurries into the bakery, climbs a tall three-layer birthday cake in the window and sits right on the very top, like a fuzzy ginger decoration. The baker drops a whole tray of buns. Don’t laugh! This is very, very serious. Fine. You can laugh a little bit.',
   'Then a big black-and-white magpie swoops down from the rooftops, eyes gleaming. It wants the soft, fluffy mustache to line its nest! “No!” shouts {name}, leaping forward with both hands out, faster than ever before. Quick, turn the page and help. Hurry, hurry, hurry!',
