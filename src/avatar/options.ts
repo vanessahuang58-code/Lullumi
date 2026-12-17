@@ -3,12 +3,48 @@ import sprites from './sprites.json';
 
 /** The three painted kids a child can start from. */
 export type Kid = 'girl' | 'boy' | 'boy2';
-export const kids: readonly { readonly id: Kid; readonly name: string; readonly thumb: string }[] =
-  [
-    { id: 'girl', name: 'Long waves', thumb: 'look1' },
-    { id: 'boy', name: 'Cosy hoodie', thumb: 'blook1' },
-    { id: 'boy2', name: 'Star cap', thumb: 'blook2' },
-  ];
+export interface KidInfo {
+  readonly id: Kid;
+  readonly name: string;
+  readonly thumb: string;
+  /** What the painting wears, for the outfit rows' titles. */
+  readonly top: string;
+  readonly bottom: string;
+  /** The thumbnail of the painted outfit, for the "Painted" colour. */
+  readonly outfitThumb: string;
+  /** How many freckles the painting starts with (0 to 3). */
+  readonly freckles: number;
+}
+export const kids: readonly KidInfo[] = [
+  {
+    id: 'girl',
+    name: 'Long waves',
+    thumb: 'look1',
+    top: 'Shirt',
+    bottom: 'Skirt',
+    outfitThumb: 'of1',
+    freckles: 2,
+  },
+  {
+    id: 'boy',
+    name: 'Cosy hoodie',
+    thumb: 'blook1',
+    top: 'Hoodie',
+    bottom: 'Pants',
+    outfitThumb: 'bof1',
+    freckles: 0,
+  },
+  {
+    id: 'boy2',
+    name: 'Star cap',
+    thumb: 'blook2',
+    top: 'Hoodie',
+    bottom: 'Pants',
+    outfitThumb: 'bof1',
+    freckles: 0,
+  },
+];
+export const kidInfo = (kid: Kid): KidInfo => kids.find((k) => k.id === kid)!;
 
 /** The painting of one kid: its size and where each recolourable part sits in its sheet. */
 export const heroes = sprites.heroes as unknown as Readonly<
@@ -114,6 +150,13 @@ export const shoePatterns = [
   'Flowers',
 ] as const;
 
+/** The patterns each garment comes in. */
+export const patternsFor: Readonly<Record<Garment, readonly string[]>> = {
+  top: clothPatterns,
+  bottom: clothPatterns,
+  shoes: shoePatterns,
+};
+
 /** Where each pattern's swatch sits in the pattern tile sheet. */
 export const patternTile: Readonly<Record<string, number>> = Object.fromEntries(
   [...clothPatterns].map((name, i) => [name, i]),
@@ -217,17 +260,17 @@ export type PaintedPet = 'cat' | 'bunny' | 'fox' | 'pup' | 'moth' | 'wolf';
 export interface Companion {
   readonly name: string;
   readonly kind: string;
-  /** The painted friend's parts, or the frame of a drawn friend. */
-  readonly art: { readonly painted: PaintedPet } | { readonly drawn: number };
-  readonly thumb?: string;
+  /** The painted friend's parts and thumbnail, or the frame of a drawn friend. */
+  readonly art:
+    { readonly painted: PaintedPet; readonly thumb: string } | { readonly drawn: number };
 }
 export const companions: readonly Companion[] = [
-  { name: 'Nova', kind: 'cat', art: { painted: 'cat' }, thumb: 'cp1' },
-  { name: 'Dream', kind: 'bunny', art: { painted: 'bunny' }, thumb: 'cp2' },
-  { name: 'Lumi', kind: 'fox', art: { painted: 'fox' }, thumb: 'cp3' },
-  { name: 'Luna', kind: 'star pup', art: { painted: 'pup' }, thumb: 'cp4' },
-  { name: 'The Moonmoths', kind: 'moths', art: { painted: 'moth' }, thumb: 'cp5' },
-  { name: 'Storm', kind: 'wolf', art: { painted: 'wolf' }, thumb: 'wolf' },
+  { name: 'Nova', kind: 'cat', art: { painted: 'cat', thumb: 'cp1' } },
+  { name: 'Dream', kind: 'bunny', art: { painted: 'bunny', thumb: 'cp2' } },
+  { name: 'Lumi', kind: 'fox', art: { painted: 'fox', thumb: 'cp3' } },
+  { name: 'Luna', kind: 'star pup', art: { painted: 'pup', thumb: 'cp4' } },
+  { name: 'The Moonmoths', kind: 'moths', art: { painted: 'moth', thumb: 'cp5' } },
+  { name: 'Storm', kind: 'wolf', art: { painted: 'wolf', thumb: 'wolf' } },
   { name: 'Barnaby', kind: 'sleepy bear', art: { drawn: 0 } },
   { name: 'Cheddar', kind: 'moon-cheese mouse', art: { drawn: 1 } },
   { name: 'Lotti', kind: 'axolotl', art: { drawn: 2 } },

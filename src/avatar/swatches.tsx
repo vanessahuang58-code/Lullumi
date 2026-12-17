@@ -47,7 +47,7 @@ export function thumbOption(label: string, cell: string): Option {
   return { label, render: (size) => <Thumb cell={cell} size={size} /> };
 }
 
-export function Thumb({ cell, size }: { readonly cell: string; readonly size: Size }) {
+function Thumb({ cell, size }: { readonly cell: string; readonly size: Size }) {
   const index = thumbs.items.indexOf(cell);
   const s = Math.max(size.w / thumbs.w, size.h / thumbs.h);
   return (

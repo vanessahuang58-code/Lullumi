@@ -37,6 +37,7 @@ import {
   saveBookmark,
   saveReaderSettings,
   type ReaderSettingsValues,
+  nameMaxLength,
 } from './settings';
 import { bookSteps, pickedLine, reachableSteps, type Progress, type Step } from './steps';
 
@@ -296,7 +297,7 @@ function Cover({
             placeholder="Child's name"
             accessibilityLabelledBy="hero-name"
             autoComplete="off"
-            maxLength={24}
+            maxLength={nameMaxLength}
           />
         </Stack>
 

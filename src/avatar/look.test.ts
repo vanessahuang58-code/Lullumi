@@ -51,6 +51,13 @@ describe('AvatarLook.process', () => {
     });
   });
 
+  it('keeps a pick that shares a place with what the painting already wears', () => {
+    const bow = named('Bow');
+    expect(AvatarLook.process({ kid: 'girl', accessories: [bow, starClip] }).accessories).toEqual([
+      bow,
+    ]);
+  });
+
   it('leaves out what the painting already wears', () => {
     expect(AvatarLook.process({ kid: 'girl', accessories: [starClip, star] }).accessories).toEqual([
       star,

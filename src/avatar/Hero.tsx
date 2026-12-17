@@ -17,15 +17,14 @@ import {
   pursePlace,
 } from './art';
 import { Crop } from './Crop';
-import { wearable, type LookValues } from './look';
+import type { LookValues } from './look';
 import {
   accessories,
   clothColors,
-  clothPatterns,
   garments,
   heroes,
   patternInk,
-  shoePatterns,
+  patternsFor,
   type Garment,
   type Kid,
 } from './options';
@@ -89,7 +88,7 @@ export function Hero({ look, still }: { readonly look: LookValues; readonly stil
   const lid = lids[kid];
   const back: Placed[] = [];
   const front: Placed[] = [];
-  for (const a of wearable(kid, look.accessories)) placeAccessory(kid, a, back, front);
+  for (const a of look.accessories) placeAccessory(kid, a, back, front);
 
   return (
     <View style={{ width: hero.w, height: hero.h }}>
@@ -169,7 +168,7 @@ function GarmentLayers({
   readonly color: number;
 }) {
   const [x, y, w, h] = garments[kid][garment];
-  const patterns = garment === 'shoes' ? shoePatterns : clothPatterns;
+  const patterns = patternsFor[garment];
   // The sheet holds the shape, its shade, then a frame for each pattern after Plain.
   const frames = 1 + patterns.length;
   const hex = clothColors[color]?.[1] ?? '';

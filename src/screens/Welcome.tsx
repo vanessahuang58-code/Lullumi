@@ -1,4 +1,4 @@
-import { useController, useSuspense } from '@data-client/react';
+import { useController, useLoading, useSuspense } from '@data-client/react';
 import {
   a11yState,
   Button,
@@ -12,7 +12,7 @@ import {
 } from '@reactive/silk-native';
 import { Image } from 'expo-image';
 import { Stack as Screen, useRouter } from 'expo-router';
-import { Suspense, useState } from 'react';
+import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { paintedPets } from '@/avatar/art';
@@ -27,12 +27,11 @@ import {
   type FamilyValues,
   type Goal,
 } from '@/family/profile';
-import { getReaderSettings, saveReaderSettings } from '@/reader/settings';
+import { getReaderSettings, nameMaxLength, saveReaderSettings } from '@/reader/settings';
 import { brand } from '@/theme/palette';
 import { Page } from '@/ui/Page';
-import { useHydrated } from '@/ui/useHydrated';
 import { ChoiceChips } from '@/ui/ChoiceChips';
-import { Waiting } from '@/ui/Waiting';
+import { Loaded } from '@/ui/Loaded';
 
 type Step = 'who' | 'kid' | 'check' | 'child' | 'goals' | 'handover';
 
@@ -46,17 +45,12 @@ const grownUpSteps: readonly Step[] = ['check', 'child', 'goals'];
  * character.
  */
 export function Welcome() {
-  const hydrated = useHydrated();
   return (
     <>
       <Screen.Screen options={{ title: 'Welcome to Lullumi' }} />
-      {hydrated ? (
-        <Suspense fallback={<Waiting />}>
-          <Setup />
-        </Suspense>
-      ) : (
-        <Waiting />
-      )}
+      <Loaded>
+        <Setup />
+      </Loaded>
     </>
   );
 }
@@ -73,25 +67,21 @@ function Setup() {
     goals: saved.goals,
   });
 
-  const [saving, setSaving] = useState(false);
+  const reader = useSuspense(getReaderSettings);
+  const name = family.name.trim();
 
-  async function finish() {
-    if (saving) return;
-    setSaving(true);
-    try {
-      await ctrl.fetch(saveFamilyProfile, family);
+  const [finish, saving] = useLoading(async () => {
+    await Promise.all([
+      ctrl.fetch(saveFamilyProfile, family),
       // The books call the child by name and pitch the words to their age.
-      const reader = await ctrl.fetch(getReaderSettings);
-      await ctrl.fetch(saveReaderSettings, {
-        name: family.name.trim(),
+      ctrl.fetch(saveReaderSettings, {
+        name,
         age: ageGroupOn(new Date(), family),
         level: reader.level,
-      });
-      setStep('handover');
-    } finally {
-      setSaving(false);
-    }
-  }
+      }),
+    ]);
+    setStep('handover');
+  });
 
   const at = grownUpSteps.indexOf(step);
   return (
@@ -115,7 +105,7 @@ function Setup() {
         {step === 'goals' ? (
           <Goals
             picked={family.goals}
-            name={family.name.trim()}
+            name={name}
             onChange={(g) => setFamily({ ...family, goals: g })}
             onBack={() => setStep('child')}
             onNext={finish}
@@ -123,7 +113,7 @@ function Setup() {
           />
         ) : null}
         {step === 'handover' ? (
-          <Handover name={family.name.trim()} onGo={() => router.replace('/avatar')} />
+          <Handover name={name} onGo={() => router.replace('/avatar')} />
         ) : null}
       </Stack>
     </Page>
@@ -141,9 +131,7 @@ function Lumi({ size = 180 }: { readonly size?: number }) {
       accessibilityLabel="Lumi the fox"
     >
       <Image source={fox.body} style={StyleSheet.absoluteFill} accessible={false} />
-      {fox.head ? (
-        <Image source={fox.head} style={StyleSheet.absoluteFill} accessible={false} />
-      ) : null}
+      <Image source={fox.head} style={StyleSheet.absoluteFill} accessible={false} />
     </View>
   );
 }
@@ -305,7 +293,7 @@ function AboutChild({
           placeholder="First name"
           accessibilityLabelledBy="child-name"
           autoComplete="off"
-          maxLength={24}
+          maxLength={nameMaxLength}
         />
       </Stack>
       <Stack gap="2">

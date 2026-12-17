@@ -1,14 +1,15 @@
-import { useController, useSuspense } from '@data-client/react';
-import { Pressable, Text } from '@reactive/silk-native';
+import { useController, useLoading, useSuspense } from '@data-client/react';
+import { a11yState, Pressable, Text } from '@reactive/silk-native';
 import { Image } from 'expo-image';
 import { Stack as Screen, useRouter } from 'expo-router';
-import { Suspense, useRef, useState, type ComponentRef } from 'react';
+import { useRef, useState, type ComponentRef } from 'react';
 import { ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import { paper, ribbon, ribbonSize, stageSize } from '@/avatar/art';
 import {
   getAvatarLook,
   saveAvatarLook,
+  offeredAccessories,
   switchKid,
   toggleAccessory,
   type LookValues,
@@ -17,16 +18,16 @@ import {
   accessories,
   type Accessory,
   clothColors,
-  clothPatterns,
   companionLabel,
   companions,
   eyeColors,
   freckles,
   hairColors,
   hairStyles,
+  kidInfo,
   kids,
-  paintedOn,
-  shoePatterns,
+  patternsFor,
+  type Garment,
   skinTones,
 } from '@/avatar/options';
 import { OptionRow, type Option } from '@/avatar/OptionRow';
@@ -40,8 +41,7 @@ import {
   thumbOption,
 } from '@/avatar/swatches';
 import { storybook } from '@/theme/palette';
-import { useHydrated } from '@/ui/useHydrated';
-import { Waiting } from '@/ui/Waiting';
+import { Loaded } from '@/ui/Loaded';
 
 /** Wider than this, the stage stands beside the choices; narrower, above them. */
 const sideBySide = 760;
@@ -52,17 +52,12 @@ const sideBySide = 760;
  * on the painted kid at once. Done saves it and opens the home page.
  */
 export function AvatarBuilder() {
-  const hydrated = useHydrated();
   return (
     <View style={styles.page}>
       <Screen.Screen options={{ title: 'Create your avatar' }} />
-      {hydrated ? (
-        <Suspense fallback={<Waiting />}>
-          <Builder />
-        </Suspense>
-      ) : (
-        <Waiting />
-      )}
+      <Loaded>
+        <Builder />
+      </Loaded>
     </View>
   );
 }
@@ -80,10 +75,10 @@ function Builder() {
     (value: LookValues[K]) =>
       setLook((l) => ({ ...l, [key]: value }));
 
-  async function done() {
+  const [done, saving] = useLoading(async () => {
     await ctrl.fetch(saveAvatarLook, look);
     router.replace('/');
-  }
+  });
 
   const ribbonWidth = Math.min(width - 32, wide ? 520 : 300);
   const title = (
@@ -113,6 +108,7 @@ function Builder() {
         <MainButton
           label={page === 0 ? 'Next' : 'Done!'}
           onPress={page === 0 ? () => turnTo(1) : done}
+          disabled={saving}
         />
       </View>
     </Parchment>
@@ -220,30 +216,31 @@ function Features({ look, set, setLook, wide }: PageProps & { readonly wide: boo
 /** Page 2: clothes, shoes, a little magic and a companion. */
 function Outfit({ look, set, setLook }: PageProps) {
   const colors = clothColors.map(([name, color]) =>
-    color ? colorOption(name, color) : thumbOption(name, look.kid === 'girl' ? 'of1' : 'bof1'),
+    color ? colorOption(name, color) : thumbOption(name, kidInfo(look.kid).outfitThumb),
   );
   const worn = look.accessories;
-  // Accessory indices on offer; the kid's painting may already wear one.
-  const offered = accessories.flatMap((a, i) => (a.name === paintedOn[look.kid] ? [] : [i]));
+  // The row's choices map to these accessories; the kid's painting may already wear one.
+  const offered = offeredAccessories(look.kid);
   const magic: Option[] = offered.map((i) => {
     const a: Accessory = accessories[i]!;
     return a.thumb ? thumbOption(a.name, a.thumb) : drawnAccessoryOption(a.name, a.frame);
   });
   const friends: Option[] = companions.map((c) =>
-    c.thumb
-      ? thumbOption(companionLabel(c), c.thumb)
-      : drawnPetOption(companionLabel(c), 'drawn' in c.art ? c.art.drawn : 0),
+    'drawn' in c.art
+      ? drawnPetOption(companionLabel(c), c.art.drawn)
+      : thumbOption(companionLabel(c), c.art.thumb),
   );
   const garmentRows = (
     title: string,
-    patterns: readonly string[],
-    pattern: 'top' | 'bottom' | 'shoes',
+    pattern: Garment,
     color: 'topColor' | 'bottomColor' | 'shoeColor',
   ) => (
     <>
       <OptionRow
         title={title}
-        options={patterns.map((p) => patternOption(p, clothColors[look[color]]?.[1] ?? ''))}
+        options={patternsFor[pattern].map((p) =>
+          patternOption(p, clothColors[look[color]]?.[1] ?? ''),
+        )}
         picked={look[pattern]}
         onPick={set(pattern)}
         size={{ w: 48, h: 40 }}
@@ -260,9 +257,9 @@ function Outfit({ look, set, setLook }: PageProps) {
   return (
     <>
       <Title>Choose Your Outfit</Title>
-      {garmentRows(look.kid === 'girl' ? 'Shirt' : 'Hoodie', clothPatterns, 'top', 'topColor')}
-      {garmentRows(look.kid === 'girl' ? 'Skirt' : 'Pants', clothPatterns, 'bottom', 'bottomColor')}
-      {garmentRows('Shoes', shoePatterns, 'shoes', 'shoeColor')}
+      {garmentRows(kidInfo(look.kid).top, 'top', 'topColor')}
+      {garmentRows(kidInfo(look.kid).bottom, 'bottom', 'bottomColor')}
+      {garmentRows('Shoes', 'shoes', 'shoeColor')}
       <OptionRow
         title="Add a Little Magic"
         options={magic}
@@ -343,7 +340,7 @@ function PagerButton({
       accessibilityLabel={label}
       disabled={disabled}
       onPress={onPress}
-      style={[styles.pagerButton, disabled && styles.pagerDisabled]}
+      style={[styles.pagerButton, disabled && styles.dimmed]}
     >
       <Text role="label" style={styles.pagerText} accessible={false}>
         {back ? '‹' : '›'}
@@ -356,16 +353,20 @@ function MainButton({
   label,
   onPress,
   quiet = false,
+  disabled = false,
 }: {
   readonly label: string;
   readonly onPress: () => void;
   readonly quiet?: boolean;
+  readonly disabled?: boolean;
 }) {
   return (
     <Pressable
       accessibilityRole="button"
       onPress={onPress}
-      style={[styles.main, quiet && styles.mainQuiet]}
+      disabled={disabled}
+      {...a11yState({ disabled })}
+      style={[styles.main, quiet && styles.mainQuiet, disabled && styles.dimmed]}
     >
       <Text role="heading" style={styles.mainText}>
         {quiet ? label : `★  ${label}  ★`}
@@ -436,7 +437,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  pagerDisabled: { opacity: 0.55 },
+  dimmed: { opacity: 0.55 },
   pagerLabel: {
     minWidth: 88,
     height: 42,

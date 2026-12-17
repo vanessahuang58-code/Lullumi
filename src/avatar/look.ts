@@ -13,6 +13,7 @@ import {
   hairStyles,
   heroes,
   kidHair,
+  kidInfo,
   kids,
   paintedOn,
   shoePatterns,
@@ -46,7 +47,7 @@ export function startingLook(kid: Kid, companion = 0): LookValues {
     kid,
     skin: layers.skin.default,
     eye: layers.eye.default,
-    freckles: kid === 'girl' ? 2 : 0,
+    freckles: kidInfo(kid).freckles,
     hairStyle: kidHair[kid],
     hairColor: layers.hair.default,
     top: 0,
@@ -107,15 +108,23 @@ export class AvatarLook extends Entity implements LookValues {
       bottomColor: pick(input.bottomColor, clothColors.length, 0),
       shoes: pick(input.shoes, shoePatterns.length, 0),
       shoeColor: pick(input.shoeColor, clothColors.length, 0),
-      accessories: wearable(kid, wearOnePerPlace(worn)),
+      accessories: wearOnePerPlace(wearable(kid, worn)),
       companion: pick(input.companion, companions.length, 0),
     };
   }
 }
 
 /** Leaves out an accessory the kid's painting already wears. */
-export function wearable(kid: Kid, worn: readonly number[]): number[] {
+function wearable(kid: Kid, worn: readonly number[]): number[] {
   return worn.filter((a) => accessories[a]?.name !== paintedOn[kid]);
+}
+
+/** The accessories offered to a kid, by index in `accessories`. */
+export function offeredAccessories(kid: Kid): number[] {
+  return wearable(
+    kid,
+    accessories.map((_, i) => i),
+  );
 }
 
 /** Swaps in another kid, keeping every pick that still fits them. */

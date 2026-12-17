@@ -215,21 +215,19 @@ export function Companion({
         ]}
       >
         <Image source={pet.body} style={[size, { position: 'absolute' }]} accessible={false} />
-        {pet.head ? (
-          <Animated.View
-            style={[
-              size,
-              { position: 'absolute', transformOrigin: pet.nod },
-              on && loopMotion.nod,
-              on && {
-                animationDelay: `${-0.7 * index}s`,
-                animationDuration: `${3.4 + (index % 3) * 0.55}s`,
-              },
-            ]}
-          >
-            <Image source={pet.head} style={size} accessible={false} />
-          </Animated.View>
-        ) : null}
+        <Animated.View
+          style={[
+            size,
+            { position: 'absolute', transformOrigin: pet.nod },
+            on && loopMotion.nod,
+            on && {
+              animationDelay: `${-0.7 * index}s`,
+              animationDuration: `${3.4 + (index % 3) * 0.55}s`,
+            },
+          ]}
+        >
+          <Image source={pet.head} style={size} accessible={false} />
+        </Animated.View>
       </Animated.View>
     );
   }

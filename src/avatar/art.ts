@@ -145,7 +145,7 @@ export const earLobe: Readonly<Record<Kid, readonly [number, number]>> = {
 /** A painted companion: its body and its nodding head, drawn the same size. */
 export interface PaintedPet {
   readonly body: number;
-  readonly head?: number;
+  readonly head: number;
   readonly w: number;
   readonly h: number;
   /** The point the head nods around. */

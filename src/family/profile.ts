@@ -1,7 +1,7 @@
 import { Endpoint, Entity } from '@data-client/endpoint';
 
 import { loadSaved, save } from '@/storage/device';
-import type { AgeGroup } from '@/stories/starter';
+import { ageGroups, type AgeGroup } from '@/stories/starter';
 
 /** What a family can want from Lullumi; they pick as many as fit. */
 export const goals = {
@@ -46,10 +46,7 @@ export function ageOn(today: Date, month: number, year: number): number {
 
 /** The story age group for a child's age. */
 export function ageGroupFor(age: number): AgeGroup {
-  if (age <= 3) return '2-3';
-  if (age <= 5) return '4-5';
-  if (age <= 7) return '6-7';
-  return '8-9';
+  return ageGroups.find((g) => age <= Number(g.split('-')[1])) ?? ageGroups.at(-1)!;
 }
 
 /** The story age group for a child, from their birth month and year. */
