@@ -71,6 +71,7 @@ import fireflyAfraidOfTheDark from './firefly-afraid-of-the-dark';
 import fireflyLanternWalk from './firefly-lantern-walk';
 import firstFootAtMidnight from './first-foot-at-midnight';
 import forestThatForgotToGlow from './forest-that-forgot-to-glow';
+import { friendsBooks } from './friends';
 import fridgeThatSnowed from './fridge-that-snowed';
 import friendlyYetiOfFrostyPeak from './friendly-yeti-of-frosty-peak';
 import giantCarrotTugOfWar from './giant-carrot-tug-of-war';
@@ -281,7 +282,6 @@ import worryMonsterWhoAteTheWhatIfs from './worry-monster-who-ate-the-what-ifs';
 import yamTooBigToCarry from './yam-too-big-to-carry';
 import yellowFlowersOfNewYear from './yellow-flowers-of-new-year';
 import zebraWhoWantedSpots from './zebra-who-wanted-spots';
-import { friendsBooks } from './friends';
 import type { AgeGroup, ReadingLevel, StarterStory } from './types';
 
 export { genres } from './types';

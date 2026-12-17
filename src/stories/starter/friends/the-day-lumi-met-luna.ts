@@ -166,12 +166,12 @@ export default {
         {
           icon: '☀️',
           label: 'Draw a sun',
-          line: '{name} draws a big smiling sun on the leaf.',
+          line: '{name} draws a big smiling sun on the note.',
         },
         {
           icon: '⭐',
           label: 'Draw a star',
-          line: '{name} draws a little twinkly star on the leaf.',
+          line: '{name} draws a little twinkly star on the note.',
         },
       ],
     },

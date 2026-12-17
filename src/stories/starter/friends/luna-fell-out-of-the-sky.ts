@@ -10,7 +10,7 @@ const step1: PageTexts = [
   'Oops! Down, down, down.',
   'Plop. Soft grass.',
   'A glow! {name} sees it.',
-  'Hello, little light.',
+  'Hello, little light. Scared?',
   '“I fell. I want home.”',
   'My star is far away.',
   'A ladder? Too short.',
@@ -30,7 +30,7 @@ const step2: PageTexts = [
   'One night she leans too far. Down, down, down she falls.',
   'Plop. She lands in soft silver grass. Everything is big.',
   '{name} looks out the window and sees a little glow.',
-  '{name} tiptoes out. “Hello, little light,” says {name}.',
+  '{name} tiptoes out. “Hello, little light,” says {name}. Luna is scared.',
   '“I fell,” says Luna. “I want to go home.” “I’m not scared!” Flick, flick goes her star.',
   '“My star is so far away, it looks tiny,” says Luna.',
   '{name} brings a ladder. It is much too short.',
@@ -177,7 +177,7 @@ export default {
     },
     {
       afterPage: 11,
-      ask: 'What should {name} give Luna to remember the meadow: a corner of the blanket, or a smooth pebble?',
+      ask: 'What should {name} give Luna to remember this place: a corner of the blanket, or a smooth pebble?',
       options: [
         {
           icon: '🧸',
