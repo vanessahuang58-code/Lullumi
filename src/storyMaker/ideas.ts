@@ -1,0 +1,387 @@
+import { removeBlocked } from '@/safety/blockedWords';
+import type { Dictionary, WordKind } from '@/words/dictionary';
+
+import { decks, type DeckName, type Ingredient, type Setting } from './ingredients';
+import { places } from './places';
+import type { StoryKind } from './types';
+
+/** A new friend the idea asked for: "a dragon named Sparkle who loves pancakes". */
+export interface IdeaFriend {
+  /** What the friend is: "dragon". */
+  readonly kind: string;
+  /** The animal group or creature list it came from, when it is in our lists. */
+  readonly ingredient?: Ingredient;
+  /** The name the child gave it. */
+  readonly name?: string;
+  /** What the child said about it, in story words: "who loved pancakes". */
+  readonly about?: string;
+}
+
+/** What the mixer understood from a child's idea. */
+export interface Idea {
+  readonly friend?: IdeaFriend;
+  readonly foods: readonly string[];
+  readonly things: readonly string[];
+  readonly toys: readonly string[];
+  readonly rides: readonly string[];
+  readonly instruments: readonly string[];
+  readonly helpers: readonly string[];
+  readonly plants: readonly string[];
+  readonly place?: Setting;
+  /** Every word of the idea the mixer knows, lowercase, to match plots. */
+  readonly words: ReadonlySet<string>;
+  /** The kind of story the idea sounds like, if any. */
+  readonly kindHint?: StoryKind;
+  /** The idea's words the story will use, for the "I heard" line. */
+  readonly heard: readonly string[];
+  /** Words taken out because they are blocked. */
+  readonly removed: readonly string[];
+}
+
+/** Words that point to a kind of story. */
+const kindWords: Readonly<Record<StoryKind, readonly string[]>> = {
+  bedtime: [
+    'sleep',
+    'sleepy',
+    'bed',
+    'bedtime',
+    'night',
+    'dream',
+    'dreams',
+    'tired',
+    'yawn',
+    'pillow',
+    'goodnight',
+    'lullaby',
+    'cozy',
+  ],
+  mystery: [
+    'mystery',
+    'missing',
+    'lost',
+    'clue',
+    'clues',
+    'secret',
+    'hidden',
+    'detective',
+    'strange',
+    'disappeared',
+    'vanished',
+  ],
+  galaxy: [
+    'space',
+    'planet',
+    'planets',
+    'rocket',
+    'star',
+    'stars',
+    'galaxy',
+    'moon',
+    'comet',
+    'alien',
+    'aliens',
+    'astronaut',
+    'universe',
+  ],
+  teamwork: [
+    'together',
+    'team',
+    'friends',
+    'help',
+    'helping',
+    'build',
+    'race',
+    'share',
+    'sharing',
+    'rescue',
+  ],
+  silly: [
+    'silly',
+    'funny',
+    'giggle',
+    'laugh',
+    'crazy',
+    'weird',
+    'wacky',
+    'goofy',
+    'joke',
+    'upside',
+  ],
+};
+
+/** People the stories don't cast as new friends yet (family comes with the premium plan). */
+const notFriends = new Set(
+  'mom mommy mum mummy dad daddy mother father sister brother baby grandma grandpa granny nana papa aunt uncle cousin family parent parents kid kids child children boy girl man woman person people friend friends someone somebody everyone'.split(
+    ' ',
+  ),
+);
+
+/** Small words that never pick an ingredient. */
+const skipWords = new Set(
+  'a an the and or but of to in on at by for with from about story stories who that which can could loves love likes like wants want is was has had named called very really big little small tiny one two some lots it its they them he she his her my me we our you your i this there when then so not no yes go goes went make makes made day'.split(
+    ' ',
+  ),
+);
+
+const pastTense: Readonly<Record<string, string>> = {
+  can: 'could',
+  loves: 'loved',
+  love: 'loved',
+  likes: 'liked',
+  like: 'liked',
+  wants: 'wanted',
+  want: 'wanted',
+  is: 'was',
+  are: 'were',
+  has: 'had',
+  have: 'had',
+  lives: 'lived',
+  eats: 'ate',
+  plays: 'played',
+  sings: 'sang',
+  dances: 'danced',
+  flies: 'flew',
+  swims: 'swam',
+  runs: 'ran',
+  needs: 'needed',
+  hates: 'didn’t like',
+  knows: 'knew',
+  says: 'said',
+  makes: 'made',
+};
+
+/** Ingredient lists the idea can name, and which kind of idea slot each fills. */
+const lexiconDecks: readonly DeckName[] = [
+  'animals',
+  'creatures',
+  'foods',
+  'objects',
+  'play',
+  'travel',
+  'music',
+  'jobs',
+  'plants',
+];
+
+let lexicon: ReadonlyMap<string, Ingredient> | undefined;
+
+/** Every ingredient by its lowercase name (and without a final "s"), built once. */
+function ingredientLexicon(): ReadonlyMap<string, Ingredient> {
+  if (lexicon) return lexicon;
+  const map = new Map<string, Ingredient>();
+  for (const deck of lexiconDecks) {
+    for (const item of decks[deck].filter(isNamedThing)) {
+      const key = item.text.toLowerCase();
+      if (!map.has(key)) map.set(key, item);
+    }
+  }
+  lexicon = map;
+  return map;
+}
+
+/** Whether an ingredient is a thing a story can hold, not a game or a way of moving ("tag", "hopping"). */
+export function isNamedThing(item: Ingredient): boolean {
+  if (item.deck === 'play') return item.group === 'Classic toys';
+  if (item.deck === 'music') return item.group === 'Instruments';
+  if (item.deck === 'travel') return !item.text.endsWith('ing');
+  return true;
+}
+
+/** The ingredient a run of words names, trying the plural's singular too. */
+function findIngredient(words: string): Ingredient | undefined {
+  const map = ingredientLexicon();
+  return (
+    map.get(words) ??
+    (words.endsWith('ies') ? map.get(`${words.slice(0, -3)}y`) : undefined) ??
+    (words.endsWith('es') ? map.get(words.slice(0, -2)) : undefined) ??
+    (words.endsWith('s') ? map.get(words.slice(0, -1)) : undefined)
+  );
+}
+
+/** The singular of a plural the dictionary knows ("dragons": "dragon"), or the word itself. */
+function singular(word: string, dictionary: Dictionary): string {
+  for (const [ending, swap] of [
+    ['ies', 'y'],
+    ['es', ''],
+    ['s', ''],
+  ] as const) {
+    if (word.endsWith(ending) && word.length > ending.length + 2) {
+      const base = word.slice(0, -ending.length) + swap;
+      if (dictionary.lookup(base)) return base;
+    }
+  }
+  return word;
+}
+
+/**
+ * What a child's idea asks for. Blocked words are dropped first. Then the
+ * idea's words are matched to the ingredient lists ("baby dragon", "pancakes"),
+ * and words the lists don't have are sorted by the dictionary (an axolotl is
+ * an animal, lasagna is a food).
+ */
+export function readIdea(text: string, dictionary: Dictionary): Idea {
+  const { text: clean, removed } = removeBlocked(text);
+  const original = clean.replace(/[’]/g, "'");
+  const tokens = original.match(/[A-Za-z]+(?:'[a-z]+)?/g) ?? [];
+  const lower = tokens.map((t) => t.toLowerCase());
+
+  const heard: string[] = [];
+  const words = new Set<string>();
+  const found: { deck: DeckName; group: string; text: string; at: number }[] = [];
+  const dictionaryFinds: { kind: WordKind; word: string; at: number }[] = [];
+  let name: string | undefined;
+  let place: Setting | undefined;
+
+  for (let i = 0; i < lower.length; i++) {
+    const word = lower[i]!;
+    if ((word === 'named' || word === 'called') && tokens[i + 1]) {
+      const given = tokens[i + 1]!;
+      if (/^[A-Za-z]{2,14}$/.test(given) && !skipWords.has(given.toLowerCase())) {
+        name = given[0]!.toUpperCase() + given.slice(1);
+        heard.push(name);
+        i++;
+      }
+      continue;
+    }
+    if (skipWords.has(word)) continue;
+    words.add(word);
+    words.add(singular(word, dictionary));
+    // The longest run of words that names an ingredient: "ice cream truck" before "ice".
+    let matched = false;
+    for (let length = 3; length >= 1 && !matched; length--) {
+      if (i + length > lower.length) continue;
+      const run = lower.slice(i, i + length).join(' ');
+      const item = findIngredient(run);
+      if (item) {
+        found.push({ deck: item.deck, group: item.group, text: item.text, at: i });
+        heard.push(item.text);
+        i += length - 1;
+        matched = true;
+      }
+    }
+    if (matched) continue;
+    const placeMatch = place ? undefined : places.find((p) => p.words.includes(word));
+    if (placeMatch) {
+      place = placeMatch;
+      heard.push(word);
+      continue;
+    }
+    const known = dictionary.lookup(word);
+    // Rare words (and names of real people and towns, which the dictionary also lists) don't
+    // become friends or places, except animals: an idea about a kinkajou gets a kinkajou.
+    if (known?.kind && !notFriends.has(word) && (known.grade || known.kind === 'animal')) {
+      dictionaryFinds.push({ kind: known.kind, word: singular(word, dictionary), at: i });
+    }
+  }
+
+  const ofDeck = (...deckNames: DeckName[]) =>
+    found.filter((f) => deckNames.includes(f.deck)).map((f) => f.text);
+  const ofKind = (kind: WordKind) =>
+    dictionaryFinds.filter((f) => f.kind === kind).map((f) => f.word);
+
+  // The friend: the first animal or creature, from our lists or the dictionary.
+  const listed = found.find((f) => f.deck === 'animals' || f.deck === 'creatures');
+  const fromDictionary = dictionaryFinds.find((f) => f.kind === 'animal' || f.kind === 'person');
+  let friend: IdeaFriend | undefined;
+  if (listed) {
+    friend = {
+      kind: listed.text,
+      ingredient: { deck: listed.deck, group: listed.group, text: listed.text },
+    };
+  } else if (fromDictionary) {
+    friend = { kind: fromDictionary.word };
+    heard.push(fromDictionary.word);
+  } else if (name) {
+    friend = { kind: 'friend' };
+  }
+  if (friend) {
+    const at = listed?.at ?? fromDictionary?.at ?? -1;
+    const about = at >= 0 ? clauseAfter(lower, at, dictionary) : undefined;
+    friend = { ...friend, ...(name && { name }), ...(about && { about }) };
+  }
+
+  if (!place) {
+    const spot = dictionaryFinds.find((f) => f.kind === 'place' || f.kind === 'nature');
+    if (spot) {
+      place = customPlace(spot.word);
+      heard.push(spot.word);
+    }
+  }
+
+  const extraFoods = ofKind('food');
+  const extraThings = ofKind('thing');
+  const extraPlants = ofKind('plant');
+  heard.push(...extraFoods, ...extraThings, ...extraPlants);
+
+  return {
+    ...(friend && { friend }),
+    foods: [...ofDeck('foods'), ...extraFoods],
+    things: [...ofDeck('objects'), ...extraThings],
+    toys: ofDeck('play'),
+    rides: ofDeck('travel'),
+    instruments: ofDeck('music'),
+    helpers: ofDeck('jobs'),
+    plants: [...ofDeck('plants'), ...extraPlants],
+    ...(place && { place }),
+    words,
+    ...(kindFrom(words) && { kindHint: kindFrom(words) }),
+    heard: [...new Set(heard)],
+    removed,
+  };
+}
+
+/** The kind of story an idea's words point to most, if any. */
+function kindFrom(words: ReadonlySet<string>): StoryKind | undefined {
+  let best: StoryKind | undefined;
+  let bestCount = 0;
+  for (const [kind, hints] of Object.entries(kindWords) as [StoryKind, readonly string[]][]) {
+    const count = hints.filter((w) => words.has(w)).length;
+    if (count > bestCount) {
+      best = kind;
+      bestCount = count;
+    }
+  }
+  return best;
+}
+
+/**
+ * What the child said about the friend, after "who" or "that": "who can fly"
+ * becomes "who could fly". Only a few known words, so it always reads well.
+ */
+function clauseAfter(
+  lower: readonly string[],
+  at: number,
+  dictionary: Dictionary,
+): string | undefined {
+  let i = at + 1;
+  // Skip "named Sparkle".
+  if (lower[i] === 'named' || lower[i] === 'called') i += 2;
+  if (lower[i] !== 'who' && lower[i] !== 'that') return undefined;
+  const verb = lower[i + 1];
+  if (!verb || !pastTense[verb]) return undefined;
+  const rest: string[] = [];
+  for (let j = i + 2; j < lower.length && rest.length < 4; j++) {
+    const w = lower[j]!;
+    if (w === 'and' || w === 'but' || w === 'named' || w === 'called') break;
+    if (!dictionary.lookup(w) && !skipWords.has(w)) return undefined;
+    rest.push(w);
+  }
+  if (rest.length === 0 && verb !== 'can') return undefined;
+  return ['who', pastTense[verb], ...rest].join(' ');
+}
+
+/** A place from a dictionary word the place lists don't have: "a volcano". */
+function customPlace(word: string): Setting {
+  const article = /^[aeiou]/.test(word) ? 'an' : 'a';
+  return {
+    id: `place:word:${word}`,
+    at: `near ${article} ${word}`,
+    see: '',
+    hear: '',
+    smell: '',
+    food: '',
+    time: 'both',
+    fits: ['silly', 'mystery', 'teamwork', 'galaxy', 'bedtime'],
+    words: [word],
+  };
+}

@@ -62,3 +62,37 @@ python3 scripts/words/build_grade_words.py --scowl scowl/package --bad en
 - **LDNOOBW** (List of Dirty, Naughty, Obscene, and Otherwise Bad Words), by Shutterstock, under
   [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): words to keep out.
 - The hand lists in `hand/` were written for Lullumi.
+
+# The app's dictionary and blocked words
+
+`scripts/words/build_dictionary.py` builds two files the app uses:
+
+- `src/words/dictionaryData.ts`: 164,722 kid-safe English words the app knows, so the Story mixer can
+  understand any word in a child's idea. Each word has its school grade from `grade-words.tsv` (none
+  for grown-up words) and what kind of word it is (an animal, a food, a place, a person...). The app
+  loads it only when a story is made, since it is about 2 MB.
+- `src/safety/blockedWordsData.ts`: the blocked words (every form the dictionary has), blocked
+  phrases, and the word parts and starts that block a word, using the same rules as
+  `grade-words.tsv`. No story, idea or ingredient may use them.
+
+To build them again, after changing a hand list or `grade-words.tsv`:
+
+```sh
+curl -fsSLO https://downloads.sourceforge.net/project/wordlist/SCOWL/2020.12.07/scowl-2020.12.07.tar.gz
+tar xzf scowl-2020.12.07.tar.gz
+npm pack wordnet-db && mkdir wordnet && tar xzf wordnet-db-*.tgz -C wordnet
+curl -fsSLO https://raw.githubusercontent.com/LDNOOBW/List-of-Dirty-Naughty-Obscene-and-Otherwise-Bad-Words/master/en
+pip install wordfreq
+python3 scripts/words/build_dictionary.py --scowl scowl-2020.12.07/final \
+  --wordnet wordnet/package/dict --bad en
+```
+
+The dictionary holds SCOWL's words up to size 70 in every English spelling, plus every one-word
+entry in WordNet.
+
+- **WordNet 3.0**, by Princeton University, through the `wordnet-db` npm package: extra words, and
+  what kind of word each is. "WordNet 3.0 Copyright 2006 by Princeton University. All rights
+  reserved. THIS SOFTWARE AND DATABASE IS PROVIDED "AS IS" AND PRINCETON UNIVERSITY MAKES NO
+  REPRESENTATIONS OR WARRANTIES, EXPRESS OR IMPLIED." Its license allows use, copying and
+  distribution for any purpose without fee, as long as this notice stays.
+- The grades come from `grade-words.tsv`, so `dictionaryData.ts` is shared under CC BY-SA 4.0 too.

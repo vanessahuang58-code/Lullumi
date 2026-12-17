@@ -7,7 +7,6 @@ import sky from '@/assets/art/home-sky.svg';
 import { Bookshelf } from '@/stories/Bookshelf';
 import { moodLabel, moodList, moods, stories } from '@/stories/catalog';
 import { brand } from '@/theme/palette';
-import { ComingSoon } from '@/ui/ComingSoon';
 import { Page } from '@/ui/Page';
 
 export function Home() {
@@ -32,11 +31,11 @@ export function Home() {
         </View>
 
         <Inline gap="3" justify="center" wrap="wrap">
-          <ComingSoon what="The story maker">
-            <Button tone="accent" size="lg" disabled>
+          <Link href="/make" asChild>
+            <Button tone="accent" size="lg">
               ✨ New story
             </Button>
-          </ComingSoon>
+          </Link>
           <Link href="/library" asChild>
             <Button tone="accent" variant="soft" size="lg">
               📚 My library

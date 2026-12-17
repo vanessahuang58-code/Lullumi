@@ -1,0 +1,204 @@
+import { useController, useSuspense } from '@data-client/react';
+import {
+  a11yState,
+  Button,
+  Card,
+  Heading,
+  Inline,
+  Input,
+  Spinner,
+  Stack,
+  Text,
+} from '@reactive/silk-native';
+import { Stack as Screen, useLocalSearchParams, useRouter } from 'expo-router';
+import { Suspense, useState } from 'react';
+import { StyleSheet, View } from 'react-native';
+
+import firefly from '@/assets/art/firefly-forest.svg';
+import jadeRabbit from '@/assets/art/jade-rabbit.svg';
+import lanterns from '@/assets/art/moonlit-lantern-path.svg';
+import kite from '@/assets/art/rainbow-kite.svg';
+import sleepyStar from '@/assets/art/sleepy-star.svg';
+import whale from '@/assets/art/star-whale.svg';
+import { BookReader } from '@/reader/BookReader';
+import type { Book } from '@/reader/books';
+import { getReaderSettings } from '@/reader/settings';
+import { removeBlocked } from '@/safety/blockedWords';
+import { brand } from '@/theme/palette';
+import { getMadeStory, makeStory, type MadeStory } from '@/storyMaker/endpoints';
+import { storyKindInfo, storyKinds, type StoryKind } from '@/storyMaker/types';
+import { Page } from '@/ui/Page';
+import { useHydrated } from '@/ui/useHydrated';
+
+/**
+ * The Story mixer: the family types an idea and picks a kind of story, and a
+ * new book is made for them. `?story=` opens a book made earlier.
+ */
+export function MakeStory() {
+  const params = useLocalSearchParams<{ story?: string }>();
+  const hydrated = useHydrated();
+  // The address and saved stories are only known once the page is running.
+  if (!hydrated) return <Waiting text="Getting the story mixer ready…" />;
+  if (params.story) {
+    return (
+      <Suspense fallback={<Waiting text="Opening your story…" />}>
+        <MadeReader id={params.story} />
+      </Suspense>
+    );
+  }
+  return (
+    <Suspense fallback={<Waiting text="Getting the story mixer ready…" />}>
+      <IdeaForm />
+    </Suspense>
+  );
+}
+
+/** Pictures for made stories until each one can have its own painted pages. */
+const dayArt = [kite, firefly, whale, jadeRabbit, lanterns, sleepyStar];
+const nightArt = [sleepyStar, lanterns, whale, jadeRabbit, firefly, kite];
+
+function MadeReader({ id }: { readonly id: string }) {
+  const made = useSuspense(getMadeStory, { id });
+  const art = made.story.mood === 'bedtime' ? nightArt : dayArt;
+  const book: Book = {
+    story: made.story,
+    pictures: made.story.scenes.map((_, i) => art[i % art.length]!),
+  };
+  return (
+    <>
+      <Screen.Screen options={{ title: made.story.title }} />
+      <BookReader key={made.id} book={book} />
+    </>
+  );
+}
+
+function IdeaForm() {
+  const ctrl = useController();
+  const router = useRouter();
+  const settings = useSuspense(getReaderSettings);
+  const [idea, setIdea] = useState('');
+  const [kind, setKind] = useState<StoryKind | undefined>(undefined);
+  const [tuckedAway, setTuckedAway] = useState(false);
+  const [making, setMaking] = useState(false);
+
+  function changeIdea(text: string) {
+    // A finished blocked word vanishes as soon as the child types past it.
+    const cleaned = removeBlocked(text, { finished: false });
+    if (cleaned.removed.length) setTuckedAway(true);
+    setIdea(cleaned.text);
+  }
+
+  async function make() {
+    setMaking(true);
+    try {
+      const made: MadeStory = await ctrl.fetch(makeStory, {
+        idea,
+        ...(kind && { kind }),
+        mood: kind === 'bedtime' ? 'bedtime' : 'daytime',
+        grade: settings.grade,
+      });
+      router.push({ pathname: '/make', params: { story: made.id } });
+    } finally {
+      setMaking(false);
+    }
+  }
+
+  return (
+    <Page>
+      <Screen.Screen options={{ title: 'Make a story' }} />
+      <Stack gap="5">
+        <Heading level="1" size="lg">
+          ✨ Make a new story
+        </Heading>
+
+        <Stack gap="2">
+          <Text role="label" nativeID="story-idea">
+            What should the story be about?
+          </Text>
+          <Input
+            size="lg"
+            value={idea}
+            onChangeText={changeIdea}
+            placeholder="A dragon named Sparkle who loves pancakes…"
+            accessibilityLabelledBy="story-idea"
+            autoComplete="off"
+            maxLength={200}
+            multiline
+          />
+          {tuckedAway ? (
+            <Text role="bodySm" tone="secondary" testID="tucked-away">
+              🦊 Lumi tucked away a word that isn’t for stories.
+            </Text>
+          ) : null}
+        </Stack>
+
+        <Stack gap="2">
+          <Text role="label">What kind of story?</Text>
+          <View
+            style={styles.kinds}
+            accessibilityRole="radiogroup"
+            accessibilityLabel="Kind of story"
+          >
+            {storyKinds.map((k) => {
+              const selected = k === kind;
+              return (
+                <Card
+                  key={k}
+                  interactive="true"
+                  padding="3"
+                  radius="lg"
+                  style={[styles.kind, selected && styles.selected]}
+                  accessibilityRole="radio"
+                  {...a11yState({ checked: selected })}
+                  onPress={() => setKind(selected ? undefined : k)}
+                >
+                  <Inline gap="3" align="center" wrap="nowrap">
+                    <Text role="body" style={styles.icon}>
+                      {storyKindInfo[k].icon}
+                    </Text>
+                    <Stack gap="1" style={styles.shrink}>
+                      <Heading level="3" size="sm">
+                        {storyKindInfo[k].label}
+                      </Heading>
+                      <Text role="bodySm" tone="secondary">
+                        {storyKindInfo[k].feel}
+                      </Text>
+                    </Stack>
+                  </Inline>
+                </Card>
+              );
+            })}
+          </View>
+        </Stack>
+
+        <Inline gap="3" align="center" wrap="wrap">
+          <Button tone="accent" size="lg" disabled={making} onPress={() => void make()}>
+            {making ? '🪄 Mixing…' : '🪄 Make my story'}
+          </Button>
+          {making ? <Spinner size="sm" /> : null}
+        </Inline>
+      </Stack>
+    </Page>
+  );
+}
+
+function Waiting({ text }: { readonly text: string }) {
+  return (
+    // The layout check waits for this to go before it measures the page.
+    <View style={styles.waiting} testID="waiting">
+      <Spinner size="lg" />
+      <Text role="bodySm" tone="secondary">
+        {text}
+      </Text>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  waiting: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 12 },
+  kinds: { flexDirection: 'row', flexWrap: 'wrap', gap: 12 },
+  kind: { flexGrow: 1, flexBasis: 260 },
+  selected: { borderWidth: 2, borderColor: brand.violet },
+  icon: { fontSize: 32, lineHeight: 40 },
+  shrink: { flexShrink: 1 },
+});

@@ -1,0 +1,109 @@
+import type { Mood } from '@/stories/catalog';
+import type { StarterStory } from '@/stories/starter';
+import type { SchoolGrade } from '@/words/grades';
+
+/** The five kinds of story a family can ask for, each with its own kind of climax and ending. */
+export const storyKinds = ['silly', 'mystery', 'teamwork', 'galaxy', 'bedtime'] as const;
+export type StoryKind = (typeof storyKinds)[number];
+
+interface StoryKindInfo {
+  readonly label: string;
+  readonly icon: string;
+  /** What happens at the big moment, and how it feels at the end, for parents. */
+  readonly feel: string;
+}
+
+export const storyKindInfo: Readonly<Record<StoryKind, StoryKindInfo>> = {
+  silly: { label: 'Silly adventure', icon: '🤪', feel: 'A magical mix-up. Funny and cozy.' },
+  mystery: { label: 'Little mystery', icon: '🔍', feel: 'A surprising discovery. Curious.' },
+  teamwork: {
+    label: 'Teamwork adventure',
+    icon: '🤝',
+    feel: 'Friends work together. Heartwarming.',
+  },
+  galaxy: { label: 'Big galaxy adventure', icon: '🚀', feel: 'A huge magical problem. Exciting!' },
+  bedtime: {
+    label: 'Bedtime adventure',
+    icon: '🌙',
+    feel: 'A gentle problem, then peaceful sleep.',
+  },
+};
+
+export function isStoryKind(value: unknown): value is StoryKind {
+  return typeof value === 'string' && Object.hasOwn(storyKindInfo, value);
+}
+
+/** The mascots who can come along on an adventure. */
+export const companions = ['Lumi', 'Luna', 'Dream', 'Nova', 'Storm'] as const;
+export type Companion = (typeof companions)[number];
+
+/** What a family asks for when they make a story. */
+export interface StoryRequest {
+  /** The idea, typed or said: "a dragon who loves pancakes". May be empty. */
+  readonly idea: string;
+  /** The kind of story; picked from the idea when left out. */
+  readonly kind?: StoryKind;
+  /** Bedtime stories are calm and end with goodnight. Bedtime kind is always bedtime. */
+  readonly mood: Mood;
+  /** The child's school grade, so ingredients use words the child knows. */
+  readonly grade: SchoolGrade;
+  /** Who comes along: Lumi by day and Luna by night when left out. */
+  readonly companion?: Companion;
+  /** What this child's earlier stories used, so nouns, places and story parts get a rest. */
+  readonly notebook: Notebook;
+  /** Picks every random choice; the same request and seed make the same story. */
+  readonly seed: number;
+}
+
+/** A story made from a request, ready to read like any book on the shelf. */
+export interface MadeStory {
+  readonly story: StarterStory;
+  readonly kind: StoryKind;
+  /** The idea's words the story used. */
+  readonly heard: readonly string[];
+  /** What to write in the child's notebook. */
+  readonly entry: NotebookEntry;
+}
+
+/** What one made story used. */
+export interface NotebookEntry {
+  /** Ingredients ("food:pancakes"), places and story parts ("silly:climax:2"). */
+  readonly keys: readonly string[];
+  /** The plot, climax, solution and ending together: this never comes back. */
+  readonly combo: string;
+}
+
+/**
+ * A child's freshness notebook: what their recent stories used, and every
+ * story shape they have had. Kept on the family's device.
+ */
+export interface Notebook {
+  /** The child's latest stories, newest first; only the last `restStories` count. */
+  readonly recent: readonly NotebookEntry[];
+  /** Every story shape (plot, climax, solution, ending) made for this child. */
+  readonly combos: readonly string[];
+}
+
+/** How many stories a noun, a place or a story part rests before it can come back. */
+export const restStories = 10;
+
+export const emptyNotebook: Notebook = { recent: [], combos: [] };
+
+/** The notebook with a new story written in. */
+export function writeInNotebook(notebook: Notebook, entry: NotebookEntry): Notebook {
+  return {
+    recent: [entry, ...notebook.recent].slice(0, restStories),
+    combos: notebook.combos.includes(entry.combo)
+      ? notebook.combos
+      : [...notebook.combos, entry.combo],
+  };
+}
+
+/**
+ * Makes a story from a request. The free Story mixer makes them from
+ * hand-written recipes today; a live AI writer can take its place later
+ * without any screen changing.
+ */
+export interface StoryMaker {
+  make(request: StoryRequest): Promise<MadeStory>;
+}

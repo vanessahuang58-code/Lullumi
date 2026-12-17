@@ -1,0 +1,598 @@
+import {
+  ageGroups,
+  readingLevels,
+  type AgeGroup,
+  type ChoiceMoment,
+  type ReadingLevel,
+  type StarterStory,
+} from '@/stories/starter';
+import { loadDictionary, type Dictionary } from '@/words/dictionary';
+import { schoolGrades, wordGrades, type SchoolGrade } from '@/words/grades';
+
+import { readIdea, isNamedThing, type Idea } from './ideas';
+import {
+  decks,
+  group,
+  habitatOfAnimal,
+  staysHome,
+  type Ingredient,
+  type Setting,
+} from './ingredients';
+import { places } from './places';
+import { seededRandom, type Random } from './random';
+import {
+  calmTones,
+  cleverStarts,
+  dayOpenings,
+  dayWeather,
+  extras,
+  firstChoices,
+  friendNames,
+  lessons,
+  nightOpenings,
+  nightWeather,
+  recipes,
+  secondChoices,
+  solutions,
+  wildcards,
+  type ChoiceTemplate,
+  type ExtraPool,
+  type Premise,
+  type Recipe,
+  type SolutionStyle,
+  type Tone,
+  type Toned,
+} from './recipes';
+import { fill, Mentions, withArticle, type Cast, type Line, type Mention } from './template';
+import {
+  storyKinds,
+  type Companion,
+  type MadeStory,
+  type StoryKind,
+  type StoryMaker,
+  type StoryRequest,
+} from './types';
+
+/** What each mascot is, for "Lumi the fox". */
+const mascotKinds: Readonly<Record<Companion, string>> = {
+  Lumi: 'fox',
+  Luna: 'star pup',
+  Dream: 'bunny',
+  Nova: 'cat',
+  Storm: 'wolf',
+};
+
+/** How the art of a mixed story is described, for a future painter. */
+const artStyle =
+  'Lullumi Storybook Galaxy: soft watercolour and ink, deep blue and violet night skies with gold stars, warm glowing light, gentle rounded shapes, calm and kind faces.';
+
+/**
+ * The free Story mixer: hand-written plots and story parts, filled with
+ * ingredients from the child's idea and the ingredient lists.
+ */
+export const storyMixer: StoryMaker = {
+  async make(request) {
+    return mixStory(request, await loadDictionary());
+  },
+};
+
+/** One page: its lines, and where its extra sentences for older readers come from. */
+interface PagePlan {
+  readonly lines: readonly Line[];
+  readonly extras: readonly string[];
+}
+
+/** Keeps track of what this story uses and what is resting. */
+class Picker {
+  readonly used: string[] = [];
+  private readonly resting: ReadonlySet<string>;
+
+  constructor(
+    readonly random: Random,
+    resting: Iterable<string>,
+  ) {
+    this.resting = new Set(resting);
+  }
+
+  isResting(key: string): boolean {
+    return this.resting.has(key) || this.used.includes(key);
+  }
+
+  /** One of the items whose key is not resting, or any item when all are resting. */
+  pick<T>(items: readonly T[], key: (item: T) => string): T {
+    const fresh = items.filter((item) => !this.isResting(key(item)));
+    const item = this.random.pick(fresh.length ? fresh : items);
+    this.used.push(key(item));
+    return item;
+  }
+
+  /** Like `pick`, but items with more weight are picked more often. */
+  pickWeighted<T>(items: readonly T[], key: (item: T) => string, weight: (item: T) => number): T {
+    const fresh = items.filter((item) => !this.isResting(key(item)));
+    const pool = fresh.length ? fresh : items;
+    const total = pool.reduce((sum, item) => sum + weight(item), 0);
+    let roll = this.random.next() * total;
+    for (const item of pool) {
+      roll -= weight(item);
+      if (roll < 0) {
+        this.used.push(key(item));
+        return item;
+      }
+    }
+    const last = pool[pool.length - 1]!;
+    this.used.push(key(last));
+    return last;
+  }
+
+  /** Writes down something the child asked for, which never rests. */
+  note(key: string): void {
+    this.used.push(key);
+  }
+}
+
+/** Makes one story. Exported for tests, which pass the dictionary in. */
+export function mixStory(request: StoryRequest, dictionary: Dictionary): MadeStory {
+  const random = seededRandom(request.seed);
+  const idea = readIdea(request.idea, dictionary);
+  const kind: StoryKind = request.kind ?? idea.kindHint ?? random.pick(storyKinds);
+  const recipe = recipes[kind];
+  const night = kind === 'bedtime' || request.mood === 'bedtime';
+  const picker = new Picker(
+    random,
+    request.notebook.recent.flatMap((entry) => entry.keys),
+  );
+  const fits = gradeFilter(dictionary, request.grade);
+
+  const premise = pickPremise(recipe, idea, picker);
+  const place = pickPlace(kind, night, premise, idea, picker);
+  const cast = castStory({ kind, night, premise, place, idea, picker, fits, request });
+
+  // Story parts, with a shape (plot, climax, solution, ending) the child has never had.
+  const tone = pickTone(recipe, night, random);
+  const mystery = kind === 'mystery';
+  const styles: readonly SolutionStyle[] = mystery
+    ? recipe.styles.filter((s) => s !== 'clever')
+    : recipe.styles;
+  const shapes = new Set(request.notebook.combos);
+  let parts = pickParts(recipe, styles, tone, picker, premise, kind);
+  for (let tries = 0; tries < 30 && shapes.has(parts.combo); tries++) {
+    parts = pickParts(recipe, styles, tone, picker, premise, kind);
+  }
+
+  const openings = night ? nightOpenings : dayOpenings;
+  const opening = pickToned(openings, tone, picker, `${night ? 'night' : 'day'}:opening`);
+  const lively = !night && kind !== 'mystery' && random.chance(0.15);
+  const middle = lively
+    ? picker.pick(
+        wildcards.map((l, i) => [l, i] as const),
+        ([, i]) => `wildcard:${i}`,
+      )[0]
+    : pickIndexed(recipe.middles, picker, `${kind}:middle`);
+  const attempt = pickIndexed(recipe.tries, picker, `${kind}:try`);
+
+  const pages: PagePlan[] = [
+    { lines: [opening], extras: ['place', 'smell'] },
+    { lines: [premise.trigger], extras: ['sound', 'buddy'] },
+    { lines: [premise.grow[0]], extras: ['buddy', 'worry'] },
+    { lines: [premise.grow[1]], extras: ['worry', 'place'] },
+    { lines: [mystery ? attempt : middle], extras: ['place', 'smell'] },
+    {
+      lines: mystery ? [random.pick(cleverStarts), premise.clever] : [attempt],
+      extras: ['buddy', 'worry'],
+    },
+    {
+      lines: mystery && premise.reveal ? [parts.climax, premise.reveal] : [parts.climax],
+      extras: ['worry'],
+    },
+    { lines: parts.solution, extras: ['happy'] },
+    { lines: [parts.aftermath], extras: ['food', 'happy'] },
+    { lines: [parts.ending], extras: ['happy'] },
+  ];
+  const pageExtras = pickExtras(pages, cast, random);
+
+  const choiceTemplates = [
+    pickIndexed(firstChoices, picker, 'choice:first'),
+    pickIndexed(secondChoices, picker, 'choice:second'),
+  ];
+
+  const text = Object.fromEntries(
+    ageGroups.map((age) => [
+      age,
+      Object.fromEntries(
+        readingLevels.map((level) => [level, writeVersion(pages, pageExtras, cast, age, level)]),
+      ),
+    ]),
+  ) as StarterStory['text'];
+
+  const allSaid = new Mentions();
+  for (const slot of [
+    'buddy',
+    'pal',
+    'friend',
+    'thing',
+    'toy',
+    'helper',
+    'ride',
+    'instrument',
+  ] as const) {
+    allSaid.use(slot, cast[slot]);
+  }
+  const title = titleCase(fill(random.pick(premise.titles), cast, allSaid.copy()));
+  const story: StarterStory = {
+    id: `made-${request.seed.toString(36)}`,
+    title,
+    mood: night ? 'bedtime' : 'daytime',
+    blurb: premise.blurb,
+    lesson: random.pick(lessons[parts.style]),
+    artStyle,
+    scenes: text['4-5'].simple,
+    text,
+    choices: choiceTemplates.map((choice, i) =>
+      choiceMoment(choice, i === 0 ? 2 : 6, cast, allSaid),
+    ),
+  };
+
+  return {
+    story,
+    kind,
+    heard: idea.heard,
+    entry: { keys: [...new Set(picker.used)], combo: parts.combo },
+  };
+}
+
+/** Picks a list item by its place in the list, keyed `prefix:index`. */
+function pickIndexed<T>(items: readonly T[], picker: Picker, prefix: string): T {
+  return picker.pick(
+    items.map((item, i) => [item, i] as const),
+    ([, i]) => `${prefix}:${i}`,
+  )[0];
+}
+
+function pickToned(items: readonly Toned[], tone: Tone, picker: Picker, prefix: string): Line {
+  const fitting = items
+    .map((item, i) => [item, i] as const)
+    .filter(([item]) => !item.tones || item.tones.includes(tone));
+  return picker.pick(fitting, ([, i]) => `${prefix}:${i}`)[0].line;
+}
+
+function pickTone(recipe: Recipe, night: boolean, random: Random): Tone {
+  const calm = recipe.tones.filter((t) => calmTones.includes(t));
+  return random.pick(night && calm.length ? calm : recipe.tones);
+}
+
+interface Parts {
+  readonly climax: Line;
+  readonly solution: readonly Line[];
+  readonly style: SolutionStyle;
+  readonly aftermath: Line;
+  readonly ending: Line;
+  readonly combo: string;
+}
+
+function pickParts(
+  recipe: Recipe,
+  styles: readonly SolutionStyle[],
+  tone: Tone,
+  picker: Picker,
+  premise: Premise,
+  kind: StoryKind,
+): Parts {
+  const random = picker.random;
+  const climaxAt = random.below(recipe.climaxes.length);
+  const style = random.pick(styles);
+  let solution: readonly Line[];
+  let solutionKey: string;
+  if (style === 'clever') {
+    const start = random.below(cleverStarts.length);
+    solution = [cleverStarts[start]!, premise.clever];
+    solutionKey = `clever:${start}`;
+  } else {
+    const at = random.below(solutions[style].length);
+    solution = [solutions[style][at]!];
+    solutionKey = `${style}:${at}`;
+  }
+  const aftermath = pickIndexed(recipe.aftermaths, picker, `${kind}:aftermath`);
+  const endings = recipe.endings
+    .map((item, i) => [item, i] as const)
+    .filter(([item]) => !item.tones || item.tones.includes(tone));
+  const [ending, endingAt] = random.pick(endings);
+  return {
+    climax: recipe.climaxes[climaxAt]!,
+    solution,
+    style,
+    aftermath,
+    ending: ending.line,
+    combo: `${kind}/${premise.id}|climax:${climaxAt}|${solutionKey}|ending:${endingAt}`,
+  };
+}
+
+/** Plots that match the idea's words, or lean on what the idea named, come up more often. */
+function pickPremise(recipe: Recipe, idea: Idea, picker: Picker): Premise {
+  return picker.pickWeighted(
+    recipe.premises,
+    (p) => `${recipe.kind}/${p.id}`,
+    (p) => {
+      const hits = p.words.filter((w) => idea.words.has(w)).length;
+      const leans = (p.leansOn ?? []).filter((slot) => ideaHas(idea, slot)).length;
+      return 1 + hits * 6 + leans * 2;
+    },
+  );
+}
+
+function ideaHas(idea: Idea, slot: NonNullable<Premise['leansOn']>[number]): boolean {
+  switch (slot) {
+    case 'friend':
+      return idea.friend !== undefined;
+    case 'food':
+      return idea.foods.length > 0;
+    case 'thing':
+      return idea.things.length > 0;
+    case 'toy':
+      return idea.toys.length > 0;
+    case 'ride':
+      return idea.rides.length > 0;
+    case 'instrument':
+      return idea.instruments.length > 0;
+    case 'helper':
+      return idea.helpers.length > 0;
+  }
+}
+
+/**
+ * The place: the one the idea named, else one that suits the story kind, the
+ * time of day, the plot, and where the idea's animal lives.
+ */
+function pickPlace(
+  kind: StoryKind,
+  night: boolean,
+  premise: Premise,
+  idea: Idea,
+  picker: Picker,
+): Setting {
+  if (idea.place) {
+    picker.note(idea.place.id);
+    return idea.place;
+  }
+  const friendAnimal =
+    idea.friend?.ingredient?.deck === 'animals' ? idea.friend.ingredient : undefined;
+  const home = friendAnimal ? habitatOfAnimal(friendAnimal) : undefined;
+  const narrowings: ((p: Setting) => boolean)[] = [
+    (p) => (home && staysHome(home) ? p.habitat === home : true),
+    (p) =>
+      premise.habitats ? p.habitat !== undefined && premise.habitats.includes(p.habitat) : true,
+    (p) => p.fits.includes(kind),
+    (p) => (night ? p.time !== 'day' : p.time !== 'night'),
+  ];
+  // Drop the least important narrowing until some places are left.
+  let pool: readonly Setting[] = [];
+  for (let keep = narrowings.length; keep >= 0 && pool.length === 0; keep--) {
+    pool = places.filter((p) => narrowings.slice(0, keep).every((test) => test(p)));
+  }
+  return picker.pick(pool, (p) => p.id);
+}
+
+/** Whether every word of an ingredient is one a child of this grade knows (or one grade up). */
+function gradeFilter(dictionary: Dictionary, grade: SchoolGrade): (text: string) => boolean {
+  const reach = Math.min(schoolGrades.indexOf(grade), wordGrades.length - 1);
+  return (text) =>
+    text
+      .toLowerCase()
+      .split(/[\s-]+/)
+      .every((word) => {
+        const known = dictionary.lookup(word);
+        if (!known?.grade || known.grade === 'stretch') return false;
+        return wordGrades.indexOf(known.grade) <= reach;
+      });
+}
+
+interface CastInputs {
+  readonly kind: StoryKind;
+  readonly night: boolean;
+  readonly premise: Premise;
+  readonly place: Setting;
+  readonly idea: Idea;
+  readonly picker: Picker;
+  readonly fits: (text: string) => boolean;
+  readonly request: StoryRequest;
+}
+
+function castStory({ night, premise, place, idea, picker, fits, request }: CastInputs): Cast {
+  const random = picker.random;
+  const buddyName: Companion = request.companion ?? (night ? 'Luna' : 'Lumi');
+  const palName = random.pick(
+    (Object.keys(mascotKinds) as Companion[]).filter((c) => c !== buddyName),
+  );
+
+  /** An ingredient from the idea when it named one, else a fresh one that fits the child's grade. */
+  const choose = (said: readonly string[], items: readonly Ingredient[], slot: string): string => {
+    const asked = said.find((text) => !picker.used.includes(`${slot}:${text.toLowerCase()}`));
+    if (asked) {
+      picker.note(`${slot}:${asked.toLowerCase()}`);
+      return asked;
+    }
+    const readable = items.filter((item) => fits(item.text));
+    const item = picker.pick(
+      readable.length ? readable : items,
+      (i) => `${slot}:${i.text.toLowerCase()}`,
+    );
+    return item.text;
+  };
+  const named = (text: string): Mention => ({
+    first: withArticle(text),
+    later: `the ${text}`,
+    kind: text,
+  });
+
+  const friend = castFriend(place, idea, picker, fits);
+  const toys = group('play', 'Classic toys');
+  const rides = decks.travel.filter(isNamedThing);
+  const instruments = group('music', 'Instruments');
+  const games = [
+    ...group('play', 'Outdoor games and play'),
+    ...group('play', night ? 'Calm bedtime activities' : 'Rainy day indoor games'),
+  ];
+
+  return {
+    buddy: {
+      first: `${buddyName} the ${mascotKinds[buddyName]}`,
+      later: buddyName,
+      kind: mascotKinds[buddyName],
+    },
+    pal: {
+      first: `${palName} the ${mascotKinds[palName]}`,
+      later: palName,
+      kind: mascotKinds[palName],
+    },
+    friend,
+    thing: named(choose(idea.things, decks.objects, 'thing')),
+    toy: named(choose(idea.toys, toys, 'toy')),
+    helper: named(choose(idea.helpers, decks.jobs, 'helper')),
+    ride: named(choose(idea.rides, rides, 'ride')),
+    instrument: named(choose(idea.instruments, instruments, 'instrument')),
+    food: choose(idea.foods, decks.foods, 'food'),
+    place: { at: place.at, see: place.see, hear: place.hear, smell: place.smell, food: place.food },
+    sound: choose([], decks.sounds, 'sound'),
+    game: choose([], games, 'game').toLowerCase(),
+    plant: choose(
+      idea.plants,
+      [...group('plants', 'Trees'), ...group('plants', 'Flowers')],
+      'plant',
+    ),
+    weather: random.pick(night ? nightWeather : dayWeather),
+    feeling: random.pick(['happy', 'proud', 'cozy', 'joyful', 'thankful', 'peaceful', 'cheerful']),
+    worry: random.pick(['nervous', 'worried', 'unsure', 'wobbly', 'shy']),
+    problem: premise.problem,
+    goal: premise.goal,
+    fixed: premise.fixed,
+  };
+}
+
+/**
+ * The new friend: the one the idea asked for, else an animal or creature
+ * that lives where the story is, with a fresh name.
+ */
+function castFriend(
+  place: Setting,
+  idea: Idea,
+  picker: Picker,
+  fits: (text: string) => boolean,
+): Mention {
+  const random = picker.random;
+  let kind: string;
+  if (idea.friend) {
+    kind = idea.friend.kind;
+    picker.note(`friend:${kind.toLowerCase()}`);
+  } else {
+    const local = decks.animals.filter((a) => {
+      const home = habitatOfAnimal(a);
+      if (place.habitat === undefined) return !staysHome(home);
+      return home === place.habitat || (home === undefined && place.habitat !== 'ocean');
+    });
+    const pool = random.chance(0.25) ? decks.creatures : local.length ? local : decks.animals;
+    const readable = pool.filter((item) => fits(item.text));
+    kind = picker.pick(
+      readable.length ? readable : pool,
+      (a) => `friend:${a.text.toLowerCase()}`,
+    ).text;
+  }
+  const name = idea.friend?.name ?? picker.pick(friendNames, (n) => `name:${n}`);
+  if (idea.friend?.name) picker.note(`name:${name}`);
+  const about = idea.friend?.about ? ` ${idea.friend.about}` : '';
+  const what = kind === 'friend' ? 'new friend' : kind;
+  return { first: `${withArticle(what)} named ${name}${about}`, later: name, kind: what };
+}
+
+/** Up to three extra sentences per page for older readers, none used twice in a story. */
+function pickExtras(
+  pages: readonly PagePlan[],
+  cast: Cast,
+  random: Random,
+): readonly (readonly string[])[] {
+  const usedTemplates = new Set<string>();
+  const empty = (template: string) =>
+    (['see', 'hear', 'smell', 'food'] as const).some(
+      (field) => template.includes(`{place.${field}}`) && cast.place[field] === '',
+    );
+  return pages.map((page) => {
+    const chosen: string[] = [];
+    // Not what the page already says: a page about the sounds there gets no extra sound sentence.
+    const said = page.lines.map((l) => l.core).join(' ');
+    const repeats = (template: string) =>
+      (['{place.see}', '{place.hear}', '{place.smell}', '{place.food}', '{sound}'] as const).some(
+        (slot) => template.includes(slot) && said.includes(slot),
+      );
+    const pools = [...page.extras, 'buddy', 'happy'] as ExtraPool[];
+    for (let round = 0; chosen.length < 3 && round < 6; round++) {
+      const pool = pools[round % pools.length]!;
+      const options = extras[pool].filter((t) => !usedTemplates.has(t) && !empty(t) && !repeats(t));
+      if (options.length === 0) continue;
+      const template = random.pick(options);
+      usedTemplates.add(template);
+      chosen.push(template);
+    }
+    return chosen;
+  });
+}
+
+/** How each version reads: very short lines or full ones, and how many extra sentences per page. */
+const versionShapes: Readonly<
+  Record<AgeGroup, Readonly<Record<ReadingLevel, readonly ['tiny' | 'core', number]>>>
+> = {
+  '2-3': { simple: ['tiny', 0], harder: ['tiny', 0], challenging: ['core', 0] },
+  '4-5': { simple: ['core', 0], harder: ['core', 0], challenging: ['core', 1] },
+  '6-7': { simple: ['core', 1], harder: ['core', 1], challenging: ['core', 2] },
+  '8-9': { simple: ['core', 2], harder: ['core', 2], challenging: ['core', 3] },
+};
+
+function writeVersion(
+  pages: readonly PagePlan[],
+  pageExtras: readonly (readonly string[])[],
+  cast: Cast,
+  age: AgeGroup,
+  level: ReadingLevel,
+): readonly string[] {
+  const [form, extraCount] = versionShapes[age][level];
+  const said = new Mentions();
+  return pages.map((page, i) =>
+    [
+      ...page.lines.map((l) => fill(l[form], cast, said)),
+      ...(pageExtras[i] ?? []).slice(0, extraCount).map((t) => fill(t, cast, said)),
+    ].join(' '),
+  );
+}
+
+function choiceMoment(
+  choice: ChoiceTemplate,
+  afterPage: number,
+  cast: Cast,
+  said: Mentions,
+): ChoiceMoment {
+  const write = (text: string) => fill(text, cast, said.copy());
+  return {
+    afterPage,
+    ask: write(choice.ask),
+    options: [
+      {
+        icon: choice.options[0].icon,
+        label: write(choice.options[0].label),
+        line: write(choice.options[0].line),
+      },
+      {
+        icon: choice.options[1].icon,
+        label: write(choice.options[1].label),
+        line: write(choice.options[1].line),
+      },
+    ],
+  };
+}
+
+/** Capital letters on the main words of a title. */
+function titleCase(title: string): string {
+  const small = new Set(['a', 'an', 'the', 'and', 'of', 'to', 'in', 'on', 'at', 'for', 'with']);
+  return title
+    .split(' ')
+    .map((word, i) =>
+      i > 0 && small.has(word) ? word : word.charAt(0).toUpperCase() + word.slice(1),
+    )
+    .join(' ');
+}

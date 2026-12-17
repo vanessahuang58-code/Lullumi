@@ -11,3 +11,6 @@ playwright-report
 .claude
 PROJECTS.md
 docs/plans
+src/words/dictionaryData.ts
+src/safety/blockedWordsData.ts
+src/storyMaker/ingredientsData.ts
