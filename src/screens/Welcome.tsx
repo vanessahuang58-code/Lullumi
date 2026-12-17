@@ -71,7 +71,7 @@ function Setup() {
   const reader = useSuspense(getReaderSettings);
   const name = family.name.trim();
 
-  const [finish, saving] = useSubmit(async () => {
+  const [finish, saving, failed] = useSubmit(async () => {
     await Promise.all([
       ctrl.fetch(saveFamilyProfile, family),
       // The books call the child by name and pitch the words to their age.
@@ -111,6 +111,7 @@ function Setup() {
             onBack={() => setStep('child')}
             onNext={finish}
             saving={saving}
+            failed={failed}
           />
         ) : null}
         {step === 'handover' ? (
@@ -330,6 +331,14 @@ function AboutChild({
   );
 }
 
+function SaveFailed() {
+  return (
+    <Text role="bodySm" tone="secondary" style={styles.center}>
+      That didn’t save. Please try again.
+    </Text>
+  );
+}
+
 function Goals({
   picked,
   name,
@@ -337,6 +346,7 @@ function Goals({
   onBack,
   onNext,
   saving,
+  failed,
 }: {
   readonly picked: readonly Goal[];
   readonly name: string;
@@ -344,6 +354,7 @@ function Goals({
   readonly onBack: () => void;
   readonly onNext: () => void;
   readonly saving: boolean;
+  readonly failed: boolean;
 }) {
   const toggle = (goal: Goal) =>
     onChange(picked.includes(goal) ? picked.filter((g) => g !== goal) : [...picked, goal]);
@@ -394,6 +405,7 @@ function Goals({
           Next
         </Button>
       </Inline>
+      {failed ? <SaveFailed /> : null}
     </Stack>
   );
 }

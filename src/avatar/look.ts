@@ -153,16 +153,58 @@ export function toggleAccessory(worn: readonly number[], a: number): number[] {
   return wearOnePerPlace([...worn, a]);
 }
 
+/** Each single pick's choices by name: what the device saves, so new or moved options keep a look. */
+const choiceNames: Readonly<
+  Record<Exclude<keyof LookValues, 'kid' | 'accessories'>, readonly string[]>
+> = {
+  skin: skinTones.map(([name]) => name),
+  eye: eyeColors.map(([name]) => name),
+  freckles,
+  hairStyle: hairStyles.map((h) => h.name),
+  hairColor: hairColors.map(([name]) => name),
+  top: clothPatterns,
+  topColor: clothColors.map(([name]) => name),
+  bottom: clothPatterns,
+  bottomColor: clothColors.map(([name]) => name),
+  shoes: shoePatterns,
+  shoeColor: clothColors.map(([name]) => name),
+  companion: companions.map((c) => c.name),
+};
+const accessoryNames: readonly string[] = accessories.map((a) => a.name);
+const choiceKeys = Object.keys(choiceNames) as (keyof typeof choiceNames)[];
+
+/** A look as the device keeps it: every pick by its option's name. */
+export function lookToSaved(look: LookValues): Record<string, unknown> {
+  const saved: Record<string, unknown> = { kid: look.kid };
+  for (const key of choiceKeys) saved[key] = choiceNames[key][look[key]];
+  saved.accessories = look.accessories.map((a) => accessoryNames[a]);
+  return saved;
+}
+
+/** Reads a saved look back; a name no longer offered is left out, so it starts as the painting. */
+export function lookFromSaved(saved: Readonly<Record<string, unknown>> = {}): Partial<LookValues> {
+  const look: Record<string, unknown> = { kid: saved.kid };
+  for (const key of choiceKeys) {
+    const i = choiceNames[key].indexOf(saved[key] as string);
+    if (i >= 0) look[key] = i;
+  }
+  if (Array.isArray(saved.accessories))
+    look.accessories = saved.accessories
+      .map((name) => accessoryNames.indexOf(name as string))
+      .filter((i) => i >= 0);
+  return look as Partial<LookValues>;
+}
+
 const lookName = 'avatar';
 
 export const getAvatarLook = new Endpoint(
-  async () => ({ id: 'avatar', ...loadSaved<LookValues>(lookName) }),
+  async () => ({ id: 'avatar', ...lookFromSaved(loadSaved<Record<string, unknown>>(lookName)) }),
   { schema: AvatarLook, name: 'getAvatarLook' },
 );
 
 export const saveAvatarLook = new Endpoint(
   async (look: LookValues) => {
-    save(lookName, look);
+    save(lookName, lookToSaved(look));
     return { id: 'avatar', ...look };
   },
   { schema: AvatarLook, name: 'saveAvatarLook', sideEffect: true },

@@ -76,7 +76,7 @@ function Builder() {
     (value: LookValues[K]) =>
       setLook((l) => ({ ...l, [key]: value }));
 
-  const [done, saving] = useSubmit(async () => {
+  const [save, saving, failed] = useSubmit(async () => {
     await ctrl.fetch(saveAvatarLook, look);
     router.replace('/');
   });
@@ -108,10 +108,15 @@ function Builder() {
         {page === 1 ? <MainButton label="Back" onPress={() => turnTo(0)} quiet /> : null}
         <MainButton
           label={page === 0 ? 'Next' : 'Done!'}
-          onPress={page === 0 ? () => turnTo(1) : done}
+          onPress={page === 0 ? () => turnTo(1) : save}
           disabled={saving}
         />
       </View>
+      {failed ? (
+        <Text role="bodySm" style={styles.failed}>
+          That didn’t save. Please try again.
+        </Text>
+      ) : null}
     </Parchment>
   );
 
@@ -439,6 +444,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   dimmed: { opacity: 0.55 },
+  failed: { color: storybook.ink, textAlign: 'center', paddingTop: 8 },
   pagerLabel: {
     minWidth: 88,
     height: 42,

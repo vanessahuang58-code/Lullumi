@@ -1,6 +1,14 @@
 import { describe, expect, it } from '@jest/globals';
 
-import { AvatarLook, startingLook, switchKid, toggleAccessory, wearOnePerPlace } from './look';
+import {
+  AvatarLook,
+  lookFromSaved,
+  lookToSaved,
+  startingLook,
+  switchKid,
+  toggleAccessory,
+  wearOnePerPlace,
+} from './look';
 import { accessories, kidHair } from './options';
 
 const named = (name: string) => accessories.findIndex((a) => a.name === name);
@@ -78,5 +86,29 @@ describe('switchKid', () => {
       hairStyle: kidHair.girl,
       accessories: [star],
     });
+  });
+});
+
+describe('saved looks', () => {
+  it('are kept by option name and read back the same', () => {
+    const look = {
+      ...startingLook('boy2', 7),
+      skin: 3,
+      topColor: 5,
+      shoes: 2,
+      accessories: [crown, hoop],
+    };
+    const saved = lookToSaved(look);
+    expect(saved).toMatchObject({ kid: 'boy2', accessories: ['Princess crown', 'Hoop earrings'] });
+    expect(lookFromSaved(saved)).toEqual(look);
+  });
+
+  it('leave out names no longer offered', () => {
+    expect(lookFromSaved({ kid: 'girl', skin: 'Moon dust', accessories: ['Cape', 'Bow'] })).toEqual(
+      {
+        kid: 'girl',
+        accessories: [named('Bow')],
+      },
+    );
   });
 });
