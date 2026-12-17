@@ -74,7 +74,7 @@ export function Library() {
         </Inline>
 
         <Text role="bodySm" tone="secondary">
-          {shown.length === 1 ? '1 story' : `${shown.length} stories`}
+          {storyCount(shown.length)}
         </Text>
 
         {shelfList.map((name) => {
@@ -89,7 +89,7 @@ export function Library() {
                 horizontal
                 showsHorizontalScrollIndicator={false}
                 contentContainerStyle={styles.row}
-                accessibilityLabel={`${shelfNames[name]}, ${row.length} stories`}
+                accessibilityLabel={`${shelfNames[name]}, ${storyCount(row.length)}`}
               >
                 {row.map((story) => (
                   <View key={story.id} style={styles.book}>
@@ -110,3 +110,8 @@ const styles = StyleSheet.create({
   row: { gap: 16, paddingBottom: 4 },
   book: { width: 150 },
 });
+
+/** "1 story" or "12 stories". */
+export function storyCount(count: number): string {
+  return count === 1 ? '1 story' : `${count} stories`;
+}
