@@ -127,7 +127,7 @@ const step6: PageTexts = [
 export default {
   id: 'nova-of-the-rooftops',
   title: 'Nova of the Rooftops',
-  mood: 'daytime',
+  mood: 'bedtime',
   genre: 'friends',
   blurb:
     'The night was quiet. Too quiet. The lanterns of Lantern Town are vanishing, and Detective Nova (a cat) and her helper {name} follow a trail of wax drips and tiny giggles across the rooftops.',
