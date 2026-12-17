@@ -124,7 +124,8 @@ export default {
   source: { tale: 'Simonides and the Shipwreck', origin: 'Phaedrus' },
   blurb:
     'A walrus packs a grandfather clock. A flamingo packs forty hats. Pim the wombat packs nothing, because Pim loses everything. Then the ferry sinks (slowly), and {name} finds out whose luggage was the best.',
-  lesson: 'The best treasure is what you know and can do, because nobody can take it and it never sinks.',
+  lesson:
+    'The best treasure is what you know and can do, because nobody can take it and it never sinks.',
   artStyle:
     'Dry, understated picture-book art in flat gouache and cut-paper shapes with a little pencil line, wide calm compositions and tiny funny details. Palette of sea-glass green, sand, biscuit brown and tomato red, turning to lantern gold and deep teal for the market night under two small moons. Pim Dabble is a small, round, sandy-brown wombat in a patched mustard waistcoat with no buttons, wearing exactly one stripy sock (none after the beach walk, one new spotted sock at the end), always empty-handed and mildly pleased. Admiral Horatio Blubberthwaite is a huge walrus with a silver moustache and a tiny navy cap, carrying a tall grandfather clock. Madame Fifi Flamant is a tall pink flamingo with a tower of hatboxes and several hats on at once. Mr. Crispin Trotter is a neat pig in a bow tie pushing a pink piggy bank bigger than himself. The captain is a small unbothered duck in a peaked cap. Mrs. Gertie Crust the baker is a tall goose in a floury apron. The ferry is a stubby red boat named SOGGY CRUMPET. The child carries nothing but a jumper tied round the waist. Faces stay calm while the pictures show the trouble.',
   scenes: [
