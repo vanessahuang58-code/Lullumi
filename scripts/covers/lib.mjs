@@ -11,7 +11,7 @@ export const f = (n) => Math.round(n * 10) / 10;
 
 /** Seeded random numbers, so every run paints the same picture. */
 export function random(seed) {
-  let a = typeof seed === 'string' ? hash(seed) : seed;
+  let a = seed;
   return () => {
     a = (a + 0x6d2b79f5) | 0;
     let t = Math.imul(a ^ (a >>> 15), 1 | a);
@@ -57,16 +57,19 @@ export class Paint {
     this.defs = new Map();
   }
   #add(key, body) {
-    if (!this.defs.has(key)) this.defs.set(key, body(`g${this.defs.size}`));
-    return `url(#${this.defs.get(key).match(/id="([^"]+)"/)[1]})`;
+    if (!this.defs.has(key)) {
+      const id = `g${this.defs.size}`;
+      this.defs.set(key, { id, svg: body(id) });
+    }
+    return `url(#${this.defs.get(key).id})`;
   }
-  /** A top-lit fill: lighter above, deeper below. */
-  fill(c, { from = 0.32, to = 0.22, angle = 'v' } = {}) {
-    const [x2, y2] = angle === 'v' ? [0, 1] : angle === 'd' ? [1, 1] : [1, 0];
+  /** A top-lit fill: lighter above, deeper below, or toward the bottom right with diagonal. */
+  fill(c, { from = 0.32, to = 0.22, diagonal = false } = {}) {
+    const x2 = diagonal ? 1 : 0;
     return this.#add(
-      `l${c}${from}${to}${angle}`,
+      `l${c}${from}${to}${diagonal}`,
       (id) =>
-        `<linearGradient id="${id}" x1="0" y1="0" x2="${x2}" y2="${y2}"><stop offset="0" stop-color="${light(c, from)}"/><stop offset="0.55" stop-color="${c}"/><stop offset="1" stop-color="${dark(c, to)}"/></linearGradient>`,
+        `<linearGradient id="${id}" x1="0" y1="0" x2="${x2}" y2="1"><stop offset="0" stop-color="${light(c, from)}"/><stop offset="0.55" stop-color="${c}"/><stop offset="1" stop-color="${dark(c, to)}"/></linearGradient>`,
     );
   }
   /** A sky or wash running through several colors from top to bottom. */
@@ -95,7 +98,7 @@ export class Paint {
     );
   }
   toString() {
-    return [...this.defs.values()].join('');
+    return [...this.defs.values()].map((d) => d.svg).join('');
   }
 }
 

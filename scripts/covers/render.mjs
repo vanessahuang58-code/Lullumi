@@ -21,7 +21,8 @@ const flag = (name) => {
   const [, value] = args.splice(i, 2);
   return value;
 };
-const out = flag('--out') ?? join(root, 'assets/covers');
+const preview = flag('--out');
+const out = preview ?? join(root, 'assets/covers');
 const sheet = flag('--sheet');
 const ids = args.length ? args : Object.keys(specs);
 mkdirSync(out, { recursive: true });
@@ -66,7 +67,8 @@ if (sheet) {
   await page.screenshot({ path: sheet, fullPage: true });
 }
 await browser.close();
-if (!args.length) {
+// Only a full run into assets/covers rewrites the list the app imports.
+if (!args.length && !preview) {
   // A camelCase import name per id, so Metro bundles each cover as its own file.
   const name = (id) => `cover${id.replace(/(^|-)(\w)/g, (_, __, c) => c.toUpperCase())}`;
   const lines = [
@@ -75,7 +77,10 @@ if (!args.length) {
     '',
     "/** Each starter story's drawn cover, by story id. Painted books use their first page instead. */",
     'export const coverArt: Readonly<Record<string, number>> = {',
-    ...[...all].sort().map((id) => `  '${id}': ${name(id)},`),
+    // Quote a key only where Prettier would, so the output passes format:check.
+    ...[...all]
+      .sort()
+      .map((id) => `  ${/^[a-z_$][\w$]*$/i.test(id) ? id : `'${id}'`}: ${name(id)},`),
     '};',
     '',
   ];

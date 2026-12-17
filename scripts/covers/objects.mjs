@@ -36,7 +36,7 @@ ${[
 <path d="M-84,6 C-100,-30 -60,-50 -40,-56 C-40,-90 0,-110 20,-90 C50,-100 80,-70 70,-46 C100,-40 100,0 84,6Z" fill="${p.fill(o.frosting ?? '#ffb8d8')}" ${ink(4)}/><circle cx="10" cy="-104" r="16" fill="${p.ball('#e0304a')}" ${ink(3)}/>${o.face !== false ? happy(p, -26, { mouth: o.mouth ?? 'open', size: 0.9 }) : ''}</g>`,
 
   dreidel: (p, o) =>
-    `<g filter="url(#ink)"><rect x="-10" y="-150" width="20" height="60" rx="8" fill="${p.fill('#c8a06a')}" ${ink(3.5)}/><path d="M-70,-90 H70 V20 L0,110 L-70,20Z" fill="${p.fill(o.color ?? '#5a8ae0', { angle: 'd' })}" ${ink(4)}/><path d="M0,-90 V110" ${ink(2.5)} opacity="0.4"/><path d="M-36,-46 h30 v40 M14,-50 h22 v46" fill="none" stroke="#f3c37e" stroke-width="7" stroke-linecap="round"/></g>`,
+    `<g filter="url(#ink)"><rect x="-10" y="-150" width="20" height="60" rx="8" fill="${p.fill('#c8a06a')}" ${ink(3.5)}/><path d="M-70,-90 H70 V20 L0,110 L-70,20Z" fill="${p.fill(o.color ?? '#5a8ae0', { diagonal: true })}" ${ink(4)}/><path d="M0,-90 V110" ${ink(2.5)} opacity="0.4"/><path d="M-36,-46 h30 v40 M14,-50 h22 v46" fill="none" stroke="#f3c37e" stroke-width="7" stroke-linecap="round"/></g>`,
 
   menorah: (p, o) => {
     const cups = [-120, -90, -60, -30, 0, 30, 60, 90, 120];
