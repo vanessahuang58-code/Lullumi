@@ -311,6 +311,7 @@ import ohNoWheresMyDreidel from './oh-no-wheres-my-dreidel';
 import oldCatTeachesKittenToNap from './old-cat-teaches-kitten-to-nap';
 import onigiriMountainHike from './onigiri-mountain-hike';
 import oopsBecameAnOwl from './oops-became-an-owl';
+import opalAndTheGreyDay from './opal-and-the-grey-day';
 import openHouseWithAHundredGuests from './open-house-with-a-hundred-guests';
 import ottersWhoHeldHands from './otters-who-held-hands';
 import owlWhoLostHerHoot from './owl-who-lost-her-hoot';
@@ -415,6 +416,7 @@ import soupThatMeansFreedom from './soup-that-means-freedom';
 import sourLittleLemon from './sour-little-lemon';
 import sparkleGardenInTheDollhouse from './sparkle-garden-in-the-dollhouse';
 import spiderWhoKnittedABridge from './spider-who-knitted-a-bridge';
+import sparkysGreatBigTale from './sparkys-great-big-tale';
 import squareCakeThatKeptGoingRound from './square-cake-that-kept-going-round';
 import squareDanceInStrawHats from './square-dance-in-straw-hats';
 import squeezeTheLemon from './squeeze-the-lemon';
@@ -1025,6 +1027,8 @@ export const starterStories: readonly StarterStory[] = [
   pancakeStackWhoWantedTheTop,
   pineappleWhoLearnedToSurf,
   braveLittleSamosa,
+  sparkysGreatBigTale,
+  opalAndTheGreyDay,
   tortoiseAndHare,
   lionAndMouse,
   cinderella,

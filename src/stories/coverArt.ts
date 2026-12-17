@@ -310,6 +310,7 @@ import coverOhNoWheresMyDreidel from '@/assets/covers/oh-no-wheres-my-dreidel.we
 import coverOldCatTeachesKittenToNap from '@/assets/covers/old-cat-teaches-kitten-to-nap.webp';
 import coverOnigiriMountainHike from '@/assets/covers/onigiri-mountain-hike.webp';
 import coverOopsBecameAnOwl from '@/assets/covers/oops-became-an-owl.webp';
+import coverOpalAndTheGreyDay from '@/assets/covers/opal-and-the-grey-day.webp';
 import coverOpenHouseWithAHundredGuests from '@/assets/covers/open-house-with-a-hundred-guests.webp';
 import coverOttersWhoHeldHands from '@/assets/covers/otters-who-held-hands.webp';
 import coverOwlWhoLostHerHoot from '@/assets/covers/owl-who-lost-her-hoot.webp';
@@ -413,6 +414,7 @@ import coverSoupThatMadeEveryoneOlder from '@/assets/covers/soup-that-made-every
 import coverSoupThatMeansFreedom from '@/assets/covers/soup-that-means-freedom.webp';
 import coverSourLittleLemon from '@/assets/covers/sour-little-lemon.webp';
 import coverSparkleGardenInTheDollhouse from '@/assets/covers/sparkle-garden-in-the-dollhouse.webp';
+import coverSparkysGreatBigTale from '@/assets/covers/sparkys-great-big-tale.webp';
 import coverSpiderWhoKnittedABridge from '@/assets/covers/spider-who-knitted-a-bridge.webp';
 import coverSquareCakeThatKeptGoingRound from '@/assets/covers/square-cake-that-kept-going-round.webp';
 import coverSquareDanceInStrawHats from '@/assets/covers/square-dance-in-straw-hats.webp';
@@ -819,6 +821,7 @@ export const coverArt: Readonly<Record<string, number>> = {
   'old-cat-teaches-kitten-to-nap': coverOldCatTeachesKittenToNap,
   'onigiri-mountain-hike': coverOnigiriMountainHike,
   'oops-became-an-owl': coverOopsBecameAnOwl,
+  'opal-and-the-grey-day': coverOpalAndTheGreyDay,
   'open-house-with-a-hundred-guests': coverOpenHouseWithAHundredGuests,
   'otters-who-held-hands': coverOttersWhoHeldHands,
   'owl-who-lost-her-hoot': coverOwlWhoLostHerHoot,
@@ -922,6 +925,7 @@ export const coverArt: Readonly<Record<string, number>> = {
   'soup-that-means-freedom': coverSoupThatMeansFreedom,
   'sour-little-lemon': coverSourLittleLemon,
   'sparkle-garden-in-the-dollhouse': coverSparkleGardenInTheDollhouse,
+  'sparkys-great-big-tale': coverSparkysGreatBigTale,
   'spider-who-knitted-a-bridge': coverSpiderWhoKnittedABridge,
   'square-cake-that-kept-going-round': coverSquareCakeThatKeptGoingRound,
   'square-dance-in-straw-hats': coverSquareDanceInStrawHats,
