@@ -124,7 +124,8 @@ export default {
   source: { tale: 'The Viper and the File', origin: "Aesop's Fables (Townsend no. 296)" },
   blurb:
     '{name} and Grandma Ruby are playing Talking Tools on a rainy day when a very hungry, very polite snake slides in. He is far too scared of the loud hammer, so he asks the shiny, quiet file for a snack instead. The file has a heap. The file says “Mine.”',
-  lesson: 'Don’t ask someone who only takes to give, and look at what friends do, not how loud or shiny they are.',
+  lesson:
+    'Don’t ask someone who only takes to give, and look at what friends do, not how loud or shiny they are.',
   artStyle:
     'Chunky, cosy risograph-style prints in three overlapping inks (tomato red, teal and mustard) with visible grain and slightly off-register edges, so the shed feels warm and handmade. A rainy day outside the window: grey streaks and puddles on Puddlecup Lane. Grandma Ruby’s bike shed is crammed with wheels hanging from hooks, a workbench, an old radio, a cracked flowerpot, a striped deckchair, a cat flap and shelves of rattling screw jars. Grandma Ruby is a tall, round-cheeked grandmother with a silver plait, a grease smudge on her nose, a red-and-white spotted headscarf and a canvas apron with bulging pockets. Cedric Noodleby is a long, slim green grass snake with a stripy yellow tummy and big, worried, eyelash-y eyes; when startled he ties himself into knots, and when he laughs, into a bow. Big Bonk is a big, battered claw hammer with a dented face, a chipped wooden handle, bushy eyebrows painted on and a huge booming mouth; every BONK is drawn as a big jagged word. Mister Rasperley is a long, shiny steel file with a thin, polite smile and half-closed eyes, sitting on the top shelf beside his growing heap of taken things (a pea, a button, metal curls, a pencil tip). The three shed mice are tiny and brown with round full tummies. Funny, warm and busy, with lots to spot.',
   scenes: [

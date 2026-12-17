@@ -124,8 +124,7 @@ export default {
   source: { tale: "The Ass in the Lion's Skin", origin: "Aesop's Fables (Townsend no. 252)" },
   blurb:
     'Dimsby the donkey borrows a lion sleep-suit off the washing line and finally gets noticed: best seat, biggest bun, very polite sheep. Then the piglets ask for a roar, and something else pops out. A sleepy Lantern Night story with {name}, a deadpan owl and a lump that turns out to be wonderful.',
-  lesson:
-    'A costume can’t make you someone else, and the real you is worth hearing anyway.',
+  lesson: 'A costume can’t make you someone else, and the real you is worth hearing anyway.',
   artStyle:
     'Soft night-time watercolor with colored-pencil edges, deep indigo skies, warm gold lantern glow and a big pale moon over Puddlecote Farm: a wooden fence, a gatepost, a washing line, a lantern pond, haystacks and a sleepy barn. Dimsby Haybottle is a grey-brown donkey with one ear that stands up and one that flops, enormous front teeth, a dandelion stalk usually in his mouth, and a braided tail tied with a red ribbon. The lion sleep-suit is mustard yellow with a huge woolly orange mane hood and paw-print feet; on Dimsby it is far too short, so his hooves, teeth and ribbon tail always poke out. Olwen is a small, neat barn owl with one feather sticking up like a question mark, carrying a long brass lamplighter’s pole, unimpressed eyes half-closed. Leopold is a tiny, round lion cub with a tuft on his head, first in a white vest, then in his own sleep-suit. The chrysalis is a plain brown lump on the gatepost in every scene until it opens into a pale green moon moth with softly glowing wings. Sheep, geese and piglets are round and polite. Colors dim and soften page by page toward the end.',
   scenes: [
