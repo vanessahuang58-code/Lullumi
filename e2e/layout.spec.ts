@@ -19,6 +19,8 @@ async function leafBoxes(page: Page) {
       if (style.visibility === 'hidden' || style.display === 'none') continue;
       // Text kept only for screen readers is out of sight by design.
       if (el.closest('[data-testid="sr-only"]')) continue;
+      // A picture made of layered parts (a character on a stage) is one picture: only its frame counts.
+      if (el.parentElement?.closest('[role="img"]')) continue;
       const isText = Array.from(el.childNodes).some(
         (n) => n.nodeType === Node.TEXT_NODE && n.textContent?.trim(),
       );
@@ -54,6 +56,16 @@ async function leafBoxes(page: Page) {
     return out;
   });
 }
+
+// Set up as a family that has finished the welcome steps, so the home page stays put.
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() =>
+    localStorage.setItem(
+      'lullumi:family',
+      JSON.stringify({ name: 'Mia', birthMonth: 4, birthYear: 2021, goals: ['fun'], done: true }),
+    ),
+  );
+});
 
 for (const path of pages) {
   test(`"/${path}" fits the screen`, async ({ page }) => {
