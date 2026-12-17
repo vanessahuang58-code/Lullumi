@@ -74,7 +74,11 @@ export const clockFaces: ReadonlyMap<number, ClockFace> = new Map([
  */
 function plainBook(story: StarterStory): Book {
   const cover = coverArt[story.id];
-  if (cover === undefined) throw new Error(`No drawn cover for ${story.id}`);
+  if (cover === undefined) {
+    throw new Error(
+      `No drawn cover for ${story.id}: add it to scripts/covers/specs.mjs and run scripts/covers/render.mjs`,
+    );
+  }
   return { story, pictures: story.scenes.map(() => cover) };
 }
 

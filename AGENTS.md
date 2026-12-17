@@ -44,10 +44,6 @@ need a check on a device.
 - **Brand**: colors in `src/theme/palette.ts`, fonts Nunito (body) and Fredoka (display) in
   `public/fonts/`, logo and icons drawn by `scripts/brand.mjs` (`yarn brand`). Change generated
   assets in `assets/brand/` only through that script.
-- **Story covers**: a story without painted pages shows a cover drawn by `scripts/covers/`
-  (`node scripts/covers/render.mjs`, with `PLAYWRIGHT_CHROMIUM_PATH` as for the layout check). It
-  writes `assets/covers/` and `src/stories/coverArt.ts`; change them only through it. A new story
-  needs its entry in `scripts/covers/specs.mjs`.
 - **UI rules**: explanations live in tooltips (a tap on a phone), not text blocks; a control that
   does nothing right now is shown disabled; icons over text labels; each area of a screen has one
   way to change what it shows; motion is springs, and gestures run on the UI thread.
