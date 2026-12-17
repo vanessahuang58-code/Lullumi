@@ -60,8 +60,7 @@ describe('Home', () => {
     );
 
     fireEvent.click(screen.getByRole('radio', { name: /Time for adventure/ }));
-    expect(screen.getAllByRole('img', { name: /^Cover of / })).toHaveLength(
-      stories.filter((s) => s.mood === 'daytime').length,
-    );
+    expect(stories.filter((s) => s.mood === 'daytime').length).toBeGreaterThan(8);
+    expect(screen.getAllByRole('img', { name: /^Cover of / })).toHaveLength(8);
   });
 });

@@ -1052,6 +1052,17 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@data-client/endpoint@npm:^0.19.2":
+  version: 0.19.2
+  resolution: "@data-client/endpoint@npm:0.19.2"
+  dependencies:
+    "@babel/runtime": "npm:^7.20.0 || ^8.0.0"
+  bin:
+    data-client-skills: ./bin/data-client-skills.mjs
+  checksum: 10c0/d90c1bbe04916e6562e24a271e39b0fedd3101cc625a3889ccbe2953e95f01a10b506b38940f7ecc915fc6b1d7181a3c72612d898fa439bab266d7caa992646e
+  languageName: node
+  linkType: hard
+
 "@data-client/normalizr@npm:^0.19.2":
   version: 0.19.2
   resolution: "@data-client/normalizr@npm:0.19.2"
@@ -8288,6 +8299,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "lullumi@workspace:."
   dependencies:
+    "@data-client/endpoint": "npm:^0.19.2"
     "@data-client/react": "npm:^0.19.2"
     "@data-client/test": "npm:^0.19.0"
     "@jest/globals": "npm:^30.5.2"

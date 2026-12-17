@@ -1,0 +1,198 @@
+import type { PageTexts, StarterStory } from './types';
+
+/** Ages 4-5 at the hardest level and ages 6-7 at the easiest share these words. */
+const fourToFiveChallenging: PageTexts = [
+  'It’s the Sandcastle Contest on Bubble Island. {name}, Lumi the fox and Dream the bunny are building a castle by Rumble, the island’s tiny volcano. Rumble is very polite. Rumble always says “please” and “thank you.”',
+  'It’s a hot day, and Rumble looks thirsty. So Lumi pours a whole bottle of fizzy Fizzpop soda into the top of the volcano. Glug, glug, glug. Rumble’s tummy gurgles. Then… BURP! Out pops a giant bubble.',
+  '“Excuse me!” says Rumble. BURP! Another bubble. BURP! BURP! The bubbles float up and carry away a beach ball, a crab, a bucket and the friends’ sandcastle!',
+  'The burps get bigger. One bubble lifts the lifeguard tower. Another lifts the ice cream cart, ice cream and all. Everyone on the beach runs around, catching floating things.',
+  'Then Rumble’s sides start to puff out, rounder and rounder. A huge burp is coming, big enough to blow a bubble that could carry off the whole island! “Hold on!” shouts Lumi.',
+  'The friends try everything. Dream pats Rumble’s back. Lumi tries to put a big cork in the top. {name} tells Rumble a joke. But Rumble just gets rounder and rounder.',
+  'Then {name} notices something. Rumble’s cheeks are bright red. Rumble is squeezing shut and holding the burps in, because burping feels rude. Holding them in is making them bigger!',
+  '“It’s okay to burp, Rumble,” says {name} kindly. “Just say excuse me and let it out a little at a time.” Then {name} does a tiny burp. Lumi and Dream burp too. Everyone giggles. Rumble relaxes.',
+  'Rumble lets out lots of teeny tiny burps, with lots of teeny tiny bubbles. Pop, pop, pop! The lifeguard tower, the ice cream cart and the sandcastle all float gently back down.',
+  'Everything is back to normal. Well, almost. The crab loved floating so much that it still rides around in a bubble. And now, whenever anyone burps, Rumble politely says, “Bless you!”',
+];
+
+/** Ages 6-7 at the middle level and ages 8-9 at the easiest share these words. */
+const sixToSevenHarder: PageTexts = [
+  'It’s the Sandcastle Contest on Bubble Island. {name}, Lumi the fox and Dream the bunny are building a castle right next to Rumble, the island’s tiny volcano. Rumble is very, very polite, and always says “please” and “thank you.”',
+  'It’s a hot, sunny day, and Rumble looks thirsty. So Lumi pours a whole bottle of fizzy Fizzpop soda into the top of the volcano. Glug, glug, glug. Rumble’s tummy gurgles and bubbles. Then… BURP! Out pops a giant shiny bubble.',
+  '“Oh! Excuse me!” says Rumble. BURP! Another bubble. BURP! BURP! The bubbles float up into the sky and carry away a beach ball, a crab, a bucket and spade, and the friends’ beautiful sandcastle!',
+  'The burps get bigger and bigger. One bubble lifts up the lifeguard tower, with the lifeguard still in it. Another lifts the ice cream cart, ice cream and all. Everyone runs around the beach, catching floating things.',
+  'Then Rumble’s sides start to puff out, rounder and rounder, like a balloon. A huge burp is coming, big enough to blow a bubble that could carry off the whole island! “Hold on to something!” shouts Lumi.',
+  'The friends try everything. Dream pats Rumble’s back. Lumi tries to put a giant cork in the top. {name} tells Rumble a funny joke. But Rumble just gets rounder and rounder and rounder.',
+  'Then {name} notices something. Rumble’s cheeks are bright red, and Rumble is squeezing shut tight, holding the burps in, because burping feels rude. Holding them in is what’s making them so big!',
+  '“It’s okay to burp, Rumble,” says {name} kindly. “Just say excuse me and let it out a little at a time.” Then {name} does a tiny burp. Lumi and Dream burp too. Everyone giggles, and Rumble relaxes.',
+  'Rumble lets out lots of teeny tiny burps, with lots of teeny tiny bubbles. Pop, pop, pop! The lifeguard tower, the ice cream cart and the sandcastle all float gently back down onto the sand.',
+  'Everything is back to normal. Well, almost. The crab loved floating so much that it still rides around in a bubble. And now, whenever anyone on the island burps, Rumble politely says, “Bless you!”',
+];
+
+export default {
+  id: 'very-polite-volcano',
+  title: 'The Very Polite Volcano',
+  mood: 'daytime',
+  genre: 'funny',
+  blurb:
+    'On sandcastle day, Lumi gives Rumble the tiny volcano a whole bottle of fizzy soda. Now every polite little burp blows a bubble big enough to float away the beach.',
+  lesson:
+    'Holding a feeling in can make it bigger, so let it out gently, and be kind when others do.',
+  artStyle:
+    'Wildly expressive, dreamlike picture-book art with exaggerated scale and dramatic upward angles: a bright tropical island beach with turquoise sea, palm trees and sandcastles, a tiny round friendly volcano with rosy cheeks and a polite little face, enormous shimmering rainbow bubbles floating into the sky carrying a lifeguard tower, an ice cream cart, a crab and a sandcastle. Rich painted textures, sunny yellows, sea blues and bubble rainbows. Lumi is a small orange fox with a softly glowing tail, Dream a white bunny. Fever-dream funny, always clear and gentle; the volcano is never scary, no lava.',
+  scenes: [
+    'A sunny island beach: the child, Lumi the orange fox and Dream the white bunny building a sandcastle beside Rumble, a tiny round volcano with a polite smiling face.',
+    'Lumi pouring a big bottle of fizzy soda into Rumble’s top; a giant shiny bubble popping out with a burp.',
+    'Bubbles floating up carrying a beach ball, a crab, a bucket and the friends’ sandcastle; Rumble blushing and saying excuse me.',
+    'Huge bubbles lifting a lifeguard tower with the lifeguard inside and an ice cream cart; beachgoers chasing floating things.',
+    'A dramatic low angle: Rumble puffed up enormously round; Lumi shouting to hold on.',
+    'Dream patting Rumble’s back, Lumi pushing a giant cork into the top, the child telling a joke; Rumble rounder than ever.',
+    'Close-up of Rumble with bright red cheeks, squeezing tight; the child noticing.',
+    'The child doing a tiny burp while Lumi and Dream giggle; Rumble relaxing and smiling.',
+    'Lots of tiny bubbles popping; the lifeguard tower, ice cream cart and sandcastle floating gently down.',
+    'The crab happily riding around in a bubble; Rumble saying “Bless you!” as everyone laughs.',
+  ],
+  text: {
+    '2-3': {
+      simple: [
+        'Sandcastles! Hi, Rumble!',
+        'Fizzy soda… BURP!',
+        'Bubbles! Up, up!',
+        'Big bubbles! Float!',
+        'Rumble gets so round!',
+        'Pat, pat. Oh no!',
+        'Red cheeks…',
+        'Little burps are okay!',
+        'Pop, pop, pop!',
+        '“Bless you!” Bye, {name}!',
+      ],
+      harder: [
+        'The friends build sandcastles by Rumble.',
+        'Lumi gives Rumble fizzy soda. BURP!',
+        'Bubbles carry the sandcastle away!',
+        'Bigger bubbles! The ice cream floats!',
+        'Rumble gets round like a balloon!',
+        'The friends try to help. Oh no!',
+        '{name} sees Rumble holding the burps in.',
+        '“Little burps are okay!” says {name}.',
+        'Pop, pop! Everything floats down.',
+        'A crab rides a bubble now! Bye, {name}!',
+      ],
+      challenging: [
+        'The friends build sandcastles by Rumble, the polite little volcano.',
+        'Lumi pours fizzy soda in Rumble. BURP! A giant bubble!',
+        '“Excuse me!” says Rumble. Bubbles carry the sandcastle away!',
+        'Bigger burps! The bubbles lift the ice cream cart!',
+        'Rumble puffs up so round. A giant burp is coming!',
+        'Dream pats Rumble’s back. Lumi tries a cork. Oh no!',
+        '{name} sees Rumble’s red cheeks. Rumble is holding the burps in!',
+        '“Little burps are okay!” says {name}. Everyone burps. Ha!',
+        'Pop, pop, pop! Everything floats softly down.',
+        'A crab still rides a bubble. “Bless you!” says Rumble to {name}.',
+      ],
+    },
+    '4-5': {
+      simple: [
+        '{name}, Lumi and Dream build a sandcastle by Rumble, a very polite little volcano.',
+        'Lumi pours fizzy soda into Rumble. Glug, glug. BURP! Out pops a giant bubble!',
+        '“Excuse me!” says Rumble. More bubbles carry away a crab and the sandcastle!',
+        'The burps get bigger! Bubbles lift the lifeguard tower and the ice cream cart!',
+        'Rumble puffs up, rounder and rounder. A giant burp is coming!',
+        'Dream pats Rumble’s back. Lumi tries a cork. Rumble just gets rounder.',
+        '{name} sees Rumble’s red cheeks. Rumble is holding the burps in. That’s why!',
+        '“It’s okay to burp,” says {name}, and does a tiny burp. Everyone giggles!',
+        'Rumble lets out tiny burps. Pop, pop! Everything floats gently down.',
+        'A crab still rides in a bubble. And Rumble says “Bless you!” to {name}.',
+      ],
+      harder: [
+        'It’s the Sandcastle Contest! {name}, Lumi and Dream build a castle by Rumble, a very polite tiny volcano.',
+        'Lumi pours a whole bottle of fizzy soda into Rumble. Glug, glug. BURP! Out pops a giant bubble!',
+        '“Excuse me!” says Rumble. More bubbles carry away a beach ball, a crab and the sandcastle!',
+        'The burps get bigger. Bubbles lift the lifeguard tower and the ice cream cart, ice cream and all!',
+        'Rumble puffs up, rounder and rounder. A burp big enough to float away the island is coming!',
+        'Dream pats Rumble’s back. Lumi tries a giant cork. {name} tells a joke. Rumble just gets rounder.',
+        'Then {name} sees Rumble’s red cheeks. Rumble is holding the burps in because burping feels rude!',
+        '“It’s okay to burp,” says {name}, and does a tiny burp. Lumi and Dream burp too. Everyone giggles!',
+        'Rumble lets out lots of tiny burps. Pop, pop, pop! Everything floats gently back down.',
+        'Now a crab rides around in a bubble. And when anyone burps, Rumble says, “Bless you!”',
+      ],
+      challenging: fourToFiveChallenging,
+    },
+    '6-7': {
+      simple: fourToFiveChallenging,
+      harder: sixToSevenHarder,
+      challenging: [
+        'It’s the yearly Sandcastle Contest on Bubble Island, and the beach is full of buckets and spades. {name}, Lumi the fox and Dream the bunny are building a castle right next to Rumble, the island’s tiny volcano. Rumble is very, very polite, and always says “please,” “thank you” and “after you.”',
+        'It’s a hot, sticky, sunny day, and Rumble looks thirsty. So Lumi, trying to be helpful, pours a whole bottle of extra-fizzy Fizzpop soda into the top of the volcano. Glug, glug, glug. Rumble’s tummy gurgles and bubbles and fizzes. Then… BURP! Out pops a giant, shiny, wobbling bubble.',
+        '“Oh my! Excuse me!” says Rumble, blushing. BURP! Another bubble. BURP! BURP! BURP! The bubbles float up into the sky and carry away a beach ball, a surprised crab, a bucket and spade, and the friends’ beautiful sandcastle, towers and all!',
+        'The burps get bigger and bigger. One bubble lifts up the whole lifeguard tower, with the lifeguard still sitting in it, looking through his binoculars. Another lifts the ice cream cart, ice cream and all. Everyone runs around the beach, jumping to catch the floating things.',
+        'Then Rumble’s sides start to puff out, rounder and rounder, like a balloon at a party. A huge burp is coming, big enough to blow a bubble that could carry off the whole island, palm trees and all! “Everybody, hold on to something!” shouts Lumi, grabbing a palm tree.',
+        'The friends try everything they can think of. Dream pats Rumble’s back, like you do for a baby. Lumi tries to push a giant cork into the top. {name} tells Rumble the funniest joke {name} knows. But Rumble just gets rounder, and rounder, and rounder.',
+        'Then {name} notices something important. Rumble’s cheeks are bright red, and Rumble is squeezing shut tight, holding the burps in, because burping in front of everyone feels so rude. Holding them in is exactly what’s making them so big!',
+        '“It’s okay to burp, Rumble,” says {name} kindly. “Everybody burps. Just say excuse me and let it out a little at a time.” Then {name} does a tiny burp, on purpose. Lumi and Dream burp too. Everyone giggles, and Rumble finally relaxes.',
+        'Rumble lets out lots and lots of teeny tiny burps, with lots of teeny tiny bubbles. Pop, pop, pop, pop! The lifeguard tower, the ice cream cart and the sandcastle all float gently back down onto the sand, as softly as feathers.',
+        'Everything is back to normal. Well, almost. The crab loved floating so much that it still rides around the beach in a bubble, waving its claws. And now, whenever anyone on the island burps, Rumble politely says, “Bless you!” Nobody has the heart to explain.',
+      ],
+    },
+    '8-9': {
+      simple: sixToSevenHarder,
+      harder: [
+        'It’s the yearly Sandcastle Contest on Bubble Island. {name}, Lumi the fox and Dream the bunny are building a castle right next to Rumble, the island’s tiny volcano. Rumble is extremely polite, and always says “please,” “thank you” and “after you.”',
+        'It’s a hot, sticky day, and Rumble looks thirsty. So Lumi, trying to help, pours a whole bottle of extra-fizzy Fizzpop soda into the top of the volcano. Glug, glug, glug. Rumble’s tummy gurgles and fizzes. Then… BURP! Out pops a giant shimmering bubble.',
+        '“Oh my! Excuse me!” says Rumble, blushing. BURP! Another bubble. BURP! BURP! The bubbles drift into the sky, carrying away a beach ball, a startled crab, a bucket and spade, and the friends’ magnificent sandcastle!',
+        'The burps grow bigger and bigger. One bubble lifts the entire lifeguard tower, with the lifeguard still inside, peering through his binoculars. Another lifts the ice cream cart, ice cream and all. Everyone races around the beach, leaping to catch floating things.',
+        'Then Rumble’s sides begin to puff out, rounder and rounder, like a party balloon. An enormous burp is coming, big enough to blow a bubble that could carry off the whole island! “Hold on to something!” shouts Lumi, hugging a palm tree.',
+        'The friends try everything they can think of. Dream pats Rumble’s back, like you would for a baby. Lumi tries to jam a giant cork into the top. {name} tells the funniest joke {name} knows. But Rumble just keeps getting rounder.',
+        'Then {name} notices something important. Rumble’s cheeks are bright red, and Rumble is squeezing tight, holding the burps in, because burping in front of everyone feels terribly rude. Holding them in is exactly what’s making them so huge!',
+        '“It’s okay to burp, Rumble,” says {name} kindly. “Everybody burps. Just say excuse me and let it out a little at a time.” Then {name} does a tiny burp on purpose. Lumi and Dream burp too. Everyone giggles, and Rumble finally relaxes.',
+        'Rumble lets out lots of teeny tiny burps, with lots of teeny tiny bubbles. Pop, pop, pop, pop! The lifeguard tower, the ice cream cart and the sandcastle all drift gently back down onto the sand, as softly as feathers.',
+        'Everything is back to normal. Well, almost. The crab enjoyed floating so much that it still rides around the beach in a bubble, waving its claws. And now, whenever anyone on the island burps, Rumble politely says, “Bless you!”',
+      ],
+      challenging: [
+        'It’s the yearly Sandcastle Contest on Bubble Island, and the beach is crowded with buckets, spades and very serious builders. {name}, Lumi the fox and Dream the bunny are building a castle right next to Rumble, the island’s tiny volcano. Rumble is extremely polite, and always says “please,” “thank you” and “after you.”',
+        'It’s a hot, sticky, blazing day, and Rumble looks terribly thirsty. So Lumi, trying to be helpful, pours an entire bottle of extra-fizzy Fizzpop soda into the top of the volcano. Glug, glug, glug. Rumble’s tummy gurgles, bubbles and fizzes. Then… BURP! Out pops a giant, shimmering, wobbling bubble.',
+        '“Oh my goodness! Excuse me!” says Rumble, blushing furiously. BURP! Another bubble. BURP! BURP! BURP! The bubbles drift into the sky, carrying away a beach ball, a startled crab, a bucket and spade, and the friends’ magnificent sandcastle, flags, towers, moat and all!',
+        'The burps grow bigger and bigger. One bubble lifts the entire lifeguard tower, with the lifeguard still sitting inside, calmly peering through his binoculars as if this happens every day. Another lifts the ice cream cart, ice cream and all. Everyone races around the beach, leaping to catch floating things.',
+        'Then Rumble’s sides begin to puff out, rounder and rounder, like a balloon at a birthday party. An enormous burp is coming, big enough to blow a bubble that could carry off the whole island, palm trees, beach huts and all! “Everybody, hold on to something!” shouts Lumi, hugging a palm tree.',
+        'The friends try everything they can think of. Dream pats Rumble’s back, the way you would for a baby. Lumi tries to jam a giant cork into the top. {name} tells the very funniest joke {name} knows, about a seagull and a sandwich. But Rumble just keeps getting rounder, and rounder, and rounder.',
+        'Then {name} notices something important. Rumble’s cheeks are bright red, and Rumble is squeezing tight, holding every burp in, because burping in front of the whole beach feels dreadfully rude. Holding them in is exactly what’s making them so enormous!',
+        '“It’s okay to burp, Rumble,” says {name} kindly. “Everybody burps sometimes. Just say excuse me and let it out a little at a time.” Then {name} does a tiny burp, on purpose. Lumi and Dream burp too. Everyone bursts out giggling, and Rumble finally, finally relaxes.',
+        'Rumble lets out lots and lots of teeny tiny burps, with lots and lots of teeny tiny bubbles. Pop, pop, pop, pop, pop! The lifeguard tower, the ice cream cart and the sandcastle all drift gently back down onto the sand, as softly as feathers, without losing a single flag.',
+        'Everything is back to normal. Well, almost. The crab enjoyed floating so much that it still rides around the beach in a bubble, waving its claws at everyone. And now, whenever anyone on the island burps, Rumble politely says, “Bless you!” Nobody has the heart to explain the difference.',
+      ],
+    },
+  },
+  choices: [
+    {
+      afterPage: 4,
+      ask: 'What should {name} do with the floating bubbles: pop them to bring things down, or jump inside one for a ride?',
+      options: [
+        {
+          icon: '👆',
+          label: 'Pop them',
+          line: '{name} pops a bubble. Plop! A beach ball bounces back onto the sand.',
+        },
+        {
+          icon: '🫧',
+          label: 'Ride a bubble',
+          line: '{name} hops into a bubble and floats a little way up, then bounces softly back down. Wheee!',
+        },
+      ],
+    },
+    {
+      afterPage: 9,
+      ask: 'What should {name} build next: a tall tower, or a sand turtle?',
+      options: [
+        {
+          icon: '🏰',
+          label: 'A tall tower',
+          line: '{name} builds a tower so tall that a seagull sits on top of it.',
+        },
+        {
+          icon: '🐢',
+          label: 'A sand turtle',
+          line: '{name} builds a big sand turtle. Rumble says it is the best one, please and thank you.',
+        },
+      ],
+    },
+  ],
+} satisfies StarterStory;

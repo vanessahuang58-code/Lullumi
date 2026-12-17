@@ -1,7 +1,7 @@
 import { describe, expect, it, jest } from '@jest/globals';
 import { fireEvent, render, screen } from '@testing-library/react';
 
-import { stories } from '@/stories/catalog';
+import { shelfList, shelfNames, shelfOf, stories } from '@/stories/catalog';
 import { ThemeRoot } from '@/theme/ThemeRoot';
 
 import { Library } from './Library';
@@ -32,6 +32,28 @@ describe('Library', () => {
     expect(screen.getAllByRole('img', { name: /^Cover of / })).toHaveLength(stories.length);
     expect(screen.getByRole('radio', { name: /All/ }).getAttribute('aria-checked')).toBe('true');
   });
+
+  it('puts each story on its own shelf row, the first stories on Lullumi Favorites', () => {
+    renderLibrary();
+    const shown = shelfList.filter((name) => stories.some((story) => shelfOf(story) === name));
+    expect(shown).toContain('favorites');
+    expect(shown).toContain('cultures');
+    for (const name of shown) {
+      const row = stories.filter((story) => shelfOf(story) === name);
+      expect(screen.getByRole('heading', { level: 2, name: shelfNames[name] })).toBeTruthy();
+      expect(screen.getByLabelText(`${shelfNames[name]}, ${row.length} stories`)).toBeTruthy();
+    }
+    expect(stories.filter((story) => !story.genre).every((s) => shelfOf(s) === 'favorites')).toBe(
+      true,
+    );
+  });
+
+  it.each(stories.map((story) => [story.id, story.blurb] as const))(
+    'starts the shelf blurb of %s with a capital letter',
+    (_id, blurb) => {
+      expect(blurb).toMatch(/^[^a-z]/);
+    },
+  );
 
   it('shows only bedtime stories when asked', () => {
     renderLibrary('bedtime');

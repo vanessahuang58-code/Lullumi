@@ -1,0 +1,198 @@
+import type { PageTexts, StarterStory } from './types';
+
+/** Ages 4-5 at the hardest level and ages 6-7 at the easiest share these words. */
+const fourToFiveChallenging: PageTexts = [
+  'After the rain, {name}, Lumi the fox and Dream the bunny look at a raindrop on a leaf through a magnifying glass. Inside, they see tiny towers, bridges and boats. A whole kingdom!',
+  'A tiny voice calls, “Come in!” Pop! The friends shrink, smaller and smaller, until they are standing inside the raindrop. Everything wobbles and shimmers, and the light makes little rainbows.',
+  'Queen Droplet floats over on a bubble. “Welcome to the Raindrop Kingdom!” The tiny water sprites who live here zip about in bubble boats and live in houses made of light.',
+  'There’s a party for the visitors! A rainbow fountain sprays sparkles. The sprites dance in swirly circles. Dream twirls, and Lumi’s glowing tail makes the whole raindrop sparkle.',
+  'Then the sky outside gets brighter, and brighter. “Oh no,” says the Queen. “The sun is coming out! When it shines on our raindrop, our kingdom will float away as mist!”',
+  '“We must get to the pond,” she says. “Raindrops are safe in the pond.” But the pond is far below, at the bottom of the bush, and the raindrop is sitting high up on a leaf.',
+  '{name} has an idea. “If everyone runs to the same side at once, maybe the raindrop will roll!” So the whole kingdom runs to one side together. The raindrop wobbles… and starts to roll!',
+  'Roll, roll, drip! It drops from leaf to leaf, all the way down the bush, like a slide. Wheee! Drip, drip, drip… and plop! It lands safe and sound in the pond.',
+  'The kingdom joins the pond, and the pond sparkles. All the other raindrop kingdoms swim over to say hello. Now they are one big, glittering water city, and everyone cheers.',
+  'Pop! The friends are back to their normal size, sitting by the pond. The Queen waves. “One day we’ll float up to the clouds and rain down again. Look for us!” And next time it rains, {name} does.',
+];
+
+/** Ages 6-7 at the middle level and ages 8-9 at the easiest share these words. */
+const sixToSevenHarder: PageTexts = [
+  'After the rainstorm, {name}, Lumi the fox and Dream the bunny look at a raindrop on a leaf through Grandpa’s old magnifying glass. Inside, they see tiny towers, curvy bridges and little boats. A whole kingdom!',
+  'A tiny voice calls out, “Come in, come in!” Pop! The friends shrink, smaller and smaller, until they are standing inside the raindrop. Everything wobbles and shimmers, and the light bends into little rainbows.',
+  'Queen Droplet floats over on a shiny bubble. “Welcome to the Raindrop Kingdom!” The tiny water sprites who live here zip about in bubble boats and live in houses made of light.',
+  'There’s a party for the visitors! A rainbow fountain sprays sparkles into the air. The sprites dance in swirly circles. Dream twirls, and Lumi’s glowing tail makes the whole raindrop sparkle like a disco ball.',
+  'Then the sky outside gets brighter, and brighter. “Oh no,” gasps the Queen. “The sun is coming out! When it shines on our raindrop, our whole kingdom will float away as mist!”',
+  '“We must get to the pond,” she says. “Raindrops are always safe in the pond.” But the pond is far below, at the bottom of the bush, and their raindrop is sitting high up on a leaf.',
+  '{name} has an idea. “If everyone runs to the same side at once, maybe the raindrop will roll!” So the whole kingdom runs to one side together. The raindrop wobbles… and wobbles… and starts to roll!',
+  'Roll, roll, drip! It drops from leaf to leaf, all the way down the bush, like the best slide ever. Wheee! Drip, drip, drip… and plop! It lands safe and sound in the pond.',
+  'The kingdom joins the pond, and the pond sparkles brighter than ever. All the other raindrop kingdoms swim over to say hello. Now they are one big, glittering water city, and everyone cheers.',
+  'Pop! The friends are back to their normal size, sitting on the edge of the pond. The Queen waves. “One day we’ll float up to the clouds and rain down again. Look for us!” And next time it rains, {name} does.',
+];
+
+export default {
+  id: 'kingdom-inside-a-raindrop',
+  title: 'The Kingdom Inside a Raindrop',
+  mood: 'daytime',
+  genre: 'magic',
+  blurb:
+    'Through a magnifying glass, you spot a tiny kingdom inside a raindrop. But the sun is coming out, and the whole kingdom needs to reach the pond before it dries up.',
+  lesson:
+    'Even the smallest things can hold whole worlds, and working together moves mountains, or raindrops.',
+  artStyle:
+    'Luminous, magical painted picture-book art with glassy, shimmering water and rainbow light: a rain-washed garden after a storm, a big glistening raindrop on a green leaf, and inside it a tiny crystal kingdom of curvy towers, bridges and houses made of light, bubble boats, little sparkling water sprites and a queen floating on a bubble; light bending into small rainbows everywhere; a bush of leaves like a giant slide down to a lily-pad pond. Clear blues, aquas and soft rainbow tints. Lumi is a small orange fox with a softly glowing tail, Dream a white bunny. Wondrous, bright and delicate.',
+  scenes: [
+    'A rain-washed garden: the child, Lumi the orange fox and Dream the white bunny peering through a magnifying glass at a raindrop on a leaf; tiny towers visible inside.',
+    'The friends shrinking with a pop and standing inside the shimmering raindrop; light bending into little rainbows.',
+    'Queen Droplet floating on a bubble; tiny water sprites zipping around in bubble boats among houses made of light.',
+    'A party inside the raindrop: a rainbow fountain, sprites dancing in circles, Dream twirling, Lumi’s tail sparkling.',
+    'The sky outside the raindrop brightening; the Queen gasping as sunlight edges closer.',
+    'The view from the leaf down to a faraway pond at the bottom of the bush; the Queen pointing.',
+    'The whole kingdom running to one side of the raindrop together; the raindrop beginning to roll.',
+    'The raindrop dripping from leaf to leaf down the bush like a slide; everyone cheering inside.',
+    'The raindrop splashing into a sparkling pond; other raindrop kingdoms swimming over to say hello.',
+    'The friends back to normal size by the pond; the tiny Queen waving from the water; clouds drifting above.',
+  ],
+  text: {
+    '2-3': {
+      simple: [
+        'A raindrop. Look closer!',
+        'Pop! We’re inside!',
+        'Hello, Queen Droplet!',
+        'A rainbow party!',
+        'Oh no! The sun!',
+        'Get to the pond!',
+        'Everybody run! Roll!',
+        'Drip, drip… plop!',
+        'A sparkly pond city!',
+        'Bye, Queen! Bye, {name}!',
+      ],
+      harder: [
+        'There’s a tiny kingdom in a raindrop!',
+        'Pop! The friends shrink and go inside.',
+        'Queen Droplet says, “Welcome!”',
+        'They have a sparkly rainbow party!',
+        'Oh no! The sun will dry them up!',
+        'They need to get to the pond.',
+        'Everyone runs. The raindrop rolls!',
+        'Drip, drip, drip. Plop! The pond!',
+        'The pond is a big sparkly city now.',
+        'Look for them when it rains, {name}!',
+      ],
+      challenging: [
+        'After the rain, the friends see a tiny kingdom in a raindrop!',
+        'Pop! They shrink and step inside. Everything shimmers.',
+        'Queen Droplet says hello. Sprites ride bubble boats!',
+        'They have a party with a rainbow fountain!',
+        '“Oh no! The sun is coming! We’ll dry up!” says the Queen.',
+        'They need to get down to the pond, far below.',
+        '{name} says, “Everybody run to one side!” It rolls!',
+        'Drip, drip, drip, down the leaves… plop! The pond!',
+        'All the raindrop kingdoms say hello. Hooray!',
+        'Pop! The friends are big again. Look for them, {name}!',
+      ],
+    },
+    '4-5': {
+      simple: [
+        'After the rain, {name}, Lumi and Dream see a tiny kingdom inside a raindrop!',
+        '“Come in!” calls a tiny voice. Pop! The friends shrink and step inside.',
+        'Queen Droplet says, “Welcome!” Tiny sprites zoom around in bubble boats.',
+        'There’s a party with a rainbow fountain. Everyone dances in circles!',
+        'Then the sun comes out. “Oh no! We’ll dry up!” says the Queen.',
+        'They need to get to the pond. But the pond is far down below!',
+        '“Everybody run to one side!” says {name}. The raindrop rolls!',
+        'Drip, drip, drip, down the leaves like a slide… plop! The pond!',
+        'The raindrop kingdom joins the pond. It’s a big sparkly city now!',
+        'Pop! The friends are big again. “Look for us when it rains!” says the Queen.',
+      ],
+      harder: [
+        'After the rain, {name}, Lumi and Dream look at a raindrop through a magnifying glass. There’s a tiny kingdom inside!',
+        '“Come in!” calls a tiny voice. Pop! The friends shrink and step inside. Everything shimmers like rainbows.',
+        'Queen Droplet floats over on a bubble. “Welcome!” Tiny water sprites zip by in bubble boats.',
+        'There’s a party with a rainbow fountain. The sprites dance, Dream twirls and Lumi’s tail sparkles.',
+        'Then the sky gets brighter. “The sun is coming out!” says the Queen. “Our kingdom will dry up!”',
+        '“We must get to the pond,” she says. But the pond is far below, and their raindrop is high on a leaf.',
+        '{name} has an idea: “Everybody run to one side!” They all run together, and the raindrop rolls!',
+        'Roll, roll, drip! It drops down the bush, leaf to leaf, like a slide. Wheee! Plop! Into the pond!',
+        'The kingdom joins the pond. The other raindrop kingdoms swim over to say hello. Now it’s a sparkly city!',
+        'Pop! The friends are big again. “We’ll rain down again someday. Look for us!” says the Queen.',
+      ],
+      challenging: fourToFiveChallenging,
+    },
+    '6-7': {
+      simple: fourToFiveChallenging,
+      harder: sixToSevenHarder,
+      challenging: [
+        'After a big summer rainstorm, the whole garden is glistening. {name}, Lumi the fox and Dream the bunny look closely at a fat raindrop on a leaf through Grandpa’s old brass magnifying glass. Inside, they see tiny crystal towers, curvy bridges and little boats. A whole kingdom, in one raindrop!',
+        'A tiny, tinkly voice calls out, “Come in, come in!” Pop! The friends shrink, smaller and smaller and smaller, until they are standing inside the raindrop. Everything wobbles and shimmers around them, and the light bends into little rainbows that dance across their faces.',
+        'Queen Droplet floats over to greet them on a shiny, wobbly bubble. “Welcome, welcome to the Raindrop Kingdom!” The tiny water sprites who live here zip about in bubble boats, wave from windows, and live in curvy houses made entirely of light.',
+        'There’s a party for the visitors! A rainbow fountain sprays sparkles high into the air. The sprites dance in swirly, splashy circles. Dream twirls until she’s dizzy, and Lumi’s glowing tail makes the whole raindrop sparkle like a disco ball. Everyone laughs.',
+        'Then the sky outside gets brighter, and brighter, and warmer. “Oh no,” gasps the Queen, her crown trembling. “The sun is coming out! When it shines on our raindrop, our whole kingdom will float away as mist, and we’ll be scattered all over the sky!”',
+        '“We must get to the pond,” she says urgently. “Raindrops are always safe in the pond, all together.” But the pond is far, far below, at the very bottom of the bush, and their raindrop is sitting high up on a leaf, near the top.',
+        '{name} thinks fast. “If everyone runs to the same side at the same time, maybe the raindrop will roll!” So the whole kingdom, the Queen, the sprites, Lumi, Dream and {name}, run to one side together. The raindrop wobbles… and wobbles… and starts to roll!',
+        'Roll, roll, drip! It drops from leaf to leaf, all the way down the bush, like the longest, bendiest slide in the world. Wheeeee! Drip, drip, drip, drip… and plop! It lands safe and sound in the cool, green pond.',
+        'The Raindrop Kingdom joins the pond, and the pond sparkles brighter than it ever has. All the other raindrop kingdoms that landed there in the storm swim over to say hello. Now they are one big, glittering water city, and everyone cheers and splashes.',
+        'Pop! The friends are back to their normal size, sitting on the mossy edge of the pond. A tiny Queen waves from the water. “One day the sun will lift us up to the clouds, and we’ll rain down again. Look for us!” And the next time it rains, {name} looks very closely at every raindrop.',
+      ],
+    },
+    '8-9': {
+      simple: sixToSevenHarder,
+      harder: [
+        'After a big summer rainstorm, the whole garden glistens. {name}, Lumi the fox and Dream the bunny examine a fat raindrop on a leaf through Grandpa’s brass magnifying glass. Inside, they see tiny crystal towers, curvy bridges and little boats. A whole kingdom!',
+        'A tiny, tinkly voice calls out, “Come in, come in!” Pop! The friends shrink, smaller and smaller, until they’re standing inside the raindrop. Everything wobbles and shimmers, and the light bends into little rainbows.',
+        'Queen Droplet floats over on a shiny, wobbly bubble. “Welcome to the Raindrop Kingdom!” The tiny water sprites who live here zip about in bubble boats and live in curvy houses made entirely of light.',
+        'There’s a party for the visitors! A rainbow fountain sprays sparkles high into the air. The sprites dance in swirly circles. Dream twirls until she’s dizzy, and Lumi’s glowing tail makes the whole raindrop sparkle.',
+        'Then the sky outside grows brighter, and brighter, and warmer. “Oh no,” gasps the Queen. “The sun is coming out! When it shines on our raindrop, our kingdom will float away as mist!”',
+        '“We must reach the pond,” she says urgently. “Raindrops are always safe in the pond.” But the pond is far below, at the bottom of the bush, and their raindrop is perched high up on a leaf.',
+        '{name} thinks fast. “If everyone runs to the same side at once, maybe the raindrop will roll!” So the whole kingdom runs to one side together. The raindrop wobbles… and wobbles… and begins to roll!',
+        'Roll, roll, drip! It tumbles from leaf to leaf, all the way down the bush, like the bendiest slide in the world. Wheeee! Drip, drip, drip… and plop! It lands safe and sound in the cool, green pond.',
+        'The Raindrop Kingdom joins the pond, and the pond sparkles brighter than ever. All the other raindrop kingdoms swim over to say hello. Now they are one big, glittering water city, and everyone cheers.',
+        'Pop! The friends are back to their normal size, sitting by the pond. A tiny Queen waves from the water. “One day we’ll rise to the clouds and rain down again. Look for us!” And next time it rains, {name} does.',
+      ],
+      challenging: [
+        'After a big summer rainstorm, the whole garden is glistening and dripping. {name}, Lumi the fox and Dream the bunny examine a fat raindrop on a leaf through Grandpa’s old brass magnifying glass. Inside, they see tiny crystal towers, curvy bridges and little sailing boats. An entire kingdom, inside a single raindrop!',
+        'A tiny, tinkly voice calls out, “Come in, come in!” Pop! The friends shrink, smaller and smaller and smaller, until they’re standing inside the raindrop itself. Everything wobbles and shimmers around them, and the light bends into little rainbows that dance across their faces.',
+        'Queen Droplet floats over to greet them on a shiny, wobbly bubble. “Welcome, welcome to the Raindrop Kingdom!” The tiny water sprites who live here zip about in bubble boats, wave from round windows, and live in curvy houses made entirely of light.',
+        'There’s a party for the visitors! A rainbow fountain sprays sparkles high into the air. The sprites dance in swirly, splashy circles. Dream twirls until she’s completely dizzy, and Lumi’s glowing tail makes the whole raindrop sparkle like a disco ball. Everyone laughs and laughs.',
+        'Then the sky outside grows brighter, and brighter, and warmer. “Oh no,” gasps the Queen, her tiny crown trembling. “The sun is coming out! When it shines on our raindrop, our whole kingdom will float away as mist, and we’ll be scattered all across the sky!”',
+        '“We must reach the pond,” she says urgently. “Raindrops are always safe in the pond, all together.” But the pond is far, far below, at the very bottom of the bush, and their raindrop is perched high up on a leaf near the very top.',
+        '{name} thinks fast. “If everyone runs to the same side at the same moment, maybe the raindrop will roll!” So the whole kingdom, the Queen, the sprites, Lumi, Dream and {name}, run to one side together. The raindrop wobbles… and wobbles… and begins to roll!',
+        'Roll, roll, drip! It tumbles from leaf to leaf, all the way down the bush, like the longest, bendiest slide in the entire world. Wheeeee! Drip, drip, drip, drip… and plop! It lands safe and sound in the cool, green pond.',
+        'The Raindrop Kingdom joins the pond, and the pond sparkles brighter than it ever has before. All the other raindrop kingdoms that landed there during the storm swim over to say hello. Now they are one big, glittering water city, and everyone cheers and splashes.',
+        'Pop! The friends are back to their normal size, sitting on the mossy edge of the pond. A tiny Queen waves from the water. “One day the sun will lift us up to the clouds, and we’ll rain down again. Look for us!” And the next time it rains, {name} looks very closely at every single raindrop.',
+      ],
+    },
+  },
+  choices: [
+    {
+      afterPage: 4,
+      ask: 'What should {name} do at the raindrop party: ride a bubble boat, or slide down the rainbow fountain?',
+      options: [
+        {
+          icon: '🫧',
+          label: 'A bubble boat',
+          line: '{name} rides a bubble boat in wobbly loops. A sprite steers and giggles.',
+        },
+        {
+          icon: '🌈',
+          label: 'The rainbow slide',
+          line: '{name} slides down the rainbow fountain, red, orange, yellow… splash!',
+        },
+      ],
+    },
+    {
+      afterPage: 7,
+      ask: 'How should {name} cheer the kingdom on as the raindrop rolls: shout “Go, go, go!”, or start a marching song?',
+      options: [
+        {
+          icon: '3️⃣',
+          label: '“Go, go, go!”',
+          line: '“Go, go, go!” cries {name}, and the whole kingdom cheers as the raindrop rolls on.',
+        },
+        {
+          icon: '🥁',
+          label: 'A marching song',
+          line: '{name} starts a marching song, and the whole kingdom hums along as the raindrop rolls on.',
+        },
+      ],
+    },
+  ],
+} satisfies StarterStory;

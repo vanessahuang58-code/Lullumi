@@ -18,6 +18,10 @@ export const brand = {
   twilight: '#5a46c8',
   /** Moonlight cream, the star and dark-mode text. */
   moonlight: '#fff6e3',
+  /** The soft halo around a twinkling sparkle. */
+  starGlow: 'rgba(255, 230, 170, 0.8)',
+  /** Moonlight cream at 85%, behind a cover's picture sticker. */
+  moonlightSoft: 'rgba(255, 246, 227, 0.85)',
 } as const;
 
 /** Surfaces and text per scheme; tones come from the brand seed. */

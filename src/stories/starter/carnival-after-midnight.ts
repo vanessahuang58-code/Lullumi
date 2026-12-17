@@ -1,0 +1,198 @@
+import type { PageTexts, StarterStory } from './types';
+
+/** Ages 4-5 at the hardest level and ages 6-7 at the easiest share these words. */
+const fourToFiveChallenging: PageTexts = [
+  'Bong! The midnight bell rings. On the hill, the old carnival has been closed for years. But tonight {name}, Lumi the fox and Dream the bunny see its lights blink on, one by one.',
+  'The friends tiptoe through the gate. Purple lanterns glow. Soft music plays all by itself. High above them, the big Ferris wheel turns slowly, all alone, under the moon.',
+  'Lumi hops onto a painted carousel horse. Round it goes, then faster, and faster! “Wheee… whoa!” cries Lumi, holding on tight. Dream covers her eyes.',
+  'Then a gentle voice calls, “Slow, please!” The carousel slows down and stops. Lumi wobbles off, dizzy and giggling. But who said that? The voice came from the ticket booth.',
+  'Behind the booth sits a little wooden puppet in a patchwork coat, with a button nose and loose strings. “Sorry!” the puppet says. “I’m Patches. I got too excited. Nobody has come to play in years.”',
+  '“Every midnight, I turn the rides on and hope someone will come,” says Patches. “But everything is so old now. The swings squeak, the bumper cars are stuck, and the lights are tangled.”',
+  '“We can help!” says {name}. Lumi’s glowing tail lights the way. Dream oils the squeaky swings. {name} untangles the lantern string, and Patches pushes the bumper cars free.',
+  'Squeak… no more squeak! Bump, bump, the bumper cars roll again. Click! The lantern string lights up, and the whole carnival glows purple and gold under the stars.',
+  'Then comes a midnight party. Fireflies drift in to dance. The friends ride the Ferris wheel slowly up to the moon. And Patches dances a happy, floppy dance on loose strings.',
+  'At last it is time to go home. “Will you come back?” asks Patches. “Every full moon,” {name} promises. Then, one by one, the carnival lights dim, gently, to sleep. Goodnight, Patches.',
+];
+
+/** Ages 6-7 at the middle level and ages 8-9 at the easiest share these words. */
+const sixToSevenHarder: PageTexts = [
+  'Bong! The midnight bell rings across the valley. On the hill, the old carnival has been closed for years and years. But tonight {name}, Lumi the fox and Dream the bunny see its lights blink on, one by one, like waking eyes.',
+  'The friends tiptoe through the creaky gate. Purple lanterns glow along the paths. Soft, tinkly music plays all by itself. High above them, the big Ferris wheel turns slowly, all alone, under the silver moon.',
+  'Lumi hops onto a painted carousel horse with a golden mane. Round it goes, then faster, and faster, and faster! “Wheee… whoa!” cries Lumi, holding on tight. Dream covers her eyes with her long ears.',
+  'Then a gentle voice calls out, “Slow, please! Slow!” The carousel slows down, down, down, and stops. Lumi wobbles off, dizzy and giggling. But who said that? The voice came from the old ticket booth.',
+  'Behind the booth sits a little wooden puppet in a patchwork coat, with a button nose and loose strings dangling down. “Oops! Sorry!” says the puppet. “I’m Patches. I got too excited. Nobody has come to play in years.”',
+  '“Every midnight, I turn the rides on and hope someone will come,” says Patches. “But everything is so old now. The swings squeak, the bumper cars are stuck, and the lantern lights are all in a tangle.”',
+  '“We can help!” says {name}. Lumi’s glowing tail lights the way like a little torch. Dream oils every squeaky swing. {name} untangles the long lantern string, and Patches pushes the bumper cars free.',
+  'Squeak… no more squeak! Bump, bump, the bumper cars roll again. Click! The lantern string lights up, and the whole carnival glows purple and gold under the twinkling stars.',
+  'Then comes a midnight party. Fireflies drift in to dance. The friends ride the Ferris wheel slowly up toward the moon and see the whole sleeping valley. And Patches dances a happy, floppy dance on loose strings.',
+  'At last it is time to go home to bed. “Will you come back?” asks Patches. “Every full moon,” {name} promises. Then, one by one, the carnival lights dim, gently, like a yawn. Goodnight, Patches.',
+];
+
+export default {
+  id: 'carnival-after-midnight',
+  title: 'The Carnival After Midnight',
+  mood: 'bedtime',
+  genre: 'magic',
+  blurb:
+    'When the midnight bell rings, the sleepy old carnival on the hill lights up all by itself. Someone is running the rides, and it turns out to be a lonely little puppet who wants a friend.',
+  lesson:
+    'Sometimes a mystery is just a lonely friend, and fixing things together is its own kind of magic.',
+  artStyle:
+    'Moonlit, dreamy painted picture-book art: an old carnival on a hill under a huge soft moon, deep purple and indigo sky full of stars, strings of glowing lanterns in gold and lavender, a gently turning Ferris wheel, a carousel with painted horses, striped tents, swings and little bumper cars, fireflies everywhere. Patches is a small friendly wooden puppet with a patchwork coat, button nose, rosy cheeks and loose strings. Lumi is a small orange fox with a softly glowing tail, Dream a white bunny. Mysterious but cozy and warm, never creepy: no skulls, no bare dead trees, no shadows that look like faces.',
+  scenes: [
+    'Midnight on a hill: the child, Lumi the orange fox and Dream the white bunny watch an old carnival’s lights blink on one by one under a huge moon.',
+    'The friends tiptoeing through an old gate along a path of glowing purple lanterns; a Ferris wheel turns slowly against the starry sky.',
+    'Lumi riding a painted carousel horse spinning faster and faster, fur flying; Dream covering her eyes with her long ears; the child watching wide-eyed.',
+    'The carousel slowing to a stop; Lumi wobbling off dizzy and giggling; the friends turning toward a small striped ticket booth.',
+    'Behind the booth: a small friendly wooden puppet in a patchwork coat with a button nose and loose strings, waving shyly.',
+    'Patches showing the friends the old rides: squeaky swings, stuck bumper cars and a tangled string of lantern lights.',
+    'The friends fixing the carnival: Lumi’s glowing tail lighting the way, Dream oiling a swing, the child untangling lanterns, Patches pushing a bumper car.',
+    'The whole carnival glowing purple and gold: bumper cars rolling, lanterns shining, swings swaying gently.',
+    'A midnight party: fireflies dancing, the friends riding the Ferris wheel high toward the moon, Patches doing a floppy happy dance.',
+    'The friends waving goodbye at the gate as Patches waves back; the carnival lights dimming gently behind them under the stars.',
+  ],
+  text: {
+    '2-3': {
+      simple: [
+        'Bong! Midnight. Lights on!',
+        'Glowing lanterns. Music!',
+        'Round and round! Wheee!',
+        '“Slow, please!” Who’s in the booth?',
+        'A little puppet! Hello!',
+        'Squeak! Stuck! Tangled!',
+        'Fix, fix, fix!',
+        'It glows! Hooray!',
+        'A party with the moon.',
+        'Goodnight, Patches. Goodnight, {name}.',
+      ],
+      harder: [
+        'Bong! At midnight, the old carnival lights up.',
+        'Purple lanterns glow. Music plays.',
+        'Lumi rides the carousel. Fast! Whee!',
+        'A voice from the ticket booth says, “Slow, please!” Who is it?',
+        'It’s Patches, a little puppet. Hello!',
+        'The rides are old and broken. Oh no!',
+        '{name} and friends help fix them all.',
+        'Now the whole carnival glows!',
+        'They have a party with the fireflies.',
+        '“Come back soon!” says Patches. Goodnight!',
+      ],
+      challenging: [
+        'Bong! At midnight, the old carnival on the hill lights up all by itself.',
+        'The friends tiptoe in. Purple lanterns glow, and soft music plays.',
+        'Lumi rides the carousel. Round and round, faster and faster!',
+        '“Slow, please!” calls a voice. The carousel stops. Who said that? It came from the ticket booth!',
+        'It’s Patches, a little wooden puppet. “Nobody comes to play.”',
+        'The swings squeak, the cars are stuck, and the lights are tangled.',
+        '“We can help!” says {name}. Everyone fixes something.',
+        'Click! The whole carnival glows purple and gold!',
+        'They ride the Ferris wheel up to the moon. Patches dances!',
+        '“Come back?” asks Patches. “We will,” says {name}. Goodnight!',
+      ],
+    },
+    '4-5': {
+      simple: [
+        'Bong! At midnight, the old closed carnival on the hill lights up all by itself.',
+        '{name}, Lumi and Dream tiptoe in. Purple lanterns glow, and soft music plays.',
+        'Lumi rides the carousel. Round and round, faster and faster! “Whoa!” says Lumi.',
+        '“Slow, please!” calls a voice. The carousel stops. Who said that? It came from the ticket booth!',
+        'It’s Patches, a little wooden puppet. “Sorry! Nobody has come to play in years.”',
+        '“The rides are old,” says Patches. “The swings squeak, and the lights are tangled.”',
+        '“We can help!” says {name}. Lumi lights the way, and everyone fixes something.',
+        'Click! The lanterns light up. The whole carnival glows purple and gold!',
+        'They have a midnight party. Fireflies dance, and Patches dances too!',
+        '“Come back soon?” asks Patches. “Every full moon,” says {name}. Goodnight!',
+      ],
+      harder: [
+        'Bong! At midnight, {name}, Lumi and Dream see the old carnival on the hill light up all by itself.',
+        'They tiptoe through the gate. Purple lanterns glow, and the Ferris wheel turns slowly, all alone.',
+        'Lumi hops onto the carousel. Round it goes, faster and faster! “Whoa!” cries Lumi, holding on tight.',
+        '“Slow, please!” calls a gentle voice. The carousel stops. The voice came from the ticket booth!',
+        'Behind it sits Patches, a little wooden puppet in a patchwork coat. “Sorry! Nobody comes to play anymore.”',
+        '“Every midnight I turn on the rides,” says Patches. “But the swings squeak, and the lights are all tangled.”',
+        '“We can help!” says {name}. Lumi’s tail lights the way, Dream oils the swings, and {name} untangles the lights.',
+        'Squeak… no more squeak! Click! The lanterns shine, and the whole carnival glows purple and gold.',
+        'They have a midnight party. Fireflies dance, the Ferris wheel goes up to the moon, and Patches dances too.',
+        '“Will you come back?” asks Patches. “Every full moon,” {name} promises. The lights dim gently. Goodnight!',
+      ],
+      challenging: fourToFiveChallenging,
+    },
+    '6-7': {
+      simple: fourToFiveChallenging,
+      harder: sixToSevenHarder,
+      challenging: [
+        'Bong! The midnight bell rings across the sleepy valley. On the hill, the old carnival has been closed for years and years, its tents faded and its paint peeling. But tonight {name}, Lumi the fox and Dream the bunny see its lights blink on, one by one, like a row of waking eyes.',
+        'The friends tiptoe through the creaky iron gate. Purple lanterns glow along every path, and the air smells faintly of old popcorn and candyfloss. Soft, tinkly music plays all by itself. High above them, the big Ferris wheel turns slowly, all alone, under the round silver moon.',
+        'Lumi hops onto a painted carousel horse with a golden mane and a bright blue saddle. Round it goes, then faster, and faster, and faster, until the lights become one long golden blur! “Wheee… whoa!” cries Lumi, holding on tight. Dream covers her eyes with her long ears.',
+        'Then a gentle voice calls out, “Slow, please! Slow, slow, slow!” The carousel slows down, down, down, and stops with a soft clunk. Lumi wobbles off, dizzy and giggling. But who said that? The voice came from behind the little striped ticket booth.',
+        'Behind the booth sits a little wooden puppet in a patchwork coat, with a shiny button nose, rosy painted cheeks and loose strings dangling down. “Oops! I’m so sorry!” says the puppet. “I’m Patches. I got far too excited. You see, nobody has come to play in years.”',
+        '“Every midnight, I turn all the rides on and hope that someone will come,” says Patches, looking at the floor. “But everything is so old now. The swings squeak, the bumper cars are stuck, and the lantern lights are all in a terrible tangle.”',
+        '“We can help!” says {name} at once. Lumi’s glowing tail lights the way like a little torch. Dream oils every squeaky swing with a tiny can. {name} untangles the long, twisty lantern string, knot by knot, and Patches pushes the bumper cars free with a grunt.',
+        'Squeak… squeak… no more squeak! Bump, bump, the bumper cars roll again. Click! The lantern string lights up all at once, and the whole carnival glows purple and gold under the twinkling stars, brighter than it has in a hundred years.',
+        'Then comes a midnight party. Fireflies drift in from the meadow to dance. The friends ride the Ferris wheel slowly up toward the moon and see the whole sleeping valley below. And Patches dances a happy, floppy, wonderful dance on loose strings.',
+        'At last it is time to go home to bed. “Will you come back?” asks Patches, holding {name}’s hand. “Every full moon,” {name} promises. Then, one by one, the carnival lights dim, gently, like a long yawn, until only the moon is shining. Goodnight, Patches.',
+      ],
+    },
+    '8-9': {
+      simple: sixToSevenHarder,
+      harder: [
+        'Bong! The midnight bell rings across the sleepy valley. On the hill, the old carnival has stood closed for years, its tents faded. But tonight {name}, Lumi the fox and Dream the bunny watch its lights blink on, one by one, like waking eyes.',
+        'The friends tiptoe through the creaky iron gate. Purple lanterns glow along every path, and soft, tinkly music plays all by itself. High above them, the great Ferris wheel turns slowly, all alone, beneath the silver moon.',
+        'Lumi leaps onto a painted carousel horse with a golden mane. Round it goes, then faster, and faster, until the lights blur into one golden ribbon! “Wheee… whoa!” cries Lumi, clinging on. Dream covers her eyes with her long ears.',
+        'Then a gentle voice calls out, “Slow, please! Slow, slow!” The carousel slows and stops with a soft clunk. Lumi wobbles off, dizzy and giggling. But who said that? The voice came from behind the old ticket booth.',
+        'Behind the booth sits a little wooden puppet in a patchwork coat, with a button nose and loose strings dangling down. “Oops! I’m so sorry!” says the puppet. “I’m Patches. I got far too excited. Nobody has come to play in years.”',
+        '“Every midnight, I switch on the rides and hope someone will come,” Patches explains. “But everything is so old now. The swings squeak, the bumper cars are stuck, and the lantern lights are hopelessly tangled.”',
+        '“We can help!” says {name}. Lumi’s glowing tail lights the way like a torch. Dream oils every squeaky swing. {name} untangles the long lantern string, knot by knot, while Patches pushes the bumper cars free.',
+        'Squeak… no more squeak! Bump, bump, the bumper cars roll again. Click! The lantern string lights up, and the whole carnival glows purple and gold beneath the stars, brighter than it has in a hundred years.',
+        'Then comes a midnight party. Fireflies drift in from the meadow to dance. The friends ride the Ferris wheel up toward the moon and gaze over the sleeping valley. And Patches dances a joyful, floppy dance on loose strings.',
+        'At last it is time to go home to bed. “Will you come back?” asks Patches. “Every full moon,” {name} promises. Then, one by one, the carnival lights dim, as gently as a yawn. Goodnight, Patches.',
+      ],
+      challenging: [
+        'Bong! The midnight bell rings out across the sleepy valley. On the hill, the old carnival has stood closed for years and years, its tents faded and its paint peeling in curls. But tonight {name}, Lumi the fox and Dream the bunny watch its lights blink on, one by one, like a row of slowly waking eyes.',
+        'The friends tiptoe through the creaky iron gate. Purple lanterns glow along every winding path, and the air smells faintly of old popcorn and candyfloss. Soft, tinkly music drifts out of nowhere, playing all by itself. High above them, the great Ferris wheel turns slowly, all alone, beneath the round silver moon.',
+        'Lumi leaps onto a painted carousel horse with a golden mane and a bright blue saddle. Round it goes, then faster, and faster, and faster still, until the lights blur into one long golden ribbon! “Wheee… whoa!” cries Lumi, clinging on with all four paws. Dream covers her eyes with her long ears.',
+        'Then a gentle voice calls out, “Slow, please! Slow, slow, slow!” The carousel slows down, down, down, and stops with a soft clunk. Lumi wobbles off, dizzy and giggling helplessly. But who said that? The voice seemed to come from behind the little striped ticket booth.',
+        'Behind the booth sits a little wooden puppet in a patchwork coat, with a shiny button nose, rosy painted cheeks and loose strings dangling down. “Oops! I’m terribly sorry!” says the puppet. “I’m Patches. I got far too excited. You see, nobody has come to play here in years and years.”',
+        '“Every midnight, I switch on all the rides and hope that someone will come,” Patches explains, gazing at the floor. “But everything is so old now. The swings squeak, the bumper cars are stuck fast, and the lantern lights are in a hopeless, terrible tangle. I can’t fix it all alone.”',
+        '“We can help!” says {name} at once. Lumi’s glowing tail lights the way like a little torch. Dream oils every squeaky swing with a tiny silver can. {name} untangles the long, twisty lantern string, knot by patient knot, while Patches pushes the bumper cars free with a determined grunt.',
+        'Squeak… squeak… no more squeak! Bump, bump, the bumper cars roll again. Click! The lantern string lights up all at once, and the whole carnival glows purple and gold beneath the twinkling stars, brighter and warmer than it has in a hundred years.',
+        'Then comes a midnight party. Fireflies drift in from the meadow to dance among the lanterns. The friends ride the Ferris wheel slowly up toward the moon and gaze over the whole sleeping valley, its rooftops silver and quiet. And Patches dances a joyful, floppy, wonderful dance on loose strings.',
+        'At last it is time to go home to bed. “Will you come back?” asks Patches, holding {name}’s hand with a small wooden one. “Every full moon,” {name} promises. Then, one by one, the carnival lights dim, as gently as a long yawn, until only the moon is shining on the hill. Goodnight, Patches.',
+      ],
+    },
+  },
+  choices: [
+    {
+      afterPage: 4,
+      ask: 'How should {name} find the voice: peek around the ticket booth, or call out, “Who’s there?”',
+      options: [
+        {
+          icon: '👀',
+          label: 'Peek around',
+          line: '{name} peeks very quietly around the corner of the booth. Something squeaks in surprise.',
+        },
+        {
+          icon: '📣',
+          label: 'Call “Who’s there?”',
+          line: '“Who’s there?” calls {name} in a kind voice. “Only me,” says a tiny voice.',
+        },
+      ],
+    },
+    {
+      afterPage: 8,
+      ask: 'Which ride should {name} pick first at the midnight party: the slow Ferris wheel, or the bumper cars?',
+      options: [
+        {
+          icon: '🎡',
+          label: 'The Ferris wheel',
+          line: '{name} picks the Ferris wheel first. Round they go, up toward the moon.',
+        },
+        {
+          icon: '🫖',
+          label: 'The bumper cars',
+          line: '{name} picks the bumper cars. They bump gently, bump, bump, and everyone giggles.',
+        },
+      ],
+    },
+  ],
+} satisfies StarterStory;

@@ -1,9 +1,7 @@
-import firefly from '@/assets/art/firefly-forest.svg';
-import jadeRabbit from '@/assets/art/jade-rabbit.svg';
-import lanterns from '@/assets/art/moonlit-lantern-path.svg';
-import kite from '@/assets/art/rainbow-kite.svg';
-import sleepyStar from '@/assets/art/sleepy-star.svg';
-import whale from '@/assets/art/star-whale.svg';
+import { allBooks } from '@/reader/books';
+
+import { withName } from './starter';
+import { genres, type Genre } from './starter/types';
 
 /** Night stories are slow and end with goodnight; day stories are playful. */
 export type Mood = 'bedtime' | 'daytime';
@@ -12,59 +10,55 @@ export interface Story {
   readonly id: string;
   readonly title: string;
   readonly mood: Mood;
+  /** The genre shelf it sits on; the first starter stories have none. */
+  readonly genre?: Genre;
   readonly pages: number;
-  /** Painted by `scripts/story-art.mjs`. */
+  /** Its first painted page, or its genre's soft scene until it is painted. */
   readonly cover: number;
+  /** A picture sticker over a cover that is only its genre's scene. */
+  readonly sticker?: string;
+  /** One line on what happens. */
+  readonly blurb?: string;
+}
+
+/** Uppercases the first letter, so a blurb that opens with "your child" starts a sentence. */
+function capitalizeFirst(text: string): string {
+  return text.charAt(0).toUpperCase() + text.slice(1);
 }
 
 /**
- * The stories on the shelf. Until the story maker saves the family's own
+ * The stories on the shelf, every one ready to read: the painted books first,
+ * then the starter library. Until the story maker saves the family's own
  * stories, the shelf holds Lullumi's hand-written starter stories.
  */
-export const stories: readonly Story[] = [
-  {
-    id: 'sleepy-star',
-    title: 'The Sleepy Little Star',
-    mood: 'bedtime',
-    pages: 8,
-    cover: sleepyStar,
-  },
-  {
-    id: 'moonlit-lantern-path',
-    title: 'The Moonlit Lantern Path',
-    mood: 'bedtime',
-    pages: 8,
-    cover: lanterns,
-  },
-  {
-    id: 'rainbow-kite',
-    title: 'The Rainbow Kite',
-    mood: 'daytime',
-    pages: 8,
-    cover: kite,
-  },
-  {
-    id: 'jade-rabbit',
-    title: "The Jade Rabbit's Moon Garden",
-    mood: 'bedtime',
-    pages: 8,
-    cover: jadeRabbit,
-  },
-  {
-    id: 'firefly-forest',
-    title: 'Picnic in Firefly Forest',
-    mood: 'daytime',
-    pages: 8,
-    cover: firefly,
-  },
-  {
-    id: 'star-whale',
-    title: 'The Whale Who Swam in the Stars',
-    mood: 'bedtime',
-    pages: 8,
-    cover: whale,
-  },
-];
+export const stories: readonly Story[] = allBooks.map(({ story, pictures, sticker }) => ({
+  id: story.id,
+  title: story.title,
+  mood: story.mood,
+  ...(story.genre ? { genre: story.genre } : {}),
+  pages: pictures.length,
+  cover: pictures[0]!,
+  ...(sticker ? { sticker } : {}),
+  // The shelf is for grown-ups choosing, before a hero is named.
+  blurb: capitalizeFirst(withName(story.blurb, 'your child')),
+}));
+
+/** A shelf row: a genre's books, or the first stories, which have no genre. */
+export type ShelfName = Genre | 'favorites';
+
+/** What each shelf row is called, in shelf order. */
+export const shelfNames: Readonly<Record<ShelfName, string>> = {
+  favorites: 'Lullumi Favorites',
+  ...genres,
+};
+
+/** Every shelf row, in shelf order. */
+export const shelfList = Object.keys(shelfNames) as readonly ShelfName[];
+
+/** The shelf a story sits on. */
+export function shelfOf(story: Story): ShelfName {
+  return story.genre ?? 'favorites';
+}
 
 interface MoodInfo {
   readonly label: string;

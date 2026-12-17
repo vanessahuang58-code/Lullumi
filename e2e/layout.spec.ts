@@ -24,15 +24,26 @@ async function leafBoxes(page: Page) {
       );
       const isImage = el.tagName === 'IMG' || el.getAttribute('role') === 'img';
       if (!isText && !isImage) continue;
+      // Only the part a clipping ancestor lets through shows (a moving picture inside its frame).
       const r = el.getBoundingClientRect();
-      if (r.width === 0 || r.height === 0) continue;
+      let [left, top, right, bottom] = [r.left, r.top, r.right, r.bottom];
+      for (let a = el.parentElement; a; a = a.parentElement) {
+        const s = getComputedStyle(a);
+        // A scroll container's content is reachable by scrolling, so it doesn't count as cut off.
+        const clips = [s.overflowX, s.overflowY].every((o) => o === 'hidden' || o === 'clip');
+        if (!clips) continue;
+        const c = a.getBoundingClientRect();
+        [left, top] = [Math.max(left, c.left), Math.max(top, c.top)];
+        [right, bottom] = [Math.min(right, c.right), Math.min(bottom, c.bottom)];
+      }
+      if (right - left <= 0 || bottom - top <= 0) continue;
       out.push({
         tag: el.tagName,
         text: (el.textContent ?? '').trim().slice(0, 40),
-        x: r.x + window.scrollX,
-        y: r.y + window.scrollY,
-        w: r.width,
-        h: r.height,
+        x: left + window.scrollX,
+        y: top + window.scrollY,
+        w: right - left,
+        h: bottom - top,
         // Text overflowing a box that hides its overflow is cut off.
         clipped:
           isText &&
@@ -48,6 +59,8 @@ for (const path of pages) {
   test(`"/${path}" fits the screen`, async ({ page }) => {
     await page.goto(`./${path}`);
     await page.evaluate(() => document.fonts.ready);
+    // Pages that need the address or saved data show "waiting" until they've read them.
+    await expect(page.getByTestId('waiting')).toHaveCount(0);
 
     const width = page.viewportSize()!.width;
     const scrollWidth = await page.evaluate(() => document.documentElement.scrollWidth);

@@ -1,0 +1,198 @@
+import type { PageTexts, StarterStory } from './types';
+
+/** Ages 4-5 at the hardest level and ages 6-7 at the easiest share these words. */
+const fourToFiveChallenging: PageTexts = [
+  'Tonight is the Lantern Boat Race on Moonglow River. {name}, Lumi the fox and Dream the bunny sit in a little wooden boat called Dawdle. “We’re going to win!” says Lumi.',
+  'Hoot! goes the owl, and the race begins. Whoosh! Zip the otter’s shiny boat shoots ahead. All the boats zoom away. But Dawdle just goes… bob… bob… putt.',
+  'Dawdle drifts slowly down the river. Glowing dragonflies land on the sail. Floating flowers open as they pass. “Look!” says Dream. “No time for looking!” groans Lumi.',
+  'On a log, three sleepy turtles yawn. “What’s the hurry?” they ask. “The river is prettiest when you go slow.” {name} waves, and the turtles wave back, very, very slowly.',
+  'Around the bend, they hear a little voice. “Help! Help!” It’s Zip the otter. Zip’s shiny fast boat is stuck tight in a tangle of tall reeds.',
+  '“The other boats zoomed right past me,” says Zip sadly. “They were too fast to see me.” Lumi wants to help, but there are reeds everywhere. Which way is safe?',
+  '“We know!” call the turtles, paddling up. “When you go slow, you notice everything.” The dragonflies light up a winding path through the reeds, like tiny lanterns.',
+  'Together, they untangle Zip’s boat. Lumi pulls, Dream pushes, and {name} steers. Pop! The boat is free. Slowly, slowly, they follow the glowing path back to open water.',
+  'Zip could zoom to the finish now. But Zip smiles and says, “I’d rather go slow with you.” So the two boats float side by side under the moon.',
+  'They finish last, and everyone cheers. “We went so fast!” say the others. “We saw glowing flowers, sleepy turtles and dancing dragonflies,” says {name}. Dawdle bobs happily. Goodnight, river.',
+];
+
+/** Ages 6-7 at the middle level and ages 8-9 at the easiest share these words. */
+const sixToSevenHarder: PageTexts = [
+  'Tonight is the Lantern Boat Race on Moonglow River, and every boat has a lantern swinging from its mast. {name}, Lumi the fox and Dream the bunny sit in a little wooden boat called Dawdle. “We’re going to win!” says Lumi, tail swishing.',
+  'Hoot! goes the old owl, and the race begins. Whoosh! Zip the otter’s shiny silver boat shoots ahead like an arrow. All the other boats zoom after it. But Dawdle just goes… bob… bob… putt… bob.',
+  'Dawdle drifts slowly down the moonlit river. Glowing dragonflies land on the sail to rest. Floating flowers open their petals as the boat passes. “Look!” whispers Dream. “No time for looking!” groans Lumi. “We’re losing!”',
+  'On a mossy log, three sleepy turtles yawn enormous yawns. “What’s the hurry?” they ask. “The river is prettiest when you go slow.” {name} waves, and the turtles wave back, very, very, very slowly.',
+  'Around the next bend, they hear a small voice drifting over the water. “Help! Help!” It’s Zip the otter. Zip’s shiny fast boat is stuck tight in a tangle of tall, whispering reeds.',
+  '“The other boats zoomed right past me,” says Zip, ears drooping. “They were going too fast to see me.” Lumi wants to help, but there are reeds in every direction. Which way is safe?',
+  '“We know!” call the turtles, paddling up behind them. “When you go slow, you notice everything.” Then the dragonflies rise into the air and light up a winding path through the reeds, like a string of tiny lanterns.',
+  'Together, they untangle Zip’s boat. Lumi pulls, Dream pushes, and {name} steers. Pop! The silver boat bobs free. Slowly, slowly, both boats follow the glowing path back to open water.',
+  'Now Zip could zoom straight to the finish line. But Zip just smiles and says, “I think I’d rather go slow with you.” So the two boats float side by side under the big, round moon.',
+  'They finish last, and everyone cheers anyway. “We went so fast!” say the other racers. “We saw glowing flowers, sleepy turtles and dancing dragonflies,” says {name}. Everyone goes quiet to listen. Dawdle bobs happily. Goodnight, river.',
+];
+
+export default {
+  id: 'slowest-boat-in-the-world',
+  title: 'The Slowest Boat in the World',
+  mood: 'bedtime',
+  genre: 'sleepy',
+  blurb:
+    'Your little wooden boat is the slowest one in the Lantern Boat Race. Lumi wants to win, but going slow means you see the glowing river, and the friend who needs help.',
+  lesson:
+    'Going slowly lets you notice the beautiful things around you, and the friends who need a hand.',
+  artStyle:
+    'Glowing, richly painted night-river picture-book art: a calm winding river under a huge soft moon, deep blue and teal water with gentle golden reflections, little paper lanterns on every boat, glowing turquoise dragonflies, pink and white water lilies that open as boats pass, tall soft reeds, mossy logs with round sleepy turtles. A small round wooden boat with a patched cream sail. Lumi is a small orange fox with a softly glowing tail, Dream a white bunny, Zip a sleek brown otter in a shiny silver boat. Peaceful, dreamy, warm, never scary.',
+  scenes: [
+    'A starting line on a moonlit river: little boats with glowing lanterns; the child, Lumi the orange fox and Dream the white bunny sit in a small round wooden boat named Dawdle; Lumi points ahead, excited.',
+    'An owl hoots on a branch as the race starts; a shiny silver boat with an otter zooms ahead in a spray of sparkles; Dawdle bobs slowly at the back.',
+    'Dawdle drifting on calm water: glowing dragonflies resting on the sail, water lilies opening around the boat; Dream gazes in wonder while Lumi groans.',
+    'Three round sleepy turtles yawning on a mossy log by the river; the child waves at them from the boat; one turtle waves back very slowly.',
+    'Around a bend in the river: Zip the otter’s silver boat stuck in a tangle of tall reeds; Zip waves for help in the moonlight.',
+    'Zip sitting sadly in the stuck boat, ears drooping; tall reeds stretch everywhere; Lumi looks around, unsure which way to go.',
+    'The turtles paddling up beside Dawdle; dragonflies rise and light a winding, glowing path through the reeds like a string of tiny lanterns.',
+    'Everyone working together: Lumi pulling a rope, Dream pushing, the child steering; the silver boat pops free with a splash of sparkles.',
+    'Two boats, the little wooden Dawdle and the silver boat, floating side by side under a huge round moon; Zip smiling.',
+    'At the lantern-lit finish line, animals cheering as Dawdle arrives last; the child tells the story of the glowing river while everyone listens, the moon high above.',
+  ],
+  text: {
+    '2-3': {
+      simple: [
+        'A boat race! Ready?',
+        'Whoosh! Bob, bob…',
+        'Glowing dragonflies!',
+        'Sleepy turtles. Hello!',
+        '“Help!” A stuck boat.',
+        'So many reeds!',
+        'Follow the glow.',
+        'Pull! Pop! Free!',
+        'Two boats float.',
+        'Last, and happy. Goodnight, {name}!',
+      ],
+      harder: [
+        'It’s a boat race! Our boat is called Dawdle.',
+        'The fast boats zoom. Dawdle goes bob, bob.',
+        'Dragonflies glow. Flowers open. So pretty!',
+        'Three sleepy turtles wave hello to {name}.',
+        '“Help!” Zip the otter is stuck in the reeds.',
+        'The fast boats did not see Zip.',
+        'The dragonflies light a path. Follow it!',
+        'Pull and push. Pop! Zip’s boat is free!',
+        'Zip floats slowly with the friends.',
+        'They come last, but they saw so much. Goodnight!',
+      ],
+      challenging: [
+        'It’s the Lantern Boat Race! {name} and friends sit in a slow boat named Dawdle.',
+        'Whoosh! The fast boats zoom away. Dawdle goes bob… bob… putt.',
+        'Glowing dragonflies land on the sail. “Look!” says Dream. “Hurry!” says Lumi.',
+        'Three sleepy turtles yawn. “The river is prettiest when you go slow.”',
+        '“Help!” It’s Zip the otter. Zip’s fast boat is stuck in the reeds.',
+        '“The fast boats did not see me,” says Zip. Which way is safe?',
+        'The dragonflies light up a path through the reeds, like tiny lanterns.',
+        'Lumi pulls, Dream pushes, {name} steers. Pop! The boat is free!',
+        'Zip could zoom away, but Zip floats slowly with the friends instead.',
+        'They come last, but they saw the prettiest things. Goodnight, river!',
+      ],
+    },
+    '4-5': {
+      simple: [
+        'It’s the Lantern Boat Race! {name}, Lumi and Dream ride in a slow little boat called Dawdle.',
+        'Hoot! The race begins. Whoosh! The fast boats zoom. Dawdle goes bob… bob… putt.',
+        'Glowing dragonflies land on the sail. Flowers open. “Look!” says Dream. “Hurry!” says Lumi.',
+        'Three sleepy turtles yawn on a log. “The river is prettiest when you go slow.”',
+        'Around the bend: “Help!” Zip the otter’s fast boat is stuck in the tall reeds.',
+        '“The fast boats zoomed past me,” says Zip. There are reeds everywhere. Which way is safe?',
+        '“We know!” say the turtles. The dragonflies light up a safe path, like tiny lanterns.',
+        'Lumi pulls, Dream pushes and {name} steers. Pop! Zip’s boat is free. They follow the glow.',
+        'Zip could zoom to the finish, but Zip says, “I’d rather go slow with you.”',
+        'They finish last, and everyone cheers. They saw the prettiest river of all. Goodnight!',
+      ],
+      harder: [
+        'Tonight is the Lantern Boat Race! {name}, Lumi the fox and Dream the bunny ride in a slow little boat called Dawdle.',
+        'Hoot! goes the owl. Whoosh! Zip the otter’s shiny boat zooms ahead. But Dawdle just goes bob… bob… putt.',
+        'Glowing dragonflies land on the sail, and floating flowers open as they pass. “Look!” says Dream. “Hurry!” groans Lumi.',
+        'Three sleepy turtles yawn on a log. “What’s the hurry?” they ask. “The river is prettiest when you go slow.”',
+        'Around the bend they hear, “Help! Help!” Zip the otter’s fast boat is stuck tight in the tall reeds.',
+        '“The other boats zoomed right past me,” says Zip sadly. Lumi wants to help. But which way through the reeds is safe?',
+        '“We know!” call the turtles. “Slow friends notice everything.” The dragonflies light up a safe path, like tiny lanterns.',
+        'Lumi pulls, Dream pushes and {name} steers. Pop! Zip’s boat is free! Slowly they follow the glowing path out.',
+        'Zip could zoom to the finish now. But Zip smiles and says, “I’d rather go slow with you.” The boats float side by side.',
+        'They finish last, and everyone cheers. {name} tells them about the glowing flowers, sleepy turtles and dragonflies. Goodnight, river!',
+      ],
+      challenging: fourToFiveChallenging,
+    },
+    '6-7': {
+      simple: fourToFiveChallenging,
+      harder: sixToSevenHarder,
+      challenging: [
+        'Tonight is the Lantern Boat Race on Moonglow River, and every boat has a paper lantern swinging from its mast. {name}, Lumi the fox and Dream the bunny sit in a little round wooden boat called Dawdle, with a patched cream sail. “We’re going to win!” says Lumi, tail swishing so hard the boat wobbles.',
+        'Hoot! goes the old owl from her branch, and the race begins. Whoosh! Zip the otter’s shiny silver boat shoots ahead like an arrow, sending up a spray of sparkles. All the other boats zoom after it. But Dawdle just goes… bob… bob… putt… bob… and stops to think about it.',
+        'Dawdle drifts slowly down the moonlit river. Glowing dragonflies land on the sail to rest their wings. Floating flowers open their pink and white petals, one by one, as the little boat passes. “Look!” whispers Dream. “No time for looking!” groans Lumi. “We’re losing! We’re the slowest boat in the world!”',
+        'On a mossy log, three sleepy turtles yawn three enormous yawns. “What’s the hurry?” they ask, blinking. “The river is prettiest when you go slow. Fast boats only see splashes.” {name} waves, and the turtles wave back, very, very, very slowly, as if waving were a lovely thing to do all night.',
+        'Around the next bend, they hear a small voice drifting over the water. “Help! Help! Is anybody there?” It’s Zip the otter. Zip’s shiny fast boat is stuck tight in a tangle of tall, whispering reeds, and the more Zip wriggles, the tighter it gets.',
+        '“The other boats zoomed right past me,” says Zip, ears drooping. “They were going much too fast to see me.” Lumi wants to help straight away, but there are reeds in every direction, tall and dark and swaying. Which way is safe? Which way just leads to more tangles?',
+        '“We know!” call the turtles, paddling up behind them at their own gentle pace. “When you go slow, you notice everything.” Then the dragonflies rise into the air together and light up a winding path through the reeds, glowing like a string of tiny lanterns.',
+        'Together, they untangle Zip’s boat, one reed at a time. Lumi pulls the rope, Dream pushes with her strong back feet, and {name} steers carefully. Pop! The silver boat bobs free. Slowly, slowly, both boats follow the glowing path back to open water.',
+        'Now Zip could zoom straight to the finish line and maybe even win. But Zip just smiles and says, “You know what? I think I’d rather go slow with you.” So the two boats float side by side under the big, round, silvery moon, listening to the frogs sing.',
+        'They finish last, and everyone cheers anyway. “We went so fast!” say the other racers. “What did you see?” asks a little mouse. “Glowing flowers, sleepy turtles and dancing dragonflies,” says {name}. Everyone goes quiet to listen. Lumi grins. “We came last, but we saw the most.” Dawdle bobs happily. Goodnight, river.',
+      ],
+    },
+    '8-9': {
+      simple: sixToSevenHarder,
+      harder: [
+        'Tonight is the Lantern Boat Race on Moonglow River, and every boat has a paper lantern swaying from its mast. {name}, Lumi the fox and Dream the bunny sit in a little round wooden boat called Dawdle. “We’re going to win this year!” declares Lumi, tail swishing.',
+        'Hoot! goes the old owl, and the race begins. Whoosh! Zip the otter’s gleaming silver boat shoots ahead like an arrow, scattering sparkles. Every other boat zooms after it. But Dawdle just goes… bob… bob… putt… bob, and seems in no hurry at all.',
+        'Dawdle drifts slowly down the moonlit river. Glowing dragonflies settle on the sail to rest. Floating flowers unfold their petals as the little boat glides by. “Look!” whispers Dream. “No time for looking!” groans Lumi. “We’re the slowest boat in the world!”',
+        'On a mossy log, three sleepy turtles yawn three enormous yawns. “What’s the hurry?” they ask. “The river is prettiest when you go slow. Fast boats only see splashes.” {name} waves, and the turtles wave back, very, very, very slowly.',
+        'Around the next bend, a small voice drifts across the water. “Help! Help! Is anyone there?” It’s Zip the otter. Zip’s shiny fast boat is stuck in a tangle of tall, whispering reeds, and every wriggle pulls it tighter.',
+        '“The other boats zoomed straight past me,” says Zip, ears drooping. “They were moving far too fast to notice.” Lumi wants to help immediately, but reeds sway in every direction. Which way is safe, and which way leads to more tangles?',
+        '“We know!” call the turtles, paddling up at their own gentle pace. “When you go slow, you notice everything.” Then the dragonflies rise together and light a winding path through the reeds, glowing like a string of tiny lanterns.',
+        'Together, they untangle Zip’s boat, one reed at a time. Lumi pulls the rope, Dream pushes with her strong back feet, and {name} steers carefully. Pop! The silver boat bobs free. Slowly, both boats follow the glowing path to open water.',
+        'Now Zip could race straight to the finish and perhaps still win. But Zip smiles and says, “You know what? I’d rather go slow with you.” So the two boats float side by side beneath the big silver moon, listening to the frogs sing.',
+        'They finish last, and everyone cheers anyway. “We went so fast!” boast the other racers. “What did you see?” asks a little mouse. “Glowing flowers, sleepy turtles and dancing dragonflies,” says {name}. The whole crowd goes quiet to listen. Goodnight, river.',
+      ],
+      challenging: [
+        'Tonight is the Lantern Boat Race on Moonglow River, and every boat has a paper lantern swaying from its mast like a small, bobbing moon. {name}, Lumi the fox and Dream the bunny sit in a little round wooden boat called Dawdle, with a patched cream sail and one creaky oar. “We’re going to win this year!” declares Lumi, tail swishing so hard the whole boat wobbles.',
+        'Hoot! goes the old owl from her branch, and the race begins. Whoosh! Zip the otter’s gleaming silver boat shoots ahead like an arrow, scattering a spray of sparkles behind it. Every other boat zooms after it in a rush of splashes. But Dawdle just goes… bob… bob… putt… bob, and seems to stop and consider the matter.',
+        'Dawdle drifts slowly down the moonlit river. Glowing dragonflies settle on the sail to rest their delicate wings. Floating flowers unfold their pink and white petals, one by one, as the little boat glides by. “Look!” whispers Dream, enchanted. “No time for looking!” groans Lumi. “We’re losing! We must be the slowest boat in the entire world!”',
+        'On a mossy log, three sleepy turtles yawn three enormous, unhurried yawns. “What’s the hurry?” they ask, blinking. “The river is prettiest when you go slow. Fast boats only ever see splashes.” {name} waves, and the turtles wave back, very, very, very slowly, as though waving were a wonderful way to spend the whole night.',
+        'Around the next bend, a small voice drifts across the dark water. “Help! Help! Is anyone there?” It’s Zip the otter. Zip’s shiny fast boat is wedged in a tangle of tall, whispering reeds, and every frantic wriggle only pulls it tighter, like a knot in a shoelace.',
+        '“The other boats zoomed straight past me,” says Zip, ears drooping. “They were moving far too fast to notice anything at all.” Lumi wants to help immediately, but the reeds sway in every direction, tall and shadowy. Which way is safe, and which way only leads to more tangles?',
+        '“We know!” call the turtles, paddling up behind them at their own gentle pace. “When you go slow, you notice everything: every ripple, every rock, every secret path.” Then the dragonflies rise into the air together and light a winding path through the reeds, glowing like a string of tiny lanterns.',
+        'Together, they untangle Zip’s boat, one stubborn reed at a time. Lumi heaves on the rope, Dream pushes with her strong back feet, and {name} steers with great care. Pop! The silver boat bobs free with a happy splash. Slowly, slowly, both boats follow the glowing path back to open water.',
+        'Now Zip could race straight to the finish line and might even still win. But Zip looks around at the glowing lilies and the sleepy turtles, smiles, and says, “You know what? I think I’d rather go slow with you.” So the two boats float side by side beneath the big silver moon, listening to the frogs sing their evening song.',
+        'They finish last, and everyone cheers anyway. “We went so fast!” boast the other racers. “What did you see?” asks a little mouse. “Glowing flowers, sleepy turtles and dancing dragonflies,” says {name}, “and a secret path made of light.” The whole crowd goes quiet to listen. Lumi grins. “We came last, but we saw the most.” Dawdle bobs happily. Goodnight, river.',
+      ],
+    },
+  },
+  choices: [
+    {
+      afterPage: 4,
+      ask: 'What should {name} do now: paddle hard like Lumi wants, or put the paddle down and look around?',
+      options: [
+        {
+          icon: '🚣',
+          label: 'Paddle hard',
+          line: 'Splash, splash! {name} paddles hard, but Dawdle just bobs and giggles along at the same slow speed.',
+        },
+        {
+          icon: '👀',
+          label: 'Look around',
+          line: '{name} puts the paddle down and looks. A tiny frog on a lily pad waves hello.',
+        },
+      ],
+    },
+    {
+      afterPage: 8,
+      ask: 'How should {name} thank the turtles: a goodbye wave, or a gentle pat on their shells?',
+      options: [
+        {
+          icon: '👋',
+          label: 'A goodbye wave',
+          line: '{name} waves goodbye, very slowly, the turtle way. The turtles look very pleased.',
+        },
+        {
+          icon: '🐢',
+          label: 'A gentle pat',
+          line: '{name} gives each shell a gentle pat. “Ahh,” sigh the turtles happily.',
+        },
+      ],
+    },
+  ],
+} satisfies StarterStory;

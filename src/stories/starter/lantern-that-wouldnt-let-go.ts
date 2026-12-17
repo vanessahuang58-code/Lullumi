@@ -1,0 +1,198 @@
+import type { PageTexts, StarterStory } from './types';
+
+/** Ages 4-5 at the hardest level and ages 6-7 at the easiest share these words. */
+const fourToFiveChallenging: PageTexts = [
+  'Lumi the fox carries an old lantern everywhere. Its light is dim and flickery. Long ago, Grandmother Owl gave it to Lumi, on the nights she taught Lumi the names of the stars.',
+  'Lumi takes the lantern to the swings, to the pond, even to bath time. Clank, clunk! It is hard to play catch with one paw. “Want me to hold it?” asks {name}. “No!” says Lumi.',
+  'Lumi climbs the big oak tree, holding on with one paw. Bump! The lantern hits a branch. Crack! A long crack runs across the glass, and the little light shivers.',
+  'Lumi hugs the lantern tight and won’t look up. “I’ll never put it down,” Lumi whispers. “Not ever.” {name} and Dream the bunny sit down close by under the tree.',
+  '“Will you tell us about Grandmother Owl?” asks {name}. Lumi tells them about warm wing hugs, cups of cocoa and counting stars. “If the lantern breaks,” Lumi says, “I’m scared the memories will go too.”',
+  '{name} says gently, “Your memories don’t live in the lantern. They live in your heart. Keeping something safe doesn’t mean holding it forever.” Lumi thinks about that for a long time.',
+  'So together, they fix the lantern. Dream finds a soft ribbon. {name} wraps it around the crack. Lumi puts in a fresh candle. Flick! The lantern glows bright and warm again.',
+  'Then Lumi has an idea. “Let’s float it down the river, so its light can travel far, like Grandmother Owl did.” They write a little note: “Thank you for the stars. Love, Lumi.”',
+  'At the river, Lumi sets the lantern on a little wooden raft and holds on for one more moment. Then Lumi lets go. Lumi feels sad and happy at the same time, and that’s okay.',
+  'The lantern floats away, glowing on the dark water. Lumi looks up, and there are all the stars Grandmother Owl taught. “The memories stayed,” Lumi whispers. Lumi’s tail glows softly. Goodnight.',
+];
+
+/** Ages 6-7 at the middle level and ages 8-9 at the easiest share these words. */
+const sixToSevenHarder: PageTexts = [
+  'Lumi the fox carries an old brass lantern everywhere. Its light is dim and flickery, like a sleepy firefly. Long ago, Grandmother Owl gave it to Lumi, on the nights she taught Lumi the names of all the stars.',
+  'Lumi takes the lantern to the swings, to the pond, even to bath time. Clank, clunk, splash! It is very hard to play catch with only one paw. “Want me to hold it for you?” asks {name} kindly. “No!” says Lumi.',
+  'Lumi climbs the big oak tree, holding on with just one paw. Bump! The lantern knocks against a branch. Crack! A long crack zigzags across the glass, and the little light shivers and nearly goes out.',
+  'Lumi climbs down and hugs the lantern tight, and won’t look up. “I’ll never put it down,” Lumi whispers. “Not ever, ever.” {name} and Dream the bunny sit down close by under the tree, and wait.',
+  '“Will you tell us about Grandmother Owl?” asks {name}. So Lumi tells them about warm wing hugs, mugs of cocoa and counting stars on the hill. “If the lantern breaks,” Lumi says, “I’m scared the memories will go too.”',
+  '{name} says gently, “Your memories don’t live in the lantern, Lumi. They live in your heart, where nothing can crack them. Keeping something safe doesn’t mean holding it forever.” Lumi thinks about that for a long, long time.',
+  'So together, they fix the lantern. Dream finds a soft blue ribbon. {name} wraps it carefully around the crack. Lumi puts in a fresh new candle. Flick! The lantern glows bright and warm again, the way it used to.',
+  'Then Lumi has an idea. “Let’s float it down the river, so its light can travel far and wide, just like Grandmother Owl did.” Together, they write a little note: “Thank you for the stars. Love, Lumi.”',
+  'At the river’s edge, Lumi sets the lantern on a little wooden raft and holds on for one more moment. Then, very slowly, Lumi lets go. Lumi feels sad and relieved at the same time, and both feelings are okay.',
+  'The lantern floats away, glowing gold on the dark water. Lumi looks up, and there are all the stars Grandmother Owl taught, shining back. “The memories stayed,” Lumi whispers. Lumi’s tail glows softly. Goodnight.',
+];
+
+export default {
+  id: 'lantern-that-wouldnt-let-go',
+  title: 'The Lantern That Wouldn’t Let Go',
+  mood: 'bedtime',
+  genre: 'feelings',
+  blurb:
+    'Lumi carries an old lantern from Grandmother Owl everywhere, even to bath time. When it cracks, you help Lumi find out where memories really live.',
+  lesson:
+    'Memories stay in your heart even when things change, and keeping something safe doesn’t mean holding it forever.',
+  artStyle:
+    'Deep teal and midnight-blue watercolor picture-book art with soft washes and gentle texture: a quiet forest by a calm river, a big old oak tree, fireflies, a starry sky, and one small old brass lantern glowing warm gold as the brightest thing in every picture. A wise round grandmother owl appears only in soft golden memory bubbles. Lumi is a small orange fox with a softly glowing tail, Dream a white bunny. Tender, peaceful, gently bittersweet and hopeful.',
+  scenes: [
+    'Evening by a teal forest: Lumi the orange fox holding a small old brass lantern with a dim flickery light; a soft golden memory bubble shows a grandmother owl pointing out stars.',
+    'Lumi trying to play catch one-pawed while clutching the lantern; the child holds out a hand to help; Dream the white bunny watches.',
+    'Lumi in a big oak tree as the lantern bumps a branch; a crack zigzags across the glass; the little flame shivers.',
+    'Lumi curled up under the oak hugging the cracked lantern; the child and Dream sitting quietly close by.',
+    'Lumi telling a story; golden memory bubbles show the grandmother owl’s wing hugs, mugs of cocoa and counting stars on a hill.',
+    'The child talking gently to Lumi, one hand on their own heart; fireflies drifting around them.',
+    'The friends fixing the lantern together: Dream holding a blue ribbon, the child wrapping the crack, Lumi placing a fresh candle; the lantern glows bright.',
+    'The friends writing a small note together by lantern light: “Thank you for the stars.”',
+    'At the riverbank, Lumi setting the glowing lantern on a little wooden raft, paws just letting go; the child and Dream beside Lumi.',
+    'The lantern floating away on the dark river, its golden reflection shimmering; the friends looking up at a sky full of stars; Lumi’s tail glows softly.',
+  ],
+  text: {
+    '2-3': {
+      simple: [
+        'Lumi’s old lantern. Glow…',
+        'Clank! Clunk! Hold on!',
+        'Bump! Crack!',
+        'Lumi hugs it tight.',
+        'Grandmother Owl. Stars!',
+        'Memories live in hearts.',
+        'Fix it. Glow!',
+        '“Thank you,” says the note.',
+        'Let go… float.',
+        'Goodnight, stars. Goodnight, {name}.',
+      ],
+      harder: [
+        'Lumi carries an old lantern everywhere.',
+        'It is hard to play with one paw!',
+        'Bump! The lantern cracks.',
+        '“I won’t ever let go,” says Lumi.',
+        'Grandmother Owl gave it to Lumi.',
+        '“Memories live in your heart,” says {name}.',
+        'They fix the lantern. It glows again!',
+        'They write a note: “Thank you.”',
+        'Lumi lets the lantern float away.',
+        'The stars shine. Goodnight, Lumi!',
+      ],
+      challenging: [
+        'Lumi carries an old lantern everywhere. Grandmother Owl gave it to Lumi.',
+        'Clank, clunk! It is hard to play catch with one paw.',
+        'Lumi climbs a tree. Bump! Crack! The glass cracks.',
+        'Lumi hugs the lantern tight. “I’ll never let go.”',
+        'Lumi tells about Grandmother Owl, cocoa and counting stars.',
+        '“Your memories live in your heart,” says {name} gently.',
+        'They wrap the crack with a ribbon. The lantern glows!',
+        'They write a note: “Thank you for the stars.”',
+        'Lumi puts the lantern on the river and lets go.',
+        'It floats away. The stars shine. Goodnight, {name}!',
+      ],
+    },
+    '4-5': {
+      simple: [
+        'Lumi the fox carries an old lantern everywhere. It was a gift from Grandmother Owl.',
+        'Clank, clunk! It is hard to play with one paw. “Can I hold it?” asks {name}. “No!”',
+        'Lumi climbs the oak tree. Bump! The lantern hits a branch. Crack goes the glass!',
+        'Lumi hugs the lantern tight. “I’ll never put it down,” Lumi whispers.',
+        'Lumi tells them about Grandmother Owl: warm hugs, cocoa and counting stars.',
+        '“Your memories live in your heart, not in the lantern,” says {name} gently.',
+        'They fix the crack with a ribbon and add a new candle. The lantern glows bright!',
+        'They write a note for the lantern: “Thank you for the stars. Love, Lumi.”',
+        'At the river, Lumi sets the lantern on a little raft and lets go. Sad, and happy too.',
+        'The lantern floats away, glowing. Above, the stars still shine. Goodnight, Lumi!',
+      ],
+      harder: [
+        'Lumi the fox carries an old, dim lantern everywhere. Grandmother Owl gave it to Lumi long ago.',
+        'Clank, clunk! It is hard to play catch with one paw. “Can I hold it?” asks {name}. “No!” says Lumi.',
+        'Lumi climbs the oak tree, one paw holding on. Bump! The lantern hits a branch. Crack goes the glass!',
+        'Lumi hugs the lantern tight. “I’ll never put it down,” Lumi whispers. {name} and Dream sit close by.',
+        'Lumi tells them about Grandmother Owl: wing hugs, cocoa and counting stars. “What if the memories break too?”',
+        '“Your memories don’t live in the lantern,” says {name}. “They live in your heart, safe and warm.”',
+        'Together they fix it. Dream finds a ribbon, {name} wraps the crack, and Lumi adds a candle. It glows!',
+        '“Let’s float it on the river,” says Lumi. They write a note: “Thank you for the stars. Love, Lumi.”',
+        'At the river, Lumi sets the lantern on a little raft, holds on one more moment, and lets go.',
+        'The lantern floats away, glowing. Above, all of Grandmother Owl’s stars are shining. Goodnight, Lumi.',
+      ],
+      challenging: fourToFiveChallenging,
+    },
+    '6-7': {
+      simple: fourToFiveChallenging,
+      harder: sixToSevenHarder,
+      challenging: [
+        'Lumi the fox carries an old brass lantern everywhere. Its light is dim and flickery, like a sleepy firefly at the end of summer. Long ago, Grandmother Owl gave it to Lumi, on the quiet nights she taught Lumi the names of all the stars, one by one, from the top of the hill.',
+        'Lumi takes the lantern to the swings, to the pond, to the picnic and even to bath time. Clank, clunk, splash! It is very hard to play catch with only one paw, and Lumi keeps missing the ball. “Want me to hold it for a bit?” asks {name} kindly. “No!” says Lumi, much too quickly.',
+        'Lumi climbs the big oak tree to reach the best branch, holding on with just one paw. Bump! The lantern knocks against a knobbly branch. Crack! A long crack zigzags right across the glass, and the little light inside shivers and nearly goes out.',
+        'Lumi climbs down and curls up at the bottom of the tree, hugging the lantern tight, and won’t look up. “I’ll never put it down,” Lumi whispers. “Not ever, ever, ever.” {name} and Dream the bunny sit down close by, without saying anything, and wait.',
+        '“Will you tell us about Grandmother Owl?” asks {name} softly. So Lumi tells them about warm wing hugs, mugs of cocoa with marshmallows and counting stars on the hill until Lumi and Grandmother Owl both fell asleep. Then Lumi’s voice wobbles. “If the lantern breaks,” Lumi says, “I’m scared the memories will go too.”',
+        '{name} says gently, “Your memories don’t live in the lantern, Lumi. They live in your heart, where nothing can ever crack them. Keeping something safe doesn’t mean you have to hold it forever.” Lumi looks at the lantern, then at {name}, and thinks about that for a long, long time.',
+        'So together, they fix the lantern. Dream hops off and comes back with a soft blue ribbon. {name} wraps it carefully around the crack and ties a neat bow. Lumi puts in a fresh new candle. Flick! The lantern glows bright and warm again, just the way it used to.',
+        'Then Lumi has an idea. “Let’s float it down the river,” Lumi says, “so its light can travel far and wide, just like Grandmother Owl did.” Together, by lantern light, they write a little note and tie it to the handle: “Thank you for the stars. Love, Lumi.”',
+        'At the river’s edge, Lumi sets the lantern on a little wooden raft and holds on for one more moment, then one more. Then, very slowly, Lumi lets go. Lumi feels sad and relieved at the very same time, as if a heavy backpack has been lifted, and both feelings are okay.',
+        'The lantern floats away, glowing gold on the dark water, getting smaller and smaller. Lumi looks up, and there are all the stars Grandmother Owl taught, every single one, shining back. “The memories stayed,” Lumi whispers, smiling. Lumi’s tail glows softly in the dark. Goodnight.',
+      ],
+    },
+    '8-9': {
+      simple: sixToSevenHarder,
+      harder: [
+        'Lumi the fox carries an old brass lantern absolutely everywhere. Its light is dim and flickery, like a sleepy firefly. Long ago, Grandmother Owl gave it to Lumi, on the quiet nights she taught Lumi the names of all the stars.',
+        'Lumi takes the lantern to the swings, to the pond and even to bath time. Clank, clunk, splash! Playing catch with only one paw is nearly impossible. “Want me to hold it for a bit?” offers {name}. “No!” says Lumi, much too quickly.',
+        'Lumi scrambles up the big oak tree, gripping with just one paw. Bump! The lantern knocks against a knobbly branch. Crack! A long crack zigzags across the glass, and the little flame inside shivers and nearly goes out.',
+        'Lumi climbs down and curls up at the foot of the tree, hugging the lantern, refusing to look up. “I’ll never put it down,” Lumi whispers. “Not ever.” {name} and Dream the bunny sit down close by, and simply wait.',
+        '“Will you tell us about Grandmother Owl?” asks {name} softly. So Lumi describes warm wing hugs, mugs of cocoa and counting stars on the hill. “If the lantern breaks,” Lumi admits, “I’m scared the memories will go too.”',
+        '{name} says gently, “Your memories don’t live in the lantern, Lumi. They live in your heart, where nothing can crack them. Keeping something safe doesn’t mean holding it forever.” Lumi considers this for a long, long time.',
+        'So together, they mend the lantern. Dream returns with a soft blue ribbon. {name} wraps it carefully around the crack and ties a neat bow. Lumi adds a fresh candle. Flick! The lantern glows bright and warm, just as it used to.',
+        'Then Lumi has an idea. “Let’s float it down the river, so its light can travel far and wide, just like Grandmother Owl did.” By lantern light, they write a little note: “Thank you for the stars. Love, Lumi.”',
+        'At the river’s edge, Lumi sets the lantern on a little wooden raft and holds on for one more moment. Then, very slowly, Lumi lets go. Lumi feels sad and relieved at the very same time, and both feelings are perfectly okay.',
+        'The lantern drifts away, glowing gold on the dark water. Lumi looks up, and there are all the stars Grandmother Owl taught, every one of them, shining back. “The memories stayed,” Lumi whispers. Lumi’s tail glows softly. Goodnight.',
+      ],
+      challenging: [
+        'Lumi the fox carries an old brass lantern absolutely everywhere. Its light is dim and flickery, like a sleepy firefly at the very end of summer. Long ago, Grandmother Owl gave it to Lumi, on the quiet nights she taught Lumi the names of all the stars, one by one, from the top of the hill.',
+        'Lumi takes the lantern to the swings, to the pond, to every picnic and even to bath time. Clank, clunk, splash! Playing catch with only one paw is nearly impossible, and Lumi keeps missing the ball. “Want me to hold it for a bit?” offers {name} kindly. “No!” says Lumi, much too quickly, and holds it tighter.',
+        'Lumi scrambles up the big oak tree to reach the best branch, gripping the bark with just one paw. Bump! The lantern knocks against a knobbly branch. Crack! A long crack zigzags right across the glass, and the little flame inside shivers and very nearly goes out.',
+        'Lumi climbs down and curls up at the foot of the tree, hugging the cracked lantern and refusing to look up. “I’ll never put it down,” Lumi whispers fiercely. “Not ever, ever, ever.” {name} and Dream the bunny sit down close by, without saying a word, and simply wait.',
+        '“Will you tell us about Grandmother Owl?” asks {name} softly. So Lumi describes warm wing hugs, mugs of cocoa with marshmallows and counting stars on the hill until Lumi and Grandmother Owl both dozed off. Then Lumi’s voice wobbles. “If the lantern breaks,” Lumi admits, “I’m scared all the memories will break too.”',
+        '{name} says gently, “Your memories don’t live in the lantern, Lumi. They live in your heart, where nothing can ever crack them. Keeping something safe doesn’t mean you have to hold it forever.” Lumi looks at the lantern, then at {name}, and considers this for a long, long time.',
+        'So together, they mend the lantern. Dream hops away and returns with a soft blue ribbon. {name} wraps it carefully around the crack and ties a neat bow. Lumi adds a fresh new candle. Flick! The lantern glows bright and warm, exactly the way it used to, maybe even a little brighter.',
+        'Then Lumi has an idea. “Let’s float it down the river,” Lumi says, “so its light can travel far and wide, just like Grandmother Owl did, and help someone else find their way.” By lantern light, they write a little note and tie it to the handle: “Thank you for the stars. Love, Lumi.”',
+        'At the river’s edge, Lumi sets the lantern on a little wooden raft and holds on for one more moment, and then one more. Then, very slowly, Lumi lets go. Lumi feels sad and relieved at the very same time, as though a heavy backpack has been lifted away, and both feelings are perfectly okay.',
+        'The lantern drifts away, glowing gold on the dark water, growing smaller and smaller until it is a tiny star of its own. Lumi looks up, and there are all the stars Grandmother Owl taught, every single one, shining back. “The memories stayed,” Lumi whispers, smiling. Lumi’s tail glows softly in the dark. Goodnight.',
+      ],
+    },
+  },
+  choices: [
+    {
+      afterPage: 4,
+      ask: 'How should {name} comfort Lumi: give Lumi a gentle hug, or sit quietly close by?',
+      options: [
+        {
+          icon: '🤗',
+          label: 'A gentle hug',
+          line: '{name} gives Lumi a gentle hug, lantern and all. Lumi’s shoulders soften.',
+        },
+        {
+          icon: '🌙',
+          label: 'Sit quietly',
+          line: '{name} sits quietly close by. After a while, Lumi scoots a little closer.',
+        },
+      ],
+    },
+    {
+      afterPage: 8,
+      ask: 'What should {name} add to the note: a drawing of the stars, or a pressed leaf from the oak tree?',
+      options: [
+        {
+          icon: '⭐',
+          label: 'A star drawing',
+          line: '{name} draws Grandmother Owl’s favorite stars on the note, all in a row.',
+        },
+        {
+          icon: '🍂',
+          label: 'An oak leaf',
+          line: '{name} tucks a little oak leaf into the note, from the tree where it all happened.',
+        },
+      ],
+    },
+  ],
+} satisfies StarterStory;
