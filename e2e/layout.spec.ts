@@ -1,5 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 
+import { storageKey } from '../src/storage/key';
+
 import { pages } from './pages';
 
 /** Boxes of visible leaf elements (text and images), in page coordinates. */
@@ -59,12 +61,10 @@ async function leafBoxes(page: Page) {
 
 // Set up as a family that has finished the welcome steps, so the home page stays put.
 test.beforeEach(async ({ page }) => {
-  await page.addInitScript(() =>
-    localStorage.setItem(
-      'lullumi:family',
-      JSON.stringify({ name: 'Mia', birthMonth: 4, birthYear: 2021, goals: ['fun'], done: true }),
-    ),
-  );
+  await page.addInitScript(([key, value]) => localStorage.setItem(key, value), [
+    storageKey('family'),
+    JSON.stringify({ name: 'Mia', birthMonth: 4, birthYear: 2021, goals: ['fun'], done: true }),
+  ] as const);
 });
 
 for (const path of pages) {

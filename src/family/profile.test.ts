@@ -1,9 +1,9 @@
 import { describe, expect, it } from '@jest/globals';
 
-import { FamilyProfile, ageGroupFor, ageOn, birthYears } from './profile';
+import { FamilyProfile, ageGroupFor, ageGroupOn, ageOn, birthYears } from './profile';
 
 describe('birthYears', () => {
-  it('lists the years for ages 2 to 9, youngest first', () => {
+  it('lists the years of children turning 2 to 9 this year, youngest first', () => {
     expect(birthYears(new Date(2026, 11, 17))).toEqual([
       2024, 2023, 2022, 2021, 2020, 2019, 2018, 2017,
     ]);
@@ -34,6 +34,13 @@ describe('ageGroupFor', () => {
     [8, '8-9'],
   ] as const)('age %i reads %s stories', (age, group) => {
     expect(ageGroupFor(age)).toBe(group);
+  });
+});
+
+describe('ageGroupOn', () => {
+  it('reads the group from the birth month and year', () => {
+    expect(ageGroupOn(new Date(2026, 5, 15), { birthMonth: 9, birthYear: 2022 })).toBe('2-3');
+    expect(ageGroupOn(new Date(2026, 9, 15), { birthMonth: 9, birthYear: 2022 })).toBe('4-5');
   });
 });
 

@@ -74,6 +74,7 @@ export function Stage({
           onPress={play}
           accessibilityRole="button"
           accessibilityLabel={`Play with ${companionLabel(companion)}`}
+          // The bottom-left corner of the stage, where every companion sits.
           style={{
             position: 'absolute',
             left: 0,

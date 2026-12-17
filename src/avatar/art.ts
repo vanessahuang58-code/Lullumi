@@ -37,7 +37,7 @@ import ribbon from '@/assets/avatar/ribbon.webp';
 import stage from '@/assets/avatar/stage.webp';
 import thumbSheet from '@/assets/avatar/thumbs.webp';
 
-import type { Garment, Kid } from './options';
+import type { Garment, Kid, PaintedPet as PaintedPetName } from './options';
 
 export const kidSheets: Readonly<Record<Kid, number>> = { girl, boy, boy2 };
 
@@ -153,7 +153,7 @@ export interface PaintedPet {
   /** Height on the stage. */
   readonly height: number;
 }
-export const paintedPets: Readonly<Record<string, PaintedPet>> = {
+export const paintedPets: Readonly<Record<Exclude<PaintedPetName, 'moth'>, PaintedPet>> = {
   cat: { body: catBody, head: catHead, w: 178, h: 228, nod: '62% 56%', height: 231 },
   fox: { body: foxBody, head: foxHead, w: 258, h: 275, nod: '58% 54.5%', height: 196 },
   pup: { body: pupBody, head: pupHead, w: 265, h: 282, nod: '49% 55%', height: 196 },

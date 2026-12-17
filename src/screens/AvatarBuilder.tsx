@@ -1,5 +1,5 @@
 import { useController, useSuspense } from '@data-client/react';
-import { Pressable, Spinner, Text } from '@reactive/silk-native';
+import { Pressable, Text } from '@reactive/silk-native';
 import { Image } from 'expo-image';
 import { Stack as Screen, useRouter } from 'expo-router';
 import { Suspense, useRef, useState, type ComponentRef } from 'react';
@@ -9,12 +9,13 @@ import { paper, ribbon, ribbonSize, stageSize } from '@/avatar/art';
 import {
   getAvatarLook,
   saveAvatarLook,
-  startingLook,
+  switchKid,
   toggleAccessory,
   type LookValues,
 } from '@/avatar/look';
 import {
   accessories,
+  type Accessory,
   clothColors,
   clothPatterns,
   companionLabel,
@@ -24,10 +25,11 @@ import {
   hairColors,
   hairStyles,
   kids,
+  paintedOn,
   shoePatterns,
   skinTones,
 } from '@/avatar/options';
-import { OptionRow, parchment, type Option } from '@/avatar/OptionRow';
+import { OptionRow, type Option } from '@/avatar/OptionRow';
 import { Stage } from '@/avatar/Stage';
 import {
   colorOption,
@@ -37,10 +39,9 @@ import {
   sketchOption,
   thumbOption,
 } from '@/avatar/swatches';
+import { storybook } from '@/theme/palette';
 import { useHydrated } from '@/ui/useHydrated';
-
-/** The night sky behind the builder, matched to the painted stage. */
-const sky = '#212A5A';
+import { Waiting } from '@/ui/Waiting';
 
 /** Wider than this, the stage stands beside the choices; narrower, above them. */
 const sideBySide = 760;
@@ -62,14 +63,6 @@ export function AvatarBuilder() {
       ) : (
         <Waiting />
       )}
-    </View>
-  );
-}
-
-function Waiting() {
-  return (
-    <View style={styles.waiting} testID="waiting">
-      <Spinner size="lg" />
     </View>
   );
 }
@@ -113,7 +106,7 @@ function Builder() {
       {page === 0 ? (
         <Features look={look} set={set} setLook={setLook} wide={wide} />
       ) : (
-        <Outfit look={look} set={set} setLook={setLook} wide={wide} />
+        <Outfit look={look} set={set} setLook={setLook} />
       )}
       <View style={styles.buttons}>
         {page === 1 ? <MainButton label="Back" onPress={() => turnTo(0)} quiet /> : null}
@@ -158,7 +151,6 @@ function Builder() {
 
 type Setter = <K extends keyof LookValues>(key: K) => (value: LookValues[K]) => void;
 interface PageProps {
-  readonly wide: boolean;
   readonly look: LookValues;
   readonly set: Setter;
   readonly setLook: (update: (l: LookValues) => LookValues) => void;
@@ -168,7 +160,7 @@ const dot = { w: 36, h: 36 };
 const tile = { w: 64, h: 54 };
 
 /** Page 1: who the kid is, their skin, eyes, freckles and hair. */
-function Features({ look, set, setLook, wide }: PageProps) {
+function Features({ look, set, setLook, wide }: PageProps & { readonly wide: boolean }) {
   const hairColor = hairColors[look.hairColor]?.[1] ?? '#6E3B2A';
   const looks: Option[] = kids.map((k) => thumbOption(k.name, k.thumb));
   const hair: Option[] = hairStyles.map((style) =>
@@ -183,12 +175,7 @@ function Features({ look, set, setLook, wide }: PageProps) {
         title="Kid"
         options={looks}
         picked={kids.findIndex((k) => k.id === look.kid)}
-        onPick={(i) =>
-          setLook((l) => ({
-            ...startingLook(kids[i]!.id, l.companion),
-            accessories: l.accessories,
-          }))
-        }
+        onPick={(i) => setLook((l) => switchKid(l, kids[i]!.id))}
         size={wide ? { w: 92, h: 78 } : { w: 76, h: 66 }}
       />
       <OptionRow
@@ -236,9 +223,12 @@ function Outfit({ look, set, setLook }: PageProps) {
     color ? colorOption(name, color) : thumbOption(name, look.kid === 'girl' ? 'of1' : 'bof1'),
   );
   const worn = look.accessories;
-  const magic: Option[] = accessories.map((a) =>
-    a.thumb ? thumbOption(a.name, a.thumb) : drawnAccessoryOption(a.name, a.frame),
-  );
+  // Accessory indices on offer; the kid's painting may already wear one.
+  const offered = accessories.flatMap((a, i) => (a.name === paintedOn[look.kid] ? [] : [i]));
+  const magic: Option[] = offered.map((i) => {
+    const a: Accessory = accessories[i]!;
+    return a.thumb ? thumbOption(a.name, a.thumb) : drawnAccessoryOption(a.name, a.frame);
+  });
   const friends: Option[] = companions.map((c) =>
     c.thumb
       ? thumbOption(companionLabel(c), c.thumb)
@@ -276,15 +266,17 @@ function Outfit({ look, set, setLook }: PageProps) {
       <OptionRow
         title="Add a Little Magic"
         options={magic}
-        picked={worn.at(-1) ?? -1}
-        isOn={(i) => worn.includes(i)}
+        picked={offered.indexOf(worn.at(-1) ?? -1)}
+        isOn={(o) => worn.includes(offered[o]!)}
         sub={
           worn.length
             ? worn.map((a) => accessories[a]!.name).join(', ')
             : 'Tap to wear, tap again to take off'
         }
         arrowsPick={false}
-        onPick={(i) => setLook((l) => ({ ...l, accessories: toggleAccessory(l.accessories, i) }))}
+        onPick={(o) =>
+          setLook((l) => ({ ...l, accessories: toggleAccessory(l.accessories, offered[o]!) }))
+        }
         size={{ w: 62, h: 54 }}
       />
       <OptionRow
@@ -383,8 +375,7 @@ function MainButton({
 }
 
 const styles = StyleSheet.create({
-  page: { flex: 1, backgroundColor: sky },
-  waiting: { flex: 1, alignItems: 'center', justifyContent: 'center' },
+  page: { flex: 1, backgroundColor: storybook.sky },
   scroll: { alignItems: 'center', paddingHorizontal: 12, paddingBottom: 32, gap: 12 },
   header: { alignItems: 'center', gap: 6, paddingTop: 8 },
   wide: {
@@ -403,15 +394,15 @@ const styles = StyleSheet.create({
     maxWidth: 560,
     borderRadius: 20,
     borderWidth: 2,
-    borderColor: parchment.edge,
-    backgroundColor: parchment.paper,
+    borderColor: storybook.edge,
+    backgroundColor: storybook.paper,
     paddingVertical: 12,
     paddingHorizontal: 4,
     overflow: 'hidden',
     boxShadow: 'inset 0 0 28px rgba(160, 105, 45, 0.35), 0 8px 18px rgba(10, 8, 40, 0.45)',
   },
   paperGrain: { opacity: 0.55 },
-  cardTitle: { color: parchment.ink, textAlign: 'center', paddingBottom: 8, fontSize: 24 },
+  cardTitle: { color: storybook.ink, textAlign: 'center', paddingBottom: 8, fontSize: 24 },
   buttons: {
     flexDirection: 'row',
     justifyContent: 'center',
@@ -425,23 +416,23 @@ const styles = StyleSheet.create({
     paddingHorizontal: 24,
     borderRadius: 29,
     borderWidth: 3,
-    borderColor: '#E9D7FF',
-    backgroundColor: '#7458C8',
+    borderColor: storybook.buttonEdge,
+    backgroundColor: storybook.button,
     alignItems: 'center',
     justifyContent: 'center',
     boxShadow:
       'inset 0 0 12px rgba(30, 15, 70, 0.45), 0 0 16px rgba(170, 150, 255, 0.5), 0 6px 14px rgba(0, 0, 0, 0.3)',
   },
-  mainQuiet: { minWidth: 120, backgroundColor: '#5A4B91' },
-  mainText: { color: '#FFFFFF', fontSize: 24 },
+  mainQuiet: { minWidth: 120, backgroundColor: storybook.buttonQuiet },
+  mainText: { color: storybook.buttonText, fontSize: 24 },
   pager: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   pagerButton: {
     width: 42,
     height: 42,
     borderRadius: 21,
     borderWidth: 2,
-    borderColor: '#B89A6A',
-    backgroundColor: '#F3E3C6',
+    borderColor: storybook.tabEdge,
+    backgroundColor: storybook.tab,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -451,10 +442,10 @@ const styles = StyleSheet.create({
     height: 42,
     borderRadius: 21,
     borderWidth: 2,
-    borderColor: '#B89A6A',
-    backgroundColor: '#F3E3C6',
+    borderColor: storybook.tabEdge,
+    backgroundColor: storybook.tab,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  pagerText: { color: parchment.ink, fontSize: 20, fontWeight: '700' },
+  pagerText: { color: storybook.ink, fontSize: 20, fontWeight: '700' },
 });

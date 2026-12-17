@@ -196,9 +196,10 @@ export function Companion({
       </View>
     );
   } else {
-    const pet = paintedPets[art.painted]!;
+    const pet = paintedPets[art.painted];
     const height = pet.height;
     const width = (pet.w * height) / pet.h;
+    // Nova keeps the exact spot she has in Vanessa's painted builder.
     box =
       art.painted === 'cat'
         ? { left: 4, top: 397, width: 181, height: 231 }

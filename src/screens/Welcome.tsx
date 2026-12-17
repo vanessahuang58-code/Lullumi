@@ -6,9 +6,9 @@ import {
   Heading,
   Inline,
   Input,
-  Spinner,
   Stack,
   Text,
+  Tooltip,
 } from '@reactive/silk-native';
 import { Image } from 'expo-image';
 import { Stack as Screen, useRouter } from 'expo-router';
@@ -17,8 +17,7 @@ import { StyleSheet, View } from 'react-native';
 
 import { paintedPets } from '@/avatar/art';
 import {
-  ageGroupFor,
-  ageOn,
+  ageGroupOn,
   birthYears,
   getFamilyProfile,
   goalList,
@@ -32,11 +31,13 @@ import { getReaderSettings, saveReaderSettings } from '@/reader/settings';
 import { brand } from '@/theme/palette';
 import { Page } from '@/ui/Page';
 import { useHydrated } from '@/ui/useHydrated';
+import { ChoiceChips } from '@/ui/ChoiceChips';
+import { Waiting } from '@/ui/Waiting';
 
 type Step = 'who' | 'kid' | 'check' | 'child' | 'goals' | 'handover';
 
-/** The grown-up's steps, for the "step 2 of 4" line. */
-const grownUpSteps: readonly Step[] = ['check', 'child', 'goals', 'handover'];
+/** The grown-up's steps, for the "step 2 of 3" line. */
+const grownUpSteps: readonly Step[] = ['check', 'child', 'goals'];
 
 /**
  * First-time setup, about a minute: who is holding the device, a quick
@@ -60,14 +61,6 @@ export function Welcome() {
   );
 }
 
-function Waiting() {
-  return (
-    <View style={styles.waiting} testID="waiting">
-      <Spinner size="lg" />
-    </View>
-  );
-}
-
 function Setup() {
   const saved = useSuspense(getFamilyProfile);
   const ctrl = useController();
@@ -80,25 +73,33 @@ function Setup() {
     goals: saved.goals,
   });
 
+  const [saving, setSaving] = useState(false);
+
   async function finish() {
-    await ctrl.fetch(saveFamilyProfile, family);
-    // The books call the child by name and pitch the words to their age.
-    const reader = await ctrl.fetch(getReaderSettings);
-    await ctrl.fetch(saveReaderSettings, {
-      name: family.name.trim(),
-      age: ageGroupFor(ageOn(new Date(), family.birthMonth, family.birthYear)),
-      level: reader.level,
-    });
-    setStep('handover');
+    if (saving) return;
+    setSaving(true);
+    try {
+      await ctrl.fetch(saveFamilyProfile, family);
+      // The books call the child by name and pitch the words to their age.
+      const reader = await ctrl.fetch(getReaderSettings);
+      await ctrl.fetch(saveReaderSettings, {
+        name: family.name.trim(),
+        age: ageGroupOn(new Date(), family),
+        level: reader.level,
+      });
+      setStep('handover');
+    } finally {
+      setSaving(false);
+    }
   }
 
   const at = grownUpSteps.indexOf(step);
   return (
     <Page>
       <Stack gap="5">
-        {at >= 0 && step !== 'handover' ? (
+        {at >= 0 ? (
           <Text role="caption" tone="secondary" style={styles.center}>
-            Grown-up setup · step {at + 1} of 3
+            Grown-up setup · step {at + 1} of {grownUpSteps.length}
           </Text>
         ) : null}
         {step === 'who' ? (
@@ -118,6 +119,7 @@ function Setup() {
             onChange={(g) => setFamily({ ...family, goals: g })}
             onBack={() => setStep('child')}
             onNext={finish}
+            saving={saving}
           />
         ) : null}
         {step === 'handover' ? (
@@ -130,7 +132,7 @@ function Setup() {
 
 /** Lumi the fox, painted, waving everyone in. */
 function Lumi({ size = 180 }: { readonly size?: number }) {
-  const fox = paintedPets.fox!;
+  const fox = paintedPets.fox;
   const w = (fox.w * size) / fox.h;
   return (
     <View
@@ -228,6 +230,7 @@ function GrownUpCheck({
   const [answer, setAnswer] = useState('');
   const [wrong, setWrong] = useState(false);
   function check() {
+    if (answer.trim() === '') return;
     if (Number(answer.trim()) === sum[0] + sum[1]) return onPassed();
     setWrong(true);
     setAnswer('');
@@ -306,17 +309,23 @@ function AboutChild({
         />
       </Stack>
       <Stack gap="2">
-        <Text role="label">Birthday</Text>
-        <Text role="bodySm" tone="secondary">
-          Just the month and year, so stories fit their age. We never ask for the day.
-        </Text>
-        <Chips
+        <Tooltip.Root>
+          <Tooltip.Trigger>
+            <Text role="label">Birthday ⓘ</Text>
+          </Tooltip.Trigger>
+          <Tooltip.Content>
+            <Text role="bodySm">
+              Just the month and year, so stories fit their age. We never ask for the day.
+            </Text>
+          </Tooltip.Content>
+        </Tooltip.Root>
+        <ChoiceChips
           label="Birth month"
           options={months.map((m, i) => ({ value: i + 1, text: m }))}
           value={family.birthMonth}
           onChange={(birthMonth) => onChange({ ...family, birthMonth })}
         />
-        <Chips
+        <ChoiceChips
           label="Birth year"
           options={years.map((y) => ({ value: y, text: String(y) }))}
           value={family.birthYear}
@@ -332,51 +341,20 @@ function AboutChild({
   );
 }
 
-function Chips({
-  label,
-  options,
-  value,
-  onChange,
-}: {
-  readonly label: string;
-  readonly options: readonly { readonly value: number; readonly text: string }[];
-  readonly value: number;
-  readonly onChange: (value: number) => void;
-}) {
-  return (
-    <Inline gap="2" wrap="wrap" accessibilityRole="radiogroup" accessibilityLabel={label}>
-      {options.map((option) => {
-        const selected = option.value === value;
-        return (
-          <Button
-            key={option.value}
-            tone="accent"
-            variant={selected ? 'solid' : 'soft'}
-            size="sm"
-            accessibilityRole="radio"
-            {...a11yState({ checked: selected })}
-            onPress={() => onChange(option.value)}
-          >
-            {option.text}
-          </Button>
-        );
-      })}
-    </Inline>
-  );
-}
-
 function Goals({
   picked,
   name,
   onChange,
   onBack,
   onNext,
+  saving,
 }: {
   readonly picked: readonly Goal[];
   readonly name: string;
   readonly onChange: (goals: readonly Goal[]) => void;
   readonly onBack: () => void;
   readonly onNext: () => void;
+  readonly saving: boolean;
 }) {
   const toggle = (goal: Goal) =>
     onChange(picked.includes(goal) ? picked.filter((g) => g !== goal) : [...picked, goal]);
@@ -423,7 +401,7 @@ function Goals({
         <Button variant="soft" tone="neutral" size="lg" onPress={onBack}>
           Back
         </Button>
-        <Button tone="accent" size="lg" disabled={picked.length === 0} onPress={onNext}>
+        <Button tone="accent" size="lg" disabled={picked.length === 0 || saving} onPress={onNext}>
           Next
         </Button>
       </Inline>
@@ -449,7 +427,6 @@ function Handover({ name, onGo }: { readonly name: string; readonly onGo: () => 
 }
 
 const styles = StyleSheet.create({
-  waiting: { flex: 1, alignItems: 'center', justifyContent: 'center' },
   center: { textAlign: 'center' },
   middle: { alignSelf: 'center' },
   big: { flexBasis: 220, flexGrow: 1, maxWidth: 300 },

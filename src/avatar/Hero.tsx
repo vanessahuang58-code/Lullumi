@@ -17,7 +17,7 @@ import {
   pursePlace,
 } from './art';
 import { Crop } from './Crop';
-import type { LookValues } from './look';
+import { wearable, type LookValues } from './look';
 import {
   accessories,
   clothColors,
@@ -89,7 +89,7 @@ export function Hero({ look, still }: { readonly look: LookValues; readonly stil
   const lid = lids[kid];
   const back: Placed[] = [];
   const front: Placed[] = [];
-  for (const a of look.accessories) placeAccessory(kid, a, back, front);
+  for (const a of wearable(kid, look.accessories)) placeAccessory(kid, a, back, front);
 
   return (
     <View style={{ width: hero.w, height: hero.h }}>
@@ -169,9 +169,11 @@ function GarmentLayers({
   readonly color: number;
 }) {
   const [x, y, w, h] = garments[kid][garment];
-  const frames = 2 + (garment === 'shoes' ? shoePatterns.length : clothPatterns.length) - 1;
+  const patterns = garment === 'shoes' ? shoePatterns : clothPatterns;
+  // The sheet holds the shape, its shade, then a frame for each pattern after Plain.
+  const frames = 1 + patterns.length;
   const hex = clothColors[color]?.[1] ?? '';
-  const patternName = (garment === 'shoes' ? shoePatterns : clothPatterns)[pattern] ?? 'Plain';
+  const patternName = patterns[pattern] ?? 'Plain';
   if (!hex && pattern === 0) return null;
   const frame = (i: number, tint?: string, opacity?: number) => (
     <Crop
@@ -272,7 +274,7 @@ function placeAccessory(kid: Kid, index: number, back: Placed[], front: Placed[]
     w: number,
     extraTurn = 0,
     behind = false,
-  ) =>
+  ) => {
     (behind ? back : front).push({
       key: `${key}-${frame}`,
       drawn: accessory.sheet === 'drawn',
@@ -282,7 +284,8 @@ function placeAccessory(kid: Kid, index: number, back: Placed[], front: Placed[]
       w: w * d,
       turn: tilt + extraTurn,
     });
-  const at = (frame: number, [cx, cy]: readonly [number, number], w: number, turn = 0) =>
+  };
+  const at = (frame: number, [cx, cy]: readonly [number, number], w: number, turn = 0) => {
     front.push({
       key: `${key}-${frame}`,
       drawn: accessory.sheet === 'drawn',
@@ -292,12 +295,11 @@ function placeAccessory(kid: Kid, index: number, back: Placed[], front: Placed[]
       w,
       turn,
     });
+  };
 
   switch (accessory.name) {
     case 'Star clip':
-      // The girl's painting already wears it.
-      if (kid !== 'girl') onHead(0, -1.46, -0.58, 0.55);
-      return;
+      return onHead(0, -1.46, -0.58, 0.55);
     case 'Bow':
       return onHead(1, -1.46, -0.62, 0.9);
     case 'Headphones':
@@ -311,9 +313,7 @@ function placeAccessory(kid: Kid, index: number, back: Placed[], front: Placed[]
     case 'Glasses':
       return onHead(4, 0, 0.04, 1.85);
     case 'Star cap':
-      // The star-cap boy's painting already wears it.
-      if (kid !== 'boy2') onHead(5, -0.35, -1.08, 3.6, 7.6);
-      return;
+      return onHead(5, -0.35, -1.08, 3.6, 7.6);
     case 'Princess crown':
       return onHead(accessory.frame, -0.2, { girl: -1.4, boy: -1.58, boy2: -2.05 }[kid], 1.6);
     case 'Sparkly tiara':
@@ -338,5 +338,8 @@ function placeAccessory(kid: Kid, index: number, back: Placed[], front: Placed[]
       return at(accessory.frame, [collar[kid][0], collar[kid][1] + 0.18 * d], 1.0 * d);
     case 'Bow tie':
       return at(accessory.frame, [collar[kid][0], collar[kid][1] + 0.04 * d], 0.72 * d);
+    default:
+      // A new accessory needs a spot here.
+      return accessory satisfies never;
   }
 }

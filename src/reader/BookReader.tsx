@@ -25,6 +25,7 @@ import {
   type ReadingLevel,
 } from '@/stories/starter';
 import { themes } from '@/theme/themes';
+import { ChoiceChips } from '@/ui/ChoiceChips';
 import { Page } from '@/ui/Page';
 
 import type { Book } from './books';
@@ -334,38 +335,11 @@ function Cover({
 }
 
 /** A row of buttons that picks one value, for a grown-up setting. */
-function Choices<V extends string>({
-  label,
-  options,
-  value,
-  onChange,
-}: {
-  readonly label: string;
-  readonly options: readonly { readonly value: V; readonly text: string }[];
-  readonly value: V;
-  readonly onChange: (value: V) => void;
-}) {
+function Choices<V extends string>(props: Parameters<typeof ChoiceChips<V>>[0]) {
   return (
     <Stack gap="2">
-      <Text role="label">{label}</Text>
-      <Inline gap="2" wrap="wrap" accessibilityRole="radiogroup" accessibilityLabel={label}>
-        {options.map((option) => {
-          const selected = option.value === value;
-          return (
-            <Button
-              key={option.value}
-              tone="accent"
-              variant={selected ? 'solid' : 'soft'}
-              size="sm"
-              accessibilityRole="radio"
-              {...a11yState({ checked: selected })}
-              onPress={() => onChange(option.value)}
-            >
-              {option.text}
-            </Button>
-          );
-        })}
-      </Inline>
+      <Text role="label">{props.label}</Text>
+      <ChoiceChips {...props} />
     </Stack>
   );
 }

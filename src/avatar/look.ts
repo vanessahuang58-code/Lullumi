@@ -14,6 +14,7 @@ import {
   heroes,
   kidHair,
   kids,
+  paintedOn,
   shoePatterns,
   skinTones,
   type Kid,
@@ -59,15 +60,17 @@ export function startingLook(kid: Kid, companion = 0): LookValues {
   };
 }
 
+const girlStart = startingLook('girl');
+
 /** The child's character: saved on the device, shown in the builder and, later, in stories. */
 export class AvatarLook extends Entity implements LookValues {
   readonly id = 'avatar';
-  readonly kid: Kid = 'girl';
-  readonly skin: number = startingLook('girl').skin;
-  readonly eye: number = startingLook('girl').eye;
-  readonly freckles: number = 2;
-  readonly hairStyle: number = 0;
-  readonly hairColor: number = startingLook('girl').hairColor;
+  readonly kid: Kid = girlStart.kid;
+  readonly skin: number = girlStart.skin;
+  readonly eye: number = girlStart.eye;
+  readonly freckles: number = girlStart.freckles;
+  readonly hairStyle: number = girlStart.hairStyle;
+  readonly hairColor: number = girlStart.hairColor;
   readonly top: number = 0;
   readonly topColor: number = 0;
   readonly bottom: number = 0;
@@ -76,8 +79,6 @@ export class AvatarLook extends Entity implements LookValues {
   readonly shoeColor: number = 0;
   readonly accessories: readonly number[] = [];
   readonly companion: number = 0;
-  /** False until the child presses Done once. */
-  readonly made: boolean = false;
 
   static override key = 'AvatarLook';
 
@@ -106,11 +107,25 @@ export class AvatarLook extends Entity implements LookValues {
       bottomColor: pick(input.bottomColor, clothColors.length, 0),
       shoes: pick(input.shoes, shoePatterns.length, 0),
       shoeColor: pick(input.shoeColor, clothColors.length, 0),
-      accessories: wearOnePerPlace(worn),
+      accessories: wearable(kid, wearOnePerPlace(worn)),
       companion: pick(input.companion, companions.length, 0),
-      made: input.made === true,
     };
   }
+}
+
+/** Leaves out an accessory the kid's painting already wears. */
+export function wearable(kid: Kid, worn: readonly number[]): number[] {
+  return worn.filter((a) => accessories[a]?.name !== paintedOn[kid]);
+}
+
+/** Swaps in another kid, keeping every pick that still fits them. */
+export function switchKid(look: LookValues, kid: Kid): LookValues {
+  return {
+    ...look,
+    kid,
+    hairStyle: kidHair[kid],
+    accessories: wearable(kid, look.accessories),
+  };
 }
 
 /** Keeps the last accessory picked in each place. */
@@ -129,15 +144,14 @@ export function toggleAccessory(worn: readonly number[], a: number): number[] {
 const lookName = 'avatar';
 
 export const getAvatarLook = new Endpoint(
-  async () => ({ id: 'avatar', ...loadSaved<LookValues & { made: boolean }>(lookName) }),
+  async () => ({ id: 'avatar', ...loadSaved<LookValues>(lookName) }),
   { schema: AvatarLook, name: 'getAvatarLook' },
 );
 
 export const saveAvatarLook = new Endpoint(
   async (look: LookValues) => {
-    const values = { ...look, made: true };
-    save(lookName, values);
-    return { id: 'avatar', ...values };
+    save(lookName, look);
+    return { id: 'avatar', ...look };
   },
   { schema: AvatarLook, name: 'saveAvatarLook', sideEffect: true },
 );

@@ -32,7 +32,7 @@ export const months = [
   'Dec',
 ] as const;
 
-/** Lullumi is for ages 2 to 8: the birth years that fit, youngest first. */
+/** Birth years to pick from, youngest first: children turning 2 to 9 this year. */
 export function birthYears(today: Date): number[] {
   const year = today.getFullYear();
   return Array.from({ length: 8 }, (_, i) => year - 2 - i);
@@ -52,10 +52,20 @@ export function ageGroupFor(age: number): AgeGroup {
   return '8-9';
 }
 
+/** The story age group for a child, from their birth month and year. */
+export function ageGroupOn(
+  today: Date,
+  child: Pick<FamilyValues, 'birthMonth' | 'birthYear'>,
+): AgeGroup {
+  return ageGroupFor(ageOn(today, child.birthMonth, child.birthYear));
+}
+
 /**
  * What the grown-up tells Lullumi the first time: the child's first name,
  * birth month and year (never the day, to keep less about them), and what the
- * family wants from the app. Asked once; kept on this device only.
+ * family wants from the app. Asked once; kept on this device only. The
+ * reader keeps its own copy of the name and age group, which a grown-up can
+ * change later in the book settings.
  */
 export class FamilyProfile extends Entity {
   readonly id = 'family';

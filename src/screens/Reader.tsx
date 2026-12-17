@@ -1,40 +1,38 @@
-import { Button, Heading, Spinner, Stack, Text } from '@reactive/silk-native';
+import { Button, Heading, Stack, Text } from '@reactive/silk-native';
 import { Link, Stack as Screen, useLocalSearchParams } from 'expo-router';
 import { Suspense } from 'react';
-import { StyleSheet, View } from 'react-native';
 
 import { BookReader } from '@/reader/BookReader';
 import { findBook } from '@/reader/books';
 import { Page } from '@/ui/Page';
 import { useHydrated } from '@/ui/useHydrated';
+import { Waiting } from '@/ui/Waiting';
+
+function Opening() {
+  return (
+    <Waiting>
+      <Text role="bodySm" tone="secondary">
+        Opening the book…
+      </Text>
+    </Waiting>
+  );
+}
 
 /** Reads one book, named in the address (`?book=`), from its cover to goodnight. */
 export function Reader() {
   const params = useLocalSearchParams<{ book?: string }>();
   const hydrated = useHydrated();
   // The address and saved settings are only known once the page is running.
-  if (!hydrated) return <Waiting />;
+  if (!hydrated) return <Opening />;
   const book = findBook(params.book);
   if (!book) return <NoBook />;
   return (
     <>
       <Screen.Screen options={{ title: book.story.title }} />
-      <Suspense fallback={<Waiting />}>
+      <Suspense fallback={<Opening />}>
         <BookReader key={book.story.id} book={book} />
       </Suspense>
     </>
-  );
-}
-
-function Waiting() {
-  return (
-    // The layout check waits for this to go before it measures the page.
-    <View style={styles.waiting} testID="waiting">
-      <Spinner size="lg" />
-      <Text role="bodySm" tone="secondary">
-        Opening the book…
-      </Text>
-    </View>
   );
 }
 
@@ -58,7 +56,3 @@ function NoBook() {
     </Page>
   );
 }
-
-const styles = StyleSheet.create({
-  waiting: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 12 },
-});

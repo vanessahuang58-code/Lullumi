@@ -1,13 +1,14 @@
 import { describe, expect, it } from '@jest/globals';
 
-import { AvatarLook, startingLook, toggleAccessory, wearOnePerPlace } from './look';
-import { accessories } from './options';
+import { AvatarLook, startingLook, switchKid, toggleAccessory, wearOnePerPlace } from './look';
+import { accessories, kidHair } from './options';
 
 const named = (name: string) => accessories.findIndex((a) => a.name === name);
 const crown = named('Princess crown');
 const tiara = named('Sparkly tiara');
 const star = named('Star earrings');
 const hoop = named('Hoop earrings');
+const starClip = named('Star clip');
 
 describe('accessories', () => {
   it('wears one in each place, keeping the last picked', () => {
@@ -25,7 +26,7 @@ describe('accessories', () => {
 
 describe('AvatarLook.process', () => {
   it('keeps picks that name an option', () => {
-    const look = { ...startingLook('boy', 3), topColor: 4, accessories: [star], made: true };
+    const look = { ...startingLook('boy', 3), topColor: 4, accessories: [star] };
     expect(AvatarLook.process(look)).toEqual({ id: 'avatar', ...look });
   });
 
@@ -47,11 +48,28 @@ describe('AvatarLook.process', () => {
       top: 0,
       accessories: [crown],
       companion: 0,
-      made: false,
     });
+  });
+
+  it('leaves out what the painting already wears', () => {
+    expect(AvatarLook.process({ kid: 'girl', accessories: [starClip, star] }).accessories).toEqual([
+      star,
+    ]);
   });
 
   it('falls back to the girl for an unknown kid', () => {
     expect(AvatarLook.process({ kid: 'robot' as never }).kid).toBe('girl');
+  });
+});
+
+describe('switchKid', () => {
+  it('keeps colours and outfit, and takes the new kid hair and painted accessories into account', () => {
+    const look = { ...startingLook('boy'), skin: 9, topColor: 4, accessories: [starClip, star] };
+    expect(switchKid(look, 'girl')).toEqual({
+      ...look,
+      kid: 'girl',
+      hairStyle: kidHair.girl,
+      accessories: [star],
+    });
   });
 });

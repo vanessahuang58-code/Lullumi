@@ -181,7 +181,7 @@ export interface Accessory {
   readonly frame: number;
   readonly thumb?: string;
 }
-export const accessories: readonly Accessory[] = [
+export const accessories = [
   { name: 'Princess crown', place: 'head', sheet: 'drawn', frame: 0 },
   { name: 'Star clip', place: 'clip', sheet: 'painted', frame: 0, thumb: 'mg1' },
   { name: 'Bow', place: 'clip', sheet: 'painted', frame: 1, thumb: 'mg2' },
@@ -200,21 +200,25 @@ export const accessories: readonly Accessory[] = [
   { name: 'Star necklace', place: 'neck', sheet: 'drawn', frame: 10 },
   { name: 'Bow tie', place: 'neck', sheet: 'drawn', frame: 11 },
   { name: 'Little purse', place: 'bag', sheet: 'painted', frame: 3, thumb: 'mg4' },
-];
+] as const satisfies readonly Accessory[];
+export type AccessoryName = (typeof accessories)[number]['name'];
 
-/** The accessories each kid starts with, by index in `accessories`. */
-export const kidAccessories: Readonly<Record<Kid, readonly number[]>> = {
-  girl: [],
-  boy: [],
-  boy2: [],
+/** An accessory a kid's painting already wears, so it isn't offered to them. */
+export const paintedOn: Readonly<Record<Kid, AccessoryName | undefined>> = {
+  girl: 'Star clip',
+  boy: undefined,
+  boy2: 'Star cap',
 };
+
+/** The painted companions, each cut into parts that move. */
+export type PaintedPet = 'cat' | 'bunny' | 'fox' | 'pup' | 'moth' | 'wolf';
 
 /** Companions: painted friends, then newer friends drawn until their paintings are made. */
 export interface Companion {
   readonly name: string;
   readonly kind: string;
   /** The painted friend's parts, or the frame of a drawn friend. */
-  readonly art: { readonly painted: string } | { readonly drawn: number };
+  readonly art: { readonly painted: PaintedPet } | { readonly drawn: number };
   readonly thumb?: string;
 }
 export const companions: readonly Companion[] = [

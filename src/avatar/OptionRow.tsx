@@ -2,16 +2,7 @@ import { a11yState, Pressable, Text } from '@reactive/silk-native';
 import { useState, type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 
-/** Ink and paper of the builder's parchment card. */
-export const parchment = {
-  paper: '#F4E2C2',
-  edge: 'rgba(140, 96, 48, 0.45)',
-  rule: 'rgba(150, 110, 60, 0.28)',
-  ink: '#2E2440',
-  accent: '#6E55B8',
-  picked: '#8D6FD1',
-  cell: 'rgba(236, 214, 176, 0.7)',
-} as const;
+import { storybook } from '@/theme/palette';
 
 export interface Option {
   readonly label: string;
@@ -31,7 +22,6 @@ export function OptionRow({
   picked,
   onPick,
   size,
-  allowNone = false,
   isOn = (index) => index === picked,
   sub,
   arrowsPick = true,
@@ -42,8 +32,6 @@ export function OptionRow({
   readonly picked: number;
   readonly onPick: (index: number) => void;
   readonly size: { readonly w: number; readonly h: number };
-  /** Pressing the picked choice again unpicks it. */
-  readonly allowNone?: boolean;
   /** Which choices show as picked, for rows where several can be. */
   readonly isOn?: (index: number) => boolean;
   /** What the row says is picked, in place of the picked name and count. */
@@ -101,7 +89,7 @@ export function OptionRow({
                 accessibilityRole="radio"
                 accessibilityLabel={option.label}
                 {...a11yState({ checked: on })}
-                onPress={() => onPick(on && allowNone ? -1 : index)}
+                onPress={() => onPick(index)}
                 style={[
                   styles.choice,
                   {
@@ -148,7 +136,7 @@ function Arrow({
 const styles = StyleSheet.create({
   row: {
     borderTopWidth: 1.5,
-    borderTopColor: parchment.rule,
+    borderTopColor: storybook.rule,
     paddingTop: 6,
     paddingBottom: 4,
     gap: 2,
@@ -160,33 +148,33 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
     flexWrap: 'wrap',
   },
-  title: { color: parchment.ink, fontSize: 17, fontWeight: '700' },
-  sub: { color: parchment.accent, fontWeight: '600' },
+  title: { color: storybook.ink, fontSize: 17, fontWeight: '700' },
+  sub: { color: storybook.accent, fontWeight: '600' },
   choices: { flexDirection: 'row', alignItems: 'center' },
   window: { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center' },
   choice: { overflow: 'hidden', alignItems: 'center', justifyContent: 'center' },
   cell: {
     borderWidth: 2,
-    borderColor: 'rgba(150, 110, 60, 0.35)',
-    backgroundColor: parchment.cell,
+    borderColor: storybook.cellEdge,
+    backgroundColor: storybook.cell,
   },
   cellOn: {
     borderWidth: 3,
-    borderColor: parchment.picked,
-    backgroundColor: 'rgba(170, 140, 235, 0.28)',
-    boxShadow: '0 0 8px rgba(141, 111, 209, 0.6)',
+    borderColor: storybook.picked,
+    backgroundColor: storybook.pickedWash,
+    boxShadow: `0 0 8px ${storybook.pickedGlow}`,
   },
-  dot: { borderWidth: 2, borderColor: 'rgba(80, 55, 30, 0.55)' },
+  dot: { borderWidth: 2, borderColor: storybook.swatchEdge },
   dotOn: {
     borderWidth: 3,
-    borderColor: parchment.picked,
-    boxShadow: `0 0 0 3px #FFF4DC, 0 0 10px rgba(141, 111, 209, 0.7)`,
+    borderColor: storybook.picked,
+    boxShadow: `0 0 0 3px ${storybook.swatchRing}, 0 0 10px ${storybook.pickedGlow}`,
   },
   arrow: { width: 32, height: 44, alignItems: 'center', justifyContent: 'center' },
   chevron: {
     width: 13,
     height: 13,
-    borderColor: parchment.accent,
+    borderColor: storybook.accent,
     borderLeftWidth: 3.5,
     borderBottomWidth: 3.5,
     borderRadius: 2,
