@@ -355,6 +355,7 @@ import puzzlePieceWhoDidntFit from './puzzle-piece-who-didnt-fit';
 import quietFoxKnowsWhereTheAcornIs from './quiet-fox-knows-where-the-acorn-is';
 import raceCarThatLovedTheSlowLane from './race-car-that-loved-the-slow-lane';
 import rainbowMicrophone from './rainbow-microphone';
+import rainbowReefRescueCrew from './rainbow-reef-rescue-crew';
 import rainbowWhoLostHerColors from './rainbow-who-lost-her-colors';
 import rainyDayPuddleParade from './rainy-day-puddle-parade';
 import rainyDayRestaurant from './rainy-day-restaurant';
@@ -362,7 +363,6 @@ import rakhiThatRolledAway from './rakhi-that-rolled-away';
 import rapunzelAndTheCometTower from './rapunzel-and-the-comet-tower';
 import recessOnTheMoon from './recess-on-the-moon';
 import reindeerAfraidOfHeights from './reindeer-afraid-of-heights';
-import rescueRangersRainbowReef from './rescue-rangers-rainbow-reef';
 import retiredCircusWalrus from './retired-circus-walrus';
 import riceCakeWhoLearnedToBounce from './rice-cake-who-learned-to-bounce';
 import roadThatWentEveryWay from './road-that-went-every-way';
@@ -920,7 +920,7 @@ export const starterStories: readonly StarterStory[] = [
   captainKindlyAndTheKittenExpress,
   heroWhoHelpedQuietly,
   spiderWhoKnittedABridge,
-  rescueRangersRainbowReef,
+  rainbowReefRescueCrew,
   lifeguardSeals,
   dollhouseWhereEveryRoomWasAWorld,
   craftBoxKitten,

@@ -93,7 +93,7 @@ const step6: PageTexts = [
   'Carrot gets to play the drums on the water glass with a spoon. Ting, ting, TONG! Ting, ting, TONG! “What on earth is that racket?” calls Dad from the kitchen. Carrot has never been happier in its whole crunchy life.',
   'With the magnifying glass, {name} spots Pea hiding under the rim of the plate, and rolls it gently, gently back to the other peas. Together, the peas sing a very small song, very slightly out of tune, and nobody minds at all.',
   'After the party, a new note appears under the salt shaker: “Best. Dinner. Ever.” Every vegetable has signed it. Broccoli’s name, with all its titles and two et ceteras, takes up three whole lines and part of a fourth.',
-  'Then pudding arrives, wobbly and pink, with a cherry on top. {name} picks up a spoon. And under the pudding bowl, there’s one more folded note. “Dear {name},” it says, in rather wobbly writing. “The Pudding would like a word.”',
+  'Then pudding arrives, wobbly and pink, with a cherry on top. {name} slides the bowl gently aside, just in case. And under the pudding bowl, there’s one more folded note. “Dear {name},” it says, in rather wobbly writing. “The Pudding would like a word.”',
 ];
 
 export default {

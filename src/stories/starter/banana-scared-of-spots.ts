@@ -43,7 +43,7 @@ const step3: PageTexts = [
   'My peel drooped. My lip wobbled. {name} said, “Let’s take a big banana breath. In through your nose… and out, long and curvy.”',
   'So I did. Then {name} told me something. “Brown spots are called sugar spots. They mean a banana is getting sweeter.”',
   'Sweeter? Me? “Bakers love spotty bananas best,” said {name}. “And Gran’s birthday party needs a banana bread.”',
-  'When the banana bread came out of the oven, {name} lifted me on top, right in the middle. I’ve always wanted to be a cake. Close enough!',
+  'When the banana bread came out of the oven, {name} lifted me on top, right in the middle. The other bananas went into the batter. Not me. I’ve always wanted to be a cake. Close enough!',
   'At Gran’s party, everyone said it was the best banana bread they had ever seen. Then they looked at me and said, “Ooooh.”',
   'So now I count my spots in the spoon every morning. Forty-seven! I’m waiting for forty-eight. The apples think I’ve gone bananas.',
 ];
@@ -59,7 +59,7 @@ const step4: PageTexts = [
   'My peel drooped. My lip wobbled. {name} sat right down on the kitchen floor. “Let’s take a big banana breath,” said {name}. “In through your nose… and out, long and curvy.”',
   'So I did. Twice. Then {name} told me something nobody had ever told me. “Brown spots are called sugar spots. They mean a banana is getting sweeter.”',
   'Sweeter? Me? I had never been sweet in my life. “Bakers love spotty bananas the very best,” said {name}. “And it’s Gran’s birthday party today.”',
-  'When the banana bread came out of the oven, warm and golden, {name} lifted me on top, right in the middle, like a crown. I have always wanted to be a cake. Close enough!',
+  'When the banana bread came out of the oven, warm and golden, {name} lifted me on top, right in the middle, like a crown. The other bananas went into the batter. Not me. I have always wanted to be a cake. Close enough!',
   'At Gran’s party, everyone said it was the best banana bread they had ever seen. Then they looked at me, spots and all, and said, “Ooooh.” I let them.',
   'So now I count my spots in the spoon every morning. Forty-seven! I’m waiting for forty-eight. The apples think I’ve gone completely bananas. The pear still says nothing.',
 ];
@@ -75,7 +75,7 @@ const step5: PageTexts = [
   'My peel drooped. My lip wobbled. {name} sat right down on the kitchen floor beside me. “Let’s take a big banana breath,” said {name}. “In through your nose… and out, long and curvy, like you.”',
   'So I did. Twice. It helped a little. Then {name} told me something nobody had ever told me. “Brown spots are called sugar spots. They mean a banana is getting sweeter.”',
   'Sweeter? Me? I had never been sweet a day in my life. “Bakers love spotty bananas the very best,” said {name}. “And guess what? It’s Gran’s birthday party today.”',
-  'When the banana bread came out of the oven, warm and golden and smelling like heaven, {name} lifted me on top, right in the middle, like a crown. I have always wanted to be a cake. Close enough!',
+  'When the banana bread came out of the oven, warm and golden and smelling like heaven, {name} lifted me on top, right in the middle, like a crown. The other bananas went into the batter. Not me. I have always wanted to be a cake. Close enough!',
   'At Gran’s party, everyone said it was the best banana bread they had ever seen. Then they looked at me, spots and all, and said, “Ooooh.” I let them look as long as they liked.',
   'So now I count my spots in the spoon every morning. Forty-seven! I’m waiting for forty-eight. The apples think I’ve gone completely bananas. The pear still says nothing, but I think it’s impressed.',
 ];
@@ -91,7 +91,7 @@ const step6: PageTexts = [
   'My peel drooped. My lip wobbled. {name} sat right down on the cold kitchen floor beside me. “Let’s take a big banana breath,” said {name}. “In through your nose… and out, long and curvy, just like you.”',
   'So I did. Twice. It helped a little, which was annoying, because I was enjoying being dramatic. Then {name} told me something nobody had ever told me. “Brown spots are called sugar spots. They mean a banana is getting sweeter.”',
   'Sweeter? Me? I had never been sweet a single day in my life. Ask the pear. “Bakers love spotty bananas the very best,” said {name}. “And guess what? It’s Gran’s birthday party today.”',
-  'When the banana bread came out of the oven, warm and golden and smelling like a hug, {name} lifted me on top, right in the middle, like a crown on a king. I have always wanted to be a cake. Close enough!',
+  'When the banana bread came out of the oven, warm and golden and smelling like a hug, {name} lifted me on top, right in the middle, like a crown on a king. The other bananas went into the batter. Not me. I have always wanted to be a cake. Close enough!',
   'At Gran’s party, everyone said it was the best banana bread they had ever seen in their whole lives. Then they looked at me, spots and all, and said, “Ooooh.” I let them look for as long as they liked. I’m generous like that.',
   'So now I count my spots in the spoon every morning. Forty-seven! I’m waiting for forty-eight. The apples think I’ve gone completely bananas, which is rude but technically true. The pear still says nothing, but I think it’s impressed.',
 ];

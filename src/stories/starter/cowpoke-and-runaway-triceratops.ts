@@ -18,7 +18,7 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'On Big Sky Dino Ranch, baby Trix chases anything that flaps.',
+  'On Big Sky Ranch, baby Trix chases anything that flaps.',
   'A butterfly flutters by. Trix chases it, all the way out the gate!',
   'Roll call! Cowpoke {name}, Lumi and Tumbleweed the raptor. Saddle up!',
   'They follow round, three-toed tracks. Tumbleweed sneezes at the dust. ACHOO!',
@@ -34,7 +34,7 @@ const step2: PageTexts = [
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
 const step3: PageTexts = [
-  'On Big Sky Dino Ranch, baby Trix the triceratops chases anything that flaps: laundry, flags, even Lumi’s fluffy tail.',
+  'On Big Sky Ranch, baby Trix the triceratops chases anything that flaps: laundry, flags, even Lumi’s fluffy tail.',
   'One morning, a butterfly flutters by. Trix chases it out the gate, toward Thunder Canyon. Gran Peaches rings the bell. Ding, ding!',
   'Roll call! Cowpoke {name}, with a map and a harmonica! Lumi, with a sniffy nose and a spyglass! Tumbleweed the raptor, with fast legs! Saddle up, partners!',
   'They follow little round, three-toed tracks past a nibbled fern. But Tumbleweed is sneezy around dust. ACHOO! ACHOO!',
@@ -50,7 +50,7 @@ const step3: PageTexts = [
 
 /** Ages 4-5 challenging, ages 6-7 harder and ages 8-9 simple. */
 const step4: PageTexts = [
-  'On Big Sky Dino Ranch, baby Trix the triceratops chases anything that flaps. Laundry on the line? Chase it! Flags on the fence? Chase it! Lumi’s fluffy tail? Definitely chase it!',
+  'On Big Sky Ranch, baby Trix the triceratops chases anything that flaps. Laundry on the line? Chase it! Flags on the fence? Chase it! Lumi’s fluffy tail? Definitely chase it!',
   'One morning, a yellow butterfly flutters past. Trix chases it right out the gate and away toward Thunder Canyon. Gran Peaches, the ranch boss, rings the big bell. Ding, ding! “Trix is missing!”',
   'Roll call! Cowpoke {name}, with a trail map and a harmonica! Lumi, with a sniffy nose and a spyglass! Tumbleweed the raptor, with very fast legs! Saddle up, partners! No dino too small!',
   'They follow little round, three-toed tracks in the red dust, past a fern with one bite out of it. But Tumbleweed is very sneezy around dust. ACHOO! ACHOO! “Sorry,” he sniffs.',
@@ -66,7 +66,7 @@ const step4: PageTexts = [
 
 /** Ages 6-7 challenging and ages 8-9 harder. */
 const step5: PageTexts = [
-  'On Big Sky Dino Ranch, baby Trix the triceratops chases anything that flaps. Laundry on the line? Chase it! Flags on the fence? Chase it! Lumi’s fluffy tail? Definitely, absolutely chase it, every single day!',
+  'On Big Sky Ranch, baby Trix the triceratops chases anything that flaps. Laundry on the line? Chase it! Flags on the fence? Chase it! Lumi’s fluffy tail? Definitely, absolutely chase it, every single day!',
   'One morning, a yellow butterfly flutters past the barn. Trix chases it right out the open gate and away toward Thunder Canyon. Gran Peaches, the ranch boss, rings the big brass bell. Ding, ding! “Trix is missing!”',
   'Roll call! Cowpoke {name}, with a trail map and a harmonica! Lumi, with a sniffy nose and a spyglass! Tumbleweed the raptor, with very fast legs and a very fancy scarf! Saddle up, partners! No dino too small!',
   'They follow little round, three-toed tracks in the red dust, past a fern with one bite out of it. But Tumbleweed is very sneezy around dust, and a ranch is mostly dust. ACHOO! ACHOO! “Sorry,” he sniffs.',
@@ -82,7 +82,7 @@ const step5: PageTexts = [
 
 /** Ages 8-9 challenging. */
 const step6: PageTexts = [
-  'On Big Sky Dino Ranch, baby Trix the triceratops chases anything that flaps. Laundry on the line? Chase it! Flags on the fence? Chase it! Lumi’s fluffy tail? Definitely, absolutely chase it, every single day, usually before breakfast.',
+  'On Big Sky Ranch, baby Trix the triceratops chases anything that flaps. Laundry on the line? Chase it! Flags on the fence? Chase it! Lumi’s fluffy tail? Definitely, absolutely chase it, every single day, usually before breakfast.',
   'One morning, a yellow butterfly flutters past the red barn. Trix chases it right out the open gate, across the cactus field, and away toward Thunder Canyon. Gran Peaches, the ranch boss, rings the big brass bell. Ding, ding, ding! “Trix is missing!”',
   'Roll call! Cowpoke {name}, with a trail map and a harmonica! Lumi, with a sniffy nose and a spyglass! Tumbleweed the raptor, with very fast legs and a very fancy polka-dot scarf! Saddle up, partners! No job too big, and no dino too small!',
   'They follow little round, three-toed tracks in the red dust, past a fern with one tiny bite out of it. A clue! But Tumbleweed is very sneezy around dust, and a ranch is mostly dust. ACHOO! ACHOO! “Sorry,” he sniffs, wiping his snout on his scarf.',

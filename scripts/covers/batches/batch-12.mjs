@@ -97,7 +97,7 @@ export default {
     ],
     props: ['leaves'],
   },
-  'rescue-rangers-rainbow-reef': {
+  'rainbow-reef-rescue-crew': {
     sky: 'under',
     ground: 'seabed',
     subjects: [

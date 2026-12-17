@@ -75,7 +75,7 @@ const step5: PageTexts = [
   'Tikoni, at the balcony door, feels the wind before anyone. “Sorry,” she whispers, “so very sorry, but it always comes from the sea side. It just tickled all three of my corners.”',
   '{name} looks at Tikoni: a flat bottom that sits steady, a pointy top that does not wobble at all. Wind slides around a point, just the way water slides around the front of a boat.',
   'But Tikoni trembles, and her crust goes pale. So {name} kneels close. “Touch each corner,” {name} says softly. “One for crisp. One for warm. One for brave.” Tikoni touches all three.',
-  'Tikoni stands in front of each diya, point to the sea, and the wind slides gently by. {name} strikes the last match, then lights each wick from the one before. One, then two, then nine. The whole balcony glows.',
+  'Tikoni stands in front of each diya, point to the sea, and the wind slides gently by. Aaji strikes the last match and lights each wick from the one before, while {name} counts. One, then two, then nine. The whole balcony glows.',
   'Fireworks bloom like flowers over the sea. Neighbors climb the stairs with boxes of sweets to share, and Mr. Fernandes from downstairs lights one very small sparkler. “That is enough excitement for one year,” he says.',
   'Nobody eats Tikoni; you never eat a friend. Jalebi Ji, unstuck at last, makes room in the middle of the plate. “Only because the edge is drafty,” she sniffs. Small and pointy can be brave, {name}. So can you.',
 ];
@@ -91,7 +91,7 @@ const step6: PageTexts = [
   'Tikoni, way over at the balcony door, feels the wind before anyone else. “Sorry,” she whispers, “so very sorry to bother you, but it always comes from the sea side. It just tickled all three of my corners.”',
   '{name} looks at Tikoni, really looks: a flat bottom that sits steady, a pointy top that does not wobble at all. Wind does not push a point over. It slides around it, just the way water slides around the front of a boat.',
   'But Tikoni trembles, and her crust goes pale as flour. So {name} kneels close. “When you feel too small, touch each corner,” {name} says softly. “One for crisp. One for warm. One for brave.” Tikoni touches all three, slowly.',
-  'Tikoni stands in front of each diya, point to the sea, and the wind slides gently by on either side. {name} strikes the very last match, then lights each wick from the one before. One, then two, then nine. The whole balcony glows.',
+  'Tikoni stands in front of each diya, point to the sea, and the wind slides gently by on either side. Aaji strikes the very last match and lights each wick from the one before, while {name} counts out loud. One, then two, then nine. The whole balcony glows.',
   'Fireworks bloom like flowers over the sea, and the city glitters back. Neighbors climb the stairs with boxes of sweets to share, and Mr. Fernandes from downstairs lights one very small sparkler. “That is enough excitement for one year,” he says.',
   'Nobody eats Tikoni; you never eat a friend. Jalebi Ji, unstuck at last, makes room in the middle of the plate. “Only because the edge is drafty,” she sniffs. Small and pointy can be brave, {name}. Tikoni knows it now. So do you.',
 ];

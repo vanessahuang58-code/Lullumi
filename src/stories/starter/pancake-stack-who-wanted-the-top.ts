@@ -45,7 +45,7 @@ const step3: PageTexts = [
   'TIMBER! Pancakes fly! One lands on the jukebox. One lands on a stool. One lands on the head of a man reading the newspaper.',
   '{name} gathers up the pancakes and looks at the butter. One pat, five pancakes. So {name} cuts it into five little butter hats.',
   'Then {name} lays the pancakes out like a staircase, each one leaning on the next. Now every pancake is on top, with its own butter hat!',
-  '“Order up!” calls Hal. A new pumpkin pancake lands. “Where do I go?” Everyone shouts, “ON TOP!” The newspaper man says, “Coffee, please.”',
+  '“Order up!” calls Hal. A new pumpkin pancake lands. “Where do I go?” Everyone shouts, “ON TOP!” The newspaper man says, “Coffee, please. Just coffee.” At Hal’s diner, a pancake that can talk is for stacking, never for eating.',
 ];
 
 /** Ages 4-5 challenging, ages 6-7 harder and ages 8-9 simple. */
@@ -61,7 +61,7 @@ const step4: PageTexts = [
   'TIMBER! Pancakes fly through the diner! One lands on the jukebox. One lands on a spinning stool. And one lands, flop, right on the head of the man reading the newspaper.',
   '{name} gathers up all the pancakes and looks at the little pat of butter. One butter hat, five pancakes. No wonder! So {name} cuts the butter into five tiny butter hats.',
   'Then {name} lays the pancakes out in a fan, like a staircase, each one leaning on the next. Now every single pancake is on top, wearing its own butter hat. And everyone holds someone up.',
-  '“Order up!” calls Hal. A brand-new pumpkin pancake lands. “Um, where do I go?” Everyone shouts, “ON TOP!” And the newspaper man, still wearing his pancake, says, “Coffee, please.”',
+  '“Order up!” calls Hal. A brand-new pumpkin pancake lands. “Um, where do I go?” Everyone shouts, “ON TOP!” And the newspaper man, still wearing his pancake, says, “Coffee, please. Just coffee.” At Hal’s diner, a pancake that can talk is for stacking, never for eating.',
 ];
 
 /** Ages 6-7 challenging and ages 8-9 harder. */
@@ -77,7 +77,7 @@ const step5: PageTexts = [
   'TIMBER! Pancakes fly through the whole diner! One lands on the jukebox. One lands on a spinning stool and goes round and round. And one lands, flop, right on the head of the man reading the newspaper.',
   '{name} gathers up all the pancakes and looks at the little pat of butter. One butter hat, five pancakes. No wonder everybody wanted the top! So {name} cuts the butter into five tiny butter hats.',
   'Then {name} lays the pancakes out in a fan, like a staircase, each one leaning on the next. Now every single pancake is on top, wearing its own butter hat. And every pancake holds someone else up.',
-  '“Order up!” calls Hal. A brand-new pumpkin pancake lands on the plate. “Um, where do I go?” Everyone shouts, “ON TOP!” And the newspaper man, still wearing his pancake like a beret, says, “Coffee, please.”',
+  '“Order up!” calls Hal. A brand-new pumpkin pancake lands on the plate. “Um, where do I go?” Everyone shouts, “ON TOP!” And the newspaper man, still wearing his pancake like a beret, says, “Coffee, please. Just coffee.” At Hal’s diner, a pancake that can talk is for stacking, never for eating.',
 ];
 
 /** Ages 8-9 challenging. */
@@ -93,7 +93,7 @@ const step6: PageTexts = [
   'TIMBER! Pancakes fly through the whole diner! One lands on the jukebox, which skips. One lands on a spinning stool and goes round and round. And one lands, flop, right on the head of the man reading the newspaper.',
   '{name} gathers up all the pancakes, one by one, and looks hard at the little pat of butter. One butter hat, five pancakes. No wonder everybody wanted the top! So {name} cuts the butter into five tiny butter hats.',
   'Then {name} lays the pancakes out in a fan, like a staircase, each one leaning on the next. Now every single pancake is on top, wearing its very own butter hat. And every pancake is holding someone else up, too.',
-  '“Order up!” calls Hal, ringing the bell. A brand-new pumpkin pancake lands on the plate. “Um, where do I go?” Everyone shouts, “ON TOP!” And the newspaper man, still wearing his pancake like a beret, says, “Coffee, please.”',
+  '“Order up!” calls Hal, ringing the bell. A brand-new pumpkin pancake lands on the plate. “Um, where do I go?” Everyone shouts, “ON TOP!” And the newspaper man, still wearing his pancake like a beret, says, “Coffee, please. Just coffee.” At Hal’s diner, a pancake that can talk is for stacking, never for eating.',
 ];
 
 export default {

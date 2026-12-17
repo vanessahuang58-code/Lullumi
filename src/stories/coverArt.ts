@@ -354,6 +354,7 @@ import coverPuzzlePieceWhoDidntFit from '@/assets/covers/puzzle-piece-who-didnt-
 import coverQuietFoxKnowsWhereTheAcornIs from '@/assets/covers/quiet-fox-knows-where-the-acorn-is.webp';
 import coverRaceCarThatLovedTheSlowLane from '@/assets/covers/race-car-that-loved-the-slow-lane.webp';
 import coverRainbowMicrophone from '@/assets/covers/rainbow-microphone.webp';
+import coverRainbowReefRescueCrew from '@/assets/covers/rainbow-reef-rescue-crew.webp';
 import coverRainbowWhoLostHerColors from '@/assets/covers/rainbow-who-lost-her-colors.webp';
 import coverRainyDayPuddleParade from '@/assets/covers/rainy-day-puddle-parade.webp';
 import coverRainyDayRestaurant from '@/assets/covers/rainy-day-restaurant.webp';
@@ -361,7 +362,6 @@ import coverRakhiThatRolledAway from '@/assets/covers/rakhi-that-rolled-away.web
 import coverRapunzelAndTheCometTower from '@/assets/covers/rapunzel-and-the-comet-tower.webp';
 import coverRecessOnTheMoon from '@/assets/covers/recess-on-the-moon.webp';
 import coverReindeerAfraidOfHeights from '@/assets/covers/reindeer-afraid-of-heights.webp';
-import coverRescueRangersRainbowReef from '@/assets/covers/rescue-rangers-rainbow-reef.webp';
 import coverRetiredCircusWalrus from '@/assets/covers/retired-circus-walrus.webp';
 import coverRiceCakeWhoLearnedToBounce from '@/assets/covers/rice-cake-who-learned-to-bounce.webp';
 import coverRoadThatWentEveryWay from '@/assets/covers/road-that-went-every-way.webp';
@@ -865,6 +865,7 @@ export const coverArt: Readonly<Record<string, number>> = {
   'quiet-fox-knows-where-the-acorn-is': coverQuietFoxKnowsWhereTheAcornIs,
   'race-car-that-loved-the-slow-lane': coverRaceCarThatLovedTheSlowLane,
   'rainbow-microphone': coverRainbowMicrophone,
+  'rainbow-reef-rescue-crew': coverRainbowReefRescueCrew,
   'rainbow-who-lost-her-colors': coverRainbowWhoLostHerColors,
   'rainy-day-puddle-parade': coverRainyDayPuddleParade,
   'rainy-day-restaurant': coverRainyDayRestaurant,
@@ -872,7 +873,6 @@ export const coverArt: Readonly<Record<string, number>> = {
   'rapunzel-and-the-comet-tower': coverRapunzelAndTheCometTower,
   'recess-on-the-moon': coverRecessOnTheMoon,
   'reindeer-afraid-of-heights': coverReindeerAfraidOfHeights,
-  'rescue-rangers-rainbow-reef': coverRescueRangersRainbowReef,
   'retired-circus-walrus': coverRetiredCircusWalrus,
   'rice-cake-who-learned-to-bounce': coverRiceCakeWhoLearnedToBounce,
   'road-that-went-every-way': coverRoadThatWentEveryWay,
