@@ -1,10 +1,10 @@
 import { describe, expect, it, jest } from '@jest/globals';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 
 import { shelfList, shelfNames, shelfOf, stories } from '@/stories/catalog';
 import { ThemeRoot } from '@/theme/ThemeRoot';
 
-import { Library } from './Library';
+import { Library, storyCount } from './Library';
 
 const mockParams: { mood?: string } = {};
 const mockSetParams = jest.fn();
@@ -41,9 +41,25 @@ describe('Library', () => {
     for (const name of shown) {
       const row = stories.filter((story) => shelfOf(story) === name);
       expect(screen.getByRole('heading', { level: 2, name: shelfNames[name] })).toBeTruthy();
-      const count = row.length === 1 ? '1 story' : `${row.length} stories`;
-      expect(screen.getByLabelText(`${shelfNames[name]}, ${count}`)).toBeTruthy();
+      expect(screen.getByLabelText(`${shelfNames[name]}, ${storyCount(row.length)}`)).toBeTruthy();
     }
+  });
+
+  it.each([
+    ['birthday-cake-that-ran-away', 'Lullumi Favorites'],
+    ['week-of-a-hundred-pancakes', 'Celebrations Around the World'],
+  ])('puts %s on the %s row', (id, shelf) => {
+    renderLibrary();
+    const story = stories.find((s) => s.id === id);
+    expect(story).toBeDefined();
+    const row = screen.getByLabelText(new RegExp(`^${shelf}, \\d+ stories$`));
+    expect(within(row).getByRole('img', { name: `Cover of ${story?.title}` })).toBeTruthy();
+  });
+
+  it('counts one story as "1 story"', () => {
+    expect(storyCount(1)).toBe('1 story');
+    expect(storyCount(0)).toBe('0 stories');
+    expect(storyCount(12)).toBe('12 stories');
   });
 
   it.each(stories.map((story) => [story.id, story.blurb] as const))(

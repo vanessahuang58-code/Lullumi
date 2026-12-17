@@ -112,6 +112,6 @@ const styles = StyleSheet.create({
 });
 
 /** "1 story" or "12 stories". */
-function storyCount(count: number): string {
+export function storyCount(count: number): string {
   return count === 1 ? '1 story' : `${count} stories`;
 }
