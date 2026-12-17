@@ -145,7 +145,8 @@ export default {
   },
   blurb:
     'The mice of Crumb Hollow all agree the snoring lion needs a bell. Who will bell him? “Not me!” “Not me!” “Not me!” Only tiny, hiccupy Pindrop says “I will”, and {name} goes too, straight up the hill to the lion who is absolutely NOT ticklish.',
-  lesson: 'Be kind to everyone, because even the littlest friend can be the biggest help, and doing is braver than just saying.',
+  lesson:
+    'Be kind to everyone, because even the littlest friend can be the biggest help, and doing is braver than just saying.',
   artStyle:
     'Soft, glowing night-time gouache with chalky pastel highlights, on a moon meadow where the grass glows faintly silver and the sky is deep plum and navy dotted with drifting stars. Crumb Hollow is a cosy mouse village tucked into the silvery roots of a huge moon-tree: acorn-cup mugs on root shelves, cheese on a bottle-top plate, round doors with leaf curtains. Barnabus Bristlebrow is an enormous, soft-bellied golden lion with two very bushy brown eyebrows like hedges and a big round mane stuffed with white dandelion fluff that puffs out in little clouds when he snores; later he wears a small silver bell tied into his mane with a red knitted ribbon. Pindrop Tuck is the tiniest grey mouse, the size of an acorn cup, with huge pink ears and tiny hiccup bubbles (“hic!”) drawn above her head when she is scared. Elder Mabel Cheddarwick is a plump, white-whiskered mouse in a lilac shawl holding a walnut-shell hammer. Wimsey Quillwhisker is a brown mouse always holding two knitting needles and a half-knitted snail sock. Osric Snibb is a skinny tan mouse with a big twitchy pink nose and dandelion fluff stuck to him. The star-catchers’ net is a big loose net of glowing silver rope strung between two crooked poles. Quiet, warm and funny, getting darker and stiller toward the end.',
   scenes: [
