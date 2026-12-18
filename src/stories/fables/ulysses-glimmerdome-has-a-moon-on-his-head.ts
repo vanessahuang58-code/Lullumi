@@ -175,7 +175,11 @@ export default {
       ask: 'What should {name} use to clean the lamp: a soft sock, or a fluffy feather?',
       options: [
         { icon: '🧦', label: 'A soft sock', line: '{name} picks up a soft, clean sock.' },
-        { icon: '🪶', label: 'A fluffy feather', line: '{name} picks up a fluffy seagull feather.' },
+        {
+          icon: '🪶',
+          label: 'A fluffy feather',
+          line: '{name} picks up a fluffy seagull feather.',
+        },
       ],
     },
   ],
