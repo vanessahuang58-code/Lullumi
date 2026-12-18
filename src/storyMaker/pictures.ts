@@ -2,8 +2,9 @@ import type { Habitat } from './ingredients';
 import { madePictures, type PictureKey } from './madePictures';
 
 /**
- * The picture for a story's kind of place and time of day. A saved story is
- * read back unchecked, so a place with no picture shows the anywhere one.
+ * The picture for a story's kind of place and time of day. Every Habitat has
+ * one; the anywhere fallback guards saved stories, which are read back
+ * unchecked and could hold a place from an older or newer app.
  */
 export function pictureFor(place: Habitat | undefined, time: 'day' | 'night'): number {
   const key: PictureKey = `${place ?? 'anywhere'}-${time}`;
