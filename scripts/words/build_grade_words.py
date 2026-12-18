@@ -44,7 +44,9 @@ NOT_A_BASE = set(
 # Word parts that make a word unfit for children wherever they appear (bullshit, motherfucker).
 BAD_ANYWHERE = (
     'fuck shit cunt bitch whore cocksuck nigger sexual sexis abortion terroris diarrh syphil '
-    'dickhead orgasm masoch genital'
+    'dickhead orgasm masoch genital prostitut pervert erotic striptease transvestit homophob '
+    'psychopath disembowel menstru cybersex sexting sensual sensuous seduc sexi sexless brassiere '
+    'helluva hellhole damnab nakedness lovechild bloodsuck bloodlett gunrun gunslinger fatwa'
 ).split()
 # Word starts that make a word unfit for children (porn, pornography); slurs that are also the
 # start of innocent words (spic: spice) are whole words in kept-out.txt instead.
@@ -56,13 +58,16 @@ BAD_STARTS = tuple((
     'smut lewd obscen horny crotch groin nipple buttock feces faeces excrem vomit puke diarrh enema '
     'condom contracept abort syphil gonorr herpes venereal lynch suicid homicid murder massacre '
     'slaughter genocid terroris torture behead decapit dismember mutilat corpse cadaver necro gore '
-    'satan demon devil exorc occult witchcraft voodoo cock'
+    'satan demon devil exorc occult witchcraft voodoo cock perv sext sexpot phallus lust nudis '
+    'pisser crapper whoris raper midget crippl ganja firebomb gunfight executioner intoxica '
+    'alcoholism drunk miscarri queer turd adulter courtesan concubin kidnap assassin methadon '
+    'hellbent hellcat hellhound hellion hellish heller'
 ).split())
 # Innocent words that start with a bad word start.
 SAFE_STARTS = tuple((
     'analog analy analgesic arsen cockatoo cockatiel cockpit cockle '
     'cockroach cocky cockier cockiest cockily cockiness cocker cockerel cockscomb pedometer pimple '
-    'demonstr crotchet heroine condominium'
+    'demonstr crotchet heroine condominium lustre luster lustrous pervad pervas sextan sextet sexton'
 ).split())
 
 
