@@ -40,6 +40,18 @@ export function storyVersion(grade: SchoolGrade, stretch: WordStretch): StoryVer
 }
 
 /**
+ * Whether a words setting is worth offering for a grade: Just right always is,
+ * and Easier or Harder only when they give a different version (Preschool has
+ * no easier one and 5th grade no harder one).
+ */
+export function stretchAvailable(grade: SchoolGrade, stretch: WordStretch): boolean {
+  if (stretch === 'right') return true;
+  const right = storyVersion(grade, 'right');
+  const stretched = storyVersion(grade, stretch);
+  return stretched.age !== right.age || stretched.level !== right.level;
+}
+
+/**
  * The grade that reads a version, for settings an older version of the app
  * saved as an age group and reading level; the nearest younger grade when no
  * grade reads exactly that version.

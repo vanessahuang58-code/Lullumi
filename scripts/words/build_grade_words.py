@@ -7,8 +7,8 @@ How a word gets its grade:
   share of new words (TARGETS). Grown-up and specialist words are held back (lowest-grade.txt and a
   penalty for science and jargon endings).
 - Rare words that are still real words go to 5th grade as "stretch" words.
-- Words in kept-out.txt or the LDNOOBW list, and words that start with or contain a rude or
-  hurtful word, are left out.
+- Words in kept-out.txt or the LDNOOBW list are left out, and so are words that start with or
+  contain a rude, sexual, hurtful, drug, violent or scary word part (BAD_STARTS, BAD_ANYWHERE).
 
 Run it again after changing a hand list (see data/words/README.md for the inputs):
 
@@ -43,9 +43,9 @@ NOT_A_BASE = set(
 
 # Word parts that make a word unfit for children wherever they appear (bullshit, motherfucker).
 BAD_ANYWHERE = (
-    'fuck shit cunt bitch whore cocksuck nigger sexual sexis abortion terroris diarrh syphil '
+    'fuck shit cunt bitch whore cocksuck nigger sexual abortion terroris diarrh syphil '
     'dickhead orgasm masoch genital prostitut pervert erotic striptease transvestit homophob '
-    'psychopath disembowel menstru cybersex sexting sensual sensuous seduc sexi sexless brassiere '
+    'psychopath disembowel menstru cybersex seduc sexi sexless brassiere '
     'helluva hellhole damnab nakedness lovechild bloodsuck bloodlett gunrun gunslinger fatwa'
 ).split()
 # Word starts that make a word unfit for children (porn, pornography); slurs that are also the
@@ -58,7 +58,7 @@ BAD_STARTS = tuple((
     'smut lewd obscen horny crotch groin nipple buttock feces faeces excrem vomit puke diarrh enema '
     'condom contracept abort syphil gonorr herpes venereal lynch suicid homicid murder massacre '
     'slaughter genocid terroris torture behead decapit dismember mutilat corpse cadaver necro gore '
-    'satan demon devil exorc occult witchcraft voodoo cock perv sext sexpot phallus lust nudis '
+    'satan demon devil exorc occult witchcraft voodoo cock sensu perv sext sexpot phallus lust nudis '
     'pisser crapper whoris raper midget crippl ganja firebomb gunfight executioner intoxica '
     'alcoholism drunk miscarri queer turd adulter courtesan concubin kidnap assassin methadon '
     'hellbent hellcat hellhound hellion hellish heller'
@@ -67,7 +67,7 @@ BAD_STARTS = tuple((
 SAFE_STARTS = tuple((
     'analog analy analgesic arsen cockatoo cockatiel cockpit cockle '
     'cockroach cocky cockier cockiest cockily cockiness cocker cockerel cockscomb pedometer pimple '
-    'demonstr crotchet heroine condominium lustre luster lustrous pervad pervas sextan sextet sexton'
+    'demonstr crotchet heroine condominium lustre luster lustrous pervad pervas sextan sextet sexton sextu sextil'
 ).split())
 
 

@@ -16,17 +16,10 @@ import { Link } from 'expo-router';
 import { useState } from 'react';
 import { StyleSheet } from 'react-native';
 
-import { storyPages, storyVersion, withName } from '@/stories/starter/reading';
+import { storyPages, storyVersion, stretchAvailable, withName } from '@/stories/starter/reading';
 import { themes } from '@/theme/themes';
 import { Page } from '@/ui/Page';
-import {
-  schoolGradeLabels,
-  schoolGrades,
-  wordStretches,
-  wordStretchLabels,
-  type SchoolGrade,
-  type WordStretch,
-} from '@/words/grades';
+import { schoolGradeLabels, schoolGrades, wordStretches, wordStretchLabels } from '@/words/grades';
 
 import type { Book } from './books';
 import { keepUnscrolled } from './keepUnscrolled';
@@ -302,15 +295,20 @@ function Cover({
           label="School grade"
           options={schoolGrades.map((grade) => ({ value: grade, text: schoolGradeLabels[grade] }))}
           value={hero.grade}
-          onChange={(grade) => onHeroChange({ ...hero, grade })}
+          onChange={(grade) =>
+            onHeroChange({
+              ...hero,
+              grade,
+              words: stretchAvailable(grade, hero.words) ? hero.words : 'right',
+            })
+          }
         />
         <Choices
           label="Words"
           options={wordStretches.map((words) => ({
             value: words,
             text: wordStretchLabels[words],
-            // Preschool has no easier version and 5th grade no harder one.
-            disabled: words !== 'right' && !stretchChanges(hero.grade, words),
+            disabled: !stretchAvailable(hero.grade, words),
           }))}
           value={hero.words}
           onChange={(words) => onHeroChange({ ...hero, words })}
@@ -335,13 +333,6 @@ function Cover({
       </Stack>
     </Page>
   );
-}
-
-/** Whether easier or harder words give this grade a different version of the book. */
-function stretchChanges(grade: SchoolGrade, words: WordStretch): boolean {
-  const right = storyVersion(grade, 'right');
-  const stretched = storyVersion(grade, words);
-  return stretched.age !== right.age || stretched.level !== right.level;
 }
 
 /** A row of buttons that picks one value, for a grown-up setting. */

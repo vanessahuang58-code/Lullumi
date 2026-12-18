@@ -36144,7 +36144,6 @@ brawny	4	brawny
 brazenly	4	brazenly	
 breadcrumb	4	breadcrumb	
 breadcrumbs	4	breadcrumb	
-breadfruit	4	breadfruit	
 breadwinner	4	breadwinner	
 breadwinners	4	breadwinner	
 breakable	4	breakable	
@@ -37163,6 +37162,7 @@ consecrates	4	consecrate
 consecrating	4	consecrate	
 consecration	4	consecration	
 consecrations	4	consecration	
+consensual	4	consensual	
 consequential	4	consequential	
 conservatism	4	conservatism	
 conservator	4	conservator	
@@ -49140,6 +49140,7 @@ breadbasket	5	breadbasket
 breadboard	5	breadboard	
 breadboards	5	breadboard	
 breadbox	5	breadbox	
+breadfruit	5	breadfruit	
 breadline	5	breadline	
 breadlines	5	breadline	
 breastbone	5	breastbone	
@@ -53283,7 +53284,6 @@ hatchways	5	hatchway
 hatefully	5	hatefully	
 hatpin	5	hatpin	
 hatpins	5	hatpin	
-haugh	5	haugh	
 haughtiness	5	haughtiness	
 haulier	5	haulier	
 hauliers	5	haulier	
@@ -54930,6 +54930,7 @@ maillot	5	maillot
 mainmast	5	mainmast	
 mainspring	5	mainspring	
 mainsprings	5	mainspring	
+maintainability	5	maintainability	
 maintainable	5	maintainable	
 maisonette	5	maisonette	
 maisonettes	5	maisonette	
@@ -55176,7 +55177,6 @@ meninges	5	meninges
 meniscus	5	meniscus	
 menopausal	5	menopausal	
 mensch	5	mensch	
-menschen	5	menschen	
 mentalist	5	mentalist	
 mentalists	5	mentalist	
 mentorship	5	mentorship	
@@ -56789,7 +56789,6 @@ pharisees	5	pharisee
 pharmacology	5	pharmacology	
 pharmacopoeia	5	pharmacopoeia	
 pharmacopoeias	5	pharmacopoeia	
-pharos	5	pharos	
 pharyngeal	5	pharyngeal	
 phaseout	5	phaseout	
 phenix	5	phenix	
@@ -58767,6 +58766,7 @@ sevenfold	5	sevenfold
 seventieth	5	seventieth	
 severally	5	severally	
 severer	5	severer	
+sextuplets	5	sextuplets	
 shadiness	5	shadiness	
 shadowbox	5	shadowbox	
 shadowboxing	5	shadowbox	
@@ -59056,7 +59056,6 @@ smallholding	5	smallholding
 smallholdings	5	smallholding	
 smalltalk	5	smalltalk	
 smilax	5	smilax	
-smiler	5	smiler	
 smilingly	5	smilingly	
 smirch	5	smirch	
 smokehouse	5	smokehouse	
@@ -59256,6 +59255,7 @@ spectroscopic	5	spectroscopic
 speculum	5	speculum	
 speechwriter	5	speechwriter	
 speechwriters	5	speechwriter	
+speedball	5	speedball	
 speedwell	5	speedwell	
 spellbinder	5	spellbinder	
 spellbinders	5	spellbinder	
@@ -68457,6 +68457,7 @@ consecrator	5	consecrator	stretch
 consecratory	5	consecratory	stretch
 consecution	5	consecution	stretch
 consecutiveness	5	consecutiveness	stretch
+consensually	5	consensually	stretch
 consentaneous	5	consentaneous	stretch
 consentient	5	consentient	stretch
 consequentiality	5	consequentiality	stretch
@@ -76204,6 +76205,7 @@ hatemongers	5	hatemonger	stretch
 hatstand	5	hatstand	stretch
 haubergeon	5	haubergeon	stretch
 hauberk	5	hauberk	stretch
+haugh	5	haugh	stretch
 haulm	5	haulm	stretch
 hausfrau	5	hausfrau	stretch
 haustellum	5	haustellum	stretch
@@ -80901,7 +80903,6 @@ maimer	5	maimer	stretch
 mainbrace	5	mainbrace	stretch
 mainliner	5	mainliner	stretch
 mainsheet	5	mainsheet	stretch
-maintainability	5	maintainability	stretch
 maintop	5	maintop	stretch
 majolica	5	majolica	stretch
 majoritarian	5	majoritarian	stretch
@@ -81436,6 +81437,7 @@ menispermaceous	5	menispermaceous	stretch
 menology	5	menology	stretch
 menorrhagia	5	menorrhagia	stretch
 mensal	5	mensal	stretch
+menschen	5	menschen	stretch
 menservants	5	menservants	stretch
 mensurability	5	mensurability	stretch
 mensurable	5	mensurable	stretch
@@ -85931,6 +85933,7 @@ pharmacological	5	pharmacological	stretch
 pharmacologist	5	pharmacologist	stretch
 pharmacologists	5	pharmacologist	stretch
 pharmacopsychosis	5	pharmacopsychosis	stretch
+pharos	5	pharos	stretch
 pharynges	5	pharynges	stretch
 pharyngitis	5	pharyngitis	stretch
 pharyngology	5	pharyngology	stretch
@@ -90941,7 +90944,6 @@ sensitometer	5	sensitometer	stretch
 sensoria	5	sensoria	stretch
 sensorimotor	5	sensorimotor	stretch
 sensorium	5	sensorium	stretch
-sensuosity	5	sensuosity	stretch
 sente	5	sente	stretch
 sentential	5	sentential	stretch
 sententially	5	sententially	stretch
@@ -91115,6 +91117,12 @@ sexologists	5	sexologist	stretch
 sexology	5	sexology	stretch
 sexpartite	5	sexpartite	stretch
 sextan	5	sextan	stretch
+sextillion	5	sextillion	stretch
+sextillionth	5	sextillionth	stretch
+sextuple	5	sextuple	stretch
+sextuplet	5	sextuplet	stretch
+sextuplicate	5	sextuplicate	stretch
+sextuply	5	sextuply	stretch
 sferics	5	sferics	stretch
 sforzandi	5	sforzandi	stretch
 sforzando	5	sforzando	stretch
@@ -91647,6 +91655,7 @@ smelliness	5	smelliness	stretch
 smeltery	5	smeltery	stretch
 smew	5	smew	stretch
 smilacaceous	5	smilacaceous	stretch
+smiler	5	smiler	stretch
 smirker	5	smirker	stretch
 smirkily	5	smirkily	stretch
 smirkingly	5	smirkingly	stretch
@@ -92049,7 +92058,6 @@ speechlessly	5	speechlessly	stretch
 speechlessness	5	speechlessness	stretch
 speechmaker	5	speechmaker	stretch
 speechmaking	5	speechmaking	stretch
-speedball	5	speedball	stretch
 speediness	5	speediness	stretch
 speiss	5	speiss	stretch
 spelean	5	spelean	stretch
@@ -93272,6 +93280,7 @@ supersecret	5	supersecret	stretch
 supersedure	5	supersedure	stretch
 supersensible	5	supersensible	stretch
 supersensitive	5	supersensitive	stretch
+supersensual	5	supersensual	stretch
 supersession	5	supersession	stretch
 supersmart	5	supersmart	stretch
 supersonically	5	supersonically	stretch
