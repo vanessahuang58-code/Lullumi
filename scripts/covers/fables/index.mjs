@@ -11,4 +11,12 @@ const batches = await Promise.all(
   files.map((f) => import(pathToFileURL(`${dir}/${f}`).href).then((m) => m.default)),
 );
 
-export default Object.assign({}, ...batches);
+const covers = {};
+for (const batch of batches) {
+  for (const [id, spec] of Object.entries(batch)) {
+    if (id in covers) throw new Error(`Fable cover "${id}" is defined in two batches`);
+    covers[id] = spec;
+  }
+}
+
+export default covers;

@@ -1498,7 +1498,8 @@ const library = {
     props: ['notes'],
   },
 
-  // Drawn with the retold fables; kept here so every other cover keeps its place.
+  // Drawn with the retold fables. Kept at this position on purpose: a cover's place in
+  // this list seeds its variations, so removing it would redraw every later cover.
   'lion-and-mouse': fableCovers['lion-and-mouse'],
   'lion-who-hated-losing': {
     sky: 'sunny',
@@ -2655,6 +2656,7 @@ const library = {
     props: ['sparkles'],
   },
 
+  // Kept at this position for the same reason as 'lion-and-mouse' above.
   'tortoise-and-hare': fableCovers['tortoise-and-hare'],
   'toy-train-to-toybox-kingdom': {
     sky: 'day',
