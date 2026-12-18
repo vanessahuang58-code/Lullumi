@@ -1,6 +1,7 @@
 import { describe, expect, it } from '@jest/globals';
 
-import { ageGroups, readingLevels, starterStories, storyPages } from '.';
+import { starterStories } from '.';
+import { ageGroups, readingLevels, storyPages } from './reading';
 import type { PageTexts, ReadingLevel } from './types';
 
 const levels = Object.keys(readingLevels) as ReadingLevel[];
