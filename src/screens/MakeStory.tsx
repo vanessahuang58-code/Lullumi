@@ -60,7 +60,9 @@ export function MakeStory() {
 function MadeReader({ id }: { readonly id: string }) {
   const made = useSuspense(getMadeStory, { id });
   const time = made.story.mood === 'bedtime' ? 'night' : 'day';
-  const picture = madePictures[`${made.place ?? 'anywhere'}-${time}`];
+  // A saved story is read back unchecked, so a place it names may have no picture.
+  const picture =
+    madePictures[`${made.place ?? 'anywhere'}-${time}`] ?? madePictures[`anywhere-${time}`];
   const book: Book = {
     story: made.story,
     // Until made stories are painted, every page shows the child and Lumi in

@@ -35,6 +35,5 @@ export async function openPainter() {
   };
 }
 
-/** A camelCase import name for a picture id, so Metro bundles each picture as its own file. */
-export const importName = (prefix, id) =>
-  `${prefix}${id.replace(/(^|-)(\w)/g, (_, __, c) => c.toUpperCase())}`;
+/** A camelCase import name for a picture id ("ocean-day": oceanDay), so Metro bundles each picture as its own file. */
+export const importName = (id) => id.replace(/-(\w)/g, (_, c) => c.toUpperCase());
