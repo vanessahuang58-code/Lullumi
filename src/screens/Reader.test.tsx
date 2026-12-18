@@ -15,25 +15,8 @@ jest.mock('expo-router', () => ({
   Stack: { Screen: () => null },
 }));
 
-// Jest can't run the library's `import()`: a book loads from the full list, and
-// a test can make its next load fail, as when the connection drops.
-const mockLoad = { fails: 0 };
-jest.mock('@/stories/library', () => {
-  const { starterStories } =
-    jest.requireActual<typeof import('@/stories/starter')>('@/stories/starter');
-  return {
-    library: starterStories.map((story) => ({
-      id: story.id,
-      load: async () => {
-        if (mockLoad.fails > 0) {
-          mockLoad.fails--;
-          throw new Error('Loading module failed');
-        }
-        return { default: story };
-      },
-    })),
-  };
-});
+jest.mock('@/stories/library');
+const { mockLoad } = jest.requireMock<{ mockLoad: { fails: number } }>('@/stories/library');
 
 function renderReader(book?: string) {
   mockParams.book = book;

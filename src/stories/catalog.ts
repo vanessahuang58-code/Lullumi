@@ -1,4 +1,4 @@
-import { books, drawnCover } from '@/reader/books';
+import { drawnCover, paintedById } from '@/reader/books';
 
 import { library } from './library';
 import { withName } from './starter/reading';
@@ -30,29 +30,19 @@ function capitalizeFirst(text: string): string {
  * then the starter library. Until the story maker saves the family's own
  * stories, the shelf holds Lullumi's hand-written starter stories.
  */
-const painted = new Map(books.map((book) => [book.story.id, book.pictures]));
-const paintedIds = [...painted.keys()];
-/** Painted books first, in their own order; the sort keeps library order for the rest. */
-const paintedFirst = (id: string) => {
-  const place = paintedIds.indexOf(id);
-  return place < 0 ? paintedIds.length : place;
-};
-
-export const stories: readonly Story[] = [...library]
-  .sort((a, b) => paintedFirst(a.id) - paintedFirst(b.id))
-  .map((entry) => {
-    const pictures = painted.get(entry.id);
-    return {
-      id: entry.id,
-      title: entry.title,
-      mood: entry.mood,
-      ...(entry.genre ? { genre: entry.genre } : {}),
-      pages: pictures?.length ?? entry.pages,
-      cover: pictures?.[0] ?? drawnCover(entry.id),
-      // The shelf is for grown-ups choosing, before a hero is named.
-      blurb: capitalizeFirst(withName(entry.blurb, 'your child')),
-    };
-  });
+export const stories: readonly Story[] = [
+  ...library.filter((entry) => paintedById.has(entry.id)),
+  ...library.filter((entry) => !paintedById.has(entry.id)),
+].map((entry) => ({
+  id: entry.id,
+  title: entry.title,
+  mood: entry.mood,
+  ...(entry.genre ? { genre: entry.genre } : {}),
+  pages: entry.pages,
+  cover: paintedById.get(entry.id)?.pictures[0] ?? drawnCover(entry.id),
+  // The shelf is for grown-ups choosing, before a hero is named.
+  blurb: capitalizeFirst(withName(entry.blurb, 'your child')),
+}));
 
 /** A shelf row: a genre's books, or the first stories, which have no genre. */
 export type ShelfName = Genre | 'favorites';

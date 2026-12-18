@@ -57,6 +57,11 @@ export const books: readonly Book[] = [
   },
 ];
 
+/** The painted books, by story id. */
+export const paintedById: ReadonlyMap<string, Book> = new Map(
+  books.map((book) => [book.story.id, book]),
+);
+
 /** A round clock face painted in a (square) picture, as fractions of its side. */
 export interface ClockFace {
   readonly x: number;
@@ -100,7 +105,7 @@ export class BookLoadError extends Error {
  * page, which drifts and twinkles like a painting. `null` for an unknown id.
  */
 export async function loadBook(id: string): Promise<Book | null> {
-  const painted = books.find((book) => book.story.id === id);
+  const painted = paintedById.get(id);
   if (painted) return painted;
   const entry = libraryById.get(id);
   if (!entry) return null;

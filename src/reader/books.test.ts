@@ -5,14 +5,7 @@ import { starterStories } from '@/stories/starter';
 
 import { books, clockFaces, loadBook } from './books';
 
-// Jest can't run the library's `import()`, so each story loads from the full list instead.
-jest.mock('@/stories/library', () => {
-  const { starterStories: stories } =
-    jest.requireActual<typeof import('@/stories/starter')>('@/stories/starter');
-  return {
-    library: stories.map((story) => ({ id: story.id, load: async () => ({ default: story }) })),
-  };
-});
+jest.mock('@/stories/library');
 
 describe('clockFaces', () => {
   it('marks only pictures a book shows, with the face inside the picture', () => {
