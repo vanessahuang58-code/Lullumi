@@ -3,14 +3,14 @@
 // Subjects: { kind, x, y, s (scale), r (tilt), ...look }. kind is an animal
 // preset, a special character (whale, robot, mermaid...), a story object, or 'child'.
 
-/** Shorthands: a subject, the child, and a companion standing at the side. */
-const S = (kind, x, y, s = 1, o = {}) => ({ kind, x, y, s, ...o });
-const kid = (x = 115, y = 585, s = 0.6, o = {}) => ({ kind: 'child', x, y, s, ...o });
-const pal = (kind, x = 490, y = 615, s = 0.45, o = {}) => ({ kind, x, y, s, ...o });
+import { S, kid, pal } from './shorthands.mjs';
+import batchCovers from './batches/index.mjs';
+import { friendsSpecs } from './friends-specs.mjs';
+
 const fox = (x, y, s, o) => pal('fox', x, y, s, o);
 const bunny = (x, y, s, o) => pal('bunny', x, y, s, o);
 
-export const specs = {
+const library = {
   'birthday-cake-that-ran-away': {
     sky: 'sunny',
     ground: 'castle',
@@ -2881,4 +2881,32 @@ export const specs = {
     ],
     props: ['stardust'],
   },
+  'sparkys-great-big-tale': {
+    sky: 'sunny',
+    ground: 'meadow',
+    sun: [500, 110, 38],
+    backdrop: [S('kite', 470, 200, 0.5, { r: 12 }), S('tower', 120, 330, 0.55)],
+    subjects: [
+      S('dragon', 300, 450, 1.1, { color: '#6cc48a', wingColor: '#b8f0d0', mouth: 'open' }),
+      S('backpack', 450, 560, 0.36, { r: 10 }),
+      kid(110, 610, 0.5, { pose: 'up', mouth: 'o' }),
+      fox(490, 630, 0.4),
+    ],
+    props: ['stardust', 'sparkles'],
+  },
+  'opal-and-the-grey-day': {
+    sky: 'day',
+    ground: 'meadow',
+    backdrop: [S('rainbow', 300, 330, 1.3)],
+    subjects: [
+      S('unicorn', 300, 470, 1.05, { maneColor: '#ffb38a', mouth: 'smile' }),
+      kid(110, 615, 0.48, { pose: 'hug' }),
+      fox(490, 630, 0.38),
+    ],
+    props: ['rain', 'sparkles'],
+  },
+  ...friendsSpecs,
 };
+
+/** Every cover, by story id. */
+export const specs = { ...library, ...batchCovers };
