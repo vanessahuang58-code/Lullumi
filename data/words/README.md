@@ -8,13 +8,13 @@ counts as its own word (jump, jumps, jumped, jumping).
 
 | Grade        | New words | Of these: sight words and easy one-syllable words | Total by this grade |
 | ------------ | --------: | ------------------------------------------------: | ------------------: |
-| Kindergarten |     6,468 |                                             2,152 |               6,468 |
-| 1st          |     4,801 |                                               838 |              11,269 |
-| 2nd          |    11,001 |                                                 0 |              22,270 |
-| 3rd          |    12,000 |                                                 0 |              34,270 |
-| 4th          |    13,001 |                                                 0 |              47,271 |
-| 5th          |    14,000 |                                                 0 |              61,271 |
-| 5th, stretch |    37,322 |                                                 0 |              98,593 |
+| Kindergarten |     6,683 |                                             2,239 |               6,683 |
+| 1st          |     5,069 |                                               901 |              11,752 |
+| 2nd          |    11,003 |                                                 0 |              22,755 |
+| 3rd          |    12,001 |                                                 0 |              34,756 |
+| 4th          |    13,000 |                                                 0 |              47,756 |
+| 5th          |    14,000 |                                                 0 |              61,756 |
+| 5th, stretch |    36,837 |                                                 0 |              98,593 |
 
 ## Columns
 

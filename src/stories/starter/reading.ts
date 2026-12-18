@@ -1,0 +1,69 @@
+// How a story's words are picked and read, kept apart from the stories
+// themselves so the shelf and reader can use them without loading every book.
+import { schoolGrades, stretchSteps, type SchoolGrade, type WordStretch } from '@/words/grades';
+
+import {
+  ageGroups,
+  readingLevels,
+  type AgeGroup,
+  type ReadingLevel,
+  type StarterStory,
+} from './types';
+
+export { ageGroups, readingLevels };
+
+/** One written version of a story: the age group and reading level it was written for. */
+export interface StoryVersion {
+  readonly age: AgeGroup;
+  readonly level: ReadingLevel;
+}
+
+/**
+ * The version each school grade reads. Every story has all of them, from
+ * short pages of a few words to long pages with richer words.
+ */
+const gradeVersions: Readonly<Record<SchoolGrade, StoryVersion>> = {
+  pre: { age: '2-3', level: 'simple' },
+  K: { age: '4-5', level: 'simple' },
+  '1': { age: '4-5', level: 'harder' },
+  '2': { age: '6-7', level: 'harder' },
+  '3': { age: '6-7', level: 'challenging' },
+  '4': { age: '8-9', level: 'harder' },
+  '5': { age: '8-9', level: 'challenging' },
+};
+
+/**
+ * The version a child reads: the one for their grade, or the one for a grade
+ * below or above when the parent asks for easier or harder words.
+ */
+export function storyVersion(grade: SchoolGrade, stretch: WordStretch): StoryVersion {
+  const shifted = schoolGrades.indexOf(grade) + stretchSteps[stretch];
+  return gradeVersions[schoolGrades[Math.min(Math.max(shifted, 0), schoolGrades.length - 1)]!];
+}
+
+/**
+ * The grade that reads a version, for settings an older version of the app
+ * saved as an age group and reading level; the nearest younger grade when no
+ * grade reads exactly that version.
+ */
+export function gradeForVersion(version: StoryVersion): SchoolGrade {
+  // Versions in order from easiest to hardest: by age group, then by level.
+  const rank = ({ age, level }: StoryVersion) =>
+    ageGroups.indexOf(age) * readingLevels.length + readingLevels.indexOf(level);
+  const wanted = rank(version);
+  return schoolGrades.findLast((grade) => rank(gradeVersions[grade]) <= wanted) ?? 'pre';
+}
+
+/** Story words with the child's name where they say `{name}`, the name exactly as typed. */
+export function withName(text: string, childName: string): string {
+  return text.replaceAll('{name}', () => childName);
+}
+
+/** The story's pages in one version, with the child's name in place. */
+export function storyPages(
+  story: StarterStory,
+  { age, level }: StoryVersion,
+  childName: string,
+): readonly string[] {
+  return story.text[age][level].map((page) => withName(page, childName));
+}

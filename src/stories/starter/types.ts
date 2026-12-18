@@ -1,5 +1,7 @@
 import type { Mood } from '../catalog';
 
+import type { Touch, Voice } from './craft';
+
 /** The age groups stories are written for, youngest first. */
 export const ageGroups = ['2-3', '4-5', '6-7', '8-9'] as const;
 export type AgeGroup = (typeof ageGroups)[number];
@@ -13,10 +15,25 @@ export const genres = {
   funny: 'Funny and Wonderfully Weird',
   sleepy: 'Sleepy Time',
   magic: 'Magic and Wonder',
+  fairytales: 'Fairy Tales Among the Stars',
+  sparkle: 'Fairies, Princesses and Unicorns',
   adventure: 'Big Adventures',
+  heroes: 'Kind Superheroes',
+  robots: 'Robots and Gadgets',
   feelings: 'Friends and Feelings',
   seasons: 'Holidays and Seasons',
+  cultures: 'Celebrations Around the World',
+  mysteries: 'Little Mysteries',
   learn: 'Learn and Discover',
+  friends: 'Meet the Lullumi Friends',
+  fablesKindness: 'Fables: Kindness Comes Back',
+  fablesClever: 'Fables: Clever Thinking',
+  fablesTruth: 'Fables: Tell the Truth',
+  fablesYourself: 'Fables: Be Happy Being You',
+  fablesEffort: 'Fables: Keep Trying',
+  fablesTogether: 'Fables: Better Together',
+  fablesCareful: 'Fables: Look Before You Leap',
+  fablesEnough: 'Fables: Happy With Enough',
 } as const;
 
 export type Genre = keyof typeof genres;
@@ -56,7 +73,7 @@ export interface StarterStory {
   readonly id: string;
   readonly title: string;
   readonly mood: Mood;
-  /** The genre shelf of a library story; the first starter stories and bonus classics have none. */
+  /** The genre shelf of a library story; the first starter stories have none. */
   readonly genre?: Genre;
   /** For a bonus classic: the public-domain tale it retells, and where it comes from. */
   readonly source?: { readonly tale: string; readonly origin: string };
@@ -74,4 +91,8 @@ export interface StarterStory {
   readonly text: Readonly<Record<AgeGroup, Readonly<Record<ReadingLevel, PageTexts>>>>;
   /** Questions the story asks the child along the way, in page order. */
   readonly choices?: readonly ChoiceMoment[];
+  /** How the story is told, so books sound different from each other. */
+  readonly voice?: Voice;
+  /** The popular touches the story uses (a few, never all). */
+  readonly touches?: readonly Touch[];
 }

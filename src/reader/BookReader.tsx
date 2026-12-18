@@ -16,12 +16,13 @@ import { Link } from 'expo-router';
 import { useState } from 'react';
 import { StyleSheet } from 'react-native';
 
-import { storyPages, storyVersion, withName } from '@/stories/starter';
+import { storyPages, storyVersion, withName } from '@/stories/starter/reading';
 import { themes } from '@/theme/themes';
 import { Page } from '@/ui/Page';
 import { schoolGradeLabels, schoolGrades, wordStretches, wordStretchLabels } from '@/words/grades';
 
 import type { Book } from './books';
+import { keepUnscrolled } from './keepUnscrolled';
 import { MovingPicture } from './MovingPicture';
 import {
   getBookmark,
@@ -186,6 +187,7 @@ function BookFlow({ book, night }: { readonly book: Book; readonly night: boolea
   return (
     <Surface elevation="flat" radius="none" style={styles.fill}>
       <Pager.Root
+        ref={keepUnscrolled}
         value={String(current)}
         onValueChange={(value) => goTo(Number(value))}
         style={styles.fill}
@@ -254,7 +256,7 @@ function Cover({
     <Page>
       <Stack gap="5">
         <Inline gap="2" align="center" wrap="nowrap">
-          <Link href="/library" asChild>
+          <Link href="/library" replace asChild>
             <Button variant="ghost" tone="neutral" size="lg" accessibilityLabel="Back to the shelf">
               ←
             </Button>
@@ -271,7 +273,7 @@ function Cover({
         />
 
         <Text role="body" tone="secondary">
-          {story.blurb}
+          {withName(story.blurb, hero.name.trim() || 'your child')}
         </Text>
 
         <Stack gap="2">
@@ -499,7 +501,7 @@ function Ending({
               ↺ Read again
             </Button>
           ) : null}
-          <Link href="/library" asChild>
+          <Link href="/library" replace asChild>
             <Button tone="accent" size="lg">
               📚 Back to the shelf
             </Button>

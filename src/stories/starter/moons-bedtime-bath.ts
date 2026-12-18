@@ -139,7 +139,7 @@ export default {
         {
           icon: '🌹',
           label: 'Rose petals',
-          line: '{name} scatters pink rose petals too. They drift like little pink clouds on the water.',
+          line: '{name} scatters in some pink rose petals. They drift like little pink clouds on the water.',
         },
       ],
     },

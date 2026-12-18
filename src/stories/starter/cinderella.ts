@@ -4,6 +4,7 @@ export default {
   id: 'cinderella',
   title: 'Cinderella and the Starlight Ball',
   mood: 'bedtime',
+  genre: 'fairytales',
   source: {
     tale: 'Cinderella, or the Little Glass Slipper',
     origin: 'Charles Perrault, France, 1697',
