@@ -25,16 +25,22 @@ function capitalizeFirst(text: string): string {
   return text.charAt(0).toUpperCase() + text.slice(1);
 }
 
+const shelfEntry = new Map(library.map((entry) => [entry.id, entry]));
+
+function paintedEntry(id: string) {
+  const entry = shelfEntry.get(id);
+  if (!entry) throw new Error(`Painted book ${id} is not in src/stories/library.ts`);
+  return entry;
+}
+
 /**
  * The stories on the shelf, every one ready to read: the painted books first,
  * then the starter library. Until the story maker saves the family's own
  * stories, the shelf holds Lullumi's hand-written starter stories.
  */
-const shelfEntry = new Map(library.map((entry) => [entry.id, entry]));
-
 export const stories: readonly Story[] = [
   // Painted books first, in their own order.
-  ...[...paintedById.keys()].map((id) => shelfEntry.get(id)!),
+  ...[...paintedById.keys()].map(paintedEntry),
   ...library.filter((entry) => !paintedById.has(entry.id)),
 ].map((entry) => {
   const pictures = paintedById.get(entry.id)?.pictures;

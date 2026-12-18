@@ -87,7 +87,7 @@ function NoBook() {
   );
 }
 
-/** A page with a heading, one line of text, and what to do next. */
+/** A page that says why there's no book to read right now, and what to do instead. */
 function Notice({
   heading,
   text,

@@ -3,8 +3,6 @@ import { describe, expect, it, jest } from '@jest/globals';
 import { coverArt } from '@/stories/coverArt';
 import { starterStories } from '@/stories/starter';
 
-import { library } from '@/stories/library';
-
 import { BookLoadError, books, clockFaces, loadBook } from './books';
 
 jest.mock('@/stories/library');
@@ -39,11 +37,6 @@ describe('loadBook', () => {
     const failed = loadBook('night-bakery');
     await expect(failed).rejects.toBeInstanceOf(BookLoadError);
     await expect(failed).rejects.toMatchObject({ book: 'night-bakery', cause: expect.any(Error) });
-  });
-
-  it('puts every painted book on the shelf', () => {
-    const shelf = new Set(library.map((entry) => entry.id));
-    for (const book of books) expect(shelf.has(book.story.id)).toBe(true);
   });
 
   it('finds no book for an id that is not on the shelf', async () => {
