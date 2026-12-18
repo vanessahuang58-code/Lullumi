@@ -65,7 +65,7 @@ const step3: PageTexts = [
 
 /** Ages 4-5 challenging, ages 6-7 harder and ages 8-9 simple. */
 const step4: PageTexts = [
-  'On Pebblewhistle Road, under three small moons, Rupert Plumtuft the monkey and Odessa Wick the fox walk to the Lantern Picnic with {name}. “Did I mention I’m royal?” says Rupert. “Mm,” says Odessa. “Eleven times.”',
+  'On Pebblewhistle Road, under three small moons, Rupert Plumtuft the monkey and Odessa Tasselwick the fox walk to the Lantern Picnic with {name}. “Did I mention I’m royal?” says Rupert. “Mm,” says Odessa. “Eleven times.”',
   '“My great-grandpa was the King of All the Bananas!” BOING! Rupert’s tall paper crown pops right off. Odessa looks at it. “Your crown fell off.” “It does that. Royal crowns are jumpy.”',
   '“My great-grandpa was a fox,” says Odessa, crunching a pickle from her jar. “He liked pickles.” Rupert sniffs. “How ordinary.” Odessa shrugs. “Mm. He was nice.”',
   '“We had a castle made of gold, with a banana slide and a moat full of custard!” BOING! {name} catches the crown. “Thank you,” says Rupert, “royal crown-catcher.”',
@@ -86,7 +86,7 @@ const step4: PageTexts = [
 
 /** Ages 6-7 challenging and ages 8-9 harder. */
 const step5: PageTexts = [
-  'On Pebblewhistle Road, under three small moons, Rupert Plumtuft the monkey and Odessa Wick the fox are walking to the Lantern Picnic with {name}. “Did I mention I’m royal?” says Rupert, fluffing his cape. “Mm,” says Odessa. “Eleven times. Since breakfast.”',
+  'On Pebblewhistle Road, under three small moons, Rupert Plumtuft the monkey and Odessa Tasselwick the fox are walking to the Lantern Picnic with {name}. “Did I mention I’m royal?” says Rupert, fluffing his cape. “Mm,” says Odessa. “Eleven times. Since breakfast.”',
   '“My great-grandpa was the King of All the Bananas!” BOING! Rupert’s tall paper crown pops right off his head and lands in a puddle. Odessa looks at it. “Your crown fell off.” “It does that. Royal crowns are very jumpy.”',
   '“My great-grandpa was a fox,” says Odessa, crunching a pickle from the jar she always carries. “He liked pickles.” Rupert sniffs. “How terribly ordinary.” Odessa shrugs. “Mm. He was nice.”',
   '“We had a castle made of solid gold, with a banana slide and a moat full of custard!” BOING! {name} catches the crown before it lands. “Thank you,” says Rupert grandly, “royal crown-catcher.”',
@@ -107,7 +107,7 @@ const step5: PageTexts = [
 
 /** Ages 8-9 at the most challenging level. */
 const step6: PageTexts = [
-  'On Pebblewhistle Road, under three small moons, Rupert Plumtuft the monkey and Odessa Wick the fox are walking to the Lantern Picnic with {name}. “Did I mention I’m royal?” says Rupert, fluffing his cape. “Mm,” says Odessa. “Eleven times. Since breakfast. Which was toast.”',
+  'On Pebblewhistle Road, under three small moons, Rupert Plumtuft the monkey and Odessa Tasselwick the fox are walking to the Lantern Picnic with {name}. “Did I mention I’m royal?” says Rupert, fluffing his cape. “Mm,” says Odessa. “Eleven times. Since breakfast. Which was toast.”',
   '“My great-grandpa was the King of All the Bananas!” BOING! Rupert’s tall paper crown pops right off his head and lands in a puddle. Odessa peers at it. “Your crown fell off.” “It does that,” says Rupert airily. “Royal crowns are very jumpy.”',
   '“My great-grandpa was a fox,” says Odessa, crunching a pickle from the jar she always carries. “He liked pickles.” Rupert sniffs. “How terribly ordinary.” Odessa shrugs one long shoulder. “Mm. He was nice.”',
   '“We had a castle made of solid gold, with a banana slide, a hundred bedrooms and a moat full of custard!” BOING! {name} catches the crown just before it hits the road. “Thank you,” says Rupert grandly, “royal crown-catcher.”',
@@ -141,7 +141,7 @@ export default {
     'Rupert the monkey is extremely royal, he says, and his paper crown says BOING. Odessa the fox says “Mm” and eats a pickle. Then Rupert tells a garden of old statues all about his servants, and one of the statues opens an eye.',
   lesson: 'Fibs and boasts always wobble and fall off; the truth stays put.',
   artStyle:
-    'Loose ink line with soft watercolor and colored pencil on creamy paper, lots of white space around the two pals like a comic-strip duet, big expressive faces and BOING sound words in hand-drawn bubble letters. Palette: banana yellow, rust orange, sage and moss greens, dusky lavender sky with three small pale moons. Rupert Plumtuft is a small, skinny brown capuchin monkey with a cream face, a long curly tail and a very tall, slightly crumpled gold paper crown, wearing a red-and-white checked picnic tablecloth as a cape tied at the neck; every time he fibs the crown shoots straight up off his head with zigzag BOING lines. Odessa Wick is a tall, thin, unhurried red fox with half-closed sleepy eyes and a white-tipped tail, wearing a baggy mustard cardigan with brown elbow patches and carrying a glass jar of green pickles. Great-Granny Grindlestone is an enormous, ancient grey tortoise so still and mossy she looks carved from stone, with a bonnet of green moss, a lichen-spotted shell and a small bird’s nest on her back; she moves in tiny steps across the last pages. The Old Stone Garden is a grassy clearing with rows of mossy statues of long-ago animals (a big-nosed boar, a badger with a fan, a heron) wearing lichen hats. The Lantern Picnic is a meadow strung with glowing paper lanterns at dusk.',
+    'Loose ink line with soft watercolor and colored pencil on creamy paper, lots of white space around the two pals like a comic-strip duet, big expressive faces and BOING sound words in hand-drawn bubble letters. Palette: banana yellow, rust orange, sage and moss greens, dusky lavender sky with three small pale moons. Rupert Plumtuft is a small, skinny brown capuchin monkey with a cream face, a long curly tail and a very tall, slightly crumpled gold paper crown, wearing a red-and-white checked picnic tablecloth as a cape tied at the neck; every time he fibs the crown shoots straight up off his head with zigzag BOING lines. Odessa Tasselwick is a tall, thin, unhurried red fox with half-closed sleepy eyes and a white-tipped tail, wearing a baggy mustard cardigan with brown elbow patches and carrying a glass jar of green pickles. Great-Granny Grindlestone is an enormous, ancient grey tortoise so still and mossy she looks carved from stone, with a bonnet of green moss, a lichen-spotted shell and a small bird’s nest on her back; she moves in tiny steps across the last pages. The Old Stone Garden is a grassy clearing with rows of mossy statues of long-ago animals (a big-nosed boar, a badger with a fan, a heron) wearing lichen hats. The Lantern Picnic is a meadow strung with glowing paper lanterns at dusk.',
   scenes: [
     'Pebblewhistle Road winding through hills under three small moons; Rupert in his paper crown and tablecloth cape striding ahead, Odessa ambling with her pickle jar, the child between them.',
     'Rupert arms wide, boasting; his crown shooting straight up with BOING lines and landing in a puddle; Odessa peering down at it.',

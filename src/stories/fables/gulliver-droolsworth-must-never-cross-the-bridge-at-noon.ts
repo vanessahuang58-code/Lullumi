@@ -46,11 +46,11 @@ const step3: PageTexts = [
   'Gulliver looks down. There’s the Other Dog, holding a bone. It looks bigger! Out comes the tape measure.',
   'Gulliver leans over. The Other Dog leans too. “Give me THAT one!” barks Gulliver. PLOP! His bone drops in. The Other Dog wobbles away.',
   'No bone. No Other Dog. Just ripples. Gulliver sits down and howls a very long howl. Aroooooo!',
-  'Here come Winkle and Fen, the fishing otters, tugging a heavy net. “Best catch ever!” Gulliver perks up. “Maybe BOTH bones are in there!”',
+  'Here come Winkle and Splashkin, the fishing otters, tugging a heavy net. “Best catch ever!” Gulliver perks up. “Maybe BOTH bones are in there!”',
   'Everyone pulls. Heave! Up comes the net. Stones, stones, and one teapot. “Heavy isn’t always good,” laugh the otters. “Some days you catch stones.”',
   'But {name} sniffs something gravy-ish between the stones. It’s Gulliver’s very own bone, soggy and muddy, but safe!',
   'Gulliver holds it gently. “There never was a bigger bone,” he says slowly. “That dog was ME. I dropped a real bone for a pretend one.”',
-  'Then Gulliver measures his bone into three fair pieces. One for him, one for Winkle, one for Fen. The otters only caught stones, after all.',
+  'Then Gulliver measures his bone into three fair pieces. One for him, one for Winkle, one for Splashkin. The otters only caught stones, after all.',
   'And here is the new rule. At noon, Gulliver crosses the bridge and waves at the Other Dog. The Other Dog waves back. His bone is just right.',
 ];
 
@@ -64,11 +64,11 @@ const step4: PageTexts = [
   'Gulliver looks down into the water. There is the Other Dog, droopy ears in a bow, holding a bone. And it looks BIGGER. Out comes the tape measure, of course.',
   'Gulliver leans over to measure. The Other Dog leans too. “Give me THAT one!” Gulliver barks. PLOP! His bone drops into the river. The Other Dog wobbles and is gone.',
   'No bone. No Other Dog. Just ripples, going round and round. Gulliver sits down on the bridge and howls the longest, saddest bloodhound howl in Puddingford. Aroooooooo!',
-  'Here come Winkle and Fen, the fishing otters, tugging and puffing at a heavy net. “It’s our best catch ever!” Gulliver’s ears untie themselves. “Maybe my bone is in there! And the BIGGER one!”',
+  'Here come Winkle and Splashkin, the fishing otters, tugging and puffing at a heavy net. “It’s our best catch ever!” Gulliver’s ears untie themselves. “Maybe my bone is in there! And the BIGGER one!”',
   'Everyone pulls. {name} pulls. Gulliver pulls. Heave! Up comes the net. Stones. Stones, stones, and one chipped teapot. “Heavy isn’t always good,” laugh the otters. “Some days you catch fish, some days stones.”',
   'But {name} notices a smell. Something gravy-ish, down between the stones. {name} reaches in and pulls it out. It’s Gulliver’s very own bone, soggy and muddy, but safe and sound!',
   'Gulliver holds it gently. “There never was a bigger bone,” he says slowly. “That dog was ME. I dropped a real bone to grab a pretend one.” He puts the tape measure away.',
-  'Well, almost away. He uses it one last time, to measure his bone into three fair pieces. One for him, one for Winkle, one for Fen. The otters only caught stones today, after all.',
+  'Well, almost away. He uses it one last time, to measure his bone into three fair pieces. One for him, one for Winkle, one for Splashkin. The otters only caught stones today, after all.',
   'And here is the brand-new rule. At noon, Gulliver crosses Wobblebottom Bridge and waves at the Other Dog. The Other Dog waves back. “Nice bone,” says Gulliver. “Mine is just right.”',
 ];
 
@@ -82,11 +82,11 @@ const step5: PageTexts = [
   'Gulliver looks down into the shiny water. There is the Other Dog, with droopy ears tied in a bow, holding a bone. And that bone looks BIGGER. Out comes the tape measure, of course.',
   'Gulliver leans right over to measure it. The Other Dog leans too. “Give me THAT one!” Gulliver barks. PLOP! His own bone drops into the river. The Other Dog wobbles, ripples and is gone.',
   'No bone. No Other Dog. Just ripples, going round and round. Gulliver sits down in the middle of the bridge and howls the longest, saddest bloodhound howl ever heard in Puddingford. Aroooooooo!',
-  'Here come Winkle and Fen, the fishing otters, tugging and puffing at a very heavy net. “It’s our best catch ever!” they shout. Gulliver’s ears untie themselves. “Maybe my bone is in there! And the BIGGER one too!”',
+  'Here come Winkle and Splashkin, the fishing otters, tugging and puffing at a very heavy net. “It’s our best catch ever!” they shout. Gulliver’s ears untie themselves. “Maybe my bone is in there! And the BIGGER one too!”',
   'Everyone pulls. {name} pulls. Gulliver pulls. Heave! Up comes the net with a squelch. Stones. Stones, stones, and one chipped teapot. “Heavy isn’t always good,” laugh the otters. “Some days you catch fish, some days stones.”',
   'But {name} notices a smell. Something gravy-ish, down between the stones and the teapot. {name} reaches in carefully and pulls it out. It’s Gulliver’s very own bone, soggy and muddy, but safe and sound!',
   'Gulliver holds it very gently. “There never was a bigger bone,” he says slowly. “That dog was ME, in the water. I dropped a real bone to grab a pretend one.” He puts the tape measure away.',
-  'Well, almost away. He uses it one last time, to measure his bone into three perfectly fair pieces. One for him, one for Winkle, one for Fen. The otters only caught stones today, after all, and they did help.',
+  'Well, almost away. He uses it one last time, to measure his bone into three perfectly fair pieces. One for him, one for Winkle, one for Splashkin. The otters only caught stones today, after all, and they did help.',
   'And here is the brand-new rule. At noon, Gulliver trots over Wobblebottom Bridge and waves at the Other Dog. The Other Dog waves back. “Nice bone,” says Gulliver, munching. “Mine is just right, thank you.”',
 ];
 
@@ -100,11 +100,11 @@ const step6: PageTexts = [
   'Gulliver peers down into the shiny water. There is the Other Dog, wrinkly, with droopy ears tied in a bow, holding a bone in his mouth. And that bone looks BIGGER. Much bigger. Out comes the tape measure, of course.',
   'Gulliver leans right over the edge to measure it. The Other Dog leans too, rather rudely. “Give me THAT one!” Gulliver barks. PLOP! His own bone drops into the river. The Other Dog wobbles, ripples and vanishes.',
   'No bone. No Other Dog. Just ripples, going round and round and round. Gulliver sits down in the very middle of the bridge and howls the longest, saddest, droopiest bloodhound howl ever heard in Puddingford. Aroooooooooo!',
-  'Along come Winkle and Fen, the fishing otters, one in a rainbow waistcoat and one in yellow wellies, tugging and puffing at a very heavy net. “It’s our best catch ever!” they shout. Gulliver’s ears untie themselves. “Maybe my bone is in there! And the BIGGER one too!”',
+  'Along come Winkle and Splashkin, the fishing otters, one in a rainbow waistcoat and one in yellow wellies, tugging and puffing at a very heavy net. “It’s our best catch ever!” they shout. Gulliver’s ears untie themselves. “Maybe my bone is in there! And the BIGGER one too!”',
   'Everyone pulls. {name} pulls. Gulliver pulls with his teeth. Heave! Up comes the net with a squelch. Stones. Stones, stones, and one chipped teapot. “Heavy isn’t always good,” laugh the otters. “Some days you catch fish, and some days you catch stones.”',
   'But {name} notices a smell. Something gravy-ish, deep down between the stones and the teapot. {name} reaches in carefully and pulls it out. It’s Gulliver’s very own bone, soggy and muddy and a little bit fishy, but safe and sound!',
   'Gulliver holds it very gently, as if it might float away. “There never was a bigger bone,” he says slowly. “That dog was ME, in the water. I dropped a real bone to grab a pretend one.” He puts the tape measure away.',
-  'Well, almost away. He uses it one last time, to measure his bone into three perfectly fair pieces. One for him, one for Winkle, one for Fen. The otters only caught stones and a teapot today, after all, and they did help.',
+  'Well, almost away. He uses it one last time, to measure his bone into three perfectly fair pieces. One for him, one for Winkle, one for Splashkin. The otters only caught stones and a teapot today, after all, and they did help.',
   'And here is the brand-new rule. Every noon, Gulliver trots over Wobblebottom Bridge and waves at the Other Dog. The Other Dog waves back. “Nice bone,” says Gulliver, munching happily. “Mine is just right, thank you.” And it is.',
 ];
 
@@ -121,7 +121,7 @@ export default {
   lesson:
     'If you grab for more, you can lose what you already have. What you’ve got can be just right.',
   artStyle:
-    'Cheerful, chunky risograph-style prints in three inks (tomato red, mustard yellow and teal) on warm cream paper, with slightly offset colors and speckled grain, like a handmade village poster. Puddingford is a tumbledown riverside village of crooked cottages, a striped bakery awning on Custard Lane and a big clock on the church; a pale lemon-yellow moon hangs in the daytime sky. Wobblebottom Bridge is a humpbacked stone bridge with a slightly wobbly railing over a slow, shiny river. Gulliver Droolsworth is a big, droopy, tan-and-brown bloodhound with heavy wrinkles, sad-looking eyes that are actually cheerful, a red collar with a yellow tape measure clipped to it, and very long ears that he ties up in a bow on top of his head whenever he measures something. The Other Dog is his exact upside-down reflection, wobbly with ripple lines. Mrs Crustwell is a round, floury hen in a striped apron. Winkle and Fen are sleek brown otters; Winkle wears a knitted rainbow waistcoat, Fen wears yellow wellies, and they share a big rope net. The Saturday bone is a huge, glossy, gravy-brown bone as long as a loaf. The child walks Gulliver on a long red lead.',
+    'Cheerful, chunky risograph-style prints in three inks (tomato red, mustard yellow and teal) on warm cream paper, with slightly offset colors and speckled grain, like a handmade village poster. Puddingford is a tumbledown riverside village of crooked cottages, a striped bakery awning on Custard Lane and a big clock on the church; a pale lemon-yellow moon hangs in the daytime sky. Wobblebottom Bridge is a humpbacked stone bridge with a slightly wobbly railing over a slow, shiny river. Gulliver Droolsworth is a big, droopy, tan-and-brown bloodhound with heavy wrinkles, sad-looking eyes that are actually cheerful, a red collar with a yellow tape measure clipped to it, and very long ears that he ties up in a bow on top of his head whenever he measures something. The Other Dog is his exact upside-down reflection, wobbly with ripple lines. Mrs Crustwell is a round, floury hen in a striped apron. Winkle and Splashkin are sleek brown otters; Winkle wears a knitted rainbow waistcoat, Splashkin wears yellow wellies, and they share a big rope net. The Saturday bone is a huge, glossy, gravy-brown bone as long as a loaf. The child walks Gulliver on a long red lead.',
   scenes: [
     'A cosy village street in Puddingford with a daytime moon; the child holding Gulliver’s red lead; Gulliver with a tape measure on his collar.',
     'Mrs Crustwell’s bakery on Custard Lane; Gulliver gazing lovingly at a giant gravy bone as long as a loaf.',
@@ -131,7 +131,7 @@ export default {
     'Gulliver peering over the bridge railing at the Other Dog in the shiny water, both holding bones, tape measures out.',
     'PLOP! The bone dropping into the river with a big splash, the reflection breaking into ripples.',
     'Gulliver sitting in the middle of the bridge, head back, howling a long wavy howl; the child patting his back.',
-    'Winkle in a rainbow waistcoat and Fen in yellow wellies hauling a bulging net; Gulliver’s ears flying up out of their bow.',
+    'Winkle in a rainbow waistcoat and Splashkin in yellow wellies hauling a bulging net; Gulliver’s ears flying up out of their bow.',
     'Everyone heaving on the net; it lands with a squelch, full of stones and one chipped flowery teapot; the otters laughing.',
     'The child reaching between the stones and pulling out the soggy, muddy gravy bone, smell lines curling up.',
     'Gulliver holding his bone gently, looking at his own reflection with a sheepish smile.',

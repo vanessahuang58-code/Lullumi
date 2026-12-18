@@ -12,11 +12,11 @@ import fAuntieBronwenTeachesASneakyGame from './auntie-bronwen-teaches-a-sneaky-
 import fAuntiePlumblyPacksOneMoreBite from './auntie-plumbly-packs-one-more-bite';
 import fAureliaHighcrestThrowsAwayTheUntidyOnes from './aurelia-highcrest-throws-away-the-untidy-ones';
 import fBarnstablePouchleyIsSavingItForLater from './barnstable-pouchley-is-saving-it-for-later';
+import fBarnstormFetlockFallsInTheBrookOnPurpose from './barnstorm-fetlock-falls-in-the-brook-on-purpose';
 import fBartholomewWoolstrapCaughtOneThisBig from './bartholomew-woolstrap-caught-one-this-big';
 import fBartlebyBlubbingtonWouldRatherGetSoggy from './bartleby-blubbington-would-rather-get-soggy';
 import fBartoloGrinwaterComesFromGrandCrocodiles from './bartolo-grinwater-comes-from-grand-crocodiles';
 import fBartrumHushmaneMustNeverHearARooster from './bartrum-hushmane-must-never-hear-a-rooster';
-import fBellamyFetlockFallsInTheBrookOnPurpose from './bellamy-fetlock-falls-in-the-brook-on-purpose';
 import fBellamyRoarwellAndTheVeryLastDeckchair from './bellamy-roarwell-and-the-very-last-deckchair';
 import fBellowsBlusterbyCountsHisPuffs from './bellows-blusterby-counts-his-puffs';
 import fBeneditoStaysCoolAsAPuddle from './benedito-stays-cool-as-a-puddle';
@@ -39,11 +39,12 @@ import fCaptainWeezieNoseworthyPantryPatrol from './captain-weezie-noseworthy-pa
 import fCassiopeiaCliffhallowIsNotAHen from './cassiopeia-cliffhallow-is-not-a-hen';
 import fCedricNoodlebyAsksTheWrongTool from './cedric-noodleby-asks-the-wrong-tool';
 import fClemmieHasNeverHadAJob from './clemmie-has-never-had-a-job';
+import fClovellaStrawbottomWantsALap from './clovella-strawbottom-wants-a-lap';
 import fCorneliusDroopwhistleHasAStoryAboutThat from './cornelius-droopwhistle-has-a-story-about-that';
-import fCorneliusSnickersnoutMeantToDoThat from './cornelius-snickersnout-meant-to-do-that';
 import fCosmoBleatleyChewsItThrough from './cosmo-bleatley-chews-it-through';
 import fCousinRozOnlyBrushesOnRaceDay from './cousin-roz-only-brushes-on-race-day';
 import fCressidaPottinghamSaysAndThen from './cressida-pottingham-says-and-then';
+import fCrispleySnickersnoutMeantToDoThat from './crispley-snickersnout-meant-to-do-that';
 import fCuthbertClatterbeakIsDefinitelyARaven from './cuthbert-clatterbeak-is-definitely-a-raven';
 import fDabneyDibbsSaysDibsBeforeHeLooks from './dabney-dibbs-says-dibs-before-he-looks';
 import fDadTheSocksAndTheLionWhoWouldRatherSing from './dad-the-socks-and-the-lion-who-would-rather-sing';
@@ -88,7 +89,6 @@ import fFarmerTumblebySingsASnakeWarm from './farmer-tumbleby-sings-a-snake-warm
 import fFarmerYolandaIsRingingSomeone from './farmer-yolanda-is-ringing-someone';
 import fFenellaSlinkwellWhistlesWhenSheFibs from './fenella-slinkwell-whistles-when-she-fibs';
 import fFenimoreJackabyWritesVeryBig from './fenimore-jackaby-writes-very-big';
-import fFennellaFidgetbrushPopsHerUmbrella from './fennella-fidgetbrush-pops-her-umbrella';
 import fFennickPlumebottomWillNotShare from './fennick-plumebottom-will-not-share';
 import fFerdiePuffingtonJumpedOverAPalmTreeJingle from './ferdie-puffington-jumped-over-a-palm-tree-jingle';
 import fFerdinandCrumbwhistleIsStuckInTight from './ferdinand-crumbwhistle-is-stuck-in-tight';
@@ -137,7 +137,6 @@ import fHeddaBarleycornGoesToTown from './hedda-barleycorn-goes-to-town';
 import fHennabelBuzzbrookWishesSpotsOnEverybody from './hennabel-buzzbrook-wishes-spots-on-everybody';
 import fHereIsTheCoatWithTwelveButtons from './here-is-the-coat-with-twelve-buttons';
 import fHettyHalfgallopIsAllRacehorse from './hetty-halfgallop-is-all-racehorse';
-import fHildaHaybottleWantsALap from './hilda-haybottle-wants-a-lap';
 import fHissopCoilworthySaysLeaveThatKnotAlone from './hissop-coilworthy-says-leave-that-knot-alone';
 import fHobnellaFlapdoodleCantSeeAThing from './hobnella-flapdoodle-cant-see-a-thing';
 import fHolbrookRootworthyHasNeverBentOnce from './holbrook-rootworthy-has-never-bent-once';
@@ -186,6 +185,7 @@ import fInspectorSwivelheadAndTheZigzagSheep from './inspector-swivelhead-and-th
 import fIsThisYourAxeCosimoChipperfield from './is-this-your-axe-cosimo-chipperfield';
 import fIvoNabwellPicksUpThingsThatStick from './ivo-nabwell-picks-up-things-that-stick';
 import fJarvisTuftwhistleIsDefinitelyNotGrey from './jarvis-tuftwhistle-is-definitely-not-grey';
+import fJemimaJinglefeatherIsInAHurry from './jemima-jinglefeather-is-in-a-hurry';
 import fJethroPocklingtonHasNeverOpenedHisUmbrella from './jethro-pocklington-has-never-opened-his-umbrella';
 import fJudgeHootworthDoesNotLookUp from './judge-hootworth-does-not-look-up';
 import fKingOrvilThunderpuddingSaysSplendid from './king-orvil-thunderpudding-says-splendid';
@@ -250,9 +250,9 @@ import fNotMyLoadSaidWellesleyHitchcombe from './not-my-load-said-wellesley-hitc
 import fObadiahCrowbellowAndTheCatWithReasons from './obadiah-crowbellow-and-the-cat-with-reasons';
 import fOctavianTwelvepointHatesHisKnees from './octavian-twelvepoint-hates-his-knees';
 import fOldAldericMossmantleCannotWishForBoth from './old-alderic-mossmantle-cannot-wish-for-both';
-import fOldCosimoHollowmaneCanOnlyGoMew from './old-cosimo-hollowmane-can-only-go-mew';
+import fOldAngusHeatherpatchSwapsHisSheepForTheSea from './old-angus-heatherpatch-swaps-his-sheep-for-the-sea';
 import fOldEbbKelpwhiskerKeepsTheHoles from './old-ebb-kelpwhisker-keeps-the-holes';
-import fOldEwartHeatherpatchSwapsHisSheepForTheSea from './old-ewart-heatherpatch-swaps-his-sheep-for-the-sea';
+import fOldLeopoldoHollowmaneCanOnlyGoMew from './old-leopoldo-hollowmane-can-only-go-mew';
 import fOldMurdoIsNotGoingToTheParty from './old-murdo-is-not-going-to-the-party';
 import fOllerbyThudfootIsWaitingForTheOwl from './ollerby-thudfoot-is-waiting-for-the-owl';
 import fOneGoodEggIsEnoughForADay from './one-good-egg-is-enough-for-a-day';
@@ -264,6 +264,7 @@ import fOttavioOttavioWhatsOnYourNose from './ottavio-ottavio-whats-on-your-nose
 import fOzwinGrowlsworthHasTwelveCactiAndNoVisitors from './ozwin-growlsworth-has-twelve-cacti-and-no-visitors';
 import fPeeblesSnicklebeakKeepsABookOfOopsies from './peebles-snicklebeak-keeps-a-book-of-oopsies';
 import fPellyNodsworthAgreesWithEverybody from './pelly-nodsworth-agrees-with-everybody';
+import fPennellaFidgetbrushPopsHerUmbrella from './pennella-fidgetbrush-pops-her-umbrella';
 import fPercyDunwiddleDoesNotWantAVelvetBlanket from './percy-dunwiddle-does-not-want-a-velvet-blanket';
 import fPetronellaRoaringtonNeedsItQuiet from './petronella-roarington-needs-it-quiet';
 import fPettiboneLilyworthSaysItShort from './pettibone-lilyworth-says-it-short';
@@ -281,7 +282,7 @@ import fPippinQuickstampLabelsItKitten from './pippin-quickstamp-labels-it-kitte
 import fPipsalinaFernsbyIsSorryAboutEverything from './pipsalina-fernsby-is-sorry-about-everything';
 import fPipwickPennyroyalSingsForAGrump from './pipwick-pennyroyal-sings-for-a-grump';
 import fPleaseDoNotBlowOnHorace from './please-do-not-blow-on-horace';
-import fPockettGrinwhistleGoesUpDorianGoesFlat from './pockett-grinwhistle-goes-up-dorian-goes-flat';
+import fPockettGrinwhistleGoesUpDumblebyGoesFlat from './pockett-grinwhistle-goes-up-dumbleby-goes-flat';
 import fPretzelSnaffletonMustNeverHaveABell from './pretzel-snaffleton-must-never-have-a-bell';
 import fPrimulaHopscotchHasAHundredBestFriends from './primula-hopscotch-has-a-hundred-best-friends';
 import fPrincePemroseIsPerfectlySafe from './prince-pemrose-is-perfectly-safe';
@@ -326,9 +327,9 @@ import fSirZebulonWhinemoreIsVeryHeavyActually from './sir-zebulon-whinemore-is-
 import fSkerryAndSpudHaveAWobblyFeeling from './skerry-and-spud-have-a-wobbly-feeling';
 import fSkiffyScampwhistleCopiesEverybody from './skiffy-scampwhistle-copies-everybody';
 import fSnagglewickIsTheBossOfTheOrchard from './snagglewick-is-the-boss-of-the-orchard';
-import fSneddonSlinkwellIsDefinitelyADumpling from './sneddon-slinkwell-is-definitely-a-dumpling';
+import fSneddonSlyfootIsDefinitelyADumpling from './sneddon-slyfoot-is-definitely-a-dumpling';
 import fSquallGobbleswickTestsItFirst from './squall-gobbleswick-tests-it-first';
-import fSqueepAndBartoloMopmaneMakeADeal from './squeep-and-bartolo-mopmane-make-a-deal';
+import fSqueepAndBodgettMopmaneMakeADeal from './squeep-and-bodgett-mopmane-make-a-deal';
 import fSterlingScrubbingtonDoesNotPush from './sterling-scrubbington-does-not-push';
 import fSundanceMellowmaneLetsItSlide from './sundance-mellowmane-lets-it-slide';
 import fTeamSteadyPailAndTheHundredChickens from './team-steady-pail-and-the-hundred-chickens';
@@ -369,8 +370,8 @@ import fUncleFitzroySaysThisTreeIsUseless from './uncle-fitzroy-says-this-tree-i
 import fUncleRufusForecastsHeavyGrumps from './uncle-rufus-forecasts-heavy-grumps';
 import fUncleTeodorAndTheChicksWithTeeth from './uncle-teodor-and-the-chicks-with-teeth';
 import fValentinoFanfareWouldLikeANewVoice from './valentino-fanfare-would-like-a-new-voice';
-import fValentinoPlushwoolLooksInEverySpoon from './valentino-plushwool-looks-in-every-spoon';
 import fVashtiRollawayAndTheLazyTreasure from './vashti-rollaway-and-the-lazy-treasure';
+import fVincenzoPlushwoolLooksInEverySpoon from './vincenzo-plushwool-looks-in-every-spoon';
 import fWallopSlurpwellWillDrinkTheWholePond from './wallop-slurpwell-will-drink-the-whole-pond';
 import fWalterPeerwellDidNotSeeThatComing from './walter-peerwell-did-not-see-that-coming';
 import fWellingtonPuddinghamIsVeryImportantHere from './wellington-puddingham-is-very-important-here';
@@ -386,7 +387,6 @@ import fWilfredGrizzlecoatHasAlwaysHadThisPillow from './wilfred-grizzlecoat-has
 import fWilmotBrambleshanksSaysSayAaah from './wilmot-brambleshanks-says-say-aaah';
 import fWimbleyPuddockTriesATinyBit from './wimbley-puddock-tries-a-tiny-bit';
 import fWinifredPottlewickTakesHerHouseToTheParty from './winifred-pottlewick-takes-her-house-to-the-party';
-import fWinnifredJinglefeatherIsInAHurry from './winnifred-jinglefeather-is-in-a-hurry';
 import fWinnowHopwhistleStampsEverythingUrgent from './winnow-hopwhistle-stamps-everything-urgent';
 import fWizzlePlopkinsJumpsFirst from './wizzle-plopkins-jumps-first';
 import fWolfReallyThisTimeLoveJoryFibbins from './wolf-really-this-time-love-jory-fibbins';
@@ -415,11 +415,11 @@ export const fableStories: readonly StarterStory[] = [
   fAuntiePlumblyPacksOneMoreBite,
   fAureliaHighcrestThrowsAwayTheUntidyOnes,
   fBarnstablePouchleyIsSavingItForLater,
+  fBarnstormFetlockFallsInTheBrookOnPurpose,
   fBartholomewWoolstrapCaughtOneThisBig,
   fBartlebyBlubbingtonWouldRatherGetSoggy,
   fBartoloGrinwaterComesFromGrandCrocodiles,
   fBartrumHushmaneMustNeverHearARooster,
-  fBellamyFetlockFallsInTheBrookOnPurpose,
   fBellamyRoarwellAndTheVeryLastDeckchair,
   fBellowsBlusterbyCountsHisPuffs,
   fBeneditoStaysCoolAsAPuddle,
@@ -442,11 +442,12 @@ export const fableStories: readonly StarterStory[] = [
   fCassiopeiaCliffhallowIsNotAHen,
   fCedricNoodlebyAsksTheWrongTool,
   fClemmieHasNeverHadAJob,
+  fClovellaStrawbottomWantsALap,
   fCorneliusDroopwhistleHasAStoryAboutThat,
-  fCorneliusSnickersnoutMeantToDoThat,
   fCosmoBleatleyChewsItThrough,
   fCousinRozOnlyBrushesOnRaceDay,
   fCressidaPottinghamSaysAndThen,
+  fCrispleySnickersnoutMeantToDoThat,
   fCuthbertClatterbeakIsDefinitelyARaven,
   fDabneyDibbsSaysDibsBeforeHeLooks,
   fDadTheSocksAndTheLionWhoWouldRatherSing,
@@ -491,7 +492,6 @@ export const fableStories: readonly StarterStory[] = [
   fFarmerYolandaIsRingingSomeone,
   fFenellaSlinkwellWhistlesWhenSheFibs,
   fFenimoreJackabyWritesVeryBig,
-  fFennellaFidgetbrushPopsHerUmbrella,
   fFennickPlumebottomWillNotShare,
   fFerdiePuffingtonJumpedOverAPalmTreeJingle,
   fFerdinandCrumbwhistleIsStuckInTight,
@@ -540,7 +540,6 @@ export const fableStories: readonly StarterStory[] = [
   fHennabelBuzzbrookWishesSpotsOnEverybody,
   fHereIsTheCoatWithTwelveButtons,
   fHettyHalfgallopIsAllRacehorse,
-  fHildaHaybottleWantsALap,
   fHissopCoilworthySaysLeaveThatKnotAlone,
   fHobnellaFlapdoodleCantSeeAThing,
   fHolbrookRootworthyHasNeverBentOnce,
@@ -589,6 +588,7 @@ export const fableStories: readonly StarterStory[] = [
   fIsThisYourAxeCosimoChipperfield,
   fIvoNabwellPicksUpThingsThatStick,
   fJarvisTuftwhistleIsDefinitelyNotGrey,
+  fJemimaJinglefeatherIsInAHurry,
   fJethroPocklingtonHasNeverOpenedHisUmbrella,
   fJudgeHootworthDoesNotLookUp,
   fKingOrvilThunderpuddingSaysSplendid,
@@ -653,9 +653,9 @@ export const fableStories: readonly StarterStory[] = [
   fObadiahCrowbellowAndTheCatWithReasons,
   fOctavianTwelvepointHatesHisKnees,
   fOldAldericMossmantleCannotWishForBoth,
-  fOldCosimoHollowmaneCanOnlyGoMew,
+  fOldAngusHeatherpatchSwapsHisSheepForTheSea,
   fOldEbbKelpwhiskerKeepsTheHoles,
-  fOldEwartHeatherpatchSwapsHisSheepForTheSea,
+  fOldLeopoldoHollowmaneCanOnlyGoMew,
   fOldMurdoIsNotGoingToTheParty,
   fOllerbyThudfootIsWaitingForTheOwl,
   fOneGoodEggIsEnoughForADay,
@@ -667,6 +667,7 @@ export const fableStories: readonly StarterStory[] = [
   fOzwinGrowlsworthHasTwelveCactiAndNoVisitors,
   fPeeblesSnicklebeakKeepsABookOfOopsies,
   fPellyNodsworthAgreesWithEverybody,
+  fPennellaFidgetbrushPopsHerUmbrella,
   fPercyDunwiddleDoesNotWantAVelvetBlanket,
   fPetronellaRoaringtonNeedsItQuiet,
   fPettiboneLilyworthSaysItShort,
@@ -684,7 +685,7 @@ export const fableStories: readonly StarterStory[] = [
   fPipsalinaFernsbyIsSorryAboutEverything,
   fPipwickPennyroyalSingsForAGrump,
   fPleaseDoNotBlowOnHorace,
-  fPockettGrinwhistleGoesUpDorianGoesFlat,
+  fPockettGrinwhistleGoesUpDumblebyGoesFlat,
   fPretzelSnaffletonMustNeverHaveABell,
   fPrimulaHopscotchHasAHundredBestFriends,
   fPrincePemroseIsPerfectlySafe,
@@ -729,9 +730,9 @@ export const fableStories: readonly StarterStory[] = [
   fSkerryAndSpudHaveAWobblyFeeling,
   fSkiffyScampwhistleCopiesEverybody,
   fSnagglewickIsTheBossOfTheOrchard,
-  fSneddonSlinkwellIsDefinitelyADumpling,
+  fSneddonSlyfootIsDefinitelyADumpling,
   fSquallGobbleswickTestsItFirst,
-  fSqueepAndBartoloMopmaneMakeADeal,
+  fSqueepAndBodgettMopmaneMakeADeal,
   fSterlingScrubbingtonDoesNotPush,
   fSundanceMellowmaneLetsItSlide,
   fTeamSteadyPailAndTheHundredChickens,
@@ -772,8 +773,8 @@ export const fableStories: readonly StarterStory[] = [
   fUncleRufusForecastsHeavyGrumps,
   fUncleTeodorAndTheChicksWithTeeth,
   fValentinoFanfareWouldLikeANewVoice,
-  fValentinoPlushwoolLooksInEverySpoon,
   fVashtiRollawayAndTheLazyTreasure,
+  fVincenzoPlushwoolLooksInEverySpoon,
   fWallopSlurpwellWillDrinkTheWholePond,
   fWalterPeerwellDidNotSeeThatComing,
   fWellingtonPuddinghamIsVeryImportantHere,
@@ -789,7 +790,6 @@ export const fableStories: readonly StarterStory[] = [
   fWilmotBrambleshanksSaysSayAaah,
   fWimbleyPuddockTriesATinyBit,
   fWinifredPottlewickTakesHerHouseToTheParty,
-  fWinnifredJinglefeatherIsInAHurry,
   fWinnowHopwhistleStampsEverythingUrgent,
   fWizzlePlopkinsJumpsFirst,
   fWolfReallyThisTimeLoveJoryFibbins,

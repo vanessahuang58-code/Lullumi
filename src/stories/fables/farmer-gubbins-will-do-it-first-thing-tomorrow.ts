@@ -59,7 +59,7 @@ const step3: PageTexts = [
   'There is Pockle, fast asleep in the farmer’s hammock, swinging gently. {name} tiptoes Pockle home. One, two, three, four.',
   'On Friday, Farmer Gubbins cuts the wheat himself. Swish, swish, swish! {name} stacks the sheaves. Mama counts a thousand swishes.',
   'On Saturday, he bakes a loaf as round as his tummy. A crumb for every lark! His gate sign says TODAY now.',
-  'On Sunday, the big surprise: Tic, Toc, Tilly and Pockle flap… and fly, all four, for the very first time!',
+  'On Sunday, the big surprise: Tic, Toc, Twee and Pockle flap… and fly, all four, for the very first time!',
   'Seven chalk lines. Four chicks in the hedge. One tired pig in his hammock, at last. Goodnight, {name}. Goodnight.',
 ];
 
@@ -80,7 +80,7 @@ const step4: PageTexts = [
   'There is Pockle, fast asleep in the farmer’s hammock, swinging gently, beside one big snoring pig. {name} tiptoes Pockle back to the hedge. One, two, three, four.',
   'On Friday, Farmer Gubbins cuts the wheat all by himself. Swish, swish, swish! {name} stacks the golden sheaves. It is hard, hot work. Mama counts one thousand swishes.',
   'On Saturday, the wheat becomes flour, and Farmer Gubbins bakes a loaf as round as his tummy. A crumb for every lark! His gate sign said TOMORROW. Now it says TODAY.',
-  'On Sunday comes the big surprise. Tic, Toc, Tilly and Pockle flap their little wings… and fly! All four, for the very first time, over the field, all by themselves.',
+  'On Sunday comes the big surprise. Tic, Toc, Twee and Pockle flap their little wings… and fly! All four, for the very first time, over the field, all by themselves.',
   'Seven chalk lines on the barn door. Four chicks in the hedge. One tired pig in his hammock, and this time he earned it. The moon cow winks. Goodnight, {name}. Goodnight.',
 ];
 
@@ -101,7 +101,7 @@ const step5: PageTexts = [
   'There is Pockle, fast asleep in the farmer’s hammock, swinging gently, right beside one big snoring pig. {name} lifts Pockle out without a sound and tiptoes back to the hedge. One, two, three, four.',
   'On Friday, Farmer Gubbins cuts the wheat all by himself. Swish, swish, swish! {name} stacks the golden sheaves. It is hard, hot, itchy work, and nobody naps. Mama counts one thousand and one swishes.',
   'On Saturday, the wheat is ground into flour, and Farmer Gubbins bakes a loaf as round as his tummy. A crumb for every lark! The sign on his gate used to say TOMORROW. Now it says TODAY.',
-  'On Sunday comes the biggest surprise of the week. Tic, Toc, Tilly and little Pockle flap their wings… and fly! All four of them, for the very first time, over the field, all by themselves.',
+  'On Sunday comes the biggest surprise of the week. Tic, Toc, Twee and little Pockle flap their wings… and fly! All four of them, for the very first time, over the field, all by themselves.',
   'Seven chalk lines on the barn door. Four chicks in the hedge. One tired pig asleep in his hammock, and this time he has earned it. High above, the moon cow winks. Goodnight, {name}. Goodnight.',
 ];
 
@@ -122,7 +122,7 @@ const step6: PageTexts = [
   'There is Pockle, fast asleep in the farmer’s hammock, swinging gently back and forth, right beside one big snoring pig. {name} lifts Pockle out without a single sound and tiptoes back to the hedge. One, two, three, four. Phew.',
   'On Friday, Farmer Gubbins cuts the wheat all by himself, from sunrise to sunset. Swish, swish, swish! {name} stacks the golden sheaves. It is hard, hot, itchy work, and nobody naps, not even once. Mama counts one thousand and one swishes.',
   'On Saturday, the wheat is ground into flour, and Farmer Gubbins bakes a loaf as round and golden as his tummy. A warm crumb for every lark! The sign on his gate used to say TOMORROW. Now, in fresh red paint, it says TODAY.',
-  'On Sunday comes the biggest surprise of the whole week. Tic, Toc, Tilly and little Pockle stand in a row, flap their brand-new wings… and fly! All four of them, for the very first time, up over the field, all by themselves.',
+  'On Sunday comes the biggest surprise of the whole week. Tic, Toc, Twee and little Pockle stand in a row, flap their brand-new wings… and fly! All four of them, for the very first time, up over the field, all by themselves.',
   'Seven chalk lines on the barn door. Four chicks asleep in the hedge. One tired pig snoring in his hammock, and this time he has truly earned it. High above, the moon cow winks and pulls the moon along. Goodnight, {name}. Goodnight.',
 ];
 
@@ -142,7 +142,7 @@ export default {
   lesson:
     'Waiting for someone else gets nothing done. When you really want something to happen, start it yourself.',
   artStyle:
-    'Warm, sun-baked watercolour and coloured pencil with soft golden light by day and deep blue washes by night, under two round moons, one big and creamy, one small and pink. Barleybright Farm has tall rippling wheat, a red barn with a chalk tally on its door that grows one line each day, a hammock strung between two apple trees and a wooden gate with a hand-painted sign (TOMORROW, later repainted TODAY). Mama Trillwhistle is a speckled brown skylark with a crest that sticks straight up like a shaving brush and a tiny blue gingham apron; she counts on her wingtips. Her four chicks are round fluffballs: Tic and Toc are identical twins, Tilly has one extra-long tuft, and little Pockle is the smallest, with a stubby tail. Farmer Gubbins is a round pink pig with a pot belly, blue dungarees with one strap always flapping loose, and a daisy tucked behind one ear. Great Aunt Moonbelle is an enormous, calm, black-and-white cow who floats down from the night sky, chewing slowly, with a glowing lantern hanging from one horn and a long silver harness trailing up to the moon. Gentle, funny, sleepy.',
+    'Warm, sun-baked watercolour and coloured pencil with soft golden light by day and deep blue washes by night, under two round moons, one big and creamy, one small and pink. Barleybright Farm has tall rippling wheat, a red barn with a chalk tally on its door that grows one line each day, a hammock strung between two apple trees and a wooden gate with a hand-painted sign (TOMORROW, later repainted TODAY). Mama Trillwhistle is a speckled brown skylark with a crest that sticks straight up like a shaving brush and a tiny blue gingham apron; she counts on her wingtips. Her four chicks are round fluffballs: Tic and Toc are identical twins, Twee has one extra-long tuft, and little Pockle is the smallest, with a stubby tail. Farmer Gubbins is a round pink pig with a pot belly, blue dungarees with one strap always flapping loose, and a daisy tucked behind one ear. Great Aunt Moonbelle is an enormous, calm, black-and-white cow who floats down from the night sky, chewing slowly, with a glowing lantern hanging from one horn and a long silver harness trailing up to the moon. Gentle, funny, sleepy.',
   scenes: [
     'Golden wheat under two moons; a hidden nest with Mama Trillwhistle counting four fluffy chicks on her wingtips; the child arriving at the farm gate with a small suitcase.',
     'Farmer Gubbins patting the tall wheat with one dungaree strap flapping, then flopping into his hammock between two apple trees; gate sign reads TOMORROW.',

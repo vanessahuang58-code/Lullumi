@@ -151,7 +151,7 @@ export default {
     'Spatter and Kindle peeping out of the fireplace, whispering, eyes wide.',
     'The child crouching to meet the two salamanders tiptoeing out with matchbox suitcases.',
     'The child asking a question; Sir Cinderwick staring at the lamp, which plays music notes but holds no book.',
-    'A cold, dark cave with a dead fireplace; the lamp’s notes going round and round; Sir Cinderwick shivering in his scarf.',
+    'A cold, dark cave with a cold, empty fireplace; the lamp’s notes going round and round; Sir Cinderwick shivering in his scarf.',
     'RULE FOUR banner: Sir Cinderwick running through the rain after the cart, his flame fizzling to a soggy puff.',
     'Sir Cinderwick handing back trumpet, top and lamp; Glimmett glowing again in his paw; the emu handing back the kettle.',
     'Sir Cinderwick kneeling at the cave door to the two salamanders; little suitcases being unpacked.',

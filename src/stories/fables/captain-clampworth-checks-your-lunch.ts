@@ -40,7 +40,7 @@ const step2: PageTexts = [
 const step3: PageTexts = [
   'Up on the chimneys of Starbottle Street, the pigeons and {name} sit down for a treat.',
   'SWOOP! comes a kite with her ribbons a-flap, and “Sorry! Can’t stop!” She snatches a bap. Coo, coo, what can we do?',
-  'Bang! goes the walnut. “A meeting!” says Puff. “That kite comes EVERY day. Enough is enough!” Coo, coo, what can we do?',
+  'Bang! goes the walnut. “A meeting!” says Puffkin. “That kite comes EVERY day. Enough is enough!” Coo, coo, what can we do?',
   'Three ladybirds snooze on old Grandpa’s white head. “Don’t brush them,” he says, “or new hungry ones come instead.”',
   'But nobody listens. “A hawk is the thing! Captain Clampworth will guard us!” they cheer and they sing.',
   'He comes with a whistle, a sash and a book. TWEET! Off goes the kite with a worried look.',

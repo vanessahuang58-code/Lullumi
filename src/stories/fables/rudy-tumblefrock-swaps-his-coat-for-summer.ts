@@ -25,7 +25,7 @@ const step1: PageTexts = [
 const step2: PageTexts = [
   'Dear {name}, I spent ALL my money! PARP! Love, Rudy!!!',
   'SNOWMELT SWAP SHOP. We swap anything. No pickles. Mrs. Ledgerly.',
-  'Dear Rudy, here is a big warm coat. Love, Great-Aunt Pudding.',
+  'Dear Rudy, here is a big warm coat. Love, Great-Aunt Muffle.',
   'Hello, Frostwhistle! Is it summer? Sorry I’m early! Zippa the swallow.',
   'Dear {name}, a swallow!!! It’s summer!!! No more coat!!! Rudy',
   'RECEIPT: One coat. Swapped for flip-flops and a paddling pool.',
@@ -46,7 +46,7 @@ const step2: PageTexts = [
 const step3: PageTexts = [
   'Dear {name}, I spent ALL my birthday money! On a trumpet that only goes PARP! Come and see! Love, Rudy!!!',
   'SNOWMELT SWAP SHOP, Icicle Row. We swap anything. No pickles. No refunds. Signed, Mrs. Ledgerly (the hare in charge).',
-  'Dearest Rudy, here is your coat. Forty pockets. Keep it on until summer, the REAL summer. Love, Great-Aunt Pudding.',
+  'Dearest Rudy, here is your coat. Forty pockets. Keep it on until summer, the REAL summer. Love, Great-Aunt Muffle.',
   'Hello, Frostwhistle Valley! I’m HERE! Is it summer yet? Sorry I’m early. I always am. Love, Zippa the swallow x',
   'Dear {name}, I SAW A SWALLOW!!! Swallows mean summer!!! So I don’t need my big coat!!! Rudy!!!',
   'RECEIPT. Mrs. Ledgerly received: one huge coat, forty pockets. Rudy received: flip-flops, a paddling pool and a beach ball.',
@@ -67,7 +67,7 @@ const step3: PageTexts = [
 const step4: PageTexts = [
   'Dear {name}, I spent ALL my birthday money in one morning! On: a trumpet that only goes PARP, a left-pawed spoon, and invisible stickers! Come and see! Love, Rudy!!!',
   'SNOWMELT SWAP SHOP, Icicle Row, Frostwhistle Valley. We swap anything. No pickles. No refunds. Signed, Mrs. Ledgerly, the hare in charge. P.S. The trumpet may NOT come back.',
-  'Dearest Rudy, here is your new coat. I knitted it myself. It has forty pockets. Keep it on until summer, the REAL summer. Remember, one swallow is not a summer. Love, Great-Aunt Pudding.',
+  'Dearest Rudy, here is your new coat. I knitted it myself. It has forty pockets. Keep it on until summer, the REAL summer. Remember, one swallow is not a summer. Love, Great-Aunt Muffle.',
   'Hello, Frostwhistle Valley! I’m HERE! Is it summer yet? It looks quite white. Sorry I’m early. I always am. I read my calendar upside down. Love, Zippa the swallow x',
   'Dear {name}, I SAW A SWALLOW!!! On my roof!!! Swallows mean summer!!! So I don’t need my big hot coat anymore!!! I am off to the Swap Shop!!! Rudy!!!',
   'RECEIPT. Mrs. Ledgerly received: one huge coat, forty pockets, three with crumbs. Rudy received: flip-flops, a paddling pool, a beach ball and an ice lolly. Are you sure, Rudy?',
@@ -88,7 +88,7 @@ const step4: PageTexts = [
 const step5: PageTexts = [
   'Dear {name}, I spent ALL my birthday money in one single morning! On: a trumpet that only goes PARP, a left-pawed spoon, and a box of invisible stickers (I can’t find them). Come and see! Love, Rudy!!!',
   'SNOWMELT SWAP SHOP, Icicle Row, Frostwhistle Valley. We swap anything. No pickles. No refunds. Signed, Mrs. Ledgerly, the hare in charge. P.S. The trumpet may NOT come back. It parped at a customer.',
-  'Dearest Rudy, here is your new coat. I knitted it myself, all winter. It has forty pockets. Keep it on until summer, the REAL summer. And remember, one swallow is not a summer. Love, Great-Aunt Pudding.',
+  'Dearest Rudy, here is your new coat. I knitted it myself, all winter. It has forty pockets. Keep it on until summer, the REAL summer. And remember, one swallow is not a summer. Love, Great-Aunt Muffle.',
   'Hello, Frostwhistle Valley! I’m HERE! Is it summer yet? It looks quite white and crunchy. Sorry I’m early. I always am. I read my calendar upside down again. Love, Zippa the swallow x',
   'Dear {name}, I SAW A SWALLOW!!! A real one, on my roof!!! Swallows mean summer!!! So I don’t need my big hot coat anymore!!! I am off to the Swap Shop RIGHT NOW!!! Rudy!!!',
   'RECEIPT. Mrs. Ledgerly received: one huge coat, forty pockets, three of them with crumbs. Rudy received: flip-flops, a paddling pool, a beach ball and an ice lolly. Are you quite sure about this, Rudy?',
@@ -109,7 +109,7 @@ const step5: PageTexts = [
 const step6: PageTexts = [
   'Dear {name}, I spent ALL my birthday money in one single morning! On: a trumpet that only goes PARP, a left-pawed spoon, a jar of fog, and a box of invisible stickers (I can’t find them anywhere). Come and see! Love, Rudy!!!',
   'SNOWMELT SWAP SHOP, Icicle Row, Frostwhistle Valley. We swap anything. No pickles. No refunds. Signed, Mrs. Ledgerly, the hare in charge, with receipts. P.S. The trumpet may NOT come back. It parped at a customer.',
-  'Dearest Rudy, here is your new coat. I knitted it myself, all winter long, by the fire. It has forty pockets. Keep it on until summer, the REAL summer. And remember, my sausage, one swallow is not a summer. Love, Great-Aunt Pudding.',
+  'Dearest Rudy, here is your new coat. I knitted it myself, all winter long, by the fire. It has forty pockets. Keep it on until summer, the REAL summer. And remember, my sausage, one swallow is not a summer. Love, Great-Aunt Muffle.',
   'Hello, Frostwhistle Valley! I’m HERE! Is it summer yet? It looks quite white and crunchy from up here. Sorry I’m early. I always am, to everything. I read my calendar upside down again. Love, Zippa the swallow x',
   'Dear {name}, I SAW A SWALLOW!!! A real one, sitting on my roof!!! Everybody knows swallows mean summer!!! So I don’t need my big hot coat anymore, do I!!! I am off to the Swap Shop RIGHT NOW!!! Rudy!!!',
   'RECEIPT. Mrs. Ledgerly received: one huge knitted coat, forty pockets, three of them with crumbs. Rudy received: flip-flops for trotters, a paddling pool, a beach ball and an ice lolly. Are you quite sure about this, Rudy?',
@@ -139,11 +139,11 @@ export default {
   lesson:
     'One swallow doesn’t make a summer: wait until you’re really sure before you give away what you need.',
   artStyle:
-    'Each page is a letter, note, receipt, postcard or sign laid on a picture, in cosy mixed-media collage: real-looking paper scraps (lined notebook paper, a tiny airmail postcard, a till receipt, a wooden weather board) collaged over soft watercolour scenes of Frostwhistle Valley, a snowy mountain village with crooked chimneys, Icicle Row and a frozen pond, under a pale mint sky with a small pink planet. Palette of snow white, berry red, mint, butter yellow and knitted-wool brown, warming to green and gold at the end. Rudy Tumblefrock is a round, pink young pig with big ears, a curly tail, and a gigantic patchwork knitted coat with forty pockets in different colours; his letters are in fat felt-tip with far too many exclamation marks and little doodles. Mrs. Ledgerly is a tall, dry grey hare with a pencil behind one ear and a long striped shop apron; her notes are neat, in ink, on receipts. Zippa is a tiny navy-blue swallow with a rusty-red face and a long forked tail; her postcards are stamp-sized. Great-Aunt Pudding appears only as loopy handwriting with a knitting doodle. The pictures behind the letters show the jokes: the invisible stickers box, a frozen paddling pool, a beach ball in the snow.',
+    'Each page is a letter, note, receipt, postcard or sign laid on a picture, in cosy mixed-media collage: real-looking paper scraps (lined notebook paper, a tiny airmail postcard, a till receipt, a wooden weather board) collaged over soft watercolour scenes of Frostwhistle Valley, a snowy mountain village with crooked chimneys, Icicle Row and a frozen pond, under a pale mint sky with a small pink planet. Palette of snow white, berry red, mint, butter yellow and knitted-wool brown, warming to green and gold at the end. Rudy Tumblefrock is a round, pink young pig with big ears, a curly tail, and a gigantic patchwork knitted coat with forty pockets in different colours; his letters are in fat felt-tip with far too many exclamation marks and little doodles. Mrs. Ledgerly is a tall, dry grey hare with a pencil behind one ear and a long striped shop apron; her notes are neat, in ink, on receipts. Zippa is a tiny navy-blue swallow with a rusty-red face and a long forked tail; her postcards are stamp-sized. Great-Aunt Muffle appears only as loopy handwriting with a knitting doodle. The pictures behind the letters show the jokes: the invisible stickers box, a frozen paddling pool, a beach ball in the snow.',
   scenes: [
     'Rudy’s felt-tip letter, with Rudy behind it in his small house surrounded by a PARP trumpet, a left-pawed spoon and an empty-looking box labelled INVISIBLE STICKERS.',
     'The Snowmelt Swap Shop sign on Icicle Row; Mrs. Ledgerly the hare at the door with a pencil behind her ear; a NO PICKLES notice.',
-    'A loopy letter from Great-Aunt Pudding pinned to a huge patchwork coat with forty pockets; Rudy beaming inside it.',
+    'A loopy letter from Great-Aunt Muffle pinned to a huge patchwork coat with forty pockets; Rudy beaming inside it.',
     'A stamp-sized postcard; tiny Zippa the swallow alone on a snowy roof, looking puzzled at the snow.',
     'Rudy pointing up at the single swallow, already shrugging off his coat, exclamation marks flying everywhere.',
     'A long till receipt; Rudy in flip-flops carrying a paddling pool and a beach ball out of the shop through the snow; Mrs. Ledgerly raising an eyebrow.',

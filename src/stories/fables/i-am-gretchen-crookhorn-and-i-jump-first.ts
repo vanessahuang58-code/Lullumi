@@ -8,7 +8,7 @@ const step1: PageTexts = [
   'Steam. Lovely, lovely…',
   'A stoat! A poem!',
   'SPLOOSH! Five thousand!',
-  'Pooh. Eggy.',
+  'Phew. Eggy.',
   'Up my horns? Hey!',
   'Thanks! Bye! Oh.',
   'Slip. Slide. Stars.',

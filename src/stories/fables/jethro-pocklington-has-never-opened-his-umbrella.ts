@@ -68,7 +68,7 @@ const step3: PageTexts = [
 
 /** Ages 4-5 challenging, ages 6-7 harder and ages 8-9 simple. */
 const step4: PageTexts = [
-  'On Pebblecup Farm, {name} helps Prue Peckaby the hen scratch for corn. Scratch, scratch… a button! Prue sniffs it. “Can I eat it? No. Worth exactly nought corn kernels to me.”',
+  'On Scratchbury Farm, {name} helps Prue Peckaby the hen scratch for corn. Scratch, scratch… a button! Prue sniffs it. “Can I eat it? No. Worth exactly nought corn kernels to me.”',
   'Over the wall it flies, and Jethro Pocklington the pack rat catches it. “Treasure!” He buries it under the plum tree and pats the earth. This is the hoard of Jethro Pocklington: a button.',
   'Next morning, Prue scratches up a bell. Can I eat it? No! Over the wall it goes. This is the hoard of Jethro Pocklington: a bell and a button.',
   'The morning after that, a spoon. Can I eat it? No! Over the wall. This is the hoard of Jethro Pocklington: a spoon, a bell and a button.',
@@ -90,7 +90,7 @@ const step4: PageTexts = [
 
 /** Ages 6-7 challenging and ages 8-9 harder. */
 const step5: PageTexts = [
-  'On Pebblecup Farm, at the foot of Moonstone Hill, {name} helps Prue Peckaby the hen scratch for corn. Scratch, scratch… a button! Prue sniffs it. “Can I eat it? No. Worth exactly nought corn kernels to me.”',
+  'On Scratchbury Farm, at the foot of Moonstone Hill, {name} helps Prue Peckaby the hen scratch for corn. Scratch, scratch… a button! Prue sniffs it. “Can I eat it? No. Worth exactly nought corn kernels to me.”',
   'Over the wall it flies, and Jethro Pocklington the pack rat catches it in his little wheelbarrow. “Treasure!” He buries it under the plum tree and pats the earth flat. This is the hoard of Jethro Pocklington: a button.',
   'Next morning, Prue scratches up a bell. Can I eat it? No! Over the wall it goes, ting! This is the hoard of Jethro Pocklington: a bell and a button.',
   'The morning after that, a spoon. Can I eat it? No! Over the wall it goes, clink! This is the hoard of Jethro Pocklington: a spoon, a bell and a button.',
@@ -112,7 +112,7 @@ const step5: PageTexts = [
 
 /** Ages 8-9 at the most challenging level. */
 const step6: PageTexts = [
-  'On Pebblecup Farm, at the foot of Moonstone Hill, {name} is helping Prue Peckaby the hen scratch for corn. Scratch, scratch… a button! Prue sniffs it suspiciously. “Can I eat it? No. Worth exactly nought corn kernels to me. Next!”',
+  'On Scratchbury Farm, at the foot of Moonstone Hill, {name} is helping Prue Peckaby the hen scratch for corn. Scratch, scratch… a button! Prue sniffs it suspiciously. “Can I eat it? No. Worth exactly nought corn kernels to me. Next!”',
   'Over the wall it flies, and Jethro Pocklington the pack rat catches it in his little wheelbarrow. “Treasure!” He buries it under the old plum tree and pats the earth flat with both paws. This is the hoard of Jethro Pocklington: a button.',
   'Next morning, Prue scratches up a bell. Can I eat it? No! Over the wall it goes, ting! Jethro buries it beside the first. This is the hoard of Jethro Pocklington: a bell and a button.',
   'The morning after that, a spoon. Can I eat it? No! Over the wall it goes, clink! Jethro buries it with the others. This is the hoard of Jethro Pocklington: a spoon, a bell and a button.',
@@ -148,7 +148,7 @@ export default {
   lesson:
     'A treasure is only worth something if it’s useful, so use and share what you have instead of hiding it away.',
   artStyle:
-    'Cheerful cut-paper collage with patterned papers and gentle colored-pencil shading, in plum purple, corn yellow, soil brown and grass green, on Pebblecup Farm at the foot of Moonstone Hill, where a pale moon shaped like a pebble shows in the daytime sky. A low stone wall divides the hen yard from an old plum tree. Prue Peckaby is a plump speckled hen in a yellow corn-cob-print headscarf, beak always slightly sniffy. Jethro Pocklington is a small brown pack rat in a too-neat green velvet waistcoat, pushing a tiny wooden wheelbarrow, with a tightly rolled red umbrella (still with its paper label) under one arm; soggy fur in the rain pages. Corbin Dimmock is a velvety black mole in a patched oatmeal cardigan who lives in a round, cosy burrow. The hoard is always drawn the same: a brass button, a little silver bell, a dented spoon, a blue swirl marble, a thimble, a long red ribbon and a jewel as big as a plum, sparkling. Each cumulative page lines up the hoard along the bottom like a growing row. Busy, bright and funny.',
+    'Cheerful cut-paper collage with patterned papers and gentle colored-pencil shading, in plum purple, corn yellow, soil brown and grass green, on Scratchbury Farm at the foot of Moonstone Hill, where a pale moon shaped like a pebble shows in the daytime sky. A low stone wall divides the hen yard from an old plum tree. Prue Peckaby is a plump speckled hen in a yellow corn-cob-print headscarf, beak always slightly sniffy. Jethro Pocklington is a small brown pack rat in a too-neat green velvet waistcoat, pushing a tiny wooden wheelbarrow, with a tightly rolled red umbrella (still with its paper label) under one arm; soggy fur in the rain pages. Corbin Dimmock is a velvety black mole in a patched oatmeal cardigan who lives in a round, cosy burrow. The hoard is always drawn the same: a brass button, a little silver bell, a dented spoon, a blue swirl marble, a thimble, a long red ribbon and a jewel as big as a plum, sparkling. Each cumulative page lines up the hoard along the bottom like a growing row. Busy, bright and funny.',
   scenes: [
     'The hen yard: the child and Prue scratching in the dirt; Prue holding up a brass button with a sniffy look.',
     'The button flying over the wall into Jethro’s wheelbarrow; Jethro burying it under the plum tree; a row with one button at the bottom.',

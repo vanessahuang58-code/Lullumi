@@ -57,7 +57,7 @@ const step3: PageTexts = [
 /** Ages 4-5 challenging, ages 6-7 harder and ages 8-9 simple. */
 const step4: PageTexts = [
   'Here is everything you need to know about leopards, {name}. Leopards LOVE their spots. Lady Persimmon Dappleworth, the grandest leopard on the Sunsplit Plains, loves hers most of all.',
-  'Leopards count their spots every single morning. Persimmon has 101 spots, and every spot has a name: Gerald, Pip, Duchess, Beatrice… That is why she is always, always late.',
+  'Leopards count their spots every single morning. Persimmon has 101 spots, and every spot has a name: Sprinkleton, Dibbet, Duchess, Beatrice… That is why she is always, always late.',
   'And leopards must NEVER, EVER get jam on their spots. Not strawberry jam. Not blackberry jam. Not one tiny sticky drop. That is the most important rule of all.',
   'Foxes are different. Rowan Pocketby has a plain ginger coat and a patchwork waistcoat with eleven bulging pockets. Whatever goes wrong, he pats a pocket and says, “I’ve got a thing for that!”',
   'Today is the Big Baobab Fair, and Judge Wobbleknees the ostrich will choose the Finest Animal. “My coat has 101 spots,” purrs Persimmon. “My head has 101 ideas,” says Rowan.',
@@ -75,7 +75,7 @@ const step4: PageTexts = [
 /** Ages 6-7 challenging and ages 8-9 harder. */
 const step5: PageTexts = [
   'Here is everything you need to know about leopards, {name}. Leopards LOVE their spots. Lady Persimmon Dappleworth, the grandest leopard on the Sunsplit Plains, loves hers most of all, and polishes them with a silk hanky.',
-  'Leopards count their spots every single morning. Persimmon has 101 spots, and every spot has its own name: Gerald, Pip, Duchess, Little Norman, Beatrice… That is why Persimmon is always, always, ALWAYS late.',
+  'Leopards count their spots every single morning. Persimmon has 101 spots, and every spot has its own name: Sprinkleton, Dibbet, Duchess, Little Nubkins, Beatrice… That is why Persimmon is always, always, ALWAYS late.',
   'And leopards must NEVER, EVER get jam on their spots. Not strawberry jam. Not blackberry jam. Not one teeny, sticky drop. That is the most important leopard rule of all. Write it down.',
   'Foxes are different. Rowan Pocketby has a plain ginger coat, no spots at all, and a patchwork waistcoat with eleven bulging pockets that clink when he walks. Whatever goes wrong, he pats a pocket and says, “I’ve got a thing for that!”',
   'Today is the Big Baobab Fair, and Judge Wobbleknees the ostrich will choose the Finest Animal on the Plains. “My coat has 101 spots,” purrs Persimmon. “My head has 101 ideas,” says Rowan. Persimmon snorts.',
@@ -93,7 +93,7 @@ const step5: PageTexts = [
 /** Ages 8-9 at the most challenging level. */
 const step6: PageTexts = [
   'Here is everything you need to know about leopards, {name}. Leopards LOVE their spots. Lady Persimmon Dappleworth, the grandest leopard on the Sunsplit Plains, loves hers most of all. She polishes them every morning with a silk hanky until they gleam.',
-  'Leopards count their spots every single morning, very slowly, out loud. Persimmon has 101 spots, and every spot has its own name: Gerald, Pip, Duchess, Little Norman, Beatrice… That is why Persimmon is always, always, ALWAYS late for everything.',
+  'Leopards count their spots every single morning, very slowly, out loud. Persimmon has 101 spots, and every spot has its own name: Sprinkleton, Dibbet, Duchess, Little Nubkins, Beatrice… That is why Persimmon is always, always, ALWAYS late for everything.',
   'And leopards must NEVER, EVER get jam on their spots. Not strawberry jam. Not blackberry jam. Not apricot, gooseberry or plum. Not one teeny, sticky drop. That is the most important leopard rule of all. Please write it down somewhere.',
   'Foxes are different. Rowan Pocketby has a plain ginger coat with no spots at all, and a patchwork waistcoat with eleven bulging pockets that clink and clatter when he walks. Whatever goes wrong, he pats a pocket and says, “I’ve got a thing for that!”',
   'Today is the Big Baobab Fair, and Judge Wobbleknees the ostrich will choose the Finest Animal on the Plains. “My coat has 101 spots,” purrs Persimmon, fluttering her lashes. “My head has 101 ideas,” says Rowan. Persimmon snorts so hard her whiskers wobble.',
@@ -123,7 +123,7 @@ export default {
     'Bold cut-paper collage with gouache texture and torn-paper edges, like a sunny fair poster. The Sunsplit Plains sit under two suns, one lemon and one tangerine, with flat-topped acacias, a giant baobab strung with bunting, striped fair stalls and a red-and-cream judges’ stage. Palette: savanna gold, terracotta, leaf green, sky turquoise and one deep blackberry purple saved for the jam. Lady Persimmon Dappleworth is a tall, elegant golden leopard with exactly 101 black rosette spots, a silk lilac hanky tucked in her collar, long fluttery lashes and a nose held high; when the button stands in for Beatrice it is a shiny black button with four holes, high on her back. Rowan Pocketby is a small, scruffy, plain ginger fox with a white tail tip and a patchwork waistcoat of eleven mismatched bulging pockets (spoon handle, string and sock poking out). Judge Wobbleknees is a lanky ostrich in a tiny rosette sash. Mrs. Squelchley is a round pink hippo in a flowery apron with a giant copper jam pot. Beatrice is a red ladybird with black dots who looks exactly like a spot from far away. Funny, warm and busy, with small background gags on every stall.',
   scenes: [
     'Lady Persimmon on a sunny rock under two suns, polishing her spots with a silk hanky while the child watches.',
-    'Persimmon counting her spots out loud with a pointy claw, tiny name labels floating by each spot (Gerald, Pip, Duchess, Beatrice); a clock showing she is late.',
+    'Persimmon counting her spots out loud with a pointy claw, tiny name labels floating by each spot (Sprinkleton, Dibbet, Duchess, Beatrice); a clock showing she is late.',
     'A big rule sign with a crossed-out jam jar; Persimmon looking at it very seriously, the child copying her serious face.',
     'Rowan Pocketby in his patchwork waistcoat, pockets bulging, a spoon and a sock poking out, patting a pocket proudly.',
     'The Big Baobab Fair: bunting, stalls, Judge Wobbleknees the ostrich; Persimmon showing off her coat, Rowan tapping his head.',

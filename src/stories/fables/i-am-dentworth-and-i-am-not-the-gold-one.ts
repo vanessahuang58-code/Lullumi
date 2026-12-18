@@ -56,7 +56,7 @@ const step3: PageTexts = [
 
 /** Ages 4-5 challenging, ages 6-7 harder and ages 8-9 simple. */
 const step4: PageTexts = [
-  'I am a spade. Not a shiny spade. A dented, rusty, wobbly spade called Dentworth. I am the best digger in Puddingstone Valley. Ask anyone.',
+  'I am a spade. Not a shiny spade. A dented, rusty, wobbly spade called Dentworth. I am the best digger in Grubstone Valley. Ask anyone.',
   'Dulcie Burrowdown is a mole with jam-jar spectacles and a buttercup hat. Buttercups make her sneeze. “They do NOT,” she says. Today Dulcie and {name} are digging carrots.',
   '“Ah… ah… ACHOO!” I fly out of Dulcie’s paws and into the river. SPLOSH. I would like to say I landed gracefully. I landed upside down.',
   'At the bottom is the Lost Property Office of Constance Underburble, an otter in a cardigan. She files me under S. Next to me is a GOLD spade. Show-off.',
@@ -74,7 +74,7 @@ const step4: PageTexts = [
 
 /** Ages 6-7 challenging and ages 8-9 harder. */
 const step5: PageTexts = [
-  'I am a spade. Not a shiny spade. A dented, rusty, slightly wobbly spade, and my name is Dentworth. I am the best digger in Puddingstone Valley. Ask anyone.',
+  'I am a spade. Not a shiny spade. A dented, rusty, slightly wobbly spade, and my name is Dentworth. I am the best digger in Grubstone Valley. Ask anyone.',
   'Dulcie Burrowdown is a mole with jam-jar spectacles and a hat of buttercups. Buttercups make her sneeze. “They do NOT,” she says. Today Dulcie and {name} are digging carrots.',
   '“Ah… ah… ACHOO!” I fly out of Dulcie’s paws, spin over the carrots and land in the river. SPLOSH. I would like to say I landed gracefully. I landed upside down.',
   'At the bottom is the Lost Property Office of Constance Underburble, an otter in a cardigan. She stamps me FOUND and files me under S. Next to me is a GOLD spade. Show-off.',
@@ -92,7 +92,7 @@ const step5: PageTexts = [
 
 /** Ages 8-9 at the most challenging level. */
 const step6: PageTexts = [
-  'I am a spade. Not a shiny spade. A dented, rusty, slightly wobbly spade, and my name is Dentworth. I am the best digger in Puddingstone Valley. Ask anyone. Well, ask Dulcie.',
+  'I am a spade. Not a shiny spade. A dented, rusty, slightly wobbly spade, and my name is Dentworth. I am the best digger in Grubstone Valley. Ask anyone. Well, ask Dulcie.',
   'Dulcie Burrowdown is a mole with spectacles as thick as jam-jar bottoms and a hat of buttercups. Buttercups make her sneeze. “They do NOT,” she says. Today Dulcie and {name} are digging carrots by the river.',
   '“Ah… ah… ACHOO!” I fly out of Dulcie’s paws, spin over the carrots and land in the river. SPLOSH. I would like to say I landed gracefully. I did not. I landed upside down, with a frog on me.',
   'At the bottom of the river is the Lost Property Office of Constance Underburble, an otter in a cardigan. She stamps me FOUND and files me under S. Next to me is a GOLD spade. Show-off.',
@@ -121,7 +121,7 @@ export default {
   lesson:
     'Telling the truth is worth more than gold. Fibbing to get more can leave you with nothing.',
   artStyle:
-    'Chunky, textured linocut-style prints with hand-inked outlines and printed color layers slightly off-register, in a riverside palette of mossy green, river teal, rust orange, buttercup yellow and a single bright gold. Puddingstone Valley has a carrot patch on a grassy riverbank, a garden shed, and under the water the Lost Property Office: rows of wooden shelves holding lost kites, boots, umbrellas and three hundred odd socks, with labelled drawers A to Z. Dentworth the narrator is an old garden spade with a rust-brown dented blade, a wobbly wooden handle with a small heart scratched near the top, and a face on the blade with heavy grumpy eyebrows; he always looks out at the reader. Dulcie Burrowdown is a round, velvety dark-grey mole with pink paws, huge round spectacles as thick as jam-jar bottoms, a straw hat crowned with buttercups and a green apron with carrot-shaped pockets. Constance Underburble is a sleek brown otter in a mustard cardigan, a whistle on a cord and a big rubber stamp. Fenwick Sniffwhistle is a slim, chestnut-and-cream stoat in a plum velvet waistcoat with a pocket mirror, always glancing at his own reflection. The gold spade is gleaming and smug; the silver one is prim. Visual gag: pictures always contradict Dentworth when he says he is not grumpy or not crying; a little frog keeps turning up on him.',
+    'Chunky, textured linocut-style prints with hand-inked outlines and printed color layers slightly off-register, in a riverside palette of mossy green, river teal, rust orange, buttercup yellow and a single bright gold. Grubstone Valley has a carrot patch on a grassy riverbank, a garden shed, and under the water the Lost Property Office: rows of wooden shelves holding lost kites, boots, umbrellas and three hundred odd socks, with labelled drawers A to Z. Dentworth the narrator is an old garden spade with a rust-brown dented blade, a wobbly wooden handle with a small heart scratched near the top, and a face on the blade with heavy grumpy eyebrows; he always looks out at the reader. Dulcie Burrowdown is a round, velvety dark-grey mole with pink paws, huge round spectacles as thick as jam-jar bottoms, a straw hat crowned with buttercups and a green apron with carrot-shaped pockets. Constance Underburble is a sleek brown otter in a mustard cardigan, a whistle on a cord and a big rubber stamp. Fenwick Sniffwhistle is a slim, chestnut-and-cream stoat in a plum velvet waistcoat with a pocket mirror, always glancing at his own reflection. The gold spade is gleaming and smug; the silver one is prim. Visual gag: pictures always contradict Dentworth when he says he is not grumpy or not crying; a little frog keeps turning up on him.',
   scenes: [
     'Close-up of Dentworth the dented, rusty spade looking crossly at the reader, propped in a carrot patch by the river.',
     'Dulcie the mole in jam-jar spectacles and buttercup hat digging carrots with the child; her nose twitching at the buttercups.',

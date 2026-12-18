@@ -265,7 +265,7 @@ export default {
     ],
     props: ['sparkles'],
   },
-  'bellamy-fetlock-falls-in-the-brook-on-purpose': {
+  'barnstorm-fetlock-falls-in-the-brook-on-purpose': {
     sky: 'day',
     ground: 'meadow',
     moon: [470, 130, 30],
@@ -688,7 +688,7 @@ export default {
       kid(510, 470, 0.36, { pajamas: true, pose: 'up', mouth: 'open' }),
     ],
   },
-  'cornelius-snickersnout-meant-to-do-that': {
+  'crispley-snickersnout-meant-to-do-that': {
     sky: 'night',
     ground: 'hills',
     backdrop: [

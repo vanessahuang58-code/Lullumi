@@ -65,7 +65,7 @@ const step3: PageTexts = [
 
 /** Ages 4-5 challenging, ages 6-7 harder and ages 8-9 simple. */
 const step4: PageTexts = [
-  'Here is Old Alderic Mossmantle, a big, gentle moose with antlers as wide as a gate. Here is {name}, out walking with Alderic up Hushwillow Hill as the sun goes down.',
+  'Here is Old Alderic Mossmantle, a big, gentle moose with antlers as wide as a gate. Here is {name}, out walking with Alderic up Nodwillow Hill as the sun goes down.',
   'Here is Rhubarbara’s garden. Her giant cabbages are droopy and dry. “Papa, please wish for rain!” “Quite right, quite right,” says Alderic, and he hangs her watering can on one antler.',
   'Here is Clayvinia’s pottery. Her new clay pots are still soft and wet. “Papa, please wish for sun!” “Quite right, quite right,” says Alderic, and he hangs her sunshade on the other antler.',
   'Here is Alderic, walking home, with a watering can on one side and a sunshade on the other. He wobbles left. He wobbles right. “Rain AND sun?” he mumbles. Uh-oh.',
@@ -86,7 +86,7 @@ const step4: PageTexts = [
 
 /** Ages 6-7 challenging and ages 8-9 harder. */
 const step5: PageTexts = [
-  'Here is Old Alderic Mossmantle, a big, gentle moose with antlers as wide as a garden gate. Here is {name}, out walking with Alderic up Hushwillow Hill as the sun goes down, pink and gold.',
+  'Here is Old Alderic Mossmantle, a big, gentle moose with antlers as wide as a garden gate. Here is {name}, out walking with Alderic up Nodwillow Hill as the sun goes down, pink and gold.',
   'Here is Rhubarbara’s garden, full of giant cabbages, droopy and dry. “Papa, please wish for rain tonight!” “Quite right, quite right,” says Alderic, who can never say no, and he hangs her watering can on one antler.',
   'Here is Clayvinia’s pottery, full of new clay pots, still soft and wet. “Papa, please wish for sun tomorrow!” “Quite right, quite right,” says Alderic, and he hangs her striped sunshade on the other antler.',
   'Here is Alderic, walking home, with a watering can on one side and a sunshade on the other. He wobbles left. He wobbles right. “Rain AND sun?” Alderic mumbles to {name}. “Oh dear. Uh-oh.”',
@@ -107,7 +107,7 @@ const step5: PageTexts = [
 
 /** Ages 8-9 at the most challenging level. */
 const step6: PageTexts = [
-  'Here is Old Alderic Mossmantle, a big, gentle moose with a shaggy brown beard and antlers as wide as a garden gate. Here is {name}, out walking with Alderic up Hushwillow Hill as the sun slips down, pink and gold.',
+  'Here is Old Alderic Mossmantle, a big, gentle moose with a shaggy brown beard and antlers as wide as a garden gate. Here is {name}, out walking with Alderic up Nodwillow Hill as the sun slips down, pink and gold.',
   'Here is Rhubarbara’s garden, full of giant cabbages, droopy and dry and sad. “Papa, please wish for rain tonight!” “Quite right, quite right,” says Alderic, who has never once said no, and he hangs her watering can on one antler.',
   'Here is Clayvinia’s pottery on Kiln Hill, full of new clay pots and jugs, still soft and wet. “Papa, please wish for sun tomorrow!” “Quite right, quite right,” says Alderic, and he hangs her striped sunshade on the other antler.',
   'Here is Alderic, walking home, with a watering can clanking on one side and a sunshade flapping on the other. He wobbles left. He wobbles right. “Rain AND sun?” Alderic mumbles to {name}. “Oh dear, oh dear. Uh-oh.”',
@@ -142,9 +142,9 @@ export default {
   lesson:
     'One wish can’t make everyone happy at once, but you can always help the ones you love, whatever the weather.',
   artStyle:
-    'Soft chalk pastel on deep blue-grey paper, smudgy and glowing, getting darker and quieter page by page from a pink-and-gold sunset to a still, rainy, deep-blue night lit by small warm windows. Palette of dusky rose, cabbage green, terracotta clay, plum and soft lamplight gold. Hushwillow Hill is a gentle rounded hill with a curling path, Rhubarbara’s garden of enormous blue-green cabbages on one side and Clayvinia’s pottery on Kiln Hill on the other, with rows of terracotta pots and jugs on wooden shelves, and Alderic’s little round-windowed cottage between them. Old Alderic Mossmantle is a big, gentle brown moose with a shaggy beard, droopy kind eyes and very wide flat antlers; on pages 2 to 4 he carries a green watering can on his left antler and a striped yellow-and-white sunshade on his right. Rhubarbara is a sturdy young moose in muddy green dungarees with a trowel; Clayvinia is a slim young moose with a clay-smeared apron and a smudge of clay on her nose. Drizzelda is an enormous, soft white sheepdog made half of cloud, with a long shepherd’s crook, herding puffy clouds across the sky like sheep. Puddle is a tiny round grey cloud with sleepy eyes that drips on Alderic’s nose. Tender and quietly funny.',
+    'Soft chalk pastel on deep blue-grey paper, smudgy and glowing, getting darker and quieter page by page from a pink-and-gold sunset to a still, rainy, deep-blue night lit by small warm windows. Palette of dusky rose, cabbage green, terracotta clay, plum and soft lamplight gold. Nodwillow Hill is a gentle rounded hill with a curling path, Rhubarbara’s garden of enormous blue-green cabbages on one side and Clayvinia’s pottery on Kiln Hill on the other, with rows of terracotta pots and jugs on wooden shelves, and Alderic’s little round-windowed cottage between them. Old Alderic Mossmantle is a big, gentle brown moose with a shaggy beard, droopy kind eyes and very wide flat antlers; on pages 2 to 4 he carries a green watering can on his left antler and a striped yellow-and-white sunshade on his right. Rhubarbara is a sturdy young moose in muddy green dungarees with a trowel; Clayvinia is a slim young moose with a clay-smeared apron and a smudge of clay on her nose. Drizzelda is an enormous, soft white sheepdog made half of cloud, with a long shepherd’s crook, herding puffy clouds across the sky like sheep. Puddle is a tiny round grey cloud with sleepy eyes that drips on Alderic’s nose. Tender and quietly funny.',
   scenes: [
-    'Sunset on Hushwillow Hill: big gentle Alderic the moose walking up the curling path beside the child.',
+    'Sunset on Nodwillow Hill: big gentle Alderic the moose walking up the curling path beside the child.',
     'Rhubarbara in muddy dungarees among huge droopy cabbages, hanging a green watering can on her father’s antler.',
     'Clayvinia with a clay-smudged nose beside shelves of soft pots, hanging a striped sunshade on his other antler.',
     'Alderic tottering home, watering can on one antler, sunshade on the other, leaning left then right; the child steadying him.',

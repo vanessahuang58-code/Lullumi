@@ -24,7 +24,7 @@ const step2: PageTexts = [
   'Here is the stable, under the moon. Here is {name}, with a lantern.',
   'Here is Haverly, a big horse with fluffy white feet.',
   'Here is Wigby the ferret. He has forty brushes!',
-  'Here is soft Susan. Swish. Here is prickly Bert. Scritch.',
+  'Here is soft Susan. Swish. Here is prickly Bristlebert. Scritch.',
   'Here are the ribbons for the parade. Braid, braid, braid.',
   'Here is a rumble. Grrrumble. “Thunder?” asks Wigby. No!',
   'Here is one more bow. And one more. Rumble, rumble.',
@@ -43,7 +43,7 @@ const step3: PageTexts = [
   'Here is the little stable on Quietmoss Hill, under a low, round moon. Here is {name}, holding a lantern.',
   'Here is Haverly, a big, gentle carthorse with fluffy white feet. Tomorrow she leads the Starlight Parade.',
   'Here is Wigby Primpsby, the fussy ferret groom, who has forty brushes. Every brush has its own name.',
-  'Here is soft Susan, for her nose. Swish, swish. Here is prickly Bert, for her tail. Scritch, scritch.',
+  'Here is soft Susan, for her nose. Swish, swish. Here is prickly Bristlebert, for her tail. Scritch, scritch.',
   'Here are ribbons, red and gold and silver. Braid, braid, braid. “Nearly perfect,” whispers Wigby. He always says that.',
   'Here is a small sound in the quiet. Grrrumble. “Thunder?” gasps Wigby, and he puts a rain cape on Haverly. It isn’t thunder.',
   'Here is glitter for her hooves. Here is one more bow, and one more after that. Rumble, rumble, rumble.',
@@ -62,7 +62,7 @@ const step4: PageTexts = [
   'Here is the little stable on Quietmoss Hill, under a low, round, buttery moon. Here is the hay, and the hush, and {name}, holding a small lantern.',
   'Here is Haverly, a big, gentle carthorse with fluffy white feet and a mane like a cloud. Tomorrow she leads the Starlight Parade, all the way round the hill.',
   'Here is Wigby Primpsby, the ferret groom, small and fussy, with forty brushes in a row. Every single brush has a name, and he says good evening to each one.',
-  'Here is soft Susan, for her nose. Swish, swish. Here is prickly Bert, for her tail. Scritch, scritch. Here is little Dot, just for her eyelashes. Dab, dab.',
+  'Here is soft Susan, for her nose. Swish, swish. Here is prickly Bristlebert, for her tail. Scritch, scritch. Here is little Specklet, just for her eyelashes. Dab, dab.',
   'Here are ribbons, red and gold and silver, braided into her cloudy mane. Braid, braid, braid. “Nearly perfect,” whispers Wigby. He always says that. It is never quite perfect.',
   'Here is a small sound in the quiet. Grrrumble. “Thunder?” gasps Wigby, and he hurries a rain cape over Haverly. {name} looks at the clear, starry sky. It isn’t thunder.',
   'Here is glitter for her hooves. Here is one more bow, and one more after that, and one on her tail. Rumble, rumble, rumble goes the not-thunder, louder now.',
@@ -72,7 +72,7 @@ const step4: PageTexts = [
   'Here is Wigby, very quiet. His whiskers droop. “I only wanted you to look loved.” {name} pats Wigby’s paw and whispers, “A full tummy is how Haverly feels loved.”',
   'Here is Madame Lustrine, the moth, at her glowing night cart at the bottom of the hill. Ribbons back. Oats back. Wigby keeps just one red ribbon. A fair swap.',
   'Here is the bucket, full to the top. Crunch… crunch… slow and sleepy. Here is a real fact: good oats and hay make a horse’s coat shine from the inside out.',
-  'Goodnight, ribbons, folded in their box. Goodnight, forty brushes, all in a row. Goodnight, soft Susan. Goodnight, prickly Bert. Goodnight, lantern. Goodnight, moon.',
+  'Goodnight, ribbons, folded in their box. Goodnight, forty brushes, all in a row. Goodnight, soft Susan. Goodnight, prickly Bristlebert. Goodnight, lantern. Goodnight, moon.',
   'Goodnight, Wigby, curled in the hay, one brush tucked under his chin. Goodnight, Haverly, warm and full, with one red ribbon. Goodnight, {name}. Shh. Sleep now.',
 ];
 
@@ -81,7 +81,7 @@ const step5: PageTexts = [
   'Here is the little stable on Quietmoss Hill, under a low, round, buttery moon. Here is the sweet-smelling hay, and the hush, and {name}, holding a small lantern that glows like a peach.',
   'Here is Haverly, a big, gentle carthorse with fluffy white feet and a mane like a cloud. Tomorrow she leads the Starlight Parade, all the way round the hill and back again.',
   'Here is Wigby Primpsby, the ferret groom, small and fussy, with forty brushes hanging in a row. Every single brush has a name, and he says good evening to each one, politely.',
-  'Here is soft Susan, for her nose. Swish, swish. Here is prickly Bert, for her tail. Scritch, scritch. Here is little Dot, just for her eyelashes. Dab, dab. Haverly blinks slowly.',
+  'Here is soft Susan, for her nose. Swish, swish. Here is prickly Bristlebert, for her tail. Scritch, scritch. Here is little Specklet, just for her eyelashes. Dab, dab. Haverly blinks slowly.',
   'Here are ribbons, red and gold and silver, braided into her cloudy mane. Braid, braid, braid. “Nearly perfect,” whispers Wigby. He always says that. It is never, ever quite perfect.',
   'Here is a small sound in the quiet. Grrrumble. “Thunder?” gasps Wigby, and he hurries a rain cape over Haverly’s back. {name} looks out at the clear, starry sky. It isn’t thunder.',
   'Here is glitter for her hooves. Here is one more bow, and one more after that, and one on the very tip of her tail. Rumble, rumble, rumble goes the not-thunder, louder now.',
@@ -91,7 +91,7 @@ const step5: PageTexts = [
   'Here is Wigby, very quiet now. His whiskers droop. “I only wanted you to look loved.” {name} pats Wigby’s small paw and whispers, “A full tummy is how Haverly feels loved, Wigby.”',
   'Here is Madame Lustrine, the moth, at her glowing night cart at the bottom of the hill. Ribbons back. Oats back. Wigby keeps just one red ribbon. A fair swap, and a kind one.',
   'Here is the bucket, full to the top. Crunch… crunch… slow and sleepy. Here is a real fact: good oats and sweet hay make a horse’s coat shine from the inside out.',
-  'Goodnight, ribbons, folded in their box. Goodnight, forty brushes, all in a row. Goodnight, soft Susan. Goodnight, prickly Bert. Goodnight, little Dot. Goodnight, lantern. Goodnight, moon.',
+  'Goodnight, ribbons, folded in their box. Goodnight, forty brushes, all in a row. Goodnight, soft Susan. Goodnight, prickly Bristlebert. Goodnight, little Specklet. Goodnight, lantern. Goodnight, moon.',
   'Goodnight, Wigby, curled in the hay, one brush tucked under his chin. Goodnight, Haverly, warm and full, with one red ribbon in her mane. Goodnight, {name}. Shh. Sleep now.',
 ];
 
@@ -100,7 +100,7 @@ const step6: PageTexts = [
   'Here is the little stable on Quietmoss Hill, under a low, round, buttery moon. Here is the sweet-smelling hay, and the hush, and the creak of the old door, and {name}, holding a small lantern that glows like a peach.',
   'Here is Haverly, a big, gentle carthorse with fluffy white feet and a mane like a cloud. Tomorrow she leads the Starlight Parade, all the way round the hill and back again, with the whole village watching.',
   'Here is Wigby Primpsby, the ferret groom, small and fussy, with forty brushes hanging in a neat row. Every single brush has a name, and he says good evening to each one, very politely, before he begins.',
-  'Here is soft Susan, for her velvety nose. Swish, swish. Here is prickly Bert, for her tail. Scritch, scritch. Here is little Dot, just for her eyelashes. Dab, dab. Haverly blinks slowly and patiently, and waits for it to be over.',
+  'Here is soft Susan, for her velvety nose. Swish, swish. Here is prickly Bristlebert, for her tail. Scritch, scritch. Here is little Specklet, just for her eyelashes. Dab, dab. Haverly blinks slowly and patiently, and waits for it to be over.',
   'Here are ribbons, red and gold and silver, braided into her cloudy mane. Braid, braid, braid. “Nearly perfect,” whispers Wigby. He always says that. It is never, ever quite perfect, so he never, ever stops.',
   'Here is a small sound in the quiet stable. Grrrumble. “Thunder?” gasps Wigby, and he hurries a rain cape over Haverly’s broad back. {name} looks out at the clear, starry sky. It definitely isn’t thunder.',
   'Here is glitter for her hooves. Here is one more bow, and one more after that, and one on the very tip of her tail. Rumble, rumble, rumble goes the not-thunder, louder and louder now. Wigby does not notice. He is busy.',
@@ -110,7 +110,7 @@ const step6: PageTexts = [
   'Here is Wigby, very quiet now. His whiskers droop all the way down. “I only wanted you to look loved.” {name} pats Wigby’s small paw and whispers, “A full tummy is how Haverly feels loved, Wigby.”',
   'Here is Madame Lustrine, the moth, at her glowing night cart at the bottom of the hill, selling buttons by moonlight. Ribbons back. Oats back. Wigby keeps just one red ribbon. A fair swap, and a kind one. The moth flutters away.',
   'Here is the bucket, full to the very top. Crunch… crunch… slow and sleepy. Here is a real fact: good oats and sweet hay make a horse’s coat shine from the inside out, better than any glitter.',
-  'Goodnight, ribbons, folded in their box. Goodnight, forty brushes, all in a row. Goodnight, soft Susan. Goodnight, prickly Bert. Goodnight, little Dot. Goodnight, peachy lantern. Goodnight, buttery moon, low over the quiet hill.',
+  'Goodnight, ribbons, folded in their box. Goodnight, forty brushes, all in a row. Goodnight, soft Susan. Goodnight, prickly Bristlebert. Goodnight, little Specklet. Goodnight, peachy lantern. Goodnight, buttery moon, low over the quiet hill.',
   'Goodnight, Wigby, curled up in the hay, one brush tucked under his chin. Goodnight, Haverly, warm and full and shining, with one red ribbon in her mane. Goodnight, {name}. Shh. Everything is still. Sleep now.',
 ];
 
@@ -127,7 +127,7 @@ export default {
   lesson:
     'Caring for someone means giving them what they really need, not just making them look nice.',
   artStyle:
-    'Soft, quiet chalk pastel on dark blue-grey paper, with warm lantern glows and a big buttery moon, each page a little darker and calmer than the last. Palette: midnight blues, hay gold, peach lantern light, ribbon red, gold and silver. Haverly is a huge, gentle, dapple-grey carthorse with fluffy white feathered feet, a cloud-white mane and kind, sleepy eyes. Wigby Primpsby is a small, cream-and-brown ferret groom in a striped apron with a long row of forty brushes on hooks, each brush labelled with a tiny name tag (soft Susan is a round pink brush, prickly Bert a spiky green one, little Dot a tiny blue one). Madame Lustrine is a large, gentle, dusty-lilac moth with feathery antennae who runs a glowing wooden cart of ribbons and buttons. Hushed, cosy and still.',
+    'Soft, quiet chalk pastel on dark blue-grey paper, with warm lantern glows and a big buttery moon, each page a little darker and calmer than the last. Palette: midnight blues, hay gold, peach lantern light, ribbon red, gold and silver. Haverly is a huge, gentle, dapple-grey carthorse with fluffy white feathered feet, a cloud-white mane and kind, sleepy eyes. Wigby Primpsby is a small, cream-and-brown ferret groom in a striped apron with a long row of forty brushes on hooks, each brush labelled with a tiny name tag (soft Susan is a round pink brush, prickly Bristlebert a spiky green one, little Specklet a tiny blue one). Madame Lustrine is a large, gentle, dusty-lilac moth with feathery antennae who runs a glowing wooden cart of ribbons and buttons. Hushed, cosy and still.',
   scenes: [
     'A little stable on a hill under a low buttery moon; the child holding a peach-glowing lantern in the doorway.',
     'Haverly the big grey carthorse with fluffy white feet and a cloud-white mane, standing calmly in her stall.',

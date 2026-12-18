@@ -26,7 +26,7 @@ const step2: PageTexts = [
   '“Seen lion footprints?” “Better. I’ll show you the lion himself.”',
   'Rattle, rattle, go the badges. “No! Just footprints, please!”',
   '{name} looks behind them. Big footprints! Footprint, who made you?',
-  'A lion made me! Clarence the lion says, “Hello?” in a tiny voice.',
+  'A lion made me! Mewford the lion says, “Hello?” in a tiny voice.',
   'Rodney shakes. {name} asks, “What would a brave explorer do?”',
   'Rodney takes off his badges. Quiet. “H-hello,” he says.',
   'His new badge says: Said Hello Anyway. A lion and a friend!',
@@ -42,9 +42,9 @@ const step3: PageTexts = [
   '“Beaver, beaver, seen any lion footprints?” asks Rodney. Ermintrude chews. “Better. I can show you the lion himself.”',
   'Rattle, rattle, go all the badges, like a tambourine. “Himself? No, no! I only asked for footprints!”',
   'But {name} looks back. Big footprints follow theirs, all the way. Footprint, footprint, who made YOU?',
-  'A lion made me! Clarence the lion, huge and shy, holds a jam sandwich. “Hello? I’ve been saying it all day.”',
+  'A lion made me! Mewford the lion, huge and shy, holds a jam sandwich. “Hello? I’ve been saying it all day.”',
   'Rodney hides and rattles. “Badges are easy,” says Ermintrude. {name} asks, “What would a brave explorer do?”',
-  'Rodney takes off every badge. It is quiet at last. He steps forward, shaking. “H-hello, Clarence.”',
+  'Rodney takes off every badge. It is quiet at last. He steps forward, shaking. “H-hello, Mewford.”',
   'Ermintrude makes him one real badge: Said Hello Anyway. Rodney, what did you find? “A lion. And a friend.”',
 ];
 
@@ -58,10 +58,10 @@ const step4: PageTexts = [
   '“Beaver, beaver,” says Rodney, “have you seen any lion footprints?” Ermintrude chews and thinks. “Footprints? I can do better. I’ll show you the lion himself.”',
   'Rattle, rattle, go all twenty-three badges, like a tambourine. “Himself? No, no, no,” squeaks Rodney. “I only asked for footprints. Footprints are plenty!”',
   'But {name} looks back. Big round footprints are following theirs, all the way through Wobblewood. Footprint, footprint, who made YOU?',
-  'A lion made me! There stands Clarence Mildmane, huge and shy, holding a jam sandwich. “Hello?” he squeaks. “I’ve been saying it all day. Your badges are very loud.”',
+  'A lion made me! There stands Mewford Mildmane, huge and shy, holding a jam sandwich. “Hello?” he squeaks. “I’ve been saying it all day. Your badges are very loud.”',
   'Rodney hides behind {name}, rattling. “Badges are easy,” says Ermintrude. “Brave is a thing you do.” {name} whispers, “Rodney, what would a really brave explorer do?”',
-  'Rodney takes off every badge. Clink, clink, clink. It is quiet at last. He steps forward, knees knocking. “H-hello, Clarence.” Clarence beams and shares his sandwich.',
-  'Ermintrude chews him one real badge: Said Hello Anyway. Rodney Rattlebadge, what did you find? “A lion,” says Rodney, measuring Clarence’s paw. “And a friend.”',
+  'Rodney takes off every badge. Clink, clink, clink. It is quiet at last. He steps forward, knees knocking. “H-hello, Mewford.” Mewford beams and shares his sandwich.',
+  'Ermintrude chews him one real badge: Said Hello Anyway. Rodney Rattlebadge, what did you find? “A lion,” says Rodney, measuring Mewford’s paw. “And a friend.”',
 ];
 
 /** Ages 6-7 challenging and ages 8-9 harder. */
@@ -74,10 +74,10 @@ const step5: PageTexts = [
   '“Beaver, beaver,” says Rodney, “have you seen any lion footprints?” Ermintrude chews, and thinks, and chews. “Footprints? I can do better than that. I’ll show you the lion himself.”',
   'Rattle, rattle, go all twenty-three badges, like a tambourine in a hurry. “Himself? No, no, no,” squeaks Rodney. “I only asked for footprints. Footprints are plenty, thank you!”',
   'But {name} looks back the way they came. Big round footprints are following theirs, all the way through Wobblewood, right up to here. Footprint, footprint, who made YOU?',
-  'A lion made me! There stands Clarence Mildmane, huge and shy, holding a jam sandwich. “Hello?” he squeaks. “I’ve been saying hello all day. But your badges are very loud.”',
+  'A lion made me! There stands Mewford Mildmane, huge and shy, holding a jam sandwich. “Hello?” he squeaks. “I’ve been saying hello all day. But your badges are very loud.”',
   'Rodney hides behind {name}, rattling all over. “Badges are easy,” says Ermintrude. “Brave is a thing you do.” {name} whispers, “Rodney, what would a really brave explorer do right now?”',
-  'Rodney takes off every single badge. Clink, clink, clink. It is quiet at last. He steps forward, knees knocking. “H-hello, Clarence.” Clarence beams so wide, and shares his jam sandwich.',
-  'Ermintrude chews Rodney one real badge out of wood: Said Hello Anyway. Rodney Rattlebadge, what did you find? “A lion,” says Rodney, measuring Clarence’s enormous paw. “And a friend.”',
+  'Rodney takes off every single badge. Clink, clink, clink. It is quiet at last. He steps forward, knees knocking. “H-hello, Mewford.” Mewford beams so wide, and shares his jam sandwich.',
+  'Ermintrude chews Rodney one real badge out of wood: Said Hello Anyway. Rodney Rattlebadge, what did you find? “A lion,” says Rodney, measuring Mewford’s enormous paw. “And a friend.”',
 ];
 
 /** Ages 8-9 at the most challenging level. */
@@ -90,10 +90,10 @@ const step6: PageTexts = [
   '“Beaver, beaver,” says Rodney grandly, “have you seen any lion footprints?” Ermintrude chews, and thinks, and chews some more. “Footprints? I can do better than that. I’ll show you the lion himself.”',
   'Rattle, rattle, rattle, go all twenty-three badges, like a tambourine in a hurry. “Himself? No, no, no,” squeaks Rodney. “I only asked for footprints. Footprints are plenty. Footprints are lovely, thank you!”',
   'But {name} looks back the way they came. Big round footprints are following theirs, all the way through Wobblewood, past the duck, past the hedgehog, right up to here. Footprint, footprint, who made YOU?',
-  'A lion made me! There stands Clarence Mildmane, huge and shy, holding out a jam sandwich. “Hello?” he squeaks, in the smallest voice. “I’ve been saying hello all day. But your badges are very, very loud.”',
+  'A lion made me! There stands Mewford Mildmane, huge and shy, holding out a jam sandwich. “Hello?” he squeaks, in the smallest voice. “I’ve been saying hello all day. But your badges are very, very loud.”',
   'Rodney hides behind {name}, rattling all over. “Badges are easy to make,” says Ermintrude. “Brave is a thing you do.” And {name} whispers, “Rodney, what would a really brave explorer do right now?”',
-  'Rodney takes off every single badge. Clink, clink, clink. It is quiet at last. He steps forward, knees knocking like spoons. “H-hello, Clarence.” Clarence beams the widest beam in Wobblewood, and shares his jam sandwich.',
-  'Ermintrude chews Rodney one real badge out of wood: Said Hello Anyway. The other badges become the duck’s wind chime. Rodney Rattlebadge, what did you find? “A lion,” says Rodney, measuring Clarence’s enormous paw. “And a friend.”',
+  'Rodney takes off every single badge. Clink, clink, clink. It is quiet at last. He steps forward, knees knocking like spoons. “H-hello, Mewford.” Mewford beams the widest beam in Wobblewood, and shares his jam sandwich.',
+  'Ermintrude chews Rodney one real badge out of wood: Said Hello Anyway. The other badges become the duck’s wind chime. Rodney Rattlebadge, what did you find? “A lion,” says Rodney, measuring Mewford’s enormous paw. “And a friend.”',
 ];
 
 export default {
@@ -111,20 +111,20 @@ export default {
     'Sir Rodney the meerkat has twenty-three bravery badges (he made them all himself) and wants to find a lion. Well. Its footprints. Kids shout “Footprint, footprint, who made you?” on every page, while {name} spots who has been tiptoeing behind them all along.',
   lesson: 'Being brave is what you do, not what you say.',
   artStyle:
-    'Bright, chunky cut-paper collage with torn-paper edges, painted tissue leaves and visible scissor-cut shapes, like a sunny classroom wall come alive. Palette: leaf green, river teal, mustard yellow, sunset orange and jam red. Wobblewood is a friendly forest of tall, stripy paper trees, fat mushrooms and a winding river with stepping stones, with muddy patches where every footprint is shown big and clear at the bottom of the page so kids can guess who made it (a feather beside the duck print, prickles beside the hedgehog print, wood chips beside the beaver print). Sir Rodney Rattlebadge is a small, upright, sandy-brown meerkat with dark eye patches, a khaki explorer’s vest and a red sash covered in twenty-three round bottle-top badges in all colours, drawn with little jangle lines; he carries a long yellow measuring tape that keeps unrolling behind him. Ermintrude Knotwhistle is a stout, calm brown beaver with a flat, criss-cross-patterned tail, big orange front teeth, a blue checked neckerchief and a log-shaped lunch tin; she always has a few wood chips on her nose. Clarence Mildmane is a huge, soft, honey-coloured lion with a fluffy round mane, enormous paws, worried eyebrows and a very gentle smile, holding a jam sandwich; on every page from the second on, he is hiding badly somewhere in the background (behind a thin tree, under a lily pad, inside a bush with his tail sticking out), tiptoeing after the group, which the reader can spot long before anyone in the story does. The child carries a huge folded map. Funny, warm and never scary.',
+    'Bright, chunky cut-paper collage with torn-paper edges, painted tissue leaves and visible scissor-cut shapes, like a sunny classroom wall come alive. Palette: leaf green, river teal, mustard yellow, sunset orange and jam red. Wobblewood is a friendly forest of tall, stripy paper trees, fat mushrooms and a winding river with stepping stones, with muddy patches where every footprint is shown big and clear at the bottom of the page so kids can guess who made it (a feather beside the duck print, prickles beside the hedgehog print, wood chips beside the beaver print). Sir Rodney Rattlebadge is a small, upright, sandy-brown meerkat with dark eye patches, a khaki explorer’s vest and a red sash covered in twenty-three round bottle-top badges in all colours, drawn with little jangle lines; he carries a long yellow measuring tape that keeps unrolling behind him. Ermintrude Knotwhistle is a stout, calm brown beaver with a flat, criss-cross-patterned tail, big orange front teeth, a blue checked neckerchief and a log-shaped lunch tin; she always has a few wood chips on her nose. Mewford Mildmane is a huge, soft, honey-coloured lion with a fluffy round mane, enormous paws, worried eyebrows and a very gentle smile, holding a jam sandwich; on every page from the second on, he is hiding badly somewhere in the background (behind a thin tree, under a lily pad, inside a bush with his tail sticking out), tiptoeing after the group, which the reader can spot long before anyone in the story does. The child carries a huge folded map. Funny, warm and never scary.',
   scenes: [
     'Sir Rodney the meerkat posing proudly in his red sash of twenty-three bottle-top badges, jangle lines everywhere; the child holding a huge map upside down.',
     'Entering Wobblewood: Rodney pointing dramatically at a small footprint in the mud with a feather beside it; far behind, a big honey-coloured tail sticks out from behind a thin tree.',
-    'A duck waddling out of the reeds, quacking; Rodney measuring the print with his tape and puffing out his chest; Clarence peeking from behind a mushroom.',
-    'A hedgehog snuffling out of the leaves beside a prickly print; Rodney miming tickling a lion’s chin; Clarence hiding badly under a lily pad on the river.',
-    'By the river: a big flat tail print; Ermintrude the beaver calmly chewing a log into a point, wood chips on her nose; Clarence’s mane poking out of a bush.',
+    'A duck waddling out of the reeds, quacking; Rodney measuring the print with his tape and puffing out his chest; Mewford peeking from behind a mushroom.',
+    'A hedgehog snuffling out of the leaves beside a prickly print; Rodney miming tickling a lion’s chin; Mewford hiding badly under a lily pad on the river.',
+    'By the river: a big flat tail print; Ermintrude the beaver calmly chewing a log into a point, wood chips on her nose; Mewford’s mane poking out of a bush.',
     'Ermintrude, mid-chew, pointing a paw back along the path; Rodney’s face starting to go pale under his eye patches.',
     'Rodney’s twenty-three badges rattling like a tambourine, shake lines everywhere, as he holds up his paws; Ermintrude unbothered, still chewing.',
     'The child turning to look back: a long line of big round lion footprints following their own footprints all the way through the forest.',
-    'Clarence Mildmane revealed, huge and shy, holding out a jam sandwich with worried eyebrows and a tiny speech bubble saying “Hello?”',
+    'Mewford Mildmane revealed, huge and shy, holding out a jam sandwich with worried eyebrows and a tiny speech bubble saying “Hello?”',
     'Rodney hiding behind the child, rattling; Ermintrude speaking calmly; the child whispering to Rodney.',
-    'Rodney setting his badges down in a neat pile and stepping forward with knocking knees; Clarence beaming and sharing his jam sandwich.',
-    'Rodney wearing one wooden badge carved “Said Hello Anyway”, measuring Clarence’s enormous paw print with his tape; the duck happily ringing a new wind chime of bottle-top badges; Ermintrude and the child smiling.',
+    'Rodney setting his badges down in a neat pile and stepping forward with knocking knees; Mewford beaming and sharing his jam sandwich.',
+    'Rodney wearing one wooden badge carved “Said Hello Anyway”, measuring Mewford’s enormous paw print with his tape; the duck happily ringing a new wind chime of bottle-top badges; Ermintrude and the child smiling.',
   ],
   text: {
     '2-3': { simple: step1, harder: step2, challenging: step3 },

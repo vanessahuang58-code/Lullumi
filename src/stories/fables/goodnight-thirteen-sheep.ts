@@ -22,8 +22,8 @@ const step1: PageTexts = [
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
   'Goodnight, Pillow Hill. Goodnight, twelve sheep. {name} holds the lantern.',
-  'Goodnight, Osgood the wolf, on a cold rock. He cannot sleep.',
-  'Goodnight, woolly suit with a zip. Zzzip. Osgood has a plan.',
+  'Goodnight, Howlsby the wolf, on a cold rock. He cannot sleep.',
+  'Goodnight, woolly suit with a zip. Zzzip. Howlsby has a plan.',
   'Goodnight, thirteen sheep. One is very tall. One wears socks.',
   'Goodnight, supper. Supper is grass. “Mmm,” says the tall sheep. (Yuck.)',
   'Goodnight, brush. One hundred brushes for every sheep. Ouch, ouch.',
@@ -32,7 +32,7 @@ const step2: PageTexts = [
   'Goodnight, counting again. Thirteen again. No cocoa until it is twelve.',
   'Goodnight, bath for the woolliest sheep. Splosh! Wolves do not like baths.',
   'Goodnight, soggy suit. {name} sees two odd socks. Sheep do not wear socks.',
-  '“I am a wolf,” whispers Osgood. “I only wanted cocoa. And a warm bed.”',
+  '“I am a wolf,” whispers Howlsby. “I only wanted cocoa. And a warm bed.”',
   'Goodnight, sorry. “You could have just asked,” say the sheep.',
   'Goodnight, cocoa. Goodnight, twelve sheep and one wolf. That is right.',
   'Goodnight, odd socks. Goodnight, wolf. Goodnight, {name}. Shhh.',
@@ -41,8 +41,8 @@ const step2: PageTexts = [
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
 const step3: PageTexts = [
   'Goodnight, Pillow Hill, under two round moons. Goodnight, twelve woolly sheep. Goodnight, {name}, who holds the lantern for sleepy Mrs. Nod.',
-  'Goodnight, Osgood Oddsock, the wolf on the cold, windy rock. Osgood cannot sleep. And down the hill, he can smell bedtime cocoa.',
-  'Goodnight, woolly white sleepsuit with a zip. Osgood has an idea. (It is not a good idea.) Zzzip. Goodnight, wolf. Hello, sheep.',
+  'Goodnight, Howlsby Oddsock, the wolf on the cold, windy rock. Howlsby cannot sleep. And down the hill, he can smell bedtime cocoa.',
+  'Goodnight, woolly white sleepsuit with a zip. Howlsby has an idea. (It is not a good idea.) Zzzip. Goodnight, wolf. Hello, sheep.',
   'Goodnight, thirteen sheep. Goodnight, one rather tall sheep with odd socks, who tiptoes in and says “Baa” in a very deep voice.',
   'Goodnight, supper. Supper is grass. “Mmm,” says the tall sheep. (He does not mean it.) Goodnight, grass. Goodnight, more grass.',
   'Goodnight, brush. Every sheep gets one hundred strokes before bed. “Ooh. Ow. Baa,” says the tall sheep. Goodnight, fluff.',
@@ -51,17 +51,17 @@ const step3: PageTexts = [
   'Goodnight, counting again. Thirteen. Again. Thirteen. No cocoa and no sleep until the count is right. The tall sheep feels very warm.',
   'Goodnight, bubble bath. The woolliest sheep gets it, and tonight that is the tall one. Splosh. Wolves do not like baths.',
   'Goodnight, soggy sleepsuit. Goodnight, stuck zip. Then {name} lifts the lantern. One striped sock. One spotty sock. Sheep do not wear socks.',
-  '“I am a wolf,” whispers Osgood. “I only wanted cocoa and a warm bed.” Instead he got grass, a bell and a bath.',
-  'Goodnight, sorry. “I am sorry I fooled you,” says Osgood. “Silly wolf,” says the oldest sheep. “You could have just asked.”',
+  '“I am a wolf,” whispers Howlsby. “I only wanted cocoa and a warm bed.” Instead he got grass, a bell and a bath.',
+  'Goodnight, sorry. “I am sorry I fooled you,” says Howlsby. “Silly wolf,” says the oldest sheep. “You could have just asked.”',
   'Goodnight, cocoa, at last. {name} counts once more: twelve sheep and one wolf. That is right. Goodnight, thirteen warm cups.',
-  'Goodnight, sleepsuit, just pyjamas now. Goodnight, odd socks. Goodnight, Osgood, a wolf who is a wolf. Goodnight, {name}. Shhh.',
+  'Goodnight, sleepsuit, just pyjamas now. Goodnight, odd socks. Goodnight, Howlsby, a wolf who is a wolf. Goodnight, {name}. Shhh.',
 ];
 
 /** Ages 4-5 challenging, ages 6-7 harder and ages 8-9 simple. */
 const step4: PageTexts = [
   'Goodnight, Pillow Hill, under two round moons. Goodnight, twelve woolly sheep, yawning in a row. Goodnight, sleepy Mrs. Nod the shepherd. And goodnight, {name}, who holds the lantern steady.',
-  'Goodnight, Osgood Oddsock, the wolf on the cold, windy rock. Osgood cannot sleep. He never can. And down the hill, the sheep are having bedtime cocoa. He can smell it.',
-  'Goodnight, woolly white sleepsuit with a zip up the front. Osgood has an idea. (It is not a good idea.) Zzzip. Goodnight, wolf. Hello, sheep. Goodnight, two odd socks, poking out.',
+  'Goodnight, Howlsby Oddsock, the wolf on the cold, windy rock. Howlsby cannot sleep. He never can. And down the hill, the sheep are having bedtime cocoa. He can smell it.',
+  'Goodnight, woolly white sleepsuit with a zip up the front. Howlsby has an idea. (It is not a good idea.) Zzzip. Goodnight, wolf. Hello, sheep. Goodnight, two odd socks, poking out.',
   'Goodnight, thirteen sheep in the fold. Goodnight, one rather tall sheep with a long grey nose, who tiptoes in and says “Baa” in a very deep voice. Nobody looks up.',
   'Goodnight, supper. On Pillow Hill, supper comes before cocoa, and supper is grass. “Mmm,” says the tall sheep. (He does not mean it.) Goodnight, grass. Goodnight, more grass.',
   'Goodnight, brush. Every sheep gets one hundred strokes before bed. Fluff comes off the tall sheep in handfuls. “Ooh. Ow. Baa,” he says. Goodnight, ninety-nine. Goodnight, one hundred.',
@@ -70,17 +70,17 @@ const step4: PageTexts = [
   'Goodnight, counting again. Thirteen. And again. Thirteen. No cocoa and no sleep until the count comes out right. The sheep sigh. Inside the woolly suit, the tall sheep is very warm and very worried.',
   'Goodnight, bubble bath. On Pillow Hill, the woolliest sheep gets the bath tonight. And who is woolliest? The tall one. In he goes. Splosh. Wolves do not like baths.',
   'Goodnight, soggy sleepsuit, heavy and dripping. Goodnight, zip, which is stuck. Then {name} lifts the lantern and sees something small. One striped sock. One spotty sock. Sheep do not wear socks.',
-  'Goodnight, pretending. “I am a wolf,” whispers Osgood. “I only wanted a cup of cocoa. And a warm bed.” Instead he got grass, a brushing, a bell and a bath.',
-  'Goodnight, sorry. “I am sorry I fooled you,” says Osgood. The oldest sheep looks at him. “Silly wolf,” she says. “You could have just asked.” Osgood had not thought of that.',
+  'Goodnight, pretending. “I am a wolf,” whispers Howlsby. “I only wanted a cup of cocoa. And a warm bed.” Instead he got grass, a brushing, a bell and a bath.',
+  'Goodnight, sorry. “I am sorry I fooled you,” says Howlsby. The oldest sheep looks at him. “Silly wolf,” she says. “You could have just asked.” Howlsby had not thought of that.',
   'Goodnight, cocoa, at last. Goodnight, thirteen warm cups. {name} counts one more time: twelve sheep and one wolf. That is right. Mrs. Nod opens one eye. “Seven,” she says.',
-  'Goodnight, sleepsuit, dry by the fire, just pyjamas now. Goodnight, odd socks. Goodnight, twelve sheep. Goodnight, Osgood, a wolf who is a wolf. Goodnight, two moons. Goodnight, {name}. Shhh.',
+  'Goodnight, sleepsuit, dry by the fire, just pyjamas now. Goodnight, odd socks. Goodnight, twelve sheep. Goodnight, Howlsby, a wolf who is a wolf. Goodnight, two moons. Goodnight, {name}. Shhh.',
 ];
 
 /** Ages 6-7 challenging and ages 8-9 harder. */
 const step5: PageTexts = [
   'Goodnight, Pillow Hill, under two round moons. Goodnight, stone wall and wooden gate. Goodnight, twelve woolly sheep, yawning in a row. Goodnight, sleepy Mrs. Nod the shepherd. And goodnight, {name}, who holds the lantern steady.',
-  'Goodnight, Osgood Oddsock, the wolf on the cold, windy rock. Goodnight, drafty den. Osgood cannot sleep. He never can. And down the hill, the sheep are having bedtime cocoa. He can smell it from here.',
-  'Goodnight, woolly white sleepsuit with a zip up the front and floppy ears on the hood. Osgood has an idea. (It is not a good idea.) Zzzip. Goodnight, wolf. Hello, sheep. Goodnight, two odd socks, poking out.',
+  'Goodnight, Howlsby Oddsock, the wolf on the cold, windy rock. Goodnight, drafty den. Howlsby cannot sleep. He never can. And down the hill, the sheep are having bedtime cocoa. He can smell it from here.',
+  'Goodnight, woolly white sleepsuit with a zip up the front and floppy ears on the hood. Howlsby has an idea. (It is not a good idea.) Zzzip. Goodnight, wolf. Hello, sheep. Goodnight, two odd socks, poking out.',
   'Goodnight, thirteen sheep in the fold. Goodnight, small sheep and round sheep. Goodnight, one rather tall sheep with a long grey nose, who tiptoes in and says “Baa” in a very deep voice. Nobody looks up.',
   'Goodnight, supper. On Pillow Hill, supper comes before cocoa, and supper is grass. A big green heap of it. “Mmm,” says the tall sheep. “Delicious.” (He does not mean it.) Goodnight, grass. Goodnight, more grass.',
   'Goodnight, brush. Every sheep gets one hundred strokes before bed, so the wool is smooth. Fluff comes off the tall sheep in handfuls. “Ooh. Ow. Baa,” he says. Goodnight, ninety-eight. Goodnight, ninety-nine. Goodnight, one hundred.',
@@ -89,17 +89,17 @@ const step5: PageTexts = [
   'Goodnight, counting again. Thirteen. And again. Thirteen. Rule of Pillow Hill: no cocoa and no sleep until the count comes out right. The sheep sigh. Inside the woolly suit, the tall sheep is getting very warm and very worried.',
   'Goodnight, bubble bath. Another rule of Pillow Hill: the woolliest sheep gets the bath tonight. And who is woolliest? The tall one, by far. In he goes. Splosh. Wolves do not like baths. Goodnight, bubbles.',
   'Goodnight, soggy sleepsuit, heavy and droopy and dripping. Goodnight, zip, which is stuck. Then {name} lifts the lantern and sees something small. One striped sock. One spotty sock. Sheep on Pillow Hill do not wear socks.',
-  'Goodnight, pretending. “I am a wolf,” whispers Osgood, very small. “I only wanted a cup of cocoa. And a bed where the wind does not blow.” Instead he got grass, a brushing, a bell and a bath.',
-  'Goodnight, sorry. “I am sorry I fooled you,” says Osgood. Bettina, the oldest sheep, looks at him over her spectacles. “Silly wolf,” she says. “You could have just asked.” Osgood blinks. He had not thought of that.',
+  'Goodnight, pretending. “I am a wolf,” whispers Howlsby, very small. “I only wanted a cup of cocoa. And a bed where the wind does not blow.” Instead he got grass, a brushing, a bell and a bath.',
+  'Goodnight, sorry. “I am sorry I fooled you,” says Howlsby. Bleatina, the oldest sheep, looks at him over her spectacles. “Silly wolf,” she says. “You could have just asked.” Howlsby blinks. He had not thought of that.',
   'Goodnight, cocoa, at last. Goodnight, thirteen warm cups. {name} counts one more time: twelve sheep and one wolf. That is right. Mrs. Nod opens one eye. “Seven,” she says, and goes back to sleep.',
-  'Goodnight, sleepsuit, dry by the fire, just pyjamas now. Goodnight, odd socks. Goodnight, twelve sheep. Goodnight, Osgood, a wolf who is a wolf, asleep at last. Goodnight, two moons. Goodnight, {name}. Shhh.',
+  'Goodnight, sleepsuit, dry by the fire, just pyjamas now. Goodnight, odd socks. Goodnight, twelve sheep. Goodnight, Howlsby, a wolf who is a wolf, asleep at last. Goodnight, two moons. Goodnight, {name}. Shhh.',
 ];
 
 /** Ages 8-9 at the most challenging level. */
 const step6: PageTexts = [
   'Goodnight, Pillow Hill, under two round moons. Goodnight, stone wall and wooden gate. Goodnight, twelve woolly sheep, yawning in a row. Goodnight, sleepy Mrs. Nod the shepherd. And goodnight, {name}, who holds the lantern steady while the stars come out.',
-  'Goodnight, Osgood Oddsock, the wolf on the cold, windy rock. Goodnight, drafty den and lumpy pillow. Osgood cannot sleep. He never can. And down the hill, the sheep are having bedtime cocoa. He can smell it from here. Goodnight, sniffing nose.',
-  'Goodnight, woolly white sleepsuit with a zip up the front and two floppy ears on the hood. Osgood has an idea. (It is not a good idea.) Zzzip. Goodnight, wolf. Hello, sheep. More or less. Goodnight, one striped sock and one spotty sock, poking out.',
+  'Goodnight, Howlsby Oddsock, the wolf on the cold, windy rock. Goodnight, drafty den and lumpy pillow. Howlsby cannot sleep. He never can. And down the hill, the sheep are having bedtime cocoa. He can smell it from here. Goodnight, sniffing nose.',
+  'Goodnight, woolly white sleepsuit with a zip up the front and two floppy ears on the hood. Howlsby has an idea. (It is not a good idea.) Zzzip. Goodnight, wolf. Hello, sheep. More or less. Goodnight, one striped sock and one spotty sock, poking out.',
   'Goodnight, thirteen sheep in the fold. Goodnight, small sheep and round sheep. Goodnight, one rather tall sheep with a long grey nose, who tiptoes in and says “Baa” in a very deep voice. Nobody looks up. Everybody is too sleepy. Goodnight, gate. Click.',
   'Goodnight, supper. On Pillow Hill, supper comes before cocoa, and supper is grass. A big green heap of it. “Mmm,” says the tall sheep. “Delicious.” (He does not mean it.) Goodnight, grass. Goodnight, more grass. Goodnight, the bit stuck in his teeth.',
   'Goodnight, brush. Every sheep on Pillow Hill gets one hundred strokes before bed, so the wool is smooth. Fluff comes off the tall sheep in handfuls. “Ooh. Ow. Baa,” he says. Goodnight, ninety-eight. Goodnight, ninety-nine. Goodnight, one hundred. Goodnight, bald patch.',
@@ -108,10 +108,10 @@ const step6: PageTexts = [
   'Goodnight, counting again. Thirteen. And again. Thirteen. Rule of Pillow Hill: no cocoa and no sleep until the count comes out right. The sheep sigh. The moons climb. Inside the woolly suit, the tall sheep is getting very warm and very worried. Goodnight, itchy collar.',
   'Goodnight, bubble bath. Another rule of Pillow Hill: the woolliest sheep gets the bath tonight. And who is woolliest? The tall one, by far. In he goes. Splosh. Wolves do not like baths. “Baa-aa-aa-CHOO,” says the tall sheep. Goodnight, bubbles. Goodnight, rubber duck.',
   'Goodnight, soggy sleepsuit, heavy and droopy and dripping. Goodnight, zip, which is stuck. Then {name} lifts the lantern and sees something small. One striped sock. One spotty sock. Sheep on Pillow Hill do not wear socks. And they do not have long grey tails.',
-  'Goodnight, pretending. “I am a wolf,” whispers Osgood, very small. “I only wanted a cup of cocoa. And a bed where the wind does not blow.” Instead he got grass, a brushing, a bell and a bath. That is the trouble with a trick. It tangles up the trickster.',
-  'Goodnight, sorry. “I am sorry I fooled you,” says Osgood. Bettina, the oldest sheep, looks at him over her spectacles. “Silly wolf,” she says. “You could have just asked.” Osgood blinks. He had not thought of that. Asking is so much easier than zipping.',
+  'Goodnight, pretending. “I am a wolf,” whispers Howlsby, very small. “I only wanted a cup of cocoa. And a bed where the wind does not blow.” Instead he got grass, a brushing, a bell and a bath. That is the trouble with a trick. It tangles up the trickster.',
+  'Goodnight, sorry. “I am sorry I fooled you,” says Howlsby. Bleatina, the oldest sheep, looks at him over her spectacles. “Silly wolf,” she says. “You could have just asked.” Howlsby blinks. He had not thought of that. Asking is so much easier than zipping.',
   'Goodnight, cocoa, at last. Goodnight, thirteen warm cups and thirteen cocoa moustaches. {name} counts one more time: twelve sheep and one wolf. That is right. Mrs. Nod opens one eye. “Seven,” she says, and goes back to sleep. Goodnight, Mrs. Nod.',
-  'Goodnight, sleepsuit, dry by the fire, just pyjamas now, zip undone. Goodnight, odd socks. Goodnight, twelve sheep. Goodnight, Osgood, a wolf who is a wolf, asleep at last where no wind blows. Goodnight, two moons. Goodnight, {name}. Shhh.',
+  'Goodnight, sleepsuit, dry by the fire, just pyjamas now, zip undone. Goodnight, odd socks. Goodnight, twelve sheep. Goodnight, Howlsby, a wolf who is a wolf, asleep at last where no wind blows. Goodnight, two moons. Goodnight, {name}. Shhh.',
 ];
 
 export default {
@@ -127,11 +127,11 @@ export default {
   lesson:
     'Pretending to be someone you are not only gets you in a tangle. Be yourself and just ask.',
   artStyle:
-    'Soft chalk pastel and coloured pencil on deep blue paper, hushed and cosy, with small funny details to find on every page. Pillow Hill is a round, quilt-like green hill under two round moons (one cream, one pale pink) and a scatter of stars, with a low stone wall, a wooden gate, a little fire, a copper cocoa pot and a tin bathtub. The twelve sheep are small, round and cream, each with a tiny brass night bell on a ribbon; Bettina, the oldest, wears little round spectacles and curlers. Mrs. Nod the shepherd is a small round woman in a patchwork shawl and a nightcap, almost always asleep on her stool. Osgood Oddsock is a tall, thin, grey wolf with one droopy ear, tired eyes with dark rings, and odd socks: one red-striped, one blue-spotted. From page 3 he wears a fluffy white zip-up sleepsuit with floppy sheep ears on the hood, clearly too short, so his long grey nose, his grey tail and both odd socks always show. The child carries a warm yellow lantern. Palette: night blues, cream wool, cocoa brown, lantern gold, getting dimmer and quieter toward the last page.',
+    'Soft chalk pastel and coloured pencil on deep blue paper, hushed and cosy, with small funny details to find on every page. Pillow Hill is a round, quilt-like green hill under two round moons (one cream, one pale pink) and a scatter of stars, with a low stone wall, a wooden gate, a little fire, a copper cocoa pot and a tin bathtub. The twelve sheep are small, round and cream, each with a tiny brass night bell on a ribbon; Bleatina, the oldest, wears little round spectacles and curlers. Mrs. Nod the shepherd is a small round woman in a patchwork shawl and a nightcap, almost always asleep on her stool. Howlsby Oddsock is a tall, thin, grey wolf with one droopy ear, tired eyes with dark rings, and odd socks: one red-striped, one blue-spotted. From page 3 he wears a fluffy white zip-up sleepsuit with floppy sheep ears on the hood, clearly too short, so his long grey nose, his grey tail and both odd socks always show. The child carries a warm yellow lantern. Palette: night blues, cream wool, cocoa brown, lantern gold, getting dimmer and quieter toward the last page.',
   scenes: [
     'Pillow Hill under two moons: twelve round sheep yawning in a row by the stone wall, Mrs. Nod dozing on her stool, the child holding a glowing lantern.',
-    'Osgood the wolf wide awake on a bare windy rock above the hill, lumpy pillow under his arm, sniffing a ribbon of cocoa steam drifting up.',
-    'Osgood zipping himself into a too-short fluffy white sheep sleepsuit; one striped sock and one spotty sock poking out at the bottom.',
+    'Howlsby the wolf wide awake on a bare windy rock above the hill, lumpy pillow under his arm, sniffing a ribbon of cocoa steam drifting up.',
+    'Howlsby zipping himself into a too-short fluffy white sheep sleepsuit; one striped sock and one spotty sock poking out at the bottom.',
     'The fold with thirteen sheep: one very tall one with a long grey nose and a grey tail tiptoeing in at the back; the gate clicking shut.',
     'The sheep munching a big heap of grass; the tall sheep chewing with a miserable polite smile, grass in his teeth.',
     'Mrs. Nod, eyes half shut, brushing the tall sheep; tufts of white fluff floating away, a bald patch showing grey fur.',
@@ -140,10 +140,10 @@ export default {
     'The child counting again; sheep sighing and drooping; the tall sheep sweating inside his suit, tugging his collar.',
     'The tall sheep sitting in a tin tub of bubbles with a rubber duck on his head, sneezing; small sheep scrubbing his back.',
     'The dripping, droopy sleepsuit sagging; the lantern light falling on one striped sock, one spotty sock and a long grey tail.',
-    'Osgood with the hood down, ears flat, wrapped in a towel or blanket, whispering; the sheep gathered round, listening.',
-    'Bettina the old sheep in spectacles and curlers patting Osgood’s paw; Osgood blinking in surprise.',
+    'Howlsby with the hood down, ears flat, wrapped in a towel or blanket, whispering; the sheep gathered round, listening.',
+    'Bleatina the old sheep in spectacles and curlers patting Howlsby’s paw; Howlsby blinking in surprise.',
     'Thirteen cups of cocoa by the fire, cocoa moustaches all round; the child counting on fingers; Mrs. Nod with one eye open holding up seven fingers.',
-    'Everyone asleep in a woolly heap by the low fire, Osgood in the middle in his unzipped sleepsuit and odd socks, the child tucked in beside the lantern, two moons above.',
+    'Everyone asleep in a woolly heap by the low fire, Howlsby in the middle in his unzipped sleepsuit and odd socks, the child tucked in beside the lantern, two moons above.',
   ],
   text: {
     '2-3': { simple: step1, harder: step2, challenging: step3 },

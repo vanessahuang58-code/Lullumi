@@ -40,7 +40,7 @@ const step2: PageTexts = [
 const step3: PageTexts = [
   'You came to help tonight, {name}, at the copper shop on Lanternhook Lane, where the sky begins. Grizel Clinkerton the walrus works here.',
   'Grizel gives every pot a name. And here is Mossop Puddleby, her square, heavy dog, who loves flopping more than anything.',
-  'CLANG goes the hammer on Penelope the kettle. BONG goes the big gong. Mossop just snores, paws in the air.',
+  'CLANG goes the hammer on Clangelina the kettle. BONG goes the big gong. Mossop just snores, paws in the air.',
   'Then Grizel opens the paper supper bag, very gently. Crinkle! Mossop’s eyes ping open. “Is it buns? It’s buns!”',
   '“A clang can’t wake you, Mossop, but a crinkle can,” sighs Grizel. “Buns are for paws that help.” Mossop sulks.',
   'Knock, knock! It’s the little Moon, thin as a fingernail and shivering. “Please, could you make me a silver nightgown?”',
@@ -58,7 +58,7 @@ const step3: PageTexts = [
 const step4: PageTexts = [
   'Come close, {name}. Tonight you are helping at the little copper shop on Lanternhook Lane, right where the sky begins. Here lives Grizel Clinkerton, a big, gentle walrus with a copper thimble on each tusk.',
   'Grizel gives every pot she makes a name. And here, by the warm fire, is Mossop Puddleby, her square, heavy dog. Mossop loves flopping. He flops on rugs, on stairs, and once on a cake.',
-  'CLANG goes the hammer on Penelope the kettle. BONG goes Big Bartram the gong. Grizel works and works. Mossop just snores, all four paws in the air like an upside-down table.',
+  'CLANG goes the hammer on Clangelina the kettle. BONG goes Big Bartram the gong. Grizel works and works. Mossop just snores, all four paws in the air like an upside-down table.',
   'Then, very quietly, Grizel opens the paper supper bag. Crinkle. Mossop’s eyes ping open. His nose wiggles. “Is that buns? Those are buns! Hello, buns!”',
   '“Oh, Mossop,” sighs Grizel. “A hundred clangs can’t wake you, but one little crinkle can. Buns are for paws that help.” Mossop flops down again, sulking.',
   'Knock, knock! At the door stands the little Moon, thin as a fingernail and shivering. “Please,” she whispers, “could you make me a silver nightgown? The sky is chilly.”',
@@ -69,14 +69,14 @@ const step4: PageTexts = [
   'There is the big leather bellows. Mossop sits on it. PHOO! He stands up. He sits down. PHOO! His favorite thing in the world is now a job. The fire roars.',
   'On round nights, the Moon adds rings. On thin nights, she takes some off. The gown fits her every single night, and it rings like tiny bells. Ring-a-ling!',
   'Crinkle! This time Mossop is already awake. The very first bun goes to the dog who helped. Half of it goes to {name}. “Shared work,” says Grizel, “makes the sweetest supper.”',
-  'Up, up floats the Moon in her ringing gown. Grizel tucks Penelope the kettle in. Mossop flops, paws up, and snores. And you, {name}, brave helper, sleep tight and warm.',
+  'Up, up floats the Moon in her ringing gown. Grizel tucks Clangelina the kettle in. Mossop flops, paws up, and snores. And you, {name}, brave helper, sleep tight and warm.',
 ];
 
 /** Ages 6-7 challenging and ages 8-9 harder. */
 const step5: PageTexts = [
   'Come close, {name}. Tonight you are helping at the little copper shop on Lanternhook Lane, right where the sky begins. Here lives Grizel Clinkerton, a big, gentle walrus with a copper thimble on each tusk and soot on her whiskers.',
   'Grizel gives every pot she makes a name, and says goodnight to each one. And here, by the warm fire, is Mossop Puddleby, her square, heavy dog. Mossop loves flopping. He flops on rugs, on stairs, and once on a birthday cake.',
-  'CLANG goes the hammer on Penelope the kettle. BONG goes Big Bartram the gong. Grizel works and works until her flippers ache. Mossop just snores, all four paws in the air like an upside-down table.',
+  'CLANG goes the hammer on Clangelina the kettle. BONG goes Big Bartram the gong. Grizel works and works until her flippers ache. Mossop just snores, all four paws in the air like an upside-down table.',
   'Then, very quietly, Grizel opens the paper supper bag. Crinkle. One eye pings open. Then the other. Mossop’s nose wiggles like a rabbit’s. “Is that buns? Those are buns! Hello, warm cinnamon buns!”',
   '“Oh, Mossop,” sighs Grizel. “A hundred clangs can’t wake you, but one little crinkle can. You sleep through all the work and wake up for the treat. Buns are for paws that help.” Mossop flops, sulking.',
   'Knock, knock! At the door stands the little Moon, thin as a fingernail and shivering. “Please,” she whispers, “could you make me a silver nightgown? The sky gets very chilly up there at night.”',
@@ -87,14 +87,14 @@ const step5: PageTexts = [
   'There sits the big leather bellows. Mossop flops onto it. PHOO! He stands up. He flops down. PHOO! His very favorite thing in the whole world is now a real job. The fire roars, and the rings go clink.',
   'On round nights, the Moon adds rings. On thin nights, she takes some off and keeps them in her pocket. The gown fits her every single night, and it rings like a hundred tiny bells. Ring-a-ling!',
   'Crinkle! This time Mossop is already wide awake, and sooty from nose to tail. The very first bun goes to the dog who helped. Half of it goes to {name}. “Shared work,” says Grizel, “makes the sweetest supper.”',
-  'Up, up floats the Moon in her ringing gown, over the roofs. Grizel says goodnight to Penelope the kettle. Mossop flops, paws up, and snores. And you, {name}, brave helper, sleep tight and warm.',
+  'Up, up floats the Moon in her ringing gown, over the roofs. Grizel says goodnight to Clangelina the kettle. Mossop flops, paws up, and snores. And you, {name}, brave helper, sleep tight and warm.',
 ];
 
 /** Ages 8-9 at the most challenging level. */
 const step6: PageTexts = [
   'Come close, {name}. Tonight you are helping at the little copper shop on Lanternhook Lane, right at the edge where the sky begins. Here lives Grizel Clinkerton, a big, gentle walrus with a copper thimble on each tusk and a smudge of soot on her whiskers.',
   'Grizel gives every pot she makes a name, and says goodnight to each one before bed. And here, by the warm fire, is Mossop Puddleby, her square, heavy dog. Mossop loves flopping. He flops on rugs, on stairs, on visitors, and once on a birthday cake.',
-  'CLANG goes the hammer on Penelope the kettle. BONG goes Big Bartram the gong, being tested. Grizel works and works until her flippers ache and her thimbles glow. Mossop just snores, all four paws in the air like an upside-down kitchen table.',
+  'CLANG goes the hammer on Clangelina the kettle. BONG goes Big Bartram the gong, being tested. Grizel works and works until her flippers ache and her thimbles glow. Mossop just snores, all four paws in the air like an upside-down kitchen table.',
   'Then, very quietly, Grizel opens the paper supper bag. Crinkle. One of Mossop’s eyes pings open. Then the other. His nose wiggles like a rabbit’s. “Is that buns? Those are buns! Hello, warm cinnamon buns! Hello, my darlings!”',
   '“Oh, Mossop,” sighs Grizel. “A hundred clangs can’t wake you, but one little crinkle can. You sleep through all the work and wake up just in time for the treat. Buns are for paws that help.” Mossop flops down, sulking magnificently.',
   'Knock, knock! At the door stands the little Moon, thin as a fingernail and shivering in the draft. “Please,” she whispers, “could you make me a silver nightgown? The sky gets very chilly up there, and everyone else has a cloud.”',
@@ -105,7 +105,7 @@ const step6: PageTexts = [
   'There sits the big leather bellows, which pumps air into the fire. Mossop flops onto it. PHOO! He stands up. He flops down. PHOO! His very favorite thing in the whole world has become a real, important job. The fire roars, and the rings go clink.',
   'On round nights, the Moon adds rings. On thin nights, she takes some off and keeps them in her pocket for later. The gown fits her every single night, whatever her shape, and it rings like a hundred tiny bells. Ring-a-ling!',
   'Crinkle! This time Mossop is already wide awake, and sooty from his nose to his tail. The very first bun goes to the dog who helped. Half of it goes to {name}. “Shared work,” says Grizel, smiling, “always makes the sweetest supper.”',
-  'Up, up floats the Moon in her ringing gown, over the sleepy roofs. Grizel says goodnight to Penelope the kettle and Big Bartram the gong. Mossop flops, paws up, and snores. And you, {name}, brave helper, sleep tight and warm.',
+  'Up, up floats the Moon in her ringing gown, over the sleepy roofs. Grizel says goodnight to Clangelina the kettle and Big Bartram the gong. Mossop flops, paws up, and snores. And you, {name}, brave helper, sleep tight and warm.',
 ];
 
 export default {
@@ -120,11 +120,11 @@ export default {
     'Mossop the dog snores through a hundred clangs but wakes for one crinkle of the supper bag. Then the Moon needs a nightgown that fits every night, and {name} has a ring-a-ling idea.',
   lesson: 'If you want to share the treat, help with the work too.',
   artStyle:
-    'Warm ink and wash on rough cream paper, glowing coppers, ember oranges and deep night blues, with soft speckled stars and a cozy, lamplit hush. The copper shop on Lanternhook Lane is a round brick workshop at the very edge of the sky, its shelves crowded with kettles and pots that have tiny name tags. Grizel Clinkerton is a big, gentle grey-brown walrus in a patched leather apron, a copper thimble on the tip of each tusk and a smudge of soot on her whiskers. Mossop Puddleby is a square, heavy, biscuit-colored dog with short legs and a black patch on his rump, who sleeps flat on his back with all four paws in the air. The little Moon is a pale, round-cheeked girl-moon with a sleepy face, sometimes a thin crescent, sometimes a full circle; her final gown is a shimmering skirt of tiny silver rings. Penelope the kettle and Big Bartram the gong appear on most pages.',
+    'Warm ink and wash on rough cream paper, glowing coppers, ember oranges and deep night blues, with soft speckled stars and a cozy, lamplit hush. The copper shop on Lanternhook Lane is a round brick workshop at the very edge of the sky, its shelves crowded with kettles and pots that have tiny name tags. Grizel Clinkerton is a big, gentle grey-brown walrus in a patched leather apron, a copper thimble on the tip of each tusk and a smudge of soot on her whiskers. Mossop Puddleby is a square, heavy, biscuit-colored dog with short legs and a black patch on his rump, who sleeps flat on his back with all four paws in the air. The little Moon is a pale, round-cheeked girl-moon with a sleepy face, sometimes a thin crescent, sometimes a full circle; her final gown is a shimmering skirt of tiny silver rings. Clangelina the kettle and Big Bartram the gong appear on most pages.',
   scenes: [
     'Night on Lanternhook Lane at the edge of the sky: the child arriving at a glowing copper shop; Grizel the walrus waving a hammer, thimbles on her tusks.',
     'Inside: shelves of pots with name tags; Mossop the square dog flopped on a rug, and a small framed picture on the wall of Mossop flopped on a birthday cake.',
-    'Grizel hammering Penelope the kettle and striking Big Bartram the gong; Mossop asleep on his back, paws up like an upside-down table, unbothered.',
+    'Grizel hammering Clangelina the kettle and striking Big Bartram the gong; Mossop asleep on his back, paws up like an upside-down table, unbothered.',
     'Grizel opening a paper supper bag with one claw; Mossop’s eyes pinging open, nose wiggling, cinnamon buns peeking out.',
     'Grizel holding the bag up high, kindly but firmly; Mossop flopped in a grand sulk with his chin on the floor.',
     'The little thin crescent Moon at the door, shivering; Mossop snoring in the background.',
@@ -162,10 +162,18 @@ export default {
     },
     {
       afterPage: 10,
-      ask: 'Grizel names everything. What should {name} call the very first silver ring: Twinkle or Big Bob?',
+      ask: 'Grizel names everything. What should {name} call the very first silver ring: Shimmerkin or Big Bobbles?',
       options: [
-        { icon: '✨', label: 'Twinkle', line: '“This first ring is called Twinkle,” says {name}.' },
-        { icon: '💍', label: 'Big Bob', line: '“This first ring is called Big Bob,” says {name}.' },
+        {
+          icon: '✨',
+          label: 'Shimmerkin',
+          line: '“This first ring is called Shimmerkin,” says {name}.',
+        },
+        {
+          icon: '💍',
+          label: 'Big Bobbles',
+          line: '“This first ring is called Big Bobbles,” says {name}.',
+        },
       ],
     },
   ],

@@ -48,7 +48,7 @@ const step2: PageTexts = [
 const step3: PageTexts = [
   '“Dad,” says {name} at bedtime, “can we have Saturday pancakes every day?” “Every day?” says Dad. “Let’s play Swap Shop.”',
   'The bed is Buzzing Hill. {name} is Honey Hollypot, keeper of the bees, with pipe-cleaner feelers and a jar of pretend honey.',
-  'The rug is Kipper Cove. Dad is Captain Fishfinger, in a laundry-basket boat, with a tea-towel beard. “Ahoy!” Squeak.',
+  'The rug is Sprattling Cove. Dad is Captain Fishfinger, in a laundry-basket boat, with a tea-towel beard. “Ahoy!” Squeak.',
   'Dad clicks the lamp. “Pretend Monday!” Honey for fish fingers. Swap! “Yum!” says Hollypot. “Yum!” says the Captain.',
   'Click! “Pretend Tuesday!” Swap again. “Mmm. Still yum,” says Hollypot. The Captain’s beard is a bit sticky.',
   'Click! “Pretend Wednesday!” Swap again. “Fish fingers… again?” says Hollypot. “Honey… again?” says the Captain.',
@@ -63,18 +63,18 @@ const step3: PageTexts = [
   '“Is anything good EVERY day?” asks {name}. Dad thinks. “Goodnight cuddles. Those never get boring.” They test it. True.',
   'The Walrus wants a cuddle too, and a real biscuit. Then Bosun lies on the rug and snores. Snore… snore… snore.',
   'The Captain’s voice squeaks one last time. “Goodnight, Honey Hollypot.” “Goodnight, Captain Fishfinger.” Click. The lamp sets like the sun.',
-  'Buzzing Hill is quiet. Kipper Cove is quiet. The Walrus snores. And tomorrow is Saturday. {name} falls asleep smiling.',
+  'Buzzing Hill is quiet. Sprattling Cove is quiet. The Walrus snores. And tomorrow is Saturday. {name} falls asleep smiling.',
 ];
 
 /** Ages 4-5 challenging, ages 6-7 harder and ages 8-9 simple. */
 const step4: PageTexts = [
   '“Dad,” says {name} at bedtime, “can we have Saturday pancakes every single day?” “Every day?” says Dad, stroking his chin. “Hmm. That sounds like a job for Swap Shop.”',
   'The bed becomes Buzzing Hill. {name} becomes Honey Hollypot, keeper of the bees, in yellow pyjamas with pipe-cleaner feelers and a big jar of pretend honey. Bzzz!',
-  'The rug becomes Kipper Cove. Dad becomes Captain Fishfinger, sailing a laundry-basket boat, with a tea-towel beard and oven-glove claws. “Ahoy!” His voice squeaks on the “hoy”.',
+  'The rug becomes Sprattling Cove. Dad becomes Captain Fishfinger, sailing a laundry-basket boat, with a tea-towel beard and oven-glove claws. “Ahoy!” His voice squeaks on the “hoy”.',
   'Dad clicks the lamp on. “Pretend Monday! The sun comes up!” Honey Hollypot swaps a jar of honey for a plate of fish fingers. “Yum!” “Yum!” The best swap ever.',
   'Click! “Pretend Tuesday!” They swap again. Honey for fish fingers. “Mmm. Still yum,” says Hollypot. The Captain’s tea-towel beard is getting a bit sticky.',
   'Click! “Pretend Wednesday!” They swap again. “Fish fingers… again?” says Hollypot. “Honey… again?” says the Captain. “Creak,” says the boat. Dad does all the sounds.',
-  'Click! “Pretend Thursday!” Maybe MORE will help. A whole bucket of honey for a whole boatload of fish fingers. Buzzing Hill is covered in them. Kipper Cove is very sticky.',
+  'Click! “Pretend Thursday!” Maybe MORE will help. A whole bucket of honey for a whole boatload of fish fingers. Buzzing Hill is covered in them. Sprattling Cove is very sticky.',
   'Click! “Pretend Friday!” Nobody wants to swap. “Bleh,” says Hollypot. “Meh,” grumbles the Captain, flopping in his basket. “Honey is boring. Everything is boring.”',
   'Dad does his biggest sound yet. “KAAAW!” goes the seagull. And something under the duvet rumbles. Something big, hairy and snorey has been asleep there all along.',
   'It’s Bosun the dog. {name} has an idea and puts two socks on Bosun’s nose, like tusks. “It’s the Wise Old Walrus of the Far Rug! He knows everything!”',
@@ -84,19 +84,19 @@ const step4: PageTexts = [
   '“So,” says {name}, slowly, “pancakes are like fish fingers.” “Saturday pancakes stay special,” says Dad, “because they’re only on Saturday.” “Hmph,” says {name}. Then: “Fine.”',
   '“But is anything good EVERY day?” asks {name}. Dad thinks hard. “Goodnight cuddles,” he says. “Those never get boring.” They test it, very carefully. It’s true.',
   'The Wise Old Walrus wants a cuddle too, and a real biscuit, for all his wisdom. Then Bosun flops on the rug and snores in a slow, steady rhythm. Snore… snore… snore.',
-  'The Captain’s voice squeaks one last time. “Goodnight, Honey Hollypot.” “Goodnight, Captain Fishfinger.” Click. The lamp goes off, and the sun sets over Kipper Cove.',
-  'Buzzing Hill is quiet. Kipper Cove is quiet. The Walrus snores. And then {name} remembers something wonderful. Tomorrow is Saturday. Goodnight, {name}.',
+  'The Captain’s voice squeaks one last time. “Goodnight, Honey Hollypot.” “Goodnight, Captain Fishfinger.” Click. The lamp goes off, and the sun sets over Sprattling Cove.',
+  'Buzzing Hill is quiet. Sprattling Cove is quiet. The Walrus snores. And then {name} remembers something wonderful. Tomorrow is Saturday. Goodnight, {name}.',
 ];
 
 /** Ages 6-7 challenging and ages 8-9 harder. */
 const step5: PageTexts = [
   '“Dad,” says {name} at bedtime, “can we have Saturday pancakes every single day? Breakfast, lunch and tea?” “Every day?” says Dad, stroking his chin. “Hmm. That sounds like a job for Swap Shop.”',
   'The bed becomes Buzzing Hill. {name} becomes Honey Hollypot, keeper of the bees, in yellow pyjamas, with pipe-cleaner feelers that boing about and a big jar of pretend honey. Bzzz!',
-  'The rug becomes Kipper Cove. Dad becomes Captain Fishfinger, sailing a laundry-basket boat, with a tea-towel beard and oven-glove claws. “Ahoy, me hearty!” His voice squeaks right on the “hoy”.',
+  'The rug becomes Sprattling Cove. Dad becomes Captain Fishfinger, sailing a laundry-basket boat, with a tea-towel beard and oven-glove claws. “Ahoy, me hearty!” His voice squeaks right on the “hoy”.',
   'Dad clicks the lamp on. “Pretend Monday! The sun comes up!” Honey Hollypot swaps a jar of honey for a plate of crunchy fish fingers. “Yum!” “Yum!” It’s the best swap in the whole world.',
   'Click! “Pretend Tuesday!” They swap again. Honey for fish fingers. “Mmm. Still yum,” says Hollypot. The Captain’s tea-towel beard is getting a little bit sticky. He doesn’t mention it.',
   'Click! “Pretend Wednesday!” They swap again. “Fish fingers… again?” says Hollypot. “Honey… again?” says the Captain. “Creeeak,” says the boat. “Splish,” says the sea. Dad does all the sounds.',
-  'Click! “Pretend Thursday!” Maybe MORE will fix it. A whole bucket of honey for a whole boatload of fish fingers. Now Buzzing Hill is covered in fish fingers, and Kipper Cove is extremely sticky.',
+  'Click! “Pretend Thursday!” Maybe MORE will fix it. A whole bucket of honey for a whole boatload of fish fingers. Now Buzzing Hill is covered in fish fingers, and Sprattling Cove is extremely sticky.',
   'Click! “Pretend Friday!” Nobody wants to swap. “Bleh,” says Hollypot, lying flat. “Meh,” grumbles the Captain, flopping in his basket. “Honey is boring. Fish fingers are boring. Everything is boring.”',
   'So Dad does his biggest sound yet, to cheer things up. “KAAAW!” goes the seagull. And something under the duvet rumbles. Something big, hairy and snorey has been asleep there all along.',
   'It’s Bosun the dog, blinking. {name} has an idea and pops two socks on Bosun’s nose, like tusks. “It’s the Wise Old Walrus of the Far Rug! He knows absolutely everything!”',
@@ -106,19 +106,19 @@ const step5: PageTexts = [
   '“So,” says {name}, slowly, “pancakes are like fish fingers.” “Saturday pancakes stay special,” says Dad, “because they’re only on Saturday.” “Hmph,” says {name}, crossing both arms. Then, a bit smiley: “Fine.”',
   '“But is there anything good EVERY day?” asks {name}. Dad thinks very hard. “Goodnight cuddles,” he says. “Those never, ever get boring.” They test it, very carefully, twice. It’s true.',
   'The Wise Old Walrus wants a cuddle too, and a real biscuit, for all his excellent wisdom. Then Bosun flops back on the rug and snores in a slow, steady rhythm. Snore… snore… snore.',
-  'The Captain’s voice squeaks one last time. “Goodnight, Honey Hollypot.” “Goodnight, Captain Fishfinger.” Click. The lamp goes off, and the sun sets softly over Kipper Cove.',
-  'Buzzing Hill is quiet. Kipper Cove is quiet. The Walrus snores. And then {name} remembers something wonderful, all warm and cosy under the duvet. Tomorrow is Saturday. Goodnight, {name}.',
+  'The Captain’s voice squeaks one last time. “Goodnight, Honey Hollypot.” “Goodnight, Captain Fishfinger.” Click. The lamp goes off, and the sun sets softly over Sprattling Cove.',
+  'Buzzing Hill is quiet. Sprattling Cove is quiet. The Walrus snores. And then {name} remembers something wonderful, all warm and cosy under the duvet. Tomorrow is Saturday. Goodnight, {name}.',
 ];
 
 /** Ages 8-9 at the most challenging level. */
 const step6: PageTexts = [
   '“Dad,” says {name} at bedtime, “can we have Saturday pancakes every single day? Breakfast, lunch, tea and maybe a midnight snack?” “Every day?” says Dad, stroking his chin. “Hmm. That sounds like a job for Swap Shop.”',
   'The bed becomes Buzzing Hill. {name} becomes Honey Hollypot, keeper of the bees, in yellow stripy pyjamas, with pipe-cleaner feelers that boing about and a big jar of pretend honey. “Bzzz,” says {name}. “Bzzz,” say the pretend bees.',
-  'The rug becomes Kipper Cove. Dad becomes Captain Fishfinger, sailing a laundry-basket boat, with a tea-towel beard and oven-glove claws. “Ahoy, me hearty!” His captain voice squeaks right on the “hoy”, every single time.',
+  'The rug becomes Sprattling Cove. Dad becomes Captain Fishfinger, sailing a laundry-basket boat, with a tea-towel beard and oven-glove claws. “Ahoy, me hearty!” His captain voice squeaks right on the “hoy”, every single time.',
   'Dad clicks the lamp on. “Pretend Monday! The sun comes up!” Honey Hollypot swaps a jar of golden honey for a plate of crunchy fish fingers. “Yum!” “Yum!” It is the best swap in the whole wide world.',
   'Click! “Pretend Tuesday!” They swap again. Honey for fish fingers. “Mmm. Still yum,” says Hollypot. The Captain’s tea-towel beard is getting a little bit sticky. He very bravely doesn’t mention it.',
   'Click! “Pretend Wednesday!” They swap again. “Fish fingers… again?” says Hollypot. “Honey… again?” says the Captain. “Creeeak,” says the boat. “Splish,” says the sea. “Kaw,” says a seagull. Dad does all the sounds.',
-  'Click! “Pretend Thursday!” Maybe MORE will fix it. A whole bucket of honey for a whole boatload of fish fingers. Now Buzzing Hill is covered in fish fingers, the bees are confused, and Kipper Cove is extremely sticky.',
+  'Click! “Pretend Thursday!” Maybe MORE will fix it. A whole bucket of honey for a whole boatload of fish fingers. Now Buzzing Hill is covered in fish fingers, the bees are confused, and Sprattling Cove is extremely sticky.',
   'Click! “Pretend Friday!” Nobody wants to swap. “Bleh,” says Hollypot, lying flat as a pancake. “Meh,” grumbles the Captain, flopping in his basket. “Honey is boring. Fish fingers are boring. The whole sea is boring.”',
   'So Dad does his biggest sound yet, to cheer everyone up. “KAAAAW!” goes the seagull. And something under the duvet rumbles. Something big, hairy and snorey has been asleep down there all along.',
   'It’s Bosun the dog, blinking and grumpy. {name} has an idea and pops two white socks on Bosun’s nose, like tusks. “It’s the Wise Old Walrus of the Far Rug! He knows absolutely everything about everything!”',
@@ -128,8 +128,8 @@ const step6: PageTexts = [
   '“So,” says {name}, slowly, “pancakes are like fish fingers.” “Saturday pancakes stay special,” says Dad, “because they only come on Saturday.” “Hmph,” says {name}, crossing both arms very tightly. Then, a bit smiley: “Fine.”',
   '“But is there anything good EVERY day?” asks {name}. Dad thinks very, very hard, with his eyes screwed up. “Goodnight cuddles,” he says. “Those never, ever get boring.” They test it, very carefully, twice. It’s true.',
   'The Wise Old Walrus wants a cuddle too, and a real biscuit, for all his excellent wisdom. Then Bosun flops back down on the rug, socks and all, and snores in a slow, steady rhythm. Snore… snore… snore.',
-  'The Captain’s voice squeaks one last time. “Goodnight, Honey Hollypot.” “Goodnight, Captain Fishfinger.” Click. The lamp goes off, and the pretend sun sets softly over Kipper Cove and Buzzing Hill.',
-  'Buzzing Hill is quiet. Kipper Cove is quiet. The Wise Old Walrus snores. And then {name} remembers something wonderful, all warm and cosy under the duvet. Tomorrow really is Saturday. Goodnight, {name}.',
+  'The Captain’s voice squeaks one last time. “Goodnight, Honey Hollypot.” “Goodnight, Captain Fishfinger.” Click. The lamp goes off, and the pretend sun sets softly over Sprattling Cove and Buzzing Hill.',
+  'Buzzing Hill is quiet. Sprattling Cove is quiet. The Wise Old Walrus snores. And then {name} remembers something wonderful, all warm and cosy under the duvet. Tomorrow really is Saturday. Goodnight, {name}.',
 ];
 
 export default {
@@ -141,7 +141,7 @@ export default {
   touches: ['pretend-turns-real', 'big-little-moments', 'grumpy-heart'],
   source: { tale: 'The Huntsman and the Fisherman', origin: "Aesop's Fables (Townsend no. 96)" },
   blurb:
-    '{name} wants Saturday pancakes every day, so Dad starts a bedtime game of Swap Shop: honey from Buzzing Hill for fish fingers from Kipper Cove, every single pretend day. By Friday everything is boring, until the dog wakes up and becomes the Wise Old Walrus of the Far Rug.',
+    '{name} wants Saturday pancakes every day, so Dad starts a bedtime game of Swap Shop: honey from Buzzing Hill for fish fingers from Sprattling Cove, every single pretend day. By Friday everything is boring, until the dog wakes up and becomes the Wise Old Walrus of the Far Rug.',
   lesson:
     'Even the yummiest treat gets boring if you have it all the time. Save it, and it stays special.',
   artStyle:
@@ -149,7 +149,7 @@ export default {
   scenes: [
     'Bedtime in a cosy bedroom: the child in stripy pyjamas asking, a dream bubble full of stacked pancakes; Dad stroking his chin; a long lump under the duvet.',
     'The bed drawn as Buzzing Hill with pastel bees; the child as Honey Hollypot with bobbing feelers and a jar of pretend honey.',
-    'The rug as Kipper Cove with chalky waves; Dad as Captain Fishfinger in a laundry-basket boat, tea-towel beard and oven-glove claws, his “Ahoy” cracking into a squeak.',
+    'The rug as Sprattling Cove with chalky waves; Dad as Captain Fishfinger in a laundry-basket boat, tea-towel beard and oven-glove claws, his “Ahoy” cracking into a squeak.',
     'Pretend Monday: the lamp clicked on as a sunrise; the swap of honey jar for a plate of cushion fish fingers; big happy faces.',
     'Pretend Tuesday: the same swap, slightly smaller smiles; the tea-towel beard sticky.',
     'Pretend Wednesday: unimpressed faces, the beard droopy; little sound words drawn around Dad: creak, splish, kaw.',

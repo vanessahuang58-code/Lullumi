@@ -13,7 +13,7 @@ const step1: PageTexts = [
   '{name} asks, “Wool for Ozias?”',
   'Knit, knit, knit!',
   'New coat! “Hmph.” Smile.',
-  'Nibsy… NO! Thank you!',
+  'Chewsley… NO! Thank you!',
 ];
 
 /** Ages 2-3 harder and ages 4-5 simple. */

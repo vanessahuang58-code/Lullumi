@@ -40,7 +40,7 @@ const step2: PageTexts = [
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
 const step3: PageTexts = [
-  '{name} and Bramley the big bull lie on Mossy Knuckle Hill, naming clouds. “That one’s Gerald. That one’s Lady Wobblechin.”',
+  '{name} and Bramley the big bull lie on Mossy Knuckle Hill, naming clouds. “That one’s Bunwallop. That one’s Lady Wobblechin.”',
   '“Who’s THAT one?” A huge purple cloud. RUMBLE! Bramley shakes. “Big feeling, big and loud, breathe it in, a fluffy cloud…”',
   'CRACK! Down comes the rain. They run into a cave. A sign says: “PRIVATE. NO MUD. NO BULLS. THIS MEANS YOU.”',
   'Inside, everything is tidy. A goat with a broom glares at them. “OUT! You’re muddy! And you’re a bull!”',
@@ -59,7 +59,7 @@ const step3: PageTexts = [
 
 /** Ages 4-5 challenging, ages 6-7 harder and ages 8-9 simple. */
 const step4: PageTexts = [
-  '{name} and Bramley Meadowbulk lie on Mossy Knuckle Hill, naming the clouds. Bramley is the biggest bull for miles, with a tiny daisy chain round his horns. “That one’s Gerald. That one’s Lady Wobblechin.”',
+  '{name} and Bramley Meadowbulk lie on Mossy Knuckle Hill, naming the clouds. Bramley is the biggest bull for miles, with a tiny daisy chain round his horns. “That one’s Bunwallop. That one’s Lady Wobblechin.”',
   '“Who’s THAT one?” A huge purple cloud is rolling in. RUMBLE! Bramley’s knees shake. He sings his little song: “Big feeling, big and loud, breathe it in, a fluffy cloud. Breathe it out, one, two, three. I’m still here, and I’m still me.”',
   'CRACK! Down comes the rain, splish, splosh. They gallop to a cave in the rocks. A sign by the door says: “PRIVATE. NO MUD. NO BULLS. THIS MEANS YOU.”',
   'Inside, everything is very tidy. There are jars labelled “Pebbles: Round” and “Pebbles: Rounder.” A small goat with a broom glares at them. “OUT! You’re muddy! And you’re a BULL!”',
@@ -78,7 +78,7 @@ const step4: PageTexts = [
 
 /** Ages 6-7 challenging and ages 8-9 harder. */
 const step5: PageTexts = [
-  '{name} and Bramley Meadowbulk lie on Mossy Knuckle Hill, naming the clouds as they drift by. Bramley is the biggest bull for miles, with a tiny daisy chain round his horns. “That one’s Gerald. That one’s Lady Wobblechin.”',
+  '{name} and Bramley Meadowbulk lie on Mossy Knuckle Hill, naming the clouds as they drift by. Bramley is the biggest bull for miles, with a tiny daisy chain round his horns. “That one’s Bunwallop. That one’s Lady Wobblechin.”',
   '“Who’s THAT one?” A huge purple cloud is rolling in, and it isn’t friendly. RUMBLE! Bramley’s knees shake. He sings his little song: “Big feeling, big and loud, breathe it in, a fluffy cloud. Breathe it out, one, two, three. I’m still here, and I’m still me.”',
   'CRACK! Down comes the rain, splish, splash, splosh. They gallop to a cave in the rocks as fast as they can. A sign by the door says: “PRIVATE. NO MUD. NO BULLS. THIS MEANS YOU.”',
   'Inside, everything is very, very tidy. There are jars labelled “Pebbles: Round” and “Pebbles: Rounder.” A small goat with a broom and a long white beard glares at them. “OUT! You’re muddy! And you’re a BULL!”',
@@ -97,7 +97,7 @@ const step5: PageTexts = [
 
 /** Ages 8-9 at the most challenging level. */
 const step6: PageTexts = [
-  '{name} and Bramley Meadowbulk lie on their backs on Mossy Knuckle Hill, naming the clouds as they drift by. Bramley is the biggest bull for miles, with a tiny daisy chain round his horns. “That one’s Gerald. That one’s Lady Wobblechin. That one’s Toast.”',
+  '{name} and Bramley Meadowbulk lie on their backs on Mossy Knuckle Hill, naming the clouds as they drift by. Bramley is the biggest bull for miles, with a tiny daisy chain round his horns. “That one’s Bunwallop. That one’s Lady Wobblechin. That one’s Toast.”',
   '“Who’s THAT one?” A huge purple cloud is rolling in, and it doesn’t look friendly at all. RUMBLE! Bramley’s enormous knees shake. He sings his little song: “Big feeling, big and loud, breathe it in, a fluffy cloud. Breathe it out, one, two, three. I’m still here, and I’m still me.”',
   'CRACK! Down comes the rain, splish, splash, splosh, in great grey sheets. They gallop to a cave in the rocks as fast as they can. A sign by the door says: “PRIVATE. NO MUD. NO BULLS. THIS MEANS YOU.”',
   'Inside, everything is very, very tidy. There are jars labelled “Pebbles: Round” and “Pebbles: Rounder,” and a rug with not one crumb on it. A small goat with a broom and a long white beard glares at them. “OUT! You’re muddy! And you’re a BULL!”',

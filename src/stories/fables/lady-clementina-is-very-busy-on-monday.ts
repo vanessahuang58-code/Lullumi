@@ -56,7 +56,7 @@ const step3: PageTexts = [
 
 /** Ages 4-5 challenging, ages 6-7 harder and ages 8-9 simple. */
 const step4: PageTexts = [
-  '{name} is helping Granny Peppercorn carry things to the Moon Market on Lantern Hill. Granny has two helpers: Lady Clementina, a glossy horse with fourteen plaits, and Hobnob, a small donkey who counts everything.',
+  '{name} is helping Granny Peppercorn carry things to the Moon Market on Candlemoss Hill. Granny has two helpers: Lady Clementina, a glossy horse with fourteen plaits, and Hobnob, a small donkey who counts everything.',
   'Monday. One sack of turnips goes on Hobnob’s back, and Chirpwell the robin hops on top for a ride. “One sack, one robin,” Hobnob counts, one ear up and one ear down. “No bother!”',
   '“Clementina, could you carry just one thing?” asks Hobnob politely. Clementina is gazing at herself in a shiny bucket. “Monday? Oh, darling, no. I’m polishing my hooves.”',
   'Tuesday. Two things: the turnips and a pumpkin as big as a cartwheel. And one robin. “Two things, one robin,” Hobnob counts. His knees wobble, just once. “No bother. Mostly.”',
@@ -74,7 +74,7 @@ const step4: PageTexts = [
 
 /** Ages 6-7 challenging and ages 8-9 harder. */
 const step5: PageTexts = [
-  '{name} is helping Granny Peppercorn, a round old badger, carry things to the Moon Market on Lantern Hill. Granny has two helpers: Lady Clementina, a glossy horse with fourteen plaits, and Hobnob, a small donkey who counts everything.',
+  '{name} is helping Granny Peppercorn, a round old badger, carry things to the Moon Market on Candlemoss Hill. Granny has two helpers: Lady Clementina, a glossy horse with fourteen plaits, and Hobnob, a small donkey who counts everything.',
   'Monday. One sack of turnips goes on Hobnob’s back, and Chirpwell the robin hops on top for a free ride. “One sack, one robin,” Hobnob counts, one ear up and one ear down. “No bother at all!”',
   '“Clementina, could you possibly carry just one thing?” asks Hobnob politely. Clementina is gazing at herself in a shiny bucket. “Monday? Oh, darling, no. Mondays are for polishing my hooves.”',
   'Tuesday. Two things: the turnips and a pumpkin as big as a cartwheel. And one robin. “Two things, one robin,” Hobnob counts. His knees wobble, just once. “No bother. Mostly. Hardly any bother.”',
@@ -92,7 +92,7 @@ const step5: PageTexts = [
 
 /** Ages 8-9 at the most challenging level. */
 const step6: PageTexts = [
-  '{name} is helping Granny Peppercorn, a round old badger in a flowery apron, carry things to the Moon Market on Lantern Hill. Granny has two helpers: Lady Clementina, a glossy white horse with fourteen tinkly plaits, and Hobnob, a small grey donkey who counts absolutely everything.',
+  '{name} is helping Granny Peppercorn, a round old badger in a flowery apron, carry things to the Moon Market on Candlemoss Hill. Granny has two helpers: Lady Clementina, a glossy white horse with fourteen tinkly plaits, and Hobnob, a small grey donkey who counts absolutely everything.',
   'Monday. One sack of turnips goes on Hobnob’s back, and Chirpwell the robin hops on top for a free ride, as usual. “One sack, one robin,” Hobnob counts, one ear up and one ear down. “No bother at all!”',
   '“Clementina, could you possibly carry just one thing?” asks Hobnob politely. Clementina is gazing at her reflection in a shiny bucket, turning her head this way and that. “Monday? Oh, darling, no. Mondays are for polishing my hooves.”',
   'Tuesday. Two things: the turnips and a pumpkin as big as a cartwheel. And one robin. “Two things, one robin,” Hobnob counts. His knees wobble, just once, like jelly on a plate. “No bother. Mostly. Hardly any bother.”',
@@ -121,7 +121,7 @@ export default {
   lesson:
     'When a friend asks for help with a heavy load, help a little now. Helping them is helping you too.',
   artStyle:
-    'Chunky crayon and gouache on warm cream paper, with bold outlines, a bright spring palette of buttercup yellow, turnip purple, pumpkin orange, sky blue and jam red, and a little calendar ribbon at the top of each page showing the day. The road winds from Granny Peppercorn’s farm past a duck pond and puddles up to Lantern Hill, where the Moon Market’s paper lanterns hang under a pale daytime moon. Lady Clementina is a tall, glossy white horse with fourteen tiny plaits in her mane, each tied with a pink ribbon and a little tinkly bell, and she is always looking at her reflection in something shiny (a bucket, a spoon, a kettle, a tuba, a clock). Hobnob Dustbuckle is a small grey donkey with one ear up and one ear down, a patched blue saddle-blanket and big kind eyes; the load on his back grows one item per day and is drawn the same way each time (turnip sack, cartwheel-sized pumpkin, a crate of hens knitting scarves, a brass tuba, a grandfather clock, a tin bathtub of purple plum jam). Chirpwell is a round red-breasted robin who always sits on the very top. Granny Peppercorn is a round old badger in a flowery apron. Hobnob’s knees get little wobble lines that multiply each day.',
+    'Chunky crayon and gouache on warm cream paper, with bold outlines, a bright spring palette of buttercup yellow, turnip purple, pumpkin orange, sky blue and jam red, and a little calendar ribbon at the top of each page showing the day. The road winds from Granny Peppercorn’s farm past a duck pond and puddles up to Candlemoss Hill, where the Moon Market’s paper lanterns hang under a pale daytime moon. Lady Clementina is a tall, glossy white horse with fourteen tiny plaits in her mane, each tied with a pink ribbon and a little tinkly bell, and she is always looking at her reflection in something shiny (a bucket, a spoon, a kettle, a tuba, a clock). Hobnob Dustbuckle is a small grey donkey with one ear up and one ear down, a patched blue saddle-blanket and big kind eyes; the load on his back grows one item per day and is drawn the same way each time (turnip sack, cartwheel-sized pumpkin, a crate of hens knitting scarves, a brass tuba, a grandfather clock, a tin bathtub of purple plum jam). Chirpwell is a round red-breasted robin who always sits on the very top. Granny Peppercorn is a round old badger in a flowery apron. Hobnob’s knees get little wobble lines that multiply each day.',
   scenes: [
     'Granny Peppercorn’s farm gate: the child beside Granny the badger; glossy Clementina admiring herself in a water trough; little Hobnob with one ear up, one down.',
     'Monday ribbon: one turnip sack on Hobnob, Chirpwell the robin on top; Hobnob cheerfully counting on his hoof.',

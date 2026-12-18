@@ -30,7 +30,7 @@ export default {
     ],
     props: ['notes'],
   },
-  'valentino-plushwool-looks-in-every-spoon': {
+  'vincenzo-plushwool-looks-in-every-spoon': {
     sky: 'sunny',
     ground: 'hills',
     sun: [480, 110, 36],
@@ -333,7 +333,7 @@ export default {
     ],
     props: ['confetti'],
   },
-  'winnifred-jinglefeather-is-in-a-hurry': {
+  'jemima-jinglefeather-is-in-a-hurry': {
     sky: 'deepnight',
     ground: 'town',
     moon: [460, 140, 50],
@@ -695,7 +695,7 @@ export default {
       kid(500, 630, 0.42, { pajamas: true, pose: 'point', mouth: 'o' }),
     ],
   },
-  'pockett-grinwhistle-goes-up-dorian-goes-flat': {
+  'pockett-grinwhistle-goes-up-dumbleby-goes-flat': {
     sky: 'day',
     ground: 'forest',
     backdrop: [S('tree', 470, 380, 0.75)],

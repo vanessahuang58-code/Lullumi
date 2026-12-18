@@ -60,7 +60,7 @@ const step3: PageTexts = [
 /** Ages 4-5 challenging, ages 6-7 harder and ages 8-9 simple. */
 const step4: PageTexts = [
   'At the Flumpington Bakery on Wibblewick Street, there are zibbleberry buns and hot flumpets to eat, there are wobble-loaves, twizzles and moon-muffin pie, and {name} is the helper who stacks them up high!',
-  'Old Sneddon Slinkwell shoos mice out of here, but his knees creak-a-squeak, and he’s slow as a snail, and the mice zip right past him and tickle his tail.',
+  'Old Sneddon Slyfoot shoos mice out of here, but his knees creak-a-squeak, and he’s slow as a snail, and the mice zip right past him and tickle his tail.',
   'So he rolls in the flour, and he curls up so round, like a big floury dumpling, not making a sound. “I’m a dumpling,” he whispers. “Just leave me alone.”',
   'Out comes young Titch. On the sill, with a thrill, sits Bugle the rooster. “ZOOP!” Titch keeps still. “What a big flappy beak! How scary!” Titch thinks. “But oh, that soft dumpling looks sweet.”',
   'Three mice hop on top. “Ooh, it’s squishy!” they squeak. Then FLUMPH! In the basket! Plop, plop, plop! Not a peek. The lid goes down with a clonk, and Sneddon smiles a floury smile.',
@@ -79,7 +79,7 @@ const step4: PageTexts = [
 /** Ages 6-7 challenging and ages 8-9 harder. */
 const step5: PageTexts = [
   'At the Flumpington Bakery on Wibblewick Street, there are zibbleberry buns and hot flumpets to eat, there are wobble-loaves, twizzles and moon-muffin pie, and {name} is the helper who stacks them up high, high, HIGH!',
-  'Old Sneddon Slinkwell shoos mice out of here, with a basket and lid, to the garden, not near. But his knees creak-a-squeak, and he’s slow as a snail, and the mice zip right past him and tickle his tail.',
+  'Old Sneddon Slyfoot shoos mice out of here, with a basket and lid, to the garden, not near. But his knees creak-a-squeak, and he’s slow as a snail, and the mice zip right past him and tickle his tail.',
   'So he rolls in the flour, and he curls up so round, like a big floury dumpling, not making a sound. He lies in the bread basket, still as a stone. “I’m a dumpling,” he whispers. “A dumpling. Alone.”',
   'Out comes young Titch, on a first trip, to see. On the sill sits Bugle the rooster. “ZOOP-A-DOO-DEE!” “What a big flappy beak! What a wobbly red top! How scary!” Titch thinks. “But that dumpling looks tip-top.”',
   'Three mice hop on top. “Ooh, it’s squishy!” they squeak. Then FLUMPH! In the basket! Plop, plop, plop! Not a peek. The lid goes down with a clonk and a clunk, and Sneddon smiles a floury, sneaky smile.',
@@ -98,7 +98,7 @@ const step5: PageTexts = [
 /** Ages 8-9 at the most challenging level. */
 const step6: PageTexts = [
   'At the Flumpington Bakery on Wibblewick Street, on the sunny side of the moon, there are zibbleberry buns and hot flumpets to eat, there are wobble-loaves, twizzles and moon-muffin pie, and {name} is the helper who stacks them up high, high, HIGH!',
-  'Old Sneddon Slinkwell shoos mice out of here, with a basket and lid, to the garden, not near. But his knees creak-a-squeak, and he’s slow as a snail, and the mice zip right past him and tickle his tail. “Oh, Sneddon,” sighs the baker.',
+  'Old Sneddon Slyfoot shoos mice out of here, with a basket and lid, to the garden, not near. But his knees creak-a-squeak, and he’s slow as a snail, and the mice zip right past him and tickle his tail. “Oh, Sneddon,” sighs the baker.',
   'So he rolls in the flour, and he curls up so round, like a big floury dumpling, not making a sound. He lies in the bread basket, still as a stone, with his tail tucked away. “I’m a dumpling,” he whispers. “A dumpling. Alone.”',
   'Out comes young Titch, on a first trip, to see. On the sill sits Bugle the rooster. “ZOOP-A-DOO-DEE!” “What a big flappy beak! What a wobbly red top! How scary!” Titch thinks. “But that dumpling looks soft, and lovely, and tip-top.”',
   'Three mice hop on top. “Ooh, it’s squishy!” they squeak. Then FLUMPH! In the basket! Plop, plop, plop! Not a peek. The lid goes down with a clonk and a clunk, and Sneddon smiles a floury, sneaky, slightly guilty smile.',
@@ -115,8 +115,8 @@ const step6: PageTexts = [
 ];
 
 export default {
-  id: 'sneddon-slinkwell-is-definitely-a-dumpling',
-  title: 'Sneddon Slinkwell Is Definitely a Dumpling (A-FLUMPH-CHOO!)',
+  id: 'sneddon-slyfoot-is-definitely-a-dumpling',
+  title: 'Sneddon Slyfoot Is Definitely a Dumpling (A-FLUMPH-CHOO!)',
   mood: 'daytime',
   genre: 'fablesClever',
   voice: 'nonsense-bounce',
@@ -127,7 +127,7 @@ export default {
   lesson:
     'Look twice before you trust something: a soft disguise can hide a trick, and a loud, scary-looking friend can be kind.',
   artStyle:
-    'Bouncy, squiggly ink line with bright flat watercolour and lots of white space and flying flour, like a joyful nonsense book: the Flumpington Bakery on Wibblewick Street, on the sunny side of a moon, with crooked shelves of zibbleberry buns (purple-spotted), curly twizzles, wobbly loaves and moon-muffin pies, a big wicker bread basket and a lidded mouse basket. Palette of buttery yellows, flour white, raspberry pink and sky blue. Sneddon Slinkwell is a long, thin, old caramel-brown weasel with a grey muzzle, droopy whiskers and knobbly knees drawn with little creak lines; dusted in flour he becomes a round white lump with whiskers poking out. Titch is a tiny grey mouse with oversized ears. Whiskerdew is a wrinkly, silvery old mouse with a long pale tail tied with many little knots. Bugle is a lanky rooster with a huge wobbly red comb and a beak wide open mid-ZOOP. Mrs Dumpleford is a large, cheerful lilac hippo in a striped apron with flour on her nose. Silly, bright and full of bounce.',
+    'Bouncy, squiggly ink line with bright flat watercolour and lots of white space and flying flour, like a joyful nonsense book: the Flumpington Bakery on Wibblewick Street, on the sunny side of a moon, with crooked shelves of zibbleberry buns (purple-spotted), curly twizzles, wobbly loaves and moon-muffin pies, a big wicker bread basket and a lidded mouse basket. Palette of buttery yellows, flour white, raspberry pink and sky blue. Sneddon Slyfoot is a long, thin, old caramel-brown weasel with a grey muzzle, droopy whiskers and knobbly knees drawn with little creak lines; dusted in flour he becomes a round white lump with whiskers poking out. Titch is a tiny grey mouse with oversized ears. Whiskerdew is a wrinkly, silvery old mouse with a long pale tail tied with many little knots. Bugle is a lanky rooster with a huge wobbly red comb and a beak wide open mid-ZOOP. Mrs Dumpleford is a large, cheerful lilac hippo in a striped apron with flour on her nose. Silly, bright and full of bounce.',
   scenes: [
     'The Flumpington Bakery with towering shelves of nonsense bakes; the child stacking buns sky-high; Mrs Dumpleford the hippo waving a rolling pin.',
     'Old Sneddon the weasel with creaky knees chasing mice too slowly with a lidded basket; mice zipping past tickling his tail.',

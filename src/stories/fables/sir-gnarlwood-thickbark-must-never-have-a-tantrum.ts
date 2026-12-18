@@ -55,7 +55,7 @@ const step3: PageTexts = [
 const step4: PageTexts = [
   'Here is everything you need to know about oaks, {name}. This oak is Sir Gnarlwood Thickbark, the oldest and grumpiest tree on Puddlebridge Hill, with a knobbly nose and a long mossy beard.',
   'Rule one: oaks love standing still. Sir Gnarlwood has stood in the very same spot for three hundred years. He does not like hurrying, chatting or visitors. Especially visitors.',
-  'Rule two: oaks love their acorns. Sir Gnarlwood has four thousand and twelve, and he knows every single one by name. That one is Norris. That one is also Norris.',
+  'Rule two: oaks love their acorns. Sir Gnarlwood has four thousand and twelve, and he knows every single one by name. That one is Squawksby. That one is also Squawksby.',
   'Rule three, the BIG one: an oak must NEVER, EVER have a tantrum. Because when an oak gets cross, it shakes, and it throws its twigs. And twigs have a way of coming back.',
   'Here come the Chompsworth beavers. Gnawbert measures everything with a yellow tape. Splinter sings while she works. The river washed Puddlebridge’s bridge away, and they need one long, bare branch.',
   '“Please may we have that old branch over the river?” asks Gnawbert. “You don’t even use it.” “NO!” booms Sir Gnarlwood. “It’s mine! Rule four: go AWAY!”',
@@ -72,7 +72,7 @@ const step4: PageTexts = [
 const step5: PageTexts = [
   'Here is everything you need to know about oaks, {name}. This oak is Sir Gnarlwood Thickbark, the oldest, grumpiest tree on Puddlebridge Hill, with a knobbly nose and a long mossy beard.',
   'Rule one: oaks love standing still. Sir Gnarlwood has stood in the very same spot for three hundred years. He does not like hurrying, chatting, singing or visitors. Especially not visitors.',
-  'Rule two: oaks love their acorns. Sir Gnarlwood has four thousand and twelve, and he knows every single one by name. That one is Norris. That one is also Norris. He ran out of names.',
+  'Rule two: oaks love their acorns. Sir Gnarlwood has four thousand and twelve, and he knows every single one by name. That one is Squawksby. That one is also Squawksby. He ran out of names.',
   'Rule three, the BIG one: an oak must NEVER, EVER have a tantrum. Because when an oak gets cross, it shakes, and it throws its twigs at everybody. And twigs have a funny way of coming back.',
   'Here come the Chompsworth beavers. Gnawbert measures everything with a yellow tape. Splinter sings while she works, always out of tune. Last night the river washed Puddlebridge’s bridge away, and they need one long, bare branch.',
   '“Please may we have that old branch hanging over the river?” asks Gnawbert politely. “You don’t even use it.” “NO!” booms Sir Gnarlwood. “It’s MINE! And here’s rule four: go AWAY!”',
@@ -89,7 +89,7 @@ const step5: PageTexts = [
 const step6: PageTexts = [
   'Here is everything you need to know about oaks, {name}. This oak is Sir Gnarlwood Thickbark, the oldest, grumpiest tree on Puddlebridge Hill, with a knobbly nose, a long mossy beard and a sleepy squirrel living in his knothole.',
   'Rule one: oaks love standing still. Sir Gnarlwood has stood in the very same spot for three hundred years, and he plans to stand there for three hundred more. He does not like hurrying, chatting, singing or visitors. Especially not visitors.',
-  'Rule two: oaks love their acorns. Sir Gnarlwood has four thousand and twelve, and he knows every single one by name. That one is Norris. That one is also Norris. He ran out of names quite a long time ago.',
+  'Rule two: oaks love their acorns. Sir Gnarlwood has four thousand and twelve, and he knows every single one by name. That one is Squawksby. That one is also Squawksby. He ran out of names quite a long time ago.',
   'Rule three, the BIG one: an oak must NEVER, EVER have a tantrum. Because when an oak gets cross, it shakes from root to tip, and it throws its twigs at everybody. And twigs have a funny way of coming back.',
   'Here come the Chompsworth beavers. Gnawbert measures absolutely everything with a yellow tape. Splinter sings while she works, always out of tune. Last night the river washed Puddlebridge’s little bridge away, and now they need one long, bare branch.',
   '“Please may we have that old branch hanging over the river?” asks Gnawbert politely. “It hasn’t grown a leaf in years.” “NO!” booms Sir Gnarlwood, so loudly the squirrel falls out. “It’s MINE! And here’s rule four: go AWAY!”',
@@ -114,7 +114,7 @@ export default {
     origin: 'Aesop’s Fables (Townsend no. 166)',
   },
   blurb:
-    'Rule one: oaks love standing still. Rule two: oaks love their acorns (all of them called Norris). Rule three: an oak must NEVER have a tantrum. So when two beavers ask grumpy Sir Gnarlwood for one bare branch, guess what happens, and guess whose twigs {name} picks up.',
+    'Rule one: oaks love standing still. Rule two: oaks love their acorns (all of them called Squawksby). Rule three: an oak must NEVER have a tantrum. So when two beavers ask grumpy Sir Gnarlwood for one bare branch, guess what happens, and guess whose twigs {name} picks up.',
   lesson:
     'The trouble we cause ourselves is the hardest kind, so calm down before you start flinging.',
   artStyle:
@@ -122,7 +122,7 @@ export default {
   scenes: [
     'Puddlebridge Hill: the child looking up at huge grumpy Sir Gnarlwood, knobbly nose, mossy beard, a squirrel in his knothole.',
     'A wooden sign RULE ONE: STAND STILL; Sir Gnarlwood perfectly still while a snail overtakes a passing rabbit.',
-    'A sign RULE TWO; hundreds of acorns in rows, little name labels all saying NORRIS.',
+    'A sign RULE TWO; hundreds of acorns in rows, little name labels all saying SQUAWKSBY.',
     'A big red sign RULE THREE: NEVER HAVE A TANTRUM; a small picture of twigs flying out and boomeranging back.',
     'The two beaver twins at the riverbank beside broken bridge posts; Gnawbert measuring, Splinter singing wonky notes.',
     'Sir Gnarlwood booming NO, the squirrel tumbling out of the knothole; the bare branch over the river behind.',

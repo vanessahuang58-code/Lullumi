@@ -60,11 +60,11 @@ const step4: PageTexts = [
   'Rutherford always munches when he’s nervous. “Just one leaf,” he whispers. Munch. “Ooh, that tickles, dear,” says Auntie Curlicue. “That one was mine.”',
   'Munch, munch, crunch, crunch! Is it his hideout, or is it his lunch? Leaf by leaf, the vine gets thinner. Now the teapot is poking out, and one stripy sock.',
   '{name} is hiding in a barrel next door and peeks out. “Rutherford!” {name} whispers. “Stop munching! You’re eating your hiding place!”',
-  'But nervous munching is hard to stop. Crunch, crunch, crunch! Soon Auntie Curlicue has no leaves left at all, just bare, curly stems. Tuppence the wren hops out of the antlers, tutting.',
+  'But nervous munching is hard to stop. Crunch, crunch, crunch! Soon Auntie Curlicue has no leaves left at all, just bare, curly stems. Twitterpin the wren hops out of the antlers, tutting.',
   'Petula turns around. FREEZE! There stands a very tall stag inside a very bare vine, with socks and a teapot on his antlers. Where’s the stag? Everybody knows! “Found you!”',
   'Rutherford cheers, then stops. Auntie Curlicue is bare and shivering, her grapes drooping. “I hid you, dear,” she says softly. “And you nibbled me all up.”',
   'Rutherford’s ears go flat. “I’m so sorry. You helped me, and I hurt you.” {name} asks, “How can we help Auntie Curlicue grow back?” Everyone runs for water and string.',
-  'Clap, clap! Rutherford holds still as a trellis while Auntie Curlicue climbs up his antlers. Tuppence brings twigs. Petula waters. By summer’s end she is green and grapey again.',
+  'Clap, clap! Rutherford holds still as a trellis while Auntie Curlicue climbs up his antlers. Twitterpin brings twigs. Petula waters. By summer’s end she is green and grapey again.',
   'Next game, Rutherford hides wearing Auntie Curlicue like a leafy hat, with a bag of carrots for nervous snacks. Wiggle, wiggle! Where’s the stag? Nobody knows, except {name}.',
 ];
 
@@ -77,11 +77,11 @@ const step5: PageTexts = [
   'Now, Rutherford always munches when he’s nervous. “Just one leaf,” he whispers. Munch. “Ooh, that tickles, dear,” says Auntie Curlicue. “And that one was mine.” Rutherford gulps. And munches another.',
   'Munch, munch, crunch, crunch! Is it his hideout, or is it his lunch? Leaf by leaf, the vine gets thinner and thinner. Now the teapot is poking out, and one stripy sock is waving.',
   '{name} is hiding in a barrel next door and peeks out. “Rutherford!” {name} whispers, as loudly as a whisper can go. “Stop munching! You’re eating your hiding place!”',
-  'But nervous munching is hard to stop. Crunch, crunch, crunch! Soon Auntie Curlicue has no leaves left at all, just bare, curly stems. Tuppence the wren hops out of the antlers, tutting loudly.',
+  'But nervous munching is hard to stop. Crunch, crunch, crunch! Soon Auntie Curlicue has no leaves left at all, just bare, curly stems. Twitterpin the wren hops out of the antlers, tutting loudly.',
   'Petula turns around. FREEZE! There stands a very tall stag inside a very bare vine, with socks, a scarf and a teapot on his antlers. Where’s the stag? Everybody knows! “Found you!” snorts Petula.',
   'Rutherford cheers, then stops. Auntie Curlicue is bare and shivering in the breeze, her grapes drooping. “I hid you, dear,” she says softly. “I kept you safe. And you nibbled me all up.”',
   'Rutherford’s ears go flat. “I’m so sorry. You helped me, and I hurt you. That’s the worst way to say thank you.” {name} asks, “How can we help Auntie Curlicue grow back?”',
-  'Clap, clap! Rutherford holds still as a trellis while Auntie Curlicue climbs his antlers. Tuppence brings twigs. Petula carries water in the teapot. By summer’s end, she is green and grapey again.',
+  'Clap, clap! Rutherford holds still as a trellis while Auntie Curlicue climbs his antlers. Twitterpin brings twigs. Petula carries water in the teapot. By summer’s end, she is green and grapey again.',
   'Next game, Rutherford hides wearing Auntie Curlicue like a leafy hat, with a bag of carrots for nervous snacks. He never nibbles a leaf. Wiggle, wiggle! Where’s the stag? Nobody knows, except {name}.',
 ];
 
@@ -94,11 +94,11 @@ const step6: PageTexts = [
   'Now, Rutherford always munches when he’s nervous. It’s just how he is. “Just one leaf,” he whispers. Munch. “Ooh, that tickles, dear,” says Auntie Curlicue. “And that one was mine.” Rutherford gulps. Then he munches another.',
   'Munch, munch, crunch, crunch! Is it his hideout, or is it his lunch? Leaf by leaf, the vine gets thinner and thinner, like a curtain full of holes. Now the teapot is poking out, and one stripy sock is waving.',
   '{name} is hiding in a barrel next door and peeks out over the rim. “Rutherford!” {name} whispers, as loudly as a whisper can possibly go. “Stop munching! You’re eating your own hiding place!”',
-  'But nervous munching is very hard to stop. Crunch, crunch, crunch! Soon Auntie Curlicue has no leaves left at all, just bare, curly stems like bedsprings. Tuppence the wren hops out of the antlers, tutting at everybody.',
+  'But nervous munching is very hard to stop. Crunch, crunch, crunch! Soon Auntie Curlicue has no leaves left at all, just bare, curly stems like bedsprings. Twitterpin the wren hops out of the antlers, tutting at everybody.',
   'Petula turns around. FREEZE! There stands a very tall stag inside a very bare vine, with socks, a scarf and a teapot dangling from his antlers. Where’s the stag? Everybody knows! “Found you!” snorts Petula. “Nice socks.”',
   'Rutherford cheers, then stops mid-cheer. Auntie Curlicue is bare and shivering in the breeze, her grapes drooping sadly. “I hid you, dear,” she says softly. “I kept you safe. And you nibbled me all up.”',
   'Rutherford’s ears go flat. “I’m so sorry. You helped me, and I hurt you. That’s the very worst way to say thank you.” {name} climbs out of the barrel. “Then let’s help Auntie Curlicue grow back. All of us.”',
-  'Clap, clap! Rutherford holds as still as a garden trellis while Auntie Curlicue curls up his antlers. Tuppence brings twigs. Petula carries water in the teapot. By summer’s end, she is green and grapey and chatty again.',
+  'Clap, clap! Rutherford holds as still as a garden trellis while Auntie Curlicue curls up his antlers. Twitterpin brings twigs. Petula carries water in the teapot. By summer’s end, she is green and grapey and chatty again.',
   'Next game, Rutherford hides wearing Auntie Curlicue like a leafy hat, with a bag of carrots for nervous snacks. He never nibbles a single leaf. Wiggle, wiggle, freeze! Where’s the stag? Nobody knows, except {name}.',
 ];
 
@@ -114,7 +114,7 @@ export default {
     'Rutherford the stag finds the perfect hiding place: inside kind Auntie Curlicue the grapevine. There is just one problem. He munches when he is nervous. Clap along, freeze, and help {name} shout, “Stop eating your hideout!”',
   lesson: 'Never hurt a friend who helps you. Say thank you by helping back.',
   artStyle:
-    'Chunky, joyful gouache with crayon outlines and lots of movement lines, like a bouncy songbook: Twelve Moons Vineyard is rows of grapevines on a sunny hillside grape farm, full of barrels, a red wheelbarrow, a gooseberry bush and twelve pale daytime moons in a lilac-blue sky. Big hand-lettered sound words (MUNCH, CRUNCH, FREEZE) sit in the pictures. Rutherford Tanglehorn is a tall, gangly russet stag with knobbly knees and huge branching antlers hung with two stripy socks (one red, one green), a long yellow scarf, a blue spotted teapot, and a tiny nest where Tuppence lives; his ears go flat when he is sorry. Tuppence is a round brown wren with a cocked tail and a bossy expression. Auntie Curlicue is a chatty grapevine with a friendly face made of leaves and curly tendril eyebrows, and purple grape bunches hanging like earrings; she grows thinner with holes as he munches and is bare, curly stems at her lowest. Petula Snufflebum is a stout grey warthog with a round pink snout, little tusks, a referee whistle on a cord and a striped sweatband. Palette: vine green, grape purple, barrel brown, sunny yellow, with the stag’s russet coat warm in every scene.',
+    'Chunky, joyful gouache with crayon outlines and lots of movement lines, like a bouncy songbook: Twelve Moons Vineyard is rows of grapevines on a sunny hillside grape farm, full of barrels, a red wheelbarrow, a gooseberry bush and twelve pale daytime moons in a lilac-blue sky. Big hand-lettered sound words (MUNCH, CRUNCH, FREEZE) sit in the pictures. Rutherford Tanglehorn is a tall, gangly russet stag with knobbly knees and huge branching antlers hung with two stripy socks (one red, one green), a long yellow scarf, a blue spotted teapot, and a tiny nest where Twitterpin lives; his ears go flat when he is sorry. Twitterpin is a round brown wren with a cocked tail and a bossy expression. Auntie Curlicue is a chatty grapevine with a friendly face made of leaves and curly tendril eyebrows, and purple grape bunches hanging like earrings; she grows thinner with holes as he munches and is bare, curly stems at her lowest. Petula Snufflebum is a stout grey warthog with a round pink snout, little tusks, a referee whistle on a cord and a striped sweatband. Palette: vine green, grape purple, barrel brown, sunny yellow, with the stag’s russet coat warm in every scene.',
   scenes: [
     'Twelve Moons Vineyard: the child clapping, Rutherford with socks, scarf and teapot on his antlers, a Hide-and-Seek banner.',
     'Petula counting with her eyes shut and whistle in her mouth; Rutherford in a barrel, a wheelbarrow and a bush, antlers poking out of each.',
@@ -123,11 +123,11 @@ export default {
     'Rutherford, eyes guilty, nibbling one leaf; Auntie Curlicue’s eyebrows shooting up.',
     'MUNCH CRUNCH: the vine full of holes; the teapot and a stripy sock sticking out.',
     'The child peeking over a barrel rim, hands cupped, whispering loudly.',
-    'Auntie Curlicue down to bare curly stems; Rutherford with cheeks full; Tuppence hopping out, tutting.',
+    'Auntie Curlicue down to bare curly stems; Rutherford with cheeks full; Twitterpin hopping out, tutting.',
     'Petula pointing triumphantly at a very tall stag standing in a very bare vine, socks dangling.',
     'Auntie Curlicue bare and shivering, grapes drooping; Rutherford’s face falling.',
     'Rutherford with ears flat saying sorry; the child climbing out of the barrel; everyone grabbing water and string.',
-    'Auntie Curlicue climbing up Rutherford’s antlers like a trellis; Petula watering from the teapot; Tuppence with a twig.',
+    'Auntie Curlicue climbing up Rutherford’s antlers like a trellis; Petula watering from the teapot; Twitterpin with a twig.',
     'A new game: Rutherford wearing the green vine like a leafy hat, carrot bag on his antler; Petula searching; the child winking.',
   ],
   text: {

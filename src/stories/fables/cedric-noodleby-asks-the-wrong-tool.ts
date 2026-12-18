@@ -21,7 +21,7 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'It’s raining, so {name} and Grandma Ruby play Talking Tools in the shed.',
+  'It’s raining, so {name} and Grandma Garnetta play Talking Tools in the shed.',
   '{name} does a hammer voice: “BONK!” Then a real voice hisses, “Excusssse me!”',
   'A long green snake slides in. “I’m Cedric. I’m ssso hungry!”',
   'BONK! The loud old hammer bangs. Cedric ties himself in a knot!',
@@ -40,7 +40,7 @@ const step2: PageTexts = [
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
 const step3: PageTexts = [
-  'It’s raining on Puddlecup Lane. In Grandma Ruby’s bike shed, {name} and Grandma play Talking Tools. “I’m Wrench!” Grandma squeaks.',
+  'It’s raining on Puddlecup Lane. In Grandma Garnetta’s bike shed, {name} and Grandma play Talking Tools. “I’m Wrench!” Grandma squeaks.',
   '{name} does the hammer voice. “BONK!” Grandma laughs. Then a real voice hisses from the cat flap: “Excusssse me…”',
   'In slides a long green snake with a stripy tummy. “Cedric Noodleby. I’m ssso hungry!” His tummy rumbles so hard the screws rattle.',
   '“Well,” says Grandma, “pretend just got real.” BONK! The old hammer cracks something on the bench. Cedric ties himself in a knot.',
@@ -59,7 +59,7 @@ const step3: PageTexts = [
 
 /** Ages 4-5 challenging, ages 6-7 harder and ages 8-9 simple. */
 const step4: PageTexts = [
-  'It’s raining on Puddlecup Lane, so no bike rides today. In Grandma Ruby’s bike shed, {name} and Grandma play Talking Tools. Grandma holds up a wrench. “I’m Wrench, and I’m VERY tight,” she squeaks.',
+  'It’s raining on Puddlecup Lane, so no bike rides today. In Grandma Garnetta’s bike shed, {name} and Grandma play Talking Tools. Grandma holds up a wrench. “I’m Wrench, and I’m VERY tight,” she squeaks.',
   '{name} picks up the big old hammer and does a deep voice. “BONK! I’m Big Bonk!” Grandma snorts with laughter. Then a real voice hisses from the cat flap: “Excusssse me…”',
   'In slides a long green snake with a stripy yellow tummy. “Cedric Noodleby,” he says. “I’m ssso hungry!” His tummy rumbles so hard that all the jars of screws rattle on the shelf.',
   '“Well,” says Grandma, not even surprised, “pretend just got real.” BONK! Big Bonk, the dented old hammer, really does crack something on the bench. Cedric jumps and ties himself in a knot.',
@@ -78,7 +78,7 @@ const step4: PageTexts = [
 
 /** Ages 6-7 challenging and ages 8-9 harder. */
 const step5: PageTexts = [
-  'It’s raining on Puddlecup Lane, so there are no bike rides today. In Grandma Ruby’s cluttered bike shed, {name} and Grandma play Talking Tools. Grandma holds up a wrench. “I’m Wrench, and I’m VERY tight,” she squeaks.',
+  'It’s raining on Puddlecup Lane, so there are no bike rides today. In Grandma Garnetta’s cluttered bike shed, {name} and Grandma play Talking Tools. Grandma holds up a wrench. “I’m Wrench, and I’m VERY tight,” she squeaks.',
   '{name} picks up the big old hammer and does a deep, booming voice. “BONK! I’m Big Bonk!” Grandma snorts so hard her tea goes up her nose. Then a real voice hisses from the cat flap: “Excusssse me…”',
   'In slides a long green snake with a stripy yellow tummy and a polite little bow. “Cedric Noodleby,” he says. “I’m ssso hungry!” His tummy rumbles so hard that all the jars of screws rattle on the shelf.',
   '“Well,” says Grandma, not one bit surprised, “pretend just got real.” BONK! Big Bonk, the dented old hammer, really does crack something on the bench. Cedric jumps and ties himself in a tight knot.',
@@ -97,7 +97,7 @@ const step5: PageTexts = [
 
 /** Ages 8-9 at the most challenging level. */
 const step6: PageTexts = [
-  'It’s raining cats, dogs and buckets on Puddlecup Lane, so there are no bike rides today. In Grandma Ruby’s cluttered bike shed, {name} and Grandma play Talking Tools. Grandma holds up a wrench. “I’m Wrench, and I’m VERY tight,” she squeaks.',
+  'It’s raining cats, dogs and buckets on Puddlecup Lane, so there are no bike rides today. In Grandma Garnetta’s cluttered bike shed, {name} and Grandma play Talking Tools. Grandma holds up a wrench. “I’m Wrench, and I’m VERY tight,” she squeaks.',
   '{name} picks up the big old hammer and does a deep, booming voice. “BONK! I’m Big Bonk, and I’m in charge!” Grandma snorts so hard her tea goes up her nose. Then a real voice hisses from the cat flap: “Excusssse me…”',
   'In slides a long green snake with a stripy yellow tummy and very good manners. “Cedric Noodleby,” he says, with a polite little bow. “I’m ssso hungry!” His tummy rumbles so hard that all the jars of screws rattle on the shelf.',
   '“Well,” says Grandma, not one bit surprised, “pretend just got real.” BONK! Big Bonk, the dented old hammer with a chipped handle, really does crack something on the bench. Cedric jumps and ties himself in a tight knot.',
@@ -123,13 +123,13 @@ export default {
   touches: ['pretend-turns-real', 'objects-with-feelings', 'grumpy-heart'],
   source: { tale: 'The Viper and the File', origin: "Aesop's Fables (Townsend no. 296)" },
   blurb:
-    '{name} and Grandma Ruby are playing Talking Tools on a rainy day when a very hungry, very polite snake slides in. He is far too scared of the loud hammer, so he asks the shiny, quiet file for a snack instead. The file has a heap. The file says “Mine.”',
+    '{name} and Grandma Garnetta are playing Talking Tools on a rainy day when a very hungry, very polite snake slides in. He is far too scared of the loud hammer, so he asks the shiny, quiet file for a snack instead. The file has a heap. The file says “Mine.”',
   lesson:
     'Don’t ask someone who only takes to give, and look at what friends do, not how loud or shiny they are.',
   artStyle:
-    'Chunky, cosy risograph-style prints in three overlapping inks (tomato red, teal and mustard) with visible grain and slightly off-register edges, so the shed feels warm and handmade. A rainy day outside the window: grey streaks and puddles on Puddlecup Lane. Grandma Ruby’s bike shed is crammed with wheels hanging from hooks, a workbench, an old radio, a cracked flowerpot, a striped deckchair, a cat flap and shelves of rattling screw jars. Grandma Ruby is a tall, round-cheeked grandmother with a silver plait, a grease smudge on her nose, a red-and-white spotted headscarf and a canvas apron with bulging pockets. Cedric Noodleby is a long, slim green grass snake with a stripy yellow tummy and big, worried, eyelash-y eyes; when startled he ties himself into knots, and when he laughs, into a bow. Big Bonk is a big, battered claw hammer with a dented face, a chipped wooden handle, bushy eyebrows painted on and a huge booming mouth; every BONK is drawn as a big jagged word. Mister Rasperley is a long, shiny steel file with a thin, polite smile and half-closed eyes, sitting on the top shelf beside his growing heap of taken things (a pea, a button, metal curls, a pencil tip). The three shed mice are tiny and brown with round full tummies. Funny, warm and busy, with lots to spot.',
+    'Chunky, cosy risograph-style prints in three overlapping inks (tomato red, teal and mustard) with visible grain and slightly off-register edges, so the shed feels warm and handmade. A rainy day outside the window: grey streaks and puddles on Puddlecup Lane. Grandma Garnetta’s bike shed is crammed with wheels hanging from hooks, a workbench, an old radio, a cracked flowerpot, a striped deckchair, a cat flap and shelves of rattling screw jars. Grandma Garnetta is a tall, round-cheeked grandmother with a silver plait, a grease smudge on her nose, a red-and-white spotted headscarf and a canvas apron with bulging pockets. Cedric Noodleby is a long, slim green grass snake with a stripy yellow tummy and big, worried, eyelash-y eyes; when startled he ties himself into knots, and when he laughs, into a bow. Big Bonk is a big, battered claw hammer with a dented face, a chipped wooden handle, bushy eyebrows painted on and a huge booming mouth; every BONK is drawn as a big jagged word. Mister Rasperley is a long, shiny steel file with a thin, polite smile and half-closed eyes, sitting on the top shelf beside his growing heap of taken things (a pea, a button, metal curls, a pencil tip). The three shed mice are tiny and brown with round full tummies. Funny, warm and busy, with lots to spot.',
   scenes: [
-    'Rain streaming down the shed window; inside, the child and Grandma Ruby playing with tools, Grandma holding a wrench up and doing a squeaky voice.',
+    'Rain streaming down the shed window; inside, the child and Grandma Garnetta playing with tools, Grandma holding a wrench up and doing a squeaky voice.',
     'The child holding the big dented hammer and booming; Grandma snorting tea; a green snake’s head poking through the cat flap.',
     'Cedric the long green snake sliding in with a polite bow; screw jars rattling on the shelf from his rumbling tummy.',
     'Big Bonk BONKing on the bench with a huge jagged word; Cedric leaping and tying himself into a knot; Grandma unbothered.',

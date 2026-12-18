@@ -34,7 +34,7 @@ const step2: PageTexts = [
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
 const step3: PageTexts = [
-  'I am Holbrook Rootworthy, the tallest, straightest oak in Willowmere Hollow. Three hundred and twelve years, and I have never bent. I count.',
+  'I am Holbrook Rootworthy, the tallest, straightest oak in Willowdrip Hollow. Three hundred and twelve years, and I have never bent. I count.',
   'Every morning I do posture practice. Trunk tall. Branches level. Leaves in tidy rows. No bouncing before nine, squirrels.',
   'Down by the stream live the reeds. Thin, green and very wiggly. They wiggle when a beetle sneezes. Undignified.',
   'One evening, {name} sits by my roots and asks, “Why don’t you bend like the reeds?” Oaks do not bend. It’s unoakish.',
@@ -50,7 +50,7 @@ const step3: PageTexts = [
 
 /** Ages 4-5 challenging, ages 6-7 harder and ages 8-9 simple. */
 const step4: PageTexts = [
-  'I am Holbrook Rootworthy, the tallest, straightest oak in Willowmere Hollow. I have stood here for three hundred and twelve years, and I have never bent. Not once. I count.',
+  'I am Holbrook Rootworthy, the tallest, straightest oak in Willowdrip Hollow. I have stood here for three hundred and twelve years, and I have never bent. Not once. I count.',
   'Every morning I do my posture practice. Trunk tall. Branches level. Leaves in tidy rows. The squirrels may not bounce on me before nine. (They bounce on me before nine.)',
   'Down by the stream live the reeds. Thin, green and extremely wiggly. They wiggle when a duck paddles past. They wiggle when a beetle sneezes. Frankly, it’s undignified.',
   'One evening, {name} sits between my roots, watching the reeds sway. “Holbrook, why don’t you bend like them?” I explain that oaks do not bend. It would be most unoakish.',
@@ -66,7 +66,7 @@ const step4: PageTexts = [
 
 /** Ages 6-7 challenging and ages 8-9 harder. */
 const step5: PageTexts = [
-  'I am Holbrook Rootworthy, the tallest, straightest oak in Willowmere Hollow. I have stood here for three hundred and twelve years, and I have never bent. Not once. Not even a little. I know, because I count.',
+  'I am Holbrook Rootworthy, the tallest, straightest oak in Willowdrip Hollow. I have stood here for three hundred and twelve years, and I have never bent. Not once. Not even a little. I know, because I count.',
   'Every morning I do my posture practice. Trunk tall. Branches level. Leaves in tidy rows. The squirrels are not allowed to bounce on me before nine. (They bounce on me before nine.)',
   'Down by the stream live the reeds. Thin, green and extremely wiggly. They wiggle when a duck paddles past. They wiggle when a beetle sneezes. And they hum while they do it. Frankly, it’s undignified.',
   'One evening, {name} sits between my roots, watching the reeds sway. “Holbrook, why don’t you bend like them?” I explain that oaks do not bend. It would be most unoakish. I may have sniffed.',
@@ -82,7 +82,7 @@ const step5: PageTexts = [
 
 /** Ages 8-9 challenging. */
 const step6: PageTexts = [
-  'I am Holbrook Rootworthy, the tallest, straightest, most magnificent oak in Willowmere Hollow. I have stood here for three hundred and twelve years, and I have never bent. Not once. Not even a little. I know, because I count.',
+  'I am Holbrook Rootworthy, the tallest, straightest, most magnificent oak in Willowdrip Hollow. I have stood here for three hundred and twelve years, and I have never bent. Not once. Not even a little. I know, because I count.',
   'Every morning I do my posture practice. Trunk tall. Branches level. Leaves in tidy rows, biggest at the bottom. The squirrels are not allowed to bounce on me before nine o’clock. (They bounce on me before nine o’clock.)',
   'Down by the stream live the reeds. Thin, green and extremely wiggly. They wiggle when a duck paddles past. They wiggle when a beetle sneezes. And they hum while they do it, a soft, swishy hum. Frankly, it’s undignified.',
   'One evening, {name} sits between my roots, watching the reeds sway in the starlight. “Holbrook, why don’t you bend like them?” I explain, very patiently, that oaks do not bend. It would be most unoakish. I may have sniffed.',
@@ -108,7 +108,7 @@ export default {
     'Holbrook the oak has stood perfectly straight for 312 years, and he would like you to know it. The wiggly reeds are, frankly, undignified. Then a big wind blows in, and Holbrook ends up somewhere he never expected: lying down, being useful, and rather comfy. A gentle, funny bedtime story told by a very proud tree.',
   lesson: 'Bending a little when big things push is stronger than being stiff and proud.',
   artStyle:
-    'Soft, dreamy watercolor with fine ink lines and lots of misty blue-green washes, like an evening sketchbook, getting darker and cozier page by page. Palette: moss and oak green, bark brown, reed yellow-green, silvery stream blue, and deep starry indigo for the night pages, with tiny pinpricks of white stars. Willowmere Hollow is a quiet dell with a slow silver stream, a little wooden gate and a bank full of tall reeds. Holbrook Rootworthy is a huge, very upright oak with a tidy round crown, a trunk with a dignified face in the bark (bushy bark eyebrows and a small proud mouth), and branches held perfectly level like a soldier’s arms; when he falls he lies across the stream like a bridge, roots still gripping the bank, and later grows bright little green shoots along his trunk. The reeds are a crowd of thin green reeds with tiny calm faces and fluffy brown tops, always leaning together in the same direction, with little musical hum-lines. Three red squirrels bounce on Holbrook in every daytime picture. Five fluffy yellow ducklings nap in a row. The wind is drawn as soft swirly silver ribbons coming down from the stars, never scary.',
+    'Soft, dreamy watercolor with fine ink lines and lots of misty blue-green washes, like an evening sketchbook, getting darker and cozier page by page. Palette: moss and oak green, bark brown, reed yellow-green, silvery stream blue, and deep starry indigo for the night pages, with tiny pinpricks of white stars. Willowdrip Hollow is a quiet dell with a slow silver stream, a little wooden gate and a bank full of tall reeds. Holbrook Rootworthy is a huge, very upright oak with a tidy round crown, a trunk with a dignified face in the bark (bushy bark eyebrows and a small proud mouth), and branches held perfectly level like a soldier’s arms; when he falls he lies across the stream like a bridge, roots still gripping the bank, and later grows bright little green shoots along his trunk. The reeds are a crowd of thin green reeds with tiny calm faces and fluffy brown tops, always leaning together in the same direction, with little musical hum-lines. Three red squirrels bounce on Holbrook in every daytime picture. Five fluffy yellow ducklings nap in a row. The wind is drawn as soft swirly silver ribbons coming down from the stars, never scary.',
   scenes: [
     'Holbrook standing perfectly straight with his chin up; a tally of scratches in his bark counting years.',
     'Morning posture practice: branches level, leaves in rows; three squirrels bouncing on him anyway, a little clock showing eight.',

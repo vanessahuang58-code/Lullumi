@@ -54,7 +54,7 @@ const step3: PageTexts = [
 /** Ages 4-5 challenging, ages 6-7 harder and ages 8-9 simple. */
 const step4: PageTexts = [
   'On Turnip Hill, before the sun is even up, Granny Kettlecress the tortoise calls, “Up you get, Doodle! Cabbages to carry!” Doodle Zabbington yawns a big donkey yawn. “Zibble-zab! Already?”',
-  'Off they plod to Bumbleby Market. “Too early! Too wormy! Too flumpity far! And only three carrots!” Doodle counts on his hooves. Four grumbles. Four hooves. “That’s ALL of my hooves!”',
+  'Off they plod to Bumbledown Market. “Too early! Too wormy! Too flumpity far! And only three carrots!” Doodle counts on his hooves. Four grumbles. Four hooves. “That’s ALL of my hooves!”',
   'BOING! Up hops the Swapperoo, a rainbow-striped kangaroo with a pouch full of tickets. “Swappity-swoppity, flippity-flop! Off to a brand-new job you hop!” And she hands Doodle a ticket.',
   'Now Doodle works for Mr Clonkworth the bear, who makes roof tiles. Clinkety-clonkety! Doodle carries wobbly stacks of them up Rooftop Row, stair after stair after stair.',
   '“Too heavy! Too dusty! Too many stairs! And just one dry biscuit for tea!” Five grumbles, and only four hooves! “Swappity-swoo!” cries Doodle. “Swap me again! Swap me!”',
@@ -71,10 +71,10 @@ const step4: PageTexts = [
 /** Ages 6-7 challenging and ages 8-9 harder. */
 const step5: PageTexts = [
   'On Turnip Hill, before the sun is even up, Granny Kettlecress the tortoise calls, “Up you get, Doodle! Cabbages to carry, carrots to pull!” Doodle Zabbington yawns an enormous donkey yawn. “Zibble-zab! Already?”',
-  'Off they plod to Bumbleby Market. “Too early! Too wormy! Too flumpity far! And only three carrots a day!” Doodle counts his grumbles on his hooves. Four grumbles. Four hooves. “That’s ALL of my hooves!”',
+  'Off they plod to Bumbledown Market. “Too early! Too wormy! Too flumpity far! And only three carrots a day!” Doodle counts his grumbles on his hooves. Four grumbles. Four hooves. “That’s ALL of my hooves!”',
   'BOING! Up hops the Swapperoo, a rainbow-striped kangaroo with a pouch full of tickets and a voice like a kazoo. “Swappity-swoppity, flippity-flop! Off to a brand-new job you hop!” She hands Doodle a ticket.',
   'Now Doodle works for Mr Clonkworth the bear, who makes roof tiles. Clinkety-clonkety! Clinkety-clonk! Doodle carries wobbly stacks of them up Rooftop Row, stair after stair after stair after stair.',
-  '“Too heavy! Too dusty! Too stairy-scarey! And just one dry biscuit for tea!” Five grumbles, and only four hooves! Doodle counts the fifth one on his tail. “Swappity-swoo! Swap me again! Swap me!”',
+  '“Too heavy! Too dusty! Too stairy-scary! And just one dry biscuit for tea!” Five grumbles, and only four hooves! Doodle counts the fifth one on his tail. “Swappity-swoo! Swap me again! Swap me!”',
   'BOING! The Swapperoo rummages in her pouch, past socks, spoons and a sandwich. “Swappity-swoppity, flippity-flop! Off you go to Madame Pongeline’s Perfume Shop!” “Perfume?” says Doodle. “Ooh, lovely!”',
   'Madame Pongeline the skunk makes very special perfumes: Eau de Old Sock, Whiffle-Pong Number Nine and Essence of Soggy Cabbage. Every morning she sprays Doodle “for luck”. PSSHT! Phew-wee! His eyes water.',
   '“Too whiffy! Too stinkety! Too pongity-poo-ity!” Even the flies follow Doodle around, holding their noses. He has run out of hooves again, and tail. “I miss Granny,” he sniffs. “And her three carrots.”',
@@ -88,10 +88,10 @@ const step5: PageTexts = [
 /** Ages 8-9 at the most challenging level. */
 const step6: PageTexts = [
   'On Turnip Hill, before the sun has even poked its nose up, Granny Kettlecress the tortoise calls, “Up you get, Doodle! Cabbages to carry and carrots to pull!” Doodle Zabbington yawns an enormous, wibbly donkey yawn. “Zibble-zab! ALREADY?”',
-  'Off they plod down the bumpity lane to Bumbleby Market. “Too early! Too wormy! Too flumpity far! And only three carrots a day!” Doodle counts his grumbles on his hooves. Four grumbles. Four hooves. “That’s ALL of my hooves!”',
+  'Off they plod down the bumpity lane to Bumbledown Market. “Too early! Too wormy! Too flumpity far! And only three carrots a day!” Doodle counts his grumbles on his hooves. Four grumbles. Four hooves. “That’s ALL of my hooves!”',
   'BOING! Up hops the Swapperoo, a rainbow-striped kangaroo with a pouch full of tickets and a voice like a kazoo. “Swappity-swoppity, flippity-flop! Off to a brand-new job you hop!” She hands Doodle a ticket. “Have a zingy day!”',
   'Now Doodle works for Mr Clonkworth the bear, who makes roof tiles and hums while he does it. Clinkety-clonkety! Clinkety-clonk! Doodle carries wobbly stacks of tiles up Rooftop Row, stair after stair after stair after stair.',
-  '“Too heavy! Too dusty! Too stairy-scarey! And just one dry biscuit for tea, with no jam!” Five grumbles, and only four hooves! Doodle has to count the fifth one on his tail. “Swappity-swoo! Swap me again! Swap me!”',
+  '“Too heavy! Too dusty! Too stairy-scary! And just one dry biscuit for tea, with no jam!” Five grumbles, and only four hooves! Doodle has to count the fifth one on his tail. “Swappity-swoo! Swap me again! Swap me!”',
   'BOING! The Swapperoo rummages in her pouch, past socks, spoons, a squashed sandwich and a trumpet. “Swappity-swoppity, flippity-flop! Off you go to Madame Pongeline’s Perfume Shop!” “Perfume?” says Doodle, perking up. “Ooh, lovely!”',
   'Madame Pongeline the skunk makes very special perfumes: Eau de Old Sock, Whiffle-Pong Number Nine and Essence of Soggy Cabbage. Every morning she sprays Doodle with a different one, “for luck”. PSSHT! Phew-wee! His eyes water and his ears curl.',
   '“Too whiffy! Too stinkety! Too pongity-poo-ity-pee!” Even the flies follow Doodle around, holding their noses. He has run out of hooves again, and tail, and ears. “I miss Granny,” he sniffs. “And her three crunchy carrots.”',
@@ -117,7 +117,7 @@ export default {
     'Bright, springy risograph-style prints in tangerine, leaf green, hot pink and teal, with slightly off-register edges and lots of bouncing motion lines, like a zany songbook. Turnip Hill is a round green hill of cabbage rows and roses under a big lemon sunrise; Rooftop Row is a wobbly stack of skinny houses with endless zigzag stairs; Madame Pongeline’s Perfume Shop is a little purple shop with green whiffy swirls curling out of the chimney. Doodle Zabbington is a small, round, dusty-grey donkey with a big pale muzzle, very long expressive ears and one tuft of straw-yellow hair that sticks straight up, who counts grumbles by lifting his hooves (and later his tail and ears). Granny Kettlecress is a tiny, slow, smiling tortoise with a flowery shell, a straw sunhat with a pink ribbon and a green watering can. The Swapperoo is a tall rainbow-striped kangaroo whose pouch overflows with paper tickets, socks, spoons and a trumpet. Mr Clonkworth is a big brown bear in a dusty red apron with roof tiles under each arm. Madame Pongeline is an elegant black-and-white skunk in a purple shawl with a perfume spray bottle. A little cloud of flies holding their noses follows Doodle after the perfume shop. The giant carrot is as big as a sofa, with a ribbon and a hand-written tag.',
   scenes: [
     'Turnip Hill before sunrise; Granny Kettlecress with her watering can calling; Doodle yawning hugely beside the cabbage cart; the child arriving to help.',
-    'Doodle plodding to Bumbleby Market with cabbages, holding up hooves one by one to count grumbles; three carrots in a tiny bowl.',
+    'Doodle plodding to Bumbledown Market with cabbages, holding up hooves one by one to count grumbles; three carrots in a tiny bowl.',
     'The Swapperoo bouncing in on a BOING with motion lines, pulling a ticket from her overflowing pouch.',
     'Mr Clonkworth the bear humming; Doodle wobbling up the endless zigzag stairs of Rooftop Row under a tall stack of clinking tiles.',
     'Doodle with one dry biscuit, all four hooves up and counting the fifth grumble on his tail; dust everywhere.',

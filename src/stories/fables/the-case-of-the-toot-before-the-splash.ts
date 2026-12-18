@@ -66,7 +66,7 @@ const step3: PageTexts = [
 /** Ages 4-5 challenging, ages 6-7 harder and ages 8-9 simple. */
 const step4: PageTexts = [
   'Case file forty-seven: The Toot Before the Splash. Detective: Inspector Lucastra Sidle, a hermit crab who lives in a blue teapot. Junior Detective: {name}. Let’s begin.',
-  'The scene: the Pebblewick Sandcastle Fair. The pelicans’ castle and the sea lions’ castle are now two soggy heaps. Everyone is dripping and cross. Somebody started a Great Splash.',
+  'The scene: the Barnacleby Sandcastle Fair. The pelicans’ castle and the sea lions’ castle are now two soggy heaps. Everyone is dripping and cross. Somebody started a Great Splash.',
   'The Inspector walks sideways, as hermit crabs do, so she reaches the ice cream hut first. “The sea lions started it!” squawk the pelicans. “The PELICANS did!” bark the sea lions.',
   '{name} writes down clue one. Both sides heard a huge, brassy TOOT just before the splash, then a voice saying something rude about their castle. “Aha,” says the Inspector. “A tooter.”',
   'She points at the lighthouse foghorn. “Case closed!” But {name} checks the notebook. Fact: foghorns only sound in fog, to warn ships. Today the sky is blue. “Case… not closed.”',
@@ -87,7 +87,7 @@ const step4: PageTexts = [
 /** Ages 6-7 challenging and ages 8-9 harder. */
 const step5: PageTexts = [
   'Case file forty-seven: The Toot Before the Splash. Detective: Inspector Lucastra Sidle, a hermit crab who lives in a borrowed blue teapot. Junior Detective: {name}, with a notebook. Let’s begin.',
-  'The scene: the Pebblewick Sandcastle Fair. Two prize sandcastles, one by the pelicans and one by the sea lions, are now two soggy heaps. Everyone is dripping and cross. Somebody started a Great Splash.',
+  'The scene: the Barnacleby Sandcastle Fair. Two prize sandcastles, one by the pelicans and one by the sea lions, are now two soggy heaps. Everyone is dripping and cross. Somebody started a Great Splash.',
   'Inspector Sidle walks sideways, as hermit crabs do, so she reaches the ice cream hut first. “The sea lions started it!” squawk the pelicans. “The PELICANS did!” bark the sea lions.',
   '{name} writes down clue one. Both sides heard the same thing just before the splash: a huge, brassy TOOT, then a voice saying something rude about their sandcastle. “Aha,” says the Inspector. “A tooter.”',
   'She points at the lighthouse foghorn. “Foghorns toot! Case closed!” But {name} checks the notebook. Fact: a foghorn only sounds in fog, to warn ships. Today the sky is blue. “Case… not closed,” sighs the Inspector.',
@@ -108,7 +108,7 @@ const step5: PageTexts = [
 /** Ages 8-9 at the most challenging level. */
 const step6: PageTexts = [
   'Case file number forty-seven: The Toot Before the Splash. Detective: Inspector Lucastra Sidle, a hermit crab who lives in a borrowed blue teapot. Junior Detective: {name}, with a notebook and a very sharp pencil. Let’s begin.',
-  'The scene: the Pebblewick Sandcastle Fair, this morning. Two prize sandcastles, one built by the pelicans and one by the sea lions, are now two soggy heaps. Everyone is dripping, sandy and extremely cross. Somebody started a Great Splash.',
+  'The scene: the Barnacleby Sandcastle Fair, this morning. Two prize sandcastles, one built by the pelicans and one by the sea lions, are now two soggy heaps. Everyone is dripping, sandy and extremely cross. Somebody started a Great Splash.',
   'Inspector Sidle walks sideways, as hermit crabs do, so she arrives at the ice cream hut first. Then the pier. Then, finally, the beach. “The sea lions started it!” squawk the pelicans. “The PELICANS started it!” bark the sea lions.',
   '{name} writes down clue one. Both sides heard the very same thing just before the splash: a huge, brassy TOOT, and then a voice saying something very rude about their sandcastle. “Aha,” says the Inspector. “A tooter.”',
   'She points her claw at the lighthouse foghorn. “Foghorns toot! Case closed!” But {name} checks the notebook. Fact: a foghorn only sounds in fog, to warn ships. Today the sky is as blue as a swimming pool. “Case… not closed,” sighs the Inspector.',
@@ -141,7 +141,7 @@ export default {
     'Who started the Great Splash at the Sandcastle Fair? A sideways hermit-crab Inspector suspects the foghorn. Junior Detective {name} follows a feather, some webbed footprints and a very brassy TOOT to the top of the lighthouse, where someone is much braver than he is on the ground.',
   lesson: 'Stirring other people up to squabble is joining in, even if you never touch a thing.',
   artStyle:
-    'Sunny, chunky clay-model picture-book art, like handmade plasticine figures photographed on a real sandy set, with thumbprint textures, little clay shells and soft afternoon shadows. Palette: sand gold, sea turquoise, lighthouse red and white, and ice-cream pastels. Pebblewick beach has a striped red-and-white lighthouse with a round balcony and a foghorn, a wooden pier, a pink ice cream hut and rock pools. Inspector Lucastra Sidle is a small orange hermit crab living in a chipped blue teapot (her eyestalks poke out of the lid, her legs out of the spout side), carrying a magnifying glass in one claw, always scuttling sideways. Trumbull Honksworth is a large white trumpeter swan with an all-black beak and black feet, wearing a red band jacket with shiny brass buttons; up on the lighthouse he puffs his chest out, on the sand he shrinks and fiddles with a button. The pelicans are big and grey-white with stretchy pouches; the sea lions are glossy brown with whiskers. The child carries a small notebook and a very sharp pencil.',
+    'Sunny, chunky clay-model picture-book art, like handmade plasticine figures photographed on a real sandy set, with thumbprint textures, little clay shells and soft afternoon shadows. Palette: sand gold, sea turquoise, lighthouse red and white, and ice-cream pastels. Barnacleby beach has a striped red-and-white lighthouse with a round balcony and a foghorn, a wooden pier, a pink ice cream hut and rock pools. Inspector Lucastra Sidle is a small orange hermit crab living in a chipped blue teapot (her eyestalks poke out of the lid, her legs out of the spout side), carrying a magnifying glass in one claw, always scuttling sideways. Trumbull Honksworth is a large white trumpeter swan with an all-black beak and black feet, wearing a red band jacket with shiny brass buttons; up on the lighthouse he puffs his chest out, on the sand he shrinks and fiddles with a button. The pelicans are big and grey-white with stretchy pouches; the sea lions are glossy brown with whiskers. The child carries a small notebook and a very sharp pencil.',
   scenes: [
     'A case-file title card pinned to a cork board; Inspector Sidle peeking out of her blue teapot with a magnifying glass; the child with a notebook.',
     'Two soggy, collapsed sandcastles; dripping pelicans on one side, sandy sea lions on the other, all scowling.',

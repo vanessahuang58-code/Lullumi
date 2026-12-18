@@ -98,7 +98,7 @@ export default {
     ],
     props: ['stardust'],
   },
-  'fennella-fidgetbrush-pops-her-umbrella': {
+  'pennella-fidgetbrush-pops-her-umbrella': {
     sky: 'warm',
     ground: 'town',
     moon: [100, 110, 24],

@@ -23,7 +23,7 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Rowena the mole grows glowing turnips on Lantern Hill.',
+  'Rowena the mole grows glowing turnips on Glowbury Hill.',
   '“Rowena, what do you feel?” “A stuck jar. Not for long!”',
   '“What do you feel?” “A stuck kite. Not for long!”',
   '“What do you feel?” “Feathers!” {name} looks. A big eagle!',
@@ -44,7 +44,7 @@ const step2: PageTexts = [
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
 const step3: PageTexts = [
-  'On Lantern Hill, under two moons, lives Rowena Moonfurrow, a round little mole who grows glowing moon turnips.',
+  'On Glowbury Hill, under two moons, lives Rowena Moonfurrow, a round little mole who grows glowing moon turnips.',
   'Rowena can’t see far, but she can feel everything. “Rowena, Rowena, what do you feel?” “A stuck jam jar. Stuck? Not for long!”',
   '“Rowena, Rowena, what do you feel?” “A kite stuck in the plum tree. Stuck? Not for long!” Supper will be late again.',
   '“Rowena, Rowena, what do you feel?” “Something big and feathery and grumpy.” {name} looks closely. An eagle, tangled in a berry net!',
@@ -60,12 +60,12 @@ const step3: PageTexts = [
   '{name} looks up. “Grisela, was that a thank-you?” Grisela fluffs her crest. “Eagles do not say thank you.”',
   '“Eagles DO thank you,” says Rowena softly. “I helped you, and you helped me back.” Kindness comes back.',
   'So they sit in the soft clover, far from walls, and share the squashed turnip pie. It is still delicious.',
-  '“Grisela, what do you count now?” “One full tummy. One sleepy mole. One {name}. All safe.” Goodnight, Lantern Hill.',
+  '“Grisela, what do you count now?” “One full tummy. One sleepy mole. One {name}. All safe.” Goodnight, Glowbury Hill.',
 ];
 
 /** Ages 4-5 challenging, ages 6-7 harder and ages 8-9 simple. */
 const step4: PageTexts = [
-  'On Lantern Hill, under two round moons, lives Rowena Moonfurrow. She is a small velvety mole with big pink digging paws and a patchwork apron, and she grows glowing moon turnips.',
+  'On Glowbury Hill, under two round moons, lives Rowena Moonfurrow. She is a small velvety mole with big pink digging paws and a patchwork apron, and she grows glowing moon turnips.',
   'Rowena can’t see very far, but she can feel everything. “Rowena, Rowena, what do you feel?” “A hedgehog’s jam jar, stuck tight. Stuck? Not for long!” Pop!',
   '“Rowena, Rowena, what do you feel?” “A kite, stuck in the plum tree. Stuck? Not for long!” Rowena’s tummy rumbles. Her supper will be late again. It always is.',
   '“Rowena, Rowena, what do you feel?” “Something big and feathery and very grumpy.” {name} peers through the bushes. It’s an enormous eagle, all tangled up in a berry net!',
@@ -86,7 +86,7 @@ const step4: PageTexts = [
 
 /** Ages 6-7 challenging and ages 8-9 harder. */
 const step5: PageTexts = [
-  'On Lantern Hill, under two round moons, lives Rowena Moonfurrow. She is a small velvety mole with big pink digging paws, a patchwork apron and a ball of string in the pocket, and she grows glowing moon turnips.',
+  'On Glowbury Hill, under two round moons, lives Rowena Moonfurrow. She is a small velvety mole with big pink digging paws, a patchwork apron and a ball of string in the pocket, and she grows glowing moon turnips.',
   'Rowena can’t see very far, but she can feel everything with her paws and whiskers. “Rowena, Rowena, what do you feel?” “A hedgehog’s jam jar, stuck tight. Stuck? Not for long!” Pop!',
   '“Rowena, Rowena, what do you feel?” “A kite, stuck in the plum tree. Stuck? Not for long!” Rowena’s tummy rumbles. Her supper will be late again. It always is, because stuck things come first.',
   '“Rowena, Rowena, what do you feel?” “Something big and feathery and very, very grumpy.” {name} peers through the brambles. It’s an enormous eagle, all tangled up in a sticky berry net!',
@@ -107,9 +107,9 @@ const step5: PageTexts = [
 
 /** Ages 8-9 at the most challenging level. */
 const step6: PageTexts = [
-  'On Lantern Hill, under two round moons, lives Rowena Moonfurrow. She is a small velvety mole with big pink digging paws, a patchwork apron and a ball of string in the pocket, and she grows rows and rows of softly glowing moon turnips.',
+  'On Glowbury Hill, under two round moons, lives Rowena Moonfurrow. She is a small velvety mole with big pink digging paws, a patchwork apron and a ball of string in the pocket, and she grows rows and rows of softly glowing moon turnips.',
   'Rowena can’t see very far, but she can feel everything with her paws and whiskers. “Rowena, Rowena, what do you feel?” “A hedgehog’s jam jar, stuck tight as a drum. Stuck? Not for long!” Pop! goes the lid.',
-  '“Rowena, Rowena, what do you feel?” “A kite, stuck high in the plum tree. Stuck? Not for long!” Rowena’s tummy rumbles. Her supper will be late again. It always is, because on Lantern Hill, stuck things come first.',
+  '“Rowena, Rowena, what do you feel?” “A kite, stuck high in the plum tree. Stuck? Not for long!” Rowena’s tummy rumbles. Her supper will be late again. It always is, because on Glowbury Hill, stuck things come first.',
   '“Rowena, Rowena, what do you feel?” “Something big and feathery and very, very grumpy.” {name} peers through the brambles to see. It’s an enormous eagle, all tangled up in a sticky berry net!',
   'The eagle is Grisela Highcrag. Her golden crest sticks up like a broken brush, and one wing is knotted firmly to her tail. “I am NOT stuck,” she snaps, glaring. “I am resting. In a net. On purpose. Go away.”',
   'Rowena unpicks the sticky net with her clever pink paws, one knot at a time, for a very, very long time. The moons rise higher and higher. Grisela grumbles at every single knot. Stuck? Not for long!',
@@ -138,9 +138,9 @@ export default {
     'Rowena the mole can’t walk past anything stuck, not even a very grumpy eagle who insists she is just resting in a net. The eagle never says thank you. But she does keep counting the cracks in a certain wall…',
   lesson: 'A kindness you do comes back to you, sometimes in a surprising way.',
   artStyle:
-    'Soft, glowing gouache with dry-brush texture on toned blue-grey paper, like a cosy night-time picture book. Lantern Hill is a gentle round hill under two moons (one big and creamy, one small and peach), with rows of turnips whose tops glow a faint lantern-yellow, a crooked plum tree, a bramble patch and an old mossy stone wall that gains more visible cracks on every night page (3, then 6, then 10). Rowena Moonfurrow is a small, round, velvety charcoal-grey mole with a pink nose, big pink spade-like digging paws, tiny closed-up eyes and long whiskers, wearing a patchwork apron (red, mustard and teal squares) with a ball of string poking out of the pocket. Grisela Highcrag is a huge golden-brown eagle with a pale head, a sharp yellow beak, fierce amber eyes and a golden crest that sticks up in spikes like a broken brush; she always looks slightly offended. Her supper bundle is a red hanky with white spots. Colours deepen from dusky lilac to deep blue as the book goes on, ending in hushed navy and gold.',
+    'Soft, glowing gouache with dry-brush texture on toned blue-grey paper, like a cosy night-time picture book. Glowbury Hill is a gentle round hill under two moons (one big and creamy, one small and peach), with rows of turnips whose tops glow a faint lantern-yellow, a crooked plum tree, a bramble patch and an old mossy stone wall that gains more visible cracks on every night page (3, then 6, then 10). Rowena Moonfurrow is a small, round, velvety charcoal-grey mole with a pink nose, big pink spade-like digging paws, tiny closed-up eyes and long whiskers, wearing a patchwork apron (red, mustard and teal squares) with a ball of string poking out of the pocket. Grisela Highcrag is a huge golden-brown eagle with a pale head, a sharp yellow beak, fierce amber eyes and a golden crest that sticks up in spikes like a broken brush; she always looks slightly offended. Her supper bundle is a red hanky with white spots. Colours deepen from dusky lilac to deep blue as the book goes on, ending in hushed navy and gold.',
   scenes: [
-    'Lantern Hill under two moons, with glowing turnip rows and Rowena the velvety mole in her patchwork apron, waving.',
+    'Glowbury Hill under two moons, with glowing turnip rows and Rowena the velvety mole in her patchwork apron, waving.',
     'Rowena feeling a hedgehog’s stuck jam jar with her pink paws; the lid pops off; the hedgehog delighted.',
     'Rowena unhooking a kite from the plum tree while her tummy rumbles; a clock on the cottage shows it is late.',
     'The child peering through brambles at a huge feathery shape tangled in a sticky berry net; Rowena’s whiskers twitching.',

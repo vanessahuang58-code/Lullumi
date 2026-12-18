@@ -44,7 +44,7 @@ const step3: PageTexts = [
   'They tiptoe down to the moonlit pond. RIBBIT. It is very close now. Magnus closes his eyes. Just to rest them.',
   'On a lily pad sits a frog the size of a plum. Her throat puffs up like a balloon. RIBBIT. “Good evening.”',
   '“Frogs blow up a stretchy throat bubble to make their song louder,” says {name}. Magnus looks at the frog. “I knew that.”',
-  'Back home, Magnus takes down his certificate and adds two words. Now it says FEARLESS (AFTER LOOKING). Plum the frog sings softly.',
+  'Back home, Magnus takes down his certificate and adds two words. Now it says FEARLESS (AFTER LOOKING). Ribbleswick the frog sings softly.',
   'Magnus falls asleep. He snores. ROOOAR-snore. The frog jumps. “What was THAT?” “Let’s go and look,” whispers {name}. Goodnight.',
 ];
 
@@ -60,8 +60,8 @@ const step4: PageTexts = [
   'They tiptoe out and down to the moonlit pond, past the reeds. RIBBIT. It is very, very close now. Magnus closes his eyes. Just to rest them. They are tired eyes.',
   'On a lily pad sits a green frog the size of a plum. Her throat puffs up like a bubblegum balloon. RIBBIT. “Good evening,” she says. “I am practising for the moon choir.”',
   '“Frogs blow up a stretchy throat bubble to make their song much louder,” says {name}. Magnus looks at the little frog for a long time. The frog looks back. “I knew that,” says Magnus.',
-  'Back home, Magnus takes down his certificate and adds two words with his crayon. Now it says FEARLESS (AFTER LOOKING). Out at the pond, Plum the frog sings a soft song.',
-  'Magnus falls asleep. He snores. ROOOAR-snore. Down at the pond, Plum jumps right off her lily pad. “What was THAT?” “Let’s go and look,” whispers {name}. Goodnight, Magnus. Goodnight, Plum.',
+  'Back home, Magnus takes down his certificate and adds two words with his crayon. Now it says FEARLESS (AFTER LOOKING). Out at the pond, Ribbleswick the frog sings a soft song.',
+  'Magnus falls asleep. He snores. ROOOAR-snore. Down at the pond, Ribbleswick jumps right off her lily pad. “What was THAT?” “Let’s go and look,” whispers {name}. Goodnight, Magnus. Goodnight, Ribbleswick.',
 ];
 
 /** Ages 6-7 challenging and ages 8-9 harder. */
@@ -76,8 +76,8 @@ const step5: PageTexts = [
   'They tiptoe out and down to the moonlit pond, past the whispering reeds. RIBBIT. It is very, very close now. Magnus closes his eyes. Just to rest them. They are extremely tired eyes.',
   'On a lily pad sits a green frog the size of a plum. Her throat puffs up like a bubblegum balloon, round and shiny. RIBBIT. “Good evening,” she says politely. “I am practising for the moon choir.”',
   '“Frogs blow up a stretchy throat bubble to make their song much, much louder,” says {name}. Magnus looks at the little frog for a long time. The frog looks back at Magnus. “I knew that,” says Magnus.',
-  'Back home, Magnus takes down his certificate and adds two words with his orange crayon. Now it says FEARLESS (AFTER LOOKING). Out at the pond, Plum the frog sings a soft, small song.',
-  'Magnus falls fast asleep. He snores. ROOOAR-snore. Down at the pond, Plum jumps right off her lily pad. “What was THAT?” “Let’s go and look,” whispers {name}, smiling. Goodnight, Magnus. Goodnight, Plum.',
+  'Back home, Magnus takes down his certificate and adds two words with his orange crayon. Now it says FEARLESS (AFTER LOOKING). Out at the pond, Ribbleswick the frog sings a soft, small song.',
+  'Magnus falls fast asleep. He snores. ROOOAR-snore. Down at the pond, Ribbleswick jumps right off her lily pad. “What was THAT?” “Let’s go and look,” whispers {name}, smiling. Goodnight, Magnus. Goodnight, Ribbleswick.',
 ];
 
 /** Ages 8-9 at the most challenging level. */
@@ -90,10 +90,10 @@ const step6: PageTexts = [
   'RIBBIT. RIBBIT. Magnus is under the bed now. Only the tip of his tail is sticking out, and it is trembling slightly. “I am checking for dust,” he says. There is a lot of dust. He checks for a very, very long time.',
   '{name} picks up the lantern. “Let’s go and look,” says {name}. “Before we decide it’s a monster.” “Yes,” says Magnus, from under the bed. “An excellent idea. You go first. I will be right behind. Quite far behind.”',
   'They tiptoe out of the den and down to the moonlit pond, past the whispering reeds and the sleepy dragonflies. RIBBIT. It is very, very close now. Magnus closes his eyes. Just to rest them. They are extremely tired eyes.',
-  'On a lily pad sits a small green frog, about the size of a plum. Her throat puffs up like a bubblegum balloon, round and shiny. RIBBIT. “Good evening,” she says politely. “I am Plum. I am practising for the moon choir.”',
+  'On a lily pad sits a small green frog, about the size of a plum. Her throat puffs up like a bubblegum balloon, round and shiny. RIBBIT. “Good evening,” she says politely. “I am Ribbleswick. I am practising for the moon choir.”',
   '“Frogs blow up a stretchy throat bubble to make their song much, much louder,” says {name}. Magnus looks at the little frog for a long, long time. The frog looks back at Magnus. “Yes,” says Magnus. “I knew that.”',
-  'Back home, Magnus takes down his certificate and adds two words with his orange crayon, very carefully. Now it says FEARLESS (AFTER LOOKING). Out at the pond, Plum the frog sings a soft, small song, just loud enough.',
-  'Magnus falls fast asleep. He snores. ROOOAR-snore. Down at the pond, Plum jumps right off her lily pad with a splash. “What was THAT?” “Let’s go and look,” whispers {name}, smiling. Goodnight, Magnus. Goodnight, Plum.',
+  'Back home, Magnus takes down his certificate and adds two words with his orange crayon, very carefully. Now it says FEARLESS (AFTER LOOKING). Out at the pond, Ribbleswick the frog sings a soft, small song, just loud enough.',
+  'Magnus falls fast asleep. He snores. ROOOAR-snore. Down at the pond, Ribbleswick jumps right off her lily pad with a splash. “What was THAT?” “Let’s go and look,” whispers {name}, smiling. Goodnight, Magnus. Goodnight, Ribbleswick.',
 ];
 
 export default {
@@ -108,7 +108,7 @@ export default {
     'Magnus the lion is not scared of anything. He has a crayon certificate to prove it. Then something outside goes RIBBIT, and he becomes very interested in the dust under his bed. {name} brings the lantern.',
   lesson: 'Don’t be scared of a big noise until you go and look at what made it.',
   artStyle:
-    'Dry, quiet ink-and-wash bedtime pictures with soft brown ink lines, muted watercolour washes and lots of empty paper, so the pictures can show what the words don’t say. Palette: dusky blue, moss green, warm lamplight amber, and lion gold. The den is a round room in the roots of a huge old moon tree, with a bed, a bookcase, a large potted plant, a rug, a lamp and a framed crayon certificate on the wall reading FEARLESS with a wobbly gold star; outside, a reedy pond with lily pads under a big pale moon. Magnus Boldwhiskers is a large lion with a huge, round golden mane that stands straight up like a dandelion clock whenever he is frightened, a very straight serious face, and enormous worried eyes he insists are calm. Plum Warbleton is a tiny bright-green frog about the size of a plum, with a cream tummy and a stretchy throat bubble that puffs up pink and shiny when she sings. The child carries a small tin lantern with a warm glow.',
+    'Dry, quiet ink-and-wash bedtime pictures with soft brown ink lines, muted watercolour washes and lots of empty paper, so the pictures can show what the words don’t say. Palette: dusky blue, moss green, warm lamplight amber, and lion gold. The den is a round room in the roots of a huge old moon tree, with a bed, a bookcase, a large potted plant, a rug, a lamp and a framed crayon certificate on the wall reading FEARLESS with a wobbly gold star; outside, a reedy pond with lily pads under a big pale moon. Magnus Boldwhiskers is a large lion with a huge, round golden mane that stands straight up like a dandelion clock whenever he is frightened, a very straight serious face, and enormous worried eyes he insists are calm. Ribbleswick Warbleton is a tiny bright-green frog about the size of a plum, with a cream tummy and a stretchy throat bubble that puffs up pink and shiny when she sings. The child carries a small tin lantern with a warm glow.',
   scenes: [
     'Magnus the lion standing proudly beside his framed crayon certificate that says FEARLESS; the child in pyjamas next to him.',
     'Bedtime in the root den: the child brushing the lion’s huge mane, the pillow fluffed, the certificate straightened just so.',

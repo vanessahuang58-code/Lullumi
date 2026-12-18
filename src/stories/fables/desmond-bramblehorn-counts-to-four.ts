@@ -34,7 +34,7 @@ const step2: PageTexts = [
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
 const step3: PageTexts = [
-  'In Buttercup Meadow, Dez the big bull is making a birthday bouquet for Auntie Moo. Every flower must face just so. {name} holds the ribbon.',
+  'In Buttercrumb Meadow, Dez the big bull is making a birthday bouquet for Auntie Moo. Every flower must face just so. {name} holds the ribbon.',
   'A daisy flops. Dez feels cross! So he sings his little song: “When I’m cross and want to roar, I stamp one hoof and count to four!”',
   'He fussed so long that he missed the clouds. RUMBLE! Rain pours down! {name} and Dez run up the mountain path.',
   'A little cave! Dez squeezes in. Three goat kids, Zig, Zag and Zibbet, jump up. BONK! BONK! BONK! That’s goat for hello.',
@@ -50,7 +50,7 @@ const step3: PageTexts = [
 
 /** Ages 4-5 challenging, ages 6-7 harder and ages 8-9 simple. */
 const step4: PageTexts = [
-  'In Buttercup Meadow, Desmond Bramblehorn, the biggest bull for miles, is making a birthday bouquet for Auntie Moo. Every flower must face just so. {name} holds the ribbon and waits.',
+  'In Buttercrumb Meadow, Desmond Bramblehorn, the biggest bull for miles, is making a birthday bouquet for Auntie Moo. Every flower must face just so. {name} holds the ribbon and waits.',
   'A daisy flops over. Dez feels hot and cross! So he sings his little song: “When I’m cross and want to roar, I stamp one hoof and count to four!” Better.',
   'He fussed so long he never noticed the purple clouds. RUMBLE! Rain pours down! Dez tucks the bouquet under his chin. {name} and Dez gallop up the mountain path.',
   'A cave! It is very small, and Dez is very big, but he squeezes in. Three goat kids leap up: Zig, Zag and Zibbet. BONK! BONK! BONK! That’s goat for hello.',
@@ -66,7 +66,7 @@ const step4: PageTexts = [
 
 /** Ages 6-7 challenging and ages 8-9 harder. */
 const step5: PageTexts = [
-  'In Buttercup Meadow, Desmond Bramblehorn, the biggest bull for miles, is making a birthday bouquet for Auntie Moo. Every single flower must face just so. {name} holds the ribbon and waits. And waits.',
+  'In Buttercrumb Meadow, Desmond Bramblehorn, the biggest bull for miles, is making a birthday bouquet for Auntie Moo. Every single flower must face just so. {name} holds the ribbon and waits. And waits.',
   'A daisy flops over. Dez feels hot and cross! So he sings his little song: “When I’m cross and want to roar, I stamp one hoof and count to four. One, two, three, four!” Better.',
   'He fussed for so long that he never noticed the purple clouds. RUMBLE! Rain pours down! Dez tucks the bouquet under his chin. Then {name} and Dez gallop up the mountain path.',
   'A cave! It is very small, and Dez is very big, but he squeezes in. Three goat kids leap up: Zig, Zag and little Zibbet. BONK! BONK! BONK! That’s how goats say hello.',
@@ -82,7 +82,7 @@ const step5: PageTexts = [
 
 /** Ages 8-9 at the most challenging level. */
 const step6: PageTexts = [
-  'In Buttercup Meadow, Desmond Bramblehorn, the biggest, shaggiest bull for miles, is making a birthday bouquet for Auntie Moo. Every single flower must face just so, like a choir. {name} holds the ribbon and waits. And waits. And waits.',
+  'In Buttercrumb Meadow, Desmond Bramblehorn, the biggest, shaggiest bull for miles, is making a birthday bouquet for Auntie Moo. Every single flower must face just so, like a choir. {name} holds the ribbon and waits. And waits. And waits.',
   'A daisy flops over. Dez feels hot and cross, right up to his horns! So he sings his little song: “When I’m cross and want to roar, I stamp one hoof and count to four. One, two, three, four!” Much better.',
   'He fussed for so long that he never noticed the purple clouds piling up. RUMBLE! Rain pours down! Dez tucks the bouquet safely under his chin. Then {name} and Dez gallop up the steep mountain path.',
   'A cave! It is very small, and Dez is very big, but he squeezes in, nose first. Three goat kids leap up: Zig, Zag and little Zibbet. BONK! BONK! BONK! That’s how goats say hello. Ouch.',
@@ -108,9 +108,9 @@ export default {
     'Desmond Bramblehorn has made the most perfect birthday bouquet in the world, until a thunderstorm squeezes him into a cave full of bonking, nibbling goat kids. Luckily he has a song for that. Several times.',
   lesson: 'Never tease someone who is already having a hard day. Be their shelter instead.',
   artStyle:
-    'Chunky textured gouache with visible brushstrokes and soft crayon outlines, warm meadow yellows and greens turning to stormy plum and slate, then washed bright with a rainbow at the end. Buttercup Meadow sits at the foot of Crumblecrag Mountain, a tall lumpy mountain with a zigzag path and a small round cave lined with straw. Desmond “Dez” Bramblehorn is an enormous, shaggy, rust-brown bull with curly fur, wide cream horns with a daisy chain looped on the left horn, big gentle eyes, and a fussy little frown when a flower is out of place; when he sings his counting song, he lifts one front hoof high and his cheeks puff out. His bouquet is wrapped in a long blue ribbon. The goat kids are small and springy: Zig is white with a black zigzag stripe, Zag is black with a white zigzag stripe, and little Zibbet is all ginger with one floppy ear and a flower petal almost always stuck to her lip. Auntie Moo is a round, cream-colored cow in a pearl necklace. Each time the song comes, show tiny musical notes and four little counting dots.',
+    'Chunky textured gouache with visible brushstrokes and soft crayon outlines, warm meadow yellows and greens turning to stormy plum and slate, then washed bright with a rainbow at the end. Buttercrumb Meadow sits at the foot of Crumblecrag Mountain, a tall lumpy mountain with a zigzag path and a small round cave lined with straw. Desmond “Dez” Bramblehorn is an enormous, shaggy, rust-brown bull with curly fur, wide cream horns with a daisy chain looped on the left horn, big gentle eyes, and a fussy little frown when a flower is out of place; when he sings his counting song, he lifts one front hoof high and his cheeks puff out. His bouquet is wrapped in a long blue ribbon. The goat kids are small and springy: Zig is white with a black zigzag stripe, Zag is black with a white zigzag stripe, and little Zibbet is all ginger with one floppy ear and a flower petal almost always stuck to her lip. Auntie Moo is a round, cream-colored cow in a pearl necklace. Each time the song comes, show tiny musical notes and four little counting dots.',
   scenes: [
-    'Buttercup Meadow: Dez fussing over a huge bouquet, turning each flower; the child holding a blue ribbon; purple clouds creeping in at the edge.',
+    'Buttercrumb Meadow: Dez fussing over a huge bouquet, turning each flower; the child holding a blue ribbon; purple clouds creeping in at the edge.',
     'One daisy flopped over; Dez with one hoof raised, cheeks puffed, singing; four counting dots in the air.',
     'Heavy rain; Dez galloping up the zigzag mountain path with the bouquet under his chin, the child running alongside.',
     'Dez squeezed into the tiny cave, his back end sticking out in the rain; three goat kids bonking him hello.',

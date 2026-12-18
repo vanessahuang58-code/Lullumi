@@ -59,7 +59,7 @@ const step3: PageTexts = [
   'Pop! Out comes a mouse with a teaspoon and a glow-worm on her head. “Phew! A rock blocked my door. I’ve been digging all week.”',
   '“A MOUSE?” booms Bellowmore. “That’s my enormous thing?” “You didn’t make me,” says Nibsy. “I did the digging. You did the shouting.”',
   'Then, behind everyone, very quietly, the chrysalis opens. Out unfolds a butterfly with starry wings, as wide as an umbrella.',
-  '“Chrysalis, chrysalis, what did you make?” asks Doreen. “Me,” says Wendeline. Doreen goes pink. “Sorry. I sold your twig.”',
+  '“Chrysalis, chrysalis, what did you make?” asks Doreen. “Me,” says Wispeline. Doreen goes pink. “Sorry. I sold your twig.”',
   '“Mountain, mountain, what will you make?” “Mmm,” whispers Bellowmore. “Less shouting. More doing.” And one tiny flower pops up.',
 ];
 
@@ -80,7 +80,7 @@ const step4: PageTexts = [
   'Pop! Out tumbles a mouse with a teaspoon and a glow-worm on her head like a lamp. “Phew!” says Nibsy Crumbsworth. “A rock fell on my front door. I’ve been digging out all week!”',
   'Everyone stares. “A MOUSE?” booms Bellowmore. “That’s my enormous thing?” “You didn’t make me,” says Nibsy, brushing off dust. “I did all the digging. You did all the shouting.”',
   'Then, behind everyone, very quietly, the chrysalis splits open. Out unfolds a butterfly with wings as wide as an umbrella, patterned like a starry night. Nobody sold a single ticket.',
-  '“Chrysalis, chrysalis, what did you make?” whispers Doreen. “Me,” says Wendeline, and stretches her wings. Doreen goes pink. “Sorry. And sorry I sold your twig.” She gives the acorns back.',
+  '“Chrysalis, chrysalis, what did you make?” whispers Doreen. “Me,” says Wispeline, and stretches her wings. Doreen goes pink. “Sorry. And sorry I sold your twig.” She gives the acorns back.',
   '“Mountain, mountain, what will you make?” asks {name}. “Mmm,” whispers Bellowmore. “Less shouting. More doing.” He gently lifts the rock off Nibsy’s door. And one tiny flower pops up.',
 ];
 
@@ -101,7 +101,7 @@ const step5: PageTexts = [
   'Pop! Out tumbles a dusty mouse with a teaspoon and a glow-worm on her head like a lamp. “Phew!” says Nibsy Crumbsworth. “A rock fell on my front door last week. I’ve been digging my way out ever since!”',
   'Everyone stares. “A MOUSE?” booms Bellowmore. “That’s my enormous thing?” “You didn’t make me,” says Nibsy, brushing off dust. “I did all the digging. You just did all the shouting.” Bellowmore’s moustache droops.',
   'Then, behind everyone, very quietly, the chrysalis splits open. Out unfolds a butterfly with wings as wide as an umbrella, patterned like a starry night. Nobody sold a single ticket. Nobody needed to.',
-  '“Chrysalis, chrysalis, what did you make?” whispers Doreen. “Me,” says Wendeline, and stretches her wings in the sun. Doreen goes pink. “Sorry. And sorry I sold your twig.” She gives the snail its acorns back.',
+  '“Chrysalis, chrysalis, what did you make?” whispers Doreen. “Me,” says Wispeline, and stretches her wings in the sun. Doreen goes pink. “Sorry. And sorry I sold your twig.” She gives the snail its acorns back.',
   '“Mountain, mountain, what will you make?” asks {name}. “Mmm,” whispers Bellowmore, for the very first time. “Less shouting. More doing.” He gently lifts the rock off Nibsy’s door. And one tiny flower pops up.',
 ];
 
@@ -122,7 +122,7 @@ const step6: PageTexts = [
   'Pop! Out tumbles a dusty mouse holding a teaspoon, with a glow-worm on her head like a lamp. “Phew!” says Nibsy Crumbsworth. “A rock fell right on my front door last week. I’ve been digging my way out ever since!”',
   'Everyone stares. “A MOUSE?” booms Bellowmore. “That is my enormous thing?” “You didn’t make me,” says Nibsy, brushing dust off her whiskers. “I did all the digging. You just did all the shouting.” Bellowmore’s moustache droops, needle by needle.',
   'Then, behind everyone, very quietly, the chrysalis splits open. Out unfolds a butterfly with wings as wide as an umbrella, deep blue and speckled like a starry night. Nobody sold a single ticket for it. Nobody needed to. Everyone just gasps.',
-  '“Chrysalis, chrysalis, what did you make?” whispers Doreen. “Me,” says Wendeline, and stretches her new wings in the sunshine. Doreen goes very pink. “Sorry. I was wrong about you. And sorry I sold your twig.” She gives the snail its acorns back.',
+  '“Chrysalis, chrysalis, what did you make?” whispers Doreen. “Me,” says Wispeline, and stretches her new wings in the sunshine. Doreen goes very pink. “Sorry. I was wrong about you. And sorry I sold your twig.” She gives the snail its acorns back.',
   '“Mountain, mountain, what will you make?” asks {name}. “Mmm,” whispers Bellowmore, for the very first time. “Less shouting. More doing.” And he gently shrugs the rock off Nibsy’s front door. Then, very quietly, one tiny flower pops up on his slope.',
 ];
 
@@ -138,7 +138,7 @@ export default {
     'Mountain, mountain, what will you make? Something ENORMOUS! Bigger than a whale! Bigger than the MOON! Doreen the ant is selling tickets, the whole valley is watching, and only {name} hears the tiny tink-tink-tink coming from inside. Meanwhile, a quiet chrysalis on a twig is not making anything at all. Apparently.',
   lesson: 'A big fuss and big boasts don’t make big things happen. Quiet, steady doing does.',
   artStyle:
-    'Bright, chunky risograph-style prints in tomato red, teal, sunflower yellow and soft pink, with visible grain and slightly offset colours, set in the rolling Hullabaloo Hills under a pale sky with two small daytime moons. Mount Bellowmore is a huge, friendly green-grey mountain with a big expressive face in the rock, a bushy dark-green pine-tree moustache that wiggles and droops, and a round white cloud sitting on his peak like a bobble; rumbles are drawn as zigzag lines and bouncing pebbles. Doreen Bustlebrook is a small, bossy red ant with a wooden tray strapped round her neck holding tickets and bottles of fizzy pink Rumble-ade. Wendeline is a smooth brown chrysalis hanging from a twig near the mountain’s foot, drawn small and quiet in a corner of many pages; as a butterfly she has huge deep-blue wings speckled like a starry night. Nibsy Crumbsworth is a tiny, dusty grey mouse holding a silver teaspoon, with a little glowing green glow-worm curled on her head like a lamp. The crowd includes a goat who eats a ticket, an owl with a brass telescope, a hedgehog, a family of badgers clutching sandwiches and a very small snail. The child carries a picnic basket and a big wooden spoon. Busy, cheerful crowd scenes with lots to spot; loud and funny, then a hush of wonder.',
+    'Bright, chunky risograph-style prints in tomato red, teal, sunflower yellow and soft pink, with visible grain and slightly offset colours, set in the rolling Hullabaloo Hills under a pale sky with two small daytime moons. Mount Bellowmore is a huge, friendly green-grey mountain with a big expressive face in the rock, a bushy dark-green pine-tree moustache that wiggles and droops, and a round white cloud sitting on his peak like a bobble; rumbles are drawn as zigzag lines and bouncing pebbles. Doreen Bustlebrook is a small, bossy red ant with a wooden tray strapped round her neck holding tickets and bottles of fizzy pink Rumble-ade. Wispeline is a smooth brown chrysalis hanging from a twig near the mountain’s foot, drawn small and quiet in a corner of many pages; as a butterfly she has huge deep-blue wings speckled like a starry night. Nibsy Crumbsworth is a tiny, dusty grey mouse holding a silver teaspoon, with a little glowing green glow-worm curled on her head like a lamp. The crowd includes a goat who eats a ticket, an owl with a brass telescope, a hedgehog, a family of badgers clutching sandwiches and a very small snail. The child carries a picnic basket and a big wooden spoon. Busy, cheerful crowd scenes with lots to spot; loud and funny, then a hush of wonder.',
   scenes: [
     'Mount Bellowmore towering over the Hullabaloo Hills, pine-tree moustache, cloud bobble on top; a tiny snowflake labelled “snowstorm” in a thought bubble.',
     'RUMBLE: rocks rattling, birds flying up, Bellowmore booming with his moustache wiggling proudly.',
@@ -155,7 +155,7 @@ export default {
     'Pop: a dusty little mouse with a teaspoon and a glowing glow-worm on her head tumbling out of a small hole.',
     'Everyone staring at tiny Nibsy; Bellowmore’s pine-tree moustache drooping needle by needle.',
     'Behind the crowd, the chrysalis opening into a huge butterfly with starry deep-blue wings; everyone turning to gasp.',
-    'Doreen, very pink, saying sorry to Wendeline the butterfly and giving the snail its acorns back.',
+    'Doreen, very pink, saying sorry to Wispeline the butterfly and giving the snail its acorns back.',
     'Bellowmore gently shrugging the rock off Nibsy’s front door; one tiny flower popping up on his slope; a happy picnic.',
   ],
   text: {

@@ -46,7 +46,7 @@ const step2: PageTexts = [
 const step3: PageTexts = [
   'This is a guide to getting goats out of a cave, by Hortensio Plinkett, the loudest donkey on Fennel Hill. Read carefully, {name}.',
   'First, get a fearsome partner. I picked Ramsay Winkworth, a lion. Lions are scary. This one is knitting a very long sock.',
-  'Next, you need goats. We were minding the seven Bellweather kids. Then Ramsay dropped his ball of yarn. It rolled away.',
+  'Next, you need goats. We were minding the seven Butterhorn kids. Then Ramsay dropped his ball of yarn. It rolled away.',
   'Down the hill it bounced, and into Echo Cave. And seven little goats chased it in. “Ours now!”',
   'Step one: ask nicely. Ramsay calls softly, “Supper time, little ones!” The cave just giggles back. Nobody comes out.',
   'Step two: get the lion to roar. Ramsay clears his throat. “Rrr?” It is a very small, polite roar. More giggles.',
@@ -67,7 +67,7 @@ const step3: PageTexts = [
 const step4: PageTexts = [
   'This is a guide to getting goats out of a cave, written by me, Hortensio Plinkett, the loudest donkey on Fennel Hill. I am also very fearsome. Please read it carefully, {name}.',
   'First, get a fearsome partner. I picked Ramsay Winkworth, a lion. Lions are the scariest animals there are. This one is sitting on a rock, knitting a very long green sock.',
-  'Next, you need goats. We were minding the seven Bellweather kids while their mum went to the Moon Market. Then Ramsay dropped his ball of yarn, and it rolled away down the hill.',
+  'Next, you need goats. We were minding the seven Butterhorn kids while their mum went to the Moon Market. Then Ramsay dropped his ball of yarn, and it rolled away down the hill.',
   'It bounced past the windmill, past the pond, and right into the dark mouth of Echo Cave. And seven little goats chased it in, shouting, “Ours now!”',
   'Step one: ask nicely. Ramsay leans into the cave and calls softly, “Supper time, little ones!” The echo says, “Little ones!” The cave giggles. Nobody comes out.',
   'Step two: get the lion to roar. Ramsay puts down his needles and clears his throat. “Rrr?” It is the smallest, most polite roar in history. The echo says, “Rrr?” More giggles.',
@@ -88,7 +88,7 @@ const step4: PageTexts = [
 const step5: PageTexts = [
   'This is a guide to getting goats out of a cave, written by me, Hortensio Plinkett, the loudest donkey on Fennel Hill. I am also extremely fearsome. Please read it carefully, {name}, and follow every step exactly.',
   'First, get a fearsome partner. I picked Ramsay Winkworth, a lion. Lions are the scariest animals there are. This one is sitting on a warm rock, knitting a very long green sock and humming.',
-  'Next, you need goats. We were minding the seven Bellweather kids while their mum went shopping at the Moon Market. Then Ramsay dropped his ball of yarn, and it rolled away down the hill.',
+  'Next, you need goats. We were minding the seven Butterhorn kids while their mum went shopping at the Moon Market. Then Ramsay dropped his ball of yarn, and it rolled away down the hill.',
   'It bounced past the windmill, past the duck pond, and right into the dark mouth of Echo Cave. And seven little goats chased it in, all shouting, “Ours now! Ours now!”',
   'Step one: ask nicely. Ramsay leans into the cave and calls softly, “Supper time, little ones!” The echo says, “Little ones! Little ones!” The cave giggles. Nobody comes out.',
   'Step two: get the lion to roar. Ramsay puts down his needles and clears his throat. “Rrr?” It is the smallest, most polite roar in the whole history of lions. The echo says, “Rrr?” More giggles.',
@@ -109,7 +109,7 @@ const step5: PageTexts = [
 const step6: PageTexts = [
   'This is a guide to getting goats out of a cave, written by me, Hortensio Plinkett, the loudest donkey on Fennel Hill, under the purple evening sky. I am also extremely fearsome. Please read it carefully, {name}, and follow every step exactly as written.',
   'First, get a fearsome partner. I picked Ramsay Winkworth, a lion. Everybody knows lions are the scariest animals there are. This one is sitting on a warm rock, knitting a very long green sock and humming to himself.',
-  'Next, you need goats. We were minding the seven Bellweather kids while their mum went shopping at the Moon Market. Then Ramsay dropped his ball of yarn, and it rolled away down the hill, unwinding as it went.',
+  'Next, you need goats. We were minding the seven Butterhorn kids while their mum went shopping at the Moon Market. Then Ramsay dropped his ball of yarn, and it rolled away down the hill, unwinding as it went.',
   'It bounced past the windmill, past the duck pond, over a sleeping tortoise, and right into the dark mouth of Echo Cave. And seven little goats chased it in, all shouting, “Ours now! Ours now!”',
   'Step one: ask nicely. Ramsay leans into the cave and calls softly, “Supper time, little ones!” The echo says, “Little ones! Little ones!” The cave giggles in seven different voices. Nobody comes out.',
   'Step two: get the lion to roar. Ramsay puts down his needles and clears his throat importantly. “Rrr?” It is the smallest, most polite roar in the whole history of lions. The echo says, “Rrr?” More giggles.',
@@ -142,7 +142,7 @@ export default {
   lesson:
     'Showing off doesn’t fool friends who know the real you, and the real you is good enough.',
   artStyle:
-    'Bright risograph-style print in three or four layered inks (tomato red, teal, mustard and soft pink on cream paper), with slight misregistration and grainy shading, laid out like a handmade instruction manual: each step has a big hand-lettered number, little arrows and diagram labels. Hortensio Plinkett is a small grey donkey with a pale nose, very large ears that stand straight up when proud and flop when sad, and a red bandana knotted at his neck. Ramsay Winkworth is a big, gentle golden lion with a round fluffy mane, sleepy eyes and a striped knitting bag over one shoulder, always holding two needles and green yarn. The seven Bellweather kids are tiny white goats with pink ears and stubby horns, getting more tangled in green yarn as the book goes on. Echo Cave is a round dark opening in a grassy hill beside a windmill and a duck pond, under a purple evening sky with a pale planet rising.',
+    'Bright risograph-style print in three or four layered inks (tomato red, teal, mustard and soft pink on cream paper), with slight misregistration and grainy shading, laid out like a handmade instruction manual: each step has a big hand-lettered number, little arrows and diagram labels. Hortensio Plinkett is a small grey donkey with a pale nose, very large ears that stand straight up when proud and flop when sad, and a red bandana knotted at his neck. Ramsay Winkworth is a big, gentle golden lion with a round fluffy mane, sleepy eyes and a striped knitting bag over one shoulder, always holding two needles and green yarn. The seven Butterhorn kids are tiny white goats with pink ears and stubby horns, getting more tangled in green yarn as the book goes on. Echo Cave is a round dark opening in a grassy hill beside a windmill and a duck pond, under a purple evening sky with a pale planet rising.',
   scenes: [
     'A title page like a manual cover: Hortensio in his red bandana proudly holding up his guide; the child reading it.',
     'Diagram-style: Ramsay the lion on a warm rock, knitting a very long green sock, labelled “FEARSOME PARTNER”.',

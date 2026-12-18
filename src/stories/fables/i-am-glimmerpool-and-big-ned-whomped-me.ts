@@ -46,7 +46,7 @@ const step2: PageTexts = [
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
 const step3: PageTexts = [
-  'I am Glimmerpool, the clearest pond in Moonmeadow. You can see right to my bottom. Hello, {name}. Admire me.',
+  'I am Glimmerpool, the clearest pond in Dimpledew. You can see right to my bottom. Hello, {name}. Admire me.',
   'Frogs live in me. Ducks paddle on me. And deep down lives Old Marmaduke, a golden fish with noodly whiskers.',
   'Every evening the Moon tries on dresses in me. Mother Dusk sews them. None fit. “You keep changing, dear!”',
   'Here comes Big Ned Whompley, a bear with crumbs in his beard and a paddle. Ned never waits for anything.',
@@ -68,7 +68,7 @@ const step3: PageTexts = [
 
 /** Ages 4-5 challenging, ages 6-7 harder and ages 8-9 simple. */
 const step4: PageTexts = [
-  'I am Glimmerpool, the clearest pond in all of Moonmeadow. You can see right down to my bottom. Hello, {name}. Go on, admire me. Everyone does. I’ll wait.',
+  'I am Glimmerpool, the clearest pond in all of Dimpledew. You can see right down to my bottom. Hello, {name}. Go on, admire me. Everyone does. I’ll wait.',
   'Frogs live in me. Ducks paddle on me. And deep down, under my best lily pad, lives Old Marmaduke, a golden fish with long noodly whiskers and a very wise face.',
   'Every evening, the Moon comes to try on dresses in me. Her mother, Mother Dusk, sews them. None of them fit. Too big. Too small. “You keep changing shape, dear!”',
   'And here comes Big Ned Whompley, a bear with honey-bun crumbs in his beard, a net and a paddle. Ned never waits for anything. He eats his toast before it’s toasted.',
@@ -85,12 +85,12 @@ const step4: PageTexts = [
   'A dragonfly lands right on Ned’s nose, because he is so very still. Nobody breathes. Ned has never been this still in his whole life. And he is smiling.',
   'Then Ned has a good idea. He brings the judges to Marmaduke instead. Three badgers. Three clipboards. Old Marmaduke wins Biggest Fish, right here at home! The rosette goes on my reed.',
   'I always thought I was clear so everyone could look at me. Turns out I’m clear so frogs can swim, deer can drink, fish can feel safe, and everyone can see each other.',
-  'Tonight, the Moon wears me like a dress. Ned sits very still. Goodnight, frogs. Goodnight, {name}. I am still the clearest pond in Moonmeadow. I just say it less. A bit less.',
+  'Tonight, the Moon wears me like a dress. Ned sits very still. Goodnight, frogs. Goodnight, {name}. I am still the clearest pond in Dimpledew. I just say it less. A bit less.',
 ];
 
 /** Ages 6-7 challenging and ages 8-9 harder. */
 const step5: PageTexts = [
-  'I am Glimmerpool, the clearest pond in all of Moonmeadow. You can see right down to my bottom, every pebble. Hello, {name}. Go on, admire me. Everyone does. Take your time. I’ll wait.',
+  'I am Glimmerpool, the clearest pond in all of Dimpledew. You can see right down to my bottom, every pebble. Hello, {name}. Go on, admire me. Everyone does. Take your time. I’ll wait.',
   'Frogs live in me. Ducks paddle on me. And deep down, under my very best lily pad, lives Old Marmaduke, a golden fish as big as a pillow, with long noodly whiskers and a very wise face.',
   'Every evening, the Moon comes to try on dresses in me. Her mother, Mother Dusk, sews them from the night sky. None of them fit. Too big. Too small. “You keep changing shape, dear!” The Moon sulks.',
   'And here comes Big Ned Whompley, a bear with honey-bun crumbs in his beard, a net and a paddle. Ned never waits for anything. He eats his toast before it’s toasted. He opens his presents in the shop.',
@@ -107,12 +107,12 @@ const step5: PageTexts = [
   'A dragonfly lands right on the end of Ned’s nose, because he is so very still. Nobody breathes. Not the frogs, not the ducks, not {name}. Ned has never been this still in his life. And he is smiling.',
   'Then Ned has a good idea. He brings the judges to Marmaduke instead. Three badgers. Three clipboards. Lots of nodding. Old Marmaduke wins Biggest Fish, right here at home! The rosette goes on my reed.',
   'I always thought I was clear so everyone could look at me. Turns out I’m clear so the frogs can swim, the deer can drink, the fish can feel safe, and everyone can see each other. Including me.',
-  'Tonight, the Moon wears me like a silver dress. Ned sits very still on my bank. Goodnight, frogs. Goodnight, {name}. I am still the clearest pond in Moonmeadow. I just say it less. A bit less.',
+  'Tonight, the Moon wears me like a silver dress. Ned sits very still on my bank. Goodnight, frogs. Goodnight, {name}. I am still the clearest pond in Dimpledew. I just say it less. A bit less.',
 ];
 
 /** Ages 8-9 at the most challenging level. */
 const step6: PageTexts = [
-  'I am Glimmerpool, the clearest pond in all of Moonmeadow. You can see right down to my bottom, every single pebble. Hello, {name}. Go on, admire me. Everyone does. Take your time, honestly. I’ll wait. I’m very good at being looked at.',
+  'I am Glimmerpool, the clearest pond in all of Dimpledew. You can see right down to my bottom, every single pebble. Hello, {name}. Go on, admire me. Everyone does. Take your time, honestly. I’ll wait. I’m very good at being looked at.',
   'Frogs live in me. Ducks paddle on me. And deep down, under my very best lily pad, lives Old Marmaduke, a golden fish as big as a pillow, with long noodly whiskers and a very wise face. He doesn’t say much. He doesn’t need to.',
   'Every evening, the Moon comes to try on dresses in me. Her mother, Mother Dusk, sews them from scraps of night sky. None of them fit. Too big on Monday. Too small by Friday. “You keep changing shape, dear!” The Moon sulks behind a cloud.',
   'And here comes Big Ned Whompley, a large brown bear with honey-bun crumbs in his beard, a net over one shoulder and a paddle under his arm. Ned never waits for anything. He eats his toast before it’s toasted. He opens his presents in the shop.',
@@ -129,7 +129,7 @@ const step6: PageTexts = [
   'A dragonfly lands right on the end of Ned’s nose, because he is so very still. Nobody breathes. Not the frogs, not the ducks, not {name}. Ned has never been this still in his entire life. And he is smiling, very slightly.',
   'Then Ned has a good idea, his first slow one. He brings the judges to Marmaduke instead. Three badgers. Three clipboards. A great deal of nodding. Old Marmaduke wins Biggest Fish, right here at home! The rosette goes on my reed.',
   'I always thought I was clear so everyone could look at me. Turns out I’m clear so the frogs can swim, the deer can drink, the fish can feel safe, a moon can find a dress, and everyone can see each other. Including me.',
-  'Tonight, the Moon wears me like a silver dress. Ned sits very still on my bank, with no paddle. Goodnight, frogs. Goodnight, Ned. Goodnight, {name}. I am still the clearest pond in Moonmeadow, of course. I just say it less. A bit less.',
+  'Tonight, the Moon wears me like a silver dress. Ned sits very still on my bank, with no paddle. Goodnight, frogs. Goodnight, Ned. Goodnight, {name}. I am still the clearest pond in Dimpledew, of course. I just say it less. A bit less.',
 ];
 
 export default {
@@ -144,11 +144,11 @@ export default {
     origin: 'Aesopic tradition (two fables woven together)',
   },
   blurb:
-    'Glimmerpool is the clearest, most admirable pond in Moonmeadow, and will tell you so, until Big Ned the bear whomps it into mud to catch a fish. Now nobody can see anything, least of all the Moon in her new dress. Can {name} get an impatient bear to sit still?',
+    'Glimmerpool is the clearest, most admirable pond in Dimpledew, and will tell you so, until Big Ned the bear whomps it into mud to catch a fish. Now nobody can see anything, least of all the Moon in her new dress. Can {name} get an impatient bear to sit still?',
   lesson:
     'Don’t muddy things up for everyone just to get your own way. Be patient, and let things come clear.',
   artStyle:
-    'Luminous, watery picture-book art in loose watercolour with fine pen-and-ink lines and lots of reflections, seen mostly from the pond’s point of view at water level: Glimmerpool is a round pond in Moonmeadow, ringed with reeds and lily pads, with a little face drawn in the ripples (two bright ripple-eyes and a ripple-mouth that pouts, smirks or gasps) and see-through water showing every pebble at the start, then thick swirly chocolate-brown mud, then clear again. Palette of glassy aqua, lily green, honey gold and mud brown, with lilac evening light at the end. Big Ned Whompley is a huge, shaggy brown bear with honey-bun crumbs stuck in his beard, a patched yellow fishing vest, a long-handled net and a wide wooden paddle; he is always mid-fidget. Old Marmaduke is a pillow-sized golden carp with long noodly whiskers and calm, wise eyes. The Moon is a pale, round-faced moon with a little pout, wearing ill-fitting dresses of night-sky fabric (too baggy, too tight) until she sees her reflection fit perfectly; Mother Dusk is a soft lilac cloud with a sewing basket and a tape measure. Frogs, ducks, a deer and three badger judges with clipboards react in the background.',
+    'Luminous, watery picture-book art in loose watercolour with fine pen-and-ink lines and lots of reflections, seen mostly from the pond’s point of view at water level: Glimmerpool is a round pond in Dimpledew, ringed with reeds and lily pads, with a little face drawn in the ripples (two bright ripple-eyes and a ripple-mouth that pouts, smirks or gasps) and see-through water showing every pebble at the start, then thick swirly chocolate-brown mud, then clear again. Palette of glassy aqua, lily green, honey gold and mud brown, with lilac evening light at the end. Big Ned Whompley is a huge, shaggy brown bear with honey-bun crumbs stuck in his beard, a patched yellow fishing vest, a long-handled net and a wide wooden paddle; he is always mid-fidget. Old Marmaduke is a pillow-sized golden carp with long noodly whiskers and calm, wise eyes. The Moon is a pale, round-faced moon with a little pout, wearing ill-fitting dresses of night-sky fabric (too baggy, too tight) until she sees her reflection fit perfectly; Mother Dusk is a soft lilac cloud with a sewing basket and a tape measure. Frogs, ducks, a deer and three badger judges with clipboards react in the background.',
   scenes: [
     'Glimmerpool from just above the water: perfectly clear down to every pebble, a smug ripple-face, the child kneeling on the bank looking in.',
     'Under the water: frogs, ducks’ feet paddling, and Old Marmaduke the pillow-sized golden carp with noodly whiskers under a lily pad.',

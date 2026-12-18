@@ -210,7 +210,7 @@ export default {
     ],
     props: ['fireflies'],
   },
-  'hilda-haybottle-wants-a-lap': {
+  'clovella-strawbottom-wants-a-lap': {
     sky: 'sunny',
     ground: 'town',
     sun: [110, 100, 34],

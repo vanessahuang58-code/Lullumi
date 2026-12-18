@@ -67,7 +67,7 @@ const step4: PageTexts = [
   'Effie the shepherd girl comes running with {name}. Then Brigadier Maud zooms back. “Stand aside! I’ll lift him!” She heaves and huffs. Nothing. Even an eagle can’t lift Clancy.',
   '{name} looks very closely at the tangle. There, poking out of the white wool, is one red thread. “That’s the end of the scarf,” says {name}. “If it comes out, Ziggy comes out!”',
   'The scarf unwinds, round and round and round, until Ziggy pops out like a cork. Free! His long scarf is gone. All that’s left is a tiny red bow tie.',
-  'Effie’s little twins, Tam and Rory, peek at the dizzy bird. “What kind of bird are you?” Ziggy thinks. “This morning, I’d have said eagle. Now I’d say… jackdaw.”',
+  'Effie’s little twins, Tumpkin and Roddle, peek at the dizzy bird. “What kind of bird are you?” Ziggy thinks. “This morning, I’d have said eagle. Now I’d say… jackdaw.”',
   'Uh-oh. In all the fuss, the sheep wandered off. The Brigadier’s whistle just scares them. But jackdaws are great at copying sounds. Ziggy calls just like Effie: “Come by!” Home they trot.',
   'That night, Gran knits Ziggy a new scarf from Clancy’s fluffy wool, and one for {name} too. Ziggy’s is still a teeny bit long. He hums, “No flap, no fuss. I’m cool being me.”',
 ];
@@ -85,7 +85,7 @@ const step5: PageTexts = [
   'Effie the shepherd girl comes running with {name}. Brigadier Maud zooms back down. “Stand aside! I’ll lift them both!” PHWEET! She heaves and huffs and goes pink. Nothing. Even an eagle can’t lift Clancy.',
   '{name} looks very closely at the big woolly tangle. There, poking out of the white fleece, is one tiny red thread. “That’s the end of the scarf!” says {name}. “If the scarf comes undone, Ziggy comes free!”',
   'The scarf unwinds, round and round and round, for ages, until Ziggy pops out like a cork. Free! While she’s there, Effie gives Clancy his first haircut. And Ziggy’s scarf is now a tiny red bow tie.',
-  'Effie’s little twins, Tam and Rory, peek at the dizzy, woolly bird. “What kind of bird are you?” they ask. Ziggy thinks about it. “This morning, I’d have said an eagle. Now? A jackdaw. Just me.”',
+  'Effie’s little twins, Tumpkin and Roddle, peek at the dizzy, woolly bird. “What kind of bird are you?” they ask. Ziggy thinks about it. “This morning, I’d have said an eagle. Now? A jackdaw. Just me.”',
   'Uh-oh. In all the fuss, the whole flock wandered off. The Brigadier’s whistle just makes them run faster. But jackdaws are brilliant at copying sounds, and Ziggy calls exactly like Effie: “Come by, come by!” Home trot the sheep.',
   'That evening, Gran knits Ziggy a new scarf from Clancy’s soft wool, and a matching one for {name}. Ziggy’s is still a teeny bit too long. Of course it is. He hums, “No flap, no fuss. I’m cool being me.”',
 ];
@@ -103,7 +103,7 @@ const step6: PageTexts = [
   'Effie the shepherd girl comes running with {name}. Brigadier Maud zooms back down from her mountain. “Stand aside! I’ll lift them both!” PHWEET! She heaves and huffs until her face goes pink. Nothing. Not even an eagle can lift Clancy.',
   '{name} gets down low and looks very closely at the big woolly tangle. There, poking out of the white fleece, is one tiny red thread. “That’s the end of Gran’s scarf!” says {name}. “If the scarf comes undone, Ziggy comes free!”',
   'The scarf unwinds, round and round and round, for ages and ages, until Ziggy pops out like a cork. Free! While she’s there, Effie gives Clancy his very first haircut. And Ziggy’s great long scarf is now one tiny red bow tie.',
-  'Effie’s little twins, Tam and Rory, peek out at the dizzy, woolly bird. “What kind of bird are you?” they ask. Ziggy thinks about it for a long, cool moment. “This morning, I’d have said an eagle. Now? A jackdaw. Just me.”',
+  'Effie’s little twins, Tumpkin and Roddle, peek out at the dizzy, woolly bird. “What kind of bird are you?” they ask. Ziggy thinks about it for a long, cool moment. “This morning, I’d have said an eagle. Now? A jackdaw. Just me.”',
   'Uh-oh. In all the fuss, the whole flock wandered off over the hill. The Brigadier’s PHWEET just makes them run faster. But real jackdaws are brilliant at copying sounds, and Ziggy calls exactly like Effie: “Come by, come by!” Home trot the sheep.',
   'That evening, under the two moons, Gran knits Ziggy a new scarf from Clancy’s soft wool, and a matching one for {name}. Ziggy’s is still a teeny bit too long. Of course it is. He hums, “No flap, no fuss. Cool as a jackdaw. Cool being me.”',
 ];
@@ -120,7 +120,7 @@ export default {
     'An eagle lifts a giant pumpkin, so Ziggy the very cool jackdaw decides to lift something too. A turnip (no). A cabbage (SPLASH). A fluffy cloud that turns out to be a ticklish ram. No flap, no fuss, sing along with {name}!',
   lesson: 'You don’t have to be an eagle. Be the very best you.',
   artStyle:
-    'Loose, sunny ink-and-wash with soft crayon texture and lots of white paper, like a sketchbook found on a farm gate. Two-Moon Farm sits under a pale blue sky with two round daytime moons, one cream and one peach; rolling green hills, a muddy duck pond with three judgy white ducks, a vegetable patch and a stone barn. Palette: grass green, pumpkin orange, slate grey, cream and one bright pop of tomato red. Ziggy Slatewing is a small, skinny slate-grey jackdaw with pale silver-blue eyes, half-closed and relaxed, always chewing a grass stalk, wearing an enormously long red-and-cream striped scarf that trails far behind him on every page (with one red thread at the very end); at the end it is a tiny red bow tie, then a new cream scarf that is still slightly too long. Brigadier Maud Talonbury is a big, broad golden eagle in a red-and-white striped sweatband with a silver whistle on a cord. Clancy Woolhammer is a ram so fluffy he looks like a cumulus cloud with four little black legs and two curly horns poking out; after his haircut he is neat and very pleased. Effie is a cheerful shepherd girl with a crook and wellies; her twins Tam and Rory are small, round and curious. Gran is a grey jackdaw with knitting needles.',
+    'Loose, sunny ink-and-wash with soft crayon texture and lots of white paper, like a sketchbook found on a farm gate. Two-Moon Farm sits under a pale blue sky with two round daytime moons, one cream and one peach; rolling green hills, a muddy duck pond with three judgy white ducks, a vegetable patch and a stone barn. Palette: grass green, pumpkin orange, slate grey, cream and one bright pop of tomato red. Ziggy Slatewing is a small, skinny slate-grey jackdaw with pale silver-blue eyes, half-closed and relaxed, always chewing a grass stalk, wearing an enormously long red-and-cream striped scarf that trails far behind him on every page (with one red thread at the very end); at the end it is a tiny red bow tie, then a new cream scarf that is still slightly too long. Brigadier Maud Talonbury is a big, broad golden eagle in a red-and-white striped sweatband with a silver whistle on a cord. Clancy Woolhammer is a ram so fluffy he looks like a cumulus cloud with four little black legs and two curly horns poking out; after his haircut he is neat and very pleased. Effie is a cheerful shepherd girl with a crook and wellies; her twins Tumpkin and Roddle are small, round and curious. Gran is a grey jackdaw with knitting needles.',
   scenes: [
     'Two-Moon Farm under two daytime moons: the child meets Ziggy the jackdaw leaning on a fence post, chewing a grass stalk, his scarf trailing all the way across the page.',
     'Brigadier Maud the eagle in her sweatband swooping down and lifting a giant prize pumpkin, blowing her whistle; farm animals gasping.',
@@ -133,7 +133,7 @@ export default {
     'Effie and the child running up; the eagle tugging with all her might, face pink; Clancy not budging, still chewing.',
     'The child crouching close, spotting one tiny red thread sticking out of the white fleece.',
     'The scarf unravelling in loops across the field; Ziggy popping out like a cork; Effie trimming Clancy; Ziggy wearing a tiny red bow tie.',
-    'The little twins Tam and Rory peeking out at the dizzy, woolly jackdaw.',
+    'The little twins Tumpkin and Roddle peeking out at the dizzy, woolly jackdaw.',
     'The flock scattering away from the eagle’s whistle; Ziggy on a gatepost calling exactly like Effie; the sheep trotting home.',
     'Evening under two moons: Gran knitting a new cream scarf from Clancy’s wool, a matching one on the child; Ziggy’s new scarf still trailing a bit too long.',
   ],

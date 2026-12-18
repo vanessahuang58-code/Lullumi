@@ -54,7 +54,7 @@ const step3: PageTexts = [
 /** Ages 4-5 challenging, ages 6-7 harder and ages 8-9 simple. */
 const step4: PageTexts = [
   'Under two small moons, Ursula Scrawkins sits in the pear tree with a blackberry tart for bedtime. A silvery fox strolls up. “Good evening, Ursula.” “Hmph. It’s MY tart.”',
-  '“I was admiring the moons,” says Orlando Honeytongue. “Magnificent! And this slug. A magnificent slug!” Gilbert the slug goes pink. “You say that about everything,” says Ursula.',
+  '“I was admiring the moons,” says Orlando Honeytongue. “Magnificent! And this slug. A magnificent slug!” Slimbert the slug goes pink. “You say that about everything,” says Ursula.',
   'GRRRUMBLE. “Thunder?” asks Ursula. “My tummy,” says Orlando, “clapping for you.” {name}, on the bench below, hears it too. It sounds like a tummy that missed supper.',
   '“Your feathers, Ursula! So glossy!” “They stick up like a broom,” says Ursula. “A glossy broom,” says Orlando. Ursula fluffs. Nobody has said anything nice to her in ages.',
   '“I heard humming from this tree,” sighs Orlando. “Like a nightingale!” Ursula can’t answer. Her beak is full of tart. “Mm-mm,” she says. That means “Not me.” It was her.',
@@ -65,13 +65,13 @@ const step4: PageTexts = [
   'Orlando’s ears droop. “Yes. The bakery cart closed before I got there, and I didn’t think a grumpy crow would share.” “Hmph,” says Ursula. “Did you try asking?” “…No.”',
   '“Would you share,” asks {name}, “if Orlando asked properly?” Orlando takes a breath. No fancy words. “Ursula, may I please have a piece? I’m hungry.” “Since you asked properly.”',
   'They split the tart in three. “Honest compliment,” says Orlando. “Your singing is croaky. But I’d like to hear it again.” Ursula nods. “Sweet talk for my tart, no. Honest talk, yes.”',
-  'So Ursula sings a soft, croaky lullaby. Orlando curls up under the tree, and Gilbert under a leaf. {name} yawns. “Goodnight, Orlando.” “Goodnight, glossy broom.” “Hmph. Goodnight.”',
+  'So Ursula sings a soft, croaky lullaby. Orlando curls up under the tree, and Slimbert under a leaf. {name} yawns. “Goodnight, Orlando.” “Goodnight, glossy broom.” “Hmph. Goodnight.”',
 ];
 
 /** Ages 6-7 challenging and ages 8-9 harder. */
 const step5: PageTexts = [
   'On Larkspur Lane, under two small moons, Ursula Scrawkins sits in the pear tree with a blackberry tart for bedtime. A silvery fox in a lavender waistcoat strolls up. “Good evening, Ursula.” “Hmph. It’s MY tart.”',
-  '“Tart? I was admiring the moons,” says Orlando Honeytongue. “Magnificent! And this slug. What a magnificent slug.” Gilbert the slug goes pink. “You say that about everything,” says Ursula.',
+  '“Tart? I was admiring the moons,” says Orlando Honeytongue. “Magnificent! And this slug. What a magnificent slug.” Slimbert the slug goes pink. “You say that about everything,” says Ursula.',
   'GRRRUMBLE. “Thunder?” asks Ursula. “My tummy,” says Orlando, “clapping for your lovely evening.” {name}, on the bench below, hears it too. It sounds like a tummy that missed its supper.',
   '“And your feathers, Ursula! So glossy!” “They stick up like an old broom,” says Ursula. “A wonderfully glossy broom,” says Orlando. Ursula fluffs. Nobody has said anything nice to her since Tuesday.',
   '“Last night,” sighs Orlando, “I heard humming from this tree. The voice of a nightingale!” Ursula can’t answer properly. Her beak is full of tart. “Mm-mm,” she says. That means “Not me.” It was her.',
@@ -82,13 +82,13 @@ const step5: PageTexts = [
   'Orlando’s ears droop. “Yes,” he says. “The bakery cart closed before I got there, and I didn’t think a grumpy crow would share.” “Hmph,” says Ursula. “Did you try asking?” “…No.”',
   '“Would you share,” asks {name}, holding the tart, “if Orlando asked properly?” Orlando takes a breath. No fancy words. “Ursula, may I please have a piece? I’m very hungry.” “Since you asked properly.”',
   'They split the tart in three. “Honest compliment,” says Orlando, crumbs on his whiskers. “Your singing is very croaky. But I’d like to hear it again.” Ursula nods. “Sweet talk for my tart, no. Honest talk, yes.”',
-  'So Ursula sings, softly, a croaky lullaby. Orlando curls up under the pear tree. Gilbert snuggles under a leaf. {name} yawns. “Goodnight, Orlando.” “Goodnight, glossy broom.” “Hmph,” says Ursula. “Goodnight.”',
+  'So Ursula sings, softly, a croaky lullaby. Orlando curls up under the pear tree. Slimbert snuggles under a leaf. {name} yawns. “Goodnight, Orlando.” “Goodnight, glossy broom.” “Hmph,” says Ursula. “Goodnight.”',
 ];
 
 /** Ages 8-9 at the most challenging level. */
 const step6: PageTexts = [
   'On Larkspur Lane, under two small moons, Ursula Scrawkins sits in the old pear tree with a blackberry tart for her bedtime snack. Below, a silvery fox in a lavender waistcoat strolls up. “Good evening, Ursula.” “Hmph,” says Ursula. “It’s MY tart.”',
-  '“Tart? Did I mention a tart?” says Orlando Honeytongue. “I was admiring the moons. Magnificent moons! And this slug. What a magnificent slug.” Gilbert the slug goes pink. “You say that about everything,” says Ursula. “Because everything is magnificent,” says Orlando.',
+  '“Tart? Did I mention a tart?” says Orlando Honeytongue. “I was admiring the moons. Magnificent moons! And this slug. What a magnificent slug.” Slimbert the slug goes pink. “You say that about everything,” says Ursula. “Because everything is magnificent,” says Orlando.',
   'GRRRUMBLE. “Was that thunder?” asks Ursula. “That,” says Orlando, smoothing his waistcoat, “was my tummy, clapping for your lovely evening.” {name}, sitting on the bench beneath the tree, hears it too. It sounds like a tummy that missed its supper.',
   '“And your feathers, Ursula! So glossy!” “They stick up at the back like an old broom,” says Ursula. “A wonderfully glossy broom,” says Orlando. Ursula fluffs. Nobody has called her anything nice since Tuesday. Possibly since last Tuesday.',
   '“And last night,” Orlando sighs, “I heard humming from this very tree. The voice of a nightingale!” Ursula can’t answer properly. Her beak is full of tart. “Mm-mm,” she says. That means “It wasn’t me.” It was absolutely her.',
@@ -99,7 +99,7 @@ const step6: PageTexts = [
   'Orlando’s ears droop. His waistcoat suddenly looks too big for him. “Yes,” he says. “The bakery cart closed before I got there, and I didn’t think a grumpy crow would share.” “Hmph,” says Ursula. “Did you try asking?” “…No.”',
   '{name} holds the tart in the middle. “Would you share it,” asks {name}, “if Orlando asked properly?” Orlando takes a breath. No fancy words this time. “Ursula, may I please have a little piece? I’m very hungry.” Ursula sniffs. “Since you asked properly.”',
   'They split the tart in three. “Honest compliment,” says Orlando, with purple crumbs on his whiskers. “Your singing is very croaky.” “Hmph.” “But I’d like to hear it again.” Ursula nods slowly. “Sweet talk to get my tart, no. Honest talk, yes.”',
-  'So Ursula sings, softly this time, a croaky, crackly lullaby. Orlando curls up at the foot of the pear tree. Gilbert the slug snuggles under a leaf. {name} yawns. “Goodnight, Orlando.” “Goodnight, glossy broom.” “Hmph,” says Ursula. “Goodnight.”',
+  'So Ursula sings, softly this time, a croaky, crackly lullaby. Orlando curls up at the foot of the pear tree. Slimbert the slug snuggles under a leaf. {name} yawns. “Goodnight, Orlando.” “Goodnight, glossy broom.” “Hmph,” says Ursula. “Goodnight.”',
 ];
 
 export default {
@@ -114,10 +114,10 @@ export default {
     'Orlando the fox thinks the moons are magnificent, the slug is magnificent, and grumpy Ursula’s singing is very, very magnificent (her blackberry tart even more so). {name} spots the rumbling tummy and keeps the tart from hitting the ground, before a croaky lullaby at bedtime.',
   lesson: 'Be careful when someone says sweet things just to get something from you.',
   artStyle:
-    'Soft chalk pastel on deep indigo paper, with smudgy edges and gentle glow around the lights, like a quiet evening sketchbook. Palette of midnight blue, plum, lavender, moonlit silver and a warm blackberry purple, with a bakery-lamp amber glow down the lane. Setting: Larkspur Lane at bedtime, a crooked old pear tree with heart-shaped leaves, a green wooden bench beneath it, cottage windows going dark one by one, and two small moons side by side in the sky. Ursula Scrawkins is a scruffy black crow whose head and back feathers stick straight up like an old broom, wearing a too-long red knitted cardigan with one button done up wrong; she frowns a lot and holds a round blackberry tart with a crinkly crust. Orlando Honeytongue is a slim silvery-grey fox with a cream chest, a neat lavender waistcoat that looks baggier when he is sad, and very expressive eyebrows; his tummy rumbles are drawn as little wobbly lines. Gilbert is a small spotted garden slug who turns pink whenever he is praised. The child sits on the bench below. Cosy, funny and sleepy; nothing scary.',
+    'Soft chalk pastel on deep indigo paper, with smudgy edges and gentle glow around the lights, like a quiet evening sketchbook. Palette of midnight blue, plum, lavender, moonlit silver and a warm blackberry purple, with a bakery-lamp amber glow down the lane. Setting: Larkspur Lane at bedtime, a crooked old pear tree with heart-shaped leaves, a green wooden bench beneath it, cottage windows going dark one by one, and two small moons side by side in the sky. Ursula Scrawkins is a scruffy black crow whose head and back feathers stick straight up like an old broom, wearing a too-long red knitted cardigan with one button done up wrong; she frowns a lot and holds a round blackberry tart with a crinkly crust. Orlando Honeytongue is a slim silvery-grey fox with a cream chest, a neat lavender waistcoat that looks baggier when he is sad, and very expressive eyebrows; his tummy rumbles are drawn as little wobbly lines. Slimbert is a small spotted garden slug who turns pink whenever he is praised. The child sits on the bench below. Cosy, funny and sleepy; nothing scary.',
   scenes: [
     'Larkspur Lane at night under two small moons: broom-feathered Ursula in her red cardigan on a pear-tree branch with a blackberry tart; silvery Orlando strolling up below; the child on the bench.',
-    'Orlando sweeping a paw toward the moons, then bowing to a tiny slug, Gilbert, who blushes pink; Ursula rolling her eyes.',
+    'Orlando sweeping a paw toward the moons, then bowing to a tiny slug, Slimbert, who blushes pink; Ursula rolling her eyes.',
     'Big wobbly GRRRUMBLE lines around Orlando’s tummy; Ursula peering at the sky for thunder; the child noticing.',
     'Orlando gesturing at Ursula’s sticking-up feathers; Ursula fluffing them, secretly pleased.',
     'Ursula with her beak full of tart, cheeks puffed, saying “Mm-mm” while a little flashback bubble shows her humming in the tree last night.',
@@ -128,7 +128,7 @@ export default {
     'Orlando with droopy ears and a suddenly baggy waistcoat; a closed bakery cart with a SHUT sign down the lane.',
     'The child holding the tart between them; Orlando asking plainly, paws together; Ursula sniffing.',
     'All three sharing tart on the bench; purple crumbs on Orlando’s whiskers; Ursula almost smiling.',
-    'Ursula singing softly in the tree; Orlando curled at its foot; Gilbert under a leaf; the child yawning under the two moons.',
+    'Ursula singing softly in the tree; Orlando curled at its foot; Slimbert under a leaf; the child yawning under the two moons.',
   ],
   text: {
     '2-3': { simple: step1, harder: step2, challenging: step3 },
@@ -139,7 +139,7 @@ export default {
   choices: [
     {
       afterPage: 5,
-      ask: 'How should {name} warn Ursula: whisper up the tree, or point at Gilbert the slug?',
+      ask: 'How should {name} warn Ursula: whisper up the tree, or point at Slimbert the slug?',
       options: [
         {
           icon: '🤫',
@@ -149,7 +149,7 @@ export default {
         {
           icon: '🐌',
           label: 'Point at the slug',
-          line: '{name} points at Gilbert the slug.',
+          line: '{name} points at Slimbert the slug.',
         },
       ],
     },

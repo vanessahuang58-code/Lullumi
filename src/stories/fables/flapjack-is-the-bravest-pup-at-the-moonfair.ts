@@ -67,7 +67,7 @@ const step4: PageTexts = [
 /** Ages 6-7 challenging and ages 8-9 harder. */
 const step5: PageTexts = [
   'At the Moonfair on Lantern Common, under a bright pink moon, {name} and five puppies find an enormous lion lying flat and floppy on the grass, right behind the candyfloss cart. It isn’t moving at all.',
-  '“Pooh! It’s only a lion balloon,” says Flapjack, the loudest pup, puffing out his chest. “It can’t do a thing.” He barks right at its nose. “Look how brave I am! Woof!”',
+  '“Pish! It’s only a lion balloon,” says Flapjack, the loudest pup, puffing out his chest. “It can’t do a thing.” He barks right at its nose. “Look how brave I am! Woof!”',
   'Then Tumbler, who trips over everything, grabs its tail and tugs. And Flapjack barks at its nose. “We are the bravest pups in the whole fair!” they yap together, wagging hard.',
   'Then Rascal, who chews absolutely everything, chomps its long whiskers. And Tumbler tugs its tail, and Flapjack barks at its nose. Woof! Tug! Chomp! Nobody stops to look closely.',
   'Then Hicks, who always has hiccups, bounces up and down on its tummy. Boing! Hic! And Rascal chews its whiskers, and Tumbler tugs its tail, and Flapjack barks at its nose, prouder by the minute.',
@@ -83,7 +83,7 @@ const step5: PageTexts = [
 /** Ages 8-9 at the most challenging level. */
 const step6: PageTexts = [
   'At the Moonfair on Lantern Common, under a bright pink moon, {name} and five scampering puppies find an enormous lion lying flat and floppy on the grass, right behind the candyfloss cart. It isn’t moving at all. Not even a whisker.',
-  '“Pooh! It’s only a lion balloon,” says Flapjack, the loudest pup, puffing out his speckled chest. “It can’t do a thing.” He barks right up its painted nose. “Look how brave I am! Woof!”',
+  '“Pish! It’s only a lion balloon,” says Flapjack, the loudest pup, puffing out his speckled chest. “It can’t do a thing.” He barks right up its painted nose. “Look how brave I am! Woof!”',
   'Then Tumbler, who trips over absolutely everything, grabs its tail and tugs. And Flapjack barks at its nose. “We are the bravest, boldest pups in the whole fair!” they yap together, wagging as hard as they can.',
   'Then Rascal, who chews absolutely everything, chomps its long rubbery whiskers. And Tumbler tugs its tail, and Flapjack barks at its nose. Woof! Tug! Chomp! Nobody stops to look closely at anything, especially not at the little hole Rascal is making.',
   'Then Hicks, who always has hiccups, bounces up and down on its squashy tummy. Boing! Hic! Boing! And Rascal chews its whiskers, and Tumbler tugs its tail, and Flapjack barks at its nose, prouder by the minute.',

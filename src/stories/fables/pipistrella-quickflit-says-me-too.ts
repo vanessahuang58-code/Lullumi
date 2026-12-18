@@ -28,7 +28,7 @@ const step2: PageTexts = [
   '“Fur Force is for fur.” “Fur? Me too!” says Pipistrella.',
   '“No birds in here!” says Corwen the weasel. “Look, fur!”',
   '“No fur in here!” says Pudsey the weasel. “Look, wings!”',
-  'Alarm! Morsel the baby puffin is lost in Echo Cave!',
+  'Alarm! Morsel the baby puffin is lost in Hollerby Cave!',
   'The cave is too dark for birds and too high for beasts.',
   '“I can help!” says Pipistrella. But nobody wants her now.',
   '“What are you, really?” asks {name}. “I am a bat.”',
@@ -48,7 +48,7 @@ const step3: PageTexts = [
   '“Fur Force is only for fur,” says Sergeant Merrow the otter. “Fur? Me too!” says Pipistrella, and gets a paw badge.',
   'Corwen the weasel guards the Fur Force door. “No birds!” Pipistrella hides her wings. “Bird? Look at my fur!”',
   'Pudsey the weasel guards the Feather Patrol tower. “No furry things!” Pipistrella spreads her wings. “Furry? Look at my wings!”',
-  'Then the alarm rings. Morsel the baby puffin has gone exploring in Echo Cave, and the tide is coming in!',
+  'Then the alarm rings. Morsel the baby puffin has gone exploring in Hollerby Cave, and the tide is coming in!',
   'At the cave, the birds bump about in the dark. The beasts can’t reach the high cave mouth. Both teams argue.',
   '“I can fly AND find things in the dark!” says Pipistrella. But everyone says, “You’re not on our team. You’re on theirs!”',
   '{name} asks, “Pipistrella, what are you really?” She takes off both badges. “I’m a bat. Not a bird, not a beast. Just me.”',
@@ -68,7 +68,7 @@ const step4: PageTexts = [
   '“Fur Force is only for fur,” says Sergeant Merrow the otter. “Fur? Me too!” says Pipistrella, fluffing up. She gets a shiny paw badge too.',
   'Corwen the weasel guards the Fur Force den. “No birds allowed!” Pipistrella quickly folds her wings away. “Bird? Me? Look at all my lovely fur!” Corwen lets her in.',
   'Pudsey the weasel guards the Feather Patrol tower. “No furry things allowed!” Pipistrella spreads her wings wide. “Furry? Me? Look at my wings!” Pudsey lets her in.',
-  'Then the alarm bell rings. CLANG! Morsel the baby puffin has gone exploring in Echo Cave, and the tide is coming in! Both teams race to the beach.',
+  'Then the alarm bell rings. CLANG! Morsel the baby puffin has gone exploring in Hollerby Cave, and the tide is coming in! Both teams race to the beach.',
   'At the cave, the Feather Patrol flies in and bumps about in the dark. Bonk! The Fur Force can’t reach the cave mouth, high above the water. Both teams start to argue.',
   '“I can help! I can fly AND find things in the dark!” says Pipistrella. But Vane says, “You’re Fur Force!” Merrow says, “You’re Feather Patrol!” Nobody wants her.',
   'Then {name} asks, “Pipistrella, what are you really?” It goes very quiet. She takes off both badges. “I’m a bat. Not a bird, not a beast. I just wanted a team.”',
@@ -88,7 +88,7 @@ const step5: PageTexts = [
   '“Fur Force is only for fur,” says Sergeant Merrow the otter. “Fur? Me too!” says Pipistrella, fluffing herself up. She gets a shiny paw badge too, and pins it on the other side.',
   'Corwen the weasel guards the Fur Force den. “No birds allowed!” Pipistrella quickly folds her wings away. “Bird? Me? Look at all my lovely fur!” Corwen sniffs, then lets her in.',
   'Pudsey the weasel guards the Feather Patrol tower. “No furry things allowed!” Pipistrella spreads her wings wide. “Furry? Me? Just look at these wings!” Pudsey squints, then lets her in.',
-  'Then the alarm bell rings. CLANG! CLANG! Morsel the baby puffin has gone exploring in Echo Cave, and the tide is coming in! Both teams race to the beach.',
+  'Then the alarm bell rings. CLANG! CLANG! Morsel the baby puffin has gone exploring in Hollerby Cave, and the tide is coming in! Both teams race to the beach.',
   'At the cave, the Feather Patrol flies in and bumps about in the dark. Bonk! Ouch! The Fur Force can’t reach the cave mouth, high above the water. Both teams start to argue.',
   '“I can help! I can fly AND find things in the dark!” says Pipistrella. But Vane says, “You’re Fur Force!” Merrow says, “You’re Feather Patrol!” And the weasels say, “She fibbed to us both!”',
   'Then {name} asks, “Pipistrella, what are you really?” It goes very quiet. She takes off both badges. “I’m a bat. Not a bird, not a beast. I just wanted a team so much.”',
@@ -108,7 +108,7 @@ const step6: PageTexts = [
   '“Fur Force is only for fur,” says Sergeant Merrow the otter, polishing his spade. “Fur? Me too!” says Pipistrella, fluffing herself up. She gets a shiny paw badge too, and pins it on her other side.',
   'Corwen the weasel guards the Fur Force den, and he does not like birds. “No birds allowed!” Pipistrella quickly folds her wings away. “Bird? Me? Look at all my lovely fur!” Corwen sniffs, then lets her in.',
   'Pudsey the weasel guards the Feather Patrol tower, and she does not like furry things. “No fur allowed!” Pipistrella spreads her wings wide. “Furry? Me? Just look at these wings!” Pudsey squints, then lets her in.',
-  'Then the alarm bell rings. CLANG! CLANG! Morsel the baby puffin has gone exploring in Echo Cave, and the tide is creeping in! Both teams race down to the beach, elbowing each other the whole way.',
+  'Then the alarm bell rings. CLANG! CLANG! Morsel the baby puffin has gone exploring in Hollerby Cave, and the tide is creeping in! Both teams race down to the beach, elbowing each other the whole way.',
   'At the cave, the Feather Patrol flies inside and bumps about in the dark. Bonk! Ouch! Sorry! The Fur Force can’t reach the cave mouth, high above the water. So both teams stand on the sand and argue.',
   '“I can help! I can fly AND find things in the dark!” says Pipistrella. But Vane says, “You’re Fur Force!” Merrow says, “You’re Feather Patrol!” And the weasels say, “She fibbed to both of us!”',
   'Then {name} asks, “Pipistrella, what are you really?” It goes very quiet, except for the waves. She takes off both badges. “I’m a bat. Not a bird, not a beast. I just wanted a team so much.”',
@@ -136,7 +136,7 @@ export default {
   lesson:
     'Switching sides to fit in leaves you with no friends; be honestly you, and there is room for everyone.',
   artStyle:
-    'Bold, bright cut-paper collage with torn-paper waves and printed textures, like an action-packed rescue comic: Gannet Rock, a craggy island with a striped lookout tower, a grassy den with a round wooden door, a red rowing boat, a sandy beach and Echo Cave, a dark arch high above teal water. Palette of sea teal, tomato red, sunshine yellow, slate grey and inky black for the cave. Pipistrella Quickflit is a tiny brown bat with enormous pink-lined ears and leathery wings, wearing a feather badge on one side and a paw badge on the other until she takes them off; at the end she wears one small round badge shaped like a bat. Commander Vane is a white gannet with yellow head and binoculars; Sergeant Merrow is a sleek otter with a tiny spade and a whistle; Corwen is a slim grey weasel in a doorman’s cap, Pudsey a ginger weasel with a clipboard; Morsel is a fluffy grey puffin chick in a too-big orange life vest, always holding a small red crab.',
+    'Bold, bright cut-paper collage with torn-paper waves and printed textures, like an action-packed rescue comic: Gannet Rock, a craggy island with a striped lookout tower, a grassy den with a round wooden door, a red rowing boat, a sandy beach and Hollerby Cave, a dark arch high above teal water. Palette of sea teal, tomato red, sunshine yellow, slate grey and inky black for the cave. Pipistrella Quickflit is a tiny brown bat with enormous pink-lined ears and leathery wings, wearing a feather badge on one side and a paw badge on the other until she takes them off; at the end she wears one small round badge shaped like a bat. Commander Vane is a white gannet with yellow head and binoculars; Sergeant Merrow is a sleek otter with a tiny spade and a whistle; Corwen is a slim grey weasel in a doorman’s cap, Pudsey a ginger weasel with a clipboard; Morsel is a fluffy grey puffin chick in a too-big orange life vest, always holding a small red crab.',
   scenes: [
     'Gannet Rock: the Feather Patrol by their lookout tower, the Fur Force by their den, both shouting their catchphrases; the child with a whistle.',
     'Pipistrella the tiny bat saying “Me too!” to everyone, including a worm-loving mole.',
@@ -164,7 +164,7 @@ export default {
   choices: [
     {
       afterPage: 7,
-      ask: 'How should {name} get to Echo Cave fast?',
+      ask: 'How should {name} get to Hollerby Cave fast?',
       options: [
         {
           icon: '🚣',

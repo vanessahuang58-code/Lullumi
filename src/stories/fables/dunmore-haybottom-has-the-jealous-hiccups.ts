@@ -26,7 +26,7 @@ const step2: PageTexts = [
   'Pompadoodle the poodle twirls and hops in a lap. TEN!',
   '“Hic-HAW!” “Granny, why is Dunmore hiccuping?” “He’s jealous.”',
   'Cordelia the camel is copying the twirl. “Five, six, seven…”',
-  'Dunmore wants a lap too. “Uh-oh,” says Granny Oona.',
+  'Dunmore wants a lap too. “Uh-oh,” says Granny Uppleby.',
   'Dunmore jumps into Farmer Tibbs’s lap. CREAK! SPLASH!',
   'Cordelia spins and spins, and gets tangled in the lights!',
   'Dunmore and Cordelia sit in the corner. Granny sits with them.',
@@ -42,7 +42,7 @@ const step2: PageTexts = [
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
 const step3: PageTexts = [
-  'It’s Barn Dance night at Moonacre Farm. “Granny, let’s be the judges!” says {name}, waving paper scorecards. “Ooh, yes,” says Granny Oona.',
+  'It’s Barn Dance night at Moonacre Farm. “Granny, let’s be the judges!” says {name}, waving paper scorecards. “Ooh, yes,” says Granny Uppleby.',
   'Pompadoodle the tiny poodle twirls on her back legs, then hops into Farmer Tibbs’s lap. Cuddles! Biscuits! {name} holds up TEN.',
   '“Hic-HAW!” “Granny, why is Dunmore hiccuping?” “Those are jealous hiccups. He carried all the hay, and nobody clapped.”',
   'Behind the barn, Cordelia the camel is copying the twirl. “And a five, six, seven, eight!” Wobble. “Granny, is she dancing?” “She’s trying.”',
@@ -62,7 +62,7 @@ const step3: PageTexts = [
 
 /** Ages 4-5 challenging, ages 6-7 harder and ages 8-9 simple. */
 const step4: PageTexts = [
-  'It’s Barn Dance night at Moonacre Farm, under the big round moon. “Granny, let’s be the judges!” says {name}, waving paper scorecards. “Ooh, yes,” says Granny Oona. “I’ll do the serious face.”',
+  'It’s Barn Dance night at Moonacre Farm, under the big round moon. “Granny, let’s be the judges!” says {name}, waving paper scorecards. “Ooh, yes,” says Granny Uppleby. “I’ll do the serious face.”',
   'Pompadoodle, a tiny fluffy poodle with a pink bow, twirls on her back legs, then hops into Farmer Tibbs’s lap. Cuddles! Biscuits! Everyone claps. {name} holds up a TEN. Granny holds up her ten upside down.',
   '“Hic-HAW!” “Granny, why is Dunmore hiccuping?” “Those are jealous hiccups, love. He carried every hay bale and hung every lantern, and nobody clapped once.” “Hic-HAW,” says Dunmore, very sadly.',
   'Behind the barn, Cordelia the camel is copying the twirl. “And a five, six, seven, eight!” Wobble. Wobble. Crash. “Granny, is Cordelia dancing?” “She’s trying very hard to be a poodle.”',
@@ -82,7 +82,7 @@ const step4: PageTexts = [
 
 /** Ages 6-7 challenging and ages 8-9 harder. */
 const step5: PageTexts = [
-  'It’s Barn Dance night at Moonacre Farm, under the big round moon, and the fiddles are tuning up. “Granny, let’s be the judges!” says {name}, waving paper scorecards. “Ooh, yes,” says Granny Oona. “I’ll do the serious face.”',
+  'It’s Barn Dance night at Moonacre Farm, under the big round moon, and the fiddles are tuning up. “Granny, let’s be the judges!” says {name}, waving paper scorecards. “Ooh, yes,” says Granny Uppleby. “I’ll do the serious face.”',
   'Pompadoodle, a tiny fluffy poodle with a pink bow and a pom-pom tail, twirls on her back legs, then hops into Farmer Tibbs’s lap. Cuddles! Biscuits! Everyone claps. {name} holds up a TEN. Granny holds up her ten upside down.',
   '“Hic-HAW!” “Granny, why is Dunmore hiccuping?” “Those are jealous hiccups, love. He carried every hay bale and hung every lantern tonight, and nobody clapped once.” “Hic-HAW,” says Dunmore, very sadly, from the doorway.',
   'Behind the barn, Cordelia the camel is copying the twirl, counting out loud like a dance teacher. “And a five, six, seven, eight!” Wobble. Wobble. Crash. “Granny, is Cordelia dancing?” “She’s trying very hard to be a poodle.”',
@@ -102,7 +102,7 @@ const step5: PageTexts = [
 
 /** Ages 8-9 at the most challenging level. */
 const step6: PageTexts = [
-  'It’s Barn Dance night at Moonacre Farm, under the big round moon, and the cricket fiddlers are tuning up. “Granny, let’s be the judges!” says {name}, waving a stack of paper scorecards. “Ooh, yes,” says Granny Oona. “I’ll do my very serious face.”',
+  'It’s Barn Dance night at Moonacre Farm, under the big round moon, and the cricket fiddlers are tuning up. “Granny, let’s be the judges!” says {name}, waving a stack of paper scorecards. “Ooh, yes,” says Granny Uppleby. “I’ll do my very serious face.”',
   'Pompadoodle, a tiny fluffy poodle with a pink bow and a pom-pom tail, twirls on her back legs, then hops neatly into Farmer Tibbs’s lap. Cuddles! Biscuits! Everyone claps. {name} holds up a TEN. Granny holds up her ten upside down, on purpose.',
   '“Hic-HAW!” “Granny, why is Dunmore hiccuping?” “Those are jealous hiccups, love. He carried every hay bale and hung every lantern tonight, and nobody clapped for him once.” “Hic-HAW,” says Dunmore, very sadly, from the doorway, with straw in his tuft.',
   'Behind the barn, Cordelia the camel is copying the twirl, counting out loud like a strict dance teacher. “And a five, six, seven, eight!” Wobble. Wobble. Crash. “Granny, is Cordelia dancing?” “I think she’s trying very hard to be a poodle.”',
@@ -132,13 +132,13 @@ export default {
     origin: "Aesop's Fables (two fables woven together)",
   },
   blurb:
-    '{name} and Granny Oona are playing judges at the Barn Dance, and the tiny poodle gets a ten for twirling into laps. So Dunmore the donkey tries the lap (SPLASH) and Cordelia the camel tries the twirl (tangle). Then the poodle goes missing in the dark, and it turns out the farm needs exactly what Dunmore and Cordelia already are.',
+    '{name} and Granny Uppleby are playing judges at the Barn Dance, and the tiny poodle gets a ten for twirling into laps. So Dunmore the donkey tries the lap (SPLASH) and Cordelia the camel tries the twirl (tangle). Then the poodle goes missing in the dark, and it turns out the farm needs exactly what Dunmore and Cordelia already are.',
   lesson:
     'Copying someone else doesn’t fit. The things you are already good at are your very own ten out of ten.',
   artStyle:
-    'Soft watercolor and colored-pencil illustrations with warm lamplight glows, gentle wobbly outlines and visible paper grain, moving from a golden, busy Barn Dance to a deep blue moonlit meadow and finally to a dim, cosy, sleepy barn. Moonacre Farm has a big red barn with a weathervane, strings of round party lights, hay bales, a rocking chair, a tall round moon and a little stream with stepping stones in a meadow of silvery tall grass. Palette of barn red, honey gold, hay yellow, moonlit blue and soft cream. Granny Oona is a small, round, twinkly grandmother with silver hair in a bun with a pencil stuck through it, a patchwork cardigan and red wellies. Farmer Tibbs is a tall, bony, cheerful farmer with a ginger beard and a checked shirt. Pompadoodle is a tiny white poodle with clipped pom-poms, a pink bow and a pom-pom tail, always mid-twirl. Dunmore Haybottom is a big, shaggy, chocolate-brown donkey with a mane tuft that sticks straight up like a paintbrush, kind droopy eyes, and little “hic” bubbles that pop out whenever he is jealous; after the splash he wears a dented milk bucket for a page. Cordelia Humpkins is a tall, knobbly-kneed, honey-colored camel with one hump, striped knitted legwarmers on all four legs, and a slow, steady chewing mouth; when she dances she counts out loud in speech bubbles. The child and Granny hold up paper scorecards with big numbers. Every tumble is soft: hay, water, lights; nobody is hurt.',
+    'Soft watercolor and colored-pencil illustrations with warm lamplight glows, gentle wobbly outlines and visible paper grain, moving from a golden, busy Barn Dance to a deep blue moonlit meadow and finally to a dim, cosy, sleepy barn. Moonacre Farm has a big red barn with a weathervane, strings of round party lights, hay bales, a rocking chair, a tall round moon and a little stream with stepping stones in a meadow of silvery tall grass. Palette of barn red, honey gold, hay yellow, moonlit blue and soft cream. Granny Uppleby is a small, round, twinkly grandmother with silver hair in a bun with a pencil stuck through it, a patchwork cardigan and red wellies. Farmer Tibbs is a tall, bony, cheerful farmer with a ginger beard and a checked shirt. Pompadoodle is a tiny white poodle with clipped pom-poms, a pink bow and a pom-pom tail, always mid-twirl. Dunmore Haybottom is a big, shaggy, chocolate-brown donkey with a mane tuft that sticks straight up like a paintbrush, kind droopy eyes, and little “hic” bubbles that pop out whenever he is jealous; after the splash he wears a dented milk bucket for a page. Cordelia Humpkins is a tall, knobbly-kneed, honey-colored camel with one hump, striped knitted legwarmers on all four legs, and a slow, steady chewing mouth; when she dances she counts out loud in speech bubbles. The child and Granny hold up paper scorecards with big numbers. Every tumble is soft: hay, water, lights; nobody is hurt.',
   scenes: [
-    'Moonacre Farm on Barn Dance night: the child and Granny Oona on a hay bale holding paper scorecards, the red barn glowing with party lights under a huge moon.',
+    'Moonacre Farm on Barn Dance night: the child and Granny Uppleby on a hay bale holding paper scorecards, the red barn glowing with party lights under a huge moon.',
     'Pompadoodle the poodle mid-twirl, then curled in Farmer Tibbs’s lap with a biscuit; animals clapping; the child holding up TEN and Granny holding hers upside down.',
     'Dunmore the donkey in the doorway with straw in his tuft and “hic” bubbles popping, a stack of hay bales and lanterns he carried behind him; the child whispering to Granny.',
     'Behind the barn: Cordelia the camel in striped legwarmers trying to twirl on two legs, counting “five, six, seven, eight” in speech bubbles, wobbling; the child and Granny peeking round the corner.',

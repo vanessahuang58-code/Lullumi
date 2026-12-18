@@ -2,12 +2,12 @@ import type { PageTexts, StarterStory } from '../starter/types';
 
 /** Ages 2-3 at the simplest level. */
 const step1: PageTexts = [
-  'I am Rindsworth. Pooh!',
+  'I am Rindsworth. Phew!',
   'Stir, {name}! Hum!',
   'New cat. Psssht!',
   'WHAT is THAT?',
   'Move! Next week.',
-  'Psssht! Achoo! Pooh!',
+  'Psssht! Achoo! Phew!',
   'Sweet peas. Next week.',
   'Fewer squirts. Hmph.',
   'Tea? Hum, hum.',
@@ -22,7 +22,7 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'I am Old Rindsworth, the stinkiest cheese on Pomander Row. Pooh!',
+  'I am Old Rindsworth, the stinkiest cheese on Pomander Row. Phew!',
   'Haldor the capybara makes cheese. {name} helps stir the milk.',
   'A new neighbour moves in: Lady Nosegay, a very fancy cat.',
   'She sniffs. “WHAT is THAT?” Me, I say. Nobody hears cheese.',

@@ -24,7 +24,7 @@ const step1: PageTexts = [
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
   'Listen, {name}. Here is Tibbald, a little lamplighter hedgehog.',
-  'Tibbald counts the stars and names them. “One, Biscuit. Two, Auntie Flo!”',
+  'Tibbald counts the stars and names them. “One, Shortbreadle. Two, Auntie Fluffmilla!”',
   'He follows one star far away, and you go too.',
   'The wind is cold. You both hide in a cave.',
   'ROAR! A huge lion! “Oh, woe!” he sobs.',
@@ -35,7 +35,7 @@ const step2: PageTexts = [
   'In the morning, Tibbald goes back to the circus.',
   'Then Orlo is caught in a net for the show!',
   'Orlo roars at everyone. Tibbald curls into a ball.',
-  '“Count the stars, Tibbald,” you whisper. “One, Biscuit…”',
+  '“Count the stars, Tibbald,” you whisper. “One, Shortbreadle…”',
   'Orlo knows that voice! He lies down and holds out his paw.',
   'They waltz. The ringmaster opens the gate. “Go home, you two.”',
   'You all walk home across the soft sand.',
@@ -45,7 +45,7 @@ const step2: PageTexts = [
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
 const step3: PageTexts = [
   'Listen, {name}. Far away, under two moons, a little hedgehog lights the lamps of the Great Lantern Circus. His name is Tibbald.',
-  'Tibbald is shy, but he counts the stars out loud and names every one. “One, Biscuit. Two, Auntie Flo. Three, Mr Puddle.”',
+  'Tibbald is shy, but he counts the stars out loud and names every one. “One, Shortbreadle. Two, Auntie Fluffmilla. Three, Mr Puddle.”',
   'One night he follows a slow, wandering star out across the sand. You hold his paw. The circus gets smaller and smaller.',
   'The wind blows cold and the lamps are far away. You find a cave in a rock shaped like a sleeping cat.',
   'ROAR! Inside is a huge lion with flowers in his mane. “Oh, woe!” he sobs. “Oh, the terrible, terrible pain!”',
@@ -56,7 +56,7 @@ const step3: PageTexts = [
   'In the morning the circus finds Tibbald. “Lamps unlit!” booms Madame Brassbuckle. Tibbald waves goodbye to his big friend.',
   'Weeks later there is a new act: a lion, caught in a sticky net while he waltzed with his eyes shut. It is Orlo!',
   '“Tibbald, go in the ring with him,” booms Madame Brassbuckle. Orlo paces and roars, cross and sandy. Tibbald curls into a ball.',
-  'You lean in close. “Count the stars, Tibbald.” In a tiny voice he begins. “One, Biscuit. Two, Auntie Flo…”',
+  'You lean in close. “Count the stars, Tibbald.” In a tiny voice he begins. “One, Shortbreadle. Two, Auntie Fluffmilla…”',
   'Orlo stops. His ears go up. He knows that voice! He lies down gently and holds out the paw Tibbald made better.',
   'Then they waltz. The crowd goes quiet. Madame Brassbuckle wipes a tear. “Kindness like that remembers,” she says, and opens the gate.',
   'You walk home across the cool sand, all three of you. Orlo tucks a flower behind your ear, very carefully.',
@@ -66,8 +66,8 @@ const step3: PageTexts = [
 /** Ages 4-5 challenging, ages 6-7 harder and ages 8-9 simple. */
 const step4: PageTexts = [
   'Listen, {name}. Far away, where the sand sings and two moons rise, a little hedgehog lights the lamps of the Great Lantern Circus. His name is Tibbald Pricklemoss, and you are right beside him.',
-  'Tibbald is as shy as a snail, but he has one brave habit. He counts the stars out loud and names every one. “One, Biscuit. Two, Auntie Flo. Three, Mr Puddle.”',
-  'One night he follows a slow, wandering star he calls Dawdle, out past the caravans. You hold his paw. Behind you, the circus lamps get smaller and smaller, then they are gone.',
+  'Tibbald is as shy as a snail, but he has one brave habit. He counts the stars out loud and names every one. “One, Shortbreadle. Two, Auntie Fluffmilla. Three, Mr Puddle.”',
+  'One night he follows a slow, wandering star he calls Moseybell, out past the caravans. You hold his paw. Behind you, the circus lamps get smaller and smaller, then they are gone.',
   'The wind turns cold, and you are a long way from anywhere. So you shelter in a cave, inside a big rock shaped exactly like a sleeping cat.',
   'ROAR! In the dark sits a huge lion with desert flowers tucked into his golden mane. “Oh, woe!” he sobs. “Oh, the agony! Oh, the dreadful, dreadful pain!”',
   'Tibbald’s prickles shoot straight up. Every bit of him wants to run. But you notice something small. The lion is holding up one paw, like a question.',
@@ -77,7 +77,7 @@ const step4: PageTexts = [
   'In the morning, the circus finds Tibbald. “Lost! Lamps unlit!” booms Madame Brassbuckle, a walrus with a voice like a brass trumpet. Tibbald waves goodbye to his big golden friend.',
   'Weeks later, a poster goes up: THE FIERCEST LION IN THE DUNES! He was caught in a sticky net while he waltzed with his eyes shut. Of course he was. It is Orlo.',
   '“Tibbald, you will stand in the ring with him,” booms Madame Brassbuckle. “The crowd wants a roar!” Orlo paces, cross and sandy, and roars at everyone. Tibbald curls into a tight, prickly ball.',
-  'You lean in close to the ball. “Count the stars, Tibbald,” you whisper. Slowly, a nose comes out. In a tiny voice he begins. “One, Biscuit. Two, Auntie Flo. Three…”',
+  'You lean in close to the ball. “Count the stars, Tibbald,” you whisper. Slowly, a nose comes out. In a tiny voice he begins. “One, Shortbreadle. Two, Auntie Fluffmilla. Three…”',
   'Orlo stops. His ears go up. He knows that voice! He pads over, lies down like a big soft rug, and holds out the very paw Tibbald made better. “You helped me once. I remember,” he says.',
   'Then the lion and the hedgehog waltz, one, two, three, round the ring. The crowd goes hush. Madame Brassbuckle wipes her whiskers. “Kindness like that deserves a door,” she says, and opens the gate.',
   'So you walk home across the cool, singing sand, all three of you. At the cat-shaped rock, Tibbald lights one small lantern. Orlo tucks a flower behind your ear, very, very carefully.',
@@ -87,8 +87,8 @@ const step4: PageTexts = [
 /** Ages 6-7 challenging and ages 8-9 harder. */
 const step5: PageTexts = [
   'Listen, {name}. Far away, where the sand sings softly and two moons rise together, a little hedgehog lights the lamps of the Great Lantern Circus. His name is Tibbald Pricklemoss, and you are right there beside him.',
-  'Tibbald is as shy as a snail, but he has one brave habit. He counts the stars out loud and gives every single one a name. “One, Biscuit. Two, Auntie Flo. Three, Mr Puddle.”',
-  'One night he follows a slow, wandering star he calls Dawdle, out past the striped caravans. You hold his paw. Behind you, the circus lamps get smaller, and smaller, and then they are gone.',
+  'Tibbald is as shy as a snail, but he has one brave habit. He counts the stars out loud and gives every single one a name. “One, Shortbreadle. Two, Auntie Fluffmilla. Three, Mr Puddle.”',
+  'One night he follows a slow, wandering star he calls Moseybell, out past the striped caravans. You hold his paw. Behind you, the circus lamps get smaller, and smaller, and then they are gone.',
   'The wind turns cold, and you are a long way from anywhere at all. So you shelter in a cave, tucked inside a big rock shaped exactly like a sleeping cat, ears and all.',
   'ROAR! In the dark sits an enormous lion with little desert flowers tucked into his golden mane. “Oh, woe!” he sobs, very grandly. “Oh, the agony! Oh, the dreadful, dreadful, DREADFUL pain!”',
   'Tibbald’s prickles shoot straight up, every one. All of him wants to run. But you notice something small, the way the smallest ones often do. The lion is holding up one paw, like a question.',
@@ -98,7 +98,7 @@ const step5: PageTexts = [
   'In the morning, the circus finds Tibbald. “Lost! Lamps unlit!” booms Madame Brassbuckle, a walrus ringmaster with a voice like a brass trumpet. Tibbald waves goodbye to his big golden friend, and you wave too.',
   'Weeks later, a poster goes up: THE FIERCEST LION IN THE DUNES! He was caught in a sticky net while he waltzed with his eyes shut. Of course he was. It is Orlo, and he is not happy.',
   '“Tibbald, you will stand in the ring with him,” booms Madame Brassbuckle. “The crowd wants a ROAR!” Orlo paces, cross and sandy, no flowers left, and roars at everyone. Tibbald curls into a tight, trembling ball.',
-  'You lean in close to the prickly ball. “Count the stars, Tibbald,” you whisper. “Just like always.” Slowly, a small nose peeps out. In a tiny voice he begins. “One, Biscuit. Two, Auntie Flo. Three…”',
+  'You lean in close to the prickly ball. “Count the stars, Tibbald,” you whisper. “Just like always.” Slowly, a small nose peeps out. In a tiny voice he begins. “One, Shortbreadle. Two, Auntie Fluffmilla. Three…”',
   'Orlo stops in the middle of a roar. His ears go up. He knows that voice! He pads over, lies down like a great soft rug, and holds out the very paw Tibbald mended. “You helped me once,” he says. “I remember.”',
   'Then the lion and the hedgehog waltz, one, two, three, all the way round the ring. The whole crowd goes hush. Madame Brassbuckle wipes her whiskers. “Kindness like that deserves an open door,” she says, and opens the gate.',
   'So you walk home together across the cool, singing sand, all three of you, under the two moons. At the cat-shaped rock, Tibbald lights one small lantern. Orlo tucks a flower behind your ear, very, very carefully.',
@@ -108,8 +108,8 @@ const step5: PageTexts = [
 /** Ages 8-9 at the most challenging level. */
 const step6: PageTexts = [
   'Listen, {name}. Far, far away, where the sand sings softly in the wind and two round moons rise together, a little hedgehog lights the lamps of the Great Lantern Circus. His name is Tibbald Pricklemoss, and you are right there beside him, holding the ladder.',
-  'Tibbald is as shy as a snail in its shell, but he has one brave, beautiful habit. He counts the stars out loud and gives every single one a name. “One, Biscuit. Two, Auntie Flo. Three, Mr Puddle. Four, Very Small Steve.”',
-  'One night he follows a slow, wandering star he calls Dawdle, out past the striped caravans and over the first dune. You hold his paw. Behind you, the circus lamps grow smaller, and smaller, until they are gone like blown-out candles.',
+  'Tibbald is as shy as a snail in its shell, but he has one brave, beautiful habit. He counts the stars out loud and gives every single one a name. “One, Shortbreadle. Two, Auntie Fluffmilla. Three, Mr Puddle. Four, Very Small Smidgen.”',
+  'One night he follows a slow, wandering star he calls Moseybell, out past the striped caravans and over the first dune. You hold his paw. Behind you, the circus lamps grow smaller, and smaller, until they are gone like blown-out candles.',
   'The wind turns cold, and you are a long, long way from anywhere at all. So you shelter in a cave, tucked inside a huge rock shaped exactly like a sleeping cat, with two pointy ears against the sky.',
   'ROAR! In the shadows sits an enormous lion with little pink desert flowers tucked all through his golden mane. “Oh, woe!” he sobs, very grandly, to nobody. “Oh, the agony! Oh, the dreadful, DREADFUL pain! Will no one weep for Orlo?”',
   'Tibbald’s prickles shoot straight up, every last one. All of him wants to run back into the night. But you notice something small, the way the smallest ones so often do. The lion is holding up one paw, like a question nobody has answered.',
@@ -119,7 +119,7 @@ const step6: PageTexts = [
   'In the morning, the circus finds Tibbald. “Lost! Lamps unlit! Disgraceful!” booms Madame Brassbuckle, a walrus ringmaster with a voice like a brass trumpet and a coat with forty buttons. Tibbald waves goodbye to his big golden friend, and you wave too.',
   'Weeks later, a poster goes up on every caravan: THE FIERCEST LION IN THE DUNES! He was caught in a sticky net while he waltzed with his eyes shut. Of course he was. It is Orlo, and he is not at all happy about it.',
   '“Tibbald, you will stand in the ring with him tonight,” booms Madame Brassbuckle. “The crowd wants a ROAR!” Orlo paces, cross and sandy, with no flowers left in his mane, and roars at everyone. Tibbald curls into a tight, trembling ball.',
-  'You lean in close to the prickly ball, in front of the whole hushed crowd. “Count the stars, Tibbald,” you whisper. “Just like always.” Slowly, a small black nose peeps out. In a tiny voice he begins. “One, Biscuit. Two, Auntie Flo. Three…”',
+  'You lean in close to the prickly ball, in front of the whole hushed crowd. “Count the stars, Tibbald,” you whisper. “Just like always.” Slowly, a small black nose peeps out. In a tiny voice he begins. “One, Shortbreadle. Two, Auntie Fluffmilla. Three…”',
   'Orlo stops right in the middle of a roar. His ears go up. He knows that voice! He pads across the ring, lies down like a great soft rug, and holds out the very paw Tibbald mended. “You helped me once, little friend,” he says. “I remember.”',
   'Then the lion and the hedgehog waltz, one, two, three, all the way round the ring, and Orlo keeps his eyes wide open. The crowd goes hush. Madame Brassbuckle wipes her whiskers. “Kindness like that deserves an open door,” she says, and opens the gate.',
   'So you walk home together across the cool, singing sand, all three of you, under the two moons. At the cat-shaped rock, Tibbald lights one small lantern. Orlo finds a pink flower and tucks it behind your ear, very, very carefully.',
@@ -138,11 +138,11 @@ export default {
     'A shy hedgehog lamplighter who names every star, a very dramatic lion who waltzes with his eyes shut, and one cactus that should not have been there. {name} notices the paw, and much later, remembers the voice.',
   lesson: 'A kindness you give is never lost: a true friend remembers it.',
   artStyle:
-    'Soft, glowing gouache and chalk pastel on warm paper, a night-desert lullaby: deep indigo and violet skies, dunes in apricot and rose, two moons (one peach, one silver) always together, and stars with tiny handwritten name tags drifting beside them (Biscuit, Auntie Flo, Mr Puddle, Very Small Steve). Lantern light is a warm honey glow on every face. Tibbald Pricklemoss is a small round hedgehog with rust-brown prickles, a cream face, a patched sky-blue waistcoat and a little brass lantern on a strap across his back; he carries a tiny folding ladder. Orlo Goldenhush is an enormous, soft-faced lion with a huge golden mane tucked full of small pink desert flowers, big expressive eyebrows and a theatrical way of flinging his paws; when he waltzes his eyes are closed and his expression blissful. Madame Brassbuckle is a large walrus ringmaster in a scarlet coat with forty brass buttons, holding a brass speaking trumpet, with droopy whiskers. The Great Lantern Circus is a ring of striped caravans hung with paper lanterns. The cave is inside a big rock shaped like a sleeping cat with two pointy ears. The child appears in every scene, small and brave, holding the lantern or the ladder.',
+    'Soft, glowing gouache and chalk pastel on warm paper, a night-desert lullaby: deep indigo and violet skies, dunes in apricot and rose, two moons (one peach, one silver) always together, and stars with tiny handwritten name tags drifting beside them (Shortbreadle, Auntie Fluffmilla, Mr Puddle, Very Small Smidgen). Lantern light is a warm honey glow on every face. Tibbald Pricklemoss is a small round hedgehog with rust-brown prickles, a cream face, a patched sky-blue waistcoat and a little brass lantern on a strap across his back; he carries a tiny folding ladder. Orlo Goldenhush is an enormous, soft-faced lion with a huge golden mane tucked full of small pink desert flowers, big expressive eyebrows and a theatrical way of flinging his paws; when he waltzes his eyes are closed and his expression blissful. Madame Brassbuckle is a large walrus ringmaster in a scarlet coat with forty brass buttons, holding a brass speaking trumpet, with droopy whiskers. The Great Lantern Circus is a ring of striped caravans hung with paper lanterns. The cave is inside a big rock shaped like a sleeping cat with two pointy ears. The child appears in every scene, small and brave, holding the lantern or the ladder.',
   scenes: [
     'Night dunes under two moons; Tibbald on his tiny ladder lighting a paper lantern at the circus caravans, the child holding the ladder steady.',
-    'Tibbald pointing up at stars wearing little name tags (Biscuit, Auntie Flo, Mr Puddle), mouth open mid-count; the child looking up beside him.',
-    'Tibbald and the child walking hand in paw over a dune after one slow drifting star labeled Dawdle; the circus lamps tiny behind them.',
+    'Tibbald pointing up at stars wearing little name tags (Shortbreadle, Auntie Fluffmilla, Mr Puddle), mouth open mid-count; the child looking up beside him.',
+    'Tibbald and the child walking hand in paw over a dune after one slow drifting star labeled Moseybell; the circus lamps tiny behind them.',
     'A huge rock shaped like a sleeping cat with pointy ears; the child and Tibbald slipping into the cave mouth out of the wind.',
     'Inside the cave: an enormous lion with pink flowers in his mane, paw to forehead, sobbing grandly; Tibbald’s prickles standing straight up.',
     'Close on the lion holding up one big paw like a question; the child pointing at it, Tibbald peeking from behind the child.',

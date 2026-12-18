@@ -96,7 +96,7 @@ export default {
     ],
     props: ['rain'],
   },
-  'old-cosimo-hollowmane-can-only-go-mew': {
+  'old-leopoldo-hollowmane-can-only-go-mew': {
     sky: 'dusk',
     ground: 'dunes',
     moon: [460, 120, 40],
@@ -134,7 +134,7 @@ export default {
     ],
     props: ['bubbles'],
   },
-  'old-ewart-heatherpatch-swaps-his-sheep-for-the-sea': {
+  'old-angus-heatherpatch-swaps-his-sheep-for-the-sea': {
     sky: 'sunset',
     ground: 'sea',
     moon: [480, 110, 26],

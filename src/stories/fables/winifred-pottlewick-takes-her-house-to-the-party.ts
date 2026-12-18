@@ -47,12 +47,12 @@ const step2: PageTexts = [
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
 const step3: PageTexts = [
   'Long, long ago, tortoises had no shells. Winifred Pottlewick lived in a round cottage. Knock, knock! Who’s at home? ME!',
-  'Every morning Winifred waves hello to her kettle, Gerald, and her squishy armchair, Lady Plumpcushion. (Wave hello!)',
+  'Every morning Winifred waves hello to her kettle, Hisswhistle, and her squishy armchair, Lady Plumpcushion. (Wave hello!)',
   'On her porch hangs Twizzle, a sleepy chrysalis. It wiggles. “When you hatch, I’ll be right here,” Winifred promises.',
   'Then a cloud post-bird brings a card. The Cloud Moose is having a party on Puff Peak! Everyone is invited! (Clap, clap!)',
   'Mrs. Hurryfoot the ant rushes past. “You’re staying home? With that boring lump? How DULL!” She doesn’t stop to listen.',
   'On party day, everyone marches up the cloud stairs: giraffes, ducks, a hippo with a cake. (March on the spot!)',
-  'Winifred tries to go. “Bye, Gerald! Bye, chair! Bye, rug! Bye, spoons!” Then Twizzle wiggles hard. Winifred stays.',
+  'Winifred tries to go. “Bye, Hisswhistle! Bye, chair! Bye, rug! Bye, spoons!” Then Twizzle wiggles hard. Winifred stays.',
   'Up on Puff Peak, Big Cosgrove the Cloud Moose counts his guests. (Count along!) Everyone is here. Except one.',
   '{name} hands the Moose Winifred’s card: Sorry! There’s no place like home. “No place like HOME?” A thundercloud rumbles.',
   'Down the cloud stairs stomps the grumpy Moose, with {name} hurrying behind. (Stomp, stomp, stomp!)',
@@ -69,12 +69,12 @@ const step3: PageTexts = [
 /** Ages 4-5 challenging, ages 6-7 harder and ages 8-9 simple. */
 const step4: PageTexts = [
   'Long, long ago, tortoises had no shells at all. Winifred Pottlewick lived in a little round cottage on Dumpling Hill. (Knock on your knees!) Knock, knock! Who’s at home? ME!',
-  'Winifred loves her home. Every morning she waves hello to her kettle, Gerald, her squishy armchair, Lady Plumpcushion, and her wobbly rug, who has no name yet. (Wave hello!)',
+  'Winifred loves her home. Every morning she waves hello to her kettle, Hisswhistle, her squishy armchair, Lady Plumpcushion, and her wobbly rug, who has no name yet. (Wave hello!)',
   'On her porch hangs Twizzle, a sleepy brown chrysalis. Sometimes it wiggles. “When you hatch, I’ll be right here,” Winifred promises. “Tortoise promise.”',
   'Then a puffy post-bird brings a card. Big Cosgrove, the Cloud Moose who keeps the weather, is having a Cloud-Warming Party on Puff Peak! Everyone is invited! (Clap, clap, clap!)',
   'Mrs. Hurryfoot the ant rushes past, carrying three crumbs. “You’re staying home? With that boring lump? How DULL!” She never stops long enough to listen to an answer.',
   'On party day, everyone marches up the cloud stairs: tall giraffes, quacking ducks, a hippo with a wobbly jelly. (March on the spot!) Up, up, up they go.',
-  'Winifred really does try to go. “Bye, Gerald! Bye, Lady Plumpcushion! Bye, rug! Bye, spoons! Bye, each sock!” By then, Twizzle is wiggling hard. Winifred stays.',
+  'Winifred really does try to go. “Bye, Hisswhistle! Bye, Lady Plumpcushion! Bye, rug! Bye, spoons! Bye, each sock!” By then, Twizzle is wiggling hard. Winifred stays.',
   'Up on Puff Peak, the Moose counts his guests. (Count along! One, two, three…) Everyone is here. Except one. A grumpy little cloud snags on his antler and starts to drizzle on him.',
   '{name} hands the Moose Winifred’s card. It says: Sorry! There’s no place like home. “No place like HOME?” booms the Moose. “My party is the best place!” His cloud rumbles.',
   'Down the cloud stairs stomps the dripping Moose, with {name} hurrying behind. (Stomp, stomp, stomp!) Down, down, down to Dumpling Hill.',
@@ -91,12 +91,12 @@ const step4: PageTexts = [
 /** Ages 6-7 challenging and ages 8-9 harder. */
 const step5: PageTexts = [
   'Long, long ago, tortoises had no shells at all. Winifred Pottlewick, a small, slow, very cosy tortoise, lived in a round cottage on Dumpling Hill. (Knock on your knees!) Knock, knock! Who’s at home? ME!',
-  'Winifred loves her home. Every morning she waves hello to her kettle, Gerald, her squishy armchair, Lady Plumpcushion, and her wobbly rug, who doesn’t have a name yet because she can’t decide. (Wave hello!)',
+  'Winifred loves her home. Every morning she waves hello to her kettle, Hisswhistle, her squishy armchair, Lady Plumpcushion, and her wobbly rug, who doesn’t have a name yet because she can’t decide. (Wave hello!)',
   'On her porch hangs Twizzle, a sleepy brown chrysalis, swinging gently in the breeze. Sometimes it wiggles. “When you hatch, I’ll be right here,” Winifred promises. “Tortoise promise. Those are the slow, strong kind.”',
   'Then a puffy post-bird brings a card. Big Cosgrove, the Cloud Moose who keeps the weather, is having a Cloud-Warming Party on Puff Peak, in his brand-new cloud house! Everyone is invited! (Clap, clap, clap!)',
   'Mrs. Hurryfoot the ant rushes past, carrying three crumbs and a list. “You’re staying home? With that boring lump that just hangs there? How DULL!” She never stops long enough to hear an answer.',
   'On party day, everyone marches up the cloud stairs: tall giraffes, quacking ducks, a hippo carrying a very wobbly jelly. (March on the spot!) Up, up, up they go, singing all the way.',
-  'Winifred really does try to go. “Bye, Gerald! Bye, Lady Plumpcushion! Bye, rug! Bye, spoons! Bye, each sock, one at a time!” By the time she gets to the door, Twizzle is wiggling hard. Winifred stays.',
+  'Winifred really does try to go. “Bye, Hisswhistle! Bye, Lady Plumpcushion! Bye, rug! Bye, spoons! Bye, each sock, one at a time!” By the time she gets to the door, Twizzle is wiggling hard. Winifred stays.',
   'Up on Puff Peak, the Moose counts his guests. (Count along! One, two, three…) Everyone is here. Except one. A grumpy little cloud snags on his antler and starts to drizzle on him. “I don’t mind,” he says. He minds.',
   '{name} hands the Moose Winifred’s card. It says: Sorry! There’s no place like home. “No place like HOME?” booms the Moose. “My party is the best place in the whole sky!” His cloud goes dark and rumbles.',
   'Rain drips off the end of the Moose’s nose. Down the cloud stairs stomps the Moose, and {name} hurries behind. (Stomp, stomp, stomp!) Down, down, down they go, all the way to Dumpling Hill.',
@@ -107,18 +107,18 @@ const step5: PageTexts = [
   'He pops the roof on Winifred’s back. It fits perfectly, as if it was always meant to be there. Winifred peeks out and smiles. (Knock on your knees!) Knock, knock! Who’s at home? ME!',
   '{name} cheers. “Now you can go to the party AND be at home!” So up the cloud stairs they go, very, very slowly, one step at a time. Everybody waits for her. Even Mrs. Hurryfoot.',
   'At the second Cloud-Warming Party, everybody dances. Twizzle rides on Winifred’s new shell. Mrs. Hurryfoot slows right down and sways. The Moose’s cloud rains confetti instead of rain. (Wiggle and dance!)',
-  'And that is why tortoises carry their homes on their backs. Whenever Winifred gets tired, she tucks herself inside, with a tiny Gerald. Home, sweet home. (Give yourself a hug!) Knock, knock! Who’s at home? ME!',
+  'And that is why tortoises carry their homes on their backs. Whenever Winifred gets tired, she tucks herself inside, with a tiny Hisswhistle. Home, sweet home. (Give yourself a hug!) Knock, knock! Who’s at home? ME!',
 ];
 
 /** Ages 8-9 at the most challenging level. */
 const step6: PageTexts = [
   'Long, long ago, tortoises had no shells at all. Winifred Pottlewick, a small, slow, very cosy tortoise, lived in a round cottage with a green domed roof on Dumpling Hill. (Knock on your knees!) Knock, knock! Who’s at home? ME!',
-  'Winifred loves her home more than anything. Every morning she waves hello to her kettle, Gerald, her squishy armchair, Lady Plumpcushion, and her wobbly rug, who doesn’t have a name yet because she simply can’t decide. (Wave hello!)',
+  'Winifred loves her home more than anything. Every morning she waves hello to her kettle, Hisswhistle, her squishy armchair, Lady Plumpcushion, and her wobbly rug, who doesn’t have a name yet because she simply can’t decide. (Wave hello!)',
   'On her porch hangs Twizzle, a sleepy brown chrysalis, swinging gently in the breeze. Sometimes it wiggles. “When you hatch, I’ll be right here,” Winifred promises. “Tortoise promise. Those are the slow, strong kind that never break.”',
   'Then a puffy post-bird drops off a card. Big Cosgrove, the Cloud Moose who keeps the weather, is having a Cloud-Warming Party on Puff Peak, in his brand-new house made of cloud! Everyone is invited! (Clap, clap, clap!)',
   'Mrs. Hurryfoot the ant rushes past, carrying three crumbs and a very long list. “You’re staying home? With that boring lump that just hangs there all day? How DULL!” She never stops long enough to hear an answer.',
   'On party day, everyone marches up the cloud stairs: tall giraffes, quacking ducks, a hedgehog in party shoes and a hippo carrying a very wobbly jelly. (March on the spot!) Up, up, up they go, singing all the way.',
-  'Winifred really does try to go. “Bye, Gerald! Bye, Lady Plumpcushion! Bye, rug! Bye, spoons! Bye, each sock, one at a time!” By the time she finally reaches the door, Twizzle is wiggling hard. Winifred stays.',
+  'Winifred really does try to go. “Bye, Hisswhistle! Bye, Lady Plumpcushion! Bye, rug! Bye, spoons! Bye, each sock, one at a time!” By the time she finally reaches the door, Twizzle is wiggling hard. Winifred stays.',
   'Up on Puff Peak, the Moose counts his guests. (Count along! One, two, three…) Everyone is here. Except one. A grumpy little cloud snags on his antler and starts to drizzle on his head. “I don’t mind,” he says. He minds very much.',
   '{name} hands the Moose Winifred’s card. It says: Sorry! There’s no place like home. “No place like HOME?” booms the Moose. “My party is the best place in the whole entire sky!” The cloud on his antler goes dark and rumbles.',
   'Rain drips off the end of the Moose’s long nose. Down the cloud stairs stomps the Moose, and {name} hurries behind. (Stomp, stomp, stomp!) Down, down, down they go, all the way to the little round cottage on Dumpling Hill.',
@@ -129,7 +129,7 @@ const step6: PageTexts = [
   'He pops the roof on Winifred’s back. It fits perfectly, snug as a hug, as if it was always meant to be there. Winifred peeks out and smiles her slow smile. (Knock on your knees!) Knock, knock! Who’s at home? ME!',
   '{name} cheers. “Now you can go to the party AND be at home!” So up the cloud stairs they go, very, very slowly, one step at a time. Everybody waits for her, and nobody minds. Not even Mrs. Hurryfoot.',
   'At the second Cloud-Warming Party, everybody dances. Twizzle rides on Winifred’s new shell. Mrs. Hurryfoot slows right down and sways. And the cloud on the Moose’s antler rains confetti instead of rain. (Wiggle and dance!)',
-  'And that is why tortoises carry their homes on their backs. Whenever Winifred gets tired, she tucks herself inside, with a tiny Gerald, and she is home. Home, sweet home. (Give yourself a hug!) Knock, knock! Who’s at home? ME!',
+  'And that is why tortoises carry their homes on their backs. Whenever Winifred gets tired, she tucks herself inside, with a tiny Hisswhistle, and she is home. Home, sweet home. (Give yourself a hug!) Knock, knock! Who’s at home? ME!',
 ];
 
 export default {
@@ -148,10 +148,10 @@ export default {
   lesson:
     'There’s no place like home, and it’s fine to love yours. And never call someone dull: they might be getting ready to fly.',
   artStyle:
-    'Joyful, chunky soft-clay (plasticine) models photographed in warm daylight, with visible thumbprints and little clay crumbs, so everything looks squishy and touchable; the cloud stairs and cloud house are cotton-wool fluffy. Palette: mint green, butter yellow, marmalade orange, sky blue and soft lilac. Dumpling Hill is a round green hill with one little round cottage with a green domed roof, a round red door and a porch where a brown chrysalis hangs from a hook. Winifred Pottlewick is a small olive-green tortoise with NO shell at the start (just a round, soft, freckled body), a lilac knitted cardigan with mismatched buttons and kind, slow-blinking eyes; from page 15 her shell is the cottage’s green domed roof, with its little chimney still on top. Big Cosgrove the Cloud Moose is enormous and shaggy, sky-blue-grey, with wide flat antlers that always have a small cloud snagged on the left one; the cloud is fluffy white when he is happy, grey and drizzling when he is grumpy, and rains confetti at the end. Mrs. Hurryfoot is a tiny red ant who is always mid-run, carrying three crumbs and a long list. Twizzle is a brown chrysalis, then a marmalade-orange butterfly with round spots. Gerald is a dented copper kettle with a face; Lady Plumpcushion is a squishy pink armchair.',
+    'Joyful, chunky soft-clay (plasticine) models photographed in warm daylight, with visible thumbprints and little clay crumbs, so everything looks squishy and touchable; the cloud stairs and cloud house are cotton-wool fluffy. Palette: mint green, butter yellow, marmalade orange, sky blue and soft lilac. Dumpling Hill is a round green hill with one little round cottage with a green domed roof, a round red door and a porch where a brown chrysalis hangs from a hook. Winifred Pottlewick is a small olive-green tortoise with NO shell at the start (just a round, soft, freckled body), a lilac knitted cardigan with mismatched buttons and kind, slow-blinking eyes; from page 15 her shell is the cottage’s green domed roof, with its little chimney still on top. Big Cosgrove the Cloud Moose is enormous and shaggy, sky-blue-grey, with wide flat antlers that always have a small cloud snagged on the left one; the cloud is fluffy white when he is happy, grey and drizzling when he is grumpy, and rains confetti at the end. Mrs. Hurryfoot is a tiny red ant who is always mid-run, carrying three crumbs and a long list. Twizzle is a brown chrysalis, then a marmalade-orange butterfly with round spots. Hisswhistle is a dented copper kettle with a face; Lady Plumpcushion is a squishy pink armchair.',
   scenes: [
     'Dumpling Hill long ago: Winifred, a shell-less tortoise in a lilac cardigan, at the round red door of her domed cottage, knocking; the child waving from the path.',
-    'Inside the cottage: Winifred waving hello to Gerald the kettle, Lady Plumpcushion the armchair and the nameless wobbly rug.',
+    'Inside the cottage: Winifred waving hello to Hisswhistle the kettle, Lady Plumpcushion the armchair and the nameless wobbly rug.',
     'The porch: Twizzle the brown chrysalis swinging on its hook; Winifred making a tortoise promise.',
     'A puffy post-bird dropping a cloud-shaped invitation; Winifred reading it; the child clapping.',
     'Mrs. Hurryfoot the ant rushing past with three crumbs and a list, pointing at the chrysalis and calling it dull.',
@@ -167,7 +167,7 @@ export default {
     'Winifred with the domed roof on her back as a shell, chimney and all, peeking out and smiling.',
     'Everyone waiting patiently on the cloud stairs while Winifred climbs slowly, one step at a time; the child cheering.',
     'The second Cloud-Warming Party: everyone dancing, the butterfly riding on Winifred’s shell, the ant swaying, confetti raining from the antler cloud.',
-    'Winifred tucked cosily inside her shell with a tiny Gerald the kettle, the child giving a big hug, the Moose pretending not to smile.',
+    'Winifred tucked cosily inside her shell with a tiny Hisswhistle the kettle, the child giving a big hug, the Moose pretending not to smile.',
   ],
   text: {
     '2-3': { simple: step1, harder: step2, challenging: step3 },

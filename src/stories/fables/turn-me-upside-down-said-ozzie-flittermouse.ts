@@ -63,13 +63,13 @@ const step3: PageTexts = [
   'The weasels read their signs. NO BIRDS. NO MICE. “There’s no rule about bats,” says Edwina. “None at all,” says Fairfax.',
   'Edwina draws Ozzie a proper map. Fairfax offers a cheese crumb. “Bats don’t eat cheese.” “Then you’re my favourite visitor!”',
   '“Now turn the book the RIGHT way up, {name}! My map is the right way up too!” Off Ozzie flies, straight home.',
-  'Ozzie hangs upside down in Echo Cave in his stripy socks. “Thanks, {name}. Bats sleep all day. Shh… good morning.”',
+  'Ozzie hangs upside down in Shushmurmur Cave in his stripy socks. “Thanks, {name}. Bats sleep all day. Shh… good morning.”',
 ];
 
 /** Ages 4-5 challenging, ages 6-7 harder and ages 8-9 simple. */
 const step4: PageTexts = [
   '“Hello, {name}! Up here. Well, down here. I’m Ozzie Flittermouse, and I’m a bit upside down. Could you turn the book over, please? Ahh. Much better. You’re very good at this.”',
-  '“It’s nearly morning, so I’m flying home to Echo Cave. Bats read maps upside down, you see. Left at the big oak… or right? Hmm. Down the round hole… OOPS.”',
+  '“It’s nearly morning, so I’m flying home to Shushmurmur Cave. Bats read maps upside down, you see. Left at the big oak… or right? Hmm. Down the round hole… OOPS.”',
   'BUMP! Ozzie lands in a very clean burrow. A sign says NO BIRDS. NOT ONE FEATHER. Edwina Quickfur, in yellow rubber gloves, drops her duster. “A BIRD! AH-CHOO!”',
   '“Birds drop feathers on my clean floor! Into this parcel you go. I’m posting you over the hills!” Ozzie whispers to you, “Help, {name}! Think fast! What am I?”',
   '“A bird? Me? Look, fur! Fluffy fur! Not one single feather! I’m a mouse.” Wing over mouth: “Quick, {name}, say SQUEAK. Loudly. Very mousy.”',
@@ -84,14 +84,14 @@ const step4: PageTexts = [
   '{name} looks very closely: fur like a mouse, wings like a bird, stripy socks. “You’re a BAT!” “Yes! {name} is right! I’m a bat! Furry AND flappy!”',
   'The twins read their signs. NO BIRDS. NO MICE. “There’s no rule about bats,” says Edwina. “None at all,” says Fairfax. “And you haven’t made me sneeze once.”',
   'Edwina draws Ozzie a proper map, the right way up. Fairfax offers a cheese crumb. “Bats don’t eat cheese,” says Ozzie. “Then you’re my favourite visitor ever!”',
-  '“Now turn the book the RIGHT way up, {name}. My new map is the right way up too!” Off Ozzie flies, left at the big oak, straight to Echo Cave.',
+  '“Now turn the book the RIGHT way up, {name}. My new map is the right way up too!” Off Ozzie flies, left at the big oak, straight to Shushmurmur Cave.',
   'Ozzie hangs upside down in his cave, stripy socks on. “Thank you, {name}. Quick thinking got me out twice, and the truth got me out the third time. Shh. Bats sleep all day.”',
 ];
 
 /** Ages 6-7 challenging and ages 8-9 harder. */
 const step5: PageTexts = [
   '“Hello, {name}! Up here. Well, down here. I’m Ozzie Flittermouse, and I’m a bit upside down. Could you turn the book over, please? Ahh. Much better. You are extremely good at this.”',
-  '“It’s nearly morning, so I’m flying home to Echo Cave. Bats read maps upside down, you see. Left at the big oak… or was it right? Down the round hole… Hmm. That hole looks very round. OOPS.”',
+  '“It’s nearly morning, so I’m flying home to Shushmurmur Cave. Bats read maps upside down, you see. Left at the big oak… or was it right? Down the round hole… Hmm. That hole looks very round. OOPS.”',
   'BUMP! Ozzie lands in a spotless burrow. A sign says NO BIRDS. NOT ONE FEATHER. Edwina Quickfur, a weasel in yellow rubber gloves, drops her dandelion duster. “A BIRD! In my clean house! AH-CHOO!”',
   '“Birds drop feathers on my lovely floor, and feathers make me sneeze! Into this parcel you go. I’m posting you over the hills!” Ozzie whispers, “Help, {name}! Think fast! What am I?”',
   '“A bird? Me? Look at this fur! Fluffy fur! Not one single feather! I’m a mouse.” Wing over mouth: “Quick, {name}, say SQUEAK. Loudly. As mousy as you can.”',
@@ -106,14 +106,14 @@ const step5: PageTexts = [
   '{name} looks very closely: fur like a mouse, wings like a bird, stripy socks like nobody else. “You’re a BAT!” “Yes! {name} is right! I’m a bat! Furry AND flappy. Both at once!”',
   'The twins read their signs. NO BIRDS. NO MICE. “There’s no rule about bats,” says Edwina slowly. “None at all,” says Fairfax. “And you haven’t made me sneeze once,” says Edwina.',
   'Edwina draws Ozzie a proper map, the right way up. Fairfax offers him a cheese crumb. “Bats don’t eat cheese,” says Ozzie. Fairfax clutches his heart. “Then you’re my favourite visitor ever!”',
-  '“Now turn the book the RIGHT way up, {name}. My new map is the right way up too!” Off Ozzie flies, left at the big oak, over the stream, and straight into Echo Cave.',
+  '“Now turn the book the RIGHT way up, {name}. My new map is the right way up too!” Off Ozzie flies, left at the big oak, over the stream, and straight into Shushmurmur Cave.',
   'Ozzie hangs upside down in his cave, stripy socks on. “Thank you, {name}. Quick thinking got me out of two tight spots, and the truth got me out of the third. Shh now. Bats sleep all day.”',
 ];
 
 /** Ages 8-9 at the most challenging level. */
 const step6: PageTexts = [
   '“Hello, {name}! Up here. Well, down here. I’m Ozzie Flittermouse, and I’m a bit upside down, as usual. Could you turn the book over, please? Ahh. Much better. You are extremely good at this. Have you practised?”',
-  '“It’s nearly morning, so I’m flying home to Echo Cave. Bats read maps upside down, you see, because we hang upside down. Left at the big oak… or was it right? Down the round hole… Hmm. That hole looks very round. OOPS.”',
+  '“It’s nearly morning, so I’m flying home to Shushmurmur Cave. Bats read maps upside down, you see, because we hang upside down. Left at the big oak… or was it right? Down the round hole… Hmm. That hole looks very round. OOPS.”',
   'BUMP! Ozzie tumbles into a spotless burrow. A sign says NO BIRDS. NOT ONE FEATHER. Edwina Quickfur, a weasel in yellow rubber gloves, drops her dandelion duster. “A BIRD! In my clean house! AH… AH… AH-CHOO!”',
   '“Birds drop feathers all over my lovely floor, and feathers make me sneeze! Into this parcel you go, and I’m posting you over the hills!” Ozzie whispers sideways, “Help, {name}! Think fast! What am I?”',
   '“A bird? Me? Have a look at this fur! Fluffy, cuddly fur! Not one single feather!” Ozzie fluffs himself up. “I’m a mouse.” Wing over mouth: “Quick, {name}, say SQUEAK. Loudly. As mousy as you possibly can.”',
@@ -128,7 +128,7 @@ const step6: PageTexts = [
   '{name} looks very closely: fur like a mouse, wings like a bird, stripy socks like nobody else at all. “You’re a BAT!” “Yes! {name} is right! I’m a bat! Furry AND flappy, both at once. We’re the only furry animals that really fly.”',
   'The twins read their signs again. NO BIRDS. NO MICE. “There’s no rule about bats,” says Edwina slowly. “None whatsoever,” says Fairfax. “And you haven’t made me sneeze once,” says Edwina, sounding almost pleased.',
   'Edwina draws Ozzie a proper map, neat and the right way up. Fairfax offers him a cheese crumb. “Thank you, but bats don’t eat cheese,” says Ozzie. Fairfax clutches his heart. “Then you are my favourite visitor ever!”',
-  '“Now turn the book the RIGHT way up, {name}, because my new map is the right way up too!” Off Ozzie flies, left at the big oak, over the stream, past the round hole (no thank you), and straight into Echo Cave.',
+  '“Now turn the book the RIGHT way up, {name}, because my new map is the right way up too!” Off Ozzie flies, left at the big oak, over the stream, past the round hole (no thank you), and straight into Shushmurmur Cave.',
   'Ozzie hangs upside down in his cave, stripy socks on, wings folded. “Thank you, {name}. Quick thinking got me out of two tight spots, and the truth got me out of the third. Shh now. Bats sleep all day. Good… morning…”',
 ];
 
@@ -162,8 +162,8 @@ export default {
     'Ozzie in the middle with labels pointing at his fur (“mouse-ish”) and wings (“bird-ish”) and a big BAT! from the reader’s side; the twins stunned.',
     'Both weasels studying their signs, scratching their heads; a blank space on each sign where “bats” is not written.',
     'Edwina drawing a neat map at a table; Fairfax holding out a cheese crumb; Ozzie politely shaking his head; Fairfax overjoyed.',
-    'The page the right way up at last; Ozzie flying past the big oak and over a stream into a cave mouth marked ECHO CAVE.',
-    'Inside Echo Cave: Ozzie hanging upside down among sleeping bats, stripy socks on, wings folded, one eye open, whispering goodnight to the reader in morning light.',
+    'The page the right way up at last; Ozzie flying past the big oak and over a stream into a cave mouth marked SHUSHMURMUR CAVE.',
+    'Inside Shushmurmur Cave: Ozzie hanging upside down among sleeping bats, stripy socks on, wings folded, one eye open, whispering goodnight to the reader in morning light.',
   ],
   text: {
     '2-3': { simple: step1, harder: step2, challenging: step3 },
@@ -200,7 +200,7 @@ export default {
         {
           icon: '🌙',
           label: 'A smiley moon',
-          line: '{name} helps add a smiley moon, right above Echo Cave.',
+          line: '{name} helps add a smiley moon, right above Shushmurmur Cave.',
         },
       ],
     },

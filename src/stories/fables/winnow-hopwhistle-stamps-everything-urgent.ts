@@ -36,7 +36,7 @@ const step2: PageTexts = [
 const step3: PageTexts = [
   '“Dear Foxes, the eagles have taken the Big Flat Rock! Please join our side and chase them off! URGENT!” Love, Winnow, Chief Hare.',
   '{name}, the hill’s postie, scoots the letter to the Fox Sisters. Winnow has stamped it URGENT eleven times. Even the envelope looks worried.',
-  '“Dear Winnow, we would gladly help you, if we did not know who you are, and who you are quarrelling with.” Love, Mimsy and Flo.',
+  '“Dear Winnow, we would gladly help you, if we did not know who you are, and who you are quarrelling with.” Love, Mumbella and Flo.',
   '“WHAT does that MEAN?” Winnow stamps the letter, a carrot, a teacup and {name}’s post bag. URGENT! URGENT! URGENT!',
   '“It means: you are hares, small and quick. They are eagles, huge and loud. Count what a quarrel would cost first.”',
   '“Dear Eagles, give us back the Big Flat Rock at once! URGENT!” Winnow does not count anything first. Not one thing.',
@@ -51,8 +51,8 @@ const step3: PageTexts = [
 /** Ages 4-5 challenging, ages 6-7 harder and ages 8-9 simple. */
 const step4: PageTexts = [
   '“Dear Fox Sisters, the eagles have taken the Big Flat Rock on top of Moonbutton Hill! Please join our side and help us chase them off! URGENT!” Love, Winnow Hopwhistle, Chief Hare.',
-  '{name}, the hill’s postie, scoots the letter round to Foxglove Steps. Winnow has stamped it URGENT eleven times. The sign on the door says: “Knock gently (Mimsy). Knock ONCE (Flo).”',
-  '“Dear Winnow, we would gladly help you (happily! says Mimsy), if we did not know who you are, and who you are quarrelling with (think! says Flo). Love, the Fernsnout Sisters.”',
+  '{name}, the hill’s postie, scoots the letter round to Foxglove Steps. Winnow has stamped it URGENT eleven times. The sign on the door says: “Knock gently (Mumbella). Knock ONCE (Flo).”',
+  '“Dear Winnow, we would gladly help you (happily! says Mumbella), if we did not know who you are, and who you are quarrelling with (think! says Flo). Love, the Fernsnout Sisters.”',
   '“WHAT does that MEAN?” writes Winnow. In a fluster, Winnow stamps the letter, a carrot, a teacup and {name}’s post bag. Then her own ear! URGENT! URGENT!',
   '“Dear Winnow, it means: you are hares, small and speedy. They are eagles, huge and loud, with a sky full of cousins. Count what a quarrel would cost before you start one.”',
   'Winnow does not count. She writes: “Dear Eagles, give us back the Big Flat Rock at once! URGENT!” Then she stamps it so hard that the table wobbles.',
@@ -67,8 +67,8 @@ const step4: PageTexts = [
 /** Ages 6-7 challenging and ages 8-9 harder. */
 const step5: PageTexts = [
   '“Dear Fox Sisters, the eagles have taken the Big Flat Rock on top of Moonbutton Hill, the warmest picnic spot in the world! Please join our side and help us chase them off! URGENT!” Love, Winnow Hopwhistle, Chief Hare.',
-  '{name}, the hill’s postie, scoots the letter round to Foxglove Steps. Winnow has stamped it URGENT eleven times, so the envelope looks very worried. The sign on the door says: “Knock gently (Mimsy). Knock ONCE (Flo).”',
-  '“Dear Winnow, we would gladly help you (happily! says Mimsy), if we did not know exactly who you are, and exactly who you are quarrelling with (think about it! says Flo). Love, the Fernsnout Sisters.”',
+  '{name}, the hill’s postie, scoots the letter round to Foxglove Steps. Winnow has stamped it URGENT eleven times, so the envelope looks very worried. The sign on the door says: “Knock gently (Mumbella). Knock ONCE (Flo).”',
+  '“Dear Winnow, we would gladly help you (happily! says Mumbella), if we did not know exactly who you are, and exactly who you are quarrelling with (think about it! says Flo). Love, the Fernsnout Sisters.”',
   '“WHAT does that MEAN?” writes Winnow, in a terrible fluster. Stamp goes the letter. Stamp goes a carrot, a teacup and {name}’s post bag. Stamp goes her own left ear! URGENT! URGENT! URGENT! The whole warren is blue with ink.',
   '“Dear Winnow, it means: you are hares, small and speedy and good at hiding. They are eagles, huge and loud, with a sky full of cousins. Count what a quarrel would cost before you start one. (Properly! says Flo.)”',
   'Winnow does not count anything. She writes: “Dear Eagles, give us back the Big Flat Rock at once! URGENT!” Then she stamps it so hard that the table wobbles and a teacup hops onto the floor.',
@@ -83,8 +83,8 @@ const step5: PageTexts = [
 /** Ages 8-9 at the most challenging level. */
 const step6: PageTexts = [
   '“Dear Fox Sisters, the eagles have taken the Big Flat Rock on top of Moonbutton Hill, the warmest picnic spot in the whole wide world! Please join our side and help us chase them off by teatime! URGENT!” Love, Winnow Hopwhistle, Chief Hare of Cloverdip Warren.',
-  '{name}, the hill’s postie, scoots the letter round to Number Two, Foxglove Steps. Winnow has stamped it URGENT eleven times, so the envelope looks terribly worried. The sign on the door says: “Knock gently (Mimsy). Knock ONCE, and wipe your feet (Flo).”',
-  '“Dear Winnow, we would gladly help you (happily! says Mimsy), if we did not know exactly who you are, and exactly who you are quarrelling with (do think about it! says Flo). With love and a little worry, the Fernsnout Sisters.”',
+  '{name}, the hill’s postie, scoots the letter round to Number Two, Foxglove Steps. Winnow has stamped it URGENT eleven times, so the envelope looks terribly worried. The sign on the door says: “Knock gently (Mumbella). Knock ONCE, and wipe your feet (Flo).”',
+  '“Dear Winnow, we would gladly help you (happily! says Mumbella), if we did not know exactly who you are, and exactly who you are quarrelling with (do think about it! says Flo). With love and a little worry, the Fernsnout Sisters.”',
   '“WHAT does that MEAN?” writes Winnow, in a terrible fluster. Stamp goes the letter. Stamp goes a carrot, a teacup and {name}’s post bag. Stamp goes her own left ear! URGENT! URGENT! URGENT! By lunchtime, the whole warren is speckled blue with ink.',
   '“Dear Winnow, it means: you are hares, small and speedy and wonderful at hiding. They are eagles, enormous and loud, with a sky full of cousins. Please count what a quarrel would cost before you start one. (Properly, on paper! says Flo.)”',
   'Winnow does not count a single thing. She writes: “Dear Eagles, give us back the Big Flat Rock at once! URGENT!” Then she stamps it so hard that the table wobbles, the ink pot burps and a teacup hops onto the floor.',
@@ -108,11 +108,11 @@ export default {
     'Winnow the hare stamps everything URGENT, even her own ear, so a squabble over a sunny rock turns into a Very Big Quarrel. Luckily {name} is the hill’s postie, and {name} thinks to turn the eagle’s letter over.',
   lesson: 'Before you start a quarrel, count what it will cost, and look for a kinder way.',
   artStyle:
-    'Two-colour-plus risograph print look with grainy ink, slightly misaligned layers and real rubber-stamp textures: cobalt blue, tomato red and sunflower yellow on warm cream paper, with letters, envelopes and signs drawn as actual paper on every spread (torn edges, postmarks, inky thumbprints). Moonbutton Hill is a round green hill with a warm, flat grey rock on top, the warren of Cloverdip at its foot, the Fernsnout cottage on a crooked stair of steps covered in foxgloves, and the eagles’ nest on a tall crag called Cragtop; a little pale moon rolls low over the hill in the evenings. Winnow Hopwhistle is a lanky, long-eared brown hare in a red waistcoat, a round rubber stamp hanging on a string round her neck, both front paws permanently smudged cobalt blue; blue URGENT marks appear on more and more things on each spread (her carrot, her teacup, her own left ear). Mimsy and Flo Fernsnout are elderly twin fox sisters with silver whiskers: Mimsy round and smiley in a yellow cardigan, Flo thin and upright in a blue cardigan with her paws folded; they always appear side by side, writing one letter with two pens. Great-Aunt Brunhilde Cragsworth is a huge, fluffy golden eagle with a loud open beak and a quill as long as a broom; her letters are giant pages with two or three enormous words. The child is the hill’s postie with a red post bag and a little blue scooter. Dry, funny and warm: nobody is ever in danger.',
+    'Two-colour-plus risograph print look with grainy ink, slightly misaligned layers and real rubber-stamp textures: cobalt blue, tomato red and sunflower yellow on warm cream paper, with letters, envelopes and signs drawn as actual paper on every spread (torn edges, postmarks, inky thumbprints). Moonbutton Hill is a round green hill with a warm, flat grey rock on top, the warren of Cloverdip at its foot, the Fernsnout cottage on a crooked stair of steps covered in foxgloves, and the eagles’ nest on a tall crag called Cragtop; a little pale moon rolls low over the hill in the evenings. Winnow Hopwhistle is a lanky, long-eared brown hare in a red waistcoat, a round rubber stamp hanging on a string round her neck, both front paws permanently smudged cobalt blue; blue URGENT marks appear on more and more things on each spread (her carrot, her teacup, her own left ear). Mumbella and Flo Fernsnout are elderly twin fox sisters with silver whiskers: Mumbella round and smiley in a yellow cardigan, Flo thin and upright in a blue cardigan with her paws folded; they always appear side by side, writing one letter with two pens. Great-Aunt Brunhilde Cragsworth is a huge, fluffy golden eagle with a loud open beak and a quill as long as a broom; her letters are giant pages with two or three enormous words. The child is the hill’s postie with a red post bag and a little blue scooter. Dry, funny and warm: nobody is ever in danger.',
   scenes: [
     'Winnow at her burrow desk, stamping URGENT on a letter over and over; blue stamp marks on the desk, her lunch and a confused beetle.',
     'The child scooting up crooked Foxglove Steps with the red post bag; the door sign in two handwritings; the envelope with eleven URGENT stamps and a worried little face drawn on it.',
-    'The foxes’ reply as a paper letter in two inks, Mimsy’s round writing and Flo’s spiky brackets; the twins peeping over it in their cardigans.',
+    'The foxes’ reply as a paper letter in two inks, Mumbella’s round writing and Flo’s spiky brackets; the twins peeping over it in their cardigans.',
     'Winnow flapping her ears in a fluster, stamping her carrot, teacup, ear and the child’s post bag; blue URGENT marks flying everywhere.',
     'A letter with a little diagram from the foxes: a small hare drawing next to a giant eagle drawing, and a list headed “What a quarrel costs”.',
     'Winnow stamping her cross letter so hard that the table bounces and a teacup hops off the edge.',

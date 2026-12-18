@@ -27,7 +27,7 @@ const step2: PageTexts = [
   'Grandma lies still like a log. Seven puppies lick her face!',
   '{name} spots the notebook. “Grandma! Trick one hundred: WHISTLE!”',
   'Grandma whistles. Seven puppies sit. “Why didn’t you do that first?”',
-  'Mrs Okafor from next door takes the puppies home.',
+  'Mrs Adebayo from next door takes the puppies home.',
   '“One good trick beats a hundred in a notebook,” says Grandma.',
   'Next time, Grandma just whistles. Sit! “I’m a cat-fox now.”',
 ];
@@ -43,7 +43,7 @@ const step3: PageTexts = [
   'The puppies love circles. “Trick fourteen: lie still like a log.” Seven puppies lick Grandma’s face. They find the biscuits too.',
   'From the treehouse, {name} spots the notebook in the grass, flapping open. “Grandma! Trick one hundred: WHISTLE and say SIT!”',
   'Grandma whistles. “SIT!” Seven muddy bottoms sit down. “Grandma, why didn’t you start with that one?” “It was at the end, love.”',
-  'Mrs Okafor from next door comes running. “So sorry! Come on, puppies.” Grandma waves, covered in grass and licks.',
+  'Mrs Adebayo from next door comes running. “So sorry! Come on, puppies.” Grandma waves, covered in grass and licks.',
   '“A cat with one good trick beats a fox with a hundred in a notebook,” says Grandma. “Maybe you need just one,” says {name}.',
   'Next Saturday, the gate is open again. Grandma does not open her notebook. She whistles. Sit! “I’m a cat-fox now.”',
 ];
@@ -59,7 +59,7 @@ const step4: PageTexts = [
   'The puppies love circles. “Trick fourteen: lie still as a log.” Grandma flops on the lawn. Seven puppies lick her face. Then they find the biscuits in pocket sixty-two.',
   'From the treehouse, {name} looks down for anything that might help. The notebook is lying in the grass, flapping open at the very last page. “Grandma! Trick one hundred: WHISTLE, then say SIT!”',
   'Grandma whistles, loud and high. “SIT!” Seven muddy bottoms sit down at once. “Grandma, why didn’t you start with that one?” “Well, love, it was at the end. I hadn’t got that far.”',
-  'Mrs Okafor from next door comes running. “So sorry! Come on, puppies, home.” Grandma waves from the lawn, covered in grass, mud and licks. One puppy runs off with her tail.',
+  'Mrs Adebayo from next door comes running. “So sorry! Come on, puppies, home.” Grandma waves from the lawn, covered in grass, mud and licks. One puppy runs off with her tail.',
   '“You know,” says Grandma, “a cat with one good trick beats a fox with a hundred in a notebook.” “Maybe you just need one,” says {name}. Grandma tears out page one hundred and keeps it.',
   'Next Saturday, the gate is open again. Grandma does not open her notebook. She just whistles. Sit! Seven bottoms sit. “Look, {name}. I’m a cat-fox now.” Lemonade in the treehouse.',
 ];
@@ -75,7 +75,7 @@ const step5: PageTexts = [
   'The puppies love circles. They join in. “Trick fourteen: lie still as a log.” Grandma flops on the lawn. Seven puppies lick her face, her ears and her glasses. Then they find the biscuits in pocket sixty-two.',
   'From the treehouse, {name} looks down for anything that might help. The notebook is lying in the grass, flapping open in the breeze, right at the very last page. “Grandma! Trick one hundred: WHISTLE, then say SIT!”',
   'Grandma puts two fingers in her mouth and whistles, loud and high. “SIT!” Seven muddy bottoms sit down at once. “Grandma, why didn’t you start with that one?” “Well, love, it was at the end. I hadn’t got that far.”',
-  'Mrs Okafor from next door comes running, very pink. “So sorry! Come on, puppies, home time.” Grandma waves from the lawn, covered in grass, mud and licks. The smallest puppy trots off proudly with her feather-duster tail.',
+  'Mrs Adebayo from next door comes running, very pink. “So sorry! Come on, puppies, home time.” Grandma waves from the lawn, covered in grass, mud and licks. The smallest puppy trots off proudly with her feather-duster tail.',
   '“You know,” says Grandma, picking a leaf out of her hair, “a cat with one good trick beats a fox with a hundred in a notebook.” “Maybe you just need one,” says {name}. Grandma tears out page one hundred and keeps it.',
   'Next Saturday, the gate is open again. Woof! Grandma does not open her notebook. She just whistles. Sit! Seven bottoms sit. “Look, {name}. I’m a cat-fox now.” They have lemonade in the treehouse to celebrate.',
 ];
@@ -91,7 +91,7 @@ const step6: PageTexts = [
   'The puppies love circles. They join in, yapping. “Trick fourteen: lie still as a log.” Grandma flops on the lawn. Seven puppies lick her face, her ears and her glasses. Then they sniff out the biscuits in pocket sixty-two.',
   'From the treehouse, {name} looks down for anything that might help. The notebook is lying in the grass, flapping open in the breeze, right at the very last page. “Grandma! Grandma! Trick one hundred: WHISTLE, then say SIT!”',
   'Grandma puts two fingers in her mouth and whistles, loud and high, like a kettle. “SIT!” Seven muddy bottoms sit down at once. “Grandma, why didn’t you start with that one?” “Well, love, it was right at the end. I hadn’t got that far.”',
-  'Mrs Okafor from next door comes running, very pink and puffed. “So sorry! Come on, puppies, home time.” Grandma waves from the lawn, covered in grass, mud and licks. The smallest puppy trots off proudly with her feather-duster tail.',
+  'Mrs Adebayo from next door comes running, very pink and puffed. “So sorry! Come on, puppies, home time.” Grandma waves from the lawn, covered in grass, mud and licks. The smallest puppy trots off proudly with her feather-duster tail.',
   '“You know,” says Grandma, picking a leaf out of her hair, “a cat with one good trick beats a fox with a hundred in a notebook.” “Maybe you just need one,” says {name}. Grandma carefully tears out page one hundred and tucks it in pocket one.',
   'Next Saturday, the gate is open again. Woof! Grandma does not even open her notebook. She just whistles. Sit! Seven bottoms sit. “Look, {name}. I’m a cat-fox now.” They have lemonade in the treehouse, and Grandma climbs up first.',
 ];
@@ -108,7 +108,7 @@ export default {
     'Grandma plays the fox, with a hundred tricks in a notebook and a feather-duster tail. {name} plays the cat, with just one. Then next door’s seven muddy puppies come tumbling in, and Grandma is still on trick three.',
   lesson: 'One good trick you really know beats a hundred you can’t choose between.',
   artStyle:
-    'Warm, scribbly back-garden picture-book art in colored pencil and crayon over loose watercolor washes, like a family sketchbook: a sunny Saturday lawn, a compost heap, an old pear tree with a wonky wooden treehouse and a rope ladder, a gap in the fence to next door. Palette of grass green, pear yellow, terracotta, sky blue and spaniel brown-and-white. Grandma is tall and bony with a big frizzy grey bun, round red glasses, wellies with odd socks, and a gardening apron covered in exactly one hundred small numbered pockets; a pink feather duster is tucked into her belt as a fox tail; she carries a fat floral notebook stuffed with lists. The child wears card cat ears and a drawn-on whisker face. The seven spaniel puppies are muddy, floppy-eared, brown-and-white, each with a different patch, and the smallest has one white ear. Mrs Okafor from next door wears a yellow cardigan and slippers.',
+    'Warm, scribbly back-garden picture-book art in colored pencil and crayon over loose watercolor washes, like a family sketchbook: a sunny Saturday lawn, a compost heap, an old pear tree with a wonky wooden treehouse and a rope ladder, a gap in the fence to next door. Palette of grass green, pear yellow, terracotta, sky blue and spaniel brown-and-white. Grandma is tall and bony with a big frizzy grey bun, round red glasses, wellies with odd socks, and a gardening apron covered in exactly one hundred small numbered pockets; a pink feather duster is tucked into her belt as a fox tail; she carries a fat floral notebook stuffed with lists. The child wears card cat ears and a drawn-on whisker face. The seven spaniel puppies are muddy, floppy-eared, brown-and-white, each with a different patch, and the smallest has one white ear. Mrs Adebayo from next door wears a yellow cardigan and slippers.',
   scenes: [
     'Grandma in her hundred-pocket apron tucking a pink feather duster into her belt as a tail; the child putting on card cat ears.',
     'Grandma proudly holding open a fat notebook titled ONE HUNDRED TRICKS; the list unspooling down the page.',
@@ -119,7 +119,7 @@ export default {
     'Grandma lying flat on the grass laughing, seven puppies licking her face and nosing biscuits out of an apron pocket.',
     'The child leaning out of the treehouse pointing at the notebook in the grass, open at TRICK 100: WHISTLE, SAY SIT.',
     'Grandma whistling with two fingers; seven puppies sitting in a perfect muddy row.',
-    'Mrs Okafor in a yellow cardigan scooping up puppies; the smallest puppy trotting away with the feather-duster tail.',
+    'Mrs Adebayo in a yellow cardigan scooping up puppies; the smallest puppy trotting away with the feather-duster tail.',
     'Grandma, covered in grass, tearing out the last page of the notebook; the child grinning.',
     'The next Saturday: Grandma whistling, seven puppies sitting; then Grandma and the child sipping lemonade in the treehouse.',
   ],

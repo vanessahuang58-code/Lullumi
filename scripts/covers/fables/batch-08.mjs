@@ -25,7 +25,7 @@ export default {
     ],
     props: ['bunting'],
   },
-  'squeep-and-bartolo-mopmane-make-a-deal': {
+  'squeep-and-bodgett-mopmane-make-a-deal': {
     sky: 'day',
     ground: 'beach',
     backdrop: [S('planet', 470, 160, 0.55, { color: '#f0e4d0', ring: true, face: false })],

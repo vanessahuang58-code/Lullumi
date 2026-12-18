@@ -29,7 +29,7 @@ const step2: PageTexts = [
   '“I’m a star!” Gordon practises in his barn. It sounds amazing!',
   'But out in the meadow, it sounds clonky. The rabbits cover their ears.',
   '“The barn walls made an echo,” says Squibble. “No note too small!”',
-  '{name} spots tiny letters on the lyre. “Professor Chirrup!”',
+  '{name} spots tiny letters on the lyre. “Professor Chirrington!”',
   'A little cricket hops up. “My lyre! Would you like lessons?”',
   'Every morning, Gordon practises outside. Plink, plunk, plink. Better!',
   'A week later, Gordon plays a real tune. Everybody claps!',
@@ -47,10 +47,10 @@ const step3: PageTexts = [
   '“I’m a superstar!” Gordon practises all night in his old barn. Every note bounces off the walls. It sounds amazing!',
   'The next day, Gordon plays for the whole meadow. Out in the open, it sounds… clonky. The rabbits cover their ears. Gordon droops.',
   'Squibble explains. “Barn walls bounce sound back. That’s an echo, and it makes music sound bigger. Out here, we hear the real you.” “No note too small!” says the team.',
-  '{name} notices tiny letters on the lyre: Professor Chirrup. Over by the fence, a little cricket is searching the grass. “My lyre!”',
-  'Gordon gives it back. Professor Chirrup smiles. “A lyre can’t make music by itself. It needs practice. Shall I teach you?”',
+  '{name} notices tiny letters on the lyre: Professor Chirrington. Over by the fence, a little cricket is searching the grass. “My lyre!”',
+  'Gordon gives it back. Professor Chirrington smiles. “A lyre can’t make music by itself. It needs practice. Shall I teach you?”',
   'Every morning, out in the open, Gordon practises. Plink, plunk, plink. Tappity taps, Mabsy fixes, Squibble listens. Slowly it gets better.',
-  'One week later, Gordon plays a small, true tune. Professor Chirrup chirps along. The whole meadow claps, and nobody covers their ears.',
+  'One week later, Gordon plays a small, true tune. Professor Chirrington chirps along. The whole meadow claps, and nobody covers their ears.',
   'Back at base, the team cheers. “Mission done! No note too small!” And far away in the meadow, a donkey is still practising.',
 ];
 
@@ -65,10 +65,10 @@ const step4: PageTexts = [
   '“I’m a superstar!” Gordon practises all night in his old barn. Every note bounces off the walls and comes back bigger. It sounds AMAZING. He invites the whole meadow to a concert.',
   'The next day, Gordon plays for everybody. Out in the open, it sounds… plinky. Clonky. The rabbits cover their ears. Gordon’s ears droop. “It was perfect in the barn!”',
   'Squibble explains. “Barn walls bounce sound back. That’s an echo, and it makes music sound bigger. Out here, we hear the real you.” The team huddles. “No note too small!”',
-  '{name} spots tiny letters on the lyre: Professor Chirrup. By the fence, a little old cricket is searching the grass with a magnifying glass. “Has anyone seen my lyre?”',
-  'Gordon gives it back, though he wishes he didn’t have to. Professor Chirrup smiles. “A lyre can’t make music by itself. It needs a player who practises. Shall I teach you?”',
+  '{name} spots tiny letters on the lyre: Professor Chirrington. By the fence, a little old cricket is searching the grass with a magnifying glass. “Has anyone seen my lyre?”',
+  'Gordon gives it back, though he wishes he didn’t have to. Professor Chirrington smiles. “A lyre can’t make music by itself. It needs a player who practises. Shall I teach you?”',
   'Every morning, out in the open, Gordon practises. Plink, plunk, plink. Tappity taps the beat, Mabsy fixes his mittens, Squibble listens. Slowly, slowly, it gets better.',
-  'One week later, Gordon plays a small, true tune, just three notes, all of them right. Professor Chirrup chirps along. The whole meadow claps, and nobody covers their ears.',
+  'One week later, Gordon plays a small, true tune, just three notes, all of them right. Professor Chirrington chirps along. The whole meadow claps, and nobody covers their ears.',
   'Back at base, the team cheers. “Mission accomplished! No note too small!” And far away in the meadow, a donkey is still practising, plink, plunk, plink.',
 ];
 
@@ -83,10 +83,10 @@ const step5: PageTexts = [
   '“I’m a superstar!” says Gordon, and he practises all night in his old wooden barn. Every note bounces off the walls and comes back bigger. It sounds AMAZING. He invites the whole meadow to a concert.',
   'The next day, Gordon plays for everybody. But out in the open, it sounds… plinky. Clonky. Wonky. The rabbits cover their ears. The crickets stop chirping. Gordon’s ears droop. “It was perfect in the barn!”',
   'Squibble explains. “Barn walls bounce sound back. That’s called an echo, and it makes music sound bigger than it is. Out here, we hear the real you.” The team huddles. “No note too small!”',
-  '{name} notices something nobody else spotted: tiny letters on the lyre that say Professor Chirrup. Over by the fence, a little old cricket is searching the grass with a magnifying glass. “Has anyone seen my lyre?”',
-  'Gordon gives it back, even though he wishes he didn’t have to. Professor Chirrup smiles. “A lyre can’t make music all by itself. It needs a player who practises. Shall I teach you?”',
+  '{name} notices something nobody else spotted: tiny letters on the lyre that say Professor Chirrington. Over by the fence, a little old cricket is searching the grass with a magnifying glass. “Has anyone seen my lyre?”',
+  'Gordon gives it back, even though he wishes he didn’t have to. Professor Chirrington smiles. “A lyre can’t make music all by itself. It needs a player who practises. Shall I teach you?”',
   'Every morning, out in the open where the truth is, Gordon practises. Plink, plunk, plink. Tappity taps the beat, Mabsy fixes his mittens, Squibble listens. Slowly, slowly, it gets better.',
-  'One week later, Gordon plays a small, true tune, just three notes, all of them right. Professor Chirrup chirps along. The whole meadow claps, and this time nobody covers their ears.',
+  'One week later, Gordon plays a small, true tune, just three notes, all of them right. Professor Chirrington chirps along. The whole meadow claps, and this time nobody covers their ears.',
   'Back at Hollow-Log Base, the team cheers. “Mission accomplished! No note too small!” And far away in Whistlewind Meadow, a donkey is still practising, plink, plunk, plink, out in the open air.',
 ];
 
@@ -101,10 +101,10 @@ const step6: PageTexts = [
   '“I’m a superstar!” says Gordon, and he practises all night in his old wooden barn. Every note bounces off the walls and comes back bigger and rounder. It sounds AMAZING. He invites the whole meadow to a grand concert.',
   'The next day, Gordon plays for everybody. But out in the open meadow, it sounds… plinky. Clonky. Wonky. The rabbits cover their ears. The crickets stop chirping. Gordon’s ears droop. “But it was perfect in the barn!”',
   'Squibble explains. “Barn walls bounce sound back to you. That’s called an echo, and it makes music sound bigger than it really is. Out here, we hear the real you.” The team huddles up. “No note too small!”',
-  '{name} notices something nobody else has spotted: tiny letters on the lyre that say Professor Chirrup. Over by the fence, a little old cricket is searching the grass with a magnifying glass. “Has anyone seen my lyre?”',
-  'Gordon gives it back, even though he really wishes he didn’t have to. Professor Chirrup smiles. “A lyre can’t make music all by itself, you know. It needs a player who practises. Shall I teach you?”',
+  '{name} notices something nobody else has spotted: tiny letters on the lyre that say Professor Chirrington. Over by the fence, a little old cricket is searching the grass with a magnifying glass. “Has anyone seen my lyre?”',
+  'Gordon gives it back, even though he really wishes he didn’t have to. Professor Chirrington smiles. “A lyre can’t make music all by itself, you know. It needs a player who practises. Shall I teach you?”',
   'Every morning, out in the open where the truth is, Gordon practises. Plink, plunk, plink. Tappity taps the beat, Mabsy fixes his mittens, and Squibble listens for wrong notes. Slowly, slowly, it gets better.',
-  'One week later, Gordon plays a small, true tune, just three notes, and every one of them is right. Professor Chirrup chirps along. The whole meadow claps, and this time nobody covers their ears at all.',
+  'One week later, Gordon plays a small, true tune, just three notes, and every one of them is right. Professor Chirrington chirps along. The whole meadow claps, and this time nobody covers their ears at all.',
   'Back at Hollow-Log Base, the team cheers. “Mission accomplished! No note too small!” And far away in Whistlewind Meadow, a donkey is still practising, plink, plunk, plink, out in the honest open air.',
 ];
 
@@ -121,7 +121,7 @@ export default {
   lesson:
     'A wonderful thing can’t do the work for you. It takes learning and practice, out where you can hear the truth.',
   artStyle:
-    'Bold, cheerful cut-paper collage with crisp shapes, sticker-like outlines and halftone dot textures, in clover green, sky blue, sunshine yellow and a bright lyre gold, with big lettered sound words (CLONK, TWANG, plinnng) and a ringed lilac planet always hanging in the sky. Hollow-Log Base is a big hollow log with a round porthole door, a flashing red alarm light and a crackly speaker. Whistlewind Meadow has clover, a wooden fence and an old red barn with wavy sound lines that bounce off its walls. The No-Note-Too-Small Squad wear matching teal neckerchiefs with a little music-note badge. Tappity is a red-crested woodpecker with a small brass tick-tock box strapped on her back; Squibble is a round grey bat with enormous pink ears; Mabsy is a stocky brown beaver with a jangly tool belt of tiny wrenches and pegs; the child carries a big pearly Listening Shell. Gordon Thistlebray is a tall, long-faced grey donkey with a tuft of hair on his head that sticks up like a paintbrush, droopy ears that go up when he’s proud, and a purple thistle often hanging from his mouth; later he wears blue hoof mittens with tiny pickers. Professor Chirrup is a tiny old green cricket with a long white moustache-like pair of feelers and a magnifying glass.',
+    'Bold, cheerful cut-paper collage with crisp shapes, sticker-like outlines and halftone dot textures, in clover green, sky blue, sunshine yellow and a bright lyre gold, with big lettered sound words (CLONK, TWANG, plinnng) and a ringed lilac planet always hanging in the sky. Hollow-Log Base is a big hollow log with a round porthole door, a flashing red alarm light and a crackly speaker. Whistlewind Meadow has clover, a wooden fence and an old red barn with wavy sound lines that bounce off its walls. The No-Note-Too-Small Squad wear matching teal neckerchiefs with a little music-note badge. Tappity is a red-crested woodpecker with a small brass tick-tock box strapped on her back; Squibble is a round grey bat with enormous pink ears; Mabsy is a stocky brown beaver with a jangly tool belt of tiny wrenches and pegs; the child carries a big pearly Listening Shell. Gordon Thistlebray is a tall, long-faced grey donkey with a tuft of hair on his head that sticks up like a paintbrush, droopy ears that go up when he’s proud, and a purple thistle often hanging from his mouth; later he wears blue hoof mittens with tiny pickers. Professor Chirrington is a tiny old green cricket with a long white moustache-like pair of feelers and a magnifying glass.',
   scenes: [
     'Hollow-Log Base under a ringed planet: the red alarm flashing, the speaker crackling, the team leaping up.',
     'Roll call line-up: the child with the Listening Shell, Tappity with her tick-tock backpack, Squibble with huge ears, Mabsy with her tool belt.',
@@ -133,9 +133,9 @@ export default {
     'The open-air concert: rabbits covering their ears, a hedgehog asleep, Gordon’s ears drooping.',
     'Squibble drawing a picture of sound bouncing off barn walls; the team in a huddle, paws in.',
     'The child pointing at tiny letters on the lyre; a little cricket with a magnifying glass by the fence.',
-    'Gordon handing back the lyre; Professor Chirrup beaming and holding out a feeler to shake hooves.',
+    'Gordon handing back the lyre; Professor Chirrington beaming and holding out a feeler to shake hooves.',
     'Morning practice by the fence: Gordon plinking, Tappity tapping, Mabsy adjusting mittens, Squibble listening.',
-    'Gordon playing three true notes, Professor Chirrup chirping along, the meadow clapping.',
+    'Gordon playing three true notes, Professor Chirrington chirping along, the meadow clapping.',
     'The team cheering at Hollow-Log Base; far off in the meadow, a tiny donkey still practising.',
   ],
   text: {

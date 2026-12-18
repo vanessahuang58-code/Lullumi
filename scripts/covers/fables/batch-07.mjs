@@ -779,7 +779,7 @@ export default {
     ],
     props: ['leaves'],
   },
-  'sneddon-slinkwell-is-definitely-a-dumpling': {
+  'sneddon-slyfoot-is-definitely-a-dumpling': {
     sky: 'warm',
     ground: 'room',
     wall: { windowAt: [470, 210] },

@@ -38,7 +38,7 @@ const step2: PageTexts = [
   'My tummy rumbles. My list is longer than the lane.',
   '{name} asks, “What can you do right now?” The gate wobbles.',
   'Step 10: Do it NOW! Bang, bang! The gate is fixed!',
-  'Farmer Gwendolyn gives me supper. Snorebert shares the bone!',
+  'Farmer Turnbelle gives me supper. Snorebert shares the bone!',
   'Write to Granny: done! Thank you, {name}: done, right now!',
 ];
 
@@ -58,8 +58,8 @@ const step3: PageTexts = [
   '“Next time you find me napping, don’t wait for a feast!” calls Snorebert. “Later is sneaky. It runs away.”',
   'I sit in the dust. My tummy rumbles. My list is longer than the lane. No more steps.',
   '{name} asks, “What’s one thing you could do right now?” I look at the farm gate. It wobbles, because of me.',
-  'Step 10, by {name}: do one thing NOW. Bang, bang, bang! The gate is fixed. Farmer Gwendolyn comes running.',
-  '“Fixed already?” clucks Gwendolyn. “Have some supper!” So I eat on the roof with Snorebert. He shares the bone!',
+  'Step 10, by {name}: do one thing NOW. Bang, bang, bang! The gate is fixed. Farmer Turnbelle comes running.',
+  '“Fixed already?” clucks Turnbelle. “Have some supper!” So I eat on the roof with Snorebert. He shares the bone!',
   'My new list: Write to Granny. Done! Fix my roof. Done! Thank {name}. Done! Later is just for naps.',
 ];
 
@@ -79,8 +79,8 @@ const step4: PageTexts = [
   '“Lazlo!” he calls, waving a sausage. “If you ever find me napping by the gate again, don’t wait for a feast. Later is a sneaky word. It runs away.”',
   'I sit in the dust. My tummy rumbles. My list is longer than the lane. Roof: later. Granny: later. Wobbly gate: later. My guide has run out of steps.',
   '{name} sits beside me and asks, “What’s one thing you could do right now?” I look at the farm gate. It has wobbled all week, because of me.',
-  'Step 10, by {name}: do one thing NOW. Bang, bang, bang! The gate is fixed before you can say later. Farmer Gwendolyn, a hen in purple wellies, comes running.',
-  '“That gate wobbled all week!” clucks Gwendolyn. “Have some supper!” So I eat the Two-Suns Supper on the barn roof with Snorebert, and he shares the biggest bone.',
+  'Step 10, by {name}: do one thing NOW. Bang, bang, bang! The gate is fixed before you can say later. Farmer Turnbelle, a hen in purple wellies, comes running.',
+  '“That gate wobbled all week!” clucks Turnbelle. “Have some supper!” So I eat the Two-Suns Supper on the barn roof with Snorebert, and he shares the biggest bone.',
   'My new list: Write to Granny. Done! Fix my roof. Done! Say thank you to {name}. Done, right now. And later? I only use it for naps now. Wheee-ooo.',
 ];
 
@@ -100,8 +100,8 @@ const step5: PageTexts = [
   '“Lazlo!” he calls down, waving a sausage. “If you ever find me napping by the gate again, don’t wait for a feast. Later is a sneaky word. It runs away.”',
   'I sit down in the dust. My tummy rumbles. My list rustles. It is now longer than the lane. Roof: later. Granny: later. Wobbly gate: later. My guide has run out of steps.',
   '{name} sits down beside me and asks a very small question: “What’s one thing you could do right now?” I look at the farm gate. It has wobbled all week, because of me.',
-  'Step 10, written by {name}: do one thing NOW. So I do. Bang, bang, bang! The gate is fixed before you can say later. Farmer Gwendolyn, a hen in purple wellies, comes running.',
-  '“That gate has wobbled all week!” clucks Gwendolyn. “Fixed, just like that? Have some supper!” So I eat the Two-Suns Supper on the barn roof with Snorebert, and he shares the biggest bone.',
+  'Step 10, written by {name}: do one thing NOW. So I do. Bang, bang, bang! The gate is fixed before you can say later. Farmer Turnbelle, a hen in purple wellies, comes running.',
+  '“That gate has wobbled all week!” clucks Turnbelle. “Fixed, just like that? Have some supper!” So I eat the Two-Suns Supper on the barn roof with Snorebert, and he shares the biggest bone.',
   'Here is my new list. Write to Granny. Done! Fix my roof. Done! Say thank you to {name}. Done, right now. And the word later? I only use it for naps now. Wheee-ooo.',
 ];
 
@@ -121,8 +121,8 @@ const step6: PageTexts = [
   '“Lazlo!” he calls down, waving a sausage. “A tip for your guide. If you ever find me napping by the gate again, don’t wait for a feast. Later is a sneaky word. It runs off when you aren’t looking.”',
   'I sit down in the dust. My tummy rumbles. My list is now longer than the lane. Item 2, roof: later. Item 3, Granny: later. Item 4, wobbly gate: later. My guide has run out of steps.',
   '{name} sits down beside me and asks a very small question: “What is one thing you could do right now?” I look at my list. I look at the farm gate. It has wobbled all week, because of me.',
-  'Step 10, written by {name}: do one thing NOW. So I do. I hold the gate straight, and bang, bang, bang, it is fixed before you can say later. Farmer Gwendolyn Brindlecomb, a tall hen in purple wellies, comes running.',
-  '“That gate has wobbled for a week!” clucks Gwendolyn. “Fixed, just like that? You must have a plate.” So I eat the Two-Suns Supper on the barn roof with Snorebert, and he shares the biggest bone. It tastes of now.',
+  'Step 10, written by {name}: do one thing NOW. So I do. I hold the gate straight, and bang, bang, bang, it is fixed before you can say later. Farmer Turnbelle Brindlecomb, a tall hen in purple wellies, comes running.',
+  '“That gate has wobbled for a week!” clucks Turnbelle. “Fixed, just like that? You must have a plate.” So I eat the Two-Suns Supper on the barn roof with Snorebert, and he shares the biggest bone. It tastes of now.',
   'Here is my new list. Item 1: write to Granny. Done. Item 2: fix my roof. Done. Item 3: say thank you to {name}. Done, right now. Thank you. And later? I only use it for naps now. Wheee-ooo.',
 ];
 
@@ -141,7 +141,7 @@ export default {
     'Lazlo the wolf has written a foolproof guide to getting the biggest bone on Doublesun Farm. Step four: grab it. Step five: get talked into waiting for a feast. Step six: say “later” to absolutely everything. Luckily {name} writes the step that actually works.',
   lesson: 'If something matters, do it now, because “later” can run away.',
   artStyle:
-    'Crisp ink-and-wash drawings with a scruffy, scribbly line, washed in warm apricot, sage green, barn red and two-tone sunset pinks, laid out like a homemade instruction booklet: numbered STEP labels in wobbly hand lettering, dotted arrows, little diagrams and a to-do list that snakes across the margins and grows longer every page. Doublesun Farm sits under a sky with two small suns side by side; there is a red barn with a ladder, a rickety wooden gate that wobbles (wobble lines), a gravel lane and a hedge. Lazlo Laterby is a lanky, scruffy grey wolf with a shaggy fringe, a yellow pencil behind one ear, a single red sock on his left foot and an enormously long paper to-do list trailing behind him. Sir Snorebert Fluffwhistle is a round, sleepy beagle with brown-and-white patches, long velvety ears and a blue-and-white striped nightcap with a bobble; his snores float up as little whistle shapes. Farmer Gwendolyn Brindlecomb is a tall speckled hen in purple wellies with a straw hat. The child is Lazlo’s assistant, holding the end of the list. Funny, sunny and gentle, nothing scary: Lazlo is clearly more hopeless than fierce.',
+    'Crisp ink-and-wash drawings with a scruffy, scribbly line, washed in warm apricot, sage green, barn red and two-tone sunset pinks, laid out like a homemade instruction booklet: numbered STEP labels in wobbly hand lettering, dotted arrows, little diagrams and a to-do list that snakes across the margins and grows longer every page. Doublesun Farm sits under a sky with two small suns side by side; there is a red barn with a ladder, a rickety wooden gate that wobbles (wobble lines), a gravel lane and a hedge. Lazlo Laterby is a lanky, scruffy grey wolf with a shaggy fringe, a yellow pencil behind one ear, a single red sock on his left foot and an enormously long paper to-do list trailing behind him. Sir Snorebert Fluffwhistle is a round, sleepy beagle with brown-and-white patches, long velvety ears and a blue-and-white striped nightcap with a bobble; his snores float up as little whistle shapes. Farmer Turnbelle Brindlecomb is a tall speckled hen in purple wellies with a straw hat. The child is Lazlo’s assistant, holding the end of the list. Funny, sunny and gentle, nothing scary: Lazlo is clearly more hopeless than fierce.',
   scenes: [
     'A booklet cover reading HOW TO GET THE BIGGEST BONE, with Lazlo posing proudly, pencil behind his ear, and the child holding the far end of his very long to-do list.',
     'STEP 1: Lazlo writing his list; most items end in LATER; the list unrolling off the page.',
@@ -157,7 +157,7 @@ export default {
     'Snorebert waving a sausage from the roof, calling down his tip; Lazlo looking up, mouth open.',
     'Lazlo sitting in the dust with his tummy rumbling, buried under a to-do list longer than the lane.',
     'The child sitting beside Lazlo, asking the question; the farm gate behind them wobbling with wobble lines.',
-    'STEP 10 in the child’s handwriting; Lazlo holding the gate straight, BANG BANG BANG; Gwendolyn running up in purple wellies.',
+    'STEP 10 in the child’s handwriting; Lazlo holding the gate straight, BANG BANG BANG; Turnbelle running up in purple wellies.',
     'Lazlo, Snorebert and the child having the Two-Suns Supper on the barn roof; Snorebert sharing the biggest bone.',
     'Lazlo’s new short list with three big ticks; Lazlo snoozing in a hammock with the label NAPS: LATER IS ALLOWED.',
   ],

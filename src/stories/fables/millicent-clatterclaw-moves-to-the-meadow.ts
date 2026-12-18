@@ -57,7 +57,7 @@ const step3: PageTexts = [
 /** Ages 4-5 challenging, ages 6-7 harder and ages 8-9 simple. */
 const step4: PageTexts = [
   'On Monday, Millicent Clatterclaw looks at her beach. “Beige sand, beige rocks, beige everything,” she sighs. “I’m moving to the meadow, where it’s colourful!” Off she scuttles up the cliff path, sideways.',
-  'Monday night, Buttercup Meadow is far too quiet. No splash, no swish. Millicent lies awake and counts what she misses. One: the hush-hush of the waves.',
+  'Monday night, Daffodown Meadow is far too quiet. No splash, no swish. Millicent lies awake and counts what she misses. One: the hush-hush of the waves.',
   'On Tuesday, Millicent rearranges the daisies into fancy stripes. It looks lovely. But now the rabbits can’t find their burrows, and they bump noses all afternoon. “Sorry! Sorry!”',
   'Tuesday night, the grass is dry and scratchy. Millicent wriggles and counts. One: the hush-hush of the waves. Two: cool, wet sand to snuggle down into.',
   'On Wednesday, Millicent tries to walk straight, like the meadow animals do. But crabs walk sideways. Sideways, sideways, PLOP, right into the cow’s water trough. “Moo?” says the cow.',
@@ -75,7 +75,7 @@ const step4: PageTexts = [
 /** Ages 6-7 challenging and ages 8-9 harder. */
 const step5: PageTexts = [
   'On Monday, Millicent Clatterclaw looks at her beach and wrinkles her eyestalks. “Beige sand, beige rocks, beige everything,” she sighs. “I’m moving to the meadow, where it’s colourful!” Off she scuttles up the cliff path, sideways, of course.',
-  'Monday night, Buttercup Meadow is far too quiet. No splash, no swish, not one single wave. Millicent lies awake in the grass and counts what she misses. One: the hush-hush of the waves.',
+  'Monday night, Daffodown Meadow is far too quiet. No splash, no swish, not one single wave. Millicent lies awake in the grass and counts what she misses. One: the hush-hush of the waves.',
   'On Tuesday, Millicent rearranges the daisies into fancy stripes, white, yellow, white, yellow. It looks lovely. But now the rabbits can’t find their burrows, and they bump noses all afternoon. “Sorry! Sorry! Sorry!”',
   'Tuesday night, the grass is dry and scratchy and pokes her in the shell. Millicent wriggles and counts. One: the hush-hush of the waves. Two: cool, wet sand to snuggle down into.',
   'On Wednesday, Millicent tries to walk straight, like the meadow animals do. But crabs always walk sideways. Sideways, sideways, sideways, PLOP, right into the cow’s water trough. “Moo?” says the cow, puzzled.',
@@ -93,7 +93,7 @@ const step5: PageTexts = [
 /** Ages 8-9 at the most challenging level. */
 const step6: PageTexts = [
   'On Monday, Millicent Clatterclaw looks at her beach and wrinkles her eyestalks. “Beige sand, beige rocks, beige everything. It’s so boring,” she sighs. “I’m moving to the meadow, where it’s colourful!” Off she scuttles up the cliff path, sideways, of course.',
-  'Monday night, Buttercup Meadow is far too quiet. No splash, no swish, not one single wave. Millicent lies awake in the long grass, listening to nothing at all, and counts what she misses. One: the hush-hush of the waves.',
+  'Monday night, Daffodown Meadow is far too quiet. No splash, no swish, not one single wave. Millicent lies awake in the long grass, listening to nothing at all, and counts what she misses. One: the hush-hush of the waves.',
   'On Tuesday, Millicent rearranges the daisies into fancy stripes: white, yellow, white, yellow. It looks lovely. But now the rabbits can’t find their burrows, and they bump noses all afternoon. “Sorry! Sorry! Oh, sorry!”',
   'Tuesday night, the grass is dry and scratchy and keeps poking her shell. Millicent wriggles and counts. One: the hush-hush of the waves. Two: cool, wet sand to snuggle down into, like a soft, damp blanket.',
   'On Wednesday, Millicent decides to walk straight, like the meadow animals do. But crabs always walk sideways, whatever they decide. Sideways, sideways, sideways, PLOP, right into the cow’s water trough. “Moo?” says the cow, very puzzled.',
@@ -121,10 +121,10 @@ export default {
   lesson:
     'Be happy in the place where you fit; look closely, and it may be lovelier than you thought.',
   artStyle:
-    'Soft, sleepy watercolour with coloured-pencil outlines on textured paper, getting duskier through the week: each day page in bright meadow light, each night page in deep blue with a small row of tally marks in the corner counting what Millicent misses (one, two, three... then zero). Early pages paint the beach in deliberately dull sandy beige; the sunset spread bursts into pink sand, gold waves and a jewel-bright rock pool, the big reveal of the book. Buttercup Meadow sits on top of a cliff above Pennywhistle Cove, with a lighthouse that has a little star on top and a path of wooden steps down to the sand. Millicent Clatterclaw is a small, bright tomato-red shore crab with tall curious eyestalks, one claw much bigger than the other (she points with it like a paintbrush), and a fan of paint-colour cards tied to her back with string. Old Grimsby Hollowbrush is a skinny, grizzled old fox with a silver muzzle, a squint, a striped woolly jumper with a hole at one elbow, and a wicker berry basket; everything he eats is red. The child wears a yellow raincoat and wellies and carries a big curly cream-and-pink seashell. Gentle and funny: the nip is a tiny pinch, and Grimsby is clearly grumpy, never scary.',
+    'Soft, sleepy watercolour with coloured-pencil outlines on textured paper, getting duskier through the week: each day page in bright meadow light, each night page in deep blue with a small row of tally marks in the corner counting what Millicent misses (one, two, three... then zero). Early pages paint the beach in deliberately dull sandy beige; the sunset spread bursts into pink sand, gold waves and a jewel-bright rock pool, the big reveal of the book. Daffodown Meadow sits on top of a cliff above Pocketshell Cove, with a lighthouse that has a little star on top and a path of wooden steps down to the sand. Millicent Clatterclaw is a small, bright tomato-red shore crab with tall curious eyestalks, one claw much bigger than the other (she points with it like a paintbrush), and a fan of paint-colour cards tied to her back with string. Old Grimsby Hollowbrush is a skinny, grizzled old fox with a silver muzzle, a squint, a striped woolly jumper with a hole at one elbow, and a wicker berry basket; everything he eats is red. The child wears a yellow raincoat and wellies and carries a big curly cream-and-pink seashell. Gentle and funny: the nip is a tiny pinch, and Grimsby is clearly grumpy, never scary.',
   scenes: [
     'A beige-looking beach; Millicent holding up a paint card that is clearly more fun than the sand, then scuttling sideways up the cliff steps; the child waving from the sand.',
-    'Night in Buttercup Meadow, deep blue; Millicent lying wide awake in the grass, one tally mark in the corner; a thought bubble of waves.',
+    'Night in Daffodown Meadow, deep blue; Millicent lying wide awake in the grass, one tally mark in the corner; a thought bubble of waves.',
     'Daisies arranged in neat stripes; dizzy rabbits bumping noses; Millicent pointing proudly with her big claw.',
     'Night; Millicent wriggling on scratchy grass; two tally marks; a thought bubble of wet sand.',
     'Millicent marching sideways with determination straight into a water trough, PLOP; a cow peering down with a puzzled face.',

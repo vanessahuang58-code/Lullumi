@@ -58,9 +58,9 @@ const step3: PageTexts = [
   'The queen came running. “A lion did this?” “A painted one,” said {name}. The queen was quiet for a while.',
   'Ding-dong. Another delivery. “Who brings all the cushions?” asked {name}. The queen had never looked. She always looked far away.',
   'So she looked down. It was a lion. A real one, in a cap. “Sign here, please,” said the lion.',
-  'His name was Hushmane. He had brought every cushion. He had a bandage on his toe too. “Your gate,” he said.',
+  'His name was Cushionmane. He had brought every cushion. He had a bandage on his toe too. “Your gate,” he said.',
   '“I hid you from every lion,” said the queen, “and the ouch found you anyway. Go outside. Carefully.”',
-  'So Pemrose ran down the hill with {name} and Hushmane, kicking the ball. The painted lion got a cushion. Just in case.',
+  'So Pemrose ran down the hill with {name} and Cushionmane, kicking the ball. The painted lion got a cushion. Just in case.',
 ];
 
 /** Ages 4-5 challenging, ages 6-7 harder and ages 8-9 simple. */
@@ -79,9 +79,9 @@ const step4: PageTexts = [
   'The queen came running up the stairs. “A lion did this?” she gasped. “A painted one,” said {name}. The queen did not say anything for quite a long while.',
   'Ding-dong. Another delivery. “Who brings all the cushions?” asked {name}. The queen had never once looked. She was always busy looking far, far away.',
   'So, for the first time, the queen looked down. At the door stood a lion. A real one, in a delivery cap, with a clipboard. “Sign here, please,” said the lion.',
-  'His name was Hushmane. He had brought every single cushion, every single day. He had a bandage on his toe too. “Stubbed it on your gate,” he said.',
+  'His name was Cushionmane. He had brought every single cushion, every single day. He had a bandage on his toe too. “Stubbed it on your gate,” he said.',
   '“I hid you from every lion in the land,” said the queen slowly, “and the ouch found you anyway, up here. Hiding does not work. Go outside. Carefully.”',
-  'So Pemrose ran down the hill with {name} and Hushmane, kicking the ball, very fast, in a cloud of dust. The painted lion got a cushion. Just in case.',
+  'So Pemrose ran down the hill with {name} and Cushionmane, kicking the ball, very fast, in a cloud of dust. The painted lion got a cushion. Just in case.',
 ];
 
 /** Ages 6-7 challenging and ages 8-9 harder. */
@@ -100,9 +100,9 @@ const step5: PageTexts = [
   'The queen came running up all the stairs. “A lion did this?” she gasped. “A painted one,” said {name}. The queen looked at the painted lion. She did not say anything for quite a long while.',
   'Ding-dong. Another delivery. “Who brings all the cushions?” asked {name}. The queen blinked. She had never once looked. She was always far too busy looking far, far away.',
   'So, for the very first time, the queen looked down. At the door stood a lion. A real one, in a delivery cap, holding a clipboard and a cushion. “Sign here, please,” said the lion.',
-  'His name was Hushmane. He had brought every single cushion, every single day, up every single step. He had a bandage on his toe too. “Stubbed it on your gate,” he said, a bit shyly.',
+  'His name was Cushionmane. He had brought every single cushion, every single day, up every single step. He had a bandage on his toe too. “Stubbed it on your gate,” he said, a bit shyly.',
   '“I hid you from every lion in the land,” said the queen slowly, “and the ouch found you anyway, right up here. Hiding from trouble does not work. Go outside. Look about. Be careful.”',
-  'So Pemrose ran down the sandy hill with {name} and Hushmane, kicking the ball, very fast, in a cloud of dust. Back in the tower, the painted lion got a cushion. Just in case.',
+  'So Pemrose ran down the sandy hill with {name} and Cushionmane, kicking the ball, very fast, in a cloud of dust. Back in the tower, the painted lion got a cushion. Just in case.',
 ];
 
 /** Ages 8-9 at the most challenging level. */
@@ -121,9 +121,9 @@ const step6: PageTexts = [
   'The queen came running up all one hundred stairs. “A lion did this?” she gasped. “A painted one,” said {name}. The queen looked at the painted lion. Then at the toe. She did not say anything for quite a long while.',
   'Ding-dong. Another delivery. “Who brings all the cushions?” asked {name}. The queen blinked. She had never once looked. She was always far too busy watching for lions far, far away, at the edge of the sky.',
   'So, for the very first time, the queen looked down, right at her own front door. There stood a lion. A real one, in a delivery cap, holding a clipboard and a cushion. “Sign here, please,” said the lion.',
-  'His name was Hushmane. He had brought every single cushion, every single day, up every single step, and nobody had noticed him once. He had a bandage on his toe too. “Stubbed it on your gate,” he said, a bit shyly.',
+  'His name was Cushionmane. He had brought every single cushion, every single day, up every single step, and nobody had noticed him once. He had a bandage on his toe too. “Stubbed it on your gate,” he said, a bit shyly.',
   '“I hid you from every lion in the land,” said the queen slowly, “and the ouch found you anyway, right up here among the cushions. Hiding from trouble does not keep it away. Go outside. Look about. Be brave, and be careful.”',
-  'So Pemrose ran down the sandy hill with {name} and Hushmane, kicking the ball, very fast, in a cloud of dust, and the queen watched from close by for once. Back in the tower, the painted lion got a cushion. Just in case.',
+  'So Pemrose ran down the sandy hill with {name} and Cushionmane, kicking the ball, very fast, in a cloud of dust, and the queen watched from close by for once. Back in the tower, the painted lion got a cushion. Just in case.',
 ];
 
 export default {
@@ -142,7 +142,7 @@ export default {
   lesson:
     'Hiding from every trouble doesn’t keep troubles away. Face things bravely, and be careful.',
   artStyle:
-    'Flat, calm cut-paper collage with soft pencil texture in a warm desert palette of sand, terracotta, dusty pink, sage and one bold royal purple, lots of empty space and a still, sideways camera like a stage set, so the visual jokes sit quietly in the corners. Castle Burrowmore is a tall, lumpy sandstone tower on a sandy hill with a round wooden front door and a little iron gate. Prince Pemrose is a small, skinny tan meerkat with dark eye patches and a huge purple royal belt that slips down to his knees. Queen Florentina is a taller meerkat in a tiny gold circlet, almost always standing on her tiptoes on a rock and staring at the far horizon with a paw shading her eyes, facing away from the door. Hushmane is a big, gentle, golden lion with a scruffy brown mane, a green delivery cap, a clipboard and a pencil on a string, always carrying a tower of cushions; from page 4 he appears small in the background of every delivery, never mentioned in the words, and from page 11 he has a white bandage on one toe. The painted lion on the tower wall is drawn flat and stiff with a big orange mane and staring eyes. Cushions are every colour and pattern and multiply on every page.',
+    'Flat, calm cut-paper collage with soft pencil texture in a warm desert palette of sand, terracotta, dusty pink, sage and one bold royal purple, lots of empty space and a still, sideways camera like a stage set, so the visual jokes sit quietly in the corners. Castle Burrowmore is a tall, lumpy sandstone tower on a sandy hill with a round wooden front door and a little iron gate. Prince Pemrose is a small, skinny tan meerkat with dark eye patches and a huge purple royal belt that slips down to his knees. Queen Florentina is a taller meerkat in a tiny gold circlet, almost always standing on her tiptoes on a rock and staring at the far horizon with a paw shading her eyes, facing away from the door. Cushionmane is a big, gentle, golden lion with a scruffy brown mane, a green delivery cap, a clipboard and a pencil on a string, always carrying a tower of cushions; from page 4 he appears small in the background of every delivery, never mentioned in the words, and from page 11 he has a white bandage on one toe. The painted lion on the tower wall is drawn flat and stiff with a big orange mane and staring eyes. Cushions are every colour and pattern and multiply on every page.',
   scenes: [
     'Prince Pemrose racing round a sandy hill in a cloud of dust, his huge purple belt slipping down.',
     'Queen Florentina on tiptoe on a tall rock, paw over her eyes, staring at the far horizon.',
@@ -157,10 +157,10 @@ export default {
     'Pemrose hopping, holding one foot, his face scrunched; the painted lion staring, unbothered.',
     'The queen panting at the top of the stairs; the child pointing calmly at the painted lion.',
     'The doorbell ringing below; the child looking straight down from the tower window.',
-    'The queen looking down for the first time: at the round front door stands Hushmane the lion in his green cap, clipboard out.',
-    'Hushmane at the door with a cushion, shyly showing a bandaged toe; Pemrose showing his bandaged toe back.',
+    'The queen looking down for the first time: at the round front door stands Cushionmane the lion in his green cap, clipboard out.',
+    'Cushionmane at the door with a cushion, shyly showing a bandaged toe; Pemrose showing his bandaged toe back.',
     'The queen holding her son’s paw, looking at the open door and the bright desert beyond.',
-    'Pemrose, the child and Hushmane kicking the ball down the sandy hill in a cloud of dust; through the tower window, a cushion now leans against the painted lion.',
+    'Pemrose, the child and Cushionmane kicking the ball down the sandy hill in a cloud of dust; through the tower window, a cushion now leans against the painted lion.',
   ],
   text: {
     '2-3': { simple: step1, harder: step2, challenging: step3 },

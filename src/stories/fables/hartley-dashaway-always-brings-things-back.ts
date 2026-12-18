@@ -103,7 +103,7 @@ const step5: PageTexts = [
 /** Ages 8-9 at the most challenging level. */
 const step6: PageTexts = [
   'On top of Bramblebank Hill stands a little blue shed with a painted sign: “WOOLHOUSE LENDING SHED. BORROW IT. BRING IT BACK.” {name} helps Mrs Woolhouse the sheep tie a tiny bell tag on every single thing inside. Jingle!',
-  'A letter arrives, scribbled so fast the ink is smudged and one word is spelled backwards. “Dear Mrs Woolhouse, may I borrow a sack of oats for the Hill Race? I’ll bring it back! In a dash, Hartley the stag.”',
+  'A letter arrives, scribbled so fast the ink is smudged and one corner is nibbled. “Dear Mrs Woolhouse, may I borrow a sack of oats for the Hill Race? I’ll bring it back! In a dash, Hartley the stag.”',
   'Mrs Woolhouse knits a careful row of her stripy scarf while she thinks. “Dear Hartley, a whole sack is a lot. Who will promise for you, in case you don’t bring it back? Carefully yours, Mrs Woolhouse.”',
   '“Dear Mrs W, easy-peasy! Mr Sweetpaw the wolf will promise for me. If I don’t bring the oats back, he will. Must dash, I’m late for being early. Speedily, Hartley.”',
   'The next letter is on thick, creamy paper that smells faintly of peppermint, with very curly writing. “Dear Madam, I promise, absolutely and completely and with all my heart! Your friend (nearly always), Mr Sweetpaw.”',

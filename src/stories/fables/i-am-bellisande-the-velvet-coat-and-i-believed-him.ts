@@ -158,7 +158,7 @@ export default {
     'The stoat tiptoeing out into the night with the folded coat under his arm; little jingle marks around the buttons.',
     'The child talking to the pantry door; Mr Ganderly peeping out wearing a colander on his head.',
     'The moon road at night: the child holding a lantern and Mr Ganderly in his colander, following jingle sounds through the dark.',
-    'Inside a hollow log, the tiny stoat drowning in the huge coat, sleeves dragging, tripping flat on his face.',
+    'Inside a hollow log, the tiny stoat lost inside the huge coat, sleeves dragging, tripping flat on his face.',
     'The child kneeling by the log; the stoat with drooping whiskers, holding up his holey grey cloak.',
     'The stoat giving a small, real, tired yawn; no wolf anywhere; the coat’s collar softening with sympathy.',
     'Mr Ganderly squinting thoughtfully at the stoat, colander tipped back; the stoat handing back the coat.',

@@ -76,7 +76,7 @@ const step4: PageTexts = [
   'So you and Ulysses rub the lamp together, slowly and gently, round and round, until the smudges are gone and the light glows gold across the dark water.',
   'Far out at sea, a little fishing boat with a red sail sees the light and turns towards home. Toot, toot! Its captain waves a woolly hat.',
   'Then Ulysses swims across the bay, pulling you in his little rowing boat, with Flicket sitting on his shiny head like a tiny lantern, showing the way.',
-  'In Thimble Meadow, hundreds of fireflies blink hello. They think his head is the moon too, and they all land on it. Ulysses does not swat. He smiles.',
+  'In Dewbottle Meadow, hundreds of fireflies blink hello. They think his head is the moon too, and they all land on it. Ulysses does not swat. He smiles.',
   'Back home, the clouds drift away and the real moon peeks out. Ulysses polishes his head once, softly. Far away, one tiny light blinks. Hic! Goodnight, Flicket. Goodnight, {name}.',
 ];
 
@@ -96,7 +96,7 @@ const step5: PageTexts = [
   'So you and Ulysses rub the lamp together, slowly and gently, round and round, the way you might stroke a sleepy cat, until the smudges are gone and the light glows gold across the dark water.',
   'Far out at sea, a little fishing boat with a red sail had lost its way in the cloudy dark. It sees the golden light and turns towards home. Toot, toot! Its captain waves a woolly hat.',
   'Then Ulysses swims across the bay, pulling you along in his little rowing boat, with Flicket sitting on his shiny head like a tiny lantern, hic, blink, showing the way to her meadow.',
-  'In Thimble Meadow, hundreds of fireflies blink hello. They think his head is the moon too, and they all land on it at once, until it glows like a lamp. Ulysses does not swat. He just smiles.',
+  'In Dewbottle Meadow, hundreds of fireflies blink hello. They think his head is the moon too, and they all land on it at once, until it glows like a lamp. Ulysses does not swat. He just smiles.',
   'Back home, the clouds drift away and the real moon peeks out. Ulysses polishes his head once, softly, for luck. Far across the bay, one tiny light blinks. Hic! Goodnight, Flicket. Goodnight, dear {name}.',
 ];
 
@@ -116,7 +116,7 @@ const step6: PageTexts = [
   'So you and Ulysses rub the lamp together, slowly and gently, round and round, the way you might stroke a sleepy cat, until every smudge is gone and the light glows warm and gold across the dark, wrinkly water.',
   'Far out at sea, a little fishing boat with a patched red sail had lost its way in the cloudy dark. Its captain sees the golden light and turns the boat towards home. Toot, toot! She waves her woolly hat.',
   'Then Ulysses swims across the bay, pulling you along in his little rowing boat, with Flicket sitting on his shiny head like a tiny lantern, hic, blink, hic, blink, showing the way to her meadow.',
-  'In Thimble Meadow, hundreds of fireflies blink hello. They think his head is the moon too, and they all land on it at once, until it glows like a lighthouse of its own. Ulysses does not swat. He just smiles a whiskery smile.',
+  'In Dewbottle Meadow, hundreds of fireflies blink hello. They think his head is the moon too, and they all land on it at once, until it glows like a lighthouse of its own. Ulysses does not swat. He just smiles a whiskery smile.',
   'Back home, the clouds drift away and the real moon peeks out at last. Ulysses polishes his head once, softly, for luck. Far across the bay, one tiny light blinks. Hic! Goodnight, Flicket. Goodnight, Ulysses. Goodnight, dear {name}.',
 ];
 
@@ -132,7 +132,7 @@ export default {
     'Ulysses the lighthouse walrus polishes his bald head so well that a lost firefly mistakes it for the moon. Every swat only bonks his own head, until {name} asks the one quiet question that changes everything.',
   lesson: 'Trying to get even only bonks your own head; a kind question works much better.',
   artStyle:
-    'Glowing oil-pastel on deep navy paper, with soft smudged edges and little scratched-in highlights, in midnight blue, sea-glass green, lamp gold, firefly lime and a touch of red for the fishing boat; quiet, warm and wonder-filled, getting darker and calmer toward the end. Thimble Bay is a small round bay with pebbly sand; the Starlit Lighthouse is white with a blue spiral stripe, a round porthole window, a curly iron staircase and a great glass lamp at the top; across the water lies Thimble Meadow, full of long grass. Ulysses Glimmerdome is a big, plump, silvery-brown walrus with a bristly moustache of whiskers like a broom, two short cream tusks, and a perfectly round, bald, gleaming head that always has a white highlight on top like a little moon; he carries a yellow polishing cloth tucked under one flipper and a dented tin of polish. Flicket is a tiny firefly with a round lime-glowing bottom, big dark eyes and wobbly wings; each hiccup is drawn as a small puff of green-gold light with the word Hic. The child sits in a little blue rowing boat or stands beside Ulysses.',
+    'Glowing oil-pastel on deep navy paper, with soft smudged edges and little scratched-in highlights, in midnight blue, sea-glass green, lamp gold, firefly lime and a touch of red for the fishing boat; quiet, warm and wonder-filled, getting darker and calmer toward the end. Thimble Bay is a small round bay with pebbly sand; the Starlit Lighthouse is white with a blue spiral stripe, a round porthole window, a curly iron staircase and a great glass lamp at the top; across the water lies Dewbottle Meadow, full of long grass. Ulysses Glimmerdome is a big, plump, silvery-brown walrus with a bristly moustache of whiskers like a broom, two short cream tusks, and a perfectly round, bald, gleaming head that always has a white highlight on top like a little moon; he carries a yellow polishing cloth tucked under one flipper and a dented tin of polish. Flicket is a tiny firefly with a round lime-glowing bottom, big dark eyes and wobbly wings; each hiccup is drawn as a small puff of green-gold light with the word Hic. The child sits in a little blue rowing boat or stands beside Ulysses.',
   scenes: [
     'Dusk at Thimble Bay: the child on the pebbly sand before the white-and-blue Starlit Lighthouse, first stars appearing.',
     'Inside the lighthouse: Ulysses polishing the brass, the bell and the lamp, then his own bald head until it gleams.',
@@ -148,7 +148,7 @@ export default {
     'The child and Ulysses gently rubbing the lamp clean; golden light spreading across the dark water.',
     'Far out at sea, a little fishing boat with a patched red sail turning towards the light; the captain waving a woolly hat.',
     'Ulysses swimming across the bay pulling the child in a little blue rowing boat, Flicket glowing on his head like a lantern.',
-    'Thimble Meadow: hundreds of fireflies landing on Ulysses’s head until it glows like a lighthouse; Ulysses smiling.',
+    'Dewbottle Meadow: hundreds of fireflies landing on Ulysses’s head until it glows like a lighthouse; Ulysses smiling.',
     'Back at the lighthouse at night: the real moon peeking out, Ulysses softly polishing his head, one tiny light blinking far across the bay.',
   ],
   text: {

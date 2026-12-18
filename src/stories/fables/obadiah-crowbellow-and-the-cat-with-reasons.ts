@@ -44,7 +44,7 @@ const step2: PageTexts = [
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
 const step3: PageTexts = [
-  'Wake up, {name}! On the warm bakery chimney at Bellwether Farm, Obadiah the rooster sings, “Cock-a-doodle-DOO!” Stretch up high!',
+  'Wake up, {name}! On the warm bakery chimney at Chimneypot Farm, Obadiah the rooster sings, “Cock-a-doodle-DOO!” Stretch up high!',
   'Obadiah has a wobbly red comb and a yellow bow tie. He crows at anything round and yellow. Sun! Lemon! Cheese!',
   'Below, Isadora Shiverlee shivers in her stripy jumper. She is a cat with no fur at all. Brrr! Her bell goes jingle.',
   'Jingle, jangle! Clap, clap! Stomp, stomp! What’s the reason now? “Get off that chimney!” says Isadora. “You crow too early!”',
@@ -65,7 +65,7 @@ const step3: PageTexts = [
 
 /** Ages 4-5 challenging, ages 6-7 harder and ages 8-9 simple. */
 const step4: PageTexts = [
-  'Wake up, {name}! It’s morning at Bellwether Farm. On top of the warm bakery chimney, Obadiah Crowbellow the rooster flaps and sings, “Cock-a-doodle-DOO!” Everybody stretch up high!',
+  'Wake up, {name}! It’s morning at Chimneypot Farm. On top of the warm bakery chimney, Obadiah Crowbellow the rooster flaps and sings, “Cock-a-doodle-DOO!” Everybody stretch up high!',
   'Obadiah has a wobbly red comb like jelly and a bright yellow bow tie. He crows at anything round and yellow. The sun! A lemon! A cheese! Cock-a-doodle-DOO!',
   'Down below, Isadora Shiverlee shivers in her stripy jumper. She is a cat with no fur at all, not one hair. Brrr! And the bell on her collar jingles with every shiver.',
   'Jingle-jangle, swish that tail, Isadora’s got a tale! Clap, clap! Stomp, stomp! What’s the reason NOW? “Get off that chimney!” she hisses. “You crow far too early!”',
@@ -86,7 +86,7 @@ const step4: PageTexts = [
 
 /** Ages 6-7 challenging and ages 8-9 harder. */
 const step5: PageTexts = [
-  'Wake up, {name}! It’s morning at Bellwether Farm, and the air smells of fresh bread. On top of the warm bakery chimney, Obadiah Crowbellow the rooster flaps and sings, “Cock-a-doodle-DOO!” Everybody stretch up high!',
+  'Wake up, {name}! It’s morning at Chimneypot Farm, and the air smells of fresh bread. On top of the warm bakery chimney, Obadiah Crowbellow the rooster flaps and sings, “Cock-a-doodle-DOO!” Everybody stretch up high!',
   'Obadiah has a wobbly red comb like a jelly and a bright yellow bow tie. He crows at anything round and yellow, all day long. The sun! A lemon! A wheel of cheese! Cock-a-doodle-DOO!',
   'Down below, Isadora Shiverlee shivers in her stripy knitted jumper. She is a cat with no fur at all, not a single hair. Brrr! And the little bell on her collar jingles with every shiver.',
   'Jingle-jangle, swish that tail, Isadora’s got a tale! Clap, clap! Stomp, stomp! What’s the reason NOW? “Get off that chimney!” she hisses up at Obadiah. “You crow far too early!”',
@@ -107,7 +107,7 @@ const step5: PageTexts = [
 
 /** Ages 8-9 at the most challenging level. */
 const step6: PageTexts = [
-  'Wake up, {name}! It’s morning at Bellwether Farm, and the air smells of fresh bread. On top of the warm bakery chimney, Obadiah Crowbellow the rooster flaps his wings and sings, “Cock-a-doodle-DOO!” Everybody stretch up high, up to the sky!',
+  'Wake up, {name}! It’s morning at Chimneypot Farm, and the air smells of fresh bread. On top of the warm bakery chimney, Obadiah Crowbellow the rooster flaps his wings and sings, “Cock-a-doodle-DOO!” Everybody stretch up high, up to the sky!',
   'Obadiah has a wobbly red comb like a jelly on a plate and a bright yellow bow tie. He crows at anything round and yellow, all day long. The sun! A lemon! A wheel of cheese! A runny egg! Cock-a-doodle-DOO!',
   'Down below, Isadora Shiverlee shivers in her stripy knitted jumper. She is a cat with no fur at all, not a single hair, just soft pink wrinkles. Brrr! And the little bell on her collar jingles with every shiver.',
   'Jingle-jangle, swish that tail, Isadora’s got a tale! Clap, clap! Stomp, stomp! What’s the reason NOW? “Get off that chimney!” she hisses up at Obadiah. “You crow far too early! It’s rude!”',
@@ -139,9 +139,9 @@ export default {
   lesson:
     'When someone keeps inventing new reasons, the reasons aren’t the real one, so say honestly what you want.',
   artStyle:
-    'Stitched felt-and-fabric collage, photographed flat, with visible running stitches, buttons and wool scraps, in tomato red, butter yellow, bread brown, duck-egg blue and soft pink, bright and bouncy. Bellwether Farm has a small brick bakery with a tall, warm chimney puffing bread-scented curls of steam, a red door, a baker in a floury apron and a round yellow moon in the night scenes. Obadiah Crowbellow is a tall, skinny rooster with a huge wobbly red comb made of felt that jiggles like jelly, glossy orange-and-green tail feathers and a bright yellow bow tie. Isadora Shiverlee is a thin, wrinkly, completely bald pink cat with enormous ears and green eyes, wearing a red-and-cream stripy knitted jumper with a hole at one elbow and a little brass bell on a blue collar; shiver lines drawn round her in stitches. Five fluffy yellow chicks in a line. Musical notes and big sung words (CLAP, STOMP, FREEZE) are stitched into the pictures.',
+    'Stitched felt-and-fabric collage, photographed flat, with visible running stitches, buttons and wool scraps, in tomato red, butter yellow, bread brown, duck-egg blue and soft pink, bright and bouncy. Chimneypot Farm has a small brick bakery with a tall, warm chimney puffing bread-scented curls of steam, a red door, a baker in a floury apron and a round yellow moon in the night scenes. Obadiah Crowbellow is a tall, skinny rooster with a huge wobbly red comb made of felt that jiggles like jelly, glossy orange-and-green tail feathers and a bright yellow bow tie. Isadora Shiverlee is a thin, wrinkly, completely bald pink cat with enormous ears and green eyes, wearing a red-and-cream stripy knitted jumper with a hole at one elbow and a little brass bell on a blue collar; shiver lines drawn round her in stitches. Five fluffy yellow chicks in a line. Musical notes and big sung words (CLAP, STOMP, FREEZE) are stitched into the pictures.',
   scenes: [
-    'Morning at Bellwether Farm: Obadiah on top of the warm bakery chimney crowing; the child stretching up high.',
+    'Morning at Chimneypot Farm: Obadiah on top of the warm bakery chimney crowing; the child stretching up high.',
     'Obadiah crowing at a row of round yellow things: the sun, a lemon, a wheel of cheese.',
     'Isadora, bald and shivering in her stripy jumper at the foot of the chimney, her bell jingling.',
     'Isadora hissing up at Obadiah; stitched CLAP and STOMP letters bouncing around them.',
