@@ -53284,6 +53284,7 @@ hatchways	5	hatchway
 hatefully	5	hatefully	
 hatpin	5	hatpin	
 hatpins	5	hatpin	
+haugh	5	haugh	
 haughtiness	5	haughtiness	
 haulier	5	haulier	
 hauliers	5	haulier	
@@ -54335,6 +54336,8 @@ ked	5	ked
 kedgeree	5	kedgeree	
 keef	5	keef	
 keelhaul	5	keelhaul	
+kelpie	5	kelpie	
+kelpies	5	kelpie	
 kendo	5	kendo	
 kennings	5	kenning	
 keno	5	keno	
@@ -54930,7 +54933,6 @@ maillot	5	maillot
 mainmast	5	mainmast	
 mainspring	5	mainspring	
 mainsprings	5	mainspring	
-maintainability	5	maintainability	
 maintainable	5	maintainable	
 maisonette	5	maisonette	
 maisonettes	5	maisonette	
@@ -56789,7 +56791,6 @@ pharisees	5	pharisee
 pharmacology	5	pharmacology	
 pharmacopoeia	5	pharmacopoeia	
 pharmacopoeias	5	pharmacopoeia	
-pharos	5	pharos	
 pharyngeal	5	pharyngeal	
 phaseout	5	phaseout	
 phenix	5	phenix	
@@ -57765,7 +57766,6 @@ recitative	5	recitative
 recitatives	5	recitative	
 reciter	5	reciter	
 reciters	5	reciter	
-reck	5	reck	
 reclassified	5	reclassify	
 reclassifies	5	reclassify	
 reclassify	5	reclassify	
@@ -76203,7 +76203,6 @@ hatemongers	5	hatemonger	stretch
 hatstand	5	hatstand	stretch
 haubergeon	5	haubergeon	stretch
 hauberk	5	hauberk	stretch
-haugh	5	haugh	stretch
 haulm	5	haulm	stretch
 hausfrau	5	hausfrau	stretch
 haustellum	5	haustellum	stretch
@@ -79525,8 +79524,6 @@ kegler	5	kegler	stretch
 keister	5	keister	stretch
 keitloa	5	keitloa	stretch
 keloid	5	keloid	stretch
-kelpie	5	kelpie	stretch
-kelpies	5	kelpie	stretch
 kelson	5	kelson	stretch
 kelt	5	kelt	stretch
 kelter	5	kelter	stretch
@@ -80901,6 +80898,7 @@ maimer	5	maimer	stretch
 mainbrace	5	mainbrace	stretch
 mainliner	5	mainliner	stretch
 mainsheet	5	mainsheet	stretch
+maintainability	5	maintainability	stretch
 maintop	5	maintop	stretch
 majolica	5	majolica	stretch
 majoritarian	5	majoritarian	stretch
@@ -85931,6 +85929,7 @@ pharmacological	5	pharmacological	stretch
 pharmacologist	5	pharmacologist	stretch
 pharmacologists	5	pharmacologist	stretch
 pharmacopsychosis	5	pharmacopsychosis	stretch
+pharos	5	pharos	stretch
 pharynges	5	pharynges	stretch
 pharyngitis	5	pharyngitis	stretch
 pharyngology	5	pharyngology	stretch
@@ -88774,6 +88773,7 @@ recirculating	5	recirculate	stretch
 recirculation	5	recirculation	stretch
 recitalist	5	recitalist	stretch
 recitativo	5	recitativo	stretch
+reck	5	reck	stretch
 reckoner	5	reckoner	stretch
 reckoners	5	reckoner	stretch
 reclaimable	5	reclaimable	stretch

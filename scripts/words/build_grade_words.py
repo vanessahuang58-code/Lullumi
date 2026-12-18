@@ -235,7 +235,7 @@ def assign_grades(families, hand, kept_out, level_of):
     bases = [b for b in families if not kept_out(b, b) and b not in hand.dropped]
     scores = {b: score(b, families[b], hand, level_of) for b in bases}
     filling, added = 2, defaultdict(int)
-    for base in sorted(bases, key=lambda b: -scores[b]):
+    for base in sorted(bases, key=lambda b: (-scores[b], b)):
         forms = [w for w in families[base] if not kept_out(w, base)
                  and (zipf_frequency(w, 'en') >= 1.0 or w == base)]
         fixed = hand.fixed_grade(base)

@@ -37,9 +37,9 @@ counts as its own word (jump, jumps, jumped, jumping).
 To build the file again, after changing a hand list:
 
 ```sh
-npm pack wordlist-english && mkdir scowl && tar xzf wordlist-english-*.tgz -C scowl
+npm pack wordlist-english@1.2.1 && mkdir scowl && tar xzf wordlist-english-*.tgz -C scowl
 curl -fsSLO https://raw.githubusercontent.com/LDNOOBW/List-of-Dirty-Naughty-Obscene-and-Otherwise-Bad-Words/master/en
-pip install wordfreq
+pip install wordfreq==3.1.1
 python3 scripts/words/build_grade_words.py --scowl scowl/package --bad en
 ```
 
