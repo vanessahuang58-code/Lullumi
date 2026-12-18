@@ -130,7 +130,8 @@ export default {
   source: { tale: 'The Man and the Lion', origin: "Aesop's Fables (Townsend no. 25)" },
   blurb:
     'Alastair Buttonbright names everything after himself, and every boast pops a button off his coat. When he finds a statue that “proves” people beat lions, an old star-counting lioness asks who carved it, and {name} draws a better picture.',
-  lesson: 'A story can look very different depending on who tells it, so make room for everyone’s side.',
+  lesson:
+    'A story can look very different depending on who tells it, so make room for everyone’s side.',
   artStyle:
     'Soft, velvety pastel on deep blue paper, with moonlight rubbed in pale silver and lantern light in warm honey yellow. Palette: midnight blue, heather purple, milk white, brass gold and a gentle moss green. Hushmoor Hill is a round, heathery hill with a winding path; at the top is the Moon Garden, a ring of low hedges around a pale stone statue of a man pulling a rope and a stone lion flat on his nose over a line, with a small mossy plaque. Alastair Buttonbright is a tall, thin man with a long nose, rosy cheeks, a neat grey moustache and a long bottle-green coat with twelve round brass buttons; each page shows fewer buttons until there are none, and the lost buttons glint in the heather like fallen stars. Sabine Duskmantle is a big, old, soft-eyed lioness, pale gold with a grey chin, her mane full of white dandelion fluff, with golden eyes. The child carries a small round paper lantern. Gentle and dreamy, nothing scary.',
   scenes: [
