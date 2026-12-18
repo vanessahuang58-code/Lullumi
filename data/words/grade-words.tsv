@@ -51425,6 +51425,7 @@ dowsers	5	dowser
 doyenne	5	doyenne	
 dozer	5	dozer	
 dozers	5	dozer	
+drabble	5	drabble	
 drably	5	drably	
 drabness	5	drabness	
 drafter	5	drafter	
@@ -54334,8 +54335,6 @@ ked	5	ked
 kedgeree	5	kedgeree	
 keef	5	keef	
 keelhaul	5	keelhaul	
-kelpie	5	kelpie	
-kelpies	5	kelpie	
 kendo	5	kendo	
 kennings	5	kenning	
 keno	5	keno	
@@ -54434,6 +54433,7 @@ kraal	5	kraal
 kraals	5	kraal	
 kraken	5	kraken	
 kudo	5	kudo	
+kudu	5	kudu	
 kudzu	5	kudzu	
 kulak	5	kulak	
 kulaks	5	kulak	
@@ -54930,6 +54930,7 @@ maillot	5	maillot
 mainmast	5	mainmast	
 mainspring	5	mainspring	
 mainsprings	5	mainspring	
+maintainability	5	maintainability	
 maintainable	5	maintainable	
 maisonette	5	maisonette	
 maisonettes	5	maisonette	
@@ -56618,7 +56619,6 @@ peart	5	peart
 peashooter	5	peashooter	
 peashooters	5	peashooter	
 peaty	5	peaty	
-peavey	5	peavey	
 pebbly	5	pebbly	
 pec	5	pec	
 peccadillo	5	peccadillo	
@@ -56789,6 +56789,7 @@ pharisees	5	pharisee
 pharmacology	5	pharmacology	
 pharmacopoeia	5	pharmacopoeia	
 pharmacopoeias	5	pharmacopoeia	
+pharos	5	pharos	
 pharyngeal	5	pharyngeal	
 phaseout	5	phaseout	
 phenix	5	phenix	
@@ -57764,6 +57765,7 @@ recitative	5	recitative
 recitatives	5	recitative	
 reciter	5	reciter	
 reciters	5	reciter	
+reck	5	reck	
 reclassified	5	reclassify	
 reclassifies	5	reclassify	
 reclassify	5	reclassify	
@@ -57835,7 +57837,6 @@ recursively	5	recursively
 recurve	5	recurve	
 recurved	5	recurve	
 recurving	5	recurve	
-recut	5	recut	
 redact	5	redact	
 redacting	5	redact	
 redaction	5	redaction	
@@ -60111,7 +60112,6 @@ termagant	5	termagant
 termly	5	termly	
 ternary	5	ternary	
 terracotta	5	terracotta	
-terrane	5	terrane	
 terrarium	5	terrarium	
 terrariums	5	terrarium	
 terrazzo	5	terrazzo	
@@ -71507,7 +71507,6 @@ doziness	5	doziness	stretch
 drabber	5	drabber	stretch
 drabbest	5	drabbest	stretch
 drabbet	5	drabbet	stretch
-drabble	5	drabble	stretch
 dracena	5	dracena	stretch
 draconic	5	draconic	stretch
 draff	5	draff	stretch
@@ -79526,6 +79525,8 @@ kegler	5	kegler	stretch
 keister	5	keister	stretch
 keitloa	5	keitloa	stretch
 keloid	5	keloid	stretch
+kelpie	5	kelpie	stretch
+kelpies	5	kelpie	stretch
 kelson	5	kelson	stretch
 kelt	5	kelt	stretch
 kelter	5	kelter	stretch
@@ -79728,7 +79729,6 @@ krugerrand	5	krugerrand	stretch
 kruller	5	kruller	stretch
 krummhorn	5	krummhorn	stretch
 kuchen	5	kuchen	stretch
-kudu	5	kudu	stretch
 kudus	5	kudus	stretch
 kudzus	5	kudzus	stretch
 kukri	5	kukri	stretch
@@ -80901,7 +80901,6 @@ maimer	5	maimer	stretch
 mainbrace	5	mainbrace	stretch
 mainliner	5	mainliner	stretch
 mainsheet	5	mainsheet	stretch
-maintainability	5	maintainability	stretch
 maintop	5	maintop	stretch
 majolica	5	majolica	stretch
 majoritarian	5	majoritarian	stretch
@@ -85457,6 +85456,7 @@ peartrees	5	peartrees	stretch
 peasecod	5	peasecod	stretch
 peatbog	5	peatbog	stretch
 peatmoss	5	peatmoss	stretch
+peavey	5	peavey	stretch
 peba	5	peba	stretch
 peccable	5	peccable	stretch
 peccancy	5	peccancy	stretch
@@ -85931,7 +85931,6 @@ pharmacological	5	pharmacological	stretch
 pharmacologist	5	pharmacologist	stretch
 pharmacologists	5	pharmacologist	stretch
 pharmacopsychosis	5	pharmacopsychosis	stretch
-pharos	5	pharos	stretch
 pharynges	5	pharynges	stretch
 pharyngitis	5	pharyngitis	stretch
 pharyngology	5	pharyngology	stretch
@@ -88775,7 +88774,6 @@ recirculating	5	recirculate	stretch
 recirculation	5	recirculation	stretch
 recitalist	5	recitalist	stretch
 recitativo	5	recitativo	stretch
-reck	5	reck	stretch
 reckoner	5	reckoner	stretch
 reckoners	5	reckoner	stretch
 reclaimable	5	reclaimable	stretch
@@ -88897,6 +88895,7 @@ recusance	5	recusance	stretch
 recusancy	5	recusancy	stretch
 recusant	5	recusant	stretch
 recusants	5	recusant	stretch
+recut	5	recut	stretch
 recycler	5	recycler	stretch
 recyclers	5	recycler	stretch
 redactor	5	redactor	stretch
@@ -90942,7 +90941,6 @@ sensitometer	5	sensitometer	stretch
 sensoria	5	sensoria	stretch
 sensorimotor	5	sensorimotor	stretch
 sensorium	5	sensorium	stretch
-sensuosity	5	sensuosity	stretch
 sente	5	sente	stretch
 sentential	5	sentential	stretch
 sententially	5	sententially	stretch
@@ -92057,7 +92055,6 @@ speechlessly	5	speechlessly	stretch
 speechlessness	5	speechlessness	stretch
 speechmaker	5	speechmaker	stretch
 speechmaking	5	speechmaking	stretch
-speedball	5	speedball	stretch
 speediness	5	speediness	stretch
 speiss	5	speiss	stretch
 spelean	5	spelean	stretch
@@ -94085,6 +94082,7 @@ terpineol	5	terpineol	stretch
 terpsichorean	5	terpsichorean	stretch
 terraform	5	terraform	stretch
 terraformed	5	terraform	stretch
+terrane	5	terrane	stretch
 terraqueous	5	terraqueous	stretch
 terrene	5	terrene	stretch
 terrestrially	5	terrestrially	stretch
