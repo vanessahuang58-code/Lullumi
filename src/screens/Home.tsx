@@ -1,33 +1,41 @@
-import { Button, Card, Heading, Inline, Stack, Text } from '@reactive/silk-native';
+import { a11yState, Button, Card, Heading, Inline, Stack, Text } from '@reactive/silk-native';
 import { Image } from 'expo-image';
 import { Link } from 'expo-router';
+import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
-import sky from '@/assets/art/home-sky.svg';
+import hero from '@/assets/brand/home/hero.webp';
 import { Bookshelf } from '@/stories/Bookshelf';
-import { moodLabel, moodList, moods, stories } from '@/stories/catalog';
+import { moodList, moods, stories, type Mood } from '@/stories/catalog';
 import { brand } from '@/theme/palette';
 import { Page } from '@/ui/Page';
 
+/** At most this many books show on the home page; "See all" opens the rest. */
+const shelfPeek = 8;
+
 export function Home() {
+  // Nothing is picked at first, so the page offers the two vibes and no stories yet.
+  const [mood, setMood] = useState<Mood>();
+
   return (
     <Page>
       <Stack gap="6">
         <View style={styles.hero}>
           <Image
-            source={sky}
-            style={StyleSheet.absoluteFill}
+            source={hero}
+            style={styles.heroArt}
             contentFit="cover"
-            accessible={false}
+            accessibilityLabel="Lumi the fox reads a glowing storybook on the clouds under the moon."
           />
-          <Stack gap="3" align="center" style={styles.heroText}>
-            <Heading level="1" size="xl" style={styles.onSky}>
+          {/* The picture already shows the name and promise; these keep them for screen readers and search. */}
+          <View style={styles.srOnly} testID="sr-only">
+            <Heading level="1" size="xl">
               Lullumi
             </Heading>
-            <Text role="body" style={[styles.onSky, styles.center]}>
-              Stories where your child is the hero.
+            <Text role="body">
+              Personalized, read-along storybook adventures where your child is the hero.
             </Text>
-          </Stack>
+          </View>
         </View>
 
         <Inline gap="3" justify="center" wrap="wrap">
@@ -45,53 +53,81 @@ export function Home() {
 
         <Stack gap="3">
           <Heading level="2" size="md">
-            What kind of story?
+            What time is it?
           </Heading>
-          <Inline gap="3" wrap="wrap">
-            {moodList.map((mood) => (
-              <Link key={mood} href={{ pathname: '/library', params: { mood } }} asChild>
-                <Card interactive="true" padding="3" radius="lg" style={styles.kind}>
+          <Inline
+            gap="3"
+            wrap="wrap"
+            accessibilityRole="radiogroup"
+            accessibilityLabel="Story vibe"
+          >
+            {moodList.map((kind) => {
+              const selected = kind === mood;
+              return (
+                <Card
+                  key={kind}
+                  interactive="true"
+                  padding="4"
+                  radius="lg"
+                  accessibilityRole="radio"
+                  {...a11yState({ checked: selected })}
+                  onPress={() => setMood(kind)}
+                  style={[styles.vibe, selected && styles.picked]}
+                >
                   <Inline gap="3" align="center" wrap="nowrap">
-                    <Image source={moods[mood].cover} style={styles.kindArt} accessible={false} />
+                    <Text role="body" style={styles.vibeIcon} accessible={false}>
+                      {moods[kind].icon}
+                    </Text>
                     <Stack gap="1" style={styles.shrink}>
                       <Heading level="3" size="sm">
-                        {moodLabel(mood)}
+                        {moods[kind].vibe}
                       </Heading>
                       <Text role="bodySm" tone="secondary">
-                        {moods[mood].feel}
+                        {moods[kind].feel}
                       </Text>
                     </Stack>
                   </Inline>
                 </Card>
-              </Link>
-            ))}
+              );
+            })}
           </Inline>
         </Stack>
 
-        <Stack gap="3">
-          <Inline justify="between" align="center">
-            <Heading level="2" size="md">
-              On your shelf
-            </Heading>
-            <Link href="/library" asChild>
-              <Button variant="ghost" tone="accent" size="sm">
-                See all
-              </Button>
-            </Link>
-          </Inline>
-          <Bookshelf stories={stories.slice(0, 4)} />
-        </Stack>
+        {mood && (
+          <Stack gap="3">
+            <Inline justify="between" align="center">
+              <Heading level="2" size="md">
+                {moods[mood].icon} {moods[mood].vibe}
+              </Heading>
+              <Link href={{ pathname: '/library', params: { mood } }} asChild>
+                <Button variant="ghost" tone="accent" size="sm">
+                  See all
+                </Button>
+              </Link>
+            </Inline>
+            <Bookshelf stories={stories.filter((s) => s.mood === mood).slice(0, shelfPeek)} />
+          </Stack>
+        )}
       </Stack>
     </Page>
   );
 }
 
 const styles = StyleSheet.create({
-  hero: { height: 340, borderRadius: 28, overflow: 'hidden' },
-  heroText: { paddingHorizontal: 24, paddingTop: 120 },
-  onSky: { color: brand.moonlight },
-  center: { textAlign: 'center' },
-  kind: { flexGrow: 1, flexBasis: 280 },
-  kindArt: { width: 64, height: 85, borderRadius: 12 },
+  hero: { width: '100%', maxWidth: 620, alignSelf: 'center', borderRadius: 28, overflow: 'hidden' },
+  // The picture is 1228 × 1281.
+  heroArt: { width: '100%', aspectRatio: 1228 / 1281 },
+  srOnly: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    width: 1,
+    height: 1,
+    overflow: 'hidden',
+    opacity: 0,
+  },
+  vibe: { flexGrow: 1, flexBasis: 280, borderWidth: 2, borderColor: 'transparent' },
+  picked: { borderColor: brand.honey },
+  vibeIcon: { fontSize: 36, lineHeight: 44 },
   shrink: { flexShrink: 1 },
 });

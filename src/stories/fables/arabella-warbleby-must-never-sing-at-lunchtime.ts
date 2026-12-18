@@ -1,0 +1,211 @@
+import type { PageTexts, StarterStory } from '../starter/types';
+
+/** Ages 2-3 at the simplest level. */
+const step1: PageTexts = [
+  'Nightingales sing, {name}!',
+  'Mi-mi-MEEE!',
+  'Never by day. NEVER!',
+  'Hello, Dashel bat!',
+  'Oops! Petals fly.',
+  'Noon song. La la!',
+  'Swish! Caught!',
+  'Now? NEVER by day.',
+  '“Bit late,” says Dashel.',
+  'Oh. Bother.',
+  '{name} spots one cup.',
+  'Sing by day? Yes!',
+  'Rattle! Fluff!',
+  'A goose tear. Plop.',
+  'Click! Door open.',
+  'Out! And back.',
+  'Be careful first!',
+  'Noon song, {name}!',
+];
+
+/** Ages 2-3 harder and ages 4-5 simple. */
+const step2: PageTexts = [
+  'Here is all you need to know about nightingales, {name}.',
+  'Nightingales love to sing. Arabella warms up. Mi-mi-MEEE!',
+  'But a nightingale must NEVER sing in the daytime. Never!',
+  'Dashel the bat hangs on Arabella’s cage. “Why only at night?”',
+  'One windy day, all of Arabella’s rule petals blew away.',
+  'So she sang at noon, at the grumpy Duchess’s party!',
+  'Swish! The Duchess caught her and put her in a golden cage.',
+  '“So now I NEVER sing by day,” says Arabella. “Just in case.”',
+  '“Bit late,” says Dashel. “Be careful BEFORE you get caught.”',
+  'Arabella looks at her cage. “Oh,” she says. “Bother.”',
+  '{name} sees the Duchess eating lunch all alone. Just one cup.',
+  'So Arabella breaks the rule. She sings in the daytime!',
+  'The teacups rattle. The Duchess’s feathers fluff up.',
+  'The Duchess cries one goose tear. “Nobody sings to me.”',
+  '{name} asks, “Could Arabella visit instead?” Click! The door opens.',
+  'Arabella flies out. Then she flies back, onto the Duchess’s head.',
+  'Arabella writes a new rule: “Be careful BEFORE.”',
+  'Now, every noon, Arabella sings for the Duchess. And {name}.',
+];
+
+/** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
+const step3: PageTexts = [
+  'Here is everything you need to know about nightingales. {name} should listen closely, because there will be rules.',
+  'Rule one: nightingales love to sing. Arabella Warbleby warms up every evening. “Mi-mi-MEEE!” The moths clap their tiny wings.',
+  'Rule two, the biggest rule: a nightingale must NEVER sing in the daytime. Never, ever. Not even a hum.',
+  'Here comes Dashel Dangleworth, the night postbat. He hangs upside down on Arabella’s golden cage. “Why only at night?”',
+  'Arabella sighs. She writes her rules on rose petals. One windy noon, they all blew away. Even the NEVER one.',
+  'So she sang at noon, right over Duchess Grumbleberry’s garden party. Every teacup rattled. Every guest went “Ooh!”',
+  'The Duchess, a grumpy goose in pearls, swished her butterfly net. Swish! Arabella ended up in a golden cage.',
+  '“So now,” says Arabella, “I NEVER sing in the daytime. Not one note. Just in case.”',
+  'Dashel blinks upside down. “Bit late for that. You should have been careful BEFORE you got caught, not after.”',
+  'Arabella looks at the bars. She looks at her petals. “Oh,” she says. “Oh, bother.”',
+  '{name} peeks through the window. The Duchess is eating lunch alone in a huge hall, with just one teacup.',
+  '“Why does the Duchess want a song so much?” asks {name}. Arabella thinks. Then she breaks the rule. She sings!',
+  'In the daytime! The teacups rattle. The cake wobbles. The Duchess’s feathers fluff up like a pillow.',
+  'The Duchess cries one big goose tear. “Nobody has ever sung to me at lunchtime,” she sniffs.',
+  '“Could Arabella just visit you, every day at noon?” asks {name}. The Duchess thinks. Then, click! The cage door opens.',
+  'Arabella flies out into the sunshine. Then she flies back and lands right on the Duchess’s head.',
+  'She writes a brand-new petal: “Be careful BEFORE.” Dashel nods upside down. “Better,” he says.',
+  'So now you know everything about nightingales. They sing at night. And at noon, for a goose. {name} sings too.',
+];
+
+/** Ages 4-5 challenging, ages 6-7 harder and ages 8-9 simple. */
+const step4: PageTexts = [
+  'Here is everything you need to know about nightingales. {name} should listen very closely, because there are rules, and nightingales take their rules very, very seriously.',
+  'Rule one: nightingales love to sing. Arabella Warbleby, a small brown bird with a pink ribbon at her throat, warms up every evening. “Mi-mi-MEEE!” The moths clap their dusty wings.',
+  'Rule two, the biggest rule of all: a nightingale must NEVER sing in the daytime. Never, ever. Not a tweet, not a hum, not even a little whistle in the bath.',
+  'Here comes Dashel Dangleworth, the night postbat, with a satchel full of moth mail. He hangs upside down on Arabella’s golden cage, and three letters fall out. “Why do you only sing at night?”',
+  'Arabella sighs. She writes all her rules on rose petals and keeps them on a string. One windy noon, the whole string blew away. Even the NEVER petal.',
+  'So, without her rule, she sang at noon, right over Duchess Grumbleberry’s garden party at Quincewood Hall. Every teacup rattled. Every guest went “Ooooh!”',
+  'The Duchess is a grumpy old goose in pearls who never smiles. She grabbed her butterfly net. Swish! And Arabella ended up in a golden cage on the windowsill.',
+  '“So now,” says Arabella, fluffing her ribbon, “I NEVER sing in the daytime. Not one single note. Just in case somebody catches me.”',
+  'Dashel blinks, upside down. “Hmm. Bit late for that, isn’t it? You’re already caught. You should have been careful BEFORE it happened, not after.”',
+  'Arabella looks at the golden bars. She looks at her petals. “Oh,” she says in a very small voice. “Oh, bother. You’re right.”',
+  '{name} peeks in through the window. The Duchess is eating lunch all alone at a table for twenty, with one teacup and one sad little sandwich.',
+  '“Why does the Duchess want a song so much?” asks {name}. Arabella looks at the lonely goose. Then she takes a breath and breaks the biggest rule. She sings!',
+  'In the daytime! The teacups rattle. The jelly wobbles. The Duchess’s feathers fluff up like a pillow, and the corner of her beak goes… up?',
+  'The Duchess cries one big, round goose tear. It plops into her tea. “Nobody has ever sung to me at lunchtime,” she sniffs. “Nobody visits at all.”',
+  '“Could Arabella visit you instead, every day at noon?” asks {name}. The Duchess thinks for a long, grumpy moment. Then, click! She opens the cage door.',
+  'Arabella flies out into the sunshine, round the chimneys and over the roses. Then she flies back and lands right on top of the Duchess’s head.',
+  'She writes a brand-new petal and ties it on extra tight: “Be careful BEFORE.” Dashel nods, upside down, and two more letters fall out. “Better,” he says.',
+  'So now you know everything about nightingales. They sing at night. And at noon, at Quincewood Hall, for a goose who hums along badly. And for {name}.',
+];
+
+/** Ages 6-7 challenging and ages 8-9 harder. */
+const step5: PageTexts = [
+  'Here is everything you need to know about nightingales. {name} should listen very closely, because there are rules, and nightingales take their rules very, very seriously. More seriously than bedtimes. More seriously than pudding.',
+  'Rule one: nightingales love to sing. Arabella Warbleby, a small brown bird with a pink ribbon tied at her throat, warms up every single evening. “Mi-mi-MEEE!” The moths clap their dusty little wings.',
+  'Rule two, the biggest rule of all: a nightingale must NEVER sing in the daytime. Never, ever, ever. Not a tweet, not a hum, not even a tiny little whistle in the bath with the door shut.',
+  'Here comes Dashel Dangleworth, the night postbat, with a satchel full of moth mail. He hangs upside down on Arabella’s golden cage, and three letters fall out of his satchel. “So why do you only sing at night?”',
+  'Arabella sighs. She writes all her rules on rose petals and keeps them on a string, like bunting. But one windy noon, the whole string blew away over the hedge. Even the NEVER petal.',
+  'So, without her rule, she forgot, and sang at noon, right over Duchess Grumbleberry’s garden party at Quincewood Hall. Every teacup rattled. Every guest went “Ooooh!” and dropped a scone.',
+  'The Duchess is a grumpy old goose in pearls who has never smiled, not even once. She grabbed her butterfly net. Swish! And Arabella ended up in a golden cage on the windowsill.',
+  '“So now,” says Arabella, fluffing her ribbon, “I NEVER sing in the daytime. Not one single note. I am being extremely careful, just in case somebody catches me.”',
+  'Dashel blinks, upside down. “Hmm. Bit late for that, isn’t it? You’re already caught. The time to be careful was BEFORE it happened. Being careful now is like shutting the gate after the cows have gone.”',
+  'Arabella looks at the golden bars. She looks at her petals. Then she looks at the bars again. “Oh,” she says in a very small voice. “Oh, bother. You’re completely right.”',
+  '{name} peeks in through the tall window. The Duchess is eating lunch all alone at a long table for twenty, with one teacup, one sad little sandwich, and nobody to pass the salt.',
+  '“Why does the Duchess want a song so much?” asks {name}. Arabella looks at the lonely goose for a long time. Then she takes a deep breath and breaks the biggest rule of all. She sings!',
+  'In the daytime! The teacups rattle. The jelly wobbles. The Duchess’s feathers fluff up like a pillow, and the corner of her grumpy orange beak goes… up? Is that a smile? It is a small one.',
+  'The Duchess cries one big, round goose tear. It plops into her tea. “Nobody has ever sung to me at lunchtime,” she sniffs. “Nobody ever visits Quincewood Hall at all.”',
+  '“Could Arabella just visit you instead, every day at noon?” asks {name}. The Duchess thinks for a long, grumpy moment, tapping her pearls. Then, click! She opens the little golden door.',
+  'Arabella flies out into the sunshine, round the chimneys, over the roses and twice round the pond. Then she flies back and lands right on top of the Duchess’s head, like a small brown hat.',
+  'She writes a brand-new petal and ties it on extra, extra tight: “Be careful BEFORE.” Dashel nods, upside down, and two more letters fall out of his satchel. “Better,” he says. “Much better.”',
+  'So now you know everything about nightingales. They sing at night. And at noon, at Quincewood Hall, for a goose who hums along very badly and smiles a lot more. And for {name}, of course.',
+];
+
+/** Ages 8-9 at the most challenging level. */
+const step6: PageTexts = [
+  'Here is everything you need to know about nightingales. {name} should listen very closely, because there are rules, and nightingales take their rules very, very seriously. More seriously than bedtimes. More seriously than pudding. Possibly more seriously than anybody.',
+  'Rule one: nightingales love to sing. Arabella Warbleby, a small brown bird with a pink ribbon tied at her throat, warms up every single evening on the garden wall. “Mi-mi-MEEE!” The moths gather round and clap their dusty little wings.',
+  'Rule two, the biggest rule of all: a nightingale must NEVER sing in the daytime. Never, ever, ever. Not a tweet, not a hum, not a tra-la-la, not even a tiny little whistle in the bath with the door shut tight.',
+  'Here comes Dashel Dangleworth, the night postbat, with a satchel full of moth mail. He hangs upside down on Arabella’s golden cage, as he always does, and three letters fall out of his satchel, as they always do. “So why do you only sing at night?”',
+  'Arabella sighs a long, musical sigh. She writes all her rules on rose petals and keeps them strung together like bunting. But one blustery noon, the whole string blew away over the hedge and into the next county. Even the NEVER petal.',
+  'So, without her rule to remind her, she forgot, and sang at noon, right over Duchess Grumbleberry’s garden party at Quincewood Hall. Every teacup rattled. Every guest went “Ooooh!” and dropped a scone into the lemonade.',
+  'The Duchess is a grumpy old goose in three strings of pearls, and nobody has ever seen her smile, not even once. She grabbed her butterfly net. Swish! And Arabella ended up in a golden cage on the windowsill.',
+  '“So now,” says Arabella, fluffing her ribbon importantly, “I NEVER sing in the daytime. Not one single note. I am being extremely careful, all day long, just in case somebody comes along and catches me.”',
+  'Dashel blinks, upside down. “Hmm. Bit late for that, isn’t it? You’re already caught. The time to be careful was BEFORE it happened. Being careful now is like shutting the gate after the cows have all wandered off to the seaside.”',
+  'Arabella looks at the golden bars. She looks at her petals. Then she looks at the bars again, just to be sure. “Oh,” she says in a very small voice. “Oh, bother. You’re completely, annoyingly right.”',
+  '{name} peeks in through the tall window. The Duchess is eating lunch all alone at a long table set for twenty, with one teacup, one sad little cucumber sandwich, and nobody at all to pass the salt.',
+  '“Why does the Duchess want a song so much?” asks {name}. Arabella looks at the lonely goose for a long, long time. Then she takes a deep breath, puffs out her little chest, and breaks the biggest rule of all. She sings!',
+  'In the daytime! The teacups rattle. The jelly wobbles. The chandelier tinkles along. The Duchess’s feathers fluff up like a pillow, and the corner of her grumpy orange beak goes… up? Is that a smile? It is. A small one, but a real one.',
+  'The Duchess cries one big, round goose tear. It plops straight into her tea. “Nobody has ever sung to me at lunchtime,” she sniffs. “Nobody ever visits Quincewood Hall at all. I thought if I kept a song, I would not be lonely.”',
+  '“Could Arabella just visit you instead, every day at noon?” asks {name}. The Duchess thinks for a long, grumpy moment, tapping her pearls with one wing. Then, click! She opens the little golden door herself.',
+  'Arabella flies out into the sunshine, round the chimneys, over the roses and twice round the duck pond for good measure. Then she flies straight back and lands right on top of the Duchess’s head, like a small, cheerful brown hat.',
+  'She writes a brand-new petal and ties it onto her string extra, extra tight: “Be careful BEFORE.” Dashel nods approvingly, upside down, and two more letters fall out of his satchel. “Better,” he says. “Much better.”',
+  'So now you know everything about nightingales. They sing at night. And at noon, at Quincewood Hall, for a goose who hums along very badly and smiles a great deal more than she used to. And for {name}, of course.',
+];
+
+export default {
+  id: 'arabella-warbleby-must-never-sing-at-lunchtime',
+  title: 'Arabella Warbleby Must Never Sing at Lunchtime',
+  mood: 'daytime',
+  genre: 'fablesCareful',
+  voice: 'silly-rules',
+  touches: ['grumpy-heart', 'kind-heroes'],
+  source: {
+    tale: 'The Nightingale and the Bat',
+    origin: 'Aesopic tradition',
+  },
+  blurb:
+    'Rule number one: nightingales love to sing. Rule number two: they must NEVER sing in the daytime. Guess what happens? A blunt postbat, a lonely goose in pearls and {name} bend the rules at lunchtime.',
+  lesson: 'Be careful before trouble comes, because being careful afterwards is too late.',
+  artStyle:
+    'Elegant ink-and-wash with soft gouache, like a gently comic book of rules: each rule appears in curly hand-lettering on a rose petal floating across the page. Palette of rose pink, cream, moss green and a deep twilight blue for night pages, with bright buttery sunlight for noon. Arabella Warbleby is a small, round brown nightingale with a pale chest and a pink satin ribbon tied in a bow at her throat; her rules are written on rose petals strung like bunting. Dashel Dangleworth is a small fruit bat with ginger fur, big round ears and a scuffed blue postbag that always spills letters when he hangs upside down. Duchess Grumbleberry is a large, stately white goose with an orange beak, three strings of pearls and a long-handled butterfly net, living at Quincewood Hall, a pink-brick manor with tall windows and a rose garden. The golden birdcage is roomy, with a swing and a dish of raisins, never frightening.',
+  scenes: [
+    'A title-page feel: rose petals with curly writing drifting over a garden wall at dusk; the child listening, ready to learn the rules.',
+    'RULE ONE petal: Arabella warming up on a garden wall, beak wide open; a crowd of moths clapping.',
+    'RULE TWO petal in big red letters: “NEVER in the daytime”; a grumpy sun peeping over the hill and Arabella clamping her beak shut.',
+    'Night at Quincewood Hall: Dashel the postbat hanging upside down from the golden cage on the windowsill, letters fluttering out of his bag.',
+    'Flashback: a gust of wind carrying Arabella’s string of rose-petal rules over the hedge, the NEVER petal last of all.',
+    'Flashback: Arabella singing at noon above a garden party; teacups rattling, guests gasping, a scone splashing into lemonade.',
+    'Flashback: the grumpy goose Duchess in pearls swishing a butterfly net; Arabella landing in the roomy golden cage.',
+    'Arabella in the cage in daylight, beak firmly shut, holding up a petal that says “Just in case”.',
+    'Dashel upside down, deadpan, pointing a wing at the cage bars; in a little thought bubble, a gate being shut after the cows have left.',
+    'Arabella looking from the bars to her petals and back again, with a tiny “Oh.”',
+    'The child peeking through the tall window at the Duchess eating alone at a table for twenty, one teacup and one small sandwich.',
+    'The child asking; Arabella puffing out her chest and singing in bright noon sunshine.',
+    'Teacups rattling, jelly wobbling, chandelier tinkling; the Duchess’s feathers fluffed and a small smile on her beak.',
+    'One big goose tear plopping into the teacup; the Duchess sniffing into a lace hanky.',
+    'The Duchess opening the little golden door; the child beside her.',
+    'Arabella flying over chimneys, roses and the duck pond, then perched on top of the Duchess’s head like a little hat.',
+    'Arabella tying a new petal onto her string: “Be careful BEFORE”; Dashel nodding upside down, two letters falling out.',
+    'Noon at Quincewood Hall: Arabella singing, the Duchess humming badly with a big smile, Dashel asleep upside down, the child joining in.',
+  ],
+  text: {
+    '2-3': { simple: step1, harder: step2, challenging: step3 },
+    '4-5': { simple: step2, harder: step3, challenging: step4 },
+    '6-7': { simple: step3, harder: step4, challenging: step5 },
+    '8-9': { simple: step4, harder: step5, challenging: step6 },
+  },
+  choices: [
+    {
+      afterPage: 4,
+      ask: 'Dashel’s letters are falling out! Should {name} pick them up, or hold the bag shut?',
+      options: [
+        {
+          icon: '✉️',
+          label: 'Pick them up',
+          line: '{name} picks up the letters, one, two, three.',
+        },
+        {
+          icon: '👜',
+          label: 'Hold the bag shut',
+          line: '{name} holds the bag shut. No more letters fall.',
+        },
+      ],
+    },
+    {
+      afterPage: 10,
+      ask: 'How should {name} get a look inside the hall: tiptoe round the side, or climb onto a flowerpot?',
+      options: [
+        {
+          icon: '🤫',
+          label: 'Tiptoe round the side',
+          line: '{name} tiptoes round the side of the hall.',
+        },
+        {
+          icon: '🪴',
+          label: 'Climb onto a flowerpot',
+          line: '{name} climbs onto a big flowerpot to see.',
+        },
+      ],
+    },
+  ],
+} satisfies StarterStory;

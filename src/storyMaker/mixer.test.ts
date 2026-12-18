@@ -1,7 +1,7 @@
 import { describe, expect, it } from '@jest/globals';
 
 import { findBlocked } from '@/safety/blockedWords';
-import { ageGroups, readingLevels } from '@/stories/starter';
+import { ageGroups, readingLevels } from '@/stories/starter/types';
 import { readDictionary } from '@/words/dictionary';
 import words from '@/words/dictionaryData';
 import type { SchoolGrade } from '@/words/grades';

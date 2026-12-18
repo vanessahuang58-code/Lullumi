@@ -2,14 +2,8 @@ import { describe, expect, it } from '@jest/globals';
 
 import { schoolGrades } from '@/words/grades';
 
-import {
-  ageGroups,
-  gradeForVersion,
-  readingLevels,
-  starterStories,
-  storyPages,
-  storyVersion,
-} from '.';
+import { starterStories } from '.';
+import { ageGroups, gradeForVersion, readingLevels, storyPages, storyVersion } from './reading';
 import type { PageTexts } from './types';
 
 function averageWords(pages: PageTexts): number {
@@ -23,9 +17,9 @@ describe('starter stories', () => {
   });
 
   describe.each(starterStories.map((story) => [story.id, story] as const))('%s', (_id, story) => {
-    it('has 8 to 16 pages', () => {
+    it('has 8 to 18 pages', () => {
       expect(story.scenes.length).toBeGreaterThanOrEqual(8);
-      expect(story.scenes.length).toBeLessThanOrEqual(16);
+      expect(story.scenes.length).toBeLessThanOrEqual(18);
     });
 
     it("asks its questions by the child's name, between pages, in order", () => {
@@ -57,6 +51,13 @@ describe('starter stories', () => {
       );
       expect(simple).toBeLessThan(harder);
       expect(harder).toBeLessThan(challenging);
+    });
+
+    it('names its voice when it uses touches, and only a few different ones', () => {
+      const used = story.touches ?? [];
+      expect(new Set(used).size).toBe(used.length);
+      expect(used.length).toBeLessThanOrEqual(3);
+      if (used.length) expect(story.voice).toBeDefined();
     });
 
     it.each(readingLevels)('%s level gets longer with each older age group', (level) => {

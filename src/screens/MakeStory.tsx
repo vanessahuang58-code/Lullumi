@@ -14,14 +14,8 @@ import { Stack as Screen, useLocalSearchParams, useRouter } from 'expo-router';
 import { Suspense, useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
-import firefly from '@/assets/art/firefly-forest.svg';
-import jadeRabbit from '@/assets/art/jade-rabbit.svg';
-import lanterns from '@/assets/art/moonlit-lantern-path.svg';
-import kite from '@/assets/art/rainbow-kite.svg';
-import sleepyStar from '@/assets/art/sleepy-star.svg';
-import whale from '@/assets/art/star-whale.svg';
 import { BookReader } from '@/reader/BookReader';
-import type { Book } from '@/reader/books';
+import { paintedById, type Book } from '@/reader/books';
 import { getReaderSettings } from '@/reader/settings';
 import { removeBlocked } from '@/safety/blockedWords';
 import {
@@ -62,9 +56,9 @@ export function MakeStory() {
   );
 }
 
-/** Pictures for made stories until each one can have its own painted pages. */
-const dayArt = [kite, firefly, whale, jadeRabbit, lanterns, sleepyStar];
-const nightArt = [sleepyStar, lanterns, whale, jadeRabbit, firefly, kite];
+/** Pictures for made stories until each one can have its own painted pages: a painted book's, day or night. */
+const dayArt = paintedById.get('collected-clouds')!.pictures;
+const nightArt = paintedById.get('night-the-stars-fell-down')!.pictures;
 
 function MadeReader({ id }: { readonly id: string }) {
   const made = useSuspense(getMadeStory, { id });

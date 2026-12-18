@@ -1,6 +1,6 @@
 import { Endpoint, Entity } from '@data-client/endpoint';
 
-import type { StarterStory } from '@/stories/starter';
+import type { StarterStory } from '@/stories/starter/types';
 import { loadSaved, save } from '@/storage/device';
 
 import { blockedIn } from './storyText';

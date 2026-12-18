@@ -5,7 +5,8 @@ import { join } from 'path';
 
 import { describe, expect, it } from '@jest/globals';
 
-import { starterStories, storyPages, storyVersion } from '@/stories/starter';
+import { starterStories } from '@/stories/starter';
+import { storyPages, storyVersion } from '@/stories/starter/reading';
 
 import { schoolGrades, wordGrades, type SchoolGrade, type WordGrade } from './grades';
 

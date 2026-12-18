@@ -1,12 +1,7 @@
 import { Endpoint, Entity } from '@data-client/endpoint';
 
-import {
-  ageGroups,
-  gradeForVersion,
-  readingLevels,
-  type AgeGroup,
-  type ReadingLevel,
-} from '@/stories/starter';
+import { ageGroups, gradeForVersion, readingLevels } from '@/stories/starter/reading';
+import type { AgeGroup, ReadingLevel } from '@/stories/starter/types';
 import { loadSaved, save } from '@/storage/device';
 import { schoolGrades, wordStretches, type SchoolGrade, type WordStretch } from '@/words/grades';
 

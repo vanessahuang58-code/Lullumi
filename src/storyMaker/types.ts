@@ -1,5 +1,5 @@
 import type { Mood } from '@/stories/catalog';
-import type { StarterStory } from '@/stories/starter';
+import type { StarterStory } from '@/stories/starter/types';
 import type { SchoolGrade } from '@/words/grades';
 
 /** The five kinds of story a family can ask for, each with its own kind of climax and ending. */

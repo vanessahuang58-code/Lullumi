@@ -5,7 +5,7 @@ import {
   type ChoiceMoment,
   type ReadingLevel,
   type StarterStory,
-} from '@/stories/starter';
+} from '@/stories/starter/types';
 import { loadDictionary, type Dictionary } from '@/words/dictionary';
 import { schoolGrades, wordGrades, type SchoolGrade } from '@/words/grades';
 
