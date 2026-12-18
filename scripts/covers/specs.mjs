@@ -1498,6 +1498,8 @@ const library = {
     props: ['notes'],
   },
 
+  // Drawn with the retold fables; kept here so every other cover keeps its place.
+  'lion-and-mouse': fableCovers['lion-and-mouse'],
   'lion-who-hated-losing': {
     sky: 'sunny',
     ground: 'jungle',
@@ -2653,6 +2655,7 @@ const library = {
     props: ['sparkles'],
   },
 
+  'tortoise-and-hare': fableCovers['tortoise-and-hare'],
   'toy-train-to-toybox-kingdom': {
     sky: 'day',
     ground: 'hills',

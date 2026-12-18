@@ -7,14 +7,15 @@ export default {
     moon: [90, 120, 26],
     backdrop: [S('cloudFriend', 450, 200, 0.6, { color: '#f6f2ff', sleepy: true })],
     subjects: [
-      S('bird', 300, 440, 1.1, {
+      S('eagle', 300, 440, 1.1, {
         color: '#7a5a3a',
         belly: '#f0e6d2',
         mouth: 'o',
         hat: 'pirate',
       }),
-      S('bee', 150, 610, 0.45, {
-        color: '#4caf50',
+      S('beetle', 150, 610, 0.45, {
+        color: '#2a3440',
+        shellColor: '#4caf50',
         belly: '#b8e8a0',
         extras: ['scarf'],
         scarfColor: '#e8443a',
@@ -44,11 +45,9 @@ export default {
     ground: 'hills',
     sun: [480, 130, 36],
     subjects: [
-      S('bird', 290, 450, 1.1, {
+      S('rooster', 290, 450, 1.1, {
         color: '#d8402a',
         belly: '#f6c08a',
-        extras: ['hairtuft'],
-        maneColor: '#e8243a',
         mouth: 'open',
       }),
       S('gem', 300, 650, 0.35, { color: '#d81a4a' }),
@@ -92,7 +91,7 @@ export default {
     ground: 'room',
     wall: { windowAt: [470, 200] },
     moon: [470, 190, 26],
-        subjects: [
+    subjects: [
       S('lion', 300, 470, 0.9, {
         color: '#e0b060',
         maneColor: '#2a1a14',
@@ -146,7 +145,7 @@ export default {
     ground: 'hills',
     backdrop: [S('star', 470, 160, 0.4, { face: true, sleepy: true, float: true })],
     subjects: [
-      S('bird', 300, 440, 1.1, {
+      S('eagle', 300, 440, 1.1, {
         color: '#e8eef6',
         belly: '#ffffff',
         wingColor: '#f3c37e',
@@ -236,10 +235,10 @@ export default {
     ground: 'jungle',
     sun: [480, 110, 36],
     subjects: [
-      S('dino', 300, 460, 1.1, {
+      S('crocodile', 300, 460, 1.1, {
         color: '#4fa04a',
         belly: '#c8e8a0',
-        spikeColor: '#2f7a3a',
+        patternColor: '#2f7a3a',
         extras: ['scarf'],
         scarfColor: '#e8243a',
         mouth: 'smile',
@@ -458,10 +457,8 @@ export default {
     subjects: [
       S('pot', 300, 500, 0.85, { color: '#3a3448', bubble: '#ffd88a' }),
       S('goose', 120, 430, 0.5, { mouth: 'open' }),
-      S('bird', 480, 420, 0.45, {
+      S('rooster', 480, 420, 0.45, {
         color: '#d8402a',
-        extras: ['hairtuft'],
-        maneColor: '#e8243a',
         mouth: 'open',
       }),
       S('bird', 300, 270, 0.35, { color: '#a87a4a', pattern: 'spots', float: true, mouth: 'o' }),
@@ -533,8 +530,9 @@ export default {
     moon: [90, 110, 18],
     backdrop: [S('kite', 470, 210, 0.45, { color: '#c85ab0', face: true })],
     subjects: [
-      S('bird', 300, 450, 1.1, {
-        color: '#c08a4a',
+      S('eagle', 300, 450, 1.1, {
+        color: '#8a5a3a',
+        headColor: '#c08a4a',
         belly: '#fff0d8',
         hat: 'beanie',
         mouth: 'open',
@@ -581,9 +579,8 @@ export default {
     ground: 'hills',
     moon: [90, 110, 22],
     subjects: [
-      S('chameleon', 300, 460, 1.1, {
+      S('snake', 300, 460, 1.1, {
         color: '#a8e04a',
-        pattern: 'spots',
         patternColor: '#ffe03a',
         mouth: 'o',
       }),
@@ -617,7 +614,7 @@ export default {
     ground: 'meadow',
     backdrop: [S('house', 470, 360, 0.5, { color: '#c8402a' })],
     subjects: [
-      S('bird', 290, 450, 1.15, {
+      S('eagle', 290, 450, 1.15, {
         color: '#7a4a2a',
         belly: '#ffffff',
         extras: ['scarf'],
@@ -626,11 +623,9 @@ export default {
         mouth: 'o',
         r: -8,
       }),
-      S('bird', 470, 620, 0.42, {
+      S('hen', 470, 620, 0.42, {
         color: '#b08a5a',
         pattern: 'spots',
-        extras: ['hairtuft'],
-        maneColor: '#e8243a',
         mouth: 'open',
       }),
       S('magpie', 120, 330, 0.3, { color: '#2a2438', float: true }),
@@ -642,10 +637,9 @@ export default {
     ground: 'room',
     wall: { windowAt: [450, 220], wall: '#e8d0b0' },
     subjects: [
-      S('chameleon', 300, 460, 1.05, {
+      S('snake', 300, 460, 1.05, {
         color: '#5aa84a',
         belly: '#ffe07a',
-        pattern: 'stripes',
         patternColor: '#e8c43a',
         mouth: 'o',
       }),

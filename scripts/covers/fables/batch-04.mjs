@@ -1,24 +1,15 @@
 import { S, kid } from '../shorthands.mjs';
 
-// Stand-ins: pig, boar, hog and sow = recolored hippo with a curly tail; crow,
-// raven and jackdaw = recolored magpie; swallow and kite = recolored bird;
-// stork and heron = recolored flamingo; stoat = slim recolored fox; beaver =
-// otter; capybara = brown hippo; bull = recolored cow; ibex = caramel goat;
-// leopard = golden tiger with spots; llama = giraffe without spots; doe =
+// Stand-ins: boar, hog and sow = recolored pig; raven and jackdaw = recolored
+// crow; kite = recolored eagle; swallow = recolored bird; stork and heron =
+// recolored crane; stoat = slim recolored fox; capybara = brown hippo; bull =
+// recolored cow; ibex = caramel goat; leopard = golden tiger with spots; doe =
 // spotted reindeer with pointy ears; gnat and flies = small recolored bees;
 // bat = winged mouse; dolphin = small grey whale; jug and honey pot = teapot or
 // jar; fir = xmasTree; bramble = purple-fruited tree; millipede = a curve of
 // small round critters.
-const pig = (x, y, s, o = {}) =>
-  S('hippo', x, y, s, { color: '#ffb0c0', belly: '#ffd8e0', ears: 'floppy', tail: 'curl', ...o });
-const crow = (x, y, s, o = {}) =>
-  S('magpie', x, y, s, {
-    color: '#2e2a3a',
-    belly: '#4a4658',
-    facePatch: '',
-    wingColor: '#3e3a50',
-    ...o,
-  });
+const pig = (x, y, s, o = {}) => S('pig', x, y, s, o);
+const crow = (x, y, s, o = {}) => S('crow', x, y, s, o);
 const stoat = (x, y, s, o = {}) =>
   S('fox', x, y, s, {
     color: '#a8683a',
@@ -28,8 +19,7 @@ const stoat = (x, y, s, o = {}) =>
     headW: 54,
     ...o,
   });
-const stork = (x, y, s, o = {}) =>
-  S('flamingo', x, y, s, { color: '#f6f4fa', belly: '#ffffff', ...o });
+const stork = (x, y, s, o = {}) => S('crane', x, y, s, { wingColor: '#3a3a4e', ...o });
 const bull = (x, y, s, o = {}) =>
   S('cow', x, y, s, { color: '#7a4a2e', belly: '#e8c8a8', pattern: 'none', ...o });
 const segment = (x, y, s, o = {}) =>
@@ -93,7 +83,12 @@ export default {
         fluffColor: '#f8f4ff',
         mouth: 'open',
       }),
-      S('hare', 120, 560, 0.55, { color: '#a8c4e8', belly: '#e8f0ff', extras: ['scarf'], scarfColor: '#7a4ab0' }),
+      S('hare', 120, 560, 0.55, {
+        color: '#a8c4e8',
+        belly: '#e8f0ff',
+        extras: ['scarf'],
+        scarfColor: '#7a4ab0',
+      }),
       kid(490, 610, 0.48, { pose: 'up', mouth: 'smile' }),
       S('acorn', 230, 680, 0.25),
     ],
@@ -149,7 +144,7 @@ export default {
     subjects: [
       S('teapot', 290, 470, 0.95, { color: '#6a8ae8', mouth: 'none' }),
       S('flower', 290, 300, 0.35, { color: '#ffffff', center: '#ffd23a', float: true }),
-      S('chameleon', 480, 600, 0.5, { color: '#a8e04a', mouth: 'open' }),
+      S('grasshopper', 480, 600, 0.5, { color: '#a8e04a', mouth: 'open' }),
       kid(110, 610, 0.48, { pose: 'point', mouth: 'smile' }),
     ],
     props: ['sparkles'],
@@ -160,9 +155,14 @@ export default {
     moon: [480, 120, 36],
     backdrop: [S('tree', 110, 320, 0.55, { color: '#6a9a5a', fruit: '#e8303a' })],
     subjects: [
-      S('bird', 300, 460, 1.0, { color: '#2a3a7a', belly: '#fff0dc', wingColor: '#3a4a8a', mouth: 'open' }),
+      S('bird', 300, 460, 1.0, {
+        color: '#2a3a7a',
+        belly: '#fff0dc',
+        wingColor: '#3a4a8a',
+        mouth: 'open',
+      }),
       S('map', 470, 450, 0.3, { r: 8 }),
-      stork(470, 600, 0.45, { hat: 'straw' }),
+      stork(470, 600, 0.45, { hat: 'straw', legColor: '#e0403a', beakColor: '#e0403a' }),
       S('wheat', 160, 650, 0.35),
       kid(110, 610, 0.45, { pose: 'up', mouth: 'o' }),
     ],
@@ -287,7 +287,7 @@ export default {
     subjects: [
       S('cat', 300, 470, 1.05, { color: '#8a90a8', mouth: 'o', hat: 'ninja' }),
       S('homework', 460, 460, 0.35, { r: 10 }),
-      S('bird', 470, 260, 0.35, { color: '#8a5a3a', belly: '#ffffff', float: true }),
+      S('eagle', 470, 260, 0.35, { color: '#8a5a3a', belly: '#ffffff', float: true }),
       pig(480, 620, 0.42, { color: '#e8a0a0', mouth: 'smile' }),
       kid(110, 620, 0.45, { pose: 'point', mouth: 'open' }),
     ],
@@ -309,7 +309,13 @@ export default {
     ground: 'hills',
     moon: [470, 110, 22],
     subjects: [
-      S('owl', 300, 460, 1.05, { color: '#d8b07a', facePatch: '#fff6ea', mouth: 'o', extras: ['scarf'], scarfColor: '#d8a83a' }),
+      S('owl', 300, 460, 1.05, {
+        color: '#d8b07a',
+        facePatch: '#fff6ea',
+        mouth: 'o',
+        extras: ['scarf'],
+        scarfColor: '#d8a83a',
+      }),
       S('sheep', 480, 610, 0.5, { pattern: 'spots', patternColor: '#6a4028', mouth: 'smile' }),
       S('magnifier', 130, 380, 0.3, { float: true, r: 15 }),
       kid(110, 610, 0.45, { pose: 'point', mouth: 'o' }),
@@ -321,7 +327,13 @@ export default {
     ground: 'forest',
     moon: [100, 100, 22],
     subjects: [
-      S('otter', 300, 460, 1.1, { color: '#7a4a2a', belly: '#c8986a', mouth: 'open', extras: ['scarf'], scarfColor: '#d0302a' }),
+      S('beaver', 300, 460, 1.1, {
+        color: '#7a4a2a',
+        belly: '#c8986a',
+        mouth: 'open',
+        extras: ['scarf'],
+        scarfColor: '#d0302a',
+      }),
       S('fish', 480, 620, 0.45, { color: '#6a7a6a', fin: '#a8b8a0' }),
       S('gem', 470, 380, 0.22, { color: '#ffd23a', float: true }),
       kid(110, 610, 0.48, { pose: 'up', mouth: 'open' }),
@@ -365,10 +377,22 @@ export default {
     moon: [480, 100, 22],
     backdrop: [S('tree', 470, 320, 0.55, { color: '#5a9a5a', fruit: '#7a3a8a' })],
     subjects: [
-      S('mouse', 290, 470, 1.05, { color: '#8a5a3a', belly: '#e8c8a0', extras: ['scarf'], scarfColor: '#3a8a4a', mouth: 'smile' }),
+      S('mouse', 290, 470, 1.05, {
+        color: '#8a5a3a',
+        belly: '#e8c8a0',
+        extras: ['scarf'],
+        scarfColor: '#3a8a4a',
+        mouth: 'smile',
+      }),
       S('umbrella', 140, 420, 0.4, { color: '#d0303a', r: -30, float: true }),
       S('gem', 460, 640, 0.25, { color: '#c03aa8' }),
-      S('bird', 500, 560, 0.4, { color: '#c8b8a0', belly: '#f6ece0', pattern: 'spots', patternColor: '#7a6a5a', hat: 'turban' }),
+      S('hen', 500, 560, 0.4, {
+        color: '#c8b8a0',
+        belly: '#f6ece0',
+        pattern: 'spots',
+        patternColor: '#7a6a5a',
+        hat: 'turban',
+      }),
       kid(110, 620, 0.45, { pose: 'wave', mouth: 'o' }),
     ],
     props: ['coins'],
@@ -378,7 +402,12 @@ export default {
     ground: 'meadow',
     moon: [90, 100, 22],
     subjects: [
-      S('lion', 300, 460, 1.2, { color: '#f6c040', maneColor: '#c8842e', hat: 'crown', mouth: 'open' }),
+      S('lion', 300, 460, 1.2, {
+        color: '#f6c040',
+        maneColor: '#c8842e',
+        hat: 'crown',
+        mouth: 'open',
+      }),
       S('sock', 410, 330, 0.2, { color: '#5a8ae0', r: 30, float: true }),
       S('hare', 110, 590, 0.45, { color: '#b0b0c0', ears: 'floppy', mouth: 'o' }),
       S('sheep', 490, 620, 0.45, { mouth: 'o' }),
@@ -390,7 +419,13 @@ export default {
     ground: 'sea',
     backdrop: [S('planet', 470, 150, 0.55, { color: '#ffb0c8', face: false })],
     subjects: [
-      S('bird', 300, 450, 1.05, { color: '#b8482a', belly: '#e8c0a8', wingColor: '#9a3a22', mouth: 'open' }),
+      S('eagle', 300, 450, 1.05, {
+        color: '#b8482a',
+        belly: '#e8c0a8',
+        headColor: '#d8dce6',
+        wingColor: '#9a3a22',
+        mouth: 'open',
+      }),
       S('sock', 420, 340, 0.2, { color: '#ffd23a', stripe: '#e05a5a', float: true, r: -20 }),
       S('swan', 480, 600, 0.5, { sleepy: true }),
       kid(110, 600, 0.48, { pose: 'hug', mouth: 'o' }),
@@ -434,7 +469,13 @@ export default {
     ground: 'hills',
     moon: [480, 100, 22],
     subjects: [
-      S('horse', 300, 460, 1.1, { color: '#fbf8ff', belly: '#ffffff', maneColor: '#ffb0c8', hat: 'flower', sleepy: true }),
+      S('horse', 300, 460, 1.1, {
+        color: '#fbf8ff',
+        belly: '#ffffff',
+        maneColor: '#ffb0c8',
+        hat: 'flower',
+        sleepy: true,
+      }),
       S('mirror', 150, 410, 0.3, { float: true }),
       S('donkey', 470, 610, 0.5, { mouth: 'o' }),
       S('pumpkin', 470, 490, 0.3, { float: true }),
@@ -447,7 +488,12 @@ export default {
     ground: 'town',
     moon: [470, 120, 30],
     subjects: [
-      S('bird', 300, 460, 1.05, { color: '#c8c4d4', belly: '#f4f2fa', wingColor: '#e0dcea', mouth: 'open' }),
+      S('bird', 300, 460, 1.05, {
+        color: '#c8c4d4',
+        belly: '#f4f2fa',
+        wingColor: '#e0dcea',
+        mouth: 'open',
+      }),
       S('cygnet', 170, 600, 0.3, { color: '#f6e08a', belly: '#fff4c0' }),
       S('cygnet', 260, 640, 0.3, { color: '#e8d890', belly: '#fff4c0', sleepy: true }),
       S('cygnet', 360, 640, 0.3, { color: '#f6e08a', belly: '#fff4c0', mouth: 'o' }),
@@ -462,7 +508,13 @@ export default {
     sun: [480, 100, 32],
     backdrop: [S('tree', 110, 320, 0.5, { color: '#7ab04a' })],
     subjects: [
-      S('tiger', 300, 460, 1.1, { color: '#f2c050', pattern: 'spots', patternColor: '#3a2a1a', sleepy: true, mouth: 'smile' }),
+      S('tiger', 300, 460, 1.1, {
+        color: '#f2c050',
+        pattern: 'spots',
+        patternColor: '#3a2a1a',
+        sleepy: true,
+        mouth: 'smile',
+      }),
       S('fox', 480, 600, 0.5, { mouth: 'open' }),
       S('pot', 150, 650, 0.3, { color: '#c87a3a', bubble: '#7a2a6a' }),
       kid(240, 670, 0.35, { pose: 'point', mouth: 'o' }),
@@ -474,10 +526,9 @@ export default {
     ground: 'forest',
     moon: [470, 110, 28],
     subjects: [
-      S('giraffe', 300, 520, 0.9, {
+      S('llama', 300, 480, 1.0, {
         color: '#f4ecd8',
         belly: '#ffffff',
-        pattern: 'none',
         extras: ['scarf'],
         scarfColor: '#ffffff',
         mouth: 'o',
@@ -496,7 +547,13 @@ export default {
     subjects: [
       S('wolf', 300, 470, 1.1, { color: '#9aa0b0', mouth: 'smile', sleepy: true }),
       S('homework', 150, 420, 0.35, { r: -12, float: true }),
-      S('pup', 480, 620, 0.45, { color: '#f0e0c8', pattern: 'spots', patternColor: '#a8683a', hat: 'nightcap', sleepy: true }),
+      S('pup', 480, 620, 0.45, {
+        color: '#f0e0c8',
+        pattern: 'spots',
+        patternColor: '#a8683a',
+        hat: 'nightcap',
+        sleepy: true,
+      }),
       kid(120, 620, 0.45, { pose: 'hug', mouth: 'smile' }),
     ],
   },
@@ -558,7 +615,12 @@ export default {
     ground: 'beach',
     sun: [480, 100, 36],
     subjects: [
-      S('lion', 300, 460, 1.1, { color: '#f2b45a', maneColor: '#f0d890', sleepy: true, mouth: 'smile' }),
+      S('lion', 300, 460, 1.1, {
+        color: '#f2b45a',
+        maneColor: '#f0d890',
+        sleepy: true,
+        mouth: 'smile',
+      }),
       S('umbrella', 110, 330, 0.45, { color: '#ff7aa0' }),
       S('bee', 460, 330, 0.2, { color: '#4a4a5a', belly: '#8a8a9a', float: true }),
       S('crab', 480, 620, 0.35),
@@ -617,7 +679,13 @@ export default {
     moon: [100, 110, 28],
     backdrop: [S('tree', 470, 320, 0.5, { color: '#4a7a5a' })],
     subjects: [
-      S('lion', 300, 460, 1.05, { color: '#f6d070', maneColor: '#d8a040', mouth: 'smile', extras: ['scarf'], scarfColor: '#8a4ac8' }),
+      S('lion', 300, 460, 1.05, {
+        color: '#f6d070',
+        maneColor: '#d8a040',
+        mouth: 'smile',
+        extras: ['scarf'],
+        scarfColor: '#8a4ac8',
+      }),
       S('homework', 170, 420, 0.3, { float: true, r: -10 }),
       bull(480, 610, 0.45, { sleepy: true }),
       S('lantern', 140, 620, 0.25),
@@ -631,7 +699,13 @@ export default {
     sun: [480, 100, 30],
     subjects: [
       S('boat', 300, 570, 1.0, { color: '#3a5a9a', r: 8 }),
-      pig(300, 450, 0.95, { pattern: 'stripes', patternColor: '#2a3a7a', sleepy: true, mouth: 'o', r: 8 }),
+      pig(300, 450, 0.95, {
+        pattern: 'stripes',
+        patternColor: '#2a3a7a',
+        sleepy: true,
+        mouth: 'o',
+        r: 8,
+      }),
       S('turtle', 110, 600, 0.55, { color: '#7a9a6a', shellColor: '#5a7a4a', sleepy: true }),
       S('umbrella', 460, 320, 0.35, { color: '#fff0f6', r: 20, float: true }),
       kid(490, 640, 0.42, { pose: 'point', mouth: 'open' }),
