@@ -1,6 +1,7 @@
 import { Endpoint, Entity } from '@data-client/endpoint';
 
-import { ageGroups, readingLevels, type AgeGroup, type ReadingLevel } from '@/stories/starter';
+import { ageGroups, readingLevels } from '@/stories/starter/reading';
+import type { AgeGroup, ReadingLevel } from '@/stories/starter/types';
 import { loadSaved, save } from '@/storage/device';
 
 /** Who the hero is and how the words read: set once, used by every book. */

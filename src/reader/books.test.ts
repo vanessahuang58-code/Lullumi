@@ -1,9 +1,18 @@
-import { describe, expect, it } from '@jest/globals';
+import { describe, expect, it, jest } from '@jest/globals';
 
 import { coverArt } from '@/stories/coverArt';
 import { starterStories } from '@/stories/starter';
 
-import { allBooks, books, clockFaces, findBook } from './books';
+import { books, clockFaces, loadBook } from './books';
+
+// Jest can't run the library's `import()`, so each story loads from the full list instead.
+jest.mock('@/stories/library', () => {
+  const { starterStories: stories } =
+    jest.requireActual<typeof import('@/stories/starter')>('@/stories/starter');
+  return {
+    library: stories.map((story) => ({ id: story.id, load: async () => ({ default: story }) })),
+  };
+});
 
 describe('clockFaces', () => {
   it('marks only pictures a book shows, with the face inside the picture', () => {
@@ -18,19 +27,19 @@ describe('clockFaces', () => {
   });
 });
 
-describe('allBooks', () => {
-  it('puts every starter story on the shelf once, painted books first', () => {
-    expect(allBooks.slice(0, books.length)).toEqual(books);
-    expect(new Set(allBooks.map((book) => book.story.id))).toEqual(
-      new Set(starterStories.map((story) => story.id)),
-    );
-    expect(allBooks).toHaveLength(starterStories.length);
+describe('loadBook', () => {
+  it('opens a painted book with its painted pages', async () => {
+    expect(await loadBook(books[0]!.story.id)).toBe(books[0]);
   });
 
-  it('shows an unpainted book its own drawn cover on every page', () => {
-    const book = findBook('night-bakery');
+  it('shows an unpainted book its own drawn cover on every page', async () => {
+    const book = await loadBook('night-bakery');
     expect(book?.pictures).toHaveLength(book?.story.scenes.length ?? -1);
     expect(new Set(book?.pictures)).toEqual(new Set([coverArt['night-bakery']]));
+  });
+
+  it('finds no book for an id that is not on the shelf', async () => {
+    expect(await loadBook('no-such-book')).toBeNull();
   });
 
   it('has a drawn cover for every unpainted story, and none left over', () => {

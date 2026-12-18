@@ -16,10 +16,13 @@ import stars07 from '@/assets/books/night-the-stars-fell-down/page-07.webp';
 import stars08 from '@/assets/books/night-the-stars-fell-down/page-08.webp';
 import stars09 from '@/assets/books/night-the-stars-fell-down/page-09.webp';
 import stars10 from '@/assets/books/night-the-stars-fell-down/page-10.webp';
+import { Endpoint } from '@data-client/endpoint';
+
 import { coverArt } from '@/stories/coverArt';
-import { starterStories, type StarterStory } from '@/stories/starter';
+import { library } from '@/stories/library';
 import collectedClouds from '@/stories/starter/collected-clouds';
 import nightTheStarsFellDown from '@/stories/starter/night-the-stars-fell-down';
+import type { StarterStory } from '@/stories/starter/types';
 
 /** A starter story with a picture for every page, ready to read in the app. */
 export interface Book {
@@ -68,28 +71,36 @@ export const clockFaces: ReadonlyMap<number, ClockFace> = new Map([
   [stars10, { x: 0.7, y: 0.39, radius: 0.085 }],
 ]);
 
-/**
- * A story read before its pages are painted: every page shows its drawn
- * cover (from `scripts/covers/`), which drifts and twinkles like a painting.
- */
-function plainBook(story: StarterStory): Book {
-  const cover = coverArt[story.id];
+/** A story's drawn cover (from `scripts/covers/`), for a book whose pages aren't painted. */
+export function drawnCover(id: string): number {
+  const cover = coverArt[id];
   if (cover === undefined) {
     throw new Error(
-      `No drawn cover for ${story.id}: add it to scripts/covers/specs.mjs and run scripts/covers/render.mjs`,
+      `No drawn cover for ${id}: add it to scripts/covers/specs.mjs and run scripts/covers/render.mjs`,
     );
   }
+  return cover;
+}
+
+const libraryById = new Map(library.map((entry) => [entry.id, entry]));
+
+/**
+ * Loads a book's words when it is opened, so the shelf downloads none of them.
+ * A story read before its pages are painted shows its drawn cover on every
+ * page, which drifts and twinkles like a painting. `null` for an unknown id.
+ */
+export async function loadBook(id: string): Promise<Book | null> {
+  const painted = books.find((book) => book.story.id === id);
+  if (painted) return painted;
+  const entry = libraryById.get(id);
+  if (!entry) return null;
+  const story = (await entry.load()).default;
+  const cover = drawnCover(id);
   return { story, pictures: story.scenes.map(() => cover) };
 }
 
-const painted = new Set(books.map((book) => book.story.id));
-
-/** Every book on the shelf: the painted ones first, then the rest in library order. */
-export const allBooks: readonly Book[] = [
-  ...books,
-  ...starterStories.filter((story) => !painted.has(story.id)).map(plainBook),
-];
-
-export function findBook(id: unknown): Book | undefined {
-  return allBooks.find((book) => book.story.id === id);
-}
+/** One book, ready to read; a book's words never change while the app runs. */
+export const getBook = new Endpoint(({ book }: { book: string }) => loadBook(book), {
+  name: 'getBook',
+  dataExpiryLength: Infinity,
+});

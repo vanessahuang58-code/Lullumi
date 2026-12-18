@@ -1,6 +1,7 @@
-import { allBooks } from '@/reader/books';
+import { books, drawnCover } from '@/reader/books';
 
-import { withName } from './starter';
+import { library } from './library';
+import { withName } from './starter/reading';
 import { genres, type Genre } from './starter/types';
 
 /** Night stories are slow and end with goodnight; day stories are playful. */
@@ -29,16 +30,24 @@ function capitalizeFirst(text: string): string {
  * then the starter library. Until the story maker saves the family's own
  * stories, the shelf holds Lullumi's hand-written starter stories.
  */
-export const stories: readonly Story[] = allBooks.map(({ story, pictures }) => ({
-  id: story.id,
-  title: story.title,
-  mood: story.mood,
-  ...(story.genre ? { genre: story.genre } : {}),
-  pages: pictures.length,
-  cover: pictures[0]!,
-  // The shelf is for grown-ups choosing, before a hero is named.
-  blurb: capitalizeFirst(withName(story.blurb, 'your child')),
-}));
+const painted = new Map(books.map((book) => [book.story.id, book.pictures]));
+
+export const stories: readonly Story[] = [
+  ...books.map((book) => library.find((entry) => entry.id === book.story.id)!),
+  ...library.filter((entry) => !painted.has(entry.id)),
+].map((entry) => {
+  const pictures = painted.get(entry.id);
+  return {
+    id: entry.id,
+    title: entry.title,
+    mood: entry.mood,
+    ...(entry.genre ? { genre: entry.genre } : {}),
+    pages: pictures?.length ?? entry.pages,
+    cover: pictures?.[0] ?? drawnCover(entry.id),
+    // The shelf is for grown-ups choosing, before a hero is named.
+    blurb: capitalizeFirst(withName(entry.blurb, 'your child')),
+  };
+});
 
 /** A shelf row: a genre's books, or the first stories, which have no genre. */
 export type ShelfName = Genre | 'favorites';
