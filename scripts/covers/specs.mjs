@@ -5,6 +5,7 @@
 
 import { S, kid, pal } from './shorthands.mjs';
 import batchCovers from './batches/index.mjs';
+import fableCovers from './fables/index.mjs';
 import { friendsSpecs } from './friends-specs.mjs';
 
 const fox = (x, y, s, o) => pal('fox', x, y, s, o);
@@ -1496,13 +1497,7 @@ const library = {
     ],
     props: ['notes'],
   },
-  'lion-and-mouse': {
-    sky: 'night',
-    ground: 'dunes',
-    moon: [470, 120, 50],
-    subjects: [S('lion', 300, 450, 1.15, { mouth: 'smile' }), S('mouse', 470, 630, 0.4)],
-    props: ['stardust'],
-  },
+
   'lion-who-hated-losing': {
     sky: 'sunny',
     ground: 'jungle',
@@ -2657,13 +2652,7 @@ const library = {
     ],
     props: ['sparkles'],
   },
-  'tortoise-and-hare': {
-    sky: 'night',
-    ground: 'moon',
-    moon: [470, 110, 40],
-    subjects: [S('tortoise', 220, 500, 0.9), S('hare', 450, 520, 0.7, { sleepy: true })],
-    props: ['stardust'],
-  },
+
   'toy-train-to-toybox-kingdom': {
     sky: 'day',
     ground: 'hills',
@@ -2909,4 +2898,4 @@ const library = {
 };
 
 /** Every cover, by story id. */
-export const specs = { ...library, ...batchCovers };
+export const specs = { ...library, ...batchCovers, ...fableCovers };

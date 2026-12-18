@@ -133,10 +133,14 @@ export default {
   genre: 'fablesCareful',
   voice: 'deadpan',
   touches: ['grumpy-heart', 'kind-heroes'],
-  source: { tale: "The King's Son and the Painted Lion", origin: "Aesop's Fables (Townsend no. 302)" },
+  source: {
+    tale: "The King's Son and the Painted Lion",
+    origin: "Aesop's Fables (Townsend no. 302)",
+  },
   blurb:
     'Queen Florentina dreams of a lion, so she pads her son’s tower with cushions. Lots of cushions. Delivered every day by someone nobody ever looks at. Then Prince Pemrose kicks the one thing without a cushion, and {name} asks who has been ringing the doorbell.',
-  lesson: 'Hiding from every trouble doesn’t keep troubles away. Face things bravely, and be careful.',
+  lesson:
+    'Hiding from every trouble doesn’t keep troubles away. Face things bravely, and be careful.',
   artStyle:
     'Flat, calm cut-paper collage with soft pencil texture in a warm desert palette of sand, terracotta, dusty pink, sage and one bold royal purple, lots of empty space and a still, sideways camera like a stage set, so the visual jokes sit quietly in the corners. Castle Burrowmore is a tall, lumpy sandstone tower on a sandy hill with a round wooden front door and a little iron gate. Prince Pemrose is a small, skinny tan meerkat with dark eye patches and a huge purple royal belt that slips down to his knees. Queen Florentina is a taller meerkat in a tiny gold circlet, almost always standing on her tiptoes on a rock and staring at the far horizon with a paw shading her eyes, facing away from the door. Hushmane is a big, gentle, golden lion with a scruffy brown mane, a green delivery cap, a clipboard and a pencil on a string, always carrying a tower of cushions; from page 4 he appears small in the background of every delivery, never mentioned in the words, and from page 11 he has a white bandage on one toe. The painted lion on the tower wall is drawn flat and stiff with a big orange mane and staring eyes. Cushions are every colour and pattern and multiply on every page.',
   scenes: [
