@@ -1499,7 +1499,7 @@ const library = {
   },
 
   // Drawn with the retold fables. Kept at this position on purpose: a cover's place in
-  // this list seeds its variations, so removing it would redraw every later cover.
+  // the merged list picks the child drawn on it, so removing it would redraw later covers.
   'lion-and-mouse': fableCovers['lion-and-mouse'],
   'lion-who-hated-losing': {
     sky: 'sunny',

@@ -14,7 +14,7 @@ const batches = await Promise.all(
 const covers = {};
 for (const batch of batches) {
   for (const [id, spec] of Object.entries(batch)) {
-    if (id in covers) throw new Error(`Fable cover "${id}" is defined in two batches`);
+    if (Object.hasOwn(covers, id)) throw new Error(`Fable cover "${id}" is defined in two batches`);
     covers[id] = spec;
   }
 }
