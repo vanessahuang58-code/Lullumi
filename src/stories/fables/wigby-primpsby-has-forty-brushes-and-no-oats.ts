@@ -124,7 +124,8 @@ export default {
   source: { tale: 'The Horse and Groom', origin: "Aesop's Fables (Townsend no. 51)" },
   blurb:
     'The night before the Starlight Parade, Wigby the ferret brushes, braids and bows Haverly the carthorse with all forty of his named brushes. So what is that rumbling? Not thunder. {name} lifts the lantern and finds a very empty oat bucket.',
-  lesson: 'Caring for someone means giving them what they really need, not just making them look nice.',
+  lesson:
+    'Caring for someone means giving them what they really need, not just making them look nice.',
   artStyle:
     'Soft, quiet chalk pastel on dark blue-grey paper, with warm lantern glows and a big buttery moon, each page a little darker and calmer than the last. Palette: midnight blues, hay gold, peach lantern light, ribbon red, gold and silver. Haverly is a huge, gentle, dapple-grey carthorse with fluffy white feathered feet, a cloud-white mane and kind, sleepy eyes. Wigby Primpsby is a small, cream-and-brown ferret groom in a striped apron with a long row of forty brushes on hooks, each brush labelled with a tiny name tag (soft Susan is a round pink brush, prickly Bert a spiky green one, little Dot a tiny blue one). Madame Lustrine is a large, gentle, dusty-lilac moth with feathery antennae who runs a glowing wooden cart of ribbons and buttons. Hushed, cosy and still.',
   scenes: [
