@@ -139,7 +139,7 @@ export default {
   genre: 'fablesTogether',
   voice: 'rhyme-chant',
   touches: ['shout-along', 'grumpy-heart'],
-  source: { tale: 'The Ass and the Mule', origin: 'Aesop’s Fables (Townsend no. 52)' },
+  source: { tale: 'The Ass and the Mule', origin: "Aesop's Fables (Townsend no. 52)" },
   blurb:
     'Wellesley the mule won’t carry ONE melon for tired Lobelia, because it would tip the little bubble on his saddle. So guess who ends up carrying all twelve, plus a snoring donkey? Shout “Not my load!” with {name} all the way up Crater Road.',
   lesson:

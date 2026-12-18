@@ -127,7 +127,10 @@ export default {
   genre: 'fablesEnough',
   voice: 'sing-along',
   touches: ['shout-along', 'dance-break'],
-  source: { tale: 'The Town Mouse and the Country Mouse', origin: 'Aesop’s Fables (Townsend no. 229)' },
+  source: {
+    tale: 'The Town Mouse and the Country Mouse',
+    origin: 'Aesop’s Fables (Townsend no. 229)',
+  },
   blurb:
     'Hedda the country mouse sings a song for every job. Quillon the town mouse is always in a hurry and says her peas are plain. So off they go to a grand hotel feast, where the cream puffs are perfect, but a giant floor-polishing machine keeps whirring in and everybody has to FREEZE. Then {name} asks Quillon one very good question.',
   lesson: 'A plain lunch eaten in peace is better than a fancy feast eaten in a fright.',

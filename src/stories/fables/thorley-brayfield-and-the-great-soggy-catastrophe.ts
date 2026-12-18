@@ -130,7 +130,8 @@ export default {
   source: { tale: 'The Ass and the Frogs', origin: 'Aesop’s Fables (Townsend no. 170)' },
   blurb:
     'Thorley the donkey gives every tiny trouble an enormous name, so a knee-deep splash becomes the Most Enormous Catastrophe in the History of Donkeys. The frogs, who live in the wet, are not impressed. Then {name} spots what soggy glow-moss does in the dark.',
-  lesson: 'Don’t make a big fuss over a small trouble: stand up, be brave like the frogs, and look for the glow.',
+  lesson:
+    'Don’t make a big fuss over a small trouble: stand up, be brave like the frogs, and look for the glow.',
   artStyle:
     'Soft, glowing bedtime watercolor with gentle ink lines and grainy paper texture: Lantern Fen at dusk, a pink-to-indigo sky with a large calm moon, silvery reeds, a round pond full of lily pads and flat stepping stones. Palette of dusky rose, deep teal, moss green and warm lamplit gold that grows brighter as the fen fills with glowing moss. Thorley Brayfield is a shaggy, mouse-grey donkey with a cream muzzle, long expressive ears, a patchwork blanket stitched with little yellow moons, two woven baskets slung either side and a small brass bell tied with red ribbon near the end of his tail. Madame Plinka Croakwell is a plump, elderly olive-green frog with heavy golden eyelids and a shawl of bright green duckweed around her shoulders. The other frogs are small, round and speckled, with big golden eyes. Glow-moss is drawn as fluffy green-gold tufts that shine much brighter when wet. The child appears in pajamas and a cardigan. Tender, hushed and quietly funny.',
   scenes: [

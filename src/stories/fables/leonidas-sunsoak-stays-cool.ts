@@ -106,7 +106,8 @@ export default {
   source: { tale: 'The Gnat and the Lion', origin: 'Aesop’s Fables (Townsend no. 195)' },
   blurb:
     'A gnat with a bottle-cap trophy challenges the coolest lion lifeguard on the beach, and wins the chair. Then he does a victory lap straight into a sticky spider hammock. Easy, breezy: {name} knows what’s slippery.',
-  lesson: 'Don’t let one win make you boastful: a show-off who stops looking can get stuck on something small.',
+  lesson:
+    'Don’t let one win make you boastful: a show-off who stops looking can get stuck on something small.',
   artStyle:
     'Sunny risograph-style picture-book art printed in three inks, coral pink, sea teal and sunshine yellow, with a little grainy overlap and offset edges, flat shapes and lots of beach space. Driftwood Cove is a curve of pink sand with three small moons in a pale daytime sky, two leaning palm trees, a tall white lifeguard chair and a row of curious crabs. Leonidas Sunsoak is a big, relaxed lion with a sandy, wind-tousled mane, a thick white stripe of sun cream down his nose, a whistle on a teal cord, and red flip-flops that are always lined up neatly pointing at the sea (when they are crooked, his eyebrow twitches). Spiff Fizzbang is a tiny gnat drawn just big enough to see, with a crumpled pink sweet-wrapper cape, buzzing motion lines and a gold bottle-cap trophy he is always polishing. Mrs. Gossamy Loopwell is a round, grumpy spider in eight striped socks, whose hammock between the palms is a lacy web that glints.',
   scenes: [
