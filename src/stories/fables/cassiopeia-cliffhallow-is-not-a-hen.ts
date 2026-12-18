@@ -136,8 +136,7 @@ export default {
   source: { tale: 'The Eagle and His Captor', origin: 'Aesop’s Fables (Townsend no. 301)' },
   blurb:
     'A storm has blown a very dramatic eagle into Farmer Crabtree’s henhouse, buttoned into his stripy pyjama top. She swoons. The crows feast. A speckled hen keeps trying to fly (a bit). {name} spots the wiggling feather that changes everything.',
-  lesson:
-    'Thank the ones who help you, and try making friends with the grumpy ones too.',
+  lesson: 'Thank the ones who help you, and try making friends with the grumpy ones too.',
   artStyle:
     'Warm, sunny crayon and gouache with loose scratchy pencil lines, in buttercup yellow, cabbage green, barn red and sky blue, with snowy white for Crag Peak, a tall mountain behind the farm with a faint daytime moon over it. Crabtree Farm has a wobbly red barn with a weathervane, a water trough, hay bales, a wooden gatepost and a patch of very nibbled cabbages. Cassiopeia Cliffhallow is a huge brown eagle with a white head, a hooked yellow beak and dramatic eyebrows, squeezed into a blue-and-white striped pyjama top with seven big red buttons; she is always mid-swoon, wing to her brow. Wenlock is a small, round, speckled brown hen with a red comb and a determined look, often damp. Farmer Crabtree is a tall, stooped man in green wellies and patched overalls, sunburned and squinting because he has no hat; later he wears his lost straw hat with a daisy in the band. The mountain goat is shaggy and white with a beard. The child wears play clothes and wellies.',
   scenes: [

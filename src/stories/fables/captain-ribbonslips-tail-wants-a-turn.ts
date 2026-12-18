@@ -106,8 +106,7 @@ export default {
   source: { tale: 'The Snake’s Tail and Head', origin: 'Aesopic tradition' },
   blurb:
     'Captain Ribbonslip checks her map three times before every rescue, so her own tail grabs the lead and takes the whole squad backwards into a pond, a bramble patch and a washing line. Spotter {name} is the one who looks closely at the tail’s “eye”.',
-  lesson:
-    'Let the one who can see the way lead, and be proud of the job that fits you best.',
+  lesson: 'Let the one who can see the way lead, and be proud of the job that fits you best.',
   artStyle:
     'Bright, bouncy cut-paper collage with crayon scribbles for motion, in grass green, pond teal, blackberry purple and rescue orange, on Brambleby Bank: rolling paper hills, a duck pond, a thorny bramble patch, Clothespeg Lane with a washing line of odd socks, the crumbly Wobbly Ditch and a round stone well at Cobble Corner, under a pale daytime moon with a ring. Captain Blodwen Ribbonslip is a very long, lime-green snake with yellow diamond spots, a kind worried face and a round orange rescue lamp strapped to her head; she is so long that her tail is often on a different page. Her tail, Tagalong, has a little brass bell tied on with a red ribbon and a round googly-eye sticker stuck on its tip. Scoopwell is a tall white pelican in an orange rescue vest whose huge beak pouch bulges with kit (and later blackberries). Quillon is a tiny brown hedgehog with a pink nose. The child wears an orange rescue vest and binoculars. A folded paper map appears in every early scene, more crumpled each time.',
   scenes: [
