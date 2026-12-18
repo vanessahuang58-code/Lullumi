@@ -189,7 +189,11 @@ export default {
       afterPage: 12,
       ask: 'How should {name} open the laundry basket: lift it slowly, or knock first?',
       options: [
-        { icon: '🧺', label: 'Lift it slowly', line: '{name} lifts the basket. Out pops Ruffleby.' },
+        {
+          icon: '🧺',
+          label: 'Lift it slowly',
+          line: '{name} lifts the basket. Out pops Ruffleby.',
+        },
         {
           icon: '✊',
           label: 'Knock first',
