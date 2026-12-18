@@ -14,6 +14,7 @@ function madeWith(title: string, n: number): MadeStory {
     kind: 'silly',
     heard: [],
     entry: { keys: [`key-${n}`], combo: `combo-${n}` },
+    place: 'forest',
   };
 }
 
@@ -24,7 +25,10 @@ describe('makeStory', () => {
     make.mockResolvedValueOnce(madeWith('The kite', 2));
     const kept = await makeStory(input);
     expect(kept.story).toMatchObject({ title: 'The kite', id: kept.id });
-    await expect(getMadeStory({ id: kept.id })).resolves.toMatchObject({ story: kept.story });
+    await expect(getMadeStory({ id: kept.id })).resolves.toMatchObject({
+      story: kept.story,
+      place: 'forest',
+    });
     expect(loadSaved<Notebook>('story-notebook')?.combos).toEqual(['combo-2']);
 
     make.mockResolvedValue(madeWith('The gun', 3));

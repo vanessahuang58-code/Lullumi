@@ -119,6 +119,8 @@ describe('the Story mixer', () => {
       expect(story.story.text['4-5'].simple[0]).toMatch(
         /sea|tide|kelp|ship|beach|iceberg|reef|harbo|lighthouse|ferry|submarine|island|underwater/i,
       );
+      // Its pictures show the sea too.
+      expect(story.place).toBe('ocean');
     }
   });
 
