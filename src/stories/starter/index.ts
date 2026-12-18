@@ -510,7 +510,6 @@ import zibbleZabbleZoo from './zibble-zabble-zoo';
 import { fableStories } from '../fables';
 import type { StarterStory } from './types';
 
-export { ageGroupLabels, ageGroups, readingLevels, storyPages, withName } from './reading';
 export { genres } from './types';
 export type {
   AgeGroup,

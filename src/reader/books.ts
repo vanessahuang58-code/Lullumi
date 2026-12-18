@@ -1,3 +1,5 @@
+import { Endpoint } from '@data-client/endpoint';
+
 import cloud01 from '@/assets/books/collected-clouds/page-01.webp';
 import cloud02 from '@/assets/books/collected-clouds/page-02.webp';
 import cloud03 from '@/assets/books/collected-clouds/page-03.webp';
@@ -16,8 +18,6 @@ import stars07 from '@/assets/books/night-the-stars-fell-down/page-07.webp';
 import stars08 from '@/assets/books/night-the-stars-fell-down/page-08.webp';
 import stars09 from '@/assets/books/night-the-stars-fell-down/page-09.webp';
 import stars10 from '@/assets/books/night-the-stars-fell-down/page-10.webp';
-import { Endpoint } from '@data-client/endpoint';
-
 import { coverArt } from '@/stories/coverArt';
 import { library } from '@/stories/library';
 import collectedClouds from '@/stories/starter/collected-clouds';
@@ -84,6 +84,16 @@ export function drawnCover(id: string): number {
 
 const libraryById = new Map(library.map((entry) => [entry.id, entry]));
 
+/** A book's words didn't download, most often because the connection dropped. */
+export class BookLoadError extends Error {
+  constructor(
+    readonly book: string,
+    options: ErrorOptions,
+  ) {
+    super(`Couldn't load the book ${book}`, options);
+  }
+}
+
 /**
  * Loads a book's words when it is opened, so the shelf downloads none of them.
  * A story read before its pages are painted shows its drawn cover on every
@@ -94,7 +104,12 @@ export async function loadBook(id: string): Promise<Book | null> {
   if (painted) return painted;
   const entry = libraryById.get(id);
   if (!entry) return null;
-  const story = (await entry.load()).default;
+  const story = await entry.load().then(
+    (file) => file.default,
+    (cause: unknown) => {
+      throw new BookLoadError(id, { cause });
+    },
+  );
   const cover = drawnCover(id);
   return { story, pictures: story.scenes.map(() => cover) };
 }
