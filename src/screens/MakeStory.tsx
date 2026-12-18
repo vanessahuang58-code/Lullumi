@@ -24,7 +24,7 @@ import {
   makeStory,
   type MadeStory,
 } from '@/storyMaker/endpoints';
-import { madePictures } from '@/storyMaker/pictures';
+import { pictureFor } from '@/storyMaker/pictures';
 import { storyKindInfo, storyKinds, type StoryKind } from '@/storyMaker/types';
 import { brand } from '@/theme/palette';
 import { Page } from '@/ui/Page';
@@ -60,9 +60,7 @@ export function MakeStory() {
 function MadeReader({ id }: { readonly id: string }) {
   const made = useSuspense(getMadeStory, { id });
   const time = made.story.mood === 'bedtime' ? 'night' : 'day';
-  // A saved story is read back unchecked, so a place it names may have no picture.
-  const picture =
-    madePictures[`${made.place ?? 'anywhere'}-${time}`] ?? madePictures[`anywhere-${time}`];
+  const picture = pictureFor(made.place, time);
   const book: Book = {
     story: made.story,
     // Until made stories are painted, every page shows the child and Lumi in

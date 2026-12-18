@@ -72,3 +72,11 @@ export const madePictures: Readonly<Record<PictureKey, number>> = {
   'anywhere-day': anywhereDay,
   'anywhere-night': anywhereNight,
 };
+
+/**
+ * The picture for a story's kind of place and time of day. A saved story is
+ * read back unchecked, so a place with no picture shows the anywhere one.
+ */
+export function pictureFor(place: string | undefined, time: 'day' | 'night'): number {
+  return madePictures[`${place ?? 'anywhere'}-${time}` as PictureKey] ?? madePictures[`anywhere-${time}`];
+}
