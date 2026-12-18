@@ -2,6 +2,8 @@ import type { Mood } from '@/stories/catalog';
 import type { StarterStory } from '@/stories/starter/types';
 import type { SchoolGrade } from '@/words/grades';
 
+import type { Habitat } from './ingredients';
+
 /** The five kinds of story a family can ask for, each with its own kind of climax and ending. */
 export const storyKinds = ['silly', 'mystery', 'teamwork', 'galaxy', 'bedtime'] as const;
 export type StoryKind = (typeof storyKinds)[number];
@@ -60,6 +62,8 @@ export interface MadeStory {
   readonly kind: StoryKind;
   /** The idea's words the story used. */
   readonly heard: readonly string[];
+  /** The kind of place it happens, for its pictures: "ocean", "forest"; none for anywhere. */
+  readonly place?: Habitat;
   /** What to write in the child's notebook. */
   readonly entry: NotebookEntry;
 }

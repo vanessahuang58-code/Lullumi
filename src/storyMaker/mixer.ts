@@ -201,6 +201,7 @@ export function mixStory(request: MixRequest, dictionary: Dictionary): MadeStory
     story,
     kind,
     heard: idea.heard,
+    ...(place.habitat && { place: place.habitat }),
     entry: { keys: picker.keys(), combo: parts.combo },
   };
 }

@@ -3,6 +3,7 @@ import { Endpoint, Entity } from '@data-client/endpoint';
 import type { StarterStory } from '@/stories/starter/types';
 import { loadSaved, save } from '@/storage/device';
 
+import type { Habitat } from './ingredients';
 import { blockedIn } from './storyText';
 import {
   emptyNotebook,
@@ -42,6 +43,8 @@ export class MadeStory extends Entity {
   readonly kind: StoryKind = 'silly';
   /** The idea's words the story used. */
   readonly heard: readonly string[] = [];
+  /** The kind of place it happens, for its pictures. */
+  readonly place?: Habitat;
 
   static override key = 'MadeStory';
 }
@@ -70,7 +73,13 @@ export const makeStory = new Endpoint(
     // Read the notebook again: another story may have been made meanwhile.
     save(notebookName, writeInNotebook(savedNotebook(), made.entry));
     const id = newStoryId();
-    const values = { id, story: { ...made.story, id }, kind: made.kind, heard: made.heard };
+    const values = {
+      id,
+      story: { ...made.story, id },
+      kind: made.kind,
+      heard: made.heard,
+      place: made.place,
+    };
     save(storyName(values.id), values);
     return values;
   },
@@ -99,7 +108,9 @@ async function makeSafely(input: MakeStoryInput): Promise<MadeStoryValues> {
 /** A story made earlier on this device. */
 export const getMadeStory = new Endpoint(
   async ({ id }: { id: string }) => {
-    const saved = loadSaved<Pick<MadeStory, 'id' | 'story' | 'kind' | 'heard'>>(storyName(id));
+    const saved = loadSaved<Pick<MadeStory, 'id' | 'story' | 'kind' | 'heard' | 'place'>>(
+      storyName(id),
+    );
     if (!saved?.story) throw Object.assign(new Error('No such story'), { status: 404 });
     return saved;
   },

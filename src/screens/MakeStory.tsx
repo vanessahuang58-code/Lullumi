@@ -15,7 +15,7 @@ import { Suspense, useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { BookReader } from '@/reader/BookReader';
-import { paintedById, type Book } from '@/reader/books';
+import type { Book } from '@/reader/books';
 import { getReaderSettings } from '@/reader/settings';
 import { removeBlocked } from '@/safety/blockedWords';
 import {
@@ -24,6 +24,7 @@ import {
   makeStory,
   type MadeStory,
 } from '@/storyMaker/endpoints';
+import { madePictures } from '@/storyMaker/pictures';
 import { storyKindInfo, storyKinds, type StoryKind } from '@/storyMaker/types';
 import { brand } from '@/theme/palette';
 import { Page } from '@/ui/Page';
@@ -56,16 +57,17 @@ export function MakeStory() {
   );
 }
 
-/** Pictures for made stories until each one can have its own painted pages: a painted book's, day or night. */
-const dayArt = paintedById.get('collected-clouds')!.pictures;
-const nightArt = paintedById.get('night-the-stars-fell-down')!.pictures;
-
 function MadeReader({ id }: { readonly id: string }) {
   const made = useSuspense(getMadeStory, { id });
-  const art = made.story.mood === 'bedtime' ? nightArt : dayArt;
+  const time = made.story.mood === 'bedtime' ? 'night' : 'day';
+  const picture =
+    madePictures[`${made.place ?? 'anywhere'}-${time}`] ?? madePictures[`anywhere-${time}`]!;
   const book: Book = {
     story: made.story,
-    pictures: made.story.scenes.map((_, i) => art[i % art.length]!),
+    // Until made stories are painted, every page shows the child and Lumi in
+    // the story's kind of place, which drifts and twinkles like the shelf's
+    // unpainted books.
+    pictures: made.story.scenes.map(() => picture),
   };
   return (
     <>

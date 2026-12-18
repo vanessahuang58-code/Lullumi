@@ -14,3 +14,4 @@ docs/plans
 src/words/dictionaryData.ts
 src/safety/blockedWordsData.ts
 src/storyMaker/ingredientsData.ts
+src/storyMaker/pictures.ts
