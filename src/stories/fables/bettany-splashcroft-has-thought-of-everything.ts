@@ -82,7 +82,7 @@ const step5: PageTexts = [
   'Bump. Sand. Soggy. I watched the land all day long, every cat and every fox and every big foot. And the trouble came from the sea, the one place I didn’t look.',
   'Don’t laugh. Okay, you can laugh a little bit. I’m writing a brand-new shell. It says: LOOK ALL THE WAYS. And underneath, in very small letters: Even behind you, Bettany.',
   '{name} asks where kingfishers usually build their nests. Oh! In a tunnel in a sandy riverbank, high and dry! My granny told me that once. I wasn’t listening. I was making a list.',
-  'So now I have a cozy riverbank tunnel. Ready, lookout? Look left. Look right. Look behind. Then a leaf flutters down and lands right on my head. Hmm. Fine. Add “up” to the list.',
+  'So now I have a cosy riverbank tunnel. Ready, lookout? Look left. Look right. Look behind. Then a leaf flutters down and lands right on my head. Hmm. Fine. Add “up” to the list.',
 ];
 
 /** Ages 8-9 at the most challenging level. */
@@ -99,7 +99,7 @@ const step6: PageTexts = [
   'Bump. Sand. Soggy. I watched the land all day long, every cat and every fox and every big clumpy foot. And the trouble came from the sea, the one place I never looked, because I was so sure it was my friend.',
   'Don’t laugh. Okay, you can laugh a little bit. I’m scratching a brand-new shell. It says: LOOK ALL THE WAYS. And underneath, in very small letters, so only you can see: Even behind you, Bettany. Especially behind.',
   '{name} asks where kingfishers usually build their nests. Oh! In a tunnel dug into a sandy riverbank, high and dry above the water! My granny told me that once. I wasn’t listening. I was busy making a list.',
-  'So now I have a cozy riverbank tunnel, with the crab on sea watch. Ready, lookout? Look left. Look right. Look behind. Then a leaf flutters down and lands right on my head. Hmm. Fine. Add “up” to the list.',
+  'So now I have a cosy riverbank tunnel, with the crab on sea watch. Ready, lookout? Look left. Look right. Look behind. Then a leaf flutters down and lands right on my head. Hmm. Fine. Add “up” to the list.',
 ];
 
 export default {

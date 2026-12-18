@@ -115,10 +115,11 @@ export default {
   genre: 'fablesYourself',
   voice: 'counting-days',
   touches: ['counting-along', 'feelings-strategy', 'big-little-moments'],
-  source: { tale: 'The Fawn and His Mother', origin: 'Aesop’s Fables (Townsend no. 20)' },
+  source: { tale: 'The Fawn and His Mother', origin: "Aesop's Fables (Townsend no. 20)" },
   blurb:
     'Mama Rumbleby is the biggest rhino by the river, and nothing frightens a Rumbleby. Except a PEEP in the dark. Little Wobbin counts out five excellent reasons to be brave, and none of them work, so {name} tries counting something else: steps.',
-  lesson: 'You can’t talk someone out of being scared, but you can walk beside them, one small step at a time.',
+  lesson:
+    'You can’t talk someone out of being scared, but you can walk beside them, one small step at a time.',
   artStyle:
     'Soft chalk pastel on dusky blue-grey paper, with smudgy edges and moonlight drawn in pale yellow strokes. Palette of night blue, river teal, reed green, warm clay grey for the rhinos, cream daisies and one bright frog green. Mudmellow River winds through a warm valley with tall reeds, skinny palm trees, round lily pads and a huge starry sky; each night page shows a small moon that grows a little fuller, and a row of chalk tally marks for the night’s number. Mama Rumbleby is an enormous, rounded grey rhino with wrinkly, stone-wall skin, small kind eyes, long eyelashes and a daisy chain hung on her big horn; she looks proud by day and wonderfully silly when she hides. Wobbin is a small, pudgy rhino calf with just a bump of a horn, who counts on his toes. Peet is a frog the size of a button, bright green with a dark X on his back and a throat that puffs into a big pale bubble when he peeps. The child is wrapped in a soft blanket and sits close to the rhinos. Gentle, cozy and funny, getting darker and quieter towards the end.',
   scenes: [

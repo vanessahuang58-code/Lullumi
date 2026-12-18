@@ -11,7 +11,7 @@ const step1: PageTexts = [
   'Buzz off! Ticket!',
   'To the bog!',
   'Everyone follows. Zzzt!',
-  'Wait, {name}!',
+  '“Wait!” says {name}.',
   'Wasps can fly!',
   'Stop, Sheridan. Think.',
   'Bump, bump, TOPPLE!',

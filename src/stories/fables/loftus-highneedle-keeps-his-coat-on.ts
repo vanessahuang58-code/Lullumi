@@ -34,7 +34,7 @@ const step2: PageTexts = [
   '“I’m fine,” says Loftus. Creeeak. Snow slides through Twiglet.',
   '{name} says, “Loftus, your branches are bending!” “A bit.”',
   'Whump! Snow slides off. But more snow keeps falling.',
-  '“Geese,” says Twiglet, “come down under Loftus. It’s cozier.”',
+  '“Geese,” says Twiglet, “come down under Loftus. It’s cosier.”',
   'The geese snuggle underneath. Loftus stands up tall again.',
   '“Sorry, Twiglet,” says Loftus. “Small and bare is good.”',
   '“And your green coat makes the best roof,” says Twiglet.',
@@ -56,7 +56,7 @@ const step3: PageTexts = [
   '“I’m fine,” says Loftus. “Totally fine.” Creeeak. On Twiglet, the snow just falls through. “Ooh, Nigel went right through me.”',
   '{name} hears the lowest branch creak. “Loftus! Your branches are bending!” Loftus gulps. “Maybe they are a little bit heavy.”',
   'WHUMP! A big heap of snow slides off. Loftus sighs. But the snow keeps falling, and the geese keep wriggling.',
-  '“Geese,” says Twiglet, “come down under Loftus. Underneath is cozier.” “But they chose ME,” says Loftus. “For being tallest.”',
+  '“Geese,” says Twiglet, “come down under Loftus. Underneath is cosier.” “But they chose ME,” says Loftus. “For being tallest.”',
   'The geese waddle under his low green branches. Inside it is dry, like a tent. Loftus lifts up tall. “Oh. Much better.”',
   '“Twiglet, I’m sorry I said you weren’t good for anything. Small and bare isn’t bad at all.” “Nothing to carry,” says Twiglet.',
   '“And your green coat makes the best roof in the world,” says Twiglet. Loftus glows, a kind, quiet sort of proud.',
@@ -78,7 +78,7 @@ const step4: PageTexts = [
   '“I’m fine,” says Loftus. “Totally fine.” Creeeeak. Over on Twiglet, the snow just falls between the bare twigs. “Ooh,” says Twiglet. “Nigel went right through me.”',
   '{name} hears the lowest branch creak and sees it sagging nearly to the ground. “Loftus! Your branches are bending!” Loftus gulps. “Maybe they are a little bit heavy.”',
   'WHUMP! A big heap of snow slides off, right onto a surprised goose. Loftus sighs with relief. But the snow keeps falling, and the geese keep wriggling.',
-  '“Geese,” calls Twiglet, “come down under Loftus. Underneath is cozier.” Loftus frowns. “But they chose ME. They chose me for being the tallest.” “Tallest is windiest,” says Twiglet.',
+  '“Geese,” calls Twiglet, “come down under Loftus. Underneath is cosier.” Loftus frowns. “But they chose ME. They chose me for being the tallest.” “Tallest is windiest,” says Twiglet.',
   'One by one, the geese waddle under his low green branches. Inside, it is dry and still, like a tent. Loftus lifts up tall again. “Oh,” he says. “That is much better.”',
   '“Twiglet, I’m sorry I said you weren’t good for anything. Being small and bare isn’t bad at all.” “It’s lovely,” says Twiglet. “Snow just says hello and keeps going.”',
   '“And your green coat makes the best roof in the whole world,” says Twiglet. Loftus glows, but it is a new sort of proud, a kind and quiet one.',
@@ -100,7 +100,7 @@ const step5: PageTexts = [
   '“I’m fine,” says Loftus. “Totally fine.” Creeeeak. Over on Twiglet, the snow simply falls between the bare twigs and onto the ground. “Ooh,” says Twiglet. “Nigel went right through me.”',
   '{name} hears the lowest branch creak and sees it sagging nearly to the ground. “Loftus! Your branches are bending!” Loftus gulps. “Well… maybe they are a little bit heavy.”',
   'WHUMP! A big heap of snow slides off, right onto a very surprised goose. Loftus sighs with relief. But the snow keeps falling, and the nine geese keep wriggling on top.',
-  '“Geese,” calls Twiglet, “come down under Loftus. Underneath is much cozier.” Loftus frowns. “But they chose ME. They chose me for being the tallest.” “Tallest is windiest,” says Twiglet.',
+  '“Geese,” calls Twiglet, “come down under Loftus. Underneath is much cosier.” Loftus frowns. “But they chose ME. They chose me for being the tallest.” “Tallest is windiest,” says Twiglet.',
   'One by one, the geese waddle under his low, sweeping green branches. Inside, it is dry and still, like a secret tent. Loftus lifts up tall again. “Oh,” he says. “That is much, much better.”',
   '“Twiglet, I’m sorry I said you weren’t good for anything. Being small and bare isn’t bad at all.” “It’s lovely,” says Twiglet. “Nothing to carry. Snow just says hello and keeps going.”',
   '“And your green coat makes the best roof in the whole wide world,” says Twiglet. Loftus glows all over, but it is a new sort of proud, a kind and quiet one.',
@@ -112,7 +112,7 @@ const step5: PageTexts = [
 
 /** Ages 8-9 at the most challenging level. */
 const step6: PageTexts = [
-  'Two moons rise over Quillacombe Ridge, one big and one small. {name} sits between two trees: tall Loftus Highneedle the fir, with a pointy top like a wizard’s nose, and little Twiglet the fig, who has no leaves on at all.',
+  'Two moons rise over Quillacombe Ridge, one big and one small. {name} sits between two trees: tall Loftus Highneedle the fir, with a pointy top like a wizard’s hat, and little Twiglet the fig, who has no leaves on at all.',
   '“Look at me,” booms Loftus. “Tallest tree on the whole ridge. From up here I can see the moon market and the comet ferry!” Twiglet peers down at the grass. “From down here I can see a beetle. He’s waving.”',
   '“And my splendid green coat stays on all winter long. Not like SOME trees.” Twiglet wiggles a handful of bare twigs. “My leaves are on holiday,” says Twiglet. “They’ll probably send a postcard.”',
   'Loftus combs his needles with a pinecone, very carefully, one row at a time. “Honestly, Twiglet, what are you even good for?” “Figs. In summer.” “It isn’t summer.” “Then I’m very good at waiting.”',
@@ -122,7 +122,7 @@ const step6: PageTexts = [
   '“I’m fine,” says Loftus. “Totally fine. Never better.” Creeeeak. Over on Twiglet, the snow simply falls between the bare twigs and onto the ground. “Ooh,” says Twiglet happily. “Nigel went right through me.”',
   '{name} hears the lowest branch creak and sees it sagging nearly to the ground, like a tired umbrella. “Loftus! Your branches are bending!” Loftus gulps. “Well… maybe they are a little bit heavy. Just a smidge.”',
   'WHUMP! A big heap of snow slides off, right onto a very surprised goose, who sneezes. Loftus sighs with relief. But the snow keeps falling, and the nine geese keep wriggling about on top.',
-  '“Geese,” calls Twiglet, “come down under Loftus. Underneath is much cozier.” Loftus frowns. “But they chose ME. They chose me for being the tallest and the grandest.” “Tallest is windiest,” says Twiglet gently.',
+  '“Geese,” calls Twiglet, “come down under Loftus. Underneath is much cosier.” Loftus frowns. “But they chose ME. They chose me for being the tallest and the grandest.” “Tallest is windiest,” says Twiglet gently.',
   'One by one, the geese waddle under his low, sweeping green branches. Inside, it is dry and still and smells of pine, like a secret tent. Loftus lifts up tall again. “Oh,” he says. “That is much, much better.”',
   '“Twiglet, I’m sorry I said you weren’t good for anything. Being small and bare isn’t bad at all.” “It’s lovely,” says Twiglet. “Nothing to carry. The snow just says hello on its way past and keeps going.”',
   '“And your green coat makes the best roof in the whole wide world,” says Twiglet. Loftus glows all over, needle to root, but it is a new sort of proud now, a kind and quiet one.',
@@ -148,7 +148,7 @@ export default {
   lesson:
     'Tallest and fanciest isn’t always best. Small and plain can be just right, so never look down on anyone.',
   artStyle:
-    'Soft cut-paper collage on deep navy, with snow made of tiny punched paper dots and gentle chalk shading, cozy and quiet like a winter window. Palette: midnight blue, pine green, silver-white snow, warm moon yellow and one pale peach for the smaller moon. Loftus Highneedle is a very tall, narrow fir tree with a pointy top that leans slightly like a nose in the air, thick layered branches that sweep to the ground like a skirt, two round knot-eyes and a pinecone he holds like a comb in one branch. Twiglet is a small, round-shouldered fig tree with completely bare, curly grey twigs, a friendly knot-mouth and one stubborn dried fig hanging on all winter like a tiny bell. The nine snow geese are plump and white with orange beaks and are always squabbling. The child sits on a mossy rock between the trees in a warm coat.',
+    'Soft cut-paper collage on deep navy, with snow made of tiny punched paper dots and gentle chalk shading, cosy and quiet like a winter window. Palette: midnight blue, pine green, silver-white snow, warm moon yellow and one pale peach for the smaller moon. Loftus Highneedle is a very tall, narrow fir tree with a pointy top that leans slightly like a nose in the air, thick layered branches that sweep to the ground like a skirt, two round knot-eyes and a pinecone he holds like a comb in one branch. Twiglet is a small, round-shouldered fig tree with completely bare, curly grey twigs, a friendly knot-mouth and one stubborn dried fig hanging on all winter like a tiny bell. The nine snow geese are plump and white with orange beaks and are always squabbling. The child sits on a mossy rock between the trees in a warm coat.',
   scenes: [
     'Two moons rising over a snowy ridge; the child on a rock between tall Loftus the fir and little bare Twiglet the fig.',
     'Loftus stretching tall to see a distant glowing moon market; Twiglet looking down at a tiny beetle who waves.',

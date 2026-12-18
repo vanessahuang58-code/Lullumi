@@ -145,7 +145,8 @@ export default {
   },
   blurb:
     'Rule one: lions love a big morning roar. Rule three: a lion must NEVER hear a rooster, or his mane boings straight up. So Bartrum hums all day and mishears everything, until {name} meets an elephant the size of a hill who is hiding from a gnat.',
-  lesson: 'Everybody is scared of something, even the biggest, so you don’t need to feel bad about yours.',
+  lesson:
+    'Everybody is scared of something, even the biggest, so you don’t need to feel bad about yours.',
   artStyle:
     'Warm, sun-baked gouache with chunky crayon texture and big flat shapes, in savannah gold, terracotta, acacia green and pale morning pink; each rule appears as a hand-lettered numbered sign stuck in the grass, and humming is drawn as wavy music lines around Bartrum’s head that vanish once he stops. Bartrum Hushmane is a big golden lion with an enormous fluffy golden mane that boings straight up like a dandelion clock when he hears a crow, a long tail with a dark tuft, and a very proud chin. Mayor Billowby is a huge, round, kindly white cloud with a soft face and a gold chain of office. Gustavia Thumpleby is a vast grey elephant as big as a hill, with ears like ship’s sails, a long trumpet of a trunk and feet like tree stumps; puddles jump when she walks. Dunwiddy is a small, skinny red-and-bronze rooster with a floppy comb and knobbly knees who lives on the fence of a little farm at the edge of the plain. The gnat is a single tiny dot with wings, always drawn with a polite expression. Bright, funny and big-hearted.',
   scenes: [

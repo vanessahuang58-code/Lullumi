@@ -121,7 +121,7 @@ export default {
   genre: 'fablesEnough',
   voice: 'counting-days',
   touches: ['grumpy-heart', 'counting-along'],
-  source: { tale: 'The Miser', origin: 'Aesop’s Fables (Townsend no. 45)' },
+  source: { tale: 'The Miser', origin: "Aesop's Fables (Townsend no. 45)" },
   blurb:
     'Every day Moxley the bison counts his seven gold coins, and every day he says “Not today” to cocoa, sledging and new boots. Squelch. Then one Friday the tin says zero, a kind alpaca hands him a pebble, and {name} asks the question nobody has dared to ask: what are the coins FOR?',
   lesson: 'Treasure you never use is no better than a pebble, so enjoy it and share it.',

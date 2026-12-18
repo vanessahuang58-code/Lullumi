@@ -34,13 +34,13 @@ const step2: PageTexts = [
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
 const step3: PageTexts = [
-  '{name} helps Farmer Plunkett plant starpeas in Wobbledown Field. Down glide the cranes, led by Corabella in pink leg warmers.',
-  '“Shoo, or I’ll SPLASH you!” shouts Farmer Plunkett. “Will she? Won’t she?” ask the cranes. “She won’t!” Her can is empty.',
-  'Next day: “Shoo, or my fierce scarecrow will chase you!” “Will she? Won’t she?” “She won’t!” The scarecrow holds a teacup.',
+  '{name} helps Farmer Plunkett plant starpeas. Down glide the cranes, led by Corabella in pink leg warmers.',
+  '“Shoo, or I’ll SPLASH you!” shouts Farmer Plunkett. “Will she? Won’t she?” “She won’t!” Her can is empty.',
+  'Next day: “Shoo, or my scarecrow will chase you!” “Will she? Won’t she?” “She won’t!” It holds a teacup.',
   'Next day: “Shoo, or I’ll ring my VERY loud bell!” “Will she? Won’t she?” “She won’t!” She rings it softly. Ting.',
-  'Farmer Plunkett is too soft to really do anything. So the cranes eat and eat, until the field is nearly bare.',
+  'Farmer Plunkett is too soft to really do it. So the cranes eat and eat, until the field is bare.',
   '{name} notices something. “Your words are empty, just like your watering can. The cranes know it. Mean it!”',
-  'So Farmer Plunkett fills her biggest watering can right up to the top. Slosh, slosh! This time, it is not empty.',
+  'So Farmer Plunkett fills her biggest watering can right to the top. Slosh! This time, it is not empty.',
   'Down glide the cranes. “Shoo, or I’ll splash you!” “Will she? Won’t she?” “She won’t!” SPLOOSH! She did! Soggy cranes!',
   'Corabella’s leg warmers drip. “Will she? Won’t she? She WILL!” she squawks. “She means it now!” Off they flap.',
   '{name} feels sorry for the drippy cranes. “Promise them a little corner of their own,” {name} says. “Then keep it.”',
@@ -50,17 +50,17 @@ const step3: PageTexts = [
 
 /** Ages 4-5 challenging, ages 6-7 harder and ages 8-9 simple. */
 const step4: PageTexts = [
-  'Under a big ringed planet, {name} helps Farmer Plunkett plant glowing starpeas in Wobbledown Field. Then down glide the cranes, led by Corabella in pink leg warmers, pecking up every seed.',
+  'Under a ringed planet, {name} helps Farmer Plunkett plant glowing starpeas in Wobbledown Field. Down glide the cranes, led by Corabella in pink leg warmers, pecking up every seed.',
   '“Shoo, or I’ll SPLASH you!” shouts Farmer Plunkett, waving her watering can. Corabella tilts her head. “Will she? Won’t she?” “She won’t!” cry the cranes. The can is empty.',
-  'The next day: “Shoo, or my fierce scarecrow will chase you!” “Will she? Won’t she?” “She won’t!” The scarecrow wears her cardigan and holds a teacup. Corabella perches on its arm.',
+  'The next day: “Shoo, or my fierce scarecrow will chase you!” “Will she? Won’t she?” “She won’t!” The scarecrow wears her cardigan and holds a teacup. Corabella perches on it.',
   'The next day: “Shoo, or I’ll ring my VERY loud bell!” “Will she? Won’t she?” “She won’t!” Farmer Plunkett hates to upset anyone. She rings it ever so softly. Ting.',
   'Every day she says she will, and every day she doesn’t. So the cranes don’t even look up. They eat and eat, until the field is nearly bare.',
   '{name} notices something. “Your words are empty, just like your watering can,” {name} says. “The cranes know you won’t really do it. You have to mean what you say!”',
   'Farmer Plunkett gulps. Then she fills her biggest watering can right up to the brim. Slosh, slosh! For the very first time, there is something behind her words.',
   'Down glide the cranes. “Shoo, or I’ll splash you!” “Will she? Won’t she?” “She won’t!” The farmer lifts the can. SPLOOSH! She did! Soggy, startled cranes everywhere!',
-  'Corabella’s pink leg warmers drip and droop. “Will she? Won’t she? She WILL!” she squawks. “When she says it now, she means it!” And off the cranes flap to the hill.',
+  'Corabella’s pink leg warmers drip and droop. “Will she? Won’t she? She WILL!” she squawks. “When she says it now, she means it!” And off they flap to the hill.',
   '{name} feels a little sorry for the drippy cranes. “Promise them a small corner of their own,” {name} says. “And then keep your promise, every single word.”',
-  '“I promise,” says Farmer Plunkett, firmly. And this time she really does it. She digs a crane corner with spare seeds and a paddling puddle. The cranes believe her now.',
+  '“I promise,” says Farmer Plunkett, firmly. And this time she really does it. She digs a crane corner with seeds and a paddling puddle. The cranes believe her now.',
   'The starpeas grow tall and glowing. In their own corner, the cranes dance on one leg and keep out of the rows. “Will she? Won’t she?” asks {name}. “She DID!”',
 ];
 
@@ -106,7 +106,8 @@ export default {
   source: { tale: 'The Farmer and the Cranes', origin: "Aesop's Fables (Townsend no. 36)" },
   blurb:
     'Farmer Plunkett is far too nice to do any of the things she threatens, and the cranes in pink leg warmers know it. Will she? Won’t she? “She won’t!” Shout along until {name} helps her fill the watering can for real.',
-  lesson: 'If you never do what you say, nobody listens, so say what you mean and mean what you say.',
+  lesson:
+    'If you never do what you say, nobody listens, so say what you mean and mean what you say.',
   artStyle:
     'Bright risograph-style print with grainy overlapping inks in tomato red, sky teal, sunflower yellow and soft lilac, on cream paper. Wobbledown Field is a gently tilted hillside of neat brown rows under a pale sky with a huge ringed planet hanging low; the starpeas are round green pods that glow faintly gold. Farmer Plunkett is a short, round farmer with rosy cheeks, frizzy grey curls tied up with a red spotted hanky, green rubber boots with painted daisies and a matching daisy-painted watering can; she wrings her hands whenever she has to be cross. Corabella is a tall grey crane with a red cap of feathers, a bossy raised beak and fluffy pink leg warmers that droop when wet; the other cranes are slightly smaller and copy her poses. The scarecrow wears Farmer Plunkett’s fluffy lilac cardigan and holds a little teacup, looking more polite than scary. The big brass farm bell hangs from a post. The crane corner at the end has a wooden sign, a paddling puddle and a scatter of seeds.',
   scenes: [
