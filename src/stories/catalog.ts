@@ -30,19 +30,25 @@ function capitalizeFirst(text: string): string {
  * then the starter library. Until the story maker saves the family's own
  * stories, the shelf holds Lullumi's hand-written starter stories.
  */
+const shelfEntry = new Map(library.map((entry) => [entry.id, entry]));
+
 export const stories: readonly Story[] = [
-  ...library.filter((entry) => paintedById.has(entry.id)),
+  // Painted books first, in their own order.
+  ...[...paintedById.keys()].map((id) => shelfEntry.get(id)!),
   ...library.filter((entry) => !paintedById.has(entry.id)),
-].map((entry) => ({
-  id: entry.id,
-  title: entry.title,
-  mood: entry.mood,
-  ...(entry.genre ? { genre: entry.genre } : {}),
-  pages: entry.pages,
-  cover: paintedById.get(entry.id)?.pictures[0] ?? drawnCover(entry.id),
-  // The shelf is for grown-ups choosing, before a hero is named.
-  blurb: capitalizeFirst(withName(entry.blurb, 'your child')),
-}));
+].map((entry) => {
+  const pictures = paintedById.get(entry.id)?.pictures;
+  return {
+    id: entry.id,
+    title: entry.title,
+    mood: entry.mood,
+    ...(entry.genre ? { genre: entry.genre } : {}),
+    pages: pictures?.length ?? entry.pages,
+    cover: pictures?.[0] ?? drawnCover(entry.id),
+    // The shelf is for grown-ups choosing, before a hero is named.
+    blurb: capitalizeFirst(withName(entry.blurb, 'your child')),
+  };
+});
 
 /** A shelf row: a genre's books, or the first stories, which have no genre. */
 export type ShelfName = Genre | 'favorites';

@@ -9,6 +9,7 @@ import { starterStories } from '../starter';
 export const mockLoad = { fails: 0 };
 
 const actual = jest.requireActual<typeof Library>('../library');
+const stories = new Map(starterStories.map((story) => [story.id, story]));
 
 export const library: readonly Library.LibraryEntry[] = actual.library.map((entry) => ({
   ...entry,
@@ -17,6 +18,8 @@ export const library: readonly Library.LibraryEntry[] = actual.library.map((entr
       mockLoad.fails--;
       throw new Error('Loading module failed');
     }
-    return { default: starterStories.find((story) => story.id === entry.id)! };
+    const story = stories.get(entry.id);
+    if (!story) throw new Error(`No starter story ${entry.id}`);
+    return { default: story };
   },
 }));

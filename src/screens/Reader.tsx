@@ -37,7 +37,7 @@ function OpenBook({ id }: { readonly id: string }) {
   );
 }
 
-/** The book's words didn't arrive; any other error goes on to the app's own error page. */
+/** The book's words didn't arrive; any other error goes on to the app's error screen. */
 function CouldNotOpen({
   error,
   resetErrorBoundary,
@@ -87,7 +87,7 @@ function NoBook() {
   );
 }
 
-/** A page that says why there's no book to read, and where to go instead. */
+/** A page with a heading, one line of text, and what to do next. */
 function Notice({
   heading,
   text,

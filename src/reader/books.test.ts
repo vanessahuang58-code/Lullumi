@@ -3,9 +3,12 @@ import { describe, expect, it, jest } from '@jest/globals';
 import { coverArt } from '@/stories/coverArt';
 import { starterStories } from '@/stories/starter';
 
-import { books, clockFaces, loadBook } from './books';
+import { library } from '@/stories/library';
+
+import { BookLoadError, books, clockFaces, loadBook } from './books';
 
 jest.mock('@/stories/library');
+const { mockLoad } = jest.requireMock<{ mockLoad: { fails: number } }>('@/stories/library');
 
 describe('clockFaces', () => {
   it('marks only pictures a book shows, with the face inside the picture', () => {
@@ -29,6 +32,18 @@ describe('loadBook', () => {
     const book = await loadBook('night-bakery');
     expect(book?.pictures).toHaveLength(book?.story.scenes.length ?? -1);
     expect(new Set(book?.pictures)).toEqual(new Set([coverArt['night-bakery']]));
+  });
+
+  it('says which book could not download, and why', async () => {
+    mockLoad.fails = 1;
+    const failed = loadBook('night-bakery');
+    await expect(failed).rejects.toBeInstanceOf(BookLoadError);
+    await expect(failed).rejects.toMatchObject({ book: 'night-bakery', cause: expect.any(Error) });
+  });
+
+  it('puts every painted book on the shelf', () => {
+    const shelf = new Set(library.map((entry) => entry.id));
+    for (const book of books) expect(shelf.has(book.story.id)).toBe(true);
   });
 
   it('finds no book for an id that is not on the shelf', async () => {
