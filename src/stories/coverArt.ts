@@ -944,7 +944,8 @@ export const coverArt: Readonly<Record<string, number>> = {
   'admiral-gustwhistle-cannot-hear-small-things': coverAdmiralGustwhistleCannotHearSmallThings,
   'alastair-buttonbright-pops-another-button': coverAlastairButtonbrightPopsAnotherButton,
   'albertine-humpleby-sees-something-enormous': coverAlbertineHumplebySeesSomethingEnormous,
-  'alfonso-scratchwell-would-rather-have-breakfast': coverAlfonsoScratchwellWouldRatherHaveBreakfast,
+  'alfonso-scratchwell-would-rather-have-breakfast':
+    coverAlfonsoScratchwellWouldRatherHaveBreakfast,
   'alien-who-came-for-pizza': coverAlienWhoCameForPizza,
   'all-the-things-your-hands-will-do': coverAllTheThingsYourHandsWillDo,
   'arabella-warbleby-must-never-sing-at-lunchtime': coverArabellaWarblebyMustNeverSingAtLunchtime,
@@ -1082,7 +1083,8 @@ export const coverArt: Readonly<Record<string, number>> = {
   'day-the-dogs-wore-flowers': coverDayTheDogsWoreFlowers,
   'day-the-shoes-walked-away': coverDayTheShoesWalkedAway,
   'day-the-whole-city-played-music': coverDayTheWholeCityPlayedMusic,
-  'dear-ants-jolyon-skipwhistle-gives-winter-two-out-of-ten': coverDearAntsJolyonSkipwhistleGivesWinterTwoOutOfTen,
+  'dear-ants-jolyon-skipwhistle-gives-winter-two-out-of-ten':
+    coverDearAntsJolyonSkipwhistleGivesWinterTwoOutOfTen,
   'dear-crow-love-seraphine': coverDearCrowLoveSeraphine,
   'dear-granny-i-am-a-dove-now': coverDearGrannyIAmADoveNow,
   'dear-jinks-jitterby-look-before-you-grab': coverDearJinksJitterbyLookBeforeYouGrab,
@@ -1111,7 +1113,8 @@ export const coverArt: Readonly<Record<string, number>> = {
   'dollop-floatbottom-does-absolutely-nothing': coverDollopFloatbottomDoesAbsolutelyNothing,
   'doodle-zabbington-wants-a-swap': coverDoodleZabbingtonWantsASwap,
   'dorabella-dustyknees-and-the-very-big-sigh': coverDorabellaDustykneesAndTheVeryBigSigh,
-  'dorian-sortington-puts-everyone-in-the-right-pile': coverDorianSortingtonPutsEveryoneInTheRightPile,
+  'dorian-sortington-puts-everyone-in-the-right-pile':
+    coverDorianSortingtonPutsEveryoneInTheRightPile,
   'dottie-lumpwhistle-would-like-to-dance': coverDottieLumpwhistleWouldLikeToDance,
   'dougal-flingaloo-jumped-a-zillion-and-two': coverDougalFlingalooJumpedAZillionAndTwo,
   'dragon-who-only-blew-bubbles': coverDragonWhoOnlyBlewBubbles,
@@ -1153,7 +1156,8 @@ export const coverArt: Readonly<Record<string, number>> = {
   'fenimore-jackaby-writes-very-big': coverFenimoreJackabyWritesVeryBig,
   'fennella-fidgetbrush-pops-her-umbrella': coverFennellaFidgetbrushPopsHerUmbrella,
   'fennick-plumebottom-will-not-share': coverFennickPlumebottomWillNotShare,
-  'ferdie-puffington-jumped-over-a-palm-tree-jingle': coverFerdiePuffingtonJumpedOverAPalmTreeJingle,
+  'ferdie-puffington-jumped-over-a-palm-tree-jingle':
+    coverFerdiePuffingtonJumpedOverAPalmTreeJingle,
   'ferdinand-crumbwhistle-is-stuck-in-tight': coverFerdinandCrumbwhistleIsStuckInTight,
   'fib-that-grew-a-long-tail': coverFibThatGrewALongTail,
   'fidget-hopwick-plays-it-loud': coverFidgetHopwickPlaysItLoud,
@@ -1168,11 +1172,13 @@ export const coverArt: Readonly<Record<string, number>> = {
   'fitzwilliam-smirkle-has-a-clever-idea': coverFitzwilliamSmirkleHasACleverIdea,
   'five-little-frogs-went-to-bed': coverFiveLittleFrogsWentToBed,
   'flapjack-is-the-bravest-pup-at-the-moonfair': coverFlapjackIsTheBravestPupAtTheMoonfair,
-  'flinders-quiverwhisk-and-the-scroll-of-scary-things': coverFlindersQuiverwhiskAndTheScrollOfScaryThings,
+  'flinders-quiverwhisk-and-the-scroll-of-scary-things':
+    coverFlindersQuiverwhiskAndTheScrollOfScaryThings,
   'floor-is-lava-kingdom': coverFloorIsLavaKingdom,
   'florentine-trillsby-grabs-the-prickliest-thing': coverFlorentineTrillsbyGrabsThePrickliestThing,
   'florizel-flourishby-has-written-again': coverFlorizelFlourishbyHasWrittenAgain,
-  'fogarty-pufferton-is-the-biggest-fish-on-the-reef': coverFogartyPuffertonIsTheBiggestFishOnTheReef,
+  'fogarty-pufferton-is-the-biggest-fish-on-the-reef':
+    coverFogartyPuffertonIsTheBiggestFishOnTheReef,
   'forest-that-forgot-to-glow': coverForestThatForgotToGlow,
   'fox-cub-who-followed-the-moon': coverFoxCubWhoFollowedTheMoon,
   'freeze-dance-at-the-zoo': coverFreezeDanceAtTheZoo,
@@ -1236,11 +1242,13 @@ export const coverArt: Readonly<Record<string, number>> = {
   'grizzwold-lampwick-says-lights-out': coverGrizzwoldLampwickSaysLightsOut,
   'grocery-store-spy-game': coverGroceryStoreSpyGame,
   'grown-ups-come-back': coverGrownUpsComeBack,
-  'gruffton-furzebottom-must-never-give-away-the-biscuits': coverGrufftonFurzebottomMustNeverGiveAwayTheBiscuits,
+  'gruffton-furzebottom-must-never-give-away-the-biscuits':
+    coverGrufftonFurzebottomMustNeverGiveAwayTheBiscuits,
   'grumpy-morning-hair': coverGrumpyMorningHair,
   'grumpy-snowman': coverGrumpySnowman,
   'grumpy-storm-in-dreams-teacup': coverGrumpyStormInDreamsTeacup,
-  'gulliver-droolsworth-must-never-cross-the-bridge-at-noon': coverGulliverDroolsworthMustNeverCrossTheBridgeAtNoon,
+  'gulliver-droolsworth-must-never-cross-the-bridge-at-noon':
+    coverGulliverDroolsworthMustNeverCrossTheBridgeAtNoon,
   'gumdrop-will-not-eat-that': coverGumdropWillNotEatThat,
   'haircut-that-grew-a-garden': coverHaircutThatGrewAGarden,
   'halloran-mewsley-purrs-at-the-wrong-moment': coverHalloranMewsleyPurrsAtTheWrongMoment,
@@ -1269,7 +1277,8 @@ export const coverArt: Readonly<Record<string, number>> = {
   'hobnella-flapdoodle-cant-see-a-thing': coverHobnellaFlapdoodleCantSeeAThing,
   'holbrook-rootworthy-has-never-bent-once': coverHolbrookRootworthyHasNeverBentOnce,
   'holi-color-cloud': coverHoliColorCloud,
-  'honey-hollypot-and-captain-fishfinger-swap-every-day': coverHoneyHollypotAndCaptainFishfingerSwapEveryDay,
+  'honey-hollypot-and-captain-fishfinger-swap-every-day':
+    coverHoneyHollypotAndCaptainFishfingerSwapEveryDay,
   'hopgood-hustlewick-cannot-hide-a-glowing-horn': coverHopgoodHustlewickCannotHideAGlowingHorn,
   'hopwell-jangles-has-no-quiet-button': coverHopwellJanglesHasNoQuietButton,
   'hotel-pillow-fort': coverHotelPillowFort,
@@ -1309,8 +1318,10 @@ export const coverArt: Readonly<Record<string, number>> = {
   'hushford-loftsway-could-do-that': coverHushfordLoftswayCouldDoThat,
   'hut-with-a-roof-of-stars': coverHutWithARoofOfStars,
   'huxley-sootbottom-needs-a-housemate': coverHuxleySootbottomNeedsAHousemate,
-  'i-am-ashby-scrawnshank-and-i-will-wait-for-the-pie': coverIAmAshbyScrawnshankAndIWillWaitForThePie,
-  'i-am-bellisande-the-velvet-coat-and-i-believed-him': coverIAmBellisandeTheVelvetCoatAndIBelievedHim,
+  'i-am-ashby-scrawnshank-and-i-will-wait-for-the-pie':
+    coverIAmAshbyScrawnshankAndIWillWaitForThePie,
+  'i-am-bellisande-the-velvet-coat-and-i-believed-him':
+    coverIAmBellisandeTheVelvetCoatAndIBelievedHim,
   'i-am-bristow-firstley-and-i-am-always-first': coverIAmBristowFirstleyAndIAmAlwaysFirst,
   'i-am-celestine-and-i-was-made-for-swans': coverIAmCelestineAndIWasMadeForSwans,
   'i-am-corvina-inkwell-and-i-am-not-a-swan': coverIAmCorvinaInkwellAndIAmNotASwan,
@@ -1330,7 +1341,8 @@ export const coverArt: Readonly<Record<string, number>> = {
   'im-here-where-are-you': coverImHereWhereAreYou,
   'inkerman-murmurpaw-has-a-whisper-for-you': coverInkermanMurmurpawHasAWhisperForYou,
   'inside-the-beehive': coverInsideTheBeehive,
-  'inspector-slowcombe-and-the-monster-of-muddle-pond': coverInspectorSlowcombeAndTheMonsterOfMuddlePond,
+  'inspector-slowcombe-and-the-monster-of-muddle-pond':
+    coverInspectorSlowcombeAndTheMonsterOfMuddlePond,
   'inspector-swivelhead-and-the-zigzag-sheep': coverInspectorSwivelheadAndTheZigzagSheep,
   'is-this-your-axe-cosimo-chipperfield': coverIsThisYourAxeCosimoChipperfield,
   'island-that-was-a-turtle': coverIslandThatWasATurtle,
@@ -1339,7 +1351,8 @@ export const coverArt: Readonly<Record<string, number>> = {
   'jack-and-the-starstalk': coverJackAndTheStarstalk,
   'jarvis-tuftwhistle-is-definitely-not-grey': coverJarvisTuftwhistleIsDefinitelyNotGrey,
   'jelly-the-jealous-jellyfish': coverJellyTheJealousJellyfish,
-  'jethro-pocklington-has-never-opened-his-umbrella': coverJethroPocklingtonHasNeverOpenedHisUmbrella,
+  'jethro-pocklington-has-never-opened-his-umbrella':
+    coverJethroPocklingtonHasNeverOpenedHisUmbrella,
   'jingle-dress-dance': coverJingleDressDance,
   'jollof-rice-party': coverJollofRiceParty,
   'journey-of-a-raindrop': coverJourneyOfARaindrop,
@@ -1408,7 +1421,8 @@ export const coverArt: Readonly<Record<string, number>> = {
   'lotti-and-the-wiggly-letters': coverLottiAndTheWigglyLetters,
   'lou-breezeby-says-no-big-deal': coverLouBreezebySaysNoBigDeal,
   'ludlow-bagsworth-needs-a-pillow': coverLudlowBagsworthNeedsAPillow,
-  'ludovica-thumpwhistle-blows-the-whistle-on-everybody': coverLudovicaThumpwhistleBlowsTheWhistleOnEverybody,
+  'ludovica-thumpwhistle-blows-the-whistle-on-everybody':
+    coverLudovicaThumpwhistleBlowsTheWhistleOnEverybody,
   'lullaby-garden': coverLullabyGarden,
   'lulus-secret-blinks': coverLulusSecretBlinks,
   'lumi-and-the-lost-super-glow': coverLumiAndTheLostSuperGlow,
@@ -1418,12 +1432,14 @@ export const coverArt: Readonly<Record<string, number>> = {
   'lunar-new-year-dragon': coverLunarNewYearDragon,
   'lunas-star-rescue-squad': coverLunasStarRescueSquad,
   'lunchbox-detectives': coverLunchboxDetectives,
-  'lupin-crankworth-cannot-sleep-in-a-borrowed-nightgown': coverLupinCrankworthCannotSleepInABorrowedNightgown,
+  'lupin-crankworth-cannot-sleep-in-a-borrowed-nightgown':
+    coverLupinCrankworthCannotSleepInABorrowedNightgown,
   'mabbott-moonbrush-is-too-loud': coverMabbottMoonbrushIsTooLoud,
   'macaron-who-wanted-every-color': coverMacaronWhoWantedEveryColor,
   'madame-loopington-says-yes': coverMadameLoopingtonSaysYes,
   'magnifico-grandwhiskers-keeps-all-three-piles': coverMagnificoGrandwhiskersKeepsAllThreePiles,
-  'magnolia-grabbity-finds-something-lucky-every-day': coverMagnoliaGrabbityFindsSomethingLuckyEveryDay,
+  'magnolia-grabbity-finds-something-lucky-every-day':
+    coverMagnoliaGrabbityFindsSomethingLuckyEveryDay,
   'magnus-boldwhiskers-is-not-scared': coverMagnusBoldwhiskersIsNotScared,
   'mama-rumbleby-and-the-tiny-peep': coverMamaRumblebyAndTheTinyPeep,
   'map-that-drew-itself': coverMapThatDrewItself,
@@ -1520,7 +1536,8 @@ export const coverArt: Readonly<Record<string, number>> = {
   'old-cat-teaches-kitten-to-nap': coverOldCatTeachesKittenToNap,
   'old-cosimo-hollowmane-can-only-go-mew': coverOldCosimoHollowmaneCanOnlyGoMew,
   'old-ebb-kelpwhisker-keeps-the-holes': coverOldEbbKelpwhiskerKeepsTheHoles,
-  'old-ewart-heatherpatch-swaps-his-sheep-for-the-sea': coverOldEwartHeatherpatchSwapsHisSheepForTheSea,
+  'old-ewart-heatherpatch-swaps-his-sheep-for-the-sea':
+    coverOldEwartHeatherpatchSwapsHisSheepForTheSea,
   'old-murdo-is-not-going-to-the-party': coverOldMurdoIsNotGoingToTheParty,
   'ollerby-thudfoot-is-waiting-for-the-owl': coverOllerbyThudfootIsWaitingForTheOwl,
   'one-good-egg-is-enough-for-a-day': coverOneGoodEggIsEnoughForADay,
@@ -1528,7 +1545,8 @@ export const coverArt: Readonly<Record<string, number>> = {
   'oops-became-an-owl': coverOopsBecameAnOwl,
   'opal-and-the-grey-day': coverOpalAndTheGreyDay,
   'open-house-with-a-hundred-guests': coverOpenHouseWithAHundredGuests,
-  'orlando-honeytongue-thinks-everything-is-magnificent': coverOrlandoHoneytongueThinksEverythingIsMagnificent,
+  'orlando-honeytongue-thinks-everything-is-magnificent':
+    coverOrlandoHoneytongueThinksEverythingIsMagnificent,
   'ormsby-ormsby-where-is-your-star': coverOrmsbyOrmsbyWhereIsYourStar,
   'orsino-pidgeley-has-no-time-to-look': coverOrsinoPidgeleyHasNoTimeToLook,
   'orson-mellowby-knows-the-squeezegap': coverOrsonMellowbyKnowsTheSqueezegap,
@@ -1536,7 +1554,8 @@ export const coverArt: Readonly<Record<string, number>> = {
   'otters-who-held-hands': coverOttersWhoHeldHands,
   'owl-who-lost-her-hoot': coverOwlWhoLostHerHoot,
   'owl-who-read-bedtime-stories': coverOwlWhoReadBedtimeStories,
-  'ozwin-growlsworth-has-twelve-cacti-and-no-visitors': coverOzwinGrowlsworthHasTwelveCactiAndNoVisitors,
+  'ozwin-growlsworth-has-twelve-cacti-and-no-visitors':
+    coverOzwinGrowlsworthHasTwelveCactiAndNoVisitors,
   'paintbrush-that-painted-doors': coverPaintbrushThatPaintedDoors,
   'pajama-parade': coverPajamaParade,
   'pancake-mountain': coverPancakeMountain,
@@ -1648,7 +1667,8 @@ export const coverArt: Readonly<Record<string, number>> = {
   'rufino-fandangle-knocks-on-the-golden-head': coverRufinoFandangleKnocksOnTheGoldenHead,
   'rumpelstiltskin-and-the-stardust-wheel': coverRumpelstiltskinAndTheStardustWheel,
   'rupert-plumtuft-is-extremely-royal': coverRupertPlumtuftIsExtremelyRoyal,
-  'rutherford-tanglehorn-is-eating-his-hiding-place': coverRutherfordTanglehornIsEatingHisHidingPlace,
+  'rutherford-tanglehorn-is-eating-his-hiding-place':
+    coverRutherfordTanglehornIsEatingHisHidingPlace,
   'sandcastle-that-wanted-to-swim': coverSandcastleThatWantedToSwim,
   'sandwich-as-tall-as-a-tower': coverSandwichAsTallAsATower,
   'scrimshaw-pinchbeak-only-bothers-the-soft-ones': coverScrimshawPinchbeakOnlyBothersTheSoftOnes,
@@ -1672,7 +1692,8 @@ export const coverArt: Readonly<Record<string, number>> = {
   'sir-algernon-smoothington-bows-too-low': coverSirAlgernonSmoothingtonBowsTooLow,
   'sir-ambrose-fogbottom-is-nearly-ready': coverSirAmbroseFogbottomIsNearlyReady,
   'sir-cinderwick-must-never-be-bored': coverSirCinderwickMustNeverBeBored,
-  'sir-gnarlwood-thickbark-must-never-have-a-tantrum': coverSirGnarlwoodThickbarkMustNeverHaveATantrum,
+  'sir-gnarlwood-thickbark-must-never-have-a-tantrum':
+    coverSirGnarlwoodThickbarkMustNeverHaveATantrum,
   'sir-gulpwell-wants-a-king': coverSirGulpwellWantsAKing,
   'sir-rodney-rattlebadge-only-wants-footprints': coverSirRodneyRattlebadgeOnlyWantsFootprints,
   'sir-zebulon-whinemore-is-very-heavy-actually': coverSirZebulonWhinemoreIsVeryHeavyActually,
@@ -1747,7 +1768,8 @@ export const coverArt: Readonly<Record<string, number>> = {
   'the-case-of-the-bonked-walnut-tree': coverTheCaseOfTheBonkedWalnutTree,
   'the-case-of-the-camel-in-the-bucket': coverTheCaseOfTheCamelInTheBucket,
   'the-case-of-the-fainting-donkey': coverTheCaseOfTheFaintingDonkey,
-  'the-case-of-the-galloping-plodding-growling-grandpa': coverTheCaseOfTheGallopingPloddingGrowlingGrandpa,
+  'the-case-of-the-galloping-plodding-growling-grandpa':
+    coverTheCaseOfTheGallopingPloddingGrowlingGrandpa,
   'the-case-of-the-glowing-tummies': coverTheCaseOfTheGlowingTummies,
   'the-case-of-the-growling-hay': coverTheCaseOfTheGrowlingHay,
   'the-case-of-the-morning-holes': coverTheCaseOfTheMorningHoles,
@@ -1768,7 +1790,8 @@ export const coverArt: Readonly<Record<string, number>> = {
   'the-stew-crew-goes-on-strike': coverTheStewCrewGoesOnStrike,
   'the-turnip-patrol-and-the-squeal-with-a-hiccup': coverTheTurnipPatrolAndTheSquealWithAHiccup,
   'this-book-is-not-sleepy': coverThisBookIsNotSleepy,
-  'thorley-brayfield-and-the-great-soggy-catastrophe': coverThorleyBrayfieldAndTheGreatSoggyCatastrophe,
+  'thorley-brayfield-and-the-great-soggy-catastrophe':
+    coverThorleyBrayfieldAndTheGreatSoggyCatastrophe,
   'thornton-is-not-bothered-about-the-back-seat': coverThorntonIsNotBotheredAboutTheBackSeat,
   'thorvald-hurrybottom-skips-to-the-end': coverThorvaldHurrybottomSkipsToTheEnd,
   'thumbelina-and-the-star-swallow': coverThumbelinaAndTheStarSwallow,
@@ -1844,12 +1867,14 @@ export const coverArt: Readonly<Record<string, number>> = {
   'wiggle-your-wings-little-moth': coverWiggleYourWingsLittleMoth,
   'wigmore-grandby-chomp-is-very-important': coverWigmoreGrandbyChompIsVeryImportant,
   'wigsby-biscuitheel-chased-a-lion-oops': coverWigsbyBiscuitheelChasedALionOops,
-  'wilberforce-slobberknot-is-your-best-pal-probably': coverWilberforceSlobberknotIsYourBestPalProbably,
+  'wilberforce-slobberknot-is-your-best-pal-probably':
+    coverWilberforceSlobberknotIsYourBestPalProbably,
   'wilfred-grizzlecoat-has-always-had-this-pillow': coverWilfredGrizzlecoatHasAlwaysHadThisPillow,
   'wilmot-brambleshanks-says-say-aaah': coverWilmotBrambleshanksSaysSayAaah,
   'wimbley-puddock-tries-a-tiny-bit': coverWimbleyPuddockTriesATinyBit,
   'wind-who-collected-whistles': coverWindWhoCollectedWhistles,
-  'winifred-pottlewick-takes-her-house-to-the-party': coverWinifredPottlewickTakesHerHouseToTheParty,
+  'winifred-pottlewick-takes-her-house-to-the-party':
+    coverWinifredPottlewickTakesHerHouseToTheParty,
   'winnifred-jinglefeather-is-in-a-hurry': coverWinnifredJinglefeatherIsInAHurry,
   'winnow-hopwhistle-stamps-everything-urgent': coverWinnowHopwhistleStampsEverythingUrgent,
   'wise-good-luck-dumpling': coverWiseGoodLuckDumpling,
