@@ -45,7 +45,7 @@ NOT_A_BASE = set(
 BAD_ANYWHERE = (
     'fuck shit cunt bitch whore cocksuck nigger sexual abortion terroris diarrh syphil '
     'dickhead orgasm masoch genital prostitut pervert erotic striptease transvestit homophob '
-    'psychopath disembowel menstru cybersex seduc sexi sexless brassiere '
+    'psychopath disembowel menstru cybersex seduc sexi sensual sensuous sexless brassiere '
     'helluva hellhole damnab nakedness lovechild bloodsuck bloodlett gunrun gunslinger fatwa'
 ).split()
 # Word starts that make a word unfit for children (porn, pornography); slurs that are also the
@@ -58,7 +58,7 @@ BAD_STARTS = tuple((
     'smut lewd obscen horny crotch groin nipple buttock feces faeces excrem vomit puke diarrh enema '
     'condom contracept abort syphil gonorr herpes venereal lynch suicid homicid murder massacre '
     'slaughter genocid terroris torture behead decapit dismember mutilat corpse cadaver necro gore '
-    'satan demon devil exorc occult witchcraft voodoo cock sensu perv sext sexpot phallus lust nudis '
+    'satan demon devil exorc occult witchcraft voodoo cock perv sext sexpot phallus lust nudis '
     'pisser crapper whoris raper midget crippl ganja firebomb gunfight executioner intoxica '
     'alcoholism drunk miscarri queer turd adulter courtesan concubin kidnap assassin methadon '
     'hellbent hellcat hellhound hellion hellish heller'

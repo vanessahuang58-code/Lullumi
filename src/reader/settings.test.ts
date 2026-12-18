@@ -57,6 +57,19 @@ describe('ReaderSettings', () => {
     });
   });
 
+  it('drops easier or harder words a grade has no version for', () => {
+    expect(ReaderSettings.process({ grade: 'pre', words: 'easier' })).toEqual({
+      id: 'reader',
+      name: '',
+      grade: 'pre',
+    });
+    expect(ReaderSettings.process({ grade: '5', words: 'harder' })).toEqual({
+      id: 'reader',
+      name: '',
+      grade: '5',
+    });
+  });
+
   it('drops a grade or stretch this version does not know', () => {
     expect(ReaderSettings.process({ grade: '9', words: 'wild' } as never)).toEqual({
       id: 'reader',
