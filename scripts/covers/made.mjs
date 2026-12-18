@@ -1,7 +1,7 @@
 // Paints the pictures a made story (from the Story mixer) shows until each one
 // can be painted on its own: the child and Lumi the fox in the story's kind of
 // place, by day and by night. Writes assets/made-story/<place>-<time>.webp and
-// src/storyMaker/pictures.ts. Run `node scripts/covers/made.mjs` after changing them.
+// src/storyMaker/madePictures.ts. Run `node scripts/covers/made.mjs` after changing them.
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -15,7 +15,7 @@ const out = join(root, 'assets/made-story');
 
 /**
  * Each kind of place (a Habitat in src/storyMaker/ingredients.ts, or 'anywhere'):
- * its ground, day sky and night sky. src/storyMaker/pictures.ts is typed by
+ * its ground, day sky and night sky. src/storyMaker/madePictures.ts is typed by
  * Habitat, so the typecheck fails if one is missing here.
  */
 const places = {
@@ -77,14 +77,6 @@ const lines = [
   ...pictures.map(({ id }) => `  '${id}': ${importName(id)},`),
   '};',
   '',
-  '/**',
-  " * The picture for a story's kind of place and time of day. A saved story is",
-  ' * read back unchecked, so a place with no picture shows the anywhere one.',
-  ' */',
-  "export function pictureFor(place: string | undefined, time: 'day' | 'night'): number {",
-  "  return madePictures[`${place ?? 'anywhere'}-${time}` as PictureKey] ?? madePictures[`anywhere-${time}`];",
-  '}',
-  '',
 ];
-writeFileSync(join(root, 'src/storyMaker/pictures.ts'), lines.join('\n'));
+writeFileSync(join(root, 'src/storyMaker/madePictures.ts'), lines.join('\n'));
 console.log(`Painted ${pictures.length} made-story pictures into ${out}`);

@@ -1,6 +1,8 @@
 import { describe, expect, it } from '@jest/globals';
 
-import { madePictures, pictureFor } from './pictures';
+import type { Habitat } from './ingredients';
+import { madePictures } from './madePictures';
+import { pictureFor } from './pictures';
 
 describe('made-story pictures', () => {
   it("show the story's kind of place, by day or night", () => {
@@ -10,6 +12,6 @@ describe('made-story pictures', () => {
 
   it('show anywhere for no place, or a place with no picture', () => {
     expect(pictureFor(undefined, 'day')).toBe(madePictures['anywhere-day']);
-    expect(pictureFor('volcano', 'night')).toBe(madePictures['anywhere-night']);
+    expect(pictureFor('volcano' as Habitat, 'night')).toBe(madePictures['anywhere-night']);
   });
 });
