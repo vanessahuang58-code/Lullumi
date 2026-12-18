@@ -24,6 +24,14 @@ export const genres = {
   mysteries: 'Little Mysteries',
   learn: 'Learn and Discover',
   friends: 'Meet the Lullumi Friends',
+  fablesKindness: 'Fables: Kindness Comes Back',
+  fablesClever: 'Fables: Clever Thinking',
+  fablesTruth: 'Fables: Tell the Truth',
+  fablesYourself: 'Fables: Be Happy Being You',
+  fablesEffort: 'Fables: Keep Trying',
+  fablesTogether: 'Fables: Better Together',
+  fablesCareful: 'Fables: Look Before You Leap',
+  fablesEnough: 'Fables: Happy With Enough',
 } as const;
 
 export type Genre = keyof typeof genres;

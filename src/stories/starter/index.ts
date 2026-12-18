@@ -231,7 +231,6 @@ import libraryBookThatOpenedAVolcano from './library-book-that-opened-a-volcano'
 import libraryOfLostYawns from './library-of-lost-yawns';
 import lifeguardSeals from './lifeguard-seals';
 import lighthouseThatHummed from './lighthouse-that-hummed';
-import lionAndMouse from './lion-and-mouse';
 import lionWhoHatedLosing from './lion-who-hated-losing';
 import littleBoatThatKeptFloatingBack from './little-boat-that-kept-floating-back';
 import littleKangaroosFirstDay from './little-kangaroos-first-day';
@@ -459,7 +458,6 @@ import tiptoeThroughTheSleepingTown from './tiptoe-through-the-sleeping-town';
 import toasterThatLaunchedBreakfast from './toaster-that-launched-breakfast';
 import toolboxOfSillySurprises from './toolbox-of-silly-surprises';
 import toothFairysFirstNight from './tooth-fairys-first-night';
-import tortoiseAndHare from './tortoise-and-hare';
 import towTruckTilly from './tow-truck-tilly';
 import toyTrainToToyboxKingdom from './toy-train-to-toybox-kingdom';
 import toysWentOnStrike from './toys-went-on-strike';
@@ -509,6 +507,7 @@ import yearDayIsCalledNight from './year-day-is-called-night';
 import yellowFlowersOfNewYear from './yellow-flowers-of-new-year';
 import zebraWhoWantedSpots from './zebra-who-wanted-spots';
 import zibbleZabbleZoo from './zibble-zabble-zoo';
+import { fableStories } from '../fables';
 import type { AgeGroup, ReadingLevel, StarterStory } from './types';
 
 export { genres } from './types';
@@ -1031,9 +1030,8 @@ export const starterStories: readonly StarterStory[] = [
   sparkysGreatBigTale,
   opalAndTheGreyDay,
   ...friendsBooks,
-  tortoiseAndHare,
-  lionAndMouse,
   cinderella,
+  ...fableStories,
 ];
 
 /** Each age group and what the parent sees it called, youngest first. */
