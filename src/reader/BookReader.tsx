@@ -30,6 +30,7 @@ import { Page } from '@/ui/Page';
 import type { Book } from './books';
 import { keepUnscrolled } from './keepUnscrolled';
 import { MovingPicture } from './MovingPicture';
+import { Question } from './Question';
 import {
   getBookmark,
   getReaderSettings,
@@ -159,9 +160,11 @@ function BookFlow({ book, night }: { readonly book: Book; readonly night: boolea
         return (
           <Question
             ask={withName(moment.ask, name)}
-            options={moment.options.map((o) => `${o.icon} ${o.label}`)}
+            answers={moment.options}
             picked={progress.picks[step.choice] ?? -1}
             onPick={(option) => pick(step.choice, option, at)}
+            picture={book.pictures[moment.afterPage - 1]!}
+            night={night}
           />
         );
       }
@@ -397,52 +400,6 @@ function BookPage({
         {text}
       </Text>
     </Stack>
-  );
-}
-
-/** A choice moment: the story asks the child by name, and waits for an answer. */
-function Question({
-  ask,
-  options,
-  picked,
-  onPick,
-}: {
-  readonly ask: string;
-  readonly options: readonly string[];
-  readonly picked: number;
-  readonly onPick: (option: number) => void;
-}) {
-  return (
-    <Card padding="5" radius="lg" style={styles.moment}>
-      <Stack gap="5" align="center">
-        <Text role="headingXl" accessible={false}>
-          ✨
-        </Text>
-        <Heading level="2" size="md" style={styles.center}>
-          {ask}
-        </Heading>
-        <Stack
-          gap="3"
-          style={styles.answers}
-          accessibilityRole="radiogroup"
-          accessibilityLabel={ask}
-        >
-          {options.map((option, index) => (
-            <Button
-              key={option}
-              tone="accent"
-              variant={picked === index ? 'solid' : 'soft'}
-              size="lg"
-              accessibilityRole="radio"
-              {...a11yState({ checked: picked === index })}
-              onPress={() => onPick(index)}
-            >
-              {option}
-            </Button>
-          ))}
-        </Stack>
-      </Stack>
-    </Card>
   );
 }
 

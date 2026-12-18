@@ -93,17 +93,21 @@ export function MovingPicture({
   picture,
   label,
   night,
+  wide = false,
 }: {
   readonly picture: number;
   readonly label: string;
   readonly night: boolean;
+  /** Show a wide slice of the painting instead of all of it. */
+  readonly wide?: boolean;
 }) {
   // Pages out of sight in a pager stay still, so only the shown picture animates.
   const reduced = useReducedMotion();
   const shown = usePagerIsActive();
   const still = reduced || !shown;
   const pace = night ? 1.5 : 1;
-  const clock = clockFaces.get(picture);
+  // Clock faces are placed on the whole square painting, which a wide slice crops.
+  const clock = wide ? undefined : clockFaces.get(picture);
   const [bursts, setBursts] = useState<readonly Burst[]>([]);
   const nextBurst = useRef(0);
   const timers = useRef(new Set<ReturnType<typeof setTimeout>>());
@@ -131,7 +135,11 @@ export function MovingPicture({
   };
   return (
     // The frame carries the label: the painting inside it moves past its edges.
-    <View style={styles.frame} accessibilityLabel={label} accessibilityRole="image">
+    <View
+      style={[styles.frame, wide && styles.wide]}
+      accessibilityLabel={label}
+      accessibilityRole="image"
+    >
       <Animated.View
         style={[
           StyleSheet.absoluteFill,
@@ -270,6 +278,7 @@ function TickingClock({
 
 const styles = StyleSheet.create({
   frame: { width: '100%', aspectRatio: 1, borderRadius: 28, overflow: 'hidden' },
+  wide: { aspectRatio: 16 / 10 },
   sparkle: {
     position: 'absolute',
     width: 10,
