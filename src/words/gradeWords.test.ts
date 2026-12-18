@@ -29,7 +29,10 @@ const rows: readonly Row[] = readFileSync(join(wordsDir, 'grade-words.tsv'), 'ut
 
 /** Each word's grade, counted from 0 for kindergarten; stretch words are a grade past 5th. */
 const gradeOf = new Map(
-  rows.map((row) => [row.word, row.tag === 'stretch' ? 6 : wordGrades.indexOf(row.grade)]),
+  rows.map((row) => [
+    row.word,
+    row.tag === 'stretch' ? wordGrades.length : wordGrades.indexOf(row.grade),
+  ]),
 );
 
 /** A child's grade counted like `gradeOf`; preschoolers count as kindergarten. */
@@ -91,7 +94,7 @@ describe('grade words', () => {
       const words = listedWords(storyPages(story, storyVersion(grade, 'right'), '').join(' '));
       // Words one grade up are new words to learn; two or more grades up are too hard.
       const tooHard = words.filter((word) => gradeOf.get(word)! >= childGrade(grade) + 2);
-      // More than 1 word in 20 too hard makes the page a struggle.
+      // About 1 word in 20 too hard (rounded up) is fine; more makes the book a struggle.
       const allowed = Math.ceil(words.length / 20);
       expect(tooHard.length <= allowed ? [] : tooHard).toEqual([]);
     });

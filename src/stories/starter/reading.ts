@@ -10,8 +10,6 @@ import {
   type StarterStory,
 } from './types';
 
-export { ageGroups, readingLevels };
-
 /** One written version of a story: the age group and reading level it was written for. */
 export interface StoryVersion {
   readonly age: AgeGroup;

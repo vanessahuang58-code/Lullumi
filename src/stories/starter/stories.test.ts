@@ -3,7 +3,8 @@ import { describe, expect, it } from '@jest/globals';
 import { schoolGrades } from '@/words/grades';
 
 import { starterStories } from '.';
-import { ageGroups, gradeForVersion, readingLevels, storyPages, storyVersion } from './reading';
+import { gradeForVersion, storyPages, storyVersion } from './reading';
+import { ageGroups, readingLevels } from './types';
 import type { PageTexts } from './types';
 
 function averageWords(pages: PageTexts): number {

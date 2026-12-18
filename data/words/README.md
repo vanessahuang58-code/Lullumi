@@ -1,7 +1,8 @@
 # Grade-level words
 
 `grade-words.tsv` lists 98,593 kid-safe English words by school grade, from kindergarten (`K`) to
-5th grade (`5`). Stories use it to fit their words to a child's grade.
+5th grade (`5`). A test uses it to check that every book's words fit the grade that reads it;
+later it will mark new words and suggest easier or richer word swaps.
 
 The grades stack up: a 2nd grader knows every kindergarten, 1st and 2nd grade word. Each word form
 counts as its own word (jump, jumps, jumped, jumping).
@@ -13,8 +14,8 @@ counts as its own word (jump, jumps, jumped, jumping).
 | 2nd          |    11,003 |                                                 0 |              22,755 |
 | 3rd          |    12,001 |                                                 0 |              34,756 |
 | 4th          |    13,000 |                                                 0 |              47,756 |
-| 5th          |    14,000 |                                                 0 |              61,756 |
-| 5th, stretch |    36,837 |                                                 0 |              98,593 |
+| 5th          |    14,002 |                                                 0 |              61,758 |
+| 5th, stretch |    36,835 |                                                 0 |              98,593 |
 
 ## Columns
 

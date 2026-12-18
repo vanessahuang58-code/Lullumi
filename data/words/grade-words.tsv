@@ -11836,6 +11836,10 @@ acclaim	2	acclaim
 acclaimed	2	acclaim	
 acclaiming	2	acclaim	
 acclaims	2	acclaim	
+accommodate	2	accommodate	
+accommodated	2	accommodate	
+accommodates	2	accommodate	
+accommodating	2	accommodate	
 accommodation	2	accommodation	
 accommodations	2	accommodation	
 accompanied	2	accompany	
@@ -12967,8 +12971,6 @@ boutique	2	boutique
 boutiques	2	boutique	
 bowel	2	bowel	
 bowels	2	bowel	
-boyfriend	2	boyfriend	
-boyfriends	2	boyfriend	
 brace	2	brace	
 braced	2	brace	
 braces	2	brace	
@@ -16101,8 +16103,6 @@ gimme	2	gimme
 gimmes	2	gimme	
 gimmick	2	gimmick	
 gimmicks	2	gimmick	
-girlfriend	2	girlfriend	
-girlfriends	2	girlfriend	
 gist	2	gist	
 glacial	2	glacial	
 glamorous	2	glamorous	
@@ -22827,10 +22827,6 @@ accesses	3	access
 accessing	3	access	
 accolade	3	accolade	
 accolades	3	accolade	
-accommodate	3	accommodate	
-accommodated	3	accommodate	
-accommodates	3	accommodate	
-accommodating	3	accommodate	
 accomplice	3	accomplice	
 accomplices	3	accomplice	
 accomplish	3	accomplish	
@@ -24033,6 +24029,8 @@ burnish	3	burnish
 burnished	3	burnish	
 burnishes	3	burnish	
 burnishing	3	burnish	
+burnout	3	burnout	
+burnouts	3	burnout	
 burro	3	burro	
 burros	3	burro	
 bushel	3	bushel	
@@ -25923,10 +25921,6 @@ divinity	3	divinity
 division	3	division	
 divisions	3	division	
 divisive	3	divisive	
-divorce	3	divorce	
-divorced	3	divorce	
-divorces	3	divorce	
-divorcing	3	divorce	
 dizziness	3	dizziness	
 docile	3	docile	
 docket	3	docket	
@@ -26742,6 +26736,8 @@ extradite	3	extradite
 extradited	3	extradite	
 extradites	3	extradite	
 extraditing	3	extradite	
+extradition	3	extradition	
+extraditions	3	extradition	
 extraneous	3	extraneous	
 extravagant	3	extravagant	
 extremely	3	extremely	
@@ -29423,6 +29419,8 @@ mesmerizes	3	mesmerize
 mesmerizing	3	mesmerize	
 messiah	3	messiah	
 messiahs	3	messiah	
+metabolism	3	metabolism	
+metabolisms	3	metabolism	
 mete	3	mete	
 meted	3	mete	
 metes	3	mete	
@@ -34548,6 +34546,8 @@ welfare	3	welfare
 wellness	3	wellness	
 welt	3	welt	
 welted	3	welt	
+welter	3	welter	
+welters	3	welter	
 welting	3	welt	
 welts	3	welt	
 wen	3	wen	
@@ -36122,6 +36122,8 @@ bournes	4	bourne
 boxier	4	boxy	
 boxwood	4	boxwood	
 boxy	4	boxy	
+boyfriend	4	boyfriend	
+boyfriends	4	boyfriend	
 bozo	4	bozo	
 bozos	4	bozo	
 bracken	4	bracken	
@@ -36298,8 +36300,6 @@ burkes	4	burke
 burlesque	4	burlesque	
 burlesqued	4	burlesque	
 burlesques	4	burlesque	
-burnout	4	burnout	
-burnouts	4	burnout	
 burs	4	bur	
 bursar	4	bursar	
 bursaries	4	bursary	
@@ -38140,6 +38140,10 @@ divisible	4	divisible
 divisional	4	divisional	
 divisor	4	divisor	
 divisors	4	divisor	
+divorce	4	divorce	
+divorced	4	divorce	
+divorces	4	divorce	
+divorcing	4	divorce	
 divot	4	divot	
 divots	4	divot	
 divvied	4	divvy	
@@ -38820,8 +38824,6 @@ extolled	4	extolled
 extolling	4	extolling	
 extractor	4	extractor	
 extractors	4	extractor	
-extradition	4	extradition	
-extraditions	4	extradition	
 extraordinarily	4	extraordinarily	
 extrapolate	4	extrapolate	
 extrapolated	4	extrapolate	
@@ -39562,6 +39564,8 @@ gird	4	gird
 girded	4	gird	
 girding	4	gird	
 girds	4	gird	
+girlfriend	4	girlfriend	
+girlfriends	4	girlfriend	
 girlhood	4	girlhood	
 girlish	4	girlish	
 girly	4	girly	
@@ -41854,8 +41858,6 @@ messianic	4	messianic
 mestizo	4	mestizo	
 mestizos	4	mestizo	
 metabolic	4	metabolic	
-metabolism	4	metabolism	
-metabolisms	4	metabolism	
 metallurgy	4	metallurgy	
 metaphysics	4	metaphysics	
 meteoric	4	meteoric	
@@ -47455,8 +47457,6 @@ weightlifting	4	weightlifting
 weirdly	4	weirdly	
 wellspring	4	wellspring	
 wellsprings	4	wellspring	
-welter	4	welter	
-welters	4	welter	
 welterweight	4	welterweight	
 welterweights	4	welterweight	
 wend	4	wend	
@@ -48655,6 +48655,8 @@ barkeep	5	barkeep
 barkeeper	5	barkeeper	
 barmen	5	barmen	
 barmy	5	barmy	
+baronetcies	5	baronetcy	
+baronetcy	5	baronetcy	
 baronial	5	baronial	
 baronies	5	barony	
 barony	5	barony	
@@ -64746,8 +64748,6 @@ barometrograph	5	barometrograph	stretch
 barometry	5	barometry	stretch
 baronage	5	baronage	stretch
 baronetage	5	baronetage	stretch
-baronetcies	5	baronetcy	stretch
-baronetcy	5	baronetcy	stretch
 baronetess	5	baronetess	stretch
 barong	5	barong	stretch
 baroquely	5	baroquely	stretch
