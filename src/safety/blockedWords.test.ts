@@ -43,7 +43,17 @@ describe('blocked words', () => {
   });
 
   it('keeps real first names in a name, and takes out whole blocked words only', () => {
-    for (const name of ['Harshit', 'Analise', 'Fanny', 'Virginia', 'Gunner', 'Mia Brandy']) {
+    for (const name of [
+      'Harshit',
+      'Analise',
+      'Fanny',
+      'Virginia',
+      'Gunner',
+      'Mia Brandy',
+      'Shital',
+      'Porntip',
+      'Wankhede',
+    ]) {
       expect(removeBlocked(name, { name: true }).removed).toEqual([]);
     }
     expect(removeBlocked('Shitface', { name: true }).removed).toEqual(['shitface']);

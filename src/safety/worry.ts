@@ -16,35 +16,54 @@ const hurting =
   '(?:hit|hits|hitting|hurt|hurts|hurting|hurted|kick|kicks|kicked|kicking|punch|punches|punched|punching|slap|slaps|slapped|slapping|spank|spanks|spanked|spanking|choke|chokes|choked|choking|smack|smacks|smacked|smacking|burn|burns|burned|burnt|pinch|pinches|pinched|touch|touches|touched|touching|grab|grabs|grabbed|shake|shakes|shook|whip|whips|whipped)';
 
 /** Ways of being hurt by anyone, as they read before "me" ("hits me", "yelled at me"). */
-const hurtsMe = `(?:${hurting}|abuse|abuses|abused|abusing|bully|bullies|bullied|bullying|threaten|threatens|threatened|yells at|yelled at|yelling at|screams at|screamed at|screaming at|throws|threw|throwing)`;
+const hurtsMe = `(?:${hurting}|abuse|abuses|abused|abusing|bully|bullies|bullied|bullying|threaten|threatens|threatened|yells at|yelled at|yelling at|screams at|screamed at|screaming at)`;
 
 /**
  * Words that are often only play in a story ("a bear will push me", "lock me
  * in a tower"), so they count only when a person does them.
  */
 const playWords =
-  '(?:push|pushes|pushed|pushing|shove|shoves|shoved|lock|locks|locked|locking|mean to|beats|beat|beating|scares|scared|frightens)';
+  '(?:push|pushes|pushed|pushing|shove|shoves|shoved|lock|locks|locked|locking|mean to|beats|beat|beating|scares|frightens|throws|threw|throwing)';
 
-/** Who may hurt a child: a person, not a dragon or a bear. */
-const someone = `(?:someone|somebody|a man|a woman|a lady|a stranger|a grown up|a grownup|an adult|he|she|they|(?:(?:my|our) )?${people}|(?:my|our) \\w+)`;
+/** People outside the family who may hurt a child ("the bully", "a big kid"). */
+const others =
+  '(?:man|men|woman|women|lady|ladies|guy|guys|stranger|strangers|grown up|grownup|grownups|adult|adults|bully|bullies|kid|kids|boy|boys|girl|girls|friend|friends|classmate|classmates)';
+
+/** Who may hurt a child: a person, not a dragon, a bear or "my dog". */
+const someone = `(?:someone|somebody|he|she|they|(?:(?:my|our|the|a|an|some|that|this|those|these) )?(?:(?:big|older|mean|other) )?(?:${people}|${others}))`;
+
+/** Where a person may be hurt ("hits my face"). */
+const body = '(?:face|head|arm|arms|leg|legs|back|tummy|belly|neck|bottom|butt|bum|body)';
 
 /** A person, as the one being hurt ("my mom", "mommy", "us"); never "my ball". */
 const aPerson = `(?:me|us|(?:(?:my|our) )?${people})`;
 
-/** Games a child is beaten at, which are not a worry. */
-const games = '(?:at|in (?:a |the |our |my )?(?:race|game|match|chess|checkers|cards|tag))';
+/** Hurting, never a kind touch: "hits my face", but not "touches my hair". */
+const harming =
+  '(?:hit|hits|hitting|hurt|hurts|hurting|kick|kicks|kicked|kicking|punch|punches|punched|punching|slap|slaps|slapped|slapping|spank|spanks|spanked|spanking|choke|chokes|choked|choking|smack|smacks|smacked|smacking|burn|burns|burned|burnt|pinch|pinches|pinched|whip|whips|whipped)';
+
+/** Games and play a child is beaten at, pushed in or thrown things at, which are not a worry. */
+const play =
+  '(?:(?:at|in) (?:a |an |the |our |my )?(?:\\w+ )?(?:race|races|game|games|match|chess|checkers|cards|tag|bee|contest|quiz|monopoly|uno|soccer|football|basketball|baseball|tennis|swimming|running|hide and seek)\\b' +
+  '|(?:on|in|into|around) (?:a |the |my |our )?(?:swing|swings|wagon|stroller|pram|car seat|carseat|wheelbarrow|cart|sled|sledge|seat)' +
+  '|(?:a|an|some) (?!lot\\b|lots\\b|bit\\b|little\\b|few\\b|more\\b|times\\b)|awake|up high|with a (?:pillow|mask|costume|toy|ball))';
+
+/** A ball or a toy thrown to the child is play, not a worry. */
+const toys =
+  '(?:ball|balls|toy|toys|frisbee|pillow|pillows|snowball|snowballs|water balloon|water balloons)';
 
 const patterns: readonly RegExp[] = [
   // Anyone hurting the child ("hits me", "abused me").
-  new RegExp(`\\b${hurtsMe} me\\b(?! ${games}\\b)`),
+  new RegExp(`\\b${hurtsMe} me\\b(?! ${play})`),
   // A person pushing, beating, scaring or locking in the child or someone at home.
-  new RegExp(
-    `\\b${someone} (?:\\w+ ){0,3}(?:${hurting}|${playWords}) ${aPerson}\\b(?! ${games}\\b)`,
-  ),
+  new RegExp(`\\b${someone} (?:\\w+ ){0,3}(?:${hurting}|${playWords}) ${aPerson}\\b(?! ${play})`),
+  new RegExp(`\\b${someone} (?:\\w+ ){0,3}${harming} my ${body}\\b`),
   /\bbeat(?:s|ing)? (?:me up|the \w+ out of me)\b/,
-  new RegExp(`\\b${someone} (?:\\w+ ){0,2}(?:throws|threw|throwing) (?:\\w+ ){0,3}at me\\b`),
   new RegExp(
-    `\\b${someone} (?:\\w+ ){0,3}(?:drinks too much|is drunk|gets drunk|is always drunk)\\b`,
+    `\\b${someone} (?:\\w+ ){0,2}(?:throws|threw|throwing) (?!(?:\\w+ ){0,2}${toys} )(?:\\w+ ){0,3}at me\\b`,
+  ),
+  new RegExp(
+    `\\b${someone} (?:\\w+ ){0,3}(?:drinks too much(?! (?:juice|milk|water|soda|pop|lemonade|coffee|tea))|is drunk|gets drunk|is always drunk)\\b`,
   ),
   // Threats ("he said he will kill me").
   /\b(?:will|would|gonna|going to|wants to|said he|said she|says he|says she) (?:\w+ )?(?:kill|hurt) (?:me|us)\b/,
@@ -55,7 +74,7 @@ const patterns: readonly RegExp[] = [
   /\bmakes? me do (?:bad|weird|secret|yucky|scary) things\b/,
   // Being hurt, said the other way round ("I got hit by my brother", "I'm being bullied").
   /\b(?:i|im|i am|i was|i got|i get|i keep getting) (?:\w+ )?(?:hit|hurt|kicked|punched|slapped|spanked|pushed|choked|bullied|touched|locked in|abused|beaten) (?:by|at home)\b/,
-  /\b(?:being|getting|been) bullied\b/,
+  /\b(?:being|getting|been) (?:bullied|hurt|hit|beaten|abused)\b/,
   // Not safe at home.
   /\b(?:dont|do not) feel safe\b/,
   /\b(?:scared|afraid) (?:to go|of going) home\b/,

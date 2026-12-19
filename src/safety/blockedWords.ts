@@ -47,7 +47,7 @@ const namesOnTheList: ReadonlySet<string> = new Set(
   'brandy dick dickie dicky fanny gun gunner gypsy hymie lolita mick virginia'.split(' '),
 );
 
-/** The rudest starts of a word, which no name begins with ("Shitface"). */
+/** The rudest starts of a word ("Shitface", "Fuckwit"). */
 const rudeNameStarts = [
   'fuck',
   'shit',
@@ -66,13 +66,31 @@ const rudeNameStarts = [
 ];
 
 /**
+ * What follows a rude start in a made-up rude name ("shit" + "face"). Real
+ * names that begin the same way go on with something else (Shital, Porntip).
+ */
+const rudeNameEnds: ReadonlySet<string> = new Set(
+  (
+    ' s es y ie ies ty er ers ed ing in a ah as o head heads face faces bag bags ' +
+    'hole holes wit wits stain stains star stars stick sticks lord nut nuts ' +
+    'pants brain brains breath eater kicker load hat cake show storm tard ' +
+    'bucket ball balls bird boy girl man men kid lick licker monster muncher'
+  ).split(' '),
+);
+
+/**
  * Whether a word in a name must go: a whole blocked word that isn't also a
- * first name, or a word that starts with one of the rudest words. Rude parts
+ * first name, or one of the rudest words with a made-up ending. Rude parts
  * inside a word are not looked for, so names such as Harshit or Analise stay.
  */
 function isBlockedInName(word: string): boolean {
   if (namesOnTheList.has(word)) return false;
-  return blocked.has(word) || rudeNameStarts.some((start) => word.startsWith(start));
+  if (blocked.has(word)) return true;
+  return rudeNameStarts.some(
+    (start) =>
+      word.startsWith(start) &&
+      (rudeNameEnds.has(word.slice(start.length)) || blocked.has(word.slice(start.length))),
+  );
 }
 
 interface Word {
