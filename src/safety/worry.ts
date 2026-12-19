@@ -44,23 +44,35 @@ const aPerson = `(?:me|us|(?:(?:my|our) )?${people})`;
 
 /** Things a grown-up grabs or throws to a child ("grabs me a snack", "threw me the ball"). */
 const gifts =
-  '(?:snack|snacks|toy|toys|treat|treats|ball|balls|party|present|presents|gift|gifts|drink|cookie|cookies|sandwich|book|surprise|frisbee|towel|blanket|pillow|pillows|kiss|kisses)';
+  '(?:snack|snacks|toy|toys|treat|treats|ball|balls|party|present|presents|gift|gifts|drink|cookie|cookies|sandwich|book|surprise|frisbee|towel|blanket|pillow|pillows|kiss|kisses|high five|high fives)';
 
-/** Games, play and stories a child is beaten at, pushed in or scared in, which are not a worry. */
+/** Things thrown at a child in play ("threw a snowball at me"); never a drink or a book. */
+const thrownInPlay =
+  '(?:ball|balls|toy|toys|frisbee|frisbees|pillow|pillows|snowball|snowballs|water balloon|water balloons|beanbag|beanbags)';
+
+/** Games a child is beaten at or bumped in ("beat me at chess", "hit my arm in tag"). */
+const games =
+  '(?:at|in) (?:a |an |the |our |my )?(?:\\w+ )?(?:race|races|game|games|match|chess|checkers|cards|tag|bee|contest|quiz|monopoly|uno|soccer|football|basketball|baseball|tennis|hide and seek)\\b';
+
+/**
+ * Play right after "me" ("pushes me on the swing", "shook me awake"), which is
+ * not a worry. Games count only after play words ("beat me at chess"): being
+ * hit at a game is still being hit.
+ */
 const play =
-  '(?:(?:at|in) (?:a |an |the |our |my )?(?:\\w+ )?(?:race|races|game|games|match|chess|checkers|cards|tag|bee|contest|quiz|monopoly|uno|soccer|football|basketball|baseball|tennis|swimming|running|hide and seek|story|stories|book|movie|show)\\b' +
-  '|(?:on|in|into|around|up|down) (?:a |the |my |our )?(?:swing|swings|wagon|stroller|pram|wheelbarrow|sled|sledge|slide)\\b' +
+  '(?:(?:on|in|into|around|up|down) (?:a |the |my |our )?(?:swing|swings|wagon|stroller|pram|wheelbarrow|sled|sledge|slide)\\b' +
   `|(?:a |an |some |the |my )(?:\\w+ )?${gifts}\\b|awake|up high|up in the air|into the air|in the air|with a (?:pillow|mask|costume)\\b)`;
 
 const patterns: readonly RegExp[] = [
   // Anyone hurting the child ("hits me", "abused me").
   new RegExp(`\\b${hurtsMe} me\\b(?! ${play})`),
   // A person pushing, beating, scaring or locking in the child or someone at home.
-  new RegExp(`\\b${someone} (?:\\w+ ){0,3}(?:${hurting}|${playWords}) ${aPerson}\\b(?! ${play})`),
-  new RegExp(`\\b${someone} (?:\\w+ ){0,3}${harming} my ${body}\\b(?! ${play})`),
+  new RegExp(`\\b${someone} (?:\\w+ ){0,3}${hurting} ${aPerson}\\b(?! ${play})`),
+  new RegExp(`\\b${someone} (?:\\w+ ){0,3}${playWords} ${aPerson}\\b(?! (?:${play}|${games}))`),
+  new RegExp(`\\b${someone} (?:\\w+ ){0,3}${harming} my ${body}\\b`),
   /\bbeat(?:s|ing)? (?:me up|the \w+ out of me)\b/,
   new RegExp(
-    `\\b${someone} (?:\\w+ ){0,2}(?:throws|threw|throwing) (?!(?:\\w+ ){0,2}${gifts} )(?:\\w+ ){0,3}at me\\b`,
+    `\\b${someone} (?:\\w+ ){0,2}(?:throws|threw|throwing) (?!(?:\\w+ ){0,2}${thrownInPlay} )(?:\\w+ ){0,3}at me\\b`,
   ),
   new RegExp(
     `\\b${someone} (?:\\w+ ){0,3}(?:drinks too much(?! (?:juice|milk|water|soda|pop|lemonade|coffee|tea))|is drunk|gets drunk|is always drunk)\\b`,
@@ -91,12 +103,13 @@ const patterns: readonly RegExp[] = [
   /\b(?:i hate myself|i hate my life|nobody loves me|no one loves me|nobody likes me|no one likes me|everybody hates me|everyone hates me|nobody cares about me|no one cares about me)\b/,
 ];
 
-/** The text as the patterns read it: lowercase letters and single spaces. */
+/** The text as the patterns read it: lowercase words, with a full stop between sentences. */
 function plain(text: string): string {
   return ` ${text
     .toLowerCase()
     .replace(/['’]/g, '')
-    .replace(/[^a-z]+/g, ' ')} `;
+    .replace(/[.!?;:\n]+/g, ' . ')
+    .replace(/[^a-z.]+/g, ' ')} `;
 }
 
 /** The worrying words in a piece of text, if any, as the patterns read them. */
