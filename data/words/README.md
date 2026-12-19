@@ -32,7 +32,8 @@ counts as its own word (jump, jumps, jumped, jumping).
   words are held back to a later grade (`hand/lowest-grade.txt`). This part is rougher than the
   hand-picked grades; fix a word by adding it to a hand list and building again. A word in a
   kindergarten or 1st grade hand list stays in that grade even if `hand/lowest-grade.txt` gives it a
-  later one, so take it out of the hand list to let the later grade apply.
+  later one, so take it out of the hand list to let the later grade apply. This holds for each form a hand
+  list names (jeans), even when the rest of its family (jean) sits in a later grade.
 - Words in `hand/kept-out.txt` and in the LDNOOBW list never appear: swear words, slurs, grown-up
   topics, and scary words for little ones.
 

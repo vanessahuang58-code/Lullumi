@@ -45,6 +45,15 @@ function countedIn(grade: WordGrade): number {
   return rows.filter((row) => row.grade === grade && row.tag === '').length;
 }
 
+/** The words of a hand-made list in data/words/hand/, without its comment lines. */
+function handWords(file: string): readonly string[] {
+  return readFileSync(join(wordsDir, 'hand', file), 'utf8')
+    .split('\n')
+    .filter((line) => !line.startsWith('#'))
+    .flatMap((line) => line.split(/\s+/))
+    .filter(Boolean);
+}
+
 /**
  * The listed words of some story text, lowercase. Names (words the text only
  * ever capitalizes, like Benny or Prickles) and made-up sounds are left out.
@@ -79,12 +88,21 @@ describe('grade words', () => {
   });
 
   it('leaves out every kept-out word', () => {
-    const keptOut = readFileSync(join(wordsDir, 'hand/kept-out.txt'), 'utf8')
-      .split('\n')
-      .filter((line) => !line.startsWith('#'))
-      .flatMap((line) => line.split(/\s+/))
-      .filter(Boolean);
-    expect(keptOut.filter((word) => gradeOf.has(word))).toEqual([]);
+    expect(handWords('kept-out.txt').filter((word) => gradeOf.has(word))).toEqual([]);
+  });
+
+  it('keeps every hand-picked kindergarten and 1st grade word in that grade or earlier', () => {
+    const lists = [
+      ['kindergarten.txt', 'K'],
+      ['first-grade.txt', '1'],
+      ['first-grade-more.txt', '1'],
+    ] as const;
+    for (const [file, grade] of lists) {
+      const tooLate = handWords(file).filter(
+        (word) => (gradeOf.get(word) ?? 0) > childGrade(grade),
+      );
+      expect(tooLate).toEqual([]);
+    }
   });
 
   describe.each(starterStories.map((story) => [story.title, story] as const))('%s', (_, story) => {
