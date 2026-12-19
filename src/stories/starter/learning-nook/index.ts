@@ -2,9 +2,11 @@ import type { StarterStory } from '../types';
 import astronautsAndRockets from './astronauts-and-rockets';
 import coralReefsAndSeaTurtles from './coral-reefs-and-sea-turtles';
 import dinosaursThatBecameBirds from './dinosaurs-that-became-birds';
+import drumsOfWestAfrica from './drums-of-west-africa';
 import earthOurBlueHome from './earth-our-blue-home';
 import fromTheWheelToTheBicycle from './from-the-wheel-to-the-bicycle';
 import glowingCreaturesOfTheDeepSea from './glowing-creatures-of-the-deep-sea';
+import instrumentsAroundTheWorld from './instruments-around-the-world';
 import jupiterTheGiantPlanet from './jupiter-the-giant-planet';
 import marsTheRedPlanet from './mars-the-red-planet';
 import maryAnningAndTheFossilBeach from './mary-anning-and-the-fossil-beach';
@@ -13,6 +15,7 @@ import myBusyBrain from './my-busy-brain';
 import myFiveSenses from './my-five-senses';
 import myHeartGoesThump from './my-heart-goes-thump';
 import saturnAndItsSparklyRings from './saturn-and-its-sparkly-rings';
+import sitarAndTablaOfIndia from './sitar-and-tabla-of-india';
 import snowIceAndWinterSleep from './snow-ice-and-winter-sleep';
 import starsAndStarPictures from './stars-and-star-pictures';
 import theBigFoodJourney from './the-big-food-journey';
@@ -21,6 +24,7 @@ import theLightBulbAndTheLongGlow from './the-light-bulb-and-the-long-glow';
 import theLongNeckDinosaurs from './the-long-neck-dinosaurs';
 import theMoonIsNotCheese from './the-moon-is-not-cheese';
 import theOctopusAndItsEightArms from './the-octopus-and-its-eight-arms';
+import theSteelpanOfTrinidad from './the-steelpan-of-trinidad';
 import theSunOurVeryOwnStar from './the-sun-our-very-own-star';
 import theTelephoneFromWiresToVideoCalls from './the-telephone-from-wires-to-video-calls';
 import theWrightBrothersFirstFlight from './the-wright-brothers-first-flight';
@@ -72,4 +76,9 @@ export const learningNookBooks: readonly StarterStory[] = [
   whereRainComesFrom,
   theFourSeasons,
   snowIceAndWinterSleep,
+  // Music Around the World.
+  drumsOfWestAfrica,
+  theSteelpanOfTrinidad,
+  sitarAndTablaOfIndia,
+  instrumentsAroundTheWorld,
 ];

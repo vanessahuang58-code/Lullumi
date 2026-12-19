@@ -202,6 +202,7 @@ import coverDreamBoatOnTheMilkyWay from '@/assets/covers/dream-boat-on-the-milky
 import coverDreamsBiggestBinky from '@/assets/covers/dreams-biggest-binky.webp';
 import coverDreamsCousinTheMoonRabbit from '@/assets/covers/dreams-cousin-the-moon-rabbit.webp';
 import coverDreidelThatSpunTooLong from '@/assets/covers/dreidel-that-spun-too-long.webp';
+import coverDrumsOfWestAfrica from '@/assets/covers/drums-of-west-africa.webp';
 import coverDucklingWhoWasAlwaysLast from '@/assets/covers/duckling-who-was-always-last.webp';
 import coverDunmoreHaybottomHasTheJealousHiccups from '@/assets/covers/dunmore-haybottom-has-the-jealous-hiccups.webp';
 import coverDunstanPlodkinWouldLikeToThankHisFans from '@/assets/covers/dunstan-plodkin-would-like-to-thank-his-fans.webp';
@@ -422,6 +423,7 @@ import coverInkermanMurmurpawHasAWhisperForYou from '@/assets/covers/inkerman-mu
 import coverInsideTheBeehive from '@/assets/covers/inside-the-beehive.webp';
 import coverInspectorSlowcombeAndTheMonsterOfMuddlePond from '@/assets/covers/inspector-slowcombe-and-the-monster-of-muddle-pond.webp';
 import coverInspectorSwivelheadAndTheZigzagSheep from '@/assets/covers/inspector-swivelhead-and-the-zigzag-sheep.webp';
+import coverInstrumentsAroundTheWorld from '@/assets/covers/instruments-around-the-world.webp';
 import coverIsThisYourAxeCosimoChipperfield from '@/assets/covers/is-this-your-axe-cosimo-chipperfield.webp';
 import coverIslandThatWasATurtle from '@/assets/covers/island-that-was-a-turtle.webp';
 import coverIslandWhereEveryoneWhispered from '@/assets/covers/island-where-everyone-whispered.webp';
@@ -793,6 +795,7 @@ import coverSirGnarlwoodThickbarkMustNeverHaveATantrum from '@/assets/covers/sir
 import coverSirGulpwellWantsAKing from '@/assets/covers/sir-gulpwell-wants-a-king.webp';
 import coverSirRodneyRattlebadgeOnlyWantsFootprints from '@/assets/covers/sir-rodney-rattlebadge-only-wants-footprints.webp';
 import coverSirZebulonWhinemoreIsVeryHeavyActually from '@/assets/covers/sir-zebulon-whinemore-is-very-heavy-actually.webp';
+import coverSitarAndTablaOfIndia from '@/assets/covers/sitar-and-tabla-of-india.webp';
 import coverSixLittleDots from '@/assets/covers/six-little-dots.webp';
 import coverSkerryAndSpudHaveAWobblyFeeling from '@/assets/covers/skerry-and-spud-have-a-wobbly-feeling.webp';
 import coverSkiffyScampwhistleCopiesEverybody from '@/assets/covers/skiffy-scampwhistle-copies-everybody.webp';
@@ -908,6 +911,7 @@ import coverTheRoarThatGotAway from '@/assets/covers/the-roar-that-got-away.webp
 import coverTheSchoolUnderTheTrees from '@/assets/covers/the-school-under-the-trees.webp';
 import coverTheSnowThatWasNotPretend from '@/assets/covers/the-snow-that-was-not-pretend.webp';
 import coverTheSongThatSailed from '@/assets/covers/the-song-that-sailed.webp';
+import coverTheSteelpanOfTrinidad from '@/assets/covers/the-steelpan-of-trinidad.webp';
 import coverTheStewCrewGoesOnStrike from '@/assets/covers/the-stew-crew-goes-on-strike.webp';
 import coverTheStoryCollectors from '@/assets/covers/the-story-collectors.webp';
 import coverTheSunOurVeryOwnStar from '@/assets/covers/the-sun-our-very-own-star.webp';
@@ -1247,6 +1251,7 @@ export const coverArt: Readonly<Record<string, number>> = {
   'dreams-biggest-binky': coverDreamsBiggestBinky,
   'dreams-cousin-the-moon-rabbit': coverDreamsCousinTheMoonRabbit,
   'dreidel-that-spun-too-long': coverDreidelThatSpunTooLong,
+  'drums-of-west-africa': coverDrumsOfWestAfrica,
   'duckling-who-was-always-last': coverDucklingWhoWasAlwaysLast,
   'dunmore-haybottom-has-the-jealous-hiccups': coverDunmoreHaybottomHasTheJealousHiccups,
   'dunstan-plodkin-would-like-to-thank-his-fans': coverDunstanPlodkinWouldLikeToThankHisFans,
@@ -1476,6 +1481,7 @@ export const coverArt: Readonly<Record<string, number>> = {
   'inspector-slowcombe-and-the-monster-of-muddle-pond':
     coverInspectorSlowcombeAndTheMonsterOfMuddlePond,
   'inspector-swivelhead-and-the-zigzag-sheep': coverInspectorSwivelheadAndTheZigzagSheep,
+  'instruments-around-the-world': coverInstrumentsAroundTheWorld,
   'is-this-your-axe-cosimo-chipperfield': coverIsThisYourAxeCosimoChipperfield,
   'island-that-was-a-turtle': coverIslandThatWasATurtle,
   'island-where-everyone-whispered': coverIslandWhereEveryoneWhispered,
@@ -1856,6 +1862,7 @@ export const coverArt: Readonly<Record<string, number>> = {
   'sir-gulpwell-wants-a-king': coverSirGulpwellWantsAKing,
   'sir-rodney-rattlebadge-only-wants-footprints': coverSirRodneyRattlebadgeOnlyWantsFootprints,
   'sir-zebulon-whinemore-is-very-heavy-actually': coverSirZebulonWhinemoreIsVeryHeavyActually,
+  'sitar-and-tabla-of-india': coverSitarAndTablaOfIndia,
   'six-little-dots': coverSixLittleDots,
   'skerry-and-spud-have-a-wobbly-feeling': coverSkerryAndSpudHaveAWobblyFeeling,
   'skiffy-scampwhistle-copies-everybody': coverSkiffyScampwhistleCopiesEverybody,
@@ -1972,6 +1979,7 @@ export const coverArt: Readonly<Record<string, number>> = {
   'the-school-under-the-trees': coverTheSchoolUnderTheTrees,
   'the-snow-that-was-not-pretend': coverTheSnowThatWasNotPretend,
   'the-song-that-sailed': coverTheSongThatSailed,
+  'the-steelpan-of-trinidad': coverTheSteelpanOfTrinidad,
   'the-stew-crew-goes-on-strike': coverTheStewCrewGoesOnStrike,
   'the-story-collectors': coverTheStoryCollectors,
   'the-sun-our-very-own-star': coverTheSunOurVeryOwnStar,

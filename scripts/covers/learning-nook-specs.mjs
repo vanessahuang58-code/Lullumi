@@ -315,4 +315,46 @@ export const learningNookSpecs = {
     ],
     props: ['snow'],
   },
+  'drums-of-west-africa': {
+    sky: 'dusk',
+    ground: 'dunes',
+    subjects: [
+      friend('rory', 280, 460, 1.0, { mouth: 'open' }),
+      S('drum', 470, 610, 0.5),
+      kid(120, 620, 0.44, { pose: 'up' }),
+    ],
+    props: ['notes'],
+  },
+  'the-steelpan-of-trinidad': {
+    sky: 'sunny',
+    ground: 'beach',
+    subjects: [
+      friend('nori', 300, 420, 0.9, { mouth: 'smile' }),
+      S('steelDrum', 470, 620, 0.5),
+      kid(120, 630, 0.42, { pose: 'wave' }),
+    ],
+    props: ['notes', 'sparkles'],
+  },
+  'sitar-and-tabla-of-india': {
+    sky: 'dusk',
+    ground: 'garden',
+    subjects: [
+      friend('opal', 300, 460, 1.0, { mouth: 'smile' }),
+      S('drum', 470, 630, 0.4),
+      kid(120, 620, 0.44, { pose: 'wave' }),
+    ],
+    props: ['notes', 'petals'],
+  },
+  'instruments-around-the-world': {
+    sky: 'night',
+    ground: 'hills',
+    subjects: [
+      friend('moth', 160, 330, 0.5),
+      friend('moth', 440, 310, 0.5),
+      friend('moth', 300, 200, 0.45),
+      S('drum', 450, 620, 0.42),
+      kid(220, 620, 0.44, { pose: 'up' }),
+    ],
+    props: ['notes', 'stars'],
+  },
 };

@@ -6394,6 +6394,46 @@ export const library: readonly LibraryEntry[] = [
     load: (): Pages => import('./starter/learning-nook/snow-ice-and-winter-sleep'),
   },
   {
+    id: 'drums-of-west-africa',
+    title: 'Drums of West Africa',
+    mood: 'daytime',
+    genre: 'learnMusic',
+    blurb:
+      'Rory the lion’s grandpa says, “Let the drum roar for you,” so Rory and {name} visit West Africa: the hand-played djembe with its BOOM, go and PA, a talking drum that copies voices, call and response, griots singing old stories with the kora, and dancers and drummers talking without words.',
+    pages: 10,
+    load: (): Pages => import('./starter/learning-nook/drums-of-west-africa'),
+  },
+  {
+    id: 'the-steelpan-of-trinidad',
+    title: 'The Steelpan of Trinidad',
+    mood: 'daytime',
+    genre: 'learnMusic',
+    blurb:
+      'Nori the narwhal feels shy about looking different, so she and {name} swim to Trinidad and Tobago to meet an instrument that started out different too: music from bamboo and biscuit tins, dents that make notes, old oil drums hammered into steelpans, and steel bands of a hundred players at Carnival.',
+    pages: 10,
+    load: (): Pages => import('./starter/learning-nook/the-steelpan-of-trinidad'),
+  },
+  {
+    id: 'sitar-and-tabla-of-india',
+    title: 'Sitar and Tabla of India',
+    mood: 'daytime',
+    genre: 'learnMusic',
+    blurb:
+      'Opal the unicorn wants every note to be perfect, so he and {name} listen to India’s classical music: a long-necked sitar with strings that sing by themselves, ragas for mornings and rainy days, two little tabla drums you can say out loud (dha, dhin, na!), rhythm circles, and musicians who make up music as they play.',
+    pages: 10,
+    load: (): Pages => import('./starter/learning-nook/sitar-and-tabla-of-india'),
+  },
+  {
+    id: 'instruments-around-the-world',
+    title: 'Instruments Around the World',
+    mood: 'daytime',
+    genre: 'learnMusic',
+    blurb:
+      'The Moonmoths, Dot, Dash and Dusk, are tired of being mixed up, so they fly {name} around the world to meet instruments that are all different too: the didgeridoo, the guzheng, Andean panpipes, the thumb-plucked mbira, the “jumping flea” ukulele and Scottish bagpipes, until they all play together in one band.',
+    pages: 10,
+    load: (): Pages => import('./starter/learning-nook/instruments-around-the-world'),
+  },
+  {
     id: 'cinderella',
     title: 'Cinderella and the Starlight Ball',
     mood: 'bedtime',
