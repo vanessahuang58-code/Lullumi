@@ -1,4 +1,7 @@
+import { Text } from '@reactive/silk-native';
 import { View } from 'react-native';
+
+import { storybook } from '@/theme/palette';
 
 import {
   drawnAccessoryFrames,
@@ -11,10 +14,22 @@ import {
   hairSketchFrames,
   patternSheet,
   patternTiles,
+  petMarkingSheets,
+  petThingFrame,
+  petThingSheets,
   thumbSheet,
 } from './art';
 import { Crop } from './Crop';
-import { patternInk, patternTile, thumbs } from './options';
+import {
+  patternInk,
+  patternTile,
+  petBodyThings,
+  petHeadThings,
+  petLayers,
+  thumbs,
+  type PetId,
+} from './options';
+import { markingInk } from './PetLayers';
 import type { Option } from './OptionRow';
 
 type Size = { readonly w: number; readonly h: number };
@@ -158,5 +173,88 @@ export function drawnPetOption(label: string, frame: number): Option {
         </View>
       );
     },
+  };
+}
+
+/** A choice shown as a short word, for picks with no picture, such as girl or boy. */
+export function wordOption(label: string): Option {
+  return {
+    label,
+    render: ({ w, h }) => (
+      <View style={{ width: w, height: h, alignItems: 'center', justifyContent: 'center' }}>
+        <Text role="label" style={{ color: storybook.ink, fontSize: 18, fontWeight: '700' }}>
+          {label}
+        </Text>
+      </View>
+    ),
+  };
+}
+
+/** Nothing worn or no markings: an empty cell with a soft cross. */
+export function noneOption(label = 'None'): Option {
+  return {
+    label,
+    render: ({ w, h }) => (
+      <View style={{ width: w, height: h, alignItems: 'center', justifyContent: 'center' }}>
+        <View
+          style={{
+            width: h * 0.5,
+            height: h * 0.5,
+            borderRadius: h,
+            borderWidth: 2.5,
+            borderColor: storybook.accent,
+            opacity: 0.55,
+          }}
+        />
+      </View>
+    ),
+  };
+}
+
+/** A thing a friend can wear, fitted into the cell. */
+export function petThingOption(label: string, kind: 'head' | 'body'): Option {
+  const sheet = kind === 'head' ? petHeadThings : petBodyThings;
+  const index = sheet.indexOf(label);
+  const count = sheet.length;
+  return {
+    label,
+    render: ({ w, h }) => {
+      // Things sit in the middle of their 200-wide frame; show its middle 140.
+      const s = Math.min(w, h) / 140;
+      const f = petThingFrame.size * s;
+      const centreY = kind === 'head' ? 95 : 105;
+      return (
+        <View style={{ width: w, height: h }}>
+          <Crop
+            source={petThingSheets[kind]}
+            sheet={[f, f * count]}
+            from={[(f - w) / 2, index * f + centreY * s - h / 2]}
+            at={[0, 0]}
+            size={[w, h]}
+          />
+        </View>
+      );
+    },
+  };
+}
+
+/** A friend's marking, drawn on a patch of its fur in the picked colour. */
+export function markingOption(label: string, pet: PetId, marking: number, fur: string): Option {
+  const count = petLayers[pet].markings.length;
+  return {
+    label,
+    round: true,
+    render: ({ w, h }) => (
+      <View style={{ width: w, height: h, backgroundColor: fur }}>
+        <Crop
+          source={petMarkingSheets[pet]}
+          sheet={[w, h * count]}
+          from={[0, marking * h]}
+          at={[0, 0]}
+          size={[w, h]}
+          tint={markingInk(label, fur)}
+        />
+      </View>
+    ),
   };
 }
