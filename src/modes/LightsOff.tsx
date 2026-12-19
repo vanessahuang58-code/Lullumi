@@ -46,8 +46,9 @@ export function LightsOff({
   useEffect(() => {
     let live = true;
     say(text, {
-      onDone: () => {
-        if (!live) return;
+      onDone: (how) => {
+        // Cut off by other words: they speak now, not the goodnight.
+        if (!live || how === 'cut') return;
         say(`Goodnight, ${name}. Sleep tight.`, { onDone: () => live && done() });
       },
     });

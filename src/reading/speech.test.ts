@@ -8,7 +8,7 @@ jest.mock('expo-speech', () => ({
   isSpeakingAsync: jest.fn(async () => false),
 }));
 
-const speak = jest.requireMock<{ speak: jest.Mock }>('expo-speech').speak;
+const { speak, stop } = jest.requireMock<{ speak: jest.Mock; stop: jest.Mock }>('expo-speech');
 
 /** The voice events say() handed the device for its last words. */
 const events = () =>
@@ -44,7 +44,6 @@ describe('say', () => {
   });
 
   it('lets cut-off words hand over to new words without stopping them', () => {
-    const stop = jest.requireMock<{ stop: jest.Mock }>('expo-speech').stop;
     say('Page words', { onDone: () => say('Goodnight') });
     stop.mockClear();
     hush();
