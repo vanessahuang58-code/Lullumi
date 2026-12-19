@@ -5226,14 +5226,14 @@ export const library: readonly LibraryEntry[] = [
     load: () => import('./starter/friends/grandma-says-the-moon-is-not-cheese'),
   },
   {
-    id: 'lotti-and-the-wiggly-letters',
-    title: 'Lotti and the Wiggly Letters',
+    id: 'braille-and-the-wiggly-letters',
+    title: 'Braille and the Wiggly Letters',
     mood: 'daytime',
     genre: 'friends',
     blurb:
-      'Lotti the axolotl is making the WELCOME sign for the Splash Party, but her letters keep wiggling away in the water. Shout “Try again!” as {name} helps her find letters that stay put.',
+      'Braille the axolotl is making the WELCOME sign for the Splash Party, but her letters keep wiggling away in the water. Shout “Try again!” as {name} helps her find letters that stay put.',
     pages: 16,
-    load: () => import('./starter/friends/lotti-and-the-wiggly-letters'),
+    load: () => import('./starter/friends/braille-and-the-wiggly-letters'),
   },
   {
     id: 'merlin-is-in-charge',
@@ -5346,14 +5346,14 @@ export const library: readonly LibraryEntry[] = [
     load: () => import('./starter/friends/lulus-secret-blinks'),
   },
   {
-    id: 'ripple-has-something-to-say',
-    title: 'Ripple Has Something to Say',
+    id: 'hypa-has-something-to-say',
+    title: 'Hypa Has Something to Say',
     mood: 'daytime',
     genre: 'friends',
     blurb:
-      'The narrator is trying to tell a calm, quiet story about a beach picnic, but Ripple the dolphin keeps interrupting. When Pip’s bow tie washes away, {name} decides it’s time to let Ripple talk.',
+      'The narrator is trying to tell a calm, quiet story about a beach picnic, but Hypa the dolphin keeps interrupting. When Pip’s bow tie washes away, {name} decides it’s time to let Hypa talk.',
     pages: 16,
-    load: () => import('./starter/friends/ripple-has-something-to-say'),
+    load: () => import('./starter/friends/hypa-has-something-to-say'),
   },
   {
     id: 'nori-and-the-staring-fish',

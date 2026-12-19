@@ -25,7 +25,7 @@ const look = {
   maple: { kind: 'redpanda' },
   rory: { kind: 'lion' },
   merlin: { kind: 'bird', color: '#6b4a2e', belly: '#f2efe6', hat: 'wizard' },
-  lotti: { kind: 'frog', color: '#f5a8c4', belly: '#ffe0ec', extras: [] },
+  braille: { kind: 'frog', color: '#f5a8c4', belly: '#ffe0ec', extras: [] },
   lulu: { kind: 'firefly' },
   tiny: { kind: 'dino', color: '#7fb08a' },
   grandpa: { kind: 'wolf', color: '#a0a6b8' },
@@ -205,11 +205,11 @@ export const friendsSpecs = {
     ],
     props: ['leaves'],
   },
-  'lotti-and-the-wiggly-letters': {
+  'braille-and-the-wiggly-letters': {
     sky: 'day',
     ground: 'seabed',
     subjects: [
-      friend('lotti', 300, 460, 1.05, { mouth: 'smile' }),
+      friend('braille', 300, 460, 1.05, { mouth: 'smile' }),
       friend('homer', 480, 610, 0.45),
       kid(110, 615, 0.48, { pose: 'point' }),
     ],
@@ -329,7 +329,7 @@ export const friendsSpecs = {
     ],
     props: ['fireflies', 'stars'],
   },
-  'ripple-has-something-to-say': {
+  'hypa-has-something-to-say': {
     sky: 'sunny',
     ground: 'sea',
     sun: [480, 110, 38],

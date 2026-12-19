@@ -12,7 +12,7 @@ import imHereWhereAreYou from './im-here-where-are-you';
 import justOneMoreMinuteLuna from './just-one-more-minute-luna';
 import lettersToTheMoon from './letters-to-the-moon';
 import merlinIsInCharge from './merlin-is-in-charge';
-import lottiAndTheWigglyLetters from './lotti-and-the-wiggly-letters';
+import brailleAndTheWigglyLetters from './braille-and-the-wiggly-letters';
 import lulusSecretBlinks from './lulus-secret-blinks';
 import lumiCanDoItAllByMyself from './lumi-can-do-it-all-by-myself';
 import lunaFellOutOfTheSky from './luna-fell-out-of-the-sky';
@@ -22,7 +22,7 @@ import noriAndTheStaringFish from './nori-and-the-staring-fish';
 import novaOfTheRooftops from './nova-of-the-rooftops';
 import homerHasTenIdeas from './homer-has-ten-ideas';
 import pleaseDoNotHugNova from './please-do-not-hug-nova';
-import rippleHasSomethingToSay from './ripple-has-something-to-say';
+import hypaHasSomethingToSay from './hypa-has-something-to-say';
 import lunaIsNotScaredOfThunder from './luna-is-not-scared-of-thunder';
 import theDayLumiMetLuna from './the-day-lumi-met-luna';
 import theGrumpyMorningClub from './the-grumpy-morning-club';
@@ -54,7 +54,7 @@ export const friendsBooks: readonly StarterStory[] = [
   theGrumpyMorningClub,
   cheddarsGrandPlanToEatTheMoon,
   grandmaSaysTheMoonIsNotCheese,
-  lottiAndTheWigglyLetters,
+  brailleAndTheWigglyLetters,
   merlinIsInCharge,
   theRoarThatGotAway,
   hazelHearsATinySomething,
@@ -66,7 +66,7 @@ export const friendsBooks: readonly StarterStory[] = [
   whatIfSaidBramble,
   gumdropWillNotEatThat,
   lulusSecretBlinks,
-  rippleHasSomethingToSay,
+  hypaHasSomethingToSay,
   noriAndTheStaringFish,
   tinyIsNotTiny,
   howTheLullumiFriendsFoundEachOther,
