@@ -182,7 +182,7 @@ function BookFlow({ book, night }: { readonly book: Book; readonly night: boolea
     const step = shown[at];
     if (step?.kind !== 'page' || metSteps.has(at)) return;
     setMetSteps(new Set(metSteps).add(at));
-    if (bank.words.length > 0) void ctrl.fetch(meetSavedWords, pageWords(step.page));
+    void ctrl.fetch(meetSavedWords, pageWords(step.page));
   }
 
   function readIt() {

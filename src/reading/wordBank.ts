@@ -48,22 +48,27 @@ export const getWordBank = new Endpoint(async () => ({ id: bankId, words: stored
 
 /** Saves a word to the bank, or takes it out if it was saved. */
 export const toggleSavedWord = new Endpoint(
-  async (word: string) => store(toggleWord(storedWords(), word)),
+  async (word: string) => saveBank(toggleWord(storedWords(), word)),
   { schema: WordBank, name: 'toggleSavedWord', sideEffect: true },
 );
 
 /** Counts a meeting for each saved word on a page the child read. */
 export const meetSavedWords = new Endpoint(
-  async (pageText: string) => store(meetWords(storedWords(), pageText)),
+  async (pageText: string) => {
+    const words = storedWords();
+    const met = meetWords(words, pageText);
+    // Nothing saved is on this page: leave the device's copy alone.
+    return met === words ? { id: bankId, words } : saveBank(met);
+  },
   { schema: WordBank, name: 'meetSavedWords', sideEffect: true },
 );
 
-/** The bank as saved on this device, read fresh so changes never work from an old copy. */
+/** The bank as last saved, rather than a page's copy of it, so two quick changes both stick. */
 function storedWords(): readonly SavedWord[] {
   return WordBank.process({ words: loadSaved<{ words: SavedWord[] }>(bankId)?.words }).words ?? [];
 }
 
-function store(words: readonly SavedWord[]) {
+function saveBank(words: readonly SavedWord[]) {
   save(bankId, { words });
   return { id: bankId, words };
 }
