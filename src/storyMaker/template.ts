@@ -93,6 +93,29 @@ export function withArticle(words: string): string {
   return `${article(words)} ${words}`;
 }
 
+/** Things that end in "s" yet are one thing. */
+const oneThingInS = new Set([
+  'atlas',
+  'thermos',
+  'canvas',
+  'lens',
+  'gas',
+  'chaos',
+  'cosmos',
+  'iris',
+]);
+
+/**
+ * A thing from our lists or the child's idea, first time it is met: "a kite",
+ * "an owl", or just "magnetic tiles" and "maracas" for things that come many
+ * at once.
+ */
+export function aThing(words: string): string {
+  const last = words.split(' ').pop() ?? words;
+  if (/[^su]s$/.test(last) && !last.endsWith('is') && !oneThingInS.has(last)) return words;
+  return withArticle(words);
+}
+
 /** Whether a food reads as many ("pancakes") or one ("pizza"), for "was" or "were". */
 export function soundsPlural(words: string): boolean {
   const last = words.split(' ').pop() ?? words;

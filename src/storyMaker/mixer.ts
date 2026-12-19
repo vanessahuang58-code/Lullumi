@@ -45,7 +45,15 @@ import {
   type Tone,
   type Toned,
 } from './recipes';
-import { fill, Mentions, withArticle, type Cast, type Line, type Mention } from './template';
+import {
+  aThing,
+  fill,
+  Mentions,
+  withArticle,
+  type Cast,
+  type Line,
+  type Mention,
+} from './template';
 import {
   storyKinds,
   type Companion,
@@ -546,7 +554,7 @@ function castStory({ night, premise, place, idea, picker, fits, request }: CastI
     return item.text;
   };
   const named = (text: string): Mention => ({
-    first: withArticle(text),
+    first: aThing(text),
     later: `the ${text}`,
     kind: text,
   });

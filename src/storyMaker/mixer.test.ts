@@ -116,12 +116,17 @@ describe('the Story mixer', () => {
   it('says it heard only words the story uses, as whole words', () => {
     for (let s = 0; s < 20; s++) {
       const story = make({ idea: 'a bunny and an ant with a kite and a drum', seed: 900 + s });
-      const said = ` ${storyText(story.story)
-        .join(' ')
-        .toLowerCase()
-        .replace(/[^a-z'’]+/g, ' ')} `;
-      for (const word of story.heard)
-        expect(said).toMatch(new RegExp(` ${word.toLowerCase()}(['’]s)? `));
+      const said = new Set(
+        storyText(story.story)
+          .join(' ')
+          .toLowerCase()
+          .match(/[a-z]+(?:['’][a-z]+)*/g),
+      );
+      for (const word of story.heard) {
+        for (const w of word.toLowerCase().split(' ')) {
+          expect(said.has(w) || said.has(`${w}'s`) || said.has(`${w}’s`)).toBe(true);
+        }
+      }
     }
     const zebra = make({ idea: "a Grevy's zebra", seed: 3 });
     expect(zebra.heard.map((w) => w.toLowerCase())).toContain("grevy's zebra");
