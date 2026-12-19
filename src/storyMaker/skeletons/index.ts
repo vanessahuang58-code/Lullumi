@@ -22,9 +22,13 @@ export function twistSuits(twist: Twist, troubles: readonly Trouble[]): boolean 
   return twist.fits.includes('any') || twist.fits.some((t) => troubles.includes(t as Trouble));
 }
 
-/** Whether a shape is about any of a plot's kinds of trouble. */
+/**
+ * Whether a shape is about one of a plot's kinds of trouble: its main one when
+ * its pages are only about that (`mainOnly`), otherwise any of them.
+ */
 export function shapeSuits(shape: Shape, troubles: readonly Trouble[]): boolean {
-  return shape.troubles.some((t) => troubles.includes(t));
+  const about = shape.mainOnly ? shape.troubles.slice(0, 1) : shape.troubles;
+  return about.some((t) => troubles.includes(t));
 }
 
 /** Every story skeleton: each shape with each twist that suits it well. No two share both. */

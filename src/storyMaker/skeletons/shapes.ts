@@ -67,7 +67,7 @@ export const shapes: readonly Shape[] = [
     pages: [
       l(
         'It got bigger!',
-        'Every minute, the trouble grew a little bigger. Soon the whole street was looking.',
+        'Every minute, the trouble grew a little bigger. Soon everyone nearby was looking.',
       ),
       l(
         'Bigger and bigger!',
@@ -225,6 +225,7 @@ export const shapes: readonly Shape[] = [
       '@ENDING',
     ],
     anyPlot: true,
+    mainOnly: true,
     pages: [
       l('A wish!', '{name} made a wish to {goal}. Twinkle! The wish began to work.'),
       l(
@@ -442,7 +443,6 @@ export const shapes: readonly Shape[] = [
       '@QUIRKEND',
       '@ENDING',
     ],
-    anyPlot: true,
     pages: [
       l('On your marks!', 'Everyone wanted to be first to {goal}. On your marks, get set... go!'),
       l('Someone needs help.', 'Halfway there, someone in the race tripped and needed help.'),
@@ -509,7 +509,10 @@ export const shapes: readonly Shape[] = [
         'Another gift.',
         'The second helper gave a feather and a strange hint. “Look up when you’re stuck.”',
       ),
-      l('All the pieces!', 'All the small gifts clicked together, like a puzzle.'),
+      l(
+        'Thank you, helpers!',
+        '{name} kept the button and the feather, to remember every kind helper.',
+      ),
     ],
   },
   {
@@ -622,7 +625,6 @@ export const shapes: readonly Shape[] = [
       '@QUIRKEND',
       '@ENDING',
     ],
-    anyPlot: true,
     pages: [
       l(
         'A promise.',
@@ -651,7 +653,6 @@ export const shapes: readonly Shape[] = [
       '@QUIRKEND',
       '@ENDING',
     ],
-    anyPlot: true,
     pages: [
       l(
         'Nobody listened.',
@@ -680,7 +681,6 @@ export const shapes: readonly Shape[] = [
       '@QUIRKEND',
       '@ENDING',
     ],
-    anyPlot: true,
     pages: [
       l(
         'Thing one.',
@@ -853,16 +853,14 @@ export const shapes: readonly Shape[] = [
       '@ENDING',
     ],
     anyPlot: true,
+    mainOnly: true,
     pages: [
       l(
         'Search everywhere!',
         'They searched at home. Nothing. They searched far and wide. Nothing!',
       ),
       l('Almost give up.', 'They were tired. They were about to give up.'),
-      l(
-        'Here all along!',
-        'It had been close by the whole time. And the search had been worth it anyway.',
-      ),
+      l('What a search!', 'What a search it had been! Every step of it had been worth it.'),
     ],
   },
   {
@@ -973,7 +971,7 @@ export const shapes: readonly Shape[] = [
     pages: [
       l('Wait. Wait.', 'They wanted to {goal} right now. But some things cannot be hurried.'),
       l('Still waiting.', 'They waited. They found little things to do while they waited.'),
-      l('Right on time.', 'It all came, right on its own time.'),
+      l('Worth the wait.', 'Sometimes the best things take a little while.'),
     ],
   },
   {
@@ -1196,7 +1194,7 @@ export const shapes: readonly Shape[] = [
     id: 'planet-hop',
     name: 'Planet hop',
     idea: 'Visit three odd little planets, each stranger than the last, looking for one thing.',
-    kinds: ['galaxy', 'silly', 'teamwork'],
+    kinds: ['galaxy'],
     troubles: ['journey', 'search', 'creature'],
     outline: [
       'The hero needs something that can only be found in space.',
@@ -1303,7 +1301,10 @@ export const shapes: readonly Shape[] = [
         'A clue appeared: a tiny arrow drawn in chalk. Maybe it would help them {goal}!',
       ),
       l('A riddle!', 'The arrow led to a riddle. It took everyone together to solve it.'),
-      l('The last clue.', 'The last clue had led them to exactly what they needed.'),
+      l(
+        'One more arrow.',
+        'Before going home, {name} drew one more chalk arrow, for the next explorer.',
+      ),
     ],
   },
   {
@@ -1662,7 +1663,10 @@ export const shapes: readonly Shape[] = [
         'Another trade!',
         'Then the spoon for a kite, and the kite for something very strange indeed.',
       ),
-      l('Just what they needed.', 'The very last trade had brought exactly what they needed.'),
+      l(
+        'A happy home.',
+        'And the very strange thing from the last trade? It found a happy new home too.',
+      ),
     ],
   },
   {
@@ -1685,6 +1689,7 @@ export const shapes: readonly Shape[] = [
       '@ENDING',
     ],
     anyPlot: true,
+    mainOnly: true,
     pages: [
       l(
         'A grumpy moment.',
@@ -1891,7 +1896,6 @@ export const shapes: readonly Shape[] = [
       '@QUIRKEND',
       '@ENDING',
     ],
-    anyPlot: true,
     pages: [
       l('Down, down.', 'To {goal}, they had to go down, down, down to the very bottom.'),
       l('Something glows.', 'It grew darker and stranger. Then, far below, something glowed.'),

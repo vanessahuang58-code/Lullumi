@@ -18,7 +18,7 @@ describe('the story skeletons', () => {
   });
 
   it('give the Story mixer hundreds of skeletons that read well in any plot', () => {
-    expect(mixerSkeletons.length).toBeGreaterThan(500);
+    expect(mixerSkeletons.length).toBeGreaterThan(400);
   });
 
   it('keep a mystery’s new friend unnamed in the shape pages it reads (page 5 and the close)', () => {

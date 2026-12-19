@@ -21,8 +21,8 @@ export const quirks: readonly Quirk[] = [
         '{friend} was very messy. Plip, plop, clatter! Things kept falling out of every pocket.',
       ),
       l(
-        'Messy helps!',
-        'And out of those messy pockets came exactly the odd little thing they needed. Messy, but useful!',
+        'Pockets empty!',
+        'At last {friend} emptied those messy pockets. Out came a button, a crumb and one very surprised snail!',
       ),
     ],
   },
@@ -32,7 +32,7 @@ export const quirks: readonly Quirk[] = [
     calm: true,
     outline: [
       'The grumpy friend gets grumpier, and grumbles so loudly they miss something important.',
-      'After a snack, the grumpy friend cracks a smile, and that smile is the funniest thing of the day.',
+      'After a snack, the friend cracked a smile. It was the funniest thing all day.',
     ],
     lines: [
       l(
@@ -51,7 +51,7 @@ export const quirks: readonly Quirk[] = [
     calm: true,
     outline: [
       'The easily distracted friend wanders off after a butterfly, and the plan wobbles.',
-      'The distracted friend noticed something along the way that nobody else saw, and it matters.',
+      'Later, the friend wandered off one more time, and came back with a flower for everyone.',
     ],
     lines: [
       l(
@@ -59,8 +59,8 @@ export const quirks: readonly Quirk[] = [
         '{friend} could not stay focused. “Ooh, a butterfly!” And off {friend} wandered.',
       ),
       l(
-        'What did you see?',
-        'But on all that wandering, {friend} had noticed something nobody else saw, and it mattered.',
+        'A flower for you.',
+        'Later, {friend} wandered off one more time, and came back with a flower for everyone.',
       ),
     ],
   },
@@ -70,13 +70,13 @@ export const quirks: readonly Quirk[] = [
     calm: true,
     outline: [
       'The nervous friend tells jokes at the worst time, and everyone loses their place.',
-      'A joke at just the right time makes everyone brave again; the joker learns when to be serious, too.',
+      'Then the friend told one more joke, at just the right time, and everyone laughed until their tummies hurt.',
     ],
     lines: [
       l('A joke! Now?', '{friend} told jokes when nervous. Lots of jokes. At the worst times!'),
       l(
-        'The right joke.',
-        'Then {friend} told one joke at just the right time, and everyone felt brave again.',
+        'One more joke!',
+        'Then {friend} told one more joke, at just the right time, and everyone laughed until their tummies hurt.',
       ),
     ],
   },
@@ -86,13 +86,13 @@ export const quirks: readonly Quirk[] = [
     calm: false,
     outline: [
       'The rushing friend zooms ahead and takes the wrong turn.',
-      'The rushing friend learns to wait for the others, and their speed helps at the very end.',
+      'This time the friend waited for everyone, and they all walked the last bit together, slow and happy.',
     ],
     lines: [
       l('Zoom! Wrong way!', '{friend} always rushed. Zoom! Right past the turn and the wrong way.'),
       l(
-        'Fast helps!',
-        'This time {friend} waited for everyone, and then that speed helped at the very end.',
+        'Slow and happy.',
+        'This time {friend} waited for everyone, and they all walked the last bit together, slow and happy.',
       ),
     ],
   },
@@ -102,7 +102,7 @@ export const quirks: readonly Quirk[] = [
     calm: true,
     outline: [
       'The worrier warns about everything, and nobody listens.',
-      'The worrier was right about one thing, and their careful plan keeps everyone safe.',
+      '“See?” said the friend. “Nothing to worry about after all.” Then the friend started worrying about what was for dinner.',
     ],
     lines: [
       l(
@@ -110,8 +110,8 @@ export const quirks: readonly Quirk[] = [
         '{friend} worried about everything. “What if it rains? What if it’s sticky?” Nobody listened.',
       ),
       l(
-        'The worrier was right!',
-        '{friend} had been right about one thing, and that careful plan kept everyone safe.',
+        'Nothing to worry about!',
+        '“See?” said {friend}. “Nothing to worry about after all.” Then {friend} started worrying about what was for dinner.',
       ),
     ],
   },
@@ -121,7 +121,7 @@ export const quirks: readonly Quirk[] = [
     calm: false,
     outline: [
       'The show-off does a fancy move and knocks something over.',
-      "The show-off uses their fancy move for someone else this time, and it's even better.",
+      'This time the friend did the fancy twirl just to make everyone smile, and it worked.',
     ],
     lines: [
       l(
@@ -130,7 +130,7 @@ export const quirks: readonly Quirk[] = [
       ),
       l(
         'A twirl for you.',
-        'This time {friend} did the fancy twirl for someone else, and it was even better.',
+        'This time {friend} did the fancy twirl just to make everyone smile, and it worked.',
       ),
     ],
   },
@@ -140,7 +140,7 @@ export const quirks: readonly Quirk[] = [
     calm: true,
     outline: [
       'The forgetful friend forgets the most important part of the plan.',
-      'The forgetful friend forgot the worry too, and goes ahead bravely when everyone else is stuck.',
+      'The forgetful friend soon forgets all about the trouble, and remembers only the fun parts.',
     ],
     lines: [
       l(
@@ -148,8 +148,8 @@ export const quirks: readonly Quirk[] = [
         '{friend} forgot things. Today {friend} forgot the most important part of the plan!',
       ),
       l(
-        'Forgot to worry!',
-        '{friend} had forgotten to be worried too, so {friend} went ahead bravely when everyone else was stuck.',
+        'Forgot the trouble!',
+        'And {friend}? {friend} soon forgot all about the trouble, and remembered only the fun parts.',
       ),
     ],
   },
@@ -159,11 +159,11 @@ export const quirks: readonly Quirk[] = [
     calm: false,
     outline: [
       'The loud friend whispers... loudly. Everybody hears.',
-      "Their big voice is exactly what's needed to call everyone home.",
+      '“HOORAY!” shouted the friend, so loudly that everyone cheered too.',
     ],
     lines: [
       l('A loud whisper!', '{friend} had a very loud voice. Even a whisper came out as a SHOUT!'),
-      l('Call them home!', 'That big voice was just what was needed to call everyone home.'),
+      l('HOORAY!', '“HOORAY!” shouted {friend}, so loudly that everyone cheered too.'),
     ],
   },
   {
@@ -179,10 +179,7 @@ export const quirks: readonly Quirk[] = [
         'My plan only!',
         '{friend} would only try one plan: the one {friend} thought of first. Hmm.',
       ),
-      l(
-        'Never give up!',
-        'Being stubborn turned into never giving up, and that kept everyone going.',
-      ),
+      l('Two plans!', '“Next time,” said {friend}, “maybe two plans are better than one.”'),
     ],
   },
   {
@@ -191,14 +188,17 @@ export const quirks: readonly Quirk[] = [
     calm: true,
     outline: [
       'The clumsy friend trips, and a whole stack of things goes tumbling.',
-      'One last trip knocks the final piece right into place. Ta-da!',
+      'One last trip, and the friend landed in a soft pile of leaves. Everyone laughed, even the friend.',
     ],
     lines: [
       l(
         'Trip! Tumble!',
         '{friend} tripped over everything. Trip, tumble, and down went a whole stack of things.',
       ),
-      l('A lucky trip!', 'One last trip knocked the final piece right into place. Ta-da!'),
+      l(
+        'Soft landing!',
+        'One last trip, and {friend} landed in a soft pile of leaves. Everyone laughed, even {friend}.',
+      ),
     ],
   },
   {
@@ -207,14 +207,17 @@ export const quirks: readonly Quirk[] = [
     calm: true,
     outline: [
       'The collector stops to pick up every shiny button, and they fall behind.',
-      'One of those collected odd little things turns out to be the key.',
+      'The friend picked up one more odd little thing, to remember the day by.',
     ],
     lines: [
       l(
         'Ooh, a button!',
         '{friend} collected odd little things, and stopped to pick up every shiny button.',
       ),
-      l('Just the thing!', 'One of those odd little things turned out to be the key.'),
+      l(
+        'One more treasure.',
+        '{friend} picked up one more odd little thing, to remember the day by.',
+      ),
     ],
   },
   {
@@ -223,11 +226,11 @@ export const quirks: readonly Quirk[] = [
     calm: false,
     outline: [
       'The sleepy friend nods off in the middle of the adventure, and has to be carried.',
-      'The sleepy friend dreamed the answer, and wakes up just in time to say it.',
+      'Then the friend curled up and fell fast asleep, with a great big smile. Zzz.',
     ],
     lines: [
       l('Zzz.', '{friend} could fall asleep anywhere. Right in the middle of the adventure! Zzz.'),
-      l('A dream answer!', '{friend} woke up just in time, with the answer from a dream.'),
+      l('Zzz.', 'Then {friend} curled up and fell fast asleep, with a great big smile. Zzz.'),
     ],
   },
   {
@@ -236,14 +239,17 @@ export const quirks: readonly Quirk[] = [
     calm: true,
     outline: [
       'The curious friend asks so many questions the plan never starts.',
-      'The hundred-and-first question is the one that cracks it.',
+      'And the friend had one more question: “Can we do it all again tomorrow?”',
     ],
     lines: [
       l(
         'Why? How? What?',
         '{friend} asked a hundred questions. Why? How? What if? The plan never started!',
       ),
-      l('The best question.', 'And the hundred-and-first question was the one that cracked it.'),
+      l(
+        'One more question!',
+        'And {friend} had one more question: “Can we do it all again tomorrow?”',
+      ),
     ],
   },
 ];

@@ -333,7 +333,7 @@ const namesFriend = (twist: Twist) => twist.lines.some((l) => l.core.includes('{
  * that suit a bedtime story. A mystery's twist comes before its reveal, so it
  * may not name the new friend.
  */
-function skeletonsFor(kind: StoryKind, night: boolean): readonly Skeleton[] {
+export function skeletonsFor(kind: StoryKind, night: boolean): readonly Skeleton[] {
   return mixerSkeletons.filter(
     (s) =>
       s.shape.kinds.includes(kind) &&

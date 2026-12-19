@@ -15,7 +15,7 @@ export const teamwork: Recipe = {
       blurb: 'A new friend is stuck, and it takes everyone to get them free.',
       problem: 'the stuck friend',
       goal: 'get {friend} unstuck',
-      fixed: '{friend} was free at last',
+      fixed: '{friend} was free again',
       trigger: line(
         '{friend} was stuck!',
         '“Help! Over here!” {name} ran to look. It was {friend}, stuck fast in a muddy hole and wriggling as hard as possible.',

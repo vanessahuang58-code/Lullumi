@@ -37,6 +37,8 @@ export interface Shape {
    * sleepover, a festival) wait until they get their own plot openings.
    */
   readonly anyPlot?: boolean;
+  /** Its pages are only about its main trouble (the first), so it suits only plots with that one. */
+  readonly mainOnly?: boolean;
   /** Pages 5 and 6 (what happens next) and the start of page 9 (how it closes). */
   readonly pages: readonly [Line, Line, Line];
 }

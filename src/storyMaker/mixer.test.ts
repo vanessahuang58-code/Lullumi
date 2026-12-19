@@ -6,8 +6,9 @@ import { readDictionary } from '@/words/dictionary';
 import words from '@/words/dictionaryData';
 import type { SchoolGrade } from '@/words/grades';
 
-import { mixStory, skeletonOfCombo } from './mixer';
-import { quirks, twists } from './skeletons';
+import { mixStory, skeletonOfCombo, skeletonsFor } from './mixer';
+import { recipes } from './recipes';
+import { quirks, shapeSuits, twists, twistSuits } from './skeletons';
 import { storyText } from './storyText';
 import {
   emptyNotebook,
@@ -259,7 +260,7 @@ describe('the Story mixer', () => {
       const ids = stories.map((s) => skeletonOfCombo(s.entry.combo));
       expect(new Set(ids).size).toBe(ids.length);
       // A twist rests for 10 stories. A plot that few shapes suit may bring a shape back
-      // sooner, but only now and then (at most 8 times in 40 stories).
+      // sooner with a new twist (bedtime most often: about 14 times in 40 stories today).
       let shapeRepeats = 0;
       for (let i = 0; i < stories.length; i++) {
         const recent = new Set(stories.slice(Math.max(0, i - 10), i).flatMap(resting));
@@ -267,7 +268,20 @@ describe('the Story mixer', () => {
         expect(repeats.filter((key) => key.startsWith('twist:'))).toEqual([]);
         shapeRepeats += repeats.filter((key) => key.startsWith('shape:')).length;
       }
-      expect([kind, shapeRepeats <= 8]).toEqual([kind, true]);
+      expect([kind, shapeRepeats <= 15]).toEqual([kind, true]);
+    }
+  });
+
+  it('has skeletons that suit every plot, by day and at night', () => {
+    for (const recipe of Object.values(recipes)) {
+      for (const premise of recipe.premises) {
+        for (const night of [false, true]) {
+          const suiting = skeletonsFor(recipe.kind, night).filter(
+            (s) => twistSuits(s.twist, premise.troubles) && shapeSuits(s.shape, premise.troubles),
+          );
+          expect([premise.id, night, suiting.length >= 5]).toEqual([premise.id, night, true]);
+        }
+      }
     }
   });
 
