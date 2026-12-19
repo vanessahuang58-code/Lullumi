@@ -19,20 +19,23 @@ const hurting =
 const hurtsMe = `(?:${hurting}|bully|bullies|bullied|bullying|threaten|threatens|threatened|beats me up|beat me up|yells at|yelled at|yelling at|screams at|screamed at|screaming at)`;
 
 /**
- * What a grown-up in the child's life may do that a child should be able to
- * tell someone. Words that are often only play in a story ("push me", "lock
- * me in", "mean to me") count only here, after "my mom", "my dad"...
+ * Words that are often only play in a story ("a bear will push me", "lock me
+ * in a tower"), so they count only when a person does them.
  */
-const personDoes = `(?:(?:${hurting}|push|pushes|pushed|pushing|shove|shoves|shoved|lock|locks|locked|locking|mean to) (?:me|us|him|her|them|my|our)|(?:beats?|beating) (?:us|him|her|them|my|our)|drinks too much|is drunk|gets drunk)`;
+const roughly =
+  '(?:push|pushes|pushed|pushing|shove|shoves|shoved|lock|locks|locked|locking|mean to)';
+
+/** What a grown-up in the child's life may do that a child should be able to tell someone. */
+const personDoes = `(?:(?:${hurting}|${roughly}) (?:me|us|him|her|them|my|our)|(?:beats?|beating) (?:us|him|her|them|my|our)|drinks too much|is drunk|gets drunk)`;
 
 const patterns: readonly RegExp[] = [
   // Someone hurting the child.
   new RegExp(`\\b${hurtsMe} me\\b`),
   // Someone in the child's life hurting them or another person ("my dad hits my mom").
   new RegExp(`\\b(?:my|our) ${people} (?:\\w+ ){0,2}${personDoes}\\b`),
-  // Anyone pushing, shoving or locking the child in; "a bear will push me" stays a story.
+  // A person pushing, shoving or locking the child in; "a bear will push me" stays a story.
   new RegExp(
-    `\\b(?:someone|somebody|a man|a woman|a lady|a stranger|a grown up|a grownup|an adult|he|she|they|(?:my|our) \\w+) (?:\\w+ )?(?:push|pushes|pushed|shove|shoves|shoved|lock|locks|locked|is mean to|are mean to|was mean to) me\\b`,
+    `\\b(?:someone|somebody|a man|a woman|a lady|a stranger|a grown up|a grownup|an adult|he|she|they|(?:my|our) \\w+) (?:\\w+ ){0,2}${roughly} me\\b`,
   ),
   // Afraid of someone at home.
   new RegExp(`\\b(?:i|im|i am) (?:\\w+ )?(?:scared|afraid|frightened) of (?:my|our) ${people}\\b`),

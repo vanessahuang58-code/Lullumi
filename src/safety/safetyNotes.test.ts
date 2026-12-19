@@ -2,7 +2,13 @@ import { describe, expect, it } from '@jest/globals';
 
 import { forget } from '@/storage/device';
 
-import { needsGrownUp, noteSafety, triesBeforeAlert, type SafetyNote } from './safetyNotes';
+import {
+  markSafetySeen,
+  needsGrownUp,
+  noteSafety,
+  triesBeforeAlert,
+  type SafetyNote,
+} from './safetyNotes';
 
 const note = (kind: SafetyNote['kind'], at: number): SafetyNote => ({
   at,
@@ -48,5 +54,10 @@ describe('noteSafety', () => {
     // Unseen worry notes stay past the cap.
     for (let i = 0; i < 110; i++) log = await noteSafety(worry);
     expect(log.notes.filter((n) => n.kind === 'worry')).toHaveLength(111);
+    // Once a grown-up has seen them, only the newest 100 stay.
+    await markSafetySeen();
+    await new Promise((resolve) => setTimeout(resolve, 2));
+    log = await noteSafety(worry);
+    expect(log.notes.filter((n) => n.kind === 'worry')).toHaveLength(100);
   });
 });

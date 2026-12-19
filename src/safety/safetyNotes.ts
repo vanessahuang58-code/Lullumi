@@ -31,11 +31,15 @@ export interface SafetyNote {
  */
 export const triesBeforeAlert = 3;
 /**
- * Notes of each kind a device keeps, newest first; older ones are let go of,
- * so storage never fills. Kept by kind, so many tries at blocked words never
- * push a worry note out, and a worry note a grown-up hasn't seen always stays.
+ * Notes of each kind a device keeps, newest first; older ones are let go of.
+ * Kept by kind, so many tries at blocked words never push a worry note out.
  */
 const keptPerKind = 100;
+/**
+ * Worry notes a grown-up hasn't seen are kept past `keptPerKind`, up to this
+ * many (about 100 KB), so storage still never fills.
+ */
+const keptUnseenWorries = 500;
 /** The longest `said` kept, as long as the longest idea the story maker takes. */
 const longestSaid = 200;
 
@@ -78,8 +82,8 @@ const logName = 'safety-notes';
 
 /** The saved log, with what this version can't read dropped. */
 function savedLog(): SafetyLogValues {
-  const { notes, seenAt } = SafetyLog.process({ ...loadSaved<SafetyLogValues>(logName) });
-  return { notes: notes!, seenAt: seenAt! };
+  const { notes = [], seenAt = 0 } = SafetyLog.process({ ...loadSaved<SafetyLogValues>(logName) });
+  return { notes, seenAt };
 }
 
 function saveLog(log: SafetyLogValues) {
@@ -109,7 +113,8 @@ function keepNewest(notes: readonly SafetyNote[], seenAt: number): SafetyNote[] 
   for (const note of notes) {
     const count = (counts.get(note.kind) ?? 0) + 1;
     counts.set(note.kind, count);
-    const unseenWorry = note.kind === 'worry' && isUnseen(note, { seenAt });
+    const unseenWorry =
+      note.kind === 'worry' && isUnseen(note, { seenAt }) && count <= keptUnseenWorries;
     if (count <= keptPerKind || unseenWorry) kept.push(note);
   }
   return kept;
