@@ -21,7 +21,7 @@ registerHooks({
 });
 
 const stories = join(dirname(fileURLToPath(import.meta.url)), '../src/stories');
-const notStories = new Set(['index.ts', 'types.ts', 'craft.ts', 'reading.ts']);
+const notStories = new Set(['index.ts', 'types.ts', 'craft.ts', 'reading.ts', 'pet.ts']);
 
 /** Each story's file, as an import path from `src/stories/`, by story id. */
 const files = new Map();

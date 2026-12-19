@@ -19,7 +19,6 @@ export default {
     subjects: [
       S('robot', 300, 430, 0.95, { color: '#e8c43a', accent: '#e8443a', wobbly: true }),
       kid(110, 600, 0.55, { pose: 'up', mouth: 'o' }),
-      S('fox', 490, 630, 0.4),
       S('pancakes', 300, 170, 0.35, { n: 3, r: 15, float: true }),
     ],
     props: ['confetti'],
