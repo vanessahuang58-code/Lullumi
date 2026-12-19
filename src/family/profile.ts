@@ -100,6 +100,7 @@ export class FamilyProfile extends Entity {
     const consented =
       typeof input.consentedAt === 'string' &&
       typeof input.consentVersion === 'string' &&
+      input.consentVersion !== '' &&
       !Number.isNaN(Date.parse(input.consentedAt));
     return {
       id: 'family',
@@ -107,7 +108,7 @@ export class FamilyProfile extends Entity {
       birthMonth: month ? input.birthMonth : 0,
       birthYear: Number.isInteger(input.birthYear) ? input.birthYear : 0,
       goals: Array.isArray(input.goals) ? input.goals.filter((g) => Object.hasOwn(goals, g)) : [],
-      // A consent without a real time is no consent: drop both, so setup asks again.
+      // A consent needs a real time and a version; without both, drop it so setup asks again.
       ...(consented
         ? { consentedAt: input.consentedAt, consentVersion: input.consentVersion }
         : { consentedAt: '', consentVersion: '' }),

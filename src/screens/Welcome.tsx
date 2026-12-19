@@ -278,7 +278,7 @@ const promises = [
   {
     icon: '📱',
     text: 'Your child’s name, birth month and character stay on this device.',
-    more: 'We don’t send them to us, so clearing Lullumi’s data on this device deletes them for good.',
+    more: 'We don’t send them to us, so removing Lullumi or clearing its data on this device deletes them for good.',
   },
   {
     icon: '🚫',
@@ -288,12 +288,12 @@ const promises = [
   {
     icon: '✉️',
     text: 'Any updates go only to you.',
-    more: 'Reading notes and safety alerts, once you choose them, go only to your email or phone, and you can turn them off any time.',
+    more: 'If we send you reading notes or safety alerts, they go only to the email or phone you give us, and you can turn them off any time.',
   },
   {
     icon: '🗝️',
     text: 'You’re in charge.',
-    more: 'Take back this OK any time: clearing Lullumi’s data on this device deletes everything we kept.',
+    more: 'Take back this OK any time: removing Lullumi or clearing its data on this device deletes everything we kept.',
   },
 ] as const;
 

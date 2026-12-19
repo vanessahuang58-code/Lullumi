@@ -148,5 +148,8 @@ describe('consent to the privacy promise', () => {
         consentVersion: 3 as unknown as string,
       }),
     ).toMatchObject({ consentedAt: '', consentVersion: '' });
+    expect(
+      FamilyProfile.process({ consentedAt: '2026-12-19T20:00:00.000Z', consentVersion: '' }),
+    ).toMatchObject({ consentedAt: '', consentVersion: '' });
   });
 });
