@@ -100,27 +100,41 @@ interface PagePlan {
 /** Keeps track of what this story uses and what is resting. */
 class Picker {
   private readonly used = new Set<string>();
-  private readonly resting: ReadonlySet<string>;
+  /** How many stories ago each resting key was used: 0 for the last story. */
+  private readonly storiesAgo = new Map<string, number>();
 
+  /** `recent` holds each recent story's keys, newest story first. */
   constructor(
     readonly random: Random,
-    resting: Iterable<string>,
+    recent: readonly (readonly string[])[],
   ) {
-    this.resting = new Set(resting);
+    recent.forEach((keys, ago) => {
+      for (const key of keys) if (!this.storiesAgo.has(key)) this.storiesAgo.set(key, ago);
+    });
   }
 
   isResting(key: string): boolean {
-    return this.resting.has(key) || this.used.has(key);
+    return this.storiesAgo.has(key) || this.used.has(key);
+  }
+
+  /** How long a key has rested: used in this story is least, never used is most. */
+  private rest(key: string): number {
+    if (this.used.has(key)) return -1;
+    return this.storiesAgo.get(key) ?? Infinity;
   }
 
   /**
-   * One of the items whose key is not resting, or any item when all are
-   * resting, without writing it down: for a try that may be thrown away.
+   * One of the items whose key is not resting, else one of those that have
+   * rested longest, without writing it down: for a try that may be thrown away.
    * Items with more weight come up more often.
    */
   draw<T>(items: readonly T[], key: (item: T) => string, weight?: (item: T) => number): T {
     const fresh = items.filter((item) => !this.isResting(key(item)));
-    const pool = fresh.length ? fresh : items;
+    // When all are resting, one of the two that have rested longest: no plot comes straight
+    // back, and the order of plots still changes from round to round.
+    const rests = [...new Set(items.map((item) => this.rest(key(item))))].sort((a, b) => b - a);
+    const longest = rests[Math.min(1, rests.length - 1)]!;
+    const pool = fresh.length ? fresh : items.filter((item) => this.rest(key(item)) >= longest);
     if (!weight) return this.random.pick(pool);
     let roll = this.random.next() * pool.reduce((sum, item) => sum + weight(item), 0);
     for (const item of pool) {
@@ -162,7 +176,7 @@ export function mixStory(request: MixRequest, dictionary: Dictionary): MadeStory
   const night = kind === 'bedtime' || request.mood === 'bedtime';
   const picker = new Picker(
     random,
-    request.notebook.recent.flatMap((entry) => entry.keys),
+    request.notebook.recent.map((entry) => entry.keys),
   );
   const fits = gradeFilter(dictionary, request.grade);
 

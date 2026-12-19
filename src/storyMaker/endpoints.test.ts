@@ -2,7 +2,7 @@ import { describe, expect, it, jest } from '@jest/globals';
 
 import { loadSaved } from '@/storage/device';
 
-import { getMadeStory, makeStory, storyMaker } from './endpoints';
+import { getMadeStory, keptStories, makeStory, storyMaker } from './endpoints';
 import type { MadeStory, Notebook } from './types';
 
 const input = { idea: '', mood: 'daytime', grade: 'K' } as const;
@@ -33,6 +33,18 @@ describe('makeStory', () => {
 
     make.mockResolvedValue(madeWith('The gun', 3));
     await expect(makeStory(input)).rejects.toThrow();
+    make.mockRestore();
+  });
+
+  it('keeps the newest stories and lets go of the oldest, so storage never fills', async () => {
+    const make = jest.spyOn(storyMaker, 'make');
+    make.mockImplementation(async () => madeWith('The kite', 1));
+    const ids: string[] = [];
+    for (let i = 0; i < keptStories + 2; i++) ids.push((await makeStory(input)).id);
+    await expect(getMadeStory({ id: ids[0]! })).rejects.toMatchObject({ status: 404 });
+    await expect(getMadeStory({ id: ids[1]! })).rejects.toMatchObject({ status: 404 });
+    await expect(getMadeStory({ id: ids[2]! })).resolves.toMatchObject({ id: ids[2] });
+    await expect(getMadeStory({ id: ids.at(-1)! })).resolves.toMatchObject({ id: ids.at(-1) });
     make.mockRestore();
   });
 });

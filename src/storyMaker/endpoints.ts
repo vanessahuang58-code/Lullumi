@@ -1,7 +1,7 @@
 import { Endpoint, Entity } from '@data-client/endpoint';
 
 import type { StarterStory } from '@/stories/starter/types';
-import { loadSaved, save } from '@/storage/device';
+import { forget, loadSaved, save } from '@/storage/device';
 
 import type { Habitat } from './ingredients';
 import { blockedIn } from './storyText';
@@ -50,6 +50,22 @@ export class MadeStory extends Entity {
 }
 
 const storyName = (id: string) => `made-story:${id}`;
+/** The made stories this device keeps, newest first. */
+const storyListName = 'made-stories';
+/**
+ * How many made stories a device keeps (about 20 KB each), so browser storage
+ * never fills up and the freshness notebook can always be saved. Older ones
+ * are let go of to make room.
+ */
+export const keptStories = 50;
+
+/** Adds a story to the device's list, letting go of the oldest past `keptStories`. */
+function keepStory(id: string): void {
+  const saved = loadSaved<string[]>(storyListName);
+  const ids = [id, ...(Array.isArray(saved) ? saved : [])];
+  for (const old of ids.slice(keptStories)) forget(storyName(old));
+  save(storyListName, ids.slice(0, keptStories));
+}
 /** The child's freshness notebook. One child per device for now. */
 const notebookName = 'story-notebook';
 
@@ -80,6 +96,7 @@ export const makeStory = new Endpoint(
       heard: made.heard,
       place: made.place,
     };
+    keepStory(values.id);
     save(storyName(values.id), values);
     return values;
   },

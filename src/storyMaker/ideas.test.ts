@@ -61,9 +61,13 @@ describe('reading an idea', () => {
 describe('what a child’s idea may bring into a story', () => {
   it('uses a friend’s name only when it is a real first name, one of ours, or a gentle word', () => {
     for (const name of ['Emma', 'Liam', 'Pip', 'Sparkle', 'Pickle', 'Cocoa']) {
-      expect(isFriendlyName(name, dictionary)).toBe(true);
+      expect(isFriendlyName(name)).toBe(true);
     }
     const unsure = ['Fuk', 'Fvck', 'Phuck', 'Azz', 'Biatch', 'Wtf', 'Stfu', 'Hoe', 'Peepee'];
+    const unsafeWords =
+      'Poison Blood Dead Die Hate Hurt Wound Bleed Drown Nuke Aids Bong Gay Poop Pimple Shoot Shot'.split(
+        ' ',
+      );
     const grownUp = [
       'Wiener',
       'Stalin',
@@ -77,8 +81,8 @@ describe('what a child’s idea may bring into a story', () => {
       'Adolph',
       'Nero',
     ];
-    for (const name of [...unsure, ...grownUp, 'Stupid', 'Killer', 'Bomb']) {
-      expect(isFriendlyName(name, dictionary)).toBe(false);
+    for (const name of [...unsure, ...grownUp, 'Stupid', 'Killer', 'Bomb', ...unsafeWords]) {
+      expect(isFriendlyName(name)).toBe(false);
     }
   });
 
@@ -112,6 +116,23 @@ describe('what a child’s idea may bring into a story', () => {
       about: 'who loved pancakes',
     });
     expect(idea.helpers).not.toContain('firefighter');
+  });
+
+  it('reads "who eats" and "who flies" as what the friend does, not as a food or a place', () => {
+    expect(readIdea('a puppy who eats cake', dictionary).foods).not.toContain('eats');
+    expect(readIdea('a pig who flies', dictionary).place).toBeUndefined();
+  });
+
+  it('finds a plain "bear" among our bears', () => {
+    expect(readIdea('a bear who is lost in the dark', dictionary).friend?.kind).toMatch(/ bear$/);
+  });
+
+  it('keeps battlefields, pubs and crypts out of a story', () => {
+    for (const word of ['battlefield', 'pub', 'tavern', 'crypt', 'trench']) {
+      const idea = readIdea(`a kitten near a ${word}`, dictionary);
+      expect(idea.heard).not.toContain(word);
+      expect(idea.place?.at ?? '').not.toContain(word);
+    }
   });
 
   it('still brings in gentle words the lists don’t have', () => {

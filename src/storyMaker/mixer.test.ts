@@ -219,6 +219,21 @@ describe('the Story mixer', () => {
   /** The nouns, places and story parts a story used; names of mascots repeat on purpose. */
   const resting = (story: MadeStory) => story.entry.keys;
 
+  it('brings back a plot that rested longest once every plot has had a turn', () => {
+    for (const kind of storyKinds) {
+      const plots = childStories(kind, 60).map((story) =>
+        story.entry.keys.find((key) => key.startsWith(`${kind}/`))!,
+      );
+      const kinds = new Set(plots).size;
+      for (let i = 1; i < plots.length; i++) {
+        // A plot comes back only after most of the others: one of the two heard longest ago.
+        expect(kinds).toBeGreaterThan(4);
+        const since = plots.slice(Math.max(0, i - (kinds - 2)), i);
+        expect(since).not.toContain(plots[i]);
+      }
+    }
+  });
+
   it('rests every noun, place and story part for 10 stories', () => {
     for (const kind of [...storyKinds, undefined]) {
       const stories = childStories(kind, 40);

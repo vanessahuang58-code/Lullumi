@@ -130,8 +130,13 @@ const gentlePeople = new Set(
   gopher griffin hero heroine heron hiker inventor jester king knight librarian lifeguard magician
   mailman mermaid musician ninja nurse ostrich painter pianist pilot pirate pixie plumber poet
   postman prince princess queen ranger sailor santa scientist shepherd singer skater skunk sorcerer
-  sprite storyteller surfer swimmer teacher tiger unicorn whale wizard wren yeti`.split(/\s+/),
+  sprite storyteller surfer swimmer teacher tiger unicorn whale witch wizard wren yeti`.split(
+    /\s+/,
+  ),
 );
+
+/** Words after which comes what a friend does: "who eats", "that flies", "can sing". */
+const clauseStarts = new Set(['who', 'that', 'which', 'can', 'could', 'to']);
 
 /** Small words that never pick an ingredient. */
 const skipWords = new Set(
@@ -192,6 +197,13 @@ function ingredientLexicon(): ReadonlyMap<string, Ingredient> {
       if (!map.has(key)) map.set(key, item);
     }
   }
+  // A plain "bear" or "witch" finds the first animal or creature of that sort ("brown bear").
+  for (const deck of ['creatures', 'animals'] as const) {
+    for (const item of decks[deck]) {
+      const last = item.text.toLowerCase().split(' ').pop()!;
+      if (!map.has(last) && !isNeverCast(item.text)) map.set(last, item);
+    }
+  }
   lexicon = map;
   return map;
 }
@@ -228,26 +240,36 @@ function singular(word: string, dictionary: Dictionary): string {
   return singulars(word).find((base) => dictionary.lookup(base)) ?? word;
 }
 
+/**
+ * Everyday words a child may give as a pet-style name ("a dragon named
+ * Sparkle"), checked by hand. Other words are not used as names: the
+ * dictionary has "Poison" and "Blood" too.
+ */
+const wordNames = new Set(
+  `ace acorn apple bean berry biscuit blossom blue bolt boots breeze bubbles bun bunny buttercup
+  button buttons cinnamon clover cloud cocoa coco comet cookie cupcake dash dot dottie dumpling
+  fizz flash fluffy freckles fudge fuzzy giggles glitter goldie gumdrop jellybean jelly jingle kiwi
+  lemon lollipop mango maple marshmallow meadow mittens moonbeam muffin nibbles noodle nugget nutmeg
+  oreo patches peaches peanut pebble pepper pickle pip pippin poppy pudding pumpkin puddles rainbow
+  river rocket rosie scout shadow shimmer skip skipper sky snowball snowflake snuggles socks sparkle
+  sprinkles sprout squiggle starlight stripes sugar sunbeam sunshine taffy tiny toffee twinkle
+  waffles whiskers wiggles willow zippy zoom`.split(/\s+/),
+);
+
 let givenNames: ReadonlySet<string> | undefined;
 
 /**
  * Whether a name the child gave a friend may go in the story: one of our
- * friend names, a common first name ("Emma"), or a gentle everyday word a young
- * child knows ("Sparkle", "Pickle"). Never a blocked or never-cast word, and
- * never a made-up spelling we can't check ("Fuk", "Phuck").
+ * friend names, a first name from the name lists ("Emma"), or one of the
+ * everyday words above ("Sparkle"). Never a blocked or never-cast word, and
+ * never a word or spelling we haven't checked ("Fuk", "Poison").
  */
-export function isFriendlyName(given: string, dictionary: Dictionary): boolean {
+export function isFriendlyName(given: string): boolean {
   const word = given.toLowerCase();
   if (isBlockedWord(word) || isNeverCast(word) || namesNeverUsed.has(word)) return false;
-  if (friendNames.some((n) => n.toLowerCase() === word)) return true;
+  if (wordNames.has(word) || friendNames.some((n) => n.toLowerCase() === word)) return true;
   givenNames ??= new Set(givenNamesData.split('\n'));
-  if (givenNames.has(word)) return true;
-  const known = dictionary.lookup(word);
-  return (
-    known?.kind !== undefined &&
-    known.kind !== 'person' &&
-    (known.grade === 'K' || known.grade === '1' || known.grade === '2')
-  );
+  return givenNames.has(word);
 }
 
 /**
@@ -275,7 +297,7 @@ export function readIdea(text: string, dictionary: Dictionary): Idea {
       const given = tokens[i + 1]!;
       if (/^[A-Za-z]{2,14}$/.test(given) && !skipWords.has(given.toLowerCase())) {
         // A name we can't vouch for ("Fuk") is skipped, and the friend gets one of ours.
-        if (isFriendlyName(given, dictionary)) {
+        if (isFriendlyName(given)) {
           name = capitalize(given);
           heard.push(name);
         }
@@ -312,13 +334,18 @@ export function readIdea(text: string, dictionary: Dictionary): Idea {
     // People (and the animals the dictionary files with them) come only from a short gentle list:
     // the dictionary also has burglars and dictators. Weapons, prisons, graves and the like never
     // come in from the dictionary either.
+    // Foods, things and places only when a young child knows the word (kindergarten to 2nd
+    // grade), and never the doing word of a "who ..." clause ("who eats", "who flies").
+    const youngWord = known?.grade === 'K' || known?.grade === '1' || known?.grade === '2';
+    const doing = i > 0 && clauseStarts.has(lower[i - 1]!);
     if (
       known?.kind &&
+      !doing &&
       (known.kind !== 'person' || gentlePeople.has(singular(word, dictionary))) &&
       !notFriends.has(word) &&
       !isNeverCast(word) &&
       !isNeverCast(singular(word, dictionary)) &&
-      (known.grade || known.kind === 'animal')
+      (known.kind === 'animal' || youngWord)
     ) {
       dictionaryFinds.push({ kind: known.kind, word: singular(word, dictionary), end: i });
     }

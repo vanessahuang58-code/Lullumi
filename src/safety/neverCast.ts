@@ -25,6 +25,8 @@ const words = `
   criminal criminals crook crooks bandit bandits outlaw gangster mobster kidnapper villain
   villains prisoner prisoners convict jailer warden dictator tyrant terrorist soldier soldiers
   army armies warrior warriors sniper hunter hunters poacher bully bullies enemy enemies
+  battle battles battlefield war wars trench trenches crypt crypts pub pubs tavern taverns saloon
+  saloons abattoir butchery slaughterhouse absinthe brewery distillery
   jail jails prison prisons dungeon dungeons courtroom gallows guillotine
   cemetery cemeteries graveyard graveyards grave graves tomb tombs coffin coffins casket
   morgue funeral corpse corpses skull skulls skeleton skeletons mummy mummies zombie
@@ -52,6 +54,6 @@ export function isNeverCast(word: string): boolean {
  * never gets: rude or grown-up words, slurs, and names borrowed from villains.
  */
 export const namesNeverUsed: ReadonlySet<string> = new Set(
-  `adolf adolph benito chastity christ damien dick dickie dicky dix fanny gipsy god gypsy isis jesus
+  `adolf adolph benito chastity christ damien dick dickie dicky dix fanny gay gipsy god gypsy isis jesus
   judas lilith lucifer nero randy satan scarface sissy wang willi willie willy`.split(/\s+/),
 );
