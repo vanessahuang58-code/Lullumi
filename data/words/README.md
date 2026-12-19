@@ -8,13 +8,13 @@ counts as its own word (jump, jumps, jumped, jumping).
 
 | Grade        | New words | Of these: sight words and easy one-syllable words | Total by this grade | Total without sight and easy words |
 | ------------ | --------: | ------------------------------------------------: | ------------------: | ---------------------------------: |
-| Kindergarten |     6,466 |                                             2,957 |               6,466 |                              3,509 |
-| 1st          |     8,129 |                                             1,384 |              14,595 |                             10,254 |
-| 2nd          |    11,022 |                                                 0 |              25,617 |                             21,276 |
-| 3rd          |    12,001 |                                                 0 |              37,618 |                             33,277 |
-| 4th          |    13,001 |                                                 0 |              50,619 |                             46,278 |
-| 5th          |    14,000 |                                                 0 |              64,619 |                             60,278 |
-| 5th, stretch |    33,660 |                                                 0 |              98,279 |                             93,938 |
+| Kindergarten |     6,466 |                                             2,939 |               6,466 |                              3,527 |
+| 1st          |     8,096 |                                             1,369 |              14,562 |                             10,254 |
+| 2nd          |    11,019 |                                                 0 |              25,581 |                             21,273 |
+| 3rd          |    12,000 |                                                 0 |              37,581 |                             33,273 |
+| 4th          |    13,000 |                                                 0 |              50,581 |                             46,273 |
+| 5th          |    14,000 |                                                 0 |              64,581 |                             60,273 |
+| 5th, stretch |    33,698 |                                                 0 |              98,279 |                             93,971 |
 
 ## Columns
 
@@ -30,7 +30,8 @@ counts as its own word (jump, jumps, jumped, jumping).
   rare forms (beaning, calendared), which wait for 2nd grade. Kindergarten counts words a child
   understands when they hear them, since stories are read aloud.
 - A word counts as one syllable when its final e is silent, also before -d or -s (bake, baked,
-  cakes), but not after t or d (wanted) or in -le (table, tickled).
+  cakes), but not after t or d (wanted), after another vowel (rescue, movie), or in -le after a
+  consonant (table, tickled). A few -ed words keep both syllables (ragged, wicked).
 - Grades 2 to 5 take the remaining dictionary words, most common first. Grown-up and specialist
   words are held back to a later grade (`hand/lowest-grade.txt`). This part is rougher than the
   hand-picked grades; fix a word by adding it to a hand list and building again. A word in a

@@ -77,14 +77,18 @@ describe('grade words', () => {
     }
   });
 
-  it('tags one-syllable forms with a silent e as easy', () => {
+  it('tags only one-syllable words as easy', () => {
     const tagOf = new Map(rows.map((row) => [row.word, row.tag]));
     for (const word of ['baked', 'asked', 'cakes', 'called', 'hole', "aren't"]) {
       expect([word, tagOf.get(word)]).toEqual([word, 'easy']);
     }
-    for (const word of ['wanted', 'boxes', 'tickled', 'table']) {
+    for (const word of ['wanted', 'boxes', 'tickled', 'table', 'rescue', 'ragged']) {
       expect([word, tagOf.get(word)]).not.toEqual([word, 'easy']);
     }
+  });
+
+  it('keeps rare forms of early words for 2nd grade', () => {
+    expect(['beaning', 'calendared'].map((word) => gradeOf.get(word))).toEqual([2, 2]);
   });
 
   it('has over 10,000 words by the end of 1st grade, not counting sight or easy words', () => {

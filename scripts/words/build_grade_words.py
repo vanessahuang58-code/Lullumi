@@ -114,6 +114,14 @@ def scowl_levels(scowl):
     return level_of
 
 
+# Below this frequency (wordfreq zipf), a form of a K or 1st grade word waits for 2nd grade.
+RARE_FORM = 1.5
+
+# Words that end in -ed and say it as its own syllable, though not after t or d.
+TWO_SYLLABLE_ED = frozenset('ragged rugged jagged crooked wicked naked beloved '
+                            'dogged wretched crabbed'.split())
+
+
 def syllables(word):
     if "'" in word:  # a contraction counts like its first word: aren't like are, i'll like i
         return syllables(word.replace("n't", '').split("'")[0] or 'a')
@@ -125,7 +133,9 @@ def syllables(word):
         previous = vowel
     # A silent e at the end (bake, hole, but not table) or before -d or -s (baked, cakes, called,
     # but not wanted, boxes or tickled).
-    if (word.endswith('e') and not word.endswith(('ee', 'ye')) and count > 1
+    if word in TWO_SYLLABLE_ED:
+        return count
+    if (word.endswith('e') and word[-2] not in 'aeiouy' and count > 1
             and not (word.endswith('le') and word[-3] not in 'aeiouy')):
         count -= 1
     elif (count > 1 and len(word) > 3 and word[-3] not in 'aeiouy'
@@ -261,7 +271,7 @@ def assign_grades(families, hand, kept_out, level_of):
             form_fixed = hand.fixed_grade(w)
             form_grade = grade if form_fixed is None else min(grade, form_fixed)
             # A rare form of an early word (beaning, calendared) waits for 2nd grade.
-            if form_fixed is None and form_grade <= 1 and w != base and zipf_frequency(w, 'en') < 1.5:
+            if form_fixed is None and form_grade <= 1 and w != base and zipf_frequency(w, 'en') < RARE_FORM:
                 form_grade = 2
             if w in hand.dolch:
                 out[w] = (base, 'K', 'sight')
