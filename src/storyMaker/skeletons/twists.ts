@@ -1863,10 +1863,6 @@ export const twists: readonly Twist[] = [
       "Twist: the magic is granting someone else's wish, not the hero's.",
       'They find whose wish it is and help it come true properly.',
     ],
-    settles: l(
-      'The right wish.',
-      'And the other wish found its way to the right person in the end.',
-    ),
     lines: [
       l(
         'Not {name}’s wish!',

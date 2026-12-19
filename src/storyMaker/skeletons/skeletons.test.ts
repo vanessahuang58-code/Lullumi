@@ -46,7 +46,7 @@ describe('the story skeletons', () => {
   it('use no place details, which some places leave empty', () => {
     const parts = [
       ...shapes.flatMap((s) => s.pages),
-      ...twists.flatMap((t) => t.lines),
+      ...twists.flatMap((t) => [...t.lines, ...(t.settles ? [t.settles] : [])]),
       ...quirks.flatMap((q) => q.lines),
     ];
     for (const line of parts) expect(`${line.tiny} ${line.core}`).not.toContain('{place.');
@@ -55,7 +55,7 @@ describe('the story skeletons', () => {
   it('never name a friend with a possessive, which reads wrong on first meeting', () => {
     const parts = [
       ...shapes.flatMap((s) => s.pages),
-      ...twists.flatMap((t) => t.lines),
+      ...twists.flatMap((t) => [...t.lines, ...(t.settles ? [t.settles] : [])]),
       ...quirks.flatMap((q) => q.lines),
     ];
     for (const line of parts) {
