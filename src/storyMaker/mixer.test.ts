@@ -6,7 +6,7 @@ import { readDictionary } from '@/words/dictionary';
 import words from '@/words/dictionaryData';
 import type { SchoolGrade } from '@/words/grades';
 
-import { mixStory } from './mixer';
+import { mixStory, skeletonOfCombo } from './mixer';
 import { quirks, twists } from './skeletons';
 import { storyText } from './storyText';
 import {
@@ -256,7 +256,7 @@ describe('the Story mixer', () => {
   it('gives a child a new story skeleton every time, and rests its shape and twist', () => {
     for (const kind of storyKinds) {
       const stories = childStories(kind, 40);
-      const ids = stories.map((s) => s.entry.combo.split('|')[0]!);
+      const ids = stories.map((s) => skeletonOfCombo(s.entry.combo));
       expect(new Set(ids).size).toBe(ids.length);
       // A twist rests for 10 stories. A plot that few shapes suit may bring a shape back
       // sooner, but only now and then (at most 8 times in 40 stories).

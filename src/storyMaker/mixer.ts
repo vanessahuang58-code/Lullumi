@@ -301,11 +301,12 @@ function pickShape(
     recipe.kind === 'mystery' ? recipe.styles.filter((s) => s !== 'clever') : recipe.styles;
   const had = new Set(combos);
   // Skeletons this child has ever had: a fresh one is picked while any are left.
-  const hadSkeletonIds = new Set(combos.map((combo) => combo.split('|')[0]!));
+  const hadSkeletonIds = new Set(combos.map(skeletonOfCombo));
+  const forKind = skeletonsFor(recipe.kind, night);
   const draw = () => {
     const premise = drawPremise(recipe, idea, picker);
     const tone = pickTone(recipe, night, picker.random);
-    const skeleton = drawSkeleton(recipe.kind, night, premise, picker, hadSkeletonIds);
+    const skeleton = drawSkeleton(forKind, premise, picker, hadSkeletonIds);
     return {
       premise,
       tone,
@@ -319,33 +320,40 @@ function pickShape(
   return shape;
 }
 
+const skeletonKey = (s: Skeleton) => `skeleton:${s.id}`;
 const shapeKey = (s: Skeleton) => `shape:${s.shape.id}`;
 const twistKey = (s: Skeleton) => `twist:${s.twist.id}`;
+const quirkKey = (q: Quirk) => `quirk:${q.id}`;
 
 /** Whether a twist's page names the new friend. */
 const namesFriend = (twist: Twist) => twist.lines.some((l) => l.core.includes('{friend}'));
 
 /**
- * A story skeleton for this kind of story and this plot: one whose shape and
- * twist suit the plot's trouble, gentle enough for bedtime at night, that this child has
- * never had, and whose shape and twist have both rested. Each rule is let go,
- * least important first, when nothing is left.
+ * The skeletons a kind of story can use: at night, only calm twists and shapes
+ * that suit a bedtime story. A mystery's twist comes before its reveal, so it
+ * may not name the new friend.
  */
-function drawSkeleton(
-  kind: StoryKind,
-  night: boolean,
-  premise: Premise,
-  picker: Picker,
-  hadSkeletonIds: ReadonlySet<string>,
-): Skeleton {
-  // At night, only calm twists and shapes that suit a bedtime story. A mystery's twist
-  // comes before its reveal, so it may not name the new friend.
-  const forKind = mixerSkeletons.filter(
+function skeletonsFor(kind: StoryKind, night: boolean): readonly Skeleton[] {
+  return mixerSkeletons.filter(
     (s) =>
       s.shape.kinds.includes(kind) &&
       (!night || (s.twist.calm && s.shape.kinds.includes('bedtime'))) &&
       (kind !== 'mystery' || !namesFriend(s.twist)),
   );
+}
+
+/**
+ * A story skeleton from `forKind` for this plot: one whose shape and twist
+ * suit the plot's trouble, that this child has never had, and whose shape and
+ * twist have both rested. Each rule is let go, least important first, when
+ * nothing is left.
+ */
+function drawSkeleton(
+  forKind: readonly Skeleton[],
+  premise: Premise,
+  picker: Picker,
+  hadSkeletonIds: ReadonlySet<string>,
+): Skeleton {
   const narrowings: ((s: Skeleton) => boolean)[] = [
     (s) => twistSuits(s.twist, premise.troubles) && shapeSuits(s.shape, premise.troubles),
     (s) => !hadSkeletonIds.has(s.id),
@@ -353,11 +361,7 @@ function drawSkeleton(
     // Some plots suit only a few shapes, so a shape's rest is let go first.
     (s) => !picker.isResting(shapeKey(s)),
   ];
-  let pool: readonly Skeleton[] = [];
-  for (let keep = narrowings.length; keep >= 0 && pool.length === 0; keep--) {
-    pool = forKind.filter((s) => narrowings.slice(0, keep).every((test) => test(s)));
-  }
-  return picker.draw(pool, (s) => `skeleton:${s.id}`);
+  return picker.draw(narrowed(forKind, narrowings), skeletonKey);
 }
 
 /**
@@ -491,6 +495,9 @@ interface Parts {
   readonly keys: readonly string[];
 }
 
+/** The skeleton id a combo starts with. */
+export const skeletonOfCombo = (combo: string) => combo.split('|')[0]!;
+
 /**
  * A quirk, solution and ending for the skeleton, preferring ones that are
  * resting least. The solution follows the twist when it can. Nothing is
@@ -506,7 +513,7 @@ function pickParts(
   night: boolean,
 ): Parts {
   const { kind } = recipe;
-  const quirk = picker.draw(night ? quirks.filter((q) => q.calm) : quirks, (q) => `quirk:${q.id}`);
+  const quirk = picker.draw(night ? quirks.filter((q) => q.calm) : quirks, quirkKey);
   const followed = skeleton.twist.styles.filter((s) => styles.includes(s));
   const style = picker.random.pick(followed.length ? followed : styles);
   const [solutionLine, solutionKey] =
@@ -521,12 +528,13 @@ function pickParts(
     solution,
     style,
     ending: ending.line,
+    // The skeleton comes first: `skeletonOfCombo` reads it back.
     combo: [skeleton.id, premiseKey(recipe, premise), solutionKey, endingKey].join('|'),
     keys: [
-      `skeleton:${skeleton.id}`,
+      skeletonKey(skeleton),
       shapeKey(skeleton),
       twistKey(skeleton),
-      `quirk:${quirk.id}`,
+      quirkKey(quirk),
       solutionKey,
       endingKey,
     ],
@@ -592,12 +600,20 @@ function pickPlace(
     (p) => p.fits.includes(kind),
     (p) => (night ? p.time !== 'day' : p.time !== 'night'),
   ];
-  // Drop the least important narrowing until some places are left.
-  let pool: readonly Setting[] = [];
-  for (let keep = narrowings.length; keep >= 0 && pool.length === 0; keep--) {
-    pool = places.filter((p) => narrowings.slice(0, keep).every((test) => test(p)));
+  return picker.pick(narrowed(places, narrowings), (p) => p.id);
+}
+
+/**
+ * The items that pass every test, dropping the last (least important) test
+ * until some are left.
+ */
+function narrowed<T>(items: readonly T[], tests: readonly ((item: T) => boolean)[]): readonly T[] {
+  for (let keep = tests.length; keep > 0; keep--) {
+    const kept = tests.slice(0, keep);
+    const pool = items.filter((item) => kept.every((test) => test(item)));
+    if (pool.length) return pool;
   }
-  return picker.pick(pool, (p) => p.id);
+  return items;
 }
 
 /** Whether every word of an ingredient is one a child of this grade knows (or one grade up). */
