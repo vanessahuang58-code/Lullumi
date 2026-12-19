@@ -63,6 +63,12 @@ export function ageGroupOn(
 }
 
 /**
+ * The version of Lullumi's privacy promise a grown-up agrees to on the consent
+ * step. Raise it when the promise changes, so families are asked again.
+ */
+export const promiseVersion = '2026-12-19';
+
+/**
  * What the grown-up tells Lullumi the first time: the child's first name,
  * birth month and year (never the day, to keep less about them), and what the
  * family wants from the app. Asked once; kept on this device only. The
@@ -76,6 +82,13 @@ export class FamilyProfile extends Entity {
   readonly birthMonth: number = 0;
   readonly birthYear: number = 0;
   readonly goals: readonly Goal[] = [];
+  /**
+   * When the grown-up said they are the child's parent or guardian and agreed
+   * to the privacy promise (an ISO time), and which version; '' until then.
+   * Kids'-privacy law (COPPA) asks us to keep this record.
+   */
+  readonly consentedAt: string = '';
+  readonly consentVersion: string = '';
   /** True once the grown-up finishes setup. */
   readonly done: boolean = false;
 
@@ -90,12 +103,17 @@ export class FamilyProfile extends Entity {
       birthMonth: month ? input.birthMonth : 0,
       birthYear: Number.isInteger(input.birthYear) ? input.birthYear : 0,
       goals: Array.isArray(input.goals) ? input.goals.filter((g) => Object.hasOwn(goals, g)) : [],
+      consentedAt: typeof input.consentedAt === 'string' ? input.consentedAt : '',
+      consentVersion: typeof input.consentVersion === 'string' ? input.consentVersion : '',
       done: input.done === true,
     };
   }
 }
 
-export type FamilyValues = Pick<FamilyProfile, 'name' | 'birthMonth' | 'birthYear' | 'goals'>;
+export type FamilyValues = Pick<
+  FamilyProfile,
+  'name' | 'birthMonth' | 'birthYear' | 'goals' | 'consentedAt' | 'consentVersion'
+>;
 
 const profileName = 'family';
 

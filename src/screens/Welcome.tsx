@@ -22,25 +22,26 @@ import {
   goalList,
   goals,
   months,
+  promiseVersion,
   saveFamilyProfile,
   type FamilyValues,
   type Goal,
 } from '@/family/profile';
 import { getReaderSettings, nameMaxLength, saveReaderSettings } from '@/reader/settings';
-import { brand } from '@/theme/palette';
+import { brand, storybook } from '@/theme/palette';
 import { Page } from '@/ui/Page';
 import { ChoiceChips } from '@/ui/ChoiceChips';
 import { Loaded } from '@/ui/Loaded';
 import { saveFailedMessage, useSubmit } from '@/ui/useSubmit';
 
-type Step = 'who' | 'kid' | 'check' | 'child' | 'goals' | 'handover';
+type Step = 'who' | 'kid' | 'check' | 'promise' | 'child' | 'goals' | 'handover';
 
 /** The grown-up's steps, for the "step 2 of 3" line. */
-const grownUpSteps: readonly Step[] = ['check', 'child', 'goals'];
+const grownUpSteps: readonly Step[] = ['check', 'promise', 'child', 'goals'];
 
 /**
  * First-time setup, about a minute: who is holding the device, a quick
- * grown-up check, the child's first name and birth month, what the family
+ * grown-up check, the parent's OK to our privacy promise, the child's first name and birth month, what the family
  * wants from Lullumi, then the device goes to the child to make their
  * character.
  */
@@ -65,6 +66,8 @@ function Setup() {
     birthMonth: saved.birthMonth,
     birthYear: saved.birthYear,
     goals: saved.goals,
+    consentedAt: saved.consentedAt,
+    consentVersion: saved.consentVersion,
   });
 
   const reader = useSuspense(getReaderSettings);
@@ -97,7 +100,21 @@ function Setup() {
         ) : null}
         {step === 'kid' ? <GetAGrownUp onHere={() => setStep('check')} /> : null}
         {step === 'check' ? (
-          <GrownUpCheck onPassed={() => setStep('child')} onBack={() => setStep('who')} />
+          <GrownUpCheck onPassed={() => setStep('promise')} onBack={() => setStep('who')} />
+        ) : null}
+        {step === 'promise' ? (
+          <OurPromise
+            agreed={family.consentVersion === promiseVersion}
+            onBack={() => setStep('check')}
+            onAgree={() => {
+              setFamily({
+                ...family,
+                consentedAt: new Date().toISOString(),
+                consentVersion: promiseVersion,
+              });
+              setStep('child');
+            }}
+          />
         ) : null}
         {step === 'child' ? (
           <AboutChild family={family} onChange={setFamily} onNext={() => setStep('goals')} />
@@ -252,6 +269,117 @@ function GrownUpCheck({
         </Button>
         <Button tone="accent" size="lg" disabled={answer === ''} onPress={check}>
           Check
+        </Button>
+      </Inline>
+    </Stack>
+  );
+}
+
+/** What Lullumi promises a family, each with a tap-for-more note. */
+const promises = [
+  {
+    icon: '📱',
+    text: 'Your child’s name, birthday and character stay on this device.',
+    more: 'We don’t send them to us. You can delete them any time in Parent settings.',
+  },
+  {
+    icon: '🚫',
+    text: 'No ads. No selling. No tracking.',
+    more: 'We never sell your family’s information, and we never use it to train AI.',
+  },
+  {
+    icon: '✉️',
+    text: 'Updates go only to you.',
+    more: 'Reading notes and safety alerts go to your email or phone. Turn them off any time.',
+  },
+  {
+    icon: '🗝️',
+    text: 'You’re in charge.',
+    more: 'See, change or delete what’s saved, or take back this OK, whenever you like.',
+  },
+] as const;
+
+/**
+ * The parent's notice and OK, which kids'-privacy law (COPPA) asks for
+ * before a child's details are kept. Draft wording: a lawyer reviews it
+ * before launch.
+ */
+function OurPromise({
+  agreed,
+  onBack,
+  onAgree,
+}: {
+  readonly agreed: boolean;
+  readonly onBack: () => void;
+  readonly onAgree: () => void;
+}) {
+  const [ticked, setTicked] = useState(agreed);
+  return (
+    <Stack gap="5">
+      <Lumi size={120} />
+      <Stack gap="2">
+        <Heading level="1" size="lg" style={styles.center}>
+          Our promise to your family
+        </Heading>
+        <Text role="body" tone="secondary" style={styles.center}>
+          Before we ask about your child, here’s what we keep and why. Tap any line for more.
+        </Text>
+      </Stack>
+      <Stack gap="3">
+        {promises.map((p) => (
+          <Tooltip.Root key={p.icon}>
+            <Tooltip.Trigger>
+              <Card padding="4" radius="lg">
+                <Inline gap="3" align="center" wrap="nowrap">
+                  <Text role="body" style={styles.goalIcon} accessible={false}>
+                    {p.icon}
+                  </Text>
+                  <Text role="body" style={styles.shrink}>
+                    {p.text}
+                  </Text>
+                  <Text role="body" tone="secondary" accessible={false}>
+                    ⓘ
+                  </Text>
+                </Inline>
+              </Card>
+            </Tooltip.Trigger>
+            <Tooltip.Content>
+              <Text role="bodySm">{p.more}</Text>
+            </Tooltip.Content>
+          </Tooltip.Root>
+        ))}
+      </Stack>
+      <Card
+        interactive="true"
+        padding="4"
+        radius="lg"
+        accessibilityRole="checkbox"
+        {...a11yState({ checked: ticked })}
+        onPress={() => setTicked(!ticked)}
+        style={[styles.agree, ticked && styles.goalOn]}
+      >
+        <Inline gap="3" align="center" wrap="nowrap">
+          <View style={[styles.box, ticked && styles.boxOn]}>
+            <Text
+              role="body"
+              style={[styles.boxTick, !ticked && styles.tickOff]}
+              accessible={false}
+            >
+              ✓
+            </Text>
+          </View>
+          <Text role="body" style={styles.shrink}>
+            I’m this child’s parent or legal guardian, and I agree to Lullumi’s privacy promise and
+            terms.
+          </Text>
+        </Inline>
+      </Card>
+      <Inline gap="3" justify="between" wrap="wrap">
+        <Button variant="soft" tone="neutral" size="lg" onPress={onBack}>
+          Back
+        </Button>
+        <Button tone="accent" size="lg" disabled={!ticked} onPress={onAgree}>
+          I agree
         </Button>
       </Inline>
     </Stack>
@@ -431,5 +559,17 @@ const styles = StyleSheet.create({
   shrink: { flexShrink: 1, flexGrow: 1 },
   tick: { color: brand.honey, fontWeight: '700' },
   tickOff: { opacity: 0 },
+  agree: { borderWidth: 2, borderColor: 'transparent' },
+  box: {
+    width: 28,
+    height: 28,
+    borderRadius: 8,
+    borderWidth: 2,
+    borderColor: brand.honey,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  boxOn: { backgroundColor: brand.honey },
+  boxTick: { color: storybook.ink, fontWeight: '700', lineHeight: 22 },
   pass: { fontSize: 22, lineHeight: 30 },
 });

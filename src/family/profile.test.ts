@@ -52,6 +52,8 @@ describe('FamilyProfile.process', () => {
         birthMonth: 4,
         birthYear: 2021,
         goals: ['fun', 'bedtime'],
+        consentedAt: '2026-12-19T20:00:00.000Z',
+        consentVersion: '2026-12-19',
         done: true,
       }),
     ).toEqual({
@@ -60,6 +62,8 @@ describe('FamilyProfile.process', () => {
       birthMonth: 4,
       birthYear: 2021,
       goals: ['fun', 'bedtime'],
+      consentedAt: '2026-12-19T20:00:00.000Z',
+      consentVersion: '2026-12-19',
       done: true,
     });
   });
@@ -72,6 +76,15 @@ describe('FamilyProfile.process', () => {
         birthYear: 2021.5,
         goals: ['fun', 'nope'] as unknown as FamilyProfile['goals'],
       }),
-    ).toEqual({ id: 'family', name: '', birthMonth: 0, birthYear: 0, goals: ['fun'], done: false });
+    ).toEqual({
+      id: 'family',
+      name: '',
+      birthMonth: 0,
+      birthYear: 0,
+      goals: ['fun'],
+      consentedAt: '',
+      consentVersion: '',
+      done: false,
+    });
   });
 });
