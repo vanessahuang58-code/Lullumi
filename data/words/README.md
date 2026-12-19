@@ -6,15 +6,15 @@
 The grades stack up: a 2nd grader knows every kindergarten, 1st and 2nd grade word. Each word form
 counts as its own word (jump, jumps, jumped, jumping).
 
-| Grade        | New words | Of these: sight words and easy one-syllable words | Total by this grade |
-| ------------ | --------: | ------------------------------------------------: | ------------------: |
-| Kindergarten |     6,683 |                                             2,239 |               6,683 |
-| 1st          |     5,069 |                                               901 |              11,752 |
-| 2nd          |    11,001 |                                                 0 |              22,753 |
-| 3rd          |    12,002 |                                                 0 |              34,755 |
-| 4th          |    13,000 |                                                 0 |              47,755 |
-| 5th          |    14,000 |                                                 0 |              61,755 |
-| 5th, stretch |    36,606 |                                                 0 |              98,361 |
+| Grade        | New words | Of these: sight words and easy one-syllable words | Total by this grade | Total without sight and easy words |
+| ------------ | --------: | ------------------------------------------------: | ------------------: | ---------------------------------: |
+| Kindergarten |     6,683 |                                             2,239 |               6,683 |                              4,444 |
+| 1st          |     6,617 |                                             1,037 |              13,300 |                             10,024 |
+| 2nd          |    11,001 |                                                 0 |              24,301 |                             21,025 |
+| 3rd          |    12,001 |                                                 0 |              36,302 |                             33,026 |
+| 4th          |    13,000 |                                                 0 |              49,302 |                             46,026 |
+| 5th          |    14,000 |                                                 0 |              63,302 |                             60,026 |
+| 5th, stretch |    35,059 |                                                 0 |              98,361 |                             95,085 |
 
 ## Columns
 

@@ -68,10 +68,8 @@ describe('grade words', () => {
     }
   });
 
-  it('has over 10,000 words, sight words included, by the end of 1st grade', () => {
-    expect(rows.filter((row) => row.grade === 'K' || row.grade === '1').length).toBeGreaterThan(
-      10_000,
-    );
+  it('has over 10,000 words by the end of 1st grade, not counting sight or easy words', () => {
+    expect(countedIn('K') + countedIn('1')).toBeGreaterThan(10_000);
   });
 
   it('adds over 10,000 new words in each grade from 2nd to 5th', () => {
