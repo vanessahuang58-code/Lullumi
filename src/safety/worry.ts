@@ -50,13 +50,13 @@ const gifts =
 const thrownInPlay =
   '(?:ball|balls|toy|toys|frisbee|frisbees|pillow|pillows|snowball|snowballs|water balloon|water balloons|beanbag|beanbags)';
 
-/** Games a child is beaten at or bumped in ("beat me at chess", "kicked my leg at soccer"). */
+/** Games a child is beaten at ("beat me at chess"). */
 const games =
   '(?:at|in) (?:a |an |the |our |my )?(?:\\w+ )?(?:race|races|game|games|match|chess|checkers|cards|tag|bee|contest|quiz|monopoly|uno|soccer|football|basketball|baseball|tennis|hide and seek)\\b';
 
 /** Stories a child is scared in ("she scared me in the story"). */
 const stories =
-  '(?:at|in) (?:a |an |the |our |my )?(?:\\w+ )?(?:story|stories|book|books|movie|movies|film|show|cartoon)\\b';
+  '(?:at|in) (?:a |an |the |our |my )?(?:\\w+ )?(?:story|stories|book|books|movie|movies|film|show|cartoon)\\b(?! (?:room|theater|theatre|store|shop|place|house|club))';
 
 /**
  * Play right after "me" ("pushes me on the swing", "shook me awake"), which is
@@ -65,7 +65,7 @@ const stories =
  */
 const play =
   '(?:(?:on|in|into|around|up|down) (?:a |the |my |our )?(?:swing|swings|wagon|stroller|pram|wheelbarrow|sled|sledge|slide)\\b' +
-  `|(?:a |an |some |the |my )(?:\\w+ )?${gifts}\\b|awake|up high|up in the air|into the air|in the air|with a (?:pillow|mask|costume)\\b)`;
+  `|(?:(?:a|an|some) (?:\\w+ )?|the )${gifts}\\b|awake|up high|up in the air|into the air|in the air|with a (?:pillow|mask|costume)\\b)`;
 
 const patterns: readonly RegExp[] = [
   // Anyone hurting the child ("hits me", "abused me").
@@ -76,8 +76,8 @@ const patterns: readonly RegExp[] = [
   new RegExp(
     `\\b${someone} (?:\\w+ ){0,3}${playWords} ${aPerson}\\b(?! (?:${play}|${games}|${stories}))`,
   ),
-  // A person hurting the child's body ("hits my face"), unless it is a game.
-  new RegExp(`\\b${someone} (?:\\w+ ){0,3}${harming} my ${body}\\b(?! ${games})`),
+  // A person hurting the child's body ("hits my face"), even in a game.
+  new RegExp(`\\b${someone} (?:\\w+ ){0,3}${harming} my ${body}\\b`),
   /\bbeat(?:s|ing)? (?:me up|the \w+ out of me)\b/,
   new RegExp(
     `\\b${someone} (?:\\w+ ){0,2}(?:throws|threw|throwing) (?!(?:\\w+ ){0,2}${thrownInPlay} )(?:\\w+ ){0,3}at me\\b`,
@@ -119,8 +119,8 @@ function plain(text: string): string {
     .replace(/[^a-z]+/g, ' ')} `;
 }
 
-/** Marks that may end a sentence, in any script ("hits me. my toys", "hits me… my toys"). */
-const sentenceEnd = /[.!?;:…—–\n\r\u3002\uff01\uff1f]+/u;
+/** Marks that may end a sentence or set words apart ("hits me. my toys", "hits me - my toys"). */
+const sentenceEnd = /(?:[.,!?;:…—–()[\]\n\r\u3002\uff0c\uff01\uff1f]|\s-+\s)+/u;
 
 /**
  * The worrying words in a piece of text, if any, as the patterns read them.
