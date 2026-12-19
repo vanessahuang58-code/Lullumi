@@ -20,25 +20,30 @@ project on this repo. Plain agent sessions follow `AGENTS.md` alone.
 
 - Waits for the person, besides the paths [Autoland](.agents/projects/autoland.md) lists: `.github/workflows/`, `eas.json`, `app.config.ts`, the `scripts` in `package.json` (the deploy runs `export:web`), and `vendor/silk/`.
 
+- Device checks: on an iPhone, any change to native modules or the app config (`app.json`, `app.config.ts`), fonts, the icon or splash screen, gestures and animation, audio (narration), or layout that differs on phones. Other changes are covered by the web checks. Until iPhone work begins, a web change may land before its iPhone check: the PR says the check is pending, and a work queue item holds it.
+
 ## Roles and models
 
 - Coordinator: the project chat session. Worker: a thread, which implements on Opus. Tell the coordinator: `message_coordinator`.
 - Default for advisors and subagents: the strongest model (latest Fable). Exceptions:
   - Haiku: post-push reviews.
-  - Sonnet: simple merge conflicts, the autoland review, and every check (test and lint runs, browser checks, device checks); judge its results yourself.
+  - Sonnet: simple merge conflicts, the autoland review, and every check (test and lint runs, browser checks, device checks); judge what its results mean for the change. For a browser or device check, send Sonnet the change (the PR's head and description), not steps: it picks the steps to try, decides whether each passed, and reports each with what it saw; report its verdicts unchanged. A device check's Sonnet is a Remote Control session (`start_remote_control` with `model: "sonnet"`), since a subagent can't reach the device.
+- Brainstorming with the person (a name, a look): its own thread, on the strongest model at low effort unless the person says otherwise. Nothing goes into code until the person approves a choice in their own words; then the same thread implements it.
 - The coordinator keeps a worker on all ready work ("Follow-ups"), unless the person set a cap or token budget in project memory, for the window they named.
-- Workers rely on the skills (Skill tool) and workflows (Workflow tool) of the factory and user-kit plugins, named `factory:<name>` and `user-kit:<name>`. If one you need is missing, use the fallback the step gives; with none, pause that step. Either way, tell the coordinator, who asks the person to install or update the factory plugin.
+- Workers rely on the skills (Skill tool) and workflows (Workflow tool) of the factory and user-kit plugins, named `factory:<name>` and `user-kit:<name>`. Claude Code disables a plugin whose dependency is missing without saying so in the session, so at the start of every session, coordinator included, confirm both plugins' skills are listed. If either is missing, run `claude plugin list` for the reason and tell the person in your first reply, naming the fix: [Project setup](.agents/projects/setup.md), step 4. Then use the fallback the step gives, or pause that step when there is none.
 
 ## PR lifecycle
 
-1. Branch from `main`. Stack a PR on another only when it needs that PR's unmerged code; then rebase your own branches (`--force-with-lease`) and say "merge #N first". Rebasing applies only to your own stacked branches; update any other PR from its base with a merge commit, because force-pushing a shared branch drops others' commits.
+Every push restarts CI and step 6, so push each finished round of changes together, not each fix.
+
+1. Branch from a freshly fetched `origin/main`. Stack a PR on another only when it needs that PR's unmerged code; then rebase your own branches (`--force-with-lease`) and say "merge #N first". Rebasing applies only to your own stacked branches; update any other PR from its base with a merge commit, because force-pushing a shared branch drops others' commits.
 2. Never push throwaway branches (workers cannot delete remote branches).
-3. Open the PR and watch it right away (`subscribe_pr_activity`). Mark it ready for review once validated.
+3. Open the PR as a draft and watch it right away (`subscribe_pr_activity`). Mark it ready for review once step 7 and the step 6 of its last push are done, so the autoland review sees the code you mean to land.
 4. Address every review comment on the PR. Verify each claim against the code first; push back on the PR when it is wrong. Reply on each thread with the fix or the answer, then resolve it.
 5. Keep the PR mergeable, but act only on a real conflict with its base. Simple conflicts (lockfiles, adjacent edits, generated files): hand to a Sonnet subagent with branch, base and how to validate. Logic conflicts: resolve yourself.
 6. After every push, run workflow `factory:post-push-review` with the Workflow tool, passing `{ range: "<sha before push>..HEAD", goals: "<project goal>", repo: "<checkout path>" }`. The Skill tool lists it too and points to the workflow. Without the Workflow tool or that workflow, run Haiku subagents in parallel to report problems, not fixes, in the code changes (not text written for agents; step 7 covers it) for goals, repo rules, engineering, adversarial, reuse and, where the repository has React, React data flow. Verify each finding against the code before acting on it: these reviewers are often wrong, so a finding is a lead, not a request. Fix real ones, reject the rest with a reason. Do not launch them while the person is actively writing in your thread: subagents can pick up the message and reply in your name.
-7. Once the change is verified correct, run these passes in order. Verify each pass's findings and push the fixes (each push reruns step 6) before calling the PR done.
-   - Skill "simplify", then skill "clean-code". Repeat both after every later push.
+7. Once the change is verified correct, run these passes in order. Verify each pass's findings and push its fixes as one round (each push reruns step 6) before calling the PR done.
+   - Skill "simplify", then skill "clean-code". After every later push, run both again on what that push changed.
    - If the PR adds enough code or branching that a simpler architecture may exist (for example roughly 1k+ changed lines by its diff stat, scripts and data not counted, or review fixes that piled up guards, flags or branches): alongside the previous pass's step 6 (or alone if it pushed nothing), have a Fable subagent load skill "clean-code" and look for architectural simplifications, weighing what will likely stay the same and what might change (over time and space). Run it again only when the pushes since its last run pass that bar on their own.
    - If text written for agents changed (any file or string an agent reads as instructions, not prose for people such as the root README): audit those changes with skill "agent-instructions".
 8. Land your own PR (squash-merge) as [Autoland](.agents/projects/autoland.md) says; read it when every earlier step is done. A worker's PR ends when it merges, not when it is handed over.
@@ -47,7 +52,7 @@ project on this repo. Plain agent sessions follow `AGENTS.md` alone.
 
 - A description states what landing the PR does. Its numbers (test counts, timings, match rates) come from one measurement of the PR's final head against its base. Never report or pool runs made while iterating. Say plainly when a case shows no difference.
 - Visible UI changes include screenshots of it built and served locally as the repository's README describes. Add light and dark versions only when the change looks different between the two (colors, theme tokens, images).
-- PRs that `GOALS.md` says to check on a device are checked there and say what was checked. Other PRs say they did not need it.
+- PRs the "Device checks" value covers are checked on a device and say what was checked. Other PRs say they did not need it.
 
 ## Follow-ups
 
