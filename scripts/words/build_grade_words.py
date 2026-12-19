@@ -63,9 +63,9 @@ BAD_ANYWHERE = (
     'copulat vulv penile prostat cannibal psychot psychos spank harem '
     'mammar maniac embalm autops ovulat'
 ).split()
-# A kept-out word (hand list or LDNOOBW) this long keeps out every word containing it
-# (microbrewery holds brewery), unless
-# hand/kept-in.txt lists that word (carousel holds carouse).
+# A kept-out word (hand list or LDNOOBW) this long keeps out every word that contains it
+# (microbrewery contains brewery), unless hand/kept-in.txt lists that word (carousel
+# contains carouse).
 MIN_FAMILY_PART_LENGTH = 7
 
 # Word starts that make a word unfit for children (porn, pornography); slurs that are also the

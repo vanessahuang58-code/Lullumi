@@ -28593,6 +28593,10 @@ disinfect	3	disinfect
 disinfected	3	disinfect	
 disinfecting	3	disinfect	
 disinfects	3	disinfect	
+dislocate	3	dislocate	
+dislocated	3	dislocate	
+dislocates	3	dislocate	
+dislocating	3	dislocate	
 disloyal	3	disloyal	
 dismiss	3	dismiss	
 dismissed	3	dismiss	
@@ -32547,8 +32551,6 @@ nape	3	nape
 napes	3	nape	
 napoleon	3	napoleon	
 napoleons	3	napoleon	
-narc	3	narc	
-narcs	3	narc	
 narrative	3	narrative	
 narratives	3	narrative	
 narrowest	3	narrowest	
@@ -36513,8 +36515,6 @@ topography	3	topography
 topper	3	topper	
 toppers	3	topper	
 tor	3	tor	
-tormentor	3	tormentor	
-tormentors	3	tormentor	
 torrential	3	torrential	
 torrid	3	torrid	
 tors	3	tor	
@@ -37979,6 +37979,7 @@ angora	4	angora
 angoras	4	angora	
 angstrom	4	angstrom	
 angstroms	4	angstrom	
+anil	4	anil	
 animator	4	animator	
 animators	4	animator	
 animus	4	animus	
@@ -38533,7 +38534,6 @@ beefcakes	4	beefcake
 beefsteak	4	beefsteak	
 beekeeping	4	beekeeping	
 beeline	4	beeline	
-beery	4	beery	
 beetroot	4	beetroot	
 beetroots	4	beetroot	
 beeves	4	beeves	
@@ -38955,6 +38955,7 @@ brents	4	brent
 brevet	4	brevet	
 brevets	4	brevet	
 brevetted	4	brevet	
+bricklaying	4	bricklaying	
 brickwork	4	brickwork	
 brickyard	4	brickyard	
 brickyards	4	brickyard	
@@ -39046,6 +39047,8 @@ bullhorn	4	bullhorn
 bullhorns	4	bullhorn	
 bullring	4	bullring	
 bullseye	4	bullseye	
+bulrush	4	bulrush	
+bulrushes	4	bulrush	
 bulwark	4	bulwark	
 bulwarks	4	bulwark	
 bumpkin	4	bumpkin	
@@ -40884,10 +40887,6 @@ disinterest	4	disinterest
 disinterested	4	disinterest	
 diskette	4	diskette	
 diskettes	4	diskette	
-dislocate	4	dislocate	
-dislocated	4	dislocate	
-dislocates	4	dislocate	
-dislocating	4	dislocate	
 dislocation	4	dislocation	
 dislocations	4	dislocation	
 disloyalty	4	disloyalty	
@@ -41128,11 +41127,8 @@ drowsing	4	drowse
 drub	4	drub	
 drubbed	4	drub	
 drubbing	4	drub	
-druggie	4	druggie	
-druggies	4	druggy	
 druggist	4	druggist	
 druggists	4	druggist	
-druggy	4	druggy	
 drumbeat	4	drumbeat	
 drumbeats	4	drumbeat	
 dryad	4	dryad	
@@ -42252,6 +42248,7 @@ garroting	4	garrote
 garrulous	4	garrulous	
 gars	4	gar	
 garth	4	garth	
+garvey	4	garvey	
 gaslight	4	gaslight	
 gaslights	4	gaslight	
 gassy	4	gassy	
@@ -43556,7 +43553,6 @@ interposing	4	interpose
 interpretive	4	interpretive	
 interrogator	4	interrogator	
 interrogators	4	interrogator	
-intersex	4	intersex	
 intersperse	4	intersperse	
 intersperses	4	intersperse	
 interspersing	4	intersperse	
@@ -43605,6 +43601,10 @@ inures	4	inure
 invariable	4	invariable	
 invective	4	invective	
 invectives	4	invective	
+inveigh	4	inveigh	
+inveighed	4	inveigh	
+inveighing	4	inveigh	
+inveighs	4	inveigh	
 inversely	4	inversely	
 invertebrate	4	invertebrate	
 invertebrates	4	invertebrate	
@@ -45456,6 +45456,7 @@ outboard	4	outboard
 outboards	4	outboard	
 outbuilding	4	outbuilding	
 outbuildings	4	outbuilding	
+outcroppings	4	outcropping	
 outdistance	4	outdistance	
 outdistanced	4	outdistance	
 outdistancing	4	outdistance	
@@ -45931,6 +45932,7 @@ perturbation	4	perturbation
 perturbations	4	perturbation	
 pertussis	4	pertussis	
 perusal	4	perusal	
+pes	4	pes	
 peseta	4	peseta	
 pesetas	4	peseta	
 pessimism	4	pessimism	
@@ -48403,6 +48405,7 @@ spenders	4	spender
 spendthrift	4	spendthrift	
 spendthrifts	4	spendthrift	
 sphagnum	4	sphagnum	
+spicer	4	spicer	
 spiff	4	spiff	
 spiffed	4	spiff	
 spiffing	4	spiff	
@@ -48659,7 +48662,6 @@ straitjacket	4	straitjacket
 straitjacketed	4	straitjacket	
 straitjackets	4	straitjacket	
 strangeness	4	strangeness	
-stranglehold	4	stranglehold	
 strategically	4	strategically	
 strategist	4	strategist	
 strategists	4	strategist	
@@ -49777,6 +49779,7 @@ unhinges	4	unhinge
 unhinging	4	unhinge	
 uniformity	4	uniformity	
 unilaterally	4	unilaterally	
+uninhabited	4	uninhabited	
 uninhibited	4	uninhibited	
 uninitiated	4	uninitiated	
 uninjured	4	uninjured	
@@ -50078,7 +50081,6 @@ vicarages	4	vicarage
 vicariously	4	vicariously	
 viceroy	4	viceroy	
 viceroys	4	viceroy	
-victimization	4	victimization	
 victual	4	victual	
 victuals	4	victual	
 viewership	4	viewership	
@@ -51006,7 +51008,6 @@ anglophile	5	anglophile
 anglophiles	5	anglophile	
 angostura	5	angostura	
 anhydrous	5	anhydrous	
-anil	5	anil	
 aniline	5	aniline	
 anima	5	anima	
 animas	5	anima	
@@ -51167,6 +51168,8 @@ arguer	5	arguer
 arguers	5	arguer	
 argumentation	5	argumentation	
 aridity	5	aridity	
+aril	5	aril	
+arils	5	aril	
 arista	5	arista	
 arithmetical	5	arithmetical	
 armless	5	armless	
@@ -51541,9 +51544,6 @@ baulk	5	baulk
 baulked	5	baulk	
 baulking	5	baulk	
 baulks	5	baulk	
-bawd	5	bawd	
-bawdiness	5	bawdiness	
-bawds	5	bawd	
 bayard	5	bayard	
 bayberry	5	bayberry	
 bazar	5	bazar	
@@ -52012,7 +52012,6 @@ briarwood	5	briarwood
 brickbat	5	brickbat	
 brickbats	5	brickbat	
 brickie	5	brickie	
-bricklaying	5	bricklaying	
 bridgehead	5	bridgehead	
 bridgeheads	5	bridgehead	
 bridgework	5	bridgework	
@@ -52106,8 +52105,6 @@ bullhead	5	bullhead
 bullheaded	5	bullhead	
 bullheads	5	bullhead	
 bullwhip	5	bullwhip	
-bulrush	5	bulrush	
-bulrushes	5	bulrush	
 bumbag	5	bumbag	
 bumbler	5	bumbler	
 bumf	5	bumf	
@@ -55559,7 +55556,6 @@ garlicky	5	garlicky
 garnishee	5	garnishee	
 garnishment	5	garnishment	
 garnishments	5	garnishment	
-garvey	5	garvey	
 gasbag	5	gasbag	
 gasbags	5	gasbag	
 gasholder	5	gasholder	
@@ -56957,10 +56953,6 @@ introversion	5	introversion
 invalidation	5	invalidation	
 invalidity	5	invalidity	
 invariance	5	invariance	
-inveigh	5	inveigh	
-inveighed	5	inveigh	
-inveighing	5	inveigh	
-inveighs	5	inveigh	
 inveigle	5	inveigle	
 inveigled	5	inveigle	
 inventiveness	5	inventiveness	
@@ -57168,6 +57160,8 @@ kaons	5	kaon
 kapok	5	kapok	
 karakul	5	karakul	
 karst	5	karst	
+karyotype	5	karyotype	
+karyotypes	5	karyotype	
 kasha	5	kasha	
 katakana	5	katakana	
 katydid	5	katydid	
@@ -59063,7 +59057,6 @@ oud	5	oud
 oui	5	oui	
 ourself	5	ourself	
 outbox	5	outbox	
-outcroppings	5	outcropping	
 outdoorsy	5	outdoorsy	
 outdrew	5	outdrew	
 outfight	5	outfight	
@@ -59172,7 +59165,6 @@ oversampling	5	oversampling
 oversea	5	oversea	
 oversell	5	oversell	
 overselling	5	oversell	
-oversexed	5	oversexed	
 overshare	5	overshare	
 oversharing	5	overshare	
 overshoes	5	overshoes	
@@ -59338,6 +59330,8 @@ parametric	5	parametric
 paramilitaries	5	paramilitary	
 paramilitary	5	paramilitary	
 parang	5	parang	
+paranoiac	5	paranoiac	
+paranoiacs	5	paranoiac	
 paraphernalia	5	paraphernalia	
 paraplegia	5	paraplegia	
 paratroop	5	paratroop	
@@ -59594,7 +59588,6 @@ persuasiveness	5	persuasiveness
 pertinence	5	pertinence	
 pertinently	5	pertinently	
 pertly	5	pertly	
-pes	5	pes	
 pessaries	5	pessary	
 pessary	5	pessary	
 pestilent	5	pestilent	
@@ -59660,6 +59653,8 @@ phosphorescence	5	phosphorescence
 phosphorescent	5	phosphorescent	
 phosphorous	5	phosphorous	
 phosphorylation	5	phosphorylation	
+photocell	5	photocell	
+photocells	5	photocell	
 photocopiers	5	photocopier	
 photojournalist	5	photojournalist	
 photojournalists	5	photojournalist	
@@ -60649,6 +60644,8 @@ recomposing	5	recompose
 recompute	5	recompute	
 recomputed	5	recompute	
 recondite	5	recondite	
+reconfiguration	5	reconfiguration	
+reconfigurations	5	reconfiguration	
 reconfirm	5	reconfirm	
 reconfirmed	5	reconfirm	
 reconfirming	5	reconfirm	
@@ -61419,6 +61416,8 @@ scintilla	5	scintilla
 scintillation	5	scintillation	
 scintillations	5	scintillation	
 sclera	5	sclera	
+sclerite	5	sclerite	
+sclerites	5	sclerite	
 scoffer	5	scoffer	
 scoffers	5	scoffer	
 scofflaw	5	scofflaw	
@@ -61997,6 +61996,8 @@ solons	5	solon
 solus	5	solus	
 somberly	5	somberly	
 sombre	5	sombre	
+somite	5	somite	
+somites	5	somite	
 sommelier	5	sommelier	
 sommeliers	5	sommelier	
 somnolence	5	somnolence	
@@ -62104,7 +62105,6 @@ spheroid	5	spheroid
 spheroidal	5	spheroidal	
 spheroids	5	spheroid	
 spica	5	spica	
-spicer	5	spicer	
 spiciness	5	spiciness	
 spicule	5	spicule	
 spicules	5	spicule	
@@ -62531,6 +62531,8 @@ sulkily	5	sulkily
 sullenly	5	sullenly	
 sulphate	5	sulphate	
 sulphates	5	sulphate	
+sulphide	5	sulphide	
+sulphides	5	sulphide	
 sulphuric	5	sulphuric	
 sultanate	5	sultanate	
 sultanates	5	sultanate	
@@ -63756,7 +63758,6 @@ unincorporated	5	unincorporated
 uninfected	5	uninfected	
 uninformative	5	uninformative	
 uninhabitable	5	uninhabitable	
-uninhabited	5	uninhabited	
 uninstaller	5	uninstaller	
 unintelligent	5	unintelligent	
 unintelligible	5	unintelligible	
@@ -66122,7 +66123,6 @@ antidisestablishmentarian	5	antidisestablishmentarian	stretch
 antidisestablishmentarianism	5	antidisestablishmentarianism	stretch
 antidotal	5	antidotal	stretch
 antidromic	5	antidromic	stretch
-antidrug	5	antidrug	stretch
 antiestablishment	5	antiestablishment	stretch
 antifascism	5	antifascism	stretch
 antifascist	5	antifascist	stretch
@@ -66584,9 +66584,7 @@ argumentum	5	argumentum	stretch
 aridly	5	aridly	stretch
 aridness	5	aridness	stretch
 arietta	5	arietta	stretch
-aril	5	aril	stretch
 arillode	5	arillode	stretch
-arils	5	aril	stretch
 ariose	5	ariose	stretch
 arioso	5	arioso	stretch
 aristate	5	aristate	stretch
@@ -67412,9 +67410,6 @@ battue	5	battue	stretch
 baudekin	5	baudekin	stretch
 bavardage	5	bavardage	stretch
 bawbee	5	bawbee	stretch
-bawdily	5	bawdily	stretch
-bawdry	5	bawdry	stretch
-bawdyhouse	5	bawdyhouse	stretch
 bawler	5	bawler	stretch
 baywood	5	baywood	stretch
 bdellium	5	bdellium	stretch
@@ -67487,7 +67482,6 @@ beefeater	5	beefeater	stretch
 beefeaters	5	beefeater	stretch
 beefiness	5	beefiness	stretch
 beefwood	5	beefwood	stretch
-beermat	5	beermat	stretch
 beestings	5	beestings	stretch
 beeswing	5	beeswing	stretch
 beezer	5	beezer	stretch
@@ -68353,7 +68347,6 @@ brutalised	5	brutalise	stretch
 brutalising	5	brutalise	stretch
 brutalism	5	brutalism	stretch
 brutalist	5	brutalist	stretch
-brutalization	5	brutalization	stretch
 bruter	5	bruter	stretch
 brutify	5	brutify	stretch
 brutishly	5	brutishly	stretch
@@ -72421,8 +72414,6 @@ desensitization	5	desensitization	stretch
 desensitizer	5	desensitizer	stretch
 desertification	5	desertification	stretch
 deservingly	5	deservingly	stretch
-desex	5	desex	stretch
-desexed	5	desexed	stretch
 desiccative	5	desiccative	stretch
 desiccator	5	desiccator	stretch
 desiderate	5	desiderate	stretch
@@ -80667,8 +80658,6 @@ karyolysis	5	karyolysis	stretch
 karyoplasm	5	karyoplasm	stretch
 karyosome	5	karyosome	stretch
 karyotin	5	karyotin	stretch
-karyotype	5	karyotype	stretch
-karyotypes	5	karyotype	stretch
 kasher	5	kasher	stretch
 katabasis	5	katabasis	stretch
 katabatic	5	katabatic	stretch
@@ -82573,7 +82562,6 @@ meteorologic	5	meteorologic	stretch
 meteorologically	5	meteorologically	stretch
 meterage	5	meterage	stretch
 methacrylate	5	methacrylate	stretch
-methaqualone	5	methaqualone	stretch
 metheglin	5	metheglin	stretch
 methemoglobin	5	methemoglobin	stretch
 methenamine	5	methenamine	stretch
@@ -82583,7 +82571,6 @@ methodicalness	5	methodicalness	stretch
 methodize	5	methodize	stretch
 methodologically	5	methodologically	stretch
 methodologist	5	methodologist	stretch
-methotrexate	5	methotrexate	stretch
 methoxychlor	5	methoxychlor	stretch
 methylal	5	methylal	stretch
 methylamine	5	methylamine	stretch
@@ -83628,10 +83615,8 @@ napiform	5	napiform	stretch
 napless	5	napless	stretch
 narceine	5	narceine	stretch
 narcissistically	5	narcissistically	stretch
-narcoanalysis	5	narcoanalysis	stretch
 narcoma	5	narcoma	stretch
 narcose	5	narcose	stretch
-narcosynthesis	5	narcosynthesis	stretch
 nardoo	5	nardoo	stretch
 narghile	5	narghile	stretch
 narial	5	narial	stretch
@@ -84092,7 +84077,6 @@ nondominant	5	nondominant	stretch
 nondramatic	5	nondramatic	stretch
 nondrinker	5	nondrinker	stretch
 nondriver	5	nondriver	stretch
-nondrug	5	nondrug	stretch
 nondrying	5	nondrying	stretch
 nondurable	5	nondurable	stretch
 noneconomic	5	noneconomic	stretch
@@ -85773,9 +85757,7 @@ paramo	5	paramo	stretch
 paramorph	5	paramorph	stretch
 paramorphism	5	paramorphism	stretch
 paramountcy	5	paramountcy	stretch
-paranoiac	5	paranoiac	stretch
 paranoiacally	5	paranoiacally	stretch
-paranoiacs	5	paranoiac	stretch
 paranoic	5	paranoic	stretch
 paranoically	5	paranoically	stretch
 paranormally	5	paranormally	stretch
@@ -86561,8 +86543,6 @@ photoactive	5	photoactive	stretch
 photoaging	5	photoaging	stretch
 photobathic	5	photobathic	stretch
 photocathode	5	photocathode	stretch
-photocell	5	photocell	stretch
-photocells	5	photocell	stretch
 photochemical	5	photochemical	stretch
 photochemically	5	photochemically	stretch
 photochemistry	5	photochemistry	stretch
@@ -89029,8 +89009,6 @@ recondense	5	recondense	stretch
 reconditeness	5	reconditeness	stretch
 reconduct	5	reconduct	stretch
 reconfigurable	5	reconfigurable	stretch
-reconfiguration	5	reconfiguration	stretch
-reconfigurations	5	reconfiguration	stretch
 reconfirmation	5	reconfirmation	stretch
 reconnection	5	reconnection	stretch
 reconnoiterer	5	reconnoiterer	stretch
@@ -90566,8 +90544,6 @@ sciuroid	5	sciuroid	stretch
 sclaff	5	sclaff	stretch
 scleral	5	scleral	stretch
 sclerenchyma	5	sclerenchyma	stretch
-sclerite	5	sclerite	stretch
-sclerites	5	sclerite	stretch
 scleritis	5	scleritis	stretch
 scleroderma	5	scleroderma	stretch
 sclerodermatous	5	sclerodermatous	stretch
@@ -91064,10 +91040,6 @@ sexagesimal	5	sexagesimal	stretch
 sexcentenary	5	sexcentenary	stretch
 sexdecillion	5	sexdecillion	stretch
 sexennial	5	sexennial	stretch
-sexological	5	sexological	stretch
-sexologist	5	sexologist	stretch
-sexologists	5	sexologist	stretch
-sexology	5	sexology	stretch
 sexpartite	5	sexpartite	stretch
 sextan	5	sextan	stretch
 sextillion	5	sextillion	stretch
@@ -91730,8 +91702,6 @@ somberness	5	somberness	stretch
 sombrely	5	sombrely	stretch
 sombrous	5	sombrous	stretch
 somewise	5	somewise	stretch
-somite	5	somite	stretch
-somites	5	somite	stretch
 somnambulant	5	somnambulant	stretch
 somnambulantly	5	somnambulantly	stretch
 somnambulate	5	somnambulate	stretch
@@ -92864,8 +92834,6 @@ sullenest	5	sullenest	stretch
 sullenness	5	sullenness	stretch
 sulphanilamide	5	sulphanilamide	stretch
 sulphathiazole	5	sulphathiazole	stretch
-sulphide	5	sulphide	stretch
-sulphides	5	sulphide	stretch
 sulphonamide	5	sulphonamide	stretch
 sulphonate	5	sulphonate	stretch
 sulphone	5	sulphone	stretch
@@ -95346,7 +95314,6 @@ underrepresented	5	underrepresented	stretch
 undersealed	5	undersealed	stretch
 undersecretariat	5	undersecretariat	stretch
 underset	5	underset	stretch
-undersexed	5	undersexed	stretch
 undersheriff	5	undersheriff	stretch
 undershrub	5	undershrub	stretch
 undersign	5	undersign	stretch
@@ -96026,8 +95993,6 @@ unsensitive	5	unsensitive	stretch
 unserious	5	unserious	stretch
 unserviceable	5	unserviceable	stretch
 unsettlingly	5	unsettlingly	stretch
-unsex	5	unsex	stretch
-unsexed	5	unsex	stretch
 unshaded	5	unshaded	stretch
 unshakably	5	unshakably	stretch
 unshakeable	5	unshakeable	stretch
