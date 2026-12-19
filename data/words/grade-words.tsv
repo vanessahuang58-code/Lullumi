@@ -11514,6 +11514,7 @@ safeties	1	safety
 safety	1	safety	
 saga	1	saga	
 sagas	1	saga	
+saggy	1	saggy	
 salamander	1	salamander	
 salamanders	1	salamander	
 salesman	1	salesman	
@@ -46244,7 +46245,6 @@ saddlers	4	saddler
 safaris	4	safaris	
 safekeeping	4	safekeeping	
 sagebrush	4	sagebrush	
-saggy	4	saggy	
 sago	4	sago	
 sahib	4	sahib	
 sahibs	4	sahib	
@@ -47268,6 +47268,8 @@ stateless	4	stateless
 stater	4	stater	
 stateroom	4	stateroom	
 staterooms	4	stateroom	
+stationer	4	stationer	
+stationers	4	stationer	
 statistician	4	statistician	
 statisticians	4	statistician	
 statuary	4	statuary	
@@ -57388,6 +57390,8 @@ neurosciences	5	neuroscience
 neurosurgeon	5	neurosurgeon	
 neurosurgeons	5	neurosurgeon	
 neurosurgery	5	neurosurgery	
+neurotransmitter	5	neurotransmitter	
+neurotransmitters	5	neurotransmitter	
 neutralise	5	neutralise	
 neutralised	5	neutralise	
 neutralises	5	neutralise	
@@ -61004,8 +61008,6 @@ stateside	5	stateside
 statesmanlike	5	statesmanlike	
 statesmanship	5	statesmanship	
 statically	5	statically	
-stationer	5	stationer	
-stationers	5	stationer	
 statist	5	statist	
 stator	5	stator	
 stators	5	stator	
@@ -83711,8 +83713,6 @@ neurosurgical	5	neurosurgical	stretch
 neurotically	5	neurotically	stretch
 neuroticism	5	neuroticism	stretch
 neurotomy	5	neurotomy	stretch
-neurotransmitter	5	neurotransmitter	stretch
-neurotransmitters	5	neurotransmitter	stretch
 neurovascular	5	neurovascular	stretch
 neutralisation	5	neutralisation	stretch
 neutraliser	5	neutraliser	stretch
