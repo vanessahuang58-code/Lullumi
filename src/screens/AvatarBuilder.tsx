@@ -5,11 +5,12 @@ import { Stack as Screen, useLocalSearchParams, useRouter } from 'expo-router';
 import { useRef, useState, type ComponentRef } from 'react';
 import { ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 
-import { paper, ribbon, ribbonSize, stageSize } from '@/avatar/art';
+import { companionRibbon, paper, petTabSheet, ribbon, ribbonSize, stageSize } from '@/avatar/art';
 import {
   getAvatarLook,
   saveAvatarLook,
   offeredAccessories,
+  switchCompanion,
   switchKid,
   toggleAccessory,
   type LookValues,
@@ -26,19 +27,30 @@ import {
   hairStyles,
   kidInfo,
   kids,
+  markingsFor,
   patternsFor,
+  petEyeColors,
+  petFurColors,
+  petLayers,
+  petSexes,
+  thingsFor,
   type Garment,
   skinTones,
 } from '@/avatar/options';
+import { OptionGrid } from '@/avatar/OptionGrid';
 import { OptionRow, type Option } from '@/avatar/OptionRow';
 import { Stage } from '@/avatar/Stage';
 import {
   colorOption,
   drawnAccessoryOption,
   drawnPetOption,
+  markingOption,
+  noneOption,
   patternOption,
+  petThingOption,
   sketchOption,
   thumbOption,
+  wordOption,
 } from '@/avatar/swatches';
 import { storybook } from '@/theme/palette';
 import { Loaded } from '@/ui/Loaded';
@@ -47,10 +59,15 @@ import { saveFailedMessage, useSubmit } from '@/ui/useSubmit';
 /** Wider than this, the stage stands beside the choices; narrower, above them. */
 const sideBySide = 760;
 
+/** The builder's pages: the kid's features, their outfit, then their friend. */
+type PageNumber = 0 | 1 | 2;
+const lastPage = 2;
+
 /**
- * "Create Your Avatar": the child builds their character on two pages, their
- * features first, then clothes, accessories and a companion. Every pick shows
- * on the painted kid at once. Done saves it and opens the home page.
+ * "Create Your Avatar": the child builds their character on three pages, their
+ * features first, then clothes and accessories, then picks a companion and
+ * dresses it up. Every pick shows on the stage at once. Done saves it and
+ * opens the home page.
  */
 export function AvatarBuilder() {
   return (
@@ -69,7 +86,7 @@ function Builder() {
   const router = useRouter();
   const first = useLocalSearchParams<{ first?: string }>().first === '1';
   const [look, setLook] = useState<LookValues>(saved);
-  const [page, setPage] = useState<0 | 1>(0);
+  const [page, setPage] = useState<PageNumber>(0);
   const { width, height } = useWindowDimensions();
   const wide = width >= sideBySide;
   const set =
@@ -84,22 +101,38 @@ function Builder() {
   });
 
   const ribbonWidth = Math.min(width - 32, wide ? 520 : 300);
+  const onFriend = page === lastPage;
+  const banner = onFriend ? companionRibbon : { source: ribbon, size: ribbonSize };
   const title = (
     <Image
-      source={ribbon}
-      style={{ width: ribbonWidth, height: (ribbonWidth * ribbonSize.h) / ribbonSize.w }}
+      source={banner.source}
+      style={{ width: ribbonWidth, height: (ribbonWidth * banner.size.h) / banner.size.w }}
       contentFit="contain"
-      accessibilityLabel="Create Your Avatar. Make your story even more magical!"
+      accessibilityLabel={
+        onFriend
+          ? "Customize Your Companion! Create a look that's uniquely yours."
+          : 'Create Your Avatar. Make your story even more magical!'
+      }
     />
   );
   const scroller = useRef<ComponentRef<typeof ScrollView>>(null);
-  const turnTo = (next: 0 | 1) => {
+  const turnTo = (next: PageNumber) => {
     setPage(next);
     scroller.current?.scrollTo({ y: 0, animated: false });
   };
   const pager = <Pager page={page} onPage={turnTo} />;
 
-  const panel = (
+  const panel = onFriend ? (
+    <View style={styles.friendPanel}>
+      <Friend look={look} set={set} setLook={setLook} />
+      <MainButton label="Good Job So Far!" onPress={save} disabled={saving} />
+      {failed ? (
+        <Text role="bodySm" style={styles.failedOnSky}>
+          {saveFailedMessage}
+        </Text>
+      ) : null}
+    </View>
+  ) : (
     <Parchment>
       {page === 0 ? (
         <Features look={look} set={set} setLook={setLook} wide={wide} />
@@ -107,19 +140,11 @@ function Builder() {
         <Outfit look={look} set={set} setLook={setLook} />
       )}
       <View style={styles.buttons}>
-        {page === 1 ? <MainButton label="Back" onPress={() => turnTo(0)} quiet /> : null}
-        <MainButton
-          label={page === 0 ? 'Next' : 'Done!'}
-          onPress={page === 0 ? () => turnTo(1) : save}
-          disabled={saving}
-        />
+        {page > 0 ? (
+          <MainButton label="Back" onPress={() => turnTo((page - 1) as PageNumber)} quiet />
+        ) : null}
+        <MainButton label="Next" onPress={() => turnTo((page + 1) as PageNumber)} />
       </View>
-      {/* The failure belongs to Done, so it shows only beside it. */}
-      {page === 1 && failed ? (
-        <Text role="bodySm" style={styles.failed}>
-          {saveFailedMessage}
-        </Text>
-      ) : null}
     </Parchment>
   );
 
@@ -132,7 +157,12 @@ function Builder() {
           {pager}
         </View>
         <View style={styles.wide}>
-          <Stage look={look} height={Math.max(stageHeight, 420)} maxWidth={stageSize.w} />
+          <Stage
+            look={look}
+            height={Math.max(stageHeight, 420)}
+            maxWidth={stageSize.w}
+            friendOnly={onFriend}
+          />
           <View style={styles.widePanel}>{panel}</View>
         </View>
       </ScrollView>
@@ -144,7 +174,7 @@ function Builder() {
     <View style={styles.narrow}>
       <View style={styles.narrowTop}>
         {title}
-        <Stage look={look} height={stageHeight} maxWidth={width - 24} />
+        <Stage look={look} height={stageHeight} maxWidth={width - 24} friendOnly={onFriend} />
       </View>
       <ScrollView ref={scroller} contentContainerStyle={styles.scroll}>
         {pager}
@@ -234,11 +264,6 @@ function Outfit({ look, set, setLook }: PageProps) {
     const a: Accessory = accessories[i]!;
     return a.thumb ? thumbOption(a.name, a.thumb) : drawnAccessoryOption(a.name, a.frame);
   });
-  const friends: Option[] = companions.map((c) =>
-    'drawn' in c.art
-      ? drawnPetOption(companionLabel(c), c.art.drawn)
-      : thumbOption(companionLabel(c), c.art.thumb),
-  );
   const garmentRows = (
     title: string,
     pattern: Garment,
@@ -287,12 +312,177 @@ function Outfit({ look, set, setLook }: PageProps) {
       />
       <OptionRow
         title="Choose Your Companion"
-        options={friends}
+        options={companionOptions}
         picked={look.companion}
-        onPick={set('companion')}
+        onPick={(i) => setLook((l) => switchCompanion(l, i))}
         size={{ w: 62, h: 54 }}
       />
     </>
+  );
+}
+
+const companionOptions: Option[] = companions.map((c) =>
+  'drawn' in c.art
+    ? drawnPetOption(companionLabel(c), c.art.drawn)
+    : thumbOption(companionLabel(c), c.art.thumb),
+);
+
+/** The dress-up page's tabs, in the order of their icons in the tab sheet. */
+const friendTabs = [
+  'Head Accessory',
+  'Body Accessory',
+  'Color & Pattern',
+  'Style Details',
+] as const;
+type FriendTab = 0 | 1 | 2 | 3;
+
+/**
+ * Page 3, "Customize Your Companion!": the friend picked on page 2, dressed up
+ * at once. Four tabs: a head thing, a body thing, fur colour and markings
+ * (each friend has its own), and girl or boy (girls get eyelashes) and eye
+ * colour. Fur colours also sit along the bottom. Its name stays its own, and
+ * the Moonmoths come as they are.
+ */
+function Friend({ look, set }: PageProps) {
+  const [tab, setTab] = useState<FriendTab>(0);
+  const companion = companions[look.companion];
+  const pet = companion?.pet;
+  if (!companion || !pet) {
+    return (
+      <Parchment>
+        <Text role="bodySm" style={styles.note}>
+          The Moonmoths glow just as they are.
+        </Text>
+      </Parchment>
+    );
+  }
+  const info = petLayers[pet];
+  const fur = petFurColors[look.petFur]?.[1] || info.fur;
+  const cell = { w: 76, h: 66 };
+  const things = (kind: 'head' | 'body') =>
+    thingsFor(look.companion, kind).map((name, i) =>
+      i === 0 ? noneOption() : petThingOption(name, kind),
+    );
+  const grid =
+    tab === 0 ? (
+      <OptionGrid
+        title="Head accessory"
+        options={things('head')}
+        picked={look.petHead}
+        onPick={set('petHead')}
+        cell={cell}
+      />
+    ) : tab === 1 ? (
+      <OptionGrid
+        title="Body accessory"
+        options={things('body')}
+        picked={look.petBody}
+        onPick={set('petBody')}
+        cell={cell}
+      />
+    ) : tab === 2 ? (
+      <OptionGrid
+        title="Markings"
+        options={markingsFor(look.companion).map((name, i) =>
+          i === 0 ? colorOption(name, fur) : markingOption(name, pet, i - 1, fur),
+        )}
+        picked={look.petMarkings}
+        onPick={set('petMarkings')}
+        cell={cell}
+        rows={1}
+      />
+    ) : (
+      <View style={styles.styleTab}>
+        <OptionGrid
+          title="Girl or boy"
+          options={petSexes.map(wordOption)}
+          picked={look.petSex}
+          onPick={set('petSex')}
+          cell={cell}
+          columns={2}
+          rows={1}
+        />
+        {info.eyeColor ? (
+          <OptionRow
+            title="Eye Color"
+            options={petEyeColors.map(([name, color]) => colorOption(name, color || '#3A2620'))}
+            picked={look.petEye}
+            onPick={set('petEye')}
+            size={dot}
+          />
+        ) : null}
+      </View>
+    );
+  return (
+    <View>
+      <View style={styles.tabs} accessibilityRole="tablist">
+        {friendTabs.map((label, i) => (
+          <Pressable
+            key={label}
+            accessibilityRole="tab"
+            accessibilityLabel={label}
+            {...a11yState({ selected: tab === i })}
+            onPress={() => setTab(i as FriendTab)}
+            style={[styles.tab, tab === i && styles.tabOn]}
+          >
+            <TabIcon index={i} />
+            <Text
+              role="label"
+              style={[styles.tabText, tab === i && styles.tabTextOn]}
+              accessible={false}
+            >
+              {label}
+            </Text>
+          </Pressable>
+        ))}
+      </View>
+      <Parchment>
+        <View style={styles.gridBox}>{grid}</View>
+        <View style={styles.swatchBar}>
+          <View style={styles.swatchBox}>
+            <OptionRow
+              title="Fur Color"
+              options={petFurColors.map(([name, color]) =>
+                color ? colorOption(name, color) : thumbOrDrawn(companion, name),
+              )}
+              picked={look.petFur}
+              onPick={set('petFur')}
+              size={{ w: 42, h: 42 }}
+            />
+          </View>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="Markings"
+            onPress={() => setTab(2)}
+            style={styles.pawBox}
+          >
+            <TabIcon index={4} />
+          </Pressable>
+        </View>
+      </Parchment>
+    </View>
+  );
+}
+
+/** The friend's own face, for its natural fur. */
+function thumbOrDrawn(c: (typeof companions)[number], name: string): Option {
+  const face =
+    'drawn' in c.art ? drawnPetOption(name, c.art.drawn) : thumbOption(name, c.art.thumb);
+  return { ...face, round: true };
+}
+
+/** A tab's picture (a hat, a shirt, a paint palette or sparkles), or the paw. */
+function TabIcon({ index }: { readonly index: number }) {
+  const size = 44;
+  return (
+    <View style={{ width: size, height: size, overflow: 'hidden' }}>
+      <Image
+        source={petTabSheet}
+        contentFit="fill"
+        accessible={false}
+        style={{ position: 'absolute', top: -index * size, width: size, height: size * 5 }}
+      />
+    </View>
   );
 }
 
@@ -318,16 +508,31 @@ function Parchment({ children }: { readonly children: React.ReactNode }) {
   );
 }
 
-function Pager({ page, onPage }: { readonly page: 0 | 1; readonly onPage: (page: 0 | 1) => void }) {
+function Pager({
+  page,
+  onPage,
+}: {
+  readonly page: PageNumber;
+  readonly onPage: (page: PageNumber) => void;
+}) {
   return (
     <View style={styles.pager}>
-      <PagerButton label="Previous page" disabled={page === 0} onPress={() => onPage(0)} back />
+      <PagerButton
+        label="Previous page"
+        disabled={page === 0}
+        onPress={() => onPage((page - 1) as PageNumber)}
+        back
+      />
       <View style={styles.pagerLabel}>
         <Text role="label" style={styles.pagerText}>
-          {page + 1} / 2
+          {page + 1} / {lastPage + 1}
         </Text>
       </View>
-      <PagerButton label="Next page" disabled={page === 1} onPress={() => onPage(1)} />
+      <PagerButton
+        label="Next page"
+        disabled={page === lastPage}
+        onPress={() => onPage((page + 1) as PageNumber)}
+      />
     </View>
   );
 }
@@ -448,6 +653,49 @@ const styles = StyleSheet.create({
   },
   dimmed: { opacity: 0.55 },
   failed: { color: storybook.ink, textAlign: 'center', paddingTop: 8 },
+  failedOnSky: { color: storybook.buttonText, textAlign: 'center' },
+  friendPanel: { width: '100%', maxWidth: 560, alignItems: 'center', gap: 16 },
+  tabs: { flexDirection: 'row', gap: 6, paddingHorizontal: 10, marginBottom: -4 },
+  tab: {
+    flex: 1,
+    alignItems: 'center',
+    gap: 2,
+    paddingTop: 8,
+    paddingBottom: 10,
+    borderTopLeftRadius: 18,
+    borderTopRightRadius: 18,
+    borderWidth: 2,
+    borderBottomWidth: 0,
+    borderColor: storybook.edge,
+    backgroundColor: storybook.paper,
+  },
+  tabOn: {
+    backgroundColor: storybook.button,
+    borderColor: storybook.buttonEdge,
+    boxShadow: 'inset 0 0 10px rgba(30, 15, 70, 0.45)',
+  },
+  tabText: { color: storybook.ink, textAlign: 'center', fontSize: 14, lineHeight: 16 },
+  tabTextOn: { color: storybook.buttonText },
+  gridBox: { paddingVertical: 10, minHeight: 170, justifyContent: 'center' },
+  styleTab: { gap: 8 },
+  swatchBar: { flexDirection: 'row', gap: 8, paddingHorizontal: 8, alignItems: 'stretch' },
+  swatchBox: {
+    flex: 1,
+    borderRadius: 14,
+    borderWidth: 2,
+    borderColor: storybook.cellEdge,
+    backgroundColor: storybook.cell,
+  },
+  pawBox: {
+    width: 76,
+    borderRadius: 14,
+    borderWidth: 2,
+    borderColor: storybook.cellEdge,
+    backgroundColor: storybook.cell,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  note: { color: storybook.accent, textAlign: 'center', paddingVertical: 12 },
   pagerLabel: {
     minWidth: 88,
     height: 42,

@@ -9,27 +9,39 @@ import { Hero } from './Hero';
 import type { LookValues } from './look';
 import { companionLabel, companions, kidInfo } from './options';
 
+/** Where the companion sits on the stage (its feet), and how much bigger it shows on its own. */
+const friendSpot = { x: 98, y: 626 };
+const friendZoom = 1.7;
+
 /**
  * The kid and their companion standing on the moonlit pedestal, scaled to
  * fit `height` (and `maxWidth`). A tap on the companion makes it do a trick.
+ * With `friendOnly`, the companion stands alone in the middle, bigger, while
+ * the child dresses it up.
  */
 export function Stage({
   look,
   height,
   maxWidth,
+  friendOnly = false,
 }: {
   readonly look: LookValues;
   readonly height: number;
   readonly maxWidth: number;
+  readonly friendOnly?: boolean;
 }) {
   const still = useReducedMotion();
   const [trick, setTrick] = useState<{ kind: Trick; count: number } | null>(null);
   const scale = Math.min(height / stageSize.h, maxWidth / stageSize.w);
   const place = kidPlace[look.kid];
   const companion = companions[look.companion];
-  const label = `Your character, the ${kidInfo(look.kid).name.toLowerCase()} look${
-    companion ? `, with ${companionLabel(companion)}` : ''
-  }`;
+  const label = friendOnly
+    ? companion
+      ? `Your friend, ${companionLabel(companion)}`
+      : 'Your friend'
+    : `Your character, the ${kidInfo(look.kid).name.toLowerCase()} look${
+        companion ? `, with ${companionLabel(companion)}` : ''
+      }`;
 
   function play() {
     const r = Math.random();
@@ -55,18 +67,34 @@ export function Stage({
             contentFit="cover"
             accessible={false}
           />
+          {friendOnly ? null : (
+            <View
+              style={{
+                position: 'absolute',
+                left: place.x,
+                top: place.y,
+                transformOrigin: 'top left',
+                transform: [{ scale: place.scale }],
+              }}
+            >
+              <Hero look={look} still={still} />
+            </View>
+          )}
           <View
-            style={{
-              position: 'absolute',
-              left: place.x,
-              top: place.y,
-              transformOrigin: 'top left',
-              transform: [{ scale: place.scale }],
-            }}
+            style={[
+              StyleSheet.absoluteFill,
+              friendOnly && {
+                transformOrigin: `${friendSpot.x}px ${friendSpot.y}px`,
+                transform: [
+                  { translateX: stageSize.w / 2 - friendSpot.x },
+                  { translateY: -14 },
+                  { scale: friendZoom },
+                ],
+              },
+            ]}
           >
-            <Hero look={look} still={still} />
+            <Companion look={look} still={still} trick={trick} />
           </View>
-          <Companion index={look.companion} still={still} trick={trick} />
         </View>
       </View>
       {companion ? (
@@ -74,15 +102,26 @@ export function Stage({
           onPress={play}
           accessibilityRole="button"
           accessibilityLabel={`Play with ${companionLabel(companion)}`}
-          // The bottom-left corner of the stage, where every companion sits.
-          style={{
-            position: 'absolute',
-            left: 0,
-            top: 380 * scale,
-            width: 200 * scale,
-            height: 250 * scale,
-            borderRadius: 40 * scale,
-          }}
+          // Where the companion sits: the bottom-left corner, or the middle on its own.
+          style={
+            friendOnly
+              ? {
+                  position: 'absolute',
+                  left: (stageSize.w / 2 - 190) * scale,
+                  top: 150 * scale,
+                  width: 380 * scale,
+                  height: 470 * scale,
+                  borderRadius: 40 * scale,
+                }
+              : {
+                  position: 'absolute',
+                  left: 0,
+                  top: 380 * scale,
+                  width: 200 * scale,
+                  height: 250 * scale,
+                  borderRadius: 40 * scale,
+                }
+          }
         />
       ) : null}
     </View>
