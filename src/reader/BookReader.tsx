@@ -26,7 +26,7 @@ import {
 import type { ReadingLevel } from '@/stories/starter/types';
 import { themes } from '@/theme/themes';
 import { say } from '@/reading/speech';
-import { getWordBank, meetWords, saveWordBank, toggleWord } from '@/reading/wordBank';
+import { getWordBank, meetSavedWords, toggleSavedWord } from '@/reading/wordBank';
 import { Page } from '@/ui/Page';
 
 import type { Book } from './books';
@@ -38,6 +38,7 @@ import { ReadingHelpSettings } from './ReadingHelpSettings';
 import {
   getBookmark,
   getReaderSettings,
+  pageWaits,
   saveBookmark,
   saveReaderSettings,
   type ReaderSettingsValues,
@@ -163,7 +164,7 @@ function BookFlow({ book, night }: { readonly book: Book; readonly night: boolea
   function waitsForReading(at: number): boolean {
     const step = shown[at];
     if (step?.kind !== 'page' || !readAloudHere || readSteps.has(at)) return false;
-    return hero.readAloud === 'every' || step.page % 3 === 1;
+    return pageWaits(hero.readAloud, step.page);
   }
 
   /** Turns to a step, unless the page showing waits to be read first: then it's the child's turn. */
@@ -172,21 +173,20 @@ function BookFlow({ book, night }: { readonly book: Book; readonly night: boolea
       setTurning(true);
       return;
     }
-    if (target > current) meetSavedWords(current);
+    if (target > current) meetWordStars(current);
     goTo(target);
   }
 
   /** Counts the child's word stars on a page they read, once per page each reading. */
-  function meetSavedWords(at: number) {
+  function meetWordStars(at: number) {
     const step = shown[at];
     if (step?.kind !== 'page' || metSteps.has(at)) return;
     setMetSteps(new Set(metSteps).add(at));
-    const words = meetWords(bank.words, pageWords(step.page));
-    if (words !== bank.words) void ctrl.fetch(saveWordBank, words);
+    if (bank.words.length > 0) void ctrl.fetch(meetSavedWords, pageWords(step.page));
   }
 
   function readIt() {
-    meetSavedWords(current);
+    meetWordStars(current);
     setReadSteps(new Set(readSteps).add(current));
     setTurning(false);
     if (next !== undefined) goTo(next);
@@ -316,7 +316,7 @@ function BookFlow({ book, night }: { readonly book: Book; readonly night: boolea
       <WordCard
         word={helpWord}
         saved={savedWords.has(helpWord)}
-        onToggleSave={() => void ctrl.fetch(saveWordBank, toggleWord(bank.words, helpWord))}
+        onToggleSave={() => void ctrl.fetch(toggleSavedWord, helpWord)}
         onClose={() => setHelpWord('')}
       />
       {turning && currentText !== undefined ? (

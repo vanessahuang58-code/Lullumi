@@ -9,6 +9,11 @@ import { loadSaved, save } from '@/storage/device';
 export const readAloudOften = ['off', 'some', 'every'] as const;
 export type ReadAloudOften = (typeof readAloudOften)[number];
 
+/** Whether a page (counted from 0) waits to be read aloud: "Sometimes" is every third page. */
+export function pageWaits(often: ReadAloudOften, page: number): boolean {
+  return often === 'every' || (often === 'some' && page % 3 === 1);
+}
+
 /** What the child reads aloud at a read-aloud turn: the page's trickiest word, or the whole page. */
 export const readAloudWhat = ['word', 'page'] as const;
 export type ReadAloudWhat = (typeof readAloudWhat)[number];

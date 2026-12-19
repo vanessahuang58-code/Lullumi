@@ -3,16 +3,9 @@
  * speech recognizer, which comes with the iPhone work. Until then the reader
  * uses a grown-up's "We read it!" tap.
  */
+import { deafListener, type Hearing, type Listener, type ListenHandlers } from './listenTypes';
 
-/** Whether this device can listen: now, after a one-time download, or not at all. */
-export type Hearing = 'ready' | 'needs-download' | 'unavailable';
-
-export interface ListenHandlers {
-  /** Everything heard so far, updated as the child reads. */
-  readonly onHeard: (transcript: string) => void;
-  /** Listening stopped: the child paused, `stop` was called, or it failed. */
-  readonly onEnd: (failed: boolean) => void;
-}
+export type { Hearing, Listener, ListenHandlers } from './listenTypes';
 
 export async function hearingSupport(): Promise<Hearing> {
   return 'unavailable';
@@ -22,14 +15,7 @@ export async function prepareHearing(): Promise<boolean> {
   return false;
 }
 
-/** A listener that is running: `stop` ends it and reports, `cancel` ends it silently. */
-export interface Listener {
-  readonly stop: () => void;
-  readonly cancel: () => void;
-}
-
 /** Starts listening. `onEnd` always comes later, never during this call. */
 export function listen({ onEnd }: ListenHandlers): Listener {
-  queueMicrotask(() => onEnd(true));
-  return { stop: () => {}, cancel: () => {} };
+  return deafListener(onEnd);
 }

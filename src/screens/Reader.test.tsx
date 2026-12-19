@@ -98,6 +98,7 @@ describe('Reader', () => {
     ).toBeTruthy();
   });
 
+  // Turns many pages, each a run of tappable words, so it needs longer than the default on CI.
   it('saves the place at bedtime and offers it next time', async () => {
     renderReader('night-the-stars-fell-down');
     await openAs('Arya');
@@ -115,7 +116,7 @@ describe('Reader', () => {
     renderReader('night-the-stars-fell-down');
     fireEvent.click(await screen.findByRole('button', { name: /Keep reading/ }));
     expect(await screen.findByText(words(/The giant smiles/))).toBeTruthy();
-  });
+  }, 20_000);
 
   it('says a tapped word and shows its sound parts and meaning', async () => {
     renderReader('collected-clouds');
