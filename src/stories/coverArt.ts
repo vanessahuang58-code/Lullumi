@@ -261,6 +261,7 @@ import coverFogartyPuffertonIsTheBiggestFishOnTheReef from '@/assets/covers/foga
 import coverForestThatForgotToGlow from '@/assets/covers/forest-that-forgot-to-glow.webp';
 import coverFoxCubWhoFollowedTheMoon from '@/assets/covers/fox-cub-who-followed-the-moon.webp';
 import coverFreezeDanceAtTheZoo from '@/assets/covers/freeze-dance-at-the-zoo.webp';
+import coverFridaKahloPaintsHerself from '@/assets/covers/frida-kahlo-paints-herself.webp';
 import coverFridgeThatSnowed from '@/assets/covers/fridge-that-snowed.webp';
 import coverFriendlyYetiOfFrostyPeak from '@/assets/covers/friendly-yeti-of-frosty-peak.webp';
 import coverFritziFlickertailFoundItFirst from '@/assets/covers/fritzi-flickertail-found-it-first.webp';
@@ -355,6 +356,7 @@ import coverHippoAndTheGreenFrogFeeling from '@/assets/covers/hippo-and-the-gree
 import coverHippoWhoDancedDifferently from '@/assets/covers/hippo-who-danced-differently.webp';
 import coverHissopCoilworthySaysLeaveThatKnotAlone from '@/assets/covers/hissop-coilworthy-says-leave-that-knot-alone.webp';
 import coverHobnellaFlapdoodleCantSeeAThing from '@/assets/covers/hobnella-flapdoodle-cant-see-a-thing.webp';
+import coverHokusaiAndTheGreatWave from '@/assets/covers/hokusai-and-the-great-wave.webp';
 import coverHolbrookRootworthyHasNeverBentOnce from '@/assets/covers/holbrook-rootworthy-has-never-bent-once.webp';
 import coverHoliColorCloud from '@/assets/covers/holi-color-cloud.webp';
 import coverHoneyHollypotAndCaptainFishfingerSwapEveryDay from '@/assets/covers/honey-hollypot-and-captain-fishfinger-swap-every-day.webp';
@@ -538,6 +540,7 @@ import coverMarshmallowsInTheCocoaSea from '@/assets/covers/marshmallows-in-the-
 import coverMartinLutherKingAndTheBigDream from '@/assets/covers/martin-luther-king-and-the-big-dream.webp';
 import coverMaryAnningAndTheFossilBeach from '@/assets/covers/mary-anning-and-the-fossil-beach.webp';
 import coverMarzipanSwishwhiskerIsALadyNow from '@/assets/covers/marzipan-swishwhisker-is-a-lady-now.webp';
+import coverMatissePaintsWithScissors from '@/assets/covers/matisse-paints-with-scissors.webp';
 import coverMavisTinpocketWearsEverybodysFeathers from '@/assets/covers/mavis-tinpocket-wears-everybodys-feathers.webp';
 import coverMayorGloomwaterComplainsAboutTheSun from '@/assets/covers/mayor-gloomwater-complains-about-the-sun.webp';
 import coverMayorThimblebyHasAVeryGoodPlan from '@/assets/covers/mayor-thimbleby-has-a-very-good-plan.webp';
@@ -966,6 +969,7 @@ import coverUpsideDownDay from '@/assets/covers/upside-down-day.webp';
 import coverUranusNeptuneAndLittlePluto from '@/assets/covers/uranus-neptune-and-little-pluto.webp';
 import coverVacuumThatAteTheLivingRoom from '@/assets/covers/vacuum-that-ate-the-living-room.webp';
 import coverValentinoFanfareWouldLikeANewVoice from '@/assets/covers/valentino-fanfare-would-like-a-new-voice.webp';
+import coverVanGoghAndTheStarryNight from '@/assets/covers/van-gogh-and-the-starry-night.webp';
 import coverVashtiRollawayAndTheLazyTreasure from '@/assets/covers/vashti-rollaway-and-the-lazy-treasure.webp';
 import coverVegetablesWroteAComplaint from '@/assets/covers/vegetables-wrote-a-complaint.webp';
 import coverVeryPoliteVolcano from '@/assets/covers/very-polite-volcano.webp';
@@ -1313,6 +1317,7 @@ export const coverArt: Readonly<Record<string, number>> = {
   'forest-that-forgot-to-glow': coverForestThatForgotToGlow,
   'fox-cub-who-followed-the-moon': coverFoxCubWhoFollowedTheMoon,
   'freeze-dance-at-the-zoo': coverFreezeDanceAtTheZoo,
+  'frida-kahlo-paints-herself': coverFridaKahloPaintsHerself,
   'fridge-that-snowed': coverFridgeThatSnowed,
   'friendly-yeti-of-frosty-peak': coverFriendlyYetiOfFrostyPeak,
   'fritzi-flickertail-found-it-first': coverFritziFlickertailFoundItFirst,
@@ -1409,6 +1414,7 @@ export const coverArt: Readonly<Record<string, number>> = {
   'hippo-who-danced-differently': coverHippoWhoDancedDifferently,
   'hissop-coilworthy-says-leave-that-knot-alone': coverHissopCoilworthySaysLeaveThatKnotAlone,
   'hobnella-flapdoodle-cant-see-a-thing': coverHobnellaFlapdoodleCantSeeAThing,
+  'hokusai-and-the-great-wave': coverHokusaiAndTheGreatWave,
   'holbrook-rootworthy-has-never-bent-once': coverHolbrookRootworthyHasNeverBentOnce,
   'holi-color-cloud': coverHoliColorCloud,
   'honey-hollypot-and-captain-fishfinger-swap-every-day':
@@ -1600,6 +1606,7 @@ export const coverArt: Readonly<Record<string, number>> = {
   'martin-luther-king-and-the-big-dream': coverMartinLutherKingAndTheBigDream,
   'mary-anning-and-the-fossil-beach': coverMaryAnningAndTheFossilBeach,
   'marzipan-swishwhisker-is-a-lady-now': coverMarzipanSwishwhiskerIsALadyNow,
+  'matisse-paints-with-scissors': coverMatissePaintsWithScissors,
   'mavis-tinpocket-wears-everybodys-feathers': coverMavisTinpocketWearsEverybodysFeathers,
   'mayor-gloomwater-complains-about-the-sun': coverMayorGloomwaterComplainsAboutTheSun,
   'mayor-thimbleby-has-a-very-good-plan': coverMayorThimblebyHasAVeryGoodPlan,
@@ -2035,6 +2042,7 @@ export const coverArt: Readonly<Record<string, number>> = {
   'uranus-neptune-and-little-pluto': coverUranusNeptuneAndLittlePluto,
   'vacuum-that-ate-the-living-room': coverVacuumThatAteTheLivingRoom,
   'valentino-fanfare-would-like-a-new-voice': coverValentinoFanfareWouldLikeANewVoice,
+  'van-gogh-and-the-starry-night': coverVanGoghAndTheStarryNight,
   'vashti-rollaway-and-the-lazy-treasure': coverVashtiRollawayAndTheLazyTreasure,
   'vegetables-wrote-a-complaint': coverVegetablesWroteAComplaint,
   'very-polite-volcano': coverVeryPoliteVolcano,

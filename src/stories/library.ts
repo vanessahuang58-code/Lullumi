@@ -6434,6 +6434,46 @@ export const library: readonly LibraryEntry[] = [
     load: (): Pages => import('./starter/learning-nook/instruments-around-the-world'),
   },
   {
+    id: 'van-gogh-and-the-starry-night',
+    title: 'Van Gogh and the Starry Night',
+    mood: 'daytime',
+    genre: 'learnArtists',
+    blurb:
+      'Nova the cat needs her own quiet space, so she and {name} meet a painter who loved quiet fields and big skies: Vincent van Gogh, who practised every day, found bright colours in sunny France, painted sunflowers for a friend, wrote to his brother Theo and swirled the stars in The Starry Night.',
+    pages: 10,
+    load: (): Pages => import('./starter/learning-nook/van-gogh-and-the-starry-night'),
+  },
+  {
+    id: 'frida-kahlo-paints-herself',
+    title: 'Frida Kahlo Paints Herself',
+    mood: 'daytime',
+    genre: 'learnArtists',
+    blurb:
+      'Braille the axolotl finds reading hard and does it her own way, so she and {name} meet Frida Kahlo, who found her own way to paint: the bright Blue House in Mexico, a mirror above her bed, self-portraits with flowers in her hair, monkeys and parrots, and a painting that went all the way to Paris.',
+    pages: 10,
+    load: (): Pages => import('./starter/learning-nook/frida-kahlo-paints-herself'),
+  },
+  {
+    id: 'hokusai-and-the-great-wave',
+    title: 'Hokusai and the Great Wave',
+    mood: 'daytime',
+    genre: 'learnArtists',
+    blurb:
+      'Mochi the panda likes to draw quietly on her own, so she and {name} meet Hokusai, a Japanese artist who drew every day of his long life: carving woodblocks, printing pictures of snowy Mount Fuji, and making The Great Wave, with its claw-like foam, three little boats and a brand-new blue.',
+    pages: 10,
+    load: (): Pages => import('./starter/learning-nook/hokusai-and-the-great-wave'),
+  },
+  {
+    id: 'matisse-paints-with-scissors',
+    title: 'Matisse Paints with Scissors',
+    mood: 'daytime',
+    genre: 'learnArtists',
+    blurb:
+      'Bramble the hedgehog worries about mistakes, so she and {name} meet Henri Matisse, who started painting in bed, used wild colours that made people call him a wild beast, and, when standing to paint got too hard, picked up scissors and cut out stars, leaves, swimmers and a giant snail.',
+    pages: 10,
+    load: (): Pages => import('./starter/learning-nook/matisse-paints-with-scissors'),
+  },
+  {
     id: 'cinderella',
     title: 'Cinderella and the Starlight Ball',
     mood: 'bedtime',

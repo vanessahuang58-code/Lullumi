@@ -357,4 +357,46 @@ export const learningNookSpecs = {
     ],
     props: ['notes', 'stars'],
   },
+  'van-gogh-and-the-starry-night': {
+    sky: 'deepnight',
+    ground: 'hills',
+    moon: [460, 130, 42],
+    subjects: [
+      friend('nova', 300, 470, 1.0, { mouth: 'smile' }),
+      S('flower', 470, 630, 0.45),
+      kid(120, 620, 0.44, { pose: 'point' }),
+    ],
+    props: ['stars', 'stardust'],
+  },
+  'frida-kahlo-paints-herself': {
+    sky: 'sunny',
+    ground: 'garden',
+    subjects: [
+      friend('braille', 300, 470, 1.0, { mouth: 'smile' }),
+      S('frame', 470, 560, 0.5),
+      kid(120, 620, 0.44, { pose: 'wave' }),
+    ],
+    props: ['petals'],
+  },
+  'hokusai-and-the-great-wave': {
+    sky: 'dawn',
+    ground: 'beach',
+    subjects: [
+      friend('mochi', 300, 470, 1.0, { mouth: 'smile' }),
+      S('boat', 470, 540, 0.45),
+      kid(120, 600, 0.42, { pose: 'point' }),
+    ],
+    props: ['bubbles'],
+  },
+  'matisse-paints-with-scissors': {
+    sky: 'day',
+    ground: 'meadow',
+    subjects: [
+      friend('bramble', 300, 480, 1.0, { mouth: 'smile' }),
+      S('star', 470, 300, 0.5),
+      S('leaf', 130, 300, 0.45),
+      kid(470, 630, 0.42, { pose: 'up' }),
+    ],
+    props: ['confetti'],
+  },
 };

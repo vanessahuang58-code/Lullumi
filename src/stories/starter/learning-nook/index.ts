@@ -4,12 +4,15 @@ import coralReefsAndSeaTurtles from './coral-reefs-and-sea-turtles';
 import dinosaursThatBecameBirds from './dinosaurs-that-became-birds';
 import drumsOfWestAfrica from './drums-of-west-africa';
 import earthOurBlueHome from './earth-our-blue-home';
+import fridaKahloPaintsHerself from './frida-kahlo-paints-herself';
 import fromTheWheelToTheBicycle from './from-the-wheel-to-the-bicycle';
 import glowingCreaturesOfTheDeepSea from './glowing-creatures-of-the-deep-sea';
+import hokusaiAndTheGreatWave from './hokusai-and-the-great-wave';
 import instrumentsAroundTheWorld from './instruments-around-the-world';
 import jupiterTheGiantPlanet from './jupiter-the-giant-planet';
 import marsTheRedPlanet from './mars-the-red-planet';
 import maryAnningAndTheFossilBeach from './mary-anning-and-the-fossil-beach';
+import matissePaintsWithScissors from './matisse-paints-with-scissors';
 import mercuryAndVenusTheHotNeighbours from './mercury-and-venus-the-hot-neighbours';
 import myBusyBrain from './my-busy-brain';
 import myFiveSenses from './my-five-senses';
@@ -31,6 +34,7 @@ import theWrightBrothersFirstFlight from './the-wright-brothers-first-flight';
 import thunderAndLightning from './thunder-and-lightning';
 import tyrannosaurusRexTheTyrantLizardKing from './tyrannosaurus-rex-the-tyrant-lizard-king';
 import uranusNeptuneAndLittlePluto from './uranus-neptune-and-little-pluto';
+import vanGoghAndTheStarryNight from './van-gogh-and-the-starry-night';
 import whalesTheGiantsOfTheSea from './whales-the-giants-of-the-sea';
 import whereRainComesFrom from './where-rain-comes-from';
 
@@ -81,4 +85,9 @@ export const learningNookBooks: readonly StarterStory[] = [
   theSteelpanOfTrinidad,
   sitarAndTablaOfIndia,
   instrumentsAroundTheWorld,
+  // Famous Artists.
+  vanGoghAndTheStarryNight,
+  fridaKahloPaintsHerself,
+  hokusaiAndTheGreatWave,
+  matissePaintsWithScissors,
 ];
