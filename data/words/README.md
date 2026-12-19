@@ -1,6 +1,6 @@
 # Grade-level words
 
-`grade-words.tsv` lists 97,622 kid-safe English words by school grade, from kindergarten (`K`) to
+`grade-words.tsv` lists 97,593 kid-safe English words by school grade, from kindergarten (`K`) to
 5th grade (`5`). A test uses it to check that every book's words fit the grade that reads it.
 
 The grades stack up: a 2nd grader knows every kindergarten, 1st and 2nd grade word. Each word form
@@ -11,10 +11,10 @@ counts as its own word (jump, jumps, jumped, jumping).
 | Kindergarten |     6,466 |                                             2,870 |               6,466 |                              3,596 |
 | 1st          |     8,092 |                                             1,317 |              14,558 |                             10,371 |
 | 2nd          |    11,019 |                                                 0 |              25,577 |                             21,390 |
-| 3rd          |    12,000 |                                                 0 |              37,577 |                             33,390 |
-| 4th          |    13,000 |                                                 0 |              50,577 |                             46,390 |
-| 5th          |    14,000 |                                                 0 |              64,577 |                             60,390 |
-| 5th, stretch |    33,045 |                                                 0 |              97,622 |                             93,435 |
+| 3rd          |    12,002 |                                                 0 |              37,579 |                             33,392 |
+| 4th          |    13,000 |                                                 0 |              50,579 |                             46,392 |
+| 5th          |    14,000 |                                                 0 |              64,579 |                             60,392 |
+| 5th, stretch |    33,014 |                                                 0 |              97,593 |                             93,406 |
 
 ## Columns
 
@@ -46,7 +46,8 @@ counts as its own word (jump, jumps, jumped, jumping).
   starting with `porn`, for example), and a kept-out word of 7 or more letters
   also keeps out every word that contains it (abductor, microbrewery) unless `hand/kept-in.txt` lists
   that word (carousel contains carouse). Everyday words with a gentle meaning stay in: sedate
-  (calm), brewer, distill. Grades 2 to 5 were checked by these lists and by searches for
+  (calm), brewer, distill, and words common in children's books such as brutally,
+  stupidity, deathly and bong (a bell's sound). Grades 2 to 5 were checked by these lists and by searches for
   grown-up topics, not read word by word, so a few odd words may still be in them. Checking each story's
   own text against a blocked-words list is separate work, not built yet.
 
