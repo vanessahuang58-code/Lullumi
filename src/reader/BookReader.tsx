@@ -84,7 +84,6 @@ function BookFlow({ book, night }: { readonly book: Book; readonly night: boolea
   const [readSteps, setReadSteps] = useState<ReadonlySet<number>>(() => new Set());
   /** Whether the child's read-aloud turn for the page showing is open. */
   const [turning, setTurning] = useState(false);
-  /** The word whose card is open; empty for none. */
   /** The word whose card is open: its plain form, and as printed for the voice. */
   const [help, setHelp] = useState({ word: '', spoken: '' });
   /** Steps whose page already counted toward the child's word stars this reading. */

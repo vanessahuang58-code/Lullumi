@@ -7,6 +7,11 @@ describe('trickiestWord', () => {
     expect(trickiestWord('Zoë-Anne sees sparkling raindrops.', 'Zoë-Anne')).toBe('sparkling');
   });
 
+  it('skips every part of the name, unless the page is only the name', () => {
+    expect(trickiestWord('Kate saw a lantern.', 'Mary-Kate')).toBe('lantern');
+    expect(trickiestWord('Mary Ann!', 'Mary Ann')).toBe('mary');
+  });
+
   it('falls back to the longest word when none is new', () => {
     expect(trickiestWord('Zzyzx and the qwerty.', 'Arya')).toBe('qwerty');
   });

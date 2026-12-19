@@ -296,9 +296,12 @@ function glowing(printed: readonly { readonly word: string }[], heard: readonly 
 
 /** The word on a page most worth practising: the longest new word, else the longest word. */
 export function trickiestWord(text: string, name: string): string {
-  const words = tokens(text)
+  const all = tokens(text)
     .map((token) => token.word)
-    .filter((word) => word && !isNameWord(word, name));
+    .filter(Boolean);
+  // A page that is only the child's name still has a word to read: the name.
+  const notName = all.filter((word) => !isNameWord(word, name));
+  const words = notName.length > 0 ? notName : all;
   const fresh = words.filter(isNewWord);
   const pool = fresh.length > 0 ? fresh : words;
   return pool.reduce((best, word) => (word.length > best.length ? word : best), pool[0] ?? text);
