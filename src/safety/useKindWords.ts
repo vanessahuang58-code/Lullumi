@@ -92,7 +92,11 @@ export function useKindWords({
     }
     // Typing again after a worry: the kind note has been read.
     if (!finished && worry !== undefined && typed.shown) setWorry(undefined);
-    const found = finished && listen && worry === undefined ? findWorry(typed.heard) : undefined;
+    // Both: a blocked word heard inside a worry ("hits damn me") can hide it.
+    const found =
+      finished && listen && worry === undefined
+        ? (findWorry(typed.heard) ?? findWorry(typed.shown))
+        : undefined;
     if (found) {
       setWorry(found);
       void ctrl.fetch(noteSafety, { kind: 'worry', place, said: typed.heard, words: [found] });

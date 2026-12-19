@@ -1,7 +1,7 @@
 import { useController, useSuspense } from '@data-client/react';
 import { Button, Card, Heading, Inline, Input, Stack, Text, Tooltip } from '@reactive/silk-native';
 import { Link, Stack as Screen } from 'expo-router';
-import { Suspense, useState } from 'react';
+import { Suspense, useEffect, useState } from 'react';
 import { StyleSheet } from 'react-native';
 
 import {
@@ -19,6 +19,8 @@ import { useHydrated } from '@/ui/useHydrated';
 import { Waiting } from '@/ui/Waiting';
 
 const opening = 'Opening the grown-ups area…';
+/** How long the second tap that clears the notes may wait. */
+const confirmMs = 4000;
 
 /**
  * The grown-ups area: safety notes from the story maker, behind a quick
@@ -119,13 +121,21 @@ function SafetyNotes() {
   const log = useSuspense(getSafetyLog);
   const unseen = unseenNotes(log).length;
   const anyWorry = log.notes.some((note) => note.kind === 'worry');
-  // Clearing can't be undone, so it asks for a second tap.
+  // Clearing can't be undone, so it asks for a second tap within a few seconds.
   const [clearing, setClearing] = useState(false);
+  useEffect(() => {
+    if (!clearing) return;
+    const timer = setTimeout(() => setClearing(false), confirmMs);
+    return () => clearTimeout(timer);
+  }, [clearing]);
 
   function clear() {
-    if (!clearing) return setClearing(true);
-    setClearing(false);
-    void ctrl.fetch(clearSafetyNotes);
+    if (clearing) {
+      setClearing(false);
+      void ctrl.fetch(clearSafetyNotes);
+    } else {
+      setClearing(true);
+    }
   }
 
   return (

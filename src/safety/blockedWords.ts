@@ -47,13 +47,32 @@ const namesOnTheList: ReadonlySet<string> = new Set(
   'brandy dick dickie dicky fanny gun gunner gypsy hymie lolita mick virginia'.split(' '),
 );
 
+/** The rudest starts of a word, which no name begins with ("Shitface"). */
+const rudeNameStarts = [
+  'fuck',
+  'shit',
+  'cunt',
+  'bitch',
+  'whore',
+  'cocksuck',
+  'dickhead',
+  'nigg',
+  'slut',
+  'pussy',
+  'porn',
+  'asshole',
+  'wank',
+  'twat',
+];
+
 /**
- * Whether a word in a name must go: only a whole blocked word that isn't
- * also a first name. Rude parts are not looked for, so names such as Harshit
- * or Analise stay.
+ * Whether a word in a name must go: a whole blocked word that isn't also a
+ * first name, or a word that starts with one of the rudest words. Rude parts
+ * inside a word are not looked for, so names such as Harshit or Analise stay.
  */
 function isBlockedInName(word: string): boolean {
-  return blocked.has(word) && !namesOnTheList.has(word);
+  if (namesOnTheList.has(word)) return false;
+  return blocked.has(word) || rudeNameStarts.some((start) => word.startsWith(start));
 }
 
 interface Word {
@@ -130,7 +149,7 @@ export function removeBlocked(
     name = false,
   }: {
     readonly finished?: boolean;
-    /** The text is a name: only whole blocked words that aren't first names go. */
+    /** The text is a name: see `isBlockedInName`; blocked phrases still go too. */
     readonly name?: boolean;
   } = {},
 ): { readonly text: string; readonly removed: readonly string[] } {

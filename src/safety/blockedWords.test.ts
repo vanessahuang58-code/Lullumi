@@ -46,6 +46,7 @@ describe('blocked words', () => {
     for (const name of ['Harshit', 'Analise', 'Fanny', 'Virginia', 'Gunner', 'Mia Brandy']) {
       expect(removeBlocked(name, { name: true }).removed).toEqual([]);
     }
+    expect(removeBlocked('Shitface', { name: true }).removed).toEqual(['shitface']);
     const cleaned = removeBlocked('Stupid Arya', { name: true });
     expect([cleaned.text.trim(), cleaned.removed]).toEqual(['Arya', ['stupid']]);
   });

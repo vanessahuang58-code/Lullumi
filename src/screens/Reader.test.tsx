@@ -78,6 +78,12 @@ describe('Reader', () => {
     );
   });
 
+  it('never takes a child’s real name away', async () => {
+    renderReader('collected-clouds');
+    await openAs('Harshit');
+    expect(await screen.findByText(/^Harshit collects clouds in glass jars!/)).toBeTruthy();
+  });
+
   it('stays on the cover, kindly, when the name box holds only words that are not kind', async () => {
     renderReader('collected-clouds');
     await openAs('stupid');
