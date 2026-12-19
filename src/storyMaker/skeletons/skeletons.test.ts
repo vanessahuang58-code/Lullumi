@@ -18,9 +18,10 @@ describe('the story skeletons', () => {
   });
 
   it('give the Story mixer hundreds of skeletons that read well in any plot', () => {
-    // Shapes that bring their own situation (a promise, a race) stay out until they get
-    // their own plot openings, so the mixer has fewer than the whole library.
-    expect(mixerSkeletons.length).toBeGreaterThan(400);
+    // Shapes and twists that bring their own situation (a promise, a race, someone lonely
+    // behind the trouble) stay out until they get their own plot openings, so the mixer
+    // has fewer than the whole library.
+    expect(mixerSkeletons.length).toBeGreaterThan(300);
   });
 
   it('suit a shape whose pages are only about its main trouble only to plots with that trouble', () => {

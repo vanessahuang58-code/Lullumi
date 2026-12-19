@@ -18,7 +18,6 @@ export const twists: readonly Twist[] = [
       'Twist: the trouble-maker wasn\'t being mean. They were lonely and didn\'t know how to say "play with me".',
       'So the plan changes from stopping them to including them.',
     ],
-    anyPlot: true,
     lines: [
       l(
         'It was lonely!',
@@ -42,6 +41,7 @@ export const twists: readonly Twist[] = [
       'Now the job is helping it get home.',
     ],
     anyPlot: true,
+    settles: l('Home again.', 'And the little lost one was snuggled up with its family again.'),
     lines: [
       l(
         'A baby!',
@@ -99,7 +99,6 @@ export const twists: readonly Twist[] = [
       "Twist: the friend's annoying habit (humming, messiness, too many questions) is exactly what this moment needs.",
       'The thing everyone grumbled about becomes the plan.',
     ],
-    anyPlot: true,
     lines: [
       l(
         'That helps! Hooray!',
@@ -219,7 +218,6 @@ export const twists: readonly Twist[] = [
       'Twist: the problem had already fixed itself, and all their rushing made a brand new mess.',
       'Now the job is to undo the rushing, slowly.',
     ],
-    anyPlot: true,
     lines: [
       l(
         'Wait. Look!',
@@ -296,7 +294,6 @@ export const twists: readonly Twist[] = [
       'Twist: the whole mystery was just someone very, very hungry.',
       'Fixing it means sharing a snack, not catching anyone.',
     ],
-    anyPlot: true,
     lines: [
       l(
         'Just hungry!',
@@ -373,7 +370,6 @@ export const twists: readonly Twist[] = [
       'Twist: the "invaders" aren\'t invading. Their home got flooded (or knocked over) and they had nowhere to go.',
       'Everyone helps build them a new home.',
     ],
-    anyPlot: true,
     lines: [
       l(
         'No home!',
@@ -410,6 +406,7 @@ export const twists: readonly Twist[] = [
     calm: false,
     outline: ['Twist: stopping to help means they will surely lose the race.', 'They stop anyway.'],
     anyPlot: true,
+    settles: l('Not too late!', 'And stopping to help had not made them too late after all.'),
     lines: [
       l(
         'Stop to help?',
@@ -500,7 +497,6 @@ export const twists: readonly Twist[] = [
       'Twist: the grown-up in charge made the mistake, and is embarrassed about it.',
       'The hero helps the grown-up fix it, kindly.',
     ],
-    anyPlot: true,
     lines: [
       l(
         'Oops, said the grown-up.',
@@ -556,7 +552,6 @@ export const twists: readonly Twist[] = [
       "Twist: the hill they've been climbing is a sleeping giant, and they just tickled it awake.",
       'Now they have a very large, very sleepy new friend to deal with.',
     ],
-    anyPlot: true,
     lines: [
       l(
         'A sleeping giant!',
@@ -580,6 +575,10 @@ export const twists: readonly Twist[] = [
       'The shadow joins the team, which is very useful in the dark.',
     ],
     anyPlot: true,
+    settles: l(
+      'Shadow dance!',
+      'The shadow did a happy little dance, then went back to following {name} around.',
+    ),
     lines: [
       l(
         'A shadow friend!',
@@ -689,6 +688,10 @@ export const twists: readonly Twist[] = [
       "They follow the echo's riddles.",
     ],
     anyPlot: true,
+    settles: l(
+      'Goodbye, echo!',
+      '“Goodbye!” called {name}. “Goodbye!” called the echo, in its very own words.',
+    ),
     lines: [
       l(
         'The echo talks!',
@@ -744,6 +747,7 @@ export const twists: readonly Twist[] = [
       "They find a way to say thank you to someone they can't see.",
     ],
     anyPlot: true,
+    settles: l('Thank you!', 'Somewhere nearby, the invisible helper giggled one last time.'),
     lines: [
       l(
         'An invisible helper!',
@@ -827,6 +831,10 @@ export const twists: readonly Twist[] = [
       'Now the toy joins in out loud.',
     ],
     anyPlot: true,
+    settles: l(
+      'Shh, toy.',
+      'The toy gave {name} a wink and went back to being a quiet pocket toy.',
+    ),
     lines: [
       l(
         'The toy is awake!',
@@ -1175,8 +1183,6 @@ export const twists: readonly Twist[] = [
       "Twist: the only ride fast enough is a passing comet, and comets don't stop.",
       'They have to hop on at exactly the right moment.',
     ],
-    anyPlot: true,
-    settles: l('Bye, comet!', 'The comet dropped them off with a sparkly wink, and zoomed on.'),
     lines: [
       l(
         'A comet ride!',
@@ -1415,7 +1421,6 @@ export const twists: readonly Twist[] = [
       'Twist: an old picture shows this has happened before, long ago.',
       'Whoever fixed it then left a hint for next time.',
     ],
-    anyPlot: true,
     lines: [
       l(
         'An old picture!',
@@ -1476,7 +1481,6 @@ export const twists: readonly Twist[] = [
       'Twist: someone left a note explaining everything, and it fell behind the cupboard.',
       'Reading it changes the whole plan.',
     ],
-    anyPlot: true,
     lines: [
       l(
         'A note!',
@@ -1677,6 +1681,10 @@ export const twists: readonly Twist[] = [
       'The small kindness from page one comes back.',
     ],
     anyPlot: true,
+    settles: l(
+      'Bye, squirrel!',
+      'The squirrel flicked its tail and scampered home, happy to have helped.',
+    ),
     lines: [
       l(
         'It’s them!',
@@ -1855,7 +1863,6 @@ export const twists: readonly Twist[] = [
       "Twist: the magic is granting someone else's wish, not the hero's.",
       'They find whose wish it is and help it come true properly.',
     ],
-    anyPlot: true,
     settles: l(
       'The right wish.',
       'And the other wish found its way to the right person in the end.',
@@ -2083,7 +2090,6 @@ export const twists: readonly Twist[] = [
       "Twist: the magic isn't broken, it's tired. Nobody ever let it rest.",
       'They give the magic a day off.',
     ],
-    anyPlot: true,
     lines: [
       l(
         'The magic is tired.',
@@ -2245,6 +2251,7 @@ export const twists: readonly Twist[] = [
       'It goes exactly where they need, if they have a ticket.',
     ],
     anyPlot: true,
+    settles: l('Toot, toot!', 'The star train tooted goodbye and chugged off into the night.'),
     lines: [
       l('A star train!', 'Ding ding! A train made of starlight stopped right in front of them.'),
       l(
@@ -2328,12 +2335,16 @@ export const twists: readonly Twist[] = [
       'It offers them a ride, if they sing to it.',
     ],
     anyPlot: true,
+    settles: l('Bye, whale!', 'The sky whale sang one last low song and swam off into the clouds.'),
     lines: [
       l(
         'A sky whale!',
         'Then a big dark cloud blinked. It was a giant whale, swimming slowly through the sky.',
       ),
-      l('Sing to it.', 'The whale would give them a ride if they sang it a song. So they sang.'),
+      l(
+        'Sing to it.',
+        'The whale would carry them a long way toward their goal if they sang it a song. So they sang.',
+      ),
     ],
   },
   {
@@ -2446,6 +2457,7 @@ export const twists: readonly Twist[] = [
       'They have to find the right star to read.',
     ],
     anyPlot: true,
+    settles: l('Back on the shelf.', '{name} put the star-book back on its shelf in the sky.'),
     lines: [
       l(
         'Every star is a book!',

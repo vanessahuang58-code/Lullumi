@@ -64,6 +64,7 @@ export const shapes: readonly Shape[] = [
       '@ENDING',
     ],
     anyPlot: true,
+    mainOnly: true,
     pages: [
       l(
         'It got bigger!',
@@ -73,7 +74,10 @@ export const shapes: readonly Shape[] = [
         'Bigger and bigger!',
         'Now it was the biggest muddle anyone had ever seen. Even {buddy} had never seen anything like it.',
       ),
-      l('Small again.', 'Bit by bit, everything shrank back down, the same way it had grown.'),
+      l(
+        'Small again.',
+        'Bit by bit, the big muddle got smaller and smaller, until it was all gone.',
+      ),
     ],
   },
   {
