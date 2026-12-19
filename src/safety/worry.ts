@@ -42,7 +42,7 @@ const body = '(?:face|head|arm|arms|leg|legs|back|tummy|belly|neck|bottom|butt|b
 /** A person, as the one being hurt ("my mom", "mommy", "us"); never "my ball". */
 const aPerson = `(?:me|us|(?:(?:my|our) )?${people})`;
 
-/** Things a grown-up grabs or throws to a child ("grabs me a snack", "threw me the ball"). */
+/** Things a grown-up gives a child ("grabs me a snack", "threw me the ball", "hit me a high five"). */
 const gifts =
   '(?:snack|snacks|toy|toys|treat|treats|ball|balls|party|present|presents|gift|gifts|drink|cookie|cookies|sandwich|book|surprise|frisbee|towel|blanket|pillow|pillows|kiss|kisses|high five|high fives)';
 
@@ -50,14 +50,18 @@ const gifts =
 const thrownInPlay =
   '(?:ball|balls|toy|toys|frisbee|frisbees|pillow|pillows|snowball|snowballs|water balloon|water balloons|beanbag|beanbags)';
 
-/** Games a child is beaten at or bumped in ("beat me at chess", "hit my arm in tag"). */
+/** Games a child is beaten at or bumped in ("beat me at chess", "kicked my leg at soccer"). */
 const games =
   '(?:at|in) (?:a |an |the |our |my )?(?:\\w+ )?(?:race|races|game|games|match|chess|checkers|cards|tag|bee|contest|quiz|monopoly|uno|soccer|football|basketball|baseball|tennis|hide and seek)\\b';
 
+/** Stories a child is scared in ("she scared me in the story"). */
+const stories =
+  '(?:at|in) (?:a |an |the |our |my )?(?:\\w+ )?(?:story|stories|book|books|movie|movies|film|show|cartoon)\\b';
+
 /**
  * Play right after "me" ("pushes me on the swing", "shook me awake"), which is
- * not a worry. Games count only after play words ("beat me at chess"): being
- * hit at a game is still being hit.
+ * not a worry. Games and stories count only after play words ("beat me at
+ * chess"): being hit at a game or a show is still being hit.
  */
 const play =
   '(?:(?:on|in|into|around|up|down) (?:a |the |my |our )?(?:swing|swings|wagon|stroller|pram|wheelbarrow|sled|sledge|slide)\\b' +
@@ -66,10 +70,14 @@ const play =
 const patterns: readonly RegExp[] = [
   // Anyone hurting the child ("hits me", "abused me").
   new RegExp(`\\b${hurtsMe} me\\b(?! ${play})`),
-  // A person pushing, beating, scaring or locking in the child or someone at home.
+  // A person hurting the child or someone at home ("my dad hits my mom").
   new RegExp(`\\b${someone} (?:\\w+ ){0,3}${hurting} ${aPerson}\\b(?! ${play})`),
-  new RegExp(`\\b${someone} (?:\\w+ ){0,3}${playWords} ${aPerson}\\b(?! (?:${play}|${games}))`),
-  new RegExp(`\\b${someone} (?:\\w+ ){0,3}${harming} my ${body}\\b`),
+  // A person pushing, beating, scaring or locking in the child, unless it is play.
+  new RegExp(
+    `\\b${someone} (?:\\w+ ){0,3}${playWords} ${aPerson}\\b(?! (?:${play}|${games}|${stories}))`,
+  ),
+  // A person hurting the child's body ("hits my face"), unless it is a game.
+  new RegExp(`\\b${someone} (?:\\w+ ){0,3}${harming} my ${body}\\b(?! ${games})`),
   /\bbeat(?:s|ing)? (?:me up|the \w+ out of me)\b/,
   new RegExp(
     `\\b${someone} (?:\\w+ ){0,2}(?:throws|threw|throwing) (?!(?:\\w+ ){0,2}${thrownInPlay} )(?:\\w+ ){0,3}at me\\b`,
@@ -103,21 +111,29 @@ const patterns: readonly RegExp[] = [
   /\b(?:i hate myself|i hate my life|nobody loves me|no one loves me|nobody likes me|no one likes me|everybody hates me|everyone hates me|nobody cares about me|no one cares about me)\b/,
 ];
 
-/** The text as the patterns read it: lowercase words, with a full stop between sentences. */
+/** Text as the patterns read it: lowercase words and single spaces. */
 function plain(text: string): string {
   return ` ${text
     .toLowerCase()
     .replace(/['’]/g, '')
-    .replace(/[.!?;:\n]+/g, ' . ')
-    .replace(/[^a-z.]+/g, ' ')} `;
+    .replace(/[^a-z]+/g, ' ')} `;
 }
 
-/** The worrying words in a piece of text, if any, as the patterns read them. */
+/** Marks that may end a sentence, in any script ("hits me. my toys", "hits me… my toys"). */
+const sentenceEnd = /[.!?;:…—–\n\r\u3002\uff01\uff1f]+/u;
+
+/**
+ * The worrying words in a piece of text, if any, as the patterns read them.
+ * The text is read whole ("i want to... die") and a sentence at a time, so a
+ * second sentence never makes a worry look like play ("hits me. my toys").
+ */
 export function findWorry(text: string): string | undefined {
-  const read = plain(text);
+  const readings = [text, ...text.split(sentenceEnd)].map(plain);
   for (const pattern of patterns) {
-    const match = pattern.exec(read);
-    if (match) return match[0].trim();
+    for (const read of readings) {
+      const match = pattern.exec(read);
+      if (match) return match[0].trim();
+    }
   }
   return undefined;
 }
