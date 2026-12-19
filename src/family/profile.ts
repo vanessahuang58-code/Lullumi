@@ -1,7 +1,8 @@
 import { Endpoint, Entity } from '@data-client/endpoint';
 
 import { loadSaved, save } from '@/storage/device';
-import { ageGroups, type AgeGroup } from '@/stories/starter';
+import { ageGroups } from '@/stories/starter/reading';
+import type { AgeGroup } from '@/stories/starter/types';
 
 /** What a family can want from Lullumi; they pick as many as fit. */
 export const goals = {
