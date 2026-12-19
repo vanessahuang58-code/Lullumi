@@ -58,7 +58,10 @@ export interface Twist {
   readonly calm: boolean;
   /** The twist and what it changes, for writers. */
   readonly outline: readonly [string, string];
-  /** Its page reads well inside any plot it suits, so the Story mixer may use it. */
+  /**
+   * Its page reads well inside any plot it suits, so the Story mixer may use it. Left off on
+   * purpose for twists that bring a situation of their own (a lost baby, an invisible helper).
+   */
   readonly anyPlot?: boolean;
   /** A plot needs at least one of these kinds of trouble for this twist's page to make sense (a weather twist needs weather). */
   readonly needs?: readonly Trouble[];

@@ -355,7 +355,7 @@ export const shapes: readonly Shape[] = [
     pages: [
       l(
         'One small slip...',
-        'Then one small slip made {problem} even wobblier. One little bump led to another bump, and that bump led to another!',
+        'Then one small slip made everything even wobblier. One little bump led to another bump, and that bump led to another!',
       ),
       l(
         '...and then...',
