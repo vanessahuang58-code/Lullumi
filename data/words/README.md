@@ -1,6 +1,6 @@
 # Grade-level words
 
-`grade-words.tsv` lists 97,557 kid-safe English words by school grade, from kindergarten (`K`) to
+`grade-words.tsv` lists 97,532 kid-safe English words by school grade, from kindergarten (`K`) to
 5th grade (`5`). A test uses it to check that every book's words fit the grade that reads it.
 
 The grades stack up: a 2nd grader knows every kindergarten, 1st and 2nd grade word. Each word form
@@ -12,9 +12,9 @@ counts as its own word (jump, jumps, jumped, jumping).
 | 1st          |     8,092 |                                             1,317 |              14,558 |                             10,371 |
 | 2nd          |    11,019 |                                                 0 |              25,577 |                             21,390 |
 | 3rd          |    12,000 |                                                 0 |              37,577 |                             33,390 |
-| 4th          |    13,002 |                                                 0 |              50,579 |                             46,392 |
-| 5th          |    14,000 |                                                 0 |              64,579 |                             60,392 |
-| 5th, stretch |    32,978 |                                                 0 |              97,557 |                             93,370 |
+| 4th          |    13,001 |                                                 0 |              50,578 |                             46,391 |
+| 5th          |    14,000 |                                                 0 |              64,578 |                             60,391 |
+| 5th, stretch |    32,954 |                                                 0 |              97,532 |                             93,345 |
 
 ## Columns
 
@@ -46,7 +46,7 @@ counts as its own word (jump, jumps, jumped, jumping).
   starting with `porn`, for example), and a kept-out word of 7 or more letters
   (from either list) also keeps out every word that contains it (microbrewery) unless `hand/kept-in.txt` lists
   that word (carousel contains carouse). A spelling variant that doesn't contain the kept-out word (absinth
-  for absinthe, terrorization for terrorize), or a form of a shorter kept-out word, needs its own
+  for absinthe), or a form of a shorter kept-out word, needs its own
   kept-out entry. Everyday words with a gentle meaning stay in: sedate
   (calm), brewer, distill, and words common in children's books such as brutally,
   stupidity, deathly and bong (a bell's sound). Grades 2 to 5 were checked by these lists and by searches for
