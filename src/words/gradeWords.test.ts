@@ -77,12 +77,12 @@ describe('grade words', () => {
     }
   });
 
-  it('tags only one-syllable words as easy', () => {
+  it('tags one-syllable words as easy and longer ones not', () => {
     const tagOf = new Map(rows.map((row) => [row.word, row.tag]));
-    for (const word of ['baked', 'asked', 'cakes', 'called', 'hole', "aren't"]) {
+    for (const word of ['baked', 'asked', 'cakes', 'called', 'hole', 'tongue', "aren't"]) {
       expect([word, tagOf.get(word)]).toEqual([word, 'easy']);
     }
-    for (const word of ['wanted', 'boxes', 'tickled', 'table', 'rescue', 'ragged']) {
+    for (const word of ['wanted', 'boxes', 'tickled', 'table', 'rescue', 'ragged', 'maybe']) {
       expect([word, tagOf.get(word)]).not.toEqual([word, 'easy']);
     }
   });

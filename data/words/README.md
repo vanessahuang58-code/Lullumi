@@ -1,6 +1,6 @@
 # Grade-level words
 
-`grade-words.tsv` lists 98,279 kid-safe English words by school grade, from kindergarten (`K`) to
+`grade-words.tsv` lists 98,277 kid-safe English words by school grade, from kindergarten (`K`) to
 5th grade (`5`). A test uses it to check that every book's words fit the grade that reads it.
 
 The grades stack up: a 2nd grader knows every kindergarten, 1st and 2nd grade word. Each word form
@@ -8,13 +8,13 @@ counts as its own word (jump, jumps, jumped, jumping).
 
 | Grade        | New words | Of these: sight words and easy one-syllable words | Total by this grade | Total without sight and easy words |
 | ------------ | --------: | ------------------------------------------------: | ------------------: | ---------------------------------: |
-| Kindergarten |     6,466 |                                             2,939 |               6,466 |                              3,527 |
-| 1st          |     8,096 |                                             1,369 |              14,562 |                             10,254 |
-| 2nd          |    11,019 |                                                 0 |              25,581 |                             21,273 |
-| 3rd          |    12,000 |                                                 0 |              37,581 |                             33,273 |
-| 4th          |    13,000 |                                                 0 |              50,581 |                             46,273 |
-| 5th          |    14,000 |                                                 0 |              64,581 |                             60,273 |
-| 5th, stretch |    33,698 |                                                 0 |              98,279 |                             93,971 |
+| Kindergarten |     6,466 |                                             2,877 |               6,466 |                              3,589 |
+| 1st          |     8,096 |                                             1,317 |              14,562 |                             10,368 |
+| 2nd          |    11,021 |                                                 0 |              25,583 |                             21,389 |
+| 3rd          |    12,001 |                                                 0 |              37,584 |                             33,390 |
+| 4th          |    13,001 |                                                 0 |              50,585 |                             46,391 |
+| 5th          |    14,000 |                                                 0 |              64,585 |                             60,391 |
+| 5th, stretch |    33,692 |                                                 0 |              98,277 |                             94,083 |
 
 ## Columns
 
@@ -30,8 +30,9 @@ counts as its own word (jump, jumps, jumped, jumping).
   rare forms (beaning, calendared), which wait for 2nd grade. Kindergarten counts words a child
   understands when they hear them, since stories are read aloud.
 - A word counts as one syllable when its final e is silent, also before -d or -s (bake, baked,
-  cakes), but not after t or d (wanted), after another vowel (rescue, movie), or in -le after a
-  consonant (table, tickled). A few -ed words keep both syllables (ragged, wicked).
+  cakes, tongue), but not after t or d (wanted), after another vowel (rescue, movie), or in -le
+  after a consonant (table, tickled). `hand/syllables.txt` fixes the words these rules get wrong
+  (maybe, hundred, ragged), checked against the CMU Pronouncing Dictionary.
 - Grades 2 to 5 take the remaining dictionary words, most common first. Grown-up and specialist
   words are held back to a later grade (`hand/lowest-grade.txt`). This part is rougher than the
   hand-picked grades; fix a word by adding it to a hand list and building again. A word in a

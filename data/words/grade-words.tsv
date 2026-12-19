@@ -3,7 +3,7 @@ a	K	a	sight
 aboard	K	aboard	
 about	K	about	sight
 above	K	above	
-aches	K	ache	
+aches	K	ache	easy
 achoo	K	achoo	
 acorn	K	acorn	
 acorns	K	acorn	
@@ -257,7 +257,7 @@ battery	K	battery
 batting	K	bat	
 bay	K	bay	easy
 bayed	K	bay	easy
-baying	K	bay	easy
+baying	K	bay	
 bays	K	bay	easy
 be	K	be	sight
 beach	K	beach	easy
@@ -323,8 +323,8 @@ begs	K	beg	easy
 begun	K	begun	
 behind	K	behind	
 behinds	K	behind	
-being	K	being	easy
-beings	K	being	easy
+being	K	being	
+beings	K	being	
 believe	K	believe	
 believed	K	believe	
 believes	K	believe	
@@ -461,7 +461,7 @@ bluebird	K	bluebird
 bluebirds	K	bluebird	
 blued	K	blue	easy
 blues	K	blue	easy
-bluing	K	blue	easy
+bluing	K	blue	
 blurry	K	blurry	
 blurt	K	blurt	easy
 blurted	K	blurt	
@@ -502,7 +502,7 @@ bonks	K	bonk	easy
 bony	K	bony	
 boo	K	boo	easy
 booed	K	boo	easy
-booing	K	boo	easy
+booing	K	boo	
 book	K	book	easy
 booked	K	book	easy
 booking	K	book	
@@ -731,7 +731,7 @@ buttoned	K	button
 buttoning	K	button	
 buttons	K	button	
 buy	K	buy	sight
-buying	K	buy	easy
+buying	K	buy	
 buys	K	buy	easy
 buzz	K	buzz	easy
 buzzed	K	buzz	easy
@@ -1167,7 +1167,7 @@ cones	K	cone	easy
 coning	K	cone	
 coo	K	coo	easy
 cooed	K	coo	easy
-cooing	K	coo	easy
+cooing	K	coo	
 cook	K	cook	easy
 cookbook	K	cookbook	
 cookbooks	K	cookbook	
@@ -1254,14 +1254,14 @@ cowboys	K	cowboy
 cowed	K	cow	easy
 cowing	K	cow	
 cows	K	cow	easy
-coyote	K	coyote	easy
-coyotes	K	coyote	easy
+coyote	K	coyote	
+coyotes	K	coyote	
 cozier	K	cozy	
 cozies	K	cozy	
 coziest	K	cozy	
 cozy	K	cozy	
 crab	K	crab	easy
-crabbed	K	crab	
+crabbed	K	crab	easy
 crabbing	K	crab	
 crabby	K	crabby	
 crabs	K	crab	easy
@@ -1284,8 +1284,8 @@ crawl	K	crawl	easy
 crawled	K	crawl	easy
 crawling	K	crawl	
 crawls	K	crawl	easy
-crayon	K	crayon	easy
-crayons	K	crayon	easy
+crayon	K	crayon	
+crayons	K	crayon	
 crazier	K	crazy	
 crazies	K	crazy	
 craziest	K	crazy	
@@ -1306,7 +1306,7 @@ cribbed	K	crib	easy
 cribbing	K	crib	
 cribs	K	crib	easy
 cried	K	cry	easy
-crier	K	cry	easy
+crier	K	cry	
 cries	K	cry	easy
 crisp	K	crisp	easy
 crisped	K	crisp	easy
@@ -1351,7 +1351,7 @@ crunchier	K	crunchy
 crunching	K	crunch	
 crunchy	K	crunchy	
 cry	K	cry	easy
-crying	K	cry	easy
+crying	K	cry	
 cub	K	cub	easy
 cube	K	cube	easy
 cubed	K	cube	easy
@@ -1530,13 +1530,13 @@ dodging	K	dodge
 does	K	does	sight
 doesn't	K	doesn't	easy
 dog	K	dog	sight
-dogged	K	dog	
+dogged	K	dog	easy
 doggies	K	doggy	
 dogging	K	dog	
 doggy	K	doggy	
 dogs	K	dog	easy
-doing	K	doing	easy
-doings	K	doing	easy
+doing	K	doing	
+doings	K	doing	
 doll	K	doll	sight
 dollar	K	dollar	
 dollars	K	dollar	
@@ -1603,8 +1603,8 @@ dragons	K	dragon
 drags	K	drag	easy
 drank	K	drank	easy
 draw	K	draw	sight
-drawer	K	drawer	
-drawers	K	drawer	
+drawer	K	drawer	easy
+drawers	K	drawer	easy
 drawing	K	draw	
 drawings	K	drawing	
 drawn	K	drawn	easy
@@ -1624,9 +1624,9 @@ dresses	K	dress
 dressing	K	dress	
 drew	K	drew	easy
 dried	K	dry	easy
-drier	K	dry	easy
+drier	K	dry	
 dries	K	dry	easy
-driest	K	dry	easy
+driest	K	dry	
 drink	K	drink	sight
 drinking	K	drink	
 drinks	K	drink	easy
@@ -1665,7 +1665,7 @@ drummers	K	drummer
 drumming	K	drum	
 drums	K	drum	easy
 dry	K	dry	easy
-drying	K	dry	easy
+drying	K	dry	
 drys	K	dry	easy
 dub	K	dub	easy
 dubbed	K	dub	easy
@@ -1695,7 +1695,7 @@ dusters	K	duster
 dusting	K	dust	
 dusts	K	dust	easy
 dusty	K	dusty	
-dying	K	dying	easy
+dying	K	dying	
 each	K	each	easy
 eagle	K	eagle	
 eagles	K	eagle	
@@ -1806,7 +1806,7 @@ eyeballs	K	eyeball
 eyebrow	K	eyebrow	
 eyebrows	K	eyebrow	
 eyed	K	eye	easy
-eyeing	K	eye	easy
+eyeing	K	eye	
 eyelash	K	eyelash	
 eyelashes	K	eyelash	
 eyelid	K	eyelid	
@@ -1966,7 +1966,7 @@ finishing	K	finish
 finned	K	fin	easy
 fins	K	fin	easy
 fire	K	fire	sight
-fired	K	fire	easy
+fired	K	fire	
 firefighter	K	firefighter	
 firefighters	K	firefighter	
 fireflies	K	firefly	
@@ -2033,7 +2033,7 @@ flickery	K	flickery
 flicking	K	flick	
 flicks	K	flick	easy
 flied	K	fly	easy
-flier	K	fly	easy
+flier	K	fly	
 flies	K	fly	easy
 flip	K	flip	easy
 flipped	K	flip	easy
@@ -2062,7 +2062,7 @@ floppy	K	floppy
 flops	K	flop	easy
 flour	K	flour	easy
 floured	K	flour	easy
-flours	K	flour	easy
+flours	K	flour	
 floury	K	floury	
 flow	K	flow	easy
 flowed	K	flow	easy
@@ -2096,7 +2096,7 @@ fluttering	K	flutter
 flutters	K	flutter	
 fluttery	K	fluttery	
 fly	K	fly	sight
-flying	K	fly	easy
+flying	K	fly	
 foal	K	foal	easy
 foaled	K	foal	easy
 foaling	K	foal	
@@ -2214,7 +2214,7 @@ fruiting	K	fruit
 fruits	K	fruit	easy
 fruity	K	fruity	
 fry	K	fry	easy
-frying	K	fry	easy
+frying	K	fry	
 fudge	K	fudge	easy
 fudged	K	fudge	easy
 fudges	K	fudge	
@@ -2284,8 +2284,8 @@ ghosted	K	ghost
 ghosting	K	ghost	
 ghostly	K	ghostly	
 ghosts	K	ghost	easy
-giant	K	giant	easy
-giants	K	giant	easy
+giant	K	giant	
+giants	K	giant	
 giddy	K	giddy	
 gift	K	gift	easy
 gifted	K	gift	
@@ -2356,7 +2356,7 @@ godmother	K	godmother
 godmothers	K	godmother	
 goes	K	goes	sight
 going	K	going	sight
-goings	K	going	easy
+goings	K	going	
 gold	K	gold	easy
 golden	K	golden	
 goldfish	K	goldfish	
@@ -2372,7 +2372,7 @@ goodies	K	goody
 goodnight	K	goodnight	
 goods	K	good	easy
 goody	K	goody	
-gooey	K	gooey	easy
+gooey	K	gooey	
 goofiest	K	goofy	
 goofy	K	goofy	
 goose	K	goose	easy
@@ -2417,8 +2417,8 @@ gravies	K	gravy
 gravy	K	gravy	
 gray	K	gray	easy
 grayed	K	gray	easy
-grayer	K	grayer	easy
-graying	K	gray	easy
+grayer	K	grayer	
+graying	K	gray	
 grays	K	gray	easy
 great	K	great	easy
 greater	K	greater	
@@ -2438,7 +2438,7 @@ greets	K	greet	easy
 grew	K	grew	easy
 grey	K	grey	easy
 greyed	K	grey	easy
-greying	K	grey	easy
+greying	K	grey	
 greys	K	grey	easy
 grin	K	grin	easy
 grinned	K	grin	easy
@@ -2762,7 +2762,7 @@ humming	K	hum
 hummingbird	K	hummingbird	
 hummingbirds	K	hummingbird	
 hums	K	hum	easy
-hundred	K	hundred	easy
+hundred	K	hundred	
 hundreds	K	hundred	
 hung	K	hung	easy
 hungrier	K	hungry	
@@ -2867,7 +2867,7 @@ job	K	job	easy
 jobbed	K	job	easy
 jobbing	K	job	
 jobs	K	job	easy
-joey	K	joey	easy
+joey	K	joey	
 joeys	K	joey	easy
 jog	K	jog	easy
 jogged	K	jog	easy
@@ -2916,7 +2916,7 @@ kettle	K	kettle
 kettles	K	kettle	
 key	K	key	easy
 keyed	K	key	easy
-keying	K	key	easy
+keying	K	key	
 keys	K	key	easy
 kick	K	kick	easy
 kicked	K	kick	easy
@@ -2954,7 +2954,7 @@ kitty	K	kitty	sight
 kiwi	K	kiwi	
 knee	K	knee	easy
 kneed	K	knee	easy
-kneeing	K	knee	easy
+kneeing	K	knee	
 kneel	K	kneel	easy
 kneeling	K	kneel	
 kneels	K	kneel	easy
@@ -3048,7 +3048,7 @@ laundry	K	laundry
 lawn	K	lawn	easy
 lawns	K	lawn	easy
 lay	K	lay	easy
-laying	K	lay	easy
+laying	K	lay	
 lays	K	lay	easy
 laze	K	laze	easy
 lazier	K	lazy	
@@ -3148,8 +3148,8 @@ lined	K	line	easy
 lines	K	line	easy
 lining	K	line	
 lint	K	lint	easy
-lion	K	lion	easy
-lions	K	lion	easy
+lion	K	lion	
+lions	K	lion	
 lip	K	lip	easy
 lipped	K	lip	easy
 lips	K	lip	easy
@@ -3245,7 +3245,7 @@ lunchboxes	K	lunchbox
 lunched	K	lunch	easy
 lunches	K	lunch	
 lunching	K	lunch	
-lying	K	lying	easy
+lying	K	lying	
 machine	K	machine	
 machined	K	machine	
 machines	K	machine	
@@ -3320,7 +3320,7 @@ mattered	K	matter
 mattering	K	matter	
 matters	K	matter	
 may	K	may	sight
-maybe	K	maybe	easy
+maybe	K	maybe	
 maybes	K	maybe	easy
 me	K	me	sight
 meadow	K	meadow	
@@ -3349,7 +3349,7 @@ mended	K	mend
 mending	K	mend	
 mends	K	mend	easy
 menu	K	menu	
-meow	K	meow	easy
+meow	K	meow	
 meowed	K	meow	easy
 meowing	K	meow	
 meows	K	meow	easy
@@ -3461,7 +3461,7 @@ mopped	K	mop	easy
 mopping	K	mop	
 mops	K	mop	easy
 more	K	more	easy
-mores	K	more	easy
+mores	K	more	
 morning	K	morning	sight
 mornings	K	morning	
 mossback	K	mossback	
@@ -3855,7 +3855,7 @@ pawing	K	paw
 paws	K	paw	easy
 pay	K	pay	easy
 payed	K	pay	easy
-paying	K	pay	easy
+paying	K	pay	
 pays	K	pay	easy
 pea	K	pea	easy
 peach	K	peach	easy
@@ -4026,14 +4026,14 @@ plates	K	plate	easy
 plating	K	plate	
 play	K	play	sight
 played	K	play	easy
-player	K	player	easy
-players	K	player	easy
+player	K	player	
+players	K	player	
 playful	K	playful	
 playground	K	playground	
 playgrounds	K	playground	
 playhouse	K	playhouse	
 playhouses	K	playhouse	
-playing	K	play	easy
+playing	K	play	
 plays	K	play	easy
 please	K	please	sight
 pleased	K	please	easy
@@ -4061,8 +4061,8 @@ pocketed	K	pocket
 pocketing	K	pocket	
 pockets	K	pocket	
 pocus	K	pocus	
-poem	K	poem	easy
-poems	K	poem	easy
+poem	K	poem	
+poems	K	poem	
 point	K	point	easy
 pointed	K	point	
 pointing	K	point	
@@ -4141,7 +4141,7 @@ powdering	K	powder
 powders	K	powder	
 pray	K	pray	easy
 prayed	K	pray	easy
-praying	K	pray	easy
+praying	K	pray	
 prays	K	pray	easy
 preschool	K	preschool	
 preschools	K	preschool	
@@ -4259,17 +4259,17 @@ questions	K	question
 queue	K	queue	easy
 queued	K	queue	easy
 queues	K	queue	easy
-queuing	K	queue	easy
+queuing	K	queue	
 quick	K	quick	easy
 quicker	K	quicker	
 quickest	K	quickest	
 quickly	K	quickly	
-quiet	K	quiet	easy
+quiet	K	quiet	
 quieted	K	quiet	
 quieter	K	quieter	
 quieting	K	quiet	
 quietly	K	quietly	
-quiets	K	quiet	easy
+quiets	K	quiet	
 quilt	K	quilt	easy
 quilted	K	quilt	
 quilting	K	quilt	
@@ -4486,10 +4486,10 @@ rude	K	rude	easy
 rug	K	rug	easy
 rugged	K	rug	
 rugs	K	rug	easy
-ruin	K	ruin	easy
-ruined	K	ruin	easy
+ruin	K	ruin	
+ruined	K	ruin	
 ruining	K	ruin	
-ruins	K	ruin	easy
+ruins	K	ruin	
 rule	K	rule	easy
 ruled	K	rule	easy
 ruler	K	ruler	
@@ -4568,7 +4568,7 @@ sawed	K	saw	easy
 sawing	K	saw	
 saws	K	saw	easy
 say	K	say	sight
-saying	K	say	easy
+saying	K	say	
 says	K	say	easy
 scale	K	scale	easy
 scaled	K	scale	easy
@@ -4649,7 +4649,7 @@ seed	K	see	sight
 seeded	K	seed	
 seeding	K	seed	
 seeds	K	seed	easy
-seeing	K	see	easy
+seeing	K	see	
 seek	K	seek	easy
 seeking	K	seek	
 seeks	K	seek	easy
@@ -4818,7 +4818,7 @@ shut	K	shut	easy
 shuts	K	shut	easy
 shutting	K	shut	
 shy	K	shy	easy
-shying	K	shy	easy
+shying	K	shy	
 shyly	K	shyly	
 sick	K	sick	easy
 sicking	K	sick	
@@ -4881,7 +4881,7 @@ ski	K	ski	easy
 skied	K	sky	easy
 skier	K	sky	easy
 skies	K	sky	easy
-skiing	K	ski	easy
+skiing	K	ski	
 skin	K	skin	easy
 skinned	K	skin	easy
 skinnier	K	skinny	
@@ -5103,7 +5103,7 @@ soup	K	soup	easy
 souped	K	soup	easy
 soups	K	soup	easy
 sour	K	sour	easy
-soured	K	sour	easy
+soured	K	sour	
 souring	K	sour	
 sours	K	sour	easy
 space	K	space	easy
@@ -5182,7 +5182,7 @@ spotting	K	spot
 spotty	K	spotty	
 spray	K	spray	easy
 sprayed	K	spray	easy
-spraying	K	spray	easy
+spraying	K	spray	
 sprays	K	spray	easy
 spread	K	spread	easy
 spreading	K	spread	
@@ -5268,7 +5268,7 @@ statue	K	statue
 statues	K	statue	
 stay	K	stay	easy
 stayed	K	stay	easy
-staying	K	stay	easy
+staying	K	stay	
 stays	K	stay	easy
 steal	K	steal	easy
 stealing	K	steal	
@@ -5719,9 +5719,9 @@ tiptoe	K	tiptoe
 tiptoed	K	tiptoe	
 tiptoeing	K	tiptoe	
 tiptoes	K	tiptoe	
-tire	K	tire	easy
-tired	K	tire	easy
-tires	K	tire	easy
+tire	K	tire	
+tired	K	tire	
+tires	K	tire	
 tiring	K	tire	
 to	K	to	sight
 toad	K	toad	easy
@@ -5738,7 +5738,7 @@ tock	K	tock	easy
 today	K	today	sight
 toe	K	toe	easy
 toed	K	toe	easy
-toeing	K	toe	easy
+toeing	K	toe	
 toes	K	toe	easy
 together	K	together	sight
 toilet	K	toilet	
@@ -5749,9 +5749,9 @@ tomato	K	tomato
 tomatoes	K	tomato	
 tomorrow	K	tomorrow	
 tomorrows	K	tomorrow	
-tongue	K	tongue	
-tongued	K	tongue	
-tongues	K	tongue	
+tongue	K	tongue	easy
+tongued	K	tongue	easy
+tongues	K	tongue	easy
 tonguing	K	tongue	
 tonight	K	tonight	
 too	K	too	sight
@@ -5801,7 +5801,7 @@ town	K	town	easy
 towns	K	town	easy
 toy	K	toy	sight
 toyed	K	toy	easy
-toying	K	toy	easy
+toying	K	toy	
 toys	K	toy	easy
 trace	K	trace	easy
 traced	K	trace	easy
@@ -5859,7 +5859,7 @@ trickles	K	trickle
 trickling	K	trickle	
 tricks	K	trick	easy
 tried	K	try	easy
-trier	K	try	easy
+trier	K	try	
 tries	K	try	easy
 trip	K	trip	easy
 tripped	K	trip	easy
@@ -6436,7 +6436,7 @@ youngest	K	youngest
 your	K	your	sight
 yours	K	your	easy
 yourself	K	yourself	
-yoyo	K	yoyo	easy
+yoyo	K	yoyo	
 yuck	K	yuck	easy
 yucky	K	yucky	
 yum	K	yum	easy
@@ -7116,7 +7116,7 @@ benefits	1	benefit
 beret	1	beret	
 berets	1	beret	
 beware	1	beware	
-beyond	1	beyond	easy
+beyond	1	beyond	
 biker	1	biker	
 bikers	1	biker	
 billion	1	billion	
@@ -7410,9 +7410,9 @@ bunches	1	bunch
 bunching	1	bunch	
 bunker	1	bunker	
 bunkers	1	bunker	
-buoy	1	buoy	easy
-buoyed	1	buoy	easy
-buoys	1	buoy	easy
+buoy	1	buoy	
+buoyed	1	buoy	
+buoys	1	buoy	
 burglar	1	burglar	
 burglars	1	burglar	
 burner	1	burner	
@@ -7438,8 +7438,8 @@ bustles	1	bustle
 bustling	1	bustle	
 butler	1	butler	
 butlers	1	butler	
-buyer	1	buyer	easy
-buyers	1	buyer	easy
+buyer	1	buyer	
+buyers	1	buyer	
 buzzard	1	buzzard	
 buzzards	1	buzzard	
 cabinet	1	cabinet	
@@ -7711,7 +7711,7 @@ chiseling	1	chisel
 chisels	1	chisel	
 choice	1	choice	easy
 choices	1	choice	
-choir	1	choir	easy
+choir	1	choir	
 choirs	1	choir	easy
 choosy	1	choosy	
 chopper	1	chopper	
@@ -8431,7 +8431,7 @@ diagrammed	1	diagram
 diagramming	1	diagram	
 diagrams	1	diagram	
 dial	1	dial	easy
-dialed	1	dial	easy
+dialed	1	dial	
 dialing	1	dial	
 dialog	1	dialog	
 dials	1	dial	easy
@@ -8649,13 +8649,13 @@ drowned	1	drown	easy
 drowning	1	drown	
 drowns	1	drown	easy
 drowsy	1	drowsy	
-dryer	1	dryer	easy
-dryers	1	dryer	easy
+dryer	1	dryer	
+dryers	1	dryer	
 dryness	1	dryness	
 dude	1	dude	easy
 dudes	1	dude	easy
-duet	1	duet	easy
-duets	1	duet	easy
+duet	1	duet	
+duets	1	duet	
 dugout	1	dugout	
 dugouts	1	dugout	
 dullness	1	dullness	
@@ -8669,7 +8669,7 @@ dunk	1	dunk	easy
 dunked	1	dunk	easy
 dunking	1	dunk	
 dunks	1	dunk	easy
-duo	1	duo	easy
+duo	1	duo	
 duos	1	duo	easy
 duplicate	1	duplicate	
 duplicated	1	duplicate	
@@ -8692,7 +8692,7 @@ dwelling	1	dwell
 dwells	1	dwell	easy
 dye	1	dye	easy
 dyed	1	dye	easy
-dyeing	1	dye	easy
+dyeing	1	dye	
 dyes	1	dye	easy
 eager	1	eager	
 eagerly	1	eagerly	
@@ -9194,7 +9194,7 @@ flourish	1	flourish
 flourished	1	flourish	
 flourishes	1	flourish	
 flourishing	1	flourish	
-fluent	1	fluent	easy
+fluent	1	fluent	
 foam	1	foam	easy
 foamed	1	foam	easy
 foaming	1	foam	
@@ -9277,7 +9277,7 @@ free	1	free	easy
 freed	1	free	easy
 freedom	1	freedom	
 freedoms	1	freedom	
-freeing	1	free	easy
+freeing	1	free	
 freely	1	freely	
 frees	1	free	easy
 freeway	1	freeway	
@@ -9307,9 +9307,9 @@ frustrated	1	frustrated
 frustration	1	frustration	
 frustrations	1	frustration	
 fuel	1	fuel	easy
-fueled	1	fuel	easy
+fueled	1	fuel	
 fueling	1	fuel	
-fuels	1	fuel	easy
+fuels	1	fuel	
 fuller	1	fuller	
 fullers	1	fuller	
 fullest	1	fullest	
@@ -10280,7 +10280,7 @@ joyed	1	joy	easy
 joyful	1	joyful	
 joyfully	1	joyfully	
 joyless	1	joyless	
-joyous	1	joyous	easy
+joyous	1	joyous	
 joys	1	joy	easy
 judge	1	judge	easy
 judged	1	judge	easy
@@ -10305,10 +10305,10 @@ juniors	1	junior
 juniper	1	juniper	
 junipers	1	juniper	
 karate	1	karate	
-kayak	1	kayak	easy
+kayak	1	kayak	
 kayaked	1	kayak	easy
 kayaking	1	kayak	
-kayaks	1	kayak	easy
+kayaks	1	kayak	
 kazoo	1	kazoo	
 kazoos	1	kazoo	
 kebab	1	kebab	
@@ -10320,7 +10320,7 @@ keepsakes	1	keepsake
 kelp	1	kelp	easy
 kennel	1	kennel	
 kennels	1	kennel	
-kente	1	kente	easy
+kente	1	kente	
 kernel	1	kernel	
 kernels	1	kernel	
 keyboard	1	keyboard	
@@ -10416,10 +10416,10 @@ lavender	1	lavender
 lavenders	1	lavender	
 lawnmower	1	lawnmower	
 lawnmowers	1	lawnmower	
-layer	1	layer	easy
-layered	1	layer	easy
+layer	1	layer	
+layered	1	layer	
 layering	1	layer	
-layers	1	layer	easy
+layers	1	layer	
 laziness	1	laziness	
 leader	1	leader	
 leaders	1	leader	
@@ -10470,8 +10470,8 @@ lever	1	lever
 levered	1	lever	
 levering	1	lever	
 levers	1	lever	
-liar	1	liar	easy
-liars	1	liar	easy
+liar	1	liar	
+liars	1	liar	
 liberties	1	liberty	
 liberty	1	liberty	
 librarian	1	librarian	
@@ -10617,7 +10617,7 @@ lowered	1	lower
 lowering	1	lower	
 lowers	1	lower	
 lowest	1	lowest	
-loyal	1	loyal	easy
+loyal	1	loyal	
 luggage	1	luggage	
 lumber	1	lumber	
 lumbered	1	lumber	
@@ -10763,10 +10763,10 @@ mattress	1	mattress
 mattresses	1	mattress	
 maximum	1	maximum	
 maximums	1	maximum	
-mayo	1	mayo	easy
+mayo	1	mayo	
 mayonnaise	1	mayonnaise	
-mayor	1	mayor	easy
-mayors	1	mayor	easy
+mayor	1	mayor	
+mayors	1	mayor	
 maze	1	maze	easy
 mazes	1	maze	
 meaningful	1	meaningful	
@@ -11108,7 +11108,7 @@ neighborly	1	neighborly
 neighbour	1	neighbour	
 neighbouring	1	neighbour	
 neighbours	1	neighbour	
-neon	1	neon	easy
+neon	1	neon	
 nephew	1	nephew	
 nephews	1	nephew	
 nerd	1	nerd	easy
@@ -11222,7 +11222,7 @@ officer	1	officer
 officers	1	officer	
 officially	1	officially	
 often	1	often	
-ogre	1	ogre	easy
+ogre	1	ogre	
 ogres	1	ogre	easy
 oil	1	oil	easy
 oiled	1	oil	easy
@@ -11678,7 +11678,7 @@ pleasures	1	pleasure
 pleasuring	1	pleasure	
 plentiful	1	plentiful	
 plenty	1	plenty	
-pliers	1	pliers	easy
+pliers	1	pliers	
 plod	1	plod	easy
 plodded	1	plod	
 plodding	1	plod	
@@ -11715,9 +11715,9 @@ podded	1	pod
 podium	1	podium	
 podiums	1	podium	
 pods	1	pod	easy
-poet	1	poet	easy
+poet	1	poet	
 poetry	1	poetry	
-poets	1	poet	easy
+poets	1	poet	
 pointer	1	pointer	
 pointers	1	pointer	
 pointless	1	pointless	
@@ -11847,7 +11847,7 @@ preventing	1	prevent
 prevents	1	prevent	
 prey	1	prey	easy
 preyed	1	prey	easy
-preying	1	prey	easy
+preying	1	prey	
 preys	1	prey	easy
 priceless	1	priceless	
 prickle	1	prickle	
@@ -12333,8 +12333,8 @@ reunite	1	reunite
 reunited	1	reunite	
 reunites	1	reunite	
 reuniting	1	reunite	
-reuse	1	reuse	easy
-reused	1	reuse	easy
+reuse	1	reuse	
+reused	1	reuse	
 reuses	1	reuse	
 reusing	1	reuse	
 reveal	1	reveal	
@@ -12447,8 +12447,8 @@ rowdy	1	rowdy
 rowed	1	row	easy
 rowing	1	row	
 rows	1	row	easy
-royal	1	royal	easy
-royals	1	royal	easy
+royal	1	royal	
+royals	1	royal	
 rubbery	1	rubbery	
 rubbish	1	rubbish	
 rubbished	1	rubbish	
@@ -12553,7 +12553,7 @@ savoring	1	savor
 savors	1	savor	
 saxophone	1	saxophone	
 saxophones	1	saxophone	
-sayings	1	saying	easy
+sayings	1	saying	
 scallop	1	scallop	
 scalloped	1	scallop	
 scalloping	1	scallop	
@@ -12588,7 +12588,7 @@ schedule	1	schedule
 scheduled	1	schedule	
 schedules	1	schedule	
 scheduling	1	schedule	
-science	1	science	easy
+science	1	science	
 sciences	1	science	
 scientist	1	scientist	
 scientists	1	scientist	
@@ -12925,7 +12925,7 @@ sketched	1	sketch	easy
 sketches	1	sketch	
 sketching	1	sketch	
 sketchy	1	sketchy	
-skiers	1	skier	easy
+skiers	1	skier	
 skill	1	skill	easy
 skilled	1	skill	easy
 skillet	1	skillet	
@@ -13391,7 +13391,7 @@ strangely	1	strangely
 strangest	1	strangest	
 stray	1	stray	easy
 strayed	1	stray	easy
-straying	1	stray	easy
+straying	1	stray	
 strays	1	stray	easy
 streak	1	streak	easy
 streaked	1	streak	easy
@@ -13567,7 +13567,7 @@ swarming	1	swarm
 swarms	1	swarm	easy
 sway	1	sway	easy
 swayed	1	sway	easy
-swaying	1	sway	easy
+swaying	1	sway	
 sways	1	sway	easy
 sweatshirt	1	sweatshirt	
 sweatshirts	1	sweatshirt	
@@ -13961,10 +13961,10 @@ trinket	1	trinket
 trinkets	1	trinket	
 triplet	1	triplet	
 triplets	1	triplet	
-triumph	1	triumph	easy
-triumphed	1	triumph	easy
+triumph	1	triumph	
+triumphed	1	triumph	
 triumphing	1	triumph	
-triumphs	1	triumph	easy
+triumphs	1	triumph	
 trivia	1	trivia	
 troll	1	troll	easy
 trolled	1	troll	easy
@@ -13979,7 +13979,7 @@ trouser	1	trouser
 trousers	1	trouser	
 trout	1	trout	easy
 trouts	1	trout	easy
-truest	1	truest	easy
+truest	1	truest	
 truffle	1	truffle	
 truffles	1	truffle	
 trusty	1	trusty	
@@ -14266,8 +14266,8 @@ votes	1	vote	easy
 voting	1	vote	
 vowel	1	vowel	
 vowels	1	vowel	
-voyage	1	voyage	easy
-voyaged	1	voyage	easy
+voyage	1	voyage	
+voyaged	1	voyage	
 voyages	1	voyage	
 voyaging	1	voyage	
 vulture	1	vulture	
@@ -16882,8 +16882,6 @@ crocked	2	crock
 crocks	2	crock	
 cronies	2	crony	
 crony	2	crony	
-crossbow	2	crossbow	
-crossbows	2	crossbow	
 crossover	2	crossover	
 crossovers	2	crossover	
 cruelties	2	cruelty	
@@ -20959,6 +20957,8 @@ oblige	2	oblige
 obliged	2	oblige	
 obliges	2	oblige	
 obliging	2	oblige	
+oblique	2	oblique	
+obliques	2	oblique	
 oblivion	2	oblivion	
 oblivious	2	oblivious	
 obnoxious	2	obnoxious	
@@ -21474,6 +21474,7 @@ picket	2	picket
 picketed	2	picket	
 picketing	2	picket	
 pickets	2	picket	
+picturesque	2	picturesque	
 pierce	2	pierce	
 pierced	2	pierce	
 pierces	2	pierce	
@@ -21888,6 +21889,8 @@ projectiles	2	projectile
 projection	2	projection	
 projections	2	projection	
 prolific	2	prolific	
+prologue	2	prologue	
+prologues	2	prologue	
 prolong	2	prolong	
 prolonged	2	prolong	
 prolonging	2	prolong	
@@ -23942,9 +23945,6 @@ staves	2	stave
 staving	2	stave	
 steadfast	2	steadfast	
 stealth	2	stealth	
-steamier	2	steamy	
-steamiest	2	steamy	
-steamy	2	steamy	
 stellar	2	stellar	
 stem	2	stem	
 stemmed	2	stem	
@@ -24312,6 +24312,8 @@ sympathize	2	sympathize
 sympathized	2	sympathize	
 sympathizes	2	sympathize	
 sympathizing	2	sympathize	
+synagogue	2	synagogue	
+synagogues	2	synagogue	
 synapse	2	synapse	
 synapses	2	synapse	
 syndicate	2	syndicate	
@@ -26192,8 +26194,6 @@ asymmetry	3	asymmetry
 asynchronous	3	asynchronous	
 atmosphere	3	atmosphere	
 atmospheres	3	atmosphere	
-atoll	3	atoll	
-atolls	3	atoll	
 atom	3	atom	
 atoms	3	atom	
 atonement	3	atonement	
@@ -26843,9 +26843,10 @@ bureaus	3	bureaus
 burgle	3	burgle	
 burgled	3	burgle	
 burgling	3	burgle	
-burgundies	3	burgundy	
-burgundy	3	burgundy	
 burlap	3	burlap	
+burlesque	3	burlesque	
+burlesqued	3	burlesque	
+burlesques	3	burlesque	
 burlier	3	burly	
 burly	3	burly	
 burnings	3	burning	
@@ -27428,6 +27429,8 @@ commonplace	3	commonplace
 commonplaces	3	commonplace	
 commotion	3	commotion	
 commotions	3	commotion	
+communique	3	communique	
+communiques	3	communique	
 communist	3	communist	
 communists	3	communist	
 compact	3	compact	
@@ -28255,6 +28258,8 @@ delinquents	3	delinquent
 delirious	3	delirious	
 delirium	3	delirium	
 deliverance	3	deliverance	
+demagogue	3	demagogue	
+demagogues	3	demagogue	
 demeanor	3	demeanor	
 demerit	3	demerit	
 demerits	3	demerit	
@@ -29694,8 +29699,6 @@ finisher	3	finisher
 finishers	3	finisher	
 fink	3	fink	
 finks	3	fink	
-fireball	3	fireball	
-fireballs	3	fireball	
 fireman	3	fireman	
 firemen	3	firemen	
 fireproof	3	fireproof	
@@ -30473,6 +30476,10 @@ hankering	3	hanker
 hankers	3	hanker	
 haphazard	3	haphazard	
 hapless	3	hapless	
+harangue	3	harangue	
+harangued	3	harangue	
+harangues	3	harangue	
+haranguing	3	harangue	
 hardball	3	hardball	
 hardcover	3	hardcover	
 hardcovers	3	hardcover	
@@ -32160,8 +32167,6 @@ memorandum	3	memorandum
 memorandums	3	memorandum	
 memorial	3	memorial	
 memorials	3	memorial	
-menagerie	3	menagerie	
-menageries	3	menagerie	
 menial	3	menial	
 menials	3	menial	
 menopause	3	menopause	
@@ -32433,6 +32438,8 @@ monitoring	3	monitor
 monitors	3	monitor	
 monochrome	3	monochrome	
 monochromes	3	monochrome	
+monologue	3	monologue	
+monologues	3	monologue	
 monsieur	3	monsieur	
 monumental	3	monumental	
 mooch	3	mooch	
@@ -32724,8 +32731,6 @@ obligated	3	obligate
 obligates	3	obligate	
 obligating	3	obligate	
 obligatory	3	obligatory	
-oblique	3	oblique	
-obliques	3	oblique	
 oblong	3	oblong	
 oblongs	3	oblong	
 obscure	3	obscure	
@@ -33415,7 +33420,6 @@ pickpocket	3	pickpocket
 pickpockets	3	pickpocket	
 pictorial	3	pictorial	
 pictorials	3	pictorial	
-picturesque	3	picturesque	
 pidgin	3	pidgin	
 pidgins	3	pidgin	
 piecemeal	3	piecemeal	
@@ -33901,8 +33905,6 @@ progressed	3	progress
 progresses	3	progress	
 progressing	3	progress	
 proliferation	3	proliferation	
-prologue	3	prologue	
-prologues	3	prologue	
 promenade	3	promenade	
 promenades	3	promenade	
 promenading	3	promenade	
@@ -35831,8 +35833,11 @@ stealthiest	3	stealthy
 stealthy	3	stealthy	
 steamer	3	steamer	
 steamers	3	steamer	
+steamier	3	steamy	
+steamiest	3	steamy	
 steamship	3	steamship	
 steamships	3	steamship	
+steamy	3	steamy	
 steed	3	steed	
 steeds	3	steed	
 steeper	3	steeper	
@@ -36194,8 +36199,6 @@ symposiums	3	symposium
 symptom	3	symptom	
 symptomatic	3	symptomatic	
 symptoms	3	symptom	
-synagogue	3	synagogue	
-synagogues	3	synagogue	
 sync	3	sync	
 synced	3	sync	
 synchronize	3	synchronize	
@@ -38124,6 +38127,8 @@ apter	4	apter
 aquaculture	4	aquaculture	
 aquifer	4	aquifer	
 aquifers	4	aquifer	
+arabesque	4	arabesque	
+arabesques	4	arabesque	
 arachnid	4	arachnid	
 arachnids	4	arachnid	
 arbitrage	4	arbitrage	
@@ -38251,6 +38256,8 @@ asymptotic	4	asymptotic
 atelier	4	atelier	
 ateliers	4	atelier	
 atheistic	4	atheistic	
+atoll	4	atoll	
+atolls	4	atoll	
 atria	4	atria	
 atrial	4	atrial	
 atrophied	4	atrophy	
@@ -39102,15 +39109,14 @@ burglarize	4	burglarize
 burglarized	4	burglarize	
 burglarizing	4	burglarize	
 burgs	4	burg	
+burgundies	4	burgundy	
+burgundy	4	burgundy	
 burka	4	burka	
 burkas	4	burka	
 burke	4	burke	
 burkes	4	burke	
 burl	4	burl	
 burled	4	burl	
-burlesque	4	burlesque	
-burlesqued	4	burlesque	
-burlesques	4	burlesque	
 burls	4	burl	
 burs	4	bur	
 bursa	4	bursa	
@@ -39873,8 +39879,6 @@ communicable	4	communicable
 communicative	4	communicative	
 communicator	4	communicator	
 communicators	4	communicator	
-communique	4	communique	
-communiques	4	communique	
 commutative	4	commutative	
 compaction	4	compaction	
 compactor	4	compactor	
@@ -40626,8 +40630,6 @@ delinquency	4	delinquency
 deliriously	4	deliriously	
 delis	4	delis	
 delusional	4	delusional	
-demagogue	4	demagogue	
-demagogues	4	demagogue	
 demarcation	4	demarcation	
 demarcations	4	demarcation	
 demesne	4	demesne	
@@ -41875,6 +41877,8 @@ finery	4	finery
 finicky	4	finicky	
 finis	4	finis	
 finny	4	finny	
+fireball	4	fireball	
+fireballs	4	fireball	
 firebrand	4	firebrand	
 firebrands	4	firebrand	
 firecracker	4	firecracker	
@@ -42711,10 +42715,6 @@ hankie	4	hankie
 hansom	4	hansom	
 hap	4	hap	
 haphazardly	4	haphazardly	
-harangue	4	harangue	
-harangued	4	harangue	
-harangues	4	harangue	
-haranguing	4	harangue	
 harbinger	4	harbinger	
 harbingers	4	harbinger	
 harbour	4	harbour	
@@ -44620,6 +44620,8 @@ memorialized	4	memorialize
 memorializes	4	memorialize	
 memorializing	4	memorialize	
 menage	4	menage	
+menagerie	4	menagerie	
+menageries	4	menagerie	
 mendicant	4	mendicant	
 mendicants	4	mendicant	
 menfolk	4	menfolk	
@@ -44895,8 +44897,6 @@ monographs	4	monograph
 monolith	4	monolith	
 monolithic	4	monolithic	
 monoliths	4	monolith	
-monologue	4	monologue	
-monologues	4	monologue	
 monopolize	4	monopolize	
 monopolized	4	monopolize	
 monopolizes	4	monopolize	
@@ -46133,6 +46133,7 @@ plantar	4	plantar
 plasterer	4	plasterer	
 plasterers	4	plasterer	
 plasticity	4	plasticity	
+plastique	4	plastique	
 platelet	4	platelet	
 platelets	4	platelet	
 platen	4	platen	
@@ -48569,6 +48570,7 @@ stationers	4	stationer
 statistician	4	statistician	
 statisticians	4	statistician	
 statuary	4	statuary	
+statuesque	4	statuesque	
 statuette	4	statuette	
 statuettes	4	statuette	
 staunchest	4	staunchest	
@@ -49407,6 +49409,8 @@ travelled	4	travelled
 traveller	4	traveller	
 travellers	4	traveller	
 travelling	4	travelling	
+travelogue	4	travelogue	
+travelogues	4	travelogue	
 treasonous	4	treasonous	
 treatable	4	treatable	
 treeless	4	treeless	
@@ -51123,8 +51127,6 @@ aquatint	5	aquatint
 aquatints	5	aquatint	
 aquavit	5	aquavit	
 aquiline	5	aquiline	
-arabesque	5	arabesque	
-arabesques	5	arabesque	
 arak	5	arak	
 arb	5	arb	
 arbitral	5	arbitral	
@@ -52179,6 +52181,8 @@ cabochons	5	cabochon
 caboodle	5	caboodle	
 cabriolet	5	cabriolet	
 cabriolets	5	cabriolet	
+cacique	5	cacique	
+caciques	5	cacique	
 cacophonous	5	cacophonous	
 caddis	5	caddis	
 caddish	5	caddish	
@@ -52395,6 +52399,7 @@ castellated	5	castellated
 castigation	5	castigation	
 casualness	5	casualness	
 casuistry	5	casuistry	
+catafalque	5	catafalque	
 catalepsy	5	catalepsy	
 cataloger	5	cataloger	
 catalogers	5	cataloger	
@@ -58030,6 +58035,7 @@ merchandisers	5	merchandiser
 merchantman	5	merchantman	
 merchantmen	5	merchantmen	
 mercuric	5	mercuric	
+merengue	5	merengue	
 merganser	5	merganser	
 mergansers	5	merganser	
 meritocracy	5	meritocracy	
@@ -58505,7 +58511,6 @@ muons	5	muon
 muralist	5	muralist	
 muralists	5	muralist	
 mure	5	mure	
-murex	5	murex	
 murine	5	murine	
 murkiness	5	murkiness	
 murrain	5	murrain	
@@ -58939,6 +58944,8 @@ ochre	5	ochre
 ocker	5	ocker	
 octavo	5	octavo	
 oculus	5	oculus	
+odalisque	5	odalisque	
+odalisques	5	odalisque	
 oddments	5	oddments	
 odeon	5	odeon	
 odorous	5	odorous	
@@ -59816,7 +59823,6 @@ plasmodium	5	plasmodium
 plasterboard	5	plasterboard	
 plastid	5	plastid	
 plastids	5	plastid	
-plastique	5	plastique	
 plateful	5	plateful	
 plater	5	plater	
 plats	5	plats	
@@ -60043,6 +60049,7 @@ prates	5	prate
 pratfall	5	pratfall	
 pratfalls	5	pratfall	
 prating	5	prate	
+pratique	5	pratique	
 praxis	5	praxis	
 prayerful	5	prayerful	
 prayerfully	5	prayerfully	
@@ -62249,7 +62256,6 @@ statically	5	statically
 statist	5	statist	
 stator	5	stator	
 stators	5	stator	
-statuesque	5	statuesque	
 statutorily	5	statutorily	
 steadfastness	5	steadfastness	
 steadiness	5	steadiness	
@@ -63297,8 +63303,6 @@ trapezium	5	trapezium
 trapezoidal	5	trapezoidal	
 traumatised	5	traumatised	
 trave	5	trave	
-travelogue	5	travelogue	
-travelogues	5	travelogue	
 traversal	5	traversal	
 traversals	5	traversal	
 traves	5	trave	
@@ -68614,8 +68618,6 @@ cachinnation	5	cachinnation	stretch
 cachou	5	cachou	stretch
 cachous	5	cachous	stretch
 cachucha	5	cachucha	stretch
-cacique	5	cacique	stretch
-caciques	5	cacique	stretch
 cackler	5	cackler	stretch
 cacodemon	5	cacodemon	stretch
 cacodyl	5	cacodyl	stretch
@@ -69108,7 +69110,6 @@ cataclinal	5	cataclinal	stretch
 cataclysmal	5	cataclysmal	stretch
 cataclysmically	5	cataclysmically	stretch
 catadromous	5	catadromous	stretch
-catafalque	5	catafalque	stretch
 catalase	5	catalase	stretch
 catalectic	5	catalectic	stretch
 cataleptic	5	cataleptic	stretch
@@ -82761,7 +82762,6 @@ mercurialize	5	mercurialize	stretch
 mercurially	5	mercurially	stretch
 mercurialness	5	mercurialness	stretch
 mercurous	5	mercurous	stretch
-merengue	5	merengue	stretch
 meretricious	5	meretricious	stretch
 meretriciously	5	meretriciously	stretch
 meretriciousness	5	meretriciousness	stretch
@@ -83809,6 +83809,7 @@ munitioner	5	munitioner	stretch
 muntin	5	muntin	stretch
 muntjac	5	muntjac	stretch
 murage	5	murage	stretch
+murex	5	murex	stretch
 muriate	5	muriate	stretch
 muricate	5	muricate	stretch
 murices	5	murices	stretch
@@ -85075,8 +85076,6 @@ octuplet	5	octuplet	stretch
 oculi	5	oculi	stretch
 oculist	5	oculist	stretch
 oculomotor	5	oculomotor	stretch
-odalisque	5	odalisque	stretch
-odalisques	5	odalisque	stretch
 oddment	5	oddment	stretch
 odea	5	odea	stretch
 odeum	5	odeum	stretch
@@ -87947,7 +87946,6 @@ prandial	5	prandial	stretch
 prase	5	prase	stretch
 praseodymium	5	praseodymium	stretch
 pratincole	5	pratincole	stretch
-pratique	5	pratique	stretch
 prattler	5	prattler	stretch
 prau	5	prau	stretch
 praxes	5	praxes	stretch

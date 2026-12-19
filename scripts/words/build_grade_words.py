@@ -29,6 +29,9 @@ from wordfreq import zipf_frequency as _zipf_frequency
 
 ROOT = Path(__file__).resolve().parents[2]
 HAND = ROOT / 'data/words/hand'
+# Hand-checked syllable counts for words the vowel rules get wrong (maybe, hundred, ragged).
+SYLLABLE_COUNTS = {w: int(n) for line in (HAND / 'syllables.txt').open()
+                   if not line.startswith('#') for w, n in [line.split()]}
 OUT = ROOT / 'data/words/grade-words.tsv'
 
 GRADES = ['K', '1', '2', '3', '4', '5']
@@ -117,31 +120,47 @@ def scowl_levels(scowl):
 # Below this frequency (wordfreq zipf), a form of a K or 1st grade word waits for 2nd grade.
 RARE_FORM = 1.5
 
-# Words that end in -ed and say it as its own syllable, though not after t or d.
-TWO_SYLLABLE_ED = frozenset('ragged rugged jagged crooked wicked naked beloved '
-                            'dogged wretched crabbed'.split())
+SIBILANT_ES = ('ses', 'xes', 'zes', 'ches', 'shes', 'ges', 'ces')
 
 
-def syllables(word):
-    if "'" in word:  # a contraction counts like its first word: aren't like are, i'll like i
-        return syllables(word.replace("n't", '').split("'")[0] or 'a')
+def vowel_groups(word):
     count, previous = 0, False
     for ch in word:
         vowel = ch in 'aeiouy'
         if vowel and not previous:
             count += 1
         previous = vowel
-    # A silent e at the end (bake, hole, but not table) or before -d or -s (baked, cakes, called,
-    # but not wanted, boxes or tickled).
-    if word in TWO_SYLLABLE_ED:
-        return count
-    if (word.endswith('e') and word[-2] not in 'aeiouy' and count > 1
-            and not (word.endswith('le') and word[-3] not in 'aeiouy')):
+    return count
+
+
+def ends_in_silent_e(word):
+    """bake, hole, tongue, league; not table (-le after a consonant), rescue or movie."""
+    if word.endswith(('gue', 'que')):
+        return True
+    return word[-2] not in 'aeiouy' and not (word.endswith('le') and word[-3] not in 'aeiouy')
+
+
+def ends_in_silent_ed_or_es(word):
+    """baked, cakes, called; not wanted, boxes or tickled."""
+    if len(word) < 4 or word[-3] in 'aeiouy':
+        return False
+    if word[-3] == 'l' and word[-4] not in 'aeiouylrw':
+        return False
+    if word.endswith('ed'):
+        return word[-3] not in 'td'
+    return word.endswith('es') and not word.endswith(SIBILANT_ES)
+
+
+def syllables(word):
+    """A word's syllable count, from its vowels, with the hand-checked exceptions in syllables.txt."""
+    if word in SYLLABLE_COUNTS:
+        return SYLLABLE_COUNTS[word]
+    if "'" in word:  # a contraction counts like its first word: aren't like are, i'll like i
+        return syllables(word.replace("n't", '').split("'")[0] or 'a')
+    count = vowel_groups(word)
+    if count > 1 and word.endswith('e') and ends_in_silent_e(word):
         count -= 1
-    elif (count > 1 and len(word) > 3 and word[-3] not in 'aeiouy'
-            and not (word[-3] == 'l' and word[-4] not in 'aeiouylrw')
-            and ((word.endswith('ed') and word[-3] not in 'td')
-                 or (word.endswith('es') and not word.endswith(('ses', 'xes', 'zes', 'ches', 'shes', 'ges', 'ces'))))):
+    elif count > 1 and ends_in_silent_ed_or_es(word):
         count -= 1
     return max(count, 1)
 
