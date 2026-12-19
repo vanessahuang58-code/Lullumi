@@ -14,7 +14,7 @@ import { hush, say } from '@/reading/speech';
 import { isNewWord, plainWord, soundParts, tokens } from '@/reading/words';
 
 import type { ReadAloudWhat } from './settings';
-import { PageWords } from './WordHelp';
+import { PageWords, SoundParts } from './WordHelp';
 
 /** Words a child practises after a read that didn't pass, at most. */
 const practiceAtMost = 3;
@@ -37,7 +37,7 @@ export function ReadAloudTurn({
   text,
   what,
   passLevel,
-  onPass,
+  onDone,
   onClose,
 }: {
   readonly name: string;
@@ -46,7 +46,7 @@ export function ReadAloudTurn({
   readonly what: ReadAloudWhat;
   readonly passLevel: PassLevel;
   /** The child read (or skipped): open the next page. */
-  readonly onPass: () => void;
+  readonly onDone: () => void;
   /** Put the turn away without turning the page. */
   readonly onClose: () => void;
 }) {
@@ -60,11 +60,13 @@ export function ReadAloudTurn({
   const transcript = useRef('');
   const listener = useRef<Listener | undefined>(undefined);
 
+  const live = useRef(true);
+
   useEffect(() => {
-    let live = true;
-    void hearingSupport().then((support) => live && setHearing(support));
+    live.current = true;
+    void hearingSupport().then((support) => live.current && setHearing(support));
     return () => {
-      live = false;
+      live.current = false;
       listener.current?.cancel();
       hush();
     };
@@ -78,19 +80,9 @@ export function ReadAloudTurn({
       return;
     }
     const said = transcript.current;
-    const flags = heardWords(words, said);
-    setHeard(flags);
-    if (!said.trim()) {
-      setPhase({ at: 'ask', note: 'Lumi didn’t hear anything. Try again, a little louder?' });
-    } else if (passes(passLevel, flags, said)) {
-      setPhase({ at: 'passed' });
-    } else {
-      // New words first: they're the ones worth sounding out.
-      const missed = [...new Set(words.filter((word, at) => word && !flags[at]))].sort(
-        (a, b) => Number(isNewWord(b)) - Number(isNewWord(a)),
-      );
-      setPhase({ at: 'practice', words: missed.slice(0, practiceAtMost), word: 0 });
-    }
+    const result = readResult(words, said, passLevel);
+    setHeard(result.heard);
+    setPhase(result.phase);
   }
 
   async function start() {
@@ -99,7 +91,10 @@ export function ReadAloudTurn({
     hush();
     if (hearing === 'needs-download') {
       setPhase({ at: 'readying' });
-      if (!(await prepareHearing())) {
+      const prepared = await prepareHearing();
+      // The turn was put away during the download: don't start listening.
+      if (!live.current) return;
+      if (!prepared) {
         setHearing('unavailable');
         setPhase({ at: 'ask' });
         return;
@@ -140,7 +135,7 @@ export function ReadAloudTurn({
               <Dialog.Title size="lg" style={styles.center}>
                 {`Beautiful reading, ${name}!`}
               </Dialog.Title>
-              <Button tone="accent" size="lg" style={styles.wide} onPress={onPass}>
+              <Button tone="accent" size="lg" style={styles.wide} onPress={onDone}>
                 Next page →
               </Button>
             </>
@@ -217,7 +212,7 @@ export function ReadAloudTurn({
               <Button tone="neutral" variant="soft" size="md" onPress={() => say(target)}>
                 📖 Read it together
               </Button>
-              <Button tone="neutral" variant="ghost" size="md" onPress={onPass}>
+              <Button tone="neutral" variant="ghost" size="md" onPress={onDone}>
                 Skip for now
               </Button>
             </Inline>
@@ -247,18 +242,7 @@ function Practice({
       </Dialog.Title>
       <Text role="headingXl">{word}</Text>
       <Inline gap="2" wrap="wrap" justify="center">
-        {soundParts(word).map((part, at) => (
-          <Button
-            key={at}
-            tone="accent"
-            variant="outline"
-            size="lg"
-            accessibilityLabel={`Hear ${part}`}
-            onPress={() => say(part, { slow: true })}
-          >
-            {part}
-          </Button>
-        ))}
+        <SoundParts parts={soundParts(word)} />
         <Button
           tone="accent"
           variant="soft"
@@ -277,6 +261,30 @@ function Practice({
       </Button>
     </>
   );
+}
+
+/**
+ * How a read went: the words heard, and what comes next. Nothing heard asks
+ * again; a pass opens the page; otherwise the missed words, new ones first,
+ * are practised together.
+ */
+export function readResult(
+  words: readonly string[],
+  said: string,
+  passLevel: PassLevel,
+): { readonly heard: readonly boolean[]; readonly phase: Phase } {
+  const heard = heardWords(words, said);
+  if (!said.trim()) {
+    return {
+      heard,
+      phase: { at: 'ask', note: 'Lumi didn’t hear anything. Try again, a little louder?' },
+    };
+  }
+  if (passes(passLevel, heard, said)) return { heard, phase: { at: 'passed' } };
+  const missed = [...new Set(words.filter((word, at) => word && !heard[at]))].sort(
+    (a, b) => Number(isNewWord(b)) - Number(isNewWord(a)),
+  );
+  return { heard, phase: { at: 'practice', words: missed.slice(0, practiceAtMost), word: 0 } };
 }
 
 /** Which printed words glow: each word heard so far, never a mark alone. */

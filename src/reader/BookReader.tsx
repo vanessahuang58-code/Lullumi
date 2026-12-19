@@ -71,13 +71,13 @@ function BookFlow({ book, night }: { readonly book: Book; readonly night: boolea
   const bank = useSuspense(getWordBank);
   const savedWords = new Set(bank.words.map((saved) => saved.word));
   const bookmark = useSuspense(getBookmark, { book: story.id });
-  const [hero, setHero] = useState<ReaderSettingsValues>(() => settingsValues(settings));
+  const [hero, setHero] = useState<ReaderSettingsValues>(() => ({ ...settings }));
   const [place, setPlace] = useState<Place>({ at: 'cover' });
   const [progress, setProgress] = useState<Progress>({ picks: [], keptGoing: false });
   /** Steps whose page the child has read aloud (or skipped), so they turn freely now. */
   const [readSteps, setReadSteps] = useState<ReadonlySet<number>>(() => new Set());
   /** The step whose read-aloud turn is showing, if one is. */
-  const [turnAt, setTurnAt] = useState<number | undefined>(undefined);
+  const [turning, setTurning] = useState(false);
   /** The word whose card is open; empty for none. */
   const [helpWord, setHelpWord] = useState('');
   /** Steps whose page already counted toward the child's word stars this reading. */
@@ -165,7 +165,7 @@ function BookFlow({ book, night }: { readonly book: Book; readonly night: boolea
   /** Turns to a step, unless the page showing waits to be read first: then it's the child's turn. */
   function turnTo(target: number) {
     if (target > current && waitsForReading(current)) {
-      setTurnAt(current);
+      setTurning(true);
       return;
     }
     if (target > current) meetSavedWords(current);
@@ -181,11 +181,11 @@ function BookFlow({ book, night }: { readonly book: Book; readonly night: boolea
     if (words !== bank.words) void ctrl.fetch(saveWordBank, words);
   }
 
-  function readIt(at: number) {
-    meetSavedWords(at);
-    setReadSteps(new Set(readSteps).add(at));
-    setTurnAt(undefined);
-    if (at + 1 < shown.length) goTo(at + 1);
+  function readIt() {
+    meetSavedWords(current);
+    setReadSteps(new Set(readSteps).add(current));
+    setTurning(false);
+    if (next !== undefined) goTo(next);
   }
 
   const locked = next !== undefined && waitsForReading(current);
@@ -315,15 +315,15 @@ function BookFlow({ book, night }: { readonly book: Book; readonly night: boolea
         onToggleSave={() => void ctrl.fetch(saveWordBank, toggleWord(bank.words, helpWord))}
         onClose={() => setHelpWord('')}
       />
-      {turnAt !== undefined && shown[turnAt]?.kind === 'page' ? (
+      {turning && currentText !== undefined ? (
         <ReadAloudTurn
-          key={turnAt}
+          key={current}
           name={name}
-          text={pageWords((shown[turnAt] as { readonly page: number }).page)}
+          text={currentText}
           what={hero.readAloudWhat}
           passLevel={hero.passLevel}
-          onPass={() => readIt(turnAt)}
-          onClose={() => setTurnAt(undefined)}
+          onDone={readIt}
+          onClose={() => setTurning(false)}
         />
       ) : null}
     </Surface>
@@ -591,29 +591,3 @@ const styles = StyleSheet.create({
   answers: { width: '100%', maxWidth: 360 },
   bar: { paddingHorizontal: 16, paddingVertical: 8 },
 });
-
-/** The saved settings as the values the cover edits. */
-function settingsValues(settings: ReaderSettingsValues): ReaderSettingsValues {
-  const {
-    name,
-    age,
-    level,
-    wordHelp,
-    markNewWords,
-    readAloud,
-    readAloudWhat,
-    passLevel,
-    readAloudAtBedtime,
-  } = settings;
-  return {
-    name,
-    age,
-    level,
-    wordHelp,
-    markNewWords,
-    readAloud,
-    readAloudWhat,
-    passLevel,
-    readAloudAtBedtime,
-  };
-}

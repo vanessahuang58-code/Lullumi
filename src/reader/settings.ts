@@ -1,19 +1,19 @@
 import { Endpoint, Entity } from '@data-client/endpoint';
 
-import type { PassLevel } from '@/reading/match';
+import { passLevels, type PassLevel } from '@/reading/match';
 import { ageGroups, readingLevels } from '@/stories/starter/reading';
 import type { AgeGroup, ReadingLevel } from '@/stories/starter/types';
 import { loadSaved, save } from '@/storage/device';
 
 /** How often a page waits for the child to read it aloud before the next one opens. */
-export type ReadAloudOften = 'off' | 'some' | 'every';
-export const readAloudOften: readonly ReadAloudOften[] = ['off', 'some', 'every'];
+export const readAloudOften = ['off', 'some', 'every'] as const;
+export type ReadAloudOften = (typeof readAloudOften)[number];
 
 /** What the child reads aloud at a read-aloud turn: the page's trickiest word, or the whole page. */
-export type ReadAloudWhat = 'word' | 'page';
-export const readAloudWhat: readonly ReadAloudWhat[] = ['word', 'page'];
+export const readAloudWhat = ['word', 'page'] as const;
+export type ReadAloudWhat = (typeof readAloudWhat)[number];
 
-export const passLevels: readonly PassLevel[] = ['try', 'close', 'every'];
+export { passLevels };
 
 /** Who the hero is, how the words read, and the grown-up's reading help: set once, used by every book. */
 export class ReaderSettings extends Entity {

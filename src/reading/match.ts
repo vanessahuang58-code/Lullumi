@@ -4,7 +4,8 @@ import { plainWord } from './words';
  * How close a child's reading must be to open the next page, as a grown-up
  * sets it: any real try, most of the words, or every word.
  */
-export type PassLevel = 'try' | 'close' | 'every';
+export const passLevels = ['try', 'close', 'every'] as const;
+export type PassLevel = (typeof passLevels)[number];
 
 /** Share of a page's words a "close" read needs. */
 export const closeShare = 0.7;
@@ -19,7 +20,7 @@ export function heardWords(expected: readonly string[], transcript: string): rea
     .split(/[\s-]+/)
     .map(plainWord)
     .filter(Boolean)
-    .map((word) => numberWords[word] ?? word);
+    .map((word) => numberWords.get(word) ?? word);
   let from = 0;
   return expected.map((word) => {
     // Look a few words ahead, so a repeated or extra word doesn't lose the place.
@@ -39,7 +40,7 @@ export function heardWords(expected: readonly string[], transcript: string): rea
 }
 
 /** Listeners often write small numbers as digits: "3" for "three". */
-const numberWords: Readonly<Record<string, string>> = Object.fromEntries(
+const numberWords: ReadonlyMap<string, string> = new Map(
   'zero one two three four five six seven eight nine ten eleven twelve'
     .split(' ')
     .map((word, at) => [String(at), word]),

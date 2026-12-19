@@ -15,9 +15,12 @@ export interface SavedWord {
 /** Times a saved word is met before its star says "I know it!". */
 export const knowItAfter = 5;
 
+/** The bank's id, which is also its name in the device's storage. */
+const bankId = 'word-bank';
+
 /** The child's word stars: tricky words saved to meet again in later stories. */
 export class WordBank extends Entity {
-  readonly id = 'word-bank';
+  readonly id = bankId;
   readonly words: readonly SavedWord[] = [];
 
   static override key = 'WordBank';
@@ -26,7 +29,7 @@ export class WordBank extends Entity {
   static override process(input: Partial<WordBank>): Partial<WordBank> {
     const words = Array.isArray(input.words) ? input.words : [];
     return {
-      id: 'word-bank',
+      id: bankId,
       words: words.filter(
         (saved): saved is SavedWord =>
           typeof saved?.word === 'string' &&
@@ -38,17 +41,15 @@ export class WordBank extends Entity {
   }
 }
 
-const bankName = 'word-bank';
-
 export const getWordBank = new Endpoint(
-  async () => ({ id: 'word-bank', words: loadSaved<{ words: unknown }>(bankName)?.words }),
+  async () => ({ id: bankId, words: loadSaved<{ words: unknown }>(bankId)?.words }),
   { schema: WordBank, name: 'getWordBank' },
 );
 
 export const saveWordBank = new Endpoint(
   async (words: readonly SavedWord[]) => {
-    save(bankName, { words });
-    return { id: 'word-bank', words };
+    save(bankId, { words });
+    return { id: bankId, words };
   },
   { schema: WordBank, name: 'saveWordBank', sideEffect: true },
 );
@@ -81,14 +82,12 @@ export function storiesWithWords<S extends StarterStory>(
   const wanted = new Set(saved.map(plainWord));
   return stories
     .map((story) => {
-      const found = new Set<string>();
-      for (const levels of Object.values(story.text)) {
-        for (const pages of Object.values(levels)) {
-          for (const page of pages) {
-            for (const { word } of tokens(page)) if (wanted.has(word)) found.add(word);
-          }
-        }
-      }
+      const pages = Object.values(story.text).flatMap((levels) => Object.values(levels).flat());
+      const found = new Set(
+        pages
+          .flatMap((page) => tokens(page).map((token) => token.word))
+          .filter((word) => wanted.has(word)),
+      );
       return { story, words: [...found] };
     })
     .filter((match) => match.words.length > 0)
