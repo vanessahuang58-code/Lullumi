@@ -78,9 +78,12 @@ if (!args.length && !preview) {
     "/** Each starter story's drawn cover, by story id. Painted books use their first page instead. */",
     'export const coverArt: Readonly<Record<string, number>> = {',
     // Quote a key only where Prettier would, so the output passes format:check.
-    ...[...all]
-      .sort()
-      .map((id) => `  ${/^[a-z_$][\w$]*$/i.test(id) ? id : `'${id}'`}: ${name(id)},`),
+    ...[...all].sort().map((id) => {
+      const key = /^[a-z_$][\w$]*$/i.test(id) ? id : `'${id}'`;
+      const line = `  ${key}: ${name(id)},`;
+      // Prettier wraps an entry longer than its 100-column print width.
+      return line.length > 100 ? `  ${key}:\n    ${name(id)},` : line;
+    }),
     '};',
     '',
   ];

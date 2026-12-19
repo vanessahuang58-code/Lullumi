@@ -1,6 +1,7 @@
 import { Endpoint, Entity } from '@data-client/endpoint';
 
-import { ageGroups, readingLevels, type AgeGroup, type ReadingLevel } from '@/stories/starter';
+import { ageGroups, readingLevels } from '@/stories/starter/reading';
+import type { AgeGroup, ReadingLevel } from '@/stories/starter/types';
 import { loadSaved, save } from '@/storage/device';
 
 /** The longest name a child can type. */

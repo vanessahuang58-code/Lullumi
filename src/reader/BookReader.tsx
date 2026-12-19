@@ -22,8 +22,8 @@ import {
   readingLevels,
   storyPages,
   withName,
-  type ReadingLevel,
-} from '@/stories/starter';
+} from '@/stories/starter/reading';
+import type { ReadingLevel } from '@/stories/starter/types';
 import { themes } from '@/theme/themes';
 import { ChoiceChips } from '@/ui/ChoiceChips';
 import { Page } from '@/ui/Page';

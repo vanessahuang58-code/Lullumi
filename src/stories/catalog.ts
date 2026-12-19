@@ -1,6 +1,7 @@
-import { allBooks } from '@/reader/books';
+import { drawnCover, paintedById } from '@/reader/books';
 
-import { withName } from './starter';
+import { library } from './library';
+import { withName } from './starter/reading';
 import { genres, type Genre } from './starter/types';
 
 /** Night stories are slow and end with goodnight; day stories are playful. */
@@ -24,21 +25,36 @@ function capitalizeFirst(text: string): string {
   return text.charAt(0).toUpperCase() + text.slice(1);
 }
 
+const shelfEntry = new Map(library.map((entry) => [entry.id, entry]));
+
+function paintedEntry(id: string) {
+  const entry = shelfEntry.get(id);
+  if (!entry) throw new Error(`Painted book ${id} is not in src/stories/library.ts`);
+  return entry;
+}
+
 /**
  * The stories on the shelf, every one ready to read: the painted books first,
  * then the starter library. Until the story maker saves the family's own
  * stories, the shelf holds Lullumi's hand-written starter stories.
  */
-export const stories: readonly Story[] = allBooks.map(({ story, pictures }) => ({
-  id: story.id,
-  title: story.title,
-  mood: story.mood,
-  ...(story.genre ? { genre: story.genre } : {}),
-  pages: pictures.length,
-  cover: pictures[0]!,
-  // The shelf is for grown-ups choosing, before a hero is named.
-  blurb: capitalizeFirst(withName(story.blurb, 'your child')),
-}));
+export const stories: readonly Story[] = [
+  // Painted books first, in their own order.
+  ...[...paintedById.keys()].map(paintedEntry),
+  ...library.filter((entry) => !paintedById.has(entry.id)),
+].map((entry) => {
+  const pictures = paintedById.get(entry.id)?.pictures;
+  return {
+    id: entry.id,
+    title: entry.title,
+    mood: entry.mood,
+    ...(entry.genre ? { genre: entry.genre } : {}),
+    pages: pictures?.length ?? entry.pages,
+    cover: pictures?.[0] ?? drawnCover(entry.id),
+    // The shelf is for grown-ups choosing, before a hero is named.
+    blurb: capitalizeFirst(withName(entry.blurb, 'your child')),
+  };
+});
 
 /** A shelf row: a genre's books, or the first stories, which have no genre. */
 export type ShelfName = Genre | 'favorites';

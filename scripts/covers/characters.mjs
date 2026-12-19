@@ -197,6 +197,14 @@ const ears = {
     `<path d="M-30,-70 C-40,-110 -60,-118 -66,-108 C-52,-100 -46,-86 -44,-66Z M30,-70 C40,-110 60,-118 66,-108 C52,-100 46,-86 44,-66Z" fill="#f3e2c0" ${ink(3)}/><path d="M-60,-50 l-26,-8 l14,20Z M60,-50 l26,-8 l-14,20Z" fill="${c}" ${ink(3)}/>`,
   antlers: (c) =>
     `<g fill="none" stroke="#a8743e" stroke-width="9" stroke-linecap="round"><path d="M-30,-74 C-40,-110 -60,-130 -70,-150 M-46,-110 l-30,-6 M-56,-130 l8,-26"/><path d="M30,-74 C40,-110 60,-130 70,-150 M46,-110 l30,-6 M56,-130 l-8,-26"/></g><path d="M-56,-56 l-30,-10 l14,24Z M56,-56 l30,-10 l-14,24Z" fill="${c}" ${ink(3)}/>`,
+  comb: (c, inner, o) =>
+    `<path d="M-26,-70 C-34,-96 -14,-104 -8,-88 C-6,-112 18,-114 16,-90 C26,-104 44,-94 30,-70Z" fill="${o.combColor ?? '#e8443a'}" ${ink(3)}/>`,
+  banana: (c, inner) =>
+    `<path d="M-30,-62 C-50,-100 -50,-140 -36,-150 C-22,-130 -16,-100 -14,-70Z M30,-62 C50,-100 50,-140 36,-150 C22,-130 16,-100 14,-70Z" fill="${c}" ${ink(3.5)}/><path d="M-30,-76 C-40,-100 -40,-124 -36,-134 C-28,-118 -24,-98 -22,-80Z M30,-76 C40,-100 40,-124 36,-134 C28,-118 24,-98 22,-80Z" fill="${inner}"/>`,
+  nubs: (c, inner) =>
+    `<ellipse cx="-44" cy="-76" rx="11" ry="20" transform="rotate(-28 -44 -76)" fill="${c}" ${ink(3)}/><ellipse cx="44" cy="-76" rx="11" ry="20" transform="rotate(28 44 -76)" fill="${c}" ${ink(3)}/><ellipse cx="-44" cy="-74" rx="5" ry="11" transform="rotate(-28 -44 -74)" fill="${inner}"/><ellipse cx="44" cy="-74" rx="5" ry="11" transform="rotate(28 44 -74)" fill="${inner}"/>`,
+  bumps: (c) =>
+    `<circle cx="-24" cy="-58" r="26" fill="${c}" ${ink(3.5)}/><circle cx="24" cy="-58" r="26" fill="${c}" ${ink(3.5)}/>`,
   none: () => '',
 };
 
@@ -212,6 +220,18 @@ const tails = {
     `<path d="M54,100 C110,110 120,40 90,40 C70,40 74,70 92,66" fill="none" stroke="${c}" stroke-width="12" stroke-linecap="round"/>`,
   dragon: (c) =>
     `<path d="M50,110 C110,130 150,90 160,50 L176,60 L162,30 L140,48 C130,80 100,96 56,86Z" fill="${c}" ${ink(3.5)}/>`,
+  pig: (c) =>
+    `<path d="M56,84 C80,84 82,62 70,62 C60,62 62,78 76,76 C92,74 96,60 92,52" fill="none" stroke="${INK}" stroke-width="11" stroke-linecap="round"/><path d="M56,84 C80,84 82,62 70,62 C60,62 62,78 76,76 C92,74 96,60 92,52" fill="none" stroke="${c}" stroke-width="6" stroke-linecap="round"/>`,
+  rooster: (c, tip) =>
+    `<g ${ink(3)}><path d="M40,70 C70,-40 160,-50 170,20 C140,-10 100,0 60,80Z" fill="${tip}"/><path d="M44,76 C90,-10 160,0 160,60 C130,30 100,40 60,90Z" fill="${dark(tip, 0.25)}"/><path d="M46,84 C96,30 150,50 140,96 C120,70 96,76 62,98Z" fill="${light(tip, 0.25)}"/></g>`,
+  hen: (c) =>
+    `<path d="M48,60 C70,10 110,0 120,10 C110,30 112,50 118,70 C100,90 70,96 50,90Z" fill="${dark(c, 0.12)}" ${ink(3.5)}/>`,
+  fan: (c, tip) =>
+    `<path d="M-30,96 L-50,140 L-16,132 L0,146 L16,132 L50,140 L30,96Z" fill="${tip}" ${ink(3.5)}/>`,
+  flat: (c) =>
+    `<ellipse cx="96" cy="96" rx="58" ry="28" transform="rotate(-24 96 96)" fill="${dark(c, 0.35)}" ${ink(3.5)}/><path d="M60,96 l70,-30 M70,114 l64,-28 M80,80 l26,46 M104,72 l26,46" stroke="${dark(c, 0.6)}" stroke-width="2.5" opacity="0.6"/>`,
+  croc: (c) =>
+    `<path d="M50,112 C110,130 170,110 200,70 C170,84 120,90 56,80Z" fill="${c}" ${ink(3.5)}/><path d="M90,104 l10,-16 l10,14 M124,100 l10,-16 l10,12 M158,90 l10,-14 l8,10" fill="${dark(c, 0.2)}" ${ink(2.5)}/>`,
   none: () => '',
 };
 
@@ -263,6 +283,22 @@ export function critter(p, o) {
         },
       ).join('')}</g>`,
     );
+  if (extras.has('elytra'))
+    back.push(
+      `<g fill="${p.fill(o.shellColor ?? '#e8443a')}" ${ink(4)}><path d="M0,-20 C-70,-30 -110,40 -90,110 C-60,124 -20,120 0,110Z"/><path d="M0,-20 C70,-30 110,40 90,110 C60,124 20,120 0,110Z"/></g><g fill="${INK}" opacity="0.85"><circle cx="-62" cy="20" r="11"/><circle cx="-76" cy="76" r="9"/><circle cx="62" cy="20" r="11"/><circle cx="76" cy="76" r="9"/></g>`,
+    );
+  if (extras.has('abdomen'))
+    back.push(
+      `<ellipse cx="62" cy="96" rx="58" ry="40" transform="rotate(-20 62 96)" fill="${p.fill(c)}" ${ink(4)}/><path d="M50,64 q14,30 0,64 M80,62 q12,24 4,54" fill="none" stroke="${dark(c, 0.3)}" stroke-width="3" opacity="0.6"/>`,
+    );
+  if (extras.has('hoppers'))
+    back.push(
+      `<g fill="${p.fill(dark(c, 0.08))}" ${ink(3.5)}><path d="M-40,108 C-80,60 -100,10 -96,-16 C-80,-18 -64,20 -40,60Z M40,108 C80,60 100,10 96,-16 C80,-18 64,20 40,60Z"/></g><path d="M-96,-14 L-74,116 M96,-14 L74,116" fill="none" ${ink(9)}/><path d="M-96,-14 L-74,116 M96,-14 L74,116" fill="none" stroke="${c}" stroke-width="4" stroke-linecap="round"/>`,
+    );
+  if (extras.has('legs6'))
+    back.push(
+      `<path d="M-50,70 L-92,82 L-100,112 M50,70 L92,82 L100,112" fill="none" ${ink(9)}/><path d="M-50,70 L-92,82 L-100,112 M50,70 L92,82 L100,112" fill="none" stroke="${dark(c, 0.15)}" stroke-width="4" stroke-linecap="round"/>`,
+    );
   if (extras.has('hump'))
     back.push(
       `<path d="M-50,20 C-50,-50 10,-50 10,10 C10,-40 60,-40 60,20Z" fill="${p.fill(c)}" ${ink(4)}/>`,
@@ -270,15 +306,31 @@ export function critter(p, o) {
   const antennae = extras.has('antennae')
     ? `<path d="M-24,-70 C-30,-100 -40,-110 -46,-120 M24,-70 C30,-100 40,-110 46,-120" fill="none" ${ink(4)}/><circle cx="-46" cy="-122" r="10" fill="#ffd36a" ${ink(3)}/><circle cx="46" cy="-122" r="10" fill="#ffd36a" ${ink(3)}/>`
     : '';
+  const feelers = extras.has('feelers')
+    ? `<g fill="none"><path d="M-20,-70 L-34,-112 L-64,-124 M20,-70 L34,-112 L64,-124" ${ink(8)}/><path d="M-20,-70 L-34,-112 L-64,-124 M20,-70 L34,-112 L64,-124" stroke="${o.headColor ?? c}" stroke-width="3" stroke-linecap="round"/></g>`
+    : extras.has('whiskers')
+      ? `<path d="M-18,-70 C-30,-130 -70,-160 -110,-150 M18,-70 C30,-130 70,-160 110,-150" fill="none" ${ink(4)}/>`
+      : '';
+  const nh = o.neckH ?? 160;
+  const nw = o.neckW ?? 22;
   const neck = extras.has('neck')
-    ? `<path d="M-22,40 C-24,-40 -20,-120 -18,-160 L18,-160 C20,-120 24,-40 22,40Z" fill="${p.fill(c)}" ${ink(3.5)}/>`
+    ? `<path d="M${-nw},40 C${-nw - 2},-40 ${-nw + 2},${-nh * 0.75} ${-nw + 4},${-nh} L${nw - 4},${-nh} C${nw - 2},${-nh * 0.75} ${nw + 2},-40 ${nw},40Z" fill="${p.fill(c)}" ${ink(3.5)}/>`
     : '';
-  const headY = extras.has('neck') ? -200 : -40;
+  const headY = extras.has('neck') ? -40 - nh : -40;
   const body = `<ellipse cx="0" cy="60" rx="${o.wide ? 82 : 62}" ry="58" fill="${p.fill(c)}" ${ink(4)}/><ellipse cx="0" cy="72" rx="${o.wide ? 52 : 38}" ry="38" fill="${belly}"/>`;
+  const toes = (x, y) =>
+    `<path d="M${x},${y} l-16,12 M${x},${y} l0,14 M${x},${y} l16,12" fill="none" stroke="${INK}" stroke-width="9" stroke-linecap="round"/><path d="M${x},${y} l-16,12 M${x},${y} l0,14 M${x},${y} l16,12" fill="none" stroke="${o.legColor ?? '#ffa63c'}" stroke-width="4" stroke-linecap="round"/>`;
+  const leg = (x, top) =>
+    `<path d="M${x},${top} V114" fill="none" stroke="${INK}" stroke-width="12" stroke-linecap="round"/><path d="M${x},${top} V114" fill="none" stroke="${o.legColor ?? '#ffa63c'}" stroke-width="6" stroke-linecap="round"/>${toes(x, 114)}`;
+  const lift = o.feet === 'stilts' ? 70 : 0;
   const feet =
-    o.feet === 'webbed'
-      ? `<path d="M-40,112 l-20,10 h40Z M40,112 l20,10 h-40Z" fill="#ffa63c" ${ink(3)}/>`
-      : `<ellipse cx="-30" cy="114" rx="22" ry="13" fill="${p.fill(dark(c, 0.08))}" ${ink(3.5)}/><ellipse cx="30" cy="114" rx="22" ry="13" fill="${p.fill(dark(c, 0.08))}" ${ink(3.5)}/>`;
+    o.feet === 'stilts'
+      ? leg(-22, 40) + leg(22, 40)
+      : o.feet === 'bird'
+        ? leg(-28, 96) + leg(28, 96)
+        : o.feet === 'webbed'
+          ? `<path d="M-40,112 l-20,10 h40Z M40,112 l20,10 h-40Z" fill="#ffa63c" ${ink(3)}/>`
+          : `<ellipse cx="-30" cy="114" rx="22" ry="13" fill="${p.fill(dark(c, 0.08))}" ${ink(3.5)}/><ellipse cx="30" cy="114" rx="22" ry="13" fill="${p.fill(dark(c, 0.08))}" ${ink(3.5)}/>`;
   const armsSvg =
     o.arms === 'none'
       ? ''
@@ -300,6 +352,14 @@ export function critter(p, o) {
     trunk: `<path d="M-14,0 C-16,40 -6,70 20,74 C26,64 14,62 10,54 C8,40 12,20 14,0Z" fill="${p.fill(c)}" ${ink(3.5)}/>`,
     long: `<ellipse cx="0" cy="16" rx="34" ry="26" fill="${belly}" ${ink(3)}/><circle cx="-10" cy="14" r="4" fill="${INK}"/><circle cx="10" cy="14" r="4" fill="${INK}"/>`,
     hippo: `<ellipse cx="0" cy="22" rx="50" ry="30" fill="${light(c, 0.2)}" ${ink(3)}/><circle cx="-14" cy="14" r="5" fill="${INK}"/><circle cx="14" cy="14" r="5" fill="${INK}"/>`,
+    pig: `<ellipse cx="0" cy="10" rx="24" ry="17" fill="${p.ball(light(c, 0.25))}" ${ink(3)}/><ellipse cx="-8" cy="10" rx="4" ry="6" fill="${dark(c, 0.45)}"/><ellipse cx="8" cy="10" rx="4" ry="6" fill="${dark(c, 0.45)}"/><path d="M-10,34 q10,8 20,0" fill="none" ${ink(2.5)}/>`,
+    chicken: `<path d="M-14,0 L0,22 L14,0Z" fill="${o.beakColor ?? '#ffa63c'}" ${ink(3)}/><path d="M-8,20 C-12,44 4,48 6,30 C10,40 18,34 12,20Z" fill="${o.combColor ?? '#e8443a'}" ${ink(2.5)}/>`,
+    hook: `<path d="M-18,-6 C-10,-14 16,-12 20,4 C24,20 14,34 4,38 C8,28 6,20 0,18 C-10,16 -18,8 -18,-6Z" fill="${p.fill(o.beakColor ?? '#ffc23a')}" ${ink(3)}/>`,
+    dagger: `<path d="M-14,-2 C-6,-8 8,-8 14,-2 L2,42Z" fill="${o.beakColor ?? '#4a4a58'}" ${ink(3)}/>`,
+    longbeak: `<path d="M-6,-4 C10,-12 30,-6 96,22 C40,18 10,16 -6,10Z" fill="${o.beakColor ?? '#f0b03a'}" ${ink(3)}/>`,
+    croc: `<path d="M-16,18 C20,26 80,28 112,24 C122,30 114,40 102,40 C60,42 10,40 -16,30Z" fill="${belly}" ${ink(3)}/><path d="M6,20 l6,8 l6,-7 l6,8 l6,-7 l6,8 l6,-7 l6,8 l6,-7 l6,8 l6,-7 l6,8 l6,-7 l6,7" fill="#fff" ${ink(2)}/><path d="M-30,-6 C10,-18 90,-16 120,-6 C134,-2 134,16 120,20 C80,24 20,24 -30,16Z" fill="${p.fill(c)}" ${ink(3.5)}/><circle cx="118" cy="-6" r="6" fill="${c}" ${ink(2.5)}/><circle cx="118" cy="-6" r="2.5" fill="${INK}"/>`,
+    rhino: `<ellipse cx="0" cy="22" rx="46" ry="28" fill="${light(c, 0.2)}" ${ink(3)}/><path d="M-16,4 C-14,-30 -4,-56 10,-66 C12,-34 16,-10 16,4Z" fill="${p.fill('#f3e2c0')}" ${ink(3)}/><circle cx="-14" cy="20" r="4.5" fill="${INK}"/><circle cx="14" cy="20" r="4.5" fill="${INK}"/><path d="M-10,36 q10,6 20,0" fill="none" ${ink(2.5)}/>`,
+    beaver: `<ellipse cx="0" cy="10" rx="26" ry="18" fill="${belly}" ${ink(3)}/><ellipse cx="0" cy="2" rx="9" ry="6.5" fill="${INK}"/><rect x="-9" y="22" width="18" height="16" rx="3" fill="#fffaf0" ${ink(2.5)}/><path d="M0,22 v16" ${ink(2)}/>`,
     none: '',
   }[o.snout ?? 'round'];
   const horn = extras.has('horn')
@@ -309,15 +369,19 @@ export function critter(p, o) {
     extras.has('horn') || extras.has('hairtuft')
       ? `<path d="M-30,-82 C-10,-110 30,-110 44,-70 C26,-84 6,-84 -6,-70 C-14,-80 -22,-82 -30,-82Z" fill="${o.maneColor ?? '#ff9ad0'}" ${ink(3)}/>`
       : '';
+  const brows = extras.has('brows')
+    ? `<path d="M-38,-46 L-10,-40 M38,-46 L10,-40" fill="none" ${ink(5)}/>`
+    : '';
   const glasses = extras.has('glasses')
     ? `<g fill="none" ${ink(3)}><circle cx="-22" cy="-10" r="17"/><circle cx="22" cy="-10" r="17"/><path d="M-5,-10 H5"/></g>`
     : '';
   const scarf = extras.has('scarf')
     ? `<path d="M-50,6 C-20,24 20,24 50,6 L50,22 C20,40 -20,40 -50,22Z M20,30 l10,44 l20,-6 l-10,-36Z" fill="${p.fill(o.scarfColor ?? '#e05a5a')}" ${ink(3)}/>`
     : '';
-  const head = `<g transform="translate(0 ${headY})">${antennae}${ears[o.ears ?? 'round'](c, inner)}<ellipse cx="0" cy="-20" rx="${o.headW ?? 64}" ry="${o.headH ?? 58}" fill="${p.ball(c)}" ${ink(4)}/>${o.facePatch ? `<path d="M-50,-10 C-56,-60 -20,-70 0,-50 C20,-70 56,-60 50,-10 C44,24 -44,24 -50,-10Z" fill="${o.facePatch}"/>` : ''}${o.mask ? `<path d="M-50,-20 C-40,-40 -10,-36 0,-24 C10,-36 40,-40 50,-20 C40,0 10,-4 0,-12 C-10,-4 -40,0 -50,-20Z" fill="${o.mask}" opacity="0.9"/>` : ''}${headPattern}${horn}${forelock}${face(p, { y: -24, gap: 22, sleepy: o.sleepy, mouth: o.mouth ?? 'none', size: 1 })}<g transform="translate(0 ${o.snout === 'trunk' || o.snout === 'hippo' ? -6 : 4})">${snout}</g>${o.snout === 'fox' || o.snout === 'round' ? `<path d="M-8,${o.snout === 'fox' ? 16 : 20} q8,7 16,0" fill="none" ${ink(2.5)}/>` : ''}${glasses}</g>`;
+  const head = `<g transform="translate(0 ${headY})">${antennae}${feelers}${ears[o.ears ?? 'round'](o.headColor ?? c, inner, o)}<ellipse cx="0" cy="-20" rx="${o.headW ?? 64}" ry="${o.headH ?? 58}" fill="${p.ball(o.headColor ?? c)}" ${ink(4)}/>${o.facePatch ? `<path d="M-50,-10 C-56,-60 -20,-70 0,-50 C20,-70 56,-60 50,-10 C44,24 -44,24 -50,-10Z" fill="${o.facePatch}"/>` : ''}${o.mask ? `<path d="M-50,-20 C-40,-40 -10,-36 0,-24 C10,-36 40,-40 50,-20 C40,0 10,-4 0,-12 C-10,-4 -40,0 -50,-20Z" fill="${o.mask}" opacity="0.9"/>` : ''}${headPattern}${horn}${forelock}${extras.has('cap') ? `<ellipse cx="0" cy="${-6 - (o.headH ?? 58)}" rx="24" ry="13" fill="${o.capColor ?? '#e0303a'}" ${ink(3)}/>` : ''}${face(p, { y: -24, gap: 22, sleepy: o.sleepy, mouth: o.mouth ?? 'none', size: 1 })}<g transform="translate(0 ${o.snout === 'trunk' || o.snout === 'hippo' || o.snout === 'rhino' ? -6 : 4})">${snout}</g>${brows}${o.snout === 'fox' || o.snout === 'round' ? `<path d="M-8,${o.snout === 'fox' ? 16 : 20} q8,7 16,0" fill="none" ${ink(2.5)}/>` : ''}${glasses}</g>`;
   const extrasFront = o.hat ? (hats[o.hat]?.(p) ?? '') : '';
-  return `<g filter="url(#ink)">${back.join('')}${tails[o.tail ?? 'none'](c, o.tailTip ?? '#fffaf0')}${feet}${neck}${body}${pattern}${armsSvg}${scarf}${head}<g transform="translate(0 ${headY + 20})">${extrasFront}</g>${front.join('')}</g>`;
+  const lifted = `${back.join('')}${tails[o.tail ?? 'none'](c, o.tailTip ?? '#fffaf0')}${lift ? '' : feet}${neck}${body}${pattern}${armsSvg}${scarf}${head}<g transform="translate(0 ${headY + 20 + (o.hatDy ?? 0)})">${extrasFront}</g>${front.join('')}`;
+  return `<g filter="url(#ink)">${lift ? `${feet}<g transform="translate(0 ${-lift})">${lifted}</g>` : lifted}</g>`;
 }
 
 /** Animal presets for the critter body plan. */
@@ -789,6 +853,149 @@ export const animals = {
     mouth: 'open',
     extras: ['antennae'],
   },
+  pig: {
+    color: '#f6b0c0',
+    belly: '#ffe0e8',
+    ears: 'pointy',
+    inner: '#e8849c',
+    snout: 'pig',
+    tail: 'pig',
+    wide: true,
+  },
+  rooster: {
+    color: '#fff6ea',
+    belly: '#ffffff',
+    ears: 'comb',
+    snout: 'chicken',
+    tail: 'rooster',
+    tailTip: '#3f8a6a',
+    feet: 'bird',
+    arms: 'none',
+    extras: ['wings'],
+    wingColor: '#e8843a',
+  },
+  hen: {
+    color: '#d8945a',
+    belly: '#f6dcc0',
+    ears: 'comb',
+    snout: 'chicken',
+    tail: 'hen',
+    feet: 'bird',
+    arms: 'none',
+    extras: ['wings'],
+    wingColor: '#c07a42',
+  },
+  eagle: {
+    color: '#8a5a3a',
+    belly: '#c89a6a',
+    headColor: '#fffaf0',
+    ears: 'none',
+    snout: 'hook',
+    tail: 'fan',
+    feet: 'bird',
+    arms: 'none',
+    extras: ['wings', 'brows'],
+    wingColor: '#6a4230',
+  },
+  crow: {
+    color: '#3a3a4e',
+    belly: '#5a5a70',
+    ears: 'none',
+    snout: 'dagger',
+    tail: 'fan',
+    tailTip: '#2e2e40',
+    feet: 'bird',
+    legColor: '#5a5a6a',
+    arms: 'none',
+    extras: ['wings'],
+    wingColor: '#2e2e40',
+  },
+  crane: {
+    color: '#f6f4fa',
+    belly: '#ffffff',
+    ears: 'none',
+    snout: 'longbeak',
+    feet: 'stilts',
+    legColor: '#5a5a6a',
+    arms: 'none',
+    extras: ['wings', 'neck'],
+    wingColor: '#3a3a4e',
+    neckH: 80,
+    neckW: 14,
+    headW: 50,
+    headH: 46,
+    hatDy: 12,
+  },
+  crocodile: {
+    color: '#6aa85a',
+    belly: '#e0eeb0',
+    ears: 'bumps',
+    snout: 'croc',
+    tail: 'croc',
+    pattern: 'spots',
+    patternColor: '#4a8a4a',
+    headW: 62,
+    headH: 50,
+    wide: true,
+  },
+  rhino: {
+    color: '#a8a8b8',
+    belly: '#d8d8e4',
+    ears: 'nubs',
+    inner: '#d8c0c8',
+    snout: 'rhino',
+    tail: 'thin',
+    wide: true,
+  },
+  llama: {
+    color: '#f2e6d0',
+    belly: '#fffaf0',
+    ears: 'banana',
+    inner: '#d8b8a0',
+    snout: 'long',
+    extras: ['neck', 'fluff', 'hairtuft'],
+    fluffColor: '#f6ecd8',
+    maneColor: '#f6ecd8',
+    neckH: 70,
+    neckW: 26,
+    headW: 50,
+    headH: 50,
+    hatDy: 8,
+  },
+  beaver: {
+    color: '#9a6440',
+    belly: '#e8c8a0',
+    ears: 'tiny',
+    snout: 'beaver',
+    tail: 'flat',
+    wide: true,
+  },
+  ant: {
+    color: '#b0503a',
+    belly: '#d8806a',
+    ears: 'none',
+    snout: 'none',
+    mouth: 'smile',
+    extras: ['feelers', 'abdomen', 'legs6'],
+  },
+  grasshopper: {
+    color: '#8ac84a',
+    belly: '#d8f0a0',
+    ears: 'none',
+    snout: 'none',
+    mouth: 'smile',
+    extras: ['whiskers', 'hoppers'],
+    headH: 52,
+  },
+  beetle: {
+    color: '#3a3a5a',
+    belly: '#6a6a8a',
+    ears: 'none',
+    snout: 'none',
+    mouth: 'smile',
+    extras: ['feelers', 'elytra'],
+    shellColor: '#e8443a',
+  },
 };
 
 /** A creature from a preset, with any changes. */
@@ -805,6 +1012,39 @@ export function whale(p, { color = '#5a7ad8', spout = true, sleepy = false } = {
 <path d="M-140,30 C-80,90 40,90 110,46 C40,60 -60,60 -140,30Z" fill="${light(color, 0.55)}"/>
 <path d="M-60,40 C-40,70 -10,76 10,60" fill="none" ${ink(3)} opacity="0.5"/>
 ${face(p, { x: -80, y: -10, gap: 16, sleepy, mouth: 'smile' })}</g>`;
+}
+
+/** A friendly snake coiled in a pile, head up, with a forked tongue. */
+export function snake(
+  p,
+  {
+    color = '#7ac45a',
+    belly = '#f0f0a8',
+    patternColor,
+    pattern = 'diamonds',
+    sleepy = false,
+    mouth = 'smile',
+    tongue = true,
+    hat,
+  } = {},
+) {
+  const spots = patternColor ?? dark(color, 0.3);
+  const coil = (cy, rx, ry) =>
+    `<ellipse cx="0" cy="${cy}" rx="${rx}" ry="${ry}" fill="${p.fill(color)}" ${ink(4)}/>${
+      pattern === 'none'
+        ? ''
+        : [-0.6, -0.2, 0.2, 0.6]
+            .map(
+              (t) =>
+                `<path d="M${f(t * rx - 9)},${cy + ry * 0.35} l9,-9 l9,9 l-9,9Z" fill="${spots}" opacity="0.8"/>`,
+            )
+            .join('')
+    }`;
+  const neck = 'M-6,40 C-40,0 40,-20 10,-70';
+  return `<g filter="url(#ink)"><path d="M90,110 C120,122 140,120 160,104 C150,128 120,136 84,124Z" fill="${p.fill(color)}" ${ink(3.5)}/>${coil(100, 112, 34)}${coil(64, 92, 32)}${coil(32, 70, 28)}
+<path d="${neck}" fill="none" stroke="${INK}" stroke-width="48" stroke-linecap="round"/><path d="${neck}" fill="none" stroke="${color}" stroke-width="40" stroke-linecap="round"/><path d="${neck}" fill="none" stroke="${belly}" stroke-width="16" stroke-linecap="round" opacity="0.9"/>
+<ellipse cx="10" cy="-84" rx="58" ry="44" fill="${p.ball(color)}" ${ink(4)}/>
+${face(p, { x: 10, y: -92, gap: 18, size: 0.85, sleepy, mouth })}${tongue && !sleepy && (mouth === 'smile' || mouth === 'open') ? `<path d="M10,-72 V-48 l-8,9 M10,-48 l8,9" fill="none" stroke="#e05a7a" stroke-width="5" stroke-linecap="round"/>` : ''}${hat ? `<g transform="translate(10 -44) scale(0.85)">${hats[hat]?.(p) ?? ''}</g>` : ''}</g>`;
 }
 
 export function fish(p, { color = '#ff8a4a', fin = '#ffd36a', stripes = false } = {}) {
