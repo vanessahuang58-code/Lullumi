@@ -71,7 +71,7 @@ const step4: PageTexts = [
 
 /** Ages 6-7 challenging and ages 8-9 harder. */
 const step5: PageTexts = [
-  'Fun star! Did you know? Austen the red panda was named after a real writer named Jane Austen. She wrote some of the best-loved books ever, and for a long time hardly anyone knew it was her. Turn the page to find out why!',
+  'Fun star! Did you know? Austen the red panda was named after a real writer named Jane Austen. Jane wrote some of the best-loved books ever, and for a long time hardly anyone knew it was her. Turn the page to find out why!',
   'Dear {name}, I’m Austen. I keep everything in my bag: my snacks, my pencils, my best leaf and a very nice button. Sharing is hard for me. But I wrote you some notes about a writer I love, and I am going to share them, one at a time. Here is the first one. Careful with it, please.',
   'About two hundred and fifty years ago, in 1775, in a village in England called Steventon, a girl named Jane Austen was born. She had six brothers and one big sister, Cassandra, who was her best friend her whole life long.',
   'Jane’s house was full of books and noise. Her papa was a teacher, and he had shelves and shelves of books that Jane could read whenever she liked. The family even put on plays at home, in the barn, with costumes, speeches and plenty of giggling.',
@@ -87,7 +87,7 @@ const step5: PageTexts = [
 
 /** Ages 8-9 at the most challenging level. */
 const step6: PageTexts = [
-  'Fun star! Did you know? Austen the red panda was named after a real writer named Jane Austen. She wrote some of the best-loved books ever, and for a long time hardly anyone knew it was her. She kept her writing a secret, with the help of a squeaky door! Turn the page to find out why she hid her pages, and what happened when she stopped.',
+  'Fun star! Did you know? Austen the red panda was named after a real writer named Jane Austen. Jane wrote some of the best-loved books ever, and for a long time hardly anyone knew it was her. She kept her writing a secret, with the help of a squeaky door! Turn the page to find out why she hid her pages, and what happened when she stopped.',
   'Dear {name}, I’m Austen. I keep everything in my bag: my snacks, my pencils, my best leaf and a very nice button. Sharing is hard for me. When someone asks to see what is in my bag, my paws hold on tight all by themselves. But I wrote you some notes about a writer I love, and I am going to share them, one at a time. Here is the first one. Careful with it, please.',
   'About two hundred and fifty years ago, in 1775, in a village in England called Steventon, a girl named Jane Austen was born. She had six brothers and one big sister, Cassandra, who was her best friend her whole life long. The two sisters shared a bedroom, shared their secrets and wrote each other long, chatty letters whenever they were apart. That is a lot of sharing. I noticed.',
   'Jane’s house was full of books and noise. Her papa was a teacher, and some of his pupils lived in the house too, so there were boys clattering about everywhere. He had shelves and shelves of books that Jane could read whenever she liked. The family even put on plays at home, in the barn, with costumes, speeches and plenty of giggling.',

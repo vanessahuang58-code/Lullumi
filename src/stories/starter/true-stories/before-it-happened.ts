@@ -41,7 +41,7 @@ const step3: PageTexts = [
   'Then he wrote a book about a trip in a hot-air balloon. People loved it! After that, he wrote a new adventure almost every year.',
   'He wrote about three travellers flying to the moon. Nobody had ever done that! About a hundred years later, real people did.',
   'He wrote about a big ship that swims under the sea. In the story, people think it is a giant narwhal. Ha! I like this man.',
-  'He wrote about a race around the world in eighty days, with trains, ships and an elephant. Later, a real reporter did it even faster!',
+  'He wrote about a race around the world in eighty days, with trains, ships and an elephant. Many years later, a real reporter did it even faster!',
   'Jules wrote more than fifty adventure books. He even had his own little boat, and he wrote stories on it.',
   'I can’t leave the sea, {name}. But in a book, I have been to the moon! What will you imagine? Maybe it will come true.',
 ];
@@ -55,7 +55,7 @@ const step4: PageTexts = [
   'Then a kind book maker liked his story about explorers in a hot-air balloon. It came out in 1863, and people loved it! After that, Jules wrote a new adventure almost every year.',
   'He wrote about three travellers flying to the moon in a giant hollow bullet, setting off from Florida. Nobody had ever done that! About a hundred years later, three real astronauts set off from Florida, too.',
   'He wrote about the Nautilus, a huge ship that swims under the sea and runs on electricity. At the start of the story, people think it is a giant narwhal. Ha! I like this man very much.',
-  'He wrote about a race around the world in eighty days, with trains, steamships and an elephant. Later, a real reporter named Nellie Bly did it in seventy-two days, and she stopped to visit Jules on the way!',
+  'He wrote about a race around the world in eighty days, with trains, steamships and an elephant. Many years later, a real reporter named Nellie Bly did it in seventy-two days, and she stopped to visit Jules on the way!',
   'Jules wrote more than fifty adventure books. He bought his own boat and wrote stories on board. People all over the world still read him today.',
   'I can’t leave the sea, {name}. But inside a book, I have been to the moon and around the world! That is what Jules gave us. What will you imagine? Maybe one day it will come true.',
 ];
@@ -69,7 +69,7 @@ const step5: PageTexts = [
   'Then a book maker named Mr Hetzel liked his story about explorers crossing Africa in a hot-air balloon. It came out in 1863, and people loved it! After that, Jules wrote a new adventure almost every year, each one packed with real science.',
   'He wrote about three travellers flying to the moon in a giant hollow bullet, setting off from Florida and splashing down in the ocean. Nobody had ever done that! About a hundred years later, three real astronauts set off from Florida and splashed down in the ocean, too.',
   'He wrote about the Nautilus, a huge ship that swims under the sea and runs on electricity. Real submarines back then were tiny and slow. At the start of the story, people think the Nautilus is a giant narwhal. Ha! I like this man very much.',
-  'He wrote about a race around the world in eighty days, with trains, steamships and even an elephant. Later, a real reporter named Nellie Bly did it in seventy-two days. She stopped to visit Jules on the way, and he wished her good luck!',
+  'He wrote about a race around the world in eighty days, with trains, steamships and even an elephant. Many years later, a real reporter named Nellie Bly did it in seventy-two days. She stopped to visit Jules on the way, and he wished her good luck!',
   'Jules wrote more than fifty adventure books. He bought his own sailing boat and wrote stories on board, rocking on the waves. People all over the world still read him today, in more languages than almost any other writer.',
   'I can’t leave the sea, {name}, and that’s fine by me. But inside a book, I have been to the moon and around the world! That is what Jules gave us. What will you imagine? Write it down. Maybe one day it will come true.',
 ];
@@ -83,7 +83,7 @@ const step6: PageTexts = [
   'Then a book maker named Mr Hetzel liked his story about explorers crossing Africa in a hot-air balloon. It came out in 1863, and people loved it! Mr Hetzel asked for more. After that, Jules wrote a new adventure almost every year, each one packed with real science, so that the wildest trips felt as if they could truly happen.',
   'He wrote about three travellers flying to the moon in a giant hollow bullet, setting off from Florida and splashing down in the ocean. Nobody had ever done that! About a hundred years later, three real astronauts set off from Florida, flew to the moon and splashed down in the ocean, too. Their rocket was different from his giant cannon, which would never have worked. But still!',
   'He wrote about the Nautilus, a huge ship that swims under the sea and runs on electricity, with a library and big windows for watching fish. Real submarines back then were tiny and slow. At the start of the story, people are sure the Nautilus is a giant narwhal. A narwhal! In a famous book! I like this man very much.',
-  'He wrote about a race around the world in eighty days, with trains, steamships and even an elephant. Could anyone really do it? A few years later, a real reporter named Nellie Bly set off to find out. She stopped in France to visit Jules on the way, and he wished her good luck. She made it home in seventy-two days!',
+  'He wrote about a race around the world in eighty days, with trains, steamships and even an elephant. Could anyone really do it? Many years later, a real reporter named Nellie Bly set off to find out. She stopped in France to visit Jules on the way, and he wished her good luck. She made it home in seventy-two days!',
   'Jules wrote more than fifty adventure books. He bought his own sailing boat, named it the Saint-Michel, and wrote stories on board, rocking on the waves. People all over the world still read him today, in more languages than almost any other writer. Inventors and explorers have said that his books first made them dream.',
   'I can’t leave the sea, {name}, and that’s fine by me. But inside a book, I have been to the moon, around the world and under my own ocean in a ship with windows! That is what Jules gave us. He read, he wondered, and he wrote it down. What will you imagine? Write it down. Maybe one day it will come true.',
 ];

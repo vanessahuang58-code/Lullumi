@@ -13,10 +13,10 @@ const step1: PageTexts = [
   'She was quick. She was funny.',
   'A palace cat! Very grand.',
   'Paper! A big pile!',
-  'Lists, lists, lists!',
+  'Lists! Cute things! Annoying things!',
   'Spring. Summer. A snow mountain!',
   'Oops! Everyone read it.',
-  'The Pillow Book!',
+  'The Pillow Book! Hearts beat faster!',
   'Make a list, {name}!',
 ];
 
@@ -30,7 +30,7 @@ const step2: PageTexts = [
   'She filled it with lists. Cute things! Annoying things! Things I like!',
   'She wrote about spring mornings, summer nights and a mountain made of snow.',
   'The book was a secret. Then a visitor found it. Oops!',
-  'It is called The Pillow Book. People still read it today.',
+  'It is called The Pillow Book. One list is things that make the heart beat faster. People still read it today.',
   'Now {name} can make a list. I made one too. It says: ask first.',
 ];
 
@@ -44,7 +44,7 @@ const step3: PageTexts = [
   'She filled it with lists. Cute things: a baby sparrow hopping. Annoying things: a mosquito that whines at bedtime. I agree about the mosquito.',
   'She wrote about more than lists. The best part of spring is the early morning, she said. One winter, the palace built a mountain of snow!',
   'She said the book was only for herself. But one day a visitor spotted it and carried it off. Soon everybody was reading it. Oops.',
-  'It is called The Pillow Book. For 1,000 years people copied it out and passed it on. It is still read all over the world.',
+  'It is called The Pillow Book. One list in it is things that make the heart beat faster. For 1,000 years people copied it out and passed it on. It is still read all over the world.',
   'Now it is your turn, {name}. Make a list of anything you like. Here is mine. Things that make a cat purr: a friend who asks first.',
 ];
 

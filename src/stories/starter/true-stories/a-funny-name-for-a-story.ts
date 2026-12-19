@@ -51,13 +51,13 @@ const step3: PageTexts = [
 const step4: PageTexts = [
   'Bramble the hedgehog looks up at the tree. “What if we fall, {name}? What if it wobbles? Astrid never worried like this.” “Who is Astrid?” asks {name}. “Sit down,” says Bramble. “Down here. I’ll tell you.”',
   '“Astrid Lindgren grew up on a farm in Sweden, more than a hundred years ago,” says Bramble. “She had a brother and two sisters. They climbed trees, jumped in the hay and played from morning to night.” “No worrying?” asks {name}. “None!”',
-  '“Did she like stories?” asks {name}. “Astrid loved them! When she was about five, a friend read her a fairy tale in a farm kitchen. It felt like magic. After that, Astrid read every book she could find.”',
+  '“Did she like stories?” asks {name}. “Astrid loved them! When she was little, a friend read her a fairy tale in a farm kitchen. It felt like magic. After that, Astrid read every book she could find.”',
   '“Astrid grew up, moved to the city and had a little girl named Karin. One winter, when Karin was seven, she was sick in bed for a long time. ‘Tell me a story,’ she said.” “What story?” asks {name}.',
   '“That’s just it! Karin said, ‘Tell me about Pippi Longstocking!’ She made that name up right then. What if somebody gave YOU a name like that and said, go on, tell the story?”',
   '“Astrid did it! Such a funny name needed a funny girl, the strongest girl in the world. Karin wanted more and more. Then, a few years later, Astrid slipped on the ice and hurt her foot. She had to rest in bed.”',
   '“What if she got bored?” says Bramble. “She did not. She wrote the Pippi stories down and gave them to Karin for her tenth birthday. She sent them to a book maker too. The book maker said no.”',
   '“Astrid did not fuss. She worked on the story to make it better and sent it to a contest. It won first prize!” “Hooray!” says {name}. “And so ‘Pippi Longstocking’ became a real book.”',
-  '“Children all over the world love her books. She wrote lots more. And Astrid? She still climbed trees when she was an old lady! She said no rule says old ladies can’t.”',
+  '“Children all over the world love her books. She wrote lots more. And Astrid? She kept climbing trees even as an old lady!”',
   'Bramble looks up at the tree again and takes a big breath. “What if... I try just one branch?” “I’ll hold your paw,” says {name}. Up the two friends go. One branch. It does not wobble at all.',
 ];
 
@@ -65,13 +65,13 @@ const step4: PageTexts = [
 const step5: PageTexts = [
   'Bramble the hedgehog looks up at the tree and curls her toes. “What if we fall, {name}? What if it wobbles? What if a squirrel laughs at me? Astrid never worried like this.” “Who is Astrid?” asks {name}. “Sit down,” says Bramble. “Down here, on the nice flat ground. I’ll tell you.”',
   '“Astrid Lindgren grew up on a farm in Sweden, more than a hundred years ago,” says Bramble. “She had a brother and two sisters, and they lived in a red house. They climbed trees, jumped in the hay and played from morning to night. One game was crossing a whole room without touching the floor.” “No worrying?” asks {name}. “None!”',
-  '“Did she like stories?” asks {name}. “Astrid loved them! When she was about five, a friend named Edit read her a fairy tale in a farm kitchen. It felt like magic. After that, Astrid read every book she could find, and at school she wrote such good stories that her teacher read one aloud.”',
+  '“Did she like stories?” asks {name}. “Astrid loved them! When she was little, a friend named Edit read her a fairy tale in a farm kitchen. It felt like magic. After that, Astrid read every book she could find, and at school she wrote such good stories that her teacher read one aloud.”',
   '“Astrid grew up, moved to the city of Stockholm, worked in an office and had a little girl named Karin. One winter, when Karin was seven, she was sick in bed for a long time. Every evening she begged, ‘Tell me a story!’” “What story?” asks {name}.',
   '“That’s just it! One evening Karin said, ‘Tell me about Pippi Longstocking!’ She made that name up right then, out of nowhere. Astrid did not ask who that was. What if somebody gave YOU a name like that and said, go on, tell the story?”',
   '“Astrid did it! Such a funny name needed a funny girl, the strongest girl in the world, who was kind and did things her own way. Karin and her friends asked for more and more. Then, a few years later, Astrid slipped on the ice and hurt her foot. She had to rest in bed.”',
   '“What if she got bored?” says Bramble. “She did not. She sat in bed and wrote the Pippi stories down, and gave them to Karin for her tenth birthday. She sent a copy to a book maker too. And the book maker said no.” “Oh no,” says {name}.',
   '“Astrid did not fuss. She worked on the story to make it better and sent it to a contest for children’s books. It won first prize!” “Hooray!” says {name}. “And so, in 1945, ‘Pippi Longstocking’ became a real book. Children loved it at once.”',
-  '“Today children all over the world read her books, in more than a hundred languages. She wrote dozens more. And Astrid? She still climbed trees when she was an old lady! She said no rule says old ladies can’t climb trees.” Bramble giggles. “Imagine!”',
+  '“Today children all over the world read her books, in more than a hundred languages. She wrote dozens more. And Astrid? She kept climbing trees even as an old lady!” Bramble giggles. “Imagine!”',
   'Bramble looks up at the tree again and takes a big breath. “Astrid said yes to a funny name, and yes to trying again. What if... I try just one branch?” “I’ll hold your paw,” says {name}. Up the two friends go. One branch. It does not wobble at all.',
 ];
 
@@ -79,13 +79,13 @@ const step5: PageTexts = [
 const step6: PageTexts = [
   'Bramble the hedgehog looks up at the tree and curls her toes. “What if we fall, {name}? What if it wobbles? What if a squirrel laughs at me? What if I get up and can’t get down? Astrid never worried like this.” “Who is Astrid?” asks {name}. “Sit down,” says Bramble. “Down here, on the nice flat ground, where nothing wobbles. I’ll tell you. It’s all true.”',
   '“Astrid Lindgren grew up on a farm in Sweden, more than a hundred years ago,” says Bramble. “She had a brother and two sisters, and they lived in a red house. They climbed trees and rooftops, jumped in the hay and played from morning to night. One game was crossing a whole room without touching the floor. There was even a hollow old tree to climb inside.” “No worrying?” asks {name}. “None!”',
-  '“Did she like stories?” asks {name}. “Astrid loved them! When she was about five, a friend named Edit read her a fairy tale in a farm kitchen, about a giant and a fairy. It felt like magic. After that, Astrid read every book she could find, and at school she wrote such good stories that her teacher read one aloud, and it was even printed in the town newspaper.”',
+  '“Did she like stories?” asks {name}. “Astrid loved them! When she was little, a friend named Edit read her a fairy tale in a farm kitchen, about a giant and a fairy. It felt like magic. After that, Astrid read every book she could find, and at school she wrote such good stories that her teacher read one aloud, and it was even printed in the town newspaper.”',
   '“Astrid grew up, moved to the big city of Stockholm, worked in an office and had a little girl named Karin. One winter, when Karin was seven, she was sick in bed for a long time. Every evening she begged, ‘Tell me a story!’ and Astrid sat on the edge of the bed and made one up.” “What story?” asks {name}. Bramble wiggles her nose.',
   '“That’s just it! One evening Karin said, ‘Tell me about Pippi Longstocking!’ She made that name up right then, out of nowhere. Astrid did not ask who that was. She just began. What if somebody gave YOU a name like that and said, go on, tell the story? I would worry about getting it wrong. Astrid did not worry one bit.”',
   '“Such a funny name needed a funny girl, Astrid thought: the strongest girl in the world, who was kind and brave and did things her own way. Karin and her friends asked for more and more, for years. Then, one snowy evening a few years later, Astrid slipped on the ice and hurt her foot. Ouch! She had to rest in bed for a while.”',
   '“What if she got bored?” says Bramble. “She did not. She sat in bed and wrote the Pippi stories down at last, in quick squiggly office writing called shorthand. She made a neat copy for Karin’s tenth birthday. She sent a copy to a book maker too. And the book maker said no.” “Oh no,” says {name}. “Don’t worry,” says Bramble, which is funny, coming from Bramble.',
   '“Astrid did not fuss. She worked on the story to make it better, and the next year she sent it to a contest for children’s books. It won first prize!” “Hooray!” says {name}. “And so, in 1945, ‘Pippi Longstocking’ became a real book. Some grown-ups thought the girl in it was too wild. Children loved her at once, and they still do.”',
-  '“Today children all over the world read Astrid’s books, in more than a hundred languages. She wrote dozens more, and she answered piles of letters from children. She spoke up for being kind to children and to animals. And Astrid? She still climbed trees when she was an old lady! She said no rule says old ladies can’t climb trees.” Bramble giggles. “Imagine!”',
+  '“Today children all over the world read Astrid’s books, in more than a hundred languages. She wrote dozens more, and she answered piles of letters from children. She spoke up for being kind to children and to animals. And Astrid? She kept climbing trees even as an old lady!” Bramble giggles. “Imagine!”',
   'Bramble looks up at the tree again and takes a big breath. “Astrid said yes to a funny name, and yes to trying again, and yes to trees. What if... I try just one branch?” “I’ll hold your paw,” says {name}. Up the two friends go. One branch. Bramble opens one eye, then the other. It does not wobble at all. “What if,” she whispers, “we try one more?”',
 ];
 
@@ -103,7 +103,7 @@ export default {
   scenes: [
     'Bramble the hedgehog at the foot of a big climbing tree, looking up nervously with curled toes, the child beside her pointing at the first branch.',
     'A red wooden farmhouse with white trim in the Swedish countryside, four children tumbling through the yard, one girl high in a tree, another jumping into hay.',
-    'A farm kitchen long ago: an older girl reading aloud from a book at the table, a small girl of five listening with wide eyes, a soft glow rising from the pages.',
+    'A farm kitchen long ago: an older girl reading aloud from a book at the table, a small girl listening with wide eyes, a soft glow rising from the pages.',
     'A cozy 1940s city bedroom in winter: a little girl propped on pillows in bed, her mother sitting on the edge of the bed, snow at the window.',
     'The mother with her hands raised, beginning a story; swirls of color, stars and laughter rise from her hands while the little girl in bed claps.',
     'A snowy Stockholm street at evening with a slippery patch of ice; then the same woman resting in bed with her foot on a pillow, a writing pad on her knees.',
@@ -142,7 +142,7 @@ export default {
         {
           icon: '✏️',
           label: 'Make it better',
-          line: '“Make it better!” says {name}. “That is just what she did,” says Bramble.',
+          line: '“Make it better!” says {name}. “That is just what Astrid did,” says Bramble.',
         },
         {
           icon: '🌳',

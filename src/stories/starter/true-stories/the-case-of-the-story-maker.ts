@@ -101,7 +101,7 @@ export default {
     'Warm, gentle history picture-book art in watercolour and ink, in the Lullumi Storybook Galaxy look (Day mode). Hazel is a small, soft brown owl with big round eyes, a tiny detective notebook and a pencil; she appears on every page beside each clue, which is drawn large with a numbered paper tag. The history pages show London in the 1820s to 1850s in friendly, glowing colors: cozy brick houses, cobbled streets with gas lamps and gentle golden fog, shop signs, a writing desk with a quill and blue ink, a glossy black raven with a cheeky eye, a tall mirror, a stage with a small reading desk. Charles has curly brown hair and bright waistcoats. Cheerful and cozy, never grim.',
   scenes: [
     'Hazel the owl with a detective notebook and pencil, standing on a big closed storybook beside the child; six blank clue tags wait in a row.',
-    'Clue one: a small upstairs room with a shelf of old books; a boy, young Charles, reading on the floor with a wooden spoon held up like a sword.',
+    'Clue one: a small upstairs room with a shelf of old books; a boy, young Charles, reading on the floor with a wooden spoon held up like a wand.',
     'Clue two: a pot with a neat paper label and a paste brush; twelve-year-old Charles at a workbench by a window, watching the people around him with bright eyes.',
     'Clue three: a notebook page of curly shorthand squiggles; grown-up Charles scribbling fast with a quill while people talk.',
     'Clue four: a pair of worn-out shoes; Charles striding down a cobbled London street by lamplight, looking at shop signs and faces; Hazel flying behind.',

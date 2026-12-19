@@ -10,7 +10,7 @@ const step1: PageTexts = [
   'Long ago: write, write, write.',
   'A boy named Johannes.',
   'Little metal letters!',
-  'Hot metal. Pour! Cool!',
+  'Hot metal. Careful! Pour! Cool!',
   'A big press. Squash!',
   'Oops! Smudge! Try again.',
   'A big, beautiful book!',

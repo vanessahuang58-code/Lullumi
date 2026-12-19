@@ -72,7 +72,7 @@ const step4: PageTexts = [
 
 /** Ages 6-7 challenging and ages 8-9 harder. */
 const step5: PageTexts = [
-  'Fun star! Did you know? Poe the penguin was named after a real writer named Edgar Allan Poe. He loved puzzles and secret codes, and he invented a whole new kind of story. Turn the page, open the case file and help solve the case!',
+  'Fun star! Did you know? Poe the penguin was named after a real writer named Edgar Allan Poe. Edgar loved puzzles and secret codes, and he invented a whole new kind of story. Turn the page, open the case file and help solve the case!',
   'Hello, {name}. How do you do? I’m Poe. I’m new here, and a bit nervous, so I stand very straight. Puzzles help me feel brave. Today’s case: who am I named after? My first guess: the sound a bubble makes when it pops. Poe! No. Wrong guess. A good detective needs clues.',
   'Clue one. More than two hundred years ago, in 1809, in the city of Boston, a boy named Edgar was born. Edgar loved words. He wrote poems as a boy, and by eighteen he had made a little book of them. The cover did not even say his name. It said only “By a Bostonian.”',
   'Edgar grew up and worked for magazines in busy cities, writing, reading and choosing stories all day long. People say his tortoiseshell cat, Catterina, liked to sit on his shoulder and watch his pen go by. A very proper helper, in my opinion.',
@@ -88,7 +88,7 @@ const step5: PageTexts = [
 
 /** Ages 8-9 at the most challenging level. */
 const step6: PageTexts = [
-  'Fun star! Did you know? Poe the penguin was named after a real writer named Edgar Allan Poe. He loved puzzles and secret codes, he dared a whole newspaper full of readers to stump him, and he invented a kind of story that people have loved ever since. Turn the page, open the case file and help solve the case of the secret codes!',
+  'Fun star! Did you know? Poe the penguin was named after a real writer named Edgar Allan Poe. Edgar loved puzzles and secret codes, he dared a whole newspaper full of readers to stump him, and he invented a kind of story that people have loved ever since. Turn the page, open the case file and help solve the case of the secret codes!',
   'Hello, {name}. How do you do? I’m Poe. I’m new here, and a bit nervous, so I stand very straight and keep my bow tie tidy. Puzzles help me feel brave, because a puzzle does not mind if you are shy. Today’s case: who am I named after? My first guess: the sound a bubble makes when it pops. Poe! No. Wrong guess. A good detective does not guess. A good detective needs clues.',
   'Clue one. More than two hundred years ago, in 1809, in the city of Boston, a boy named Edgar was born. Edgar loved words, the sound of them and the shape of them. He wrote poems as a boy, and by eighteen he had made a little book of them. The cover did not even say his name. It said only “By a Bostonian.” A small mystery already! I am writing that down.',
   'Edgar grew up and worked for magazines in busy cities, writing, reading and choosing stories all day long. He noticed every little detail, which is useful for a writer and even more useful for a detective. People say his tortoiseshell cat, Catterina, liked to sit on his shoulder and watch his pen go by. A very proper helper, in my opinion. Every detective should have one.',

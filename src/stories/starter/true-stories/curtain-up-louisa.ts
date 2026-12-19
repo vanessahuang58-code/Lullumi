@@ -13,7 +13,7 @@ const step1: PageTexts = [
   'Louisa sews. Louisa writes.',
   'A book for girls? Hmm.',
   'Meg, Jo, Beth and Amy!',
-  'Pillow up! Come in!',
+  'Pillow up: come in! Down: busy!',
   'Little Women! Hooray!',
   'Take a bow, {name}!',
 ];
@@ -27,7 +27,7 @@ const step2: PageTexts = [
   'So Louisa worked hard. She sewed, she taught and she wrote stories.',
   'One day a man asked Louisa to write a book for girls.',
   'Louisa wrote about four sisters, just like hers: Meg, Jo, Beth and Amy.',
-  'Her sofa pillow told her mood. Pillow up meant “Come in!”',
+  'Her sofa pillow told her mood. Pillow up meant “Come in!” Pillow down meant “Busy thinking!”',
   'Her book, Little Women, was a big hit. Now she could help her family!',
   '“The end!” says Dream. Tiny bows. Bump! “Take a bow too, {name}!”',
 ];

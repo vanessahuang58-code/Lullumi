@@ -13,7 +13,7 @@ const step1: PageTexts = [
   'Her poem in a magazine!',
   'She looks out the window.',
   'A book of poems!',
-  'Ring, ring! A big prize!',
+  'Big news! A prize!',
   'Poems about kids!',
   'What do you see, {name}?',
 ];
@@ -27,7 +27,7 @@ const step2: PageTexts = [
   'What did she do? She wrote! A magazine printed her poem.',
   'Grown up, she watched her street from her window.',
   'What did she do? She wrote a whole book of poems!',
-  'Ring, ring! Gwendolyn won a great big prize.',
+  'Big news! A prize! Gwendolyn won a great big prize.',
   'What did she do next? She wrote poems about children!',
   'What do you notice, {name}? Put it in a poem!',
 ];
@@ -41,7 +41,7 @@ const step3: PageTexts = [
   'She wrote poems! Notebooks full! When she was thirteen, a magazine for children printed one of her poems.',
   'Gwendolyn grew up and lived in a small apartment. From her window she watched her busy neighborhood. What did she do with all she saw?',
   'She put it in poems! Her first book was about her own neighborhood. It was called “A Street in Bronzeville.”',
-  'One day the telephone rang. Gwendolyn had won the Pulitzer Prize! She was the first Black writer ever to win it.',
+  'One day, big news came. Gwendolyn had won the Pulitzer Prize! She was the first Black writer ever to win it.',
   'What did she do next? She wrote poems for children! In “Bronzeville Boys and Girls,” each poem is about one child.',
   '“Now you, {name},” whispers Hazel. “Notice one tiny thing today. What will you do with it? Put it in a poem!”',
 ];
@@ -55,7 +55,7 @@ const step4: PageTexts = [
   'She wrote poems! She filled notebook after notebook. When she was thirteen, a magazine for children printed one of her poems. Soon a newspaper was printing her poems too.',
   'Gwendolyn grew up, got married and lived in a small apartment in a Chicago neighborhood called Bronzeville. From her window she watched neighbors, shopkeepers and children playing. What did she do with all she saw?',
   'She put it in poems! She wrote about the ordinary people on her street, and she made them shine. Her first book was called “A Street in Bronzeville.”',
-  'One day in 1950, the telephone rang. Gwendolyn had won the Pulitzer Prize, one of the biggest prizes a writer can win! She was the first Black writer ever to win it.',
+  'One day in 1950, big news came. Gwendolyn had won the Pulitzer Prize, one of the biggest prizes a writer can win! She was the first Black writer ever to win it.',
   'What did she do next? She wrote poems for children! In “Bronzeville Boys and Girls,” each poem is about one child: a child who runs, or wonders, or dreams, or has a secret hiding place.',
   '“Now you, {name},” whispers Hazel. “Gwendolyn found poems in clouds and porches and people walking by. Notice one tiny thing today. What will you do with it? Put it in a poem!”',
 ];
@@ -69,7 +69,7 @@ const step5: PageTexts = [
   'She wrote poems! At least one a day, sometimes more. She filled notebook after notebook. When she was thirteen, a magazine for children printed one of her poems. By the time she finished school, a Chicago newspaper had printed dozens and dozens of them.',
   'Gwendolyn grew up, got married and lived in a small upstairs apartment in a Chicago neighborhood called Bronzeville. From her window she could look up one street and down another. She watched neighbors, shopkeepers and children playing. What did she do with all she saw?',
   'She put it in poems! She wrote about the ordinary people on her street, their hard days and their happy ones, and she made them shine. In 1945 her first book came out. It was called “A Street in Bronzeville.” People all over the country read it.',
-  'One day in 1950, the telephone rang. Gwendolyn had won the Pulitzer Prize for her second book of poems! It is one of the biggest prizes a writer can win, and she was the first Black writer ever to win it. What a surprise! And what did she do next?',
+  'One day in 1950, big news came. Gwendolyn had won the Pulitzer Prize for her second book of poems! It is one of the biggest prizes a writer can win, and she was the first Black writer ever to win it. What a surprise! And what did she do next?',
   'She wrote poems for children! In “Bronzeville Boys and Girls,” each poem is named for one child: a child who runs, or wonders, or dreams, or has a secret hiding place. She believed children’s feelings were big enough for poems.',
   '“Later, Gwendolyn held poem contests for children and gave the prizes out of her own pocket,” whispers Hazel. “She found poems in clouds and porches and people walking by. Now you, {name}. Notice one tiny thing today. What will you do with it? Put it in a poem!”',
 ];
@@ -83,7 +83,7 @@ const step6: PageTexts = [
   'She wrote poems! At least one a day, sometimes more. She filled notebook after notebook. When she was thirteen, a magazine for children printed one of her poems. As a teenager she even met the poet Langston Hughes, who read her poems and told her to keep writing. By the time she finished school, a Chicago newspaper had printed dozens and dozens of them.',
   'Gwendolyn grew up, got married and lived in a small upstairs apartment in a Chicago neighborhood called Bronzeville. It was a corner building, so from her window she could look up one street and down another. She watched neighbors, shopkeepers, grandmothers and children playing. She said her poems were right there, outside the glass. What did she do with all she saw?',
   'She put it in poems! She wrote about the ordinary people on her street, their hard days and their happy ones, and she chose each word so carefully that she made them shine. In 1945 her first book came out. It was called “A Street in Bronzeville.” People all over the country read it and saw her neighbors the way she did.',
-  'One day in 1950, the telephone rang. Gwendolyn had won the Pulitzer Prize for her second book of poems, “Annie Allen”! It is one of the biggest prizes a writer can win in America, and she was the first Black writer ever to win it. What a surprise for a shy girl from the back porch! And what do you think she did next?',
+  'One day in 1950, big news came. Gwendolyn had won the Pulitzer Prize for her second book of poems, “Annie Allen”! It is one of the biggest prizes a writer can win in America, and she was the first Black writer ever to win it. What a surprise for a shy girl from the back porch! And what do you think she did next?',
   'She wrote poems for children! In “Bronzeville Boys and Girls,” each poem is named for one child: a child who runs, or wonders, or dreams, or has a secret hiding place, or loves the snow. They are city children, like the ones she saw from her window. She believed that children’s feelings were big enough and important enough for poems.',
   '“For many years, Gwendolyn was the poet of her whole state, Illinois,” whispers Hazel. “She visited schools, held poem contests for children and gave the prizes out of her own pocket. She found poems in clouds and porches and people walking by. Now you, {name}. Notice one tiny thing today. What will you do with it? Put it in a poem!”',
 ];
@@ -107,7 +107,7 @@ export default {
     'A children’s magazine open on the desk, the girl pointing in delight at a printed page; notebooks piled high beside it.',
     'A second-floor corner window over a lively neighborhood street: shops, stoops, a grandmother with groceries, children skipping rope; the grown woman watching with a pencil.',
     'A slim book of poems on a windowsill, with the street below reflected in the glass; neighbors below waving up.',
-    'An old black telephone ringing on a small table, the woman holding the receiver with wide, happy eyes, her young son hugging her waist.',
+    'The woman at her kitchen table with her book of poems, hearing the happy news with wide, happy eyes, her young son hugging her waist.',
     'City children on a snowy sidewalk, each doing something different: one running, one gazing at the sky, one tucked in a cozy hiding place; faint poem lines float above each child.',
     'The poet, older, in a classroom handing a ribbon to a beaming child; Hazel and the child reader at the edge of the page with a blank notebook.',
   ],

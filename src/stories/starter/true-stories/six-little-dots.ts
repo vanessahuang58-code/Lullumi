@@ -54,7 +54,7 @@ const step3: PageTexts = [
 
 /** Ages 4-5 challenging, ages 6-7 harder and ages 8-9 simple. */
 const step4: PageTexts = [
-  'Fun star! Did you know? Braille the axolotl was named after a real boy named Louis Braille. Turn the page to find out why he was so amazing!',
+  'Fun star! Did you know? Braille the axolotl was named after a real boy named Louis Braille. Turn the page to find out why Louis was so amazing!',
   'Hi, {name}! I’m Braille. I’m always smiling, and my frilly gills glow pink when I think hard. Reading makes them very, VERY pink. That’s why I love this true story.',
   'More than two hundred years ago, in a little village in France, a baby named Louis Braille was born. His papa made saddles for horses.',
   'When Louis was very little, his eyes stopped being able to see. But Louis was clever, curious and very, very determined.',
@@ -70,7 +70,7 @@ const step4: PageTexts = [
 
 /** Ages 6-7 challenging and ages 8-9 harder. */
 const step5: PageTexts = [
-  'Fun star! Did you know? Braille the axolotl was named after a real boy named Louis Braille. When he was just a kid, he invented a whole new way to read. Turn the page to find out how!',
+  'Fun star! Did you know? Braille the axolotl was named after a real boy named Louis Braille. When Louis was just a kid, he invented a whole new way to read. Turn the page to find out how!',
   'Hi, {name}! I’m Braille. I’m always smiling, and my frilly gills glow pink when I think hard. Reading makes them very, VERY pink, because letters seem to wiggle away from me. That’s why this is my favorite true story.',
   'More than two hundred years ago, in 1809, in a little village in France called Coupvray, a baby named Louis Braille was born. His papa made saddles and harnesses for horses.',
   'When Louis was very little, his eyes stopped being able to see. But Louis was clever, curious and very, very determined. He wanted to learn everything.',
@@ -86,7 +86,7 @@ const step5: PageTexts = [
 
 /** Ages 8-9 at the most challenging level. */
 const step6: PageTexts = [
-  'Fun star! Did you know? Braille the axolotl was named after a real boy named Louis Braille. When he was just a kid, not much older than you, he invented a whole new way to read. Turn the page to find out how he did it!',
+  'Fun star! Did you know? Braille the axolotl was named after a real boy named Louis Braille. When Louis was just a kid, not much older than you, he invented a whole new way to read. Turn the page to find out how he did it!',
   'Hi, {name}! I’m Braille. I’m always smiling, and my frilly gills glow pink when I think hard. Reading makes them very, VERY pink, because letters seem to wiggle away from me just when I catch them. That’s why this is my favorite true story in the whole lake.',
   'More than two hundred years ago, in 1809, in a little village in France called Coupvray, a baby named Louis Braille was born. His papa made saddles and harnesses for horses, and his workshop smelled of leather.',
   'When Louis was very little, his eyes stopped being able to see. But Louis was clever, curious and very, very determined. He wanted to learn everything, and nobody could stop him asking questions.',

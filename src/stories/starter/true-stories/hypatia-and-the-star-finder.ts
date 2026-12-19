@@ -11,7 +11,7 @@ const step1: PageTexts = [
   'Hi, {name}! I’m Hypa. Splash!',
   'Long ago, a girl named Hypatia.',
   'Her papa loved numbers.',
-  'Why? Why? Why?',
+  'Why stars? Why shapes?',
   'She grew up. A teacher!',
   'Students came on ships.',
   'Shapes! Numbers! Stars!',
@@ -31,7 +31,7 @@ const step2: PageTexts = [
   'Hypatia grew up and became a teacher, just like her papa.',
   'Students came from far away to learn with her.',
   'She taught them about numbers, shapes and the stars.',
-  'She knew about a star-finder. It is called an astrolabe.',
+  'People say Hypatia knew all about star-finders, called astrolabes.',
   'A student named Synesius went home and wrote her letters.',
   'People still remember Hypatia. A spot on the moon has her name!',
   'Now you know! Hypa earns a star-finder necklace!',
@@ -47,15 +47,15 @@ const step3: PageTexts = [
   'Hypatia grew up and became a teacher too. She wore a plain cloak and explained big ideas to people who wanted to learn.',
   'Soon students sailed to Alexandria from far away, just to learn with Hypatia.',
   'She taught them math and the stars. She taught them to think carefully about big questions. Careful thinking takes time!',
-  'Hypatia knew about a tool called an astrolabe. It is a flat metal star-finder. It can find a star or tell the time!',
-  'One student, Synesius, sailed home and wrote Hypatia letters. He had a star-finder made, and he said his teacher helped him learn how.',
+  'People say Hypatia knew all about star-finders. A star-finder is a flat metal tool called an astrolabe. It can find a star or tell the time!',
+  'One student, Synesius, sailed home and wrote Hypatia letters. He had a star-finder made as a gift. Synesius wrote to his teacher for help with instruments.',
   'People still remember Hypatia, one of the first women in math we know about. A crater on the moon has her name!',
   'Now you know why I’m called Hypa! Hypatia loved to wonder why. You earned me an astrolabe necklace, {name}!',
 ];
 
 /** Ages 4-5 challenging, ages 6-7 harder and ages 8-9 simple. */
 const step4: PageTexts = [
-  'Fun star! Did you know? Hypa the dolphin was named after a real teacher named Hypatia, who loved math and the stars. Turn the page to find out why she was so amazing!',
+  'Fun star! Did you know? Hypa the dolphin was named after a real teacher named Hypatia, who loved math and the stars. Turn the page to find out why Hypatia was so amazing!',
   'Hi, {name}! I’m Hypa. That’s short for Hypatia. When I know an answer, it pops out of me like a bubble: “I know! I know!” I’m learning to wait my turn. This true story helps.',
   'More than sixteen hundred years ago, a girl named Hypatia was born in Alexandria, a busy city in Egypt. By the sea stood a giant lighthouse, one of the wonders of the world.',
   'Hypatia’s papa, Theon, was a math teacher who studied the stars. He wrote books about shapes and numbers, and he taught his daughter everything he knew.',
@@ -63,15 +63,15 @@ const step4: PageTexts = [
   'Hypatia grew up and became a teacher too. Not many women were teachers then. She wore a plain scholar’s cloak and explained big ideas to people who wanted to learn.',
   'The news spread across the sea. Soon students sailed to Alexandria from faraway cities, past the great lighthouse, just to learn with Hypatia.',
   'She taught them math and the stars. She also taught philosophy, which means thinking carefully about big questions. Careful thinking takes time. That’s the part I’m practicing!',
-  'Hypatia knew about a tool called an astrolabe. It is a flat metal star-finder. It measures how high a star is in the sky. Then you can find stars and even tell the time!',
-  'One student, Synesius, sailed home and wrote Hypatia letters for years. He had a silver star-finder made, and he wrote that his teacher had helped him learn how.',
+  'People say Hypatia knew all about star-finders. A star-finder is a flat metal tool called an astrolabe. It measures how high a star is in the sky. Then you can find stars and even tell the time!',
+  'One student, Synesius, sailed home and wrote Hypatia letters for years. He had a silver star-finder made as a gift for a friend. Synesius also wrote to his teacher for help with instruments.',
   'People still remember Hypatia today. She is one of the first women in math that we know about. A crater on the moon is named Hypatia. Look up tonight and wave!',
   'Now you know why I’m called Hypa! Hypatia never stopped asking why. I waited for the whole story, {name}, and waiting was worth it. You earned me an astrolabe necklace!',
 ];
 
 /** Ages 6-7 challenging and ages 8-9 harder. */
 const step5: PageTexts = [
-  'Fun star! Did you know? Hypa the dolphin was named after a real teacher named Hypatia, who lived in Egypt long ago and loved math, the stars and big ideas. Turn the page to find out why people still remember her!',
+  'Fun star! Did you know? Hypa the dolphin was named after a real teacher named Hypatia, who lived in Egypt long ago and loved math, the stars and big ideas. Turn the page to find out why people still remember Hypatia!',
   'Hi, {name}! I’m Hypa. That’s short for Hypatia. When I know an answer, it pops out of me like a bubble: “I know! I know!” Sometimes I pop right in the middle of someone else’s sentence. I’m learning to wait my turn, and this true story helps me.',
   'More than sixteen hundred years ago, a girl named Hypatia was born in Alexandria, a busy city in Egypt. By the sea stood a giant lighthouse, one of the wonders of the world. The city had also been famous for hundreds of years for its great library of scrolls.',
   'Hypatia’s papa, Theon, was a math teacher who studied the stars. He wrote books about shapes and numbers, and he taught his daughter everything he knew. Soon she was helping him with his books!',
@@ -79,24 +79,24 @@ const step5: PageTexts = [
   'Hypatia grew up and became a teacher too. Not many women were teachers then, but that did not stop her. She wore a plain scholar’s cloak and explained big ideas to people who wanted to learn.',
   'The news spread across the sea. Soon students sailed to Alexandria from faraway cities, past the great lighthouse, just to learn with Hypatia. Some of them became her friends for the rest of their lives.',
   'She taught them math and the stars. She studied curvy shapes you get by slicing a cone, like circles and ovals. She also taught philosophy, which means thinking carefully about big questions. Careful thinking takes time. That’s the part I’m practicing!',
-  'Hypatia knew about a tool called an astrolabe. It is a flat metal star-finder. It measures how high a star is in the sky. Try it, {name}: point one arm at where the sky meets the ground, and one arm at a star. The gap between your arms is what an astrolabe measures!',
-  'One student, Synesius, sailed home and wrote Hypatia letters for years. He had a silver star-finder made, and he wrote that his teacher had helped him learn how. In another letter, he asked her to have a measuring tool made for him.',
+  'People say Hypatia knew all about star-finders. A star-finder is a flat metal tool called an astrolabe. It measures how high a star is in the sky. Try it, {name}: point one arm at where the sky meets the ground, and one arm at a star. The gap between your arms is what an astrolabe measures!',
+  'One student, Synesius, sailed home and wrote Hypatia letters for years. He had a silver star-finder made as a gift for a friend. Synesius also wrote to his teacher for help with instruments: in one letter, he asked her to have a measuring tool made for him.',
   'People still remember Hypatia today. Her own books are lost, but her students’ letters tell us about her. She is one of the first women in math that we know about. A crater on the moon is named Hypatia. Look up tonight and wave!',
   'Now you know why I’m called Hypa! Hypatia never stopped asking why, and she helped other people ask why too. I waited for the whole story, {name}, and waiting was worth it. And look: you earned me an astrolabe necklace!',
 ];
 
 /** Ages 8-9 at the most challenging level. */
 const step6: PageTexts = [
-  'Fun star! Did you know? Hypa the dolphin was named after a real teacher named Hypatia, who lived in Egypt long ago and loved math, the stars and big ideas. Students crossed the sea just to sit in her lessons. Turn the page to find out why people still remember her name, more than sixteen hundred years later!',
-  'Hi, {name}! I’m Hypa. That’s short for Hypatia. When I know an answer, it pops out of me like a bubble: “I know! I know!” Sometimes I pop right in the middle of someone else’s sentence, and then nobody gets to finish. I’m learning to wait my turn. This true story helps me, because it is about someone who took her time with every question.',
+  'Fun star! Did you know? Hypa the dolphin was named after a real teacher named Hypatia, who lived in Egypt long ago and loved math, the stars and big ideas. Students crossed the sea just to sit in Hypatia’s lessons. Turn the page to find out why people still remember Hypatia, more than sixteen hundred years later!',
+  'Hi, {name}! I’m Hypa. That’s short for Hypatia. When I know an answer, it pops out of me like a bubble: “I know! I know!” Sometimes I pop right in the middle of someone else’s sentence, and then nobody gets to finish. I’m learning to wait my turn. This true story helps me, because it is about Hypatia, who took plenty of time with every question.',
   'More than sixteen hundred years ago, a girl named Hypatia was born in Alexandria, a busy city in Egypt, where ships came and went all day. By the sea stood a giant lighthouse, one of the wonders of the world, with a fire at the top to guide sailors home at night. The city had also been famous for hundreds of years for its great library of scrolls.',
   'Hypatia’s papa, Theon, was a math teacher who studied the stars. He wrote books about shapes and numbers, and he taught his daughter everything he knew. Soon she was helping him with his books! In one of them, Theon wrote a proud little note saying that his daughter Hypatia had checked it over. Imagine your name in your papa’s book!',
   'Hypatia wanted to know why. How do numbers work? How do shapes fit together? How do the sun, the moon and the stars move across the sky, night after night? I know! I know! Oops. Fins still. Waiting. A good why deserves a slow, careful answer, and Hypatia was happy to spend a long time on one question. I am still working on that part.',
   'Hypatia grew up and became a teacher too. Not many women were teachers then, but that did not stop her. She wore a plain scholar’s cloak, the kind that thinkers wore, and she explained big ideas to people who wanted to learn. Old writers tell us that the people of Alexandria admired her for being wise and calm.',
   'The news spread across the sea. Soon students sailed to Alexandria from faraway cities, past the great lighthouse, just to learn with Hypatia. They came from different places and believed different things, and they all sat down to learn together. Some of them became her friends for the rest of their lives.',
   'She taught them math and the stars. She studied curvy shapes you get by slicing a cone, like circles and ovals, and she wrote books to make hard math easier to understand. She also taught philosophy, which means thinking carefully about big questions, like what is true and how to live well. Careful thinking takes time. That’s the part I’m practicing!',
-  'Hypatia knew about a tool called an astrolabe. It is a flat metal star-finder, like a map of the sky you can hold in one hand. It measures how high a star is. Then you can find other stars and even tell the time at night! Try it, {name}: point one arm at where the sky meets the ground, and one arm at a star. The gap between your arms is what an astrolabe measures!',
-  'One student, Synesius, sailed home across the sea and wrote Hypatia letters for years. He had a silver star-finder made, and he wrote that his teacher had helped him learn how. In another letter, he asked her to have a measuring tool made for him. He called her his teacher, and he addressed one letter simply “To the Philosopher.” Everybody knew who that was.',
+  'People say Hypatia knew all about star-finders. A star-finder is a flat metal tool called an astrolabe, like a map of the sky you can hold in one hand. It measures how high a star is. Then you can find other stars and even tell the time at night! Try it, {name}: point one arm at where the sky meets the ground, and one arm at a star. The gap between your arms is what an astrolabe measures!',
+  'One student, Synesius, sailed home across the sea and wrote Hypatia letters for years. He had a silver star-finder made as a gift for a friend. Synesius also wrote to his teacher for help with instruments: in one letter, he asked her to have a measuring tool made for him. He called her his teacher, and he addressed one letter simply “To the Philosopher.” Everybody knew who that was.',
   'People still remember Hypatia today. Her own books are lost, but her students’ letters and other old writings tell us about her. She is one of the first women in math that we know about, and she showed that anyone who loves to ask why can be a thinker. A crater on the moon is named Hypatia. Look up tonight and wave!',
   'Now you know why I’m called Hypa! Hypatia never stopped asking why, and she helped other people ask why too. I waited for the whole story, {name}, without popping in once. Well, hardly once. Waiting was worth it, because the best answers come after the best questions. And look: you earned me an astrolabe necklace! Now I can find my star.',
 ];
@@ -115,7 +115,7 @@ export default {
   blurb:
     'Hypa the dolphin tells the true story behind the name Hypa: Hypatia of Alexandria, who asked why about numbers, shapes and stars and became a teacher whose students sailed from far away. {name} learns what a star-finder measures.',
   lesson:
-    'True facts: Hypatia of Alexandria learned math and astronomy from her father, Theon, became a famous teacher, and her student Synesius wrote her letters and credited her teaching for his astrolabe; asking why, and thinking before answering, is how learning grows.',
+    'True facts: Hypatia of Alexandria learned math and astronomy from her father, Theon, became a famous teacher, and her student Synesius wrote her letters asking for help with instruments, and people say she knew all about astrolabes; asking why, and thinking before answering, is how learning grows.',
   artStyle:
     'Warm, gentle history picture-book art in watercolour and ink, in the Lullumi Storybook Galaxy look (Day mode). Hypa is a small, bright-eyed blue-grey dolphin with a quick, eager smile, who narrates from the harbour water at the edge of each page; when Hypa is about to blurt out an answer, a little burst of bubbles pops up, and when Hypa waits, the bubbles float calmly. The history pages show the city of Alexandria in Egypt about sixteen hundred years ago: a sunlit harbour with sailing ships, palm trees, pale stone buildings with columns, and the tall lighthouse with a small flame at the top. Hypatia is drawn as a calm, kind teacher with dark curly hair tied back and a plain scholar’s cloak over a long dress; her father, Theon, has a grey beard and ink on his fingers. Scrolls, not modern books; geometry shapes drawn in sand and on wax tablets; a round brass astrolabe with star pointers. Friendly night skies with big soft stars. The first and last pages are glowing star cards: a big golden star frame with Hypa’s picture inside and sparkles.',
   scenes: [

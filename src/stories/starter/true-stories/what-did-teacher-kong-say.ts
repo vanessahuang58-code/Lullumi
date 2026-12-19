@@ -49,7 +49,7 @@ const step3: PageTexts = [
 
 /** Ages 4-5 challenging, ages 6-7 harder and ages 8-9 simple. */
 const step4: PageTexts = [
-  'Mochi the panda sits very still under the bamboo. She likes quiet, and she likes calm. “I know a story about a quiet, kind teacher,” she tells {name} softly. “Sit with me, and we can guess what he said.”',
+  'Mochi the panda sits very still under the bamboo. She likes quiet, and she likes calm. “I know a story about a quiet, kind teacher,” she tells {name} softly. “Sit with me, and we can guess what Teacher Kong said.”',
   'More than 2,500 years ago in China, a boy named Kong Qiu was born. His family was not rich. People say that when other children played chase, little Kong liked to set out cups and bowls and play at being polite!',
   'Kong loved to learn. When he was fifteen, he made up his mind to keep learning all his life. He loved music too. He sang with his friends and played a long stringed instrument.',
   'He grew up to be a teacher, so people called him Teacher Kong. Who was allowed in his school? Only rich children? What did Teacher Kong say? Anyone who truly wanted to learn was welcome, rich or poor.',
@@ -63,7 +63,7 @@ const step4: PageTexts = [
 
 /** Ages 6-7 challenging and ages 8-9 harder. */
 const step5: PageTexts = [
-  'Mochi the panda sits very still under the bamboo. She likes quiet, and she likes calm. “I know a story about a quiet, kind teacher who lived in China long ago,” she tells {name} softly. “Sit with me. Each time someone asks him a question, we can guess what he said.”',
+  'Mochi the panda sits very still under the bamboo. She likes quiet, and she likes calm. “I know a story about a quiet, kind teacher who lived in China long ago,” she tells {name} softly. “Sit with me. Each time someone asks Teacher Kong a question, we can guess what Teacher Kong said.”',
   'More than 2,500 years ago, in a small kingdom called Lu in China, a boy named Kong Qiu was born. His family was not rich, and his mother raised him. People say that when other children played chase, little Kong liked to set out cups and bowls and play at being polite!',
   'Kong loved to learn. When he was fifteen, he made up his mind to keep learning all his life. As a young man he looked after a grain store, and then cows and sheep, and he did each job with care. He loved music too, and sang with his friends.',
   'He grew up to be a teacher. People called him Kong Fuzi, which means Teacher Kong. Who was allowed in his school? Only rich children? What did Teacher Kong say? Anyone who truly wanted to learn was welcome, even someone who could bring only a small gift of dried meat.',
@@ -77,7 +77,7 @@ const step5: PageTexts = [
 
 /** Ages 8-9 at the most challenging level. */
 const step6: PageTexts = [
-  'Mochi the panda sits very still under the bamboo. She likes quiet, and she likes calm, and she chews very slowly. “I know a story about a quiet, kind teacher who lived in China long ago,” she tells {name} softly. “Sit with me. Each time someone asks him a question, we can stop and guess what he said. Guessing is half the fun.”',
+  'Mochi the panda sits very still under the bamboo. She likes quiet, and she likes calm, and she chews very slowly. “I know a story about a quiet, kind teacher who lived in China long ago,” she tells {name} softly. “Sit with me. Each time someone asks Teacher Kong a question, we can stop and guess what Teacher Kong said. Guessing is half the fun.”',
   'More than 2,500 years ago, in a small kingdom called Lu in China, a boy named Kong Qiu was born. His family was not rich, and his mother raised him. People say that when other children played chase, little Kong liked to set out cups and bowls in neat rows and play at bowing and being polite! Nobody can be sure, but it does sound like him.',
   'Kong loved to learn. When he was fifteen, he made up his mind to keep learning all his life. As a young man he looked after a grain store, and then cows and sheep, and he did each job with care. He loved music too. Once he heard music so beautiful that for three months he hardly noticed the taste of his dinner!',
   'He grew up to be a teacher. People called him Kong Fuzi, which means Teacher Kong. In those days, lessons were mostly for the sons of rich families. Who was allowed in his school? What did Teacher Kong say? Anyone who truly wanted to learn was welcome, even someone who could bring only a small bundle of dried meat as a gift.',

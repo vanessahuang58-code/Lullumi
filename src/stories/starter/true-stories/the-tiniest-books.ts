@@ -125,12 +125,12 @@ export default {
         {
           icon: '🎖️',
           label: 'The tallest',
-          line: '“The tallest!” says {name}. That is the one big sister Charlotte chose! But where will he live?',
+          line: '“The tallest!” says {name}. That is the one big sister Charlotte chose! But where will the soldier live?',
         },
         {
           icon: '🐭',
           label: 'The smallest',
-          line: '“The smallest!” says {name}. Cheddar cheers for small ones! But where will he live?',
+          line: '“The smallest!” says {name}. Cheddar cheers for small ones! But where will the soldier live?',
         },
       ],
     },

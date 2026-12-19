@@ -126,12 +126,12 @@ export default {
         {
           icon: '👂',
           label: 'By listening',
-          line: '“By listening,” says {name}. Just like her! And everything she learned began to grow.',
+          line: '“By listening,” says {name}. Just like Murasaki! And everything she learned began to grow.',
         },
         {
           icon: '👀',
           label: 'By looking',
-          line: '“By looking,” says {name}. She looked closely too! And everything she learned began to grow.',
+          line: '“By looking,” says {name}. Murasaki looked closely too! And everything she learned began to grow.',
         },
       ],
     },

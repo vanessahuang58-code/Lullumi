@@ -13,7 +13,7 @@ const step1: PageTexts = [
   'Beatrix draws and draws.',
   'A letter with pictures!',
   '“No,” said the book makers.',
-  'She made it herself!',
+  'A tiny book for tiny hands!',
   'A farm! Sheep! Green hills!',
   'Love from Dream. Hop, hop!',
 ];
