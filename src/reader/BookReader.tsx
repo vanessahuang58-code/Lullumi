@@ -526,18 +526,18 @@ function Narrator({
       say(text, {
         onDone: (how) => {
           if (!live) return;
-          // Check 1 of quietChecks.
           if (how === 'cut') resumeWhenQuiet(1);
           else pause = setTimeout(() => live && read(), heardPauseMs);
         },
       });
     // A tapped word cut in: read the page again once the voice is quiet, or
     // after a while in case the device never says it is.
-    const resumeWhenQuiet = (checks: number) => {
+    // `check` counts from 1 up to quietChecks.
+    const resumeWhenQuiet = (check: number) => {
       pause = setTimeout(() => {
         void isSpeaking().then((speaking) => {
           if (!live) return;
-          if (speaking && checks < quietChecks) resumeWhenQuiet(checks + 1);
+          if (speaking && check < quietChecks) resumeWhenQuiet(check + 1);
           else narrate();
         });
       }, quietCheckMs);

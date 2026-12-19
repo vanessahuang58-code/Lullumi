@@ -47,8 +47,12 @@ export function LightsOff({
     let live = true;
     say(text, {
       onDone: (how) => {
-        // Cut off by other words: they speak now, not the goodnight.
-        if (!live || how === 'cut') return;
+        if (!live) return;
+        // Cut off: whatever cut in speaks now, so the book ends without the goodnight.
+        if (how === 'cut') {
+          done();
+          return;
+        }
         say(`Goodnight, ${name}. Sleep tight.`, { onDone: () => live && done() });
       },
     });

@@ -282,6 +282,19 @@ describe('Reader', () => {
     expect(await screen.findByText('Goodnight, Arya.')).toBeTruthy();
   });
 
+  it('ends the book in the dark if the voice is cut off there', async () => {
+    jest.useFakeTimers();
+    setMode({ choice: 'night', nightInteraction: 'listen', lightsOff: true });
+    renderReader('collected-clouds');
+    await openAs('Arya');
+    for (let i = 0; i < 7; i++) hearPage();
+    expect(await screen.findByText('Lights off. Just listen.')).toBeTruthy();
+    const page = lastSaid();
+    act(() => (speak.mock.lastCall?.[1] as { onStopped: () => void }).onStopped());
+    expect(await screen.findByText('Sweet dreams.')).toBeTruthy();
+    expect(lastSaid()).toBe(page);
+  });
+
   it('gives a sticker and a claw machine game for a story finished by day', async () => {
     renderReader('collected-clouds');
     await openAs('Arya');
