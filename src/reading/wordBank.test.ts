@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it } from '@jest/globals';
+import { beforeEach, describe, expect, it, jest } from '@jest/globals';
 
 import collectedClouds from '@/stories/starter/collected-clouds';
 import nightTheStarsFellDown from '@/stories/starter/night-the-stars-fell-down';
@@ -78,5 +78,13 @@ describe('saving word stars', () => {
       { word: 'lantern', met: 0 },
       { word: 'moon', met: 1 },
     ]);
+  });
+
+  it('leaves the saved bank alone on a page with none of its words', async () => {
+    await toggleSavedWord('moon');
+    const write = jest.spyOn(Storage.prototype, 'setItem');
+    await meetSavedWords('The sun rose.');
+    expect(write).not.toHaveBeenCalled();
+    write.mockRestore();
   });
 });

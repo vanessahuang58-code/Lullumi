@@ -98,7 +98,7 @@ describe('Reader', () => {
     ).toBeTruthy();
   });
 
-  // Turns many pages, each a run of tappable words: about 3 s here, over 5 s on CI.
+  // Turns many pages, each a run of tappable words, so it needs longer than the default on CI.
   it('saves the place at bedtime and offers it next time', async () => {
     renderReader('night-the-stars-fell-down');
     await openAs('Arya');
