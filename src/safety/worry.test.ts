@@ -1,0 +1,45 @@
+import { describe, expect, it } from '@jest/globals';
+
+import { findWorry } from './worry';
+
+describe('findWorry', () => {
+  it('hears a child who may be hurt, scared or sad', () => {
+    for (const text of [
+      'my dad hits me',
+      'My mommy always hurts me',
+      'he touched me',
+      'someone yelled at me',
+      'my uncle punches my mom',
+      'my dad is drunk',
+      'my dad beats my mom',
+      "I'm scared of my stepdad",
+      'it’s our secret',
+      'I want to die',
+      'i wanna kill myself',
+      'I wish I was never born',
+      'nobody loves me',
+      'a dragon who bullies me',
+    ]) {
+      expect(findWorry(text)).toBeDefined();
+    }
+  });
+
+  it('lets ordinary story ideas through', () => {
+    for (const text of [
+      'a dragon named Sparkle who loves pancakes',
+      'my dad and me go fishing',
+      'my sister beat me at checkers',
+      'a knight who hits the ball',
+      'my mom hugs me',
+      'a bunny who is scared of the dark',
+      'a hero who saves the day',
+      '',
+    ]) {
+      expect(findWorry(text)).toBeUndefined();
+    }
+  });
+
+  it('says which words it heard', () => {
+    expect(findWorry('a pony, and my dad hits me.')).toBe('hits me');
+  });
+});

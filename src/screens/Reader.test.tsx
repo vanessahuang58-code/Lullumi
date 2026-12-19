@@ -2,6 +2,7 @@ import { DataProvider } from '@data-client/react';
 import { beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 
+import { loadSaved } from '@/storage/device';
 import { ThemeRoot } from '@/theme/ThemeRoot';
 
 import { Reader } from './Reader';
@@ -65,6 +66,16 @@ describe('Reader', () => {
     expect(open.getAttribute('aria-disabled')).toBe('true');
     await openAs('Arya');
     expect(await screen.findByText(/^Arya collects clouds in glass jars!/)).toBeTruthy();
+  });
+
+  it('keeps words that are not for stories out of the hero name', async () => {
+    renderReader('collected-clouds');
+    await openAs('Stupid Arya');
+    expect(await screen.findByText(/^Arya collects clouds in glass jars!/)).toBeTruthy();
+    expect(loadSaved<{ name: string }>('reader-settings')?.name).toBe('Arya');
+    expect(loadSaved<{ notes: { said: string }[] }>('safety-notes')?.notes[0]?.said).toBe(
+      'Stupid Arya',
+    );
   });
 
   it('asks the child by name and opens the next page with the answer', async () => {

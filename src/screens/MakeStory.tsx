@@ -23,7 +23,7 @@ import { StyleSheet, View } from 'react-native';
 import { BookReader } from '@/reader/BookReader';
 import type { Book } from '@/reader/books';
 import { getReaderSettings } from '@/reader/settings';
-import { removeBlocked } from '@/safety/blockedWords';
+import { useKindWords } from '@/safety/useKindWords';
 import {
   getMadeStory,
   getStoryMakerReady,
@@ -40,13 +40,6 @@ import { Waiting } from '@/ui/Waiting';
 import { stretchedGrade } from '@/words/grades';
 
 const gettingReady = 'Getting the story mixer ready…';
-
-/**
- * How long the child pauses before the word they were typing counts as
- * finished. Long enough for slow, one-finger typing ("ass" on the way to
- * "assemble"), short enough that a blocked word does not linger.
- */
-const finishedTypingMs = 1500;
 
 /**
  * The Story mixer: the family types an idea and picks a kind of story, and a
@@ -119,7 +112,7 @@ function IdeaForm() {
   const settings = useSuspense(getReaderSettings);
   const [idea, setIdea] = useState('');
   const [kind, setKind] = useState<StoryKind | undefined>(undefined);
-  const [tuckedAway, setTuckedAway] = useState(false);
+  const kindWords = useKindWords({ text: idea, onText: setIdea, place: 'idea', listen: true });
   // Load the word list while the child types, not after they tap Make.
   useEffect(getStoryMakerReady, []);
   // "opened": the new story is showing; back here, the form is ready for another.
@@ -138,33 +131,22 @@ function IdeaForm() {
     }, []),
   );
 
-  // The last word waits while it may still grow ("ass" into "assemble"); once
-  // the child stops typing for a moment, a blocked last word vanishes too.
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      const cleaned = removeBlocked(idea);
-      if (!cleaned.removed.length) return;
-      setTuckedAway(true);
-      setIdea(cleaned.text);
-    }, finishedTypingMs);
-    return () => clearTimeout(timer);
-  }, [idea]);
-
-  function changeIdea(text: string) {
-    // A finished blocked word vanishes as soon as the child types past it.
-    const cleaned = removeBlocked(text, { finished: false });
-    if (cleaned.removed.length) setTuckedAway(true);
-    else if (!cleaned.text.trim()) setTuckedAway(false);
-    setIdea(cleaned.text);
-  }
-
-  async function make() {
+  async function make({ cozy = false }: { readonly cozy?: boolean } = {}) {
+    // A worrying idea never becomes a story: the cozy story offered after one starts from no idea.
+    let kindIdea = '';
+    if (cozy) kindWords.startOver();
+    else {
+      const checked = kindWords.finish();
+      if (checked.worried) return;
+      kindIdea = checked.text;
+    }
+    const storyKind = cozy ? 'bedtime' : kind;
     setStatus('making');
     try {
       const made: MadeStory = await ctrl.fetch(makeStory, {
-        idea,
-        ...(kind && { kind }),
-        mood: kind === 'bedtime' ? 'bedtime' : 'daytime',
+        idea: kindIdea,
+        ...(storyKind && { kind: storyKind }),
+        mood: storyKind === 'bedtime' ? 'bedtime' : 'daytime',
         // Words the child is reading now: the parent's easier or harder setting counts.
         grade: stretchedGrade(settings.grade, settings.words),
       });
@@ -179,6 +161,31 @@ function IdeaForm() {
       console.warn('Could not make a story', error);
       setStatus('failed');
     }
+  }
+
+  if (kindWords.worry !== undefined && !making) {
+    return (
+      <Page>
+        <Screen.Screen options={{ title: 'Make a story' }} />
+        <Stack gap="4" align="center" testID="worry">
+          <Heading level="1" size="lg">
+            💛 Lumi is listening
+          </Heading>
+          <Text role="body">
+            That sounds really important. If someone is hurting you, or you feel sad or scared,
+            please tell a grown-up you trust, like a parent or a teacher. You are not in trouble.
+          </Text>
+          <Inline gap="3" justify="center" wrap="wrap">
+            <Button tone="accent" size="lg" onPress={() => void make({ cozy: true })}>
+              🌙 Make a cozy story
+            </Button>
+            <Button tone="accent" variant="soft" size="lg" onPress={kindWords.startOver}>
+              ✏️ New idea
+            </Button>
+          </Inline>
+        </Stack>
+      </Page>
+    );
   }
 
   return (
@@ -196,14 +203,14 @@ function IdeaForm() {
           <Input
             size="lg"
             value={idea}
-            onChangeText={changeIdea}
+            onChangeText={kindWords.change}
             placeholder="A dragon named Sparkle who loves pancakes…"
             accessibilityLabelledBy="story-idea"
             autoComplete="off"
             maxLength={200}
             multiline
           />
-          {tuckedAway ? (
+          {kindWords.tuckedAway ? (
             <Text role="bodySm" tone="secondary" testID="tucked-away">
               🦊 Lumi tucked away a word that isn’t for stories.
             </Text>

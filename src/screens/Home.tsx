@@ -1,14 +1,17 @@
 import { a11yState, Button, Card, Heading, Inline, Stack, Text } from '@reactive/silk-native';
 import { Image } from 'expo-image';
+import { useSuspense } from '@data-client/react';
 import { Link } from 'expo-router';
-import { useState } from 'react';
+import { Suspense, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import hero from '@/assets/brand/home/hero.webp';
+import { getSafetyLog, needsGrownUp } from '@/safety/safetyNotes';
 import { Bookshelf } from '@/stories/Bookshelf';
 import { moodList, moods, stories, type Mood } from '@/stories/catalog';
 import { brand } from '@/theme/palette';
 import { Page } from '@/ui/Page';
+import { useHydrated } from '@/ui/useHydrated';
 
 /** At most this many books show on the home page; "See all" opens the rest. */
 const shelfPeek = 8;
@@ -108,8 +111,54 @@ export function Home() {
             <Bookshelf stories={stories.filter((s) => s.mood === mood).slice(0, shelfPeek)} />
           </Stack>
         )}
+
+        <Inline justify="center">
+          <GrownUpsLink />
+        </Inline>
       </Stack>
     </Page>
+  );
+}
+
+const grownUps = '🔒 For grown-ups';
+
+/**
+ * The way into the grown-ups area. A quiet dot asks for a look when the story
+ * maker has left notes that need one; saved notes are only read once the page runs.
+ */
+function GrownUpsLink() {
+  const hydrated = useHydrated();
+  const plain = <GrownUpsButton label={grownUps} />;
+  if (!hydrated) return plain;
+  return (
+    <Suspense fallback={plain}>
+      <GrownUpsAlert />
+    </Suspense>
+  );
+}
+
+function GrownUpsAlert() {
+  const log = useSuspense(getSafetyLog);
+  return needsGrownUp(log) ? (
+    <GrownUpsButton label={`${grownUps} ●`} a11yLabel="For grown-ups: new notes to read" />
+  ) : (
+    <GrownUpsButton label={grownUps} />
+  );
+}
+
+function GrownUpsButton({
+  label,
+  a11yLabel,
+}: {
+  readonly label: string;
+  readonly a11yLabel?: string;
+}) {
+  return (
+    <Link href="/grown-ups" asChild>
+      <Button variant="ghost" tone="neutral" size="sm" accessibilityLabel={a11yLabel}>
+        {label}
+      </Button>
+    </Link>
   );
 }
 

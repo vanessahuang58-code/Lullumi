@@ -1,0 +1,196 @@
+import { useController, useSuspense } from '@data-client/react';
+import { Button, Card, Heading, Inline, Input, Stack, Text } from '@reactive/silk-native';
+import { Link, Stack as Screen } from 'expo-router';
+import { Suspense, useState } from 'react';
+
+import {
+  clearSafetyNotes,
+  getSafetyLog,
+  markSafetySeen,
+  needsGrownUp,
+  unseenNotes,
+  type SafetyNote,
+  type SafetyPlace,
+} from '@/safety/safetyNotes';
+import { Page } from '@/ui/Page';
+import { useHydrated } from '@/ui/useHydrated';
+import { Waiting } from '@/ui/Waiting';
+
+const opening = 'Opening the grown-ups area…';
+
+/**
+ * The grown-ups area: safety notes from the story maker, behind a quick
+ * question a young child can't answer.
+ */
+export function GrownUps() {
+  const hydrated = useHydrated();
+  const [open, setOpen] = useState(false);
+  return (
+    <Page>
+      <Screen.Screen options={{ title: 'For grown-ups' }} />
+      <Stack gap="5">
+        <Inline gap="2" align="center" wrap="nowrap">
+          <Link href="/" replace asChild>
+            <Button variant="ghost" tone="neutral" size="lg" accessibilityLabel="Back home">
+              ←
+            </Button>
+          </Link>
+          <Heading level="1" size="lg">
+            🔒 For grown-ups
+          </Heading>
+        </Inline>
+        {/* The question is random, so it waits for the page to run. */}
+        {!hydrated ? (
+          <Waiting text={opening} />
+        ) : open ? (
+          <Suspense fallback={<Waiting text={opening} />}>
+            <SafetyNotes />
+          </Suspense>
+        ) : (
+          <GrownUpQuestion onPass={() => setOpen(true)} />
+        )}
+      </Stack>
+    </Page>
+  );
+}
+
+const randomFactor = () => 3 + Math.floor(Math.random() * 7);
+
+/** A multiplication only a grown-up answers quickly. */
+function GrownUpQuestion({ onPass }: { readonly onPass: () => void }) {
+  const [[a, b], setFactors] = useState(() => [randomFactor(), randomFactor()] as const);
+  const [answer, setAnswer] = useState('');
+  const [wrong, setWrong] = useState(false);
+
+  function check() {
+    if (Number(answer.trim()) === a * b) return onPass();
+    setWrong(true);
+    setAnswer('');
+    setFactors([randomFactor(), randomFactor()]);
+  }
+
+  return (
+    <Stack gap="3">
+      <Text role="label" nativeID="grown-up-question">
+        Grown-ups only: what is {a} × {b}?
+      </Text>
+      <Inline gap="3" align="center" wrap="wrap">
+        <Input
+          size="lg"
+          value={answer}
+          onChangeText={setAnswer}
+          onSubmitEditing={check}
+          inputMode="numeric"
+          accessibilityLabelledBy="grown-up-question"
+          autoComplete="off"
+          maxLength={3}
+        />
+        <Button tone="accent" size="lg" disabled={!answer.trim()} onPress={check}>
+          Open
+        </Button>
+      </Inline>
+      {wrong ? (
+        <Text role="bodySm" tone="secondary" testID="wrong-answer">
+          Not quite. Here is a new one.
+        </Text>
+      ) : null}
+    </Stack>
+  );
+}
+
+const placeLabels: Readonly<Record<SafetyPlace, string>> = {
+  idea: 'Story idea',
+  name: 'Hero’s name',
+};
+
+const when = new Intl.DateTimeFormat(undefined, { dateStyle: 'medium', timeStyle: 'short' });
+
+/** What the story maker noticed, newest first, and what a grown-up can do about it. */
+function SafetyNotes() {
+  const ctrl = useController();
+  const log = useSuspense(getSafetyLog);
+  const unseen = unseenNotes(log).length;
+  const anyWorry = log.notes.some((note) => note.kind === 'worry');
+
+  return (
+    <Stack gap="4">
+      <Stack gap="2">
+        <Heading level="2" size="md">
+          Safety notes
+        </Heading>
+        <Text role="body" tone="secondary">
+          Lumi notes when your child types something worrying, or tries words that aren’t for
+          stories. Notes stay on this device.
+        </Text>
+      </Stack>
+
+      {needsGrownUp(log) ? (
+        <Card padding="4" radius="lg" testID="needs-look">
+          <Text role="body">💛 Some new notes may need your attention.</Text>
+        </Card>
+      ) : null}
+
+      {anyWorry ? (
+        <Card padding="4" radius="lg" testID="help">
+          <Text role="body">
+            Worried about your child? In the US, Childhelp (call or text 1-800-422-4453) and the 988
+            Lifeline (call or text 988) can help, any time. If someone is in danger right now, call
+            911.
+          </Text>
+        </Card>
+      ) : null}
+
+      {log.notes.length === 0 ? (
+        <Text role="body" tone="secondary" testID="no-notes">
+          🌙 No notes. All quiet.
+        </Text>
+      ) : (
+        <Stack gap="3">
+          {log.notes.map((note, i) => (
+            <NoteCard key={`${note.at}-${i}`} note={note} isNew={note.at > log.seenAt} />
+          ))}
+        </Stack>
+      )}
+
+      <Inline gap="3" wrap="wrap">
+        <Button
+          tone="accent"
+          size="lg"
+          disabled={unseen === 0}
+          onPress={() => void ctrl.fetch(markSafetySeen)}
+        >
+          ✓ Mark as seen
+        </Button>
+        <Button
+          tone="neutral"
+          variant="soft"
+          size="lg"
+          disabled={log.notes.length === 0}
+          onPress={() => void ctrl.fetch(clearSafetyNotes)}
+        >
+          🗑 Clear notes
+        </Button>
+      </Inline>
+    </Stack>
+  );
+}
+
+function NoteCard({ note, isNew }: { readonly note: SafetyNote; readonly isNew: boolean }) {
+  const title =
+    note.kind === 'worry'
+      ? '💛 Something that may need a grown-up'
+      : `🚫 Tried: ${note.words.join(', ')}`;
+  return (
+    <Card padding="4" radius="lg">
+      <Stack gap="1">
+        <Heading level="3" size="sm">
+          {isNew ? `${title} · new` : title}
+        </Heading>
+        <Text role="body">“{note.said}”</Text>
+        <Text role="bodySm" tone="secondary">
+          {placeLabels[note.place]} · {when.format(note.at)}
+        </Text>
+      </Stack>
+    </Card>
+  );
+}

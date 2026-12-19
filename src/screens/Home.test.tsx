@@ -1,3 +1,4 @@
+import { DataProvider } from '@data-client/react';
 import { describe, expect, it, jest } from '@jest/globals';
 import { fireEvent, render, screen } from '@testing-library/react';
 
@@ -20,9 +21,11 @@ jest.mock('@/stories/catalog', () => {
 
 function renderHome() {
   render(
-    <ThemeRoot>
-      <Home />
-    </ThemeRoot>,
+    <DataProvider>
+      <ThemeRoot>
+        <Home />
+      </ThemeRoot>
+    </DataProvider>,
   );
 }
 
