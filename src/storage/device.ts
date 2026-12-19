@@ -49,6 +49,6 @@ export function forget(name: string): void {
   try {
     globalThis.localStorage?.removeItem(key);
   } catch {
-    // Nothing saved to remove.
+    // Storage can be switched off (private browsing); the copy in memory is gone above.
   }
 }

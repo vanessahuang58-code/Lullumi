@@ -101,7 +101,7 @@ function StoryGone({ error }: { readonly error: Error & { readonly status?: numb
       <Screen.Screen options={{ title: 'Make a story' }} />
       <Notice
         heading="✨ This story isn’t here"
-        text="It may have been made on another device, or it was an older story let go of to make room. Let’s make a new one!"
+        text="It may be on another device, or it made room for newer stories. Let’s make a new one!"
       >
         <Link href="/make" asChild>
           <Button tone="accent" size="lg">

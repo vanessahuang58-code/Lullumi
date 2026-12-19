@@ -123,8 +123,21 @@ describe('what a child’s idea may bring into a story', () => {
     expect(readIdea('a pig who flies', dictionary).place).toBeUndefined();
   });
 
-  it('finds a plain "bear" among our bears', () => {
+  it('finds a plain "bear" among our bears, but no animal in an everyday word', () => {
     expect(readIdea('a bear who is lost in the dark', dictionary).friend?.kind).toMatch(/ bear$/);
+    for (const idea of [
+      'a girl who sees a star',
+      'a boy with a stick',
+      'a pen',
+      'my best friend',
+    ]) {
+      expect(readIdea(idea, dictionary).friend).toBeUndefined();
+    }
+  });
+
+  it('still finds the thing after "that" or "to"', () => {
+    expect(readIdea('a puppy who likes that teapot', dictionary).things).toContain('teapot');
+    expect(readIdea('a cat that eats fish', dictionary).foods).not.toContain('eats');
   });
 
   it('keeps battlefields, pubs and crypts out of a story', () => {

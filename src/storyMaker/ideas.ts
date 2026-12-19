@@ -1,6 +1,7 @@
 import { isBlockedWord, removeBlocked } from '@/safety/blockedWords';
 import { isNeverCast, namesNeverUsed } from '@/safety/neverCast';
 import type { Dictionary, WordKind } from '@/words/dictionary';
+import { wordGrades } from '@/words/grades';
 
 import { decks, type DeckName, type Ingredient, type Setting } from './ingredients';
 import givenNamesData from './givenNamesData';
@@ -130,13 +131,11 @@ const gentlePeople = new Set(
   gopher griffin hero heroine heron hiker inventor jester king knight librarian lifeguard magician
   mailman mermaid musician ninja nurse ostrich painter pianist pilot pirate pixie plumber poet
   postman prince princess queen ranger sailor santa scientist shepherd singer skater skunk sorcerer
-  sprite storyteller surfer swimmer teacher tiger unicorn whale witch wizard wren yeti`.split(
-    /\s+/,
-  ),
+  sprite storyteller surfer swimmer teacher tiger unicorn whale wizard wren yeti`.split(/\s+/),
 );
 
-/** Words after which comes what a friend does: "who eats", "that flies", "can sing". */
-const clauseStarts = new Set(['who', 'that', 'which', 'can', 'could', 'to']);
+/** Words after which comes what a friend does: "who eats", "can sing". "that" only before "eats". */
+const clauseStarts = new Set(['who', 'which', 'can', 'could']);
 
 /** Small words that never pick an ingredient. */
 const skipWords = new Set(
@@ -187,6 +186,30 @@ const lexiconDecks: readonly DeckName[] = [
 
 let lexicon: ReadonlyMap<string, Ingredient> | undefined;
 
+/** Words for a sort of animal or creature that our lists only have kinds of ("bear": "black bear"). */
+const sortWords = [
+  'bear',
+  'monster',
+  'fish',
+  'bird',
+  'snake',
+  'frog',
+  'lizard',
+  'whale',
+  'shark',
+  'spider',
+  'beetle',
+  'butterfly',
+  'dragon',
+  'turtle',
+  'owl',
+  'mouse',
+  'deer',
+  'monkey',
+  'penguin',
+  'seal',
+];
+
 /** Every ingredient by its lowercase name (and without a final "s"), built once. */
 function ingredientLexicon(): ReadonlyMap<string, Ingredient> {
   if (lexicon) return lexicon;
@@ -197,12 +220,14 @@ function ingredientLexicon(): ReadonlyMap<string, Ingredient> {
       if (!map.has(key)) map.set(key, item);
     }
   }
-  // A plain "bear" or "witch" finds the first animal or creature of that sort ("brown bear").
-  for (const deck of ['creatures', 'animals'] as const) {
-    for (const item of decks[deck]) {
-      const last = item.text.toLowerCase().split(' ').pop()!;
-      if (!map.has(last) && !isNeverCast(item.text)) map.set(last, item);
-    }
+  // A plain "bear" or "monster" finds the first animal or creature of that sort ("black bear").
+  // Only these words: the last word of a name is often an everyday word ("sea star").
+  for (const head of sortWords) {
+    if (map.has(head)) continue;
+    const item = [...decks.creatures, ...decks.animals].find((i) =>
+      i.text.toLowerCase().endsWith(` ${head}`),
+    );
+    if (item) map.set(head, item);
   }
   lexicon = map;
   return map;
@@ -242,15 +267,15 @@ function singular(word: string, dictionary: Dictionary): string {
 
 /**
  * Everyday words a child may give as a pet-style name ("a dragon named
- * Sparkle"), checked by hand. Other words are not used as names: the
+ * Sparkle"), checked by hand, besides our own friend names. Other words are not used as names: the
  * dictionary has "Poison" and "Blood" too.
  */
 const wordNames = new Set(
-  `ace acorn apple bean berry biscuit blossom blue bolt boots breeze bubbles bun bunny buttercup
-  button buttons cinnamon clover cloud cocoa coco comet cookie cupcake dash dot dottie dumpling
+  `ace acorn apple  berry  blossom blue bolt boots breeze bubbles bun bunny buttercup
+  button buttons cinnamon  cloud cocoa coco comet cookie cupcake dash dot  dumpling
   fizz flash fluffy freckles fudge fuzzy giggles glitter goldie gumdrop jellybean jelly jingle kiwi
-  lemon lollipop mango maple marshmallow meadow mittens moonbeam muffin nibbles noodle nugget nutmeg
-  oreo patches peaches peanut pebble pepper pickle pip pippin poppy pudding pumpkin puddles rainbow
+  lemon lollipop mango maple marshmallow meadow mittens moonbeam muffin nibbles  nugget nutmeg
+  oreo patches peaches peanut pebble    pippin poppy pudding pumpkin puddles rainbow
   river rocket rosie scout shadow shimmer skip skipper sky snowball snowflake snuggles socks sparkle
   sprinkles sprout squiggle starlight stripes sugar sunbeam sunshine taffy tiny toffee twinkle
   waffles whiskers wiggles willow zippy zoom`.split(/\s+/),
@@ -336,8 +361,14 @@ export function readIdea(text: string, dictionary: Dictionary): Idea {
     // come in from the dictionary either.
     // Foods, things and places only when a young child knows the word (kindergarten to 2nd
     // grade), and never the doing word of a "who ..." clause ("who eats", "who flies").
-    const youngWord = known?.grade === 'K' || known?.grade === '1' || known?.grade === '2';
-    const doing = i > 0 && clauseStarts.has(lower[i - 1]!);
+    const youngWord =
+      known?.grade !== undefined &&
+      known.grade !== 'stretch' &&
+      wordGrades.indexOf(known.grade) <= wordGrades.indexOf('2');
+    const before = lower[i - 1];
+    const doing =
+      before !== undefined &&
+      (clauseStarts.has(before) || (before === 'that' && /[^s]s$/.test(word)));
     if (
       known?.kind &&
       !doing &&

@@ -133,8 +133,10 @@ class Picker {
     // When all are resting, one of the two that have rested longest: no plot comes straight
     // back, and the order of plots still changes from round to round.
     const rests = [...new Set(items.map((item) => this.rest(key(item))))].sort((a, b) => b - a);
-    const longest = rests[Math.min(1, rests.length - 1)]!;
-    const pool = fresh.length ? fresh : items.filter((item) => this.rest(key(item)) >= longest);
+    const secondLongest = rests[Math.min(1, rests.length - 1)]!;
+    const pool = fresh.length
+      ? fresh
+      : items.filter((item) => this.rest(key(item)) >= secondLongest);
     if (!weight) return this.random.pick(pool);
     let roll = this.random.next() * pool.reduce((sum, item) => sum + weight(item), 0);
     for (const item of pool) {
