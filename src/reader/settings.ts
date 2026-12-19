@@ -13,8 +13,6 @@ export type ReadAloudOften = (typeof readAloudOften)[number];
 export const readAloudWhat = ['word', 'page'] as const;
 export type ReadAloudWhat = (typeof readAloudWhat)[number];
 
-export { passLevels };
-
 /** Who the hero is, how the words read, and the grown-up's reading help: set once, used by every book. */
 export class ReaderSettings extends Entity {
   readonly id = 'reader';

@@ -1,11 +1,10 @@
 import { Card, Heading, Inline, Stack, Switch, Text, Tooltip } from '@reactive/silk-native';
 import { StyleSheet } from 'react-native';
 
-import type { PassLevel } from '@/reading/match';
+import { passLevels, type PassLevel } from '@/reading/match';
 
 import { Choices } from './Choices';
 import {
-  passLevels,
   readAloudOften,
   readAloudWhat,
   type ReadAloudOften,

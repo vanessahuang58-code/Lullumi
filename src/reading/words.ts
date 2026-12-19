@@ -61,6 +61,9 @@ export function noteFor(word: string): WordNote {
   return meaning === undefined ? { kind: 'none' } : { kind: 'meaning', text: meaning };
 }
 
+/** Answers so far, one per word in the books: pages re-render with every word heard. */
+const newWords = new Map<string, boolean>();
+
 /** Whether a word gets the soft dotted line that says "this one may be new". */
 export function isNewWord(word: string): boolean {
   let fresh = newWords.get(word);
@@ -70,8 +73,6 @@ export function isNewWord(word: string): boolean {
   }
   return fresh;
 }
-/** Answers so far: pages re-render with every word heard, so each word is worked out once. */
-const newWords = new Map<string, boolean>();
 
 const endings: readonly (readonly [string, string])[] = [
   ["'s", ''],

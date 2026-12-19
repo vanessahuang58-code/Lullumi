@@ -71,12 +71,16 @@ function BookFlow({ book, night }: { readonly book: Book; readonly night: boolea
   const bank = useSuspense(getWordBank);
   const savedWords = new Set(bank.words.map((saved) => saved.word));
   const bookmark = useSuspense(getBookmark, { book: story.id });
-  const [hero, setHero] = useState<ReaderSettingsValues>(() => ({ ...settings }));
+  const [hero, setHero] = useState<ReaderSettingsValues>(() => {
+    // Only the settings themselves are saved, not the entity's id.
+    const { id: _id, ...values } = settings;
+    return values;
+  });
   const [place, setPlace] = useState<Place>({ at: 'cover' });
   const [progress, setProgress] = useState<Progress>({ picks: [], keptGoing: false });
   /** Steps whose page the child has read aloud (or skipped), so they turn freely now. */
   const [readSteps, setReadSteps] = useState<ReadonlySet<number>>(() => new Set());
-  /** The step whose read-aloud turn is showing, if one is. */
+  /** Whether the child's read-aloud turn for the page showing is open. */
   const [turning, setTurning] = useState(false);
   /** The word whose card is open; empty for none. */
   const [helpWord, setHelpWord] = useState('');

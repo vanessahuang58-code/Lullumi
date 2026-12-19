@@ -60,13 +60,14 @@ export function ReadAloudTurn({
   const transcript = useRef('');
   const listener = useRef<Listener | undefined>(undefined);
 
-  const live = useRef(true);
+  // False once the turn is put away, so a slow download doesn't start listening after.
+  const mounted = useRef(true);
 
   useEffect(() => {
-    live.current = true;
-    void hearingSupport().then((support) => live.current && setHearing(support));
+    mounted.current = true;
+    void hearingSupport().then((support) => mounted.current && setHearing(support));
     return () => {
-      live.current = false;
+      mounted.current = false;
       listener.current?.cancel();
       hush();
     };
@@ -93,7 +94,7 @@ export function ReadAloudTurn({
       setPhase({ at: 'readying' });
       const prepared = await prepareHearing();
       // The turn was put away during the download: don't start listening.
-      if (!live.current) return;
+      if (!mounted.current) return;
       if (!prepared) {
         setHearing('unavailable');
         setPhase({ at: 'ask' });
