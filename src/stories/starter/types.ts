@@ -36,6 +36,10 @@ export const genres = {
 
 export type Genre = keyof typeof genres;
 
+/** The friends who tag along in books written before the pet spot, by name. */
+export const standIns = { Lumi: 'fox', Luna: 'star pup', Dream: 'bunny', Nova: 'cat' } as const;
+export type StandIn = keyof typeof standIns;
+
 /** One version of a story: the words for each page, in order. */
 export type PageTexts = readonly string[];
 
@@ -91,6 +95,12 @@ export interface StarterStory {
   readonly choices?: readonly ChoiceMoment[];
   /** How the story is told, so books sound different from each other. */
   readonly voice?: Voice;
+  /**
+   * A book with no friend of its own has a spot for the child's own companion,
+   * written with the tokens in `pet.ts`. `standIn` is the friend who already
+   * tags along in the book and fills the spot when the pet stays home.
+   */
+  readonly petSpot?: { readonly standIn?: StandIn };
   /** The popular touches the story uses (a few, never all). */
   readonly touches?: readonly Touch[];
 }

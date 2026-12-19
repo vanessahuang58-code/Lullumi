@@ -3411,7 +3411,7 @@ export const library: readonly LibraryEntry[] = [
     mood: 'daytime',
     genre: 'robots',
     blurb:
-      '{name} builds a pancake machine that flings breakfast onto the ceiling. With Great-Aunt Ida’s motto and Lumi’s help, every flop becomes the next try.',
+      '{name} builds a pancake machine that flings breakfast onto the ceiling. With Great-Aunt Ida’s motto and a little help, every flop becomes the next try.',
     pages: 12,
     load: () => import('./starter/wobbly-wonder-machine'),
   },
@@ -4301,7 +4301,7 @@ export const library: readonly LibraryEntry[] = [
     mood: 'daytime',
     genre: 'mysteries',
     blurb:
-      'Grumbleback Mountain is snoring, and Inspector Otto the marmot is sure it’s a sleeping giant. Detective {name} follows the clues (steam, warm ground, smelly pools) to a real-life WHOOSH.',
+      'Grumbleback Mountain is snoring, and Cheddar the mouse is sure it’s a sleeping giant. Detective {name} follows the clues (steam, warm ground, smelly pools) to a real-life WHOOSH.',
     pages: 12,
     load: () => import('./starter/case-of-the-snoring-mountain'),
   },

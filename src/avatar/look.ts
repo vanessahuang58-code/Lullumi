@@ -83,6 +83,8 @@ export class AvatarLook extends Entity implements LookValues {
   readonly shoeColor: number = 0;
   readonly accessories: readonly number[] = [];
   readonly companion: number = 0;
+  /** Whether the child has built a character yet; before that the picks are only defaults. */
+  readonly saved: boolean = false;
 
   static override key = 'AvatarLook';
 
@@ -113,6 +115,7 @@ export class AvatarLook extends Entity implements LookValues {
       shoeColor: pick(input.shoeColor, clothColors.length, 0),
       accessories: wearOnePerPlace(wearable(kid, worn)),
       companion: pick(input.companion, companions.length, 0),
+      saved: input.saved === true,
     };
   }
 }
@@ -206,14 +209,17 @@ export function lookFromSaved(saved: SavedLook | null | undefined): Partial<Look
 const lookName = 'avatar';
 
 export const getAvatarLook = new Endpoint(
-  async () => ({ id: 'avatar', ...lookFromSaved(loadSaved<SavedLook>(lookName)) }),
+  async () => {
+    const saved = loadSaved<SavedLook>(lookName);
+    return { id: 'avatar', ...lookFromSaved(saved), saved: saved !== undefined };
+  },
   { schema: AvatarLook, name: 'getAvatarLook' },
 );
 
 export const saveAvatarLook = new Endpoint(
   async (look: LookValues) => {
     save(lookName, lookToSaved(look));
-    return { id: 'avatar', ...look };
+    return { id: 'avatar', ...look, saved: true };
   },
   { schema: AvatarLook, name: 'saveAvatarLook', sideEffect: true },
 );

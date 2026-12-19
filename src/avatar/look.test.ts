@@ -35,7 +35,7 @@ describe('accessories', () => {
 describe('AvatarLook.process', () => {
   it('keeps picks that name an option', () => {
     const look = { ...startingLook('boy', 3), topColor: 4, accessories: [star] };
-    expect(AvatarLook.process(look)).toEqual({ id: 'avatar', ...look });
+    expect(AvatarLook.process(look)).toEqual({ id: 'avatar', ...look, saved: false });
   });
 
   it('starts anything unknown as the kid painting', () => {
