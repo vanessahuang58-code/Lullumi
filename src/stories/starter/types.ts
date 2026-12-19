@@ -24,6 +24,8 @@ export const genres = {
   mysteries: 'Little Mysteries',
   learn: 'Learn and Discover',
   trueWriters: 'True Stories: Writers, Thinkers and Inventors',
+  trueLeaders: 'True Stories: Great Leaders Around the World',
+  ancientWorlds: 'True Stories: Ancient Worlds',
   friends: 'Meet the Lullumi Friends',
   fablesKindness: 'Fables: Kindness Comes Back',
   fablesClever: 'Fables: Clever Thinking',
