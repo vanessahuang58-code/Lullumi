@@ -34,8 +34,14 @@ import {
 } from '@/modes/settings';
 import { Stickers } from '@/modes/Stickers';
 import { timeOfDay } from '@/modes/time';
-import { finishDayStory, getTreasure, readPageAloud, type Sticker } from '@/modes/treasure';
-import { useNow } from '@/modes/useMode';
+import {
+  finishDayStory,
+  getTreasure,
+  readPageAloud,
+  storySticker,
+  type Sticker,
+} from '@/modes/treasure';
+import { useClock } from '@/modes/useMode';
 import { hush, say } from '@/reading/speech';
 import { getWordBank, meetWords, saveWordBank, toggleWord } from '@/reading/wordBank';
 import { Page } from '@/ui/Page';
@@ -72,13 +78,12 @@ const levelList = Object.keys(readingLevels) as readonly ReadingLevel[];
  * there are, the book can rest after eight pages, the last page can be heard
  * with the lights off, and a few stories a night is enough. Day mode is
  * playful: pictures wiggle, Lumi cheers good reading, and a finished story
- * earns a sticker and a shining cloud to open.
+ * earns a sticker and a turn at the galaxy claw machine.
  */
 export function BookReader({ book }: { readonly book: Book }) {
   const modes = useSuspense(getModeSettings);
-  const now = useNow();
   // A book keeps the time of day it opened in, even if Auto turns to Night halfway.
-  const [night] = useState(() => timeOfDay(modes.choice, now) === 'night');
+  const [night] = useState(() => timeOfDay(modes.choice, new Date()) === 'night');
   return <BookFlow book={book} night={night} modes={modes} />;
 }
 
@@ -95,13 +100,6 @@ const nightQuestions: Readonly<Record<ModeSettings['nightInteraction'], number>>
  * nights, turns by itself).
  */
 const heardPauseMs = 5000;
-
-/**
- * If the device's voice never reports that it finished, a page counts as read
- * after about this long per word plus some slack.
- */
-const wordMs = 600;
-const stuckSlackMs = 10_000;
 
 /** Which screen shows: the cover, a step of the book, or goodnight after a bookmark. */
 type Place =
@@ -124,7 +122,7 @@ function BookFlow({
   const bank = useSuspense(getWordBank);
   const savedWords = new Set(bank.words.map((saved) => saved.word));
   const bookmark = useSuspense(getBookmark, { book: story.id });
-  const tonightName = nightOf(useNow());
+  const tonightName = useClock(nightOf);
   const tonight = useSuspense(getTonight, { night: tonightName });
   const treasure = useSuspense(getTreasure);
   const [hero, setHero] = useState<ReaderSettingsValues>(() => settingsValues(settings));
@@ -188,7 +186,7 @@ function BookFlow({
     if (night) {
       void ctrl.fetch(finishNightStory, { night: tonightName });
     } else {
-      const sticker: Sticker = `story:${story.id}`;
+      const sticker = storySticker(story.id);
       if (!treasure.stickers.includes(sticker)) setFresh(sticker);
       void ctrl.fetch(finishDayStory, { story: story.id });
     }
@@ -214,7 +212,7 @@ function BookFlow({
   const name = hero.name.trim();
 
   if (place.at === 'cover' && asleep) {
-    return <StoriesAsleep name={hero.name.trim()} count={tonight.finished} />;
+    return <StoriesAsleep name={name} count={tonight.finished} />;
   }
 
   if (place.at === 'cover') {
@@ -506,17 +504,13 @@ function Narrator({
     if (text === undefined) return;
     let live = true;
     let pause: ReturnType<typeof setTimeout> | undefined;
-    const done = () => {
-      if (!live || pause !== undefined) return;
-      clearTimeout(stuck);
-      pause = setTimeout(() => live && read(), heardPauseMs);
-    };
-    // A voice that never says it finished must not hold the page shut all night.
-    const stuck = setTimeout(done, text.split(/\s+/u).length * wordMs + stuckSlackMs);
-    say(text, { onDone: done });
+    say(text, {
+      onDone: () => {
+        if (live) pause = setTimeout(() => live && read(), heardPauseMs);
+      },
+    });
     return () => {
       live = false;
-      clearTimeout(stuck);
       clearTimeout(pause);
       hush();
     };

@@ -11,8 +11,8 @@ import {
   type ModeChoice,
   type ModeSettingsValues,
 } from './settings';
-import { timeOfDay, type TimeOfDay } from './time';
-import { useNow } from './useMode';
+import type { TimeOfDay } from './time';
+import { useModeOf } from './useMode';
 
 /** Labels for each choice a grown-up can make. */
 export const modeChoiceText: Readonly<Record<ModeChoice, string>> = {
@@ -28,7 +28,7 @@ export const modeChoiceText: Readonly<Record<ModeChoice, string>> = {
 export function useModeChoice() {
   const ctrl = useController();
   const settings = useSuspense(getModeSettings);
-  const now = useNow();
+  const modeOf = useModeOf();
   const [helping, setHelping] = useState(false);
   const device = nightShiftDevice();
 
@@ -37,9 +37,9 @@ export function useModeChoice() {
   }
 
   function choose(choice: ModeChoice) {
-    const wasNight = timeOfDay(settings.choice, now) === 'night';
+    const wasNight = modeOf(settings.choice) === 'night';
     update({ choice });
-    if (!wasNight && timeOfDay(choice, now) === 'night' && settings.askNightShift && device) {
+    if (!wasNight && modeOf(choice) === 'night' && settings.askNightShift && device) {
       setHelping(true);
     }
   }
@@ -56,7 +56,7 @@ export function useModeChoice() {
       />
     ) : null;
 
-  return { settings, now, choose, update, help };
+  return { settings, modeOf, choose, update, help };
 }
 
 function modeValues(settings: ModeSettingsValues): ModeSettingsValues {
@@ -67,10 +67,10 @@ function modeValues(settings: ModeSettingsValues): ModeSettingsValues {
 
 /** Home's big Day / Night switch: one tap for the time of day. */
 export function ModeSwitch() {
-  const { settings, now, choose, help } = useModeChoice();
+  const { settings, modeOf, choose, help } = useModeChoice();
   return (
     <>
-      <DayNight mode={timeOfDay(settings.choice, now)} onChoose={choose} />
+      <DayNight mode={modeOf(settings.choice)} onChoose={choose} />
       {help}
     </>
   );

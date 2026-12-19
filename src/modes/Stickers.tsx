@@ -1,4 +1,4 @@
-import { Inline, Stack, Text } from '@reactive/silk-native';
+import { Inline, Text } from '@reactive/silk-native';
 import { Image } from 'expo-image';
 import { StyleSheet, View } from 'react-native';
 
@@ -6,6 +6,9 @@ import { stories } from '@/stories/catalog';
 import { brand, modeColors } from '@/theme/palette';
 
 import { stickerParts, type Sticker } from './treasure';
+
+/** Every story by its id, for the covers on story stickers. */
+const storyById = new Map(stories.map((story) => [story.id, story]));
 
 /** Sticker slots in a row of the book. */
 const perRow = 5;
@@ -27,16 +30,14 @@ export function Stickers({
   const stickers = earned.filter((sticker) => coverOf(sticker) !== null);
   const empty = stickers.length === 0 ? perRow : (perRow - (stickers.length % perRow)) % perRow;
   return (
-    <Stack gap="2">
-      <Inline gap="2" wrap="wrap" accessibilityLabel={`${stickers.length} stickers`}>
-        {stickers.map((sticker, index) => (
-          <StickerFace key={`${sticker}-${index}`} sticker={sticker} fresh={sticker === fresh} />
-        ))}
-        {Array.from({ length: empty }, (_, slot) => (
-          <View key={slot} style={[styles.sticker, styles.slot]} />
-        ))}
-      </Inline>
-    </Stack>
+    <Inline gap="2" wrap="wrap" accessibilityLabel={`${stickers.length} stickers`}>
+      {stickers.map((sticker, index) => (
+        <StickerFace key={`${sticker}-${index}`} sticker={sticker} fresh={sticker === fresh} />
+      ))}
+      {Array.from({ length: empty }, (_, slot) => (
+        <View key={slot} style={[styles.sticker, styles.slot]} />
+      ))}
+    </Inline>
   );
 }
 
@@ -99,5 +100,5 @@ const styles = StyleSheet.create({
 function coverOf(sticker: Sticker) {
   const { kind, what } = stickerParts(sticker);
   if (kind !== 'story') return undefined;
-  return stories.find((story) => story.id === what) ?? null;
+  return storyById.get(what) ?? null;
 }

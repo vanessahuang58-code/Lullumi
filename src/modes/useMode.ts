@@ -1,19 +1,29 @@
 import { useCache, useFetch } from '@data-client/react';
-import { useEffect, useState } from 'react';
+import { useEffect, useEffectEvent, useState } from 'react';
 
 import { useHydrated } from '@/ui/useHydrated';
 
-import { getModeSettings, type ModeSettings } from './settings';
+import { getModeSettings, type ModeChoice, type ModeSettings } from './settings';
 import { timeOfDay, type TimeOfDay } from './time';
 
-/** The time now, refreshed every minute so Auto turns to Night on time. */
-export function useNow(): Date {
-  const [now, setNow] = useState(() => new Date());
+/**
+ * Something read off the clock, read again every minute. It re-renders only
+ * when what it reads changes, such as Auto turning to Night.
+ */
+export function useClock<T extends string>(read: (now: Date) => T): T {
+  const [value, setValue] = useState(() => read(new Date()));
+  const reread = useEffectEvent(() => setValue(read(new Date())));
   useEffect(() => {
-    const timer = setInterval(() => setNow(new Date()), 60_000);
+    const timer = setInterval(reread, 60_000);
     return () => clearInterval(timer);
   }, []);
-  return now;
+  return value;
+}
+
+/** Day or Night for a grown-up's choice right now: Auto follows the clock. */
+export function useModeOf(): (choice: ModeChoice) => TimeOfDay {
+  const auto = useClock((now) => timeOfDay('auto', now));
+  return (choice) => (choice === 'auto' ? auto : choice);
 }
 
 /**
@@ -26,8 +36,9 @@ export function useTimeOfDay(): {
   readonly settings: ModeSettings | undefined;
 } {
   const hydrated = useHydrated();
-  useFetch(getModeSettings, ...(hydrated ? [] : ([null] as const)));
-  const settings = useCache(getModeSettings, ...(hydrated ? [] : ([null] as const)));
-  const now = useNow();
-  return { mode: settings ? timeOfDay(settings.choice, now) : 'day', settings };
+  const args = hydrated ? ([] as const) : ([null] as const);
+  useFetch(getModeSettings, ...args);
+  const settings = useCache(getModeSettings, ...args);
+  const modeOf = useModeOf();
+  return { mode: settings ? modeOf(settings.choice) : 'day', settings };
 }

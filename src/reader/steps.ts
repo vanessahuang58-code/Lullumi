@@ -17,7 +17,7 @@ export type Step =
 export const pagesBeforeRest = 8;
 
 /** How a book reads: Night mode has the rest moment and asks fewer questions. */
-export interface StepOptions {
+interface StepOptions {
   /** Pause for rest-or-continue after eight pages. */
   readonly rest: boolean;
   /** How many of the book's questions the child answers; the story picks the rest. */
@@ -84,7 +84,8 @@ export function withStoryPicks(
   questions: number,
   picks: readonly number[],
 ): readonly number[] {
-  return (story.choices ?? []).map((_, choice) =>
-    choice >= questions && (picks[choice] ?? -1) < 0 ? 0 : (picks[choice] ?? -1),
-  );
+  return (story.choices ?? []).map((_, choice) => {
+    const pick = picks[choice] ?? -1;
+    return choice >= questions && pick < 0 ? 0 : pick;
+  });
 }

@@ -89,8 +89,9 @@ export function useMusicFadeOut(): void {
     const start = player.volume;
     let left = fadeSeconds;
     const timer = setInterval(() => {
-      left = Math.max(0, left - 1);
+      left -= 1;
       player.volume = (start * left) / fadeSeconds;
+      if (left === 0) clearInterval(timer);
     }, 1000);
     return () => {
       clearInterval(timer);

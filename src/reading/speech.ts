@@ -10,13 +10,35 @@ export function say(text: string, { slow = false, onDone }: SayOptions = {}): vo
     language: 'en-US',
     rate: slow ? 0.5 : 0.85,
     pitch: 1.05,
-    ...(onDone && { onDone, onStopped: onDone, onError: onDone }),
+    ...(onDone && doneOnce(onDone, text, slow)),
   });
+}
+
+/** How long a word takes at most, and the slack on top, before a silent voice counts as done. */
+const wordMs = 700;
+const slackMs = 10_000;
+
+/**
+ * The voice's done, stopped and error events, calling `onDone` once. A voice
+ * that never reports (some browsers drop the events) still counts as done
+ * once the words have had time to be said.
+ */
+function doneOnce(onDone: () => void, text: string, slow: boolean) {
+  let done = false;
+  const finish = () => {
+    if (done) return;
+    done = true;
+    clearTimeout(silent);
+    onDone();
+  };
+  const words = text.split(/\s+/u).length;
+  const silent = setTimeout(finish, words * wordMs * (slow ? 2 : 1) + slackMs);
+  return { onDone: finish, onStopped: finish, onError: finish };
 }
 
 export interface SayOptions {
   readonly slow?: boolean;
-  /** Called once the voice stops, whether it finished or was cut off. */
+  /** Called once the voice stops, whether it finished, was cut off or never reported. */
   readonly onDone?: () => void;
 }
 

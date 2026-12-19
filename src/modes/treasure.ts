@@ -10,6 +10,9 @@ import { loadSaved, save } from '@/storage/device';
 export type StickerKind = 'story' | 'read' | 'prize' | 'rare';
 export type Sticker = `${StickerKind}:${string}`;
 
+/** A finished story's sticker: its cover. */
+export const storySticker = (story: string): Sticker => `story:${story}`;
+
 /** A sticker's kind, and what it shows: a story's id, or an emoji. */
 export function stickerParts(sticker: Sticker): { kind: StickerKind; what: string } {
   const colon = sticker.indexOf(':');
@@ -37,7 +40,7 @@ export const prizeStickers = ['🪐', '🌟', '☄️', '🌙', '🛸', '🌍', 
 export const rareStickers = ['🦄', '🐉', '🌠', '🪐', '👑', '🧚'] as const;
 
 /** Pages read aloud for each reading sticker. */
-export const pagesPerSticker = 3;
+const pagesPerSticker = 3;
 
 /**
  * What a child has earned: stickers for finished books and claw-machine
@@ -94,7 +97,7 @@ export const getTreasure = new Endpoint(async () => ({ id: 'treasure', ...saved(
 export const finishDayStory = new Endpoint(
   async ({ story }: { story: string }) => {
     const now = saved();
-    const sticker: Sticker = `story:${story}`;
+    const sticker = storySticker(story);
     return keep(
       now.stickers.includes(sticker) ? now : { ...now, stickers: [...now.stickers, sticker] },
     );

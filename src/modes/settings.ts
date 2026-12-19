@@ -100,7 +100,7 @@ export class Tonight extends Entity {
   }
 }
 
-const tonightName = 'tonight';
+const tonightKey = 'tonight';
 
 /**
  * Names the night a moment belongs to, by the day the evening started: half
@@ -114,7 +114,7 @@ export function nightOf(now: Date): string {
 }
 
 function savedTonight(night: string): { night: string; finished: number } {
-  const saved = Tonight.process({ ...loadSaved<Partial<Tonight>>(tonightName) });
+  const saved = Tonight.process({ ...loadSaved<Partial<Tonight>>(tonightKey) });
   return saved.night === night ? { night, finished: saved.finished! } : { night, finished: 0 };
 }
 
@@ -128,7 +128,7 @@ export const finishNightStory = new Endpoint(
   async ({ night }: { night: string }) => {
     const done = savedTonight(night);
     const next = { night, finished: done.finished + 1 };
-    save(tonightName, next);
+    save(tonightKey, next);
     return { id: 'tonight', ...next };
   },
   { schema: Tonight, name: 'finishNightStory', sideEffect: true },
