@@ -37,7 +37,7 @@ export const triesBeforeAlert = 3;
 const keptPerKind = 100;
 /**
  * Worry notes a grown-up hasn't seen are kept past `keptPerKind`, up to this
- * many (about 100 KB), so storage still never fills.
+ * many (about 150 KB), so storage still never fills.
  */
 const keptUnseenWorries = 500;
 /** The longest `said` kept, as long as the longest idea the story maker takes. */
@@ -106,7 +106,10 @@ export const noteSafety = new Endpoint(
   { schema: SafetyLog, name: 'noteSafety', sideEffect: true },
 );
 
-/** The newest `keptPerKind` notes of each kind, and every unseen worry note, in their order. */
+/**
+ * The newest `keptPerKind` notes of each kind, and unseen worry notes up to
+ * `keptUnseenWorries`, in their order.
+ */
 function keepNewest(notes: readonly SafetyNote[], seenAt: number): SafetyNote[] {
   const counts = new Map<SafetyNoteKind, number>();
   const kept: SafetyNote[] = [];
