@@ -118,6 +118,12 @@ describe('what a child’s idea may bring into a story', () => {
     expect(idea.helpers).not.toContain('firefighter');
   });
 
+  it('says back nothing odd for words that are not doing words', () => {
+    for (const verb of ['constructor', 'toString', 'valueOf', 'hasOwnProperty', '__proto__']) {
+      expect(readIdea(`a dragon who ${verb} fly`, dictionary).friend?.about).toBeUndefined();
+    }
+  });
+
   it('reads "who eats" and "who flies" as what the friend does, not as a food or a place', () => {
     expect(readIdea('a puppy who eats cake', dictionary).foods).not.toContain('eats');
     expect(readIdea('a pig who flies', dictionary).place).toBeUndefined();
@@ -135,8 +141,9 @@ describe('what a child’s idea may bring into a story', () => {
     }
   });
 
-  it('still finds the thing after "that" or "to"', () => {
+  it('finds the thing after "that", but not a doing word after "to"', () => {
     expect(readIdea('a puppy who likes that teapot', dictionary).things).toContain('teapot');
+    expect(readIdea('a puppy who wants to dive', dictionary).things).not.toContain('dive');
     expect(readIdea('a cat that eats fish', dictionary).foods).not.toContain('eats');
   });
 

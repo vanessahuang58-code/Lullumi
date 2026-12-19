@@ -134,8 +134,11 @@ const gentlePeople = new Set(
   sprite storyteller surfer swimmer teacher tiger unicorn whale wizard wren yeti`.split(/\s+/),
 );
 
-/** Words after which comes what a friend does: "who eats", "can sing". "that" only before "eats". */
-const clauseStarts = new Set(['who', 'which', 'can', 'could']);
+/**
+ * Words after which comes what a friend does: "who eats", "can sing", "to dive".
+ * After "that", only a word ending in one "s" ("that eats"), so "that teapot" stays a thing.
+ */
+const clauseStarts = new Set(['who', 'which', 'can', 'could', 'to']);
 
 /** Small words that never pick an ingredient. */
 const skipWords = new Set(
@@ -144,32 +147,33 @@ const skipWords = new Set(
   ),
 );
 
-const pastTense: Readonly<Record<string, string>> = {
-  can: 'could',
-  loves: 'loved',
-  love: 'loved',
-  likes: 'liked',
-  like: 'liked',
-  wants: 'wanted',
-  want: 'wanted',
-  is: 'was',
-  are: 'were',
-  has: 'had',
-  have: 'had',
-  lives: 'lived',
-  eats: 'ate',
-  plays: 'played',
-  sings: 'sang',
-  dances: 'danced',
-  flies: 'flew',
-  swims: 'swam',
-  runs: 'ran',
-  needs: 'needed',
-  hates: 'didn’t like',
-  knows: 'knew',
-  says: 'said',
-  makes: 'made',
-};
+/** A Map, so a typed word such as "constructor" finds nothing. */
+const pastTense: ReadonlyMap<string, string> = new Map([
+  ['can', 'could'],
+  ['loves', 'loved'],
+  ['love', 'loved'],
+  ['likes', 'liked'],
+  ['like', 'liked'],
+  ['wants', 'wanted'],
+  ['want', 'wanted'],
+  ['is', 'was'],
+  ['are', 'were'],
+  ['has', 'had'],
+  ['have', 'had'],
+  ['lives', 'lived'],
+  ['eats', 'ate'],
+  ['plays', 'played'],
+  ['sings', 'sang'],
+  ['dances', 'danced'],
+  ['flies', 'flew'],
+  ['swims', 'swam'],
+  ['runs', 'ran'],
+  ['needs', 'needed'],
+  ['hates', 'didn’t like'],
+  ['knows', 'knew'],
+  ['says', 'said'],
+  ['makes', 'made'],
+]);
 
 /** Ingredient lists the idea can name, and which kind of idea slot each fills. */
 const lexiconDecks: readonly DeckName[] = [
@@ -224,8 +228,8 @@ function ingredientLexicon(): ReadonlyMap<string, Ingredient> {
   // Only these words: the last word of a name is often an everyday word ("sea star").
   for (const head of sortWords) {
     if (map.has(head)) continue;
-    const item = [...decks.creatures, ...decks.animals].find((i) =>
-      i.text.toLowerCase().endsWith(` ${head}`),
+    const item = [...decks.creatures, ...decks.animals].find(
+      (i) => i.text.toLowerCase().endsWith(` ${head}`) && !isNeverCast(i.text),
     );
     if (item) map.set(head, item);
   }
@@ -271,11 +275,11 @@ function singular(word: string, dictionary: Dictionary): string {
  * dictionary has "Poison" and "Blood" too.
  */
 const wordNames = new Set(
-  `ace acorn apple  berry  blossom blue bolt boots breeze bubbles bun bunny buttercup
-  button buttons cinnamon  cloud cocoa coco comet cookie cupcake dash dot  dumpling
+  `ace acorn apple berry blossom blue bolt boots breeze bubbles bun bunny buttercup
+  button buttons cinnamon cloud cocoa coco comet cookie cupcake dash dot dumpling
   fizz flash fluffy freckles fudge fuzzy giggles glitter goldie gumdrop jellybean jelly jingle kiwi
-  lemon lollipop mango maple marshmallow meadow mittens moonbeam muffin nibbles  nugget nutmeg
-  oreo patches peaches peanut pebble    pippin poppy pudding pumpkin puddles rainbow
+  lemon lollipop mango maple marshmallow meadow mittens moonbeam muffin nibbles nugget nutmeg
+  patches peaches peanut pebble pippin poppy pudding pumpkin puddles rainbow
   river rocket rosie scout shadow shimmer skip skipper sky snowball snowflake snuggles socks sparkle
   sprinkles sprout squiggle starlight stripes sugar sunbeam sunshine taffy tiny toffee twinkle
   waffles whiskers wiggles willow zippy zoom`.split(/\s+/),
@@ -496,7 +500,8 @@ function clauseAfter(lower: readonly string[], at: number): string | undefined {
   if (lower[i] === 'named' || lower[i] === 'called') i += 2;
   if (lower[i] !== 'who' && lower[i] !== 'that') return undefined;
   const verb = lower[i + 1];
-  if (!verb || !pastTense[verb]) return undefined;
+  const past = verb && pastTense.get(verb);
+  if (!past) return undefined;
   let end = i + 2;
   while (end < lower.length && !clauseEnds.has(lower[end]!)) end++;
   const rest = lower.slice(i + 2, end);
@@ -520,7 +525,7 @@ function clauseAfter(lower: readonly string[], at: number): string | undefined {
   const endsOnFiller =
     last !== undefined && skipWords.has(last) && !gentleDoings.has(last) && !gentleLooks.has(last);
   if (endsOnFiller) return undefined;
-  return ['who', pastTense[verb], ...rest].join(' ');
+  return ['who', past, ...rest].join(' ');
 }
 
 /** A place from a dictionary word the place lists don't have: "a volcano". */
