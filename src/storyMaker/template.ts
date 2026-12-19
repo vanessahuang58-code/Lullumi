@@ -93,27 +93,20 @@ export function withArticle(words: string): string {
   return `${article(words)} ${words}`;
 }
 
-/** Things that end in "s" yet are one thing. */
-const oneThingInS = new Set([
-  'atlas',
-  'thermos',
-  'canvas',
-  'lens',
-  'gas',
-  'chaos',
-  'cosmos',
-  'iris',
-]);
+/** List things that end in "s" yet are one thing. */
+const oneThingInS = new Set(['atlas', 'thermos']);
 
 /**
- * A thing from our lists or the child's idea, first time it is met: "a kite",
- * "an owl", or just "magnetic tiles" and "maracas" for things that come many
- * at once.
+ * A thing from our hand-checked lists, first time it is met: "a kite", or
+ * just "magnetic tiles" and "maracas" for things that come many at once. "Jar
+ * of fireflies" is one jar. Words from the child's idea use withArticle, since
+ * only our lists are checked this way.
  */
-export function aThing(words: string): string {
-  const last = words.split(' ').pop() ?? words;
-  if (/[^su]s$/.test(last) && !last.endsWith('is') && !oneThingInS.has(last)) return words;
-  return withArticle(words);
+export function aListThing(text: string): string {
+  const head = text.split(' of ')[0]!;
+  const last = head.split(' ').pop() ?? head;
+  if (/[^su]s$/.test(last) && !oneThingInS.has(last)) return text;
+  return withArticle(text);
 }
 
 /** Whether a food reads as many ("pancakes") or one ("pizza"), for "was" or "were". */

@@ -46,7 +46,7 @@ import {
   type Toned,
 } from './recipes';
 import {
-  aThing,
+  aListThing,
   fill,
   Mentions,
   withArticle,
@@ -228,6 +228,16 @@ export function mixStory(request: MixRequest, dictionary: Dictionary): MadeStory
     ...(place.habitat && { place: place.habitat }),
     entry: { keys: picker.keys(), combo: parts.combo },
   };
+}
+
+let listed: ReadonlySet<string> | undefined;
+
+/** Every thing on our hand-checked lists, by its lowercase name, built once. */
+function listedThings(): ReadonlySet<string> {
+  listed ??= new Set(
+    Object.values(decks).flatMap((deck) => deck.map((item) => item.text.toLowerCase())),
+  );
+  return listed;
 }
 
 /** "It's", "let's": not possessives, so they never count as "it" or "let". */
@@ -554,7 +564,7 @@ function castStory({ night, premise, place, idea, picker, fits, request }: CastI
     return item.text;
   };
   const named = (text: string): Mention => ({
-    first: aThing(text),
+    first: listedThings().has(text.toLowerCase()) ? aListThing(text) : withArticle(text),
     later: `the ${text}`,
     kind: text,
   });
