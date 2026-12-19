@@ -1,7 +1,6 @@
 import { isBlockedWord, removeBlocked } from '@/safety/blockedWords';
 import { isNeverCast, namesNeverUsed } from '@/safety/neverCast';
-import type { Dictionary, WordKind } from '@/words/dictionary';
-import { wordGrades } from '@/words/grades';
+import type { Dictionary } from '@/words/dictionary';
 
 import { decks, type DeckName, type Ingredient, type Setting } from './ingredients';
 import givenNamesData from './givenNamesData';
@@ -136,7 +135,7 @@ const gentlePeople = new Set(
 
 /**
  * Words after which comes what a friend does: "who eats", "can sing", "to dive".
- * After "that", only a word ending in one "s" ("that eats"), so "that lasagna" stays a food.
+ * After "that", only a word ending in one "s" ("that eats"), so "that mermaid" stays a friend.
  */
 const clauseStarts = new Set(['who', 'which', 'can', 'could', 'to']);
 
@@ -304,8 +303,8 @@ export function isFriendlyName(given: string): boolean {
 /**
  * What a child's idea asks for. Blocked words are dropped first. Then the
  * idea's words are matched to the ingredient lists ("baby dragon", "pancakes"),
- * and words the lists don't have are sorted by the dictionary (an axolotl is
- * an animal, lasagna is a food).
+ * the place lists and a short list of gentle people ("a mermaid"). Words on
+ * none of these lists are left out of the story: every list was checked by hand.
  */
 export function readIdea(text: string, dictionary: Dictionary): Idea {
   const { text: clean, removed } = removeBlocked(text);
@@ -316,7 +315,7 @@ export function readIdea(text: string, dictionary: Dictionary): Idea {
   const heard: string[] = [];
   const words = new Set<string>();
   const found: { deck: DeckName; group: string; text: string; end: number }[] = [];
-  const dictionaryFinds: { kind: WordKind; word: string; end: number }[] = [];
+  const people: { word: string; end: number }[] = [];
   let name: string | undefined;
   let place: Setting | undefined;
 
@@ -358,41 +357,25 @@ export function readIdea(text: string, dictionary: Dictionary): Idea {
       continue;
     }
     const known = dictionary.lookup(word);
-    // Rare words (and names of real people and towns, which the dictionary also lists) don't
-    // become friends or places, except animals: an idea about a kinkajou gets a kinkajou.
-    // People (and the animals the dictionary files with them) come only from a short gentle list:
-    // the dictionary also has burglars and dictators. Weapons, prisons, graves and the like never
-    // come in from the dictionary either.
-    // Things and places come only from our hand-checked lists: the dictionary also has
-    // tombstones and nightclubs. Foods and plants only when a young child knows the word
-    // (kindergarten to 2nd grade), and never the doing word of a clause ("who eats").
-    const youngWord =
-      known?.grade !== undefined &&
-      known.grade !== 'stretch' &&
-      wordGrades.indexOf(known.grade) <= wordGrades.indexOf('2');
+    // Everything a story casts comes from lists we checked by hand: the ingredient and place
+    // lists above, and the short list of gentle people ("a mermaid"). The dictionary has
+    // tombstones, sherry and tapeworms too, so it only tells us a person word is a person.
     const before = lower[i - 1];
     const doing =
       before !== undefined &&
       (clauseStarts.has(before) || (before === 'that' && /[^s]s$/.test(word)));
     if (
-      known?.kind &&
+      known?.kind === 'person' &&
       !doing &&
-      (known.kind !== 'person' || gentlePeople.has(singular(word, dictionary))) &&
-      !notFriends.has(word) &&
-      !isNeverCast(word) &&
-      !isNeverCast(singular(word, dictionary)) &&
-      (known.kind === 'animal' ||
-        known.kind === 'person' ||
-        ((known.kind === 'food' || known.kind === 'plant') && youngWord))
+      gentlePeople.has(singular(word, dictionary)) &&
+      !notFriends.has(word)
     ) {
-      dictionaryFinds.push({ kind: known.kind, word: singular(word, dictionary), end: i });
+      people.push({ word: singular(word, dictionary), end: i });
     }
   }
 
   const ofDeck = (...deckNames: DeckName[]) =>
     found.filter((f) => deckNames.includes(f.deck)).map((f) => f.text);
-  const ofKind = (kind: WordKind) =>
-    dictionaryFinds.filter((f) => f.kind === kind).map((f) => f.word);
 
   // The friend: the first animal or creature from our lists, else someone from our jobs list
   // ("a firefighter named Sam"), else an animal or gentle person the dictionary knows
@@ -400,7 +383,7 @@ export function readIdea(text: string, dictionary: Dictionary): Idea {
   const listed =
     found.find((f) => f.deck === 'animals' || f.deck === 'creatures') ??
     found.find((f) => f.deck === 'jobs');
-  const fromDictionary = dictionaryFinds.find((f) => f.kind === 'animal' || f.kind === 'person');
+  const fromDictionary = people[0];
   let friend: IdeaFriend | undefined;
   if (listed) {
     friend = {
@@ -420,19 +403,15 @@ export function readIdea(text: string, dictionary: Dictionary): Idea {
     friend = { ...friend, ...(name && { name }), ...(about && { about }) };
   }
 
-  const extraFoods = ofKind('food');
-  const extraPlants = ofKind('plant');
-  heard.push(...extraFoods, ...extraPlants);
-
   return {
     ...(friend && { friend }),
-    foods: [...ofDeck('foods'), ...extraFoods],
+    foods: ofDeck('foods'),
     things: ofDeck('objects'),
     toys: ofDeck('play'),
     rides: ofDeck('travel'),
     instruments: ofDeck('music'),
     helpers: ofDeck('jobs').filter((job) => job !== listed?.text),
-    plants: [...ofDeck('plants'), ...extraPlants],
+    plants: ofDeck('plants'),
     ...(place && { place }),
     words,
     ...(kindFrom(words) && { kindHint: kindFrom(words) }),

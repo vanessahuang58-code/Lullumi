@@ -95,7 +95,19 @@ describe('what a child’s idea may bring into a story', () => {
   });
 
   it('casts no weapons, crimes, graves or needles from the dictionary', () => {
-    for (const word of ['tombstone', 'cleaver', 'nightclub', 'musket', 'handcuff', 'warship']) {
+    for (const word of [
+      'tombstone',
+      'cleaver',
+      'nightclub',
+      'musket',
+      'handcuff',
+      'warship',
+      'sherry',
+      'brew',
+      'tapeworm',
+      'pathogen',
+      'bombus',
+    ]) {
       const idea = readIdea(`a ${word}`, dictionary);
       expect(idea.heard).not.toContain(word);
       expect(idea.place?.at ?? '').not.toContain(word);

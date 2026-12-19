@@ -1,6 +1,7 @@
 import { Endpoint, Entity } from '@data-client/endpoint';
 
 import type { StarterStory } from '@/stories/starter/types';
+import { bookmarkName } from '@/reader/settings';
 import { forget, loadSaved, save } from '@/storage/device';
 
 import type { Habitat } from './ingredients';
@@ -63,7 +64,10 @@ export const keptStories = 50;
 function keepStory(id: string): void {
   const saved = loadSaved<string[]>(storyListName);
   const ids = [id, ...(Array.isArray(saved) ? saved : [])];
-  for (const old of ids.slice(keptStories)) forget(storyName(old));
+  for (const old of ids.slice(keptStories)) {
+    forget(storyName(old));
+    forget(bookmarkName(old));
+  }
   save(storyListName, ids.slice(0, keptStories));
 }
 /** The child's freshness notebook. One child per device for now. */

@@ -17,7 +17,7 @@ import {
   useLocalSearchParams,
   useRouter,
 } from 'expo-router';
-import { Suspense, useCallback, useEffect, useState } from 'react';
+import { Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { BookReader } from '@/reader/BookReader';
@@ -125,8 +125,18 @@ function IdeaForm() {
   // "opened": the new story is showing; back here, the form is ready for another.
   const [status, setStatus] = useState<'ready' | 'making' | 'opened' | 'failed'>('ready');
   const making = status === 'making' || status === 'opened';
+  // Whether this screen is showing: a story finished after the child left opens nowhere.
+  const showing = useRef(true);
   // Back from the story it opened: ready to make another.
-  useFocusEffect(useCallback(() => setStatus((now) => (now === 'opened' ? 'ready' : now)), []));
+  useFocusEffect(
+    useCallback(() => {
+      showing.current = true;
+      setStatus((now) => (now === 'opened' ? 'ready' : now));
+      return () => {
+        showing.current = false;
+      };
+    }, []),
+  );
 
   // The last word waits while it may still grow ("ass" into "assemble"); once
   // the child stops typing for a moment, a blocked last word vanishes too.
@@ -158,6 +168,11 @@ function IdeaForm() {
         // Words the child is reading now: the parent's easier or harder setting counts.
         grade: stretchedGrade(settings.grade, settings.words),
       });
+      // The child went elsewhere while it was being made: it is saved, and they stay put.
+      if (!showing.current) {
+        setStatus('ready');
+        return;
+      }
       setStatus('opened');
       router.push({ pathname: '/make', params: { story: made.id } });
     } catch (error) {
