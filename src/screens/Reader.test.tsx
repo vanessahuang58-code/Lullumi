@@ -156,6 +156,7 @@ describe('Reader', () => {
     renderReader('night-the-stars-fell-down');
     fireEvent.click(await screen.findByRole('button', { name: /Keep reading/ }));
     expect(await screen.findByText(words(/The giant smiles/))).toBeTruthy();
+    // Many page turns and waits: slower than Jest's default on CI.
   }, 15_000);
 
   it('says a tapped word and shows its sound parts and meaning', async () => {
@@ -222,6 +223,23 @@ describe('Reader', () => {
     act(() => first.onDone());
     act(() => jest.advanceTimersByTime(5000));
     expect(screen.queryByRole('button', { name: 'Next page' })).toBeNull();
+    hearPage();
+    expect(screen.getByRole('button', { name: 'Next page' })).toBeTruthy();
+  });
+
+  it('reads a night page again when a tapped word cuts in', async () => {
+    jest.useFakeTimers();
+    setMode({ choice: 'night', nightInteraction: 'full', lightsOff: false });
+    renderReader('collected-clouds');
+    await openAs('Arya');
+    const page = lastSaid();
+    const narrator = speak.mock.lastCall?.[1] as { onStopped: () => void };
+    fireEvent.click(screen.getAllByRole('button', { name: /^Hear the word / })[0]!);
+    act(() => narrator.onStopped());
+    act(() => jest.advanceTimersByTime(5000));
+    // Still shut, and the narrator starts the page over.
+    expect(screen.queryByRole('button', { name: 'Next page' })).toBeNull();
+    expect(lastSaid()).toBe(page);
     hearPage();
     expect(screen.getByRole('button', { name: 'Next page' })).toBeTruthy();
   });

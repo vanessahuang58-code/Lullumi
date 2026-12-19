@@ -8,7 +8,7 @@ import { InfoTip } from '@/ui/InfoTip';
 import { useHydrated } from '@/ui/useHydrated';
 
 import { ModeSwitch, ModeSwitchWaiting } from './ModeSwitch';
-import { Stickers } from './Stickers';
+import { Stickers, StickersTip } from './Stickers';
 import { getTreasure } from './treasure';
 import { useTimeOfDay } from './useMode';
 
@@ -58,9 +58,7 @@ function StickerShelf() {
             <Heading level="2" size="sm">
               📒 My sticker book
             </Heading>
-            <InfoTip label="About stickers">
-              Finish a book for a sticker. Reading pages out loud earns shiny ones, and magic stars.
-            </InfoTip>
+            <StickersTip />
           </Inline>
           <Text role="label">{`⭐ ${treasure.stars} stars`}</Text>
         </Inline>

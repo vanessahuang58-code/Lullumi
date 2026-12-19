@@ -32,7 +32,7 @@ import {
   nightOf,
   type ModeSettings,
 } from '@/modes/settings';
-import { Stickers } from '@/modes/Stickers';
+import { Stickers, StickersTip } from '@/modes/Stickers';
 import { timeOfDay } from '@/modes/time';
 import {
   finishDayStory,
@@ -101,6 +101,9 @@ const nightQuestions: Readonly<Record<ModeSettings['nightInteraction'], number>>
  */
 const heardPauseMs = 5000;
 
+/** When a tapped word cuts the narrator off, it starts the page over after this long. */
+const resumeAfterCutMs = 3000;
+
 /** Which screen shows: the cover, a step of the book, or goodnight after a bookmark. */
 type Place =
   | { readonly at: 'cover' }
@@ -122,8 +125,8 @@ function BookFlow({
   const bank = useSuspense(getWordBank);
   const savedWords = new Set(bank.words.map((saved) => saved.word));
   const bookmark = useSuspense(getBookmark, { book: story.id });
-  const tonightName = useClock(nightOf);
-  const tonight = useSuspense(getTonight, { night: tonightName });
+  const nightKey = useClock(nightOf);
+  const tonight = useSuspense(getTonight, { night: nightKey });
   const treasure = useSuspense(getTreasure);
   const [hero, setHero] = useState<ReaderSettingsValues>(() => settingsValues(settings));
   const [place, setPlace] = useState<Place>({ at: 'cover' });
@@ -174,17 +177,24 @@ function BookFlow({
     setPlace({ at: 'step', step: from });
   }
 
+  /** Shows a step; reaching the end finishes the book. */
   function goTo(step: number) {
     setPlace({ at: 'step', step });
-    if (steps[step]?.kind !== 'end') return;
-    // Reaching the end finishes the book, so it opens from the cover next time.
+    if (steps[step]?.kind === 'end') finishBook();
+  }
+
+  /**
+   * The book reached its end: it opens from the cover next time, and counts
+   * once per reading, toward tonight's stories at night and as a sticker by day.
+   */
+  function finishBook() {
     if (bookmark.step !== 0) {
       void ctrl.fetch(saveBookmark, { id: story.id, step: 0, picks: [] });
     }
     if (finished) return;
     setFinished(true);
     if (night) {
-      void ctrl.fetch(finishNightStory, { night: tonightName });
+      void ctrl.fetch(finishNightStory, { night: nightKey });
     } else {
       const sticker = storySticker(story.id);
       if (!treasure.stickers.includes(sticker)) setFresh(sticker);
@@ -378,6 +388,10 @@ function BookFlow({
               </Text>
             ) : null}
             <ClawMachine />
+            <Inline gap="2" align="center" justify="center">
+              <Text role="label">📒 My sticker book</Text>
+              <StickersTip />
+            </Inline>
             <Stickers stickers={treasure.stickers} fresh={fresh} />
           </Ending>
         );
@@ -504,11 +518,18 @@ function Narrator({
     if (text === undefined) return;
     let live = true;
     let pause: ReturnType<typeof setTimeout> | undefined;
-    say(text, {
-      onDone: () => {
-        if (live) pause = setTimeout(() => live && read(), heardPauseMs);
-      },
-    });
+    const narrate = () =>
+      say(text, {
+        onDone: (how) => {
+          if (!live) return;
+          // A tapped word cut in: read the page again once the word is said.
+          pause =
+            how === 'cut'
+              ? setTimeout(() => live && narrate(), resumeAfterCutMs)
+              : setTimeout(() => live && read(), heardPauseMs);
+        },
+      });
+    narrate();
     return () => {
       live = false;
       clearTimeout(pause);

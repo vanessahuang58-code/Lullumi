@@ -10,7 +10,7 @@ export function say(text: string, { slow = false, onDone }: SayOptions = {}): vo
     language: 'en-US',
     rate: slow ? 0.5 : 0.85,
     pitch: 1.05,
-    ...(onDone && doneOnce(onDone, text, slow)),
+    ...(onDone && endOnce(onDone, text, slow)),
   });
 }
 
@@ -18,28 +18,35 @@ export function say(text: string, { slow = false, onDone }: SayOptions = {}): vo
 const wordMs = 700;
 const slackMs = 10_000;
 
-/**
- * The voice's done, stopped and error events, calling `onDone` once. A voice
- * that never reports (some browsers drop the events) still counts as done
- * once the words have had time to be said.
- */
-function doneOnce(onDone: () => void, text: string, slow: boolean) {
-  let done = false;
-  const finish = () => {
-    if (done) return;
-    done = true;
-    clearTimeout(silent);
-    onDone();
-  };
-  const words = text.split(/\s+/u).length;
-  const silent = setTimeout(finish, words * wordMs * (slow ? 2 : 1) + slackMs);
-  return { onDone: finish, onStopped: finish, onError: finish };
+/** The longest the words can take to say before a silent voice counts as having said them. */
+function sayingMs(text: string, slow: boolean): number {
+  return text.split(/\s+/u).length * wordMs * (slow ? 2 : 1) + slackMs;
 }
+
+/**
+ * The voice's done, stopped and error events, turned into one `onDone` call.
+ * A voice that fails or never reports (some browsers drop the events) counts
+ * as having said the words once they had time to be said.
+ */
+function endOnce(onDone: (how: SayEnd) => void, text: string, slow: boolean) {
+  let ended = false;
+  const end = (how: SayEnd) => {
+    if (ended) return;
+    ended = true;
+    clearTimeout(silent);
+    onDone(how);
+  };
+  const silent = setTimeout(() => end('said'), sayingMs(text, slow));
+  return { onDone: () => end('said'), onError: () => end('said'), onStopped: () => end('cut') };
+}
+
+/** How the words ended: said to the end, or cut off by `hush` or other words. */
+export type SayEnd = 'said' | 'cut';
 
 export interface SayOptions {
   readonly slow?: boolean;
-  /** Called once the voice stops, whether it finished, was cut off or never reported. */
-  readonly onDone?: () => void;
+  /** Called once when the voice stops: always, even if the device never reports. */
+  readonly onDone?: (how: SayEnd) => void;
 }
 
 /** Stops the voice mid-word. */

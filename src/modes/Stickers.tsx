@@ -4,8 +4,18 @@ import { StyleSheet, View } from 'react-native';
 
 import { stories } from '@/stories/catalog';
 import { brand, modeColors } from '@/theme/palette';
+import { InfoTip } from '@/ui/InfoTip';
 
 import { stickerParts, type Sticker } from './treasure';
+
+/** How stickers are earned, behind an ⓘ beside the sticker book. */
+export function StickersTip() {
+  return (
+    <InfoTip label="About stickers">
+      Finish a book for a sticker. Reading pages out loud earns shiny ones, and magic stars.
+    </InfoTip>
+  );
+}
 
 /** Every story by its id, for the covers on story stickers. */
 const storyById = new Map(stories.map((story) => [story.id, story]));
