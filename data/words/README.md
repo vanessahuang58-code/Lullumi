@@ -112,11 +112,11 @@ entry in WordNet.
 
 # First names
 
-`names/female-first-names.txt` and `names/male-first-names.txt` are common English first names from
-the Moby Word II project, as packaged by stdlib (`@stdlib/datasets-female-first-names-en` and
+`names/female-first-names.txt` and `names/male-first-names.txt` are the first-name lists (about
+8,400 names, common and rare, not checked by hand) from the Moby Word II project, as packaged by stdlib (`@stdlib/datasets-female-first-names-en` and
 `@stdlib/datasets-male-first-names-en`). The data is dedicated to the public domain under PDDL 1.0,
 and the contents under CC0 1.0. `scripts/words/build_given_names.mjs` turns them into
 `src/storyMaker/givenNamesData.ts`. The Story mixer uses a name the child types ("a dragon named
 Emma") only when it is on these lists, on the mixer's own friend names, or a gentle everyday word
-("Sparkle"), and never when it is blocked, kept out (`src/safety/keptOut.ts`) or on the mixer's short
-list of names it leaves out.
+("Sparkle"), and never when it is blocked or listed in `src/safety/neverCast.ts` (which also names
+the first names on these lists that a story never uses).

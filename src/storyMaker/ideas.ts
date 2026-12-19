@@ -1,12 +1,12 @@
 import { isBlockedWord, removeBlocked } from '@/safety/blockedWords';
-import { isKeptOut } from '@/safety/keptOut';
+import { isNeverCast, namesNeverUsed } from '@/safety/neverCast';
 import type { Dictionary, WordKind } from '@/words/dictionary';
 
 import { decks, type DeckName, type Ingredient, type Setting } from './ingredients';
 import givenNamesData from './givenNamesData';
 import { places } from './places';
 import { friendNames } from './recipes/shared';
-import { withArticle } from './template';
+import { capitalize, withArticle } from './template';
 import type { StoryKind } from './types';
 
 /** A new friend the idea asked for: "a dragon named Sparkle who loves pancakes". */
@@ -228,22 +228,17 @@ function singular(word: string, dictionary: Dictionary): string {
   return singulars(word).find((base) => dictionary.lookup(base)) ?? word;
 }
 
-/** First names that are also rude or grown-up words, or names a story should not borrow. */
-const leftOutNames = new Set(
-  'adolf dick fanny randy willy isis chastity jesus christ god satan lucifer'.split(' '),
-);
-
 let givenNames: ReadonlySet<string> | undefined;
 
 /**
  * Whether a name the child gave a friend may go in the story: one of our
  * friend names, a common first name ("Emma"), or a gentle everyday word a young
- * child knows ("Sparkle", "Pickle"). Never a blocked or kept-out word, and
+ * child knows ("Sparkle", "Pickle"). Never a blocked or never-cast word, and
  * never a made-up spelling we can't check ("Fuk", "Phuck").
  */
 export function isFriendlyName(given: string, dictionary: Dictionary): boolean {
   const word = given.toLowerCase();
-  if (isBlockedWord(word) || isKeptOut(word) || leftOutNames.has(word)) return false;
+  if (isBlockedWord(word) || isNeverCast(word) || namesNeverUsed.has(word)) return false;
   if (friendNames.some((n) => n.toLowerCase() === word)) return true;
   givenNames ??= new Set(givenNamesData.split('\n'));
   if (givenNames.has(word)) return true;
@@ -281,7 +276,7 @@ export function readIdea(text: string, dictionary: Dictionary): Idea {
       if (/^[A-Za-z]{2,14}$/.test(given) && !skipWords.has(given.toLowerCase())) {
         // A name we can't vouch for ("Fuk") is skipped, and the friend gets one of ours.
         if (isFriendlyName(given, dictionary)) {
-          name = given[0]!.toUpperCase() + given.slice(1);
+          name = capitalize(given);
           heard.push(name);
         }
         i++;
@@ -321,8 +316,8 @@ export function readIdea(text: string, dictionary: Dictionary): Idea {
       known?.kind &&
       (known.kind !== 'person' || gentlePeople.has(singular(word, dictionary))) &&
       !notFriends.has(word) &&
-      !isKeptOut(word) &&
-      !isKeptOut(singular(word, dictionary)) &&
+      !isNeverCast(word) &&
+      !isNeverCast(singular(word, dictionary)) &&
       (known.grade || known.kind === 'animal')
     ) {
       dictionaryFinds.push({ kind: known.kind, word: singular(word, dictionary), end: i });
@@ -334,11 +329,9 @@ export function readIdea(text: string, dictionary: Dictionary): Idea {
   const ofKind = (kind: WordKind) =>
     dictionaryFinds.filter((f) => f.kind === kind).map((f) => f.word);
 
-  // The friend: the first animal or creature from our lists, else someone from our jobs list,
-  // else an animal or gentle person the dictionary knows ("a kinkajou", "a mermaid").
-  const listed =
-    found.find((f) => f.deck === 'animals' || f.deck === 'creatures') ??
-    found.find((f) => f.deck === 'jobs');
+  // The friend: the first animal or creature from our lists, else an animal or gentle person
+  // the dictionary knows ("a kinkajou", "a mermaid"). Jobs from our lists are helpers instead.
+  const listed = found.find((f) => f.deck === 'animals' || f.deck === 'creatures');
   const fromDictionary = dictionaryFinds.find((f) => f.kind === 'animal' || f.kind === 'person');
   let friend: IdeaFriend | undefined;
   if (listed) {

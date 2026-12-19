@@ -64,7 +64,19 @@ describe('what a child’s idea may bring into a story', () => {
       expect(isFriendlyName(name, dictionary)).toBe(true);
     }
     const unsure = ['Fuk', 'Fvck', 'Phuck', 'Azz', 'Biatch', 'Wtf', 'Stfu', 'Hoe', 'Peepee'];
-    const grownUp = ['Wiener', 'Stalin', 'Osama', 'Epstein', 'Trump', 'Dumbo', 'Dick', 'Satan'];
+    const grownUp = [
+      'Wiener',
+      'Stalin',
+      'Osama',
+      'Epstein',
+      'Trump',
+      'Dumbo',
+      'Dick',
+      'Satan',
+      'Wang',
+      'Adolph',
+      'Nero',
+    ];
     for (const name of [...unsure, ...grownUp, 'Stupid', 'Killer', 'Bomb']) {
       expect(isFriendlyName(name, dictionary)).toBe(false);
     }
@@ -89,6 +101,12 @@ describe('what a child’s idea may bring into a story', () => {
     for (const word of ['cemetery', 'graveyard', 'prison']) {
       expect(readIdea(`a kitten near a ${word}`, dictionary).place?.at ?? '').not.toContain(word);
     }
+  });
+
+  it('casts a job word as a helper, not also as the friend', () => {
+    const idea = readIdea('a firefighter who loves pancakes', dictionary);
+    expect(idea.friend).toBeUndefined();
+    expect(idea.helpers).toContain('firefighter');
   });
 
   it('still brings in gentle words the lists don’t have', () => {
