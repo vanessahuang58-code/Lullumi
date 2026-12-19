@@ -1,11 +1,11 @@
 import { ErrorBoundary, useController, useSuspense } from '@data-client/react';
-import { Button, Heading, Stack, Text } from '@reactive/silk-native';
+import { Button } from '@reactive/silk-native';
 import { Link, Stack as Screen, useLocalSearchParams } from 'expo-router';
-import { Suspense, type ReactNode } from 'react';
+import { Suspense } from 'react';
 
 import { BookReader } from '@/reader/BookReader';
 import { BookLoadError, getBook } from '@/reader/books';
-import { Page } from '@/ui/Page';
+import { Notice } from '@/ui/Notice';
 import { useHydrated } from '@/ui/useHydrated';
 import { Waiting } from '@/ui/Waiting';
 
@@ -74,31 +74,6 @@ function NoBook() {
         <ShelfLink />
       </Notice>
     </>
-  );
-}
-
-/** A page that says why there's no book to read right now, and what to do instead. */
-function Notice({
-  heading,
-  text,
-  children,
-}: {
-  readonly heading: string;
-  readonly text: string;
-  readonly children: ReactNode;
-}) {
-  return (
-    <Page>
-      <Stack gap="4" align="center">
-        <Heading level="1" size="lg">
-          {heading}
-        </Heading>
-        <Text role="body" tone="secondary">
-          {text}
-        </Text>
-        {children}
-      </Stack>
-    </Page>
   );
 }
 

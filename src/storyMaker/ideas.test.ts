@@ -32,6 +32,21 @@ describe('reading an idea', () => {
     expect(readIdea('my bunny cannot sleep', dictionary).kindHint).toBe('bedtime');
   });
 
+  it('says back only a whole, gentle clause about the friend', () => {
+    const about = (text: string) => readIdea(text, dictionary).friend?.about;
+    expect(about('an octopus who wants to fly to the moon')).toBe('who wanted to fly to the moon');
+    expect(about('a cat who is brave')).toBe('who was brave');
+    expect(about('a bunny who can fly')).toBe('who could fly');
+    // Unkind or frightening wishes are left out, not said back.
+    expect(about('a dragon named Sparkle who wants to die')).toBeUndefined();
+    expect(about('a bear who loves to hurt people')).toBeUndefined();
+    expect(about('a monster named Bob who eats children')).toBeUndefined();
+    expect(about('a fox who loves to fight and punch')).toBeUndefined();
+    // Too long to say back whole, or cut off mid-phrase: left out.
+    expect(about('an octopus who wants to go to the')).toBeUndefined();
+    expect(about('a cat who likes to fly over the big blue sea to the moon')).toBeUndefined();
+  });
+
   it('drops blocked words before anything else', () => {
     const idea = readIdea('a stupid dragon', dictionary);
     expect(idea.removed).toEqual(['stupid']);

@@ -1,4 +1,4 @@
-import { useController, useSuspense } from '@data-client/react';
+import { ErrorBoundary, useController, useSuspense } from '@data-client/react';
 import {
   a11yState,
   Button,
@@ -10,7 +10,7 @@ import {
   Stack,
   Text,
 } from '@reactive/silk-native';
-import { Stack as Screen, useLocalSearchParams, useRouter } from 'expo-router';
+import { Link, Stack as Screen, useLocalSearchParams, useRouter } from 'expo-router';
 import { Suspense, useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
@@ -27,6 +27,7 @@ import {
 import { pictureFor } from '@/storyMaker/pictures';
 import { storyKindInfo, storyKinds, type StoryKind } from '@/storyMaker/types';
 import { brand } from '@/theme/palette';
+import { Notice } from '@/ui/Notice';
 import { Page } from '@/ui/Page';
 import { useHydrated } from '@/ui/useHydrated';
 import { Waiting } from '@/ui/Waiting';
@@ -45,9 +46,11 @@ export function MakeStory() {
   if (!hydrated) return <Waiting text={gettingReady} />;
   if (params.story) {
     return (
-      <Suspense fallback={<Waiting text="Opening your story…" />}>
-        <MadeReader id={params.story} />
-      </Suspense>
+      <ErrorBoundary key={params.story} fallbackComponent={StoryGone}>
+        <Suspense fallback={<Waiting text="Opening your story…" />}>
+          <MadeReader id={params.story} />
+        </Suspense>
+      </ErrorBoundary>
     );
   }
   return (
@@ -72,6 +75,25 @@ function MadeReader({ id }: { readonly id: string }) {
     <>
       <Screen.Screen options={{ title: made.story.title }} />
       <BookReader key={made.id} book={book} />
+    </>
+  );
+}
+
+/** A made story lives only on the device that made it, so an old or shared link can miss. */
+function StoryGone() {
+  return (
+    <>
+      <Screen.Screen options={{ title: 'Make a story' }} />
+      <Notice
+        heading="✨ This story isn’t here"
+        text="It may have been made on another device. Let’s make a new one!"
+      >
+        <Link href="/make" asChild>
+          <Button tone="accent" size="lg">
+            Make a new story
+          </Button>
+        </Link>
+      </Notice>
     </>
   );
 }

@@ -345,8 +345,41 @@ function kindFrom(words: ReadonlySet<string>): StoryKind | undefined {
 }
 
 /**
+ * Doing words a friend may do in a "who ..." clause: "who wants to fly to the
+ * moon". Any other doing word leaves the clause out, so nothing unkind or
+ * frightening the child typed ("who wants to hurt...") reaches the book.
+ */
+const gentleDoings = new Set(
+  'fly swim dance sing play see find help bake read sleep nap visit explore paint draw build ride climb jump hop skip twirl splash hug share learn grow cook eat dream laugh smile giggle wiggle float sail fish garden knit write count'.split(
+    ' ',
+  ),
+);
+
+/** Describing words a friend may have in a clause: "who is brave". */
+const gentleLooks = new Set(
+  'brave kind shy sleepy silly curious happy tiny big little small fast slow sparkly fluffy funny clever gentle quiet loud hungry cozy cheerful red orange yellow green blue purple pink brown black white gold silver rainbow spotty stripy'.split(
+    ' ',
+  ),
+);
+
+/** Things a clause may name: animals, food, plants, made things, places, nature and weather, never people. */
+const gentleKinds = new Set<WordKind>([
+  'animal',
+  'food',
+  'plant',
+  'thing',
+  'place',
+  'nature',
+  'weather',
+]);
+
+const clauseEnds = new Set(['and', 'but', 'named', 'called']);
+const eating = new Set(['eat', 'eats']);
+
+/**
  * What the child said about the friend, after "who" or "that": "who can fly"
- * becomes "who could fly". Only a few known words, so it always reads well.
+ * becomes "who could fly". Only gentle words, and only a whole clause that
+ * ends on a word that means something, so it always reads well and kindly.
  */
 function clauseAfter(
   lower: readonly string[],
@@ -359,14 +392,26 @@ function clauseAfter(
   if (lower[i] !== 'who' && lower[i] !== 'that') return undefined;
   const verb = lower[i + 1];
   if (!verb || !pastTense[verb]) return undefined;
+  let onlyFood = eating.has(verb);
   const rest: string[] = [];
-  for (let j = i + 2; j < lower.length && rest.length < 4; j++) {
+  for (let j = i + 2; j < lower.length && !clauseEnds.has(lower[j]!); j++) {
+    // A clause too long to say back whole is left out, never cut short.
+    if (rest.length === 6) return undefined;
     const w = lower[j]!;
-    if (w === 'and' || w === 'but' || w === 'named' || w === 'called') break;
-    if (!dictionary.lookup(w) && !skipWords.has(w)) return undefined;
+    if (eating.has(w)) onlyFood = true;
+    const kind = dictionary.lookup(w)?.kind;
+    const gentle =
+      skipWords.has(w) ||
+      gentleDoings.has(w) ||
+      gentleLooks.has(w) ||
+      (kind !== undefined && gentleKinds.has(kind) && (!onlyFood || kind === 'food'));
+    if (!gentle) return undefined;
     rest.push(w);
   }
-  if (rest.length === 0 && verb !== 'can') return undefined;
+  const last = rest.at(-1);
+  if (last === undefined ? verb !== 'can' : skipWords.has(last) && !gentleDoings.has(last)) {
+    return undefined;
+  }
   return ['who', pastTense[verb], ...rest].join(' ');
 }
 

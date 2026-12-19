@@ -19,6 +19,7 @@ import {
   type Setting,
 } from './ingredients';
 import { places } from './places';
+import { storyText } from './storyText';
 import { seededRandom, type Random } from './random';
 import {
   calmTones,
@@ -197,10 +198,12 @@ export function mixStory(request: MixRequest, dictionary: Dictionary): MadeStory
     ),
   };
 
+  // Only the words the story really uses, so "Lumi heard" never claims more.
+  const said = storyText(story).join(' ').toLowerCase();
   return {
     story,
     kind,
-    heard: idea.heard,
+    heard: idea.heard.filter((word) => said.includes(word.toLowerCase())),
     ...(place.habitat && { place: place.habitat }),
     entry: { keys: picker.keys(), combo: parts.combo },
   };
