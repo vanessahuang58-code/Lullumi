@@ -399,4 +399,45 @@ export const learningNookSpecs = {
     ],
     props: ['confetti'],
   },
+  'when-i-feel-angry': {
+    sky: 'sunny',
+    ground: 'room',
+    subjects: [
+      friend('rory', 280, 450, 1.0, { mouth: 'open' }),
+      S('blocks', 470, 620, 0.5),
+      kid(120, 620, 0.44, { pose: 'wave' }),
+    ],
+    props: ['confetti'],
+  },
+  'when-i-feel-worried': {
+    sky: 'dawn',
+    ground: 'meadow',
+    subjects: [
+      friend('bramble', 300, 480, 1.0, { mouth: 'smile' }),
+      S('jar', 470, 620, 0.45),
+      kid(120, 620, 0.44, { pose: 'wave' }),
+    ],
+    props: ['bubbles'],
+  },
+  'when-i-miss-someone': {
+    sky: 'night',
+    ground: 'hills',
+    subjects: [
+      S('bigMoon', 440, 190, 0.7),
+      friend('dream', 280, 470, 1.0, { mouth: 'smile' }),
+      kid(120, 620, 0.44, { pose: 'up' }),
+    ],
+    props: ['stars', 'hearts'],
+  },
+  'asking-for-help-is-brave': {
+    sky: 'day',
+    ground: 'meadow',
+    subjects: [
+      S('tree', 470, 430, 0.95),
+      S('kite', 470, 220, 0.45, { r: 12 }),
+      friend('lumi', 270, 480, 1.0, { mouth: 'smile' }),
+      kid(110, 630, 0.42, { pose: 'point' }),
+    ],
+    props: ['leaves'],
+  },
 };

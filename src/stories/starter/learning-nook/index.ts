@@ -1,4 +1,5 @@
 import type { StarterStory } from '../types';
+import askingForHelpIsBrave from './asking-for-help-is-brave';
 import astronautsAndRockets from './astronauts-and-rockets';
 import coralReefsAndSeaTurtles from './coral-reefs-and-sea-turtles';
 import dinosaursThatBecameBirds from './dinosaurs-that-became-birds';
@@ -36,6 +37,9 @@ import tyrannosaurusRexTheTyrantLizardKing from './tyrannosaurus-rex-the-tyrant-
 import uranusNeptuneAndLittlePluto from './uranus-neptune-and-little-pluto';
 import vanGoghAndTheStarryNight from './van-gogh-and-the-starry-night';
 import whalesTheGiantsOfTheSea from './whales-the-giants-of-the-sea';
+import whenIFeelAngry from './when-i-feel-angry';
+import whenIFeelWorried from './when-i-feel-worried';
+import whenIMissSomeone from './when-i-miss-someone';
 import whereRainComesFrom from './where-rain-comes-from';
 
 /**
@@ -90,4 +94,9 @@ export const learningNookBooks: readonly StarterStory[] = [
   fridaKahloPaintsHerself,
   hokusaiAndTheGreatWave,
   matissePaintsWithScissors,
+  // Kindness and Feelings.
+  whenIFeelAngry,
+  whenIFeelWorried,
+  whenIMissSomeone,
+  askingForHelpIsBrave,
 ];

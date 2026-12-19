@@ -22,6 +22,7 @@ import coverArabellaWarblebyMustNeverSingAtLunchtime from '@/assets/covers/arabe
 import coverAreYouSureYoureAMonster from '@/assets/covers/are-you-sure-youre-a-monster.webp';
 import coverAshokaAndTheKindnessPillars from '@/assets/covers/ashoka-and-the-kindness-pillars.webp';
 import coverAskTheMapOwl from '@/assets/covers/ask-the-map-owl.webp';
+import coverAskingForHelpIsBrave from '@/assets/covers/asking-for-help-is-brave.webp';
 import coverAstronautsAndRockets from '@/assets/covers/astronauts-and-rockets.webp';
 import coverAugustinVelvetroarWillDoAnything from '@/assets/covers/augustin-velvetroar-will-do-anything.webp';
 import coverAuntieBisiIsAVeryPoorlyLion from '@/assets/covers/auntie-bisi-is-a-very-poorly-lion.webp';
@@ -995,6 +996,9 @@ import coverWhatIfSaidBramble from '@/assets/covers/what-if-said-bramble.webp';
 import coverWhatWillTheWumbleberryBe from '@/assets/covers/what-will-the-wumbleberry-be.webp';
 import coverWhateverYouDoDontSayItchy from '@/assets/covers/whatever-you-do-dont-say-itchy.webp';
 import coverWhatsInMaplesBag from '@/assets/covers/whats-in-maples-bag.webp';
+import coverWhenIFeelAngry from '@/assets/covers/when-i-feel-angry.webp';
+import coverWhenIFeelWorried from '@/assets/covers/when-i-feel-worried.webp';
+import coverWhenIMissSomeone from '@/assets/covers/when-i-miss-someone.webp';
 import coverWhenSomethingNewHappens from '@/assets/covers/when-something-new-happens.webp';
 import coverWhenYouWakeUpTomorrow from '@/assets/covers/when-you-wake-up-tomorrow.webp';
 import coverWhereDidBlankieGo from '@/assets/covers/where-did-blankie-go.webp';
@@ -1072,6 +1076,7 @@ export const coverArt: Readonly<Record<string, number>> = {
   'are-you-sure-youre-a-monster': coverAreYouSureYoureAMonster,
   'ashoka-and-the-kindness-pillars': coverAshokaAndTheKindnessPillars,
   'ask-the-map-owl': coverAskTheMapOwl,
+  'asking-for-help-is-brave': coverAskingForHelpIsBrave,
   'astronauts-and-rockets': coverAstronautsAndRockets,
   'augustin-velvetroar-will-do-anything': coverAugustinVelvetroarWillDoAnything,
   'auntie-bisi-is-a-very-poorly-lion': coverAuntieBisiIsAVeryPoorlyLion,
@@ -2068,6 +2073,9 @@ export const coverArt: Readonly<Record<string, number>> = {
   'what-will-the-wumbleberry-be': coverWhatWillTheWumbleberryBe,
   'whatever-you-do-dont-say-itchy': coverWhateverYouDoDontSayItchy,
   'whats-in-maples-bag': coverWhatsInMaplesBag,
+  'when-i-feel-angry': coverWhenIFeelAngry,
+  'when-i-feel-worried': coverWhenIFeelWorried,
+  'when-i-miss-someone': coverWhenIMissSomeone,
   'when-something-new-happens': coverWhenSomethingNewHappens,
   'when-you-wake-up-tomorrow': coverWhenYouWakeUpTomorrow,
   'where-did-blankie-go': coverWhereDidBlankieGo,

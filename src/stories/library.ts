@@ -6474,6 +6474,46 @@ export const library: readonly LibraryEntry[] = [
     load: (): Pages => import('./starter/learning-nook/matisse-paints-with-scissors'),
   },
   {
+    id: 'when-i-feel-angry',
+    title: 'When I Feel Angry',
+    mood: 'daytime',
+    genre: 'learnFeelings',
+    blurb:
+      'Tiny the dinosaur knocks over Rory’s tower, and Rory ROARS. Together, Rory and {name} learn what anger really is: body clues, a brain alarm that beeps for small things, an anger thermometer, “name it to tame it,” calm-down tools, using words, and saying sorry and building again.',
+    pages: 10,
+    load: (): Pages => import('./starter/learning-nook/when-i-feel-angry'),
+  },
+  {
+    id: 'when-i-feel-worried',
+    title: 'When I Feel Worried',
+    mood: 'daytime',
+    genre: 'learnFeelings',
+    blurb:
+      'Bramble the hedgehog is worried about her first swimming lesson, so she and {name} learn what worry is and what helps: a brain guard that rings too often, snowballing what-ifs, belly breathing, a worry jar, worry-detective questions, sharing with a grown-up, and tiny brave steps into the pool.',
+    pages: 10,
+    load: (): Pages => import('./starter/learning-nook/when-i-feel-worried'),
+  },
+  {
+    id: 'when-i-miss-someone',
+    title: 'When I Miss Someone',
+    mood: 'daytime',
+    genre: 'learnFeelings',
+    blurb:
+      'Dream the bunny misses her grandma, who lives far across the sea, so she and {name} learn what missing someone really means, and what helps: saying it out loud, photos and memories, a drawing in the post, a video call across time zones, waving at the same Moon, and counting the sleeps.',
+    pages: 10,
+    load: (): Pages => import('./starter/learning-nook/when-i-miss-someone'),
+  },
+  {
+    id: 'asking-for-help-is-brave',
+    title: 'Asking for Help Is Brave',
+    mood: 'daytime',
+    genre: 'learnFeelings',
+    blurb:
+      'Lumi the fox likes to do everything alone, until a kite gets stuck in the tallest tree. Lumi and {name} find out that everyone needs help: astronauts have Mission Control, geese take turns at the front, ants carry crumbs together, and asking “Can you help me, please?” is a brave, clever thing to do.',
+    pages: 10,
+    load: (): Pages => import('./starter/learning-nook/asking-for-help-is-brave'),
+  },
+  {
     id: 'cinderella',
     title: 'Cinderella and the Starlight Ball',
     mood: 'bedtime',
