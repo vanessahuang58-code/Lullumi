@@ -115,13 +115,23 @@ def scowl_levels(scowl):
 
 
 def syllables(word):
+    if "'" in word:  # a contraction counts like its first word: aren't like are, i'll like i
+        return syllables(word.replace("n't", '').split("'")[0] or 'a')
     count, previous = 0, False
     for ch in word:
         vowel = ch in 'aeiouy'
         if vowel and not previous:
             count += 1
         previous = vowel
-    if word.endswith('e') and not word.endswith(('le', 'ee', 'ye')) and count > 1:
+    # A silent e at the end (bake, hole, but not table) or before -d or -s (baked, cakes, called,
+    # but not wanted, boxes or tickled).
+    if (word.endswith('e') and not word.endswith(('ee', 'ye')) and count > 1
+            and not (word.endswith('le') and word[-3] not in 'aeiouy')):
+        count -= 1
+    elif (count > 1 and len(word) > 3 and word[-3] not in 'aeiouy'
+            and not (word[-3] == 'l' and word[-4] not in 'aeiouylrw')
+            and ((word.endswith('ed') and word[-3] not in 'td')
+                 or (word.endswith('es') and not word.endswith(('ses', 'xes', 'zes', 'ches', 'shes', 'ges', 'ces'))))):
         count -= 1
     return max(count, 1)
 
@@ -250,6 +260,9 @@ def assign_grades(families, hand, kept_out, level_of):
             # A form the hand lists name (jeans, feed) sits no later than that grade.
             form_fixed = hand.fixed_grade(w)
             form_grade = grade if form_fixed is None else min(grade, form_fixed)
+            # A rare form of an early word (beaning, calendared) waits for 2nd grade.
+            if form_fixed is None and form_grade <= 1 and w != base and zipf_frequency(w, 'en') < 1.5:
+                form_grade = 2
             if w in hand.dolch:
                 out[w] = (base, 'K', 'sight')
             elif syllables(w) == 1 and form_grade <= 1:
@@ -262,7 +275,7 @@ def assign_grades(families, hand, kept_out, level_of):
     # Hand-picked words the dictionary lacks, such as "don't" and story sounds.
     for w in sorted(hand.kindergarten | hand.first | hand.dolch):
         if w not in out and not kept_out(w, w):
-            tag = 'sight' if w in hand.dolch else 'easy' if syllables(w) == 1 and "'" not in w else ''
+            tag = 'sight' if w in hand.dolch else 'easy' if syllables(w) == 1 else ''
             out[w] = (w, GRADES[hand.fixed_grade(w)], tag)
     return out
 

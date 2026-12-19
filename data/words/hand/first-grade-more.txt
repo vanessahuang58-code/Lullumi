@@ -89,3 +89,88 @@ downpour dressmaker dugout fingernail gizmo grower guffaw hailstorm heatwave hen
 knickknack lumberjack menus mope performer planter scoreboard shoemaker shopkeeper skis sleet
 snowmobile stammer storyteller surfboard taxis toboggan trinket zookeeper
 binocular
+# more words a 1st grader hears in read-aloud books (checked 12-19, after fixing the syllable count)
+country couple coffee public several actually especially became interest difference career album
+fellow somehow comedy musical plastic temple cattle billion challenge absolutely slightly admire
+culture written motion background detail comic muddle visible navy gorgeous olive shepherd
+leather cobble tradition canal concert clubhouse suspicious insist further aside bristle reveal
+mention dabble soften wonderfully receive overlap swivel nonsense muzzle steamy complain opinion
+fashion workshop panel refuse impress disguise northern southern eastern western vehicle bargain
+graceful indoor gesture victory relief splatter muffle downstream upstream customer garland
+disappoint exact distant servant fabric miller deserve woken realize patience suffer innocent
+unravel gutter actual classic remain mellow modern courage examine landscape display inspect
+pardon flourish vivid limit bellow beckon deepen demand furniture whichever nozzle peculiar
+emperor shaken humor manual bonus cancel afterward numeral item officer cycle assist wiper wafer
+blacken arrange yourselves axle ridden grandchildren eldest regular punish unsure outward review
+natural absent untouched attract whittle magazine poetry attempt instant average replace pleasure
+applaud fragrant symbol unnoticed improve deliberately familiar pamper bravery liquid stomach
+rehearse produce argument private advance weary breathless downward friction earnest theater
+seasonal target connect evergreen image heartfelt elder compete journal original mistaken arrival
+concentrate arctic connection unwell swagger defeat approach childish separate agreement unread
+spoken onward nameless reappear alpaca gosling margarine mozzarella mayonnaise bacon salami
+chowder highchair saucepan chalkboard whiteboard gymnasium trailer sailboat forgetful
+arcade sweetheart glorious amusement baggage policeman gallon antique astonish glisten especially
+frantic pleasant recognize spoil suspect springtime addition likely bravely
+# harder words a 1st grader hears read aloud, so 1st grade passes 10,000 words without sight and easy words (12-19)
+system national within social community according current experience program project period
+position online result provide article decision situation website financial foreign increase
+recent standard pressure section positive throughout ability particularly unit degree physical
+active organization competition necessary eventually agency therefore activity complex condition
+location species solution benefit method negative advantage volume develop unique appreciate
+exist emergency failure massive remove border appearance behavior minimum native originally user
+communication express device drama schedule relatively finance specifically approximately
+temperature novel vision literature unfortunately desire extreme maximum reasonable admit
+attitude possibility recovery accurate afford chemical storage ultimately unlike latter attend
+personality somewhat absolute marine officially respond childhood comparison valuable operate
+outstanding permission naturally necessarily temporary complicated recognition element elsewhere
+sensitive actress publication rate successfully fiction replacement avenue capture electrical
+illness inspiration delay lifetime occasionally increasingly exhibition achievement tennis
+upcoming alert arena column elementary genius mechanical diversity preparation railroad
+registration announcement documentary presentation hardware lifestyle recover succeed
+experimental filter acceptable opera passage vessel exam examination arrangement considerable
+seventh artificial export popularity unexpected affordable amateur completion explosion
+productive continuous evaluation repeatedly developer laser precisely adopt cargo emotion
+partially practically situated accessible assignment metro mixture artistic attendance substitute
+acceptance annually installation satisfaction convenient accent duration inspection combine
+protective separation athletic curriculum delta occasional unfortunate alternate attraction
+editorial eternal minimal nowadays overview preference restoration ally thoroughly architect
+permanently separately excellence notable demonstration interactive adequate exceptional
+supportive donate remainder differ cannon flexibility timber inspire perfection adapt archive
+amber caution headache madness ambitious dramatically locate overtime threaten unclear sculpture
+catalog optional plaza sensation dislike positively specialty villain handbook fictional symbolic
+diagram lengthy incomplete enthusiastic inland accidental remedy absorb accompany enjoyment
+gamble definite unwanted interval outrageous remarkably textile beacon unchanged caption highland
+hustle midway scenic remark refrain fertile lotus rebuilt tally unseen garment crescent upbeat
+harden cider windshield panicked encore reddish rhythmic bandit cobalt maroon lighten westward
+lofty gallant amuse groovy pesky jerky scissor trouser crumple truffle ghastly shingle mismatch
+shatter tremor anvil crossbow forgave mistook farthest decode fasten hasten pimple admirable
+bitterness boarder breather clueless dangerously disagreement disconnect discourage disgust
+disrespect distrust elderly enormously favorable fiercely fondness forgiveness freshness hateful
+heartless likeness meaningless mindless misfortune misplaced misunderstand mouthful noticeable
+outburst outnumber overcame overheard overheat overload overtake overturn pleasantly plentiful
+powerless punishment readable redo remake rename restart rethink rewrite rewrote seemingly
+senseless tasteless timeless touchy unfairly unfriendly unhelpful unload unplug unused unwelcome
+unwilling unwise wishful worthless agreeable angrily anxiously artful boastful bolder boldness
+bouncer brainy braver brotherly brownish bushy calmness cheerfully cheery childless choosy
+cleverly closeness coldness colorless cordless craziness curvy cuter darkly dimly disagree
+disorder dizziness downcast download dryness dullness eagerness effortless emptiness equally
+eventful faintly faithfully fanciful feverish fitness flatly foolishly foolishness forceful
+frightful frizzy fullness funnily furiously generously gentleness gentler gloriously gracefully
+gratefully greenery greenish grimy gusty hastily hopelessly hurriedly idly inexpensive joyfully
+jumpy laughable learner lifeless lightness limitless loneliness loudness lovable lovingly
+magically merrily milder misbehave motionless mysteriously neater nervously nervousness numbness
+outdo outgrew outgrow outgrown outlast outrun overcoat overcome overeat overgrown overhear
+peacefully pitiful playfully plucky politely politeness pouty powdery powerfully prouder pushy
+recklessly redness remade repaint retold rougher roughly rudely rudeness scaly selfishness
+shadowy shyness sickly silliness sleeveless slowness smartly smoothness snugly softness sorrowful
+spongy spoonful sporty steeply stillness sugary superpower swampy tearful tenderly thickly thorny
+thoughtless tireless tiredness unable unbroken uncomfortably undid unequal unhappily unhappiness
+unhurt uninvited unsteady upriver usefulness wearily weirdly wildness wordless yellowish achy
+breakable breathlessly carelessly carelessness changeable cheerfulness cleverness cloudless
+clumsily clumsiness cuteness delightfully dewy dutiful fearfully fearlessly fidgety flavorful
+friendliness gingerly gladness gleeful gleefully hairless handily helpfully helplessly
+hilariously innocently joyless lemony loveliness mightily neighborly niceness playfulness
+quietness rubbery sameness shapeless sleepiness sparky speedily splendidly stubbornly
+stubbornness syrupy tearfully teary thoughtfulness timidly toothless twitchy uneasily unopened
+unpleasantly unselfish untamed upwind woeful wonderment awesomeness marvelously magnificently
+fabulously

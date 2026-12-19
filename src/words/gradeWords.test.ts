@@ -77,6 +77,16 @@ describe('grade words', () => {
     }
   });
 
+  it('tags one-syllable forms with a silent e as easy', () => {
+    const tagOf = new Map(rows.map((row) => [row.word, row.tag]));
+    for (const word of ['baked', 'asked', 'cakes', 'called', 'hole', "aren't"]) {
+      expect([word, tagOf.get(word)]).toEqual([word, 'easy']);
+    }
+    for (const word of ['wanted', 'boxes', 'tickled', 'table']) {
+      expect([word, tagOf.get(word)]).not.toEqual([word, 'easy']);
+    }
+  });
+
   it('has over 10,000 words by the end of 1st grade, not counting sight or easy words', () => {
     expect(countedIn('K') + countedIn('1')).toBeGreaterThan(10_000);
   });
