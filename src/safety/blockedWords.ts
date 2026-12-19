@@ -66,12 +66,13 @@ const rudeNameStarts = [
 ];
 
 /**
- * What follows a rude start in a made-up rude name ("shit" + "face"). Real
- * names that begin the same way go on with something else (Shital, Porntip).
+ * What follows a rude start in a made-up rude name ("shit" + "face"), or
+ * nothing at all (the leading space). Real names that begin the same way go on
+ * with something else (Shital, Porntip).
  */
 const rudeNameEnds: ReadonlySet<string> = new Set(
   (
-    ' s es y ie ies ty er ers ed ing in a ah as o head heads face faces bag bags ' +
+    ' s es y ie ies ty er ers ed ing in a ah as o off u you ya yu yourself head heads face faces faced bag bags ' +
     'hole holes wit wits stain stains star stars stick sticks lord nut nuts ' +
     'pants brain brains breath eater kicker load hat cake show storm tard ' +
     'bucket ball balls bird boy girl man men kid lick licker monster muncher'
