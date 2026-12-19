@@ -199,12 +199,13 @@ export function mixStory(request: MixRequest, dictionary: Dictionary): MadeStory
   };
 
   // Only the words the story really uses, so "Lumi heard" never claims more.
-  const said = new Set(
+  // A possessive counts for its word too: "the zebra's stripes" uses "zebra".
+  const tokens =
     storyText(story)
       .join(' ')
       .toLowerCase()
-      .match(/[a-z]+(?:['’][a-z]+)*/g),
-  );
+      .match(/[a-z]+(?:['’][a-z]+)*/g) ?? [];
+  const said = new Set(tokens.flatMap((t) => [t, t.replace(/['’]s$/, '')]));
   const used = (word: string) =>
     word
       .toLowerCase()

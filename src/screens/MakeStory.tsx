@@ -139,7 +139,6 @@ function IdeaForm() {
         // Words the child is reading now: the parent's easier or harder setting counts.
         grade: stretchedGrade(settings.grade, settings.words),
       });
-      // Stay "mixing" while the new story opens.
       setStatus('opened');
       router.push({ pathname: '/make', params: { story: made.id } });
     } catch (error) {

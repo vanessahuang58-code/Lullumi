@@ -11,5 +11,8 @@ describe('withArticle', () => {
     expect(withArticle('oasis')).toBe('an oasis');
     expect(withArticle('lens')).toBe('a lens');
     expect(withArticle('canvas')).toBe('a canvas');
+    for (const many of ['pandas', 'dolphins', 'pajamas', 'tacos', 'mittens', 'maracas']) {
+      expect(withArticle(many)).toBe(many);
+    }
   });
 });
