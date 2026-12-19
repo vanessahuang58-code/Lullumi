@@ -1261,7 +1261,7 @@ cozies	K	cozy
 coziest	K	cozy	
 cozy	K	cozy	
 crab	K	crab	easy
-crabbed	K	crab	
+crabbed	K	crab	easy
 crabbing	K	crab	
 crabby	K	crabby	
 crabs	K	crab	easy
@@ -1530,7 +1530,7 @@ dodging	K	dodge
 does	K	does	sight
 doesn't	K	doesn't	easy
 dog	K	dog	sight
-dogged	K	dog	
+dogged	K	dog	easy
 doggies	K	doggy	
 dogging	K	dog	
 doggy	K	doggy	
@@ -6604,8 +6604,8 @@ aims	1	aim	easy
 airport	1	airport	
 airports	1	airport	
 airy	1	airy	
-aisle	1	aisle	
-aisles	1	aisle	
+aisle	1	aisle	easy
+aisles	1	aisle	easy
 album	1	album	
 albums	1	album	
 alert	1	alert	

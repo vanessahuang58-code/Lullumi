@@ -29,7 +29,8 @@ from wordfreq import zipf_frequency as _zipf_frequency
 
 ROOT = Path(__file__).resolve().parents[2]
 HAND = ROOT / 'data/words/hand'
-# Hand-checked syllable counts for words the vowel rules get wrong (maybe, hundred, ragged).
+
+
 def read_syllable_counts(path):
     counts = {}
     for line in path.open():
@@ -39,6 +40,7 @@ def read_syllable_counts(path):
     return counts
 
 
+# Hand-checked syllable counts for words the vowel rules get wrong (maybe, hundred, ragged).
 SYLLABLE_COUNTS = read_syllable_counts(HAND / 'syllables.txt')
 OUT = ROOT / 'data/words/grade-words.tsv'
 
@@ -142,10 +144,7 @@ def vowel_groups(word):
 
 
 def ends_in_silent_e(word):
-    """bake, hole, tongue, league; not table (-le after a consonant), rescue or movie.
-
-    A few -que words say the e's vowel before it (opaque, baroque): syllables.txt fixes those.
-    """
+    """bake, hole, tongue, league; not table (-le after a consonant), rescue or movie."""
     if word.endswith(('gue', 'que')):
         return True
     return word[-2] not in 'aeiouy' and not (word.endswith('le') and word[-3] not in 'aeiouy')

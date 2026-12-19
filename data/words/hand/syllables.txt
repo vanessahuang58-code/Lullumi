@@ -1,6 +1,7 @@
 # Syllable counts the vowel rules in build_grade_words.py get wrong. Format: word count
 # Checked against the CMU Pronouncing Dictionary for kindergarten and 1st grade words, where the
-# count decides whether a word is tagged easy.
+# count decides the easy tag: each count here matches one of its listed pronunciations, as do the
+# rule counts of the words left out (hour and fire have one-syllable pronunciations too).
 aches 1
 argue 2
 baying 2
@@ -136,11 +137,7 @@ yoyo 2
 jagged 2
 naked 2
 beloved 3
-dogged 2
-crabbed 2
 wretched 2
-opaque 2
-baroque 2
 maybes 2
 cruel 2
 dial 2
@@ -148,3 +145,5 @@ dials 2
 wire 2
 wires 2
 wired 2
+aisle 1
+aisles 1
