@@ -59,11 +59,14 @@ BAD_ANYWHERE = (
     'fuck shit cunt bitch whore cocksuck nigger sexual abortion terroris diarrh syphil '
     'dickhead orgasm masoch genital prostitut pervert erotic striptease transvestit homophob '
     'psychopath disembowel menstru cybersex seduc sexi sensual sensuo sexless brassiere '
-    'helluva hellhole damnab nakedness lovechild bloodsuck bloodlett gunrun gunslinger fatwa'
+    'helluva hellhole damnab nakedness lovechild bloodsuck bloodlett gunrun gunslinger fatwa '
+    'copulat vulv penile prostat virgin cannibal psychot psychos spank harem '
+    'mammar maniac embalm autops ovulat'
 ).split()
 # Word starts that make a word unfit for children (porn, pornography); slurs that are also the
 # start of innocent words (spic: spice) are whole words in kept-out.txt instead.
 BAD_STARTS = tuple((
+    'arous rearous phall ithyphall coit postcoit noncoit '
     'sexis sexual nigg slut penis vagin pussy tits boob porn masturb anal anus rectum clitor semen '
     'sperm orgas sodom pedo paedo bastard asshole arse wank twat bollock scrot testic fellat jizz '
     'dildo pubic ejacul incest bestial heroin cocain rapist molest fag dyke tranny retard '

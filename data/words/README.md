@@ -1,6 +1,6 @@
 # Grade-level words
 
-`grade-words.tsv` lists 98,277 kid-safe English words by school grade, from kindergarten (`K`) to
+`grade-words.tsv` lists 98,018 kid-safe English words by school grade, from kindergarten (`K`) to
 5th grade (`5`). A test uses it to check that every book's words fit the grade that reads it.
 
 The grades stack up: a 2nd grader knows every kindergarten, 1st and 2nd grade word. Each word form
@@ -9,12 +9,12 @@ counts as its own word (jump, jumps, jumped, jumping).
 | Grade        | New words | Of these: sight words and easy one-syllable words | Total by this grade | Total without sight and easy words |
 | ------------ | --------: | ------------------------------------------------: | ------------------: | ---------------------------------: |
 | Kindergarten |     6,466 |                                             2,870 |               6,466 |                              3,596 |
-| 1st          |     8,096 |                                             1,317 |              14,562 |                             10,375 |
-| 2nd          |    11,020 |                                                 0 |              25,582 |                             21,395 |
-| 3rd          |    12,001 |                                                 0 |              37,583 |                             33,396 |
-| 4th          |    13,001 |                                                 0 |              50,584 |                             46,397 |
-| 5th          |    14,000 |                                                 0 |              64,584 |                             60,397 |
-| 5th, stretch |    33,693 |                                                 0 |              98,277 |                             94,090 |
+| 1st          |     8,092 |                                             1,317 |              14,558 |                             10,371 |
+| 2nd          |    11,019 |                                                 0 |              25,577 |                             21,390 |
+| 3rd          |    12,001 |                                                 0 |              37,578 |                             33,391 |
+| 4th          |    13,002 |                                                 0 |              50,580 |                             46,393 |
+| 5th          |    14,001 |                                                 0 |              64,581 |                             60,394 |
+| 5th, stretch |    33,437 |                                                 0 |              98,018 |                             93,831 |
 
 ## Columns
 
