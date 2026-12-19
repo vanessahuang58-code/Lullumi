@@ -396,4 +396,17 @@ export const friendsSpecs = {
     ],
     props: ['bubbles', 'sparkles'],
   },
+  // Great Leaders: Cheddar crosses the desert with Mansa Musa's golden caravan.
+  'mansa-musa-and-the-golden-road': {
+    sky: 'dusk',
+    ground: 'dunes',
+    subjects: [
+      S('camel', 330, 470, 0.95),
+      friend('cheddar', 210, 560, 0.7, { mouth: 'open' }),
+      S('book', 330, 670, 0.4, { r: 8 }),
+      S('star', 120, 170, 0.4),
+      kid(480, 560, 0.42, { pose: 'up' }),
+    ],
+    props: ['coins', 'sparkles'],
+  },
 };

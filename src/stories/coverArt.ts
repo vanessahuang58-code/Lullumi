@@ -485,6 +485,7 @@ import coverMagnificoGrandwhiskersKeepsAllThreePiles from '@/assets/covers/magni
 import coverMagnoliaGrabbityFindsSomethingLuckyEveryDay from '@/assets/covers/magnolia-grabbity-finds-something-lucky-every-day.webp';
 import coverMagnusBoldwhiskersIsNotScared from '@/assets/covers/magnus-boldwhiskers-is-not-scared.webp';
 import coverMamaRumblebyAndTheTinyPeep from '@/assets/covers/mama-rumbleby-and-the-tiny-peep.webp';
+import coverMansaMusaAndTheGoldenRoad from '@/assets/covers/mansa-musa-and-the-golden-road.webp';
 import coverMapThatDrewItself from '@/assets/covers/map-that-drew-itself.webp';
 import coverMapleTaffyOnTheSnow from '@/assets/covers/maple-taffy-on-the-snow.webp';
 import coverMarbleRunThroughTheHouse from '@/assets/covers/marble-run-through-the-house.webp';
@@ -1443,6 +1444,7 @@ export const coverArt: Readonly<Record<string, number>> = {
     coverMagnoliaGrabbityFindsSomethingLuckyEveryDay,
   'magnus-boldwhiskers-is-not-scared': coverMagnusBoldwhiskersIsNotScared,
   'mama-rumbleby-and-the-tiny-peep': coverMamaRumblebyAndTheTinyPeep,
+  'mansa-musa-and-the-golden-road': coverMansaMusaAndTheGoldenRoad,
   'map-that-drew-itself': coverMapThatDrewItself,
   'maple-taffy-on-the-snow': coverMapleTaffyOnTheSnow,
   'marble-run-through-the-house': coverMarbleRunThroughTheHouse,

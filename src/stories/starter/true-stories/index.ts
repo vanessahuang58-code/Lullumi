@@ -1,4 +1,5 @@
 import type { StarterStory } from '../types';
+import mansaMusaAndTheGoldenRoad from './mansa-musa-and-the-golden-road';
 import sixLittleDots from './six-little-dots';
 
 /**
@@ -7,4 +8,4 @@ import sixLittleDots from './six-little-dots';
  * friend is named after is told by that friend, opens and closes with a star
  * note linking the two, and unlocks an accessory for the friend.
  */
-export const trueStoryBooks: readonly StarterStory[] = [sixLittleDots];
+export const trueStoryBooks: readonly StarterStory[] = [sixLittleDots, mansaMusaAndTheGoldenRoad];

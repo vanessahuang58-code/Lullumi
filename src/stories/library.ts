@@ -5396,6 +5396,16 @@ export const library: readonly LibraryEntry[] = [
     load: () => import('./starter/true-stories/six-little-dots'),
   },
   {
+    id: 'mansa-musa-and-the-golden-road',
+    title: 'Mansa Musa and the Golden Road',
+    mood: 'daytime',
+    genre: 'trueLeaders',
+    blurb:
+      'Cheddar the mouse is sure the richest king who ever lived must have had a LOT of cheese. Instead, {name} and Cheddar cross the Sahara with Mansa Musa’s golden caravan and find the treasure he loved even more: a whole city of books.',
+    pages: 10,
+    load: () => import('./starter/true-stories/mansa-musa-and-the-golden-road'),
+  },
+  {
     id: 'cinderella',
     title: 'Cinderella and the Starlight Ball',
     mood: 'bedtime',
