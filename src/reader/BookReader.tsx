@@ -16,7 +16,7 @@ import { Link } from 'expo-router';
 import { useState } from 'react';
 import { StyleSheet } from 'react-native';
 
-import { storyPages, storyVersion, withName } from '@/stories/starter/reading';
+import { storyPages, storyVersion, stretchAvailable, withName } from '@/stories/starter/reading';
 import { themes } from '@/theme/themes';
 import { Page } from '@/ui/Page';
 import { schoolGradeLabels, schoolGrades, wordStretches, wordStretchLabels } from '@/words/grades';
@@ -295,11 +295,21 @@ function Cover({
           label="School grade"
           options={schoolGrades.map((grade) => ({ value: grade, text: schoolGradeLabels[grade] }))}
           value={hero.grade}
-          onChange={(grade) => onHeroChange({ ...hero, grade })}
+          onChange={(grade) =>
+            onHeroChange({
+              ...hero,
+              grade,
+              words: stretchAvailable(grade, hero.words) ? hero.words : 'right',
+            })
+          }
         />
         <Choices
           label="Words"
-          options={wordStretches.map((words) => ({ value: words, text: wordStretchLabels[words] }))}
+          options={wordStretches.map((words) => ({
+            value: words,
+            text: wordStretchLabels[words],
+            disabled: !stretchAvailable(hero.grade, words),
+          }))}
           value={hero.words}
           onChange={(words) => onHeroChange({ ...hero, words })}
         />
@@ -333,7 +343,11 @@ function Choices<V extends string>({
   onChange,
 }: {
   readonly label: string;
-  readonly options: readonly { readonly value: V; readonly text: string }[];
+  readonly options: readonly {
+    readonly value: V;
+    readonly text: string;
+    readonly disabled?: boolean;
+  }[];
   readonly value: V;
   readonly onChange: (value: V) => void;
 }) {
@@ -351,6 +365,7 @@ function Choices<V extends string>({
               size="sm"
               accessibilityRole="radio"
               {...a11yState({ checked: selected })}
+              disabled={option.disabled}
               onPress={() => onChange(option.value)}
             >
               {option.text}

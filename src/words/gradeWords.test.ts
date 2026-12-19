@@ -29,7 +29,10 @@ const rows: readonly Row[] = readFileSync(join(wordsDir, 'grade-words.tsv'), 'ut
 
 /** Each word's grade, counted from 0 for kindergarten; stretch words are a grade past 5th. */
 const gradeOf = new Map(
-  rows.map((row) => [row.word, row.tag === 'stretch' ? 6 : wordGrades.indexOf(row.grade)]),
+  rows.map((row) => [
+    row.word,
+    row.tag === 'stretch' ? wordGrades.length : wordGrades.indexOf(row.grade),
+  ]),
 );
 
 /** A child's grade counted like `gradeOf`; preschoolers count as kindergarten. */
@@ -40,6 +43,15 @@ function childGrade(grade: SchoolGrade): number {
 /** New words in a grade, not counting sight words, easy one-syllable words or stretch words. */
 function countedIn(grade: WordGrade): number {
   return rows.filter((row) => row.grade === grade && row.tag === '').length;
+}
+
+/** The words of a hand-made list in data/words/hand/, without its comment lines. */
+function handWords(file: string): readonly string[] {
+  return readFileSync(join(wordsDir, 'hand', file), 'utf8')
+    .split('\n')
+    .filter((line) => !line.startsWith('#'))
+    .flatMap((line) => line.split(/\s+/))
+    .filter(Boolean);
 }
 
 /**
@@ -65,10 +77,24 @@ describe('grade words', () => {
     }
   });
 
-  it('has over 10,000 words, sight words included, by the end of 1st grade', () => {
-    expect(rows.filter((row) => row.grade === 'K' || row.grade === '1').length).toBeGreaterThan(
-      10_000,
-    );
+  it('tags one-syllable words as easy and longer ones not', () => {
+    const tagOf = new Map(rows.map((row) => [row.word, row.tag]));
+    for (const word of ['baked', 'asked', 'cakes', 'called', 'hole', 'tongue', "aren't"]) {
+      expect([word, tagOf.get(word)]).toEqual([word, 'easy']);
+    }
+    // Words of two or more syllables that the vowel rules once miscounted.
+    const multiSyllable = ['wanted', 'boxes', 'tickled', 'table', 'rescue', 'ragged', 'maybe'];
+    for (const word of [...multiSyllable, 'hundred', 'playing', 'trying']) {
+      expect([word, tagOf.get(word)]).not.toEqual([word, 'easy']);
+    }
+  });
+
+  it('keeps rare forms of early words for 2nd grade', () => {
+    expect(['beaning', 'calendared'].map((word) => gradeOf.get(word))).toEqual([2, 2]);
+  });
+
+  it('has over 10,000 words by the end of 1st grade, not counting sight or easy words', () => {
+    expect(countedIn('K') + countedIn('1')).toBeGreaterThan(10_000);
   });
 
   it('adds over 10,000 new words in each grade from 2nd to 5th', () => {
@@ -78,12 +104,22 @@ describe('grade words', () => {
   });
 
   it('leaves out every kept-out word', () => {
-    const keptOut = readFileSync(join(wordsDir, 'hand/kept-out.txt'), 'utf8')
-      .split('\n')
-      .filter((line) => !line.startsWith('#'))
-      .flatMap((line) => line.split(/\s+/))
-      .filter(Boolean);
-    expect(keptOut.filter((word) => gradeOf.has(word))).toEqual([]);
+    expect(handWords('kept-out.txt').filter((word) => gradeOf.has(word))).toEqual([]);
+  });
+
+  it('keeps every hand-picked kindergarten and 1st grade word in that grade or earlier', () => {
+    const lists = [
+      ['kindergarten.txt', 'K'],
+      ['first-grade.txt', '1'],
+      ['first-grade-more.txt', '1'],
+    ] as const;
+    for (const [file, grade] of lists) {
+      // A hand word the safety filters keep out (ugly, bomb) has no grade, which is fine.
+      const tooLate = handWords(file).filter(
+        (word) => gradeOf.has(word) && gradeOf.get(word)! > childGrade(grade),
+      );
+      expect(tooLate).toEqual([]);
+    }
   });
 
   describe.each(starterStories.map((story) => [story.title, story] as const))('%s', (_, story) => {
@@ -91,7 +127,7 @@ describe('grade words', () => {
       const words = listedWords(storyPages(story, storyVersion(grade, 'right'), '').join(' '));
       // Words one grade up are new words to learn; two or more grades up are too hard.
       const tooHard = words.filter((word) => gradeOf.get(word)! >= childGrade(grade) + 2);
-      // More than 1 word in 20 too hard makes the page a struggle.
+      // About 1 word in 20 too hard (rounded up) is fine; more makes the book a struggle.
       const allowed = Math.ceil(words.length / 20);
       expect(tooHard.length <= allowed ? [] : tooHard).toEqual([]);
     });

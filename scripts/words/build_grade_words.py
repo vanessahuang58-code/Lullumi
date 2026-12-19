@@ -7,8 +7,8 @@ How a word gets its grade:
   share of new words (TARGETS). Grown-up and specialist words are held back (lowest-grade.txt and a
   penalty for science and jargon endings).
 - Rare words that are still real words go to 5th grade as "stretch" words.
-- Words in kept-out.txt or the LDNOOBW list, and words that start with or contain a rude or
-  hurtful word, are left out.
+- Words in kept-out.txt or the LDNOOBW list are left out, and so are words that start with or
+  contain a rude, sexual, hurtful, drug, violent or scary word part (BAD_STARTS, BAD_ANYWHERE).
 
 Run it again after changing a hand list (see data/words/README.md for the inputs):
 
@@ -29,6 +29,19 @@ from wordfreq import zipf_frequency as _zipf_frequency
 
 ROOT = Path(__file__).resolve().parents[2]
 HAND = ROOT / 'data/words/hand'
+
+
+def read_syllable_counts(path):
+    counts = {}
+    for line in path.open():
+        if line.strip() and not line.startswith('#'):
+            word, count = line.split()  # a ValueError here means a line isn't "word count"
+            counts[word] = int(count)
+    return counts
+
+
+# Hand-checked syllable counts for words the vowel rules get wrong (maybe, hundred, ragged).
+SYLLABLE_COUNTS = read_syllable_counts(HAND / 'syllables.txt')
 OUT = ROOT / 'data/words/grade-words.tsv'
 
 GRADES = ['K', '1', '2', '3', '4', '5']
@@ -43,12 +56,17 @@ NOT_A_BASE = set(
 
 # Word parts that make a word unfit for children wherever they appear (bullshit, motherfucker).
 BAD_ANYWHERE = (
-    'fuck shit cunt bitch whore cocksuck nigger sexual sexis abortion terroris diarrh syphil '
-    'dickhead orgasm masoch genital'
+    'fuck shit cunt bitch whore cocksuck nigger sexual abortion terroris diarrh syphil '
+    'dickhead orgasm masoch genital prostitut pervert erotic striptease transvestit homophob '
+    'psychopath disembowel menstru cybersex seduc sexi sensual sensuo sexless brassiere '
+    'helluva hellhole damnab nakedness lovechild bloodsuck bloodlett gunrun gunslinger fatwa '
+    'copulat vulv penile prostat virgin cannibal psychot psychos spank harem '
+    'mammar maniac embalm autops ovulat'
 ).split()
 # Word starts that make a word unfit for children (porn, pornography); slurs that are also the
 # start of innocent words (spic: spice) are whole words in kept-out.txt instead.
 BAD_STARTS = tuple((
+    'arous rearous phall ithyphall coit postcoit noncoit '
     'sexis sexual nigg slut penis vagin pussy tits boob porn masturb anal anus rectum clitor semen '
     'sperm orgas sodom pedo paedo bastard asshole arse wank twat bollock scrot testic fellat jizz '
     'dildo pubic ejacul incest bestial heroin cocain rapist molest fag dyke tranny retard '
@@ -56,13 +74,16 @@ BAD_STARTS = tuple((
     'smut lewd obscen horny crotch groin nipple buttock feces faeces excrem vomit puke diarrh enema '
     'condom contracept abort syphil gonorr herpes venereal lynch suicid homicid murder massacre '
     'slaughter genocid terroris torture behead decapit dismember mutilat corpse cadaver necro gore '
-    'satan demon devil exorc occult witchcraft voodoo cock'
+    'satan demon devil exorc occult witchcraft voodoo cock perv sext sexpot phallus lust nudis '
+    'pisser crapper whoris raper midget crippl ganja firebomb gunfight executioner intoxica '
+    'alcoholism drunk miscarri queer turd adulter courtesan concubin kidnap assassin methadon '
+    'hellbent hellcat hellhound hellion hellish heller'
 ).split())
 # Innocent words that start with a bad word start.
 SAFE_STARTS = tuple((
     'analog analy analgesic arsen cockatoo cockatiel cockpit cockle '
     'cockroach cocky cockier cockiest cockily cockiness cocker cockerel cockscomb pedometer pimple '
-    'demonstr crotchet heroine condominium'
+    'demonstr crotchet heroine condominium lustre luster lustrous pervad pervas sextan sextet sexton sextu sextil'
 ).split())
 
 
@@ -109,14 +130,50 @@ def scowl_levels(scowl):
     return level_of
 
 
-def syllables(word):
-    count, previous = 0, False
-    for ch in word:
-        vowel = ch in 'aeiouy'
-        if vowel and not previous:
+# Below this frequency (wordfreq zipf), a form of a K or 1st grade word waits for 2nd grade.
+RARE_FORM = 1.5
+
+SIBILANT_ES = ('ses', 'xes', 'zes', 'ches', 'shes', 'ges', 'ces')
+
+
+def vowel_groups(word):
+    count, previous = 0, ''
+    for i, ch in enumerate(word):
+        vowel = ch in 'aeiou' or (ch == 'y' and i > 0)  # a first y is a consonant: yield, you
+        if vowel and (not previous or (previous == 'y' and ch == 'i')):  # tr-y-ing: y then i splits
             count += 1
-        previous = vowel
-    if word.endswith('e') and not word.endswith(('le', 'ee', 'ye')) and count > 1:
+        previous = ch if vowel else ''
+    return count
+
+
+def ends_in_silent_e(word):
+    """bake, hole, tongue, league; not table (-le after a consonant), rescue or movie."""
+    if word.endswith(('gue', 'que')):
+        return True
+    return word[-2] not in 'aeiouy' and not (word.endswith('le') and word[-3] not in 'aeiouy')
+
+
+def ends_in_silent_ed_or_es(word):
+    """baked, cakes, called; not wanted, boxes or tickled."""
+    if len(word) < 4 or word[-3] in 'aeiouy':
+        return False
+    if word[-3] == 'l' and word[-4] not in 'aeiouylrw':
+        return False
+    if word.endswith('ed'):
+        return word[-3] not in 'td'
+    return word.endswith('es') and not word.endswith(SIBILANT_ES)
+
+
+def syllables(word):
+    """A word's syllable count, from its vowels, with the hand-checked exceptions in syllables.txt."""
+    if word in SYLLABLE_COUNTS:
+        return SYLLABLE_COUNTS[word]
+    if "'" in word:  # a contraction counts like its first word: aren't like are, i'll like i
+        return syllables(word.replace("n't", '').split("'")[0] or 'a')
+    count = vowel_groups(word)
+    if count > 1 and word.endswith('e') and ends_in_silent_e(word):
+        count -= 1
+    elif count > 1 and ends_in_silent_ed_or_es(word):
         count -= 1
     return max(count, 1)
 
@@ -230,7 +287,7 @@ def assign_grades(families, hand, kept_out, level_of):
     bases = [b for b in families if not kept_out(b, b) and b not in hand.dropped]
     scores = {b: score(b, families[b], hand, level_of) for b in bases}
     filling, added = 2, defaultdict(int)
-    for base in sorted(bases, key=lambda b: -scores[b]):
+    for base in sorted(bases, key=lambda b: (-scores[b], b)):
         forms = [w for w in families[base] if not kept_out(w, base)
                  and (zipf_frequency(w, 'en') >= 1.0 or w == base)]
         fixed = hand.fixed_grade(base)
@@ -242,19 +299,25 @@ def assign_grades(families, hand, kept_out, level_of):
         for w in forms:
             if w in out:
                 continue
+            # A form the hand lists name (jeans, feed) sits no later than that grade.
+            form_fixed = hand.fixed_grade(w)
+            form_grade = grade if form_fixed is None else min(grade, form_fixed)
+            # A rare form of an early word (beaning, calendared) waits for 2nd grade.
+            if form_fixed is None and form_grade <= 1 and w != base and zipf_frequency(w, 'en') < RARE_FORM:
+                form_grade = 2
             if w in hand.dolch:
                 out[w] = (base, 'K', 'sight')
-            elif syllables(w) == 1 and grade <= 1:
-                out[w] = (base, GRADES[grade], 'easy')
+            elif syllables(w) == 1 and form_grade <= 1:
+                out[w] = (base, GRADES[form_grade], 'easy')
             else:
-                out[w] = (base, GRADES[grade], '')
-                added[grade] += 1
+                out[w] = (base, GRADES[form_grade], '')
+                added[form_grade] += 1
         while 2 <= filling <= 5 and added[filling] >= TARGETS[filling]:
             filling += 1
     # Hand-picked words the dictionary lacks, such as "don't" and story sounds.
     for w in sorted(hand.kindergarten | hand.first | hand.dolch):
         if w not in out and not kept_out(w, w):
-            tag = 'sight' if w in hand.dolch else 'easy' if syllables(w) == 1 and "'" not in w else ''
+            tag = 'sight' if w in hand.dolch else 'easy' if syllables(w) == 1 else ''
             out[w] = (w, GRADES[hand.fixed_grade(w)], tag)
     return out
 

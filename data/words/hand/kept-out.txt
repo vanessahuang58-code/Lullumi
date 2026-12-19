@@ -2,7 +2,7 @@
 # violence and weapons
 kill killer killing murder murderer murderous slaughter massacre stab stabbing strangle choke behead execute execution assassin assassinate torture torment gun guns gunfire gunman gunshot rifle shotgun pistol revolver handgun machinegun bullet bullets ammo ammunition bomb bombing grenade explosive dynamite missile terrorist terrorism hostage kidnap kidnapper warfare genocide corpse corpses carcass coffin gore gory bloody bloodshed bloodbath brutal brutality violent violence abuse abuser abusive assault rape rapist suicide suicidal homicide manslaughter lynch hanged noose molest victim
 # drugs alcohol tobacco
-alcohol alcoholic beer booze whiskey whisky vodka rum gin tequila liquor wine wines drunk drunken hangover tipsy cocktail cigarette cigarettes cigar cigars tobacco nicotine vape vaping marijuana cannabis weed heroin cocaine meth opium opiate narcotic narcotics overdose junkie stoned
+alcohol alcoholic beer booze whiskey whisky vodka rum gin tequila liquor wine wines drunk drunken hangover tipsy cocktail cigarette cigarettes cigar cigars tobacco nicotine vape vaping marijuana cannabis weed heroin cocaine meth opium opiate narcotic narcotics overdose junkie stoned speedball speedballs
 # adult and body (grown-up)
 sex sexy sexual sexuality naked nude nudity porn erotic orgasm horny condom pregnant pregnancy abortion breast breasts bra lingerie seduce seductive prostitute brothel mistress affair kinky stripper
 # mean words
@@ -23,3 +23,30 @@ cum cums erection erections erectile scumbag scumbags
 # words that end in or sound like rude slang
 ballcock bawcock bibcock billycock blackcock gorcock halfcocked haycock petcock pinchcock poppycock seacock stopcock woodcock
 dicker dickered dickering dickers dickey dickeys dickie dickies dicky dickybird medick scum scums scummy scummier scummiest scumming
+# more slurs, insults, grown-up and violent words
+bugger buggery negroid mongol mongolism redskin redskins cretin cretinous cretinism cretinoid imbecile imbecilic imbecility moronic moronically
+libido gigolo nymphet bosom bosomy groper fondle ecstasy rapine casino brandy morphine morphinism opiumism
+holocaust carnage machete crucify crucifixion arson arsonist suffocate suffocation suffocatingly electrocute electrocution strangler lunatic jihad jihadist
+crossbow crossbows
+# more grown-up, insult and violent words (body, gambling, weapons, insults)
+booty cleavage cleavages fanny fatty fatties jackass jackasses oriental orientals orientalist orientalists orientalize orientalizing orientally
+psycho shooter shooters sharpshooter sharpshooters sixshooter crapshooter slain sniper snipers sniperscope thong thongs weirdo weirdos knockers foreplay
+rectal rectally redneck rednecks tampon tampons shootout shootouts gunplay coonskin coonhound cooncan pecker peckers insane insanely insaner insanest
+dork dorks dorky dorkiest wimp wimps wimpy wimped wimping wimpish wimpishly wimpishness hustler hustlers tramp tramps keg kegs hooch gallows morgue morgues
+stabber stabbers backstabbing backstabber backstabbers assaulter assaultive warhead warheads lesbianism nuder nudest denude denuded denuding
+barbarous barbarously barbarousness smoker smokers nonsmoker nonsmokers carouse carousing carousal carouser buzzkill killjoy killjoys roadkill
+weedkiller weedkillers giantkiller painkilling breasts breastfed breastfeed breastfeeding breastfeeds puberty prepuberty jew
+gamble gambled gambles gambling gambler gamblers betting poker pokers
+# grown-up body, sex and medical words
+foreskin circumcise circumcised circumcision labia labial hymen vasectomy inseminate insemination fornicate fornication fornicator lascivious lecher lecherous lechery
+prurient bordello debauch debauched debauchery pudenda cuckold mastectomy hysterectomy incontinence incontinent castrate castrated castration catamite cervical cervix
+codpiece curvaceous buxom nubile emasculate garter garters negligee jockstrap hooters menopause impotence impotent euthanasia exhibitionism exhibitionist voyeurism
+pederast pederasty paramour paramours libertine licentious bawdy ribald raunchy salacious sultry aphrodisiac chlamydia cirrhosis stillbirth stillborn sphincter
+# drugs and alcohol
+hashish amphetamine methamphetamine barbiturate codeine opioid mescaline peyote hallucinogen psychedelic inhalant reefer doper pusher moonshine bootleg bootlegger
+boozy barroom bartender bourbon champagne lager ale addict addiction
+# more slurs and insults
+wog wogs mick micks boong pommy octoroon quadroon kafir infidel whitey hick hillbilly loony nutter schizo supremacist
+# more violence and weapons
+firearm firearms bayonet bayonets lethal atrocity atrocities landmine switchblade guillotine strangulation asphyxiate abduct abduction trafficker trafficking
+cremate cremation crematorium

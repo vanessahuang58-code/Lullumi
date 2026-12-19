@@ -3,7 +3,8 @@ import { describe, expect, it } from '@jest/globals';
 import { schoolGrades } from '@/words/grades';
 
 import { starterStories } from '.';
-import { ageGroups, gradeForVersion, readingLevels, storyPages, storyVersion } from './reading';
+import { gradeForVersion, storyPages, storyVersion, stretchAvailable } from './reading';
+import { ageGroups, readingLevels } from './types';
 import type { PageTexts } from './types';
 
 function averageWords(pages: PageTexts): number {
@@ -83,6 +84,14 @@ describe('starter stories', () => {
 });
 
 describe('storyVersion', () => {
+  it('offers easier and harder words only where they change the version', () => {
+    expect(stretchAvailable('pre', 'easier')).toBe(false);
+    expect(stretchAvailable('5', 'harder')).toBe(false);
+    expect(stretchAvailable('pre', 'harder')).toBe(true);
+    expect(stretchAvailable('5', 'easier')).toBe(true);
+    for (const grade of schoolGrades) expect(stretchAvailable(grade, 'right')).toBe(true);
+  });
+
   it('gives each grade its own version, from the shortest to the longest', () => {
     const versions = schoolGrades.map((grade) => storyVersion(grade, 'right'));
     expect(versions[0]).toEqual({ age: '2-3', level: 'simple' });

@@ -10,8 +10,6 @@ import {
   type StarterStory,
 } from './types';
 
-export { ageGroups, readingLevels };
-
 /** One written version of a story: the age group and reading level it was written for. */
 export interface StoryVersion {
   readonly age: AgeGroup;
@@ -38,6 +36,18 @@ const gradeVersions: Readonly<Record<SchoolGrade, StoryVersion>> = {
  */
 export function storyVersion(grade: SchoolGrade, stretch: WordStretch): StoryVersion {
   return gradeVersions[stretchedGrade(grade, stretch)];
+}
+
+/**
+ * Whether a words setting is worth offering for a grade: Just right always is,
+ * and Easier or Harder only when they give a different version (Preschool has
+ * no easier one and 5th grade no harder one).
+ */
+export function stretchAvailable(grade: SchoolGrade, stretch: WordStretch): boolean {
+  if (stretch === 'right') return true;
+  const right = storyVersion(grade, 'right');
+  const stretched = storyVersion(grade, stretch);
+  return stretched.age !== right.age || stretched.level !== right.level;
 }
 
 /**
