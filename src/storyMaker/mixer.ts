@@ -19,8 +19,8 @@ import {
   type Setting,
 } from './ingredients';
 import { places } from './places';
-import { storyText } from './storyText';
 import { seededRandom, type Random } from './random';
+import { storyText } from './storyText';
 import {
   calmTones,
   cleverStarts,
@@ -199,11 +199,21 @@ export function mixStory(request: MixRequest, dictionary: Dictionary): MadeStory
   };
 
   // Only the words the story really uses, so "Lumi heard" never claims more.
-  const said = storyText(story).join(' ').toLowerCase();
+  const said = new Set(
+    storyText(story)
+      .join(' ')
+      .toLowerCase()
+      .match(/[a-z]+/g),
+  );
+  const used = (word: string) =>
+    word
+      .toLowerCase()
+      .split(' ')
+      .every((w) => said.has(w));
   return {
     story,
     kind,
-    heard: idea.heard.filter((word) => said.includes(word.toLowerCase())),
+    heard: idea.heard.filter(used),
     ...(place.habitat && { place: place.habitat }),
     entry: { keys: picker.keys(), combo: parts.combo },
   };

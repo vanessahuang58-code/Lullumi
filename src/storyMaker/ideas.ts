@@ -373,6 +373,13 @@ const gentleKinds = new Set<WordKind>([
   'weather',
 ]);
 
+/** Things and places a clause never names, though their kind is allowed: weapons and death. */
+const unkindThings = new Set(
+  'knife knives sword swords dagger daggers axe axes spear spears arrow arrows bow bows gun guns cannon cannons bomb bombs poison grave graves graveyard graveyards cemetery cemeteries coffin coffins tomb tombs skull skulls skeleton skeletons blood trap traps cage cages jail prison'.split(
+    ' ',
+  ),
+);
+
 const clauseEnds = new Set(['and', 'but', 'named', 'called']);
 const eating = new Set(['eat', 'eats']);
 
@@ -392,26 +399,26 @@ function clauseAfter(
   if (lower[i] !== 'who' && lower[i] !== 'that') return undefined;
   const verb = lower[i + 1];
   if (!verb || !pastTense[verb]) return undefined;
-  let onlyFood = eating.has(verb);
-  const rest: string[] = [];
-  for (let j = i + 2; j < lower.length && !clauseEnds.has(lower[j]!); j++) {
-    // A clause too long to say back whole is left out, never cut short.
-    if (rest.length === 6) return undefined;
-    const w = lower[j]!;
-    if (eating.has(w)) onlyFood = true;
+  let end = i + 2;
+  while (end < lower.length && !clauseEnds.has(lower[end]!)) end++;
+  const rest = lower.slice(i + 2, end);
+  // A clause too long to say back whole is left out, never cut short.
+  if (rest.length > 6) return undefined;
+  // Whatever a friend eats must be food, wherever "eat" comes in the clause.
+  const onlyFood = eating.has(verb) || rest.some((w) => eating.has(w));
+  const gentle = (w: string) => {
+    if (skipWords.has(w) || gentleDoings.has(w) || gentleLooks.has(w)) return true;
     const kind = dictionary.lookup(w)?.kind;
-    const gentle =
-      skipWords.has(w) ||
-      gentleDoings.has(w) ||
-      gentleLooks.has(w) ||
-      (kind !== undefined && gentleKinds.has(kind) && (!onlyFood || kind === 'food'));
-    if (!gentle) return undefined;
-    rest.push(w);
-  }
+    if (kind === undefined || !gentleKinds.has(kind) || unkindThings.has(w)) return false;
+    return !onlyFood || kind === 'food';
+  };
+  if (!rest.every(gentle)) return undefined;
   const last = rest.at(-1);
-  if (last === undefined ? verb !== 'can' : skipWords.has(last) && !gentleDoings.has(last)) {
-    return undefined;
-  }
+  // Only "can" stands alone ("who can"); no clause ends on a little word like "the".
+  if (last === undefined && verb !== 'can') return undefined;
+  const endsOnFiller =
+    last !== undefined && skipWords.has(last) && !gentleDoings.has(last) && !gentleLooks.has(last);
+  if (endsOnFiller) return undefined;
   return ['who', pastTense[verb], ...rest].join(' ');
 }
 

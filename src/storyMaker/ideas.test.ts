@@ -42,6 +42,10 @@ describe('reading an idea', () => {
     expect(about('a bear who loves to hurt people')).toBeUndefined();
     expect(about('a monster named Bob who eats children')).toBeUndefined();
     expect(about('a fox who loves to fight and punch')).toBeUndefined();
+    expect(about('a fox who wants a bunny to eat')).toBeUndefined();
+    expect(about('a fox who wants to find the sword')).toBeUndefined();
+    expect(about('a cat who likes to fly to the graveyard')).toBeUndefined();
+    expect(about('a bunny who is tiny')).toBe('who was tiny');
     // Too long to say back whole, or cut off mid-phrase: left out.
     expect(about('an octopus who wants to go to the')).toBeUndefined();
     expect(about('a cat who likes to fly over the big blue sea to the moon')).toBeUndefined();

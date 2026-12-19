@@ -10,8 +10,14 @@ import {
   Stack,
   Text,
 } from '@reactive/silk-native';
-import { Link, Stack as Screen, useLocalSearchParams, useRouter } from 'expo-router';
-import { Suspense, useEffect, useState } from 'react';
+import {
+  Link,
+  Stack as Screen,
+  useFocusEffect,
+  useLocalSearchParams,
+  useRouter,
+} from 'expo-router';
+import { Suspense, useCallback, useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { BookReader } from '@/reader/BookReader';
@@ -80,7 +86,9 @@ function MadeReader({ id }: { readonly id: string }) {
 }
 
 /** A made story lives only on the device that made it, so an old or shared link can miss. */
-function StoryGone() {
+function StoryGone({ error }: { readonly error: Error & { readonly status?: number } }) {
+  // Anything else goes on to the app's error screen.
+  if (error.status !== 404) throw error;
   return (
     <>
       <Screen.Screen options={{ title: 'Make a story' }} />
@@ -109,6 +117,8 @@ function IdeaForm() {
   useEffect(getStoryMakerReady, []);
   const [status, setStatus] = useState<'ready' | 'making' | 'failed'>('ready');
   const making = status === 'making';
+  // Back from the story it opened: ready to make another.
+  useFocusEffect(useCallback(() => setStatus((now) => (now === 'making' ? 'ready' : now)), []));
 
   function changeIdea(text: string) {
     // A finished blocked word vanishes as soon as the child types past it.

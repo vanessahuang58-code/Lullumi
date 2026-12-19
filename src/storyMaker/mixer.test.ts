@@ -113,6 +113,19 @@ describe('the Story mixer', () => {
     expect(story.heard).toEqual(expect.arrayContaining(['dragon', 'Sparkle', 'pancakes']));
   });
 
+  it('says it heard only words the story uses, as whole words', () => {
+    for (let s = 0; s < 20; s++) {
+      const story = make({ idea: 'a bunny and an ant with a kite and a drum', seed: 900 + s });
+      const said = new Set(
+        storyText(story.story)
+          .join(' ')
+          .toLowerCase()
+          .match(/[a-z]+/g),
+      );
+      for (const word of story.heard) expect(said.has(word.toLowerCase())).toBe(true);
+    }
+  });
+
   it('meets ocean friends only by the water', () => {
     for (let s = 0; s < 30; s++) {
       const story = make({ idea: 'a narwhal', kind: 'teamwork', seed: 500 + s });
