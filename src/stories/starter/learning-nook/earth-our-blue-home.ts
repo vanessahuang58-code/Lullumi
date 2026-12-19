@@ -102,7 +102,7 @@ export default {
   mood: 'daytime',
   genre: 'learnSpace',
   blurb:
-    'Dream the bunny misses her family, until she remembers that everyone shares one home. {name} explores Earth with her: the just-right planet, a blue marble from space, covered in oceans, wrapped in air, hot in the middle, full of life, and ours to take care of together.',
+    'Dream the bunny misses her family, until she remembers that everyone shares one home. {name} explores Earth with Dream: the just-right planet, a blue marble from space, covered in oceans, wrapped in air, hot in the middle, full of life, and ours to take care of together.',
   lesson:
     'True facts: Earth is the third planet from the Sun, in the “just right” zone where water stays liquid; Apollo 17 photographed the Blue Marble in 1972; oceans cover about seven-tenths of Earth; the atmosphere lets us breathe, keeps us warm and protects us; Earth has a crust, mantle and very hot core; it spins once a day and its tilt gives the seasons; it is the only known planet with life, home to about eight billion people.',
   artStyle:

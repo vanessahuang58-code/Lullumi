@@ -1,7 +1,7 @@
 // Covers for the Learning Nook shelves: the friend who guides the book, big in
 // the middle, with a thing from the topic, the child, and a place that fits.
 import { S, kid } from './shorthands.mjs';
-import { friend } from './true-stories-specs.mjs';
+import { friend } from './friend-looks.mjs';
 
 export const learningNookSpecs = {
   'the-sun-our-very-own-star': {

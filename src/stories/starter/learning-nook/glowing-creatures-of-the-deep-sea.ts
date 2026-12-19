@@ -104,7 +104,7 @@ export default {
   mood: 'daytime',
   genre: 'learnOceans',
   blurb:
-    'Lulu the firefly is scared of the dark, but {name} holds her wing as they dive to the deepest, darkest sea, where most animals make their own light: an anglerfish with a glowing fishing rod, sparkly lanternfish, glow-to-hide tummies, a giant squid with dinner-plate eyes, and waves that sparkle blue.',
+    'Lulu the firefly is scared of the dark, but {name} holds her wing, and down {name} and Lulu dive to the deepest, darkest sea, where most animals make their own light: an anglerfish with a glowing fishing rod, sparkly lanternfish, glow-to-hide tummies, a giant squid with dinner-plate eyes, and waves that sparkle blue.',
   lesson:
     'True facts: sunlight fades with depth, and the midnight zone below about 3,000 feet is always dark; about three-quarters of deep-sea animals make their own light (bioluminescence), mostly blue; the anglerfish uses a glowing lure lit by bacteria; lanternfish are among the most common fish and migrate up each night; counter-illumination hides animals’ shadows; the giant squid has some of the largest eyes of any animal; the Mariana Trench is about seven miles deep; glowing plankton can make waves sparkle blue.',
   artStyle:
