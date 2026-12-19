@@ -20,6 +20,15 @@ import {
 } from './ingredients';
 import { places } from './places';
 import { seededRandom, type Random } from './random';
+import {
+  mixerSkeletons,
+  quirks,
+  shapeSuits,
+  twistSuits,
+  type Quirk,
+  type Skeleton,
+  type Twist,
+} from './skeletons';
 import { storyText } from './storyText';
 import {
   calmTones,
@@ -35,7 +44,6 @@ import {
   recipes,
   secondChoices,
   solutions,
-  wildcards,
   type ChoiceTemplate,
   type ExtraPool,
   type LeanSlot,
@@ -187,7 +195,7 @@ export function mixStory(request: MixRequest, dictionary: Dictionary): MadeStory
   const place = pickPlace(kind, night, premise, idea, picker);
   const cast = castStory({ night, premise, place, idea, picker, fits, request });
 
-  const pages = planPages({ recipe, premise, parts, tone, night, cast, picker });
+  const pages = planPages({ recipe, premise, parts, tone, night, picker });
   const pageExtras = pickExtras(pages, cast, random);
 
   // The two questions come after pages 2 and 6: once the trouble starts, and before the big moment.
@@ -276,10 +284,10 @@ const contractions = new Set(
 );
 
 /**
- * The plot and its parts, with a shape (plot, climax, solution, ending) the
- * child has never had. Each try draws them all again; after many tries
- * (thousands of stories of one kind) a shape may come back. Writes down what
- * it keeps.
+ * The plot, its story skeleton and its parts, together a shape (plot,
+ * skeleton, solution, ending) the child has never had. Each try draws them all
+ * again; only after thousands of stories of one kind could a shape come back.
+ * Writes down what it keeps.
  */
 function pickShape(
   recipe: Recipe,
@@ -291,27 +299,80 @@ function pickShape(
   // A mystery's clever moment is its own (page 6), so it is solved another way.
   const styles: readonly SolutionStyle[] =
     recipe.kind === 'mystery' ? recipe.styles.filter((s) => s !== 'clever') : recipe.styles;
-  const shapes = new Set(combos);
+  const had = new Set(combos);
+  // Skeletons this child has ever had: a fresh one is picked while any are left.
+  const hadSkeletons = new Set(combos.map((combo) => combo.split('|')[0]!));
   const draw = () => {
     const premise = drawPremise(recipe, idea, picker);
     const tone = pickTone(recipe, night, picker.random);
-    return { premise, tone, parts: pickParts(recipe, styles, tone, picker, premise) };
+    const skeleton = drawSkeleton(recipe.kind, night, premise, picker, hadSkeletons);
+    return {
+      premise,
+      tone,
+      parts: pickParts(recipe, styles, tone, picker, premise, skeleton, night),
+    };
   };
   let shape = draw();
-  for (let tries = 0; tries < 30 && shapes.has(shape.parts.combo); tries++) shape = draw();
+  for (let tries = 0; tries < 30 && had.has(shape.parts.combo); tries++) shape = draw();
   picker.note(premiseKey(recipe, shape.premise));
   for (const key of shape.parts.keys) picker.note(key);
   return shape;
 }
 
-/** The ten pages: what each says, and where its extra sentences for older readers come from. */
+/**
+ * A story skeleton for this kind of story and this plot: one whose shape and
+ * twist suit the plot's trouble, gentle enough for bedtime at night, that this child has
+ * never had, and whose shape and twist have both rested. Each rule is let go,
+ * least important first, when nothing is left.
+ */
+function drawSkeleton(
+  kind: StoryKind,
+  night: boolean,
+  premise: Premise,
+  picker: Picker,
+  had: ReadonlySet<string>,
+): Skeleton {
+  // At night, only calm twists and shapes that suit a bedtime story. A mystery's twist
+  // comes before its reveal, so it may not name the new friend.
+  const forKind = mixerSkeletons.filter(
+    (s) =>
+      s.shape.kinds.includes(kind) &&
+      (!night || (s.twist.calm && s.shape.kinds.includes('bedtime'))) &&
+      (kind !== 'mystery' || !namesFriend(s.twist)),
+  );
+  const narrowings: ((s: Skeleton) => boolean)[] = [
+    (s) => twistSuits(s.twist, premise.troubles) && shapeSuits(s.shape, premise.troubles),
+    (s) => !had.has(s.id),
+    (s) => !picker.isResting(twistKey(s)),
+    // Some plots suit only a few shapes, so a shape's rest is let go first.
+    (s) => !picker.isResting(shapeKey(s)),
+  ];
+  let pool: readonly Skeleton[] = [];
+  for (let keep = narrowings.length; keep >= 0 && pool.length === 0; keep--) {
+    pool = forKind.filter((s) => narrowings.slice(0, keep).every((test) => test(s)));
+  }
+  return picker.draw(pool, (s) => `skeleton:${s.id}`);
+}
+
+const shapeKey = (s: Skeleton) => `shape:${s.shape.id}`;
+
+/** Whether a twist's page names the new friend. */
+const namesFriend = (twist: Twist) => twist.lines.some((l) => l.core.includes('{friend}'));
+const twistKey = (s: Skeleton) => `twist:${s.twist.id}`;
+
+/**
+ * The ten pages: what each says, and where its extra sentences for older
+ * readers come from. The plot starts the story (pages 2 to 4), the skeleton's
+ * shape carries it on (5, 6), its twist turns it (7), and the shape and the
+ * new friend's quirk close it (9). A mystery turns on page 6 and makes its
+ * discovery on page 7.
+ */
 function planPages({
   recipe,
   premise,
   parts,
   tone,
   night,
-  cast,
   picker,
 }: {
   recipe: Recipe;
@@ -319,44 +380,43 @@ function planPages({
   parts: Parts;
   tone: Tone;
   night: boolean;
-  cast: Cast;
   picker: Picker;
 }): PagePlan[] {
-  const { kind } = recipe;
-  const { random } = picker;
-  const isMystery = kind === 'mystery';
-  // Lines that need something this place doesn't have ("past {place.see}" at a made-up place).
-  const usable = (line: Line) => !needsMissing(line.core, cast);
+  const isMystery = recipe.kind === 'mystery';
+  const { shape, twist } = parts.skeleton;
   const openings = night ? nightOpenings : dayOpenings;
   const opening = pickToned(openings, tone, picker, `${night ? 'night' : 'day'}:opening`);
-  // Page 5: a mystery spends it searching or on a first try (its clever find comes on page 6).
-  const lively = !night && !isMystery && random.chance(0.15);
-  const middle = isMystery
-    ? pickKeyed([...recipe.middles, ...recipe.tries], picker, `${kind}:middle`, usable)
-    : lively
-      ? pickKeyed(wildcards, picker, 'wildcard')
-      : pickKeyed(recipe.middles, picker, `${kind}:middle`, usable);
-
+  // A mystery keeps its new friend hidden until the reveal, so its quirk belongs to the pal.
+  const [slip, payoff] = parts.quirk.lines.map((l) => (isMystery ? quirkOfPal(l) : l));
   return [
     { lines: [opening], extras: ['place', 'smell'] },
     { lines: [premise.trigger], extras: ['sound', 'buddy'] },
     { lines: [premise.grow[0]], extras: ['buddy', 'worry'] },
-    { lines: [premise.grow[1]], extras: ['worry', 'place'] },
-    { lines: [middle], extras: ['place', 'smell'] },
-    {
-      lines: isMystery
-        ? [random.pick(cleverStarts), premise.clever]
-        : [pickKeyed(recipe.tries, picker, `${kind}:try`)],
-      extras: ['buddy', 'worry'],
-    },
-    {
-      lines: isMystery && premise.reveal ? [parts.climax, premise.reveal] : [parts.climax],
-      extras: ['worry'],
-    },
+    { lines: [premise.grow[1], slip!], extras: ['worry', 'place'] },
+    { lines: [shape.pages[0]], extras: ['place', 'smell'] },
+    ...(isMystery && premise.reveal
+      ? [
+          // A mystery's twist comes first, then its clever find and the surprise it uncovers.
+          { lines: twist.lines, extras: ['buddy', 'worry'] },
+          {
+            lines: [picker.random.pick(cleverStarts), premise.clever, premise.reveal],
+            extras: ['worry'],
+          },
+        ]
+      : [
+          { lines: [shape.pages[1]], extras: ['buddy', 'worry'] },
+          { lines: twist.lines, extras: ['worry'] },
+        ]),
     { lines: parts.solution, extras: ['happy'] },
-    { lines: [parts.aftermath], extras: ['food', 'happy'] },
+    { lines: [shape.pages[2], payoff!], extras: ['food', 'happy'] },
     { lines: [parts.ending], extras: ['happy'] },
   ];
+}
+
+/** A quirk line about the pal instead of the new friend. */
+function quirkOfPal(line: Line): Line {
+  const swap = (text: string) => text.replaceAll('{friend}', '{pal}');
+  return { tiny: swap(line.tiny), core: swap(line.core) };
 }
 
 /** The pages (counted from 1) after which the story asks the child a question. */
@@ -420,10 +480,10 @@ function pickTone(recipe: Recipe, night: boolean, random: Random): Tone {
 }
 
 interface Parts {
-  readonly climax: Line;
+  readonly skeleton: Skeleton;
+  readonly quirk: Quirk;
   readonly solution: readonly Line[];
   readonly style: SolutionStyle;
-  readonly aftermath: Line;
   readonly ending: Line;
   readonly combo: string;
   /** What to write down once this shape is kept. */
@@ -431,8 +491,9 @@ interface Parts {
 }
 
 /**
- * A climax, solution, aftermath and ending, preferring ones that are resting
- * least. Nothing is written down: the caller keeps or throws away the shape.
+ * A quirk, solution and ending for the skeleton, preferring ones that are
+ * resting least. The solution follows the twist when it can. Nothing is
+ * written down: the caller keeps or throws away the shape.
  */
 function pickParts(
   recipe: Recipe,
@@ -440,25 +501,34 @@ function pickParts(
   tone: Tone,
   picker: Picker,
   premise: Premise,
+  skeleton: Skeleton,
+  night: boolean,
 ): Parts {
   const { kind } = recipe;
-  const [climax, climaxKey] = drawKeyed(recipe.climaxes, picker, `${kind}:climax`);
-  const style = picker.random.pick(styles);
+  const quirk = picker.draw(night ? quirks.filter((q) => q.calm) : quirks, (q) => `quirk:${q.id}`);
+  const followed = skeleton.twist.styles.filter((s) => styles.includes(s));
+  const style = picker.random.pick(followed.length ? followed : styles);
   const [solutionLine, solutionKey] =
     style === 'clever'
       ? drawKeyed(cleverStarts, picker, 'solution:clever')
       : drawKeyed(solutions[style], picker, `solution:${style}`);
   const solution = style === 'clever' ? [solutionLine, premise.clever] : [solutionLine];
-  const [aftermath, aftermathKey] = drawKeyed(recipe.aftermaths, picker, `${kind}:aftermath`);
   const [ending, endingKey] = drawKeyed(recipe.endings, picker, `${kind}:ending`, fitsTone(tone));
   return {
-    climax,
+    skeleton,
+    quirk,
     solution,
     style,
-    aftermath,
     ending: ending.line,
-    combo: [premiseKey(recipe, premise), climaxKey, solutionKey, endingKey].join('|'),
-    keys: [climaxKey, solutionKey, aftermathKey, endingKey],
+    combo: [skeleton.id, premiseKey(recipe, premise), solutionKey, endingKey].join('|'),
+    keys: [
+      `skeleton:${skeleton.id}`,
+      shapeKey(skeleton),
+      twistKey(skeleton),
+      `quirk:${quirk.id}`,
+      solutionKey,
+      endingKey,
+    ],
   };
 }
 

@@ -355,35 +355,3 @@ export const friendNames: readonly string[] = [
   'Sami',
   'Tumble',
 ];
-
-/** Surprise moments that can happen in any lively story, for page 5 now and then. */
-export const wildcards: readonly Line[] = [
-  line(
-    'Then gravity took a nap!',
-    'And then, out of nowhere, gravity took a nap! Everyone floated up, up, up, laughing, until it woke up again with a yawn.',
-  ),
-  line(
-    'The snow was sugar!',
-    'Then it began to snow. {name} caught a flake on the tongue. Sweet! The snow was sugar!',
-  ),
-  line(
-    'The map was upside down!',
-    '{buddy} looked at the map, then turned it around. “Oh! We had it upside down the whole time!”',
-  ),
-  line(
-    'Everyone talked backwards!',
-    'For one whole minute, everyone could only talk backwards. “Olleh!” said {buddy}. “Olleh!” giggled {name}.',
-  ),
-  line(
-    'The trees started dancing!',
-    'Then the trees started dancing, swishing their branches left and right, just for a moment, before standing still again as if nothing had happened.',
-  ),
-  line(
-    'A cloud sneezed!',
-    'Above them, a little cloud sneezed. ACHOO! Out came a shower of glitter.',
-  ),
-  line(
-    'Their shadows ran ahead!',
-    'Their shadows got so excited that they ran on ahead, waving for everyone to hurry up.',
-  ),
-];

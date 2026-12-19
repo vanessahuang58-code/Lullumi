@@ -7,6 +7,7 @@ import words from '@/words/dictionaryData';
 import type { SchoolGrade } from '@/words/grades';
 
 import { mixStory } from './mixer';
+import { quirks, twists } from './skeletons';
 import { storyText } from './storyText';
 import {
   emptyNotebook,
@@ -248,6 +249,36 @@ describe('the Story mixer', () => {
             ),
         );
         expect(repeats).toEqual([]);
+      }
+    }
+  });
+
+  it('gives a child a new story skeleton every time, and rests its shape and twist', () => {
+    for (const kind of storyKinds) {
+      const stories = childStories(kind, 40);
+      const ids = stories.map((s) => s.entry.combo.split('|')[0]!);
+      expect(new Set(ids).size).toBe(ids.length);
+      // A twist rests for 10 stories. A plot that few shapes suit may bring a shape back
+      // sooner, but only now and then (at most 8 times in 40 stories).
+      let shapeRepeats = 0;
+      for (let i = 0; i < stories.length; i++) {
+        const recent = new Set(stories.slice(Math.max(0, i - 10), i).flatMap(resting));
+        const repeats = resting(stories[i]!).filter((key) => recent.has(key));
+        expect(repeats.filter((key) => key.startsWith('twist:'))).toEqual([]);
+        shapeRepeats += repeats.filter((key) => key.startsWith('shape:')).length;
+      }
+      expect([kind, shapeRepeats <= 8]).toEqual([kind, true]);
+    }
+  });
+
+  it('tells only calm twists and quirks at bedtime', () => {
+    const calm = new Set([
+      ...twists.filter((t) => t.calm).map((t) => `twist:${t.id}`),
+      ...quirks.filter((q) => q.calm).map((q) => `quirk:${q.id}`),
+    ]);
+    for (const story of made.filter((m) => m.story.mood === 'bedtime')) {
+      for (const key of story.entry.keys.filter((k) => /^(twist|quirk):/.test(k))) {
+        expect([key, calm.has(key)]).toEqual([key, true]);
       }
     }
   });

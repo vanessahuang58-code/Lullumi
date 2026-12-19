@@ -1,0 +1,45 @@
+import { describe, expect, it } from '@jest/globals';
+
+import { fitScore, mixerSkeletons, quirks, shapes, skeletons, twists } from './index';
+
+describe('the story skeletons', () => {
+  it('pair every shape with each twist that suits it: over 3,000 skeletons, no two alike', () => {
+    expect(skeletons.length).toBeGreaterThan(3000);
+    expect(new Set(skeletons.map((s) => s.id)).size).toBe(skeletons.length);
+    for (const { shape, twist } of skeletons)
+      expect(fitScore(shape, twist)).toBeGreaterThanOrEqual(2);
+  });
+
+  it('name every shape, twist and quirk once', () => {
+    for (const list of [shapes, twists, quirks]) {
+      const ids = list.map((item) => item.id);
+      expect(new Set(ids).size).toBe(ids.length);
+    }
+  });
+
+  it('give the Story mixer hundreds of skeletons that read well in any plot', () => {
+    expect(mixerSkeletons.length).toBeGreaterThan(500);
+  });
+
+  it('keep a mystery’s new friend hidden: its shape pages before the reveal never name them', () => {
+    for (const shape of shapes.filter((s) => s.anyPlot && s.kinds.includes('mystery'))) {
+      // A mystery reads page 5 and the close of its shape; page 6 is its own clever find.
+      for (const line of [shape.pages[0], shape.pages[2]]) {
+        expect([shape.id, line.core.includes('{friend}')]).toEqual([shape.id, false]);
+      }
+    }
+  });
+
+  it('never name a friend with a possessive, which reads wrong on first meeting', () => {
+    const parts = [
+      ...shapes.flatMap((s) => s.pages),
+      ...twists.flatMap((t) => t.lines),
+      ...quirks.flatMap((q) => q.lines),
+    ];
+    for (const line of parts) {
+      for (const text of [line.tiny, line.core]) {
+        expect(text).not.toMatch(/\{(friend|buddy|pal|helper|thing|toy|ride|instrument)\}['’]s/);
+      }
+    }
+  });
+});
