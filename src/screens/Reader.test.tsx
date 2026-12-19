@@ -78,6 +78,21 @@ describe('Reader', () => {
     );
   });
 
+  it('stays on the cover, kindly, when the name box holds only words that are not kind', async () => {
+    renderReader('collected-clouds');
+    await openAs('stupid');
+    expect(screen.getByTestId('tucked-away')).toBeTruthy();
+    expect(screen.getByRole('button', { name: /Open the book/ })).toBeTruthy();
+
+    fireEvent.change(screen.getByPlaceholderText("Child's name"), {
+      target: { value: 'my dad hits me' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: /Open the book/ }));
+    expect(await screen.findByTestId('worry')).toBeTruthy();
+    expect((screen.getByPlaceholderText("Child's name") as HTMLInputElement).value).toBe('');
+    expect(loadSaved<{ notes: { kind: string }[] }>('safety-notes')?.notes[0]?.kind).toBe('worry');
+  });
+
   it('asks the child by name and opens the next page with the answer', async () => {
     renderReader('collected-clouds');
     await openAs('Arya');

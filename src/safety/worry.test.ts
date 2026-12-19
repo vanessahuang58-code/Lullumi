@@ -19,6 +19,13 @@ describe('findWorry', () => {
       'I wish I was never born',
       'nobody loves me',
       'a dragon who bullies me',
+      'my dad pushed me',
+      'my mom locked me in the closet',
+      'my mom is mean to me',
+      'my dad is hurting my sister',
+      "I don't want to live",
+      'i dont want to be here anymore',
+      'I want to disappear',
     ]) {
       expect(findWorry(text)).toBeDefined();
     }

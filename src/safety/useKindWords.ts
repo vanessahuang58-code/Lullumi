@@ -1,5 +1,5 @@
 import { useController } from '@data-client/react';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useEffectEvent, useRef, useState } from 'react';
 
 import { removeBlocked } from './blockedWords';
 import { noteSafety, type SafetyPlace } from './safetyNotes';
@@ -10,7 +10,7 @@ import { findWorry } from './worry';
  * finished. Long enough for slow, one-finger typing ("ass" on the way to
  * "assemble"), short enough that a blocked word does not linger.
  */
-export const finishedTypingMs = 1500;
+const finishedTypingMs = 1500;
 
 /** What a text box shows, and what the child typed into it, blocked words included. */
 export interface Typed {
@@ -21,8 +21,9 @@ export interface Typed {
 /**
  * The box after the child changes its text to `next`: blocked words taken
  * out of what it shows, and kept in what was heard while the child types on
- * from it, so "kill" then "myself" is still heard as "kill myself". Editing
- * elsewhere starts what was heard again from what the box holds.
+ * from it or takes letters off its end, so "kill" then "myself" is still heard
+ * as "kill myself". Editing elsewhere starts what was heard again from what
+ * the box holds.
  */
 export function typeInto(
   before: Typed,
@@ -30,10 +31,17 @@ export function typeInto(
   { finished }: { readonly finished: boolean },
 ): { readonly typed: Typed; readonly removed: readonly string[] } {
   const cleaned = removeBlocked(next, { finished });
-  const heard = next.startsWith(before.shown)
-    ? before.heard + next.slice(before.shown.length)
-    : next;
-  return { typed: { shown: cleaned.text, heard }, removed: cleaned.removed };
+  return { typed: { shown: cleaned.text, heard: hear(before, next) }, removed: cleaned.removed };
+}
+
+/** What was heard once the box changes from `before.shown` to `next`. */
+function hear(before: Typed, next: string): string {
+  if (next.startsWith(before.shown)) return before.heard + next.slice(before.shown.length);
+  const cut = before.shown.slice(next.length);
+  if (before.shown.startsWith(next) && before.heard.endsWith(cut)) {
+    return before.heard.slice(0, before.heard.length - cut.length);
+  }
+  return next;
 }
 
 /**
@@ -41,7 +49,8 @@ export function typeInto(
  * A finished blocked word vanishes as soon as the child types past it, and the
  * last word once they pause; each time, Lumi says so and the grown-ups area
  * gets a note. With `listen`, words that may mean the child is hurt or sad
- * (src/safety/worry.ts) are noticed too, once the child pauses or `finish`es.
+ * (src/safety/worry.ts) are noticed too, once the child pauses or `finish`es:
+ * the box empties, `worry` says what was heard, and the grown-ups get a note.
  */
 export function useKindWords({
   text,
@@ -76,27 +85,37 @@ export function useKindWords({
     if (removed.length) {
       setTuckedAway(true);
       void ctrl.fetch(noteSafety, { kind: 'words', place, said: typed.heard, words: removed });
-    } else if (!typed.shown.trim()) {
+    } else if (!finished && !typed.shown.trim()) {
+      // The child emptied the box: Lumi's word about it goes too.
       setTuckedAway(false);
     }
-    if (typed.shown !== text) onText(typed.shown);
-    if (finished && listen && worry === undefined) {
-      const found = findWorry(typed.heard);
-      if (found) {
-        setWorry(found);
-        void ctrl.fetch(noteSafety, { kind: 'worry', place, said: typed.heard, words: [found] });
-        return { text: typed.shown, worried: true };
-      }
+    // Typing again after a worry: the kind note has been read.
+    if (!finished && worry !== undefined && typed.shown) setWorry(undefined);
+    const found = finished && listen && worry === undefined ? findWorry(typed.heard) : undefined;
+    if (found) {
+      setWorry(found);
+      void ctrl.fetch(noteSafety, { kind: 'worry', place, said: typed.heard, words: [found] });
+      // Worrying words never stay in the box, or become a story or a name.
+      empty();
+      return { text: '', worried: true };
     }
+    if (typed.shown !== text) onText(typed.shown);
     return { text: typed.shown, worried: worry !== undefined };
+  }
+
+  function empty() {
+    heard.current = '';
+    shown.current = '';
+    onText('');
   }
 
   // The last word waits while it may still grow ("ass" into "assemble"); once
   // the child stops typing for a moment, it is checked too.
+  const paused = useEffectEvent(() => apply(text, true));
   useEffect(() => {
-    const timer = setTimeout(() => apply(text, true), finishedTypingMs);
+    const timer = setTimeout(paused, finishedTypingMs);
     return () => clearTimeout(timer);
-  });
+  }, [text]);
 
   return {
     /** For the box's `onChangeText`. */
@@ -111,11 +130,9 @@ export function useKindWords({
     finish: () => apply(text, true),
     /** Empties the box after a worry, for a fresh idea. */
     startOver: () => {
-      heard.current = '';
-      shown.current = '';
+      empty();
       setWorry(undefined);
       setTuckedAway(false);
-      onText('');
     },
   };
 }

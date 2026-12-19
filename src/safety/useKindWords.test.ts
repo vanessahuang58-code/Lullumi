@@ -24,6 +24,13 @@ describe('typeInto', () => {
     expect(removed).toEqual(['gun']);
   });
 
+  it('keeps a tucked-away word heard when the child takes letters off the end', () => {
+    const before = { shown: 'i want to mysel', heard: 'i want to kill mysel' };
+    expect(typeInto(before, 'i want to mys', { finished: false }).typed.heard).toBe(
+      'i want to kill mys',
+    );
+  });
+
   it('starts hearing again from the box when the child edits earlier words', () => {
     const before = { shown: 'a dragon', heard: 'a stupid dragon' };
     expect(typeInto(before, 'the dragon', { finished: true }).typed.heard).toBe('the dragon');

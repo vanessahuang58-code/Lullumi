@@ -1,11 +1,13 @@
 import { useController, useSuspense } from '@data-client/react';
-import { Button, Card, Heading, Inline, Input, Stack, Text } from '@reactive/silk-native';
+import { Button, Card, Heading, Inline, Input, Stack, Text, Tooltip } from '@reactive/silk-native';
 import { Link, Stack as Screen } from 'expo-router';
 import { Suspense, useState } from 'react';
+import { StyleSheet } from 'react-native';
 
 import {
   clearSafetyNotes,
   getSafetyLog,
+  isUnseen,
   markSafetySeen,
   needsGrownUp,
   unseenNotes,
@@ -54,11 +56,14 @@ export function GrownUps() {
   );
 }
 
-const randomFactor = () => 3 + Math.floor(Math.random() * 7);
+/** A number from `low` to `high`. */
+const randomFrom = (low: number, high: number) =>
+  low + Math.floor(Math.random() * (high - low + 1));
+const newFactors = () => [randomFrom(12, 19), randomFrom(3, 9)] as const;
 
-/** A multiplication only a grown-up answers quickly. */
+/** A two-digit multiplication: a quick sum for a grown-up, past a young child's times tables. */
 function GrownUpQuestion({ onPass }: { readonly onPass: () => void }) {
-  const [[a, b], setFactors] = useState(() => [randomFactor(), randomFactor()] as const);
+  const [[a, b], setFactors] = useState(newFactors);
   const [answer, setAnswer] = useState('');
   const [wrong, setWrong] = useState(false);
 
@@ -66,7 +71,7 @@ function GrownUpQuestion({ onPass }: { readonly onPass: () => void }) {
     if (Number(answer.trim()) === a * b) return onPass();
     setWrong(true);
     setAnswer('');
-    setFactors([randomFactor(), randomFactor()]);
+    setFactors(newFactors());
   }
 
   return (
@@ -103,6 +108,9 @@ const placeLabels: Readonly<Record<SafetyPlace, string>> = {
   name: 'Hero’s name',
 };
 
+const aboutNotes =
+  'Lumi notes when your child types something worrying, or tries words that aren’t for stories. Notes stay on this device.';
+
 const when = new Intl.DateTimeFormat(undefined, { dateStyle: 'medium', timeStyle: 'short' });
 
 /** What the story maker noticed, newest first, and what a grown-up can do about it. */
@@ -114,15 +122,14 @@ function SafetyNotes() {
 
   return (
     <Stack gap="4">
-      <Stack gap="2">
-        <Heading level="2" size="md">
-          Safety notes
-        </Heading>
-        <Text role="body" tone="secondary">
-          Lumi notes when your child types something worrying, or tries words that aren’t for
-          stories. Notes stay on this device.
-        </Text>
-      </Stack>
+      <Tooltip.Root>
+        <Tooltip.Trigger accessibilityHint={aboutNotes} style={styles.trigger}>
+          <Heading level="2" size="md">
+            Safety notes ⓘ
+          </Heading>
+        </Tooltip.Trigger>
+        <Tooltip.Content>{aboutNotes}</Tooltip.Content>
+      </Tooltip.Root>
 
       {needsGrownUp(log) ? (
         <Card padding="4" radius="lg" testID="needs-look">
@@ -147,7 +154,7 @@ function SafetyNotes() {
       ) : (
         <Stack gap="3">
           {log.notes.map((note, i) => (
-            <NoteCard key={`${note.at}-${i}`} note={note} isNew={note.at > log.seenAt} />
+            <NoteCard key={`${note.at}-${i}`} note={note} isNew={isUnseen(note, log)} />
           ))}
         </Stack>
       )}
@@ -194,3 +201,5 @@ function NoteCard({ note, isNew }: { readonly note: SafetyNote; readonly isNew: 
     </Card>
   );
 }
+
+const styles = StyleSheet.create({ trigger: { alignSelf: 'flex-start' } });

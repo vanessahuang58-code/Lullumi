@@ -120,18 +120,15 @@ export function Home() {
   );
 }
 
-const grownUps = '🔒 For grown-ups';
-
 /**
  * The way into the grown-ups area. A quiet dot asks for a look when the story
  * maker has left notes that need one; saved notes are only read once the page runs.
  */
 function GrownUpsLink() {
   const hydrated = useHydrated();
-  const plain = <GrownUpsButton label={grownUps} />;
-  if (!hydrated) return plain;
+  if (!hydrated) return <GrownUpsButton />;
   return (
-    <Suspense fallback={plain}>
+    <Suspense fallback={<GrownUpsButton />}>
       <GrownUpsAlert />
     </Suspense>
   );
@@ -139,24 +136,19 @@ function GrownUpsLink() {
 
 function GrownUpsAlert() {
   const log = useSuspense(getSafetyLog);
-  return needsGrownUp(log) ? (
-    <GrownUpsButton label={`${grownUps} ●`} a11yLabel="For grown-ups: new notes to read" />
-  ) : (
-    <GrownUpsButton label={grownUps} />
-  );
+  return <GrownUpsButton alert={needsGrownUp(log)} />;
 }
 
-function GrownUpsButton({
-  label,
-  a11yLabel,
-}: {
-  readonly label: string;
-  readonly a11yLabel?: string;
-}) {
+function GrownUpsButton({ alert = false }: { readonly alert?: boolean }) {
   return (
     <Link href="/grown-ups" asChild>
-      <Button variant="ghost" tone="neutral" size="sm" accessibilityLabel={a11yLabel}>
-        {label}
+      <Button
+        variant="ghost"
+        tone="neutral"
+        size="sm"
+        accessibilityLabel={alert ? 'For grown-ups: new notes to read' : undefined}
+      >
+        {alert ? '🔒 For grown-ups ●' : '🔒 For grown-ups'}
       </Button>
     </Link>
   );

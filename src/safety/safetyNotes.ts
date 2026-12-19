@@ -3,14 +3,15 @@ import { Endpoint, Entity } from '@data-client/endpoint';
 import { loadSaved, save } from '@/storage/device';
 
 /** Where the child typed it. */
-export const safetyPlaces = ['idea', 'name'] as const;
+const safetyPlaces = ['idea', 'name'] as const;
 export type SafetyPlace = (typeof safetyPlaces)[number];
 
 /**
  * `worry`: words that may mean the child is hurt, scared or sad (src/safety/worry.ts).
  * `words`: a try at a word that isn't for stories, which Lumi tucked away.
  */
-export type SafetyNoteKind = 'worry' | 'words';
+const safetyNoteKinds = ['worry', 'words'] as const;
+export type SafetyNoteKind = (typeof safetyNoteKinds)[number];
 
 /** Something a grown-up may want to know about, kept on this device only. */
 export interface SafetyNote {
@@ -29,8 +30,11 @@ export interface SafetyNote {
  * look. One try can be a curious child testing; several in a row is a pattern.
  */
 export const triesBeforeAlert = 3;
-/** Notes a device keeps, newest first; the oldest are let go of. */
-export const keptNotes = 100;
+/**
+ * Tries at blocked words a device keeps, newest first; older ones are let go
+ * of. Worry notes are always kept until a grown-up clears them.
+ */
+const keptTries = 100;
 /** The longest `said` kept, as long as the longest idea the story maker takes. */
 const longestSaid = 200;
 
@@ -55,7 +59,7 @@ export class SafetyLog extends Entity {
 function isNote(note: Partial<SafetyNote> | null): note is SafetyNote {
   return (
     typeof note?.at === 'number' &&
-    (note.kind === 'worry' || note.kind === 'words') &&
+    safetyNoteKinds.includes(note.kind as SafetyNoteKind) &&
     safetyPlaces.includes(note.place as SafetyPlace) &&
     typeof note.said === 'string' &&
     Array.isArray(note.words)
@@ -66,16 +70,17 @@ type SafetyLogValues = Pick<SafetyLog, 'notes' | 'seenAt'>;
 
 const logName = 'safety-notes';
 
-function savedLog(): SafetyLogValues {
-  return SafetyLog.process({ ...loadSaved<SafetyLogValues>(logName) }) as SafetyLogValues;
+/** The saved log, with what this version can't read dropped. */
+function savedLog() {
+  return SafetyLog.process({ ...loadSaved<SafetyLogValues>(logName) });
 }
 
 function saveLog(log: SafetyLogValues) {
-  save(logName, log);
+  save(logName, { notes: log.notes, seenAt: log.seenAt });
   return { id: 'safety', ...log };
 }
 
-export const getSafetyLog = new Endpoint(async () => ({ id: 'safety', ...savedLog() }), {
+export const getSafetyLog = new Endpoint(async () => savedLog(), {
   schema: SafetyLog,
   name: 'getSafetyLog',
 });
@@ -83,16 +88,18 @@ export const getSafetyLog = new Endpoint(async () => ({ id: 'safety', ...savedLo
 /** Adds a note for the grown-ups. */
 export const noteSafety = new Endpoint(
   async (note: Omit<SafetyNote, 'at'>) => {
-    const log = savedLog();
+    const { notes = [], seenAt = 0 } = savedLog();
     const added = { ...note, said: note.said.trim().slice(0, longestSaid), at: Date.now() };
-    return saveLog({ ...log, notes: [added, ...log.notes].slice(0, keptNotes) });
+    let tries = 0;
+    const kept = [added, ...notes].filter((n) => n.kind === 'worry' || ++tries <= keptTries);
+    return saveLog({ seenAt, notes: kept });
   },
   { schema: SafetyLog, name: 'noteSafety', sideEffect: true },
 );
 
 /** A grown-up has read the notes: the home page stops asking for a look. */
 export const markSafetySeen = new Endpoint(
-  async () => saveLog({ ...savedLog(), seenAt: Date.now() }),
+  async () => saveLog({ notes: savedLog().notes ?? [], seenAt: Date.now() }),
   { schema: SafetyLog, name: 'markSafetySeen', sideEffect: true },
 );
 
@@ -101,9 +108,14 @@ export const clearSafetyNotes = new Endpoint(
   { schema: SafetyLog, name: 'clearSafetyNotes', sideEffect: true },
 );
 
+/** Whether a note came after a grown-up last marked the notes as seen. */
+export function isUnseen(note: SafetyNote, log: Pick<SafetyLog, 'seenAt'>): boolean {
+  return note.at > log.seenAt;
+}
+
 /** Notes a grown-up hasn't marked as seen. */
 export function unseenNotes(log: SafetyLogValues): readonly SafetyNote[] {
-  return log.notes.filter((note) => note.at > log.seenAt);
+  return log.notes.filter((note) => isUnseen(note, log));
 }
 
 /**

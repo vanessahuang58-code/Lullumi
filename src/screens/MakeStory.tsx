@@ -23,6 +23,7 @@ import { StyleSheet, View } from 'react-native';
 import { BookReader } from '@/reader/BookReader';
 import type { Book } from '@/reader/books';
 import { getReaderSettings } from '@/reader/settings';
+import { tellAGrownUp, TuckedAway } from '@/safety/KindNotes';
 import { useKindWords } from '@/safety/useKindWords';
 import {
   getMadeStory,
@@ -131,20 +132,23 @@ function IdeaForm() {
     }, []),
   );
 
-  async function make({ cozy = false }: { readonly cozy?: boolean } = {}) {
-    // A worrying idea never becomes a story: the cozy story offered after one starts from no idea.
-    let kindIdea = '';
-    if (cozy) kindWords.startOver();
-    else {
-      const checked = kindWords.finish();
-      if (checked.worried) return;
-      kindIdea = checked.text;
-    }
-    const storyKind = cozy ? 'bedtime' : kind;
+  /** Checks the idea and makes a story from it, unless it worried Lumi. */
+  function make() {
+    const checked = kindWords.finish();
+    if (!checked.worried) void makeFrom(checked.text, kind);
+  }
+
+  /** After a worry: a calm bedtime story from no idea, so nothing the child typed is in it. */
+  function makeCozy() {
+    kindWords.startOver();
+    void makeFrom('', 'bedtime');
+  }
+
+  async function makeFrom(storyIdea: string, storyKind: StoryKind | undefined) {
     setStatus('making');
     try {
       const made: MadeStory = await ctrl.fetch(makeStory, {
-        idea: kindIdea,
+        idea: storyIdea,
         ...(storyKind && { kind: storyKind }),
         mood: storyKind === 'bedtime' ? 'bedtime' : 'daytime',
         // Words the child is reading now: the parent's easier or harder setting counts.
@@ -165,26 +169,19 @@ function IdeaForm() {
 
   if (kindWords.worry !== undefined && !making) {
     return (
-      <Page>
+      <>
         <Screen.Screen options={{ title: 'Make a story' }} />
-        <Stack gap="4" align="center" testID="worry">
-          <Heading level="1" size="lg">
-            💛 Lumi is listening
-          </Heading>
-          <Text role="body">
-            That sounds really important. If someone is hurting you, or you feel sad or scared,
-            please tell a grown-up you trust, like a parent or a teacher. You are not in trouble.
-          </Text>
-          <Inline gap="3" justify="center" wrap="wrap">
-            <Button tone="accent" size="lg" onPress={() => void make({ cozy: true })}>
+        <Notice heading="💛 Lumi is listening" text={tellAGrownUp}>
+          <Inline gap="3" justify="center" wrap="wrap" testID="worry">
+            <Button tone="accent" size="lg" onPress={makeCozy}>
               🌙 Make a cozy story
             </Button>
             <Button tone="accent" variant="soft" size="lg" onPress={kindWords.startOver}>
               ✏️ New idea
             </Button>
           </Inline>
-        </Stack>
-      </Page>
+        </Notice>
+      </>
     );
   }
 
@@ -210,11 +207,7 @@ function IdeaForm() {
             maxLength={200}
             multiline
           />
-          {kindWords.tuckedAway ? (
-            <Text role="bodySm" tone="secondary" testID="tucked-away">
-              🦊 Lumi tucked away a word that isn’t for stories.
-            </Text>
-          ) : null}
+          {kindWords.tuckedAway ? <TuckedAway /> : null}
         </Stack>
 
         <Stack gap="2">
@@ -257,7 +250,7 @@ function IdeaForm() {
         </Stack>
 
         <Inline gap="3" align="center" wrap="wrap">
-          <Button tone="accent" size="lg" disabled={making} onPress={() => void make()}>
+          <Button tone="accent" size="lg" disabled={making} onPress={make}>
             {making ? '🪄 Mixing…' : '🪄 Make my story'}
           </Button>
           {making ? <Spinner size="sm" /> : null}

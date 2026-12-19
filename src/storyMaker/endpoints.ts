@@ -2,6 +2,7 @@ import { Endpoint, Entity } from '@data-client/endpoint';
 
 import type { StarterStory } from '@/stories/starter/types';
 import { bookmarkName } from '@/reader/settings';
+import { findWorry } from '@/safety/worry';
 import { forget, loadSaved, save } from '@/storage/device';
 
 import type { Habitat } from './ingredients';
@@ -119,8 +120,10 @@ function newStoryId(): string {
  */
 async function makeSafely(input: MakeStoryInput): Promise<MadeStoryValues> {
   const notebook = savedNotebook();
+  // The screen answers a worrying idea with a kind note; should one get here, no story tells it.
+  const idea = findWorry(input.idea) ? '' : input.idea;
   for (let i = 0; i < safeTries; i++) {
-    const made = await storyMaker.make({ ...input, notebook });
+    const made = await storyMaker.make({ ...input, idea, notebook });
     if (!blockedIn(made.story).length) return made;
   }
   throw new Error('Could not make a story with only kind words');

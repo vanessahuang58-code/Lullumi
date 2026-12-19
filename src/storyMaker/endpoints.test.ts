@@ -36,6 +36,14 @@ describe('makeStory', () => {
     make.mockRestore();
   });
 
+  it('never makes a story from a worrying idea, even if a screen lets one through', async () => {
+    const make = jest.spyOn(storyMaker, 'make');
+    make.mockResolvedValue(madeWith('The kite', 1));
+    await makeStory({ ...input, idea: 'my dad hits me' });
+    expect(make.mock.calls[0]![0]).toMatchObject({ idea: '' });
+    make.mockRestore();
+  });
+
   it('keeps the newest stories and lets go of the oldest, so storage never fills', async () => {
     const make = jest.spyOn(storyMaker, 'make');
     make.mockImplementation(async () => madeWith('The kite', 1));

@@ -16,7 +16,7 @@ import { Link } from 'expo-router';
 import { useState } from 'react';
 import { StyleSheet } from 'react-native';
 
-import { removeBlocked } from '@/safety/blockedWords';
+import { tellAGrownUp, TuckedAway } from '@/safety/KindNotes';
 import { useKindWords } from '@/safety/useKindWords';
 import { storyPages, storyVersion, stretchAvailable, withName } from '@/stories/starter/reading';
 import { themes } from '@/theme/themes';
@@ -64,16 +64,15 @@ function BookFlow({ book, night }: { readonly book: Book; readonly night: boolea
   });
   const [place, setPlace] = useState<Place>({ at: 'cover' });
   const [progress, setProgress] = useState<Progress>({ picks: [], keptGoing: false });
-  // Tapping Open right after typing can beat the name box's own check.
-  const name = removeBlocked(hero.name).text.trim();
 
   const steps = bookSteps(story);
   // A place saved before the book changed shape may no longer exist: start over then.
   const resumeAt = bookmark.step < steps.length - 1 ? bookmark.step : 0;
   const restAt = steps.findIndex((step) => step.kind === 'rest');
 
-  function open(from: number, picks: readonly number[]) {
-    void ctrl.fetch(saveReaderSettings, { ...hero, name });
+  /** Opens the book as `heroName`, the name box's text with any blocked words out. */
+  function open(heroName: string, from: number, picks: readonly number[]) {
+    void ctrl.fetch(saveReaderSettings, { ...hero, name: heroName.trim() });
     setProgress({ picks, keptGoing: restAt >= 0 && from > restAt });
     setPlace({ at: 'step', step: from });
   }
@@ -110,11 +109,13 @@ function BookFlow({ book, night }: { readonly book: Book; readonly night: boolea
         hero={hero}
         onHeroChange={setHero}
         resumeAt={resumeAt}
-        onOpen={() => open(0, [])}
-        onResume={() => open(resumeAt, bookmark.picks)}
+        onOpen={(heroName) => open(heroName, 0, [])}
+        onResume={(heroName) => open(heroName, resumeAt, bookmark.picks)}
       />
     );
   }
+
+  const name = hero.name.trim();
 
   if (place.at === 'saved') {
     return (
@@ -249,8 +250,9 @@ function Cover({
   readonly onHeroChange: (hero: ReaderSettingsValues) => void;
   /** The step a bookmark saved, or 0 for none. */
   readonly resumeAt: number;
-  readonly onOpen: () => void;
-  readonly onResume: () => void;
+  /** With the hero's name, checked for blocked words. */
+  readonly onOpen: (heroName: string) => void;
+  readonly onResume: (heroName: string) => void;
 }) {
   const { story } = book;
   const ready = hero.name.trim().length > 0;
@@ -258,7 +260,14 @@ function Cover({
     text: hero.name,
     onText: (name) => onHeroChange({ ...hero, name }),
     place: 'name',
+    listen: true,
   });
+
+  /** Opens the book once the name is checked, if a kind name is left. */
+  function whenNamed(open: (heroName: string) => void) {
+    const checked = kindWords.finish();
+    if (!checked.worried && checked.text.trim()) open(checked.text);
+  }
   return (
     <Page>
       <Stack gap="5">
@@ -296,11 +305,12 @@ function Cover({
             autoComplete="off"
             maxLength={24}
           />
-          {kindWords.tuckedAway ? (
-            <Text role="bodySm" tone="secondary" testID="tucked-away">
-              🦊 Lumi tucked away a word that isn’t for stories.
+          {kindWords.worry === undefined ? null : (
+            <Text role="body" testID="worry">
+              💛 {tellAGrownUp}
             </Text>
-          ) : null}
+          )}
+          {kindWords.tuckedAway ? <TuckedAway /> : null}
         </Stack>
 
         <Choices
@@ -328,15 +338,7 @@ function Cover({
 
         <Inline gap="3" wrap="wrap">
           {resumeAt > 0 ? (
-            <Button
-              tone="accent"
-              size="lg"
-              disabled={!ready}
-              onPress={() => {
-                kindWords.finish();
-                onResume();
-              }}
-            >
+            <Button tone="accent" size="lg" disabled={!ready} onPress={() => whenNamed(onResume)}>
               🔖 Keep reading
             </Button>
           ) : null}
@@ -345,10 +347,7 @@ function Cover({
             variant={resumeAt > 0 ? 'soft' : 'solid'}
             size="lg"
             disabled={!ready}
-            onPress={() => {
-              kindWords.finish();
-              onOpen();
-            }}
+            onPress={() => whenNamed(onOpen)}
           >
             {resumeAt > 0 ? '↺ Start over' : '📖 Open the book'}
           </Button>

@@ -1,6 +1,8 @@
 import { describe, expect, it } from '@jest/globals';
 
-import { needsGrownUp, triesBeforeAlert, type SafetyNote } from './safetyNotes';
+import { forget } from '@/storage/device';
+
+import { needsGrownUp, noteSafety, triesBeforeAlert, type SafetyNote } from './safetyNotes';
 
 const note = (kind: SafetyNote['kind'], at: number): SafetyNote => ({
   at,
@@ -25,5 +27,18 @@ describe('needsGrownUp', () => {
     expect(needsGrownUp({ notes: [note('worry', 5)], seenAt: 10 })).toBe(false);
     const tries = [note('words', 11), note('words', 9), note('words', 8)];
     expect(needsGrownUp({ notes: tries, seenAt: 10 })).toBe(false);
+  });
+});
+
+describe('noteSafety', () => {
+  it('lets go of old tries at blocked words, but keeps every worry note', async () => {
+    forget('safety-notes');
+    await noteSafety({ kind: 'worry', place: 'idea', said: 'my dad hits me', words: ['hits me'] });
+    let log = await noteSafety({ kind: 'words', place: 'idea', said: 'gun', words: ['gun'] });
+    for (let i = 0; i < 120; i++) {
+      log = await noteSafety({ kind: 'words', place: 'idea', said: 'gun', words: ['gun'] });
+    }
+    expect(log.notes.filter((n) => n.kind === 'words')).toHaveLength(100);
+    expect(log.notes.at(-1)).toMatchObject({ kind: 'worry' });
   });
 });

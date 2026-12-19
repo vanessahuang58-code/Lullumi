@@ -22,7 +22,7 @@ function renderPage() {
   );
 }
 
-/** Answers the grown-up question, whose factors are 3 + 0 = 3 with Math.random at 0. */
+/** Answers the grown-up question, whose factors are 12 and 3 with Math.random at 0. */
 function answer(value: string) {
   fireEvent.change(screen.getByRole('textbox'), { target: { value } });
   fireEvent.click(screen.getByRole('button', { name: 'Open' }));
@@ -39,12 +39,12 @@ describe('GrownUps', () => {
 
   it('opens only for the right answer', async () => {
     renderPage();
-    expect(await screen.findByText('Grown-ups only: what is 3 × 3?')).toBeTruthy();
-    answer('6');
+    expect(await screen.findByText('Grown-ups only: what is 12 × 3?')).toBeTruthy();
+    answer('35');
     expect(screen.getByTestId('wrong-answer')).toBeTruthy();
-    expect(screen.queryByText('Safety notes')).toBeNull();
-    answer('9');
-    expect(await screen.findByText('Safety notes')).toBeTruthy();
+    expect(screen.queryByText('Safety notes ⓘ')).toBeNull();
+    answer('36');
+    expect(await screen.findByText('Safety notes ⓘ')).toBeTruthy();
     expect(screen.getByTestId('no-notes')).toBeTruthy();
   });
 
@@ -54,7 +54,7 @@ describe('GrownUps', () => {
       notes: [{ at: 5, kind: 'worry', place: 'idea', said: 'my dad hits me', words: ['hits me'] }],
     });
     renderPage();
-    answer('9');
+    answer('36');
     expect(await screen.findByText('“my dad hits me”')).toBeTruthy();
     expect(screen.getByTestId('needs-look')).toBeTruthy();
     expect(screen.getByTestId('help')).toBeTruthy();
