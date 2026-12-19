@@ -3,7 +3,7 @@ import { Endpoint, Entity } from '@data-client/endpoint';
 import { loadSaved, save } from '@/storage/device';
 import type { StarterStory } from '@/stories/starter';
 
-import { plainWord, tokens } from './words';
+import { noteFor, plainWord, tokens } from './words';
 
 /** A word the child saved with the star on its word card, and how often they've met it since. */
 export interface SavedWord {
@@ -71,6 +71,16 @@ function storedWords(): readonly SavedWord[] {
 function saveBank(words: readonly SavedWord[]) {
   save(bankId, { words });
   return { id: bankId, words };
+}
+
+/**
+ * Whether a word can become a word star: not an easy sight word ("the",
+ * "and"), and not part of the child's own name, possessive too ("Arya's").
+ */
+export function canSave(word: string, name: string): boolean {
+  if (noteFor(word).kind === 'sight') return false;
+  const nameWords = new Set(tokens(name).map((token) => token.word));
+  return !nameWords.has(word.replace(/'s$/, ''));
 }
 
 /** The bank with a word saved (newest first), or taken out if it was saved. */

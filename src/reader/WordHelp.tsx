@@ -19,7 +19,7 @@ export function PageWords({
 }: {
   readonly text: string;
   /** Opens a word's card; leave out when word help is off. */
-  readonly onWord: ((word: string) => void) | undefined;
+  readonly onWord: ((word: string, printed: string) => void) | undefined;
   readonly markNewWords: boolean;
   /** The child's word stars, shown with a little star so they stand out. */
   readonly saved?: ReadonlySet<string> | undefined;
@@ -56,7 +56,7 @@ export function PageWords({
               {...(press && {
                 accessibilityRole: 'button' as const,
                 accessibilityLabel: `Hear the word ${token.word}`,
-                onPress: () => onWord(token.word),
+                onPress: () => onWord(token.word, token.text),
               })}
             >
               {token.text}
@@ -76,6 +76,7 @@ export function PageWords({
 export function WordCard({
   word,
   saved,
+  canSave,
   onToggleSave,
   onClose,
 }: {
@@ -83,8 +84,9 @@ export function WordCard({
   readonly word: string;
   /** Whether the word is in the child's word stars. */
   readonly saved: boolean;
-  /** Saves or unsaves the word; leave out for a word that can't be saved. */
-  readonly onToggleSave: (() => void) | undefined;
+  /** Whether the word may be saved; a saved word can always be taken out. */
+  readonly canSave: boolean;
+  readonly onToggleSave: () => void;
   readonly onClose: () => void;
 }) {
   const parts = soundParts(word);
@@ -133,8 +135,7 @@ export function WordCard({
           ) : note.kind === 'sight' ? (
             <Text role="body">👀 A word we see a lot. Look at it, then say it!</Text>
           ) : null}
-          {/* Easy words children know by sight ("the", "and") aren't saved. */}
-          {note.kind === 'sight' || !onToggleSave ? null : (
+          {canSave || saved ? (
             <Button
               tone="accent"
               variant={saved ? 'solid' : 'outline'}
@@ -147,7 +148,7 @@ export function WordCard({
             >
               {saved ? '⭐ In my word stars!' : '☆ Save to my word stars'}
             </Button>
-          )}
+          ) : null}
         </Stack>
       </Dialog.Content>
     </Dialog.Root>

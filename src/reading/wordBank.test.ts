@@ -4,6 +4,7 @@ import collectedClouds from '@/stories/starter/collected-clouds';
 import nightTheStarsFellDown from '@/stories/starter/night-the-stars-fell-down';
 
 import {
+  canSave,
   getWordBank,
   meetSavedWords,
   meetWords,
@@ -86,5 +87,14 @@ describe('saving word stars', () => {
     await meetSavedWords('The sun rose.');
     expect(write).not.toHaveBeenCalled();
     write.mockRestore();
+  });
+});
+
+describe('canSave', () => {
+  it('saves story words but not sight words or any part of the child’s name', () => {
+    expect(canSave('lantern', 'Mary Ann')).toBe(true);
+    expect(canSave('the', 'Mary Ann')).toBe(false);
+    expect(canSave('mary', 'Mary Ann')).toBe(false);
+    expect(canSave("ann's", 'Mary Ann')).toBe(false);
   });
 });
