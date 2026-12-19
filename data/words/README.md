@@ -86,7 +86,10 @@ python3 scripts/words/build_grade_words.py --scowl scowl/package --bad en
   loads it only when a story is made, since it is about 2 MB.
 - `src/safety/blockedWordsData.ts`: the blocked words (every form the dictionary has), blocked
   phrases, and the word parts and starts that block a word, using the same rules as
-  `grade-words.tsv`. No story, idea or ingredient may use them.
+  `grade-words.tsv`. No story, idea or ingredient may use them. The hero name box is checked more
+  gently (`isBlockedInName` in `src/safety/blockedWords.ts`): whole blocked words, and the rudest
+  word starts when a rude ending follows (Shitface, but not Shital or Porntip), and never a first
+  name that is also a blocked word (Fanny, Virginia, Gunner), listed by hand there.
 
 To build them again, after changing a hand list or `grade-words.tsv`:
 

@@ -1,0 +1,90 @@
+import { DataProvider } from '@data-client/react';
+import { beforeEach, describe, expect, it, jest } from '@jest/globals';
+import { act, fireEvent, render, screen } from '@testing-library/react';
+
+import { forget, loadSaved } from '@/storage/device';
+import { ThemeRoot } from '@/theme/ThemeRoot';
+
+import { MakeStory } from './MakeStory';
+
+const mockPush = jest.fn();
+
+jest.mock('expo-router', () => ({
+  ...jest.requireActual<object>('expo-router'),
+  useLocalSearchParams: () => ({}),
+  useRouter: () => ({ push: mockPush }),
+  useFocusEffect: () => {},
+  // The page title needs the app's navigator, which this test leaves out.
+  Stack: { Screen: () => null },
+}));
+
+jest.mock('@/storyMaker/endpoints', () => {
+  const actual = jest.requireActual<object>('@/storyMaker/endpoints');
+  return { ...actual, getStoryMakerReady: () => {} };
+});
+
+interface Saved {
+  readonly notes: readonly { readonly kind: string; readonly said: string }[];
+}
+const notes = () => loadSaved<Saved>('safety-notes')?.notes ?? [];
+
+async function renderForm() {
+  render(
+    <DataProvider>
+      <ThemeRoot>
+        <MakeStory />
+      </ThemeRoot>
+    </DataProvider>,
+  );
+  return screen.findByPlaceholderText(/A dragon named Sparkle/);
+}
+
+describe('MakeStory safety', () => {
+  beforeEach(() => {
+    forget('safety-notes');
+    mockPush.mockClear();
+  });
+
+  it('tucks away a blocked word and leaves a note for the grown-ups', async () => {
+    const box = await renderForm();
+    fireEvent.change(box, { target: { value: 'a dragon with a gun ' } });
+    expect((box as HTMLTextAreaElement).value).toBe('a dragon with a ');
+    expect(screen.getByTestId('tucked-away')).toBeTruthy();
+    await act(async () => {});
+    expect(notes()).toEqual([
+      expect.objectContaining({ kind: 'words', said: 'a dragon with a gun' }),
+    ]);
+  });
+
+  it('answers a worrying idea kindly instead of making a story from it', async () => {
+    const box = await renderForm();
+    fireEvent.change(box, { target: { value: 'my dad hits me' } });
+    fireEvent.click(screen.getByRole('button', { name: /Make my story/ }));
+    expect(await screen.findByText(/please tell a grown-up you trust/)).toBeTruthy();
+    expect(mockPush).not.toHaveBeenCalled();
+    expect(notes()).toEqual([expect.objectContaining({ kind: 'worry', said: 'my dad hits me' })]);
+
+    fireEvent.click(screen.getByRole('button', { name: /New idea/ }));
+    const fresh = await screen.findByPlaceholderText(/A dragon named Sparkle/);
+    expect((fresh as HTMLTextAreaElement).value).toBe('');
+  });
+
+  it('hears a worry once the child pauses, even with a blocked word in it', async () => {
+    jest.useFakeTimers();
+    try {
+      const box = await renderForm();
+      for (const text of ['i want to kill ', 'i want to myself']) {
+        fireEvent.change(box, { target: { value: text } });
+      }
+      await act(async () => {
+        jest.advanceTimersByTime(2000);
+      });
+      expect(screen.getByTestId('worry')).toBeTruthy();
+      expect(notes()[0]).toEqual(
+        expect.objectContaining({ kind: 'worry', said: 'i want to kill myself' }),
+      );
+    } finally {
+      jest.useRealTimers();
+    }
+  });
+});

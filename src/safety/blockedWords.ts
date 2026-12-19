@@ -39,6 +39,62 @@ export function isBlockedWord(word: string): boolean {
   );
 }
 
+/**
+ * First names on the name lists (data/words/names/) that are also blocked
+ * words. A child's own name is never taken out of the name box.
+ */
+const namesOnTheList: ReadonlySet<string> = new Set(
+  'brandy dick dickie dicky fanny gun gunner gypsy hymie lolita mick virginia'.split(' '),
+);
+
+/** The rudest starts of a word ("Shitface", "Fuckwit"). */
+const rudeNameStarts = [
+  'fuck',
+  'shit',
+  'cunt',
+  'bitch',
+  'whore',
+  'cocksuck',
+  'dickhead',
+  'nigg',
+  'slut',
+  'pussy',
+  'porn',
+  'asshole',
+  'wank',
+  'twat',
+];
+
+/**
+ * What follows a rude start in a made-up rude name ("shit" + "face"), or
+ * nothing at all. Real names that begin the same way go on
+ * with something else (Shital, Porntip).
+ */
+const rudeNameEnds: ReadonlySet<string> = new Set([
+  '',
+  ...(
+    's es y ie ies ty er ers ed ing in a ah as o off u you ya yu yourself head heads face faces faced bag bags ' +
+    'hole holes wit wits stain stains star stars stick sticks lord nut nuts ' +
+    'pants brain brains breath eater kicker load hat cake show storm tard ' +
+    'bucket ball balls bird boy girl man men kid lick licker monster muncher'
+  ).split(' '),
+]);
+
+/**
+ * Whether a word in a name must go: a whole blocked word that isn't also a
+ * first name, or one of the rudest words with a made-up ending. Rude parts
+ * inside a word are not looked for, so names such as Harshit or Analise stay.
+ */
+function isBlockedInName(word: string): boolean {
+  if (namesOnTheList.has(word)) return false;
+  if (blocked.has(word)) return true;
+  return rudeNameStarts.some(
+    (start) =>
+      word.startsWith(start) &&
+      (rudeNameEnds.has(word.slice(start.length)) || blocked.has(word.slice(start.length))),
+  );
+}
+
 interface Word {
   readonly text: string;
   readonly lower: string;
@@ -59,10 +115,13 @@ function wordsOf(text: string): Word[] {
  * The blocked words and phrases in a list of words, as [first, last] word
  * indexes. A phrase is caught however its words are joined ("blue-waffle").
  */
-function blockedRuns(words: readonly Word[]): (readonly [number, number])[] {
+function blockedRuns(
+  words: readonly Word[],
+  isBlocked: (word: string) => boolean = isBlockedWord,
+): (readonly [number, number])[] {
   const runs: (readonly [number, number])[] = [];
   words.forEach((word, i) => {
-    if (isBlockedWord(word.lower)) runs.push([i, i]);
+    if (isBlocked(word.lower)) runs.push([i, i]);
     // Words with nothing between them, read as one ("2g1c").
     let glued = word.lower;
     for (
@@ -71,7 +130,7 @@ function blockedRuns(words: readonly Word[]): (readonly [number, number])[] {
       j++
     ) {
       glued += words[j]!.lower;
-      if (isBlockedWord(glued)) runs.push([i, j]);
+      if (isBlocked(glued)) runs.push([i, j]);
     }
     for (const phrase of phrasesByFirst.get(word.lower) ?? []) {
       if (phrase.every((part, j) => words[i + j]?.lower === part)) {
@@ -105,12 +164,22 @@ function runText(
  */
 export function removeBlocked(
   text: string,
-  { finished = true }: { readonly finished?: boolean } = {},
+  {
+    finished = true,
+    name = false,
+  }: {
+    readonly finished?: boolean;
+    /** The text is a name: see `isBlockedInName`; blocked phrases still go too. */
+    readonly name?: boolean;
+  } = {},
 ): { readonly text: string; readonly removed: readonly string[] } {
   const words = wordsOf(text);
   // The word under the cursor may still grow ("gu" becoming "gum").
   const typing = !finished && words.length > 0 && words[words.length - 1]!.end === text.length;
-  const runs = blockedRuns(typing ? words.slice(0, -1) : words);
+  const runs = blockedRuns(
+    typing ? words.slice(0, -1) : words,
+    name ? isBlockedInName : isBlockedWord,
+  );
   if (runs.length === 0) return { text, removed: [] };
   // Join overlapping cuts (a blocked word inside a blocked phrase), then cut from the end.
   const cuts: [number, number][] = [];

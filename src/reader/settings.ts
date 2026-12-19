@@ -7,6 +7,7 @@ import {
   type AgeGroup,
   type ReadingLevel,
 } from '@/stories/starter/types';
+import { removeBlocked } from '@/safety/blockedWords';
 import { loadSaved, save } from '@/storage/device';
 import { schoolGrades, wordStretches, type SchoolGrade, type WordStretch } from '@/words/grades';
 
@@ -37,7 +38,9 @@ export class ReaderSettings extends Entity {
       wordStretches.includes(words) && stretchAvailable(grade ?? defaultGrade, words);
     return {
       id: 'reader',
-      name: typeof input.name === 'string' ? input.name : '',
+      // A name saved before the name box kept blocked words out.
+      name:
+        typeof input.name === 'string' ? removeBlocked(input.name, { name: true }).text.trim() : '',
       ...(grade && { grade }),
       ...(keepWords && { words }),
     };
