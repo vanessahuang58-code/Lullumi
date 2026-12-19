@@ -9,6 +9,7 @@ import fableCovers from './fables/index.mjs';
 import { friendsSpecs } from './friends-specs.mjs';
 import { trueSpecs } from './true-specs.mjs';
 import { trueStoriesSpecs } from './true-stories-specs.mjs';
+import { learningNookSpecs } from './learning-nook-specs.mjs';
 
 const fox = (x, y, s, o) => pal('fox', x, y, s, o);
 const bunny = (x, y, s, o) => pal('bunny', x, y, s, o);
@@ -2904,6 +2905,7 @@ const library = {
   ...friendsSpecs,
   ...trueSpecs,
   ...trueStoriesSpecs,
+  ...learningNookSpecs,
 };
 
 /** Every cover, by story id. */

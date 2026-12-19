@@ -3,7 +3,8 @@
 // from the true story, the child, and a place that fits.
 import { S, kid } from './shorthands.mjs';
 
-const look = {
+/** How each friend is drawn on True Stories and Learning Nook covers. */
+export const look = {
   lumi: { kind: 'fox' },
   luna: {
     kind: 'pup',
@@ -29,8 +30,13 @@ const look = {
   rascal: { kind: 'raccoon' },
   sparky: { kind: 'dragon' },
   opal: { kind: 'unicorn' },
+  rory: { kind: 'lion' },
+  maple: { kind: 'redpanda' },
+  mimi: { kind: 'turtle' },
+  gumdrop: { kind: 'bear', color: '#a7a9ad', belly: '#e8e8ec' },
+  braille: { kind: 'frog', color: '#f5a8c4', belly: '#ffe0ec', extras: [] },
 };
-const friend = (who, x, y, s, o = {}) => S(look[who].kind, x, y, s, { ...look[who], ...o });
+export const friend = (who, x, y, s, o = {}) => S(look[who].kind, x, y, s, { ...look[who], ...o });
 
 export const trueStoriesSpecs = {
   'mansa-musa-and-the-golden-road': {

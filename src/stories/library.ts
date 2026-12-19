@@ -6086,6 +6086,16 @@ export const library: readonly LibraryEntry[] = [
     load: () => import('./starter/true-stories/polynesian-wayfinders-sailing-by-the-stars'),
   },
   {
+    id: 'the-sun-our-very-own-star',
+    title: 'The Sun: Our Very Own Star',
+    mood: 'daytime',
+    genre: 'learnSpace',
+    blurb:
+      'Sparky the dragon is sure he’s hotter than the Sun, so he takes {name} to find out: the Sun is a star, a million Earths could fit inside, its light takes eight minutes to reach us, plants turn sunshine into food, and sun storms paint the sky with dancing lights.',
+    pages: 10,
+    load: () => import('./starter/learning-nook/the-sun-our-very-own-star'),
+  },
+  {
     id: 'cinderella',
     title: 'Cinderella and the Starlight Ball',
     mood: 'bedtime',

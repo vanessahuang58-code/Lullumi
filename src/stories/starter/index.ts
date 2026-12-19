@@ -225,6 +225,7 @@ import lanternThatWouldntLetGo from './lantern-that-wouldnt-let-go';
 import lastEpisodeBeforeBed from './last-episode-before-bed';
 import lastNightOfTheYear from './last-night-of-the-year';
 import leafWhoDidntWantToFall from './leaf-who-didnt-want-to-fall';
+import { learningNookBooks } from './learning-nook';
 import leiDayFlowerChase from './lei-day-flower-chase';
 import letterThatLostItsSound from './letter-that-lost-its-sound';
 import libraryBookThatOpenedAVolcano from './library-book-that-opened-a-volcano';
@@ -1032,6 +1033,7 @@ export const starterStories: readonly StarterStory[] = [
   opalAndTheGreyDay,
   ...friendsBooks,
   ...trueStoryBooks,
+  ...learningNookBooks,
   cinderella,
   ...fableStories,
 ];

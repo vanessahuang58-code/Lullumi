@@ -888,6 +888,7 @@ import coverTheSnowThatWasNotPretend from '@/assets/covers/the-snow-that-was-not
 import coverTheSongThatSailed from '@/assets/covers/the-song-that-sailed.webp';
 import coverTheStewCrewGoesOnStrike from '@/assets/covers/the-stew-crew-goes-on-strike.webp';
 import coverTheStoryCollectors from '@/assets/covers/the-story-collectors.webp';
+import coverTheSunOurVeryOwnStar from '@/assets/covers/the-sun-our-very-own-star.webp';
 import coverTheTallBoyAndTheSwan from '@/assets/covers/the-tall-boy-and-the-swan.webp';
 import coverTheTeacherWhoWroteLullabies from '@/assets/covers/the-teacher-who-wrote-lullabies.webp';
 import coverTheTiniestBooks from '@/assets/covers/the-tiniest-books.webp';
@@ -1922,6 +1923,7 @@ export const coverArt: Readonly<Record<string, number>> = {
   'the-song-that-sailed': coverTheSongThatSailed,
   'the-stew-crew-goes-on-strike': coverTheStewCrewGoesOnStrike,
   'the-story-collectors': coverTheStoryCollectors,
+  'the-sun-our-very-own-star': coverTheSunOurVeryOwnStar,
   'the-tall-boy-and-the-swan': coverTheTallBoyAndTheSwan,
   'the-teacher-who-wrote-lullabies': coverTheTeacherWhoWroteLullabies,
   'the-tiniest-books': coverTheTiniestBooks,
