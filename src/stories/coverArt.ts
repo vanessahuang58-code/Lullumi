@@ -736,6 +736,7 @@ import coverSirGnarlwoodThickbarkMustNeverHaveATantrum from '@/assets/covers/sir
 import coverSirGulpwellWantsAKing from '@/assets/covers/sir-gulpwell-wants-a-king.webp';
 import coverSirRodneyRattlebadgeOnlyWantsFootprints from '@/assets/covers/sir-rodney-rattlebadge-only-wants-footprints.webp';
 import coverSirZebulonWhinemoreIsVeryHeavyActually from '@/assets/covers/sir-zebulon-whinemore-is-very-heavy-actually.webp';
+import coverSixLittleDots from '@/assets/covers/six-little-dots.webp';
 import coverSkerryAndSpudHaveAWobblyFeeling from '@/assets/covers/skerry-and-spud-have-a-wobbly-feeling.webp';
 import coverSkiffyScampwhistleCopiesEverybody from '@/assets/covers/skiffy-scampwhistle-copies-everybody.webp';
 import coverSleepySeaCliff from '@/assets/covers/sleepy-sea-cliff.webp';
@@ -1698,6 +1699,7 @@ export const coverArt: Readonly<Record<string, number>> = {
   'sir-gulpwell-wants-a-king': coverSirGulpwellWantsAKing,
   'sir-rodney-rattlebadge-only-wants-footprints': coverSirRodneyRattlebadgeOnlyWantsFootprints,
   'sir-zebulon-whinemore-is-very-heavy-actually': coverSirZebulonWhinemoreIsVeryHeavyActually,
+  'six-little-dots': coverSixLittleDots,
   'skerry-and-spud-have-a-wobbly-feeling': coverSkerryAndSpudHaveAWobblyFeeling,
   'skiffy-scampwhistle-copies-everybody': coverSkiffyScampwhistleCopiesEverybody,
   'sleepy-sea-cliff': coverSleepySeaCliff,

@@ -5386,6 +5386,16 @@ export const library: readonly LibraryEntry[] = [
     load: () => import('./starter/friends/how-the-lullumi-friends-found-each-other'),
   },
   {
+    id: 'six-little-dots',
+    title: 'Six Little Dots: The True Story of Louis Braille',
+    mood: 'daytime',
+    genre: 'trueWriters',
+    blurb:
+      'Braille the axolotl tells the true story of the boy she was named after: Louis Braille, who could not see and, at about fifteen, invented a way to read with six little dots. {name} gets to feel the letter A.',
+    pages: 12,
+    load: () => import('./starter/true-stories/six-little-dots'),
+  },
+  {
     id: 'cinderella',
     title: 'Cinderella and the Starlight Ball',
     mood: 'bedtime',
