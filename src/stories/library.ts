@@ -5396,6 +5396,126 @@ export const library: readonly LibraryEntry[] = [
     load: () => import('./starter/true-stories/six-little-dots'),
   },
   {
+    id: 'abraham-lincoln-and-the-tall-hat',
+    title: 'Abraham Lincoln and the Tall Hat',
+    mood: 'daytime',
+    genre: 'trueLeaders',
+    blurb:
+      'Stretch the giraffe, the tallest and shyest of the friends, tells the true story of Abraham Lincoln: a log-cabin boy who borrowed every book he could find, kept notes in his tall hat, and grew a beard because an eleven-year-old girl wrote and asked him to. {name} gets to vote on the beard.',
+    pages: 10,
+    load: () => import('./starter/true-stories/abraham-lincoln-and-the-tall-hat'),
+  },
+  {
+    id: 'akbar-and-the-clever-court',
+    title: 'Akbar and the Clever Court',
+    mood: 'daytime',
+    genre: 'trueLeaders',
+    blurb:
+      'Rascal the raccoon tells the true story of Akbar, who became emperor of India at thirteen, loved books he couldn’t read himself, and filled his red stone city with clever friends. {name} tries two of witty Birbal’s famous riddles.',
+    pages: 10,
+    load: () => import('./starter/true-stories/akbar-and-the-clever-court'),
+  },
+  {
+    id: 'alfred-the-great-and-the-burnt-cakes',
+    title: 'Alfred the Great and the Burnt Cakes',
+    mood: 'daytime',
+    genre: 'trueLeaders',
+    blurb:
+      'Dot, Dash and Dusk, the three very different Moonmoths, tell the true story of Alfred the Great: the youngest brother who won a book by learning it by heart, the king who (legend says) burnt the cakes, made peace, invented a candle clock and learned Latin as a grown-up. {name} learns a poem and guards the candle.',
+    pages: 10,
+    load: () => import('./starter/true-stories/alfred-the-great-and-the-burnt-cakes'),
+  },
+  {
+    id: 'ashoka-and-the-kindness-pillars',
+    title: 'Ashoka and the Kindness Pillars',
+    mood: 'daytime',
+    genre: 'trueLeaders',
+    blurb:
+      'Dream the bunny tells the true story of Ashoka, an emperor of India who stopped fighting forever and filled his land with wells, shady trees, kind words carved in stone, and even hospitals for animals. {name} gets to plant a tree and help a sick animal.',
+    pages: 10,
+    load: () => import('./starter/true-stories/ashoka-and-the-kindness-pillars'),
+  },
+  {
+    id: 'benito-juarez-the-shepherd-boy-who-learned-to-read',
+    title: 'Benito Juárez, the Shepherd Boy Who Learned to Read',
+    mood: 'daytime',
+    genre: 'trueLeaders',
+    blurb:
+      'Lumi the fox never, ever asks for help, until this true story: Benito Juárez, a Zapotec shepherd boy who couldn’t read or speak Spanish, walked over the mountains at twelve, asked for help, learned, and became president of Mexico. {name} packs for the walk and learns some Spanish.',
+    pages: 10,
+    load: () => import('./starter/true-stories/benito-juarez-the-shepherd-boy-who-learned-to-read'),
+  },
+  {
+    id: 'cyrus-the-great-and-the-paradise-garden',
+    title: 'Cyrus the Great and the Paradise Garden',
+    mood: 'daytime',
+    genre: 'trueLeaders',
+    blurb:
+      'Opal the unicorn, who listens more than he talks, tells the true story of Cyrus the Great of Persia, who let everyone in his giant empire keep their own ways, let faraway people go home, and planted a garden so lovely it gave us the word “paradise.” {name} writes on clay and plants the garden.',
+    pages: 10,
+    load: () => import('./starter/true-stories/cyrus-the-great-and-the-paradise-garden'),
+  },
+  {
+    id: 'emperor-pedro-and-the-talking-machine',
+    title: 'Emperor Pedro and the Talking Machine',
+    mood: 'daytime',
+    genre: 'trueLeaders',
+    blurb:
+      'Sparky the dragon usually tells tall tales, but this one’s true: Pedro II became emperor of Brazil at five, took some of Brazil’s first photographs, and was one of the first people ever to hear a telephone talk. {name} snaps a photo and speaks into the very first phone.',
+    pages: 10,
+    load: () => import('./starter/true-stories/emperor-pedro-and-the-talking-machine'),
+  },
+  {
+    id: 'gandhi-and-the-long-walk-to-the-sea',
+    title: 'Gandhi and the Long Walk to the Sea',
+    mood: 'daytime',
+    genre: 'trueLeaders',
+    blurb:
+      'Bramble the hedgehog, a big worrier, tells the true story of a boy so shy he ran home from school, who grew up to be Mahatma Gandhi and changed India peacefully, with a spinning wheel and a 24-day walk to the sea. {name} walks along.',
+    pages: 10,
+    load: () => import('./starter/true-stories/gandhi-and-the-long-walk-to-the-sea'),
+  },
+  {
+    id: 'hatshepsut-and-the-ships-to-punt',
+    title: 'Hatshepsut and the Ships to Punt',
+    mood: 'daytime',
+    genre: 'trueLeaders',
+    blurb:
+      'Big, clumsy Tiny the dinosaur is often told he’s “too big” for things, so he loves this true story: Hatshepsut, one of the very few women to rule ancient Egypt as pharaoh, wore a pretend beard in her statues and sent ships to the mysterious Land of Punt. {name} sails along.',
+    pages: 10,
+    load: () => import('./starter/true-stories/hatshepsut-and-the-ships-to-punt'),
+  },
+  {
+    id: 'jose-rizal-and-the-other-slipper',
+    title: 'José Rizal and the Other Slipper',
+    mood: 'daytime',
+    genre: 'trueLeaders',
+    blurb:
+      'Homer the otter has ten ideas at once, just like José Rizal, the Philippines’ national hero: he learned his letters at three, gave away his other slipper, spoke more than ten languages, became an eye doctor and drew one of the first Filipino comics. {name} helps Homer do one idea at a time.',
+    pages: 10,
+    load: () => import('./starter/true-stories/jose-rizal-and-the-other-slipper'),
+  },
+  {
+    id: 'king-moshoeshoe-and-the-mountain-of-night',
+    title: 'King Moshoeshoe and the Mountain of Night',
+    mood: 'daytime',
+    genre: 'trueLeaders',
+    blurb:
+      'Cheddar the mouse will NOT share his snacks with grumpy Mr. Nibbles, until he tells the true story of King Moshoeshoe, who made a safe home on a flat-topped mountain, welcomed every family who had lost theirs, and even sent food to an army that came to fight him. {name} packs food for the travellers and tries on a mountain hat.',
+    pages: 10,
+    load: () => import('./starter/true-stories/king-moshoeshoe-and-the-mountain-of-night'),
+  },
+  {
+    id: 'mandela-and-the-rainbow-nation',
+    title: 'Mandela and the Rainbow Nation',
+    mood: 'daytime',
+    genre: 'trueLeaders',
+    blurb:
+      'Luna the star pup, who counts everyone so nobody is left out, tells the true story of Nelson Mandela, who stood up to unfair rules in South Africa, waited patiently for 27 years, then forgave and brought everyone together. {name} counts along.',
+    pages: 10,
+    load: () => import('./starter/true-stories/mandela-and-the-rainbow-nation'),
+  },
+  {
     id: 'mansa-musa-and-the-golden-road',
     title: 'Mansa Musa and the Golden Road',
     mood: 'daytime',
@@ -5404,6 +5524,76 @@ export const library: readonly LibraryEntry[] = [
       'Cheddar the mouse is sure the richest king who ever lived must have had a LOT of cheese. Instead, {name} and Cheddar cross the Sahara with Mansa Musa’s golden caravan and find the treasure he loved even more: a whole city of books.',
     pages: 10,
     load: () => import('./starter/true-stories/mansa-musa-and-the-golden-road'),
+  },
+  {
+    id: 'martin-luther-king-and-the-big-dream',
+    title: 'Martin Luther King Jr. and the Big Dream',
+    mood: 'daytime',
+    genre: 'trueLeaders',
+    blurb:
+      'Nova the cat, who likes to be asked before a hug, tells the true story of Martin Luther King Jr., who used his big, warm voice and peaceful marches to change unfair rules, and shared his dream with the whole country. {name} gets to share a dream too.',
+    pages: 10,
+    load: () => import('./starter/true-stories/martin-luther-king-and-the-big-dream'),
+  },
+  {
+    id: 'prince-shotoku-who-listened-to-ten',
+    title: 'Prince Shōtoku Who Listened to Ten',
+    mood: 'daytime',
+    genre: 'trueLeaders',
+    blurb:
+      'Hazel the owl gets overwhelmed when too many sounds come at once, so she can’t believe the legend of Prince Shōtoku of Japan, who could understand ten people talking at the same time. {name} learns his very first rule, and helps Hazel listen to one sound at a time.',
+    pages: 10,
+    load: () => import('./starter/true-stories/prince-shotoku-who-listened-to-ten'),
+  },
+  {
+    id: 'queen-elizabeth-and-the-golden-age',
+    title: 'Queen Elizabeth and the Golden Age',
+    mood: 'daytime',
+    genre: 'trueLeaders',
+    blurb:
+      'Bossy Merlin the eagle wants to be in charge of this story, but the true story of Queen Elizabeth I has a surprise for him: the queen who spoke six languages, loved plays and pearls, and ruled England for 45 years always listened first. {name} picks a royal treasure and a part in a play.',
+    pages: 10,
+    load: () => import('./starter/true-stories/queen-elizabeth-and-the-golden-age'),
+  },
+  {
+    id: 'queen-liliuokalani-and-her-songs',
+    title: 'Queen Liliʻuokalani and Her Songs',
+    mood: 'daytime',
+    genre: 'trueLeaders',
+    blurb:
+      'Nori the narwhal, who looks different from every sea friend and sings to the waves, tells the true story of Liliʻuokalani, the last queen of Hawaii, who wrote more than 150 songs, including “Aloha ʻOe,” and still helps Hawaiian children today. {name} picks an instrument and sings along.',
+    pages: 10,
+    load: () => import('./starter/true-stories/queen-liliuokalani-and-her-songs'),
+  },
+  {
+    id: 'teddy-roosevelt-and-the-very-first-teddy-bear',
+    title: 'Teddy Roosevelt and the Very First Teddy Bear',
+    mood: 'daytime',
+    genre: 'trueLeaders',
+    blurb:
+      'Grumpy-in-the-mornings Barnaby the bear can’t stop smiling about this true story: Teddy Roosevelt, a sickly boy with a bedroom museum, grew up to be president, said no to an unfair bear hunt, and gave the world the teddy bear. {name} visits a White House full of pets.',
+    pages: 10,
+    load: () => import('./starter/true-stories/teddy-roosevelt-and-the-very-first-teddy-bear'),
+  },
+  {
+    id: 'the-kangxi-emperor-and-the-noon-shadow',
+    title: 'The Kangxi Emperor and the Noon Shadow',
+    mood: 'daytime',
+    genre: 'trueLeaders',
+    blurb:
+      'Quiet Mochi the panda tells the true story of the Kangxi Emperor, who became emperor of China at seven, studied every single day, settled a big argument by testing where a noon shadow would fall, and had a 47,000-word dictionary made. {name} helps with the test.',
+    pages: 10,
+    load: () => import('./starter/true-stories/the-kangxi-emperor-and-the-noon-shadow'),
+  },
+  {
+    id: 'wangari-maathai-and-the-million-trees',
+    title: 'Wangari Maathai and the Million Trees',
+    mood: 'daytime',
+    genre: 'trueLeaders',
+    blurb:
+      'Tiny Lulu the firefly wonders if a little glow can help at all, until she tells the true story of Wangari Maathai of Kenya, who started planting trees with women all over the country, more than 51 million of them, and won the Nobel Peace Prize. {name} plants a tree by the light of a very small, very brave glow.',
+    pages: 10,
+    load: () => import('./starter/true-stories/wangari-maathai-and-the-million-trees'),
   },
   {
     id: 'cinderella',
