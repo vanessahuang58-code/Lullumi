@@ -22,7 +22,8 @@ describe('reading an idea', () => {
     const idea = readIdea('a quokka who eats lasagna by a cliff', dictionary);
     expect(idea.friend?.kind).toBe('quokka');
     expect(idea.foods).toContain('lasagna');
-    expect(idea.place?.at).toBe('near a cliff');
+    // Things and places come only from our lists, so a cliff is not cast as the place.
+    expect(idea.place?.at ?? '').not.toContain('cliff');
     expect(readIdea('a volcano', dictionary).place?.at).toBe('on a sleepy volcano island');
   });
 
@@ -94,6 +95,11 @@ describe('what a child’s idea may bring into a story', () => {
   });
 
   it('casts no weapons, crimes, graves or needles from the dictionary', () => {
+    for (const word of ['tombstone', 'cleaver', 'nightclub', 'musket', 'handcuff', 'warship']) {
+      const idea = readIdea(`a ${word}`, dictionary);
+      expect(idea.heard).not.toContain(word);
+      expect(idea.place?.at ?? '').not.toContain(word);
+    }
     for (const word of ['hangman', 'dictator', 'burglar', 'robber', 'thief', 'booger']) {
       expect(readIdea(`a ${word}`, dictionary).friend).toBeUndefined();
     }
@@ -141,8 +147,8 @@ describe('what a child’s idea may bring into a story', () => {
     }
   });
 
-  it('finds the thing after "that", but not a doing word after "to"', () => {
-    expect(readIdea('a puppy who likes that teapot', dictionary).things).toContain('teapot');
+  it('finds the food after "that", but not a doing word after "to"', () => {
+    expect(readIdea('a puppy who likes that lasagna', dictionary).foods).toContain('lasagna');
     expect(readIdea('a puppy who wants to dive', dictionary).things).not.toContain('dive');
     expect(readIdea('a cat that eats fish', dictionary).foods).not.toContain('eats');
   });

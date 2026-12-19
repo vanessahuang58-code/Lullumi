@@ -7,7 +7,7 @@ import { decks, type DeckName, type Ingredient, type Setting } from './ingredien
 import givenNamesData from './givenNamesData';
 import { places } from './places';
 import { friendNames } from './recipes/shared';
-import { capitalize, withArticle } from './template';
+import { capitalize } from './template';
 import type { StoryKind } from './types';
 
 /** A new friend the idea asked for: "a dragon named Sparkle who loves pancakes". */
@@ -136,7 +136,7 @@ const gentlePeople = new Set(
 
 /**
  * Words after which comes what a friend does: "who eats", "can sing", "to dive".
- * After "that", only a word ending in one "s" ("that eats"), so "that teapot" stays a thing.
+ * After "that", only a word ending in one "s" ("that eats"), so "that lasagna" stays a food.
  */
 const clauseStarts = new Set(['who', 'which', 'can', 'could', 'to']);
 
@@ -363,8 +363,9 @@ export function readIdea(text: string, dictionary: Dictionary): Idea {
     // People (and the animals the dictionary files with them) come only from a short gentle list:
     // the dictionary also has burglars and dictators. Weapons, prisons, graves and the like never
     // come in from the dictionary either.
-    // Foods, things and places only when a young child knows the word (kindergarten to 2nd
-    // grade), and never the doing word of a "who ..." clause ("who eats", "who flies").
+    // Things and places come only from our hand-checked lists: the dictionary also has
+    // tombstones and nightclubs. Foods and plants only when a young child knows the word
+    // (kindergarten to 2nd grade), and never the doing word of a clause ("who eats").
     const youngWord =
       known?.grade !== undefined &&
       known.grade !== 'stretch' &&
@@ -380,7 +381,9 @@ export function readIdea(text: string, dictionary: Dictionary): Idea {
       !notFriends.has(word) &&
       !isNeverCast(word) &&
       !isNeverCast(singular(word, dictionary)) &&
-      (known.kind === 'animal' || youngWord)
+      (known.kind === 'animal' ||
+        known.kind === 'person' ||
+        ((known.kind === 'food' || known.kind === 'plant') && youngWord))
     ) {
       dictionaryFinds.push({ kind: known.kind, word: singular(word, dictionary), end: i });
     }
@@ -417,23 +420,14 @@ export function readIdea(text: string, dictionary: Dictionary): Idea {
     friend = { ...friend, ...(name && { name }), ...(about && { about }) };
   }
 
-  if (!place) {
-    const spot = dictionaryFinds.find((f) => f.kind === 'place' || f.kind === 'nature');
-    if (spot) {
-      place = customPlace(spot.word);
-      heard.push(spot.word);
-    }
-  }
-
   const extraFoods = ofKind('food');
-  const extraThings = ofKind('thing');
   const extraPlants = ofKind('plant');
-  heard.push(...extraFoods, ...extraThings, ...extraPlants);
+  heard.push(...extraFoods, ...extraPlants);
 
   return {
     ...(friend && { friend }),
     foods: [...ofDeck('foods'), ...extraFoods],
-    things: [...ofDeck('objects'), ...extraThings],
+    things: ofDeck('objects'),
     toys: ofDeck('play'),
     rides: ofDeck('travel'),
     instruments: ofDeck('music'),
@@ -526,19 +520,4 @@ function clauseAfter(lower: readonly string[], at: number): string | undefined {
     last !== undefined && skipWords.has(last) && !gentleDoings.has(last) && !gentleLooks.has(last);
   if (endsOnFiller) return undefined;
   return ['who', past, ...rest].join(' ');
-}
-
-/** A place from a dictionary word the place lists don't have: "a volcano". */
-function customPlace(word: string): Setting {
-  return {
-    id: `place:word:${word}`,
-    at: `near ${withArticle(word)}`,
-    see: '',
-    hear: '',
-    smell: '',
-    food: '',
-    time: 'both',
-    fits: ['silly', 'mystery', 'teamwork', 'galaxy', 'bedtime'],
-    words: [word],
-  };
 }
