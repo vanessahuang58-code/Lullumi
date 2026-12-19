@@ -7,7 +7,7 @@ import { tokens } from './words';
  * the device. `slow` stretches each sound, for sounding a word out.
  */
 export function say(text: string, { slow = false, onDone }: SayOptions = {}): void {
-  void Speech.stop();
+  hush();
   Speech.speak(text, {
     language: 'en-US',
     rate: slow ? 0.5 : 0.85,
@@ -26,10 +26,17 @@ function sayingMs(text: string, slow: boolean): number {
 }
 
 /**
+ * Ends the words being said now as cut off. Browsers report a cut-off voice
+ * as finished, failed or stopped, so a cut is known here, not from the voice.
+ */
+let cutCurrent: (() => void) | undefined;
+
+/**
  * The voice's done, stopped and error events, turned into one `onDone` call.
- * A voice that fails counts as having said the words, so nothing waits on it;
- * one that never reports (some browsers drop the events) counts as having
- * said them once they had time to be said.
+ * Words that `hush` or other words stop end as cut. A voice that fails counts
+ * as having said the words, so nothing waits on it; one that never reports
+ * (some browsers drop the events) counts as having said them once they had
+ * time to be said.
  */
 function endOnce(onDone: (how: SayEnd) => void, text: string, slow: boolean) {
   let ended = false;
@@ -37,10 +44,13 @@ function endOnce(onDone: (how: SayEnd) => void, text: string, slow: boolean) {
     if (ended) return;
     ended = true;
     clearTimeout(silent);
+    if (cutCurrent === cut) cutCurrent = undefined;
     onDone(how);
   };
+  const cut = () => end('cut');
+  cutCurrent = cut;
   const silent = setTimeout(() => end('said'), sayingMs(text, slow));
-  return { onDone: () => end('said'), onError: () => end('said'), onStopped: () => end('cut') };
+  return { onDone: () => end('said'), onError: () => end('said'), onStopped: cut };
 }
 
 /** How the words ended: said to the end, or cut off by `hush` or other words. */
@@ -59,5 +69,6 @@ export function isSpeaking(): Promise<boolean> {
 
 /** Stops the voice mid-word. */
 export function hush(): void {
+  cutCurrent?.();
   void Speech.stop();
 }

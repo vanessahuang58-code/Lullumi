@@ -526,7 +526,7 @@ function Narrator({
       say(text, {
         onDone: (how) => {
           if (!live) return;
-          if (how === 'cut') resumeWhenQuiet(0);
+          if (how === 'cut') resumeWhenQuiet(1);
           else pause = setTimeout(() => live && read(), heardPauseMs);
         },
       });

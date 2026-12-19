@@ -25,9 +25,20 @@ describe('say', () => {
   it('reports the end once, and says when other words cut in', () => {
     const onDone = jest.fn();
     say('Once upon a time', { onDone });
-    events().onStopped();
-    events().onDone();
+    const first = events();
+    say('elephant');
+    // Browsers report a cut-off voice as finished or failed too.
+    first.onDone();
+    first.onError();
     expect(onDone.mock.calls).toEqual([['cut']]);
+  });
+
+  it('says words to the end when nothing cuts in', () => {
+    const onDone = jest.fn();
+    say('Goodnight', { onDone });
+    events().onDone();
+    say('Sleep tight');
+    expect(onDone.mock.calls).toEqual([['said']]);
   });
 
   it('counts a failed voice as done, so nothing waits on it', () => {

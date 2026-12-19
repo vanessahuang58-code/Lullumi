@@ -58,7 +58,10 @@ function words(match: string | RegExp) {
 
 const next = () => fireEvent.click(screen.getByRole('button', { name: 'Next page' }));
 
-const speak = jest.requireMock<{ speak: jest.Mock }>('expo-speech').speak;
+const { speak, isSpeakingAsync } = jest.requireMock<{
+  speak: jest.Mock;
+  isSpeakingAsync: jest.Mock<() => Promise<boolean>>;
+}>('expo-speech');
 
 /** What the narrator said last. */
 const lastSaid = () => speak.mock.lastCall?.[0] as string | undefined;
@@ -237,9 +240,14 @@ describe('Reader', () => {
     renderReader('collected-clouds');
     await openAs('Arya');
     const page = lastSaid();
-    const narrator = speak.mock.lastCall?.[1] as { onStopped: () => void };
+    // The voice is still saying the tapped word at the first two checks.
+    isSpeakingAsync.mockResolvedValueOnce(true).mockResolvedValueOnce(true);
     fireEvent.click(screen.getAllByRole('button', { name: /^Hear the word / })[0]!);
-    act(() => narrator.onStopped());
+    const word = lastSaid();
+    await act(async () => {
+      await jest.advanceTimersByTimeAsync(2000);
+    });
+    expect(lastSaid()).toBe(word);
     await act(async () => {
       await jest.advanceTimersByTimeAsync(5000);
     });
