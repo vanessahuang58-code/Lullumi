@@ -26,6 +26,7 @@ import {
 import type { ReadingLevel } from '@/stories/starter/types';
 import { themes } from '@/theme/themes';
 import { say } from '@/reading/speech';
+import { spokenWord } from '@/reading/words';
 import { canSave, getWordBank, meetSavedWords, toggleSavedWord } from '@/reading/wordBank';
 import { Page } from '@/ui/Page';
 
@@ -84,7 +85,8 @@ function BookFlow({ book, night }: { readonly book: Book; readonly night: boolea
   /** Whether the child's read-aloud turn for the page showing is open. */
   const [turning, setTurning] = useState(false);
   /** The word whose card is open; empty for none. */
-  const [helpWord, setHelpWord] = useState('');
+  /** The word whose card is open: its plain form, and as printed for the voice. */
+  const [help, setHelp] = useState({ word: '', spoken: '' });
   /** Steps whose page already counted toward the child's word stars this reading. */
   const [metSteps, setMetSteps] = useState<ReadonlySet<number>>(() => new Set());
 
@@ -187,8 +189,9 @@ function BookFlow({ book, night }: { readonly book: Book; readonly night: boolea
 
   /** A tapped word: say it as printed ("brand-new"), then open its card. */
   function openWord(word: string, printed: string) {
-    say(printed.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, ''));
-    setHelpWord(word);
+    const spoken = spokenWord(printed);
+    say(spoken);
+    setHelp({ word, spoken });
   }
 
   function readIt() {
@@ -320,11 +323,12 @@ function BookFlow({ book, night }: { readonly book: Book; readonly night: boolea
         </Button>
       </Inline>
       <WordCard
-        word={helpWord}
-        saved={savedWords.has(helpWord)}
-        canSave={canSave(helpWord, name)}
-        onToggleSave={() => void ctrl.fetch(toggleSavedWord, helpWord)}
-        onClose={() => setHelpWord('')}
+        word={help.word}
+        spoken={help.spoken}
+        saved={savedWords.has(help.word)}
+        canSave={canSave(help.word, name)}
+        onToggleSave={() => void ctrl.fetch(toggleSavedWord, help.word)}
+        onClose={() => setHelp({ word: '', spoken: '' })}
       />
       {turning && currentText !== undefined ? (
         <ReadAloudTurn

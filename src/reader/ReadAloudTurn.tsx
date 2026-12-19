@@ -11,7 +11,7 @@ import {
 } from '@/reading/listen';
 import { heardWords, passes, type PassLevel } from '@/reading/match';
 import { hush, say } from '@/reading/speech';
-import { isNewWord, plainWord, soundParts, tokens } from '@/reading/words';
+import { isNameWord, isNewWord, soundParts, tokens } from '@/reading/words';
 
 import type { ReadAloudWhat } from './settings';
 import { PageWords, SoundParts } from './WordHelp';
@@ -298,7 +298,7 @@ function glowing(printed: readonly { readonly word: string }[], heard: readonly 
 export function trickiestWord(text: string, name: string): string {
   const words = tokens(text)
     .map((token) => token.word)
-    .filter((word) => word && word !== plainWord(name));
+    .filter((word) => word && !isNameWord(word, name));
   const fresh = words.filter(isNewWord);
   const pool = fresh.length > 0 ? fresh : words;
   return pool.reduce((best, word) => (word.length > best.length ? word : best), pool[0] ?? text);

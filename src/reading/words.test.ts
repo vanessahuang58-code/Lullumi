@@ -1,6 +1,6 @@
 import { describe, expect, it } from '@jest/globals';
 
-import { isNewWord, noteFor, plainWord, soundParts, tokens } from './words';
+import { isNameWord, isNewWord, noteFor, plainWord, soundParts, spokenWord, tokens } from './words';
 
 describe('tokens', () => {
   it('keeps punctuation on the printed word and drops it from the plain word', () => {
@@ -73,3 +73,19 @@ function noteText(word: string) {
   const note = noteFor(word);
   return note.kind === 'meaning' ? note.text : '';
 }
+
+describe('spokenWord', () => {
+  it('keeps the word as printed, without the marks around it', () => {
+    expect(spokenWord('“Brand-new,”')).toBe('Brand-new');
+  });
+});
+
+describe('isNameWord', () => {
+  it('knows every part of the name, and the name’s possessive', () => {
+    expect(isNameWord('mary', 'Mary-Kate')).toBe(true);
+    expect(isNameWord('kate', 'Mary-Kate')).toBe(true);
+    expect(isNameWord('marykate', 'Mary-Kate')).toBe(true);
+    expect(isNameWord("ann's", 'Mary Ann')).toBe(true);
+    expect(isNameWord('lantern', 'Mary Ann')).toBe(false);
+  });
+});

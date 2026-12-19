@@ -75,6 +75,7 @@ export function PageWords({
  */
 export function WordCard({
   word,
+  spoken,
   saved,
   canSave,
   onToggleSave,
@@ -82,6 +83,8 @@ export function WordCard({
 }: {
   /** The word to help with; empty keeps the card closed. */
   readonly word: string;
+  /** The word as printed, for its title and the voice: "brand-new". */
+  readonly spoken: string;
   /** Whether the word is in the child's word stars. */
   readonly saved: boolean;
   /** Whether the word may be saved; a saved word can always be taken out. */
@@ -96,7 +99,7 @@ export function WordCard({
       <Dialog.Content placement="bottom">
         <Stack gap="4">
           <Inline justify="between" align="center" wrap="nowrap">
-            <Dialog.Title size="xl">{word}</Dialog.Title>
+            <Dialog.Title size="xl">{spoken}</Dialog.Title>
             <Button
               variant="ghost"
               tone="neutral"
@@ -108,7 +111,7 @@ export function WordCard({
             </Button>
           </Inline>
           <Inline gap="3" wrap="wrap">
-            <Button tone="accent" size="lg" onPress={() => say(word)}>
+            <Button tone="accent" size="lg" onPress={() => say(spoken)}>
               🔊 Hear it
             </Button>
             <Button

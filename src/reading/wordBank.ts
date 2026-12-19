@@ -3,7 +3,7 @@ import { Endpoint, Entity } from '@data-client/endpoint';
 import { loadSaved, save } from '@/storage/device';
 import type { StarterStory } from '@/stories/starter';
 
-import { noteFor, plainWord, tokens } from './words';
+import { isNameWord, noteFor, plainWord, tokens } from './words';
 
 /** A word the child saved with the star on its word card, and how often they've met it since. */
 export interface SavedWord {
@@ -78,9 +78,7 @@ function saveBank(words: readonly SavedWord[]) {
  * "and"), and not part of the child's own name, possessive too ("Arya's").
  */
 export function canSave(word: string, name: string): boolean {
-  if (noteFor(word).kind === 'sight') return false;
-  const nameWords = new Set(tokens(name).map((token) => token.word));
-  return !nameWords.has(word.replace(/'s$/, ''));
+  return noteFor(word).kind !== 'sight' && !isNameWord(word, name);
 }
 
 /** The bank with a word saved (newest first), or taken out if it was saved. */

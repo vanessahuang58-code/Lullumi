@@ -33,6 +33,17 @@ export function plainWord(text: string): string {
  * Words children meet so often they learn them by sight (the Dolch list and
  * common contractions). They have no meaning card and no dotted line.
  */
+/** A printed word as the voice should say it, without the marks around it: "brand-new," says "brand-new". */
+export function spokenWord(printed: string): string {
+  return printed.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '');
+}
+
+/** Whether a plain word is the child's name or part of it ("Mary-Kate": mary, kate), possessive too. */
+export function isNameWord(word: string, name: string): boolean {
+  const parts = [plainWord(name), ...name.split(/[\s-]+/).map(plainWord)];
+  return parts.includes(word.replace(/'s$/, ''));
+}
+
 const sightWords = new Set(
   `a and away big blue can come down find for funny go help here i in is it jump little look make
   me my not one play red run said see the three to two up we where yellow you all am are at ate be
