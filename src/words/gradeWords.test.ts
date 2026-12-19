@@ -98,8 +98,9 @@ describe('grade words', () => {
       ['first-grade-more.txt', '1'],
     ] as const;
     for (const [file, grade] of lists) {
+      // A hand word the safety filters keep out (ugly, bomb) has no grade, which is fine.
       const tooLate = handWords(file).filter(
-        (word) => (gradeOf.get(word) ?? 0) > childGrade(grade),
+        (word) => gradeOf.has(word) && gradeOf.get(word)! > childGrade(grade),
       );
       expect(tooLate).toEqual([]);
     }

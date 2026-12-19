@@ -247,7 +247,7 @@ def assign_grades(families, hand, kept_out, level_of):
         for w in forms:
             if w in out:
                 continue
-            # A form the hand lists name (jeans, feed) sits no later than that grade; an earlier family grade wins.
+            # A form the hand lists name (jeans, feed) sits no later than that grade.
             form_fixed = hand.fixed_grade(w)
             form_grade = grade if form_fixed is None else min(grade, form_fixed)
             if w in hand.dolch:
