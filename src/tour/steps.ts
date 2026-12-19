@@ -22,7 +22,7 @@ export interface TourStep {
   /** What the guide says to the child; `{name}` is the child's name. */
   readonly say: string;
   readonly grownUps: string;
-  /** Shelves this stop shows a few covers from. */
+  /** Shelves this stop names; the first few each show a cover. */
   readonly shelves: readonly ShelfName[];
 }
 
@@ -38,7 +38,7 @@ export const tourSteps: readonly TourStep[] = [
     say: 'At the top, pick Bedtime for sleepy stories, or Daytime for big adventures.',
     grownUps:
       'Bedtime stories are slow and calm and end with goodnight. Daytime stories are playful and full of choices.',
-    shelves: [],
+    shelves: ['sleepy'],
   },
   {
     title: 'Lullumi favorites',
@@ -52,7 +52,7 @@ export const tourSteps: readonly TourStep[] = [
     say: 'Want magic, fairies, robots, or something silly? Those shelves are full of them.',
     grownUps:
       'Magic, fairy tales, princesses and unicorns, kind superheroes, robots, big adventures and funny stories.',
-    shelves: ['magic', 'sparkle', 'adventure', 'robots', 'funny'],
+    shelves: ['magic', 'fairytales', 'sparkle', 'adventure', 'heroes', 'robots', 'funny'],
   },
   {
     title: 'Feelings and the world',
@@ -66,7 +66,16 @@ export const tourSteps: readonly TourStep[] = [
     say: 'Fables are short stories with a big lesson, like being kind and never giving up.',
     grownUps:
       'Classic fables retold, grouped by their lesson: kindness, honesty, trying again and more.',
-    shelves: ['fablesKindness', 'fablesClever', 'fablesEffort'],
+    shelves: [
+      'fablesKindness',
+      'fablesClever',
+      'fablesTruth',
+      'fablesYourself',
+      'fablesEffort',
+      'fablesTogether',
+      'fablesCareful',
+      'fablesEnough',
+    ],
   },
   {
     title: 'Open a book',
@@ -77,15 +86,17 @@ export const tourSteps: readonly TourStep[] = [
   },
 ];
 
-/** The first few covers on a stop's shelves, one shelf after another. */
+/** The first cover on each of a stop's first few shelves. */
 export function coversFor(step: TourStep, count = 3): Story[] {
   return step.shelves
-    .flatMap((shelf) => stories.filter((s) => shelfOf(s) === shelf).slice(0, 1))
-    .concat(step.shelves.flatMap((shelf) => stories.filter((s) => shelfOf(s) === shelf).slice(1)))
-    .slice(0, count);
+    .slice(0, count)
+    .flatMap((shelf) => stories.find((story) => shelfOf(story) === shelf) ?? []);
 }
 
 /** What the guide says, with the child's and guide's names filled in. */
 export function guideLine(step: TourStep, name: string, guide: Guide): string {
-  return step.say.replaceAll('{name}', name || 'friend').replaceAll('{guide}', guides[guide].name);
+  // A function keeps `$` in a name as typed instead of reading it as a replacement pattern.
+  return step.say
+    .replaceAll('{name}', () => name || 'friend')
+    .replaceAll('{guide}', guides[guide].name);
 }

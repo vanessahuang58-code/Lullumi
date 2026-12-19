@@ -33,9 +33,9 @@ function Walk() {
   const family = useSuspense(getFamilyProfile);
   const router = useRouter();
   const [guide] = useState<Guide>(() => guideAt(new Date()));
-  const [at, setAt] = useState(0);
-  const step = tourSteps[at]!;
-  const last = at === tourSteps.length - 1;
+  const [stepIndex, setStepIndex] = useState(0);
+  const step = tourSteps[stepIndex]!;
+  const last = stepIndex === tourSteps.length - 1;
   const night = guide === 'luna';
   const open = () => router.replace('/library');
   const covers = coversFor(step);
@@ -45,7 +45,7 @@ function Walk() {
       <Stack gap="5">
         <Inline gap="3" justify="between" align="center">
           <Text role="caption" tone="secondary">
-            Tour · {at + 1} of {tourSteps.length}
+            Tour · {stepIndex + 1} of {tourSteps.length}
           </Text>
           <Button variant="ghost" tone="neutral" size="sm" onPress={open}>
             Skip tour
@@ -98,12 +98,16 @@ function Walk() {
         </Card>
 
         <Inline gap="3" justify="center">
-          {at > 0 ? (
-            <Button variant="soft" tone="neutral" size="lg" onPress={() => setAt(at - 1)}>
-              Back
-            </Button>
-          ) : null}
-          <Button tone="accent" size="lg" onPress={last ? open : () => setAt(at + 1)}>
+          <Button
+            variant="soft"
+            tone="neutral"
+            size="lg"
+            disabled={stepIndex === 0}
+            onPress={() => setStepIndex(stepIndex - 1)}
+          >
+            Back
+          </Button>
+          <Button tone="accent" size="lg" onPress={last ? open : () => setStepIndex(stepIndex + 1)}>
             {last ? '📚 Let’s read!' : 'Next'}
           </Button>
         </Inline>
