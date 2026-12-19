@@ -134,12 +134,12 @@ export default {
         {
           icon: '🦯',
           label: 'A walking stick',
-          line: '{name} takes a long walking stick, just like Gandhi’s, and off they go.',
+          line: '{name} takes a long walking stick, just like Gandhi’s. Off to the sea!',
         },
         {
           icon: '💧',
           label: 'A water bottle',
-          line: '{name} fills a water bottle to the top, and off they go.',
+          line: '{name} fills a water bottle to the top. Off to the sea!',
         },
       ],
     },

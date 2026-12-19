@@ -154,7 +154,7 @@ export default {
         {
           icon: '🤝',
           label: 'Hand in hand',
-          line: '{name} takes Luna’s paw, and they run side by side, laughing.',
+          line: '{name} takes Luna’s paw, and the two friends run side by side, laughing.',
         },
       ],
     },

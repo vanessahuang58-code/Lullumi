@@ -154,7 +154,7 @@ export default {
         {
           icon: '🤝',
           label: 'Holding hands',
-          line: '{name} holds hands with everyone, and they all sway and sing together.',
+          line: '{name} holds hands with everyone, and everyone sways and sings together.',
         },
       ],
     },

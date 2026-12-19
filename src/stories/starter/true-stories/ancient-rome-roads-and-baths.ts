@@ -21,7 +21,7 @@ const step1: PageTexts = [
   'A round roof! A hole!',
   'I, II, III, IV, V!',
   'Hot food! Yum!',
-  'Ursa! That’s me!',
+  'Ursus! That’s me!',
   'Good morning, {name}!',
 ];
 
@@ -35,7 +35,7 @@ const step2: PageTexts = [
   'They built a temple with a giant round roof, and a big hole on top to let in the sun.',
   'They wrote numbers with letters: I, V and X. You can see them on clocks today!',
   'They bought hot food at street counters, like a snack shop!',
-  'They spoke Latin. In Latin, “bear” is “ursa.” That’s me!',
+  'They spoke Latin. In Latin, “bear” is “ursus.” That’s me!',
   'Roads, baths and snacks. Maybe mornings aren’t so bad, {name}.',
 ];
 
@@ -49,7 +49,7 @@ const step3: PageTexts = [
   'They built the Pantheon, a temple with a giant round concrete roof and a big round hole on top to let in the sunshine. It’s nearly 1,900 years old and still standing!',
   'Romans wrote numbers with letters: I for one, V for five and X for ten. You can still see them on clocks and in book chapters today!',
   'In Roman towns, people bought hot food at street counters, a bit like a snack shop. Some counters still have their painted pictures!',
-  'Romans spoke Latin, and lots of our words come from it. In Latin, “bear” is “ursa.” The Great Bear in the stars is “Ursa Major.” That’s me, but bigger!',
+  'Romans spoke Latin, and lots of our words come from it. In Latin, “bear” is “ursus.” The Great Bear in the stars is “Ursa Major.” That’s me, but bigger!',
   'Roads, water, warm baths and snacks. Do you know what, {name}? Maybe mornings aren’t so bad after all. Especially with a warm bath.',
 ];
 
@@ -63,7 +63,7 @@ const step4: PageTexts = [
   'They built the Pantheon, a temple with a giant round concrete roof and a big round hole on top to let in the sunshine, and sometimes the rain. It’s nearly 1,900 years old and still standing!',
   'Romans wrote numbers with letters: I for one, V for five, X for ten, L for fifty and C for a hundred. You can still see Roman numerals on clocks and in book chapters today!',
   'In Roman towns, people bought hot food at street counters, a bit like a snack shop, with big pots set into the counter. Some counters still have their bright painted pictures of ducks and chickens!',
-  'Romans spoke Latin, and lots of our words come from it. In Latin, “bear” is “ursa.” The Great Bear in the stars is called “Ursa Major.” That’s me, but bigger! Even the months July and August are named after Roman leaders.',
+  'Romans spoke Latin, and lots of our words come from it. In Latin, “bear” is “ursus.” The Great Bear in the stars is called “Ursa Major.” That’s me, but bigger! Even the months July and August are named after Roman leaders.',
   'Roads, water, warm baths and hot snacks. Do you know what, {name}? Maybe mornings aren’t so bad after all. Especially mornings with a warm bath. Now, where did I put my towel?',
 ];
 
@@ -77,7 +77,7 @@ const step5: PageTexts = [
   'They built the Pantheon, a temple with a giant round concrete roof and a big round hole on top, called the oculus, which means “eye,” to let in the sunshine, and sometimes the rain. It’s nearly 1,900 years old and still standing, thanks to very strong Roman concrete!',
   'Romans wrote numbers with letters: I for one, V for five, X for ten, L for fifty, C for a hundred and M for a thousand. So XII is twelve! You can still see Roman numerals on clocks, in book chapters and at the end of films today.',
   'In Roman towns, people bought hot food at street counters, a bit like a snack shop, with big clay pots set into the counter to keep things warm. Some counters still have their bright painted pictures of ducks and chickens on the front!',
-  'Romans spoke Latin, and lots of our words come from it. In Latin, “bear” is “ursa.” The Great Bear in the stars is called “Ursa Major.” That’s me, but bigger and sparklier! Even the months July and August are named after two Roman leaders, Julius and Augustus.',
+  'Romans spoke Latin, and lots of our words come from it. In Latin, “bear” is “ursus.” The Great Bear in the stars is called “Ursa Major.” That’s me, but bigger and sparklier! Even the months July and August are named after two Roman leaders, Julius and Augustus.',
   'Roads, water, warm baths, round roofs and hot snacks. Do you know what, {name}? Maybe mornings aren’t so bad after all. Especially mornings with a warm bath and a snack. Now, where did I put my towel?',
 ];
 
@@ -91,7 +91,7 @@ const step6: PageTexts = [
   'They built the Pantheon, a temple with a giant round concrete roof and a big round hole on top, called the oculus, which means “eye,” to let in the sunshine, and sometimes the rain, which drains away through little holes in the floor. It’s nearly 1,900 years old and still standing, thanks to very strong Roman concrete!',
   'Romans wrote numbers with letters: I for one, V for five, X for ten, L for fifty, C for a hundred and M for a thousand. So XII is twelve, and MM is two thousand! You can still see Roman numerals on clocks, in book chapters and at the end of films today.',
   'In Roman towns, people bought hot food at street counters, a bit like a snack shop, with big clay pots set into the counter to keep stews and drinks warm. Some counters still have their bright painted pictures of ducks and chickens on the front, so you know what’s cooking!',
-  'Romans spoke Latin, and lots of our words come from it, like “animal,” “bonus” and “video.” In Latin, “bear” is “ursa.” The Great Bear in the stars is called “Ursa Major.” That’s me, but bigger and sparklier! Even the months July and August are named after two Roman leaders, Julius and Augustus.',
+  'Romans spoke Latin, and lots of our words come from it, like “animal,” “bonus” and “video.” In Latin, “bear” is “ursus.” The Great Bear in the stars is called “Ursa Major.” That’s me, but bigger and sparklier! Even the months July and August are named after two Roman leaders, Julius and Augustus.',
   'Roads, water, warm baths, round roofs and hot snacks. Do you know what, {name}? Maybe mornings aren’t so bad after all. Especially mornings with a warm bath and a snack, and a friend to share them with. Now, where did I put my towel? And is it nap time yet?',
 ];
 
@@ -103,7 +103,7 @@ export default {
   blurb:
     'Barnaby the bear is grumpy in the morning, so he visits ancient Rome, where people built long straight roads, aqueducts, warm public baths, the Pantheon’s giant dome, Roman numerals and street-food counters. {name} helps Barnaby find out that mornings aren’t so bad.',
   lesson:
-    'True facts: ancient Rome, about 2,000 years ago, was a city of about a million people on seven hills; Romans built over 50,000 miles of roads, aqueducts, heated public baths and the concrete-domed Pantheon; they wrote Roman numerals, sold hot food at street counters, spoke Latin (ursa = bear), and July and August are named after Julius Caesar and Augustus.',
+    'True facts: ancient Rome, about 2,000 years ago, was a city of about a million people on seven hills; Romans built over 50,000 miles of roads, aqueducts, heated public baths and the concrete-domed Pantheon; they wrote Roman numerals, sold hot food at street counters, spoke Latin (ursus = bear; Ursa Major = Great Bear), and July and August are named after Julius Caesar and Augustus.',
   artStyle:
     'Warm, gentle history picture-book art in watercolour and ink, in the Lullumi Storybook Galaxy look (Day mode), with an ancient Roman palette: terracotta red, marble white, olive green, warm stone gold and Mediterranean blue, with a little mosaic border. Barnaby is a big round brown bear in a striped pajama nightcap that sits crooked, always mid-yawn in the mornings, hugging a small teddy bear; he narrates from a corner of each page. The pages show ancient Rome: the city on seven hills at sunrise, a long straight stone road with a milestone, a tall arched aqueduct, steamy public baths with a warm pool, the Pantheon’s dome with sunlight through its round hole, Roman numerals on a stone, a painted street-food counter with clay pots, Latin words and the Great Bear stars. Peaceful.',
   scenes: [
@@ -115,7 +115,7 @@ export default {
     'Inside the Pantheon, a beam of sunshine pouring through the round hole in the giant dome.',
     'Roman numerals I, V, X, L and C carved in stone, and a clock face with Roman numerals; the child counting.',
     'A Roman street-food counter painted with ducks and chickens, big clay pots of warm food; Barnaby sniffing.',
-    'The Latin word “ursa” glowing, and the Great Bear constellation in the sky looking just like Barnaby.',
+    'The Latin word “ursus” glowing, and the Great Bear constellation in the sky looking just like Barnaby.',
     'Barnaby wrapped in a towel, smiling, with the child, the sun high over Rome.',
   ],
   text: {

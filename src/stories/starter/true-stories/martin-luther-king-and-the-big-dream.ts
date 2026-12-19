@@ -138,7 +138,7 @@ export default {
         {
           icon: '🚗',
           label: 'Share a ride',
-          line: '{name} squeezes into a neighbor’s car, and they share the ride across town.',
+          line: '{name} squeezes into a neighbor’s car, and shares the ride across town.',
         },
       ],
     },

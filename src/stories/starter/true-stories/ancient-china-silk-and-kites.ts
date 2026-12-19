@@ -148,12 +148,12 @@ export default {
         {
           icon: '🐉',
           label: 'A dragon',
-          line: '“A dragon!” says {name}. They paint a long, swishy dragon tail.',
+          line: '“A dragon!” says {name}, and paints a long, swishy dragon tail with Dream.',
         },
         {
           icon: '🦋',
           label: 'A butterfly',
-          line: '“A butterfly!” says {name}. They paint two bright, wide wings.',
+          line: '“A butterfly!” says {name}, and paints two bright, wide wings with Dream.',
         },
       ],
     },

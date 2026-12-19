@@ -139,7 +139,7 @@ export default {
         {
           icon: '🦄',
           label: 'Hold Opal’s mane',
-          line: '{name} holds Opal’s soft mane, and they cross together. Made it!',
+          line: '{name} holds Opal’s soft mane, and the two friends cross together. Made it!',
         },
       ],
     },
