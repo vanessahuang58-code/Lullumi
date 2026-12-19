@@ -367,9 +367,10 @@ function drawSkeleton(
 /**
  * The ten pages: what each says, and where its extra sentences for older
  * readers come from. The plot starts the story (pages 2 to 4), the skeleton's
- * shape carries it on (5, 6), its twist turns it (7), and the shape and the
- * new friend's quirk close it (9). A mystery turns on page 6 and makes its
- * discovery on page 7.
+ * shape carries it on (5, 6), its twist turns it (7), the solution fixes it
+ * (8), and page 9 settles the twist's own muddle (when it left one), closes
+ * the shape and pays off the friend's quirk. A mystery turns on page 6
+ * instead of reading the shape's page 6, and makes its discovery on page 7.
  */
 function planPages({
   recipe,

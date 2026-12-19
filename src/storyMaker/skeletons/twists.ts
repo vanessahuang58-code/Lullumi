@@ -2466,6 +2466,10 @@ export const twists: readonly Twist[] = [
       'Their wobbly drawings are the ones who help.',
     ],
     anyPlot: true,
+    settles: l(
+      'Back on the paper!',
+      'At the end of the day, the drawings waved goodbye and hopped back onto the paper.',
+    ),
     lines: [
       l(
         'Drawings come alive!',

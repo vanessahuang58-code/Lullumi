@@ -285,6 +285,20 @@ describe('the Story mixer', () => {
     }
   });
 
+  it('settles a twist’s own muddle on page 9', () => {
+    let settled = 0;
+    for (const kind of storyKinds) {
+      for (const story of childStories(kind, 40)) {
+        const twistId = skeletonOfCombo(story.entry.combo).split('--')[1];
+        const settles = twists.find((t) => t.id === twistId)?.settles;
+        if (!settles) continue;
+        settled++;
+        expect(story.story.text['6-7'].harder[8]).toContain(settles.core);
+      }
+    }
+    expect(settled).toBeGreaterThan(0);
+  });
+
   it('keeps a mystery’s new friend hidden until the discovery on page 7', () => {
     for (let s = 0; s < 40; s++) {
       const story = make({ idea: 'a dragon named Sparkle', kind: 'mystery', seed: 1600 + s });

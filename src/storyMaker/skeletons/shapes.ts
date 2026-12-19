@@ -367,7 +367,7 @@ export const shapes: readonly Shape[] = [
     id: 'fortunately',
     name: 'Good news, bad news',
     idea: 'Fortunately... unfortunately... the luck flips on every page.',
-    kinds: ['silly', 'galaxy', 'bedtime'],
+    kinds: ['silly', 'galaxy'],
     troubles: ['journey', 'weather', 'object'],
     outline: [
       'Fortunately, the day starts perfectly.',
@@ -1636,7 +1636,7 @@ export const shapes: readonly Shape[] = [
     id: 'trade-up',
     name: 'Trade up',
     idea: 'Starting with one small thing and trading it, swap by swap, for what they really need.',
-    kinds: ['silly', 'teamwork'],
+    kinds: ['silly', 'teamwork', 'bedtime'],
     troubles: ['object', 'journey', 'wish'],
     outline: [
       'The hero needs something big but has only something small.',
