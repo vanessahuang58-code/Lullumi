@@ -247,13 +247,16 @@ def assign_grades(families, hand, kept_out, level_of):
         for w in forms:
             if w in out:
                 continue
+            # A form the hand lists name (jeans, feed) keeps that grade, even when its family sits later.
+            form_fixed = hand.fixed_grade(w)
+            form_grade = grade if form_fixed is None else min(grade, form_fixed)
             if w in hand.dolch:
                 out[w] = (base, 'K', 'sight')
-            elif syllables(w) == 1 and grade <= 1:
-                out[w] = (base, GRADES[grade], 'easy')
+            elif syllables(w) == 1 and form_grade <= 1:
+                out[w] = (base, GRADES[form_grade], 'easy')
             else:
-                out[w] = (base, GRADES[grade], '')
-                added[grade] += 1
+                out[w] = (base, GRADES[form_grade], '')
+                added[form_grade] += 1
         while 2 <= filling <= 5 and added[filling] >= TARGETS[filling]:
             filling += 1
     # Hand-picked words the dictionary lacks, such as "don't" and story sounds.
