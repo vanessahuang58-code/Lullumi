@@ -230,12 +230,15 @@ export function mixStory(request: MixRequest, dictionary: Dictionary): MadeStory
   };
 }
 
+/** The lists a story's thing, toy, helper, ride and instrument come from. */
+export const thingDecks = ['objects', 'play', 'music', 'travel', 'jobs'] as const;
+
 let listed: ReadonlySet<string> | undefined;
 
-/** Every thing on our hand-checked lists, by its lowercase name, built once. */
+/** Every thing on the lists a story's things come from, by its lowercase name, built once. */
 function listedThings(): ReadonlySet<string> {
   listed ??= new Set(
-    Object.values(decks).flatMap((deck) => deck.map((item) => item.text.toLowerCase())),
+    thingDecks.flatMap((deck) => decks[deck].map((item) => item.text.toLowerCase())),
   );
   return listed;
 }
