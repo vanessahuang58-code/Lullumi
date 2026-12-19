@@ -135,7 +135,7 @@ export default {
   choices: [
     {
       afterPage: 5,
-      ask: 'Who should Lumi ask to help get the kite down: tall Stretch the giraffe, or big Barnaby the bear?',
+      ask: 'Who should {name} tell Lumi to ask for help with the kite: tall Stretch the giraffe, or big Barnaby the bear?',
       options: [
         {
           icon: '🦒',

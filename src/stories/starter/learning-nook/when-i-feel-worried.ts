@@ -149,7 +149,7 @@ export default {
     },
     {
       afterPage: 8,
-      ask: 'What tiny brave step should Bramble take first at the pool: watch the other kids, or dip her toes?',
+      ask: 'What tiny brave step should {name} help Bramble take first at the pool: watch the other kids, or dip her toes?',
       options: [
         {
           icon: '👀',
