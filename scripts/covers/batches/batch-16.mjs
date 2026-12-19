@@ -8,7 +8,7 @@ export default {
     sun: [480, 120],
     subjects: [
       S('volcano', 300, 400, 1.15, { color: '#8a9a7a' }),
-      S('otter', 450, 610, 0.5, { color: '#c8963a', belly: '#f0dca0', hat: 'beanie', mouth: 'o' }),
+      S('mouse', 450, 610, 0.5, { color: '#c8a070', hat: 'beanie', mouth: 'o' }),
       kid(130, 600, 0.5, { pose: 'point', mouth: 'o' }),
     ],
     props: ['bubbles'],

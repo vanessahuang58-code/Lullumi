@@ -78,6 +78,7 @@ function Setup() {
         name,
         age: ageGroupOn(new Date(), family),
         level: reader.level,
+        pet: reader.pet,
       }),
     ]);
     setStep('handover');

@@ -14,15 +14,19 @@ import {
 } from '@reactive/silk-native';
 import { Link } from 'expo-router';
 import { useState } from 'react';
-import { StyleSheet } from 'react-native';
+import { StyleSheet, View } from 'react-native';
+
+import { getAvatarLook } from '@/avatar/look';
+import { companions, type Companion } from '@/avatar/options';
 
 import {
   ageGroupLabels,
   ageGroups,
   readingLevels,
+  storyFiller,
   storyPages,
-  withName,
 } from '@/stories/starter/reading';
+import { storyPet } from '@/stories/starter/pet';
 import type { ReadingLevel } from '@/stories/starter/types';
 import { themes } from '@/theme/themes';
 import { ChoiceChips } from '@/ui/ChoiceChips';
@@ -31,6 +35,7 @@ import { Page } from '@/ui/Page';
 import type { Book } from './books';
 import { keepUnscrolled } from './keepUnscrolled';
 import { MovingPicture } from './MovingPicture';
+import { PetOnPage } from './PetOnPage';
 import {
   getBookmark,
   getReaderSettings,
@@ -65,11 +70,19 @@ function BookFlow({ book, night }: { readonly book: Book; readonly night: boolea
   const ctrl = useController();
   const settings = useSuspense(getReaderSettings);
   const bookmark = useSuspense(getBookmark, { book: story.id });
+  const look = useSuspense(getAvatarLook);
   const [hero, setHero] = useState<ReaderSettingsValues>({
     name: settings.name,
     age: settings.age,
     level: settings.level,
+    pet: settings.pet,
   });
+  // The child's own companion, once a character is built, for books with a spot for it.
+  const friend = story.petSpot && look.saved ? companions[look.companion] : undefined;
+  const petComes = friend !== undefined && hero.pet;
+  // Pictures of a pet-spot book leave the friend out; the app stands in whoever came along.
+  const standIn = companions.findIndex((c) => c.name === story.petSpot?.standIn);
+  const onPage = petComes ? look.companion : standIn >= 0 ? standIn : undefined;
   const [place, setPlace] = useState<Place>({ at: 'cover' });
   const [progress, setProgress] = useState<Progress>({ picks: [], keptGoing: false });
 
@@ -116,6 +129,7 @@ function BookFlow({ book, night }: { readonly book: Book; readonly night: boolea
       <Cover
         book={book}
         hero={hero}
+        friend={friend}
         onHeroChange={setHero}
         resumeAt={resumeAt}
         onOpen={() => open(0, [])}
@@ -137,7 +151,9 @@ function BookFlow({ book, night }: { readonly book: Book; readonly night: boolea
     );
   }
 
-  const pages = storyPages(story, hero.age, hero.level, name);
+  const pet = petComes ? storyPet(friend) : undefined;
+  const fill = storyFiller(story, name, pet);
+  const pages = storyPages(story, hero.age, hero.level, name, pet);
   const shown = steps.slice(0, reachableSteps(steps, progress));
   const current = Math.min(place.step, shown.length - 1);
   const next = current + 1 < shown.length ? current + 1 : undefined;
@@ -151,8 +167,9 @@ function BookFlow({ book, night }: { readonly book: Book; readonly night: boolea
             picture={book.pictures[step.page]!}
             night={night}
             pageLabel={`Page ${step.page + 1} of ${pages.length}`}
-            line={line === undefined ? undefined : withName(line, name)}
+            line={line === undefined ? undefined : fill(line)}
             text={pages[step.page]!}
+            pet={onPage}
           />
         );
       }
@@ -160,7 +177,7 @@ function BookFlow({ book, night }: { readonly book: Book; readonly night: boolea
         const moment = story.choices![step.choice]!;
         return (
           <Question
-            ask={withName(moment.ask, name)}
+            ask={fill(moment.ask)}
             options={moment.options.map((o) => `${o.icon} ${o.label}`)}
             picked={progress.picks[step.choice] ?? -1}
             onPick={(option) => pick(step.choice, option, at)}
@@ -247,6 +264,7 @@ function BookFlow({ book, night }: { readonly book: Book; readonly night: boolea
 function Cover({
   book,
   hero,
+  friend,
   onHeroChange,
   resumeAt,
   onOpen,
@@ -254,6 +272,8 @@ function Cover({
 }: {
   readonly book: Book;
   readonly hero: ReaderSettingsValues;
+  /** The child's companion, when the book has a spot for it. */
+  readonly friend: Companion | undefined;
   readonly onHeroChange: (hero: ReaderSettingsValues) => void;
   /** The step a bookmark saved, or 0 for none. */
   readonly resumeAt: number;
@@ -283,7 +303,11 @@ function Cover({
         />
 
         <Text role="body" tone="secondary">
-          {withName(story.blurb, hero.name.trim() || 'your child')}
+          {storyFiller(
+            story,
+            hero.name.trim() || 'your child',
+            friend && hero.pet ? storyPet(friend) : undefined,
+          )(story.blurb)}
         </Text>
 
         <Stack gap="2">
@@ -313,6 +337,18 @@ function Cover({
           value={hero.level}
           onChange={(level) => onHeroChange({ ...hero, level })}
         />
+
+        {friend ? (
+          <Choices
+            label={`Bring ${storyPet(friend).name} along?`}
+            options={[
+              { value: 'yes', text: '🐾 Yes, come along!' },
+              { value: 'no', text: 'Not this time' },
+            ]}
+            value={hero.pet ? 'yes' : 'no'}
+            onChange={(answer) => onHeroChange({ ...hero, pet: answer === 'yes' })}
+          />
+        ) : null}
 
         <Inline gap="3" wrap="wrap">
           {resumeAt > 0 ? (
@@ -352,6 +388,7 @@ function BookPage({
   pageLabel,
   line,
   text,
+  pet,
 }: {
   readonly picture: number;
   readonly night: boolean;
@@ -359,10 +396,15 @@ function BookPage({
   /** A line the child's last answer added, read before the page's own words. */
   readonly line: string | undefined;
   readonly text: string;
+  /** The friend standing in the picture's corner: the child's pet, or the book's stand-in. */
+  readonly pet: number | undefined;
 }) {
   return (
     <Stack gap="4">
-      <MovingPicture picture={picture} label={pageLabel} night={night} />
+      <View>
+        <MovingPicture picture={picture} label={pageLabel} night={night} />
+        {pet === undefined ? null : <PetOnPage companion={pet} height={96} style={styles.pet} />}
+      </View>
       {line === undefined ? null : (
         <Text role="body" tone="secondary" style={[styles.words, styles.line]}>
           {line}
@@ -497,6 +539,7 @@ function Ending({
 
 const styles = StyleSheet.create({
   fill: { flex: 1 },
+  pet: { position: 'absolute', right: 6, bottom: 2 },
   shrink: { flexShrink: 1 },
   center: { textAlign: 'center' },
   words: { fontSize: 22, lineHeight: 34 },

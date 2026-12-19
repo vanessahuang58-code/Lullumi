@@ -14,6 +14,8 @@ export class ReaderSettings extends Entity {
   readonly name: string = '';
   readonly age: AgeGroup = '4-5';
   readonly level: ReadingLevel = 'simple';
+  /** Whether the child's own companion comes along in books that have a spot for it. */
+  readonly pet: boolean = true;
 
   static override key = 'ReaderSettings';
 
@@ -24,11 +26,12 @@ export class ReaderSettings extends Entity {
       name: typeof input.name === 'string' ? input.name : '',
       ...(ageGroups.includes(input.age as AgeGroup) && { age: input.age }),
       ...(Object.hasOwn(readingLevels, input.level ?? '') && { level: input.level }),
+      ...(typeof input.pet === 'boolean' && { pet: input.pet }),
     };
   }
 }
 
-export type ReaderSettingsValues = Pick<ReaderSettings, 'name' | 'age' | 'level'>;
+export type ReaderSettingsValues = Pick<ReaderSettings, 'name' | 'age' | 'level' | 'pet'>;
 
 const settingsName = 'reader-settings';
 
