@@ -1,14 +1,14 @@
 import { a11yState, Button, Card, Heading, Inline, Stack, Text } from '@reactive/silk-native';
-import { Image } from 'expo-image';
 import { Link } from 'expo-router';
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
-import hero from '@/assets/brand/home/hero.webp';
 import { Bookshelf } from '@/stories/Bookshelf';
 import { moodList, moods, stories, type Mood } from '@/stories/catalog';
 import { brand } from '@/theme/palette';
 import { Page } from '@/ui/Page';
+
+import { HomeSlides } from './HomeSlides';
 
 /** At most this many books show on the home page; "See all" opens the rest. */
 const shelfPeek = 8;
@@ -20,14 +20,9 @@ export function Home() {
   return (
     <Page>
       <Stack gap="6">
-        <View style={styles.hero}>
-          <Image
-            source={hero}
-            style={styles.heroArt}
-            contentFit="cover"
-            accessibilityLabel="Lumi the fox reads a glowing storybook on the clouds under the moon."
-          />
-          {/* The picture already shows the name and promise; these keep them for screen readers and search. */}
+        <View>
+          <HomeSlides />
+          {/* The pictures already show the name and promise; these keep them for screen readers and search. */}
           <View style={styles.srOnly} testID="sr-only">
             <Heading level="1" size="xl">
               Lullumi
@@ -114,9 +109,6 @@ export function Home() {
 }
 
 const styles = StyleSheet.create({
-  hero: { width: '100%', maxWidth: 620, alignSelf: 'center', borderRadius: 28, overflow: 'hidden' },
-  // The picture is 1228 × 1281.
-  heroArt: { width: '100%', aspectRatio: 1228 / 1281 },
   srOnly: {
     position: 'absolute',
     top: 0,
