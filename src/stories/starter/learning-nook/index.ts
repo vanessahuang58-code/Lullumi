@@ -13,8 +13,10 @@ import myBusyBrain from './my-busy-brain';
 import myFiveSenses from './my-five-senses';
 import myHeartGoesThump from './my-heart-goes-thump';
 import saturnAndItsSparklyRings from './saturn-and-its-sparkly-rings';
+import snowIceAndWinterSleep from './snow-ice-and-winter-sleep';
 import starsAndStarPictures from './stars-and-star-pictures';
 import theBigFoodJourney from './the-big-food-journey';
+import theFourSeasons from './the-four-seasons';
 import theLightBulbAndTheLongGlow from './the-light-bulb-and-the-long-glow';
 import theLongNeckDinosaurs from './the-long-neck-dinosaurs';
 import theMoonIsNotCheese from './the-moon-is-not-cheese';
@@ -22,9 +24,11 @@ import theOctopusAndItsEightArms from './the-octopus-and-its-eight-arms';
 import theSunOurVeryOwnStar from './the-sun-our-very-own-star';
 import theTelephoneFromWiresToVideoCalls from './the-telephone-from-wires-to-video-calls';
 import theWrightBrothersFirstFlight from './the-wright-brothers-first-flight';
+import thunderAndLightning from './thunder-and-lightning';
 import tyrannosaurusRexTheTyrantLizardKing from './tyrannosaurus-rex-the-tyrant-lizard-king';
 import uranusNeptuneAndLittlePluto from './uranus-neptune-and-little-pluto';
 import whalesTheGiantsOfTheSea from './whales-the-giants-of-the-sea';
+import whereRainComesFrom from './where-rain-comes-from';
 
 /**
  * The Learning Nook: true, fun picture books about space, oceans, dinosaurs,
@@ -63,4 +67,9 @@ export const learningNookBooks: readonly StarterStory[] = [
   myBusyBrain,
   theBigFoodJourney,
   myFiveSenses,
+  // Weather and Seasons.
+  thunderAndLightning,
+  whereRainComesFrom,
+  theFourSeasons,
+  snowIceAndWinterSleep,
 ];

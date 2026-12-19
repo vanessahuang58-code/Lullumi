@@ -6354,6 +6354,46 @@ export const library: readonly LibraryEntry[] = [
     load: (): Pages => import('./starter/learning-nook/my-five-senses'),
   },
   {
+    id: 'thunder-and-lightning',
+    title: 'Thunder and Lightning',
+    mood: 'daytime',
+    genre: 'learnWeather',
+    blurb:
+      'Luna the wolf pup is NOT scared of thunder (she’s just hiding under a blanket for fun), so she and {name} find out what a storm really is: bumping ice, a giant spark hotter than the Sun, a boom that is only a sound, and a counting trick that tells how far away it is.',
+    pages: 10,
+    load: (): Pages => import('./starter/learning-nook/thunder-and-lightning'),
+  },
+  {
+    id: 'where-rain-comes-from',
+    title: 'Where Rain Comes From',
+    mood: 'daytime',
+    genre: 'learnWeather',
+    blurb:
+      'Mochi the panda loves quiet rainy days, so she and {name} follow a raindrop around the water cycle: up from a puddle as invisible vapour, into a fluffy cloud, down as rain shaped like a bun, back to the sea, and out the other side as a rainbow.',
+    pages: 10,
+    load: (): Pages => import('./starter/learning-nook/where-rain-comes-from'),
+  },
+  {
+    id: 'the-four-seasons',
+    title: 'The Four Seasons',
+    mood: 'daytime',
+    genre: 'learnWeather',
+    blurb:
+      'Maple the red panda doesn’t like sharing his bamboo, so his grandma says to watch how the seasons share with everyone. He and {name} find out why the Earth has seasons: a tilted planet, spring buds, long summer days, crunchy autumn leaves, snowy winters, Christmas at the beach, and places where it’s warm all year.',
+    pages: 10,
+    load: (): Pages => import('./starter/learning-nook/the-four-seasons'),
+  },
+  {
+    id: 'snow-ice-and-winter-sleep',
+    title: 'Snow, Ice and Winter Sleep',
+    mood: 'daytime',
+    genre: 'learnWeather',
+    blurb:
+      'Barnaby the sleepy bear says winter is his favourite season, and he and {name} find out why: six-armed snowflakes, Snowflake Bentley’s first snowflake photo, ice that floats, snow tunnels for mice, clever animal winter plans, and the long, cosy winter sleep of bears.',
+    pages: 10,
+    load: (): Pages => import('./starter/learning-nook/snow-ice-and-winter-sleep'),
+  },
+  {
     id: 'cinderella',
     title: 'Cinderella and the Starlight Ball',
     mood: 'bedtime',

@@ -807,6 +807,7 @@ import coverSnailWhoRodeAComet from '@/assets/covers/snail-who-rode-a-comet.webp
 import coverSnailWhoWasTooFast from '@/assets/covers/snail-who-was-too-fast.webp';
 import coverSneddonSlyfootIsDefinitelyADumpling from '@/assets/covers/sneddon-slyfoot-is-definitely-a-dumpling.webp';
 import coverSnowDayFortTrouble from '@/assets/covers/snow-day-fort-trouble.webp';
+import coverSnowIceAndWinterSleep from '@/assets/covers/snow-ice-and-winter-sleep.webp';
 import coverSnowWhiteAndRoseRedOnTheSnowyMoon from '@/assets/covers/snow-white-and-rose-red-on-the-snowy-moon.webp';
 import coverSnowballThatRolledThroughTown from '@/assets/covers/snowball-that-rolled-through-town.webp';
 import coverSnowflakeFairyBall from '@/assets/covers/snowflake-fairy-ball.webp';
@@ -886,6 +887,7 @@ import coverTheCreakyDoor from '@/assets/covers/the-creaky-door.webp';
 import coverTheDancingChurro from '@/assets/covers/the-dancing-churro.webp';
 import coverTheDayLumiMetLuna from '@/assets/covers/the-day-lumi-met-luna.webp';
 import coverTheDayLumiWasBraveIsh from '@/assets/covers/the-day-lumi-was-brave-ish.webp';
+import coverTheFourSeasons from '@/assets/covers/the-four-seasons.webp';
 import coverTheGirlWhoListened from '@/assets/covers/the-girl-who-listened.webp';
 import coverTheGrumpyMorningClub from '@/assets/covers/the-grumpy-morning-club.webp';
 import coverTheIncaCitiesInTheClouds from '@/assets/covers/the-inca-cities-in-the-clouds.webp';
@@ -920,6 +922,7 @@ import coverThorleyBrayfieldAndTheGreatSoggyCatastrophe from '@/assets/covers/th
 import coverThorntonIsNotBotheredAboutTheBackSeat from '@/assets/covers/thornton-is-not-bothered-about-the-back-seat.webp';
 import coverThorvaldHurrybottomSkipsToTheEnd from '@/assets/covers/thorvald-hurrybottom-skips-to-the-end.webp';
 import coverThumbelinaAndTheStarSwallow from '@/assets/covers/thumbelina-and-the-star-swallow.webp';
+import coverThunderAndLightning from '@/assets/covers/thunder-and-lightning.webp';
 import coverThurstonHayworthWantsThatStagGone from '@/assets/covers/thurston-hayworth-wants-that-stag-gone.webp';
 import coverTibbaldPricklemossAndTheWaltzingLion from '@/assets/covers/tibbald-pricklemoss-and-the-waltzing-lion.webp';
 import coverTiddlyGlimmerfinIsJustASprat from '@/assets/covers/tiddly-glimmerfin-is-just-a-sprat.webp';
@@ -988,6 +991,7 @@ import coverWhenSomethingNewHappens from '@/assets/covers/when-something-new-hap
 import coverWhenYouWakeUpTomorrow from '@/assets/covers/when-you-wake-up-tomorrow.webp';
 import coverWhereDidBlankieGo from '@/assets/covers/where-did-blankie-go.webp';
 import coverWhereDoesTheGarbageGo from '@/assets/covers/where-does-the-garbage-go.webp';
+import coverWhereRainComesFrom from '@/assets/covers/where-rain-comes-from.webp';
 import coverWhoElseFitsInTheTeacupBoat from '@/assets/covers/who-else-fits-in-the-teacup-boat.webp';
 import coverWhoWillBellBarnabusBristlebrow from '@/assets/covers/who-will-bell-barnabus-bristlebrow.webp';
 import coverWhyDoWeSleep from '@/assets/covers/why-do-we-sleep.webp';
@@ -1866,6 +1870,7 @@ export const coverArt: Readonly<Record<string, number>> = {
   'snail-who-was-too-fast': coverSnailWhoWasTooFast,
   'sneddon-slyfoot-is-definitely-a-dumpling': coverSneddonSlyfootIsDefinitelyADumpling,
   'snow-day-fort-trouble': coverSnowDayFortTrouble,
+  'snow-ice-and-winter-sleep': coverSnowIceAndWinterSleep,
   'snow-white-and-rose-red-on-the-snowy-moon': coverSnowWhiteAndRoseRedOnTheSnowyMoon,
   'snowball-that-rolled-through-town': coverSnowballThatRolledThroughTown,
   'snowflake-fairy-ball': coverSnowflakeFairyBall,
@@ -1946,6 +1951,7 @@ export const coverArt: Readonly<Record<string, number>> = {
   'the-dancing-churro': coverTheDancingChurro,
   'the-day-lumi-met-luna': coverTheDayLumiMetLuna,
   'the-day-lumi-was-brave-ish': coverTheDayLumiWasBraveIsh,
+  'the-four-seasons': coverTheFourSeasons,
   'the-girl-who-listened': coverTheGirlWhoListened,
   'the-grumpy-morning-club': coverTheGrumpyMorningClub,
   'the-inca-cities-in-the-clouds': coverTheIncaCitiesInTheClouds,
@@ -1981,6 +1987,7 @@ export const coverArt: Readonly<Record<string, number>> = {
   'thornton-is-not-bothered-about-the-back-seat': coverThorntonIsNotBotheredAboutTheBackSeat,
   'thorvald-hurrybottom-skips-to-the-end': coverThorvaldHurrybottomSkipsToTheEnd,
   'thumbelina-and-the-star-swallow': coverThumbelinaAndTheStarSwallow,
+  'thunder-and-lightning': coverThunderAndLightning,
   'thurston-hayworth-wants-that-stag-gone': coverThurstonHayworthWantsThatStagGone,
   'tibbald-pricklemoss-and-the-waltzing-lion': coverTibbaldPricklemossAndTheWaltzingLion,
   'tiddly-glimmerfin-is-just-a-sprat': coverTiddlyGlimmerfinIsJustASprat,
@@ -2049,6 +2056,7 @@ export const coverArt: Readonly<Record<string, number>> = {
   'when-you-wake-up-tomorrow': coverWhenYouWakeUpTomorrow,
   'where-did-blankie-go': coverWhereDidBlankieGo,
   'where-does-the-garbage-go': coverWhereDoesTheGarbageGo,
+  'where-rain-comes-from': coverWhereRainComesFrom,
   'who-else-fits-in-the-teacup-boat': coverWhoElseFitsInTheTeacupBoat,
   'who-will-bell-barnabus-bristlebrow': coverWhoWillBellBarnabusBristlebrow,
   'why-do-we-sleep': coverWhyDoWeSleep,

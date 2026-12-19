@@ -275,4 +275,44 @@ export const learningNookSpecs = {
     ],
     props: ['fireflies', 'notes'],
   },
+  'thunder-and-lightning': {
+    sky: 'deepnight',
+    ground: 'hills',
+    subjects: [
+      friend('luna', 300, 470, 1.0, { mouth: 'open' }),
+      S('cloudFriend', 450, 220, 0.6),
+      kid(120, 620, 0.44, { pose: 'point' }),
+    ],
+    props: ['rain'],
+  },
+  'where-rain-comes-from': {
+    sky: 'dawn',
+    ground: 'garden',
+    subjects: [
+      S('bamboo', 500, 470, 0.8),
+      friend('mochi', 290, 470, 1.0, { mouth: 'smile' }),
+      kid(120, 640, 0.4, { pose: 'up' }),
+    ],
+    props: ['rain'],
+  },
+  'the-four-seasons': {
+    sky: 'day',
+    ground: 'forest',
+    subjects: [
+      friend('maple', 300, 470, 1.0, { mouth: 'smile' }),
+      S('bamboo', 480, 520, 0.6),
+      kid(120, 620, 0.44, { pose: 'wave' }),
+    ],
+    props: ['leaves', 'petals'],
+  },
+  'snow-ice-and-winter-sleep': {
+    sky: 'dawn',
+    ground: 'snow',
+    subjects: [
+      friend('barnaby', 300, 470, 1.0, { mouth: 'smile' }),
+      S('tree', 490, 450, 0.8),
+      kid(120, 620, 0.44, { pose: 'up' }),
+    ],
+    props: ['snow'],
+  },
 };
