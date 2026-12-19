@@ -9,8 +9,12 @@ import jupiterTheGiantPlanet from './jupiter-the-giant-planet';
 import marsTheRedPlanet from './mars-the-red-planet';
 import maryAnningAndTheFossilBeach from './mary-anning-and-the-fossil-beach';
 import mercuryAndVenusTheHotNeighbours from './mercury-and-venus-the-hot-neighbours';
+import myBusyBrain from './my-busy-brain';
+import myFiveSenses from './my-five-senses';
+import myHeartGoesThump from './my-heart-goes-thump';
 import saturnAndItsSparklyRings from './saturn-and-its-sparkly-rings';
 import starsAndStarPictures from './stars-and-star-pictures';
+import theBigFoodJourney from './the-big-food-journey';
 import theLightBulbAndTheLongGlow from './the-light-bulb-and-the-long-glow';
 import theLongNeckDinosaurs from './the-long-neck-dinosaurs';
 import theMoonIsNotCheese from './the-moon-is-not-cheese';
@@ -54,4 +58,9 @@ export const learningNookBooks: readonly StarterStory[] = [
   theLightBulbAndTheLongGlow,
   theTelephoneFromWiresToVideoCalls,
   theWrightBrothersFirstFlight,
+  // My Amazing Body.
+  myHeartGoesThump,
+  myBusyBrain,
+  theBigFoodJourney,
+  myFiveSenses,
 ];

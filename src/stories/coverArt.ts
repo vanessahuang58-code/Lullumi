@@ -588,6 +588,9 @@ import coverMurgatroydSnoozewortBlamesHisLuck from '@/assets/covers/murgatroyd-s
 import coverMusicBoxDancer from '@/assets/covers/music-box-dancer.webp';
 import coverMusicBoxRoom from '@/assets/covers/music-box-room.webp';
 import coverMustacheThatRanAway from '@/assets/covers/mustache-that-ran-away.webp';
+import coverMyBusyBrain from '@/assets/covers/my-busy-brain.webp';
+import coverMyFiveSenses from '@/assets/covers/my-five-senses.webp';
+import coverMyHeartGoesThump from '@/assets/covers/my-heart-goes-thump.webp';
 import coverNanaGrumblegristSaysRighto from '@/assets/covers/nana-grumblegrist-says-righto.webp';
 import coverNeverAskThePondbottomsToBuildTogether from '@/assets/covers/never-ask-the-pondbottoms-to-build-together.webp';
 import coverNeverFeedACloudAPickle from '@/assets/covers/never-feed-a-cloud-a-pickle.webp';
@@ -861,6 +864,7 @@ import coverThankYouEcho from '@/assets/covers/thank-you-echo.webp';
 import coverThankYouFeast from '@/assets/covers/thank-you-feast.webp';
 import coverThaxterDusklewingIsOnTheWinningTeam from '@/assets/covers/thaxter-dusklewing-is-on-the-winning-team.webp';
 import coverTheBackwardsNotebook from '@/assets/covers/the-backwards-notebook.webp';
+import coverTheBigFoodJourney from '@/assets/covers/the-big-food-journey.webp';
 import coverTheBlankPage from '@/assets/covers/the-blank-page.webp';
 import coverTheCaseOfTheApplelessAppleTree from '@/assets/covers/the-case-of-the-appleless-apple-tree.webp';
 import coverTheCaseOfTheBonkedWalnutTree from '@/assets/covers/the-case-of-the-bonked-walnut-tree.webp';
@@ -1638,6 +1642,9 @@ export const coverArt: Readonly<Record<string, number>> = {
   'music-box-dancer': coverMusicBoxDancer,
   'music-box-room': coverMusicBoxRoom,
   'mustache-that-ran-away': coverMustacheThatRanAway,
+  'my-busy-brain': coverMyBusyBrain,
+  'my-five-senses': coverMyFiveSenses,
+  'my-heart-goes-thump': coverMyHeartGoesThump,
   'nana-grumblegrist-says-righto': coverNanaGrumblegristSaysRighto,
   'never-ask-the-pondbottoms-to-build-together': coverNeverAskThePondbottomsToBuildTogether,
   'never-feed-a-cloud-a-pickle': coverNeverFeedACloudAPickle,
@@ -1916,6 +1923,7 @@ export const coverArt: Readonly<Record<string, number>> = {
   'thank-you-feast': coverThankYouFeast,
   'thaxter-dusklewing-is-on-the-winning-team': coverThaxterDusklewingIsOnTheWinningTeam,
   'the-backwards-notebook': coverTheBackwardsNotebook,
+  'the-big-food-journey': coverTheBigFoodJourney,
   'the-blank-page': coverTheBlankPage,
   'the-case-of-the-appleless-apple-tree': coverTheCaseOfTheApplelessAppleTree,
   'the-case-of-the-bonked-walnut-tree': coverTheCaseOfTheBonkedWalnutTree,

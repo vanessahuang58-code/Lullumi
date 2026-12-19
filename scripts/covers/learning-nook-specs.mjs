@@ -234,4 +234,45 @@ export const learningNookSpecs = {
     ],
     props: ['sparkles'],
   },
+  'my-heart-goes-thump': {
+    sky: 'sunny',
+    ground: 'meadow',
+    subjects: [
+      friend('rory', 300, 470, 1.0, { mouth: 'open' }),
+      S('heart', 470, 360, 0.45),
+      kid(120, 620, 0.44, { pose: 'up' }),
+    ],
+    props: ['hearts'],
+  },
+  'my-busy-brain': {
+    sky: 'day',
+    ground: 'beach',
+    subjects: [
+      friend('homer', 300, 470, 1.0, { mouth: 'open' }),
+      S('seashell', 470, 640, 0.36),
+      kid(120, 620, 0.44, { pose: 'wave' }),
+    ],
+    props: ['bubbles', 'sparkles'],
+  },
+  'the-big-food-journey': {
+    sky: 'sunny',
+    ground: 'garden',
+    subjects: [
+      S('tree', 470, 430, 0.9),
+      friend('gumdrop', 290, 480, 1.0, { mouth: 'smile' }),
+      S('carrot', 130, 650, 0.36),
+      kid(470, 640, 0.4, { pose: 'wave' }),
+    ],
+    props: ['leaves'],
+  },
+  'my-five-senses': {
+    sky: 'dusk',
+    ground: 'forest',
+    subjects: [
+      friend('hazel', 300, 450, 1.0, { mouth: 'smile' }),
+      S('flower', 470, 640, 0.4),
+      kid(120, 620, 0.44, { pose: 'point' }),
+    ],
+    props: ['fireflies', 'notes'],
+  },
 };

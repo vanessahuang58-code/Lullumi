@@ -6314,6 +6314,46 @@ export const library: readonly LibraryEntry[] = [
     load: (): Pages => import('./starter/learning-nook/the-wright-brothers-first-flight'),
   },
   {
+    id: 'my-heart-goes-thump',
+    title: 'My Heart Goes Thump',
+    mood: 'daytime',
+    genre: 'learnBody',
+    blurb:
+      'Rory the lion has big feelings that make his heart go THUMP, so he and {name} find out what a heart is: a fist-sized pump that sends blood from nose to toes, goes lub-dub, beats faster when you run, and slows down with a few calm breaths.',
+    pages: 10,
+    load: (): Pages => import('./starter/learning-nook/my-heart-goes-thump'),
+  },
+  {
+    id: 'my-busy-brain',
+    title: 'My Busy Brain',
+    mood: 'daytime',
+    genre: 'learnBody',
+    blurb:
+      'Homer the otter’s brain jumps from shells to fish to bubbles, so he and {name} take a tour of the brain, one thing at a time: the bony helmet, billions of message-sending neurons, super-fast reflexes, the balance helper, practice paths and the dreams it makes at night.',
+    pages: 10,
+    load: (): Pages => import('./starter/learning-nook/my-busy-brain'),
+  },
+  {
+    id: 'the-big-food-journey',
+    title: 'The Big Food Journey',
+    mood: 'daytime',
+    genre: 'learnBody',
+    blurb:
+      'Gumdrop the koala only likes his favourite leaves, so he and {name} follow a snack on its big journey: chomping teeth, tasting tongue, a squeezy food pipe, a sloshing stomach, a long curly tube, and out the other end. Then it’s time for one tiny, brave new bite.',
+    pages: 10,
+    load: (): Pages => import('./starter/learning-nook/the-big-food-journey'),
+  },
+  {
+    id: 'my-five-senses',
+    title: 'My Five Senses',
+    mood: 'daytime',
+    genre: 'learnBody',
+    blurb:
+      'Hazel the owl notices everything, and sometimes it’s too much, so she and {name} explore the five senses one at a time: pupils, eardrums and the tiniest bone, sniffing noses, taste buds and fingertips. Then Hazel shares her calm plan for when the world gets too loud.',
+    pages: 10,
+    load: (): Pages => import('./starter/learning-nook/my-five-senses'),
+  },
+  {
     id: 'cinderella',
     title: 'Cinderella and the Starlight Ball',
     mood: 'bedtime',
