@@ -21,8 +21,8 @@ import {
   readingLevels,
   storyPages,
   withName,
-  type ReadingLevel,
-} from '@/stories/starter';
+} from '@/stories/starter/reading';
+import type { ReadingLevel } from '@/stories/starter/types';
 import { ClawMachine } from '@/modes/ClawMachine';
 import { LightsOff } from '@/modes/LightsOff';
 import {
@@ -42,6 +42,7 @@ import { Page } from '@/ui/Page';
 
 import type { Book } from './books';
 import { Choices } from './Choices';
+import { keepUnscrolled } from './keepUnscrolled';
 import { MovingPicture } from './MovingPicture';
 import { ReadAloudTurn } from './ReadAloudTurn';
 import { ReadingHelpSettings } from './ReadingHelpSettings';
@@ -378,6 +379,7 @@ function BookFlow({
   return (
     <Surface elevation="flat" radius="none" style={styles.fill}>
       <Pager.Root
+        ref={keepUnscrolled}
         value={String(current)}
         onValueChange={(value) => turnTo(Number(value))}
         style={styles.fill}
@@ -558,7 +560,7 @@ function Cover({
     <Page>
       <Stack gap="5">
         <Inline gap="2" align="center" wrap="nowrap">
-          <Link href="/library" asChild>
+          <Link href="/library" replace asChild>
             <Button variant="ghost" tone="neutral" size="lg" accessibilityLabel="Back to the shelf">
               ←
             </Button>
@@ -576,7 +578,7 @@ function Cover({
         />
 
         <Text role="body" tone="secondary">
-          {story.blurb}
+          {withName(story.blurb, hero.name.trim() || 'your child')}
         </Text>
 
         <Stack gap="2">
@@ -785,7 +787,7 @@ function Ending({
               ↺ Read again
             </Button>
           ) : null}
-          <Link href="/library" asChild>
+          <Link href="/library" replace asChild>
             <Button tone="accent" size="lg">
               📚 Back to the shelf
             </Button>

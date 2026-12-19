@@ -1,10 +1,19 @@
 import { a11yState, Button, Heading, Inline, Stack, Text } from '@reactive/silk-native';
 import { Link, Stack as Screen, useLocalSearchParams, useRouter } from 'expo-router';
-import { StyleSheet } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
 
 import { useTimeOfDay } from '@/modes/useMode';
-import { Bookshelf } from '@/stories/Bookshelf';
-import { isMood, moodLabel, moodList, stories, type Mood } from '@/stories/catalog';
+import {
+  isMood,
+  moodLabel,
+  moodList,
+  shelfList,
+  shelfNames,
+  shelfOf,
+  stories,
+  type Mood,
+} from '@/stories/catalog';
+import { StoryCard } from '@/stories/StoryCard';
 import { Page } from '@/ui/Page';
 import { useHydrated } from '@/ui/useHydrated';
 
@@ -15,7 +24,10 @@ const shelves: readonly { value: Shelf; label: string }[] = [
   ...moodList.map((mood) => ({ value: mood, label: moodLabel(mood) })),
 ];
 
-/** Every saved story, filtered by kind; the filter lives in the address (`?mood=`). */
+/**
+ * Every story, one row per genre shelf that scrolls sideways, filtered by kind;
+ * the filter lives in the address (`?mood=`).
+ */
 export function Library() {
   const router = useRouter();
   const params = useLocalSearchParams<{ mood?: string }>();
@@ -72,10 +84,32 @@ export function Library() {
         </Inline>
 
         <Text role="bodySm" tone="secondary">
-          {shown.length === 1 ? '1 story' : `${shown.length} stories`}
+          {storyCount(shown.length)}
         </Text>
 
-        <Bookshelf stories={shown} />
+        {shelfList.map((name) => {
+          const row = shown.filter((story) => shelfOf(story) === name);
+          if (row.length === 0) return null;
+          return (
+            <Stack key={name} gap="3">
+              <Heading level="2" size="sm">
+                {shelfNames[name]}
+              </Heading>
+              <ScrollView
+                horizontal
+                showsHorizontalScrollIndicator={false}
+                contentContainerStyle={styles.row}
+                accessibilityLabel={`${shelfNames[name]}, ${storyCount(row.length)}`}
+              >
+                {row.map((story) => (
+                  <View key={story.id} style={styles.book}>
+                    <StoryCard story={story} />
+                  </View>
+                ))}
+              </ScrollView>
+            </Stack>
+          );
+        })}
       </Stack>
     </Page>
   );
@@ -83,4 +117,11 @@ export function Library() {
 
 const styles = StyleSheet.create({
   shrink: { flexShrink: 1 },
+  row: { gap: 16, paddingBottom: 4 },
+  book: { width: 150 },
 });
+
+/** "1 story" or "12 stories". */
+export function storyCount(count: number): string {
+  return count === 1 ? '1 story' : `${count} stories`;
+}

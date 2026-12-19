@@ -19,6 +19,9 @@ jest.mock('expo-router', () => ({
   Stack: { Screen: () => null },
 }));
 
+jest.mock('@/stories/library');
+const { mockLoad } = jest.requireMock<{ mockLoad: { fails: number } }>('@/stories/library');
+
 function renderReader(book?: string) {
   mockParams.book = book;
   render(
@@ -91,9 +94,22 @@ describe('Reader', () => {
     jest.useRealTimers();
   });
 
-  it('says so when the book is not on the shelf', () => {
+  it('says so when the book is not on the shelf', async () => {
     renderReader('no-such-book');
-    expect(screen.getByText('📚 Pick a book')).toBeTruthy();
+    expect(await screen.findByText('📚 Pick a book')).toBeTruthy();
+  });
+
+  it('opens a book from the library once its words arrive', async () => {
+    renderReader('night-bakery');
+    expect(await screen.findByPlaceholderText("Child's name")).toBeTruthy();
+    expect(screen.queryByText('📖 The book is stuck')).toBeNull();
+  });
+
+  it('says when a book could not open, and opens it on try again', async () => {
+    mockLoad.fails = 1;
+    renderReader('night-bakery');
+    fireEvent.click(await screen.findByRole('button', { name: 'Try again' }));
+    expect(await screen.findByPlaceholderText("Child's name")).toBeTruthy();
   });
 
   it('opens only once the hero has a name', async () => {

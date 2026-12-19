@@ -17,6 +17,8 @@ async function leafBoxes(page: Page) {
     for (const el of Array.from(document.body.querySelectorAll<HTMLElement>('*'))) {
       const style = getComputedStyle(el);
       if (style.visibility === 'hidden' || style.display === 'none') continue;
+      // Text kept only for screen readers is out of sight by design.
+      if (el.closest('[data-testid="sr-only"]')) continue;
       const isText = Array.from(el.childNodes).some(
         (n) => n.nodeType === Node.TEXT_NODE && n.textContent?.trim(),
       );

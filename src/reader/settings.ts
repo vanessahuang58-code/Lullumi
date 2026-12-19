@@ -1,7 +1,8 @@
 import { Endpoint, Entity } from '@data-client/endpoint';
 
 import type { PassLevel } from '@/reading/match';
-import { ageGroups, readingLevels, type AgeGroup, type ReadingLevel } from '@/stories/starter';
+import { ageGroups, readingLevels } from '@/stories/starter/reading';
+import type { AgeGroup, ReadingLevel } from '@/stories/starter/types';
 import { loadSaved, save } from '@/storage/device';
 
 /** How often a page waits for the child to read it aloud before the next one opens. */

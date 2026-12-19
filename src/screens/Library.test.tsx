@@ -1,12 +1,12 @@
 import { describe, expect, it, jest } from '@jest/globals';
 import { DataProvider } from '@data-client/react';
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 
 import { save } from '@/storage/device';
-import { stories } from '@/stories/catalog';
+import { shelfList, shelfNames, shelfOf, stories } from '@/stories/catalog';
 import { ThemeRoot } from '@/theme/ThemeRoot';
 
-import { Library } from './Library';
+import { Library, storyCount } from './Library';
 
 const mockParams: { mood?: string } = {};
 const mockSetParams = jest.fn();
@@ -34,6 +34,43 @@ describe('Library', () => {
     expect(screen.getAllByRole('img', { name: /^Cover of / })).toHaveLength(stories.length);
     expect(screen.getByRole('radio', { name: /All/ }).getAttribute('aria-checked')).toBe('true');
   });
+
+  it('shows a row with its story count for every shelf that has stories', () => {
+    renderLibrary();
+    const shown = shelfList.filter((name) => stories.some((story) => shelfOf(story) === name));
+    expect(shown).toContain('favorites');
+    expect(shown).toContain('cultures');
+    for (const name of shown) {
+      const row = stories.filter((story) => shelfOf(story) === name);
+      expect(screen.getByRole('heading', { level: 2, name: shelfNames[name] })).toBeTruthy();
+      expect(screen.getByLabelText(`${shelfNames[name]}, ${storyCount(row.length)}`)).toBeTruthy();
+    }
+  });
+
+  it.each([
+    ['birthday-cake-that-ran-away', 'Lullumi Favorites'],
+    ['week-of-a-hundred-pancakes', 'Celebrations Around the World'],
+    ['cheddars-grand-plan-to-eat-the-moon', 'Meet the Lullumi Friends'],
+  ])('puts %s on the %s row', (id, shelf) => {
+    renderLibrary();
+    const story = stories.find((s) => s.id === id);
+    expect(story).toBeDefined();
+    const row = screen.getByLabelText(new RegExp(`^${shelf}, \\d+ stories$`));
+    expect(within(row).getByRole('img', { name: `Cover of ${story?.title}` })).toBeTruthy();
+  });
+
+  it('counts one story as "1 story"', () => {
+    expect(storyCount(1)).toBe('1 story');
+    expect(storyCount(0)).toBe('0 stories');
+    expect(storyCount(12)).toBe('12 stories');
+  });
+
+  it.each(stories.map((story) => [story.id, story.blurb] as const))(
+    'starts the shelf blurb of %s with a capital letter',
+    (_id, blurb) => {
+      expect(blurb).toMatch(/^\P{Ll}/u);
+    },
+  );
 
   it('shows only bedtime stories when asked', () => {
     renderLibrary('bedtime');
