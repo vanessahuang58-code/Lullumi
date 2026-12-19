@@ -3003,6 +3003,7 @@ junked	K	junk
 junking	K	junk	
 junks	K	junk	easy
 just	K	just	sight
+ka	K	ka	easy
 kangaroo	K	kangaroo	
 kangaroos	K	kangaroo	
 keep	K	keep	sight
@@ -6755,8 +6756,6 @@ airy	1	airy
 aisle	1	aisle	
 aisles	1	aisle	
 algae	1	algae	easy
-algebra	1	algebra	
-algebras	1	algebra	
 alien	1	alien	
 aliens	1	alien	
 alike	1	alike	
@@ -6789,8 +6788,6 @@ amazing	1	amazing
 amazingly	1	amazingly	
 ambulance	1	ambulance	
 ambulances	1	ambulance	
-anatomies	1	anatomy	
-anatomy	1	anatomy	
 ancestor	1	ancestor	
 ancestors	1	ancestor	
 anchor	1	anchor	
@@ -6819,6 +6816,8 @@ anniversaries	1	anniversary
 anniversary	1	anniversary	
 announce	1	announce	
 announced	1	announce	
+announcer	1	announcer	
+announcers	1	announcer	
 announces	1	announce	
 announcing	1	announce	
 annoy	1	annoy	
@@ -6975,10 +6974,16 @@ awes	1	awe
 awesome	1	awesome	
 awfully	1	awfully	
 awhile	1	awhile	
+babble	1	babble	
+babbled	1	babble	
+babbles	1	babble	
+babbling	1	babble	
 baboon	1	baboon	
 baboons	1	baboon	
 babysit	1	babysit	
 babysits	1	babysit	
+babysitter	1	babysitter	
+babysitters	1	babysitter	
 babysitting	1	babysit	
 backbone	1	backbone	
 backbones	1	backbone	
@@ -7014,10 +7019,10 @@ ballroom	1	ballroom
 ballrooms	1	ballroom	
 bandana	1	bandana	
 bandanas	1	bandana	
-bandit	1	bandit	
-bandits	1	bandit	
 banjo	1	banjo	
 banjos	1	banjo	
+banker	1	banker	
+bankers	1	banker	
 banner	1	banner	
 banners	1	banner	
 banquet	1	banquet	
@@ -7090,6 +7095,8 @@ becks	1	beck	easy
 become	1	become	
 becomes	1	become	
 becoming	1	become	
+beekeeper	1	beekeeper	
+beekeepers	1	beekeeper	
 beforehand	1	beforehand	
 befriend	1	befriend	
 befriended	1	befriend	
@@ -7128,6 +7135,8 @@ beyond	1	beyond	easy
 biker	1	biker	
 bikers	1	biker	
 bingo	1	bingo	
+binocular	1	binocular	
+binoculars	1	binocular	
 biology	1	biology	
 birch	1	birch	easy
 birches	1	birch	
@@ -7218,8 +7227,6 @@ boasts	1	boast	easy
 bobcat	1	bobcat	
 bobcats	1	bobcat	
 bodily	1	bodily	
-bodyguard	1	bodyguard	
-bodyguards	1	bodyguard	
 bog	1	bog	easy
 bogged	1	bog	
 bogging	1	bog	
@@ -7314,6 +7321,8 @@ bribe	1	bribe	easy
 bribed	1	bribe	
 bribes	1	bribe	
 bribing	1	bribe	
+bricklayer	1	bricklayer	
+bricklayers	1	bricklayer	
 bridal	1	bridal	
 bridals	1	bridal	
 bride	1	bride	easy
@@ -7432,7 +7441,8 @@ buzzards	1	buzzard
 cabinet	1	cabinet	
 cabinets	1	cabinet	
 cactus	1	cactus	
-calcium	1	calcium	
+cafeteria	1	cafeteria	
+cafeterias	1	cafeteria	
 calculation	1	calculation	
 calculations	1	calculation	
 calculator	1	calculator	
@@ -7477,6 +7487,10 @@ caravan	1	caravan
 caravans	1	caravan	
 cardinal	1	cardinal	
 cardinals	1	cardinal	
+career	1	career	
+careered	1	career	
+careering	1	career	
+careers	1	career	
 carnival	1	carnival	
 carnivals	1	carnival	
 carpenter	1	carpenter	
@@ -7515,6 +7529,8 @@ casts	1	cast	easy
 casual	1	casual	
 casually	1	casually	
 casuals	1	casual	
+catcher	1	catcher	
+catchers	1	catcher	
 catchier	1	catchy	
 catchiest	1	catchy	
 catchy	1	catchy	
@@ -7623,6 +7639,8 @@ cheekier	1	cheeky
 cheekiest	1	cheeky	
 cheeky	1	cheeky	
 cheerful	1	cheerful	
+cheerleader	1	cheerleader	
+cheerleaders	1	cheerleader	
 cheeseburger	1	cheeseburger	
 cheeseburgers	1	cheeseburger	
 cheesier	1	cheesy	
@@ -7675,8 +7693,6 @@ cinnamon	1	cinnamon
 circular	1	circular	
 circulars	1	circular	
 citrus	1	citrus	
-civilization	1	civilization	
-civilizations	1	civilization	
 clam	1	clam	easy
 clammed	1	clam	
 clamming	1	clam	
@@ -7711,6 +7727,8 @@ climbers	1	climber
 cling	1	cling	easy
 clinging	1	cling	
 clings	1	cling	easy
+clinic	1	clinic	
+clinics	1	clinic	
 clipboard	1	clipboard	
 clipboards	1	clipboard	
 clipper	1	clipper	
@@ -7755,8 +7773,6 @@ coax	1	coax	easy
 coaxed	1	coax	
 coaxes	1	coax	
 coaxing	1	coax	
-cobra	1	cobra	
-cobras	1	cobra	
 cobweb	1	cobweb	
 cobwebbed	1	cobweb	
 cobwebs	1	cobweb	
@@ -7795,6 +7811,7 @@ collision	1	collision
 collisions	1	collision	
 colonies	1	colony	
 colony	1	colony	
+colossal	1	colossal	
 colt	1	colt	easy
 colts	1	colt	easy
 combination	1	combination	
@@ -7860,6 +7877,7 @@ condor	1	condor
 condors	1	condor	
 conductor	1	conductor	
 conductors	1	conductor	
+confetti	1	confetti	
 confusion	1	confusion	
 confusions	1	confusion	
 conga	1	conga	
@@ -7896,10 +7914,14 @@ cooker	1	cooker
 cookers	1	cooker	
 cooler	1	cooler	
 coolers	1	cooler	
+coop	1	coop	easy
+cooped	1	coop	
 cooperate	1	cooperate	
 cooperated	1	cooperate	
 cooperates	1	cooperate	
 cooperating	1	cooperate	
+cooping	1	coop	
+coops	1	coop	easy
 copper	1	copper	
 coppers	1	copper	
 coral	1	coral	
@@ -8012,14 +8034,14 @@ crops	1	crop	easy
 crossings	1	crossing	
 crossroad	1	crossroad	
 crossroads	1	crossroad	
+crosswalk	1	crosswalk	
+crosswalks	1	crosswalk	
 crossword	1	crossword	
 crosswords	1	crossword	
 crouch	1	crouch	easy
 crouched	1	crouch	
 crouches	1	crouch	
 crouching	1	crouch	
-cruelties	1	cruelty	
-cruelty	1	cruelty	
 cruise	1	cruise	easy
 cruised	1	cruise	
 cruises	1	cruise	
@@ -8245,11 +8267,13 @@ dignity	1	dignity
 dim	1	dim	easy
 dimmed	1	dim	
 dimming	1	dim	
+dimple	1	dimple	
+dimpled	1	dimple	
+dimples	1	dimple	
+dimpling	1	dimple	
 dims	1	dim	easy
 dingo	1	dingo	
 dingoes	1	dingo	
-diploma	1	diploma	
-diplomas	1	diploma	
 direction	1	direction	
 directions	1	direction	
 disappointment	1	disappointment	
@@ -8302,17 +8326,20 @@ domes	1	dome
 doming	1	dome	
 doorbell	1	doorbell	
 doorbells	1	doorbell	
+doormat	1	doormat	
+doormats	1	doormat	
 doorstep	1	doorstep	
 doorsteps	1	doorstep	
 dorm	1	dorm	easy
 dorms	1	dorm	easy
-dos	1	dos	easy
 doubly	1	doubly	
 doubt	1	doubt	easy
 doubted	1	doubt	
 doubtful	1	doubtful	
 doubting	1	doubt	
 doubts	1	doubt	easy
+downpour	1	downpour	
+downpours	1	downpour	
 dragonflies	1	dragonfly	
 dragonfly	1	dragonfly	
 drain	1	drain	easy
@@ -8331,6 +8358,8 @@ dreidel	1	dreidel
 dresser	1	dresser	
 dressers	1	dresser	
 dressings	1	dressing	
+dressmaker	1	dressmaker	
+dressmakers	1	dressmaker	
 dribble	1	dribble	
 dribbled	1	dribble	
 dribbles	1	dribble	
@@ -8368,6 +8397,8 @@ dude	1	dude	easy
 dudes	1	dude	
 duet	1	duet	easy
 duets	1	duet	easy
+dugout	1	dugout	
+dugouts	1	dugout	
 dumpster	1	dumpster	
 dumpsters	1	dumpster	
 dune	1	dune	easy
@@ -8449,8 +8480,6 @@ elastics	1	elastic
 electric	1	electric	
 electricity	1	electricity	
 electrics	1	electric	
-electron	1	electron	
-electrons	1	electron	
 elegant	1	elegant	
 eleventh	1	eleventh	
 eliminate	1	eliminate	
@@ -8529,8 +8558,6 @@ events	1	event
 ever	1	ever	
 evil	1	evil	
 evils	1	evil	
-evolution	1	evolution	
-evolutions	1	evolution	
 exactly	1	exactly	
 example	1	example	
 exampled	1	example	
@@ -8602,8 +8629,6 @@ exploring	1	explore
 exterior	1	exterior	
 exteriors	1	exterior	
 extinct	1	extinct	
-extinction	1	extinction	
-extinctions	1	extinction	
 extra	1	extra	
 extraordinary	1	extraordinary	
 extras	1	extra	
@@ -8723,6 +8748,8 @@ finch	1	finch	easy
 finches	1	finch	
 findings	1	finding	
 finely	1	finely	
+fingernail	1	fingernail	
+fingernails	1	fingernail	
 fingerprint	1	fingerprint	
 fingerprinted	1	fingerprint	
 fingerprinting	1	fingerprint	
@@ -8862,7 +8889,6 @@ fourteenth	1	fourteenth
 fragile	1	fragile	
 fragrance	1	fragrance	
 fragrances	1	fragrance	
-frantic	1	frantic	
 free	1	free	easy
 freed	1	free	easy
 freedom	1	freedom	
@@ -8979,8 +9005,6 @@ genies	1	genie
 geographies	1	geography	
 geography	1	geography	
 geology	1	geology	
-geometries	1	geometry	
-geometry	1	geometry	
 gerbil	1	gerbil	
 gerbils	1	gerbil	
 germ	1	germ	easy
@@ -8995,6 +9019,8 @@ gigantic	1	gigantic
 gimel	1	gimel	
 giver	1	giver	
 givers	1	giver	
+gizmo	1	gizmo	
+gizmos	1	gizmo	
 glacier	1	glacier	
 glaciers	1	glacier	
 gladiator	1	gladiator	
@@ -9091,6 +9117,8 @@ grasshoppers	1	grasshopper
 grassland	1	grassland	
 grasslands	1	grassland	
 grateful	1	grateful	
+grater	1	grater	
+graters	1	grater	
 gratitude	1	gratitude	
 graveyard	1	graveyard	
 graveyards	1	graveyard	
@@ -9115,6 +9143,8 @@ greenhouses	1	greenhouse
 greetings	1	greeting	
 greyhound	1	greyhound	
 greyhounds	1	greyhound	
+griddle	1	griddle	
+griddles	1	griddle	
 grill	1	grill	easy
 grilling	1	grill	
 grills	1	grill	easy
@@ -9154,6 +9184,8 @@ grouchy	1	grouchy
 groupings	1	grouping	
 grove	1	grove	easy
 groves	1	grove	
+grower	1	grower	
+growers	1	grower	
 growth	1	growth	easy
 growths	1	growth	easy
 grub	1	grub	easy
@@ -9174,6 +9206,10 @@ guardian	1	guardian
 guardians	1	guardian	
 guarding	1	guard	
 guards	1	guard	easy
+guffaw	1	guffaw	
+guffawed	1	guffaw	
+guffawing	1	guffaw	
+guffaws	1	guffaw	
 guide	1	guide	easy
 guided	1	guide	
 guides	1	guide	
@@ -9182,7 +9218,6 @@ guinea	1	guinea
 guineas	1	guinea	
 gull	1	gull	easy
 gulled	1	gull	
-gullible	1	gullible	
 gullies	1	gully	
 gulling	1	gull	
 gulls	1	gull	easy
@@ -9210,6 +9245,8 @@ hail	1	hail	easy
 hailed	1	hail	
 hailing	1	hail	
 hails	1	hail	easy
+hailstorm	1	hailstorm	
+hailstorms	1	hailstorm	
 haircut	1	haircut	
 haircuts	1	haircut	
 haircutting	1	haircut	
@@ -9336,6 +9373,8 @@ heat	1	heat	easy
 heated	1	heat	
 heating	1	heat	
 heats	1	heat	easy
+heatwave	1	heatwave	
+heatwaves	1	heatwave	
 heave	1	heave	easy
 heaved	1	heave	
 heavenly	1	heavenly	
@@ -9352,6 +9391,7 @@ helium	1	helium
 helper	1	helper	
 helpers	1	helper	
 helpless	1	helpless	
+henhouse	1	henhouse	
 herd	1	herd	easy
 herded	1	herd	
 herding	1	herd	
@@ -9378,6 +9418,8 @@ hibernation	1	hibernation
 hidden	1	hidden	
 hideout	1	hideout	
 hideouts	1	hideout	
+highlighter	1	highlighter	
+highlighters	1	highlighter	
 hiker	1	hiker	
 hikers	1	hiker	
 hilarious	1	hilarious	
@@ -9514,6 +9556,7 @@ humbly	1	humbly
 humid	1	humid	
 humidity	1	humidity	
 hummus	1	hummus	
+humongous	1	humongous	
 humorous	1	humorous	
 humpback	1	humpback	
 humpbacked	1	humpback	
@@ -9548,7 +9591,6 @@ huskies	1	husky
 husky	1	husky	
 hut	1	hut	easy
 huts	1	hut	easy
-hydrogen	1	hydrogen	
 hymn	1	hymn	easy
 hymned	1	hymn	
 hymns	1	hymn	easy
@@ -9613,8 +9655,6 @@ incredible	1	incredible
 incredibly	1	incredibly	
 indeed	1	indeed	
 indigo	1	indigo	
-infinities	1	infinity	
-infinity	1	infinity	
 inflate	1	inflate	
 inflated	1	inflate	
 inflates	1	inflate	
@@ -9627,7 +9667,6 @@ inheriting	1	inherit
 inherits	1	inherit	
 injection	1	injection	
 injections	1	injection	
-injured	1	injured	
 inky	1	inky	
 inn	1	inn	easy
 inning	1	inn	
@@ -9649,8 +9688,6 @@ interrupt	1	interrupt
 interrupted	1	interrupt	
 interrupting	1	interrupt	
 interrupts	1	interrupt	
-intruder	1	intruder	
-intruders	1	intruder	
 invent	1	invent	
 invented	1	invent	
 inventing	1	invent	
@@ -9673,6 +9710,8 @@ inviting	1	invite
 invitingly	1	invitingly	
 iris	1	iris	
 irises	1	iris	
+islander	1	islander	
+islanders	1	islander	
 ivies	1	ivy	
 ivories	1	ivory	
 ivory	1	ivory	
@@ -9759,7 +9798,6 @@ junior	1	junior
 juniors	1	junior	
 juniper	1	juniper	
 junipers	1	juniper	
-ka	1	ka	easy
 karate	1	karate	
 kayak	1	kayak	easy
 kayaked	1	kayak	
@@ -9771,6 +9809,8 @@ kebab	1	kebab
 kebabs	1	kebab	
 keeper	1	keeper	
 keepers	1	keeper	
+keepsake	1	keepsake	
+keepsakes	1	keepsake	
 kelp	1	kelp	easy
 kennel	1	kennel	
 kenneled	1	kennel	
@@ -9796,6 +9836,12 @@ kitted	1	kit
 kitting	1	kit	
 knack	1	knack	easy
 knacks	1	knack	easy
+knead	1	knead	easy
+kneaded	1	knead	
+kneading	1	knead	
+kneads	1	knead	easy
+knickknack	1	knickknack	
+knickknacks	1	knickknack	
 knowledge	1	knowledge	
 knuckle	1	knuckle	
 knuckled	1	knuckle	
@@ -9822,6 +9868,7 @@ lairs	1	lair	easy
 landings	1	landing	
 language	1	language	
 languages	1	language	
+lanky	1	lanky	
 lantern	1	lantern	
 lanterns	1	lantern	
 lapse	1	lapse	easy
@@ -10022,12 +10069,16 @@ luggage	1	luggage
 lumber	1	lumber	
 lumbered	1	lumber	
 lumbering	1	lumber	
+lumberjack	1	lumberjack	
+lumberjacks	1	lumberjack	
 lumbers	1	lumber	
 lump	1	lump	easy
 lumped	1	lump	
 lumping	1	lump	
 lumps	1	lump	easy
 lunar	1	lunar	
+lunchroom	1	lunchroom	
+lunchrooms	1	lunchroom	
 lunchtime	1	lunchtime	
 lunchtimes	1	lunchtime	
 lung	1	lung	easy
@@ -10131,6 +10182,7 @@ mash	1	mash	easy
 mashed	1	mash	
 mashes	1	mash	
 mashing	1	mash	
+massive	1	massive	
 mast	1	mast	easy
 masted	1	mast	
 master	1	master	
@@ -10142,7 +10194,6 @@ masters	1	master
 masts	1	mast	easy
 material	1	material	
 materials	1	material	
-mathematics	1	mathematics	
 mattress	1	mattress	
 mattresses	1	mattress	
 mayo	1	mayo	easy
@@ -10152,7 +10203,6 @@ maze	1	maze	easy
 mazes	1	maze	
 meaningful	1	meaningful	
 meanings	1	meaning	
-measles	1	measles	
 measure	1	measure	
 measured	1	measure	
 measurement	1	measurement	
@@ -10184,6 +10234,7 @@ memorizing	1	memorize
 memory	1	memory	
 menorah	1	menorah	
 menorahs	1	menorah	
+menus	1	menus	
 mercury	1	mercury	
 mesh	1	mesh	easy
 meshed	1	mesh	
@@ -10299,6 +10350,10 @@ moods	1	mood	easy
 moody	1	moody	
 moonbeam	1	moonbeam	
 moonbeams	1	moonbeam	
+mope	1	mope	easy
+moped	1	mope	
+mopes	1	mope	
+moping	1	mope	
 mortar	1	mortar	
 mortared	1	mortar	
 mortaring	1	mortar	
@@ -10323,10 +10378,6 @@ mound	1	mound	easy
 mounded	1	mound	
 mounding	1	mound	
 mounds	1	mound	easy
-mourn	1	mourn	easy
-mourned	1	mourn	
-mourning	1	mourn	
-mourns	1	mourn	easy
 movement	1	movement	
 movements	1	movement	
 mover	1	mover	
@@ -10442,12 +10493,9 @@ nightgowns	1	nightgown
 nightingale	1	nightingale	
 nightingales	1	nightingale	
 nightly	1	nightly	
-nightmare	1	nightmare	
-nightmares	1	nightmare	
 nineteenth	1	nineteenth	
 ninja	1	ninja	
 ninjas	1	ninja	
-nitrogen	1	nitrogen	
 noble	1	noble	
 nobles	1	noble	
 nonstop	1	nonstop	
@@ -10508,6 +10556,8 @@ offer	1	offer
 offered	1	offer	
 offering	1	offer	
 offers	1	offer	
+officer	1	officer	
+officers	1	officer	
 often	1	often	
 ogre	1	ogre	easy
 ogres	1	ogre	
@@ -10558,8 +10608,6 @@ ornamented	1	ornament
 ornamenting	1	ornament	
 ornaments	1	ornament	
 orphan	1	orphan	
-orphanage	1	orphanage	
-orphanages	1	orphanage	
 orphaned	1	orphan	
 orphaning	1	orphan	
 orphans	1	orphan	
@@ -10763,6 +10811,8 @@ perching	1	perch
 perfectly	1	perfectly	
 perform	1	perform	
 performed	1	perform	
+performer	1	performer	
+performers	1	performer	
 performing	1	perform	
 performs	1	perform	
 perfume	1	perfume	
@@ -10782,8 +10832,6 @@ petaled	1	petal
 petals	1	petal	
 phantom	1	phantom	
 phantoms	1	phantom	
-pharmacies	1	pharmacy	
-pharmacy	1	pharmacy	
 pheasant	1	pheasant	
 pheasants	1	pheasant	
 photograph	1	photograph	
@@ -10792,7 +10840,6 @@ photographer	1	photographer
 photographers	1	photographer	
 photographing	1	photograph	
 photographs	1	photograph	
-physics	1	physics	
 pianist	1	pianist	
 pianists	1	pianist	
 pickier	1	picky	
@@ -10811,9 +10858,6 @@ pilgrims	1	pilgrim
 pillar	1	pillar	
 pillared	1	pillar	
 pillars	1	pillar	
-pimple	1	pimple	
-pimpled	1	pimple	
-pimples	1	pimple	
 pine	1	pine	easy
 pined	1	pine	
 pines	1	pine	
@@ -10845,12 +10889,13 @@ planking	1	plank
 planks	1	plank	easy
 planner	1	planner	
 planners	1	planner	
+planter	1	planter	
+planters	1	planter	
 plantings	1	planting	
 plaster	1	plaster	
 plastered	1	plaster	
 plastering	1	plaster	
 plasters	1	plaster	
-platinum	1	platinum	
 platter	1	platter	
 platters	1	platter	
 platypus	1	platypus	
@@ -10905,7 +10950,6 @@ pointy	1	pointy
 poison	1	poison	
 poisoned	1	poison	
 poisoning	1	poison	
-poisonous	1	poisonous	
 poisons	1	poison	
 pollen	1	pollen	
 pollens	1	pollen	
@@ -11065,8 +11109,6 @@ puncture	1	puncture
 punctured	1	puncture	
 punctures	1	puncture	
 puncturing	1	puncture	
-punishment	1	punishment	
-punishments	1	punishment	
 pupil	1	pupil	
 pupils	1	pupil	
 pure	1	pure	easy
@@ -11175,8 +11217,6 @@ rashes	1	rash
 rattle	1	rattle	
 rattled	1	rattle	
 rattles	1	rattle	
-rattlesnake	1	rattlesnake	
-rattlesnakes	1	rattlesnake	
 rattling	1	rattle	
 rattly	1	rattly	
 raven	1	raven	
@@ -11418,6 +11458,10 @@ roam	1	roam	easy
 roamed	1	roam	
 roaming	1	roam	
 roams	1	roam	easy
+roast	1	roast	easy
+roasted	1	roast	
+roasting	1	roast	
+roasts	1	roast	easy
 robber	1	robber	
 robberies	1	robbery	
 robbers	1	robber	
@@ -11506,6 +11550,7 @@ safeties	1	safety
 safety	1	safety	
 saga	1	saga	
 sagas	1	saga	
+saggy	1	saggy	
 salamander	1	salamander	
 salamanders	1	salamander	
 salesman	1	salesman	
@@ -11535,7 +11580,6 @@ sapling	1	sapling
 saplings	1	sapling	
 sapphire	1	sapphire	
 sapphires	1	sapphire	
-sarcastic	1	sarcastic	
 sardine	1	sardine	
 sardines	1	sardine	
 satellite	1	satellite	
@@ -11600,6 +11644,8 @@ scorch	1	scorch	easy
 scorched	1	scorch	
 scorches	1	scorch	
 scorching	1	scorch	
+scoreboard	1	scoreboard	
+scoreboards	1	scoreboard	
 scorpion	1	scorpion	
 scorpions	1	scorpion	
 scout	1	scout	easy
@@ -11622,6 +11668,7 @@ scraping	1	scrape
 scrapped	1	scrap	
 scrapping	1	scrap	
 scraps	1	scrap	easy
+scrawny	1	scrawny	
 screech	1	screech	easy
 screeched	1	screech	
 screeches	1	screech	
@@ -11746,6 +11793,7 @@ shimmer	1	shimmer
 shimmered	1	shimmer	
 shimmering	1	shimmer	
 shimmers	1	shimmer	
+shimmery	1	shimmery	
 shipwreck	1	shipwreck	
 shipwrecked	1	shipwreck	
 shipwrecks	1	shipwreck	
@@ -11753,10 +11801,14 @@ shock	1	shock	easy
 shocked	1	shock	
 shocking	1	shock	
 shocks	1	shock	easy
+shoemaker	1	shoemaker	
+shoemakers	1	shoemaker	
 shone	1	shone	easy
 shoot	1	shoot	easy
 shooting	1	shoot	
 shoots	1	shoot	easy
+shopkeeper	1	shopkeeper	
+shopkeepers	1	shopkeeper	
 shopper	1	shopper	
 shoppers	1	shopper	
 shortcut	1	shortcut	
@@ -11840,6 +11892,10 @@ silkier	1	silky
 silkiest	1	silky	
 silky	1	silky	
 silverware	1	silverware	
+simmer	1	simmer	
+simmered	1	simmer	
+simmering	1	simmer	
+simmers	1	simmer	
 simpler	1	simpler	
 simplest	1	simplest	
 simplicities	1	simplicity	
@@ -11880,6 +11936,8 @@ sketchy	1	sketchy
 skiers	1	skier	easy
 skill	1	skill	easy
 skilled	1	skill	
+skillet	1	skillet	
+skillets	1	skillet	
 skillful	1	skillful	
 skilling	1	skill	
 skills	1	skill	easy
@@ -11891,6 +11949,7 @@ skipper	1	skipper
 skippered	1	skipper	
 skippering	1	skipper	
 skippers	1	skipper	
+skis	1	skis	easy
 skyline	1	skyline	
 skylines	1	skyline	
 skyscraper	1	skyscraper	
@@ -11905,6 +11964,10 @@ sleek	1	sleek	easy
 sleeper	1	sleeper	
 sleepers	1	sleeper	
 sleepless	1	sleepless	
+sleepover	1	sleepover	
+sleepovers	1	sleepover	
+sleet	1	sleet	easy
+sleeting	1	sleet	
 sleeve	1	sleeve	easy
 sleeved	1	sleeve	
 sleeves	1	sleeve	
@@ -11950,6 +12013,7 @@ slumbered	1	slumber
 slumbering	1	slumber	
 slumbers	1	slumber	
 slush	1	slush	easy
+slushy	1	slushy	
 sly	1	sly	easy
 smarter	1	smarter	
 smartest	1	smartest	
@@ -12003,6 +12067,9 @@ snowboard	1	snowboard
 snowboarded	1	snowboard	
 snowboarding	1	snowboard	
 snowboards	1	snowboard	
+snowmobile	1	snowmobile	
+snowmobiles	1	snowmobile	
+snowmobiling	1	snowmobile	
 snug	1	snug	easy
 snugged	1	snug	
 snugs	1	snug	easy
@@ -12016,7 +12083,6 @@ sobbing	1	sob
 sobs	1	sob	easy
 socket	1	socket	
 sockets	1	socket	
-sodium	1	sodium	
 softball	1	softball	
 softballs	1	softball	
 solar	1	solar	
@@ -12094,6 +12160,8 @@ spiked	1	spike
 spikes	1	spike	
 spiking	1	spike	
 spinach	1	spinach	
+spine	1	spine	easy
+spines	1	spine	
 spiral	1	spiral	
 spiraled	1	spiral	
 spiraling	1	spiral	
@@ -12212,6 +12280,10 @@ stalking	1	stalk
 stalks	1	stalk	easy
 stallion	1	stallion	
 stallions	1	stallion	
+stammer	1	stammer	
+stammered	1	stammer	
+stammering	1	stammer	
+stammers	1	stammer	
 stampede	1	stampede	
 stampeded	1	stampede	
 stampedes	1	stampede	
@@ -12271,9 +12343,6 @@ stiffness	1	stiffness
 stiffs	1	stiff	easy
 stingray	1	stingray	
 stingrays	1	stingray	
-stink	1	stink	easy
-stinking	1	stink	
-stinks	1	stink	easy
 stitch	1	stitch	easy
 stitched	1	stitch	
 stitches	1	stitch	
@@ -12290,10 +12359,14 @@ stoppered	1	stopper
 stoppers	1	stopper	
 stork	1	stork	easy
 storks	1	stork	easy
+storyteller	1	storyteller	
+storytellers	1	storyteller	
 stout	1	stout	easy
 stouts	1	stout	easy
 straight	1	straight	easy
 straights	1	straight	easy
+strainer	1	strainer	
+strainers	1	strainer	
 strand	1	strand	easy
 stranded	1	strand	
 stranding	1	strand	
@@ -12308,6 +12381,8 @@ streak	1	streak	easy
 streaked	1	streak	
 streaking	1	streak	
 streaks	1	streak	easy
+streamer	1	streamer	
+streamers	1	streamer	
 strength	1	strength	easy
 strengths	1	strength	easy
 stretcher	1	stretcher	
@@ -12416,6 +12491,8 @@ surface	1	surface
 surfaced	1	surface	
 surfaces	1	surface	
 surfacing	1	surface	
+surfboard	1	surfboard	
+surfboards	1	surfboard	
 surfed	1	surf	
 surfer	1	surfer	
 surfers	1	surfer	
@@ -12435,8 +12512,6 @@ survives	1	survive
 surviving	1	survive	
 sushi	1	sushi	
 suspense	1	suspense	
-suspicion	1	suspicion	
-suspicions	1	suspicion	
 swamp	1	swamp	easy
 swamped	1	swamp	
 swamping	1	swamp	
@@ -12511,6 +12586,7 @@ taloned	1	talon
 talons	1	talon	
 tambourine	1	tambourine	
 tambourines	1	tambourine	
+tangier	1	tangy	
 tangle	1	tangle	
 tangled	1	tangle	
 tangles	1	tangle	
@@ -12518,6 +12594,7 @@ tangling	1	tangle
 tango	1	tango	
 tangoed	1	tango	
 tangos	1	tango	
+tangy	1	tangy	
 tanker	1	tanker	
 tankers	1	tanker	
 tantrum	1	tantrum	
@@ -12539,6 +12616,7 @@ tattled	1	tattle
 tattles	1	tattle	
 tattling	1	tattle	
 taught	1	taught	easy
+taxis	1	taxis	
 teachings	1	teaching	
 teamwork	1	teamwork	
 tease	1	tease	easy
@@ -12550,10 +12628,6 @@ teen	1	teen	easy
 teeniest	1	teeny	
 teens	1	teen	easy
 teeny	1	teeny	
-telegraph	1	telegraph	
-telegraphed	1	telegraph	
-telegraphing	1	telegraph	
-telegraphs	1	telegraph	
 telescope	1	telescope	
 telescoped	1	telescope	
 telescopes	1	telescope	
@@ -12573,7 +12647,6 @@ termite	1	termite
 termites	1	termite	
 terribly	1	terribly	
 terrific	1	terrific	
-terrified	1	terrified	
 terrifies	1	terrify	
 terrify	1	terrify	
 test	1	test	easy
@@ -12587,8 +12660,12 @@ thaw	1	thaw	easy
 thawed	1	thaw	
 thawing	1	thaw	
 thaws	1	thaw	easy
+theater	1	theater	
+theaters	1	theater	
 thermometer	1	thermometer	
 thermometers	1	thermometer	
+thermos	1	thermos	
+thermoses	1	thermos	
 thicken	1	thicken	
 thickened	1	thicken	
 thickening	1	thicken	
@@ -12616,10 +12693,6 @@ though	1	though	easy
 thought	1	thought	easy
 thoughtful	1	thoughtful	
 thoughts	1	thought	easy
-threaten	1	threaten	
-threatened	1	threaten	
-threatening	1	threaten	
-threatens	1	threaten	
 thrill	1	thrill	easy
 thrilled	1	thrill	
 thrilling	1	thrill	
@@ -12676,6 +12749,9 @@ titles	1	title
 titling	1	title	
 toasties	1	toasty	
 toasty	1	toasty	
+toboggan	1	toboggan	
+tobogganing	1	toboggan	
+toboggans	1	toboggan	
 toddler	1	toddler	
 toddlers	1	toddler	
 toenail	1	toenail	
@@ -12786,14 +12862,14 @@ trifle	1	trifle
 trifled	1	trifle	
 trifles	1	trifle	
 trifling	1	trifle	
-trillion	1	trillion	
-trillions	1	trillion	
 trilogies	1	trilogy	
 trilogy	1	trilogy	
 trim	1	trim	easy
 trimmed	1	trim	
 trimming	1	trim	
 trims	1	trim	easy
+trinket	1	trinket	
+trinkets	1	trinket	
 triplet	1	triplet	
 triplets	1	triplet	
 triumph	1	triumph	easy
@@ -13009,8 +13085,6 @@ violet	1	violet
 violets	1	violet	
 violin	1	violin	
 violins	1	violin	
-viper	1	viper	
-vipers	1	viper	
 visitor	1	visitor	
 visitors	1	visitor	
 vitamin	1	vitamin	
@@ -13138,10 +13212,6 @@ welcoming	1	welcome
 wellies	1	welly	
 welly	1	welly	
 wept	1	wept	easy
-whack	1	whack	easy
-whacked	1	whack	
-whacking	1	whack	
-whacks	1	whack	easy
 wharf	1	wharf	easy
 whatever	1	whatever	
 wheat	1	wheat	easy
@@ -13183,8 +13253,6 @@ wilder	1	wilder
 wilderness	1	wilderness	
 wildernesses	1	wilderness	
 wildest	1	wildest	
-wildfire	1	wildfire	
-wildfires	1	wildfire	
 wildlife	1	wildlife	
 wildly	1	wildly	
 willingly	1	willingly	
@@ -13291,13 +13359,14 @@ yolked	1	yolk
 yolks	1	yolk	easy
 youngster	1	youngster	
 youngsters	1	youngster	
-yous	1	yous	easy
 youthful	1	youthful	
 zest	1	zest	easy
 zigzag	1	zigzag	
 zigzagged	1	zigzag	
 zigzagging	1	zigzag	
 zigzags	1	zigzag	
+zookeeper	1	zookeeper	
+zookeepers	1	zookeeper	
 zucchini	1	zucchini	
 abbey	2	abbey	
 abbeys	2	abbey	
@@ -13639,7 +13708,9 @@ alerted	2	alert
 alerting	2	alert	
 alerts	2	alert	
 ales	2	ale	
+algebra	2	algebra	
 algebraic	2	algebraic	
+algebras	2	algebra	
 algorithm	2	algorithm	
 algorithms	2	algorithm	
 alias	2	alias	
@@ -13762,6 +13833,8 @@ analogy	2	analogy
 analyst	2	analyst	
 analysts	2	analyst	
 anarchy	2	anarchy	
+anatomies	2	anatomy	
+anatomy	2	anatomy	
 ancestral	2	ancestral	
 ancestries	2	ancestry	
 ancestry	2	ancestry	
@@ -13787,8 +13860,6 @@ annexes	2	annex
 annexing	2	annex	
 announcement	2	announcement	
 announcements	2	announcement	
-announcer	2	announcer	
-announcers	2	announcer	
 annual	2	annual	
 annually	2	annually	
 annuals	2	annual	
@@ -13954,8 +14025,6 @@ ascend	2	ascend
 ascended	2	ascend	
 ascending	2	ascend	
 ascends	2	ascend	
-ascension	2	ascension	
-ascensions	2	ascension	
 ascent	2	ascent	
 ascents	2	ascent	
 ascertain	2	ascertain	
@@ -14015,7 +14084,6 @@ astonished	2	astonish
 astonishes	2	astonish	
 astound	2	astound	
 astounded	2	astound	
-astounding	2	astounding	
 astounds	2	astound	
 astray	2	astray	
 astronomer	2	astronomer	
@@ -14123,10 +14191,6 @@ axles	2	axle
 aye	2	aye	
 ayes	2	aye	
 azure	2	azure	
-babble	2	babble	
-babbled	2	babble	
-babbles	2	babble	
-babbling	2	babble	
 bachelor	2	bachelor	
 bachelors	2	bachelor	
 backdrop	2	backdrop	
@@ -14163,6 +14227,8 @@ ballasts	2	ballast
 balm	2	balm	
 balms	2	balm	
 banal	2	banal	
+bandit	2	bandit	
+bandits	2	bandit	
 bandwagon	2	bandwagon	
 bandwagons	2	bandwagon	
 bandwidth	2	bandwidth	
@@ -14171,8 +14237,6 @@ banish	2	banish
 banished	2	banish	
 banishes	2	banish	
 banishing	2	banish	
-banker	2	banker	
-bankers	2	banker	
 bankrupt	2	bankrupt	
 bankruptcies	2	bankruptcy	
 bankruptcy	2	bankruptcy	
@@ -14366,7 +14430,6 @@ biologists	2	biologist
 biopsied	2	biopsy	
 biopsies	2	biopsy	
 biopsy	2	biopsy	
-bitterness	2	bitterness	
 bizarre	2	bizarre	
 blacken	2	blacken	
 blackened	2	blacken	
@@ -14457,6 +14520,8 @@ bode	2	bode
 boded	2	bode	
 bodes	2	bode	
 boding	2	bode	
+bodyguard	2	bodyguard	
+bodyguards	2	bodyguard	
 boggle	2	boggle	
 boggled	2	boggle	
 boggles	2	boggle	
@@ -14684,6 +14749,7 @@ cadet	2	cadet
 cadets	2	cadet	
 cads	2	cad	
 caffeine	2	caffeine	
+calcium	2	calcium	
 calculus	2	calculus	
 caliber	2	caliber	
 calibers	2	caliber	
@@ -14735,10 +14801,6 @@ capturing	2	capture
 carat	2	carat	
 carats	2	carat	
 cardiac	2	cardiac	
-career	2	career	
-careered	2	career	
-careering	2	career	
-careers	2	career	
 caress	2	caress	
 caressed	2	caress	
 caresses	2	caress	
@@ -14980,6 +15042,8 @@ citations	2	citation
 citizen	2	citizen	
 citizens	2	citizen	
 citizenship	2	citizenship	
+civilization	2	civilization	
+civilizations	2	civilization	
 civilized	2	civilized	
 clad	2	clad	
 cladding	2	clad	
@@ -15029,7 +15093,6 @@ clenches	2	clench
 clenching	2	clench	
 clergy	2	clergy	
 cleric	2	cleric	
-clerical	2	clerical	
 clerics	2	cleric	
 clerk	2	clerk	
 clerked	2	clerk	
@@ -15074,6 +15137,8 @@ cobbler	2	cobbler
 cobblers	2	cobbler	
 cobbles	2	cobble	
 cobbling	2	cobble	
+cobra	2	cobra	
+cobras	2	cobra	
 cobs	2	cob	
 cockier	2	cocky	
 cockiest	2	cocky	
@@ -15115,7 +15180,6 @@ colon	2	colon
 colonial	2	colonial	
 colonials	2	colonial	
 colons	2	colon	
-colossal	2	colossal	
 column	2	column	
 columned	2	column	
 columns	2	column	
@@ -15530,16 +15594,12 @@ convoy	2	convoy
 convoyed	2	convoy	
 convoying	2	convoy	
 convoys	2	convoy	
-coop	2	coop	
-cooped	2	coop	
 cooper	2	cooper	
 cooperation	2	cooperation	
 cooperative	2	cooperative	
 cooperatives	2	cooperative	
 coopering	2	cooper	
 coopers	2	cooper	
-cooping	2	coop	
-coops	2	coop	
 coordination	2	coordination	
 coordinator	2	coordinator	
 coordinators	2	coordinator	
@@ -15602,7 +15662,6 @@ couple	2	couple
 coupled	2	couple	
 couples	2	couple	
 coupling	2	couple	
-couplings	2	coupling	
 courage	2	courage	
 courier	2	courier	
 couriered	2	courier	
@@ -15711,6 +15770,8 @@ crucified	2	crucify
 crucifies	2	crucify	
 crucify	2	crucify	
 crucifying	2	crucify	
+cruelties	2	cruelty	
+cruelty	2	cruelty	
 cruiser	2	cruiser	
 cruisers	2	cruiser	
 crumple	2	crumple	
@@ -16234,10 +16295,6 @@ diminish	2	diminish
 diminished	2	diminish	
 diminishes	2	diminish	
 diminishing	2	diminish	
-dimple	2	dimple	
-dimpled	2	dimple	
-dimples	2	dimple	
-dimpling	2	dimple	
 din	2	din	
 dine	2	dine	
 dined	2	dine	
@@ -16247,7 +16304,9 @@ diocese	2	diocese
 dioceses	2	diocese	
 dioxide	2	dioxide	
 dioxides	2	dioxide	
+diploma	2	diploma	
 diplomacy	2	diplomacy	
+diplomas	2	diploma	
 diplomat	2	diplomat	
 diplomatic	2	diplomatic	
 diplomatics	2	diplomatic	
@@ -16522,6 +16581,7 @@ dooming	2	doom
 dooms	2	doom	
 dormant	2	dormant	
 dorsal	2	dorsal	
+dos	2	dos	
 dosage	2	dosage	
 dosages	2	dosage	
 dose	2	dose	
@@ -16587,8 +16647,6 @@ duff	2	duff
 duffed	2	duff	
 duffing	2	duff	
 duffs	2	duff	
-dugout	2	dugout	
-dugouts	2	dugout	
 duly	2	duly	
 dumber	2	dumber	
 dumbest	2	dumbest	
@@ -16675,6 +16733,8 @@ elector	2	elector
 electoral	2	electoral	
 electors	2	elector	
 electrical	2	electrical	
+electron	2	electron	
+electrons	2	electron	
 elegance	2	elegance	
 element	2	element	
 elementary	2	elementary	
@@ -16967,6 +17027,8 @@ evoke	2	evoke
 evoked	2	evoke	
 evokes	2	evoke	
 evoking	2	evoke	
+evolution	2	evolution	
+evolutions	2	evolution	
 exact	2	exact	
 exacted	2	exact	
 exacting	2	exact	
@@ -17083,6 +17145,8 @@ expulsions	2	expulsion
 exquisite	2	exquisite	
 extant	2	extant	
 extensively	2	extensively	
+extinction	2	extinction	
+extinctions	2	extinction	
 extinguish	2	extinguish	
 extinguished	2	extinguish	
 extinguishes	2	extinguish	
@@ -17237,7 +17301,6 @@ fictional	2	fictional
 fictions	2	fiction	
 fiend	2	fiend	
 fiends	2	fiend	
-fiercely	2	fiercely	
 filings	2	filing	
 fillet	2	fillet	
 filleted	2	fillet	
@@ -17457,6 +17520,7 @@ frank	2	frank
 franked	2	frank	
 franking	2	frank	
 franks	2	frank	
+frantic	2	frantic	
 fraudulent	2	fraudulent	
 fraught	2	fraught	
 fray	2	fray	
@@ -17580,12 +17644,9 @@ gape	2	gape
 gaped	2	gape	
 gapes	2	gape	
 gaping	2	gape	
-garb	2	garb	
-garbed	2	garb	
 garble	2	garble	
 garbled	2	garble	
 garbling	2	garble	
-garbs	2	garb	
 garland	2	garland	
 garlanded	2	garland	
 garlanding	2	garland	
@@ -17642,6 +17703,8 @@ gentry	2	gentry
 gents	2	gent	
 genuinely	2	genuinely	
 genus	2	genus	
+geometries	2	geometry	
+geometry	2	geometry	
 gesture	2	gesture	
 gestured	2	gesture	
 gestures	2	gesture	
@@ -17814,8 +17877,6 @@ grouse	2	grouse
 groused	2	grouse	
 grouses	2	grouse	
 grousing	2	grouse	
-grower	2	grower	
-growers	2	grower	
 gruel	2	gruel	
 grueling	2	gruel	
 gruesome	2	gruesome	
@@ -17830,6 +17891,7 @@ guise	2	guise
 guises	2	guise	
 gulf	2	gulf	
 gulfs	2	gulf	
+gullible	2	gullible	
 guru	2	guru	
 gush	2	gush	
 gushed	2	gush	
@@ -18130,6 +18192,7 @@ hutch	2	hutch
 hutches	2	hutch	
 hydraulic	2	hydraulic	
 hydraulics	2	hydraulic	
+hydrogen	2	hydrogen	
 hygiene	2	hygiene	
 hyper	2	hyper	
 hyphen	2	hyphen	
@@ -18361,6 +18424,8 @@ infested	2	infest
 infesting	2	infest	
 infests	2	infest	
 infinite	2	infinite	
+infinities	2	infinity	
+infinity	2	infinity	
 inflame	2	inflame	
 inflamed	2	inflame	
 inflames	2	inflame	
@@ -18424,6 +18489,7 @@ initiatives	2	initiative
 injunction	2	injunction	
 injunctions	2	injunction	
 injure	2	injure	
+injured	2	injured	
 injures	2	injure	
 injuries	2	injury	
 injuring	2	injure	
@@ -18453,7 +18519,6 @@ inscribed	2	inscribed
 inscription	2	inscription	
 inscriptions	2	inscription	
 insecure	2	insecure	
-insensitive	2	insensitive	
 insertion	2	insertion	
 insertions	2	insertion	
 insider	2	insider	
@@ -18578,8 +18643,6 @@ intervenes	2	intervene
 intervening	2	intervene	
 intervention	2	intervention	
 interventions	2	intervention	
-intimacies	2	intimacy	
-intimacy	2	intimacy	
 intimate	2	intimate	
 intimated	2	intimate	
 intimates	2	intimate	
@@ -18590,6 +18653,8 @@ introduction	2	introduction
 introductions	2	introduction	
 intrude	2	intrude	
 intruded	2	intrude	
+intruder	2	intruder	
+intruders	2	intruder	
 intrudes	2	intrude	
 intruding	2	intrude	
 intrusion	2	intrusion	
@@ -18652,8 +18717,6 @@ irritates	2	irritate
 irritating	2	irritate	
 irritation	2	irritation	
 irritations	2	irritation	
-islander	2	islander	
-islanders	2	islander	
 isle	2	isle	
 isles	2	isle	
 isolation	2	isolation	
@@ -19224,10 +19287,7 @@ martyred	2	martyr
 martyring	2	martyr	
 martyrs	2	martyr	
 mas	2	mas	
-mascara	2	mascara	
-mascaras	2	mascara	
 mason	2	mason	
-masonry	2	masonry	
 masons	2	mason	
 mass	2	mass	
 massage	2	massage	
@@ -19237,7 +19297,6 @@ massaging	2	massage
 massed	2	mass	
 masses	2	mass	
 massing	2	mass	
-massive	2	massive	
 massively	2	massively	
 mastermind	2	mastermind	
 masterminded	2	mastermind	
@@ -19250,6 +19309,7 @@ maternal	2	maternal
 maternity	2	maternity	
 mates	2	mate	
 mathematical	2	mathematical	
+mathematics	2	mathematics	
 mating	2	mate	
 matrices	2	matrices	
 matrix	2	matrix	
@@ -19282,6 +19342,7 @@ meandering	2	meander
 meanders	2	meander	
 meaningless	2	meaningless	
 meant	2	meant	
+measles	2	measles	
 mecca	2	mecca	
 meccas	2	mecca	
 mechanical	2	mechanical	
@@ -19327,7 +19388,6 @@ mention	2	mention
 mentioned	2	mention	
 mentioning	2	mention	
 mentions	2	mention	
-menus	2	menus	
 merchandise	2	merchandise	
 merchandised	2	merchandise	
 merchandises	2	merchandise	
@@ -19528,6 +19588,10 @@ mount	2	mount
 mounted	2	mount	
 mounting	2	mount	
 mounts	2	mount	
+mourn	2	mourn	
+mourned	2	mourn	
+mourning	2	mourn	
+mourns	2	mourn	
 mouthful	2	mouthful	
 mouthfuls	2	mouthful	
 mouthpiece	2	mouthpiece	
@@ -19685,9 +19749,12 @@ nigh	2	nigh
 nightclub	2	nightclub	
 nightclubbing	2	nightclub	
 nightclubs	2	nightclub	
+nightmare	2	nightmare	
+nightmares	2	nightmare	
 nil	2	nil	
 nimble	2	nimble	
 nit	2	nit	
+nitrogen	2	nitrogen	
 nits	2	nit	
 node	2	node	
 nodes	2	node	
@@ -19822,8 +19889,6 @@ offenders	2	offender
 offerings	2	offering	
 offhand	2	offhand	
 offhanded	2	offhand	
-officer	2	officer	
-officers	2	officer	
 officially	2	officially	
 offshoot	2	offshoot	
 offshoots	2	offshoot	
@@ -19877,7 +19942,6 @@ oppresses	2	oppress
 oppressing	2	oppress	
 oppression	2	oppression	
 oppressions	2	oppression	
-oppressive	2	oppressive	
 optic	2	optic	
 optical	2	optical	
 optics	2	optic	
@@ -19923,6 +19987,8 @@ originated	2	originate
 originates	2	originate	
 originating	2	originate	
 ornate	2	ornate	
+orphanage	2	orphanage	
+orphanages	2	orphanage	
 orthodox	2	orthodox	
 oust	2	oust	
 ousted	2	oust	
@@ -19965,7 +20031,6 @@ outsource	2	outsource
 outsourced	2	outsource	
 outsources	2	outsource	
 outsourcing	2	outsource	
-outspoken	2	outspoken	
 outstanding	2	outstanding	
 outward	2	outward	
 outwards	2	outward	
@@ -20228,8 +20293,6 @@ perennial	2	perennial
 perennials	2	perennial	
 perfection	2	perfection	
 perfections	2	perfection	
-performer	2	performer	
-performers	2	performer	
 peril	2	peril	
 perils	2	peril	
 perimeter	2	perimeter	
@@ -20280,6 +20343,8 @@ petrol	2	petrol
 petroleum	2	petroleum	
 pew	2	pew	
 pews	2	pew	
+pharmacies	2	pharmacy	
+pharmacy	2	pharmacy	
 phenomena	2	phenomena	
 phenomenal	2	phenomenal	
 phenomenon	2	phenomenon	
@@ -20294,7 +20359,6 @@ phoenix	2	phoenix
 phoenixes	2	phoenix	
 phonies	2	phony	
 phony	2	phony	
-photography	2	photography	
 photon	2	photon	
 photons	2	photon	
 phrase	2	phrase	
@@ -20306,6 +20370,7 @@ physically	2	physically
 physicals	2	physical	
 physicist	2	physicist	
 physicists	2	physicist	
+physics	2	physics	
 physique	2	physique	
 physiques	2	physique	
 pi	2	pi	
@@ -20336,6 +20401,9 @@ pillaging	2	pillage
 pilled	2	pill	
 pilling	2	pill	
 pills	2	pill	
+pimple	2	pimple	
+pimpled	2	pimple	
+pimples	2	pimple	
 pinnacle	2	pinnacle	
 pinnacled	2	pinnacle	
 pinnacles	2	pinnacle	
@@ -20380,8 +20448,6 @@ planar	2	planar
 planetary	2	planetary	
 plantation	2	plantation	
 plantations	2	plantation	
-planter	2	planter	
-planters	2	planter	
 plaque	2	plaque	
 plaques	2	plaque	
 plasma	2	plasma	
@@ -20391,6 +20457,7 @@ plastics	2	plastic
 plateau	2	plateau	
 plateaued	2	plateau	
 plateauing	2	plateau	
+platinum	2	platinum	
 platoon	2	platoon	
 platooned	2	platoon	
 platooning	2	platoon	
@@ -20455,6 +20522,7 @@ poignant	2	poignant
 poise	2	poise	
 poised	2	poise	
 poising	2	poise	
+poisonous	2	poisonous	
 poker	2	poker	
 pokers	2	poker	
 policeman	2	policeman	
@@ -20872,6 +20940,8 @@ punish	2	punish
 punished	2	punish	
 punishes	2	punish	
 punishing	2	punish	
+punishment	2	punishment	
+punishments	2	punishment	
 punitive	2	punitive	
 punk	2	punk	
 punks	2	punk	
@@ -21229,8 +21299,6 @@ reeking	2	reek
 reeks	2	reek	
 referendum	2	referendum	
 referendums	2	referendum	
-refineries	2	refinery	
-refinery	2	refinery	
 reflective	2	reflective	
 reflex	2	reflex	
 reflexes	2	reflex	
@@ -21359,7 +21427,6 @@ reloads	2	reload
 relocation	2	relocation	
 reluctance	2	reluctance	
 reluctant	2	reluctant	
-reluctantly	2	reluctantly	
 remain	2	remain	
 remainder	2	remainder	
 remaindered	2	remainder	
@@ -21712,10 +21779,6 @@ roadblock	2	roadblock
 roadblocks	2	roadblock	
 roadway	2	roadway	
 roadways	2	roadway	
-roast	2	roast	
-roasted	2	roast	
-roasting	2	roast	
-roasts	2	roast	
 rob	2	rob	
 robbed	2	rob	
 robbing	2	rob	
@@ -21846,7 +21909,6 @@ sale	2	sale
 sales	2	sale	
 salient	2	salient	
 salients	2	salient	
-saliva	2	saliva	
 salon	2	salon	
 salons	2	salon	
 saloon	2	saloon	
@@ -21863,6 +21925,7 @@ sane	2	sane
 sanity	2	sanity	
 sarcasm	2	sarcasm	
 sarcasms	2	sarcasm	
+sarcastic	2	sarcastic	
 sari	2	sari	
 sash	2	sash	
 sashes	2	sash	
@@ -22032,7 +22095,6 @@ sender	2	sender
 senders	2	sender	
 sensation	2	sensation	
 sensations	2	sensation	
-senseless	2	senseless	
 sensibly	2	sensibly	
 sensitive	2	sensitive	
 sensitives	2	sensitive	
@@ -22224,10 +22286,6 @@ silts	2	silt
 similarities	2	similarity	
 similarity	2	similarity	
 similarly	2	similarly	
-simmer	2	simmer	
-simmered	2	simmer	
-simmering	2	simmer	
-simmers	2	simmer	
 simplified	2	simplify	
 simplifies	2	simplify	
 simplify	2	simplify	
@@ -22293,13 +22351,10 @@ skid	2	skid
 skidded	2	skid	
 skidding	2	skid	
 skids	2	skid	
-skillet	2	skillet	
-skillets	2	skillet	
 skirmish	2	skirmish	
 skirmished	2	skirmish	
 skirmishes	2	skirmish	
 skirmishing	2	skirmish	
-skis	2	skis	
 skit	2	skit	
 skits	2	skit	
 skull	2	skull	
@@ -22458,6 +22513,7 @@ society	2	society
 sod	2	sod	
 sodded	2	sod	
 sodding	2	sod	
+sodium	2	sodium	
 sods	2	sod	
 soften	2	soften	
 softened	2	soften	
@@ -22780,6 +22836,9 @@ stimuli	2	stimuli
 stimulus	2	stimulus	
 stinger	2	stinger	
 stingers	2	stinger	
+stink	2	stink	
+stinking	2	stink	
+stinks	2	stink	
 stint	2	stint	
 stinted	2	stint	
 stinting	2	stint	
@@ -22827,8 +22886,6 @@ strapped	2	strap
 strapping	2	strap	
 straps	2	strap	
 strata	2	strata	
-streamer	2	streamer	
-streamers	2	streamer	
 streetcar	2	streetcar	
 streetcars	2	streetcar	
 strenuous	2	strenuous	
@@ -23043,6 +23100,8 @@ suspecting	2	suspect
 suspects	2	suspect	
 suspension	2	suspension	
 suspensions	2	suspension	
+suspicion	2	suspicion	
+suspicions	2	suspicion	
 suspicious	2	suspicious	
 sustainable	2	sustainable	
 swab	2	swab	
@@ -23208,12 +23267,10 @@ taunts	2	taunt
 tavern	2	tavern	
 taverns	2	tavern	
 tax	2	tax	
-taxable	2	taxable	
 taxation	2	taxation	
 taxed	2	tax	
 taxes	2	tax	
 taxing	2	tax	
-taxis	2	taxis	
 teasing	2	teas	
 technically	2	technically	
 technological	2	technological	
@@ -23228,6 +23285,10 @@ teems	2	teem
 tees	2	tee	
 telegram	2	telegram	
 telegrams	2	telegram	
+telegraph	2	telegraph	
+telegraphed	2	telegraph	
+telegraphing	2	telegraph	
+telegraphs	2	telegraph	
 teller	2	teller	
 tellers	2	teller	
 temp	2	temp	
@@ -23279,6 +23340,7 @@ terminates	2	terminate
 terminating	2	terminate	
 termination	2	termination	
 terminations	2	termination	
+terrified	2	terrified	
 territorial	2	territorial	
 territorials	2	territorial	
 territories	2	territory	
@@ -23310,8 +23372,6 @@ thatched	2	thatch
 thatcher	2	thatcher	
 thatchers	2	thatcher	
 thatching	2	thatch	
-theater	2	theater	
-theaters	2	theater	
 theatrical	2	theatrical	
 theatricals	2	theatrical	
 theme	2	theme	
@@ -23349,6 +23409,10 @@ thrashed	2	thrash
 thrashes	2	thrash	
 thrashing	2	thrash	
 threat	2	threat	
+threaten	2	threaten	
+threatened	2	threaten	
+threatening	2	threaten	
+threatens	2	threaten	
 threats	2	threat	
 thrice	2	thrice	
 thrift	2	thrift	
@@ -23567,10 +23631,10 @@ trialing	2	trial
 trials	2	trial	
 tribunal	2	tribunal	
 tribunals	2	tribunal	
+trillion	2	trillion	
+trillions	2	trillion	
 trinities	2	trinity	
 trinity	2	trinity	
-trinket	2	trinket	
-trinkets	2	trinket	
 tripod	2	tripod	
 tripods	2	tripod	
 triumphant	2	triumphant	
@@ -23625,10 +23689,6 @@ turrets	2	turret
 twee	2	twee	
 tweed	2	twee	
 twentieth	2	twentieth	
-twine	2	twine	
-twined	2	twine	
-twines	2	twine	
-twining	2	twine	
 twitter	2	twitter	
 twittered	2	twitter	
 twittering	2	twitter	
@@ -23974,6 +24034,8 @@ violating	2	violate
 violation	2	violation	
 violations	2	violation	
 violently	2	violently	
+viper	2	viper	
+vipers	2	viper	
 virtuous	2	virtuous	
 visible	2	visible	
 visibly	2	visibly	
@@ -24133,6 +24195,10 @@ westerns	2	western
 westing	2	west	
 westward	2	westward	
 westwards	2	westward	
+whack	2	whack	
+whacked	2	whack	
+whacking	2	whack	
+whacks	2	whack	
 whatsoever	2	whatsoever	
 wheeler	2	wheeler	
 wheelers	2	wheeler	
@@ -24183,6 +24249,8 @@ wield	2	wield
 wielded	2	wield	
 wielding	2	wield	
 wields	2	wield	
+wildfire	2	wildfire	
+wildfires	2	wildfire	
 willful	2	willful	
 wilt	2	wilt	
 wilted	2	wilt	
@@ -24497,6 +24565,7 @@ advocate	3	advocate
 advocated	3	advocate	
 advocates	3	advocate	
 advocating	3	advocate	
+aegis	3	aegis	
 aerobic	3	aerobic	
 aerobics	3	aerobic	
 affidavit	3	affidavit	
@@ -24819,6 +24888,8 @@ artiste	3	artiste
 artistes	3	artiste	
 artistry	3	artistry	
 artsy	3	artsy	
+ascension	3	ascension	
+ascensions	3	ascension	
 ascetic	3	ascetic	
 ascetics	3	ascetic	
 ascot	3	ascot	
@@ -24883,6 +24954,7 @@ assured	3	assure
 assures	3	assure	
 assuring	3	assure	
 astonishing	3	astonishing	
+astounding	3	astounding	
 astral	3	astral	
 asynchronous	3	asynchronous	
 atmosphere	3	atmosphere	
@@ -25035,6 +25107,10 @@ bangles	3	bangle
 bani	3	bani	
 banknote	3	banknote	
 banknotes	3	banknote	
+bankroll	3	bankroll	
+bankrolled	3	bankroll	
+bankrolling	3	bankroll	
+bankrolls	3	bankroll	
 banned	3	ban	
 banning	3	ban	
 bans	3	ban	
@@ -25234,6 +25310,7 @@ bistros	3	bistro
 bitmap	3	bitmap	
 bitmaps	3	bitmap	
 bitterly	3	bitterly	
+bitterness	3	bitterness	
 bittersweet	3	bittersweet	
 biz	3	biz	
 blab	3	blab	
@@ -25432,8 +25509,6 @@ breech	3	breech
 breeches	3	breech	
 breeching	3	breech	
 brevity	3	brevity	
-bricklayer	3	bricklayer	
-bricklayers	3	bricklayer	
 bridegroom	3	bridegroom	
 bridegrooms	3	bridegroom	
 bridesmaid	3	bridesmaid	
@@ -25594,8 +25669,6 @@ caddied	3	caddie
 caddies	3	caddie	
 cadre	3	cadre	
 cadres	3	cadre	
-cafeteria	3	cafeteria	
-cafeterias	3	cafeteria	
 cagey	3	cagey	
 cairn	3	cairn	
 cairns	3	cairn	
@@ -25748,8 +25821,6 @@ catcall	3	catcall
 catcalled	3	catcall	
 catcalling	3	catcall	
 catcalls	3	catcall	
-catcher	3	catcher	
-catchers	3	catcher	
 categories	3	category	
 categorize	3	categorize	
 categorized	3	categorize	
@@ -25882,8 +25953,6 @@ cheekbones	3	cheekbone
 cheerfully	3	cheerfully	
 cheerier	3	cheery	
 cheeriest	3	cheery	
-cheerleader	3	cheerleader	
-cheerleaders	3	cheerleader	
 cheery	3	cheery	
 cheesecake	3	cheesecake	
 cheesecakes	3	cheesecake	
@@ -26002,6 +26071,7 @@ clefts	3	cleft
 clemency	3	clemency	
 clement	3	clement	
 clergyman	3	clergyman	
+clerical	3	clerical	
 cleverer	3	cleverer	
 cleverest	3	cleverest	
 cleverly	3	cleverly	
@@ -26011,10 +26081,8 @@ climactic	3	climactic
 climatic	3	climatic	
 clime	3	clime	
 climes	3	clime	
-clinic	3	clinic	
 clinical	3	clinical	
 clinically	3	clinically	
-clinics	3	clinic	
 clobber	3	clobber	
 clobbered	3	clobber	
 clobbering	3	clobber	
@@ -26268,7 +26336,6 @@ confess	3	confess
 confessed	3	confess	
 confesses	3	confess	
 confessing	3	confess	
-confetti	3	confetti	
 confidant	3	confidant	
 confidants	3	confidant	
 confide	3	confide	
@@ -26563,6 +26630,7 @@ countrymen	3	countrymen
 coup	3	coup	
 coupe	3	coupe	
 coupes	3	coupe	
+couplings	3	coupling	
 coupon	3	coupon	
 coupons	3	coupon	
 coups	3	coup	
@@ -26654,8 +26722,6 @@ crooning	3	croon
 croons	3	croon	
 croquet	3	croquet	
 crossfire	3	crossfire	
-crosswalk	3	crosswalk	
-crosswalks	3	crosswalk	
 crowbar	3	crowbar	
 crowbars	3	crowbar	
 crucial	3	crucial	
@@ -27501,8 +27567,6 @@ donor	3	donor
 donors	3	donor	
 doomsday	3	doomsday	
 doorman	3	doorman	
-doormat	3	doormat	
-doormats	3	doormat	
 dopey	3	dopey	
 dories	3	dory	
 dork	3	dork	
@@ -27540,8 +27604,6 @@ downplay	3	downplay
 downplayed	3	downplay	
 downplaying	3	downplay	
 downplays	3	downplay	
-downpour	3	downpour	
-downpours	3	downpour	
 downsize	3	downsize	
 downsized	3	downsize	
 downsizes	3	downsize	
@@ -27591,6 +27653,8 @@ drumsticks	3	drumstick
 dryness	3	dryness	
 dual	3	dual	
 duals	3	dual	
+duchies	3	duchy	
+duchy	3	duchy	
 duh	3	duh	
 duke	3	duke	
 dukes	3	duke	
@@ -28429,6 +28493,7 @@ fielder	3	fielder
 fielders	3	fielder	
 fieldwork	3	fieldwork	
 fiendish	3	fiendish	
+fiercely	3	fiercely	
 fiercest	3	fiercest	
 fife	3	fife	
 fifes	3	fife	
@@ -28443,8 +28508,6 @@ finalist	3	finalist
 finalists	3	finalist	
 financier	3	financier	
 financiers	3	financier	
-fingernail	3	fingernail	
-fingernails	3	fingernail	
 fink	3	fink	
 finks	3	fink	
 fireman	3	fireman	
@@ -28461,6 +28524,8 @@ firmness	3	firmness
 firth	3	firth	
 firths	3	firth	
 fiscal	3	fiscal	
+fishnet	3	fishnet	
+fishnets	3	fishnet	
 fitness	3	fitness	
 fittest	3	fittest	
 fixate	3	fixate	
@@ -28794,6 +28859,8 @@ fruitless	3	fruitless
 frustrate	3	frustrate	
 frustrates	3	frustrate	
 frustrating	3	frustrate	
+fryer	3	fryer	
+fryers	3	fryer	
 fulcrum	3	fulcrum	
 fulcrums	3	fulcrum	
 fulfill	3	fulfill	
@@ -28858,6 +28925,9 @@ gander	3	gander
 ganders	3	gander	
 gangway	3	gangway	
 gangways	3	gangway	
+garb	3	garb	
+garbed	3	garb	
+garbs	3	garb	
 gargoyle	3	gargoyle	
 gargoyles	3	gargoyle	
 garish	3	garish	
@@ -28951,8 +29021,6 @@ girth	3	girth
 girths	3	girth	
 git	3	git	
 gits	3	git	
-gizmo	3	gizmo	
-gizmos	3	gizmo	
 gizzard	3	gizzard	
 gizzards	3	gizzard	
 gladden	3	gladden	
@@ -29074,8 +29142,6 @@ graphing	3	graph
 graphs	3	graph	
 grassroots	3	grassroots	
 gratefully	3	gratefully	
-grater	3	grater	
-graters	3	grater	
 gratified	3	gratify	
 gratifies	3	gratify	
 gratify	3	gratify	
@@ -29099,8 +29165,6 @@ gremlin	3	gremlin
 gremlins	3	gremlin	
 grid	3	grid	
 gridded	3	grid	
-griddle	3	griddle	
-griddles	3	griddle	
 gridlock	3	gridlock	
 gridlocked	3	gridlock	
 grids	3	grid	
@@ -29138,10 +29202,6 @@ guarantees	3	guarantee
 guarantor	3	guarantor	
 guarantors	3	guarantor	
 guesswork	3	guesswork	
-guffaw	3	guffaw	
-guffawed	3	guffaw	
-guffawing	3	guffaw	
-guffaws	3	guffaw	
 guidance	3	guidance	
 guidebook	3	guidebook	
 guidebooks	3	guidebook	
@@ -29915,6 +29975,7 @@ inscribes	3	inscribe
 inscribing	3	inscribe	
 insecurities	3	insecurity	
 insecurity	3	insecurity	
+insensitive	3	insensitive	
 insert	3	insert	
 inserted	3	insert	
 inserting	3	insert	
@@ -30054,6 +30115,8 @@ interviews	3	interview
 intestinal	3	intestinal	
 intestine	3	intestine	
 intestines	3	intestine	
+intimacies	3	intimacy	
+intimacy	3	intimacy	
 intimidate	3	intimidate	
 intimidated	3	intimidate	
 intimidates	3	intimidate	
@@ -30273,8 +30336,6 @@ karats	3	karat
 kart	3	kart	
 karts	3	kart	
 keener	3	keener	
-keepsake	3	keepsake	
-keepsakes	3	keepsake	
 kelvin	3	kelvin	
 kelvins	3	kelvin	
 keyhole	3	keyhole	
@@ -30313,10 +30374,6 @@ kippers	3	kipper
 kiwis	3	kiwis	
 knapsack	3	knapsack	
 knapsacks	3	knapsack	
-knead	3	knead	
-kneaded	3	knead	
-kneading	3	knead	
-kneads	3	knead	
 kneecap	3	kneecap	
 kneecapped	3	kneecap	
 kneecapping	3	kneecap	
@@ -30369,7 +30426,6 @@ landmarks	3	landmark
 landslide	3	landslide	
 landslides	3	landslide	
 languid	3	languid	
-lanky	3	lanky	
 lapel	3	lapel	
 lapels	3	lapel	
 larcenies	3	larceny	
@@ -30663,8 +30719,6 @@ lubricants	3	lubricant
 lukewarm	3	lukewarm	
 lulu	3	lulu	
 lumbar	3	lumbar	
-lumberjack	3	lumberjack	
-lumberjacks	3	lumberjack	
 luminous	3	luminous	
 lunacy	3	lunacy	
 lupus	3	lupus	
@@ -30708,6 +30762,8 @@ magnetizing	3	magnetize
 magnolia	3	magnolia	
 magnolias	3	magnolia	
 mahogany	3	mahogany	
+mailer	3	mailer	
+mailers	3	mailer	
 mailings	3	mailing	
 mainline	3	mainline	
 mainlined	3	mainline	
@@ -30814,7 +30870,10 @@ marsupial	3	marsupial
 marsupials	3	marsupial	
 martial	3	martial	
 martyrdom	3	martyrdom	
+mascara	3	mascara	
+mascaras	3	mascara	
 masculine	3	masculine	
+masonry	3	masonry	
 masquerade	3	masquerade	
 masqueraded	3	masquerade	
 masquerades	3	masquerade	
@@ -30996,6 +31055,8 @@ midsummer	3	midsummer
 midtown	3	midtown	
 midweek	3	midweek	
 midwives	3	midwives	
+miff	3	miff	
+miffed	3	miff	
 migraine	3	migraine	
 migraines	3	migraine	
 migrant	3	migrant	
@@ -31190,10 +31251,6 @@ monologues	3	monologue
 monsieur	3	monsieur	
 monumental	3	monumental	
 moorings	3	mooring	
-mope	3	mope	
-moped	3	mope	
-mopes	3	mope	
-moping	3	mope	
 moratorium	3	moratorium	
 moratoriums	3	moratorium	
 morocco	3	morocco	
@@ -31419,6 +31476,7 @@ nominated	3	nominate
 nominates	3	nominate	
 nominating	3	nominate	
 nonfiction	3	nonfiction	
+nonviolent	3	nonviolent	
 norm	3	norm	
 normality	3	normality	
 normalize	3	normalize	
@@ -31602,6 +31660,7 @@ oppose	3	oppose
 opposed	3	oppose	
 opposes	3	oppose	
 opposing	3	oppose	
+oppressive	3	oppressive	
 oppressor	3	oppressor	
 oppressors	3	oppressor	
 ops	3	ops	
@@ -31628,6 +31687,10 @@ orators	3	orator
 orb	3	orb	
 orbs	3	orb	
 orc	3	orc	
+orchestrate	3	orchestrate	
+orchestrated	3	orchestrate	
+orchestrates	3	orchestrate	
+orchestrating	3	orchestrate	
 orcs	3	orc	
 ordination	3	ordination	
 ordinations	3	ordination	
@@ -31733,6 +31796,7 @@ outraging	3	outrage
 outrun	3	outrun	
 outrunning	3	outrun	
 outruns	3	outrun	
+outspoken	3	outspoken	
 outstrip	3	outstrip	
 outstripped	3	outstrip	
 outstripping	3	outstrip	
@@ -32084,6 +32148,7 @@ perpetrates	3	perpetrate
 perpetrating	3	perpetrate	
 perpetrator	3	perpetrator	
 perpetrators	3	perpetrator	
+perpetually	3	perpetually	
 perpetuate	3	perpetuate	
 perpetuated	3	perpetuate	
 perpetuates	3	perpetuate	
@@ -32183,6 +32248,7 @@ phosphor	3	phosphor
 phosphors	3	phosphor	
 phosphorus	3	phosphorus	
 photographic	3	photographic	
+photography	3	photography	
 physician	3	physician	
 physicians	3	physician	
 physiology	3	physiology	
@@ -32968,6 +33034,8 @@ rationally	3	rationally
 ratios	3	ratio	
 rattler	3	rattler	
 rattlers	3	rattler	
+rattlesnake	3	rattlesnake	
+rattlesnakes	3	rattlesnake	
 ratty	3	ratty	
 raucous	3	raucous	
 raunchier	3	raunchy	
@@ -33145,6 +33213,8 @@ refine	3	refine
 refined	3	refine	
 refinement	3	refinement	
 refinements	3	refinement	
+refineries	3	refinery	
+refinery	3	refinery	
 refines	3	refine	
 refining	3	refine	
 reflector	3	reflector	
@@ -33277,6 +33347,7 @@ relocate	3	relocate
 relocated	3	relocate	
 relocates	3	relocate	
 relocating	3	relocate	
+reluctantly	3	reluctantly	
 rely	3	rely	
 relying	3	rely	
 remade	3	remade	
@@ -33740,6 +33811,7 @@ salary	3	salary
 salesmen	3	salesmen	
 saline	3	saline	
 salines	3	saline	
+saliva	3	saliva	
 salter	3	salter	
 saltwater	3	saltwater	
 salve	3	salve	
@@ -33851,6 +33923,8 @@ scholars	3	scholar
 scholastic	3	scholastic	
 schoolgirl	3	schoolgirl	
 schoolgirls	3	schoolgirl	
+schoolteacher	3	schoolteacher	
+schoolteachers	3	schoolteacher	
 scientific	3	scientific	
 scientifically	3	scientifically	
 scion	3	scion	
@@ -33861,8 +33935,6 @@ scope	3	scope
 scoped	3	scope	
 scopes	3	scope	
 scoping	3	scope	
-scoreboard	3	scoreboard	
-scoreboards	3	scoreboard	
 scorecard	3	scorecard	
 scorecards	3	scorecard	
 scoundrel	3	scoundrel	
@@ -33882,7 +33954,6 @@ scrawl	3	scrawl
 scrawled	3	scrawl	
 scrawling	3	scrawl	
 scrawls	3	scrawl	
-scrawny	3	scrawny	
 scrimmage	3	scrimmage	
 scrimmaged	3	scrimmage	
 scrimmages	3	scrimmage	
@@ -33992,6 +34063,7 @@ seniority	3	seniority
 seniors	3	senior	
 sens	3	sens	
 sensational	3	sensational	
+senseless	3	senseless	
 sensing	3	sens	
 sensor	3	sensor	
 sensors	3	sensor	
@@ -34103,8 +34175,6 @@ shoestring	3	shoestring
 shoestrings	3	shoestring	
 shootout	3	shootout	
 shootouts	3	shootout	
-shopkeeper	3	shopkeeper	
-shopkeepers	3	shopkeeper	
 shoplift	3	shoplift	
 shoplifted	3	shoplift	
 shoplifting	3	shoplift	
@@ -34258,8 +34328,6 @@ sleepwalk	3	sleepwalk
 sleepwalked	3	sleepwalk	
 sleepwalking	3	sleepwalk	
 sleepwalks	3	sleepwalk	
-sleet	3	sleet	
-sleeting	3	sleet	
 sleeveless	3	sleeveless	
 sleuth	3	sleuth	
 sleuthing	3	sleuth	
@@ -34491,9 +34559,7 @@ spigots	3	spigot
 spindle	3	spindle	
 spindled	3	spindle	
 spindles	3	spindle	
-spine	3	spine	
 spineless	3	spineless	
-spines	3	spine	
 spinner	3	spinner	
 spinners	3	spinner	
 spinster	3	spinster	
@@ -34556,10 +34622,6 @@ stagnates	3	stagnate
 stagnating	3	stagnate	
 stagnation	3	stagnation	
 staid	3	staid	
-stammer	3	stammer	
-stammered	3	stammer	
-stammering	3	stammer	
-stammers	3	stammer	
 stance	3	stance	
 stances	3	stance	
 standout	3	standout	
@@ -34679,8 +34741,6 @@ stowaways	3	stowaway
 straggler	3	straggler	
 stragglers	3	straggler	
 straighter	3	straighter	
-strainer	3	strainer	
-strainers	3	strainer	
 strapless	3	strapless	
 strategic	3	strategic	
 strategics	3	strategic	
@@ -34860,8 +34920,6 @@ suppressing	3	suppress
 supremacy	3	supremacy	
 supremely	3	supremely	
 surest	3	surest	
-surfboard	3	surfboard	
-surfboards	3	surfboard	
 surge	3	surge	
 surged	3	surge	
 surgeries	3	surgery	
@@ -35009,8 +35067,6 @@ tamers	3	tamer
 tampon	3	tampon	
 tampons	3	tampon	
 tams	3	tam	
-tangier	3	tangy	
-tangy	3	tangy	
 tankard	3	tankard	
 tankards	3	tankard	
 tantalize	3	tantalize	
@@ -35047,6 +35103,7 @@ tastings	3	tasting
 taut	3	taut	
 tawdry	3	tawdry	
 tawny	3	tawny	
+taxable	3	taxable	
 taxicab	3	taxicab	
 taxicabs	3	taxicab	
 taxpayer	3	taxpayer	
@@ -35526,9 +35583,13 @@ twanged	3	twang
 twanging	3	twang	
 twangs	3	twang	
 tweezers	3	tweezers	
+twine	3	twine	
+twined	3	twine	
+twines	3	twine	
 twinge	3	twinge	
 twinged	3	twinge	
 twinges	3	twinge	
+twining	3	twine	
 typeface	3	typeface	
 typefaces	3	typeface	
 typeset	3	typeset	
@@ -35595,6 +35656,8 @@ underestimate	3	underestimate
 underestimated	3	underestimate	
 underestimates	3	underestimate	
 underestimating	3	underestimate	
+undergrad	3	undergrad	
+undergrads	3	undergrad	
 undergraduate	3	undergraduate	
 undergraduates	3	undergraduate	
 underlay	3	underlay	
@@ -35944,6 +36007,9 @@ victimizing	3	victimize
 viewings	3	viewing	
 vigilance	3	vigilance	
 vigilant	3	vigilant	
+vignette	3	vignette	
+vignettes	3	vignette	
+vignetting	3	vignette	
 vigor	3	vigor	
 vilified	3	vilify	
 vilifies	3	vilify	
@@ -36293,6 +36359,7 @@ yodeling	3	yodel
 yodels	3	yodel	
 yogi	3	yogi	
 yonder	3	yonder	
+yous	3	yous	
 yuan	3	yuan	
 zap	3	zap	
 zapped	3	zap	
@@ -36467,7 +36534,6 @@ adversarial	4	adversarial
 advisor	4	advisor	
 advisors	4	advisor	
 adware	4	adware	
-aegis	4	aegis	
 aerate	4	aerate	
 aerated	4	aerate	
 aerates	4	aerate	
@@ -37046,6 +37112,8 @@ authorising	4	authorise
 authoritarian	4	authoritarian	
 authoritarians	4	authoritarian	
 authoritative	4	authoritative	
+autobahn	4	autobahn	
+autobahns	4	autobahn	
 autocracies	4	autocracy	
 autocracy	4	autocracy	
 autocrat	4	autocrat	
@@ -37091,8 +37159,6 @@ babas	4	baba
 babel	4	babel	
 babyish	4	babyish	
 babysat	4	babysat	
-babysitter	4	babysitter	
-babysitters	4	babysitter	
 bach	4	bach	
 bacillus	4	bacillus	
 backache	4	backache	
@@ -37171,10 +37237,6 @@ banger	4	banger
 banishment	4	banishment	
 banister	4	banister	
 banisters	4	banister	
-bankroll	4	bankroll	
-bankrolled	4	bankroll	
-bankrolling	4	bankroll	
-bankrolls	4	bankroll	
 bannock	4	bannock	
 bannocks	4	bannock	
 banshee	4	banshee	
@@ -37222,6 +37284,8 @@ basque	4	basque
 basques	4	basque	
 basset	4	basset	
 bassets	4	basset	
+bassinet	4	bassinet	
+bassinets	4	bassinet	
 bassist	4	bassist	
 bassists	4	bassist	
 basso	4	basso	
@@ -37289,8 +37353,6 @@ bedridden	4	bedridden
 beefcake	4	beefcake	
 beefcakes	4	beefcake	
 beefsteak	4	beefsteak	
-beekeeper	4	beekeeper	
-beekeepers	4	beekeeper	
 beekeeping	4	beekeeping	
 beeline	4	beeline	
 beeper	4	beeper	
@@ -37430,8 +37492,6 @@ billiards	4	billiard
 billionth	4	billionth	
 billionths	4	billionth	
 bimonthly	4	bimonthly	
-binocular	4	binocular	
-binoculars	4	binocular	
 biochemical	4	biochemical	
 biochemicals	4	biochemical	
 biochemistry	4	biochemistry	
@@ -37601,6 +37661,8 @@ bole	4	bole
 bolero	4	bolero	
 boleros	4	bolero	
 boles	4	bole	
+bolivar	4	bolivar	
+bolivars	4	bolivar	
 boll	4	boll	
 bollard	4	bollard	
 bollards	4	bollard	
@@ -37769,6 +37831,8 @@ browbeat	4	browbeat
 browbeating	4	browbeat	
 brownfield	4	brownfield	
 brownings	4	browning	
+brownout	4	brownout	
+brownouts	4	brownout	
 brownstone	4	brownstone	
 brownstones	4	brownstone	
 bruin	4	bruin	
@@ -38010,6 +38074,8 @@ carcinoma	4	carcinoma
 carcinomas	4	carcinoma	
 cardamom	4	cardamom	
 cardamoms	4	cardamom	
+cardholder	4	cardholder	
+cardholders	4	cardholder	
 cardiology	4	cardiology	
 careen	4	careen	
 careened	4	careen	
@@ -38281,12 +38347,17 @@ chinchillas	4	chinchilla
 chine	4	chine	
 chines	4	chine	
 ching	4	ching	
+chinstrap	4	chinstrap	
+chinstraps	4	chinstrap	
 chintz	4	chintz	
 chippies	4	chippy	
 chippings	4	chipping	
 chippy	4	chippy	
+chiropractic	4	chiropractic	
+chiropractics	4	chiropractic	
 chiropractor	4	chiropractor	
 chiropractors	4	chiropractor	
+chirpy	4	chirpy	
 chitchat	4	chitchat	
 chitchatting	4	chitchat	
 chitin	4	chitin	
@@ -38529,6 +38600,8 @@ colonist	4	colonist
 colonists	4	colonist	
 colonization	4	colonization	
 colonizations	4	colonization	
+colonizer	4	colonizer	
+colonizers	4	colonizer	
 colonnade	4	colonnade	
 colonnaded	4	colonnade	
 colonnades	4	colonnade	
@@ -38898,10 +38971,14 @@ cosponsor	4	cosponsor
 cosponsored	4	cosponsor	
 cosponsoring	4	cosponsor	
 cosponsors	4	cosponsor	
+cossack	4	cossack	
+cossacks	4	cossack	
 costar	4	costar	
 costarred	4	costar	
 costarring	4	costar	
 costars	4	costar	
+costumer	4	costumer	
+costumers	4	costumer	
 cote	4	cote	
 coterie	4	coterie	
 coteries	4	coterie	
@@ -39532,6 +39609,8 @@ dipstick	4	dipstick
 dipsticks	4	dipstick	
 directional	4	directional	
 directness	4	directness	
+directorate	4	directorate	
+directorates	4	directorate	
 directorial	4	directorial	
 direst	4	direst	
 disaffected	4	disaffected	
@@ -39584,8 +39663,10 @@ disgorged	4	disgorge
 disgorges	4	disgorge	
 disgorging	4	disgorge	
 disgustingly	4	disgustingly	
+dishearten	4	dishearten	
 disheartened	4	disheartened	
 disheartening	4	disheartening	
+disheartens	4	dishearten	
 disheveled	4	disheveled	
 dishonestly	4	dishonestly	
 dishonorable	4	dishonorable	
@@ -39799,6 +39880,8 @@ dragnet	4	dragnet
 dragoon	4	dragoon	
 dragooned	4	dragoon	
 dragoons	4	dragoon	
+drainer	4	drainer	
+drainers	4	drainer	
 drainpipe	4	drainpipe	
 drainpipes	4	drainpipe	
 dram	4	dram	
@@ -39820,8 +39903,6 @@ dreamt	4	dreamt
 dredger	4	dredger	
 dredgers	4	dredger	
 dressage	4	dressage	
-dressmaker	4	dressmaker	
-dressmakers	4	dressmaker	
 driers	4	drier	
 driller	4	driller	
 drillers	4	driller	
@@ -39857,8 +39938,6 @@ dubiously	4	dubiously
 ducal	4	ducal	
 ducat	4	ducat	
 ducats	4	ducat	
-duchies	4	duchy	
-duchy	4	duchy	
 duckies	4	ducky	
 ducky	4	ducky	
 ductile	4	ductile	
@@ -40503,6 +40582,8 @@ fessing	4	fess
 feta	4	feta	
 feted	4	feted	
 fetid	4	fetid	
+fettle	4	fettle	
+fettling	4	fettle	
 feudalism	4	feudalism	
 feverishly	4	feverishly	
 fey	4	fey	
@@ -40581,8 +40662,6 @@ fishbowl	4	fishbowl
 fishbowls	4	fishbowl	
 fishhook	4	fishhook	
 fishhooks	4	fishhook	
-fishnet	4	fishnet	
-fishnets	4	fishnet	
 fishtail	4	fishtail	
 fishtailed	4	fishtail	
 fishtailing	4	fishtail	
@@ -40876,8 +40955,6 @@ fruitcake	4	fruitcake
 fruitcakes	4	fruitcake	
 fruitlessly	4	fruitlessly	
 frumpy	4	frumpy	
-fryer	4	fryer	
-fryers	4	fryer	
 fuchsia	4	fuchsia	
 fuchsias	4	fuchsia	
 fug	4	fug	
@@ -41350,8 +41427,6 @@ hafts	4	haft
 haggis	4	haggis	
 hailstone	4	hailstone	
 hailstones	4	hailstone	
-hailstorm	4	hailstorm	
-hailstorms	4	hailstorm	
 hairdressing	4	hairdressing	
 hairdryer	4	hairdryer	
 hairdryers	4	hairdryer	
@@ -41507,8 +41582,6 @@ heartthrobs	4	heartthrob
 heartwarming	4	heartwarming	
 heatedly	4	heatedly	
 heatstroke	4	heatstroke	
-heatwave	4	heatwave	
-heatwaves	4	heatwave	
 heaviness	4	heaviness	
 hedgerow	4	hedgerow	
 hedgerows	4	hedgerow	
@@ -41585,8 +41658,6 @@ highball	4	highball
 highballs	4	highball	
 highlander	4	highlander	
 highlanders	4	highlander	
-highlighter	4	highlighter	
-highlighters	4	highlighter	
 hightail	4	hightail	
 hightailed	4	hightail	
 hightailing	4	hightail	
@@ -41755,7 +41826,6 @@ humidify	4	humidify
 humidifying	4	humidify	
 hummer	4	hummer	
 hummers	4	hummer	
-humongous	4	humongous	
 humorist	4	humorist	
 humorists	4	humorist	
 humorously	4	humorously	
@@ -41963,6 +42033,7 @@ inadmissible	4	inadmissible
 inadvertent	4	inadvertent	
 inalienable	4	inalienable	
 inanimate	4	inanimate	
+inattentive	4	inattentive	
 inaudible	4	inaudible	
 inaugurate	4	inaugurate	
 inaugurated	4	inaugurate	
@@ -42238,6 +42309,8 @@ insurgency	4	insurgency
 insurmountable	4	insurmountable	
 insurrection	4	insurrection	
 insurrections	4	insurrection	
+integrator	4	integrator	
+integrators	4	integrator	
 intellectually	4	intellectually	
 intelligently	4	intelligently	
 intelligible	4	intelligible	
@@ -42604,8 +42677,6 @@ knackers	4	knacker
 knave	4	knave	
 knaves	4	knave	
 knell	4	knell	
-knickknack	4	knickknack	
-knickknacks	4	knickknack	
 knightly	4	knightly	
 knitter	4	knitter	
 knitters	4	knitter	
@@ -42700,6 +42771,8 @@ landlines	4	landline
 landlocked	4	landlocked	
 landmass	4	landmass	
 landmasses	4	landmass	
+landmine	4	landmine	
+landmines	4	landmine	
 landscaper	4	landscaper	
 landscapers	4	landscaper	
 landward	4	landward	
@@ -43026,6 +43099,8 @@ lubricates	4	lubricate
 lubricating	4	lubricate	
 lubrication	4	lubrication	
 lucidity	4	lucidity	
+lucifer	4	lucifer	
+lucifers	4	lucifer	
 luckless	4	luckless	
 ludicrously	4	ludicrously	
 ludo	4	ludo	
@@ -43036,8 +43111,6 @@ lumen	4	lumen
 lumens	4	lumen	
 luminaries	4	luminary	
 luminary	4	luminary	
-lunchroom	4	lunchroom	
-lunchrooms	4	lunchroom	
 lupine	4	lupine	
 lupines	4	lupine	
 lusher	4	lusher	
@@ -43089,8 +43162,6 @@ magus	4	magus
 mahatma	4	mahatma	
 mahatmas	4	mahatma	
 maidenhead	4	maidenhead	
-mailer	4	mailer	
-mailers	4	mailer	
 mailmen	4	mailmen	
 mainsail	4	mainsail	
 mainsails	4	mainsail	
@@ -43400,8 +43471,6 @@ midwifery	4	midwifery
 midwinter	4	midwinter	
 midyear	4	midyear	
 mien	4	mien	
-miff	4	miff	
-miffed	4	miff	
 mightily	4	mightily	
 milch	4	milch	
 mildest	4	mildest	
@@ -43948,7 +44017,6 @@ nonstick	4	nonstick
 nontrivial	4	nontrivial	
 nonverbal	4	nonverbal	
 nonviolence	4	nonviolence	
-nonviolent	4	nonviolent	
 nonwhite	4	nonwhite	
 nonwhites	4	nonwhite	
 nonzero	4	nonzero	
@@ -44110,15 +44178,13 @@ opticians	4	optician
 optima	4	optima	
 optimist	4	optimist	
 optimists	4	optimist	
+optometrist	4	optometrist	
+optometrists	4	optometrist	
 opulence	4	opulence	
 oratories	4	oratory	
 oratory	4	oratory	
 orbiter	4	orbiter	
 orbiters	4	orbiter	
-orchestrate	4	orchestrate	
-orchestrated	4	orchestrate	
-orchestrates	4	orchestrate	
-orchestrating	4	orchestrate	
 orchestration	4	orchestration	
 orchestrations	4	orchestration	
 orderings	4	ordering	
@@ -44397,6 +44463,8 @@ paralysis	4	paralysis
 paramedic	4	paramedic	
 paramedics	4	paramedic	
 paranormal	4	paranormal	
+paraplegic	4	paraplegic	
+paraplegics	4	paraplegic	
 paras	4	paras	
 parasitic	4	parasitic	
 paratrooper	4	paratrooper	
@@ -44585,7 +44653,6 @@ peroxide	4	peroxide
 peroxides	4	peroxide	
 perpendicular	4	perpendicular	
 perpendiculars	4	perpendicular	
-perpetually	4	perpetually	
 perpetuity	4	perpetuity	
 perplex	4	perplex	
 perplexes	4	perplex	
@@ -45809,10 +45876,14 @@ reordering	4	reorder
 reorders	4	reorder	
 reorganization	4	reorganization	
 reorganizations	4	reorganization	
+repack	4	repack	
 repackage	4	repackage	
 repackaged	4	repackage	
 repackages	4	repackage	
 repackaging	4	repackage	
+repacked	4	repack	
+repacking	4	repack	
+repacks	4	repack	
 repairman	4	repairman	
 repatriate	4	repatriate	
 repatriated	4	repatriate	
@@ -45895,6 +45966,8 @@ resplendent	4	resplendent
 responsiveness	4	responsiveness	
 restate	4	restate	
 restated	4	restate	
+restatement	4	restatement	
+restatements	4	restatement	
 restates	4	restate	
 restating	4	restate	
 restlessness	4	restlessness	
@@ -46028,6 +46101,8 @@ riffles	4	riffle
 riffling	4	riffle	
 rifleman	4	rifleman	
 riflemen	4	riflemen	
+rigger	4	rigger	
+riggers	4	rigger	
 righteously	4	righteously	
 righter	4	righter	
 rightmost	4	rightmost	
@@ -46123,6 +46198,8 @@ rota	4	rota
 rotas	4	rota	
 rotational	4	rotational	
 rotisserie	4	rotisserie	
+rotter	4	rotter	
+rotters	4	rotter	
 rottweiler	4	rottweiler	
 rottweilers	4	rottweiler	
 rotund	4	rotund	
@@ -46197,6 +46274,8 @@ sabbatical	4	sabbatical
 sabbaticals	4	sabbatical	
 sable	4	sable	
 sables	4	sable	
+sabra	4	sabra	
+sabras	4	sabra	
 sabre	4	sabre	
 sabres	4	sabre	
 saccharin	4	saccharin	
@@ -46216,7 +46295,6 @@ saddlers	4	saddler
 safaris	4	safaris	
 safekeeping	4	safekeeping	
 sagebrush	4	sagebrush	
-saggy	4	saggy	
 sago	4	sago	
 sahib	4	sahib	
 sahibs	4	sahib	
@@ -46378,8 +46456,6 @@ schoolmaster	4	schoolmaster
 schoolmasters	4	schoolmaster	
 schoolroom	4	schoolroom	
 schoolrooms	4	schoolroom	
-schoolteacher	4	schoolteacher	
-schoolteachers	4	schoolteacher	
 schoolwork	4	schoolwork	
 schoolyard	4	schoolyard	
 schoolyards	4	schoolyard	
@@ -46650,7 +46726,6 @@ shiftless	4	shiftless
 shiitake	4	shiitake	
 shiitakes	4	shiitake	
 shim	4	shim	
-shimmery	4	shimmery	
 shims	4	shims	
 shindig	4	shindig	
 shindigs	4	shindig	
@@ -46677,8 +46752,6 @@ shoehorn	4	shoehorn
 shoehorned	4	shoehorn	
 shoehorning	4	shoehorn	
 shoehorns	4	shoehorn	
-shoemaker	4	shoemaker	
-shoemakers	4	shoemaker	
 shogun	4	shogun	
 shoguns	4	shogun	
 shoplifter	4	shoplifter	
@@ -46737,6 +46810,8 @@ sideboards	4	sideboard
 sideburns	4	sideburns	
 sidecar	4	sidecar	
 sidecars	4	sidecar	
+sidelight	4	sidelight	
+sidelights	4	sidelight	
 sidelong	4	sidelong	
 sidewall	4	sidewall	
 sidewalls	4	sidewall	
@@ -46868,8 +46943,6 @@ sledgehammers	4	sledgehammer
 sleeker	4	sleeker	
 sleekest	4	sleekest	
 sleepiness	4	sleepiness	
-sleepover	4	sleepover	
-sleepovers	4	sleepover	
 sleepwear	4	sleepwear	
 sleepyhead	4	sleepyhead	
 sleepyheads	4	sleepyhead	
@@ -46902,7 +46975,6 @@ sluggers	4	slugger
 slumdog	4	slumdog	
 slunk	4	slunk	
 slurry	4	slurry	
-slushy	4	slushy	
 smallness	4	smallness	
 smarmy	4	smarmy	
 smarten	4	smarten	
@@ -46963,9 +47035,6 @@ snowdrift	4	snowdrift
 snowdrifts	4	snowdrift	
 snowdrop	4	snowdrop	
 snowdrops	4	snowdrop	
-snowmobile	4	snowmobile	
-snowmobiles	4	snowmobile	
-snowmobiling	4	snowmobile	
 snowplow	4	snowplow	
 snowplows	4	snowplow	
 snowshoe	4	snowshoe	
@@ -47055,6 +47124,8 @@ soupy	4	soupy
 sourly	4	sourly	
 sourness	4	sourness	
 sous	4	sous	
+souse	4	souse	
+soused	4	souse	
 southernmost	4	southernmost	
 sower	4	sower	
 sowers	4	sower	
@@ -47239,6 +47310,8 @@ stateless	4	stateless
 stater	4	stater	
 stateroom	4	stateroom	
 staterooms	4	stateroom	
+stationer	4	stationer	
+stationers	4	stationer	
 statistician	4	statistician	
 statisticians	4	statistician	
 statuary	4	statuary	
@@ -47343,8 +47416,6 @@ storey	4	storey
 storeys	4	storey	
 storyboard	4	storyboard	
 storyboards	4	storyboard	
-storyteller	4	storyteller	
-storytellers	4	storyteller	
 storytelling	4	storytelling	
 stouter	4	stouter	
 strafe	4	strafe	
@@ -47457,6 +47528,8 @@ subordinating	4	subordinate
 subplot	4	subplot	
 subplots	4	subplot	
 subprime	4	subprime	
+subprogram	4	subprogram	
+subprograms	4	subprogram	
 subroutine	4	subroutine	
 subroutines	4	subroutine	
 subservience	4	subservience	
@@ -47582,6 +47655,8 @@ suppositions	4	supposition
 suppressor	4	suppressor	
 suppressors	4	suppressor	
 supra	4	supra	
+supremacist	4	supremacist	
+supremacists	4	supremacist	
 surefire	4	surefire	
 surer	4	surer	
 sureties	4	surety	
@@ -47614,6 +47689,8 @@ swaths	4	swath
 swatter	4	swatter	
 swatters	4	swatter	
 sweepings	4	sweeping	
+sweetmeat	4	sweetmeat	
+sweetmeats	4	sweetmeat	
 swellings	4	swelling	
 swifter	4	swifter	
 swiftest	4	swiftest	
@@ -47849,8 +47926,6 @@ thereto	4	thereto
 thereupon	4	thereupon	
 therewith	4	therewith	
 thermally	4	thermally	
-thermos	4	thermos	
-thermoses	4	thermos	
 thermostat	4	thermostat	
 thermostats	4	thermostat	
 thieve	4	thieve	
@@ -47955,9 +48030,6 @@ tizzy	4	tizzy
 toadies	4	toady	
 toady	4	toady	
 toadying	4	toady	
-toboggan	4	toboggan	
-tobogganing	4	toboggan	
-toboggans	4	toboggan	
 tod	4	tod	
 toddies	4	toddy	
 toddle	4	toddle	
@@ -48275,6 +48347,8 @@ tyros	4	tyro
 ubiquity	4	ubiquity	
 ulna	4	ulna	
 ulster	4	ulster	
+umbel	4	umbel	
+umbels	4	umbel	
 umber	4	umber	
 umbilical	4	umbilical	
 umbrage	4	umbrage	
@@ -48376,8 +48450,6 @@ underflow	4	underflow
 underfoot	4	underfoot	
 undergarment	4	undergarment	
 undergarments	4	undergarment	
-undergrad	4	undergrad	
-undergrads	4	undergrad	
 undergrowth	4	undergrowth	
 underhand	4	underhand	
 underhanded	4	underhand	
@@ -48787,9 +48859,6 @@ victuals	4	victual
 viewership	4	viewership	
 viewfinder	4	viewfinder	
 viewfinders	4	viewfinder	
-vignette	4	vignette	
-vignettes	4	vignette	
-vignetting	4	vignette	
 vilest	4	vilest	
 villainies	4	villainy	
 villainy	4	villainy	
@@ -49293,8 +49362,6 @@ zither	4	zither
 zithers	4	zither	
 zits	4	zit	
 zonal	4	zonal	
-zookeeper	4	zookeeper	
-zookeepers	4	zookeeper	
 zoological	4	zoological	
 zoologist	4	zoologist	
 zoologists	4	zoologist	
@@ -49658,6 +49725,7 @@ ameliorated	5	ameliorate
 ameliorates	5	ameliorate	
 ameliorating	5	ameliorate	
 amelioration	5	amelioration	
+amendable	5	amendable	
 amidship	5	amidship	
 amidships	5	amidship	
 amie	5	amie	
@@ -49829,6 +49897,7 @@ appose	5	appose
 apposed	5	appose	
 apposing	5	appose	
 apposition	5	apposition	
+appositive	5	appositive	
 appreciably	5	appreciably	
 approbation	5	approbation	
 appropriateness	5	appropriateness	
@@ -50029,8 +50098,6 @@ authentication	5	authentication
 authentications	5	authentication	
 authoress	5	authoress	
 authorial	5	authorial	
-autobahn	5	autobahn	
-autobahns	5	autobahn	
 autobiographical	5	autobiographical	
 autoclave	5	autoclave	
 autoclaves	5	autoclave	
@@ -50239,8 +50306,6 @@ bashfully	5	bashfully
 basilisk	5	basilisk	
 basilisks	5	basilisk	
 basketry	5	basketry	
-bassinet	5	bassinet	
-bassinets	5	bassinet	
 basswood	5	basswood	
 baster	5	baster	
 basters	5	baster	
@@ -50586,8 +50651,6 @@ bogle	5	bogle
 boilermaker	5	boilermaker	
 boilermakers	5	boilermaker	
 boilerplate	5	boilerplate	
-bolivar	5	bolivar	
-bolivars	5	bolivar	
 bollix	5	bollix	
 bolo	5	bolo	
 bolos	5	bolo	
@@ -50768,8 +50831,6 @@ broodmare	5	broodmare
 broodmares	5	broodmare	
 brouhaha	5	brouhaha	
 browbeaten	5	browbeaten	
-brownout	5	brownout	
-brownouts	5	brownout	
 bruit	5	bruit	
 bruited	5	bruit	
 bruits	5	bruit	
@@ -50875,6 +50936,7 @@ buttercream	5	buttercream
 butterfat	5	butterfat	
 butterfingers	5	butterfingers	
 butties	5	butty	
+buttonwood	5	buttonwood	
 butty	5	butty	
 butyl	5	butyl	
 byplay	5	byplay	
@@ -50958,6 +51020,7 @@ cancan	5	cancan
 cancelling	5	cancelling	
 candelabra	5	candelabra	
 candelabras	5	candelabra	
+candelabrum	5	candelabrum	
 candidature	5	candidature	
 candidatures	5	candidature	
 candidness	5	candidness	
@@ -51040,8 +51103,6 @@ carbuncles	5	carbuncle
 cardamon	5	cardamon	
 carder	5	carder	
 carders	5	carder	
-cardholder	5	cardholder	
-cardholders	5	cardholder	
 cardie	5	cardie	
 cardiologist	5	cardiologist	
 cardiologists	5	cardiologist	
@@ -51338,16 +51399,11 @@ chimerical	5	chimerical
 chinless	5	chinless	
 chinook	5	chinook	
 chinooks	5	chinook	
-chinstrap	5	chinstrap	
-chinstraps	5	chinstrap	
 chintzy	5	chintzy	
 chinwag	5	chinwag	
 chipboard	5	chipboard	
 chippie	5	chippie	
 chiral	5	chiral	
-chiropractic	5	chiropractic	
-chiropractics	5	chiropractic	
-chirpy	5	chirpy	
 chirrup	5	chirrup	
 chirruping	5	chirrup	
 chirrups	5	chirrup	
@@ -51590,6 +51646,7 @@ collectivizing	5	collectivize
 collegial	5	collegial	
 collegian	5	collegian	
 collegians	5	collegian	
+collegium	5	collegium	
 collet	5	collet	
 collets	5	collet	
 collies	5	colly	
@@ -51614,8 +51671,6 @@ colonise	5	colonise
 colonised	5	colonise	
 colonises	5	colonise	
 colonising	5	colonise	
-colonizer	5	colonizer	
-colonizers	5	colonizer	
 colonoscopies	5	colonoscopy	
 colonoscopy	5	colonoscopy	
 colophon	5	colophon	
@@ -51949,16 +52004,12 @@ cosmically	5	cosmically
 cosmogony	5	cosmogony	
 cosmological	5	cosmological	
 coss	5	coss	
-cossack	5	cossack	
-cossacks	5	cossack	
 cosset	5	cosset	
 cosseted	5	cosset	
 cosseting	5	cosset	
 costal	5	costal	
 coste	5	coste	
 costed	5	coste	
-costumer	5	costumer	
-costumers	5	costumer	
 coterminous	5	coterminous	
 cotillion	5	cotillion	
 cotillions	5	cotillion	
@@ -52038,6 +52089,7 @@ cowslips	5	cowslip
 coxcomb	5	coxcomb	
 coyer	5	coyer	
 coyness	5	coyness	
+coypu	5	coypu	
 cozily	5	cozily	
 crabber	5	crabber	
 crabbers	5	crabber	
@@ -52394,6 +52446,7 @@ deflationary	5	deflationary
 deflower	5	deflower	
 deflowered	5	deflower	
 deflowering	5	deflower	
+defogger	5	defogger	
 defoliant	5	defoliant	
 defoliants	5	defoliant	
 defoliate	5	defoliate	
@@ -52452,6 +52505,7 @@ demarcating	5	demarcate
 demarcation	5	demarcation	
 demarcations	5	demarcation	
 demeanour	5	demeanour	
+demijohn	5	demijohn	
 demilitarize	5	demilitarize	
 demilitarized	5	demilitarize	
 demilitarizing	5	demilitarize	
@@ -52669,6 +52723,7 @@ diluent	5	diluent
 dimensionless	5	dimensionless	
 diminuendo	5	diminuendo	
 diminution	5	diminution	
+dimity	5	dimity	
 dimness	5	dimness	
 dinette	5	dinette	
 dinettes	5	dinette	
@@ -52683,13 +52738,12 @@ dinnerware	5	dinnerware
 diploid	5	diploid	
 diploids	5	diploid	
 diplomatically	5	diplomatically	
+diplopia	5	diplopia	
 dippy	5	dippy	
 diptych	5	diptych	
 diptychs	5	diptych	
 directer	5	directer	
 directionless	5	directionless	
-directorate	5	directorate	
-directorates	5	directorate	
 directorship	5	directorship	
 directorships	5	directorship	
 direr	5	direr	
@@ -52762,8 +52816,6 @@ disgracefully	5	disgracefully
 disharmony	5	disharmony	
 dishcloth	5	dishcloth	
 dishcloths	5	dishcloth	
-dishearten	5	dishearten	
-disheartens	5	dishearten	
 dishonorably	5	dishonorably	
 dishonour	5	dishonour	
 dishonoured	5	dishonour	
@@ -52894,6 +52946,8 @@ domestication	5	domestication
 domesticity	5	domesticity	
 dominantly	5	dominantly	
 domineer	5	domineer	
+donee	5	donee	
+donees	5	donee	
 donnybrook	5	donnybrook	
 doodah	5	doodah	
 doodlebug	5	doodlebug	
@@ -52966,8 +53020,6 @@ draftsmanship	5	draftsmanship
 draggy	5	draggy	
 dragster	5	dragster	
 dragsters	5	dragster	
-drainer	5	drainer	
-drainers	5	drainer	
 dramatise	5	dramatise	
 dramatised	5	dramatise	
 dramatises	5	dramatise	
@@ -53009,6 +53061,7 @@ drumlins	5	drumlin
 drupe	5	drupe	
 drupes	5	drupe	
 druthers	5	druthers	
+dualistic	5	dualistic	
 dually	5	dually	
 dubber	5	dubber	
 dubbers	5	dubber	
@@ -53625,10 +53678,12 @@ extensors	5	extensor
 extenuating	5	extenuating	
 exterminator	5	exterminator	
 exterminators	5	exterminator	
+extern	5	extern	
 externalize	5	externalize	
 externalized	5	externalize	
 externalizes	5	externalize	
 externalizing	5	externalize	
+externs	5	extern	
 extirpate	5	extirpate	
 extirpated	5	extirpate	
 extirpating	5	extirpate	
@@ -53651,6 +53706,7 @@ exuberantly	5	exuberantly
 exultation	5	exultation	
 exurb	5	exurb	
 exurbs	5	exurb	
+eyedropper	5	eyedropper	
 eyeful	5	eyeful	
 eyeless	5	eyeless	
 eyeshadow	5	eyeshadow	
@@ -53714,6 +53770,7 @@ familiarly	5	familiarly
 famish	5	famish	
 fanatically	5	fanatically	
 fanaticism	5	fanaticism	
+fancifully	5	fancifully	
 fanciness	5	fanciness	
 fane	5	fane	
 fanlight	5	fanlight	
@@ -53741,6 +53798,7 @@ fashionista	5	fashionista
 fashionistas	5	fashionista	
 fastback	5	fastback	
 fastbacks	5	fastback	
+fastidiously	5	fastidiously	
 fatalism	5	fatalism	
 fatalist	5	fatalist	
 fatback	5	fatback	
@@ -53813,8 +53871,6 @@ fetcher	5	fetcher
 feting	5	feting	
 fetlock	5	fetlock	
 fetlocks	5	fetlock	
-fettle	5	fettle	
-fettling	5	fettle	
 feu	5	feu	
 fiberboard	5	fiberboard	
 fibreglass	5	fibreglass	
@@ -53827,6 +53883,7 @@ fibroblasts	5	fibroblast
 fibroid	5	fibroid	
 fibrosis	5	fibrosis	
 fibulae	5	fibulae	
+fibular	5	fibular	
 fickleness	5	fickleness	
 fico	5	fico	
 fictionalized	5	fictionalized	
@@ -53882,6 +53939,7 @@ firebricks	5	firebrick
 firebug	5	firebug	
 firebugs	5	firebug	
 firelight	5	firelight	
+fireplug	5	fireplug	
 firer	5	firer	
 firestone	5	firestone	
 firetrap	5	firetrap	
@@ -53929,6 +53987,7 @@ flambeau	5	flambeau
 flameproof	5	flameproof	
 flamethrower	5	flamethrower	
 flamethrowers	5	flamethrower	
+flammability	5	flammability	
 flareup	5	flareup	
 flareups	5	flareup	
 flashgun	5	flashgun	
@@ -54023,6 +54082,7 @@ footless	5	footless
 footlight	5	footlight	
 footlights	5	footlight	
 footling	5	footling	
+footplate	5	footplate	
 footrace	5	footrace	
 footrest	5	footrest	
 footrests	5	footrest	
@@ -54142,6 +54202,8 @@ fripperies	5	frippery
 frippery	5	frippery	
 frisson	5	frisson	
 frith	5	frith	
+frittata	5	frittata	
+frittatas	5	frittata	
 frivolously	5	frivolously	
 froggy	5	froggy	
 frogman	5	frogman	
@@ -54930,7 +54992,6 @@ hemmer	5	hemmer
 hemophilia	5	hemophilia	
 hemorrhagic	5	hemorrhagic	
 hempen	5	hempen	
-henhouse	5	henhouse	
 henpecked	5	henpecked	
 heparin	5	heparin	
 hepatocyte	5	hepatocyte	
@@ -55361,6 +55422,7 @@ imposts	5	impost
 imposture	5	imposture	
 impostures	5	imposture	
 impotently	5	impotently	
+impracticable	5	impracticable	
 imprecision	5	imprecision	
 impregnation	5	impregnation	
 impresario	5	impresario	
@@ -55395,7 +55457,6 @@ inappropriately	5	inappropriately
 inapt	5	inapt	
 inarticulate	5	inarticulate	
 inattention	5	inattention	
-inattentive	5	inattentive	
 inaudibly	5	inaudibly	
 inauthentic	5	inauthentic	
 incalculable	5	incalculable	
@@ -55461,6 +55522,7 @@ individualist	5	individualist
 individualistic	5	individualistic	
 individualists	5	individualist	
 individualized	5	individualized	
+indole	5	indole	
 indubitably	5	indubitably	
 inducer	5	inducer	
 inducers	5	inducer	
@@ -55551,6 +55613,7 @@ innervate	5	innervate
 innervated	5	innervate	
 innervates	5	innervate	
 innervating	5	innervate	
+innervation	5	innervation	
 inoperable	5	inoperable	
 inoperative	5	inoperative	
 inordinately	5	inordinately	
@@ -55604,8 +55667,6 @@ intaglio	5	intaglio
 intaglios	5	intaglio	
 integrally	5	integrally	
 integrative	5	integrative	
-integrator	5	integrator	
-integrators	5	integrator	
 integument	5	integument	
 integuments	5	integument	
 intelligentsia	5	intelligentsia	
@@ -55655,6 +55716,8 @@ interregnum	5	interregnum
 interrelated	5	interrelated	
 interrogative	5	interrogative	
 interrogatives	5	interrogative	
+interrupter	5	interrupter	
+interrupters	5	interrupter	
 interstice	5	interstice	
 interstices	5	interstice	
 interstitial	5	interstitial	
@@ -56054,8 +56117,6 @@ landholding	5	landholding
 landholdings	5	landholding	
 landlubber	5	landlubber	
 landlubbers	5	landlubber	
-landmine	5	landmine	
-landmines	5	landmine	
 landowning	5	landowning	
 landslip	5	landslip	
 landslips	5	landslip	
@@ -56067,6 +56128,7 @@ langurs	5	langur
 lank	5	lank	
 lanolin	5	lanolin	
 lanthanum	5	lanthanum	
+laparoscopic	5	laparoscopic	
 lapidary	5	lapidary	
 lapin	5	lapin	
 lappet	5	lappet	
@@ -56225,6 +56287,7 @@ licit	5	licit
 licker	5	licker	
 lidless	5	lidless	
 lieder	5	lieder	
+lieutenancy	5	lieutenancy	
 lifebelt	5	lifebelt	
 lifebelts	5	lifebelt	
 lifebuoy	5	lifebuoy	
@@ -56361,6 +56424,7 @@ loupe	5	loupe
 loupes	5	loupe	
 lour	5	lour	
 loutish	5	loutish	
+lovelock	5	lovelock	
 lovelorn	5	lovelorn	
 lowborn	5	lowborn	
 lowboy	5	lowboy	
@@ -56378,8 +56442,6 @@ luce	5	luce
 lucent	5	lucent	
 lucerne	5	lucerne	
 lucidly	5	lucidly	
-lucifer	5	lucifer	
-lucifers	5	lucifer	
 lucre	5	lucre	
 luff	5	luff	
 luffing	5	luff	
@@ -56661,6 +56723,7 @@ mazurka	5	mazurka
 mazurkas	5	mazurka	
 meadowlark	5	meadowlark	
 meadowlarks	5	meadowlark	
+meagerly	5	meagerly	
 meagre	5	meagre	
 mealworm	5	mealworm	
 mealworms	5	mealworm	
@@ -57150,6 +57213,8 @@ mouton	5	mouton
 moviegoer	5	moviegoer	
 moviegoers	5	moviegoer	
 movingly	5	movingly	
+mozzie	5	mozzie	
+mozzies	5	mozzie	
 mucilage	5	mucilage	
 mucin	5	mucin	
 mucins	5	mucin	
@@ -57186,6 +57251,7 @@ mullein	5	mullein
 multichannel	5	multichannel	
 multicolor	5	multicolor	
 multicolored	5	multicolor	
+multidimensional	5	multidimensional	
 multifaceted	5	multifaceted	
 multifamily	5	multifamily	
 multifarious	5	multifarious	
@@ -57199,6 +57265,7 @@ multiparty	5	multiparty
 multiplexer	5	multiplexer	
 multiplexers	5	multiplexer	
 multiplicative	5	multiplicative	
+multiprocessing	5	multiprocessing	
 multiracial	5	multiracial	
 multistage	5	multistage	
 multitask	5	multitask	
@@ -57372,6 +57439,8 @@ neurosciences	5	neuroscience
 neurosurgeon	5	neurosurgeon	
 neurosurgeons	5	neurosurgeon	
 neurosurgery	5	neurosurgery	
+neurotransmitter	5	neurotransmitter	
+neurotransmitters	5	neurotransmitter	
 neutralise	5	neutralise	
 neutralised	5	neutralise	
 neutralises	5	neutralise	
@@ -57510,6 +57579,7 @@ nonstarter	5	nonstarter
 nontoxic	5	nontoxic	
 nonunion	5	nonunion	
 nonusers	5	nonusers	
+nonviable	5	nonviable	
 nonvoting	5	nonvoting	
 nookie	5	nookie	
 norland	5	norland	
@@ -57737,8 +57807,6 @@ optimising	5	optimise
 optimistically	5	optimistically	
 optimizer	5	optimizer	
 optimizers	5	optimizer	
-optometrist	5	optometrist	
-optometrists	5	optometrist	
 optometry	5	optometry	
 ora	5	ora	
 oracular	5	oracular	
@@ -57774,6 +57842,7 @@ ornery	5	ornery
 ornithologist	5	ornithologist	
 ornithologists	5	ornithologist	
 ornithology	5	ornithology	
+orotund	5	orotund	
 orris	5	orris	
 ort	5	ort	
 orthodontic	5	orthodontic	
@@ -57790,6 +57859,7 @@ orzo	5	orzo
 oses	5	oses	
 osier	5	osier	
 osmium	5	osmium	
+ossification	5	ossification	
 ossified	5	ossify	
 ossifies	5	ossify	
 ossify	5	ossify	
@@ -58105,8 +58175,6 @@ parang	5	parang
 parapet	5	parapet	
 parapets	5	parapet	
 paraphernalia	5	paraphernalia	
-paraplegic	5	paraplegic	
-paraplegics	5	paraplegic	
 paratroop	5	paratroop	
 paratroops	5	paratroop	
 parboil	5	parboil	
@@ -58713,6 +58781,7 @@ postmistress	5	postmistress
 postmodernism	5	postmodernism	
 postoperative	5	postoperative	
 postprandial	5	postprandial	
+postsynaptic	5	postsynaptic	
 posturings	5	posturing	
 potboiler	5	potboiler	
 potboilers	5	potboiler	
@@ -58834,6 +58903,7 @@ pressmen	5	pressmen
 pressurise	5	pressurise	
 pressurised	5	pressurise	
 pressurising	5	pressurise	
+pressurization	5	pressurization	
 presumable	5	presumable	
 presupposition	5	presupposition	
 presuppositions	5	presupposition	
@@ -58851,6 +58921,8 @@ prettified	5	prettify
 prettify	5	prettify	
 prettiness	5	prettiness	
 previewer	5	previewer	
+prevision	5	prevision	
+previsions	5	prevision	
 prezzie	5	prezzie	
 prideful	5	prideful	
 prig	5	prig	
@@ -59072,6 +59144,7 @@ pushbike	5	pushbike
 pushiness	5	pushiness	
 pushpin	5	pushpin	
 pushpins	5	pushpin	
+pustular	5	pustular	
 pustule	5	pustule	
 pustules	5	pustule	
 putout	5	putout	
@@ -59190,6 +59263,8 @@ radicalizing	5	radicalize
 radicchio	5	radicchio	
 radioactivity	5	radioactivity	
 radiocarbon	5	radiocarbon	
+radiogram	5	radiogram	
+radiograms	5	radiogram	
 radiography	5	radiography	
 radioisotope	5	radioisotope	
 radioisotopes	5	radioisotope	
@@ -59671,10 +59746,6 @@ reorient	5	reorient
 reoriented	5	reorient	
 reorienting	5	reorient	
 reorients	5	reorient	
-repack	5	repack	
-repacked	5	repack	
-repacking	5	repack	
-repacks	5	repack	
 repairable	5	repairable	
 repairer	5	repairer	
 repairers	5	repairer	
@@ -59748,8 +59819,6 @@ responder	5	responder
 responders	5	responder	
 respray	5	respray	
 resprayed	5	respray	
-restatement	5	restatement	
-restatements	5	restatement	
 restaurateur	5	restaurateur	
 restaurateurs	5	restaurateur	
 restring	5	restring	
@@ -59841,8 +59910,6 @@ ridiculousness	5	ridiculousness
 riel	5	riel	
 riels	5	riel	
 riffraff	5	riffraff	
-rigger	5	rigger	
-riggers	5	rigger	
 rightest	5	rightest	
 rightist	5	rightist	
 rightists	5	rightist	
@@ -59921,8 +59988,6 @@ rosily	5	rosily
 rotator	5	rotator	
 rotators	5	rotator	
 rottenness	5	rottenness	
-rotter	5	rotter	
-rotters	5	rotter	
 rouble	5	rouble	
 roubles	5	rouble	
 roughcast	5	roughcast	
@@ -59977,8 +60042,6 @@ rya	5	rya
 sabin	5	sabin	
 sabot	5	sabot	
 sabots	5	sabot	
-sabra	5	sabra	
-sabras	5	sabra	
 saccharine	5	saccharine	
 sacerdotal	5	sacerdotal	
 sacker	5	sacker	
@@ -60073,10 +60136,15 @@ satinwood	5	satinwood
 satiny	5	satiny	
 satiric	5	satiric	
 satirically	5	satirically	
+satirise	5	satirise	
+satirised	5	satirise	
+satirises	5	satirise	
+satirising	5	satirise	
 satisfyingly	5	satisfyingly	
 satori	5	satori	
 satsuma	5	satsuma	
 satsumas	5	satsuma	
+saucily	5	saucily	
 sauciness	5	sauciness	
 sauropod	5	sauropod	
 sauropods	5	sauropod	
@@ -60439,6 +60507,7 @@ shouter	5	shouter
 shouters	5	shouter	
 shovelful	5	shovelful	
 showery	5	showery	
+showiness	5	showiness	
 showjumping	5	showjumping	
 showplace	5	showplace	
 showstopper	5	showstopper	
@@ -60474,8 +60543,6 @@ sickeningly	5	sickeningly
 sickie	5	sickie	
 sickies	5	sickie	
 sickroom	5	sickroom	
-sidelight	5	sidelight	
-sidelights	5	sidelight	
 sideman	5	sideman	
 sidemen	5	sidemen	
 sidereal	5	sidereal	
@@ -60764,8 +60831,6 @@ sourer	5	sourer
 sourest	5	sourest	
 sourpuss	5	sourpuss	
 sousaphone	5	sousaphone	
-souse	5	souse	
-soused	5	souse	
 souter	5	souter	
 southeasterly	5	southeasterly	
 southeastward	5	southeastward	
@@ -60902,6 +60967,7 @@ sportswriters	5	sportswriter
 spotlessly	5	spotlessly	
 spotlit	5	spotlit	
 spreadable	5	spreadable	
+springlike	5	springlike	
 springwood	5	springwood	
 sprinklings	5	sprinkling	
 sprit	5	sprit	
@@ -60989,8 +61055,6 @@ stateside	5	stateside
 statesmanlike	5	statesmanlike	
 statesmanship	5	statesmanship	
 statically	5	statically	
-stationer	5	stationer	
-stationers	5	stationer	
 statist	5	statist	
 stator	5	stator	
 stators	5	stator	
@@ -61077,6 +61141,7 @@ stolons	5	stolon
 stoma	5	stoma	
 stonemason	5	stonemason	
 stonemasons	5	stonemason	
+stonily	5	stonily	
 stonking	5	stonking	
 stoppable	5	stoppable	
 stor	5	stor	
@@ -61215,8 +61280,6 @@ suborn	5	suborn
 suborned	5	suborn	
 suborning	5	suborn	
 subpar	5	subpar	
-subprogram	5	subprogram	
-subprograms	5	subprogram	
 subsidise	5	subsidise	
 subsidised	5	subsidise	
 subsidises	5	subsidise	
@@ -61359,8 +61422,6 @@ suppressant	5	suppressant
 suppressants	5	suppressant	
 suppressive	5	suppressive	
 supranational	5	supranational	
-supremacist	5	supremacist	
-supremacists	5	supremacist	
 supremo	5	supremo	
 supremos	5	supremo	
 sura	5	sura	
@@ -61418,10 +61479,10 @@ sweetbread	5	sweetbread
 sweetbreads	5	sweetbread	
 sweetcorn	5	sweetcorn	
 sweetish	5	sweetish	
-sweetmeat	5	sweetmeat	
-sweetmeats	5	sweetmeat	
 sweller	5	sweller	
 swimmingly	5	swimmingly	
+swineherd	5	swineherd	
+swineherds	5	swineherd	
 swinish	5	swinish	
 switchgear	5	switchgear	
 swordsmanship	5	swordsmanship	
@@ -61704,6 +61765,7 @@ thaler	5	thaler
 thallus	5	thallus	
 thankfulness	5	thankfulness	
 thar	5	thar	
+theatergoers	5	theatergoers	
 theatrically	5	theatrically	
 theatrics	5	theatrics	
 thebes	5	thebes	
@@ -61848,6 +61910,8 @@ titer	5	titer
 titers	5	titer	
 titi	5	titi	
 titillation	5	titillation	
+titleholder	5	titleholder	
+titleholders	5	titleholder	
 titmice	5	titmice	
 titmouse	5	titmouse	
 titration	5	titration	
@@ -62205,8 +62269,6 @@ ultralight	5	ultralight
 ultralights	5	ultralight	
 ultrashort	5	ultrashort	
 ululating	5	ululating	
-umbel	5	umbel	
-umbels	5	umbel	
 umbilicus	5	umbilicus	
 umbra	5	umbra	
 umiak	5	umiak	
@@ -62379,6 +62441,7 @@ undine	5	undine
 undisciplined	5	undisciplined	
 undiscovered	5	undiscovered	
 undisguised	5	undisguised	
+undreamed	5	undreamed	
 undulate	5	undulate	
 undulated	5	undulate	
 undulates	5	undulate	
@@ -62587,6 +62650,7 @@ unshackling	5	unshackle
 unshakable	5	unshakable	
 unshaken	5	unshaken	
 unshaven	5	unshaven	
+unshod	5	unshod	
 unsinkable	5	unsinkable	
 unskillful	5	unskillful	
 unsmiling	5	unsmiling	
@@ -62782,6 +62846,7 @@ venter	5	venter
 venters	5	venter	
 ventriloquist	5	ventriloquist	
 ventriloquists	5	ventriloquist	
+venturous	5	venturous	
 veracious	5	veracious	
 verandah	5	verandah	
 verandahs	5	verandah	
@@ -63185,6 +63250,8 @@ womenfolk	5	womenfolk
 wonderment	5	wonderment	
 wondrously	5	wondrously	
 woodbine	5	woodbine	
+woodcarver	5	woodcarver	
+woodcarvers	5	woodcarver	
 woodcarving	5	woodcarving	
 woodcarvings	5	woodcarving	
 woodcutter	5	woodcutter	
@@ -64389,7 +64456,6 @@ ameliorator	5	ameliorator	stretch
 amenability	5	amenability	stretch
 amenableness	5	amenableness	stretch
 amenably	5	amenably	stretch
-amendable	5	amendable	stretch
 amendatory	5	amendatory	stretch
 amender	5	amender	stretch
 amenorrhea	5	amenorrhea	stretch
@@ -65242,7 +65308,6 @@ appointor	5	appointor	stretch
 appositely	5	appositely	stretch
 appositeness	5	appositeness	stretch
 appositional	5	appositional	stretch
-appositive	5	appositive	stretch
 appraisable	5	appraisable	stretch
 appraisees	5	appraisees	stretch
 appraisement	5	appraisement	stretch
@@ -67437,7 +67502,6 @@ butterfish	5	butterfish	stretch
 butterwort	5	butterwort	stretch
 buttonball	5	buttonball	stretch
 buttonhook	5	buttonhook	stretch
-buttonwood	5	buttonwood	stretch
 butut	5	butut	stretch
 butylene	5	butylene	stretch
 butyraceous	5	butyraceous	stretch
@@ -67683,7 +67747,6 @@ canceler	5	canceler	stretch
 cancerously	5	cancerously	stretch
 cancroid	5	cancroid	stretch
 candela	5	candela	stretch
-candelabrum	5	candelabrum	stretch
 candelas	5	candela	stretch
 candent	5	candent	stretch
 candescence	5	candescence	stretch
@@ -69236,7 +69299,6 @@ collectivity	5	collectivity	stretch
 collectivization	5	collectivization	stretch
 collegia	5	collegia	stretch
 collegiality	5	collegiality	stretch
-collegium	5	collegium	stretch
 collenchyma	5	collenchyma	stretch
 colligate	5	colligate	stretch
 collimate	5	collimate	stretch
@@ -70356,7 +70418,6 @@ coxalgia	5	coxalgia	stretch
 coxcombry	5	coxcombry	stretch
 coyest	5	coyest	stretch
 coyotillo	5	coyotillo	stretch
-coypu	5	coypu	stretch
 coypus	5	coypus	stretch
 coze	5	coze	stretch
 cozenage	5	cozenage	stretch
@@ -71235,7 +71296,6 @@ deflocculate	5	deflocculate	stretch
 defloration	5	defloration	stretch
 defluxion	5	defluxion	stretch
 defog	5	defog	stretch
-defogger	5	defogger	stretch
 defoliator	5	defoliator	stretch
 deforce	5	deforce	stretch
 deformable	5	deformable	stretch
@@ -71371,7 +71431,6 @@ dementedly	5	dementedly	stretch
 demibastion	5	demibastion	stretch
 demicanton	5	demicanton	stretch
 demigoddess	5	demigoddess	stretch
-demijohn	5	demijohn	stretch
 demilitarisation	5	demilitarisation	stretch
 demilitarise	5	demilitarise	stretch
 demilitarised	5	demilitarised	stretch
@@ -72020,7 +72079,6 @@ diminuendi	5	diminuendi	stretch
 diminutively	5	diminutively	stretch
 diminutiveness	5	diminutiveness	stretch
 dimissory	5	dimissory	stretch
-dimity	5	dimity	stretch
 dimorph	5	dimorph	stretch
 dimorphic	5	dimorphic	stretch
 dimorphism	5	dimorphism	stretch
@@ -72070,7 +72128,6 @@ diplodocus	5	diplodocus	stretch
 diplomata	5	diplomata	stretch
 diplomate	5	diplomate	stretch
 diplomatist	5	diplomatist	stretch
-diplopia	5	diplopia	stretch
 diplopod	5	diplopod	stretch
 diplosis	5	diplosis	stretch
 diplostemonous	5	diplostemonous	stretch
@@ -72559,8 +72616,6 @@ dominie	5	dominie	stretch
 dominium	5	dominium	stretch
 donative	5	donative	stretch
 donator	5	donator	stretch
-donee	5	donee	stretch
-donees	5	donee	stretch
 donga	5	donga	stretch
 donjon	5	donjon	stretch
 donnish	5	donnish	stretch
@@ -72755,7 +72810,6 @@ drysalter	5	drysalter	stretch
 drystone	5	drystone	stretch
 duad	5	duad	stretch
 dualist	5	dualist	stretch
-dualistic	5	dualistic	stretch
 dualistically	5	dualistically	stretch
 dualists	5	dualist	stretch
 duarchy	5	duarchy	stretch
@@ -74513,12 +74567,10 @@ exteriorize	5	exteriorize	stretch
 exteriorized	5	exteriorized	stretch
 exteriorly	5	exteriorly	stretch
 exterminatory	5	exterminatory	stretch
-extern	5	extern	stretch
 externalism	5	externalism	stretch
 externalities	5	externality	stretch
 externality	5	externality	stretch
 externalization	5	externalization	stretch
-externs	5	extern	stretch
 exteroceptor	5	exteroceptor	stretch
 exterritorial	5	exterritorial	stretch
 extinctive	5	extinctive	stretch
@@ -74591,7 +74643,6 @@ eyas	5	eyas	stretch
 eyebolt	5	eyebolt	stretch
 eyebright	5	eyebright	stretch
 eyecup	5	eyecup	stretch
-eyedropper	5	eyedropper	stretch
 eyehole	5	eyehole	stretch
 eyeleteer	5	eyeleteer	stretch
 eyeopener	5	eyeopener	stretch
@@ -74683,7 +74734,6 @@ familiarization	5	familiarization	stretch
 famulus	5	famulus	stretch
 fanaticize	5	fanaticize	stretch
 fanciable	5	fanciable	stretch
-fancifully	5	fancifully	stretch
 fancifulness	5	fancifulness	stretch
 fancily	5	fancily	stretch
 fancywork	5	fancywork	stretch
@@ -74737,7 +74787,6 @@ fascinator	5	fascinator	stretch
 fascine	5	fascine	stretch
 fashionableness	5	fashionableness	stretch
 fashioner	5	fashioner	stretch
-fastidiously	5	fastidiously	stretch
 fastidiousness	5	fastidiousness	stretch
 fastigiate	5	fastigiate	stretch
 fastigium	5	fastigium	stretch
@@ -74971,7 +75020,6 @@ fibromata	5	fibromata	stretch
 fibrotic	5	fibrotic	stretch
 fibrovascular	5	fibrovascular	stretch
 fibster	5	fibster	stretch
-fibular	5	fibular	stretch
 fichu	5	fichu	stretch
 fichus	5	fichus	stretch
 fickler	5	fickler	stretch
@@ -75091,7 +75139,6 @@ firelighter	5	firelighter	stretch
 firelighters	5	firelighters	stretch
 firelock	5	firelock	stretch
 firelocks	5	firelocks	stretch
-fireplug	5	fireplug	stretch
 firescreen	5	firescreen	stretch
 firewarden	5	firewarden	stretch
 fireweed	5	fireweed	stretch
@@ -75154,7 +75201,6 @@ flamboyancy	5	flamboyancy	stretch
 flamen	5	flamen	stretch
 flameout	5	flameout	stretch
 flamer	5	flamer	stretch
-flammability	5	flammability	stretch
 flanch	5	flanch	stretch
 flannelette	5	flannelette	stretch
 flannelled	5	flannelled	stretch
@@ -75413,7 +75459,6 @@ footmarks	5	footmarks	stretch
 footpace	5	footpace	stretch
 footpad	5	footpad	stretch
 footpads	5	footpad	stretch
-footplate	5	footplate	stretch
 footrope	5	footrope	stretch
 footslog	5	footslog	stretch
 footsoreness	5	footsoreness	stretch
@@ -75687,8 +75732,6 @@ friskiness	5	friskiness	stretch
 frit	5	frit	stretch
 fritillaries	5	fritillary	stretch
 fritillary	5	fritillary	stretch
-frittata	5	frittata	stretch
-frittatas	5	frittata	stretch
 frivol	5	frivol	stretch
 frivolousness	5	frivolousness	stretch
 frize	5	frize	stretch
@@ -78660,7 +78703,6 @@ impoundments	5	impoundment	stretch
 impoverishment	5	impoverishment	stretch
 impower	5	impower	stretch
 impracticability	5	impracticability	stretch
-impracticable	5	impracticable	stretch
 impracticably	5	impracticably	stretch
 impracticality	5	impracticality	stretch
 impractically	5	impractically	stretch
@@ -79047,7 +79089,6 @@ indivisibly	5	indivisibly	stretch
 indocile	5	indocile	stretch
 indoctrinator	5	indoctrinator	stretch
 indoctrinatory	5	indoctrinatory	stretch
-indole	5	indole	stretch
 indolently	5	indolently	stretch
 indomitability	5	indomitability	stretch
 indomitableness	5	indomitableness	stretch
@@ -79299,7 +79340,6 @@ innateness	5	innateness	stretch
 innerness	5	innerness	stretch
 innersole	5	innersole	stretch
 innerspring	5	innerspring	stretch
-innervation	5	innervation	stretch
 innerve	5	innerve	stretch
 innocency	5	innocency	stretch
 innocuously	5	innocuously	stretch
@@ -79663,8 +79703,6 @@ interrogatively	5	interrogatively	stretch
 interrogatories	5	interrogatory	stretch
 interrogatorily	5	interrogatorily	stretch
 interrogatory	5	interrogatory	stretch
-interrupter	5	interrupter	stretch
-interrupters	5	interrupter	stretch
 interruptive	5	interruptive	stretch
 interscholastic	5	interscholastic	stretch
 interservice	5	interservice	stretch
@@ -80738,7 +80776,6 @@ lanthanides	5	lanthanide	stretch
 lanthorn	5	lanthorn	stretch
 lanugo	5	lanugo	stretch
 laparoscope	5	laparoscope	stretch
-laparoscopic	5	laparoscopic	stretch
 laparoscopically	5	laparoscopically	stretch
 laparoscopy	5	laparoscopy	stretch
 laparotomy	5	laparotomy	stretch
@@ -81050,7 +81087,6 @@ liegeman	5	liegeman	stretch
 liegemen	5	liegemen	stretch
 lientery	5	lientery	stretch
 lierne	5	lierne	stretch
-lieutenancy	5	lieutenancy	stretch
 lifeboatmen	5	lifeboatmen	stretch
 lifelessly	5	lifelessly	stretch
 lifelessness	5	lifelessness	stretch
@@ -81396,7 +81432,6 @@ lovably	5	lovably	stretch
 lovage	5	lovage	stretch
 lovegrass	5	lovegrass	stretch
 lovelily	5	lovelily	stretch
-lovelock	5	lovelock	stretch
 loverly	5	loverly	stretch
 lovesickness	5	lovesickness	stretch
 lovesome	5	lovesome	stretch
@@ -81986,7 +82021,6 @@ mazzard	5	mazzard	stretch
 meadowland	5	meadowland	stretch
 meadowsweet	5	meadowsweet	stretch
 meadowy	5	meadowy	stretch
-meagerly	5	meagerly	stretch
 meagerness	5	meagerness	stretch
 meagreness	5	meagreness	stretch
 mealie	5	mealie	stretch
@@ -83179,8 +83213,6 @@ movably	5	movably	stretch
 moviedom	5	moviedom	stretch
 moxa	5	moxa	stretch
 mozzetta	5	mozzetta	stretch
-mozzie	5	mozzie	stretch
-mozzies	5	mozzie	stretch
 muchness	5	muchness	stretch
 mucilaginous	5	mucilaginous	stretch
 mucker	5	mucker	stretch
@@ -83230,7 +83262,6 @@ multicellular	5	multicellular	stretch
 multicellularity	5	multicellularity	stretch
 multicoloured	5	multicoloured	stretch
 multiculturalism	5	multiculturalism	stretch
-multidimensional	5	multidimensional	stretch
 multidimensionality	5	multidimensionality	stretch
 multidirectional	5	multidirectional	stretch
 multidisciplinary	5	multidisciplinary	stretch
@@ -83263,7 +83294,6 @@ multiphase	5	multiphase	stretch
 multiplexity	5	multiplexity	stretch
 multiplicand	5	multiplicand	stretch
 multiplicate	5	multiplicate	stretch
-multiprocessing	5	multiprocessing	stretch
 multiprocessor	5	multiprocessor	stretch
 multiprocessors	5	multiprocessor	stretch
 multiprogramming	5	multiprogramming	stretch
@@ -83697,8 +83727,6 @@ neurosurgical	5	neurosurgical	stretch
 neurotically	5	neurotically	stretch
 neuroticism	5	neuroticism	stretch
 neurotomy	5	neurotomy	stretch
-neurotransmitter	5	neurotransmitter	stretch
-neurotransmitters	5	neurotransmitter	stretch
 neurovascular	5	neurovascular	stretch
 neutralisation	5	neutralisation	stretch
 neutraliser	5	neutraliser	stretch
@@ -84246,7 +84274,6 @@ nonurban	5	nonurban	stretch
 nonuser	5	nonuser	stretch
 nonvascular	5	nonvascular	stretch
 nonvenomous	5	nonvenomous	stretch
-nonviable	5	nonviable	stretch
 nonviolently	5	nonviolently	stretch
 nonvirulent	5	nonvirulent	stretch
 nonvisual	5	nonvisual	stretch
@@ -84942,7 +84969,6 @@ orographical	5	orographical	stretch
 orographically	5	orographically	stretch
 orography	5	orography	stretch
 orometer	5	orometer	stretch
-orotund	5	orotund	stretch
 orotundity	5	orotundity	stretch
 orphanhood	5	orphanhood	stretch
 orphrey	5	orphrey	stretch
@@ -85017,7 +85043,6 @@ ossicle	5	ossicle	stretch
 ossicles	5	ossicles	stretch
 ossiferous	5	ossiferous	stretch
 ossific	5	ossific	stretch
-ossification	5	ossification	stretch
 ossifrage	5	ossifrage	stretch
 ossuary	5	ossuary	stretch
 osteal	5	osteal	stretch
@@ -87493,7 +87518,6 @@ postpubescent	5	postpubescent	stretch
 postremogeniture	5	postremogeniture	stretch
 postrider	5	postrider	stretch
 postseasonal	5	postseasonal	stretch
-postsynaptic	5	postsynaptic	stretch
 postulancy	5	postulancy	stretch
 postulant	5	postulant	stretch
 postulants	5	postulant	stretch
@@ -87862,7 +87886,6 @@ pressmark	5	pressmark	stretch
 pressor	5	pressor	stretch
 pressroom	5	pressroom	stretch
 pressurisation	5	pressurisation	stretch
-pressurization	5	pressurization	stretch
 pressurizer	5	pressurizer	stretch
 presswork	5	presswork	stretch
 prestidigitate	5	prestidigitate	stretch
@@ -87903,8 +87926,6 @@ prevaricator	5	prevaricator	stretch
 prevenient	5	prevenient	stretch
 preventer	5	preventer	stretch
 preverbal	5	preverbal	stretch
-prevision	5	prevision	stretch
-previsions	5	prevision	stretch
 previze	5	previze	stretch
 prevocalic	5	prevocalic	stretch
 prewarm	5	prewarm	stretch
@@ -88563,7 +88584,6 @@ pusillanimity	5	pusillanimity	stretch
 pusillanimous	5	pusillanimous	stretch
 pusillanimously	5	pusillanimously	stretch
 pustulant	5	pustulant	stretch
-pustular	5	pustular	stretch
 pustulate	5	pustulate	stretch
 putamen	5	putamen	stretch
 putatively	5	putatively	stretch
@@ -88871,8 +88891,6 @@ radiochemistry	5	radiochemistry	stretch
 radiocommunication	5	radiocommunication	stretch
 radioelement	5	radioelement	stretch
 radiogalaxy	5	radiogalaxy	stretch
-radiogram	5	radiogram	stretch
-radiograms	5	radiogram	stretch
 radiograph	5	radiograph	stretch
 radiographer	5	radiographer	stretch
 radiographers	5	radiographer	stretch
@@ -90698,10 +90716,6 @@ sateless	5	sateless	stretch
 satem	5	satem	stretch
 satiable	5	satiable	stretch
 satinet	5	satinet	stretch
-satirise	5	satirise	stretch
-satirised	5	satirise	stretch
-satirises	5	satirise	stretch
-satirising	5	satirise	stretch
 satirization	5	satirization	stretch
 satisfactoriness	5	satisfactoriness	stretch
 satisfiable	5	satisfiable	stretch
@@ -90715,7 +90729,6 @@ saturninely	5	saturninely	stretch
 satyagraha	5	satyagraha	stretch
 satyriasis	5	satyriasis	stretch
 satyric	5	satyric	stretch
-saucily	5	saucily	stretch
 saudade	5	saudade	stretch
 sauerbraten	5	sauerbraten	stretch
 sauger	5	sauger	stretch
@@ -91580,7 +91593,6 @@ shover	5	shover	stretch
 showbread	5	showbread	stretch
 showerproof	5	showerproof	stretch
 showily	5	showily	stretch
-showiness	5	showiness	stretch
 shreddable	5	shreddable	stretch
 shrewishly	5	shrewishly	stretch
 shrewishness	5	shrewishness	stretch
@@ -92511,7 +92523,6 @@ springhouse	5	springhouse	stretch
 springily	5	springily	stretch
 springiness	5	springiness	stretch
 springlet	5	springlet	stretch
-springlike	5	springlike	stretch
 springtail	5	springtail	stretch
 springtails	5	springtail	stretch
 spritsail	5	spritsail	stretch
@@ -92855,7 +92866,6 @@ stonefly	5	stonefly	stretch
 stoneless	5	stoneless	stretch
 stonewashed	5	stonewashed	stretch
 stonewort	5	stonewort	stretch
-stonily	5	stonily	stretch
 stoniness	5	stoniness	stretch
 stonkered	5	stonkered	stretch
 stook	5	stook	stretch
@@ -93659,8 +93669,6 @@ sweptwing	5	sweptwing	stretch
 sweven	5	sweven	stretch
 swiftlet	5	swiftlet	stretch
 swiftlets	5	swiftlets	stretch
-swineherd	5	swineherd	stretch
-swineherds	5	swineherd	stretch
 swinge	5	swinge	stretch
 swingeing	5	swinge	stretch
 swingle	5	swingle	stretch
@@ -94371,7 +94379,6 @@ theaceous	5	theaceous	stretch
 theanthropic	5	theanthropic	stretch
 thearchy	5	thearchy	stretch
 theatergoer	5	theatergoer	stretch
-theatergoers	5	theatergoers	stretch
 theatricality	5	theatricality	stretch
 theatricalize	5	theatricalize	stretch
 theatricalness	5	theatricalness	stretch
@@ -94682,8 +94689,6 @@ titis	5	titis	stretch
 titivate	5	titivate	stretch
 titivation	5	titivation	stretch
 titlark	5	titlark	stretch
-titleholder	5	titleholder	stretch
-titleholders	5	titleholder	stretch
 titlist	5	titlist	stretch
 titrant	5	titrant	stretch
 titrate	5	titrate	stretch
@@ -96042,7 +96047,6 @@ undoubled	5	undoubled	stretch
 undoubting	5	undoubting	stretch
 undramatic	5	undramatic	stretch
 undrape	5	undrape	stretch
-undreamed	5	undreamed	stretch
 undrinkable	5	undrinkable	stretch
 undulant	5	undulant	stretch
 undulately	5	undulately	stretch
@@ -96716,7 +96720,6 @@ unsheltered	5	unsheltered	stretch
 unshielded	5	unshielded	stretch
 unship	5	unship	stretch
 unshockable	5	unshockable	stretch
-unshod	5	unshod	stretch
 unshorn	5	unshorn	stretch
 unshrinking	5	unshrinking	stretch
 unshroud	5	unshroud	stretch
@@ -97236,7 +97239,6 @@ ventriloquy	5	ventriloquy	stretch
 venturesome	5	venturesome	stretch
 venturesomely	5	venturesomely	stretch
 venturesomeness	5	venturesomeness	stretch
-venturous	5	venturous	stretch
 venturously	5	venturously	stretch
 venturousness	5	venturousness	stretch
 venule	5	venule	stretch
@@ -98059,8 +98061,6 @@ wonderingly	5	wonderingly	stretch
 wonderwork	5	wonderwork	stretch
 wondrousness	5	wondrousness	stretch
 woodborer	5	woodborer	stretch
-woodcarver	5	woodcarver	stretch
-woodcarvers	5	woodcarver	stretch
 woodchopper	5	woodchopper	stretch
 woodener	5	woodener	stretch
 woodenest	5	woodenest	stretch
