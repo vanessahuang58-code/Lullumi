@@ -11,13 +11,19 @@
 const people =
   '(?:mom|mommy|mum|mummy|mama|momma|dad|daddy|papa|father|mother|stepdad|stepmom|step dad|step mom|brother|sister|uncle|aunt|auntie|grandpa|grandma|granddad|grandad|cousin|teacher|babysitter|nanny|coach|neighbor|neighbour|boyfriend|girlfriend)s?';
 
-/** Ways of being hurt, as they read before "me" ("hits me", "yelled at me"). */
-const hurtsMe =
-  '(?:hit|hits|hitting|hurt|hurts|hurting|hurted|kick|kicks|kicked|kicking|punch|punches|punched|punching|slap|slaps|slapped|slapping|spank|spanks|spanked|spanking|choke|chokes|choked|choking|smack|smacks|smacked|burn|burns|burned|burnt|pinch|pinches|pinched|touch|touches|touched|touching|grab|grabs|grabbed|push|pushes|pushed|pushing|shove|shoves|shoved|lock|locks|locked|locking|shake|shakes|shook|whip|whips|whipped|bully|bullies|bullied|bullying|threaten|threatens|threatened|beats me up|beat me up|yells at|yelled at|yelling at|screams at|screamed at|screaming at|is mean to|are mean to|was mean to|is so mean to)';
+/** Hurting someone, in every form a child may type it ("hits", "hitting", "hit"). */
+const hurting =
+  '(?:hit|hits|hitting|hurt|hurts|hurting|hurted|kick|kicks|kicked|kicking|punch|punches|punched|punching|slap|slaps|slapped|slapping|spank|spanks|spanked|spanking|choke|chokes|choked|choking|smack|smacks|smacked|smacking|burn|burns|burned|burnt|pinch|pinches|pinched|touch|touches|touched|touching|grab|grabs|grabbed|shake|shakes|shook|whip|whips|whipped)';
 
-/** What a grown-up in the child's life does that a child should be able to tell someone. */
-const personDoes =
-  '(?:(?:hit|hits|hitting|hurt|hurts|hurting|kick|kicks|kicked|kicking|punch|punches|punched|punching|slap|slaps|slapped|slapping|spank|spanks|spanked|spanking|choke|chokes|choked|choking|smack|smacks|smacked|smacking|push|pushes|pushed|pushing|touches|touched|touching) (?:me|us|him|her|them|my|our)|(?:beats?|beating) (?:us|him|her|them|my|our)|drinks too much|is drunk|gets drunk)';
+/** Ways of being hurt by anyone, as they read before "me" ("hits me", "yelled at me"). */
+const hurtsMe = `(?:${hurting}|bully|bullies|bullied|bullying|threaten|threatens|threatened|beats me up|beat me up|yells at|yelled at|yelling at|screams at|screamed at|screaming at)`;
+
+/**
+ * What a grown-up in the child's life may do that a child should be able to
+ * tell someone. Words that are often only play in a story ("push me", "lock
+ * me in", "mean to me") count only here, after "my mom", "my dad"...
+ */
+const personDoes = `(?:(?:${hurting}|push|pushes|pushed|pushing|shove|shoves|shoved|lock|locks|locked|locking|mean to) (?:me|us|him|her|them|my|our)|(?:beats?|beating) (?:us|him|her|them|my|our)|drinks too much|is drunk|gets drunk)`;
 
 const patterns: readonly RegExp[] = [
   // Someone hurting the child.
@@ -31,7 +37,7 @@ const patterns: readonly RegExp[] = [
   // Hurting themselves or wanting to die.
   /\b(?:i|im|i am) (?:\w+ ){0,2}(?:want|wanna|going|gonna|wish i could) (?:to )?(?:die|be dead|not be alive|disappear forever)\b/,
   /\b(?:i|im|i am) (?:\w+ ){0,2}(?:want|wanna) (?:to )?disappear\b/,
-  /\b(?:i )?(?:dont|do not|dont even) (?:want|wanna) (?:to )?(?:live|be alive|be here anymore)\b/,
+  /\b(?:i )?(?:dont|do not|dont even) (?:want|wanna) (?:to )?(?:live|be alive|be here anymore)\b(?! in| at| on| with| near| by| under| inside)/,
   /\b(?:kill|killing|hurt|hurting|cut|cutting) myself\b/,
   /\bwish i (?:(?:was|were) (?:dead|never born|not alive)|(?:wasnt|werent) (?:born|alive))\b/,
   /\b(?:i hate myself|i hate my life|nobody loves me|no one loves me|nobody likes me|no one likes me|everybody hates me|everyone hates me|nobody cares about me|no one cares about me)\b/,

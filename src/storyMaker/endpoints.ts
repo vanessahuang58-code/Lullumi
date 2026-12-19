@@ -120,7 +120,8 @@ function newStoryId(): string {
  */
 async function makeSafely(input: MakeStoryInput): Promise<MadeStoryValues> {
   const notebook = savedNotebook();
-  // The screen answers a worrying idea with a kind note; should one get here, no story tells it.
+  // The screen answers a worrying idea with a kind note and the grown-ups' note; should one
+  // still get here, no story tells it.
   const idea = findWorry(input.idea) ? '' : input.idea;
   for (let i = 0; i < safeTries; i++) {
     const made = await storyMaker.make({ ...input, idea, notebook });

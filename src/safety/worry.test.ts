@@ -35,6 +35,10 @@ describe('findWorry', () => {
     for (const text of [
       'a dragon named Sparkle who loves pancakes',
       'my dad and me go fishing',
+      'a bear will push me up the hill',
+      'a witch who locks me in a tower',
+      'the wolf is mean to me',
+      "I don't want to live in a cave",
       'my sister beat me at checkers',
       'a knight who hits the ball',
       'my mom hugs me',

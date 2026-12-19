@@ -31,10 +31,11 @@ export interface SafetyNote {
  */
 export const triesBeforeAlert = 3;
 /**
- * Tries at blocked words a device keeps, newest first; older ones are let go
- * of. Worry notes are always kept until a grown-up clears them.
+ * Notes of each kind a device keeps, newest first; older ones are let go of,
+ * so storage never fills. Kept by kind, so many tries at blocked words never
+ * push a worry note out.
  */
-const keptTries = 100;
+const keptPerKind = 100;
 /** The longest `said` kept, as long as the longest idea the story maker takes. */
 const longestSaid = 200;
 
@@ -56,11 +57,16 @@ export class SafetyLog extends Entity {
   }
 }
 
+const isKind = (kind: unknown): kind is SafetyNoteKind =>
+  safetyNoteKinds.includes(kind as SafetyNoteKind);
+const isPlace = (place: unknown): place is SafetyPlace =>
+  safetyPlaces.includes(place as SafetyPlace);
+
 function isNote(note: Partial<SafetyNote> | null): note is SafetyNote {
   return (
     typeof note?.at === 'number' &&
-    safetyNoteKinds.includes(note.kind as SafetyNoteKind) &&
-    safetyPlaces.includes(note.place as SafetyPlace) &&
+    isKind(note.kind) &&
+    isPlace(note.place) &&
     typeof note.said === 'string' &&
     Array.isArray(note.words)
   );
@@ -71,8 +77,9 @@ type SafetyLogValues = Pick<SafetyLog, 'notes' | 'seenAt'>;
 const logName = 'safety-notes';
 
 /** The saved log, with what this version can't read dropped. */
-function savedLog() {
-  return SafetyLog.process({ ...loadSaved<SafetyLogValues>(logName) });
+function savedLog(): SafetyLogValues {
+  const { notes = [], seenAt = 0 } = SafetyLog.process({ ...loadSaved<SafetyLogValues>(logName) });
+  return { notes, seenAt };
 }
 
 function saveLog(log: SafetyLogValues) {
@@ -80,7 +87,7 @@ function saveLog(log: SafetyLogValues) {
   return { id: 'safety', ...log };
 }
 
-export const getSafetyLog = new Endpoint(async () => savedLog(), {
+export const getSafetyLog = new Endpoint(async () => ({ id: 'safety', ...savedLog() }), {
   schema: SafetyLog,
   name: 'getSafetyLog',
 });
@@ -88,18 +95,28 @@ export const getSafetyLog = new Endpoint(async () => savedLog(), {
 /** Adds a note for the grown-ups. */
 export const noteSafety = new Endpoint(
   async (note: Omit<SafetyNote, 'at'>) => {
-    const { notes = [], seenAt = 0 } = savedLog();
+    const { notes, seenAt } = savedLog();
     const added = { ...note, said: note.said.trim().slice(0, longestSaid), at: Date.now() };
-    let tries = 0;
-    const kept = [added, ...notes].filter((n) => n.kind === 'worry' || ++tries <= keptTries);
-    return saveLog({ seenAt, notes: kept });
+    return saveLog({ seenAt, notes: keepNewest([added, ...notes]) });
   },
   { schema: SafetyLog, name: 'noteSafety', sideEffect: true },
 );
 
+/** The newest `keptPerKind` notes of each kind, in their order. */
+function keepNewest(notes: readonly SafetyNote[]): SafetyNote[] {
+  const counts = new Map<SafetyNoteKind, number>();
+  const kept: SafetyNote[] = [];
+  for (const note of notes) {
+    const count = (counts.get(note.kind) ?? 0) + 1;
+    counts.set(note.kind, count);
+    if (count <= keptPerKind) kept.push(note);
+  }
+  return kept;
+}
+
 /** A grown-up has read the notes: the home page stops asking for a look. */
 export const markSafetySeen = new Endpoint(
-  async () => saveLog({ notes: savedLog().notes ?? [], seenAt: Date.now() }),
+  async () => saveLog({ notes: savedLog().notes, seenAt: Date.now() }),
   { schema: SafetyLog, name: 'markSafetySeen', sideEffect: true },
 );
 
