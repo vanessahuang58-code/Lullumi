@@ -8,7 +8,7 @@ grumble rumble thunder lightning tornado hurricane blizzard drizzle sprinkle pud
 caterpillar cocoon chrysalis butterfly tadpole metamorphosis hibernate hibernation migrate nest burrow den hive honeycomb pollen nectar
 neighbor neighborhood library librarian museum aquarium playground supermarket bakery restaurant hospital dentist
 # story words from the newer books, known by about 1st grade (checked 12-18)
-plod crane nightingale ox oxen prickle croissant jackdaw taffy hula lei beige beret baguette welly woe giver neighbour practise plough jetty blot kennel sooty yoke tuft patchy tat drone dam scuttle fizzle stag scrabble grotto scruffy handsome bandana loom kente slush kazoo dunk peckish madam pterodactyl concrete bulldozer mortar loo episode drifty flaky bendy unstick toothpick avocado breadstick truest spy nab sherbet unwind myrtle laurel olive taker squabble sitter lark lyre roomy shoot gorgeous soot brass snag personal inky eaglet shearer hexagon bellows nightgown crinkle pompom frizz slobbery ram rattly wade partridge patrol budgie salamander trifle scuff court gazelle unicycle sprat parasol grandly swoon topknot admire earmuffs turnover marrow specs gargle busily
+plod nightingale ox oxen prickle croissant jackdaw taffy hula lei beige beret baguette welly woe giver neighbour practise plough jetty blot kennel sooty yoke tuft patchy tat scuttle fizzle stag scrabble grotto scruffy bandana loom kente slush kazoo dunk peckish madam pterodactyl bulldozer mortar loo drifty flaky bendy unstick toothpick avocado breadstick truest nab sherbet unwind myrtle laurel taker squabble sitter lark lyre roomy shoot soot snag inky eaglet shearer hexagon bellows nightgown crinkle pompom frizz slobbery ram rattly wade partridge budgie salamander trifle scuff gazelle unicycle sprat parasol grandly swoon topknot earmuffs turnover marrow specs gargle busily court crane drone episode
 # more words a 1st grader hears and knows: forms of earlier words (badly, lightly, smarter),
 # everyday things and animals, and words from the books (checked 12-19, so 1st grade ends with
 # over 10,000 words without counting sight words and easy one-syllable words)
@@ -83,9 +83,9 @@ marina humidity dye yacht cuisine font bulletin ecosystem drainage floral cedar
 geology newsletter
 kebab hummus quiche champion badminton ballet accordion clarinet oboe saxophone tambourine ukulele bagpipe planetarium
 cafeteria colossal confetti crosswalk doormat grater griddle highlighter humongous knead lanky lunchroom
-massive roast saggy scrawny shimmery simmer skillet sleepover slushy strainer streamer tangy thermos
-announcer babble babysitter banker beekeeper bricklayer career catcher cheerleader clinic coop dimple
+shimmery simmer skillet sleepover slushy strainer streamer tangy thermos
+announcer babble babysitter beekeeper bricklayer catcher cheerleader coop dimple
 downpour dressmaker dugout fingernail gizmo grower guffaw hailstorm heatwave henhouse islander keepsake
-knickknack lumberjack menus mope officer performer planter scoreboard shoemaker shopkeeper skis sleet
-snowmobile spine stammer storyteller surfboard taxis theater toboggan trinket zookeeper
+knickknack lumberjack menus mope performer planter scoreboard shoemaker shopkeeper skis sleet
+snowmobile stammer storyteller surfboard taxis toboggan trinket zookeeper
 binocular
