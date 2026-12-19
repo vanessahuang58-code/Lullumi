@@ -56,7 +56,7 @@ const entries = starterStories.map((story) => {
   return [
     '  {',
     ...Object.entries(details).map(([key, value]) => `    ${key}: ${JSON.stringify(value)},`),
-    `    load: () => import('${file}'),`,
+    `    load: (): Pages => import('${file}'),`,
     '  },',
   ].join('\n');
 });
@@ -75,8 +75,14 @@ export interface LibraryEntry {
   /** One line for parents on what happens, with \`{name}\` for the child. */
   readonly blurb: string;
   readonly pages: number;
-  readonly load: () => Promise<{ readonly default: StarterStory }>;
+  readonly load: () => Pages;
 }
+
+/**
+ * Each \`load\` names this return type, so TypeScript checks every book against
+ * one type instead of building a union of a thousand module types.
+ */
+type Pages = Promise<{ readonly default: StarterStory }>;
 
 /** Every starter story, in shelf order. */
 export const library: readonly LibraryEntry[] = [

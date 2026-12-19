@@ -194,4 +194,44 @@ export const learningNookSpecs = {
     ],
     props: ['leaves'],
   },
+  'from-the-wheel-to-the-bicycle': {
+    sky: 'sunny',
+    ground: 'meadow',
+    subjects: [
+      friend('rascal', 300, 470, 1.0, { mouth: 'smile' }),
+      S('car', 470, 620, 0.5),
+      kid(120, 620, 0.44, { pose: 'wave' }),
+    ],
+    props: ['sparkles'],
+  },
+  'the-light-bulb-and-the-long-glow': {
+    sky: 'night',
+    ground: 'room',
+    subjects: [
+      friend('lulu', 300, 430, 0.9, { mouth: 'smile' }),
+      S('nightLight', 470, 620, 0.45),
+      kid(120, 620, 0.44, { pose: 'up' }),
+    ],
+    props: ['fireflies'],
+  },
+  'the-telephone-from-wires-to-video-calls': {
+    sky: 'dusk',
+    ground: 'hills',
+    subjects: [
+      friend('dream', 300, 470, 1.0, { mouth: 'smile' }),
+      S('heart', 470, 380, 0.4),
+      kid(120, 620, 0.44, { pose: 'wave' }),
+    ],
+    props: ['hearts'],
+  },
+  'the-wright-brothers-first-flight': {
+    sky: 'day',
+    ground: 'dunes',
+    subjects: [
+      S('kite', 450, 240, 0.6, { r: 12 }),
+      friend('sparky', 280, 470, 1.0, { mouth: 'open' }),
+      kid(120, 630, 0.44, { pose: 'point' }),
+    ],
+    props: ['sparkles'],
+  },
 };

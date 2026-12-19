@@ -263,6 +263,7 @@ import coverFreezeDanceAtTheZoo from '@/assets/covers/freeze-dance-at-the-zoo.we
 import coverFridgeThatSnowed from '@/assets/covers/fridge-that-snowed.webp';
 import coverFriendlyYetiOfFrostyPeak from '@/assets/covers/friendly-yeti-of-frosty-peak.webp';
 import coverFritziFlickertailFoundItFirst from '@/assets/covers/fritzi-flickertail-found-it-first.webp';
+import coverFromTheWheelToTheBicycle from '@/assets/covers/from-the-wheel-to-the-bicycle.webp';
 import coverFusswellPricklebyFindsSomethingWrong from '@/assets/covers/fusswell-prickleby-finds-something-wrong.webp';
 import coverGallantineGleamflankSaysLater from '@/assets/covers/gallantine-gleamflank-says-later.webp';
 import coverGandhiAndTheLongWalkToTheSea from '@/assets/covers/gandhi-and-the-long-walk-to-the-sea.webp';
@@ -886,6 +887,7 @@ import coverTheGrumpyMorningClub from '@/assets/covers/the-grumpy-morning-club.w
 import coverTheIncaCitiesInTheClouds from '@/assets/covers/the-inca-cities-in-the-clouds.webp';
 import coverTheKangxiEmperorAndTheNoonShadow from '@/assets/covers/the-kangxi-emperor-and-the-noon-shadow.webp';
 import coverTheLandOfBlanketHills from '@/assets/covers/the-land-of-blanket-hills.webp';
+import coverTheLightBulbAndTheLongGlow from '@/assets/covers/the-light-bulb-and-the-long-glow.webp';
 import coverTheLongNeckDinosaurs from '@/assets/covers/the-long-neck-dinosaurs.webp';
 import coverTheLoveliestBabyInTheMangoWood from '@/assets/covers/the-loveliest-baby-in-the-mango-wood.webp';
 import coverTheManWhoAskedWhy from '@/assets/covers/the-man-who-asked-why.webp';
@@ -905,8 +907,10 @@ import coverTheStoryCollectors from '@/assets/covers/the-story-collectors.webp';
 import coverTheSunOurVeryOwnStar from '@/assets/covers/the-sun-our-very-own-star.webp';
 import coverTheTallBoyAndTheSwan from '@/assets/covers/the-tall-boy-and-the-swan.webp';
 import coverTheTeacherWhoWroteLullabies from '@/assets/covers/the-teacher-who-wrote-lullabies.webp';
+import coverTheTelephoneFromWiresToVideoCalls from '@/assets/covers/the-telephone-from-wires-to-video-calls.webp';
 import coverTheTiniestBooks from '@/assets/covers/the-tiniest-books.webp';
 import coverTheTurnipPatrolAndTheSquealWithAHiccup from '@/assets/covers/the-turnip-patrol-and-the-squeal-with-a-hiccup.webp';
+import coverTheWrightBrothersFirstFlight from '@/assets/covers/the-wright-brothers-first-flight.webp';
 import coverThisBookIsNotSleepy from '@/assets/covers/this-book-is-not-sleepy.webp';
 import coverThorleyBrayfieldAndTheGreatSoggyCatastrophe from '@/assets/covers/thorley-brayfield-and-the-great-soggy-catastrophe.webp';
 import coverThorntonIsNotBotheredAboutTheBackSeat from '@/assets/covers/thornton-is-not-bothered-about-the-back-seat.webp';
@@ -1299,6 +1303,7 @@ export const coverArt: Readonly<Record<string, number>> = {
   'fridge-that-snowed': coverFridgeThatSnowed,
   'friendly-yeti-of-frosty-peak': coverFriendlyYetiOfFrostyPeak,
   'fritzi-flickertail-found-it-first': coverFritziFlickertailFoundItFirst,
+  'from-the-wheel-to-the-bicycle': coverFromTheWheelToTheBicycle,
   'fusswell-prickleby-finds-something-wrong': coverFusswellPricklebyFindsSomethingWrong,
   'gallantine-gleamflank-says-later': coverGallantineGleamflankSaysLater,
   'gandhi-and-the-long-walk-to-the-sea': coverGandhiAndTheLongWalkToTheSea,
@@ -1938,6 +1943,7 @@ export const coverArt: Readonly<Record<string, number>> = {
   'the-inca-cities-in-the-clouds': coverTheIncaCitiesInTheClouds,
   'the-kangxi-emperor-and-the-noon-shadow': coverTheKangxiEmperorAndTheNoonShadow,
   'the-land-of-blanket-hills': coverTheLandOfBlanketHills,
+  'the-light-bulb-and-the-long-glow': coverTheLightBulbAndTheLongGlow,
   'the-long-neck-dinosaurs': coverTheLongNeckDinosaurs,
   'the-loveliest-baby-in-the-mango-wood': coverTheLoveliestBabyInTheMangoWood,
   'the-man-who-asked-why': coverTheManWhoAskedWhy,
@@ -1957,8 +1963,10 @@ export const coverArt: Readonly<Record<string, number>> = {
   'the-sun-our-very-own-star': coverTheSunOurVeryOwnStar,
   'the-tall-boy-and-the-swan': coverTheTallBoyAndTheSwan,
   'the-teacher-who-wrote-lullabies': coverTheTeacherWhoWroteLullabies,
+  'the-telephone-from-wires-to-video-calls': coverTheTelephoneFromWiresToVideoCalls,
   'the-tiniest-books': coverTheTiniestBooks,
   'the-turnip-patrol-and-the-squeal-with-a-hiccup': coverTheTurnipPatrolAndTheSquealWithAHiccup,
+  'the-wright-brothers-first-flight': coverTheWrightBrothersFirstFlight,
   'this-book-is-not-sleepy': coverThisBookIsNotSleepy,
   'thorley-brayfield-and-the-great-soggy-catastrophe':
     coverThorleyBrayfieldAndTheGreatSoggyCatastrophe,
