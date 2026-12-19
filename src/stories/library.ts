@@ -6096,6 +6096,96 @@ export const library: readonly LibraryEntry[] = [
     load: () => import('./starter/learning-nook/the-sun-our-very-own-star'),
   },
   {
+    id: 'the-moon-is-not-cheese',
+    title: 'The Moon Is Not Cheese (Sorry, Cheddar)',
+    mood: 'daytime',
+    genre: 'learnSpace',
+    blurb:
+      'Cheddar the mouse is sure the Moon is a giant cheese, so {name} helps him find out the truth: the Moon is rock, it shines with sunlight, it changes shape every month, its craters look like cheese holes, astronauts left footprints there, and it pulls the tides. Then comes a happy surprise.',
+    pages: 10,
+    load: () => import('./starter/learning-nook/the-moon-is-not-cheese'),
+  },
+  {
+    id: 'mercury-and-venus-the-hot-neighbours',
+    title: 'Mercury and Venus: The Hot Neighbours',
+    mood: 'daytime',
+    genre: 'learnSpace',
+    blurb:
+      'Nova the cat likes her space, and so do Mercury and Venus, the two planets closest to the Sun. {name} finds out that Mercury is tiny and speedy with birthdays every three months, and Venus is Earth’s sizzling twin, where the Sun rises in the west, and that shines as the evening star.',
+    pages: 10,
+    load: () => import('./starter/learning-nook/mercury-and-venus-the-hot-neighbours'),
+  },
+  {
+    id: 'earth-our-blue-home',
+    title: 'Earth: Our Blue Home',
+    mood: 'daytime',
+    genre: 'learnSpace',
+    blurb:
+      'Dream the bunny misses her family, until she remembers that everyone shares one home. {name} explores Earth with her: the just-right planet, a blue marble from space, covered in oceans, wrapped in air, hot in the middle, full of life, and ours to take care of together.',
+    pages: 10,
+    load: () => import('./starter/learning-nook/earth-our-blue-home'),
+  },
+  {
+    id: 'mars-the-red-planet',
+    title: 'Mars: The Red Planet',
+    mood: 'daytime',
+    genre: 'learnSpace',
+    blurb:
+      'Rascal the raccoon’s robot car keeps getting stuck, so he takes {name} to Mars, the rusty red planet with the biggest volcano and two potato moons, where real robot rovers drive, get stuck, keep trying, and even fly a tiny helicopter.',
+    pages: 10,
+    load: () => import('./starter/learning-nook/mars-the-red-planet'),
+  },
+  {
+    id: 'jupiter-the-giant-planet',
+    title: 'Jupiter: The Giant Planet',
+    mood: 'daytime',
+    genre: 'learnSpace',
+    blurb:
+      'Barnaby the bear loves big things, so he takes {name} to Jupiter, the biggest planet of all: a swirly ball of gas with a storm bigger than Earth, days only ten hours long (not nearly enough nap time), and nearly a hundred moons, including volcano Io and icy Europa.',
+    pages: 10,
+    load: () => import('./starter/learning-nook/jupiter-the-giant-planet'),
+  },
+  {
+    id: 'saturn-and-its-sparkly-rings',
+    title: 'Saturn and Its Sparkly Rings',
+    mood: 'daytime',
+    genre: 'learnSpace',
+    blurb:
+      'Nori the narwhal looks different, and so does Saturn! {name} sings along to the ringed planet: rings of billions of icy pieces, a planet that would float in a bathtub, a six-sided storm, more moons than any other planet, and the spaceship Cassini that made Saturn sing.',
+    pages: 10,
+    load: () => import('./starter/learning-nook/saturn-and-its-sparkly-rings'),
+  },
+  {
+    id: 'uranus-neptune-and-little-pluto',
+    title: 'Uranus, Neptune and Little Pluto',
+    mood: 'daytime',
+    genre: 'learnSpace',
+    blurb:
+      'Shy Stretch the giraffe takes {name} far away to the icy blue planets: Uranus, which rolls on its side and has 21-year seasons; windy Neptune, which was found with maths; and little Pluto with its heart, named by an eleven-year-old girl. Being different is what makes them special.',
+    pages: 10,
+    load: () => import('./starter/learning-nook/uranus-neptune-and-little-pluto'),
+  },
+  {
+    id: 'stars-and-star-pictures',
+    title: 'Stars and Star Pictures',
+    mood: 'daytime',
+    genre: 'learnSpace',
+    blurb:
+      'Luna the star pup can hardly wait for dark so she can count every star. With {name}, she finds out that stars are faraway suns, why they twinkle, what their colours mean, the star pictures people see around the world, and that there are far too many stars to count.',
+    pages: 10,
+    load: () => import('./starter/learning-nook/stars-and-star-pictures'),
+  },
+  {
+    id: 'astronauts-and-rockets',
+    title: 'Astronauts and Rockets',
+    mood: 'daytime',
+    genre: 'learnSpace',
+    blurb:
+      'Merlin the eagle loves plans, and nothing needs a better plan than going to space! {name} learns how rockets work, meets the first people in space, and finds out how astronauts float, sleep, eat tortillas and exercise on a space station that sees sixteen sunrises a day.',
+    pages: 10,
+    load: () => import('./starter/learning-nook/astronauts-and-rockets'),
+  },
+  {
     id: 'cinderella',
     title: 'Cinderella and the Starlight Ball',
     mood: 'bedtime',

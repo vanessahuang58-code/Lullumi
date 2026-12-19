@@ -15,4 +15,101 @@ export const learningNookSpecs = {
     ],
     props: ['sparkles'],
   },
+  'the-moon-is-not-cheese': {
+    sky: 'night',
+    ground: 'hills',
+    subjects: [
+      S('bigMoon', 440, 190, 0.6),
+      friend('cheddar', 290, 480, 1.0, { mouth: 'open' }),
+      S('cheese', 470, 640, 0.42),
+      kid(120, 620, 0.44, { pose: 'point' }),
+    ],
+    props: ['stars'],
+  },
+  'mercury-and-venus-the-hot-neighbours': {
+    sky: 'dusk',
+    ground: 'space',
+    subjects: [
+      friend('nova', 300, 480, 1.0, { mouth: 'smile' }),
+      S('planet', 130, 200, 0.4, { color: '#a7a3a0' }),
+      S('planet', 460, 210, 0.55, { color: '#f2d38a' }),
+      kid(470, 620, 0.44, { pose: 'wave' }),
+    ],
+    props: ['stars'],
+  },
+  'earth-our-blue-home': {
+    sky: 'day',
+    ground: 'meadow',
+    subjects: [
+      friend('dream', 300, 480, 1.0, { mouth: 'smile' }),
+      S('planet', 460, 200, 0.6, { color: '#4f9be0' }),
+      S('tree', 120, 440, 0.6),
+      kid(470, 630, 0.44, { pose: 'wave' }),
+    ],
+    props: ['leaves'],
+  },
+  'mars-the-red-planet': {
+    sky: 'dusk',
+    ground: 'dunes',
+    subjects: [
+      friend('rascal', 300, 470, 1.0, { mouth: 'open' }),
+      S('planet', 460, 190, 0.5, { color: '#d0643c' }),
+      S('magnifier', 470, 640, 0.4),
+      kid(120, 620, 0.44, { pose: 'point' }),
+    ],
+    props: ['stardust'],
+  },
+  'jupiter-the-giant-planet': {
+    sky: 'deepnight',
+    ground: 'space',
+    subjects: [
+      S('planet', 300, 230, 0.95, { color: '#d9a66b' }),
+      friend('barnaby', 300, 520, 0.9, { mouth: 'open' }),
+      kid(120, 630, 0.42, { pose: 'wave' }),
+    ],
+    props: ['stars'],
+  },
+  'saturn-and-its-sparkly-rings': {
+    sky: 'deepnight',
+    ground: 'space',
+    subjects: [
+      S('planet', 300, 220, 0.85, { color: '#e8c98a', ring: true }),
+      friend('nori', 300, 520, 0.9, { mouth: 'open' }),
+      kid(470, 620, 0.42, { pose: 'up' }),
+    ],
+    props: ['stars', 'notes'],
+  },
+  'uranus-neptune-and-little-pluto': {
+    sky: 'deepnight',
+    ground: 'space',
+    subjects: [
+      friend('stretch', 300, 470, 1.0, { mouth: 'smile' }),
+      S('planet', 120, 200, 0.45, { color: '#8fd6d8' }),
+      S('planet', 470, 260, 0.45, { color: '#3d63c9' }),
+      S('heart', 470, 620, 0.3),
+      kid(120, 630, 0.42, { pose: 'up' }),
+    ],
+    props: ['stars'],
+  },
+  'stars-and-star-pictures': {
+    sky: 'deepnight',
+    ground: 'hills',
+    subjects: [
+      friend('luna', 300, 480, 1.0, { mouth: 'open' }),
+      S('star', 130, 180, 0.45),
+      S('star', 470, 220, 0.35),
+      kid(470, 620, 0.44, { pose: 'up' }),
+    ],
+    props: ['stars', 'stardust'],
+  },
+  'astronauts-and-rockets': {
+    sky: 'dusk',
+    ground: 'hills',
+    subjects: [
+      S('rocket', 470, 380, 0.8),
+      friend('merlin', 280, 480, 0.95, { mouth: 'open' }),
+      kid(120, 630, 0.44, { pose: 'up' }),
+    ],
+    props: ['stars'],
+  },
 };
