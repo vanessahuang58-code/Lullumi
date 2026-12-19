@@ -7,6 +7,7 @@ import { S, kid, pal } from './shorthands.mjs';
 import batchCovers from './batches/index.mjs';
 import fableCovers from './fables/index.mjs';
 import { friendsSpecs } from './friends-specs.mjs';
+import { trueSpecs } from './true-specs.mjs';
 import { trueStoriesSpecs } from './true-stories-specs.mjs';
 
 const fox = (x, y, s, o) => pal('fox', x, y, s, o);
@@ -2901,6 +2902,7 @@ const library = {
     props: ['rain', 'sparkles'],
   },
   ...friendsSpecs,
+  ...trueSpecs,
   ...trueStoriesSpecs,
 };
 
