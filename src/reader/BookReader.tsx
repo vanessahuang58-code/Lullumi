@@ -151,7 +151,7 @@ function BookFlow({ book, night }: { readonly book: Book; readonly night: boolea
         return (
           <Question
             ask={withName(moment.ask, name)}
-            options={moment.options.map((o) => `${o.icon} ${o.label}`)}
+            options={moment.options.map((o) => `${o.icon} ${withName(o.label, name)}`)}
             picked={progress.picks[step.choice] ?? -1}
             onPick={(option) => pick(step.choice, option, at)}
           />

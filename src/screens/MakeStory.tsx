@@ -41,6 +41,9 @@ import { stretchedGrade } from '@/words/grades';
 
 const gettingReady = 'Getting the story mixer ready…';
 
+/** How long the child pauses before the word they were typing counts as finished. */
+const finishedTypingMs = 600;
+
 /**
  * The Story mixer: the family types an idea and picks a kind of story, and a
  * new book is made for them. `?story=` opens a book made earlier.
@@ -120,6 +123,18 @@ function IdeaForm() {
   const making = status === 'making' || status === 'opened';
   // Back from the story it opened: ready to make another.
   useFocusEffect(useCallback(() => setStatus((now) => (now === 'opened' ? 'ready' : now)), []));
+
+  // The last word waits while it may still grow ("ass" into "assemble"); once
+  // the child stops typing for a moment, a blocked last word vanishes too.
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      const cleaned = removeBlocked(idea);
+      if (!cleaned.removed.length) return;
+      setTuckedAway(true);
+      setIdea(cleaned.text);
+    }, finishedTypingMs);
+    return () => clearTimeout(timer);
+  }, [idea]);
 
   function changeIdea(text: string) {
     // A finished blocked word vanishes as soon as the child types past it.
