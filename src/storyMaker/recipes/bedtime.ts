@@ -10,6 +10,7 @@ export const bedtime: Recipe = {
   premises: [
     {
       id: 'cant-sleep-friend',
+      troubles: ['night', 'creature', 'fear'],
       titles: ['{friend} Can’t Sleep', 'Too Wide Awake'],
       blurb: 'A new friend can’t fall asleep, and everyone finds a gentle way to help.',
       problem: 'the wide-awake feeling',
@@ -38,6 +39,7 @@ export const bedtime: Recipe = {
     },
     {
       id: 'lost-blanket',
+      troubles: ['search', 'night', 'object'],
       titles: ['The Lost Snuggle Blanket', 'Where Is Blankie?'],
       blurb: 'A favorite blanket goes missing at bedtime, and a sleepy search begins.',
       problem: 'the missing blanket',
@@ -66,6 +68,7 @@ export const bedtime: Recipe = {
     },
     {
       id: 'noisy-night',
+      troubles: ['night', 'fear', 'creature'],
       titles: ['The Night That Was Too Loud', 'Shh, Night'],
       blurb: 'Something keeps making noise at bedtime, and the answer is surprisingly sweet.',
       problem: 'the too-loud night',
@@ -94,6 +97,7 @@ export const bedtime: Recipe = {
     },
     {
       id: 'sleepy-star',
+      troubles: ['night', 'journey', 'creature'],
       titles: ['The Little Star Who Fell', 'Back to the Sky'],
       blurb: 'A sleepy little star tumbles down and needs help getting home before morning.',
       problem: 'the fallen star',
@@ -122,6 +126,7 @@ export const bedtime: Recipe = {
     },
     {
       id: 'dream-lost',
+      troubles: ['night', 'search', 'wish'],
       titles: ['The Dream That Got Away', 'Catching Dreams'],
       blurb: 'A happy dream escapes before bedtime, and needs to be caught gently.',
       problem: 'the runaway dream',
@@ -150,6 +155,7 @@ export const bedtime: Recipe = {
     },
     {
       id: 'moon-hiccups',
+      troubles: ['night', 'weather'],
       titles: ['The Moon Has Hiccups', 'Hic, Says the Moon'],
       blurb: 'The moon gets the hiccups, and the whole sky wobbles until a quiet fix is found.',
       problem: 'the moon’s hiccups',
@@ -178,6 +184,7 @@ export const bedtime: Recipe = {
     },
     {
       id: 'lights-wont-dim',
+      troubles: ['night', 'object'],
       titles: ['The Lamp That Wouldn’t Rest', 'Time to Dim'],
       blurb:
         'A night-light is afraid of the dark and won’t turn down. Everyone helps it feel brave.',
@@ -207,6 +214,7 @@ export const bedtime: Recipe = {
     },
     {
       id: 'snack-before-sleep',
+      troubles: ['night', 'creature'],
       titles: ['One Last Snack', 'The Midnight Snack'],
       blurb: 'A hungry friend’s tummy rumbles so loudly that nobody can sleep.',
       problem: 'the rumbly tummy',
@@ -233,62 +241,6 @@ export const bedtime: Recipe = {
       words: ['hungry', 'snack', 'food', 'tummy', 'eat', 'midnight', 'kitchen'],
       leansOn: ['friend', 'food'],
     },
-  ],
-  middles: [
-    line(
-      '{pal} came, very sleepy.',
-      '{pal} padded over in slippers, yawning. “I heard whispering,” {pal} said softly. “Can I help too?”',
-    ),
-    line(
-      'Quiet, quiet, tiptoe.',
-      'They tiptoed through the quiet night, past {place.see}. Everything was hushed and silvery.',
-    ),
-    line(
-      'The moon lit the way.',
-      'The moon lit a soft path for them. Somewhere, {place.hear}. It was peaceful, even in the middle of a problem.',
-    ),
-  ],
-  tries: [
-    line(
-      'Not yet. Try again.',
-      'The first idea didn’t work. “That’s alright,” said {name} softly. “We have all night. Well, almost all night.”',
-    ),
-    line(
-      'Too fast. Slow down.',
-      'They tried to hurry, but hurrying made everyone wobbly and wide awake. “Slow is better at night,” said {buddy}.',
-    ),
-    line(
-      'Yawn. Still not fixed.',
-      '{buddy} gave a big yawn. The problem still wasn’t fixed, and everyone was getting very sleepy.',
-    ),
-  ],
-  climaxes: [
-    line(
-      'Just as they got sleepy...',
-      'Just as everyone was getting cozy, it started again, worse than before. Nobody could rest until they could {goal}.',
-    ),
-    line(
-      'A sleepy, wobbly moment.',
-      'The night grew quiet and still, and {name} knew this was the moment: if they could {goal} now, everyone could sleep.',
-    ),
-    line(
-      'One more try.',
-      'It was very late. The stars were blinking slowly. “Just one more try,” whispered {name}, “nice and gently.”',
-    ),
-  ],
-  aftermaths: [
-    line(
-      'All was calm.',
-      'Everything was calm now. The breeze hummed. The stars blinked slowly. {friend} whispered, “Thank you.”',
-    ),
-    line(
-      'Big yawns for everyone.',
-      'Everyone yawned the biggest, widest, happiest yawn. Even {buddy}, who never admits to being sleepy.',
-    ),
-    line(
-      'Cozy, cozy, cozy.',
-      'They all snuggled up close, warm and cozy, under one big blanket that smelled like home.',
-    ),
   ],
   endings: [
     {
