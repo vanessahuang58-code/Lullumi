@@ -2354,7 +2354,7 @@ export const twists: readonly Twist[] = [
         'A sky whale!',
         'Then a big dark cloud blinked. It was a giant whale, swimming slowly through the sky.',
       ),
-      l('Sing to it.', 'The whale would help them {goal} if they sang it a song. So they sang.'),
+      l('Sing to it.', 'The whale would help them, it said, if they sang it a song. So they sang.'),
     ],
   },
   {

@@ -261,7 +261,9 @@ describe('the Story mixer', () => {
       expect(new Set(ids).size).toBe(ids.length);
       // A twist rests for 10 stories. A plot that only a few shapes truly fit (a calm
       // bedtime plot most of all) may bring a shape back sooner, with a new twist, but in
-      // fewer than one story in three.
+      // fewer than one story in three. (Mystery and teamwork skip out-of-this-world twists,
+      // and twists that need weather or building go only to plots that have them, so those
+      // kinds have fewer skeletons to rest between.)
       let shapeRepeats = 0;
       for (let i = 0; i < stories.length; i++) {
         const recent = new Set(stories.slice(Math.max(0, i - 10), i).flatMap(resting));
@@ -282,6 +284,15 @@ describe('the Story mixer', () => {
           );
           expect([premise.id, night, suiting.length >= 5]).toEqual([premise.id, night, true]);
         }
+      }
+    }
+  });
+
+  it('keeps mysteries and teamwork down to earth, with no out-of-this-world twists', () => {
+    for (const kind of ['mystery', 'teamwork'] as const) {
+      for (const night of [false, true]) {
+        const cosmic = skeletonsFor(kind, night).filter((s) => s.twist.wildness === 'cosmic');
+        expect([kind, night, cosmic.length]).toEqual([kind, night, 0]);
       }
     }
   });

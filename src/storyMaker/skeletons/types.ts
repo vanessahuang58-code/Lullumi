@@ -3,19 +3,21 @@ import type { Line } from '../template';
 import type { StoryKind } from '../types';
 
 /** Kinds of trouble a plot, a story shape or a twist is about. */
-export type Trouble =
-  | 'build'
-  | 'object'
-  | 'creature'
-  | 'fear'
-  | 'journey'
-  | 'search'
-  | 'night'
-  | 'event'
-  | 'wish'
-  | 'rival'
-  | 'message'
-  | 'weather';
+export const troubleKinds = [
+  'build',
+  'object',
+  'creature',
+  'fear',
+  'journey',
+  'search',
+  'night',
+  'event',
+  'wish',
+  'rival',
+  'message',
+  'weather',
+] as const;
+export type Trouble = (typeof troubleKinds)[number];
 
 /** How far from everyday life a twist goes. */
 export type Wildness = 'everyday' | 'magical' | 'cosmic';
@@ -58,7 +60,7 @@ export interface Twist {
   readonly outline: readonly [string, string];
   /** Its page reads well inside any plot it suits, so the Story mixer may use it. */
   readonly anyPlot?: boolean;
-  /** Kinds of trouble a plot must have for this twist's page to make sense (a weather twist needs weather). */
+  /** A plot needs at least one of these kinds of trouble for this twist's page to make sense (a weather twist needs weather). */
   readonly needs?: readonly Trouble[];
   /** How the twist's own muddle settles down, told on page 9 when it leaves one behind. */
   readonly settles?: Line;

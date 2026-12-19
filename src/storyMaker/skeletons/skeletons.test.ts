@@ -10,6 +10,7 @@ import {
   twistSuits,
   twists,
 } from './index';
+import { troubleKinds } from './types';
 
 describe('the story skeletons', () => {
   it('pair every shape with each twist that suits it: over 3,000 skeletons, no two alike', () => {
@@ -38,22 +39,7 @@ describe('the story skeletons', () => {
     expect(needy.length).toBeGreaterThan(0);
     for (const twist of needy) {
       for (const need of twist.needs!) expect(twistSuits(twist, [need])).toBe(true);
-      const without = (
-        [
-          'build',
-          'object',
-          'creature',
-          'fear',
-          'journey',
-          'search',
-          'night',
-          'event',
-          'wish',
-          'rival',
-          'message',
-          'weather',
-        ] as const
-      ).filter((t) => !twist.needs!.includes(t));
+      const without = troubleKinds.filter((t) => !twist.needs!.includes(t));
       expect(twistSuits(twist, without)).toBe(false);
     }
   });
