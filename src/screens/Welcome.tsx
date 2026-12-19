@@ -3,6 +3,7 @@ import {
   a11yState,
   Button,
   Card,
+  Checkbox,
   Heading,
   Inline,
   Input,
@@ -21,14 +22,15 @@ import {
   getFamilyProfile,
   goalList,
   goals,
+  agreedToPromise,
   months,
-  promiseVersion,
   saveFamilyProfile,
+  withConsent,
   type FamilyValues,
   type Goal,
 } from '@/family/profile';
 import { getReaderSettings, nameMaxLength, saveReaderSettings } from '@/reader/settings';
-import { brand, storybook } from '@/theme/palette';
+import { brand } from '@/theme/palette';
 import { Page } from '@/ui/Page';
 import { ChoiceChips } from '@/ui/ChoiceChips';
 import { Loaded } from '@/ui/Loaded';
@@ -104,14 +106,10 @@ function Setup() {
         ) : null}
         {step === 'promise' ? (
           <OurPromise
-            agreed={family.consentVersion === promiseVersion}
+            agreed={agreedToPromise(family)}
             onBack={() => setStep('check')}
             onAgree={() => {
-              setFamily({
-                ...family,
-                consentedAt: new Date().toISOString(),
-                consentVersion: promiseVersion,
-              });
+              setFamily(withConsent(family, new Date()));
               setStep('child');
             }}
           />
@@ -279,8 +277,8 @@ function GrownUpCheck({
 const promises = [
   {
     icon: '📱',
-    text: 'Your child’s name, birthday and character stay on this device.',
-    more: 'We don’t send them to us. You can delete them any time in Parent settings.',
+    text: 'Your child’s name, birth month and character stay on this device.',
+    more: 'We don’t send them to us. Removing Lullumi from this device removes them too.',
   },
   {
     icon: '🚫',
@@ -289,13 +287,13 @@ const promises = [
   },
   {
     icon: '✉️',
-    text: 'Updates go only to you.',
-    more: 'Reading notes and safety alerts go to your email or phone. Turn them off any time.',
+    text: 'Any updates go only to you.',
+    more: 'If you choose reading notes or safety alerts, they go only to your email or phone, and you can turn them off any time.',
   },
   {
     icon: '🗝️',
     text: 'You’re in charge.',
-    more: 'See, change or delete what’s saved, or take back this OK, whenever you like.',
+    more: 'Change your child’s details any time, or remove Lullumi to delete everything and take back this OK.',
   },
 ] as const;
 
@@ -349,30 +347,13 @@ function OurPromise({
           </Tooltip.Root>
         ))}
       </Stack>
-      <Card
-        interactive="true"
-        padding="4"
-        radius="lg"
-        accessibilityRole="checkbox"
-        {...a11yState({ checked: ticked })}
-        onPress={() => setTicked(!ticked)}
-        style={[styles.agree, ticked && styles.goalOn]}
-      >
-        <Inline gap="3" align="center" wrap="nowrap">
-          <View style={[styles.box, ticked && styles.boxOn]}>
-            <Text
-              role="body"
-              style={[styles.boxTick, !ticked && styles.tickOff]}
-              accessible={false}
-            >
-              ✓
-            </Text>
-          </View>
+      <Card padding="4" radius="lg" style={[styles.agree, ticked && styles.goalOn]}>
+        <Checkbox checked={ticked} onCheckedChange={(c) => setTicked(c === true)}>
           <Text role="body" style={styles.shrink}>
             I’m this child’s parent or legal guardian, and I agree to Lullumi’s privacy promise and
             terms.
           </Text>
-        </Inline>
+        </Checkbox>
       </Card>
       <Inline gap="3" justify="between" wrap="wrap">
         <Button variant="soft" tone="neutral" size="lg" onPress={onBack}>
@@ -560,16 +541,5 @@ const styles = StyleSheet.create({
   tick: { color: brand.honey, fontWeight: '700' },
   tickOff: { opacity: 0 },
   agree: { borderWidth: 2, borderColor: 'transparent' },
-  box: {
-    width: 28,
-    height: 28,
-    borderRadius: 8,
-    borderWidth: 2,
-    borderColor: brand.honey,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  boxOn: { backgroundColor: brand.honey },
-  boxTick: { color: storybook.ink, fontWeight: '700', lineHeight: 22 },
   pass: { fontSize: 22, lineHeight: 30 },
 });

@@ -103,7 +103,10 @@ export class FamilyProfile extends Entity {
       birthMonth: month ? input.birthMonth : 0,
       birthYear: Number.isInteger(input.birthYear) ? input.birthYear : 0,
       goals: Array.isArray(input.goals) ? input.goals.filter((g) => Object.hasOwn(goals, g)) : [],
-      consentedAt: typeof input.consentedAt === 'string' ? input.consentedAt : '',
+      consentedAt:
+        typeof input.consentedAt === 'string' && !Number.isNaN(Date.parse(input.consentedAt))
+          ? input.consentedAt
+          : '',
       consentVersion: typeof input.consentVersion === 'string' ? input.consentVersion : '',
       done: input.done === true,
     };
@@ -114,6 +117,30 @@ export type FamilyValues = Pick<
   FamilyProfile,
   'name' | 'birthMonth' | 'birthYear' | 'goals' | 'consentedAt' | 'consentVersion'
 >;
+
+/** Whether the grown-up has agreed to the current privacy promise. */
+export function agreedToPromise(family: Pick<FamilyValues, 'consentVersion'>): boolean {
+  return family.consentVersion === promiseVersion;
+}
+
+/**
+ * The family's answers once the grown-up agrees to the current promise. An
+ * OK already given to this version keeps its first time, so the record says
+ * when the parent first agreed.
+ */
+export function withConsent<T extends FamilyValues>(family: T, now: Date): T {
+  if (agreedToPromise(family) && family.consentedAt !== '') return family;
+  return { ...family, consentedAt: now.toISOString(), consentVersion: promiseVersion };
+}
+
+/**
+ * Whether the welcome steps still need the grown-up: setup was never
+ * finished, or the privacy promise changed (or came after they finished)
+ * and they haven't agreed to this version.
+ */
+export function needsSetup(family: Pick<FamilyProfile, 'done' | 'consentVersion'>): boolean {
+  return !family.done || !agreedToPromise(family);
+}
 
 const profileName = 'family';
 
