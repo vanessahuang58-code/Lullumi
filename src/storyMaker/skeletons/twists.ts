@@ -40,7 +40,6 @@ export const twists: readonly Twist[] = [
       'Twist: the big scary noise is a baby animal, lost and calling for its family.',
       'Now the job is helping it get home.',
     ],
-    anyPlot: true,
     settles: l('Home again.', 'And the little lost one was snuggled up with its family again.'),
     lines: [
       l(
@@ -752,7 +751,6 @@ export const twists: readonly Twist[] = [
       'Twist: someone invisible has been helping them all along, leaving the clues.',
       "They find a way to say thank you to someone they can't see.",
     ],
-    anyPlot: true,
     settles: l('Thank you!', 'Somewhere nearby, the invisible helper giggled one last time.'),
     lines: [
       l(
@@ -938,7 +936,6 @@ export const twists: readonly Twist[] = [
       'Twist: the magic has the hiccups. Every hiccup turns something into something else.',
       'They try every hiccup cure there is.',
     ],
-    anyPlot: true,
     settles: l(
       'Just a spoon.',
       'And the spoon? It was a spoon again, though it still smelled a little fishy.',

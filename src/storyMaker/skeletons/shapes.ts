@@ -355,15 +355,15 @@ export const shapes: readonly Shape[] = [
     pages: [
       l(
         'One small slip...',
-        'Then one small slip made it all wobblier. A bump knocked over a bucket, the bucket bumped a cart, and the cart rolled away!',
+        'Then one small slip made {problem} even wobblier. One little bump led to another bump, and that bump led to another!',
       ),
       l(
         '...and then...',
-        'The cart rolled into a pile of boxes, and the boxes tumbled everywhere. What a chain of bumps!',
+        'Bump, bump, BUMP! Things tumbled and rolled everywhere. What a chain of bumps!',
       ),
       l(
         'All put right.',
-        'They followed the chain of bumps back, putting each thing right, one by one.',
+        'After that, they followed the chain of bumps back, putting each little thing right, one by one.',
       ),
     ],
   },
@@ -508,11 +508,11 @@ export const shapes: readonly Shape[] = [
     pages: [
       l(
         'Ask for help.',
-        '{name} asked the first helper. The helper gave a small odd gift: a button. “You’ll see,” said the helper.',
+        '{name} asked a kind neighbor for help. The neighbor gave a small odd gift: a button. “You’ll see,” said the neighbor.',
       ),
       l(
         'Another gift.',
-        'The second helper gave a feather and a strange hint. “Look up when you’re stuck.”',
+        'Another kind neighbor gave a feather and a strange hint. “Look up when you’re stuck.”',
       ),
       l('Thank you, helpers!', '{name} kept the little button, to remember every kind helper.'),
     ],
@@ -876,7 +876,7 @@ export const shapes: readonly Shape[] = [
       'The hero imagines everything that could go wrong.',
       'The day comes. The first part goes badly. [?]',
       '@QUIRK',
-      'Someone else is new too.',
+      'A friend feels just as wobbly.',
       '@TWIST',
       '@THEN',
       '@FIX',
@@ -891,8 +891,8 @@ export const shapes: readonly Shape[] = [
         'It was the very first time {name} had ever tried to {goal}. Wobbly tummy!',
       ),
       l(
-        'Someone else is new.',
-        'Then {name} noticed someone else who was new too, and looked just as wobbly.',
+        'Wobbly together.',
+        'Then {name} noticed {friend} looked just as wobbly. Neither of them had ever done this before!',
       ),
       l('A good first time.', 'The first time turned out to be a good time.'),
     ],
@@ -1302,10 +1302,13 @@ export const shapes: readonly Shape[] = [
         'A clue!',
         'A clue appeared: a tiny arrow drawn in chalk. Maybe it would help them {goal}!',
       ),
-      l('A riddle!', 'The arrow led to a riddle. It took everyone together to solve it.'),
+      l(
+        'A riddle!',
+        'The arrow led to a riddle. It took everyone together to solve it, and the answer pointed the right way.',
+      ),
       l(
         'One more arrow.',
-        'Later, {name} drew one more chalk arrow, just for fun, for the next explorer.',
+        'Just for fun, {name} drew one more chalk arrow, for the next explorer.',
       ),
     ],
   },

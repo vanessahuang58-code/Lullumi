@@ -51,7 +51,7 @@ export const quirks: readonly Quirk[] = [
     calm: true,
     outline: [
       'The easily distracted friend wanders off after a butterfly, and the plan wobbles.',
-      'Later, the friend wandered off one more time, and came back with a flower for everyone.',
+      'The friend wandered off one more time, and came back with a flower for everyone.',
     ],
     lines: [
       l(
@@ -60,7 +60,7 @@ export const quirks: readonly Quirk[] = [
       ),
       l(
         'A flower for you.',
-        'Later, {friend} wandered off one more time, and came back with a flower for everyone.',
+        '{friend} wandered off one more time, and came back with a flower for everyone.',
       ),
     ],
   },
@@ -70,13 +70,13 @@ export const quirks: readonly Quirk[] = [
     calm: true,
     outline: [
       'The nervous friend tells jokes at the worst time, and everyone loses their place.',
-      'Later, the joker saves the very best joke for last. Everyone groans, then giggles.',
+      'The joker saves the very best joke for last. Everyone groans, then giggles.',
     ],
     lines: [
       l('A joke! Now?', '{friend} told jokes when nervous. Lots of jokes. At the worst times!'),
       l(
         'The best joke!',
-        'Later, {friend} saved the very best joke for last. Everyone groaned, and then everyone giggled.',
+        '{friend} had saved the very best joke for last. Everyone groaned, and then everyone giggled.',
       ),
     ],
   },
