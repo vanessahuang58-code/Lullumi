@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
 
-import { say } from './speech';
+import { hush, say } from './speech';
 
 jest.mock('expo-speech', () => ({
   speak: jest.fn(),
@@ -31,6 +31,29 @@ describe('say', () => {
     first.onDone();
     first.onError();
     expect(onDone.mock.calls).toEqual([['cut']]);
+  });
+
+  it('reports words the device stopped, or hush stopped, as cut', () => {
+    const stopped = jest.fn();
+    say('Once upon a time', { onDone: stopped });
+    events().onStopped();
+    const hushed = jest.fn();
+    say('The end', { onDone: hushed });
+    hush();
+    expect([stopped.mock.calls, hushed.mock.calls]).toEqual([[['cut']], [['cut']]]);
+  });
+
+  it('lets cut-off words hand over to new words without stopping them', () => {
+    const stop = jest.requireMock<{ stop: jest.Mock }>('expo-speech').stop;
+    say('Page words', { onDone: () => say('Goodnight') });
+    stop.mockClear();
+    hush();
+    expect(stop).toHaveBeenCalledTimes(2);
+    // The hand-over's own stop came first; nothing stopped it afterwards.
+    expect(speak.mock.lastCall?.[0]).toBe('Goodnight');
+    expect(stop.mock.invocationCallOrder.at(-1)!).toBeLessThan(
+      speak.mock.invocationCallOrder.at(-1)!,
+    );
   });
 
   it('says words to the end when nothing cuts in', () => {

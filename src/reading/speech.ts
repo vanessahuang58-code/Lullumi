@@ -26,8 +26,9 @@ function sayingMs(text: string, slow: boolean): number {
 }
 
 /**
- * Ends the words being said now as cut off. Browsers report a cut-off voice
- * as finished, failed or stopped, so a cut is known here, not from the voice.
+ * Holds the cut-off callback of the words being said now, if any; cleared
+ * when they end. Browsers report a cut-off voice as finished, failed or
+ * stopped, so a cut the app makes is known here, not from the voice.
  */
 let cutCurrent: (() => void) | undefined;
 
@@ -69,6 +70,8 @@ export function isSpeaking(): Promise<boolean> {
 
 /** Stops the voice mid-word. */
 export function hush(): void {
-  cutCurrent?.();
+  const cut = cutCurrent;
   void Speech.stop();
+  // After the stop, so words the cut-off caller says next are not stopped too.
+  cut?.();
 }
