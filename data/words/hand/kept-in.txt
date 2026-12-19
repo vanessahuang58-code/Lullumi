@@ -1,7 +1,8 @@
 # Words that contain a kept-out word of 7 or more letters but are fine for children, so the build
-# keeps them (see FAMILY_PART in scripts/words/build_grade_words.py).
+# keeps them (see MIN_FAMILY_PART_LENGTH in scripts/words/build_grade_words.py).
 carousel carousels woodpeckers skilling deskilling thumping trimming trimmings brimming abetting
 dispossessed repossessed breaststroke shellfire peashooter peashooters troubleshooter troubleshooters
 headmistress headmistresses postmistress schoolmistress housemistress paymistress taskmistress
 toastmistress webmistress nonviolent nonviolence nonviolently bombardier bombardiers bombardon
 tormentil antislavery antimissile nonalcoholic predomination eudemonics vagabondage
+oxymoronic stranglehold tormentor tormentors nonexplosive stippler

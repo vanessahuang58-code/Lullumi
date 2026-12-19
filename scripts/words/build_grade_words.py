@@ -63,9 +63,10 @@ BAD_ANYWHERE = (
     'copulat vulv penile prostat cannibal psychot psychos spank harem '
     'mammar maniac embalm autops ovulat'
 ).split()
-# A kept-out word this long keeps out every word containing it (abductor, microbrewery), unless
+# A kept-out word (hand list or LDNOOBW) this long keeps out every word containing it
+# (microbrewery holds brewery), unless
 # hand/kept-in.txt lists that word (carousel holds carouse).
-FAMILY_PART = 7
+MIN_FAMILY_PART_LENGTH = 7
 
 # Word starts that make a word unfit for children (porn, pornography); slurs that are also the
 # start of innocent words (spic: spice) are whole words in kept-out.txt instead.
@@ -87,7 +88,8 @@ BAD_STARTS = tuple((
 SAFE_STARTS = tuple((
     'analog analy analgesic arsen cockatoo cockatiel cockpit cockle '
     'cockroach cocky cockier cockiest cockily cockiness cocker cockerel cockscomb pedometer pimple '
-    'demonstr crotchet heroine condominium lustre luster lustrous pervad pervas sextan sextet sexton sextu sextil virginia lustrine'
+    'demonstr crotchet heroine condominium lustre luster lustrous pervad pervas sextan sextet sexton sextu sextil '
+    'virginia lustrine'
 ).split())
 
 
@@ -256,7 +258,7 @@ class HandLists:
 def kept_out_test(bad):
     """A test for whether a word, with its base word, must stay out of the list."""
 
-    long_bad = [b for b in bad if len(b) >= FAMILY_PART]
+    long_bad = [b for b in bad if len(b) >= MIN_FAMILY_PART_LENGTH]
     kept_in = set(hand_words('kept-in.txt'))
 
     def kept_out(word, base):

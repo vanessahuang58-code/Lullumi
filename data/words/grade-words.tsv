@@ -28593,10 +28593,6 @@ disinfect	3	disinfect
 disinfected	3	disinfect	
 disinfecting	3	disinfect	
 disinfects	3	disinfect	
-dislocate	3	dislocate	
-dislocated	3	dislocate	
-dislocates	3	dislocate	
-dislocating	3	dislocate	
 disloyal	3	disloyal	
 dismiss	3	dismiss	
 dismissed	3	dismiss	
@@ -36517,6 +36513,8 @@ topography	3	topography
 topper	3	topper	
 toppers	3	topper	
 tor	3	tor	
+tormentor	3	tormentor	
+tormentors	3	tormentor	
 torrential	3	torrential	
 torrid	3	torrid	
 tors	3	tor	
@@ -37981,7 +37979,6 @@ angora	4	angora
 angoras	4	angora	
 angstrom	4	angstrom	
 angstroms	4	angstrom	
-anil	4	anil	
 animator	4	animator	
 animators	4	animator	
 animus	4	animus	
@@ -38958,7 +38955,6 @@ brents	4	brent
 brevet	4	brevet	
 brevets	4	brevet	
 brevetted	4	brevet	
-bricklaying	4	bricklaying	
 brickwork	4	brickwork	
 brickyard	4	brickyard	
 brickyards	4	brickyard	
@@ -40888,6 +40884,10 @@ disinterest	4	disinterest
 disinterested	4	disinterest	
 diskette	4	diskette	
 diskettes	4	diskette	
+dislocate	4	dislocate	
+dislocated	4	dislocate	
+dislocates	4	dislocate	
+dislocating	4	dislocate	
 dislocation	4	dislocation	
 dislocations	4	dislocation	
 disloyalty	4	disloyalty	
@@ -42252,7 +42252,6 @@ garroting	4	garrote
 garrulous	4	garrulous	
 gars	4	gar	
 garth	4	garth	
-garvey	4	garvey	
 gaslight	4	gaslight	
 gaslights	4	gaslight	
 gassy	4	gassy	
@@ -42941,8 +42940,6 @@ honorifics	4	honorific
 hons	4	hons	
 hoodoo	4	hoodoo	
 hoodoos	4	hoodoo	
-hookah	4	hookah	
-hookahs	4	hookah	
 hookworm	4	hookworm	
 hookworms	4	hookworm	
 hooky	4	hooky	
@@ -48662,6 +48659,7 @@ straitjacket	4	straitjacket
 straitjacketed	4	straitjacket	
 straitjackets	4	straitjacket	
 strangeness	4	strangeness	
+stranglehold	4	stranglehold	
 strategically	4	strategically	
 strategist	4	strategist	
 strategists	4	strategist	
@@ -51008,6 +51006,7 @@ anglophile	5	anglophile
 anglophiles	5	anglophile	
 angostura	5	angostura	
 anhydrous	5	anhydrous	
+anil	5	anil	
 aniline	5	aniline	
 anima	5	anima	
 animas	5	anima	
@@ -51168,8 +51167,6 @@ arguer	5	arguer
 arguers	5	arguer	
 argumentation	5	argumentation	
 aridity	5	aridity	
-aril	5	aril	
-arils	5	aril	
 arista	5	arista	
 arithmetical	5	arithmetical	
 armless	5	armless	
@@ -52015,6 +52012,7 @@ briarwood	5	briarwood
 brickbat	5	brickbat	
 brickbats	5	brickbat	
 brickie	5	brickie	
+bricklaying	5	bricklaying	
 bridgehead	5	bridgehead	
 bridgeheads	5	bridgehead	
 bridgework	5	bridgework	
@@ -55561,6 +55559,7 @@ garlicky	5	garlicky
 garnishee	5	garnishee	
 garnishment	5	garnishment	
 garnishments	5	garnishment	
+garvey	5	garvey	
 gasbag	5	gasbag	
 gasbags	5	gasbag	
 gasholder	5	gasholder	
@@ -64674,8 +64673,6 @@ abseiler	5	abseiler	stretch
 absentminded	5	absentminded	stretch
 absentmindedly	5	absentmindedly	stretch
 absentmindedness	5	absentmindedness	stretch
-absinth	5	absinth	stretch
-absinthism	5	absinthism	stretch
 absoluteness	5	absoluteness	stretch
 absolutest	5	absolutest	stretch
 absolutistic	5	absolutistic	stretch
@@ -66587,7 +66584,9 @@ argumentum	5	argumentum	stretch
 aridly	5	aridly	stretch
 aridness	5	aridness	stretch
 arietta	5	arietta	stretch
+aril	5	aril	stretch
 arillode	5	arillode	stretch
+arils	5	aril	stretch
 ariose	5	ariose	stretch
 arioso	5	arioso	stretch
 aristate	5	aristate	stretch
@@ -82450,7 +82449,6 @@ merrymaker	5	merrymaker	stretch
 merrymakers	5	merrymakers	stretch
 merrythought	5	merrythought	stretch
 mesarch	5	mesarch	stretch
-mescalin	5	mescalin	stretch
 mesclun	5	mesclun	stretch
 mesdemoiselles	5	mesdemoiselles	stretch
 meseems	5	meseems	stretch
@@ -83859,7 +83857,6 @@ nickelic	5	nickelic	stretch
 nickeliferous	5	nickeliferous	stretch
 nickelous	5	nickelous	stretch
 nicotiana	5	nicotiana	stretch
-nicotinism	5	nicotinism	stretch
 nictate	5	nictate	stretch
 nictitate	5	nictitate	stretch
 nictitating	5	nictitating	stretch
@@ -84121,6 +84118,7 @@ nonexchangeable	5	nonexchangeable	stretch
 nonexclusive	5	nonexclusive	stretch
 nonexpendable	5	nonexpendable	stretch
 nonexperimental	5	nonexperimental	stretch
+nonexplosive	5	nonexplosive	stretch
 nonextinct	5	nonextinct	stretch
 nonfactual	5	nonfactual	stretch
 nonfading	5	nonfading	stretch
@@ -85510,6 +85508,7 @@ oxygenic	5	oxygenic	stretch
 oxygenous	5	oxygenous	stretch
 oxyhydrogen	5	oxyhydrogen	stretch
 oxymora	5	oxymora	stretch
+oxymoronic	5	oxymoronic	stretch
 oxysalt	5	oxysalt	stretch
 oxytetracycline	5	oxytetracycline	stretch
 oxytocic	5	oxytocic	stretch
@@ -92375,6 +92374,7 @@ stinkwood	5	stinkwood	stretch
 stinter	5	stinter	stretch
 stipel	5	stipel	stretch
 stipitate	5	stipitate	stretch
+stippler	5	stippler	stretch
 stipulator	5	stipulator	stretch
 stipule	5	stipule	stretch
 stirk	5	stirk	stretch
@@ -93753,7 +93753,6 @@ territorialism	5	territorialism	stretch
 territoriality	5	territoriality	stretch
 territorialize	5	territorialize	stretch
 territorially	5	territorially	stretch
-terrorization	5	terrorization	stretch
 terrycloth	5	terrycloth	stretch
 terser	5	terser	stretch
 tersest	5	tersest	stretch

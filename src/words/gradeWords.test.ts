@@ -108,6 +108,8 @@ describe('grade words', () => {
   });
 
   it('leaves out words built on a long kept-out word, unless kept-in.txt allows them', () => {
+    // 7 mirrors MIN_FAMILY_PART_LENGTH in scripts/words/build_grade_words.py. The LDNOOBW list
+    // is not in the repo, so this checks the hand list's part of the rule.
     const longKeptOut = handWords('kept-out.txt').filter((word) => word.length >= 7);
     const keptIn = new Set(handWords('kept-in.txt'));
     const leaks = rows
