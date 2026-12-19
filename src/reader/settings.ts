@@ -4,6 +4,9 @@ import { ageGroups, readingLevels } from '@/stories/starter/reading';
 import type { AgeGroup, ReadingLevel } from '@/stories/starter/types';
 import { loadSaved, save } from '@/storage/device';
 
+/** The longest name a child can type. */
+export const nameMaxLength = 24;
+
 /** Who the hero is and how the words read: set once, used by every book. */
 export class ReaderSettings extends Entity {
   readonly id = 'reader';

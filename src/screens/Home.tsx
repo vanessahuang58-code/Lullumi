@@ -1,15 +1,18 @@
 import { a11yState, Button, Card, Heading, Inline, Stack, Text } from '@reactive/silk-native';
+import { useSuspense } from '@data-client/react';
 import { Image } from 'expo-image';
-import { Link } from 'expo-router';
-import { useState } from 'react';
+import { Link, Redirect } from 'expo-router';
+import { Suspense, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import hero from '@/assets/brand/home/hero.webp';
+import { getFamilyProfile } from '@/family/profile';
 import { Bookshelf } from '@/stories/Bookshelf';
 import { moodList, moods, stories, type Mood } from '@/stories/catalog';
 import { brand } from '@/theme/palette';
 import { ComingSoon } from '@/ui/ComingSoon';
 import { Page } from '@/ui/Page';
+import { useHydrated } from '@/ui/useHydrated';
 
 /** At most this many books show on the home page; "See all" opens the rest. */
 const shelfPeek = 8;
@@ -17,9 +20,15 @@ const shelfPeek = 8;
 export function Home() {
   // Nothing is picked at first, so the page offers the two vibes and no stories yet.
   const [mood, setMood] = useState<Mood>();
+  const hydrated = useHydrated();
 
   return (
     <Page>
+      {hydrated ? (
+        <Suspense fallback={null}>
+          <FirstVisit />
+        </Suspense>
+      ) : null}
       <Stack gap="6">
         <View style={styles.hero}>
           <Image
@@ -48,6 +57,11 @@ export function Home() {
           <Link href="/library" asChild>
             <Button tone="accent" variant="soft" size="lg">
               📚 My library
+            </Button>
+          </Link>
+          <Link href="/avatar" asChild>
+            <Button tone="accent" variant="soft" size="lg">
+              🧒 My character
             </Button>
           </Link>
         </Inline>
@@ -112,6 +126,12 @@ export function Home() {
       </Stack>
     </Page>
   );
+}
+
+/** A family that hasn't set Lullumi up yet starts with the welcome steps. */
+function FirstVisit() {
+  const family = useSuspense(getFamilyProfile);
+  return family.done ? null : <Redirect href="/welcome" />;
 }
 
 const styles = StyleSheet.create({
