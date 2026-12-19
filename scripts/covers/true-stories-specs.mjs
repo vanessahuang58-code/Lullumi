@@ -254,4 +254,113 @@ export const trueStoriesSpecs = {
     ],
     props: ['stars'],
   },
+  'ancient-egypt-where-cats-were-royal': {
+    sky: 'sunny',
+    ground: 'dunes',
+    subjects: [
+      friend('nova', 300, 470, 1.0, { mouth: 'smile' }),
+      S('boat', 130, 600, 0.45),
+      S('star', 470, 190, 0.4),
+      kid(470, 620, 0.44, { pose: 'wave' }),
+    ],
+    props: ['sparkles'],
+  },
+  'mesopotamia-where-writing-began': {
+    sky: 'day',
+    ground: 'town',
+    subjects: [
+      friend('rascal', 300, 470, 1.0, { mouth: 'open' }),
+      S('book', 470, 620, 0.42, { r: -8 }),
+      kid(120, 620, 0.44, { pose: 'point' }),
+    ],
+    props: ['sparkles'],
+  },
+  'indus-valley-the-tidy-cities': {
+    sky: 'day',
+    ground: 'town',
+    subjects: [
+      friend('merlin', 300, 460, 1.0, { mouth: 'open' }),
+      S('well', 470, 600, 0.45),
+      S('book', 300, 680, 0.34, { r: 8 }),
+      kid(120, 620, 0.44, { pose: 'point' }),
+    ],
+    props: ['sparkles'],
+  },
+  'ancient-china-silk-and-kites': {
+    sky: 'day',
+    ground: 'hills',
+    subjects: [
+      friend('dream', 300, 470, 1.0, { mouth: 'smile' }),
+      S('bamboo', 110, 470, 0.6),
+      S('lantern', 470, 220, 0.4),
+      kid(470, 620, 0.44, { pose: 'up' }),
+    ],
+    props: ['petals'],
+  },
+  'ancient-greece-games-and-stars': {
+    sky: 'sunny',
+    ground: 'beach',
+    subjects: [
+      friend('luna', 300, 470, 1.0, { mouth: 'open' }),
+      S('boat', 470, 600, 0.45),
+      S('star', 130, 190, 0.45),
+      kid(120, 620, 0.44, { pose: 'up' }),
+    ],
+    props: ['leaves', 'sparkles'],
+  },
+  'ancient-rome-roads-and-baths': {
+    sky: 'dawn',
+    ground: 'city',
+    subjects: [
+      friend('barnaby', 300, 480, 1.0, { mouth: 'open' }),
+      S('cake', 470, 630, 0.4),
+      kid(120, 620, 0.44, { pose: 'wave' }),
+    ],
+    props: ['sparkles'],
+  },
+  'kush-the-kingdom-of-tall-pyramids': {
+    sky: 'sunny',
+    ground: 'dunes',
+    subjects: [
+      friend('stretch', 300, 460, 1.0, { mouth: 'smile' }),
+      S('tower', 470, 560, 0.5),
+      S('star', 130, 190, 0.4),
+      kid(130, 630, 0.44, { pose: 'up' }),
+    ],
+    props: ['sparkles'],
+  },
+  'the-maya-stargazers-of-the-rainforest': {
+    sky: 'dusk',
+    ground: 'jungle',
+    subjects: [
+      friend('lulu', 300, 430, 0.9, { mouth: 'smile' }),
+      S('star', 470, 180, 0.45),
+      S('flower', 130, 640, 0.4),
+      kid(470, 620, 0.44, { pose: 'up' }),
+    ],
+    props: ['fireflies', 'stars'],
+  },
+  'the-inca-cities-in-the-clouds': {
+    sky: 'day',
+    ground: 'hills',
+    subjects: [
+      friend('opal', 300, 470, 1.0, { mouth: 'smile' }),
+      S('sheep', 470, 620, 0.42),
+      S('cloudFriend', 120, 200, 0.4),
+      kid(120, 620, 0.44, { pose: 'wave' }),
+    ],
+    props: ['sparkles'],
+  },
+  'polynesian-wayfinders-sailing-by-the-stars': {
+    sky: 'dusk',
+    ground: 'sea',
+    subjects: [
+      friend('nori', 300, 500, 1.0, { mouth: 'open' }),
+      S('boat', 130, 560, 0.5),
+      S('island', 470, 560, 0.45),
+      S('star', 470, 180, 0.45),
+      kid(130, 520, 0.36, { pose: 'wave' }),
+    ],
+    props: ['stars', 'notes'],
+  },
 };

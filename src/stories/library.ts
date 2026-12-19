@@ -5986,6 +5986,106 @@ export const library: readonly LibraryEntry[] = [
     load: () => import('./starter/true-stories/king-moshoeshoe-and-the-mountain-of-night'),
   },
   {
+    id: 'ancient-egypt-where-cats-were-royal',
+    title: 'Ancient Egypt: Where Cats Were Royal',
+    mood: 'daytime',
+    genre: 'ancientWorlds',
+    blurb:
+      'Nova the cat is thrilled to discover a land where cats were treated like royalty: ancient Egypt, with its flooding Nile, picture writing, giant pyramids, a boy king’s golden treasure and the stone that cracked the code. {name} moves a pyramid block and writes in hieroglyphs.',
+    pages: 10,
+    load: () => import('./starter/true-stories/ancient-egypt-where-cats-were-royal'),
+  },
+  {
+    id: 'mesopotamia-where-writing-began',
+    title: 'Mesopotamia: Where Writing Began',
+    mood: 'daytime',
+    genre: 'ancientWorlds',
+    blurb:
+      'Rascal the raccoon’s wagon wheel keeps wobbling off, so he visits the land between two rivers, where people built the first cities, invented writing on clay, used some of the first wheels, counted in sixties and wrote the oldest complaint letter ever found. {name} writes on clay and helps fix the wheel.',
+    pages: 10,
+    load: () => import('./starter/true-stories/mesopotamia-where-writing-began'),
+  },
+  {
+    id: 'indus-valley-the-tidy-cities',
+    title: 'The Indus Valley: The Tidy Cities',
+    mood: 'daytime',
+    genre: 'ancientWorlds',
+    blurb:
+      'Merlin the eagle loves a good plan, so he flies to the Indus Valley, where people built neat brick cities with straight streets, covered drains, bathrooms in houses, a Great Bath, fair matching weights and a writing nobody can read yet. {name} plans a city too.',
+    pages: 10,
+    load: () => import('./starter/true-stories/indus-valley-the-tidy-cities'),
+  },
+  {
+    id: 'ancient-china-silk-and-kites',
+    title: 'Ancient China: Silk, Noodles and Kites',
+    mood: 'daytime',
+    genre: 'ancientWorlds',
+    blurb:
+      'Dream the bunny misses her family, so she visits ancient China, where people wrote with characters, spun silk from silkworms, ate 4,000-year-old noodles, built the Great Wall, flew the first kites and caught earthquakes with a dragon jar. {name} helps send a kind message home on a kite.',
+    pages: 10,
+    load: () => import('./starter/true-stories/ancient-china-silk-and-kites'),
+  },
+  {
+    id: 'ancient-greece-games-and-stars',
+    title: 'Ancient Greece: Games, Masks and Stars',
+    mood: 'daytime',
+    genre: 'ancientWorlds',
+    blurb:
+      'Luna the star pup can’t wait for a big race, so she visits ancient Greece, where people gave us the word “alphabet,” the first Olympic Games, theatres with masks, voting, the Parthenon, “Eureka!” and the star pictures we still use. {name} runs the race too, and nobody is left out.',
+    pages: 10,
+    load: () => import('./starter/true-stories/ancient-greece-games-and-stars'),
+  },
+  {
+    id: 'ancient-rome-roads-and-baths',
+    title: 'Ancient Rome: Roads, Baths and Snacks',
+    mood: 'daytime',
+    genre: 'ancientWorlds',
+    blurb:
+      'Barnaby the bear is grumpy in the morning, so he visits ancient Rome, where people built long straight roads, aqueducts, warm public baths, the Pantheon’s giant dome, Roman numerals and street-food counters. {name} helps Barnaby find out that mornings aren’t so bad.',
+    pages: 10,
+    load: () => import('./starter/true-stories/ancient-rome-roads-and-baths'),
+  },
+  {
+    id: 'kush-the-kingdom-of-tall-pyramids',
+    title: 'Kush: The Kingdom of Tall Pyramids',
+    mood: 'daytime',
+    genre: 'ancientWorlds',
+    blurb:
+      'Shy Stretch the giraffe visits the kingdom of Kush in ancient Nubia, where people built a giant mud-brick Deffufa, traded gold, drew giraffes on rocks, built more pyramids than Egypt, made iron and were led by tall, strong queens. {name} helps Stretch learn to stand tall.',
+    pages: 10,
+    load: () => import('./starter/true-stories/kush-the-kingdom-of-tall-pyramids'),
+  },
+  {
+    id: 'the-maya-stargazers-of-the-rainforest',
+    title: 'The Maya: Stargazers of the Rainforest',
+    mood: 'daytime',
+    genre: 'ancientWorlds',
+    blurb:
+      'Lulu the firefly is scared of the dark, so she visits the ancient Maya, who built pyramids in the rainforest, wrote in glyphs, used one of the first zeros, drank frothy chocolate, played with rubber balls and studied the night sky. {name} helps Lulu glow bravely under the stars.',
+    pages: 10,
+    load: () => import('./starter/true-stories/the-maya-stargazers-of-the-rainforest'),
+  },
+  {
+    id: 'the-inca-cities-in-the-clouds',
+    title: 'The Inca: Cities in the Clouds',
+    mood: 'daytime',
+    genre: 'ancientWorlds',
+    blurb:
+      'Opal the unicorn loves to listen, so he visits the Inca high in the Andes, who built Machu Picchu, fitted stones like puzzles, wove grass bridges, sent messages with listening runners, counted with knotted strings and grew hundreds of kinds of potatoes. {name} listens too.',
+    pages: 10,
+    load: () => import('./starter/true-stories/the-inca-cities-in-the-clouds'),
+  },
+  {
+    id: 'polynesian-wayfinders-sailing-by-the-stars',
+    title: 'Polynesian Wayfinders: Sailing by the Stars',
+    mood: 'daytime',
+    genre: 'ancientWorlds',
+    blurb:
+      'Nori the narwhal loves to sing to the waves, so she sails with the Polynesian wayfinders, who crossed the biggest ocean in double canoes with no maps, following stars, songs, waves, birds and clouds to Hawaiʻi, New Zealand and Rapa Nui. {name} learns to sing the way home.',
+    pages: 10,
+    load: () => import('./starter/true-stories/polynesian-wayfinders-sailing-by-the-stars'),
+  },
+  {
     id: 'cinderella',
     title: 'Cinderella and the Starlight Ball',
     mood: 'bedtime',

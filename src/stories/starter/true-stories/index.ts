@@ -7,6 +7,10 @@ import aPoemAndAFlower from './a-poem-and-a-flower';
 import abrahamLincolnAndTheTallHat from './abraham-lincoln-and-the-tall-hat';
 import akbarAndTheCleverCourt from './akbar-and-the-clever-court';
 import alfredTheGreatAndTheBurntCakes from './alfred-the-great-and-the-burnt-cakes';
+import ancientChinaSilkAndKites from './ancient-china-silk-and-kites';
+import ancientEgyptWhereCatsWereRoyal from './ancient-egypt-where-cats-were-royal';
+import ancientGreeceGamesAndStars from './ancient-greece-games-and-stars';
+import ancientRomeRoadsAndBaths from './ancient-rome-roads-and-baths';
 import ashokaAndTheKindnessPillars from './ashoka-and-the-kindness-pillars';
 import barkRagsAndFishingNets from './bark-rags-and-fishing-nets';
 import beforeItHappened from './before-it-happened';
@@ -20,16 +24,20 @@ import gandhiAndTheLongWalkToTheSea from './gandhi-and-the-long-walk-to-the-sea'
 import hatshepsutAndTheShipsToPunt from './hatshepsut-and-the-ships-to-punt';
 import howToStudyEverything from './how-to-study-everything';
 import hypatiaAndTheStarFinder from './hypatia-and-the-star-finder';
+import indusValleyTheTidyCities from './indus-valley-the-tidy-cities';
 import joseRizalAndTheOtherSlipper from './jose-rizal-and-the-other-slipper';
 import kingMoshoeshoeAndTheMountainOfNight from './king-moshoeshoe-and-the-mountain-of-night';
+import kushTheKingdomOfTallPyramids from './kush-the-kingdom-of-tall-pyramids';
 import lettersForEveryone from './letters-for-everyone';
 import mandelaAndTheRainbowNation from './mandela-and-the-rainbow-nation';
 import mansaMusaAndTheGoldenRoad from './mansa-musa-and-the-golden-road';
 import martinLutherKingAndTheBigDream from './martin-luther-king-and-the-big-dream';
+import mesopotamiaWhereWritingBegan from './mesopotamia-where-writing-began';
 import notHomeYet from './not-home-yet';
 import passItOn from './pass-it-on';
 import placesPlease from './places-please';
 import plopGoesTheFrog from './plop-goes-the-frog';
+import polynesianWayfindersSailingByTheStars from './polynesian-wayfinders-sailing-by-the-stars';
 import princeShotokuWhoListenedToTen from './prince-shotoku-who-listened-to-ten';
 import queenElizabethAndTheGoldenAge from './queen-elizabeth-and-the-golden-age';
 import queenLiliuokalaniAndHerSongs from './queen-liliuokalani-and-her-songs';
@@ -43,9 +51,11 @@ import theCaseOfTheSecretCodes from './the-case-of-the-secret-codes';
 import theCaseOfTheStoryMaker from './the-case-of-the-story-maker';
 import theCreakyDoor from './the-creaky-door';
 import theGirlWhoListened from './the-girl-who-listened';
+import theIncaCitiesInTheClouds from './the-inca-cities-in-the-clouds';
 import theKangxiEmperorAndTheNoonShadow from './the-kangxi-emperor-and-the-noon-shadow';
 import theLandOfBlanketHills from './the-land-of-blanket-hills';
 import theManWhoAskedWhy from './the-man-who-asked-why';
+import theMayaStargazersOfTheRainforest from './the-maya-stargazers-of-the-rainforest';
 import theOliveTreeSchool from './the-olive-tree-school';
 import thePoetAtTheWindow from './the-poet-at-the-window';
 import theSchoolUnderTheTrees from './the-school-under-the-trees';
@@ -131,4 +141,15 @@ export const trueStoryBooks: readonly StarterStory[] = [
   alfredTheGreatAndTheBurntCakes,
   joseRizalAndTheOtherSlipper,
   kingMoshoeshoeAndTheMountainOfNight,
+  // Ancient Worlds.
+  ancientEgyptWhereCatsWereRoyal,
+  mesopotamiaWhereWritingBegan,
+  indusValleyTheTidyCities,
+  ancientChinaSilkAndKites,
+  ancientGreeceGamesAndStars,
+  ancientRomeRoadsAndBaths,
+  kushTheKingdomOfTallPyramids,
+  theMayaStargazersOfTheRainforest,
+  theIncaCitiesInTheClouds,
+  polynesianWayfindersSailingByTheStars,
 ];
