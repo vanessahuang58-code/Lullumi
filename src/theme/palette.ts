@@ -45,7 +45,7 @@ export const schemeSurfaces = {
 /** Day and Night mode's own colors: the claw machine, stickers, lights-off and the warm filter. */
 export const modeColors = {
   /** The claw machine's capsules, one per slot. */
-  capsules: ['#f6b94a', '#8f7cf0', '#ff9db5', '#5fc3e4', '#9ee39b'],
+  capsules: [brand.honey, '#8f7cf0', '#ff9db5', '#5fc3e4', '#9ee39b'],
   /** The rail the claw runs along. */
   clawRail: '#3b3480',
   /** The claw's string. */

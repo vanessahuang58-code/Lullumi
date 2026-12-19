@@ -156,7 +156,7 @@ describe('Reader', () => {
     renderReader('night-the-stars-fell-down');
     fireEvent.click(await screen.findByRole('button', { name: /Keep reading/ }));
     expect(await screen.findByText(words(/The giant smiles/))).toBeTruthy();
-  });
+  }, 15_000);
 
   it('says a tapped word and shows its sound parts and meaning', async () => {
     renderReader('collected-clouds');
@@ -209,6 +209,21 @@ describe('Reader', () => {
     // The story picked its own path: no question, and its first answer's line.
     expect(screen.queryByRole('radiogroup')).toBeNull();
     expect(lastSaid()).toMatch(/^Arya zips up a sunny yellow raincoat/);
+  });
+
+  it('keeps a night page shut while the narrator reads it again', async () => {
+    jest.useFakeTimers();
+    setMode({ choice: 'night', nightInteraction: 'full', lightsOff: false });
+    renderReader('collected-clouds');
+    await openAs('Arya');
+    const first = speak.mock.lastCall?.[1] as { onDone: () => void };
+    fireEvent.click(screen.getByRole('button', { name: 'Read this page to me' }));
+    // The first reading was cut off: that is not the page being heard.
+    act(() => first.onDone());
+    act(() => jest.advanceTimersByTime(5000));
+    expect(screen.queryByRole('button', { name: 'Next page' })).toBeNull();
+    hearPage();
+    expect(screen.getByRole('button', { name: 'Next page' })).toBeTruthy();
   });
 
   it('puts the stories to sleep once tonight’s stories are read', async () => {

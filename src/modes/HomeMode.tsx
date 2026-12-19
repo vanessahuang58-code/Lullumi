@@ -4,6 +4,7 @@ import { Link } from 'expo-router';
 import { Suspense } from 'react';
 import { StyleSheet, View } from 'react-native';
 
+import { InfoTip } from '@/ui/InfoTip';
 import { useHydrated } from '@/ui/useHydrated';
 
 import { ModeSwitch, ModeSwitchWaiting } from './ModeSwitch';
@@ -27,17 +28,17 @@ export function HomeMode() {
             <ModeSwitchWaiting />
           )}
         </View>
+        <InfoTip label="About Day and Night">
+          {mode === 'night'
+            ? 'Bedtime: one calm story with the narrator, then lights off and goodnight.'
+            : 'After dinner: tap the pictures, choose the path, read along and earn stickers.'}
+        </InfoTip>
         <Link href="/grownups" asChild>
           <Button variant="soft" tone="neutral" size="lg" accessibilityLabel="For grown-ups">
             ⚙️
           </Button>
         </Link>
       </Inline>
-      <Text role="bodySm" tone="secondary">
-        {mode === 'night'
-          ? 'Bedtime: one calm story with the narrator, then lights off and goodnight.'
-          : 'After dinner: tap the pictures, choose the path, read along and earn stickers.'}
-      </Text>
       {mode === 'day' ? <StickerShelf /> : null}
     </Stack>
   );
@@ -53,9 +54,14 @@ function StickerShelf() {
     <Card padding="4" radius="lg">
       <Stack gap="3">
         <Inline justify="between" align="center" gap="3">
-          <Heading level="2" size="sm">
-            📒 My sticker book
-          </Heading>
+          <Inline gap="2" align="center" wrap="nowrap">
+            <Heading level="2" size="sm">
+              📒 My sticker book
+            </Heading>
+            <InfoTip label="About stickers">
+              Finish a book for a sticker. Reading pages out loud earns shiny ones, and magic stars.
+            </InfoTip>
+          </Inline>
           <Text role="label">{`⭐ ${treasure.stars} stars`}</Text>
         </Inline>
         <Stickers stickers={treasure.stickers} />

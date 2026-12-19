@@ -96,6 +96,13 @@ const nightQuestions: Readonly<Record<ModeSettings['nightInteraction'], number>>
  */
 const heardPauseMs = 5000;
 
+/**
+ * If the device's voice never reports that it finished, a page counts as read
+ * after about this long per word plus some slack.
+ */
+const wordMs = 600;
+const stuckSlackMs = 10_000;
+
 /** Which screen shows: the cover, a step of the book, or goodnight after a bookmark. */
 type Place =
   | { readonly at: 'cover' }
@@ -139,12 +146,15 @@ function BookFlow({
   const [metSteps, setMetSteps] = useState<ReadonlySet<number>>(() => new Set());
   /** Night: steps whose page the narrator has finished reading, pause included. */
   const [heardSteps, setHeardSteps] = useState<ReadonlySet<number>>(() => new Set());
+  /** Night: times the child asked to hear the page again. */
+  const [replay, setReplay] = useState(0);
 
   const questions = night ? nightQuestions[modes.nightInteraction] : Infinity;
   const steps = bookSteps(story, { rest: night, questions });
   const asleep = night && tonight.finished >= modes.storiesPerNight;
   // A bookmark is only ever saved at the rest moment, and Day and Night lay a
-  // book out in different steps, so it reopens on the first page after the rest.
+  // book out in different steps, so it reopens on the first page after the rest
+  // (the saved step only says that there is a bookmark).
   const afterRest = steps.findIndex(
     (step) => step.kind === 'page' && step.page === pagesBeforeRest,
   );
@@ -416,7 +426,12 @@ function BookFlow({
           size="lg"
           accessibilityLabel="Read this page to me"
           disabled={currentText === undefined}
-          onPress={() => currentText !== undefined && say(currentText)}
+          onPress={() => {
+            if (currentText === undefined) return;
+            // At night the narrator starts over, so the page still waits for it.
+            if (narration !== undefined) setReplay(replay + 1);
+            else say(currentText);
+          }}
         >
           🔊
         </Button>
@@ -455,7 +470,7 @@ function BookFlow({
           cheer={!night}
         />
       ) : null}
-      <Narrator text={narration} at={current} onRead={() => heard(current)} />
+      <Narrator text={narration} at={current} replay={replay} onRead={() => heard(current)} />
       {inTheDark && lastPage?.kind === 'page' ? (
         <LightsOff
           text={pageWords(lastPage.page)}
@@ -475,12 +490,15 @@ function BookFlow({
 function Narrator({
   text,
   at,
+  replay,
   onRead,
 }: {
   /** The words to read; nothing is read while this is left out. */
   readonly text: string | undefined;
   /** Which step is showing, so the same words on a new page are read again. */
   readonly at: number;
+  /** Counts the times the page was asked for again (🔊): each one reads it from the start. */
+  readonly replay: number;
   readonly onRead: () => void;
 }) {
   const read = useEffectEvent(onRead);
@@ -488,17 +506,21 @@ function Narrator({
     if (text === undefined) return;
     let live = true;
     let pause: ReturnType<typeof setTimeout> | undefined;
-    say(text, {
-      onDone: () => {
-        if (live) pause = setTimeout(() => live && read(), heardPauseMs);
-      },
-    });
+    const done = () => {
+      if (!live || pause !== undefined) return;
+      clearTimeout(stuck);
+      pause = setTimeout(() => live && read(), heardPauseMs);
+    };
+    // A voice that never says it finished must not hold the page shut all night.
+    const stuck = setTimeout(done, text.split(/\s+/u).length * wordMs + stuckSlackMs);
+    say(text, { onDone: done });
     return () => {
       live = false;
+      clearTimeout(stuck);
       clearTimeout(pause);
       hush();
     };
-  }, [text, at]);
+  }, [text, at, replay]);
   return null;
 }
 

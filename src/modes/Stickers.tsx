@@ -36,9 +36,6 @@ export function Stickers({
           <View key={slot} style={[styles.sticker, styles.slot]} />
         ))}
       </Inline>
-      <Text role="caption" tone="secondary">
-        Finish a book for a sticker. Reading pages out loud earns shiny ones, and magic stars.
-      </Text>
     </Stack>
   );
 }

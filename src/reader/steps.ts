@@ -2,7 +2,7 @@ import type { StarterStory } from '@/stories/starter';
 
 /**
  * One screen of a book after its cover: a page, a question for the child, the
- * rest-or-continue moment of a bedtime book, or the ending.
+ * rest-or-continue moment of a book read at night, or the ending.
  */
 export type Step =
   | { readonly kind: 'page'; readonly page: number }
@@ -11,7 +11,7 @@ export type Step =
   | { readonly kind: 'end' };
 
 /**
- * Pages a bedtime book reads before asking whether to keep going or bookmark
+ * Pages a book read at night goes through before asking whether to keep going or bookmark
  * it for tomorrow; a book this long or shorter just ends.
  */
 export const pagesBeforeRest = 8;
