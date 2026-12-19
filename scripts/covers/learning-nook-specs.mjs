@@ -112,4 +112,86 @@ export const learningNookSpecs = {
     ],
     props: ['stars'],
   },
+  'whales-the-giants-of-the-sea': {
+    sky: 'day',
+    ground: 'sea',
+    subjects: [
+      S('whale', 400, 560, 0.9, { color: '#5c7fb3' }),
+      friend('homer', 200, 440, 0.8, { mouth: 'open' }),
+      kid(120, 640, 0.4, { pose: 'wave' }),
+    ],
+    props: ['bubbles'],
+  },
+  'the-octopus-and-its-eight-arms': {
+    sky: 'day',
+    ground: 'seabed',
+    subjects: [
+      friend('bramble', 300, 480, 1.0, { mouth: 'smile' }),
+      S('seashell', 470, 640, 0.4),
+      kid(120, 620, 0.44, { pose: 'wave' }),
+    ],
+    props: ['bubbles', 'fish'],
+  },
+  'coral-reefs-and-sea-turtles': {
+    sky: 'day',
+    ground: 'seabed',
+    subjects: [
+      friend('mimi', 300, 480, 1.0, { mouth: 'smile' }),
+      S('seashell', 120, 650, 0.35),
+      kid(470, 620, 0.44, { pose: 'wave' }),
+    ],
+    props: ['fish', 'bubbles'],
+  },
+  'glowing-creatures-of-the-deep-sea': {
+    sky: 'deepnight',
+    ground: 'seabed',
+    subjects: [
+      friend('lulu', 300, 440, 0.9, { mouth: 'smile' }),
+      S('lantern', 470, 600, 0.4),
+      kid(120, 620, 0.44, { pose: 'up' }),
+    ],
+    props: ['fireflies', 'bubbles'],
+  },
+  'tyrannosaurus-rex-the-tyrant-lizard-king': {
+    sky: 'sunny',
+    ground: 'jungle',
+    subjects: [
+      friend('tiny', 300, 470, 1.05, { mouth: 'open' }),
+      S('fossil', 470, 640, 0.42),
+      kid(120, 620, 0.44, { pose: 'up' }),
+    ],
+    props: ['leaves'],
+  },
+  'the-long-neck-dinosaurs': {
+    sky: 'day',
+    ground: 'jungle',
+    subjects: [
+      S('dino', 430, 420, 1.0, { color: '#8fb27a' }),
+      friend('stretch', 220, 460, 0.95, { mouth: 'smile' }),
+      kid(120, 640, 0.4, { pose: 'wave' }),
+    ],
+    props: ['leaves'],
+  },
+  'mary-anning-and-the-fossil-beach': {
+    sky: 'day',
+    ground: 'beach',
+    subjects: [
+      friend('hazel', 300, 470, 1.0, { mouth: 'smile' }),
+      S('fossil', 470, 630, 0.42),
+      S('magnifier', 130, 640, 0.36),
+      kid(470, 470, 0.36, { pose: 'point' }),
+    ],
+    props: ['sparkles'],
+  },
+  'dinosaurs-that-became-birds': {
+    sky: 'sunny',
+    ground: 'meadow',
+    subjects: [
+      friend('merlin', 300, 460, 1.0, { mouth: 'open' }),
+      S('egg', 470, 640, 0.38),
+      S('dino', 120, 600, 0.45, { color: '#e0a35a' }),
+      kid(470, 470, 0.34, { pose: 'wave' }),
+    ],
+    props: ['leaves'],
+  },
 };

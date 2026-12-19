@@ -6186,6 +6186,86 @@ export const library: readonly LibraryEntry[] = [
     load: () => import('./starter/learning-nook/astronauts-and-rockets'),
   },
   {
+    id: 'whales-the-giants-of-the-sea',
+    title: 'Whales: The Giants of the Sea',
+    mood: 'daytime',
+    genre: 'learnOceans',
+    blurb:
+      'Homer the otter’s busy brain spots a whale, and off he goes with {name}! They find out that whales breathe air, that the blue whale is the biggest animal ever, that humpbacks sing, that calves drink milk, and that whales nap standing up. Listening to whale song calms Homer’s busy brain.',
+    pages: 10,
+    load: () => import('./starter/learning-nook/whales-the-giants-of-the-sea'),
+  },
+  {
+    id: 'the-octopus-and-its-eight-arms',
+    title: 'The Octopus and Its Eight Arms',
+    mood: 'daytime',
+    genre: 'learnOceans',
+    blurb:
+      'Bramble the hedgehog worries and curls into a ball, until she meets an octopus with three hearts, blue blood, eight tasting arms and lots of clever tricks for feeling safe: changing colour, squirting ink, squeezing through tiny gaps and hiding in coconut shells. {name} helps Bramble find a trick of her own.',
+    pages: 10,
+    load: () => import('./starter/learning-nook/the-octopus-and-its-eight-arms'),
+  },
+  {
+    id: 'coral-reefs-and-sea-turtles',
+    title: 'Coral Reefs and Sea Turtles',
+    mood: 'daytime',
+    genre: 'learnOceans',
+    blurb:
+      'Mimi the turtle likes to take things slowly, so {name} swims along at Mimi’s pace to a coral reef, an underwater city built by tiny animals, with clownfish, sand-making parrotfish and polite fish waiting at a cleaning station, then meets sea turtles who swim all the way home to the beach where they hatched.',
+    pages: 10,
+    load: () => import('./starter/learning-nook/coral-reefs-and-sea-turtles'),
+  },
+  {
+    id: 'glowing-creatures-of-the-deep-sea',
+    title: 'Glowing Creatures of the Deep Sea',
+    mood: 'daytime',
+    genre: 'learnOceans',
+    blurb:
+      'Lulu the firefly is scared of the dark, but {name} holds her wing as they dive to the deepest, darkest sea, where most animals make their own light: an anglerfish with a glowing fishing rod, sparkly lanternfish, glow-to-hide tummies, a giant squid with dinner-plate eyes, and waves that sparkle blue.',
+    pages: 10,
+    load: () => import('./starter/learning-nook/glowing-creatures-of-the-deep-sea'),
+  },
+  {
+    id: 'tyrannosaurus-rex-the-tyrant-lizard-king',
+    title: 'Tyrannosaurus Rex: The Tyrant Lizard King',
+    mood: 'daytime',
+    genre: 'learnDinosaurs',
+    blurb:
+      'Tiny the dinosaur is big and clumsy, and his hero is T. rex! With {name}, he finds out how T. rex was as long as a bus, had banana-sized teeth and a giant bite, had tiny but strong arms, a super sniffer and maybe fluffy babies, and meets Sue, the famous skeleton.',
+    pages: 10,
+    load: () => import('./starter/learning-nook/tyrannosaurus-rex-the-tyrant-lizard-king'),
+  },
+  {
+    id: 'the-long-neck-dinosaurs',
+    title: 'The Long-Neck Dinosaurs',
+    mood: 'daytime',
+    genre: 'learnDinosaurs',
+    blurb:
+      'Shy Stretch the giraffe meets dinosaurs even taller than he is: the gentle long-necked sauropods, the biggest animals ever to walk on land. {name} finds out about high-reaching Brachiosaurus, whip-tailed Diplodocus, swallowed-whole leaves, airy bones, football-sized eggs and families walking together.',
+    pages: 10,
+    load: () => import('./starter/learning-nook/the-long-neck-dinosaurs'),
+  },
+  {
+    id: 'mary-anning-and-the-fossil-beach',
+    title: 'Mary Anning and the Fossil Beach',
+    mood: 'daytime',
+    genre: 'learnDinosaurs',
+    blurb:
+      'Hazel the owl loves quiet looking, so she takes {name} to the beach where Mary Anning, a girl in England long ago, found fossils in the cliffs: a giant fish lizard, a long-necked sea reptile some thought was fake, a flying reptile, and even fossil poo! Quiet noticing is a superpower.',
+    pages: 10,
+    load: () => import('./starter/learning-nook/mary-anning-and-the-fossil-beach'),
+  },
+  {
+    id: 'dinosaurs-that-became-birds',
+    title: 'Dinosaurs That Became Birds',
+    mood: 'daytime',
+    genre: 'learnDinosaurs',
+    blurb:
+      'Merlin the eagle has a very important announcement: he is a dinosaur! He proves it to {name} with fluffy feathered dinosaurs, a turkey-sized Velociraptor, toothy Archaeopteryx, four-winged Microraptor and a dinosaur sitting on its nest. Birds are living dinosaurs, and there are 11,000 kinds!',
+    pages: 10,
+    load: () => import('./starter/learning-nook/dinosaurs-that-became-birds'),
+  },
+  {
     id: 'cinderella',
     title: 'Cinderella and the Starlight Ball',
     mood: 'bedtime',

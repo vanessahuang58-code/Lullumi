@@ -1,14 +1,22 @@
 import type { StarterStory } from '../types';
 import astronautsAndRockets from './astronauts-and-rockets';
+import coralReefsAndSeaTurtles from './coral-reefs-and-sea-turtles';
+import dinosaursThatBecameBirds from './dinosaurs-that-became-birds';
 import earthOurBlueHome from './earth-our-blue-home';
+import glowingCreaturesOfTheDeepSea from './glowing-creatures-of-the-deep-sea';
 import jupiterTheGiantPlanet from './jupiter-the-giant-planet';
 import marsTheRedPlanet from './mars-the-red-planet';
+import maryAnningAndTheFossilBeach from './mary-anning-and-the-fossil-beach';
 import mercuryAndVenusTheHotNeighbours from './mercury-and-venus-the-hot-neighbours';
 import saturnAndItsSparklyRings from './saturn-and-its-sparkly-rings';
 import starsAndStarPictures from './stars-and-star-pictures';
+import theLongNeckDinosaurs from './the-long-neck-dinosaurs';
 import theMoonIsNotCheese from './the-moon-is-not-cheese';
+import theOctopusAndItsEightArms from './the-octopus-and-its-eight-arms';
 import theSunOurVeryOwnStar from './the-sun-our-very-own-star';
+import tyrannosaurusRexTheTyrantLizardKing from './tyrannosaurus-rex-the-tyrant-lizard-king';
 import uranusNeptuneAndLittlePluto from './uranus-neptune-and-little-pluto';
+import whalesTheGiantsOfTheSea from './whales-the-giants-of-the-sea';
 
 /**
  * The Learning Nook: true, fun picture books about space, oceans, dinosaurs,
@@ -27,4 +35,14 @@ export const learningNookBooks: readonly StarterStory[] = [
   uranusNeptuneAndLittlePluto,
   starsAndStarPictures,
   astronautsAndRockets,
+  // Ocean Creatures.
+  whalesTheGiantsOfTheSea,
+  theOctopusAndItsEightArms,
+  coralReefsAndSeaTurtles,
+  glowingCreaturesOfTheDeepSea,
+  // Dinosaurs.
+  tyrannosaurusRexTheTyrantLizardKing,
+  theLongNeckDinosaurs,
+  maryAnningAndTheFossilBeach,
+  dinosaursThatBecameBirds,
 ];
