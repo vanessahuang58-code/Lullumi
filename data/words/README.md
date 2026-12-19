@@ -109,3 +109,14 @@ entry in WordNet.
   REPRESENTATIONS OR WARRANTIES, EXPRESS OR IMPLIED." Its license allows use, copying and
   distribution for any purpose without fee, as long as this notice stays.
 - The grades come from `grade-words.tsv`, so `dictionaryData.ts` is shared under CC BY-SA 4.0 too.
+
+# First names
+
+`names/female-first-names.txt` and `names/male-first-names.txt` are common English first names from
+the Moby Word II project, as packaged by stdlib (`@stdlib/datasets-female-first-names-en` and
+`@stdlib/datasets-male-first-names-en`). The data is dedicated to the public domain under PDDL 1.0,
+and the contents under CC0 1.0. `scripts/words/build_given_names.mjs` turns them into
+`src/storyMaker/givenNamesData.ts`. The Story mixer uses a name the child types ("a dragon named
+Emma") only when it is on these lists, on the mixer's own friend names, or a gentle everyday word
+("Sparkle"), and never when it is blocked, kept out (`src/safety/keptOut.ts`) or on the mixer's short
+list of names it leaves out.

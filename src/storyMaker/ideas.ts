@@ -1,8 +1,11 @@
-import { removeBlocked } from '@/safety/blockedWords';
+import { isBlockedWord, removeBlocked } from '@/safety/blockedWords';
+import { isKeptOut } from '@/safety/keptOut';
 import type { Dictionary, WordKind } from '@/words/dictionary';
 
 import { decks, type DeckName, type Ingredient, type Setting } from './ingredients';
+import givenNamesData from './givenNamesData';
 import { places } from './places';
+import { friendNames } from './recipes/shared';
 import { withArticle } from './template';
 import type { StoryKind } from './types';
 
@@ -117,6 +120,19 @@ const notFriends = new Set(
   ),
 );
 
+/**
+ * Everyone the dictionary files as a person that may become a story friend:
+ * kind helpers, storybook folk, and the animals filed with people ("bunny").
+ */
+const gentlePeople = new Set(
+  `angel astronaut baker bunny canary captain chameleon chef clown cowboy cowgirl dalmatian dancer
+  detective dragon dreamer drummer elf explorer fairy farmer firefighter gardener genie gibbon gnome
+  gopher griffin hero heroine heron hiker inventor jester king knight librarian lifeguard magician
+  mailman mermaid musician ninja nurse ostrich painter pianist pilot pirate pixie plumber poet
+  postman prince princess queen ranger sailor santa scientist shepherd singer skater skunk sorcerer
+  sprite storyteller surfer swimmer teacher tiger unicorn whale wizard wren yeti`.split(/\s+/),
+);
+
 /** Small words that never pick an ingredient. */
 const skipWords = new Set(
   'a an the and or but of to in on at by for with from about story stories who that which can could loves love likes like wants want is was has had named called very really big little small tiny one two some lots it its they them he she his her my me we our you your i this there when then so not no yes go goes went make makes made day'.split(
@@ -212,6 +228,33 @@ function singular(word: string, dictionary: Dictionary): string {
   return singulars(word).find((base) => dictionary.lookup(base)) ?? word;
 }
 
+/** First names that are also rude or grown-up words, or names a story should not borrow. */
+const leftOutNames = new Set(
+  'adolf dick fanny randy willy isis chastity jesus christ god satan lucifer'.split(' '),
+);
+
+let givenNames: ReadonlySet<string> | undefined;
+
+/**
+ * Whether a name the child gave a friend may go in the story: one of our
+ * friend names, a common first name ("Emma"), or a gentle everyday word a young
+ * child knows ("Sparkle", "Pickle"). Never a blocked or kept-out word, and
+ * never a made-up spelling we can't check ("Fuk", "Phuck").
+ */
+export function isFriendlyName(given: string, dictionary: Dictionary): boolean {
+  const word = given.toLowerCase();
+  if (isBlockedWord(word) || isKeptOut(word) || leftOutNames.has(word)) return false;
+  if (friendNames.some((n) => n.toLowerCase() === word)) return true;
+  givenNames ??= new Set(givenNamesData.split('\n'));
+  if (givenNames.has(word)) return true;
+  const known = dictionary.lookup(word);
+  return (
+    known?.kind !== undefined &&
+    known.kind !== 'person' &&
+    (known.grade === 'K' || known.grade === '1' || known.grade === '2')
+  );
+}
+
 /**
  * What a child's idea asks for. Blocked words are dropped first. Then the
  * idea's words are matched to the ingredient lists ("baby dragon", "pancakes"),
@@ -236,8 +279,11 @@ export function readIdea(text: string, dictionary: Dictionary): Idea {
     if ((word === 'named' || word === 'called') && tokens[i + 1]) {
       const given = tokens[i + 1]!;
       if (/^[A-Za-z]{2,14}$/.test(given) && !skipWords.has(given.toLowerCase())) {
-        name = given[0]!.toUpperCase() + given.slice(1);
-        heard.push(name);
+        // A name we can't vouch for ("Fuk") is skipped, and the friend gets one of ours.
+        if (isFriendlyName(given, dictionary)) {
+          name = given[0]!.toUpperCase() + given.slice(1);
+          heard.push(name);
+        }
         i++;
       }
       continue;
@@ -268,7 +314,17 @@ export function readIdea(text: string, dictionary: Dictionary): Idea {
     const known = dictionary.lookup(word);
     // Rare words (and names of real people and towns, which the dictionary also lists) don't
     // become friends or places, except animals: an idea about a kinkajou gets a kinkajou.
-    if (known?.kind && !notFriends.has(word) && (known.grade || known.kind === 'animal')) {
+    // People (and the animals the dictionary files with them) come only from a short gentle list:
+    // the dictionary also has burglars and dictators. Weapons, prisons, graves and the like never
+    // come in from the dictionary either.
+    if (
+      known?.kind &&
+      (known.kind !== 'person' || gentlePeople.has(singular(word, dictionary))) &&
+      !notFriends.has(word) &&
+      !isKeptOut(word) &&
+      !isKeptOut(singular(word, dictionary)) &&
+      (known.grade || known.kind === 'animal')
+    ) {
       dictionaryFinds.push({ kind: known.kind, word: singular(word, dictionary), end: i });
     }
   }
@@ -278,8 +334,11 @@ export function readIdea(text: string, dictionary: Dictionary): Idea {
   const ofKind = (kind: WordKind) =>
     dictionaryFinds.filter((f) => f.kind === kind).map((f) => f.word);
 
-  // The friend: the first animal or creature, from our lists or the dictionary.
-  const listed = found.find((f) => f.deck === 'animals' || f.deck === 'creatures');
+  // The friend: the first animal or creature from our lists, else someone from our jobs list,
+  // else an animal or gentle person the dictionary knows ("a kinkajou", "a mermaid").
+  const listed =
+    found.find((f) => f.deck === 'animals' || f.deck === 'creatures') ??
+    found.find((f) => f.deck === 'jobs');
   const fromDictionary = dictionaryFinds.find((f) => f.kind === 'animal' || f.kind === 'person');
   let friend: IdeaFriend | undefined;
   if (listed) {

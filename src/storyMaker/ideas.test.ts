@@ -3,7 +3,7 @@ import { describe, expect, it } from '@jest/globals';
 import { readDictionary } from '@/words/dictionary';
 import words from '@/words/dictionaryData';
 
-import { readIdea } from './ideas';
+import { isFriendlyName, readIdea } from './ideas';
 
 const dictionary = readDictionary(words);
 
@@ -55,5 +55,46 @@ describe('reading an idea', () => {
     const idea = readIdea('a stupid dragon', dictionary);
     expect(idea.removed).toEqual(['stupid']);
     expect(idea.heard).not.toContain('stupid');
+  });
+});
+
+describe('what a child’s idea may bring into a story', () => {
+  it('uses a friend’s name only when it is a real first name, one of ours, or a gentle word', () => {
+    for (const name of ['Emma', 'Liam', 'Pip', 'Sparkle', 'Pickle', 'Cocoa']) {
+      expect(isFriendlyName(name, dictionary)).toBe(true);
+    }
+    const unsure = ['Fuk', 'Fvck', 'Phuck', 'Azz', 'Biatch', 'Wtf', 'Stfu', 'Hoe', 'Peepee'];
+    const grownUp = ['Wiener', 'Stalin', 'Osama', 'Epstein', 'Trump', 'Dumbo', 'Dick', 'Satan'];
+    for (const name of [...unsure, ...grownUp, 'Stupid', 'Killer', 'Bomb']) {
+      expect(isFriendlyName(name, dictionary)).toBe(false);
+    }
+  });
+
+  it('gives an unsure name no place in the story', () => {
+    const idea = readIdea('a bear named Fuk who loves a razor', dictionary);
+    expect(idea.friend?.name).toBeUndefined();
+    expect(idea.heard).not.toContain('Fuk');
+    expect(idea.things).not.toContain('razor');
+  });
+
+  it('casts no weapons, crimes, graves or needles from the dictionary', () => {
+    for (const word of ['hangman', 'dictator', 'burglar', 'robber', 'thief', 'booger']) {
+      expect(readIdea(`a ${word}`, dictionary).friend).toBeUndefined();
+    }
+    for (const word of ['knife', 'dagger', 'razor', 'chainsaw', 'syringe', 'jail', 'prison']) {
+      const idea = readIdea(`a puppy with a ${word}`, dictionary);
+      expect(idea.things).not.toContain(word);
+      expect(idea.heard).not.toContain(word);
+    }
+    for (const word of ['cemetery', 'graveyard', 'prison']) {
+      expect(readIdea(`a kitten near a ${word}`, dictionary).place?.at ?? '').not.toContain(word);
+    }
+  });
+
+  it('still brings in gentle words the lists don’t have', () => {
+    const idea = readIdea('a kinkajou who loves lasagna', dictionary);
+    expect(idea.friend?.kind).toBe('kinkajou');
+    expect(idea.foods).toContain('lasagna');
+    expect(readIdea('a mermaid', dictionary).friend?.kind).toBe('mermaid');
   });
 });
