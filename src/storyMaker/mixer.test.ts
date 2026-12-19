@@ -271,6 +271,22 @@ describe('the Story mixer', () => {
     }
   });
 
+  it('keeps a mystery’s new friend hidden until the discovery on page 7', () => {
+    for (let s = 0; s < 40; s++) {
+      const story = make({ idea: 'a dragon named Sparkle', kind: 'mystery', seed: 1600 + s });
+      for (const age of ageGroups) {
+        for (const level of readingLevels) {
+          const pages = story.story.text[age][level];
+          expect([s, pages.slice(0, 6).join(' ')]).not.toEqual([
+            s,
+            expect.stringContaining('Sparkle'),
+          ]);
+          expect(pages.slice(6).join(' ')).toContain('Sparkle');
+        }
+      }
+    }
+  });
+
   it('tells only calm twists and quirks at bedtime', () => {
     const calm = new Set([
       ...twists.filter((t) => t.calm).map((t) => `twist:${t.id}`),

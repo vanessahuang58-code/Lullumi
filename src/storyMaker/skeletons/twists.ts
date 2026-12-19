@@ -1,8 +1,6 @@
-import type { Line } from '../template';
+import { line as l } from '../template';
 
 import type { Twist } from './types';
-
-const l = (tiny: string, core: string): Line => ({ tiny, core });
 
 /**
  * Twists: the turn on page 7 that changes what everyone thought. `fits` names

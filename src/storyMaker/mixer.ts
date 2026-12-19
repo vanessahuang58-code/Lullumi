@@ -301,11 +301,11 @@ function pickShape(
     recipe.kind === 'mystery' ? recipe.styles.filter((s) => s !== 'clever') : recipe.styles;
   const had = new Set(combos);
   // Skeletons this child has ever had: a fresh one is picked while any are left.
-  const hadSkeletons = new Set(combos.map((combo) => combo.split('|')[0]!));
+  const hadSkeletonIds = new Set(combos.map((combo) => combo.split('|')[0]!));
   const draw = () => {
     const premise = drawPremise(recipe, idea, picker);
     const tone = pickTone(recipe, night, picker.random);
-    const skeleton = drawSkeleton(recipe.kind, night, premise, picker, hadSkeletons);
+    const skeleton = drawSkeleton(recipe.kind, night, premise, picker, hadSkeletonIds);
     return {
       premise,
       tone,
@@ -319,6 +319,12 @@ function pickShape(
   return shape;
 }
 
+const shapeKey = (s: Skeleton) => `shape:${s.shape.id}`;
+const twistKey = (s: Skeleton) => `twist:${s.twist.id}`;
+
+/** Whether a twist's page names the new friend. */
+const namesFriend = (twist: Twist) => twist.lines.some((l) => l.core.includes('{friend}'));
+
 /**
  * A story skeleton for this kind of story and this plot: one whose shape and
  * twist suit the plot's trouble, gentle enough for bedtime at night, that this child has
@@ -330,7 +336,7 @@ function drawSkeleton(
   night: boolean,
   premise: Premise,
   picker: Picker,
-  had: ReadonlySet<string>,
+  hadSkeletonIds: ReadonlySet<string>,
 ): Skeleton {
   // At night, only calm twists and shapes that suit a bedtime story. A mystery's twist
   // comes before its reveal, so it may not name the new friend.
@@ -342,7 +348,7 @@ function drawSkeleton(
   );
   const narrowings: ((s: Skeleton) => boolean)[] = [
     (s) => twistSuits(s.twist, premise.troubles) && shapeSuits(s.shape, premise.troubles),
-    (s) => !had.has(s.id),
+    (s) => !hadSkeletonIds.has(s.id),
     (s) => !picker.isResting(twistKey(s)),
     // Some plots suit only a few shapes, so a shape's rest is let go first.
     (s) => !picker.isResting(shapeKey(s)),
@@ -353,12 +359,6 @@ function drawSkeleton(
   }
   return picker.draw(pool, (s) => `skeleton:${s.id}`);
 }
-
-const shapeKey = (s: Skeleton) => `shape:${s.shape.id}`;
-
-/** Whether a twist's page names the new friend. */
-const namesFriend = (twist: Twist) => twist.lines.some((l) => l.core.includes('{friend}'));
-const twistKey = (s: Skeleton) => `twist:${s.twist.id}`;
 
 /**
  * The ten pages: what each says, and where its extra sentences for older
@@ -387,12 +387,13 @@ function planPages({
   const openings = night ? nightOpenings : dayOpenings;
   const opening = pickToned(openings, tone, picker, `${night ? 'night' : 'day'}:opening`);
   // A mystery keeps its new friend hidden until the reveal, so its quirk belongs to the pal.
-  const [slip, payoff] = parts.quirk.lines.map((l) => (isMystery ? quirkOfPal(l) : l));
+  const ofFriend = (l: Line) => (isMystery ? quirkOfPal(l) : l);
+  const [slip, payoff] = [ofFriend(parts.quirk.lines[0]), ofFriend(parts.quirk.lines[1])];
   return [
     { lines: [opening], extras: ['place', 'smell'] },
     { lines: [premise.trigger], extras: ['sound', 'buddy'] },
     { lines: [premise.grow[0]], extras: ['buddy', 'worry'] },
-    { lines: [premise.grow[1], slip!], extras: ['worry', 'place'] },
+    { lines: [premise.grow[1], slip], extras: ['worry', 'place'] },
     { lines: [shape.pages[0]], extras: ['place', 'smell'] },
     ...(isMystery && premise.reveal
       ? [
@@ -408,7 +409,7 @@ function planPages({
           { lines: twist.lines, extras: ['worry'] },
         ]),
     { lines: parts.solution, extras: ['happy'] },
-    { lines: [shape.pages[2], payoff!], extras: ['food', 'happy'] },
+    { lines: [shape.pages[2], payoff], extras: ['food', 'happy'] },
     { lines: [parts.ending], extras: ['happy'] },
   ];
 }

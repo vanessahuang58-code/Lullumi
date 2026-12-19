@@ -21,13 +21,22 @@ describe('the story skeletons', () => {
     expect(mixerSkeletons.length).toBeGreaterThan(500);
   });
 
-  it('keep a mystery’s new friend hidden: its shape pages before the reveal never name them', () => {
+  it('keep a mystery’s new friend unnamed in the shape pages it reads (page 5 and the close)', () => {
     for (const shape of shapes.filter((s) => s.anyPlot && s.kinds.includes('mystery'))) {
-      // A mystery reads page 5 and the close of its shape; page 6 is its own clever find.
+      // A mystery reads page 5 and the close of its shape; page 6 is its twist instead.
       for (const line of [shape.pages[0], shape.pages[2]]) {
         expect([shape.id, line.core.includes('{friend}')]).toEqual([shape.id, false]);
       }
     }
+  });
+
+  it('use no place details, which some places leave empty', () => {
+    const parts = [
+      ...shapes.flatMap((s) => s.pages),
+      ...twists.flatMap((t) => t.lines),
+      ...quirks.flatMap((q) => q.lines),
+    ];
+    for (const line of parts) expect(`${line.tiny} ${line.core}`).not.toContain('{place.');
   });
 
   it('never name a friend with a possessive, which reads wrong on first meeting', () => {

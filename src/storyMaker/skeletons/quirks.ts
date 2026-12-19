@@ -1,8 +1,6 @@
-import type { Line } from '../template';
+import { line as l } from '../template';
 
 import type { Quirk } from './types';
-
-const l = (tiny: string, core: string): Line => ({ tiny, core });
 
 /**
  * A small flaw of the new friend that ripples through the plot (Vanessa's

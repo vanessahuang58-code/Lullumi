@@ -1,8 +1,6 @@
-import type { Line } from '../template';
+import { line as l } from '../template';
 
 import type { Shape } from './types';
-
-const l = (tiny: string, core: string): Line => ({ tiny, core });
 
 /**
  * Story shapes: the order things happen in, start to finish. `outline` is the
