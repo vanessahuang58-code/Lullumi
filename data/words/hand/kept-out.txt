@@ -45,8 +45,15 @@ pederast pederasty paramour paramours libertine licentious bawdy ribald raunchy 
 # drugs and alcohol
 hashish amphetamine methamphetamine barbiturate codeine opioid mescaline peyote hallucinogen psychedelic inhalant reefer doper pusher moonshine bootleg bootlegger
 boozy barroom bartender bourbon champagne lager ale addict addiction
+addictive brewery breweries distillery distilleries syringe syringes sedative sedatives tranquilizer tranquilizers
+hallucinogenic hallucinogenics psychedelically narcotically moonshiner moonshiners
 # more slurs and insults
 wog wogs mick micks boong pommy octoroon quadroon kafir infidel whitey hick hillbilly loony nutter schizo supremacist
 # more violence and weapons
 firearm firearms bayonet bayonets lethal atrocity atrocities landmine switchblade guillotine strangulation asphyxiate abduct abduction trafficker trafficking
+abductor abductors abductee abductees asphyxiation atrociously
+# death and funerals
 cremate cremation crematorium
+# forms of grown-up words kept out above
+lasciviously lasciviousness licentiously licentiousness salaciously salaciousness lecherously lecherousness lech
+aphrodisiacal castrater cuckoldry debauchee debaucher pederastic pruriently exhibitionistic exhibitionistically curvaceousness
