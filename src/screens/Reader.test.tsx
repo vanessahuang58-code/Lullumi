@@ -10,7 +10,11 @@ import { Reader } from './Reader';
 
 const mockParams: { book?: string } = {};
 
-jest.mock('expo-speech', () => ({ speak: jest.fn(), stop: jest.fn(async () => {}) }));
+jest.mock('expo-speech', () => ({
+  speak: jest.fn(),
+  stop: jest.fn(async () => {}),
+  isSpeakingAsync: jest.fn(async () => false),
+}));
 
 jest.mock('expo-router', () => ({
   ...jest.requireActual<object>('expo-router'),
@@ -236,7 +240,9 @@ describe('Reader', () => {
     const narrator = speak.mock.lastCall?.[1] as { onStopped: () => void };
     fireEvent.click(screen.getAllByRole('button', { name: /^Hear the word / })[0]!);
     act(() => narrator.onStopped());
-    act(() => jest.advanceTimersByTime(5000));
+    await act(async () => {
+      await jest.advanceTimersByTimeAsync(5000);
+    });
     // Still shut, and the narrator starts the page over.
     expect(screen.queryByRole('button', { name: 'Next page' })).toBeNull();
     expect(lastSaid()).toBe(page);

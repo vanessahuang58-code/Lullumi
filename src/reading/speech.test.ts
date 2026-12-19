@@ -2,7 +2,11 @@ import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals
 
 import { say } from './speech';
 
-jest.mock('expo-speech', () => ({ speak: jest.fn(), stop: jest.fn(async () => {}) }));
+jest.mock('expo-speech', () => ({
+  speak: jest.fn(),
+  stop: jest.fn(async () => {}),
+  isSpeakingAsync: jest.fn(async () => false),
+}));
 
 const speak = jest.requireMock<{ speak: jest.Mock }>('expo-speech').speak;
 
@@ -24,6 +28,13 @@ describe('say', () => {
     events().onStopped();
     events().onDone();
     expect(onDone.mock.calls).toEqual([['cut']]);
+  });
+
+  it('counts a failed voice as done, so nothing waits on it', () => {
+    const onDone = jest.fn();
+    say('Hello', { onDone });
+    events().onError();
+    expect(onDone.mock.calls).toEqual([['said']]);
   });
 
   it('counts a silent voice as done once the words had time to be said', () => {

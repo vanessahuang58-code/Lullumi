@@ -42,7 +42,7 @@ import {
   type Sticker,
 } from '@/modes/treasure';
 import { useClock } from '@/modes/useMode';
-import { hush, say } from '@/reading/speech';
+import { hush, isSpeaking, say } from '@/reading/speech';
 import { getWordBank, meetWords, saveWordBank, toggleWord } from '@/reading/wordBank';
 import { Page } from '@/ui/Page';
 
@@ -101,8 +101,12 @@ const nightQuestions: Readonly<Record<ModeSettings['nightInteraction'], number>>
  */
 const heardPauseMs = 5000;
 
-/** When a tapped word cuts the narrator off, it starts the page over after this long. */
-const resumeAfterCutMs = 3000;
+/**
+ * When a tapped word cuts the narrator off, it starts the page over once the
+ * voice is quiet: it checks this often, at most this many times.
+ */
+const quietCheckMs = 1000;
+const quietChecks = 30;
 
 /** Which screen shows: the cover, a step of the book, or goodnight after a bookmark. */
 type Place =
@@ -522,13 +526,21 @@ function Narrator({
       say(text, {
         onDone: (how) => {
           if (!live) return;
-          // A tapped word cut in: read the page again once the word is said.
-          pause =
-            how === 'cut'
-              ? setTimeout(() => live && narrate(), resumeAfterCutMs)
-              : setTimeout(() => live && read(), heardPauseMs);
+          if (how === 'cut') resumeWhenQuiet(0);
+          else pause = setTimeout(() => live && read(), heardPauseMs);
         },
       });
+    // A tapped word cut in: read the page again once the voice is quiet, or
+    // after a while in case the device never says it is.
+    const resumeWhenQuiet = (checks: number) => {
+      pause = setTimeout(() => {
+        void isSpeaking().then((speaking) => {
+          if (!live) return;
+          if (speaking && checks < quietChecks) resumeWhenQuiet(checks + 1);
+          else narrate();
+        });
+      }, quietCheckMs);
+    };
     narrate();
     return () => {
       live = false;
