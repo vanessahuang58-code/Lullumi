@@ -594,7 +594,14 @@ function castStory({ night, premise, place, idea, picker, fits, request }: CastI
     friend,
     thing: named(choose(idea.things, decks.objects, 'thing')),
     toy: named(choose(idea.toys, toys, 'toy')),
-    helper: named(choose(idea.helpers, decks.jobs, 'helper')),
+    // Not the friend's own job: "a firefighter named Sam" has no second firefighter.
+    helper: named(
+      choose(
+        idea.helpers,
+        decks.jobs.filter((job) => job.text !== idea.friend?.kind),
+        'helper',
+      ),
+    ),
     ride: named(choose(idea.rides, rides, 'ride')),
     instrument: named(choose(idea.instruments, instruments, 'instrument')),
     food: choose(idea.foods, decks.foods, 'food'),

@@ -103,10 +103,15 @@ describe('what a child’s idea may bring into a story', () => {
     }
   });
 
-  it('casts a job word as a helper, not also as the friend', () => {
-    const idea = readIdea('a firefighter who loves pancakes', dictionary);
-    expect(idea.friend).toBeUndefined();
-    expect(idea.helpers).toContain('firefighter');
+  it('casts a job word as the friend, and not also as a helper', () => {
+    const idea = readIdea('a firefighter named Sam who loves pancakes', dictionary);
+    expect(idea.friend).toEqual({
+      kind: 'firefighter',
+      ingredient: expect.anything(),
+      name: 'Sam',
+      about: 'who loved pancakes',
+    });
+    expect(idea.helpers).not.toContain('firefighter');
   });
 
   it('still brings in gentle words the lists don’t have', () => {

@@ -329,9 +329,12 @@ export function readIdea(text: string, dictionary: Dictionary): Idea {
   const ofKind = (kind: WordKind) =>
     dictionaryFinds.filter((f) => f.kind === kind).map((f) => f.word);
 
-  // The friend: the first animal or creature from our lists, else an animal or gentle person
-  // the dictionary knows ("a kinkajou", "a mermaid"). Jobs from our lists are helpers instead.
-  const listed = found.find((f) => f.deck === 'animals' || f.deck === 'creatures');
+  // The friend: the first animal or creature from our lists, else someone from our jobs list
+  // ("a firefighter named Sam"), else an animal or gentle person the dictionary knows
+  // ("a kinkajou", "a mermaid"). A job that is the friend is not also a helper.
+  const listed =
+    found.find((f) => f.deck === 'animals' || f.deck === 'creatures') ??
+    found.find((f) => f.deck === 'jobs');
   const fromDictionary = dictionaryFinds.find((f) => f.kind === 'animal' || f.kind === 'person');
   let friend: IdeaFriend | undefined;
   if (listed) {
@@ -372,7 +375,7 @@ export function readIdea(text: string, dictionary: Dictionary): Idea {
     toys: ofDeck('play'),
     rides: ofDeck('travel'),
     instruments: ofDeck('music'),
-    helpers: ofDeck('jobs'),
+    helpers: ofDeck('jobs').filter((job) => job !== listed?.text),
     plants: [...ofDeck('plants'), ...extraPlants],
     ...(place && { place }),
     words,

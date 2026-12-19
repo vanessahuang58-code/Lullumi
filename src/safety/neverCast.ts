@@ -8,7 +8,8 @@
  * This is not the blocked-words list (src/safety/blockedWords.ts), which no
  * story may ever say, nor data/words/hand/kept-out.txt, which keeps words out
  * of the dictionary and the grade word lists altogether: "knife" and "jail"
- * stay readable in books. It applies to words the dictionary finds in an idea.
+ * stay readable in books. It applies to words the dictionary finds in an idea,
+ * and to the name a child gives a friend.
  * Our ingredient lists are checked by hand, so "Tasmanian devil" and "bullet
  * train" stay. Plurals are listed too, since the idea reader may keep a plural
  * as typed.
