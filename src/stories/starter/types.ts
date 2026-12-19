@@ -23,6 +23,7 @@ export const genres = {
   cultures: 'Celebrations Around the World',
   mysteries: 'Little Mysteries',
   learn: 'Learn and Discover',
+  trueWriters: 'True Stories: Writers, Thinkers and Inventors',
   friends: 'Meet the Lullumi Friends',
   fablesKindness: 'Fables: Kindness Comes Back',
   fablesClever: 'Fables: Clever Thinking',
@@ -73,6 +74,16 @@ export interface StarterStory {
   readonly mood: Mood;
   /** The genre shelf of a library story; the first starter stories have none. */
   readonly genre?: Genre;
+  /**
+   * For a true story about the real person a Lullumi friend is named after:
+   * the friend, the person, and the accessory that finishing the book unlocks
+   * for that friend.
+   */
+  readonly namesake?: {
+    readonly friend: string;
+    readonly person: string;
+    readonly unlocks: string;
+  };
   /** For a bonus classic: the public-domain tale it retells, and where it comes from. */
   readonly source?: { readonly tale: string; readonly origin: string };
   /** One line for parents on what happens. */
