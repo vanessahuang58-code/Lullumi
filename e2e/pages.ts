@@ -3,6 +3,7 @@ export const pages = [
   '',
   'welcome',
   'avatar',
+  'tour',
   'library',
   'read',
   'read?book=night-the-stars-fell-down',

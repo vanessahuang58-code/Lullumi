@@ -10,12 +10,11 @@ import {
   Text,
   Tooltip,
 } from '@reactive/silk-native';
-import { Image } from 'expo-image';
 import { Stack as Screen, useRouter } from 'expo-router';
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
-import { paintedPets } from '@/avatar/art';
+import { PaintedFriend } from '@/avatar/PaintedFriend';
 import {
   ageGroupOn,
   birthYears,
@@ -115,7 +114,10 @@ function Setup() {
           />
         ) : null}
         {step === 'handover' ? (
-          <Handover name={name} onGo={() => router.replace('/avatar')} />
+          <Handover
+            name={name}
+            onGo={() => router.replace({ pathname: '/avatar', params: { first: '1' } })}
+          />
         ) : null}
       </Stack>
     </Page>
@@ -124,18 +126,7 @@ function Setup() {
 
 /** Lumi the fox, painted, waving everyone in. */
 function Lumi({ size = 180 }: { readonly size?: number }) {
-  const fox = paintedPets.fox;
-  const w = (fox.w * size) / fox.h;
-  return (
-    <View
-      style={[styles.middle, { width: w, height: size }]}
-      accessibilityRole="image"
-      accessibilityLabel="Lumi the fox"
-    >
-      <Image source={fox.body} style={StyleSheet.absoluteFill} accessible={false} />
-      <Image source={fox.head} style={StyleSheet.absoluteFill} accessible={false} />
-    </View>
-  );
+  return <PaintedFriend pet="fox" label="Lumi the fox" size={size} style={styles.middle} />;
 }
 
 function Who({ onGrownUp, onKid }: { readonly onGrownUp: () => void; readonly onKid: () => void }) {

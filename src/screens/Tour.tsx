@@ -1,0 +1,145 @@
+import { useSuspense } from '@data-client/react';
+import { Button, Card, Heading, Inline, Stack, Text } from '@reactive/silk-native';
+import { Image } from 'expo-image';
+import { Stack as Screen, useRouter } from 'expo-router';
+import { useState } from 'react';
+import { StyleSheet, View } from 'react-native';
+
+import { PaintedFriend } from '@/avatar/PaintedFriend';
+import { getFamilyProfile } from '@/family/profile';
+import { shelfNames } from '@/stories/catalog';
+import { storybook } from '@/theme/palette';
+import { coversFor, guideAt, guideLine, guides, tourSteps, type Guide } from '@/tour/steps';
+import { Loaded } from '@/ui/Loaded';
+import { Page } from '@/ui/Page';
+
+/**
+ * The library tour, after the child makes their character: Lumi by day or
+ * Luna at night shows the child, and the grown-up beside them, each part of
+ * the library, then opens it.
+ */
+export function Tour() {
+  return (
+    <>
+      <Screen.Screen options={{ title: 'Your library tour' }} />
+      <Loaded>
+        <Walk />
+      </Loaded>
+    </>
+  );
+}
+
+function Walk() {
+  const family = useSuspense(getFamilyProfile);
+  const router = useRouter();
+  const [guide] = useState<Guide>(() => guideAt(new Date()));
+  const [at, setAt] = useState(0);
+  const step = tourSteps[at]!;
+  const last = at === tourSteps.length - 1;
+  const night = guide === 'luna';
+  const open = () => router.replace('/library');
+  const covers = coversFor(step);
+
+  return (
+    <Page>
+      <Stack gap="5">
+        <Inline gap="3" justify="between" align="center">
+          <Text role="caption" tone="secondary">
+            Tour · {at + 1} of {tourSteps.length}
+          </Text>
+          <Button variant="ghost" tone="neutral" size="sm" onPress={open}>
+            Skip tour
+          </Button>
+        </Inline>
+
+        <View style={[styles.scene, night && styles.night]}>
+          <PaintedFriend
+            pet={guides[guide].pet}
+            label={`${guides[guide].name}, your guide`}
+            size={150}
+            style={styles.guide}
+          />
+          <View style={styles.bubble}>
+            <Heading level="1" size="sm" style={styles.bubbleTitle}>
+              {step.title}
+            </Heading>
+            <Text role="body" style={styles.bubbleText}>
+              {guideLine(step, family.name, guide)}
+            </Text>
+          </View>
+        </View>
+
+        {covers.length > 0 ? (
+          <Stack gap="2">
+            <Inline gap="3" justify="center" wrap="wrap">
+              {covers.map((story) => (
+                <Image
+                  key={story.id}
+                  source={story.cover}
+                  style={styles.cover}
+                  contentFit="cover"
+                  accessibilityLabel={story.title}
+                />
+              ))}
+            </Inline>
+            <Text role="caption" tone="secondary" style={styles.center}>
+              {step.shelves.map((s) => shelfNames[s]).join(' · ')}
+            </Text>
+          </Stack>
+        ) : null}
+
+        <Card padding="4" radius="lg">
+          <Text role="bodySm" tone="secondary">
+            <Text role="bodySm" style={styles.bold}>
+              For grown-ups:{' '}
+            </Text>
+            {step.grownUps}
+          </Text>
+        </Card>
+
+        <Inline gap="3" justify="center">
+          {at > 0 ? (
+            <Button variant="soft" tone="neutral" size="lg" onPress={() => setAt(at - 1)}>
+              Back
+            </Button>
+          ) : null}
+          <Button tone="accent" size="lg" onPress={last ? open : () => setAt(at + 1)}>
+            {last ? '📚 Let’s read!' : 'Next'}
+          </Button>
+        </Inline>
+      </Stack>
+    </Page>
+  );
+}
+
+const styles = StyleSheet.create({
+  scene: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    alignItems: 'flex-end',
+    justifyContent: 'center',
+    gap: 12,
+    padding: 16,
+    borderRadius: 24,
+    backgroundColor: storybook.tab,
+  },
+  night: { backgroundColor: storybook.sky },
+  guide: { flexShrink: 0 },
+  bubble: {
+    flexBasis: 220,
+    flexGrow: 1,
+    maxWidth: 420,
+    gap: 6,
+    padding: 16,
+    borderRadius: 20,
+    borderBottomLeftRadius: 4,
+    backgroundColor: storybook.paper,
+    borderWidth: 2,
+    borderColor: storybook.edge,
+  },
+  bubbleTitle: { color: storybook.accent, fontSize: 18 },
+  bubbleText: { color: storybook.ink, fontSize: 20, lineHeight: 28 },
+  cover: { width: 96, height: 128, borderRadius: 12 },
+  center: { textAlign: 'center' },
+  bold: { fontWeight: '700' },
+});

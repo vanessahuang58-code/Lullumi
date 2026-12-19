@@ -1,7 +1,7 @@
 import { useController, useSuspense } from '@data-client/react';
 import { a11yState, Pressable, Text } from '@reactive/silk-native';
 import { Image } from 'expo-image';
-import { Stack as Screen, useRouter } from 'expo-router';
+import { Stack as Screen, useLocalSearchParams, useRouter } from 'expo-router';
 import { useRef, useState, type ComponentRef } from 'react';
 import { ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 
@@ -67,6 +67,7 @@ function Builder() {
   const saved = useSuspense(getAvatarLook);
   const ctrl = useController();
   const router = useRouter();
+  const first = useLocalSearchParams<{ first?: string }>().first === '1';
   const [look, setLook] = useState<LookValues>(saved);
   const [page, setPage] = useState<0 | 1>(0);
   const { width, height } = useWindowDimensions();
@@ -78,7 +79,8 @@ function Builder() {
 
   const [save, saving, failed] = useSubmit(async () => {
     await ctrl.fetch(saveAvatarLook, look);
-    router.replace('/');
+    // On the first visit, the library tour comes next.
+    router.replace(first ? '/tour' : '/');
   });
 
   const ribbonWidth = Math.min(width - 32, wide ? 520 : 300);
