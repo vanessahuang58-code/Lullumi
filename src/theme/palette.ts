@@ -41,3 +41,23 @@ export const schemeSurfaces = {
     borderSubtle: '#322d68',
   },
 } as const;
+
+/** Day and Night mode's own colors: the claw machine, stickers, lights-off and the warm filter. */
+export const modeColors = {
+  /** The claw machine's capsules, one per slot. */
+  capsules: ['#f6b94a', '#8f7cf0', '#ff9db5', '#5fc3e4', '#9ee39b'],
+  /** The rail the claw runs along. */
+  clawRail: '#3b3480',
+  /** The claw's string. */
+  clawString: '#c9c0ea',
+  /** An empty place in the sticker book. */
+  stickerSlot: '#c9b48f',
+  /** Lights-off listening: the darkest sky. */
+  lightsOff: '#04051a',
+  /** The sleepy moon in the dark. */
+  moon: '#e0b787',
+  /** The moon's faint glow. */
+  moonGlow: 'rgba(236, 179, 125, 0.25)',
+  /** The extra-warm night light: multiplying by this peach cuts blue to about half. */
+  warmFilter: '#ffc78a',
+} as const;

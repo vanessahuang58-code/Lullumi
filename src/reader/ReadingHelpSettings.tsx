@@ -1,7 +1,8 @@
-import { Card, Heading, Inline, Stack, Switch, Text, Tooltip } from '@reactive/silk-native';
+import { Card, Heading, Inline, Stack } from '@reactive/silk-native';
 import { StyleSheet } from 'react-native';
 
 import type { PassLevel } from '@/reading/match';
+import { InfoTip, SettingSwitch } from '@/ui/InfoTip';
 
 import { Choices } from './Choices';
 import {
@@ -49,31 +50,18 @@ export function ReadingHelpSettings({
           <Heading level="2" size="sm" style={styles.shrink}>
             Reading help for grown-ups
           </Heading>
-          <Tooltip.Root>
-            <Tooltip.Trigger
-              accessible
-              accessibilityRole="button"
-              accessibilityLabel="About listening"
-            >
-              <Text role="body" tone="secondary">
-                ⓘ
-              </Text>
-            </Tooltip.Trigger>
-            <Tooltip.Content>
-              <Text role="bodySm" style={styles.tip}>
-                Lullumi listens only where this device can hear on its own, so your child’s voice
-                never leaves it. Elsewhere, tap “We read it!” once your child has read. “Skip for
-                now” is always there.
-              </Text>
-            </Tooltip.Content>
-          </Tooltip.Root>
+          <InfoTip label="About listening">
+            Lullumi listens only where this device can hear on its own, so your child’s voice never
+            leaves it. Elsewhere, tap “We read it!” once your child has read. “Skip for now” is
+            always there.
+          </InfoTip>
         </Inline>
-        <Toggle
+        <SettingSwitch
           label="👆 Tap a word to hear it and learn it"
           checked={settings.wordHelp}
           onChange={(wordHelp) => onChange({ ...settings, wordHelp })}
         />
-        <Toggle
+        <SettingSwitch
           label="┈ Dotted line under new words"
           checked={settings.markNewWords}
           disabled={!settings.wordHelp}
@@ -99,7 +87,7 @@ export function ReadingHelpSettings({
               value={settings.passLevel}
               onChange={(passLevel) => onChange({ ...settings, passLevel })}
             />
-            <Toggle
+            <SettingSwitch
               label="🌙 Also at bedtime"
               checked={settings.readAloudAtBedtime}
               onChange={(readAloudAtBedtime) => onChange({ ...settings, readAloudAtBedtime })}
@@ -111,33 +99,6 @@ export function ReadingHelpSettings({
   );
 }
 
-function Toggle({
-  label,
-  checked,
-  disabled = false,
-  onChange,
-}: {
-  readonly label: string;
-  readonly checked: boolean;
-  readonly disabled?: boolean;
-  readonly onChange: (checked: boolean) => void;
-}) {
-  return (
-    <Inline justify="between" align="center" gap="3" wrap="nowrap">
-      <Text role="label" style={styles.shrink}>
-        {label}
-      </Text>
-      <Switch
-        checked={checked}
-        disabled={disabled}
-        accessibilityLabel={label}
-        onCheckedChange={onChange}
-      />
-    </Inline>
-  );
-}
-
 const styles = StyleSheet.create({
   shrink: { flexShrink: 1 },
-  tip: { maxWidth: 280 },
 });

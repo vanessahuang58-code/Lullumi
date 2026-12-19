@@ -2,9 +2,10 @@
 export const pages = [
   '',
   'library',
+  'grownups',
   'read',
   'read?book=night-the-stars-fell-down',
-  'read?book=night-bakery',
   'words',
+  'read?book=night-bakery',
   '+not-found',
 ] as const;

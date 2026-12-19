@@ -5,6 +5,7 @@ import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import hero from '@/assets/brand/home/hero.webp';
+import { HomeMode } from '@/modes/HomeMode';
 import { Bookshelf } from '@/stories/Bookshelf';
 import { moodList, moods, stories, type Mood } from '@/stories/catalog';
 import { brand } from '@/theme/palette';
@@ -38,6 +39,8 @@ export function Home() {
             </Text>
           </View>
         </View>
+
+        <HomeMode />
 
         <Inline gap="3" justify="center" wrap="wrap">
           <ComingSoon what="The story maker">

@@ -3,15 +3,15 @@ import { Stack } from 'expo-router';
 import { StyleSheet } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
-import { ThemeRoot } from '@/theme/ThemeRoot';
+import { ModeRoot } from '@/modes/ModeRoot';
 
 export default function RootLayout() {
   return (
     <DataProvider>
       <GestureHandlerRootView style={styles.root}>
-        <ThemeRoot>
+        <ModeRoot>
           <Stack screenOptions={{ headerShown: false }} />
-        </ThemeRoot>
+        </ModeRoot>
       </GestureHandlerRootView>
     </DataProvider>
   );
