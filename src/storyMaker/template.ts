@@ -24,6 +24,12 @@ export interface Mention {
   readonly later: string;
   /** The word for what it is, without "a" or "the": "narwhal", "golden key". */
   readonly kind: string;
+  /**
+   * True when it is one item that reads as many ("mittens", "building
+   * blocks"), so it takes "were" and "are". Set only for our own list words:
+   * a child's "lens" or "tennis" is not guessed at.
+   */
+  readonly many?: boolean;
 }
 
 /** A place, said as where the story is ("at a coral reef"), and what is there. */
@@ -95,16 +101,6 @@ export function withArticle(words: string): string {
 
 /** List things that end in "s" yet are one thing. */
 const oneThingInS = new Set(['atlas', 'thermos']);
-
-/**
- * A thing from our hand-checked lists, first time it is met: "a kite", or
- * just "magnetic tiles" and "maracas" for things that come many at once. "Jar
- * of fireflies" is one jar. Words from the child's idea use withArticle, since
- * only our lists are checked this way.
- */
-export function aListThing(text: string): string {
-  return readsAsMany(text) ? text : withArticle(text);
-}
 
 /** Whether a list thing is many at once ("maracas"), by its head word: "jar of fireflies" is one jar. */
 export function readsAsMany(text: string): boolean {
@@ -200,8 +196,8 @@ function slotValue(
       return `${mention.later}’s`;
     }
     // "The mittens were back", "the kite was back".
-    if (field === 'was') return readsAsMany(mention.kind) ? 'were' : 'was';
-    if (field === 'is') return readsAsMany(mention.kind) ? 'are' : 'is';
+    if (field === 'was') return mention.many ? 'were' : 'was';
+    if (field === 'is') return mention.many ? 'are' : 'is';
     if (field) throw new Error(`Unknown slot {${slot}.${field}}`);
     return said.use(slot, mention);
   }

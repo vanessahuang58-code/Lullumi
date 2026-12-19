@@ -46,7 +46,7 @@ import {
   type Toned,
 } from './recipes';
 import {
-  aListThing,
+  readsAsMany,
   fill,
   Mentions,
   withArticle,
@@ -566,11 +566,10 @@ function castStory({ night, premise, place, idea, picker, fits, request }: CastI
     );
     return item.text;
   };
-  const named = (text: string): Mention => ({
-    first: listedThings().has(text.toLowerCase()) ? aListThing(text) : withArticle(text),
-    later: `the ${text}`,
-    kind: text,
-  });
+  const named = (text: string): Mention => {
+    const many = listedThings().has(text.toLowerCase()) && readsAsMany(text);
+    return { first: many ? text : withArticle(text), later: `the ${text}`, kind: text, many };
+  };
 
   const friend = castFriend(place, idea, picker, fits);
   const toys = group('play', 'Classic toys');

@@ -41,8 +41,12 @@ import { stretchedGrade } from '@/words/grades';
 
 const gettingReady = 'Getting the story mixer ready…';
 
-/** How long the child pauses before the word they were typing counts as finished. */
-const finishedTypingMs = 600;
+/**
+ * How long the child pauses before the word they were typing counts as
+ * finished. Long enough for slow, one-finger typing ("ass" on the way to
+ * "assemble"), short enough that a blocked word does not linger.
+ */
+const finishedTypingMs = 1500;
 
 /**
  * The Story mixer: the family types an idea and picks a kind of story, and a

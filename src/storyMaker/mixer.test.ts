@@ -128,6 +128,31 @@ describe('the Story mixer', () => {
     expect(saidMany).toBeGreaterThan(0);
   });
 
+  it('says a list thing like mittens as many, and a child’s own "lens" as one', () => {
+    const said = { mittens: 0, lens: 0 };
+    for (const kind of ['silly', 'mystery', 'teamwork'] as const) {
+      for (let s = 0; s < 40; s++) {
+        for (const thing of ['mittens', 'lens'] as const) {
+          const story = make({
+            idea: `a bunny who finds ${thing === 'lens' ? 'a lens' : 'mittens'}`,
+            kind,
+            seed: 1400 + s,
+          });
+          const text = storyText(story.story).join(' ');
+          if (thing === 'mittens') {
+            if (/the mittens (were|are)\b/i.test(text)) said.mittens++;
+            expect(text.match(/the mittens (was|is)\b/i)).toBeNull();
+          } else {
+            if (/the lens (was|is)\b/i.test(text)) said.lens++;
+            expect(text.match(/the lens (were|are)\b/i)).toBeNull();
+          }
+        }
+      }
+    }
+    expect(said.mittens).toBeGreaterThan(0);
+    expect(said.lens).toBeGreaterThan(0);
+  });
+
   it('says it heard only words the story uses, as whole words', () => {
     for (let s = 0; s < 20; s++) {
       const story = make({ idea: 'a bunny and an ant with a kite and a drum', seed: 900 + s });
