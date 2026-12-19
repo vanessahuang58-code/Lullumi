@@ -18,11 +18,11 @@ import { StyleSheet, View } from 'react-native';
 import { PaintedFriend } from '@/avatar/PaintedFriend';
 import {
   ageGroupOn,
+  agreedToPromise,
   birthYears,
   getFamilyProfile,
   goalList,
   goals,
-  agreedToPromise,
   months,
   saveFamilyProfile,
   withConsent,
@@ -278,7 +278,7 @@ const promises = [
   {
     icon: '📱',
     text: 'Your child’s name, birth month and character stay on this device.',
-    more: 'We don’t send them to us. Removing Lullumi from this device removes them too.',
+    more: 'We don’t send them to us, so clearing Lullumi’s data on this device deletes them for good.',
   },
   {
     icon: '🚫',
@@ -288,12 +288,12 @@ const promises = [
   {
     icon: '✉️',
     text: 'Any updates go only to you.',
-    more: 'If you choose reading notes or safety alerts, they go only to your email or phone, and you can turn them off any time.',
+    more: 'Reading notes and safety alerts, once you choose them, go only to your email or phone, and you can turn them off any time.',
   },
   {
     icon: '🗝️',
     text: 'You’re in charge.',
-    more: 'Change your child’s details any time, or remove Lullumi to delete everything and take back this OK.',
+    more: 'Take back this OK any time: clearing Lullumi’s data on this device deletes everything we kept.',
   },
 ] as const;
 

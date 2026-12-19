@@ -138,9 +138,15 @@ describe('consent to the privacy promise', () => {
     expect(needsSetup({ done: true, consentVersion: promiseVersion })).toBe(false);
   });
 
-  it('drops a consent time that is not a date', () => {
+  it('drops a consent without a real time or version', () => {
     expect(
-      FamilyProfile.process({ consentedAt: 'soon', consentVersion: 3 as unknown as string }),
+      FamilyProfile.process({ consentedAt: 'soon', consentVersion: promiseVersion }),
+    ).toMatchObject({ consentedAt: '', consentVersion: '' });
+    expect(
+      FamilyProfile.process({
+        consentedAt: '2026-12-19T20:00:00.000Z',
+        consentVersion: 3 as unknown as string,
+      }),
     ).toMatchObject({ consentedAt: '', consentVersion: '' });
   });
 });

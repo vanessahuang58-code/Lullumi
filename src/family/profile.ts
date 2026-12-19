@@ -97,17 +97,20 @@ export class FamilyProfile extends Entity {
   static override process(input: Partial<FamilyProfile>): Partial<FamilyProfile> {
     const month =
       Number.isInteger(input.birthMonth) && input.birthMonth! >= 1 && input.birthMonth! <= 12;
+    const consented =
+      typeof input.consentedAt === 'string' &&
+      typeof input.consentVersion === 'string' &&
+      !Number.isNaN(Date.parse(input.consentedAt));
     return {
       id: 'family',
       name: typeof input.name === 'string' ? input.name : '',
       birthMonth: month ? input.birthMonth : 0,
       birthYear: Number.isInteger(input.birthYear) ? input.birthYear : 0,
       goals: Array.isArray(input.goals) ? input.goals.filter((g) => Object.hasOwn(goals, g)) : [],
-      consentedAt:
-        typeof input.consentedAt === 'string' && !Number.isNaN(Date.parse(input.consentedAt))
-          ? input.consentedAt
-          : '',
-      consentVersion: typeof input.consentVersion === 'string' ? input.consentVersion : '',
+      // A consent without a real time is no consent: drop both, so setup asks again.
+      ...(consented
+        ? { consentedAt: input.consentedAt, consentVersion: input.consentVersion }
+        : { consentedAt: '', consentVersion: '' }),
       done: input.done === true,
     };
   }
@@ -135,8 +138,7 @@ export function withConsent<T extends FamilyValues>(family: T, now: Date): T {
 
 /**
  * Whether the welcome steps still need the grown-up: setup was never
- * finished, or the privacy promise changed (or came after they finished)
- * and they haven't agreed to this version.
+ * finished, or they haven't agreed to the current version of the promise.
  */
 export function needsSetup(family: Pick<FamilyProfile, 'done' | 'consentVersion'>): boolean {
   return !family.done || !agreedToPromise(family);
