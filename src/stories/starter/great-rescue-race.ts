@@ -19,7 +19,7 @@ const step1: PageTexts = [
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
   'The Rescue Race is in one week! Turbo the rabbit says, “I’ll win easy.”',
-  '{name} wants to try. Coach Storm helps {name} practice every day.',
+  '{name} wants to try. Coach Luna helps {name} practice every day.',
   'Turbo doesn’t practice. He naps in the sun and laughs.',
   'Race day! Turbo zooms ahead on his jet boots. Whoosh!',
   'First, the wobbly bridge. {name} goes slow and steady.',
@@ -35,15 +35,15 @@ const step2: PageTexts = [
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
 const step3: PageTexts = [
   'A big poster goes up in Star City: THE RESCUE RACE, ONE WEEK! Turbo the rabbit puffs out his chest. “I’ll win easy. I don’t need to practice.”',
-  '{name} wants to try too. Coach Storm the wolf says, “Then let’s practice, every single day.” So they do, even in the rain.',
+  '{name} wants to try too. Coach Luna the wolf pup says, “Then let’s practice, every single day.” So they do, even in the rain.',
   'Turbo doesn’t practice at all. He naps in the sun and laughs. “Practice is for slowpokes!”',
   'Race day! Bang goes the starter. Turbo zooms ahead on his jet boots. Whoosh! He’s a long way in front.',
   'First, the wobbly bridge. Turbo zooms over it. {name} remembers practice and goes slow and steady, wobble, wobble, across.',
   'Next, the tall ladder to rescue a toy kitten. Turbo’s jet boots sputter. He forgot to charge them! He has never climbed before. {name} climbs up fast.',
   'Last, the puzzle door. Turbo bangs on it. {name} stays calm, thinks hard, and finds the answer. Click!',
-  '{name} crosses the finish line first! The whole crowd cheers, and Coach Storm does a happy howl.',
+  '{name} crosses the finish line first! The whole crowd cheers, and Coach Luna does a happy howl.',
   'But Turbo stomps his foot. “Not fair! My boots ran out!” And he walks off all by himself.',
-  '{name} runs after him. “Turbo, you were really fast. Do you want to practice with us? Coach Storm is the best.”',
+  '{name} runs after him. “Turbo, you were really fast. Do you want to practice with us? Coach Luna is the best.”',
   'Turbo looks at his feet. “I’m sorry I was a bad sport,” he says. “Well done, {name}. You worked really hard.” They shake hands.',
   'The next morning, Turbo is the first one at practice. And next year, Turbo and {name} run the Rescue Race as a team.',
 ];
@@ -51,15 +51,15 @@ const step3: PageTexts = [
 /** Ages 4-5 challenging, ages 6-7 harder and ages 8-9 simple. */
 const step4: PageTexts = [
   'A big poster goes up in Star City: THE RESCUE RACE, ONE WEEK FROM TODAY! Turbo the rabbit, who has jet boots and very fast feet, puffs out his chest. “I’ll win easy. I don’t need to practice.”',
-  '{name} wants to try too. Coach Storm the wolf says, “Then let’s practice, every single day.” So they do. {name} falls off the balance beam and gets back on. {name} practices in the rain, and in the wind.',
+  '{name} wants to try too. Coach Luna the wolf pup says, “Then let’s practice, every single day.” So they do. {name} falls off the balance beam and gets back on. {name} practices in the rain, and in the wind.',
   'Turbo doesn’t practice at all. He naps in the sun with his paws behind his head and laughs. “Practice is for slowpokes!”',
   'Race day! BANG goes the starter. Turbo zooms ahead on his jet boots. Whoosh! In two seconds, he’s a long, long way in front.',
   'First obstacle: the wobbly bridge. Turbo zooms over it. {name} remembers practice and goes slow and steady, arms out wide, wobble, wobble, across, without falling once.',
   'Next obstacle: climb the tall ladder and rescue a toy kitten. Turbo’s jet boots sputter and stop. He forgot to charge them! And he has never climbed a ladder before. {name} climbs up, quick and sure, and saves the kitten.',
   'Last obstacle: the puzzle door, which only opens if you fit the shapes in the right order. Turbo bangs on it. {name} stays calm, thinks hard, and finds the answer. Click!',
-  '{name} crosses the finish line first! The whole crowd cheers, Lumi jumps up and down, and Coach Storm does a long, happy howl.',
+  '{name} crosses the finish line first! The whole crowd cheers, Lumi jumps up and down, and Coach Luna does a long, happy howl.',
   'But Turbo stomps his foot so hard that dust flies up. “Not fair! My boots ran out!” And he walks off all by himself, with his ears drooping.',
-  '{name} doesn’t show off or say “I told you so.” Instead, {name} runs after him. “Turbo, you were really fast. Do you want to practice with us? Coach Storm is the best.”',
+  '{name} doesn’t show off or say “I told you so.” Instead, {name} runs after him. “Turbo, you were really fast. Do you want to practice with us? Coach Luna is the best.”',
   'Turbo looks at his feet for a long time. “I’m sorry I was a bad sport,” he says quietly. “Well done, {name}. You worked really hard, and you deserved to win.” And they shake hands.',
   'The very next morning, Turbo is the first one at practice, boots fully charged. And next year, Turbo and {name} run the Rescue Race together, as a team, and have the best time ever.',
 ];
@@ -67,15 +67,15 @@ const step4: PageTexts = [
 /** Ages 6-7 challenging and ages 8-9 harder. */
 const step5: PageTexts = [
   'A big poster goes up in Star City: THE RESCUE RACE, ONE WEEK FROM TODAY! Turbo the rabbit, who has jet boots and very fast feet, puffs out his chest. “I’ll win easy. I don’t even need to practice.”',
-  '{name} wants to try too. Coach Storm the wolf says, “Then let’s practice, every single day.” So they do. {name} falls off the balance beam and gets right back on. {name} practices in the rain, and in the wind, and when it’s boring too.',
+  '{name} wants to try too. Coach Luna the wolf pup says, “Then let’s practice, every single day.” So they do. {name} falls off the balance beam and gets right back on. {name} practices in the rain, and in the wind, and when it’s boring too.',
   'Turbo doesn’t practice at all. He naps in the sun with his paws behind his head and laughs at them. “Practice is for slowpokes!”',
   'Race day! BANG goes the starter. Turbo zooms ahead on his jet boots. Whoosh! In two seconds, he’s a long, long way in front, waving back at everyone.',
   'First obstacle: the wobbly bridge. Turbo zooms over it. {name} remembers practice and goes slow and steady, arms out wide, wobble, wobble, all the way across, without falling once.',
   'Next obstacle: climb the tall ladder and rescue a toy kitten. Turbo’s jet boots sputter and stop. He forgot to charge them! And he has never climbed a ladder before. {name} climbs up, quick and sure, and saves the kitten.',
   'Last obstacle: the puzzle door, which only opens if you fit the shapes in the right order. Turbo bangs on it and gets cross. {name} stays calm, thinks hard, and finds the answer. Click!',
-  '{name} crosses the finish line first! The whole crowd cheers, Lumi jumps up and down, and Coach Storm does a long, happy howl that echoes all over Star City.',
+  '{name} crosses the finish line first! The whole crowd cheers, Lumi jumps up and down, and Coach Luna does a long, happy howl that echoes all over Star City.',
   'But Turbo stomps his foot so hard that dust flies up. “Not fair! My boots ran out!” And he walks off all by himself, with his long ears drooping.',
-  '{name} doesn’t show off or say “I told you so.” Instead, {name} runs after him. “Turbo, you were really, really fast. Do you want to practice with us? Coach Storm is the best.”',
+  '{name} doesn’t show off or say “I told you so.” Instead, {name} runs after him. “Turbo, you were really, really fast. Do you want to practice with us? Coach Luna is the best.”',
   'Turbo looks at his feet for a long time. “I’m sorry I was a bad sport,” he says quietly. “Well done, {name}. You worked really hard, and you deserved to win.” And they shake hands, then hug.',
   'The very next morning, Turbo is the first one at practice, boots fully charged. And next year, Turbo and {name} run the Rescue Race together, as a team, and have the best time ever.',
 ];
@@ -83,15 +83,15 @@ const step5: PageTexts = [
 /** Ages 8-9 at the most challenging level. */
 const step6: PageTexts = [
   'A big poster goes up in Star City: THE RESCUE RACE, ONE WEEK FROM TODAY! Turbo the rabbit, who has shiny jet boots and very fast feet, puffs out his chest. “I’ll win easy. I don’t even need to practice.”',
-  '{name} wants to try too. Coach Storm the wolf says, “Then let’s practice, every single day.” So they do. {name} falls off the balance beam and gets right back on. {name} practices in the rain, and in the wind, and even when it’s boring.',
+  '{name} wants to try too. Coach Luna the wolf pup says, “Then let’s practice, every single day.” So they do. {name} falls off the balance beam and gets right back on. {name} practices in the rain, and in the wind, and even when it’s boring.',
   'Turbo doesn’t practice at all. He naps in the sun with his paws behind his head and laughs at them from his deckchair. “Practice is for slowpokes!”',
   'Race day! BANG goes the starter. Turbo zooms ahead on his jet boots. Whoosh! In two seconds, he’s a long, long way in front, waving back at everyone over his shoulder.',
   'First obstacle: the wobbly bridge. Turbo zooms straight over it. {name} remembers practice and goes slow and steady, arms out wide, wobble, wobble, all the way across, without falling once.',
   'Next obstacle: climb the tall ladder and rescue a toy kitten from the top. Turbo’s jet boots sputter, cough and stop. He forgot to charge them! And he has never climbed a ladder before. {name} climbs up, quick and sure, and saves the kitten.',
   'Last obstacle: the puzzle door, which only opens if you fit the shapes in exactly the right order. Turbo bangs on it and gets cross. {name} stays calm, thinks hard, and finds the answer. Click!',
-  '{name} crosses the finish line first! The whole crowd cheers, Lumi jumps up and down, and Coach Storm does a long, happy howl that echoes all over Star City.',
+  '{name} crosses the finish line first! The whole crowd cheers, Lumi jumps up and down, and Coach Luna does a long, happy howl that echoes all over Star City.',
   'But Turbo stomps his foot so hard that dust flies up in a cloud. “Not fair! My boots ran out!” And he walks off all by himself, with his long ears drooping.',
-  '{name} doesn’t show off or say “I told you so.” Instead, {name} runs after him. “Turbo, you were really, really fast. Do you want to practice with us? Coach Storm is the best coach in the galaxy.”',
+  '{name} doesn’t show off or say “I told you so.” Instead, {name} runs after him. “Turbo, you were really, really fast. Do you want to practice with us? Coach Luna is the best coach in the galaxy.”',
   'Turbo looks at his feet for a long time. “I’m sorry I was a bad sport,” he says quietly. “Well done, {name}. You worked really hard, and you deserved to win.” And they shake hands, and then they hug.',
   'The very next morning, Turbo is the first one at practice, boots fully charged and a water bottle ready. And next year, Turbo and {name} run the Rescue Race together, as a team, and have the best time ever.',
 ];
@@ -105,16 +105,16 @@ export default {
     'Speedy Turbo says practice is for slowpokes, but {name} trains every day for the Rescue Race, and learns how to be a kind winner too.',
   lesson: 'Hard work pays off; win kindly, lose bravely, and always offer a hand to your rival.',
   artStyle:
-    'Bright, bold galaxy comic-book picture art in glowing gouache: a Star City obstacle course under a purple sky with a wobbly bridge, a tall ladder with a toy kitten, a colorful shape-puzzle door and a finish line with bunting, a cheering crowd, motion lines and sparkles, energetic and joyful. Turbo is a white rabbit with shiny jet boots. Storm is a calm silver wolf with a coach’s whistle; Lumi a small orange fox with a softly glowing tail. The child wears a hero cape and sneakers.',
+    'Bright, bold galaxy comic-book picture art in glowing gouache: a Star City obstacle course under a purple sky with a wobbly bridge, a tall ladder with a toy kitten, a colorful shape-puzzle door and a finish line with bunting, a cheering crowd, motion lines and sparkles, energetic and joyful. Turbo is a white rabbit with shiny jet boots. Luna is a small grey wolf pup with a glowing gold star on her head, with a coach’s whistle; Lumi a small orange fox with a softly glowing tail. The child wears a hero cape and sneakers.',
   scenes: [
     'A RESCUE RACE poster in Star City; Turbo the rabbit in jet boots puffing out his chest.',
-    'The child practicing on a balance beam in the rain with Coach Storm and her whistle.',
+    'The child practicing on a balance beam in the rain with Coach Luna and her whistle.',
     'Turbo napping in a deckchair in the sun, laughing.',
     'The starting line; Turbo zooming ahead in a whoosh of jet smoke.',
     'The child crossing a wobbly bridge with arms out, slow and steady.',
     'Turbo’s jet boots sputtering at the bottom of a tall ladder; the child climbing to rescue a toy kitten.',
     'The child calmly fitting shapes into a puzzle door; Turbo banging on it.',
-    'The child crossing the finish line; the crowd cheering; Storm howling happily; Lumi jumping.',
+    'The child crossing the finish line; the crowd cheering; Luna howling happily; Lumi jumping.',
     'Turbo stomping off with drooping ears.',
     'The child running after Turbo, holding out a hand.',
     'Turbo saying sorry; the two shaking hands.',
@@ -145,7 +145,7 @@ export default {
     },
     {
       afterPage: 8,
-      ask: 'How should {name} celebrate: a happy victory dance, or a big thank-you hug for Coach Storm?',
+      ask: 'How should {name} celebrate: a happy victory dance, or a big thank-you hug for Coach Luna?',
       options: [
         {
           icon: '💃',
@@ -154,8 +154,8 @@ export default {
         },
         {
           icon: '🤗',
-          label: 'Hug Coach Storm',
-          line: '{name} gives Coach Storm a big thank-you hug. “We did it together!”',
+          label: 'Hug Coach Luna',
+          line: '{name} gives Coach Luna a big thank-you hug. “We did it together!”',
         },
       ],
     },

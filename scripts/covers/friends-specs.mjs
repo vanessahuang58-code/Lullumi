@@ -7,31 +7,24 @@ import { S, kid } from './shorthands.mjs';
 /** The friends' looks, so every cover draws a companion the same way. */
 const look = {
   lumi: { kind: 'fox' },
-  luna: {
-    kind: 'pup',
-    color: '#c9b8f2',
-    belly: '#f4efff',
-    extras: ['scarf'],
-    scarfColor: '#ffd36a',
-  },
+  luna: { kind: 'wolf', color: '#9ea3b0', belly: '#eef0f4', extras: ['headstar'] },
   dream: { kind: 'bunny' },
   yutu: { kind: 'moonrabbit' },
   nova: { kind: 'cat', color: '#9aa3c9', belly: '#e6e9f6' },
-  storm: { kind: 'wolf' },
   barnaby: { kind: 'bear', hat: 'nightcap' },
   cheddar: { kind: 'mouse', color: '#d8b98a', belly: '#fff1dc' },
   grandma: { kind: 'mouse', color: '#c4c0cc', belly: '#f4f0f6', extras: ['glasses'] },
   mochi: { kind: 'bear', color: '#f4f1ea', belly: '#ffffff', mask: '#2a2a33' },
   moth: { kind: 'moth' },
   pip: { kind: 'penguin' },
-  pebble: { kind: 'otter' },
+  homer: { kind: 'otter' },
   bramble: { kind: 'hedgehog' },
   gumdrop: { kind: 'bear', color: '#a7a9ad', belly: '#e8e8ec' },
   hazel: { kind: 'owl' },
-  mossy: { kind: 'turtle' },
+  mimi: { kind: 'turtle' },
   maple: { kind: 'redpanda' },
   rory: { kind: 'lion' },
-  liberty: { kind: 'bird', color: '#6b4a2e', belly: '#f2efe6' },
+  merlin: { kind: 'bird', color: '#6b4a2e', belly: '#f2efe6', hat: 'wizard' },
   lotti: { kind: 'frog', color: '#f5a8c4', belly: '#ffe0ec', extras: [] },
   lulu: { kind: 'firefly' },
   tiny: { kind: 'dino', color: '#7fb08a' },
@@ -157,11 +150,11 @@ export const friendsSpecs = {
     ],
     props: ['lanterns', 'stars'],
   },
-  'storm-is-not-scared-of-thunder': {
+  'luna-is-not-scared-of-thunder': {
     sky: 'night',
     ground: 'forest',
     subjects: [
-      friend('storm', 300, 470, 1.0, { mouth: 'o' }),
+      friend('luna', 300, 470, 1.0, { mouth: 'o' }),
       friend('bramble', 480, 630, 0.42),
       kid(115, 620, 0.46, { pajamas: true, pose: 'hug' }),
     ],
@@ -171,7 +164,7 @@ export const friendsSpecs = {
     sky: 'day',
     ground: 'snow',
     subjects: [
-      friend('storm', 250, 480, 0.95, { mouth: 'open' }),
+      friend('luna', 250, 480, 0.95, { mouth: 'open' }),
       friend('grandpa', 450, 470, 0.85),
       kid(110, 625, 0.45, { hat: 'beanie', pose: 'wave' }),
     ],
@@ -217,20 +210,20 @@ export const friendsSpecs = {
     ground: 'seabed',
     subjects: [
       friend('lotti', 300, 460, 1.05, { mouth: 'smile' }),
-      friend('pebble', 480, 610, 0.45),
+      friend('homer', 480, 610, 0.45),
       kid(110, 615, 0.48, { pose: 'point' }),
     ],
     props: ['bubbles'],
   },
-  'liberty-is-in-charge': {
+  'merlin-is-in-charge': {
     sky: 'sunny',
     ground: 'meadow',
     sun: [490, 100, 36],
     subjects: [
-      friend('liberty', 290, 420, 1.0, { float: true }),
+      friend('merlin', 290, 420, 1.0, { float: true }),
       S('kite', 470, 220, 0.5, { r: 12 }),
       kid(110, 620, 0.48, { pose: 'up' }),
-      friend('mossy', 480, 640, 0.4),
+      friend('mimi', 480, 640, 0.4),
     ],
     props: ['sparkles'],
   },
@@ -255,11 +248,11 @@ export const friendsSpecs = {
     ],
     props: ['lanterns', 'stars'],
   },
-  'pebble-has-ten-ideas': {
+  'homer-has-ten-ideas': {
     sky: 'day',
     ground: 'beach',
     subjects: [
-      friend('pebble', 300, 460, 1.0, { mouth: 'open' }),
+      friend('homer', 300, 460, 1.0, { mouth: 'open' }),
       friend('pip', 480, 630, 0.42),
       kid(110, 620, 0.48, { pose: 'up' }),
     ],
@@ -293,12 +286,12 @@ export const friendsSpecs = {
     subjects: [friend('mochi', 300, 480, 1.05), kid(110, 625, 0.45, { pajamas: true })],
     props: ['lanterns', 'fireflies'],
   },
-  'mossy-takes-the-long-way': {
+  'mimi-takes-the-long-way': {
     sky: 'night',
     ground: 'garden',
     moon: [460, 130, 48],
     subjects: [
-      friend('mossy', 300, 500, 1.05),
+      friend('mimi', 300, 500, 1.05),
       S('snail', 400, 455, 0.26),
       kid(110, 620, 0.46, { pajamas: true, pose: 'wave' }),
     ],

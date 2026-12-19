@@ -18,7 +18,7 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Mudbuster is the biggest monster truck in town. {name} and Storm help keep him shiny.',
+  'Mudbuster is the biggest monster truck in town. {name} and Luna help keep him shiny.',
   'A poster says: THE GREAT MUDDY RACE! Mudbuster gulps. “Mud? I have never touched mud!”',
   'On race day, Mudbuster wears rain boots on all four wheels. He holds an umbrella, too.',
   'Ready, set, go! The other trucks splash through the mud. Mudbuster tiptoes around it.',
@@ -34,7 +34,7 @@ const step2: PageTexts = [
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
 const step3: PageTexts = [
-  'Mudbuster is the biggest monster truck in town, with giant wheels and shiny blue paint. {name} and Storm the wolf help polish him every day.',
+  'Mudbuster is the biggest monster truck in town, with giant wheels and shiny blue paint. {name} and Luna the wolf pup help polish him every day.',
   'One day, a poster goes up: THE GREAT MUDDY RACE, THIS SATURDAY! Mudbuster gulps. “Mud? But I have never touched mud! What if it’s sticky?”',
   'On race day, Mudbuster has a plan. He wears rain boots on all four giant wheels, and he holds an umbrella with his antenna.',
   'Ready, set, GO! The other trucks splash right through the mud. But Mudbuster tiptoes around every single puddle. Tip, tip, tip.',
@@ -50,7 +50,7 @@ const step3: PageTexts = [
 
 /** Ages 4-5 challenging, ages 6-7 harder and ages 8-9 simple. */
 const step4: PageTexts = [
-  'Mudbuster is the biggest monster truck in town, with giant bouncy wheels and shiny blue paint. {name} and Storm the wolf are his pit crew, and they help polish him three times a day.',
+  'Mudbuster is the biggest monster truck in town, with giant bouncy wheels and shiny blue paint. {name} and Luna the wolf pup are his pit crew, and they help polish him three times a day.',
   'One morning, a poster goes up: THE GREAT MUDDY RACE, THIS SATURDAY! ALL MONSTER TRUCKS WELCOME! Mudbuster gulps. “Mud? But I have never touched mud! What if it’s sticky? What if it’s icky?”',
   'On race day, Mudbuster has a plan. He wears bright yellow rain boots on all four giant wheels, and he holds a polka-dot umbrella with his antenna. “Now the mud can’t get me!”',
   'Ready, set, GO! The other trucks splash right through the mud, vroom, splat! But Mudbuster tiptoes carefully around every single puddle. Tip, tip, tip, tip.',
@@ -66,7 +66,7 @@ const step4: PageTexts = [
 
 /** Ages 6-7 challenging and ages 8-9 harder. */
 const step5: PageTexts = [
-  'Mudbuster is the biggest monster truck in town, with giant bouncy wheels and shiny blue paint that sparkles in the sun. {name} and Storm the wolf are his pit crew, and they help polish him three times a day.',
+  'Mudbuster is the biggest monster truck in town, with giant bouncy wheels and shiny blue paint that sparkles in the sun. {name} and Luna the wolf pup are his pit crew, and they help polish him three times a day.',
   'One morning, a poster goes up: THE GREAT MUDDY RACE, THIS SATURDAY! ALL MONSTER TRUCKS WELCOME! Mudbuster gulps. “Mud? But I have never touched mud! What if it’s sticky? What if it’s icky? What if it’s both?”',
   'On race day, Mudbuster has a plan. He wears bright yellow rain boots on all four giant wheels, and he holds a polka-dot umbrella with his antenna. “There! Now the mud can’t possibly get me!”',
   'Ready, set, GO! The other trucks splash right through the mud, vroom, splat, splat! But Mudbuster tiptoes carefully around every single puddle. Tip, tip, tip, tip. He is very, very slow.',
@@ -82,7 +82,7 @@ const step5: PageTexts = [
 
 /** Ages 8-9 at the most challenging level. */
 const step6: PageTexts = [
-  'Mudbuster is the biggest monster truck in town, with giant bouncy wheels and shiny blue paint that sparkles in the sun. {name} and Storm the wolf are his pit crew, and they help polish him three times a day, until they can see their faces in his doors.',
+  'Mudbuster is the biggest monster truck in town, with giant bouncy wheels and shiny blue paint that sparkles in the sun. {name} and Luna the wolf pup are his pit crew, and they help polish him three times a day, until they can see their faces in his doors.',
   'One morning, a poster goes up on the town board: THE GREAT MUDDY RACE, THIS SATURDAY! ALL MONSTER TRUCKS WELCOME! Mudbuster gulps. “Mud? But I have never touched mud! What if it’s sticky? What if it’s icky? What if it’s both?”',
   'On race day, Mudbuster has a plan. He wears bright yellow rain boots on all four giant wheels, and he holds a polka-dot umbrella with his antenna. “There! Now the mud can’t possibly get me! I am completely mud-proof!”',
   'Ready, set, GO! The other trucks splash right through the mud, vroom, splat, splat! But Mudbuster tiptoes carefully around every single puddle. Tip, tip, tip, tip. He is very, very, very slow.',
@@ -106,9 +106,9 @@ export default {
   lesson:
     'Being brave means doing the scary thing when someone needs you, and sometimes the scary thing turns out to be fun.',
   artStyle:
-    'Bright, playful picture-book art in glowing gouache: a huge friendly blue monster truck with giant bouncy wheels and a smiling grille, yellow rain boots on his wheels and a polka-dot umbrella, a muddy country racetrack with puddles, haystacks, a striped snack tent and a finish-line arch, splats of glossy brown mud, a fluffy little lamb, a bubble car wash, funny and warm under a soft sky with a faint daytime moon. Storm is a silver-grey wolf with kind eyes.',
+    'Bright, playful picture-book art in glowing gouache: a huge friendly blue monster truck with giant bouncy wheels and a smiling grille, yellow rain boots on his wheels and a polka-dot umbrella, a muddy country racetrack with puddles, haystacks, a striped snack tent and a finish-line arch, splats of glossy brown mud, a fluffy little lamb, a bubble car wash, funny and warm under a soft sky with a faint daytime moon. Luna is a small grey wolf pup with a glowing gold star on her head and kind eyes.',
   scenes: [
-    'The child and Storm polishing Mudbuster, the huge shiny blue monster truck.',
+    'The child and Luna polishing Mudbuster, the huge shiny blue monster truck.',
     'A poster for THE GREAT MUDDY RACE; Mudbuster gulping.',
     'Mudbuster wearing yellow rain boots on his wheels, holding a polka-dot umbrella.',
     'Other trucks splashing; Mudbuster tiptoeing around puddles.',

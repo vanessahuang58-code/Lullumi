@@ -10,7 +10,7 @@ export default {
       S('cat', 280, 420, 0.95, { color: '#f2a03a', belly: '#fff6e3', mouth: 'o', float: true }),
       S('boat', 140, 640, 0.42, { sail: '#ffd36a', float: true }),
       luna(470, 610, 0.42, { float: true }),
-      S('wolf', 120, 470, 0.35, { color: '#9a9ab0', float: true }),
+      S('redpanda', 120, 470, 0.35, { float: true }),
     ],
     props: ['bubbles'],
   },
