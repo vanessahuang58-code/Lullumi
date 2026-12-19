@@ -39,7 +39,8 @@ export class ReaderSettings extends Entity {
     return {
       id: 'reader',
       // A name saved before the name box kept blocked words out.
-      name: typeof input.name === 'string' ? removeBlocked(input.name).text.trim() : '',
+      name:
+        typeof input.name === 'string' ? removeBlocked(input.name, { name: true }).text.trim() : '',
       ...(grade && { grade }),
       ...(keepWords && { words }),
     };

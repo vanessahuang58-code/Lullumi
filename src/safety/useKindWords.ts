@@ -28,9 +28,9 @@ export interface Typed {
 export function typeInto(
   before: Typed,
   next: string,
-  { finished }: { readonly finished: boolean },
+  options: { readonly finished: boolean; readonly name?: boolean },
 ): { readonly typed: Typed; readonly removed: readonly string[] } {
-  const cleaned = removeBlocked(next, { finished });
+  const cleaned = removeBlocked(next, options);
   return { typed: { shown: cleaned.text, heard: hear(before, next) }, removed: cleaned.removed };
 }
 
@@ -79,6 +79,7 @@ export function useKindWords({
     if (text !== shown.current) heard.current = text;
     const { typed, removed } = typeInto({ shown: text, heard: heard.current }, next, {
       finished,
+      name: place === 'name',
     });
     heard.current = typed.heard;
     shown.current = typed.shown;

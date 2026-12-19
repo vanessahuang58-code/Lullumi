@@ -41,4 +41,12 @@ describe('blocked words', () => {
     expect(removeBlocked('a dragon with a gun', { finished: false }).removed).toEqual([]);
     expect(removeBlocked('a dragon with a gun ', { finished: false }).removed).toEqual(['gun']);
   });
+
+  it('keeps real first names in a name, and takes out whole blocked words only', () => {
+    for (const name of ['Harshit', 'Analise', 'Fanny', 'Virginia', 'Gunner', 'Mia Brandy']) {
+      expect(removeBlocked(name, { name: true }).removed).toEqual([]);
+    }
+    const cleaned = removeBlocked('Stupid Arya', { name: true });
+    expect([cleaned.text.trim(), cleaned.removed]).toEqual(['Arya', ['stupid']]);
+  });
 });

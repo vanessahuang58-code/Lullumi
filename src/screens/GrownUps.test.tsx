@@ -64,6 +64,8 @@ describe('GrownUps', () => {
     expect(screen.queryByTestId('needs-look')).toBeNull();
 
     fireEvent.click(screen.getByRole('button', { name: /Clear notes/ }));
+    expect(screen.queryByTestId('no-notes')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: /Tap again to clear/ }));
     expect(await screen.findByTestId('no-notes')).toBeTruthy();
   });
 });

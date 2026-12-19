@@ -56,6 +56,8 @@ describe('noteSafety', () => {
     expect(log.notes.filter((n) => n.kind === 'worry')).toHaveLength(111);
     // Once a grown-up has seen them, only the newest 100 stay.
     await markSafetySeen();
+    // A moment later, so the new note comes after the grown-up looked.
+    await new Promise((resolve) => setTimeout(resolve, 2));
     log = await noteSafety(worry);
     expect(log.notes.filter((n) => n.kind === 'worry')).toHaveLength(100);
   });

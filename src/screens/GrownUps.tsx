@@ -119,6 +119,14 @@ function SafetyNotes() {
   const log = useSuspense(getSafetyLog);
   const unseen = unseenNotes(log).length;
   const anyWorry = log.notes.some((note) => note.kind === 'worry');
+  // Clearing can't be undone, so it asks for a second tap.
+  const [clearing, setClearing] = useState(false);
+
+  function clear() {
+    if (!clearing) return setClearing(true);
+    setClearing(false);
+    void ctrl.fetch(clearSafetyNotes);
+  }
 
   return (
     <Stack gap="4">
@@ -169,13 +177,13 @@ function SafetyNotes() {
           ✓ Mark as seen
         </Button>
         <Button
-          tone="neutral"
+          tone={clearing ? 'danger' : 'neutral'}
           variant="soft"
           size="lg"
           disabled={log.notes.length === 0}
-          onPress={() => void ctrl.fetch(clearSafetyNotes)}
+          onPress={clear}
         >
-          🗑 Clear notes
+          {clearing ? '🗑 Tap again to clear all' : '🗑 Clear notes'}
         </Button>
       </Inline>
     </Stack>
