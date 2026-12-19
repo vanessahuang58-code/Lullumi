@@ -205,7 +205,9 @@ export function mixStory(request: MixRequest, dictionary: Dictionary): MadeStory
       .join(' ')
       .toLowerCase()
       .match(/[a-z]+(?:['’][a-z]+)*/g) ?? [];
-  const said = new Set(tokens.flatMap((t) => [t, t.replace(/['’]s$/, '')]));
+  const said = new Set(
+    tokens.flatMap((t) => (contractions.has(t) ? [t] : [t, t.replace(/['’]s$/, '')])),
+  );
   const used = (word: string) =>
     word
       .toLowerCase()
@@ -219,6 +221,22 @@ export function mixStory(request: MixRequest, dictionary: Dictionary): MadeStory
     entry: { keys: picker.keys(), combo: parts.combo },
   };
 }
+
+/** "It's", "let's": not possessives, so they never count as "it" or "let". */
+const contractions = new Set(
+  [
+    "it's",
+    "that's",
+    "let's",
+    "there's",
+    "what's",
+    "she's",
+    "he's",
+    "here's",
+    "who's",
+    "where's",
+  ].flatMap((w) => [w, w.replace("'", '’')]),
+);
 
 /**
  * The plot and its parts, with a shape (plot, climax, solution, ending) the

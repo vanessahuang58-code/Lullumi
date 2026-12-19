@@ -120,7 +120,8 @@ describe('the Story mixer', () => {
         .join(' ')
         .toLowerCase()
         .replace(/[^a-z'’]+/g, ' ')} `;
-      for (const word of story.heard) expect(said).toContain(` ${word.toLowerCase()}`);
+      for (const word of story.heard)
+        expect(said).toMatch(new RegExp(` ${word.toLowerCase()}(['’]s)? `));
     }
     const zebra = make({ idea: "a Grevy's zebra", seed: 3 });
     expect(zebra.heard.map((w) => w.toLowerCase())).toContain("grevy's zebra");
