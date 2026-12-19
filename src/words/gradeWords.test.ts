@@ -107,6 +107,15 @@ describe('grade words', () => {
     expect(handWords('kept-out.txt').filter((word) => gradeOf.has(word))).toEqual([]);
   });
 
+  it('leaves out words built on a long kept-out word, unless kept-in.txt allows them', () => {
+    const longKeptOut = handWords('kept-out.txt').filter((word) => word.length >= 7);
+    const keptIn = new Set(handWords('kept-in.txt'));
+    const leaks = rows
+      .map((row) => row.word)
+      .filter((word) => !keptIn.has(word) && longKeptOut.some((bad) => word.includes(bad)));
+    expect(leaks).toEqual([]);
+  });
+
   it('keeps every hand-picked kindergarten and 1st grade word in that grade or earlier', () => {
     const lists = [
       ['kindergarten.txt', 'K'],
