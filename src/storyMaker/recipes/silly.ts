@@ -70,7 +70,7 @@ export const silly: Recipe = {
       blurb: 'A little thing starts growing and does not know how to stop.',
       problem: 'the growing {thing.kind}',
       goal: 'make the {thing.kind} small again',
-      fixed: 'the {thing.kind} was pocket-sized again, and very happy about it',
+      fixed: 'the {thing.kind} {thing.was} pocket-sized again, and very happy about it',
       trigger: line(
         '{name} found {thing}. It grew!',
         '{name} found {thing} on the path. It was very small and very shiny. Then it went boing, and suddenly it was as big as a car!',
@@ -190,7 +190,7 @@ export const silly: Recipe = {
       ),
       grow: [
         line(
-          'The {food} is blue!',
+          'The {food} {food.is} blue!',
           'Things got stranger. The {food} turned bright blue. {buddy} went checkered. A rainbow came out, but it was only gray.',
         ),
         line(
@@ -250,8 +250,8 @@ export const silly: Recipe = {
           'It rained {food} on the roofs and {food} on the roads. {friend} opened an umbrella and giggled as it filled right up.',
         ),
         line(
-          'So much {food}!',
-          'Soon the {food} was up to everyone’s knees. {buddy} tried to eat a path through it, but there was just too much.',
+          '{food} everywhere!',
+          'Soon the {food} {food.was} up to everyone’s knees. {buddy} tried to eat a path through it, but there was just too much.',
         ),
       ],
       clever: line(

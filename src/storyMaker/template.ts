@@ -103,10 +103,14 @@ const oneThingInS = new Set(['atlas', 'thermos']);
  * only our lists are checked this way.
  */
 export function aListThing(text: string): string {
+  return readsAsMany(text) ? text : withArticle(text);
+}
+
+/** Whether a list thing is many at once ("maracas"), by its head word: "jar of fireflies" is one jar. */
+export function readsAsMany(text: string): boolean {
   const head = text.split(' of ')[0]!;
   const last = head.split(' ').pop() ?? head;
-  if (/[^su]s$/.test(last) && !oneThingInS.has(last)) return text;
-  return withArticle(text);
+  return /[^su]s$/.test(last) && !oneThingInS.has(last);
 }
 
 /** Whether a food reads as many ("pancakes") or one ("pizza"), for "was" or "were". */
@@ -195,6 +199,9 @@ function slotValue(
       if (!said.has(slot)) throw new Error(`{${slot}'s} before {${slot}} in: ${template}`);
       return `${mention.later}’s`;
     }
+    // "The mittens were back", "the kite was back".
+    if (field === 'was') return readsAsMany(mention.kind) ? 'were' : 'was';
+    if (field === 'is') return readsAsMany(mention.kind) ? 'are' : 'is';
     if (field) throw new Error(`Unknown slot {${slot}.${field}}`);
     return said.use(slot, mention);
   }
@@ -205,6 +212,7 @@ function slotValue(
     }
   }
   if (slot === 'food' && field === 'was') return soundsPlural(cast.food) ? 'were' : 'was';
+  if (slot === 'food' && field === 'is') return soundsPlural(cast.food) ? 'are' : 'is';
   if (!field && !possessive && Object.hasOwn(plainSlots, slot)) {
     return cast[slot as PlainSlot];
   }

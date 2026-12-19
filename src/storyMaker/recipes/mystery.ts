@@ -18,9 +18,10 @@ export const mystery: Recipe = {
       blurb: 'Something precious goes missing, and a trail of little clues leads to a surprise.',
       problem: 'the missing {thing.kind}',
       goal: 'find the missing {thing.kind}',
-      fixed: 'the {thing.kind} was safely back where it belonged, and a new friendship had begun',
+      fixed:
+        'the {thing.kind} {thing.was} safely back where it belonged, and a new friendship had begun',
       trigger: line(
-        'The {thing.kind} is gone!',
+        'The {thing.kind} {thing.is} gone!',
         'Every morning, {thing} sat on the windowsill, shining in the sun. But this morning, it was gone! Only a tiny smudge was left behind.',
       ),
       grow: [
@@ -146,7 +147,7 @@ export const mystery: Recipe = {
       fixed: 'everything was in a new, much better place, and the tidy-up friend had a home',
       trigger: line(
         'Things moved in the night!',
-        'When {name} woke up, everything had moved. The shoes were in the bookcase. {toy} was sitting on the lamp. And all the spoons were in a neat little row on the floor.',
+        'When {name} woke up, everything had moved. The shoes were in the bookcase. {toy} {toy.was} sitting on the lamp. And all the spoons were in a neat little row on the floor.',
       ),
       grow: [
         line(

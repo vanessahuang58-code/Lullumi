@@ -127,7 +127,7 @@ export const teamwork: Recipe = {
       blurb: 'Something important is far too heavy to carry alone.',
       problem: 'the too-heavy {thing.kind}',
       goal: 'carry the {thing.kind} all the way up the hill',
-      fixed: 'the {thing.kind} was at the top of the hill, right where it needed to be',
+      fixed: 'the {thing.kind} {thing.was} at the top of the hill, right where it needed to be',
       trigger: line(
         'It is so heavy!',
         '{friend} was trying to push {thing} up a hill. “It has to get to the top by tonight,” {friend} puffed, “for the festival!”',

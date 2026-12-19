@@ -113,6 +113,21 @@ describe('the Story mixer', () => {
     expect(story.heard).toEqual(expect.arrayContaining(['dragon', 'Sparkle', 'pancakes']));
   });
 
+  it('says many things as many: "the pancakes were", never "the pancakes was"', () => {
+    let saidMany = 0;
+    for (const kind of ['silly', 'mystery', 'teamwork'] as const) {
+      for (let s = 0; s < 40; s++) {
+        const story = make({ idea: 'a dragon who loves pancakes', kind, seed: 1200 + s });
+        const text = storyText(story.story).join(' ');
+        if (/the pancakes (were|are)\b|pancakes everywhere/i.test(text)) saidMany++;
+        // "a dragon who loved pancakes was walking" is fine: the dragon was walking.
+        expect(text.match(/the pancakes (was|is)\b|much pancakes/i)).toBeNull();
+      }
+    }
+    // The lines that say it come up, so the check above means something.
+    expect(saidMany).toBeGreaterThan(0);
+  });
+
   it('says it heard only words the story uses, as whole words', () => {
     for (let s = 0; s < 20; s++) {
       const story = make({ idea: 'a bunny and an ant with a kite and a drum', seed: 900 + s });
