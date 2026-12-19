@@ -80,7 +80,7 @@ python3 scripts/words/build_grade_words.py --scowl scowl/package --bad en
 
 `scripts/words/build_dictionary.py` builds two files the app uses:
 
-- `src/words/dictionaryData.ts`: 164,722 kid-safe English words the app knows, so the Story mixer can
+- `src/words/dictionaryData.ts`: 163,710 kid-safe English words the app knows, so the Story mixer can
   understand any word in a child's idea. Each word has its school grade from `grade-words.tsv` (none
   for grown-up words) and what kind of word it is (an animal, a food, a place, a person...). The app
   loads it only when a story is made, since it is about 2 MB.
