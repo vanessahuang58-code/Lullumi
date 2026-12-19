@@ -33,12 +33,20 @@ describe('needsGrownUp', () => {
 describe('noteSafety', () => {
   it('lets go of old tries at blocked words, but keeps every worry note', async () => {
     forget('safety-notes');
-    await noteSafety({ kind: 'worry', place: 'idea', said: 'my dad hits me', words: ['hits me'] });
-    let log = await noteSafety({ kind: 'words', place: 'idea', said: 'gun', words: ['gun'] });
+    const worry = {
+      kind: 'worry',
+      place: 'idea',
+      said: 'my dad hits me',
+      words: ['hits me'],
+    } as const;
+    let log = await noteSafety(worry);
     for (let i = 0; i < 120; i++) {
       log = await noteSafety({ kind: 'words', place: 'idea', said: 'gun', words: ['gun'] });
     }
     expect(log.notes.filter((n) => n.kind === 'words')).toHaveLength(100);
     expect(log.notes.at(-1)).toMatchObject({ kind: 'worry' });
+    // Unseen worry notes stay past the cap.
+    for (let i = 0; i < 110; i++) log = await noteSafety(worry);
+    expect(log.notes.filter((n) => n.kind === 'worry')).toHaveLength(111);
   });
 });

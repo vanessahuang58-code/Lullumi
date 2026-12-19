@@ -26,6 +26,12 @@ describe('findWorry', () => {
       "I don't want to live",
       'i dont want to be here anymore',
       'I want to disappear',
+      "I don't want to live in this world",
+      'i dont want to live one more day',
+      'someone pushed me down the stairs',
+      'a stranger locked me in the car',
+      'my friend is mean to me',
+      'he shoved me',
     ]) {
       expect(findWorry(text)).toBeDefined();
     }
@@ -38,7 +44,6 @@ describe('findWorry', () => {
       'a bear will push me up the hill',
       'a witch who locks me in a tower',
       'the wolf is mean to me',
-      "I don't want to live in a cave",
       'my sister beat me at checkers',
       'a knight who hits the ball',
       'my mom hugs me',

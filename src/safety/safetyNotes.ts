@@ -33,7 +33,7 @@ export const triesBeforeAlert = 3;
 /**
  * Notes of each kind a device keeps, newest first; older ones are let go of,
  * so storage never fills. Kept by kind, so many tries at blocked words never
- * push a worry note out.
+ * push a worry note out, and a worry note a grown-up hasn't seen always stays.
  */
 const keptPerKind = 100;
 /** The longest `said` kept, as long as the longest idea the story maker takes. */
@@ -78,8 +78,8 @@ const logName = 'safety-notes';
 
 /** The saved log, with what this version can't read dropped. */
 function savedLog(): SafetyLogValues {
-  const { notes = [], seenAt = 0 } = SafetyLog.process({ ...loadSaved<SafetyLogValues>(logName) });
-  return { notes, seenAt };
+  const { notes, seenAt } = SafetyLog.process({ ...loadSaved<SafetyLogValues>(logName) });
+  return { notes: notes!, seenAt: seenAt! };
 }
 
 function saveLog(log: SafetyLogValues) {
@@ -97,19 +97,20 @@ export const noteSafety = new Endpoint(
   async (note: Omit<SafetyNote, 'at'>) => {
     const { notes, seenAt } = savedLog();
     const added = { ...note, said: note.said.trim().slice(0, longestSaid), at: Date.now() };
-    return saveLog({ seenAt, notes: keepNewest([added, ...notes]) });
+    return saveLog({ seenAt, notes: keepNewest([added, ...notes], seenAt) });
   },
   { schema: SafetyLog, name: 'noteSafety', sideEffect: true },
 );
 
-/** The newest `keptPerKind` notes of each kind, in their order. */
-function keepNewest(notes: readonly SafetyNote[]): SafetyNote[] {
+/** The newest `keptPerKind` notes of each kind, and every unseen worry note, in their order. */
+function keepNewest(notes: readonly SafetyNote[], seenAt: number): SafetyNote[] {
   const counts = new Map<SafetyNoteKind, number>();
   const kept: SafetyNote[] = [];
   for (const note of notes) {
     const count = (counts.get(note.kind) ?? 0) + 1;
     counts.set(note.kind, count);
-    if (count <= keptPerKind) kept.push(note);
+    const unseenWorry = note.kind === 'worry' && isUnseen(note, { seenAt });
+    if (count <= keptPerKind || unseenWorry) kept.push(note);
   }
   return kept;
 }

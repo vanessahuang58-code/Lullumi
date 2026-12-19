@@ -97,7 +97,6 @@ export function useKindWords({
       void ctrl.fetch(noteSafety, { kind: 'worry', place, said: typed.heard, words: [found] });
       // Worrying words never stay in the box, or become a story or a name.
       empty();
-      setTuckedAway(false);
       return { text: '', worried: true };
     }
     if (typed.shown !== text) onText(typed.shown);
@@ -107,6 +106,7 @@ export function useKindWords({
   function empty() {
     heard.current = '';
     shown.current = '';
+    setTuckedAway(false);
     onText('');
   }
 
@@ -133,7 +133,6 @@ export function useKindWords({
     startOver: () => {
       empty();
       setWorry(undefined);
-      setTuckedAway(false);
     },
   };
 }
