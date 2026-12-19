@@ -70,13 +70,13 @@ export const quirks: readonly Quirk[] = [
     calm: true,
     outline: [
       'The nervous friend tells jokes at the worst time, and everyone loses their place.',
-      'Then the friend told one more joke, at just the right time, and everyone laughed until their tummies hurt.',
+      'Later, the joker saves the very best joke for last. Everyone groans, then giggles.',
     ],
     lines: [
       l('A joke! Now?', '{friend} told jokes when nervous. Lots of jokes. At the worst times!'),
       l(
-        'One more joke!',
-        'Then {friend} told one more joke, at just the right time, and everyone laughed until their tummies hurt.',
+        'The best joke!',
+        'Later, {friend} saved the very best joke for last. Everyone groaned, and then everyone giggled.',
       ),
     ],
   },
@@ -230,7 +230,10 @@ export const quirks: readonly Quirk[] = [
     ],
     lines: [
       l('Zzz.', '{friend} could fall asleep anywhere. Right in the middle of the adventure! Zzz.'),
-      l('Zzz.', 'Then {friend} curled up and fell fast asleep, with a great big smile. Zzz.'),
+      l(
+        'Sweet dreams!',
+        'Then {friend} curled up and fell fast asleep, with a great big smile. Zzz.',
+      ),
     ],
   },
   {

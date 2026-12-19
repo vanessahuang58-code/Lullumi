@@ -1,6 +1,6 @@
 import { describe, expect, it } from '@jest/globals';
 
-import { fitScore, mixerSkeletons, quirks, shapes, skeletons, twists } from './index';
+import { fitScore, mixerSkeletons, quirks, shapeSuits, shapes, skeletons, twists } from './index';
 
 describe('the story skeletons', () => {
   it('pair every shape with each twist that suits it: over 3,000 skeletons, no two alike', () => {
@@ -18,7 +18,19 @@ describe('the story skeletons', () => {
   });
 
   it('give the Story mixer hundreds of skeletons that read well in any plot', () => {
+    // Shapes that bring their own situation (a promise, a race) stay out until they get
+    // their own plot openings, so the mixer has fewer than the whole library.
     expect(mixerSkeletons.length).toBeGreaterThan(400);
+  });
+
+  it('suit a shape whose pages are only about its main trouble only to plots with that trouble', () => {
+    const mainOnly = shapes.filter((s) => s.mainOnly);
+    expect(mainOnly.length).toBeGreaterThan(0);
+    for (const shape of mainOnly) {
+      const [main, ...others] = shape.troubles;
+      expect(shapeSuits(shape, [main!])).toBe(true);
+      for (const other of others) expect(shapeSuits(shape, [other])).toBe(false);
+    }
   });
 
   it('keep a mystery’s new friend unnamed in the shape pages it reads (page 5 and the close)', () => {

@@ -259,8 +259,8 @@ describe('the Story mixer', () => {
       const stories = childStories(kind, 40);
       const ids = stories.map((s) => skeletonOfCombo(s.entry.combo));
       expect(new Set(ids).size).toBe(ids.length);
-      // A twist rests for 10 stories. A plot that few shapes suit may bring a shape back
-      // sooner with a new twist (bedtime most often: about 14 times in 40 stories today).
+      // A twist rests for 10 stories. A plot that only a few shapes truly fit may bring a
+      // shape back sooner, with a new twist, but in at most one story in four.
       let shapeRepeats = 0;
       for (let i = 0; i < stories.length; i++) {
         const recent = new Set(stories.slice(Math.max(0, i - 10), i).flatMap(resting));
@@ -268,7 +268,7 @@ describe('the Story mixer', () => {
         expect(repeats.filter((key) => key.startsWith('twist:'))).toEqual([]);
         shapeRepeats += repeats.filter((key) => key.startsWith('shape:')).length;
       }
-      expect([kind, shapeRepeats <= 15]).toEqual([kind, true]);
+      expect([kind, shapeRepeats <= 10]).toEqual([kind, true]);
     }
   });
 

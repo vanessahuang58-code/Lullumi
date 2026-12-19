@@ -132,6 +132,7 @@ export const shapes: readonly Shape[] = [
       '@ENDING',
     ],
     anyPlot: true,
+    mainOnly: true,
     pages: [
       l(
         'Far, far away.',
@@ -366,7 +367,7 @@ export const shapes: readonly Shape[] = [
     id: 'fortunately',
     name: 'Good news, bad news',
     idea: 'Fortunately... unfortunately... the luck flips on every page.',
-    kinds: ['silly', 'galaxy'],
+    kinds: ['silly', 'galaxy', 'bedtime'],
     troubles: ['journey', 'weather', 'object'],
     outline: [
       'Fortunately, the day starts perfectly.',
@@ -495,7 +496,7 @@ export const shapes: readonly Shape[] = [
       '@TWIST',
       '@THEN',
       '@FIX',
-      'All the small pieces click together.',
+      'The hero keeps the small gifts, to remember every kind helper.',
       '@QUIRKEND',
       '@ENDING',
     ],
@@ -509,10 +510,7 @@ export const shapes: readonly Shape[] = [
         'Another gift.',
         'The second helper gave a feather and a strange hint. “Look up when you’re stuck.”',
       ),
-      l(
-        'Thank you, helpers!',
-        '{name} kept the button and the feather, to remember every kind helper.',
-      ),
+      l('Thank you, helpers!', '{name} kept the little button, to remember every kind helper.'),
     ],
   },
   {
@@ -581,7 +579,7 @@ export const shapes: readonly Shape[] = [
     id: 'wrong-turn',
     name: 'Wrong turn, right place',
     idea: 'They get completely lost and end up somewhere better than where they were going.',
-    kinds: ['silly', 'galaxy', 'mystery', 'teamwork'],
+    kinds: ['silly', 'galaxy', 'mystery', 'teamwork', 'bedtime'],
     troubles: ['journey'],
     outline: [
       'A trip to a place they know well.',
@@ -848,7 +846,7 @@ export const shapes: readonly Shape[] = [
       '@TWIST',
       '@THEN',
       '@FIX',
-      'It was close by the whole time, and the journey was worth it anyway.',
+      'What a search it had been, and every step of it was worth it.',
       '@QUIRKEND',
       '@ENDING',
     ],
@@ -963,7 +961,7 @@ export const shapes: readonly Shape[] = [
       '@TWIST',
       '@THEN',
       '@FIX',
-      'It arrives, right on its own time.',
+      'Sometimes the best things take a little while.',
       '@QUIRKEND',
       '@ENDING',
     ],
@@ -1279,7 +1277,7 @@ export const shapes: readonly Shape[] = [
     id: 'treasure-hunt',
     name: 'Treasure hunt',
     idea: 'A hunt with a clue at every stop, and the treasure is not what anyone expected.',
-    kinds: ['mystery', 'teamwork', 'galaxy', 'silly'],
+    kinds: ['mystery', 'teamwork', 'galaxy', 'silly', 'bedtime'],
     troubles: ['search', 'journey', 'object'],
     outline: [
       'A first clue turns up somewhere ordinary.',
@@ -1303,7 +1301,7 @@ export const shapes: readonly Shape[] = [
       l('A riddle!', 'The arrow led to a riddle. It took everyone together to solve it.'),
       l(
         'One more arrow.',
-        'Before going home, {name} drew one more chalk arrow, for the next explorer.',
+        'Later, {name} drew one more chalk arrow, just for fun, for the next explorer.',
       ),
     ],
   },
@@ -1649,7 +1647,7 @@ export const shapes: readonly Shape[] = [
       '@TWIST',
       '@THEN',
       '@FIX',
-      'The last trade brings exactly what they needed.',
+      'The strange thing from the last trade finds a happy new home.',
       '@QUIRKEND',
       '@ENDING',
     ],

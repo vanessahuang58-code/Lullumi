@@ -622,6 +622,10 @@ export const twists: readonly Twist[] = [
       'They must choose their words very, very carefully.',
     ],
     anyPlot: true,
+    settles: l(
+      'Cozy kittens!',
+      'And the kittens and puppies? Every one of them found a cozy lap to curl up in.',
+    ),
     lines: [
       l(
         'Exactly as said!',
@@ -645,6 +649,10 @@ export const twists: readonly Twist[] = [
       'They have to do everything the opposite way.',
     ],
     anyPlot: true,
+    settles: l(
+      'Right way round!',
+      'By the end of the day, the magic had turned the right way round again.',
+    ),
     lines: [
       l(
         'Backwards magic!',
@@ -782,6 +790,7 @@ export const twists: readonly Twist[] = [
       'From down there (or up there), the answer is obvious.',
     ],
     anyPlot: true,
+    settles: l('Big again!', 'Pop! {name} grew back to just the right size.'),
     lines: [
       l(
         'Tiny!',
@@ -915,6 +924,10 @@ export const twists: readonly Twist[] = [
       'They try every hiccup cure there is.',
     ],
     anyPlot: true,
+    settles: l(
+      'Just a spoon.',
+      'And the spoon? It was a spoon again, though it still smelled a little fishy.',
+    ),
     lines: [
       l(
         'Magic hiccups!',
@@ -996,6 +1009,10 @@ export const twists: readonly Twist[] = [
       'Up is now a direction you can walk.',
     ],
     anyPlot: true,
+    settles: l(
+      'Gently down!',
+      'Then gravity switched back on, and everything drifted gently down, cups, cats and grandmas too.',
+    ),
     lines: [
       l(
         'Everything floats!',
@@ -1057,6 +1074,7 @@ export const twists: readonly Twist[] = [
       'They must fix things before the morning un-happens.',
     ],
     anyPlot: true,
+    settles: l('Tick, tock!', 'And time? It started running forwards again, just as it should.'),
     lines: [
       l(
         'Time goes backwards!',
@@ -1077,6 +1095,7 @@ export const twists: readonly Twist[] = [
       'They must help everyone get home the wrong way up.',
     ],
     anyPlot: true,
+    settles: l('Swoosh, back!', 'With another great swoosh, the sky and the sea swapped back.'),
     lines: [
       l(
         'Sky and sea swapped!',
@@ -1157,6 +1176,7 @@ export const twists: readonly Twist[] = [
       'They have to hop on at exactly the right moment.',
     ],
     anyPlot: true,
+    settles: l('Bye, comet!', 'The comet dropped them off with a sparkly wink, and zoomed on.'),
     lines: [
       l(
         'A comet ride!',
@@ -1234,6 +1254,10 @@ export const twists: readonly Twist[] = [
       'They must find another way to talk: drawings, dances, hugs.',
     ],
     anyPlot: true,
+    settles: l(
+      'Pop, pop!',
+      'Then the word bubbles popped, and everyone could hear each other again.',
+    ),
     lines: [
       l(
         'Words float away!',
@@ -1832,6 +1856,10 @@ export const twists: readonly Twist[] = [
       'They find whose wish it is and help it come true properly.',
     ],
     anyPlot: true,
+    settles: l(
+      'The right wish.',
+      'And the other wish found its way to the right person in the end.',
+    ),
     lines: [
       l(
         'Not {name}’s wish!',
@@ -1945,6 +1973,10 @@ export const twists: readonly Twist[] = [
       'Things grow every time someone laughs.',
     ],
     anyPlot: true,
+    settles: l(
+      'One last giggle.',
+      'And the laughing-growing potion? It wore off with one last giggle.',
+    ),
     lines: [
       l(
         'Mixed-up magic!',
@@ -2028,6 +2060,10 @@ export const twists: readonly Twist[] = [
       'The hero has to fix it alone, with all the time in the world.',
     ],
     anyPlot: true,
+    settles: l(
+      'Moving again!',
+      'Then everyone started moving again, and nobody knew time had stopped at all.',
+    ),
     lines: [
       l(
         'Everyone froze!',
@@ -2182,6 +2218,10 @@ export const twists: readonly Twist[] = [
       'They have to get back down without a ladder.',
     ],
     anyPlot: true,
+    settles: l(
+      'Bounce, down!',
+      'Then everything flipped back, and everyone bounced gently down from the clouds.',
+    ),
     lines: [
       l(
         'Falling up!',
@@ -2560,6 +2600,7 @@ export const twists: readonly Twist[] = [
       'They must land before it pops.',
     ],
     anyPlot: true,
+    settles: l('Pop!', 'The bubble floated down and landed with a soft little pop.'),
     lines: [
       l(
         'In a bubble!',

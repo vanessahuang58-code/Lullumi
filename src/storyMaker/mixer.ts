@@ -413,7 +413,10 @@ function planPages({
           { lines: twist.lines, extras: ['worry'] },
         ]),
     { lines: parts.solution, extras: ['happy'] },
-    { lines: [shape.pages[2], payoff], extras: ['food', 'happy'] },
+    {
+      lines: [...(twist.settles ? [twist.settles] : []), shape.pages[2], payoff],
+      extras: ['food', 'happy'],
+    },
     { lines: [parts.ending], extras: ['happy'] },
   ];
 }
