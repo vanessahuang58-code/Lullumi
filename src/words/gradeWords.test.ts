@@ -82,7 +82,8 @@ describe('grade words', () => {
     for (const word of ['baked', 'asked', 'cakes', 'called', 'hole', 'tongue', "aren't"]) {
       expect([word, tagOf.get(word)]).toEqual([word, 'easy']);
     }
-    for (const word of ['wanted', 'boxes', 'tickled', 'table', 'rescue', 'ragged', 'maybe']) {
+    const longer = ['wanted', 'boxes', 'tickled', 'table', 'rescue', 'ragged', 'dogged'];
+    for (const word of [...longer, 'maybe', 'hundred', 'playing', 'trying']) {
       expect([word, tagOf.get(word)]).not.toEqual([word, 'easy']);
     }
   });

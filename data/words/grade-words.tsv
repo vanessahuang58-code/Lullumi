@@ -1261,7 +1261,7 @@ cozies	K	cozy
 coziest	K	cozy	
 cozy	K	cozy	
 crab	K	crab	easy
-crabbed	K	crab	easy
+crabbed	K	crab	
 crabbing	K	crab	
 crabby	K	crabby	
 crabs	K	crab	easy
@@ -1338,7 +1338,7 @@ crowned	K	crown	easy
 crowning	K	crown	
 crowns	K	crown	easy
 crows	K	crow	easy
-cruel	K	cruel	easy
+cruel	K	cruel	
 crumb	K	crumb	easy
 crumbed	K	crumb	easy
 crumbly	K	crumbly	
@@ -1530,7 +1530,7 @@ dodging	K	dodge
 does	K	does	sight
 doesn't	K	doesn't	easy
 dog	K	dog	sight
-dogged	K	dog	easy
+dogged	K	dog	
 doggies	K	doggy	
 dogging	K	dog	
 doggy	K	doggy	
@@ -3321,7 +3321,7 @@ mattering	K	matter
 matters	K	matter	
 may	K	may	sight
 maybe	K	maybe	
-maybes	K	maybe	easy
+maybes	K	maybe	
 me	K	me	sight
 meadow	K	meadow	
 meadows	K	meadow	
@@ -4901,7 +4901,7 @@ skunk	K	skunk	easy
 skunked	K	skunk	easy
 skunks	K	skunk	easy
 sky	K	sky	easy
-skying	K	sky	easy
+skying	K	sky	
 slam	K	slam	easy
 slammed	K	slam	easy
 slamming	K	slam	
@@ -5895,7 +5895,7 @@ trusted	K	trust
 trusting	K	trust	
 trusts	K	trust	easy
 try	K	try	sight
-trying	K	try	easy
+trying	K	try	
 tub	K	tub	easy
 tubs	K	tub	easy
 tuck	K	tuck	easy
@@ -6290,9 +6290,9 @@ wipe	K	wipe	easy
 wiped	K	wipe	easy
 wipes	K	wipe	easy
 wiping	K	wipe	
-wire	K	wire	easy
-wired	K	wire	easy
-wires	K	wire	easy
+wire	K	wire	
+wired	K	wire	
+wires	K	wire	
 wiring	K	wire	
 wise	K	wise	easy
 wised	K	wise	easy
@@ -8430,11 +8430,11 @@ diagram	1	diagram
 diagrammed	1	diagram	
 diagramming	1	diagram	
 diagrams	1	diagram	
-dial	1	dial	easy
+dial	1	dial	
 dialed	1	dial	
 dialing	1	dial	
 dialog	1	dialog	
-dials	1	dial	easy
+dials	1	dial	
 diameter	1	diameter	
 diameters	1	diameter	
 diamond	1	diamond	
@@ -21120,7 +21120,6 @@ outlive	2	outlive
 outlived	2	outlive	
 outlives	2	outlive	
 outliving	2	outlive	
-outlying	2	outlying	
 outpost	2	outpost	
 outposts	2	outpost	
 outreach	2	outreach	
@@ -25974,7 +25973,6 @@ annotates	3	annotate
 annotating	3	annotate	
 annotation	3	annotation	
 annotations	3	annotation	
-annoyingly	3	annoyingly	
 annul	3	annul	
 annulled	3	annulled	
 annulment	3	annulment	
@@ -32957,6 +32955,7 @@ outlines	3	outline
 outlining	3	outline	
 outlook	3	outlook	
 outlooks	3	outlook	
+outlying	3	outlying	
 outpatient	3	outpatient	
 outpatients	3	outpatient	
 outperform	3	outperform	
@@ -38008,6 +38007,7 @@ annihilated	4	annihilate
 annihilates	4	annihilate	
 annihilating	4	annihilate	
 annihilation	4	annihilation	
+annoyingly	4	annoyingly	
 annualized	4	annualized	
 annular	4	annular	
 annulling	4	annulling	
@@ -38990,7 +38990,6 @@ brents	4	brent
 brevet	4	brevet	
 brevets	4	brevet	
 brevetted	4	brevet	
-bricklaying	4	bricklaying	
 brickwork	4	brickwork	
 brickyard	4	brickyard	
 brickyards	4	brickyard	
@@ -41535,8 +41534,6 @@ espied	4	espy
 esplanade	4	esplanade	
 esprit	4	esprit	
 espy	4	espy	
-essayist	4	essayist	
-essayists	4	essayist	
 estimable	4	estimable	
 estimator	4	estimator	
 estimators	4	estimator	
@@ -48734,6 +48731,8 @@ stylishly	4	stylishly
 stylist	4	stylist	
 stylists	4	stylist	
 subatomic	4	subatomic	
+subcompact	4	subcompact	
+subcompacts	4	subcompact	
 subconsciously	4	subconsciously	
 subcontinent	4	subcontinent	
 subcontract	4	subcontract	
@@ -52013,6 +52012,7 @@ briarwood	5	briarwood
 brickbat	5	brickbat	
 brickbats	5	brickbat	
 brickie	5	brickie	
+bricklaying	5	bricklaying	
 bridgehead	5	bridgehead	
 bridgeheads	5	bridgehead	
 bridgework	5	bridgework	
@@ -54736,6 +54736,8 @@ espalier	5	espalier
 espaliered	5	espalier	
 esperance	5	esperance	
 espousal	5	espousal	
+essayist	5	essayist	
+essayists	5	essayist	
 esse	5	esse	
 estoppel	5	estoppel	
 estrin	5	estrin	
@@ -56379,7 +56381,6 @@ hornpipe	5	hornpipe
 hornpipes	5	hornpipe	
 horridly	5	horridly	
 horrifically	5	horrifically	
-horrifyingly	5	horrifyingly	
 horsebox	5	horsebox	
 horseflesh	5	horseflesh	
 horseflies	5	horsefly	
@@ -58511,6 +58512,7 @@ muons	5	muon
 muralist	5	muralist	
 muralists	5	muralist	
 mure	5	mure	
+murex	5	murex	
 murine	5	murine	
 murkiness	5	murkiness	
 murrain	5	murrain	
@@ -61348,7 +61350,6 @@ satirise	5	satirise
 satirised	5	satirise	
 satirises	5	satirise	
 satirising	5	satirise	
-satisfyingly	5	satisfyingly	
 satori	5	satori	
 satsuma	5	satsuma	
 satsumas	5	satsuma	
@@ -62443,8 +62444,6 @@ subalterns	5	subaltern
 subarctic	5	subarctic	
 subcategories	5	subcategory	
 subcategory	5	subcategory	
-subcompact	5	subcompact	
-subcompacts	5	subcompact	
 subcutaneous	5	subcutaneous	
 subdomain	5	subdomain	
 subdomains	5	subdomain	
@@ -78557,6 +78556,7 @@ horotelic	5	horotelic	stretch
 horribleness	5	horribleness	stretch
 horridness	5	horridness	stretch
 horrification	5	horrification	stretch
+horrifyingly	5	horrifyingly	stretch
 horripilate	5	horripilate	stretch
 horripilation	5	horripilation	stretch
 horsecar	5	horsecar	stretch
@@ -83809,7 +83809,6 @@ munitioner	5	munitioner	stretch
 muntin	5	muntin	stretch
 muntjac	5	muntjac	stretch
 murage	5	murage	stretch
-murex	5	murex	stretch
 muriate	5	muriate	stretch
 muricate	5	muricate	stretch
 murices	5	murices	stretch
@@ -90935,6 +90934,7 @@ satinet	5	satinet	stretch
 satirization	5	satirization	stretch
 satisfactoriness	5	satisfactoriness	stretch
 satisfiable	5	satisfiable	stretch
+satisfyingly	5	satisfyingly	stretch
 saturable	5	saturable	stretch
 saturant	5	saturant	stretch
 saturnalia	5	saturnalia	stretch

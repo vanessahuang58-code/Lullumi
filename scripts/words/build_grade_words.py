@@ -30,8 +30,16 @@ from wordfreq import zipf_frequency as _zipf_frequency
 ROOT = Path(__file__).resolve().parents[2]
 HAND = ROOT / 'data/words/hand'
 # Hand-checked syllable counts for words the vowel rules get wrong (maybe, hundred, ragged).
-SYLLABLE_COUNTS = {w: int(n) for line in (HAND / 'syllables.txt').open()
-                   if not line.startswith('#') for w, n in [line.split()]}
+def read_syllable_counts(path):
+    counts = {}
+    for line in path.open():
+        if line.strip() and not line.startswith('#'):
+            word, count = line.split()  # a ValueError here means a line isn't "word count"
+            counts[word] = int(count)
+    return counts
+
+
+SYLLABLE_COUNTS = read_syllable_counts(HAND / 'syllables.txt')
 OUT = ROOT / 'data/words/grade-words.tsv'
 
 GRADES = ['K', '1', '2', '3', '4', '5']
@@ -124,17 +132,20 @@ SIBILANT_ES = ('ses', 'xes', 'zes', 'ches', 'shes', 'ges', 'ces')
 
 
 def vowel_groups(word):
-    count, previous = 0, False
-    for ch in word:
-        vowel = ch in 'aeiouy'
-        if vowel and not previous:
+    count, previous = 0, ''
+    for i, ch in enumerate(word):
+        vowel = ch in 'aeiou' or (ch == 'y' and i > 0)  # a first y is a consonant: yield, you
+        if vowel and (not previous or (previous == 'y' and ch == 'i')):  # tr-y-ing: y then i splits
             count += 1
-        previous = vowel
+        previous = ch if vowel else ''
     return count
 
 
 def ends_in_silent_e(word):
-    """bake, hole, tongue, league; not table (-le after a consonant), rescue or movie."""
+    """bake, hole, tongue, league; not table (-le after a consonant), rescue or movie.
+
+    A few -que words say the e's vowel before it (opaque, baroque): syllables.txt fixes those.
+    """
     if word.endswith(('gue', 'que')):
         return True
     return word[-2] not in 'aeiouy' and not (word.endswith('le') and word[-3] not in 'aeiouy')
