@@ -17,8 +17,12 @@ export function fitScore(shape: Shape, twist: Twist): number {
   return (twist.fits.includes(main!) ? 2 : 0) + others.filter((t) => twist.fits.includes(t)).length;
 }
 
-/** Whether a twist suits any of a plot's kinds of trouble. */
+/**
+ * Whether a twist suits any of a plot's kinds of trouble, and the plot has
+ * what the twist's page talks about (`needs`).
+ */
 export function twistSuits(twist: Twist, troubles: readonly Trouble[]): boolean {
+  if (twist.needs && !twist.needs.some((t) => troubles.includes(t))) return false;
   return twist.fits.includes('any') || twist.fits.some((t) => troubles.includes(t as Trouble));
 }
 

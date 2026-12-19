@@ -58,6 +58,8 @@ export interface Twist {
   readonly outline: readonly [string, string];
   /** Its page reads well inside any plot it suits, so the Story mixer may use it. */
   readonly anyPlot?: boolean;
+  /** Kinds of trouble a plot must have for this twist's page to make sense (a weather twist needs weather). */
+  readonly needs?: readonly Trouble[];
   /** How the twist's own muddle settles down, told on page 9 when it leaves one behind. */
   readonly settles?: Line;
   /** Page 7: the twist, then what it changes. */

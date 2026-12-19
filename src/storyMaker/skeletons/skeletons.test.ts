@@ -1,6 +1,15 @@
 import { describe, expect, it } from '@jest/globals';
 
-import { fitScore, mixerSkeletons, quirks, shapeSuits, shapes, skeletons, twists } from './index';
+import {
+  fitScore,
+  mixerSkeletons,
+  quirks,
+  shapeSuits,
+  shapes,
+  skeletons,
+  twistSuits,
+  twists,
+} from './index';
 
 describe('the story skeletons', () => {
   it('pair every shape with each twist that suits it: over 3,000 skeletons, no two alike', () => {
@@ -22,6 +31,31 @@ describe('the story skeletons', () => {
     // behind the trouble) stay out until they get their own plot openings, so the mixer
     // has fewer than the whole library.
     expect(mixerSkeletons.length).toBeGreaterThan(300);
+  });
+
+  it('suit a twist that needs something (weather) only to plots that have it', () => {
+    const needy = twists.filter((t) => t.needs);
+    expect(needy.length).toBeGreaterThan(0);
+    for (const twist of needy) {
+      for (const need of twist.needs!) expect(twistSuits(twist, [need])).toBe(true);
+      const without = (
+        [
+          'build',
+          'object',
+          'creature',
+          'fear',
+          'journey',
+          'search',
+          'night',
+          'event',
+          'wish',
+          'rival',
+          'message',
+          'weather',
+        ] as const
+      ).filter((t) => !twist.needs!.includes(t));
+      expect(twistSuits(twist, without)).toBe(false);
+    }
   });
 
   it('suit a shape whose pages are only about its main trouble only to plots with that trouble', () => {

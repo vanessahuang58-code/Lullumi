@@ -331,14 +331,17 @@ const namesFriend = (twist: Twist) => twist.lines.some((l) => l.core.includes('{
 /**
  * The skeletons a kind of story can use: at night, only calm twists and shapes
  * that suit a bedtime story. A mystery's twist comes before its reveal, so it
- * may not name the new friend.
+ * may not name the new friend. Mysteries and teamwork stories stay down to
+ * earth, so they skip out-of-this-world twists.
  */
 export function skeletonsFor(kind: StoryKind, night: boolean): readonly Skeleton[] {
+  const grounded = kind === 'mystery' || kind === 'teamwork';
   return mixerSkeletons.filter(
     (s) =>
       s.shape.kinds.includes(kind) &&
       (!night || (s.twist.calm && s.shape.kinds.includes('bedtime'))) &&
-      (kind !== 'mystery' || !namesFriend(s.twist)),
+      (kind !== 'mystery' || !namesFriend(s.twist)) &&
+      (!grounded || s.twist.wildness !== 'cosmic'),
   );
 }
 

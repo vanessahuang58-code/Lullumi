@@ -199,6 +199,7 @@ export const twists: readonly Twist[] = [
       'The littlest one has to be brave, and everyone cheers them on.',
     ],
     anyPlot: true,
+    needs: ['journey', 'search'],
     lines: [
       l('So small!', 'The only way through was so small that only the littlest one could fit.'),
       l(
@@ -449,9 +450,12 @@ export const twists: readonly Twist[] = [
     lines: [
       l(
         'Too proud to ask.',
-        'Then {name} noticed something. {friend} had needed help all along, but had been too proud to ask.',
+        'Then {name} noticed something. {friend} had been trying to do the hardest part all alone, too proud to ask for help.',
       ),
-      l('Help kindly.', '{name} found a way to help without making anyone feel small.'),
+      l(
+        'Help kindly.',
+        '{name} helped without making anyone feel small, and the hardest part got much easier.',
+      ),
     ],
   },
   {
@@ -533,6 +537,7 @@ export const twists: readonly Twist[] = [
       'They stop fighting the weather and use it.',
     ],
     anyPlot: true,
+    needs: ['weather'],
     lines: [
       l(
         'The weather helps!',
@@ -552,10 +557,12 @@ export const twists: readonly Twist[] = [
       "Twist: the hill they've been climbing is a sleeping giant, and they just tickled it awake.",
       'Now they have a very large, very sleepy new friend to deal with.',
     ],
+    anyPlot: true,
+    settles: l('Back to sleep.', 'The giant gave one huge, happy yawn and went back to sleep.'),
     lines: [
       l(
         'A sleeping giant!',
-        'The big hill in their way gave a rumble and a yawn. It was a sleeping giant, and they had just tickled it awake!',
+        'A big hill nearby gave a rumble and a yawn. It was a sleeping giant, and all their bustle had woken it up!',
       ),
       l(
         'Hello, giant!',
@@ -582,7 +589,7 @@ export const twists: readonly Twist[] = [
     lines: [
       l(
         'A shadow friend!',
-        'All day, {name} had felt someone following. At last {name} turned around. It was {name}’s own shadow, who wanted to help too!',
+        'For a while now, {name} had felt someone following. At last {name} turned around. It was {name}’s own shadow, who wanted to help too!',
       ),
       l(
         'Come along!',
@@ -620,7 +627,6 @@ export const twists: readonly Twist[] = [
       'Twist: the magic does exactly what you say, word for word. "I want it raining cats and dogs" meant real kittens and puppies.',
       'They must choose their words very, very carefully.',
     ],
-    anyPlot: true,
     settles: l(
       'Cozy kittens!',
       'And the kittens and puppies? Every one of them found a cozy lap to curl up in.',
@@ -695,9 +701,9 @@ export const twists: readonly Twist[] = [
     lines: [
       l(
         'The echo talks!',
-        '{name} called out, “Hello?” And the echo answered with brand-new words of its own. It knew the way!',
+        '{name} called out, “Hello?” And the echo answered with brand-new words of its own: a friendly riddle!',
       ),
-      l('Follow the echo.', 'They followed the echo’s riddles, one by one.'),
+      l('A riddle!', 'They solved it together, and it gave them a brand-new idea.'),
     ],
   },
   {
@@ -874,6 +880,7 @@ export const twists: readonly Twist[] = [
       'They help the cloud with its feeling, and the weather changes.',
     ],
     anyPlot: true,
+    needs: ['weather'],
     lines: [
       l(
         'A sad cloud!',
@@ -964,7 +971,10 @@ export const twists: readonly Twist[] = [
         'A kind path!',
         'The path ahead kept vanishing. Then they saw why: it only appeared for friends who were being kind to each other.',
       ),
-      l('No more arguing.', 'They stopped arguing, and there was the path, shining.'),
+      l(
+        'No more arguing.',
+        'So they were extra kind to each other, and there was the path, shining.',
+      ),
     ],
   },
   {
@@ -1376,6 +1386,10 @@ export const twists: readonly Twist[] = [
       'They find a way for the little one to help for real.',
     ],
     anyPlot: true,
+    settles: l(
+      'Little helper.',
+      'And the littlest one? Still helping proudly, right to the very end.',
+    ),
     lines: [
       l(
         'The littlest one!',
@@ -1399,6 +1413,7 @@ export const twists: readonly Twist[] = [
       'They throw away the instructions and follow their own ideas.',
     ],
     anyPlot: true,
+    needs: ['build'],
     lines: [
       l(
         'Wrong instructions!',
@@ -1421,6 +1436,7 @@ export const twists: readonly Twist[] = [
       'Twist: an old picture shows this has happened before, long ago.',
       'Whoever fixed it then left a hint for next time.',
     ],
+    anyPlot: true,
     lines: [
       l(
         'An old picture!',
@@ -1428,7 +1444,7 @@ export const twists: readonly Twist[] = [
       ),
       l(
         'A hint from long ago.',
-        'On the back was a note in wobbly writing: “Next time, look up.” So they did.',
+        'On the back was a note in wobbly writing: “Be patient, and be kind.” So they were.',
       ),
     ],
   },
@@ -1723,7 +1739,6 @@ export const twists: readonly Twist[] = [
       'Twist: the clock is wrong. They have much more time (or much less) than they thought.',
       'Everything has to be planned again.',
     ],
-    anyPlot: true,
     lines: [
       l(
         'The clock is wrong!',
@@ -2086,6 +2101,8 @@ export const twists: readonly Twist[] = [
       "Twist: the magic isn't broken, it's tired. Nobody ever let it rest.",
       'They give the magic a day off.',
     ],
+    anyPlot: true,
+    needs: ['wish'],
     lines: [
       l(
         'The magic is tired.',
@@ -2337,10 +2354,7 @@ export const twists: readonly Twist[] = [
         'A sky whale!',
         'Then a big dark cloud blinked. It was a giant whale, swimming slowly through the sky.',
       ),
-      l(
-        'Sing to it.',
-        'The whale would carry them a long way toward their goal if they sang it a song. So they sang.',
-      ),
+      l('Sing to it.', 'The whale would help them {goal} if they sang it a song. So they sang.'),
     ],
   },
   {
@@ -2654,7 +2668,6 @@ export const twists: readonly Twist[] = [
       'Twist: the strange visitor is the hero, from tomorrow, with a tip.',
       'The tip is not what they expected.',
     ],
-    anyPlot: true,
     lines: [
       l(
         'From tomorrow!',
@@ -2723,12 +2736,96 @@ export const twists: readonly Twist[] = [
     lines: [
       l(
         'A shooting star!',
-        'Whoosh! A shooting star zoomed across the sky. Everyone made a wish at the very same moment. It was the same wish!',
+        'Whoosh! A tiny shooting star zipped right past them, sparkling. Everyone made a wish at the very same moment. It was the same wish!',
       ),
       l(
         'A strong wish.',
         'A wish made by everyone together is extra strong. The air began to sparkle.',
       ),
+    ],
+  },
+  {
+    id: 'still-moment',
+    name: 'A quiet moment',
+    wildness: 'everyday',
+    fits: ['any'],
+    styles: ['patience', 'clever'],
+    calm: true,
+    outline: [
+      'Twist: in all the hurry, everyone stops for one still, quiet moment.',
+      'Being still makes thinking much easier.',
+    ],
+    anyPlot: true,
+    lines: [
+      l(
+        'Shh. Listen.',
+        'Then {name} stopped and listened. In all the hurry, nobody had noticed how quiet and still it was.',
+      ),
+      l('Just breathe.', 'For one moment, everyone just breathed. It made thinking much easier.'),
+    ],
+  },
+  {
+    id: 'slow-tortoise',
+    name: 'The tortoise with good questions',
+    wildness: 'everyday',
+    fits: ['any'],
+    styles: ['clever', 'patience'],
+    calm: true,
+    outline: [
+      'Twist: a very slow, very old tortoise stops by to help.',
+      'It does not know the answer, but its questions get everyone thinking in new ways.',
+    ],
+    anyPlot: true,
+    settles: l('Bye, tortoise!', 'The tortoise waved goodbye, very, very slowly.'),
+    lines: [
+      l(
+        'A slow visitor.',
+        'Then a kind old tortoise came by, very slowly. “Can I help?” the tortoise asked.',
+      ),
+      l(
+        'Good questions!',
+        'The tortoise did not know the answer. But it asked such good questions that everyone started thinking in new ways.',
+      ),
+    ],
+  },
+  {
+    id: 'hum-along',
+    name: 'The humming song',
+    wildness: 'everyday',
+    fits: ['any'],
+    styles: ['together', 'kindness'],
+    calm: true,
+    outline: [
+      'Twist: one friend starts humming, and soon everyone hums along.',
+      'The song makes everyone braver.',
+    ],
+    anyPlot: true,
+    lines: [
+      l('Hum, hum.', '{buddy} started to hum a little song. Soon everyone was humming along.'),
+      l(
+        'A brave song.',
+        'Humming made everyone feel braver, and the next part did not seem so hard.',
+      ),
+    ],
+  },
+  {
+    id: 'lucky-ladybug',
+    name: 'The lucky ladybug',
+    wildness: 'everyday',
+    fits: ['any'],
+    styles: ['kindness', 'patience'],
+    calm: true,
+    outline: [
+      'Twist: a ladybug lands on the hero, which everyone says means good luck.',
+      'Maybe it does, maybe it does not, but smiling helps.',
+    ],
+    anyPlot: true,
+    lines: [
+      l(
+        'A ladybug!',
+        'A tiny ladybug landed right on the tip of {name}’s nose. “That means good luck!” whispered {buddy}.',
+      ),
+      l('Smile!', 'Maybe it did, and maybe it didn’t. But everyone smiled, and smiling helped.'),
     ],
   },
 ];
