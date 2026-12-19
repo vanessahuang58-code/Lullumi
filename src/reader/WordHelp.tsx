@@ -83,7 +83,8 @@ export function WordCard({
   readonly word: string;
   /** Whether the word is in the child's word stars. */
   readonly saved: boolean;
-  readonly onToggleSave: () => void;
+  /** Saves or unsaves the word; leave out for a word that can't be saved. */
+  readonly onToggleSave: (() => void) | undefined;
   readonly onClose: () => void;
 }) {
   const parts = soundParts(word);
@@ -133,7 +134,7 @@ export function WordCard({
             <Text role="body">👀 A word we see a lot. Look at it, then say it!</Text>
           ) : null}
           {/* Easy words children know by sight ("the", "and") aren't saved. */}
-          {note.kind === 'sight' ? null : (
+          {note.kind === 'sight' || !onToggleSave ? null : (
             <Button
               tone="accent"
               variant={saved ? 'solid' : 'outline'}

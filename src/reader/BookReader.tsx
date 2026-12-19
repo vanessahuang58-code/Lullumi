@@ -26,6 +26,7 @@ import {
 import type { ReadingLevel } from '@/stories/starter/types';
 import { themes } from '@/theme/themes';
 import { say } from '@/reading/speech';
+import { plainWord } from '@/reading/words';
 import { getWordBank, meetSavedWords, toggleSavedWord } from '@/reading/wordBank';
 import { Page } from '@/ui/Page';
 
@@ -185,6 +186,12 @@ function BookFlow({ book, night }: { readonly book: Book; readonly night: boolea
     if (bank.words.length > 0) void ctrl.fetch(meetSavedWords, pageWords(step.page));
   }
 
+  /** A tapped word: say it, then open its card. */
+  function openWord(word: string) {
+    say(word);
+    setHelpWord(word);
+  }
+
   function readIt() {
     meetWordStars(current);
     setReadSteps(new Set(readSteps).add(current));
@@ -214,7 +221,7 @@ function BookFlow({ book, night }: { readonly book: Book; readonly night: boolea
             pageLabel={`Page ${step.page + 1} of ${pages.length}`}
             line={line === undefined ? undefined : withName(line, name)}
             text={pages[step.page]!}
-            onWord={hero.wordHelp ? setHelpWord : undefined}
+            onWord={hero.wordHelp ? openWord : undefined}
             markNewWords={hero.markNewWords}
             saved={savedWords}
           />
@@ -316,7 +323,12 @@ function BookFlow({ book, night }: { readonly book: Book; readonly night: boolea
       <WordCard
         word={helpWord}
         saved={savedWords.has(helpWord)}
-        onToggleSave={() => void ctrl.fetch(toggleSavedWord, helpWord)}
+        onToggleSave={
+          // The child's own name isn't a word to practise.
+          helpWord === plainWord(name)
+            ? undefined
+            : () => void ctrl.fetch(toggleSavedWord, helpWord)
+        }
         onClose={() => setHelpWord('')}
       />
       {turning && currentText !== undefined ? (

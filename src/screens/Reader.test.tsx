@@ -1,6 +1,7 @@
 import { DataProvider } from '@data-client/react';
 import { beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import * as Speech from 'expo-speech';
 
 import { ThemeRoot } from '@/theme/ThemeRoot';
 
@@ -123,6 +124,7 @@ describe('Reader', () => {
     await openAs('Arya');
     fireEvent.click(screen.getAllByRole('button', { name: 'Hear the word elephant' })[0]!);
     expect(await screen.findByText('⭐ A huge gray animal with a long trunk.')).toBeTruthy();
+    expect(Speech.speak).toHaveBeenCalledWith('elephant', expect.anything());
     expect(screen.getByRole('button', { name: 'Hear phant' })).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'Close' }));
   });
