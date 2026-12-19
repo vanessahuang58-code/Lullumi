@@ -3,6 +3,7 @@ import {
   a11yState,
   Button,
   Card,
+  Checkbox,
   Heading,
   Inline,
   Input,
@@ -17,12 +18,14 @@ import { StyleSheet, View } from 'react-native';
 import { PaintedFriend } from '@/avatar/PaintedFriend';
 import {
   ageGroupOn,
+  agreedToPromise,
   birthYears,
   getFamilyProfile,
   goalList,
   goals,
   months,
   saveFamilyProfile,
+  withConsent,
   type FamilyValues,
   type Goal,
 } from '@/family/profile';
@@ -33,14 +36,14 @@ import { ChoiceChips } from '@/ui/ChoiceChips';
 import { Loaded } from '@/ui/Loaded';
 import { saveFailedMessage, useSubmit } from '@/ui/useSubmit';
 
-type Step = 'who' | 'kid' | 'check' | 'child' | 'goals' | 'handover';
+type Step = 'who' | 'kid' | 'check' | 'promise' | 'child' | 'goals' | 'handover';
 
 /** The grown-up's steps, for the "step 2 of 3" line. */
-const grownUpSteps: readonly Step[] = ['check', 'child', 'goals'];
+const grownUpSteps: readonly Step[] = ['check', 'promise', 'child', 'goals'];
 
 /**
  * First-time setup, about a minute: who is holding the device, a quick
- * grown-up check, the child's first name and birth month, what the family
+ * grown-up check, the parent's OK to our privacy promise, the child's first name and birth month, what the family
  * wants from Lullumi, then the device goes to the child to make their
  * character.
  */
@@ -65,6 +68,8 @@ function Setup() {
     birthMonth: saved.birthMonth,
     birthYear: saved.birthYear,
     goals: saved.goals,
+    consentedAt: saved.consentedAt,
+    consentVersion: saved.consentVersion,
   });
 
   const reader = useSuspense(getReaderSettings);
@@ -97,7 +102,17 @@ function Setup() {
         ) : null}
         {step === 'kid' ? <GetAGrownUp onHere={() => setStep('check')} /> : null}
         {step === 'check' ? (
-          <GrownUpCheck onPassed={() => setStep('child')} onBack={() => setStep('who')} />
+          <GrownUpCheck onPassed={() => setStep('promise')} onBack={() => setStep('who')} />
+        ) : null}
+        {step === 'promise' ? (
+          <OurPromise
+            agreed={agreedToPromise(family)}
+            onBack={() => setStep('check')}
+            onAgree={() => {
+              setFamily(withConsent(family, new Date()));
+              setStep('child');
+            }}
+          />
         ) : null}
         {step === 'child' ? (
           <AboutChild family={family} onChange={setFamily} onNext={() => setStep('goals')} />
@@ -252,6 +267,100 @@ function GrownUpCheck({
         </Button>
         <Button tone="accent" size="lg" disabled={answer === ''} onPress={check}>
           Check
+        </Button>
+      </Inline>
+    </Stack>
+  );
+}
+
+/** What Lullumi promises a family, each with a tap-for-more note. */
+const promises = [
+  {
+    icon: '📱',
+    text: 'Your child’s name, birth month and character stay on this device.',
+    more: 'We don’t send them to us, so removing Lullumi or clearing its data on this device deletes them for good.',
+  },
+  {
+    icon: '🚫',
+    text: 'No ads. No selling. No tracking.',
+    more: 'We never sell your family’s information, and we never use it to train AI.',
+  },
+  {
+    icon: '✉️',
+    text: 'Any updates go only to you.',
+    more: 'If we send you reading notes or safety alerts, they go only to the email or phone you give us, and you can turn them off any time.',
+  },
+  {
+    icon: '🗝️',
+    text: 'You’re in charge.',
+    more: 'Take back this OK any time: removing Lullumi or clearing its data on this device deletes everything we kept.',
+  },
+] as const;
+
+/**
+ * The parent's notice and OK, which kids'-privacy law (COPPA) asks for
+ * before a child's details are kept. Draft wording: a lawyer reviews it
+ * before launch.
+ */
+function OurPromise({
+  agreed,
+  onBack,
+  onAgree,
+}: {
+  readonly agreed: boolean;
+  readonly onBack: () => void;
+  readonly onAgree: () => void;
+}) {
+  const [ticked, setTicked] = useState(agreed);
+  return (
+    <Stack gap="5">
+      <Lumi size={120} />
+      <Stack gap="2">
+        <Heading level="1" size="lg" style={styles.center}>
+          Our promise to your family
+        </Heading>
+        <Text role="body" tone="secondary" style={styles.center}>
+          Before we ask about your child, here’s what we keep and why. Tap any line for more.
+        </Text>
+      </Stack>
+      <Stack gap="3">
+        {promises.map((p) => (
+          <Tooltip.Root key={p.icon}>
+            <Tooltip.Trigger>
+              <Card padding="4" radius="lg">
+                <Inline gap="3" align="center" wrap="nowrap">
+                  <Text role="body" style={styles.goalIcon} accessible={false}>
+                    {p.icon}
+                  </Text>
+                  <Text role="body" style={styles.shrink}>
+                    {p.text}
+                  </Text>
+                  <Text role="body" tone="secondary" accessible={false}>
+                    ⓘ
+                  </Text>
+                </Inline>
+              </Card>
+            </Tooltip.Trigger>
+            <Tooltip.Content>
+              <Text role="bodySm">{p.more}</Text>
+            </Tooltip.Content>
+          </Tooltip.Root>
+        ))}
+      </Stack>
+      <Card padding="4" radius="lg" style={[styles.agree, ticked && styles.goalOn]}>
+        <Checkbox checked={ticked} onCheckedChange={(c) => setTicked(c === true)}>
+          <Text role="body" style={styles.shrink}>
+            I’m this child’s parent or legal guardian, and I agree to Lullumi’s privacy promise and
+            terms.
+          </Text>
+        </Checkbox>
+      </Card>
+      <Inline gap="3" justify="between" wrap="wrap">
+        <Button variant="soft" tone="neutral" size="lg" onPress={onBack}>
+          Back
+        </Button>
+        <Button tone="accent" size="lg" disabled={!ticked} onPress={onAgree}>
+          I agree
         </Button>
       </Inline>
     </Stack>
@@ -431,5 +540,6 @@ const styles = StyleSheet.create({
   shrink: { flexShrink: 1, flexGrow: 1 },
   tick: { color: brand.honey, fontWeight: '700' },
   tickOff: { opacity: 0 },
+  agree: { borderWidth: 2, borderColor: 'transparent' },
   pass: { fontSize: 22, lineHeight: 30 },
 });

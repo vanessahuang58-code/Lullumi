@@ -1,6 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 
 import { storageKey } from '../src/storage/key';
+import { promiseVersion } from '../src/family/profile';
 
 import { pages } from './pages';
 
@@ -63,7 +64,15 @@ async function leafBoxes(page: Page) {
 test.beforeEach(async ({ page }) => {
   await page.addInitScript(([key, value]) => localStorage.setItem(key, value), [
     storageKey('family'),
-    JSON.stringify({ name: 'Mia', birthMonth: 4, birthYear: 2021, goals: ['fun'], done: true }),
+    JSON.stringify({
+      name: 'Mia',
+      birthMonth: 4,
+      birthYear: 2021,
+      goals: ['fun'],
+      consentedAt: '2026-12-19T20:00:00.000Z',
+      consentVersion: promiseVersion,
+      done: true,
+    }),
   ] as const);
 });
 
