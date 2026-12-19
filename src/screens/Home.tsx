@@ -8,7 +8,6 @@ import hero from '@/assets/brand/home/hero.webp';
 import { Bookshelf } from '@/stories/Bookshelf';
 import { moodList, moods, stories, type Mood } from '@/stories/catalog';
 import { brand } from '@/theme/palette';
-import { ComingSoon } from '@/ui/ComingSoon';
 import { Page } from '@/ui/Page';
 
 /** At most this many books show on the home page; "See all" opens the rest. */
@@ -40,11 +39,11 @@ export function Home() {
         </View>
 
         <Inline gap="3" justify="center" wrap="wrap">
-          <ComingSoon what="The story maker">
-            <Button tone="accent" size="lg" disabled>
+          <Link href="/make" asChild>
+            <Button tone="accent" size="lg">
               ✨ New story
             </Button>
-          </ComingSoon>
+          </Link>
           <Link href="/library" asChild>
             <Button tone="accent" variant="soft" size="lg">
               📚 My library

@@ -1,6 +1,6 @@
 // How a story's words are picked and read, kept apart from the stories
 // themselves so the shelf and reader can use them without loading every book.
-import { schoolGrades, stretchSteps, type SchoolGrade, type WordStretch } from '@/words/grades';
+import { schoolGrades, stretchedGrade, type SchoolGrade, type WordStretch } from '@/words/grades';
 
 import {
   ageGroups,
@@ -35,8 +35,7 @@ const gradeVersions: Readonly<Record<SchoolGrade, StoryVersion>> = {
  * below or above when the parent asks for easier or harder words.
  */
 export function storyVersion(grade: SchoolGrade, stretch: WordStretch): StoryVersion {
-  const shifted = schoolGrades.indexOf(grade) + stretchSteps[stretch];
-  return gradeVersions[schoolGrades[Math.min(Math.max(shifted, 0), schoolGrades.length - 1)]!];
+  return gradeVersions[stretchedGrade(grade, stretch)];
 }
 
 /**

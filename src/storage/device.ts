@@ -41,3 +41,14 @@ export function loadSaved<T>(name: string): T | undefined {
 export function save(name: string, value: unknown): void {
   write(storageKey(name), JSON.stringify(value));
 }
+
+/** Removes what is saved under `name`. */
+export function forget(name: string): void {
+  const key = storageKey(name);
+  memory.delete(key);
+  try {
+    globalThis.localStorage?.removeItem(key);
+  } catch {
+    // Storage can be switched off (private browsing); the copy in memory is gone above.
+  }
+}

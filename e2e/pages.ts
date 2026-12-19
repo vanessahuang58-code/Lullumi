@@ -5,5 +5,6 @@ export const pages = [
   'read',
   'read?book=night-the-stars-fell-down',
   'read?book=night-bakery',
+  'make',
   '+not-found',
 ] as const;

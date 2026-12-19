@@ -1,0 +1,128 @@
+import {
+  blockedParts,
+  blockedPhrases,
+  blockedStarts,
+  blockedWords,
+  safeStarts,
+} from './blockedWordsData';
+
+const blocked = new Set(blockedWords);
+/** Blocked phrases by their first word, so each word checks only the phrases it can start. */
+const phrasesByFirst = new Map<string, string[][]>();
+for (const phrase of blockedPhrases) {
+  const parts = phrase.split(' ');
+  phrasesByFirst.set(parts[0]!, [...(phrasesByFirst.get(parts[0]!) ?? []), parts]);
+}
+/** Glued words longer than this are never one blocked word. */
+const longestBlocked = Math.max(...blockedWords.map((w) => w.length));
+
+/**
+ * Words in a piece of text, with apostrophes kept (don't). Hyphens and commas
+ * split words, and so do digits, so "gun2" is still "gun"; words glued
+ * together ("2g1c") are also checked as one.
+ */
+const wordPattern = /[A-Za-z]+(?:['’][A-Za-z]+)*|[0-9]+/g;
+
+const normalize = (word: string) => word.toLowerCase().replace(/’/g, "'");
+
+/**
+ * Whether a single word must never appear in a Lullumi story: a blocked word
+ * (the list holds every form the dictionary knows: kill, kills, killing), or a
+ * word that starts with or contains a rude part.
+ */
+export function isBlockedWord(word: string): boolean {
+  const w = normalize(word);
+  if (blocked.has(w)) return true;
+  if (blockedParts.some((part) => w.includes(part))) return true;
+  return (
+    blockedStarts.some((start) => w.startsWith(start)) && !safeStarts.some((s) => w.startsWith(s))
+  );
+}
+
+interface Word {
+  readonly text: string;
+  readonly lower: string;
+  readonly start: number;
+  readonly end: number;
+}
+
+function wordsOf(text: string): Word[] {
+  return [...text.matchAll(wordPattern)].map((m) => ({
+    text: m[0],
+    lower: normalize(m[0]),
+    start: m.index,
+    end: m.index + m[0].length,
+  }));
+}
+
+/**
+ * The blocked words and phrases in a list of words, as [first, last] word
+ * indexes. A phrase is caught however its words are joined ("blue-waffle").
+ */
+function blockedRuns(words: readonly Word[]): (readonly [number, number])[] {
+  const runs: (readonly [number, number])[] = [];
+  words.forEach((word, i) => {
+    if (isBlockedWord(word.lower)) runs.push([i, i]);
+    // Words with nothing between them, read as one ("2g1c").
+    let glued = word.lower;
+    for (
+      let j = i + 1;
+      words[j]?.start === words[j - 1]!.end && glued.length < longestBlocked;
+      j++
+    ) {
+      glued += words[j]!.lower;
+      if (isBlockedWord(glued)) runs.push([i, j]);
+    }
+    for (const phrase of phrasesByFirst.get(word.lower) ?? []) {
+      if (phrase.every((part, j) => words[i + j]?.lower === part)) {
+        runs.push([i, i + phrase.length - 1]);
+      }
+    }
+  });
+  return runs;
+}
+
+/** Every blocked word and phrase in a piece of text, lowercase. */
+export function findBlocked(text: string): readonly string[] {
+  const words = wordsOf(text);
+  return blockedRuns(words).map((run) => runText(text, words, run));
+}
+
+/** What a run says, as typed (lowercase). */
+function runText(
+  text: string,
+  words: readonly Word[],
+  [first, last]: readonly [number, number],
+): string {
+  return text.slice(words[first]!.start, words[last]!.end).toLowerCase();
+}
+
+/**
+ * The text with every blocked word and phrase taken out, and what was taken.
+ * Only whole words are checked, so a word still being typed (`ass` in
+ * `assemble`) stays until it is finished: pass `finished: false` while the
+ * child is typing.
+ */
+export function removeBlocked(
+  text: string,
+  { finished = true }: { readonly finished?: boolean } = {},
+): { readonly text: string; readonly removed: readonly string[] } {
+  const words = wordsOf(text);
+  // The word under the cursor may still grow ("gu" becoming "gum").
+  const typing = !finished && words.length > 0 && words[words.length - 1]!.end === text.length;
+  const runs = blockedRuns(typing ? words.slice(0, -1) : words);
+  if (runs.length === 0) return { text, removed: [] };
+  // Join overlapping cuts (a blocked word inside a blocked phrase), then cut from the end.
+  const cuts: [number, number][] = [];
+  for (const [first, last] of [...runs].sort((a, b) => a[0] - b[0])) {
+    const previous = cuts[cuts.length - 1];
+    if (previous && first <= previous[1]) previous[1] = Math.max(previous[1], last);
+    else cuts.push([first, last]);
+  }
+  let out = text;
+  for (const [first, last] of cuts.reverse()) {
+    out = out.slice(0, words[first]!.start) + out.slice(words[last]!.end);
+  }
+  const removed = runs.map((run) => runText(text, words, run));
+  return { text: out.replace(/ {2,}/g, ' '), removed };
+}

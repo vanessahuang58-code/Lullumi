@@ -107,7 +107,7 @@ export class Bookmark extends Entity {
 
 export type BookmarkValues = Pick<Bookmark, 'id' | 'step' | 'picks'>;
 
-const bookmarkName = (book: string) => `bookmark:${book}`;
+export const bookmarkName = (book: string) => `bookmark:${book}`;
 
 export const getBookmark = new Endpoint(
   async ({ book }: { book: string }) => ({
