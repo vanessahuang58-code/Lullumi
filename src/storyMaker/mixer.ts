@@ -203,7 +203,7 @@ export function mixStory(request: MixRequest, dictionary: Dictionary): MadeStory
     storyText(story)
       .join(' ')
       .toLowerCase()
-      .match(/[a-z]+/g),
+      .match(/[a-z]+(?:['’][a-z]+)*/g),
   );
   const used = (word: string) =>
     word

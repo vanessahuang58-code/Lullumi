@@ -115,10 +115,11 @@ function IdeaForm() {
   const [tuckedAway, setTuckedAway] = useState(false);
   // Load the word list while the child types, not after they tap Make.
   useEffect(getStoryMakerReady, []);
-  const [status, setStatus] = useState<'ready' | 'making' | 'failed'>('ready');
-  const making = status === 'making';
+  // "opened": the new story is showing; back here, the form is ready for another.
+  const [status, setStatus] = useState<'ready' | 'making' | 'opened' | 'failed'>('ready');
+  const making = status === 'making' || status === 'opened';
   // Back from the story it opened: ready to make another.
-  useFocusEffect(useCallback(() => setStatus((now) => (now === 'making' ? 'ready' : now)), []));
+  useFocusEffect(useCallback(() => setStatus((now) => (now === 'opened' ? 'ready' : now)), []));
 
   function changeIdea(text: string) {
     // A finished blocked word vanishes as soon as the child types past it.
@@ -139,6 +140,7 @@ function IdeaForm() {
         grade: stretchedGrade(settings.grade, settings.words),
       });
       // Stay "mixing" while the new story opens.
+      setStatus('opened');
       router.push({ pathname: '/make', params: { story: made.id } });
     } catch (error) {
       console.warn('Could not make a story', error);

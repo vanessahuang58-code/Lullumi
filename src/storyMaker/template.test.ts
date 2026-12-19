@@ -8,5 +8,8 @@ describe('withArticle', () => {
     expect(withArticle('owl')).toBe('an owl');
     expect(withArticle('magnetic tiles')).toBe('magnetic tiles');
     expect(withArticle('the moon')).toBe('the moon');
+    expect(withArticle('oasis')).toBe('an oasis');
+    expect(withArticle('lens')).toBe('a lens');
+    expect(withArticle('canvas')).toBe('a canvas');
   });
 });

@@ -296,7 +296,7 @@ export function readIdea(text: string, dictionary: Dictionary): Idea {
   if (friend) {
     // Where the friend's words end, so "a polar bear who..." reads its clause too.
     const end = listed?.end ?? fromDictionary?.end ?? -1;
-    const about = end >= 0 ? clauseAfter(lower, end, dictionary) : undefined;
+    const about = end >= 0 ? clauseAfter(lower, end) : undefined;
     friend = { ...friend, ...(name && { name }), ...(about && { about }) };
   }
 
@@ -362,20 +362,9 @@ const gentleLooks = new Set(
   ),
 );
 
-/** Things a clause may name: animals, food, plants, made things, places, nature and weather, never people. */
-const gentleKinds = new Set<WordKind>([
-  'animal',
-  'food',
-  'plant',
-  'thing',
-  'place',
-  'nature',
-  'weather',
-]);
-
-/** Things and places a clause never names, though their kind is allowed: weapons and death. */
-const unkindThings = new Set(
-  'knife knives sword swords dagger daggers axe axes spear spears arrow arrows bow bows gun guns cannon cannons bomb bombs poison grave graves graveyard graveyards cemetery cemeteries coffin coffins tomb tombs skull skulls skeleton skeletons blood trap traps cage cages jail prison'.split(
+/** Places and sky things a clause may name, besides our own ingredient lists. */
+const gentlePlaces = new Set(
+  'moon sun stars star sky clouds cloud rainbow sea ocean beach shore waves river lake pond stream forest woods jungle meadow garden park hill hills mountain mountains island space planet planets castle library school home house farm zoo city town village snow rain puddles puddle'.split(
     ' ',
   ),
 );
@@ -388,11 +377,7 @@ const eating = new Set(['eat', 'eats']);
  * becomes "who could fly". Only gentle words, and only a whole clause that
  * ends on a word that means something, so it always reads well and kindly.
  */
-function clauseAfter(
-  lower: readonly string[],
-  at: number,
-  dictionary: Dictionary,
-): string | undefined {
+function clauseAfter(lower: readonly string[], at: number): string | undefined {
   let i = at + 1;
   // Skip "named Sparkle".
   if (lower[i] === 'named' || lower[i] === 'called') i += 2;
@@ -406,15 +391,18 @@ function clauseAfter(
   if (rest.length > 6) return undefined;
   // Whatever a friend eats must be food, wherever "eat" comes in the clause.
   const onlyFood = eating.has(verb) || rest.some((w) => eating.has(w));
+  // Things come only from our own hand-checked lists, never people (jobs).
   const gentle = (w: string) => {
     if (skipWords.has(w) || gentleDoings.has(w) || gentleLooks.has(w)) return true;
-    const kind = dictionary.lookup(w)?.kind;
-    if (kind === undefined || !gentleKinds.has(kind) || unkindThings.has(w)) return false;
-    return !onlyFood || kind === 'food';
+    if (gentlePlaces.has(w)) return !onlyFood;
+    const item = findIngredient(w);
+    if (!item || item.deck === 'jobs') return false;
+    return !onlyFood || item.deck === 'foods';
   };
   if (!rest.every(gentle)) return undefined;
   const last = rest.at(-1);
-  // Only "can" stands alone ("who can"); no clause ends on a little word like "the".
+  // Only "can" stands alone ("who can"); no clause ends on a little word like
+  // "the", though a size word ends one fine ("who was tiny").
   if (last === undefined && verb !== 'can') return undefined;
   const endsOnFiller =
     last !== undefined && skipWords.has(last) && !gentleDoings.has(last) && !gentleLooks.has(last);

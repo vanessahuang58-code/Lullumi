@@ -90,8 +90,9 @@ export function article(word: string): 'a' | 'an' {
 /** "a golden key", or the words as they are when they already start with "a", "an", "the" or a number. */
 export function withArticle(words: string): string {
   if (/^(a|an|the|some|two|three|\d)\s/i.test(words)) return words;
-  // "Magnetic tiles", never "a magnetic tiles".
-  if (soundsPlural(words)) return words;
+  // "Magnetic tiles", never "a magnetic tiles"; but "an oasis", "a lens", "a bus".
+  const last = words.split(' ').pop() ?? words;
+  if (soundsPlural(words) && !/(is|as|os|us|ns)$/.test(last)) return words;
   return `${article(words)} ${words}`;
 }
 
