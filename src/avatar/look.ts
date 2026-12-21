@@ -15,7 +15,12 @@ import {
   kidHair,
   kidInfo,
   kids,
+  markingsFor,
   paintedOn,
+  petEyeColors,
+  petFurColors,
+  petSexes,
+  thingsFor,
   shoePatterns,
   skinTones,
   type Kid,
@@ -41,6 +46,45 @@ export interface LookValues {
    */
   readonly accessories: readonly number[];
   readonly companion: number;
+  /** The companion's dress-up: girl (0) or boy (1), fur, markings, eyes and worn things. */
+  readonly petSex: number;
+  readonly petFur: number;
+  /** An index into `markingsFor(companion)`: each friend has its own. */
+  readonly petMarkings: number;
+  readonly petEye: number;
+  readonly petHead: number;
+  readonly petBody: number;
+}
+
+/** The companion as it is in the books: their own girl or boy, nothing changed. */
+function friendStart(companion: number) {
+  return {
+    companion,
+    petSex: companions[companion]?.girl === false ? 1 : 0,
+    petFur: 0,
+    petMarkings: 0,
+    petEye: 0,
+    petHead: 0,
+    petBody: 0,
+  };
+}
+
+/**
+ * Swaps in another companion: girl or boy and markings start as that friend's
+ * own, while fur, eyes and any worn thing the new friend also has carry over.
+ */
+export function switchCompanion(look: LookValues, companion: number): LookValues {
+  const start = friendStart(companion);
+  const carry = (kind: 'head' | 'body', worn: number) =>
+    Math.max(0, thingsFor(companion, kind).indexOf(thingsFor(look.companion, kind)[worn] ?? ''));
+  return {
+    ...look,
+    companion,
+    petSex: start.petSex,
+    petMarkings: 0,
+    petHead: carry('head', look.petHead),
+    petBody: carry('body', look.petBody),
+  };
 }
 
 /** How a kid looks before anything is picked: their painting as it is. */
@@ -60,7 +104,7 @@ export function startingLook(kid: Kid, companion = 0): LookValues {
     shoes: 0,
     shoeColor: 0,
     accessories: [],
-    companion,
+    ...friendStart(companion),
   };
 }
 
@@ -83,6 +127,12 @@ export class AvatarLook extends Entity implements LookValues {
   readonly shoeColor: number = 0;
   readonly accessories: readonly number[] = [];
   readonly companion: number = 0;
+  readonly petSex: number = girlStart.petSex;
+  readonly petFur: number = 0;
+  readonly petMarkings: number = 0;
+  readonly petEye: number = 0;
+  readonly petHead: number = 0;
+  readonly petBody: number = 0;
 
   static override key = 'AvatarLook';
 
@@ -97,6 +147,7 @@ export class AvatarLook extends Entity implements LookValues {
     const worn = Array.isArray(input.accessories)
       ? input.accessories.filter((a) => pick(a, accessories.length, -1) >= 0)
       : [];
+    const companion = pick(input.companion, companions.length, 0);
     return {
       id: 'avatar',
       kid,
@@ -112,7 +163,13 @@ export class AvatarLook extends Entity implements LookValues {
       shoes: pick(input.shoes, shoePatterns.length, 0),
       shoeColor: pick(input.shoeColor, clothColors.length, 0),
       accessories: wearOnePerPlace(wearable(kid, worn)),
-      companion: pick(input.companion, companions.length, 0),
+      companion,
+      petSex: pick(input.petSex, petSexes.length, friendStart(companion).petSex),
+      petFur: pick(input.petFur, petFurColors.length, 0),
+      petMarkings: pick(input.petMarkings, markingsFor(companion).length, 0),
+      petEye: pick(input.petEye, petEyeColors.length, 0),
+      petHead: pick(input.petHead, thingsFor(companion, 'head').length, 0),
+      petBody: pick(input.petBody, thingsFor(companion, 'body').length, 0),
     };
   }
 }
@@ -155,7 +212,10 @@ export function toggleAccessory(worn: readonly number[], a: number): number[] {
 
 /** Each single pick's choices by name: what the device saves, so new or moved options keep a look. */
 const choiceNames: Readonly<
-  Record<Exclude<keyof LookValues, 'kid' | 'accessories'>, readonly string[]>
+  Record<
+    Exclude<keyof LookValues, 'kid' | 'accessories' | 'petMarkings' | 'petHead' | 'petBody'>,
+    readonly string[]
+  >
 > = {
   skin: skinTones.map(([name]) => name),
   eye: eyeColors.map(([name]) => name),
@@ -169,12 +229,21 @@ const choiceNames: Readonly<
   shoes: shoePatterns,
   shoeColor: clothColors.map(([name]) => name),
   companion: companions.map((c) => c.name),
+  petSex: petSexes,
+  petFur: petFurColors.map(([name]) => name),
+  petEye: petEyeColors.map(([name]) => name),
 };
 const accessoryNames: readonly string[] = accessories.map((a) => a.name);
 const choiceKeys = Object.keys(choiceNames) as (keyof typeof choiceNames)[];
 
 /** A look as the device keeps it: the kid, and every pick by its option's name. */
-type SavedLook = { readonly kid?: unknown; readonly accessories?: unknown } & {
+type SavedLook = {
+  readonly kid?: unknown;
+  readonly accessories?: unknown;
+  readonly petMarkings?: unknown;
+  readonly petHead?: unknown;
+  readonly petBody?: unknown;
+} & {
   readonly [key in keyof typeof choiceNames]?: unknown;
 };
 
@@ -183,6 +252,9 @@ export function lookToSaved(look: LookValues): SavedLook {
   const saved: Record<string, unknown> = { kid: look.kid };
   for (const key of choiceKeys) saved[key] = choiceNames[key][look[key]];
   saved.accessories = look.accessories.map((a) => accessoryNames[a]);
+  saved.petMarkings = markingsFor(look.companion)[look.petMarkings];
+  saved.petHead = thingsFor(look.companion, 'head')[look.petHead];
+  saved.petBody = thingsFor(look.companion, 'body')[look.petBody];
   return saved;
 }
 
@@ -200,6 +272,23 @@ export function lookFromSaved(saved: SavedLook | null | undefined): Partial<Look
     look.accessories = saved.accessories
       .map((name: unknown) => (typeof name === 'string' ? accessoryNames.indexOf(name) : -1))
       .filter((i) => i >= 0);
+  // Markings and worn things are named among the saved companion's own.
+  if (typeof look.companion === 'number') {
+    const companion = look.companion;
+    const own = (value: unknown, names: readonly string[]) => {
+      const i = typeof value === 'string' ? names.indexOf(value) : -1;
+      return i >= 0 ? i : undefined;
+    };
+    const lists = {
+      petMarkings: markingsFor(companion),
+      petHead: thingsFor(companion, 'head'),
+      petBody: thingsFor(companion, 'body'),
+    };
+    for (const key of ['petMarkings', 'petHead', 'petBody'] as const) {
+      const i = own(saved[key], lists[key]);
+      if (i !== undefined) look[key] = i;
+    }
+  }
   return look as Partial<LookValues>;
 }
 

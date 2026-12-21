@@ -33,11 +33,38 @@ import pupBody from '@/assets/avatar/pets/pup-body.png';
 import pupHead from '@/assets/avatar/pets/pup-head.png';
 import wolfBody from '@/assets/avatar/pets/wolf-body.png';
 import wolfHead from '@/assets/avatar/pets/wolf-head.png';
+import axolotlBodyLayers from '@/assets/avatar/pets/layers/axolotl-body.png';
+import bearBodyLayers from '@/assets/avatar/pets/layers/bear-body.png';
+import bunnyBodyLayers from '@/assets/avatar/pets/layers/bunny-body.png';
+import bunnyHeadLayers from '@/assets/avatar/pets/layers/bunny-head.png';
+import catBodyLayers from '@/assets/avatar/pets/layers/cat-body.png';
+import catHeadLayers from '@/assets/avatar/pets/layers/cat-head.png';
+import foxBodyLayers from '@/assets/avatar/pets/layers/fox-body.png';
+import foxHeadLayers from '@/assets/avatar/pets/layers/fox-head.png';
+import mouseBodyLayers from '@/assets/avatar/pets/layers/mouse-body.png';
+import petBodyThingSheet from '@/assets/avatar/pets/things/body.png';
+import petHeadThingSheet from '@/assets/avatar/pets/things/head.png';
+import pupBodyLayers from '@/assets/avatar/pets/layers/pup-body.png';
+import pupHeadLayers from '@/assets/avatar/pets/layers/pup-head.png';
+import redpandaBodyLayers from '@/assets/avatar/pets/layers/redpanda-body.png';
+import wolfBodyLayers from '@/assets/avatar/pets/layers/wolf-body.png';
+import wolfHeadLayers from '@/assets/avatar/pets/layers/wolf-head.png';
+import catMarkings from '@/assets/avatar/pets/layers/cat-markings.png';
+import bunnyMarkings from '@/assets/avatar/pets/layers/bunny-markings.png';
+import foxMarkings from '@/assets/avatar/pets/layers/fox-markings.png';
+import pupMarkings from '@/assets/avatar/pets/layers/pup-markings.png';
+import wolfMarkings from '@/assets/avatar/pets/layers/wolf-markings.png';
+import bearMarkings from '@/assets/avatar/pets/layers/bear-markings.png';
+import mouseMarkings from '@/assets/avatar/pets/layers/mouse-markings.png';
+import axolotlMarkings from '@/assets/avatar/pets/layers/axolotl-markings.png';
+import redpandaMarkings from '@/assets/avatar/pets/layers/redpanda-markings.png';
+import petTabSheet from '@/assets/avatar/pets/things/tabs.png';
 import ribbon from '@/assets/avatar/ribbon.webp';
+import companionRibbonImage from '@/assets/avatar/ribbon-companion.png';
 import stage from '@/assets/avatar/stage.webp';
 import thumbSheet from '@/assets/avatar/thumbs.webp';
 
-import type { Garment, Kid, PaintedPet as PaintedPetName } from './options';
+import type { Garment, Kid, PaintedPet as PaintedPetName, PetId } from './options';
 
 export const kidSheets: Readonly<Record<Kid, number>> = { girl, boy, boy2 };
 
@@ -167,3 +194,41 @@ export const drawnPetFrames = { w: 280, h: 300, count: 4 } as const;
 export const patternTiles = { size: 64, count: 15 } as const;
 /** The hairstyle sketch sheets: 128 × 104 frames. */
 export const hairSketchFrames = { w: 128, h: 104, count: 9 } as const;
+
+/** Each dress-up friend's layer sheets, by part (see scripts/avatar/pets.py). */
+export const petLayerSheets: Readonly<Record<PetId, { body: number; head?: number }>> = {
+  cat: { body: catBodyLayers, head: catHeadLayers },
+  bunny: { body: bunnyBodyLayers, head: bunnyHeadLayers },
+  fox: { body: foxBodyLayers, head: foxHeadLayers },
+  pup: { body: pupBodyLayers, head: pupHeadLayers },
+  wolf: { body: wolfBodyLayers, head: wolfHeadLayers },
+  bear: { body: bearBodyLayers },
+  mouse: { body: mouseBodyLayers },
+  axolotl: { body: axolotlBodyLayers },
+  redpanda: { body: redpandaBodyLayers },
+};
+/** Each dress-up friend's marking swatches: 64 × 64 each, in the order of its markings. */
+export const petMarkingSheets: Readonly<Record<PetId, number>> = {
+  cat: catMarkings,
+  bunny: bunnyMarkings,
+  fox: foxMarkings,
+  pup: pupMarkings,
+  wolf: wolfMarkings,
+  bear: bearMarkings,
+  mouse: mouseMarkings,
+  axolotl: axolotlMarkings,
+  redpanda: redpandaMarkings,
+};
+/** The sheets of things a friend wears: 200 × 200 frames (drawn at twice that). */
+export const petThingSheets = { head: petHeadThingSheet, body: petBodyThingSheet } as const;
+/** Where a thing's frame meets the friend: the top of the head, or the neck, and the width it is drawn for. */
+export const petThingFrame = {
+  size: 200,
+  head: { x: 100, y: 120, width: 120 },
+  body: { x: 100, y: 60, width: 100 },
+} as const;
+
+/** The dress-up page's tab icons: 100 × 100 each, head, body, colour, style. */
+export { petTabSheet };
+/** "Customize Your Companion!": the dress-up page's title ribbon, cut from Vanessa's design. */
+export const companionRibbon = { source: companionRibbonImage, size: { w: 951, h: 170 } } as const;

@@ -1,0 +1,128 @@
+{
+  "cat": {
+    "w": 178,
+    "h": 228,
+    "parts": ["body", "head"],
+    "fur": "#71467F",
+    "markings": ["Tabby stripes", "Patches", "Spots"],
+    "eyes": [
+      [103, 78, 15, 15],
+      [152, 71, 9, 14]
+    ],
+    "eyeColor": true,
+    "head": [104, 40, 104, -12],
+    "neck": [112, 126, 73, -6]
+  },
+  "bunny": {
+    "w": 222,
+    "h": 295,
+    "parts": ["body", "head"],
+    "fur": "#F4DDC4",
+    "markings": ["Patches", "Freckles", "Spots"],
+    "eyes": [
+      [133, 132, 23, 19],
+      [200, 118, 8, 14]
+    ],
+    "eyeColor": true,
+    "head": [150, 88, 104, -8],
+    "neck": [146, 186, 104, -4]
+  },
+  "fox": {
+    "w": 258,
+    "h": 275,
+    "parts": ["body", "head"],
+    "fur": "#E06626",
+    "markings": ["Patches", "Freckles", "Stripes"],
+    "eyes": [
+      [165, 112, 25, 18],
+      [227, 90, 8, 12]
+    ],
+    "eyeColor": true,
+    "head": [162, 66, 118, -10],
+    "neck": [186, 158, 73, -6]
+  },
+  "pup": {
+    "w": 265,
+    "h": 282,
+    "parts": ["body", "head"],
+    "fur": "#C88045",
+    "markings": ["Patches", "Spots", "Freckles"],
+    "eyes": [
+      [157, 82, 23, 21],
+      [218, 65, 9, 14]
+    ],
+    "eyeColor": true,
+    "head": [178, 32, 122, -10],
+    "neck": [170, 146, 109, -4]
+  },
+  "wolf": {
+    "w": 187,
+    "h": 269,
+    "parts": ["body", "head"],
+    "fur": "#6F677D",
+    "markings": ["Patches", "Stripes", "Freckles"],
+    "eyes": [
+      [107, 110, 17, 18],
+      [150, 89, 6, 8]
+    ],
+    "eyeColor": true,
+    "head": [110, 64, 104, -12],
+    "neck": [100, 166, 84, -4]
+  },
+  "bear": {
+    "w": 280,
+    "h": 300,
+    "parts": ["body"],
+    "fur": "#A8774F",
+    "markings": ["Patches", "Spots", "Freckles"],
+    "eyes": [
+      [112, 152, 10, 6],
+      [168, 152, 10, 6]
+    ],
+    "eyeColor": false,
+    "head": [140, 52, 150, 0],
+    "neck": [140, 186, 154, 0]
+  },
+  "mouse": {
+    "w": 280,
+    "h": 300,
+    "parts": ["body"],
+    "fur": "#C6C1D4",
+    "markings": ["Spots", "Patches", "Stripes"],
+    "eyes": [
+      [118.5, 139.5, 9, 12],
+      [160.5, 139.5, 9, 12]
+    ],
+    "eyeColor": true,
+    "head": [140, 92, 130, 0],
+    "neck": [140, 204, 129, 0]
+  },
+  "axolotl": {
+    "w": 280,
+    "h": 300,
+    "parts": ["body"],
+    "fur": "#FAC3D6",
+    "markings": ["Spots", "Freckles", "Patches"],
+    "eyes": [
+      [117.5, 139.5, 10, 13],
+      [161.5, 139.5, 10, 13]
+    ],
+    "eyeColor": true,
+    "head": [140, 76, 140, 0],
+    "neck": [140, 200, 140, 0]
+  },
+  "redpanda": {
+    "w": 280,
+    "h": 300,
+    "parts": ["body"],
+    "fur": "#D8673A",
+    "markings": ["Ring stripes", "Patches", "Freckles"],
+    "eyes": [
+      [116, 137, 9, 9],
+      [161, 137, 9, 9]
+    ],
+    "eyeColor": true,
+    "head": [140, 84, 140, 0],
+    "neck": [140, 212, 140, 0]
+  }
+}
