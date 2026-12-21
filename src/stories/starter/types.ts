@@ -2,11 +2,13 @@ import type { Mood } from '../catalog';
 
 import type { Touch, Voice } from './craft';
 
-/** The four age bands a parent picks from. */
-export type AgeGroup = '2-3' | '4-5' | '6-7' | '8-9';
+/** The age groups stories are written for, youngest first. */
+export const ageGroups = ['2-3', '4-5', '6-7', '8-9'] as const;
+export type AgeGroup = (typeof ageGroups)[number];
 
-/** Three reading levels inside every age band, from easiest to hardest. */
-export type ReadingLevel = 'simple' | 'harder' | 'challenging';
+/** The reading levels inside each age group, easiest first. */
+export const readingLevels = ['simple', 'harder', 'challenging'] as const;
+export type ReadingLevel = (typeof readingLevels)[number];
 
 /** The genre shelves of the story library, and what each is called. */
 export const genres = {
