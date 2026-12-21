@@ -32,8 +32,11 @@ const tallest = 2;
  * work. A timer, not the next frame: frames stop in a hidden tab.
  */
 function pause(): Promise<void> {
-  return new Promise((resolve) => setTimeout(resolve, 50));
+  return new Promise((resolve) => setTimeout(resolve, framesTime));
 }
+
+/** About three screen frames: long enough for the screen to draw, too short to notice. */
+const framesTime = 50;
 
 /** The picture as a coloring page (black outlines on white), as an image address. */
 export async function coloringPage(picture: number): Promise<string> {

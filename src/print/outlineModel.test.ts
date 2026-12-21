@@ -43,5 +43,6 @@ describe('outlineStrength', () => {
 
   it('refuses sizes the finder can’t line up', () => {
     expect(() => outlineStrength(new Uint8ClampedArray(10 * 8 * 4), 10, 8)).toThrow();
+    expect(() => outlineStrength(new Uint8ClampedArray(8 * 8), 8, 8)).toThrow();
   });
 });
