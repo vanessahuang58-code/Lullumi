@@ -4,8 +4,8 @@
 
 import { S, kid } from './shorthands.mjs';
 
-/** The friends' looks, so every cover draws a companion the same way. */
-const look = {
+/** The friends' looks, so every cover (and the crew portraits) draws a companion the same way. */
+export const look = {
   lumi: { kind: 'fox' },
   luna: { kind: 'wolf', color: '#9ea3b0', belly: '#eef0f4', extras: ['headstar'] },
   dream: { kind: 'bunny' },

@@ -1,10 +1,21 @@
-import { a11yState, Button, Card, Heading, Inline, Stack, Text } from '@reactive/silk-native';
+import {
+  a11yState,
+  Button,
+  Card,
+  Heading,
+  Inline,
+  Pressable,
+  Stack,
+  Text,
+} from '@reactive/silk-native';
 import { Image } from 'expo-image';
 import { Link } from 'expo-router';
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import hero from '@/assets/brand/home/hero.webp';
+import crewBanner from '@/assets/crew/banner.webp';
+import { crew } from '@/crew/friends';
 import { Bookshelf } from '@/stories/Bookshelf';
 import { moodList, moods, stories, type Mood } from '@/stories/catalog';
 import { brand } from '@/theme/palette';
@@ -51,6 +62,8 @@ export function Home() {
             </Button>
           </Link>
         </Inline>
+
+        <MeetTheCrew />
 
         <Stack gap="3">
           <Heading level="2" size="md">
@@ -114,6 +127,29 @@ export function Home() {
   );
 }
 
+/** The galaxy tab that opens Meet the Lullumi Crew: the friends under the stars, and a name tag. */
+function MeetTheCrew() {
+  return (
+    <Link href="/crew" asChild>
+      <Pressable
+        accessibilityRole="link"
+        accessibilityLabel={`Meet the Lullumi Crew: ${crew.length} animal friends`}
+        style={styles.crew}
+      >
+        <Image source={crewBanner} style={styles.crewArt} contentFit="cover" accessible={false} />
+        <View style={styles.crewTag}>
+          <Text role="label" style={styles.crewTitle}>
+            🌌 Meet the Lullumi Crew
+          </Text>
+          <Text role="caption" style={styles.crewText}>
+            {`Tap to meet all ${crew.length} friends →`}
+          </Text>
+        </View>
+      </Pressable>
+    </Link>
+  );
+}
+
 const styles = StyleSheet.create({
   hero: { width: '100%', maxWidth: 620, alignSelf: 'center', borderRadius: 28, overflow: 'hidden' },
   // The picture is 1228 × 1281.
@@ -127,6 +163,21 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
     opacity: 0,
   },
+  crew: {
+    width: '100%',
+    maxWidth: 620,
+    alignSelf: 'center',
+    borderRadius: 28,
+    overflow: 'hidden',
+    borderWidth: 2,
+    borderColor: brand.honey,
+    backgroundColor: brand.night,
+  },
+  // The banner is 1200 × 800; the tab shows its middle as a wide strip.
+  crewArt: { width: '100%', aspectRatio: 2 },
+  crewTag: { paddingHorizontal: 16, paddingVertical: 12, gap: 2 },
+  crewTitle: { color: brand.moonlight, fontSize: 20, lineHeight: 26 },
+  crewText: { color: brand.honey },
   vibe: { flexGrow: 1, flexBasis: 280, borderWidth: 2, borderColor: 'transparent' },
   picked: { borderColor: brand.honey },
   vibeIcon: { fontSize: 36, lineHeight: 44 },
