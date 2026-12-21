@@ -25,7 +25,11 @@ export interface LineArt {
 const zoom = 2;
 /** The pen, in pixels of the zoomed picture (about 1/200 of the picture across). */
 const pen = 7;
-/** Gaps up to this wide (pixels of the zoomed picture) are joined; odd, so the brush centers on a pixel. */
+/**
+ * Gaps up to this wide (pixels of the zoomed picture) are joined; odd, so the
+ * brush centers on a pixel. Narrower than the pen: a wider brush joins
+ * nearby lines that should stay apart.
+ */
 const gap = 5;
 /** Side twigs up to this long (pixels) are dropped from lines. */
 const twig = 8;
@@ -35,7 +39,10 @@ const smoothing = 5;
 const mostInk = 0.12;
 /** Short marks are kept only this long or longer, and only when the finder is this sure of them. */
 const shortest = { length: 12, sureness: 0.95 } as const;
-/** A closed shape (a head, a moon, a ball) is kept from this long (pixels around): it outlines a thing, where an open swirl is brushwork. */
+/**
+ * A closed shape (a head, a moon, a ball) is kept from this long (pixels
+ * around): it outlines a thing, where an open swirl is brushwork.
+ */
 const smallestShape = 100;
 
 /**
@@ -402,7 +409,11 @@ function smooth(points: Float32Array): Float32Array {
   return current;
 }
 
-/** About how much of the page the strokes cover: each pixel of line drawn a pen wide (crossings count twice). */
+/**
+ * About how much of the page the strokes cover: each pixel of line counted a
+ * pen wide. Where strokes cross or run close, ink is counted twice, so a page
+ * reads a little busier than it is.
+ */
 function inkCovered(line: Uint8Array): number {
   return (line.reduce((sum, v) => sum + v, 0) * pen) / line.length;
 }

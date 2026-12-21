@@ -15,6 +15,7 @@ import { printBook } from './printBook';
 import {
   defaultPrintOptions,
   pagePicture,
+  printedPictures,
   pictureStyles,
   printedPages,
   sheetLayouts,
@@ -62,8 +63,7 @@ export function PrintSetup({
   const [drawn, setDrawn] = useState(0);
   const pages = printedPages(book, hero, version);
   const sheets = toSheets(pages, options.layout);
-  const pictureCount = new Set(pages.map(pagePicture).filter((picture) => picture !== undefined))
-    .size;
+  const pictureCount = printedPictures(pages).size;
 
   function print() {
     setStatus('preparing');
@@ -78,6 +78,14 @@ export function PrintSetup({
       () => setStatus('ready'),
       () => setStatus('failed'),
     );
+  }
+
+  /** The Print button's words: while coloring pages are drawn, how many are done. */
+  function printLabel() {
+    if (status !== 'preparing') return '🖨️ Print';
+    return options.pictures === 'coloring'
+      ? `Drawing coloring pages… ${drawn} of ${pictureCount}`
+      : 'Getting the pages ready…';
   }
 
   return (
@@ -131,11 +139,7 @@ export function PrintSetup({
 
         <Inline gap="3">
           <Button tone="accent" size="lg" disabled={status === 'preparing'} onPress={print}>
-            {status !== 'preparing'
-              ? '🖨️ Print'
-              : options.pictures === 'coloring'
-                ? `Drawing coloring pages… ${drawn} of ${pictureCount}`
-                : 'Getting the pages ready…'}
+            {printLabel()}
           </Button>
         </Inline>
       </Stack>

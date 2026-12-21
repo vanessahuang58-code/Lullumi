@@ -93,6 +93,11 @@ export function pagePicture(page: PrintedPage): number | undefined {
   return page.kind === 'cover' || page.kind === 'page' ? page.picture : undefined;
 }
 
+/** Each picture the printed book shows, once. */
+export function printedPictures(pages: readonly PrintedPage[]): Set<number> {
+  return new Set(pages.map(pagePicture).filter((picture) => picture !== undefined));
+}
+
 /**
  * Every page of a book as it prints, in the app's reading order: the cover
  * (the first page's painting, as in the app), each story page with its

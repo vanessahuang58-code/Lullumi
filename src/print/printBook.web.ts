@@ -2,7 +2,7 @@ import { Asset } from 'expo-asset';
 
 import { paper } from '@/theme/palette';
 
-import { pagePicture, printDocument, type PrintedPage, type PrintOptions } from './printedBook';
+import { printDocument, printedPictures, type PrintedPage, type PrintOptions } from './printedBook';
 
 /** The browser prints; the iPhone app doesn't yet (see `printBook.ts`). */
 export const canPrint = true;
@@ -121,7 +121,7 @@ export async function printBook(
   title: string,
   outlines: (picture: number) => Promise<string>,
 ): Promise<void> {
-  const pictures = new Set(pages.map(pagePicture).filter((picture) => picture !== undefined));
+  const pictures = printedPictures(pages);
   const addresses = new Map<number, string>();
   // One at a time: each coloring page holds the screen for a moment, and the screen draws between them.
   for (const picture of pictures) {
