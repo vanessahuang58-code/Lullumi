@@ -1,168 +1,394 @@
 /**
- * Turns a painting into a coloring page: simple dark outlines on white that
- * follow the true shapes of the characters and things. Each pixel's brightness
- * is compared with its surroundings (a soft blur against a wider one): a pixel
- * clearly darker than its neighborhood is part of a line, looked for at two
- * sizes: thin ink lines and the broad edges of shapes. Lines are then
- * thickened a little, which also joins small gaps, and short marks are
- * dropped, so brush texture and shading don't print. Tuned for pictures traced
- * 640 pixels across.
+ * Turns the outline finder's answer (`outlineModel.ts`: how strongly each
+ * pixel is an outline a person would draw) into a coloring page: smooth,
+ * even pen strokes along the clear lines, the way a coloring book is drawn.
+ *
+ * The clear lines are found at twice the finder's size, joined across small
+ * gaps, thinned to one pixel and split into strokes. Side twigs and short
+ * marks are dropped, except short marks the finder is sure of (eyes, a
+ * smile). Each stroke is smoothed, so it draws as one easy curve. A busy
+ * painting keeps only its longest, clearest lines until the page is simple
+ * enough to color.
  */
 
-/** Outlines this close to the edge are cut off by the edge, not drawn. */
-const edge = 6;
-/** Ink blobs smaller than this many pixels are paint texture, not outlines. */
-const smallestLine = 200;
+/** A coloring page: strokes to draw with a round pen, in a picture `width` × `height`. */
+export interface LineArt {
+  readonly width: number;
+  readonly height: number;
+  /** The pen's width in pixels. */
+  readonly pen: number;
+  /** Each stroke's points, x then y, one after another. */
+  readonly strokes: readonly Float32Array[];
+}
+
+/** Lines are found at this many times the finder's size, so strokes follow shapes closely. */
+const zoom = 2;
+/** The pen, in pixels of the zoomed picture (about 1/200 of the picture across). */
+const pen = 5;
+/** Side twigs up to this long (pixels) are dropped from lines. */
+const twig = 8;
+/** How far (pixels each way) each stroke is smoothed. */
+const smoothing = 5;
+/** The most of a page strokes may cover; a busier painting keeps only its clearest lines. */
+const mostInk = 0.12;
+/** Short marks are kept only this long or longer, and only when the finder is this sure of them. */
+const shortest = { length: 12, sureness: 0.95 } as const;
 
 /**
- * The two sizes lines are looked for at: thin painted ink lines, and the
- * broad edges of shapes (a cloud against the sky). For each, the blur that
- * keeps the line, the wider blur that stands for its surroundings (pixels each
- * way), and how much darker than its surroundings a pixel must be (0–255).
+ * Each try at a busy painting asks for clearer and longer lines. A line is
+ * seeded where the finder is at least `seed` sure, runs on while it is at
+ * least `follow` sure, and is kept when it is `length` pixels long.
  */
-const lineSizes = [
-  { soft: 1, wide: 3, darker: 12 },
-  { soft: 2, wide: 6, darker: 14 },
-] as const;
-
-/** The most of a page outlines may cover; a busier painting keeps only its clearest lines. */
-const mostInk = 0.16;
-/** How much clearer a line must be on each try at a busy painting, and when to stop trying. */
-const clearerStep = 0.15;
-const clearestTried = 3;
+const tries = Array.from({ length: 8 }, (_, step) => ({
+  follow: 0.5 + 0.015 * step,
+  seed: 0.92 + 0.005 * step,
+  length: 120 + 60 * step,
+}));
 
 /**
- * Which pixels of a picture print as ink, from its brightness (0–255), row
- * after row, `width` across. A busy painting (swirls, many houses) asks for
- * clearer and clearer lines until the page is simple enough to color.
+ * The coloring page for the finder's answer (`strength`, 0–1 for each pixel,
+ * row after row, `width` across).
  */
-export function lineArt(brightness: ArrayLike<number>, width: number): Uint8Array {
-  const height = brightness.length / width;
-  // How much darker than its surroundings each pixel is, at each line size.
-  const darkness = lineSizes.map((size) => {
-    const soft = blur(brightness, width, size.soft);
-    const wide = blur(brightness, width, size.wide);
-    return { darker: size.darker, by: wide.map((around, i) => around - soft[i]!) };
-  });
-  let clearer = 1;
-  let ink = outlines(darkness, clearer, width, height);
-  while (coverage(ink) > mostInk && clearer < clearestTried) {
-    clearer += clearerStep;
-    ink = outlines(darkness, clearer, width, height);
+export function lineArt(strength: Float32Array, width: number): LineArt {
+  const height = strength.length / width;
+  const sure = enlarge(spread(strength), width, height);
+  const size = { width: width * zoom, height: height * zoom };
+  clearBorder(sure, size);
+  let lines: Uint8Array = new Uint8Array(0);
+  for (const { follow, seed, length } of tries) {
+    lines = thin(close(hysteresis(sure, follow, seed, size), size), size);
+    dropCorners(lines, size);
+    dropTwigs(lines, size);
+    keepClearLines(lines, sure, length, size);
+    if (inkCovered(lines, size) <= mostInk) break;
   }
-  return ink;
+  return { ...size, pen, strokes: traceStrokes(lines, size).map(smooth) };
 }
 
-/** The outlines where pixels are at least `clearer` times as much darker as each size needs. */
-function outlines(
-  darkness: readonly { readonly darker: number; readonly by: Float32Array }[],
-  clearer: number,
-  width: number,
-  height: number,
-): Uint8Array {
-  const ink = new Uint8Array(width * height);
-  for (const { darker, by } of darkness) {
-    for (let i = 0; i < ink.length; i++) {
-      if (by[i]! > darker * clearer) ink[i] = 1;
-    }
-  }
-  const bold = thicken(ink, width);
-  for (let i = 0; i < bold.length; i++) {
-    const x = i % width;
-    const y = (i - x) / width;
-    if (x < edge || y < edge || x >= width - edge || y >= height - edge) bold[i] = 0;
-  }
-  dropSpecks(bold, width, height);
-  return bold;
-}
+/** Outlines this close (pixels) to the picture's edge are the edge itself, not drawn. */
+const border = 8;
 
-/** The share of pixels that are ink. */
-function coverage(ink: Uint8Array): number {
-  let dark = 0;
-  for (const pixel of ink) dark += pixel;
-  return dark / ink.length;
-}
-
-/**
- * A soft blur: the average of a square `radius` pixels each way, taken twice,
- * which comes close to a painter's smudge. Edges repeat their last pixel.
- */
-function blur(values: ArrayLike<number>, width: number, radius: number): Float32Array {
-  let out: Float32Array = Float32Array.from(values);
-  for (let pass = 0; pass < 2; pass++) {
-    out = boxBlur(boxBlur(out, width, radius, 'rows'), width, radius, 'columns');
-  }
-  return out;
-}
-
-/** Averages each pixel with `radius` neighbors along its row, or along its column. */
-function boxBlur(
-  values: Float32Array,
-  width: number,
-  radius: number,
-  along: 'rows' | 'columns',
-): Float32Array {
-  const height = values.length / width;
-  // A row runs across (pixel after pixel); a column runs down (a row's width apart).
-  const [lines, length, lineStep, step] =
-    along === 'rows' ? [height, width, width, 1] : [width, height, 1, width];
-  const out = new Float32Array(values.length);
-  const span = 2 * radius + 1;
-  for (let line = 0; line < lines; line++) {
-    const start = line * lineStep;
-    const at = (i: number) => values[start + Math.min(length - 1, Math.max(0, i)) * step]!;
-    let sum = 0;
-    for (let i = -radius; i <= radius; i++) sum += at(i);
-    for (let i = 0; i < length; i++) {
-      out[start + i * step] = sum / span;
-      sum += at(i + radius + 1) - at(i - radius);
-    }
-  }
-  return out;
-}
-
-/** Each line one pixel bolder on every side, which joins lines broken by a pixel. */
-function thicken(ink: Uint8Array, width: number): Uint8Array {
-  const bold = new Uint8Array(ink.length);
-  for (let i = 0; i < ink.length; i++) {
-    if (!ink[i]) continue;
-    const x = i % width;
-    bold[i] = 1;
-    if (x > 0) bold[i - 1] = 1;
-    if (x < width - 1) bold[i + 1] = 1;
-    if (i >= width) bold[i - width] = 1;
-    if (i + width < ink.length) bold[i + width] = 1;
-  }
-  return bold;
-}
-
-/** Clears every blob of touching ink pixels smaller than `smallestLine`. */
-function dropSpecks(ink: Uint8Array, width: number, height: number) {
-  const seen = new Uint8Array(ink.length);
-  const blob: number[] = [];
-  for (let start = 0; start < ink.length; start++) {
-    if (!ink[start] || seen[start]) continue;
-    blob.length = 0;
-    const todo = [start];
-    seen[start] = 1;
-    while (todo.length) {
-      const at = todo.pop()!;
-      blob.push(at);
-      const x = at % width;
-      const y = (at - x) / width;
-      for (let dy = -1; dy <= 1; dy++) {
-        for (let dx = -1; dx <= 1; dx++) {
-          const nx = x + dx;
-          const ny = y + dy;
-          if (nx < 0 || ny < 0 || nx >= width || ny >= height) continue;
-          const next = ny * width + nx;
-          if (ink[next] && !seen[next]) {
-            seen[next] = 1;
-            todo.push(next);
-          }
-        }
+function clearBorder(sure: Float32Array, { width, height }: Size) {
+  for (let y = 0; y < height; y++) {
+    for (let x = 0; x < width; x++) {
+      if (x < border || y < border || x >= width - border || y >= height - border) {
+        sure[y * width + x] = 0;
       }
     }
-    if (blob.length < smallestLine) for (const at of blob) ink[at] = 0;
   }
+}
+
+/** Spreads the finder's answer over 0–1: its middle value to 0, its clearest lines to 1. */
+function spread(strength: Float32Array): Float32Array {
+  const sorted = Float32Array.from(strength).sort();
+  const low = sorted[Math.floor(sorted.length * 0.5)]!;
+  const high = sorted[Math.floor(sorted.length * 0.997)]!;
+  const range = high - low || 1;
+  return strength.map((value) => Math.min(1, Math.max(0, (value - low) / range)));
+}
+
+/** The picture `zoom` times larger, each new pixel blended from its four nearest. */
+function enlarge(values: Float32Array, width: number, height: number): Float32Array {
+  const bigWidth = width * zoom;
+  const out = new Float32Array(bigWidth * height * zoom);
+  for (let y = 0; y < height * zoom; y++) {
+    const fy = Math.min(height - 1, Math.max(0, (y + 0.5) / zoom - 0.5));
+    const y0 = Math.floor(fy);
+    const y1 = Math.min(height - 1, y0 + 1);
+    const ty = fy - y0;
+    for (let x = 0; x < bigWidth; x++) {
+      const fx = Math.min(width - 1, Math.max(0, (x + 0.5) / zoom - 0.5));
+      const x0 = Math.floor(fx);
+      const x1 = Math.min(width - 1, x0 + 1);
+      const tx = fx - x0;
+      const top = values[y0 * width + x0]! * (1 - tx) + values[y0 * width + x1]! * tx;
+      const bottom = values[y1 * width + x0]! * (1 - tx) + values[y1 * width + x1]! * tx;
+      out[y * bigWidth + x] = top * (1 - ty) + bottom * ty;
+    }
+  }
+  return out;
+}
+
+interface Size {
+  readonly width: number;
+  readonly height: number;
+}
+
+/** Calls `visit` with each of the up to 8 pixels touching pixel `at`. */
+function forNeighbors(at: number, { width, height }: Size, visit: (next: number) => void) {
+  const x = at % width;
+  const y = (at - x) / width;
+  for (let dy = -1; dy <= 1; dy++) {
+    const ny = y + dy;
+    if (ny < 0 || ny >= height) continue;
+    for (let dx = -1; dx <= 1; dx++) {
+      const nx = x + dx;
+      if ((dx || dy) && nx >= 0 && nx < width) visit(ny * width + nx);
+    }
+  }
+}
+
+/** Lines: pixels at least `follow` sure that touch, through such pixels, one at least `seed` sure. */
+function hysteresis(sure: Float32Array, follow: number, seed: number, size: Size): Uint8Array {
+  const line = new Uint8Array(sure.length);
+  const todo: number[] = [];
+  sure.forEach((value, at) => {
+    if (value >= seed) {
+      line[at] = 1;
+      todo.push(at);
+    }
+  });
+  while (todo.length) {
+    forNeighbors(todo.pop()!, size, (next) => {
+      if (!line[next] && sure[next]! >= follow) {
+        line[next] = 1;
+        todo.push(next);
+      }
+    });
+  }
+  return line;
+}
+
+/** The spots of a round brush 2 pixels each way: closing with it joins gaps up to 4 pixels. */
+const brush = [-2, -1, 0, 1, 2].flatMap((dy) =>
+  [-2, -1, 0, 1, 2].filter((dx) => dx * dx + dy * dy <= 4).map((dx) => [dx, dy] as const),
+);
+
+/** Joins lines broken by small gaps: bolder by the brush, then thinner by it again. */
+function close(line: Uint8Array, size: Size): Uint8Array {
+  return grow(grow(line, size, 1), size, 0);
+}
+
+/** Paints `value` with the brush around every pixel that has it: bolder lines for 1, thinner for 0. */
+function grow(line: Uint8Array, { width, height }: Size, value: 0 | 1): Uint8Array {
+  const out = line.slice();
+  for (let y = 0; y < height; y++) {
+    for (let x = 0; x < width; x++) {
+      if (line[y * width + x] !== value) continue;
+      for (const [dx, dy] of brush) {
+        const nx = x + dx;
+        const ny = y + dy;
+        if (nx >= 0 && ny >= 0 && nx < width && ny < height) out[ny * width + nx] = value;
+      }
+    }
+  }
+  return out;
+}
+
+/**
+ * Thins lines to one pixel down their middle (Zhang and Suen's way): edge
+ * pixels are peeled off, from alternate sides, while that leaves each line
+ * whole.
+ */
+function thin(line: Uint8Array, { width, height }: Size): Uint8Array {
+  const out = line.slice();
+  const peel: number[] = [];
+  for (let changed = true; changed;) {
+    changed = false;
+    for (const pass of [0, 1]) {
+      peel.length = 0;
+      for (let y = 1; y < height - 1; y++) {
+        for (let x = 1; x < width - 1; x++) {
+          const at = y * width + x;
+          if (!out[at]) continue;
+          // Neighbors clockwise from the top: P2 … P9.
+          const p2 = out[at - width]!;
+          const p3 = out[at - width + 1]!;
+          const p4 = out[at + 1]!;
+          const p5 = out[at + width + 1]!;
+          const p6 = out[at + width]!;
+          const p7 = out[at + width - 1]!;
+          const p8 = out[at - 1]!;
+          const p9 = out[at - width - 1]!;
+          const filled = p2 + p3 + p4 + p5 + p6 + p7 + p8 + p9;
+          if (filled < 2 || filled > 6) continue;
+          const turns =
+            (+!p2 & p3) +
+            (+!p3 & p4) +
+            (+!p4 & p5) +
+            (+!p5 & p6) +
+            (+!p6 & p7) +
+            (+!p7 & p8) +
+            (+!p8 & p9) +
+            (+!p9 & p2);
+          if (turns !== 1) continue;
+          const keep = pass === 0 ? p2 * p4 * p6 || p4 * p6 * p8 : p2 * p4 * p8 || p2 * p6 * p8;
+          if (!keep) peel.push(at);
+        }
+      }
+      for (const at of peel) out[at] = 0;
+      if (peel.length) changed = true;
+    }
+  }
+  return out;
+}
+
+/**
+ * Drops the extra pixel at each corner of a stair-stepped line (a pixel whose
+ * two neighbors also touch each other), so every pixel of a line has two
+ * neighbors and only real ends and forks stop a stroke.
+ */
+function dropCorners(line: Uint8Array, { width, height }: Size) {
+  for (let y = 1; y < height - 1; y++) {
+    for (let x = 1; x < width - 1; x++) {
+      const at = y * width + x;
+      if (!line[at]) continue;
+      const up = line[at - width];
+      const down = line[at + width];
+      const left = line[at - 1];
+      const right = line[at + 1];
+      const corner = (up && right) || (right && down) || (down && left) || (left && up);
+      if (!corner) continue;
+      // Only where its neighbors are one unbroken run, so they still touch without it.
+      const ring = [
+        up!,
+        line[at - width + 1]!,
+        right!,
+        line[at + width + 1]!,
+        down!,
+        line[at + width - 1]!,
+        left!,
+        line[at - width - 1]!,
+      ];
+      let runs = 0;
+      for (let i = 0; i < 8; i++) if (!ring[i] && ring[(i + 1) % 8]) runs++;
+      if (runs === 1) line[at] = 0;
+    }
+  }
+}
+
+/** How many line pixels touch pixel `at`. */
+function touching(line: Uint8Array, at: number, size: Size): number {
+  let count = 0;
+  forNeighbors(at, size, (next) => (count += line[next]!));
+  return count;
+}
+
+/** Drops side twigs: a branch from a loose end to a fork no longer than `twig`. */
+function dropTwigs(line: Uint8Array, size: Size) {
+  for (let pass = 0; pass < 2; pass++) {
+    for (let start = 0; start < line.length; start++) {
+      if (!line[start] || touching(line, start, size) !== 1) continue;
+      const path = [start];
+      let reachedFork = false;
+      while (path.length <= twig) {
+        const next: number[] = [];
+        forNeighbors(path[path.length - 1]!, size, (n) => {
+          if (line[n] && !path.includes(n)) next.push(n);
+        });
+        if (next.length !== 1) {
+          reachedFork = next.length >= 2;
+          break;
+        }
+        path.push(next[0]!);
+      }
+      if (reachedFork) for (const at of path.slice(0, -1)) line[at] = 0;
+    }
+  }
+}
+
+/** Keeps lines at least `length` long, and short ones the finder is sure of. */
+function keepClearLines(line: Uint8Array, sure: Float32Array, length: number, size: Size) {
+  const seen = new Uint8Array(line.length);
+  for (let start = 0; start < line.length; start++) {
+    if (!line[start] || seen[start]) continue;
+    const pixels = [start];
+    seen[start] = 1;
+    let total = 0;
+    for (let i = 0; i < pixels.length; i++) {
+      total += sure[pixels[i]!]!;
+      forNeighbors(pixels[i]!, size, (next) => {
+        if (line[next] && !seen[next]) {
+          seen[next] = 1;
+          pixels.push(next);
+        }
+      });
+    }
+    const clear =
+      pixels.length >= length ||
+      (pixels.length >= shortest.length && total / pixels.length >= shortest.sureness);
+    if (!clear) for (const at of pixels) line[at] = 0;
+  }
+}
+
+/**
+ * Splits thinned lines into strokes: from each loose end or fork along the
+ * line to the next, and once round each closed loop.
+ */
+function traceStrokes(line: Uint8Array, size: Size): Float32Array[] {
+  const isStop = (at: number) => touching(line, at, size) !== 2;
+  const walked = new Uint8Array(line.length);
+  const strokes: number[][] = [];
+  const walk = (from: number, first: number) => {
+    const path = [from, first];
+    let previous = from;
+    let at = first;
+    while (!isStop(at) && !walked[at]) {
+      walked[at] = 1;
+      let next = -1;
+      forNeighbors(at, size, (n) => {
+        if (next < 0 && line[n] && n !== previous && n !== from && (!walked[n] || n === path[0])) {
+          next = n;
+        }
+      });
+      if (next < 0) break;
+      path.push(next);
+      previous = at;
+      at = next;
+    }
+    strokes.push(path);
+  };
+  for (let at = 0; at < line.length; at++) {
+    if (!line[at] || !isStop(at)) continue;
+    forNeighbors(at, size, (next) => {
+      if (line[next] && !walked[next] && (!isStop(next) || at < next)) walk(at, next);
+    });
+  }
+  // What's left are closed loops: start anywhere on each.
+  for (let at = 0; at < line.length; at++) {
+    if (!line[at] || walked[at]) continue;
+    walked[at] = 1;
+    let first = -1;
+    forNeighbors(at, size, (n) => {
+      if (first < 0 && line[n] && !walked[n]) first = n;
+    });
+    if (first >= 0) walk(at, first);
+  }
+  return strokes.map((path) => {
+    const points = new Float32Array(path.length * 2);
+    path.forEach((at, i) => {
+      points[2 * i] = (at % size.width) + 0.5;
+      points[2 * i + 1] = Math.floor(at / size.width) + 0.5;
+    });
+    return points;
+  });
+}
+
+/** A stroke as one easy curve: each point averaged with its neighbors along the stroke, three times. */
+function smooth(points: Float32Array): Float32Array {
+  const count = points.length / 2;
+  if (count < 3) return points;
+  let current = points;
+  for (let pass = 0; pass < 3; pass++) {
+    const next = new Float32Array(points.length);
+    for (let i = 0; i < count; i++) {
+      for (const axis of [0, 1]) {
+        let sum = 0;
+        for (let k = -smoothing; k <= smoothing; k++) {
+          sum += current[2 * Math.min(count - 1, Math.max(0, i + k)) + axis]!;
+        }
+        next[2 * i + axis] = sum / (2 * smoothing + 1);
+      }
+    }
+    // The ends stay put, so strokes still meet.
+    next.set(current.subarray(0, 2), 0);
+    next.set(current.subarray(points.length - 2), points.length - 2);
+    current = next;
+  }
+  return current;
+}
+
+/** How much of the page the strokes cover: the lines drawn with the pen (the brush is its size). */
+function inkCovered(line: Uint8Array, size: Size): number {
+  return grow(line, size, 1).reduce((sum, v) => sum + v, 0) / line.length;
 }

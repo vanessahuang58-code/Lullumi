@@ -1,55 +1,71 @@
 import { describe, expect, it } from '@jest/globals';
 
-import { lineArt } from './lineArt';
+import { lineArt, type LineArt } from './lineArt';
 
 describe('lineArt', () => {
-  /** A white picture `size` across, with dark squares `side` pixels across at the given spots. */
-  function picture(size: number, marks: readonly { x: number; y: number; side: number }[]) {
-    const values = new Float32Array(size * size).fill(255);
-    for (const { x, y, side } of marks) {
-      for (let dy = 0; dy < side; dy++) {
-        for (let dx = 0; dx < side; dx++) values[(y + dy) * size + x + dx] = 30;
-      }
-    }
+  const size = 96;
+
+  /** The finder's answer for a picture: a faint background, with sure lines along the given pixels. */
+  function strength(lines: readonly (readonly [number, number])[], sure = 0.99) {
+    const values = new Float32Array(size * size).map((_, i) => 0.45 + 0.01 * ((i * 7) % 5));
+    for (const [x, y] of lines) values[y * size + x] = sure;
     return values;
   }
 
-  it('finds the outline of a dark shape in a plain picture', () => {
-    const size = 120;
-    const ink = lineArt(picture(size, [{ x: 40, y: 40, side: 40 }]), size);
-    expect(ink[40 * size + 60]).toBe(1);
-    expect(ink[20 * size + 60]).toBe(0);
-    expect(ink[100 * size + 10]).toBe(0);
+  /** The outline of a square from `from` to `to`. */
+  function square(from: number, to: number) {
+    const pixels: [number, number][] = [];
+    for (let at = from; at <= to; at++) pixels.push([at, from], [at, to], [from, at], [to, at]);
+    return pixels;
+  }
+
+  /** Whether any stroke passes within `near` pixels of (x, y), in the art's own pixels. */
+  function drawnNear(art: LineArt, x: number, y: number, near = 4) {
+    return art.strokes.some((points) => {
+      for (let i = 0; i < points.length; i += 2) {
+        if (Math.hypot(points[i]! - x, points[i + 1]! - y) <= near) return true;
+      }
+      return false;
+    });
+  }
+
+  it('draws the sure outline of a shape as smooth strokes, at twice the size', () => {
+    const art = lineArt(strength(square(20, 70)), size);
+    expect(art.width).toBe(2 * size);
+    expect(drawnNear(art, 90, 41)).toBe(true);
+    expect(drawnNear(art, 41, 90)).toBe(true);
+    expect(drawnNear(art, 90, 90)).toBe(false);
   });
 
-  it('drops a lone speck of paint', () => {
-    const size = 120;
-    const ink = lineArt(picture(size, [{ x: 30, y: 30, side: 2 }]), size);
-    expect(ink.every((dark) => dark === 0)).toBe(true);
+  it('drops a short mark the finder is unsure of', () => {
+    const mark: [number, number][] = [10, 11, 12, 13].map((x) => [x, 40]);
+    const art = lineArt(strength([...square(50, 80), ...mark], 0.9), size);
+    expect(drawnNear(art, 23, 81)).toBe(false);
+    expect(drawnNear(art, 130, 101)).toBe(true);
   });
 
-  it('leaves the picture’s edge white', () => {
-    const size = 120;
-    // A dark line just inside the top and left edges.
-    const marks = [];
-    for (let at = 0; at < size - 3; at += 3)
-      marks.push({ x: at, y: 2, side: 3 }, { x: 2, y: at, side: 3 });
-    const ink = lineArt(picture(size, marks), size);
-    for (let at = 0; at < size; at++) {
-      expect(ink[3 * size + at]).toBe(0);
-      expect(ink[at * size + 3]).toBe(0);
-    }
+  it('keeps a short mark the finder is sure of, like an eye', () => {
+    const eye: [number, number][] = [];
+    for (let x = 10; x < 18; x++) eye.push([x, 40]);
+    const art = lineArt(strength(eye, 1), size);
+    expect(drawnNear(art, 27, 81)).toBe(true);
   });
 
   it('keeps a busy painting simple enough to color', () => {
-    const size = 120;
-    // Little dark squares all over, like a busy swirl of brush strokes.
-    const marks = [];
-    for (let y = 10; y < 106; y += 8) {
-      for (let x = 10; x < 106; x += 8) marks.push({ x, y, side: 4 });
+    // Short sure dashes all over, like a busy swirl of brush strokes.
+    const dashes: [number, number][] = [];
+    for (let y = 4; y < size - 4; y += 4) {
+      for (let x = 4; x < size - 12; x += 12) for (let k = 0; k < 8; k++) dashes.push([x + k, y]);
     }
-    const ink = lineArt(picture(size, marks), size);
-    const covered = ink.reduce((sum, dark) => sum + dark, 0) / ink.length;
-    expect(covered).toBeLessThanOrEqual(0.16);
+    const art = lineArt(strength(dashes, 0.93), size);
+    const length = art.strokes.reduce((sum, points) => sum + points.length / 2, 0);
+    expect((length * art.pen) / (art.width * art.height)).toBeLessThanOrEqual(0.2);
+  });
+
+  it('leaves the picture’s edge white', () => {
+    const edge: [number, number][] = [];
+    for (let at = 0; at < size; at++) edge.push([at, 1], [size - 2, at]);
+    const art = lineArt(strength(edge), size);
+    expect(art.strokes).toHaveLength(0);
   });
 });

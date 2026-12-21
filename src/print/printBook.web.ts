@@ -1,6 +1,7 @@
 import { Asset } from 'expo-asset';
 
 import { lineArt } from './lineArt';
+import { outlineStrength } from './outlineModel';
 import { pagePicture, printDocument, type PrintedPage, type PrintOptions } from './printedBook';
 
 /** The browser prints; the iPhone app doesn't yet (see `printBook.ts`). */
@@ -21,43 +22,47 @@ function loadImage(src: string): Promise<HTMLImageElement> {
   });
 }
 
-/** Width the outlines are traced at: plenty for bold outlines, and quick. */
-const traceWidth = 640;
-
-/** The picture's brightness (0–255), row after row. */
-function brightness(image: HTMLImageElement, width: number, height: number): Float32Array {
-  const canvas = document.createElement('canvas');
-  canvas.width = width;
-  canvas.height = height;
-  const context = canvas.getContext('2d', { willReadFrequently: true })!;
-  context.drawImage(image, 0, 0, width, height);
-  const rgba = context.getImageData(0, 0, width, height).data;
-  const values = new Float32Array(width * height);
-  for (let i = 0; i < values.length; i++) {
-    values[i] = 0.299 * rgba[i * 4]! + 0.587 * rgba[i * 4 + 1]! + 0.114 * rgba[i * 4 + 2]!;
-  }
-  return values;
-}
+/** Width the outline finder looks at: enough to see faces, and about two seconds of work. */
+const findWidth = 512;
 
 /** The picture as a coloring page (black outlines on white), as an image address. */
 export async function coloringPage(picture: number): Promise<string> {
   const image = await loadImage(pictureAddress(picture));
-  const width = traceWidth;
-  const height = Math.round((traceWidth * image.naturalHeight) / image.naturalWidth);
-  const ink = lineArt(brightness(image, width, height), width);
+  // The finding below holds the page for a moment: let the screen show progress first.
+  await new Promise((resolve) => setTimeout(resolve, 0));
+  const width = findWidth;
+  // The finder works in blocks of 8 pixels.
+  const height = Math.max(
+    8,
+    Math.round((findWidth * image.naturalHeight) / image.naturalWidth / 8) * 8,
+  );
   const canvas = document.createElement('canvas');
   canvas.width = width;
   canvas.height = height;
-  const context = canvas.getContext('2d')!;
-  const pixels = context.createImageData(width, height);
-  // Black or white, fully opaque; written in place, with no new array for each of the many pixels.
-  for (let i = 0; i < ink.length; i++) {
-    const value = ink[i] ? 0 : 255;
-    pixels.data.fill(value, i * 4, i * 4 + 3);
-    pixels.data[i * 4 + 3] = 255;
+  const reading = canvas.getContext('2d', { willReadFrequently: true })!;
+  reading.drawImage(image, 0, 0, width, height);
+  const rgba = reading.getImageData(0, 0, width, height).data;
+  const art = lineArt(outlineStrength(rgba, width, height), width);
+
+  const page = document.createElement('canvas');
+  page.width = art.width;
+  page.height = art.height;
+  const context = page.getContext('2d')!;
+  context.fillStyle = '#fff';
+  context.fillRect(0, 0, art.width, art.height);
+  context.strokeStyle = '#000';
+  context.lineWidth = art.pen;
+  context.lineCap = 'round';
+  context.lineJoin = 'round';
+  context.beginPath();
+  for (const points of art.strokes) {
+    context.moveTo(points[0]!, points[1]!);
+    for (let i = 2; i < points.length; i += 2) context.lineTo(points[i]!, points[i + 1]!);
+    // A stroke of one point still draws as a dot.
+    if (points.length === 2) context.lineTo(points[0]!, points[1]!);
   }
-  context.putImageData(pixels, 0, 0);
-  return canvas.toDataURL('image/png');
+  context.stroke();
+  return page.toDataURL('image/png');
 }
 
 /** The app's @font-face rules, so the printed book uses its letters. */
