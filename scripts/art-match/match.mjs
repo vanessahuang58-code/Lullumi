@@ -16,7 +16,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import vm from 'node:vm';
 
-import { bookDna, mediumWords } from './book-dna.mjs';
+import { bookDna, mediumWords, shelfKey } from './book-dna.mjs';
 import { profiles } from './style-profiles.mjs';
 import { addedStyles } from './styles-added.mjs';
 
@@ -49,6 +49,7 @@ export const weights = {
 };
 
 /** Books already painted in their own reference style: they keep it. */
+// Keep in step with the painted books in src/reader/books.ts (plus books painted but not yet in the app).
 const painted = new Set([
   'night-the-stars-fell-down',
   'collected-clouds',
@@ -63,7 +64,13 @@ const seriesRules = [
     test: (b) => b.genre === 'mysteries' && b.title.startsWith('The Case of'),
   },
   { id: 'pom-pom', kind: 'series', test: (b) => b.title.startsWith('Pom-Pom') },
-  { id: 'lullumi-friends', kind: 'universe', test: (b) => b.genre === 'friends' },
+  {
+    id: 'lullumi-friends',
+    kind: 'universe',
+    test: (b) => b.genre === 'friends',
+    // Our own friends always have the brand's two styles in their family.
+    family: ['Storybook Galaxy', 'Low-Poly Galaxy'],
+  },
 ];
 
 // ---------------------------------------------------------------- style catalog
@@ -137,7 +144,13 @@ export function loadStyles() {
       watchOut,
       profile: parseProfile(profile),
     };
-    return { ...style, prompt: stylePrompt(style) };
+    const text = `${name} ${look} ${texture}`.toLowerCase();
+    const mediums = new Set(
+      Object.entries(mediumWords)
+        .filter(([, words]) => words.some((w) => text.includes(w)))
+        .map(([m]) => m),
+    );
+    return { ...style, prompt: stylePrompt(style), mediums };
   });
 }
 
@@ -155,10 +168,10 @@ async function loadBooks() {
       return next(specifier, context);
     },
   });
-  const { starterStories } = await import(
+  const { starterStories, genres } = await import(
     pathToFileURL(join(root, 'src/stories/starter/index.ts')).href
   );
-  return starterStories.map((s) => ({
+  const books = starterStories.map((s) => ({
     id: s.id,
     title: s.title,
     mood: s.mood,
@@ -169,11 +182,12 @@ async function loadBooks() {
     scenes: s.scenes,
     text: (s.text['4-5']?.simple ?? []).join(' '),
   }));
+  return { books, shelfNames: { starter: 'First books', ...genres } };
 }
 
 const seriesOf = (book) => {
   const rule = seriesRules.find((r) => r.test(book));
-  return rule ? { id: rule.id, kind: rule.kind } : null;
+  return rule ? { id: rule.id, kind: rule.kind, family: rule.family } : null;
 };
 
 /** Each shelf also counts as a topic, so a fable leans to fable-friendly styles. */
@@ -203,7 +217,7 @@ const rankWeight = (i) => [1, 0.85, 0.72, 0.62, 0.55][i] ?? 0.5;
 
 function bookTopics(dna) {
   const topics = { ...dna.topics };
-  const key = dna.shelf.startsWith('fables') ? 'fables' : dna.shelf;
+  const key = shelfKey(dna.shelf);
   for (const t of shelfTopics[key] ?? []) topics[t] = (topics[t] ?? 0) + 0.3;
   if (dna.mood === 'bedtime') topics.bedtime = (topics.bedtime ?? 0) + 0.3;
   return topics;
@@ -240,7 +254,7 @@ function factors(dna, style) {
   if (bedtime && style.when !== 'day') why.push('calm enough for bedtime');
 
   // Genre: the book's topics and shelf against what the style suits.
-  const topics = bookTopics(dna);
+  const topics = dna.allTopics;
   let topicHit = 0;
   let avoidHit = 0;
   const hits = [];
@@ -256,10 +270,7 @@ function factors(dna, style) {
 
   // Visual storytelling: how busy the pages are, the medium the story's notes ask for,
   // and simple pictures for the youngest readers.
-  const styleText = `${style.name} ${style.look} ${style.texture}`.toLowerCase();
-  const mediumHit = dna.mediums.some((m) =>
-    (mediumWords[m] ?? [m]).some((w) => styleText.includes(w)),
-  );
+  const mediumHit = dna.mediums.some((m) => style.mediums.has(m));
   const youngPenalty = dna.ages[0] <= 2 && p.detail >= 4 ? 0.3 : 0;
   const visual = clamp01(
     0.6 * closeness(dna.look.detail, p.detail) + 0.4 * (mediumHit ? 1 : 0.45) - youngPenalty,
@@ -336,6 +347,17 @@ const previous = (() => {
   );
 })();
 
+/** A book note moves every style's score by how far one of its traits is from the middle (3). */
+const noteNudges = {
+  'too dark': [(p) => p.brightness, 1],
+  'too bright': [(p) => p.brightness, -1],
+  'too childish': [(p) => p.ages[0], 1],
+  'too grown-up': [(p) => p.ages[0], -1],
+  'too busy': [(p) => p.detail, -1],
+  'too plain': [(p) => p.detail, 1],
+  'too generic': [(p) => p.versatility, -1],
+};
+
 function applyFeedback(dna, style, result, feedback, styleById) {
   if (!result) return result;
   const b = feedback.books?.[dna.id];
@@ -346,22 +368,20 @@ function applyFeedback(dna, style, result, feedback, styleById) {
   const s = feedback.styles?.[style.id];
   if (s?.never || b?.never?.includes(style.id)) return null;
   let v = result.score + (s?.boost ?? 0);
-  if (s?.avoidTopics?.some((t) => bookTopics(dna)[t])) v -= 15;
+  if (s?.avoidTopics?.some((t) => dna.allTopics[t])) v -= 15;
   const p = style.profile;
   for (const note of b?.notes ?? []) {
-    if (note === 'too dark') v += (p.brightness - 3) * 3;
-    if (note === 'too bright') v -= (p.brightness - 3) * 3;
-    if (note === 'too childish') v += (p.ages[0] - 3) * 3;
-    if (note === 'too grown-up') v -= (p.ages[0] - 3) * 3;
-    if (note === 'too busy') v -= (p.detail - 3) * 3;
-    if (note === 'too plain') v += (p.detail - 3) * 3;
-    if (note === 'too generic') v -= (p.versatility - 3) * 3;
+    const nudge = noteNudges[note];
+    if (nudge) v += nudge[1] * (nudge[0](p) - 3) * 3;
     if (note === 'wrong colours' && before && p.temp === before.profile.temp) v -= 6;
   }
   return { ...result, score: Math.round(Math.max(0, Math.min(99, v))) };
 }
 
 // ---------------------------------------------------------------- variety engine
+
+/** Two different books that aren't in the same series, so their looks should differ. */
+const independent = (a, b) => a.id !== b.id && !(a.series && a.series.id === b.series?.id);
 
 function vector(dna) {
   return {
@@ -399,7 +419,7 @@ function allocate(dnas, styles, table) {
     let p = over > 0 ? d * (6 * over + 1.5 * over * over) : 0;
     if (load.get(style.id) < 2) p -= d * 4;
     for (const other of byStyle.get(style.id)) {
-      if (other.id === dna.id || (other.series && other.series.id === dna.series?.id)) continue;
+      if (!independent(dna, other)) continue;
       const sim = cosine(vectors.get(dna.id), vectors.get(other.id));
       if (sim > 0.55) p += d * 25 * (sim - 0.55) + (sim > 0.8 ? d * 40 : 0);
       if (Math.abs(order.get(other.id) - order.get(dna.id)) === 1) p += d * 6;
@@ -425,7 +445,7 @@ function allocate(dnas, styles, table) {
 
   const choose = (dna, allowed = null) => {
     const row = table.get(dna.id);
-    const best = Math.max(...row.map((r) => r.score));
+    const best = row[0].score;
     let top = null;
     for (const r of row) {
       if (allowed && !allowed.has(r.style.id)) continue;
@@ -446,11 +466,12 @@ function allocate(dnas, styles, table) {
     if (dna.series) groups.set(dna.series.id, [...(groups.get(dna.series.id) ?? []), dna]);
   const families = new Map();
   for (const [id, members] of groups) {
+    const scoreMaps = members.map(
+      (m) => new Map(table.get(m.id).map((r) => [r.style.id, r.score])),
+    );
     const avg = styles
       .map((s) => {
-        const scores = members.map(
-          (m) => table.get(m.id).find((r) => r.style.id === s.id)?.score ?? 0,
-        );
+        const scores = scoreMaps.map((byId) => byId.get(s.id) ?? 0);
         return {
           style: s,
           avg: scores.reduce((a, b) => a + b, 0) / scores.length,
@@ -460,19 +481,20 @@ function allocate(dnas, styles, table) {
       .sort((a, b) => b.avg - a.avg);
     // Prefer styles that fit every member at 70+, else the best average.
     const fitting = avg.filter((x) => x.min >= 70);
-    if (fitting.length) avg.splice(0, avg.length, ...fitting);
+    const ranked = fitting.length ? fitting : avg;
     if (members[0].series.kind === 'series') {
-      const chosen = avg[0].style;
+      const chosen = ranked[0].style;
       for (const m of members) place(m, chosen);
     } else {
       // A universe: a family of 5 related styles; each book picks inside it.
-      // Our own friends always have the brand's two styles in their family.
-      const brand = id === 'lullumi-friends' ? ['STYLE_091', 'STYLE_081'] : [];
+      const brand = (members[0].series.family ?? []).map(
+        (name) => styles.find((s) => s.name === name).id,
+      );
       families.set(
         id,
         new Set([
           ...brand,
-          ...avg
+          ...ranked
             .filter((x) => !brand.includes(x.style.id))
             .slice(0, 5 - brand.length)
             .map((x) => x.style.id),
@@ -483,15 +505,18 @@ function allocate(dnas, styles, table) {
 
   // Then the rest, books with the fewest good options first.
   const rest = dnas.filter((x) => !pick.has(x.id));
-  const options = (x) => table.get(x.id).filter((r) => r.score >= 80).length;
-  rest.sort((a, b) => options(a) - options(b));
-  for (const dna of rest) place(dna, choose(dna, dna.series ? families.get(dna.series.id) : null));
+  const options = new Map(
+    rest.map((x) => [x.id, table.get(x.id).filter((r) => r.score >= 80).length]),
+  );
+  rest.sort((a, b) => options.get(a.id) - options.get(b.id));
+  const familyOf = (dna) => (dna.series ? families.get(dna.series.id) : null);
+  for (const dna of rest) place(dna, choose(dna, familyOf(dna)));
 
   // Improve: take each book out and put it back where it now fits best.
   for (let pass = 0; pass < 3; pass++) {
     for (const dna of rest) {
       unplace(dna);
-      place(dna, choose(dna, dna.series ? families.get(dna.series.id) : null));
+      place(dna, choose(dna, familyOf(dna)));
     }
   }
   return { pick, load, target, pressure, byStyle, vectors };
@@ -499,21 +524,19 @@ function allocate(dnas, styles, table) {
 
 // ---------------------------------------------------------------- quality control
 
-function review(dna, chosen, row, ctx, styles) {
+function review(dna, chosen, row, ctx) {
   const r = row.find((x) => x.style.id === chosen.id);
   const warnings = [];
   const p = chosen.profile;
-  if (dna.mood === 'bedtime' && chosen.when === 'day')
-    warnings.push('Bedtime book with a daytime style');
+  const daytimeAtBedtime = dna.mood === 'bedtime' && chosen.when === 'day';
+  if (daytimeAtBedtime) warnings.push('Bedtime book with a daytime style');
   if (dna.mood === 'bedtime' && p.energy >= 4) warnings.push('Style may be too lively for bedtime');
   if (dna.ages[0] <= 2 && p.detail >= 4) warnings.push('Busy style for the youngest readers');
-  if (p.avoid.some((a) => dna.emotions[a] >= 0.2))
-    warnings.push(
-      `Style is not meant for ${p.avoid.filter((a) => dna.emotions[a] >= 0.2).join(', ')} stories`,
-    );
+  const clash = p.avoid.filter((a) => dna.emotions[a] >= 0.2);
+  if (clash.length) warnings.push(`Style is not meant for ${clash.join(', ')} stories`);
   // Similar independent books sharing the style.
   for (const other of ctx.byStyle.get(chosen.id)) {
-    if (other.id === dna.id || (other.series && other.series.id === dna.series?.id)) continue;
+    if (!independent(dna, other)) continue;
     if (cosine(ctx.vectors.get(dna.id), ctx.vectors.get(other.id)) > 0.8)
       warnings.push(`Looks a lot like "${other.title}", which has the same style`);
   }
@@ -523,7 +546,7 @@ function review(dna, chosen, row, ctx, styles) {
   else if (r.score >= 80) status = best.score - r.score >= 8 ? 'check' : 'approved';
   else if (r.score >= 70) status = 'reconsider';
   else status = 'reassign';
-  if (warnings.some((w) => w.startsWith('Bedtime book'))) status = 'reassign';
+  if (daytimeAtBedtime) status = 'reassign';
   const confidence =
     r.score >= 88 && status === 'approved' ? 'High' : r.score >= 80 ? 'Medium' : 'Low';
 
@@ -531,7 +554,7 @@ function review(dna, chosen, row, ctx, styles) {
   return { r, status, confidence, warnings, diversity };
 }
 
-function explain(dna, style, r) {
+function explain(r) {
   const parts = r.why.slice(0, 3).join('; ');
   const top = Object.entries(r.parts)
     .map(([k, v]) => [k, v * weights[k]])
@@ -553,13 +576,16 @@ function explain(dna, style, r) {
 const styles = loadStyles();
 const styleById = new Map(styles.map((s) => [s.id, s]));
 const feedback = loadFeedback();
-let books = await loadBooks();
+let { books, shelfNames } = await loadBooks();
 if (pilot) {
   // A spread of shelves: every nth book.
   const step = books.length / pilot;
   books = Array.from({ length: pilot }, (_, i) => books[Math.floor(i * step)]);
 }
-const dnas = books.map((b) => bookDna(b, seriesOf));
+const dnas = books.map((b) => {
+  const dna = bookDna(b, seriesOf);
+  return { ...dna, allTopics: bookTopics(dna) };
+});
 const scored = dnas.filter((d) => !painted.has(d.id));
 
 const table = new Map();
@@ -595,7 +621,7 @@ const assignments = dnas.map((dna) => {
     };
   }
   const chosen = styleById.get(ctx.pick.get(dna.id));
-  const q = review(dna, chosen, row, ctx, styles);
+  const q = review(dna, chosen, row, ctx);
   const others = row.filter((r) => r.style.id !== chosen.id);
   const second = others[0];
   const third =
@@ -618,7 +644,7 @@ const assignments = dnas.map((dna) => {
     compatibility_score: q.r.score,
     diversity_score: q.diversity,
     confidence: q.confidence,
-    explanation: explain(dna, chosen, q.r),
+    explanation: explain(q.r),
     factor_scores: Object.fromEntries(
       Object.entries(q.r.parts).map(([k, v]) => [k, Math.round(v * 100)]),
     ),
@@ -647,11 +673,14 @@ function bestOnly() {
 
 mkdirSync(outDir, { recursive: true });
 const suffix = pilot ? `-pilot-${pilot}` : '';
-writeFileSync(join(outDir, 'styles.json'), `${JSON.stringify(styles, null, 1)}\n`);
+writeFileSync(
+  join(outDir, 'styles.json'),
+  `${JSON.stringify(styles, (key, value) => (value instanceof Set ? undefined : value), 1)}\n`,
+);
 writeFileSync(join(outDir, `book-dna${suffix}.json`), `${JSON.stringify(dnas, null, 1)}\n`);
 writeFileSync(
   join(outDir, `assignments${suffix}.json`),
-  `${JSON.stringify({ creative_diversity: creativeDiversity * 100, weights, books: dnas.length, styles: styles.filter((s) => !s.profile.off).length, best_only: bestOnly(), assignments }, null, 1)}\n`,
+  `${JSON.stringify({ creative_diversity: creativeDiversity * 100, weights, books: dnas.length, styles: styles.filter((s) => !s.profile.off).length, shelf_names: shelfNames, best_only: bestOnly(), assignments }, null, 1)}\n`,
 );
 
 // Summary

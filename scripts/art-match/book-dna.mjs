@@ -374,6 +374,11 @@ const shelves = {
   fables: { moods: { nostalgic: 1, curious: 1, silly: 1 }, energy: 3, ages: [4, 8] },
 };
 
+/** The shelf a book's feelings and topics come from: every fables shelf counts as one. */
+export const shelfKey = (genre) => (genre?.startsWith('fables') ? 'fables' : genre);
+
+const clamp15 = (n) => Math.max(1, Math.min(5, n));
+
 const lower = (s) => s.toLowerCase().replace(/[’']/g, "'");
 
 const patterns = new Map();
@@ -429,7 +434,7 @@ function moodCounts(text) {
 export function bookDna(book, seriesOf) {
   const all = weightedText(book);
   const art = lower(book.artStyle);
-  const shelf = book.genre?.startsWith('fables') ? shelves.fables : (shelves[book.genre] ?? null);
+  const shelf = shelves[shelfKey(book.genre)] ?? null;
 
   const topics = normalise(
     Object.fromEntries(Object.entries(topicWords).map(([t, w]) => [t, count(all, w)])),
@@ -461,7 +466,7 @@ export function bookDna(book, seriesOf) {
   const exclaim = (book.text.match(/!/g) ?? []).length / Math.max(1, book.scenes.length);
   let energy = shelf?.energy ?? (book.mood === 'bedtime' ? 1.5 : 3.5);
   energy += Math.min(1, exclaim / 3) - (book.mood === 'bedtime' ? 0.5 : 0);
-  energy = Math.max(1, Math.min(5, energy));
+  energy = clamp15(energy);
   const busyWords = count(lower(book.scenes.join(' ')), [
     'crowd',
     'everyone',
@@ -474,17 +479,10 @@ export function bookDna(book, seriesOf) {
     'hundreds',
     'tiny details',
   ]);
-  const detail = Math.max(
-    1,
-    Math.min(
-      5,
-      2 + busyWords / 3 + (book.scenes.join(' ').length / book.scenes.length > 220 ? 1 : 0),
-    ),
+  const detail = clamp15(
+    2 + busyWords / 3 + (book.scenes.join(' ').length / book.scenes.length > 220 ? 1 : 0),
   );
-  const brightness = Math.max(
-    1,
-    Math.min(5, 4.5 - nightShare * 3 - (book.mood === 'bedtime' ? 0.7 : 0)),
-  );
+  const brightness = clamp15(4.5 - nightShare * 3 - (book.mood === 'bedtime' ? 0.7 : 0));
 
   const palette = {
     temp:
@@ -492,18 +490,12 @@ export function bookDna(book, seriesOf) {
       count(art, ['blue', 'indigo', 'teal', 'silver', 'cool', 'navy', 'violet', 'icy'])
         ? 'w'
         : 'c',
-    strength: Math.max(
-      1,
-      Math.min(
-        5,
-        3 +
-          (count(art, ['bright', 'bold', 'vivid', 'saturated', 'candy', 'neon', 'primary']) > 0
-            ? 1.5
-            : 0) -
-          (count(art, ['soft', 'muted', 'pastel', 'hushed', 'gentle', 'faded', 'dim']) > 0
-            ? 1.2
-            : 0),
-      ),
+    strength: clamp15(
+      3 +
+        (count(art, ['bright', 'bold', 'vivid', 'saturated', 'candy', 'neon', 'primary']) > 0
+          ? 1.5
+          : 0) -
+        (count(art, ['soft', 'muted', 'pastel', 'hushed', 'gentle', 'faded', 'dim']) > 0 ? 1.2 : 0),
     ),
   };
 
@@ -561,10 +553,9 @@ export function bookDna(book, seriesOf) {
   // Medium hints from the story's own picture notes.
   const mediums = Object.keys(mediumWords).filter((m) => art.includes(m));
 
-  let region = null;
   const place = lower(`${book.title} ${book.blurb} ${book.scenes[0] ?? ''}`);
-  for (const [r, words] of Object.entries(regions))
-    if (words.some((w) => place.includes(w))) region ??= r;
+  const region =
+    Object.entries(regions).find(([, words]) => words.some((w) => place.includes(w)))?.[0] ?? null;
 
   return {
     id: book.id,

@@ -506,31 +506,7 @@
             /[&<>"']/g,
             (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c],
           );
-        const shelfNames = {
-          starter: 'First books',
-          funny: 'Funny',
-          sleepy: 'Sleepy Time',
-          magic: 'Magic',
-          fairytales: 'Fairy Tales',
-          sparkle: 'Fairies & Unicorns',
-          adventure: 'Big Adventures',
-          heroes: 'Kind Superheroes',
-          robots: 'Robots',
-          feelings: 'Friends & Feelings',
-          seasons: 'Holidays',
-          cultures: 'Around the World',
-          mysteries: 'Little Mysteries',
-          learn: 'Learn & Discover',
-          friends: 'Lullumi Friends',
-          fablesKindness: 'Fables: Kindness',
-          fablesClever: 'Fables: Clever',
-          fablesTruth: 'Fables: Truth',
-          fablesYourself: 'Fables: Be You',
-          fablesEffort: 'Fables: Keep Trying',
-          fablesTogether: 'Fables: Together',
-          fablesCareful: 'Fables: Look First',
-          fablesEnough: 'Fables: Enough',
-        };
+        let shelfNames = {};
         const notes = [
           'perfect',
           'too dark',
@@ -570,6 +546,7 @@
 
         function init(data) {
           D = data;
+          shelfNames = D.shelfNames;
           S = new Map(D.styles.map((s) => [s.id, s]));
           counts = new Map();
           for (const b of D.books) if (b.s) counts.set(b.s, (counts.get(b.s) ?? 0) + 1);
@@ -591,7 +568,8 @@
             .map(([n, l]) => `<div class="fig"><b>${n}</b><span>${l}</span></div>`)
             .join('');
 
-          const order = [...counts.entries()].sort((a, b) => b[1] - a[1]).map(([id]) => id);
+          const usedDesc = [...counts.entries()].sort((a, b) => b[1] - a[1]);
+          const order = usedDesc.map(([id]) => id);
           $('mosaic').innerHTML = order
             .flatMap((id) =>
               D.books
@@ -606,7 +584,7 @@
           const top = (obj) => obj.slice(0, 8).map(([id, n]) => [S.get(id).name, n]);
           const bmax = bestTop[0][1];
           bars($('barsBest'), top(bestTop), bmax, 12);
-          bars($('barsNow'), top([...counts.entries()].sort((a, b) => b[1] - a[1])), bmax, 12);
+          bars($('barsNow'), top(usedDesc), bmax, 12);
           $('barsBest').insertAdjacentHTML(
             'beforeend',
             `<p class="meta">Only ${bestTop.length} styles would ever be used.</p>`,
@@ -635,7 +613,7 @@
 
           const off = D.styles.filter((s) => s.off).length;
           $('styleLead').textContent =
-            `${D.styles.length} styles: 111 from the first portfolio and ${D.styles.length - 111} added from today's best-selling picture books and 2026 trends. ${off} are switched off because they belong to living cultures. Tap a style to see its books.`;
+            `${D.styles.length} styles: ${D.portfolioCount} from the first portfolio and ${D.styles.length - D.portfolioCount} added from today's best-selling picture books and 2026 trends. ${off} are switched off because they belong to living cultures. Tap a style to see its books.`;
           $('gallery').innerHTML = D.styles
             .map(
               (s) =>
