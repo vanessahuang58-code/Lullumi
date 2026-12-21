@@ -556,8 +556,14 @@
           const ok = done.filter((b) => b.st === 'approved' || b.st === 'check').length;
           const maxNow = Math.max(...counts.values());
           const bestTop = Object.entries(D.bestOnly).sort((a, b) => b[1] - a[1]);
+          const dayAtNight = done.filter(
+            (b) => b.mood === 'bedtime' && S.get(b.s).when === 'day',
+          ).length;
+          const bedtimeLine = dayAtNight
+            ? `${dayAtNight} bedtime books have a daytime style`
+            : 'every bedtime book has a calm style';
           $('lead').textContent =
-            `${D.books.length} books matched to ${counts.size} of ${usable} styles. No style is used more than ${maxNow} times, every bedtime book has a calm style, and ${Math.round((ok / done.length) * 100)}% of picks passed the second check.`;
+            `${D.books.length} books matched to ${counts.size} of ${usable} styles. No style is used more than ${maxNow} times, ${bedtimeLine}, and ${Math.round((ok / done.length) * 100)}% of picks passed the second check.`;
           $('figs').innerHTML = [
             [D.books.length, 'books'],
             [D.styles.length, 'styles in the portfolio'],

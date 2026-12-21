@@ -34,8 +34,10 @@ const option = (name, fallback, max) => {
   return value;
 };
 /** 0-100: how far the director may stray from the obvious best match for variety. */
-const creativeDiversity = option('diversity', 40, 100) / 100;
+const diversityPercent = option('diversity', 40, 100);
+const creativeDiversity = diversityPercent / 100;
 const pilot = option('pilot', 0, 100000);
+if (!Number.isInteger(pilot)) throw new Error('--pilot needs a whole number');
 
 /** The owner's weights (12-21 plan). */
 export const weights = {
@@ -119,7 +121,6 @@ function stylePrompt(s) {
     `Colour palette: ${s.palette.join(', ')}. Surface texture: ${s.texture}.`,
     `Mood: ${s.profile.moods.slice(0, 3).join(', ')}. Friendly and safe for ages ${s.profile.ages[0]}-${s.profile.ages[1]}.`,
     'Same style on every page of the book; the child hero drawn in this style. Original characters only; no text in the picture.',
-    s.watchOut ? `Careful: ${s.watchOut}` : '',
   ]
     .filter(Boolean)
     .join(' ');
@@ -553,6 +554,7 @@ function review(dna, chosen, row, ctx) {
   if (daytimeAtBedtime) warnings.push('Bedtime book with a daytime style');
   if (dna.mood === 'bedtime' && p.energy >= 4) warnings.push('Style may be too lively for bedtime');
   if (dna.ages[0] <= 2 && p.detail >= 4) warnings.push('Busy style for the youngest readers');
+  if (p.ages[0] > dna.ages[0] + 1) warnings.push('Style is aimed at older children');
   const clash = p.avoid.filter((a) => dna.emotions[a] >= 0.2);
   if (clash.length) warnings.push(`Style is not meant for ${clash.join(', ')} stories`);
   // Similar independent books sharing the style.
@@ -598,6 +600,7 @@ const styles = loadStyles();
 const styleById = new Map(styles.map((s) => [s.id, s]));
 const feedback = settleFeedback(loadFeedback());
 let { books, shelfNames } = await loadBooks();
+if (pilot > books.length) throw new Error(`--pilot can be at most ${books.length}`);
 if (pilot) {
   // A spread of shelves: every nth book.
   const step = books.length / pilot;
@@ -622,10 +625,14 @@ for (const dna of dnas) {
 
 const ctx = allocate(scored, styles, table);
 // Pins from feedback win over the engine.
+const pinned = new Set();
 for (const [id, fb] of Object.entries(feedback.books ?? {})) {
   if (!fb.pin || !ctx.pick.has(id)) continue;
-  if (table.get(id).some((r) => r.style.id === fb.pin)) ctx.pick.set(id, fb.pin);
-  else console.warn(`Pin ${fb.pin} for ${id} ignored: that style breaks a hard rule for this book`);
+  if (table.get(id).some((r) => r.style.id === fb.pin)) {
+    ctx.pick.set(id, fb.pin);
+    pinned.add(id);
+  } else
+    console.warn(`Pin ${fb.pin} for ${id} ignored: that style breaks a hard rule for this book`);
 }
 
 const assignments = dnas.map((dna) => {
@@ -669,7 +676,7 @@ const assignments = dnas.map((dna) => {
     factor_scores: Object.fromEntries(
       Object.entries(q.r.parts).map(([k, v]) => [k, Math.round(v * 100)]),
     ),
-    assignment_status: feedback.books?.[dna.id]?.pin ? 'pinned' : q.status,
+    assignment_status: pinned.has(dna.id) ? 'pinned' : q.status,
     alternative_styles: [second, third].filter(Boolean).map((r) => ({
       id: r.style.id,
       name: r.style.name,
@@ -693,7 +700,10 @@ function bestOnly() {
 }
 
 mkdirSync(outDir, { recursive: true });
-const suffix = pilot ? `-pilot-${pilot}` : '';
+// Pilot and "what if" diversity runs go to their own files, so the real picks stay put.
+const suffix =
+  (pilot ? `-pilot-${pilot}` : '') +
+  (diversityPercent === 40 ? '' : `-diversity-${diversityPercent}`);
 writeFileSync(
   join(outDir, 'styles.json'),
   `${JSON.stringify(styles, (key, value) => (value instanceof Set ? undefined : value), 1)}\n`,
@@ -701,7 +711,7 @@ writeFileSync(
 writeFileSync(join(outDir, `book-dna${suffix}.json`), `${JSON.stringify(dnas, null, 1)}\n`);
 writeFileSync(
   join(outDir, `assignments${suffix}.json`),
-  `${JSON.stringify({ creative_diversity: creativeDiversity * 100, weights, books: dnas.length, styles: styles.filter((s) => !s.profile.off).length, shelf_names: shelfNames, best_only: bestOnly(), assignments }, null, 1)}\n`,
+  `${JSON.stringify({ creative_diversity: diversityPercent, weights, books: dnas.length, styles: styles.filter((s) => !s.profile.off).length, shelf_names: shelfNames, best_only: bestOnly(), assignments }, null, 1)}\n`,
 );
 
 // Summary
@@ -714,7 +724,7 @@ for (const a of assignments)
 const avg = done.reduce((s, a) => s + a.compatibility_score, 0) / done.length;
 const avgBest = done.reduce((s, a) => s + a.best_possible.score, 0) / done.length;
 console.log(
-  `${assignments.length} books, ${styles.length} styles (${used.size} used), creative diversity ${creativeDiversity * 100}%`,
+  `${assignments.length} books, ${styles.length} styles (${used.size} used), creative diversity ${diversityPercent}%`,
 );
 console.log(
   `Average fit ${avg.toFixed(1)} (best possible on average ${avgBest.toFixed(1)})`,

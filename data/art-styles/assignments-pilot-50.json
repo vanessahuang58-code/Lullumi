@@ -535,7 +535,9 @@
     "id": "STYLE_189",
     "score": 89
    },
-   "warnings": [],
+   "warnings": [
+    "Style is aimed at older children"
+   ],
    "care_note": "Must not look like Minecraft."
   },
   {
