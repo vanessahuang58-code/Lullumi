@@ -79,8 +79,7 @@ export async function coloringPage(picture: number): Promise<string> {
   const context = page.getContext('2d')!;
   context.fillStyle = paper.sheet;
   context.fillRect(0, 0, art.width, art.height);
-  // Pure black, the strongest line for a child to color up to (the book's words use paper.ink).
-  context.strokeStyle = '#000';
+  context.strokeStyle = paper.outline;
   context.lineWidth = art.pen;
   context.lineCap = 'round';
   context.lineJoin = 'round';

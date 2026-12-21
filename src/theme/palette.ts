@@ -54,6 +54,8 @@ export const paper = {
   softInk: schemeSurfaces.light.textSecondary,
   faintInk: '#8a84a6',
   line: '#b9b3d6',
+  /** A coloring page's outlines: pure black, the strongest line for a child to color up to. */
+  outline: '#000000',
   /** The dashed frame a child draws in. */
   frame: '#9a94b8',
   shadow: 'rgba(20, 16, 48, 0.25)',

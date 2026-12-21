@@ -23,7 +23,7 @@ export interface LineArt {
 
 /** Lines are found at this many times the finder's size, so strokes follow shapes closely. */
 const zoom = 2;
-/** The pen, in pixels of the zoomed picture (about 1/200 of the picture across). */
+/** The pen, in pixels of the zoomed picture (about 1/200 of the picture across); odd, so it centers on a pixel. */
 const pen = 5;
 /** Side twigs up to this long (pixels) are dropped from lines. */
 const twig = 8;
@@ -54,7 +54,7 @@ export function lineArt(strength: Float32Array, width: number): LineArt {
   const sure = enlarge(spread(strength), width, height);
   const size = { width: width * zoom, height: height * zoom };
   clearBorder(sure, size);
-  let lines!: Uint8Array;
+  let lines = new Uint8Array(0) as Uint8Array;
   for (const { follow, seed, length } of tries) {
     lines = thin(close(hysteresis(sure, follow, seed, size), size), size);
     dropCorners(lines, size);

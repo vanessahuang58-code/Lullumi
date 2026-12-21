@@ -102,4 +102,9 @@ describe('lineArt', () => {
     const art = lineArt(strength(edge), size);
     expect(art.strokes).toHaveLength(0);
   });
+
+  it('draws nothing for a plain picture', () => {
+    const plain = new Float32Array(size * size).map((_, i) => 0.45 + 0.01 * ((i * 7) % 5));
+    expect(lineArt(plain, size).strokes).toHaveLength(0);
+  });
 });
