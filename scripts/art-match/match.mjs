@@ -114,6 +114,18 @@ function loadPortfolio() {
   return sandbox.window.STYLES;
 }
 
+/**
+ * Picture rules from a style's care note that the generator must follow. The rest of each care
+ * note (which artist or studio to stay away from) shows only on the review page.
+ */
+const contentRules = {
+  STYLE_114: 'Everyday scenes only: no religious images.',
+  STYLE_137: 'Invent our own patterns: no traditional batik motifs.',
+  STYLE_139: 'Invent our own symbols: no sacred designs.',
+  STYLE_152: 'Show kind acts only: no animals in cages or doing tricks.',
+  STYLE_161: 'Festivals and rivers only: no religious figures or temples.',
+};
+
 /** The words an image generator gets for a style (the "style prompt"). */
 function stylePrompt(s) {
   return [
@@ -121,6 +133,7 @@ function stylePrompt(s) {
     `Colour palette: ${s.palette.join(', ')}. Surface texture: ${s.texture}.`,
     `Mood: ${s.profile.moods.slice(0, 3).join(', ')}. Friendly and safe for ages ${s.profile.ages[0]}-${s.profile.ages[1]}.`,
     'Same style on every page of the book; the child hero drawn in this style. Original characters only; no text in the picture.',
+    contentRules[s.id] ?? '',
   ]
     .filter(Boolean)
     .join(' ');

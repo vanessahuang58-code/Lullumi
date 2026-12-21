@@ -13,16 +13,8 @@
 //        home:<region> = a bonus for books set there, usable anywhere.
 
 export const regions = {
-  china: [
-    'china',
-    'chinese',
-    'beijing',
-    'hong kong',
-    'lunar new year',
-    'mid-autumn',
-    'moon rabbit',
-  ],
-  japan: ['japan', 'japanese', 'tokyo', 'mochi', 'onigiri', 'sushi', 'carp streamer'],
+  china: ['china', 'chinese', 'beijing', 'hong kong', 'lunar new year', 'mid-autumn'],
+  japan: ['japan', 'japanese', 'tokyo', 'onigiri', 'sushi', 'carp streamer'],
   korea: ['korea', 'seollal', 'chuseok'],
   vietnam: ['vietnam', 'tet'],
   thailand: ['thailand', 'loy krathong'],
@@ -46,7 +38,7 @@ export const regions = {
   ],
   nepal: ['nepal', 'tihar'],
   persia: ['persian', 'nowruz', 'iran'],
-  mena: ['morocco', 'marrakech', 'cairo', 'egypt', 'ramadan', 'turkey'],
+  mena: ['morocco', 'marrakech', 'cairo', 'egypt', 'ramadan', 'istanbul'],
   israel: ['jerusalem', 'israel'],
   africa: ['ghana', 'nigeria', 'kente', 'ethiopia', 'south africa', 'ndebele', 'jollof', 'kenya'],
   mexico: ['mexico', 'mexican', 'día de los muertos', 'posadas', 'piñata', 'mariachi'],
@@ -54,7 +46,7 @@ export const regions = {
   andes: ['bolivia', 'peru', 'alasitas'],
   brazil: ['brazil', 'festa junina'],
   caribbean: ['puerto rico', 'trinidad', 'haiti'],
-  easteu: ['ukraine', 'pysanka', 'poland', 'polish', 'russia', 'maslenitsa'],
+  easteu: ['ukraine', 'pysanka', 'poland', 'russia', 'maslenitsa'],
   nordic: ['sweden', 'lucia day', 'norway', 'denmark', 'finland', 'iceland', 'scandinavia'],
   westeu: [
     'france',

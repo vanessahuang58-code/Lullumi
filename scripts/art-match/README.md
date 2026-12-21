@@ -34,3 +34,6 @@ Outputs in `data/art-styles/`: `styles.json` (with an image-generator prompt per
 ("perfect", "too similar", "wrong colours") are turned into lasting pins and bans on the first run
 that reads them, so later runs can't bring a rejected style back. Books already painted keep
 their own style.
+
+`--pilot 50` matches only those 50 books against all styles, so its picks can differ from the full
+run's; paint pictures from `assignments.json`.

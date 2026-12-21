@@ -381,6 +381,14 @@ const clamp15 = (n) => Math.max(1, Math.min(5, n));
 
 const lower = (s) => s.toLowerCase().replace(/[’']/g, "'");
 
+/** Place words as whole words, so "holi" doesn't match "holiday" or "tet" "stethoscope". */
+const regionPatterns = Object.fromEntries(
+  Object.entries(regions).map(([r, words]) => [
+    r,
+    new RegExp(`(?<!\\p{L})(${words.join('|')})(?!\\p{L})`, 'u'),
+  ]),
+);
+
 const patterns = new Map();
 /** A stem of 4 letters or fewer must be a whole word (plurals allowed); longer stems match word starts. */
 function pattern(stem) {
@@ -554,8 +562,7 @@ export function bookDna(book, seriesOf) {
   const mediums = Object.keys(mediumWords).filter((m) => art.includes(m));
 
   const place = lower(`${book.title} ${book.blurb} ${book.scenes[0] ?? ''}`);
-  const region =
-    Object.entries(regions).find(([, words]) => words.some((w) => place.includes(w)))?.[0] ?? null;
+  const region = Object.entries(regionPatterns).find(([, re]) => re.test(place))?.[0] ?? null;
 
   return {
     id: book.id,

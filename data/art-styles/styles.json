@@ -6341,7 +6341,7 @@
    "culture": null,
    "home": null
   },
-  "prompt": "Children's picture-book illustration in the \"Fresco Wall Painting\" style. Chalky plaster-wall colour, flat figures in rows, cracked old-wall texture and gold trims. Colour palette: #c96f4a, #e8c98f, #4f6d7a, #f3e6cf. Surface texture: grain. Mood: grand, nostalgic, calm. Friendly and safe for ages 6-9. Same style on every page of the book; the child hero drawn in this style. Original characters only; no text in the picture."
+  "prompt": "Children's picture-book illustration in the \"Fresco Wall Painting\" style. Chalky plaster-wall colour, flat figures in rows, cracked old-wall texture and gold trims. Colour palette: #c96f4a, #e8c98f, #4f6d7a, #f3e6cf. Surface texture: grain. Mood: grand, nostalgic, calm. Friendly and safe for ages 6-9. Same style on every page of the book; the child hero drawn in this style. Original characters only; no text in the picture. Everyday scenes only: no religious images."
  },
  {
   "id": "STYLE_115",
@@ -7605,12 +7605,12 @@
     "h"
    ],
    "off": false,
-   "culture": null,
-   "home": [
+   "culture": [
     "indonesia"
-   ]
+   ],
+   "home": null
   },
-  "prompt": "Children's picture-book illustration in the \"Batik Wax Dye\" style. Crackled wax-resist fabric dye, deep colour with fine cracked lines. Colour palette: #264653, #e76f51, #f4a261, #2a9d8f. Surface texture: paper. Mood: calm, wonder, festive. Friendly and safe for ages 4-9. Same style on every page of the book; the child hero drawn in this style. Original characters only; no text in the picture."
+  "prompt": "Children's picture-book illustration in the \"Batik Wax Dye\" style. Crackled wax-resist fabric dye, deep colour with fine cracked lines. Colour palette: #264653, #e76f51, #f4a261, #2a9d8f. Surface texture: paper. Mood: calm, wonder, festive. Friendly and safe for ages 4-9. Same style on every page of the book; the child hero drawn in this style. Original characters only; no text in the picture. Invent our own patterns: no traditional batik motifs."
  },
  {
   "id": "STYLE_138",
@@ -7718,7 +7718,7 @@
    ],
    "home": null
   },
-  "prompt": "Children's picture-book illustration in the \"Yarn Painting\" style. Pictures made of coloured yarn pressed into wax in swirling lines. Colour palette: #ff006e, #ffbe0b, #3a86ff, #8338ec. Surface texture: grain. Mood: festive, wonder, playful. Friendly and safe for ages 4-9. Same style on every page of the book; the child hero drawn in this style. Original characters only; no text in the picture."
+  "prompt": "Children's picture-book illustration in the \"Yarn Painting\" style. Pictures made of coloured yarn pressed into wax in swirling lines. Colour palette: #ff006e, #ffbe0b, #3a86ff, #8338ec. Surface texture: grain. Mood: festive, wonder, playful. Friendly and safe for ages 4-9. Same style on every page of the book; the child hero drawn in this style. Original characters only; no text in the picture. Invent our own symbols: no sacred designs."
  },
  {
   "id": "STYLE_140",
@@ -8415,7 +8415,7 @@
    "culture": null,
    "home": null
   },
-  "prompt": "Children's picture-book illustration in the \"Old Circus Poster\" style. Bold banners, star bursts, stripes and big swirly lettering in faded reds and golds. Colour palette: #c1121f, #f4d35e, #003049, #fdf0d5. Surface texture: print. Mood: exciting, festive, grand. Friendly and safe for ages 4-9. Same style on every page of the book; the child hero drawn in this style. Original characters only; no text in the picture."
+  "prompt": "Children's picture-book illustration in the \"Old Circus Poster\" style. Bold banners, star bursts, stripes and big swirly lettering in faded reds and golds. Colour palette: #c1121f, #f4d35e, #003049, #fdf0d5. Surface texture: print. Mood: exciting, festive, grand. Friendly and safe for ages 4-9. Same style on every page of the book; the child hero drawn in this style. Original characters only; no text in the picture. Show kind acts only: no animals in cages or doing tricks."
  },
  {
   "id": "STYLE_153",
@@ -8790,10 +8790,10 @@
     "o"
    ],
    "off": false,
-   "culture": null,
-   "home": [
+   "culture": [
     "easteu"
-   ]
+   ],
+   "home": null
   },
   "prompt": "Children's picture-book illustration in the \"Matryoshka Doll Painting\" style. Round painted-doll shapes, shiny lacquer, flower aprons and rosy cheeks. Colour palette: #d00000, #ffba08, #3f88c5, #f8f9fa. Surface texture: flat. Mood: cozy, festive, playful. Friendly and safe for ages 3-8. Same style on every page of the book; the child hero drawn in this style. Original characters only; no text in the picture."
  },
@@ -8897,7 +8897,7 @@
    ],
    "home": null
   },
-  "prompt": "Children's picture-book illustration in the \"Thai Temple Gold\" style. Red and gold leaf patterns, flame-like curls and river boats under lanterns. Colour palette: #9b2226, #ee9b00, #0a9396, #001219. Surface texture: glow. Mood: festive, magical, calm. Friendly and safe for ages 4-9. Same style on every page of the book; the child hero drawn in this style. Original characters only; no text in the picture."
+  "prompt": "Children's picture-book illustration in the \"Thai Temple Gold\" style. Red and gold leaf patterns, flame-like curls and river boats under lanterns. Colour palette: #9b2226, #ee9b00, #0a9396, #001219. Surface texture: glow. Mood: festive, magical, calm. Friendly and safe for ages 4-9. Same style on every page of the book; the child hero drawn in this style. Original characters only; no text in the picture. Festivals and rivers only: no religious figures or temples."
  },
  {
   "id": "STYLE_162",

@@ -317,7 +317,7 @@ export const addedStyles = [
     'paper',
     'batik fabric illustration',
     'Batik is a living tradition (Indonesia and others): keep motifs our own.',
-    'calm,wonder,festive | river,bird,ocean,festival,nature | robot | 2 3 3 w 4 1 | 4-9 | a,h | home:indonesia,malaysia',
+    'calm,wonder,festive | river,bird,ocean,festival,nature | robot | 2 3 3 w 4 1 | 4-9 | a,h | culture:indonesia,malaysia',
   ],
   [
     'Pop-Up Book Spread',
@@ -587,7 +587,7 @@ export const addedStyles = [
     'flat',
     'nesting doll folk painting',
     '',
-    'cozy,festive,playful | family,winter,toy,home,surprise | spooky | 3 2 4 w 4 1 | 3-8 | h,o | home:easteu',
+    'cozy,festive,playful | family,winter,toy,home,surprise | spooky | 3 2 4 w 4 1 | 3-8 | h,o | culture:easteu',
   ],
   [
     'Korean Minhwa Colour',
