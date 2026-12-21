@@ -137,7 +137,7 @@ function Builder() {
       {page === 0 ? (
         <Features look={look} set={set} setLook={setLook} wide={wide} />
       ) : (
-        <Outfit look={look} set={set} setLook={setLook} />
+        <Outfit look={look} set={set} setLook={setLook} onFriend={() => turnTo(lastPage)} />
       )}
       <View style={styles.buttons}>
         {page > 0 ? (
@@ -252,8 +252,16 @@ function Features({ look, set, setLook, wide }: PageProps & { readonly wide: boo
   );
 }
 
-/** Page 2: clothes, shoes, a little magic and a companion. */
-function Outfit({ look, set, setLook }: PageProps) {
+/** Page 2: clothes, shoes, a little magic and a companion, whose pick opens its dress-up. */
+function Outfit({
+  look,
+  set,
+  setLook,
+  onFriend,
+}: PageProps & {
+  /** Opens the friend's dress-up page, as soon as a friend is picked. */
+  readonly onFriend: () => void;
+}) {
   const colors = clothColors.map(([name, color]) =>
     color ? colorOption(name, color) : thumbOption(name, kidInfo(look.kid).outfitThumb),
   );
@@ -314,7 +322,10 @@ function Outfit({ look, set, setLook }: PageProps) {
         title="Choose Your Companion"
         options={companionOptions}
         picked={look.companion}
-        onPick={(i) => setLook((l) => switchCompanion(l, i))}
+        onPick={(i) => {
+          setLook((l) => switchCompanion(l, i));
+          onFriend();
+        }}
         size={{ w: 62, h: 54 }}
       />
     </>
