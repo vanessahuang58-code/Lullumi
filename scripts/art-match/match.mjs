@@ -18,6 +18,7 @@ import vm from 'node:vm';
 
 import { bookDna, mediumWords, shelfKey } from './book-dna.mjs';
 import { recipes } from './recipes/index.mjs';
+import { inspiration, inspirationLine } from './recipes/inspiration.mjs';
 import { profiles } from './style-profiles.mjs';
 import { addedStyles } from './styles-added.mjs';
 
@@ -198,6 +199,13 @@ function drawingRules(s) {
   return rules;
 }
 
+// The star-page fun fact, plus where the style came from unless the fact already names it.
+function funFact(n) {
+  const fact = recipes[n].fact;
+  const title = inspiration[n]?.by.match(/"([^"]+)"/)?.[1];
+  return title && fact.includes(title) ? fact : `${fact} ${inspirationLine(n)}`.trim();
+}
+
 export function loadStyles() {
   const rows = [...loadPortfolio().map((r, i) => [...r, profiles[i + 1]]), ...addedStyles];
   return rows.map((r, i) => {
@@ -223,7 +231,16 @@ export function loadStyles() {
         .filter(([, words]) => words.some((w) => text.includes(w)))
         .map(([m]) => m),
     );
-    return { ...style, prompt: stylePrompt(style), fun_fact: recipes[i + 1].fact, mediums };
+    const n = i + 1;
+    return {
+      ...style,
+      prompt: stylePrompt(style),
+      fun_fact: funFact(n),
+      inspired_by: inspiration[n]?.by ?? null,
+      // true: the named artwork is public domain and may be shown; otherwise never show one.
+      inspiration_public_domain: inspiration[n]?.pd === true,
+      mediums,
+    };
   });
 }
 
