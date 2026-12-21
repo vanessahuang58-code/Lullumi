@@ -551,7 +551,7 @@
           styleFilter = '';
         let fb = {};
         try {
-          fb = JSON.parse(localStorage.getItem('artdir-feedback') || '{}');
+          fb = JSON.parse(localStorage.getItem('lullumi:art-director-feedback') || '{}');
         } catch {
           fb = {};
         }
@@ -745,7 +745,7 @@
           }
           if (!f.pin && !(f.notes ?? []).length) delete fb[id];
           try {
-            localStorage.setItem('artdir-feedback', JSON.stringify(fb));
+            localStorage.setItem('lullumi:art-director-feedback', JSON.stringify(fb));
           } catch {}
           const book = D.books.find((b) => b.id === id);
           t.closest('.book').outerHTML = card(book);

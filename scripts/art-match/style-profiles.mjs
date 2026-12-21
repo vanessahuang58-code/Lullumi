@@ -1,5 +1,5 @@
-// The matcher's view of each art style in the portfolio (book-styles/portfolio-styles.js
-// in project files, copied to styles-portfolio.json). The portfolio says how a style
+// The matcher's view of each art style in the portfolio (portfolio-styles.js, a copy of
+// book-styles/portfolio-styles.js from the project files). The portfolio says how a style
 // looks; this file says what it suits, in the same words the book profiles use.
 //
 // One line per style, by its number in the portfolio:

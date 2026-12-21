@@ -455,7 +455,7 @@ export function bookDna(book, seriesOf) {
 
   // Look: night pages make pictures darker; loud words and busy scenes raise energy.
   const nightScenes = book.scenes.filter((s) =>
-    /night|moon|dark|star|lantern|dusk|bedtime|asleep/i.test(s),
+    /\b(night|moon|dark|stars?|starlight|lanterns?|dusk|bedtime|asleep)\b/i.test(s),
   ).length;
   const nightShare = nightScenes / book.scenes.length;
   const exclaim = (book.text.match(/!/g) ?? []).length / Math.max(1, book.scenes.length);
@@ -559,35 +559,7 @@ export function bookDna(book, seriesOf) {
   if (count(all, ['robot', 'droid']) > 1) characters.push('r');
 
   // Medium hints from the story's own picture notes.
-  const mediums = [
-    'watercolo',
-    'gouache',
-    'crayon',
-    'pencil',
-    'ink',
-    'paper',
-    'collage',
-    'clay',
-    'felt',
-    'knit',
-    'chalk',
-    'pastel',
-    'oil',
-    'linocut',
-    'woodcut',
-    'comic',
-    'cartoon',
-    'glow',
-    'lantern',
-    'galaxy',
-    'stained',
-    'embroider',
-    'print',
-    'charcoal',
-    'sketch',
-    'neon',
-    'mosaic',
-  ].filter((m) => art.includes(m));
+  const mediums = Object.keys(mediumWords).filter((m) => art.includes(m));
 
   let region = null;
   const place = lower(`${book.title} ${book.blurb} ${book.scenes[0] ?? ''}`);
@@ -616,5 +588,36 @@ export function bookDna(book, seriesOf) {
     region,
   };
 }
+
+/** Medium words in a story's picture notes, and the words a style uses for the same medium. */
+export const mediumWords = {
+  watercolo: ['watercolour', 'wash', 'wet'],
+  gouache: ['gouache', 'matte', 'chalky'],
+  crayon: ['crayon', 'wax'],
+  pencil: ['pencil', 'graphite'],
+  ink: ['ink', 'pen'],
+  paper: ['paper', 'card', 'collage'],
+  collage: ['collage', 'paper'],
+  clay: ['clay', 'plasticine', 'dough'],
+  felt: ['felt', 'stitch', 'wool'],
+  knit: ['knit', 'wool', 'yarn'],
+  chalk: ['chalk', 'pastel'],
+  pastel: ['pastel'],
+  oil: ['oil'],
+  linocut: ['lino', 'carved', 'woodblock', 'print'],
+  woodcut: ['woodblock', 'woodcut', 'engrav'],
+  comic: ['comic', 'panel', 'speech bubble'],
+  cartoon: ['cartoon'],
+  glow: ['glow', 'light'],
+  lantern: ['lantern'],
+  galaxy: ['galaxy', 'nebula', 'star'],
+  stained: ['stained', 'glass'],
+  embroider: ['embroider', 'stitch'],
+  print: ['print'],
+  charcoal: ['charcoal'],
+  sketch: ['sketch', 'pencil'],
+  neon: ['neon', 'glow'],
+  mosaic: ['mosaic', 'tile'],
+};
 
 const round = (n) => Math.round(n * 10) / 10;

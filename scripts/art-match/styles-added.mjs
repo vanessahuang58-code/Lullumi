@@ -1,4 +1,4 @@
-// Styles 112-201, added 12-21 so the portfolio reaches about 200. Each entry has the
+// Styles 112-212, added 12-21 so the portfolio reaches about 200. Each entry has the
 // portfolio's fields, then the matcher's profile line (see style-profiles.mjs):
 // [name, group, look, fits, when, palette, texture, search words, watch-out, profile]
 export const addedStyles = [

@@ -16,7 +16,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import vm from 'node:vm';
 
-import { bookDna } from './book-dna.mjs';
+import { bookDna, mediumWords } from './book-dna.mjs';
 import { profiles } from './style-profiles.mjs';
 import { addedStyles } from './styles-added.mjs';
 
@@ -25,13 +25,17 @@ const root = join(here, '../..');
 const outDir = join(root, 'data/art-styles');
 
 const args = process.argv.slice(2);
-const option = (name, fallback) => {
+const option = (name, fallback, max) => {
   const i = args.indexOf(`--${name}`);
-  return i === -1 ? fallback : Number(args[i + 1]);
+  if (i === -1) return fallback;
+  const value = Number(args[i + 1]);
+  if (!Number.isFinite(value) || value < 0 || value > max)
+    throw new Error(`--${name} needs a number from 0 to ${max}`);
+  return value;
 };
 /** 0-100: how far the director may stray from the obvious best match for variety. */
-const creativeDiversity = option('diversity', 40) / 100;
-const pilot = option('pilot', 0);
+const creativeDiversity = option('diversity', 40, 100) / 100;
+const pilot = option('pilot', 0, 100000);
 
 /** The owner's weights (12-21 plan). */
 export const weights = {
@@ -197,36 +201,6 @@ const clamp01 = (n) => Math.max(0, Math.min(1, n));
 const closeness = (a, b, range = 4) => clamp01(1 - Math.abs(a - b) / range);
 const rankWeight = (i) => [1, 0.85, 0.72, 0.62, 0.55][i] ?? 0.5;
 
-const mediumWords = {
-  watercolo: ['watercolour', 'wash', 'wet'],
-  gouache: ['gouache', 'matte', 'chalky'],
-  crayon: ['crayon', 'wax'],
-  pencil: ['pencil', 'graphite'],
-  ink: ['ink', 'pen'],
-  paper: ['paper', 'card', 'collage'],
-  collage: ['collage', 'paper'],
-  clay: ['clay', 'plasticine', 'dough'],
-  felt: ['felt', 'stitch', 'wool'],
-  knit: ['knit', 'wool', 'yarn'],
-  chalk: ['chalk', 'pastel'],
-  pastel: ['pastel'],
-  oil: ['oil'],
-  linocut: ['lino', 'carved', 'woodblock', 'print'],
-  woodcut: ['woodblock', 'woodcut', 'engrav'],
-  comic: ['comic', 'panel', 'speech bubble'],
-  cartoon: ['cartoon'],
-  glow: ['glow', 'light'],
-  lantern: ['lantern'],
-  galaxy: ['galaxy', 'nebula', 'star'],
-  stained: ['stained', 'glass'],
-  embroider: ['embroider', 'stitch'],
-  print: ['print'],
-  charcoal: ['charcoal'],
-  sketch: ['sketch', 'pencil'],
-  neon: ['neon', 'glow'],
-  mosaic: ['mosaic', 'tile'],
-};
-
 function bookTopics(dna) {
   const topics = { ...dna.topics };
   const key = dna.shelf.startsWith('fables') ? 'fables' : dna.shelf;
@@ -352,9 +326,23 @@ function loadFeedback() {
   return existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : { books: {}, styles: {} };
 }
 
-function applyFeedback(dna, style, result, feedback) {
+/** The previous run's pick for each book, so "perfect", "too similar" and "wrong colours" know what they refer to. */
+const previous = (() => {
+  const file = join(outDir, 'assignments.json');
+  if (!existsSync(file)) return new Map();
+  const run = JSON.parse(readFileSync(file, 'utf8'));
+  return new Map(
+    run.assignments.filter((a) => a.assigned_style_id).map((a) => [a.book_id, a.assigned_style_id]),
+  );
+})();
+
+function applyFeedback(dna, style, result, feedback, styleById) {
   if (!result) return result;
   const b = feedback.books?.[dna.id];
+  const before = styleById.get(previous.get(dna.id));
+  if (before && b?.notes?.includes('perfect'))
+    return style.id === before.id ? { ...result, score: 99 } : result;
+  if (before && b?.notes?.includes('too similar') && style.id === before.id) return null;
   const s = feedback.styles?.[style.id];
   if (s?.never || b?.never?.includes(style.id)) return null;
   let v = result.score + (s?.boost ?? 0);
@@ -368,6 +356,7 @@ function applyFeedback(dna, style, result, feedback) {
     if (note === 'too busy') v -= (p.detail - 3) * 3;
     if (note === 'too plain') v += (p.detail - 3) * 3;
     if (note === 'too generic') v -= (p.versatility - 3) * 3;
+    if (note === 'wrong colours' && before && p.temp === before.profile.temp) v -= 6;
   }
   return { ...result, score: Math.round(Math.max(0, Math.min(99, v))) };
 }
@@ -410,7 +399,7 @@ function allocate(dnas, styles, table) {
     let p = over > 0 ? d * (6 * over + 1.5 * over * over) : 0;
     if (load.get(style.id) < 2) p -= d * 4;
     for (const other of byStyle.get(style.id)) {
-      if (other.series && other.series.id === dna.series?.id) continue;
+      if (other.id === dna.id || (other.series && other.series.id === dna.series?.id)) continue;
       const sim = cosine(vectors.get(dna.id), vectors.get(other.id));
       if (sim > 0.55) p += d * 25 * (sim - 0.55) + (sim > 0.8 ? d * 40 : 0);
       if (Math.abs(order.get(other.id) - order.get(dna.id)) === 1) p += d * 6;
@@ -441,12 +430,14 @@ function allocate(dnas, styles, table) {
     for (const r of row) {
       if (allowed && !allowed.has(r.style.id)) continue;
       // Never force a poor fit: stay at 80+ (the owner's approval line) when the book has 80+ options.
-      const floor = allowed ? 75 : best >= 82 ? Math.max(80, best - slack) : best - 2;
+      const floor = allowed ? 75 : best >= 80 ? Math.max(80, best - slack) : best - 2;
       if (r.score < floor) continue;
       const v = r.score - pressure(dna, r.style);
       if (!top || v > top.v) top = { v, style: r.style };
     }
-    return top?.style ?? row[0].style;
+    if (top) return top.style;
+    // Nothing clears the floor: the best fit, still inside the family when there is one.
+    return (row.find((r) => !allowed || allowed.has(r.style.id)) ?? row[0]).style;
   };
 
   // Series first: one style for the whole series, chosen by its average fit.
@@ -466,8 +457,10 @@ function allocate(dnas, styles, table) {
           min: Math.min(...scores),
         };
       })
-      .filter((x) => x.min >= 70)
       .sort((a, b) => b.avg - a.avg);
+    // Prefer styles that fit every member at 70+, else the best average.
+    const fitting = avg.filter((x) => x.min >= 70);
+    if (fitting.length) avg.splice(0, avg.length, ...fitting);
     if (members[0].series.kind === 'series') {
       const chosen = avg[0].style;
       for (const m of members) place(m, chosen);
@@ -558,6 +551,7 @@ function explain(dna, style, r) {
 // ---------------------------------------------------------------- run
 
 const styles = loadStyles();
+const styleById = new Map(styles.map((s) => [s.id, s]));
 const feedback = loadFeedback();
 let books = await loadBooks();
 if (pilot) {
@@ -572,7 +566,7 @@ const table = new Map();
 for (const dna of dnas) {
   const row = [];
   for (const style of styles) {
-    const r = applyFeedback(dna, style, score(dna, style), feedback);
+    const r = applyFeedback(dna, style, score(dna, style), feedback, styleById);
     if (r) row.push({ style, ...r });
   }
   row.sort((a, b) => b.score - a.score);
@@ -582,10 +576,11 @@ for (const dna of dnas) {
 const ctx = allocate(scored, styles, table);
 // Pins from feedback win over the engine.
 for (const [id, fb] of Object.entries(feedback.books ?? {})) {
-  if (fb.pin && ctx.pick.has(id)) ctx.pick.set(id, fb.pin);
+  if (!fb.pin || !ctx.pick.has(id)) continue;
+  if (table.get(id).some((r) => r.style.id === fb.pin)) ctx.pick.set(id, fb.pin);
+  else console.warn(`Pin ${fb.pin} for ${id} ignored: that style breaks a hard rule for this book`);
 }
 
-const styleById = new Map(styles.map((s) => [s.id, s]));
 const assignments = dnas.map((dna) => {
   const row = table.get(dna.id);
   if (painted.has(dna.id)) {

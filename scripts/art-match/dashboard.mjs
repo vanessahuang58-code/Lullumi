@@ -7,7 +7,8 @@ import { fileURLToPath } from 'node:url';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const data = join(here, '../../data/art-styles');
-const out = process.argv[2] ?? join(here, '../../dist/art-director');
+const out = process.argv[2];
+if (!out) throw new Error('Usage: node scripts/art-match/dashboard.mjs <out-folder>');
 mkdirSync(out, { recursive: true });
 
 const run = JSON.parse(readFileSync(join(data, 'assignments.json'), 'utf8'));

@@ -10,6 +10,9 @@ node scripts/art-match/match.mjs --diversity 40 # 0 = always the best match, 100
 node scripts/art-match/dashboard.mjs <folder>   # the review page (index.html + data.json)
 ```
 
+Needs Node 22.18 or later (it loads the stories' TypeScript directly). The review page loads
+`data.json` with `fetch`, so open it through a web server or as a Claude artifact, not from disk.
+
 How it decides:
 
 1. **Style catalog**: the portfolio's styles (`portfolio-styles.js`, 1-111, and `styles-added.mjs`,
