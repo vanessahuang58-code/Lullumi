@@ -135,7 +135,13 @@ function FriendCard({ friend }: { readonly friend: CrewFriend }) {
 const styles = StyleSheet.create({
   shrink: { flexShrink: 1 },
   // The banner is 1200 × 800.
-  banner: { width: '100%', aspectRatio: 3 / 2, borderRadius: 24 },
+  banner: {
+    width: '100%',
+    maxWidth: 620,
+    alignSelf: 'center',
+    aspectRatio: 3 / 2,
+    borderRadius: 24,
+  },
   grid: { flexDirection: 'row', flexWrap: 'wrap', marginHorizontal: -8 },
   // Two across on a phone, up to five on a wide screen.
   cell: { flexGrow: 1, flexBasis: 140, maxWidth: 200, padding: 8 },
