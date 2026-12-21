@@ -116,7 +116,7 @@ export function PrintSetup({
 
         {status === 'failed' ? (
           <Text role="body" testID="print-failed">
-            The pages couldn’t get ready. Check the internet connection and try again.
+            The pages couldn’t get ready. Please try again in a moment.
           </Text>
         ) : null}
 
