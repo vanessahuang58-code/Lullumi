@@ -331,13 +331,15 @@ function score(dna, style) {
  *   "styles": { "STYLE_004": { "never": true, "avoidTopics": ["bedtime"], "boost": 5 } } }
  * Book notes: too dark, too bright, too childish, too grown-up, too busy, too plain,
  * too generic, too similar, wrong colours, perfect.
+ * "perfect", "too similar" and "wrong colours" are about the previous run's pick, so the first run
+ * that sees them turns them into lasting entries ("pin", "never", "wrongColours") and saves the file.
  */
 function loadFeedback() {
   const file = join(here, 'feedback.json');
   return existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : { books: {}, styles: {} };
 }
 
-/** The previous run's pick for each book, so "perfect", "too similar" and "wrong colours" know what they refer to. */
+/** The previous run's pick for each book, which "perfect", "too similar" and "wrong colours" refer to. */
 const previous = (() => {
   const file = join(outDir, 'assignments.json');
   if (!existsSync(file)) return new Map();
@@ -358,13 +360,32 @@ const noteNudges = {
   'too generic': [(p) => p.versatility, -1],
 };
 
+/** Notes about the previous pick become lasting entries, so the next run can't undo them. */
+function settleFeedback(feedback) {
+  let changed = false;
+  for (const [id, b] of Object.entries(feedback.books ?? {})) {
+    const before = previous.get(id);
+    if (!before || !b.notes) continue;
+    const keep = [];
+    for (const note of b.notes) {
+      if (note === 'perfect') b.pin ??= before;
+      else if (note === 'too similar') b.never = [...new Set([...(b.never ?? []), before])];
+      else if (note === 'wrong colours')
+        b.wrongColours = [...new Set([...(b.wrongColours ?? []), before])];
+      else keep.push(note);
+    }
+    if (keep.length !== b.notes.length) {
+      b.notes = keep;
+      changed = true;
+    }
+  }
+  if (changed) writeFileSync(join(here, 'feedback.json'), JSON.stringify(feedback, null, 2) + '\n');
+  return feedback;
+}
+
 function applyFeedback(dna, style, result, feedback, styleById) {
   if (!result) return result;
   const b = feedback.books?.[dna.id];
-  const before = styleById.get(previous.get(dna.id));
-  if (before && b?.notes?.includes('perfect'))
-    return style.id === before.id ? { ...result, score: 99 } : result;
-  if (before && b?.notes?.includes('too similar') && style.id === before.id) return null;
   const s = feedback.styles?.[style.id];
   if (s?.never || b?.never?.includes(style.id)) return null;
   let v = result.score + (s?.boost ?? 0);
@@ -373,8 +394,8 @@ function applyFeedback(dna, style, result, feedback, styleById) {
   for (const note of b?.notes ?? []) {
     const nudge = noteNudges[note];
     if (nudge) v += nudge[1] * (nudge[0](p) - 3) * 3;
-    if (note === 'wrong colours' && before && p.temp === before.profile.temp) v -= 6;
   }
+  for (const id of b?.wrongColours ?? []) if (p.temp === styleById.get(id)?.profile.temp) v -= 6;
   return { ...result, score: Math.round(Math.max(0, Math.min(99, v))) };
 }
 
@@ -575,7 +596,7 @@ function explain(r) {
 
 const styles = loadStyles();
 const styleById = new Map(styles.map((s) => [s.id, s]));
-const feedback = loadFeedback();
+const feedback = settleFeedback(loadFeedback());
 let { books, shelfNames } = await loadBooks();
 if (pilot) {
   // A spread of shelves: every nth book.

@@ -30,5 +30,7 @@ How it decides:
 
 Outputs in `data/art-styles/`: `styles.json` (with an image-generator prompt per style) and
 `assignments.json` (style, score, reasons, two backups, warnings). Owner feedback goes in
-`feedback.json` (format in `match.mjs`) and is applied on the next run. Books already painted keep
+`feedback.json` (format in `match.mjs`) and is applied on every run. Notes about the last pick
+("perfect", "too similar", "wrong colours") are turned into lasting pins and bans on the first run
+that reads them, so later runs can't bring a rejected style back. Books already painted keep
 their own style.
