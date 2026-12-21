@@ -80,6 +80,7 @@ export function PrintSetup({
             tone="neutral"
             size="lg"
             accessibilityLabel="Back to the cover"
+            disabled={status === 'preparing'}
             onPress={onBack}
           >
             ←
@@ -171,7 +172,7 @@ function PreviewPage({
         </Text>
       ) : null}
       {page.kind === 'page' ? (
-        <Text role="bodySm" style={styles.ink} numberOfLines={4}>
+        <Text role="caption" style={styles.ink}>
           {page.text}
         </Text>
       ) : null}
@@ -222,7 +223,8 @@ const styles = StyleSheet.create({
     borderRadius: 6,
     boxShadow: `0 4px 18px ${paper.shadow}`,
   },
-  sheetPage: { flex: 1, minWidth: 0, alignItems: 'center', justifyContent: 'center', gap: 8 },
-  picture: { width: '100%', aspectRatio: 1 },
+  // Like the printed sheet: every page's picture square starts on the same line, words below it.
+  sheetPage: { flex: 1, minWidth: 0, alignItems: 'center', justifyContent: 'flex-start', gap: 6 },
+  picture: { width: '78%', aspectRatio: 1 },
   ink: { color: paper.ink, textAlign: 'center' },
 });

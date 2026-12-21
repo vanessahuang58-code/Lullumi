@@ -1,6 +1,6 @@
 import { DataProvider } from '@data-client/react';
 import { beforeEach, describe, expect, it, jest } from '@jest/globals';
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 
 import { loadSaved } from '@/storage/device';
 import { ThemeRoot } from '@/theme/ThemeRoot';
@@ -128,6 +128,12 @@ describe('Reader', () => {
     expect(pages[0]).toMatchObject({ kind: 'cover', hero: 'Arya' });
     expect(loadSaved<{ name: string }>('reader-settings')?.name).toBe('Arya');
 
+    // Back waits until the pages are ready, so the print window can't open after leaving.
+    await waitFor(() =>
+      expect(
+        screen.getByRole('button', { name: 'Back to the cover' }).getAttribute('aria-disabled'),
+      ).not.toBe('true'),
+    );
     fireEvent.click(screen.getByRole('button', { name: 'Back to the cover' }));
     expect(await screen.findByRole('button', { name: /Open the book/ })).toBeTruthy();
   });
