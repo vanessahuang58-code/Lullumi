@@ -169,7 +169,7 @@ window.STYLES = [
     '',
   ],
   [
-    'Classic Golden Book',
+    'Classic Painted Storybook',
     'paint',
     '1950s painted look, round rosy faces, warm colour, gentle realism.',
     'Nostalgic tales, farm animals, first-day stories',

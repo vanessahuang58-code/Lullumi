@@ -5247,7 +5247,7 @@
    "alternative_styles": [
     {
      "id": "STYLE_016",
-     "name": "Classic Golden Book",
+     "name": "Classic Painted Storybook",
      "score": 89,
      "kind": "strong alternative"
     },
@@ -6670,7 +6670,7 @@
    "alternative_styles": [
     {
      "id": "STYLE_016",
-     "name": "Classic Golden Book",
+     "name": "Classic Painted Storybook",
      "score": 87,
      "kind": "strong alternative"
     },
@@ -9047,7 +9047,7 @@
    "alternative_styles": [
     {
      "id": "STYLE_016",
-     "name": "Classic Golden Book",
+     "name": "Classic Painted Storybook",
      "score": 89,
      "kind": "strong alternative"
     },
@@ -10902,7 +10902,7 @@
    "alternative_styles": [
     {
      "id": "STYLE_016",
-     "name": "Classic Golden Book",
+     "name": "Classic Painted Storybook",
      "score": 88,
      "kind": "strong alternative"
     },
@@ -17677,7 +17677,7 @@
     },
     {
      "id": "STYLE_016",
-     "name": "Classic Golden Book",
+     "name": "Classic Painted Storybook",
      "score": 86,
      "kind": "adventurous"
     }
@@ -24635,7 +24635,7 @@
    "mood": "daytime",
    "series": null,
    "assigned_style_id": "STYLE_016",
-   "assigned_style_name": "Classic Golden Book",
+   "assigned_style_name": "Classic Painted Storybook",
    "compatibility_score": 87,
    "diversity_score": 77,
    "confidence": "Medium",
@@ -25384,7 +25384,7 @@
    "alternative_styles": [
     {
      "id": "STYLE_016",
-     "name": "Classic Golden Book",
+     "name": "Classic Painted Storybook",
      "score": 93,
      "kind": "strong alternative"
     },
@@ -26289,7 +26289,7 @@
    "alternative_styles": [
     {
      "id": "STYLE_016",
-     "name": "Classic Golden Book",
+     "name": "Classic Painted Storybook",
      "score": 90,
      "kind": "strong alternative"
     },
@@ -27565,7 +27565,7 @@
    "mood": "daytime",
    "series": null,
    "assigned_style_id": "STYLE_016",
-   "assigned_style_name": "Classic Golden Book",
+   "assigned_style_name": "Classic Painted Storybook",
    "compatibility_score": 87,
    "diversity_score": 71,
    "confidence": "Medium",
@@ -28769,7 +28769,7 @@
    "mood": "daytime",
    "series": null,
    "assigned_style_id": "STYLE_016",
-   "assigned_style_name": "Classic Golden Book",
+   "assigned_style_name": "Classic Painted Storybook",
    "compatibility_score": 91,
    "diversity_score": 78,
    "confidence": "High",
@@ -30552,7 +30552,7 @@
    "alternative_styles": [
     {
      "id": "STYLE_016",
-     "name": "Classic Golden Book",
+     "name": "Classic Painted Storybook",
      "score": 84,
      "kind": "strong alternative"
     },
@@ -31138,7 +31138,7 @@
    "mood": "daytime",
    "series": null,
    "assigned_style_id": "STYLE_016",
-   "assigned_style_name": "Classic Golden Book",
+   "assigned_style_name": "Classic Painted Storybook",
    "compatibility_score": 88,
    "diversity_score": 77,
    "confidence": "High",
@@ -33738,7 +33738,7 @@
    "alternative_styles": [
     {
      "id": "STYLE_016",
-     "name": "Classic Golden Book",
+     "name": "Classic Painted Storybook",
      "score": 90,
      "kind": "strong alternative"
     },
@@ -35161,7 +35161,7 @@
    "alternative_styles": [
     {
      "id": "STYLE_016",
-     "name": "Classic Golden Book",
+     "name": "Classic Painted Storybook",
      "score": 90,
      "kind": "strong alternative"
     },
@@ -35810,7 +35810,7 @@
    "alternative_styles": [
     {
      "id": "STYLE_016",
-     "name": "Classic Golden Book",
+     "name": "Classic Painted Storybook",
      "score": 87,
      "kind": "strong alternative"
     },
@@ -36095,7 +36095,7 @@
    "mood": "daytime",
    "series": null,
    "assigned_style_id": "STYLE_016",
-   "assigned_style_name": "Classic Golden Book",
+   "assigned_style_name": "Classic Painted Storybook",
    "compatibility_score": 92,
    "diversity_score": 78,
    "confidence": "High",
@@ -36310,7 +36310,7 @@
    "mood": "daytime",
    "series": null,
    "assigned_style_id": "STYLE_016",
-   "assigned_style_name": "Classic Golden Book",
+   "assigned_style_name": "Classic Painted Storybook",
    "compatibility_score": 91,
    "diversity_score": 77,
    "confidence": "High",
@@ -39322,7 +39322,7 @@
    "mood": "daytime",
    "series": null,
    "assigned_style_id": "STYLE_016",
-   "assigned_style_name": "Classic Golden Book",
+   "assigned_style_name": "Classic Painted Storybook",
    "compatibility_score": 82,
    "diversity_score": 72,
    "confidence": "Medium",
@@ -40071,7 +40071,7 @@
    "alternative_styles": [
     {
      "id": "STYLE_016",
-     "name": "Classic Golden Book",
+     "name": "Classic Painted Storybook",
      "score": 88,
      "kind": "strong alternative"
     },

@@ -126,11 +126,25 @@ const contentRules = {
   STYLE_161: 'Festivals and rivers only: no religious figures or temples.',
 };
 
+/** The portfolio's texture codes, in words an image generator understands. */
+const textureWords = {
+  ink: 'crisp ink lines on smooth paper',
+  flat: 'flat, clean colour with no texture',
+  dots: 'printed halftone dots and grain',
+  grain: 'visible paper grain and dry media texture',
+  wash: 'soft watercolour washes with paper showing through',
+  paper: 'cut and layered paper with soft shadows',
+  poly: 'smooth rounded 3D forms with soft light',
+  print: 'hand-printed ink with slightly uneven edges',
+  glow: 'soft glowing light and gentle bloom',
+  pix: 'chunky pixels or blocks',
+};
+
 /** The words an image generator gets for a style (the "style prompt"). */
 function stylePrompt(s) {
   return [
     `Children's picture-book illustration in the "${s.name}" style. ${s.look}`,
-    `Colour palette: ${s.palette.join(', ')}. Surface texture: ${s.texture}.`,
+    `Colour palette: ${s.palette.join(', ')}. Surface: ${textureWords[s.texture]}.`,
     `Mood: ${s.profile.moods.slice(0, 3).join(', ')}. Friendly and safe for ages ${s.profile.ages[0]}-${s.profile.ages[1]}.`,
     'Same style on every page of the book; the child hero drawn in this style. Original characters only; no text in the picture.',
     contentRules[s.id] ?? '',
@@ -341,7 +355,7 @@ function score(dna, style) {
 
 /**
  * feedback.json:
- * { "books": { "<id>": { "pin": "STYLE_013", "never": ["STYLE_004"], "notes": ["too dark"] } },
+ * { "books": { "<id>": { "pin": "STYLE_013", "never": ["STYLE_004"], "notes": ["too dark"], "about": "STYLE_025" } },
  *   "styles": { "STYLE_004": { "never": true, "avoidTopics": ["bedtime"], "boost": 5 } } }
  * Book notes: too dark, too bright, too childish, too grown-up, too busy, too plain,
  * too generic, too similar, wrong colours, perfect.
@@ -380,8 +394,11 @@ function settleFeedback(feedback) {
   for (const [id, b] of Object.entries(feedback.books ?? {})) {
     const before = previous.get(id);
     if (!before || !b.notes) continue;
+    // Notes from the review page name the pick they were about; skip them once it has changed.
+    const stale = b.about && b.about !== before;
     const keep = [];
     for (const note of b.notes) {
+      if (stale && ['perfect', 'too similar', 'wrong colours'].includes(note)) continue;
       if (note === 'perfect') b.pin ??= before;
       else if (note === 'too similar') b.never = [...new Set([...(b.never ?? []), before])];
       else if (note === 'wrong colours')
@@ -390,6 +407,7 @@ function settleFeedback(feedback) {
     }
     if (keep.length !== b.notes.length) {
       b.notes = keep;
+      delete b.about;
       changed = true;
     }
   }

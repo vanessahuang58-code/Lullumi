@@ -548,6 +548,15 @@
           D = data;
           shelfNames = D.shelfNames;
           S = new Map(D.styles.map((s) => [s.id, s]));
+          // Notes were about the pick shown then; once a rerun changes the pick they are spent.
+          for (const b of D.books) {
+            const f = fb[b.id];
+            if (f?.notes && f.about !== b.s) {
+              delete f.notes;
+              delete f.about;
+              if (!f.pin) delete fb[b.id];
+            }
+          }
           counts = new Map();
           for (const b of D.books) if (b.s) counts.set(b.s, (counts.get(b.s) ?? 0) + 1);
           const done = D.books.filter((b) => b.s);
@@ -723,6 +732,7 @@
           const f = (fb[id] ??= {});
           if (t.dataset.pin) f.pin = f.pin === t.dataset.pin ? undefined : t.dataset.pin;
           if (t.dataset.n) {
+            f.about = D.books.find((b) => b.id === id).s;
             const n = new Set(f.notes ?? []);
             n.has(t.dataset.n) ? n.delete(t.dataset.n) : n.add(t.dataset.n);
             f.notes = [...n];
@@ -741,7 +751,7 @@
           for (const [id, f] of Object.entries(fb))
             books[id] = {
               ...(f.pin ? { pin: f.pin } : {}),
-              ...((f.notes ?? []).length ? { notes: f.notes } : {}),
+              ...((f.notes ?? []).length ? { notes: f.notes, about: f.about } : {}),
             };
           $('fbn').textContent = Object.keys(books).length;
           $('fbout').textContent = JSON.stringify({ books }, null, 1);
