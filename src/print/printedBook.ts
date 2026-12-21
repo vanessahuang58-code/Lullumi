@@ -3,6 +3,7 @@ import { bookSteps } from '@/reader/steps';
 import {
   answerLabels,
   farewell,
+  grownUpsNote,
   storyPages,
   withName,
   type StoryVersion,
@@ -22,9 +23,11 @@ export const sheetLayouts = {
     /** Width over height of the paper, for the preview. */
     aspect: 11 / 8.5,
     height: '7.4in',
+    /** The square every picture (or frame to draw in) fills, the same on facing pages. */
     picture: '4.6in',
-    frame: '4.4in',
-    words: '14pt',
+    /** Room for the words under the picture, so facing pages' words start level. */
+    words: '1.7in',
+    text: '14pt',
     title: '24pt',
     heading: '18pt',
   },
@@ -36,8 +39,8 @@ export const sheetLayouts = {
     aspect: 8.5 / 11,
     height: '10in',
     picture: '6.6in',
-    frame: '6.4in',
-    words: '18pt',
+    words: '2.6in',
+    text: '18pt',
     title: '32pt',
     heading: '24pt',
   },
@@ -78,8 +81,8 @@ export type PrintedPage =
   | { readonly kind: 'question'; readonly ask: string; readonly options: readonly string[] }
   | {
       readonly kind: 'end';
-      /** Goodnight for a bedtime book, a cheer for a daytime one. */
-      readonly cheer: string;
+      /** The book's last words to the hero. */
+      readonly farewell: string;
       readonly note: string;
     }
   /** A blank frame to draw in, so a book printed two to a sheet ends on a full sheet. */
@@ -135,8 +138,8 @@ export function printedPages(
       case 'end':
         pages.push({
           kind: 'end',
-          cheer: farewell(story, hero),
-          note: `For grown-ups: ${story.lesson}`,
+          farewell: farewell(story, hero),
+          note: grownUpsNote(story),
         });
     }
   }
@@ -182,14 +185,18 @@ body { font-family: ${sans}; }
   break-after: page; page-break-after: always; }
 .sheet:last-child { break-after: auto; page-break-after: auto; }
 .page { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center;
-  justify-content: center; gap: 0.2in; text-align: center; overflow: hidden; }
-.picture { width: 100%; flex: 0 1 auto; max-height: ${size.picture};
-  object-fit: contain; border-radius: 0.12in; }
+  padding-top: calc((${size.height} - ${size.picture} - ${size.words}) / 2); text-align: center; }
+.art, .text { width: 100%; flex: none; display: flex; flex-direction: column; align-items: center; }
+.art { height: ${size.picture}; justify-content: center; }
+.text { min-height: ${size.words}; padding-top: 0.2in; gap: 0.08in; }
+.whole { height: calc(${size.picture} + ${size.words}); width: 100%; display: flex;
+  flex-direction: column; align-items: center; justify-content: center; gap: 0.2in; }
+.picture, .frame { width: min(100%, ${size.picture}); aspect-ratio: 1; }
+.picture { object-fit: contain; border-radius: 0.12in; }
 .coloring .picture { border-radius: 0; }
-.frame { width: 100%; height: ${size.frame}; border: 3px dashed ${paper.frame};
-  border-radius: 0.2in; display: flex; align-items: center; justify-content: center;
-  color: ${paper.softInk}; font-size: 14pt; }
-.words { font-size: ${size.words}; line-height: 1.45; margin: 0; }
+.frame { border: 3px dashed ${paper.frame}; border-radius: 0.2in; }
+.words { font-size: ${size.text}; line-height: 1.45; margin: 0; }
+.number { margin-top: auto; }
 h1, h2 { font-family: ${display}; margin: 0; }
 h1 { font-size: ${size.title}; }
 h2 { font-size: ${size.heading}; }
@@ -202,26 +209,32 @@ h2 { font-size: ${size.heading}; }
 `;
 }
 
+/**
+ * A page's inside. Every page with a picture has the same square for it and
+ * the same room for words below, so facing pages line up: pictures level,
+ * words starting on the same line. A page without one centers in that space.
+ */
 function pageHtml(page: PrintedPage, url: (picture: number) => string): string {
+  const art = (inside: string) => `<div class="art">${inside}</div>`;
+  const text = (inside: string) => `<div class="text">${inside}</div>`;
   const picture = (id: number, alt: string) =>
-    `<img class="picture" src="${esc(url(id))}" alt="${esc(alt)}">`;
+    art(`<img class="picture" src="${esc(url(id))}" alt="${esc(alt)}">`);
+  const frame = art('<div class="frame"></div>');
   switch (page.kind) {
     case 'cover':
-      return `${picture(page.picture, 'Cover')}<h1>${esc(page.title)}</h1><p class="hero">Starring ${esc(page.hero)}</p>`;
+      return `${picture(page.picture, 'Cover')}${text(`<h1>${esc(page.title)}</h1><p class="hero">Starring ${esc(page.hero)}</p>`)}`;
     case 'page':
-      return `${
-        page.picture === undefined
-          ? '<div class="frame">✏️ Draw this part of the story</div>'
-          : picture(page.picture, `Page ${page.number}`)
-      }<p class="words">${esc(page.text)}</p><p class="number">${page.number}</p>`;
+      return `${page.picture === undefined ? frame : picture(page.picture, `Page ${page.number}`)}${text(
+        `${page.picture === undefined ? '<p class="note">✏️ Draw this part of the story</p>' : ''}<p class="words">${esc(page.text)}</p><p class="number">${page.number}</p>`,
+      )}`;
     case 'question':
-      return `<h2>✨ ${esc(page.ask)}</h2><p class="note">Circle your answer!</p><ul class="answers">${page.options
+      return `<div class="whole"><h2>✨ ${esc(page.ask)}</h2><p class="note">Circle your answer!</p><ul class="answers">${page.options
         .map((o) => `<li>${esc(o)}</li>`)
-        .join('')}</ul>`;
+        .join('')}</ul></div>`;
     case 'end':
-      return `<h1>The End</h1><p class="hero">${esc(page.cheer)}</p><p class="note">${esc(page.note)}</p>`;
+      return `<div class="whole"><h1>The End</h1><p class="hero">${esc(page.farewell)}</p><p class="note">${esc(page.note)}</p></div>`;
     case 'draw':
-      return '<div class="frame">✏️ Draw your favorite part of the story</div>';
+      return `${frame}${text('<p class="hero">✏️ Draw your favorite part of the story</p>')}`;
   }
 }
 

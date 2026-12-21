@@ -27,6 +27,22 @@ describe('printedPages', () => {
     expect(pages.at(-1)?.kind).toBe('end');
   });
 
+  it('ends with goodnight after a bedtime book and a cheer after a daytime one', () => {
+    const stars = paintedById.get('night-the-stars-fell-down')!;
+    const last = (book: Book) => printedPages(book, 'Arya', version).at(-1);
+    expect(last(stars)).toMatchObject({ kind: 'end', farewell: 'Goodnight, Arya.' });
+    expect(last(clouds)).toMatchObject({ kind: 'end', farewell: 'Adventure complete, Arya!' });
+    expect(last(clouds)).toMatchObject({ note: `For grown-ups: ${clouds.story.lesson}` });
+  });
+
+  it('prints every answer with its icon, for the child to circle', () => {
+    const question = printedPages(clouds, 'Arya', version).find((page) => page.kind === 'question');
+    const moment = clouds.story.choices![0]!;
+    expect(question).toMatchObject({
+      options: moment.options.map((option) => `${option.icon} ${option.label}`),
+    });
+  });
+
   it('asks the question right after the page it follows', () => {
     const pages = printedPages(clouds, 'Arya', version);
     const at = pages.findIndex((page) => page.kind === 'question');

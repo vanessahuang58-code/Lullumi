@@ -21,8 +21,8 @@ function loadImage(src: string): Promise<HTMLImageElement> {
   });
 }
 
-/** Width the outlines are traced at: about 200 dots per inch on a printed page. */
-const traceWidth = 960;
+/** Width the outlines are traced at: plenty for bold outlines, and quick. */
+const traceWidth = 640;
 
 /** The picture's brightness (0–255), row after row. */
 function brightness(image: HTMLImageElement, width: number, height: number): Float32Array {
@@ -50,9 +50,10 @@ export async function coloringPage(picture: number): Promise<string> {
   canvas.height = height;
   const context = canvas.getContext('2d')!;
   const pixels = context.createImageData(width, height);
+  // Black or white, fully opaque; written in place, since a picture has about a million pixels.
   for (let i = 0; i < ink.length; i++) {
     const value = ink[i] ? 0 : 255;
-    pixels.data[i * 4] = pixels.data[i * 4 + 1] = pixels.data[i * 4 + 2] = value;
+    pixels.data.fill(value, i * 4, i * 4 + 3);
     pixels.data[i * 4 + 3] = 255;
   }
   context.putImageData(pixels, 0, 0);

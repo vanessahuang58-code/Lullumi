@@ -64,8 +64,7 @@ export function PrintSetup({
   function print() {
     setStatus('preparing');
     // Pictures the preview already traced come from the cache.
-    const outlines = async (picture: number) =>
-      ctrl.fetchIfStale(getColoringPage, { picture }) as Promise<string> | string;
+    const outlines = (picture: number) => ctrl.fetchIfStale(getColoringPage, { picture });
     printBook(pages, options, book.story.title, outlines).then(
       () => setStatus('ready'),
       () => setStatus('failed'),
@@ -140,10 +139,10 @@ function SheetPreview({
   readonly layout: SheetLayout;
   readonly pictures: PictureStyle;
 }) {
-  const { aspect, label } = sheetLayouts[layout];
+  const { aspect, pagesPerSheet } = sheetLayouts[layout];
   return (
     <View
-      accessibilityLabel={`The first sheet: ${label}`}
+      accessibilityLabel={`The first sheet of paper, with ${pagesPerSheet === 1 ? 'one page' : `${pagesPerSheet} pages`}`}
       style={[styles.sheet, { maxWidth: sheetHeight * aspect, aspectRatio: aspect }]}
     >
       {pages.map((page, at) => (

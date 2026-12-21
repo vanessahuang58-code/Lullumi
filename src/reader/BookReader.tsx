@@ -23,6 +23,7 @@ import { useKindWords } from '@/safety/useKindWords';
 import {
   answerLabels,
   farewell,
+  grownUpsNote,
   storyPages,
   storyVersion,
   stretchAvailable,
@@ -207,7 +208,7 @@ function BookFlow({ book, night }: { readonly book: Book; readonly night: boolea
           <Ending
             icon={night ? '🌙' : '🎉'}
             title={farewell(story, name)}
-            note={`For grown-ups: ${story.lesson}`}
+            note={grownUpsNote(story)}
             onAgain={() => setPlace({ at: 'cover' })}
           />
         );

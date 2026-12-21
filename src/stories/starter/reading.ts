@@ -83,6 +83,11 @@ export function answerLabels(moment: ChoiceMoment, childName: string): readonly 
   return moment.options.map((o) => `${o.icon} ${withName(o.label, childName)}`);
 }
 
+/** What a book teaches, said to the grown-up reading along. */
+export function grownUpsNote(story: StarterStory): string {
+  return `For grown-ups: ${story.lesson}`;
+}
+
 /** The last words of a book: goodnight after a bedtime book, a cheer after a daytime one. */
 export function farewell(story: StarterStory, childName: string): string {
   return story.mood === 'bedtime'
