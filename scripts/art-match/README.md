@@ -38,5 +38,7 @@ their own style.
 `--pilot 50` writes a 50-book slice of the full run, so its picks are the real ones.
 
 Each style's image prompt is built from its in-depth recipe in `recipes/` (medium, texture, line,
-characters, faces, colours, light, backgrounds, layout, mood, what to avoid) and comes with a
+characters, faces, colours, light, backgrounds, layout, mood, what to avoid), the style's
+hands-on signature details (`recipes/craft-*.mjs`), and drawing rules worked out from its profile
+(how busy, lively and bright pages are, colour balance, proportions, night rules). It comes with a
 kid-friendly fun fact for the book's star page. Replace the `[SCENE: ...]` line with the page.

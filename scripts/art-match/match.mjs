@@ -135,9 +135,67 @@ function stylePrompt(s) {
     `Backgrounds: ${r.backgrounds}.`,
     `Composition: ${r.layout}.`,
     `Mood: ${r.mood}.`,
+    r.craft && `Signature details: ${r.craft}`,
+    ...drawingRules(s),
     'Keep it consistent on every page: the same medium, line, colours and character designs, and the child hero drawn in this same style with the same face, hair and clothes each time. Original characters only. Friendly and safe for children aged 2 to 8. No words, letters, numbers, signatures or watermarks anywhere in the picture.',
     `Avoid: ${r.avoid}; anything scary, violent or sad-looking; text in the picture; copying any existing character or artwork.`,
-  ].join('\n');
+  ]
+    .filter(Boolean)
+    .join('\n');
+}
+
+// Extra drawing rules worked out from the style's profile, so every prompt also says how
+// busy, how bright and how lively its pages are, and how to use its four key colours.
+const detailRule = [
+  'one to three big, simple things per page, nothing small or fiddly',
+  'a few clear things per page with plenty of empty space around them',
+  'a main subject with a little supporting detail, and calm areas for the eye to rest',
+  'a rich scene with small things to discover, while the main subject stays easy to spot',
+  'a packed, busy scene full of little things to find, with the main subject still clearly placed',
+];
+const energyRule = [
+  'still and hushed: resting, sleeping or slow poses, soft curves, nothing moving fast',
+  'gentle: relaxed poses and slow movement',
+  'lively but calm: friendly action with clear, readable poses',
+  'energetic: bouncy poses, diagonal lines and a sense of movement',
+  'big and bold: dramatic movement, strong diagonals and lots of action (never frightening)',
+];
+const brightnessRule = [
+  'mostly dark, with small warm glowing spots of light',
+  'dim and soft, with deep colours and gentle glows',
+  'balanced light and shadow',
+  'bright and clear',
+  'very bright and airy, with lots of light colour and white space',
+];
+const tempWords = { w: 'warm', c: 'cool', n: 'a balance of warm and cool' };
+const castWords = {
+  a: 'animals',
+  h: 'children and grown-ups of many skin tones and hair types',
+  c: 'friendly made-up creatures',
+  o: 'everyday things that come alive',
+  r: 'friendly robots',
+};
+
+function drawingRules(s) {
+  const p = s.profile;
+  const [young, old] = p.ages;
+  const rules = [
+    `How busy: ${detailRule[p.detail - 1]}.`,
+    `Movement: ${energyRule[p.energy - 1]}.`,
+    `Brightness and colour temperature: ${brightnessRule[p.brightness - 1]}, overall ${tempWords[p.temp]}.`,
+    `Using the key colours: let one key colour lead over the biggest areas, use the second for main shapes and the others as small accents; keep this balance the same on every page.`,
+    `Cast that suits it: ${p.characters.map((c) => castWords[c]).join(', ')}.`,
+    young <= 3
+      ? 'Proportions for little children: big heads, round bodies and large clear eyes, with every shape simple enough for a toddler to name.'
+      : `Proportions: friendly, rounded characters suited to children about ${young} to ${old}, with clear silhouettes and readable expressions.`,
+  ];
+  if (s.when === 'night')
+    rules.push(
+      'Night pages: keep the whole picture dim and warm, no pure white and no bright blue light; the brightest spot is no bigger than a lamp or the moon; soft edges so it feels sleepy.',
+    );
+  else if (s.when === 'day')
+    rules.push('Day pages: clear, cheerful light with one main light direction and soft shadows.');
+  return rules;
 }
 
 export function loadStyles() {
@@ -649,7 +707,9 @@ for (const [id, fb] of Object.entries(feedback.books ?? {})) {
     ctx.pick.set(id, fb.pin);
     pinned.add(id);
   } else
-    console.warn(`Pin ${fb.pin} for ${id} ignored: that style breaks a hard rule for this book`);
+    console.warn(
+      `Pin ${fb.pin} for ${id} ignored: ${styles.some((s) => s.id === fb.pin) ? 'that style breaks a hard rule for this book' : 'no style has that id'}`,
+    );
 }
 
 const allAssignments = dnas.map((dna) => {

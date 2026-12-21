@@ -154,7 +154,7 @@ export const recipes = {
     backgrounds: 'simple bouncing trees, smiling clouds and dancing houses',
     layout: 'bouncy, symmetrical, musical scenes, things dancing in rhythm',
     mood: 'bouncy, cheerful and old-timey',
-    avoid: 'Mickey Mouse or any real 1930s cartoon characters',
+    avoid: 'any real 1930s cartoon characters, white gloves copied from famous mice',
     fact: 'In the 1920s and 30s cartoon characters had bendy "rubber hose" arms because they were easier and faster to draw for every frame!',
   },
   51: {

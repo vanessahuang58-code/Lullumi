@@ -258,7 +258,7 @@ export const recipes = {
     layout: 'calm, open compositions',
     mood: 'very calm and sleepy',
     avoid: 'bright colours or strong contrast',
-    fact: 'Dim, warm colours at night help our bodies make melatonin, the sleepy hormone. That is why our Night mode glows amber!',
+    fact: 'Dim, warm colours at night help our bodies make melatonin, the sleepy hormone. That is why bedtime lamps are best warm and dim!',
   },
   179: {
     medium: 'moonbeam pencil: soft blue pencil drawing lit by a single silver moonbeam',

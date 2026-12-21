@@ -386,6 +386,6 @@ export const recipes = {
     layout: 'expressive, imperfect compositions',
     mood: 'human, warm and expressive',
     avoid: 'smooth digital perfection',
-    fact: 'In 2026 many artists made their pictures look clearly handmade, with smudges and marks, to show a real human made them!',
+    fact: "Before printing machines, every picture in a book was made by hand. Scientists have even found children's fingerprints in clay pots thousands of years old!",
   },
 };

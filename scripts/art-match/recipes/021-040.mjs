@@ -81,7 +81,7 @@ export const recipes = {
       'one or two characters low or in the middle, lots of calm empty sky above, gentle curves, room for words',
     mood: 'hushed, safe, warm and sleepy, like a lullaby',
     avoid: 'thick outlines, anime eyes, harsh shadows, bright daytime colours, neon, pure black',
-    fact: 'Coloured pencils were first made about 100 years ago. Artists layer them again and again, sometimes 10 layers deep, to make soft fur and skies!',
+    fact: 'Coloured pencils have been around for about 200 years. Artists layer them again and again, sometimes 10 layers deep, to make soft fur and skies!',
   },
   26: {
     medium:
