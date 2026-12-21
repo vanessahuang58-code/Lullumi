@@ -17,6 +17,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import vm from 'node:vm';
 
 import { bookDna, mediumWords, shelfKey } from './book-dna.mjs';
+import { recipes } from './recipes/index.mjs';
 import { profiles } from './style-profiles.mjs';
 import { addedStyles } from './styles-added.mjs';
 
@@ -115,42 +116,28 @@ function loadPortfolio() {
 }
 
 /**
- * Picture rules from a style's care note that the generator must follow. The rest of each care
- * note (which artist or studio to stay away from) shows only on the review page.
+ * The words an image generator gets for a style (the "style prompt"), built from its in-depth
+ * recipe. Artist and studio care notes stay on the review page; the recipe's "avoid" carries the
+ * picture rules (no religious images, no lettering and so on). Switched-off styles get none.
  */
-const contentRules = {
-  STYLE_114: 'Everyday scenes only: no religious images.',
-  STYLE_137: 'Invent our own patterns: no traditional batik motifs.',
-  STYLE_139: 'Invent our own symbols: no sacred designs.',
-  STYLE_152: 'Show kind acts only: no animals in cages or doing tricks.',
-  STYLE_161: 'Festivals and rivers only: no religious figures or temples.',
-};
-
-/** The portfolio's texture codes, in words an image generator understands. */
-const textureWords = {
-  ink: 'crisp ink lines on smooth paper',
-  flat: 'flat, clean colour with no texture',
-  dots: 'printed halftone dots and grain',
-  grain: 'visible paper grain and dry media texture',
-  wash: 'soft watercolour washes with paper showing through',
-  paper: 'cut and layered paper with soft shadows',
-  poly: 'smooth rounded 3D forms with soft light',
-  print: 'hand-printed ink with slightly uneven edges',
-  glow: 'soft glowing light and gentle bloom',
-  pix: 'chunky pixels or blocks',
-};
-
-/** The words an image generator gets for a style (the "style prompt"). */
 function stylePrompt(s) {
+  const r = recipes[s.number];
+  if (!r) throw new Error(`Style ${s.number} (${s.name}) has no recipe`);
+  if (s.profile.off) return '';
   return [
-    `Children's picture-book illustration in the "${s.name}" style. ${s.look}`,
-    `Colour palette: ${s.palette.join(', ')}. Surface: ${textureWords[s.texture]}.`,
-    `Mood: ${s.profile.moods.slice(0, 3).join(', ')}. Friendly and safe for ages ${s.profile.ages[0]}-${s.profile.ages[1]}.`,
-    'Same style on every page of the book; the child hero drawn in this style. Original characters only; no text in the picture.',
-    contentRules[s.id] ?? '',
-  ]
-    .filter(Boolean)
-    .join(' ');
+    "Children's picture-book illustration of [SCENE: describe what happens on this page].",
+    `Art style: ${r.medium}.`,
+    `Texture: ${r.texture}.`,
+    `Line: ${r.line}.`,
+    `Characters: ${r.characters}. Faces: ${r.faces}.`,
+    `Colours: ${r.colours}; key colours ${s.palette.join(', ')}.`,
+    `Light: ${r.light}.`,
+    `Backgrounds: ${r.backgrounds}.`,
+    `Composition: ${r.layout}.`,
+    `Mood: ${r.mood}.`,
+    'Keep it consistent on every page: the same medium, line, colours and character designs, and the child hero drawn in this same style with the same face, hair and clothes each time. Original characters only. Friendly and safe for children aged 2 to 8. No words, letters, numbers, signatures or watermarks anywhere in the picture.',
+    `Avoid: ${r.avoid}; anything scary, violent or sad-looking; text in the picture; copying any existing character or artwork.`,
+  ].join('\n');
 }
 
 export function loadStyles() {
@@ -178,7 +165,7 @@ export function loadStyles() {
         .filter(([, words]) => words.some((w) => text.includes(w)))
         .map(([m]) => m),
     );
-    return { ...style, prompt: stylePrompt(style), mediums };
+    return { ...style, prompt: stylePrompt(style), fun_fact: recipes[i + 1].fact, mediums };
   });
 }
 
@@ -630,13 +617,12 @@ function explain(r) {
 const styles = loadStyles();
 const styleById = new Map(styles.map((s) => [s.id, s]));
 const feedback = settleFeedback(loadFeedback());
-let { books, shelfNames } = await loadBooks();
+const { books, shelfNames } = await loadBooks();
 if (pilot > books.length) throw new Error(`--pilot can be at most ${books.length}`);
-if (pilot) {
-  // A spread of shelves: every nth book.
-  const step = books.length / pilot;
-  books = Array.from({ length: pilot }, (_, i) => books[Math.floor(i * step)]);
-}
+// A pilot is a spread of shelves (every nth book) cut from the full run, so its picks are the
+// real ones.
+const step = books.length / pilot;
+const pilotIds = new Set(Array.from({ length: pilot }, (_, i) => books[Math.floor(i * step)].id));
 const dnas = books.map((b) => {
   const dna = bookDna(b, seriesOf);
   return { ...dna, allTopics: bookTopics(dna) };
@@ -666,7 +652,7 @@ for (const [id, fb] of Object.entries(feedback.books ?? {})) {
     console.warn(`Pin ${fb.pin} for ${id} ignored: that style breaks a hard rule for this book`);
 }
 
-const assignments = dnas.map((dna) => {
+const allAssignments = dnas.map((dna) => {
   const row = table.get(dna.id);
   if (painted.has(dna.id)) {
     return {
@@ -720,10 +706,13 @@ const assignments = dnas.map((dna) => {
   };
 });
 
+const assignments = pilot ? allAssignments.filter((a) => pilotIds.has(a.book_id)) : allAssignments;
+
 /** What picking each book's single best style would do, without the variety engine. */
 function bestOnly() {
   const counts = {};
   for (const dna of scored) {
+    if (pilot && !pilotIds.has(dna.id)) continue;
     const id = table.get(dna.id)[0].style.id;
     counts[id] = (counts[id] ?? 0) + 1;
   }
@@ -739,10 +728,11 @@ writeFileSync(
   join(outDir, 'styles.json'),
   `${JSON.stringify(styles, (key, value) => (value instanceof Set ? undefined : value), 1)}\n`,
 );
-writeFileSync(join(outDir, `book-dna${suffix}.json`), `${JSON.stringify(dnas, null, 1)}\n`);
+const outDnas = pilot ? dnas.filter((d) => pilotIds.has(d.id)) : dnas;
+writeFileSync(join(outDir, `book-dna${suffix}.json`), `${JSON.stringify(outDnas, null, 1)}\n`);
 writeFileSync(
   join(outDir, `assignments${suffix}.json`),
-  `${JSON.stringify({ creative_diversity: diversityPercent, weights, books: dnas.length, styles: styles.filter((s) => !s.profile.off).length, shelf_names: shelfNames, best_only: bestOnly(), assignments }, null, 1)}\n`,
+  `${JSON.stringify({ creative_diversity: diversityPercent, weights, books: assignments.length, styles: styles.filter((s) => !s.profile.off).length, shelf_names: shelfNames, best_only: bestOnly(), assignments }, null, 1)}\n`,
 );
 
 // Summary

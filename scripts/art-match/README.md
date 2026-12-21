@@ -35,5 +35,8 @@ Outputs in `data/art-styles/`: `styles.json` (with an image-generator prompt per
 that reads them, so later runs can't bring a rejected style back. Books already painted keep
 their own style.
 
-`--pilot 50` matches only those 50 books against all styles, so its picks can differ from the full
-run's; paint pictures from `assignments.json`.
+`--pilot 50` writes a 50-book slice of the full run, so its picks are the real ones.
+
+Each style's image prompt is built from its in-depth recipe in `recipes/` (medium, texture, line,
+characters, faces, colours, light, backgrounds, layout, mood, what to avoid) and comes with a
+kid-friendly fun fact for the book's star page. Replace the `[SCENE: ...]` line with the page.
