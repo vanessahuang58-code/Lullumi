@@ -8,9 +8,9 @@ import {
 import { brand, schemeSurfaces } from './palette';
 
 /** Body text: Nunito, rounded and easy for early readers. */
-const sans = 'Nunito, ui-rounded, system-ui, sans-serif';
+export const sans = 'Nunito, ui-rounded, system-ui, sans-serif';
 /** Display: Fredoka, the storybook headline face (fills Silk's `serif` slot). */
-const display = 'Fredoka, ui-rounded, system-ui, sans-serif';
+export const display = 'Fredoka, ui-rounded, system-ui, sans-serif';
 
 const paired = generatePairedPalette(brand.violet, { grayChromaCap: 0.02 });
 

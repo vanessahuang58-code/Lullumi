@@ -1,6 +1,6 @@
 import { Asset } from 'expo-asset';
 
-import { outlineInk } from './lineArt';
+import { lineArt } from './lineArt';
 import { printDocument, type PrintedPage, type PrintOptions } from './printedBook';
 
 /** The browser prints; the iPhone app doesn't yet (see `printBook.ts`). */
@@ -21,16 +21,15 @@ function loadImage(src: string): Promise<HTMLImageElement> {
   });
 }
 
-/** Width the outlines are traced at: fine enough for paper, quick on a phone. */
-const traceWidth = 480;
+/** Width the outlines are traced at: about 200 dots per inch on a printed page. */
+const traceWidth = 960;
 
-/** The picture's brightness, row after row, after a blur of `blur` pixels. */
-function brightness(image: HTMLImageElement, width: number, height: number, blur: number) {
+/** The picture's brightness (0–255), row after row. */
+function brightness(image: HTMLImageElement, width: number, height: number): Float32Array {
   const canvas = document.createElement('canvas');
   canvas.width = width;
   canvas.height = height;
   const context = canvas.getContext('2d', { willReadFrequently: true })!;
-  context.filter = `blur(${blur}px)`;
   context.drawImage(image, 0, 0, width, height);
   const rgba = context.getImageData(0, 0, width, height).data;
   const values = new Float32Array(width * height);
@@ -40,28 +39,12 @@ function brightness(image: HTMLImageElement, width: number, height: number, blur
   return values;
 }
 
-const outlines = new Map<number, Promise<string>>();
-
 /** The picture as a coloring page (black outlines on white), as an image address. */
-export function coloringPage(picture: number): Promise<string> {
-  let made = outlines.get(picture);
-  if (!made) {
-    made = traceOutlines(picture);
-    outlines.set(picture, made);
-    made.catch(() => outlines.delete(picture));
-  }
-  return made;
-}
-
-async function traceOutlines(picture: number): Promise<string> {
+export async function coloringPage(picture: number): Promise<string> {
   const image = await loadImage(pictureAddress(picture));
   const width = traceWidth;
   const height = Math.round((traceWidth * image.naturalHeight) / image.naturalWidth);
-  const ink = outlineInk(
-    brightness(image, width, height, 1),
-    brightness(image, width, height, 3),
-    width,
-  );
+  const ink = lineArt(brightness(image, width, height), width);
   const canvas = document.createElement('canvas');
   canvas.width = width;
   canvas.height = height;
@@ -90,41 +73,43 @@ function fontCss(): string {
   return rules.join('');
 }
 
-/** Resolves once every picture in the frame has loaded (or failed), so none print blank. */
-function picturesLoaded(frame: Document): Promise<unknown> {
-  return Promise.all(
-    Array.from(frame.images).map((image) => image.decode().catch(() => undefined)),
-  );
-}
-
 /**
- * Opens the printer's window for the book: pages laid out in a hidden frame,
- * pictures in color or as outlines to color in. Resolves once the window is open.
+ * Opens the printer's window for the book: pictures in color, or as outlines
+ * to color in (`outlines` gives a picture's coloring page). Resolves once the
+ * window is open.
  */
 export async function printBook(
   pages: readonly PrintedPage[],
   options: PrintOptions,
   title: string,
+  outlines: (picture: number) => Promise<string>,
 ): Promise<void> {
-  const ids = new Set<number>();
+  const pictures = new Set<number>();
   for (const page of pages) {
-    if ('picture' in page && page.picture !== undefined) ids.add(page.picture);
+    if ('picture' in page && page.picture !== undefined) pictures.add(page.picture);
   }
-  const addresses = new Map<number, string>();
-  await Promise.all(
-    Array.from(ids, async (id) => {
-      addresses.set(
-        id,
-        options.pictures === 'coloring' ? await coloringPage(id) : pictureAddress(id),
-      );
-    }),
+  const addresses = new Map(
+    await Promise.all(
+      Array.from(pictures, async (picture) => {
+        const address =
+          options.pictures === 'coloring' ? await outlines(picture) : pictureAddress(picture);
+        return [picture, address] as const;
+      }),
+    ),
   );
-  const html = printDocument(pages, options, (id) => addresses.get(id)!, {
+  const html = printDocument(pages, options, (picture) => addresses.get(picture)!, {
     title,
     fontCss: fontCss(),
   });
+  await printInFrame(html);
+}
 
+/** Prints a page from a hidden frame, once its pictures and letters have loaded. */
+async function printInFrame(html: string): Promise<void> {
+  // A browser that never says printing ended leaves the last frame behind: clear it first.
+  document.querySelectorAll('iframe[data-print-book]').forEach((old) => old.remove());
   const frame = document.createElement('iframe');
+  frame.dataset.printBook = '';
   frame.setAttribute('aria-hidden', 'true');
   frame.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0;';
   const loaded = new Promise((resolve) => frame.addEventListener('load', resolve, { once: true }));
@@ -132,7 +117,10 @@ export async function printBook(
   document.body.appendChild(frame);
   await loaded;
   const printed = frame.contentWindow!;
-  await Promise.all([picturesLoaded(printed.document), printed.document.fonts.ready]);
+  await Promise.all([
+    ...Array.from(printed.document.images, (image) => image.decode().catch(() => undefined)),
+    printed.document.fonts.ready,
+  ]);
   printed.addEventListener('afterprint', () => frame.remove(), { once: true });
   printed.focus();
   printed.print();

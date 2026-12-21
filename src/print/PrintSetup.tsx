@@ -1,16 +1,20 @@
+import { ErrorBoundary, useController, useSuspense } from '@data-client/react';
 import { Button, Heading, Inline, Stack, Text, Tooltip } from '@reactive/silk-native';
 import { Image } from 'expo-image';
-import { useEffect, useState } from 'react';
+import { Suspense, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import type { Book } from '@/reader/books';
 import type { StoryVersion } from '@/stories/starter/reading';
+import { paper } from '@/theme/palette';
 import { Choices } from '@/ui/Choices';
 import { Page } from '@/ui/Page';
 
-import { coloringPage, printBook } from './printBook';
+import { getColoringPage } from './endpoints';
+import { printBook } from './printBook';
 import {
   defaultPrintOptions,
+  pagesPerSheet,
   pictureStyleLabels,
   pictureStyles,
   printedPages,
@@ -38,14 +42,17 @@ export function PrintSetup({
   readonly version: StoryVersion;
   readonly onBack: () => void;
 }) {
+  const ctrl = useController();
   const [options, setOptions] = useState<PrintOptions>(defaultPrintOptions);
   const [status, setStatus] = useState<'ready' | 'preparing' | 'failed'>('ready');
   const pages = printedPages(book, hero, version, options.layout);
-  const sheets = options.layout === 'two' ? pages.length / 2 : pages.length;
+  const perSheet = pagesPerSheet(options.layout);
+  const sheets = pages.length / perSheet;
 
   function print() {
     setStatus('preparing');
-    printBook(pages, options, book.story.title).then(
+    const outlines = (picture: number) => ctrl.fetch(getColoringPage, { picture });
+    printBook(pages, options, book.story.title, outlines).then(
       () => setStatus('ready'),
       () => setStatus('failed'),
     );
@@ -89,7 +96,7 @@ export function PrintSetup({
         />
 
         <SheetPreview
-          pages={pages.slice(0, options.layout === 'two' ? 2 : 1)}
+          pages={pages.slice(0, perSheet)}
           sideways={options.layout === 'two'}
           pictures={options.pictures}
         />
@@ -176,28 +183,25 @@ function PreviewPicture({
   readonly picture: number;
   readonly pictures: PictureStyle;
 }) {
-  const [outlines, setOutlines] = useState<{ picture: number; uri: string }>();
-  useEffect(() => {
-    if (pictures !== 'coloring') return;
-    let current = true;
-    coloringPage(picture).then(
-      (uri) => current && setOutlines({ picture, uri }),
-      () => undefined,
-    );
-    return () => {
-      current = false;
-    };
-  }, [picture, pictures]);
-  const traced = outlines?.picture === picture ? outlines.uri : undefined;
-  if (pictures === 'coloring' && traced === undefined) return <View style={styles.picture} />;
+  if (pictures === 'color') return <SheetPicture source={picture} />;
+  // Tracing takes a moment; a blank space stands in, and stays if tracing fails.
+  const blank = <View style={styles.picture} />;
   return (
-    <Image
-      source={pictures === 'coloring' ? { uri: traced } : picture}
-      style={styles.picture}
-      contentFit="contain"
-      accessible={false}
-    />
+    <ErrorBoundary key={picture} fallbackComponent={() => blank}>
+      <Suspense fallback={blank}>
+        <Outlines picture={picture} />
+      </Suspense>
+    </ErrorBoundary>
   );
+}
+
+function Outlines({ picture }: { readonly picture: number }) {
+  const uri = useSuspense(getColoringPage, { picture });
+  return <SheetPicture source={{ uri }} />;
+}
+
+function SheetPicture({ source }: { readonly source: number | { readonly uri: string } }) {
+  return <Image source={source} style={styles.picture} contentFit="contain" accessible={false} />;
 }
 
 const styles = StyleSheet.create({
@@ -209,13 +213,13 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     gap: 16,
     padding: 14,
-    backgroundColor: '#ffffff',
+    backgroundColor: paper.sheet,
     borderRadius: 6,
-    boxShadow: '0 4px 18px rgba(20, 16, 48, 0.25)',
+    boxShadow: `0 4px 18px ${paper.shadow}`,
   },
   sideways: { width: '100%', maxWidth: 520, aspectRatio: 11 / 8.5 },
   upright: { width: '70%', maxWidth: 340, aspectRatio: 8.5 / 11 },
   sheetPage: { flex: 1, minWidth: 0, alignItems: 'center', justifyContent: 'center', gap: 8 },
   picture: { width: '100%', aspectRatio: 1 },
-  ink: { color: '#1d1b2e', textAlign: 'center' },
+  ink: { color: paper.ink, textAlign: 'center' },
 });

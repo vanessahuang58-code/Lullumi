@@ -376,17 +376,15 @@ function Cover({
           >
             {resumeAt > 0 ? '↺ Start over' : '📖 Open the book'}
           </Button>
-          {canPrint ? (
-            <Button
-              tone="accent"
-              variant="soft"
-              size="lg"
-              disabled={!ready}
-              onPress={() => whenNamed(onPrint)}
-            >
-              🖨️ Print
-            </Button>
-          ) : null}
+          <Button
+            tone="accent"
+            variant="soft"
+            size="lg"
+            disabled={!ready || !canPrint}
+            onPress={() => whenNamed(onPrint)}
+          >
+            🖨️ Print
+          </Button>
         </Inline>
       </Stack>
     </Page>

@@ -1,6 +1,6 @@
 import { describe, expect, it } from '@jest/globals';
 
-import { outlineInk } from './lineArt';
+import { lineArt, outlineInk } from './lineArt';
 
 /** A square picture `size` across, white with a dark ring around its middle. */
 function ring(size: number, speck?: { x: number; y: number }) {
@@ -34,5 +34,18 @@ describe('outlineInk', () => {
     expect(ink[0]).toBe(0);
     expect(ink[size * size - 1]).toBe(0);
     expect(ink[(size / 2) * size + size / 2]).toBe(1);
+  });
+
+  it('finds the outline of a dark shape in a plain picture', () => {
+    const size = 120;
+    const picture = new Float32Array(size * size).fill(255);
+    // A dark bar across the middle, three pixels thick, like an inked line.
+    for (let y = 59; y <= 61; y++) {
+      for (let x = 20; x < 100; x++) picture[y * size + x] = 30;
+    }
+    const ink = lineArt(picture, size);
+    expect(ink[60 * size + 60]).toBe(1);
+    expect(ink[20 * size + 60]).toBe(0);
+    expect(ink[100 * size + 10]).toBe(0);
   });
 });

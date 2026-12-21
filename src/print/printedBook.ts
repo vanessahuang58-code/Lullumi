@@ -1,5 +1,7 @@
 import type { Book } from '@/reader/books';
 import { storyPages, withName, type StoryVersion } from '@/stories/starter/reading';
+import { paper } from '@/theme/palette';
+import { display, sans } from '@/theme/themes';
 
 /** How the pages sit on paper. */
 export const sheetLayouts = ['two', 'one'] as const;
@@ -31,6 +33,11 @@ export interface PrintOptions {
 
 export const defaultPrintOptions: PrintOptions = { layout: 'two', pictures: 'color' };
 
+/** How many book pages each sheet of paper holds. */
+export function pagesPerSheet(layout: SheetLayout): number {
+  return layout === 'two' ? 2 : 1;
+}
+
 /** One page of the printed book. Pictures are the book's picture ids. */
 export type PrintedPage =
   | {
@@ -60,10 +67,12 @@ export type PrintedPage =
 /**
  * Every page of a book as it prints, in reading order: the cover, each story
  * page with its picture and words, each question with its answers to circle,
- * and The End. A picture an earlier page already showed (a book whose pages
+ * and The End. The cover shows the first page's painting, as it does in the
+ * app. A picture an earlier story page already showed (a book whose pages
  * aren't painted yet shows its cover on every page) becomes a frame for the
- * child's own drawing instead. Questions print both answers, so the lines an
- * answer adds in the app are left out.
+ * child's own drawing instead. A question prints every answer with its icon,
+ * for the child to circle one; no answer's extra line is printed, since none
+ * is picked. Ends on a full sheet: a drawing page fills a half-empty one.
  */
 export function printedPages(
   book: Book,
@@ -95,7 +104,7 @@ export function printedPages(
     cheer: story.mood === 'bedtime' ? `Goodnight, ${hero}.` : `Great adventure, ${hero}!`,
     note: `For grown-ups: ${story.lesson}`,
   });
-  if (layout === 'two' && pages.length % 2 === 1) pages.push({ kind: 'draw' });
+  while (pages.length % pagesPerSheet(layout) !== 0) pages.push({ kind: 'draw' });
   return pages;
 }
 
@@ -112,9 +121,9 @@ function esc(text: string): string {
 const pageCss = (layout: SheetLayout) => `
 @page { size: ${layout === 'two' ? 'landscape' : 'portrait'}; margin: 0.35in; }
 * { box-sizing: border-box; }
-html, body { margin: 0; background: #fff; color: #1d1b2e;
+html, body { margin: 0; background: ${paper.sheet}; color: ${paper.ink};
   -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-body { font-family: Nunito, 'Trebuchet MS', sans-serif; }
+body { font-family: ${sans}; }
 .sheet { display: flex; gap: 0.5in; width: 100%;
   height: ${layout === 'two' ? '7.4in' : '10in'}; break-after: page; page-break-after: always; }
 .sheet:last-child { break-after: auto; page-break-after: auto; }
@@ -123,19 +132,19 @@ body { font-family: Nunito, 'Trebuchet MS', sans-serif; }
 .picture { width: 100%; flex: 0 1 auto; max-height: ${layout === 'two' ? '4.6in' : '6.6in'};
   object-fit: contain; border-radius: 0.12in; }
 .coloring .picture { border-radius: 0; }
-.frame { width: 100%; height: ${layout === 'two' ? '4.4in' : '6.4in'}; border: 3px dashed #9a94b8;
+.frame { width: 100%; height: ${layout === 'two' ? '4.4in' : '6.4in'}; border: 3px dashed ${paper.frame};
   border-radius: 0.2in; display: flex; align-items: center; justify-content: center;
-  color: #6f6890; font-size: 14pt; }
+  color: ${paper.softInk}; font-size: 14pt; }
 .words { font-size: ${layout === 'two' ? '14pt' : '18pt'}; line-height: 1.45; margin: 0; }
-h1, h2 { font-family: Fredoka, Nunito, sans-serif; margin: 0; }
+h1, h2 { font-family: ${display}; margin: 0; }
 h1 { font-size: ${layout === 'two' ? '24pt' : '32pt'}; }
 h2 { font-size: ${layout === 'two' ? '18pt' : '24pt'}; }
-.hero { font-size: 14pt; color: #5a5478; margin: 0; }
+.hero { font-size: 14pt; color: ${paper.softInk}; margin: 0; }
 .answers { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column;
   gap: 0.2in; font-size: 16pt; }
-.answers li { border: 2px solid #b9b3d6; border-radius: 0.3in; padding: 0.1in 0.3in; }
-.note { font-size: 10pt; color: #5a5478; margin: 0; }
-.number { font-size: 9pt; color: #8a84a6; margin: 0; }
+.answers li { border: 2px solid ${paper.line}; border-radius: 0.3in; padding: 0.1in 0.3in; }
+.note { font-size: 10pt; color: ${paper.softInk}; margin: 0; }
+.number { font-size: 9pt; color: ${paper.faintInk}; margin: 0; }
 `;
 
 function pageHtml(page: PrintedPage, url: (picture: number) => string): string {
@@ -173,7 +182,7 @@ export function printDocument(
   url: (picture: number) => string,
   { title, fontCss = '' }: { readonly title: string; readonly fontCss?: string },
 ): string {
-  const perSheet = layout === 'two' ? 2 : 1;
+  const perSheet = pagesPerSheet(layout);
   const sheets: string[] = [];
   for (let at = 0; at < pages.length; at += perSheet) {
     const inner = pages

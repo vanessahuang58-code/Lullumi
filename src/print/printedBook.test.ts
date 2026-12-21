@@ -2,7 +2,7 @@ import { describe, expect, it } from '@jest/globals';
 
 import { paintedById, type Book } from '@/reader/books';
 
-import { printDocument, printedPages } from './printedBook';
+import { defaultPrintOptions, printDocument, printedPages } from './printedBook';
 
 const clouds = paintedById.get('collected-clouds')!;
 const version = { age: '4-5', level: 'simple' } as const;
@@ -59,8 +59,8 @@ describe('printDocument', () => {
   const url = (picture: number) => `https://example.test/${picture}.webp`;
 
   it('puts two pages on each sideways sheet by default', () => {
-    const pages = printedPages(clouds, 'Arya', version, 'two');
-    const html = printDocument(pages, { layout: 'two', pictures: 'color' }, url, {
+    const pages = printedPages(clouds, 'Arya', version, defaultPrintOptions.layout);
+    const html = printDocument(pages, defaultPrintOptions, url, {
       title: 'Clouds',
     });
     expect(html).toContain('size: landscape');

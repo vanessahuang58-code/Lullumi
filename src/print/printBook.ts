@@ -2,8 +2,7 @@ import type { PrintedPage, PrintOptions } from './printedBook';
 
 /**
  * Printing runs in the browser for now. The iPhone app needs its own printer
- * window and outline tracing (`printBook.web.ts` draws them on a web canvas),
- * so the Print button stays hidden there until those are built.
+ * window, so its Print button shows disabled until that is built.
  */
 export const canPrint = false;
 
@@ -15,6 +14,7 @@ export function printBook(
   _pages: readonly PrintedPage[],
   _options: PrintOptions,
   _title: string,
+  _outlines: (picture: number) => Promise<string>,
 ): Promise<void> {
   return Promise.reject(new Error('Printing works in the browser for now'));
 }
