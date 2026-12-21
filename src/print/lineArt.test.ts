@@ -5,10 +5,22 @@ import { lineArt, type LineArt } from './lineArt';
 describe('lineArt', () => {
   const size = 96;
 
-  /** The finder's answer for a picture: a faint background, with sure lines along the given pixels. */
+  /**
+   * The finder's answer for a picture: a faint background, with sure lines
+   * along the given pixels, two pixels thick, as the finder draws them.
+   */
   function strength(lines: readonly (readonly [number, number])[], sure = 0.99) {
     const values = new Float32Array(size * size).map((_, i) => 0.45 + 0.01 * ((i * 7) % 5));
-    for (const [x, y] of lines) values[y * size + x] = sure;
+    for (const [x, y] of lines) {
+      for (const at of [
+        y * size + x,
+        y * size + x + 1,
+        (y + 1) * size + x,
+        (y + 1) * size + x + 1,
+      ]) {
+        values[at] = sure;
+      }
+    }
     return values;
   }
 

@@ -27,16 +27,16 @@ const findWidth = 512;
 /** The tallest the finder looks at, as a share of its width; a taller picture is shown smaller, on white. */
 const tallest = 2;
 
+/** About three screen frames: long enough for the screen to draw, too short to notice. */
+const pauseMs = 50;
+
 /**
  * A short pause, so the screen draws its progress before a long piece of
  * work. A timer, not the next frame: frames stop in a hidden tab.
  */
 function pause(): Promise<void> {
-  return new Promise((resolve) => setTimeout(resolve, framesTime));
+  return new Promise((resolve) => setTimeout(resolve, pauseMs));
 }
-
-/** About three screen frames: long enough for the screen to draw, too short to notice. */
-const framesTime = 50;
 
 /** The picture as a coloring page (black outlines on white), as an image address. */
 export async function coloringPage(picture: number): Promise<string> {
@@ -79,6 +79,7 @@ export async function coloringPage(picture: number): Promise<string> {
   const context = page.getContext('2d')!;
   context.fillStyle = paper.sheet;
   context.fillRect(0, 0, art.width, art.height);
+  // Pure black, the strongest line for a child to color up to (the book's words use paper.ink).
   context.strokeStyle = '#000';
   context.lineWidth = art.pen;
   context.lineCap = 'round';

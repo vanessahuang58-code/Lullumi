@@ -132,7 +132,7 @@ export function outlineStrength(
       strength[i]! += fusedA.values[c * pixels + i]! + fusedB.values[c * pixels + i]!;
     }
   }
-  for (let i = 0; i < pixels; i++) strength[i] = 1 / (1 + Math.exp(-smishOf(strength[i]!)));
+  for (let i = 0; i < pixels; i++) strength[i] = 1 / (1 + Math.exp(-smishValue(strength[i]!)));
   return strength;
 }
 
@@ -146,9 +146,13 @@ function conv(x: Channels, layer: Layer, stride: number, pad: number, groups = 1
   const padded = withBorder(x, pad);
   const paddedWidth = x.width + 2 * pad;
   const plane = (x.height + 2 * pad) * paddedWidth;
-  const shape = { count, height, width, paddedWidth, plane };
   if (size === 3 && stride === 1 && groups === 1 && count % 4 === 0 && width % 2 === 0) {
-    return { count, height, width, values: conv3x3(padded, x.count, layer, shape) };
+    return {
+      count,
+      height,
+      width,
+      values: conv3x3(padded, x.count, layer, { count, height, width, paddedWidth, plane }),
+    };
   }
   const values = new Float32Array(count * height * width);
   const inputsPerGroup = x.count / groups;
@@ -336,7 +340,7 @@ const smishTable = Float32Array.from({ length: 2 * smishReach * smishSteps + 2 }
   smishExact(i / smishSteps - smishReach),
 );
 
-function smishOf(v: number): number {
+function smishValue(v: number): number {
   const at = (v + smishReach) * smishSteps;
   if (!(at >= 0 && at < smishTable.length - 1)) return smishExact(v);
   const i = Math.floor(at);
@@ -344,7 +348,7 @@ function smishOf(v: number): number {
 }
 
 function smish(x: Channels): Channels {
-  return { ...x, values: x.values.map(smishOf) };
+  return { ...x, values: x.values.map(smishValue) };
 }
 
 function add(a: Channels, b: Channels): Channels {

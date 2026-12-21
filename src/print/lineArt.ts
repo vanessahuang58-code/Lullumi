@@ -54,7 +54,7 @@ export function lineArt(strength: Float32Array, width: number): LineArt {
   const sure = enlarge(spread(strength), width, height);
   const size = { width: width * zoom, height: height * zoom };
   clearBorder(sure, size);
-  let lines: Uint8Array = new Uint8Array(0);
+  let lines!: Uint8Array;
   for (const { follow, seed, length } of tries) {
     lines = thin(close(hysteresis(sure, follow, seed, size), size), size);
     dropCorners(lines, size);
@@ -78,12 +78,16 @@ function clearBorder(sure: Float32Array, { width, height }: Size) {
   }
 }
 
+/** The least spread the finder's answer is stretched over (real outlines span far more). */
+const smallestRange = 0.15;
+
 /** Spreads the finder's answer over 0–1: its middle value to 0, its clearest lines to 1. */
 function spread(strength: Float32Array): Float32Array {
   const sorted = Float32Array.from(strength).sort();
   const low = sorted[Math.floor(sorted.length * 0.5)]!;
   const high = sorted[Math.floor(sorted.length * 0.997)]!;
-  const range = high - low || 1;
+  // A plain picture's tiny differences stay tiny rather than being stretched into lines.
+  const range = Math.max(high - low, smallestRange);
   return strength.map((value) => Math.min(1, Math.max(0, (value - low) / range)));
 }
 
@@ -149,9 +153,14 @@ function hysteresis(sure: Float32Array, follow: number, seed: number, size: Size
   return line;
 }
 
-/** The spots of a round brush 2 pixels each way: closing with it joins gaps up to 4 pixels. */
-const brush = [-2, -1, 0, 1, 2].flatMap((dy) =>
-  [-2, -1, 0, 1, 2].filter((dx) => dx * dx + dy * dy <= 4).map((dx) => [dx, dy] as const),
+/**
+ * The spots of a round brush the pen's size: closing with it joins gaps up to
+ * a pen wide, and painting lines with it shows the ink the pen will lay.
+ */
+const reach = (pen - 1) / 2;
+const offsets = Array.from({ length: pen }, (_, i) => i - reach);
+const brush = offsets.flatMap((dy) =>
+  offsets.filter((dx) => dx * dx + dy * dy <= reach * reach).map((dx) => [dx, dy] as const),
 );
 
 /** Joins lines broken by small gaps: bolder by the brush, then thinner by it again. */
@@ -266,6 +275,7 @@ function touching(line: Uint8Array, at: number, size: Size): number {
 
 /** Drops side twigs: a branch from a loose end to a fork no longer than `twig`. */
 function dropTwigs(line: Uint8Array, size: Size) {
+  // Twice: dropping a twig can turn its fork into the loose end of a new, shorter twig.
   for (let pass = 0; pass < 2; pass++) {
     for (let start = 0; start < line.length; start++) {
       if (!line[start] || touching(line, start, size) !== 1) continue;
