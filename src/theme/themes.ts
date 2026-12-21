@@ -5,12 +5,7 @@ import {
   type Theme,
 } from '@reactive/silk-core';
 
-import { brand, schemeSurfaces } from './palette';
-
-/** Body text: Nunito, rounded and easy for early readers. */
-export const sans = 'Nunito, ui-rounded, system-ui, sans-serif';
-/** Display: Fredoka, the storybook headline face (fills Silk's `serif` slot). */
-export const display = 'Fredoka, ui-rounded, system-ui, sans-serif';
+import { brand, display, sans, schemeSurfaces } from './palette';
 
 const paired = generatePairedPalette(brand.violet, { grayChromaCap: 0.02 });
 

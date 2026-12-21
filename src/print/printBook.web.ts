@@ -1,7 +1,7 @@
 import { Asset } from 'expo-asset';
 
 import { lineArt } from './lineArt';
-import { printDocument, type PrintedPage, type PrintOptions } from './printedBook';
+import { pagePicture, printDocument, type PrintedPage, type PrintOptions } from './printedBook';
 
 /** The browser prints; the iPhone app doesn't yet (see `printBook.ts`). */
 export const canPrint = true;
@@ -50,10 +50,11 @@ export async function coloringPage(picture: number): Promise<string> {
   canvas.height = height;
   const context = canvas.getContext('2d')!;
   const pixels = context.createImageData(width, height);
-  ink.forEach((dark, i) => {
-    const value = dark ? 0 : 255;
-    pixels.data.set([value, value, value, 255], i * 4);
-  });
+  for (let i = 0; i < ink.length; i++) {
+    const value = ink[i] ? 0 : 255;
+    pixels.data[i * 4] = pixels.data[i * 4 + 1] = pixels.data[i * 4 + 2] = value;
+    pixels.data[i * 4 + 3] = 255;
+  }
   context.putImageData(pixels, 0, 0);
   return canvas.toDataURL('image/png');
 }
@@ -84,10 +85,7 @@ export async function printBook(
   title: string,
   outlines: (picture: number) => Promise<string>,
 ): Promise<void> {
-  const pictures = new Set<number>();
-  for (const page of pages) {
-    if ('picture' in page && page.picture !== undefined) pictures.add(page.picture);
-  }
+  const pictures = new Set(pages.map(pagePicture).filter((picture) => picture !== undefined));
   const addresses = new Map(
     await Promise.all(
       Array.from(pictures, async (picture) => {

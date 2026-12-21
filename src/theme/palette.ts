@@ -22,18 +22,6 @@ export const brand = {
   starGlow: 'rgba(255, 230, 170, 0.8)',
 } as const;
 
-/** A printed book's paper and ink, the same in light and dark: printers print on white. */
-export const paper = {
-  sheet: '#ffffff',
-  ink: '#2b2350',
-  softInk: '#625879',
-  faintInk: '#8a84a6',
-  line: '#b9b3d6',
-  /** The dashed frame a child draws in. */
-  frame: '#9a94b8',
-  shadow: 'rgba(20, 16, 48, 0.25)',
-} as const;
-
 /** Surfaces and text per scheme; tones come from the brand seed. */
 export const schemeSurfaces = {
   light: {
@@ -52,4 +40,21 @@ export const schemeSurfaces = {
     textSecondary: '#bdb5dc',
     borderSubtle: '#322d68',
   },
+} as const;
+
+/** Body text: Nunito, rounded and easy for early readers. */
+export const sans = 'Nunito, ui-rounded, system-ui, sans-serif';
+/** Display: Fredoka, the storybook headline face (fills Silk's `serif` slot). */
+export const display = 'Fredoka, ui-rounded, system-ui, sans-serif';
+
+/** A printed book's paper and ink, the same in light and dark: printers print on white. */
+export const paper = {
+  sheet: '#ffffff',
+  ink: schemeSurfaces.light.textPrimary,
+  softInk: schemeSurfaces.light.textSecondary,
+  faintInk: '#8a84a6',
+  line: '#b9b3d6',
+  /** The dashed frame a child draws in. */
+  frame: '#9a94b8',
+  shadow: 'rgba(20, 16, 48, 0.25)',
 } as const;

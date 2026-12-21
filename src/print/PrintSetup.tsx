@@ -14,16 +14,29 @@ import { getColoringPage } from './endpoints';
 import { printBook } from './printBook';
 import {
   defaultPrintOptions,
-  pagesPerSheet,
-  pictureStyleLabels,
+  pagePicture,
   pictureStyles,
   printedPages,
-  sheetLayoutLabels,
   sheetLayouts,
+  toSheets,
   type PictureStyle,
   type PrintedPage,
   type PrintOptions,
+  type SheetLayout,
 } from './printedBook';
+
+const layoutOptions = Object.entries(sheetLayouts).map(([value, layout]) => ({
+  value: value as SheetLayout,
+  text: layout.label,
+}));
+
+const pictureOptions = Object.entries(pictureStyles).map(([value, text]) => ({
+  value: value as PictureStyle,
+  text,
+}));
+
+/** The preview sheet's height at most, in points; its width follows the paper's shape. */
+const sheetHeight = 440;
 
 const aboutPrinting =
   'Two pages, sideways: fold or cut each sheet down the middle, or staple the sheets like a book. ' +
@@ -45,13 +58,14 @@ export function PrintSetup({
   const ctrl = useController();
   const [options, setOptions] = useState<PrintOptions>(defaultPrintOptions);
   const [status, setStatus] = useState<'ready' | 'preparing' | 'failed'>('ready');
-  const pages = printedPages(book, hero, version, options.layout);
-  const perSheet = pagesPerSheet(options.layout);
-  const sheets = pages.length / perSheet;
+  const pages = printedPages(book, hero, version);
+  const sheets = toSheets(pages, options.layout);
 
   function print() {
     setStatus('preparing');
-    const outlines = (picture: number) => ctrl.fetch(getColoringPage, { picture });
+    // Pictures the preview already traced come from the cache.
+    const outlines = async (picture: number) =>
+      ctrl.fetchIfStale(getColoringPage, { picture }) as Promise<string> | string;
     printBook(pages, options, book.story.title, outlines).then(
       () => setStatus('ready'),
       () => setStatus('failed'),
@@ -78,33 +92,23 @@ export function PrintSetup({
 
         <Choices
           label="Pages"
-          options={sheetLayouts.map((layout) => ({
-            value: layout,
-            text: sheetLayoutLabels[layout],
-          }))}
+          options={layoutOptions}
           value={options.layout}
           onChange={(layout) => setOptions({ ...options, layout })}
         />
         <Choices
           label="Pictures"
-          options={pictureStyles.map((style) => ({
-            value: style,
-            text: pictureStyleLabels[style],
-          }))}
+          options={pictureOptions}
           value={options.pictures}
           onChange={(pictures) => setOptions({ ...options, pictures })}
         />
 
-        <SheetPreview
-          pages={pages.slice(0, perSheet)}
-          sideways={options.layout === 'two'}
-          pictures={options.pictures}
-        />
+        <SheetPreview pages={sheets[0]!} layout={options.layout} pictures={options.pictures} />
 
         <Tooltip.Root>
           <Tooltip.Trigger accessibilityHint={aboutPrinting} style={styles.trigger}>
             <Text role="body" tone="secondary">
-              {`${pages.length} pages on ${sheets} ${sheets === 1 ? 'sheet' : 'sheets'} of paper ⓘ`}
+              {`${sheets.flat().length} pages on ${sheets.length} ${sheets.length === 1 ? 'sheet' : 'sheets'} of paper ⓘ`}
             </Text>
           </Tooltip.Trigger>
           <Tooltip.Content>{aboutPrinting}</Tooltip.Content>
@@ -129,17 +133,18 @@ export function PrintSetup({
 /** The first sheet as it will print, so a grown-up sees the layout before using paper. */
 function SheetPreview({
   pages,
-  sideways,
+  layout,
   pictures,
 }: {
   readonly pages: readonly PrintedPage[];
-  readonly sideways: boolean;
+  readonly layout: SheetLayout;
   readonly pictures: PictureStyle;
 }) {
+  const { aspect, label } = sheetLayouts[layout];
   return (
     <View
-      accessibilityLabel={`The first sheet, ${sideways ? 'sideways with two pages' : 'upright with one page'}`}
-      style={[styles.sheet, sideways ? styles.sideways : styles.upright]}
+      accessibilityLabel={`The first sheet: ${label}`}
+      style={[styles.sheet, { maxWidth: sheetHeight * aspect, aspectRatio: aspect }]}
     >
       {pages.map((page, at) => (
         <View key={at} style={styles.sheetPage}>
@@ -157,7 +162,7 @@ function PreviewPage({
   readonly page: PrintedPage;
   readonly pictures: PictureStyle;
 }) {
-  const picture = 'picture' in page ? page.picture : undefined;
+  const picture = pagePicture(page);
   return (
     <>
       {picture === undefined ? null : <PreviewPicture picture={picture} pictures={pictures} />}
@@ -209,6 +214,7 @@ const styles = StyleSheet.create({
   trigger: { alignSelf: 'flex-start' },
   // Paper stays white in light and dark, like the real sheet.
   sheet: {
+    width: '100%',
     alignSelf: 'center',
     flexDirection: 'row',
     gap: 16,
@@ -217,8 +223,6 @@ const styles = StyleSheet.create({
     borderRadius: 6,
     boxShadow: `0 4px 18px ${paper.shadow}`,
   },
-  sideways: { width: '100%', maxWidth: 520, aspectRatio: 11 / 8.5 },
-  upright: { width: '70%', maxWidth: 340, aspectRatio: 8.5 / 11 },
   sheetPage: { flex: 1, minWidth: 0, alignItems: 'center', justifyContent: 'center', gap: 8 },
   picture: { width: '100%', aspectRatio: 1 },
   ink: { color: paper.ink, textAlign: 'center' },

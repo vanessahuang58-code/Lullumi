@@ -20,7 +20,14 @@ import { canPrint } from '@/print/printBook';
 import { PrintSetup } from '@/print/PrintSetup';
 import { tellAGrownUp, TuckedAway } from '@/safety/KindNotes';
 import { useKindWords } from '@/safety/useKindWords';
-import { storyPages, storyVersion, stretchAvailable, withName } from '@/stories/starter/reading';
+import {
+  answerLabels,
+  farewell,
+  storyPages,
+  storyVersion,
+  stretchAvailable,
+  withName,
+} from '@/stories/starter/reading';
 import { themes } from '@/theme/themes';
 import { Choices } from '@/ui/Choices';
 import { Page } from '@/ui/Page';
@@ -77,9 +84,13 @@ function BookFlow({ book, night }: { readonly book: Book; readonly night: boolea
   const resumeAt = bookmark.step < steps.length - 1 ? bookmark.step : 0;
   const restAt = steps.findIndex((step) => step.kind === 'rest');
 
-  /** Opens the book as `heroName`, the name box's text with any blocked words out. */
-  function open(heroName: string, from: number, picks: readonly number[]) {
+  /** Keeps the hero's name (the name box's text with any blocked words out) for every book. */
+  function keepHero(heroName: string) {
     void ctrl.fetch(saveReaderSettings, { ...hero, name: heroName.trim() });
+  }
+
+  function open(heroName: string, from: number, picks: readonly number[]) {
+    keepHero(heroName);
     setProgress({ picks, keptGoing: restAt >= 0 && from > restAt });
     setPlace({ at: 'step', step: from });
   }
@@ -119,7 +130,7 @@ function BookFlow({ book, night }: { readonly book: Book; readonly night: boolea
         onOpen={(heroName) => open(heroName, 0, [])}
         onResume={(heroName) => open(heroName, resumeAt, bookmark.picks)}
         onPrint={(heroName) => {
-          void ctrl.fetch(saveReaderSettings, { ...hero, name: heroName.trim() });
+          keepHero(heroName);
           setPlace({ at: 'print' });
         }}
       />
@@ -127,13 +138,14 @@ function BookFlow({ book, night }: { readonly book: Book; readonly night: boolea
   }
 
   const name = hero.name.trim();
+  const version = storyVersion(hero.grade, hero.words);
 
   if (place.at === 'print') {
     return (
       <PrintSetup
         book={book}
         hero={name}
-        version={storyVersion(hero.grade, hero.words)}
+        version={version}
         onBack={() => setPlace({ at: 'cover' })}
       />
     );
@@ -152,7 +164,7 @@ function BookFlow({ book, night }: { readonly book: Book; readonly night: boolea
     );
   }
 
-  const pages = storyPages(story, storyVersion(hero.grade, hero.words), name);
+  const pages = storyPages(story, version, name);
   const shown = steps.slice(0, reachableSteps(steps, progress));
   const current = Math.min(place.step, shown.length - 1);
   const next = current + 1 < shown.length ? current + 1 : undefined;
@@ -176,7 +188,7 @@ function BookFlow({ book, night }: { readonly book: Book; readonly night: boolea
         return (
           <Question
             ask={withName(moment.ask, name)}
-            options={moment.options.map((o) => `${o.icon} ${withName(o.label, name)}`)}
+            options={answerLabels(moment, name)}
             picked={progress.picks[step.choice] ?? -1}
             onPick={(option) => pick(step.choice, option, at)}
           />
@@ -191,17 +203,10 @@ function BookFlow({ book, night }: { readonly book: Book; readonly night: boolea
           />
         );
       case 'end':
-        return night ? (
+        return (
           <Ending
-            icon="🌙"
-            title={`Goodnight, ${name}.`}
-            note={`For grown-ups: ${story.lesson}`}
-            onAgain={() => setPlace({ at: 'cover' })}
-          />
-        ) : (
-          <Ending
-            icon="🎉"
-            title={`Adventure complete, ${name}!`}
+            icon={night ? '🌙' : '🎉'}
+            title={farewell(story, name)}
             note={`For grown-ups: ${story.lesson}`}
             onAgain={() => setPlace({ at: 'cover' })}
           />

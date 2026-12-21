@@ -31,17 +31,22 @@ export function lineArt(brightness: ArrayLike<number>, width: number): Uint8Arra
 function blur(values: ArrayLike<number>, width: number, radius: number): Float32Array {
   let out: Float32Array = Float32Array.from(values);
   for (let pass = 0; pass < 2; pass++) {
-    out = boxBlur(boxBlur(out, width, radius, 1), width, radius, width);
+    out = boxBlur(boxBlur(out, width, radius, true), width, radius, false);
   }
   return out;
 }
 
-/** Averages each pixel with `radius` neighbors along a row (`step` 1) or a column (`step` width). */
-function boxBlur(values: Float32Array, width: number, radius: number, step: number): Float32Array {
+/** Averages each pixel with `radius` neighbors along its row, or along its column. */
+function boxBlur(
+  values: Float32Array,
+  width: number,
+  radius: number,
+  alongRows: boolean,
+): Float32Array {
   const height = values.length / width;
-  const lines = step === 1 ? height : width;
-  const length = step === 1 ? width : height;
-  const lineStep = step === 1 ? width : 1;
+  const [lines, length, lineStep, step] = alongRows
+    ? [height, width, width, 1]
+    : [width, height, 1, width];
   const out = new Float32Array(values.length);
   const span = 2 * radius + 1;
   for (let line = 0; line < lines; line++) {
