@@ -16,10 +16,13 @@ import { Link } from 'expo-router';
 import { useState } from 'react';
 import { StyleSheet } from 'react-native';
 
+import { canPrint } from '@/print/printBook';
+import { PrintSetup } from '@/print/PrintSetup';
 import { tellAGrownUp, TuckedAway } from '@/safety/KindNotes';
 import { useKindWords } from '@/safety/useKindWords';
 import { storyPages, storyVersion, stretchAvailable, withName } from '@/stories/starter/reading';
 import { themes } from '@/theme/themes';
+import { Choices } from '@/ui/Choices';
 import { Page } from '@/ui/Page';
 import { schoolGradeLabels, schoolGrades, wordStretches, wordStretchLabels } from '@/words/grades';
 
@@ -46,11 +49,15 @@ export function BookReader({ book }: { readonly book: Book }) {
   return night ? <SilkProvider theme={themes.dark}>{reader}</SilkProvider> : reader;
 }
 
-/** Which screen shows: the cover, a step of the book, or goodnight after a bookmark. */
+/**
+ * Which screen shows: the cover, a step of the book, goodnight after a
+ * bookmark, or getting the book ready to print.
+ */
 type Place =
   | { readonly at: 'cover' }
   | { readonly at: 'step'; readonly step: number }
-  | { readonly at: 'saved' };
+  | { readonly at: 'saved' }
+  | { readonly at: 'print' };
 
 function BookFlow({ book, night }: { readonly book: Book; readonly night: boolean }) {
   const { story } = book;
@@ -111,11 +118,26 @@ function BookFlow({ book, night }: { readonly book: Book; readonly night: boolea
         resumeAt={resumeAt}
         onOpen={(heroName) => open(heroName, 0, [])}
         onResume={(heroName) => open(heroName, resumeAt, bookmark.picks)}
+        onPrint={(heroName) => {
+          void ctrl.fetch(saveReaderSettings, { ...hero, name: heroName.trim() });
+          setPlace({ at: 'print' });
+        }}
       />
     );
   }
 
   const name = hero.name.trim();
+
+  if (place.at === 'print') {
+    return (
+      <PrintSetup
+        book={book}
+        hero={name}
+        version={storyVersion(hero.grade, hero.words)}
+        onBack={() => setPlace({ at: 'cover' })}
+      />
+    );
+  }
 
   if (place.at === 'saved') {
     return (
@@ -244,6 +266,7 @@ function Cover({
   resumeAt,
   onOpen,
   onResume,
+  onPrint,
 }: {
   readonly book: Book;
   readonly hero: ReaderSettingsValues;
@@ -253,6 +276,8 @@ function Cover({
   /** With the hero's name, checked for blocked words. */
   readonly onOpen: (heroName: string) => void;
   readonly onResume: (heroName: string) => void;
+  /** Get the book ready to print as a paper book, with the hero's name in it. */
+  readonly onPrint: (heroName: string) => void;
 }) {
   const { story } = book;
   const ready = hero.name.trim().length > 0;
@@ -351,51 +376,20 @@ function Cover({
           >
             {resumeAt > 0 ? '↺ Start over' : '📖 Open the book'}
           </Button>
+          {canPrint ? (
+            <Button
+              tone="accent"
+              variant="soft"
+              size="lg"
+              disabled={!ready}
+              onPress={() => whenNamed(onPrint)}
+            >
+              🖨️ Print
+            </Button>
+          ) : null}
         </Inline>
       </Stack>
     </Page>
-  );
-}
-
-/** A row of buttons that picks one value, for a grown-up setting. */
-function Choices<V extends string>({
-  label,
-  options,
-  value,
-  onChange,
-}: {
-  readonly label: string;
-  readonly options: readonly {
-    readonly value: V;
-    readonly text: string;
-    readonly disabled?: boolean;
-  }[];
-  readonly value: V;
-  readonly onChange: (value: V) => void;
-}) {
-  return (
-    <Stack gap="2">
-      <Text role="label">{label}</Text>
-      <Inline gap="2" wrap="wrap" accessibilityRole="radiogroup" accessibilityLabel={label}>
-        {options.map((option) => {
-          const selected = option.value === value;
-          return (
-            <Button
-              key={option.value}
-              tone="accent"
-              variant={selected ? 'solid' : 'soft'}
-              size="sm"
-              accessibilityRole="radio"
-              {...a11yState({ checked: selected })}
-              disabled={option.disabled}
-              onPress={() => onChange(option.value)}
-            >
-              {option.text}
-            </Button>
-          );
-        })}
-      </Inline>
-    </Stack>
   );
 }
 
