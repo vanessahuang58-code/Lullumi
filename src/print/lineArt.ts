@@ -327,7 +327,7 @@ function traceStrokes(line: Uint8Array, size: Size): Float32Array[] {
       walked[at] = 1;
       let next = -1;
       forNeighbors(at, size, (n) => {
-        if (next < 0 && line[n] && n !== previous && (n === from ? path.length > 2 : !walked[n])) {
+        if (next < 0 && line[n] && n !== previous && (n === from || !walked[n])) {
           next = n;
         }
       });

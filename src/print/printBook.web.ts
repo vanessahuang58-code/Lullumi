@@ -1,5 +1,7 @@
 import { Asset } from 'expo-asset';
 
+import { paper } from '@/theme/palette';
+
 import { pagePicture, printDocument, type PrintedPage, type PrintOptions } from './printedBook';
 
 /** The browser prints; the iPhone app doesn't yet (see `printBook.ts`). */
@@ -22,12 +24,15 @@ function loadImage(src: string): Promise<HTMLImageElement> {
 
 /** Width the outline finder looks at: enough to see faces, and about two seconds of work. */
 const findWidth = 512;
-/** The tallest picture the finder looks at, as a share of its width (a taller one is squeezed). */
+/** The tallest the finder looks at, as a share of its width; a taller picture is shown smaller, on white. */
 const tallest = 2;
 
-/** Waits until the screen has drawn, so it shows progress before a long piece of work. */
-function afterPaint(): Promise<void> {
-  return new Promise((resolve) => requestAnimationFrame(() => setTimeout(resolve, 0)));
+/**
+ * A short pause, so the screen draws its progress before a long piece of
+ * work. A timer, not the next frame: frames stop in a hidden tab.
+ */
+function pause(): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, 50));
 }
 
 /** The picture as a coloring page (black outlines on white), as an image address. */
@@ -39,19 +44,29 @@ export async function coloringPage(picture: number): Promise<string> {
     import('./outlineModel'),
   ]);
   // The finding below holds the page for a couple of seconds: let the screen show it is working.
-  await afterPaint();
+  await pause();
   const width = findWidth;
+  const heightPerWidth = image.naturalHeight / image.naturalWidth;
   // The finder works in blocks of 8 pixels.
-  const shape = Math.min(tallest, image.naturalHeight / image.naturalWidth);
-  const height = Math.max(8, Math.round((width * shape) / 8) * 8);
+  const height = Math.max(8, Math.round((width * Math.min(tallest, heightPerWidth)) / 8) * 8);
+  // The picture at its own proportions, as large as fits.
+  const scale = Math.min(width / image.naturalWidth, height / image.naturalHeight);
+  const drawnWidth = image.naturalWidth * scale;
+  const drawnHeight = image.naturalHeight * scale;
   const canvas = document.createElement('canvas');
   canvas.width = width;
   canvas.height = height;
   const reading = canvas.getContext('2d', { willReadFrequently: true })!;
   // On white, so see-through parts of a picture read as paper, not as black.
-  reading.fillStyle = '#fff';
+  reading.fillStyle = paper.sheet;
   reading.fillRect(0, 0, width, height);
-  reading.drawImage(image, 0, 0, width, height);
+  reading.drawImage(
+    image,
+    (width - drawnWidth) / 2,
+    (height - drawnHeight) / 2,
+    drawnWidth,
+    drawnHeight,
+  );
   const rgba = reading.getImageData(0, 0, width, height).data;
   const art = lineArt(outlineStrength(rgba, width, height), width);
 
@@ -59,7 +74,7 @@ export async function coloringPage(picture: number): Promise<string> {
   page.width = art.width;
   page.height = art.height;
   const context = page.getContext('2d')!;
-  context.fillStyle = '#fff';
+  context.fillStyle = paper.sheet;
   context.fillRect(0, 0, art.width, art.height);
   context.strokeStyle = '#000';
   context.lineWidth = art.pen;

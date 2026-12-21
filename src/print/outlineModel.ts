@@ -97,6 +97,8 @@ export function outlineStrength(
   height: number,
 ): Float32Array {
   if (width % 8 || height % 8) throw new Error('The outline finder needs sizes in blocks of 8');
+  if (rgba.length < width * height * 4)
+    throw new Error('The picture is smaller than its size says');
   const net = trained();
   const pixels = width * height;
   const input = new Float32Array(3 * pixels);

@@ -37,6 +37,24 @@ describe('lineArt', () => {
     expect(drawnNear(art, 90, 90)).toBe(false);
   });
 
+  it('draws a ring as one stroke that closes where it began', () => {
+    const ring: [number, number][] = [];
+    for (let y = 0; y < size; y++) {
+      for (let x = 0; x < size; x++) {
+        const from = Math.hypot(x - 48, y - 48);
+        if (from >= 24 && from < 26) ring.push([x, y]);
+      }
+    }
+    const art = lineArt(strength(ring), size);
+    expect(art.strokes).toHaveLength(1);
+    const points = art.strokes[0]!;
+    const gap = Math.hypot(
+      points[0]! - points[points.length - 2]!,
+      points[1]! - points[points.length - 1]!,
+    );
+    expect(gap).toBeLessThan(0.5);
+  });
+
   it('drops a short mark the finder is unsure of', () => {
     const mark: [number, number][] = [10, 11, 12, 13].map((x) => [x, 40]);
     const art = lineArt(strength([...square(50, 80), ...mark], 0.9), size);
