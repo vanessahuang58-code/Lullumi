@@ -1,0 +1,31 @@
+# Art director: one art style for every book
+
+Gives each library book one art style from the style portfolio, so book pictures can be
+made without picking a style by hand.
+
+```sh
+node scripts/art-match/match.mjs                # all books
+node scripts/art-match/match.mjs --pilot 50     # a 50-book sample across the shelves
+node scripts/art-match/match.mjs --diversity 40 # 0 = always the best match, 100 = most variety
+node scripts/art-match/dashboard.mjs <folder>   # the review page (index.html + data.json)
+```
+
+How it decides:
+
+1. **Style catalog**: the portfolio's styles (`portfolio-styles.js`, 1-111, and `styles-added.mjs`,
+   112 onwards) with a matcher profile of each in `style-profiles.mjs`: moods, what it suits and
+   doesn't, energy, detail, brightness, colour, ages, and which culture it belongs to.
+2. **Book DNA** (`book-dna.mjs`): topics, feelings at the start and end, night pages, who is in it,
+   where it is set, and the medium its picture notes ask for.
+3. **Scores** every book against every style: emotion 25, atmosphere 20, genre 15, visual
+   storytelling 15, palette 10, audience 10, characters 5.
+4. **Variety engine**: shares styles across all books (soft targets, never a pick under 80 when
+   80+ options exist), keeps similar books apart, gives a series one style and the Lullumi friends
+   a small family of styles that includes the brand's two.
+5. **Second check**: flags fits under 80, never puts a daytime style on a bedtime book, keeps
+   culture styles to books set in that culture, and notes styles tied to one artist or studio.
+
+Outputs in `data/art-styles/`: `styles.json` (with an image-generator prompt per style) and
+`assignments.json` (style, score, reasons, two backups, warnings). Owner feedback goes in
+`feedback.json` (format in `match.mjs`) and is applied on the next run. Books already painted keep
+their own style.

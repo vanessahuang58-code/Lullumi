@@ -1,0 +1,2195 @@
+{
+ "creative_diversity": 40,
+ "weights": {
+  "emotion": 25,
+  "atmosphere": 20,
+  "genre": 15,
+  "visual": 15,
+  "palette": 10,
+  "audience": 10,
+  "character": 5
+ },
+ "books": 50,
+ "styles": 210,
+ "best_only": {
+  "STYLE_142": 4,
+  "STYLE_023": 2,
+  "STYLE_001": 1,
+  "STYLE_050": 1,
+  "STYLE_047": 9,
+  "STYLE_015": 3,
+  "STYLE_025": 7,
+  "STYLE_014": 1,
+  "STYLE_038": 1,
+  "STYLE_085": 1,
+  "STYLE_046": 1,
+  "STYLE_189": 1,
+  "STYLE_206": 1,
+  "STYLE_011": 1,
+  "STYLE_208": 1,
+  "STYLE_027": 2,
+  "STYLE_053": 2,
+  "STYLE_094": 1,
+  "STYLE_199": 1,
+  "STYLE_166": 1,
+  "STYLE_127": 1,
+  "STYLE_064": 1,
+  "STYLE_136": 1,
+  "STYLE_205": 2,
+  "STYLE_178": 1,
+  "STYLE_130": 1,
+  "STYLE_028": 1
+ },
+ "assignments": [
+  {
+   "book_id": "forest-that-forgot-to-glow",
+   "title": "The Forest That Forgot How to Glow",
+   "shelf": "starter",
+   "mood": "bedtime",
+   "series": null,
+   "assigned_style_id": "STYLE_142",
+   "assigned_style_name": "Bedtime Chibi Glow",
+   "compatibility_score": 95,
+   "diversity_score": 0,
+   "confidence": "High",
+   "explanation": "Picked because its feeling matches the story (feels sleepy, cute, cozy; calm enough for bedtime; suits night, bedtime, animal).",
+   "factor_scores": {
+    "emotion": 85,
+    "atmosphere": 98,
+    "genre": 95,
+    "visual": 100,
+    "palette": 78,
+    "audience": 100,
+    "character": 50
+   },
+   "assignment_status": "approved",
+   "alternative_styles": [
+    {
+     "id": "STYLE_090",
+     "name": "Plush Toy 3D",
+     "score": 91,
+     "kind": "strong alternative"
+    },
+    {
+     "id": "STYLE_038",
+     "name": "Paper Diorama",
+     "score": 82,
+     "kind": "adventurous"
+    }
+   ],
+   "best_possible": {
+    "id": "STYLE_142",
+    "score": 95
+   },
+   "warnings": [],
+   "care_note": null
+  },
+  {
+   "book_id": "whale-with-the-hiccups",
+   "title": "The Whale With the Hiccups",
+   "shelf": "starter",
+   "mood": "bedtime",
+   "series": null,
+   "assigned_style_id": "STYLE_178",
+   "assigned_style_name": "Soft Vector Night",
+   "compatibility_score": 92,
+   "diversity_score": 17,
+   "confidence": "High",
+   "explanation": "Picked because its atmosphere fits the story (feels sleepy, calm, cozy; calm enough for bedtime; suits bedtime, night, city).",
+   "factor_scores": {
+    "emotion": 64,
+    "atmosphere": 96,
+    "genre": 100,
+    "visual": 78,
+    "palette": 97,
+    "audience": 100,
+    "character": 90
+   },
+   "assignment_status": "approved",
+   "alternative_styles": [
+    {
+     "id": "STYLE_142",
+     "name": "Bedtime Chibi Glow",
+     "score": 95,
+     "kind": "strong alternative"
+    },
+    {
+     "id": "STYLE_131",
+     "name": "Silver Gel Pen on Black",
+     "score": 85,
+     "kind": "adventurous"
+    }
+   ],
+   "best_possible": {
+    "id": "STYLE_142",
+    "score": 95
+   },
+   "warnings": [],
+   "care_note": null
+  },
+  {
+   "book_id": "pillow-fort-that-floated-away",
+   "title": "The Pillow Fort That Floated Away",
+   "shelf": "sleepy",
+   "mood": "bedtime",
+   "series": null,
+   "assigned_style_id": "STYLE_182",
+   "assigned_style_name": "Lullaby Watercolour Wash",
+   "compatibility_score": 97,
+   "diversity_score": 16,
+   "confidence": "High",
+   "explanation": "Picked because its feeling matches the story (feels sleepy, dreamy, calm; calm enough for bedtime; suits bedtime, dream, home).",
+   "factor_scores": {
+    "emotion": 99,
+    "atmosphere": 98,
+    "genre": 100,
+    "visual": 85,
+    "palette": 91,
+    "audience": 100,
+    "character": 33
+   },
+   "assignment_status": "approved",
+   "alternative_styles": [
+    {
+     "id": "STYLE_023",
+     "name": "Pastel Chalk Soft",
+     "score": 97,
+     "kind": "strong alternative"
+    },
+    {
+     "id": "STYLE_042",
+     "name": "Fabric Patchwork",
+     "score": 89,
+     "kind": "adventurous"
+    }
+   ],
+   "best_possible": {
+    "id": "STYLE_023",
+    "score": 97
+   },
+   "warnings": [],
+   "care_note": null
+  },
+  {
+   "book_id": "deep-sea-teacup-submarine",
+   "title": "The Deep Sea Teacup Submarine",
+   "shelf": "adventure",
+   "mood": "daytime",
+   "series": null,
+   "assigned_style_id": "STYLE_082",
+   "assigned_style_name": "Soft 3D Animated Film",
+   "compatibility_score": 89,
+   "diversity_score": 18,
+   "confidence": "High",
+   "explanation": "Picked because its atmosphere fits the story (feels exciting, brave, playful; suits monster, animal, adventure).",
+   "factor_scores": {
+    "emotion": 55,
+    "atmosphere": 97,
+    "genre": 90,
+    "visual": 75,
+    "palette": 85,
+    "audience": 100,
+    "character": 100
+   },
+   "assignment_status": "approved",
+   "alternative_styles": [
+    {
+     "id": "STYLE_001",
+     "name": "Big Adventure Comic",
+     "score": 89,
+     "kind": "strong alternative"
+    },
+    {
+     "id": "STYLE_115",
+     "name": "Palette Knife Paint",
+     "score": 86,
+     "kind": "adventurous"
+    }
+   ],
+   "best_possible": {
+    "id": "STYLE_001",
+    "score": 89
+   },
+   "warnings": [],
+   "care_note": "Don't look like Pixar or DreamWorks characters."
+  },
+  {
+   "book_id": "cookie-jar-that-burped",
+   "title": "The Cookie Jar That Burped",
+   "shelf": "funny",
+   "mood": "daytime",
+   "series": null,
+   "assigned_style_id": "STYLE_050",
+   "assigned_style_name": "Retro Rubber Hose",
+   "compatibility_score": 88,
+   "diversity_score": 16,
+   "confidence": "High",
+   "explanation": "Picked because its atmosphere fits the story (feels playful, nostalgic, silly; suits food, animal).",
+   "factor_scores": {
+    "emotion": 65,
+    "atmosphere": 90,
+    "genre": 86,
+    "visual": 68,
+    "palette": 96,
+    "audience": 80,
+    "character": 100
+   },
+   "assignment_status": "approved",
+   "alternative_styles": [
+    {
+     "id": "STYLE_014",
+     "name": "Watercolour and Ink",
+     "score": 85,
+     "kind": "strong alternative"
+    },
+    {
+     "id": "STYLE_008",
+     "name": "Comic Strip Panels",
+     "score": 82,
+     "kind": "adventurous"
+    }
+   ],
+   "best_possible": {
+    "id": "STYLE_050",
+    "score": 88
+   },
+   "warnings": [],
+   "care_note": "Old 1930s style is fine; Mickey and Steamboat-era Disney characters are not ours."
+  },
+  {
+   "book_id": "mirror-that-laughed",
+   "title": "The Mirror That Laughed",
+   "shelf": "magic",
+   "mood": "daytime",
+   "series": null,
+   "assigned_style_id": "STYLE_047",
+   "assigned_style_name": "Starry Little Witches",
+   "compatibility_score": 87,
+   "diversity_score": 0,
+   "confidence": "Medium",
+   "explanation": "Picked because its atmosphere fits the story (feels silly, magical; suits animal, friendship, magic).",
+   "factor_scores": {
+    "emotion": 54,
+    "atmosphere": 95,
+    "genre": 85,
+    "visual": 78,
+    "palette": 89,
+    "audience": 90,
+    "character": 100
+   },
+   "assignment_status": "approved",
+   "alternative_styles": [
+    {
+     "id": "STYLE_094",
+     "name": "Dreamy Airbrush",
+     "score": 85,
+     "kind": "strong alternative"
+    },
+    {
+     "id": "STYLE_088",
+     "name": "Paper-Cut 3D Render",
+     "score": 83,
+     "kind": "adventurous"
+    }
+   ],
+   "best_possible": {
+    "id": "STYLE_047",
+    "score": 87
+   },
+   "warnings": [],
+   "care_note": null
+  },
+  {
+   "book_id": "pumpkin-who-wanted-to-glow",
+   "title": "The Pumpkin Who Wanted to Glow",
+   "shelf": "seasons",
+   "mood": "daytime",
+   "series": null,
+   "assigned_style_id": "STYLE_015",
+   "assigned_style_name": "Gouache Storybook",
+   "compatibility_score": 89,
+   "diversity_score": 18,
+   "confidence": "High",
+   "explanation": "Picked because its atmosphere fits the story (feels festive, cozy, tender; suits holiday, festival).",
+   "factor_scores": {
+    "emotion": 48,
+    "atmosphere": 88,
+    "genre": 100,
+    "visual": 90,
+    "palette": 90,
+    "audience": 100,
+    "character": 100
+   },
+   "assignment_status": "approved",
+   "alternative_styles": [
+    {
+     "id": "STYLE_069",
+     "name": "Scandinavian Folk",
+     "score": 84,
+     "kind": "strong alternative"
+    },
+    {
+     "id": "STYLE_041",
+     "name": "Knitted World",
+     "score": 83,
+     "kind": "adventurous"
+    }
+   ],
+   "best_possible": {
+    "id": "STYLE_015",
+    "score": 89
+   },
+   "warnings": [],
+   "care_note": null
+  },
+  {
+   "book_id": "sloth-who-was-told-to-hurry",
+   "title": "The Sloth Who Was Always Told to Hurry",
+   "shelf": "feelings",
+   "mood": "daytime",
+   "series": null,
+   "assigned_style_id": "STYLE_013",
+   "assigned_style_name": "Soft Watercolour",
+   "compatibility_score": 89,
+   "diversity_score": 18,
+   "confidence": "High",
+   "explanation": "Picked because its atmosphere fits the story (feels tender, calm; suits animal, forest, bird).",
+   "factor_scores": {
+    "emotion": 45,
+    "atmosphere": 90,
+    "genre": 100,
+    "visual": 96,
+    "palette": 81,
+    "audience": 100,
+    "character": 100
+   },
+   "assignment_status": "approved",
+   "alternative_styles": [
+    {
+     "id": "STYLE_025",
+     "name": "Cozy Crayon Clouds",
+     "score": 90,
+     "kind": "strong alternative"
+    },
+    {
+     "id": "STYLE_039",
+     "name": "Felt and Stitch",
+     "score": 86,
+     "kind": "adventurous"
+    }
+   ],
+   "best_possible": {
+    "id": "STYLE_025",
+    "score": 90
+   },
+   "warnings": [],
+   "care_note": null
+  },
+  {
+   "book_id": "day-the-colors-got-mixed-up",
+   "title": "The Day the Colors Got Mixed Up",
+   "shelf": "funny",
+   "mood": "daytime",
+   "series": null,
+   "assigned_style_id": "STYLE_200",
+   "assigned_style_name": "Big Expression Minimal",
+   "compatibility_score": 82,
+   "diversity_score": 17,
+   "confidence": "Medium",
+   "explanation": "Picked because its atmosphere fits the story (feels silly, playful; suits learn, joke).",
+   "factor_scores": {
+    "emotion": 53,
+    "atmosphere": 84,
+    "genre": 78,
+    "visual": 59,
+    "palette": 77,
+    "audience": 90,
+    "character": 100
+   },
+   "assignment_status": "approved",
+   "alternative_styles": [
+    {
+     "id": "STYLE_014",
+     "name": "Watercolour and Ink",
+     "score": 82,
+     "kind": "strong alternative"
+    },
+    {
+     "id": "STYLE_186",
+     "name": "Dream Bubble Surreal",
+     "score": 78,
+     "kind": "adventurous"
+    }
+   ],
+   "best_possible": {
+    "id": "STYLE_014",
+    "score": 82
+   },
+   "warnings": [],
+   "care_note": "Popular feel: Elephant & Piggie, the Pigeon books (Mo Willems, living): our own characters."
+  },
+  {
+   "book_id": "rapunzel-and-the-comet-tower",
+   "title": "Rapunzel and the Comet Tower",
+   "shelf": "fairytales",
+   "mood": "bedtime",
+   "series": null,
+   "assigned_style_id": "STYLE_091",
+   "assigned_style_name": "Storybook Galaxy",
+   "compatibility_score": 89,
+   "diversity_score": 17,
+   "confidence": "High",
+   "explanation": "Picked because its atmosphere fits the story (feels wonder, magical, calm; calm enough for bedtime; suits space, sky, bedtime).",
+   "factor_scores": {
+    "emotion": 57,
+    "atmosphere": 88,
+    "genre": 100,
+    "visual": 96,
+    "palette": 65,
+    "audience": 100,
+    "character": 90
+   },
+   "assignment_status": "approved",
+   "alternative_styles": [
+    {
+     "id": "STYLE_038",
+     "name": "Paper Diorama",
+     "score": 89,
+     "kind": "strong alternative"
+    },
+    {
+     "id": "STYLE_089",
+     "name": "Glass and Crystal",
+     "score": 87,
+     "kind": "adventurous"
+    }
+   ],
+   "best_possible": {
+    "id": "STYLE_038",
+    "score": 89
+   },
+   "warnings": [],
+   "care_note": null
+  },
+  {
+   "book_id": "robot-who-wanted-to-dance",
+   "title": "The Robot Who Wanted to Dance",
+   "shelf": "robots",
+   "mood": "daytime",
+   "series": null,
+   "assigned_style_id": "STYLE_085",
+   "assigned_style_name": "Voxel Blocks",
+   "compatibility_score": 89,
+   "diversity_score": 15,
+   "confidence": "High",
+   "explanation": "Picked because its atmosphere fits the story (feels playful, curious; suits robot, invention).",
+   "factor_scores": {
+    "emotion": 65,
+    "atmosphere": 97,
+    "genre": 100,
+    "visual": 78,
+    "palette": 88,
+    "audience": 50,
+    "character": 100
+   },
+   "assignment_status": "approved",
+   "alternative_styles": [
+    {
+     "id": "STYLE_189",
+     "name": "Memphis Squiggle",
+     "score": 89,
+     "kind": "strong alternative"
+    },
+    {
+     "id": "STYLE_135",
+     "name": "Cardboard Box World",
+     "score": 88,
+     "kind": "adventurous"
+    }
+   ],
+   "best_possible": {
+    "id": "STYLE_085",
+    "score": 89
+   },
+   "warnings": [],
+   "care_note": "Must not look like Minecraft."
+  },
+  {
+   "book_id": "twelve-princesses-who-danced-with-the-stars",
+   "title": "The Twelve Princesses Who Danced with the Stars",
+   "shelf": "fairytales",
+   "mood": "bedtime",
+   "series": null,
+   "assigned_style_id": "STYLE_046",
+   "assigned_style_name": "Stained Glass",
+   "compatibility_score": 93,
+   "diversity_score": 16,
+   "confidence": "High",
+   "explanation": "Picked because its atmosphere fits the story (feels grand, festive, wonder; calm enough for bedtime; suits princess, legend, castle).",
+   "factor_scores": {
+    "emotion": 76,
+    "atmosphere": 96,
+    "genre": 100,
+    "visual": 90,
+    "palette": 67,
+    "audience": 100,
+    "character": 90
+   },
+   "assignment_status": "approved",
+   "alternative_styles": [
+    {
+     "id": "STYLE_018",
+     "name": "Oil Painting Storybook",
+     "score": 87,
+     "kind": "strong alternative"
+    },
+    {
+     "id": "STYLE_077",
+     "name": "Russian Lacquer Box",
+     "score": 87,
+     "kind": "adventurous"
+    }
+   ],
+   "best_possible": {
+    "id": "STYLE_046",
+    "score": 93
+   },
+   "warnings": [],
+   "care_note": null
+  },
+  {
+   "book_id": "fairy-who-couldnt-fly-yet",
+   "title": "The Fairy Who Couldn’t Fly Yet",
+   "shelf": "sparkle",
+   "mood": "daytime",
+   "series": null,
+   "assigned_style_id": "STYLE_180",
+   "assigned_style_name": "Cloud Kingdom Pastel",
+   "compatibility_score": 88,
+   "diversity_score": 16,
+   "confidence": "High",
+   "explanation": "Picked because its atmosphere fits the story (feels magical, dreamy, playful; suits flying, dream).",
+   "factor_scores": {
+    "emotion": 62,
+    "atmosphere": 85,
+    "genre": 74,
+    "visual": 96,
+    "palette": 75,
+    "audience": 100,
+    "character": 100
+   },
+   "assignment_status": "approved",
+   "alternative_styles": [
+    {
+     "id": "STYLE_047",
+     "name": "Starry Little Witches",
+     "score": 91,
+     "kind": "strong alternative"
+    },
+    {
+     "id": "STYLE_088",
+     "name": "Paper-Cut 3D Render",
+     "score": 86,
+     "kind": "adventurous"
+    }
+   ],
+   "best_possible": {
+    "id": "STYLE_047",
+    "score": 91
+   },
+   "warnings": [],
+   "care_note": null
+  },
+  {
+   "book_id": "day-the-dogs-wore-flowers",
+   "title": "The Day the Dogs Wore Flowers",
+   "shelf": "cultures",
+   "mood": "daytime",
+   "series": null,
+   "assigned_style_id": "STYLE_125",
+   "assigned_style_name": "Oil Pastel Bold",
+   "compatibility_score": 86,
+   "diversity_score": 16,
+   "confidence": "Medium",
+   "explanation": "Picked because its atmosphere fits the story (feels tender, playful; suits animal, garden).",
+   "factor_scores": {
+    "emotion": 33,
+    "atmosphere": 94,
+    "genre": 100,
+    "visual": 100,
+    "palette": 72,
+    "audience": 90,
+    "character": 100
+   },
+   "assignment_status": "approved",
+   "alternative_styles": [
+    {
+     "id": "STYLE_015",
+     "name": "Gouache Storybook",
+     "score": 89,
+     "kind": "strong alternative"
+    },
+    {
+     "id": "STYLE_041",
+     "name": "Knitted World",
+     "score": 83,
+     "kind": "adventurous"
+    }
+   ],
+   "best_possible": {
+    "id": "STYLE_015",
+    "score": 89
+   },
+   "warnings": [],
+   "care_note": null
+  },
+  {
+   "book_id": "steel-drum-that-played-backwards",
+   "title": "The Steel Drum That Played Backwards",
+   "shelf": "cultures",
+   "mood": "daytime",
+   "series": null,
+   "assigned_style_id": "STYLE_189",
+   "assigned_style_name": "Memphis Squiggle",
+   "compatibility_score": 88,
+   "diversity_score": 16,
+   "confidence": "High",
+   "explanation": "Picked because its feeling matches the story (feels festive, playful; suits music, dance, game).",
+   "factor_scores": {
+    "emotion": 74,
+    "atmosphere": 86,
+    "genre": 100,
+    "visual": 68,
+    "palette": 72,
+    "audience": 80,
+    "character": 90
+   },
+   "assignment_status": "approved",
+   "alternative_styles": [
+    {
+     "id": "STYLE_015",
+     "name": "Gouache Storybook",
+     "score": 87,
+     "kind": "strong alternative"
+    },
+    {
+     "id": "STYLE_152",
+     "name": "Old Circus Poster",
+     "score": 86,
+     "kind": "adventurous"
+    }
+   ],
+   "best_possible": {
+    "id": "STYLE_189",
+    "score": 88
+   },
+   "warnings": [],
+   "care_note": null
+  },
+  {
+   "book_id": "bop-and-bean-share-an-umbrella",
+   "title": "Bop and Bean Share One Umbrella",
+   "shelf": "feelings",
+   "mood": "daytime",
+   "series": null,
+   "assigned_style_id": "STYLE_206",
+   "assigned_style_name": "Naive Mixed Media",
+   "compatibility_score": 93,
+   "diversity_score": 17,
+   "confidence": "High",
+   "explanation": "Picked because its atmosphere fits the story (feels tender, sad, curious; suits friendship, home, feelings).",
+   "factor_scores": {
+    "emotion": 75,
+    "atmosphere": 96,
+    "genre": 82,
+    "visual": 100,
+    "palette": 79,
+    "audience": 100,
+    "character": 90
+   },
+   "assignment_status": "approved",
+   "alternative_styles": [
+    {
+     "id": "STYLE_019",
+     "name": "Impressionist Dabs",
+     "score": 92,
+     "kind": "strong alternative"
+    },
+    {
+     "id": "STYLE_149",
+     "name": "Gelli Print Layers",
+     "score": 89,
+     "kind": "adventurous"
+    }
+   ],
+   "best_possible": {
+    "id": "STYLE_206",
+    "score": 93
+   },
+   "warnings": [],
+   "care_note": "Popular feel: The Day the Crayons Quit, Lost and Found (Oliver Jeffers, living): our own scenes."
+  },
+  {
+   "book_id": "zibble-zabble-zoo",
+   "title": "The Zibble-Zabble Zoo",
+   "shelf": "mysteries",
+   "mood": "daytime",
+   "series": null,
+   "assigned_style_id": "STYLE_011",
+   "assigned_style_name": "Dungeon Map Isometric",
+   "compatibility_score": 86,
+   "diversity_score": 16,
+   "confidence": "Medium",
+   "explanation": "Picked because its feeling matches the story (feels curious, mysterious, playful; suits mystery, home).",
+   "factor_scores": {
+    "emotion": 84,
+    "atmosphere": 87,
+    "genre": 74,
+    "visual": 53,
+    "palette": 78,
+    "audience": 100,
+    "character": 50
+   },
+   "assignment_status": "approved",
+   "alternative_styles": [
+    {
+     "id": "STYLE_035",
+     "name": "Biro Blue Line",
+     "score": 86,
+     "kind": "strong alternative"
+    },
+    {
+     "id": "STYLE_040",
+     "name": "Clay Stop-Motion",
+     "score": 80,
+     "kind": "adventurous"
+    }
+   ],
+   "best_possible": {
+    "id": "STYLE_011",
+    "score": 86
+   },
+   "warnings": [],
+   "care_note": null
+  },
+  {
+   "book_id": "how-to-catch-a-falling-star",
+   "title": "How to Catch a Falling Star",
+   "shelf": "sleepy",
+   "mood": "bedtime",
+   "series": null,
+   "assigned_style_id": "STYLE_025",
+   "assigned_style_name": "Cozy Crayon Clouds",
+   "compatibility_score": 98,
+   "diversity_score": 0,
+   "confidence": "High",
+   "explanation": "Picked because its feeling matches the story (feels sleepy, calm, cozy; calm enough for bedtime; suits bedtime, night, animal).",
+   "factor_scores": {
+    "emotion": 88,
+    "atmosphere": 99,
+    "genre": 100,
+    "visual": 100,
+    "palette": 97,
+    "audience": 100,
+    "character": 50
+   },
+   "assignment_status": "approved",
+   "alternative_styles": [
+    {
+     "id": "STYLE_178",
+     "name": "Soft Vector Night",
+     "score": 95,
+     "kind": "strong alternative"
+    },
+    {
+     "id": "STYLE_042",
+     "name": "Fabric Patchwork",
+     "score": 89,
+     "kind": "adventurous"
+    }
+   ],
+   "best_possible": {
+    "id": "STYLE_025",
+    "score": 98
+   },
+   "warnings": [],
+   "care_note": null
+  },
+  {
+   "book_id": "the-day-lumi-was-brave-ish",
+   "title": "The Day Lumi Was Brave-ish",
+   "shelf": "feelings",
+   "mood": "daytime",
+   "series": null,
+   "assigned_style_id": "STYLE_208",
+   "assigned_style_name": "Soft Glow Portraits",
+   "compatibility_score": 91,
+   "diversity_score": 17,
+   "confidence": "High",
+   "explanation": "Picked because its atmosphere fits the story (feels brave, tender; suits feelings, family).",
+   "factor_scores": {
+    "emotion": 65,
+    "atmosphere": 98,
+    "genre": 85,
+    "visual": 96,
+    "palette": 73,
+    "audience": 100,
+    "character": 90
+   },
+   "assignment_status": "approved",
+   "alternative_styles": [
+    {
+     "id": "STYLE_146",
+     "name": "Gentle Monster Pals",
+     "score": 89,
+     "kind": "strong alternative"
+    },
+    {
+     "id": "STYLE_026",
+     "name": "Wax Crayon Kid Art",
+     "score": 85,
+     "kind": "adventurous"
+    }
+   ],
+   "best_possible": {
+    "id": "STYLE_208",
+    "score": 91
+   },
+   "warnings": [],
+   "care_note": "Popular feel: Love Like Sky, Little Leaders (Vashti Harrison, living)."
+  },
+  {
+   "book_id": "glow-crayon-at-midnight",
+   "title": "The Glow Crayon at Midnight",
+   "shelf": "sleepy",
+   "mood": "bedtime",
+   "series": null,
+   "assigned_style_id": "STYLE_099",
+   "assigned_style_name": "Sleepy Pastel Fog",
+   "compatibility_score": 95,
+   "diversity_score": 16,
+   "confidence": "High",
+   "explanation": "Picked because its feeling matches the story (feels sleepy, calm; calm enough for bedtime; suits bedtime, night).",
+   "factor_scores": {
+    "emotion": 91,
+    "atmosphere": 91,
+    "genre": 100,
+    "visual": 81,
+    "palette": 76,
+    "audience": 100,
+    "character": 90
+   },
+   "assignment_status": "approved",
+   "alternative_styles": [
+    {
+     "id": "STYLE_025",
+     "name": "Cozy Crayon Clouds",
+     "score": 99,
+     "kind": "strong alternative"
+    },
+    {
+     "id": "STYLE_042",
+     "name": "Fabric Patchwork",
+     "score": 93,
+     "kind": "adventurous"
+    }
+   ],
+   "best_possible": {
+    "id": "STYLE_025",
+    "score": 99
+   },
+   "warnings": [],
+   "care_note": null
+  },
+  {
+   "book_id": "how-to-catch-a-snow-sprite",
+   "title": "How to Catch a Snow Sprite",
+   "shelf": "seasons",
+   "mood": "daytime",
+   "series": null,
+   "assigned_style_id": "STYLE_069",
+   "assigned_style_name": "Scandinavian Folk",
+   "compatibility_score": 88,
+   "diversity_score": 16,
+   "confidence": "High",
+   "explanation": "Picked because its atmosphere fits the story (feels cozy, festive, tender; suits winter, snow, holiday).",
+   "factor_scores": {
+    "emotion": 65,
+    "atmosphere": 87,
+    "genre": 100,
+    "visual": 63,
+    "palette": 78,
+    "audience": 100,
+    "character": 90
+   },
+   "assignment_status": "approved",
+   "alternative_styles": [
+    {
+     "id": "STYLE_015",
+     "name": "Gouache Storybook",
+     "score": 89,
+     "kind": "strong alternative"
+    },
+    {
+     "id": "STYLE_041",
+     "name": "Knitted World",
+     "score": 87,
+     "kind": "adventurous"
+    }
+   ],
+   "best_possible": {
+    "id": "STYLE_015",
+    "score": 89
+   },
+   "warnings": [],
+   "care_note": null
+  },
+  {
+   "book_id": "night-watch-owls",
+   "title": "The Night Watch Owls",
+   "shelf": "heroes",
+   "mood": "bedtime",
+   "series": null,
+   "assigned_style_id": "STYLE_023",
+   "assigned_style_name": "Pastel Chalk Soft",
+   "compatibility_score": 91,
+   "diversity_score": 16,
+   "confidence": "High",
+   "explanation": "Picked because its feeling matches the story (feels sleepy, calm, dreamy; calm enough for bedtime; suits bedtime, night).",
+   "factor_scores": {
+    "emotion": 72,
+    "atmosphere": 66,
+    "genre": 100,
+    "visual": 96,
+    "palette": 90,
+    "audience": 100,
+    "character": 100
+   },
+   "assignment_status": "approved",
+   "alternative_styles": [
+    {
+     "id": "STYLE_179",
+     "name": "Moonbeam Pencil",
+     "score": 91,
+     "kind": "strong alternative"
+    },
+    {
+     "id": "STYLE_042",
+     "name": "Fabric Patchwork",
+     "score": 82,
+     "kind": "adventurous"
+    }
+   ],
+   "best_possible": {
+    "id": "STYLE_023",
+    "score": 91
+   },
+   "warnings": [],
+   "care_note": null
+  },
+  {
+   "book_id": "grown-ups-come-back",
+   "title": "Grown-Ups Come Back",
+   "shelf": "feelings",
+   "mood": "daytime",
+   "series": null,
+   "assigned_style_id": "STYLE_132",
+   "assigned_style_name": "Watercolour Pencil Soft",
+   "compatibility_score": 92,
+   "diversity_score": 17,
+   "confidence": "High",
+   "explanation": "Picked because its atmosphere fits the story (feels tender, calm; suits family, home, feelings).",
+   "factor_scores": {
+    "emotion": 74,
+    "atmosphere": 94,
+    "genre": 87,
+    "visual": 85,
+    "palette": 87,
+    "audience": 100,
+    "character": 90
+   },
+   "assignment_status": "approved",
+   "alternative_styles": [
+    {
+     "id": "STYLE_027",
+     "name": "Pencil Sketch Classic",
+     "score": 94,
+     "kind": "strong alternative"
+    },
+    {
+     "id": "STYLE_197",
+     "name": "Cuddly Painted Animals",
+     "score": 92,
+     "kind": "adventurous"
+    }
+   ],
+   "best_possible": {
+    "id": "STYLE_027",
+    "score": 94
+   },
+   "warnings": [],
+   "care_note": null
+  },
+  {
+   "book_id": "case-of-the-marching-map",
+   "title": "The Case of the Ants’ Marching Map",
+   "shelf": "mysteries",
+   "mood": "daytime",
+   "series": "case-files",
+   "assigned_style_id": "STYLE_053",
+   "assigned_style_name": "Muted Deadpan Shapes",
+   "compatibility_score": 87,
+   "diversity_score": 76,
+   "confidence": "Medium",
+   "explanation": "Picked because its feeling matches the story (feels mysterious, curious; suits mystery, forest, animal).",
+   "factor_scores": {
+    "emotion": 65,
+    "atmosphere": 78,
+    "genre": 95,
+    "visual": 78,
+    "palette": 63,
+    "audience": 100,
+    "character": 100
+   },
+   "assignment_status": "approved",
+   "alternative_styles": [
+    {
+     "id": "STYLE_005",
+     "name": "European Clear Line",
+     "score": 85,
+     "kind": "strong alternative"
+    },
+    {
+     "id": "STYLE_128",
+     "name": "Field Journal Sketch",
+     "score": 84,
+     "kind": "adventurous"
+    }
+   ],
+   "best_possible": {
+    "id": "STYLE_053",
+    "score": 87
+   },
+   "warnings": [],
+   "care_note": "Very close to Jon Klassen (living): use the mood, not his eyes and shapes."
+  },
+  {
+   "book_id": "song-that-chased-away-the-grumbles",
+   "title": "The Song That Chased Away the Grumbles",
+   "shelf": "magic",
+   "mood": "daytime",
+   "series": null,
+   "assigned_style_id": "STYLE_094",
+   "assigned_style_name": "Dreamy Airbrush",
+   "compatibility_score": 91,
+   "diversity_score": 16,
+   "confidence": "High",
+   "explanation": "Picked because its feeling matches the story (feels dreamy, wonder, magical; suits sky, flying, magic).",
+   "factor_scores": {
+    "emotion": 92,
+    "atmosphere": 68,
+    "genre": 91,
+    "visual": 96,
+    "palette": 75,
+    "audience": 100,
+    "character": 50
+   },
+   "assignment_status": "approved",
+   "alternative_styles": [
+    {
+     "id": "STYLE_180",
+     "name": "Cloud Kingdom Pastel",
+     "score": 91,
+     "kind": "strong alternative"
+    },
+    {
+     "id": "STYLE_024",
+     "name": "Digital Painterly",
+     "score": 85,
+     "kind": "adventurous"
+    }
+   ],
+   "best_possible": {
+    "id": "STYLE_094",
+    "score": 91
+   },
+   "warnings": [],
+   "care_note": null
+  },
+  {
+   "book_id": "beach-day-that-kept-blowing-away",
+   "title": "The Beach Day That Kept Blowing Away",
+   "shelf": "funny",
+   "mood": "daytime",
+   "series": null,
+   "assigned_style_id": "STYLE_199",
+   "assigned_style_name": "Quirky Pencil and Flat Colour",
+   "compatibility_score": 95,
+   "diversity_score": 17,
+   "confidence": "High",
+   "explanation": "Picked because its feeling matches the story (feels playful, silly; suits food, joke).",
+   "factor_scores": {
+    "emotion": 100,
+    "atmosphere": 83,
+    "genre": 76,
+    "visual": 100,
+    "palette": 73,
+    "audience": 100,
+    "character": 90
+   },
+   "assignment_status": "approved",
+   "alternative_styles": [
+    {
+     "id": "STYLE_014",
+     "name": "Watercolour and Ink",
+     "score": 92,
+     "kind": "strong alternative"
+    },
+    {
+     "id": "STYLE_057",
+     "name": "Retro 60s Cartoon",
+     "score": 90,
+     "kind": "adventurous"
+    }
+   ],
+   "best_possible": {
+    "id": "STYLE_199",
+    "score": 95
+   },
+   "warnings": [],
+   "care_note": "Popular feel: Dragons Love Tacos (living illustrator): keep the humour, not his creatures."
+  },
+  {
+   "book_id": "bao-afraid-of-the-steam",
+   "title": "The Bun Who Was Afraid of the Steam",
+   "shelf": "cultures",
+   "mood": "daytime",
+   "series": null,
+   "assigned_style_id": "STYLE_166",
+   "assigned_style_name": "Chinese Paper-Cut Red",
+   "compatibility_score": 92,
+   "diversity_score": 15,
+   "confidence": "High",
+   "explanation": "Picked because its atmosphere fits the story (feels festive; suits festival; from the culture the book celebrates).",
+   "factor_scores": {
+    "emotion": 28,
+    "atmosphere": 96,
+    "genre": 64,
+    "visual": 90,
+    "palette": 84,
+    "audience": 100,
+    "character": 90
+   },
+   "assignment_status": "approved",
+   "alternative_styles": [
+    {
+     "id": "STYLE_073",
+     "name": "Chinese Ink and Colour",
+     "score": 90,
+     "kind": "strong alternative"
+    },
+    {
+     "id": "STYLE_146",
+     "name": "Gentle Monster Pals",
+     "score": 84,
+     "kind": "adventurous"
+    }
+   ],
+   "best_possible": {
+    "id": "STYLE_166",
+    "score": 92
+   },
+   "warnings": [],
+   "care_note": "For books set in China or about Lunar New Year."
+  },
+  {
+   "book_id": "how-lumis-tail-learned-to-glow",
+   "title": "How Lumi’s Tail Learned to Glow",
+   "shelf": "friends",
+   "mood": "bedtime",
+   "series": "lullumi-friends",
+   "assigned_style_id": "STYLE_025",
+   "assigned_style_name": "Cozy Crayon Clouds",
+   "compatibility_score": 93,
+   "diversity_score": 76,
+   "confidence": "High",
+   "explanation": "Picked because its atmosphere fits the story (feels tender, cozy, sleepy; calm enough for bedtime; suits sky, night, animal).",
+   "factor_scores": {
+    "emotion": 69,
+    "atmosphere": 86,
+    "genre": 100,
+    "visual": 100,
+    "palette": 90,
+    "audience": 93,
+    "character": 100
+   },
+   "assignment_status": "approved",
+   "alternative_styles": [
+    {
+     "id": "STYLE_142",
+     "name": "Bedtime Chibi Glow",
+     "score": 92,
+     "kind": "strong alternative"
+    },
+    {
+     "id": "STYLE_042",
+     "name": "Fabric Patchwork",
+     "score": 87,
+     "kind": "adventurous"
+    }
+   ],
+   "best_possible": {
+    "id": "STYLE_025",
+    "score": 93
+   },
+   "warnings": [],
+   "care_note": null
+  },
+  {
+   "book_id": "hazel-hears-a-tiny-something",
+   "title": "Hazel Hears a Tiny Something",
+   "shelf": "friends",
+   "mood": "bedtime",
+   "series": "lullumi-friends",
+   "assigned_style_id": "STYLE_090",
+   "assigned_style_name": "Plush Toy 3D",
+   "compatibility_score": 89,
+   "diversity_score": 98,
+   "confidence": "High",
+   "explanation": "Picked because its feeling matches the story (feels sleepy, cute, cozy; calm enough for bedtime; suits bedtime).",
+   "factor_scores": {
+    "emotion": 93,
+    "atmosphere": 89,
+    "genre": 71,
+    "visual": 63,
+    "palette": 86,
+    "audience": 77,
+    "character": 100
+   },
+   "assignment_status": "approved",
+   "alternative_styles": [
+    {
+     "id": "STYLE_025",
+     "name": "Cozy Crayon Clouds",
+     "score": 89,
+     "kind": "strong alternative"
+    },
+    {
+     "id": "STYLE_042",
+     "name": "Fabric Patchwork",
+     "score": 89,
+     "kind": "adventurous"
+    }
+   ],
+   "best_possible": {
+    "id": "STYLE_025",
+    "score": 89
+   },
+   "warnings": [],
+   "care_note": null
+  },
+  {
+   "book_id": "augustin-velvetroar-will-do-anything",
+   "title": "Augustin Velvetroar Will Do Anything (Almost)",
+   "shelf": "fablesYourself",
+   "mood": "daytime",
+   "series": null,
+   "assigned_style_id": "STYLE_047",
+   "assigned_style_name": "Starry Little Witches",
+   "compatibility_score": 90,
+   "diversity_score": 0,
+   "confidence": "High",
+   "explanation": "Picked because its atmosphere fits the story (feels silly, cute; suits animal, food).",
+   "factor_scores": {
+    "emotion": 56,
+    "atmosphere": 91,
+    "genre": 89,
+    "visual": 100,
+    "palette": 88,
+    "audience": 85,
+    "character": 100
+   },
+   "assignment_status": "approved",
+   "alternative_styles": [
+    {
+     "id": "STYLE_014",
+     "name": "Watercolour and Ink",
+     "score": 88,
+     "kind": "strong alternative"
+    },
+    {
+     "id": "STYLE_033",
+     "name": "Marker Bright",
+     "score": 80,
+     "kind": "adventurous"
+    }
+   ],
+   "best_possible": {
+    "id": "STYLE_047",
+    "score": 90
+   },
+   "warnings": [],
+   "care_note": null
+  },
+  {
+   "book_id": "bubba-splotch-jumps-before-bedtime",
+   "title": "Bubba Splotch Jumps Before Bedtime (HUP!)",
+   "shelf": "fablesCareful",
+   "mood": "bedtime",
+   "series": null,
+   "assigned_style_id": "STYLE_142",
+   "assigned_style_name": "Bedtime Chibi Glow",
+   "compatibility_score": 85,
+   "diversity_score": 0,
+   "confidence": "Medium",
+   "explanation": "Picked because it suits what the story is about (feels sleepy, cute; calm enough for bedtime; suits animal, home, bedtime).",
+   "factor_scores": {
+    "emotion": 52,
+    "atmosphere": 75,
+    "genre": 100,
+    "visual": 96,
+    "palette": 83,
+    "audience": 60,
+    "character": 100
+   },
+   "assignment_status": "approved",
+   "alternative_styles": [
+    {
+     "id": "STYLE_053",
+     "name": "Muted Deadpan Shapes",
+     "score": 83,
+     "kind": "strong alternative"
+    },
+    {
+     "id": "STYLE_042",
+     "name": "Fabric Patchwork",
+     "score": 81,
+     "kind": "adventurous"
+    }
+   ],
+   "best_possible": {
+    "id": "STYLE_142",
+    "score": 85
+   },
+   "warnings": [],
+   "care_note": null
+  },
+  {
+   "book_id": "cressida-pottingham-says-and-then",
+   "title": "Cressida Pottingham Says “And Then…” (SPLOSH)",
+   "shelf": "fablesEnough",
+   "mood": "bedtime",
+   "series": null,
+   "assigned_style_id": "STYLE_112",
+   "assigned_style_name": "Gouache Night Garden",
+   "compatibility_score": 86,
+   "diversity_score": 16,
+   "confidence": "Medium",
+   "explanation": "Picked because its atmosphere fits the story (feels calm, cozy; calm enough for bedtime; suits night, bedtime).",
+   "factor_scores": {
+    "emotion": 25,
+    "atmosphere": 92,
+    "genre": 93,
+    "visual": 100,
+    "palette": 90,
+    "audience": 100,
+    "character": 100
+   },
+   "assignment_status": "approved",
+   "alternative_styles": [
+    {
+     "id": "STYLE_142",
+     "name": "Bedtime Chibi Glow",
+     "score": 91,
+     "kind": "strong alternative"
+    },
+    {
+     "id": "STYLE_042",
+     "name": "Fabric Patchwork",
+     "score": 84,
+     "kind": "adventurous"
+    }
+   ],
+   "best_possible": {
+    "id": "STYLE_142",
+    "score": 91
+   },
+   "warnings": [],
+   "care_note": null
+  },
+  {
+   "book_id": "dimsby-haybottle-is-a-lion-now",
+   "title": "Dimsby Haybottle Is a Lion Now (Hee-Haw)",
+   "shelf": "fablesYourself",
+   "mood": "bedtime",
+   "series": null,
+   "assigned_style_id": "STYLE_179",
+   "assigned_style_name": "Moonbeam Pencil",
+   "compatibility_score": 90,
+   "diversity_score": 16,
+   "confidence": "High",
+   "explanation": "Picked because its atmosphere fits the story (feels sleepy, calm; calm enough for bedtime; suits night, bedtime, moon).",
+   "factor_scores": {
+    "emotion": 62,
+    "atmosphere": 81,
+    "genre": 100,
+    "visual": 100,
+    "palette": 73,
+    "audience": 100,
+    "character": 100
+   },
+   "assignment_status": "approved",
+   "alternative_styles": [
+    {
+     "id": "STYLE_025",
+     "name": "Cozy Crayon Clouds",
+     "score": 93,
+     "kind": "strong alternative"
+    },
+    {
+     "id": "STYLE_042",
+     "name": "Fabric Patchwork",
+     "score": 84,
+     "kind": "adventurous"
+    }
+   ],
+   "best_possible": {
+    "id": "STYLE_025",
+    "score": 93
+   },
+   "warnings": [],
+   "care_note": null
+  },
+  {
+   "book_id": "farmer-bigglesby-shuts-the-gate-on-a-lion",
+   "title": "Farmer Bigglesby Shuts the Gate on a Lion (AH-CHOO!)",
+   "shelf": "fablesCareful",
+   "mood": "daytime",
+   "series": null,
+   "assigned_style_id": "STYLE_127",
+   "assigned_style_name": "Brush Pen Lettering Book",
+   "compatibility_score": 89,
+   "diversity_score": 16,
+   "confidence": "High",
+   "explanation": "Picked because its atmosphere fits the story (feels exciting, silly, playful; suits animal).",
+   "factor_scores": {
+    "emotion": 55,
+    "atmosphere": 90,
+    "genre": 100,
+    "visual": 96,
+    "palette": 83,
+    "audience": 100,
+    "character": 50
+   },
+   "assignment_status": "approved",
+   "alternative_styles": [
+    {
+     "id": "STYLE_195",
+     "name": "Wild Expressive Ink",
+     "score": 89,
+     "kind": "strong alternative"
+    },
+    {
+     "id": "STYLE_117",
+     "name": "Splash Ink and Colour",
+     "score": 88,
+     "kind": "adventurous"
+    }
+   ],
+   "best_possible": {
+    "id": "STYLE_127",
+    "score": 89
+   },
+   "warnings": [],
+   "care_note": null
+  },
+  {
+   "book_id": "florentine-trillsby-grabs-the-prickliest-thing",
+   "title": "Florentine Trillsby Grabs the Prickliest Thing",
+   "shelf": "fablesCareful",
+   "mood": "daytime",
+   "series": null,
+   "assigned_style_id": "STYLE_028",
+   "assigned_style_name": "Scratchy Pen Line",
+   "compatibility_score": 87,
+   "diversity_score": 16,
+   "confidence": "Medium",
+   "explanation": "Picked because its atmosphere fits the story (feels silly, playful; suits animal).",
+   "factor_scores": {
+    "emotion": 54,
+    "atmosphere": 91,
+    "genre": 95,
+    "visual": 68,
+    "palette": 85,
+    "audience": 100,
+    "character": 100
+   },
+   "assignment_status": "approved",
+   "alternative_styles": [
+    {
+     "id": "STYLE_064",
+     "name": "Mid-Century Picture Book",
+     "score": 89,
+     "kind": "strong alternative"
+    },
+    {
+     "id": "STYLE_008",
+     "name": "Comic Strip Panels",
+     "score": 87,
+     "kind": "adventurous"
+    }
+   ],
+   "best_possible": {
+    "id": "STYLE_064",
+    "score": 89
+   },
+   "warnings": [],
+   "care_note": "Strongly linked to Quentin Blake (living): keep the energy, not his exact line."
+  },
+  {
+   "book_id": "grandpa-ozwald-forgets-where-he-buried-it",
+   "title": "Grandpa Ozwald Forgets Where He Buried It",
+   "shelf": "fablesEffort",
+   "mood": "daytime",
+   "series": null,
+   "assigned_style_id": "STYLE_027",
+   "assigned_style_name": "Pencil Sketch Classic",
+   "compatibility_score": 94,
+   "diversity_score": 16,
+   "confidence": "High",
+   "explanation": "Picked because its feeling matches the story (feels nostalgic, tender, cozy; suits family, forest, home).",
+   "factor_scores": {
+    "emotion": 72,
+    "atmosphere": 84,
+    "genre": 100,
+    "visual": 100,
+    "palette": 93,
+    "audience": 100,
+    "character": 100
+   },
+   "assignment_status": "approved",
+   "alternative_styles": [
+    {
+     "id": "STYLE_050",
+     "name": "Retro Rubber Hose",
+     "score": 91,
+     "kind": "strong alternative"
+    },
+    {
+     "id": "STYLE_016",
+     "name": "Classic Golden Book",
+     "score": 90,
+     "kind": "adventurous"
+    }
+   ],
+   "best_possible": {
+    "id": "STYLE_027",
+    "score": 94
+   },
+   "warnings": [],
+   "care_note": "Winnie-the-Pooh original drawings: Shepard's style is now public domain in the US, Disney's version is not."
+  },
+  {
+   "book_id": "hissop-coilworthy-says-leave-that-knot-alone",
+   "title": "Hissop Coilworthy Says Leave That Knot Alone (Hee Hee HISS!)",
+   "shelf": "fablesKindness",
+   "mood": "daytime",
+   "series": null,
+   "assigned_style_id": "STYLE_052",
+   "assigned_style_name": "Big Head Chibi",
+   "compatibility_score": 88,
+   "diversity_score": 0,
+   "confidence": "High",
+   "explanation": "Picked because its atmosphere fits the story (feels cute, silly, playful; suits animal).",
+   "factor_scores": {
+    "emotion": 72,
+    "atmosphere": 93,
+    "genre": 64,
+    "visual": 78,
+    "palette": 91,
+    "audience": 85,
+    "character": 90
+   },
+   "assignment_status": "approved",
+   "alternative_styles": [
+    {
+     "id": "STYLE_047",
+     "name": "Starry Little Witches",
+     "score": 88,
+     "kind": "strong alternative"
+    },
+    {
+     "id": "STYLE_039",
+     "name": "Felt and Stitch",
+     "score": 81,
+     "kind": "adventurous"
+    }
+   ],
+   "best_possible": {
+    "id": "STYLE_047",
+    "score": 88
+   },
+   "warnings": [],
+   "care_note": null
+  },
+  {
+   "book_id": "how-to-win-best-dressed-tree",
+   "title": "How to Win Best-Dressed Tree (by Glenda Glossbough)",
+   "shelf": "fablesYourself",
+   "mood": "daytime",
+   "series": null,
+   "assigned_style_id": "STYLE_136",
+   "assigned_style_name": "Leaf and Petal Collage",
+   "compatibility_score": 88,
+   "diversity_score": 16,
+   "confidence": "High",
+   "explanation": "Picked because its atmosphere fits the story (feels curious, calm; suits forest, bird, autumn).",
+   "factor_scores": {
+    "emotion": 50,
+    "atmosphere": 87,
+    "genre": 100,
+    "visual": 85,
+    "palette": 78,
+    "audience": 100,
+    "character": 100
+   },
+   "assignment_status": "approved",
+   "alternative_styles": [
+    {
+     "id": "STYLE_027",
+     "name": "Pencil Sketch Classic",
+     "score": 85,
+     "kind": "strong alternative"
+    },
+    {
+     "id": "STYLE_058",
+     "name": "Linocut Print",
+     "score": 85,
+     "kind": "adventurous"
+    }
+   ],
+   "best_possible": {
+    "id": "STYLE_136",
+    "score": 88
+   },
+   "warnings": [],
+   "care_note": null
+  },
+  {
+   "book_id": "i-am-old-rindsworth-the-stinkiest-cheese",
+   "title": "I Am Old Rindsworth, the Stinkiest Cheese on Pomander Row",
+   "shelf": "fablesEnough",
+   "mood": "daytime",
+   "series": null,
+   "assigned_style_id": "STYLE_064",
+   "assigned_style_name": "Mid-Century Picture Book",
+   "compatibility_score": 85,
+   "diversity_score": 17,
+   "confidence": "Medium",
+   "explanation": "Picked because its atmosphere fits the story (feels nostalgic, curious; suits city, animal).",
+   "factor_scores": {
+    "emotion": 46,
+    "atmosphere": 97,
+    "genre": 90,
+    "visual": 78,
+    "palette": 79,
+    "audience": 100,
+    "character": 50
+   },
+   "assignment_status": "approved",
+   "alternative_styles": [
+    {
+     "id": "STYLE_047",
+     "name": "Starry Little Witches",
+     "score": 85,
+     "kind": "strong alternative"
+    },
+    {
+     "id": "STYLE_016",
+     "name": "Classic Golden Book",
+     "score": 79,
+     "kind": "adventurous"
+    }
+   ],
+   "best_possible": {
+    "id": "STYLE_047",
+    "score": 85
+   },
+   "warnings": [],
+   "care_note": null
+  },
+  {
+   "book_id": "lady-persimmon-has-101-spots",
+   "title": "Lady Persimmon Has 101 Spots (and Must NEVER Get Jam on Them)",
+   "shelf": "fablesYourself",
+   "mood": "daytime",
+   "series": null,
+   "assigned_style_id": "STYLE_205",
+   "assigned_style_name": "Bold Outline Woodland",
+   "compatibility_score": 94,
+   "diversity_score": 0,
+   "confidence": "High",
+   "explanation": "Picked because its atmosphere fits the story (feels silly, playful, curious; suits creature, fable, animal).",
+   "factor_scores": {
+    "emotion": 70,
+    "atmosphere": 94,
+    "genre": 100,
+    "visual": 100,
+    "palette": 93,
+    "audience": 85,
+    "character": 100
+   },
+   "assignment_status": "approved",
+   "alternative_styles": [
+    {
+     "id": "STYLE_014",
+     "name": "Watercolour and Ink",
+     "score": 90,
+     "kind": "strong alternative"
+    },
+    {
+     "id": "STYLE_040",
+     "name": "Clay Stop-Motion",
+     "score": 88,
+     "kind": "adventurous"
+    }
+   ],
+   "best_possible": {
+    "id": "STYLE_205",
+    "score": 94
+   },
+   "warnings": [],
+   "care_note": "Popular feel: The Gruffalo, Room on the Broom (Axel Scheffler, living): our own animals."
+  },
+  {
+   "book_id": "madame-loopington-says-yes",
+   "title": "Madame Loopington Says YES (Rat-a-Tat, POP!)",
+   "shelf": "fablesCareful",
+   "mood": "daytime",
+   "series": null,
+   "assigned_style_id": "STYLE_052",
+   "assigned_style_name": "Big Head Chibi",
+   "compatibility_score": 90,
+   "diversity_score": 0,
+   "confidence": "High",
+   "explanation": "Picked because its feeling matches the story (feels cute, silly, playful; suits animal).",
+   "factor_scores": {
+    "emotion": 79,
+    "atmosphere": 92,
+    "genre": 98,
+    "visual": 78,
+    "palette": 78,
+    "audience": 85,
+    "character": 50
+   },
+   "assignment_status": "approved",
+   "alternative_styles": [
+    {
+     "id": "STYLE_047",
+     "name": "Starry Little Witches",
+     "score": 92,
+     "kind": "strong alternative"
+    },
+    {
+     "id": "STYLE_045",
+     "name": "Wooden Toy World",
+     "score": 82,
+     "kind": "adventurous"
+    }
+   ],
+   "best_possible": {
+    "id": "STYLE_047",
+    "score": 92
+   },
+   "warnings": [],
+   "care_note": null
+  },
+  {
+   "book_id": "moxie-kickaby-is-a-rug-now",
+   "title": "Moxie Kickaby Is a Rug Now",
+   "shelf": "fablesEffort",
+   "mood": "daytime",
+   "series": null,
+   "assigned_style_id": "STYLE_205",
+   "assigned_style_name": "Bold Outline Woodland",
+   "compatibility_score": 87,
+   "diversity_score": 0,
+   "confidence": "Medium",
+   "explanation": "Picked because its atmosphere fits the story (feels curious, silly, playful; suits animal, fable).",
+   "factor_scores": {
+    "emotion": 54,
+    "atmosphere": 95,
+    "genre": 100,
+    "visual": 74,
+    "palette": 73,
+    "audience": 85,
+    "character": 100
+   },
+   "assignment_status": "approved",
+   "alternative_styles": [
+    {
+     "id": "STYLE_047",
+     "name": "Starry Little Witches",
+     "score": 92,
+     "kind": "strong alternative"
+    },
+    {
+     "id": "STYLE_040",
+     "name": "Clay Stop-Motion",
+     "score": 83,
+     "kind": "adventurous"
+    }
+   ],
+   "best_possible": {
+    "id": "STYLE_047",
+    "score": 92
+   },
+   "warnings": [],
+   "care_note": "Popular feel: The Gruffalo, Room on the Broom (Axel Scheffler, living): our own animals."
+  },
+  {
+   "book_id": "old-angus-heatherpatch-swaps-his-sheep-for-the-sea",
+   "title": "Old Angus Heatherpatch Swaps His Sheep for the Sea",
+   "shelf": "fablesEnough",
+   "mood": "bedtime",
+   "series": null,
+   "assigned_style_id": "STYLE_196",
+   "assigned_style_name": "Great Green Room",
+   "compatibility_score": 88,
+   "diversity_score": 16,
+   "confidence": "High",
+   "explanation": "Picked because its feeling matches the story (feels sleepy, nostalgic, calm; calm enough for bedtime; suits night, bedtime).",
+   "factor_scores": {
+    "emotion": 97,
+    "atmosphere": 75,
+    "genre": 78,
+    "visual": 100,
+    "palette": 62,
+    "audience": 35,
+    "character": 100
+   },
+   "assignment_status": "approved",
+   "alternative_styles": [
+    {
+     "id": "STYLE_025",
+     "name": "Cozy Crayon Clouds",
+     "score": 90,
+     "kind": "strong alternative"
+    },
+    {
+     "id": "STYLE_042",
+     "name": "Fabric Patchwork",
+     "score": 88,
+     "kind": "adventurous"
+    }
+   ],
+   "best_possible": {
+    "id": "STYLE_025",
+    "score": 90
+   },
+   "warnings": [],
+   "care_note": "Popular feel: Goodnight Moon (1947). Draw our own rooms and characters."
+  },
+  {
+   "book_id": "peverell-hornbeam-is-very-well-hidden",
+   "title": "Peverell Hornbeam Is Very Well Hidden",
+   "shelf": "fablesEffort",
+   "mood": "bedtime",
+   "series": null,
+   "assigned_style_id": "STYLE_092",
+   "assigned_style_name": "Moonlit Silhouette",
+   "compatibility_score": 91,
+   "diversity_score": 16,
+   "confidence": "High",
+   "explanation": "Picked because its feeling matches the story (feels sleepy, calm, mysterious; calm enough for bedtime; suits bird, night, bedtime).",
+   "factor_scores": {
+    "emotion": 76,
+    "atmosphere": 76,
+    "genre": 100,
+    "visual": 81,
+    "palette": 87,
+    "audience": 100,
+    "character": 100
+   },
+   "assignment_status": "approved",
+   "alternative_styles": [
+    {
+     "id": "STYLE_178",
+     "name": "Soft Vector Night",
+     "score": 93,
+     "kind": "strong alternative"
+    },
+    {
+     "id": "STYLE_044",
+     "name": "Origami Fold",
+     "score": 86,
+     "kind": "adventurous"
+    }
+   ],
+   "best_possible": {
+    "id": "STYLE_178",
+    "score": 93
+   },
+   "warnings": [],
+   "care_note": null
+  },
+  {
+   "book_id": "professor-woolgather-writes-a-very-cross-letter",
+   "title": "Professor Woolgather Writes a Very Cross Letter",
+   "shelf": "fablesTruth",
+   "mood": "daytime",
+   "series": null,
+   "assigned_style_id": "STYLE_144",
+   "assigned_style_name": "Sticker Book Scene",
+   "compatibility_score": 86,
+   "diversity_score": 16,
+   "confidence": "Medium",
+   "explanation": "Picked because its atmosphere fits the story (feels cute, playful; suits animal).",
+   "factor_scores": {
+    "emotion": 70,
+    "atmosphere": 90,
+    "genre": 64,
+    "visual": 100,
+    "palette": 67,
+    "audience": 60,
+    "character": 100
+   },
+   "assignment_status": "approved",
+   "alternative_styles": [
+    {
+     "id": "STYLE_047",
+     "name": "Starry Little Witches",
+     "score": 89,
+     "kind": "strong alternative"
+    },
+    {
+     "id": "STYLE_073",
+     "name": "Chinese Ink and Colour",
+     "score": 82,
+     "kind": "adventurous"
+    }
+   ],
+   "best_possible": {
+    "id": "STYLE_047",
+    "score": 89
+   },
+   "warnings": [],
+   "care_note": null
+  },
+  {
+   "book_id": "rudy-tumblefrock-swaps-his-coat-for-summer",
+   "title": "Rudy Tumblefrock Swaps His Coat for Summer!!!",
+   "shelf": "fablesCareful",
+   "mood": "daytime",
+   "series": null,
+   "assigned_style_id": "STYLE_017",
+   "assigned_style_name": "Victorian Animal Watercolour",
+   "compatibility_score": 81,
+   "diversity_score": 16,
+   "confidence": "Medium",
+   "explanation": "Picked because its atmosphere fits the story (feels curious, tender, nostalgic; suits bird, animal).",
+   "factor_scores": {
+    "emotion": 47,
+    "atmosphere": 83,
+    "genre": 59,
+    "visual": 75,
+    "palette": 76,
+    "audience": 100,
+    "character": 100
+   },
+   "assignment_status": "approved",
+   "alternative_styles": [
+    {
+     "id": "STYLE_130",
+     "name": "Sepia Ink Storybook",
+     "score": 84,
+     "kind": "strong alternative"
+    },
+    {
+     "id": "STYLE_036",
+     "name": "Torn-Paper Collage",
+     "score": 80,
+     "kind": "adventurous"
+    }
+   ],
+   "best_possible": {
+    "id": "STYLE_130",
+    "score": 84
+   },
+   "warnings": [],
+   "care_note": "Beatrix Potter's own characters are protected trademarks: draw new animals."
+  },
+  {
+   "book_id": "skiffy-scampwhistle-copies-everybody",
+   "title": "Skiffy Scampwhistle Copies Everybody (Except the SPLOOSH)",
+   "shelf": "fablesClever",
+   "mood": "daytime",
+   "series": null,
+   "assigned_style_id": "STYLE_004",
+   "assigned_style_name": "Saturday Cartoon Pop",
+   "compatibility_score": 89,
+   "diversity_score": 17,
+   "confidence": "High",
+   "explanation": "Picked because its feeling matches the story (feels silly, exciting, playful; suits animal).",
+   "factor_scores": {
+    "emotion": 78,
+    "atmosphere": 80,
+    "genre": 92,
+    "visual": 74,
+    "palette": 71,
+    "audience": 100,
+    "character": 100
+   },
+   "assignment_status": "approved",
+   "alternative_styles": [
+    {
+     "id": "STYLE_028",
+     "name": "Scratchy Pen Line",
+     "score": 94,
+     "kind": "strong alternative"
+    },
+    {
+     "id": "STYLE_040",
+     "name": "Clay Stop-Motion",
+     "score": 84,
+     "kind": "adventurous"
+    }
+   ],
+   "best_possible": {
+    "id": "STYLE_028",
+    "score": 94
+   },
+   "warnings": [],
+   "care_note": "Classic TV cartoons are owned by studios: make our own characters."
+  },
+  {
+   "book_id": "the-case-of-the-thistle-munching-lion",
+   "title": "The Case of the Thistle-Munching Lion",
+   "shelf": "fablesYourself",
+   "mood": "daytime",
+   "series": null,
+   "assigned_style_id": "STYLE_130",
+   "assigned_style_name": "Sepia Ink Storybook",
+   "compatibility_score": 86,
+   "diversity_score": 16,
+   "confidence": "Medium",
+   "explanation": "Picked because its atmosphere fits the story (feels mysterious, nostalgic; suits family, farm, fable).",
+   "factor_scores": {
+    "emotion": 45,
+    "atmosphere": 83,
+    "genre": 100,
+    "visual": 96,
+    "palette": 79,
+    "audience": 100,
+    "character": 50
+   },
+   "assignment_status": "approved",
+   "alternative_styles": [
+    {
+     "id": "STYLE_047",
+     "name": "Starry Little Witches",
+     "score": 86,
+     "kind": "strong alternative"
+    },
+    {
+     "id": "STYLE_172",
+     "name": "Celtic Knot Illumination",
+     "score": 82,
+     "kind": "adventurous"
+    }
+   ],
+   "best_possible": {
+    "id": "STYLE_047",
+    "score": 86
+   },
+   "warnings": [],
+   "care_note": null
+  },
+  {
+   "book_id": "two-moustaches-and-a-very-sweet-lion",
+   "title": "Two Moustaches and a Very, Very Sweet Lion",
+   "shelf": "fablesClever",
+   "mood": "daytime",
+   "series": null,
+   "assigned_style_id": "STYLE_053",
+   "assigned_style_name": "Muted Deadpan Shapes",
+   "compatibility_score": 89,
+   "diversity_score": 0,
+   "confidence": "High",
+   "explanation": "Picked because its atmosphere fits the story (feels mysterious, silly, curious; suits animal, mystery).",
+   "factor_scores": {
+    "emotion": 62,
+    "atmosphere": 84,
+    "genre": 100,
+    "visual": 78,
+    "palette": 81,
+    "audience": 100,
+    "character": 100
+   },
+   "assignment_status": "approved",
+   "alternative_styles": [
+    {
+     "id": "STYLE_064",
+     "name": "Mid-Century Picture Book",
+     "score": 88,
+     "kind": "strong alternative"
+    },
+    {
+     "id": "STYLE_016",
+     "name": "Classic Golden Book",
+     "score": 84,
+     "kind": "adventurous"
+    }
+   ],
+   "best_possible": {
+    "id": "STYLE_053",
+    "score": 89
+   },
+   "warnings": [],
+   "care_note": "Very close to Jon Klassen (living): use the mood, not his eyes and shapes."
+  },
+  {
+   "book_id": "wilberforce-slobberknot-is-your-best-pal-probably",
+   "title": "Wilberforce Slobberknot Is Your Best Pal (Probably)",
+   "shelf": "fablesTogether",
+   "mood": "daytime",
+   "series": null,
+   "assigned_style_id": "STYLE_014",
+   "assigned_style_name": "Watercolour and Ink",
+   "compatibility_score": 89,
+   "diversity_score": 18,
+   "confidence": "High",
+   "explanation": "Picked because its atmosphere fits the story (feels tender, playful, silly; suits animal, family).",
+   "factor_scores": {
+    "emotion": 70,
+    "atmosphere": 90,
+    "genre": 80,
+    "visual": 90,
+    "palette": 82,
+    "audience": 100,
+    "character": 50
+   },
+   "assignment_status": "approved",
+   "alternative_styles": [
+    {
+     "id": "STYLE_205",
+     "name": "Bold Outline Woodland",
+     "score": 91,
+     "kind": "strong alternative"
+    },
+    {
+     "id": "STYLE_040",
+     "name": "Clay Stop-Motion",
+     "score": 85,
+     "kind": "adventurous"
+    }
+   ],
+   "best_possible": {
+    "id": "STYLE_205",
+    "score": 91
+   },
+   "warnings": [],
+   "care_note": null
+  }
+ ]
+}

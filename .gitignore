@@ -51,3 +51,6 @@ example
 test-results/
 playwright-report/
 __pycache__/
+
+# Art director: Book DNA is rebuilt on every run
+data/art-styles/book-dna*.json
