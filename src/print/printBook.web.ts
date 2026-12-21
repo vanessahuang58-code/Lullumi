@@ -1,7 +1,5 @@
 import { Asset } from 'expo-asset';
 
-import { lineArt } from './lineArt';
-import { outlineStrength } from './outlineModel';
 import { pagePicture, printDocument, type PrintedPage, type PrintOptions } from './printedBook';
 
 /** The browser prints; the iPhone app doesn't yet (see `printBook.ts`). */
@@ -24,22 +22,35 @@ function loadImage(src: string): Promise<HTMLImageElement> {
 
 /** Width the outline finder looks at: enough to see faces, and about two seconds of work. */
 const findWidth = 512;
+/** The tallest picture the finder looks at, as a share of its width (a taller one is squeezed). */
+const tallest = 2;
+
+/** Waits until the screen has drawn, so it shows progress before a long piece of work. */
+function afterPaint(): Promise<void> {
+  return new Promise((resolve) => requestAnimationFrame(() => setTimeout(resolve, 0)));
+}
 
 /** The picture as a coloring page (black outlines on white), as an image address. */
 export async function coloringPage(picture: number): Promise<string> {
-  const image = await loadImage(pictureAddress(picture));
-  // The finding below holds the page for a moment: let the screen show progress first.
-  await new Promise((resolve) => setTimeout(resolve, 0));
+  // The outline finder's code and trained numbers load only when someone colors.
+  const [image, { lineArt }, { outlineStrength }] = await Promise.all([
+    loadImage(pictureAddress(picture)),
+    import('./lineArt'),
+    import('./outlineModel'),
+  ]);
+  // The finding below holds the page for a couple of seconds: let the screen show it is working.
+  await afterPaint();
   const width = findWidth;
   // The finder works in blocks of 8 pixels.
-  const height = Math.max(
-    8,
-    Math.round((findWidth * image.naturalHeight) / image.naturalWidth / 8) * 8,
-  );
+  const shape = Math.min(tallest, image.naturalHeight / image.naturalWidth);
+  const height = Math.max(8, Math.round((width * shape) / 8) * 8);
   const canvas = document.createElement('canvas');
   canvas.width = width;
   canvas.height = height;
   const reading = canvas.getContext('2d', { willReadFrequently: true })!;
+  // On white, so see-through parts of a picture read as paper, not as black.
+  reading.fillStyle = '#fff';
+  reading.fillRect(0, 0, width, height);
   reading.drawImage(image, 0, 0, width, height);
   const rgba = reading.getImageData(0, 0, width, height).data;
   const art = lineArt(outlineStrength(rgba, width, height), width);
@@ -92,15 +103,14 @@ export async function printBook(
   outlines: (picture: number) => Promise<string>,
 ): Promise<void> {
   const pictures = new Set(pages.map(pagePicture).filter((picture) => picture !== undefined));
-  const addresses = new Map(
-    await Promise.all(
-      Array.from(pictures, async (picture) => {
-        const address =
-          options.pictures === 'coloring' ? await outlines(picture) : pictureAddress(picture);
-        return [picture, address] as const;
-      }),
-    ),
-  );
+  const addresses = new Map<number, string>();
+  // One at a time: each coloring page holds the screen for a moment, and the screen draws between them.
+  for (const picture of pictures) {
+    addresses.set(
+      picture,
+      options.pictures === 'coloring' ? await outlines(picture) : pictureAddress(picture),
+    );
+  }
   const html = printDocument(pages, options, (picture) => addresses.get(picture)!, {
     title,
     fontCss: fontCss(),

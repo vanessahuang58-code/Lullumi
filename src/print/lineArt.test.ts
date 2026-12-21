@@ -51,15 +51,19 @@ describe('lineArt', () => {
     expect(drawnNear(art, 27, 81)).toBe(true);
   });
 
-  it('keeps a busy painting simple enough to color', () => {
-    // Short sure dashes all over, like a busy swirl of brush strokes.
-    const dashes: [number, number][] = [];
-    for (let y = 4; y < size - 4; y += 4) {
-      for (let x = 4; x < size - 12; x += 12) for (let k = 0; k < 8; k++) dashes.push([x + k, y]);
+  it('keeps a busy painting simple enough to color, with its clearest line', () => {
+    // Short dashes all over, like a busy swirl of brush strokes, and one long clear line.
+    const busy = strength([], 0);
+    for (let y = 12; y < size - 12; y += 4) {
+      for (let x = 12; x < size - 20; x += 12)
+        for (let k = 0; k < 8; k++) busy[y * size + x + k] = 0.9;
     }
-    const art = lineArt(strength(dashes, 0.93), size);
+    // Two pixels thick, as the finder draws lines.
+    for (let x = 12; x < size - 12; x++) busy[88 * size + x] = busy[89 * size + x] = 1;
+    const art = lineArt(busy, size);
     const length = art.strokes.reduce((sum, points) => sum + points.length / 2, 0);
-    expect((length * art.pen) / (art.width * art.height)).toBeLessThanOrEqual(0.2);
+    expect(drawnNear(art, 96, 178)).toBe(true);
+    expect((length * art.pen) / (art.width * art.height)).toBeLessThanOrEqual(0.12);
   });
 
   it('leaves the picture’s edge white', () => {

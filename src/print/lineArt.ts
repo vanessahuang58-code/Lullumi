@@ -8,7 +8,7 @@
  * marks are dropped, except short marks the finder is sure of (eyes, a
  * smile). Each stroke is smoothed, so it draws as one easy curve. A busy
  * painting keeps only its longest, clearest lines until the page is simple
- * enough to color.
+ * enough to color (or, at the last try, as simple as it gets).
  */
 
 /** A coloring page: strokes to draw with a round pen, in a picture `width` × `height`. */
@@ -156,11 +156,11 @@ const brush = [-2, -1, 0, 1, 2].flatMap((dy) =>
 
 /** Joins lines broken by small gaps: bolder by the brush, then thinner by it again. */
 function close(line: Uint8Array, size: Size): Uint8Array {
-  return grow(grow(line, size, 1), size, 0);
+  return paint(paint(line, size, 1), size, 0);
 }
 
 /** Paints `value` with the brush around every pixel that has it: bolder lines for 1, thinner for 0. */
-function grow(line: Uint8Array, { width, height }: Size, value: 0 | 1): Uint8Array {
+function paint(line: Uint8Array, { width, height }: Size, value: 0 | 1): Uint8Array {
   const out = line.slice();
   for (let y = 0; y < height; y++) {
     for (let x = 0; x < width; x++) {
@@ -327,7 +327,7 @@ function traceStrokes(line: Uint8Array, size: Size): Float32Array[] {
       walked[at] = 1;
       let next = -1;
       forNeighbors(at, size, (n) => {
-        if (next < 0 && line[n] && n !== previous && n !== from && (!walked[n] || n === path[0])) {
+        if (next < 0 && line[n] && n !== previous && (n === from ? path.length > 2 : !walked[n])) {
           next = n;
         }
       });
@@ -390,5 +390,5 @@ function smooth(points: Float32Array): Float32Array {
 
 /** How much of the page the strokes cover: the lines drawn with the pen (the brush is its size). */
 function inkCovered(line: Uint8Array, size: Size): number {
-  return grow(line, size, 1).reduce((sum, v) => sum + v, 0) / line.length;
+  return paint(line, size, 1).reduce((sum, v) => sum + v, 0) / line.length;
 }

@@ -96,6 +96,7 @@ export function outlineStrength(
   width: number,
   height: number,
 ): Float32Array {
+  if (width % 8 || height % 8) throw new Error('The outline finder needs sizes in blocks of 8');
   const net = trained();
   const pixels = width * height;
   const input = new Float32Array(3 * pixels);
@@ -118,7 +119,8 @@ export function outlineStrength(
   const half = grow(smish(conv(block3, net.up3Squeeze, 1, 0)), net.up3Grow, 1);
   const out3 = grow(smish(conv(half, net.up3Squeeze2, 1, 0)), net.up3Grow2, 1);
 
-  // Fuses the three views, from fine detail to whole shapes.
+  // Fuses the three views, from fine detail to whole shapes, as TEED does: two passes, each
+  // channel's results added up, then the same gentle switch before the final 0–1 squeeze.
   const views = stack([out1, out2, out3]);
   const fusedA = conv(smish(views), net.fuseA, 1, 1, 3);
   const fusedB = conv(smish(fusedA), net.fuseB, 1, 1, 24);
