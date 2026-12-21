@@ -43,7 +43,8 @@ hands-on signature details (`recipes/craft-*.mjs`), and drawing rules worked out
 (how busy, lively and bright pages are, colour balance, proportions, night rules). It comes with a
 kid-friendly fun fact for the book's star page. Replace the `[SCENE: ...]` line with the page.
 
-The fun fact also says where the style came from (`recipes/inspiration.mjs`): public-domain
-artworks by name (`inspiration_public_domain: true`, so the book may show them), other artists as
+The fun fact also says where the style came from (`recipes/inspiration.mjs`, summed up in
+`inspiration_kind`): one quoted public-domain artwork (`inspiration_public_domain: true`, so the
+book may show it), other artists as
 "artists like ..." with no pictures shown, and living picture-book artists or studios only by the
 kind of art, never by name.

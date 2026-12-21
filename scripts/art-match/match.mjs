@@ -199,15 +199,26 @@ function drawingRules(s) {
   return rules;
 }
 
+const quotedTitle = (n) => inspiration[n]?.by.match(/"([^"]+)"/)?.[1];
+
 // The star-page fun fact, plus where the style came from unless the fact already names it.
 function funFact(n) {
   const fact = recipes[n].fact;
-  const title = inspiration[n]?.by.match(/"([^"]+)"/)?.[1];
+  const title = quotedTitle(n);
   return title && fact.includes(title) ? fact : `${fact} ${inspirationLine(n)}`.trim();
+}
+
+function checkInspiration(count) {
+  for (const [n, i] of Object.entries(inspiration)) {
+    if (n < 1 || n > count) throw new Error(`inspiration.mjs: style ${n} does not exist`);
+    if (i.pd && !quotedTitle(n))
+      throw new Error(`inspiration.mjs: style ${n} is public domain but quotes no artwork`);
+  }
 }
 
 export function loadStyles() {
   const rows = [...loadPortfolio().map((r, i) => [...r, profiles[i + 1]]), ...addedStyles];
+  checkInspiration(rows.length);
   return rows.map((r, i) => {
     const [name, group, look, fits, when, palette, texture, search, watchOut, profile] = r;
     if (!profile) throw new Error(`Style ${i + 1} (${name}) has no profile`);
@@ -237,7 +248,16 @@ export function loadStyles() {
       prompt: stylePrompt(style),
       fun_fact: funFact(n),
       inspired_by: inspiration[n]?.by ?? null,
-      // true: the named artwork is public domain and may be shown; otherwise never show one.
+      // public-domain-artwork (may be shown), copyrighted-artist (never show their work),
+      // kind-of-art (no one named), or null (the style grew from a technique or craft).
+      inspiration_kind: !inspiration[n]
+        ? null
+        : inspiration[n].pd
+          ? 'public-domain-artwork'
+          : inspiration[n].pd === false
+            ? 'copyrighted-artist'
+            : 'kind-of-art',
+      // true: the quoted artwork is public domain and may be shown; otherwise never show one.
       inspiration_public_domain: inspiration[n]?.pd === true,
       mediums,
     };
