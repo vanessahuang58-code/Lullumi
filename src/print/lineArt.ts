@@ -5,8 +5,8 @@
  *
  * The clear lines are found at twice the finder's size, joined across small
  * gaps, thinned to one pixel and split into strokes. Side twigs and short
- * marks are dropped, except short marks the finder is sure of (eyes, a
- * smile). Each stroke is smoothed, so it draws as one easy curve. A busy
+ * marks are dropped, except closed shapes (a head, a moon) and short marks
+ * the finder is sure of (eyes, a smile). Each stroke is smoothed, so it draws as one easy curve. A busy
  * painting keeps only its longest, clearest lines until the page is simple
  * enough to color (or, at the last try, as simple as it gets).
  */
@@ -23,8 +23,10 @@ export interface LineArt {
 
 /** Lines are found at this many times the finder's size, so strokes follow shapes closely. */
 const zoom = 2;
-/** The pen, in pixels of the zoomed picture (about 1/200 of the picture across); odd, so it centers on a pixel. */
-const pen = 5;
+/** The pen, in pixels of the zoomed picture (about 1/200 of the picture across). */
+const pen = 7;
+/** Gaps up to this wide (pixels of the zoomed picture) are joined; odd, so the brush centers on a pixel. */
+const gap = 5;
 /** Side twigs up to this long (pixels) are dropped from lines. */
 const twig = 8;
 /** How far (pixels each way) each stroke is smoothed. */
@@ -33,16 +35,18 @@ const smoothing = 5;
 const mostInk = 0.12;
 /** Short marks are kept only this long or longer, and only when the finder is this sure of them. */
 const shortest = { length: 12, sureness: 0.95 } as const;
+/** A closed shape (a head, a moon, a ball) is kept from this long (pixels around): it outlines a thing, where an open swirl is brushwork. */
+const smallestShape = 100;
 
 /**
  * Each try at a busy painting asks for clearer and longer lines. A line is
  * seeded where the finder is at least `seed` sure, runs on while it is at
  * least `follow` sure, and is kept when it is `length` pixels long.
  */
-const tries = Array.from({ length: 8 }, (_, step) => ({
-  follow: 0.5 + 0.015 * step,
-  seed: 0.92 + 0.005 * step,
-  length: 120 + 60 * step,
+const tries = Array.from({ length: 4 }, (_, step) => ({
+  follow: 0.5 + 0.035 * step,
+  seed: 0.92 + 0.012 * step,
+  length: 120 + 140 * step,
 }));
 
 /**
@@ -54,13 +58,13 @@ export function lineArt(strength: Float32Array, width: number): LineArt {
   const sure = enlarge(spread(strength), width, height);
   const size = { width: width * zoom, height: height * zoom };
   clearBorder(sure, size);
-  let lines = new Uint8Array(0) as Uint8Array;
+  let lines!: Uint8Array;
   for (const { follow, seed, length } of tries) {
     lines = thin(close(hysteresis(sure, follow, seed, size), size), size);
     dropCorners(lines, size);
     dropTwigs(lines, size);
     keepClearLines(lines, sure, length, size);
-    if (inkCovered(lines, size) <= mostInk) break;
+    if (inkCovered(lines) <= mostInk) break;
   }
   return { ...size, pen, strokes: traceStrokes(lines, size).map(smooth) };
 }
@@ -153,12 +157,9 @@ function hysteresis(sure: Float32Array, follow: number, seed: number, size: Size
   return line;
 }
 
-/**
- * The spots of a round brush the pen's size: closing with it joins gaps up to
- * a pen wide, and painting lines with it shows the ink the pen will lay.
- */
-const reach = (pen - 1) / 2;
-const offsets = Array.from({ length: pen }, (_, i) => i - reach);
+/** The spots of a round brush `gap` wide: closing with it joins gaps up to that wide. */
+const reach = (gap - 1) / 2;
+const offsets = Array.from({ length: gap }, (_, i) => i - reach);
 const brush = offsets.flatMap((dy) =>
   offsets.filter((dx) => dx * dx + dy * dy <= reach * reach).map((dx) => [dx, dy] as const),
 );
@@ -297,7 +298,7 @@ function dropTwigs(line: Uint8Array, size: Size) {
   }
 }
 
-/** Keeps lines at least `length` long, and short ones the finder is sure of. */
+/** Keeps lines at least `length` long, closed shapes, and short lines the finder is sure of. */
 function keepClearLines(line: Uint8Array, sure: Float32Array, length: number, size: Size) {
   const seen = new Uint8Array(line.length);
   for (let start = 0; start < line.length; start++) {
@@ -305,8 +306,10 @@ function keepClearLines(line: Uint8Array, sure: Float32Array, length: number, si
     const pixels = [start];
     seen[start] = 1;
     let total = 0;
+    let looseEnds = 0;
     for (let i = 0; i < pixels.length; i++) {
       total += sure[pixels[i]!]!;
+      if (touching(line, pixels[i]!, size) === 1) looseEnds++;
       forNeighbors(pixels[i]!, size, (next) => {
         if (line[next] && !seen[next]) {
           seen[next] = 1;
@@ -316,6 +319,7 @@ function keepClearLines(line: Uint8Array, sure: Float32Array, length: number, si
     }
     const clear =
       pixels.length >= length ||
+      (pixels.length >= smallestShape && looseEnds === 0) ||
       (pixels.length >= shortest.length && total / pixels.length >= shortest.sureness);
     if (!clear) for (const at of pixels) line[at] = 0;
   }
@@ -398,7 +402,7 @@ function smooth(points: Float32Array): Float32Array {
   return current;
 }
 
-/** How much of the page the strokes cover: the lines drawn with the pen (the brush is its size). */
-function inkCovered(line: Uint8Array, size: Size): number {
-  return paint(line, size, 1).reduce((sum, v) => sum + v, 0) / line.length;
+/** About how much of the page the strokes cover: each pixel of line drawn a pen wide (crossings count twice). */
+function inkCovered(line: Uint8Array): number {
+  return (line.reduce((sum, v) => sum + v, 0) * pen) / line.length;
 }

@@ -4,7 +4,7 @@
  * on them. Given a picture, it says how strongly each pixel is an outline
  * a person would draw: the edges of the children, faces, animals and things,
  * rather than every brush stroke. Runs in plain TypeScript, with no download
- * and no server: about a second for a picture 512 pixels across.
+ * and no server: a few seconds for a picture 768 pixels across.
  *
  * Its trained numbers come from `outlineWeights.ts`, read in the order the
  * layers are listed in `layers` below.

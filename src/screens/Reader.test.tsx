@@ -1,6 +1,6 @@
 import { DataProvider } from '@data-client/react';
 import { beforeEach, describe, expect, it, jest } from '@jest/globals';
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 
 import { loadSaved } from '@/storage/device';
 import { ThemeRoot } from '@/theme/ThemeRoot';
@@ -119,6 +119,12 @@ describe('Reader', () => {
 
     fireEvent.click(screen.getByRole('radio', { name: /One page, upright/ }));
     fireEvent.click(screen.getByRole('radio', { name: /Coloring book/ }));
+    // Printing draws one coloring page, then waits until the test lets it finish.
+    let finish = () => {};
+    mockPrintBook.mockImplementationOnce((...args: unknown[]) => {
+      const outlines = args[3] as (picture: number) => Promise<string>;
+      return outlines(1).then(() => new Promise<void>((resolve) => (finish = resolve)));
+    });
     fireEvent.click(screen.getByRole('button', { name: '🖨️ Print' }));
     const [pages, options] = mockPrintBook.mock.calls.at(-1) as [
       { kind: string; hero?: string }[],
@@ -128,7 +134,15 @@ describe('Reader', () => {
     expect(pages[0]).toMatchObject({ kind: 'cover', hero: 'Arya' });
     expect(loadSaved<{ name: string }>('reader-settings')?.name).toBe('Arya');
 
+    // The Print button counts the coloring pages drawn so far.
+    expect(
+      await screen.findByRole('button', { name: /Drawing coloring pages… 1 of \d+/ }),
+    ).toBeTruthy();
     // Back waits until the pages are ready, so the print window can't open after leaving.
+    expect(
+      screen.getByRole('button', { name: 'Back to the cover' }).getAttribute('aria-disabled'),
+    ).toBe('true');
+    act(() => finish());
     await waitFor(() =>
       expect(
         screen.getByRole('button', { name: 'Back to the cover' }).getAttribute('aria-disabled'),

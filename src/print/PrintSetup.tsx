@@ -58,13 +58,22 @@ export function PrintSetup({
   const ctrl = useController();
   const [options, setOptions] = useState<PrintOptions>(defaultPrintOptions);
   const [status, setStatus] = useState<'ready' | 'preparing' | 'failed'>('ready');
+  /** Coloring pages drawn so far for this print. */
+  const [drawn, setDrawn] = useState(0);
   const pages = printedPages(book, hero, version);
   const sheets = toSheets(pages, options.layout);
+  const pictureCount = new Set(pages.map(pagePicture).filter((picture) => picture !== undefined))
+    .size;
 
   function print() {
     setStatus('preparing');
+    setDrawn(0);
     // Pictures the preview already traced come from the cache.
-    const outlines = (picture: number) => ctrl.fetchIfStale(getColoringPage, { picture });
+    const outlines = async (picture: number) => {
+      const page = await ctrl.fetchIfStale(getColoringPage, { picture });
+      setDrawn((count) => count + 1);
+      return page;
+    };
     printBook(pages, options, book.story.title, outlines).then(
       () => setStatus('ready'),
       () => setStatus('failed'),
@@ -122,7 +131,11 @@ export function PrintSetup({
 
         <Inline gap="3">
           <Button tone="accent" size="lg" disabled={status === 'preparing'} onPress={print}>
-            {status === 'preparing' ? 'Getting the pages ready…' : '🖨️ Print'}
+            {status !== 'preparing'
+              ? '🖨️ Print'
+              : options.pictures === 'coloring'
+                ? `Drawing coloring pages… ${drawn} of ${pictureCount}`
+                : 'Getting the pages ready…'}
           </Button>
         </Inline>
       </Stack>
@@ -224,7 +237,16 @@ const styles = StyleSheet.create({
     boxShadow: `0 4px 18px ${paper.shadow}`,
   },
   // Like the printed sheet: every page's picture square starts on the same line, words below it.
-  sheetPage: { flex: 1, minWidth: 0, alignItems: 'center', justifyContent: 'flex-start', gap: 6 },
+  // Long words are cut at the page's edge rather than spilling past the sheet.
+  sheetPage: {
+    flex: 1,
+    minWidth: 0,
+    alignItems: 'center',
+    justifyContent: 'flex-start',
+    gap: 6,
+    overflow: 'hidden',
+  },
+  // Smaller than on paper, so a page's words still fit below the picture on a small preview.
   picture: { width: '78%', aspectRatio: 1 },
   ink: { color: paper.ink, textAlign: 'center' },
 });

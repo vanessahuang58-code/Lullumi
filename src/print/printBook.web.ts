@@ -22,8 +22,8 @@ function loadImage(src: string): Promise<HTMLImageElement> {
   });
 }
 
-/** Width the outline finder looks at: enough to see faces, and about two seconds of work. */
-const findWidth = 512;
+/** Width the outline finder looks at: enough to see a small child's face, and a few seconds of work. */
+const findWidth = 768;
 /** The tallest the finder looks at, as a share of its width; a taller picture is shown smaller, on white. */
 const tallest = 2;
 
@@ -41,12 +41,13 @@ function pause(): Promise<void> {
 /** The picture as a coloring page (black outlines on white), as an image address. */
 export async function coloringPage(picture: number): Promise<string> {
   // The outline finder's code and trained numbers load only when someone colors.
-  const [image, { lineArt }, { outlineStrength }] = await Promise.all([
+  const [image, { lineArt }, { outlineStrength }, { smoothBrushwork }] = await Promise.all([
     loadImage(pictureAddress(picture)),
     import('./lineArt'),
     import('./outlineModel'),
+    import('./brushwork'),
   ]);
-  // The finding below holds the page for a couple of seconds: let the screen show it is working.
+  // The finding below holds the page for several seconds: let the screen show it is working.
   await pause();
   const width = findWidth;
   const heightPerWidth = image.naturalHeight / image.naturalWidth;
@@ -70,7 +71,7 @@ export async function coloringPage(picture: number): Promise<string> {
     drawnWidth,
     drawnHeight,
   );
-  const rgba = reading.getImageData(0, 0, width, height).data;
+  const rgba = smoothBrushwork(reading.getImageData(0, 0, width, height).data, width, height);
   const art = lineArt(outlineStrength(rgba, width, height), width);
 
   const page = document.createElement('canvas');

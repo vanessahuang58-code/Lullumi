@@ -67,6 +67,22 @@ describe('lineArt', () => {
     expect(gap).toBeLessThan(0.5);
   });
 
+  it('keeps a small closed shape, like a head, but not an open line as long', () => {
+    // Both about 100 pixels long once zoomed: short of a kept line, long enough for a shape.
+    const head = square(10, 24);
+    const swirl: [number, number][] = [];
+    for (let x = 30; x < 78; x++) swirl.push([x, 40]);
+    // A long, sure line elsewhere, so the finder is less sure of these two.
+    const values = strength([...head, ...swirl], 0.955);
+    const sureLine = strength(square(60, 90), 0.99);
+    const art = lineArt(
+      values.map((value, i) => Math.max(value, sureLine[i]!)),
+      size,
+    );
+    expect(drawnNear(art, 21, 34)).toBe(true);
+    expect(drawnNear(art, 105, 81)).toBe(false);
+  });
+
   it('drops a short mark the finder is unsure of', () => {
     const mark: [number, number][] = [10, 11, 12, 13].map((x) => [x, 40]);
     const art = lineArt(strength([...square(50, 80), ...mark], 0.9), size);

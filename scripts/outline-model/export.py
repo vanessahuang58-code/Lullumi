@@ -25,11 +25,11 @@ assert list(weights) == [f'{name}.{part}' for name in order for part in ('weight
 numbers = np.concatenate([tensor.numpy().ravel() for tensor in weights.values()])
 encoded = base64.b64encode(numbers.astype('<f2').tobytes()).decode()
 out = Path(__file__).resolve().parents[2] / 'src/print/outlineWeights.ts'
-license = (Path(__file__).parent / 'TEED-LICENSE').read_text().strip()
+license_text = (Path(__file__).parent / 'TEED-LICENSE').read_text().strip()
 out.write_text(
     '// Made by scripts/outline-model/export.py from TEED (github.com/xavysp/TEED):\n'
     '// the outline finder\'s trained numbers, shared under this license:\n//\n'
-    + ''.join(f'// {line}'.rstrip() + '\n' for line in license.splitlines())
+    + ''.join(f'// {line}'.rstrip() + '\n' for line in license_text.splitlines())
     + f'export const outlineWeights =\n  \'{encoded}\';\n'
 )
 print(len(numbers), 'numbers,', len(encoded) // 1024, 'KB')
