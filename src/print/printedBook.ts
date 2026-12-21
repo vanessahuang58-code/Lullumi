@@ -26,8 +26,8 @@ export const sheetLayouts = {
     /** The square every picture (or frame to draw in) fills, the same on facing pages. */
     picture: '4.6in',
     /** Room for the words under the picture, so facing pages' words start level. */
-    words: '1.7in',
-    text: '14pt',
+    textHeight: '1.7in',
+    textSize: '14pt',
     title: '24pt',
     heading: '18pt',
   },
@@ -39,8 +39,8 @@ export const sheetLayouts = {
     aspect: 8.5 / 11,
     height: '10in',
     picture: '6.6in',
-    words: '2.6in',
-    text: '18pt',
+    textHeight: '2.6in',
+    textSize: '18pt',
     title: '32pt',
     heading: '24pt',
   },
@@ -185,18 +185,18 @@ body { font-family: ${sans}; }
   break-after: page; page-break-after: always; }
 .sheet:last-child { break-after: auto; page-break-after: auto; }
 .page { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center;
-  padding-top: calc((${size.height} - ${size.picture} - ${size.words}) / 2); text-align: center; }
+  padding-top: calc((${size.height} - ${size.picture} - ${size.textHeight}) / 2); text-align: center; }
 .art, .text { width: 100%; flex: none; display: flex; flex-direction: column; align-items: center; }
 .art { height: ${size.picture}; justify-content: center; }
-.text { min-height: ${size.words}; padding-top: 0.2in; gap: 0.08in; }
-.whole { height: calc(${size.picture} + ${size.words}); width: 100%; display: flex;
+.text { min-height: ${size.textHeight}; padding-top: 0.2in; gap: 0.08in; }
+.whole { height: calc(${size.picture} + ${size.textHeight}); width: 100%; display: flex;
   flex-direction: column; align-items: center; justify-content: center; gap: 0.2in; }
 .picture, .frame { width: min(100%, ${size.picture}); aspect-ratio: 1; }
 .picture { object-fit: contain; border-radius: 0.12in; }
 .coloring .picture { border-radius: 0; }
-.frame { border: 3px dashed ${paper.frame}; border-radius: 0.2in; }
-.words { font-size: ${size.text}; line-height: 1.45; margin: 0; }
-.number { margin-top: auto; }
+.frame { border: 3px dashed ${paper.frame}; border-radius: 0.2in; display: flex;
+  align-items: center; justify-content: center; color: ${paper.softInk}; font-size: 14pt; }
+.words { font-size: ${size.textSize}; line-height: 1.45; margin: 0; }
 h1, h2 { font-family: ${display}; margin: 0; }
 h1 { font-size: ${size.title}; }
 h2 { font-size: ${size.heading}; }
@@ -205,7 +205,7 @@ h2 { font-size: ${size.heading}; }
   gap: 0.2in; font-size: 16pt; }
 .answers li { border: 2px solid ${paper.line}; border-radius: 0.3in; padding: 0.1in 0.3in; }
 .note { font-size: 10pt; color: ${paper.softInk}; margin: 0; }
-.number { font-size: 9pt; color: ${paper.faintInk}; margin: 0; }
+.number { font-size: 9pt; color: ${paper.faintInk}; margin: auto 0 0; }
 `;
 }
 
@@ -219,14 +219,17 @@ function pageHtml(page: PrintedPage, url: (picture: number) => string): string {
   const text = (inside: string) => `<div class="text">${inside}</div>`;
   const picture = (id: number, alt: string) =>
     art(`<img class="picture" src="${esc(url(id))}" alt="${esc(alt)}">`);
-  const frame = art('<div class="frame"></div>');
+  const frame = (note: string) => art(`<div class="frame">✏️ ${note}</div>`);
   switch (page.kind) {
     case 'cover':
       return `${picture(page.picture, 'Cover')}${text(`<h1>${esc(page.title)}</h1><p class="hero">Starring ${esc(page.hero)}</p>`)}`;
-    case 'page':
-      return `${page.picture === undefined ? frame : picture(page.picture, `Page ${page.number}`)}${text(
-        `${page.picture === undefined ? '<p class="note">✏️ Draw this part of the story</p>' : ''}<p class="words">${esc(page.text)}</p><p class="number">${page.number}</p>`,
-      )}`;
+    case 'page': {
+      const top =
+        page.picture === undefined
+          ? frame('Draw this part of the story')
+          : picture(page.picture, `Page ${page.number}`);
+      return `${top}${text(`<p class="words">${esc(page.text)}</p><p class="number">${page.number}</p>`)}`;
+    }
     case 'question':
       return `<div class="whole"><h2>✨ ${esc(page.ask)}</h2><p class="note">Circle your answer!</p><ul class="answers">${page.options
         .map((o) => `<li>${esc(o)}</li>`)
@@ -234,7 +237,7 @@ function pageHtml(page: PrintedPage, url: (picture: number) => string): string {
     case 'end':
       return `<div class="whole"><h1>The End</h1><p class="hero">${esc(page.farewell)}</p><p class="note">${esc(page.note)}</p></div>`;
     case 'draw':
-      return `${frame}${text('<p class="hero">✏️ Draw your favorite part of the story</p>')}`;
+      return `${frame('Draw your favorite part of the story')}${text('')}`;
   }
 }
 

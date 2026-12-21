@@ -1,6 +1,7 @@
 import { describe, expect, it } from '@jest/globals';
 
 import { paintedById, type Book } from '@/reader/books';
+import { answerLabels, grownUpsNote } from '@/stories/starter/reading';
 
 import { defaultPrintOptions, printDocument, printedPages, toSheets } from './printedBook';
 
@@ -32,15 +33,16 @@ describe('printedPages', () => {
     const last = (book: Book) => printedPages(book, 'Arya', version).at(-1);
     expect(last(stars)).toMatchObject({ kind: 'end', farewell: 'Goodnight, Arya.' });
     expect(last(clouds)).toMatchObject({ kind: 'end', farewell: 'Adventure complete, Arya!' });
-    expect(last(clouds)).toMatchObject({ note: `For grown-ups: ${clouds.story.lesson}` });
+    expect(last(clouds)).toMatchObject({ note: grownUpsNote(clouds.story) });
   });
 
   it('prints every answer with its icon, for the child to circle', () => {
     const question = printedPages(clouds, 'Arya', version).find((page) => page.kind === 'question');
     const moment = clouds.story.choices![0]!;
-    expect(question).toMatchObject({
-      options: moment.options.map((option) => `${option.icon} ${option.label}`),
-    });
+    expect(question).toMatchObject({ options: answerLabels(moment, 'Arya') });
+    expect(answerLabels(moment, 'Arya')[0]).toBe(
+      `${moment.options[0].icon} ${moment.options[0].label}`,
+    );
   });
 
   it('asks the question right after the page it follows', () => {

@@ -50,7 +50,7 @@ export async function coloringPage(picture: number): Promise<string> {
   canvas.height = height;
   const context = canvas.getContext('2d')!;
   const pixels = context.createImageData(width, height);
-  // Black or white, fully opaque; written in place, since a picture has about a million pixels.
+  // Black or white, fully opaque; written in place, with no new array for each of the many pixels.
   for (let i = 0; i < ink.length; i++) {
     const value = ink[i] ? 0 : 255;
     pixels.data.fill(value, i * 4, i * 4 + 3);

@@ -29,7 +29,7 @@ const lineSizes = [
 const mostInk = 0.16;
 /** How much clearer a line must be on each try at a busy painting, and when to stop trying. */
 const clearerStep = 0.15;
-const clearestNeeded = 3;
+const clearestTried = 3;
 
 /**
  * Which pixels of a picture print as ink, from its brightness (0–255), row
@@ -44,10 +44,11 @@ export function lineArt(brightness: ArrayLike<number>, width: number): Uint8Arra
     const wide = blur(brightness, width, size.wide);
     return { darker: size.darker, by: wide.map((around, i) => around - soft[i]!) };
   });
-  let ink: Uint8Array = new Uint8Array(0);
-  for (let clearer = 1; clearer <= clearestNeeded; clearer += clearerStep) {
+  let clearer = 1;
+  let ink = outlines(darkness, clearer, width, height);
+  while (coverage(ink) > mostInk && clearer < clearestTried) {
+    clearer += clearerStep;
     ink = outlines(darkness, clearer, width, height);
-    if (coverage(ink) <= mostInk) break;
   }
   return ink;
 }
@@ -65,12 +66,12 @@ function outlines(
       if (by[i]! > darker * clearer) ink[i] = 1;
     }
   }
-  for (let i = 0; i < ink.length; i++) {
+  const bold = thicken(ink, width);
+  for (let i = 0; i < bold.length; i++) {
     const x = i % width;
     const y = (i - x) / width;
-    if (x < edge || y < edge || x >= width - edge || y >= height - edge) ink[i] = 0;
+    if (x < edge || y < edge || x >= width - edge || y >= height - edge) bold[i] = 0;
   }
-  const bold = thicken(ink, width);
   dropSpecks(bold, width, height);
   return bold;
 }

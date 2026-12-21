@@ -30,9 +30,15 @@ describe('lineArt', () => {
 
   it('leaves the picture’s edge white', () => {
     const size = 120;
-    const ink = lineArt(picture(size, [{ x: 0, y: 0, side: 120 }]), size);
-    expect(ink[0]).toBe(0);
-    expect(ink[size * size - 1]).toBe(0);
+    // A dark line just inside the top and left edges.
+    const marks = [];
+    for (let at = 0; at < size - 3; at += 3)
+      marks.push({ x: at, y: 2, side: 3 }, { x: 2, y: at, side: 3 });
+    const ink = lineArt(picture(size, marks), size);
+    for (let at = 0; at < size; at++) {
+      expect(ink[3 * size + at]).toBe(0);
+      expect(ink[at * size + 3]).toBe(0);
+    }
   });
 
   it('keeps a busy painting simple enough to color', () => {
