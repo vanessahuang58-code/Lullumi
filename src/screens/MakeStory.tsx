@@ -186,7 +186,7 @@ function IdeaForm() {
     } catch (error) {
       console.warn('Could not make a story', error);
       setStatus('failed');
-      // Another tab may have made the last of today's stories.
+      // It may be that another tab made the last of today's stories: ask how many are left.
       void ctrl.fetch(getDailyLimit);
     }
   }

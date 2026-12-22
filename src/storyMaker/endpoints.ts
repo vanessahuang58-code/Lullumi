@@ -5,7 +5,7 @@ import { bookmarkName } from '@/reader/settings';
 import { findWorry } from '@/safety/worry';
 import { forget, loadSaved, save } from '@/storage/device';
 
-import { DailyLimit, giveBackStory, takeStory } from './dailyLimit';
+import { countStory, DailyLimit, storyIsLeft } from './dailyLimit';
 import type { Habitat } from './ingredients';
 import { blockedIn } from './storyText';
 import {
@@ -106,6 +106,10 @@ function savedNotebook(): Notebook {
 /** What the screen asks for; the notebook is added here. */
 export type MakeStoryInput = Omit<StoryRequest, 'notebook'>;
 
+class AllMadeTodayError extends Error {
+  override message = 'All of today’s new stories are made';
+}
+
 /**
  * Makes a new story from the family's idea, writes what it used in the
  * child's notebook, counts it toward the day's limit, and saves the story on
@@ -113,12 +117,10 @@ export type MakeStoryInput = Omit<StoryRequest, 'notebook'>;
  */
 export const makeStory = new Endpoint(
   async (input: MakeStoryInput) => {
-    const limit = takeStory();
-    if (!limit) throw new Error('All of today’s new stories are made');
-    const made = await makeSafely(input).catch((error: unknown) => {
-      giveBackStory();
-      throw error;
-    });
+    if (!storyIsLeft()) throw new AllMadeTodayError();
+    const made = await makeSafely(input);
+    // Again, now that nothing below waits: another tab may have made the last one meanwhile.
+    if (!storyIsLeft()) throw new AllMadeTodayError();
     // Read the notebook again: another story may have been made meanwhile.
     save(notebookName, writeInNotebook(savedNotebook(), made.entry));
     const id = newStoryId();
@@ -131,6 +133,7 @@ export const makeStory = new Endpoint(
     };
     const gone = keepStory(values.id).map((old) => ({ id: old }));
     save(storyName(values.id), values);
+    const limit = countStory();
     return { made: values, limit, gone };
   },
   {
