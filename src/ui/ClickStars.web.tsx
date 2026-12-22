@@ -4,7 +4,10 @@ import { useEffect } from 'react';
 import { brand } from '@/theme/palette';
 
 /** The most pieces in the air at once, so fast clicking stays light. */
-const maxPieces = 48;
+const maxPieces = 55;
+
+const starsPerClick = 9;
+const piecesPerClick = starsPerClick + 2;
 
 const between = (low: number, high: number) => low + Math.random() * (high - low);
 
@@ -34,8 +37,8 @@ export function ClickStars() {
     };
 
     const shower = ({ clientX: x, clientY: y, detail }: MouseEvent) => {
-      if (detail === 0 || sky.childElementCount >= maxPieces) return;
-      for (let i = 0; i < 9; i++) {
+      if (detail === 0 || sky.childElementCount + piecesPerClick > maxPieces) return;
+      for (let i = 0; i < starsPerClick; i++) {
         const size = between(6, 13);
         const star = document.createElement('i');
         star.style.cssText =

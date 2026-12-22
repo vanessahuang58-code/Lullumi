@@ -62,9 +62,9 @@ const icon = svg(`<rect width="1024" height="1024" fill="url(#sky)"/>${mark()}`)
 // Splash: the mark alone, shown on the splash background color.
 const splash = svg(mark({ glow: false }));
 
-function png(source, size, file) {
+function png(source, size, file, folder = out) {
   const r = new Resvg(source, { fitTo: { mode: 'width', value: size } });
-  writeFileSync(join(out, file), r.render().asPng());
+  writeFileSync(join(folder, file), r.render().asPng());
 }
 
 writeFileSync(join(out, 'logo.svg'), logo);
@@ -96,8 +96,7 @@ for (const [name, source] of [
   ['arrow-press', arrow(`${spark(25.5, 5.5, 3.6)}${spark(6, 27.5, 2.6)}`)],
 ]) {
   for (const scale of [1, 2]) {
-    const image = new Resvg(source, { fitTo: { mode: 'width', value: 32 * scale } });
-    writeFileSync(join(cursors, `${name}@${scale}x.png`), image.render().asPng());
+    png(source, 32 * scale, `${name}@${scale}x.png`, cursors);
   }
 }
 console.log('Wrote public/cursors: arrow and arrow-press, at 1x and 2x');

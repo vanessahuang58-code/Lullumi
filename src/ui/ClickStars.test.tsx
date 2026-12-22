@@ -18,7 +18,7 @@ describe('ClickStars', () => {
 
     // Fast clicking stops adding once enough are in the air.
     for (let i = 0; i < 30; i++) fireEvent.click(document.body, { detail: 1 });
-    expect(sky.childElementCount).toBeLessThan(70);
+    expect(sky.childElementCount).toBe(55);
 
     unmount();
     expect(screen.queryByTestId('click-stars')).toBeNull();

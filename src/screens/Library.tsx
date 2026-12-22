@@ -1,5 +1,5 @@
 import { a11yState, Button, Heading, Inline, Stack, Text } from '@reactive/silk-native';
-import { Link, Stack as Screen, useLocalSearchParams, useRouter } from 'expo-router';
+import { Stack as Screen, useLocalSearchParams, useRouter } from 'expo-router';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
 import {
@@ -15,6 +15,7 @@ import {
 import { StoryCard } from '@/stories/StoryCard';
 import { Glass } from '@/ui/Glass';
 import { SkyPage } from '@/ui/Page';
+import { PageTitle } from '@/ui/PageTitle';
 import { useHydrated } from '@/ui/useHydrated';
 
 type Shelf = Mood | 'all';
@@ -40,16 +41,7 @@ export function Library() {
       <Screen.Screen options={{ title: 'My story library' }} />
       <Glass>
         <Stack gap="5">
-          <Inline gap="2" align="center" wrap="nowrap">
-            <Link href="/" asChild>
-              <Button variant="ghost" tone="neutral" size="lg" accessibilityLabel="Back home">
-                ←
-              </Button>
-            </Link>
-            <Heading level="1" size="lg" style={styles.shrink}>
-              My story library
-            </Heading>
-          </Inline>
+          <PageTitle>My story library</PageTitle>
 
           <Inline
             gap="2"
@@ -109,7 +101,6 @@ export function Library() {
 }
 
 const styles = StyleSheet.create({
-  shrink: { flexShrink: 1 },
   row: { gap: 16, paddingBottom: 4 },
   book: { width: 150 },
 });

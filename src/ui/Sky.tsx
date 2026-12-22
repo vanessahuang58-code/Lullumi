@@ -9,21 +9,25 @@ import { brand } from '@/theme/palette';
 
 import { useHydrated } from './useHydrated';
 
-/** How long the galaxy takes to turn into day, and day to turn back. */
-const dawnSeconds = 5 * 60;
+/** Seconds each sky stays before it starts to change. */
+const holdSeconds = 60;
 
-/** Sunrise colors come up over the galaxy in the first half, then stay under the day's. */
-const sunriseComes = css.keyframes({
-  '0%': { opacity: 0 },
-  '50%': { opacity: 1 },
-  '100%': { opacity: 1 },
-});
+/** Seconds one sky takes to turn into the next: too slow to see happening. */
+const fadeSeconds = 270;
 
-const dayComes = css.keyframes({
-  '0%': { opacity: 0 },
-  '50%': { opacity: 0 },
-  '100%': { opacity: 1 },
-});
+/** Galaxy, sunrise and day each hold, with a fade between them. */
+const dawnSeconds = 3 * holdSeconds + 2 * fadeSeconds;
+
+const at = (seconds: number) => `${(seconds / dawnSeconds) * 100}%` as const;
+
+/** A painting that fades in over the ones below it, starting at `start`, and stays. */
+const comesUp = (start: number) =>
+  css.keyframes({
+    '0%': { opacity: 0 },
+    [at(start)]: { opacity: 0 },
+    [at(start + fadeSeconds)]: { opacity: 1 },
+    '100%': { opacity: 1 },
+  });
 
 /**
  * The painted galaxy behind the pages, which slowly turns to sunrise, then to
@@ -79,10 +83,10 @@ const dawn = css.create({
     animationDuration: `${dawnSeconds}s`,
     animationIterationCount: 'infinite',
     animationDirection: 'alternate',
-    // One tiny step a second (each half has its own steps): too small to see, and the
-    // screen redraws once a second instead of sixty times.
-    animationTimingFunction: steps(dawnSeconds / 2),
+    // Each fade moves one tiny step a second, under half a percent: too small to see, and
+    // the screen redraws once a second instead of sixty times.
+    animationTimingFunction: steps(fadeSeconds),
   },
-  sunrise: { animationName: sunriseComes },
-  day: { animationName: dayComes },
+  sunrise: { animationName: comesUp(holdSeconds) },
+  day: { animationName: comesUp(2 * holdSeconds + fadeSeconds) },
 });

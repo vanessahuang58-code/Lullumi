@@ -1,5 +1,5 @@
-import { describe, expect, it } from '@jest/globals';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { afterEach, describe, expect, it, jest } from '@jest/globals';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 
 import { ThemeRoot } from '@/theme/ThemeRoot';
 
@@ -13,7 +13,28 @@ function renderSlides() {
   );
 }
 
+const loaded = () =>
+  slides.filter(({ label }) => screen.queryByRole('img', { name: label, hidden: true })).length;
+const wait = (ms: number) => act(() => jest.advanceTimersByTime(ms));
+
 describe('HomeSlides', () => {
+  afterEach(() => {
+    jest.useRealTimers();
+  });
+
+  it('moves on by itself, loading each picture one turn early, and holds while paused', () => {
+    jest.useFakeTimers();
+    renderSlides();
+    expect(loaded()).toBe(2);
+    wait(6000);
+    expect(loaded()).toBe(3);
+    fireEvent.click(screen.getByRole('button', { name: 'Pause the pictures' }));
+    wait(30_000);
+    expect(loaded()).toBe(3);
+    fireEvent.click(screen.getByRole('button', { name: 'Next picture' }));
+    expect(loaded()).toBe(4);
+  });
+
   it('has eight different pictures and opens on the first', () => {
     expect(new Set(slides.map((slide) => slide.label)).size).toBe(8);
     renderSlides();
