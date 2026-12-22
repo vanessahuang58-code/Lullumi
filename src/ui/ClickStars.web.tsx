@@ -7,7 +7,12 @@ import { brand } from '@/theme/palette';
 const maxPieces = 55;
 
 const starsPerClick = 9;
-const piecesPerClick = starsPerClick + 2;
+/** The slants each click's meteors streak away at, in degrees, one meteor each. */
+const meteorAngles = [
+  [20, 50],
+  [130, 160],
+] as const;
+const piecesPerClick = starsPerClick + meteorAngles.length;
 
 const between = (low: number, high: number) => low + Math.random() * (high - low);
 
@@ -65,7 +70,8 @@ export function ClickStars() {
           between(950, 1400),
         );
       }
-      for (const angle of [between(20, 50), between(130, 160)]) {
+      for (const [low, high] of meteorAngles) {
+        const angle = between(low, high);
         const meteor = document.createElement('i');
         meteor.style.cssText =
           `position:absolute;left:${x}px;top:${y}px;width:26px;height:2px;border-radius:2px;transform-origin:0 50%;` +

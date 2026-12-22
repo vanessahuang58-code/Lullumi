@@ -9,13 +9,13 @@ import { brand } from '@/theme/palette';
 
 import { useHydrated } from './useHydrated';
 
-/** Seconds each sky stays before it starts to change. */
+/** Seconds each sky stays before it starts to change (twice that at the ends, where it turns back). */
 const holdSeconds = 60;
 
 /** Seconds one sky takes to turn into the next: too slow to see happening. */
 const fadeSeconds = 270;
 
-/** Galaxy, sunrise and day each hold, with a fade between them. */
+/** Seconds from galaxy to day: three holds with a fade between each. */
 const dawnSeconds = 3 * holdSeconds + 2 * fadeSeconds;
 
 const at = (seconds: number) => `${(seconds / dawnSeconds) * 100}%` as const;
