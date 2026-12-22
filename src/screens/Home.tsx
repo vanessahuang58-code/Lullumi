@@ -10,7 +10,8 @@ import { getSafetyLog, needsGrownUp } from '@/safety/safetyNotes';
 import { Bookshelf } from '@/stories/Bookshelf';
 import { moodList, moods, stories, type Mood } from '@/stories/catalog';
 import { brand } from '@/theme/palette';
-import { Page } from '@/ui/Page';
+import { Glass } from '@/ui/Glass';
+import { SkyPage } from '@/ui/Page';
 import { useHydrated } from '@/ui/useHydrated';
 
 /** At most this many books show on the home page; "See all" opens the rest. */
@@ -21,7 +22,7 @@ export function Home() {
   const [mood, setMood] = useState<Mood>();
 
   return (
-    <Page>
+    <SkyPage>
       <Stack gap="6">
         <View style={styles.hero}>
           <Image
@@ -54,69 +55,73 @@ export function Home() {
           </Link>
         </Inline>
 
-        <Stack gap="3">
-          <Heading level="2" size="md">
-            What time is it?
-          </Heading>
-          <Inline
-            gap="3"
-            wrap="wrap"
-            accessibilityRole="radiogroup"
-            accessibilityLabel="Story vibe"
-          >
-            {moodList.map((kind) => {
-              const selected = kind === mood;
-              return (
-                <Card
-                  key={kind}
-                  interactive="true"
-                  padding="4"
-                  radius="lg"
-                  accessibilityRole="radio"
-                  {...a11yState({ checked: selected })}
-                  onPress={() => setMood(kind)}
-                  style={[styles.vibe, selected && styles.picked]}
-                >
-                  <Inline gap="3" align="center" wrap="nowrap">
-                    <Text role="body" style={styles.vibeIcon} accessible={false}>
-                      {moods[kind].icon}
-                    </Text>
-                    <Stack gap="1" style={styles.shrink}>
-                      <Heading level="3" size="sm">
-                        {moods[kind].vibe}
-                      </Heading>
-                      <Text role="bodySm" tone="secondary">
-                        {moods[kind].feel}
-                      </Text>
-                    </Stack>
-                  </Inline>
-                </Card>
-              );
-            })}
-          </Inline>
-        </Stack>
-
-        {mood && (
-          <Stack gap="3">
-            <Inline justify="between" align="center">
+        <Glass>
+          <Stack gap="6">
+            <Stack gap="3">
               <Heading level="2" size="md">
-                {moods[mood].icon} {moods[mood].vibe}
+                What time is it?
               </Heading>
-              <Link href={{ pathname: '/library', params: { mood } }} asChild>
-                <Button variant="ghost" tone="accent" size="sm">
-                  See all
-                </Button>
-              </Link>
-            </Inline>
-            <Bookshelf stories={stories.filter((s) => s.mood === mood).slice(0, shelfPeek)} />
-          </Stack>
-        )}
+              <Inline
+                gap="3"
+                wrap="wrap"
+                accessibilityRole="radiogroup"
+                accessibilityLabel="Story vibe"
+              >
+                {moodList.map((kind) => {
+                  const selected = kind === mood;
+                  return (
+                    <Card
+                      key={kind}
+                      interactive="true"
+                      padding="4"
+                      radius="lg"
+                      accessibilityRole="radio"
+                      {...a11yState({ checked: selected })}
+                      onPress={() => setMood(kind)}
+                      style={[styles.vibe, selected && styles.picked]}
+                    >
+                      <Inline gap="3" align="center" wrap="nowrap">
+                        <Text role="body" style={styles.vibeIcon} accessible={false}>
+                          {moods[kind].icon}
+                        </Text>
+                        <Stack gap="1" style={styles.shrink}>
+                          <Heading level="3" size="sm">
+                            {moods[kind].vibe}
+                          </Heading>
+                          <Text role="bodySm" tone="secondary">
+                            {moods[kind].feel}
+                          </Text>
+                        </Stack>
+                      </Inline>
+                    </Card>
+                  );
+                })}
+              </Inline>
+            </Stack>
 
-        <Inline justify="center">
-          <GrownUpsLink />
-        </Inline>
+            {mood && (
+              <Stack gap="3">
+                <Inline justify="between" align="center">
+                  <Heading level="2" size="md">
+                    {moods[mood].icon} {moods[mood].vibe}
+                  </Heading>
+                  <Link href={{ pathname: '/library', params: { mood } }} asChild>
+                    <Button variant="ghost" tone="accent" size="sm">
+                      See all
+                    </Button>
+                  </Link>
+                </Inline>
+                <Bookshelf stories={stories.filter((s) => s.mood === mood).slice(0, shelfPeek)} />
+              </Stack>
+            )}
+
+            <Inline justify="center">
+              <GrownUpsLink />
+            </Inline>
+          </Stack>
+        </Glass>
       </Stack>
-    </Page>
+    </SkyPage>
   );
 }
 
@@ -155,7 +160,14 @@ function GrownUpsButton({ alert = false }: { readonly alert?: boolean }) {
 }
 
 const styles = StyleSheet.create({
-  hero: { width: '100%', maxWidth: 620, alignSelf: 'center', borderRadius: 28, overflow: 'hidden' },
+  hero: {
+    width: '100%',
+    maxWidth: 620,
+    alignSelf: 'center',
+    borderRadius: 28,
+    overflow: 'hidden',
+    boxShadow: `0 0 0 1px ${brand.glassEdge}, 0 16px 56px ${brand.violetGlow}`,
+  },
   // The picture is 1228 × 1281.
   heroArt: { width: '100%', aspectRatio: 1228 / 1281 },
   srOnly: {
