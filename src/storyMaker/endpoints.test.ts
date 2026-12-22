@@ -1,8 +1,8 @@
-import { describe, expect, it, jest } from '@jest/globals';
+import { beforeEach, describe, expect, it, jest } from '@jest/globals';
 
-import { loadSaved } from '@/storage/device';
+import { forget, loadSaved, save } from '@/storage/device';
 
-import { getMadeStory, keptStories, makeStory, storyMaker } from './endpoints';
+import { getMadeStories, getMadeStory, keptStories, makeStory, storyMaker } from './endpoints';
 import type { MadeStory, Notebook } from './types';
 
 const input = { idea: '', mood: 'daytime', grade: 'K' } as const;
@@ -19,11 +19,14 @@ function madeWith(title: string, n: number): MadeStory {
 }
 
 describe('makeStory', () => {
+  // These make many stories, so without a daily limit unless a test sets one.
+  beforeEach(() => save('story-limit', { perDay: null, day: '', made: 0 }));
+
   it('never shows a story with a blocked word: it asks again, then gives up', async () => {
     const make = jest.spyOn(storyMaker, 'make');
     make.mockResolvedValueOnce(madeWith('The gun', 1));
     make.mockResolvedValueOnce(madeWith('The kite', 2));
-    const kept = await makeStory(input);
+    const { made: kept } = await makeStory(input);
     expect(kept.story).toMatchObject({ title: 'The kite', id: kept.id });
     await expect(getMadeStory({ id: kept.id })).resolves.toMatchObject({
       story: kept.story,
@@ -48,11 +51,35 @@ describe('makeStory', () => {
     const make = jest.spyOn(storyMaker, 'make');
     make.mockImplementation(async () => madeWith('The kite', 1));
     const ids: string[] = [];
-    for (let i = 0; i < keptStories + 2; i++) ids.push((await makeStory(input)).id);
+    for (let i = 0; i < keptStories + 2; i++) ids.push((await makeStory(input)).made.id);
     await expect(getMadeStory({ id: ids[0]! })).rejects.toMatchObject({ status: 404 });
     await expect(getMadeStory({ id: ids[1]! })).rejects.toMatchObject({ status: 404 });
     await expect(getMadeStory({ id: ids[2]! })).resolves.toMatchObject({ id: ids[2] });
     await expect(getMadeStory({ id: ids.at(-1)! })).resolves.toMatchObject({ id: ids.at(-1) });
+    const shelf = await getMadeStories();
+    expect(shelf.map(({ id }) => id)).toEqual(ids.slice(2).reverse());
     make.mockRestore();
+  });
+
+  it('makes three a day, counting only stories that worked, and more the next day', async () => {
+    forget('story-limit');
+    const make = jest.spyOn(storyMaker, 'make');
+    jest.useFakeTimers({ now: new Date(2026, 11, 24, 20) });
+    try {
+      make.mockRejectedValueOnce(new Error('no pages'));
+      await expect(makeStory(input)).rejects.toThrow('no pages');
+      make.mockImplementation(async () => madeWith('The kite', 1));
+      for (let i = 1; i <= 3; i++) {
+        expect((await makeStory(input)).limit).toMatchObject({ perDay: 3, made: i });
+      }
+      await expect(makeStory(input)).rejects.toThrow('All of today’s');
+      expect(make).toHaveBeenCalledTimes(4);
+
+      jest.setSystemTime(new Date(2026, 11, 25, 7));
+      expect((await makeStory(input)).limit).toMatchObject({ day: '2026-12-25', made: 1 });
+    } finally {
+      jest.useRealTimers();
+      make.mockRestore();
+    }
   });
 });
