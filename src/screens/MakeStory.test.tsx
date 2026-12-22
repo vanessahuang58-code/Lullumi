@@ -95,7 +95,7 @@ describe('MakeStory safety', () => {
 describe('MakeStory daily limit', () => {
   const made = (n: number) => save('story-limit', { perDay: 3, day: dayOf(new Date()), made: n });
 
-  it('opens the last story of the day, then rests until tomorrow', async () => {
+  it('opens the last story of the day and counts it', async () => {
     made(2);
     mockPush.mockClear();
     const make = jest.spyOn(storyMaker, 'make').mockResolvedValue({
@@ -110,6 +110,14 @@ describe('MakeStory daily limit', () => {
     await waitFor(() => expect(mockPush).toHaveBeenCalledTimes(1));
     make.mockRestore();
     expect(loadSaved('story-limit')).toMatchObject({ made: 3 });
+  });
+
+  it('rests until tomorrow when another tab made the last story', async () => {
+    made(2);
+    await renderForm();
+    made(3);
+    fireEvent.click(screen.getByRole('button', { name: /Make my story/ }));
+    expect(await screen.findByTestId('all-made')).toBeTruthy();
   });
 
   it('shows no form once the day’s stories are made', async () => {

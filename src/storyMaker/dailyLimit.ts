@@ -66,22 +66,32 @@ export function dayOf(time: Date): string {
 
 const today = () => dayOf(new Date());
 
+/** Stories made on the day `on`: the saved count is of one day only. */
+const madeOn = ({ day, made }: DailyLimitValues, on: string) => (day === on ? made : 0);
+
 /** New stories left on the day `on`: Infinity without a limit. */
-export function storiesLeft({ perDay, day, made }: DailyLimitValues, on: string): number {
-  if (perDay === null) return Infinity;
-  return Math.max(0, perDay - (day === on ? made : 0));
+export function storiesLeft(limit: DailyLimitValues, on: string): number {
+  return limit.perDay === null ? Infinity : Math.max(0, limit.perDay - madeOn(limit, on));
 }
 
-/** Whether another story may be made now, by what is saved (another tab may have made some). */
-export function mayMakeStory(): boolean {
-  return storiesLeft(savedLimit(), today()) > 0;
-}
-
-/** Counts a story made now. */
-export function countStory() {
+/** Adds `change` to the count of stories made today. */
+function countToday(change: 1 | -1) {
   const limit = savedLimit();
   const day = today();
-  return saveLimit({ ...limit, day, made: (limit.day === day ? limit.made : 0) + 1 });
+  return saveLimit({ ...limit, day, made: Math.max(0, madeOn(limit, day) + change) });
+}
+
+/**
+ * Takes one of today's new stories, before the slow work of making it, so two
+ * tabs can't both take the last one. Undefined when none are left.
+ */
+export function takeStory() {
+  return storiesLeft(savedLimit(), today()) > 0 ? countToday(1) : undefined;
+}
+
+/** Gives back a story that couldn't be made. */
+export function giveBackStory(): void {
+  countToday(-1);
 }
 
 /** How often an open page checks whether a new day has begun. */

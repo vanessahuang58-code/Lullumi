@@ -1,11 +1,11 @@
-import { Collection, Endpoint, Entity } from '@data-client/endpoint';
+import { Collection, Endpoint, Entity, Invalidate } from '@data-client/endpoint';
 
 import type { StarterStory } from '@/stories/starter/types';
 import { bookmarkName } from '@/reader/settings';
 import { findWorry } from '@/safety/worry';
 import { forget, loadSaved, save } from '@/storage/device';
 
-import { countStory, DailyLimit, mayMakeStory } from './dailyLimit';
+import { DailyLimit, giveBackStory, takeStory } from './dailyLimit';
 import type { Habitat } from './ingredients';
 import { blockedIn } from './storyText';
 import {
@@ -75,14 +75,16 @@ function savedStory(id: string): SavedStory | undefined {
   return saved?.story ? saved : undefined;
 }
 
-/** Adds a story to the device's list, letting go of the oldest past `keptStories`. */
-function keepStory(id: string): void {
+/** Adds a story to the device's list, letting go of the oldest past `keptStories`; returns those. */
+function keepStory(id: string): readonly string[] {
   const ids = [id, ...savedIds()];
-  for (const old of ids.slice(keptStories)) {
+  const gone = ids.slice(keptStories);
+  for (const old of gone) {
     forget(storyName(old));
     forget(bookmarkName(old));
   }
   save(storyListName, ids.slice(0, keptStories));
+  return gone;
 }
 
 /** Every story made on this device, newest first. */
@@ -111,8 +113,12 @@ export type MakeStoryInput = Omit<StoryRequest, 'notebook'>;
  */
 export const makeStory = new Endpoint(
   async (input: MakeStoryInput) => {
-    if (!mayMakeStory()) throw new Error('All of today’s new stories are made');
-    const made = await makeSafely(input);
+    const limit = takeStory();
+    if (!limit) throw new Error('All of today’s new stories are made');
+    const made = await makeSafely(input).catch((error: unknown) => {
+      giveBackStory();
+      throw error;
+    });
     // Read the notebook again: another story may have been made meanwhile.
     save(notebookName, writeInNotebook(savedNotebook(), made.entry));
     const id = newStoryId();
@@ -123,12 +129,16 @@ export const makeStory = new Endpoint(
       heard: made.heard,
       place: made.place,
     };
-    keepStory(values.id);
+    const gone = keepStory(values.id).map((old) => ({ id: old }));
     save(storyName(values.id), values);
-    return { made: values, limit: countStory() };
+    return { made: values, limit, gone };
   },
   {
-    schema: { made: getMadeStories.schema.unshift, limit: DailyLimit },
+    schema: {
+      made: getMadeStories.schema.unshift,
+      limit: DailyLimit,
+      gone: [new Invalidate(MadeStory)],
+    },
     name: 'makeStory',
     sideEffect: true,
   },

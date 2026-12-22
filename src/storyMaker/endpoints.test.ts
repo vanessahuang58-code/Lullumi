@@ -1,7 +1,11 @@
+import { useSuspense } from '@data-client/react';
+import { renderDataHook } from '@data-client/test';
 import { beforeEach, describe, expect, it, jest } from '@jest/globals';
+import { act, waitFor } from '@testing-library/react';
 
 import { forget, loadSaved, save } from '@/storage/device';
 
+import { setPerDay } from './dailyLimit';
 import { getMadeStories, getMadeStory, keptStories, makeStory, storyMaker } from './endpoints';
 import type { MadeStory, Notebook } from './types';
 
@@ -58,6 +62,34 @@ describe('makeStory', () => {
     await expect(getMadeStory({ id: ids.at(-1)! })).resolves.toMatchObject({ id: ids.at(-1) });
     const shelf = await getMadeStories();
     expect(shelf.map(({ id }) => id)).toEqual(ids.slice(2).reverse());
+    make.mockRestore();
+  });
+
+  it('drops the oldest from an open shelf when a new one takes its place', async () => {
+    const make = jest.spyOn(storyMaker, 'make');
+    make.mockImplementation(async () => madeWith('The kite', 1));
+    forget('made-stories');
+    for (let i = 0; i < keptStories; i++) await makeStory(input);
+    const { result, controller } = renderDataHook(() => useSuspense(getMadeStories));
+    await waitFor(() => expect(result.current).toHaveLength(keptStories));
+    const oldest = result.current.at(-1)!.id;
+    let newest = '';
+    await act(async () => {
+      newest = (await controller.fetch(makeStory, input)).made.id;
+    });
+    expect(result.current).toHaveLength(keptStories);
+    expect(result.current[0]!.id).toBe(newest);
+    expect(result.current.map(({ id }) => id)).not.toContain(oldest);
+    make.mockRestore();
+  });
+
+  it('gives the last story of the day to only one of two tabs', async () => {
+    forget('story-limit');
+    await setPerDay({ perDay: 1 });
+    const make = jest.spyOn(storyMaker, 'make');
+    make.mockImplementation(async () => madeWith('The kite', 1));
+    const tries = await Promise.allSettled([makeStory(input), makeStory(input)]);
+    expect(tries.map(({ status }) => status)).toEqual(['fulfilled', 'rejected']);
     make.mockRestore();
   });
 
