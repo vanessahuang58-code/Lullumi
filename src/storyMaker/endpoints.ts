@@ -1,10 +1,11 @@
-import { Endpoint, Entity } from '@data-client/endpoint';
+import { Collection, Endpoint, Entity, Invalidate } from '@data-client/endpoint';
 
 import type { StarterStory } from '@/stories/starter/types';
 import { bookmarkName } from '@/reader/settings';
 import { findWorry } from '@/safety/worry';
 import { forget, loadSaved, save } from '@/storage/device';
 
+import { countStory, DailyLimit, storyIsLeft } from './dailyLimit';
 import type { Habitat } from './ingredients';
 import { blockedIn } from './storyText';
 import {
@@ -55,22 +56,43 @@ const storyName = (id: string) => `made-story:${id}`;
 /** The made stories this device keeps, newest first. */
 const storyListName = 'made-stories';
 /**
- * How many made stories a device keeps (about 20 KB each), so browser storage
- * never fills up and the freshness notebook can always be saved. Older ones
+ * How many made stories a device keeps (about 20 KB each): a month at the
+ * usual three a day. Capped so browser storage never fills up and the freshness notebook can always be saved. Older ones
  * are let go of to make room.
  */
-export const keptStories = 50;
+export const keptStories = 90;
 
-/** Adds a story to the device's list, letting go of the oldest past `keptStories`. */
-function keepStory(id: string): void {
+function savedIds(): readonly string[] {
   const saved = loadSaved<string[]>(storyListName);
-  const ids = [id, ...(Array.isArray(saved) ? saved : [])];
-  for (const old of ids.slice(keptStories)) {
+  return Array.isArray(saved) ? saved : [];
+}
+
+type SavedStory = Pick<MadeStory, 'id' | 'story' | 'kind' | 'heard' | 'place'>;
+
+/** A saved story, or undefined when it is gone or can't be read. */
+function savedStory(id: string): SavedStory | undefined {
+  const saved = loadSaved<SavedStory>(storyName(id));
+  return saved?.story ? saved : undefined;
+}
+
+/** Adds a story to the device's list, letting go of the oldest past `keptStories`; returns those. */
+function keepStory(id: string): readonly string[] {
+  const ids = [id, ...savedIds()];
+  const gone = ids.slice(keptStories);
+  for (const old of gone) {
     forget(storyName(old));
     forget(bookmarkName(old));
   }
   save(storyListName, ids.slice(0, keptStories));
+  return gone;
 }
+
+/** Every story made on this device, newest first. */
+export const getMadeStories = new Endpoint(
+  async () => savedIds().flatMap((id) => savedStory(id) ?? []),
+  { schema: new Collection([MadeStory]), name: 'getMadeStories' },
+);
+
 /** The child's freshness notebook. One child per device for now. */
 const notebookName = 'story-notebook';
 
@@ -84,13 +106,21 @@ function savedNotebook(): Notebook {
 /** What the screen asks for; the notebook is added here. */
 export type MakeStoryInput = Omit<StoryRequest, 'notebook'>;
 
+class AllMadeTodayError extends Error {
+  override message = 'All of today’s new stories are made';
+}
+
 /**
  * Makes a new story from the family's idea, writes what it used in the
- * child's notebook, and saves the story so it can be opened again.
+ * child's notebook, counts it toward the day's limit, and saves the story on
+ * the shelf. Rejects once the day's new stories are all made.
  */
 export const makeStory = new Endpoint(
   async (input: MakeStoryInput) => {
+    if (!storyIsLeft()) throw new AllMadeTodayError();
     const made = await makeSafely(input);
+    // Again, now that nothing below waits: another tab may have made the last one meanwhile.
+    if (!storyIsLeft()) throw new AllMadeTodayError();
     // Read the notebook again: another story may have been made meanwhile.
     save(notebookName, writeInNotebook(savedNotebook(), made.entry));
     const id = newStoryId();
@@ -101,11 +131,20 @@ export const makeStory = new Endpoint(
       heard: made.heard,
       place: made.place,
     };
-    keepStory(values.id);
+    const gone = keepStory(values.id).map((old) => ({ id: old }));
     save(storyName(values.id), values);
-    return values;
+    const limit = countStory();
+    return { made: values, limit, gone };
   },
-  { schema: MadeStory, name: 'makeStory', sideEffect: true },
+  {
+    schema: {
+      made: getMadeStories.schema.unshift,
+      limit: DailyLimit,
+      gone: [new Invalidate(MadeStory)],
+    },
+    name: 'makeStory',
+    sideEffect: true,
+  },
 );
 
 /** A name for a new story: the time it was made, plus random letters so two made at once differ. */
@@ -133,10 +172,8 @@ async function makeSafely(input: MakeStoryInput): Promise<MadeStoryValues> {
 /** A story made earlier on this device. */
 export const getMadeStory = new Endpoint(
   async ({ id }: { id: string }) => {
-    const saved = loadSaved<Pick<MadeStory, 'id' | 'story' | 'kind' | 'heard' | 'place'>>(
-      storyName(id),
-    );
-    if (!saved?.story) throw Object.assign(new Error('No such story'), { status: 404 });
+    const saved = savedStory(id);
+    if (!saved) throw Object.assign(new Error('No such story'), { status: 404 });
     return saved;
   },
   { schema: MadeStory, name: 'getMadeStory' },

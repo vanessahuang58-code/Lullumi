@@ -2,7 +2,7 @@ import { describe, expect, it } from '@jest/globals';
 
 import type { Habitat } from './ingredients';
 import { madePictures } from './madePictures';
-import { pictureFor } from './pictures';
+import { pictureFor, pictureOf } from './pictures';
 
 describe('made-story pictures', () => {
   it("show the story's kind of place, by day or night", () => {
@@ -14,5 +14,11 @@ describe('made-story pictures', () => {
     expect(pictureFor(undefined, 'day')).toBe(madePictures['anywhere-day']);
     // A saved story is read back unchecked, so it can hold a place we don't know.
     expect(pictureFor('volcano' as Habitat, 'night')).toBe(madePictures['anywhere-night']);
+  });
+
+  it('are at night for a bedtime story', () => {
+    const story = (mood: string) => ({ place: 'ocean', story: { mood } }) as never;
+    expect(pictureOf(story('bedtime'))).toBe(madePictures['ocean-night']);
+    expect(pictureOf(story('daytime'))).toBe(madePictures['ocean-day']);
   });
 });
