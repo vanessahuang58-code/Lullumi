@@ -19,6 +19,7 @@ import { StyleSheet } from 'react-native';
 import { tellAGrownUp, TuckedAway } from '@/safety/KindNotes';
 import { useKindWords } from '@/safety/useKindWords';
 import { storyPages, storyVersion, stretchAvailable, withName } from '@/stories/starter/reading';
+import { choiceArt } from '@/stories/choiceArt';
 import { themes } from '@/theme/themes';
 import { Page } from '@/ui/Page';
 import { schoolGradeLabels, schoolGrades, wordStretches, wordStretchLabels } from '@/words/grades';
@@ -155,7 +156,11 @@ function BookFlow({ book, night }: { readonly book: Book; readonly night: boolea
         return (
           <Question
             ask={withName(moment.ask, name)}
-            answers={moment.options.map((o) => ({ ...o, label: withName(o.label, name) }))}
+            answers={moment.options.map((o, i) => ({
+              ...o,
+              label: withName(o.label, name),
+              picture: choiceArt[story.id]?.[step.choice]?.[i],
+            }))}
             picked={progress.picks[step.choice] ?? -1}
             onPick={(option) => pick(step.choice, option, at)}
             picture={book.pictures[moment.afterPage - 1]!}

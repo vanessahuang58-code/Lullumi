@@ -6,6 +6,7 @@ import {
   Text,
   useReducedMotion,
 } from '@reactive/silk-native';
+import { Image } from 'expo-image';
 import { StyleSheet, View } from 'react-native';
 import Animated, { css } from 'react-native-reanimated';
 
@@ -17,6 +18,8 @@ import { MovingPicture } from './MovingPicture';
 export interface Answer {
   readonly icon: string;
   readonly label: string;
+  /** A drawing of the child doing this answer; without one, the icon shows on a moon. */
+  readonly picture?: number | undefined;
 }
 
 /**
@@ -101,12 +104,30 @@ function AnswerCard({
       onPress={onPress}
       style={({ pressed, hovered }) => [
         styles.card,
-        { backgroundImage: sky },
+        answer.picture === undefined ? { backgroundImage: sky } : styles.drawn,
         picked && styles.picked,
         hovered && !picked && styles.hovered,
         pressed && styles.pressed,
       ]}
     >
+      {answer.picture === undefined ? null : (
+        <View style={styles.drawing}>
+          <Animated.View
+            style={[
+              StyleSheet.absoluteFill,
+              !still && motion.zoom,
+              !still && { animationDuration: `${6 * pace}s` },
+            ]}
+          >
+            <Image
+              source={answer.picture}
+              style={StyleSheet.absoluteFill}
+              contentFit="cover"
+              accessible={false}
+            />
+          </Animated.View>
+        </View>
+      )}
       {stars.map(({ left, top, size, delay }) => (
         <Animated.View
           key={`${left}-${top}`}
@@ -122,18 +143,24 @@ function AnswerCard({
           ]}
         />
       ))}
-      <Animated.View
-        style={[
-          styles.moon,
-          !still && motion.breathe,
-          !still && { animationDuration: `${4 * pace}s` },
-        ]}
+      {answer.picture === undefined ? (
+        <Animated.View
+          style={[
+            styles.moon,
+            !still && motion.breathe,
+            !still && { animationDuration: `${4 * pace}s` },
+          ]}
+        >
+          <Text accessible={false} style={styles.icon}>
+            {answer.icon}
+          </Text>
+        </Animated.View>
+      ) : null}
+      <Text
+        role="headingSm"
+        accessible={false}
+        style={[styles.label, answer.picture !== undefined && styles.caption]}
       >
-        <Text accessible={false} style={styles.icon}>
-          {answer.icon}
-        </Text>
-      </Animated.View>
-      <Text role="headingSm" accessible={false} style={styles.label}>
         {answer.label}
       </Text>
       {picked ? (
@@ -153,6 +180,12 @@ const breathe = css.keyframes({
   to: { transform: [{ scale: 1.05 }], boxShadow: `0 0 34px 12px ${brand.starGlow}` },
 });
 
+/** A drawn answer drifts a little closer and back, so the scene feels alive. */
+const zoom = css.keyframes({
+  from: { transform: [{ scale: 1.02 }] },
+  to: { transform: [{ scale: 1.08 }, { translateY: -4 }] },
+});
+
 /** A star on a card fading in and out. */
 const twinkle = css.keyframes({
   from: { opacity: 0.15 },
@@ -160,6 +193,13 @@ const twinkle = css.keyframes({
 });
 
 const motion = css.create({
+  zoom: {
+    animationName: zoom,
+    animationDuration: '6s',
+    animationIterationCount: 'infinite',
+    animationDirection: 'alternate',
+    animationTimingFunction: 'ease-in-out',
+  },
   breathe: {
     animationName: breathe,
     animationDuration: '4s',
@@ -181,7 +221,14 @@ const moonSize = 116;
 const styles = StyleSheet.create({
   moment: { width: '100%', maxWidth: 600, alignSelf: 'center' },
   center: { textAlign: 'center' },
-  cards: { flexDirection: 'row', gap: 14, alignItems: 'stretch' },
+  cards: {
+    flexDirection: 'row',
+    gap: 14,
+    alignItems: 'stretch',
+    width: '100%',
+    maxWidth: 460,
+    alignSelf: 'center',
+  },
   card: {
     flex: 1,
     minHeight: 232,
@@ -197,6 +244,18 @@ const styles = StyleSheet.create({
     boxShadow: '0 8px 20px rgba(11, 14, 54, 0.35)',
     transform: [{ scale: 1 }],
   },
+  /** A drawn card: the whole picture, shaped like a storybook page, then its words. */
+  drawn: {
+    minHeight: 0,
+    justifyContent: 'flex-start',
+    gap: 0,
+    paddingHorizontal: 0,
+    paddingVertical: 0,
+    backgroundImage: `linear-gradient(180deg, ${galaxy.indigo} 0%, ${galaxy.navy} 100%)`,
+  },
+  drawing: { width: '100%', aspectRatio: 3 / 4, overflow: 'hidden' },
+  /** The words on a dark band under a drawn card's picture. */
+  caption: { flexGrow: 1, alignSelf: 'stretch', paddingHorizontal: 8, paddingVertical: 12 },
   hovered: { borderColor: 'rgba(236, 179, 125, 0.75)' },
   picked: {
     borderColor: galaxy.gold,
