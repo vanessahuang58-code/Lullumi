@@ -72,3 +72,32 @@ png(icon, 1024, 'icon.png');
 png(logo, 196, 'favicon.png');
 png(splash, 512, 'splash.png');
 console.log('Wrote assets/brand: logo.svg, icon.png, favicon.png, splash.png');
+
+/**
+ * The website's mouse arrow: puffy gold with a dark outline, so it shows on
+ * any sky. Its tip is at (3, 3) of 32, which src/theme/cursor.ts repeats.
+ */
+const arrow = (extra = '') => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <defs><linearGradient id="gold" x1="0" y1="0" x2="0.7" y2="1">
+    <stop offset="0" stop-color="#ffe9a8"/><stop offset="0.45" stop-color="${c.honey}"/><stop offset="1" stop-color="#e08a2c"/>
+  </linearGradient></defs>
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <path d="M4.5 4.5 L9 22.5 L13 17.2 L18.6 23.4 L22.4 19.8 L16.6 13.8 L22.4 10.4 Z" fill="${c.night}" stroke="${c.night}" stroke-width="5"/>
+    <path d="M4.5 4.5 L9 22.5 L13 17.2 L18.6 23.4 L22.4 19.8 L16.6 13.8 L22.4 10.4 Z" fill="url(#gold)" stroke="url(#gold)" stroke-width="2.2"/>
+    <path d="M6.2 7 L8.6 16.4" stroke="${c.moonlight}" stroke-width="1.5" fill="none" opacity="0.9"/>
+  </g>${extra}</svg>`;
+/** Over something to press, stars light up beside the arrow. */
+const spark = (x, y, r) =>
+  `<g stroke="${c.night}" stroke-width="1.6" paint-order="stroke">${star(x, y, r, c.moonlight)}</g>`;
+const cursors = join(root, 'public/cursors');
+mkdirSync(cursors, { recursive: true });
+for (const [name, source] of [
+  ['arrow', arrow()],
+  ['arrow-press', arrow(`${spark(25.5, 5.5, 3.6)}${spark(6, 27.5, 2.6)}`)],
+]) {
+  for (const scale of [1, 2]) {
+    const image = new Resvg(source, { fitTo: { mode: 'width', value: 32 * scale } });
+    writeFileSync(join(cursors, `${name}@${scale}x.png`), image.render().asPng());
+  }
+}
+console.log('Wrote public/cursors: arrow and arrow-press, at 1x and 2x');

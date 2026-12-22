@@ -1,6 +1,7 @@
 import { ScrollViewStyleReset, useServerDocumentContext } from 'expo-router/html';
 import type { PropsWithChildren } from 'react';
 
+import { cursorCss } from '@/theme/cursor';
 import { webTheme } from '@/theme/web';
 
 const base = process.env.EXPO_BASE_URL ?? '';
@@ -43,7 +44,9 @@ export default function Root({ children }: PropsWithChildren) {
         />
         <link rel="preload" href={`${base}/fonts/Fredoka_700Bold.ttf`} as="font" crossOrigin="" />
         <ScrollViewStyleReset />
-        <style dangerouslySetInnerHTML={{ __html: webTheme.css + fontCss + pageCss }} />
+        <style
+          dangerouslySetInnerHTML={{ __html: webTheme.css + fontCss + pageCss + cursorCss(base) }}
+        />
         {headNodes}
       </head>
       <body {...bodyAttributes}>

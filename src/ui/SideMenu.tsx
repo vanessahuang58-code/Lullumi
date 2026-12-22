@@ -34,14 +34,14 @@ export function SideMenu() {
   }, [open]);
 
   return (
-    <View style={[StyleSheet.absoluteFill, styles.layer]}>
+    <View style={[StyleSheet.absoluteFill, styles.layer]} pointerEvents="box-none">
       {open ? (
         <Pressable
           style={StyleSheet.absoluteFill}
           onPress={close}
           // Closing has its own ✕ for keyboards and screen readers.
           accessible={false}
-          focusable={false}
+          tabIndex={-1}
           focusRing={false}
           testID="menu-outside"
         />
@@ -82,13 +82,14 @@ export function SideMenu() {
         >
           <Surface elevation="flat" radius="none" style={styles.surface}>
             <Stack gap="2">
-              <View style={styles.end}>
+              <View>
                 <Button
                   variant="ghost"
                   tone="neutral"
                   size="sm"
                   accessibilityLabel="Close the menu"
-                  focusable={open}
+                  style={styles.close}
+                  tabIndex={open ? 0 : -1}
                   onPress={close}
                 >
                   ✕
@@ -100,7 +101,7 @@ export function SideMenu() {
                     variant={href === here ? 'soft' : 'ghost'}
                     tone={href === here ? 'accent' : 'neutral'}
                     size="lg"
-                    focusable={open}
+                    tabIndex={open ? 0 : -1}
                     onPress={close}
                     style={styles.tab}
                   >
@@ -117,8 +118,8 @@ export function SideMenu() {
 }
 
 const styles = StyleSheet.create({
-  // Clips the shut panel, and lets touches through to the page.
-  layer: { overflow: 'hidden', pointerEvents: 'box-none' },
+  // Clips the shut panel.
+  layer: { overflow: 'hidden' },
   // As wide as the page's own margin, so it never covers the page's words.
   edge: { position: 'absolute', left: 0, top: 0, bottom: 0, width: 16, justifyContent: 'center' },
   handle: {
@@ -142,6 +143,6 @@ const styles = StyleSheet.create({
     borderColor: brand.glassEdge,
     boxShadow: `0 0 48px ${brand.violetGlow}`,
   },
-  end: { alignItems: 'flex-end' },
+  close: { alignSelf: 'flex-end' },
   tab: { justifyContent: 'flex-start' },
 });

@@ -1,11 +1,9 @@
 import { a11yState, Button, Card, Heading, Inline, Stack, Text } from '@reactive/silk-native';
-import { Image } from 'expo-image';
 import { useSuspense } from '@data-client/react';
 import { Link } from 'expo-router';
 import { Suspense, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
-import hero from '@/assets/brand/home/hero.webp';
 import { getSafetyLog, needsGrownUp } from '@/safety/safetyNotes';
 import { Bookshelf } from '@/stories/Bookshelf';
 import { moodList, moods, stories, type Mood } from '@/stories/catalog';
@@ -13,6 +11,8 @@ import { brand } from '@/theme/palette';
 import { Glass } from '@/ui/Glass';
 import { SkyPage } from '@/ui/Page';
 import { useHydrated } from '@/ui/useHydrated';
+
+import { HomeSlides } from './HomeSlides';
 
 /** At most this many books show on the home page; "See all" opens the rest. */
 const shelfPeek = 8;
@@ -24,14 +24,9 @@ export function Home() {
   return (
     <SkyPage>
       <Stack gap="6">
-        <View style={styles.hero}>
-          <Image
-            source={hero}
-            style={styles.heroArt}
-            contentFit="cover"
-            accessibilityLabel="Lumi the fox reads a glowing storybook on the clouds under the moon."
-          />
-          {/* The picture already shows the name and promise; these keep them for screen readers and search. */}
+        <View>
+          <HomeSlides />
+          {/* The pictures already show the name and promise; these keep them for screen readers and search. */}
           <View style={styles.srOnly} testID="sr-only">
             <Heading level="1" size="xl">
               Lullumi
@@ -114,8 +109,22 @@ export function Home() {
                 <Bookshelf stories={stories.filter((s) => s.mood === mood).slice(0, shelfPeek)} />
               </Stack>
             )}
+          </Stack>
+        </Glass>
 
-            <Inline justify="center">
+        <Glass>
+          <Stack gap="3" align="center">
+            <Heading level="2" size="md">
+              Save your family’s place
+            </Heading>
+            <Text role="body" tone="secondary" style={styles.center}>
+              Try Lullumi first. No account needed.
+            </Text>
+            <Inline gap="3" justify="center" align="center" wrap="wrap">
+              {/* Off until parent accounts are ready to keep a phone number or email safe. */}
+              <Button tone="accent" size="lg" disabled>
+                Sign up or log in (coming soon)
+              </Button>
               <GrownUpsLink />
             </Inline>
           </Stack>
@@ -160,16 +169,6 @@ function GrownUpsButton({ alert = false }: { readonly alert?: boolean }) {
 }
 
 const styles = StyleSheet.create({
-  hero: {
-    width: '100%',
-    maxWidth: 620,
-    alignSelf: 'center',
-    borderRadius: 28,
-    overflow: 'hidden',
-    boxShadow: `0 0 0 1px ${brand.glassEdge}, 0 16px 56px ${brand.violetGlow}`,
-  },
-  // The picture is 1228 × 1281.
-  heroArt: { width: '100%', aspectRatio: 1228 / 1281 },
   srOnly: {
     position: 'absolute',
     top: 0,
@@ -183,4 +182,5 @@ const styles = StyleSheet.create({
   picked: { borderColor: brand.honey },
   vibeIcon: { fontSize: 36, lineHeight: 44 },
   shrink: { flexShrink: 1 },
+  center: { textAlign: 'center' },
 });
