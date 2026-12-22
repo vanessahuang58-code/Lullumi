@@ -1,5 +1,5 @@
-// Paints the Meet the Crew pictures: one portrait per friend in assets/crew/<id>.webp
-// and the home page's crew banner in assets/crew/banner.webp. They reuse the cover
+// Paints the Meet the Crew portraits, one per friend in assets/crew/<id>.webp, for
+// friends with no low-poly painting yet. They reuse the cover
 // drawings, so a friend looks the same here as on their books. Never edit the
 // pictures by hand: change the specs here, then run `node scripts/crew/render.mjs`.
 // With a Chromium other than Playwright's own, set PLAYWRIGHT_CHROMIUM_PATH.
@@ -66,24 +66,6 @@ const portraits = {
   opal: { subjects: one('opal', { mouth: 'smile' }) },
 };
 
-/** The home page banner: the crew lined up on the clouds under the galaxy. */
-const banner = {
-  sky: 'deepnight',
-  ground: 'clouds',
-  moon: [530, 395, 28],
-  noHalo: true,
-  subjects: [
-    S('fox', 225, 520, 0.62, { ...look.lumi, mouth: 'smile' }),
-    luna(375, 520, 0.62, { mouth: 'smile' }),
-    S('bunny', 90, 560, 0.5, { ...look.dream, mouth: 'smile' }),
-    S('cat', 510, 560, 0.5, look.nova),
-    S('mouse', 300, 650, 0.36, { ...look.cheddar, mouth: 'open' }),
-    S('firefly', 130, 420, 0.3, { ...look.lulu, float: true }),
-    S('moth', 440, 420, 0.28, { float: true }),
-  ],
-  props: ['stardust'],
-};
-
 const browser = await chromium.launch({ executablePath: process.env.PLAYWRIGHT_CHROMIUM_PATH });
 const page = await browser.newPage();
 await page.setContent('<html><body style="margin:0"><canvas id="c"></canvas></body></html>');
@@ -116,5 +98,4 @@ for (const [id, spec] of Object.entries(portraits))
     1,
     `${id}.webp`,
   );
-await paint('crew-banner', banner, [0, 340, 600, 400], 2, 'banner.webp');
 await browser.close();

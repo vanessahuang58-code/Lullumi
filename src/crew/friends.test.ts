@@ -2,7 +2,7 @@ import { describe, expect, it } from '@jest/globals';
 
 import { stories } from '@/stories/catalog';
 
-import { crew, crewPictures, crewStoryId, findFriend } from './friends';
+import { crew, crewPictures, crewStoryId, findFriend, starterIds } from './friends';
 
 describe('the crew', () => {
   it('gives every friend one id and a picture', () => {
@@ -23,5 +23,12 @@ describe('the crew', () => {
     expect(findFriend('lumi')?.name).toBe('Lumi');
     expect(findFriend('nobody')).toBeUndefined();
     expect(findFriend(undefined)).toBeUndefined();
+  });
+});
+
+describe('the starter friends', () => {
+  it('are ten friends of the crew, each saying hello', () => {
+    expect(starterIds).toHaveLength(10);
+    for (const id of starterIds) expect(findFriend(id)?.hello).toMatch(/^Hi, (I’m|we’re) /);
   });
 });

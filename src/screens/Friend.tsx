@@ -1,9 +1,9 @@
 import { Badge, Button, Card, Heading, Inline, Stack, Text } from '@reactive/silk-native';
-import { Image } from 'expo-image';
 import { Link, Stack as Screen, useLocalSearchParams } from 'expo-router';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
-import { crew, crewPictures, crewTimes, findFriend, type CrewFriend } from '@/crew/friends';
+import { FriendArt } from '@/crew/FriendArt';
+import { crew, crewTimes, findFriend, type CrewFriend } from '@/crew/friends';
 import { stories } from '@/stories/catalog';
 import { brand } from '@/theme/palette';
 import { StoryCard } from '@/stories/StoryCard';
@@ -55,11 +55,13 @@ function AboutFriend({ friend }: { readonly friend: CrewFriend }) {
   const next = crew[(crew.indexOf(friend) + 1) % crew.length];
   return (
     <Stack gap="5">
-      <Image
-        source={crewPictures[friend.id]}
-        style={styles.portrait}
-        accessibilityLabel={`${friend.name} the ${friend.animal.toLowerCase()} under the stars.`}
-      />
+      <View style={styles.stage}>
+        <FriendArt key={friend.id} friend={friend} height={220} />
+      </View>
+      {friend.hello ? (
+        // The heading already says hi.
+        <Text role="body">{friend.hello.replace(/^Hi, [^!]*! /, '')}</Text>
+      ) : null}
 
       <Inline gap="2" wrap="wrap" justify="center">
         <Badge tone="accent" variant="soft">
@@ -137,7 +139,14 @@ function Fact({ title, text }: { readonly title: string; readonly text: string }
 
 const styles = StyleSheet.create({
   shrink: { flexShrink: 1 },
-  portrait: { width: '100%', maxWidth: 420, aspectRatio: 1, borderRadius: 28, alignSelf: 'center' },
+  stage: {
+    alignItems: 'center',
+    paddingVertical: 24,
+    borderRadius: 28,
+    backgroundColor: brand.night,
+    borderWidth: 2,
+    borderColor: brand.honey,
+  },
   bubble: { borderWidth: 2, borderColor: brand.honey },
   row: { gap: 16, paddingBottom: 4 },
   book: { width: 150 },

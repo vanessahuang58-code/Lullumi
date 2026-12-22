@@ -3,7 +3,6 @@ export const pages = [
   '',
   'library',
   'crew',
-  'crew?group=water',
   'friend?id=lumi',
   'friend?id=stretch',
   'read',

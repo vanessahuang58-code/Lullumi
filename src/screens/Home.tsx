@@ -14,8 +14,8 @@ import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import hero from '@/assets/brand/home/hero.webp';
-import crewBanner from '@/assets/crew/banner.webp';
 import { crew } from '@/crew/friends';
+import { LowPolyFriend } from '@/crew/LowPolyFriend';
 import { Bookshelf } from '@/stories/Bookshelf';
 import { moodList, moods, stories, type Mood } from '@/stories/catalog';
 import { brand } from '@/theme/palette';
@@ -127,7 +127,7 @@ export function Home() {
   );
 }
 
-/** The galaxy tab that opens Meet the Lullumi Crew: the friends under the stars, and a name tag. */
+/** The galaxy tab that opens Meet the Lullumi Crew: five low-poly friends on the night sky, and a name tag. */
 function MeetTheCrew() {
   return (
     <Link href="/crew" asChild>
@@ -136,7 +136,13 @@ function MeetTheCrew() {
         accessibilityLabel={`Meet the Lullumi Crew: ${crew.length} animal friends`}
         style={styles.crew}
       >
-        <Image source={crewBanner} style={styles.crewArt} contentFit="cover" accessible={false} />
+        <View style={styles.crewArt}>
+          <LowPolyFriend id="dream" height={62} />
+          <LowPolyFriend id="lumi" height={78} />
+          <LowPolyFriend id="moonmoths" height={58} />
+          <LowPolyFriend id="luna" height={78} />
+          <LowPolyFriend id="nova" height={62} />
+        </View>
         <View style={styles.crewTag}>
           <Text role="label" style={styles.crewTitle}>
             🌌 Meet the Lullumi Crew
@@ -173,8 +179,16 @@ const styles = StyleSheet.create({
     borderColor: brand.honey,
     backgroundColor: brand.night,
   },
-  // The banner is 1200 × 800; the tab shows its middle as a wide strip.
-  crewArt: { width: '100%', aspectRatio: 2 },
+  crewArt: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'flex-end',
+    // One row on most phones; the smallest wrap to two rather than cut a friend off.
+    flexWrap: 'wrap',
+    gap: 4,
+    paddingTop: 18,
+    paddingHorizontal: 8,
+  },
   crewTag: { paddingHorizontal: 16, paddingVertical: 12, gap: 2 },
   crewTitle: { color: brand.moonlight, fontSize: 20, lineHeight: 26 },
   crewText: { color: brand.honey },

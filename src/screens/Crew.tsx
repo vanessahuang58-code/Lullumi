@@ -1,40 +1,22 @@
-import { a11yState, Button, Heading, Inline, Pressable, Stack, Text } from '@reactive/silk-native';
-import { Image } from 'expo-image';
-import { Link, Stack as Screen, useLocalSearchParams, useRouter } from 'expo-router';
+import { Button, Heading, Inline, Pressable, Stack, Text } from '@reactive/silk-native';
+import { Link, Stack as Screen } from 'expo-router';
+import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
-import banner from '@/assets/crew/banner.webp';
-import {
-  crew,
-  crewGroupList,
-  crewGroups,
-  crewPictures,
-  crewStoryId,
-  isCrewGroup,
-  type CrewFriend,
-  type CrewGroup,
-} from '@/crew/friends';
+import { crew, crewStoryId, findFriend, starterIds, type CrewFriend } from '@/crew/friends';
+import { FriendArt } from '@/crew/FriendArt';
+import { brand } from '@/theme/palette';
 import { Page } from '@/ui/Page';
-import { useHydrated } from '@/ui/useHydrated';
 
-type Filter = CrewGroup | 'all';
-
-const filters: readonly { value: Filter; label: string }[] = [
-  { value: 'all', label: '✨ Everyone' },
-  ...crewGroupList.map((group) => ({ value: group, label: crewGroups[group] })),
-];
+const starters = starterIds.map((id) => findFriend(id)!);
+const others = crew.filter((friend) => !starters.includes(friend));
 
 /**
- * Meet the Lullumi Crew: every companion as a picture card, filtered by where
- * they live (`?group=`). A tap opens the friend's own page.
+ * Meet the Lullumi Crew: the ten starter friends big, two to a row, each saying
+ * hello with a fun fact; then everyone else smaller, so the page stays short.
+ * Tapping a friend makes them hop; tapping their name opens their own page.
  */
 export function Crew() {
-  const router = useRouter();
-  const params = useLocalSearchParams<{ group?: string }>();
-  const hydrated = useHydrated();
-  const filter: Filter = hydrated && isCrewGroup(params.group) ? params.group : 'all';
-  const shown = filter === 'all' ? crew : crew.filter((friend) => friend.group === filter);
-
   return (
     <Page>
       <Screen.Screen options={{ title: 'Meet the Lullumi Crew' }} />
@@ -46,105 +28,165 @@ export function Crew() {
             </Button>
           </Link>
           <Heading level="1" size="lg" style={styles.shrink}>
-            Meet the Lullumi Crew
+            Welcome to our universe
           </Heading>
         </Inline>
 
-        <Image
-          source={banner}
-          style={styles.banner}
-          contentFit="cover"
-          accessibilityLabel="Lumi the fox, Luna the star pup, Dream the bunny, Nova the cat and Cheddar the mouse stand on the clouds under the stars."
-        />
-
         <Stack gap="3">
           <Text role="body">
-            {crew.length} friends live in Lantern Meadow and far beyond. Tap a friend to learn all
-            about them!
+            Long ago, Lantern Meadow was dark and empty. Then one wish brought Lumi, and Lumi
+            brought Luna, and each friend brought the next, until the whole meadow glowed. Now they
+            go on every adventure together.
           </Text>
           <Inline>
             <Link href={{ pathname: '/read', params: { book: crewStoryId } }} asChild>
               <Button tone="accent" variant="soft" size="md">
-                📖 How we all met
+                📖 Read how we all met
               </Button>
             </Link>
           </Inline>
         </Stack>
 
-        <Inline
-          gap="2"
-          wrap="wrap"
-          accessibilityRole="radiogroup"
-          accessibilityLabel="Where they live"
-        >
-          {filters.map(({ value, label }) => {
-            const selected = value === filter;
-            return (
-              <Button
-                key={value}
-                tone="accent"
-                variant={selected ? 'solid' : 'soft'}
-                size="sm"
-                accessibilityRole="radio"
-                {...a11yState({ checked: selected })}
-                onPress={() => router.setParams({ group: value === 'all' ? undefined : value })}
-              >
-                {label}
-              </Button>
-            );
-          })}
-        </Inline>
-
+        <Heading level="2" size="md">
+          ⭐ Meet the crew
+        </Heading>
         <View style={styles.grid}>
-          {shown.map((friend) => (
-            <View key={friend.id} style={styles.cell}>
-              <FriendCard friend={friend} />
+          {starters.map((friend, i) => (
+            <View key={friend.id} style={styles.half}>
+              <StarterCard friend={friend} delay={i * 0.7} />
             </View>
           ))}
         </View>
+
+        <OtherFriends />
       </Stack>
     </Page>
   );
 }
 
-/** A friend's picture and name tag; a tap opens their page. */
-function FriendCard({ friend }: { readonly friend: CrewFriend }) {
+/** A starter friend: their picture (tap to make them hop), then hello and a fun fact. */
+function StarterCard({ friend, delay }: { readonly friend: CrewFriend; readonly delay: number }) {
+  return (
+    <View style={styles.card}>
+      <FriendArt friend={friend} height={150} delay={delay} />
+      <FriendWords friend={friend} intro={friend.hello ?? friend.about} />
+    </View>
+  );
+}
+
+/** A friend's name, intro and fun fact; a tap opens their own page. */
+function FriendWords({ friend, intro }: { readonly friend: CrewFriend; readonly intro: string }) {
   return (
     <Link href={{ pathname: '/friend', params: { id: friend.id } }} asChild>
       <Pressable
         accessibilityRole="link"
         accessibilityLabel={`Meet ${friend.name} the ${friend.animal.toLowerCase()}`}
+        style={styles.cardText}
       >
-        <Stack gap="2">
-          <Image source={crewPictures[friend.id]} style={styles.portrait} accessible={false} />
-          <Inline gap="2" align="center" wrap="nowrap">
-            <View style={[styles.dot, { backgroundColor: friend.color }]} />
-            <Text role="label" numberOfLines={1} style={styles.shrink}>
-              {friend.name}
-            </Text>
-          </Inline>
-          <Text role="caption" tone="secondary" numberOfLines={1}>
-            {friend.rarity ? `${friend.animal} · ${friend.rarity}` : friend.animal}
+        <Text role="label" style={styles.name}>
+          {`${friend.name} →`}
+        </Text>
+        {friend.rarity ? (
+          <Text role="caption" style={styles.fact}>
+            {`${friend.animal} · ${friend.rarity}`}
           </Text>
-        </Stack>
+        ) : null}
+        <Text role="bodySm" style={styles.light}>
+          {intro}
+        </Text>
+        <Text role="caption" style={styles.fact}>
+          {`💡 ${friend.fact}`}
+        </Text>
       </Pressable>
     </Link>
   );
 }
 
+/**
+ * The other friends, one profile at a time under a glowing header, so the page
+ * stays short: picture, name, a line about them and a fun fact, with Back and Next.
+ */
+function OtherFriends() {
+  const [index, setIndex] = useState(0);
+  const friend = others[index]!;
+  const step = (by: number) => setIndex((i) => (i + by + others.length) % others.length);
+  return (
+    <Stack gap="3">
+      <View style={styles.glow}>
+        <Heading level="2" size="md" style={styles.glowText}>
+          ✨ These are our other friends ✨
+        </Heading>
+      </View>
+      <View style={styles.profile}>
+        <View style={styles.profileInner}>
+          <FriendArt key={friend.id} friend={friend} height={170} />
+        </View>
+        <FriendWords friend={friend} intro={firstSentence(friend.about)} />
+        <Inline gap="3" justify="center" align="center">
+          <Button
+            tone="accent"
+            variant="soft"
+            size="md"
+            onPress={() => step(-1)}
+            accessibilityLabel="Last friend"
+          >
+            ←
+          </Button>
+          <Text role="caption" style={styles.light} accessibilityLiveRegion="polite">
+            {`${index + 1} of ${others.length}`}
+          </Text>
+          <Button tone="accent" size="md" onPress={() => step(1)}>
+            Next friend →
+          </Button>
+        </Inline>
+      </View>
+    </Stack>
+  );
+}
+
+/** "Calm and gentle. Can balance on anything." → "Calm and gentle." */
+export function firstSentence(text: string): string {
+  const end = text.search(/[.!?](\s|$)/);
+  return end < 0 ? text : text.slice(0, end + 1);
+}
+
 const styles = StyleSheet.create({
   shrink: { flexShrink: 1 },
-  // The banner is 1200 × 800.
-  banner: {
-    width: '100%',
-    maxWidth: 620,
-    alignSelf: 'center',
-    aspectRatio: 3 / 2,
+  grid: { flexDirection: 'row', flexWrap: 'wrap', marginHorizontal: -6 },
+  // Two to a row, at every size.
+  half: { width: '50%', padding: 6 },
+  card: {
+    flex: 1,
+    alignItems: 'center',
     borderRadius: 24,
+    overflow: 'hidden',
+    backgroundColor: brand.night,
+    borderWidth: 2,
+    borderColor: brand.honey,
+    paddingTop: 12,
   },
-  grid: { flexDirection: 'row', flexWrap: 'wrap', marginHorizontal: -8 },
-  // Two across on a phone, up to five on a wide screen.
-  cell: { flexGrow: 1, flexBasis: 140, maxWidth: 200, padding: 8 },
-  portrait: { width: '100%', aspectRatio: 1, borderRadius: 20 },
-  dot: { width: 12, height: 12, borderRadius: 6 },
+  cardText: { alignSelf: 'stretch', padding: 12, gap: 6 },
+  name: { color: brand.honey, fontSize: 20, lineHeight: 26 },
+  light: { color: brand.moonlight },
+  fact: { color: '#d8d0f2', fontStyle: 'italic' },
+  glow: {
+    alignItems: 'center',
+    paddingVertical: 14,
+    borderRadius: 999,
+    backgroundColor: brand.night,
+    boxShadow: `0 0 24px 6px ${brand.starGlow}`,
+  },
+  glowText: { color: brand.honey, textAlign: 'center' },
+  profile: {
+    gap: 12,
+    padding: 16,
+    borderRadius: 28,
+    backgroundColor: brand.night,
+    borderWidth: 2,
+    borderColor: brand.honey,
+    maxWidth: 520,
+    width: '100%',
+    alignSelf: 'center',
+  },
+  profileInner: { alignItems: 'center', gap: 6 },
 });

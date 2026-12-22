@@ -25,25 +25,6 @@ import rory from '@/assets/crew/rory.webp';
 import stretch from '@/assets/crew/stretch.webp';
 import tiny from '@/assets/crew/tiny.webp';
 
-/** Where a friend lives, which is how the crew page groups them. */
-export type CrewGroup = 'main' | 'wood' | 'water' | 'high' | 'night' | 'rare';
-
-/** The crew page's filters, in order, each with a little picture word. */
-export const crewGroups: Readonly<Record<CrewGroup, string>> = {
-  main: '⭐ Main friends',
-  wood: '🌲 Forest & meadow',
-  water: '🌊 Water',
-  high: '⛰️ Sky & mountains',
-  night: '🌙 Moon & night',
-  rare: '🦄 Rare & magic',
-};
-
-export const crewGroupList = Object.keys(crewGroups) as readonly CrewGroup[];
-
-export function isCrewGroup(value: unknown): value is CrewGroup {
-  return typeof value === 'string' && value in crewGroups;
-}
-
 /** When a friend is about: Day mode, Night mode, or both. */
 export type CrewTime = 'day' | 'night' | 'both';
 
@@ -55,9 +36,10 @@ export const crewTimes: Readonly<Record<CrewTime, string>> = {
 
 export interface CrewFriend {
   readonly id: string;
+  /** The starter friends say hello in their own words. */
+  readonly hello?: string;
   readonly name: string;
   readonly animal: string;
-  readonly group: CrewGroup;
   readonly time: CrewTime;
   /** Only the rare guests have one. */
   readonly rarity?: string;
@@ -84,9 +66,10 @@ export interface CrewFriend {
 export const crew: readonly CrewFriend[] = [
   {
     id: 'lumi',
+    hello:
+      'Hi, I’m Lumi! I’m a curious fox, and I’m always the first to say “Let’s go!” My tail glows brighter when we get close to something important.',
     name: 'Lumi',
     animal: 'Fox',
-    group: 'main',
     time: 'day',
     home: 'Aurora Woods',
     color: '#e8894a',
@@ -105,9 +88,10 @@ export const crew: readonly CrewFriend[] = [
   },
   {
     id: 'luna',
+    hello:
+      'Hi, I’m Luna! I’m a little wolf pup with a star on my head. I’m calm and brave, and I count everyone so nobody gets left behind.',
     name: 'Luna',
     animal: 'Wolf pup',
-    group: 'main',
     time: 'night',
     home: 'Starlight Meadow (her wolf family lives in the Howling Peaks)',
     color: '#9ea3b0',
@@ -127,9 +111,10 @@ export const crew: readonly CrewFriend[] = [
   },
   {
     id: 'dream',
+    hello:
+      'Hi, I’m Dream! I’m a bunny who throws the best parties. My cousin lives way up on the moon!',
     name: 'Dream',
     animal: 'Bunny',
-    group: 'night',
     time: 'both',
     home: 'Jade Moon Garden',
     color: '#f1e4ee',
@@ -143,9 +128,10 @@ export const crew: readonly CrewFriend[] = [
   },
   {
     id: 'nova',
+    hello:
+      'Hi, I’m Nova! I’m a cool cat from the rooftops of Lantern Town. I love cuddles, but please ask me first!',
     name: 'Nova',
     animal: 'Cat',
-    group: 'wood',
     time: 'both',
     home: 'Rooftops of Lantern Town',
     color: '#9aa3c9',
@@ -159,9 +145,10 @@ export const crew: readonly CrewFriend[] = [
   },
   {
     id: 'moonmoths',
+    hello:
+      'Hi, we’re Dot, Dash and Dusk! We’re three little moonmoths who do everything together, and our wings glow like a soft night-light.',
     name: 'Dot, Dash & Dusk',
     animal: 'Moonmoths',
-    group: 'night',
     time: 'night',
     home: 'The Moonflower patch',
     color: '#cfe7c6',
@@ -175,9 +162,10 @@ export const crew: readonly CrewFriend[] = [
   },
   {
     id: 'barnaby',
+    hello:
+      'Hi, I’m Barnaby! I’m a sleepy bear in a nightcap. I can fall asleep anywhere, and I give the biggest hugs.',
     name: 'Barnaby',
     animal: 'Bear',
-    group: 'wood',
     time: 'night',
     home: 'Honey Hollow',
     color: '#a2714b',
@@ -191,9 +179,10 @@ export const crew: readonly CrewFriend[] = [
   },
   {
     id: 'cheddar',
+    hello:
+      'Hi, I’m Cheddar! I’m a mouse, and I’m SURE the moon is a giant cheese. One day I’ll get up there!',
     name: 'Cheddar',
     animal: 'Mouse',
-    group: 'night',
     time: 'both',
     home: 'Under the old windmill',
     color: '#c9b9a6',
@@ -209,7 +198,6 @@ export const crew: readonly CrewFriend[] = [
     id: 'braille',
     name: 'Braille',
     animal: 'Axolotl',
-    group: 'water',
     time: 'day',
     home: 'Glimmer Lake',
     color: '#f5a8c4',
@@ -225,7 +213,6 @@ export const crew: readonly CrewFriend[] = [
     id: 'merlin',
     name: 'Merlin',
     animal: 'Eagle',
-    group: 'high',
     time: 'day',
     home: 'A nest of old storybooks on Eagle Cliff',
     color: '#f2efe6',
@@ -242,7 +229,6 @@ export const crew: readonly CrewFriend[] = [
     id: 'stretch',
     name: 'Stretch',
     animal: 'Giraffe',
-    group: 'wood',
     time: 'day',
     home: 'The tall acacia grove',
     color: '#e8c06a',
@@ -258,7 +244,6 @@ export const crew: readonly CrewFriend[] = [
     id: 'rascal',
     name: 'Rascal',
     animal: 'Raccoon',
-    group: 'wood',
     time: 'both',
     home: 'The junkyard workshop by the creek',
     color: '#9a96a8',
@@ -275,7 +260,6 @@ export const crew: readonly CrewFriend[] = [
     id: 'rory',
     name: 'Rory',
     animal: 'Lion',
-    group: 'high',
     time: 'day',
     home: 'Golden Grasslands',
     color: '#e6b25a',
@@ -291,7 +275,6 @@ export const crew: readonly CrewFriend[] = [
     id: 'hazel',
     name: 'Hazel',
     animal: 'Owl',
-    group: 'wood',
     time: 'night',
     home: 'Whispering Woods',
     color: '#b48a64',
@@ -307,7 +290,6 @@ export const crew: readonly CrewFriend[] = [
     id: 'homer',
     name: 'Homer',
     animal: 'Otter',
-    group: 'water',
     time: 'day',
     home: 'Where the river meets the sea',
     color: '#8a5a3c',
@@ -323,7 +305,6 @@ export const crew: readonly CrewFriend[] = [
     id: 'pip',
     name: 'Pip',
     animal: 'Penguin',
-    group: 'water',
     time: 'day',
     home: 'Frost Bay',
     color: '#3d4566',
@@ -339,7 +320,6 @@ export const crew: readonly CrewFriend[] = [
     id: 'maple',
     name: 'Maple',
     animal: 'Red panda',
-    group: 'high',
     time: 'day',
     home: 'Misty Bamboo Mountains',
     color: '#c8562e',
@@ -354,9 +334,10 @@ export const crew: readonly CrewFriend[] = [
   },
   {
     id: 'mochi',
+    hello:
+      'Hi, I’m Mochi! I’m a calm panda. When you feel wobbly, smell the flower and blow out the candle with me.',
     name: 'Mochi',
     animal: 'Panda',
-    group: 'high',
     time: 'night',
     home: 'Misty Bamboo Mountains',
     color: '#ece9e2',
@@ -372,7 +353,6 @@ export const crew: readonly CrewFriend[] = [
     id: 'mimi',
     name: 'Mimi',
     animal: 'Turtle',
-    group: 'water',
     time: 'night',
     home: 'Old Mossy Pond',
     color: '#6e9a5a',
@@ -386,9 +366,10 @@ export const crew: readonly CrewFriend[] = [
   },
   {
     id: 'bramble',
+    hello:
+      'Hi, I’m Bramble! I’m a hedgehog, and my little backpack has everything: snacks, bandages, even an umbrella.',
     name: 'Bramble',
     animal: 'Hedgehog',
-    group: 'wood',
     time: 'both',
     home: 'The garden hedgerow',
     color: '#9c7d62',
@@ -404,7 +385,6 @@ export const crew: readonly CrewFriend[] = [
     id: 'gumdrop',
     name: 'Gumdrop',
     animal: 'Koala',
-    group: 'wood',
     time: 'night',
     home: 'Gumtree Grove',
     color: '#a7a9ad',
@@ -418,9 +398,10 @@ export const crew: readonly CrewFriend[] = [
   },
   {
     id: 'lulu',
+    hello:
+      'Hi, I’m Lulu! I’m a sparkly firefly. I blink my light in secret patterns to send messages in the night.',
     name: 'Lulu',
     animal: 'Firefly',
-    group: 'night',
     time: 'night',
     home: 'Lantern Mangrove',
     color: '#f3dd7a',
@@ -436,7 +417,6 @@ export const crew: readonly CrewFriend[] = [
     id: 'hypa',
     name: 'Hypa',
     animal: 'Dolphin',
-    group: 'water',
     time: 'day',
     home: 'Coral Cove',
     color: '#7fa9c9',
@@ -452,7 +432,6 @@ export const crew: readonly CrewFriend[] = [
     id: 'nori',
     name: 'Nori',
     animal: 'Narwhal',
-    group: 'water',
     time: 'night',
     home: 'The icy northern sea',
     color: '#b7c6d6',
@@ -468,7 +447,6 @@ export const crew: readonly CrewFriend[] = [
     id: 'tiny',
     name: 'Tiny',
     animal: 'Dinosaur',
-    group: 'rare',
     time: 'both',
     rarity: 'Rare',
     home: 'Fern Valley',
@@ -485,7 +463,6 @@ export const crew: readonly CrewFriend[] = [
     id: 'fizz',
     name: 'Fizz',
     animal: 'Dragon',
-    group: 'rare',
     time: 'both',
     rarity: 'Super rare',
     home: 'Pops out of the clouds',
@@ -502,7 +479,6 @@ export const crew: readonly CrewFriend[] = [
     id: 'opal',
     name: 'Opal',
     animal: 'Unicorn',
-    group: 'rare',
     time: 'both',
     rarity: 'Super rare',
     home: 'The moonlit glade',
@@ -517,7 +493,21 @@ export const crew: readonly CrewFriend[] = [
   },
 ];
 
-/** Each friend's portrait, by id. */
+/** The ten starter friends, in the order the crew page shows them. */
+export const starterIds = [
+  'lumi',
+  'luna',
+  'dream',
+  'nova',
+  'moonmoths',
+  'lulu',
+  'barnaby',
+  'cheddar',
+  'mochi',
+  'bramble',
+] as const;
+
+/** Every friend's drawn portrait, by id. */
 export const crewPictures: Readonly<Record<string, number>> = {
   barnaby,
   braille,
