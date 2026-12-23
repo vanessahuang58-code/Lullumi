@@ -14,8 +14,8 @@ import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import hero from '@/assets/brand/home/hero.webp';
-import { crew } from '@/crew/friends';
-import { LowPolyFriend } from '@/crew/LowPolyFriend';
+import { crew, crewPictures } from '@/crew/friends';
+import { Ribbon } from '@/crew/Parchment';
 import { Bookshelf } from '@/stories/Bookshelf';
 import { moodList, moods, stories, type Mood } from '@/stories/catalog';
 import { brand } from '@/theme/palette';
@@ -127,7 +127,10 @@ export function Home() {
   );
 }
 
-/** The galaxy tab that opens Meet the Lullumi Crew: five low-poly friends on the night sky, and a name tag. */
+/** The friends on the home page tab, as on the crew poster. */
+const tabFriends = ['lumi', 'luna', 'dream', 'nova', 'cheddar'] as const;
+
+/** The night-sky tab that opens Meet the Lullumi Crew: the poster's ribbon and five friends. */
 function MeetTheCrew() {
   return (
     <Link href="/crew" asChild>
@@ -136,17 +139,22 @@ function MeetTheCrew() {
         accessibilityLabel={`Meet the Lullumi Crew: ${crew.length} animal friends`}
         style={styles.crew}
       >
-        <View style={styles.crewArt}>
-          <LowPolyFriend id="dream" height={62} />
-          <LowPolyFriend id="lumi" height={78} />
-          <LowPolyFriend id="moonmoths" height={58} />
-          <LowPolyFriend id="luna" height={78} />
-          <LowPolyFriend id="nova" height={62} />
+        <View style={styles.crewTop}>
+          <Ribbon>Meet the Lullumi Crew!</Ribbon>
+          <View style={styles.crewArt}>
+            {tabFriends.map((id) => (
+              <Image
+                key={id}
+                source={crewPictures[id]}
+                style={styles.crewFriend}
+                contentFit="cover"
+                contentPosition="center"
+                accessible={false}
+              />
+            ))}
+          </View>
         </View>
         <View style={styles.crewTag}>
-          <Text role="label" style={styles.crewTitle}>
-            🌌 Meet the Lullumi Crew
-          </Text>
           <Text role="caption" style={styles.crewText}>
             {`Tap to meet all ${crew.length} friends →`}
           </Text>
@@ -179,19 +187,11 @@ const styles = StyleSheet.create({
     borderColor: brand.honey,
     backgroundColor: brand.night,
   },
-  crewArt: {
-    flexDirection: 'row',
-    justifyContent: 'center',
-    alignItems: 'flex-end',
-    // One row on most phones; the smallest wrap to two rather than cut a friend off.
-    flexWrap: 'wrap',
-    gap: 4,
-    paddingTop: 18,
-    paddingHorizontal: 8,
-  },
+  crewTop: { gap: 14, paddingTop: 16, paddingHorizontal: 12 },
+  crewArt: { flexDirection: 'row', justifyContent: 'center', gap: 6 },
+  crewFriend: { flex: 1, maxWidth: 104, aspectRatio: 3 / 4, borderRadius: 14 },
   crewTag: { paddingHorizontal: 16, paddingVertical: 12, gap: 2 },
-  crewTitle: { color: brand.moonlight, fontSize: 20, lineHeight: 26 },
-  crewText: { color: brand.honey },
+  crewText: { color: brand.honey, textAlign: 'center' },
   vibe: { flexGrow: 1, flexBasis: 280, borderWidth: 2, borderColor: 'transparent' },
   picked: { borderColor: brand.honey },
   vibeIcon: { fontSize: 36, lineHeight: 44 },

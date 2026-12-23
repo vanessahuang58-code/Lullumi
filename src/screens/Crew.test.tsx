@@ -22,26 +22,22 @@ function show(page: React.ReactNode, params: typeof mockParams = {}) {
 }
 
 describe('Crew', () => {
-  it('shows the ten starter friends, and the others one at a time', () => {
+  it('shows every friend, the starters first', () => {
     show(<Crew />);
-    const named = screen.getAllByRole('link', { name: /^Meet / });
-    expect(named).toHaveLength(starterIds.length + 1);
-    expect(screen.getByText(`1 of ${crew.length - starterIds.length}`)).toBeTruthy();
+    const friends = screen.getAllByRole('button', { name: /^Meet / });
+    expect(friends).toHaveLength(crew.length);
+    expect(friends[0]!.getAttribute('aria-label')).toBe('Meet Lumi the fox');
+    expect(friends[starterIds.length - 1]!.getAttribute('aria-label')).toMatch(/^Meet Bramble /);
   });
 
-  it('shows the next friend, and goes round to the first', () => {
+  it('opens a friend’s profile, and Next goes on to the next friend', () => {
     show(<Crew />);
-    const others = crew.filter((friend) => !(starterIds as readonly string[]).includes(friend.id));
-    expect(
-      screen.getByRole('link', { name: new RegExp(`^Meet ${others[0]!.name} `) }),
-    ).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Meet Cheddar the mouse' }));
+    expect(screen.getByText(/Grandma is WRONG/)).toBeTruthy();
+    expect(screen.getByText(`8 of ${crew.length}`)).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: /Next friend/ }));
-    expect(
-      screen.getByRole('link', { name: new RegExp(`^Meet ${others[1]!.name} `) }),
-    ).toBeTruthy();
-    fireEvent.click(screen.getByRole('button', { name: 'Last friend' }));
-    fireEvent.click(screen.getByRole('button', { name: 'Last friend' }));
-    expect(screen.getByText(`${others.length} of ${others.length}`)).toBeTruthy();
+    expect(screen.getByText(`9 of ${crew.length}`)).toBeTruthy();
+    expect(screen.getByText(/Hi, I’m Mochi!/)).toBeTruthy();
   });
 });
 

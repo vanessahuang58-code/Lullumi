@@ -56,7 +56,7 @@ function AboutFriend({ friend }: { readonly friend: CrewFriend }) {
   return (
     <Stack gap="5">
       <View style={styles.stage}>
-        <FriendArt key={friend.id} friend={friend} height={220} />
+        <FriendArt key={friend.id} friend={friend} width={220} />
       </View>
       {friend.hello ? (
         // The heading already says hi.

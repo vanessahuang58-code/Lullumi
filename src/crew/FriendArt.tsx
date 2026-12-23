@@ -1,17 +1,17 @@
 import { Pressable, useReducedMotion } from '@reactive/silk-native';
 import { Image } from 'expo-image';
 import { useState } from 'react';
+import { StyleSheet } from 'react-native';
 import Animated, { css } from 'react-native-reanimated';
 
 import { crewPictures, type CrewFriend } from './friends';
-import { hasLowPoly, LowPolyFriend } from './LowPolyFriend';
 
 /** One little hop: up, a squish as they land, and sit back down. */
 const hop = css.keyframes({
   '0%': { transform: [{ translateY: 0 }] },
-  '35%': { transform: [{ translateY: -28 }, { scaleX: 0.97 }, { scaleY: 1.04 }] },
-  '65%': { transform: [{ translateY: 0 }, { scaleX: 1.05 }, { scaleY: 0.95 }] },
-  '82%': { transform: [{ translateY: -5 }] },
+  '35%': { transform: [{ translateY: -18 }, { scaleX: 0.97 }, { scaleY: 1.04 }] },
+  '65%': { transform: [{ translateY: 0 }, { scaleX: 1.04 }, { scaleY: 0.96 }] },
+  '82%': { transform: [{ translateY: -4 }] },
   '100%': { transform: [{ translateY: 0 }] },
 });
 const motion = css.create({
@@ -19,48 +19,61 @@ const motion = css.create({
 });
 
 /**
- * A friend's picture, `height` tall: the low-poly painting where we have one,
- * otherwise their drawn portrait. They hop once when they appear (after `delay`
- * seconds, so friends side by side take turns), then sit still; a tap makes them
- * hop again. No hops when the device asks for less motion.
+ * A friend in their cloud alcove, `width` wide. They hop once when they appear
+ * (after `delay` seconds, so a row of friends hops in a wave), then sit still;
+ * a tap makes them hop again (and does `onPress`, if given). No hops when the
+ * device asks for less motion.
  */
 export function FriendArt({
   friend,
-  height,
+  width,
   delay = 0,
+  onPress,
 }: {
   readonly friend: CrewFriend;
-  readonly height: number;
+  readonly width: number | `${number}%`;
   readonly delay?: number;
+  /** What a tap does besides the hop; without it, a tap only hops. */
+  readonly onPress?: () => void;
 }) {
   const reduced = useReducedMotion();
-  // Each tap remounts the picture, which plays the hop again.
-  const [hops, setHops] = useState(0);
-  const art = hasLowPoly(friend.id) ? (
-    <LowPolyFriend id={friend.id} height={height} />
-  ) : (
-    <Image
-      source={crewPictures[friend.id]}
-      style={{ width: height, height, borderRadius: height / 2 }}
-      accessible={false}
-    />
-  );
+  const [taps, setTaps] = useState(0);
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={`Make ${friend.name} hop`}
-      onPress={() => setHops((n) => n + 1)}
+      accessibilityLabel={
+        onPress
+          ? `Meet ${friend.name} the ${friend.animal.toLowerCase()}`
+          : `Make ${friend.name} hop`
+      }
+      onPress={() => {
+        setTaps((n) => n + 1);
+        onPress?.();
+      }}
+      style={{ width }}
     >
+      {/* A new key remounts the picture, which plays the hop again. */}
       <Animated.View
-        key={hops}
+        key={taps}
         style={[
-          { transformOrigin: '50% 100%' },
+          styles.origin,
           !reduced && motion.hop,
-          !reduced && { animationDelay: `${hops ? 0 : delay}s` },
+          !reduced && { animationDelay: `${taps ? 0 : delay}s` },
         ]}
       >
-        {art}
+        <Image
+          source={crewPictures[friend.id]}
+          style={styles.picture}
+          contentFit="cover"
+          contentPosition="center"
+          accessible={false}
+        />
       </Animated.View>
     </Pressable>
   );
 }
+
+const styles = StyleSheet.create({
+  origin: { transformOrigin: '50% 100%' },
+  picture: { width: '100%', aspectRatio: 3 / 4, borderRadius: 18 },
+});
