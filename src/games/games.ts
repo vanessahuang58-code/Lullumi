@@ -1,6 +1,7 @@
 import type { Grade } from './content';
 
-export type GameId = 'word-catch' | 'sound-pop' | 'say-it' | 'sentence-builder' | 'meaning-match';
+export type GameId =
+  'picture-match' | 'word-catch' | 'sound-pop' | 'say-it' | 'sentence-builder' | 'meaning-match';
 
 /** A machine in the Star Arcade. */
 export interface GameInfo {
@@ -15,6 +16,14 @@ export interface GameInfo {
 }
 
 export const games: readonly GameInfo[] = [
+  {
+    id: 'picture-match',
+    title: 'Picture Match',
+    icon: '🖼️',
+    blurb: 'Pick a topic, like Animals, and match each picture to its word.',
+    grades: [0, 1, 2, 3, 4, 5],
+    listens: false,
+  },
   {
     id: 'word-catch',
     title: 'Word Catch',

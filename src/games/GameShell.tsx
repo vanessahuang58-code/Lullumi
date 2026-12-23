@@ -15,6 +15,7 @@ export function GameShell({
   readonly game: GameInfo;
   /** The question the child is on, from 0. */
   readonly at: number;
+  /** Questions in the round; 0 before a round starts, which hides the dots. */
   readonly of: number;
   readonly children: ReactNode;
 }) {
@@ -30,17 +31,19 @@ export function GameShell({
           {`${game.icon} ${game.title}`}
         </Heading>
       </Inline>
-      <View
-        style={styles.dots}
-        accessibilityLabel={`Question ${Math.min(at + 1, of)} of ${of}`}
-        accessible
-      >
-        {Array.from({ length: of }, (_, i) => (
-          <Text key={i} role="body" tone={i < at ? 'accent' : 'secondary'} accessible={false}>
-            {i < at ? '★' : '☆'}
-          </Text>
-        ))}
-      </View>
+      {of > 0 ? (
+        <View
+          style={styles.dots}
+          accessibilityLabel={`Question ${Math.min(at + 1, of)} of ${of}`}
+          accessible
+        >
+          {Array.from({ length: of }, (_, i) => (
+            <Text key={i} role="body" tone={i < at ? 'accent' : 'secondary'} accessible={false}>
+              {i < at ? '★' : '☆'}
+            </Text>
+          ))}
+        </View>
+      ) : null}
       {children}
     </Stack>
   );

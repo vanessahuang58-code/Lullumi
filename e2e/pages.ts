@@ -7,6 +7,7 @@ export const pages = [
   'words',
   'arcade',
   'play',
+  'play?game=picture-match',
   'play?game=word-catch',
   'play?game=sound-pop',
   'play?game=sentence-builder',
