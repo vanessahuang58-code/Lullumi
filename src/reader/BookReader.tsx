@@ -42,7 +42,7 @@ import {
   type Sticker,
 } from '@/modes/treasure';
 import { useClock } from '@/modes/useMode';
-import { hush, isSpeaking, say } from '@/reading/speech';
+import { hush, isSpeaking, narrateAs, prepareNarration, say } from '@/reading/speech';
 import { spokenWord } from '@/reading/words';
 import { canSave, getWordBank, meetSavedWords, toggleSavedWord } from '@/reading/wordBank';
 import { Page } from '@/ui/Page';
@@ -83,6 +83,8 @@ const levelList = Object.keys(readingLevels) as readonly ReadingLevel[];
  * earns a sticker and a turn at the galaxy claw machine.
  */
 export function BookReader({ book }: { readonly book: Book }) {
+  // While the cover shows, so the first page doesn't wait for the list of recordings.
+  useEffect(prepareNarration, []);
   const modes = useSuspense(getModeSettings);
   // A book keeps the time of day it opened in, even if Auto turns to Night halfway.
   const [night] = useState(() => timeOfDay(modes.choice, new Date()) === 'night');
@@ -501,6 +503,12 @@ function BookFlow({
           cheer={!night}
         />
       ) : null}
+      <Storyteller
+        night={night}
+        name={name}
+        page={steps.slice(0, current).filter((step) => step.kind === 'page').length}
+        pages={steps.filter((step) => step.kind === 'page').length}
+      />
       <Narrator text={narration} at={current} replay={replay} onRead={() => heard(current)} />
       {inTheDark && lastPage?.kind === 'page' ? (
         <LightsOff
@@ -515,7 +523,29 @@ function BookFlow({
 }
 
 /**
- * Reads the page aloud with the device's voice whenever the page changes.
+ * Tells the storyteller whose book it is, by day or night, and how far in:
+ * night's voice grows softer and slower towards the end. Placed before the
+ * Narrator, so its words already know.
+ */
+function Storyteller({
+  night,
+  name,
+  page,
+  pages,
+}: {
+  readonly night: boolean;
+  readonly name: string;
+  readonly page: number;
+  readonly pages: number;
+}) {
+  useEffect(() => {
+    narrateAs({ voice: night ? 'night' : 'day', name, page, pages });
+  }, [night, name, page, pages]);
+  return null;
+}
+
+/**
+ * Reads the page aloud whenever the page changes.
  * Once it has finished, and after the settling pause, `onRead` runs.
  */
 function Narrator({
