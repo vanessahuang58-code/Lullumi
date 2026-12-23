@@ -6,7 +6,7 @@ import Animated, { css } from 'react-native-reanimated';
 
 import { brand } from '@/theme/palette';
 
-import { clockFaces, type ClockFace } from './books';
+import { clockFaces, type ClockFace, type Visitor } from './books';
 
 /**
  * Slow drift: the picture creeps closer and sideways and back with a soft
@@ -73,6 +73,18 @@ const twinkle = css.keyframes({
   to: { opacity: 0.95, transform: [{ scale: 1 }] },
 });
 
+/** A visiting character bouncing gently on the spot. */
+const bob = css.keyframes({
+  from: { transform: [{ translateY: 0 }, { rotate: '-2deg' }] },
+  to: { transform: [{ translateY: -8 }, { rotate: '2deg' }] },
+});
+
+/** Where visiting characters stand: either side of the child in a made story's picture. */
+const visitorSpots = [
+  { left: '1%', bottom: '3%' },
+  { right: '1%', bottom: '40%' },
+] as const;
+
 /** Where the sparkles sit, as fractions of the picture, and when each starts. */
 const sparkles = [
   { left: '12%', top: '14%', delay: 0 },
@@ -93,10 +105,13 @@ export function MovingPicture({
   picture,
   label,
   night,
+  visitors = [],
 }: {
   readonly picture: number;
   readonly label: string;
   readonly night: boolean;
+  /** Characters who stand in front of the painting, at most two; a family's photo gets a frame. */
+  readonly visitors?: readonly Visitor[];
 }) {
   // Pages out of sight in a pager stay still, so only the shown picture animates.
   const reduced = useReducedMotion();
@@ -149,6 +164,25 @@ export function MovingPicture({
           <TickingClock picture={picture} face={clock} still={still} pace={pace} />
         )}
       </Animated.View>
+      {visitors.slice(0, visitorSpots.length).map((visitor, index) => (
+        <Animated.View
+          key={index}
+          pointerEvents="none"
+          style={[
+            styles.visitor,
+            visitorSpots[index],
+            !still && motion.bob,
+            !still && { animationDelay: `${index * -1.4}s`, animationDuration: `${3 * pace}s` },
+          ]}
+        >
+          <Image
+            source={visitor}
+            style={typeof visitor === 'string' ? styles.photo : StyleSheet.absoluteFill}
+            contentFit="contain"
+            accessible={false}
+          />
+        </Animated.View>
+      ))}
       {still
         ? null
         : sparkles.map(({ left, top, delay }) => (
@@ -278,6 +312,15 @@ const styles = StyleSheet.create({
     backgroundColor: brand.moonlight,
     boxShadow: `0 0 12px 4px ${brand.starGlow}`,
   },
+  photo: {
+    position: 'absolute',
+    inset: '8%',
+    borderRadius: 9999,
+    borderWidth: 4,
+    borderColor: brand.moonlight,
+    boxShadow: `0 0 14px 3px ${brand.starGlow}`,
+  },
+  visitor: { position: 'absolute', width: '32%', aspectRatio: 1 },
   clock: { position: 'absolute', aspectRatio: 1, borderRadius: 9999, overflow: 'hidden' },
   burst: { position: 'absolute', width: 0, height: 0 },
   burstSparkle: {
@@ -305,6 +348,13 @@ const motion = css.create({
   drift: {
     animationName: drift,
     animationDuration: '20s',
+    animationIterationCount: 'infinite',
+    animationDirection: 'alternate',
+    animationTimingFunction: 'ease-in-out',
+  },
+  bob: {
+    animationName: bob,
+    animationDuration: '3s',
     animationIterationCount: 'infinite',
     animationDirection: 'alternate',
     animationTimingFunction: 'ease-in-out',
