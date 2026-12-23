@@ -3,9 +3,9 @@
 // Usage: node share-assets.mjs <site base path, e.g. /Lullumi> <preview folder>...
 //   Run in a checkout of the gh-pages branch, before committing.
 //
-// Expo names every file in assets/ with a hash of its contents and writes its
-// full address into the scripts, so a preview's file that the live site also
-// has can be dropped and its address pointed at the live one.
+// Expo puts a hash of its contents in the name of every file in assets/ and
+// writes its full address into the scripts, so a preview's file that the live
+// site also has can be dropped and its address pointed at the live one.
 import { execFileSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -32,7 +32,8 @@ for (const preview of previews) {
   for (const file of files(preview, /\.(js|html|css)$/)) {
     const before = readFileSync(file, 'utf8');
     for (const [, path] of before.matchAll(addresses(base))) {
-      if (!existsSync(decodeURI(path))) gone.add(decodeURI(path));
+      const asset = decodeURI(path);
+      if (!existsSync(asset)) gone.add(asset);
     }
     const after = before.replace(addresses(`${base}/${preview}`), (address, path) => {
       const asset = decodeURI(path);
@@ -48,15 +49,17 @@ for (const preview of previews) {
 
 // Kept until no preview uses them: the next publish of the live site drops them again.
 if (gone.size > 0) {
-  const kept = new Set(
+  const committed = new Set(
     execFileSync('git', ['ls-tree', '-r', '-z', '--name-only', 'HEAD', 'assets/'], {
       encoding: 'utf8',
       maxBuffer: 2 ** 28,
     }).split('\0'),
   );
-  const back = [...gone].filter((asset) => kept.has(asset));
-  execFileSync('git', ['checkout', 'HEAD', '--pathspec-from-file=-', '--pathspec-file-nul'], {
-    input: back.map((asset) => `:(literal)${asset}`).join('\0'),
-  });
-  console.log(`Kept ${back.length} older files that previews still use`);
+  const restored = [...gone].filter((asset) => committed.has(asset));
+  if (restored.length > 0) {
+    execFileSync('git', ['checkout', 'HEAD', '--pathspec-from-file=-', '--pathspec-file-nul'], {
+      input: restored.map((asset) => `:(literal)${asset}`).join('\0'),
+    });
+    console.log(`Kept ${restored.length} older files that previews still use`);
+  }
 }

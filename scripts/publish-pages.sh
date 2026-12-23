@@ -37,6 +37,7 @@ for attempt in 1 2 3; do
     # The live site changing can touch every preview; a preview, only itself.
     previews=("$target")
     if [ "$target" = . ]; then previews=(pr-preview/*/); fi
+    # With no previews open, the pattern stays as it is written.
     if [ -e "${previews[0]}" ]; then
       node "$share" "/${GITHUB_REPOSITORY#*/}" "${previews[@]%/}"
     fi
