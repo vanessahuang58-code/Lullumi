@@ -1,7 +1,7 @@
 """Writes the two beats that play on Lullumi's own screens, before a story opens.
 
-Spacey plucked bells over a deep, soft bass: a bouncy one for Day and a slow,
-floating one for Night. The melodies, chords and every sound are Lullumi's own,
+A bouncy one for Day, with an electric piano over deep, soft bass, and a slow
+one for Night, with floating bells. The melodies, chords and every sound are Lullumi's own,
 made here from plain tones and noise (no samples or recordings), so keep new
 tunes original too: a feel can be borrowed, a melody can't.
 
@@ -36,22 +36,27 @@ def bell(freq, seconds=1.6, decay=0.45, bright=1.0):
     return (body + octave) * np.minimum(1, t / 0.004) * fade_out(t)
 
 
-def drop(freq, seconds=0.9):
-    """A pluck that slips and falls an octave, like a droplet sliding down a window."""
+def keys(freq, seconds=1.1, decay=0.5):
+    """A warm electric piano: round and soft, with a small chime as the key lands."""
     t = clock(seconds)
-    fall = 1 / (1 + np.exp(-(t - 0.26) * 22))
-    phase = 2 * np.pi * np.cumsum(freq * 0.5**fall) / RATE
-    shimmer = 1.1 * np.exp(-t / 0.09) * np.sin(4 * phase)
-    return np.sin(phase + shimmer) * np.minimum(1, t / 0.004) * np.exp(-t / 0.38) * fade_out(t)
+    body = np.sin(2 * np.pi * freq * t + 1.3 * np.exp(-t / 0.25) * np.sin(2 * np.pi * freq * t))
+    chime = 0.1 * np.exp(-t / 0.03) * np.sin(2 * np.pi * freq * 7 * t)
+    tremble = 1 + 0.12 * np.sin(2 * np.pi * 5.5 * t)
+    return (body * tremble * np.exp(-t / decay) + chime) * np.minimum(1, t / 0.006) * fade_out(t)
 
 
-def whistle(freq, seconds):
-    """A soft, breathy lead with a little wobble."""
-    t = clock(seconds + 0.25)
-    wobble = 0.006 * np.minimum(1, t / 0.5) * np.sin(2 * np.pi * 5 * t)
-    phase = 2 * np.pi * np.cumsum(freq * (1 + wobble)) / RATE
-    env = np.minimum(1, t / 0.06) * np.minimum(1, np.maximum(0, (seconds + 0.25 - t) / 0.25))
-    return (np.sin(phase) + 0.12 * np.sin(2 * phase)) * env
+def drop(freq, seconds=0.5):
+    """A smooth synth note that dives away, like a slide at the playground."""
+    t = clock(seconds)
+    phase = 2 * np.pi * np.cumsum(freq * 2 ** (-2 * np.maximum(0, t - 0.12) / (seconds - 0.12))) / RATE
+    return (np.sin(phase) + 0.2 * np.sin(2 * phase)) * np.minimum(1, t / 0.015) * np.minimum(1, (t[-1] - t) / 0.3)
+
+
+def lead(freq, seconds):
+    """A mellow, steady synth, for answering the tune."""
+    t = clock(seconds + 0.15)
+    env = np.minimum(1, t / 0.03) * np.minimum(1, np.maximum(0, (seconds + 0.15 - t) / 0.15))
+    return sum(np.sin(2 * np.pi * freq * m * t) / m**1.9 for m in (1, 2, 3, 5)) * env
 
 
 def bass(freq, seconds, drive=1.6):
@@ -163,43 +168,46 @@ def day_beat():
     """Sunny and bouncy: 48 bars at 126 beats a minute, with the snap on beat three."""
     mix = Mix(126, 48)
     # Two bars each.
-    chords = [('F3', 'A3', 'C4', 'E4'), ('D3', 'F3', 'A3', 'C4'), ('A#2', 'D3', 'F3', 'A3'), ('C3', 'E3', 'G3', 'A3')]
+    chords = [('F3', 'A3', 'C4', 'E4'), ('D3', 'F3', 'A3', 'C4'), ('A#2', 'D3', 'F3', 'A3'), ('C3', 'E3', 'G3', 'A#3')]
     roots = ['F1', 'D1', 'A#1', 'C1']
-    # The tune, and three ways to play with it. A note marked '>' falls as it rings.
+    # The tune, and three ways to play with it. A note marked '>' dives away.
+    # The tunes step through the whole scale, with half steps and bluesy in-between
+    # notes, for a hip-hop and R&B sound: Vanessa heard five-note tunes on plucked
+    # bells as folk music from another place.
     tune = [
-        'A4 . C5 F5 . C5 . D5  . C5 . A4 C5 . . .',
-        'A4 . D5 F5 . D5 . E5  . D5 . A4 C5 . . .',
-        'A#4 . D5 F5 . D5 . G5  . F5 . D5 F5 . . .',
-        'G4 . C5 E5 . C5 . D5  E5 . G5 . E5 . D5 .',
+        'A4 . C5 E5 . F5 . E5  . C5 . A4 G4 . . .',
+        'F4 . A4 C5 . E5 . D5  . C5 . G#4 A4 . . .',
+        'D5 . F5 A5 . G5 . F5  . D5 . C5 A#4 . . .',
+        'E5 . G5 A#5 . G5 . E5  F5 . E5 . C5 . A#4 .',
     ]
-    falling = [
-        'A4 . C5 F5 . C5 . >A5  . . . A4 C5 . >F5 .',
-        'A4 . D5 F5 . D5 . >A5  . . . D5 E5 . >F5 .',
-        'A#4 . D5 F5 . D5 . >A#5  . . . D5 F5 . >G5 .',
-        'G4 . C5 E5 . G5 . >C6  . . >A5 . >G5 . >E5 .',
+    walking = [
+        'A4 . C5 E5 . F5 . >E5  . . C5 B4 A#4 . A4 .',
+        'D5 . F5 E5 . D5 . >C5  . . A4 G#4 G4 . F4 .',
+        'A#4 . D5 F5 . A5 . >G5  . . F5 E5 D#5 . D5 .',
+        'E5 . G5 A#5 . A5 . >G5  . . E5 . D5 . C5 .',
     ]
     skipping = [
-        'F5 C5 A4 . F5 C5 A4 .  C5 . D5 . F5 . . .',
-        'F5 D5 A4 . F5 D5 A4 .  D5 . E5 . A5 . . .',
-        'G5 D5 A#4 . F5 D5 A#4 .  D5 . F5 . A5 . . .',
-        'G5 E5 C5 . G5 E5 C5 .  D5 . E5 . >G5 . . .',
+        'C5 E5 F5 . C5 E5 F5 .  G5 . F5 . E5 . . .',
+        'A4 C5 E5 . A4 C5 D5 .  F5 . E5 . D5 . . .',
+        'A#4 D5 F5 . A#4 D5 A5 .  G5 . F5 . D5 . . .',
+        'C5 E5 G5 . A#4 E5 G5 .  A5 . G5 . >E5 . . .',
     ]
     sleepy = [
-        'C5 . . . >F5 . . .  A4 . . C5 . . . .',
-        'D5 . . . >F5 . . .  A4 . . E5 . . . .',
-        'D5 . . . >G5 . . .  A#4 . . F5 . . . .',
-        'E5 . . . >G5 . . .  D5 . >C6 . >A5 . >G5 .',
+        'E5 . . . C5 . . .  A4 . . G4 . . . .',
+        'F5 . . . E5 . . .  C5 . . A4 . . . .',
+        'D5 . . . F5 . . .  A5 . . G5 . . . .',
+        'G5 . . . >E5 . . .  A#4 . . . . . . .',
     ]
-    answer = [('C5', 0, 3), ('A5', 3, 3), ('G5', 6, 5), ('F5', 16, 3), ('E5', 19, 3), ('A4', 22, 6),
-              ('D5', 32, 3), ('F5', 35, 3), ('A5', 38, 5), ('G5', 48, 3), ('E5', 51, 3), ('C5', 54, 7)]
+    answer = [('E5', 0, 3), ('F5', 3, 3), ('G5', 6, 5), ('F5', 16, 3), ('E5', 19, 3), ('D5', 22, 6),
+              ('D5', 32, 3), ('F5', 35, 3), ('A5', 38, 5), ('A#5', 48, 3), ('G5', 51, 3), ('E5', 54, 5)]
     # Each section is eight bars: its melody, and which parts play in it.
     sections = [
         (tune, set()),
         (tune, {'beat'}),
-        (falling, {'beat', 'sparkle'}),
+        (walking, {'beat', 'sparkle'}),
         (skipping, {'beat', 'answer'}),
         (sleepy, {'light'}),
-        (falling, {'beat', 'answer', 'sparkle'}),
+        (walking, {'beat', 'answer', 'sparkle'}),
     ]
     for s, (melody, parts) in enumerate(sections):
         for c in range(4):
@@ -210,13 +218,13 @@ def day_beat():
             for i, name in enumerate(melody[c].split()):
                 if name == '.' or (last and i >= 12):
                     continue
-                voice = drop if name[0] == '>' else bell
+                voice = drop if name[0] == '>' else keys
                 level = 0.2 if 'answer' in parts else 0.3
                 mix.add(voice(note(name.lstrip('>'))), at + i, level, pan=0.35 * (-1) ** i, room=0.4)
             if last:
-                for i, name in enumerate(('C6', 'A5', 'G5', 'F5', 'D5', 'C5')):
-                    mix.add(bell(note(name), 0.9, 0.25), at + 12 + i / 2, 0.24, pan=0.7 - 0.28 * i, room=0.5)
-                mix.add(drop(note('A4')), at + 15, 0.26, room=0.5)
+                for i, name in enumerate(('A#5', 'G5', 'E5', 'C5', 'B4', 'A#4')):
+                    mix.add(keys(note(name), 0.9, 0.25), at + 12 + i / 2, 0.24, pan=0.7 - 0.28 * i, room=0.5)
+                mix.add(drop(note('G5')), at + 15, 0.16, room=0.5)
             if 'sparkle' in parts:
                 for i, n in ((2, 3), (6, 1), (10, 2)):
                     mix.add(bell(note(chords[c][n]) * 4, 0.9, 0.2), at + i, 0.07, pan=0.6 * (-1) ** n, room=0.8)
@@ -245,8 +253,7 @@ def day_beat():
                 mix.add(pop(420), at + 7, 0.14, pan=0.5, room=0.4)
         if 'answer' in parts:
             for name, i, long in answer:
-                if s < 5 or i + long <= 60:
-                    mix.add(whistle(note(name), long * mix.step), s * 64 + i, 0.12, room=0.6)
+                mix.add(lead(note(name), long * mix.step), s * 64 + i, 0.12, room=0.6)
     return mix.finish(2.0, 3)
 
 
