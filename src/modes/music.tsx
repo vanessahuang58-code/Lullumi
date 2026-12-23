@@ -68,7 +68,7 @@ function Tune({
 }: {
   readonly track: Track;
   readonly active: boolean;
-  readonly onPlaying: (player: AudioPlayer) => void;
+  readonly onPlaying: (player: AudioPlayer | undefined) => void;
 }) {
   const player = useAudioPlayer(track.source);
   const tell = useEffectEvent(onPlaying);
@@ -86,6 +86,8 @@ function Tune({
     return () => {
       page?.removeEventListener('pointerdown', start);
       page?.removeEventListener('keydown', start);
+      // A tune that goes away is released, so nothing may fade it after.
+      tell(undefined);
     };
   }, [player, active]);
 

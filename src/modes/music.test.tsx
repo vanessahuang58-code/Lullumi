@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { act, cleanup, render } from '@testing-library/react';
 
-import { BackgroundMusic } from './music';
+import { BackgroundMusic, useMusicFadeOut } from './music';
 
 interface FakePlayer {
   volume: number;
@@ -32,9 +32,14 @@ jest.mock('expo-audio', () => {
   };
 });
 
-const music = (on = true) => (
+function LightsOut() {
+  useMusicFadeOut();
+  return null;
+}
+
+const music = ({ on = true, lightsOut = false } = {}) => (
   <BackgroundMusic mode="day" on={on}>
-    {null}
+    {lightsOut && <LightsOut />}
   </BackgroundMusic>
 );
 const settle = () => act(() => jest.advanceTimersByTime(1500));
@@ -71,8 +76,25 @@ describe('background music', () => {
   });
 
   it('is silent when a grown-up turned it off', () => {
-    render(music(false));
+    render(music({ on: false }));
     settle();
     expect(mockPlayers).toHaveLength(0);
+  });
+
+  it('fades the story’s tune once the lights are out, and the music is on', () => {
+    mockPath = '/read';
+    const { rerender } = render(music());
+    settle();
+    const tune = mockPlayers[1];
+    rerender(music({ lightsOut: true }));
+    act(() => jest.advanceTimersByTime(45_000));
+    expect(tune?.volume).toBeCloseTo(0.15);
+
+    rerender(music({ on: false }));
+    settle();
+    const left = tune?.volume;
+    rerender(music({ on: false, lightsOut: true }));
+    act(() => jest.advanceTimersByTime(45_000));
+    expect(tune?.volume).toBe(left);
   });
 });
