@@ -3,6 +3,7 @@ import { Link, Stack as Screen, useLocalSearchParams } from 'expo-router';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
 import { FriendArt } from '@/crew/FriendArt';
+import { SoundToggle } from '@/crew/SoundToggle';
 import { crew, crewTimes, findFriend, type CrewFriend } from '@/crew/friends';
 import { stories } from '@/stories/catalog';
 import { brand } from '@/theme/palette';
@@ -58,6 +59,9 @@ function AboutFriend({ friend }: { readonly friend: CrewFriend }) {
       <View style={styles.stage}>
         <FriendArt key={friend.id} friend={friend} width={220} showOff />
       </View>
+      <Inline justify="center">
+        <SoundToggle />
+      </Inline>
       {friend.hello ? (
         // The heading already says hi.
         <Text role="body">{friend.hello.replace(/^Hi, [^!]*! /, '')}</Text>

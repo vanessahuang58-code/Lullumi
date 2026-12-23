@@ -16,6 +16,7 @@ import {
   type CrewPlace,
 } from '@/crew/friends';
 import { NamePlate, Ribbon } from '@/crew/Parchment';
+import { SoundToggle } from '@/crew/SoundToggle';
 import { brand } from '@/theme/palette';
 import { Page } from '@/ui/Page';
 
@@ -33,12 +34,13 @@ export function Crew() {
     <Page>
       <Screen.Screen options={{ title: 'Meet our companions' }} />
       <Stack gap="4">
-        <Inline>
+        <Inline justify="between" align="center">
           <Link href="/" asChild>
             <Button variant="ghost" tone="neutral" size="lg" accessibilityLabel="Back home">
               ←
             </Button>
           </Link>
+          <SoundToggle />
         </Inline>
 
         <View style={styles.poster}>
@@ -76,6 +78,10 @@ export function Crew() {
             </Button>
           </Link>
         </Inline>
+        <Text role="caption" style={styles.center}>
+          Animal sounds from Wikimedia Commons: US Fish and Wildlife Service, US National Park
+          Service, Eosin-Y, Adam Cuerden, Hü, and Benchill and Shizhao (CC BY 3.0).
+        </Text>
       </Stack>
     </Page>
   );

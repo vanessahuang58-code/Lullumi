@@ -12,6 +12,7 @@ import {
   starterIds,
 } from './friends';
 import { animalMoves } from './moves';
+import { crewSounds } from './sounds';
 
 describe('the crew', () => {
   it('gives every friend one id and a picture', () => {
@@ -55,5 +56,11 @@ describe('where the friends live', () => {
     const others = [...friendsIn('air'), ...friendsIn('water'), ...friendsIn('land')];
     expect(others).toHaveLength(crew.length - mainIds.length);
     expect(new Set(others.map((friend) => friend.id)).size).toBe(others.length);
+  });
+});
+
+describe('tap sounds', () => {
+  it('gives every friend a sound', () => {
+    expect(Object.keys(crewSounds).sort()).toEqual(crew.map((friend) => friend.id).sort());
   });
 });

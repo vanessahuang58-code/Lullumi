@@ -1,4 +1,4 @@
-import { describe, expect, it, jest } from '@jest/globals';
+import { beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { fireEvent, render, screen } from '@testing-library/react';
 
 import { friendsIn } from '@/crew/friends';
@@ -15,6 +15,15 @@ jest.mock('expo-router', () => ({
   // The page title needs the app's navigator, which this test leaves out.
   Stack: { Screen: () => null },
 }));
+
+jest.mock('expo-asset', () => ({
+  Asset: { fromModule: () => ({ uri: 'sound.mp3' }) },
+}));
+
+const play = jest.spyOn(HTMLMediaElement.prototype, 'play').mockResolvedValue(undefined);
+beforeEach(() => {
+  play.mockClear();
+});
 
 function show(page: React.ReactNode, params: typeof mockParams = {}) {
   mockParams.id = params.id;
@@ -63,6 +72,16 @@ describe('Friend', () => {
     expect(screen.queryByText('Awoo!')).toBeNull();
     fireEvent.click(screen.getByRole('button', { name: 'Tap Luna to say hi' }));
     expect(screen.getByText('Awoo!')).toBeTruthy();
+    expect(play).toHaveBeenCalledTimes(1);
+  });
+
+  it('stays quiet once sounds are turned off', () => {
+    show(<Friend />, { id: 'luna' });
+    fireEvent.click(screen.getByRole('switch', { name: 'Animal sounds' }));
+    expect(screen.getByText('🔇 Sounds off')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Tap Luna to say hi' }));
+    expect(play).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole('switch', { name: 'Animal sounds' }));
   });
 
   it('says when a friend has no book yet', () => {

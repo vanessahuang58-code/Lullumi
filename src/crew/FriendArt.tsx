@@ -6,6 +6,7 @@ import Animated, { css } from 'react-native-reanimated';
 
 import { crewPictures, type CrewFriend } from './friends';
 import { animalMove, moves } from './moves';
+import { playFriendSound } from './sounds';
 
 /** The sound word fades in above the friend, then away. */
 const pop = css.keyframes({
@@ -59,6 +60,7 @@ export function FriendArt({
       }
       onPress={() => {
         setTaps((n) => n + 1);
+        playFriendSound(friend.id);
         onPress?.();
       }}
       style={{ width }}
