@@ -12,6 +12,7 @@ import exploreTogether from '@/assets/brand/home/slides/explore-together.webp';
 import getCreative from '@/assets/brand/home/slides/get-creative.webp';
 import sleepHappier from '@/assets/brand/home/slides/sleep-happier.webp';
 import { brand } from '@/theme/palette';
+import { GildedFrame } from '@/ui/GildedFrame';
 import { useHydrated } from '@/ui/useHydrated';
 
 /** How long each picture stays before the next slides in. */
@@ -106,6 +107,9 @@ export function HomeSlides() {
         ))}
         <Pager.Indicator style={[styles.dots, { backgroundColor: theme.semantic.color.surface }]} />
       </Pager.Root>
+      <View style={styles.gilded} pointerEvents="none">
+        <GildedFrame radius={pictureRadius} />
+      </View>
       <View style={styles.arrows} pointerEvents="box-none">
         <Arrow label="Previous picture" onPress={() => turn(-1)}>
           ‹
@@ -154,6 +158,7 @@ function Arrow({
 }
 
 const pictureRatio = 1228 / 1281;
+const pictureRadius = 28;
 
 const styles = StyleSheet.create({
   // Over the picture alone, so the arrows sit at its middle, not the middle of picture and dots.
@@ -166,8 +171,9 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingHorizontal: 10,
+    paddingHorizontal: 18,
   },
+  gilded: { position: 'absolute', top: 0, left: 0, right: 0, aspectRatio: pictureRatio },
   arrow: {
     width: 44,
     height: 44,
@@ -180,7 +186,7 @@ const styles = StyleSheet.create({
   arrowInk: { color: brand.night, fontSize: 32, lineHeight: 36, fontWeight: 700 },
   frame: { width: '100%', maxWidth: 620, alignSelf: 'center' },
   // The first picture is 1228 × 1281; the others are near square and fill the same frame.
-  art: { width: '100%', aspectRatio: pictureRatio, borderRadius: 28 },
+  art: { width: '100%', aspectRatio: pictureRatio, borderRadius: pictureRadius },
   // Below the pictures, since some have labels painted along their bottom edge.
   // On a pill of their own, so they show against any sky.
   dots: {
@@ -192,5 +198,5 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
     borderRadius: 999,
   },
-  pause: { position: 'absolute', top: 12, right: 12, opacity: 0.85 },
+  pause: { position: 'absolute', top: 34, right: 34, opacity: 0.85 },
 });

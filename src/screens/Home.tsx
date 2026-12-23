@@ -10,6 +10,7 @@ import { moodList, moods, stories, type Mood } from '@/stories/catalog';
 import { brand } from '@/theme/palette';
 import { Glass } from '@/ui/Glass';
 import { SkyPage } from '@/ui/Page';
+import { useChooseSky } from '@/ui/skyTime';
 import { useHydrated } from '@/ui/useHydrated';
 
 import { HomeSlides } from './HomeSlides';
@@ -20,6 +21,7 @@ const shelfPeek = 8;
 export function Home() {
   // Nothing is picked at first, so the page offers the two vibes and no stories yet.
   const [mood, setMood] = useState<Mood>();
+  const chooseSky = useChooseSky();
 
   return (
     <SkyPage>
@@ -72,7 +74,10 @@ export function Home() {
                       radius="lg"
                       accessibilityRole="radio"
                       {...a11yState({ checked: selected })}
-                      onPress={() => setMood(kind)}
+                      onPress={() => {
+                        setMood(kind);
+                        chooseSky(kind === 'daytime' ? 'day' : 'night');
+                      }}
                       style={[styles.vibe, selected && styles.picked]}
                     >
                       <Inline gap="3" align="center" wrap="nowrap">

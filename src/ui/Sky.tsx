@@ -1,12 +1,14 @@
 import { Image } from 'expo-image';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import Animated, { css, steps } from 'react-native-reanimated';
 
 import day from '@/assets/brand/sky/day.webp';
+import dayTall from '@/assets/brand/sky/day-tall.webp';
 import night from '@/assets/brand/sky/night.webp';
 import sunrise from '@/assets/brand/sky/sunrise.webp';
 import { brand } from '@/theme/palette';
 
+import { useSkyTime } from './skyTime';
 import { useHydrated } from './useHydrated';
 
 /** Seconds each sky stays before it starts to change (twice that at the ends, where it turns back). */
@@ -30,13 +32,17 @@ const comesUp = (start: number) =>
   });
 
 /**
- * The painted galaxy behind the pages, which slowly turns to sunrise, then to
- * day, and back again. It lives behind every screen, so moving between pages
+ * The painted world behind the pages. The galaxy slowly turns to sunrise, then
+ * to a fairy tale above the clouds, and back again. Once someone picks a time of
+ * day (`useChooseSky`), that world comes up within seconds and stays. It lives behind every screen, so moving between pages
  * never restarts it. Only the colors change, so it runs with reduced motion too.
  */
 export function Sky() {
   // The later paintings wait for the page to run, so they never slow its first look.
   const hydrated = useHydrated();
+  const time = useSkyTime();
+  const { width, height } = useWindowDimensions();
+  const daytime = height > width ? dayTall : day;
   return (
     <View
       style={[StyleSheet.absoluteFill, styles.sky]}
@@ -53,7 +59,19 @@ export function Sky() {
             <Painting source={sunrise} />
           </Animated.View>
           <Animated.View style={[StyleSheet.absoluteFill, dawn.layer, dawn.day]}>
-            <Painting source={day} />
+            <Painting source={daytime} />
+          </Animated.View>
+          <Animated.View
+            style={[StyleSheet.absoluteFill, pick.layer, time === 'night' && pick.up]}
+            testID="picked-night"
+          >
+            <Painting source={night} />
+          </Animated.View>
+          <Animated.View
+            style={[StyleSheet.absoluteFill, pick.layer, time === 'day' && pick.up]}
+            testID="picked-day"
+          >
+            <Painting source={daytime} />
           </Animated.View>
         </>
       ) : null}
@@ -75,6 +93,11 @@ function Painting({ source }: { readonly source: number }) {
 
 const styles = StyleSheet.create({
   sky: { backgroundColor: brand.night, overflow: 'hidden' },
+});
+
+const pick = css.create({
+  layer: { opacity: 0, transitionProperty: 'opacity', transitionDuration: '2.5s' },
+  up: { opacity: 1 },
 });
 
 const dawn = css.create({

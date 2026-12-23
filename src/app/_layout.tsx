@@ -6,6 +6,7 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { ThemeRoot } from '@/theme/ThemeRoot';
 import { ClickStars } from '@/ui/ClickStars';
 import { Sky } from '@/ui/Sky';
+import { SkyTimeProvider } from '@/ui/skyTime';
 
 /** Screens are see-through, so the sky shows behind the pages that don't paint their own surface. */
 const seeThrough = {
@@ -18,11 +19,13 @@ export default function RootLayout() {
     <DataProvider>
       <GestureHandlerRootView style={styles.root}>
         <ThemeRoot>
-          <Sky />
-          <ThemeProvider value={seeThrough}>
-            {/* A slide would show both see-through screens side by side. */}
-            <Stack screenOptions={{ headerShown: false, animation: 'fade' }} />
-          </ThemeProvider>
+          <SkyTimeProvider>
+            <Sky />
+            <ThemeProvider value={seeThrough}>
+              {/* A slide would show both see-through screens side by side. */}
+              <Stack screenOptions={{ headerShown: false, animation: 'fade' }} />
+            </ThemeProvider>
+          </SkyTimeProvider>
           <ClickStars />
         </ThemeRoot>
       </GestureHandlerRootView>

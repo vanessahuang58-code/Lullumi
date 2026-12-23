@@ -1,10 +1,15 @@
-"""Repaints the galaxy behind the app in sunrise and daytime colors.
+"""Makes the sunrise and daytime skies behind the app.
 
-Needs Pillow and NumPy. Reads assets/brand/sky/night.webp and writes sunrise.webp and
-day.webp beside it: the same painting, line for line, so src/ui/Sky.tsx can fade from
-one to the next. Never edit those two by hand.
+Needs Pillow, NumPy, Node and the repository's packages (`yarn install`). Writes, in
+assets/brand/sky/, beside night.webp:
+  sunrise.webp             the night galaxy, line for line, in sunrise colors
+  day.webp, day-tall.webp  the fairy tale above the clouds that cloud-kingdom.mjs draws,
+                           with a watercolor-on-paper texture; the tall one is for phones
+src/ui/Sky.tsx fades from one to the next. Never edit these by hand.
 """
 
+import subprocess
+import tempfile
 from pathlib import Path
 
 import numpy as np
@@ -51,11 +56,41 @@ repaint(
     nebula=[(0, "#4a2a5e"), (0.25, "#b0609c"), (0.6, "#f093a0"), (1, "#ffe0d0")],
     stars=[(0, "#5a2f3c"), (0.4, "#f08a4b"), (0.8, "#ffd27a"), (1, "#fff3cf")],
 )
-repaint(
-    "day",
-    high=[(0, "#4c6a9c"), (0.22, "#79b1e6"), (0.6, "#aed6f5"), (1, "#ffffff")],
-    middle=[(0, "#6f6a9c"), (0.22, "#c3bdea"), (0.6, "#e6d3f0"), (1, "#fffaff")],
-    low=[(0, "#8a6a86"), (0.22, "#fbb9a0"), (0.6, "#ffd9b4"), (1, "#fffaf0")],
-    nebula=[(0, "#7a6a98"), (0.22, "#efaecb"), (0.6, "#fdd0d8"), (1, "#fffafa")],
-    stars=[(0, "#8a5a3c"), (0.4, "#f4a64a"), (0.8, "#ffd666"), (1, "#fff6d2")],
-)
+
+
+def noise(shape, cell, random):
+    """Soft blotches from -1 to 1, each about `cell` pixels wide."""
+    height, width = shape
+    grid = random.uniform(-1, 1, (height // cell + 3, width // cell + 3)).astype("float32")
+    soft = Image.fromarray(grid).resize((width + 2 * cell, height + 2 * cell), Image.BICUBIC)
+    return np.asarray(soft)[cell : cell + height, cell : cell + width]
+
+
+def watercolor(drawing):
+    """The drawing as if painted: pools of pigment, a paper grain and flecks of light paint."""
+    pixels = np.asarray(drawing.convert("RGB")).astype("float32") / 255
+    shape = pixels.shape[:2]
+    random = np.random.default_rng(12)
+    pools = noise(shape, 120, random) * 0.5 + noise(shape, 40, random) * 0.35
+    # Pigment gathers in thin rims where a wash dried.
+    rims = np.exp(-((np.abs(noise(shape, 60, random) + noise(shape, 22, random) * 0.5)) / 0.05) ** 2)
+    grain = noise(shape, 5, random) * 0.6 + noise(shape, 2, random) * 0.6
+    down, across = np.mgrid[: shape[0], : shape[1]]
+    weave = np.sin(across * 1.9) * 0.5 + np.sin(down * 1.9) * 0.5
+    wash = pools * 0.05 - rims * 0.022 + grain * 0.042 + weave * 0.012
+    # Paint shows most in the middle tones; ink and white paper stay clean.
+    light = pixels @ np.array([0.2126, 0.7152, 0.0722], "float32")
+    strength = (0.5 + 1.6 * light * (1 - light) * 2)[..., None]
+    painted = pixels * (1 + wash[..., None] * strength)
+    painted += noise(shape, 90, random)[..., None] * np.array([0.022, 0.002, -0.02], "float32")
+    flecks = Image.fromarray(((random.random(shape) > 0.99965) * 255).astype("uint8"))
+    flecks = np.asarray(flecks.filter(ImageFilter.MaxFilter(3))).astype("float32")[..., None] / 255
+    painted += (np.array([1, 0.97, 0.86], "float32") - painted) * flecks * 0.75
+    return Image.fromarray((np.clip(painted, 0, 1) * 255).astype("uint8"))
+
+
+with tempfile.TemporaryDirectory() as folder:
+    subprocess.run(["node", Path(__file__).with_name("cloud-kingdom.mjs"), folder], check=True)
+    for name in ("day", "day-tall"):
+        painting = watercolor(Image.open(Path(folder) / f"{name}.png"))
+        painting.save(SKY / f"{name}.webp", quality=74, method=6)

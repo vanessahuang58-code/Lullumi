@@ -10,6 +10,10 @@ export const brand = {
   violet: '#6c5ce7',
   /** The moon's glow, used in the logo and for warm highlights. */
   honey: '#f6b94a',
+  /** The deep and the bright of the gold frames, either side of honey, and the ink round them. */
+  gilt: '#b8762a',
+  giltShine: '#fff0b8',
+  frameInk: '#4a3560',
   /** Dawn peach, the meadow's second warm tone. */
   peach: '#ffb59a',
   /** Deepest night, the logo's sky. */
