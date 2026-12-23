@@ -1,5 +1,6 @@
 import { describe, expect, it } from '@jest/globals';
 
+import { kidSheets } from './kid-sheets';
 import {
   AvatarLook,
   lookFromSaved,
@@ -84,6 +85,15 @@ describe('startAs', () => {
   });
 });
 
+describe('kid layers', () => {
+  it('have a painted sheet for every hairstyle and outfit named', () => {
+    for (const kid of kids) {
+      expect(kidSheets[kid].hair).toHaveLength(kidLayers[kid].hair.length);
+      expect(kidSheets[kid].outfits).toHaveLength(kidLayers[kid].outfits.length);
+    }
+  });
+});
+
 describe('surprise', () => {
   it('always changes the hair or the outfit, to one the kid has', () => {
     for (const kid of kids)
@@ -95,6 +105,7 @@ describe('surprise', () => {
         expect(features.skin).toBe(look.skin);
         const outfit = surprise(look, 'outfit', () => roll);
         expect(outfit.outfit).not.toBe(look.outfit);
+        expect(outfit.accessories).toEqual(look.accessories);
         expect(AvatarLook.process(outfit)).toMatchObject(outfit);
       }
   });
@@ -121,19 +132,42 @@ describe('saved looks', () => {
     expect(lookFromSaved(saved)).toEqual(look);
   });
 
-  it('turn the old boy in the star cap into the boy wearing it', () => {
-    const old = { kid: 'boy2', skin: 'Honey', hairStyle: 'Middle part', accessories: [] };
-    expect(lookFromSaved(old)).toEqual({
+  it('turn the old boy in the star cap into the boy wearing it, with the hair he picked', () => {
+    const old = {
+      kid: 'boy2',
+      skin: 'Honey',
+      hairStyle: 'Middle part',
+      accessories: ['Headphones'],
+    };
+    const look = AvatarLook.process(lookFromSaved(old));
+    expect(look).toMatchObject({
       kid: 'boy',
       skin: 5,
-      hairStyle: kidLayers.boy.hair.indexOf('Loose waves'),
+      hairStyle: kidLayers.boy.hair.indexOf('Middle part'),
       outfit: kidLayers.boy.outfits.findIndex((o) => o.name === 'Patch jacket'),
       accessories: [named('Star cap')],
     });
   });
 
+  it('keep the star clip the girl used to be painted with, unless another clip was picked', () => {
+    const old = { kid: 'girl', hairStyle: 'Low buns' };
+    expect(lookFromSaved({ ...old, accessories: [] })).toEqual({
+      kid: 'girl',
+      hairStyle: kidLayers.girl.hair.indexOf('Space buns'),
+      accessories: [starClip],
+    });
+    const bow = lookFromSaved({ ...old, accessories: ['Bow'] });
+    expect(AvatarLook.process(bow).accessories).toEqual([named('Bow')]);
+  });
+
+  it('respect a star clip taken off since', () => {
+    const look = { ...startingLook('girl'), accessories: [] };
+    expect(lookFromSaved(lookToSaved(look))).toEqual(look);
+  });
+
   it("leave out hair that isn't the kid's own", () => {
-    expect(lookFromSaved({ kid: 'boy', hairStyle: 'Space buns' })).toEqual({ kid: 'boy' });
+    const saved = { kid: 'boy', outfit: 'Zip hoodie', hairStyle: 'Space buns' };
+    expect(lookFromSaved(saved)).toEqual({ kid: 'boy', outfit: 5 });
   });
 
   it('start over from anything unreadable', () => {
@@ -145,12 +179,18 @@ describe('saved looks', () => {
   });
 
   it('leave out names no longer offered', () => {
-    expect(lookFromSaved({ kid: 'girl', skin: 'Moon dust', accessories: ['Cape', 'Bow'] })).toEqual(
-      {
+    expect(
+      lookFromSaved({
         kid: 'girl',
-        accessories: [named('Bow')],
-      },
-    );
+        outfit: 'Overalls',
+        skin: 'Moon dust',
+        accessories: ['Cape', 'Bow'],
+      }),
+    ).toEqual({
+      kid: 'girl',
+      outfit: 4,
+      accessories: [named('Bow')],
+    });
   });
 });
 

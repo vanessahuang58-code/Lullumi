@@ -24,9 +24,9 @@ export function Choices({
   readonly picked: number;
   readonly onPick: (index: number) => void;
   readonly size: { readonly w: number; readonly h: number };
-  /** Which choices show as picked, where several can be. The arrows are left out then. */
+  /** Which choices show as picked, where several can be. */
   readonly isOn?: (index: number) => boolean;
-  /** What is picked, in place of the picked name. Given where several can be picked. */
+  /** What is picked, in place of the picked name. There are no arrows to step through then. */
   readonly says?: string;
 }) {
   const n = options.length;

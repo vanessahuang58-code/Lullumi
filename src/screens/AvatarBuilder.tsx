@@ -18,6 +18,7 @@ import type { Focus, KidPart } from '@/avatar/camera';
 import { Choices } from '@/avatar/Choices';
 import { Hero, KidWindow } from '@/avatar/Hero';
 import {
+  friendOf,
   getAvatarLook,
   saveAvatarLook,
   startAs,
@@ -75,6 +76,9 @@ const sideBySide = 760;
 /** The builder's pages: the kid's features, their outfit, then their friend. */
 type PageNumber = 0 | 1 | 2;
 const lastPage = 2;
+
+/** How many picks Undo can take back. */
+const undoSteps = 30;
 
 /** The tabs of the kid's two pages. Each turns the camera to what it changes. */
 const pageTabs = {
@@ -221,14 +225,15 @@ function Builder({
       setLook((l) => ({ ...l, [key]: value }));
   /** Changes the kid, remembering how they were, with a hop and a sparkle. */
   const change = (part: KidPart, next: LookValues) => {
-    setBefore((all) => [...all.slice(-29), look]);
+    setBefore((all) => [...all, look].slice(-undoSteps));
     setLook(next);
     setCheer((c) => ({ part, count: (c?.count ?? 0) + 1 }));
   };
   const undo = () => {
     const last = before.at(-1);
     if (!last) return;
-    setLook(last);
+    // Undo is for the kid: the friend stays as dressed.
+    setLook((l) => ({ ...last, ...friendOf(l) }));
     setBefore(before.slice(0, -1));
   };
 
@@ -261,6 +266,8 @@ function Builder({
     top();
   };
   const turnTo = (next: PageNumber) => {
+    // The kid leaves the stage for the friend's page: don't cheer again on return.
+    setCheer(undefined);
     if (next !== lastPage) return openTab(pageTabs[next][0]);
     setPage(next);
     top();
@@ -403,8 +410,10 @@ function KidChoices({
   const layers = kidLayers[kid];
   const pick =
     <K extends keyof LookValues>(part: KidPart, key: K) =>
-    (value: LookValues[K]) =>
-      onChange(part, { ...look, [key]: value });
+    (value: LookValues[K]) => {
+      // Tapping what is already picked changes nothing.
+      if (value !== look[key]) onChange(part, { ...look, [key]: value });
+    };
   const colorRow = (
     title: string,
     part: KidPart,

@@ -186,20 +186,21 @@ export class AvatarLook extends Entity implements LookValues {
   }
 }
 
+/** The friend part of a look: who it is and its dress-up. */
+export function friendOf(look: LookValues) {
+  const { companion, petSex, petFur, petMarkings, petEye, petHead, petBody } = look;
+  return { companion, petSex, petFur, petMarkings, petEye, petHead, petBody };
+}
+
 /**
  * The look another kid starts with: their own hair and clothes, with the skin
  * tone and friend already picked.
  */
 export function startAs(kid: Kid, look: LookValues): LookValues {
-  const { companion, petSex, petFur, petMarkings, petEye, petHead, petBody } = look;
-  return {
-    ...startingLook(kid),
-    ...{ companion, petSex, petFur, petMarkings, petEye, petHead, petBody },
-    skin: look.skin,
-  };
+  return { ...startingLook(kid), ...friendOf(look), skin: look.skin };
 }
 
-/** A surprise for one page of the builder: new hair and eyes, or a new outfit. Skin stays. */
+/** A surprise for one page of the builder: new hair and eyes, or a new outfit. Skin and accessories stay. */
 export function surprise(
   look: LookValues,
   page: 'features' | 'outfit',
@@ -227,7 +228,6 @@ export function surprise(
     bottom: pattern(clothPatterns.length),
     shoeColor: any(clothColors.length),
     shoes: pattern(shoePatterns.length),
-    accessories: [any(accessories.length)],
   };
 }
 
@@ -298,23 +298,45 @@ export function lookToSaved(look: LookValues): SavedLook {
   return saved;
 }
 
-/** The kid in a star cap was his own kid once; now he is the boy in the cap and patched jacket. */
-function fromOldKid(saved: SavedLook): SavedLook {
-  if (saved.kid !== 'boy2') return saved;
+/** Hairstyles from before each kid had their own, and the closest one now. */
+const oldHair: Readonly<Record<string, string>> = {
+  Curly: 'Wavy bob',
+  'Low buns': 'Space buns',
+  Shaggy: 'Messy',
+  Wavy: 'Loose waves',
+  'Little ponytail': 'Top knot',
+};
+
+/**
+ * Brings a look saved before outfits (it has none) up to date. The girl's star
+ * clip was part of her painting, so it wasn't saved; nor was the star cap of
+ * the second boy, who is now the boy in that cap and patched jacket.
+ */
+function fromOldLook(saved: SavedLook): SavedLook {
+  if (saved.outfit !== undefined || typeof saved.kid !== 'string') return saved;
   const worn = Array.isArray(saved.accessories) ? saved.accessories : [];
+  const old = String(saved.hairStyle);
+  const hairStyle = oldHair[old] ?? old;
+  if (saved.kid === 'boy2')
+    return {
+      ...saved,
+      kid: 'boy',
+      hairStyle,
+      outfit: 'Patch jacket',
+      accessories: [...worn, 'Star cap'],
+    };
   return {
     ...saved,
-    kid: 'boy',
-    hairStyle: 'Loose waves',
-    outfit: 'Patch jacket',
-    accessories: ['Star cap', ...worn],
+    hairStyle,
+    // First, so a clip picked since then takes its place.
+    accessories: saved.kid === 'girl' ? ['Star clip', ...worn] : worn,
   };
 }
 
 /** Reads a saved look back; a name no longer offered is left out, so it starts as the painting. */
 export function lookFromSaved(stored: SavedLook | null | undefined): Partial<LookValues> {
   if (typeof stored !== 'object' || stored === null) return {};
-  const saved = fromOldKid(stored);
+  const saved = fromOldLook(stored);
   const look: Record<string, unknown> = {};
   if (typeof saved.kid === 'string') look.kid = saved.kid;
   for (const key of choiceKeys) {
