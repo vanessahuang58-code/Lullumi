@@ -1,24 +1,8 @@
 /** The character builder's paintings and drawings, and where things sit in them. */
-import boyGarmentBottom from '@/assets/avatar/garments/boy-bottom.png';
-import boyGarmentShoes from '@/assets/avatar/garments/boy-shoes.png';
-import boyGarmentTop from '@/assets/avatar/garments/boy-top.png';
-import boy2GarmentBottom from '@/assets/avatar/garments/boy2-bottom.png';
-import boy2GarmentShoes from '@/assets/avatar/garments/boy2-shoes.png';
-import boy2GarmentTop from '@/assets/avatar/garments/boy2-top.png';
-import girlGarmentBottom from '@/assets/avatar/garments/girl-bottom.png';
-import girlGarmentShoes from '@/assets/avatar/garments/girl-shoes.png';
-import girlGarmentTop from '@/assets/avatar/garments/girl-top.png';
 import patternSheet from '@/assets/avatar/garments/patterns.png';
 import accessorySheet from '@/assets/avatar/acc.webp';
-import boy from '@/assets/avatar/boy.webp';
-import boy2 from '@/assets/avatar/boy2.webp';
 import drawnAccessorySheet from '@/assets/avatar/extras/accessories.png';
-import hairFaceSheet from '@/assets/avatar/extras/hair-face.png';
-import hairLineSheet from '@/assets/avatar/extras/hair-line.png';
-import hairShapeSheet from '@/assets/avatar/extras/hair-shape.png';
 import drawnPetSheet from '@/assets/avatar/extras/pets.png';
-import girl from '@/assets/avatar/girl.webp';
-import lidSheet from '@/assets/avatar/lids.webp';
 import paper from '@/assets/avatar/paper.png';
 import bunnyBody from '@/assets/avatar/pets/bunny-body.png';
 import bunnyHead from '@/assets/avatar/pets/bunny-head.png';
@@ -64,24 +48,12 @@ import companionRibbonImage from '@/assets/avatar/ribbon-companion.png';
 import stage from '@/assets/avatar/stage.webp';
 import thumbSheet from '@/assets/avatar/thumbs.webp';
 
-import type { Garment, Kid, PaintedPet as PaintedPetName, PetId } from './options';
-
-export const kidSheets: Readonly<Record<Kid, number>> = { girl, boy, boy2 };
-
-export const garmentSheets: Readonly<Record<Kid, Readonly<Record<Garment, number>>>> = {
-  girl: { top: girlGarmentTop, bottom: girlGarmentBottom, shoes: girlGarmentShoes },
-  boy: { top: boyGarmentTop, bottom: boyGarmentBottom, shoes: boyGarmentShoes },
-  boy2: { top: boy2GarmentTop, bottom: boy2GarmentBottom, shoes: boy2GarmentShoes },
-};
+import type { Kid, PaintedPet as PaintedPetName, PetId } from './options';
 
 export {
   accessorySheet,
   drawnAccessorySheet,
   drawnPetSheet,
-  hairFaceSheet,
-  hairLineSheet,
-  hairShapeSheet,
-  lidSheet,
   paper,
   patternSheet,
   ribbon,
@@ -98,7 +70,6 @@ export const ribbonSize = { w: 572, h: 150 } as const;
 export const kidPlace: Readonly<Record<Kid, { x: number; y: number; scale: number }>> = {
   girl: { x: 31, y: 58, scale: 1.0147 },
   boy: { x: 52, y: 37, scale: 0.822 },
-  boy2: { x: 44, y: 25, scale: 0.817 },
 };
 
 /** The painted accessories sheet: 260 × 210 frames, each item's size inside its frame. */
@@ -120,15 +91,61 @@ export const paintedAccessoryFrames = {
 /** The drawn accessories sheet: 260 × 210 frames, 12 of them. */
 export const drawnAccessoryFrames = { w: 260, h: 210, count: 12 } as const;
 
-/** The closed-eye paintings for blinking: one column per kid, one row per skin tone. */
-export const lids: Readonly<
-  Record<Kid, { box: readonly [number, number, number, number]; column: number }>
-> = {
-  girl: { box: [150, 84, 145, 83], column: 0 },
-  boy: { box: [122, 149, 140, 72], column: 145 },
-  boy2: { box: [133, 140, 132, 58], column: 285 },
+/** Each kid's size, as painted: every layer, freckle and accessory is placed on it. */
+export const kidSize: Readonly<Record<Kid, { readonly w: number; readonly h: number }>> = {
+  girl: { w: 332, h: 562 },
+  boy: { w: 356, h: 718 },
 };
-export const lidSheetSize = { w: 417, h: 1328 } as const;
+
+/** Freckle dots, as [x, y, radius]. */
+export const freckleDots: Readonly<Record<Kid, readonly (readonly [number, number, number])[]>> = {
+  girl: [
+    [210.7, 138.0, 2.0],
+    [240.4, 144.7, 1.5],
+    [213.5, 136.2, 1.7],
+    [225.2, 148.1, 2.1],
+    [240.2, 150.9, 2.1],
+    [210.2, 132.4, 1.8],
+    [225.8, 144.6, 2.0],
+    [231.7, 146.6, 1.7],
+    [209.0, 153.7, 1.5],
+    [243.1, 151.6, 1.9],
+    [203.8, 147.6, 1.7],
+    [244.3, 140.5, 1.8],
+    [272.0, 133.9, 2.0],
+    [279.5, 145.7, 1.8],
+    [281.9, 133.9, 1.7],
+    [269.7, 140.5, 1.4],
+    [281.8, 137.8, 2.0],
+    [281.5, 133.4, 2.0],
+    [279.0, 133.8, 1.5],
+    [289.0, 144.4, 1.4],
+  ],
+  boy: [
+    [160.3, 209.3, 1.8],
+    [157.0, 218.8, 2.0],
+    [146.5, 204.4, 1.3],
+    [157.2, 209.9, 1.9],
+    [139.8, 219.3, 1.5],
+    [149.0, 223.3, 1.4],
+    [142.3, 216.3, 1.7],
+    [157.5, 207.3, 1.3],
+    [142.6, 216.7, 1.9],
+    [156.5, 210.1, 1.5],
+    [150.5, 216.1, 1.5],
+    [135.1, 219.9, 1.8],
+    [157.8, 207.8, 1.9],
+    [135.5, 220.2, 1.7],
+    [245.8, 205.7, 1.8],
+    [238.7, 208.0, 1.3],
+    [245.5, 209.2, 1.8],
+    [244.7, 209.3, 1.8],
+    [243.2, 205.0, 1.8],
+    [239.2, 207.0, 1.6],
+    [246.7, 203.7, 1.9],
+    [238.9, 208.2, 2.0],
+  ],
+};
 
 /** Each kid's eyes, left then right: accessories are placed from them. */
 export const eyes: Readonly<
@@ -142,31 +159,24 @@ export const eyes: Readonly<
     [157, 191],
     [234, 182],
   ],
-  boy2: [
-    [165, 177],
-    [240, 167],
-  ],
 };
 
 /** Where a purse hangs on each kid: centre x, centre y, width. */
 export const pursePlace: Readonly<Record<Kid, readonly [number, number, number]>> = {
   girl: [292, 330, 92],
-  boy: [300, 445, 104],
-  boy2: [312, 440, 104],
+  boy: [258, 462, 92],
 };
 
 /** The middle of each kid's collar, where necklaces and bow ties sit. */
 export const collar: Readonly<Record<Kid, readonly [number, number]>> = {
   girl: [214, 212],
   boy: [190, 268],
-  boy2: [198, 256],
 };
 
 /** Each kid's visible ear lobe, where an earring hangs. */
 export const earLobe: Readonly<Record<Kid, readonly [number, number]>> = {
   girl: [126, 178],
   boy: [103, 236],
-  boy2: [112, 222],
 };
 
 /** A painted companion: its body and its nodding head, drawn the same size. */
@@ -192,9 +202,6 @@ export const moth = { body: mothBody, wings: [mothWingA, mothWingB], w: 321, h: 
 export const drawnPetFrames = { w: 280, h: 300, count: 4 } as const;
 /** The pattern tile sheet: 64 × 64 tiles. */
 export const patternTiles = { size: 64, count: 15 } as const;
-/** The hairstyle sketch sheets: 128 × 104 frames. */
-export const hairSketchFrames = { w: 128, h: 104, count: 9 } as const;
-
 /** Each dress-up friend's layer sheets, by part (see scripts/avatar/pets.py). */
 export const petLayerSheets: Readonly<Record<PetId, { body: number; head?: number }>> = {
   cat: { body: catBodyLayers, head: catHeadLayers },

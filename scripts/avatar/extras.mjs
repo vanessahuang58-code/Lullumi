@@ -1,14 +1,11 @@
 // Draws the character builder's extra pieces that have no painting yet: more
-// accessories, the four newest pets, and the hairstyle sketches. Run
+// accessories and the four newest pets. Run
 // `node scripts/avatar/extras.mjs` after changing it; never edit the generated
 // files in assets/avatar/extras by hand.
 //
 // Writes, each a sprite sheet of equal frames stacked top to bottom:
 //   accessories.png  260 × 210 frames, in the order of `accessories` below
 //   pets.png         280 × 300 frames, in the order of `pets` below
-//   hair-face.png    128 × 104 frames: a face for each hairstyle sketch
-//   hair-shape.png   128 × 104 frames: that sketch's hair in white, tinted in the app
-//   hair-line.png    128 × 104 frames: that hair's ink outline, laid on top
 import { Resvg } from '@resvg/resvg-js';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -216,52 +213,6 @@ const pets = {
     <path d="M128 178 q12 9 24 0" fill="none" stroke="${ink}" stroke-width="5" stroke-linecap="round"/>`,
 };
 
-// The hairstyle sketches from the builder canvas (60 × 50 drawing space, shown in a 128 × 104 frame).
-const hairSketches = [
-  [
-    'M15 28 C14 14 22 8 32 8 C40 4 48 8 46 16 C47 22 45 26 45 28 C40 22 30 20 22 22 C19 23 17 26 15 28 Z',
-    'M30 9 C34 12 38 13 43 12',
-  ],
-  [
-    'M15.5 27 C15 15 22 11 30 11 C38 11 45 15 44.5 27 C42 21 38 18 30 18 C22 18 18 21 15.5 27 Z',
-    'M22 14 C25 13 28 13 31 14',
-  ],
-  [
-    'M15 30 C13 16 21 9 30 9 C40 9 47 16 45 30 L42 24 L39 29 L36 23 L32 28 L29 22 L25 28 L22 23 L19 29 Z',
-    'M24 12 L27 16 M33 11 L35 15',
-  ],
-  [
-    'M15 28 L14 18 L19 20 L19 9 L25 15 L28 5 L32 14 L37 6 L39 16 L45 11 L44 20 L47 21 L45 28 C40 21 21 21 15 28 Z',
-    'M28 12 L29 18 M37 12 L36 18',
-  ],
-  [
-    'M15 29 C10 26 12 19 16 18 C15 12 21 9 25 11 C27 6 34 6 36 10 C41 8 46 12 44 17 C49 19 48 26 45 29 C40 22 21 22 15 29 Z',
-    'M20 17 C22 15 24 17 22 19 M29 12 C31 10 33 12 31 14 M38 15 C40 13 42 15 40 17',
-  ],
-  [
-    'M15 28 C14 15 22 10 31 10 C40 10 46 15 45 28 C44 22 41 19 38 18 C33 16 26 17 22 20 C19 22 17 25 15 28 Z',
-    'M24 11 C25 15 27 17 28 18',
-  ],
-  [
-    'M15.5 26 C16 15 22 12 30 12 C38 12 44 15 44.5 26 C40 20 20 20 15.5 26 Z',
-    'M22 16 L22.5 16 M28 14 L28.5 14 M34 15 L34.5 15 M39 18 L39.5 18',
-  ],
-  [
-    'M15 28 C14 15 22 10 30 10 C38 10 46 15 45 28 L45 23 C38 21 22 21 15 23 Z',
-    'M20 22 L20 18 M26 21.5 L26 17 M32 21.5 L32 17 M38 22 L38 18',
-  ],
-  [
-    'M15 26 C15 14 22 9 31 9 C41 9 47 14 46 22 C42 20 37 21 33 25 C28 29 22 29 18 26 C17 27 16 27 15 26 Z',
-    'M24 13 C30 12 38 14 43 18',
-  ],
-];
-
-const sketchFace = `
-  <path d="M13 29 C11 27 11 33 14 33 M47 29 C49 27 49 33 46 33" fill="#F2B98E" stroke="${ink}" stroke-width="1.6"/>
-  <path d="M15 30 C15 19 22 14 30 14 C38 14 45 19 45 30 C45 39 38 45 30 45 C22 45 15 39 15 30 Z" fill="#F2B98E" stroke="${ink}" stroke-width="1.8"/>
-  <path d="M24.5 31 L24.5 32.5 M35.5 31 L35.5 32.5" fill="none" stroke="${ink}" stroke-width="2.4" stroke-linecap="round"/>
-  <path d="M27 38 C29 39.5 31 39.5 33 38" fill="none" stroke="${ink}" stroke-width="1.4" stroke-linecap="round"/>`;
-
 /** Renders SVG frames of one size into one PNG, stacked top to bottom. */
 function sheet(file, w, h, frames, viewBox = `0 0 ${w} ${h}`, scale = 1) {
   const body = frames
@@ -277,29 +228,5 @@ function sheet(file, w, h, frames, viewBox = `0 0 ${w} ${h}`, scale = 1) {
 
 sheet('accessories.png', 260, 210, Object.values(accessories));
 sheet('pets.png', 280, 300, Object.values(pets));
-sheet(
-  'hair-face.png',
-  128,
-  104,
-  hairSketches.map(() => sketchFace),
-  '9 3 42 44',
-);
-sheet(
-  'hair-shape.png',
-  128,
-  104,
-  hairSketches.map(([d, detail]) => `<path d="${d}" fill="#fff"/>`),
-  '9 3 42 44',
-);
-sheet(
-  'hair-line.png',
-  128,
-  104,
-  hairSketches.map(
-    ([d, detail]) =>
-      `<path d="${d}" fill="none" stroke="${ink}" stroke-width="1.8" stroke-linejoin="round"/><path d="${detail}" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="1.3" stroke-linecap="round"/>`,
-  ),
-  '9 3 42 44',
-);
 console.log('accessories:', Object.keys(accessories).join(', '));
 console.log('pets:', Object.keys(pets).join(', '));

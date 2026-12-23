@@ -3,6 +3,8 @@ export const pages = [
   '',
   'welcome',
   'avatar',
+  'avatar?kid=girl',
+  'avatar?kid=boy',
   'tour',
   'library',
   'read',

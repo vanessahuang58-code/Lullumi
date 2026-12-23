@@ -1,84 +1,36 @@
-import garmentBoxes from './garments.json';
+import kidLayersJson from './kid-layers.json';
 import petLayersJson from './pet-layers.json';
 import petThings from './pet-things.json';
 import sprites from './sprites.json';
 
-/** The three painted kids a child can start from. */
-export type Kid = 'girl' | 'boy' | 'boy2';
-export interface KidInfo {
-  readonly id: Kid;
-  readonly name: string;
-  readonly thumb: string;
-  /** What the painting wears, for the outfit rows' titles. */
-  readonly top: string;
-  readonly bottom: string;
-  /** The thumbnail of the painted outfit, for the "Painted" colour. */
-  readonly outfitThumb: string;
-  /** How many freckles the painting starts with (0 to 3). */
-  readonly freckles: number;
+/** The two kids a child can be. Each has its own hairstyles and outfits. */
+export type Kid = 'girl' | 'boy';
+export const kids: readonly Kid[] = ['girl', 'boy'];
+export const kidNames: Readonly<Record<Kid, string>> = { girl: 'Girl', boy: 'Boy' };
+
+type Box = readonly [x: number, y: number, w: number, h: number];
+
+/**
+ * Each kid's painted layers: every hairstyle and outfit is cut to fit the same
+ * body, so any of them can be swapped in. Boxes say where a sheet's frames sit
+ * on the kid; the sheets themselves are in kid-sheets.ts.
+ */
+export interface KidLayers {
+  readonly head: Box;
+  readonly hair: readonly string[];
+  readonly outfit: Box;
+  /** Each outfit's name and the colours it was painted in. */
+  readonly outfits: readonly {
+    readonly name: string;
+    readonly top: string;
+    readonly bottom: string;
+  }[];
+  readonly face: Box;
+  readonly body: Box;
+  readonly shoes: Box;
+  readonly shoeColor: string;
 }
-export const kids: readonly KidInfo[] = [
-  {
-    id: 'girl',
-    name: 'Long waves',
-    thumb: 'look1',
-    top: 'Shirt',
-    bottom: 'Skirt',
-    outfitThumb: 'of1',
-    freckles: 2,
-  },
-  {
-    id: 'boy',
-    name: 'Cosy hoodie',
-    thumb: 'blook1',
-    top: 'Hoodie',
-    bottom: 'Pants',
-    outfitThumb: 'bof1',
-    freckles: 0,
-  },
-  {
-    id: 'boy2',
-    name: 'Star cap',
-    thumb: 'blook2',
-    top: 'Hoodie',
-    bottom: 'Pants',
-    outfitThumb: 'bof1',
-    freckles: 0,
-  },
-];
-export const kidInfo = (kid: Kid): KidInfo => kids.find((k) => k.id === kid)!;
-
-/** The painting of one kid: its size and where each recolourable part sits in its sheet. */
-export const heroes = sprites.heroes as unknown as Readonly<
-  Record<
-    Kid,
-    {
-      readonly w: number;
-      readonly h: number;
-      readonly sheetW: number;
-      readonly sheetH: number;
-      /** Freckle dots, as [x, y, radius], from fewest to most. */
-      readonly freckles: readonly (readonly [number, number, number])[];
-      readonly layers: Readonly<
-        Record<
-          'skin' | 'hair' | 'eye',
-          {
-            readonly box: readonly [number, number, number, number];
-            readonly default: number;
-            readonly colors: readonly (readonly [string, string])[];
-            /** Where each colour's painting sits in the sheet; null where the base already shows it. */
-            readonly rows: readonly (readonly [number, number] | null)[];
-          }
-        >
-      >;
-    }
-  >
->;
-
-/** Where each garment's sheet sits on each kid, as [x, y, w, h]. */
-export const garments = garmentBoxes as unknown as Readonly<
-  Record<Kid, Readonly<Record<Garment, readonly [number, number, number, number]>>>
->;
+export const kidLayers = kidLayersJson as unknown as Readonly<Record<Kid, KidLayers>>;
 
 export type Garment = 'top' | 'bottom' | 'shoes';
 
@@ -92,9 +44,59 @@ export const thumbs = sprites.thumbs as {
 export type Named = readonly [name: string, color: string];
 
 /** Skin tones, hair colours and eye colours: the same lists for every kid. */
-export const skinTones = heroes.girl.layers.skin.colors;
-export const hairColors = heroes.girl.layers.hair.colors;
-export const eyeColors = heroes.girl.layers.eye.colors;
+export const skinTones: readonly Named[] = [
+  ['Ivory', '#FBE3D0'],
+  ['Porcelain', '#F7D7BF'],
+  ['Rose', '#F4CDB4'],
+  ['Peach', '#F0BE98'],
+  ['Sand', '#EDB98F'],
+  ['Honey', '#E8A97C'],
+  ['Golden', '#DA9466'],
+  ['Amber', '#CE8A5A'],
+  ['Caramel', '#C07E52'],
+  ['Tan', '#B07348'],
+  ['Bronze', '#A26A43'],
+  ['Cinnamon', '#935D3A'],
+  ['Cocoa', '#865334'],
+  ['Chestnut', '#6A4029'],
+  ['Mahogany', '#5A3624'],
+  ['Espresso', '#4E2E1E'],
+];
+export const hairColors: readonly Named[] = [
+  ['Black', '#1E1716'],
+  ['Dark brown', '#3A231F'],
+  ['Brown', '#6E3B2A'],
+  ['Chestnut', '#8A4A2E'],
+  ['Auburn', '#A3452E'],
+  ['Copper', '#C0612F'],
+  ['Strawberry', '#D58A6E'],
+  ['Honey', '#D19A5C'],
+  ['Golden blonde', '#E0B46A'],
+  ['Blonde', '#D8C29A'],
+  ['Silver', '#C9C6C2'],
+  ['Midnight blue', '#2E3A66'],
+  ['Galaxy purple', '#6A4BA0'],
+  ['Lavender', '#A88FD6'],
+  ['Pink', '#E39AB8'],
+  ['Teal', '#4E9A9A'],
+];
+export const eyeColors: readonly Named[] = [
+  ['Dark brown', '#3E2418'],
+  ['Brown', '#5A3426'],
+  ['Hazel', '#8A6A3A'],
+  ['Amber', '#B07A2A'],
+  ['Gold', '#C9962E'],
+  ['Green', '#3F8A6A'],
+  ['Emerald', '#2E7A4E'],
+  ['Teal', '#2F8A8A'],
+  ['Blue', '#4F7FC0'],
+  ['Sky blue', '#6FA8DC'],
+  ['Navy', '#2E3F7A'],
+  ['Grey', '#7A7F88'],
+  ['Violet', '#8A5AA8'],
+  ['Lilac', '#A98ACB'],
+  ['Rose', '#B5677F'],
+];
 
 export const freckles = ['None', 'A few', 'Some', 'Lots'] as const;
 
@@ -179,34 +181,15 @@ function isDark(hex: string): boolean {
   return r * 0.3 + g * 0.59 + b * 0.11 < 150;
 }
 
-/** Hairstyles: painted ones from the thumbnail sheet, then sketches with art still to paint. */
-export type HairStyle =
-  | { readonly name: string; readonly thumb: string }
-  | { readonly name: string; readonly sketch: number };
-export const hairStyles: readonly HairStyle[] = [
-  { name: 'Long waves', thumb: 'hs1' },
-  { name: 'Curly', thumb: 'hs2' },
-  { name: 'Top bun', thumb: 'hs3' },
-  { name: 'Low buns', thumb: 'hs4' },
-  { name: 'Shaggy', thumb: 'bhs1' },
-  { name: 'Middle part', thumb: 'bhs2' },
-  { name: 'Wavy', thumb: 'bhs3' },
-  { name: 'Little ponytail', thumb: 'bhs4' },
-  ...[
-    'Fluffy quiff',
-    'Short sides',
-    'Messy fringe',
-    'Spiky',
-    'Curly top',
-    'Side part',
-    'Buzz cut',
-    'Neat crop',
-    'Swoop',
-  ].map((name, sketch) => ({ name, sketch })),
-];
-
-/** Each kid's own hairstyle, picked first. */
-export const kidHair: Readonly<Record<Kid, number>> = { girl: 0, boy: 4, boy2: 5 };
+/** A garment's colour: the picked one, or the colour it was painted in. */
+export function garmentColor(kid: Kid, outfit: number, garment: Garment, color: number): string {
+  const picked = clothColors[color]?.[1];
+  if (picked) return picked;
+  const layers = kidLayers[kid];
+  return garment === 'shoes'
+    ? layers.shoeColor
+    : (layers.outfits[outfit] ?? layers.outfits[0]!)[garment];
+}
 
 /**
  * Where an accessory goes. A kid wears one per place: picking another in the
@@ -247,13 +230,6 @@ export const accessories = [
   { name: 'Little purse', place: 'bag', sheet: 'painted', frame: 3, thumb: 'mg4' },
 ] as const satisfies readonly Accessory[];
 export type AccessoryName = (typeof accessories)[number]['name'];
-
-/** An accessory a kid's painting already wears, so it isn't offered to them. */
-export const paintedOn: Readonly<Record<Kid, AccessoryName | undefined>> = {
-  girl: 'Star clip',
-  boy: undefined,
-  boy2: 'Star cap',
-};
 
 /** The painted companions, each cut into parts that move. */
 export type PaintedPet = 'cat' | 'bunny' | 'fox' | 'pup' | 'moth' | 'wolf';

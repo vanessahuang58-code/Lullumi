@@ -8,10 +8,6 @@ import {
   drawnAccessorySheet,
   drawnPetFrames,
   drawnPetSheet,
-  hairFaceSheet,
-  hairLineSheet,
-  hairShapeSheet,
-  hairSketchFrames,
   patternSheet,
   patternTiles,
   petMarkingSheets,
@@ -78,14 +74,13 @@ function Thumb({ cell, size }: { readonly cell: string; readonly size: Size }) {
 
 /** A pattern swatch in the garment's colour, the pattern drawn as it will be on the clothes. */
 export function patternOption(label: string, color: string): Option {
-  const base = color || '#C9B79A';
   return {
     label,
     render: ({ w, h }) => {
       const s = Math.max(w, h) / patternTiles.size;
       const tile = patternTile[label] ?? 0;
       return (
-        <View style={{ width: w, height: h, backgroundColor: base }}>
+        <View style={{ width: w, height: h, backgroundColor: color }}>
           {tile === 0 ? null : (
             <Crop
               source={patternSheet}
@@ -96,34 +91,6 @@ export function patternOption(label: string, color: string): Option {
               tint={patternInk(label, color)}
             />
           )}
-        </View>
-      );
-    },
-  };
-}
-
-/** A hairstyle still to be painted: a sketched face with the hair in the picked colour. */
-export function sketchOption(label: string, sketch: number, hairColor: string): Option {
-  return {
-    label,
-    render: ({ w, h }) => {
-      const s = Math.max(w / hairSketchFrames.w, h / hairSketchFrames.h);
-      const sheet = [
-        hairSketchFrames.w * s,
-        hairSketchFrames.h * hairSketchFrames.count * s,
-      ] as const;
-      const from = [
-        (hairSketchFrames.w * s - w) / 2,
-        sketch * hairSketchFrames.h * s + (hairSketchFrames.h * s - h) / 2,
-      ] as const;
-      const part = (source: number, tint?: string) => (
-        <Crop source={source} sheet={sheet} from={from} at={[0, 0]} size={[w, h]} tint={tint} />
-      );
-      return (
-        <View style={{ width: w, height: h }}>
-          {part(hairFaceSheet)}
-          {part(hairShapeSheet, hairColor)}
-          {part(hairLineSheet)}
         </View>
       );
     },
