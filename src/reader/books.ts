@@ -29,6 +29,8 @@ export interface Book {
   readonly story: StarterStory;
   /** One picture per page, in page order; the first is the cover. */
   readonly pictures: readonly number[];
+  /** Cut-out drawings of characters who stand in every picture (see `MovingPicture`). */
+  readonly visitors?: readonly number[];
 }
 
 /**

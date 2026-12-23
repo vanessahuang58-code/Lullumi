@@ -180,3 +180,19 @@ describe('what a child’s idea may bring into a story', () => {
     expect(readIdea('a mermaid', dictionary).friend?.kind).toBe('mermaid');
   });
 });
+
+describe('trend characters in an idea', () => {
+  it('are taken out before their words are read as something else', () => {
+    const idea = readIdea('Rhino Toasterino and Tung Tung Tung Sahur eat pancakes', dictionary);
+    expect(idea.trending).toEqual(['rhino', 'drum']);
+    expect(idea.friend).toBeUndefined();
+    expect(idea.foods).toEqual(['pancakes']);
+  });
+
+  it('are noticed with accents, after "named", or asked for as brain rot', () => {
+    expect(readIdea('Lirilì Larilà', dictionary).trending).toEqual(['elephant']);
+    expect(readIdea('a shark named Tralalero Tralala', dictionary).trending).toEqual(['shark']);
+    expect(readIdea('I want brain rot creatures', dictionary).anyTrending).toBe(true);
+    expect(readIdea('a dragon', dictionary)).toMatchObject({ trending: [], anyTrending: false });
+  });
+});

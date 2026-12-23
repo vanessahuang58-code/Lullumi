@@ -7,6 +7,7 @@ import { forget, loadSaved, save } from '@/storage/device';
 
 import { countStory, DailyLimit, storyIsLeft } from './dailyLimit';
 import type { Habitat } from './ingredients';
+import type { SillyFriendId } from './sillyFriends';
 import { blockedIn } from './storyText';
 import {
   emptyNotebook,
@@ -48,6 +49,8 @@ export class MadeStory extends Entity {
   readonly heard: readonly string[] = [];
   /** The kind of place it happens, for its pictures. */
   readonly place?: Habitat;
+  /** The trend characters in it, whose drawings its pictures show. */
+  readonly trending: readonly SillyFriendId[] = [];
 
   static override key = 'MadeStory';
 }
@@ -67,7 +70,8 @@ function savedIds(): readonly string[] {
   return Array.isArray(saved) ? saved : [];
 }
 
-type SavedStory = Pick<MadeStory, 'id' | 'story' | 'kind' | 'heard' | 'place'>;
+type SavedStory = Pick<MadeStory, 'id' | 'story' | 'kind' | 'heard' | 'place'> &
+  Partial<Pick<MadeStory, 'trending'>>;
 
 /** A saved story, or undefined when it is gone or can't be read. */
 function savedStory(id: string): SavedStory | undefined {
@@ -130,6 +134,7 @@ export const makeStory = new Endpoint(
       kind: made.kind,
       heard: made.heard,
       place: made.place,
+      ...(made.trending && { trending: made.trending }),
     };
     const gone = keepStory(values.id).map((old) => ({ id: old }));
     save(storyName(values.id), values);

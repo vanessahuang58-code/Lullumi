@@ -27,7 +27,7 @@ import { tellAGrownUp, TuckedAway } from '@/safety/KindNotes';
 import { useKindWords } from '@/safety/useKindWords';
 import { getDailyLimit, storiesLeft, useToday } from '@/storyMaker/dailyLimit';
 import { getMadeStory, getStoryMakerReady, makeStory } from '@/storyMaker/endpoints';
-import { pictureOf } from '@/storyMaker/pictures';
+import { pictureOf, visitorsIn } from '@/storyMaker/pictures';
 import { storyKindInfo, storyKinds, type StoryKind } from '@/storyMaker/types';
 import { brand } from '@/theme/palette';
 import { Notice } from '@/ui/Notice';
@@ -72,6 +72,7 @@ function MadeReader({ id }: { readonly id: string }) {
     // the story's kind of place, which drifts and twinkles like the shelf's
     // unpainted books.
     pictures: made.story.scenes.map(() => picture),
+    visitors: visitorsIn(made),
   };
   return (
     <>

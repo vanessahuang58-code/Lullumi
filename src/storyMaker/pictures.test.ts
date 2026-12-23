@@ -2,7 +2,8 @@ import { describe, expect, it } from '@jest/globals';
 
 import type { Habitat } from './ingredients';
 import { madePictures } from './madePictures';
-import { pictureFor, pictureOf } from './pictures';
+import { pictureFor, pictureOf, visitorsIn } from './pictures';
+import { sillyPictures } from './sillyPictures';
 
 describe('made-story pictures', () => {
   it("show the story's kind of place, by day or night", () => {
@@ -20,5 +21,13 @@ describe('made-story pictures', () => {
     const story = (mood: string) => ({ place: 'ocean', story: { mood } }) as never;
     expect(pictureOf(story('bedtime'))).toBe(madePictures['ocean-night']);
     expect(pictureOf(story('daytime'))).toBe(madePictures['ocean-day']);
+  });
+
+  it('show the trend characters in a story, leaving out any we have no drawing of', () => {
+    expect(visitorsIn({ trending: ['drum', 'shark'] })).toEqual([
+      sillyPictures.drum,
+      sillyPictures.shark,
+    ]);
+    expect(visitorsIn({ trending: ['toString' as 'drum'] })).toEqual([]);
   });
 });

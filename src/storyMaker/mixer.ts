@@ -20,6 +20,7 @@ import {
 } from './ingredients';
 import { places } from './places';
 import { seededRandom, type Random } from './random';
+import { sillyFriend, trendingFriends, type SillyFriendId } from './sillyFriends';
 import { storyText } from './storyText';
 import {
   calmTones,
@@ -185,7 +186,8 @@ export function mixStory(request: MixRequest, dictionary: Dictionary): MadeStory
   const { premise, tone, parts } = pickShape(recipe, idea, night, picker, request.notebook.combos);
 
   const place = pickPlace(kind, night, premise, idea, picker);
-  const cast = castStory({ night, premise, place, idea, picker, fits, request });
+  const trending = pickTrending(idea, picker);
+  const cast = castStory({ night, premise, place, idea, trending, picker, fits, request });
 
   const pages = planPages({ recipe, premise, parts, tone, night, cast, picker });
   const pageExtras = pickExtras(pages, cast, random);
@@ -242,6 +244,7 @@ export function mixStory(request: MixRequest, dictionary: Dictionary): MadeStory
     kind,
     heard: idea.heard.filter(used),
     ...(place.habitat && { place: place.habitat }),
+    ...(trending.length > 0 && { trending }),
     entry: { keys: picker.keys(), combo: parts.combo },
   };
 }
@@ -480,7 +483,7 @@ function drawPremise(recipe: Recipe, idea: Idea, picker: Picker): Premise {
 function ideaHas(idea: Idea, slot: LeanSlot): boolean {
   switch (slot) {
     case 'friend':
-      return idea.friend !== undefined;
+      return idea.friend !== undefined || idea.trending.length > 0 || idea.anyTrending;
     case 'food':
       return idea.foods.length > 0;
     case 'thing':
@@ -556,12 +559,22 @@ interface CastInputs {
   readonly premise: Premise;
   readonly place: Setting;
   readonly idea: Idea;
+  readonly trending: readonly SillyFriendId[];
   readonly picker: Picker;
   readonly fits: (text: string) => boolean;
   readonly request: StoryRequest;
 }
 
-function castStory({ night, premise, place, idea, picker, fits, request }: CastInputs): Cast {
+function castStory({
+  night,
+  premise,
+  place,
+  idea,
+  trending,
+  picker,
+  fits,
+  request,
+}: CastInputs): Cast {
   const random = picker.random;
   const buddyName: Companion = request.companion ?? (night ? 'Luna' : 'Lumi');
   const palName = random.pick(
@@ -587,7 +600,10 @@ function castStory({ night, premise, place, idea, picker, fits, request }: CastI
     return { first: many ? text : withArticle(text), later: `the ${text}`, kind: text, many };
   };
 
-  const friend = castFriend(place, idea, picker, fits);
+  const [firstTrend, secondTrend] = trending;
+  const friend = firstTrend
+    ? trendMention(firstTrend, ` ${sillyFriend(firstTrend).about}`)
+    : castFriend(place, idea, picker, fits);
   const toys = group('play', 'Classic toys');
   const rides = decks.travel.filter(isNamedThing);
   const instruments = group('music', 'Instruments');
@@ -602,11 +618,14 @@ function castStory({ night, premise, place, idea, picker, fits, request }: CastI
       later: buddyName,
       kind: mascotKinds[buddyName],
     },
-    pal: {
-      first: `${palName} the ${mascotKinds[palName]}`,
-      later: palName,
-      kind: mascotKinds[palName],
-    },
+    // A second trend character takes the place of the second mascot.
+    pal: secondTrend
+      ? trendMention(secondTrend)
+      : {
+          first: `${palName} the ${mascotKinds[palName]}`,
+          later: palName,
+          kind: mascotKinds[palName],
+        },
     friend,
     thing: named(choose(idea.things, decks.objects, 'thing')),
     toy: named(choose(idea.toys, toys, 'toy')),
@@ -636,6 +655,28 @@ function castStory({ night, premise, place, idea, picker, fits, request }: CastI
     goal: premise.goal,
     fixed: premise.fixed,
   };
+}
+
+/** The most trend characters in one story: the new friend, and one met along the way. */
+const mostTrending = 2;
+
+/** The trend characters the idea named, and fresh ones to fill the story when it asked for any. */
+function pickTrending(idea: Idea, picker: Picker): readonly SillyFriendId[] {
+  const chosen = idea.trending.slice(0, mostTrending);
+  for (const id of chosen) picker.note(`trend:${id}`);
+  while (idea.anyTrending && chosen.length < mostTrending) {
+    // Not two monkeys: the pictures tell them apart by what they are.
+    const kinds = chosen.map((id) => sillyFriend(id).kind);
+    const others = trendingFriends.filter((id) => !kinds.includes(sillyFriend(id).kind));
+    chosen.push(picker.pick(others, (id) => `trend:${id}`));
+  }
+  return chosen;
+}
+
+/** A trend character: "a shark named Tralalero Tralala", then "Tralalero". */
+function trendMention(id: SillyFriendId, about = ''): Mention {
+  const { kind, name, short } = sillyFriend(id);
+  return { first: `${withArticle(kind)} named ${name}${about}`, later: short, kind };
 }
 
 /**

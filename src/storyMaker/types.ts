@@ -3,6 +3,7 @@ import type { StarterStory } from '@/stories/starter/types';
 import type { SchoolGrade } from '@/words/grades';
 
 import type { Habitat } from './ingredients';
+import type { SillyFriendId } from './sillyFriends';
 
 /** The five kinds of story a family can ask for, each with its own kind of climax and ending. */
 export const storyKinds = ['silly', 'mystery', 'teamwork', 'galaxy', 'bedtime'] as const;
@@ -64,6 +65,8 @@ export interface MadeStory {
   readonly heard: readonly string[];
   /** The kind of place it happens, for its pictures: "ocean", "forest"; none for anywhere. */
   readonly place?: Habitat;
+  /** The trend characters in it, whose drawings its pictures show. */
+  readonly trending?: readonly SillyFriendId[];
   /** What to write in the child's notebook. */
   readonly entry: NotebookEntry;
 }

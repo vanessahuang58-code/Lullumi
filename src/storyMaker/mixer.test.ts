@@ -29,6 +29,8 @@ const ideas = [
   'a narwhal who can sing',
   'a lost kitten in the snow',
   'a stupid monster with a gun',
+  'Tung Tung Tung Sahur and Tralalero Tralala',
+  'brain rot creatures at the beach',
 ];
 const grades: readonly SchoolGrade[] = ['pre', 'K', '2', '5'];
 
@@ -89,7 +91,11 @@ describe('the Story mixer', () => {
       }
       const pages = story.story.text['6-7'].harder.join(' ');
       const intros = pages.match(/ named [A-Z]\w+/g) ?? [];
-      expect([story.entry.combo, intros.length]).toEqual([story.entry.combo, 1]);
+      expect([story.entry.combo, new Set(intros).size]).toEqual([story.entry.combo, intros.length]);
+      // A second trend character may be met along the way.
+      const most = Math.max(1, story.trending?.length ?? 0);
+      expect(intros.length).toBeGreaterThanOrEqual(1);
+      expect(intros.length).toBeLessThanOrEqual(most);
     }
   });
 
@@ -264,5 +270,31 @@ describe('the Story mixer', () => {
       expect(story.story.text['4-5'].simple.join(' ')).toMatch(/a dragon named/i);
       expect(story.entry.keys).toContain('food:pancakes');
     }
+  });
+});
+
+describe('trend characters in a story', () => {
+  const words = (made: MadeStory) => storyText(made.story).join(' ');
+
+  it('stars the ones the child named', () => {
+    const made = make({ idea: 'tung tung tung sahor meets tralalero', seed: 3 });
+    expect(made.trending).toEqual(['drum', 'shark']);
+    expect(words(made)).toContain('a wooden drum named Tung Tung Tung Sahur');
+  });
+
+  it('brings two when asked for brain rot creatures, and different ones next time', () => {
+    let notebook: Notebook = emptyNotebook;
+    const seen: string[] = [];
+    for (let seed = 1; seed <= 5; seed++) {
+      const made = make({ idea: 'I want brain rot creatures', notebook, seed });
+      expect(made.trending).toHaveLength(2);
+      seen.push(...made.trending!);
+      notebook = writeInNotebook(notebook, made.entry);
+    }
+    expect(new Set(seen).size).toBe(10);
+  });
+
+  it('brings none unless asked', () => {
+    expect(make({ idea: 'a dragon', seed: 4 }).trending).toBeUndefined();
   });
 });

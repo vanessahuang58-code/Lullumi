@@ -318,7 +318,7 @@ export const mystery: Recipe = {
   aftermaths: [
     line(
       'Mystery solved!',
-      '“Mystery solved!” said {name}. {pal} cheered and drew a big gold star in the air with one paw.',
+      '“Mystery solved!” said {name}. {pal} cheered and drew a big gold star in the air.',
     ),
     line(
       'A new friend!',
