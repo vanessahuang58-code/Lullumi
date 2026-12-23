@@ -101,7 +101,7 @@ const strip = (d, color, wide, edge = 0.03, cap = 'round') =>
 
 /**
  * A headband: from behind the near ear, up over the top of the head, where it
- * passes out of sight. `far` is the part behind the head.
+ * passes out of sight.
  */
 const band = 'M-1.2 -0.2 C-1.36 -1 -0.9 -1.58 0.1 -1.68';
 /** Lower at the front, where a wreath or a tiara rests on the hair. */
@@ -321,14 +321,10 @@ function inkedBox(pixels, w, h, index, box, unit) {
 }
 
 /**
- * A handbag and the hand that holds it. The origin is the middle of the fist
- * and the unit is half its width; the wrist comes in from above. The handle
- * runs under the curled fingers, so the bag is drawn first and the hand over it.
+ * A handbag. The origin is the middle of the fist that holds it, and the unit
+ * is half the fist's width. The handle runs under the curled fingers, so the
+ * kid's hand is drawn over it.
  */
-const fist =
-  'M-.56 -1.75 C-.6 -1.2 -.98 -.86 -1.04 -.3 C-1.1 .1 -1.08 .5 -.98 .72 C-.88 .94 -.62 .94 -.53 .8 C-.44 .98 -.12 1 -.02 .84 C.08 1 .4 .98 .48 .8 C.58 .92 .86 .88 .94 .64 C1.06 .3 1.06 -.1 1 -.4 C.92 -.86 .6 -1.2 .56 -1.75Z';
-const thumb =
-  'M.98 -.52 C1.2 -.3 1.14 .1 .86 .22 C.6 .32 .24 .3 .12 .14 C.02 0 .12 -.14 .3 -.14 C.5 -.14 .6 -.24 .66 -.44';
 const pouch =
   'M-1.75 2.2 C-2.3 2.75 -2.72 3.9 -2.5 4.7 C-2.3 5.42 -1.3 5.62 0 5.62 C1.3 5.62 2.3 5.42 2.5 4.7 C2.72 3.9 2.3 2.75 1.75 2.2 C1 1.92 -1 1.92 -1.75 2.2Z';
 const flap =
@@ -369,19 +365,6 @@ const held = {
       <path d="M-.68 -.16 C-.6 -.3 -.44 -.3 -.3 -.2 M.32 -.22 C.46 -.32 .6 -.3 .68 -.14" fill="none" stroke="#FFE2EC" stroke-width=".07" stroke-linecap="round"/>
       <ellipse rx=".17" ry=".19" fill="#F08DB0" ${line(0.09)}/>
     </g>`,
-  // White, so it takes the kid's skin tone.
-  hand: `<path d="${fist}" fill="#fff"/><path d="${thumb}Z" fill="#fff"/>`,
-  handInk: `
-    <clipPath id="fist"><path d="${fist}"/></clipPath>
-    <g clip-path="url(#fist)">
-      <path d="M-1.2 .52 L-.5 .6 L.5 .6 L1.2 .4 L1.2 1.2 L-1.2 1.2Z" fill="#8E3328" opacity=".3"/>
-      <path d="M-.7 -1.8 L.7 -1.8 L.7 -1.38 C.3 -1.2 -.3 -1.2 -.7 -1.38Z" fill="#8E3328" opacity=".34"/>
-      <path d="M.1 .2 C.3 .42 .8 .42 1.1 .16 L1.1 .5 C.8 .62 .3 .6 .06 .34Z" fill="#8E3328" opacity=".3"/>
-      <path d="M-.96 -.34 C-.86 -.7 -.6 -.9 -.4 -1.1 L-.2 -.6 L-.7 -.1Z" fill="#FFF3DF" opacity=".3"/>
-    </g>
-    <path d="${fist.replace(/Z$/, '')}" fill="none" ${line(0.14)}/>
-    <path d="M-.52 .8 C-.6 .5 -.58 .16 -.48 -.1 M-.02 .84 C-.08 .58 -.08 .4 -.02 .2 M.48 .8 C.46 .66 .47 .5 .5 .36" fill="none" ${line(0.1)}/>
-    <path d="${thumb}" fill="none" ${line(0.11)}/>`,
 };
 
 const lip = '#7A2026';

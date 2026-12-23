@@ -12,7 +12,15 @@ import {
   toggleAccessory,
   wearOnePerPlace,
 } from './look';
-import { accessories, companions, kidLayers, kids, markingsFor, thingsFor } from './options';
+import {
+  accessories,
+  clothPatterns,
+  companions,
+  kidLayers,
+  kids,
+  markingsFor,
+  thingsFor,
+} from './options';
 
 const named = (name: string) => accessories.findIndex((a) => a.name === name);
 const crown = named('Princess crown');
@@ -189,6 +197,11 @@ describe('saved looks', () => {
       kid: 'boy',
       accessories: [],
     });
+  });
+
+  it('swap a cloth pattern no longer offered for the nearest one', () => {
+    const { top, bottom } = lookFromSaved({ kid: 'girl', top: 'Gingham', bottom: 'Big dots' });
+    expect([clothPatterns[top!], clothPatterns[bottom!]]).toEqual(['Plaid', 'Polka dots']);
   });
 
   it('leave out names no longer offered', () => {

@@ -236,6 +236,7 @@ function Builder({
   const undo = () => {
     const last = before.at(-1);
     if (!last) return;
+    setWhole(last.height !== look.height);
     // Undo is for the kid: the friend stays as dressed.
     setLook((l) => ({ ...last, ...friendOf(l) }));
     setBefore(before.slice(0, -1));

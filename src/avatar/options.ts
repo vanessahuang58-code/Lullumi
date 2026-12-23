@@ -171,7 +171,7 @@ export const patternsFor: Readonly<Record<Garment, readonly string[]>> = {
 };
 
 /** Every pattern swatch, in the order of the pattern tile sheet. */
-const patternTiles = [
+const tileOrder = [
   'Plain',
   'Stripes',
   'Pinstripes',
@@ -189,7 +189,7 @@ const patternTiles = [
   'Sparkles',
 ];
 /** Where a pattern's swatch sits in the pattern tile sheet. */
-export const patternTile = (name: string) => patternTiles.indexOf(name);
+export const patternTile = (name: string) => tileOrder.indexOf(name);
 
 /** Patterns drawn in gold whatever the colour under them. */
 const goldPatterns = new Set(['Stars', 'Tiny stars', 'Moons', 'Sparkles']);
@@ -237,14 +237,16 @@ export interface Accessory {
   readonly back?: string;
   /** Whether hair tucks under it. */
   readonly hat?: true;
+  /** Whether it stands so high that the stage needs room above it. */
+  readonly tall?: true;
 }
 export const accessories = [
   { name: 'Star cap', place: 'head', sheet: 'worn', frame: 'cap', hat: true },
-  { name: 'Star beanie', place: 'head', sheet: 'worn', frame: 'beanie', hat: true },
-  { name: 'Princess crown', place: 'head', sheet: 'worn', frame: 'crown' },
+  { name: 'Star beanie', place: 'head', sheet: 'worn', frame: 'beanie', hat: true, tall: true },
+  { name: 'Princess crown', place: 'head', sheet: 'worn', frame: 'crown', tall: true },
   { name: 'Sparkly tiara', place: 'head', sheet: 'worn', frame: 'tiara' },
   { name: 'Flower crown', place: 'head', sheet: 'worn', frame: 'wreath' },
-  { name: 'Bunny ears', place: 'head', sheet: 'worn', frame: 'bunny' },
+  { name: 'Bunny ears', place: 'head', sheet: 'worn', frame: 'bunny', tall: true },
   { name: 'Kitty ears', place: 'head', sheet: 'worn', frame: 'kitty' },
   {
     name: 'Headphones',

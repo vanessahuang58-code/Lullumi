@@ -325,6 +325,15 @@ const oldHair: Readonly<Record<string, string>> = {
   'Little ponytail': 'Top knot',
 };
 
+/** Cloth patterns no longer offered, and the nearest one that is. */
+const oldPatterns: Readonly<Record<string, string>> = {
+  Pinstripes: 'Stripes',
+  Zigzag: 'Stripes',
+  'Big dots': 'Polka dots',
+  Gingham: 'Plaid',
+  Clouds: 'Moons',
+};
+
 /**
  * Brings a look saved before outfits (it has none) up to date. The girl's star
  * clip was part of her painting, so it wasn't saved; nor was the star cap of
@@ -358,7 +367,11 @@ export function lookFromSaved(stored: SavedLook | null | undefined): Partial<Loo
   const look: Record<string, unknown> = {};
   if (typeof saved.kid === 'string') look.kid = saved.kid;
   for (const key of choiceKeys) {
-    const value = saved[key];
+    const name = saved[key];
+    const value =
+      (key === 'top' || key === 'bottom') && typeof name === 'string'
+        ? (oldPatterns[name] ?? name)
+        : name;
     const i = typeof value === 'string' ? choiceNames[key].indexOf(value) : -1;
     if (i >= 0) look[key] = i;
   }

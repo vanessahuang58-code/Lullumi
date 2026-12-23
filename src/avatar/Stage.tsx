@@ -10,7 +10,14 @@ import { Companion, type Trick } from './Companion';
 import { Frame, frameFor } from './Frame';
 import { Hero } from './Hero';
 import type { LookValues } from './look';
-import { accessories, companionLabel, companions, kidLayers, kidNames } from './options';
+import {
+  accessories,
+  companionLabel,
+  companions,
+  kidLayers,
+  kidNames,
+  type Accessory,
+} from './options';
 import { Sparkles } from './Sparkles';
 
 /** Where the companion sits on the stage (its feet), and how much bigger it shows on its own. */
@@ -84,15 +91,16 @@ export function Stage({
     : `Your character: a ${kidNames[look.kid].toLowerCase()} with ${(
         kidLayers[look.kid].hair[look.hairStyle] ?? ''
       ).toLowerCase()} hair${companion ? `, and ${companionLabel(companion)}` : ''}`;
-  const wearing = (of: (a: (typeof accessories)[number]) => boolean) =>
-    accessories.some((a, i) => look.accessories.includes(i) && of(a));
-  const tall = wearing((a) => a.frame === 'bunny' || a.frame === 'crown' || a.frame === 'beanie');
+  const worn = look.accessories.flatMap((a): readonly Accessory[] => {
+    const accessory = accessories[a];
+    return accessory ? [accessory] : [];
+  });
   const view = camera(
     look.kid,
     look.height,
     friendOnly ? 'body' : focus,
     room,
-    tall && !friendOnly && focus !== 'shoes' ? 60 : 0,
+    worn.some((a) => a.tall) && !friendOnly && focus !== 'shoes' ? 60 : 0,
   );
   const parts = friendOnly ? [] : partsInRoom(look.kid, look.height, view, room);
   /** A box in the scene, where it shows. */
@@ -113,7 +121,7 @@ export function Stage({
   }
 
   // A carried bag hangs where the friend sits, so they sit a step back.
-  const behind = !friendOnly && wearing((a) => a.place === 'bag');
+  const behind = !friendOnly && worn.some((a) => a.place === 'bag');
   const friend = (
     <View
       style={[

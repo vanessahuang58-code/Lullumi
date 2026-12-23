@@ -58,7 +58,7 @@ export function camera(
   const place = standing(kid, height);
   let [x, y, w, h] = scene;
   if (focus === 'body') {
-    // Room for a tall kid's hair, though less than they grew, so they still look taller.
+    // Room for a tall kid: all they grew under a tall hat, else half, so they still look taller.
     const grown = Math.max(0, kidPlace[kid].y - place.y);
     headroom += headroom > 0 ? grown : grown / 2;
   } else {
@@ -90,7 +90,7 @@ export function partsInRoom(
     const down = (at: number) =>
       Math.min(room.h, Math.max(0, view.y + (place.y + at * place.scale) * view.scale));
     const [left, top] = [across(px), down(py)];
-    const [width, height] = [across(px + w) - left, down(py + h) - top];
-    return width > 24 && height > 24 ? [{ part, left, top, width, height }] : [];
+    const box = { left, top, width: across(px + w) - left, height: down(py + h) - top };
+    return box.width > 24 && box.height > 24 ? [{ part, ...box }] : [];
   });
 }

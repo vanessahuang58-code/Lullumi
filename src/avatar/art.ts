@@ -73,7 +73,7 @@ export {
   wornSheet,
 };
 
-/** How the frame's corner is drawn: where its line runs and how it bends, for its size. */
+/** How scripts/avatar/stage.mjs draws the frame's corner: where its line runs and how it bends, for its size. */
 export const frameCornerFit = { inset: 54 / 560, radius: 66 / 560 } as const;
 
 /** Where the stone the kid stands on lies in the scene, as [x, y, w, h]. */
