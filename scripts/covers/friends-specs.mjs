@@ -33,6 +33,7 @@ const look = {
   rory: { kind: 'lion' },
   liberty: { kind: 'bird', color: '#6b4a2e', belly: '#f2efe6' },
   lotti: { kind: 'frog', color: '#f5a8c4', belly: '#ffe0ec', extras: [] },
+  braille: { kind: 'frog', color: '#f5a8c4', belly: '#ffe0ec', extras: [] },
   lulu: { kind: 'firefly' },
   tiny: { kind: 'dino', color: '#7fb08a' },
   grandpa: { kind: 'wolf', color: '#a0a6b8' },
@@ -381,5 +382,18 @@ export const friendsSpecs = {
       kid(300, 640, 0.36, { pajamas: true, pose: 'up' }),
     ],
     props: ['lanterns', 'fireflies', 'stars'],
+  },
+  // True Stories shelf: the friend big in the middle with the namesake's
+  // thing, under a star.
+  'six-little-dots': {
+    sky: 'day',
+    ground: 'seabed',
+    subjects: [
+      friend('braille', 300, 470, 1.05, { mouth: 'smile' }),
+      S('book', 470, 330, 0.5, { r: 10 }),
+      S('star', 130, 170, 0.45),
+      kid(110, 615, 0.48, { pose: 'point' }),
+    ],
+    props: ['bubbles', 'sparkles'],
   },
 };
