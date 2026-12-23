@@ -19,7 +19,7 @@ export function PageWords({
 }: {
   readonly text: string;
   /** Opens a word's card; leave out when word help is off. */
-  readonly onWord: ((word: string) => void) | undefined;
+  readonly onWord: ((word: string, printed: string) => void) | undefined;
   readonly markNewWords: boolean;
   /** The child's word stars, shown with a little star so they stand out. */
   readonly saved?: ReadonlySet<string> | undefined;
@@ -47,23 +47,17 @@ export function PageWords({
         ];
         const mark = star ? <Words style={styles.star}>⭐</Words> : null;
         const space = at > 0 ? ' ' : '';
-        if (!onWord || !token.word) {
-          return (
-            <Words key={at} style={style}>
-              {space}
-              {token.text}
-              {mark}
-            </Words>
-          );
-        }
+        const press = onWord !== undefined && token.word !== '';
         return (
           <Words key={at}>
             {space}
             <Words
               style={style}
-              accessibilityRole="button"
-              accessibilityLabel={`Hear the word ${token.word}`}
-              onPress={() => onWord(token.word)}
+              {...(press && {
+                accessibilityRole: 'button' as const,
+                accessibilityLabel: `Hear the word ${token.word}`,
+                onPress: () => onWord(token.word, token.text),
+              })}
             >
               {token.text}
               {mark}
@@ -81,14 +75,20 @@ export function PageWords({
  */
 export function WordCard({
   word,
+  spoken,
   saved,
+  canSave,
   onToggleSave,
   onClose,
 }: {
   /** The word to help with; empty keeps the card closed. */
   readonly word: string;
+  /** The word as printed, for its title and the voice: "brand-new". */
+  readonly spoken: string;
   /** Whether the word is in the child's word stars. */
   readonly saved: boolean;
+  /** Whether the word may be saved; a saved word can always be taken out. */
+  readonly canSave: boolean;
   readonly onToggleSave: () => void;
   readonly onClose: () => void;
 }) {
@@ -99,7 +99,7 @@ export function WordCard({
       <Dialog.Content placement="bottom">
         <Stack gap="4">
           <Inline justify="between" align="center" wrap="nowrap">
-            <Dialog.Title size="xl">{word}</Dialog.Title>
+            <Dialog.Title size="xl">{spoken}</Dialog.Title>
             <Button
               variant="ghost"
               tone="neutral"
@@ -111,7 +111,7 @@ export function WordCard({
             </Button>
           </Inline>
           <Inline gap="3" wrap="wrap">
-            <Button tone="accent" size="lg" onPress={() => say(word)}>
+            <Button tone="accent" size="lg" onPress={() => say(spoken)}>
               🔊 Hear it
             </Button>
             <Button
@@ -129,18 +129,7 @@ export function WordCard({
                 Sound it out
               </Text>
               <Inline gap="2" wrap="wrap">
-                {parts.map((part, at) => (
-                  <Button
-                    key={at}
-                    tone="accent"
-                    variant="outline"
-                    size="lg"
-                    accessibilityLabel={`Hear ${part}`}
-                    onPress={() => say(part, { slow: true })}
-                  >
-                    {part}
-                  </Button>
-                ))}
+                <SoundParts parts={parts} />
               </Inline>
             </Stack>
           ) : null}
@@ -149,8 +138,7 @@ export function WordCard({
           ) : note.kind === 'sight' ? (
             <Text role="body">👀 A word we see a lot. Look at it, then say it!</Text>
           ) : null}
-          {/* Easy words children know by sight ("the", "and") aren't saved. */}
-          {note.kind === 'sight' ? null : (
+          {canSave || saved ? (
             <Button
               tone="accent"
               variant={saved ? 'solid' : 'outline'}
@@ -163,11 +151,27 @@ export function WordCard({
             >
               {saved ? '⭐ In my word stars!' : '☆ Save to my word stars'}
             </Button>
-          )}
+          ) : null}
         </Stack>
       </Dialog.Content>
     </Dialog.Root>
   );
+}
+
+/** One button per sound part of a word: a tap says that part slowly. */
+export function SoundParts({ parts }: { readonly parts: readonly string[] }) {
+  return parts.map((part, at) => (
+    <Button
+      key={at}
+      tone="accent"
+      variant="outline"
+      size="lg"
+      accessibilityLabel={`Hear ${part}`}
+      onPress={() => say(part, { slow: true })}
+    >
+      {part}
+    </Button>
+  ));
 }
 
 const styles = StyleSheet.create({

@@ -53,3 +53,9 @@ describe('passes', () => {
     expect(passes('every', [true, true], 'x')).toBe(true);
   });
 });
+
+describe('heardWords with unusual words', () => {
+  it('reads words that are also object property names', () => {
+    expect(heardWords(['constructor', 'tostring'], 'constructor tostring')).toEqual([true, true]);
+  });
+});

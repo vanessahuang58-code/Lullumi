@@ -5,7 +5,9 @@
  * reader falls back to a grown-up's "We read it!" tap.
  */
 
-import type { Hearing, Listener, ListenHandlers } from './listen';
+import { deafListener, type Hearing, type Listener, type ListenHandlers } from './listenTypes';
+
+export type { Hearing, Listener, ListenHandlers } from './listenTypes';
 
 const options: HearingOptions = { langs: ['en-US'], processLocally: true };
 
@@ -47,10 +49,7 @@ export async function prepareHearing(): Promise<boolean> {
  */
 export function listen({ onHeard, onEnd }: ListenHandlers): Listener {
   const Recognition = recognitionClass();
-  if (!Recognition) {
-    queueMicrotask(() => onEnd(true));
-    return { stop: () => {}, cancel: () => {} };
-  }
+  if (!Recognition) return deafListener(onEnd);
   const recognition = new Recognition();
   recognition.lang = 'en-US';
   recognition.processLocally = true;
@@ -72,7 +71,7 @@ export function listen({ onHeard, onEnd }: ListenHandlers): Listener {
   try {
     recognition.start();
   } catch {
-    queueMicrotask(() => onEnd(true));
+    return deafListener(onEnd);
   }
   return {
     stop: () => recognition.stop(),

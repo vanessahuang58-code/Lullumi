@@ -1,6 +1,6 @@
 import { describe, expect, it } from '@jest/globals';
 
-import { Bookmark, ReaderSettings } from './settings';
+import { Bookmark, pageWaits, ReaderSettings } from './settings';
 
 describe('Bookmark', () => {
   it('keeps a saved place, reading unanswered questions as not yet', () => {
@@ -44,5 +44,19 @@ describe('ReaderSettings', () => {
       readAloud: 'every',
       passLevel: 'close',
     });
+  });
+});
+
+describe('pageWaits', () => {
+  it('waits on every third page for "Sometimes" and every page for "Every page"', () => {
+    expect([0, 1, 2, 3, 4].map((page) => pageWaits('some', page))).toEqual([
+      false,
+      true,
+      false,
+      false,
+      true,
+    ]);
+    expect(pageWaits('every', 0)).toBe(true);
+    expect(pageWaits('off', 1)).toBe(false);
   });
 });

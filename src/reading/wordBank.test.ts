@@ -1,9 +1,18 @@
-import { describe, expect, it } from '@jest/globals';
+import { beforeEach, describe, expect, it, jest } from '@jest/globals';
 
 import collectedClouds from '@/stories/starter/collected-clouds';
 import nightTheStarsFellDown from '@/stories/starter/night-the-stars-fell-down';
 
-import { meetWords, storiesWithWords, toggleWord, WordBank } from './wordBank';
+import {
+  canSave,
+  getWordBank,
+  meetSavedWords,
+  meetWords,
+  storiesWithWords,
+  toggleSavedWord,
+  toggleWord,
+  WordBank,
+} from './wordBank';
 
 describe('toggleWord', () => {
   it('saves a new word first and takes a saved word out', () => {
@@ -56,5 +65,36 @@ describe('WordBank', () => {
         words: [{ word: 'giant', met: 2 }, { word: '', met: 0 }, { word: 'jar' }, 'x'] as never,
       }),
     ).toEqual({ id: 'word-bank', words: [{ word: 'giant', met: 2 }] });
+  });
+});
+
+describe('saving word stars', () => {
+  beforeEach(() => localStorage.clear());
+
+  it('changes the bank as saved, so two changes in a row both stick', async () => {
+    await toggleSavedWord('moon');
+    await toggleSavedWord('lantern');
+    await meetSavedWords('The moon rose.');
+    expect((await getWordBank()).words).toEqual([
+      { word: 'lantern', met: 0 },
+      { word: 'moon', met: 1 },
+    ]);
+  });
+
+  it('leaves the saved bank alone on a page with none of its words', async () => {
+    await toggleSavedWord('moon');
+    const write = jest.spyOn(Storage.prototype, 'setItem');
+    await meetSavedWords('The sun rose.');
+    expect(write).not.toHaveBeenCalled();
+    write.mockRestore();
+  });
+});
+
+describe('canSave', () => {
+  it('saves story words but not sight words or any part of the child’s name', () => {
+    expect(canSave('lantern', 'Mary Ann')).toBe(true);
+    expect(canSave('the', 'Mary Ann')).toBe(false);
+    expect(canSave('mary', 'Mary Ann')).toBe(false);
+    expect(canSave("ann's", 'Mary Ann')).toBe(false);
   });
 });

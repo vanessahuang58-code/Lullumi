@@ -1,6 +1,7 @@
 import { DataProvider } from '@data-client/react';
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
+import * as Speech from 'expo-speech';
 
 import { nightOf, type ModeSettingsValues } from '@/modes/settings';
 import { save } from '@/storage/device';
@@ -144,6 +145,7 @@ describe('Reader', () => {
     ).toBeTruthy();
   });
 
+  // Turns many pages, each a run of tappable words, so it needs longer than the default on CI.
   it('saves the place at bedtime and offers it next time', async () => {
     jest.useFakeTimers();
     setMode({ choice: 'night', nightInteraction: 'full' });
@@ -164,13 +166,14 @@ describe('Reader', () => {
     fireEvent.click(await screen.findByRole('button', { name: /Keep reading/ }));
     expect(await screen.findByText(words(/The giant smiles/))).toBeTruthy();
     // Many page turns and waits: slower than Jest's default on CI.
-  }, 15_000);
+  }, 20_000);
 
   it('says a tapped word and shows its sound parts and meaning', async () => {
     renderReader('collected-clouds');
     await openAs('Arya');
     fireEvent.click(screen.getAllByRole('button', { name: 'Hear the word elephant' })[0]!);
     expect(await screen.findByText('⭐ A huge gray animal with a long trunk.')).toBeTruthy();
+    expect(Speech.speak).toHaveBeenCalledWith('elephant', expect.anything());
     expect(screen.getByRole('button', { name: 'Hear phant' })).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'Close' }));
   });

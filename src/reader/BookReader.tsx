@@ -43,7 +43,8 @@ import {
 } from '@/modes/treasure';
 import { useClock } from '@/modes/useMode';
 import { hush, isSpeaking, say } from '@/reading/speech';
-import { getWordBank, meetWords, saveWordBank, toggleWord } from '@/reading/wordBank';
+import { spokenWord } from '@/reading/words';
+import { canSave, getWordBank, meetSavedWords, toggleSavedWord } from '@/reading/wordBank';
 import { Page } from '@/ui/Page';
 
 import type { Book } from './books';
@@ -55,6 +56,7 @@ import { ReadingHelpSettings } from './ReadingHelpSettings';
 import {
   getBookmark,
   getReaderSettings,
+  pageWaits,
   saveBookmark,
   saveReaderSettings,
   type ReaderSettingsValues,
@@ -132,15 +134,19 @@ function BookFlow({
   const nightKey = useClock(nightOf);
   const tonight = useSuspense(getTonight, { night: nightKey });
   const treasure = useSuspense(getTreasure);
-  const [hero, setHero] = useState<ReaderSettingsValues>(() => settingsValues(settings));
+  const [hero, setHero] = useState<ReaderSettingsValues>(() => {
+    // Only the settings themselves are saved, not the entity's id.
+    const { id: _id, ...values } = settings;
+    return values;
+  });
   const [place, setPlace] = useState<Place>({ at: 'cover' });
   const [progress, setProgress] = useState<Progress>({ picks: [], keptGoing: false });
   /** Steps whose page the child has read aloud (or skipped), so they turn freely now. */
   const [readSteps, setReadSteps] = useState<ReadonlySet<number>>(() => new Set());
-  /** The step whose read-aloud turn is showing, if one is. */
-  const [turnAt, setTurnAt] = useState<number | undefined>(undefined);
-  /** The word whose card is open; empty for none. */
-  const [helpWord, setHelpWord] = useState('');
+  /** Whether the child's read-aloud turn for the page showing is open. */
+  const [turning, setTurning] = useState(false);
+  /** The word whose card is open: its plain form, and as printed for the voice. */
+  const [help, setHelp] = useState({ word: '', spoken: '' });
   /** A grown-up turned the lights back on after lights-off listening. */
   const [lightsOn, setLightsOn] = useState(false);
   /** The sticker this reading earned, once it reaches the end. */
@@ -269,7 +275,7 @@ function BookFlow({
   function waitsForReading(at: number): boolean {
     const step = shown[at];
     if (step?.kind !== 'page' || !readAloudHere || readSteps.has(at)) return false;
-    return hero.readAloud === 'every' || step.page % 3 === 1;
+    return pageWaits(hero.readAloud, step.page);
   }
 
   /**
@@ -279,10 +285,10 @@ function BookFlow({
   function turnTo(target: number) {
     if (target > current && hearing) return;
     if (target > current && waitsForReading(current)) {
-      setTurnAt(current);
+      setTurning(true);
       return;
     }
-    if (target > current) meetSavedWords(current);
+    if (target > current) meetWordStars(current);
     goTo(target);
   }
 
@@ -290,26 +296,33 @@ function BookFlow({
   function heard(at: number) {
     setHeardSteps(new Set(heardSteps).add(at));
     if (!listening || at + 1 >= shown.length) return;
-    meetSavedWords(at);
+    meetWordStars(at);
     goTo(at + 1);
   }
 
   /** Counts the child's word stars on a page they read, once per page each reading. */
-  function meetSavedWords(at: number) {
+  function meetWordStars(at: number) {
     const step = shown[at];
     if (step?.kind !== 'page' || metSteps.has(at)) return;
     setMetSteps(new Set(metSteps).add(at));
-    const words = meetWords(bank.words, pageWords(step.page));
-    if (words !== bank.words) void ctrl.fetch(saveWordBank, words);
+    if (bank.words.length > 0) void ctrl.fetch(meetSavedWords, pageWords(step.page));
   }
 
-  function readIt(at: number, read: boolean) {
-    meetSavedWords(at);
+  /** A tapped word: say it as printed ("brand-new"), then open its card. */
+  function openWord(word: string, printed: string) {
+    const spoken = spokenWord(printed);
+    say(spoken);
+    setHelp({ word, spoken });
+  }
+
+  /** The child read the page aloud (`read`) or skipped it: the next page opens. */
+  function readIt(read: boolean) {
+    meetWordStars(current);
     // Reading aloud by day earns a magic star, and every few pages a sticker.
     if (read && !night) void ctrl.fetch(readPageAloud);
-    setReadSteps(new Set(readSteps).add(at));
-    setTurnAt(undefined);
-    if (at + 1 < shown.length) goTo(at + 1);
+    setReadSteps(new Set(readSteps).add(current));
+    setTurning(false);
+    if (next !== undefined) goTo(next);
   }
 
   const locked = next !== undefined && waitsForReading(current);
@@ -345,7 +358,7 @@ function BookFlow({
             pageLabel={`Page ${step.page + 1} of ${pages.length}`}
             line={line === undefined ? undefined : withName(line, name)}
             text={pages[step.page]!}
-            onWord={hero.wordHelp ? setHelpWord : undefined}
+            onWord={hero.wordHelp ? openWord : undefined}
             markNewWords={hero.markNewWords}
             saved={savedWords}
           />
@@ -469,20 +482,22 @@ function BookFlow({
         </Button>
       </Inline>
       <WordCard
-        word={helpWord}
-        saved={savedWords.has(helpWord)}
-        onToggleSave={() => void ctrl.fetch(saveWordBank, toggleWord(bank.words, helpWord))}
-        onClose={() => setHelpWord('')}
+        word={help.word}
+        spoken={help.spoken}
+        saved={savedWords.has(help.word)}
+        canSave={canSave(help.word, name)}
+        onToggleSave={() => void ctrl.fetch(toggleSavedWord, help.word)}
+        onClose={() => setHelp({ word: '', spoken: '' })}
       />
-      {turnAt !== undefined && shown[turnAt]?.kind === 'page' ? (
+      {turning && currentText !== undefined ? (
         <ReadAloudTurn
-          key={turnAt}
+          key={current}
           name={name}
-          text={pageWords((shown[turnAt] as { readonly page: number }).page)}
+          text={currentText}
           what={hero.readAloudWhat}
           passLevel={hero.passLevel}
-          onPass={(read) => readIt(turnAt, read)}
-          onClose={() => setTurnAt(undefined)}
+          onPass={readIt}
+          onClose={() => setTurning(false)}
           cheer={!night}
         />
       ) : null}
@@ -703,7 +718,7 @@ function BookPage({
   readonly line: string | undefined;
   readonly text: string;
   /** Opens a tapped word's card; leave out when word help is off. */
-  readonly onWord: ((word: string) => void) | undefined;
+  readonly onWord: ((word: string, printed: string) => void) | undefined;
   readonly markNewWords: boolean;
   readonly saved: ReadonlySet<string>;
 }) {
@@ -856,29 +871,3 @@ const styles = StyleSheet.create({
   answers: { width: '100%', maxWidth: 360 },
   bar: { paddingHorizontal: 16, paddingVertical: 8 },
 });
-
-/** The saved settings as the values the cover edits. */
-function settingsValues(settings: ReaderSettingsValues): ReaderSettingsValues {
-  const {
-    name,
-    age,
-    level,
-    wordHelp,
-    markNewWords,
-    readAloud,
-    readAloudWhat,
-    passLevel,
-    readAloudAtBedtime,
-  } = settings;
-  return {
-    name,
-    age,
-    level,
-    wordHelp,
-    markNewWords,
-    readAloud,
-    readAloudWhat,
-    passLevel,
-    readAloudAtBedtime,
-  };
-}

@@ -8,6 +8,7 @@ export function Choices<V extends string>({
   about,
   options,
   value,
+  disabled = false,
   onChange,
 }: {
   readonly label: string;
@@ -15,6 +16,7 @@ export function Choices<V extends string>({
   readonly about?: string;
   readonly options: readonly { readonly value: V; readonly text: string }[];
   readonly value: V;
+  readonly disabled?: boolean;
   readonly onChange: (value: V) => void;
 }) {
   return (
@@ -29,6 +31,7 @@ export function Choices<V extends string>({
               tone="accent"
               variant={selected ? 'solid' : 'soft'}
               size="sm"
+              disabled={disabled}
               accessibilityRole="radio"
               {...a11yState({ checked: selected })}
               onPress={() => onChange(option.value)}
