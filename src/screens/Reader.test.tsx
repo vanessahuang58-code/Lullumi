@@ -1,15 +1,21 @@
 import { DataProvider } from '@data-client/react';
-import { beforeEach, describe, expect, it, jest } from '@jest/globals';
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import * as Speech from 'expo-speech';
 
+import { nightOf, type ModeSettingsValues } from '@/modes/settings';
+import { save } from '@/storage/device';
 import { ThemeRoot } from '@/theme/ThemeRoot';
 
 import { Reader } from './Reader';
 
 const mockParams: { book?: string } = {};
 
-jest.mock('expo-speech', () => ({ speak: jest.fn(), stop: jest.fn(async () => {}) }));
+jest.mock('expo-speech', () => ({
+  speak: jest.fn(),
+  stop: jest.fn(async () => {}),
+  isSpeakingAsync: jest.fn(async () => false),
+}));
 
 jest.mock('expo-router', () => ({
   ...jest.requireActual<object>('expo-router'),
@@ -53,8 +59,48 @@ function words(match: string | RegExp) {
 
 const next = () => fireEvent.click(screen.getByRole('button', { name: 'Next page' }));
 
+const { speak, isSpeakingAsync } = jest.requireMock<{
+  speak: jest.Mock;
+  isSpeakingAsync: jest.Mock<() => Promise<boolean>>;
+}>('expo-speech');
+
+/** What the narrator said last. */
+const lastSaid = () => speak.mock.lastCall?.[0] as string | undefined;
+
+/** The narrator reaches the end of what it was saying. */
+function finishSaying() {
+  const options = speak.mock.lastCall?.[1] as { onDone?: () => void } | undefined;
+  act(() => options?.onDone?.());
+}
+
+/** At night: the narrator finishes the page, and the pause after it passes. */
+function hearPage() {
+  finishSaying();
+  act(() => jest.advanceTimersByTime(5000));
+}
+
+/** At night: hear the page out, then turn it. */
+function hearAndTurn() {
+  hearPage();
+  next();
+}
+
+/** Day or Night for the next book, as a grown-up would set it. */
+function setMode(values: Partial<ModeSettingsValues>) {
+  save('mode-settings', { choice: 'day', ...values });
+}
+
 describe('Reader', () => {
-  beforeEach(() => localStorage.clear());
+  beforeEach(() => {
+    localStorage.clear();
+    // This visit's saves outlive the browser's storage, so start each test afresh.
+    for (const name of ['reader-settings', 'treasure', 'tonight']) save(name, {});
+    setMode({ choice: 'day' });
+  });
+
+  afterEach(() => {
+    jest.useRealTimers();
+  });
 
   it('says so when the book is not on the shelf', async () => {
     renderReader('no-such-book');
@@ -101,15 +147,17 @@ describe('Reader', () => {
 
   // Turns many pages, each a run of tappable words, so it needs longer than the default on CI.
   it('saves the place at bedtime and offers it next time', async () => {
+    jest.useFakeTimers();
+    setMode({ choice: 'night', nightInteraction: 'full' });
     renderReader('night-the-stars-fell-down');
     await openAs('Arya');
-    next();
-    next();
+    hearAndTurn();
+    hearAndTurn();
     fireEvent.click(screen.getByRole('radio', { name: /In a pocket/ }));
-    for (let i = 0; i < 4; i++) next();
+    for (let i = 0; i < 4; i++) hearAndTurn();
     fireEvent.click(screen.getByRole('radio', { name: /A wave/ }));
-    next();
-    next();
+    hearAndTurn();
+    hearAndTurn();
     fireEvent.click(screen.getByRole('button', { name: /Save my place/ }));
     expect(await screen.findByText('Sweet dreams, Arya.')).toBeTruthy();
 
@@ -157,6 +205,118 @@ describe('Reader', () => {
     fireEvent.click(await screen.findByRole('button', { name: 'Skip for now' }));
     expect(await screen.findByText(words(/^Bump! The shelf wobbles/))).toBeTruthy();
   });
+
+  it('reads every page aloud at night, and asks no questions in Just listen', async () => {
+    jest.useFakeTimers();
+    setMode({ choice: 'night', nightInteraction: 'listen', lightsOff: false });
+    renderReader('collected-clouds');
+    await openAs('Arya');
+    expect(lastSaid()).toMatch(/^Arya collects clouds in glass jars!/);
+    // The next page waits for the narrator, then turns by itself.
+    expect(screen.queryByRole('button', { name: 'Next page' })).toBeNull();
+    hearPage();
+    hearPage();
+    // The story picked its own path: no question, and its first answer's line.
+    expect(screen.queryByRole('radiogroup')).toBeNull();
+    expect(lastSaid()).toMatch(/^Arya zips up a sunny yellow raincoat/);
+  });
+
+  it('keeps a night page shut while the narrator reads it again', async () => {
+    jest.useFakeTimers();
+    setMode({ choice: 'night', nightInteraction: 'full', lightsOff: false });
+    renderReader('collected-clouds');
+    await openAs('Arya');
+    const first = speak.mock.lastCall?.[1] as { onDone: () => void };
+    fireEvent.click(screen.getByRole('button', { name: 'Read this page to me' }));
+    // The first reading was cut off: that is not the page being heard.
+    act(() => first.onDone());
+    act(() => jest.advanceTimersByTime(5000));
+    expect(screen.queryByRole('button', { name: 'Next page' })).toBeNull();
+    hearPage();
+    expect(screen.getByRole('button', { name: 'Next page' })).toBeTruthy();
+  });
+
+  it('reads a night page again when a tapped word cuts in', async () => {
+    jest.useFakeTimers();
+    setMode({ choice: 'night', nightInteraction: 'full', lightsOff: false });
+    renderReader('collected-clouds');
+    await openAs('Arya');
+    const page = lastSaid();
+    // The voice is still saying the tapped word at the first two checks.
+    isSpeakingAsync.mockResolvedValueOnce(true).mockResolvedValueOnce(true);
+    fireEvent.click(screen.getAllByRole('button', { name: /^Hear the word / })[0]!);
+    const word = lastSaid();
+    await act(async () => {
+      await jest.advanceTimersByTimeAsync(2000);
+    });
+    expect(lastSaid()).toBe(word);
+    await act(async () => {
+      await jest.advanceTimersByTimeAsync(5000);
+    });
+    // Still shut, and the narrator starts the page over.
+    expect(screen.queryByRole('button', { name: 'Next page' })).toBeNull();
+    expect(lastSaid()).toBe(page);
+    hearPage();
+    expect(screen.getByRole('button', { name: 'Next page' })).toBeTruthy();
+  });
+
+  it('puts the stories to sleep once tonight’s stories are read', async () => {
+    setMode({ choice: 'night', storiesPerNight: 2 });
+    save('tonight', { night: nightOf(new Date()), finished: 2 });
+    renderReader('collected-clouds');
+    expect(await screen.findByText('The stories are asleep now.')).toBeTruthy();
+    expect(screen.queryByRole('button', { name: /Open the book/ })).toBeNull();
+  });
+
+  it('turns the lights off for the last page at night, then says goodnight', async () => {
+    jest.useFakeTimers();
+    setMode({ choice: 'night', nightInteraction: 'listen', lightsOff: true });
+    renderReader('collected-clouds');
+    await openAs('Arya');
+    for (let i = 0; i < 7; i++) hearPage();
+    expect(await screen.findByText('Lights off. Just listen.')).toBeTruthy();
+    finishSaying();
+    expect(lastSaid()).toBe('Goodnight, Arya. Sleep tight.');
+    finishSaying();
+    expect(await screen.findByText('Sweet dreams.')).toBeTruthy();
+    // The book counts as tonight's story, and the lights can come back on.
+    fireEvent.click(screen.getByRole('button', { name: /Lights on/ }));
+    expect(await screen.findByText('Goodnight, Arya.')).toBeTruthy();
+  });
+
+  it('ends the book in the dark if the voice is cut off there', async () => {
+    jest.useFakeTimers();
+    setMode({ choice: 'night', nightInteraction: 'listen', lightsOff: true });
+    renderReader('collected-clouds');
+    await openAs('Arya');
+    for (let i = 0; i < 7; i++) hearPage();
+    expect(await screen.findByText('Lights off. Just listen.')).toBeTruthy();
+    const page = lastSaid();
+    act(() => (speak.mock.lastCall?.[1] as { onStopped: () => void }).onStopped());
+    expect(await screen.findByText('Sweet dreams.')).toBeTruthy();
+    expect(lastSaid()).toBe(page);
+  });
+
+  it('gives a sticker and a claw machine game for a story finished by day', async () => {
+    renderReader('collected-clouds');
+    await openAs('Arya');
+    next();
+    next();
+    fireEvent.click(screen.getByRole('radio', { name: /An umbrella/ }));
+    for (let i = 0; i < 4; i++) next();
+    fireEvent.click(screen.getAllByRole('radio')[0]!);
+    next();
+    next();
+    expect(await screen.findByText('Adventure complete, Arya!')).toBeTruthy();
+    expect(screen.getByText('⭐ New sticker!')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Capsule 3' }));
+    // The claw slides over, drops and lifts the capsule out before it opens.
+    expect(
+      await screen.findByText(/^(You got a sticker|Wow, a rare sticker)/, undefined, {
+        timeout: 5000,
+      }),
+    ).toBeTruthy();
+  }, 15_000);
 
   it('saves a tapped word to the word stars, where it shows with a star', async () => {
     renderReader('collected-clouds');

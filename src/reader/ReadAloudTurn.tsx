@@ -37,16 +37,19 @@ export function ReadAloudTurn({
   text,
   what,
   passLevel,
-  onDone,
+  onPass,
   onClose,
+  cheer = false,
 }: {
   readonly name: string;
   /** The page's words. */
   readonly text: string;
   readonly what: ReadAloudWhat;
   readonly passLevel: PassLevel;
-  /** The child read (or skipped): open the next page. */
-  readonly onDone: () => void;
+  /** Open the next page: the child read it (`true`), or skipped it. */
+  readonly onPass: (read: boolean) => void;
+  /** Lumi cheers a good read: Day mode's playful touch. */
+  readonly cheer?: boolean;
   /** Put the turn away without turning the page. */
   readonly onClose: () => void;
 }) {
@@ -136,7 +139,12 @@ export function ReadAloudTurn({
               <Dialog.Title size="lg" style={styles.center}>
                 {`Beautiful reading, ${name}!`}
               </Dialog.Title>
-              <Button tone="accent" size="lg" style={styles.wide} onPress={onDone}>
+              {cheer ? (
+                <Text role="body" style={styles.center}>
+                  🦊 Lumi does a happy spin!
+                </Text>
+              ) : null}
+              <Button tone="accent" size="lg" style={styles.wide} onPress={() => onPass(true)}>
                 Next page →
               </Button>
             </>
@@ -213,7 +221,7 @@ export function ReadAloudTurn({
               <Button tone="neutral" variant="soft" size="md" onPress={() => say(target)}>
                 📖 Read it together
               </Button>
-              <Button tone="neutral" variant="ghost" size="md" onPress={onDone}>
+              <Button tone="neutral" variant="ghost" size="md" onPress={() => onPass(false)}>
                 Skip for now
               </Button>
             </Inline>

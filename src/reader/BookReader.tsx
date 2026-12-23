@@ -7,13 +7,12 @@ import {
   Inline,
   Input,
   Pager,
-  SilkProvider,
   Stack,
   Surface,
   Text,
 } from '@reactive/silk-native';
 import { Link } from 'expo-router';
-import { useState } from 'react';
+import { useEffect, useEffectEvent, useState, type ReactNode } from 'react';
 import { StyleSheet } from 'react-native';
 
 import {
@@ -24,8 +23,26 @@ import {
   withName,
 } from '@/stories/starter/reading';
 import type { ReadingLevel } from '@/stories/starter/types';
-import { themes } from '@/theme/themes';
-import { say } from '@/reading/speech';
+import { ClawMachine } from '@/modes/ClawMachine';
+import { LightsOff } from '@/modes/LightsOff';
+import {
+  finishNightStory,
+  getModeSettings,
+  getTonight,
+  nightOf,
+  type ModeSettings,
+} from '@/modes/settings';
+import { Stickers, StickersTip } from '@/modes/Stickers';
+import { timeOfDay } from '@/modes/time';
+import {
+  finishDayStory,
+  getTreasure,
+  readPageAloud,
+  storySticker,
+  type Sticker,
+} from '@/modes/treasure';
+import { useClock } from '@/modes/useMode';
+import { hush, isSpeaking, say } from '@/reading/speech';
 import { spokenWord } from '@/reading/words';
 import { canSave, getWordBank, meetSavedWords, toggleSavedWord } from '@/reading/wordBank';
 import { Page } from '@/ui/Page';
@@ -44,21 +61,54 @@ import {
   saveReaderSettings,
   type ReaderSettingsValues,
 } from './settings';
-import { bookSteps, pickedLine, reachableSteps, type Progress, type Step } from './steps';
+import {
+  bookSteps,
+  pagesBeforeRest,
+  pickedLine,
+  reachableSteps,
+  withStoryPicks,
+  type Progress,
+  type Step,
+} from './steps';
 import { PageWords, WordCard } from './WordHelp';
 
 const levelList = Object.keys(readingLevels) as readonly ReadingLevel[];
 
 /**
- * A book from cover to ending. Bedtime books read in Night mode: always the
- * dark night sky, slow and calm, with a rest-or-continue moment. Daytime books
- * follow the app's light or dark look.
+ * A book from cover to ending, read the way the time of day asks. Night mode
+ * is calm: the narrator reads every page, the grown-up sets how many questions
+ * there are, the book can rest after eight pages, the last page can be heard
+ * with the lights off, and a few stories a night is enough. Day mode is
+ * playful: pictures wiggle, Lumi cheers good reading, and a finished story
+ * earns a sticker and a turn at the galaxy claw machine.
  */
 export function BookReader({ book }: { readonly book: Book }) {
-  const night = book.story.mood === 'bedtime';
-  const reader = <BookFlow book={book} night={night} />;
-  return night ? <SilkProvider theme={themes.dark}>{reader}</SilkProvider> : reader;
+  const modes = useSuspense(getModeSettings);
+  // A book keeps the time of day it opened in, even if Auto turns to Night halfway.
+  const [night] = useState(() => timeOfDay(modes.choice, new Date()) === 'night');
+  return <BookFlow book={book} night={night} modes={modes} />;
 }
+
+/** Questions a child answers at night, by how much the grown-up wants them to do. */
+const nightQuestions: Readonly<Record<ModeSettings['nightInteraction'], number>> = {
+  listen: 0,
+  little: 1,
+  full: Infinity,
+};
+
+/**
+ * At night a page stays until the narrator has read it and this long after,
+ * so the words can settle; then the next page opens (or, in Just-listen
+ * nights, turns by itself).
+ */
+const heardPauseMs = 5000;
+
+/**
+ * When a tapped word cuts the narrator off, it starts the page over once the
+ * voice is quiet: it checks this often, at most this many times.
+ */
+const quietCheckMs = 1000;
+const quietChecks = 30;
 
 /** Which screen shows: the cover, a step of the book, or goodnight after a bookmark. */
 type Place =
@@ -66,13 +116,24 @@ type Place =
   | { readonly at: 'step'; readonly step: number }
   | { readonly at: 'saved' };
 
-function BookFlow({ book, night }: { readonly book: Book; readonly night: boolean }) {
+function BookFlow({
+  book,
+  night,
+  modes,
+}: {
+  readonly book: Book;
+  readonly night: boolean;
+  readonly modes: ModeSettings;
+}) {
   const { story } = book;
   const ctrl = useController();
   const settings = useSuspense(getReaderSettings);
   const bank = useSuspense(getWordBank);
   const savedWords = new Set(bank.words.map((saved) => saved.word));
   const bookmark = useSuspense(getBookmark, { book: story.id });
+  const nightKey = useClock(nightOf);
+  const tonight = useSuspense(getTonight, { night: nightKey });
+  const treasure = useSuspense(getTreasure);
   const [hero, setHero] = useState<ReaderSettingsValues>(() => {
     // Only the settings themselves are saved, not the entity's id.
     const { id: _id, ...values } = settings;
@@ -86,27 +147,68 @@ function BookFlow({ book, night }: { readonly book: Book; readonly night: boolea
   const [turning, setTurning] = useState(false);
   /** The word whose card is open: its plain form, and as printed for the voice. */
   const [help, setHelp] = useState({ word: '', spoken: '' });
+  /** A grown-up turned the lights back on after lights-off listening. */
+  const [lightsOn, setLightsOn] = useState(false);
+  /** The sticker this reading earned, once it reaches the end. */
+  const [fresh, setFresh] = useState<Sticker | undefined>(undefined);
+  /** Whether this reading reached the end and was counted. */
+  const [finished, setFinished] = useState(false);
   /** Steps whose page already counted toward the child's word stars this reading. */
   const [metSteps, setMetSteps] = useState<ReadonlySet<number>>(() => new Set());
+  /** Night: steps whose page the narrator has finished reading, pause included. */
+  const [heardSteps, setHeardSteps] = useState<ReadonlySet<number>>(() => new Set());
+  /** Night: times the child asked to hear the page again. */
+  const [replay, setReplay] = useState(0);
 
-  const steps = bookSteps(story);
-  // A place saved before the book changed shape may no longer exist: start over then.
-  const resumeAt = bookmark.step < steps.length - 1 ? bookmark.step : 0;
+  const questions = night ? nightQuestions[modes.nightInteraction] : Infinity;
+  const steps = bookSteps(story, { rest: night, questions });
+  const asleep = night && tonight.finished >= modes.storiesPerNight;
+  // A bookmark is only ever saved at the rest moment, and Day and Night lay a
+  // book out in different steps, so it reopens on the first page after the rest
+  // (the saved step only says that there is a bookmark).
+  const afterRest = steps.findIndex(
+    (step) => step.kind === 'page' && step.page === pagesBeforeRest,
+  );
+  const resumeAt = bookmark.step > 0 && afterRest > 0 ? afterRest : 0;
   const restAt = steps.findIndex((step) => step.kind === 'rest');
 
   function open(from: number, picks: readonly number[]) {
     void ctrl.fetch(saveReaderSettings, { ...hero, name: hero.name.trim() });
-    setProgress({ picks, keptGoing: restAt >= 0 && from > restAt });
+    setProgress({
+      picks: withStoryPicks(story, questions, picks),
+      keptGoing: restAt >= 0 && from > restAt,
+    });
     setReadSteps(new Set());
+    setLightsOn(false);
+    setFresh(undefined);
+    setFinished(false);
     setMetSteps(new Set());
+    setHeardSteps(new Set());
     setPlace({ at: 'step', step: from });
   }
 
+  /** Shows a step; reaching the end finishes the book. */
   function goTo(step: number) {
     setPlace({ at: 'step', step });
-    // Reaching the end finishes the book, so it opens from the cover next time.
-    if (steps[step]?.kind === 'end' && bookmark.step !== 0) {
+    if (steps[step]?.kind === 'end') finishBook();
+  }
+
+  /**
+   * The book reached its end: it opens from the cover next time, and counts
+   * once per reading, toward tonight's stories at night and as a sticker by day.
+   */
+  function finishBook() {
+    if (bookmark.step !== 0) {
       void ctrl.fetch(saveBookmark, { id: story.id, step: 0, picks: [] });
+    }
+    if (finished) return;
+    setFinished(true);
+    if (night) {
+      void ctrl.fetch(finishNightStory, { night: nightKey });
+    } else {
+      const sticker = storySticker(story.id);
+      if (!treasure.stickers.includes(sticker)) setFresh(sticker);
+      void ctrl.fetch(finishDayStory, { story: story.id });
     }
   }
 
@@ -129,6 +231,10 @@ function BookFlow({ book, night }: { readonly book: Book; readonly night: boolea
 
   const name = hero.name.trim();
 
+  if (place.at === 'cover' && asleep) {
+    return <StoriesAsleep name={name} count={tonight.finished} />;
+  }
+
   if (place.at === 'cover') {
     return (
       <Cover
@@ -136,6 +242,7 @@ function BookFlow({ book, night }: { readonly book: Book; readonly night: boolea
         hero={hero}
         onHeroChange={setHero}
         resumeAt={resumeAt}
+        night={night}
         onOpen={() => open(0, [])}
         onResume={() => open(resumeAt, bookmark.picks)}
       />
@@ -159,7 +266,10 @@ function BookFlow({ book, night }: { readonly book: Book; readonly night: boolea
   const shown = steps.slice(0, reachableSteps(steps, progress));
   const current = Math.min(place.step, shown.length - 1);
   const next = current + 1 < shown.length ? current + 1 : undefined;
-  const readAloudHere = hero.readAloud !== 'off' && (!night || hero.readAloudAtBedtime);
+  // Just-listen nights never stop for reading aloud: the pages turn by themselves.
+  const listening = night && modes.nightInteraction === 'listen';
+  const readAloudHere =
+    hero.readAloud !== 'off' && (!night || hero.readAloudAtBedtime) && !listening;
 
   /** Whether the page at this step waits for the child to read it before the next one opens. */
   function waitsForReading(at: number): boolean {
@@ -168,14 +278,26 @@ function BookFlow({ book, night }: { readonly book: Book; readonly night: boolea
     return pageWaits(hero.readAloud, step.page);
   }
 
-  /** Turns to a step, unless the page showing waits to be read first: then it's the child's turn. */
+  /**
+   * Turns to a step, unless the page showing waits: at night for the narrator
+   * to finish it, or for the child to read it first, which makes it their turn.
+   */
   function turnTo(target: number) {
+    if (target > current && hearing) return;
     if (target > current && waitsForReading(current)) {
       setTurning(true);
       return;
     }
     if (target > current) meetWordStars(current);
     goTo(target);
+  }
+
+  /** The narrator finished a page: the next one opens, and in Just-listen nights turns by itself. */
+  function heard(at: number) {
+    setHeardSteps(new Set(heardSteps).add(at));
+    if (!listening || at + 1 >= shown.length) return;
+    meetWordStars(at);
+    goTo(at + 1);
   }
 
   /** Counts the child's word stars on a page they read, once per page each reading. */
@@ -193,8 +315,11 @@ function BookFlow({ book, night }: { readonly book: Book; readonly night: boolea
     setHelp({ word, spoken });
   }
 
-  function readIt() {
+  /** The child read the page aloud (`read`) or skipped it: the next page opens. */
+  function readIt(read: boolean) {
     meetWordStars(current);
+    // Reading aloud by day earns a magic star, and every few pages a sticker.
+    if (read && !night) void ctrl.fetch(readPageAloud);
     setReadSteps(new Set(readSteps).add(current));
     setTurning(false);
     if (next !== undefined) goTo(next);
@@ -203,6 +328,16 @@ function BookFlow({ book, night }: { readonly book: Book; readonly night: boolea
   const locked = next !== undefined && waitsForReading(current);
   const currentStep = shown[current];
   const currentText = currentStep?.kind === 'page' ? pageWords(currentStep.page) : undefined;
+
+  // Night's last page, heard in the dark: the screen fades and the voice reads on.
+  const lastPageAt = steps.findLastIndex((step) => step.kind === 'page');
+  const lastPage = steps[lastPageAt];
+  const lightsOffHere = night && modes.lightsOff && !lightsOn;
+  const inTheDark = lightsOffHere && (current === lastPageAt || (current > lastPageAt && finished));
+  // At night the narrator reads every page aloud, except the one heard in the dark.
+  const narration = night && !inTheDark ? currentText : undefined;
+  // ...and the next page waits until it has.
+  const hearing = narration !== undefined && next !== undefined && !heardSteps.has(current);
 
   /** The words of a page as read aloud: an answer's line, then the page's own words. */
   function pageWords(page: number): string {
@@ -219,6 +354,7 @@ function BookFlow({ book, night }: { readonly book: Book; readonly night: boolea
           <BookPage
             picture={book.pictures[step.page]!}
             night={night}
+            playful={!night}
             pageLabel={`Page ${step.page + 1} of ${pages.length}`}
             line={line === undefined ? undefined : withName(line, name)}
             text={pages[step.page]!}
@@ -249,11 +385,12 @@ function BookFlow({ book, night }: { readonly book: Book; readonly night: boolea
         );
       case 'end':
         return night ? (
+          // Bedtime ends with goodnight, not another story.
           <Ending
             icon="🌙"
             title={`Goodnight, ${name}.`}
             note={`For grown-ups: ${story.lesson}`}
-            onAgain={() => setPlace({ at: 'cover' })}
+            onAgain={undefined}
           />
         ) : (
           <Ending
@@ -261,7 +398,19 @@ function BookFlow({ book, night }: { readonly book: Book; readonly night: boolea
             title={`Adventure complete, ${name}!`}
             note={`For grown-ups: ${story.lesson}`}
             onAgain={() => setPlace({ at: 'cover' })}
-          />
+          >
+            {fresh ? (
+              <Text role="label" style={styles.center}>
+                ⭐ New sticker!
+              </Text>
+            ) : null}
+            <ClawMachine />
+            <Inline gap="2" align="center" justify="center">
+              <Text role="label">📒 My sticker book</Text>
+              <StickersTip />
+            </Inline>
+            <Stickers stickers={treasure.stickers} fresh={fresh} />
+          </Ending>
         );
     }
   }
@@ -306,19 +455,30 @@ function BookFlow({ book, night }: { readonly book: Book; readonly night: boolea
           size="lg"
           accessibilityLabel="Read this page to me"
           disabled={currentText === undefined}
-          onPress={() => currentText !== undefined && say(currentText)}
+          onPress={() => {
+            if (currentText === undefined) return;
+            // At night the narrator starts over, so the page still waits for it.
+            if (narration !== undefined) setReplay(replay + 1);
+            else say(currentText);
+          }}
         >
           🔊
         </Button>
         <Button
-          variant={locked ? 'outline' : 'soft'}
+          variant={locked || hearing ? 'outline' : 'soft'}
           tone="accent"
           size="lg"
-          accessibilityLabel={locked ? 'Read this page aloud to open the next one' : 'Next page'}
-          disabled={next === undefined}
+          accessibilityLabel={
+            hearing
+              ? 'Listen to this page: the next one opens after it'
+              : locked
+                ? 'Read this page aloud to open the next one'
+                : 'Next page'
+          }
+          disabled={next === undefined || hearing}
           onPress={() => next !== undefined && turnTo(next)}
         >
-          {locked ? '🔒' : '→'}
+          {hearing ? '🎧' : locked ? '🔒' : '→'}
         </Button>
       </Inline>
       <WordCard
@@ -336,11 +496,107 @@ function BookFlow({ book, night }: { readonly book: Book; readonly night: boolea
           text={currentText}
           what={hero.readAloudWhat}
           passLevel={hero.passLevel}
-          onDone={readIt}
+          onPass={readIt}
           onClose={() => setTurning(false)}
+          cheer={!night}
+        />
+      ) : null}
+      <Narrator text={narration} at={current} replay={replay} onRead={() => heard(current)} />
+      {inTheDark && lastPage?.kind === 'page' ? (
+        <LightsOff
+          text={pageWords(lastPage.page)}
+          name={name}
+          onHeard={() => goTo(lastPageAt + 1)}
+          onLightsOn={() => setLightsOn(true)}
         />
       ) : null}
     </Surface>
+  );
+}
+
+/**
+ * Reads the page aloud with the device's voice whenever the page changes.
+ * Once it has finished, and after the settling pause, `onRead` runs.
+ */
+function Narrator({
+  text,
+  at,
+  replay,
+  onRead,
+}: {
+  /** The words to read; nothing is read while this is left out. */
+  readonly text: string | undefined;
+  /** Which step is showing, so the same words on a new page are read again. */
+  readonly at: number;
+  /** Counts the times the page was asked for again (🔊): each one reads it from the start. */
+  readonly replay: number;
+  readonly onRead: () => void;
+}) {
+  const read = useEffectEvent(onRead);
+  useEffect(() => {
+    if (text === undefined) return;
+    let live = true;
+    let pause: ReturnType<typeof setTimeout> | undefined;
+    const narrate = () =>
+      say(text, {
+        onDone: (how) => {
+          if (!live) return;
+          if (how === 'cut') resumeWhenQuiet(1);
+          else pause = setTimeout(() => live && read(), heardPauseMs);
+        },
+      });
+    // A tapped word cut in: read the page again once the voice is quiet, or
+    // after a while in case the device never says it is.
+    // `check` counts from 1 up to quietChecks.
+    const resumeWhenQuiet = (check: number) => {
+      pause = setTimeout(() => {
+        void isSpeaking().then((speaking) => {
+          if (!live) return;
+          if (speaking && check < quietChecks) resumeWhenQuiet(check + 1);
+          else narrate();
+        });
+      }, quietCheckMs);
+    };
+    narrate();
+    return () => {
+      live = false;
+      clearTimeout(pause);
+      hush();
+    };
+  }, [text, at, replay]);
+  return null;
+}
+
+/** Night mode's limit is reached: the stories sleep until tomorrow night. */
+function StoriesAsleep({ name, count }: { readonly name: string; readonly count: number }) {
+  return (
+    <Page>
+      <Card padding="5" radius="lg" style={styles.moment}>
+        <Stack gap="5" align="center">
+          <Text role="headingXl" accessible={false}>
+            💤
+          </Text>
+          <Heading level="1" size="lg" style={styles.center}>
+            The stories are asleep now.
+          </Heading>
+          <Text role="body" tone="secondary" style={styles.center}>
+            {`${count === 1 ? 'One story' : `${count} stories`} tonight${name ? `, ${name}` : ''}. They will be here tomorrow, right where you left them. Goodnight.`}
+          </Text>
+          <Inline gap="3" wrap="wrap" justify="center">
+            <Link href="/grownups" asChild>
+              <Button tone="neutral" variant="ghost" size="md">
+                ⚙️ For grown-ups
+              </Button>
+            </Link>
+            <Link href="/" asChild>
+              <Button tone="accent" size="lg">
+                🏠 Home
+              </Button>
+            </Link>
+          </Inline>
+        </Stack>
+      </Card>
+    </Page>
   );
 }
 
@@ -350,6 +606,7 @@ function Cover({
   hero,
   onHeroChange,
   resumeAt,
+  night,
   onOpen,
   onResume,
 }: {
@@ -358,6 +615,7 @@ function Cover({
   readonly onHeroChange: (hero: ReaderSettingsValues) => void;
   /** The step a bookmark saved, or 0 for none. */
   readonly resumeAt: number;
+  readonly night: boolean;
   readonly onOpen: () => void;
   readonly onResume: () => void;
 }) {
@@ -380,7 +638,8 @@ function Cover({
         <MovingPicture
           picture={book.pictures[0]!}
           label={`Cover of ${story.title}`}
-          night={story.mood === 'bedtime'}
+          night={night}
+          playful={!night}
         />
 
         <Text role="body" tone="secondary">
@@ -442,6 +701,7 @@ function Cover({
 function BookPage({
   picture,
   night,
+  playful,
   pageLabel,
   line,
   text,
@@ -451,6 +711,8 @@ function BookPage({
 }: {
   readonly picture: number;
   readonly night: boolean;
+  /** A tap makes the picture wiggle: Day mode's playful touch. */
+  readonly playful: boolean;
   readonly pageLabel: string;
   /** A line the child's last answer added, read before the page's own words. */
   readonly line: string | undefined;
@@ -462,7 +724,7 @@ function BookPage({
 }) {
   return (
     <Stack gap="4">
-      <MovingPicture picture={picture} label={pageLabel} night={night} />
+      <MovingPicture picture={picture} label={pageLabel} night={night} playful={playful} />
       {line === undefined ? null : (
         <PageWords
           text={line}
@@ -561,12 +823,15 @@ function Ending({
   title,
   note,
   onAgain,
+  children,
 }: {
   readonly icon: string;
   readonly title: string;
   readonly note: string;
   /** Read the book again from its cover; leave out where that makes no sense. */
   readonly onAgain: (() => void) | undefined;
+  /** What the ending gives, such as Day mode's sticker and shining clouds. */
+  readonly children?: ReactNode;
 }) {
   return (
     <Card padding="5" radius="lg" style={styles.moment}>
@@ -577,6 +842,7 @@ function Ending({
         <Heading level="2" size="lg" style={styles.center}>
           {title}
         </Heading>
+        {children}
         <Text role="bodySm" tone="secondary" style={styles.center}>
           {note}
         </Text>
