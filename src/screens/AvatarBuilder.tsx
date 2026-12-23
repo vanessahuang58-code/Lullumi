@@ -5,15 +5,7 @@ import { Stack as Screen, useLocalSearchParams, useRouter } from 'expo-router';
 import { useRef, useState, type ComponentRef } from 'react';
 import { ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 
-import {
-  companionRibbon,
-  kidSize,
-  paper,
-  petTabSheet,
-  ribbon,
-  ribbonSize,
-  stageSize,
-} from '@/avatar/art';
+import { companionRibbon, glow, kidSize, paper, petTabSheet, sky } from '@/avatar/art';
 import type { Focus, KidPart } from '@/avatar/camera';
 import { Choices } from '@/avatar/Choices';
 import { Hero, KidWindow } from '@/avatar/Hero';
@@ -30,7 +22,6 @@ import {
 } from '@/avatar/look';
 import {
   accessories,
-  type Accessory,
   clothColors,
   companionLabel,
   companions,
@@ -38,6 +29,7 @@ import {
   freckles,
   garmentColor,
   hairColors,
+  heights,
   type Kid,
   kidLayers,
   kidNames,
@@ -51,13 +43,14 @@ import {
   thingsFor,
   type Garment,
   skinTones,
+  smiles,
 } from '@/avatar/options';
 import { OptionGrid } from '@/avatar/OptionGrid';
 import { OptionRow, type Option } from '@/avatar/OptionRow';
 import { type Cheer, Stage } from '@/avatar/Stage';
 import {
+  accessoryOption,
   colorOption,
-  drawnAccessoryOption,
   drawnPetOption,
   markingOption,
   noneOption,
@@ -82,14 +75,14 @@ const undoSteps = 30;
 
 /** The tabs of the kid's two pages. Each turns the camera to what it changes. */
 const pageTabs = {
-  0: ['Hair', 'Skin', 'Eyes'],
+  0: ['Hair', 'Skin', 'Face'],
   1: ['Outfit', 'Colors', 'Shoes', 'Magic', 'Friend'],
 } as const;
 type KidTab = (typeof pageTabs)[0 | 1][number];
 const focusOf: Readonly<Record<KidTab, Focus>> = {
   Hair: 'face',
   Skin: 'face',
-  Eyes: 'face',
+  Face: 'face',
   Outfit: 'body',
   Colors: 'body',
   Shoes: 'shoes',
@@ -99,7 +92,7 @@ const focusOf: Readonly<Record<KidTab, Focus>> = {
 const tabOf: Readonly<Record<KidPart, KidTab>> = {
   hair: 'Hair',
   skin: 'Skin',
-  eyes: 'Eyes',
+  eyes: 'Face',
   outfit: 'Outfit',
   shoes: 'Shoes',
 };
@@ -108,14 +101,17 @@ const pageOf = (tab: KidTab): 0 | 1 => ((pageTabs[0] as readonly KidTab[]).inclu
 /**
  * "Create Your Avatar": the child picks girl or boy, which opens that kid's own
  * builder, then builds their character on three pages: features, clothes, and
- * a companion to dress up. It works like a video game's character screen: tap
- * part of the kid or a tab, the camera glides there, and every pick changes
- * the kid at once with a little hop. Done saves it and opens the home page.
+ * a companion to dress up. It works like a video game's character screen: the
+ * galaxy fills it, the kid stands in a gold frame, and the choices sit on
+ * glass beside or below. Tap part of the kid or a tab and the camera glides
+ * there; every pick changes the kid at once with a little hop. The last page's
+ * button saves it and opens the home page.
  */
 export function AvatarBuilder() {
   return (
     <View style={styles.page}>
       <Screen.Screen options={{ title: 'Create your avatar' }} />
+      <Image source={sky} style={styles.sky} contentFit="cover" accessible={false} />
       <Loaded>
         <Avatar />
       </Loaded>
@@ -160,8 +156,8 @@ function GirlOrBoy({
   readonly onPick: (kid: Kid) => void;
 }) {
   const { width, height } = useWindowDimensions();
-  const cardWidth = Math.min((width - 24 - 16) / 2, 300);
-  const kidHeight = Math.max(200, Math.min(height - 260, cardWidth * 1.5));
+  const cardWidth = Math.min((width - 24 - 14) / 2, 320);
+  const kidHeight = Math.max(200, Math.min(height - 230, cardWidth * 1.6));
   return (
     <ScrollView contentContainerStyle={styles.who}>
       <Text role="heading" style={styles.whoTitle}>
@@ -177,8 +173,13 @@ function GirlOrBoy({
               accessibilityRole="button"
               accessibilityLabel={kidNames[kid]}
               onPress={() => onPick(kid)}
-              style={[styles.whoCard, { width: cardWidth }]}
+              style={({ pressed }) => [
+                styles.whoCard,
+                { width: cardWidth },
+                pressed && styles.pressed,
+              ]}
             >
+              <Image source={glow} style={styles.whoGlow} contentFit="fill" accessible={false} />
               <View
                 accessibilityRole="image"
                 accessibilityLabel={`A ${kidNames[kid].toLowerCase()} to make your own`}
@@ -217,6 +218,8 @@ function Builder({
   const [cheer, setCheer] = useState<Cheer>();
   const [page, setPage] = useState<PageNumber>(0);
   const [tab, setTab] = useState<KidTab>('Hair');
+  /** A height is picked with a close-up tab open, but shows on the whole kid. */
+  const [whole, setWhole] = useState(false);
   const { width, height } = useWindowDimensions();
   const wide = width >= sideBySide;
   const set =
@@ -226,6 +229,7 @@ function Builder({
   /** Changes the kid, remembering how they were, with a hop and a sparkle. */
   const change = (part: KidPart, next: LookValues) => {
     setBefore((all) => [...all, look].slice(-undoSteps));
+    setWhole(next.height !== look.height);
     setLook(next);
     setCheer((c) => ({ part, count: (c?.count ?? 0) + 1 }));
   };
@@ -243,26 +247,13 @@ function Builder({
     router.replace(first ? '/tour' : '/');
   });
 
-  const ribbonWidth = Math.min(width - 32, wide ? 520 : 250);
   const onFriend = page === lastPage;
-  const banner = onFriend ? companionRibbon : { source: ribbon, size: ribbonSize };
-  const title = (
-    <Image
-      source={banner.source}
-      style={{ width: ribbonWidth, height: (ribbonWidth * banner.size.h) / banner.size.w }}
-      contentFit="contain"
-      accessibilityLabel={
-        onFriend
-          ? "Customize Your Companion! Create a look that's uniquely yours."
-          : 'Create Your Avatar. Make your story even more magical!'
-      }
-    />
-  );
   const scroller = useRef<ComponentRef<typeof ScrollView>>(null);
   const top = () => scroller.current?.scrollTo({ y: 0, animated: false });
   const openTab = (next: KidTab) => {
     setPage(pageOf(next));
     setTab(next);
+    setWhole(false);
     top();
   };
   const turnTo = (next: PageNumber) => {
@@ -272,10 +263,89 @@ function Builder({
     setPage(next);
     top();
   };
-  const pager = <Pager page={page} onPage={turnTo} />;
-
-  const panel = onFriend ? (
+  const choices = (
+    <KidChoices
+      tab={tab}
+      look={look}
+      strip={!wide}
+      onChange={change}
+      onFriend={(companion) => {
+        setLook((l) => switchCompanion(l, companion));
+        turnTo(lastPage);
+      }}
+    />
+  );
+  const bar = (
+    <View style={styles.bar}>
+      <RoundButton
+        label={page === 0 ? 'Back to girl or boy' : 'Back'}
+        onPress={() => (page === 0 ? onKid(look) : turnTo((page - 1) as PageNumber))}
+      >
+        <View style={styles.back} />
+      </RoundButton>
+      <View style={styles.titles}>
+        <Text role="heading" style={styles.title} numberOfLines={1}>
+          {onFriend ? 'Your Companion' : width < 360 ? 'Your Avatar' : 'Create Your Avatar'}
+        </Text>
+        <View
+          style={styles.steps}
+          accessible
+          accessibilityRole="text"
+          accessibilityLabel={`Page ${page + 1} of ${lastPage + 1}`}
+        >
+          {Array.from({ length: lastPage + 1 }, (_, i) => (
+            <View key={i} style={[styles.step, i <= page && styles.stepOn]} />
+          ))}
+        </View>
+      </View>
+      <View style={styles.tools}>
+        <RoundButton
+          label="Undo"
+          onPress={undo}
+          disabled={onFriend || before.length === 0}
+          hidden={onFriend}
+        >
+          <Text style={styles.tool} accessible={false}>
+            ↩
+          </Text>
+        </RoundButton>
+        <RoundButton
+          label="Surprise me"
+          disabled={onFriend}
+          hidden={onFriend}
+          onPress={() =>
+            change(
+              page === 0 ? 'hair' : 'outfit',
+              surprise(look, page === 0 ? 'features' : 'outfit'),
+            )
+          }
+        >
+          <Text style={styles.tool} accessible={false}>
+            🎲
+          </Text>
+        </RoundButton>
+      </View>
+    </View>
+  );
+  const stage = (w: number, h: number) => (
+    <Stage
+      look={look}
+      w={w}
+      h={h}
+      friendOnly={onFriend}
+      focus={whole ? 'body' : focusOf[tab]}
+      cheer={cheer}
+      onPart={(part) => openTab(tabOf[part])}
+    />
+  );
+  const friend = (
     <View style={styles.friendPanel}>
+      <Image
+        source={companionRibbon.source}
+        style={{ width: 300, height: (300 * companionRibbon.size.h) / companionRibbon.size.w }}
+        contentFit="contain"
+        accessibilityLabel="Customize Your Companion! Create a look that's uniquely yours."
+      />
       <Friend look={look} set={set} />
       <MainButton label="Good Job So Far!" onPress={save} disabled={saving} />
       {failed ? (
@@ -284,92 +354,89 @@ function Builder({
         </Text>
       ) : null}
     </View>
-  ) : (
-    <View style={styles.kidPanel}>
-      <View style={styles.tabs} accessibilityRole="tablist">
-        {pageTabs[page].map((name) => (
-          <Tab key={name} label={name} on={tab === name} onPress={() => openTab(name)}>
+  );
+  const kidPanel = (
+    <View style={[styles.glass, wide ? styles.glassBeside : styles.glassBelow]}>
+      <View style={styles.kidTabs} accessibilityRole="tablist">
+        {pageTabs[page === lastPage ? 1 : page].map((name) => (
+          <Pressable
+            key={name}
+            accessibilityRole="tab"
+            accessibilityLabel={name}
+            {...a11yState({ selected: tab === name })}
+            onPress={() => openTab(name)}
+            style={({ pressed }) => [
+              styles.kidTab,
+              tab === name && styles.kidTabOn,
+              pressed && styles.pressed,
+            ]}
+          >
             <KidTabIcon tab={name} look={look} />
-          </Tab>
+            <Text
+              role="label"
+              style={[styles.kidTabText, tab === name && styles.kidTabTextOn]}
+              accessible={false}
+            >
+              {name}
+            </Text>
+          </Pressable>
         ))}
       </View>
-      <Parchment>
-        <KidChoices
-          tab={tab}
-          look={look}
-          onChange={change}
-          onFriend={(companion) => {
-            setLook((l) => switchCompanion(l, companion));
-            turnTo(lastPage);
-          }}
-        />
-        {tab === 'Friend' ? null : (
-          <View style={styles.extras}>
-            <SmallButton
-              label="Surprise me"
-              icon="🎲"
-              onPress={() =>
-                change(
-                  page === 0 ? 'hair' : 'outfit',
-                  surprise(look, page === 0 ? 'features' : 'outfit'),
-                )
-              }
-            />
-            <SmallButton label="Undo" icon="↩" onPress={undo} disabled={before.length === 0} />
-          </View>
-        )}
-        <View style={styles.buttons}>
-          <MainButton label="Back" onPress={() => (page === 0 ? onKid(look) : turnTo(0))} quiet />
-          <MainButton label="Next" onPress={() => turnTo((page + 1) as PageNumber)} />
-        </View>
-      </Parchment>
+      <ScrollView ref={scroller} style={styles.fill} contentContainerStyle={styles.choices}>
+        {choices}
+      </ScrollView>
+      <View style={styles.next}>
+        <MainButton label="Next" onPress={() => turnTo((page + 1) as PageNumber)} />
+      </View>
     </View>
-  );
-  const stage = (stageHeight: number, maxWidth: number) => (
-    <Stage
-      look={look}
-      height={stageHeight}
-      maxWidth={maxWidth}
-      friendOnly={onFriend}
-      focus={focusOf[tab]}
-      cheer={cheer}
-      onPart={(part) => openTab(tabOf[part])}
-    />
   );
 
   if (wide) {
-    const stageHeight = Math.min(height - 190, 660);
+    const w = Math.min(width, 1320);
+    const panelWidth = Math.min(560, w * 0.46);
+    const roomHeight = Math.max(420, height - barHeight - 24);
     return (
-      <ScrollView ref={scroller} contentContainerStyle={styles.scroll}>
-        <View style={styles.header}>
-          {title}
-          {pager}
+      <View style={[styles.fill, { width: w, alignSelf: 'center' }]}>
+        {bar}
+        <View style={styles.beside}>
+          {stage(w - panelWidth - 16 * 3, roomHeight)}
+          {onFriend ? (
+            <ScrollView
+              ref={scroller}
+              style={{ width: panelWidth }}
+              contentContainerStyle={styles.friendScroll}
+            >
+              {friend}
+            </ScrollView>
+          ) : (
+            <View style={{ width: panelWidth, height: roomHeight }}>{kidPanel}</View>
+          )}
         </View>
-        <View style={styles.wide}>
-          {stage(Math.max(stageHeight, 420), stageSize.w)}
-          <View style={styles.widePanel}>{panel}</View>
-        </View>
-      </ScrollView>
+      </View>
     );
   }
-  // On a phone the kid stays in sight above the choices, which scroll. The kid's
-  // pages have Back and Next, so the pager's room goes to the choices.
+  // On a phone the kid stays in sight above the choices.
+  const stageHeight = Math.max(230, Math.min((height - barHeight) * 0.44, 470));
   return (
-    <View style={styles.narrow}>
-      <View style={styles.narrowTop}>
-        {title}
-        {stage(Math.max(240, Math.min(height * 0.42, 400)), width - 24)}
-      </View>
-      <ScrollView ref={scroller} contentContainerStyle={styles.scroll}>
-        {onFriend ? pager : null}
-        {panel}
-      </ScrollView>
+    <View style={styles.fill}>
+      {bar}
+      <View style={styles.stage}>{stage(Math.min(width - 8, 560), stageHeight)}</View>
+      {onFriend ? (
+        <ScrollView ref={scroller} contentContainerStyle={styles.friendScroll}>
+          {friend}
+        </ScrollView>
+      ) : (
+        kidPanel
+      )}
     </View>
   );
 }
 
-const dot = { w: 42, h: 42 };
-const tile = { w: 100, h: 96 };
+/** The height of the bar along the top. */
+const barHeight = 56;
+
+const dot = { w: 44, h: 44 };
+const tile = { w: 104, h: 98 };
 
 /** The close-ups shown on choices and tabs, as [x, y, width] on each kid. */
 const closeUp = {
@@ -378,6 +445,7 @@ const closeUp = {
   shoes: { girl: [116, 440, 220], boy: [52, 560, 310] },
   freckles: { girl: [176, 98, 108], boy: [122, 150, 132] },
   eyes: { girl: [150, 88, 146], boy: [116, 140, 146] },
+  smile: { girl: [172, 116, 112], boy: [138, 172, 122] },
 } as const satisfies Record<string, Readonly<Record<Kid, readonly [number, number, number]>>>;
 
 /** A choice shown on the child's own character. */
@@ -397,15 +465,19 @@ function kidOption(
 function KidChoices({
   tab,
   look,
+  strip,
   onChange,
   onFriend,
 }: {
   readonly tab: KidTab;
   readonly look: LookValues;
+  /** Lays each set of choices in one row to swipe. */
+  readonly strip: boolean;
   readonly onChange: (part: KidPart, look: LookValues) => void;
   /** Picks a friend and opens its dress-up page. */
   readonly onFriend: (companion: number) => void;
 }) {
+  const [cloth, setCloth] = useState<'top' | 'bottom'>('top');
   const kid = look.kid;
   const layers = kidLayers[kid];
   const pick =
@@ -421,6 +493,7 @@ function KidChoices({
     key: 'topColor' | 'bottomColor' | 'shoeColor',
   ) => (
     <Choices
+      strip={strip}
       title={title}
       options={clothColors.map(([name], i) =>
         colorOption(name, garmentColor(kid, look.outfit, garment, i)),
@@ -432,13 +505,14 @@ function KidChoices({
   );
   const patternRow = (title: string, part: KidPart, garment: Garment, color: number) => (
     <Choices
+      strip={strip}
       title={title}
       options={patternsFor[garment].map((name) =>
         patternOption(name, garmentColor(kid, look.outfit, garment, color)),
       )}
       picked={look[garment]}
       onPick={pick(part, garment)}
-      size={{ w: 52, h: 46 }}
+      size={{ w: 66, h: 58 }}
     />
   );
   switch (tab) {
@@ -446,6 +520,7 @@ function KidChoices({
       return (
         <>
           <Choices
+            strip={strip}
             title="Hair Style"
             options={layers.hair.map((name, hairStyle) =>
               kidOption(name, { ...look, hairStyle }, 'head', closeUp.hair[kid]),
@@ -455,6 +530,7 @@ function KidChoices({
             size={tile}
           />
           <Choices
+            strip={strip}
             title="Hair Color"
             options={hairColors.map(([name, color]) => colorOption(name, color))}
             picked={look.hairColor}
@@ -467,6 +543,7 @@ function KidChoices({
       return (
         <>
           <Choices
+            strip={strip}
             title="Skin Tone"
             options={skinTones.map(([name, color]) => colorOption(name, color))}
             picked={look.skin}
@@ -474,47 +551,97 @@ function KidChoices({
             size={dot}
           />
           <Choices
+            strip={strip}
             title="Freckles"
             options={freckles.map((name, amount) =>
               kidOption(name, { ...look, freckles: amount }, 'head', closeUp.freckles[kid]),
             )}
             picked={look.freckles}
             onPick={pick('skin', 'freckles')}
-            size={{ w: 72, h: 60 }}
+            size={{ w: 84, h: 66 }}
+          />
+          <Choices
+            strip={strip}
+            title="Height"
+            options={heights.map(([name]) => wordOption(name))}
+            picked={look.height}
+            onPick={pick('outfit', 'height')}
+            size={{ w: 100, h: 48 }}
           />
         </>
       );
-    case 'Eyes':
+    case 'Face':
       return (
-        <Choices
-          title="Eye Color"
-          options={eyeColors.map(([name], eye) =>
-            kidOption(name, { ...look, eye }, 'head', closeUp.eyes[kid]),
-          )}
-          picked={look.eye}
-          onPick={pick('eyes', 'eye')}
-          size={{ w: 88, h: 52 }}
-        />
+        <>
+          <Choices
+            strip={strip}
+            title="Smile"
+            options={smiles.map((name, smile) =>
+              kidOption(name, { ...look, smile }, 'head', closeUp.smile[kid]),
+            )}
+            picked={look.smile}
+            onPick={pick('eyes', 'smile')}
+            size={{ w: 88, h: 68 }}
+          />
+          <Choices
+            strip={strip}
+            title="Eye Color"
+            options={eyeColors.map(([name], eye) =>
+              kidOption(name, { ...look, eye }, 'head', closeUp.eyes[kid]),
+            )}
+            picked={look.eye}
+            onPick={pick('eyes', 'eye')}
+            size={{ w: 96, h: 58 }}
+          />
+        </>
       );
     case 'Outfit':
       return (
         <Choices
+          strip={strip}
           title="Outfit"
           options={layers.outfits.map(({ name }, outfit) =>
             kidOption(name, { ...look, outfit }, 'clothes', closeUp.outfit[kid]),
           )}
           picked={look.outfit}
           onPick={pick('outfit', 'outfit')}
-          size={{ w: 92, h: 104 }}
+          size={{ w: 108, h: 120 }}
         />
       );
     case 'Colors':
       return (
         <>
-          {colorRow('Top Color', 'outfit', 'top', 'topColor')}
-          {patternRow('Top Pattern', 'outfit', 'top', look.topColor)}
-          {colorRow('Bottom Color', 'outfit', 'bottom', 'bottomColor')}
-          {patternRow('Bottom Pattern', 'outfit', 'bottom', look.bottomColor)}
+          <View
+            style={styles.halves}
+            accessibilityRole="radiogroup"
+            accessibilityLabel="Which part"
+          >
+            {(['top', 'bottom'] as const).map((part) => (
+              <Pressable
+                key={part}
+                accessibilityRole="radio"
+                accessibilityLabel={part === 'top' ? 'Top' : 'Bottom'}
+                {...a11yState({ checked: cloth === part })}
+                onPress={() => setCloth(part)}
+                style={[styles.half, cloth === part && styles.halfOn]}
+              >
+                <Text role="label" style={styles.halfText} accessible={false}>
+                  {part === 'top' ? 'Top' : 'Bottom'}
+                </Text>
+              </Pressable>
+            ))}
+          </View>
+          {cloth === 'top' ? (
+            <>
+              {colorRow('Top Color', 'outfit', 'top', 'topColor')}
+              {patternRow('Top Pattern', 'outfit', 'top', look.topColor)}
+            </>
+          ) : (
+            <>
+              {colorRow('Bottom Color', 'outfit', 'bottom', 'bottomColor')}
+              {patternRow('Bottom Pattern', 'outfit', 'bottom', look.bottomColor)}
+            </>
+          )}
         </>
       );
     case 'Shoes':
@@ -527,16 +654,15 @@ function KidChoices({
     case 'Magic':
       return (
         <Choices
+          strip={false}
           title="Add a Little Magic"
-          options={accessories.map((a: Accessory) =>
-            a.thumb ? thumbOption(a.name, a.thumb) : drawnAccessoryOption(a.name, a.frame),
-          )}
+          options={accessories.map(accessoryOption)}
           picked={-1}
           isOn={(a) => look.accessories.includes(a)}
           says={
             look.accessories.length
               ? look.accessories.map((a) => accessories[a]!.name).join(', ')
-              : 'Tap to wear, tap again to take off'
+              : 'Tap to wear or take off'
           }
           onPick={(a) =>
             onChange(
@@ -549,19 +675,20 @@ function KidChoices({
               },
             )
           }
-          size={{ w: 72, h: 62 }}
+          size={{ w: 92, h: 82 }}
         />
       );
     case 'Friend':
       return (
         <Choices
+          strip={false}
           title="Choose Your Companion"
           options={companionOptions}
           picked={look.companion}
           isOn={(i) => i === look.companion}
-          says="Tap a friend to dress it up"
+          says="Tap to dress one up"
           onPick={onFriend}
-          size={{ w: 88, h: 76 }}
+          size={{ w: 104, h: 92 }}
         />
       );
   }
@@ -569,7 +696,7 @@ function KidChoices({
 
 /** A tab's picture: the part of the child's own character it changes, or a painted icon. */
 function KidTabIcon({ tab, look }: { readonly tab: KidTab; readonly look: LookValues }) {
-  const size = { w: 44, h: 44 };
+  const size = { w: 40, h: 36 };
   const kid = look.kid;
   switch (tab) {
     case 'Hair':
@@ -577,25 +704,25 @@ function KidTabIcon({ tab, look }: { readonly tab: KidTab; readonly look: LookVa
     case 'Skin':
       return (
         <View style={styles.round}>
-          {colorOption('', skinTones[look.skin]![1]).render({ w: 34, h: 34 })}
+          {colorOption('', skinTones[look.skin]![1]).render({ w: 30, h: 30 })}
         </View>
       );
-    case 'Eyes':
+    case 'Face':
       return (
         <View style={styles.eyeIcon}>
-          <KidWindow look={look} parts="head" view={closeUp.eyes[kid]} size={{ w: 52, h: 30 }} />
+          <KidWindow look={look} parts="head" view={closeUp.eyes[kid]} size={{ w: 50, h: 28 }} />
         </View>
       );
     case 'Shoes':
       return <KidWindow look={look} parts="clothes" view={closeUp.shoes[kid]} size={size} />;
     case 'Outfit':
-      return <TabIcon index={1} />;
+      return <TabIcon index={1} size={36} />;
     case 'Colors':
-      return <TabIcon index={2} />;
+      return <TabIcon index={2} size={36} />;
     case 'Magic':
-      return <TabIcon index={3} />;
+      return <TabIcon index={3} size={36} />;
     case 'Friend':
-      return <TabIcon index={4} />;
+      return <TabIcon index={4} size={36} />;
   }
 }
 
@@ -765,8 +892,7 @@ function thumbOrDrawn(c: (typeof companions)[number], name: string): Option {
 }
 
 /** A tab's picture (a hat, a shirt, a paint palette or sparkles), or the paw. */
-function TabIcon({ index }: { readonly index: number }) {
-  const size = 44;
+function TabIcon({ index, size = 44 }: { readonly index: number; readonly size?: number }) {
   return (
     <View style={{ width: size, height: size, overflow: 'hidden' }}>
       <Image
@@ -793,72 +919,22 @@ function Parchment({ children }: { readonly children: React.ReactNode }) {
   );
 }
 
-function Pager({
-  page,
-  onPage,
-}: {
-  readonly page: PageNumber;
-  readonly onPage: (page: PageNumber) => void;
-}) {
-  return (
-    <View style={styles.pager}>
-      <PagerButton
-        label="Previous page"
-        disabled={page === 0}
-        onPress={() => onPage((page - 1) as PageNumber)}
-        back
-      />
-      <View style={styles.pagerLabel}>
-        <Text role="label" style={styles.pagerText}>
-          {page + 1} / {lastPage + 1}
-        </Text>
-      </View>
-      <PagerButton
-        label="Next page"
-        disabled={page === lastPage}
-        onPress={() => onPage((page + 1) as PageNumber)}
-      />
-    </View>
-  );
-}
-
-function PagerButton({
+/** A small glass button on the bar. */
+function RoundButton({
   label,
-  disabled,
-  onPress,
-  back = false,
-}: {
-  readonly label: string;
-  readonly disabled: boolean;
-  readonly onPress: () => void;
-  readonly back?: boolean;
-}) {
-  return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityLabel={label}
-      disabled={disabled}
-      onPress={onPress}
-      style={[styles.pagerButton, disabled && styles.dimmed]}
-    >
-      <Text role="label" style={styles.pagerText} accessible={false}>
-        {back ? '‹' : '›'}
-      </Text>
-    </Pressable>
-  );
-}
-
-function SmallButton({
-  label,
-  icon,
   onPress,
   disabled = false,
+  hidden = false,
+  children,
 }: {
   readonly label: string;
-  readonly icon: string;
   readonly onPress: () => void;
   readonly disabled?: boolean;
+  /** Keeps its room, so the title stays in the middle. */
+  readonly hidden?: boolean;
+  readonly children: React.ReactNode;
 }) {
+  if (hidden) return <View style={styles.roundButtonRoom} />;
   return (
     <Pressable
       accessibilityRole="button"
@@ -866,11 +942,13 @@ function SmallButton({
       onPress={onPress}
       disabled={disabled}
       {...a11yState({ disabled })}
-      style={[styles.small, disabled && styles.dimmed]}
+      style={({ pressed }) => [
+        styles.roundButton,
+        disabled && styles.dimmed,
+        pressed && styles.pressed,
+      ]}
     >
-      <Text role="label" style={styles.smallText} accessible={false}>
-        {icon} {label}
-      </Text>
+      {children}
     </Pressable>
   );
 }
@@ -878,12 +956,10 @@ function SmallButton({
 function MainButton({
   label,
   onPress,
-  quiet = false,
   disabled = false,
 }: {
   readonly label: string;
   readonly onPress: () => void;
-  readonly quiet?: boolean;
   readonly disabled?: boolean;
 }) {
   return (
@@ -892,65 +968,121 @@ function MainButton({
       onPress={onPress}
       disabled={disabled}
       {...a11yState({ disabled })}
-      style={[styles.main, quiet && styles.mainQuiet, disabled && styles.dimmed]}
+      style={({ pressed }) => [styles.main, disabled && styles.dimmed, pressed && styles.pressed]}
     >
       <Text role="heading" style={styles.mainText}>
-        {quiet ? label : `★  ${label}  ★`}
+        {`★  ${label}  ★`}
       </Text>
     </Pressable>
   );
 }
 
 const styles = StyleSheet.create({
+  page: { flex: 1, backgroundColor: storybook.sky },
+  sky: { position: 'absolute', inset: 0 },
+  fill: { flex: 1 },
+  pressed: { transform: [{ scale: 0.95 }] },
   who: { alignItems: 'center', justifyContent: 'center', flexGrow: 1, padding: 12, gap: 20 },
-  whoTitle: { color: storybook.buttonText, fontSize: 32, lineHeight: 40, textAlign: 'center' },
-  whoCards: { flexDirection: 'row', gap: 16 },
+  whoTitle: { color: storybook.onGlass, fontSize: 32, lineHeight: 40, textAlign: 'center' },
+  whoCards: { flexDirection: 'row', gap: 14 },
   whoCard: {
     alignItems: 'center',
     gap: 8,
     paddingVertical: 14,
-    borderRadius: 24,
-    borderWidth: 3,
-    borderColor: storybook.buttonEdge,
-    backgroundColor: storybook.paper,
-    boxShadow: 'inset 0 0 28px rgba(160, 105, 45, 0.35), 0 0 18px rgba(170, 150, 255, 0.5)',
-  },
-  whoName: { color: storybook.ink, fontSize: 28, lineHeight: 36 },
-  kidPanel: { width: '100%', maxWidth: 560 },
-  extras: { flexDirection: 'row', justifyContent: 'center', gap: 12, paddingTop: 6 },
-  small: {
-    minHeight: 44,
-    paddingHorizontal: 18,
-    borderRadius: 22,
+    borderRadius: 30,
     borderWidth: 2,
-    borderColor: storybook.tabEdge,
-    backgroundColor: storybook.tab,
+    borderColor: storybook.frameLine,
+    backgroundColor: storybook.glassCard,
+    overflow: 'hidden',
+    boxShadow: `0 0 22px ${storybook.frameGlow}`,
+  },
+  whoGlow: { position: 'absolute', inset: 0 },
+  whoName: { color: storybook.onGlass, fontSize: 28, lineHeight: 36 },
+  bar: {
+    height: barHeight,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingHorizontal: 12,
+  },
+  titles: { alignItems: 'center', gap: 4, flexShrink: 1 },
+  title: { color: storybook.onGlass, fontSize: 21, lineHeight: 26, textAlign: 'center' },
+  steps: { flexDirection: 'row', gap: 6 },
+  step: { width: 22, height: 4, borderRadius: 2, backgroundColor: storybook.glassEdge },
+  stepOn: { backgroundColor: storybook.gold },
+  tools: { flexDirection: 'row', gap: 6 },
+  tool: { color: storybook.onGlass, fontSize: 20, lineHeight: 26 },
+  roundButton: {
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    borderWidth: 1.5,
+    borderColor: storybook.glassEdge,
+    backgroundColor: storybook.glassButton,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  smallText: { color: storybook.ink, fontWeight: '700' },
-  round: {
-    width: 34,
-    height: 34,
-    borderRadius: 17,
+  roundButtonRoom: { width: 44, height: 44 },
+  back: {
+    width: 12,
+    height: 12,
+    marginLeft: 5,
+    borderLeftWidth: 3,
+    borderBottomWidth: 3,
+    borderRadius: 2,
+    borderColor: storybook.onGlass,
+    transform: [{ rotate: '45deg' }],
+  },
+  stage: { alignItems: 'center' },
+  beside: { flex: 1, flexDirection: 'row', gap: 16, paddingHorizontal: 16 },
+  glass: {
+    flex: 1,
+    backgroundColor: storybook.glass,
+    borderWidth: 1.5,
+    borderColor: storybook.glassEdge,
     overflow: 'hidden',
-    marginVertical: 5,
+    boxShadow: '0 -6px 30px rgba(8, 5, 34, 0.45)',
   },
-  eyeIcon: { height: 44, justifyContent: 'center' },
-  page: { flex: 1, backgroundColor: storybook.sky },
-  scroll: { alignItems: 'center', paddingHorizontal: 12, paddingBottom: 32, gap: 12 },
-  header: { alignItems: 'center', gap: 6, paddingTop: 8 },
-  wide: {
-    flexDirection: 'row',
-    gap: 20,
-    alignItems: 'flex-start',
-    justifyContent: 'center',
+  glassBeside: { borderRadius: 30 },
+  glassBelow: {
+    marginTop: 6,
+    borderTopLeftRadius: 28,
+    borderTopRightRadius: 28,
+    borderBottomWidth: 0,
     width: '100%',
-    maxWidth: 1100,
+    maxWidth: 620,
+    alignSelf: 'center',
   },
-  widePanel: { flex: 1, maxWidth: 560 },
-  narrow: { flex: 1 },
-  narrowTop: { alignItems: 'center', paddingTop: 4, paddingBottom: 6, gap: 2 },
+  kidTabs: { flexDirection: 'row', gap: 6, padding: 8 },
+  kidTab: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    minHeight: 54,
+    borderRadius: 20,
+    borderWidth: 1.5,
+    borderColor: 'transparent',
+  },
+  kidTabOn: { backgroundColor: storybook.button, borderColor: storybook.buttonEdge },
+  kidTabText: { color: storybook.onGlassQuiet, fontSize: 13, lineHeight: 16 },
+  kidTabTextOn: { color: storybook.buttonText, fontWeight: '700' },
+  choices: { paddingBottom: 12 },
+  next: { alignItems: 'center', paddingVertical: 8, paddingHorizontal: 12 },
+  halves: { flexDirection: 'row', gap: 8, paddingHorizontal: 16 },
+  half: {
+    flex: 1,
+    minHeight: 44,
+    borderRadius: 22,
+    borderWidth: 1.5,
+    borderColor: storybook.glassEdge,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  halfOn: { backgroundColor: storybook.button, borderColor: storybook.gold },
+  halfText: { color: storybook.onGlass, fontWeight: '700' },
+  round: { width: 30, height: 30, borderRadius: 15, overflow: 'hidden', marginVertical: 3 },
+  eyeIcon: { height: 36, justifyContent: 'center' },
+  friendScroll: { alignItems: 'center', paddingHorizontal: 12, paddingBottom: 32 },
   parchment: {
     width: '100%',
     maxWidth: 560,
@@ -964,19 +1096,12 @@ const styles = StyleSheet.create({
     boxShadow: 'inset 0 0 28px rgba(160, 105, 45, 0.35), 0 8px 18px rgba(10, 8, 40, 0.45)',
   },
   paperGrain: { opacity: 0.55 },
-  buttons: {
-    flexDirection: 'row',
-    justifyContent: 'center',
-    gap: 12,
-    paddingTop: 14,
-    flexWrap: 'wrap',
-  },
   main: {
-    minWidth: 180,
-    height: 58,
+    minWidth: 220,
+    height: 52,
     paddingHorizontal: 24,
-    borderRadius: 29,
-    borderWidth: 3,
+    borderRadius: 26,
+    borderWidth: 2.5,
     borderColor: storybook.buttonEdge,
     backgroundColor: storybook.button,
     alignItems: 'center',
@@ -984,19 +1109,7 @@ const styles = StyleSheet.create({
     boxShadow:
       'inset 0 0 12px rgba(30, 15, 70, 0.45), 0 0 16px rgba(170, 150, 255, 0.5), 0 6px 14px rgba(0, 0, 0, 0.3)',
   },
-  mainQuiet: { minWidth: 120, backgroundColor: storybook.buttonQuiet },
-  mainText: { color: storybook.buttonText, fontSize: 24 },
-  pager: { flexDirection: 'row', alignItems: 'center', gap: 12 },
-  pagerButton: {
-    width: 42,
-    height: 42,
-    borderRadius: 21,
-    borderWidth: 2,
-    borderColor: storybook.tabEdge,
-    backgroundColor: storybook.tab,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
+  mainText: { color: storybook.buttonText, fontSize: 22 },
   dimmed: { opacity: 0.55 },
   failedOnSky: { color: storybook.buttonText, textAlign: 'center' },
   friendPanel: { width: '100%', maxWidth: 560, alignItems: 'center', gap: 16 },
@@ -1041,15 +1154,4 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   note: { color: storybook.accent, textAlign: 'center', paddingVertical: 12 },
-  pagerLabel: {
-    minWidth: 88,
-    height: 42,
-    borderRadius: 21,
-    borderWidth: 2,
-    borderColor: storybook.tabEdge,
-    backgroundColor: storybook.tab,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  pagerText: { color: storybook.ink, fontSize: 20, fontWeight: '700' },
 });

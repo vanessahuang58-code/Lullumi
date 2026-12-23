@@ -30,12 +30,23 @@ describe('accessories', () => {
     expect(toggleAccessory([crown, star], hoop)).toEqual([crown, hoop]);
   });
 
+  it('swaps a hat for a clip, since both go on the head', () => {
+    expect(toggleAccessory([crown, star], starClip)).toEqual([starClip, star]);
+  });
+
   it('takes one off when picked again', () => {
     expect(toggleAccessory([crown, star], crown)).toEqual([star]);
   });
 });
 
 describe('AvatarLook.process', () => {
+  it('starts a look saved before smiles and heights with the painted ones', () => {
+    expect(AvatarLook.process({ kid: 'girl' })).toMatchObject({
+      smile: startingLook('girl').smile,
+      height: startingLook('girl').height,
+    });
+  });
+
   it('keeps picks that name an option', () => {
     const look = { ...startingLook('boy', 3), topColor: 4, accessories: [star] };
     expect(AvatarLook.process(look)).toEqual({ id: 'avatar', made: false, ...look });
@@ -120,6 +131,8 @@ describe('saved looks', () => {
       outfit: 2,
       topColor: 5,
       shoes: 2,
+      smile: 2,
+      height: 0,
       accessories: [crown, hoop],
     };
     const saved = lookToSaved(look);

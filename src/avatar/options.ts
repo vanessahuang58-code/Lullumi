@@ -29,6 +29,10 @@ export interface KidLayers {
   readonly body: Box;
   readonly shoes: Box;
   readonly shoeColor: string;
+  readonly hands: Box;
+  /** Where each outfit's hand holds a bag, and half the width of the fist. */
+  readonly grips: readonly (readonly [number, number])[];
+  readonly gripSize: number;
 }
 export const kidLayers = kidLayersJson as unknown as Readonly<Record<Kid, KidLayers>>;
 
@@ -98,6 +102,16 @@ export const eyeColors: readonly Named[] = [
   ['Rose', '#B5677F'],
 ];
 
+/** Smiles, in the order of their frames in the smile sheet. */
+export const smiles = ['Sweet', 'Happy', 'Big grin', 'Cheeky', 'Surprised', 'Shy'] as const;
+
+/** How tall the kid stands: its name and its size on the stage. */
+export const heights = [
+  ['Small', 0.9],
+  ['Medium', 1],
+  ['Tall', 1.07],
+] as const;
+
 export const freckles = ['None', 'A few', 'Some', 'Lots'] as const;
 
 /** Clothes colours. The first keeps the painting's own colours. */
@@ -124,20 +138,15 @@ export const clothColors: readonly Named[] = [
 /** Patterns for tops and bottoms, in the order of their frames in the garment sheets. */
 export const clothPatterns = [
   'Plain',
-  'Stripes',
-  'Pinstripes',
-  'Polka dots',
-  'Big dots',
   'Stars',
   'Tiny stars',
-  'Hearts',
-  'Moons',
-  'Gingham',
-  'Plaid',
-  'Zigzag',
-  'Clouds',
-  'Flowers',
   'Sparkles',
+  'Hearts',
+  'Flowers',
+  'Moons',
+  'Stripes',
+  'Polka dots',
+  'Plaid',
 ] as const;
 
 /** Patterns for shoes, in the order of their frames in the shoe sheets. */
@@ -161,10 +170,26 @@ export const patternsFor: Readonly<Record<Garment, readonly string[]>> = {
   shoes: shoePatterns,
 };
 
-/** Where each pattern's swatch sits in the pattern tile sheet. */
-export const patternTile: Readonly<Record<string, number>> = Object.fromEntries(
-  [...clothPatterns].map((name, i) => [name, i]),
-);
+/** Every pattern swatch, in the order of the pattern tile sheet. */
+const patternTiles = [
+  'Plain',
+  'Stripes',
+  'Pinstripes',
+  'Polka dots',
+  'Big dots',
+  'Stars',
+  'Tiny stars',
+  'Hearts',
+  'Moons',
+  'Gingham',
+  'Plaid',
+  'Zigzag',
+  'Clouds',
+  'Flowers',
+  'Sparkles',
+];
+/** Where a pattern's swatch sits in the pattern tile sheet. */
+export const patternTile = (name: string) => patternTiles.indexOf(name);
 
 /** Patterns drawn in gold whatever the colour under them. */
 const goldPatterns = new Set(['Stars', 'Tiny stars', 'Moons', 'Sparkles']);
@@ -193,41 +218,52 @@ export function garmentColor(kid: Kid, outfit: number, garment: Garment, color: 
 
 /**
  * Where an accessory goes. A kid wears one per place: picking another in the
- * same place swaps it.
+ * same place swaps it. So there is one thing on the head, one on the face.
  */
-export type Place = 'head' | 'clip' | 'ears' | 'face' | 'neck' | 'bag';
+export type Place = 'head' | 'face' | 'ears' | 'neck' | 'bag';
 
 /**
- * Accessories. `painted` frames come from the painted sheet, `drawn` ones from
- * the extras sheet. Sizes and spots are in eye-gaps (the distance between the
- * eyes) from the point between the eyes, so they fit every kid's face.
+ * Accessories. `worn` ones are drawn around the kid's own head, front and
+ * sometimes back, and the bag around the hand that holds it; `painted` and
+ * `drawn` ones are single pictures from the painted and the extras sheet.
  */
 export interface Accessory {
   readonly name: string;
   readonly place: Place;
-  readonly sheet: 'painted' | 'drawn';
-  readonly frame: number;
-  readonly thumb?: string;
+  readonly sheet: 'worn' | 'held' | 'painted' | 'drawn';
+  /** The frame's name in a worn sheet, or its number in the others. */
+  readonly frame: string | number;
+  /** The frame behind the head. */
+  readonly back?: string;
+  /** Whether hair tucks under it. */
+  readonly hat?: true;
 }
 export const accessories = [
-  { name: 'Princess crown', place: 'head', sheet: 'drawn', frame: 0 },
-  { name: 'Star clip', place: 'clip', sheet: 'painted', frame: 0, thumb: 'mg1' },
-  { name: 'Bow', place: 'clip', sheet: 'painted', frame: 1, thumb: 'mg2' },
-  { name: 'Star earrings', place: 'ears', sheet: 'drawn', frame: 3 },
-  { name: 'Hoop earrings', place: 'ears', sheet: 'drawn', frame: 4 },
-  { name: 'Headphones', place: 'head', sheet: 'painted', frame: 2, thumb: 'mg3' },
-  { name: 'Sparkly tiara', place: 'head', sheet: 'drawn', frame: 1 },
-  { name: 'Flower crown', place: 'head', sheet: 'drawn', frame: 2 },
-  { name: 'Glasses', place: 'face', sheet: 'painted', frame: 4, thumb: 'mg5' },
-  { name: 'Heart sunglasses', place: 'face', sheet: 'drawn', frame: 9 },
-  { name: 'Star cap', place: 'head', sheet: 'painted', frame: 5, thumb: 'cap' },
-  { name: 'Heart clip', place: 'clip', sheet: 'drawn', frame: 5 },
-  { name: 'Butterfly clip', place: 'clip', sheet: 'drawn', frame: 6 },
-  { name: 'Bunny ears', place: 'head', sheet: 'drawn', frame: 7 },
-  { name: 'Kitty ears', place: 'head', sheet: 'drawn', frame: 8 },
-  { name: 'Star necklace', place: 'neck', sheet: 'drawn', frame: 10 },
-  { name: 'Bow tie', place: 'neck', sheet: 'drawn', frame: 11 },
-  { name: 'Little purse', place: 'bag', sheet: 'painted', frame: 3, thumb: 'mg4' },
+  { name: 'Star cap', place: 'head', sheet: 'worn', frame: 'cap', hat: true },
+  { name: 'Star beanie', place: 'head', sheet: 'worn', frame: 'beanie', hat: true },
+  { name: 'Princess crown', place: 'head', sheet: 'worn', frame: 'crown' },
+  { name: 'Sparkly tiara', place: 'head', sheet: 'worn', frame: 'tiara' },
+  { name: 'Flower crown', place: 'head', sheet: 'worn', frame: 'wreath' },
+  { name: 'Bunny ears', place: 'head', sheet: 'worn', frame: 'bunny' },
+  { name: 'Kitty ears', place: 'head', sheet: 'worn', frame: 'kitty' },
+  {
+    name: 'Headphones',
+    place: 'head',
+    sheet: 'worn',
+    frame: 'headphones',
+    back: 'headphonesBack',
+  },
+  { name: 'Star clip', place: 'head', sheet: 'painted', frame: 0 },
+  { name: 'Bow', place: 'head', sheet: 'painted', frame: 1 },
+  { name: 'Heart clip', place: 'head', sheet: 'drawn', frame: 2 },
+  { name: 'Butterfly clip', place: 'head', sheet: 'drawn', frame: 3 },
+  { name: 'Glasses', place: 'face', sheet: 'painted', frame: 2 },
+  { name: 'Heart sunglasses', place: 'face', sheet: 'drawn', frame: 4 },
+  { name: 'Star earrings', place: 'ears', sheet: 'drawn', frame: 0 },
+  { name: 'Hoop earrings', place: 'ears', sheet: 'drawn', frame: 1 },
+  { name: 'Star necklace', place: 'neck', sheet: 'drawn', frame: 5 },
+  { name: 'Bow tie', place: 'neck', sheet: 'drawn', frame: 6 },
+  { name: 'Little purse', place: 'bag', sheet: 'held', frame: 'bag' },
 ] as const satisfies readonly Accessory[];
 export type AccessoryName = (typeof accessories)[number]['name'];
 

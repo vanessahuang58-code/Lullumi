@@ -10,6 +10,7 @@ import {
   eyeColors,
   freckles,
   hairColors,
+  heights,
   kidLayers,
   kids,
   markingsFor,
@@ -19,6 +20,7 @@ import {
   thingsFor,
   shoePatterns,
   skinTones,
+  smiles,
   type Kid,
 } from './options';
 
@@ -28,6 +30,8 @@ export interface LookValues {
   readonly skin: number;
   readonly eye: number;
   readonly freckles: number;
+  readonly smile: number;
+  readonly height: number;
   /** An index into the kid's own hairstyles, `kidLayers[kid].hair`. */
   readonly hairStyle: number;
   readonly hairColor: number;
@@ -103,6 +107,8 @@ export function startingLook(kid: Kid, companion = 0): LookValues {
   return {
     kid,
     ...painted[kid],
+    smile: 0,
+    height: 1,
     hairStyle: 0,
     outfit: 0,
     top: 0,
@@ -126,6 +132,8 @@ export class AvatarLook extends Entity implements LookValues {
   readonly skin: number = girlStart.skin;
   readonly eye: number = girlStart.eye;
   readonly freckles: number = girlStart.freckles;
+  readonly smile: number = girlStart.smile;
+  readonly height: number = girlStart.height;
   readonly hairStyle: number = girlStart.hairStyle;
   readonly hairColor: number = girlStart.hairColor;
   readonly outfit: number = 0;
@@ -165,6 +173,8 @@ export class AvatarLook extends Entity implements LookValues {
       skin: pick(input.skin, skinTones.length, start.skin),
       eye: pick(input.eye, eyeColors.length, start.eye),
       freckles: pick(input.freckles, freckles.length, start.freckles),
+      smile: pick(input.smile, smiles.length, start.smile),
+      height: pick(input.height, heights.length, start.height),
       hairStyle: pick(input.hairStyle, kidLayers[kid].hair.length, 0),
       hairColor: pick(input.hairColor, hairColors.length, start.hairColor),
       outfit: pick(input.outfit, kidLayers[kid].outfits.length, 0),
@@ -194,10 +204,16 @@ export function friendOf(look: LookValues) {
 
 /**
  * The look another kid starts with: their own hair and clothes, with the skin
- * tone and friend already picked.
+ * tone, smile, height and friend already picked.
  */
 export function startAs(kid: Kid, look: LookValues): LookValues {
-  return { ...startingLook(kid), ...friendOf(look), skin: look.skin };
+  return {
+    ...startingLook(kid),
+    ...friendOf(look),
+    skin: look.skin,
+    smile: look.smile,
+    height: look.height,
+  };
 }
 
 /** A surprise for one page of the builder: new hair and eyes, or a new outfit. Skin and accessories stay. */
@@ -257,6 +273,8 @@ const choiceNames: Readonly<
   skin: skinTones.map(([name]) => name),
   eye: eyeColors.map(([name]) => name),
   freckles,
+  smile: smiles,
+  height: heights.map(([name]) => name),
   hairColor: hairColors.map(([name]) => name),
   top: clothPatterns,
   topColor: clothColors.map(([name]) => name),

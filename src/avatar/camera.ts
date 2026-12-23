@@ -1,18 +1,20 @@
-import { kidPlace, stageSize } from './art';
-import type { Kid } from './options';
+import { kidPlace } from './art';
+import { heights, type Kid } from './options';
 
-/** What the stage looks at: the whole kid, their face, or their shoes. */
+/** What the stage looks at: the whole kid and their friend, the kid's face, or their shoes. */
 export type Focus = 'body' | 'face' | 'shoes';
 
 /** A part of the kid that opens its choices when tapped. */
 export type KidPart = 'hair' | 'skin' | 'eyes' | 'outfit' | 'shoes';
 
-/** The middle of each close-up, on the kid, and how much bigger it shows. */
-const closeUps: Readonly<
-  Record<Kid, Readonly<Record<Exclude<Focus, 'body'>, readonly [number, number, number]>>>
-> = {
-  girl: { face: [190, 150, 1.4], shoes: [226, 500, 1.6] },
-  boy: { face: [175, 165, 1.5], shoes: [205, 640, 1.6] },
+type Box = readonly [x: number, y: number, w: number, h: number];
+
+/** The whole scene: the kid, the friend beside them and the stone they stand on. */
+const scene: Box = [0, 4, 430, 690];
+/** The part of each kid a close-up shows. */
+const closeUps: Readonly<Record<Kid, Readonly<Record<Exclude<Focus, 'body'>, Box>>>> = {
+  girl: { face: [8, -52, 330, 290], shoes: [92, 366, 260, 210] },
+  boy: { face: [6, -6, 330, 300], shoes: [40, 520, 330, 210] },
 };
 
 /** Where each part is on the kid, as [x, y, w, h], back to front: the last under a tap wins. */
@@ -35,29 +37,60 @@ const partBoxes: Readonly<
   ],
 };
 
-/** How the scene moves and grows to show a focus. It always fills the stage. */
-export function camera(kid: Kid, focus: Focus): { x: number; y: number; zoom: number } {
-  if (focus === 'body') return { x: 0, y: 0, zoom: 1 };
-  const [px, py, zoom] = closeUps[kid][focus];
-  const place = kidPlace[kid];
-  const centre = (at: number, size: number) =>
-    Math.min(0, Math.max(size - size * zoom, size / 2 - at * zoom));
+/** Where a kid of a height stands in the scene: their feet stay on the stone. */
+export function standing(kid: Kid, height: number) {
+  const { x, y, scale, feet, middle } = kidPlace[kid];
+  const tall = scale * (heights[height]?.[1] ?? 1);
+  return { x: x + middle * (scale - tall), y: y + feet * (scale - tall), scale: tall };
+}
+
+/**
+ * How the scene is placed to show a focus as large as fits `room`, in its
+ * middle. `headroom` is how much more to show above the kid, for tall ears.
+ */
+export function camera(
+  kid: Kid,
+  height: number,
+  focus: Focus,
+  room: { readonly w: number; readonly h: number },
+  headroom = 0,
+): { x: number; y: number; scale: number } {
+  const place = standing(kid, height);
+  let [x, y, w, h] = scene;
+  if (focus === 'body') {
+    // Room for a tall kid's hair, though less than they grew, so they still look taller.
+    const grown = Math.max(0, kidPlace[kid].y - place.y);
+    headroom += headroom > 0 ? grown : grown / 2;
+  } else {
+    const [kx, ky, kw, kh] = closeUps[kid][focus];
+    [x, y] = [place.x + kx * place.scale, place.y + ky * place.scale];
+    [w, h] = [kw * place.scale, kh * place.scale];
+  }
+  y -= headroom;
+  h += headroom;
+  const scale = Math.min(room.w / w, room.h / h);
   return {
-    x: centre(place.x + px * place.scale, stageSize.w),
-    y: centre(place.y + py * place.scale, stageSize.h),
-    zoom,
+    x: room.w / 2 - (x + w / 2) * scale,
+    y: room.h / 2 - (y + h / 2) * scale,
+    scale,
   };
 }
 
-/** Where each tappable part shows on the stage, through the camera. */
-export function partsOnStage(kid: Kid, focus: Focus) {
-  const { x, y, zoom } = camera(kid, focus);
-  const place = kidPlace[kid];
-  return partBoxes[kid].map(([part, px, py, w, h]) => ({
-    part,
-    left: x + (place.x + px * place.scale) * zoom,
-    top: y + (place.y + py * place.scale) * zoom,
-    width: w * place.scale * zoom,
-    height: h * place.scale * zoom,
-  }));
+/** Where each tappable part shows through the camera, kept inside `room`. */
+export function partsInRoom(
+  kid: Kid,
+  height: number,
+  view: ReturnType<typeof camera>,
+  room: { readonly w: number; readonly h: number },
+) {
+  const place = standing(kid, height);
+  return partBoxes[kid].flatMap(([part, px, py, w, h]) => {
+    const across = (at: number) =>
+      Math.min(room.w, Math.max(0, view.x + (place.x + at * place.scale) * view.scale));
+    const down = (at: number) =>
+      Math.min(room.h, Math.max(0, view.y + (place.y + at * place.scale) * view.scale));
+    const [left, top] = [across(px), down(py)];
+    const [width, height] = [across(px + w) - left, down(py + h) - top];
+    return width > 24 && height > 24 ? [{ part, left, top, width, height }] : [];
+  });
 }

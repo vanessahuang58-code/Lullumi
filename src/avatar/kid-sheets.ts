@@ -1,12 +1,19 @@
 /** Each kid's painted layer sheets, in the order of the names in kid-layers.json. */
 import boyBody from '@/assets/avatar/kids/boy/body.webp';
 import boyFace from '@/assets/avatar/kids/boy/face.webp';
+import boyHands from '@/assets/avatar/kids/boy/hands.webp';
 import boyHairLooseWaves from '@/assets/avatar/kids/boy/hair-loose-waves.webp';
+import boyHairLooseWavesHat from '@/assets/avatar/kids/boy/hair-loose-waves-hat.webp';
 import boyHairMessy from '@/assets/avatar/kids/boy/hair-messy.webp';
+import boyHairMessyHat from '@/assets/avatar/kids/boy/hair-messy-hat.webp';
 import boyHairMiddlePart from '@/assets/avatar/kids/boy/hair-middle-part.webp';
+import boyHairMiddlePartHat from '@/assets/avatar/kids/boy/hair-middle-part-hat.webp';
 import boyHairSoftFringe from '@/assets/avatar/kids/boy/hair-soft-fringe.webp';
+import boyHairSoftFringeHat from '@/assets/avatar/kids/boy/hair-soft-fringe-hat.webp';
 import boyHairSweptBack from '@/assets/avatar/kids/boy/hair-swept-back.webp';
+import boyHairSweptBackHat from '@/assets/avatar/kids/boy/hair-swept-back-hat.webp';
 import boyHairTopKnot from '@/assets/avatar/kids/boy/hair-top-knot.webp';
+import boyHairTopKnotHat from '@/assets/avatar/kids/boy/hair-top-knot-hat.webp';
 import boyOutfitButtonJacket from '@/assets/avatar/kids/boy/outfit-button-jacket.webp';
 import boyOutfitButtonJacketBottom from '@/assets/avatar/kids/boy/outfit-button-jacket-bottom.webp';
 import boyOutfitButtonJacketTop from '@/assets/avatar/kids/boy/outfit-button-jacket-top.webp';
@@ -32,14 +39,23 @@ import boyShoes from '@/assets/avatar/kids/boy/shoes.webp';
 import boyShoesPattern from '@/assets/avatar/kids/boy/shoes-pattern.webp';
 import girlBody from '@/assets/avatar/kids/girl/body.webp';
 import girlFace from '@/assets/avatar/kids/girl/face.webp';
+import girlHands from '@/assets/avatar/kids/girl/hands.webp';
 import girlHairBobAndBun from '@/assets/avatar/kids/girl/hair-bob-and-bun.webp';
+import girlHairBobAndBunHat from '@/assets/avatar/kids/girl/hair-bob-and-bun-hat.webp';
 import girlHairBunAndCurls from '@/assets/avatar/kids/girl/hair-bun-and-curls.webp';
+import girlHairBunAndCurlsHat from '@/assets/avatar/kids/girl/hair-bun-and-curls-hat.webp';
 import girlHairHalfUp from '@/assets/avatar/kids/girl/hair-half-up.webp';
+import girlHairHalfUpHat from '@/assets/avatar/kids/girl/hair-half-up-hat.webp';
 import girlHairLongWaves from '@/assets/avatar/kids/girl/hair-long-waves.webp';
+import girlHairLongWavesHat from '@/assets/avatar/kids/girl/hair-long-waves-hat.webp';
 import girlHairSpaceBuns from '@/assets/avatar/kids/girl/hair-space-buns.webp';
+import girlHairSpaceBunsHat from '@/assets/avatar/kids/girl/hair-space-buns-hat.webp';
 import girlHairTopBun from '@/assets/avatar/kids/girl/hair-top-bun.webp';
+import girlHairTopBunHat from '@/assets/avatar/kids/girl/hair-top-bun-hat.webp';
 import girlHairTuckedBack from '@/assets/avatar/kids/girl/hair-tucked-back.webp';
+import girlHairTuckedBackHat from '@/assets/avatar/kids/girl/hair-tucked-back-hat.webp';
 import girlHairWavyBob from '@/assets/avatar/kids/girl/hair-wavy-bob.webp';
+import girlHairWavyBobHat from '@/assets/avatar/kids/girl/hair-wavy-bob-hat.webp';
 import girlOutfitLayeredTee from '@/assets/avatar/kids/girl/outfit-layered-tee.webp';
 import girlOutfitLayeredTeeBottom from '@/assets/avatar/kids/girl/outfit-layered-tee-bottom.webp';
 import girlOutfitLayeredTeeTop from '@/assets/avatar/kids/girl/outfit-layered-tee-top.webp';
@@ -74,7 +90,11 @@ export interface KidSheets {
   readonly body: number;
   readonly shoes: number;
   readonly shoesPattern: number;
+  /** For each outfit, its own hand and then the same hand holding a bag. */
+  readonly hands: number;
   readonly hair: readonly number[];
+  /** The same hairstyles, cut to tuck under a hat. */
+  readonly hairUnderHat: readonly number[];
   readonly outfits: readonly {
     readonly sheet: number;
     readonly top: number;
@@ -85,6 +105,7 @@ export const kidSheets: Readonly<Record<Kid, KidSheets>> = {
   girl: {
     face: girlFace,
     body: girlBody,
+    hands: girlHands,
     shoes: girlShoes,
     shoesPattern: girlShoesPattern,
     hair: [
@@ -96,6 +117,16 @@ export const kidSheets: Readonly<Record<Kid, KidSheets>> = {
       girlHairSpaceBuns,
       girlHairBobAndBun,
       girlHairTuckedBack,
+    ],
+    hairUnderHat: [
+      girlHairLongWavesHat,
+      girlHairWavyBobHat,
+      girlHairBunAndCurlsHat,
+      girlHairTopBunHat,
+      girlHairHalfUpHat,
+      girlHairSpaceBunsHat,
+      girlHairBobAndBunHat,
+      girlHairTuckedBackHat,
     ],
     outfits: [
       {
@@ -135,6 +166,7 @@ export const kidSheets: Readonly<Record<Kid, KidSheets>> = {
   boy: {
     face: boyFace,
     body: boyBody,
+    hands: boyHands,
     shoes: boyShoes,
     shoesPattern: boyShoesPattern,
     hair: [
@@ -144,6 +176,14 @@ export const kidSheets: Readonly<Record<Kid, KidSheets>> = {
       boyHairTopKnot,
       boyHairSweptBack,
       boyHairLooseWaves,
+    ],
+    hairUnderHat: [
+      boyHairMessyHat,
+      boyHairMiddlePartHat,
+      boyHairSoftFringeHat,
+      boyHairTopKnotHat,
+      boyHairSweptBackHat,
+      boyHairLooseWavesHat,
     ],
     outfits: [
       {

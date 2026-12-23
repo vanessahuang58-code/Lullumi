@@ -2,19 +2,24 @@ import { Pressable, useReducedMotion } from '@reactive/silk-native';
 import { Image } from 'expo-image';
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
-import Animated, { css } from 'react-native-reanimated';
+import Animated, { css, cubicBezier } from 'react-native-reanimated';
 
-import { kidPlace, stage, stageSize } from './art';
-import { camera, partsOnStage, type Focus, type KidPart } from './camera';
+import { glow, pedestal, pedestalPlace } from './art';
+import { camera, partsInRoom, standing, type Focus, type KidPart } from './camera';
 import { Companion, type Trick } from './Companion';
+import { Frame, frameFor } from './Frame';
 import { Hero } from './Hero';
 import type { LookValues } from './look';
-import { companionLabel, companions, kidLayers, kidNames } from './options';
+import { accessories, companionLabel, companions, kidLayers, kidNames } from './options';
 import { Sparkles } from './Sparkles';
 
 /** Where the companion sits on the stage (its feet), and how much bigger it shows on its own. */
 const friendSpot = { x: 98, y: 626 };
 const friendZoom = 1.7;
+/** The middle of the scene, where the friend stands when alone. */
+const middle = 215;
+/** Quick off the mark, then easing to rest. */
+const glide = cubicBezier(0.22, 1, 0.36, 1);
 
 /** A happy little hop. Two the same, so swapping between them plays it again. */
 const hop = () =>
@@ -42,25 +47,25 @@ export interface Cheer {
 }
 
 /**
- * The kid and their companion standing on the moonlit pedestal, scaled to
- * fit `height` (and `maxWidth`). A tap on the companion makes it do a trick.
- * The camera glides to `focus`, and each new `cheer` makes the kid hop with a
- * sparkle where the pick changed them. Tapping part of the kid calls `onPart`.
- * With `friendOnly`, the companion stands alone in the middle, bigger, while
- * the child dresses it up.
+ * The kid and their companion standing on a moonstone in the galaxy, inside a
+ * gold frame, as large as fits `w` by `h`. A tap on the companion makes it do a
+ * trick. The camera glides to `focus`, and each new `cheer` makes the kid hop
+ * with a sparkle where the pick changed them. Tapping part of the kid calls
+ * `onPart`. With `friendOnly`, the companion stands alone in the middle,
+ * bigger, while the child dresses it up.
  */
 export function Stage({
   look,
-  height,
-  maxWidth,
+  w,
+  h,
   friendOnly = false,
   focus = 'body',
   cheer,
   onPart,
 }: {
   readonly look: LookValues;
-  readonly height: number;
-  readonly maxWidth: number;
+  readonly w: number;
+  readonly h: number;
   readonly friendOnly?: boolean;
   readonly focus?: Focus;
   readonly cheer?: Cheer;
@@ -68,8 +73,9 @@ export function Stage({
 }) {
   const still = useReducedMotion();
   const [trick, setTrick] = useState<{ kind: Trick; count: number } | null>(null);
-  const scale = Math.min(height / stageSize.h, maxWidth / stageSize.w);
-  const place = kidPlace[look.kid];
+  const { inset, radius } = frameFor(w, h);
+  const room = { w: w - inset * 2, h: h - inset * 2 };
+  const place = standing(look.kid, look.height);
   const companion = companions[look.companion];
   const label = friendOnly
     ? companion
@@ -78,8 +84,26 @@ export function Stage({
     : `Your character: a ${kidNames[look.kid].toLowerCase()} with ${(
         kidLayers[look.kid].hair[look.hairStyle] ?? ''
       ).toLowerCase()} hair${companion ? `, and ${companionLabel(companion)}` : ''}`;
-  const view = camera(look.kid, friendOnly ? 'body' : focus);
-  const parts = friendOnly ? [] : partsOnStage(look.kid, focus);
+  const wearing = (of: (a: (typeof accessories)[number]) => boolean) =>
+    accessories.some((a, i) => look.accessories.includes(i) && of(a));
+  const tall = wearing((a) => a.frame === 'bunny' || a.frame === 'crown' || a.frame === 'beanie');
+  const view = camera(
+    look.kid,
+    look.height,
+    friendOnly ? 'body' : focus,
+    room,
+    tall && !friendOnly && focus !== 'shoes' ? 60 : 0,
+  );
+  const parts = friendOnly ? [] : partsInRoom(look.kid, look.height, view, room);
+  /** A box in the scene, where it shows. */
+  const shown = (x: number, y: number, bw: number, bh: number) => ({
+    position: 'absolute' as const,
+    left: view.x + x * view.scale,
+    top: view.y + y * view.scale,
+    width: bw * view.scale,
+    height: bh * view.scale,
+    borderRadius: 40 * view.scale,
+  });
   const cheered = parts.find((p) => p.part === cheer?.part);
 
   function play() {
@@ -88,130 +112,121 @@ export function Stage({
     setTrick((t) => ({ kind, count: (t?.count ?? 0) + 1 }));
   }
 
+  // A carried bag hangs where the friend sits, so they sit a step back.
+  const behind = !friendOnly && wearing((a) => a.place === 'bag');
+  const friend = (
+    <View
+      style={[
+        styles.friend,
+        behind && {
+          transformOrigin: `${friendSpot.x}px ${friendSpot.y}px`,
+          transform: [{ translateX: -22 }, { translateY: -12 }, { scale: 0.86 }],
+        },
+        friendOnly && {
+          transformOrigin: `${friendSpot.x}px ${friendSpot.y}px`,
+          transform: [
+            { translateX: middle - friendSpot.x },
+            { translateY: -10 },
+            { scale: friendZoom },
+          ],
+        },
+      ]}
+    >
+      <Companion look={look} still={still} trick={trick} />
+    </View>
+  );
+
   return (
-    <View style={{ width: stageSize.w * scale, height: stageSize.h * scale }}>
-      {/* The whole scene is one picture: its painted parts aren't separate things to read. */}
-      <View accessibilityRole="image" accessibilityLabel={label} style={styles.frame}>
-        <Animated.View
-          style={{
-            width: stageSize.w,
-            height: stageSize.h,
-            transformOrigin: 'top left',
-            transform: [
-              { translateX: view.x * scale },
-              { translateY: view.y * scale },
-              { scale: scale * view.zoom },
-            ],
-            transitionProperty: 'transform',
-            transitionDuration: still ? '0s' : '0.55s',
-            transitionTimingFunction: 'ease-in-out',
-          }}
-        >
-          <Image
-            source={stage}
-            style={StyleSheet.absoluteFill}
-            contentFit="cover"
-            accessible={false}
-          />
-          {friendOnly ? null : (
-            <View
-              style={{
-                position: 'absolute',
-                left: place.x,
-                top: place.y,
-                transformOrigin: 'top left',
-                transform: [{ scale: place.scale }],
-              }}
-            >
-              <Animated.View
-                style={[
-                  { transformOrigin: '50% 100%' },
-                  !still &&
-                    cheer && {
-                      animationName: hops[cheer.count % 2],
-                      animationDuration: '0.5s',
-                      animationTimingFunction: 'ease-out',
-                    },
-                ]}
-              >
-                <Hero look={look} still={still} />
-              </Animated.View>
-            </View>
-          )}
-          <View
-            style={[
-              StyleSheet.absoluteFill,
-              friendOnly && {
-                transformOrigin: `${friendSpot.x}px ${friendSpot.y}px`,
-                transform: [
-                  { translateX: stageSize.w / 2 - friendSpot.x },
-                  { translateY: -14 },
-                  { scale: friendZoom },
-                ],
-              },
-            ]}
+    <View style={{ width: w, height: h }}>
+      {/* The framed scene is one picture: its painted parts aren't separate things to read. */}
+      <View accessibilityRole="image" accessibilityLabel={label} style={StyleSheet.absoluteFill}>
+        <View style={[styles.scene, { inset, borderRadius: radius }]}>
+          <Animated.View
+            style={{
+              position: 'absolute',
+              left: 0,
+              top: 0,
+              width: 0,
+              height: 0,
+              transformOrigin: 'top left',
+              transform: [{ translateX: view.x }, { translateY: view.y }, { scale: view.scale }],
+              transitionProperty: 'transform',
+              transitionDuration: still ? '0s' : '0.75s',
+              transitionTimingFunction: glide,
+            }}
           >
-            <Companion look={look} still={still} trick={trick} />
-          </View>
-        </Animated.View>
-        {cheer && cheered && !still ? (
-          <Sparkles
-            key={cheer.count}
-            x={(cheered.left + cheered.width / 2) * scale}
-            y={(cheered.top + cheered.height / 2) * scale}
-            reach={(Math.max(cheered.width, cheered.height) / 2) * scale}
+            <Image source={glow} style={styles.glow} contentFit="fill" accessible={false} />
+            <Image source={pedestal} style={styles.pedestal} contentFit="fill" accessible={false} />
+            {behind ? friend : null}
+            {friendOnly ? null : (
+              <View
+                style={{
+                  position: 'absolute',
+                  left: place.x,
+                  top: place.y,
+                  transformOrigin: 'top left',
+                  transform: [{ scale: place.scale }],
+                }}
+              >
+                <Animated.View
+                  style={[
+                    { transformOrigin: '50% 100%' },
+                    !still &&
+                      cheer && {
+                        animationName: hops[cheer.count % 2],
+                        animationDuration: '0.5s',
+                        animationTimingFunction: 'ease-out',
+                      },
+                  ]}
+                >
+                  <Hero look={look} still={still} />
+                </Animated.View>
+              </View>
+            )}
+            {behind ? null : friend}
+          </Animated.View>
+          {cheer && cheered && !still ? (
+            <Sparkles
+              key={cheer.count}
+              x={cheered.left + cheered.width / 2}
+              y={cheered.top + cheered.height / 2}
+              reach={Math.max(cheered.width, cheered.height) / 2}
+            />
+          ) : null}
+        </View>
+        <Frame w={w} h={h} />
+      </View>
+      {/* What can be tapped lies over the picture. */}
+      <View pointerEvents="box-none" style={{ position: 'absolute', inset }}>
+        {onPart
+          ? parts.map(({ part, ...box }) => (
+              <Pressable
+                key={part}
+                onPress={() => onPart(part)}
+                accessibilityRole="button"
+                accessibilityLabel={partLabels[part]}
+                style={{ position: 'absolute', ...box }}
+              />
+            ))
+          : null}
+        {companion && (friendOnly || focus === 'body') ? (
+          <Pressable
+            onPress={play}
+            accessibilityRole="button"
+            accessibilityLabel={`Play with ${companionLabel(companion)}`}
+            // Where the companion sits: beside the kid, or in the middle on its own.
+            style={friendOnly ? shown(middle - 190, 150, 380, 470) : shown(4, 392, 190, 240)}
           />
         ) : null}
       </View>
-      {onPart
-        ? parts.map((p) => (
-            <Pressable
-              key={p.part}
-              onPress={() => onPart(p.part)}
-              accessibilityRole="button"
-              accessibilityLabel={partLabels[p.part]}
-              style={{
-                position: 'absolute',
-                left: Math.max(0, p.left) * scale,
-                top: Math.max(0, p.top) * scale,
-                width: (Math.min(stageSize.w, p.left + p.width) - Math.max(0, p.left)) * scale,
-                height:
-                  Math.max(0, Math.min(stageSize.h, p.top + p.height) - Math.max(0, p.top)) * scale,
-              }}
-            />
-          ))
-        : null}
-      {companion && (friendOnly || focus === 'body') ? (
-        <Pressable
-          onPress={play}
-          accessibilityRole="button"
-          accessibilityLabel={`Play with ${companionLabel(companion)}`}
-          // Where the companion sits: the bottom-left corner, or the middle on its own.
-          style={
-            friendOnly
-              ? {
-                  position: 'absolute',
-                  left: (stageSize.w / 2 - 190) * scale,
-                  top: 150 * scale,
-                  width: 380 * scale,
-                  height: 470 * scale,
-                  borderRadius: 40 * scale,
-                }
-              : {
-                  position: 'absolute',
-                  left: 0,
-                  top: 380 * scale,
-                  width: 200 * scale,
-                  height: 250 * scale,
-                  borderRadius: 40 * scale,
-                }
-          }
-        />
-      ) : null}
     </View>
   );
 }
 
+const [px, py, pw, ph] = pedestalPlace;
 const styles = StyleSheet.create({
-  frame: { position: 'absolute', inset: 0, overflow: 'hidden', borderRadius: 24 },
+  scene: { position: 'absolute', overflow: 'hidden' },
+  glow: { position: 'absolute', left: -190, top: -90, width: 810, height: 810 },
+  pedestal: { position: 'absolute', left: px, top: py, width: pw, height: ph },
+  friend: { position: 'absolute', left: 0, top: 0, width: 420, height: 660 },
 });

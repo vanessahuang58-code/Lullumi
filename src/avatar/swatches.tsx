@@ -4,19 +4,25 @@ import { View } from 'react-native';
 import { storybook } from '@/theme/palette';
 
 import {
+  accessorySheet,
   drawnAccessoryFrames,
   drawnAccessorySheet,
   drawnPetFrames,
   drawnPetSheet,
+  fitted,
+  heldSheet,
+  paintedAccessoryFrames,
   patternSheet,
   patternTiles,
   petMarkingSheets,
   petThingFrame,
   petThingSheets,
   thumbSheet,
+  wornSheet,
 } from './art';
 import { Crop } from './Crop';
 import {
+  type Accessory,
   patternInk,
   patternTile,
   petBodyThings,
@@ -78,10 +84,10 @@ export function patternOption(label: string, color: string): Option {
     label,
     render: ({ w, h }) => {
       const s = Math.max(w, h) / patternTiles.size;
-      const tile = patternTile[label] ?? 0;
+      const tile = patternTile(label);
       return (
         <View style={{ width: w, height: h, backgroundColor: color }}>
-          {tile === 0 ? null : (
+          {tile <= 0 ? null : (
             <Crop
               source={patternSheet}
               sheet={[patternTiles.size * s, patternTiles.size * patternTiles.count * s]}
@@ -97,27 +103,65 @@ export function patternOption(label: string, color: string): Option {
   };
 }
 
-/** A drawn accessory, fitted into the cell with a little room around it. */
-export function drawnAccessoryOption(label: string, frame: number): Option {
+/** An accessory on its own, fitted into the cell with a little room around it. */
+export function accessoryOption(accessory: Accessory): Option {
   return {
-    label,
-    render: ({ w, h }) => {
-      const s = Math.min((w * 0.84) / drawnAccessoryFrames.w, (h * 0.84) / drawnAccessoryFrames.h);
-      const fw = drawnAccessoryFrames.w * s;
-      const fh = drawnAccessoryFrames.h * s;
-      return (
-        <View style={{ width: w, height: h }}>
-          <Crop
-            source={drawnAccessorySheet}
-            sheet={[fw, fh * drawnAccessoryFrames.count]}
-            from={[0, frame * fh]}
-            at={[(w - fw) / 2, (h - fh) / 2]}
-            size={[fw, fh]}
-          />
-        </View>
-      );
-    },
+    label: accessory.name,
+    render: (size) => <AccessoryPicture accessory={accessory} size={size} />,
   };
+}
+
+function AccessoryPicture({
+  accessory: { sheet, frame, back },
+  size: { w, h },
+}: {
+  readonly accessory: Accessory;
+  readonly size: Size;
+}) {
+  if (sheet === 'worn' || sheet === 'held') {
+    const { frame: box, names, inked } = fitted[sheet];
+    const frames = [back, frame]
+      .flatMap((name) => names.indexOf(String(name)))
+      .filter((i) => i >= 0);
+    // The front of a piece with a back sits on the near side: show all of both.
+    const shown = frames.map((i) => inked[i]!);
+    const left = Math.min(...shown.map((b) => b[0]));
+    const top = Math.min(...shown.map((b) => b[1]));
+    const across = Math.max(...shown.map((b) => b[0] + b[2])) - left;
+    const down = Math.max(...shown.map((b) => b[1] + b[3])) - top;
+    const s = Math.min((w * 0.82) / across, (h * 0.8) / down);
+    return (
+      <View style={{ width: w, height: h }}>
+        {frames.map((i) => (
+          <Crop
+            key={i}
+            source={sheet === 'worn' ? wornSheet : heldSheet}
+            sheet={[box[2] * s, box[3] * names.length * s]}
+            from={[(left - box[0]) * s, (i * box[3] + top - box[1]) * s]}
+            at={[(w - across * s) / 2, (h - down * s) / 2]}
+            size={[across * s, down * s]}
+          />
+        ))}
+      </View>
+    );
+  }
+  const frames = sheet === 'painted' ? paintedAccessoryFrames : drawnAccessoryFrames;
+  const count =
+    sheet === 'painted' ? paintedAccessoryFrames.boxes.length : drawnAccessoryFrames.count;
+  const [bw, bh] =
+    sheet === 'painted' ? paintedAccessoryFrames.boxes[Number(frame)]! : [frames.w, frames.h];
+  const s = Math.min((w * 0.78) / bw, (h * 0.76) / bh);
+  return (
+    <View style={{ width: w, height: h }}>
+      <Crop
+        source={sheet === 'painted' ? accessorySheet : drawnAccessorySheet}
+        sheet={[frames.w * s, frames.h * count * s]}
+        from={[0, Number(frame) * frames.h * s]}
+        at={[(w - bw * s) / 2, (h - bh * s) / 2]}
+        size={[bw * s, bh * s]}
+      />
+    </View>
+  );
 }
 
 /** A drawn friend's face, filling the cell. */

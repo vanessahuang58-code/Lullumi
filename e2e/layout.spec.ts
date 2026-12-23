@@ -33,10 +33,12 @@ async function leafBoxes(page: Page) {
       let [left, top, right, bottom] = [r.left, r.top, r.right, r.bottom];
       for (let a = el.parentElement; a; a = a.parentElement) {
         const s = getComputedStyle(a);
-        // A scroll container's content is reachable by scrolling, so it doesn't count as cut off.
-        const clips = [s.overflowX, s.overflowY].every((o) => o === 'hidden' || o === 'clip');
-        if (!clips) continue;
         const c = a.getBoundingClientRect();
+        const hides = (o: string) => o === 'hidden' || o === 'clip';
+        // A page that scrolls is checked whole. A row to swipe, or a list that scrolls in part of
+        // the screen, shows only what is inside it: the rest is out of sight, not over its neighbours.
+        const partOfScreen = s.overflowY !== 'visible' && c.height < window.innerHeight * 0.8;
+        if (!(hides(s.overflowX) && hides(s.overflowY)) && !partOfScreen) continue;
         [left, top] = [Math.max(left, c.left), Math.max(top, c.top)];
         [right, bottom] = [Math.min(right, c.right), Math.min(bottom, c.bottom)];
       }

@@ -2,7 +2,10 @@
 import patternSheet from '@/assets/avatar/garments/patterns.png';
 import accessorySheet from '@/assets/avatar/acc.webp';
 import drawnAccessorySheet from '@/assets/avatar/extras/accessories.png';
+import heldSheet from '@/assets/avatar/extras/held.png';
 import drawnPetSheet from '@/assets/avatar/extras/pets.png';
+import smileSheet from '@/assets/avatar/extras/smiles.png';
+import wornSheet from '@/assets/avatar/extras/worn.png';
 import paper from '@/assets/avatar/paper.png';
 import bunnyBody from '@/assets/avatar/pets/bunny-body.png';
 import bunnyHead from '@/assets/avatar/pets/bunny-head.png';
@@ -43,10 +46,14 @@ import mouseMarkings from '@/assets/avatar/pets/layers/mouse-markings.png';
 import axolotlMarkings from '@/assets/avatar/pets/layers/axolotl-markings.png';
 import redpandaMarkings from '@/assets/avatar/pets/layers/redpanda-markings.png';
 import petTabSheet from '@/assets/avatar/pets/things/tabs.png';
-import ribbon from '@/assets/avatar/ribbon.webp';
 import companionRibbonImage from '@/assets/avatar/ribbon-companion.png';
-import stage from '@/assets/avatar/stage.webp';
+import frameCorner from '@/assets/avatar/frame-corner.png';
+import glow from '@/assets/avatar/glow.png';
+import pedestal from '@/assets/avatar/pedestal.png';
+import sky from '@/assets/avatar/sky.webp';
 import thumbSheet from '@/assets/avatar/thumbs.webp';
+
+import wornJson from './worn.json';
 
 import type { Kid, PaintedPet as PaintedPetName, PetId } from './options';
 
@@ -54,22 +61,42 @@ export {
   accessorySheet,
   drawnAccessorySheet,
   drawnPetSheet,
+  frameCorner,
+  glow,
+  heldSheet,
   paper,
   patternSheet,
-  ribbon,
-  stage,
+  pedestal,
+  sky,
+  smileSheet,
   thumbSheet,
+  wornSheet,
 };
 
-/** The stage painting: a 420 × 660 cut of the night sky, its pedestal at the bottom. */
-export const stageSize = { w: 420, h: 660 } as const;
-/** The ribbon title painting's size. */
-export const ribbonSize = { w: 572, h: 150 } as const;
+/** How the frame's corner is drawn: where its line runs and how it bends, for its size. */
+export const frameCornerFit = { inset: 54 / 560, radius: 66 / 560 } as const;
 
-/** Where each kid stands on the stage, and how large. */
-export const kidPlace: Readonly<Record<Kid, { x: number; y: number; scale: number }>> = {
-  girl: { x: 31, y: 58, scale: 1.0147 },
-  boy: { x: 52, y: 37, scale: 0.822 },
+/** Where the stone the kid stands on lies in the scene, as [x, y, w, h]. */
+export const pedestalPlace = [-25, 562, 480, 130] as const;
+
+/**
+ * Where each kid stands in the scene and how large, and the point on the kid
+ * between their feet, which stays put when they grow taller.
+ */
+export const kidPlace: Readonly<
+  Record<
+    Kid,
+    {
+      readonly x: number;
+      readonly y: number;
+      readonly scale: number;
+      readonly feet: number;
+      readonly middle: number;
+    }
+  >
+> = {
+  girl: { x: 40, y: 58, scale: 1.0147, feet: 560, middle: 226 },
+  boy: { x: 66, y: 37, scale: 0.822, feet: 716, middle: 205 },
 };
 
 /** The painted accessories sheet: 260 × 210 frames, each item's size inside its frame. */
@@ -79,17 +106,11 @@ export const paintedAccessoryFrames = {
   boxes: [
     [224, 210],
     [260, 197],
-    [253, 210],
-    [223, 210],
     [260, 106],
-    [260, 151],
-    [253, 210],
-    [253, 210],
-    [253, 210],
   ],
 } as const;
-/** The drawn accessories sheet: 260 × 210 frames, 12 of them. */
-export const drawnAccessoryFrames = { w: 260, h: 210, count: 12 } as const;
+/** The drawn accessories sheet: 260 × 210 frames, 7 of them. */
+export const drawnAccessoryFrames = { w: 260, h: 210, count: 7 } as const;
 
 /** Each kid's size, as painted: every layer, freckle and accessory is placed on it. */
 export const kidSize: Readonly<Record<Kid, { readonly w: number; readonly h: number }>> = {
@@ -161,22 +182,42 @@ export const eyes: Readonly<
   ],
 };
 
-/** Where a purse hangs on each kid: centre x, centre y, width. */
-export const pursePlace: Readonly<Record<Kid, readonly [number, number, number]>> = {
-  girl: [292, 330, 92],
-  boy: [258, 462, 92],
+type Box = readonly [x: number, y: number, w: number, h: number];
+/** A sheet drawn around the face or the fist: its frames' box and what is drawn in each, in its own units. */
+export interface FittedSheet {
+  readonly frame: Box;
+  readonly names: readonly string[];
+  readonly inked: readonly Box[];
+}
+/**
+ * What scripts/avatar/worn.mjs draws: things worn on the head and smiles, in
+ * eye-gaps from the point between the eyes (or the middle of the mouth), and
+ * the bag, in half-fists from the fist that holds it.
+ */
+export const fitted = wornJson as unknown as Readonly<
+  Record<'worn' | 'held' | 'smiles', FittedSheet>
+>;
+/** How large each kid's head is for its eye-gap, and how much higher its hats sit. */
+export const headFit: Readonly<Record<Kid, { readonly scale: number; readonly up: number }>> = {
+  girl: { scale: 1, up: 0 },
+  boy: { scale: 1.1, up: 0.05 },
+};
+/** The middle of each kid's mouth, in eye-gaps from the point between the eyes. */
+export const mouth: Readonly<Record<Kid, readonly [number, number]>> = {
+  girl: [-0.1, 0.49],
+  boy: [-0.02, 0.46],
 };
 
 /** The middle of each kid's collar, where necklaces and bow ties sit. */
 export const collar: Readonly<Record<Kid, readonly [number, number]>> = {
-  girl: [214, 212],
+  girl: [217, 208],
   boy: [190, 268],
 };
 
 /** Each kid's visible ear lobe, where an earring hangs. */
 export const earLobe: Readonly<Record<Kid, readonly [number, number]>> = {
-  girl: [126, 178],
-  boy: [103, 236],
+  girl: [125, 171],
+  boy: [94, 224],
 };
 
 /** A painted companion: its body and its nodding head, drawn the same size. */
