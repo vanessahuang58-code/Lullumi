@@ -165,7 +165,6 @@ describe('Reader', () => {
     renderReader('night-the-stars-fell-down');
     fireEvent.click(await screen.findByRole('button', { name: /Keep reading/ }));
     expect(await screen.findByText(words(/The giant smiles/))).toBeTruthy();
-    // Many page turns and waits: slower than Jest's default on CI.
   }, 20_000);
 
   it('says a tapped word and shows its sound parts and meaning', async () => {
