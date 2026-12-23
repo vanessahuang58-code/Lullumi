@@ -51,6 +51,8 @@ export class MadeStory extends Entity {
   readonly place?: Habitat;
   /** The trend characters in it, whose drawings its pictures show. */
   readonly trending: readonly SillyFriendId[] = [];
+  /** The family's own picture of the friend, as a data address. Only ever on this device. */
+  readonly photo?: string;
 
   static override key = 'MadeStory';
 }
@@ -70,7 +72,7 @@ function savedIds(): readonly string[] {
   return Array.isArray(saved) ? saved : [];
 }
 
-type SavedStory = Pick<MadeStory, 'id' | 'story' | 'kind' | 'heard' | 'place'> &
+type SavedStory = Pick<MadeStory, 'id' | 'story' | 'kind' | 'heard' | 'place' | 'photo'> &
   Partial<Pick<MadeStory, 'trending'>>;
 
 /** A saved story, or undefined when it is gone or can't be read. */
@@ -108,7 +110,10 @@ function savedNotebook(): Notebook {
 }
 
 /** What the screen asks for; the notebook is added here. */
-export type MakeStoryInput = Omit<StoryRequest, 'notebook'>;
+export type MakeStoryInput = Omit<StoryRequest, 'notebook' | 'pictured'> & {
+  /** The family's own picture of the friend. The story maker hears only that there is one. */
+  readonly photo?: string;
+};
 
 class AllMadeTodayError extends Error {
   override message = 'All of today’s new stories are made';
@@ -134,6 +139,7 @@ export const makeStory = new Endpoint(
       kind: made.kind,
       heard: made.heard,
       place: made.place,
+      ...(input.photo && { photo: input.photo }),
       ...(made.trending && { trending: made.trending }),
     };
     const gone = keepStory(values.id).map((old) => ({ id: old }));
@@ -162,13 +168,18 @@ function newStoryId(): string {
  * blocked-words list, whoever wrote it. A live AI writer can slip; the mixer
  * should never, so a miss here is a bug in its parts.
  */
-async function makeSafely(input: MakeStoryInput): Promise<MadeStoryValues> {
+async function makeSafely({ photo, ...input }: MakeStoryInput): Promise<MadeStoryValues> {
   const notebook = savedNotebook();
   // The screen answers a worrying idea with a kind note and the grown-ups' note; should one
   // still get here, no story tells it.
   const idea = findWorry(input.idea) ? '' : input.idea;
   for (let i = 0; i < safeTries; i++) {
-    const made = await storyMaker.make({ ...input, idea, notebook });
+    const made = await storyMaker.make({
+      ...input,
+      idea,
+      notebook,
+      ...(photo && { pictured: true }),
+    });
     if (!blockedIn(made.story).length) return made;
   }
   throw new Error('Could not make a story with only kind words');

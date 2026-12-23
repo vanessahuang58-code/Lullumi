@@ -279,7 +279,7 @@ describe('trend characters in a story', () => {
   it('stars the ones the child named', () => {
     const made = make({ idea: 'tung tung tung sahor meets tralalero', seed: 3 });
     expect(made.trending).toEqual(['drum', 'shark']);
-    expect(words(made)).toContain('a wooden drum named Tung Tung Tung Sahur');
+    expect(words(made)).toMatch(/a wooden drum named Tung Tung Tung Sahur/i);
   });
 
   it('brings two when asked for brain rot creatures, and different ones next time', () => {
@@ -296,5 +296,12 @@ describe('trend characters in a story', () => {
 
   it('brings none unless asked', () => {
     expect(make({ idea: 'a dragon', seed: 4 }).trending).toBeUndefined();
+  });
+
+  it('calls a friend from the family’s picture a new friend, unless the idea says who it is', () => {
+    expect(words(make({ idea: 'zorblax', pictured: true, seed: 5 }))).toMatch(
+      /a new friend named/i,
+    );
+    expect(words(make({ idea: 'a dragon', pictured: true, seed: 5 }))).toMatch(/a dragon named/i);
   });
 });

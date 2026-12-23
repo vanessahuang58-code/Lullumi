@@ -24,13 +24,16 @@ import collectedClouds from '@/stories/starter/collected-clouds';
 import nightTheStarsFellDown from '@/stories/starter/night-the-stars-fell-down';
 import type { StarterStory } from '@/stories/starter/types';
 
+/** A character in front of a picture: our cut-out drawing, or the address of a family's own photo. */
+export type Visitor = number | string;
+
 /** A starter story with a picture for every page, ready to read in the app. */
 export interface Book {
   readonly story: StarterStory;
   /** One picture per page, in page order; the first is the cover. */
   readonly pictures: readonly number[];
-  /** Cut-out drawings of characters who stand in every picture (see `MovingPicture`). */
-  readonly visitors?: readonly number[];
+  /** Characters who stand in every picture (see `MovingPicture`). */
+  readonly visitors?: readonly Visitor[];
 }
 
 /**

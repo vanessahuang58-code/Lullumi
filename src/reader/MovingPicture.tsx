@@ -6,7 +6,7 @@ import Animated, { css } from 'react-native-reanimated';
 
 import { brand } from '@/theme/palette';
 
-import { clockFaces, type ClockFace } from './books';
+import { clockFaces, type ClockFace, type Visitor } from './books';
 
 /**
  * Slow drift: the picture creeps closer and sideways and back with a soft
@@ -110,8 +110,8 @@ export function MovingPicture({
   readonly picture: number;
   readonly label: string;
   readonly night: boolean;
-  /** Cut-out drawings of characters who stand in front of the painting, at most two. */
-  readonly visitors?: readonly number[];
+  /** Characters who stand in front of the painting, at most two; a family's photo gets a frame. */
+  readonly visitors?: readonly Visitor[];
 }) {
   // Pages out of sight in a pager stay still, so only the shown picture animates.
   const reduced = useReducedMotion();
@@ -177,7 +177,7 @@ export function MovingPicture({
         >
           <Image
             source={visitor}
-            style={StyleSheet.absoluteFill}
+            style={typeof visitor === 'string' ? styles.photo : StyleSheet.absoluteFill}
             contentFit="contain"
             accessible={false}
           />
@@ -311,6 +311,14 @@ const styles = StyleSheet.create({
     borderRadius: 5,
     backgroundColor: brand.moonlight,
     boxShadow: `0 0 12px 4px ${brand.starGlow}`,
+  },
+  photo: {
+    position: 'absolute',
+    inset: '8%',
+    borderRadius: 9999,
+    borderWidth: 4,
+    borderColor: brand.moonlight,
+    boxShadow: `0 0 14px 3px ${brand.starGlow}`,
   },
   visitor: { position: 'absolute', width: '32%', aspectRatio: 1 },
   clock: { position: 'absolute', aspectRatio: 1, borderRadius: 9999, overflow: 'hidden' },

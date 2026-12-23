@@ -52,6 +52,8 @@ export interface StoryRequest {
   readonly grade: SchoolGrade;
   /** Who comes along: Lumi by day and Luna by night when left out. */
   readonly companion?: Companion;
+  /** Whether the family added a picture of the friend: with no friend in the idea, it is "a new friend". */
+  readonly pictured?: boolean;
   /** What this child's earlier stories used, so nouns, places and story parts get a rest. */
   readonly notebook: Notebook;
 }

@@ -28,6 +28,11 @@ describe('made-story pictures', () => {
       sillyPictures.drum,
       sillyPictures.shark,
     ]);
+    // The family's own picture of the friend takes the first one's place.
+    expect(visitorsIn({ trending: ['drum', 'shark'], photo: 'data:x' })).toEqual([
+      'data:x',
+      sillyPictures.shark,
+    ]);
     expect(visitorsIn({ trending: ['toString' as 'drum'] })).toEqual([]);
   });
 });

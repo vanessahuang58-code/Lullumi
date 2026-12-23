@@ -173,7 +173,11 @@ class Picker {
 /** Makes one story. Exported for tests, which pass the dictionary in. */
 export function mixStory(request: MixRequest, dictionary: Dictionary): MadeStory {
   const random = seededRandom(request.seed);
-  const idea = readIdea(request.idea, dictionary);
+  const asked = readIdea(request.idea, dictionary);
+  // The picture is the friend: when the idea doesn't say who that is, the story names no kind,
+  // and a wish for "brain rot creatures" means the one in the picture.
+  const newFriend = request.pictured && !asked.friend && !asked.trending.length;
+  const idea: Idea = newFriend ? { ...asked, friend: {}, anyTrending: false } : asked;
   const kind: StoryKind = request.kind ?? idea.kindHint ?? random.pick(storyKinds);
   const recipe = recipes[kind];
   const night = kind === 'bedtime' || request.mood === 'bedtime';

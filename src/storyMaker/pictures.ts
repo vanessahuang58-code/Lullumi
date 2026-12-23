@@ -1,3 +1,5 @@
+import type { Visitor } from '@/reader/books';
+
 import type { Habitat } from './ingredients';
 import type { MadeStory } from './endpoints';
 import { madePictures, type PictureKey } from './madePictures';
@@ -18,8 +20,18 @@ export function pictureOf({ place, story }: Pick<MadeStory, 'place' | 'story'>):
   return pictureFor(place, story.mood === 'bedtime' ? 'night' : 'day');
 }
 
-/** Drawings of the trend characters in a made story, without any this app has no drawing of. */
-export function visitorsIn({ trending }: Pick<MadeStory, 'trending'>): readonly number[] {
+/**
+ * Who stands in a made story's pictures: the family's own picture of the
+ * friend, and our drawings of its trend characters. The family's picture
+ * takes the place of the first drawing, since both show the friend.
+ */
+export function visitorsIn({
+  trending,
+  photo,
+}: Pick<MadeStory, 'trending' | 'photo'>): readonly Visitor[] {
   // Saved stories are read back unchecked, and may name one from an older or newer app.
-  return trending.flatMap((id) => (Object.hasOwn(sillyPictures, id) ? [sillyPictures[id]] : []));
+  const drawn = trending.flatMap((id) =>
+    Object.hasOwn(sillyPictures, id) ? [sillyPictures[id]] : [],
+  );
+  return photo ? [photo, ...drawn.slice(1)] : drawn;
 }
