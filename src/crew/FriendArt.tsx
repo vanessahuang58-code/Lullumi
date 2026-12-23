@@ -1,50 +1,61 @@
 import { Pressable, useReducedMotion } from '@reactive/silk-native';
 import { Image } from 'expo-image';
 import { useState } from 'react';
-import { StyleSheet } from 'react-native';
+import { StyleSheet, Text } from 'react-native';
 import Animated, { css } from 'react-native-reanimated';
 
 import { crewPictures, type CrewFriend } from './friends';
+import { animalMove, moves } from './moves';
 
-/** One little hop: up, a squish as they land, and sit back down. */
-const hop = css.keyframes({
-  '0%': { transform: [{ translateY: 0 }] },
-  '35%': { transform: [{ translateY: -18 }, { scaleX: 0.97 }, { scaleY: 1.04 }] },
-  '65%': { transform: [{ translateY: 0 }, { scaleX: 1.04 }, { scaleY: 0.96 }] },
-  '82%': { transform: [{ translateY: -4 }] },
-  '100%': { transform: [{ translateY: 0 }] },
+/** The sound word fades in above the friend, then away. */
+const pop = css.keyframes({
+  '0%': { opacity: 0, transform: [{ translateY: 6 }, { scale: 0.7 }] },
+  '20%': { opacity: 1, transform: [{ translateY: 0 }, { scale: 1.05 }] },
+  '75%': { opacity: 1, transform: [{ translateY: -2 }, { scale: 1 }] },
+  '100%': { opacity: 0, transform: [{ translateY: -8 }, { scale: 1 }] },
 });
-const motion = css.create({
-  hop: { animationName: hop, animationDuration: '0.8s', animationTimingFunction: 'ease-out' },
+const bubbleMotion = css.create({
+  pop: {
+    animationName: pop,
+    animationDuration: '1.6s',
+    animationTimingFunction: 'ease-out',
+    animationFillMode: 'forwards',
+  },
 });
 
 /**
  * A friend in their cloud alcove, `width` wide. They hop once when they appear
- * (after `delay` seconds, so a row of friends hops in a wave), then sit still;
- * a tap makes them hop again (and does `onPress`, if given). No hops when the
- * device asks for less motion.
+ * (after `delay` seconds, so a row of friends hops in a wave), or do their own
+ * move if `showOff`, then sit still. A tap plays their own move (the wolf
+ * swishes, the eagle flaps), pops up their sound word, and does `onPress`, if
+ * given. No moving when the device asks for less motion.
  */
 export function FriendArt({
   friend,
   width,
   delay = 0,
   onPress,
+  showOff = false,
 }: {
   readonly friend: CrewFriend;
   readonly width: number | `${number}%`;
   readonly delay?: number;
   /** What a tap does besides the hop; without it, a tap only hops. */
   readonly onPress?: () => void;
+  /** Do their own move when they appear, not just a hop. */
+  readonly showOff?: boolean;
 }) {
   const reduced = useReducedMotion();
   const [taps, setTaps] = useState(0);
+  const { move, says } = animalMove(friend.animal);
+  const firstMove = showOff ? move : 'hop';
   return (
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={
         onPress
           ? `Meet ${friend.name} the ${friend.animal.toLowerCase()}`
-          : `Make ${friend.name} hop`
+          : `Tap ${friend.name} to say hi`
       }
       onPress={() => {
         setTaps((n) => n + 1);
@@ -52,12 +63,12 @@ export function FriendArt({
       }}
       style={{ width }}
     >
-      {/* A new key remounts the picture, which plays the hop again. */}
+      {/* A new key remounts the picture, which plays the move again. */}
       <Animated.View
         key={taps}
         style={[
           styles.origin,
-          !reduced && motion.hop,
+          !reduced && moves[taps ? move : firstMove],
           !reduced && { animationDelay: `${taps ? 0 : delay}s` },
         ]}
       >
@@ -69,11 +80,39 @@ export function FriendArt({
           accessible={false}
         />
       </Animated.View>
+      {taps > 0 && (
+        <Animated.View
+          key={`says-${taps}`}
+          style={[styles.bubble, !reduced && bubbleMotion.pop]}
+          pointerEvents="none"
+        >
+          <Text style={styles.says}>{says}</Text>
+        </Animated.View>
+      )}
     </Pressable>
   );
 }
 
 const styles = StyleSheet.create({
   origin: { transformOrigin: '50% 100%' },
-  picture: { width: '100%', aspectRatio: 3 / 4, borderRadius: 18 },
+  picture: {
+    width: '100%',
+    aspectRatio: 3 / 4,
+    borderRadius: 18,
+    // A soft shadow underneath so the friend stands out from the page.
+    boxShadow: '0 8px 14px rgba(10, 6, 30, 0.45)',
+  },
+  bubble: {
+    position: 'absolute',
+    top: -10,
+    alignSelf: 'center',
+    backgroundColor: '#fffaf0',
+    borderColor: '#8a5f36',
+    borderWidth: 2,
+    borderRadius: 16,
+    paddingHorizontal: 10,
+    paddingVertical: 3,
+    boxShadow: '0 3px 6px rgba(10, 6, 30, 0.35)',
+  },
+  says: { color: '#3b2160', fontWeight: '800', fontSize: 15 },
 });

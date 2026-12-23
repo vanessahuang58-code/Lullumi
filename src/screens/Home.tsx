@@ -14,7 +14,7 @@ import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import hero from '@/assets/brand/home/hero.webp';
-import { crew, crewPictures } from '@/crew/friends';
+import { crew, crewPictures, mainIds } from '@/crew/friends';
 import { Ribbon } from '@/crew/Parchment';
 import { Bookshelf } from '@/stories/Bookshelf';
 import { moodList, moods, stories, type Mood } from '@/stories/catalog';
@@ -128,19 +128,19 @@ export function Home() {
 }
 
 /** The friends on the home page tab, as on the crew poster. */
-const tabFriends = ['lumi', 'luna', 'dream', 'nova', 'cheddar'] as const;
+const tabFriends = mainIds;
 
-/** The night-sky tab that opens Meet the Lullumi Crew: the poster's ribbon and five friends. */
+/** The night-sky tab that opens Meet our companions: a ribbon and the four main friends. */
 function MeetTheCrew() {
   return (
     <Link href="/crew" asChild>
       <Pressable
         accessibilityRole="link"
-        accessibilityLabel={`Meet the Lullumi Crew: ${crew.length} animal friends`}
+        accessibilityLabel={`Meet our companions: ${crew.length} animal friends`}
         style={styles.crew}
       >
         <View style={styles.crewTop}>
-          <Ribbon>Meet the Lullumi Crew!</Ribbon>
+          <Ribbon>Meet our companions!</Ribbon>
           <View style={styles.crewArt}>
             {tabFriends.map((id) => (
               <Image

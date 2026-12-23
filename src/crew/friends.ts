@@ -548,3 +548,54 @@ export function findFriend(id: unknown): CrewFriend | undefined {
 
 /** The book where the whole crew first meets. */
 export const crewStoryId = 'how-the-lullumi-friends-found-each-other';
+
+/** The four main friends, shown big at the top of the crew page (Vanessa, 12-18 and 12-23). */
+export const mainIds = ['lumi', 'luna', 'dream', 'nova'] as const;
+
+/** Where the other friends are met on the crew page. */
+export type CrewPlace = 'air' | 'water' | 'land';
+
+export const crewPlaces: Readonly<Record<CrewPlace, string>> = {
+  air: '☁️ Up in the air',
+  water: '🌊 In the water',
+  land: '🌳 On the ground',
+};
+
+/** Where each kind of animal lives, and what kind of animal it is. */
+export const animalKinds: Readonly<Record<string, { place: CrewPlace; kind: string }>> = {
+  Fox: { place: 'land', kind: 'Mammal' },
+  'Wolf pup': { place: 'land', kind: 'Mammal' },
+  Bunny: { place: 'land', kind: 'Mammal' },
+  Cat: { place: 'land', kind: 'Mammal' },
+  Moonmoths: { place: 'air', kind: 'Insect' },
+  Bear: { place: 'land', kind: 'Mammal' },
+  Mouse: { place: 'land', kind: 'Mammal' },
+  Axolotl: { place: 'water', kind: 'Amphibian' },
+  Eagle: { place: 'air', kind: 'Bird' },
+  Giraffe: { place: 'land', kind: 'Mammal' },
+  Raccoon: { place: 'land', kind: 'Mammal' },
+  Lion: { place: 'land', kind: 'Mammal' },
+  Owl: { place: 'air', kind: 'Bird' },
+  Otter: { place: 'water', kind: 'Mammal' },
+  Penguin: { place: 'water', kind: 'Bird' },
+  'Red panda': { place: 'land', kind: 'Mammal' },
+  Panda: { place: 'land', kind: 'Mammal' },
+  Turtle: { place: 'water', kind: 'Reptile' },
+  Hedgehog: { place: 'land', kind: 'Mammal' },
+  Koala: { place: 'land', kind: 'Mammal' },
+  Firefly: { place: 'air', kind: 'Insect' },
+  Dolphin: { place: 'water', kind: 'Mammal' },
+  Narwhal: { place: 'water', kind: 'Mammal' },
+  Dinosaur: { place: 'land', kind: 'Reptile' },
+  Dragon: { place: 'air', kind: 'Magical' },
+  Unicorn: { place: 'land', kind: 'Magical' },
+};
+
+/** The friends besides the main four who live in `place`, in the crew's order. */
+export function friendsIn(place: CrewPlace): readonly CrewFriend[] {
+  return crew.filter(
+    (friend) =>
+      !(mainIds as readonly string[]).includes(friend.id) &&
+      animalKinds[friend.animal]?.place === place,
+  );
+}

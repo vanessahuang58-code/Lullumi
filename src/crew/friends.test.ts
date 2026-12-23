@@ -2,7 +2,16 @@ import { describe, expect, it } from '@jest/globals';
 
 import { stories } from '@/stories/catalog';
 
-import { crew, crewPictures, crewStoryId, findFriend, starterIds } from './friends';
+import {
+  crew,
+  crewPictures,
+  crewStoryId,
+  findFriend,
+  friendsIn,
+  mainIds,
+  starterIds,
+} from './friends';
+import { animalMoves } from './moves';
 
 describe('the crew', () => {
   it('gives every friend one id and a picture', () => {
@@ -30,5 +39,21 @@ describe('the starter friends', () => {
   it('are ten friends of the crew, each saying hello', () => {
     expect(starterIds).toHaveLength(10);
     for (const id of starterIds) expect(findFriend(id)?.hello).toMatch(/^Hi, (I’m|we’re) /);
+  });
+});
+
+describe('tap moves', () => {
+  it('gives every friend in the crew their own move and sound word', () => {
+    for (const friend of crew) {
+      expect(animalMoves[friend.animal]).toBeDefined();
+    }
+  });
+});
+
+describe('where the friends live', () => {
+  it('puts every friend besides the main four in the air, the water or on the ground', () => {
+    const others = [...friendsIn('air'), ...friendsIn('water'), ...friendsIn('land')];
+    expect(others).toHaveLength(crew.length - mainIds.length);
+    expect(new Set(others.map((friend) => friend.id)).size).toBe(others.length);
   });
 });

@@ -1,40 +1,37 @@
-import { Badge, Button, Dialog, Inline, Stack, Text } from '@reactive/silk-native';
+import { Badge, Button, Inline, Stack, Text, useReducedMotion } from '@reactive/silk-native';
 import { Link, Stack as Screen } from 'expo-router';
-import { useState } from 'react';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { useRef, useState } from 'react';
+import { StyleSheet, View } from 'react-native';
+import Animated, { css } from 'react-native-reanimated';
 
 import { FriendArt } from '@/crew/FriendArt';
 import {
-  crew,
+  animalKinds,
+  crewPlaces,
   crewStoryId,
-  crewTimes,
   findFriend,
-  starterIds,
+  friendsIn,
+  mainIds,
   type CrewFriend,
+  type CrewPlace,
 } from '@/crew/friends';
 import { NamePlate, Ribbon } from '@/crew/Parchment';
 import { brand } from '@/theme/palette';
 import { Page } from '@/ui/Page';
 
-/** Everyone, the ten starter friends first. */
-const everyone: readonly CrewFriend[] = [
-  ...starterIds.map((id) => findFriend(id)!),
-  ...crew.filter((friend) => !(starterIds as readonly string[]).includes(friend.id)),
-];
+const mains = mainIds.map((id) => findFriend(id)!);
+const places = Object.keys(crewPlaces) as CrewPlace[];
 
 /**
- * Meet the Lullumi Crew, laid out like Vanessa's poster: a parchment ribbon,
- * then every friend in a cloud alcove with a name plate, hopping in one by one.
- * A tap opens that friend's profile over the page (hello, fun fact, Next), so
- * the page itself stays short.
+ * Meet our companions (Vanessa, 12-23): the four main friends big at the top,
+ * then everyone else one at a time, floating on a cloud in a halo of light.
+ * Kids pick up in the air, in the water or on the ground, then step through
+ * that group with the arrows or a swipe.
  */
 export function Crew() {
-  const [open, setOpen] = useState<number>();
-  const friend = open === undefined ? undefined : everyone[open];
-
   return (
     <Page>
-      <Screen.Screen options={{ title: 'Meet the Lullumi Crew' }} />
+      <Screen.Screen options={{ title: 'Meet our companions' }} />
       <Stack gap="4">
         <Inline>
           <Link href="/" asChild>
@@ -45,109 +42,195 @@ export function Crew() {
         </Inline>
 
         <View style={styles.poster}>
-          <Ribbon>Meet the Lullumi Crew!</Ribbon>
+          <Ribbon>Meet our companions!</Ribbon>
           <Text role="body" style={[styles.light, styles.center]}>
             Long ago, one wish brought Lumi to Lantern Meadow. Each friend brought the next, until
             the whole meadow glowed. Tap a friend to say hi!
           </Text>
-          <View style={styles.grid}>
-            {everyone.map((one, i) => (
-              <View key={one.id} style={styles.cell}>
-                <FriendArt
-                  friend={one}
-                  width="100%"
-                  delay={0.3 + i * 0.12}
-                  onPress={() => setOpen(i)}
-                />
-                <NamePlate>{one.id === 'moonmoths' ? 'Moonmoths' : one.name}</NamePlate>
+          <View style={styles.mains}>
+            {mains.map((friend, i) => (
+              <View key={friend.id} style={styles.main}>
+                <FriendArt friend={friend} width="100%" delay={0.3 + i * 0.15} />
+                <NamePlate big>{friend.name}</NamePlate>
+                <Text role="bodySm" style={[styles.light, styles.center]}>
+                  {friend.about}
+                </Text>
+                <Inline justify="center">
+                  <Link href={{ pathname: '/friend', params: { id: friend.id } }} asChild>
+                    <Button tone="accent" variant="soft" size="sm">
+                      {`More about ${friend.name}`}
+                    </Button>
+                  </Link>
+                </Inline>
               </View>
             ))}
           </View>
-          <Inline justify="center">
-            <Link href={{ pathname: '/read', params: { book: crewStoryId } }} asChild>
-              <Button tone="accent" size="md">
-                📖 Read how we all met
-              </Button>
-            </Link>
-          </Inline>
         </View>
-      </Stack>
 
-      <Dialog.Root open={friend !== undefined} onOpenChange={(show) => !show && setOpen(undefined)}>
-        <Dialog.Content style={styles.panel}>
-          {friend && open !== undefined ? (
-            <Profile
-              friend={friend}
-              count={`${open + 1} of ${everyone.length}`}
-              step={(by) => setOpen((open + by + everyone.length) % everyone.length)}
-              close={() => setOpen(undefined)}
-            />
-          ) : null}
-        </Dialog.Content>
-      </Dialog.Root>
+        <OtherFriends />
+
+        <Inline justify="center">
+          <Link href={{ pathname: '/read', params: { book: crewStoryId } }} asChild>
+            <Button tone="accent" size="md">
+              📖 Read how we all met
+            </Button>
+          </Link>
+        </Inline>
+      </Stack>
     </Page>
   );
 }
 
-/** One friend's profile card: they hop in, say hello and share a fun fact. */
-function Profile({
-  friend,
-  count,
-  step,
-  close,
-}: {
-  readonly friend: CrewFriend;
-  readonly count: string;
-  readonly step: (by: number) => void;
-  readonly close: () => void;
-}) {
+/** Slides in from the side the child is moving toward. */
+const fromRight = css.keyframes({
+  '0%': { opacity: 0, transform: [{ translateX: 70 }, { scale: 0.9 }] },
+  '100%': { opacity: 1, transform: [{ translateX: 0 }, { scale: 1 }] },
+});
+const fromLeft = css.keyframes({
+  '0%': { opacity: 0, transform: [{ translateX: -70 }, { scale: 0.9 }] },
+  '100%': { opacity: 1, transform: [{ translateX: 0 }, { scale: 1 }] },
+});
+const slide = css.create({
+  right: {
+    animationName: fromRight,
+    animationDuration: '0.45s',
+    animationTimingFunction: 'ease-out',
+  },
+  left: {
+    animationName: fromLeft,
+    animationDuration: '0.45s',
+    animationTimingFunction: 'ease-out',
+  },
+});
+
+/** The other friends, one at a time, grouped by where they live. */
+function OtherFriends() {
+  const reduced = useReducedMotion();
+  const [place, setPlace] = useState<CrewPlace>('air');
+  const [at, setAt] = useState(0);
+  const [from, setFrom] = useState<'left' | 'right'>('right');
+  const touchX = useRef<number>(undefined);
+  const group = friendsIn(place);
+  const friend = group[at % group.length]!;
+
+  const step = (by: number) => {
+    setFrom(by > 0 ? 'right' : 'left');
+    setAt((n) => (n + by + group.length) % group.length);
+  };
+
   return (
-    <ScrollView contentContainerStyle={styles.profile}>
-      <Dialog.Title style={styles.srOnly}>{`Meet ${friend.name}`}</Dialog.Title>
-      <FriendArt key={friend.id} friend={friend} width={190} delay={0.1} />
-      <NamePlate big>{friend.name}</NamePlate>
+    <View style={styles.poster}>
+      <Ribbon>Our other friends!</Ribbon>
       <Inline gap="2" justify="center" wrap="wrap">
-        <Badge tone="accent" variant="soft">
-          {friend.rarity ? `${friend.animal} · ${friend.rarity}` : friend.animal}
-        </Badge>
-        <Badge tone="neutral" variant="soft">
-          {crewTimes[friend.time]}
-        </Badge>
+        {places.map((one) => (
+          <Button
+            key={one}
+            tone="accent"
+            variant={one === place ? 'solid' : 'soft'}
+            size="sm"
+            accessibilityState={{ selected: one === place }}
+            onPress={() => {
+              setPlace(one);
+              setAt(0);
+              setFrom('right');
+            }}
+          >
+            {crewPlaces[one]}
+          </Button>
+        ))}
       </Inline>
-      <Text role="body" style={[styles.light, styles.center]}>
-        {friend.hello ?? friend.about}
-      </Text>
-      <Text role="bodySm" style={[styles.fact, styles.center]}>
-        {`💡 ${friend.fact}`}
-      </Text>
+
+      <View
+        style={styles.stage}
+        onTouchStart={(e) => {
+          touchX.current = e.nativeEvent.pageX;
+        }}
+        onTouchEnd={(e) => {
+          const dx = e.nativeEvent.pageX - (touchX.current ?? e.nativeEvent.pageX);
+          if (Math.abs(dx) > 40) step(dx < 0 ? 1 : -1);
+        }}
+      >
+        <Animated.View
+          key={`${place}-${friend.id}`}
+          style={[styles.slide, !reduced && slide[from]]}
+        >
+          {/* A beam of light behind the friend, and a cloud to float on. */}
+          <View style={styles.halo}>
+            <View style={styles.cloud}>
+              <View style={[styles.puff, styles.puffLeft]} />
+              <View style={[styles.puff, styles.puffMiddle]} />
+              <View style={[styles.puff, styles.puffRight]} />
+            </View>
+            <FriendArt friend={friend} width={170} delay={0.2} showOff />
+          </View>
+          <NamePlate big>{friend.id === 'moonmoths' ? 'The Moonmoths' : friend.name}</NamePlate>
+          <Inline gap="2" justify="center" wrap="wrap">
+            <Badge tone="accent" variant="soft">
+              {friend.animal}
+            </Badge>
+            <Badge tone="neutral" variant="soft">
+              {animalKinds[friend.animal]?.kind ?? 'Friend'}
+            </Badge>
+          </Inline>
+          <Points friend={friend} />
+        </Animated.View>
+      </View>
+
       <Inline gap="3" justify="center" align="center">
         <Button
           tone="accent"
           variant="soft"
-          size="md"
+          size="lg"
           onPress={() => step(-1)}
           accessibilityLabel="Last friend"
         >
           ←
         </Button>
         <Text role="caption" style={styles.light}>
-          {count}
+          {`${(at % group.length) + 1} of ${group.length}`}
         </Text>
-        <Button tone="accent" size="md" onPress={() => step(1)}>
-          Next friend →
+        <Button
+          tone="accent"
+          variant="soft"
+          size="lg"
+          onPress={() => step(1)}
+          accessibilityLabel="Next friend"
+        >
+          →
         </Button>
       </Inline>
-      <Inline gap="3" justify="center" wrap="wrap">
+      <Inline justify="center">
         <Link href={{ pathname: '/friend', params: { id: friend.id } }} asChild>
-          <Button tone="accent" variant="soft" size="sm" onPress={close}>
+          <Button tone="accent" variant="soft" size="sm">
             {`📖 ${friend.name}’s page and stories`}
           </Button>
         </Link>
-        <Button tone="neutral" variant="soft" size="sm" onPress={close}>
-          Close
-        </Button>
       </Inline>
-    </ScrollView>
+    </View>
+  );
+}
+
+/** Four little things to know about a friend. */
+function Points({ friend }: { readonly friend: CrewFriend }) {
+  const points = [
+    ['🏡', friend.home],
+    ['💛', friend.about],
+    ['✨', friend.skill],
+    ['💡', friend.fact],
+  ] as const;
+  return (
+    <View style={styles.points}>
+      {points.map(([icon, text]) => (
+        <View key={icon} style={styles.point}>
+          <Text role="body" style={styles.icon}>
+            {icon}
+          </Text>
+          <Text role="bodySm" style={[styles.light, styles.pointText]}>
+            {text}
+          </Text>
+        </View>
+      ))}
+    </View>
   );
 }
 
@@ -162,19 +245,50 @@ const styles = StyleSheet.create({
     borderColor: brand.honey,
     boxShadow: `0 0 28px 4px ${brand.starGlow}`,
   },
-  grid: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', marginHorizontal: -5 },
-  // Three across on a small phone, up to six on a wide screen.
-  cell: { flexGrow: 0, flexBasis: '33.33%', maxWidth: 130, minWidth: 92, padding: 5 },
+  // The main four: two across on a phone, all four in a row on a wide screen.
+  mains: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', rowGap: 18 },
+  main: {
+    flexGrow: 0,
+    flexBasis: '50%',
+    maxWidth: 260,
+    minWidth: 140,
+    paddingHorizontal: 8,
+    alignItems: 'center',
+    gap: 8,
+  },
+  stage: { alignItems: 'center', paddingVertical: 12 },
+  slide: { alignItems: 'center', gap: 12, width: '100%', maxWidth: 440 },
+  halo: {
+    width: 250,
+    height: 280,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: 125,
+    backgroundColor: 'rgba(255, 214, 130, 0.2)',
+    boxShadow: '0 0 44px 10px rgba(255, 214, 130, 0.4), inset 0 0 40px rgba(255, 240, 200, 0.35)',
+  },
+  cloud: { position: 'absolute', bottom: 10, width: 240, height: 64 },
+  puff: {
+    position: 'absolute',
+    backgroundColor: '#fdfaff',
+    borderRadius: 999,
+    boxShadow: '0 0 18px 4px rgba(255, 255, 255, 0.5)',
+  },
+  puffLeft: { left: 0, bottom: 0, width: 110, height: 46 },
+  puffMiddle: { left: 60, bottom: 8, width: 120, height: 56 },
+  puffRight: { right: 0, bottom: 0, width: 110, height: 44 },
+  points: { gap: 8, alignSelf: 'stretch', paddingHorizontal: 4 },
+  point: {
+    flexDirection: 'row',
+    gap: 10,
+    alignItems: 'flex-start',
+    backgroundColor: 'rgba(255, 255, 255, 0.07)',
+    borderRadius: 14,
+    paddingVertical: 8,
+    paddingHorizontal: 12,
+  },
+  icon: { width: 24 },
+  pointText: { flex: 1 },
   light: { color: brand.moonlight },
   center: { textAlign: 'center' },
-  fact: { color: '#d8d0f2', fontStyle: 'italic' },
-  panel: {
-    backgroundColor: brand.night,
-    borderWidth: 2,
-    borderColor: brand.honey,
-    maxWidth: 440,
-    width: '92%',
-  },
-  profile: { alignItems: 'center', gap: 12, padding: 8 },
-  srOnly: { position: 'absolute', width: 1, height: 1, overflow: 'hidden', opacity: 0 },
 });

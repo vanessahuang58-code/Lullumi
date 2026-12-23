@@ -1,7 +1,7 @@
 import { describe, expect, it, jest } from '@jest/globals';
 import { fireEvent, render, screen } from '@testing-library/react';
 
-import { crew, starterIds } from '@/crew/friends';
+import { friendsIn } from '@/crew/friends';
 import { ThemeRoot } from '@/theme/ThemeRoot';
 
 import { Crew } from './Crew';
@@ -22,22 +22,30 @@ function show(page: React.ReactNode, params: typeof mockParams = {}) {
 }
 
 describe('Crew', () => {
-  it('shows every friend, the starters first', () => {
+  it('shows the four main friends, then one other friend at a time', () => {
     show(<Crew />);
-    const friends = screen.getAllByRole('button', { name: /^Meet / });
-    expect(friends).toHaveLength(crew.length);
-    expect(friends[0]!.getAttribute('aria-label')).toBe('Meet Lumi the fox');
-    expect(friends[starterIds.length - 1]!.getAttribute('aria-label')).toMatch(/^Meet Bramble /);
+    for (const name of ['Lumi', 'Luna', 'Dream', 'Nova']) {
+      expect(screen.getByRole('button', { name: `Tap ${name} to say hi` })).toBeTruthy();
+    }
+    // Up in the air comes first: the Moonmoths, then Merlin the eagle.
+    expect(screen.getByText('The Moonmoths')).toBeTruthy();
+    expect(screen.getByText(`1 of ${friendsIn('air').length}`)).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Next friend' }));
+    expect(screen.getByText('Merlin')).toBeTruthy();
+    expect(screen.getByText(/spot a ladybug/)).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Last friend' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Last friend' }));
+    expect(
+      screen.getByText(`${friendsIn('air').length} of ${friendsIn('air').length}`),
+    ).toBeTruthy();
   });
 
-  it('opens a friend’s profile, and Next goes on to the next friend', () => {
+  it('shows the friends in the water and on the ground', () => {
     show(<Crew />);
-    fireEvent.click(screen.getByRole('button', { name: 'Meet Cheddar the mouse' }));
-    expect(screen.getByText(/Grandma is WRONG/)).toBeTruthy();
-    expect(screen.getByText(`8 of ${crew.length}`)).toBeTruthy();
-    fireEvent.click(screen.getByRole('button', { name: /Next friend/ }));
-    expect(screen.getByText(`9 of ${crew.length}`)).toBeTruthy();
-    expect(screen.getByText(/Hi, I’m Mochi!/)).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: /In the water/ }));
+    expect(screen.getByText('Braille')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: /On the ground/ }));
+    expect(screen.getByText('Barnaby')).toBeTruthy();
   });
 });
 
@@ -48,6 +56,13 @@ describe('Friend', () => {
     expect(screen.getByText(/Grandma is WRONG/)).toBeTruthy();
     expect(screen.getByRole('link', { name: /Open Cheddar’s Grand Plan/ })).toBeTruthy();
     expect(screen.getByRole('link', { name: /Meet Braille/ })).toBeTruthy();
+  });
+
+  it('says hi in the friend’s own way when tapped', () => {
+    show(<Friend />, { id: 'luna' });
+    expect(screen.queryByText('Awoo!')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Tap Luna to say hi' }));
+    expect(screen.getByText('Awoo!')).toBeTruthy();
   });
 
   it('says when a friend has no book yet', () => {
