@@ -25,6 +25,8 @@ export async function pickFriendPhoto(): Promise<string | undefined> {
     })
     .resize({ width: side, height: side })
     .renderAsync();
+  // A camera photo is large: don't wait for the app to tidy it away.
+  whole.release();
   const { base64 } = await square.saveAsync({
     base64: true,
     compress: 0.75,

@@ -208,7 +208,7 @@ const names = (Object.keys(sillyFriends) as SillyFriendId[])
     sillyFriend(id).says.map((said) => {
       const heard = sound(said);
       // A short name must be typed in full: "Tung" or "tra la" alone could be anything.
-      return { id, sound: heard, fewest: heard.length < 8 ? letters(said).length : 0 };
+      return { id, sound: heard, leastTyped: heard.length < 8 ? letters(said).length : 0 };
     }),
   )
   .sort((a, b) => b.sound.length - a.sound.length);
@@ -247,11 +247,11 @@ function closest(
   let best: SillyFriendMatch | undefined;
   let bestWrong = most + 1;
   for (let start = 0; start < words.length; start++) {
-    if (name.fewest && singing.test(words[start - 1]?.toLowerCase() ?? '')) continue;
+    if (name.leastTyped && singing.test(words[start - 1]?.toLowerCase() ?? '')) continue;
     for (let end = start; end < Math.min(start + mostWords, words.length); end++) {
       if (taken.has(end)) break;
       const run = words.slice(start, end + 1).join('');
-      if (letters(run).length < name.fewest) continue;
+      if (letters(run).length < name.leastTyped) continue;
       const wrong = lettersWrong(sound(run), name.sound, most);
       // As close with more words: "tung tung tung sahur" takes in every "tung".
       const longer = best !== undefined && end - start > best.end - best.start;

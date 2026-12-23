@@ -11,6 +11,7 @@ import {
   Text,
   Tooltip,
 } from '@reactive/silk-native';
+import { Image } from 'expo-image';
 import {
   Link,
   Stack as Screen,
@@ -18,7 +19,6 @@ import {
   useLocalSearchParams,
   useRouter,
 } from 'expo-router';
-import { Image } from 'expo-image';
 import { Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 

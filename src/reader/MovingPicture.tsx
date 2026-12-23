@@ -166,7 +166,7 @@ export function MovingPicture({
       </Animated.View>
       {visitors.slice(0, visitorSpots.length).map((visitor, index) => (
         <Animated.View
-          key={visitor}
+          key={index}
           pointerEvents="none"
           style={[
             styles.visitor,

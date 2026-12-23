@@ -61,7 +61,7 @@ const storyName = (id: string) => `made-story:${id}`;
 /** The made stories this device keeps, newest first. */
 const storyListName = 'made-stories';
 /**
- * How many made stories a device keeps (about 20 KB each): a month at the
+ * How many made stories a device keeps (about 20 KB each, or 36 KB with a family's picture): a month at the
  * usual three a day. Capped so browser storage never fills up and the freshness notebook can always be saved. Older ones
  * are let go of to make room.
  */
