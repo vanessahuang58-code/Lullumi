@@ -16,7 +16,7 @@ The unit is a sentence, split the same way as the app splits (see split()).
 A sentence with the child's name is recorded in pieces around the name, and
 each name is recorded once per voice, plain and possessive.
 """
-import hashlib, json, os, re, subprocess, sys
+import hashlib, json, os, re, subprocess, sys, unicodedata
 from math import gcd
 
 import numpy as np
@@ -80,7 +80,7 @@ def pitched(text, style, speed, pitch=1.0, gain_db=0.0):
     return a * (10 ** (gain_db / 20))
 
 
-def clauses_audio(text, style, speed, base_pitch, ends_sentence):
+def clauses_audio(text, style, speed, base_pitch):
     """One piece of a sentence, said with the delivery rules."""
     out = []
     excl = text.rstrip(' ”’"').endswith('!')
@@ -113,10 +113,10 @@ def piece_audio(text, voice, ends_sentence):
             continue
         if part.startswith('“'):
             out.append(sil(0.45))
-            out += clauses_audio(part.strip('“”'), v['style'], v['speed'] * 0.97, 1.05, False)
+            out += clauses_audio(part.strip('“”'), v['style'], v['speed'] * 0.97, 1.05)
             out.append(sil(0.2))
         else:
-            out += clauses_audio(part, v['style'], v['speed'], 1.0, False)
+            out += clauses_audio(part, v['style'], v['speed'], 1.0)
     if ends_sentence:
         out.append(sil(0.85 if text.rstrip(' ”’"').endswith('!') else 0.6))
     return np.concatenate(out) if out else sil(0.05)
@@ -187,7 +187,8 @@ def main():
             if done % 100 == 0:
                 print(voice, done, '/', len(jobs), flush=True)
         for n in names:
-            slug = re.sub(r'[^a-z]', '', n.lower())
+            # Same rule as nameSlug in recorded.ts: accents dropped, so Zoë is zoe.
+            slug = re.sub(r'[^a-z]', '', unicodedata.normalize('NFD', n).lower())
             for suffix, said in (('', n), ('-s', n + '’s')):
                 path = f'{out}/{voice}/names/{slug}{suffix}.mp3'
                 if not os.path.exists(path):

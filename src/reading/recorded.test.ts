@@ -25,16 +25,20 @@ describe('sentences', () => {
   });
 });
 
+/** The recordings' paths, in order. */
+const pathsFor = (...args: Parameters<typeof clipsFor>) =>
+  clipsFor(...args)?.map((clip) => clip.path);
+
 describe('clipsFor', () => {
   it('plays each recorded sentence in order', () => {
     expect(
-      clipsFor(manifest, 'Mabel has the hiccups! “Hold your breath!” calls the keeper.', ''),
+      pathsFor(manifest, 'Mabel has the hiccups! “Hold your breath!” calls the keeper.', ''),
     ).toEqual(['a1', 'b1', 'b2']);
   });
 
   it('puts the recorded name in, plain or possessive', () => {
     expect(
-      clipsFor(
+      pathsFor(
         manifest,
         'The boat floats up to Emma. Above Emma’s town, the stars jiggle.',
         'Emma',
@@ -43,7 +47,7 @@ describe('clipsFor', () => {
   });
 
   it('finds a name typed in another case', () => {
-    expect(clipsFor(manifest, 'The boat floats up to noah.', 'noah')).toEqual([
+    expect(pathsFor(manifest, 'The boat floats up to noah.', 'noah')).toEqual([
       'c1',
       'names/noah',
       'c2',
@@ -55,14 +59,27 @@ describe('clipsFor', () => {
       sentences: { 'Also, {name} waved.': ['e1', '{name}', 'e2'] },
       names: ['Al', 'Zoe'],
     };
-    expect(clipsFor(more, 'Also, Al waved.', 'Al')).toEqual(['e1', 'names/al', 'e2']);
-    expect(clipsFor(more, 'Also, Zoë waved.', 'Zoë')).toEqual(['e1', 'names/zoe', 'e2']);
+    expect(pathsFor(more, 'Also, Al waved.', 'Al')).toEqual(['e1', 'names/al', 'e2']);
+    expect(pathsFor(more, 'Also, Zoë waved.', 'Zoë')).toEqual(['e1', 'names/zoe', 'e2']);
+  });
+
+  it('knows the words still to say from each recording on', () => {
+    const text = 'Mabel has the hiccups! “Hold your breath!” calls the keeper.';
+    expect(clipsFor(manifest, text, '')?.map((clip) => clip.rest)).toEqual([
+      text,
+      '“Hold your breath!” calls the keeper.',
+      'calls the keeper.',
+    ]);
+  });
+
+  it('gives nothing for a word every object has', () => {
+    expect(clipsFor(manifest, 'constructor', '')).toBeUndefined();
   });
 
   it('gives nothing when a name or a sentence was not recorded', () => {
-    expect(clipsFor(manifest, 'The boat floats up to Zephyrine.', 'Zephyrine')).toBeUndefined();
-    expect(clipsFor(manifest, 'Mabel has the hiccups! Something new.', '')).toBeUndefined();
-    expect(clipsFor(manifest, '', '')).toBeUndefined();
+    expect(pathsFor(manifest, 'The boat floats up to Zephyrine.', 'Zephyrine')).toBeUndefined();
+    expect(pathsFor(manifest, 'Mabel has the hiccups! Something new.', '')).toBeUndefined();
+    expect(pathsFor(manifest, '', '')).toBeUndefined();
   });
 });
 

@@ -42,7 +42,14 @@ import {
   type Sticker,
 } from '@/modes/treasure';
 import { useClock } from '@/modes/useMode';
-import { hush, isSpeaking, narrateAs, prepareNarration, say } from '@/reading/speech';
+import {
+  getRecordings,
+  hush,
+  isSpeaking,
+  narrateAs,
+  prepareNarration,
+  say,
+} from '@/reading/speech';
 import { spokenWord } from '@/reading/words';
 import { canSave, getWordBank, meetSavedWords, toggleSavedWord } from '@/reading/wordBank';
 import { Page } from '@/ui/Page';
@@ -83,8 +90,9 @@ const levelList = Object.keys(readingLevels) as readonly ReadingLevel[];
  * earns a sticker and a turn at the galaxy claw machine.
  */
 export function BookReader({ book }: { readonly book: Book }) {
+  const ctrl = useController();
   // While the cover shows, so the first page doesn't wait for the list of recordings.
-  useEffect(prepareNarration, []);
+  useEffect(() => prepareNarration(() => ctrl.fetch(getRecordings)), [ctrl]);
   const modes = useSuspense(getModeSettings);
   // A book keeps the time of day it opened in, even if Auto turns to Night halfway.
   const [night] = useState(() => timeOfDay(modes.choice, new Date()) === 'night');

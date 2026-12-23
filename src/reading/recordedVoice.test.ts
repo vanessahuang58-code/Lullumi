@@ -1,7 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { waitFor } from '@testing-library/react';
 
-import { hush, isSpeaking, narrateAs, prepareNarration, say } from './speech';
+import { getRecordings, hush, isSpeaking, narrateAs, prepareNarration, say } from './speech';
+import { recordingsPending } from './recordedVoice';
 
 jest.mock('expo-speech', () => ({
   speak: jest.fn(),
@@ -27,7 +28,7 @@ const originalAudio = globalThis.Audio;
 const started = (clip: string) =>
   waitFor(() => expect(played.at(-1)).toBe(`/narration/${clip}.mp3`));
 
-beforeEach(() => {
+beforeEach(async () => {
   played.length = 0;
   play.mockReset().mockImplementation(async () => {});
   speak.mockClear();
@@ -44,7 +45,8 @@ beforeEach(() => {
     };
     return element;
   } as unknown as typeof Audio;
-  prepareNarration();
+  prepareNarration(getRecordings);
+  await waitFor(() => expect(recordingsPending()).toBeUndefined());
   narrateAs({ voice: 'day', name: 'Emma', page: 0, pages: 20 });
 });
 
@@ -96,10 +98,9 @@ describe('say with recordings', () => {
   });
 
   it('waits for a long recording, and only gives up on one that goes silent', async () => {
+    jest.useFakeTimers();
     const onDone = jest.fn();
     say('Hello, Emma.', { onDone });
-    await started('day/a1');
-    jest.useFakeTimers();
     // Two words get 11.4 s from the last clip that began.
     element?.onplaying?.(new Event('playing'));
     jest.advanceTimersByTime(11_000);
@@ -120,6 +121,14 @@ describe('say with recordings', () => {
     expect(onDone).not.toHaveBeenCalled();
     (speak.mock.lastCall?.[1] as { onDone: () => void }).onDone();
     expect(onDone.mock.calls).toEqual([['said']]);
+  });
+
+  it('leaves only the words still to say to the device when a later clip can’t play', async () => {
+    say('The end. Hello, Emma.');
+    play.mockRejectedValueOnce(new Error('offline'));
+    end();
+    await waitFor(() => expect(speak).toHaveBeenCalledTimes(1));
+    expect(speak.mock.lastCall?.[0]).toBe('Hello, Emma.');
   });
 
   it('uses the device for a name that was not recorded', () => {

@@ -18,8 +18,13 @@ export interface NarrationManifest {
   readonly names: readonly string[];
 }
 
-/** One recording to play, as its path under `narration/<voice>/`. */
-export type Clip = string;
+/** One recording to play. */
+export interface Clip {
+  /** Its path under `narration/<voice>/`, without `.mp3`. */
+  readonly path: string;
+  /** The words from this clip's sentence on, for the device to say if the clip can't play. */
+  readonly rest: string;
+}
 
 const nameSlot = '{name}';
 const possessiveSlot = '{name}’s';
@@ -60,17 +65,21 @@ export function clipsFor(
 ): readonly Clip[] | undefined {
   const recordedName = manifest.names.find((known) => nameSlug(known) === nameSlug(name));
   const clips: Clip[] = [];
-  for (const sentence of sentences(text)) {
+  // Not a plain lookup, which would find "constructor" and the like in any object.
+  const piecesOf = (sentence: string) =>
+    Object.hasOwn(manifest.sentences, sentence) ? manifest.sentences[sentence] : undefined;
+  const all = sentences(text);
+  for (const [at, sentence] of all.entries()) {
     const pieces =
-      manifest.sentences[sentence] ??
-      (name === '' ? undefined : manifest.sentences[withNameSlot(sentence, name)]);
+      piecesOf(sentence) ?? (name === '' ? undefined : piecesOf(withNameSlot(sentence, name)));
     if (pieces === undefined) return undefined;
+    const rest = all.slice(at).join(' ');
     for (const piece of pieces) {
       if (piece === nameSlot || piece === possessiveSlot) {
         if (recordedName === undefined) return undefined;
         const slug = nameSlug(recordedName);
-        clips.push(`names/${slug}${piece === possessiveSlot ? '-s' : ''}`);
-      } else clips.push(piece);
+        clips.push({ path: `names/${slug}${piece === possessiveSlot ? '-s' : ''}`, rest });
+      } else clips.push({ path: piece, rest });
     }
   }
   return clips.length > 0 ? clips : undefined;

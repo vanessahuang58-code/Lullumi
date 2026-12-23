@@ -6,12 +6,10 @@ import {
   recordingsFor,
   recordingsPending,
   stopClips,
-  type Narration,
 } from './recordedVoice';
 import { tokens } from './words';
 
-export { narrateAs, prepareNarration } from './recordedVoice';
-export type { Narration };
+export { getRecordings, narrateAs, prepareNarration } from './recordedVoice';
 
 /**
  * Says words out loud: with Lullumi's recorded storyteller when the words
@@ -26,8 +24,8 @@ export function say(text: string, { slow = false, onDone }: SayOptions = {}): vo
   const speak = () => {
     // Other words, or a hush, came while the recordings were still on their way.
     if (turn !== sayings) return;
-    const withDevice = () =>
-      Speech.speak(text, {
+    const withDevice = (words: string) =>
+      Speech.speak(words, {
         language: 'en-US',
         rate: slow ? 0.5 : 0.85,
         pitch: 1.05,
@@ -36,9 +34,9 @@ export function say(text: string, { slow = false, onDone }: SayOptions = {}): vo
         onStopped: ends?.onStopped,
       });
     const clips = slow ? undefined : recordingsFor(text);
-    if (clips === undefined) withDevice();
+    if (clips === undefined) withDevice(text);
     else {
-      // A recording that can't be fetched or played leaves the words to the device.
+      // A recording that can't be fetched or played leaves the rest of the words to the device.
       playClips(clips, {
         onDone: ends?.onDone,
         onError: withDevice,

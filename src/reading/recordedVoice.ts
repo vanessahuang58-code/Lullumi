@@ -1,3 +1,4 @@
+import { Endpoint } from '@data-client/endpoint';
 import Constants from 'expo-constants';
 import { Platform } from 'react-native';
 
@@ -31,29 +32,47 @@ const hasRecordings = Platform.OS === 'web' && typeof document !== 'undefined';
 /** Where the recordings are served: the site's own `narration/` folder. */
 const folder = `${Constants.expoConfig?.experiments?.baseUrl ?? ''}/narration/`;
 
+/** The list of recordings; a slow one is given up on, so the device can read. */
+export const getRecordings = new Endpoint(
+  async () => {
+    const response = await fetch(`${folder}manifest.json`, {
+      signal: AbortSignal.timeout?.(5_000),
+    });
+    if (!response.ok) throw new Error(`No recordings here (${response.status})`);
+    return (await response.json()) as NarrationManifest;
+  },
+  { name: 'getRecordings', dataExpiryLength: Infinity },
+);
+
 let manifest: NarrationManifest | undefined;
 let loading: Promise<void> | undefined;
-let loaded = false;
 
-async function findRecordings(): Promise<void> {
-  const response = await fetch(`${folder}manifest.json`);
-  if (response.ok) manifest = (await response.json()) as NarrationManifest;
-}
-
-/** Fetches the list of recordings, once, and readies the player for the first tap. */
-export function prepareNarration(): void {
-  if (!hasRecordings || loading !== undefined || typeof fetch !== 'function') return;
-  loading = findRecordings()
+/**
+ * Gets the list of recordings through `load` and readies the player for the
+ * first tap. A book opened after a failure tries again.
+ */
+export function prepareNarration(load: () => Promise<NarrationManifest>): void {
+  if (
+    !hasRecordings ||
+    typeof fetch !== 'function' ||
+    manifest !== undefined ||
+    loading !== undefined
+  )
+    return;
+  loading = load()
+    .then((list) => {
+      manifest = list;
+    })
     .catch(() => undefined)
     .finally(() => {
-      loaded = true;
+      loading = undefined;
     });
   document.addEventListener('click', unlock, { capture: true, once: true });
 }
 
 /** While the list of recordings is still on its way, the promise of it; else undefined. */
 export function recordingsPending(): Promise<void> | undefined {
-  return loaded ? undefined : loading;
+  return loading;
 }
 
 /** The recordings that say `text` in the current voice, if all of it was recorded. */
@@ -101,14 +120,15 @@ export function playClips(
     onClip,
   }: {
     readonly onDone?: () => void;
-    readonly onError?: () => void;
+    /** Gets the words from the sentence that couldn't play on. */
+    readonly onError?: (rest: string) => void;
     readonly onClip?: () => void;
   },
 ): void {
   stopClips();
   const { voice, page, pages } = narration;
   const { rate, volume } = voice === 'night' ? nightStep(page, pages) : { rate: 1, volume: 1 };
-  const urls = clips.map((clip) => `${folder}${voice}/${clip}.mp3`);
+  const urls = clips.map((clip) => `${folder}${voice}/${clip.path}.mp3`);
   const player = audio();
   let at = -1;
 
@@ -125,8 +145,9 @@ export function playClips(
   };
   const fail = () => {
     if (stopCurrent !== stop) return;
+    const rest = clips[at]?.rest ?? '';
     stop();
-    onError?.();
+    onError?.(rest);
   };
   const playNext = () => {
     at += 1;
