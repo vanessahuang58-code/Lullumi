@@ -42,8 +42,9 @@ need a check on a device.
   `src/theme/`; never stock styling. Light (dawn meadow) and dark (moonlit sky) are each a place in
   the look described in `src/theme/palette.ts`.
 - **Brand**: colors in `src/theme/palette.ts`, fonts Nunito (body) and Fredoka (display) in
-  `public/fonts/`, logo and icons drawn by `scripts/brand.mjs` (`yarn brand`). Change generated
-  assets in `assets/brand/` only through that script.
+  `public/fonts/`, logo and icons drawn by `scripts/brand.mjs` (`yarn brand`). The skies behind the
+  pages come from `scripts/sky.py` and the gold frames from `scripts/gilded-frame.mjs`. Change
+  generated assets in `assets/brand/` only through their script.
 - **UI rules**: explanations live in tooltips (a tap on a phone), not text blocks; a control that
   does nothing right now is shown disabled; icons over text labels; each area of a screen has one
   way to change what it shows; motion is springs, and gestures run on the UI thread.

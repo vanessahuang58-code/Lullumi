@@ -4,13 +4,13 @@
 //                The app mirrors it into the other three.
 //   crest.png    the star and leaves at the middle of the top
 //   twinkle.png  one glint of light
-// All are three times the size src/ui/GildedFrame.tsx shows them at.
+// src/ui/GildedFrame.tsx shows them at about a third of this size, so they stay sharp on phones.
 import { Resvg } from '@resvg/resvg-js';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { blossom, inkDefs, leaf, lerp, ribbon, spiral, star, twinkle } from './ink.mjs';
+import { blossom, ink, inkDefs, leaf, lerp, ribbon, spiral, star, twinkle } from './ink.mjs';
 
 const out = join(dirname(fileURLToPath(import.meta.url)), '../assets/brand/frame');
 mkdirSync(out, { recursive: true });
@@ -35,7 +35,7 @@ function scroll(x0, x1, r, side, width) {
   const curl = spiral(x1, rail + side * r, r, (-side * Math.PI) / 2, side, 1.55);
   const [ex, ey] = curl.at(-1);
   return `${ribbon([...run, ...curl], (u) => Math.max(3, width * Math.sin(Math.PI * Math.min(1, 0.14 + u * 0.86)) ** 0.7), 'url(#gilt)', 3)}
-    <circle cx="${ex}" cy="${ey}" r="${r * 0.2}" fill="url(#gilt)" stroke="#4a3560" stroke-width="2.6"/>`;
+    <circle cx="${ex}" cy="${ey}" r="${r * 0.2}" fill="url(#gilt)" stroke="${ink}" stroke-width="2.6"/>`;
 }
 
 /** The vine that winds over and under the rail, thinner as it goes. */

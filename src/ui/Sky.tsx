@@ -8,8 +8,8 @@ import night from '@/assets/brand/sky/night.webp';
 import sunrise from '@/assets/brand/sky/sunrise.webp';
 import { brand } from '@/theme/palette';
 
-import { useSkyTime } from './skyTime';
 import { useHydrated } from './useHydrated';
+import { useWorldMood } from './worldMood';
 
 /** Seconds each sky stays before it starts to change (twice that at the ends, where it turns back). */
 const holdSeconds = 60;
@@ -33,16 +33,14 @@ const comesUp = (start: number) =>
 
 /**
  * The painted world behind the pages. The galaxy slowly turns to sunrise, then
- * to a fairy tale above the clouds, and back again. Once someone picks a time of
- * day (`useChooseSky`), that world comes up within seconds and stays. It lives behind every screen, so moving between pages
+ * to a fairy tale above the clouds, and back again. Once someone picks a vibe
+ * (`useWorldMood`), its world comes up within seconds and stays. It lives behind every screen, so moving between pages
  * never restarts it. Only the colors change, so it runs with reduced motion too.
  */
 export function Sky() {
   // The later paintings wait for the page to run, so they never slow its first look.
   const hydrated = useHydrated();
-  const time = useSkyTime();
-  const { width, height } = useWindowDimensions();
-  const daytime = height > width ? dayTall : day;
+  const [mood] = useWorldMood();
   return (
     <View
       style={[StyleSheet.absoluteFill, styles.sky]}
@@ -59,24 +57,30 @@ export function Sky() {
             <Painting source={sunrise} />
           </Animated.View>
           <Animated.View style={[StyleSheet.absoluteFill, dawn.layer, dawn.day]}>
-            <Painting source={daytime} />
+            <DayPainting />
           </Animated.View>
           <Animated.View
-            style={[StyleSheet.absoluteFill, pick.layer, time === 'night' && pick.up]}
+            style={[StyleSheet.absoluteFill, pick.layer, mood === 'bedtime' && pick.up]}
             testID="picked-night"
           >
             <Painting source={night} />
           </Animated.View>
           <Animated.View
-            style={[StyleSheet.absoluteFill, pick.layer, time === 'day' && pick.up]}
+            style={[StyleSheet.absoluteFill, pick.layer, mood === 'daytime' && pick.up]}
             testID="picked-day"
           >
-            <Painting source={daytime} />
+            <DayPainting />
           </Animated.View>
         </>
       ) : null}
     </View>
   );
+}
+
+/** The fairy tale above the clouds, in the version that fits the screen. */
+function DayPainting() {
+  const { width, height } = useWindowDimensions();
+  return <Painting source={height > width ? dayTall : day} />;
 }
 
 function Painting({ source }: { readonly source: number }) {

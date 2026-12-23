@@ -308,6 +308,17 @@ function vine(points, seed, { size = 0.3, gap = 5 } = {}) {
 }
 const along = (n, at) => Array.from({ length: n + 1 }, (_, i) => at(i / n));
 
+/** A vine hanging in waves along the top edge, from `x` for `length` (leftward when negative). */
+const garland = (x, length, seed) =>
+  vine(
+    along(60, (u) => [
+      x + u * length,
+      6 + Math.sin(u * Math.PI * 3) * 26 + Math.sin(u * Math.PI) * 26,
+    ]),
+    seed,
+    { size: 0.42, gap: 4 },
+  );
+
 /** Vines twining up the castle's towers and hanging over its wall. */
 const ivy = `
   ${vine(
@@ -400,22 +411,8 @@ const wide = {
     ${bank(1330, 1960, (u) => 670 + Math.cos(u * 5) * 16, 128, 1080, 'puff', 51)}
     ${bank(-60, 520, (u) => 730 + u * 60, 128, 1080, 'puff', 61)}
     ${beanstalk((u) => [250 + Math.sin(u * 6.6 + 0.5) * 78 + u * 10, 1120 - u * 1230], 74, 5.2, 77, { leaves: 16, size: 1.02 })}
-    ${vine(
-      along(60, (u) => [
-        250 + u * 560,
-        6 + Math.sin(u * Math.PI * 3) * 26 + Math.sin(u * Math.PI) * 26,
-      ]),
-      23,
-      { size: 0.42, gap: 4 },
-    )}
-    ${vine(
-      along(60, (u) => [
-        1960 - u * 520,
-        4 + Math.sin(u * Math.PI * 3) * 22 + Math.sin(u * Math.PI) * 20,
-      ]),
-      29,
-      { size: 0.4, gap: 4 },
-    )}
+    ${garland(250, 560, 23)}
+    ${garland(1960, -520, 29)}
     ${bank(-60, 1960, (u) => 830 + Math.sin(u * Math.PI) * 70, 170, 1080, 'peach', 72, { line: 3.2 })}
     ${star(520, 150, 24, 0.2)}${star(1385, 120, 22, -0.2)}${star(440, 420, 16, 0.3)}${star(1500, 60, 15)}${star(620, 330, 14, -0.3)}
     ${birds(1330, 230, 1.1)}${birds(520, 520, 0.8)}
@@ -436,14 +433,7 @@ const tall = {
     ${place(590, 1360, 1.12, castle + ivy)}
     ${bank(240, 960, (u) => 1310 + Math.cos(u * 5) * 14, 140, 1600, 'puff', 51)}
     ${beanstalk((u) => [120 + Math.sin(u * 8.4 + 0.4) * 62, 1840 - u * 1960], 70, 7.4, 77, { leaves: 22, size: 0.98 })}
-    ${vine(
-      along(60, (u) => [
-        130 + u * 640,
-        6 + Math.sin(u * Math.PI * 3) * 26 + Math.sin(u * Math.PI) * 26,
-      ]),
-      23,
-      { size: 0.42, gap: 4 },
-    )}
+    ${garland(130, 640, 23)}
     ${bank(-60, 960, (u) => 1460 + Math.sin(u * 5) * 20, 180, 1800, 'peach', 72, { line: 3.2 })}
     ${star(400, 130, 24, 0.2)}${star(820, 330, 20, -0.2)}${star(380, 520, 16, 0.3)}
     ${birds(420, 760, 1.1)}

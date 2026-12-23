@@ -3,22 +3,22 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { Pressable } from 'react-native';
 
 import { Sky } from './Sky';
-import { SkyTimeProvider, useChooseSky } from './skyTime';
+import { useWorldMood, WorldMoodProvider } from './worldMood';
 
 function DayButton() {
-  const choose = useChooseSky();
-  return <Pressable testID="day" onPress={() => choose('day')} />;
+  const [, pick] = useWorldMood();
+  return <Pressable testID="day" onPress={() => pick('daytime')} />;
 }
 
 const opacity = (id: string) => getComputedStyle(screen.getByTestId(id)).opacity;
 
 describe('Sky', () => {
-  it('drifts on its own until a time of day is picked, then shows that world', () => {
+  it('shows a world for good only once its vibe is picked', () => {
     render(
-      <SkyTimeProvider>
+      <WorldMoodProvider>
         <Sky />
         <DayButton />
-      </SkyTimeProvider>,
+      </WorldMoodProvider>,
     );
     expect([opacity('picked-day'), opacity('picked-night')]).toEqual(['0', '0']);
 

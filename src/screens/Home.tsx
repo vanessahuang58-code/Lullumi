@@ -1,17 +1,17 @@
 import { a11yState, Button, Card, Heading, Inline, Stack, Text } from '@reactive/silk-native';
 import { useSuspense } from '@data-client/react';
 import { Link } from 'expo-router';
-import { Suspense, useState } from 'react';
+import { Suspense } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { getSafetyLog, needsGrownUp } from '@/safety/safetyNotes';
 import { Bookshelf } from '@/stories/Bookshelf';
-import { moodList, moods, stories, type Mood } from '@/stories/catalog';
+import { moodList, moods, stories } from '@/stories/catalog';
 import { brand } from '@/theme/palette';
 import { Glass } from '@/ui/Glass';
 import { SkyPage } from '@/ui/Page';
-import { useChooseSky } from '@/ui/skyTime';
 import { useHydrated } from '@/ui/useHydrated';
+import { useWorldMood } from '@/ui/worldMood';
 
 import { HomeSlides } from './HomeSlides';
 
@@ -20,8 +20,7 @@ const shelfPeek = 8;
 
 export function Home() {
   // Nothing is picked at first, so the page offers the two vibes and no stories yet.
-  const [mood, setMood] = useState<Mood>();
-  const chooseSky = useChooseSky();
+  const [mood, pickMood] = useWorldMood();
 
   return (
     <SkyPage>
@@ -74,10 +73,7 @@ export function Home() {
                       radius="lg"
                       accessibilityRole="radio"
                       {...a11yState({ checked: selected })}
-                      onPress={() => {
-                        setMood(kind);
-                        chooseSky(kind === 'daytime' ? 'day' : 'night');
-                      }}
+                      onPress={() => pickMood(kind)}
                       style={[styles.vibe, selected && styles.picked]}
                     >
                       <Inline gap="3" align="center" wrap="nowrap">
