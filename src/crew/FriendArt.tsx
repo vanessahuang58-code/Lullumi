@@ -1,7 +1,7 @@
 import { Pressable, useReducedMotion } from '@reactive/silk-native';
 import { Image } from 'expo-image';
 import { useState } from 'react';
-import { StyleSheet, Text } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 import Animated, { css } from 'react-native-reanimated';
 
 import { crewPictures, type CrewFriend } from './friends';
@@ -65,6 +65,8 @@ export function FriendArt({
       }}
       style={{ width }}
     >
+      {/* A soft shadow on the ground under their feet; it stays put when they hop. */}
+      <View style={styles.ground} />
       {/* A new key remounts the picture, which plays the move again. */}
       <Animated.View
         key={taps}
@@ -77,8 +79,8 @@ export function FriendArt({
         <Image
           source={crewPictures[friend.id]}
           style={styles.picture}
-          contentFit="cover"
-          contentPosition="center"
+          contentFit="contain"
+          contentPosition="bottom"
           accessible={false}
         />
       </Animated.View>
@@ -96,13 +98,21 @@ export function FriendArt({
 }
 
 const styles = StyleSheet.create({
-  origin: { transformOrigin: '50% 100%' },
-  picture: {
-    width: '100%',
-    aspectRatio: 3 / 4,
-    borderRadius: 18,
-    // A soft shadow underneath so the friend stands out from the page.
-    boxShadow: '0 8px 14px rgba(10, 6, 30, 0.45)',
+  origin: {
+    transformOrigin: '50% 100%',
+    // The friend is cut out along their own outline, so the shadow follows it too.
+    filter: 'drop-shadow(0 6px 6px rgba(10, 6, 30, 0.35))',
+  },
+  picture: { width: '100%', aspectRatio: 3 / 4 },
+  ground: {
+    position: 'absolute',
+    bottom: -6,
+    left: '18%',
+    right: '18%',
+    height: 14,
+    borderRadius: 999,
+    backgroundColor: 'rgba(10, 6, 30, 0.28)',
+    filter: 'blur(4px)',
   },
   bubble: {
     position: 'absolute',

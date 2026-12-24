@@ -1,29 +1,29 @@
-import barnaby from '@/assets/crew/poster/barnaby.webp';
-import braille from '@/assets/crew/poster/braille.webp';
-import bramble from '@/assets/crew/poster/bramble.webp';
-import cheddar from '@/assets/crew/poster/cheddar.webp';
-import dream from '@/assets/crew/poster/dream.webp';
-import fizz from '@/assets/crew/poster/fizz.webp';
-import gumdrop from '@/assets/crew/poster/gumdrop.webp';
-import hazel from '@/assets/crew/poster/hazel.webp';
-import homer from '@/assets/crew/poster/homer.webp';
-import hypa from '@/assets/crew/poster/hypa.webp';
-import lulu from '@/assets/crew/poster/lulu.webp';
-import lumi from '@/assets/crew/poster/lumi.webp';
-import luna from '@/assets/crew/poster/luna.webp';
-import maple from '@/assets/crew/poster/maple.webp';
-import merlin from '@/assets/crew/poster/merlin.webp';
-import mimi from '@/assets/crew/poster/mimi.webp';
-import mochi from '@/assets/crew/poster/mochi.webp';
-import moonmoths from '@/assets/crew/poster/moonmoths.webp';
-import nori from '@/assets/crew/poster/nori.webp';
-import nova from '@/assets/crew/poster/nova.webp';
-import opal from '@/assets/crew/poster/opal.webp';
-import pip from '@/assets/crew/poster/pip.webp';
-import rascal from '@/assets/crew/poster/rascal.webp';
-import rory from '@/assets/crew/poster/rory.webp';
-import stretch from '@/assets/crew/poster/stretch.webp';
-import tiny from '@/assets/crew/poster/tiny.webp';
+import barnaby from '@/assets/crew/cutout/barnaby.webp';
+import braille from '@/assets/crew/cutout/braille.webp';
+import bramble from '@/assets/crew/cutout/bramble.webp';
+import cheddar from '@/assets/crew/cutout/cheddar.webp';
+import dream from '@/assets/crew/cutout/dream.webp';
+import fizz from '@/assets/crew/cutout/fizz.webp';
+import gumdrop from '@/assets/crew/cutout/gumdrop.webp';
+import hazel from '@/assets/crew/cutout/hazel.webp';
+import homer from '@/assets/crew/cutout/homer.webp';
+import hypa from '@/assets/crew/cutout/hypa.webp';
+import lulu from '@/assets/crew/cutout/lulu.webp';
+import lumi from '@/assets/crew/cutout/lumi.webp';
+import luna from '@/assets/crew/cutout/luna.webp';
+import maple from '@/assets/crew/cutout/maple.webp';
+import merlin from '@/assets/crew/cutout/merlin.webp';
+import mimi from '@/assets/crew/cutout/mimi.webp';
+import mochi from '@/assets/crew/cutout/mochi.webp';
+import moonmoths from '@/assets/crew/cutout/moonmoths.webp';
+import nori from '@/assets/crew/cutout/nori.webp';
+import nova from '@/assets/crew/cutout/nova.webp';
+import opal from '@/assets/crew/cutout/opal.webp';
+import pip from '@/assets/crew/cutout/pip.webp';
+import rascal from '@/assets/crew/cutout/rascal.webp';
+import rory from '@/assets/crew/cutout/rory.webp';
+import stretch from '@/assets/crew/cutout/stretch.webp';
+import tiny from '@/assets/crew/cutout/tiny.webp';
 
 /** When a friend is about: Day mode, Night mode, or both. */
 export type CrewTime = 'day' | 'night' | 'both';
@@ -509,7 +509,8 @@ export const starterIds = [
 
 /**
  * Every friend's picture, by id: cut from Vanessa's "Meet the Lullumi Crew!" poster
- * (project file meet-the-crew/reference-crew-poster.png), each in its cloud alcove.
+ * (project file meet-the-crew/reference-crew-poster.png) and traced along each friend's
+ * own outline, with no background (scripts/crew/cutout.md says how).
  */
 export const crewPictures: Readonly<Record<string, number>> = {
   barnaby,

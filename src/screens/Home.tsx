@@ -147,8 +147,8 @@ function MeetTheCrew() {
                 key={id}
                 source={crewPictures[id]}
                 style={styles.crewFriend}
-                contentFit="cover"
-                contentPosition="center"
+                contentFit="contain"
+                contentPosition="bottom"
                 accessible={false}
               />
             ))}
@@ -189,7 +189,12 @@ const styles = StyleSheet.create({
   },
   crewTop: { gap: 14, paddingTop: 16, paddingHorizontal: 12 },
   crewArt: { flexDirection: 'row', justifyContent: 'center', gap: 6 },
-  crewFriend: { flex: 1, maxWidth: 104, aspectRatio: 3 / 4, borderRadius: 14 },
+  crewFriend: {
+    flex: 1,
+    maxWidth: 104,
+    aspectRatio: 3 / 4,
+    filter: 'drop-shadow(0 4px 4px rgba(0, 0, 0, 0.35))',
+  },
   crewTag: { paddingHorizontal: 16, paddingVertical: 12, gap: 2 },
   crewText: { color: brand.honey, textAlign: 'center' },
   vibe: { flexGrow: 1, flexBasis: 280, borderWidth: 2, borderColor: 'transparent' },

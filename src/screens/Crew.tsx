@@ -160,14 +160,14 @@ function OtherFriends() {
           key={`${place}-${friend.id}`}
           style={[styles.slide, !reduced && slide[from]]}
         >
-          {/* A beam of light behind the friend, and a cloud to float on. */}
+          {/* A beam of light behind the friend, who sits in a cloud that hides their feet. */}
           <View style={styles.halo}>
-            <View style={styles.cloud}>
+            <FriendArt friend={friend} width={170} delay={0.2} showOff />
+            <View style={styles.cloud} pointerEvents="none">
               <View style={[styles.puff, styles.puffLeft]} />
               <View style={[styles.puff, styles.puffMiddle]} />
               <View style={[styles.puff, styles.puffRight]} />
             </View>
-            <FriendArt friend={friend} width={170} delay={0.2} showOff />
           </View>
           <NamePlate big>{friend.id === 'moonmoths' ? 'The Moonmoths' : friend.name}</NamePlate>
           <Inline gap="2" justify="center" wrap="wrap">
@@ -266,23 +266,26 @@ const styles = StyleSheet.create({
   slide: { alignItems: 'center', gap: 12, width: '100%', maxWidth: 440 },
   halo: {
     width: 250,
-    height: 280,
+    height: 270,
     alignItems: 'center',
-    justifyContent: 'center',
+    justifyContent: 'flex-end',
+    paddingBottom: 30,
     borderRadius: 125,
-    backgroundColor: 'rgba(255, 214, 130, 0.2)',
-    boxShadow: '0 0 44px 10px rgba(255, 214, 130, 0.4), inset 0 0 40px rgba(255, 240, 200, 0.35)',
+    // A soft beam of warm light behind the friend.
+    backgroundColor: 'rgba(255, 224, 150, 0.07)',
+    boxShadow:
+      '0 0 70px 26px rgba(255, 214, 130, 0.28), inset 0 0 50px 10px rgba(255, 232, 170, 0.22)',
   },
-  cloud: { position: 'absolute', bottom: 10, width: 240, height: 64 },
+  cloud: { position: 'absolute', bottom: 6, width: 240, height: 50 },
   puff: {
     position: 'absolute',
     backgroundColor: '#fdfaff',
     borderRadius: 999,
     boxShadow: '0 0 18px 4px rgba(255, 255, 255, 0.5)',
   },
-  puffLeft: { left: 0, bottom: 0, width: 110, height: 46 },
-  puffMiddle: { left: 60, bottom: 8, width: 120, height: 56 },
-  puffRight: { right: 0, bottom: 0, width: 110, height: 44 },
+  puffLeft: { left: 0, bottom: 0, width: 110, height: 36 },
+  puffMiddle: { left: 60, bottom: 4, width: 120, height: 46 },
+  puffRight: { right: 0, bottom: 0, width: 110, height: 34 },
   points: { gap: 8, alignSelf: 'stretch', paddingHorizontal: 4 },
   point: {
     flexDirection: 'row',
