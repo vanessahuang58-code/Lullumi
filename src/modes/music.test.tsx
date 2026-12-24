@@ -66,13 +66,13 @@ describe('background music', () => {
     rerender(music());
     settle();
     expect([beat?.playing, tune?.playing]).toEqual([false, true]);
-    expect(tune?.volume).toBeCloseTo(0.3);
+    expect(tune?.volume).toBe(1);
 
     mockPath = '/library';
     rerender(music());
     settle();
     expect([beat?.playing, tune?.playing]).toEqual([true, false]);
-    expect(beat?.volume).toBeCloseTo(0.28);
+    expect(beat?.volume).toBe(1);
   });
 
   it('is silent when a grown-up turned it off', () => {
@@ -88,7 +88,7 @@ describe('background music', () => {
     const tune = mockPlayers[1];
     rerender(music({ lightsOut: true }));
     act(() => jest.advanceTimersByTime(45_000));
-    expect(tune?.volume).toBeCloseTo(0.15);
+    expect(tune?.volume).toBeCloseTo(0.5);
 
     rerender(music({ on: false }));
     settle();

@@ -311,8 +311,13 @@ def write(name, tune, peak):
         )
 
 
+# How loud the peaks are: quiet enough for a background. It has to be in the
+# files, because iPhone browsers ignore a volume set by a web page.
+PEAKS = {'day-beat': 0.2, 'night-beat': 0.11}
+
+
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)
     with ProcessPoolExecutor() as pool:
-        for job in (pool.submit(write, 'day-beat', day_beat, 0.7), pool.submit(write, 'night-beat', night_beat, 0.6)):
+        for job in (pool.submit(write, 'day-beat', day_beat, PEAKS['day-beat']), pool.submit(write, 'night-beat', night_beat, PEAKS['night-beat'])):
             job.result()

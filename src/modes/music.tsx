@@ -10,20 +10,15 @@ import { useHydrated } from '@/ui/useHydrated';
 
 import type { TimeOfDay } from './time';
 
-interface Track {
-  readonly source: number;
-  /** How loud it plays, from 0 to 1. */
-  readonly level: number;
-}
-
 /**
- * The music for each time of day: a beat on the app's own screens, and a
- * softer tune inside a story, low enough that the narrator stays clear. All
- * are Lullumi's own, made by `scripts/beats.py` and `scripts/music.py`.
+ * The music for each time of day: a beat on the app's own screens, and a far
+ * quieter tune inside a story, well under the narrator. All are Lullumi's own,
+ * made by `scripts/beats.py` and `scripts/music.py`, which record each at the
+ * loudness it should play: iPhone browsers ignore a volume set here.
  */
-const tracks: Readonly<Record<TimeOfDay, { readonly app: Track; readonly story: Track }>> = {
-  day: { app: { source: dayBeat, level: 0.28 }, story: { source: dayTune, level: 0.3 } },
-  night: { app: { source: nightBeat, level: 0.18 }, story: { source: nightLullaby, level: 0.22 } },
+const tracks: Readonly<Record<TimeOfDay, { readonly app: number; readonly story: number }>> = {
+  day: { app: dayBeat, story: dayTune },
+  night: { app: nightBeat, story: nightLullaby },
 };
 
 /** The tune playing now, if music is on. */
@@ -52,8 +47,8 @@ export function BackgroundMusic({
       {children}
       {hydrated && on ? (
         <>
-          <Tune key={`${mode} app`} track={app} active={!inStory} onPlaying={setPlayer} />
-          <Tune key={`${mode} story`} track={story} active={inStory} onPlaying={setPlayer} />
+          <Tune key={`${mode} app`} source={app} active={!inStory} onPlaying={setPlayer} />
+          <Tune key={`${mode} story`} source={story} active={inStory} onPlaying={setPlayer} />
         </>
       ) : null}
     </Playing>
@@ -62,17 +57,16 @@ export function BackgroundMusic({
 
 /** Loops a track: fades it in while active (and tells it is the one playing), and out after. */
 function Tune({
-  track,
+  source,
   active,
   onPlaying,
 }: {
-  readonly track: Track;
+  readonly source: number;
   readonly active: boolean;
   readonly onPlaying: (player: AudioPlayer | undefined) => void;
 }) {
-  const player = useAudioPlayer(track.source);
+  const player = useAudioPlayer(source);
   const tell = useEffectEvent(onPlaying);
-  const { level } = track;
 
   useEffect(() => {
     if (!active) return;
@@ -92,8 +86,8 @@ function Tune({
   }, [player, active]);
 
   useEffect(
-    () => (active ? fade(player, 0, level) : fade(player, player.volume, 0, () => player.pause())),
-    [player, active, level],
+    () => (active ? fade(player, 0, 1) : fade(player, player.volume, 0, () => player.pause())),
+    [player, active],
   );
 
   return null;
