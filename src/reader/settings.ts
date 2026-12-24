@@ -1,9 +1,18 @@
 import { Endpoint, Entity } from '@data-client/endpoint';
 
 import { passLevels, type PassLevel } from '@/reading/match';
-import { ageGroups, readingLevels } from '@/stories/starter/reading';
-import type { AgeGroup, ReadingLevel } from '@/stories/starter/types';
+import { gradeForVersion, stretchAvailable } from '@/stories/starter/reading';
+import {
+  ageGroups,
+  readingLevels,
+  type AgeGroup,
+  type ReadingLevel,
+} from '@/stories/starter/types';
+import { removeBlocked } from '@/safety/blockedWords';
 import { loadSaved, save } from '@/storage/device';
+import { schoolGrades, wordStretches, type SchoolGrade, type WordStretch } from '@/words/grades';
+
+const defaultGrade: SchoolGrade = 'K';
 
 /** How often a page waits for the child to read it aloud before the next one opens. */
 export const readAloudOften = ['off', 'some', 'every'] as const;
@@ -23,8 +32,10 @@ export class ReaderSettings extends Entity {
   readonly id = 'reader';
   /** The child's name, which the story uses wherever it says `{name}`. */
   readonly name: string = '';
-  readonly age: AgeGroup = '4-5';
-  readonly level: ReadingLevel = 'simple';
+  /** The child's school grade, which picks how hard a book's words are. */
+  readonly grade: SchoolGrade = defaultGrade;
+  /** Easier or harder words than the child's grade, or just right. */
+  readonly words: WordStretch = 'right';
   /** A tap on a word says it, sounds it out and tells what it means. */
   readonly wordHelp: boolean = true;
   /** A soft dotted line under words that may be new. */
@@ -37,13 +48,24 @@ export class ReaderSettings extends Entity {
 
   static override key = 'ReaderSettings';
 
-  /** Drops saved values this version of the app doesn't know. */
-  static override process(input: Partial<ReaderSettings>): Partial<ReaderSettings> {
+  /**
+   * Drops saved values this version of the app doesn't know, and an easier or
+   * harder setting the grade has no version for.
+   */
+  static override process(input: Partial<ReaderSettings> & SavedBefore): Partial<ReaderSettings> {
+    const grade = schoolGrades.includes(input.grade as SchoolGrade)
+      ? input.grade
+      : gradeSavedBefore(input);
+    const words = input.words as WordStretch;
+    const keepWords =
+      wordStretches.includes(words) && stretchAvailable(grade ?? defaultGrade, words);
     return {
       id: 'reader',
-      name: typeof input.name === 'string' ? input.name : '',
-      ...(ageGroups.includes(input.age as AgeGroup) && { age: input.age }),
-      ...(Object.hasOwn(readingLevels, input.level ?? '') && { level: input.level }),
+      // A name saved before the name box kept blocked words out.
+      name:
+        typeof input.name === 'string' ? removeBlocked(input.name, { name: true }).text.trim() : '',
+      ...(grade && { grade }),
+      ...(keepWords && { words }),
       ...(typeof input.wordHelp === 'boolean' && { wordHelp: input.wordHelp }),
       ...(typeof input.markNewWords === 'boolean' && { markNewWords: input.markNewWords }),
       ...(readAloudOften.includes(input.readAloud!) && { readAloud: input.readAloud }),
@@ -56,11 +78,27 @@ export class ReaderSettings extends Entity {
   }
 }
 
+/** What an older version of the app saved instead of a grade: an age group and reading level. */
+interface SavedBefore {
+  readonly age?: unknown;
+  readonly level?: unknown;
+}
+
+/** The grade that reads what an older version of the app saved, if it saved one we know. */
+function gradeSavedBefore({ age, level }: SavedBefore): SchoolGrade | undefined {
+  if (!ageGroups.includes(age as AgeGroup)) return undefined;
+  const known = readingLevels.includes(level as ReadingLevel);
+  return gradeForVersion({
+    age: age as AgeGroup,
+    level: known ? (level as ReadingLevel) : 'simple',
+  });
+}
+
 export type ReaderSettingsValues = Pick<
   ReaderSettings,
   | 'name'
-  | 'age'
-  | 'level'
+  | 'grade'
+  | 'words'
   | 'wordHelp'
   | 'markNewWords'
   | 'readAloud'
@@ -114,7 +152,7 @@ export class Bookmark extends Entity {
 
 export type BookmarkValues = Pick<Bookmark, 'id' | 'step' | 'picks'>;
 
-const bookmarkName = (book: string) => `bookmark:${book}`;
+export const bookmarkName = (book: string) => `bookmark:${book}`;
 
 export const getBookmark = new Endpoint(
   async ({ book }: { book: string }) => ({

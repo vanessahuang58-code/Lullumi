@@ -3,6 +3,7 @@ import { beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import * as Speech from 'expo-speech';
 
+import { loadSaved } from '@/storage/device';
 import { ThemeRoot } from '@/theme/ThemeRoot';
 
 import { Reader } from './Reader';
@@ -80,6 +81,37 @@ describe('Reader', () => {
     expect(open.getAttribute('aria-disabled')).toBe('true');
     await openAs('Arya');
     expect(await screen.findByText(words(/^Arya collects clouds in glass jars!/))).toBeTruthy();
+  });
+
+  it('keeps words that are not for stories out of the hero name', async () => {
+    renderReader('collected-clouds');
+    await openAs('Stupid Arya');
+    expect(await screen.findByText(words(/^Arya collects clouds in glass jars!/))).toBeTruthy();
+    expect(loadSaved<{ name: string }>('reader-settings')?.name).toBe('Arya');
+    expect(loadSaved<{ notes: { said: string }[] }>('safety-notes')?.notes[0]?.said).toBe(
+      'Stupid Arya',
+    );
+  });
+
+  it('never takes a child’s real name away', async () => {
+    renderReader('collected-clouds');
+    await openAs('Harshit');
+    expect(await screen.findByText(words(/^Harshit collects clouds in glass jars!/))).toBeTruthy();
+  });
+
+  it('stays on the cover, kindly, when the name box holds only words that are not kind', async () => {
+    renderReader('collected-clouds');
+    await openAs('stupid');
+    expect(screen.getByTestId('tucked-away')).toBeTruthy();
+    expect(screen.getByRole('button', { name: /Open the book/ })).toBeTruthy();
+
+    fireEvent.change(screen.getByPlaceholderText("Child's name"), {
+      target: { value: 'my dad hits me' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: /Open the book/ }));
+    expect(await screen.findByTestId('worry')).toBeTruthy();
+    expect((screen.getByPlaceholderText("Child's name") as HTMLInputElement).value).toBe('');
+    expect(loadSaved<{ notes: { kind: string }[] }>('safety-notes')?.notes[0]?.kind).toBe('worry');
   });
 
   it('asks the child by name and opens the next page with the answer', async () => {

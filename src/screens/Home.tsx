@@ -1,15 +1,17 @@
 import { a11yState, Button, Card, Heading, Inline, Stack, Text } from '@reactive/silk-native';
 import { Image } from 'expo-image';
+import { useSuspense } from '@data-client/react';
 import { Link } from 'expo-router';
-import { useState } from 'react';
+import { Suspense, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import hero from '@/assets/brand/home/hero.webp';
+import { getSafetyLog, needsGrownUp } from '@/safety/safetyNotes';
 import { Bookshelf } from '@/stories/Bookshelf';
 import { moodList, moods, stories, type Mood } from '@/stories/catalog';
 import { brand } from '@/theme/palette';
-import { ComingSoon } from '@/ui/ComingSoon';
 import { Page } from '@/ui/Page';
+import { useHydrated } from '@/ui/useHydrated';
 
 /** At most this many books show on the home page; "See all" opens the rest. */
 const shelfPeek = 8;
@@ -40,11 +42,11 @@ export function Home() {
         </View>
 
         <Inline gap="3" justify="center" wrap="wrap">
-          <ComingSoon what="The story maker">
-            <Button tone="accent" size="lg" disabled>
+          <Link href="/make" asChild>
+            <Button tone="accent" size="lg">
               ✨ New story
             </Button>
-          </ComingSoon>
+          </Link>
           <Link href="/library" asChild>
             <Button tone="accent" variant="soft" size="lg">
               📚 My library
@@ -109,8 +111,46 @@ export function Home() {
             <Bookshelf stories={stories.filter((s) => s.mood === mood).slice(0, shelfPeek)} />
           </Stack>
         )}
+
+        <Inline justify="center">
+          <GrownUpsLink />
+        </Inline>
       </Stack>
     </Page>
+  );
+}
+
+/**
+ * The way into the grown-ups area. A quiet dot asks for a look when the story
+ * maker has left notes that need one; saved notes are only read once the page runs.
+ */
+function GrownUpsLink() {
+  const hydrated = useHydrated();
+  if (!hydrated) return <GrownUpsButton />;
+  return (
+    <Suspense fallback={<GrownUpsButton />}>
+      <GrownUpsAlert />
+    </Suspense>
+  );
+}
+
+function GrownUpsAlert() {
+  const log = useSuspense(getSafetyLog);
+  return <GrownUpsButton alert={needsGrownUp(log)} />;
+}
+
+function GrownUpsButton({ alert = false }: { readonly alert?: boolean }) {
+  return (
+    <Link href="/grown-ups" asChild>
+      <Button
+        variant="ghost"
+        tone="neutral"
+        size="sm"
+        accessibilityLabel={alert ? 'For grown-ups: new notes to read' : undefined}
+      >
+        {alert ? '🔒 For grown-ups ●' : '🔒 For grown-ups'}
+      </Button>
+    </Link>
   );
 }
 
