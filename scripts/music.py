@@ -113,13 +113,19 @@ def playful():
     return echo(track, 0.18, 0.2, 2)
 
 
+# How loud the peaks are. The narrator's recordings average about -20 LUFS and
+# these come out near -41, so they stay well under the voice. It has to be in
+# the files, because iPhones ignore a volume set by a web page.
+PEAKS = {'night-lullaby': 0.044, 'day-tune': 0.056}
+
+
 def main():
     out = os.path.join(os.path.dirname(__file__), '..', 'assets', 'music')
     os.makedirs(out, exist_ok=True)
     with tempfile.TemporaryDirectory() as tmp:
-        for name, track, peak in (('night-lullaby', lullaby(), 0.6), ('day-tune', playful(), 0.6)):
+        for name, track in (('night-lullaby', lullaby()), ('day-tune', playful())):
             wav = os.path.join(tmp, name + '.wav')
-            render(wav, track, peak)
+            render(wav, track, PEAKS[name])
             subprocess.run(
                 ['ffmpeg', '-y', '-loglevel', 'error', '-i', wav, '-ac', '1', '-b:a', '64k',
                  os.path.join(out, name + '.mp3')],

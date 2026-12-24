@@ -63,12 +63,13 @@ describe('clipsFor', () => {
     expect(pathsFor(more, 'Also, Zoë waved.', 'Zoë')).toEqual(['e1', 'names/zoe', 'e2']);
   });
 
-  it('knows the words still to say from each recording on', () => {
-    const text = 'Mabel has the hiccups! “Hold your breath!” calls the keeper.';
-    expect(clipsFor(manifest, text, '')?.map((clip) => clip.rest)).toEqual([
-      text,
-      '“Hold your breath!” calls the keeper.',
-      'calls the keeper.',
+  it('knows which recordings run on inside a sentence', () => {
+    const text = 'Mabel has the hiccups! The boat floats up to Emma.';
+    expect(clipsFor(manifest, text, 'Emma')?.map((clip) => clip.joined)).toEqual([
+      false,
+      false,
+      true,
+      true,
     ]);
   });
 

@@ -24,8 +24,8 @@ export function say(text: string, { slow = false, onDone }: SayOptions = {}): vo
   const speak = () => {
     // Other words, or a hush, came while the recordings were still on their way.
     if (turn !== sayings) return;
-    const withDevice = (words: string) =>
-      Speech.speak(words, {
+    const withDevice = () =>
+      Speech.speak(text, {
         language: 'en-US',
         rate: slow ? 0.5 : 0.85,
         pitch: 1.05,
@@ -34,13 +34,13 @@ export function say(text: string, { slow = false, onDone }: SayOptions = {}): vo
         onStopped: ends?.onStopped,
       });
     const clips = slow ? undefined : recordingsFor(text);
-    if (clips === undefined) withDevice(text);
+    if (clips === undefined) withDevice();
     else {
-      // A recording that can't be fetched or played leaves the rest of the words to the device.
+      // A recording that can't be fetched or played leaves the words to the device.
       playClips(clips, {
         onDone: ends?.onDone,
         onError: withDevice,
-        onClip: ends?.stillTalking,
+        onTalking: ends?.stillTalking,
       });
     }
   };
@@ -92,7 +92,7 @@ function endOnce(onDone: (how: SayEnd) => void, text: string, slow: boolean) {
     onDone: () => end('said'),
     onError: () => end('said'),
     onStopped: cut,
-    /** Starts the wait over: each recording that begins shows the voice is not silent. */
+    /** Starts the wait over: a recording that plays on shows the voice is not silent. */
     stillTalking: () => {
       if (ended) return;
       clearTimeout(silent);

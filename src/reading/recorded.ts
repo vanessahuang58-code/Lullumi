@@ -22,8 +22,8 @@ export interface NarrationManifest {
 export interface Clip {
   /** Its path under `narration/<voice>/`, without `.mp3`. */
   readonly path: string;
-  /** The words from this clip's sentence on, for the device to say if the clip can't play. */
-  readonly rest: string;
+  /** Whether it runs on from the clip before, inside one sentence. */
+  readonly joined: boolean;
 }
 
 const nameSlot = '{name}';
@@ -69,17 +69,16 @@ export function clipsFor(
   // Not a plain lookup, which would find "constructor" and the like in any object.
   const piecesOf = (sentence: string) =>
     Object.hasOwn(manifest.sentences, sentence) ? manifest.sentences[sentence] : undefined;
-  const all = sentences(text);
-  for (const [at, sentence] of all.entries()) {
+  for (const sentence of sentences(text)) {
     const pieces =
       piecesOf(sentence) ?? (name === '' ? undefined : piecesOf(withNameSlot(sentence, name)));
     if (pieces === undefined) return undefined;
-    const rest = all.slice(at).join(' ');
-    for (const piece of pieces) {
+    for (const [at, piece] of pieces.entries()) {
+      const joined = at > 0;
       if (piece === nameSlot || piece === possessiveSlot) {
         if (!nameRecorded) return undefined;
-        clips.push({ path: `names/${slug}${piece === possessiveSlot ? '-s' : ''}`, rest });
-      } else clips.push({ path: piece, rest });
+        clips.push({ path: `names/${slug}${piece === possessiveSlot ? '-s' : ''}`, joined });
+      } else clips.push({ path: piece, joined });
     }
   }
   return clips.length > 0 ? clips : undefined;

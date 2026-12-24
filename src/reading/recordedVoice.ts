@@ -9,6 +9,7 @@ import {
   type NarrationManifest,
   type NarrationVoice,
 } from './recorded';
+import { recordingOf } from './stitch';
 
 /** Who is being read to and how: the voice, the child's name and the page. */
 export interface Narration {
@@ -101,9 +102,9 @@ export function recordingsFor(text: string): readonly Clip[] | undefined {
 }
 
 /**
- * The one audio element every clip plays through. Phone browsers only let an
+ * The one audio element all recordings play through. Phone browsers only let an
  * element make sound once a tap has started it, and expo-audio makes a new
- * element for each clip, which would silence every clip after the first.
+ * element for each sound, which would silence every page after the first.
  */
 let element: HTMLAudioElement | undefined;
 const audio = () => (element ??= new Audio());
@@ -127,78 +128,71 @@ export function clipsPlaying(): boolean {
   return stopCurrent !== undefined;
 }
 
+/** How long the recordings may take to load before the device reads instead. */
+const loadMs = 8_000;
+
 /**
- * Plays clips one after another, in the voice for the time of day. `onDone`
- * runs after the last; `onError` if one cannot play. Neither runs if
- * `stopClips` stops them first. `onClip` runs as each clip begins to play.
+ * Plays clips as one recording, in the voice for the time of day. `onDone`
+ * runs at the end; `onError` if they can't load or play. Neither runs if
+ * `stopClips` stops them first. `onTalking` runs often while they play.
  */
 export function playClips(
   clips: readonly Clip[],
   {
     onDone,
     onError,
-    onClip,
+    onTalking,
   }: {
     readonly onDone?: () => void;
-    /** Gets the words from the sentence that couldn't play on. */
-    readonly onError?: (rest: string) => void;
-    readonly onClip?: () => void;
+    readonly onError?: () => void;
+    readonly onTalking?: () => void;
   },
 ): void {
   stopClips();
+  if (!recordings) return onError?.();
   const { voice, page, pages } = narration;
   const { rate, volume } = voice === 'night' ? nightStep(page, pages) : { rate: 1, volume: 1 };
-  const urls = clips.map((clip) => `${recordings?.folder}${voice}/${clip.path}.mp3`);
   const player = audio();
-  let at = -1;
+  const loading = new AbortController();
+  const slow = setTimeout(() => loading.abort(), loadMs);
+  let url: string | undefined;
 
-  const finish = (then?: () => void) => {
+  const stop = () => {
+    clearTimeout(slow);
+    loading.abort();
     player.onended = null;
     player.onerror = null;
-    player.onplaying = null;
+    player.ontimeupdate = null;
+    player.pause();
+    if (url !== undefined) URL.revokeObjectURL(url);
     stopCurrent = undefined;
+  };
+  /** Ends this recording, unless something else already did. */
+  const finish = (then?: () => void) => {
+    if (stopCurrent !== stop) return;
+    stop();
     then?.();
   };
-  const stop = () => {
-    finish();
-    player.pause();
-  };
-  const fail = () => {
-    if (stopCurrent !== stop) return;
-    const rest = clips[at]?.rest ?? '';
-    stop();
-    onError?.(rest);
-  };
-  const playNext = () => {
-    at += 1;
-    const url = urls[at];
-    if (url === undefined) {
-      finish(onDone);
-      return;
-    }
-    player.src = url;
-    // Setting a source resets the rate to the default one.
-    player.defaultPlaybackRate = rate;
-    player.playbackRate = rate;
-    // iPhones ignore this: there, only the device's own buttons set the volume.
-    player.volume = volume;
-    player.play().catch((error: unknown) => {
-      // An AbortError only says that another clip, or a stop, came first.
-      if (!(error instanceof DOMException && error.name === 'AbortError')) fail();
-    });
-    // Into the browser's cache, so there is no gap before the next sentence.
-    const following = urls[at + 1];
-    if (following !== undefined) void fetch(following).catch(() => undefined);
-  };
-
   stopCurrent = stop;
-  player.onended = playNext;
-  player.onerror = fail;
-  player.onplaying = () => onClip?.();
-  playNext();
+
+  recordingOf(clips, `${recordings.folder}${voice}/`, volume, loading.signal)
+    .then((recording) => {
+      if (stopCurrent !== stop) return;
+      clearTimeout(slow);
+      url = URL.createObjectURL(recording);
+      player.src = url;
+      // Setting a source resets the rate to the default one.
+      player.defaultPlaybackRate = rate;
+      player.playbackRate = rate;
+      player.onended = () => finish(onDone);
+      player.onerror = () => finish(onError);
+      player.ontimeupdate = () => onTalking?.();
+      return player.play();
+    })
+    .catch(() => finish(onError));
 }
 
-/** Stops recorded words mid-clip, without calling their `onDone`. */
+/** Stops recorded words, without calling their `onDone`. */
 export function stopClips(): void {
   stopCurrent?.();
 }

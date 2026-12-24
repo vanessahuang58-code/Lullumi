@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals
 import { waitFor } from '@testing-library/react';
 
 import { getRecordings, hush, isSpeaking, narrateAs, prepareNarration, say } from './speech';
+import type { Clip } from './recorded';
 import { recordingsPending } from './recordedVoice';
 
 jest.mock('expo-speech', () => ({
@@ -9,6 +10,22 @@ jest.mock('expo-speech', () => ({
   stop: jest.fn(async () => {}),
   isSpeakingAsync: jest.fn(async () => false),
 }));
+
+/** Stands in for the browser's sound tools: a recording is the list of its clips. */
+const mockRecordingOf =
+  jest.fn<
+    (
+      clips: readonly Clip[],
+      folder: string,
+      volume: number,
+      signal: AbortSignal,
+    ) => Promise<unknown>
+  >();
+jest.mock('./stitch', () => ({
+  recordingOf: (...args: Parameters<typeof mockRecordingOf>) => mockRecordingOf(...args),
+}));
+const recorded = async (clips: readonly Clip[], folder: string) =>
+  clips.map((clip) => folder + clip.path).join(' ');
 
 const { speak } = jest.requireMock<{ speak: jest.Mock }>('expo-speech');
 
@@ -24,14 +41,17 @@ const play = jest.fn(async () => {});
 const originalFetch = globalThis.fetch;
 const originalAudio = globalThis.Audio;
 
-/** Resolves once the list of recordings is in and the first clip has started. */
-const started = (clip: string) =>
-  waitFor(() => expect(played.at(-1)).toBe(`/narration/${clip}.mp3`));
+/** Resolves once these clips play, as one recording. */
+const started = (...clips: string[]) =>
+  waitFor(() => expect(played.at(-1)).toBe(clips.map((clip) => `/narration/${clip}`).join(' ')));
 
 beforeEach(async () => {
   played.length = 0;
   play.mockReset().mockImplementation(async () => {});
   speak.mockClear();
+  mockRecordingOf.mockReset().mockImplementation(recorded);
+  URL.createObjectURL = (recording) => recording as unknown as string;
+  URL.revokeObjectURL = () => {};
   globalThis.fetch = jest.fn(async () => ({
     ok: true,
     json: async () => manifest,
@@ -59,19 +79,13 @@ afterEach(() => {
 const end = () => element?.onended?.(new Event('ended'));
 
 describe('say with recordings', () => {
-  it('plays the clips in order, then reports the end once', async () => {
+  it('plays the clips as one recording, then reports the end once', async () => {
     const onDone = jest.fn();
     say('Hello, Emma.', { onDone });
-    await started('day/a1');
     expect(await isSpeaking()).toBe(true);
-    end();
-    end();
-    expect(played.slice(-3)).toEqual([
-      '/narration/day/a1.mp3',
-      '/narration/day/names/emma.mp3',
-      '/narration/day/a2.mp3',
-    ]);
+    await started('day/a1', 'day/names/emma', 'day/a2');
     expect(onDone).not.toHaveBeenCalled();
+    end();
     end();
     expect(onDone.mock.calls).toEqual([['said']]);
     expect(speak).not.toHaveBeenCalled();
@@ -83,29 +97,38 @@ describe('say with recordings', () => {
     say('The end.');
     await started('night/b1');
     expect(element?.playbackRate).toBeLessThan(1);
-    expect(element?.volume).toBeLessThan(1);
+    expect(mockRecordingOf.mock.lastCall?.[2]).toBeLessThan(1);
   });
 
   it('ends as cut when other words come first, and plays no more of it', async () => {
     const onDone = jest.fn();
     say('Hello, Emma.', { onDone });
-    await started('day/a1');
+    await started('day/a1', 'day/names/emma', 'day/a2');
     say('zebra');
     expect(onDone.mock.calls).toEqual([['cut']]);
     end();
-    expect(played.at(-1)).toBe('/narration/day/a1.mp3');
+    expect(onDone).toHaveBeenCalledTimes(1);
     expect(speak).toHaveBeenCalledTimes(1);
   });
 
+  it('never starts a recording that was cut off while it loaded', async () => {
+    say('The end.');
+    hush();
+    await waitFor(() => expect(mockRecordingOf.mock.lastCall?.[3].aborted).toBe(true));
+    await Promise.resolve();
+    expect(played).toEqual([]);
+    expect(speak).not.toHaveBeenCalled();
+  });
+
   it('waits for a long recording, and only gives up on one that goes silent', async () => {
-    jest.useFakeTimers();
     const onDone = jest.fn();
+    jest.useFakeTimers();
     say('Hello, Emma.', { onDone });
-    // Two words get 11.4 s from the last clip that began.
-    element?.onplaying?.(new Event('playing'));
+    await jest.advanceTimersByTimeAsync(0);
+    // Two words get 11.4 s from when the recording last moved on.
+    element?.ontimeupdate?.(new Event('timeupdate'));
     jest.advanceTimersByTime(11_000);
-    end();
-    element?.onplaying?.(new Event('playing'));
+    element?.ontimeupdate?.(new Event('timeupdate'));
     jest.advanceTimersByTime(11_000);
     expect(onDone).not.toHaveBeenCalled();
     jest.advanceTimersByTime(500);
@@ -113,22 +136,18 @@ describe('say with recordings', () => {
     jest.useRealTimers();
   });
 
-  it('leaves the words to the device when a clip can’t play', async () => {
-    play.mockRejectedValueOnce(new Error('NotAllowed'));
+  it.each([
+    ['play', () => play.mockRejectedValueOnce(new Error('NotAllowed'))],
+    ['load', () => mockRecordingOf.mockRejectedValueOnce(new Error('offline'))],
+  ])('leaves the words to the device when the recordings can’t %s', async (_, fail) => {
+    fail();
     const onDone = jest.fn();
     say('The end.', { onDone });
     await waitFor(() => expect(speak).toHaveBeenCalledTimes(1));
+    expect(speak.mock.lastCall?.[0]).toBe('The end.');
     expect(onDone).not.toHaveBeenCalled();
     (speak.mock.lastCall?.[1] as { onDone: () => void }).onDone();
     expect(onDone.mock.calls).toEqual([['said']]);
-  });
-
-  it('leaves only the words still to say to the device when a later clip can’t play', async () => {
-    say('The end. Hello, Emma.');
-    play.mockRejectedValueOnce(new Error('offline'));
-    end();
-    await waitFor(() => expect(speak).toHaveBeenCalledTimes(1));
-    expect(speak.mock.lastCall?.[0]).toBe('Hello, Emma.');
   });
 
   it('uses the device for a name that was not recorded', () => {
