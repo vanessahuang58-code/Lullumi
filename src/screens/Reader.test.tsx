@@ -1,9 +1,11 @@
-import { DataProvider } from '@data-client/react';
+import { DataProvider, useController } from '@data-client/react';
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import * as Speech from 'expo-speech';
+import { useEffect } from 'react';
 
 import { nightOf, type ModeSettingsValues } from '@/modes/settings';
+import { saveReaderSettings, type ReaderSettingsValues } from '@/reader/settings';
 import { loadSaved, save } from '@/storage/device';
 import { ThemeRoot } from '@/theme/ThemeRoot';
 
@@ -27,12 +29,23 @@ jest.mock('expo-router', () => ({
 jest.mock('@/stories/library');
 const { mockLoad } = jest.requireMock<{ mockLoad: { fails: number } }>('@/stories/library');
 
+/** Saves settings as another page would while the book stays open. */
+let saveElsewhere: (changes: Partial<ReaderSettingsValues>) => Promise<unknown>;
+function Elsewhere() {
+  const ctrl = useController();
+  useEffect(() => {
+    saveElsewhere = (changes) => ctrl.fetch(saveReaderSettings, changes);
+  }, [ctrl]);
+  return null;
+}
+
 function renderReader(book?: string) {
   mockParams.book = book;
   render(
     <DataProvider>
       <ThemeRoot>
         <Reader />
+        <Elsewhere />
       </ThemeRoot>
     </DataProvider>,
   );
@@ -154,13 +167,22 @@ describe('Reader', () => {
     );
   });
 
-  it('asks for the name only once: a saved child stars in the next book', async () => {
-    save('reader-settings', { name: 'Mia', grade: '1', wordHelp: false });
+  it('keeps what a grown-up changed elsewhere while the book was on its cover', async () => {
+    save('reader-settings', { name: 'Mia', grade: '1', wordHelp: true });
     renderReader('collected-clouds');
-    expect(await screen.findByText(/Starring Mia · 1st grade/)).toBeTruthy();
-    expect(screen.queryByPlaceholderText("Child's name")).toBeNull();
-    fireEvent.click(screen.getByRole('button', { name: 'Change' }));
-    expect(screen.getByPlaceholderText("Child's name")).toBeTruthy();
+    const open = await screen.findByRole('button', { name: /Open the book/ });
+    fireEvent.click(screen.getByText('Sometimes'));
+    await act(async () => {
+      await saveElsewhere({ grade: '2', wordHelp: false });
+    });
+    fireEvent.click(open);
+    await screen.findByRole('button', { name: 'Next page' });
+    expect(loadSaved('reader-settings')).toMatchObject({
+      name: 'Mia',
+      grade: '2',
+      wordHelp: false,
+      readAloud: 'some',
+    });
   });
 
   it('never takes a child’s real name away', async () => {

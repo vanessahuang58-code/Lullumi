@@ -145,11 +145,12 @@ function BookFlow({
   const nightKey = useClock(nightOf);
   const tonight = useSuspense(getTonight, { night: nightKey });
   const treasure = useSuspense(getTreasure);
-  const [hero, setHero] = useState<ReaderSettingsValues>(() => {
-    // Only the settings themselves are saved, not the entity's id.
-    const { id: _id, ...values } = settings;
-    return values;
-  });
+  /**
+   * What the cover changed and has not saved yet. Only this is saved, so a book
+   * left open under the grown-ups page doesn't undo what was changed there.
+   */
+  const [changes, setChanges] = useState<Partial<ReaderSettingsValues>>({});
+  const hero = { ...settings, ...changes };
   const [place, setPlace] = useState<Place>({ at: 'cover' });
   const [progress, setProgress] = useState<Progress>({ picks: [], keptGoing: false });
   /** Steps whose page the child has read aloud (or skipped), so they turn freely now. */
@@ -185,7 +186,9 @@ function BookFlow({
 
   /** Opens the book as `heroName`, the name box's text with any blocked words out. */
   function open(heroName: string, from: number, picks: readonly number[]) {
-    void ctrl.fetch(saveReaderSettings, { ...hero, name: heroName.trim() });
+    const named = { ...changes, name: heroName.trim() };
+    setChanges(named);
+    void ctrl.fetch(saveReaderSettings, named).then(() => setChanges({}));
     setProgress({
       picks: withStoryPicks(story, questions, picks),
       keptGoing: restAt >= 0 && from > restAt,
@@ -252,7 +255,7 @@ function BookFlow({
       <Cover
         book={book}
         hero={hero}
-        onHeroChange={setHero}
+        onHeroChange={(more) => setChanges({ ...changes, ...more })}
         known={settings.name !== ''}
         resumeAt={resumeAt}
         night={night}
@@ -654,7 +657,7 @@ function Cover({
 }: {
   readonly book: Book;
   readonly hero: ReaderSettingsValues;
-  readonly onHeroChange: (hero: ReaderSettingsValues) => void;
+  readonly onHeroChange: (changes: Partial<ReaderSettingsValues>) => void;
   /** Setup or an earlier book already saved the child's name, so the cover doesn't ask again. */
   readonly known: boolean;
   /** The step a bookmark saved, or 0 for none. */
@@ -669,7 +672,7 @@ function Cover({
   const ready = hero.name.trim().length > 0;
   const kindWords = useKindWords({
     text: hero.name,
-    onText: (name) => onHeroChange({ ...hero, name }),
+    onText: (name) => onHeroChange({ name }),
     place: 'name',
     listen: true,
   });
@@ -736,7 +739,6 @@ function Cover({
               value={hero.grade}
               onChange={(grade) =>
                 onHeroChange({
-                  ...hero,
                   grade,
                   words: stretchAvailable(grade, hero.words) ? hero.words : 'right',
                 })
@@ -750,7 +752,7 @@ function Cover({
                 disabled: !stretchAvailable(hero.grade, words),
               }))}
               value={hero.words}
-              onChange={(words) => onHeroChange({ ...hero, words })}
+              onChange={(words) => onHeroChange({ words })}
             />
           </>
         ) : (

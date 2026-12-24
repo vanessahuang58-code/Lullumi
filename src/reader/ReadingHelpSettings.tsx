@@ -39,7 +39,7 @@ export function ReadingHelpSettings({
   onChange,
 }: {
   readonly settings: ReaderSettingsValues;
-  readonly onChange: (settings: ReaderSettingsValues) => void;
+  readonly onChange: (changes: Partial<ReaderSettingsValues>) => void;
 }) {
   const readAloudOn = settings.readAloud !== 'off';
   return (
@@ -58,19 +58,19 @@ export function ReadingHelpSettings({
         <SettingSwitch
           label="👆 Tap a word to hear it and learn it"
           checked={settings.wordHelp}
-          onChange={(wordHelp) => onChange({ ...settings, wordHelp })}
+          onChange={(wordHelp) => onChange({ wordHelp })}
         />
         <SettingSwitch
           label="┈ Dotted line under new words"
           checked={settings.markNewWords}
           disabled={!settings.wordHelp}
-          onChange={(markNewWords) => onChange({ ...settings, markNewWords })}
+          onChange={(markNewWords) => onChange({ markNewWords })}
         />
         <Choices
           label="🎤 Read the page aloud before turning it"
           options={readAloudOften.map((value) => ({ value, text: oftenText[value] }))}
           value={settings.readAloud}
-          onChange={(readAloud) => onChange({ ...settings, readAloud })}
+          onChange={(readAloud) => onChange({ readAloud })}
         />
         {/* These only matter once read-aloud turns are on. */}
         <Choices
@@ -78,20 +78,20 @@ export function ReadingHelpSettings({
           options={readAloudWhat.map((value) => ({ value, text: whatText[value] }))}
           value={settings.readAloudWhat}
           disabled={!readAloudOn}
-          onChange={(value) => onChange({ ...settings, readAloudWhat: value })}
+          onChange={(value) => onChange({ readAloudWhat: value })}
         />
         <Choices
           label="What counts as a pass"
           options={passLevels.map((value) => ({ value, text: passText[value] }))}
           value={settings.passLevel}
           disabled={!readAloudOn}
-          onChange={(passLevel) => onChange({ ...settings, passLevel })}
+          onChange={(passLevel) => onChange({ passLevel })}
         />
         <SettingSwitch
           label="🌙 Also at bedtime"
           checked={settings.readAloudAtBedtime}
           disabled={!readAloudOn}
-          onChange={(readAloudAtBedtime) => onChange({ ...settings, readAloudAtBedtime })}
+          onChange={(readAloudAtBedtime) => onChange({ readAloudAtBedtime })}
         />
       </Stack>
     </Card>

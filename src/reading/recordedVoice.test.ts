@@ -137,3 +137,41 @@ describe('say with recordings', () => {
     expect(speak).toHaveBeenCalledTimes(1);
   });
 });
+
+describe('getRecordings', () => {
+  const respond = globalThis.fetch;
+  afterEach(() => {
+    globalThis.fetch = respond;
+    jest.dontMock('expo-constants');
+  });
+
+  /** Where a preview finds the recordings when its own list gives `own`. */
+  async function foundFrom(own: () => Promise<unknown>) {
+    const fetched = jest.fn(async (url: string) =>
+      url.includes('/pr-preview/') ? own() : { ok: true, json: async () => manifest },
+    );
+    let folder = '';
+    await jest.isolateModulesAsync(async () => {
+      jest.doMock('expo-constants', () => ({
+        __esModule: true,
+        default: { expoConfig: { experiments: { baseUrl: '/Site/pr-preview/pr-1' } } },
+      }));
+      const preview = jest.requireActual<typeof import('./recordedVoice')>('./recordedVoice');
+      globalThis.fetch = fetched as unknown as typeof fetch;
+      folder = (await preview.getRecordings()).folder;
+    });
+    return folder;
+  }
+
+  it.each([
+    ['has none', async () => ({ ok: false })],
+    ['can’t be reached', async () => Promise.reject(new Error('offline'))],
+  ])('plays the live site’s when a preview %s', async (_, own) => {
+    expect(await foundFrom(own)).toBe('/Site/narration/');
+  });
+
+  it('plays a preview’s own when it has them', async () => {
+    const own = async () => ({ ok: true, json: async () => manifest });
+    expect(await foundFrom(own)).toBe('/Site/pr-preview/pr-1/narration/');
+  });
+});
