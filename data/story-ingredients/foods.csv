@@ -1,0 +1,313 @@
+food,group
+pancakes,Breakfast
+waffles,Breakfast
+crepes,Breakfast
+French toast,Breakfast
+porridge,Breakfast
+oatmeal with berries,Breakfast
+congee,Breakfast
+dosa,Breakfast
+idli,Breakfast
+paratha,Breakfast
+chapati,Breakfast
+roti,Breakfast
+arepas,Breakfast
+huevos rancheros,Breakfast
+tortilla española,Breakfast
+shakshuka,Breakfast
+bagel,Breakfast
+croissant,Breakfast
+pain au chocolat,Breakfast
+muesli,Breakfast
+granola,Breakfast
+yogurt and honey,Breakfast
+scrambled eggs,Breakfast
+boiled egg and soldiers,Breakfast
+toast and jam,Breakfast
+miso soup breakfast,Breakfast
+natto,Breakfast
+rice and fish breakfast,Breakfast
+baozi,Breakfast
+youtiao,Breakfast
+menemen,Breakfast
+simit,Breakfast
+ful medames,Breakfast
+injera with eggs,Breakfast
+mandazi,Breakfast
+dutch baby,Breakfast
+crumpets,Breakfast
+scones,Breakfast
+cheese toast,Breakfast
+avocado toast,Breakfast
+smoothie bowl,Breakfast
+fruit salad,Breakfast
+banana bread,Breakfast
+pizza,Lunch and dinner
+pasta,Lunch and dinner
+spaghetti,Lunch and dinner
+lasagna,Lunch and dinner
+mac and cheese,Lunch and dinner
+ramen,Lunch and dinner
+udon,Lunch and dinner
+pho,Lunch and dinner
+pad thai,Lunch and dinner
+fried rice,Lunch and dinner
+dumplings,Lunch and dinner
+sushi rolls,Lunch and dinner
+onigiri,Lunch and dinner
+bento,Lunch and dinner
+bibimbap,Lunch and dinner
+kimbap,Lunch and dinner
+tacos,Lunch and dinner
+burritos,Lunch and dinner
+quesadillas,Lunch and dinner
+tamales,Lunch and dinner
+enchiladas,Lunch and dinner
+empanadas,Lunch and dinner
+pupusas,Lunch and dinner
+feijoada,Lunch and dinner
+paella,Lunch and dinner
+couscous,Lunch and dinner
+tagine,Lunch and dinner
+jollof rice,Lunch and dinner
+fufu and soup,Lunch and dinner
+bunny chow,Lunch and dinner
+biryani,Lunch and dinner
+dal and rice,Lunch and dinner
+butter chicken,Lunch and dinner
+samosas,Lunch and dinner
+falafel,Lunch and dinner
+hummus and pita,Lunch and dinner
+shawarma,Lunch and dinner
+kebabs,Lunch and dinner
+gyros,Lunch and dinner
+moussaka,Lunch and dinner
+pierogi,Lunch and dinner
+borscht,Lunch and dinner
+goulash,Lunch and dinner
+schnitzel,Lunch and dinner
+fish and chips,Lunch and dinner
+shepherd's pie,Lunch and dinner
+meatballs,Lunch and dinner
+stew,Lunch and dinner
+chili,Lunch and dinner
+soup,Lunch and dinner
+chicken noodle soup,Lunch and dinner
+tomato soup,Lunch and dinner
+pumpkin soup,Lunch and dinner
+grilled cheese,Lunch and dinner
+sandwiches,Lunch and dinner
+burgers,Lunch and dinner
+hot dogs,Lunch and dinner
+corn on the cob,Lunch and dinner
+baked potato,Lunch and dinner
+mashed potatoes,Lunch and dinner
+salad,Lunch and dinner
+veggie stir-fry,Lunch and dinner
+curry,Lunch and dinner
+satay,Lunch and dinner
+laksa,Lunch and dinner
+nasi lemak,Lunch and dinner
+adobo,Lunch and dinner
+pancit,Lunch and dinner
+lumpia,Lunch and dinner
+poke bowl,Lunch and dinner
+loco moco,Lunch and dinner
+poutine,Lunch and dinner
+jambalaya,Lunch and dinner
+gumbo,Lunch and dinner
+cornbread,Lunch and dinner
+mac salad,Lunch and dinner
+risotto,Lunch and dinner
+gnocchi,Lunch and dinner
+ravioli,Lunch and dinner
+polenta,Lunch and dinner
+quiche,Lunch and dinner
+ratatouille,Lunch and dinner
+crepes salées,Lunch and dinner
+fondue,Lunch and dinner
+raclette,Lunch and dinner
+smørrebrød,Lunch and dinner
+Swedish meatballs,Lunch and dinner
+plov,Lunch and dinner
+khachapuri,Lunch and dinner
+dolma,Lunch and dinner
+koshari,Lunch and dinner
+injera and stew,Lunch and dinner
+bobotie,Lunch and dinner
+chakalaka,Lunch and dinner
+ice cream,Treats and sweets
+gelato,Treats and sweets
+cupcakes,Treats and sweets
+birthday cake,Treats and sweets
+chocolate cake,Treats and sweets
+carrot cake,Treats and sweets
+cookies,Treats and sweets
+chocolate chip cookies,Treats and sweets
+gingerbread,Treats and sweets
+brownies,Treats and sweets
+muffins,Treats and sweets
+donuts,Treats and sweets
+churros,Treats and sweets
+cinnamon buns,Treats and sweets
+apple pie,Treats and sweets
+pumpkin pie,Treats and sweets
+cherry pie,Treats and sweets
+lemon tart,Treats and sweets
+macarons,Treats and sweets
+éclairs,Treats and sweets
+cream puffs,Treats and sweets
+mochi,Treats and sweets
+dorayaki,Treats and sweets
+taiyaki,Treats and sweets
+mooncakes,Treats and sweets
+egg tarts,Treats and sweets
+bubble tea,Treats and sweets
+halo-halo,Treats and sweets
+mango sticky rice,Treats and sweets
+baklava,Treats and sweets
+Turkish delight,Treats and sweets
+kunafa,Treats and sweets
+gulab jamun,Treats and sweets
+ladoos,Treats and sweets
+jalebi,Treats and sweets
+kheer,Treats and sweets
+rice pudding,Treats and sweets
+flan,Treats and sweets
+tres leches cake,Treats and sweets
+brigadeiros,Treats and sweets
+alfajores,Treats and sweets
+pastel de nata,Treats and sweets
+tiramisu,Treats and sweets
+cannoli,Treats and sweets
+panettone,Treats and sweets
+stollen,Treats and sweets
+Black Forest cake,Treats and sweets
+Pavlova,Treats and sweets
+lamingtons,Treats and sweets
+Anzac biscuits,Treats and sweets
+fairy bread,Treats and sweets
+scones with jam,Treats and sweets
+shortbread,Treats and sweets
+sticky toffee pudding,Treats and sweets
+trifle,Treats and sweets
+jelly,Treats and sweets
+popsicles,Treats and sweets
+shave ice,Treats and sweets
+snow cones,Treats and sweets
+cotton candy,Treats and sweets
+candy apples,Treats and sweets
+caramel corn,Treats and sweets
+popcorn,Treats and sweets
+s'mores,Treats and sweets
+marshmallows,Treats and sweets
+hot chocolate,Treats and sweets
+lemonade,Treats and sweets
+fruit punch,Treats and sweets
+milkshake,Treats and sweets
+smoothie,Treats and sweets
+sorbet,Treats and sweets
+frozen yogurt,Treats and sweets
+rugelach,Treats and sweets
+sufganiyot,Treats and sweets
+hamantaschen,Treats and sweets
+challah,Treats and sweets
+king cake,Treats and sweets
+beignets,Treats and sweets
+pan dulce,Treats and sweets
+conchas,Treats and sweets
+sopapillas,Treats and sweets
+stroopwafels,Treats and sweets
+speculaas,Treats and sweets
+oliebollen,Treats and sweets
+poffertjes,Treats and sweets
+pancakes with maple syrup,Treats and sweets
+maple taffy on snow,Treats and sweets
+butter tarts,Treats and sweets
+Nanaimo bars,Treats and sweets
+koeksisters,Treats and sweets
+malva pudding,Treats and sweets
+puff-puff,Treats and sweets
+chin chin,Treats and sweets
+halva,Treats and sweets
+apple,Fruits and vegetables
+banana,Fruits and vegetables
+orange,Fruits and vegetables
+grapes,Fruits and vegetables
+strawberry,Fruits and vegetables
+blueberry,Fruits and vegetables
+raspberry,Fruits and vegetables
+blackberry,Fruits and vegetables
+cherry,Fruits and vegetables
+peach,Fruits and vegetables
+plum,Fruits and vegetables
+pear,Fruits and vegetables
+kiwi,Fruits and vegetables
+mango,Fruits and vegetables
+papaya,Fruits and vegetables
+pineapple,Fruits and vegetables
+coconut,Fruits and vegetables
+watermelon,Fruits and vegetables
+melon,Fruits and vegetables
+lemon,Fruits and vegetables
+lime,Fruits and vegetables
+grapefruit,Fruits and vegetables
+pomegranate,Fruits and vegetables
+fig,Fruits and vegetables
+date,Fruits and vegetables
+apricot,Fruits and vegetables
+dragon fruit,Fruits and vegetables
+lychee,Fruits and vegetables
+rambutan,Fruits and vegetables
+starfruit,Fruits and vegetables
+passion fruit,Fruits and vegetables
+guava,Fruits and vegetables
+durian,Fruits and vegetables
+jackfruit,Fruits and vegetables
+persimmon,Fruits and vegetables
+quince,Fruits and vegetables
+gooseberry,Fruits and vegetables
+cranberry,Fruits and vegetables
+avocado,Fruits and vegetables
+tomato,Fruits and vegetables
+carrot,Fruits and vegetables
+potato,Fruits and vegetables
+sweet potato,Fruits and vegetables
+pumpkin,Fruits and vegetables
+squash,Fruits and vegetables
+zucchini,Fruits and vegetables
+cucumber,Fruits and vegetables
+pepper,Fruits and vegetables
+broccoli,Fruits and vegetables
+cauliflower,Fruits and vegetables
+cabbage,Fruits and vegetables
+lettuce,Fruits and vegetables
+spinach,Fruits and vegetables
+kale,Fruits and vegetables
+peas,Fruits and vegetables
+green beans,Fruits and vegetables
+corn,Fruits and vegetables
+onion,Fruits and vegetables
+garlic,Fruits and vegetables
+mushroom,Fruits and vegetables
+beet,Fruits and vegetables
+radish,Fruits and vegetables
+turnip,Fruits and vegetables
+parsnip,Fruits and vegetables
+celery,Fruits and vegetables
+asparagus,Fruits and vegetables
+artichoke,Fruits and vegetables
+eggplant,Fruits and vegetables
+okra,Fruits and vegetables
+bok choy,Fruits and vegetables
+daikon,Fruits and vegetables
+taro,Fruits and vegetables
+cassava,Fruits and vegetables
+yam,Fruits and vegetables
+plantain,Fruits and vegetables
+lotus root,Fruits and vegetables
+bamboo shoots,Fruits and vegetables
+bean sprouts,Fruits and vegetables
+edamame,Fruits and vegetables
+chickpeas,Fruits and vegetables
+lentils,Fruits and vegetables

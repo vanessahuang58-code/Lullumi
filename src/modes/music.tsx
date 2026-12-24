@@ -7,15 +7,13 @@ import { useHydrated } from '@/ui/useHydrated';
 
 import type { TimeOfDay } from './time';
 
-/** How loud each tune plays under the story: soft, so the narrator stays clear. */
-const volume: Readonly<Record<TimeOfDay, number>> = { day: 0.3, night: 0.22 };
-
 /** The tune playing now, if music is on. */
 const Playing = createContext<AudioPlayer | undefined>(undefined);
 
 /**
  * Background music for the time of day: a slow music-box lullaby at night, a
- * bouncy tune by day. Both are Lullumi's own, made by `scripts/music.py`.
+ * bouncy tune by day. Both are Lullumi's own, made by `scripts/music.py`, which
+ * records them far quieter than the narrator: iPhones ignore a volume set here.
  * Players start only once the page runs: the web's pre-render has no sound.
  */
 export function BackgroundMusic({
@@ -53,7 +51,7 @@ function Tune({
 
   useEffect(() => {
     other.pause();
-    play(player, volume[mode]);
+    play(player);
     tell(player);
     // Browsers only start sound after a tap or a key, so try again on the first one.
     const start = () => player.play();
@@ -71,10 +69,9 @@ function Tune({
   return null;
 }
 
-/** Plays a tune round and round, at a volume. */
-function play(player: AudioPlayer, level: number): void {
+/** Plays a tune round and round. */
+function play(player: AudioPlayer): void {
   player.loop = true;
-  player.volume = level;
   player.play();
 }
 

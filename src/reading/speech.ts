@@ -1,20 +1,56 @@
 import * as Speech from 'expo-speech';
 
+import {
+  clipsPlaying,
+  playClips,
+  recordingsFor,
+  recordingsPending,
+  stopClips,
+} from './recordedVoice';
 import { tokens } from './words';
 
+export { getRecordings, narrateAs, prepareNarration } from './recordedVoice';
+
 /**
- * Says words out loud with the device's own voice: free, and nothing leaves
- * the device. `slow` stretches each sound, for sounding a word out.
+ * Says words out loud: with Lullumi's recorded storyteller when the words
+ * were recorded (see `recorded.ts`), else with the device's own voice. Both
+ * are free, and nothing leaves the device. `slow` stretches each sound, for
+ * sounding a word out, and always uses the device's voice.
  */
 export function say(text: string, { slow = false, onDone }: SayOptions = {}): void {
   hush();
-  Speech.speak(text, {
-    language: 'en-US',
-    rate: slow ? 0.5 : 0.85,
-    pitch: 1.05,
-    ...(onDone && endOnce(onDone, text, slow)),
-  });
+  const turn = ++sayings;
+  const ends = onDone && endOnce(onDone, text, slow);
+  const speak = () => {
+    // Other words, or a hush, came while the recordings were still on their way.
+    if (turn !== sayings) return;
+    const withDevice = () =>
+      Speech.speak(text, {
+        language: 'en-US',
+        rate: slow ? 0.5 : 0.85,
+        pitch: 1.05,
+        onDone: ends?.onDone,
+        onError: ends?.onError,
+        onStopped: ends?.onStopped,
+      });
+    const clips = slow ? undefined : recordingsFor(text);
+    if (clips === undefined) withDevice();
+    else {
+      // A recording that can't be fetched or played leaves the words to the device.
+      playClips(clips, {
+        onDone: ends?.onDone,
+        onError: withDevice,
+        onTalking: ends?.stillTalking,
+      });
+    }
+  };
+  const pending = slow ? undefined : recordingsPending();
+  if (pending === undefined) speak();
+  else void pending.then(speak);
 }
+
+/** Counts `say` and `hush` calls, so words still waiting to start know when they are stale. */
+let sayings = 0;
 
 /** How long a word takes at most, and the slack on top, before a silent voice counts as done. */
 const wordMs = 700;
@@ -50,8 +86,19 @@ function endOnce(onDone: (how: SayEnd) => void, text: string, slow: boolean) {
   };
   const cut = () => end('cut');
   cutCurrent = cut;
-  const silent = setTimeout(() => end('said'), sayingMs(text, slow));
-  return { onDone: () => end('said'), onError: () => end('said'), onStopped: cut };
+  const silentAfter = () => setTimeout(() => end('said'), sayingMs(text, slow));
+  let silent = silentAfter();
+  return {
+    onDone: () => end('said'),
+    onError: () => end('said'),
+    onStopped: cut,
+    /** Starts the wait over: a recording that plays on shows the voice is not silent. */
+    stillTalking: () => {
+      if (ended) return;
+      clearTimeout(silent);
+      silent = silentAfter();
+    },
+  };
 }
 
 /** How the words ended: said to the end, or cut off by `hush` or other words. */
@@ -65,12 +112,15 @@ export interface SayOptions {
 
 /** Whether the voice is saying something now; false if the device can't tell. */
 export function isSpeaking(): Promise<boolean> {
+  if (clipsPlaying()) return Promise.resolve(true);
   return Speech.isSpeakingAsync().catch(() => false);
 }
 
 /** Stops the voice mid-word. */
 export function hush(): void {
   const cut = cutCurrent;
+  sayings += 1;
+  stopClips();
   void Speech.stop();
   // After the stop, so words the cut-off caller says next are not stopped too.
   cut?.();

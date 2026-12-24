@@ -1,6 +1,7 @@
-import { a11yState, Button, Heading, Inline, Stack, Text } from '@reactive/silk-native';
+import { Button, Heading, Inline, Stack, Text } from '@reactive/silk-native';
 import { Link, Stack as Screen, useLocalSearchParams, useRouter } from 'expo-router';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { Suspense } from 'react';
+import { StyleSheet } from 'react-native';
 
 import { useTimeOfDay } from '@/modes/useMode';
 import {
@@ -13,7 +14,10 @@ import {
   stories,
   type Mood,
 } from '@/stories/catalog';
+import { MadeShelf } from '@/stories/MadeShelf';
+import { ShelfRow, storyCount } from '@/stories/ShelfRow';
 import { StoryCard } from '@/stories/StoryCard';
+import { ChoiceChips } from '@/ui/ChoiceChips';
 import { Page } from '@/ui/Page';
 import { useHydrated } from '@/ui/useHydrated';
 
@@ -59,29 +63,19 @@ export function Library() {
           </Link>
         </Inline>
 
-        <Inline
-          gap="2"
-          wrap="wrap"
-          accessibilityRole="radiogroup"
-          accessibilityLabel="Kind of story"
-        >
-          {shelves.map(({ value, label }) => {
-            const selected = value === shelf;
-            return (
-              <Button
-                key={value}
-                tone="accent"
-                variant={selected ? 'solid' : 'soft'}
-                size="sm"
-                accessibilityRole="radio"
-                {...a11yState({ checked: selected })}
-                onPress={() => router.setParams({ mood: value === fallback ? undefined : value })}
-              >
-                {label}
-              </Button>
-            );
-          })}
-        </Inline>
+        <ChoiceChips
+          label="Kind of story"
+          options={shelves.map(({ value, label }) => ({ value, text: label }))}
+          value={shelf}
+          onChange={(value) => router.setParams({ mood: value === fallback ? undefined : value })}
+        />
+
+        {/* Saved stories are only known once the page is running. */}
+        {hydrated ? (
+          <Suspense fallback={null}>
+            <MadeShelf mood={shelf === 'all' ? undefined : shelf} />
+          </Suspense>
+        ) : null}
 
         <Text role="bodySm" tone="secondary">
           {storyCount(shown.length)}
@@ -91,23 +85,11 @@ export function Library() {
           const row = shown.filter((story) => shelfOf(story) === name);
           if (row.length === 0) return null;
           return (
-            <Stack key={name} gap="3">
-              <Heading level="2" size="sm">
-                {shelfNames[name]}
-              </Heading>
-              <ScrollView
-                horizontal
-                showsHorizontalScrollIndicator={false}
-                contentContainerStyle={styles.row}
-                accessibilityLabel={`${shelfNames[name]}, ${storyCount(row.length)}`}
-              >
-                {row.map((story) => (
-                  <View key={story.id} style={styles.book}>
-                    <StoryCard story={story} />
-                  </View>
-                ))}
-              </ScrollView>
-            </Stack>
+            <ShelfRow key={name} name={shelfNames[name]} count={row.length}>
+              {row.map((story) => (
+                <StoryCard key={story.id} story={story} />
+              ))}
+            </ShelfRow>
           );
         })}
       </Stack>
@@ -115,13 +97,4 @@ export function Library() {
   );
 }
 
-const styles = StyleSheet.create({
-  shrink: { flexShrink: 1 },
-  row: { gap: 16, paddingBottom: 4 },
-  book: { width: 150 },
-});
-
-/** "1 story" or "12 stories". */
-export function storyCount(count: number): string {
-  return count === 1 ? '1 story' : `${count} stories`;
-}
+const styles = StyleSheet.create({ shrink: { flexShrink: 1 } });

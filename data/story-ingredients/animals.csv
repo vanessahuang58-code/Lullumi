@@ -1,0 +1,1042 @@
+animal,group
+dog,Pets and farm
+puppy,Pets and farm
+cat,Pets and farm
+kitten,Pets and farm
+rabbit,Pets and farm
+guinea pig,Pets and farm
+hamster,Pets and farm
+gerbil,Pets and farm
+mouse,Pets and farm
+rat,Pets and farm
+ferret,Pets and farm
+chinchilla,Pets and farm
+hedgehog,Pets and farm
+budgie,Pets and farm
+canary,Pets and farm
+cockatiel,Pets and farm
+goldfish,Pets and farm
+betta fish,Pets and farm
+turtle,Pets and farm
+tortoise,Pets and farm
+bearded dragon,Pets and farm
+leopard gecko,Pets and farm
+corn snake,Pets and farm
+hermit crab,Pets and farm
+horse,Pets and farm
+pony,Pets and farm
+donkey,Pets and farm
+mule,Pets and farm
+cow,Pets and farm
+calf,Pets and farm
+bull,Pets and farm
+ox,Pets and farm
+water buffalo,Pets and farm
+yak,Pets and farm
+sheep,Pets and farm
+lamb,Pets and farm
+goat,Pets and farm
+kid goat,Pets and farm
+pig,Pets and farm
+piglet,Pets and farm
+chicken,Pets and farm
+hen,Pets and farm
+rooster,Pets and farm
+chick,Pets and farm
+duck,Pets and farm
+duckling,Pets and farm
+goose,Pets and farm
+gosling,Pets and farm
+turkey,Pets and farm
+quail,Pets and farm
+pigeon,Pets and farm
+dove,Pets and farm
+llama,Pets and farm
+alpaca,Pets and farm
+camel,Pets and farm
+dromedary,Pets and farm
+reindeer,Pets and farm
+honeybee,Pets and farm
+silkworm,Pets and farm
+koi,Pets and farm
+guineafowl,Pets and farm
+peacock,Pets and farm
+emu,Pets and farm
+red fox,Forest and woodland
+gray wolf,Forest and woodland
+black bear,Forest and woodland
+brown bear,Forest and woodland
+grizzly bear,Forest and woodland
+moose,Forest and woodland
+elk,Forest and woodland
+white-tailed deer,Forest and woodland
+fawn,Forest and woodland
+raccoon,Forest and woodland
+skunk,Forest and woodland
+opossum,Forest and woodland
+porcupine,Forest and woodland
+beaver,Forest and woodland
+chipmunk,Forest and woodland
+red squirrel,Forest and woodland
+gray squirrel,Forest and woodland
+flying squirrel,Forest and woodland
+badger,Forest and woodland
+wolverine,Forest and woodland
+lynx,Forest and woodland
+bobcat,Forest and woodland
+cougar,Forest and woodland
+pine marten,Forest and woodland
+fisher,Forest and woodland
+weasel,Forest and woodland
+stoat,Forest and woodland
+ermine,Forest and woodland
+mole,Forest and woodland
+shrew,Forest and woodland
+vole,Forest and woodland
+dormouse,Forest and woodland
+woodchuck,Forest and woodland
+groundhog,Forest and woodland
+wild boar,Forest and woodland
+owl,Forest and woodland
+barn owl,Forest and woodland
+great horned owl,Forest and woodland
+snowy owl,Forest and woodland
+woodpecker,Forest and woodland
+blue jay,Forest and woodland
+cardinal,Forest and woodland
+robin,Forest and woodland
+sparrow,Forest and woodland
+wren,Forest and woodland
+chickadee,Forest and woodland
+nuthatch,Forest and woodland
+crow,Forest and woodland
+raven,Forest and woodland
+magpie,Forest and woodland
+hawk,Forest and woodland
+red-tailed hawk,Forest and woodland
+wild turkey,Forest and woodland
+salamander,Forest and woodland
+newt,Forest and woodland
+tree frog,Forest and woodland
+toad,Forest and woodland
+garter snake,Forest and woodland
+box turtle,Forest and woodland
+firefly,Forest and woodland
+ladybug,Forest and woodland
+stag beetle,Forest and woodland
+millipede,Forest and woodland
+centipede,Forest and woodland
+slug,Forest and woodland
+snail,Forest and woodland
+earthworm,Forest and woodland
+moth,Forest and woodland
+luna moth,Forest and woodland
+walking stick,Forest and woodland
+cricket,Forest and woodland
+grasshopper,Forest and woodland
+deer mouse,Forest and woodland
+pika,Forest and woodland
+marmot,Forest and woodland
+red panda,Forest and woodland
+raccoon dog,Forest and woodland
+sika deer,Forest and woodland
+muntjac,Forest and woodland
+capercaillie,Forest and woodland
+pheasant,Forest and woodland
+grouse,Forest and woodland
+nightingale,Forest and woodland
+cuckoo,Forest and woodland
+tawny owl,Forest and woodland
+badger cub,Forest and woodland
+jaguar,Jungle and rainforest
+ocelot,Jungle and rainforest
+margay,Jungle and rainforest
+tiger,Jungle and rainforest
+leopard,Jungle and rainforest
+black panther,Jungle and rainforest
+clouded leopard,Jungle and rainforest
+gorilla,Jungle and rainforest
+chimpanzee,Jungle and rainforest
+bonobo,Jungle and rainforest
+orangutan,Jungle and rainforest
+gibbon,Jungle and rainforest
+howler monkey,Jungle and rainforest
+spider monkey,Jungle and rainforest
+capuchin monkey,Jungle and rainforest
+squirrel monkey,Jungle and rainforest
+tamarin,Jungle and rainforest
+marmoset,Jungle and rainforest
+sloth,Jungle and rainforest
+three-toed sloth,Jungle and rainforest
+anteater,Jungle and rainforest
+tamandua,Jungle and rainforest
+tapir,Jungle and rainforest
+okapi,Jungle and rainforest
+capybara,Jungle and rainforest
+agouti,Jungle and rainforest
+paca,Jungle and rainforest
+kinkajou,Jungle and rainforest
+coati,Jungle and rainforest
+toucan,Jungle and rainforest
+macaw,Jungle and rainforest
+scarlet macaw,Jungle and rainforest
+parrot,Jungle and rainforest
+cockatoo,Jungle and rainforest
+hornbill,Jungle and rainforest
+quetzal,Jungle and rainforest
+bird of paradise,Jungle and rainforest
+hummingbird,Jungle and rainforest
+harpy eagle,Jungle and rainforest
+poison dart frog,Jungle and rainforest
+glass frog,Jungle and rainforest
+red-eyed tree frog,Jungle and rainforest
+boa constrictor,Jungle and rainforest
+anaconda,Jungle and rainforest
+green tree python,Jungle and rainforest
+chameleon,Jungle and rainforest
+gecko,Jungle and rainforest
+basilisk lizard,Jungle and rainforest
+iguana,Jungle and rainforest
+caiman,Jungle and rainforest
+leafcutter ant,Jungle and rainforest
+army ant,Jungle and rainforest
+morpho butterfly,Jungle and rainforest
+atlas moth,Jungle and rainforest
+tarantula,Jungle and rainforest
+stick insect,Jungle and rainforest
+leaf insect,Jungle and rainforest
+orchid mantis,Jungle and rainforest
+pangolin,Jungle and rainforest
+binturong,Jungle and rainforest
+slow loris,Jungle and rainforest
+tarsier,Jungle and rainforest
+aye-aye,Jungle and rainforest
+sun bear,Jungle and rainforest
+Malayan tiger,Jungle and rainforest
+mouse deer,Jungle and rainforest
+flying fox bat,Jungle and rainforest
+fruit bat,Jungle and rainforest
+cassowary,Jungle and rainforest
+hoatzin,Jungle and rainforest
+potoo,Jungle and rainforest
+sunbittern,Jungle and rainforest
+manakin,Jungle and rainforest
+cotinga,Jungle and rainforest
+emerald tree boa,Jungle and rainforest
+Goliath beetle,Jungle and rainforest
+hercules beetle,Jungle and rainforest
+rhinoceros beetle,Jungle and rainforest
+bushbaby,Jungle and rainforest
+mandrill,Jungle and rainforest
+colobus monkey,Jungle and rainforest
+proboscis monkey,Jungle and rainforest
+douc langur,Jungle and rainforest
+Sumatran rhino,Jungle and rainforest
+Javan rhino,Jungle and rainforest
+lion,Savanna and grassland
+lioness,Savanna and grassland
+lion cub,Savanna and grassland
+cheetah,Savanna and grassland
+African elephant,Savanna and grassland
+giraffe,Savanna and grassland
+zebra,Savanna and grassland
+plains zebra,Savanna and grassland
+Grevy's zebra,Savanna and grassland
+hippopotamus,Savanna and grassland
+white rhinoceros,Savanna and grassland
+black rhinoceros,Savanna and grassland
+wildebeest,Savanna and grassland
+gazelle,Savanna and grassland
+Thomson's gazelle,Savanna and grassland
+impala,Savanna and grassland
+springbok,Savanna and grassland
+eland,Savanna and grassland
+kudu,Savanna and grassland
+oryx,Savanna and grassland
+gemsbok,Savanna and grassland
+sable antelope,Savanna and grassland
+dik-dik,Savanna and grassland
+warthog,Savanna and grassland
+meerkat,Savanna and grassland
+mongoose,Savanna and grassland
+aardvark,Savanna and grassland
+aardwolf,Savanna and grassland
+hyena,Savanna and grassland
+spotted hyena,Savanna and grassland
+African wild dog,Savanna and grassland
+jackal,Savanna and grassland
+bat-eared fox,Savanna and grassland
+serval,Savanna and grassland
+caracal,Savanna and grassland
+baboon,Savanna and grassland
+vervet monkey,Savanna and grassland
+ostrich,Savanna and grassland
+secretary bird,Savanna and grassland
+vulture,Savanna and grassland
+marabou stork,Savanna and grassland
+crowned crane,Savanna and grassland
+weaver bird,Savanna and grassland
+oxpecker,Savanna and grassland
+guinea fowl,Savanna and grassland
+dung beetle,Savanna and grassland
+termite,Savanna and grassland
+bison,Savanna and grassland
+American bison,Savanna and grassland
+pronghorn,Savanna and grassland
+prairie dog,Savanna and grassland
+black-footed ferret,Savanna and grassland
+coyote,Savanna and grassland
+burrowing owl,Savanna and grassland
+bald eagle,Savanna and grassland
+golden eagle,Savanna and grassland
+kangaroo,Savanna and grassland
+red kangaroo,Savanna and grassland
+wallaby,Savanna and grassland
+wombat,Savanna and grassland
+dingo,Savanna and grassland
+rhea,Savanna and grassland
+maned wolf,Savanna and grassland
+giant anteater,Savanna and grassland
+armadillo,Savanna and grassland
+nine-banded armadillo,Savanna and grassland
+Przewalski's horse,Savanna and grassland
+saiga antelope,Savanna and grassland
+steppe eagle,Savanna and grassland
+hare,Savanna and grassland
+jackrabbit,Savanna and grassland
+meadowlark,Savanna and grassland
+bobolink,Savanna and grassland
+ground squirrel,Savanna and grassland
+cape buffalo,Savanna and grassland
+topi,Savanna and grassland
+hartebeest,Savanna and grassland
+bongo,Savanna and grassland
+klipspringer,Savanna and grassland
+honey badger,Savanna and grassland
+rock hyrax,Savanna and grassland
+lappet-faced vulture,Savanna and grassland
+Bactrian camel,Desert
+fennec fox,Desert
+sand cat,Desert
+desert tortoise,Desert
+Gila monster,Desert
+horned lizard,Desert
+thorny devil,Desert
+roadrunner,Desert
+rattlesnake,Desert
+sidewinder,Desert
+scorpion,Desert
+jerboa,Desert
+kangaroo rat,Desert
+addax,Desert
+Arabian oryx,Desert
+desert hedgehog,Desert
+sand gazelle,Desert
+dune beetle,Desert
+darkling beetle,Desert
+tarantula hawk,Desert
+javelina,Desert
+kit fox,Desert
+desert bighorn sheep,Desert
+camel spider,Desert
+spiny-tailed lizard,Desert
+chuckwalla,Desert
+elf owl,Desert
+Gila woodpecker,Desert
+cactus wren,Desert
+sandgrouse,Desert
+desert locust,Desert
+Namaqua chameleon,Desert
+golden mole,Desert
+bilby,Desert
+thorny devil lizard,Desert
+fat-tailed gerbil,Desert
+desert monitor,Desert
+polar bear,Polar and mountain
+arctic fox,Polar and mountain
+arctic hare,Polar and mountain
+walrus,Polar and mountain
+harp seal,Polar and mountain
+ringed seal,Polar and mountain
+leopard seal,Polar and mountain
+Weddell seal,Polar and mountain
+elephant seal,Polar and mountain
+narwhal,Polar and mountain
+beluga whale,Polar and mountain
+bowhead whale,Polar and mountain
+musk ox,Polar and mountain
+caribou,Polar and mountain
+lemming,Polar and mountain
+puffin,Polar and mountain
+emperor penguin,Polar and mountain
+king penguin,Polar and mountain
+Adelie penguin,Polar and mountain
+chinstrap penguin,Polar and mountain
+gentoo penguin,Polar and mountain
+rockhopper penguin,Polar and mountain
+macaroni penguin,Polar and mountain
+little blue penguin,Polar and mountain
+albatross,Polar and mountain
+wandering albatross,Polar and mountain
+skua,Polar and mountain
+arctic tern,Polar and mountain
+snow goose,Polar and mountain
+ptarmigan,Polar and mountain
+snow leopard,Polar and mountain
+mountain goat,Polar and mountain
+ibex,Polar and mountain
+chamois,Polar and mountain
+Himalayan tahr,Polar and mountain
+golden snub-nosed monkey,Polar and mountain
+giant panda,Polar and mountain
+condor,Polar and mountain
+Andean condor,Polar and mountain
+vicuna,Polar and mountain
+guanaco,Polar and mountain
+spectacled bear,Polar and mountain
+bighorn sheep,Polar and mountain
+mountain lion,Polar and mountain
+snow monkey,Polar and mountain
+Japanese macaque,Polar and mountain
+takin,Polar and mountain
+markhor,Polar and mountain
+lammergeier,Polar and mountain
+alpine salamander,Polar and mountain
+arctic wolf,Polar and mountain
+Svalbard reindeer,Polar and mountain
+sea otter,Polar and mountain
+krill,Polar and mountain
+ice fish,Polar and mountain
+blue whale,Ocean
+humpback whale,Ocean
+orca,Ocean
+sperm whale,Ocean
+gray whale,Ocean
+minke whale,Ocean
+fin whale,Ocean
+right whale,Ocean
+dolphin,Ocean
+bottlenose dolphin,Ocean
+spinner dolphin,Ocean
+porpoise,Ocean
+vaquita,Ocean
+manatee,Ocean
+dugong,Ocean
+sea lion,Ocean
+fur seal,Ocean
+harbor seal,Ocean
+great white shark,Ocean
+whale shark,Ocean
+hammerhead shark,Ocean
+tiger shark,Ocean
+nurse shark,Ocean
+basking shark,Ocean
+lemon shark,Ocean
+megamouth shark,Ocean
+goblin shark,Ocean
+manta ray,Ocean
+stingray,Ocean
+eagle ray,Ocean
+sawfish,Ocean
+octopus,Ocean
+giant Pacific octopus,Ocean
+blue-ringed octopus,Ocean
+squid,Ocean
+giant squid,Ocean
+colossal squid,Ocean
+cuttlefish,Ocean
+nautilus,Ocean
+jellyfish,Ocean
+moon jellyfish,Ocean
+box jellyfish,Ocean
+Portuguese man o' war,Ocean
+sea turtle,Ocean
+green sea turtle,Ocean
+leatherback turtle,Ocean
+loggerhead turtle,Ocean
+hawksbill turtle,Ocean
+clownfish,Ocean
+blue tang,Ocean
+angelfish,Ocean
+butterflyfish,Ocean
+parrotfish,Ocean
+pufferfish,Ocean
+boxfish,Ocean
+lionfish,Ocean
+seahorse,Ocean
+leafy sea dragon,Ocean
+pipefish,Ocean
+moray eel,Ocean
+garden eel,Ocean
+tuna,Ocean
+swordfish,Ocean
+marlin,Ocean
+sailfish,Ocean
+flying fish,Ocean
+sunfish,Ocean
+ocean sunfish,Ocean
+anglerfish,Ocean
+lanternfish,Ocean
+viperfish,Ocean
+gulper eel,Ocean
+barreleye fish,Ocean
+dumbo octopus,Ocean
+vampire squid,Ocean
+sea star,Ocean
+starfish,Ocean
+sea urchin,Ocean
+sand dollar,Ocean
+sea cucumber,Ocean
+coral,Ocean
+sea anemone,Ocean
+sea sponge,Ocean
+crab,Ocean
+king crab,Ocean
+coconut crab,Ocean
+Japanese spider crab,Ocean
+lobster,Ocean
+shrimp,Ocean
+mantis shrimp,Ocean
+barnacle,Ocean
+clam,Ocean
+giant clam,Ocean
+oyster,Ocean
+scallop,Ocean
+mussel,Ocean
+sea slug,Ocean
+nudibranch,Ocean
+sea butterfly,Ocean
+pelican,Ocean
+seagull,Ocean
+cormorant,Ocean
+frigatebird,Ocean
+booby,Ocean
+blue-footed booby,Ocean
+gannet,Ocean
+penguin,Ocean
+beluga,Ocean
+coelacanth,Ocean
+remora,Ocean
+cleaner wrasse,Ocean
+grouper,Ocean
+cod,Ocean
+herring,Ocean
+sardine,Ocean
+anchovy,Ocean
+salmon,Ocean
+halibut,Ocean
+flounder,Ocean
+skate,Ocean
+sea pen,Ocean
+comb jelly,Ocean
+horseshoe crab,Ocean
+yeti crab,Ocean
+tripod fish,Ocean
+sea pig,Ocean
+giant isopod,Ocean
+Christmas tree worm,Ocean
+feather star,Ocean
+basket star,Ocean
+oarfish,Ocean
+otter,"Rivers, lakes and wetlands"
+river otter,"Rivers, lakes and wetlands"
+platypus,"Rivers, lakes and wetlands"
+crocodile,"Rivers, lakes and wetlands"
+alligator,"Rivers, lakes and wetlands"
+gharial,"Rivers, lakes and wetlands"
+water snake,"Rivers, lakes and wetlands"
+snapping turtle,"Rivers, lakes and wetlands"
+painted turtle,"Rivers, lakes and wetlands"
+frog,"Rivers, lakes and wetlands"
+bullfrog,"Rivers, lakes and wetlands"
+tadpole,"Rivers, lakes and wetlands"
+axolotl,"Rivers, lakes and wetlands"
+hellbender,"Rivers, lakes and wetlands"
+heron,"Rivers, lakes and wetlands"
+great blue heron,"Rivers, lakes and wetlands"
+egret,"Rivers, lakes and wetlands"
+flamingo,"Rivers, lakes and wetlands"
+stork,"Rivers, lakes and wetlands"
+crane,"Rivers, lakes and wetlands"
+whooping crane,"Rivers, lakes and wetlands"
+swan,"Rivers, lakes and wetlands"
+mute swan,"Rivers, lakes and wetlands"
+black swan,"Rivers, lakes and wetlands"
+Canada goose,"Rivers, lakes and wetlands"
+mallard,"Rivers, lakes and wetlands"
+wood duck,"Rivers, lakes and wetlands"
+mandarin duck,"Rivers, lakes and wetlands"
+loon,"Rivers, lakes and wetlands"
+kingfisher,"Rivers, lakes and wetlands"
+spoonbill,"Rivers, lakes and wetlands"
+ibis,"Rivers, lakes and wetlands"
+scarlet ibis,"Rivers, lakes and wetlands"
+moorhen,"Rivers, lakes and wetlands"
+coot,"Rivers, lakes and wetlands"
+dragonfly,"Rivers, lakes and wetlands"
+damselfly,"Rivers, lakes and wetlands"
+water strider,"Rivers, lakes and wetlands"
+whirligig beetle,"Rivers, lakes and wetlands"
+mosquito,"Rivers, lakes and wetlands"
+mayfly,"Rivers, lakes and wetlands"
+catfish,"Rivers, lakes and wetlands"
+carp,"Rivers, lakes and wetlands"
+trout,"Rivers, lakes and wetlands"
+rainbow trout,"Rivers, lakes and wetlands"
+bass,"Rivers, lakes and wetlands"
+pike,"Rivers, lakes and wetlands"
+perch,"Rivers, lakes and wetlands"
+sturgeon,"Rivers, lakes and wetlands"
+paddlefish,"Rivers, lakes and wetlands"
+piranha,"Rivers, lakes and wetlands"
+electric eel,"Rivers, lakes and wetlands"
+arapaima,"Rivers, lakes and wetlands"
+river dolphin,"Rivers, lakes and wetlands"
+pink river dolphin,"Rivers, lakes and wetlands"
+Amazon manatee,"Rivers, lakes and wetlands"
+muskrat,"Rivers, lakes and wetlands"
+nutria,"Rivers, lakes and wetlands"
+water vole,"Rivers, lakes and wetlands"
+mink,"Rivers, lakes and wetlands"
+marsh harrier,"Rivers, lakes and wetlands"
+bittern,"Rivers, lakes and wetlands"
+crayfish,"Rivers, lakes and wetlands"
+freshwater snail,"Rivers, lakes and wetlands"
+leech,"Rivers, lakes and wetlands"
+water shrew,"Rivers, lakes and wetlands"
+fishing cat,"Rivers, lakes and wetlands"
+giant otter,"Rivers, lakes and wetlands"
+Chinese giant salamander,"Rivers, lakes and wetlands"
+mudskipper,"Rivers, lakes and wetlands"
+archerfish,"Rivers, lakes and wetlands"
+lungfish,"Rivers, lakes and wetlands"
+tree kangaroo,Australia and islands
+quokka,Australia and islands
+koala,Australia and islands
+echidna,Australia and islands
+Tasmanian devil,Australia and islands
+numbat,Australia and islands
+sugar glider,Australia and islands
+possum,Australia and islands
+quoll,Australia and islands
+kookaburra,Australia and islands
+lyrebird,Australia and islands
+galah,Australia and islands
+rainbow lorikeet,Australia and islands
+budgerigar,Australia and islands
+frilled lizard,Australia and islands
+blue-tongued skink,Australia and islands
+saltwater crocodile,Australia and islands
+kiwi,Australia and islands
+kakapo,Australia and islands
+kea,Australia and islands
+tuatara,Australia and islands
+weta,Australia and islands
+Komodo dragon,Australia and islands
+lemur,Australia and islands
+ring-tailed lemur,Australia and islands
+sifaka,Australia and islands
+fossa,Australia and islands
+tomato frog,Australia and islands
+Galapagos tortoise,Australia and islands
+marine iguana,Australia and islands
+Darwin's finch,Australia and islands
+flightless cormorant,Australia and islands
+Hawaiian monk seal,Australia and islands
+nene goose,Australia and islands
+Philippine eagle,Australia and islands
+Japanese serow,Australia and islands
+Okinawa rail,Australia and islands
+Bornean orangutan,Australia and islands
+Bali myna,Australia and islands
+pygmy marmoset,Australia and islands
+Tasmanian pademelon,Australia and islands
+wallaroo,Australia and islands
+bandicoot,Australia and islands
+dunnart,Australia and islands
+cuscus,Australia and islands
+ant,Insects and tiny creatures
+bumblebee,Insects and tiny creatures
+wasp,Insects and tiny creatures
+hornet,Insects and tiny creatures
+butterfly,Insects and tiny creatures
+monarch butterfly,Insects and tiny creatures
+swallowtail butterfly,Insects and tiny creatures
+caterpillar,Insects and tiny creatures
+beetle,Insects and tiny creatures
+June bug,Insects and tiny creatures
+katydid,Insects and tiny creatures
+cicada,Insects and tiny creatures
+praying mantis,Insects and tiny creatures
+housefly,Insects and tiny creatures
+fruit fly,Insects and tiny creatures
+gnat,Insects and tiny creatures
+flea,Insects and tiny creatures
+louse,Insects and tiny creatures
+cockroach,Insects and tiny creatures
+earwig,Insects and tiny creatures
+silverfish,Insects and tiny creatures
+aphid,Insects and tiny creatures
+spider,Insects and tiny creatures
+garden spider,Insects and tiny creatures
+jumping spider,Insects and tiny creatures
+wolf spider,Insects and tiny creatures
+daddy longlegs,Insects and tiny creatures
+tick,Insects and tiny creatures
+mite,Insects and tiny creatures
+pill bug,Insects and tiny creatures
+roly-poly,Insects and tiny creatures
+woodlouse,Insects and tiny creatures
+tardigrade,Insects and tiny creatures
+water bear,Insects and tiny creatures
+glowworm,Insects and tiny creatures
+bee fly,Insects and tiny creatures
+hoverfly,Insects and tiny creatures
+lacewing,Insects and tiny creatures
+weevil,Insects and tiny creatures
+leafhopper,Insects and tiny creatures
+spittlebug,Insects and tiny creatures
+walking leaf,Insects and tiny creatures
+hummingbird hawk-moth,Insects and tiny creatures
+orchid bee,Insects and tiny creatures
+leafcutter bee,Insects and tiny creatures
+carpenter bee,Insects and tiny creatures
+velvet ant,Insects and tiny creatures
+bombardier beetle,Insects and tiny creatures
+diving beetle,Insects and tiny creatures
+water boatman,Insects and tiny creatures
+pond skater,Insects and tiny creatures
+peacock spider,Insects and tiny creatures
+bolas spider,Insects and tiny creatures
+trapdoor spider,Insects and tiny creatures
+sea spider,Insects and tiny creatures
+springtail,Insects and tiny creatures
+eagle,Birds around the world
+falcon,Birds around the world
+peregrine falcon,Birds around the world
+kestrel,Birds around the world
+osprey,Birds around the world
+eagle owl,Birds around the world
+African grey parrot,Birds around the world
+lovebird,Birds around the world
+bluebird,Birds around the world
+finch,Birds around the world
+goldfinch,Birds around the world
+swallow,Birds around the world
+swift,Birds around the world
+starling,Birds around the world
+mockingbird,Birds around the world
+lark,Birds around the world
+warbler,Birds around the world
+oriole,Birds around the world
+tanager,Birds around the world
+partridge,Birds around the world
+hoopoe,Birds around the world
+bee-eater,Birds around the world
+roller,Birds around the world
+bowerbird,Birds around the world
+weaverbird,Birds around the world
+tailorbird,Birds around the world
+shoebill,Birds around the world
+dodo,Birds around the world
+great auk,Birds around the world
+passenger pigeon,Birds around the world
+Japanese crane,Birds around the world
+red-crowned crane,Birds around the world
+resplendent quetzal,Birds around the world
+keel-billed toucan,Birds around the world
+Atlantic puffin,Birds around the world
+snowy egret,Birds around the world
+scarlet tanager,Birds around the world
+Steller's jay,Birds around the world
+painted bunting,Birds around the world
+superb fairywren,Birds around the world
+kingfisher hummingbird,Birds around the world
+oilbird,Birds around the world
+frogmouth,Birds around the world
+nightjar,Birds around the world
+sunbird,Birds around the world
+honeyeater,Birds around the world
+drongo,Birds around the world
+shrike,Birds around the world
+Aldabra tortoise,Reptiles and amphibians
+soft-shelled turtle,Reptiles and amphibians
+lizard,Reptiles and amphibians
+monitor lizard,Reptiles and amphibians
+skink,Reptiles and amphibians
+anole,Reptiles and amphibians
+basilisk,Reptiles and amphibians
+flying dragon lizard,Reptiles and amphibians
+snake,Reptiles and amphibians
+python,Reptiles and amphibians
+boa,Reptiles and amphibians
+king cobra,Reptiles and amphibians
+milk snake,Reptiles and amphibians
+tree snake,Reptiles and amphibians
+sea snake,Reptiles and amphibians
+hognose snake,Reptiles and amphibians
+horned frog,Reptiles and amphibians
+hairy frog,Reptiles and amphibians
+wood frog,Reptiles and amphibians
+fire salamander,Reptiles and amphibians
+olm,Reptiles and amphibians
+caecilian,Reptiles and amphibians
+Amur leopard,Endangered and rare (today)
+Sumatran orangutan,Endangered and rare (today)
+Tapanuli orangutan,Endangered and rare (today)
+mountain gorilla,Endangered and rare (today)
+Cross River gorilla,Endangered and rare (today)
+Sumatran tiger,Endangered and rare (today)
+Bengal tiger,Endangered and rare (today)
+Asian elephant,Endangered and rare (today)
+African forest elephant,Endangered and rare (today)
+black rhino,Endangered and rare (today)
+California condor,Endangered and rare (today)
+Sunda pangolin,Endangered and rare (today)
+saola,Endangered and rare (today)
+Hainan gibbon,Endangered and rare (today)
+Ethiopian wolf,Endangered and rare (today)
+red wolf,Endangered and rare (today)
+Iberian lynx,Endangered and rare (today)
+Mediterranean monk seal,Endangered and rare (today)
+North Atlantic right whale,Endangered and rare (today)
+Galapagos penguin,Endangered and rare (today)
+African penguin,Endangered and rare (today)
+kakapo parrot,Endangered and rare (today)
+Spix's macaw,Endangered and rare (today)
+northern white rhino,Endangered and rare (today)
+Arabian leopard,Endangered and rare (today)
+Amur tiger,Endangered and rare (today)
+Asiatic lion,Endangered and rare (today)
+Irrawaddy dolphin,Endangered and rare (today)
+Yangtze finless porpoise,Endangered and rare (today)
+Ganges river dolphin,Endangered and rare (today)
+hirola,Endangered and rare (today)
+northern hairy-nosed wombat,Endangered and rare (today)
+Lord Howe Island stick insect,Endangered and rare (today)
+monarch butterfly (migrating),Endangered and rare (today)
+rusty patched bumblebee,Endangered and rare (today)
+Kemp's ridley sea turtle,Endangered and rare (today)
+Siamese crocodile,Endangered and rare (today)
+Philippine crocodile,Endangered and rare (today)
+Madagascar pochard,Endangered and rare (today)
+ploughshare tortoise,Endangered and rare (today)
+golden lion tamarin,Endangered and rare (today)
+cotton-top tamarin,Endangered and rare (today)
+Sumatran elephant,Endangered and rare (today)
+Javan leopard,Endangered and rare (today)
+Bactrian camel (wild),Endangered and rare (today)
+snow leopard cub,Endangered and rare (today)
+Asian black bear,Endangered and rare (today)
+sloth bear,Endangered and rare (today)
+woolly mammoth,Extinct (long ago and recent)
+mastodon,Extinct (long ago and recent)
+saber-toothed cat,Extinct (long ago and recent)
+Smilodon,Extinct (long ago and recent)
+woolly rhinoceros,Extinct (long ago and recent)
+giant ground sloth,Extinct (long ago and recent)
+Megatherium,Extinct (long ago and recent)
+glyptodon,Extinct (long ago and recent)
+dire wolf,Extinct (long ago and recent)
+cave bear,Extinct (long ago and recent)
+cave lion,Extinct (long ago and recent)
+Irish elk,Extinct (long ago and recent)
+giant beaver,Extinct (long ago and recent)
+moa,Extinct (long ago and recent)
+elephant bird,Extinct (long ago and recent)
+Carolina parakeet,Extinct (long ago and recent)
+thylacine,Extinct (long ago and recent)
+Tasmanian tiger,Extinct (long ago and recent)
+quagga,Extinct (long ago and recent)
+Steller's sea cow,Extinct (long ago and recent)
+Javan tiger,Extinct (long ago and recent)
+Bali tiger,Extinct (long ago and recent)
+Caspian tiger,Extinct (long ago and recent)
+Pyrenean ibex,Extinct (long ago and recent)
+golden toad,Extinct (long ago and recent)
+Baiji river dolphin,Extinct (long ago and recent)
+Haast's eagle,Extinct (long ago and recent)
+terror bird,Extinct (long ago and recent)
+Megalodon,Extinct (long ago and recent)
+Dunkleosteus,Extinct (long ago and recent)
+trilobite,Extinct (long ago and recent)
+ammonite,Extinct (long ago and recent)
+sea scorpion,Extinct (long ago and recent)
+Anomalocaris,Extinct (long ago and recent)
+Hallucigenia,Extinct (long ago and recent)
+Meganeura giant dragonfly,Extinct (long ago and recent)
+Arthropleura,Extinct (long ago and recent)
+Dimetrodon,Extinct (long ago and recent)
+Titanoboa,Extinct (long ago and recent)
+Gigantopithecus,Extinct (long ago and recent)
+Paraceratherium,Extinct (long ago and recent)
+Ambulocetus,Extinct (long ago and recent)
+Basilosaurus,Extinct (long ago and recent)
+Andrewsarchus,Extinct (long ago and recent)
+Doedicurus,Extinct (long ago and recent)
+Macrauchenia,Extinct (long ago and recent)
+Diprotodon,Extinct (long ago and recent)
+Thylacoleo,Extinct (long ago and recent)
+giant short-faced bear,Extinct (long ago and recent)
+Megalania,Extinct (long ago and recent)
+Archelon,Extinct (long ago and recent)
+Deinosuchus,Extinct (long ago and recent)
+Sarcosuchus,Extinct (long ago and recent)
+Livyatan,Extinct (long ago and recent)
+Stupendemys,Extinct (long ago and recent)
+Hyracotherium dawn horse,Extinct (long ago and recent)
+Moeritherium,Extinct (long ago and recent)
+Platybelodon,Extinct (long ago and recent)
+Deinotherium,Extinct (long ago and recent)
+Chalicotherium,Extinct (long ago and recent)
+Indricotherium,Extinct (long ago and recent)
+Megaloceros,Extinct (long ago and recent)
+Toxodon,Extinct (long ago and recent)
+Tyrannosaurus rex,Dinosaurs and prehistoric reptiles
+Triceratops,Dinosaurs and prehistoric reptiles
+Stegosaurus,Dinosaurs and prehistoric reptiles
+Brachiosaurus,Dinosaurs and prehistoric reptiles
+Brontosaurus,Dinosaurs and prehistoric reptiles
+Apatosaurus,Dinosaurs and prehistoric reptiles
+Diplodocus,Dinosaurs and prehistoric reptiles
+Velociraptor,Dinosaurs and prehistoric reptiles
+Spinosaurus,Dinosaurs and prehistoric reptiles
+Allosaurus,Dinosaurs and prehistoric reptiles
+Ankylosaurus,Dinosaurs and prehistoric reptiles
+Parasaurolophus,Dinosaurs and prehistoric reptiles
+Iguanodon,Dinosaurs and prehistoric reptiles
+Pachycephalosaurus,Dinosaurs and prehistoric reptiles
+Archaeopteryx,Dinosaurs and prehistoric reptiles
+Pteranodon,Dinosaurs and prehistoric reptiles
+Quetzalcoatlus,Dinosaurs and prehistoric reptiles
+Plesiosaurus,Dinosaurs and prehistoric reptiles
+Mosasaurus,Dinosaurs and prehistoric reptiles
+Ichthyosaurus,Dinosaurs and prehistoric reptiles
+Elasmosaurus,Dinosaurs and prehistoric reptiles
+Liopleurodon,Dinosaurs and prehistoric reptiles
+Dilophosaurus,Dinosaurs and prehistoric reptiles
+Gallimimus,Dinosaurs and prehistoric reptiles
+Compsognathus,Dinosaurs and prehistoric reptiles
+Oviraptor,Dinosaurs and prehistoric reptiles
+Protoceratops,Dinosaurs and prehistoric reptiles
+Styracosaurus,Dinosaurs and prehistoric reptiles
+Pentaceratops,Dinosaurs and prehistoric reptiles
+Carnotaurus,Dinosaurs and prehistoric reptiles
+Giganotosaurus,Dinosaurs and prehistoric reptiles
+Argentinosaurus,Dinosaurs and prehistoric reptiles
+Patagotitan,Dinosaurs and prehistoric reptiles
+Therizinosaurus,Dinosaurs and prehistoric reptiles
+Deinonychus,Dinosaurs and prehistoric reptiles
+Microraptor,Dinosaurs and prehistoric reptiles
+Troodon,Dinosaurs and prehistoric reptiles
+Maiasaura,Dinosaurs and prehistoric reptiles
+Edmontosaurus,Dinosaurs and prehistoric reptiles
+Corythosaurus,Dinosaurs and prehistoric reptiles
+Lambeosaurus,Dinosaurs and prehistoric reptiles
+Hadrosaurus,Dinosaurs and prehistoric reptiles
+Psittacosaurus,Dinosaurs and prehistoric reptiles
+Kentrosaurus,Dinosaurs and prehistoric reptiles
+Euoplocephalus,Dinosaurs and prehistoric reptiles
+Nodosaurus,Dinosaurs and prehistoric reptiles
+Coelophysis,Dinosaurs and prehistoric reptiles
+Plateosaurus,Dinosaurs and prehistoric reptiles
+Herrerasaurus,Dinosaurs and prehistoric reptiles
+Eoraptor,Dinosaurs and prehistoric reptiles
+Baryonyx,Dinosaurs and prehistoric reptiles
+Suchomimus,Dinosaurs and prehistoric reptiles
+Ouranosaurus,Dinosaurs and prehistoric reptiles
+Amargasaurus,Dinosaurs and prehistoric reptiles
+Saltasaurus,Dinosaurs and prehistoric reptiles
+Mamenchisaurus,Dinosaurs and prehistoric reptiles
+Sauropelta,Dinosaurs and prehistoric reptiles
+Minmi,Dinosaurs and prehistoric reptiles
+Leaellynasaura,Dinosaurs and prehistoric reptiles
+Muttaburrasaurus,Dinosaurs and prehistoric reptiles
+Yutyrannus,Dinosaurs and prehistoric reptiles
+Sinosauropteryx,Dinosaurs and prehistoric reptiles
+Dreadnoughtus,Dinosaurs and prehistoric reptiles
+Nigersaurus,Dinosaurs and prehistoric reptiles
+Pachyrhinosaurus,Dinosaurs and prehistoric reptiles
+Einiosaurus,Dinosaurs and prehistoric reptiles
+Utahraptor,Dinosaurs and prehistoric reptiles
+Albertosaurus,Dinosaurs and prehistoric reptiles
+Daspletosaurus,Dinosaurs and prehistoric reptiles
+Tarbosaurus,Dinosaurs and prehistoric reptiles
+Ceratosaurus,Dinosaurs and prehistoric reptiles
+Cryolophosaurus,Dinosaurs and prehistoric reptiles
+Irritator,Dinosaurs and prehistoric reptiles
+Gigantoraptor,Dinosaurs and prehistoric reptiles
+Citipati,Dinosaurs and prehistoric reptiles
+Zuul,Dinosaurs and prehistoric reptiles
+Borealopelta,Dinosaurs and prehistoric reptiles
+Dracorex,Dinosaurs and prehistoric reptiles
+Stygimoloch,Dinosaurs and prehistoric reptiles
+Rhamphorhynchus,Dinosaurs and prehistoric reptiles
+Dimorphodon,Dinosaurs and prehistoric reptiles
+Tupandactylus,Dinosaurs and prehistoric reptiles
+Hatzegopteryx,Dinosaurs and prehistoric reptiles
+Nothosaurus,Dinosaurs and prehistoric reptiles
+Kronosaurus,Dinosaurs and prehistoric reptiles
+Shonisaurus,Dinosaurs and prehistoric reptiles
+Tylosaurus,Dinosaurs and prehistoric reptiles
+Placodus,Dinosaurs and prehistoric reptiles
+Tanystropheus,Dinosaurs and prehistoric reptiles
+Postosuchus,Dinosaurs and prehistoric reptiles
+Lystrosaurus,Dinosaurs and prehistoric reptiles
+Edaphosaurus,Dinosaurs and prehistoric reptiles
+Scutosaurus,Dinosaurs and prehistoric reptiles
+blobfish,Little-known and surprising
+star-nosed mole,Little-known and surprising
+naked mole-rat,Little-known and surprising
+pink fairy armadillo,Little-known and surprising
+gerenuk,Little-known and surprising
+purple frog,Little-known and surprising
+Mexican walking fish,Little-known and surprising
+Venezuelan poodle moth,Little-known and surprising
+rosy maple moth,Little-known and surprising
+satanic leaf-tailed gecko,Little-known and surprising
+pink katydid,Little-known and surprising
+red-lipped batfish,Little-known and surprising
+sarcastic fringehead,Little-known and surprising
+frilled shark,Little-known and surprising
+Christmas Island red crab,Little-known and surprising
+thorny dragon,Little-known and surprising
+shoebill stork,Little-known and surprising
+Malayan tapir,Little-known and surprising
+Patagonian mara,Little-known and surprising
+bush dog,Little-known and surprising
+Pallas's cat,Little-known and surprising
+Andean cat,Little-known and surprising
+dhole,Little-known and surprising
+zorilla,Little-known and surprising
+solenodon,Little-known and surprising
+tenrec,Little-known and surprising
+elephant shrew,Little-known and surprising
+hyrax,Little-known and surprising
+lamprey,Little-known and surprising
+hagfish,Little-known and surprising
+four-eyed fish,Little-known and surprising
+colugo,Little-known and surprising
+flying snake,Little-known and surprising
+gliding gecko,Little-known and surprising
+wallace's flying frog,Little-known and surprising
+bearded vulture,Little-known and surprising
+whistling duck,Little-known and surprising
+babirusa,Little-known and surprising
+okapi calf,Little-known and surprising
+matamata turtle,Little-known and surprising
+pig-nosed turtle,Little-known and surprising
+mata mata,Little-known and surprising
+Sunda colugo,Little-known and surprising
+sea angel,Little-known and surprising
+stalk-eyed fly,Little-known and surprising
+giraffe weevil,Little-known and surprising
+devil's flower mantis,Little-known and surprising
+glasswing butterfly,Little-known and surprising
+dead leaf butterfly,Little-known and surprising
+atlas beetle,Little-known and surprising
+jewel beetle,Little-known and surprising
+velvet worm,Little-known and surprising
+sea apple,Little-known and surprising
+Pacific barreleye,Little-known and surprising
+Tasmanian giant crab,Little-known and surprising

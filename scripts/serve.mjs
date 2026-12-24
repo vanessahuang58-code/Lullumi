@@ -16,6 +16,7 @@ const types = {
   '.ico': 'image/x-icon',
   '.ttf': 'font/ttf',
   '.json': 'application/json',
+  '.mp3': 'audio/mpeg',
 };
 
 createServer((req, res) => {
