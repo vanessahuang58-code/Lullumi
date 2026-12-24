@@ -29,39 +29,54 @@ export function narrateAs(next: Narration): void {
 /** Only the website serves the recordings; the iPhone app and the export use the device's voice. */
 const hasRecordings = Platform.OS === 'web' && typeof document !== 'undefined';
 
-/** Where the recordings are served: the site's own `narration/` folder. */
-const folder = `${Constants.expoConfig?.experiments?.baseUrl ?? ''}/narration/`;
+/**
+ * Where the recordings may be: this site's own `narration/`, or for a
+ * pull-request preview the live site's, because `share-assets.mjs` leaves
+ * recordings the live site already has out of a preview.
+ */
+const sites = (() => {
+  const own = Constants.expoConfig?.experiments?.baseUrl ?? '';
+  return [...new Set([own, own.replace(/\/pr-preview\/.*$/, '')])];
+})();
+
+/** The list of recordings and the folder they are served from. */
+interface Recordings {
+  readonly folder: string;
+  readonly manifest: NarrationManifest;
+}
 
 /** The list of recordings; a slow one is given up on, so the device can read. */
 export const getRecordings = new Endpoint(
-  async () => {
-    const response = await fetch(`${folder}manifest.json`, {
-      signal: AbortSignal.timeout?.(5_000),
-    });
-    if (!response.ok) throw new Error(`No recordings here (${response.status})`);
-    return (await response.json()) as NarrationManifest;
+  async (): Promise<Recordings> => {
+    const signal = AbortSignal.timeout?.(5_000);
+    for (const site of sites) {
+      const folder = `${site}/narration/`;
+      const response = await fetch(`${folder}manifest.json`, { signal });
+      if (response.ok) return { folder, manifest: (await response.json()) as NarrationManifest };
+    }
+    throw new Error('No recordings on this site');
   },
   { name: 'getRecordings', dataExpiryLength: Infinity },
 );
 
-let manifest: NarrationManifest | undefined;
+let recordings: Recordings | undefined;
 let loading: Promise<void> | undefined;
 
 /**
  * Gets the list of recordings through `load` and readies the player for the
  * first tap. A book opened after a failure tries again.
  */
-export function prepareNarration(load: () => Promise<NarrationManifest>): void {
+export function prepareNarration(load: () => Promise<Recordings>): void {
   if (
     !hasRecordings ||
     typeof fetch !== 'function' ||
-    manifest !== undefined ||
+    recordings !== undefined ||
     loading !== undefined
   )
     return;
   loading = load()
-    .then((list) => {
-      manifest = list;
+    .then((found) => {
+      recordings = found;
     })
     .catch(() => undefined)
     .finally(() => {
@@ -77,7 +92,7 @@ export function recordingsPending(): Promise<void> | undefined {
 
 /** The recordings that say `text` in the current voice, if all of it was recorded. */
 export function recordingsFor(text: string): readonly Clip[] | undefined {
-  return manifest && clipsFor(manifest, text, narration.name);
+  return recordings && clipsFor(recordings.manifest, text, narration.name);
 }
 
 /**
@@ -128,7 +143,7 @@ export function playClips(
   stopClips();
   const { voice, page, pages } = narration;
   const { rate, volume } = voice === 'night' ? nightStep(page, pages) : { rate: 1, volume: 1 };
-  const urls = clips.map((clip) => `${folder}${voice}/${clip.path}.mp3`);
+  const urls = clips.map((clip) => `${recordings?.folder}${voice}/${clip.path}.mp3`);
   const player = audio();
   let at = -1;
 

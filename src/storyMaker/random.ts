@@ -1,0 +1,28 @@
+/** A small seeded random number maker (mulberry32): the same seed gives the same story. */
+export interface Random {
+  /** A number from 0 up to (not including) 1. */
+  next(): number;
+  /** One item, picked evenly. */
+  pick<T>(items: readonly T[]): T;
+  /** True about `chance` of the time (0 to 1). */
+  chance(chance: number): boolean;
+}
+
+export function seededRandom(seed: number): Random {
+  let state = seed >>> 0;
+  const next = () => {
+    state = (state + 0x6d2b79f5) >>> 0;
+    let t = state;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+  return {
+    next,
+    pick: (items) => {
+      if (items.length === 0) throw new Error('Nothing to pick from');
+      return items[Math.floor(next() * items.length)]!;
+    },
+    chance: (chance) => next() < chance,
+  };
+}

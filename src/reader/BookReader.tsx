@@ -15,14 +15,6 @@ import { Link } from 'expo-router';
 import { useEffect, useEffectEvent, useState, type ReactNode } from 'react';
 import { StyleSheet } from 'react-native';
 
-import {
-  ageGroupLabels,
-  ageGroups,
-  readingLevels,
-  storyPages,
-  withName,
-} from '@/stories/starter/reading';
-import type { ReadingLevel } from '@/stories/starter/types';
 import { ClawMachine } from '@/modes/ClawMachine';
 import { LightsOff } from '@/modes/LightsOff';
 import {
@@ -52,7 +44,17 @@ import {
 } from '@/reading/speech';
 import { spokenWord } from '@/reading/words';
 import { canSave, getWordBank, meetSavedWords, toggleSavedWord } from '@/reading/wordBank';
+import { tellAGrownUp, TuckedAway } from '@/safety/KindNotes';
+import { useKindWords } from '@/safety/useKindWords';
+import { storyPages, storyVersion, stretchAvailable, withName } from '@/stories/starter/reading';
 import { Page } from '@/ui/Page';
+import {
+  schoolGradeLabels,
+  schoolGrades,
+  wordStretches,
+  wordStretchLabels,
+  type SchoolGrade,
+} from '@/words/grades';
 
 import type { Book } from './books';
 import { Choices } from './Choices';
@@ -67,6 +69,7 @@ import {
   saveBookmark,
   saveReaderSettings,
   type ReaderSettingsValues,
+  nameMaxLength,
 } from './settings';
 import {
   bookSteps,
@@ -78,8 +81,6 @@ import {
   type Step,
 } from './steps';
 import { PageWords, WordCard } from './WordHelp';
-
-const levelList = Object.keys(readingLevels) as readonly ReadingLevel[];
 
 /**
  * A book from cover to ending, read the way the time of day asks. Night mode
@@ -182,8 +183,9 @@ function BookFlow({
   const resumeAt = bookmark.step > 0 && afterRest > 0 ? afterRest : 0;
   const restAt = steps.findIndex((step) => step.kind === 'rest');
 
-  function open(from: number, picks: readonly number[]) {
-    void ctrl.fetch(saveReaderSettings, { ...hero, name: hero.name.trim() });
+  /** Opens the book as `heroName`, the name box's text with any blocked words out. */
+  function open(heroName: string, from: number, picks: readonly number[]) {
+    void ctrl.fetch(saveReaderSettings, { ...hero, name: heroName.trim() });
     setProgress({
       picks: withStoryPicks(story, questions, picks),
       keptGoing: restAt >= 0 && from > restAt,
@@ -251,10 +253,11 @@ function BookFlow({
         book={book}
         hero={hero}
         onHeroChange={setHero}
+        known={settings.name !== ''}
         resumeAt={resumeAt}
         night={night}
-        onOpen={() => open(0, [])}
-        onResume={() => open(resumeAt, bookmark.picks)}
+        onOpen={(heroName) => open(heroName, 0, [])}
+        onResume={(heroName) => open(heroName, resumeAt, bookmark.picks)}
       />
     );
   }
@@ -272,7 +275,7 @@ function BookFlow({
     );
   }
 
-  const pages = storyPages(story, hero.age, hero.level, name);
+  const pages = storyPages(story, storyVersion(hero.grade, hero.words), name);
   const shown = steps.slice(0, reachableSteps(steps, progress));
   const current = Math.min(place.step, shown.length - 1);
   const next = current + 1 < shown.length ? current + 1 : undefined;
@@ -379,7 +382,7 @@ function BookFlow({
         return (
           <Question
             ask={withName(moment.ask, name)}
-            options={moment.options.map((o) => `${o.icon} ${o.label}`)}
+            options={moment.options.map((o) => `${o.icon} ${withName(o.label, name)}`)}
             picked={progress.picks[step.choice] ?? -1}
             onPick={(option) => pick(step.choice, option, at)}
           />
@@ -621,7 +624,7 @@ function StoriesAsleep({ name, count }: { readonly name: string; readonly count:
             {`${count === 1 ? 'One story' : `${count} stories`} tonight${name ? `, ${name}` : ''}. They will be here tomorrow, right where you left them. Goodnight.`}
           </Text>
           <Inline gap="3" wrap="wrap" justify="center">
-            <Link href="/grownups" asChild>
+            <Link href="/grown-ups" asChild>
               <Button tone="neutral" variant="ghost" size="md">
                 ⚙️ For grown-ups
               </Button>
@@ -643,6 +646,7 @@ function Cover({
   book,
   hero,
   onHeroChange,
+  known,
   resumeAt,
   night,
   onOpen,
@@ -651,14 +655,30 @@ function Cover({
   readonly book: Book;
   readonly hero: ReaderSettingsValues;
   readonly onHeroChange: (hero: ReaderSettingsValues) => void;
+  /** Setup or an earlier book already saved the child's name, so the cover doesn't ask again. */
+  readonly known: boolean;
   /** The step a bookmark saved, or 0 for none. */
   readonly resumeAt: number;
   readonly night: boolean;
-  readonly onOpen: () => void;
-  readonly onResume: () => void;
+  /** With the hero's name, checked for blocked words. */
+  readonly onOpen: (heroName: string) => void;
+  readonly onResume: (heroName: string) => void;
 }) {
   const { story } = book;
+  const [changing, setChanging] = useState(!known);
   const ready = hero.name.trim().length > 0;
+  const kindWords = useKindWords({
+    text: hero.name,
+    onText: (name) => onHeroChange({ ...hero, name }),
+    place: 'name',
+    listen: true,
+  });
+
+  /** Opens the book once the name is checked, if a kind name is left. */
+  function whenNamed(open: (heroName: string) => void) {
+    const checked = kindWords.finish();
+    if (!checked.worried && checked.text.trim()) open(checked.text);
+  }
   return (
     <Page>
       <Stack gap="5">
@@ -684,39 +704,71 @@ function Cover({
           {withName(story.blurb, hero.name.trim() || 'your child')}
         </Text>
 
-        <Stack gap="2">
-          <Text role="label" nativeID="hero-name">
-            Who is the hero?
-          </Text>
-          <Input
-            size="lg"
-            value={hero.name}
-            onChangeText={(name) => onHeroChange({ ...hero, name })}
-            placeholder="Child's name"
-            accessibilityLabelledBy="hero-name"
-            autoComplete="off"
-            maxLength={24}
-          />
-        </Stack>
+        {changing ? (
+          <>
+            <Stack gap="2">
+              <Text role="label" nativeID="hero-name">
+                Who is the hero?
+              </Text>
+              <Input
+                size="lg"
+                value={hero.name}
+                onChangeText={kindWords.change}
+                placeholder="Child's name"
+                accessibilityLabelledBy="hero-name"
+                autoComplete="off"
+                maxLength={nameMaxLength}
+              />
+              {kindWords.worry === undefined ? null : (
+                <Text role="body" testID="worry">
+                  💛 {tellAGrownUp}
+                </Text>
+              )}
+              {kindWords.tuckedAway ? <TuckedAway /> : null}
+            </Stack>
 
-        <Choices
-          label="Age"
-          options={ageGroups.map((age) => ({ value: age, text: ageGroupLabels[age] }))}
-          value={hero.age}
-          onChange={(age) => onHeroChange({ ...hero, age })}
-        />
-        <Choices
-          label="Reading level"
-          options={levelList.map((level) => ({ value: level, text: readingLevels[level] }))}
-          value={hero.level}
-          onChange={(level) => onHeroChange({ ...hero, level })}
-        />
+            <Choices
+              label="School grade"
+              options={schoolGrades.map((grade) => ({
+                value: grade,
+                text: schoolGradeLabels[grade],
+              }))}
+              value={hero.grade}
+              onChange={(grade) =>
+                onHeroChange({
+                  ...hero,
+                  grade,
+                  words: stretchAvailable(grade, hero.words) ? hero.words : 'right',
+                })
+              }
+            />
+            <Choices
+              label="Words"
+              options={wordStretches.map((words) => ({
+                value: words,
+                text: wordStretchLabels[words],
+                disabled: !stretchAvailable(hero.grade, words),
+              }))}
+              value={hero.words}
+              onChange={(words) => onHeroChange({ ...hero, words })}
+            />
+          </>
+        ) : (
+          <Inline gap="3" align="center" wrap="wrap">
+            <Text role="body" style={styles.starring}>
+              ⭐ Starring {hero.name.trim()} · {gradeName(hero.grade)}
+            </Text>
+            <Button variant="ghost" tone="neutral" size="sm" onPress={() => setChanging(true)}>
+              Change
+            </Button>
+          </Inline>
+        )}
 
         <ReadingHelpSettings settings={hero} onChange={onHeroChange} />
 
         <Inline gap="3" wrap="wrap">
           {resumeAt > 0 ? (
-            <Button tone="accent" size="lg" disabled={!ready} onPress={onResume}>
+            <Button tone="accent" size="lg" disabled={!ready} onPress={() => whenNamed(onResume)}>
               🔖 Keep reading
             </Button>
           ) : null}
@@ -725,7 +777,7 @@ function Cover({
             variant={resumeAt > 0 ? 'soft' : 'solid'}
             size="lg"
             disabled={!ready}
-            onPress={onOpen}
+            onPress={() => whenNamed(onOpen)}
           >
             {resumeAt > 0 ? '↺ Start over' : '📖 Open the book'}
           </Button>
@@ -733,6 +785,11 @@ function Cover({
       </Stack>
     </Page>
   );
+}
+
+/** "1st grade", or "Kindergarten" and "Preschool" as they are. */
+function gradeName(grade: SchoolGrade): string {
+  return /^\d/.test(grade) ? `${schoolGradeLabels[grade]} grade` : schoolGradeLabels[grade];
 }
 
 /** One page: its painting, then the words, big enough to read together. */
@@ -904,6 +961,7 @@ function Ending({
 const styles = StyleSheet.create({
   fill: { flex: 1 },
   shrink: { flexShrink: 1 },
+  starring: { fontWeight: '700' },
   center: { textAlign: 'center' },
   moment: { marginTop: 24 },
   answers: { width: '100%', maxWidth: 360 },

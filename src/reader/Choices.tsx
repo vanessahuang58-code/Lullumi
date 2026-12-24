@@ -1,5 +1,6 @@
-import { a11yState, Button, Inline, Stack } from '@reactive/silk-native';
+import { Stack } from '@reactive/silk-native';
 
+import { ChoiceChips } from '@/ui/ChoiceChips';
 import { SettingLabel } from '@/ui/InfoTip';
 
 /** A row of buttons that picks one value, for a grown-up setting. */
@@ -14,7 +15,11 @@ export function Choices<V extends string>({
   readonly label: string;
   /** What the setting does, behind an ⓘ beside its name. */
   readonly about?: string;
-  readonly options: readonly { readonly value: V; readonly text: string }[];
+  readonly options: readonly {
+    readonly value: V;
+    readonly text: string;
+    readonly disabled?: boolean;
+  }[];
   readonly value: V;
   readonly disabled?: boolean;
   readonly onChange: (value: V) => void;
@@ -22,25 +27,12 @@ export function Choices<V extends string>({
   return (
     <Stack gap="2">
       <SettingLabel label={label} about={about} />
-      <Inline gap="2" wrap="wrap" accessibilityRole="radiogroup" accessibilityLabel={label}>
-        {options.map((option) => {
-          const selected = option.value === value;
-          return (
-            <Button
-              key={option.value}
-              tone="accent"
-              variant={selected ? 'solid' : 'soft'}
-              size="sm"
-              disabled={disabled}
-              accessibilityRole="radio"
-              {...a11yState({ checked: selected })}
-              onPress={() => onChange(option.value)}
-            >
-              {option.text}
-            </Button>
-          );
-        })}
-      </Inline>
+      <ChoiceChips
+        label={label}
+        options={options.map((option) => ({ ...option, disabled: disabled || option.disabled }))}
+        value={value}
+        onChange={onChange}
+      />
     </Stack>
   );
 }

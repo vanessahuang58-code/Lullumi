@@ -33,7 +33,7 @@ export function HomeMode() {
             ? 'Bedtime: one calm story with the narrator, then lights off and goodnight.'
             : 'After dinner: tap the pictures, choose the path, read along and earn stickers.'}
         </InfoTip>
-        <Link href="/grownups" asChild>
+        <Link href="/grown-ups" asChild>
           <Button variant="soft" tone="neutral" size="lg" accessibilityLabel="For grown-ups">
             ⚙️
           </Button>

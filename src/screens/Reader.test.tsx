@@ -4,7 +4,7 @@ import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import * as Speech from 'expo-speech';
 
 import { nightOf, type ModeSettingsValues } from '@/modes/settings';
-import { save } from '@/storage/device';
+import { loadSaved, save } from '@/storage/device';
 import { ThemeRoot } from '@/theme/ThemeRoot';
 
 import { Reader } from './Reader';
@@ -113,6 +113,22 @@ describe('Reader', () => {
     expect(screen.queryByText('📖 The book is stuck')).toBeNull();
   });
 
+  it('doesn’t ask again for a name setup already saved, but lets it change', async () => {
+    save('reader-settings', { name: 'Mia', grade: '1', words: 'right' });
+    renderReader('night-bakery');
+    expect(await screen.findByText(/Starring Mia · 1st grade/)).toBeTruthy();
+    expect(screen.queryByPlaceholderText("Child's name")).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Change' }));
+    expect((screen.getByPlaceholderText("Child's name") as HTMLInputElement).value).toBe('Mia');
+  });
+
+  it('opens straight away as the saved hero', async () => {
+    save('reader-settings', { name: 'Mia', grade: 'K', words: 'right' });
+    renderReader('night-bakery');
+    fireEvent.click(await screen.findByRole('button', { name: /Open the book/ }));
+    expect(await screen.findByRole('button', { name: 'Next page' })).toBeTruthy();
+  });
+
   it('says when a book could not open, and opens it on try again', async () => {
     mockLoad.fails = 1;
     renderReader('night-bakery');
@@ -126,6 +142,46 @@ describe('Reader', () => {
     expect(open.getAttribute('aria-disabled')).toBe('true');
     await openAs('Arya');
     expect(await screen.findByText(words(/^Arya collects clouds in glass jars!/))).toBeTruthy();
+  });
+
+  it('keeps words that are not for stories out of the hero name', async () => {
+    renderReader('collected-clouds');
+    await openAs('Stupid Arya');
+    expect(await screen.findByText(words(/^Arya collects clouds in glass jars!/))).toBeTruthy();
+    expect(loadSaved<{ name: string }>('reader-settings')?.name).toBe('Arya');
+    expect(loadSaved<{ notes: { said: string }[] }>('safety-notes')?.notes[0]?.said).toBe(
+      'Stupid Arya',
+    );
+  });
+
+  it('asks for the name only once: a saved child stars in the next book', async () => {
+    save('reader-settings', { name: 'Mia', grade: '1', wordHelp: false });
+    renderReader('collected-clouds');
+    expect(await screen.findByText(/Starring Mia · 1st grade/)).toBeTruthy();
+    expect(screen.queryByPlaceholderText("Child's name")).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Change' }));
+    expect(screen.getByPlaceholderText("Child's name")).toBeTruthy();
+  });
+
+  it('never takes a child’s real name away', async () => {
+    renderReader('collected-clouds');
+    await openAs('Harshit');
+    expect(await screen.findByText(words(/^Harshit collects clouds in glass jars!/))).toBeTruthy();
+  });
+
+  it('stays on the cover, kindly, when the name box holds only words that are not kind', async () => {
+    renderReader('collected-clouds');
+    await openAs('stupid');
+    expect(screen.getByTestId('tucked-away')).toBeTruthy();
+    expect(screen.getByRole('button', { name: /Open the book/ })).toBeTruthy();
+
+    fireEvent.change(screen.getByPlaceholderText("Child's name"), {
+      target: { value: 'my dad hits me' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: /Open the book/ }));
+    expect(await screen.findByTestId('worry')).toBeTruthy();
+    expect((screen.getByPlaceholderText("Child's name") as HTMLInputElement).value).toBe('');
+    expect(loadSaved<{ notes: { kind: string }[] }>('safety-notes')?.notes[0]?.kind).toBe('worry');
   });
 
   it('asks the child by name and opens the next page with the answer', async () => {

@@ -131,7 +131,7 @@ def level(a, rms_db):
 
 def write_mp3(a, path):
     # Variable bit rate: pauses take almost nothing, so it is about a fifth
-    # smaller than a steady 40 kbps at nearly the same sound. The site has room for little more (1 GB on GitHub Pages).
+    # smaller than a steady 40 kbps at nearly the same sound. GitHub Pages has room for 1 GB in all.
     os.makedirs(os.path.dirname(path), exist_ok=True)
     tmp = path + '.wav'
     sf.write(tmp, a, SR)
