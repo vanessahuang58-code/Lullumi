@@ -1,10 +1,11 @@
 import { Badge, Button, Inline, Stack, Text, useReducedMotion } from '@reactive/silk-native';
+import { Image } from 'expo-image';
 import { Link, Stack as Screen } from 'expo-router';
 import { useRef, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Animated, { css } from 'react-native-reanimated';
 
-import { FriendArt } from '@/crew/FriendArt';
+import { FriendArt, HaloMat } from '@/crew/FriendArt';
 import {
   animalKinds,
   crewPlaces,
@@ -14,6 +15,7 @@ import {
   mainIds,
   type CrewFriend,
   type CrewPlace,
+  crewPictures,
 } from '@/crew/friends';
 import { NamePlate, Ribbon } from '@/crew/Parchment';
 import { SoundToggle } from '@/crew/SoundToggle';
@@ -25,7 +27,7 @@ const places = Object.keys(crewPlaces) as CrewPlace[];
 
 /**
  * Meet our companions (Vanessa, 12-23): the four main friends big at the top,
- * then everyone else one at a time, floating on a cloud in a halo of light.
+ * then everyone else one at a time, standing on a glowing placemat in a halo of light.
  * Kids pick up in the air, in the water or on the ground, then step through
  * that group with the arrows or a swipe.
  */
@@ -87,40 +89,82 @@ export function Crew() {
   );
 }
 
-/** Slides in from the side the child is moving toward. */
-const fromRight = css.keyframes({
-  '0%': { opacity: 0, transform: [{ translateX: 70 }, { scale: 0.9 }] },
-  '100%': { opacity: 1, transform: [{ translateX: 0 }, { scale: 1 }] },
+/** How long the last friend takes to melt into mist before the next one forms. */
+const MIST_SECONDS = 0.7;
+
+/** The last friend melts away from their feet up, as the mist rises past them. */
+const meltDown = css.keyframes({
+  '0%': { height: '100%', opacity: 1 },
+  '80%': { opacity: 0.8 },
+  '100%': { height: '0%', opacity: 0 },
 });
-const fromLeft = css.keyframes({
-  '0%': { opacity: 0, transform: [{ translateX: -70 }, { scale: 0.9 }] },
-  '100%': { opacity: 1, transform: [{ translateX: 0 }, { scale: 1 }] },
+const mistUp = css.keyframes({
+  '0%': { opacity: 0, transform: [{ translateY: 0 }, { scale: 0.8 }] },
+  '20%': { opacity: 1 },
+  '100%': { opacity: 0, transform: [{ translateY: -220 }, { scale: 1.3 }] },
 });
-const slide = css.create({
-  right: {
-    animationName: fromRight,
-    animationDuration: '0.45s',
-    animationTimingFunction: 'ease-out',
+/** The next friend gathers out of the mist on the placemat. */
+const gather = css.keyframes({
+  '0%': { opacity: 0, transform: [{ translateY: 10 }, { scale: 0.92 }] },
+  '100%': { opacity: 1, transform: [{ translateY: 0 }, { scale: 1 }] },
+});
+const mist = css.create({
+  melt: {
+    animationName: meltDown,
+    animationDuration: `${MIST_SECONDS}s`,
+    animationTimingFunction: 'ease-in',
+    animationFillMode: 'forwards',
   },
-  left: {
-    animationName: fromLeft,
-    animationDuration: '0.45s',
+  rise: {
+    animationName: mistUp,
+    animationDuration: `${MIST_SECONDS}s`,
+    animationTimingFunction: 'ease-in',
+    animationFillMode: 'forwards',
+  },
+  gather: {
+    animationName: gather,
+    animationDuration: '0.5s',
+    animationDelay: `${MIST_SECONDS - 0.15}s`,
     animationTimingFunction: 'ease-out',
+    animationFillMode: 'backwards',
   },
 });
+
+/** A friend turning into mist, bottom first, where they stood. */
+function Melting({ friend }: { readonly friend: CrewFriend }) {
+  return (
+    <View style={styles.melting} pointerEvents="none">
+      <Animated.View style={[styles.meltWipe, mist.melt]}>
+        <Image
+          source={crewPictures[friend.id]}
+          style={styles.meltPicture}
+          contentFit="contain"
+          contentPosition="bottom"
+          accessible={false}
+        />
+      </Animated.View>
+      <Animated.View style={[styles.mist, mist.rise]}>
+        <View style={[styles.wisp, styles.wispLeft]} />
+        <View style={[styles.wisp, styles.wispMiddle]} />
+        <View style={[styles.wisp, styles.wispRight]} />
+      </Animated.View>
+    </View>
+  );
+}
 
 /** The other friends, one at a time, grouped by where they live. */
 function OtherFriends() {
   const reduced = useReducedMotion();
   const [place, setPlace] = useState<CrewPlace>('air');
   const [at, setAt] = useState(0);
-  const [from, setFrom] = useState<'left' | 'right'>('right');
+  // The friend melting into mist, and a count so each Next plays it again.
+  const [leaving, setLeaving] = useState<{ friend: CrewFriend; n: number }>();
   const touchX = useRef<number>(undefined);
   const group = friendsIn(place);
   const friend = group[at % group.length]!;
 
   const step = (by: number) => {
-    setFrom(by > 0 ? 'right' : 'left');
+    if (!reduced) setLeaving({ friend, n: (leaving?.n ?? 0) + 1 });
     setAt((n) => (n + by + group.length) % group.length);
   };
 
@@ -138,7 +182,7 @@ function OtherFriends() {
             onPress={() => {
               setPlace(one);
               setAt(0);
-              setFrom('right');
+              setLeaving(undefined);
             }}
           >
             {crewPlaces[one]}
@@ -156,29 +200,36 @@ function OtherFriends() {
           if (Math.abs(dx) > 40) step(dx < 0 ? 1 : -1);
         }}
       >
-        <Animated.View
-          key={`${place}-${friend.id}`}
-          style={[styles.slide, !reduced && slide[from]]}
-        >
-          {/* A beam of light behind the friend, who sits in a cloud that hides their feet. */}
+        <Animated.View key={`${place}-${friend.id}`} style={styles.slide}>
+          {/* A beam of light behind the friend, who stands on a glowing halo placemat. */}
           <View style={styles.halo}>
-            <FriendArt friend={friend} width={170} delay={0.2} showOff />
-            <View style={styles.cloud} pointerEvents="none">
-              <View style={[styles.puff, styles.puffLeft]} />
-              <View style={[styles.puff, styles.puffMiddle]} />
-              <View style={[styles.puff, styles.puffRight]} />
+            <View style={styles.matSpot}>
+              <HaloMat />
             </View>
+            {leaving && <Melting key={leaving.n} friend={leaving.friend} />}
+            <Animated.View style={!reduced && leaving && mist.gather}>
+              <FriendArt
+                friend={friend}
+                width={170}
+                delay={leaving ? MIST_SECONDS + 0.4 : 0.2}
+                showOff
+                mat={false}
+              />
+              <View style={styles.matRoom} />
+            </Animated.View>
           </View>
-          <NamePlate big>{friend.id === 'moonmoths' ? 'The Moonmoths' : friend.name}</NamePlate>
-          <Inline gap="2" justify="center" wrap="wrap">
-            <Badge tone="accent" variant="soft">
-              {friend.animal}
-            </Badge>
-            <Badge tone="neutral" variant="soft">
-              {animalKinds[friend.animal]?.kind ?? 'Friend'}
-            </Badge>
-          </Inline>
-          <Points friend={friend} />
+          <Animated.View style={[styles.slide, !reduced && leaving && mist.gather]}>
+            <NamePlate big>{friend.id === 'moonmoths' ? 'The Moonmoths' : friend.name}</NamePlate>
+            <Inline gap="2" justify="center" wrap="wrap">
+              <Badge tone="accent" variant="soft">
+                {friend.animal}
+              </Badge>
+              <Badge tone="neutral" variant="soft">
+                {animalKinds[friend.animal]?.kind ?? 'Friend'}
+              </Badge>
+            </Inline>
+            <Points friend={friend} />
+          </Animated.View>
         </Animated.View>
       </View>
 
@@ -276,16 +327,22 @@ const styles = StyleSheet.create({
     boxShadow:
       '0 0 70px 26px rgba(255, 214, 130, 0.28), inset 0 0 50px 10px rgba(255, 232, 170, 0.22)',
   },
-  cloud: { position: 'absolute', bottom: 6, width: 240, height: 50 },
-  puff: {
+  // The placemat and the melting friend sit exactly where the friend stands.
+  matSpot: { position: 'absolute', bottom: 30, width: 170, height: 60 },
+  melting: { position: 'absolute', bottom: 30 + 170 / 10, width: 170, aspectRatio: 3 / 4 },
+  matRoom: { width: 170, aspectRatio: 10 },
+  meltWipe: { width: 170, overflow: 'hidden' },
+  meltPicture: { width: 170, aspectRatio: 3 / 4 },
+  mist: { position: 'absolute', bottom: -10, left: -10, right: -10, height: 46 },
+  wisp: {
     position: 'absolute',
-    backgroundColor: '#fdfaff',
     borderRadius: 999,
-    boxShadow: '0 0 18px 4px rgba(255, 255, 255, 0.5)',
+    backgroundColor: 'rgba(235, 248, 255, 0.85)',
+    filter: 'blur(8px)',
   },
-  puffLeft: { left: 0, bottom: 0, width: 110, height: 36 },
-  puffMiddle: { left: 60, bottom: 4, width: 120, height: 46 },
-  puffRight: { right: 0, bottom: 0, width: 110, height: 34 },
+  wispLeft: { left: 0, bottom: 4, width: 90, height: 32 },
+  wispMiddle: { left: 50, bottom: 10, width: 100, height: 40 },
+  wispRight: { right: 0, bottom: 2, width: 90, height: 30 },
   points: { gap: 8, alignSelf: 'stretch', paddingHorizontal: 4 },
   point: {
     flexDirection: 'row',
