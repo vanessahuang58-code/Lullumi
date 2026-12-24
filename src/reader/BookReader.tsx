@@ -42,7 +42,7 @@ import {
   prepareNarration,
   say,
 } from '@/reading/speech';
-import type { NarrationVoice } from '@/reading/recorded';
+import type { Narration } from '@/reading/recordedVoice';
 import { spokenWord } from '@/reading/words';
 import { canSave, getWordBank, meetSavedWords, toggleSavedWord } from '@/reading/wordBank';
 import { tellAGrownUp, TuckedAway } from '@/safety/KindNotes';
@@ -256,7 +256,7 @@ function BookFlow({
       <Cover
         book={book}
         hero={hero}
-        onHeroChange={(more) => setChanges({ ...changes, ...more })}
+        onHeroChange={(more) => setChanges((earlier) => ({ ...earlier, ...more }))}
         known={settings.name !== ''}
         resumeAt={resumeAt}
         night={night}
@@ -541,7 +541,8 @@ function BookFlow({
 }
 
 /**
- * Reads the page aloud whenever the page changes.
+ * Reads the page aloud whenever the page changes, in the voice for the time
+ * of day and how far into the book it is.
  * Once it has finished, and after the settling pause, `onRead` runs.
  */
 function Narrator({
@@ -553,13 +554,7 @@ function Narrator({
   at,
   replay,
   onRead,
-}: {
-  readonly voice: NarrationVoice;
-  /** The child's name, which is recorded on its own. */
-  readonly name: string;
-  /** Pages before this one, out of `pages`: night's voice softens towards the end. */
-  readonly page: number;
-  readonly pages: number;
+}: Narration & {
   /** The words to read; nothing is read while this is left out. */
   readonly text: string | undefined;
   /** Which step is showing, so the same words on a new page are read again. */

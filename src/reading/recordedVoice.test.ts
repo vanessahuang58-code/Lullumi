@@ -139,9 +139,7 @@ describe('say with recordings', () => {
 });
 
 describe('getRecordings', () => {
-  const respond = globalThis.fetch;
   afterEach(() => {
-    globalThis.fetch = respond;
     jest.dontMock('expo-constants');
   });
 
