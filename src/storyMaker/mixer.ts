@@ -1,0 +1,769 @@
+import {
+  ageGroups,
+  readingLevels,
+  type AgeGroup,
+  type ChoiceMoment,
+  type ReadingLevel,
+  type StarterStory,
+} from '@/stories/starter/types';
+import { loadDictionary, type Dictionary } from '@/words/dictionary';
+import { schoolGrades, wordGrades, type SchoolGrade } from '@/words/grades';
+
+import { readIdea, isNamedThing, type Idea } from './ideas';
+import {
+  decks,
+  group,
+  habitatOfAnimal,
+  staysHome,
+  type Ingredient,
+  type Setting,
+} from './ingredients';
+import { places } from './places';
+import { seededRandom, type Random } from './random';
+import { storyText } from './storyText';
+import {
+  calmTones,
+  cleverStarts,
+  dayOpenings,
+  dayWeather,
+  extras,
+  firstChoices,
+  friendNames,
+  lessons,
+  nightOpenings,
+  nightWeather,
+  recipes,
+  secondChoices,
+  solutions,
+  wildcards,
+  type ChoiceTemplate,
+  type ExtraPool,
+  type LeanSlot,
+  type Premise,
+  type Recipe,
+  type SolutionStyle,
+  type Tone,
+  type Toned,
+} from './recipes';
+import {
+  fill,
+  Mentions,
+  readsAsMany,
+  withArticle,
+  type Cast,
+  type Line,
+  type Mention,
+} from './template';
+import {
+  storyKinds,
+  type Companion,
+  type MadeStory,
+  type StoryKind,
+  type StoryMaker,
+  type StoryRequest,
+} from './types';
+
+/** What each mascot is, for "Lumi the fox". */
+const mascotKinds: Readonly<Record<Companion, string>> = {
+  Lumi: 'fox',
+  Luna: 'star pup',
+  Dream: 'bunny',
+  Nova: 'cat',
+  Storm: 'wolf',
+};
+
+/** How the art of a mixed story is described, for a future painter. */
+const artStyle =
+  'Lullumi Storybook Galaxy: soft watercolour and ink, deep blue and violet night skies with gold stars, warm glowing light, gentle rounded shapes, calm and kind faces.';
+
+/**
+ * The free Story mixer: hand-written plots and story parts, filled with
+ * ingredients from the child's idea and the ingredient lists.
+ */
+export const storyMixer: StoryMaker = {
+  async make(request) {
+    const seed = Math.floor(Math.random() * 2 ** 32);
+    return mixStory({ ...request, seed }, await loadDictionary());
+  },
+  prepare: loadDictionary,
+};
+
+/** A request with the seed that picks every random choice: the same seed makes the same story. */
+export type MixRequest = StoryRequest & { readonly seed: number };
+
+/** One page: its lines, and where its extra sentences for older readers come from. */
+interface PagePlan {
+  readonly lines: readonly Line[];
+  readonly extras: readonly string[];
+}
+
+/** Keeps track of what this story uses and what is resting. */
+class Picker {
+  private readonly used = new Set<string>();
+  /** How many stories ago each resting key was used: 0 for the last story. */
+  private readonly storiesAgo = new Map<string, number>();
+
+  /** `recent` holds each recent story's keys, newest story first. */
+  constructor(
+    readonly random: Random,
+    recent: readonly (readonly string[])[],
+  ) {
+    recent.forEach((keys, ago) => {
+      for (const key of keys) if (!this.storiesAgo.has(key)) this.storiesAgo.set(key, ago);
+    });
+  }
+
+  isResting(key: string): boolean {
+    return this.storiesAgo.has(key) || this.used.has(key);
+  }
+
+  /** How long a key has rested: used in this story is least, never used is most. */
+  private rest(key: string): number {
+    if (this.used.has(key)) return -1;
+    return this.storiesAgo.get(key) ?? Infinity;
+  }
+
+  /**
+   * One of the items whose key is not resting, else one of those that have
+   * rested longest, without writing it down: for a try that may be thrown away.
+   * Items with more weight come up more often.
+   */
+  draw<T>(items: readonly T[], key: (item: T) => string, weight?: (item: T) => number): T {
+    const fresh = items.filter((item) => !this.isResting(key(item)));
+    // When all are resting, one of the two that have rested longest: no plot comes straight
+    // back, and the order of plots still changes from round to round.
+    const rests = [...new Set(items.map((item) => this.rest(key(item))))].sort((a, b) => b - a);
+    const secondLongest = rests[Math.min(1, rests.length - 1)]!;
+    const pool = fresh.length
+      ? fresh
+      : items.filter((item) => this.rest(key(item)) >= secondLongest);
+    if (!weight) return this.random.pick(pool);
+    let roll = this.random.next() * pool.reduce((sum, item) => sum + weight(item), 0);
+    for (const item of pool) {
+      roll -= weight(item);
+      if (roll < 0) return item;
+    }
+    return pool[pool.length - 1]!;
+  }
+
+  /** Like `draw`, and writes it down. */
+  pick<T>(items: readonly T[], key: (item: T) => string, weight?: (item: T) => number): T {
+    const item = this.draw(items, key, weight);
+    this.used.add(key(item));
+    return item;
+  }
+
+  /** Whether this story already used it. */
+  hasUsed(key: string): boolean {
+    return this.used.has(key);
+  }
+
+  /** Everything this story used. */
+  keys(): readonly string[] {
+    return [...this.used];
+  }
+
+  /** Writes down something used without picking: a part kept after a try, or the child's own word. */
+  note(key: string): void {
+    this.used.add(key);
+  }
+}
+
+/** Makes one story. Exported for tests, which pass the dictionary in. */
+export function mixStory(request: MixRequest, dictionary: Dictionary): MadeStory {
+  const random = seededRandom(request.seed);
+  const idea = readIdea(request.idea, dictionary);
+  const kind: StoryKind = request.kind ?? idea.kindHint ?? random.pick(storyKinds);
+  const recipe = recipes[kind];
+  const night = kind === 'bedtime' || request.mood === 'bedtime';
+  const picker = new Picker(
+    random,
+    request.notebook.recent.map((entry) => entry.keys),
+  );
+  const fits = gradeFilter(dictionary, request.grade);
+
+  const { premise, tone, parts } = pickShape(recipe, idea, night, picker, request.notebook.combos);
+
+  const place = pickPlace(kind, night, premise, idea, picker);
+  const cast = castStory({ night, premise, place, idea, picker, fits, request });
+
+  const pages = planPages({ recipe, premise, parts, tone, night, cast, picker });
+  const pageExtras = pickExtras(pages, cast, random);
+
+  // The two questions come after pages 2 and 6: once the trouble starts, and before the big moment.
+  const choiceTemplates = [
+    pickKeyed(firstChoices, picker, 'choice:first'),
+    pickKeyed(secondChoices, picker, 'choice:second'),
+  ];
+
+  const text = Object.fromEntries(
+    ageGroups.map((age) => [
+      age,
+      Object.fromEntries(
+        readingLevels.map((level) => [level, writeVersion(pages, pageExtras, cast, age, level)]),
+      ),
+    ]),
+  ) as StarterStory['text'];
+
+  // Titles and questions name everyone briefly ("Pip"), as if met already.
+  const allSaid = Mentions.everyoneMet();
+  const title = titleCase(fill(random.pick(premise.titles), cast, allSaid.copy()));
+  const story: MadeStory['story'] = {
+    title,
+    mood: night ? 'bedtime' : 'daytime',
+    blurb: premise.blurb,
+    lesson: random.pick(lessons[parts.style]),
+    artStyle,
+    // What each page's picture shows: the plain full version of the page.
+    scenes: text['4-5'].simple,
+    text,
+    choices: choiceTemplates.map((choice, i) =>
+      choiceMoment(choice, choicePages[i]!, cast, allSaid),
+    ),
+  };
+
+  // Only the words the story really uses, so "Lumi heard" never claims more.
+  // A possessive counts for its word too: "the zebra's stripes" uses "zebra".
+  const tokens =
+    storyText(story)
+      .join(' ')
+      .toLowerCase()
+      .match(/[a-z]+(?:['’][a-z]+)*/g) ?? [];
+  const said = new Set(
+    tokens.flatMap((t) => (contractions.has(t) ? [t] : [t, t.replace(/['’]s$/, '')])),
+  );
+  const used = (word: string) =>
+    word
+      .toLowerCase()
+      .split(' ')
+      .every((w) => said.has(w));
+  return {
+    story,
+    kind,
+    heard: idea.heard.filter(used),
+    ...(place.habitat && { place: place.habitat }),
+    entry: { keys: picker.keys(), combo: parts.combo },
+  };
+}
+
+/** The lists a story's thing, toy, helper, ride and instrument come from. */
+export const thingDecks = ['objects', 'play', 'music', 'travel', 'jobs'] as const;
+
+let listed: ReadonlySet<string> | undefined;
+
+/** Every thing on the lists a story's things come from, by its lowercase name, built once. */
+function listedThings(): ReadonlySet<string> {
+  listed ??= new Set(
+    thingDecks.flatMap((deck) => decks[deck].map((item) => item.text.toLowerCase())),
+  );
+  return listed;
+}
+
+/** "It's", "let's": not possessives, so they never count as "it" or "let". */
+const contractions = new Set(
+  [
+    "it's",
+    "that's",
+    "let's",
+    "there's",
+    "what's",
+    "she's",
+    "he's",
+    "here's",
+    "who's",
+    "where's",
+  ].flatMap((w) => [w, w.replace("'", '’')]),
+);
+
+/**
+ * The plot and its parts, with a shape (plot, climax, solution, ending) the
+ * child has never had. Each try draws them all again; after many tries
+ * (thousands of stories of one kind) a shape may come back. Writes down what
+ * it keeps.
+ */
+function pickShape(
+  recipe: Recipe,
+  idea: Idea,
+  night: boolean,
+  picker: Picker,
+  combos: readonly string[],
+): { premise: Premise; tone: Tone; parts: Parts } {
+  // A mystery's clever moment is its own (page 6), so it is solved another way.
+  const styles: readonly SolutionStyle[] =
+    recipe.kind === 'mystery' ? recipe.styles.filter((s) => s !== 'clever') : recipe.styles;
+  const shapes = new Set(combos);
+  const draw = () => {
+    const premise = drawPremise(recipe, idea, picker);
+    const tone = pickTone(recipe, night, picker.random);
+    return { premise, tone, parts: pickParts(recipe, styles, tone, picker, premise) };
+  };
+  let shape = draw();
+  for (let tries = 0; tries < 30 && shapes.has(shape.parts.combo); tries++) shape = draw();
+  picker.note(premiseKey(recipe, shape.premise));
+  for (const key of shape.parts.keys) picker.note(key);
+  return shape;
+}
+
+/** The ten pages: what each says, and where its extra sentences for older readers come from. */
+function planPages({
+  recipe,
+  premise,
+  parts,
+  tone,
+  night,
+  cast,
+  picker,
+}: {
+  recipe: Recipe;
+  premise: Premise;
+  parts: Parts;
+  tone: Tone;
+  night: boolean;
+  cast: Cast;
+  picker: Picker;
+}): PagePlan[] {
+  const { kind } = recipe;
+  const { random } = picker;
+  const isMystery = kind === 'mystery';
+  // Lines that need something this place doesn't have ("past {place.see}" at a made-up place).
+  const usable = (line: Line) => !needsMissing(line.core, cast);
+  const openings = night ? nightOpenings : dayOpenings;
+  const opening = pickToned(openings, tone, picker, `${night ? 'night' : 'day'}:opening`);
+  // Page 5: a mystery spends it searching or on a first try (its clever find comes on page 6).
+  const lively = !night && !isMystery && random.chance(0.15);
+  const middle = isMystery
+    ? pickKeyed([...recipe.middles, ...recipe.tries], picker, `${kind}:middle`, usable)
+    : lively
+      ? pickKeyed(wildcards, picker, 'wildcard')
+      : pickKeyed(recipe.middles, picker, `${kind}:middle`, usable);
+
+  return [
+    { lines: [opening], extras: ['place', 'smell'] },
+    { lines: [premise.trigger], extras: ['sound', 'buddy'] },
+    { lines: [premise.grow[0]], extras: ['buddy', 'worry'] },
+    { lines: [premise.grow[1]], extras: ['worry', 'place'] },
+    { lines: [middle], extras: ['place', 'smell'] },
+    {
+      lines: isMystery
+        ? [random.pick(cleverStarts), premise.clever]
+        : [pickKeyed(recipe.tries, picker, `${kind}:try`)],
+      extras: ['buddy', 'worry'],
+    },
+    {
+      lines: isMystery && premise.reveal ? [parts.climax, premise.reveal] : [parts.climax],
+      extras: ['worry'],
+    },
+    { lines: parts.solution, extras: ['happy'] },
+    { lines: [parts.aftermath], extras: ['food', 'happy'] },
+    { lines: [parts.ending], extras: ['happy'] },
+  ];
+}
+
+/** The pages (counted from 1) after which the story asks the child a question. */
+const choicePages = [2, 6] as const;
+
+/**
+ * Draws a list item from those `usable` allows (any item when none is),
+ * without writing it down. Its key is `prefix:` and a short fingerprint of the
+ * item's words, so adding or moving a hand-written line never changes what a
+ * child's notebook means.
+ */
+function drawKeyed<T>(
+  items: readonly T[],
+  picker: Picker,
+  prefix: string,
+  usable: (item: T) => boolean = () => true,
+): readonly [T, string] {
+  const keyed = items.map((item) => [item, `${prefix}:${fingerprint(item)}`] as const);
+  const fitting = keyed.filter(([item]) => usable(item));
+  return picker.draw(fitting.length ? fitting : keyed, ([, key]) => key);
+}
+
+/** A short, stable name for a story part, from its words (FNV-1a). */
+function fingerprint(item: unknown): string {
+  const text = JSON.stringify(item);
+  let hash = 0x811c9dc5;
+  for (let i = 0; i < text.length; i++) {
+    hash = Math.imul(hash ^ text.charCodeAt(i), 0x01000193);
+  }
+  return (hash >>> 0).toString(36);
+}
+
+/** Like `drawKeyed`, and writes it down. */
+function pickKeyed<T>(
+  items: readonly T[],
+  picker: Picker,
+  prefix: string,
+  usable?: (item: T) => boolean,
+): T {
+  const [item, key] = drawKeyed(items, picker, prefix, usable);
+  picker.note(key);
+  return item;
+}
+
+/** Whether a template needs a detail of the place that this place doesn't have. */
+function needsMissing(template: string, cast: Cast): boolean {
+  return (['see', 'hear', 'smell', 'food'] as const).some(
+    (field) => template.includes(`{place.${field}}`) && cast.place[field] === '',
+  );
+}
+
+const fitsTone = (tone: Tone) => (item: Toned) => !item.tones || item.tones.includes(tone);
+
+function pickToned(items: readonly Toned[], tone: Tone, picker: Picker, prefix: string): Line {
+  return pickKeyed(items, picker, prefix, fitsTone(tone)).line;
+}
+
+function pickTone(recipe: Recipe, night: boolean, random: Random): Tone {
+  const calm = recipe.tones.filter((t) => calmTones.includes(t));
+  return random.pick(night && calm.length ? calm : recipe.tones);
+}
+
+interface Parts {
+  readonly climax: Line;
+  readonly solution: readonly Line[];
+  readonly style: SolutionStyle;
+  readonly aftermath: Line;
+  readonly ending: Line;
+  readonly combo: string;
+  /** What to write down once this shape is kept. */
+  readonly keys: readonly string[];
+}
+
+/**
+ * A climax, solution, aftermath and ending, preferring ones that are resting
+ * least. Nothing is written down: the caller keeps or throws away the shape.
+ */
+function pickParts(
+  recipe: Recipe,
+  styles: readonly SolutionStyle[],
+  tone: Tone,
+  picker: Picker,
+  premise: Premise,
+): Parts {
+  const { kind } = recipe;
+  const [climax, climaxKey] = drawKeyed(recipe.climaxes, picker, `${kind}:climax`);
+  const style = picker.random.pick(styles);
+  const [solutionLine, solutionKey] =
+    style === 'clever'
+      ? drawKeyed(cleverStarts, picker, 'solution:clever')
+      : drawKeyed(solutions[style], picker, `solution:${style}`);
+  const solution = style === 'clever' ? [solutionLine, premise.clever] : [solutionLine];
+  const [aftermath, aftermathKey] = drawKeyed(recipe.aftermaths, picker, `${kind}:aftermath`);
+  const [ending, endingKey] = drawKeyed(recipe.endings, picker, `${kind}:ending`, fitsTone(tone));
+  return {
+    climax,
+    solution,
+    style,
+    aftermath,
+    ending: ending.line,
+    combo: [premiseKey(recipe, premise), climaxKey, solutionKey, endingKey].join('|'),
+    keys: [climaxKey, solutionKey, aftermathKey, endingKey],
+  };
+}
+
+const premiseKey = (recipe: Recipe, premise: Premise) => `${recipe.kind}/${premise.id}`;
+
+/** Plots that match the idea's words, or lean on what the idea named, come up more often. */
+function drawPremise(recipe: Recipe, idea: Idea, picker: Picker): Premise {
+  return picker.draw(
+    recipe.premises,
+    (p) => premiseKey(recipe, p),
+    (p) => {
+      const hits = p.words.filter((w) => idea.words.has(w)).length;
+      const leans = (p.leansOn ?? []).filter((slot) => ideaHas(idea, slot)).length;
+      return 1 + hits * 6 + leans * 2;
+    },
+  );
+}
+
+function ideaHas(idea: Idea, slot: LeanSlot): boolean {
+  switch (slot) {
+    case 'friend':
+      return idea.friend !== undefined;
+    case 'food':
+      return idea.foods.length > 0;
+    case 'thing':
+      return idea.things.length > 0;
+    case 'toy':
+      return idea.toys.length > 0;
+    case 'ride':
+      return idea.rides.length > 0;
+    case 'instrument':
+      return idea.instruments.length > 0;
+    case 'helper':
+      return idea.helpers.length > 0;
+  }
+}
+
+/**
+ * The place: the one the idea named, else one that suits the story kind, the
+ * time of day, the plot, and where the idea's animal lives.
+ */
+function pickPlace(
+  kind: StoryKind,
+  night: boolean,
+  premise: Premise,
+  idea: Idea,
+  picker: Picker,
+): Setting {
+  if (idea.place) {
+    picker.note(idea.place.id);
+    return idea.place;
+  }
+  const friendAnimal =
+    idea.friend?.ingredient?.deck === 'animals' ? idea.friend.ingredient : undefined;
+  const home = friendAnimal ? habitatOfAnimal(friendAnimal) : undefined;
+  const narrowings: ((p: Setting) => boolean)[] = [
+    (p) => (home && staysHome(home) ? p.habitat === home : true),
+    (p) =>
+      premise.habitats ? p.habitat !== undefined && premise.habitats.includes(p.habitat) : true,
+    (p) => p.fits.includes(kind),
+    (p) => (night ? p.time !== 'day' : p.time !== 'night'),
+  ];
+  // Drop the least important narrowing until some places are left.
+  let pool: readonly Setting[] = [];
+  for (let keep = narrowings.length; keep >= 0 && pool.length === 0; keep--) {
+    pool = places.filter((p) => narrowings.slice(0, keep).every((test) => test(p)));
+  }
+  return picker.pick(pool, (p) => p.id);
+}
+
+/** Whether every word of an ingredient is one a child of this grade knows (or one grade up). */
+function gradeFilter(dictionary: Dictionary, grade: SchoolGrade): (text: string) => boolean {
+  const reach = Math.min(schoolGrades.indexOf(grade), wordGrades.length - 1);
+  // Each story checks the same lists many times over.
+  const checked = new Map<string, boolean>();
+  return (text) => {
+    let fits = checked.get(text);
+    if (fits === undefined) {
+      fits = text
+        .toLowerCase()
+        .split(/[\s-]+/)
+        .every((word) => {
+          const known = dictionary.lookup(word);
+          if (!known?.grade || known.grade === 'stretch') return false;
+          return wordGrades.indexOf(known.grade) <= reach;
+        });
+      checked.set(text, fits);
+    }
+    return fits;
+  };
+}
+
+interface CastInputs {
+  readonly night: boolean;
+  readonly premise: Premise;
+  readonly place: Setting;
+  readonly idea: Idea;
+  readonly picker: Picker;
+  readonly fits: (text: string) => boolean;
+  readonly request: StoryRequest;
+}
+
+function castStory({ night, premise, place, idea, picker, fits, request }: CastInputs): Cast {
+  const random = picker.random;
+  const buddyName: Companion = request.companion ?? (night ? 'Luna' : 'Lumi');
+  const palName = random.pick(
+    (Object.keys(mascotKinds) as Companion[]).filter((c) => c !== buddyName),
+  );
+
+  /** An ingredient from the idea when it named one, else a fresh one that fits the child's grade. */
+  const choose = (said: readonly string[], items: readonly Ingredient[], slot: string): string => {
+    const asked = said.find((text) => !picker.hasUsed(`${slot}:${text.toLowerCase()}`));
+    if (asked) {
+      picker.note(`${slot}:${asked.toLowerCase()}`);
+      return asked;
+    }
+    const readable = items.filter((item) => fits(item.text));
+    const item = picker.pick(
+      readable.length ? readable : items,
+      (i) => `${slot}:${i.text.toLowerCase()}`,
+    );
+    return item.text;
+  };
+  const named = (text: string): Mention => {
+    const many = listedThings().has(text.toLowerCase()) && readsAsMany(text);
+    return { first: many ? text : withArticle(text), later: `the ${text}`, kind: text, many };
+  };
+
+  const friend = castFriend(place, idea, picker, fits);
+  const toys = group('play', 'Classic toys');
+  const rides = decks.travel.filter(isNamedThing);
+  const instruments = group('music', 'Instruments');
+  const games = [
+    ...group('play', 'Outdoor games and play'),
+    ...group('play', night ? 'Calm bedtime activities' : 'Rainy day indoor games'),
+  ];
+
+  return {
+    buddy: {
+      first: `${buddyName} the ${mascotKinds[buddyName]}`,
+      later: buddyName,
+      kind: mascotKinds[buddyName],
+    },
+    pal: {
+      first: `${palName} the ${mascotKinds[palName]}`,
+      later: palName,
+      kind: mascotKinds[palName],
+    },
+    friend,
+    thing: named(choose(idea.things, decks.objects, 'thing')),
+    toy: named(choose(idea.toys, toys, 'toy')),
+    // Not the friend's own job: "a firefighter named Sam" has no second firefighter.
+    helper: named(
+      choose(
+        idea.helpers,
+        decks.jobs.filter((job) => job.text !== idea.friend?.kind),
+        'helper',
+      ),
+    ),
+    ride: named(choose(idea.rides, rides, 'ride')),
+    instrument: named(choose(idea.instruments, instruments, 'instrument')),
+    food: choose(idea.foods, decks.foods, 'food'),
+    place,
+    sound: choose([], decks.sounds, 'sound'),
+    game: choose([], games, 'game').toLowerCase(),
+    plant: choose(
+      idea.plants,
+      [...group('plants', 'Trees'), ...group('plants', 'Flowers')],
+      'plant',
+    ),
+    weather: random.pick(night ? nightWeather : dayWeather),
+    feeling: random.pick(['happy', 'proud', 'cozy', 'joyful', 'thankful', 'peaceful', 'cheerful']),
+    worry: random.pick(['nervous', 'worried', 'unsure', 'wobbly', 'shy']),
+    problem: premise.problem,
+    goal: premise.goal,
+    fixed: premise.fixed,
+  };
+}
+
+/**
+ * The new friend: the one the idea asked for, else an animal or creature
+ * that lives where the story is, with a fresh name.
+ */
+function castFriend(
+  place: Setting,
+  idea: Idea,
+  picker: Picker,
+  fits: (text: string) => boolean,
+): Mention {
+  const random = picker.random;
+  let kind: string;
+  if (idea.friend) {
+    // Only a name ("a friend called Bo"): a new friend of no particular kind.
+    kind = idea.friend.kind ?? 'new friend';
+    picker.note(`friend:${kind.toLowerCase()}`);
+  } else {
+    const local = decks.animals.filter((a) => {
+      const home = habitatOfAnimal(a);
+      // At a place with no habitat (a town), anyone but sea and long-ago animals can visit;
+      // animals that live in many places (birds) visit anywhere but under the sea.
+      if (place.habitat === undefined) return !staysHome(home);
+      return home === place.habitat || (home === undefined && place.habitat !== 'ocean');
+    });
+    const pool = random.chance(0.25) ? decks.creatures : local.length ? local : decks.animals;
+    const readable = pool.filter((item) => fits(item.text));
+    kind = picker.pick(
+      readable.length ? readable : pool,
+      (a) => `friend:${a.text.toLowerCase()}`,
+    ).text;
+  }
+  const name = idea.friend?.name ?? picker.pick(friendNames, (n) => `name:${n}`);
+  if (idea.friend?.name) picker.note(`name:${name}`);
+  const about = idea.friend?.about ? ` ${idea.friend.about}` : '';
+  return { first: `${withArticle(kind)} named ${name}${about}`, later: name, kind };
+}
+
+/** Up to three extra sentences per page for older readers, none used twice in a story. */
+function pickExtras(
+  pages: readonly PagePlan[],
+  cast: Cast,
+  random: Random,
+): readonly (readonly string[])[] {
+  const usedTemplates = new Set<string>();
+  return pages.map((page) => {
+    const chosen: string[] = [];
+    // Not what the page already says: a page about the sounds there gets no extra sound sentence.
+    const said = page.lines.map((l) => l.core).join(' ');
+    const repeats = (template: string) =>
+      (['{place.see}', '{place.hear}', '{place.smell}', '{place.food}', '{sound}'] as const).some(
+        (slot) => template.includes(slot) && said.includes(slot),
+      );
+    const pools = [...page.extras, 'buddy', 'happy'] as ExtraPool[];
+    for (let round = 0; chosen.length < 3 && round < 6; round++) {
+      const pool = pools[round % pools.length]!;
+      const options = extras[pool].filter(
+        (t) => !usedTemplates.has(t) && !needsMissing(t, cast) && !repeats(t),
+      );
+      if (options.length === 0) continue;
+      const template = random.pick(options);
+      usedTemplates.add(template);
+      chosen.push(template);
+    }
+    return chosen;
+  });
+}
+
+/** How each version reads: very short lines or full ones, and how many extra sentences per page. */
+const versionShapes: Readonly<
+  Record<AgeGroup, Readonly<Record<ReadingLevel, readonly ['tiny' | 'core', number]>>>
+> = {
+  '2-3': { simple: ['tiny', 0], harder: ['tiny', 0], challenging: ['core', 0] },
+  '4-5': { simple: ['core', 0], harder: ['core', 0], challenging: ['core', 1] },
+  '6-7': { simple: ['core', 1], harder: ['core', 1], challenging: ['core', 2] },
+  '8-9': { simple: ['core', 2], harder: ['core', 2], challenging: ['core', 3] },
+};
+
+function writeVersion(
+  pages: readonly PagePlan[],
+  pageExtras: readonly (readonly string[])[],
+  cast: Cast,
+  age: AgeGroup,
+  level: ReadingLevel,
+): readonly string[] {
+  const [form, extraCount] = versionShapes[age][level];
+  const said = new Mentions();
+  return pages.map((page, i) =>
+    [
+      ...page.lines.map((l) => fill(l[form], cast, said)),
+      ...(pageExtras[i] ?? []).slice(0, extraCount).map((t) => fill(t, cast, said)),
+    ].join(' '),
+  );
+}
+
+function choiceMoment(
+  choice: ChoiceTemplate,
+  afterPage: number,
+  cast: Cast,
+  said: Mentions,
+): ChoiceMoment {
+  const write = (text: string) => fill(text, cast, said.copy());
+  return {
+    afterPage,
+    ask: write(choice.ask),
+    options: [
+      {
+        icon: choice.options[0].icon,
+        label: write(choice.options[0].label),
+        line: write(choice.options[0].line),
+      },
+      {
+        icon: choice.options[1].icon,
+        label: write(choice.options[1].label),
+        line: write(choice.options[1].line),
+      },
+    ],
+  };
+}
+
+/** Capital letters on the main words of a title. */
+function titleCase(title: string): string {
+  const small = new Set(['a', 'an', 'the', 'and', 'of', 'to', 'in', 'on', 'at', 'for', 'with']);
+  return title
+    .split(' ')
+    .map((word, i) =>
+      i > 0 && small.has(word) ? word : word.charAt(0).toUpperCase() + word.slice(1),
+    )
+    .join(' ');
+}

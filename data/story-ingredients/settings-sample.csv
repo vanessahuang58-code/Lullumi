@@ -1,0 +1,101 @@
+id,kind,setting,you_see,you_hear,you_smell,local_food,best_for,fits_story_types,fun_fact_ids
+S0001,City,Venice canals at sunset,gondolas and striped poles,boatmen singing,salty water and bread,gelato,both,Silly;Mystery;Teamwork,F030
+S0002,City,Naples pizza street,wood-fired ovens and scooters,dough slapping and laughter,warm tomato and basil,pizza Margherita,day,Silly;Teamwork,F031
+S0003,City,Kyoto bamboo path,tall green bamboo and lanterns,bamboo creaking in wind,fresh rain and tea,mochi,both,Mystery;Bedtime,F040
+S0004,City,Marrakech night market,lanterns and colourful rugs,drums and storytellers,mint tea and spices,orange juice and flatbread,night,Mystery;Teamwork,
+S0005,City,Reykjavik harbour,painted houses and fishing boats,seagulls and creaking ropes,cold sea air,warm bread from a hot spring,both,Mystery;Bedtime,
+S0006,City,Paris rooftops,chimneys and the Eiffel Tower,pigeons cooing,fresh croissants,croissant,both,Silly;Mystery,F006
+S0007,City,Amsterdam bike lanes,thousands of bikes and canals,bike bells ringing,stroopwafels,stroopwafel,day,Silly;Teamwork,F047
+S0008,City,Mexico City chocolate shop,tall cups of hot chocolate,a spinning wooden whisk,cinnamon and cocoa,hot chocolate,both,Silly;Teamwork,F046
+S0009,Neighbourhood,the corner bakery before sunrise,flour clouds and ovens,the bell over the door,warm bread,cinnamon buns,both,Silly;Mystery;Bedtime,
+S0010,Neighbourhood,the fire station,a shiny red fire truck,a friendly siren test,soap and rubber boots,chili from the station kitchen,day,Teamwork;Silly,F058
+S0011,Neighbourhood,the vet clinic,a kitten with a bandage,gentle purring,clean towels,dog biscuits (for dogs!),day,Teamwork;Mystery,
+S0012,Neighbourhood,the laundromat,spinning washing machines,swish swish and a buzzer,fresh soap,vending machine crackers,both,Silly;Mystery,
+S0013,Neighbourhood,the library after closing,tall shelves and one lamp,pages rustling,old books,cookies the librarian forgot,night,Mystery;Bedtime,F056
+S0014,Neighbourhood,the hair salon,mirrors and spinning chairs,hair dryers humming,shampoo,lollipops at the desk,day,Silly,
+S0015,Neighbourhood,the farm stand,crates of pumpkins and berries,chickens clucking,hay and apples,fresh strawberries,day,Teamwork;Silly,F059
+S0016,Neighbourhood,the supermarket at closing time,long empty aisles,carts squeaking,fruit and bread,a mystery banana,night,Silly;Mystery,F015
+S0017,Nature,the rainforest canopy,giant leaves and parrots,frogs and rain drips,wet earth and flowers,mango,both,Teamwork;Galaxy,F026
+S0018,Nature,a desert oasis,palm trees and blue water,wind whistling over sand,warm dates,dates,both,Mystery;Bedtime,
+S0019,Nature,a coral reef,bright fish and sea turtles,bubbles popping,salty sea,seaweed snacks,day,Mystery;Teamwork,
+S0020,Nature,a glacier ice cave,glowing blue ice walls,drip drip echoes,cold clean air,hot cocoa from a flask,both,Mystery;Galaxy,
+S0021,Nature,a bamboo forest with pandas,pandas munching,crunch crunch,green leaves,bamboo shoots,both,Silly;Bedtime,F040;F041
+S0022,Nature,a mountain meadow,wildflowers and goats,cowbells,grass and clover,cheese and bread,day,Silly;Teamwork,F029
+S0023,Nature,a firefly field at dusk,little blinking lights,crickets,summer grass,berries,night,Bedtime;Mystery,
+S0024,Event,a birthday party in the backyard,balloons and a cake,party horns,frosting,birthday cake,day,Silly;Teamwork,
+S0025,Event,a Lunar New Year parade,a long dragon dance and red lanterns,drums and firecracker pops,dumplings,dumplings,night,Galaxy;Teamwork,
+S0026,Event,sports day at school,ribbons and a finish line,cheering and whistles,cut grass,orange slices,day,Teamwork;Silly,
+S0027,Event,moving day,cardboard boxes everywhere,tape ripping,new paint,pizza on the floor,day,Teamwork;Bedtime,
+S0028,Event,a Diwali night,rows of little lamps,sparklers fizzing,sweets and candles,ladoos,night,Bedtime;Galaxy,
+S0029,Event,a snow day with no school,snowmen and sleds,boots crunching,woodsmoke,marshmallows,day,Silly;Teamwork,F028
+S0030,Event,a grandparent's surprise visit,a suitcase full of gifts,doorbell and hugs,perfume and cookies,grandma's cookies,both,Teamwork;Bedtime,
+S0031,Space,the Moon Bakery,crescent ovens and star sprinkles,the moon timer dinging,toasted moon dust,star-shaped cookies,night,Silly;Bedtime,F017
+S0032,Space,Saturn's ring ice rink,icy rings and a huge planet,skates swishing,cold sparkly air,frozen fruit pops,both,Galaxy;Silly,F019
+S0033,Space,a comet's tail,a glowing trail of dust,a soft whoosh,nothing (it's space!),freeze-dried ice cream,night,Galaxy,
+S0034,Space,a Mars farm,red dust and glass domes,robots humming,soil and tomatoes,Mars tomatoes,day,Galaxy;Teamwork,F042;F043
+S0035,Space,the Lullumi sleepy nebula,purple clouds and baby stars,a soft hum like a lullaby,lavender,warm milk,night,Bedtime,
+S0036,Space,the Moon landing site,footprints and a flag,radio crackle,nothing (no air),space snacks,both,Galaxy;Mystery,F018
+S0037,Space,Venus slow-day station,yellow clouds,thunder far away,hot air,cool cucumber slices,day,Galaxy;Silly,F003
+S0038,History,dinosaur days,a long-necked dinosaur and ferns,a far-off roar,swampy plants,giant ferns (for dinos),day,Galaxy;Silly,F037;F038
+S0039,History,ancient Egypt by the pyramids,pyramids and the river Nile,camels grunting,warm sand,flatbread and figs,day,Mystery;Teamwork,F035;F036
+S0040,History,a Viking longhouse,a long fire and shields,a harp and stories,smoke and stew,fish stew,night,Teamwork;Bedtime,F039
+S0041,History,a medieval castle kitchen,huge pots and a spit,clanging pans,roasting apples,baked apples,both,Silly;Mystery,
+S0042,History,the first hot-air balloon flight,a giant painted balloon,a crowd gasping,smoke and grass,French pastries,day,Silly;Galaxy,F044
+S0043,History,an old-time train station,a steam train puffing,a conductor's whistle,coal and coffee,pretzels,both,Mystery;Teamwork,
+S0044,History,Chinese paper workshop long ago,sheets of paper drying,water splashing,wet plants,rice buns,day,Mystery;Teamwork,F051
+S0045,Imaginary,a library where books fly south for winter,books flapping like birds,pages fluttering,old paper,alphabet soup,both,Silly;Mystery,
+S0046,Imaginary,the cloud post office,clouds sorting letters,a rubber stamp thump,rain,cloud candy floss,both,Silly;Teamwork,
+S0047,Imaginary,a town where it rains jelly beans,colourful drops and umbrellas,plink plink,sugar,jelly beans,day,Silly,
+S0048,Imaginary,the lost-sock kingdom,mountains of odd socks,sock puppets whispering,clean laundry,sock-shaped cookies,both,Silly;Mystery,
+S0049,Imaginary,the dream garden,flowers that glow when you yawn,soft humming bees,honey,honey toast,night,Bedtime,F002
+S0050,Imaginary,a carnival on a cloud,a carousel of clouds,a music box tune,popcorn,popcorn,both,Silly;Teamwork,
+S0051,Landmark,the Great Pyramid of Giza,huge stone steps,wind and camels,dust,dates,day,Mystery;Galaxy,F035
+S0052,Landmark,the Eiffel Tower at night,twinkling lights,the city below,crepes,crepes,night,Bedtime;Mystery,F006
+S0053,Landmark,the Statue of Liberty,a green giant with a torch,ferry horns,sea air,soft pretzels,day,Galaxy;Teamwork,F033;F034
+S0054,Landmark,Machu Picchu,stone terraces in the clouds,llamas humming,mountain air,roasted corn,day,Mystery;Galaxy,
+S0055,Landmark,the Great Wall of China,a wall running over hills,wind and footsteps,pine trees,steamed buns,day,Teamwork;Galaxy,
+S0056,Landmark,Mount Everest base camp,prayer flags and tents,flags flapping,cold air,hot noodle soup,both,Galaxy;Teamwork,F029
+S0057,Landmark,Niagara Falls,a giant waterfall and rainbows,a thundering roar,mist,maple candy,day,Galaxy;Silly,
+S0058,Home,Mom's house kitchen,the fridge covered in drawings,the kettle whistling,pancakes,pancakes,day,Silly;Teamwork,
+S0059,Home,Dad's house backyard,a tree swing and a sandbox,birds and the hose,cut grass,lemonade,day,Silly;Teamwork,
+S0060,Home,Grandma's kitchen table,a tablecloth and a cookie jar,a ticking clock,baking cookies,cookies,both,Bedtime;Mystery,
+S0061,Home,a blanket fort in the living room,pillows and fairy lights,rain on the window,popcorn,popcorn,night,Bedtime;Silly,
+S0062,Home,the long car ride,fields rushing past,the radio and tires humming,car snacks,crackers,day,Silly;Mystery,
+S0063,Home,bath time,bubbles and a rubber duck,splashing,bubble bath,none (bath!),night,Silly;Bedtime,
+S0064,Home,the attic,old trunks and dusty light,creaky boards,old wood,a forgotten candy tin,day,Mystery,
+S0065,Future,a robot city,robots walking dogs,beeps and whirs,clean metal,robot-made waffles,both,Galaxy;Silly,
+S0066,Future,an underwater school,fish swimming past windows,bubbles and a bell,sea air,seaweed crisps,day,Teamwork;Mystery,
+S0067,Future,a flying school bus,clouds outside the windows,a gentle propeller hum,fresh air,lunchbox sandwiches,day,Silly;Teamwork,
+S0068,Future,a vertical farm tower,plants stacked to the sky,water trickling,green leaves,crunchy lettuce,day,Teamwork,
+S0069,Future,the moon hotel,beds that float a little,soft beeps,lavender,space pudding,night,Bedtime;Galaxy,
+S0070,US,Yellowstone geysers,a geyser shooting up,whoosh and bubbling mud,eggy steam,trail mix,day,Galaxy;Mystery,
+S0071,US,a Maine lighthouse,a lighthouse beam over waves,foghorn,salty air,blueberry muffins,night,Bedtime;Mystery,
+S0072,US,a New Orleans music street,trumpets and balconies,jazz music,fried dough,beignets,both,Silly;Teamwork,
+S0073,US,a Texas rodeo fair,cowboy hats and ponies,banjo music,barbecue,corn on the cob,day,Silly;Teamwork,
+S0074,US,Hawaii volcano beach,black sand and turtles,waves,flowers,shave ice,day,Galaxy;Bedtime,
+S0075,US,the Grand Canyon at dawn,red and orange cliffs,an echo,desert air,granola,day,Galaxy;Mystery,
+S0076,US,an Alaska snow village,sled dogs and northern lights,dogs howling happily,woodsmoke,salmon,night,Bedtime;Galaxy,
+S0077,Tiny,inside a teapot,a tea lake and a sugar cube island,bubbles,peppermint tea,a sugar cube,both,Silly;Bedtime,
+S0078,Tiny,an ant hill city,tunnels and busy ants,tiny footsteps,soil,a crumb of bread,day,Teamwork,
+S0079,Tiny,a giant's shoe,a shoelace bridge,giant snoring,old leather,a giant's crumb,both,Silly,
+S0080,Tiny,inside a music box,a spinning dancer,a tinkling tune,polished wood,none,night,Bedtime,
+S0081,Tiny,a dollhouse at midnight,tiny furniture,a cuckoo clock,dust and lavender,thimble-sized cupcakes,night,Mystery;Silly,
+S0082,Ride,a sleeper train through Norway,snowy mountains,clackety-clack,hot cocoa,waffles,night,Bedtime;Mystery,F010
+S0083,Ride,a hot-air balloon over Turkey's fairy chimneys,balloons at sunrise,whoosh of the burner,morning air,simit bread,day,Galaxy;Bedtime,
+S0084,Ride,a yellow submarine,fish at the windows,sonar ping,sea air,fish-shaped crackers,both,Mystery;Teamwork,
+S0085,Ride,Japan's bullet train,fields zooming past,a smooth whoosh,green tea,a bento box,day,Silly;Galaxy,F045
+S0086,Ride,a ferry to an island,seagulls and waves,a ship's horn,salt and sunscreen,ice cream,day,Teamwork;Bedtime,
+S0087,Country,Japan,cherry blossoms and temples,temple bells,cherry blossoms,sushi rolls,both,Mystery;Bedtime,F008
+S0088,Country,Brazil,a carnival and rainforest,samba drums,tropical fruit,cheese bread,day,Silly;Galaxy,F052
+S0089,Country,Kenya,giraffes on the savanna,birds and wind,dry grass,chapati,day,Galaxy;Teamwork,F053
+S0090,Country,Peru,mountains and llamas,flutes,mountain air,potatoes of many colours,day,Mystery;Teamwork,F054
+S0091,Country,India,bright markets and elephants,bells and music,spices,mango lassi,both,Teamwork;Galaxy,F050
+S0092,Country,Australia,koalas and red rocks,kookaburras laughing,eucalyptus,a lamington cake,day,Silly;Bedtime,F012;F048
+S0093,Country,Canada,lakes and maple trees,loons calling,pine and maple,maple syrup pancakes,both,Bedtime;Teamwork,F049
+S0094,Country,Greenland,icebergs and colourful houses,ice cracking,cold sea,fish soup,both,Galaxy;Bedtime,F055
+S0095,Country,Netherlands,windmills and tulip fields,windmill sails turning,tulips,cheese,day,Silly;Teamwork,F047
+S0096,Country,Norway,fjords and the midnight sun,waterfalls,pine,brown cheese on waffles,both,Galaxy;Bedtime,F010
+S0097,Country,China,mountains and lanterns,drums,dumplings,dumplings,both,Teamwork;Galaxy,F051
+S0098,Country,Egypt,pyramids and the Nile,boat horns,warm sand,koshari,day,Mystery,F035
+S0099,Country,Italy,old towns and lemon trees,church bells and scooters,lemons and bread,pasta,day,Silly;Teamwork,F031
+S0100,Country,Mexico,colourful streets and papel picado,mariachi music,tortillas,tacos,both,Silly;Teamwork,F046

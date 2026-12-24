@@ -1,3 +1,4 @@
+import { DataProvider } from '@data-client/react';
 import { describe, expect, it, jest } from '@jest/globals';
 import { fireEvent, render, screen } from '@testing-library/react';
 
@@ -20,9 +21,11 @@ jest.mock('@/stories/catalog', () => {
 
 function renderHome() {
   render(
-    <ThemeRoot>
-      <Home />
-    </ThemeRoot>,
+    <DataProvider>
+      <ThemeRoot>
+        <Home />
+      </ThemeRoot>
+    </DataProvider>,
   );
 }
 
@@ -33,11 +36,11 @@ describe('Home', () => {
     expect(screen.getByText(/where your child is the hero/)).toBeTruthy();
   });
 
-  it('keeps the story maker disabled until it is built', () => {
+  it('opens the story mixer from the New story button', () => {
     renderHome();
-    expect(screen.getByRole('button', { name: /New story/ }).getAttribute('aria-disabled')).toBe(
-      'true',
-    );
+    const button = screen.getByRole('link', { name: /New story/ });
+    expect(button.getAttribute('aria-disabled')).not.toBe('true');
+    expect(button.getAttribute('href')).toMatch(/\/make$/);
   });
 
   it('offers two vibes and shows stories only once one is picked', () => {
