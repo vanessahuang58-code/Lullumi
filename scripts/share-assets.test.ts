@@ -47,6 +47,21 @@ describe('share-assets', () => {
     );
   });
 
+  it("drops a preview's recordings only when all of them match the live ones", () => {
+    const recordings = (at: string, clip: string) => {
+      write(`${at}narration/manifest.json`, '{}');
+      write(`${at}narration/day/names/mia.mp3`, clip);
+    };
+    recordings('', 'mia');
+    recordings(`${preview}/`, 'mia, said anew');
+    share();
+    expect(has(`${preview}/narration/manifest.json`)).toBe(true);
+    recordings(`${preview}/`, 'mia');
+    share();
+    expect(has(`${preview}/narration`)).toBe(false);
+    expect(read('narration/day/names/mia.mp3')).toBe('mia');
+  });
+
   it('keeps a file that left the live site only while a preview uses it', () => {
     share();
     git('add', '-A');

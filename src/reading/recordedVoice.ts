@@ -48,11 +48,16 @@ interface Recordings {
 /** The list of recordings; a slow one is given up on, so the device can read. */
 export const getRecordings = new Endpoint(
   async (): Promise<Recordings> => {
-    const signal = AbortSignal.timeout?.(5_000);
     for (const site of sites) {
       const folder = `${site}/narration/`;
-      const response = await fetch(`${folder}manifest.json`, { signal });
-      if (response.ok) return { folder, manifest: (await response.json()) as NarrationManifest };
+      try {
+        const response = await fetch(`${folder}manifest.json`, {
+          signal: AbortSignal.timeout?.(5_000),
+        });
+        if (response.ok) return { folder, manifest: (await response.json()) as NarrationManifest };
+      } catch {
+        // Too slow or unreachable: the next site may still have them.
+      }
     }
     throw new Error('No recordings on this site');
   },
