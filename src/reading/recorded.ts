@@ -63,7 +63,8 @@ export function clipsFor(
   text: string,
   name: string,
 ): readonly Clip[] | undefined {
-  const recordedName = manifest.names.find((known) => nameSlug(known) === nameSlug(name));
+  const slug = nameSlug(name);
+  const nameRecorded = () => manifest.names.some((known) => nameSlug(known) === slug);
   const clips: Clip[] = [];
   // Not a plain lookup, which would find "constructor" and the like in any object.
   const piecesOf = (sentence: string) =>
@@ -76,8 +77,7 @@ export function clipsFor(
     const rest = all.slice(at).join(' ');
     for (const piece of pieces) {
       if (piece === nameSlot || piece === possessiveSlot) {
-        if (recordedName === undefined) return undefined;
-        const slug = nameSlug(recordedName);
+        if (!nameRecorded()) return undefined;
         clips.push({ path: `names/${slug}${piece === possessiveSlot ? '-s' : ''}`, rest });
       } else clips.push({ path: piece, rest });
     }

@@ -42,6 +42,7 @@ import {
   prepareNarration,
   say,
 } from '@/reading/speech';
+import type { NarrationVoice } from '@/reading/recorded';
 import { spokenWord } from '@/reading/words';
 import { canSave, getWordBank, meetSavedWords, toggleSavedWord } from '@/reading/wordBank';
 import { tellAGrownUp, TuckedAway } from '@/safety/KindNotes';
@@ -517,13 +518,16 @@ function BookFlow({
           cheer={!night}
         />
       ) : null}
-      <Storyteller
-        night={night}
+      <Narrator
+        voice={night ? 'night' : 'day'}
         name={name}
         page={steps.slice(0, current).filter((step) => step.kind === 'page').length}
-        pages={steps.filter((step) => step.kind === 'page').length}
+        pages={pages.length}
+        text={narration}
+        at={current}
+        replay={replay}
+        onRead={() => heard(current)}
       />
-      <Narrator text={narration} at={current} replay={replay} onRead={() => heard(current)} />
       {inTheDark && lastPage?.kind === 'page' ? (
         <LightsOff
           text={pageWords(lastPage.page)}
@@ -537,37 +541,25 @@ function BookFlow({
 }
 
 /**
- * Tells the storyteller whose book it is, by day or night, and how far in:
- * night's voice grows softer and slower towards the end. Placed before the
- * Narrator, so its words already know.
- */
-function Storyteller({
-  night,
-  name,
-  page,
-  pages,
-}: {
-  readonly night: boolean;
-  readonly name: string;
-  readonly page: number;
-  readonly pages: number;
-}) {
-  useEffect(() => {
-    narrateAs({ voice: night ? 'night' : 'day', name, page, pages });
-  }, [night, name, page, pages]);
-  return null;
-}
-
-/**
  * Reads the page aloud whenever the page changes.
  * Once it has finished, and after the settling pause, `onRead` runs.
  */
 function Narrator({
+  voice,
+  name,
+  page,
+  pages,
   text,
   at,
   replay,
   onRead,
 }: {
+  readonly voice: NarrationVoice;
+  /** The child's name, which is recorded on its own. */
+  readonly name: string;
+  /** Pages before this one, out of `pages`: night's voice softens towards the end. */
+  readonly page: number;
+  readonly pages: number;
   /** The words to read; nothing is read while this is left out. */
   readonly text: string | undefined;
   /** Which step is showing, so the same words on a new page are read again. */
@@ -577,6 +569,8 @@ function Narrator({
   readonly onRead: () => void;
 }) {
   const read = useEffectEvent(onRead);
+  // Before the reading below, so its words come in the right voice.
+  useEffect(() => narrateAs({ voice, name, page, pages }), [voice, name, page, pages]);
   useEffect(() => {
     if (text === undefined) return;
     let live = true;
