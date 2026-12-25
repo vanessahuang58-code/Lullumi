@@ -1,4 +1,5 @@
-import { drawnCover, paintedById } from '@/reader/books';
+import { drawnCover } from '@/reader/books';
+import { paintedPages } from '@/reader/paintedPages';
 
 import { library } from './library';
 import { withName } from './starter/reading';
@@ -20,39 +21,33 @@ export interface Story {
   readonly blurb?: string;
 }
 
-/** Uppercases the first letter, so a blurb that opens with "your child" starts a sentence. */
-function capitalizeFirst(text: string): string {
+/**
+ * A story's blurb for the shelf, which is for grown-ups choosing, before a hero is named.
+ * One that opens with "your child" still starts with a capital.
+ */
+export function shelfBlurb(blurb: string): string {
+  const text = withName(blurb, 'your child');
   return text.charAt(0).toUpperCase() + text.slice(1);
-}
-
-const shelfEntry = new Map(library.map((entry) => [entry.id, entry]));
-
-function paintedEntry(id: string) {
-  const entry = shelfEntry.get(id);
-  if (!entry) throw new Error(`Painted book ${id} is not in src/stories/library.ts`);
-  return entry;
 }
 
 /**
  * The stories on the shelf, every one ready to read: the painted books first,
- * then the starter library. Until the story maker saves the family's own
- * stories, the shelf holds Lullumi's hand-written starter stories.
+ * then the starter library. The family's own stories are on their own row
+ * (src/stories/MadeShelf.tsx).
  */
 export const stories: readonly Story[] = [
-  // Painted books first, in their own order.
-  ...[...paintedById.keys()].map(paintedEntry),
-  ...library.filter((entry) => !paintedById.has(entry.id)),
+  ...library.filter((entry) => paintedPages.has(entry.id)),
+  ...library.filter((entry) => !paintedPages.has(entry.id)),
 ].map((entry) => {
-  const pictures = paintedById.get(entry.id)?.pictures;
+  const pictures = paintedPages.get(entry.id);
   return {
     id: entry.id,
     title: entry.title,
     mood: entry.mood,
     ...(entry.genre ? { genre: entry.genre } : {}),
-    pages: pictures?.length ?? entry.pages,
+    pages: entry.pages,
     cover: pictures?.[0] ?? drawnCover(entry.id),
-    // The shelf is for grown-ups choosing, before a hero is named.
-    blurb: capitalizeFirst(withName(entry.blurb, 'your child')),
+    blurb: shelfBlurb(entry.blurb),
   };
 });
 

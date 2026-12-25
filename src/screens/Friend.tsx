@@ -8,7 +8,9 @@ import { crew, crewTimes, findFriend, type CrewFriend } from '@/crew/friends';
 import { stories } from '@/stories/catalog';
 import { brand } from '@/theme/palette';
 import { StoryCard } from '@/stories/StoryCard';
-import { Page } from '@/ui/Page';
+import { Glass } from '@/ui/Glass';
+import { GlowHeading } from '@/ui/GlowHeading';
+import { SkyPage } from '@/ui/Page';
 import { useHydrated } from '@/ui/useHydrated';
 
 /** One friend's own page (`?id=`): who they are, a fact in their words, and their books. */
@@ -19,19 +21,26 @@ export function Friend() {
   const friend = hydrated ? findFriend(params.id) : undefined;
 
   return (
-    <Page>
+    <SkyPage>
       <Screen.Screen options={{ title: friend ? `Meet ${friend.name}` : 'Meet the crew' }} />
       <Stack gap="5">
-        <Inline gap="2" align="center" wrap="nowrap">
-          <Link href="/crew" asChild>
-            <Button variant="ghost" tone="neutral" size="lg" accessibilityLabel="Back to the crew">
-              ←
-            </Button>
-          </Link>
-          <Heading level="1" size="lg" style={styles.shrink}>
-            {friend ? `Hi, I’m ${friend.name}!` : 'Meet the crew'}
-          </Heading>
-        </Inline>
+        <Glass style={styles.bar}>
+          <Inline gap="2" align="center" wrap="nowrap">
+            <Link href="/crew" asChild>
+              <Button
+                variant="ghost"
+                tone="neutral"
+                size="lg"
+                accessibilityLabel="Back to the crew"
+              >
+                ←
+              </Button>
+            </Link>
+            <GlowHeading level="1" size="lg" style={styles.shrink}>
+              {friend ? `Hi, I’m ${friend.name}!` : 'Meet the crew'}
+            </GlowHeading>
+          </Inline>
+        </Glass>
         {friend ? (
           <AboutFriend friend={friend} />
         ) : hydrated ? (
@@ -47,7 +56,7 @@ export function Friend() {
           </Stack>
         ) : null}
       </Stack>
-    </Page>
+    </SkyPage>
   );
 }
 
@@ -62,60 +71,64 @@ function AboutFriend({ friend }: { readonly friend: CrewFriend }) {
       <Inline justify="center">
         <SoundToggle />
       </Inline>
-      {friend.hello ? (
-        // The heading already says hi.
-        <Text role="body">{friend.hello.replace(/^Hi, [^!]*! /, '')}</Text>
-      ) : null}
+      <Glass>
+        <Stack gap="5">
+          {friend.hello ? (
+            // The heading already says hi.
+            <Text role="body">{friend.hello.replace(/^Hi, [^!]*! /, '')}</Text>
+          ) : null}
 
-      <Inline gap="2" wrap="wrap" justify="center">
-        <Badge tone="accent" variant="soft">
-          {friend.animal}
-        </Badge>
-        <Badge tone="neutral" variant="soft">
-          {crewTimes[friend.time]}
-        </Badge>
-        {friend.rarity ? (
-          <Badge tone="accent" variant="solid">
-            {`✨ ${friend.rarity}`}
-          </Badge>
-        ) : null}
-      </Inline>
+          <Inline gap="2" wrap="wrap" justify="center">
+            <Badge tone="accent" variant="soft">
+              {friend.animal}
+            </Badge>
+            <Badge tone="neutral" variant="soft">
+              {crewTimes[friend.time]}
+            </Badge>
+            {friend.rarity ? (
+              <Badge tone="accent" variant="solid">
+                {`✨ ${friend.rarity}`}
+              </Badge>
+            ) : null}
+          </Inline>
 
-      <Card padding="4" radius="lg" style={styles.bubble}>
-        <Text role="body">{friend.fact}</Text>
-      </Card>
+          <Card padding="4" radius="lg" style={styles.bubble}>
+            <Text role="body">{friend.fact}</Text>
+          </Card>
 
-      <Stack gap="3">
-        <Fact title="🏡 Home" text={friend.home} />
-        <Fact title={`💛 What ${friend.name} is like`} text={friend.about} />
-        <Fact title="✨ Special skill" text={friend.skill} />
-        <Fact title="🤝 On the team" text={friend.team} />
-        <Fact title="🌧️ What’s hard sometimes" text={friend.hard} />
-        <Fact title="🌈 The good part" text={friend.gift} />
-      </Stack>
+          <Stack gap="3">
+            <Fact title="🏡 Home" text={friend.home} />
+            <Fact title={`💛 What ${friend.name} is like`} text={friend.about} />
+            <Fact title="✨ Special skill" text={friend.skill} />
+            <Fact title="🤝 On the team" text={friend.team} />
+            <Fact title="🌧️ What’s hard sometimes" text={friend.hard} />
+            <Fact title="🌈 The good part" text={friend.gift} />
+          </Stack>
 
-      {books.length > 0 ? (
-        <Stack gap="3">
-          <Heading level="2" size="md">
-            {books.length === 1 ? `📖 ${friend.name}’s story` : `📖 ${friend.name}’s stories`}
-          </Heading>
-          <ScrollView
-            horizontal
-            showsHorizontalScrollIndicator={false}
-            contentContainerStyle={styles.row}
-          >
-            {books.map((story) => (
-              <View key={story.id} style={styles.book}>
-                <StoryCard story={story} />
-              </View>
-            ))}
-          </ScrollView>
+          {books.length > 0 ? (
+            <Stack gap="3">
+              <Heading level="2" size="md">
+                {books.length === 1 ? `📖 ${friend.name}’s story` : `📖 ${friend.name}’s stories`}
+              </Heading>
+              <ScrollView
+                horizontal
+                showsHorizontalScrollIndicator={false}
+                contentContainerStyle={styles.row}
+              >
+                {books.map((story) => (
+                  <View key={story.id} style={styles.book}>
+                    <StoryCard story={story} />
+                  </View>
+                ))}
+              </ScrollView>
+            </Stack>
+          ) : (
+            <Text role="body" tone="secondary">
+              {`📖 ${friend.name}’s own book is coming soon!`}
+            </Text>
+          )}
         </Stack>
-      ) : (
-        <Text role="body" tone="secondary">
-          {`📖 ${friend.name}’s own book is coming soon!`}
-        </Text>
-      )}
+      </Glass>
 
       <Inline justify="center">
         <Link href={{ pathname: '/friend', params: { id: next.id } }} asChild>
@@ -142,6 +155,7 @@ function Fact({ title, text }: { readonly title: string; readonly text: string }
 }
 
 const styles = StyleSheet.create({
+  bar: { paddingVertical: 8, paddingHorizontal: 12 },
   shrink: { flexShrink: 1 },
   stage: {
     alignItems: 'center',

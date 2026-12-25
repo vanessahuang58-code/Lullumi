@@ -17,10 +17,11 @@ import {
   type CrewPlace,
   crewPictures,
 } from '@/crew/friends';
-import { NamePlate, Ribbon } from '@/crew/Parchment';
 import { SoundToggle } from '@/crew/SoundToggle';
 import { brand } from '@/theme/palette';
-import { Page } from '@/ui/Page';
+import { Glass } from '@/ui/Glass';
+import { GlowHeading } from '@/ui/GlowHeading';
+import { SkyPage } from '@/ui/Page';
 
 const mains = mainIds.map((id) => findFriend(id)!);
 const places = Object.keys(crewPlaces) as CrewPlace[];
@@ -33,20 +34,24 @@ const places = Object.keys(crewPlaces) as CrewPlace[];
  */
 export function Crew() {
   return (
-    <Page>
+    <SkyPage>
       <Screen.Screen options={{ title: 'Meet our companions' }} />
       <Stack gap="4">
-        <Inline justify="between" align="center">
-          <Link href="/" asChild>
-            <Button variant="ghost" tone="neutral" size="lg" accessibilityLabel="Back home">
-              ←
-            </Button>
-          </Link>
-          <SoundToggle />
-        </Inline>
+        <Glass style={styles.bar}>
+          <Inline justify="between" align="center">
+            <Link href="/" asChild>
+              <Button variant="ghost" tone="neutral" size="lg" accessibilityLabel="Back home">
+                ←
+              </Button>
+            </Link>
+            <SoundToggle />
+          </Inline>
+        </Glass>
 
         <View style={styles.poster}>
-          <Ribbon>Meet our companions!</Ribbon>
+          <GlowHeading level="1" size="xl" style={[styles.light, styles.center]}>
+            Meet our companions!
+          </GlowHeading>
           <Text role="body" style={[styles.light, styles.center]}>
             Long ago, one wish brought Lumi to Lantern Meadow. Each friend brought the next, until
             the whole meadow glowed. Tap a friend to say hi!
@@ -55,7 +60,9 @@ export function Crew() {
             {mains.map((friend, i) => (
               <View key={friend.id} style={styles.main}>
                 <FriendArt friend={friend} width="100%" delay={0.3 + i * 0.15} />
-                <NamePlate big>{friend.name}</NamePlate>
+                <GlowHeading level="2" size="lg" style={[styles.light, styles.center]}>
+                  {friend.name}
+                </GlowHeading>
                 <Text role="bodySm" style={[styles.light, styles.center]}>
                   {friend.about}
                 </Text>
@@ -80,12 +87,14 @@ export function Crew() {
             </Button>
           </Link>
         </Inline>
-        <Text role="caption" style={styles.center}>
-          Animal sounds from Wikimedia Commons: US Fish and Wildlife Service, US National Park
-          Service, Eosin-Y, Adam Cuerden, Hü, and Benchill and Shizhao (CC BY 3.0).
-        </Text>
+        <Glass>
+          <Text role="caption" style={styles.center}>
+            Animal sounds from Wikimedia Commons: US Fish and Wildlife Service, US National Park
+            Service, Eosin-Y, Adam Cuerden, Hü, and Benchill and Shizhao (CC BY 3.0).
+          </Text>
+        </Glass>
       </Stack>
-    </Page>
+    </SkyPage>
   );
 }
 
@@ -170,7 +179,9 @@ function OtherFriends() {
 
   return (
     <View style={styles.poster}>
-      <Ribbon>Our other friends!</Ribbon>
+      <GlowHeading level="2" size="lg" style={[styles.light, styles.center]}>
+        Our other friends!
+      </GlowHeading>
       <Inline gap="2" justify="center" wrap="wrap">
         {places.map((one) => (
           <Button
@@ -219,7 +230,9 @@ function OtherFriends() {
             </Animated.View>
           </View>
           <Animated.View style={[styles.slide, !reduced && leaving && mist.gather]}>
-            <NamePlate big>{friend.id === 'moonmoths' ? 'The Moonmoths' : friend.name}</NamePlate>
+            <GlowHeading level="3" size="lg" style={[styles.light, styles.center]}>
+              {friend.id === 'moonmoths' ? 'The Moonmoths' : friend.name}
+            </GlowHeading>
             <Inline gap="2" justify="center" wrap="wrap">
               <Badge tone="accent" variant="soft">
                 {friend.animal}
@@ -292,6 +305,7 @@ function Points({ friend }: { readonly friend: CrewFriend }) {
 }
 
 const styles = StyleSheet.create({
+  bar: { paddingVertical: 8, paddingHorizontal: 12 },
   poster: {
     gap: 16,
     padding: 16,

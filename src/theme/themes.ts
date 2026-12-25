@@ -9,8 +9,11 @@ import { brand, schemeSurfaces } from './palette';
 
 /** Body text: Nunito, rounded and easy for early readers. */
 const sans = 'Nunito, ui-rounded, system-ui, sans-serif';
-/** Display: Fredoka, the storybook headline face (fills Silk's `serif` slot). */
-const display = 'Fredoka, ui-rounded, system-ui, sans-serif';
+/**
+ * Display: Mystery Quest, curly wizard's lettering (fills Silk's `serif` slot).
+ * It comes in one weight; Fredoka covers the few letters it lacks (Hawaiian names).
+ */
+const display = '"Mystery Quest", Fredoka, ui-rounded, system-ui, sans-serif';
 
 const paired = generatePairedPalette(brand.violet, { grayChromaCap: 0.02 });
 
@@ -24,9 +27,9 @@ function lullumiTheme(colorScheme: ColorScheme): Theme {
       radius: { sm: 8, md: 14, lg: 22 },
       typography: {
         body: { size: 17 },
-        heading: { family: 'serif', weight: 600 },
-        headingLg: { family: 'serif', size: 32, weight: 600 },
-        headingXl: { family: 'serif', size: 48, lineHeight: 1.25, weight: 700 },
+        heading: { family: 'serif', size: 26, weight: 400 },
+        headingLg: { family: 'serif', size: 42, lineHeight: 1.2, weight: 400 },
+        headingXl: { family: 'serif', size: 48, lineHeight: 1.25, weight: 400 },
       },
     },
   });

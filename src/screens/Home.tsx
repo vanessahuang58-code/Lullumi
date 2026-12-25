@@ -8,19 +8,23 @@ import {
   Stack,
   Text,
 } from '@reactive/silk-native';
+import { useSuspense } from '@data-client/react';
 import { Image } from 'expo-image';
 import { Link } from 'expo-router';
-import { useState } from 'react';
+import { Suspense, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
-import hero from '@/assets/brand/home/hero.webp';
 import { crew, crewPictures, mainIds } from '@/crew/friends';
-import { Ribbon } from '@/crew/Parchment';
+import { getSafetyLog, needsGrownUp } from '@/safety/safetyNotes';
 import { Bookshelf } from '@/stories/Bookshelf';
 import { moodList, moods, stories, type Mood } from '@/stories/catalog';
 import { brand } from '@/theme/palette';
-import { ComingSoon } from '@/ui/ComingSoon';
-import { Page } from '@/ui/Page';
+import { GlowHeading } from '@/ui/GlowHeading';
+import { Glass } from '@/ui/Glass';
+import { SkyPage } from '@/ui/Page';
+import { useHydrated } from '@/ui/useHydrated';
+
+import { HomeSlides } from './HomeSlides';
 
 /** At most this many books show on the home page; "See all" opens the rest. */
 const shelfPeek = 8;
@@ -30,20 +34,15 @@ export function Home() {
   const [mood, setMood] = useState<Mood>();
 
   return (
-    <Page>
+    <SkyPage>
       <Stack gap="6">
-        <View style={styles.hero}>
-          <Image
-            source={hero}
-            style={styles.heroArt}
-            contentFit="cover"
-            accessibilityLabel="Lumi the fox reads a glowing storybook on the clouds under the moon."
-          />
-          {/* The picture already shows the name and promise; these keep them for screen readers and search. */}
+        <View>
+          <HomeSlides />
+          {/* The pictures already show the name and promise; these keep them for screen readers and search. */}
           <View style={styles.srOnly} testID="sr-only">
-            <Heading level="1" size="xl">
+            <GlowHeading level="1" size="xl">
               Lullumi
-            </Heading>
+            </GlowHeading>
             <Text role="body">
               Personalized, read-along storybook adventures where your child is the hero.
             </Text>
@@ -51,11 +50,11 @@ export function Home() {
         </View>
 
         <Inline gap="3" justify="center" wrap="wrap">
-          <ComingSoon what="The story maker">
-            <Button tone="accent" size="lg" disabled>
+          <Link href="/make" asChild>
+            <Button tone="accent" size="lg">
               ✨ New story
             </Button>
-          </ComingSoon>
+          </Link>
           <Link href="/library" asChild>
             <Button tone="accent" variant="soft" size="lg">
               📚 My library
@@ -65,65 +64,121 @@ export function Home() {
 
         <MeetTheCrew />
 
-        <Stack gap="3">
-          <Heading level="2" size="md">
-            What time is it?
-          </Heading>
-          <Inline
-            gap="3"
-            wrap="wrap"
-            accessibilityRole="radiogroup"
-            accessibilityLabel="Story vibe"
-          >
-            {moodList.map((kind) => {
-              const selected = kind === mood;
-              return (
-                <Card
-                  key={kind}
-                  interactive="true"
-                  padding="4"
-                  radius="lg"
-                  accessibilityRole="radio"
-                  {...a11yState({ checked: selected })}
-                  onPress={() => setMood(kind)}
-                  style={[styles.vibe, selected && styles.picked]}
-                >
-                  <Inline gap="3" align="center" wrap="nowrap">
-                    <Text role="body" style={styles.vibeIcon} accessible={false}>
-                      {moods[kind].icon}
-                    </Text>
-                    <Stack gap="1" style={styles.shrink}>
-                      <Heading level="3" size="sm">
-                        {moods[kind].vibe}
-                      </Heading>
-                      <Text role="bodySm" tone="secondary">
-                        {moods[kind].feel}
-                      </Text>
-                    </Stack>
-                  </Inline>
-                </Card>
-              );
-            })}
-          </Inline>
-        </Stack>
+        <Glass>
+          <Stack gap="6">
+            <Stack gap="3">
+              <GlowHeading level="2" size="md">
+                What time is it?
+              </GlowHeading>
+              <Inline
+                gap="3"
+                wrap="wrap"
+                accessibilityRole="radiogroup"
+                accessibilityLabel="Story vibe"
+              >
+                {moodList.map((kind) => {
+                  const selected = kind === mood;
+                  return (
+                    <Card
+                      key={kind}
+                      interactive="true"
+                      padding="4"
+                      radius="lg"
+                      accessibilityRole="radio"
+                      {...a11yState({ checked: selected })}
+                      onPress={() => setMood(kind)}
+                      style={[styles.vibe, selected && styles.picked]}
+                    >
+                      <Inline gap="3" align="center" wrap="nowrap">
+                        <Text role="body" style={styles.vibeIcon} accessible={false}>
+                          {moods[kind].icon}
+                        </Text>
+                        <Stack gap="1" style={styles.shrink}>
+                          <Heading level="3" size="sm">
+                            {moods[kind].vibe}
+                          </Heading>
+                          <Text role="bodySm" tone="secondary">
+                            {moods[kind].feel}
+                          </Text>
+                        </Stack>
+                      </Inline>
+                    </Card>
+                  );
+                })}
+              </Inline>
+            </Stack>
 
-        {mood && (
-          <Stack gap="3">
-            <Inline justify="between" align="center">
-              <Heading level="2" size="md">
-                {moods[mood].icon} {moods[mood].vibe}
-              </Heading>
-              <Link href={{ pathname: '/library', params: { mood } }} asChild>
-                <Button variant="ghost" tone="accent" size="sm">
-                  See all
-                </Button>
-              </Link>
-            </Inline>
-            <Bookshelf stories={stories.filter((s) => s.mood === mood).slice(0, shelfPeek)} />
+            {mood && (
+              <Stack gap="3">
+                <Inline justify="between" align="center">
+                  <GlowHeading level="2" size="md">
+                    {moods[mood].icon} {moods[mood].vibe}
+                  </GlowHeading>
+                  <Link href={{ pathname: '/library', params: { mood } }} asChild>
+                    <Button variant="ghost" tone="accent" size="sm">
+                      See all
+                    </Button>
+                  </Link>
+                </Inline>
+                <Bookshelf stories={stories.filter((s) => s.mood === mood).slice(0, shelfPeek)} />
+              </Stack>
+            )}
           </Stack>
-        )}
+        </Glass>
+
+        <Glass>
+          <Stack gap="3" align="center">
+            <GlowHeading level="2" size="md">
+              Save your family’s place
+            </GlowHeading>
+            <Text role="body" tone="secondary" style={styles.center}>
+              Try Lullumi first. No account needed.
+            </Text>
+            <Inline gap="3" justify="center" align="center" wrap="wrap">
+              {/* Off until parent accounts are ready to keep a phone number or email safe. */}
+              <Button tone="accent" size="lg" disabled>
+                Sign up or log in (coming soon)
+              </Button>
+              <GrownUpsLink />
+            </Inline>
+          </Stack>
+        </Glass>
       </Stack>
-    </Page>
+    </SkyPage>
+  );
+}
+
+/**
+ * The way into the grown-ups area. A quiet dot asks for a look when the story
+ * maker has left notes that need one; saved notes are only read once the page runs.
+ */
+function GrownUpsLink() {
+  const hydrated = useHydrated();
+  if (!hydrated) return <GrownUpsButton />;
+  return (
+    <Suspense fallback={<GrownUpsButton />}>
+      <GrownUpsAlert />
+    </Suspense>
+  );
+}
+
+function GrownUpsAlert() {
+  const log = useSuspense(getSafetyLog);
+  return <GrownUpsButton alert={needsGrownUp(log)} />;
+}
+
+function GrownUpsButton({ alert = false }: { readonly alert?: boolean }) {
+  return (
+    <Link href="/grown-ups" asChild>
+      <Button
+        variant="ghost"
+        tone="neutral"
+        size="sm"
+        accessibilityLabel={alert ? 'For grown-ups: new notes to read' : undefined}
+      >
+        {alert ? '🔒 For grown-ups ●' : '🔒 For grown-ups'}
+      </Button>
+    </Link>
   );
 }
 
@@ -140,7 +195,9 @@ function MeetTheCrew() {
         style={styles.crew}
       >
         <View style={styles.crewTop}>
-          <Ribbon>Meet our companions!</Ribbon>
+          <GlowHeading level="2" size="lg" style={styles.crewTitle}>
+            Meet our companions!
+          </GlowHeading>
           <View style={styles.crewArt}>
             {tabFriends.map((id) => (
               <Image
@@ -165,9 +222,6 @@ function MeetTheCrew() {
 }
 
 const styles = StyleSheet.create({
-  hero: { width: '100%', maxWidth: 620, alignSelf: 'center', borderRadius: 28, overflow: 'hidden' },
-  // The picture is 1228 × 1281.
-  heroArt: { width: '100%', aspectRatio: 1228 / 1281 },
   srOnly: {
     position: 'absolute',
     top: 0,
@@ -187,6 +241,7 @@ const styles = StyleSheet.create({
     borderColor: brand.honey,
     backgroundColor: brand.night,
   },
+  crewTitle: { color: brand.moonlight, textAlign: 'center' },
   crewTop: { gap: 14, paddingTop: 16, paddingHorizontal: 12 },
   crewArt: { flexDirection: 'row', justifyContent: 'center', gap: 6 },
   crewFriend: {
@@ -201,4 +256,5 @@ const styles = StyleSheet.create({
   picked: { borderColor: brand.honey },
   vibeIcon: { fontSize: 36, lineHeight: 44 },
   shrink: { flexShrink: 1 },
+  center: { textAlign: 'center' },
 });
