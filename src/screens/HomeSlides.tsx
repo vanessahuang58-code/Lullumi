@@ -7,6 +7,7 @@ import balloonCandy from '@/assets/brand/home/slides/balloon-candy.webp';
 import bigFeelings from '@/assets/brand/home/slides/big-feelings.webp';
 import flyingBook from '@/assets/brand/home/slides/flying-book.webp';
 import foodWorld from '@/assets/brand/home/slides/food-world.webp';
+import foxAndGlowingBook from '@/assets/brand/home/slides/fox-and-glowing-book.webp';
 import glassWhale from '@/assets/brand/home/slides/glass-whale.webp';
 import popUpAdventure from '@/assets/brand/home/slides/pop-up-adventure.webp';
 import superheroFriends from '@/assets/brand/home/slides/superhero-friends.webp';
@@ -57,6 +58,11 @@ export const slides = [
     source: foodWorld,
     label:
       'The friends, as frosted cookies, sail a taco boat through a land of giant food: explore, imagine, read and grow.',
+  },
+  {
+    source: foxAndGlowingBook,
+    label:
+      'Lumi the fox reads a glowing storybook on the clouds under the moon: personalized, read-along stories that build reading skills.',
   },
   {
     source: superheroFriends,
@@ -169,7 +175,8 @@ const styles = StyleSheet.create({
   arrows: {
     position: 'absolute',
     bottom: 0,
-    width: 300,
+    width: '100%',
+    maxWidth: 312,
     alignSelf: 'center',
     flexDirection: 'row',
     justifyContent: 'space-between',
