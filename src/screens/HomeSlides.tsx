@@ -6,9 +6,9 @@ import { StyleSheet, View } from 'react-native';
 import bigFeelings from '@/assets/brand/home/slides/big-feelings.webp';
 import braver from '@/assets/brand/home/slides/braver.webp';
 import buildConfidence from '@/assets/brand/home/slides/build-confidence.webp';
-import exploreTogether from '@/assets/brand/home/slides/explore-together.webp';
 import flyingBook from '@/assets/brand/home/slides/flying-book.webp';
 import getCreative from '@/assets/brand/home/slides/get-creative.webp';
+import glassWhale from '@/assets/brand/home/slides/glass-whale.webp';
 import sleepHappier from '@/assets/brand/home/slides/sleep-happier.webp';
 import childIsTheHero from '@/assets/brand/home/slides/your-child-is-the-hero.webp';
 import { brand } from '@/theme/palette';
@@ -38,9 +38,9 @@ export const slides = [
     label: 'The friends sleep on soft night clouds: bedtime stories that help kids wind down.',
   },
   {
-    source: buildConfidence,
+    source: glassWhale,
     label:
-      'Lumi leads the friends in capes toward a castle: build confidence with every adventure.',
+      'The friends ride a stained-glass whale through the clouds: magical stories, brave choices, read-along and sweet dreams.',
   },
   {
     source: bigFeelings,
@@ -57,8 +57,9 @@ export const slides = [
       'The friends stand together under the full moon: overcome worries, braver than you think.',
   },
   {
-    source: exploreTogether,
-    label: 'The friends sail a flying boat past a castle: explore magical worlds together.',
+    source: buildConfidence,
+    label:
+      'Lumi leads the friends in capes toward a castle: build confidence with every adventure.',
   },
 ] as const;
 
