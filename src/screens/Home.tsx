@@ -8,10 +8,10 @@ import { SignUpButton } from '@/account/SignUpButton';
 import { getSafetyLog, needsGrownUp } from '@/safety/safetyNotes';
 import { Bookshelf } from '@/stories/Bookshelf';
 import { moodList, moods, stories, type Mood } from '@/stories/catalog';
-import { LibraryButton } from '@/storyMaker/StoryStart';
 import { brand } from '@/theme/palette';
 import { GlowHeading } from '@/ui/GlowHeading';
 import { Glass } from '@/ui/Glass';
+import { LibraryButton } from '@/ui/LibraryButton';
 import { SkyPage } from '@/ui/Page';
 import { useHydrated } from '@/ui/useHydrated';
 
@@ -46,7 +46,7 @@ export function Home() {
           </View>
         </View>
 
-        <Inline gap="3" justify="center" wrap="wrap">
+        <Inline justify="center">
           <LibraryButton soft />
         </Inline>
 

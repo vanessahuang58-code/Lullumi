@@ -7,12 +7,12 @@ import { getReaderSettings } from '@/reader/settings';
 import { useKindWords } from '@/safety/useKindWords';
 import { stretchedGrade } from '@/words/grades';
 
-import { freeStoryMade, getDailyLimit, storiesLeft, useToday } from './dailyLimit';
+import { getDailyLimit, storiesLeft, useToday, whyNoStory } from './dailyLimit';
 import { makeStory } from './endpoints';
 import type { StoryKind } from './types';
 
 /** Why no story can be started right now. */
-export type StoryStop = 'worry' | 'sign-up' | 'all-made';
+export type StoryStop = 'worry' | NonNullable<ReturnType<typeof whyNoStory>>;
 
 export type StoryStarter = ReturnType<typeof useStoryStarter>;
 
@@ -25,7 +25,8 @@ export function useStoryStarter() {
   const router = useRouter();
   const settings = useSuspense(getReaderSettings);
   const limit = useSuspense(getDailyLimit);
-  const left = storiesLeft(limit, useToday());
+  const on = useToday();
+  const trying = isTrying();
   const [idea, setIdea] = useState('');
   const [kind, setKind] = useState<StoryKind | undefined>(undefined);
   const kindWords = useKindWords({ text: idea, onText: setIdea, place: 'idea', listen: true });
@@ -73,8 +74,7 @@ export function useStoryStarter() {
   let stop: StoryStop | undefined;
   if (making) stop = undefined;
   else if (kindWords.worry !== undefined) stop = 'worry';
-  else if (freeStoryMade(limit)) stop = 'sign-up';
-  else if (left === 0) stop = 'all-made';
+  else stop = whyNoStory(limit, { on, trying });
 
   return {
     idea,
@@ -86,9 +86,9 @@ export function useStoryStarter() {
     making,
     failed: status === 'failed',
     /** New stories left today: Infinity without a limit. */
-    left,
+    left: storiesLeft(limit, on),
     /** Whether the next story is the family's free one, before signing up. */
-    free: isTrying(),
+    free: trying,
     /** Set when a story can't be started now; `StoryStopCard` says why. */
     stop,
     /** Checks the idea and makes a story from it, unless it worried Lumi. */

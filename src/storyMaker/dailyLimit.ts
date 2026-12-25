@@ -75,15 +75,22 @@ export function storiesLeft(limit: DailyLimitValues, on: string): number {
   return limit.perDay === null ? Infinity : Math.max(0, limit.perDay - madeOn(limit, on));
 }
 
-/** Whether a family that is trying Lullumi has made its one free story: `day` is empty only before the first. */
-export function freeStoryMade({ day }: Pick<DailyLimitValues, 'day'>): boolean {
-  return isTrying() && day !== '';
+/**
+ * Why no new story may be made on the day `on`, if so. A family `trying`
+ * Lullumi before signing up gets one free story, ever: `day` is empty only
+ * before the first.
+ */
+export function whyNoStory(
+  limit: DailyLimitValues,
+  { on, trying }: { readonly on: string; readonly trying: boolean },
+): 'sign-up' | 'all-made' | undefined {
+  if (trying && limit.day !== '') return 'sign-up';
+  return storiesLeft(limit, on) === 0 ? 'all-made' : undefined;
 }
 
 /** Whether a new story may be made, by what is saved now. */
 export function storyIsLeft(): boolean {
-  const limit = savedLimit();
-  return !freeStoryMade(limit) && storiesLeft(limit, today()) > 0;
+  return whyNoStory(savedLimit(), { on: today(), trying: isTrying() }) === undefined;
 }
 
 /** Counts a story made today. */

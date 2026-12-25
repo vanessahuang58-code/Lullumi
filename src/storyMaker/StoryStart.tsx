@@ -16,6 +16,7 @@ import { StyleSheet, View } from 'react-native';
 import { SignUpButton } from '@/account/SignUpButton';
 import { tellAGrownUp, TuckedAway } from '@/safety/KindNotes';
 import { brand } from '@/theme/palette';
+import { LibraryButton } from '@/ui/LibraryButton';
 import { NoticeCard } from '@/ui/Notice';
 
 import { storyKindInfo, storyKinds } from './types';
@@ -47,13 +48,17 @@ export function IdeaBox({ starter }: { readonly starter?: StoryStarter }) {
 }
 
 /** The kinds of story to pick from; picking the same one again lets it go. */
-export function KindPicker({ starter }: { readonly starter: StoryStarter }) {
+export function KindPicker({
+  starter: { kind, pickKind },
+}: {
+  readonly starter: Pick<StoryStarter, 'kind' | 'pickKind'>;
+}) {
   return (
     <Stack gap="2">
       <Text role="label">What kind of story?</Text>
       <View style={styles.kinds} accessibilityRole="radiogroup" accessibilityLabel="Kind of story">
         {storyKinds.map((k) => {
-          const selected = k === starter.kind;
+          const selected = k === kind;
           return (
             <Card
               key={k}
@@ -63,7 +68,7 @@ export function KindPicker({ starter }: { readonly starter: StoryStarter }) {
               style={[styles.kind, selected && styles.selected]}
               accessibilityRole="radio"
               {...a11yState({ checked: selected })}
-              onPress={() => starter.pickKind(selected ? undefined : k)}
+              onPress={() => pickKind(selected ? undefined : k)}
             >
               <Inline gap="3" align="center" wrap="nowrap">
                 <Text role="body" style={styles.icon}>
@@ -174,19 +179,9 @@ export function StoryStopCard({
   }
 }
 
-export function LibraryButton({ soft = false }: { readonly soft?: boolean }) {
-  return (
-    <Link href="/library" asChild>
-      <Button tone="accent" variant={soft ? 'soft' : 'solid'} size="lg">
-        📚 My library
-      </Button>
-    </Link>
-  );
-}
-
 const styles = StyleSheet.create({
   kinds: { flexDirection: 'row', flexWrap: 'wrap', gap: 12 },
-  kind: { flexGrow: 1, flexBasis: 260 },
+  kind: { flexGrow: 1, flexShrink: 1, flexBasis: 260 },
   selected: { borderWidth: 2, borderColor: brand.violet },
   icon: { fontSize: 32, lineHeight: 40 },
   shrink: { flexShrink: 1 },

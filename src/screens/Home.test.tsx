@@ -127,6 +127,16 @@ describe('Home story starter', () => {
     expect(storyMaker.make).not.toHaveBeenCalled();
   });
 
+  it('still shows the picked kind once a worry is answered', async () => {
+    await renderHome();
+    fireEvent.click(screen.getByRole('button', { name: /Pick a kind of story/ }));
+    fireEvent.click(screen.getByRole('radio', { name: /Bedtime adventure/ }));
+    fireEvent.change(box(), { target: { value: 'my dad hits me' } });
+    makeIt();
+    fireEvent.click(await screen.findByRole('button', { name: /New idea/ }));
+    expect(screen.getByRole('button', { name: /Bedtime adventure/ })).toBeTruthy();
+  });
+
   it('asks nobody to sign up while there is nowhere to', async () => {
     save('story-limit', { perDay: 3, day: dayOf(new Date()), made: 1 });
     await renderHome();
