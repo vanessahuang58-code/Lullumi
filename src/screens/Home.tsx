@@ -8,6 +8,7 @@ import { getSafetyLog, needsGrownUp } from '@/safety/safetyNotes';
 import { Bookshelf } from '@/stories/Bookshelf';
 import { moodList, moods, stories } from '@/stories/catalog';
 import { brand } from '@/theme/palette';
+import { GlowHeading } from '@/ui/GlowHeading';
 import { Glass } from '@/ui/Glass';
 import { SkyPage } from '@/ui/Page';
 import { useHydrated } from '@/ui/useHydrated';
@@ -29,9 +30,9 @@ export function Home() {
           <HomeSlides />
           {/* The pictures already show the name and promise; these keep them for screen readers and search. */}
           <View style={styles.srOnly} testID="sr-only">
-            <Heading level="1" size="xl">
+            <GlowHeading level="1" size="xl">
               Lullumi
-            </Heading>
+            </GlowHeading>
             <Text role="body">
               Personalized, read-along storybook adventures where your child is the hero.
             </Text>
@@ -54,9 +55,9 @@ export function Home() {
         <Glass>
           <Stack gap="6">
             <Stack gap="3">
-              <Heading level="2" size="md">
+              <GlowHeading level="2" size="md">
                 What time is it?
-              </Heading>
+              </GlowHeading>
               <Inline
                 gap="3"
                 wrap="wrap"
@@ -98,9 +99,9 @@ export function Home() {
             {mood && (
               <Stack gap="3">
                 <Inline justify="between" align="center">
-                  <Heading level="2" size="md">
+                  <GlowHeading level="2" size="md">
                     {moods[mood].icon} {moods[mood].vibe}
-                  </Heading>
+                  </GlowHeading>
                   <Link href={{ pathname: '/library', params: { mood } }} asChild>
                     <Button variant="ghost" tone="accent" size="sm">
                       See all
@@ -115,9 +116,9 @@ export function Home() {
 
         <Glass>
           <Stack gap="3" align="center">
-            <Heading level="2" size="md">
+            <GlowHeading level="2" size="md">
               Save your family’s place
-            </Heading>
+            </GlowHeading>
             <Text role="body" tone="secondary" style={styles.center}>
               Try Lullumi first. No account needed.
             </Text>

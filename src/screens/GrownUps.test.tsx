@@ -1,8 +1,8 @@
 import { DataProvider } from '@data-client/react';
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 
-import { forget, save } from '@/storage/device';
+import { forget, loadSaved, save } from '@/storage/device';
 import { ThemeRoot } from '@/theme/ThemeRoot';
 
 import { GrownUps } from './GrownUps';
@@ -31,6 +31,7 @@ function answer(value: string) {
 describe('GrownUps', () => {
   beforeEach(() => {
     forget('safety-notes');
+    forget('story-limit');
     jest.spyOn(Math, 'random').mockReturnValue(0);
   });
   afterEach(() => {
@@ -46,6 +47,16 @@ describe('GrownUps', () => {
     answer('36');
     expect(await screen.findByText('Safety notes ⓘ')).toBeTruthy();
     expect(screen.getByTestId('no-notes')).toBeTruthy();
+  });
+
+  it('lets a grown-up change how many new stories a day', async () => {
+    renderPage();
+    answer('36');
+    const usual = await screen.findByRole('radio', { name: '3' });
+    expect(usual.getAttribute('aria-checked')).toBe('true');
+    fireEvent.click(screen.getByRole('radio', { name: 'No limit' }));
+    await waitFor(() => expect(usual.getAttribute('aria-checked')).toBe('false'));
+    expect(loadSaved('story-limit')).toMatchObject({ perDay: null });
   });
 
   it('shows the notes, with where to get help after a worry, and marks them seen', async () => {

@@ -25,15 +25,12 @@ import type { Book } from '@/reader/books';
 import { getReaderSettings } from '@/reader/settings';
 import { tellAGrownUp, TuckedAway } from '@/safety/KindNotes';
 import { useKindWords } from '@/safety/useKindWords';
-import {
-  getMadeStory,
-  getStoryMakerReady,
-  makeStory,
-  type MadeStory,
-} from '@/storyMaker/endpoints';
-import { pictureFor } from '@/storyMaker/pictures';
+import { getDailyLimit, storiesLeft, useToday } from '@/storyMaker/dailyLimit';
+import { getMadeStory, getStoryMakerReady, makeStory } from '@/storyMaker/endpoints';
+import { pictureOf } from '@/storyMaker/pictures';
 import { storyKindInfo, storyKinds, type StoryKind } from '@/storyMaker/types';
 import { brand } from '@/theme/palette';
+import { GlowHeading } from '@/ui/GlowHeading';
 import { Glass } from '@/ui/Glass';
 import { Notice } from '@/ui/Notice';
 import { SkyPage } from '@/ui/Page';
@@ -70,8 +67,7 @@ export function MakeStory() {
 
 function MadeReader({ id }: { readonly id: string }) {
   const made = useSuspense(getMadeStory, { id });
-  const time = made.story.mood === 'bedtime' ? 'night' : 'day';
-  const picture = pictureFor(made.place, time);
+  const picture = pictureOf(made);
   const book: Book = {
     story: made.story,
     // Until made stories are painted, every page shows the child and Lumi in
@@ -108,10 +104,37 @@ function StoryGone({ error }: { readonly error: Error & { readonly status?: numb
   );
 }
 
+/** The day's new stories are all made: a calm stop, with the ones they made to read again. */
+function AllMadeToday() {
+  return (
+    <>
+      <Screen.Screen options={{ title: 'Make a story' }} />
+      <Notice
+        heading="🌙 That’s all the new stories for today"
+        text="Lumi will be ready to make more tomorrow. You can read your stories again as many times as you like!"
+      >
+        <Inline gap="3" justify="center" wrap="wrap" testID="all-made">
+          <Link href="/library" asChild>
+            <Button tone="accent" size="lg">
+              📚 My library
+            </Button>
+          </Link>
+          <Link href="/grown-ups" asChild>
+            <Button variant="ghost" tone="neutral" size="lg">
+              🔒 For grown-ups
+            </Button>
+          </Link>
+        </Inline>
+      </Notice>
+    </>
+  );
+}
+
 function IdeaForm() {
   const ctrl = useController();
   const router = useRouter();
   const settings = useSuspense(getReaderSettings);
+  const left = storiesLeft(useSuspense(getDailyLimit), useToday());
   const [idea, setIdea] = useState('');
   const [kind, setKind] = useState<StoryKind | undefined>(undefined);
   const kindWords = useKindWords({ text: idea, onText: setIdea, place: 'idea', listen: true });
@@ -148,7 +171,7 @@ function IdeaForm() {
   async function makeFrom(storyIdea: string, storyKind: StoryKind | undefined) {
     setStatus('making');
     try {
-      const made: MadeStory = await ctrl.fetch(makeStory, {
+      const { made } = await ctrl.fetch(makeStory, {
         idea: storyIdea,
         ...(storyKind && { kind: storyKind }),
         mood: storyKind === 'bedtime' ? 'bedtime' : 'daytime',
@@ -165,6 +188,8 @@ function IdeaForm() {
     } catch (error) {
       console.warn('Could not make a story', error);
       setStatus('failed');
+      // It may be that another tab made the last of today's stories: ask how many are left.
+      void ctrl.fetch(getDailyLimit);
     }
   }
 
@@ -186,14 +211,16 @@ function IdeaForm() {
     );
   }
 
+  if (left === 0 && !making) return <AllMadeToday />;
+
   return (
     <SkyPage>
       <Screen.Screen options={{ title: 'Make a story' }} />
       <Glass>
         <Stack gap="5">
-          <Heading level="1" size="lg">
+          <GlowHeading level="1" size="lg">
             ✨ Make a new story
-          </Heading>
+          </GlowHeading>
 
           <Stack gap="2">
             <Text role="label" nativeID="story-idea">
@@ -255,7 +282,13 @@ function IdeaForm() {
             <Button tone="accent" size="lg" disabled={making} onPress={make}>
               {making ? '🪄 Mixing…' : '🪄 Make my story'}
             </Button>
-            {making ? <Spinner size="sm" /> : null}
+            {making ? (
+              <Spinner size="sm" />
+            ) : Number.isFinite(left) ? (
+              <Text role="bodySm" tone="secondary" testID="stories-left">
+                {left} new {left === 1 ? 'story' : 'stories'} left today
+              </Text>
+            ) : null}
           </Inline>
           {status === 'failed' ? (
             <Text role="body" tone="secondary" testID="make-failed">

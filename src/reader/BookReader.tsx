@@ -3,7 +3,6 @@ import {
   a11yState,
   Button,
   Card,
-  Heading,
   Inline,
   Input,
   Pager,
@@ -20,6 +19,7 @@ import { tellAGrownUp, TuckedAway } from '@/safety/KindNotes';
 import { useKindWords } from '@/safety/useKindWords';
 import { storyPages, storyVersion, stretchAvailable, withName } from '@/stories/starter/reading';
 import { themes } from '@/theme/themes';
+import { GlowHeading } from '@/ui/GlowHeading';
 import { Page } from '@/ui/Page';
 import { schoolGradeLabels, schoolGrades, wordStretches, wordStretchLabels } from '@/words/grades';
 
@@ -277,9 +277,9 @@ function Cover({
               ←
             </Button>
           </Link>
-          <Heading level="1" size="lg" style={styles.shrink}>
+          <GlowHeading level="1" size="lg" style={styles.shrink}>
             {story.title}
-          </Heading>
+          </GlowHeading>
         </Inline>
 
         <MovingPicture
@@ -447,9 +447,9 @@ function Question({
         <Text role="headingXl" accessible={false}>
           ✨
         </Text>
-        <Heading level="2" size="md" style={styles.center}>
+        <GlowHeading level="2" size="md" style={styles.center}>
           {ask}
-        </Heading>
+        </GlowHeading>
         <Stack
           gap="3"
           style={styles.answers}
@@ -491,9 +491,9 @@ function RestOrContinue({
         <Text role="headingXl" accessible={false}>
           🌙
         </Text>
-        <Heading level="2" size="md" style={styles.center}>
+        <GlowHeading level="2" size="md" style={styles.center}>
           {`What a journey, ${name}! Keep going, or save your place and say goodnight?`}
-        </Heading>
+        </GlowHeading>
         <Stack gap="3" align="stretch" style={styles.answers}>
           <Button tone="accent" variant="soft" size="lg" onPress={onKeepGoing}>
             📖 Keep going
@@ -526,9 +526,9 @@ function Ending({
         <Text role="headingXl" accessible={false}>
           {icon}
         </Text>
-        <Heading level="2" size="lg" style={styles.center}>
+        <GlowHeading level="2" size="lg" style={styles.center}>
           {title}
-        </Heading>
+        </GlowHeading>
         <Text role="bodySm" tone="secondary" style={styles.center}>
           {note}
         </Text>

@@ -1,5 +1,15 @@
 import { useController, useSuspense } from '@data-client/react';
-import { Button, Card, Heading, Inline, Input, Stack, Text, Tooltip } from '@reactive/silk-native';
+import {
+  a11yState,
+  Button,
+  Card,
+  Heading,
+  Inline,
+  Input,
+  Stack,
+  Text,
+  Tooltip,
+} from '@reactive/silk-native';
 import { Link, Stack as Screen } from 'expo-router';
 import { Suspense, useEffect, useState } from 'react';
 import { StyleSheet } from 'react-native';
@@ -14,7 +24,10 @@ import {
   type SafetyNote,
   type SafetyPlace,
 } from '@/safety/safetyNotes';
-import { Page } from '@/ui/Page';
+import { dailyLimits, getDailyLimit, setPerDay } from '@/storyMaker/dailyLimit';
+import { Glass } from '@/ui/Glass';
+import { GlowHeading } from '@/ui/GlowHeading';
+import { SkyPage } from '@/ui/Page';
 import { useHydrated } from '@/ui/useHydrated';
 import { Waiting } from '@/ui/Waiting';
 
@@ -23,38 +36,43 @@ const opening = 'Opening the grown-ups area…';
 const confirmMs = 4000;
 
 /**
- * The grown-ups area: safety notes from the story maker, behind a quick
+ * The grown-ups area: how many new stories a day, and safety notes from the story maker, behind a quick
  * question a young child can't answer.
  */
 export function GrownUps() {
   const hydrated = useHydrated();
   const [open, setOpen] = useState(false);
   return (
-    <Page>
+    <SkyPage>
       <Screen.Screen options={{ title: 'For grown-ups' }} />
-      <Stack gap="5">
-        <Inline gap="2" align="center" wrap="nowrap">
-          <Link href="/" replace asChild>
-            <Button variant="ghost" tone="neutral" size="lg" accessibilityLabel="Back home">
-              ←
-            </Button>
-          </Link>
-          <Heading level="1" size="lg">
-            🔒 For grown-ups
-          </Heading>
-        </Inline>
-        {/* The question is random, so it waits for the page to run. */}
-        {!hydrated ? (
-          <Waiting text={opening} />
-        ) : open ? (
-          <Suspense fallback={<Waiting text={opening} />}>
-            <SafetyNotes />
-          </Suspense>
-        ) : (
-          <GrownUpQuestion onPass={() => setOpen(true)} />
-        )}
-      </Stack>
-    </Page>
+      <Glass>
+        <Stack gap="5">
+          <Inline gap="2" align="center" wrap="nowrap">
+            <Link href="/" replace asChild>
+              <Button variant="ghost" tone="neutral" size="lg" accessibilityLabel="Back home">
+                ←
+              </Button>
+            </Link>
+            <GlowHeading level="1" size="lg">
+              🔒 For grown-ups
+            </GlowHeading>
+          </Inline>
+          {/* The question is random, so it waits for the page to run. */}
+          {!hydrated ? (
+            <Waiting text={opening} />
+          ) : open ? (
+            <Suspense fallback={<Waiting text={opening} />}>
+              <Stack gap="6">
+                <StoriesPerDay />
+                <SafetyNotes />
+              </Stack>
+            </Suspense>
+          ) : (
+            <GrownUpQuestion onPass={() => setOpen(true)} />
+          )}
+        </Stack>
+      </Glass>
+    </SkyPage>
   );
 }
 
@@ -105,6 +123,48 @@ function GrownUpQuestion({ onPass }: { readonly onPass: () => void }) {
   );
 }
 
+const aboutPerDay =
+  'How many new stories your child can make each day. Reading them again is always unlimited.';
+
+function StoriesPerDay() {
+  const ctrl = useController();
+  const limit = useSuspense(getDailyLimit);
+  return (
+    <Stack gap="3">
+      <Tooltip.Root>
+        <Tooltip.Trigger accessibilityHint={aboutPerDay} style={styles.trigger}>
+          <GlowHeading level="2" size="md">
+            New stories each day ⓘ
+          </GlowHeading>
+        </Tooltip.Trigger>
+        <Tooltip.Content>{aboutPerDay}</Tooltip.Content>
+      </Tooltip.Root>
+      <Inline
+        gap="2"
+        wrap="wrap"
+        accessibilityRole="radiogroup"
+        accessibilityLabel="New stories each day"
+      >
+        {dailyLimits.map((perDay) => {
+          const selected = perDay === limit.perDay;
+          return (
+            <Button
+              key={perDay ?? 'none'}
+              tone="accent"
+              variant={selected ? 'solid' : 'soft'}
+              accessibilityRole="radio"
+              {...a11yState({ checked: selected })}
+              onPress={() => void ctrl.fetch(setPerDay, { perDay })}
+            >
+              {perDay ?? 'No limit'}
+            </Button>
+          );
+        })}
+      </Inline>
+    </Stack>
+  );
+}
+
 const placeLabels: Readonly<Record<SafetyPlace, string>> = {
   idea: 'Story idea',
   name: 'Hero’s name',
@@ -142,9 +202,9 @@ function SafetyNotes() {
     <Stack gap="4">
       <Tooltip.Root>
         <Tooltip.Trigger accessibilityHint={aboutNotes} style={styles.trigger}>
-          <Heading level="2" size="md">
+          <GlowHeading level="2" size="md">
             Safety notes ⓘ
-          </Heading>
+          </GlowHeading>
         </Tooltip.Trigger>
         <Tooltip.Content>{aboutNotes}</Tooltip.Content>
       </Tooltip.Root>

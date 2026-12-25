@@ -2,15 +2,16 @@ import { Heading, Inline, Stack, Text } from '@reactive/silk-native';
 import { StyleSheet } from 'react-native';
 
 import { mission } from '@/info/content';
+import { GlowHeading } from '@/ui/GlowHeading';
 import { InfoPage } from '@/ui/InfoPage';
 
 /** Why Lullumi exists and what it stands for. */
 export function Mission() {
   return (
     <InfoPage title="Our mission">
-      <Heading level="2" size="md">
+      <GlowHeading level="2" size="md">
         {mission.promise}
-      </Heading>
+      </GlowHeading>
       {mission.beliefs.map(({ icon, title, text }) => (
         <Inline key={title} gap="3" align="start" wrap="nowrap">
           <Text role="body" style={styles.icon} accessible={false}>

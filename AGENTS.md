@@ -41,7 +41,7 @@ need a check on a device.
   (`PROJECTS.md`, "Upstream fixes", says how to rebuild them). Use Silk components and the theme in
   `src/theme/`; never stock styling. Light (dawn meadow) and dark (moonlit sky) are each a place in
   the look described in `src/theme/palette.ts`.
-- **Brand**: colors in `src/theme/palette.ts`, fonts Nunito (body) and Fredoka (display) in
+- **Brand**: colors in `src/theme/palette.ts`, fonts Nunito (body) and Mystery Quest (display) in
   `public/fonts/`, logo and icons drawn by `scripts/brand.mjs` (`yarn brand`). The skies behind the
   pages come from `scripts/sky.py` and the gold frames from `scripts/gilded-frame.mjs`. Change
   generated assets in `assets/brand/` only through their script.

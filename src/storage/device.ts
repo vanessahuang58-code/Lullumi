@@ -1,15 +1,16 @@
 import { storageKey } from './key';
 
 /**
- * Where saved data lives: the browser's storage on the web. The iPhone app has
- * no browser storage yet, so there it lasts until the app closes.
+ * What the browser's storage couldn't take, until the page closes. The iPhone
+ * app has no browser storage yet, so there it holds everything.
  */
 const memory = new Map<string, string>();
 
 function read(key: string): string | null {
-  // This visit's own saves first: they are here even when the browser refused them.
-  const saved = memory.get(key);
-  if (saved !== undefined) return saved;
+  // Saves the browser refused come first; anything else is read from the
+  // browser every time, because another tab may have saved since.
+  const kept = memory.get(key);
+  if (kept !== undefined) return kept;
   try {
     return globalThis.localStorage?.getItem(key) ?? null;
   } catch {
@@ -21,7 +22,9 @@ function read(key: string): string | null {
 function write(key: string, value: string): void {
   memory.set(key, value);
   try {
-    globalThis.localStorage?.setItem(key, value);
+    if (!globalThis.localStorage) return;
+    globalThis.localStorage.setItem(key, value);
+    memory.delete(key);
   } catch {
     // Kept in memory above.
   }
