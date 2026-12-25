@@ -107,6 +107,18 @@ describe('Home story starter', () => {
     expect(loadSaved('story-limit')).toMatchObject({ made: 1 });
   });
 
+  it('opens the kinds of story without losing the typed idea', async () => {
+    await renderHome();
+    fireEvent.change(box(), { target: { value: 'a kite that sings' } });
+    fireEvent.click(screen.getByRole('button', { name: /Pick a kind of story/ }));
+    fireEvent.click(screen.getAllByRole('radio', { name: /bedtime/i })[0]!);
+    makeIt();
+    await waitFor(() => expect(mockPush).toHaveBeenCalledTimes(1));
+    expect(storyMaker.make).toHaveBeenCalledWith(
+      expect.objectContaining({ idea: 'a kite that sings', kind: 'bedtime' }),
+    );
+  });
+
   it('answers a worrying idea kindly instead of making a story from it', async () => {
     await renderHome();
     fireEvent.change(box(), { target: { value: 'my dad hits me' } });

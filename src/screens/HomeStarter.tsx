@@ -1,9 +1,8 @@
 import { Button, Stack } from '@reactive/silk-native';
-import { Link } from 'expo-router';
-import { Suspense, useEffect } from 'react';
+import { Suspense, useEffect, useState } from 'react';
 
 import { getStoryMakerReady } from '@/storyMaker/endpoints';
-import { IdeaBox, MakeRow, StoryStopCard } from '@/storyMaker/StoryStart';
+import { IdeaBox, KindPicker, MakeRow, StoryStopCard } from '@/storyMaker/StoryStart';
 import { useStoryStarter, type StoryStarter } from '@/storyMaker/useStoryStarter';
 import { Glass } from '@/ui/Glass';
 import { GlowHeading } from '@/ui/GlowHeading';
@@ -33,6 +32,8 @@ function Starter() {
 }
 
 function StarterForm({ starter }: { readonly starter?: StoryStarter }) {
+  // The kinds take a lot of room, so they open only when asked for.
+  const [kindsOpen, setKindsOpen] = useState(false);
   return (
     <Glass>
       <Stack gap="4">
@@ -40,12 +41,20 @@ function StarterForm({ starter }: { readonly starter?: StoryStarter }) {
           Make your own story
         </GlowHeading>
         <IdeaBox starter={starter} />
-        <MakeRow starter={starter} onMake={() => starter?.make()} />
-        <Link href="/make" asChild>
-          <Button variant="ghost" tone="accent" size="sm">
+        {kindsOpen && starter ? (
+          <KindPicker starter={starter} />
+        ) : (
+          <Button
+            variant="ghost"
+            tone="accent"
+            size="sm"
+            disabled={!starter}
+            onPress={() => setKindsOpen(true)}
+          >
             🎭 Pick a kind of story
           </Button>
-        </Link>
+        )}
+        <MakeRow starter={starter} />
       </Stack>
     </Glass>
   );

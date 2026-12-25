@@ -8,6 +8,7 @@ import { SignUpButton } from '@/account/SignUpButton';
 import { getSafetyLog, needsGrownUp } from '@/safety/safetyNotes';
 import { Bookshelf } from '@/stories/Bookshelf';
 import { moodList, moods, stories, type Mood } from '@/stories/catalog';
+import { LibraryButton } from '@/storyMaker/StoryStart';
 import { brand } from '@/theme/palette';
 import { GlowHeading } from '@/ui/GlowHeading';
 import { Glass } from '@/ui/Glass';
@@ -46,11 +47,7 @@ export function Home() {
         </View>
 
         <Inline gap="3" justify="center" wrap="wrap">
-          <Link href="/library" asChild>
-            <Button tone="accent" variant="soft" size="lg">
-              📚 My library
-            </Button>
-          </Link>
+          <LibraryButton soft />
         </Inline>
 
         <Glass>
@@ -170,7 +167,7 @@ function GrownUpsButton({ alert = false }: { readonly alert?: boolean }) {
 
 const styles = StyleSheet.create({
   // Side by side where both fit, so the idea box is on the first screenful of a laptop too.
-  top: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 20 },
+  top: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'flex-start', gap: 20 },
   show: { flexGrow: 1, flexShrink: 1, flexBasis: 380 },
   starter: { flexGrow: 1, flexShrink: 1, flexBasis: 300 },
   srOnly: {

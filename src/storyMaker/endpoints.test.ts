@@ -87,13 +87,17 @@ describe('makeStory', () => {
   it('makes a family that is trying Lullumi one story, and more once it signs up', async () => {
     const make = jest.spyOn(storyMaker, 'make').mockResolvedValue(madeWith('The kite', 1));
     const page = jest.replaceProperty(accounts, 'signUpPage', '/grown-ups');
-    await makeStory(input);
-    await expect(makeStory(input)).rejects.toThrow('No new story');
-    const signedIn = jest.spyOn(accounts, 'isSignedIn').mockReturnValue(true);
-    await expect(makeStory(input)).resolves.toBeTruthy();
-    signedIn.mockRestore();
-    page.restore();
-    make.mockRestore();
+    const signedIn = jest.spyOn(accounts, 'isSignedIn').mockReturnValue(false);
+    try {
+      await makeStory(input);
+      await expect(makeStory(input)).rejects.toThrow('No new story');
+      signedIn.mockReturnValue(true);
+      await expect(makeStory(input)).resolves.toBeTruthy();
+    } finally {
+      signedIn.mockRestore();
+      page.restore();
+      make.mockRestore();
+    }
   });
 
   it('gives the last story of the day to only one of two tabs', async () => {

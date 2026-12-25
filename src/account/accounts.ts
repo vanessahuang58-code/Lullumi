@@ -14,3 +14,8 @@ export const accounts: {
   signUpPage: null,
   isSignedIn: () => false,
 };
+
+/** Whether this family is trying Lullumi before signing up. Never while there is nowhere to sign up. */
+export function isTrying(): boolean {
+  return accounts.signUpPage !== null && !accounts.isSignedIn();
+}

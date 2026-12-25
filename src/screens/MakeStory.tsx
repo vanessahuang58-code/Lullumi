@@ -1,17 +1,14 @@
 import { ErrorBoundary, useSuspense } from '@data-client/react';
-import { a11yState, Button, Card, Heading, Inline, Stack, Text } from '@reactive/silk-native';
+import { Button, Stack } from '@reactive/silk-native';
 import { Link, Stack as Screen, useLocalSearchParams } from 'expo-router';
-import { Suspense, useEffect, useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { Suspense, useEffect } from 'react';
 
 import { BookReader } from '@/reader/BookReader';
 import type { Book } from '@/reader/books';
 import { getMadeStory, getStoryMakerReady } from '@/storyMaker/endpoints';
 import { pictureOf } from '@/storyMaker/pictures';
-import { IdeaBox, MakeRow, StoryStopCard } from '@/storyMaker/StoryStart';
-import { storyKindInfo, storyKinds, type StoryKind } from '@/storyMaker/types';
+import { IdeaBox, KindPicker, MakeRow, StoryStopCard } from '@/storyMaker/StoryStart';
 import { useStoryStarter } from '@/storyMaker/useStoryStarter';
-import { brand } from '@/theme/palette';
 import { GlowHeading } from '@/ui/GlowHeading';
 import { Glass } from '@/ui/Glass';
 import { Notice } from '@/ui/Notice';
@@ -87,7 +84,6 @@ function StoryGone({ error }: { readonly error: Error & { readonly status?: numb
 
 function IdeaForm() {
   const starter = useStoryStarter();
-  const [kind, setKind] = useState<StoryKind | undefined>(undefined);
   // Load the word list while the child types, not after they tap Make.
   useEffect(getStoryMakerReady, []);
 
@@ -111,56 +107,11 @@ function IdeaForm() {
 
           <IdeaBox starter={starter} />
 
-          <Stack gap="2">
-            <Text role="label">What kind of story?</Text>
-            <View
-              style={styles.kinds}
-              accessibilityRole="radiogroup"
-              accessibilityLabel="Kind of story"
-            >
-              {storyKinds.map((k) => {
-                const selected = k === kind;
-                return (
-                  <Card
-                    key={k}
-                    interactive="true"
-                    padding="3"
-                    radius="lg"
-                    style={[styles.kind, selected && styles.selected]}
-                    accessibilityRole="radio"
-                    {...a11yState({ checked: selected })}
-                    onPress={() => setKind(selected ? undefined : k)}
-                  >
-                    <Inline gap="3" align="center" wrap="nowrap">
-                      <Text role="body" style={styles.icon}>
-                        {storyKindInfo[k].icon}
-                      </Text>
-                      <Stack gap="1" style={styles.shrink}>
-                        <Heading level="3" size="sm">
-                          {storyKindInfo[k].label}
-                        </Heading>
-                        <Text role="bodySm" tone="secondary">
-                          {storyKindInfo[k].feel}
-                        </Text>
-                      </Stack>
-                    </Inline>
-                  </Card>
-                );
-              })}
-            </View>
-          </Stack>
+          <KindPicker starter={starter} />
 
-          <MakeRow starter={starter} onMake={() => starter.make(kind)} />
+          <MakeRow starter={starter} />
         </Stack>
       </Glass>
     </SkyPage>
   );
 }
-
-const styles = StyleSheet.create({
-  kinds: { flexDirection: 'row', flexWrap: 'wrap', gap: 12 },
-  kind: { flexGrow: 1, flexBasis: 260 },
-  selected: { borderWidth: 2, borderColor: brand.violet },
-  icon: { fontSize: 32, lineHeight: 40 },
-  shrink: { flexShrink: 1 },
-});

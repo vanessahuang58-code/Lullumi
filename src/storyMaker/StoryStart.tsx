@@ -1,11 +1,24 @@
-import { Button, Inline, Input, Spinner, Stack, Text } from '@reactive/silk-native';
+import {
+  a11yState,
+  Button,
+  Card,
+  Heading,
+  Inline,
+  Input,
+  Spinner,
+  Stack,
+  Text,
+} from '@reactive/silk-native';
 import { Link } from 'expo-router';
 import { useId } from 'react';
+import { StyleSheet, View } from 'react-native';
 
 import { SignUpButton } from '@/account/SignUpButton';
 import { tellAGrownUp, TuckedAway } from '@/safety/KindNotes';
+import { brand } from '@/theme/palette';
 import { NoticeCard } from '@/ui/Notice';
 
+import { storyKindInfo, storyKinds } from './types';
 import type { StoryStarter, StoryStop } from './useStoryStarter';
 
 /** The box for the story's idea. Without a starter it rests, while the page gets ready. */
@@ -33,19 +46,53 @@ export function IdeaBox({ starter }: { readonly starter?: StoryStarter }) {
   );
 }
 
+/** The kinds of story to pick from; picking the same one again lets it go. */
+export function KindPicker({ starter }: { readonly starter: StoryStarter }) {
+  return (
+    <Stack gap="2">
+      <Text role="label">What kind of story?</Text>
+      <View style={styles.kinds} accessibilityRole="radiogroup" accessibilityLabel="Kind of story">
+        {storyKinds.map((k) => {
+          const selected = k === starter.kind;
+          return (
+            <Card
+              key={k}
+              interactive="true"
+              padding="3"
+              radius="lg"
+              style={[styles.kind, selected && styles.selected]}
+              accessibilityRole="radio"
+              {...a11yState({ checked: selected })}
+              onPress={() => starter.pickKind(selected ? undefined : k)}
+            >
+              <Inline gap="3" align="center" wrap="nowrap">
+                <Text role="body" style={styles.icon}>
+                  {storyKindInfo[k].icon}
+                </Text>
+                <Stack gap="1" style={styles.shrink}>
+                  <Heading level="3" size="sm">
+                    {storyKindInfo[k].label}
+                  </Heading>
+                  <Text role="bodySm" tone="secondary">
+                    {storyKindInfo[k].feel}
+                  </Text>
+                </Stack>
+              </Inline>
+            </Card>
+          );
+        })}
+      </View>
+    </Stack>
+  );
+}
+
 /** Makes the story, with how many are left beside it and what to do when it fails. */
-export function MakeRow({
-  starter,
-  onMake,
-}: {
-  readonly starter?: StoryStarter;
-  readonly onMake?: () => void;
-}) {
+export function MakeRow({ starter }: { readonly starter?: StoryStarter }) {
   const making = starter?.making ?? false;
   return (
     <>
       <Inline gap="3" align="center" wrap="wrap">
-        <Button tone="accent" size="lg" disabled={!starter || making} onPress={onMake}>
+        <Button tone="accent" size="lg" disabled={!starter || making} onPress={starter?.make}>
           {making ? '🪄 Mixing…' : '🪄 Make my story'}
         </Button>
         {making ? <Spinner size="sm" /> : starter ? <StoriesLeft starter={starter} /> : null}
@@ -127,7 +174,7 @@ export function StoryStopCard({
   }
 }
 
-function LibraryButton({ soft = false }: { readonly soft?: boolean }) {
+export function LibraryButton({ soft = false }: { readonly soft?: boolean }) {
   return (
     <Link href="/library" asChild>
       <Button tone="accent" variant={soft ? 'soft' : 'solid'} size="lg">
@@ -136,3 +183,11 @@ function LibraryButton({ soft = false }: { readonly soft?: boolean }) {
     </Link>
   );
 }
+
+const styles = StyleSheet.create({
+  kinds: { flexDirection: 'row', flexWrap: 'wrap', gap: 12 },
+  kind: { flexGrow: 1, flexBasis: 260 },
+  selected: { borderWidth: 2, borderColor: brand.violet },
+  icon: { fontSize: 32, lineHeight: 40 },
+  shrink: { flexShrink: 1 },
+});

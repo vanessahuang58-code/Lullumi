@@ -2,11 +2,12 @@ import { useController, useSuspense } from '@data-client/react';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { useCallback, useRef, useState } from 'react';
 
+import { isTrying } from '@/account/accounts';
 import { getReaderSettings } from '@/reader/settings';
 import { useKindWords } from '@/safety/useKindWords';
 import { stretchedGrade } from '@/words/grades';
 
-import { freeStoryMade, getDailyLimit, isTrying, storiesLeft, useToday } from './dailyLimit';
+import { freeStoryMade, getDailyLimit, storiesLeft, useToday } from './dailyLimit';
 import { makeStory } from './endpoints';
 import type { StoryKind } from './types';
 
@@ -26,6 +27,7 @@ export function useStoryStarter() {
   const limit = useSuspense(getDailyLimit);
   const left = storiesLeft(limit, useToday());
   const [idea, setIdea] = useState('');
+  const [kind, setKind] = useState<StoryKind | undefined>(undefined);
   const kindWords = useKindWords({ text: idea, onText: setIdea, place: 'idea', listen: true });
   // "opened": the new story is showing; back here, the form is ready for another.
   const [status, setStatus] = useState<'ready' | 'making' | 'opened' | 'failed'>('ready');
@@ -43,13 +45,13 @@ export function useStoryStarter() {
     }, []),
   );
 
-  async function makeFrom(storyIdea: string, kind: StoryKind | undefined) {
+  async function makeFrom(storyIdea: string, storyKind: StoryKind | undefined) {
     setStatus('making');
     try {
       const { made } = await ctrl.fetch(makeStory, {
         idea: storyIdea,
-        ...(kind && { kind }),
-        mood: kind === 'bedtime' ? 'bedtime' : 'daytime',
+        ...(storyKind && { kind: storyKind }),
+        mood: storyKind === 'bedtime' ? 'bedtime' : 'daytime',
         // Words the child is reading now: the parent's easier or harder setting counts.
         grade: stretchedGrade(settings.grade, settings.words),
       });
@@ -79,6 +81,8 @@ export function useStoryStarter() {
     changeIdea: kindWords.change,
     /** Whether Lumi has tucked away a word that isn't for stories. */
     tuckedAway: kindWords.tuckedAway,
+    kind,
+    pickKind: setKind,
     making,
     failed: status === 'failed',
     /** New stories left today: Infinity without a limit. */
@@ -88,7 +92,7 @@ export function useStoryStarter() {
     /** Set when a story can't be started now; `StoryStopCard` says why. */
     stop,
     /** Checks the idea and makes a story from it, unless it worried Lumi. */
-    make: (kind?: StoryKind) => {
+    make: () => {
       const checked = kindWords.finish();
       if (!checked.worried) void makeFrom(checked.text, kind);
     },
