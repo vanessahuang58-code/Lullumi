@@ -296,6 +296,7 @@ import coverHalloranMewsleyPurrsAtTheWrongMoment from '@/assets/covers/halloran-
 import coverHannibalDawnworthyCrowsOneMoreEachDay from '@/assets/covers/hannibal-dawnworthy-crows-one-more-each-day.webp';
 import coverHartleyDashawayAlwaysBringsThingsBack from '@/assets/covers/hartley-dashaway-always-brings-things-back.webp';
 import coverHatsOnAHippo from '@/assets/covers/hats-on-a-hippo.webp';
+import coverHauntedHousePumpkinStreet from '@/assets/covers/haunted-house-pumpkin-street.webp';
 import coverHazelHearsATinySomething from '@/assets/covers/hazel-hears-a-tiny-something.webp';
 import coverHectorYawnwhiskerIsVeryVeryPoorly from '@/assets/covers/hector-yawnwhisker-is-very-very-poorly.webp';
 import coverHeddaBarleycornGoesToTown from '@/assets/covers/hedda-barleycorn-goes-to-town.webp';
@@ -1218,6 +1219,7 @@ export const coverArt: Readonly<Record<string, number>> = {
   'hannibal-dawnworthy-crows-one-more-each-day': coverHannibalDawnworthyCrowsOneMoreEachDay,
   'hartley-dashaway-always-brings-things-back': coverHartleyDashawayAlwaysBringsThingsBack,
   'hats-on-a-hippo': coverHatsOnAHippo,
+  'haunted-house-pumpkin-street': coverHauntedHousePumpkinStreet,
   'hazel-hears-a-tiny-something': coverHazelHearsATinySomething,
   'hector-yawnwhisker-is-very-very-poorly': coverHectorYawnwhiskerIsVeryVeryPoorly,
   'hedda-barleycorn-goes-to-town': coverHeddaBarleycornGoesToTown,

@@ -109,16 +109,6 @@ import halloweenCostumeCameAlivePage05 from '@/assets/books/halloween-costume-ca
 import halloweenCostumeCameAlivePage06 from '@/assets/books/halloween-costume-came-alive/page-06.webp';
 import halloweenCostumeCameAlivePage07 from '@/assets/books/halloween-costume-came-alive/page-07.webp';
 import halloweenCostumeCameAlivePage08 from '@/assets/books/halloween-costume-came-alive/page-08.webp';
-import hauntedHousePumpkinStreetPage01 from '@/assets/books/haunted-house-pumpkin-street/page-01.webp';
-import hauntedHousePumpkinStreetPage02 from '@/assets/books/haunted-house-pumpkin-street/page-02.webp';
-import hauntedHousePumpkinStreetPage03 from '@/assets/books/haunted-house-pumpkin-street/page-03.webp';
-import hauntedHousePumpkinStreetPage04 from '@/assets/books/haunted-house-pumpkin-street/page-04.webp';
-import hauntedHousePumpkinStreetPage05 from '@/assets/books/haunted-house-pumpkin-street/page-05.webp';
-import hauntedHousePumpkinStreetPage06 from '@/assets/books/haunted-house-pumpkin-street/page-06.webp';
-import hauntedHousePumpkinStreetPage07 from '@/assets/books/haunted-house-pumpkin-street/page-07.webp';
-import hauntedHousePumpkinStreetPage08 from '@/assets/books/haunted-house-pumpkin-street/page-08.webp';
-import hauntedHousePumpkinStreetPage09 from '@/assets/books/haunted-house-pumpkin-street/page-09.webp';
-import hauntedHousePumpkinStreetPage10 from '@/assets/books/haunted-house-pumpkin-street/page-10.webp';
 import hedgehogWhoCarriedEverythingPage01 from '@/assets/books/hedgehog-who-carried-everything/page-01.webp';
 import hedgehogWhoCarriedEverythingPage02 from '@/assets/books/hedgehog-who-carried-everything/page-02.webp';
 import hedgehogWhoCarriedEverythingPage03 from '@/assets/books/hedgehog-who-carried-everything/page-03.webp';
@@ -435,21 +425,6 @@ export const paintedPages: ReadonlyMap<string, readonly number[]> = new Map([
       halloweenCostumeCameAlivePage06,
       halloweenCostumeCameAlivePage07,
       halloweenCostumeCameAlivePage08,
-    ],
-  ],
-  [
-    'haunted-house-pumpkin-street',
-    [
-      hauntedHousePumpkinStreetPage01,
-      hauntedHousePumpkinStreetPage02,
-      hauntedHousePumpkinStreetPage03,
-      hauntedHousePumpkinStreetPage04,
-      hauntedHousePumpkinStreetPage05,
-      hauntedHousePumpkinStreetPage06,
-      hauntedHousePumpkinStreetPage07,
-      hauntedHousePumpkinStreetPage08,
-      hauntedHousePumpkinStreetPage09,
-      hauntedHousePumpkinStreetPage10,
     ],
   ],
   [
