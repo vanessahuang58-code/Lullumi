@@ -6,8 +6,8 @@ import { StyleSheet, View } from 'react-native';
 import bigFeelings from '@/assets/brand/home/slides/big-feelings.webp';
 import braver from '@/assets/brand/home/slides/braver.webp';
 import buildConfidence from '@/assets/brand/home/slides/build-confidence.webp';
-import everydayAdventures from '@/assets/brand/home/slides/everyday-adventures.webp';
 import exploreTogether from '@/assets/brand/home/slides/explore-together.webp';
+import flyingBook from '@/assets/brand/home/slides/flying-book.webp';
 import getCreative from '@/assets/brand/home/slides/get-creative.webp';
 import sleepHappier from '@/assets/brand/home/slides/sleep-happier.webp';
 import childIsTheHero from '@/assets/brand/home/slides/your-child-is-the-hero.webp';
@@ -29,8 +29,9 @@ export const slides = [
       'Luna reaches for a glowing storybook in the night sky: personalized, read-along stories with choices that build reading skills.',
   },
   {
-    source: exploreTogether,
-    label: 'The friends sail a flying boat past a castle: explore magical worlds together.',
+    source: flyingBook,
+    label:
+      'The friends, made of felt, fly over a village on a giant book: fun challenges, creative play and memories where your child is the hero.',
   },
   {
     source: sleepHappier,
@@ -56,8 +57,8 @@ export const slides = [
       'The friends stand together under the full moon: overcome worries, braver than you think.',
   },
   {
-    source: everydayAdventures,
-    label: 'The friends ride a balloon ship over a village: turn everyday moments into adventures.',
+    source: exploreTogether,
+    label: 'The friends sail a flying boat past a castle: explore magical worlds together.',
   },
 ] as const;
 
