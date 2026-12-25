@@ -1,14 +1,14 @@
 // Lists every painted book's pages, from the pictures in assets/books/<story id>/,
 // in src/reader/paintedPages.ts. Never edit that file by hand. To give a book
 // painted pages: save one square 1200px WebP per page as
-// assets/books/<story id>/page-01.webp onward, delete its drawn cover from
-// assets/covers/ and src/stories/coverArt.ts, then run
+// assets/books/<story id>/page-01.webp onward, then run
 //   node scripts/painted-pages.mjs && yarn prettier --write src/reader/paintedPages.ts
-import { readdirSync, writeFileSync } from 'node:fs';
+// The first page becomes the book's cover, so this also removes its drawn one.
+import { readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { importName } from './covers/paint.mjs';
+import { importName, listCovers } from './covers/list.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 // Skip stray files, such as the .DS_Store that macOS adds to folders.
@@ -39,4 +39,6 @@ const lines = [
   '',
 ];
 writeFileSync(join(root, 'src/reader/paintedPages.ts'), lines.join('\n'));
+for (const id of books) rmSync(join(root, 'assets/covers', `${id}.webp`), { force: true });
+listCovers(root);
 console.log(`${books.length} painted books listed`);
