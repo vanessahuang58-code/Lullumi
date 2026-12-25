@@ -1,6 +1,6 @@
-import { a11yState, Button, Heading, Inline, Stack, Text } from '@reactive/silk-native';
+import { a11yState, Button, Inline, Stack, Text } from '@reactive/silk-native';
 import { Stack as Screen, useLocalSearchParams, useRouter } from 'expo-router';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { Suspense } from 'react';
 
 import {
   isMood,
@@ -12,6 +12,8 @@ import {
   stories,
   type Mood,
 } from '@/stories/catalog';
+import { MadeShelf } from '@/stories/MadeShelf';
+import { ShelfRow, storyCount } from '@/stories/ShelfRow';
 import { StoryCard } from '@/stories/StoryCard';
 import { Glass } from '@/ui/Glass';
 import { SkyPage } from '@/ui/Page';
@@ -67,6 +69,13 @@ export function Library() {
             })}
           </Inline>
 
+          {/* Saved stories are only known once the page is running. */}
+          {hydrated ? (
+            <Suspense fallback={null}>
+              <MadeShelf mood={shelf === 'all' ? undefined : shelf} />
+            </Suspense>
+          ) : null}
+
           <Text role="bodySm" tone="secondary">
             {storyCount(shown.length)}
           </Text>
@@ -75,37 +84,15 @@ export function Library() {
             const row = shown.filter((story) => shelfOf(story) === name);
             if (row.length === 0) return null;
             return (
-              <Stack key={name} gap="3">
-                <Heading level="2" size="sm">
-                  {shelfNames[name]}
-                </Heading>
-                <ScrollView
-                  horizontal
-                  showsHorizontalScrollIndicator={false}
-                  contentContainerStyle={styles.row}
-                  accessibilityLabel={`${shelfNames[name]}, ${storyCount(row.length)}`}
-                >
-                  {row.map((story) => (
-                    <View key={story.id} style={styles.book}>
-                      <StoryCard story={story} />
-                    </View>
-                  ))}
-                </ScrollView>
-              </Stack>
+              <ShelfRow key={name} name={shelfNames[name]} count={row.length}>
+                {row.map((story) => (
+                  <StoryCard key={story.id} story={story} />
+                ))}
+              </ShelfRow>
             );
           })}
         </Stack>
       </Glass>
     </SkyPage>
   );
-}
-
-const styles = StyleSheet.create({
-  row: { gap: 16, paddingBottom: 4 },
-  book: { width: 150 },
-});
-
-/** "1 story" or "12 stories". */
-export function storyCount(count: number): string {
-  return count === 1 ? '1 story' : `${count} stories`;
 }

@@ -1,6 +1,7 @@
 import { Button, Heading, Inline, Stack, Text } from '@reactive/silk-native';
 
 import { questions } from '@/info/content';
+import { GlowHeading } from '@/ui/GlowHeading';
 import { InfoPage } from '@/ui/InfoPage';
 
 /** Questions parents ask, and how to reach us. */
@@ -18,9 +19,9 @@ export function Faq() {
         </Stack>
       ))}
       <Stack gap="3">
-        <Heading level="2" size="md">
+        <GlowHeading level="2" size="md">
           Contact us
-        </Heading>
+        </GlowHeading>
         <Inline>
           {/* Off until Lullumi has an address for parents to write to. */}
           <Button tone="accent" size="lg" disabled>

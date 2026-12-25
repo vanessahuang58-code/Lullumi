@@ -41,7 +41,7 @@ need a check on a device.
   (`PROJECTS.md`, "Upstream fixes", says how to rebuild them). Use Silk components and the theme in
   `src/theme/`; never stock styling. Light (dawn meadow) and dark (moonlit sky) are each a place in
   the look described in `src/theme/palette.ts`.
-- **Brand**: colors in `src/theme/palette.ts`, fonts Nunito (body) and Fredoka (display) in
+- **Brand**: colors in `src/theme/palette.ts`, fonts Nunito (body) and Mystery Quest (display) in
   `public/fonts/`, logo and icons drawn by `scripts/brand.mjs` (`yarn brand`). Change generated
   assets in `assets/brand/` only through that script.
 - **UI rules**: explanations live in tooltips (a tap on a phone), not text blocks; a control that

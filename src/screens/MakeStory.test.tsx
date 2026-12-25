@@ -1,8 +1,11 @@
 import { DataProvider } from '@data-client/react';
 import { beforeEach, describe, expect, it, jest } from '@jest/globals';
-import { act, fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 
-import { forget, loadSaved } from '@/storage/device';
+import { forget, loadSaved, save } from '@/storage/device';
+import { dayOf } from '@/storyMaker/dailyLimit';
+import { storyMaker } from '@/storyMaker/endpoints';
+import type { MadeStory } from '@/storyMaker/types';
 import { ThemeRoot } from '@/theme/ThemeRoot';
 
 import { MakeStory } from './MakeStory';
@@ -86,5 +89,47 @@ describe('MakeStory safety', () => {
     } finally {
       jest.useRealTimers();
     }
+  });
+});
+
+describe('MakeStory daily limit', () => {
+  const made = (n: number) => save('story-limit', { perDay: 3, day: dayOf(new Date()), made: n });
+
+  it('opens the last story of the day and counts it', async () => {
+    made(2);
+    mockPush.mockClear();
+    const make = jest.spyOn(storyMaker, 'make').mockResolvedValue({
+      story: { title: 'The kite' } as MadeStory['story'],
+      kind: 'silly',
+      heard: [],
+      entry: { keys: [], combo: 'kite' },
+    });
+    await renderForm();
+    expect(screen.getByTestId('stories-left').textContent).toBe('1 new story left today');
+    fireEvent.click(screen.getByRole('button', { name: /Make my story/ }));
+    await waitFor(() => expect(mockPush).toHaveBeenCalledTimes(1));
+    make.mockRestore();
+    expect(loadSaved('story-limit')).toMatchObject({ made: 3 });
+  });
+
+  it('rests until tomorrow when another tab made the last story', async () => {
+    made(2);
+    await renderForm();
+    made(3);
+    fireEvent.click(screen.getByRole('button', { name: /Make my story/ }));
+    expect(await screen.findByTestId('all-made')).toBeTruthy();
+  });
+
+  it('shows no form once the day’s stories are made', async () => {
+    made(3);
+    render(
+      <DataProvider>
+        <ThemeRoot>
+          <MakeStory />
+        </ThemeRoot>
+      </DataProvider>,
+    );
+    expect(await screen.findByTestId('all-made')).toBeTruthy();
+    expect(screen.queryByRole('button', { name: /Make my story/ })).toBeNull();
   });
 });

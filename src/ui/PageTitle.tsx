@@ -1,6 +1,8 @@
-import { Button, Heading, Inline } from '@reactive/silk-native';
+import { Button, Inline } from '@reactive/silk-native';
 import { Link } from 'expo-router';
 import { StyleSheet } from 'react-native';
+
+import { GlowHeading } from './GlowHeading';
 
 /** A page's title, with the way back home beside it. */
 export function PageTitle({ children }: { readonly children: string }) {
@@ -11,9 +13,9 @@ export function PageTitle({ children }: { readonly children: string }) {
           ←
         </Button>
       </Link>
-      <Heading level="1" size="lg" style={styles.shrink}>
+      <GlowHeading level="1" size="lg" style={styles.shrink}>
         {children}
-      </Heading>
+      </GlowHeading>
     </Inline>
   );
 }
