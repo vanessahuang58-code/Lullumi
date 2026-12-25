@@ -2,7 +2,7 @@ import { DataProvider } from '@data-client/react';
 import { beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 
-import { loadSaved } from '@/storage/device';
+import { loadSaved, save } from '@/storage/device';
 import { ThemeRoot } from '@/theme/ThemeRoot';
 
 import { Reader } from './Reader';
@@ -51,6 +51,22 @@ describe('Reader', () => {
     renderReader('night-bakery');
     expect(await screen.findByPlaceholderText("Child's name")).toBeTruthy();
     expect(screen.queryByText('📖 The book is stuck')).toBeNull();
+  });
+
+  it('doesn’t ask again for a name setup already saved, but lets it change', async () => {
+    save('reader-settings', { name: 'Mia', grade: '1', words: 'right' });
+    renderReader('night-bakery');
+    expect(await screen.findByText(/Starring Mia · 1st grade/)).toBeTruthy();
+    expect(screen.queryByPlaceholderText("Child's name")).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Change' }));
+    expect((screen.getByPlaceholderText("Child's name") as HTMLInputElement).value).toBe('Mia');
+  });
+
+  it('opens straight away as the saved hero', async () => {
+    save('reader-settings', { name: 'Mia', grade: 'K', words: 'right' });
+    renderReader('night-bakery');
+    fireEvent.click(await screen.findByRole('button', { name: /Open the book/ }));
+    expect(await screen.findByRole('button', { name: 'Next page' })).toBeTruthy();
   });
 
   it('says when a book could not open, and opens it on try again', async () => {

@@ -1,4 +1,4 @@
-import { a11yState, Button, Heading, Inline, Stack, Text } from '@reactive/silk-native';
+import { Button, Heading, Inline, Stack, Text } from '@reactive/silk-native';
 import { Link, Stack as Screen, useLocalSearchParams, useRouter } from 'expo-router';
 import { Suspense } from 'react';
 import { StyleSheet } from 'react-native';
@@ -16,6 +16,7 @@ import {
 import { MadeShelf } from '@/stories/MadeShelf';
 import { ShelfRow, storyCount } from '@/stories/ShelfRow';
 import { StoryCard } from '@/stories/StoryCard';
+import { ChoiceChips } from '@/ui/ChoiceChips';
 import { Page } from '@/ui/Page';
 import { useHydrated } from '@/ui/useHydrated';
 
@@ -52,29 +53,12 @@ export function Library() {
           </Heading>
         </Inline>
 
-        <Inline
-          gap="2"
-          wrap="wrap"
-          accessibilityRole="radiogroup"
-          accessibilityLabel="Kind of story"
-        >
-          {shelves.map(({ value, label }) => {
-            const selected = value === shelf;
-            return (
-              <Button
-                key={value}
-                tone="accent"
-                variant={selected ? 'solid' : 'soft'}
-                size="sm"
-                accessibilityRole="radio"
-                {...a11yState({ checked: selected })}
-                onPress={() => router.setParams({ mood: value === 'all' ? undefined : value })}
-              >
-                {label}
-              </Button>
-            );
-          })}
-        </Inline>
+        <ChoiceChips
+          label="Kind of story"
+          options={shelves.map(({ value, label }) => ({ value, text: label }))}
+          value={shelf}
+          onChange={(value) => router.setParams({ mood: value === 'all' ? undefined : value })}
+        />
 
         {/* Saved stories are only known once the page is running. */}
         {hydrated ? (

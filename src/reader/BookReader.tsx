@@ -20,8 +20,15 @@ import { tellAGrownUp, TuckedAway } from '@/safety/KindNotes';
 import { useKindWords } from '@/safety/useKindWords';
 import { storyPages, storyVersion, stretchAvailable, withName } from '@/stories/starter/reading';
 import { themes } from '@/theme/themes';
+import { ChoiceChips } from '@/ui/ChoiceChips';
 import { Page } from '@/ui/Page';
-import { schoolGradeLabels, schoolGrades, wordStretches, wordStretchLabels } from '@/words/grades';
+import {
+  schoolGradeLabels,
+  schoolGrades,
+  wordStretches,
+  wordStretchLabels,
+  type SchoolGrade,
+} from '@/words/grades';
 
 import type { Book } from './books';
 import { keepUnscrolled } from './keepUnscrolled';
@@ -32,6 +39,7 @@ import {
   saveBookmark,
   saveReaderSettings,
   type ReaderSettingsValues,
+  nameMaxLength,
 } from './settings';
 import { bookSteps, pickedLine, reachableSteps, type Progress, type Step } from './steps';
 
@@ -108,6 +116,7 @@ function BookFlow({ book, night }: { readonly book: Book; readonly night: boolea
         book={book}
         hero={hero}
         onHeroChange={setHero}
+        known={settings.name !== ''}
         resumeAt={resumeAt}
         onOpen={(heroName) => open(heroName, 0, [])}
         onResume={(heroName) => open(heroName, resumeAt, bookmark.picks)}
@@ -241,6 +250,7 @@ function Cover({
   book,
   hero,
   onHeroChange,
+  known,
   resumeAt,
   onOpen,
   onResume,
@@ -248,6 +258,8 @@ function Cover({
   readonly book: Book;
   readonly hero: ReaderSettingsValues;
   readonly onHeroChange: (hero: ReaderSettingsValues) => void;
+  /** Setup or an earlier book already saved the child's name, so the cover doesn't ask again. */
+  readonly known: boolean;
   /** The step a bookmark saved, or 0 for none. */
   readonly resumeAt: number;
   /** With the hero's name, checked for blocked words. */
@@ -255,6 +267,7 @@ function Cover({
   readonly onResume: (heroName: string) => void;
 }) {
   const { story } = book;
+  const [changing, setChanging] = useState(!known);
   const ready = hero.name.trim().length > 0;
   const kindWords = useKindWords({
     text: hero.name,
@@ -292,49 +305,65 @@ function Cover({
           {withName(story.blurb, hero.name.trim() || 'your child')}
         </Text>
 
-        <Stack gap="2">
-          <Text role="label" nativeID="hero-name">
-            Who is the hero?
-          </Text>
-          <Input
-            size="lg"
-            value={hero.name}
-            onChangeText={kindWords.change}
-            placeholder="Child's name"
-            accessibilityLabelledBy="hero-name"
-            autoComplete="off"
-            maxLength={24}
-          />
-          {kindWords.worry === undefined ? null : (
-            <Text role="body" testID="worry">
-              💛 {tellAGrownUp}
-            </Text>
-          )}
-          {kindWords.tuckedAway ? <TuckedAway /> : null}
-        </Stack>
+        {changing ? (
+          <>
+            <Stack gap="2">
+              <Text role="label" nativeID="hero-name">
+                Who is the hero?
+              </Text>
+              <Input
+                size="lg"
+                value={hero.name}
+                onChangeText={kindWords.change}
+                placeholder="Child's name"
+                accessibilityLabelledBy="hero-name"
+                autoComplete="off"
+                maxLength={nameMaxLength}
+              />
+              {kindWords.worry === undefined ? null : (
+                <Text role="body" testID="worry">
+                  💛 {tellAGrownUp}
+                </Text>
+              )}
+              {kindWords.tuckedAway ? <TuckedAway /> : null}
+            </Stack>
 
-        <Choices
-          label="School grade"
-          options={schoolGrades.map((grade) => ({ value: grade, text: schoolGradeLabels[grade] }))}
-          value={hero.grade}
-          onChange={(grade) =>
-            onHeroChange({
-              ...hero,
-              grade,
-              words: stretchAvailable(grade, hero.words) ? hero.words : 'right',
-            })
-          }
-        />
-        <Choices
-          label="Words"
-          options={wordStretches.map((words) => ({
-            value: words,
-            text: wordStretchLabels[words],
-            disabled: !stretchAvailable(hero.grade, words),
-          }))}
-          value={hero.words}
-          onChange={(words) => onHeroChange({ ...hero, words })}
-        />
+            <Choices
+              label="School grade"
+              options={schoolGrades.map((grade) => ({
+                value: grade,
+                text: schoolGradeLabels[grade],
+              }))}
+              value={hero.grade}
+              onChange={(grade) =>
+                onHeroChange({
+                  ...hero,
+                  grade,
+                  words: stretchAvailable(grade, hero.words) ? hero.words : 'right',
+                })
+              }
+            />
+            <Choices
+              label="Words"
+              options={wordStretches.map((words) => ({
+                value: words,
+                text: wordStretchLabels[words],
+                disabled: !stretchAvailable(hero.grade, words),
+              }))}
+              value={hero.words}
+              onChange={(words) => onHeroChange({ ...hero, words })}
+            />
+          </>
+        ) : (
+          <Inline gap="3" align="center" wrap="wrap">
+            <Text role="body" style={styles.starring}>
+              ⭐ Starring {hero.name.trim()} · {gradeName(hero.grade)}
+            </Text>
+            <Button variant="ghost" tone="neutral" size="sm" onPress={() => setChanging(true)}>
+              Change
+            </Button>
+          </Inline>
+        )}
 
         <Inline gap="3" wrap="wrap">
           {resumeAt > 0 ? (
@@ -357,44 +386,17 @@ function Cover({
   );
 }
 
+/** "1st grade", or "Kindergarten" and "Preschool" as they are. */
+function gradeName(grade: SchoolGrade): string {
+  return /^\d/.test(grade) ? `${schoolGradeLabels[grade]} grade` : schoolGradeLabels[grade];
+}
+
 /** A row of buttons that picks one value, for a grown-up setting. */
-function Choices<V extends string>({
-  label,
-  options,
-  value,
-  onChange,
-}: {
-  readonly label: string;
-  readonly options: readonly {
-    readonly value: V;
-    readonly text: string;
-    readonly disabled?: boolean;
-  }[];
-  readonly value: V;
-  readonly onChange: (value: V) => void;
-}) {
+function Choices<V extends string>(props: Parameters<typeof ChoiceChips<V>>[0]) {
   return (
     <Stack gap="2">
-      <Text role="label">{label}</Text>
-      <Inline gap="2" wrap="wrap" accessibilityRole="radiogroup" accessibilityLabel={label}>
-        {options.map((option) => {
-          const selected = option.value === value;
-          return (
-            <Button
-              key={option.value}
-              tone="accent"
-              variant={selected ? 'solid' : 'soft'}
-              size="sm"
-              accessibilityRole="radio"
-              {...a11yState({ checked: selected })}
-              disabled={option.disabled}
-              onPress={() => onChange(option.value)}
-            >
-              {option.text}
-            </Button>
-          );
-        })}
-      </Inline>
+      <Text role="label">{props.label}</Text>
+      <ChoiceChips {...props} />
     </Stack>
   );
 }
@@ -552,6 +554,7 @@ function Ending({
 const styles = StyleSheet.create({
   fill: { flex: 1 },
   shrink: { flexShrink: 1 },
+  starring: { fontWeight: '700' },
   center: { textAlign: 'center' },
   words: { fontSize: 22, lineHeight: 34 },
   line: { fontStyle: 'italic' },
