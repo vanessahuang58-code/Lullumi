@@ -24,6 +24,9 @@ async function leafBoxes(page: Page) {
       );
       const isImage = el.tagName === 'IMG' || el.getAttribute('role') === 'img';
       if (!isText && !isImage) continue;
+      // Pictures layered inside one labelled picture (a painting's moving flames) are parts of it:
+      // the labelled picture is checked as a whole.
+      if (!isText && el.parentElement?.closest('[role="img"]')) continue;
       // Only the part a clipping ancestor lets through shows (a moving picture inside its frame).
       const r = el.getBoundingClientRect();
       let [left, top, right, bottom] = [r.left, r.top, r.right, r.bottom];
