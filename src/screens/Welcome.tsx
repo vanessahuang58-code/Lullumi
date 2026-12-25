@@ -15,7 +15,10 @@ import { Stack as Screen, useRouter } from 'expo-router';
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
+import { AccountForm, type AccountMode } from '@/account/AccountForm';
+import { accountsReady, getAccount } from '@/account/session';
 import { PaintedFriend } from '@/avatar/PaintedFriend';
+import { PromiseList } from '@/family/PromiseList';
 import {
   agreedToPromise,
   birthYears,
@@ -43,14 +46,15 @@ import { Loaded } from '@/ui/Loaded';
 import { saveFailedMessage, useSubmit } from '@/ui/useSubmit';
 import { schoolGradeLabels, schoolGrades, type SchoolGrade } from '@/words/grades';
 
-type Step = 'who' | 'kid' | 'check' | 'promise' | 'child' | 'goals' | 'handover';
+type Step = 'who' | 'kid' | 'check' | 'promise' | 'account' | 'child' | 'goals' | 'handover';
 
 /** The grown-up's steps, for the "step 2 of 3" line. */
-const grownUpSteps: readonly Step[] = ['check', 'promise', 'child', 'goals'];
+const allGrownUpSteps: readonly Step[] = ['check', 'promise', 'account', 'child', 'goals'];
 
 /**
  * First-time setup, about a minute: who is holding the device, a quick
- * grown-up check, the parent's OK to our privacy promise, the child's first name,
+ * grown-up check, the parent's OK to our privacy promise, a free parent
+ * account (once accounts are open, unless already signed in), the child's first name,
  * birth month and school grade, what the family
  * wants from Lullumi, then the device goes to the child to make their
  * character.
@@ -71,6 +75,12 @@ function Setup() {
   const ctrl = useController();
   const router = useRouter();
   const [step, setStep] = useState<Step>('who');
+  const account = useSuspense(getAccount);
+  // Asked once accounts are open; a parent who signs in here or elsewhere skips it.
+  const [needsAccount] = useState(accountsReady && !account.signedIn);
+  const grownUpSteps = needsAccount
+    ? allGrownUpSteps
+    : allGrownUpSteps.filter((s) => s !== 'account');
   const [family, setFamily] = useState<FamilyValues>({
     birthMonth: saved.birthMonth,
     birthYear: saved.birthYear,
@@ -117,9 +127,12 @@ function Setup() {
             onBack={() => setStep('check')}
             onAgree={() => {
               setFamily(withConsent(family, new Date()));
-              setStep('child');
+              setStep(needsAccount ? 'account' : 'child');
             }}
           />
+        ) : null}
+        {step === 'account' ? (
+          <GrownUpAccount onBack={() => setStep('promise')} onDone={() => setStep('child')} />
         ) : null}
         {step === 'child' ? (
           <AboutChild
@@ -286,30 +299,6 @@ function GrownUpCheck({
   );
 }
 
-/** What Lullumi promises a family, each with a tap-for-more note. */
-const promises = [
-  {
-    icon: '📱',
-    text: 'Your child’s name, birth month and character stay on this device.',
-    more: 'We don’t send them to us, so removing Lullumi or clearing its data on this device deletes them for good.',
-  },
-  {
-    icon: '🚫',
-    text: 'No ads. No selling. No tracking.',
-    more: 'We never sell your family’s information, and we never use it to train AI.',
-  },
-  {
-    icon: '✉️',
-    text: 'Any updates go only to you.',
-    more: 'If we send you reading notes or safety alerts, they go only to the email or phone you give us, and you can turn them off any time.',
-  },
-  {
-    icon: '🗝️',
-    text: 'You’re in charge.',
-    more: 'Take back this OK any time: removing Lullumi or clearing its data on this device deletes everything we kept.',
-  },
-] as const;
-
 /**
  * The parent's notice and OK, which kids'-privacy law (COPPA) asks for
  * before a child's details are kept. Draft wording: a lawyer reviews it
@@ -336,30 +325,7 @@ function OurPromise({
           Before we ask about your child, here’s what we keep and why. Tap any line for more.
         </Text>
       </Stack>
-      <Stack gap="3">
-        {promises.map((p) => (
-          <Tooltip.Root key={p.icon}>
-            <Tooltip.Trigger>
-              <Card padding="4" radius="lg">
-                <Inline gap="3" align="center" wrap="nowrap">
-                  <Text role="body" style={styles.goalIcon} accessible={false}>
-                    {p.icon}
-                  </Text>
-                  <Text role="body" style={styles.shrink}>
-                    {p.text}
-                  </Text>
-                  <Text role="body" tone="secondary" accessible={false}>
-                    ⓘ
-                  </Text>
-                </Inline>
-              </Card>
-            </Tooltip.Trigger>
-            <Tooltip.Content>
-              <Text role="bodySm">{p.more}</Text>
-            </Tooltip.Content>
-          </Tooltip.Root>
-        ))}
-      </Stack>
+      <PromiseList />
       <Card padding="4" radius="lg" style={[styles.agree, ticked && styles.goalOn]}>
         <Checkbox checked={ticked} onCheckedChange={(c) => setTicked(c === true)}>
           <Text role="body" style={styles.shrink}>
@@ -374,6 +340,45 @@ function OurPromise({
         </Button>
         <Button tone="accent" size="lg" disabled={!ticked} onPress={onAgree}>
           I agree
+        </Button>
+      </Inline>
+    </Stack>
+  );
+}
+
+/** A free parent account, so the family can make more stories and get updates later. */
+function GrownUpAccount({
+  onBack,
+  onDone,
+}: {
+  readonly onBack: () => void;
+  readonly onDone: () => void;
+}) {
+  const [mode, setMode] = useState<AccountMode>('signup');
+  return (
+    <Stack gap="5">
+      <Stack gap="2">
+        <Heading level="1" size="lg">
+          {mode === 'signup' ? 'Create your free grown-up account' : 'Log in to your account'}
+        </Heading>
+        <Text role="body" tone="secondary">
+          {mode === 'signup'
+            ? 'Your account lets your family make more stories. It keeps only your email.'
+            : 'Use the email and password you signed up with.'}
+        </Text>
+      </Stack>
+      <AccountForm key={mode} mode={mode} consented onDone={onDone} />
+      <Inline gap="3" justify="between" align="center" wrap="wrap">
+        <Button variant="soft" tone="neutral" size="lg" onPress={onBack}>
+          Back
+        </Button>
+        <Button
+          variant="ghost"
+          tone="accent"
+          size="sm"
+          onPress={() => setMode(mode === 'signup' ? 'login' : 'signup')}
+        >
+          {mode === 'signup' ? 'I already have an account' : 'Create a new account'}
         </Button>
       </Inline>
     </Stack>

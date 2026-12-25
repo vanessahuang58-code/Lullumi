@@ -10,5 +10,7 @@ export const pages = [
   'read?book=night-bakery',
   'make',
   'grown-ups',
+  'signup',
+  'login',
   '+not-found',
 ] as const;
