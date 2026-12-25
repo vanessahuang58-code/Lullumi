@@ -25,6 +25,7 @@ import { schoolGradeLabels, schoolGrades, wordStretches, wordStretchLabels } fro
 
 import type { Book } from './books';
 import { keepUnscrolled } from './keepUnscrolled';
+import type { MovingDetails } from './moving/types';
 import { MovingPicture } from './MovingPicture';
 import {
   getBookmark,
@@ -142,6 +143,7 @@ function BookFlow({ book, night }: { readonly book: Book; readonly night: boolea
         return (
           <BookPage
             picture={book.pictures[step.page]!}
+            details={book.moving?.get(step.page + 1)}
             night={night}
             pageLabel={`Page ${step.page + 1} of ${pages.length}`}
             line={line === undefined ? undefined : withName(line, name)}
@@ -284,6 +286,7 @@ function Cover({
 
         <MovingPicture
           picture={book.pictures[0]!}
+          details={book.moving?.get(1)}
           label={`Cover of ${story.title}`}
           night={story.mood === 'bedtime'}
         />
@@ -402,12 +405,14 @@ function Choices<V extends string>({
 /** One page: its painting, then the words, big enough to read together. */
 function BookPage({
   picture,
+  details,
   night,
   pageLabel,
   line,
   text,
 }: {
   readonly picture: number;
+  readonly details: MovingDetails | undefined;
   readonly night: boolean;
   readonly pageLabel: string;
   /** A line the child's last answer added, read before the page's own words. */
@@ -416,7 +421,7 @@ function BookPage({
 }) {
   return (
     <Stack gap="4">
-      <MovingPicture picture={picture} label={pageLabel} night={night} />
+      <MovingPicture picture={picture} details={details} label={pageLabel} night={night} />
       {line === undefined ? null : (
         <Text role="body" tone="secondary" style={[styles.words, styles.line]}>
           {line}

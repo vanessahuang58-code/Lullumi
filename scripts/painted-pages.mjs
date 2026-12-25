@@ -3,7 +3,7 @@
 // painted pages: save one square 1200px WebP per page as
 // assets/books/<story id>/page-01.webp onward, then run
 //   node scripts/painted-pages.mjs && yarn prettier --write src/reader/paintedPages.ts
-// Then mark its fire, water and shiny things: scripts/moving/README.md.
+// Then mark its fire, water, vapor and shiny things: scripts/moving/README.md.
 // The first page becomes the book's cover, so this also removes its drawn one.
 import { readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';

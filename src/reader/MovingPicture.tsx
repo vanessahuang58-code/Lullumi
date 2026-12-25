@@ -7,8 +7,9 @@ import Animated, { css } from 'react-native-reanimated';
 import { brand } from '@/theme/palette';
 
 import { clockFaces, type ClockFace } from './books';
-import { movingDetails } from './moving/details';
 import { MovingDetailsLayer } from './moving/MovingDetailsLayer';
+import { PictureCrop } from './moving/PictureCrop';
+import type { MovingDetails } from './moving/types';
 
 /**
  * Slow drift: the picture creeps closer and sideways and back with a soft
@@ -88,16 +89,19 @@ const sparkles = [
 /**
  * A book's painting, gently alive: it drifts and sways slowly, a few sparkles
  * twinkle over it, now and then a star drifts down, painted clocks tick, fire
- * flickers, water runs and shiny things catch the light. A tap sends out a little
+ * flickers, water runs, vapor drifts and shiny things catch the light. A tap sends out a little
  * puff of sparkles. Night mode moves slower still.
  * Nothing moves when the device asks for reduced motion.
  */
 export function MovingPicture({
   picture,
+  details,
   label,
   night,
 }: {
   readonly picture: number;
+  /** What moves in the painting itself, if anything does. */
+  readonly details: MovingDetails | undefined;
   readonly label: string;
   readonly night: boolean;
 }) {
@@ -107,7 +111,6 @@ export function MovingPicture({
   const still = reduced || !shown;
   const pace = night ? 1.5 : 1;
   const clock = clockFaces.get(picture);
-  const details = movingDetails.get(picture);
   const [bursts, setBursts] = useState<readonly Burst[]>([]);
   const nextBurst = useRef(0);
   const timers = useRef(new Set<ReturnType<typeof setTimeout>>());
@@ -259,17 +262,10 @@ function TickingClock({
         !still && { animationDuration: `${2 * pace}s` },
       ]}
     >
-      <Image
-        source={picture}
-        style={{
-          position: 'absolute',
-          width: `${100 / size}%`,
-          height: `${100 / size}%`,
-          left: `${(-(face.x - face.radius) / size) * 100}%`,
-          top: `${(-(face.y - face.radius) / size) * 100}%`,
-        }}
-        contentFit="cover"
-        accessible={false}
+      <PictureCrop
+        picture={picture}
+        size={[1, 1]}
+        crop={[face.x - face.radius, face.y - face.radius, size, size]}
       />
     </Animated.View>
   );

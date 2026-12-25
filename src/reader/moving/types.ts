@@ -1,53 +1,51 @@
-/** Painted pages are squares this many pixels wide; every position here counts in these pixels. */
+/** Painted pages are squares this many pixels wide; every position on a page counts in these pixels. */
 export const pageSize = 1200;
 
-/** A cut-out: its place on the page (left, top, width, height), then its left and top on the sheet. */
-export type Cut = readonly [
-  left: number,
-  top: number,
-  width: number,
-  height: number,
-  sheetLeft: number,
-  sheetTop: number,
-];
+/** A box on a page or a sheet, in its pixels. */
+export type Box = readonly [left: number, top: number, width: number, height: number];
 
-/** A soft round light: its middle, its radius and its color. */
-export type Glow = readonly [x: number, y: number, radius: number, color: string];
-
-/** A flame that licks and sways over the ground painted without it, and the light it throws. */
-export interface Fire {
-  readonly flame: Cut;
-  readonly ground: Cut;
-  readonly glow: Glow;
-}
-
-/** Water that runs in one direction, as far as `flow` (across, down) before it starts over. */
-export interface Water {
-  readonly cut: Cut;
-  readonly flow: readonly [across: number, down: number];
-}
-
-/** Something shiny: its box, and how round its corners are, from 0 (square) to 1 (an oval). */
-export type Shine = readonly [
-  left: number,
-  top: number,
-  width: number,
-  height: number,
-  roundness: number,
-];
-
-/** The picture that a page's cut-outs sit on. */
+/** The picture that holds a page's cut-outs, and its size. */
 export interface Sheet {
   readonly picture: number;
   readonly size: readonly [width: number, height: number];
 }
 
+/** A cut-out: its place on the page, and the part of the sheet shown there. */
+export interface CutOut {
+  readonly box: Box;
+  readonly crop: Box;
+}
+
+/** A flame that licks and sways over the ground painted without it, and the light it throws. */
+export interface Fire {
+  readonly box: Box;
+  readonly flame: Box;
+  readonly ground: Box;
+  readonly light: CutOut;
+}
+
+/** Water or vapor that moves in one direction, as far as `flow` before it starts over. */
+export interface Stream extends CutOut {
+  readonly flow: readonly [across: number, down: number];
+}
+
+/** Something shiny: its box, and how round its corners are, from 0 (square) to 1 (an oval). */
+export type Shine = readonly [...Box, roundness: number];
+
+/** Everything on a page that is shown from its sheet. */
+export interface CutOuts {
+  readonly sheet: Sheet;
+  readonly water?: readonly Stream[];
+  readonly glow?: readonly CutOut[];
+  readonly fire?: readonly Fire[];
+  readonly vapor?: readonly Stream[];
+}
+
 /** Everything that moves by itself in one painted page. */
 export interface MovingDetails {
-  /** Where the cut-outs of the fire and water sit; a page with neither has none. */
-  readonly sheet?: Sheet;
-  readonly fire?: readonly Fire[];
-  readonly glow?: readonly Glow[];
-  readonly water?: readonly Water[];
+  readonly cutOuts?: CutOuts;
   readonly shine?: readonly Shine[];
 }
+
+/** What moves in one book, by page number; pages where nothing moves are left out. */
+export type MovingPages = ReadonlyMap<number, MovingDetails>;

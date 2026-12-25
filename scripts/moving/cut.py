@@ -1,21 +1,23 @@
-"""Makes the fire, water and shine in painted books move.
+"""Makes the fire, water, vapor and shine in painted books move.
 
 Someone looks at each painted page and marks what should move in
 scripts/moving/marks/<story id>.json (scripts/moving/README.md says how). This
-script cuts the marked flames and water out of the painting, with soft edges, into
-one small sheet per page (assets/moving/<story id>/page-NN.webp), and lists every
-moving detail in src/reader/moving/details.ts. Never edit that file by hand.
+script puts everything a page needs on one small sheet (assets/moving/<story id>/
+page-NN.webp): flames and water cut out of the painting with soft edges, and soft light
+and vapor in the painting's own colors. It lists every moving detail in
+src/reader/moving/books/<story id>.ts, with an index beside that folder. Never edit
+those files by hand.
 
     pip install numpy pillow
-    python3 scripts/moving/cut.py && yarn prettier --write src/reader/moving/details.ts
+    python3 scripts/moving/cut.py && yarn prettier --write src/reader/moving
 
 To check marks by eye, draw them over their paintings instead, as one picture per page:
 
     python3 scripts/moving/cut.py --show <folder>
 """
 
+import hashlib
 import json
-import re
 import shutil
 import sys
 from pathlib import Path
@@ -28,7 +30,9 @@ MARKS = ROOT / "scripts/moving/marks"
 BOOKS = ROOT / "assets/books"
 SHEETS = ROOT / "assets/moving"
 LIGHT = ROOT / "assets/moving-light"
-LISTING = ROOT / "src/reader/moving/details.ts"
+LISTING = ROOT / "src/reader/moving"
+PAINTINGS = ROOT / "scripts/moving/paintings.json"
+"""Which painting each page's marks were made for, so a repainted page can't go unnoticed."""
 
 SIZE = 1200
 """Every painted page is a square this many pixels wide; marks use the same pixels."""
@@ -36,7 +40,13 @@ SIZE = 1200
 GAP = 4
 """Empty pixels between two cut-outs on a sheet, so neither shows at the other's edge."""
 
-KINDS = {"fire", "glow", "water", "shine"}
+LIGHT_SIZE = 64
+"""A soft light's width on the sheet; so soft that it can be shown much larger."""
+
+WISP_SIZE = (80, 240)
+"""A wisp of vapor's height and width on the sheet, also shown larger."""
+
+KINDS = {"fire", "glow", "water", "vapor", "shine"}
 
 
 def erase(patch, hole):
@@ -69,8 +79,12 @@ def cut_flame(painting, x, y, w, h):
     return box, with_alpha(patch, soft), with_alpha(ground, np.clip(ground_soft * 1.6, 0, 1))
 
 
-def cut_water(painting, area, holes, feather):
-    """The water inside an area (less its holes), fading out toward the area's edges."""
+def cut_water(painting, area, holes, feather, flow, glints):
+    """The water inside an area (less its holes), fading out toward the area's edges.
+
+    Thin glints of light are painted onto it along its flow. They run with it, so even
+    calm, even-colored water shows that it moves.
+    """
     mask = Image.new("L", (SIZE, SIZE))
     draw = ImageDraw.Draw(mask)
     draw.polygon([tuple(point) for point in area], fill=255)
@@ -87,31 +101,74 @@ def cut_water(painting, area, holes, feather):
         raise SystemExit(f"Nothing left of the water at {area[0]}: use a smaller feather")
     box = (columns.min(), rows.min(), columns.max() + 1, rows.max() + 1)
     left, top, right, bottom = (int(edge) for edge in box)
-    return (left, top, right, bottom), with_alpha(
-        painting[top:bottom, left:right], alpha[top:bottom, left:right]
-    )
+    patch, alpha = painting[top:bottom, left:right], alpha[top:bottom, left:right]
+    light = 0.5 * brightest(patch[alpha > 0.5]) + 0.5 * 255
+    streaks = glints * ripples(alpha.shape, falling=abs(flow[1]) > abs(flow[0]))[..., None]
+    return (left, top, right, bottom), with_alpha(patch + (light - patch) * streaks, alpha)
 
 
-def glow_color(painting, x, y, r):
-    """The color of a light at its brightest, as a full, bright hex color."""
+def ripples(shape, falling):
+    """Scattered thin streaks, from 0 to 1, lying the way the water runs."""
+    noise = np.random.default_rng(1).normal(size=shape)
+    noise = blur(noise, *((14, 1.6) if falling else (1.6, 14)))
+    return np.clip(noise / noise.std() - 1.2, 0, 1)
+
+
+def around(painting, x, y, r):
     left, top, right, bottom = clip_box(x - r, y - r, x + r, y + r)
-    pixels = painting[top:bottom, left:right].reshape(-1, 3)
-    brightest = pixels[np.argsort(pixels.sum(axis=1))[-max(1, len(pixels) // 5) :]]
-    color = brightest.mean(axis=0)
-    return "#" + "".join(f"{round(c):02x}" for c in color * 255 / max(1, color.max()))
+    return painting[top:bottom, left:right]
 
 
-def blur(mask, radius):
+def brightest(pixels):
+    """The average color of the brightest fifth of some pixels."""
+    pixels = pixels.reshape(-1, 3)
+    return pixels[np.argsort(pixels.sum(axis=1))[-max(1, len(pixels) // 5) :]].mean(axis=0)
+
+
+def make_light(pixels):
+    """A soft round light in the color that these pixels shine in."""
+    color = brightest(pixels)
+    # Rounded, so that lights that look the same share one piece of the sheet.
+    color = (color / max(1, color.max()) * 16).round() / 16 * 255
+    half = LIGHT_SIZE / 2
+    rows, columns = (np.mgrid[:LIGHT_SIZE, :LIGHT_SIZE] + 0.5) / half - 1
+    alpha = np.clip(1 - np.hypot(rows, columns), 0, 1) ** 1.8
+    return with_alpha(np.broadcast_to(color, (*alpha.shape, 3)), alpha)
+
+
+def make_wisp(pixels, shape):
+    """A curling wisp of vapor to drift over these pixels; `shape` picks how it curls."""
+    height, width = WISP_SIZE
+    rows, columns = np.mgrid[:height, :width] + 0.5
+    along, up = columns / width, rows / height
+    alpha = np.zeros(WISP_SIZE)
+    turn = shape * 2.1
+    # Strands side by side that swell and thin out as one curl, and never cross.
+    for offset, strength in ((-0.17, 0.6), (0, 1), (0.16, 0.7)):
+        sway = np.sin(2 * np.pi * along * 0.9 + turn + offset * 3)
+        middle = 0.5 + offset + 0.15 * sway
+        thickness = 0.08 + 0.04 * np.sin(2 * np.pi * along * 1.3 + turn + offset * 20)
+        alpha = np.maximum(alpha, strength * np.exp(-(((up - middle) / thickness) ** 2)))
+    ends = np.sin(np.pi * along) ** 1.2 * np.sin(np.pi * up) ** 0.7
+    alpha = blur(alpha * ends, 2.5, 5)
+    sky = np.median(pixels.reshape(-1, 3), axis=0)
+    # White vapor can't be seen on a nearly white page: there it is a soft shadow.
+    pale = sky.min() > 215
+    color = sky * (0.72, 0.8, 0.88) if pale else 0.4 * brightest(pixels) + 0.6 * 255
+    return with_alpha(np.broadcast_to(color, (*alpha.shape, 3)), alpha)
+
+
+def blur(mask, down, across=None):
     """A soft (Gaussian) blur; Pillow's own only takes whole-number pixels, which bands."""
-    reach = max(1, int(radius * 3))
-    offsets = np.arange(-reach, reach + 1)
-    weights = np.exp(-(offsets**2) / (2 * radius**2))
-    weights /= weights.sum()
-    rows, columns = mask.shape
-    down = np.pad(mask, ((reach, reach), (0, 0)), mode="edge")
-    mask = sum(w * down[i : i + rows] for i, w in enumerate(weights))
-    across = np.pad(mask, ((0, 0), (reach, reach)), mode="edge")
-    return sum(w * across[:, i : i + columns] for i, w in enumerate(weights))
+    for axis, radius in enumerate((down, down if across is None else across)):
+        reach = max(1, int(radius * 3))
+        offsets = np.arange(-reach, reach + 1)
+        weights = np.exp(-(offsets**2) / (2 * radius**2))
+        lines = np.moveaxis(mask, axis, 0)
+        padded = np.pad(lines, ((reach, reach), (0, 0)), mode="edge")
+        lines = sum(w * padded[i : i + len(lines)] for i, w in enumerate(weights / weights.sum()))
+        mask = np.moveaxis(lines, 0, axis)
+    return mask
 
 
 def with_alpha(colors, alpha):
@@ -124,113 +181,138 @@ def clip_box(left, top, right, bottom):
 
 
 class Sheet:
-    """Cut-outs packed onto one picture, in rows."""
+    """Pieces packed onto one picture, in rows."""
 
     def __init__(self):
         self.pieces = []
+        self.crops = []
 
     def add(self, piece):
+        """The piece's box on the sheet, filled in by `pack`; pieces that look alike share one."""
+        for index, other in enumerate(self.pieces):
+            if other.size == piece.size and other.tobytes() == piece.tobytes():
+                return self.crops[index]
         self.pieces.append(piece)
-        return len(self.pieces) - 1
+        self.crops.append([0, 0, *piece.size])
+        return self.crops[-1]
 
     def pack(self):
-        """The finished picture, and where each piece landed on it."""
+        """Gives each piece its spot, and returns the finished picture."""
         width = max([600, *(piece.width for piece in self.pieces)])
-        spots = [(0, 0)] * len(self.pieces)
         x = y = row = 0
         for index in sorted(range(len(self.pieces)), key=lambda i: -self.pieces[i].height):
             piece = self.pieces[index]
             if x + piece.width > width:
                 x, y, row = 0, y + row + GAP, 0
-            spots[index] = (x, y)
+            self.crops[index][:2] = x, y
             x += piece.width + GAP
             row = max(row, piece.height)
-        sheet = Image.new("RGBA", (width, y + row))
-        for piece, spot in zip(self.pieces, spots):
-            sheet.paste(piece, spot)
-        return sheet, spots
+        picture = Image.new("RGBA", (width, y + row))
+        for piece, crop in zip(self.pieces, self.crops):
+            picture.paste(piece, tuple(crop[:2]))
+        return picture
 
 
-def page_details(book, page, marks):
-    """Cuts one page's sheet; returns its details as TypeScript, and the sheet if it has one."""
-    where = f"{book} page {page}"
-    if unknown := set(marks) - KINDS:
-        raise SystemExit(f"{where}: unknown kinds {sorted(unknown)}")
-    with Image.open(BOOKS / book / f"page-{page:02d}.webp") as image:
-        if image.size != (SIZE, SIZE):
-            raise SystemExit(f"{where}: the painting is {image.size}, not {SIZE}px square")
-        painting = np.asarray(image.convert("RGB"), dtype=float)
-
+def cut_page(painting, marks):
+    """What moves on one page, as the app's MovingDetails, and its sheet if it needs one."""
     sheet = Sheet()
-    water, fire = [], []
+    cut_outs = {"water": [], "glow": [], "fire": [], "vapor": []}
+
+    def light(x, y, r, core):
+        crop = sheet.add(make_light(around(painting, x, y, core)))
+        return {"box": page_box(x - r, y - r, x + r, y + r), "crop": crop}
+
     for mark in marks.get("water", []):
-        dx, dy = mark["flow"]
-        feather = mark.get("feather", 24)
-        box, piece = cut_water(painting, mark["area"], mark.get("holes", []), feather)
-        water.append((box, sheet.add(piece), dx, dy))
+        box, piece = cut_water(
+            painting,
+            mark["area"],
+            holes=mark.get("holes", []),
+            feather=mark.get("feather", 24),
+            flow=mark["flow"],
+            glints=mark.get("glints", 0.5),
+        )
+        cut_outs["water"].append(
+            {"box": page_box(*box), "crop": sheet.add(piece), "flow": mark["flow"]}
+        )
+    for x, y, r in marks.get("glow", []):
+        cut_outs["glow"].append(light(x, y, r, r * 0.4))
     for x, y, w, h in marks.get("fire", []):
         box, flame, ground = cut_flame(painting, x, y, w, h)
-        color = glow_color(painting, x, y - h * 0.4, w * 0.4)
-        fire.append((box, sheet.add(flame), sheet.add(ground), (x, y - h * 0.45, h * 1.5), color))
+        cut_outs["fire"].append(
+            {
+                "box": page_box(*box),
+                "flame": sheet.add(flame),
+                "ground": sheet.add(ground),
+                "light": light(x, y - h * 0.45, h * 1.5, w * 0.4),
+            }
+        )
+    for shape, (x, y, w, h) in enumerate(marks.get("vapor", [])):
+        wisp = make_wisp(painting[y : y + h, x : x + w], shape)
+        # It drifts a third of its place and fills the rest, so it never leaves it.
+        if h > w:
+            rise = round(h / 3)
+            box, flow = page_box(x, y + rise / 2, x + w, y + h - rise / 2), [0, -rise]
+            wisp = wisp.transpose(Image.Transpose.ROTATE_90)
+        else:
+            drift = round(w / 3)
+            box, flow = page_box(x + drift / 2, y, x + w - drift / 2, y + h), [drift, 0]
+        cut_outs["vapor"].append({"box": box, "crop": sheet.add(wisp), "flow": flow})
 
-    picture, spots = sheet.pack() if sheet.pieces else (None, [])
-
-    def cut(box, piece):
-        left, top, right, bottom = box
-        return f"[{left}, {top}, {right - left}, {bottom - top}, {spots[piece][0]}, {spots[piece][1]}]"
-
-    parts = []
-    if picture:
-        size = f"[{picture.width}, {picture.height}]"
-        parts.append(f"sheet: {{ picture: {sheet_name(book, page)}, size: {size} }}")
-    if water:
-        items = [f"{{ cut: {cut(b, p)}, flow: [{dx}, {dy}] }}" for b, p, dx, dy in water]
-        parts.append(f"water: [{', '.join(items)}]")
-    if fire:
-        items = [
-            f"{{ flame: {cut(b, f)}, ground: {cut(b, g)}, "
-            f"glow: [{', '.join(str(round(n)) for n in glow)}, '{color}'] }}"
-            for b, f, g, glow, color in fire
-        ]
-        parts.append(f"fire: [{', '.join(items)}]")
-    if glows := marks.get("glow"):
-        items = [f"[{x}, {y}, {r}, '{glow_color(painting, x, y, r * 0.4)}']" for x, y, r in glows]
-        parts.append(f"glow: [{', '.join(items)}]")
-    if shines := marks.get("shine"):
-        parts.append(f"shine: [{', '.join(str(list(shine)) for shine in shines)}]")
-    return "{ " + ", ".join(parts) + " }", picture
+    details = {}
+    picture = None
+    if sheet.pieces:
+        picture = sheet.pack()
+        details["cutOuts"] = {
+            "sheet": {"picture": None, "size": list(picture.size)},
+            **{kind: found for kind, found in cut_outs.items() if found},
+        }
+    if shine := marks.get("shine"):
+        details["shine"] = shine
+    return details, picture
 
 
-def make_light():
-    """The two soft white pictures the app tints and moves: a round glow and a band of sheen."""
+def page_box(left, top, right, bottom):
+    """A box as the app reads it: left, top, width and height."""
+    return [round(left), round(top), round(right - left), round(bottom - top)]
+
+
+def read_painting(book, page):
+    with Image.open(painting_file(book, page)) as image:
+        if image.size != (SIZE, SIZE):
+            raise SystemExit(f"{book} page {page}: the painting is {image.size}, not {SIZE}px square")
+        return np.asarray(image.convert("RGB"), dtype=float)
+
+
+def painting_file(book, page):
+    return BOOKS / book / f"page-{page:02d}.webp"
+
+
+def read_marks():
+    """Every marked book's pages: (story id, {page number: marks})."""
+    for file in sorted(MARKS.glob("*.json")):
+        pages = {int(number): marks for number, marks in json.loads(file.read_text()).items()}
+        for page, marks in pages.items():
+            if unknown := set(marks) - KINDS:
+                raise SystemExit(f"{file.stem} page {page}: unknown kinds {sorted(unknown)}")
+        yield file.stem, dict(sorted(pages.items()))
+
+
+def make_sheen():
+    """The soft white band of light that glides over shiny things."""
     LIGHT.mkdir(parents=True, exist_ok=True)
-    rows, columns = (np.mgrid[:128, :128] + 0.5) / 64 - 1
-    glow = np.clip(1 - np.hypot(rows, columns), 0, 1) ** 1.8
-    save_white(glow, "glow")
     across = (np.arange(128) + 0.5) / 64 - 1
     band = 0.5 * np.cos(across * np.pi / 2) ** 4 + 0.35 * np.exp(-(((across - 0.45) / 0.07) ** 2))
-    save_white(np.tile(band, (16, 1)), "sheen")
-
-
-def save_white(alpha, name):
+    alpha = np.tile(band, (16, 1))
     white = np.full((*alpha.shape, 3), 255.0)
-    with_alpha(white, alpha).save(LIGHT / f"{name}.webp", lossless=True)
-
-
-def camel(book, page):
-    return re.sub(r"-(.)", lambda m: m[1].upper(), f"{book}-page{page:02d}")
-
-
-def sheet_name(book, page):
-    return f"{camel(book, page)}Sheet"
+    with_alpha(white, alpha).save(LIGHT / "sheen.webp", lossless=True)
 
 
 def show(folder):
-    """Draws every mark over its painting: fire red, glow yellow, water blue, shine green."""
+    """Draws the marks over their paintings: fire red, glow yellow, water blue, vapor white, shine green."""
     folder.mkdir(parents=True, exist_ok=True)
-    for file in sorted(MARKS.glob("*.json")):
-        for number, marks in json.loads(file.read_text()).items():
-            with Image.open(BOOKS / file.stem / f"page-{int(number):02d}.webp") as image:
+    for book, pages in read_marks():
+        for number, marks in pages.items():
+            with Image.open(painting_file(book, number)) as image:
                 page = image.convert("RGB")
             draw = ImageDraw.Draw(page)
             for x, y, w, h in marks.get("fire", []):
@@ -240,45 +322,64 @@ def show(folder):
             for water in marks.get("water", []):
                 for outline in [water["area"], *water.get("holes", [])]:
                     draw.polygon([tuple(point) for point in outline], outline="cyan", width=4)
+            for x, y, w, h in marks.get("vapor", []):
+                draw.rectangle((x, y, x + w, y + h), outline="white", width=4)
             for x, y, w, h, roundness in marks.get("shine", []):
                 corner = min(w, h) / 2 * roundness
                 draw.rounded_rectangle((x, y, x + w, y + h), corner, outline="lime", width=4)
-            page.save(folder / f"{file.stem}-{int(number):02d}.jpg", quality=85)
+            page.save(folder / f"{book}-{number:02d}.jpg", quality=85)
 
 
 def main():
-    make_light()
+    make_sheen()
     shutil.rmtree(SHEETS, ignore_errors=True)
-    imports, rows = [], []
-    for file in sorted(MARKS.glob("*.json")):
-        book = file.stem
-        for number, marks in sorted(json.loads(file.read_text()).items(), key=lambda p: int(p[0])):
-            page = int(number)
-            details, picture = page_details(book, page, marks)
-            name = f"page-{page:02d}.webp"
+    shutil.rmtree(LISTING / "books", ignore_errors=True)
+    (LISTING / "books").mkdir()
+    paintings = {}
+    for book, pages in read_marks():
+        paintings[book] = {}
+        imports, rows = [], []
+        for page, marks in pages.items():
+            paintings[book][page] = hashlib.sha256(painting_file(book, page).read_bytes()).hexdigest()
+            details, picture = cut_page(read_painting(book, page), marks)
+            text = json.dumps(details)
             if picture:
+                file = f"{book}/page-{page:02d}.webp"
                 (SHEETS / book).mkdir(parents=True, exist_ok=True)
-                picture.save(SHEETS / book / name, quality=82, alpha_quality=80, method=6)
-                imports.append(f"import {sheet_name(book, page)} from '@/assets/moving/{book}/{name}';")
-            imports.append(f"import {camel(book, page)} from '@/assets/books/{book}/{name}';")
-            rows.append(f"  [{camel(book, page)}, {details}],")
-    LISTING.write_text(
-        "\n".join(
-            [
-                "// Made by scripts/moving/cut.py; do not edit.",
-                *imports,
-                "",
-                "import type { MovingDetails } from './types';",
-                "",
-                "/** What moves in each painted page, keyed by its picture. */",
-                "export const movingDetails: ReadonlyMap<number, MovingDetails> = new Map<number, MovingDetails>([",
-                *rows,
-                "]);",
-                "",
-            ]
+                picture.save(SHEETS / file, quality=82, alpha_quality=80, method=6)
+                imports.append(f"import sheet{page} from '@/assets/moving/{file}';")
+                text = text.replace('"picture": null', f'"picture": sheet{page}')
+            rows.append(f"  [{page}, {text}],")
+        write_listing(
+            LISTING / "books" / f"{book}.ts",
+            *imports,
+            "",
+            "import type { MovingPages } from '../types';",
+            "",
+            "const pages: MovingPages = new Map([",
+            *rows,
+            "]);",
+            "export default pages;",
         )
+    write_listing(
+        LISTING / "index.ts",
+        "import type { MovingPages } from './types';",
+        "",
+        "/** What moves in each painted book, by story id, loaded only when the book is opened. */",
+        "export const movingBooks: ReadonlyMap<",
+        "  string,",
+        "  () => Promise<{ readonly default: MovingPages }>",
+        "> = new Map([",
+        *(f"  ['{book}', () => import('./books/{book}')]," for book in paintings),
+        "]);",
     )
-    print(f"{len(rows)} pages with moving details")
+    PAINTINGS.write_text(json.dumps(paintings, indent=2) + "\n")
+    print(f"{sum(map(len, paintings.values()))} pages with moving details")
+
+
+def write_listing(file, *lines):
+    header = "// Made by scripts/moving/cut.py; do not edit."
+    file.write_text("\n".join([header, *lines, ""]))
 
 
 if __name__ == "__main__":
