@@ -53,11 +53,7 @@ export const weights = {
 };
 
 /** Books already painted keep the style they were painted in. */
-const painted = new Set([
-  ...readdirSync(join(root, 'assets/books')),
-  // Its style is chosen, but its pages aren't in the app yet.
-  'mermaid-who-lost-her-voice',
-]);
+const painted = new Set(readdirSync(join(root, 'assets/books')));
 
 /** Book series share one style; a universe shares a small family of related styles. */
 const seriesRules = [
