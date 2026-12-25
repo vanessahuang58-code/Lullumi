@@ -7,6 +7,8 @@ import Animated, { css } from 'react-native-reanimated';
 import { brand } from '@/theme/palette';
 
 import { clockFaces, type ClockFace } from './books';
+import { movingDetails } from './moving/details';
+import { MovingDetailsLayer } from './moving/MovingDetailsLayer';
 
 /**
  * Slow drift: the picture creeps closer and sideways and back with a soft
@@ -85,8 +87,8 @@ const sparkles = [
 
 /**
  * A book's painting, gently alive: it drifts and sways slowly, a few sparkles
- * twinkle over it, now and then a star drifts down and painted clocks tick.
- * A tap sends out a little puff of sparkles. Night mode moves slower still.
+ * twinkle over it, now and then a star drifts down, painted clocks tick, fire
+ * flickers, water runs and shiny things catch the light. A tap sends out a little puff of sparkles. Night mode moves slower still.
  * Nothing moves when the device asks for reduced motion.
  */
 export function MovingPicture({
@@ -104,6 +106,7 @@ export function MovingPicture({
   const still = reduced || !shown;
   const pace = night ? 1.5 : 1;
   const clock = clockFaces.get(picture);
+  const details = movingDetails.get(picture);
   const [bursts, setBursts] = useState<readonly Burst[]>([]);
   const nextBurst = useRef(0);
   const timers = useRef(new Set<ReturnType<typeof setTimeout>>());
@@ -147,6 +150,9 @@ export function MovingPicture({
         />
         {clock === undefined ? null : (
           <TickingClock picture={picture} face={clock} still={still} pace={pace} />
+        )}
+        {details === undefined || still ? null : (
+          <MovingDetailsLayer details={details} pace={pace} />
         )}
       </Animated.View>
       {still
