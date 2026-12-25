@@ -1,4 +1,16 @@
 // Made by scripts/painted-pages.mjs; do not edit.
+import bananaScaredOfSpotsPage01 from '@/assets/books/banana-scared-of-spots/page-01.webp';
+import bananaScaredOfSpotsPage02 from '@/assets/books/banana-scared-of-spots/page-02.webp';
+import bananaScaredOfSpotsPage03 from '@/assets/books/banana-scared-of-spots/page-03.webp';
+import bananaScaredOfSpotsPage04 from '@/assets/books/banana-scared-of-spots/page-04.webp';
+import bananaScaredOfSpotsPage05 from '@/assets/books/banana-scared-of-spots/page-05.webp';
+import bananaScaredOfSpotsPage06 from '@/assets/books/banana-scared-of-spots/page-06.webp';
+import bananaScaredOfSpotsPage07 from '@/assets/books/banana-scared-of-spots/page-07.webp';
+import bananaScaredOfSpotsPage08 from '@/assets/books/banana-scared-of-spots/page-08.webp';
+import bananaScaredOfSpotsPage09 from '@/assets/books/banana-scared-of-spots/page-09.webp';
+import bananaScaredOfSpotsPage10 from '@/assets/books/banana-scared-of-spots/page-10.webp';
+import bananaScaredOfSpotsPage11 from '@/assets/books/banana-scared-of-spots/page-11.webp';
+import bananaScaredOfSpotsPage12 from '@/assets/books/banana-scared-of-spots/page-12.webp';
 import birthdayCakeThatRanAwayPage01 from '@/assets/books/birthday-cake-that-ran-away/page-01.webp';
 import birthdayCakeThatRanAwayPage02 from '@/assets/books/birthday-cake-that-ran-away/page-02.webp';
 import birthdayCakeThatRanAwayPage03 from '@/assets/books/birthday-cake-that-ran-away/page-03.webp';
@@ -7,6 +19,14 @@ import birthdayCakeThatRanAwayPage05 from '@/assets/books/birthday-cake-that-ran
 import birthdayCakeThatRanAwayPage06 from '@/assets/books/birthday-cake-that-ran-away/page-06.webp';
 import birthdayCakeThatRanAwayPage07 from '@/assets/books/birthday-cake-that-ran-away/page-07.webp';
 import birthdayCakeThatRanAwayPage08 from '@/assets/books/birthday-cake-that-ran-away/page-08.webp';
+import captainWhiskersPage01 from '@/assets/books/captain-whiskers/page-01.webp';
+import captainWhiskersPage02 from '@/assets/books/captain-whiskers/page-02.webp';
+import captainWhiskersPage03 from '@/assets/books/captain-whiskers/page-03.webp';
+import captainWhiskersPage04 from '@/assets/books/captain-whiskers/page-04.webp';
+import captainWhiskersPage05 from '@/assets/books/captain-whiskers/page-05.webp';
+import captainWhiskersPage06 from '@/assets/books/captain-whiskers/page-06.webp';
+import captainWhiskersPage07 from '@/assets/books/captain-whiskers/page-07.webp';
+import captainWhiskersPage08 from '@/assets/books/captain-whiskers/page-08.webp';
 import christmasStarPage01 from '@/assets/books/christmas-star/page-01.webp';
 import christmasStarPage02 from '@/assets/books/christmas-star/page-02.webp';
 import christmasStarPage03 from '@/assets/books/christmas-star/page-03.webp';
@@ -15,6 +35,16 @@ import christmasStarPage05 from '@/assets/books/christmas-star/page-05.webp';
 import christmasStarPage06 from '@/assets/books/christmas-star/page-06.webp';
 import christmasStarPage07 from '@/assets/books/christmas-star/page-07.webp';
 import christmasStarPage08 from '@/assets/books/christmas-star/page-08.webp';
+import cloudThatFollowedLumiPage01 from '@/assets/books/cloud-that-followed-lumi/page-01.webp';
+import cloudThatFollowedLumiPage02 from '@/assets/books/cloud-that-followed-lumi/page-02.webp';
+import cloudThatFollowedLumiPage03 from '@/assets/books/cloud-that-followed-lumi/page-03.webp';
+import cloudThatFollowedLumiPage04 from '@/assets/books/cloud-that-followed-lumi/page-04.webp';
+import cloudThatFollowedLumiPage05 from '@/assets/books/cloud-that-followed-lumi/page-05.webp';
+import cloudThatFollowedLumiPage06 from '@/assets/books/cloud-that-followed-lumi/page-06.webp';
+import cloudThatFollowedLumiPage07 from '@/assets/books/cloud-that-followed-lumi/page-07.webp';
+import cloudThatFollowedLumiPage08 from '@/assets/books/cloud-that-followed-lumi/page-08.webp';
+import cloudThatFollowedLumiPage09 from '@/assets/books/cloud-that-followed-lumi/page-09.webp';
+import cloudThatFollowedLumiPage10 from '@/assets/books/cloud-that-followed-lumi/page-10.webp';
 import collectedCloudsPage01 from '@/assets/books/collected-clouds/page-01.webp';
 import collectedCloudsPage02 from '@/assets/books/collected-clouds/page-02.webp';
 import collectedCloudsPage03 from '@/assets/books/collected-clouds/page-03.webp';
@@ -23,6 +53,16 @@ import collectedCloudsPage05 from '@/assets/books/collected-clouds/page-05.webp'
 import collectedCloudsPage06 from '@/assets/books/collected-clouds/page-06.webp';
 import collectedCloudsPage07 from '@/assets/books/collected-clouds/page-07.webp';
 import collectedCloudsPage08 from '@/assets/books/collected-clouds/page-08.webp';
+import dinosaurUnderTheBedPage01 from '@/assets/books/dinosaur-under-the-bed/page-01.webp';
+import dinosaurUnderTheBedPage02 from '@/assets/books/dinosaur-under-the-bed/page-02.webp';
+import dinosaurUnderTheBedPage03 from '@/assets/books/dinosaur-under-the-bed/page-03.webp';
+import dinosaurUnderTheBedPage04 from '@/assets/books/dinosaur-under-the-bed/page-04.webp';
+import dinosaurUnderTheBedPage05 from '@/assets/books/dinosaur-under-the-bed/page-05.webp';
+import dinosaurUnderTheBedPage06 from '@/assets/books/dinosaur-under-the-bed/page-06.webp';
+import dinosaurUnderTheBedPage07 from '@/assets/books/dinosaur-under-the-bed/page-07.webp';
+import dinosaurUnderTheBedPage08 from '@/assets/books/dinosaur-under-the-bed/page-08.webp';
+import dinosaurUnderTheBedPage09 from '@/assets/books/dinosaur-under-the-bed/page-09.webp';
+import dinosaurUnderTheBedPage10 from '@/assets/books/dinosaur-under-the-bed/page-10.webp';
 import dinosaurWhoAteTheHomeworkPage01 from '@/assets/books/dinosaur-who-ate-the-homework/page-01.webp';
 import dinosaurWhoAteTheHomeworkPage02 from '@/assets/books/dinosaur-who-ate-the-homework/page-02.webp';
 import dinosaurWhoAteTheHomeworkPage03 from '@/assets/books/dinosaur-who-ate-the-homework/page-03.webp';
@@ -49,6 +89,18 @@ import forestThatForgotToGlowPage07 from '@/assets/books/forest-that-forgot-to-g
 import forestThatForgotToGlowPage08 from '@/assets/books/forest-that-forgot-to-glow/page-08.webp';
 import forestThatForgotToGlowPage09 from '@/assets/books/forest-that-forgot-to-glow/page-09.webp';
 import forestThatForgotToGlowPage10 from '@/assets/books/forest-that-forgot-to-glow/page-10.webp';
+import foxCubWhoFollowedTheMoonPage01 from '@/assets/books/fox-cub-who-followed-the-moon/page-01.webp';
+import foxCubWhoFollowedTheMoonPage02 from '@/assets/books/fox-cub-who-followed-the-moon/page-02.webp';
+import foxCubWhoFollowedTheMoonPage03 from '@/assets/books/fox-cub-who-followed-the-moon/page-03.webp';
+import foxCubWhoFollowedTheMoonPage04 from '@/assets/books/fox-cub-who-followed-the-moon/page-04.webp';
+import foxCubWhoFollowedTheMoonPage05 from '@/assets/books/fox-cub-who-followed-the-moon/page-05.webp';
+import foxCubWhoFollowedTheMoonPage06 from '@/assets/books/fox-cub-who-followed-the-moon/page-06.webp';
+import foxCubWhoFollowedTheMoonPage07 from '@/assets/books/fox-cub-who-followed-the-moon/page-07.webp';
+import foxCubWhoFollowedTheMoonPage08 from '@/assets/books/fox-cub-who-followed-the-moon/page-08.webp';
+import foxCubWhoFollowedTheMoonPage09 from '@/assets/books/fox-cub-who-followed-the-moon/page-09.webp';
+import foxCubWhoFollowedTheMoonPage10 from '@/assets/books/fox-cub-who-followed-the-moon/page-10.webp';
+import foxCubWhoFollowedTheMoonPage11 from '@/assets/books/fox-cub-who-followed-the-moon/page-11.webp';
+import foxCubWhoFollowedTheMoonPage12 from '@/assets/books/fox-cub-who-followed-the-moon/page-12.webp';
 import halloweenCostumeCameAlivePage01 from '@/assets/books/halloween-costume-came-alive/page-01.webp';
 import halloweenCostumeCameAlivePage02 from '@/assets/books/halloween-costume-came-alive/page-02.webp';
 import halloweenCostumeCameAlivePage03 from '@/assets/books/halloween-costume-came-alive/page-03.webp';
@@ -57,6 +109,36 @@ import halloweenCostumeCameAlivePage05 from '@/assets/books/halloween-costume-ca
 import halloweenCostumeCameAlivePage06 from '@/assets/books/halloween-costume-came-alive/page-06.webp';
 import halloweenCostumeCameAlivePage07 from '@/assets/books/halloween-costume-came-alive/page-07.webp';
 import halloweenCostumeCameAlivePage08 from '@/assets/books/halloween-costume-came-alive/page-08.webp';
+import hauntedHousePumpkinStreetPage01 from '@/assets/books/haunted-house-pumpkin-street/page-01.webp';
+import hauntedHousePumpkinStreetPage02 from '@/assets/books/haunted-house-pumpkin-street/page-02.webp';
+import hauntedHousePumpkinStreetPage03 from '@/assets/books/haunted-house-pumpkin-street/page-03.webp';
+import hauntedHousePumpkinStreetPage04 from '@/assets/books/haunted-house-pumpkin-street/page-04.webp';
+import hauntedHousePumpkinStreetPage05 from '@/assets/books/haunted-house-pumpkin-street/page-05.webp';
+import hauntedHousePumpkinStreetPage06 from '@/assets/books/haunted-house-pumpkin-street/page-06.webp';
+import hauntedHousePumpkinStreetPage07 from '@/assets/books/haunted-house-pumpkin-street/page-07.webp';
+import hauntedHousePumpkinStreetPage08 from '@/assets/books/haunted-house-pumpkin-street/page-08.webp';
+import hauntedHousePumpkinStreetPage09 from '@/assets/books/haunted-house-pumpkin-street/page-09.webp';
+import hauntedHousePumpkinStreetPage10 from '@/assets/books/haunted-house-pumpkin-street/page-10.webp';
+import hedgehogWhoCarriedEverythingPage01 from '@/assets/books/hedgehog-who-carried-everything/page-01.webp';
+import hedgehogWhoCarriedEverythingPage02 from '@/assets/books/hedgehog-who-carried-everything/page-02.webp';
+import hedgehogWhoCarriedEverythingPage03 from '@/assets/books/hedgehog-who-carried-everything/page-03.webp';
+import hedgehogWhoCarriedEverythingPage04 from '@/assets/books/hedgehog-who-carried-everything/page-04.webp';
+import hedgehogWhoCarriedEverythingPage05 from '@/assets/books/hedgehog-who-carried-everything/page-05.webp';
+import hedgehogWhoCarriedEverythingPage06 from '@/assets/books/hedgehog-who-carried-everything/page-06.webp';
+import hedgehogWhoCarriedEverythingPage07 from '@/assets/books/hedgehog-who-carried-everything/page-07.webp';
+import hedgehogWhoCarriedEverythingPage08 from '@/assets/books/hedgehog-who-carried-everything/page-08.webp';
+import hedgehogWhoCarriedEverythingPage09 from '@/assets/books/hedgehog-who-carried-everything/page-09.webp';
+import hedgehogWhoCarriedEverythingPage10 from '@/assets/books/hedgehog-who-carried-everything/page-10.webp';
+import houseThatWhisperedPage01 from '@/assets/books/house-that-whispered/page-01.webp';
+import houseThatWhisperedPage02 from '@/assets/books/house-that-whispered/page-02.webp';
+import houseThatWhisperedPage03 from '@/assets/books/house-that-whispered/page-03.webp';
+import houseThatWhisperedPage04 from '@/assets/books/house-that-whispered/page-04.webp';
+import houseThatWhisperedPage05 from '@/assets/books/house-that-whispered/page-05.webp';
+import houseThatWhisperedPage06 from '@/assets/books/house-that-whispered/page-06.webp';
+import houseThatWhisperedPage07 from '@/assets/books/house-that-whispered/page-07.webp';
+import houseThatWhisperedPage08 from '@/assets/books/house-that-whispered/page-08.webp';
+import houseThatWhisperedPage09 from '@/assets/books/house-that-whispered/page-09.webp';
+import houseThatWhisperedPage10 from '@/assets/books/house-that-whispered/page-10.webp';
 import libraryOfLostYawnsPage01 from '@/assets/books/library-of-lost-yawns/page-01.webp';
 import libraryOfLostYawnsPage02 from '@/assets/books/library-of-lost-yawns/page-02.webp';
 import libraryOfLostYawnsPage03 from '@/assets/books/library-of-lost-yawns/page-03.webp';
@@ -81,6 +163,14 @@ import lunarNewYearDragonPage05 from '@/assets/books/lunar-new-year-dragon/page-
 import lunarNewYearDragonPage06 from '@/assets/books/lunar-new-year-dragon/page-06.webp';
 import lunarNewYearDragonPage07 from '@/assets/books/lunar-new-year-dragon/page-07.webp';
 import lunarNewYearDragonPage08 from '@/assets/books/lunar-new-year-dragon/page-08.webp';
+import mermaidWhoLostHerVoicePage01 from '@/assets/books/mermaid-who-lost-her-voice/page-01.webp';
+import mermaidWhoLostHerVoicePage02 from '@/assets/books/mermaid-who-lost-her-voice/page-02.webp';
+import mermaidWhoLostHerVoicePage03 from '@/assets/books/mermaid-who-lost-her-voice/page-03.webp';
+import mermaidWhoLostHerVoicePage04 from '@/assets/books/mermaid-who-lost-her-voice/page-04.webp';
+import mermaidWhoLostHerVoicePage05 from '@/assets/books/mermaid-who-lost-her-voice/page-05.webp';
+import mermaidWhoLostHerVoicePage06 from '@/assets/books/mermaid-who-lost-her-voice/page-06.webp';
+import mermaidWhoLostHerVoicePage07 from '@/assets/books/mermaid-who-lost-her-voice/page-07.webp';
+import mermaidWhoLostHerVoicePage08 from '@/assets/books/mermaid-who-lost-her-voice/page-08.webp';
 import moonWhoLostHerSlippersPage01 from '@/assets/books/moon-who-lost-her-slippers/page-01.webp';
 import moonWhoLostHerSlippersPage02 from '@/assets/books/moon-who-lost-her-slippers/page-02.webp';
 import moonWhoLostHerSlippersPage03 from '@/assets/books/moon-who-lost-her-slippers/page-03.webp';
@@ -99,6 +189,16 @@ import nightTheStarsFellDownPage07 from '@/assets/books/night-the-stars-fell-dow
 import nightTheStarsFellDownPage08 from '@/assets/books/night-the-stars-fell-down/page-08.webp';
 import nightTheStarsFellDownPage09 from '@/assets/books/night-the-stars-fell-down/page-09.webp';
 import nightTheStarsFellDownPage10 from '@/assets/books/night-the-stars-fell-down/page-10.webp';
+import pancakeMountainPage01 from '@/assets/books/pancake-mountain/page-01.webp';
+import pancakeMountainPage02 from '@/assets/books/pancake-mountain/page-02.webp';
+import pancakeMountainPage03 from '@/assets/books/pancake-mountain/page-03.webp';
+import pancakeMountainPage04 from '@/assets/books/pancake-mountain/page-04.webp';
+import pancakeMountainPage05 from '@/assets/books/pancake-mountain/page-05.webp';
+import pancakeMountainPage06 from '@/assets/books/pancake-mountain/page-06.webp';
+import pancakeMountainPage07 from '@/assets/books/pancake-mountain/page-07.webp';
+import pancakeMountainPage08 from '@/assets/books/pancake-mountain/page-08.webp';
+import pancakeMountainPage09 from '@/assets/books/pancake-mountain/page-09.webp';
+import pancakeMountainPage10 from '@/assets/books/pancake-mountain/page-10.webp';
 import penguinWhoWantedToBeAFlamingoPage01 from '@/assets/books/penguin-who-wanted-to-be-a-flamingo/page-01.webp';
 import penguinWhoWantedToBeAFlamingoPage02 from '@/assets/books/penguin-who-wanted-to-be-a-flamingo/page-02.webp';
 import penguinWhoWantedToBeAFlamingoPage03 from '@/assets/books/penguin-who-wanted-to-be-a-flamingo/page-03.webp';
@@ -123,6 +223,16 @@ import secretGardenKingdomPage05 from '@/assets/books/secret-garden-kingdom/page
 import secretGardenKingdomPage06 from '@/assets/books/secret-garden-kingdom/page-06.webp';
 import secretGardenKingdomPage07 from '@/assets/books/secret-garden-kingdom/page-07.webp';
 import secretGardenKingdomPage08 from '@/assets/books/secret-garden-kingdom/page-08.webp';
+import slowestBoatInTheWorldPage01 from '@/assets/books/slowest-boat-in-the-world/page-01.webp';
+import slowestBoatInTheWorldPage02 from '@/assets/books/slowest-boat-in-the-world/page-02.webp';
+import slowestBoatInTheWorldPage03 from '@/assets/books/slowest-boat-in-the-world/page-03.webp';
+import slowestBoatInTheWorldPage04 from '@/assets/books/slowest-boat-in-the-world/page-04.webp';
+import slowestBoatInTheWorldPage05 from '@/assets/books/slowest-boat-in-the-world/page-05.webp';
+import slowestBoatInTheWorldPage06 from '@/assets/books/slowest-boat-in-the-world/page-06.webp';
+import slowestBoatInTheWorldPage07 from '@/assets/books/slowest-boat-in-the-world/page-07.webp';
+import slowestBoatInTheWorldPage08 from '@/assets/books/slowest-boat-in-the-world/page-08.webp';
+import slowestBoatInTheWorldPage09 from '@/assets/books/slowest-boat-in-the-world/page-09.webp';
+import slowestBoatInTheWorldPage10 from '@/assets/books/slowest-boat-in-the-world/page-10.webp';
 import sockMonsterWhoWantedAPairPage01 from '@/assets/books/sock-monster-who-wanted-a-pair/page-01.webp';
 import sockMonsterWhoWantedAPairPage02 from '@/assets/books/sock-monster-who-wanted-a-pair/page-02.webp';
 import sockMonsterWhoWantedAPairPage03 from '@/assets/books/sock-monster-who-wanted-a-pair/page-03.webp';
@@ -131,6 +241,21 @@ import sockMonsterWhoWantedAPairPage05 from '@/assets/books/sock-monster-who-wan
 import sockMonsterWhoWantedAPairPage06 from '@/assets/books/sock-monster-who-wanted-a-pair/page-06.webp';
 import sockMonsterWhoWantedAPairPage07 from '@/assets/books/sock-monster-who-wanted-a-pair/page-07.webp';
 import sockMonsterWhoWantedAPairPage08 from '@/assets/books/sock-monster-who-wanted-a-pair/page-08.webp';
+import tinyPlanetCouldntSleepPage01 from '@/assets/books/tiny-planet-couldnt-sleep/page-01.webp';
+import tinyPlanetCouldntSleepPage02 from '@/assets/books/tiny-planet-couldnt-sleep/page-02.webp';
+import tinyPlanetCouldntSleepPage03 from '@/assets/books/tiny-planet-couldnt-sleep/page-03.webp';
+import tinyPlanetCouldntSleepPage04 from '@/assets/books/tiny-planet-couldnt-sleep/page-04.webp';
+import tinyPlanetCouldntSleepPage05 from '@/assets/books/tiny-planet-couldnt-sleep/page-05.webp';
+import tinyPlanetCouldntSleepPage06 from '@/assets/books/tiny-planet-couldnt-sleep/page-06.webp';
+import tinyPlanetCouldntSleepPage07 from '@/assets/books/tiny-planet-couldnt-sleep/page-07.webp';
+import tinyPlanetCouldntSleepPage08 from '@/assets/books/tiny-planet-couldnt-sleep/page-08.webp';
+import tinyPlanetCouldntSleepPage09 from '@/assets/books/tiny-planet-couldnt-sleep/page-09.webp';
+import tinyPlanetCouldntSleepPage10 from '@/assets/books/tiny-planet-couldnt-sleep/page-10.webp';
+import tinyPlanetCouldntSleepPage11 from '@/assets/books/tiny-planet-couldnt-sleep/page-11.webp';
+import tinyPlanetCouldntSleepPage12 from '@/assets/books/tiny-planet-couldnt-sleep/page-12.webp';
+import tinyPlanetCouldntSleepPage13 from '@/assets/books/tiny-planet-couldnt-sleep/page-13.webp';
+import tinyPlanetCouldntSleepPage14 from '@/assets/books/tiny-planet-couldnt-sleep/page-14.webp';
+import tinyPlanetCouldntSleepPage15 from '@/assets/books/tiny-planet-couldnt-sleep/page-15.webp';
 import whaleWithTheHiccupsPage01 from '@/assets/books/whale-with-the-hiccups/page-01.webp';
 import whaleWithTheHiccupsPage02 from '@/assets/books/whale-with-the-hiccups/page-02.webp';
 import whaleWithTheHiccupsPage03 from '@/assets/books/whale-with-the-hiccups/page-03.webp';
@@ -143,6 +268,23 @@ import whaleWithTheHiccupsPage08 from '@/assets/books/whale-with-the-hiccups/pag
 /** Each painted book's pictures in page order, by story id; the first is its cover. */
 export const paintedPages: ReadonlyMap<string, readonly number[]> = new Map([
   [
+    'banana-scared-of-spots',
+    [
+      bananaScaredOfSpotsPage01,
+      bananaScaredOfSpotsPage02,
+      bananaScaredOfSpotsPage03,
+      bananaScaredOfSpotsPage04,
+      bananaScaredOfSpotsPage05,
+      bananaScaredOfSpotsPage06,
+      bananaScaredOfSpotsPage07,
+      bananaScaredOfSpotsPage08,
+      bananaScaredOfSpotsPage09,
+      bananaScaredOfSpotsPage10,
+      bananaScaredOfSpotsPage11,
+      bananaScaredOfSpotsPage12,
+    ],
+  ],
+  [
     'birthday-cake-that-ran-away',
     [
       birthdayCakeThatRanAwayPage01,
@@ -153,6 +295,19 @@ export const paintedPages: ReadonlyMap<string, readonly number[]> = new Map([
       birthdayCakeThatRanAwayPage06,
       birthdayCakeThatRanAwayPage07,
       birthdayCakeThatRanAwayPage08,
+    ],
+  ],
+  [
+    'captain-whiskers',
+    [
+      captainWhiskersPage01,
+      captainWhiskersPage02,
+      captainWhiskersPage03,
+      captainWhiskersPage04,
+      captainWhiskersPage05,
+      captainWhiskersPage06,
+      captainWhiskersPage07,
+      captainWhiskersPage08,
     ],
   ],
   [
@@ -169,6 +324,21 @@ export const paintedPages: ReadonlyMap<string, readonly number[]> = new Map([
     ],
   ],
   [
+    'cloud-that-followed-lumi',
+    [
+      cloudThatFollowedLumiPage01,
+      cloudThatFollowedLumiPage02,
+      cloudThatFollowedLumiPage03,
+      cloudThatFollowedLumiPage04,
+      cloudThatFollowedLumiPage05,
+      cloudThatFollowedLumiPage06,
+      cloudThatFollowedLumiPage07,
+      cloudThatFollowedLumiPage08,
+      cloudThatFollowedLumiPage09,
+      cloudThatFollowedLumiPage10,
+    ],
+  ],
+  [
     'collected-clouds',
     [
       collectedCloudsPage01,
@@ -179,6 +349,21 @@ export const paintedPages: ReadonlyMap<string, readonly number[]> = new Map([
       collectedCloudsPage06,
       collectedCloudsPage07,
       collectedCloudsPage08,
+    ],
+  ],
+  [
+    'dinosaur-under-the-bed',
+    [
+      dinosaurUnderTheBedPage01,
+      dinosaurUnderTheBedPage02,
+      dinosaurUnderTheBedPage03,
+      dinosaurUnderTheBedPage04,
+      dinosaurUnderTheBedPage05,
+      dinosaurUnderTheBedPage06,
+      dinosaurUnderTheBedPage07,
+      dinosaurUnderTheBedPage08,
+      dinosaurUnderTheBedPage09,
+      dinosaurUnderTheBedPage10,
     ],
   ],
   [
@@ -223,6 +408,23 @@ export const paintedPages: ReadonlyMap<string, readonly number[]> = new Map([
     ],
   ],
   [
+    'fox-cub-who-followed-the-moon',
+    [
+      foxCubWhoFollowedTheMoonPage01,
+      foxCubWhoFollowedTheMoonPage02,
+      foxCubWhoFollowedTheMoonPage03,
+      foxCubWhoFollowedTheMoonPage04,
+      foxCubWhoFollowedTheMoonPage05,
+      foxCubWhoFollowedTheMoonPage06,
+      foxCubWhoFollowedTheMoonPage07,
+      foxCubWhoFollowedTheMoonPage08,
+      foxCubWhoFollowedTheMoonPage09,
+      foxCubWhoFollowedTheMoonPage10,
+      foxCubWhoFollowedTheMoonPage11,
+      foxCubWhoFollowedTheMoonPage12,
+    ],
+  ],
+  [
     'halloween-costume-came-alive',
     [
       halloweenCostumeCameAlivePage01,
@@ -233,6 +435,51 @@ export const paintedPages: ReadonlyMap<string, readonly number[]> = new Map([
       halloweenCostumeCameAlivePage06,
       halloweenCostumeCameAlivePage07,
       halloweenCostumeCameAlivePage08,
+    ],
+  ],
+  [
+    'haunted-house-pumpkin-street',
+    [
+      hauntedHousePumpkinStreetPage01,
+      hauntedHousePumpkinStreetPage02,
+      hauntedHousePumpkinStreetPage03,
+      hauntedHousePumpkinStreetPage04,
+      hauntedHousePumpkinStreetPage05,
+      hauntedHousePumpkinStreetPage06,
+      hauntedHousePumpkinStreetPage07,
+      hauntedHousePumpkinStreetPage08,
+      hauntedHousePumpkinStreetPage09,
+      hauntedHousePumpkinStreetPage10,
+    ],
+  ],
+  [
+    'hedgehog-who-carried-everything',
+    [
+      hedgehogWhoCarriedEverythingPage01,
+      hedgehogWhoCarriedEverythingPage02,
+      hedgehogWhoCarriedEverythingPage03,
+      hedgehogWhoCarriedEverythingPage04,
+      hedgehogWhoCarriedEverythingPage05,
+      hedgehogWhoCarriedEverythingPage06,
+      hedgehogWhoCarriedEverythingPage07,
+      hedgehogWhoCarriedEverythingPage08,
+      hedgehogWhoCarriedEverythingPage09,
+      hedgehogWhoCarriedEverythingPage10,
+    ],
+  ],
+  [
+    'house-that-whispered',
+    [
+      houseThatWhisperedPage01,
+      houseThatWhisperedPage02,
+      houseThatWhisperedPage03,
+      houseThatWhisperedPage04,
+      houseThatWhisperedPage05,
+      houseThatWhisperedPage06,
+      houseThatWhisperedPage07,
+      houseThatWhisperedPage08,
+      houseThatWhisperedPage09,
+      houseThatWhisperedPage10,
     ],
   ],
   [
@@ -275,6 +522,19 @@ export const paintedPages: ReadonlyMap<string, readonly number[]> = new Map([
     ],
   ],
   [
+    'mermaid-who-lost-her-voice',
+    [
+      mermaidWhoLostHerVoicePage01,
+      mermaidWhoLostHerVoicePage02,
+      mermaidWhoLostHerVoicePage03,
+      mermaidWhoLostHerVoicePage04,
+      mermaidWhoLostHerVoicePage05,
+      mermaidWhoLostHerVoicePage06,
+      mermaidWhoLostHerVoicePage07,
+      mermaidWhoLostHerVoicePage08,
+    ],
+  ],
+  [
     'moon-who-lost-her-slippers',
     [
       moonWhoLostHerSlippersPage01,
@@ -300,6 +560,21 @@ export const paintedPages: ReadonlyMap<string, readonly number[]> = new Map([
       nightTheStarsFellDownPage08,
       nightTheStarsFellDownPage09,
       nightTheStarsFellDownPage10,
+    ],
+  ],
+  [
+    'pancake-mountain',
+    [
+      pancakeMountainPage01,
+      pancakeMountainPage02,
+      pancakeMountainPage03,
+      pancakeMountainPage04,
+      pancakeMountainPage05,
+      pancakeMountainPage06,
+      pancakeMountainPage07,
+      pancakeMountainPage08,
+      pancakeMountainPage09,
+      pancakeMountainPage10,
     ],
   ],
   [
@@ -342,6 +617,21 @@ export const paintedPages: ReadonlyMap<string, readonly number[]> = new Map([
     ],
   ],
   [
+    'slowest-boat-in-the-world',
+    [
+      slowestBoatInTheWorldPage01,
+      slowestBoatInTheWorldPage02,
+      slowestBoatInTheWorldPage03,
+      slowestBoatInTheWorldPage04,
+      slowestBoatInTheWorldPage05,
+      slowestBoatInTheWorldPage06,
+      slowestBoatInTheWorldPage07,
+      slowestBoatInTheWorldPage08,
+      slowestBoatInTheWorldPage09,
+      slowestBoatInTheWorldPage10,
+    ],
+  ],
+  [
     'sock-monster-who-wanted-a-pair',
     [
       sockMonsterWhoWantedAPairPage01,
@@ -352,6 +642,26 @@ export const paintedPages: ReadonlyMap<string, readonly number[]> = new Map([
       sockMonsterWhoWantedAPairPage06,
       sockMonsterWhoWantedAPairPage07,
       sockMonsterWhoWantedAPairPage08,
+    ],
+  ],
+  [
+    'tiny-planet-couldnt-sleep',
+    [
+      tinyPlanetCouldntSleepPage01,
+      tinyPlanetCouldntSleepPage02,
+      tinyPlanetCouldntSleepPage03,
+      tinyPlanetCouldntSleepPage04,
+      tinyPlanetCouldntSleepPage05,
+      tinyPlanetCouldntSleepPage06,
+      tinyPlanetCouldntSleepPage07,
+      tinyPlanetCouldntSleepPage08,
+      tinyPlanetCouldntSleepPage09,
+      tinyPlanetCouldntSleepPage10,
+      tinyPlanetCouldntSleepPage11,
+      tinyPlanetCouldntSleepPage12,
+      tinyPlanetCouldntSleepPage13,
+      tinyPlanetCouldntSleepPage14,
+      tinyPlanetCouldntSleepPage15,
     ],
   ],
   [
