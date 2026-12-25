@@ -7,9 +7,9 @@ import bigFeelings from '@/assets/brand/home/slides/big-feelings.webp';
 import braver from '@/assets/brand/home/slides/braver.webp';
 import buildConfidence from '@/assets/brand/home/slides/build-confidence.webp';
 import flyingBook from '@/assets/brand/home/slides/flying-book.webp';
-import getCreative from '@/assets/brand/home/slides/get-creative.webp';
 import glassWhale from '@/assets/brand/home/slides/glass-whale.webp';
 import sleepHappier from '@/assets/brand/home/slides/sleep-happier.webp';
+import underseaBook from '@/assets/brand/home/slides/undersea-book.webp';
 import childIsTheHero from '@/assets/brand/home/slides/your-child-is-the-hero.webp';
 import { brand } from '@/theme/palette';
 import { useHydrated } from '@/ui/useHydrated';
@@ -47,9 +47,9 @@ export const slides = [
     label: 'The bunny and the fox watch glowing lanterns: a safe space for every big feeling.',
   },
   {
-    source: getCreative,
+    source: underseaBook,
     label:
-      'The friends build a sandcastle with a wand and a wizard hat: discover, create and imagine.',
+      'The friends, drawn in crayon, explore the sea in a submarine made from a book: explore, imagine, read and grow.',
   },
   {
     source: braver,
