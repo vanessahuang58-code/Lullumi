@@ -191,7 +191,7 @@ function GirlOrBoy({
               <View
                 accessibilityRole="image"
                 accessibilityLabel={`A ${kidNames[kid].toLowerCase()} to make your own`}
-                style={{ height: kidHeight, justifyContent: 'flex-end' }}
+                style={[styles.whoKid, { height: kidHeight }]}
               >
                 <View style={{ width: size.w * scale, height: size.h * scale }}>
                   <View style={{ transformOrigin: 'top left', transform: [{ scale }] }}>
@@ -1022,6 +1022,7 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
     boxShadow: `0 0 22px ${storybook.frameGlow}`,
   },
+  whoKid: { alignSelf: 'stretch', alignItems: 'center', justifyContent: 'flex-end' },
   whoGlow: { position: 'absolute', inset: 0 },
   whoName: { color: storybook.onGlass, fontSize: 28, lineHeight: 36 },
   bar: {

@@ -29,20 +29,21 @@ const idle = css.keyframes({
   '100%': { transform: [{ translateY: 0 }, { rotate: '0deg' }] },
 });
 
-/** Eyelids close and open: once, then later a quick double blink. */
+/** Eyelids close and open, too fast for the tilted head to look half asleep: once, then later a quick double blink. */
 const blinkFor = (h: number) =>
   css.keyframes({
     '0%': { height: 0 },
-    '1.3%': { height: h },
+    '0.3%': { height: h },
     '2.1%': { height: h },
-    '4.2%': { height: 0 },
+    '2.5%': { height: 0 },
     '63%': { height: 0 },
-    '64.2%': { height: h },
+    '63.3%': { height: h },
     '64.8%': { height: h },
-    '66.4%': { height: 0 },
-    '67.6%': { height: h },
-    '68.2%': { height: h },
-    '70.2%': { height: 0 },
+    '65.2%': { height: 0 },
+    '67.2%': { height: 0 },
+    '67.5%': { height: h },
+    '69%': { height: h },
+    '69.4%': { height: 0 },
     '100%': { height: 0 },
   });
 const blinks: Readonly<Record<Kid, ReturnType<typeof blinkFor>>> = {
