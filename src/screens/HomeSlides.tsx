@@ -3,7 +3,6 @@ import { Image } from 'expo-image';
 import { useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
-import hero from '@/assets/brand/home/hero.webp';
 import bigFeelings from '@/assets/brand/home/slides/big-feelings.webp';
 import braver from '@/assets/brand/home/slides/braver.webp';
 import buildConfidence from '@/assets/brand/home/slides/build-confidence.webp';
@@ -11,6 +10,7 @@ import everydayAdventures from '@/assets/brand/home/slides/everyday-adventures.w
 import exploreTogether from '@/assets/brand/home/slides/explore-together.webp';
 import getCreative from '@/assets/brand/home/slides/get-creative.webp';
 import sleepHappier from '@/assets/brand/home/slides/sleep-happier.webp';
+import childIsTheHero from '@/assets/brand/home/slides/your-child-is-the-hero.webp';
 import { brand } from '@/theme/palette';
 import { useHydrated } from '@/ui/useHydrated';
 
@@ -24,9 +24,9 @@ const slideMs = 5000;
  */
 export const slides = [
   {
-    source: hero,
+    source: childIsTheHero,
     label:
-      'Lumi the fox reads a glowing storybook on the clouds under the moon: personalized, read-along stories that build reading skills.',
+      'Luna reaches for a glowing storybook in the night sky: personalized, read-along stories with choices that build reading skills.',
   },
   {
     source: exploreTogether,
@@ -153,7 +153,8 @@ function Arrow({
   );
 }
 
-const pictureRatio = 1228 / 1281;
+/** The tallest picture's shape, so the labels along the bottoms are never cut off. */
+const pictureRatio = 1228 / 1265;
 
 const styles = StyleSheet.create({
   // Over the picture alone, so the arrows sit at its middle, not the middle of picture and dots.
@@ -179,7 +180,7 @@ const styles = StyleSheet.create({
   },
   arrowInk: { color: brand.night, fontSize: 32, lineHeight: 36, fontWeight: 700 },
   frame: { width: '100%', maxWidth: 620, alignSelf: 'center' },
-  // The first picture is 1228 × 1281; the others are near square and fill the same frame.
+  // All near square, so filling the frame trims a sliver at the sides.
   art: { width: '100%', aspectRatio: pictureRatio, borderRadius: 28 },
   // Below the pictures, since some have labels painted along their bottom edge.
   // On a pill of their own, so they show against any sky.
