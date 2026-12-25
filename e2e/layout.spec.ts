@@ -19,6 +19,8 @@ async function leafBoxes(page: Page) {
       if (style.visibility === 'hidden' || style.display === 'none') continue;
       // Text kept only for screen readers is out of sight by design.
       if (el.closest('[data-testid="sr-only"]')) continue;
+      // See-through lights that shine over what's near them by design.
+      if (el.closest('[data-testid="star-frame"], [data-testid="twinkle"]')) continue;
       const isText = Array.from(el.childNodes).some(
         (n) => n.nodeType === Node.TEXT_NODE && n.textContent?.trim(),
       );

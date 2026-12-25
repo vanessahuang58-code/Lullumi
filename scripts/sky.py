@@ -1,61 +1,116 @@
-"""Repaints the galaxy behind the app in sunrise and daytime colors.
+"""Paints the three skies behind the app: galaxy, sunrise and day.
 
-Needs Pillow and NumPy. Reads assets/brand/sky/night.webp and writes sunrise.webp and
-day.webp beside it: the same painting, line for line, so src/ui/Sky.tsx can fade from
-one to the next. Never edit those two by hand.
+Needs Pillow and NumPy. Writes night.webp, sunrise.webp and day.webp in
+assets/brand/sky/: the same mist and stars in three sets of colors, so src/ui/Sky.tsx
+can fade from one to the next. Everything is soft light with no drawn lines, so the
+pictures on top stand out. Never edit the three by hand.
 """
 
 from pathlib import Path
 
 import numpy as np
-from PIL import Image, ImageFilter
+from PIL import Image
 
 SKY = Path(__file__).resolve().parent.parent / "assets/brand/sky"
+WIDTH, HEIGHT = 2400, 1350
+random = np.random.default_rng(3)
+
+across, down = np.meshgrid(np.arange(WIDTH) / HEIGHT, np.arange(HEIGHT) / HEIGHT)
 
 
-def ramp(x, stops):
-    """Colors for brightness `x`, from (brightness, hex) stops, dark to light."""
-    colors = np.array([[int(c[i : i + 2], 16) / 255 for i in (1, 3, 5)] for _, c in stops])
-    return np.stack([np.interp(x, [p for p, _ in stops], colors[:, i]) for i in range(3)], -1)
+def color(code):
+    return np.array([int(code[i : i + 2], 16) / 255 for i in (1, 3, 5)])
 
 
-night = np.asarray(Image.open(SKY / "night.webp").convert("RGB")).astype(float) / 255
-red, green, blue = night[..., 0], night[..., 1], night[..., 2]
-light = night @ [0.2126, 0.7152, 0.0722]
-# The night painting is dark, so its shades are stretched over the whole ramp.
-shade = np.clip(light / 0.55, 0, 1) ** 0.62
-# How much of each spot is gold (stars, moon, the galaxy's heart) or violet (the nebula).
-gold = np.clip((red - blue) * 3.2 + 0.15, 0, 1)
-gold = Image.fromarray((gold * 255).astype("uint8")).filter(ImageFilter.GaussianBlur(1))
-gold = (np.asarray(gold).astype(float) / 255)[..., None]
-violet = (np.clip((red - green) * 2.6, 0, 1) * 0.6)[..., None]
-height = np.linspace(0, 1, night.shape[0])[:, None, None]
+def soften(field, radius):
+    """A Gaussian blur of `radius` pixels, wrapping at the edges."""
+    y, x = np.fft.fftfreq(HEIGHT)[:, None], np.fft.rfftfreq(WIDTH)[None]
+    keep = np.exp(-2 * (np.pi * radius) ** 2 * (x * x + y * y))
+    return np.fft.irfft2(np.fft.rfft2(field) * keep, s=(HEIGHT, WIDTH))
 
 
-def repaint(name, high, middle, low, nebula, stars):
-    down = np.clip(height * 2, 0, 1)
-    below = np.clip(height * 2 - 1, 0, 1)
-    sky = ramp(shade, high) * (1 - down) + ramp(shade, middle) * (down - below)
-    sky = sky + ramp(shade, low) * below
-    sky = sky * (1 - violet) + ramp(shade, nebula) * violet
-    sky = sky * (1 - gold) + ramp(np.clip(light / 0.9, 0, 1), stars) * gold
-    image = Image.fromarray((np.clip(sky, 0, 1) * 255).astype("uint8"))
-    image.save(SKY / f"{name}.webp", quality=78, method=6)
+def cloudiness(size, roughness):
+    """Smooth random mist from 0 to 1, with shapes about `size` screen heights wide."""
+    y, x = np.fft.fftfreq(HEIGHT)[:, None] * HEIGHT, np.fft.rfftfreq(WIDTH)[None] * HEIGHT
+    waves = np.sqrt(x * x + y * y)
+    power = (waves**2 + (1 / size) ** 2) ** (-roughness / 2)
+    field = np.fft.irfft2(np.fft.rfft2(random.normal(size=(HEIGHT, WIDTH))) * power, s=(HEIGHT, WIDTH))
+    return field.argsort(axis=None).argsort().reshape(field.shape) / field.size
 
 
-repaint(
-    "sunrise",
-    high=[(0, "#3b2a5e"), (0.25, "#6a4a96"), (0.6, "#b377b4"), (1, "#ffd9d2")],
-    middle=[(0, "#4a2c5d"), (0.25, "#a0599a"), (0.6, "#dd8ba0"), (1, "#ffdec5")],
-    low=[(0, "#5a2f5c"), (0.25, "#d0708a"), (0.6, "#f79f84"), (1, "#ffe3b8")],
-    nebula=[(0, "#4a2a5e"), (0.25, "#b0609c"), (0.6, "#f093a0"), (1, "#ffe0d0")],
-    stars=[(0, "#5a2f3c"), (0.4, "#f08a4b"), (0.8, "#ffd27a"), (1, "#fff3cf")],
+def smooth(x, low, high):
+    t = np.clip((x - low) / (high - low), 0, 1)
+    return t * t * (3 - 2 * t)
+
+
+def swirl(field, reach):
+    """Drags the mist about by up to `reach` screen heights, which draws it out into wisps."""
+    x = np.arange(WIDTH)[None] + drift_x * reach * HEIGHT
+    y = np.arange(HEIGHT)[:, None] + drift_y * reach * HEIGHT
+    return soften(field[y.astype(int) % HEIGHT, x.astype(int) % WIDTH], 5)
+
+
+drift_x, drift_y = cloudiness(0.8, 4) - 0.5, cloudiness(0.8, 4) - 0.5
+
+# A river of light from the lower left to the upper right, with mist drifting out of it.
+river = np.exp(-(((down - 0.95 + 0.42 * across + 0.5 * drift_y) / 0.3) ** 2))
+violet = (0.3 + 0.7 * smooth(swirl(cloudiness(0.7, 2.7), 0.4), 0.0, 1.0)) * (0.12 + 0.88 * river)
+rose = smooth(swirl(cloudiness(0.5, 2.6), 0.4), 0.2, 1.1) * river**1.5
+blue = smooth(swirl(cloudiness(0.9, 2.8), 0.4), 0.1, 1.1) * (1 - 0.7 * river)
+heart = river**4 * smooth(swirl(cloudiness(0.4, 2.5), 0.4), 0.2, 1.15)
+# Low mist that glows along the bottom, like the tops of far clouds.
+mist = smooth(down + 0.3 * (swirl(cloudiness(0.5, 2.7), 0.35) - 0.5), 0.72, 1.15)
+
+points = np.zeros((HEIGHT, WIDTH))
+glow = np.zeros((HEIGHT, WIDTH))
+for _ in range(1500):
+    # Most stars lie along the river.
+    x, y = random.integers(WIDTH), random.integers(HEIGHT)
+    if random.random() > 0.35 + 0.65 * river[y, x]:
+        continue
+    bright = random.random() ** 6
+    radius = 0.8 + 2.1 * bright
+    box = np.s_[max(0, y - 6) : y + 7, max(0, x - 6) : x + 7]
+    away = np.hypot(across[box] - across[y, x], down[box] - down[y, x]) * HEIGHT
+    points[box] = np.maximum(points[box], np.clip(radius + 0.7 - away, 0, 1) * (0.35 + 0.65 * random.random()))
+    if bright > 0.2:
+        glow[y, x] = bright
+glow = np.clip(soften(glow, 9) * 420, 0, 1)
+grain = random.normal(0, 0.004, (HEIGHT, WIDTH, 1))
+
+
+def paint(name, sky, tints, stars, shine):
+    """`sky` runs from top to bottom; each tint is (where, color, strength)."""
+    places = [place for place, _ in sky]
+    colors = np.array([color(code) for _, code in sky])
+    picture = np.stack([np.interp(down, places, colors[:, i]) for i in range(3)], -1)
+    for where, code, strength in tints:
+        cover = np.clip(where * strength, 0, 1)[..., None]
+        picture = picture * (1 - cover) + color(code) * cover
+    light = np.clip(points + 0.5 * glow, 0, 1)[..., None] * shine
+    picture = picture * (1 - light) + color(stars) * light + grain
+    image = Image.fromarray((np.clip(picture, 0, 1) * 255).astype("uint8"))
+    image.save(SKY / f"{name}.webp", quality=80, method=6)
+
+
+paint(
+    "night",
+    [(0, "#090b30"), (0.45, "#14154a"), (1, "#2a2068")],
+    [(blue, "#1f4aa8", 0.5), (violet, "#6a4fd0", 0.75), (rose, "#b867cf", 0.55), (heart, "#f0b6e4", 0.5), (mist, "#8a6fdc", 0.6)],
+    stars="#fff4da",
+    shine=1,
 )
-repaint(
+paint(
+    "sunrise",
+    [(0, "#4a3b8c"), (0.45, "#9a62ad"), (1, "#f29a9c")],
+    [(blue, "#6f74cc", 0.45), (violet, "#c57fc6", 0.6), (rose, "#ff9fb0", 0.6), (heart, "#ffe0c0", 0.7), (mist, "#ffd0a4", 0.75)],
+    stars="#fff4da",
+    shine=0.6,
+)
+paint(
     "day",
-    high=[(0, "#4c6a9c"), (0.22, "#79b1e6"), (0.6, "#aed6f5"), (1, "#ffffff")],
-    middle=[(0, "#6f6a9c"), (0.22, "#c3bdea"), (0.6, "#e6d3f0"), (1, "#fffaff")],
-    low=[(0, "#8a6a86"), (0.22, "#fbb9a0"), (0.6, "#ffd9b4"), (1, "#fffaf0")],
-    nebula=[(0, "#7a6a98"), (0.22, "#efaecb"), (0.6, "#fdd0d8"), (1, "#fffafa")],
-    stars=[(0, "#8a5a3c"), (0.4, "#f4a64a"), (0.8, "#ffd666"), (1, "#fff6d2")],
+    [(0, "#5fa4ea"), (0.45, "#93c8f6"), (1, "#d3dffb")],
+    [(blue, "#74cdf0", 0.45), (violet, "#cfd2ff", 0.6), (rose, "#ffd0e2", 0.65), (heart, "#fff6ea", 0.8), (mist, "#ffe6dc", 0.8)],
+    stars="#ffffff",
+    shine=0.4,
 )
