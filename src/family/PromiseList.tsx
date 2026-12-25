@@ -1,5 +1,7 @@
-import { Card, Inline, Stack, Text, Tooltip } from '@reactive/silk-native';
+import { Card, Checkbox, Inline, Stack, Text, Tooltip } from '@reactive/silk-native';
 import { StyleSheet } from 'react-native';
+
+import { brand } from '@/theme/palette';
 
 /**
  * What Lullumi promises a family, each with a tap-for-more note. It is the
@@ -63,7 +65,29 @@ export function PromiseList() {
   );
 }
 
+/** The parent's tick: they are the parent or guardian and agree to the promise. */
+export function ParentOk({
+  checked,
+  onChange,
+}: {
+  readonly checked: boolean;
+  readonly onChange: (checked: boolean) => void;
+}) {
+  return (
+    <Card padding="4" radius="lg" style={[styles.ok, checked && styles.okOn]}>
+      <Checkbox checked={checked} onCheckedChange={(c) => onChange(c === true)}>
+        <Text role="body" style={styles.shrink}>
+          I’m my child’s parent or legal guardian, and I agree to Lullumi’s privacy promise and
+          terms.
+        </Text>
+      </Checkbox>
+    </Card>
+  );
+}
+
 const styles = StyleSheet.create({
   icon: { fontSize: 28, lineHeight: 34 },
   shrink: { flexShrink: 1, flexGrow: 1 },
+  ok: { borderWidth: 2, borderColor: 'transparent' },
+  okOn: { borderColor: brand.honey },
 });

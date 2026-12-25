@@ -2,7 +2,7 @@ import { Endpoint, Entity } from '@data-client/endpoint';
 import { createClient, type SupabaseClient, type User } from '@supabase/supabase-js';
 
 import { promiseVersion } from '@/family/profile';
-import { loadSaved, save } from '@/storage/device';
+import { forget, loadSaved, save } from '@/storage/device';
 
 import { supabasePublishableKey, supabaseUrl } from './config';
 
@@ -37,7 +37,7 @@ function accounts(): SupabaseClient {
       storage: {
         getItem: (key) => loadSaved<string>(key) ?? null,
         setItem: (key, value) => save(key, value),
-        removeItem: (key) => save(key, null),
+        removeItem: (key) => forget(key),
       },
       persistSession: true,
       autoRefreshToken: true,
@@ -48,8 +48,8 @@ function accounts(): SupabaseClient {
 }
 
 /**
- * Whether a parent is signed in on this device, for code outside React (the
- * story maker checks it again right before it saves a story).
+ * Whether a parent is signed in on this device, for code outside React, such
+ * as a last check right before an action that needs an account.
  */
 export async function isSignedIn(): Promise<boolean> {
   if (!accountsReady) return false;
@@ -72,11 +72,17 @@ export class AccountProblem extends Error {
   override name = 'AccountProblem';
 }
 
+/** What a parent sees when the cause isn't one they can fix. */
+export const somethingWentWrong =
+  'Something went wrong. Please check your connection and try again.';
+
 /** Turns the account service's errors into words a parent can act on. */
 function explain(error: { message: string; code?: string }): AccountProblem {
   const code = error.code ?? '';
   if (code === 'user_already_exists' || /already registered/i.test(error.message))
-    return new AccountProblem('That email already has an account. Try logging in instead.');
+    return new AccountProblem(alreadyHasAccount);
+  if (code === 'email_not_confirmed')
+    return new AccountProblem('Please tap the link in the email we sent you first, then log in.');
   if (code === 'invalid_credentials')
     return new AccountProblem('That email and password don’t match. Please try again.');
   if (code === 'weak_password')
@@ -87,13 +93,17 @@ function explain(error: { message: string; code?: string }): AccountProblem {
     return new AccountProblem('Please check the email address.');
   if (code === 'over_request_rate_limit' || code === 'over_email_send_rate_limit')
     return new AccountProblem('Too many tries just now. Please wait a minute and try again.');
-  return new AccountProblem('Something went wrong. Please check your connection and try again.');
+  return new AccountProblem(somethingWentWrong);
 }
 
 export interface SignUpValues {
   readonly email: string;
   readonly password: string;
+  /** When the parent gave their OK to the privacy promise (ISO time); now if left out. */
+  readonly consentedAt?: string;
 }
+
+const alreadyHasAccount = 'That email already has an account. Try logging in instead.';
 
 /**
  * Makes a parent account. The parent has already ticked that they are the
@@ -101,15 +111,18 @@ export interface SignUpValues {
  * keeps that consent record (time and version), as kids'-privacy law asks.
  */
 export const signUp = new Endpoint(
-  async ({ email, password }: SignUpValues) => {
+  async ({ email, password, consentedAt = new Date().toISOString() }: SignUpValues) => {
     const { data, error } = await accounts().auth.signUp({
       email: email.trim(),
       password,
       options: {
-        data: { consentedAt: new Date().toISOString(), consentVersion: promiseVersion },
+        data: { consentedAt, consentVersion: promiseVersion },
       },
     });
     if (error) throw explain(error);
+    // With email confirmation on, the service hides that an email is taken:
+    // it answers with a user that has no sign-in identities.
+    if (data.user?.identities?.length === 0) throw new AccountProblem(alreadyHasAccount);
     // With email confirmation on, the account waits for the parent's click.
     if (!data.session)
       throw new AccountProblem('Check your email and tap the link we sent, then log in here.');

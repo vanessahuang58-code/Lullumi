@@ -1,11 +1,10 @@
 import { useController } from '@data-client/react';
-import { Button, Card, Checkbox, Inline, Input, Stack, Text } from '@reactive/silk-native';
-import { useState } from 'react';
-import { StyleSheet } from 'react-native';
+import { Button, Inline, Input, Stack, Text } from '@reactive/silk-native';
+import { useRef, useState } from 'react';
 
-import { brand } from '@/theme/palette';
+import { ParentOk } from '@/family/PromiseList';
 
-import { AccountProblem, logIn, passwordMinLength, signUp } from './session';
+import { AccountProblem, logIn, passwordMinLength, signUp, somethingWentWrong } from './session';
 
 export type AccountMode = 'signup' | 'login';
 
@@ -14,44 +13,46 @@ const emailShape = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 /**
  * Email and password, to make a parent account or log in to one. Sign-up
  * asks the parent's OK to the privacy promise unless they gave it just
- * before (`consented`).
+ * before, at `consentedAt`.
  */
 export function AccountForm({
   mode,
-  consented = false,
+  consentedAt = '',
   onDone,
 }: {
   readonly mode: AccountMode;
-  readonly consented?: boolean;
+  readonly consentedAt?: string;
   readonly onDone: () => void;
 }) {
   const ctrl = useController();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [agreed, setAgreed] = useState(consented);
+  const [ticked, setTicked] = useState(false);
+  const running = useRef(false);
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState('');
 
   const signingUp = mode === 'signup';
+  const consented = consentedAt !== '';
   const ready =
     emailShape.test(email.trim()) &&
     password.length >= (signingUp ? passwordMinLength : 1) &&
-    (!signingUp || agreed);
+    (!signingUp || consented || ticked);
 
   async function submit() {
-    if (!ready || busy) return;
+    if (!ready || running.current) return;
+    running.current = true;
     setBusy(true);
     setProblem('');
     try {
-      await ctrl.fetch(signingUp ? signUp : logIn, { email, password });
+      if (signingUp)
+        await ctrl.fetch(signUp, { email, password, consentedAt: consentedAt || undefined });
+      else await ctrl.fetch(logIn, { email, password });
       onDone();
     } catch (error) {
-      setProblem(
-        error instanceof AccountProblem
-          ? error.message
-          : 'Something went wrong. Please check your connection and try again.',
-      );
+      setProblem(error instanceof AccountProblem ? error.message : somethingWentWrong);
     } finally {
+      running.current = false;
       setBusy(false);
     }
   }
@@ -92,16 +93,7 @@ export function AccountForm({
           autoComplete={signingUp ? 'new-password' : 'current-password'}
         />
       </Stack>
-      {signingUp && !consented ? (
-        <Card padding="4" radius="lg" style={[styles.agree, agreed && styles.agreeOn]}>
-          <Checkbox checked={agreed} onCheckedChange={(c) => setAgreed(c === true)}>
-            <Text role="body" style={styles.shrink}>
-              I’m my child’s parent or legal guardian, and I agree to Lullumi’s privacy promise and
-              terms.
-            </Text>
-          </Checkbox>
-        </Card>
-      ) : null}
+      {signingUp && !consented ? <ParentOk checked={ticked} onChange={setTicked} /> : null}
       {problem ? (
         <Text role="bodySm" tone="secondary" testID="account-problem">
           {problem}
@@ -115,9 +107,3 @@ export function AccountForm({
     </Stack>
   );
 }
-
-const styles = StyleSheet.create({
-  agree: { borderWidth: 2, borderColor: 'transparent' },
-  agreeOn: { borderColor: brand.honey },
-  shrink: { flexShrink: 1, flexGrow: 1 },
-});

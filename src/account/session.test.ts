@@ -67,6 +67,27 @@ describe('signUp', () => {
     await expect(tried).rejects.toThrow('already has an account');
   });
 
+  it('keeps the time the parent gave their OK, when they gave it earlier', async () => {
+    mockAuth.signUp.mockResolvedValue({ data: { user, session: {} }, error: null });
+    const consentedAt = '2026-12-20T10:00:00.000Z';
+    await signUp({ email: 'parent@example.com', password: 'moonbeam', consentedAt });
+    expect(mockAuth.signUp).toHaveBeenCalledWith(
+      expect.objectContaining({
+        options: { data: { consentedAt, consentVersion: expect.any(String) } },
+      }),
+    );
+  });
+
+  it('spots a taken email that the service hides', async () => {
+    mockAuth.signUp.mockResolvedValue({
+      data: { user: { ...user, identities: [] }, session: null },
+      error: null,
+    });
+    await expect(signUp({ email: 'parent@example.com', password: 'moonbeam' })).rejects.toThrow(
+      'already has an account',
+    );
+  });
+
   it('asks the parent to check their email when the account waits for a click', async () => {
     mockAuth.signUp.mockResolvedValue({ data: { user, session: null }, error: null });
     await expect(signUp({ email: 'parent@example.com', password: 'moonbeam' })).rejects.toThrow(
@@ -87,6 +108,16 @@ describe('logIn and logOut', () => {
     });
     await expect(logIn({ email: 'parent@example.com', password: 'nope' })).rejects.toThrow(
       'don’t match',
+    );
+  });
+
+  it('asks for the email link first when the account still waits for it', async () => {
+    mockAuth.signInWithPassword.mockResolvedValue({
+      data: { user: null },
+      error: { message: 'Email not confirmed', code: 'email_not_confirmed' },
+    });
+    await expect(logIn({ email: 'parent@example.com', password: 'moonbeam' })).rejects.toThrow(
+      'tap the link',
     );
   });
 

@@ -3,7 +3,6 @@ import {
   a11yState,
   Button,
   Card,
-  Checkbox,
   Heading,
   Inline,
   Input,
@@ -18,7 +17,7 @@ import { StyleSheet, View } from 'react-native';
 import { AccountForm, type AccountMode } from '@/account/AccountForm';
 import { accountsReady, getAccount } from '@/account/session';
 import { PaintedFriend } from '@/avatar/PaintedFriend';
-import { PromiseList } from '@/family/PromiseList';
+import { ParentOk, PromiseList } from '@/family/PromiseList';
 import {
   agreedToPromise,
   birthYears,
@@ -132,7 +131,11 @@ function Setup() {
           />
         ) : null}
         {step === 'account' ? (
-          <GrownUpAccount onBack={() => setStep('promise')} onDone={() => setStep('child')} />
+          <GrownUpAccount
+            consentedAt={family.consentedAt}
+            onBack={() => setStep('promise')}
+            onDone={() => setStep('child')}
+          />
         ) : null}
         {step === 'child' ? (
           <AboutChild
@@ -326,14 +329,7 @@ function OurPromise({
         </Text>
       </Stack>
       <PromiseList />
-      <Card padding="4" radius="lg" style={[styles.agree, ticked && styles.goalOn]}>
-        <Checkbox checked={ticked} onCheckedChange={(c) => setTicked(c === true)}>
-          <Text role="body" style={styles.shrink}>
-            I’m this child’s parent or legal guardian, and I agree to Lullumi’s privacy promise and
-            terms.
-          </Text>
-        </Checkbox>
-      </Card>
+      <ParentOk checked={ticked} onChange={setTicked} />
       <Inline gap="3" justify="between" wrap="wrap">
         <Button variant="soft" tone="neutral" size="lg" onPress={onBack}>
           Back
@@ -348,9 +344,11 @@ function OurPromise({
 
 /** A free parent account, so the family can make more stories and get updates later. */
 function GrownUpAccount({
+  consentedAt,
   onBack,
   onDone,
 }: {
+  readonly consentedAt: string;
   readonly onBack: () => void;
   readonly onDone: () => void;
 }) {
@@ -363,11 +361,11 @@ function GrownUpAccount({
         </Heading>
         <Text role="body" tone="secondary">
           {mode === 'signup'
-            ? 'Your account lets your family make more stories. It keeps only your email.'
+            ? 'It’s free and lets your family make more stories. You can skip it and make one later.'
             : 'Use the email and password you signed up with.'}
         </Text>
       </Stack>
-      <AccountForm key={mode} mode={mode} consented onDone={onDone} />
+      <AccountForm key={mode} mode={mode} consentedAt={consentedAt} onDone={onDone} />
       <Inline gap="3" justify="between" align="center" wrap="wrap">
         <Button variant="soft" tone="neutral" size="lg" onPress={onBack}>
           Back
@@ -379,6 +377,9 @@ function GrownUpAccount({
           onPress={() => setMode(mode === 'signup' ? 'login' : 'signup')}
         >
           {mode === 'signup' ? 'I already have an account' : 'Create a new account'}
+        </Button>
+        <Button variant="ghost" tone="neutral" size="sm" onPress={onDone}>
+          Skip for now
         </Button>
       </Inline>
     </Stack>
@@ -604,6 +605,5 @@ const styles = StyleSheet.create({
   shrink: { flexShrink: 1, flexGrow: 1 },
   tick: { color: brand.honey, fontWeight: '700' },
   tickOff: { opacity: 0 },
-  agree: { borderWidth: 2, borderColor: 'transparent' },
   pass: { fontSize: 22, lineHeight: 30 },
 });
