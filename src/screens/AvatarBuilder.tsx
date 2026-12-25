@@ -224,6 +224,8 @@ function Builder({
   const [look, setLook] = useState<LookValues>(start);
   const [before, setBefore] = useState<readonly LookValues[]>([]);
   const [cheer, setCheer] = useState<Cheer>();
+  /** The last pick couldn't be saved. */
+  const [unsaved, setUnsaved] = useState(false);
   const [page, setPage] = useState<PageNumber>(0);
   const [tab, setTab] = useState<KidTab>('Hair');
   /** A height is picked with a close-up tab open, but shows on the whole kid. */
@@ -233,7 +235,10 @@ function Builder({
   /** Every pick is saved as it is made, so the child never has to make their character again. */
   const wear = (next: LookValues) => {
     setLook(next);
-    void ctrl.fetch(saveAvatarLook, next);
+    ctrl.fetch(saveAvatarLook, next).then(
+      () => setUnsaved(false),
+      () => setUnsaved(true),
+    );
   };
   const set =
     <K extends keyof LookValues>(key: K) =>
@@ -362,13 +367,13 @@ function Builder({
       />
       <Friend look={look} set={set} />
       <MainButton label="Good Job So Far!" onPress={save} disabled={saving} />
-      {failed ? (
+      {failed || unsaved ? (
         <Text role="bodySm" style={styles.failedOnSky}>
           {saveFailedMessage}
         </Text>
       ) : (
         <Text role="bodySm" style={styles.savedNote}>
-          Your character is saved, and is the hero of every book.
+          Your character is saved.
         </Text>
       )}
     </View>

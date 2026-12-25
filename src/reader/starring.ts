@@ -27,30 +27,26 @@ export interface Spot {
 }
 
 /**
- * Pictures painted without the hero, keyed by picture: the child's saved
- * character is drawn into each one, so the child stars in the story itself.
+ * Books painted without the hero, by story id: each page's picture, and where
+ * the child's saved character is drawn into it, so the child stars in the story.
  */
-export const spots: ReadonlyMap<number, Spot> = new Map<number, Spot>([
-  [sock01, { x: 0.49, foot: 0.575, tall: 0.5, smile: 'Surprised' }],
-  [sock02, { x: 0.29, foot: 0.655, tall: 0.55 }],
-  [sock03, { x: 0.28, foot: 0.84, tall: 0.56, smile: 'Amazed' }],
-  [sock04, { x: 0.27, foot: 0.665, tall: 0.55, smile: 'Sweet', front: front04 }],
-  [sock05, { x: 0.41, foot: 0.61, tall: 0.5, smile: 'Happy', front: front05 }],
-  [sock06, { x: 0.63, foot: 0.58, tall: 0.48, turned: true, smile: 'Big grin', front: front06 }],
-  [sock07, { x: 0.69, foot: 0.655, tall: 0.52, turned: true, smile: 'Happy' }],
-  [sock08, { x: 0.36, foot: 0.69, tall: 0.55, smile: 'Big grin' }],
-]);
-
-/** The pages of each book that has a place for the child's character, by story id. */
-export const starringPages: Readonly<Record<string, readonly number[]>> = {
+const starring: Readonly<Record<string, readonly (readonly [number, Spot])[]>> = {
   'sock-monster-who-wanted-a-pair': [
-    sock01,
-    sock02,
-    sock03,
-    sock04,
-    sock05,
-    sock06,
-    sock07,
-    sock08,
+    [sock01, { x: 0.49, foot: 0.575, tall: 0.5, smile: 'Surprised' }],
+    [sock02, { x: 0.29, foot: 0.655, tall: 0.55 }],
+    [sock03, { x: 0.28, foot: 0.84, tall: 0.56, smile: 'Amazed' }],
+    [sock04, { x: 0.27, foot: 0.665, tall: 0.55, smile: 'Sweet', front: front04 }],
+    [sock05, { x: 0.41, foot: 0.61, tall: 0.5, smile: 'Happy', front: front05 }],
+    [sock06, { x: 0.63, foot: 0.58, tall: 0.48, turned: true, smile: 'Big grin', front: front06 }],
+    [sock07, { x: 0.69, foot: 0.655, tall: 0.52, turned: true, smile: 'Happy' }],
+    [sock08, { x: 0.36, foot: 0.69, tall: 0.55, smile: 'Big grin' }],
   ],
 };
+
+/** Where the child's character goes, keyed by picture. */
+export const spots: ReadonlyMap<number, Spot> = new Map(Object.values(starring).flat());
+
+/** A book's pages with a place for the child's character, if it has them. */
+export function starringPages(id: string): readonly number[] | undefined {
+  return starring[id]?.map(([picture]) => picture);
+}

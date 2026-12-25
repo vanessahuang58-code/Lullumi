@@ -118,7 +118,7 @@ export async function loadBook(id: string): Promise<Book | null> {
     },
   );
   const cover = drawnCover(id);
-  return { story, pictures: starringPages[id] ?? story.scenes.map(() => cover) };
+  return { story, pictures: starringPages(id) ?? story.scenes.map(() => cover) };
 }
 
 /** One book, ready to read; a book's words never change while the app runs. */

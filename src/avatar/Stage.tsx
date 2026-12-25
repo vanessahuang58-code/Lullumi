@@ -134,7 +134,7 @@ export function Stage({
     setTrick((t) => ({ kind, count: (t?.count ?? 0) + 1 }));
   }
 
-  // A carried bag hangs where the friend sits, so they sit a step back.
+  // A bag or anything else held low hangs where the friend sits, so they sit a step back.
   const behind = !friendOnly && worn.some((a) => a.place === 'hand' && !a.thing?.up);
   const friend = (
     <View

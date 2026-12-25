@@ -50,6 +50,8 @@ function Standing({
   readonly still: boolean;
 }) {
   const saved = useSuspense(getAvatarLook);
+  // Nobody made yet: better an empty spot than someone else's face.
+  if (!saved.made) return null;
   const smile = spot.smile === undefined ? -1 : smiles.indexOf(spot.smile);
   const look = smile < 0 ? saved : { ...saved, smile };
   const { w, h } = kidSize[look.kid];

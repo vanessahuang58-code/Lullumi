@@ -45,7 +45,8 @@ const opening = 'Opening the grown-ups area…';
 const confirmMs = 4000;
 
 /**
- * The grown-ups area: the child's name, grade and character, how many new stories a day, and safety notes from the story maker, behind a quick
+ * The grown-ups area: the child's name, grade and character, how many new
+ * stories a day, and safety notes from the story maker, behind a quick
  * question a young child can't answer.
  */
 export function GrownUps() {
