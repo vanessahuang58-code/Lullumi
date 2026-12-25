@@ -8,7 +8,11 @@ export function ChoiceChips<V extends string | number>({
   onChange,
 }: {
   readonly label: string;
-  readonly options: readonly { readonly value: V; readonly text: string }[];
+  readonly options: readonly {
+    readonly value: V;
+    readonly text: string;
+    readonly disabled?: boolean;
+  }[];
   readonly value: V;
   readonly onChange: (value: V) => void;
 }) {
@@ -24,6 +28,7 @@ export function ChoiceChips<V extends string | number>({
             size="sm"
             accessibilityRole="radio"
             {...a11yState({ checked: selected })}
+            disabled={option.disabled}
             onPress={() => onChange(option.value)}
           >
             {option.text}

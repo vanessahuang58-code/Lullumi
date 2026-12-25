@@ -17,9 +17,9 @@ import { StyleSheet, View } from 'react-native';
 
 import { PaintedFriend } from '@/avatar/PaintedFriend';
 import {
-  ageGroupOn,
   agreedToPromise,
   birthYears,
+  likelyGrade,
   getFamilyProfile,
   goalList,
   goals,
@@ -29,12 +29,19 @@ import {
   type FamilyValues,
   type Goal,
 } from '@/family/profile';
-import { getReaderSettings, nameMaxLength, saveReaderSettings } from '@/reader/settings';
+import {
+  getReaderSettings,
+  nameMaxLength,
+  saveReaderSettings,
+  type ReaderSettingsValues,
+} from '@/reader/settings';
+import { stretchAvailable } from '@/stories/starter/reading';
 import { brand } from '@/theme/palette';
 import { Page } from '@/ui/Page';
 import { ChoiceChips } from '@/ui/ChoiceChips';
 import { Loaded } from '@/ui/Loaded';
 import { saveFailedMessage, useSubmit } from '@/ui/useSubmit';
+import { schoolGradeLabels, schoolGrades, type SchoolGrade } from '@/words/grades';
 
 type Step = 'who' | 'kid' | 'check' | 'promise' | 'child' | 'goals' | 'handover';
 
@@ -43,7 +50,8 @@ const grownUpSteps: readonly Step[] = ['check', 'promise', 'child', 'goals'];
 
 /**
  * First-time setup, about a minute: who is holding the device, a quick
- * grown-up check, the parent's OK to our privacy promise, the child's first name and birth month, what the family
+ * grown-up check, the parent's OK to our privacy promise, the child's first name,
+ * birth month and school grade, what the family
  * wants from Lullumi, then the device goes to the child to make their
  * character.
  */
@@ -64,26 +72,25 @@ function Setup() {
   const router = useRouter();
   const [step, setStep] = useState<Step>('who');
   const [family, setFamily] = useState<FamilyValues>({
-    name: saved.name,
     birthMonth: saved.birthMonth,
     birthYear: saved.birthYear,
     goals: saved.goals,
     consentedAt: saved.consentedAt,
     consentVersion: saved.consentVersion,
   });
-
+  // Every book, the story maker and the grown-ups area read the name and grade from here.
   const reader = useSuspense(getReaderSettings);
-  const name = family.name.trim();
+  const [child, setChild] = useState<ReaderSettingsValues>({
+    name: reader.name,
+    grade: reader.grade,
+    words: reader.words,
+  });
+  const name = child.name.trim();
 
   const [finish, saving, failed] = useSubmit(async () => {
     await Promise.all([
       ctrl.fetch(saveFamilyProfile, family),
-      // The books call the child by name and pitch the words to their age.
-      ctrl.fetch(saveReaderSettings, {
-        name,
-        age: ageGroupOn(new Date(), family),
-        level: reader.level,
-      }),
+      ctrl.fetch(saveReaderSettings, { ...child, name }),
     ]);
     setStep('handover');
   });
@@ -115,7 +122,13 @@ function Setup() {
           />
         ) : null}
         {step === 'child' ? (
-          <AboutChild family={family} onChange={setFamily} onNext={() => setStep('goals')} />
+          <AboutChild
+            family={family}
+            child={child}
+            onFamily={setFamily}
+            onChild={setChild}
+            onNext={() => setStep('goals')}
+          />
         ) : null}
         {step === 'goals' ? (
           <Goals
@@ -369,16 +382,38 @@ function OurPromise({
 
 function AboutChild({
   family,
-  onChange,
+  child,
+  onFamily,
+  onChild,
   onNext,
 }: {
   readonly family: FamilyValues;
-  readonly onChange: (family: FamilyValues) => void;
+  readonly child: ReaderSettingsValues;
+  readonly onFamily: (family: FamilyValues) => void;
+  readonly onChild: (child: ReaderSettingsValues) => void;
   readonly onNext: () => void;
 }) {
   const years = birthYears(new Date());
-  const ready =
-    family.name.trim() !== '' && family.birthMonth > 0 && years.includes(family.birthYear);
+  const born = family.birthMonth > 0 && years.includes(family.birthYear);
+  const ready = child.name.trim() !== '' && born;
+
+  /** A new birthday also moves the grade to where a child that age likely is. */
+  function setBirthday(birthday: Pick<FamilyValues, 'birthMonth' | 'birthYear'>) {
+    const next = { ...family, ...birthday };
+    onFamily(next);
+    if (next.birthMonth > 0 && years.includes(next.birthYear)) {
+      setGrade(likelyGrade(new Date(), next));
+    }
+  }
+
+  function setGrade(grade: SchoolGrade) {
+    onChild({
+      ...child,
+      grade,
+      words: stretchAvailable(grade, child.words) ? child.words : 'right',
+    });
+  }
+
   return (
     <Stack gap="5">
       <Heading level="1" size="lg">
@@ -390,8 +425,8 @@ function AboutChild({
         </Text>
         <Input
           size="lg"
-          value={family.name}
-          onChangeText={(name) => onChange({ ...family, name })}
+          value={child.name}
+          onChangeText={(name) => onChild({ ...child, name })}
           placeholder="First name"
           accessibilityLabelledBy="child-name"
           autoComplete="off"
@@ -413,15 +448,39 @@ function AboutChild({
           label="Birth month"
           options={months.map((m, i) => ({ value: i + 1, text: m }))}
           value={family.birthMonth}
-          onChange={(birthMonth) => onChange({ ...family, birthMonth })}
+          onChange={(birthMonth) => setBirthday({ birthMonth, birthYear: family.birthYear })}
         />
         <ChoiceChips
           label="Birth year"
           options={years.map((y) => ({ value: y, text: String(y) }))}
           value={family.birthYear}
-          onChange={(birthYear) => onChange({ ...family, birthYear })}
+          onChange={(birthYear) => setBirthday({ birthMonth: family.birthMonth, birthYear })}
         />
       </Stack>
+      {born ? (
+        <Stack gap="2">
+          <Tooltip.Root>
+            <Tooltip.Trigger>
+              <Text role="label">School grade ⓘ</Text>
+            </Tooltip.Trigger>
+            <Tooltip.Content>
+              <Text role="bodySm">
+                Picked from the birthday; change it if that’s not right. Books use it to choose
+                words your child can read.
+              </Text>
+            </Tooltip.Content>
+          </Tooltip.Root>
+          <ChoiceChips
+            label="School grade"
+            options={schoolGrades.map((grade) => ({
+              value: grade,
+              text: schoolGradeLabels[grade],
+            }))}
+            value={child.grade}
+            onChange={setGrade}
+          />
+        </Stack>
+      ) : null}
       <Inline justify="end">
         <Button tone="accent" size="lg" disabled={!ready} onPress={onNext}>
           Next

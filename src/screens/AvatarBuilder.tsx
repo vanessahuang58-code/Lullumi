@@ -36,6 +36,7 @@ import {
   colorOption,
   drawnAccessoryOption,
   drawnPetOption,
+  paintedPetOption,
   patternOption,
   sketchOption,
   thumbOption,
@@ -237,7 +238,7 @@ function Outfit({ look, set, setLook }: PageProps) {
   const friends: Option[] = companions.map((c) =>
     'drawn' in c.art
       ? drawnPetOption(companionLabel(c), c.art.drawn)
-      : thumbOption(companionLabel(c), c.art.thumb),
+      : paintedPetOption(companionLabel(c), c.art.painted),
   );
   const garmentRows = (
     title: string,

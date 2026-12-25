@@ -6,7 +6,7 @@ import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { PaintedFriend } from '@/avatar/PaintedFriend';
-import { getFamilyProfile } from '@/family/profile';
+import { getReaderSettings } from '@/reader/settings';
 import { shelfNames } from '@/stories/catalog';
 import { storybook } from '@/theme/palette';
 import { coversFor, guideAt, guideLine, guides, tourSteps, type Guide } from '@/tour/steps';
@@ -30,7 +30,7 @@ export function Tour() {
 }
 
 function Walk() {
-  const family = useSuspense(getFamilyProfile);
+  const { name } = useSuspense(getReaderSettings);
   const router = useRouter();
   const [guide] = useState<Guide>(() => guideAt(new Date()));
   const [stepIndex, setStepIndex] = useState(0);
@@ -64,7 +64,7 @@ function Walk() {
               {step.title}
             </Heading>
             <Text role="body" style={styles.bubbleText}>
-              {guideLine(step, family.name, guide)}
+              {guideLine(step, name, guide)}
             </Text>
           </View>
         </View>
