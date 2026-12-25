@@ -11,7 +11,8 @@ import { brand, schemeSurfaces } from './palette';
 const sans = 'Nunito, ui-rounded, system-ui, sans-serif';
 /**
  * Display: Mystery Quest, curly wizard's lettering (fills Silk's `serif` slot).
- * It comes in one weight; Fredoka covers the few letters it lacks (Hawaiian names).
+ * It comes in one weight; on the web Fredoka covers
+ * the few letters it lacks (Hawaiian names); phones use their own font for those.
  */
 const display = '"Mystery Quest", Fredoka, ui-rounded, system-ui, sans-serif';
 
