@@ -3,6 +3,7 @@ import {
   a11yState,
   Button,
   Card,
+  Heading,
   Inline,
   Input,
   Pager,
@@ -447,9 +448,9 @@ function Question({
         <Text role="headingXl" accessible={false}>
           ✨
         </Text>
-        <GlowHeading level="2" size="md" style={styles.center}>
+        <Heading level="2" size="sm" style={styles.ask}>
           {ask}
-        </GlowHeading>
+        </Heading>
         <Stack
           gap="3"
           style={styles.answers}
@@ -491,9 +492,9 @@ function RestOrContinue({
         <Text role="headingXl" accessible={false}>
           🌙
         </Text>
-        <GlowHeading level="2" size="md" style={styles.center}>
+        <Heading level="2" size="sm" style={styles.ask}>
           {`What a journey, ${name}! Keep going, or save your place and say goodnight?`}
-        </GlowHeading>
+        </Heading>
         <Stack gap="3" align="stretch" style={styles.answers}>
           <Button tone="accent" variant="soft" size="lg" onPress={onKeepGoing}>
             📖 Keep going
@@ -552,6 +553,8 @@ function Ending({
 const styles = StyleSheet.create({
   fill: { flex: 1 },
   shrink: { flexShrink: 1 },
+  // Plain lettering, not the display face: a child just learning to read reads this.
+  ask: { fontSize: 24, lineHeight: 32, textAlign: 'center' },
   center: { textAlign: 'center' },
   words: { fontSize: 22, lineHeight: 34 },
   line: { fontStyle: 'italic' },
