@@ -1,24 +1,26 @@
 import { ErrorBoundary, useController, useSuspense } from '@data-client/react';
-import { Button, Heading, Spinner, Stack, Text } from '@reactive/silk-native';
+import { Button } from '@reactive/silk-native';
 import { Link, Stack as Screen, useLocalSearchParams } from 'expo-router';
-import { Suspense, type ReactNode } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { Suspense } from 'react';
 
 import { BookReader } from '@/reader/BookReader';
 import { BookLoadError, getBook } from '@/reader/books';
-import { Page } from '@/ui/Page';
+import { Notice } from '@/ui/Notice';
 import { useHydrated } from '@/ui/useHydrated';
+import { Waiting } from '@/ui/Waiting';
+
+const opening = 'Opening the book…';
 
 /** Reads one book, named in the address (`?book=`), from its cover to goodnight. */
 export function Reader() {
   const params = useLocalSearchParams<{ book?: string }>();
   const hydrated = useHydrated();
   // The address and saved settings are only known once the page is running.
-  if (!hydrated) return <Waiting />;
+  if (!hydrated) return <Waiting text={opening} />;
   if (typeof params.book !== 'string') return <NoBook />;
   return (
     <ErrorBoundary key={params.book} fallbackComponent={CouldNotOpen}>
-      <Suspense fallback={<Waiting />}>
+      <Suspense fallback={<Waiting text={opening} />}>
         <OpenBook id={params.book} />
       </Suspense>
     </ErrorBoundary>
@@ -64,18 +66,6 @@ function CouldNotOpen({
   );
 }
 
-function Waiting() {
-  return (
-    // The layout check waits for this to go before it measures the page.
-    <View style={styles.waiting} testID="waiting">
-      <Spinner size="lg" />
-      <Text role="bodySm" tone="secondary">
-        Opening the book…
-      </Text>
-    </View>
-  );
-}
-
 function NoBook() {
   return (
     <>
@@ -84,31 +74,6 @@ function NoBook() {
         <ShelfLink />
       </Notice>
     </>
-  );
-}
-
-/** A page that says why there's no book to read right now, and what to do instead. */
-function Notice({
-  heading,
-  text,
-  children,
-}: {
-  readonly heading: string;
-  readonly text: string;
-  readonly children: ReactNode;
-}) {
-  return (
-    <Page>
-      <Stack gap="4" align="center">
-        <Heading level="1" size="lg">
-          {heading}
-        </Heading>
-        <Text role="body" tone="secondary">
-          {text}
-        </Text>
-        {children}
-      </Stack>
-    </Page>
   );
 }
 
@@ -121,7 +86,3 @@ function ShelfLink({ variant }: { readonly variant?: 'soft' }) {
     </Link>
   );
 }
-
-const styles = StyleSheet.create({
-  waiting: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 12 },
-});

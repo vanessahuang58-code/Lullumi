@@ -284,22 +284,21 @@ export interface Companion {
   /** The friend's dress-up layers; the Moonmoths have none. */
   readonly pet?: PetId;
   /** The painted friend's parts and thumbnail, or the frame of a drawn friend. */
-  readonly art:
-    { readonly painted: PaintedPet; readonly thumb: string } | { readonly drawn: number };
+  readonly art: { readonly painted: PaintedPet } | { readonly drawn: number };
 }
 export const companions: readonly Companion[] = [
-  { name: 'Nova', kind: 'cat', girl: true, pet: 'cat', art: { painted: 'cat', thumb: 'cp1' } },
+  { name: 'Nova', kind: 'cat', girl: true, pet: 'cat', art: { painted: 'cat' } },
   {
     name: 'Dream',
     kind: 'bunny',
     girl: true,
     pet: 'bunny',
-    art: { painted: 'bunny', thumb: 'cp2' },
+    art: { painted: 'bunny' },
   },
-  { name: 'Lumi', kind: 'fox', girl: false, pet: 'fox', art: { painted: 'fox', thumb: 'cp3' } },
-  { name: 'Luna', kind: 'star pup', girl: true, pet: 'pup', art: { painted: 'pup', thumb: 'cp4' } },
-  { name: 'The Moonmoths', kind: 'moths', girl: true, art: { painted: 'moth', thumb: 'cp5' } },
-  { name: 'Storm', kind: 'wolf', girl: true, pet: 'wolf', art: { painted: 'wolf', thumb: 'wolf' } },
+  { name: 'Lumi', kind: 'fox', girl: false, pet: 'fox', art: { painted: 'fox' } },
+  { name: 'Luna', kind: 'star pup', girl: true, pet: 'pup', art: { painted: 'pup' } },
+  { name: 'The Moonmoths', kind: 'moths', girl: true, art: { painted: 'moth' } },
+  { name: 'Storm', kind: 'wolf', girl: true, pet: 'wolf', art: { painted: 'wolf' } },
   { name: 'Barnaby', kind: 'sleepy bear', girl: false, pet: 'bear', art: { drawn: 0 } },
   { name: 'Cheddar', kind: 'moon-cheese mouse', girl: false, pet: 'mouse', art: { drawn: 1 } },
   { name: 'Lotti', kind: 'axolotl', girl: true, pet: 'axolotl', art: { drawn: 2 } },

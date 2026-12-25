@@ -54,6 +54,7 @@ import {
   drawnPetOption,
   markingOption,
   noneOption,
+  paintedPetOption,
   patternOption,
   petThingOption,
   thumbOption,
@@ -759,7 +760,7 @@ type Setter = <K extends keyof LookValues>(key: K) => (value: LookValues[K]) => 
 const companionOptions: Option[] = companions.map((c) =>
   'drawn' in c.art
     ? drawnPetOption(companionLabel(c), c.art.drawn)
-    : thumbOption(companionLabel(c), c.art.thumb),
+    : paintedPetOption(companionLabel(c), c.art.painted),
 );
 
 /** The dress-up page's tabs, in the order of their icons in the tab sheet. */
@@ -888,7 +889,7 @@ function Friend({ look, set }: { readonly look: LookValues; readonly set: Setter
 /** The friend's own face, for its natural fur. */
 function thumbOrDrawn(c: (typeof companions)[number], name: string): Option {
   const face =
-    'drawn' in c.art ? drawnPetOption(name, c.art.drawn) : thumbOption(name, c.art.thumb);
+    'drawn' in c.art ? drawnPetOption(name, c.art.drawn) : paintedPetOption(name, c.art.painted);
   return { ...face, round: true };
 }
 

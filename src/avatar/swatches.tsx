@@ -1,5 +1,6 @@
 import { Text } from '@reactive/silk-native';
-import { View } from 'react-native';
+import { Image } from 'expo-image';
+import { StyleSheet, View } from 'react-native';
 
 import { storybook } from '@/theme/palette';
 
@@ -11,7 +12,9 @@ import {
   drawnPetSheet,
   fitted,
   heldSheet,
+  moth,
   paintedAccessoryFrames,
+  paintedPets,
   patternSheet,
   patternTiles,
   petMarkingSheets,
@@ -29,6 +32,7 @@ import {
   petHeadThings,
   petLayers,
   thumbs,
+  type PaintedPet,
   type PetId,
 } from './options';
 import { markingInk } from './PetLayers';
@@ -76,6 +80,35 @@ function Thumb({ cell, size }: { readonly cell: string; readonly size: Size }) {
       size={[size.w, size.h]}
     />
   );
+}
+
+/**
+ * A painted companion cut out along its own outline, the whole animal fitted
+ * into the cell, so it sits on the parchment instead of in a painted square.
+ */
+export function paintedPetOption(label: string, pet: PaintedPet): Option {
+  const art =
+    pet === 'moth' ? { w: moth.w, h: moth.h, layers: [moth.wings[0], moth.body] } : cutOut(pet);
+  return {
+    label,
+    render: ({ w, h }) => {
+      const s = Math.min(w / art.w, h / art.h) * 0.92;
+      return (
+        <View style={styles.middle}>
+          <View style={{ width: art.w * s, height: art.h * s }}>
+            {art.layers.map((layer, i) => (
+              <Image key={i} source={layer} style={StyleSheet.absoluteFill} accessible={false} />
+            ))}
+          </View>
+        </View>
+      );
+    },
+  };
+}
+
+function cutOut(pet: Exclude<PaintedPet, 'moth'>) {
+  const art = paintedPets[pet];
+  return { w: art.w, h: art.h, layers: [art.body, art.head] };
 }
 
 /** A pattern swatch in the garment's colour, the pattern drawn as it will be on the clothes. */
@@ -269,3 +302,6 @@ export function markingOption(label: string, pet: PetId, marking: number, fur: s
     ),
   };
 }
+const styles = StyleSheet.create({
+  middle: { flex: 1, alignItems: 'center', justifyContent: 'center' },
+});
