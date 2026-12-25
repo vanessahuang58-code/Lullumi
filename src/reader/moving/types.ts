@@ -36,11 +36,16 @@ export type Shine = readonly [
   roundness: number,
 ];
 
+/** The picture that a page's cut-outs sit on. */
+export interface Sheet {
+  readonly picture: number;
+  readonly size: readonly [width: number, height: number];
+}
+
 /** Everything that moves by itself in one painted page. */
 export interface MovingDetails {
-  /** The picture every cut-out sits on, and its size. */
-  readonly sheet?: number;
-  readonly sheetSize?: readonly [width: number, height: number];
+  /** Where the cut-outs of the fire and water sit; a page with neither has none. */
+  readonly sheet?: Sheet;
   readonly fire?: readonly Fire[];
   readonly glow?: readonly Glow[];
   readonly water?: readonly Water[];

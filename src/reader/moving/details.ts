@@ -140,8 +140,7 @@ export const movingDetails: ReadonlyMap<number, MovingDetails> = new Map<number,
   [
     birthdayCakeThatRanAwayPage01,
     {
-      sheet: birthdayCakeThatRanAwayPage01Sheet,
-      sheetSize: [600, 63],
+      sheet: { picture: birthdayCakeThatRanAwayPage01Sheet, size: [600, 63] },
       fire: [
         {
           flame: [490, 650, 52, 63, 0, 0],
@@ -177,8 +176,7 @@ export const movingDetails: ReadonlyMap<number, MovingDetails> = new Map<number,
   [
     birthdayCakeThatRanAwayPage02,
     {
-      sheet: birthdayCakeThatRanAwayPage02Sheet,
-      sheetSize: [600, 63],
+      sheet: { picture: birthdayCakeThatRanAwayPage02Sheet, size: [600, 63] },
       fire: [
         {
           flame: [348, 550, 52, 63, 0, 0],
@@ -207,8 +205,7 @@ export const movingDetails: ReadonlyMap<number, MovingDetails> = new Map<number,
   [
     birthdayCakeThatRanAwayPage03,
     {
-      sheet: birthdayCakeThatRanAwayPage03Sheet,
-      sheetSize: [600, 63],
+      sheet: { picture: birthdayCakeThatRanAwayPage03Sheet, size: [600, 63] },
       fire: [
         {
           flame: [254, 563, 52, 63, 0, 0],
@@ -240,8 +237,7 @@ export const movingDetails: ReadonlyMap<number, MovingDetails> = new Map<number,
   [
     birthdayCakeThatRanAwayPage04,
     {
-      sheet: birthdayCakeThatRanAwayPage04Sheet,
-      sheetSize: [600, 63],
+      sheet: { picture: birthdayCakeThatRanAwayPage04Sheet, size: [600, 63] },
       fire: [
         {
           flame: [270, 344, 50, 63, 0, 0],
@@ -270,8 +266,7 @@ export const movingDetails: ReadonlyMap<number, MovingDetails> = new Map<number,
   [
     birthdayCakeThatRanAwayPage05,
     {
-      sheet: birthdayCakeThatRanAwayPage05Sheet,
-      sheetSize: [600, 63],
+      sheet: { picture: birthdayCakeThatRanAwayPage05Sheet, size: [600, 63] },
       fire: [
         {
           flame: [494, 625, 50, 63, 0, 0],
@@ -300,8 +295,7 @@ export const movingDetails: ReadonlyMap<number, MovingDetails> = new Map<number,
   [
     birthdayCakeThatRanAwayPage06,
     {
-      sheet: birthdayCakeThatRanAwayPage06Sheet,
-      sheetSize: [600, 216],
+      sheet: { picture: birthdayCakeThatRanAwayPage06Sheet, size: [600, 216] },
       water: [
         { cut: [470, 534, 17, 82, 130, 0], flow: [-2, 28] },
         { cut: [520, 560, 21, 121, 44, 0], flow: [-1, 36] },
@@ -340,8 +334,7 @@ export const movingDetails: ReadonlyMap<number, MovingDetails> = new Map<number,
   [
     birthdayCakeThatRanAwayPage07,
     {
-      sheet: birthdayCakeThatRanAwayPage07Sheet,
-      sheetSize: [600, 63],
+      sheet: { picture: birthdayCakeThatRanAwayPage07Sheet, size: [600, 63] },
       fire: [
         {
           flame: [462, 644, 50, 63, 0, 0],
@@ -374,8 +367,7 @@ export const movingDetails: ReadonlyMap<number, MovingDetails> = new Map<number,
   [
     birthdayCakeThatRanAwayPage08,
     {
-      sheet: birthdayCakeThatRanAwayPage08Sheet,
-      sheetSize: [600, 63],
+      sheet: { picture: birthdayCakeThatRanAwayPage08Sheet, size: [600, 63] },
       fire: [
         {
           flame: [464, 635, 52, 63, 0, 0],
@@ -469,8 +461,7 @@ export const movingDetails: ReadonlyMap<number, MovingDetails> = new Map<number,
   [
     collectedCloudsPage03,
     {
-      sheet: collectedCloudsPage03Sheet,
-      sheetSize: [600, 74],
+      sheet: { picture: collectedCloudsPage03Sheet, size: [600, 74] },
       water: [
         { cut: [745, 999, 205, 53, 256, 0], flow: [24, 3] },
         { cut: [903, 1066, 252, 74, 0, 0], flow: [24, 3] },
@@ -484,8 +475,7 @@ export const movingDetails: ReadonlyMap<number, MovingDetails> = new Map<number,
   [
     collectedCloudsPage06,
     {
-      sheet: collectedCloudsPage06Sheet,
-      sheetSize: [600, 34],
+      sheet: { picture: collectedCloudsPage06Sheet, size: [600, 34] },
       water: [
         { cut: [770, 971, 97, 30, 112, 0], flow: [8, 1] },
         { cut: [875, 1001, 108, 34, 0, 0], flow: [8, 1] },
@@ -495,8 +485,7 @@ export const movingDetails: ReadonlyMap<number, MovingDetails> = new Map<number,
   [
     collectedCloudsPage07,
     {
-      sheet: collectedCloudsPage07Sheet,
-      sheetSize: [600, 201],
+      sheet: { picture: collectedCloudsPage07Sheet, size: [600, 201] },
       water: [{ cut: [960, 800, 136, 201, 0, 0], flow: [-12, 36] }],
       shine: [[563, 700, 85, 105, 0.3]],
     },
@@ -517,8 +506,7 @@ export const movingDetails: ReadonlyMap<number, MovingDetails> = new Map<number,
   [
     forestThatForgotToGlowPage04,
     {
-      sheet: forestThatForgotToGlowPage04Sheet,
-      sheetSize: [600, 397],
+      sheet: { picture: forestThatForgotToGlowPage04Sheet, size: [600, 397] },
       water: [{ cut: [416, 689, 495, 397, 0, 0], flow: [-26, 18] }],
     },
   ],
@@ -536,8 +524,7 @@ export const movingDetails: ReadonlyMap<number, MovingDetails> = new Map<number,
   [
     halloweenCostumeCameAlivePage05,
     {
-      sheet: halloweenCostumeCameAlivePage05Sheet,
-      sheetSize: [600, 50],
+      sheet: { picture: halloweenCostumeCameAlivePage05Sheet, size: [600, 50] },
       water: [
         { cut: [656, 641, 19, 50, 0, 0], flow: [0, 20] },
         { cut: [752, 641, 14, 50, 23, 0], flow: [0, 20] },
@@ -584,8 +571,7 @@ export const movingDetails: ReadonlyMap<number, MovingDetails> = new Map<number,
   [
     littleLampDiwaliPage02,
     {
-      sheet: littleLampDiwaliPage02Sheet,
-      sheetSize: [600, 208],
+      sheet: { picture: littleLampDiwaliPage02Sheet, size: [600, 208] },
       fire: [
         {
           flame: [94, 556, 58, 77, 66, 127],
@@ -618,8 +604,7 @@ export const movingDetails: ReadonlyMap<number, MovingDetails> = new Map<number,
   [
     littleLampDiwaliPage03,
     {
-      sheet: littleLampDiwaliPage03Sheet,
-      sheetSize: [600, 77],
+      sheet: { picture: littleLampDiwaliPage03Sheet, size: [600, 77] },
       fire: [
         {
           flame: [79, 546, 58, 77, 0, 0],
@@ -647,8 +632,7 @@ export const movingDetails: ReadonlyMap<number, MovingDetails> = new Map<number,
   [
     littleLampDiwaliPage06,
     {
-      sheet: littleLampDiwaliPage06Sheet,
-      sheetSize: [600, 151],
+      sheet: { picture: littleLampDiwaliPage06Sheet, size: [600, 151] },
       fire: [
         {
           flame: [567, 677, 110, 151, 0, 0],
@@ -661,8 +645,7 @@ export const movingDetails: ReadonlyMap<number, MovingDetails> = new Map<number,
   [
     littleLampDiwaliPage07,
     {
-      sheet: littleLampDiwaliPage07Sheet,
-      sheetSize: [600, 247],
+      sheet: { picture: littleLampDiwaliPage07Sheet, size: [600, 247] },
       fire: [
         {
           flame: [64, 717, 52, 54, 152, 82],
@@ -785,8 +768,7 @@ export const movingDetails: ReadonlyMap<number, MovingDetails> = new Map<number,
   [
     littleLampDiwaliPage08,
     {
-      sheet: littleLampDiwaliPage08Sheet,
-      sheetSize: [600, 153],
+      sheet: { picture: littleLampDiwaliPage08Sheet, size: [600, 153] },
       fire: [
         {
           flame: [197, 874, 72, 87, 200, 0],
@@ -850,8 +832,7 @@ export const movingDetails: ReadonlyMap<number, MovingDetails> = new Map<number,
   [
     lunarNewYearDragonPage05,
     {
-      sheet: lunarNewYearDragonPage05Sheet,
-      sheetSize: [750, 420],
+      sheet: { picture: lunarNewYearDragonPage05Sheet, size: [750, 420] },
       water: [{ cut: [450, 745, 750, 420, 0, 0], flow: [37, 8] }],
     },
   ],
@@ -874,24 +855,21 @@ export const movingDetails: ReadonlyMap<number, MovingDetails> = new Map<number,
   [
     moonWhoLostHerSlippersPage05,
     {
-      sheet: moonWhoLostHerSlippersPage05Sheet,
-      sheetSize: [621, 349],
+      sheet: { picture: moonWhoLostHerSlippersPage05Sheet, size: [621, 349] },
       water: [{ cut: [76, 652, 621, 349, 0, 0], flow: [31, 3] }],
     },
   ],
   [
     moonWhoLostHerSlippersPage06,
     {
-      sheet: moonWhoLostHerSlippersPage06Sheet,
-      sheetSize: [600, 422],
+      sheet: { picture: moonWhoLostHerSlippersPage06Sheet, size: [600, 422] },
       water: [{ cut: [507, 354, 300, 422, 0, 0], flow: [14, 34] }],
     },
   ],
   [
     moonWhoLostHerSlippersPage08,
     {
-      sheet: moonWhoLostHerSlippersPage08Sheet,
-      sheetSize: [600, 86],
+      sheet: { picture: moonWhoLostHerSlippersPage08Sheet, size: [600, 86] },
       water: [{ cut: [63, 959, 197, 86, 0, 0], flow: [10, 1] }],
       shine: [[573, 520, 95, 360, 1]],
     },
@@ -899,8 +877,7 @@ export const movingDetails: ReadonlyMap<number, MovingDetails> = new Map<number,
   [
     nightTheStarsFellDownPage01,
     {
-      sheet: nightTheStarsFellDownPage01Sheet,
-      sheetSize: [1061, 127],
+      sheet: { picture: nightTheStarsFellDownPage01Sheet, size: [1061, 127] },
       water: [{ cut: [0, 1073, 1061, 127, 0, 0], flow: [14, 0] }],
     },
   ],
@@ -908,8 +885,7 @@ export const movingDetails: ReadonlyMap<number, MovingDetails> = new Map<number,
   [
     nightTheStarsFellDownPage03,
     {
-      sheet: nightTheStarsFellDownPage03Sheet,
-      sheetSize: [1200, 109],
+      sheet: { picture: nightTheStarsFellDownPage03Sheet, size: [1200, 109] },
       water: [{ cut: [0, 1091, 1200, 109, 0, 0], flow: [14, 0] }],
       glow: [[893, 570, 90, '#ffe4a6']],
     },
@@ -936,8 +912,7 @@ export const movingDetails: ReadonlyMap<number, MovingDetails> = new Map<number,
   [
     nightTheStarsFellDownPage06,
     {
-      sheet: nightTheStarsFellDownPage06Sheet,
-      sheetSize: [1200, 119],
+      sheet: { picture: nightTheStarsFellDownPage06Sheet, size: [1200, 119] },
       water: [{ cut: [0, 1081, 1200, 119, 0, 0], flow: [14, 0] }],
       glow: [[320, 352, 70, '#fff3d0']],
     },
@@ -945,8 +920,7 @@ export const movingDetails: ReadonlyMap<number, MovingDetails> = new Map<number,
   [
     nightTheStarsFellDownPage07,
     {
-      sheet: nightTheStarsFellDownPage07Sheet,
-      sheetSize: [1061, 127],
+      sheet: { picture: nightTheStarsFellDownPage07Sheet, size: [1061, 127] },
       water: [{ cut: [0, 1073, 1061, 127, 0, 0], flow: [14, 0] }],
       glow: [[750, 845, 140, '#ffebad']],
     },
@@ -964,8 +938,7 @@ export const movingDetails: ReadonlyMap<number, MovingDetails> = new Map<number,
   [
     nightTheStarsFellDownPage09,
     {
-      sheet: nightTheStarsFellDownPage09Sheet,
-      sheetSize: [1061, 127],
+      sheet: { picture: nightTheStarsFellDownPage09Sheet, size: [1061, 127] },
       water: [{ cut: [0, 1073, 1061, 127, 0, 0], flow: [14, 0] }],
       glow: [
         [668, 575, 100, '#ffd898'],
@@ -977,8 +950,7 @@ export const movingDetails: ReadonlyMap<number, MovingDetails> = new Map<number,
   [
     penguinWhoWantedToBeAFlamingoPage01,
     {
-      sheet: penguinWhoWantedToBeAFlamingoPage01Sheet,
-      sheetSize: [600, 222],
+      sheet: { picture: penguinWhoWantedToBeAFlamingoPage01Sheet, size: [600, 222] },
       water: [
         { cut: [445, 682, 296, 222, 0, 0], flow: [31, 3] },
         { cut: [1001, 676, 199, 113, 300, 0], flow: [31, 0] },
@@ -988,8 +960,7 @@ export const movingDetails: ReadonlyMap<number, MovingDetails> = new Map<number,
   [
     penguinWhoWantedToBeAFlamingoPage02,
     {
-      sheet: penguinWhoWantedToBeAFlamingoPage02Sheet,
-      sheetSize: [600, 188],
+      sheet: { picture: penguinWhoWantedToBeAFlamingoPage02Sheet, size: [600, 188] },
       water: [{ cut: [732, 511, 399, 188, 0, 0], flow: [27, 3] }],
     },
   ],
@@ -997,8 +968,7 @@ export const movingDetails: ReadonlyMap<number, MovingDetails> = new Map<number,
   [
     penguinWhoWantedToBeAFlamingoPage07,
     {
-      sheet: penguinWhoWantedToBeAFlamingoPage07Sheet,
-      sheetSize: [791, 359],
+      sheet: { picture: penguinWhoWantedToBeAFlamingoPage07Sheet, size: [791, 359] },
       water: [{ cut: [110, 700, 791, 359, 0, 0], flow: [27, 7] }],
     },
   ],
@@ -1029,8 +999,7 @@ export const movingDetails: ReadonlyMap<number, MovingDetails> = new Map<number,
   [
     robotWhoCouldntFollowInstructionsPage03,
     {
-      sheet: robotWhoCouldntFollowInstructionsPage03Sheet,
-      sheetSize: [600, 806],
+      sheet: { picture: robotWhoCouldntFollowInstructionsPage03Sheet, size: [600, 806] },
       water: [
         { cut: [622, 270, 39, 791, 52, 0], flow: [0, 18] },
         { cut: [743, 265, 48, 806, 0, 0], flow: [0, 18] },
@@ -1088,8 +1057,7 @@ export const movingDetails: ReadonlyMap<number, MovingDetails> = new Map<number,
   [
     secretGardenKingdomPage05,
     {
-      sheet: secretGardenKingdomPage05Sheet,
-      sheetSize: [786, 239],
+      sheet: { picture: secretGardenKingdomPage05Sheet, size: [786, 239] },
       water: [{ cut: [205, 752, 786, 239, 0, 0], flow: [34, 2] }],
       glow: [
         [525, 440, 45, '#fff1ad'],
@@ -1132,8 +1100,7 @@ export const movingDetails: ReadonlyMap<number, MovingDetails> = new Map<number,
   [
     whaleWithTheHiccupsPage02,
     {
-      sheet: whaleWithTheHiccupsPage02Sheet,
-      sheetSize: [854, 159],
+      sheet: { picture: whaleWithTheHiccupsPage02Sheet, size: [854, 159] },
       water: [{ cut: [0, 956, 854, 159, 0, 0], flow: [41, 5] }],
       glow: [
         [485, 306, 50, '#ffe6de'],
@@ -1144,8 +1111,7 @@ export const movingDetails: ReadonlyMap<number, MovingDetails> = new Map<number,
   [
     whaleWithTheHiccupsPage03,
     {
-      sheet: whaleWithTheHiccupsPage03Sheet,
-      sheetSize: [1200, 1032],
+      sheet: { picture: whaleWithTheHiccupsPage03Sheet, size: [1200, 1032] },
       water: [
         { cut: [0, 950, 1200, 250, 0, 782], flow: [44, 7] },
         { cut: [299, 273, 901, 778, 0, 0], flow: [-60, 60] },
@@ -1155,8 +1121,7 @@ export const movingDetails: ReadonlyMap<number, MovingDetails> = new Map<number,
   [
     whaleWithTheHiccupsPage04,
     {
-      sheet: whaleWithTheHiccupsPage04Sheet,
-      sheetSize: [812, 190],
+      sheet: { picture: whaleWithTheHiccupsPage04Sheet, size: [812, 190] },
       water: [{ cut: [248, 1010, 812, 190, 0, 0], flow: [41, 5] }],
       glow: [[337, 918, 55, '#fff6ee']],
     },
@@ -1164,24 +1129,21 @@ export const movingDetails: ReadonlyMap<number, MovingDetails> = new Map<number,
   [
     whaleWithTheHiccupsPage05,
     {
-      sheet: whaleWithTheHiccupsPage05Sheet,
-      sheetSize: [945, 268],
+      sheet: { picture: whaleWithTheHiccupsPage05Sheet, size: [945, 268] },
       water: [{ cut: [115, 932, 945, 268, 0, 0], flow: [41, 5] }],
     },
   ],
   [
     whaleWithTheHiccupsPage06,
     {
-      sheet: whaleWithTheHiccupsPage06Sheet,
-      sheetSize: [736, 238],
+      sheet: { picture: whaleWithTheHiccupsPage06Sheet, size: [736, 238] },
       water: [{ cut: [272, 941, 736, 238, 0, 0], flow: [37, 5] }],
     },
   ],
   [
     whaleWithTheHiccupsPage07,
     {
-      sheet: whaleWithTheHiccupsPage07Sheet,
-      sheetSize: [1073, 234],
+      sheet: { picture: whaleWithTheHiccupsPage07Sheet, size: [1073, 234] },
       water: [{ cut: [0, 946, 1073, 234, 0, 0], flow: [41, 5] }],
       glow: [
         [485, 306, 50, '#ffe7dc'],
@@ -1192,8 +1154,7 @@ export const movingDetails: ReadonlyMap<number, MovingDetails> = new Map<number,
   [
     whaleWithTheHiccupsPage08,
     {
-      sheet: whaleWithTheHiccupsPage08Sheet,
-      sheetSize: [600, 123],
+      sheet: { picture: whaleWithTheHiccupsPage08Sheet, size: [600, 123] },
       water: [{ cut: [0, 946, 566, 123, 0, 0], flow: [37, 5] }],
       glow: [[937, 865, 85, '#ffeace']],
     },

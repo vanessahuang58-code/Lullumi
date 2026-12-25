@@ -88,7 +88,8 @@ const sparkles = [
 /**
  * A book's painting, gently alive: it drifts and sways slowly, a few sparkles
  * twinkle over it, now and then a star drifts down, painted clocks tick, fire
- * flickers, water runs and shiny things catch the light. A tap sends out a little puff of sparkles. Night mode moves slower still.
+ * flickers, water runs and shiny things catch the light. A tap sends out a little
+ * puff of sparkles. Night mode moves slower still.
  * Nothing moves when the device asks for reduced motion.
  */
 export function MovingPicture({

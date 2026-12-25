@@ -36,13 +36,13 @@ describe('MovingPicture', () => {
   });
 
   it('keeps every cut-out on its page and its sheet', () => {
-    for (const { sheetSize, fire = [], water = [] } of movingDetails.values()) {
+    for (const { sheet, fire = [], water = [] } of movingDetails.values()) {
       const cuts = [...fire.flatMap((f) => [f.flame, f.ground]), ...water.map((w) => w.cut)];
       for (const [left, top, width, height, sheetLeft, sheetTop] of cuts) {
         expect(left + width).toBeLessThanOrEqual(pageSize);
         expect(top + height).toBeLessThanOrEqual(pageSize);
-        expect(sheetLeft + width).toBeLessThanOrEqual(sheetSize![0]);
-        expect(sheetTop + height).toBeLessThanOrEqual(sheetSize![1]);
+        expect(sheetLeft + width).toBeLessThanOrEqual(sheet!.size[0]);
+        expect(sheetTop + height).toBeLessThanOrEqual(sheet!.size[1]);
       }
     }
   });

@@ -98,7 +98,7 @@ def glow_color(painting, x, y, r):
     pixels = painting[top:bottom, left:right].reshape(-1, 3)
     brightest = pixels[np.argsort(pixels.sum(axis=1))[-max(1, len(pixels) // 5) :]]
     color = brightest.mean(axis=0)
-    return "#" + "".join(f"{round(c):02x}" for c in color * 255 / color.max())
+    return "#" + "".join(f"{round(c):02x}" for c in color * 255 / max(1, color.max()))
 
 
 def blur(mask, radius):
@@ -181,8 +181,8 @@ def page_details(book, page, marks):
 
     parts = []
     if picture:
-        parts.append(f"sheet: {sheet_name(book, page)}")
-        parts.append(f"sheetSize: [{picture.width}, {picture.height}]")
+        size = f"[{picture.width}, {picture.height}]"
+        parts.append(f"sheet: {{ picture: {sheet_name(book, page)}, size: {size} }}")
     if water:
         items = [f"{{ cut: {cut(b, p)}, flow: [{dx}, {dy}] }}" for b, p, dx, dy in water]
         parts.append(f"water: [{', '.join(items)}]")

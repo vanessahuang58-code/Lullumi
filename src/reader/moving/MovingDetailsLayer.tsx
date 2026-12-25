@@ -11,6 +11,7 @@ import {
   type Fire,
   type Glow,
   type MovingDetails,
+  type Sheet,
   type Shine,
   type Water,
 } from './types';
@@ -55,44 +56,27 @@ export function MovingDetailsLayer({
   readonly details: MovingDetails;
   readonly pace: number;
 }) {
-  const { sheet, sheetSize, water = [], glow = [], fire = [], shine = [] } = details;
+  const { sheet, water = [], glow = [], fire = [], shine = [] } = details;
   return (
     <View pointerEvents="none" style={StyleSheet.absoluteFill}>
-      {sheet === undefined || sheetSize === undefined
+      {sheet === undefined
         ? null
         : water.map((part, index) => (
-            <RunningWater
-              key={index}
-              water={part}
-              sheet={{ picture: sheet, size: sheetSize }}
-              seconds={4.5 * pace}
-            />
+            <RunningWater key={index} water={part} sheet={sheet} seconds={4.5 * pace} />
           ))}
       {glow.map((light, index) => (
         <SoftLight key={index} light={light} seconds={6 * pace} offset={index} />
       ))}
-      {sheet === undefined || sheetSize === undefined
+      {sheet === undefined
         ? null
         : fire.map((part, index) => (
-            <Flame
-              key={index}
-              fire={part}
-              sheet={{ picture: sheet, size: sheetSize }}
-              pace={pace}
-              offset={index}
-            />
+            <Flame key={index} fire={part} sheet={sheet} pace={pace} offset={index} />
           ))}
       {shine.map((part, index) => (
         <Sheen key={index} shine={part} seconds={7 * pace} offset={index} />
       ))}
     </View>
   );
-}
-
-/** The picture a page's cut-outs sit on. */
-interface Sheet {
-  readonly picture: number;
-  readonly size: readonly [width: number, height: number];
 }
 
 /** A box on the page, as shares of the painting, so it keeps its place at any size. */
@@ -108,19 +92,21 @@ function place(left: number, top: number, width: number, height: number): ViewSt
 
 /** Starts each of several alike movements part-way through, so they never move as one. */
 function startPartWay(seconds: number, offset: number) {
-  return `${-(((offset * 0.618) % 1) * seconds).toFixed(2)}s` as const;
+  // Steps of the golden ratio spread any number of starts evenly.
+  const elapsed = ((offset * 0.618) % 1) * seconds;
+  return `${-elapsed}s` as const;
 }
 
 /** One cut-out's part of the sheet, filling its box. */
 function CutOut({ cut, sheet }: { readonly cut: Cut; readonly sheet: Sheet }) {
-  const [, , width, height, left, top] = cut;
+  const [, , width, height, sheetLeft, sheetTop] = cut;
   return (
     <Image
       source={sheet.picture}
       style={{
         position: 'absolute',
-        left: `${(-left / width) * 100}%`,
-        top: `${(-top / height) * 100}%`,
+        left: `${(-sheetLeft / width) * 100}%`,
+        top: `${(-sheetTop / height) * 100}%`,
         width: `${(sheet.size[0] / width) * 100}%`,
         height: `${(sheet.size[1] / height) * 100}%`,
       }}
