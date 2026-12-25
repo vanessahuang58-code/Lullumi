@@ -1,0 +1,138 @@
+import { Button, Inline, Input, Spinner, Stack, Text } from '@reactive/silk-native';
+import { Link } from 'expo-router';
+import { useId } from 'react';
+
+import { SignUpButton } from '@/account/SignUpButton';
+import { tellAGrownUp, TuckedAway } from '@/safety/KindNotes';
+import { NoticeCard } from '@/ui/Notice';
+
+import type { StoryStarter, StoryStop } from './useStoryStarter';
+
+/** The box for the story's idea. Without a starter it rests, while the page gets ready. */
+export function IdeaBox({ starter }: { readonly starter?: StoryStarter }) {
+  // Its own on each screen: the home page stays behind the story maker's.
+  const label = useId();
+  return (
+    <Stack gap="2">
+      <Text role="label" nativeID={label}>
+        What should the story be about?
+      </Text>
+      <Input
+        size="lg"
+        value={starter?.idea ?? ''}
+        onChangeText={starter?.changeIdea}
+        disabled={!starter}
+        placeholder="A dragon named Sparkle who loves pancakes…"
+        accessibilityLabelledBy={label}
+        autoComplete="off"
+        maxLength={200}
+        multiline
+      />
+      {starter?.tuckedAway ? <TuckedAway /> : null}
+    </Stack>
+  );
+}
+
+/** Makes the story, with how many are left beside it and what to do when it fails. */
+export function MakeRow({
+  starter,
+  onMake,
+}: {
+  readonly starter?: StoryStarter;
+  readonly onMake?: () => void;
+}) {
+  const making = starter?.making ?? false;
+  return (
+    <>
+      <Inline gap="3" align="center" wrap="wrap">
+        <Button tone="accent" size="lg" disabled={!starter || making} onPress={onMake}>
+          {making ? '🪄 Mixing…' : '🪄 Make my story'}
+        </Button>
+        {making ? <Spinner size="sm" /> : starter ? <StoriesLeft starter={starter} /> : null}
+      </Inline>
+      {starter?.failed ? (
+        <Text role="body" tone="secondary" testID="make-failed">
+          🦊 Lumi dropped the story pages. Tap Make my story to try again.
+        </Text>
+      ) : null}
+    </>
+  );
+}
+
+function StoriesLeft({ starter: { free, left } }: { readonly starter: StoryStarter }) {
+  if (!free && !Number.isFinite(left)) return null;
+  return (
+    <Text role="bodySm" tone="secondary" testID="stories-left">
+      {free
+        ? 'Your first story is free'
+        : `${left} new ${left === 1 ? 'story' : 'stories'} left today`}
+    </Text>
+  );
+}
+
+/** Says why no story can be started now, and what to do instead. */
+export function StoryStopCard({
+  stop,
+  starter,
+  level,
+}: {
+  readonly stop: StoryStop;
+  readonly starter: StoryStarter;
+  readonly level: '1' | '2';
+}) {
+  switch (stop) {
+    case 'worry':
+      return (
+        <NoticeCard level={level} heading="💛 Lumi is listening" text={tellAGrownUp}>
+          <Inline gap="3" justify="center" wrap="wrap" testID="worry">
+            <Button tone="accent" size="lg" onPress={starter.makeCozy}>
+              🌙 Make a cozy story
+            </Button>
+            <Button tone="accent" variant="soft" size="lg" onPress={starter.startOver}>
+              ✏️ New idea
+            </Button>
+          </Inline>
+        </NoticeCard>
+      );
+    case 'sign-up':
+      return (
+        <NoticeCard
+          level={level}
+          heading="✨ Want another story?"
+          text="Ask your grown-up to sign up, and Lumi can make you more. Your first story is saved in your library to read again."
+        >
+          <Inline gap="3" justify="center" wrap="wrap" testID="sign-up-for-more">
+            <SignUpButton />
+            <LibraryButton soft />
+          </Inline>
+        </NoticeCard>
+      );
+    case 'all-made':
+      return (
+        <NoticeCard
+          level={level}
+          heading="🌙 That’s all the new stories for today"
+          text="Lumi will be ready to make more tomorrow. You can read your stories again as many times as you like!"
+        >
+          <Inline gap="3" justify="center" wrap="wrap" testID="all-made">
+            <LibraryButton />
+            <Link href="/grown-ups" asChild>
+              <Button variant="ghost" tone="neutral" size="lg">
+                🔒 For grown-ups
+              </Button>
+            </Link>
+          </Inline>
+        </NoticeCard>
+      );
+  }
+}
+
+function LibraryButton({ soft = false }: { readonly soft?: boolean }) {
+  return (
+    <Link href="/library" asChild>
+      <Button tone="accent" variant={soft ? 'soft' : 'solid'} size="lg">
+        📚 My library
+      </Button>
+    </Link>
+  );
+}

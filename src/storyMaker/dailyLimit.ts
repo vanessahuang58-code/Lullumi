@@ -1,6 +1,7 @@
 import { Endpoint, Entity } from '@data-client/endpoint';
 import { useSyncExternalStore } from 'react';
 
+import { accounts } from '@/account/accounts';
 import { loadSaved, save } from '@/storage/device';
 
 /** New stories a day a grown-up can pick from; null is no limit. */
@@ -74,9 +75,20 @@ export function storiesLeft(limit: DailyLimitValues, on: string): number {
   return limit.perDay === null ? Infinity : Math.max(0, limit.perDay - madeOn(limit, on));
 }
 
-/** Whether any of today's new stories are left, by what is saved now. */
+/** Whether this family is trying Lullumi before signing up. Never while there is nowhere to sign up. */
+export function isTrying(): boolean {
+  return accounts.signUpPage !== null && !accounts.isSignedIn();
+}
+
+/** Whether a family that is trying Lullumi has made its one free story. */
+export function freeStoryMade({ day }: Pick<DailyLimitValues, 'day'>): boolean {
+  return isTrying() && day !== '';
+}
+
+/** Whether a new story may be made, by what is saved now. */
 export function storyIsLeft(): boolean {
-  return storiesLeft(savedLimit(), today()) > 0;
+  const limit = savedLimit();
+  return !freeStoryMade(limit) && storiesLeft(limit, today()) > 0;
 }
 
 /** Counts a story made today. */
