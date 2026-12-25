@@ -35,8 +35,8 @@ describe('HomeSlides', () => {
     expect(loaded()).toBe(4);
   });
 
-  it('has eight different pictures and opens on the first', () => {
-    expect(new Set(slides.map((slide) => slide.label)).size).toBe(8);
+  it('describes every picture differently and opens on the first', () => {
+    expect(new Set(slides.map((slide) => slide.label)).size).toBe(slides.length);
     renderSlides();
     expect(screen.getByRole('img', { name: slides[0].label })).toBeTruthy();
   });

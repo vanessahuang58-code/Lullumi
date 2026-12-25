@@ -3,13 +3,14 @@ import { Image } from 'expo-image';
 import { useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
+import balloonCandy from '@/assets/brand/home/slides/balloon-candy.webp';
 import bigFeelings from '@/assets/brand/home/slides/big-feelings.webp';
-import braver from '@/assets/brand/home/slides/braver.webp';
-import buildConfidence from '@/assets/brand/home/slides/build-confidence.webp';
-import everydayAdventures from '@/assets/brand/home/slides/everyday-adventures.webp';
-import exploreTogether from '@/assets/brand/home/slides/explore-together.webp';
-import getCreative from '@/assets/brand/home/slides/get-creative.webp';
-import sleepHappier from '@/assets/brand/home/slides/sleep-happier.webp';
+import flyingBook from '@/assets/brand/home/slides/flying-book.webp';
+import foodWorld from '@/assets/brand/home/slides/food-world.webp';
+import glassWhale from '@/assets/brand/home/slides/glass-whale.webp';
+import popUpAdventure from '@/assets/brand/home/slides/pop-up-adventure.webp';
+import superheroFriends from '@/assets/brand/home/slides/superhero-friends.webp';
+import underseaBook from '@/assets/brand/home/slides/undersea-book.webp';
 import childIsTheHero from '@/assets/brand/home/slides/your-child-is-the-hero.webp';
 import { brand } from '@/theme/palette';
 import { GildedFrame } from '@/ui/GildedFrame';
@@ -19,9 +20,9 @@ import { useHydrated } from '@/ui/useHydrated';
 const slideMs = 5000;
 
 /**
- * Each picture shows a different thing Lullumi brings to a child, and they
- * take turns between night and day so parents see both sides. To swap one, put
- * the new picture in assets/brand/home/slides/ and change its label here.
+ * Each picture shows the friends in a different art style, and similar scenes
+ * are kept apart. To swap one, put the new picture in assets/brand/home/slides/
+ * and change its label here.
  */
 export const slides = [
   {
@@ -30,35 +31,42 @@ export const slides = [
       'Luna reaches for a glowing storybook in the night sky: personalized, read-along stories with choices that build reading skills.',
   },
   {
-    source: exploreTogether,
-    label: 'The friends sail a flying boat past a castle: explore magical worlds together.',
-  },
-  {
-    source: sleepHappier,
-    label: 'The friends sleep on soft night clouds: bedtime stories that help kids wind down.',
-  },
-  {
-    source: buildConfidence,
+    source: flyingBook,
     label:
-      'Lumi leads the friends in capes toward a castle: build confidence with every adventure.',
+      'The friends, made of felt, fly over a village on a giant book: fun challenges, creative play and memories where your child is the hero.',
+  },
+  {
+    source: popUpAdventure,
+    label:
+      'The friends, made of paper, hike out of a pop-up book past a castle and a dragon: explore, imagine, read and grow.',
+  },
+  {
+    source: glassWhale,
+    label:
+      'The friends ride a stained-glass whale through the clouds: magical stories, brave choices, read-along and sweet dreams.',
   },
   {
     source: bigFeelings,
     label: 'The bunny and the fox watch glowing lanterns: a safe space for every big feeling.',
   },
   {
-    source: getCreative,
+    source: underseaBook,
     label:
-      'The friends build a sandcastle with a wand and a wizard hat: discover, create and imagine.',
+      'The friends, drawn in crayon, explore the sea in a submarine made from a book: explore, imagine, read and grow.',
   },
   {
-    source: braver,
+    source: foodWorld,
     label:
-      'The friends stand together under the full moon: overcome worries, braver than you think.',
+      'The friends, as frosted cookies, sail a taco boat through a land of giant food: explore, imagine, read and grow.',
   },
   {
-    source: everydayAdventures,
-    label: 'The friends ride a balloon ship over a village: turn everyday moments into adventures.',
+    source: superheroFriends,
+    label: 'The friends fly over a city in superhero capes: explore, imagine, read and grow.',
+  },
+  {
+    source: balloonCandy,
+    label:
+      'The friends, as shiny balloons, play in a land of candy: explore, imagine, read and grow.',
   },
 ] as const;
 
@@ -162,17 +170,14 @@ const pictureRatio = 1228 / 1265;
 const pictureRadius = 28;
 
 const styles = StyleSheet.create({
-  // Over the picture alone, so the arrows sit at its middle, not the middle of picture and dots.
+  // On either side of the dots, so they never cover a friend's face on a phone.
   arrows: {
     position: 'absolute',
-    top: 0,
-    left: 0,
-    right: 0,
-    aspectRatio: pictureRatio,
+    bottom: 0,
+    width: 300,
+    alignSelf: 'center',
     flexDirection: 'row',
-    alignItems: 'center',
     justifyContent: 'space-between',
-    paddingHorizontal: 18,
   },
   gilded: { position: 'absolute', top: 0, left: 0, right: 0, aspectRatio: pictureRatio },
   arrow: {
@@ -193,7 +198,9 @@ const styles = StyleSheet.create({
   dots: {
     position: 'relative',
     bottom: 0,
-    marginTop: 12,
+    // Centers the 24-high dots on the 44-high arrows, 12 below the picture.
+    marginTop: 22,
+    marginBottom: 10,
     alignSelf: 'center',
     paddingHorizontal: 14,
     paddingVertical: 8,
