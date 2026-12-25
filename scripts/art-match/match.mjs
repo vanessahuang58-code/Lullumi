@@ -10,7 +10,7 @@
 // 5. Checks every pick a second time and flags weak or risky ones.
 // 6. Writes data/art-styles/: styles.json, book-dna.json, assignments.json.
 // Feedback in scripts/art-match/feedback.json is applied on every run.
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { registerHooks } from 'node:module';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -52,11 +52,10 @@ export const weights = {
   character: 5,
 };
 
-/** Books already painted in their own reference style: they keep it. */
-// Books painted in the style matched to them (the rest of src/reader/paintedPages.ts) aren't listed.
+/** Books already painted keep the style they were painted in. */
 const painted = new Set([
-  'night-the-stars-fell-down',
-  'collected-clouds',
+  ...readdirSync(join(root, 'assets/books')),
+  // Its style is chosen, but its pages aren't in the app yet.
   'mermaid-who-lost-her-voice',
 ]);
 

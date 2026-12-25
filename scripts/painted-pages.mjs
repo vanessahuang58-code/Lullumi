@@ -11,9 +11,13 @@ import { fileURLToPath } from 'node:url';
 import { importName } from './covers/paint.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const books = readdirSync(join(root, 'assets/books')).sort();
+// Skip stray files, such as the .DS_Store that macOS adds to folders.
+const books = readdirSync(join(root, 'assets/books'))
+  .filter((name) => !name.includes('.'))
+  .sort();
 const pages = books.flatMap((id) =>
   readdirSync(join(root, 'assets/books', id))
+    .filter((name) => name.endsWith('.webp'))
     .sort()
     .map((file) => {
       const page = file.replace('.webp', '');
