@@ -44,7 +44,7 @@ LIGHT_SIZE = 64
 """A soft light's width on the sheet; so soft that it can be shown much larger."""
 
 WISP_SIZE = (80, 240)
-"""A wisp of vapor's height and width on the sheet, also shown larger."""
+"""A wisp of vapor's height and width on the sheet, also shown larger, and stretched to fit its place."""
 
 KINDS = {"fire", "glow", "water", "vapor", "shine"}
 
@@ -97,7 +97,7 @@ def cut_water(painting, area, holes, feather, flow, glints):
     soft = blur(grown, feather / 2)[SIZE // 8 : -SIZE // 8, SIZE // 8 : -SIZE // 8]
     alpha = np.clip(soft * 2 - 1, 0, 1)
     rows, columns = np.nonzero(alpha > 0.01)
-    if not len(rows):
+    if not (alpha > 0.5).any():
         raise SystemExit(f"Nothing left of the water at {area[0]}: use a smaller feather")
     box = (columns.min(), rows.min(), columns.max() + 1, rows.max() + 1)
     left, top, right, bottom = (int(edge) for edge in box)

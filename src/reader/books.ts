@@ -67,13 +67,20 @@ export async function loadBook(id: string): Promise<Book | null> {
   const entry = libraryById.get(id);
   if (!entry) return null;
   const [story, moving] = await Promise.all([
-    entry.load().then((file) => file.default),
+    entry.load().then(
+      (file) => file.default,
+      (cause: unknown) => {
+        throw new BookLoadError(id, { cause });
+      },
+    ),
+    // Movement is a treat: a book whose words arrived still opens, with still pictures.
     movingBooks
       .get(id)?.()
-      .then((file) => file.default),
-  ]).catch((cause: unknown) => {
-    throw new BookLoadError(id, { cause });
-  });
+      .then(
+        (file) => file.default,
+        () => undefined,
+      ),
+  ]);
   const painted = paintedPages.get(id);
   if (painted) return { story, pictures: painted, moving };
   const cover = drawnCover(id);

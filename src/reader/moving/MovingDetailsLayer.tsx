@@ -77,7 +77,7 @@ function MovingCutOuts({
   return (
     <>
       {water.map((part, index) => (
-        <Running key={index} stream={part} sheet={sheet} seconds={4.5 * pace} offset={0} />
+        <Running key={index} stream={part} sheet={sheet} seconds={4.5 * pace} offset={index} />
       ))}
       {glow.map((light, index) => (
         <SoftLight key={index} light={light} sheet={sheet} seconds={6 * pace} offset={index} />

@@ -16,7 +16,10 @@ export interface CutOut {
   readonly crop: Box;
 }
 
-/** A flame that licks and sways over the ground painted without it, and the light it throws. */
+/**
+ * A flame that licks and sways over the ground painted without it, and the light it
+ * throws. `box` is its place on the page; `flame` and `ground` are parts of the sheet.
+ */
 export interface Fire {
   readonly box: Box;
   readonly flame: Box;
