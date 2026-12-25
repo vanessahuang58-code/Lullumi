@@ -1,0 +1,112 @@
+/**
+ * Hears a child read aloud, on the web, with the browser's own speech
+ * recognition, and only where the browser can do it on the device itself
+ * (`processLocally`), so a child's voice never leaves it. Where it can't, the
+ * reader falls back to a grown-up's "We read it!" tap.
+ */
+
+import { deafListener, type Hearing, type Listener, type ListenHandlers } from './listenTypes';
+
+export type { Hearing, Listener, ListenHandlers } from './listenTypes';
+
+const options: HearingOptions = { langs: ['en-US'], processLocally: true };
+
+interface HearingOptions {
+  readonly langs: readonly string[];
+  readonly processLocally: boolean;
+}
+
+export async function hearingSupport(): Promise<Hearing> {
+  const Recognition = recognitionClass();
+  if (!Recognition) return 'unavailable';
+  try {
+    const status = await Recognition.available(options);
+    if (status === 'available') return 'ready';
+    if (status === 'downloadable' || status === 'downloading') return 'needs-download';
+  } catch {
+    // An old browser that has speech recognition but not on-device checks.
+  }
+  return 'unavailable';
+}
+
+/**
+ * Fetches the browser's on-device English listener. Call it straight from a
+ * tap: browsers only allow the download then. Resolves whether it is ready.
+ */
+export async function prepareHearing(): Promise<boolean> {
+  const Recognition = recognitionClass();
+  if (!Recognition) return false;
+  try {
+    return await Recognition.install(options);
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Starts listening; the browser asks for the microphone the first time.
+ * `onEnd` always comes later, never during this call.
+ */
+export function listen({ onHeard, onEnd }: ListenHandlers): Listener {
+  const Recognition = recognitionClass();
+  if (!Recognition) return deafListener(onEnd);
+  const recognition = new Recognition();
+  recognition.lang = 'en-US';
+  recognition.processLocally = true;
+  recognition.continuous = true;
+  recognition.interimResults = true;
+  let failed = false;
+  recognition.onresult = (event) => {
+    let transcript = '';
+    for (let i = 0; i < event.results.length; i++) {
+      transcript += `${event.results[i]![0]!.transcript} `;
+    }
+    onHeard(transcript.trim());
+  };
+  recognition.onerror = (event) => {
+    // Silence is not a failure: the child just didn't read yet.
+    if (event.error !== 'no-speech' && event.error !== 'aborted') failed = true;
+  };
+  recognition.onend = () => onEnd(failed);
+  try {
+    recognition.start();
+  } catch {
+    return deafListener(onEnd);
+  }
+  return {
+    stop: () => recognition.stop(),
+    cancel: () => {
+      recognition.onresult = null;
+      recognition.onerror = null;
+      recognition.onend = null;
+      recognition.abort();
+    },
+  };
+}
+
+/** The parts of the Web Speech API this file uses, which TypeScript's DOM types lack. */
+interface Recognition {
+  lang: string;
+  processLocally: boolean;
+  continuous: boolean;
+  interimResults: boolean;
+  onresult:
+    ((event: { readonly results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void) | null;
+  onerror: ((event: { readonly error: string }) => void) | null;
+  onend: (() => void) | null;
+  start(): void;
+  stop(): void;
+  abort(): void;
+}
+
+interface RecognitionClass {
+  new (): Recognition;
+  available(options: HearingOptions): Promise<string>;
+  install(options: HearingOptions): Promise<boolean>;
+}
+
+function recognitionClass(): RecognitionClass | undefined {
+  const found = (globalThis as { SpeechRecognition?: RecognitionClass }).SpeechRecognition;
+  // Only the unprefixed class can listen on the device; `webkitSpeechRecognition` sends audio away.
+  return typeof found?.available === 'function' ? found : undefined;
+}
