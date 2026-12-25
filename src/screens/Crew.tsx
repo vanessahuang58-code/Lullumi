@@ -1,4 +1,4 @@
-import { Badge, Button, Inline, Stack, Text, useReducedMotion } from '@reactive/silk-native';
+import { Button, Inline, Pressable, Stack, Text, useReducedMotion } from '@reactive/silk-native';
 import { Image } from 'expo-image';
 import { Link, Stack as Screen } from 'expo-router';
 import { useRef, useState } from 'react';
@@ -7,7 +7,6 @@ import Animated, { css } from 'react-native-reanimated';
 
 import { FriendArt, HaloMat } from '@/crew/FriendArt';
 import {
-  animalKinds,
   crewPlaces,
   crewStoryId,
   findFriend,
@@ -25,6 +24,7 @@ import { SkyPage } from '@/ui/Page';
 
 const mains = mainIds.map((id) => findFriend(id)!);
 const places = Object.keys(crewPlaces) as CrewPlace[];
+const groups: readonly Group[] = ['all', ...places];
 
 /**
  * Meet our companions (Vanessa, 12-23): the four main friends big at the top,
@@ -78,7 +78,7 @@ export function Crew() {
           </View>
         </View>
 
-        <OtherFriends />
+        <FriendPages />
 
         <Inline justify="center">
           <Link href={{ pathname: '/read', params: { book: crewStoryId } }} asChild>
@@ -110,7 +110,7 @@ const meltDown = css.keyframes({
 const mistUp = css.keyframes({
   '0%': { opacity: 0, transform: [{ translateY: 0 }, { scale: 0.8 }] },
   '20%': { opacity: 1 },
-  '100%': { opacity: 0, transform: [{ translateY: -220 }, { scale: 1.3 }] },
+  '100%': { opacity: 0, transform: [{ translateY: '-490%' }, { scale: 1.3 }] },
 });
 /** The next friend gathers out of the mist on the placemat. */
 const gather = css.keyframes({
@@ -140,19 +140,19 @@ const mist = css.create({
 });
 
 /** A friend turning into mist, bottom first, where they stood. */
-function Melting({ friend }: { readonly friend: CrewFriend }) {
+function Melting({ friend, width }: { readonly friend: CrewFriend; readonly width: number }) {
   return (
-    <View style={styles.melting} pointerEvents="none">
+    <View style={[styles.melting, { width, bottom: width / 10 }]} pointerEvents="none">
       <Animated.View style={[styles.meltWipe, mist.melt]}>
         <Image
           source={crewPictures[friend.id]}
-          style={styles.meltPicture}
+          style={{ width, aspectRatio: 3 / 4 }}
           contentFit="contain"
           contentPosition="bottom"
           accessible={false}
         />
       </Animated.View>
-      <Animated.View style={[styles.mist, mist.rise]}>
+      <Animated.View style={[styles.mist, { height: width * 0.27 }, mist.rise]}>
         <View style={[styles.wisp, styles.wispLeft]} />
         <View style={[styles.wisp, styles.wispMiddle]} />
         <View style={[styles.wisp, styles.wispRight]} />
@@ -161,89 +161,130 @@ function Melting({ friend }: { readonly friend: CrewFriend }) {
   );
 }
 
-/** The other friends, one at a time, grouped by where they live. */
-function OtherFriends() {
-  const reduced = useReducedMotion();
-  const [place, setPlace] = useState<CrewPlace>('air');
-  const [at, setAt] = useState(0);
-  // The friend melting into mist, and a count so each Next plays it again.
-  const [leaving, setLeaving] = useState<{ friend: CrewFriend; n: number }>();
-  const touchX = useRef<number>(undefined);
-  const group = friendsIn(place);
-  const friend = group[at % group.length]!;
+/** Friends shown on each page of the gallery (Vanessa, 12-25). */
+const PER_PAGE = 6;
 
-  const step = (by: number) => {
-    if (!reduced) setLeaving({ friend, n: (leaving?.n ?? 0) + 1 });
-    setAt((n) => (n + by + group.length) % group.length);
+type Group = CrewPlace | 'all';
+
+/**
+ * Everyone but the main four, six to a page, in the order kids meet them
+ * (Vanessa, 12-25). Arrows, dots or a swipe turn the page; the friends on it
+ * melt into mist from their feet up and the next six gather on their placemats.
+ * Tabs narrow it to friends up in the air, in the water or on the ground.
+ */
+function FriendPages() {
+  const reduced = useReducedMotion();
+  // The gallery's own width, once laid out; a phone's until then.
+  const [wide, setWide] = useState(320);
+  const [group, setGroup] = useState<Group>('all');
+  const [page, setPage] = useState(0);
+  // The page melting into mist, and a count so each turn plays it again.
+  const [leaving, setLeaving] = useState<{ friends: readonly CrewFriend[]; n: number }>();
+  const touchX = useRef<number>(undefined);
+
+  const friends = friendsIn(group === 'all' ? undefined : group);
+  const pages = Math.max(1, Math.ceil(friends.length / PER_PAGE));
+  const shown = friends.slice(page * PER_PAGE, page * PER_PAGE + PER_PAGE);
+  // Two across on a phone, three on a wider screen.
+  const columns = wide >= 540 ? 3 : 2;
+  const artWidth = Math.min(160, Math.floor(wide / columns) - 24);
+
+  const turnTo = (next: number) => {
+    const to = (next + pages) % pages;
+    if (to === page) return;
+    if (!reduced) setLeaving({ friends: shown, n: (leaving?.n ?? 0) + 1 });
+    setPage(to);
   };
 
   return (
     <View style={styles.poster}>
       <GlowHeading level="2" size="lg" style={[styles.light, styles.center]}>
-        Our other friends!
+        Meet everyone!
       </GlowHeading>
       <Inline gap="2" justify="center" wrap="wrap">
-        {places.map((one) => (
+        {groups.map((one) => (
           <Button
             key={one}
             tone="accent"
-            variant={one === place ? 'solid' : 'soft'}
+            variant={one === group ? 'solid' : 'soft'}
             size="sm"
-            accessibilityState={{ selected: one === place }}
+            accessibilityState={{ selected: one === group }}
             onPress={() => {
-              setPlace(one);
-              setAt(0);
+              setGroup(one);
+              setPage(0);
               setLeaving(undefined);
             }}
           >
-            {crewPlaces[one]}
+            {one === 'all' ? '✨ Everyone' : crewPlaces[one]}
           </Button>
         ))}
       </Inline>
 
       <View
-        style={styles.stage}
+        style={styles.grid}
+        onLayout={(e) => setWide(e.nativeEvent.layout.width)}
         onTouchStart={(e) => {
           touchX.current = e.nativeEvent.pageX;
         }}
         onTouchEnd={(e) => {
           const dx = e.nativeEvent.pageX - (touchX.current ?? e.nativeEvent.pageX);
-          if (Math.abs(dx) > 40) step(dx < 0 ? 1 : -1);
+          if (Math.abs(dx) > 40) turnTo(page + (dx < 0 ? 1 : -1));
         }}
       >
-        <Animated.View key={`${place}-${friend.id}`} style={styles.slide}>
-          {/* A beam of light behind the friend, who stands on a glowing halo placemat. */}
-          <View style={styles.halo}>
-            <View style={styles.matSpot}>
-              <HaloMat />
+        {Array.from({ length: PER_PAGE }, (_, slot) => {
+          const friend = shown[slot];
+          const gone = leaving?.friends[slot];
+          if (!friend && !gone) return null;
+          return (
+            <View
+              key={`${group}-${slot}`}
+              style={[styles.cell, { flexBasis: `${100 / columns}%` }]}
+            >
+              <View style={{ width: artWidth }}>
+                <View style={[styles.cellMat, { width: artWidth }]}>
+                  <HaloMat />
+                </View>
+                {gone && <Melting key={`${leaving.n}-${gone.id}`} friend={gone} width={artWidth} />}
+                {friend ? (
+                  <Animated.View
+                    key={`${page}-${friend.id}`}
+                    style={!reduced && leaving && mist.gather}
+                  >
+                    <FriendArt
+                      friend={friend}
+                      width={artWidth}
+                      delay={leaving ? MIST_SECONDS + 0.4 + slot * 0.08 : 0.2 + slot * 0.1}
+                      mat={false}
+                    />
+                    <View style={{ width: artWidth, aspectRatio: 10 }} />
+                  </Animated.View>
+                ) : (
+                  <View style={{ width: artWidth, aspectRatio: 3 / 4 + 0.1 }} />
+                )}
+              </View>
+              {friend && (
+                <Animated.View
+                  key={`name-${page}-${friend.id}`}
+                  style={[styles.cellText, !reduced && leaving && mist.gather]}
+                >
+                  <Link href={{ pathname: '/friend', params: { id: friend.id } }} asChild>
+                    <Pressable
+                      accessibilityRole="link"
+                      accessibilityLabel={`${friend.name}’s page`}
+                    >
+                      <GlowHeading level="3" size="md" style={[styles.light, styles.center]}>
+                        {friend.id === 'moonmoths' ? 'The Moonmoths' : friend.name}
+                      </GlowHeading>
+                    </Pressable>
+                  </Link>
+                  <Text role="caption" style={[styles.light, styles.center]}>
+                    {friend.animal}
+                  </Text>
+                </Animated.View>
+              )}
             </View>
-            {leaving && <Melting key={leaving.n} friend={leaving.friend} />}
-            <Animated.View style={!reduced && leaving && mist.gather}>
-              <FriendArt
-                friend={friend}
-                width={170}
-                delay={leaving ? MIST_SECONDS + 0.4 : 0.2}
-                showOff
-                mat={false}
-              />
-              <View style={styles.matRoom} />
-            </Animated.View>
-          </View>
-          <Animated.View style={[styles.slide, !reduced && leaving && mist.gather]}>
-            <GlowHeading level="3" size="lg" style={[styles.light, styles.center]}>
-              {friend.id === 'moonmoths' ? 'The Moonmoths' : friend.name}
-            </GlowHeading>
-            <Inline gap="2" justify="center" wrap="wrap">
-              <Badge tone="accent" variant="soft">
-                {friend.animal}
-              </Badge>
-              <Badge tone="neutral" variant="soft">
-                {animalKinds[friend.animal]?.kind ?? 'Friend'}
-              </Badge>
-            </Inline>
-            <Points friend={friend} />
-          </Animated.View>
-        </Animated.View>
+          );
+        })}
       </View>
 
       <Inline gap="3" justify="center" align="center">
@@ -251,55 +292,37 @@ function OtherFriends() {
           tone="accent"
           variant="soft"
           size="lg"
-          onPress={() => step(-1)}
-          accessibilityLabel="Last friend"
+          onPress={() => turnTo(page - 1)}
+          accessibilityLabel="Last page of friends"
+          disabled={pages < 2}
         >
           ←
         </Button>
-        <Text role="caption" style={styles.light}>
-          {`${(at % group.length) + 1} of ${group.length}`}
-        </Text>
+        <View style={styles.dots} accessibilityLabel={`Page ${page + 1} of ${pages}`}>
+          {Array.from({ length: pages }, (_, i) => (
+            <Pressable
+              key={i}
+              accessibilityRole="button"
+              accessibilityLabel={`Friends page ${i + 1}`}
+              onPress={() => turnTo(i)}
+              style={[styles.dot, i === page && styles.dotOn]}
+            />
+          ))}
+        </View>
         <Button
           tone="accent"
           variant="soft"
           size="lg"
-          onPress={() => step(1)}
-          accessibilityLabel="Next friend"
+          onPress={() => turnTo(page + 1)}
+          accessibilityLabel="Next page of friends"
+          disabled={pages < 2}
         >
           →
         </Button>
       </Inline>
-      <Inline justify="center">
-        <Link href={{ pathname: '/friend', params: { id: friend.id } }} asChild>
-          <Button tone="accent" variant="soft" size="sm">
-            {`📖 ${friend.name}’s page and stories`}
-          </Button>
-        </Link>
-      </Inline>
-    </View>
-  );
-}
-
-/** Four little things to know about a friend. */
-function Points({ friend }: { readonly friend: CrewFriend }) {
-  const points = [
-    ['🏡', friend.home],
-    ['💛', friend.about],
-    ['✨', friend.skill],
-    ['💡', friend.fact],
-  ] as const;
-  return (
-    <View style={styles.points}>
-      {points.map(([icon, text]) => (
-        <View key={icon} style={styles.point}>
-          <Text role="body" style={styles.icon}>
-            {icon}
-          </Text>
-          <Text role="bodySm" style={[styles.light, styles.pointText]}>
-            {text}
-          </Text>
-        </View>
-      ))}
+      <Text role="caption" style={[styles.light, styles.center]}>
+        Tap a friend to say hi, or their name to visit their page.
+      </Text>
     </View>
   );
 }
@@ -327,48 +350,26 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 8,
   },
-  stage: { alignItems: 'center', paddingVertical: 12 },
-  slide: { alignItems: 'center', gap: 12, width: '100%', maxWidth: 440 },
-  halo: {
-    width: 250,
-    height: 270,
-    alignItems: 'center',
-    justifyContent: 'flex-end',
-    paddingBottom: 30,
-    borderRadius: 125,
-    // A soft beam of warm light behind the friend.
-    backgroundColor: 'rgba(255, 224, 150, 0.07)',
-    boxShadow:
-      '0 0 70px 26px rgba(255, 214, 130, 0.28), inset 0 0 50px 10px rgba(255, 232, 170, 0.22)',
-  },
-  // The placemat and the melting friend sit exactly where the friend stands.
-  matSpot: { position: 'absolute', bottom: 30, width: 170, height: 60 },
-  melting: { position: 'absolute', bottom: 30 + 170 / 10, width: 170, aspectRatio: 3 / 4 },
-  matRoom: { width: 170, aspectRatio: 10 },
-  meltWipe: { width: 170, overflow: 'hidden' },
-  meltPicture: { width: 170, aspectRatio: 3 / 4 },
-  mist: { position: 'absolute', bottom: -10, left: -10, right: -10, height: 46 },
+  melting: { position: 'absolute', aspectRatio: 3 / 4 },
+  meltWipe: { width: '100%', overflow: 'hidden' },
+  mist: { position: 'absolute', bottom: '-6%', left: '-6%', right: '-6%' },
   wisp: {
     position: 'absolute',
     borderRadius: 999,
     backgroundColor: 'rgba(235, 248, 255, 0.85)',
     filter: 'blur(8px)',
   },
-  wispLeft: { left: 0, bottom: 4, width: 90, height: 32 },
-  wispMiddle: { left: 50, bottom: 10, width: 100, height: 40 },
-  wispRight: { right: 0, bottom: 2, width: 90, height: 30 },
-  points: { gap: 8, alignSelf: 'stretch', paddingHorizontal: 4 },
-  point: {
-    flexDirection: 'row',
-    gap: 10,
-    alignItems: 'flex-start',
-    backgroundColor: 'rgba(255, 255, 255, 0.07)',
-    borderRadius: 14,
-    paddingVertical: 8,
-    paddingHorizontal: 12,
-  },
-  icon: { width: 24 },
-  pointText: { flex: 1 },
+  wispLeft: { left: 0, bottom: '8%', width: '53%', height: '70%' },
+  wispMiddle: { left: '28%', bottom: '22%', width: '50%', height: '86%' },
+  wispRight: { right: 0, bottom: '4%', width: '53%', height: '66%' },
+  grid: { flexDirection: 'row', flexWrap: 'wrap', rowGap: 18, paddingVertical: 8 },
+  cell: { alignItems: 'center', gap: 4 },
+  // The placemat stays put under each spot while friends come and go.
+  cellMat: { position: 'absolute', bottom: 0 },
+  cellText: { alignItems: 'center', gap: 2 },
+  dots: { flexDirection: 'row', gap: 8, alignItems: 'center' },
+  dot: { width: 12, height: 12, borderRadius: 6, backgroundColor: 'rgba(255, 246, 227, 0.35)' },
+  dotOn: { width: 26, backgroundColor: brand.honey },
   light: { color: brand.moonlight },
   center: { textAlign: 'center' },
 });

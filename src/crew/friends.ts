@@ -553,6 +553,39 @@ export const crewStoryId = 'how-the-lullumi-friends-found-each-other';
 /** The four main friends, shown big at the top of the crew page (Vanessa, 12-18 and 12-23). */
 export const mainIds = ['lumi', 'luna', 'dream', 'nova'] as const;
 
+/**
+ * Everyone in the order kids meet them in the stories (Vanessa's crew list,
+ * 12-25): the ten starters, then the friends met later.
+ */
+export const meetOrder = [
+  'lumi',
+  'luna',
+  'lulu',
+  'moonmoths',
+  'dream',
+  'nova',
+  'barnaby',
+  'cheddar',
+  'mochi',
+  'bramble',
+  'hazel',
+  'mimi',
+  'maple',
+  'braille',
+  'merlin',
+  'rory',
+  'gumdrop',
+  'pip',
+  'homer',
+  'hypa',
+  'nori',
+  'tiny',
+  'fizz',
+  'opal',
+  'stretch',
+  'rascal',
+] as const;
+
 /** Where the other friends are met on the crew page. */
 export type CrewPlace = 'air' | 'water' | 'land';
 
@@ -592,11 +625,13 @@ export const animalKinds: Readonly<Record<string, { place: CrewPlace; kind: stri
   Unicorn: { place: 'land', kind: 'Magical' },
 };
 
-/** The friends besides the main four who live in `place`, in the crew's order. */
-export function friendsIn(place: CrewPlace): readonly CrewFriend[] {
-  return crew.filter(
-    (friend) =>
-      !(mainIds as readonly string[]).includes(friend.id) &&
-      animalKinds[friend.animal]?.place === place,
-  );
+/**
+ * The friends besides the main four, in the order kids meet them; only those
+ * who live in `place`, if given.
+ */
+export function friendsIn(place?: CrewPlace): readonly CrewFriend[] {
+  return meetOrder
+    .filter((id) => !(mainIds as readonly string[]).includes(id))
+    .map((id) => byId.get(id)!)
+    .filter((friend) => !place || animalKinds[friend.animal]?.place === place);
 }

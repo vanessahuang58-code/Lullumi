@@ -1,7 +1,6 @@
 import { beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { fireEvent, render, screen } from '@testing-library/react';
 
-import { friendsIn } from '@/crew/friends';
 import { ThemeRoot } from '@/theme/ThemeRoot';
 
 import { Crew } from './Crew';
@@ -31,22 +30,21 @@ function show(page: React.ReactNode, params: typeof mockParams = {}) {
 }
 
 describe('Crew', () => {
-  it('shows the four main friends, then one other friend at a time', () => {
+  it('shows the four main friends, then everyone else six to a page', () => {
     show(<Crew />);
     for (const name of ['Lumi', 'Luna', 'Dream', 'Nova']) {
       expect(screen.getByRole('button', { name: `Tap ${name} to say hi` })).toBeTruthy();
     }
-    // Up in the air comes first: the Moonmoths, then Merlin the eagle.
-    expect(screen.getByText('The Moonmoths')).toBeTruthy();
-    expect(screen.getByText(`1 of ${friendsIn('air').length}`)).toBeTruthy();
-    fireEvent.click(screen.getByRole('button', { name: 'Next friend' }));
-    expect(screen.getByText('Merlin')).toBeTruthy();
-    expect(screen.getByText(/spot a ladybug/)).toBeTruthy();
-    fireEvent.click(screen.getByRole('button', { name: 'Last friend' }));
-    fireEvent.click(screen.getByRole('button', { name: 'Last friend' }));
-    expect(
-      screen.getByText(`${friendsIn('air').length} of ${friendsIn('air').length}`),
-    ).toBeTruthy();
+    // In the order kids meet them: the other starters come first.
+    const page = () => screen.getAllByRole('link', { name: /’s page$/ }).map((l) => l.textContent);
+    expect(page()).toEqual(['Lulu', 'The Moonmoths', 'Barnaby', 'Cheddar', 'Mochi', 'Bramble']);
+    fireEvent.click(screen.getByRole('button', { name: 'Next page of friends' }));
+    expect(page()).toEqual(['Hazel', 'Mimi', 'Maple', 'Braille', 'Merlin', 'Rory']);
+    fireEvent.click(screen.getByRole('button', { name: 'Friends page 4' }));
+    expect(page()).toEqual(['Fizz', 'Opal', 'Stretch', 'Rascal']);
+    // The last page wraps round to the first.
+    fireEvent.click(screen.getByRole('button', { name: 'Next page of friends' }));
+    expect(page()[0]).toBe('Lulu');
   });
 
   it('shows the friends in the water and on the ground', () => {

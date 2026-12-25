@@ -9,6 +9,7 @@ import {
   findFriend,
   friendsIn,
   mainIds,
+  meetOrder,
   starterIds,
 } from './friends';
 import { animalMoves } from './moves';
@@ -56,6 +57,13 @@ describe('where the friends live', () => {
     const others = [...friendsIn('air'), ...friendsIn('water'), ...friendsIn('land')];
     expect(others).toHaveLength(crew.length - mainIds.length);
     expect(new Set(others.map((friend) => friend.id)).size).toBe(others.length);
+  });
+
+  it('meets everyone once, in story order', () => {
+    expect([...meetOrder].sort()).toEqual(crew.map((friend) => friend.id).sort());
+    expect(friendsIn().map((friend) => friend.id)).toEqual(
+      meetOrder.filter((id) => !(mainIds as readonly string[]).includes(id)),
+    );
   });
 });
 
