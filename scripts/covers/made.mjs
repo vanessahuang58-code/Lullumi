@@ -7,7 +7,8 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { cover } from './compose.mjs';
-import { importName, openPainter } from './paint.mjs';
+import { importName } from './list.mjs';
+import { openPainter } from './paint.mjs';
 import { kid, pal } from './shorthands.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '../..');
