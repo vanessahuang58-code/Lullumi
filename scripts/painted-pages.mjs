@@ -1,0 +1,38 @@
+// Lists every painted book's pages, from the pictures in assets/books/<story id>/,
+// in src/reader/paintedPages.ts. Never edit that file by hand. To give a book
+// painted pages: save one square 1200px WebP per page as
+// assets/books/<story id>/page-01.webp onward, delete its drawn cover from
+// assets/covers/ and src/stories/coverArt.ts, then run
+//   node scripts/painted-pages.mjs && yarn prettier --write src/reader/paintedPages.ts
+import { readdirSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+import { importName } from './covers/paint.mjs';
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const books = readdirSync(join(root, 'assets/books')).sort();
+const pages = books.flatMap((id) =>
+  readdirSync(join(root, 'assets/books', id))
+    .sort()
+    .map((file) => {
+      const page = file.replace('.webp', '');
+      return { id, name: importName(`${id}-${page}`), path: `@/assets/books/${id}/${file}` };
+    }),
+);
+
+const lines = [
+  '// Made by scripts/painted-pages.mjs; do not edit.',
+  ...pages.map(({ name, path }) => `import ${name} from '${path}';`),
+  '',
+  "/** Each painted book's pictures in page order, by story id; the first is its cover. */",
+  'export const paintedPages: ReadonlyMap<string, readonly number[]> = new Map([',
+  ...books.map((id) => {
+    const names = pages.filter((page) => page.id === id).map((page) => page.name);
+    return `  ['${id}', [${names.join(', ')}]],`;
+  }),
+  ']);',
+  '',
+];
+writeFileSync(join(root, 'src/reader/paintedPages.ts'), lines.join('\n'));
+console.log(`${books.length} painted books listed`);

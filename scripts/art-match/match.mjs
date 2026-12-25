@@ -53,7 +53,7 @@ export const weights = {
 };
 
 /** Books already painted in their own reference style: they keep it. */
-// Keep in step with the painted books in src/reader/books.ts (plus books painted but not yet in the app).
+// Books painted in the style matched to them (the rest of src/reader/paintedPages.ts) aren't listed.
 const painted = new Set([
   'night-the-stars-fell-down',
   'collected-clouds',
