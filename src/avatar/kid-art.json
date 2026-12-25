@@ -1,0 +1,1243 @@
+{
+  "kids": {
+    "girl": {
+      "neck": [207.5, 205],
+      "scale": 1,
+      "head": [0, 0],
+      "shoeColor": "#7A5AA8",
+      "hair": [
+        {
+          "name": "Long waves",
+          "sheet": "girl/hair-long-waves",
+          "hat": "girl/hair-long-waves-hat"
+        },
+        {
+          "name": "Wavy bob",
+          "sheet": "girl/hair-wavy-bob",
+          "hat": "girl/hair-wavy-bob-hat"
+        },
+        {
+          "name": "Bun and curls",
+          "sheet": "girl/hair-bun-and-curls",
+          "hat": "girl/hair-bun-and-curls-hat"
+        },
+        {
+          "name": "Top bun",
+          "sheet": "girl/hair-top-bun",
+          "hat": "girl/hair-top-bun-hat"
+        },
+        {
+          "name": "Half up",
+          "sheet": "girl/hair-half-up",
+          "hat": "girl/hair-half-up-hat"
+        },
+        {
+          "name": "Space buns",
+          "sheet": "girl/hair-space-buns",
+          "hat": "girl/hair-space-buns-hat"
+        },
+        {
+          "name": "Bob and bun",
+          "sheet": "girl/hair-bob-and-bun",
+          "hat": "girl/hair-bob-and-bun-hat"
+        },
+        {
+          "name": "Tucked back",
+          "sheet": "girl/hair-tucked-back",
+          "hat": "girl/hair-tucked-back-hat"
+        },
+        {
+          "name": "Long and straight",
+          "sheet": "girl/hair-long-and-straight",
+          "hat": "girl/hair-long-and-straight-hat"
+        },
+        {
+          "name": "Long pigtails",
+          "sheet": "girl/hair-long-pigtails",
+          "hat": "girl/hair-long-pigtails-hat"
+        },
+        {
+          "name": "Curly puffs",
+          "sheet": "girl/hair-curly-puffs",
+          "hat": "girl/hair-curly-puffs-hat"
+        },
+        {
+          "name": "Flowing",
+          "sheet": "girl/hair-flowing",
+          "hat": "girl/hair-flowing-hat"
+        },
+        {
+          "name": "Ringlets",
+          "sheet": "girl/hair-ringlets",
+          "hat": "girl/hair-ringlets-hat"
+        },
+        {
+          "name": "Soft layers",
+          "sheet": "girl/hair-soft-layers",
+          "hat": "girl/hair-soft-layers-hat"
+        }
+      ],
+      "face": "girl/face",
+      "body": "girl/body",
+      "hands": "girl/hands",
+      "shoes": "girl/shoes",
+      "outfits": [
+        {
+          "name": "Star blouse",
+          "top": "#FBE9D2",
+          "bottom": "#4B57A5",
+          "bare": true,
+          "sheet": "girl/outfit-star-blouse",
+          "up": "girl/outfit-star-blouse-up"
+        },
+        {
+          "name": "Star dress",
+          "top": "#8FA6E8",
+          "bottom": "#8FA6E8",
+          "bare": true,
+          "sheet": "girl/outfit-star-dress",
+          "up": "girl/outfit-star-dress-up"
+        },
+        {
+          "name": "Star sweater",
+          "top": "#F3B8C4",
+          "bottom": "#5B62AE",
+          "bare": false,
+          "sheet": "girl/outfit-star-sweater",
+          "up": "girl/outfit-star-sweater-up"
+        },
+        {
+          "name": "Star jacket",
+          "top": "#6F8FCB",
+          "bottom": "#8A6BB0",
+          "bare": false,
+          "sheet": "girl/outfit-star-jacket",
+          "up": "girl/outfit-star-jacket-up"
+        },
+        {
+          "name": "Overalls",
+          "top": "#F6C9A6",
+          "bottom": "#6F8FCB",
+          "bare": true,
+          "sheet": "girl/outfit-overalls",
+          "up": "girl/outfit-overalls-up"
+        },
+        {
+          "name": "Layered tee",
+          "top": "#F4C95A",
+          "bottom": "#5A4E8C",
+          "bare": false,
+          "sheet": "girl/outfit-layered-tee",
+          "up": "girl/outfit-layered-tee-up"
+        },
+        {
+          "name": "Zip hoodie",
+          "top": "#9C8ADF",
+          "bottom": "#4B57A5",
+          "bare": false,
+          "sheet": "girl/outfit-zip-hoodie",
+          "up": "girl/outfit-zip-hoodie-up"
+        },
+        {
+          "name": "Pinafore",
+          "top": "#FBE9D2",
+          "bottom": "#C4627F",
+          "bare": false,
+          "sheet": "girl/outfit-pinafore",
+          "up": "girl/outfit-pinafore-up"
+        },
+        {
+          "name": "Rose princess dress",
+          "top": "#F7B6CC",
+          "bottom": "#F7B6CC",
+          "bare": true,
+          "sheet": "girl/outfit-rose-princess-dress",
+          "up": "girl/outfit-rose-princess-dress-up"
+        },
+        {
+          "name": "Sailor top",
+          "top": "#FFF6EA",
+          "bottom": "#4F69B8",
+          "bare": false,
+          "sheet": "girl/outfit-sailor-top",
+          "up": "girl/outfit-sailor-top-up"
+        },
+        {
+          "name": "Ruffle top",
+          "top": "#F6AFC6",
+          "bottom": "#7A8CCB",
+          "bare": false,
+          "sheet": "girl/outfit-ruffle-top",
+          "up": "girl/outfit-ruffle-top-up"
+        },
+        {
+          "name": "Dragonfly kimono",
+          "top": "#BFDDF0",
+          "bottom": "#5B6FB5",
+          "bare": false,
+          "sheet": "girl/outfit-dragonfly-kimono",
+          "up": "girl/outfit-dragonfly-kimono-up"
+        },
+        {
+          "name": "Sunny gem top",
+          "top": "#F9D262",
+          "bottom": "#5B8F6B",
+          "bare": false,
+          "sheet": "girl/outfit-sunny-gem-top",
+          "up": "girl/outfit-sunny-gem-top-up"
+        },
+        {
+          "name": "Cozy hoodie",
+          "top": "#C9B3F0",
+          "bottom": "#5A5488",
+          "bare": false,
+          "sheet": "girl/outfit-cozy-hoodie",
+          "up": "girl/outfit-cozy-hoodie-up"
+        }
+      ]
+    },
+    "boy": {
+      "neck": [174, 262],
+      "scale": 1.27,
+      "head": [-29, 59],
+      "shoeColor": "#D9604F",
+      "hair": [
+        {
+          "name": "Messy",
+          "sheet": "boy/hair-messy",
+          "hat": "boy/hair-messy-hat"
+        },
+        {
+          "name": "Middle part",
+          "sheet": "boy/hair-middle-part",
+          "hat": "boy/hair-middle-part-hat"
+        },
+        {
+          "name": "Soft fringe",
+          "sheet": "boy/hair-soft-fringe",
+          "hat": "boy/hair-soft-fringe-hat"
+        },
+        {
+          "name": "Top knot",
+          "sheet": "boy/hair-top-knot",
+          "hat": "boy/hair-top-knot-hat"
+        },
+        {
+          "name": "Swept back",
+          "sheet": "boy/hair-swept-back",
+          "hat": "boy/hair-swept-back-hat"
+        },
+        {
+          "name": "Loose waves",
+          "sheet": "boy/hair-loose-waves",
+          "hat": "boy/hair-loose-waves-hat"
+        },
+        {
+          "name": "Choppy layers",
+          "sheet": "boy/hair-choppy-layers",
+          "hat": "boy/hair-choppy-layers-hat"
+        },
+        {
+          "name": "Big spikes",
+          "sheet": "boy/hair-big-spikes",
+          "hat": "boy/hair-big-spikes-hat"
+        },
+        {
+          "name": "Short and soft",
+          "sheet": "boy/hair-short-and-soft",
+          "hat": "boy/hair-short-and-soft-hat"
+        }
+      ],
+      "face": "boy/face",
+      "body": "boy/body",
+      "hands": "boy/hands",
+      "shoes": "boy/shoes",
+      "outfits": [
+        {
+          "name": "Star hoodie",
+          "top": "#4F5DB0",
+          "bottom": "#59506E",
+          "bare": false,
+          "sheet": "boy/outfit-star-hoodie",
+          "up": "boy/outfit-star-hoodie-up"
+        },
+        {
+          "name": "Patch jacket",
+          "top": "#5A8F7B",
+          "bottom": "#4A4660",
+          "bare": false,
+          "sheet": "boy/outfit-patch-jacket",
+          "up": "boy/outfit-patch-jacket-up"
+        },
+        {
+          "name": "Pocket hoodie",
+          "top": "#E58A62",
+          "bottom": "#4B5590",
+          "bare": false,
+          "sheet": "boy/outfit-pocket-hoodie",
+          "up": "boy/outfit-pocket-hoodie-up"
+        },
+        {
+          "name": "Open jacket",
+          "top": "#C4574F",
+          "bottom": "#4A5488",
+          "bare": false,
+          "sheet": "boy/outfit-open-jacket",
+          "up": "boy/outfit-open-jacket-up"
+        },
+        {
+          "name": "Star sweater",
+          "top": "#F0B45C",
+          "bottom": "#4F5A94",
+          "bare": false,
+          "sheet": "boy/outfit-star-sweater",
+          "up": "boy/outfit-star-sweater-up"
+        },
+        {
+          "name": "Zip hoodie",
+          "top": "#6FA3B8",
+          "bottom": "#574E72",
+          "bare": false,
+          "sheet": "boy/outfit-zip-hoodie",
+          "up": "boy/outfit-zip-hoodie-up"
+        },
+        {
+          "name": "Button jacket",
+          "top": "#6F8FCB",
+          "bottom": "#5B4E68",
+          "bare": false,
+          "sheet": "boy/outfit-button-jacket",
+          "up": "boy/outfit-button-jacket-up"
+        },
+        {
+          "name": "Star tee",
+          "top": "#FFF8EC",
+          "bottom": "#4F69B8",
+          "bare": true,
+          "sheet": "boy/outfit-star-tee",
+          "up": "boy/outfit-star-tee-up"
+        },
+        {
+          "name": "Explorer outfit",
+          "top": "#6E9B62",
+          "bottom": "#A98B5E",
+          "bare": false,
+          "sheet": "boy/outfit-explorer-outfit",
+          "up": "boy/outfit-explorer-outfit-up"
+        },
+        {
+          "name": "Cozy hoodie",
+          "top": "#7F9BD6",
+          "bottom": "#4F4A70",
+          "bare": false,
+          "sheet": "boy/outfit-cozy-hoodie",
+          "up": "boy/outfit-cozy-hoodie-up"
+        }
+      ]
+    }
+  },
+  "things": {
+    "Star cap": {
+      "on": "head",
+      "sheet": "things/star-cap",
+      "layers": ["over"],
+      "hat": true
+    },
+    "Star beanie": {
+      "on": "head",
+      "sheet": "things/star-beanie",
+      "layers": ["over"],
+      "hat": true
+    },
+    "Gold crown": {
+      "on": "head",
+      "sheet": "things/gold-crown",
+      "layers": ["behind", "over"]
+    },
+    "Sparkly tiara": {
+      "on": "head",
+      "sheet": "things/sparkly-tiara",
+      "layers": ["over"]
+    },
+    "Flower crown": {
+      "on": "head",
+      "sheet": "things/flower-crown",
+      "layers": ["over"]
+    },
+    "Bunny ears": {
+      "on": "head",
+      "sheet": "things/bunny-ears",
+      "layers": ["over"]
+    },
+    "Kitty ears": {
+      "on": "head",
+      "sheet": "things/kitty-ears",
+      "layers": ["over"]
+    },
+    "Headphones": {
+      "on": "head",
+      "sheet": "things/headphones",
+      "layers": ["over"]
+    },
+    "Star clip": {
+      "on": "head",
+      "sheet": "things/star-clip",
+      "layers": ["over"]
+    },
+    "Bow": {
+      "on": "head",
+      "sheet": "things/bow",
+      "layers": ["over"]
+    },
+    "Heart clip": {
+      "on": "head",
+      "sheet": "things/heart-clip",
+      "layers": ["over"]
+    },
+    "Butterfly clip": {
+      "on": "head",
+      "sheet": "things/butterfly-clip",
+      "layers": ["over"]
+    },
+    "Little ribbons": {
+      "on": "head",
+      "sheet": "things/little-ribbons",
+      "layers": ["over"]
+    },
+    "Flower clip": {
+      "on": "head",
+      "sheet": "things/flower-clip",
+      "layers": ["over"]
+    },
+    "Pink flowers": {
+      "on": "head",
+      "sheet": "things/pink-flowers",
+      "layers": ["over"]
+    },
+    "Rose headband": {
+      "on": "head",
+      "sheet": "things/rose-headband",
+      "layers": ["over"]
+    },
+    "Gold feathers": {
+      "on": "head",
+      "sheet": "things/gold-feathers",
+      "layers": ["over"]
+    },
+    "Sun hat": {
+      "on": "head",
+      "sheet": "things/sun-hat",
+      "layers": ["behind", "over"],
+      "hat": true
+    },
+    "Ribbon hat": {
+      "on": "head",
+      "sheet": "things/ribbon-hat",
+      "layers": ["behind", "over"],
+      "hat": true
+    },
+    "Frilly bonnet": {
+      "on": "head",
+      "sheet": "things/frilly-bonnet",
+      "layers": ["over"],
+      "hat": true
+    },
+    "Soft cap": {
+      "on": "head",
+      "sheet": "things/soft-cap",
+      "layers": ["over"],
+      "hat": true
+    },
+    "Straw hat": {
+      "on": "head",
+      "sheet": "things/straw-hat",
+      "layers": ["behind", "over"],
+      "hat": true
+    },
+    "Top hat": {
+      "on": "head",
+      "sheet": "things/top-hat",
+      "layers": ["behind", "over"],
+      "hat": true
+    },
+    "Puffy cap": {
+      "on": "head",
+      "sheet": "things/puffy-cap",
+      "layers": ["over"],
+      "hat": true
+    },
+    "Sporty headband": {
+      "on": "head",
+      "sheet": "things/sporty-headband",
+      "layers": ["over"]
+    },
+    "Glasses": {
+      "on": "head",
+      "sheet": "things/glasses",
+      "layers": ["under", "over"]
+    },
+    "Heart sunglasses": {
+      "on": "head",
+      "sheet": "things/heart-sunglasses",
+      "layers": ["under", "over"]
+    },
+    "Square sunglasses": {
+      "on": "head",
+      "sheet": "things/square-sunglasses",
+      "layers": ["under", "over"]
+    },
+    "Round sunglasses": {
+      "on": "head",
+      "sheet": "things/round-sunglasses",
+      "layers": ["under", "over"]
+    },
+    "Monocle": {
+      "on": "head",
+      "sheet": "things/monocle",
+      "layers": ["over"]
+    },
+    "Star earrings": {
+      "on": "head",
+      "sheet": "things/star-earrings",
+      "layers": ["over"]
+    },
+    "Hoop earrings": {
+      "on": "head",
+      "sheet": "things/hoop-earrings",
+      "layers": ["over"]
+    },
+    "Flower earrings": {
+      "on": "head",
+      "sheet": "things/flower-earrings",
+      "layers": ["over"]
+    },
+    "Electric hair": {
+      "on": "head",
+      "sheet": "things/electric-hair",
+      "layers": ["pulseA", "pulseB"]
+    },
+    "Gold stars": {
+      "on": "head",
+      "sheet": "things/gold-stars",
+      "layers": ["pulseA", "pulseB"]
+    },
+    "Star necklace": {
+      "on": "neck",
+      "sheet": "things/star-necklace",
+      "layers": ["front"]
+    },
+    "Bow tie": {
+      "on": "neck",
+      "sheet": "things/bow-tie",
+      "layers": ["front"]
+    },
+    "Pearl necklace": {
+      "on": "neck",
+      "sheet": "things/pearl-necklace",
+      "layers": ["front"]
+    },
+    "Gold chain": {
+      "on": "neck",
+      "sheet": "things/gold-chain",
+      "layers": ["front"]
+    },
+    "Scarf": {
+      "on": "neck",
+      "sheet": "things/scarf",
+      "layers": ["front"]
+    },
+    "Red scarf": {
+      "on": "neck",
+      "sheet": "things/red-scarf",
+      "layers": ["front"]
+    },
+    "Big bow": {
+      "on": "neck",
+      "sheet": "things/big-bow",
+      "layers": ["front"]
+    },
+    "Star cape": {
+      "on": "neck",
+      "sheet": "things/star-cape",
+      "layers": ["behind", "front"]
+    },
+    "Little wings": {
+      "on": "neck",
+      "sheet": "things/little-wings",
+      "layers": ["back"]
+    },
+    "Backpack": {
+      "on": "neck",
+      "sheet": "things/backpack",
+      "layers": ["behind", "front"]
+    },
+    "Little purse": {
+      "on": "hand",
+      "sheet": "things/little-purse",
+      "layers": ["skin", "over", "alone"]
+    },
+    "Suitcase": {
+      "on": "hand",
+      "sheet": "things/suitcase",
+      "layers": ["skin", "over", "alone"]
+    },
+    "Bubble tea": {
+      "on": "hand",
+      "sheet": "things/bubble-tea",
+      "layers": ["skin", "over", "alone"],
+      "up": true
+    },
+    "Ice cream": {
+      "on": "hand",
+      "sheet": "things/ice-cream",
+      "layers": ["skin", "over", "alone"],
+      "up": true
+    },
+    "Magic wand": {
+      "on": "hand",
+      "sheet": "things/magic-wand",
+      "layers": ["skin", "over", "alone"],
+      "up": true
+    },
+    "Handheld game": {
+      "on": "hand",
+      "sheet": "things/handheld-game",
+      "layers": ["skin", "over", "alone"],
+      "up": true
+    }
+  },
+  "smiles": [
+    "Sweet",
+    "Happy",
+    "Big grin",
+    "Cheeky",
+    "Surprised",
+    "Shy",
+    "Amazed",
+    "Big and toothy",
+    "Brave"
+  ],
+  "thumb": [100, 82],
+  "sheets": {
+    "girl/hair-long-waves": {
+      "box": [41.0, -21.0, 309.0, 371.0],
+      "count": 4
+    },
+    "girl/hair-long-waves-hat": {
+      "box": [41.0, 28.0, 309.0, 322.0],
+      "count": 4
+    },
+    "girl/hair-wavy-bob": {
+      "box": [69.0, -24.0, 263.0, 254.0],
+      "count": 4
+    },
+    "girl/hair-wavy-bob-hat": {
+      "box": [69.0, 27.0, 263.0, 203.0],
+      "count": 4
+    },
+    "girl/hair-bun-and-curls": {
+      "box": [95.0, -65.0, 219.0, 329.0],
+      "count": 4
+    },
+    "girl/hair-bun-and-curls-hat": {
+      "box": [95.0, 28.0, 219.0, 236.0],
+      "count": 4
+    },
+    "girl/hair-top-bun": {
+      "box": [98.0, -77.0, 210.0, 291.0],
+      "count": 4
+    },
+    "girl/hair-top-bun-hat": {
+      "box": [98.0, 28.0, 210.0, 186.0],
+      "count": 4
+    },
+    "girl/hair-half-up": {
+      "box": [41.0, -61.0, 309.0, 411.0],
+      "count": 4
+    },
+    "girl/hair-half-up-hat": {
+      "box": [41.0, 28.0, 309.0, 322.0],
+      "count": 4
+    },
+    "girl/hair-space-buns": {
+      "box": [91.0, -44.0, 220.0, 214.0],
+      "count": 4
+    },
+    "girl/hair-space-buns-hat": {
+      "box": [99.0, 28.0, 206.0, 142.0],
+      "count": 4
+    },
+    "girl/hair-bob-and-bun": {
+      "box": [87.0, -65.0, 231.0, 289.0],
+      "count": 4
+    },
+    "girl/hair-bob-and-bun-hat": {
+      "box": [87.0, 27.0, 231.0, 197.0],
+      "count": 4
+    },
+    "girl/hair-tucked-back": {
+      "box": [41.0, -19.0, 309.0, 369.0],
+      "count": 4
+    },
+    "girl/hair-tucked-back-hat": {
+      "box": [41.0, 28.0, 309.0, 322.0],
+      "count": 4
+    },
+    "girl/hair-long-and-straight": {
+      "box": [75.0, -21.0, 247.0, 397.0],
+      "count": 4
+    },
+    "girl/hair-long-and-straight-hat": {
+      "box": [75.0, 28.0, 247.0, 348.0],
+      "count": 4
+    },
+    "girl/hair-long-pigtails": {
+      "box": [9.0, -18.0, 397.0, 394.0],
+      "count": 4
+    },
+    "girl/hair-long-pigtails-hat": {
+      "box": [9.0, 28.0, 397.0, 348.0],
+      "count": 4
+    },
+    "girl/hair-curly-puffs": {
+      "box": [13.0, -16.0, 385.0, 191.0],
+      "count": 4
+    },
+    "girl/hair-curly-puffs-hat": {
+      "box": [13.0, 17.0, 385.0, 158.0],
+      "count": 4
+    },
+    "girl/hair-flowing": {
+      "box": [-5.0, -22.0, 385.0, 446.0],
+      "count": 4
+    },
+    "girl/hair-flowing-hat": {
+      "box": [-5.0, 27.0, 385.0, 397.0],
+      "count": 4
+    },
+    "girl/hair-ringlets": {
+      "box": [73.0, -21.0, 261.0, 350.0],
+      "count": 4
+    },
+    "girl/hair-ringlets-hat": {
+      "box": [73.0, 28.0, 261.0, 301.0],
+      "count": 4
+    },
+    "girl/hair-soft-layers": {
+      "box": [49.0, -22.0, 297.0, 288.0],
+      "count": 4
+    },
+    "girl/hair-soft-layers-hat": {
+      "box": [49.0, 27.0, 297.0, 239.0],
+      "count": 4
+    },
+    "girl/face": {
+      "box": [108.0, 16.0, 190.0, 178.0],
+      "count": 8
+    },
+    "girl/body": {
+      "box": [166.0, 168.0, 84.0, 323.0],
+      "count": 3
+    },
+    "girl/hands": {
+      "box": [132.0, 297.0, 152.0, 52.0],
+      "count": 4
+    },
+    "girl/shoes": {
+      "box": [158.0, 467.0, 99.0, 41.0],
+      "count": 2
+    },
+    "girl/outfit-star-blouse": {
+      "box": [138.0, 199.0, 139.0, 153.0],
+      "count": 4
+    },
+    "girl/outfit-star-blouse-up": {
+      "box": [137.0, 199.0, 140.0, 153.0],
+      "count": 4
+    },
+    "girl/outfit-star-dress": {
+      "box": [138.0, 200.0, 139.0, 161.0],
+      "count": 4
+    },
+    "girl/outfit-star-dress-up": {
+      "box": [140.0, 200.0, 137.0, 161.0],
+      "count": 4
+    },
+    "girl/outfit-star-sweater": {
+      "box": [135.0, 200.0, 146.0, 146.0],
+      "count": 4
+    },
+    "girl/outfit-star-sweater-up": {
+      "box": [134.0, 200.0, 147.0, 146.0],
+      "count": 4
+    },
+    "girl/outfit-star-jacket": {
+      "box": [135.0, 198.0, 146.0, 150.0],
+      "count": 4
+    },
+    "girl/outfit-star-jacket-up": {
+      "box": [136.0, 198.0, 145.0, 150.0],
+      "count": 4
+    },
+    "girl/outfit-overalls": {
+      "box": [138.0, 200.0, 139.0, 154.0],
+      "count": 4
+    },
+    "girl/outfit-overalls-up": {
+      "box": [138.0, 200.0, 139.0, 154.0],
+      "count": 4
+    },
+    "girl/outfit-layered-tee": {
+      "box": [137.0, 200.0, 142.0, 244.0],
+      "count": 4
+    },
+    "girl/outfit-layered-tee-up": {
+      "box": [138.0, 200.0, 141.0, 244.0],
+      "count": 4
+    },
+    "girl/outfit-zip-hoodie": {
+      "box": [135.0, 186.0, 146.0, 258.0],
+      "count": 4
+    },
+    "girl/outfit-zip-hoodie-up": {
+      "box": [134.0, 186.0, 147.0, 258.0],
+      "count": 4
+    },
+    "girl/outfit-pinafore": {
+      "box": [135.0, 199.0, 145.0, 155.0],
+      "count": 4
+    },
+    "girl/outfit-pinafore-up": {
+      "box": [133.0, 199.0, 147.0, 155.0],
+      "count": 4
+    },
+    "girl/outfit-rose-princess-dress": {
+      "box": [128.0, 201.0, 159.0, 224.0],
+      "count": 4
+    },
+    "girl/outfit-rose-princess-dress-up": {
+      "box": [128.0, 201.0, 159.0, 224.0],
+      "count": 4
+    },
+    "girl/outfit-sailor-top": {
+      "box": [135.0, 197.0, 146.0, 153.0],
+      "count": 4
+    },
+    "girl/outfit-sailor-top-up": {
+      "box": [134.0, 197.0, 147.0, 153.0],
+      "count": 4
+    },
+    "girl/outfit-ruffle-top": {
+      "box": [135.0, 200.0, 146.0, 244.0],
+      "count": 4
+    },
+    "girl/outfit-ruffle-top-up": {
+      "box": [133.0, 200.0, 148.0, 244.0],
+      "count": 4
+    },
+    "girl/outfit-dragonfly-kimono": {
+      "box": [129.0, 197.0, 157.0, 173.0],
+      "count": 4
+    },
+    "girl/outfit-dragonfly-kimono-up": {
+      "box": [130.0, 197.0, 156.0, 173.0],
+      "count": 4
+    },
+    "girl/outfit-sunny-gem-top": {
+      "box": [134.0, 197.0, 147.0, 151.0],
+      "count": 4
+    },
+    "girl/outfit-sunny-gem-top-up": {
+      "box": [133.0, 197.0, 148.0, 151.0],
+      "count": 4
+    },
+    "girl/outfit-cozy-hoodie": {
+      "box": [131.0, 186.0, 154.0, 258.0],
+      "count": 4
+    },
+    "girl/outfit-cozy-hoodie-up": {
+      "box": [130.0, 186.0, 155.0, 258.0],
+      "count": 4
+    },
+    "boy/hair-messy": {
+      "box": [32.73, 4.24, 270.3, 268.48],
+      "count": 4
+    },
+    "boy/hair-messy-hat": {
+      "box": [32.73, 87.27, 270.3, 185.45],
+      "count": 4
+    },
+    "boy/hair-middle-part": {
+      "box": [61.82, 32.73, 219.39, 240.0],
+      "count": 4
+    },
+    "boy/hair-middle-part-hat": {
+      "box": [61.82, 84.85, 219.39, 187.88],
+      "count": 4
+    },
+    "boy/hair-soft-fringe": {
+      "box": [61.82, 32.73, 218.18, 240.0],
+      "count": 4
+    },
+    "boy/hair-soft-fringe-hat": {
+      "box": [61.82, 84.85, 218.18, 187.88],
+      "count": 4
+    },
+    "boy/hair-top-knot": {
+      "box": [69.7, -1.82, 209.09, 274.55],
+      "count": 4
+    },
+    "boy/hair-top-knot-hat": {
+      "box": [69.7, 87.27, 209.09, 185.45],
+      "count": 4
+    },
+    "boy/hair-swept-back": {
+      "box": [32.73, 4.24, 246.06, 268.48],
+      "count": 4
+    },
+    "boy/hair-swept-back-hat": {
+      "box": [32.73, 84.85, 246.06, 187.88],
+      "count": 4
+    },
+    "boy/hair-loose-waves": {
+      "box": [44.85, 32.12, 258.18, 252.12],
+      "count": 4
+    },
+    "boy/hair-loose-waves-hat": {
+      "box": [44.85, 84.85, 258.18, 199.39],
+      "count": 4
+    },
+    "boy/hair-choppy-layers": {
+      "box": [35.76, 1.21, 273.33, 295.76],
+      "count": 4
+    },
+    "boy/hair-choppy-layers-hat": {
+      "box": [35.76, 84.85, 273.33, 212.12],
+      "count": 4
+    },
+    "boy/hair-big-spikes": {
+      "box": [-10.91, -44.24, 369.7, 333.33],
+      "count": 4
+    },
+    "boy/hair-big-spikes-hat": {
+      "box": [-10.91, 81.21, 369.7, 207.88],
+      "count": 4
+    },
+    "boy/hair-short-and-soft": {
+      "box": [50.3, 18.79, 242.42, 253.94],
+      "count": 4
+    },
+    "boy/hair-short-and-soft-hat": {
+      "box": [50.3, 84.85, 242.42, 187.88],
+      "count": 4
+    },
+    "boy/face": {
+      "box": [69.09, 67.27, 196.97, 184.85],
+      "count": 8
+    },
+    "boy/body": {
+      "box": [121.21, 215.15, 106.06, 409.09],
+      "count": 3
+    },
+    "boy/hands": {
+      "box": [78.18, 380.0, 191.52, 63.03],
+      "count": 4
+    },
+    "boy/shoes": {
+      "box": [112.12, 573.94, 123.64, 73.33],
+      "count": 2
+    },
+    "boy/outfit-star-hoodie": {
+      "box": [81.21, 238.18, 186.06, 326.06],
+      "count": 4
+    },
+    "boy/outfit-star-hoodie-up": {
+      "box": [81.21, 238.18, 186.06, 326.06],
+      "count": 4
+    },
+    "boy/outfit-patch-jacket": {
+      "box": [81.82, 252.73, 184.24, 311.52],
+      "count": 4
+    },
+    "boy/outfit-patch-jacket-up": {
+      "box": [84.24, 252.73, 181.82, 311.52],
+      "count": 4
+    },
+    "boy/outfit-pocket-hoodie": {
+      "box": [81.21, 238.18, 186.06, 211.52],
+      "count": 4
+    },
+    "boy/outfit-pocket-hoodie-up": {
+      "box": [81.21, 238.18, 186.06, 211.52],
+      "count": 4
+    },
+    "boy/outfit-open-jacket": {
+      "box": [81.82, 247.88, 184.24, 316.36],
+      "count": 4
+    },
+    "boy/outfit-open-jacket-up": {
+      "box": [84.24, 247.88, 181.82, 316.36],
+      "count": 4
+    },
+    "boy/outfit-star-sweater": {
+      "box": [81.82, 255.76, 184.24, 308.48],
+      "count": 4
+    },
+    "boy/outfit-star-sweater-up": {
+      "box": [81.82, 255.76, 184.24, 308.48],
+      "count": 4
+    },
+    "boy/outfit-zip-hoodie": {
+      "box": [81.21, 238.18, 186.06, 326.06],
+      "count": 4
+    },
+    "boy/outfit-zip-hoodie-up": {
+      "box": [81.21, 238.18, 186.06, 326.06],
+      "count": 4
+    },
+    "boy/outfit-button-jacket": {
+      "box": [81.82, 252.73, 184.24, 311.52],
+      "count": 4
+    },
+    "boy/outfit-button-jacket-up": {
+      "box": [84.24, 252.73, 181.82, 311.52],
+      "count": 4
+    },
+    "boy/outfit-star-tee": {
+      "box": [86.06, 255.76, 175.76, 308.48],
+      "count": 4
+    },
+    "boy/outfit-star-tee-up": {
+      "box": [84.24, 255.76, 177.58, 308.48],
+      "count": 4
+    },
+    "boy/outfit-explorer-outfit": {
+      "box": [83.03, 255.76, 183.03, 193.94],
+      "count": 4
+    },
+    "boy/outfit-explorer-outfit-up": {
+      "box": [81.82, 255.76, 184.24, 193.94],
+      "count": 4
+    },
+    "boy/outfit-cozy-hoodie": {
+      "box": [76.97, 238.18, 193.94, 326.06],
+      "count": 4
+    },
+    "boy/outfit-cozy-hoodie-up": {
+      "box": [75.76, 238.18, 195.15, 326.06],
+      "count": 4
+    },
+    "things/star-cap": {
+      "box": [81.0, -44.0, 232.0, 166.0],
+      "count": 1
+    },
+    "things/star-beanie": {
+      "box": [81.0, -80.0, 239.0, 187.0],
+      "count": 1
+    },
+    "things/gold-crown": {
+      "box": [118.0, -48.0, 169.0, 84.0],
+      "count": 2
+    },
+    "things/sparkly-tiara": {
+      "box": [100.0, -30.0, 204.0, 132.0],
+      "count": 1
+    },
+    "things/flower-crown": {
+      "box": [96.0, -7.0, 208.0, 109.0],
+      "count": 1
+    },
+    "things/bunny-ears": {
+      "box": [94.0, -113.0, 210.0, 215.0],
+      "count": 1
+    },
+    "things/kitty-ears": {
+      "box": [89.0, -47.0, 222.0, 149.0],
+      "count": 1
+    },
+    "things/headphones": {
+      "box": [80.0, -42.0, 242.0, 220.0],
+      "count": 1
+    },
+    "things/star-clip": {
+      "box": [103.0, 17.0, 49.0, 47.0],
+      "count": 1
+    },
+    "things/bow": {
+      "box": [90.0, -10.0, 75.0, 74.0],
+      "count": 1
+    },
+    "things/heart-clip": {
+      "box": [104.0, 18.0, 48.0, 46.0],
+      "count": 1
+    },
+    "things/butterfly-clip": {
+      "box": [92.0, 2.0, 65.0, 61.0],
+      "count": 1
+    },
+    "things/little-ribbons": {
+      "box": [87.0, 12.0, 227.0, 72.0],
+      "count": 1
+    },
+    "things/flower-clip": {
+      "box": [101.0, 24.0, 54.0, 52.0],
+      "count": 1
+    },
+    "things/pink-flowers": {
+      "box": [83.0, 63.0, 235.0, 78.0],
+      "count": 1
+    },
+    "things/rose-headband": {
+      "box": [99.0, 3.0, 206.0, 99.0],
+      "count": 1
+    },
+    "things/gold-feathers": {
+      "box": [90.0, 18.0, 54.0, 74.0],
+      "count": 1
+    },
+    "things/sun-hat": {
+      "box": [51.0, -49.0, 305.0, 152.0],
+      "count": 2
+    },
+    "things/ribbon-hat": {
+      "box": [61.0, -49.0, 285.0, 152.0],
+      "count": 2
+    },
+    "things/frilly-bonnet": {
+      "box": [78.0, -46.0, 254.0, 146.0],
+      "count": 1
+    },
+    "things/soft-cap": {
+      "box": [70.0, -68.0, 256.0, 187.0],
+      "count": 1
+    },
+    "things/straw-hat": {
+      "box": [63.0, -45.0, 281.0, 148.0],
+      "count": 2
+    },
+    "things/top-hat": {
+      "box": [77.0, -93.0, 253.0, 196.0],
+      "count": 2
+    },
+    "things/puffy-cap": {
+      "box": [70.0, -68.0, 256.0, 187.0],
+      "count": 1
+    },
+    "things/sporty-headband": {
+      "box": [97.0, 40.0, 207.0, 74.0],
+      "count": 1
+    },
+    "things/glasses": {
+      "box": [117.0, 85.0, 174.0, 91.0],
+      "count": 2
+    },
+    "things/heart-sunglasses": {
+      "box": [117.0, 87.0, 177.0, 92.0],
+      "count": 2
+    },
+    "things/square-sunglasses": {
+      "box": [117.0, 88.0, 177.0, 79.0],
+      "count": 2
+    },
+    "things/round-sunglasses": {
+      "box": [117.0, 86.0, 173.0, 88.0],
+      "count": 2
+    },
+    "things/monocle": {
+      "box": [234.0, 85.0, 57.0, 111.0],
+      "count": 1
+    },
+    "things/star-earrings": {
+      "box": [124.0, 170.0, 21.0, 30.0],
+      "count": 1
+    },
+    "things/hoop-earrings": {
+      "box": [120.0, 171.0, 27.0, 32.0],
+      "count": 1
+    },
+    "things/flower-earrings": {
+      "box": [123.0, 170.0, 22.0, 41.0],
+      "count": 1
+    },
+    "things/electric-hair": {
+      "box": [71.0, -48.0, 250.0, 171.0],
+      "count": 2
+    },
+    "things/gold-stars": {
+      "box": [35.0, -77.0, 341.0, 263.0],
+      "count": 2
+    },
+    "things/star-necklace": {
+      "box": [-16.0, -12.0, 33.0, 47.0],
+      "count": 1
+    },
+    "things/bow-tie": {
+      "box": [-22.0, -6.0, 45.0, 25.0],
+      "count": 1
+    },
+    "things/pearl-necklace": {
+      "box": [-17.0, -14.0, 34.0, 38.0],
+      "count": 1
+    },
+    "things/gold-chain": {
+      "box": [-17.0, -14.0, 34.0, 46.0],
+      "count": 1
+    },
+    "things/scarf": {
+      "box": [-37.0, -28.0, 74.0, 103.0],
+      "count": 1
+    },
+    "things/red-scarf": {
+      "box": [-37.0, -28.0, 74.0, 103.0],
+      "count": 1
+    },
+    "things/big-bow": {
+      "box": [-33.0, -3.0, 66.0, 53.0],
+      "count": 1
+    },
+    "things/star-cape": {
+      "box": [-89.0, -12.0, 179.0, 244.0],
+      "count": 2
+    },
+    "things/little-wings": {
+      "box": [-112.0, -21.0, 225.0, 87.0],
+      "count": 1
+    },
+    "things/backpack": {
+      "box": [-65.0, -5.0, 131.0, 104.0],
+      "count": 2
+    },
+    "things/little-purse": {
+      "box": [-95.0, 93.0, 71.0, 111.0],
+      "count": 3
+    },
+    "things/suitcase": {
+      "box": [-104.0, 93.0, 89.0, 115.0],
+      "count": 3
+    },
+    "things/bubble-tea": {
+      "box": [-51.0, 1.0, 46.0, 89.0],
+      "count": 3
+    },
+    "things/ice-cream": {
+      "box": [-51.0, 4.0, 38.0, 81.0],
+      "count": 3
+    },
+    "things/magic-wand": {
+      "box": [-59.0, 0.0, 52.0, 97.0],
+      "count": 3
+    },
+    "things/handheld-game": {
+      "box": [-52.0, 42.0, 63.0, 41.0],
+      "count": 3
+    },
+    "things/bare-arm": {
+      "box": [-69.0, 84.0, 26.0, 21.0],
+      "count": 2
+    },
+    "things/smiles": {
+      "box": [223.0, 149.0, 39.0, 30.0],
+      "count": 9
+    }
+  }
+}

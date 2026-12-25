@@ -1,7 +1,6 @@
-import kidLayersJson from './kid-layers.json';
+import kidArt from './kid-art.json';
 import petLayersJson from './pet-layers.json';
 import petThings from './pet-things.json';
-import sprites from './sprites.json';
 
 /** The two kids a child can be. Each has its own hairstyles and outfits. */
 export type Kid = 'girl' | 'boy';
@@ -9,41 +8,48 @@ export const kids: readonly Kid[] = ['girl', 'boy'];
 export const kidNames: Readonly<Record<Kid, string>> = { girl: 'Girl', boy: 'Boy' };
 
 type Box = readonly [x: number, y: number, w: number, h: number];
+type Point = readonly [x: number, y: number];
 
 /**
- * Each kid's painted layers: every hairstyle and outfit is cut to fit the same
- * body, so any of them can be swapped in. Boxes say where a sheet's frames sit
- * on the kid; the sheets themselves are in kid-sheets.ts.
+ * Each kid's drawn layers. Every hairstyle and outfit fits the same body, so any
+ * of them can be swapped in. A layer is named by its sheet: `sheetAt` says where
+ * its frames sit, and kid-sheets.ts has its picture. scripts/avatar/kid draws them.
  */
 export interface KidLayers {
-  readonly head: Box;
-  readonly hair: readonly string[];
-  readonly outfit: Box;
-  /** Each outfit's name and the colours it was painted in. */
+  /** The foot of the neck, and the kid's size: things worn on the body are drawn from there. */
+  readonly neck: Point;
+  readonly scale: number;
+  /** How far the head is from the girl's: things worn on the head are drawn on hers. */
+  readonly head: Point;
+  /** Each hairstyle, and the same hair tucked under a hat. */
+  readonly hair: readonly { readonly name: string; readonly sheet: string; readonly hat: string }[];
+  readonly face: string;
+  readonly body: string;
+  readonly hands: string;
+  readonly shoes: string;
+  readonly shoeColor: string;
+  /** Each outfit with its own colours, and the same outfit with an arm bent to hold something `up`. */
   readonly outfits: readonly {
     readonly name: string;
     readonly top: string;
     readonly bottom: string;
+    /** Whether the arms are bare. */
+    readonly bare: boolean;
+    readonly sheet: string;
+    readonly up: string;
   }[];
-  readonly face: Box;
-  readonly body: Box;
-  readonly shoes: Box;
-  readonly shoeColor: string;
-  readonly hands: Box;
-  /** Where each outfit's hand holds a bag, and half the width of the fist. */
-  readonly grips: readonly (readonly [number, number])[];
-  readonly gripSize: number;
 }
-export const kidLayers = kidLayersJson as unknown as Readonly<Record<Kid, KidLayers>>;
+export const kidLayers = kidArt.kids as unknown as Readonly<Record<Kid, KidLayers>>;
+
+/** Where a sheet's frames sit, and how many it has, top to bottom. */
+export interface SheetPlace {
+  readonly box: Box;
+  readonly count: number;
+}
+export const sheetAt = (sheet: string): SheetPlace =>
+  (kidArt.sheets as unknown as Readonly<Record<string, SheetPlace>>)[sheet]!;
 
 export type Garment = 'top' | 'bottom' | 'shoes';
-
-/** The thumbnail sheet: one 128 × 104 painting per name, top to bottom. */
-export const thumbs = sprites.thumbs as {
-  readonly w: number;
-  readonly h: number;
-  readonly items: readonly string[];
-};
 
 export type Named = readonly [name: string, color: string];
 
@@ -78,6 +84,9 @@ export const hairColors: readonly Named[] = [
   ['Golden blonde', '#E0B46A'],
   ['Blonde', '#D8C29A'],
   ['Silver', '#C9C6C2'],
+  ['Snow white', '#F1EEF2'],
+  ['Ice blue', '#A9D3EA'],
+  ['Mint', '#9ADBC4'],
   ['Midnight blue', '#2E3A66'],
   ['Galaxy purple', '#6A4BA0'],
   ['Lavender', '#A88FD6'],
@@ -95,6 +104,7 @@ export const eyeColors: readonly Named[] = [
   ['Teal', '#2F8A8A'],
   ['Blue', '#4F7FC0'],
   ['Sky blue', '#6FA8DC'],
+  ['Icy blue', '#A6DDF2'],
   ['Navy', '#2E3F7A'],
   ['Grey', '#7A7F88'],
   ['Violet', '#8A5AA8'],
@@ -103,7 +113,7 @@ export const eyeColors: readonly Named[] = [
 ];
 
 /** Smiles, in the order of their frames in the smile sheet. */
-export const smiles = ['Sweet', 'Happy', 'Big grin', 'Cheeky', 'Surprised', 'Shy'] as const;
+export const smiles: readonly string[] = kidArt.smiles;
 
 /** How tall the kid stands: its name and its size on the stage. */
 export const heights = [
@@ -220,54 +230,110 @@ export function garmentColor(kid: Kid, outfit: number, garment: Garment, color: 
  * Where an accessory goes. A kid wears one per place: picking another in the
  * same place swaps it. So there is one thing on the head, one on the face.
  */
-export type Place = 'head' | 'face' | 'ears' | 'neck' | 'bag';
+export type Place = 'head' | 'face' | 'ears' | 'neck' | 'back' | 'hand' | 'eyes' | 'magic';
+/** The places, in the order the builder shows them, with what each is called there. */
+export const places: readonly (readonly [Place, string])[] = [
+  ['head', 'On Your Head'],
+  ['face', 'Glasses'],
+  ['hand', 'In Your Hand'],
+  ['neck', 'Around Your Neck'],
+  ['back', 'On Your Back'],
+  ['ears', 'Earrings'],
+  ['magic', 'Magic Sparks'],
+  ['eyes', 'Magic Eyes'],
+];
 
-/**
- * Accessories. `worn` ones are drawn around the kid's own head, front and
- * sometimes back, and the bag around the hand that holds it; `painted` and
- * `drawn` ones are single pictures from the painted and the extras sheet.
- */
+/** How a thing is drawn: see `thing` in scripts/avatar/kid/export.mjs. */
+export interface Thing {
+  /** What its drawing is measured from: the girl's head, or the foot of the neck. */
+  readonly on: 'head' | 'neck' | 'hand';
+  readonly sheet: string;
+  /** What each of its frames is. */
+  readonly layers: readonly string[];
+  /** Whether hair tucks under it. */
+  readonly hat?: true;
+  /** Whether the arm is bent to hold it, rather than hanging down. */
+  readonly up?: true;
+}
+const things = kidArt.things as unknown as Readonly<Record<string, Thing>>;
+/** Each thing's picture for the picker, by its frame in the `things/thumbs` sheet. */
+export const thingPicture = (name: string) => Object.keys(things).indexOf(name);
+export const thingPictures = {
+  size: kidArt.thumb as unknown as Point,
+  count: Object.keys(things).length,
+};
+
 export interface Accessory {
   readonly name: string;
   readonly place: Place;
-  readonly sheet: 'worn' | 'held' | 'painted' | 'drawn';
-  /** The frame's name in a worn sheet, or its number in the others. */
-  readonly frame: string | number;
-  /** The frame behind the head. */
-  readonly back?: string;
-  /** Whether hair tucks under it. */
-  readonly hat?: true;
-  /** Whether it stands so high that the stage needs room above it. */
-  readonly tall?: true;
+  /** The kid it is offered to, where it isn't both. */
+  readonly kid?: Kid;
+  /** Its drawing. Glowing eyes have none: the eyes themselves light up. */
+  readonly thing?: Thing;
 }
-export const accessories = [
-  { name: 'Star cap', place: 'head', sheet: 'worn', frame: 'cap', hat: true },
-  { name: 'Star beanie', place: 'head', sheet: 'worn', frame: 'beanie', hat: true, tall: true },
-  { name: 'Princess crown', place: 'head', sheet: 'worn', frame: 'crown', tall: true },
-  { name: 'Sparkly tiara', place: 'head', sheet: 'worn', frame: 'tiara' },
-  { name: 'Flower crown', place: 'head', sheet: 'worn', frame: 'wreath' },
-  { name: 'Bunny ears', place: 'head', sheet: 'worn', frame: 'bunny', tall: true },
-  { name: 'Kitty ears', place: 'head', sheet: 'worn', frame: 'kitty' },
-  {
-    name: 'Headphones',
-    place: 'head',
-    sheet: 'worn',
-    frame: 'headphones',
-    back: 'headphonesBack',
-  },
-  { name: 'Star clip', place: 'head', sheet: 'painted', frame: 0 },
-  { name: 'Bow', place: 'head', sheet: 'painted', frame: 1 },
-  { name: 'Heart clip', place: 'head', sheet: 'drawn', frame: 2 },
-  { name: 'Butterfly clip', place: 'head', sheet: 'drawn', frame: 3 },
-  { name: 'Glasses', place: 'face', sheet: 'painted', frame: 2 },
-  { name: 'Heart sunglasses', place: 'face', sheet: 'drawn', frame: 4 },
-  { name: 'Star earrings', place: 'ears', sheet: 'drawn', frame: 0 },
-  { name: 'Hoop earrings', place: 'ears', sheet: 'drawn', frame: 1 },
-  { name: 'Star necklace', place: 'neck', sheet: 'drawn', frame: 5 },
-  { name: 'Bow tie', place: 'neck', sheet: 'drawn', frame: 6 },
-  { name: 'Little purse', place: 'bag', sheet: 'held', frame: 'bag' },
-] as const satisfies readonly Accessory[];
-export type AccessoryName = (typeof accessories)[number]['name'];
+const accessory = (place: Place, name: string, kid?: Kid): Accessory => ({
+  name,
+  place,
+  kid,
+  thing: things[name],
+});
+export const accessories: readonly Accessory[] = [
+  accessory('head', 'Bow', 'girl'),
+  accessory('head', 'Sparkly tiara', 'girl'),
+  accessory('head', 'Rose headband', 'girl'),
+  accessory('head', 'Little ribbons', 'girl'),
+  accessory('head', 'Pink flowers', 'girl'),
+  accessory('head', 'Flower clip', 'girl'),
+  accessory('head', 'Flower crown', 'girl'),
+  accessory('head', 'Star clip', 'girl'),
+  accessory('head', 'Heart clip', 'girl'),
+  accessory('head', 'Butterfly clip', 'girl'),
+  accessory('head', 'Gold feathers', 'girl'),
+  accessory('head', 'Sun hat', 'girl'),
+  accessory('head', 'Ribbon hat', 'girl'),
+  accessory('head', 'Soft cap', 'girl'),
+  accessory('head', 'Frilly bonnet', 'girl'),
+  accessory('head', 'Sporty headband', 'boy'),
+  accessory('head', 'Straw hat', 'boy'),
+  accessory('head', 'Top hat', 'boy'),
+  accessory('head', 'Puffy cap', 'boy'),
+  accessory('head', 'Star cap'),
+  accessory('head', 'Star beanie'),
+  accessory('head', 'Gold crown'),
+  accessory('head', 'Headphones'),
+  accessory('head', 'Kitty ears'),
+  accessory('head', 'Bunny ears'),
+  accessory('face', 'Glasses'),
+  accessory('face', 'Heart sunglasses', 'girl'),
+  accessory('face', 'Round sunglasses'),
+  accessory('face', 'Square sunglasses'),
+  accessory('face', 'Monocle', 'boy'),
+  accessory('hand', 'Little purse', 'girl'),
+  accessory('hand', 'Magic wand', 'girl'),
+  accessory('hand', 'Bubble tea'),
+  accessory('hand', 'Ice cream'),
+  accessory('hand', 'Handheld game'),
+  accessory('hand', 'Suitcase'),
+  accessory('neck', 'Star necklace'),
+  accessory('neck', 'Pearl necklace', 'girl'),
+  accessory('neck', 'Big bow', 'girl'),
+  accessory('neck', 'Gold chain', 'boy'),
+  accessory('neck', 'Scarf'),
+  accessory('neck', 'Red scarf'),
+  accessory('neck', 'Bow tie', 'boy'),
+  accessory('back', 'Star cape'),
+  accessory('back', 'Little wings', 'girl'),
+  accessory('back', 'Backpack'),
+  accessory('ears', 'Hoop earrings', 'girl'),
+  accessory('ears', 'Star earrings', 'girl'),
+  accessory('ears', 'Flower earrings', 'girl'),
+  accessory('eyes', 'Glowing eyes'),
+  accessory('magic', 'Electric hair'),
+  accessory('magic', 'Gold stars'),
+];
+/** The accessories a kid can pick in a place, by their number in `accessories`. */
+export const accessoriesFor = (kid: Kid, place: Place): readonly number[] =>
+  accessories.flatMap((a, i) => (a.place === place && (a.kid ?? kid) === kid ? [i] : []));
 
 /** The painted companions, each cut into parts that move. */
 export type PaintedPet = 'cat' | 'bunny' | 'fox' | 'pup' | 'moth' | 'wolf';

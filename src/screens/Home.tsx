@@ -6,7 +6,10 @@ import { Suspense, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import hero from '@/assets/brand/home/hero.webp';
+import { getAvatarLook } from '@/avatar/look';
+import { MyHero } from '@/avatar/MyHero';
 import { getFamilyProfile } from '@/family/profile';
+import { getReaderSettings } from '@/reader/settings';
 import { getSafetyLog, needsGrownUp } from '@/safety/safetyNotes';
 import { Bookshelf } from '@/stories/Bookshelf';
 import { moodList, moods, stories, type Mood } from '@/stories/catalog';
@@ -47,6 +50,12 @@ export function Home() {
             </Text>
           </View>
         </View>
+
+        {hydrated ? (
+          <Suspense fallback={null}>
+            <Greeting />
+          </Suspense>
+        ) : null}
 
         <Inline gap="3" justify="center" wrap="wrap">
           <Link href="/make" asChild>
@@ -129,6 +138,21 @@ export function Home() {
         </Inline>
       </Stack>
     </Page>
+  );
+}
+
+/** The child's own character says hello, once they have made one. */
+function Greeting() {
+  const { name } = useSuspense(getReaderSettings);
+  const { made } = useSuspense(getAvatarLook);
+  if (!made) return null;
+  return (
+    <Inline gap="3" justify="center" align="center" wrap="nowrap">
+      <MyHero show="face" size={84} />
+      <Heading level="2" size="md" style={styles.shrink}>
+        {name ? `Hi, ${name}!` : 'Hi there!'}
+      </Heading>
+    </Inline>
   );
 }
 

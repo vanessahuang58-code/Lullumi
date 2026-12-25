@@ -16,6 +16,7 @@ import { Link } from 'expo-router';
 import { useState } from 'react';
 import { StyleSheet } from 'react-native';
 
+import { MyHero } from '@/avatar/MyHero';
 import { tellAGrownUp, TuckedAway } from '@/safety/KindNotes';
 import { useKindWords } from '@/safety/useKindWords';
 import { storyPages, storyVersion, stretchAvailable, withName } from '@/stories/starter/reading';
@@ -356,6 +357,7 @@ function Cover({
           </>
         ) : (
           <Inline gap="3" align="center" wrap="wrap">
+            <MyHero show="face" size={72} />
             <Text role="body" style={styles.starring}>
               ⭐ Starring {hero.name.trim()} · {gradeName(hero.grade)}
             </Text>
@@ -446,9 +448,15 @@ function Question({
   return (
     <Card padding="5" radius="lg" style={styles.moment}>
       <Stack gap="5" align="center">
-        <Text role="headingXl" accessible={false}>
-          ✨
-        </Text>
+        <MyHero
+          show="face"
+          size={96}
+          otherwise={
+            <Text role="headingXl" accessible={false}>
+              ✨
+            </Text>
+          }
+        />
         <Heading level="2" size="md" style={styles.center}>
           {ask}
         </Heading>
@@ -493,6 +501,7 @@ function RestOrContinue({
         <Text role="headingXl" accessible={false}>
           🌙
         </Text>
+        <MyHero show="face" size={96} />
         <Heading level="2" size="md" style={styles.center}>
           {`What a journey, ${name}! Keep going, or save your place and say goodnight?`}
         </Heading>
@@ -528,6 +537,7 @@ function Ending({
         <Text role="headingXl" accessible={false}>
           {icon}
         </Text>
+        <MyHero show="whole" size={240} />
         <Heading level="2" size="lg" style={styles.center}>
           {title}
         </Heading>

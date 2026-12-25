@@ -5,25 +5,18 @@ import { StyleSheet, View } from 'react-native';
 import { storybook } from '@/theme/palette';
 
 import {
-  accessorySheet,
-  drawnAccessoryFrames,
-  drawnAccessorySheet,
   drawnPetFrames,
   drawnPetSheet,
-  fitted,
-  heldSheet,
   moth,
-  paintedAccessoryFrames,
   paintedPets,
   patternSheet,
   patternTiles,
   petMarkingSheets,
   petThingFrame,
   petThingSheets,
-  thumbSheet,
-  wornSheet,
 } from './art';
 import { Crop } from './Crop';
+import { kidSheets } from './kid-sheets';
 import {
   type Accessory,
   patternInk,
@@ -31,14 +24,13 @@ import {
   petBodyThings,
   petHeadThings,
   petLayers,
-  thumbs,
+  thingPicture,
+  thingPictures,
   type PaintedPet,
   type PetId,
 } from './options';
 import { markingInk } from './PetLayers';
 import type { Option } from './OptionRow';
-
-type Size = { readonly w: number; readonly h: number };
 
 /** A colour to pick, as a shiny round paint dot. */
 export function colorOption(label: string, color: string): Option {
@@ -61,25 +53,6 @@ export function colorOption(label: string, color: string): Option {
       </View>
     ),
   };
-}
-
-/** A painting from the builder's thumbnail sheet, centred and filling the cell. */
-export function thumbOption(label: string, cell: string): Option {
-  return { label, render: (size) => <Thumb cell={cell} size={size} /> };
-}
-
-function Thumb({ cell, size }: { readonly cell: string; readonly size: Size }) {
-  const index = thumbs.items.indexOf(cell);
-  const s = Math.max(size.w / thumbs.w, size.h / thumbs.h);
-  return (
-    <Crop
-      source={thumbSheet}
-      sheet={[thumbs.w * s, thumbs.h * thumbs.items.length * s]}
-      from={[(thumbs.w * s - size.w) / 2, index * thumbs.h * s + (thumbs.h * s - size.h) / 2]}
-      at={[0, 0]}
-      size={[size.w, size.h]}
-    />
-  );
 }
 
 /**
@@ -136,65 +109,27 @@ export function patternOption(label: string, color: string): Option {
   };
 }
 
-/** An accessory on its own, fitted into the cell with a little room around it. */
-export function accessoryOption(accessory: Accessory): Option {
+/** An accessory on its own, in the middle of the cell. */
+export function accessoryOption({ name }: Accessory): Option {
+  const [pw, ph] = thingPictures.size;
   return {
-    label: accessory.name,
-    render: (size) => <AccessoryPicture accessory={accessory} size={size} />,
-  };
-}
-
-function AccessoryPicture({
-  accessory: { sheet, frame, back },
-  size: { w, h },
-}: {
-  readonly accessory: Accessory;
-  readonly size: Size;
-}) {
-  if (sheet === 'worn' || sheet === 'held') {
-    const { frame: box, names, inked } = fitted[sheet];
-    const frames = [back, frame]
-      .flatMap((name) => names.indexOf(String(name)))
-      .filter((i) => i >= 0);
-    // The front of a piece with a back sits on the near side: show all of both.
-    const shown = frames.map((i) => inked[i]!);
-    const left = Math.min(...shown.map((b) => b[0]));
-    const top = Math.min(...shown.map((b) => b[1]));
-    const across = Math.max(...shown.map((b) => b[0] + b[2])) - left;
-    const down = Math.max(...shown.map((b) => b[1] + b[3])) - top;
-    const s = Math.min((w * 0.82) / across, (h * 0.8) / down);
-    return (
-      <View style={{ width: w, height: h }}>
-        {frames.map((i) => (
+    label: name,
+    render: ({ w, h }) => {
+      const s = Math.min(w / pw, h / ph);
+      const [pictureWidth, pictureHeight] = [pw * s, ph * s];
+      return (
+        <View style={{ width: w, height: h }}>
           <Crop
-            key={i}
-            source={sheet === 'worn' ? wornSheet : heldSheet}
-            sheet={[box[2] * s, box[3] * names.length * s]}
-            from={[(left - box[0]) * s, (i * box[3] + top - box[1]) * s]}
-            at={[(w - across * s) / 2, (h - down * s) / 2]}
-            size={[across * s, down * s]}
+            source={kidSheets['things/thumbs']!}
+            sheet={[pictureWidth, pictureHeight * thingPictures.count]}
+            from={[0, thingPicture(name) * pictureHeight]}
+            at={[(w - pictureWidth) / 2, (h - pictureHeight) / 2]}
+            size={[pictureWidth, pictureHeight]}
           />
-        ))}
-      </View>
-    );
-  }
-  const frames = sheet === 'painted' ? paintedAccessoryFrames : drawnAccessoryFrames;
-  const count =
-    sheet === 'painted' ? paintedAccessoryFrames.boxes.length : drawnAccessoryFrames.count;
-  const [bw, bh] =
-    sheet === 'painted' ? paintedAccessoryFrames.boxes[Number(frame)]! : [frames.w, frames.h];
-  const s = Math.min((w * 0.78) / bw, (h * 0.76) / bh);
-  return (
-    <View style={{ width: w, height: h }}>
-      <Crop
-        source={sheet === 'painted' ? accessorySheet : drawnAccessorySheet}
-        sheet={[frames.w * s, frames.h * count * s]}
-        from={[0, Number(frame) * frames.h * s]}
-        at={[(w - bw * s) / 2, (h - bh * s) / 2]}
-        size={[bw * s, bh * s]}
-      />
-    </View>
-  );
+        </View>
+      );
+    },
+  };
 }
 
 /** A drawn friend's face, filling the cell. */

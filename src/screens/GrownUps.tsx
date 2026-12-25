@@ -14,6 +14,7 @@ import { Link, Stack as Screen } from 'expo-router';
 import { Suspense, useEffect, useState } from 'react';
 import { StyleSheet } from 'react-native';
 
+import { MyHero } from '@/avatar/MyHero';
 import {
   clearSafetyNotes,
   getSafetyLog,
@@ -44,7 +45,7 @@ const opening = 'Opening the grown-ups area…';
 const confirmMs = 4000;
 
 /**
- * The grown-ups area: the child's name and grade, how many new stories a day, and safety notes from the story maker, behind a quick
+ * The grown-ups area: the child's name, grade and character, how many new stories a day, and safety notes from the story maker, behind a quick
  * question a young child can't answer.
  */
 export function GrownUps() {
@@ -158,6 +159,14 @@ function YourChild() {
         </Tooltip.Trigger>
         <Tooltip.Content>{aboutChild}</Tooltip.Content>
       </Tooltip.Root>
+      <Inline gap="3" align="center" wrap="wrap">
+        <MyHero show="face" size={84} />
+        <Link href="/avatar" asChild>
+          <Button variant="soft" tone="accent" size="sm">
+            🧒 Change their character
+          </Button>
+        </Link>
+      </Inline>
       <Text role="label" nativeID="child-name">
         First name
       </Text>

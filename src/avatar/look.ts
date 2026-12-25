@@ -307,7 +307,7 @@ type SavedLook = {
 export function lookToSaved(look: LookValues): SavedLook {
   const saved: Record<string, unknown> = { kid: look.kid };
   for (const key of choiceKeys) saved[key] = choiceNames[key][look[key]];
-  saved.hairStyle = kidLayers[look.kid].hair[look.hairStyle];
+  saved.hairStyle = kidLayers[look.kid].hair[look.hairStyle]?.name;
   saved.outfit = kidLayers[look.kid].outfits[look.outfit]?.name;
   saved.accessories = look.accessories.map((a) => accessoryNames[a]);
   saved.petMarkings = markingsFor(look.companion)[look.petMarkings];
@@ -324,6 +324,9 @@ const oldHair: Readonly<Record<string, string>> = {
   Wavy: 'Loose waves',
   'Little ponytail': 'Top knot',
 };
+
+/** Accessories by the names they used to have. */
+const oldAccessories: Readonly<Record<string, string>> = { 'Princess crown': 'Gold crown' };
 
 /** Cloth patterns no longer offered, and the nearest one that is. */
 const oldPatterns: Readonly<Record<string, string>> = {
@@ -377,7 +380,9 @@ export function lookFromSaved(stored: SavedLook | null | undefined): Partial<Loo
   }
   if (Array.isArray(saved.accessories))
     look.accessories = saved.accessories
-      .map((name: unknown) => (typeof name === 'string' ? accessoryNames.indexOf(name) : -1))
+      .map((name: unknown) =>
+        typeof name === 'string' ? accessoryNames.indexOf(oldAccessories[name] ?? name) : -1,
+      )
       .filter((i) => i >= 0);
   // Hair and outfits are named among the saved kid's own, markings and worn things among the friend's.
   const own = (key: keyof LookValues & keyof SavedLook, names: readonly string[]) => {
@@ -387,7 +392,10 @@ export function lookFromSaved(stored: SavedLook | null | undefined): Partial<Loo
   };
   const kid = kids.find((k) => k === saved.kid);
   if (kid) {
-    own('hairStyle', kidLayers[kid].hair);
+    own(
+      'hairStyle',
+      kidLayers[kid].hair.map((h) => h.name),
+    );
     own(
       'outfit',
       kidLayers[kid].outfits.map((o) => o.name),
