@@ -1741,7 +1741,7 @@ export const library: readonly LibraryEntry[] = [
     mood: 'daytime',
     genre: 'heroes',
     blurb:
-      'Super Nova says brains win and Captain Storm says strength wins, until a baby space whale needs both, and Hero {name} helps two rivals become a team.',
+      'Super Nova says brains win and Captain Luna says strength wins, until a baby space whale needs both, and Hero {name} helps two rivals become a team.',
     pages: 12,
     load: () => import('./starter/superheroes-who-couldnt-agree'),
   },
@@ -2011,7 +2011,7 @@ export const library: readonly LibraryEntry[] = [
     mood: 'daytime',
     genre: 'funny',
     blurb:
-      'Scoop the little digger, {name} and Storm try to dig all the way to the other side of the world. Worm weddings, a sleepy mole, a dinosaur bone… and then it gets HOT!',
+      'Scoop the little digger, {name} and Luna try to dig all the way to the other side of the world. Worm weddings, a sleepy mole, a dinosaur bone… and then it gets HOT!',
     pages: 12,
     load: () => import('./starter/digger-who-dug-to-the-other-side'),
   },
@@ -3391,7 +3391,7 @@ export const library: readonly LibraryEntry[] = [
     mood: 'daytime',
     genre: 'feelings',
     blurb:
-      'One kind word, one pebble, one PLOP! At Puddingstone Pond, {name}’s kindness ripples from Nova to Storm to a grumpy toad to a very polite beaver… and then, when {name} needs help, it comes all the way back.',
+      'One kind word, one pebble, one PLOP! At Puddingstone Pond, {name}’s kindness ripples from Nova to Luna to a grumpy toad to a very polite beaver… and then, when {name} needs help, it comes all the way back.',
     pages: 12,
     load: () => import('./starter/kindness-pebbles'),
   },
@@ -4111,7 +4111,7 @@ export const library: readonly LibraryEntry[] = [
     mood: 'daytime',
     genre: 'feelings',
     blurb:
-      'When Storm the wolf’s tower falls and her turn gets skipped, {name} teaches her a little lemon song for big mad feelings. By the third mad moment, Storm sings it herself.',
+      'When Luna the wolf pup’s tower falls and her turn gets skipped, {name} teaches her a little lemon song for big mad feelings. By the third mad moment, Luna sings it herself.',
     pages: 12,
     load: () => import('./starter/squeeze-the-lemon'),
   },
@@ -4291,7 +4291,7 @@ export const library: readonly LibraryEntry[] = [
     mood: 'daytime',
     genre: 'mysteries',
     blurb:
-      'Pebbles keep vanishing from the nests at Pebble Point, and everyone blames Osgood the penguin. Detectives {name} and Storm follow the flipper prints to a much kinder answer.',
+      'Pebbles keep vanishing from the nests at Pebble Point, and everyone blames Osgood the penguin. Detectives {name} and Luna follow the flipper prints to a much kinder answer.',
     pages: 12,
     load: () => import('./starter/case-of-the-penguin-pebble-gift'),
   },
@@ -5156,14 +5156,14 @@ export const library: readonly LibraryEntry[] = [
     load: () => import('./starter/friends/nova-of-the-rooftops'),
   },
   {
-    id: 'storm-is-not-scared-of-thunder',
-    title: 'Storm Is NOT Scared of Thunder',
+    id: 'luna-is-not-scared-of-thunder',
+    title: 'Luna Is NOT Scared of Thunder',
     mood: 'bedtime',
     genre: 'friends',
     blurb:
-      'Storm the wolf is big and brave and NOT scared of thunder. She is just checking under the bed. For dust. During the thunderstorm. A sleepover story about a scared kind of brave.',
+      'Luna the wolf pup is brave, very brave, and NOT scared of thunder. She is just checking under the bed. For dust. During the thunderstorm. A sleepover story about a scared kind of brave.',
     pages: 16,
-    load: () => import('./starter/friends/storm-is-not-scared-of-thunder'),
+    load: () => import('./starter/friends/luna-is-not-scared-of-thunder'),
   },
   {
     id: 'im-here-where-are-you',
@@ -5171,7 +5171,7 @@ export const library: readonly LibraryEntry[] = [
     mood: 'daytime',
     genre: 'friends',
     blurb:
-      'Long before Storm was a big, brave wolf, she was the smallest pup with the squeakiest howl. When a snowstorm scatters the pack, {name} helps her find a howl big enough to bring everyone home.',
+      'Luna is the smallest pup in her wolf family, with the squeakiest howl. When a snowstorm scatters the pack, {name} helps her find a howl big enough to bring everyone home.',
     pages: 16,
     load: () => import('./starter/friends/im-here-where-are-you'),
   },
@@ -5226,24 +5226,24 @@ export const library: readonly LibraryEntry[] = [
     load: () => import('./starter/friends/grandma-says-the-moon-is-not-cheese'),
   },
   {
-    id: 'lotti-and-the-wiggly-letters',
-    title: 'Lotti and the Wiggly Letters',
+    id: 'braille-and-the-wiggly-letters',
+    title: 'Braille and the Wiggly Letters',
     mood: 'daytime',
     genre: 'friends',
     blurb:
-      'Lotti the axolotl is making the WELCOME sign for the Splash Party, but her letters keep wiggling away in the water. Shout “Try again!” as {name} helps her find letters that stay put.',
+      'Braille the axolotl is making the WELCOME sign for the Splash Party, but her letters keep wiggling away in the water. Shout “Try again!” as {name} helps her find letters that stay put.',
     pages: 16,
-    load: () => import('./starter/friends/lotti-and-the-wiggly-letters'),
+    load: () => import('./starter/friends/braille-and-the-wiggly-letters'),
   },
   {
-    id: 'liberty-is-in-charge',
-    title: 'Liberty Is in Charge',
+    id: 'merlin-is-in-charge',
+    title: 'Merlin Is in Charge',
     mood: 'daytime',
     genre: 'friends',
     blurb:
-      'Liberty the eagle is in charge of Kite Day. Nobody said so; she just is. But her jobs all go wrong, until {name} asks a question she has never tried: what is everyone good at?',
+      'Merlin the eagle has a wizard hat, a Big Book of Plans and a plan for Kite Day. Nobody said he was in charge; he just is. But his jobs all go wrong, until {name} asks a question he has never tried: what is everyone good at?',
     pages: 16,
-    load: () => import('./starter/friends/liberty-is-in-charge'),
+    load: () => import('./starter/friends/merlin-is-in-charge'),
   },
   {
     id: 'the-roar-that-got-away',
@@ -5266,14 +5266,14 @@ export const library: readonly LibraryEntry[] = [
     load: () => import('./starter/friends/hazel-hears-a-tiny-something'),
   },
   {
-    id: 'pebble-has-ten-ideas',
-    title: 'Pebble Has Ten Ideas',
+    id: 'homer-has-ten-ideas',
+    title: 'Homer Has Ten Ideas',
     mood: 'daytime',
     genre: 'friends',
     blurb:
-      'Rain on Sandcastle Day! Pebble the otter has ten ideas to fix it, all at once, and every one goes splashily wrong. Then {name} suggests something new: asking everyone what they like.',
+      'Rain on Sandcastle Day! Homer the otter has ten ideas to fix it, all at once, and every one goes splashily wrong. Then {name} suggests something new: asking everyone what they like.',
     pages: 16,
-    load: () => import('./starter/friends/pebble-has-ten-ideas'),
+    load: () => import('./starter/friends/homer-has-ten-ideas'),
   },
   {
     id: 'a-very-proper-guide-to-being-new',
@@ -5306,14 +5306,14 @@ export const library: readonly LibraryEntry[] = [
     load: () => import('./starter/friends/mochis-quiet-minute'),
   },
   {
-    id: 'mossy-takes-the-long-way',
-    title: 'Mossy Takes the Long Way',
+    id: 'mimi-takes-the-long-way',
+    title: 'Mimi Takes the Long Way',
     mood: 'bedtime',
     genre: 'friends',
     blurb:
-      'Everyone rushes over the hill to see the Moon Lily open, but Mossy the hundred-year-old turtle takes the long way, with {name} beside him. Guess who gets lost in the fog, and who knows the way?',
+      'Everyone rushes over the hill to see the Moon Lily open, but Mimi the hundred-year-old turtle takes the long way, with {name} beside him. Guess who gets lost in the fog, and who knows the way?',
     pages: 16,
-    load: () => import('./starter/friends/mossy-takes-the-long-way'),
+    load: () => import('./starter/friends/mimi-takes-the-long-way'),
   },
   {
     id: 'what-if-said-bramble',
@@ -5346,14 +5346,14 @@ export const library: readonly LibraryEntry[] = [
     load: () => import('./starter/friends/lulus-secret-blinks'),
   },
   {
-    id: 'ripple-has-something-to-say',
-    title: 'Ripple Has Something to Say',
+    id: 'hypa-has-something-to-say',
+    title: 'Hypa Has Something to Say',
     mood: 'daytime',
     genre: 'friends',
     blurb:
-      'The narrator is trying to tell a calm, quiet story about a beach picnic, but Ripple the dolphin keeps interrupting. When Pip’s bow tie washes away, {name} decides it’s time to let Ripple talk.',
+      'The narrator is trying to tell a calm, quiet story about a beach picnic, but Hypa the dolphin keeps interrupting. When Pip’s bow tie washes away, {name} decides it’s time to let Hypa talk.',
     pages: 16,
-    load: () => import('./starter/friends/ripple-has-something-to-say'),
+    load: () => import('./starter/friends/hypa-has-something-to-say'),
   },
   {
     id: 'nori-and-the-staring-fish',
@@ -5381,7 +5381,7 @@ export const library: readonly LibraryEntry[] = [
     mood: 'bedtime',
     genre: 'friends',
     blurb:
-      'Long ago, Lantern Meadow was dark and empty, until {name} made a wish. One friend brings the next, and the next, and the count goes up and up, all the way to twenty-five friends and two rare visitors.',
+      'Long ago, Lantern Meadow was dark and empty, until {name} made a wish. One friend brings the next, and the next, and the count goes up and up, all the way to twenty-four friends and two rare visitors.',
     pages: 16,
     load: () => import('./starter/friends/how-the-lullumi-friends-found-each-other'),
   },

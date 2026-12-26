@@ -107,7 +107,7 @@ export default {
     '{name}’s slipper has flown up to the sleeping Moon Giant. Whisper every page, shush a squeaky comet and help Luna the star pup hold in a sneeze as you tiptoe across the stars to get it back.',
   lesson: 'Gentle and quiet can do what pulling and pushing can’t.',
   artStyle:
-    'Hushed ink-and-wash night pictures: soft indigo and midnight-blue washes, silver-white gouache stars and thin, trembling pencil lines, with tiny warm touches of lamp-gold. The Moon Giant is a vast, gentle, pearly-white sleeper stretched across the sky, round cheeks, closed crescent eyes, a soft smile and long silvery hair that becomes the Milky Way, hugging a small pink fluffy slipper under her chin. Luna is a little glowing star pup with a pale-gold coat and a five-pointed star on her collar; a small comet with a sparkly wagging tail; little O-shaped snore clouds drifting by. Calm, slow and cozy, never scary.',
+    'Hushed ink-and-wash night pictures: soft indigo and midnight-blue washes, silver-white gouache stars and thin, trembling pencil lines, with tiny warm touches of lamp-gold. The Moon Giant is a vast, gentle, pearly-white sleeper stretched across the sky, round cheeks, closed crescent eyes, a soft smile and long silvery hair that becomes the Milky Way, hugging a small pink fluffy slipper under her chin. Luna is a small grey wolf pup with a glowing gold star on her head; a small comet with a sparkly wagging tail; little O-shaped snore clouds drifting by. Calm, slow and cozy, never scary.',
   scenes: [
     'The Moon Giant asleep across the whole night sky, smiling.',
     'A small pink slipper flying out of a bedroom window into the stars.',

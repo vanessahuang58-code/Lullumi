@@ -47,9 +47,9 @@ const step2: PageTexts = [
 const step3: PageTexts = [
   'In the Whispering Woods lives Hazel the owl. Hazel hears everything. The (tick) of a beetle. The (hush) of a falling leaf. The (yawn) of a mouse three trees away.',
   'An owl’s ears are not in the same place: one is a little higher than the other. That helps Hazel know exactly where every sound comes from. Hazel likes quiet. She talks in a whisper.',
-  'But tonight is the Moonlight Party, and it is LOUD. BOOM-BOOM go the drums. AWOOO sings Storm. SQUEAK-SQUEAK goes Cheddar’s squeaky toy. {name} is at the party too!',
+  'But tonight is the Moonlight Party, and it is LOUD. BOOM-BOOM go the drums. AWOOO sings Luna. SQUEAK-SQUEAK goes Cheddar’s squeaky toy. {name} is at the party too!',
   'It is all too much for Hazel. All those BOOMs bounce around inside her head. She puts on her fluffy earmuffs and sits on a high branch, away from the noise.',
-  '“Hazel isn’t having fun,” says Storm. “Hazel is boring,” says Cheddar. That isn’t kind, and it isn’t true. And Hazel heard it, even with her earmuffs on.',
+  '“Hazel isn’t having fun,” says Luna. “Hazel is boring,” says Cheddar. That isn’t kind, and it isn’t true. And Hazel heard it, even with her earmuffs on.',
   'Then, under all the BOOMs and AWOOOs and SQUEAKs, Hazel hears something. Something tiny. (peep.)',
   'She lifts one earmuff. (peep… peep…) It sounds small, and scared, and far away. “Everyone, please be quiet!” whispers Hazel. But nobody hears her whisper.',
   'Hazel waves her wings. Nobody sees. Except {name}. {name} looks up and sees Hazel, waving and pointing at her ears. Something is wrong.',
@@ -67,9 +67,9 @@ const step3: PageTexts = [
 const step4: PageTexts = [
   'In the Whispering Woods lives Hazel the owl. Hazel hears everything. The (tick) of a beetle on a twig. The (hush) of a falling leaf. The (yawn) of a mouse three whole trees away.',
   'An owl’s ears are not in the same place: one is a little higher than the other. That helps Hazel know exactly where every sound is coming from. Hazel likes quiet. She talks in a whisper, always.',
-  'But tonight is the Moonlight Party, and it is LOUD. BOOM-BOOM go the drums. AWOOO sings Storm the wolf pup. SQUEAK-SQUEAK goes Cheddar the mouse’s squeaky toy. {name} is at the party too!',
+  'But tonight is the Moonlight Party, and it is LOUD. BOOM-BOOM go the drums. AWOOO sings Luna the wolf pup. SQUEAK-SQUEAK goes Cheddar the mouse’s squeaky toy. {name} is at the party too!',
   'It is all too much for Hazel. All those BOOMs and SQUEAKs bounce around inside her head like marbles. She puts on her fluffy earmuffs and sits on a high branch, far away from the noise.',
-  '“Hazel isn’t having any fun,” says Storm. “Hazel is boring,” says Cheddar. That isn’t kind, and it isn’t true. And Hazel heard it, even with her earmuffs on. She hears everything, remember?',
+  '“Hazel isn’t having any fun,” says Luna. “Hazel is boring,” says Cheddar. That isn’t kind, and it isn’t true. And Hazel heard it, even with her earmuffs on. She hears everything, remember?',
   'Then, under all the BOOMs and AWOOOs and SQUEAKs, Hazel hears something. Something very, very tiny. (peep.)',
   'She lifts one earmuff. (peep… peep…) It sounds small, and scared, and far away. “Everyone, please be quiet!” whispers Hazel, as loudly as she can. But nobody hears her whisper.',
   'Hazel waves her wings. Nobody sees. Except {name}. {name} looks up and sees Hazel, waving and pointing at her ears. Something is wrong. Somebody needs help.',
@@ -87,9 +87,9 @@ const step4: PageTexts = [
 const step5: PageTexts = [
   'Deep in the Whispering Woods lives Hazel the owl. Hazel hears everything. The (tick) of a beetle on a twig. The (hush) of a falling leaf. The (yawn) of a mouse three whole trees away, and the (blink) of a sleepy snail.',
   'An owl’s ears are not in the same place: one is a little higher than the other. That helps Hazel know exactly where every sound is coming from, up or down, near or far. Hazel likes quiet. She talks in a whisper, always.',
-  'But tonight is the Moonlight Party, and it is LOUD. BOOM-BOOM go the drums. AWOOO sings Storm the wolf pup. SQUEAK-SQUEAK goes Cheddar the mouse’s squeaky toy, over and over. {name} is at the party too!',
+  'But tonight is the Moonlight Party, and it is LOUD. BOOM-BOOM go the drums. AWOOO sings Luna the wolf pup. SQUEAK-SQUEAK goes Cheddar the mouse’s squeaky toy, over and over. {name} is at the party too!',
   'It is all too much for Hazel. All those BOOMs and SQUEAKs bounce around inside her head like marbles in a jar. She puts on her fluffy earmuffs and sits on a high branch, far away from all the noise.',
-  '“Hazel isn’t having any fun,” says Storm. “Hazel is boring,” says Cheddar. That isn’t kind, and it isn’t true. And Hazel heard it, even with her earmuffs on. She hears everything, remember? Her feathers droop a little.',
+  '“Hazel isn’t having any fun,” says Luna. “Hazel is boring,” says Cheddar. That isn’t kind, and it isn’t true. And Hazel heard it, even with her earmuffs on. She hears everything, remember? Her feathers droop a little.',
   'Then, under all the BOOMs and AWOOOs and SQUEAKs, Hazel hears something else. Something very, very tiny. Something nobody else could possibly hear. (peep.)',
   'She lifts one earmuff. (peep… peep…) It sounds small, and scared, and far away. “Everyone, please be quiet!” whispers Hazel, as loudly as she can. But nobody hears her whisper over the BOOMs.',
   'Hazel waves her wings. Nobody sees. Except {name}. {name} looks up and sees Hazel high on her branch, waving and pointing at her ears. Something is wrong. Somebody needs help, and only Hazel can hear them.',
@@ -107,9 +107,9 @@ const step5: PageTexts = [
 const step6: PageTexts = [
   'Deep in the Whispering Woods lives Hazel the owl. Hazel hears everything. The (tick) of a beetle on a twig. The (hush) of a falling leaf. The (yawn) of a mouse three whole trees away, and the (blink) of a very sleepy snail.',
   'An owl’s ears are not in the same place: one is a little higher than the other. That helps Hazel know exactly where every sound is coming from, up or down, near or far, left or right. Hazel likes quiet. She talks in a whisper, always.',
-  'But tonight is the Moonlight Party, and it is LOUD. BOOM-BOOM go the drums. AWOOO sings Storm the wolf pup, very enthusiastically. SQUEAK-SQUEAK goes Cheddar the mouse’s squeaky toy, over and over and over. {name} is at the party too!',
+  'But tonight is the Moonlight Party, and it is LOUD. BOOM-BOOM go the drums. AWOOO sings Luna the wolf pup, very enthusiastically. SQUEAK-SQUEAK goes Cheddar the mouse’s squeaky toy, over and over and over. {name} is at the party too!',
   'It is all too much for Hazel. All those BOOMs and SQUEAKs bounce around inside her head like marbles in a jar. So she puts on her fluffy earmuffs and sits on a high branch, far away from all the noise.',
-  '“Hazel isn’t having any fun,” says Storm. “Hazel is boring,” says Cheddar. That isn’t kind, and it isn’t true. And Hazel heard it, even with her earmuffs on. She hears everything, remember? Her feathers droop, just a little.',
+  '“Hazel isn’t having any fun,” says Luna. “Hazel is boring,” says Cheddar. That isn’t kind, and it isn’t true. And Hazel heard it, even with her earmuffs on. She hears everything, remember? Her feathers droop, just a little.',
   'Then, under all the BOOMs and AWOOOs and SQUEAKs, Hazel hears something else. Something very, very tiny. Something nobody else in the whole party could possibly hear. (peep.)',
   'She lifts one earmuff. (peep… peep…) It sounds small, and scared, and far away. “Everyone, please be quiet!” whispers Hazel, as loudly as she possibly can. But nobody hears her whisper over all the BOOMs.',
   'Hazel waves her wings. Nobody sees. Except {name}. {name} looks up and sees Hazel high on her branch, waving and pointing at her ears. Something is wrong. Somebody needs help, and only Hazel can hear them.',
@@ -133,7 +133,7 @@ export default {
   lesson:
     'Being sensitive to sound or noise can be a superpower, and quiet friends notice things others miss.',
   artStyle:
-    'Moonlit forest picture-book art in soft watercolour and ink, in the Lullumi Storybook Galaxy look (Night mode), cozy and gentle. Hazel is a small round tawny-brown owl with big amber eyes and fluffy lavender earmuffs. BIG sounds are drawn as bold, bouncy capital letters (BOOM, AWOOO, SQUEAK) and tiny sounds as small, delicate lowercase letters in brackets, floating like dust. The Whispering Woods with lanterns hung on branches, a party clearing with drums, Storm the grey wolf pup singing, Cheddar the tiny mouse with a squeaky toy, a big fern, a tiny fluffy baby wren, a nest high in a tree.',
+    'Moonlit forest picture-book art in soft watercolour and ink, in the Lullumi Storybook Galaxy look (Night mode), cozy and gentle. Hazel is a small round tawny-brown owl with big amber eyes and fluffy lavender earmuffs. BIG sounds are drawn as bold, bouncy capital letters (BOOM, AWOOO, SQUEAK) and tiny sounds as small, delicate lowercase letters in brackets, floating like dust. The Whispering Woods with lanterns hung on branches, a party clearing with drums, Luna the grey wolf pup with a gold star on her head singing, Cheddar the tiny mouse with a squeaky toy, a big fern, a tiny fluffy baby wren, a nest high in a tree.',
   scenes: [
     'Hazel on a branch, tiny sounds floating around her: (tick), (hush), (yawn).',
     'A diagram-like picture of Hazel tilting her head, one ear higher than the other.',
