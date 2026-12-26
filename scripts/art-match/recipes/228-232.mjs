@@ -2,7 +2,7 @@
 // Added 12-26 from six cover pictures Vanessa loved (project files
 // book-styles/vanessa-favourites-12-26/); 213-227 are the famous-art styles kept in the
 // project files, so these start at 228. 233 was asked for by Vanessa on 12-26: "a leafy awesome
-// bright style".
+// bright style", tuned to the ChatGPT picture she made from our description.
 export const recipes = {
   228: {
     medium:
@@ -112,26 +112,26 @@ export const recipes = {
   },
   233: {
     medium:
-      'sunny leaf paradise: bright, juicy gouache painting of a lush world made of giant leaves, painted with fresh clean colour like a modern picture book',
+      'sunlit leaf world: bright, joyful picture-book painting in thick, creamy gouache where the whole world is made of leaves',
     texture:
-      'smooth opaque gouache with soft brush marks, glossy leaves with a bright white sheen line down each one, tiny dew drops that sparkle',
-    line: 'no black outlines; each leaf has a crisp painted edge and a lighter vein drawn in paint',
+      'visible thick brushstrokes, a little dry-brush sparkle on the leaf edges, glossy leaves with round dew drops that catch the light',
+    line: 'no black outlines; each leaf has a clear bold shape with one crisp lighter vein down the middle',
     characters:
-      'cute round animals and children, small among the huge leaves, peeking out, riding on leaves and swinging from vines',
-    faces: 'big bright eyes with a white sparkle, wide happy smiles, rosy cheeks',
+      'soft, rounded, friendly animals and children, large in the picture, in simple coral, yellow or berry clothes and scarves so they stand out against the green',
+    faces: 'big shiny dark eyes with a white sparkle, wide open happy smiles, rosy cheeks',
     colours:
-      'many fresh greens from lime and chartreuse to emerald and teal, with pops of hot pink, tangerine, sunshine yellow and sky blue flowers, birds and butterflies',
+      'juicy lime, emerald and warm yellow-green leaves, with bright pops of mango orange, hot coral pink, sunny yellow and turquoise; shadows are deep teal, never black or grey',
     light:
-      'bright midday sunshine pouring down in golden beams through gaps in the leaves, sunny dapples on everything, no dark shadows',
+      'golden morning sun pouring through the leaves from the top left in soft beams, making thin leaves glow and dropping round spots of light on the ground and the characters',
     backgrounds:
-      'a jungle of oversized leaves of every shape: big split monstera leaves, long banana leaves, round lily pads, curly fern fronds, heart-shaped leaves, palm fans; hanging vines, bright flowers, a sparkling waterfall or a stream',
+      'layers of leaves: giant split monstera leaves, round lily pads, striped banana leaves and little heart-shaped leaves, curling vines and tiny ferns filling the gaps, orange and coral lilies, small white flowers',
     layout:
-      'giant leaves frame the whole page from every edge and overlap in front, with a sunny clearing in the middle where the characters are',
-    mood: 'bright, fresh, bouncy and full of life',
+      'giant glossy leaves frame every edge of the picture like a curtain, smaller leaves overlap behind them, and the characters sit close together in a glowing clearing in the middle',
+    mood: 'fresh, happy and full of adventure, like stepping into a secret garden on the best day of summer',
     avoid:
-      'dark gloomy jungle, scary animals, snakes or spiders shown close, dull olive or brown greens, empty sky',
+      'dark gloomy jungle, black or grey shadows, scary animals, snakes or spiders, dull olive or brown greens, flat clip-art leaves',
     fact: 'Some rainforest leaves have holes and splits on purpose, so strong winds and heavy rain can pass right through without tearing them!',
     craft:
-      'Fill the page with oversized leaves in many different shapes and many shades of bright green; give each leaf a crisp edge, a lighter painted vein and a glossy white sheen; overlap leaves in front so the page feels framed; let golden sunbeams fall through the gaps; scatter hot pink, orange and yellow flowers, birds and butterflies as bright pops.',
+      'Paint in thick creamy gouache with visible brushstrokes; frame the page with giant glossy leaves in many shapes and many bright greens, each with one crisp lighter vein and a dry-brush sparkle on the edge; add round dew drops; let golden sunbeams come from the top left and drop round spots of light; shade with deep teal only; hide one tiny ladybug, snail or butterfly among the leaves; add coral and orange lilies as bright pops.',
   },
 };
