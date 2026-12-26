@@ -29,14 +29,13 @@ describe('clockFaces', () => {
 });
 
 describe('loadBook', () => {
-  it.each([...paintedPages].filter(([id]) => !starringPages(id)))(
-    'opens %s with a painted picture for every page',
-    async (id, pages) => {
-      const book = await loadBook(id);
-      expect(book?.pictures).toBe(pages);
-      expect(pages).toHaveLength(book?.story.scenes.length ?? -1);
-    },
-  );
+  // The starring book has its own pages, tested below.
+  const plain = [...paintedPages].filter(([id]) => !starringPages(id));
+  it.each(plain)('opens %s with a painted picture for every page', async (id, pages) => {
+    const book = await loadBook(id);
+    expect(book?.pictures).toBe(pages);
+    expect(pages).toHaveLength(book?.story.scenes.length ?? -1);
+  });
 
   it('shows an unpainted book its own drawn cover on every page', async () => {
     const book = await loadBook('night-bakery');

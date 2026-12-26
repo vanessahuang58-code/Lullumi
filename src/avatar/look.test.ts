@@ -25,6 +25,8 @@ import {
 } from './options';
 
 const named = (name: string) => accessories.findIndex((a) => a.name === name);
+const outfitOf = (kid: 'girl' | 'boy', name: string) =>
+  kidLayers[kid].outfits.findIndex((o) => o.name === name);
 const crown = named('Princess crown');
 const tiara = named('Sparkly tiara');
 const star = named('Star earrings');
@@ -148,8 +150,9 @@ describe('saved looks', () => {
       ...startingLook('boy', 7),
       skin: 3,
       hairStyle: kidLayers.boy.hair.indexOf('Buzz cut'),
-      outfit: 2,
+      outfit: outfitOf('boy', 'Pocket hoodie'),
       topColor: 5,
+      shoeStyle: 3,
       shoes: 2,
       smile: 2,
       height: 0,
@@ -200,7 +203,10 @@ describe('saved looks', () => {
 
   it("leave out hair that isn't the kid's own", () => {
     const saved = { kid: 'boy', outfit: 'Zip hoodie', hairStyle: 'Space buns' };
-    expect(lookFromSaved(saved)).toEqual({ kid: 'boy', outfit: 5 });
+    expect(lookFromSaved(saved)).toEqual({
+      kid: 'boy',
+      outfit: outfitOf('boy', 'Zip hoodie'),
+    });
   });
 
   it('turn a hairstyle no longer offered into the closest one, for each kid', () => {
@@ -236,9 +242,30 @@ describe('saved looks', () => {
       }),
     ).toEqual({
       kid: 'girl',
-      outfit: 4,
+      outfit: outfitOf('girl', 'Overalls'),
       accessories: [named('Bow')],
     });
+  });
+});
+
+describe('shoes', () => {
+  it('come with each outfit, and stay when another pair was picked', () => {
+    const { shoeStyles } = kidLayers.girl;
+    const own = (outfit: string) =>
+      shoeStyles[AvatarLook.process(lookFromSaved({ kid: 'girl', outfit })).shoeStyle!]!.name;
+    expect(own('Yoga set')).toBe('Trainers');
+    expect(own('Overalls')).toBe('Classic');
+    const saved = { kid: 'girl', outfit: 'Yoga set', shoeStyle: 'Rain boots' };
+    expect(shoeStyles[lookFromSaved(saved).shoeStyle!]!.name).toBe('Rain boots');
+  });
+
+  it('have a sheet for each style, and every outfit names one of them', () => {
+    for (const kid of kids) {
+      const { shoeStyles, outfits } = kidLayers[kid];
+      expect(kidSheets[kid].shoes).toHaveLength(shoeStyles.length);
+      for (const { shoes } of outfits)
+        if (shoes) expect(shoeStyles.map((s) => s.name)).toContain(shoes);
+    }
   });
 });
 

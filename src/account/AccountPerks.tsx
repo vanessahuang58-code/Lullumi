@@ -15,7 +15,7 @@ const perks = [
   {
     picture: hairstyles,
     title: 'The full character builder',
-    text: `More than ${hairstylesWithAccount} hairstyles and 20 outfits, plus hats, scarves, glasses and more.`,
+    text: `More than ${hairstylesWithAccount} hairstyles and 30 outfits, plus hats, scarves, glasses and more.`,
   },
   {
     picture: saved,

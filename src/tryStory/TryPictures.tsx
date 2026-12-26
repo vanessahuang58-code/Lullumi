@@ -2,7 +2,7 @@ import { Image } from 'expo-image';
 import { useState, type ReactNode } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
-import coverBack from '@/assets/books/starring/sock-monster-who-wanted-a-pair/cover-back.webp';
+import coverBack from '@/assets/starring/sock-monster-who-wanted-a-pair/cover-back.webp';
 import { pageSide, scenes, starringPages, starringViews, type Scene } from '@/reader/starring';
 import { StickerHero } from '@/reader/StickerHero';
 import { playful } from '@/theme/palette';

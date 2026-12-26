@@ -19,6 +19,7 @@ import {
   petSexes,
   thingsFor,
   shoePatterns,
+  shoesWith,
   skinTones,
   smiles,
   type Kid,
@@ -42,6 +43,8 @@ export interface LookValues {
   readonly topColor: number;
   readonly bottom: number;
   readonly bottomColor: number;
+  /** An index into the kid's own shoes, `kidLayers[kid].shoeStyles`. */
+  readonly shoeStyle: number;
   readonly shoes: number;
   readonly shoeColor: number;
   /** Worn accessories, at most one in each place (`AvatarLook.process` keeps it so). */
@@ -115,6 +118,7 @@ export function startingLook(kid: Kid, companion = 0): LookValues {
     topColor: 0,
     bottom: 0,
     bottomColor: 0,
+    shoeStyle: shoesWith(kid, 0),
     shoes: 0,
     shoeColor: 0,
     ...friendStart(companion),
@@ -141,6 +145,7 @@ export class AvatarLook extends Entity implements LookValues {
   readonly topColor: number = 0;
   readonly bottom: number = 0;
   readonly bottomColor: number = 0;
+  readonly shoeStyle: number = girlStart.shoeStyle;
   readonly shoes: number = 0;
   readonly shoeColor: number = 0;
   readonly accessories: readonly number[] = [];
@@ -165,6 +170,7 @@ export class AvatarLook extends Entity implements LookValues {
     const worn = Array.isArray(input.accessories)
       ? input.accessories.filter((a) => pick(a, accessories.length, -1) >= 0)
       : start.accessories;
+    const outfit = pick(input.outfit, kidLayers[kid].outfits.length, 0);
     const companion = pick(input.companion, companions.length, 0);
     return {
       id: 'avatar',
@@ -177,11 +183,12 @@ export class AvatarLook extends Entity implements LookValues {
       height: pick(input.height, heights.length, start.height),
       hairStyle: pick(input.hairStyle, kidLayers[kid].hair.length, 0),
       hairColor: pick(input.hairColor, hairColors.length, start.hairColor),
-      outfit: pick(input.outfit, kidLayers[kid].outfits.length, 0),
+      outfit,
       top: pick(input.top, clothPatterns.length, 0),
       topColor: pick(input.topColor, clothColors.length, 0),
       bottom: pick(input.bottom, clothPatterns.length, 0),
       bottomColor: pick(input.bottomColor, clothColors.length, 0),
+      shoeStyle: pick(input.shoeStyle, kidLayers[kid].shoeStyles.length, shoesWith(kid, outfit)),
       shoes: pick(input.shoes, shoePatterns.length, 0),
       shoeColor: pick(input.shoeColor, clothColors.length, 0),
       accessories: wearOnePerPlace(worn),
@@ -235,9 +242,11 @@ export function surprise(
     };
   // Mostly plain cloth, so a pattern is a treat.
   const pattern = (count: number) => (random() < 0.35 ? any(count) : 0);
+  const outfit = other(layers.outfits.length, look.outfit);
   return {
     ...look,
-    outfit: other(layers.outfits.length, look.outfit),
+    outfit,
+    shoeStyle: shoesWith(look.kid, outfit),
     topColor: any(clothColors.length),
     top: pattern(clothPatterns.length),
     bottomColor: any(clothColors.length),
@@ -265,7 +274,14 @@ const choiceNames: Readonly<
   Record<
     Exclude<
       keyof LookValues,
-      'kid' | 'hairStyle' | 'outfit' | 'accessories' | 'petMarkings' | 'petHead' | 'petBody'
+      | 'kid'
+      | 'hairStyle'
+      | 'outfit'
+      | 'shoeStyle'
+      | 'accessories'
+      | 'petMarkings'
+      | 'petHead'
+      | 'petBody'
     >,
     readonly string[]
   >
@@ -295,6 +311,7 @@ type SavedLook = {
   readonly kid?: unknown;
   readonly hairStyle?: unknown;
   readonly outfit?: unknown;
+  readonly shoeStyle?: unknown;
   readonly accessories?: unknown;
   readonly petMarkings?: unknown;
   readonly petHead?: unknown;
@@ -309,6 +326,7 @@ export function lookToSaved(look: LookValues): SavedLook {
   for (const key of choiceKeys) saved[key] = choiceNames[key][look[key]];
   saved.hairStyle = kidLayers[look.kid].hair[look.hairStyle];
   saved.outfit = kidLayers[look.kid].outfits[look.outfit]?.name;
+  saved.shoeStyle = kidLayers[look.kid].shoeStyles[look.shoeStyle]?.name;
   saved.accessories = look.accessories.map((a) => accessoryNames[a]);
   saved.petMarkings = markingsFor(look.companion)[look.petMarkings];
   saved.petHead = thingsFor(look.companion, 'head')[look.petHead];
@@ -412,6 +430,10 @@ export function lookFromSaved(stored: SavedLook | null | undefined): Partial<Loo
     own(
       'outfit',
       kidLayers[kid].outfits.map((o) => o.name),
+    );
+    own(
+      'shoeStyle',
+      kidLayers[kid].shoeStyles.map((s) => s.name),
     );
   }
   if (typeof look.companion === 'number') {
