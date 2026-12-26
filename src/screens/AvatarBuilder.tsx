@@ -71,6 +71,7 @@ import {
 import { Zoom } from '@/avatar/zoom';
 import { storybook } from '@/theme/palette';
 import { Loaded } from '@/ui/Loaded';
+import { ReadToMe } from '@/ui/ReadToMe';
 import { saveFailedMessage, useSubmit } from '@/ui/useSubmit';
 
 /** Wider than this, the stage stands beside the choices; narrower, above them. */
@@ -175,9 +176,12 @@ function GirlOrBoy({
   const kidHeight = Math.max(200, Math.min(height - 230, cardWidth * 1.6));
   return (
     <ScrollView contentContainerStyle={styles.who}>
-      <Text role="heading" style={styles.whoTitle}>
-        Who will you be?
-      </Text>
+      <View style={styles.whoAsk}>
+        <Text role="heading" style={styles.whoTitle}>
+          Who will you be?
+        </Text>
+        <ReadToMe size="small" text="Who will you be?" />
+      </View>
       <View style={styles.whoCards}>
         {kids.map((kid) => {
           const size = kidSize[kid];
@@ -1102,6 +1106,7 @@ const styles = StyleSheet.create({
   pressed: { transform: [{ scale: 0.95 }] },
   who: { alignItems: 'center', justifyContent: 'center', flexGrow: 1, padding: 12, gap: 20 },
   whoTitle: { color: storybook.onGlass, fontSize: 32, lineHeight: 40, textAlign: 'center' },
+  whoAsk: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 12 },
   whoCards: { flexDirection: 'row', gap: 14 },
   whoCard: {
     alignItems: 'center',
