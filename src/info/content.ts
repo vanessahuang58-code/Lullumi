@@ -62,7 +62,7 @@ export const promises = [
   },
 ] as const;
 
-/** The first things a new parent asks. The rest are on the FAQ page. */
+/** The first things a new parent asks. The rest are on the Contact page. */
 export const firstQuestions = [
   {
     question: 'What ages is it for?',
@@ -102,6 +102,22 @@ export const mission = {
       text: 'The best part of a story is sharing it. Lullumi is made for grown-ups and children side by side.',
     },
   ],
+} as const;
+
+/** The page about Lullumi's world, by night and by day. */
+export const world = {
+  intro:
+    'High above the clouds is the place where our stories live. It changes slowly from night to day, and there is a book waiting at every hour.',
+  bedtime: {
+    title: 'The galaxy at night',
+    text: 'Quiet stars, soft light and gentle stories that end with goodnight.',
+    picture: 'A soft violet galaxy full of glowing stars.',
+  },
+  daytime: {
+    title: 'The castle in the clouds',
+    text: 'Morning comes, the castle wakes up, and big adventures begin.',
+    picture: 'A castle above pink and gold clouds in the morning.',
+  },
 } as const;
 
 /** Books that show what Lullumi's stories are like, by their ids in the library. */

@@ -1,4 +1,4 @@
-import { S, kid } from '../shorthands.mjs';
+import { S, kid, luna } from '../shorthands.mjs';
 
 export default {
   'night-night-noisy-farm': {
@@ -108,7 +108,7 @@ export default {
     ground: 'meadow',
     subjects: [
       S('cat', 300, 440, 0.9, { mouth: 'smile' }),
-      S('wolf', 490, 600, 0.42, { mouth: 'smile' }),
+      luna(490, 600, 0.42, { mouth: 'smile' }),
       kid(110, 610, 0.5, { pose: 'point', mouth: 'smile' }),
       S('frog', 300, 670, 0.22),
       S('cygnet', 400, 700, 0.2),

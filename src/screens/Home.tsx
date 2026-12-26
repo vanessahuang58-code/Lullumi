@@ -47,7 +47,7 @@ export function Home() {
               {welcome.line}
             </Text>
             <Inline gap="3" wrap="wrap">
-              <SparkLink href="/examples">Read a story free</SparkLink>
+              <SparkLink href="/world">Read a story free</SparkLink>
               <LibraryButton soft />
             </Inline>
           </View>
@@ -58,8 +58,10 @@ export function Home() {
       </Band>
 
       <Band ground="violet">
-        <TimeOfDay />
-        <HomeStarter />
+        <View style={styles.stories}>
+          <TimeOfDay />
+          <HomeStarter />
+        </View>
       </Band>
 
       <HomeWelcome />
@@ -73,7 +75,7 @@ export function Home() {
             Try Lullumi first. No account needed.
           </Text>
           <Inline gap="3" justify="center" align="center" wrap="wrap">
-            <SparkLink href="/examples">Read a story free</SparkLink>
+            <SparkLink href="/world">Read a story free</SparkLink>
             <SignUpButton />
           </Inline>
           <Inline justify="center">
@@ -92,7 +94,14 @@ function TimeOfDay() {
   return (
     <Stack gap="6">
       <Stack gap="3">
-        <BouncyHeading level={2} letter={(letter) => <Text role="heading">{letter}</Text>}>
+        <BouncyHeading
+          level={2}
+          letter={(letter) => (
+            <Text role="heading" style={styles.asking}>
+              {letter}
+            </Text>
+          )}
+        >
           What time is it?
         </BouncyHeading>
         <Inline
@@ -170,7 +179,10 @@ const styles = StyleSheet.create({
   // Side by side where both fit, one under the other on a phone.
   hero: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 36 },
   half: { flexGrow: 1, flexShrink: 1, flexBasis: 300 },
+  stories: { gap: 48 },
   pitch: { gap: 18 },
+  // As large as the other bands' headings.
+  asking: { fontSize: 32, lineHeight: 42 },
   headline: { fontSize: 46, lineHeight: 54 },
   line: { fontSize: 18, lineHeight: 27, maxWidth: 440 },
   center: { textAlign: 'center' },

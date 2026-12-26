@@ -8,7 +8,7 @@ import { ThemeRoot } from '@/theme/ThemeRoot';
 import { HomeWelcome } from './HomeWelcome';
 
 describe('HomeWelcome', () => {
-  it('shows each step with its own picture, and the way to the FAQ', () => {
+  it('shows each step with its own picture, and the ways to the companions and more questions', () => {
     render(
       <DataProvider>
         <ThemeRoot>
@@ -19,8 +19,11 @@ describe('HomeWelcome', () => {
     for (const step of ['Make your hero', 'Open a book', 'Choose what happens'])
       expect(screen.getByRole('heading', { level: 3, name: step })).toBeTruthy();
     expect(screen.getByRole('img', { name: /gold star in her long brown hair/ })).toBeTruthy();
+    expect(screen.getByRole('link', { name: 'Meet the companions' }).getAttribute('href')).toMatch(
+      /\/crew$/,
+    );
     expect(screen.getByRole('link', { name: 'More questions' }).getAttribute('href')).toMatch(
-      /\/faq$/,
+      /\/contact$/,
     );
   });
 

@@ -8,7 +8,7 @@ import { SideMenu } from './SideMenu';
 
 jest.mock('expo-router', () => ({
   ...jest.requireActual<typeof import('expo-router')>('expo-router'),
-  usePathname: () => '/faq',
+  usePathname: () => '/contact',
 }));
 
 function renderMenu() {

@@ -8,6 +8,7 @@
     "@reactive/silk-core": "file:./vendor/silk/silk-core.tgz",
     "@reactive/silk-native": "file:./vendor/silk/silk-native.tgz",
     "expo": "~58.1.1",
+    "expo-asset": "~58.0.21",
     "expo-constants": "~58.0.16",
     "expo-font": "~58.0.12",
     "expo-image": "~58.0.19",

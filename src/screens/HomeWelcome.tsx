@@ -57,6 +57,13 @@ export function HomeWelcome() {
             <Text role="body">
               Lumi, Luna, Dream, Nova and the rest of the crew have stories of their own.
             </Text>
+            <Inline>
+              <Link href="/crew" asChild>
+                <Button tone="accent" size="lg">
+                  Meet the companions
+                </Button>
+              </Link>
+            </Inline>
           </View>
         </View>
       </Band>
@@ -76,7 +83,7 @@ export function HomeWelcome() {
           <Question key={asked.question} {...asked} startOpen={at === 0} />
         ))}
         <Inline>
-          <Link href="/faq" asChild>
+          <Link href="/contact" asChild>
             <Button variant="soft" tone="accent" size="md">
               More questions
             </Button>

@@ -1,6 +1,7 @@
-/** The pages about Lullumi, in the side menu's order. */
+/** The side menu's tabs, in the order Vanessa gave them. */
 export const infoPages = [
-  { href: '/faq', icon: '💬', title: 'FAQ & contact' },
-  { href: '/examples', icon: '📖', title: 'Examples of stories' },
-  { href: '/mission', icon: '🌟', title: 'Our mission' },
+  { href: '/crew', icon: '🦊', title: 'Meet the companions' },
+  { href: '/world', icon: '🏰', title: 'Step into our world' },
+  { href: '/contact', icon: '💌', title: 'Contact' },
+  { href: '/our-story', icon: '🌟', title: 'Our story' },
 ] as const;
