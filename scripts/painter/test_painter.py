@@ -162,7 +162,7 @@ class HelpersTest(unittest.TestCase):
         self.assertEqual(filled[..., 0].max(), 0)
         self.assertGreater(filled[48, 32, 2], filled[48, 63, 2])
         self.assertEqual(filled[5, 5].tolist(), list(BLUE))
-        with self.assertRaisesRegex(ValueError, 'bigger margin'):
+        with self.assertRaisesRegex(ValueError, 'whole page'):
             fill(picture, Image.new('L', picture.size, 255))
 
     def test_zoom_box_stays_on_the_page(self):

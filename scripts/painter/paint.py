@@ -43,8 +43,7 @@ def main() -> None:
         command.add_argument('--model-path')
         command.add_argument('--lora', nargs='*', help='trained style files')
         command.add_argument('--out', type=Path, required=True)
-    for command, strength in ((redraw, 0.6), (repair, 1.0)):
-        command.add_argument('--strength', type=float, default=strength)
+    redraw.add_argument('--strength', type=float, default=0.6)
 
     args = parser.parse_args()
     painter = Painter.load(quantize=8, model_path=args.model_path, lora_paths=args.lora)
@@ -62,7 +61,6 @@ def main() -> None:
                 seed=seed,
                 references=references,
                 steps=args.steps,
-                strength=args.strength,
                 margin=args.margin,
             )
     else:

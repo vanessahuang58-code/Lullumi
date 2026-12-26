@@ -28,7 +28,7 @@ python paint.py repair --page page.png --mask hand.png --ref hero.png --seeds 1 
 ```
 
 - A repair mask is white where to repaint and black elsewhere, the same shape as the page. In the
-  prompt, image 1 is the zoomed-in cut-out and the `--ref` pictures follow.
+  prompt, image 1 is the zoomed-in cut-out, spot covered, and the `--ref` pictures follow.
 - The painter sees the spot covered with the colors around it, so say in the prompt everything that
   belongs there.
 - `--lora` loads a style trained on klein's base model.

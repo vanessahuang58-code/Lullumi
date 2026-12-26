@@ -107,7 +107,6 @@ class Painter:
         seed: int,
         references: list[Image.Image] | None = None,
         steps: int = 4,
-        strength: float = 1.0,
         margin: float = 0.5,
         feather: int = 12,
     ) -> Image.Image:
@@ -124,20 +123,19 @@ class Painter:
         cutout = page.crop(box)
         size = work_size(cutout.size)
         large = cutout.resize(size, Image.LANCZOS)
-        area = soft.crop(box)
-        surroundings = fill(large, _fit(area.point(lambda value: 255 * (value > 0)), size))
+        edge = soft.crop(box)
+        covered = fill(large, _fit(edge.point(lambda value: 255 * (value > 0)), size))
         painted = self.paint(
             prompt,
             seed=seed,
             size=size,
             steps=steps,
-            references=[surroundings, *(references or [])],
-            start=large,
-            strength=strength,
-            mask=area,
+            references=[covered, *(references or [])],
+            start=covered,
+            mask=edge,
         )
         result = page.copy()
-        result.paste(painted.resize(cutout.size, Image.LANCZOS), box[:2], area)
+        result.paste(painted.resize(cutout.size, Image.LANCZOS), box[:2], edge)
         return result
 
     def _read(self, prompt: str) -> tuple[mx.array, mx.array]:
@@ -234,9 +232,10 @@ def fill(picture: Image.Image, hole: Image.Image, detail: int = 96) -> Image.Ima
     # A small pixel is only known if no part of it lies in the hole.
     unknown = np.asarray(hole.resize(size, Image.BOX))[..., None] > 0
     if unknown.all():
-        raise ValueError('The spot covers the whole cut-out: use a bigger margin.')
+        raise ValueError('Nothing around the hole to fill it from: use `paint` for a whole page.')
     known = np.asarray(picture.resize(size, Image.BOX)).astype(np.float32)
     colors = np.where(unknown, known[~unknown[..., 0]].mean(axis=0), known)
+    # Each pass carries colors one small pixel further, and this many even them out.
     for _ in range(detail * 10):
         around = np.pad(colors, ((1, 1), (1, 1), (0, 0)), mode='edge')
         average = (around[2:, 1:-1] + around[:-2, 1:-1] + around[1:-1, 2:] + around[1:-1, :-2]) / 4
