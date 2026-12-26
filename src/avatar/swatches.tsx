@@ -203,7 +203,7 @@ export function drawnPetOption(label: string, frame: number): Option {
 }
 
 /** A friend painted in the final style, shown by its head and shoulders. */
-export function cutPetOption(label: string, pet: CutPet): Option {
+export function cutPetOption(label: string, pet: CutPet, outfit?: number): Option {
   return {
     label,
     render: ({ w, h }) => {
@@ -212,7 +212,7 @@ export function cutPetOption(label: string, pet: CutPet): Option {
       return (
         <View style={{ width: w, height: h, overflow: 'hidden' }}>
           <Image
-            source={cutPets[pet]}
+            source={outfit ?? cutPets[pet]}
             style={{
               position: 'absolute',
               width: size,

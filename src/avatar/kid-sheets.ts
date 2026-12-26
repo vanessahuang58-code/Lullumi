@@ -165,6 +165,7 @@ export const kidSheets: Readonly<Record<Kid, KidSheets>> = {
     shoesPattern: girlShoesPattern,
     hair: [
       girlHairLongWaves,
+      girlHairBald,
       girlHairHighPonytail,
       girlHairTwoBraids,
       girlHairSpaceBuns,
@@ -180,10 +181,10 @@ export const kidSheets: Readonly<Record<Kid, KidSheets>> = {
       girlHairAfro,
       girlHairBoxBraids,
       girlHairLocs,
-      girlHairBald,
     ],
     hairUnderHat: [
       girlHairLongWavesHat,
+      girlHairBaldHat,
       girlHairHighPonytailHat,
       girlHairTwoBraidsHat,
       girlHairSpaceBunsHat,
@@ -199,7 +200,6 @@ export const kidSheets: Readonly<Record<Kid, KidSheets>> = {
       girlHairAfroHat,
       girlHairBoxBraidsHat,
       girlHairLocsHat,
-      girlHairBaldHat,
     ],
     outfits: [
       {
@@ -269,6 +269,7 @@ export const kidSheets: Readonly<Record<Kid, KidSheets>> = {
     shoesPattern: boyShoesPattern,
     hair: [
       boyHairMessy,
+      boyHairBald,
       boyHairWolfCut,
       boyHairCurtainHair,
       boyHairBowlCut,
@@ -284,10 +285,10 @@ export const kidSheets: Readonly<Record<Kid, KidSheets>> = {
       boyHairLocsPonytail,
       boyHairLongLocs,
       boyHairBuzzCut,
-      boyHairBald,
     ],
     hairUnderHat: [
       boyHairMessyHat,
+      boyHairBaldHat,
       boyHairWolfCutHat,
       boyHairCurtainHairHat,
       boyHairBowlCutHat,
@@ -303,7 +304,6 @@ export const kidSheets: Readonly<Record<Kid, KidSheets>> = {
       boyHairLocsPonytailHat,
       boyHairLongLocsHat,
       boyHairBuzzCutHat,
-      boyHairBaldHat,
     ],
     outfits: [
       {

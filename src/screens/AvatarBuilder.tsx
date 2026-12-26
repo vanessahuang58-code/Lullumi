@@ -5,7 +5,7 @@ import { Stack as Screen, useLocalSearchParams, useRouter } from 'expo-router';
 import { useRef, useState, type ComponentRef } from 'react';
 import { ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 
-import { companionRibbon, glow, kidSize, paper, petTabSheet, sky } from '@/avatar/art';
+import { companionRibbon, glow, kidSize, outfitArt, paper, petTabSheet, sky } from '@/avatar/art';
 import type { Focus, KidPart } from '@/avatar/camera';
 import { Choices } from '@/avatar/Choices';
 import { Hero, KidWindow } from '@/avatar/Hero';
@@ -25,6 +25,7 @@ import {
   clothColors,
   companionLabel,
   companions,
+  cutOf,
   eyeColors,
   freckles,
   garmentColor,
@@ -37,7 +38,6 @@ import {
   markingsFor,
   patternsFor,
   petEyeColors,
-  petFurColors,
   petLayers,
   petSexes,
   thingsFor,
@@ -794,19 +794,14 @@ function friendFace(c: (typeof companions)[number], name: string): Option {
 }
 
 /** The dress-up page's tabs, in the order of their icons in the tab sheet. */
-const friendTabs = [
-  'Head Accessory',
-  'Body Accessory',
-  'Color & Pattern',
-  'Style Details',
-] as const;
+const friendTabs = ['Head Accessory', 'Body Accessory', 'Markings', 'Style Details'] as const;
 type FriendTab = 0 | 1 | 2 | 3;
 
 /**
  * Page 3, "Customize Your Companion!": the friend picked on page 2, dressed up
- * at once. Four tabs: a head thing, a body thing, fur colour and markings
- * (each friend has its own), and girl or boy (girls get eyelashes) and eye
- * colour. Fur colours also sit along the bottom. Its name stays its own, and
+ * at once. Four tabs: a head thing, a body thing, markings (each friend has
+ * its own), and girl or boy (girls get eyelashes) and eye colour. Fur always
+ * stays as Vanessa painted it. Its name stays its own, and
  * the Moonmoths come as they are.
  */
 function Friend({ look, set }: { readonly look: LookValues; readonly set: Setter }) {
@@ -823,21 +818,33 @@ function Friend({ look, set }: { readonly look: LookValues; readonly set: Setter
     );
   }
   const info = petLayers[pet];
-  const fur = petFurColors[look.petFur]?.[1] || info.fur;
+  const fur = info.fur;
   const cell = { w: 76, h: 66 };
+  const cut = cutOf(look.companion);
   const things = (kind: 'head' | 'body') =>
     thingsFor(look.companion, kind).map((name, i) =>
-      i === 0 ? noneOption() : petThingOption(name, kind),
+      cut
+        ? cutPetOption(i === 0 ? 'Just me' : name, cut, outfitArt[cut]?.[i - 1])
+        : i === 0
+          ? noneOption()
+          : petThingOption(name, kind),
     );
+  const outfits = things('head');
   const grid =
     tab === 0 ? (
-      <OptionGrid
-        title="Head accessory"
-        options={things('head')}
-        picked={look.petHead}
-        onPick={set('petHead')}
-        cell={cell}
-      />
+      cut && outfits.length === 1 ? (
+        <Text role="bodySm" style={styles.note}>
+          New outfits for {companion.name} are on the way!
+        </Text>
+      ) : (
+        <OptionGrid
+          title={cut ? 'Outfits' : 'Head accessory'}
+          options={outfits}
+          picked={look.petHead}
+          onPick={set('petHead')}
+          cell={cell}
+        />
+      )
     ) : tab === 1 ? (
       <OptionGrid
         title="Body accessory"
@@ -882,43 +889,21 @@ function Friend({ look, set }: { readonly look: LookValues; readonly set: Setter
   return (
     <View>
       <View style={styles.tabs} accessibilityRole="tablist">
-        {friendTabs.map((label, i) => (
-          <Tab key={label} label={label} on={tab === i} onPress={() => setTab(i as FriendTab)}>
-            <TabIcon index={i} />
-          </Tab>
-        ))}
+        {friendTabs.map((label, i) => {
+          if (cut && i === 1) return null;
+          const name = cut && i === 0 ? 'Outfits' : label;
+          return (
+            <Tab key={label} label={name} on={tab === i} onPress={() => setTab(i as FriendTab)}>
+              <TabIcon index={i} />
+            </Tab>
+          );
+        })}
       </View>
       <Parchment>
         <View style={styles.gridBox}>{grid}</View>
-        <View style={styles.swatchBar}>
-          <View style={styles.swatchBox}>
-            <OptionRow
-              title="Fur Color"
-              options={petFurColors.map(([name, color]) =>
-                color ? colorOption(name, color) : thumbOrDrawn(companion, name),
-              )}
-              picked={look.petFur}
-              onPick={set('petFur')}
-              size={{ w: 42, h: 42 }}
-            />
-          </View>
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel="Markings"
-            onPress={() => setTab(2)}
-            style={styles.pawBox}
-          >
-            <TabIcon index={4} />
-          </Pressable>
-        </View>
       </Parchment>
     </View>
   );
-}
-
-/** The friend's own face, for its natural fur. */
-function thumbOrDrawn(c: (typeof companions)[number], name: string): Option {
-  return { ...friendFace(c, name), round: true };
 }
 
 /** A tab's picture (a hat, a shirt, a paint palette or sparkles), or the paw. */

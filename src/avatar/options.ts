@@ -469,8 +469,30 @@ const wardrobes: Readonly<Record<PetId, { head: readonly string[]; body: readonl
   },
 };
 
-/** A friend's head things or body things, None first. */
+/**
+ * Whole outfits painted on a friend, in the order of `outfitArt`. Vanessa found
+ * drawn hats and collars laid on her paintings unnatural (12-26), so a friend
+ * wears one painted outfit at a time, kept in `petHead`.
+ */
+export const petOutfits: Readonly<Partial<Record<CutPet, readonly string[]>>> = {
+  lumi: ['Cozy beanie', 'Little wizard', 'Flower crown'],
+  luna: ['Cozy beanie', 'Moon cape', 'Flower crown'],
+  lulu: ['Cozy beanie', 'Flower crown'],
+};
+
+/** The painted friend a companion is, if any. */
+export function cutOf(companion: number): CutPet | undefined {
+  const art = companions[companion]?.art;
+  return art && 'cut' in art ? art.cut : undefined;
+}
+
+/**
+ * A friend's head things or body things, None first. Painted friends wear
+ * outfits instead: their head list is the outfits and their body list is empty.
+ */
 export function thingsFor(companion: number, kind: 'head' | 'body'): readonly string[] {
+  const cut = cutOf(companion);
+  if (cut) return ['None', ...(kind === 'head' ? (petOutfits[cut] ?? []) : [])];
   const pet = companions[companion]?.pet;
   return ['None', ...(pet ? wardrobes[pet][kind] : [])];
 }
