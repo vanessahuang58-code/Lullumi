@@ -1,8 +1,8 @@
 // Works out a simple drawing for an answer at a story's choice moment, from its
 // words and emoji: the child big in the middle of the book's own place, posed
 // for the action (waving, hugging, cheering, pointing, hushing), with the thing
-// the answer names beside them, or the story's own friend when it names none,
-// and a touch in the air (music notes, hearts, bubbles, leaves...).
+// the answer names beside them, or its emoji when the toolkit draws nothing for
+// it, and a touch in the air (music notes, hearts, bubbles, leaves...).
 // Hand-made specs in ./specs.mjs win over these.
 import { animals } from '../covers/characters.mjs';
 import { objects, props } from '../covers/objects.mjs';
@@ -283,20 +283,6 @@ const placeOf = (story) =>
  */
 export const closeUp = (svg) => svg.replace('viewBox="0 0 600 800"', 'viewBox="60 160 480 640"');
 
-/**
- * Paints an answer's emoji, big and softly glowing, into a drawing at (x, y),
- * under the paper texture so it sits in the picture like the rest.
- */
-export function withEmoji(svg, emoji) {
-  if (!emoji) return svg;
-  const { icon, x, y } = emoji;
-  const glyph = icon.replace(/[&<>]/g, '');
-  const art = `<radialGradient id="emoji-glow"><stop offset="0" stop-color="#fff8e6" stop-opacity="0.75"/><stop offset="1" stop-color="#fff8e6" stop-opacity="0"/></radialGradient><circle cx="${x}" cy="${y}" r="120" fill="url(#emoji-glow)"/><text x="${x}" y="${y}" font-family="Noto Color Emoji" font-size="150" text-anchor="middle" dominant-baseline="central">${glyph}</text>`;
-  const overlays = '<rect width="600" height="800" fill="url(#light)"/>';
-  if (!svg.includes(overlays)) throw new Error('withEmoji: the cover layout changed');
-  return svg.replace(overlays, art + overlays);
-}
-
 /** The spec of the drawing for one answer (index 0 or 1) of one choice moment. */
 export function autoSpec(story, coverSpec, answer, index) {
   // The answer's own emoji and words say most; its story line only when they don't.
@@ -348,9 +334,11 @@ export function autoSpec(story, coverSpec, answer, index) {
     ...place,
     subjects: [child, ...back],
     front,
-    props: air && props[air] ? [air] : ['sparkles'],
+    props: [
+      air && props[air] ? air : 'sparkles',
+      // Nothing the toolkit draws: the answer's own emoji stands beside the child instead.
+      ...(thing ? [] : [{ kind: 'emoji', icon: answer.icon, x: besideX, y: 520 }]),
+    ],
     noHalo: true,
-    // Nothing the toolkit draws: the answer's own emoji stands beside the child instead.
-    emoji: thing ? undefined : { icon: answer.icon, x: besideX, y: 520 },
   };
 }
