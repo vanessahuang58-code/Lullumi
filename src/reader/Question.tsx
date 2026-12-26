@@ -17,6 +17,7 @@ import { brand, galaxy } from '@/theme/palette';
 
 import type { Picture } from './books';
 import { MovingPicture } from './MovingPicture';
+import type { ReaderWords } from './readerWords';
 
 /** One answer a child can tap: a big picture to pick by, and its words. */
 export interface Answer {
@@ -32,6 +33,7 @@ export interface Answer {
  * picture on a glowing moon, so a child who can't read yet can still choose.
  */
 export function Question({
+  say,
   ask,
   answers,
   picked,
@@ -39,6 +41,8 @@ export function Question({
   picture,
   night,
 }: {
+  /** The reader's words and voice, in the story's language. */
+  readonly say: ReaderWords;
   readonly ask: string;
   readonly answers: readonly Answer[];
   /** The answer picked before, or -1 for none yet. */
@@ -49,14 +53,14 @@ export function Question({
   readonly night: boolean;
 }) {
   const shown = usePagerIsActive();
-  const reader = useReadAloud(ask, answers, night, shown);
+  const reader = useReadAloud(say, ask, answers, night, shown);
   // Pages out of sight in a pager stay still, like their pictures.
   const still = useReducedMotion() || !shown;
   return (
     <Stack gap="5" style={styles.moment}>
-      <MovingPicture picture={picture} label="The story so far" night={night} wide />
+      <MovingPicture picture={picture} label={say.storySoFar} night={night} wide />
       <View style={styles.askRow}>
-        <ReadAloudButton reading={reader.part !== undefined} onPress={reader.toggle} />
+        <ReadAloudButton say={say} reading={reader.part !== undefined} onPress={reader.toggle} />
         <Heading level="2" size="lg" style={[styles.center, styles.shrink]}>
           {ask}
         </Heading>
@@ -86,11 +90,17 @@ export function Question({
 type Part = 'ask' | number;
 
 /**
- * Reads the question and then each answer aloud in the device's voice, for a
+ * Reads the question and then each answer aloud in the device's voice for the story's language, for a
  * child who can't read it yet, and says which part it is on so that answer's
  * card can light up. Slower at night. Stops when the page is left.
  */
-function useReadAloud(ask: string, answers: readonly Answer[], night: boolean, shown: boolean) {
+function useReadAloud(
+  say: ReaderWords,
+  ask: string,
+  answers: readonly Answer[],
+  night: boolean,
+  shown: boolean,
+) {
   const [part, setPart] = useState<Part | undefined>(undefined);
   // Each reading gets a number, so a stopped one can't light a card up later.
   const run = useRef(0);
@@ -114,7 +124,7 @@ function useReadAloud(ask: string, answers: readonly Answer[], night: boolean, s
       { part: 'ask', text: ask },
       ...answers.map((answer, index) => ({
         part: index,
-        text: asked(index === 0 ? answer.label : `Or ${lowerFirst(answer.label)}`),
+        text: say.answerAsked(answer.label, index),
       })),
     ];
     const sayFrom = (at: number) => {
@@ -127,6 +137,7 @@ function useReadAloud(ask: string, answers: readonly Answer[], night: boolean, s
       }
       setPart(line.part);
       Speech.speak(line.text, {
+        language: say.voice,
         rate: night ? 0.8 : 0.9,
         pitch: 1.05,
         onDone: () => sayFrom(at + 1),
@@ -158,25 +169,20 @@ function endReading(
   void Speech.stop().then(after);
 }
 
-/** An answer read as a question, unless it already ends in its own ! or ?. */
-const asked = (text: string) => (/[!?.…]$/.test(text) ? text : `${text}?`);
-
-/** "A raincoat" as said after "or": "a raincoat". */
-const lowerFirst = (text: string) =>
-  text.replace(/^[A-Z](?=[a-z ])/, (first) => first.toLowerCase());
-
 /** A big round speaker button by the question: tap to hear it, tap again to stop. */
 function ReadAloudButton({
+  say,
   reading,
   onPress,
 }: {
+  readonly say: ReaderWords;
   readonly reading: boolean;
   readonly onPress: () => void;
 }) {
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={reading ? 'Stop reading' : 'Read it to me'}
+      accessibilityLabel={reading ? say.stopReading : say.readItToMe}
       onPress={onPress}
       style={({ pressed, hovered }) => [
         styles.speaker,

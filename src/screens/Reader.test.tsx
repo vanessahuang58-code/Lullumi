@@ -2,7 +2,7 @@ import { DataProvider } from '@data-client/react';
 import { beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 
-import { loadSaved } from '@/storage/device';
+import { loadSaved, save } from '@/storage/device';
 import { ThemeRoot } from '@/theme/ThemeRoot';
 
 import { Reader } from './Reader';
@@ -24,6 +24,7 @@ const speech = jest.requireMock<{ speak: jest.Mock; stop: jest.Mock }>('expo-spe
 
 jest.mock('@/stories/library');
 jest.mock('@/stories/choiceArt');
+jest.mock('@/stories/translations');
 const { mockLoad } = jest.requireMock<{ mockLoad: { fails: number } }>('@/stories/library');
 
 function renderReader(book?: string) {
@@ -146,6 +147,24 @@ describe('Reader', () => {
     expect(said().slice(1)).toEqual(['A raincoat?', 'Or an umbrella?']);
     done();
     expect(screen.getByRole('button', { name: 'Read it to me' })).toBeTruthy();
+  });
+
+  it('reads a translated book, and its question aloud, in the family’s language', async () => {
+    save('language', { language: 'es' });
+    renderReader('night-the-stars-fell-down');
+    fireEvent.change(await screen.findByPlaceholderText('Nombre del niño o la niña'), {
+      target: { value: 'Arya' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: /Abrir el libro/ }));
+    const nextPage = () =>
+      fireEvent.click(screen.getByRole('button', { name: 'Página siguiente' }));
+    nextPage();
+    nextPage();
+    fireEvent.click(screen.getByRole('button', { name: 'Léemelo' }));
+    await screen.findByRole('button', { name: 'Dejar de leer' });
+    const [text, options] = speech.speak.mock.calls[0]!;
+    expect(text).toContain('Arya');
+    expect(options).toMatchObject({ language: 'es-US' });
   });
 
   it('stops reading when an answer is picked, and never stops a voice it did not start', async () => {

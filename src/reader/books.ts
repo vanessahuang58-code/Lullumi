@@ -19,6 +19,8 @@ export interface Book {
   readonly pictures: readonly Picture[];
   /** A picture of each answer at its choice moments, one list per moment; none for a made story. */
   readonly answers?: readonly (readonly Picture[])[] | undefined;
+  /** The language the story's words are in, which the reader around them speaks too; English when left out. */
+  readonly language?: Language;
 }
 
 /** A round clock face painted in a (square) picture, as fractions of its side. */
@@ -84,10 +86,11 @@ export async function loadBook(id: string, language: Language = 'en'): Promise<B
     },
   );
   const story = words ? inLanguage(english, words) : english;
+  const spoken: Language = words ? language : 'en';
   const painted = paintedPages.get(id);
-  if (painted) return { story, pictures: painted, answers };
+  if (painted) return { story, pictures: painted, answers, language: spoken };
   const cover = drawnCover(id);
-  return { story, pictures: story.scenes.map(() => cover), answers };
+  return { story, pictures: story.scenes.map(() => cover), answers, language: spoken };
 }
 
 /** One book, ready to read in a language; a book's words never change while the app runs. */
