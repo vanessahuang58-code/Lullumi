@@ -21,6 +21,8 @@ async function leafBoxes(page: Page) {
       if (el.closest('[data-testid="sr-only"]')) continue;
       // The gold frame's corner pictures are mostly see-through; the pane's padding keeps text off the gold.
       if (el.closest('[data-testid="gilded-frame"]')) continue;
+      // See-through lights that shine over what's near them by design.
+      if (el.closest('[data-testid="star-frame"], [data-testid="twinkle"]')) continue;
       const isText = Array.from(el.childNodes).some(
         (n) => n.nodeType === Node.TEXT_NODE && n.textContent?.trim(),
       );

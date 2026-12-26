@@ -7,13 +7,14 @@ import balloonCandy from '@/assets/brand/home/slides/balloon-candy.webp';
 import bigFeelings from '@/assets/brand/home/slides/big-feelings.webp';
 import flyingBook from '@/assets/brand/home/slides/flying-book.webp';
 import foodWorld from '@/assets/brand/home/slides/food-world.webp';
+import foxAndGlowingBook from '@/assets/brand/home/slides/fox-and-glowing-book.webp';
 import glassWhale from '@/assets/brand/home/slides/glass-whale.webp';
 import popUpAdventure from '@/assets/brand/home/slides/pop-up-adventure.webp';
 import superheroFriends from '@/assets/brand/home/slides/superhero-friends.webp';
 import underseaBook from '@/assets/brand/home/slides/undersea-book.webp';
 import childIsTheHero from '@/assets/brand/home/slides/your-child-is-the-hero.webp';
 import { brand } from '@/theme/palette';
-import { GildedFrame } from '@/ui/GildedFrame';
+import { frameRadius, frameRatio, StarFrame } from '@/ui/StarFrame';
 import { useHydrated } from '@/ui/useHydrated';
 
 /** How long each picture stays before the next slides in. */
@@ -58,6 +59,11 @@ export const slides = [
     source: foodWorld,
     label:
       'The friends, as frosted cookies, sail a taco boat through a land of giant food: explore, imagine, read and grow.',
+  },
+  {
+    source: foxAndGlowingBook,
+    label:
+      'Lumi the fox reads a glowing storybook on the clouds under the moon: personalized, read-along stories that build reading skills.',
   },
   {
     source: superheroFriends,
@@ -115,8 +121,8 @@ export function HomeSlides() {
         ))}
         <Pager.Indicator style={[styles.dots, { backgroundColor: theme.semantic.color.surface }]} />
       </Pager.Root>
-      <View style={styles.gilded} pointerEvents="none">
-        <GildedFrame radius={pictureRadius} />
+      <View style={styles.border} pointerEvents="none">
+        <StarFrame still={reduced || paused} />
       </View>
       <View style={styles.arrows} pointerEvents="box-none">
         <Arrow label="Previous picture" onPress={() => turn(-1)}>
@@ -165,21 +171,17 @@ function Arrow({
   );
 }
 
-/** The tallest picture's shape, so the labels along the bottoms are never cut off. */
-const pictureRatio = 1228 / 1265;
-const pictureRadius = 28;
-
 const styles = StyleSheet.create({
   // On either side of the dots, so they never cover a friend's face on a phone.
   arrows: {
     position: 'absolute',
     bottom: 0,
-    width: 300,
+    width: '100%',
+    maxWidth: 312,
     alignSelf: 'center',
     flexDirection: 'row',
     justifyContent: 'space-between',
   },
-  gilded: { position: 'absolute', top: 0, left: 0, right: 0, aspectRatio: pictureRatio },
   arrow: {
     width: 44,
     height: 44,
@@ -191,8 +193,11 @@ const styles = StyleSheet.create({
   },
   arrowInk: { color: brand.night, fontSize: 32, lineHeight: 36, fontWeight: 700 },
   frame: { width: '100%', maxWidth: 620, alignSelf: 'center' },
-  // All near square, so filling the frame trims a sliver at the sides.
-  art: { width: '100%', aspectRatio: pictureRatio, borderRadius: pictureRadius },
+  // The tallest picture's shape, so the labels along the bottoms are never cut off. The
+  // others are near square, so filling the frame trims a sliver at the sides.
+  art: { width: '100%', aspectRatio: frameRatio, borderRadius: frameRadius },
+  // Over the picture alone, not the dots below it.
+  border: { position: 'absolute', top: 0, left: 0, right: 0, aspectRatio: frameRatio },
   // Below the pictures, since some have labels painted along their bottom edge.
   // On a pill of their own, so they show against any sky.
   dots: {
@@ -206,5 +211,5 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
     borderRadius: 999,
   },
-  pause: { position: 'absolute', top: 34, right: 34, opacity: 0.85 },
+  pause: { position: 'absolute', top: 20, right: 20, opacity: 0.85 },
 });
