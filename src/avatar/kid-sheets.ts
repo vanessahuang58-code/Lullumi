@@ -1,4 +1,100 @@
 /** Each kid's painted layer sheets, in the order of the names in kid-layers.json. */
+import girlFireLongWaves from '@/assets/avatar/kids/girl/fire-long-waves.webp';
+import girlFireBald from '@/assets/avatar/kids/girl/fire-bald.webp';
+import girlFireHighPonytail from '@/assets/avatar/kids/girl/fire-high-ponytail.webp';
+import girlFireTwoBraids from '@/assets/avatar/kids/girl/fire-two-braids.webp';
+import girlFireSpaceBuns from '@/assets/avatar/kids/girl/fire-space-buns.webp';
+import girlFireShortBob from '@/assets/avatar/kids/girl/fire-short-bob.webp';
+import girlFireLittlePigtails from '@/assets/avatar/kids/girl/fire-little-pigtails.webp';
+import girlFireHalfUpPonytail from '@/assets/avatar/kids/girl/fire-half-up-ponytail.webp';
+import girlFireCurlyPigtails from '@/assets/avatar/kids/girl/fire-curly-pigtails.webp';
+import girlFireLowBun from '@/assets/avatar/kids/girl/fire-low-bun.webp';
+import girlFireShaggyWaves from '@/assets/avatar/kids/girl/fire-shaggy-waves.webp';
+import girlFireLowPonytail from '@/assets/avatar/kids/girl/fire-low-ponytail.webp';
+import girlFireSpiralCurls from '@/assets/avatar/kids/girl/fire-spiral-curls.webp';
+import girlFireCurlyPuffs from '@/assets/avatar/kids/girl/fire-curly-puffs.webp';
+import girlFireAfro from '@/assets/avatar/kids/girl/fire-afro.webp';
+import girlFireBoxBraids from '@/assets/avatar/kids/girl/fire-box-braids.webp';
+import girlFireLocs from '@/assets/avatar/kids/girl/fire-locs.webp';
+import girlFireBraidedPonytail from '@/assets/avatar/kids/girl/fire-braided-ponytail.webp';
+import girlFireLongStraight from '@/assets/avatar/kids/girl/fire-long-straight.webp';
+import girlFireSideBraid from '@/assets/avatar/kids/girl/fire-side-braid.webp';
+import girlFireMessyTopBun from '@/assets/avatar/kids/girl/fire-messy-top-bun.webp';
+import girlFireRoseBuns from '@/assets/avatar/kids/girl/fire-rose-buns.webp';
+import girlFireBraidedCrown from '@/assets/avatar/kids/girl/fire-braided-crown.webp';
+import girlFireGlamourWaves from '@/assets/avatar/kids/girl/fire-glamour-waves.webp';
+import girlElectricLongWaves from '@/assets/avatar/kids/girl/electric-long-waves.webp';
+import girlElectricBald from '@/assets/avatar/kids/girl/electric-bald.webp';
+import girlElectricHighPonytail from '@/assets/avatar/kids/girl/electric-high-ponytail.webp';
+import girlElectricTwoBraids from '@/assets/avatar/kids/girl/electric-two-braids.webp';
+import girlElectricSpaceBuns from '@/assets/avatar/kids/girl/electric-space-buns.webp';
+import girlElectricShortBob from '@/assets/avatar/kids/girl/electric-short-bob.webp';
+import girlElectricLittlePigtails from '@/assets/avatar/kids/girl/electric-little-pigtails.webp';
+import girlElectricHalfUpPonytail from '@/assets/avatar/kids/girl/electric-half-up-ponytail.webp';
+import girlElectricCurlyPigtails from '@/assets/avatar/kids/girl/electric-curly-pigtails.webp';
+import girlElectricLowBun from '@/assets/avatar/kids/girl/electric-low-bun.webp';
+import girlElectricShaggyWaves from '@/assets/avatar/kids/girl/electric-shaggy-waves.webp';
+import girlElectricLowPonytail from '@/assets/avatar/kids/girl/electric-low-ponytail.webp';
+import girlElectricSpiralCurls from '@/assets/avatar/kids/girl/electric-spiral-curls.webp';
+import girlElectricCurlyPuffs from '@/assets/avatar/kids/girl/electric-curly-puffs.webp';
+import girlElectricAfro from '@/assets/avatar/kids/girl/electric-afro.webp';
+import girlElectricBoxBraids from '@/assets/avatar/kids/girl/electric-box-braids.webp';
+import girlElectricLocs from '@/assets/avatar/kids/girl/electric-locs.webp';
+import girlElectricBraidedPonytail from '@/assets/avatar/kids/girl/electric-braided-ponytail.webp';
+import girlElectricLongStraight from '@/assets/avatar/kids/girl/electric-long-straight.webp';
+import girlElectricSideBraid from '@/assets/avatar/kids/girl/electric-side-braid.webp';
+import girlElectricMessyTopBun from '@/assets/avatar/kids/girl/electric-messy-top-bun.webp';
+import girlElectricRoseBuns from '@/assets/avatar/kids/girl/electric-rose-buns.webp';
+import girlElectricBraidedCrown from '@/assets/avatar/kids/girl/electric-braided-crown.webp';
+import girlElectricGlamourWaves from '@/assets/avatar/kids/girl/electric-glamour-waves.webp';
+import boyFireMessy from '@/assets/avatar/kids/boy/fire-messy.webp';
+import boyFireBald from '@/assets/avatar/kids/boy/fire-bald.webp';
+import boyFireLongCurtains from '@/assets/avatar/kids/boy/fire-long-curtains.webp';
+import boyFireSideSweep from '@/assets/avatar/kids/boy/fire-side-sweep.webp';
+import boyFireSlickBack from '@/assets/avatar/kids/boy/fire-slick-back.webp';
+import boyFireSpiky from '@/assets/avatar/kids/boy/fire-spiky.webp';
+import boyFireSpikyTop from '@/assets/avatar/kids/boy/fire-spiky-top.webp';
+import boyFireBowlCut from '@/assets/avatar/kids/boy/fire-bowl-cut.webp';
+import boyFireLowPonytail from '@/assets/avatar/kids/boy/fire-low-ponytail.webp';
+import boyFireMessyHalfUp from '@/assets/avatar/kids/boy/fire-messy-half-up.webp';
+import boyFireSidePart from '@/assets/avatar/kids/boy/fire-side-part.webp';
+import boyFireFluffyCurtains from '@/assets/avatar/kids/boy/fire-fluffy-curtains.webp';
+import boyFireBigSpikes from '@/assets/avatar/kids/boy/fire-big-spikes.webp';
+import boyFireCurlyTop from '@/assets/avatar/kids/boy/fire-curly-top.webp';
+import boyFireShortCoils from '@/assets/avatar/kids/boy/fire-short-coils.webp';
+import boyFireAfro from '@/assets/avatar/kids/boy/fire-afro.webp';
+import boyFireCornrows from '@/assets/avatar/kids/boy/fire-cornrows.webp';
+import boyFireDreadPonytail from '@/assets/avatar/kids/boy/fire-dread-ponytail.webp';
+import boyFireTwoCornrowBraids from '@/assets/avatar/kids/boy/fire-two-cornrow-braids.webp';
+import boyFireTwists from '@/assets/avatar/kids/boy/fire-twists.webp';
+import boyFireCurlyMohawk from '@/assets/avatar/kids/boy/fire-curly-mohawk.webp';
+import boyFireBraidedBun from '@/assets/avatar/kids/boy/fire-braided-bun.webp';
+import boyFireLongLocs from '@/assets/avatar/kids/boy/fire-long-locs.webp';
+import boyFireBuzzCut from '@/assets/avatar/kids/boy/fire-buzz-cut.webp';
+import boyElectricMessy from '@/assets/avatar/kids/boy/electric-messy.webp';
+import boyElectricBald from '@/assets/avatar/kids/boy/electric-bald.webp';
+import boyElectricLongCurtains from '@/assets/avatar/kids/boy/electric-long-curtains.webp';
+import boyElectricSideSweep from '@/assets/avatar/kids/boy/electric-side-sweep.webp';
+import boyElectricSlickBack from '@/assets/avatar/kids/boy/electric-slick-back.webp';
+import boyElectricSpiky from '@/assets/avatar/kids/boy/electric-spiky.webp';
+import boyElectricSpikyTop from '@/assets/avatar/kids/boy/electric-spiky-top.webp';
+import boyElectricBowlCut from '@/assets/avatar/kids/boy/electric-bowl-cut.webp';
+import boyElectricLowPonytail from '@/assets/avatar/kids/boy/electric-low-ponytail.webp';
+import boyElectricMessyHalfUp from '@/assets/avatar/kids/boy/electric-messy-half-up.webp';
+import boyElectricSidePart from '@/assets/avatar/kids/boy/electric-side-part.webp';
+import boyElectricFluffyCurtains from '@/assets/avatar/kids/boy/electric-fluffy-curtains.webp';
+import boyElectricBigSpikes from '@/assets/avatar/kids/boy/electric-big-spikes.webp';
+import boyElectricCurlyTop from '@/assets/avatar/kids/boy/electric-curly-top.webp';
+import boyElectricShortCoils from '@/assets/avatar/kids/boy/electric-short-coils.webp';
+import boyElectricAfro from '@/assets/avatar/kids/boy/electric-afro.webp';
+import boyElectricCornrows from '@/assets/avatar/kids/boy/electric-cornrows.webp';
+import boyElectricDreadPonytail from '@/assets/avatar/kids/boy/electric-dread-ponytail.webp';
+import boyElectricTwoCornrowBraids from '@/assets/avatar/kids/boy/electric-two-cornrow-braids.webp';
+import boyElectricTwists from '@/assets/avatar/kids/boy/electric-twists.webp';
+import boyElectricCurlyMohawk from '@/assets/avatar/kids/boy/electric-curly-mohawk.webp';
+import boyElectricBraidedBun from '@/assets/avatar/kids/boy/electric-braided-bun.webp';
+import boyElectricLongLocs from '@/assets/avatar/kids/boy/electric-long-locs.webp';
+import boyElectricBuzzCut from '@/assets/avatar/kids/boy/electric-buzz-cut.webp';
 import girlLegs from '@/assets/avatar/kids/girl/legs.webp';
 import girlShoes from '@/assets/avatar/kids/girl/shoes.webp';
 import girlShoesPattern from '@/assets/avatar/kids/girl/shoes-pattern.webp';
@@ -292,6 +388,9 @@ export interface KidSheets {
   /** Bare legs, under the outfits that come without shoes. */
   readonly legs: number;
   readonly shoes: readonly { readonly sheet: number; readonly pattern: number }[];
+  /** Fire and electricity for each hairstyle, on layers of its own shape. */
+  readonly fire: readonly number[];
+  readonly electric: readonly number[];
   readonly hair: readonly number[];
   /** The same hairstyles, cut to tuck under a hat. */
   readonly hairUnderHat: readonly number[];
@@ -307,6 +406,58 @@ export const kidSheets: Readonly<Record<Kid, KidSheets>> = {
   girl: {
     face: girlFace,
     body: girlBody,
+    fire: [
+      girlFireLongWaves,
+      girlFireBald,
+      girlFireHighPonytail,
+      girlFireTwoBraids,
+      girlFireSpaceBuns,
+      girlFireShortBob,
+      girlFireLittlePigtails,
+      girlFireHalfUpPonytail,
+      girlFireCurlyPigtails,
+      girlFireLowBun,
+      girlFireShaggyWaves,
+      girlFireLowPonytail,
+      girlFireSpiralCurls,
+      girlFireCurlyPuffs,
+      girlFireAfro,
+      girlFireBoxBraids,
+      girlFireLocs,
+      girlFireBraidedPonytail,
+      girlFireLongStraight,
+      girlFireSideBraid,
+      girlFireMessyTopBun,
+      girlFireRoseBuns,
+      girlFireBraidedCrown,
+      girlFireGlamourWaves,
+    ],
+    electric: [
+      girlElectricLongWaves,
+      girlElectricBald,
+      girlElectricHighPonytail,
+      girlElectricTwoBraids,
+      girlElectricSpaceBuns,
+      girlElectricShortBob,
+      girlElectricLittlePigtails,
+      girlElectricHalfUpPonytail,
+      girlElectricCurlyPigtails,
+      girlElectricLowBun,
+      girlElectricShaggyWaves,
+      girlElectricLowPonytail,
+      girlElectricSpiralCurls,
+      girlElectricCurlyPuffs,
+      girlElectricAfro,
+      girlElectricBoxBraids,
+      girlElectricLocs,
+      girlElectricBraidedPonytail,
+      girlElectricLongStraight,
+      girlElectricSideBraid,
+      girlElectricMessyTopBun,
+      girlElectricRoseBuns,
+      girlElectricBraidedCrown,
+      girlElectricGlamourWaves,
+    ],
     legs: girlLegs,
     shoes: [
       { sheet: girlShoes, pattern: girlShoesPattern },
@@ -512,6 +663,58 @@ export const kidSheets: Readonly<Record<Kid, KidSheets>> = {
   boy: {
     face: boyFace,
     body: boyBody,
+    fire: [
+      boyFireMessy,
+      boyFireBald,
+      boyFireLongCurtains,
+      boyFireSideSweep,
+      boyFireSlickBack,
+      boyFireSpiky,
+      boyFireSpikyTop,
+      boyFireBowlCut,
+      boyFireLowPonytail,
+      boyFireMessyHalfUp,
+      boyFireSidePart,
+      boyFireFluffyCurtains,
+      boyFireBigSpikes,
+      boyFireCurlyTop,
+      boyFireShortCoils,
+      boyFireAfro,
+      boyFireCornrows,
+      boyFireDreadPonytail,
+      boyFireTwoCornrowBraids,
+      boyFireTwists,
+      boyFireCurlyMohawk,
+      boyFireBraidedBun,
+      boyFireLongLocs,
+      boyFireBuzzCut,
+    ],
+    electric: [
+      boyElectricMessy,
+      boyElectricBald,
+      boyElectricLongCurtains,
+      boyElectricSideSweep,
+      boyElectricSlickBack,
+      boyElectricSpiky,
+      boyElectricSpikyTop,
+      boyElectricBowlCut,
+      boyElectricLowPonytail,
+      boyElectricMessyHalfUp,
+      boyElectricSidePart,
+      boyElectricFluffyCurtains,
+      boyElectricBigSpikes,
+      boyElectricCurlyTop,
+      boyElectricShortCoils,
+      boyElectricAfro,
+      boyElectricCornrows,
+      boyElectricDreadPonytail,
+      boyElectricTwoCornrowBraids,
+      boyElectricTwists,
+      boyElectricCurlyMohawk,
+      boyElectricBraidedBun,
+      boyElectricLongLocs,
+      boyElectricBuzzCut,
+    ],
     legs: boyLegs,
     shoes: [
       { sheet: boyShoes, pattern: boyShoesPattern },

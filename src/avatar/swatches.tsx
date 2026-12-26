@@ -118,7 +118,7 @@ export function patternOption(label: string, color: string): Option {
   };
 }
 
-/** An accessory on its own, fitted into the cell with a little room around it. */
+/** An accessory on its own, fitted into the cell with a little room around it. Hair magic is shown on the kid. */
 export function accessoryOption(accessory: Accessory): Option {
   return {
     label: accessory.name,

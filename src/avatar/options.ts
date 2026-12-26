@@ -35,6 +35,9 @@ export interface KidLayers {
   readonly hair: readonly string[];
   /** Where each hairstyle's sheet sits. */
   readonly heads: readonly Box[];
+  /** Where the fire and the electricity of each hairstyle sit. */
+  readonly fire: readonly Box[];
+  readonly electric: readonly Box[];
   readonly outfits: readonly Outfit[];
   readonly face: Box;
   readonly body: Box;
@@ -256,13 +259,14 @@ export type Place = 'head' | 'face' | 'ears' | 'neck' | 'bag';
 
 /**
  * Accessories. `worn` ones are drawn around the kid's own head, front and
- * sometimes back, and the bag around the hand that holds it; `painted` and
+ * sometimes back, and the bag around the hand that holds it; `hair` ones are
+ * magic in the hairstyle itself, with their own layers for each; `painted` and
  * `drawn` ones are single pictures from the painted and the extras sheet.
  */
 export interface Accessory {
   readonly name: string;
   readonly place: Place;
-  readonly sheet: 'worn' | 'held' | 'painted' | 'drawn';
+  readonly sheet: 'worn' | 'held' | 'hair' | 'painted' | 'drawn';
   /** The frame's name in a worn sheet, or its number in the others. */
   readonly frame: string | number;
   /** The frame behind the head. */
@@ -275,6 +279,8 @@ export interface Accessory {
   readonly tall?: true;
 }
 export const accessories = [
+  { name: 'Fire hair', place: 'head', sheet: 'hair', frame: 'fire' },
+  { name: 'Electric hair', place: 'head', sheet: 'hair', frame: 'electric' },
   { name: 'Star cap', place: 'head', sheet: 'worn', frame: 'cap', hat: true },
   { name: 'Star beanie', place: 'head', sheet: 'worn', frame: 'beanie', hat: true, tall: true },
   { name: 'Princess crown', place: 'head', sheet: 'worn', frame: 'crown', tall: true },
@@ -310,6 +316,13 @@ export const accessories = [
   { name: 'Little purse', place: 'bag', sheet: 'held', frame: 'bag' },
 ] as const satisfies readonly Accessory[];
 export type AccessoryName = (typeof accessories)[number]['name'];
+
+/** Magic that runs through the hair, whatever its style and colour. */
+export type HairMagic = 'fire' | 'electric';
+export function hairMagic(worn: readonly number[]): HairMagic | undefined {
+  const magic = worn.map((a) => accessories[a]).find((a) => a?.sheet === 'hair');
+  return magic?.frame as HairMagic | undefined;
+}
 
 /** The painted companions, each cut into parts that move. */
 export type PaintedPet = 'cat' | 'bunny' | 'fox' | 'pup' | 'moth' | 'wolf';

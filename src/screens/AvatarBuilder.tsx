@@ -8,7 +8,7 @@ import { ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native'
 import { companionRibbon, glow, kidSize, outfitArt, paper, petTabSheet, sky } from '@/avatar/art';
 import type { Focus, KidPart } from '@/avatar/camera';
 import { Choices } from '@/avatar/Choices';
-import { Hero, KidWindow } from '@/avatar/Hero';
+import { Hero, KidWindow, type Parts } from '@/avatar/Hero';
 import {
   friendOf,
   getAvatarLook,
@@ -21,6 +21,7 @@ import {
   type LookValues,
 } from '@/avatar/look';
 import {
+  type Accessory,
   accessories,
   clothColors,
   companionLabel,
@@ -464,6 +465,7 @@ const tile = { w: 104, h: 98 };
 /** The close-ups shown on choices and tabs, as [x, y, width] on each kid. */
 const closeUp = {
   hair: { girl: [2, -66, 346], boy: [-8, -58, 344] },
+  magic: { girl: [-14, -110, 372], boy: [-22, -88, 372] },
   outfit: { girl: [96, 186, 226], boy: [22, 236, 330] },
   shoes: { girl: [116, 440, 220], boy: [52, 560, 310] },
   shoeTile: { girl: [116, 396, 214], boy: [52, 486, 310] },
@@ -477,7 +479,7 @@ const trousersCloseUp = [66, 188, 292] as const;
 function kidOption(
   label: string,
   look: LookValues,
-  parts: 'head' | 'clothes',
+  parts: Parts,
   view: readonly [number, number, number],
 ): Option {
   return {
@@ -708,7 +710,11 @@ function KidChoices({
         <Choices
           strip={false}
           title="Add a Little Magic"
-          options={accessories.map(accessoryOption)}
+          options={accessories.map((accessory: Accessory, a) =>
+            accessory.sheet === 'hair'
+              ? kidOption(accessory.name, { ...look, accessories: [a] }, 'all', closeUp.magic[kid])
+              : accessoryOption(accessory),
+          )}
           picked={-1}
           isOn={(a) => look.accessories.includes(a)}
           says={
