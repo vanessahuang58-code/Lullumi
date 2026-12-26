@@ -462,6 +462,7 @@ import towTruckTilly from './tow-truck-tilly';
 import toyTrainToToyboxKingdom from './toy-train-to-toybox-kingdom';
 import toysWentOnStrike from './toys-went-on-strike';
 import treehouseThatVisitedTheDinosaurs from './treehouse-that-visited-the-dinosaurs';
+import { trueStoryBooks } from './true-stories';
 import tryItTib from './try-it-tib';
 import tummyButterflies from './tummy-butterflies';
 import turtleWhoCarriedTheNight from './turtle-who-carried-the-night';
@@ -1030,6 +1031,7 @@ export const starterStories: readonly StarterStory[] = [
   sparkysGreatBigTale,
   opalAndTheGreyDay,
   ...friendsBooks,
+  ...trueStoryBooks,
   cinderella,
   ...fableStories,
 ];
