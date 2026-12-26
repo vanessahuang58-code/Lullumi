@@ -705,7 +705,7 @@ function StoriesAsleep({ name, count }: { readonly name: string; readonly count:
 
 const tellingOptions: readonly { readonly value: Telling; readonly text: string }[] = [
   { value: 'story', text: '📖 Story' },
-  { value: 'poem', text: '🎵 Poem' },
+  { value: 'poem', text: '✨ Poem' },
 ];
 
 /** The closed book: moving cover art, who the hero is, how the words read, and Open. */
