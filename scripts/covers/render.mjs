@@ -3,10 +3,11 @@
 // specs here, then run `node scripts/covers/render.mjs`.
 // To try a few: node scripts/covers/render.mjs <id ...> --out /tmp/covers --sheet /tmp/sheet.png
 // Chromium draws each SVG and saves it as WebP.
-import { existsSync, mkdirSync, readFileSync } from 'node:fs';
+import { mkdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { scanPainted } from '../painted-pages.mjs';
 import { cover } from './compose.mjs';
 import { listCovers } from './list.mjs';
 import { openPainter } from './paint.mjs';
@@ -24,9 +25,10 @@ const preview = flag('--out');
 const out = preview ?? join(root, 'assets/covers');
 const sheet = flag('--sheet');
 const all = Object.keys(specs);
+const painted = scanPainted(root);
 // A painted book uses its first page as the cover. Its spec stays, because the
 // other covers' children are picked by their place in the list.
-const drawn = all.filter((id) => !existsSync(join(root, 'assets/books', id)));
+const drawn = all.filter((id) => !(id in painted));
 const ids = args.length ? args : drawn;
 mkdirSync(out, { recursive: true });
 
