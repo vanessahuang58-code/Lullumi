@@ -11,7 +11,7 @@ const step1: PageTexts = [
   'Toot, toot! A steamboat!',
   'Sam steers the big boat!',
   'How deep? Mark twain! Safe!',
-  'Sam goes west. Sam writes.',
+  'Sam goes far away. Sam writes.',
   'A new name: Mark Twain!',
   'A jumping frog! Tom Sawyer!',
   'White suit. Lots of cats!',
