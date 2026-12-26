@@ -36,7 +36,7 @@ import {
   getReaderSettings,
   nameMaxLength,
   saveReaderSettings,
-  type ReaderSettingsValues,
+  type ChildSettings,
 } from '@/reader/settings';
 import { stretchAvailable } from '@/stories/starter/reading';
 import { brand } from '@/theme/palette';
@@ -90,7 +90,7 @@ function Setup() {
   });
   // Every book, the story maker and the grown-ups area read the name and grade from here.
   const reader = useSuspense(getReaderSettings);
-  const [child, setChild] = useState<ReaderSettingsValues>({
+  const [child, setChild] = useState<ChildSettings>({
     name: reader.name,
     grade: reader.grade,
     words: reader.words,
@@ -399,9 +399,9 @@ function AboutChild({
   onNext,
 }: {
   readonly family: FamilyValues;
-  readonly child: ReaderSettingsValues;
+  readonly child: ChildSettings;
   readonly onFamily: (family: FamilyValues) => void;
-  readonly onChild: (child: ReaderSettingsValues) => void;
+  readonly onChild: (child: ChildSettings) => void;
   readonly onNext: () => void;
 }) {
   const years = birthYears(new Date());

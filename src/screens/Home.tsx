@@ -9,10 +9,12 @@ import { SignUpButton } from '@/account/SignUpButton';
 import { getAvatarLook } from '@/avatar/look';
 import { MyHero } from '@/avatar/MyHero';
 import { welcome } from '@/info/content';
+import { useModeChoice } from '@/modes/useModeChoice';
+import { StickerShelf } from '@/modes/StickerShelf';
 import { getReaderSettings } from '@/reader/settings';
 import { getSafetyLog, needsGrownUp } from '@/safety/safetyNotes';
 import { Bookshelf } from '@/stories/Bookshelf';
-import { moodList, moods, stories } from '@/stories/catalog';
+import { moodList, moods, stories, type Mood } from '@/stories/catalog';
 import { Band } from '@/ui/Band';
 import { BouncyHeading } from '@/ui/BouncyHeading';
 import { glow, GlowHeading } from '@/ui/GlowHeading';
@@ -69,6 +71,7 @@ export function Home() {
       <Band ground="violet">
         <View style={styles.stories}>
           <TimeOfDay />
+          <StickerShelf />
           <HomeStarter />
         </View>
       </Band>
@@ -96,8 +99,29 @@ export function Home() {
   );
 }
 
-/** Asks what time it is, then shows books for it. */
+/** Asks what time it is, then turns the app to Night or Day and shows books for it. */
 function TimeOfDay() {
+  const hydrated = useHydrated();
+  if (!hydrated) return <VibePicker />;
+  return (
+    <Suspense fallback={<VibePicker />}>
+      <ModeVibePicker />
+    </Suspense>
+  );
+}
+
+function ModeVibePicker() {
+  const { choose, help } = useModeChoice();
+  return (
+    <>
+      <VibePicker onPick={(mood) => choose(mood === 'bedtime' ? 'night' : 'day')} />
+      {help}
+    </>
+  );
+}
+
+/** The two vibes, and books for the one picked. */
+function VibePicker({ onPick }: { readonly onPick?: (mood: Mood) => void }) {
   // Nothing is picked at first, so the page offers the two vibes and no stories yet.
   const [mood, pickMood] = useWorldMood();
   return (
@@ -125,7 +149,10 @@ function TimeOfDay() {
               key={kind}
               kind={kind}
               selected={kind === mood}
-              onPick={() => pickMood(kind)}
+              onPick={() => {
+                pickMood(kind);
+                onPick?.(kind);
+              }}
             />
           ))}
         </Inline>

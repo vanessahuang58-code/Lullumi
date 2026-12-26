@@ -115,7 +115,7 @@ export function printedPages(
   const texts = storyPages(story, version, hero);
   const pages: PrintedPage[] = [{ kind: 'cover', title: story.title, hero, picture: pictures[0]! }];
   const shown = new Set<Picture>();
-  for (const step of bookSteps(story)) {
+  for (const step of bookSteps(story, { rest: false, questions: Infinity })) {
     switch (step.kind) {
       case 'page': {
         const picture = pictures[step.page];
@@ -143,7 +143,7 @@ export function printedPages(
       case 'end':
         pages.push({
           kind: 'end',
-          farewell: farewell(story, hero),
+          farewell: farewell(story.mood === 'bedtime', hero),
           note: grownUpsNote(story),
         });
     }

@@ -17,6 +17,7 @@ import { StyleSheet } from 'react-native';
 import { accountsReady, getAccount, logOut } from '@/account/session';
 import { MyHero } from '@/avatar/MyHero';
 import { getLanguage, languageNames, languages, setLanguage } from '@/language/language';
+import { ModeSettingsPanel } from '@/modes/ModeSettingsPanel';
 import {
   clearSafetyNotes,
   getSafetyLog,
@@ -31,7 +32,7 @@ import {
   getReaderSettings,
   nameMaxLength,
   saveReaderSettings,
-  type ReaderSettingsValues,
+  type ChildSettings,
 } from '@/reader/settings';
 import { stretchAvailable } from '@/stories/starter/reading';
 import { dailyLimits, getDailyLimit, setPerDay } from '@/storyMaker/dailyLimit';
@@ -51,8 +52,9 @@ const confirmMs = 4000;
 
 /**
  * The grown-ups area: the parent's account, the child's name, grade and
- * character, the books' language, how many new stories a day, and safety notes
- * from the story maker, behind a quick question a young child can't answer.
+ * character, the books' language, Day and Night, how many new stories a day, and
+ * safety notes from the story maker, behind a quick question a young child can't
+ * answer.
  */
 export function GrownUps() {
   const hydrated = useHydrated();
@@ -72,6 +74,7 @@ export function GrownUps() {
                 <YourAccount />
                 <YourChild />
                 <BookLanguage />
+                <DayAndNight />
                 <StoriesPerDay />
                 <SafetyNotes />
               </Stack>
@@ -184,7 +187,7 @@ const aboutChild =
 function YourChild() {
   const ctrl = useController();
   const saved = useSuspense(getReaderSettings);
-  const [child, setChild] = useState<ReaderSettingsValues>({
+  const [child, setChild] = useState<ChildSettings>({
     name: saved.name,
     grade: saved.grade,
     words: saved.words,
@@ -258,6 +261,17 @@ function YourChild() {
           </Text>
         ) : null}
       </Inline>
+    </Stack>
+  );
+}
+
+function DayAndNight() {
+  return (
+    <Stack gap="3">
+      <GlowHeading level="2" size="md">
+        Day and Night
+      </GlowHeading>
+      <ModeSettingsPanel />
     </Stack>
   );
 }

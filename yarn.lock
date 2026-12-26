@@ -5823,6 +5823,18 @@ __metadata:
   languageName: node
   linkType: hard
 
+"expo-audio@npm:~58.0.12":
+  version: 58.0.12
+  resolution: "expo-audio@npm:58.0.12"
+  peerDependencies:
+    expo: "*"
+    expo-asset: "*"
+    react: "*"
+    react-native: "*"
+  checksum: 10c0/c1ffbe74fd80d752678b66ad8196c951e4ced452dd5f8d8d6e2885d083ae573075b5aa123feee5d5f18a78a576d4aaa8e55ab874c4ae4f54962025cdba7cf618
+  languageName: node
+  linkType: hard
+
 "expo-constants@npm:~58.0.16":
   version: 58.0.16
   resolution: "expo-constants@npm:58.0.16"
@@ -6055,6 +6067,15 @@ __metadata:
   version: 58.1.1
   resolution: "expo-server@npm:58.1.1"
   checksum: 10c0/83a9780f09c0b6f28937ec8c1aee7e67a0c46eef8b6f1b9bb90a6a80c347d184ce3c9fca8bb01d9d0802aba7cd781ba9a698002a2113ac314ae60c4696d32e6c
+  languageName: node
+  linkType: hard
+
+"expo-speech@npm:~58.0.4":
+  version: 58.0.4
+  resolution: "expo-speech@npm:58.0.4"
+  peerDependencies:
+    expo: "*"
+  checksum: 10c0/99680f9b54c92c14e68909c8f224c03ba20cd627ec9ae8825f02fe92c65e8993eccd97adb357d7e58a05d9b46eb9d6cc2015f0d4cfac1cc90cdbaad3109bc1bf
   languageName: node
   linkType: hard
 
@@ -8396,11 +8417,13 @@ __metadata:
     eslint-config-prettier: "npm:^10.1.9"
     expo: "npm:~58.1.1"
     expo-asset: "npm:~58.0.21"
+    expo-audio: "npm:~58.0.12"
     expo-constants: "npm:~58.0.16"
     expo-font: "npm:~58.0.12"
     expo-image: "npm:~58.0.19"
     expo-linking: "npm:~58.0.17"
     expo-router: "npm:~58.0.34"
+    expo-speech: "npm:~58.0.4"
     expo-splash-screen: "npm:~58.0.15"
     expo-status-bar: "npm:~58.0.5"
     expo-system-ui: "npm:~58.0.7"

@@ -2,6 +2,7 @@ import { a11yState, Button, Inline, Stack, Text } from '@reactive/silk-native';
 import { Stack as Screen, useLocalSearchParams, useRouter } from 'expo-router';
 import { Suspense } from 'react';
 
+import { useTimeOfDay } from '@/modes/useMode';
 import {
   isMood,
   moodLabel,
@@ -35,7 +36,11 @@ export function Library() {
   const router = useRouter();
   const params = useLocalSearchParams<{ mood?: string }>();
   const hydrated = useHydrated();
-  const shelf: Shelf = hydrated && isMood(params.mood) ? params.mood : 'all';
+  const { mode } = useTimeOfDay();
+  // At night the shelf opens on bedtime stories; any other shelf is a tap away.
+  const fallback: Shelf = mode === 'night' ? 'bedtime' : 'all';
+  const asked = params.mood === 'all' || isMood(params.mood) ? params.mood : undefined;
+  const shelf: Shelf = hydrated && asked ? asked : fallback;
   const shown = shelf === 'all' ? stories : stories.filter((s) => s.mood === shelf);
 
   return (
@@ -61,7 +66,7 @@ export function Library() {
                   size="sm"
                   accessibilityRole="radio"
                   {...a11yState({ checked: selected })}
-                  onPress={() => router.setParams({ mood: value === 'all' ? undefined : value })}
+                  onPress={() => router.setParams({ mood: value === fallback ? undefined : value })}
                 >
                   {label}
                 </Button>

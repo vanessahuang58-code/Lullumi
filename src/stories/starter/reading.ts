@@ -88,9 +88,7 @@ export function grownUpsNote(story: StarterStory): string {
   return `For grown-ups: ${story.lesson}`;
 }
 
-/** The last words of a book: goodnight after a bedtime book, a cheer after a daytime one. */
-export function farewell(story: StarterStory, childName: string): string {
-  return story.mood === 'bedtime'
-    ? `Goodnight, ${childName}.`
-    : `Adventure complete, ${childName}!`;
+/** The last words of a book: goodnight at bedtime, a cheer by day. */
+export function farewell(night: boolean, childName: string): string {
+  return night ? `Goodnight, ${childName}.` : `Adventure complete, ${childName}!`;
 }
