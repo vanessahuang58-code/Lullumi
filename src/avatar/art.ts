@@ -187,7 +187,7 @@ export const paintedPets: Readonly<Record<Exclude<PaintedPetName, 'moth'>, Paint
   bunny: { body: bunnyBody, head: bunnyHead, w: 222, h: 295, nod: '49.5% 59.3%', height: 214 },
   wolf: { body: wolfBody, head: wolfHead, w: 187, h: 269, nod: '53.5% 57.6%', height: 196 },
 };
-export const moth = { body: mothBody, wings: [mothWingA, mothWingB], w: 321, h: 199 } as const;
+export const moth = { body: mothBody, wings: [mothWingA, mothWingB], w: 323, h: 214 } as const;
 /** The drawn pets sheet: 280 × 300 frames. */
 export const drawnPetFrames = { w: 280, h: 300, count: 4 } as const;
 /** The pattern tile sheet: 64 × 64 tiles. */

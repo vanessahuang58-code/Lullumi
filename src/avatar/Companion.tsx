@@ -176,7 +176,7 @@ export function Companion({
                 {
                   position: 'absolute',
                   inset: 0,
-                  transformOrigin: i === 0 ? '55.5% 50%' : '76.6% 50%',
+                  transformOrigin: i === 0 ? '55.5% 52%' : '76.4% 52%',
                 },
                 on && loopMotion.flutter,
                 on && { animationDelay: i === 0 ? '0s' : '0.05s' },
