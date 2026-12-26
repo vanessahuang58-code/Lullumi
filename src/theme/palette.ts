@@ -1,9 +1,9 @@
 /**
  * Lullumi's look: a storybook lit by a night-light.
  *
- * Light is a warm dawn meadow (cream paper, ink-indigo text, peach and honey
- * accents). Dark is the moonlit bedtime sky (deep indigo, moonlight-cream text,
- * the same honey glow). Both share the lullaby violet brand tone.
+ * Light is a warm dawn meadow (cream paper, ink-indigo text, peach accents).
+ * Dark is the moonlit bedtime sky (deep indigo, moonlight-cream text). Both
+ * share the lullaby violet brand tone and silver-white trim.
  */
 export const brand = {
   /** Lullaby violet: the brand seed every accent scale is generated from. */
