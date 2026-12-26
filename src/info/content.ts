@@ -14,7 +14,7 @@ export const questions = [
   {
     question: 'Can we make our own story?',
     answer:
-      'Yes. Tap New story on the home page, type an idea and pick a kind of story. Lullumi mixes a brand-new book from it.',
+      'Yes. Type an idea in the box on the home page and tap Make my story. Lullumi mixes a brand-new book from it.',
   },
   {
     question: 'Will the words be right for my child?',
@@ -31,6 +31,12 @@ export const questions = [
     answer: 'Names, settings and the stories you make stay on your own device.',
   },
 ] as const;
+
+/** The first words on the front page. */
+export const welcome = {
+  headline: 'Stories where your child is the hero',
+  line: 'Calm, read-along adventures for ages 2 to 8, for bedtime and for big afternoons.',
+} as const;
 
 /** The front page's three pictures of how a story works, in order. */
 export const howItWorks = [

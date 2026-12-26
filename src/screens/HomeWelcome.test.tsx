@@ -1,6 +1,6 @@
 import { DataProvider } from '@data-client/react';
 import { describe, expect, it } from '@jest/globals';
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 
 import { stories } from '@/stories/catalog';
 import { ThemeRoot } from '@/theme/ThemeRoot';
@@ -8,7 +8,7 @@ import { ThemeRoot } from '@/theme/ThemeRoot';
 import { HomeWelcome } from './HomeWelcome';
 
 describe('HomeWelcome', () => {
-  it('shows each step with its own picture, and ways to a story and the FAQ', () => {
+  it('shows each step with its own picture, and the way to the FAQ', () => {
     render(
       <DataProvider>
         <ThemeRoot>
@@ -19,12 +19,24 @@ describe('HomeWelcome', () => {
     for (const step of ['Make your hero', 'Open a book', 'Choose what happens'])
       expect(screen.getByRole('heading', { level: 3, name: step })).toBeTruthy();
     expect(screen.getByRole('img', { name: /gold star in her long brown hair/ })).toBeTruthy();
-    expect(screen.getByRole('link', { name: /Try a story/ }).getAttribute('href')).toMatch(
-      /\/examples$/,
-    );
     expect(screen.getByRole('link', { name: 'More questions' }).getAttribute('href')).toMatch(
       /\/faq$/,
     );
+  });
+
+  it('opens a question when it is pressed', () => {
+    render(
+      <DataProvider>
+        <ThemeRoot>
+          <HomeWelcome />
+        </ThemeRoot>
+      </DataProvider>,
+    );
+    const cost = screen.getByRole('button', { name: /What does it cost/ });
+    expect(cost.getAttribute('aria-expanded')).toBe('false');
+    fireEvent.click(cost);
+    expect(cost.getAttribute('aria-expanded')).toBe('true');
+    expect(screen.getByText(/free to use right now/)).toBeTruthy();
   });
 
   it('promises no more stories than the library has', () => {

@@ -1,6 +1,7 @@
 import { Endpoint, Entity } from '@data-client/endpoint';
 import { useSyncExternalStore } from 'react';
 
+import { isTrying } from '@/account/accounts';
 import { loadSaved, save } from '@/storage/device';
 
 /** New stories a day a grown-up can pick from; null is no limit. */
@@ -74,9 +75,22 @@ export function storiesLeft(limit: DailyLimitValues, on: string): number {
   return limit.perDay === null ? Infinity : Math.max(0, limit.perDay - madeOn(limit, on));
 }
 
-/** Whether any of today's new stories are left, by what is saved now. */
+/**
+ * Why no new story may be made on the day `on`, if so. A family `trying`
+ * Lullumi before signing up gets one free story, ever: `day` is empty only
+ * before the first.
+ */
+export function whyNoStory(
+  limit: DailyLimitValues,
+  { on, trying }: { readonly on: string; readonly trying: boolean },
+): 'sign-up' | 'all-made' | undefined {
+  if (trying && limit.day !== '') return 'sign-up';
+  return storiesLeft(limit, on) === 0 ? 'all-made' : undefined;
+}
+
+/** Whether a new story may be made, by what is saved now. */
 export function storyIsLeft(): boolean {
-  return storiesLeft(savedLimit(), today()) > 0;
+  return whyNoStory(savedLimit(), { on: today(), trying: isTrying() }) === undefined;
 }
 
 /** Counts a story made today. */

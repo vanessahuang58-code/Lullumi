@@ -1,7 +1,7 @@
-import { Button, Heading, Inline, Stack, Text } from '@reactive/silk-native';
+import { a11yState, Button, Heading, Inline, Pressable, Stack, Text } from '@reactive/silk-native';
 import { Image } from 'expo-image';
 import { Link } from 'expo-router';
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import choose from '@/assets/brand/home/welcome/choose.webp';
@@ -9,7 +9,6 @@ import friends from '@/assets/brand/home/welcome/friends.webp';
 import hero from '@/assets/brand/home/welcome/hero.webp';
 import openABook from '@/assets/brand/home/welcome/open-a-book.webp';
 import { firstQuestions, howItWorks, promises } from '@/info/content';
-import { buttonGlow } from '@/ui/buttonGlow';
 import { Glass } from '@/ui/Glass';
 import { GlowHeading } from '@/ui/GlowHeading';
 
@@ -41,26 +40,26 @@ export function HomeWelcome() {
             );
           })}
         </View>
-        <Inline justify="center">
-          <Link href="/examples" asChild>
-            <Button tone="accent" variant="soft" size="lg" style={buttonGlow.bright}>
-              📖 Try a story
-            </Button>
-          </Link>
-        </Inline>
       </Section>
 
-      <Section title="Friends who come along">
-        <Image
-          source={friends}
-          style={styles.friendsArt}
-          contentFit="cover"
-          accessibilityLabel="Dream the bunny, Lumi the fox, Nova the cat and Luna the wolf pup wave from a balloon basket."
-        />
-        <Text role="body" style={styles.center}>
-          Lumi, Luna, Dream, Nova and the rest of the crew have stories of their own.
-        </Text>
-      </Section>
+      <Glass>
+        <View style={styles.friends}>
+          <Image
+            source={friends}
+            style={styles.friendsArt}
+            contentFit="cover"
+            accessibilityLabel="Dream the bunny, Lumi the fox, Nova the cat and Luna the wolf pup wave from a balloon basket."
+          />
+          <View style={styles.friendsWords}>
+            <GlowHeading level="2" size="md">
+              Friends who come along
+            </GlowHeading>
+            <Text role="body" tone="secondary">
+              Lumi, Luna, Dream, Nova and the rest of the crew have stories of their own.
+            </Text>
+          </View>
+        </View>
+      </Glass>
 
       <Section title="Made so parents can relax">
         <View style={styles.row}>
@@ -78,8 +77,8 @@ export function HomeWelcome() {
       </Section>
 
       <Section title="Parents ask">
-        {firstQuestions.map(({ question, answer }) => (
-          <Point key={question} title={question} text={answer} />
+        {firstQuestions.map((asked, at) => (
+          <Question key={asked.question} {...asked} startOpen={at === 0} />
         ))}
         <Inline justify="center">
           <Link href="/faq" asChild>
@@ -106,6 +105,41 @@ function Section({ title, children }: { readonly title: string; readonly childre
   );
 }
 
+/** One question; pressing it shows or hides its answer. */
+function Question({
+  question,
+  answer,
+  startOpen,
+}: {
+  readonly question: string;
+  readonly answer: string;
+  readonly startOpen: boolean;
+}) {
+  const [open, setOpen] = useState(startOpen);
+  return (
+    <View style={styles.question}>
+      <Pressable
+        accessibilityRole="button"
+        {...a11yState({ expanded: open })}
+        onPress={() => setOpen((was) => !was)}
+        style={styles.ask}
+      >
+        <Text role="label" style={styles.askWords}>
+          {question}
+        </Text>
+        <Text role="label" accessible={false} aria-hidden>
+          {open ? '−' : '+'}
+        </Text>
+      </Pressable>
+      {open ? (
+        <Text role="body" tone="secondary">
+          {answer}
+        </Text>
+      ) : null}
+    </View>
+  );
+}
+
 function Point({ title, text }: { readonly title: string; readonly text: string }) {
   return (
     <Stack gap="1">
@@ -124,15 +158,14 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row', flexWrap: 'wrap', gap: 20 },
   step: { flexGrow: 1, flexShrink: 1, flexBasis: 190, gap: 10 },
   stepArt: { width: '100%', aspectRatio: 1.4, borderRadius: 20 },
-  friendsArt: {
-    width: '100%',
-    maxWidth: 480,
-    aspectRatio: 1.57,
-    borderRadius: 24,
-    alignSelf: 'center',
-  },
-  promise: { flexDirection: 'row', gap: 12, flexGrow: 1, flexShrink: 1, flexBasis: 250 },
+  friends: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 28 },
+  friendsArt: { flexGrow: 1, flexShrink: 1, flexBasis: 280, aspectRatio: 1.57, borderRadius: 24 },
+  friendsWords: { flexGrow: 1, flexShrink: 1, flexBasis: 280, gap: 8 },
+  promise: { flexDirection: 'row', gap: 12, flexGrow: 1, flexShrink: 1, flexBasis: 360 },
   icon: { fontSize: 28, lineHeight: 36 },
   shrink: { flexShrink: 1 },
+  question: { width: '100%', maxWidth: 720, alignSelf: 'center' },
+  ask: { flexDirection: 'row', alignItems: 'center', minHeight: 48, gap: 12 },
+  askWords: { flexGrow: 1, flexShrink: 1, fontSize: 18, lineHeight: 26 },
   center: { textAlign: 'center' },
 });
