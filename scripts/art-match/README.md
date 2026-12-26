@@ -8,6 +8,8 @@ node scripts/art-match/match.mjs                # all books
 node scripts/art-match/match.mjs --pilot 50     # a 50-book sample across the shelves
 node scripts/art-match/match.mjs --diversity 40 # 0 = always the best match, 100 = most variety
 node scripts/art-match/dashboard.mjs <folder>   # the review page (index.html + data.json)
+node scripts/art-match/recommend.mjs "a sleepy owl" --bedtime  # the 12 looks the app offers
+node scripts/art-match/app-styles.mjs           # after changing a style: the app's catalog
 ```
 
 Needs Node 22.18 or later (it loads the stories' TypeScript directly). The review page loads
@@ -18,9 +20,9 @@ How it decides:
 1. **Style catalog**: the portfolio's styles (`portfolio-styles.js`, 1-111, and `styles-added.mjs`,
    112 onwards) with a matcher profile of each in `style-profiles.mjs`: moods, what it suits and
    doesn't, energy, detail, brightness, colour, ages, and which culture it belongs to.
-2. **Book DNA** (`book-dna.mjs`): topics, feelings at the start and end, night pages, who is in it,
+2. **Book DNA** (`src/artStyles/bookDna.ts`, shared with the app): topics, feelings at the start and end, night pages, who is in it,
    where it is set, and the medium its picture notes ask for.
-3. **Scores** every book against every style: emotion 25, atmosphere 20, genre 15, visual
+3. **Scores** (`src/artStyles/score.ts`) every book against every style: emotion 25, atmosphere 20, genre 15, visual
    storytelling 15, palette 10, audience 10, characters 5.
 4. **Variety engine**: shares styles across all books (soft targets, never a pick under 80 when
    80+ options exist), keeps similar books apart, gives a series one style and the Lullumi friends
@@ -36,6 +38,11 @@ that reads them, so later runs can't bring a rejected style back. Books already 
 their own style.
 
 `--pilot 50` writes a 50-book slice of the full run, so its picks are the real ones.
+
+A story a family makes in the app gets "Pick a look": `src/artStyles/recommend.ts` scores the idea
+the same way as a library book and shows the 12 best fits, varied so no two look too alike and
+none under 70, with every other usable style under "See more". The pick is saved with the story.
+The app reads `src/artStyles/catalog.json`, which `app-styles.mjs` makes from this catalog.
 
 Each style's image prompt is built from its in-depth recipe in `recipes/` (medium, texture, line,
 characters, faces, colours, light, backgrounds, layout, mood, what to avoid), the style's

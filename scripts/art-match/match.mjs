@@ -1,10 +1,11 @@
 // The art director: gives every library book one art style from the portfolio.
-// The catalog lives in styles.mjs and the scoring in score.mjs.
+// The catalog lives in styles.mjs; Book DNA and scoring live in the app (src/artStyles), so a
+// story made in the app is matched the same way.
 //
 //   node scripts/art-match/match.mjs [--pilot 50] [--diversity 40]
 //
 // 1. Style catalog: the portfolio's styles with the matcher's profile of each.
-// 2. Book DNA: what each story is about and how it feels (book-dna.mjs).
+// 2. Book DNA: what each story is about and how it feels (src/artStyles/bookDna.ts).
 // 3. Scores every book against every style with the owner's weights.
 // 4. Shares styles out across the whole library: no style takes over, similar books
 //    look different, series keep one style, and no book gets a poor fit to fill a gap.
@@ -17,8 +18,8 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 import { scanPainted } from '../painted-pages.mjs';
-import { bookDna } from './book-dna.mjs';
-import { bookTopics, score, weights } from './score.mjs';
+import { bookDna } from '../../src/artStyles/bookDna.ts';
+import { bookTopics, score, weights } from '../../src/artStyles/score.ts';
 import { loadStyles } from './styles.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));

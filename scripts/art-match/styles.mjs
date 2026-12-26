@@ -5,7 +5,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
 
-import { mediumWords } from './book-dna.mjs';
+import { mediumWords } from '../../src/artStyles/bookDna.ts';
 import { recipes } from './recipes/index.mjs';
 import { inspiration, inspirationLine } from './recipes/inspiration.mjs';
 import { profiles } from './style-profiles.mjs';

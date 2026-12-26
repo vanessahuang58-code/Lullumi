@@ -1,6 +1,49 @@
 // Scores one book's DNA against one style with the owner's weights (12-21 plan).
-// Used by match.mjs (the whole library) and recommend.mjs (one new story).
-import { shelfKey } from './book-dna.mjs';
+// Used by scripts/art-match/match.mjs (the whole library) and recommend.ts (one new story).
+import { type BookDna, shelfKey, type Shares } from './bookDna.ts';
+
+/** What a style suits, in the same words as Book DNA (scripts/art-match/style-profiles.mjs). */
+export interface StyleProfile {
+  readonly moods: readonly string[];
+  readonly topics: readonly string[];
+  readonly avoid: readonly string[];
+  /** 1-5 each. */
+  readonly energy: number;
+  readonly detail: number;
+  readonly brightness: number;
+  /** w warm, c cool, n mixed. */
+  readonly temp: string;
+  readonly strength: number;
+  readonly versatility: number;
+  readonly ages: readonly [number, number];
+  readonly characters: readonly string[];
+  /** Never used. */
+  readonly off: boolean;
+  /** Only for stories set in these places. */
+  readonly culture: readonly string[] | null;
+  /** A bonus for stories set in these places. */
+  readonly home: readonly string[] | null;
+}
+
+/** The parts of a catalog style that scoring reads. */
+export interface ScoredStyle {
+  readonly group: string;
+  readonly when: string;
+  /** Medium words its look uses (bookDna's mediumWords keys). */
+  readonly mediums: ReadonlySet<string>;
+  readonly profile: StyleProfile;
+}
+
+/** Book DNA with every topic it counts: its own words and its shelf's. */
+export type ScoredDna = BookDna & { readonly allTopics: Shares };
+
+export interface Score {
+  /** 0-99. */
+  readonly score: number;
+  readonly parts: Readonly<Record<keyof typeof weights, number>>;
+  /** Reasons a person would give: "feels sleepy, calm", "suits dragon". */
+  readonly why: string[];
+}
 
 /** The owner's weights (12-21 plan). */
 export const weights = {
@@ -14,7 +57,7 @@ export const weights = {
 };
 
 /** Each shelf also counts as a topic, so a fable leans to fable-friendly styles. */
-const shelfTopics = {
+const shelfTopics: Readonly<Record<string, readonly string[]>> = {
   sleepy: ['bedtime', 'night'],
   cultures: ['festival'],
   learn: ['learn', 'science'],
@@ -32,20 +75,20 @@ const shelfTopics = {
   fables: ['fable', 'legend', 'animal'],
 };
 
-const clamp01 = (n) => Math.max(0, Math.min(1, n));
-const closeness = (a, b, range = 4) => clamp01(1 - Math.abs(a - b) / range);
-const rankWeight = (i) => [1, 0.85, 0.72, 0.62, 0.55][i] ?? 0.5;
+const clamp01 = (n: number) => Math.max(0, Math.min(1, n));
+const closeness = (a: number, b: number, range = 4) => clamp01(1 - Math.abs(a - b) / range);
+const rankWeight = (i: number) => [1, 0.85, 0.72, 0.62, 0.55][i] ?? 0.5;
 
-export function bookTopics(dna) {
+export function bookTopics(dna: BookDna): Shares {
   const topics = { ...dna.topics };
   const key = shelfKey(dna.shelf);
-  for (const t of shelfTopics[key] ?? []) topics[t] = (topics[t] ?? 0) + 0.3;
+  for (const t of (key && shelfTopics[key]) || []) topics[t] = (topics[t] ?? 0) + 0.3;
   if (dna.mood === 'bedtime') topics.bedtime = (topics.bedtime ?? 0) + 0.3;
   return topics;
 }
 
 /** Each factor scored 0-1, with the reasons a person would give. */
-function factors(dna, style) {
+function factors(dna: ScoredDna, style: ScoredStyle) {
   const p = style.profile;
   const why = [];
 
@@ -118,16 +161,17 @@ function factors(dna, style) {
 }
 
 /** 0-100 compatibility, or null when the style may never be used for this book. */
-export function score(dna, style) {
+export function score(dna: ScoredDna, style: ScoredStyle): Score | null {
   const p = style.profile;
+  const from = (places: readonly string[]) => dna.region !== null && places.includes(dna.region);
   if (p.off) return null;
-  if (p.culture && !p.culture.includes(dna.region)) return null;
+  if (p.culture && !from(p.culture)) return null;
   if (dna.mood === 'bedtime' && style.when === 'day') return null; // hard rule: calm styles only at bedtime
   const { parts, why } = factors(dna, style);
   let total = 0;
-  for (const [k, w] of Object.entries(weights)) total += parts[k] * w;
+  for (const [k, w] of Object.entries(weights)) total += parts[k as keyof typeof weights] * w;
   let value = 30 + total * 0.72;
-  if (p.home && p.home.includes(dna.region)) {
+  if (p.home && from(p.home)) {
     value += 8;
     why.push('made for books set there');
   }
@@ -137,8 +181,7 @@ export function score(dna, style) {
   }
   // A book set in one place shouldn't wear another culture's art.
   const tied = [...(p.culture ?? []), ...(p.home ?? [])];
-  if ((dna.region || dna.shelf === 'cultures') && tied.length && !tied.includes(dna.region))
-    value -= 15;
+  if ((dna.region || dna.shelf === 'cultures') && tied.length && !from(tied)) value -= 15;
   // Animal stories need a style that draws animals well.
   if (dna.characters.includes('a') && !p.characters.includes('a')) value -= 8;
   return { score: Math.round(Math.min(99, value)), parts, why };

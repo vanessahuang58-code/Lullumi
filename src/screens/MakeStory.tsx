@@ -17,9 +17,20 @@ import {
   useLocalSearchParams,
   useRouter,
 } from 'expo-router';
-import { Suspense, useCallback, useEffect, useRef, useState } from 'react';
+import {
+  Suspense,
+  useCallback,
+  useDeferredValue,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
 import { StyleSheet, View } from 'react-native';
 
+import { artStyles } from '@/artStyles/catalog';
+import { recommend } from '@/artStyles/recommend';
+import { StylePicker } from '@/artStyles/StylePicker';
 import { BookReader } from '@/reader/BookReader';
 import type { Book } from '@/reader/books';
 import { getReaderSettings } from '@/reader/settings';
@@ -135,6 +146,17 @@ function IdeaForm() {
   const left = storiesLeft(useSuspense(getDailyLimit), useToday());
   const [idea, setIdea] = useState('');
   const [kind, setKind] = useState<StoryKind | undefined>(undefined);
+  const [picked, setPicked] = useState<number | undefined>(undefined);
+  // The looks that fit the idea, worked out again as the child types (without holding up typing).
+  const lookFor = useDeferredValue(idea);
+  const looks = useMemo(
+    () => recommend(lookFor, artStyles, { bedtime: kind === 'bedtime' }),
+    [lookFor, kind],
+  );
+  // A pick that no longer suits the story (a day style once it is a bedtime story) is dropped.
+  const pickedStyle = [...looks.top, ...looks.more].some((r) => r.style.number === picked)
+    ? picked
+    : undefined;
   const kindWords = useKindWords({ text: idea, onText: setIdea, place: 'idea', listen: true });
   // Load the word list while the child types, not after they tap Make.
   useEffect(getStoryMakerReady, []);
@@ -157,7 +179,8 @@ function IdeaForm() {
   /** Checks the idea and makes a story from it, unless it worried Lumi. */
   function make() {
     const checked = kindWords.finish();
-    if (!checked.worried) void makeFrom(checked.text, kind);
+    if (!checked.worried)
+      void makeFrom(checked.text, kind, pickedStyle ?? looks.top[0]?.style.number);
   }
 
   /** After a worry: a calm bedtime story from no idea, so nothing the child typed is in it. */
@@ -166,12 +189,17 @@ function IdeaForm() {
     void makeFrom('', 'bedtime');
   }
 
-  async function makeFrom(storyIdea: string, storyKind: StoryKind | undefined) {
+  async function makeFrom(
+    storyIdea: string,
+    storyKind: StoryKind | undefined,
+    pictureStyle?: number,
+  ) {
     setStatus('making');
     try {
       const { made } = await ctrl.fetch(makeStory, {
         idea: storyIdea,
         ...(storyKind && { kind: storyKind }),
+        ...(pictureStyle !== undefined && { pictureStyle }),
         mood: storyKind === 'bedtime' ? 'bedtime' : 'daytime',
         // Words the child is reading now: the parent's easier or harder setting counts.
         grade: stretchedGrade(settings.grade, settings.words),
@@ -274,6 +302,8 @@ function IdeaForm() {
             })}
           </View>
         </Stack>
+
+        <StylePicker top={looks.top} more={looks.more} picked={pickedStyle} onPick={setPicked} />
 
         <Inline gap="3" align="center" wrap="wrap">
           <Button tone="accent" size="lg" disabled={making} onPress={make}>
