@@ -1,6 +1,6 @@
 import { useController } from '@data-client/react';
 import { Button, Inline, Input, Stack, Text } from '@reactive/silk-native';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 import { ParentOk } from '@/family/PromiseList';
 
@@ -29,6 +29,14 @@ export function AccountForm({
   const [password, setPassword] = useState('');
   const [ticked, setTicked] = useState(false);
   const running = useRef(false);
+  // A parent who leaves while the form is still sending stays where they went.
+  const shown = useRef(true);
+  useEffect(() => {
+    shown.current = true;
+    return () => {
+      shown.current = false;
+    };
+  }, []);
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState('');
 
@@ -58,7 +66,7 @@ export function AccountForm({
       if (signingUp)
         await ctrl.fetch(signUp, { email, password, consentedAt: consentedAt || undefined });
       else await ctrl.fetch(logIn, { email, password });
-      onDone();
+      if (shown.current) onDone();
     } catch (error) {
       setProblem(error instanceof AccountProblem ? error.message : somethingWentWrong);
     } finally {

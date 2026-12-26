@@ -31,6 +31,17 @@ function AccountPage({ mode }: { readonly mode: AccountMode }) {
     <Page>
       <Screen.Screen options={{ title: titles[mode] }} />
       <Stack gap="5">
+        <Link href="/" asChild>
+          <Button
+            variant="ghost"
+            tone="neutral"
+            size="lg"
+            accessibilityLabel="Back home"
+            style={styles.back}
+          >
+            ←
+          </Button>
+        </Link>
         <PaintedFriend pet="fox" label="Lumi the fox" size={120} style={styles.middle} />
         <Heading level="1" size="lg" style={styles.center}>
           {titles[mode]}
@@ -106,6 +117,7 @@ function AccountBody({ mode }: { readonly mode: AccountMode }) {
 }
 
 const styles = StyleSheet.create({
+  back: { alignSelf: 'flex-start' },
   center: { textAlign: 'center' },
   middle: { alignSelf: 'center' },
 });

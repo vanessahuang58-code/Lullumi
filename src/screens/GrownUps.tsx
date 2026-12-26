@@ -14,7 +14,7 @@ import { Link, Stack as Screen } from 'expo-router';
 import { Suspense, useEffect, useState } from 'react';
 import { StyleSheet } from 'react-native';
 
-import { accountsReady, getAccount, logOut } from '@/account/session';
+import { accountsReady, deleteAccount, getAccount, logOut } from '@/account/session';
 import { MyHero } from '@/avatar/MyHero';
 import { getLanguage, languageNames, languages, setLanguage } from '@/language/language';
 import { ModeSettingsPanel } from '@/modes/ModeSettingsPanel';
@@ -139,10 +139,17 @@ function GrownUpQuestion({ onPass }: { readonly onPass: () => void }) {
 function YourAccount() {
   const ctrl = useController();
   const account = useSuspense(getAccount);
-  const [signOut, busy, failed] = useSubmit(async () => {
+  const [signOut, signingOut, signOutFailed] = useSubmit(async () => {
     await ctrl.fetch(logOut);
   });
+  const [askingToDelete, setAskingToDelete] = useState(false);
+  const [remove, removing, removeFailed] = useSubmit(async () => {
+    await ctrl.fetch(deleteAccount);
+    setAskingToDelete(false);
+  });
   if (!accountsReady) return null;
+  const busy = signingOut || removing;
+  const failed = signOutFailed || removeFailed;
   return (
     <Card padding="4" radius="lg">
       <Stack gap="3">
@@ -151,12 +158,50 @@ function YourAccount() {
         </Heading>
         {account.signedIn ? (
           <Inline gap="3" align="center" justify="between" wrap="wrap">
-            <Text role="body">Signed in as {account.email}</Text>
+            <Text role="body" numberOfLines={1} style={styles.email}>
+              Signed in as {account.email}
+            </Text>
             <Button variant="soft" tone="neutral" size="sm" disabled={busy} onPress={signOut}>
               Log out
             </Button>
           </Inline>
-        ) : (
+        ) : null}
+        {account.signedIn && !askingToDelete ? (
+          <Inline>
+            <Button
+              variant="ghost"
+              tone="neutral"
+              size="sm"
+              disabled={busy}
+              onPress={() => setAskingToDelete(true)}
+            >
+              Delete my account
+            </Button>
+          </Inline>
+        ) : null}
+        {account.signedIn && askingToDelete ? (
+          <Stack gap="2">
+            <Text role="body">
+              Delete your account for good? Your email and your OK go away and can’t be brought
+              back. Stories and settings on this device stay.
+            </Text>
+            <Inline gap="3" wrap="wrap">
+              <Button
+                variant="soft"
+                tone="neutral"
+                size="sm"
+                disabled={busy}
+                onPress={() => setAskingToDelete(false)}
+              >
+                Keep my account
+              </Button>
+              <Button tone="accent" size="sm" disabled={busy} onPress={remove}>
+                Yes, delete it
+              </Button>
+            </Inline>
+          </Stack>
+        ) : null}
+        {!account.signedIn ? (
           <Inline gap="3" align="center" wrap="wrap">
             <Link href={{ pathname: '/signup', params: { next: '/grown-ups' } }} asChild>
               <Button tone="accent" size="sm">
@@ -169,7 +214,7 @@ function YourAccount() {
               </Button>
             </Link>
           </Inline>
-        )}
+        ) : null}
         {failed ? (
           <Text role="bodySm" tone="secondary">
             That didn’t work. Please try again.
@@ -469,4 +514,7 @@ function NoteCard({ note, isNew }: { readonly note: SafetyNote; readonly isNew: 
   );
 }
 
-const styles = StyleSheet.create({ trigger: { alignSelf: 'flex-start' } });
+const styles = StyleSheet.create({
+  email: { flexShrink: 1, minWidth: 0 },
+  trigger: { alignSelf: 'flex-start' },
+});

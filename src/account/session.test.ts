@@ -1,7 +1,15 @@
 import { beforeEach, describe, expect, it, jest } from '@jest/globals';
 
 // jest.mock calls below run first, so this module sees an open account service.
-import { AccountProblem, getAccount, isSignedIn, logIn, logOut, signUp } from './session';
+import {
+  AccountProblem,
+  deleteAccount,
+  getAccount,
+  isSignedIn,
+  logIn,
+  logOut,
+  signUp,
+} from './session';
 
 const mockAuth = {
   getSession: jest.fn<() => Promise<unknown>>(),
@@ -9,12 +17,15 @@ const mockAuth = {
   signInWithPassword: jest.fn<(input: unknown) => Promise<unknown>>(),
   signOut: jest.fn<(input: unknown) => Promise<unknown>>(),
 };
+const mockRpc = jest.fn<(name: string) => Promise<unknown>>();
 
 jest.mock('./config', () => ({
   supabaseUrl: 'https://example.supabase.co',
   supabasePublishableKey: 'sb_publishable_test',
 }));
-jest.mock('@supabase/supabase-js', () => ({ createClient: () => ({ auth: mockAuth }) }));
+jest.mock('@supabase/supabase-js', () => ({
+  createClient: () => ({ auth: mockAuth, rpc: mockRpc }),
+}));
 
 const user = { email: 'parent@example.com' };
 
@@ -121,14 +132,37 @@ describe('logIn and logOut', () => {
     );
   });
 
-  it('says so when logging out fails', async () => {
+  it('says so when logging out fails and the login is still here', async () => {
     mockAuth.signOut.mockResolvedValue({ error: { message: 'Network error' } });
+    mockAuth.getSession.mockResolvedValue({ data: { session: { user } } });
     await expect(logOut()).rejects.toBeInstanceOf(AccountProblem);
+  });
+
+  it('counts as logged out when only telling the service failed', async () => {
+    mockAuth.signOut.mockResolvedValue({ error: { message: 'Network error' } });
+    mockAuth.getSession.mockResolvedValue({ data: { session: null } });
+    await expect(logOut()).resolves.toMatchObject({ signedIn: false });
   });
 
   it('logs out on this device only', async () => {
     mockAuth.signOut.mockResolvedValue({ error: null });
     await expect(logOut()).resolves.toMatchObject({ signedIn: false });
     expect(mockAuth.signOut).toHaveBeenCalledWith({ scope: 'local' });
+  });
+});
+
+describe('deleteAccount', () => {
+  it('deletes the account, then forgets the login here', async () => {
+    mockRpc.mockResolvedValue({ error: null });
+    mockAuth.signOut.mockResolvedValue({ error: null });
+    await expect(deleteAccount()).resolves.toMatchObject({ signedIn: false });
+    expect(mockRpc).toHaveBeenCalledWith('delete_my_account');
+    expect(mockAuth.signOut).toHaveBeenCalledWith({ scope: 'local' });
+  });
+
+  it('keeps the login when the account could not be deleted', async () => {
+    mockRpc.mockResolvedValue({ error: { message: 'Network error' } });
+    await expect(deleteAccount()).rejects.toBeInstanceOf(AccountProblem);
+    expect(mockAuth.signOut).not.toHaveBeenCalled();
   });
 });
