@@ -275,6 +275,10 @@ export type AccessoryName = (typeof accessories)[number]['name'];
 /** The painted companions, each cut into parts that move. */
 export type PaintedPet = 'cat' | 'bunny' | 'fox' | 'pup' | 'moth' | 'wolf';
 
+/** Friends painted in the final style (see `cutPets` in art.ts). */
+export type CutPet =
+  'lumi' | 'luna' | 'lulu' | 'dream' | 'nova' | 'barnaby' | 'cheddar' | 'mochi' | 'bramble';
+
 /** A friend whose fur, eyes and outfit can change: one with a layer sheet in assets/avatar/pets/layers. */
 export type PetId = keyof typeof petLayersJson;
 
@@ -287,25 +291,26 @@ export interface Companion {
   /** The friend's dress-up layers; the Moonmoths have none. */
   readonly pet?: PetId;
   /** The painted friend's parts and thumbnail, or the frame of a drawn friend. */
-  readonly art: { readonly painted: PaintedPet } | { readonly drawn: number };
+  readonly art:
+    { readonly painted: PaintedPet } | { readonly drawn: number } | { readonly cut: CutPet };
 }
 export const companions: readonly Companion[] = [
-  { name: 'Nova', kind: 'cat', girl: true, pet: 'cat', art: { painted: 'cat' } },
-  {
-    name: 'Dream',
-    kind: 'bunny',
-    girl: true,
-    pet: 'bunny',
-    art: { painted: 'bunny' },
-  },
-  { name: 'Lumi', kind: 'fox', girl: false, pet: 'fox', art: { painted: 'fox' } },
-  { name: 'Luna', kind: 'star pup', girl: true, pet: 'pup', art: { painted: 'pup' } },
+  { name: 'Lumi', kind: 'fox', girl: false, pet: 'fox', art: { cut: 'lumi' } },
+  { name: 'Luna', kind: 'star wolf', girl: true, pet: 'wolf', art: { cut: 'luna' } },
+  { name: 'Lulu', kind: 'firefly', girl: true, pet: 'firefly', art: { cut: 'lulu' } },
   { name: 'The Moonmoths', kind: 'moths', girl: true, art: { painted: 'moth' } },
-  { name: 'Storm', kind: 'wolf', girl: true, pet: 'wolf', art: { painted: 'wolf' } },
-  { name: 'Barnaby', kind: 'sleepy bear', girl: false, pet: 'bear', art: { drawn: 0 } },
-  { name: 'Cheddar', kind: 'moon-cheese mouse', girl: false, pet: 'mouse', art: { drawn: 1 } },
-  { name: 'Lotti', kind: 'axolotl', girl: true, pet: 'axolotl', art: { drawn: 2 } },
-  { name: 'Maple', kind: 'red panda', girl: false, pet: 'redpanda', art: { drawn: 3 } },
+  { name: 'Dream', kind: 'bunny', girl: true, pet: 'bunny', art: { cut: 'dream' } },
+  { name: 'Nova', kind: 'cat', girl: true, pet: 'cat', art: { cut: 'nova' } },
+  { name: 'Barnaby', kind: 'sleepy bear', girl: false, pet: 'bear', art: { cut: 'barnaby' } },
+  {
+    name: 'Cheddar',
+    kind: 'moon-cheese mouse',
+    girl: false,
+    pet: 'mouse',
+    art: { cut: 'cheddar' },
+  },
+  { name: 'Mochi', kind: 'panda', girl: true, pet: 'panda', art: { cut: 'mochi' } },
+  { name: 'Bramble', kind: 'hedgehog', girl: true, pet: 'hedgehog', art: { cut: 'bramble' } },
 ];
 
 export function companionLabel(c: Companion): string {
@@ -398,10 +403,6 @@ const wardrobes: Readonly<Record<PetId, { head: readonly string[]; body: readonl
       'Bandana',
     ],
   },
-  pup: {
-    head: ['Wizard hat', 'Bow', 'Party hat', 'Goggles', 'Beanie', 'Crown', 'Headphones'],
-    body: ['Bandana', 'Bell collar', 'Star cape', 'Scarf', 'Bow tie', 'Party dress', 'Flower lei'],
-  },
   wolf: {
     head: ['Wizard hat', 'Beanie', 'Goggles', 'Crown', 'Headphones', 'Flower crown', 'Bow'],
     body: [
@@ -430,21 +431,41 @@ const wardrobes: Readonly<Record<PetId, { head: readonly string[]; body: readonl
       'Party dress',
     ],
   },
-  axolotl: {
-    head: ['Flower crown', 'Bow', 'Crown', 'Party hat', 'Beret', 'Headphones', 'Beanie'],
+  firefly: {
+    head: ['Flower crown', 'Bow', 'Party hat', 'Crown', 'Headphones', 'Wizard hat', 'Beret'],
     body: [
       'Flower lei',
-      'Ruffle collar',
-      'Party dress',
-      'Scarf',
       'Bow tie',
-      'Bell collar',
+      'Ruffle collar',
       'Star cape',
+      'Scarf',
+      'Party dress',
+      'Bell collar',
     ],
   },
-  redpanda: {
-    head: ['Beanie', 'Beret', 'Headphones', 'Crown', 'Goggles', 'Party hat', 'Bow'],
-    body: ['Scarf', 'Bandana', 'Bell collar', 'Bow tie', 'Star cape', 'Flower lei', 'Party dress'],
+  hedgehog: {
+    head: ['Beanie', 'Flower crown', 'Bow', 'Beret', 'Sleepy cap', 'Goggles', 'Crown'],
+    body: [
+      'Scarf',
+      'Bandana',
+      'Bow tie',
+      'Flower lei',
+      'Bell collar',
+      'Ruffle collar',
+      'Party dress',
+    ],
+  },
+  panda: {
+    head: ['Flower crown', 'Bow', 'Sleepy cap', 'Beret', 'Crown', 'Party hat', 'Headphones'],
+    body: [
+      'Bell collar',
+      'Bow tie',
+      'Flower lei',
+      'Ruffle collar',
+      'Star cape',
+      'Party dress',
+      'Bandana',
+    ],
   },
 };
 

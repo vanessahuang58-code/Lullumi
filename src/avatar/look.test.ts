@@ -115,8 +115,8 @@ describe('kid layers', () => {
   });
 });
 
-describe('accessories', () => {
-  it('have a drawing for every piece worn on the head', () => {
+describe('worn accessories', () => {
+  it('have a drawing for every worn piece', () => {
     for (const { sheet, frame, back } of accessories as readonly Accessory[])
       if (sheet === 'worn')
         for (const name of back === undefined ? [frame] : [back, frame])

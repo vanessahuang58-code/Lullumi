@@ -1,13 +1,11 @@
 """Cuts each companion's painting into layers the app can recolour.
 
-Run `python3 scripts/avatar/pets.py` after changing a companion's painting in
-assets/avatar/pets/ or the drawn pets sheet; never edit the generated files by
-hand. Needs Pillow and NumPy.
+Run `python3 scripts/avatar/pets.py` after changing a companion's cut-out in
+assets/avatar/pets/cut/; never edit the generated files by hand. Needs Pillow
+and NumPy.
 
-For each companion and each of its parts (a painted friend has a body and a
-nodding head; a drawn friend is one part) it writes one sprite sheet,
-assets/avatar/pets/layers/<pet>-<part>.png, the part's size, frames stacked
-top to bottom:
+For each companion it writes one sprite sheet, assets/avatar/pets/layers/<pet>-body.png,
+the cut-out's size, frames stacked top to bottom:
 
   frame 0  the fur's shape in white, tinted to the picked fur colour in the app
   frame 1  the painting's light and shade, laid over the colour
@@ -36,62 +34,72 @@ OUT = PETS / 'layers'
 # lightness range, and the most saturation (for grey fur). Natural bits that
 # stay as painted (cream bellies, pink ears, noses, scarves) fall outside.
 FUR = {
-    'cat': dict(hues=[(235, 330)], light=(0.12, 0.7)),
-    'bunny': dict(hues=[(18, 55)], light=(0.7, 0.99), sat=(0.0, 0.85)),
-    'fox': dict(hues=[(4, 34)], light=(0.3, 0.68), sat=(0.45, 1.0)),
-    'pup': dict(hues=[(8, 38)], light=(0.25, 0.67), sat=(0.2, 1.0)),
-    'wolf': dict(hues=[(190, 275)], light=(0.28, 0.84), grey=0.22),
-    'bear': dict(hues=[(15, 40)], light=(0.25, 0.55)),
-    'mouse': dict(hues=[(220, 290)], light=(0.6, 0.86), grey=0.25),
-    'axolotl': dict(hues=[(320, 360), (0, 8)], light=(0.62, 0.9), sat=(0.35, 1.0)),
-    'redpanda': dict(hues=[(8, 28)], light=(0.38, 0.62), sat=(0.45, 1.0)),
+    'fox': dict(hues=[(4, 44)], light=(0.3, 0.8), sat=(0.45, 1.0)),
+    'wolf': dict(hues=[(230, 300)], light=(0.25, 0.9), sat=(0.06, 1.0)),
+    'firefly': dict(hues=[(38, 62)], light=(0.45, 0.85), sat=(0.45, 1.0)),
+    'bunny': dict(hues=[(330, 360), (0, 30)], light=(0.72, 0.97), sat=(0.0, 1.0)),
+    'cat': dict(hues=[(250, 305)], light=(0.2, 0.75), sat=(0.15, 1.0)),
+    'bear': dict(hues=[(12, 38)], light=(0.25, 0.72), sat=(0.25, 1.0)),
+    'mouse': dict(hues=[(24, 44)], light=(0.4, 0.8), sat=(0.55, 1.0)),
+    'panda': dict(hues=[(250, 360), (0, 10)], light=(0.08, 0.42), sat=(0.08, 1.0)),
+    'hedgehog': dict(hues=[(8, 32)], light=(0.22, 0.58), sat=(0.25, 1.0)),
 }
 
 # Markings each friend can wear, by the pattern that draws them.
 MARKINGS = {
-    'cat': ['Tabby stripes', 'Patches', 'Spots'],
-    'bunny': ['Patches', 'Freckles', 'Spots'],
     'fox': ['Patches', 'Freckles', 'Stripes'],
-    'pup': ['Patches', 'Spots', 'Freckles'],
     'wolf': ['Patches', 'Stripes', 'Freckles'],
+    'firefly': ['Stripes', 'Spots', 'Freckles'],
+    'bunny': ['Patches', 'Freckles', 'Spots'],
+    'cat': ['Tabby stripes', 'Patches', 'Spots'],
     'bear': ['Patches', 'Spots', 'Freckles'],
     'mouse': ['Spots', 'Patches', 'Stripes'],
-    'axolotl': ['Spots', 'Freckles', 'Patches'],
-    'redpanda': ['Ring stripes', 'Patches', 'Freckles'],
+    'panda': ['Patches', 'Spots', 'Freckles'],
+    'hedgehog': ['Patches', 'Freckles', 'Spots'],
 }
 
 # Each eye as (centre x, centre y, half width, half height) in the part with the
 # face, left to right. Barnaby's eyes are shut, so his only get lashes.
 EYES = {
-    'cat': [(103, 78, 15, 15), (152, 71, 9, 14)],
-    'bunny': [(133, 132, 23, 19), (200, 118, 8, 14)],
-    'fox': [(165, 112, 25, 18), (227, 90, 8, 12)],
-    'pup': [(157, 82, 23, 21), (218, 65, 9, 14)],
-    'wolf': [(107, 110, 17, 18), (150, 89, 6, 8)],
-    'bear': [(112, 152, 10, 6), (168, 152, 10, 6)],
-    'mouse': [(118.5, 139.5, 9, 12), (160.5, 139.5, 9, 12)],
-    'axolotl': [(117.5, 139.5, 10, 13), (161.5, 139.5, 10, 13)],
-    'redpanda': [(116, 137, 9, 9), (161, 137, 9, 9)],
+    'fox': [(250, 145, 20, 19), (309, 122, 9, 14)],
+    'wolf': [(249, 147, 21, 19), (310, 125, 8, 13)],
+    'firefly': [(252, 182, 22, 22), (337, 165, 8, 18)],
+    'bunny': [(198, 128, 34, 24), (280, 102, 12, 20)],
+    'cat': [(235, 157, 27, 20), (310, 135, 10, 14)],
+    'bear': [(217, 108, 22, 22), (280, 72, 10, 12)],
+    'mouse': [(165, 110, 26, 22), (260, 90, 12, 18)],
+    'panda': [(160, 140, 18, 18), (240, 116, 14, 15)],
+    'hedgehog': [(235, 145, 25, 22), (315, 118, 8, 14)],
 }
-SHUT_EYES = {'bear'}
+SHUT_EYES: set[str] = set()
 
 # Where worn things go, in the part's pixels: the middle of the top of the head
 # and the head's width, the middle of the neck and its width, and each one's
 # turn in degrees. Head things go on the head (it nods), body things on the body.
 ANCHORS = {
-    'cat': dict(head=(104, 40, 104, -12), neck=(112, 126, 73, -6)),
-    'bunny': dict(head=(150, 88, 104, -8), neck=(146, 186, 104, -4)),
-    'fox': dict(head=(162, 66, 118, -10), neck=(186, 158, 73, -6)),
-    'pup': dict(head=(178, 32, 122, -10), neck=(170, 146, 109, -4)),
-    'wolf': dict(head=(110, 64, 104, -12), neck=(100, 166, 84, -4)),
-    'bear': dict(head=(140, 52, 150, 0), neck=(140, 186, 154, 0)),
-    'mouse': dict(head=(140, 92, 130, 0), neck=(140, 204, 129, 0)),
-    'axolotl': dict(head=(140, 76, 140, 0), neck=(140, 200, 140, 0)),
-    'redpanda': dict(head=(140, 84, 140, 0), neck=(140, 212, 140, 0)),
+    'fox': dict(head=(228, 84, 150, -8), neck=(262, 222, 110, -6)),
+    'wolf': dict(head=(205, 80, 150, -10), neck=(240, 212, 110, -6)),
+    'firefly': dict(head=(258, 128, 170, 6), neck=(212, 268, 110, 15)),
+    'bunny': dict(head=(205, 80, 180, -4), neck=(212, 196, 130, -2)),
+    'cat': dict(head=(232, 95, 150, -10), neck=(242, 216, 110, -6)),
+    'bear': dict(head=(205, 58, 200, -8), neck=(212, 196, 170, -4)),
+    'mouse': dict(head=(190, 55, 200, -6), neck=(168, 202, 150, -4)),
+    'panda': dict(head=(160, 92, 190, 6), neck=(165, 232, 170, 4)),
+    'hedgehog': dict(head=(240, 88, 150, -8), neck=(237, 216, 110, -4)),
 }
 
-PAINTED = ['cat', 'bunny', 'fox', 'pup', 'wolf']
-DRAWN = ['bear', 'mouse', 'axolotl', 'redpanda']  # order of frames in extras/pets.png
+# Every dress-up friend is painted in the final style (12-25): one cut-out each in assets/avatar/pets/cut/.
+CUT = {
+    'fox': 'lumi',
+    'wolf': 'luna',
+    'firefly': 'lulu',
+    'bunny': 'dream',
+    'cat': 'nova',
+    'bear': 'barnaby',
+    'mouse': 'cheddar',
+    'panda': 'mochi',
+    'hedgehog': 'bramble',
+}
 INK = (58, 42, 30)
 
 
@@ -143,7 +151,7 @@ def shade(rgb, mask):
     return out
 
 
-def iris_layers(rgba, eyes, pupil):
+def iris_layers(rgba, eyes, pupil, dark=0.42):
     """The iris (dark eye pixels away from the pupil's middle) and the eye's shine."""
     rgb = rgba[..., :3]
     _, _, L = hsl(rgb)
@@ -155,7 +163,7 @@ def iris_layers(rgba, eyes, pupil):
         d = np.sqrt(((xx - cx) / (rx * 1.15)) ** 2 + ((yy - cy) / (ry * 1.15)) ** 2)
         inside = d < 1
         ring = np.clip((d - pupil) / 0.22, 0, 1) * np.clip((1 - d) / 0.12, 0, 1)
-        darkness = np.clip((0.42 - L) / 0.2, 0, 1)
+        darkness = np.clip((dark - L) / 0.2, 0, 1)
         iris = np.maximum(iris, ring * darkness * inside * 0.6)
         lit = inside & (L > 0.55)
         shine[lit, :3] = rgb[lit]
@@ -244,13 +252,8 @@ def white(mask):
 
 
 def parts(pet):
-    """The pet's parts, as name -> RGBA float array, all the same size."""
-    if pet in PAINTED:
-        return {p: load(PETS / f'{pet}-{p}.png') for p in ('body', 'head')}
-    sheet = load(ROOT / 'assets/avatar/extras/pets.png')
-    i = DRAWN.index(pet)
-    h = sheet.shape[0] // len(DRAWN)
-    return {'body': sheet[i * h:(i + 1) * h]}
+    """The pet's one part, as name -> RGBA float array."""
+    return {'body': load(PETS / 'cut' / f'{CUT[pet]}.png')}
 
 
 def load(path):
@@ -265,7 +268,7 @@ def save(frames, path):
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     info = {}
-    for pet in PAINTED + DRAWN:
+    for pet in CUT:
         ps = parts(pet)
         face = 'head' if 'head' in ps else 'body'
         H, W = ps[face].shape[:2]
@@ -277,7 +280,7 @@ def main():
             all_fur.append((rgba[..., :3], fur))
             frames = [white(fur), shade(rgba[..., :3], fur)]
             if name == face:
-                iris, shine = iris_layers(rgba, [] if pet in SHUT_EYES else eyes, pupil=0.5 if pet in PAINTED else 0.3)
+                iris, shine = iris_layers(rgba, [] if pet in SHUT_EYES else eyes, pupil=0.5, dark=0.62)
                 frames += [white(iris), shine, lashes((H, W), eyes)]
             else:
                 blank = np.zeros((H, W, 4), np.float32)

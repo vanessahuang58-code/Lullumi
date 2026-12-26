@@ -21,7 +21,7 @@ export function HeroInPicture({ scene }: { readonly scene: Scene }) {
       style={StyleSheet.absoluteFill}
       onLayout={(event) => setSide(event.nativeEvent.layout.width)}
     >
-      {side === 0 ? null : <Hero scene={scene} side={side} />}
+      {side === 0 ? null : <Hero key={scene.page} scene={scene} side={side} />}
     </View>
   );
 }

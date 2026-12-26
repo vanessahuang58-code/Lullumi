@@ -2,7 +2,7 @@ import { Image } from 'expo-image';
 import { View } from 'react-native';
 import Animated, { css } from 'react-native-reanimated';
 
-import { drawnPetFrames, drawnPetSheet, moth, paintedPets } from './art';
+import { cutPets, drawnPetFrames, drawnPetSheet, moth, paintedPets } from './art';
 import { Crop } from './Crop';
 import { companions, companionLabel } from './options';
 import { PetBehind, PetLayers, type PetLook } from './PetLayers';
@@ -155,6 +155,21 @@ export function Companion({
         {pet ? <PetLayers pet={pet} part="body" look={look} width={width} /> : null}
       </Animated.View>
     );
+  } else if ('cut' in art) {
+    const size = 240;
+    box = { left: spot.cx - size / 2, top: spot.bottom - size, width: size, height: size };
+    body = (
+      <Animated.View
+        style={[
+          { width: size, height: size, transformOrigin: '50% 100%' },
+          on && loopMotion.breathe,
+        ]}
+      >
+        {pet ? <PetBehind pet={pet} look={look} width={size} /> : null}
+        <Image source={cutPets[art.cut]} style={{ width: size, height: size }} accessible={false} />
+        {pet ? <PetLayers pet={pet} part="body" look={look} width={size} /> : null}
+      </Animated.View>
+    );
   } else if (art.painted === 'moth') {
     const H = 210;
     box = { left: 0, top: spot.bottom - H * 1.02, width: spot.cx * 2, height: H * 1.02 };
@@ -176,7 +191,7 @@ export function Companion({
                 {
                   position: 'absolute',
                   inset: 0,
-                  transformOrigin: i === 0 ? '55.5% 50%' : '76.6% 50%',
+                  transformOrigin: i === 0 ? '55.5% 52%' : '76.4% 52%',
                 },
                 on && loopMotion.flutter,
                 on && { animationDelay: i === 0 ? '0s' : '0.05s' },
