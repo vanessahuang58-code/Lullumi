@@ -13,14 +13,14 @@ import { brand } from '@/theme/palette';
 import { Band } from '@/ui/Band';
 
 /** The character maker's whole screen, so it needs the most room. */
-const heroShape = 1280 / 930;
+const heroShape = 3 / 2;
 
 /** One picture per step of `howItWorks`, in the same order. */
 const stepPictures = [
   {
     source: hero,
     label:
-      'The character maker: a girl with long brown hair beside rows of hair styles and colors to pick.',
+      'The character maker: a girl and her purple cat beside rows of looks, skin tones, hair, outfits and companions to pick.',
   },
   { source: openABook, label: 'The friends read a book together in a blanket fort.' },
   { source: choose, label: 'The friends point the way from a flying boat.' },

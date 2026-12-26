@@ -42,7 +42,7 @@ export const welcome = {
 export const howItWorks = [
   {
     title: 'Make your hero',
-    text: 'Type your child’s name, and the story is about them. Soon they can pick the hair, face and clothes too, on this screen.',
+    text: 'Type your child’s name, and the story is about them. Soon they can also pick the look, the outfit and a companion.',
   },
   {
     title: 'Open a book',
