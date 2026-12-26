@@ -49,6 +49,7 @@ import sample048 from '@/assets/style-samples/048.webp';
 import sample049 from '@/assets/style-samples/049.webp';
 import sample051 from '@/assets/style-samples/051.webp';
 import sample052 from '@/assets/style-samples/052.webp';
+import sample053 from '@/assets/style-samples/053.webp';
 import sample054 from '@/assets/style-samples/054.webp';
 import sample055 from '@/assets/style-samples/055.webp';
 import sample056 from '@/assets/style-samples/056.webp';
@@ -88,11 +89,13 @@ import sample091 from '@/assets/style-samples/091.webp';
 import sample092 from '@/assets/style-samples/092.webp';
 import sample093 from '@/assets/style-samples/093.webp';
 import sample094 from '@/assets/style-samples/094.webp';
+import sample095 from '@/assets/style-samples/095.webp';
 import sample096 from '@/assets/style-samples/096.webp';
 import sample097 from '@/assets/style-samples/097.webp';
 import sample098 from '@/assets/style-samples/098.webp';
 import sample099 from '@/assets/style-samples/099.webp';
 import sample100 from '@/assets/style-samples/100.webp';
+import sample101 from '@/assets/style-samples/101.webp';
 import sample102 from '@/assets/style-samples/102.webp';
 import sample103 from '@/assets/style-samples/103.webp';
 import sample104 from '@/assets/style-samples/104.webp';
@@ -130,6 +133,7 @@ import sample136 from '@/assets/style-samples/136.webp';
 import sample137 from '@/assets/style-samples/137.webp';
 import sample138 from '@/assets/style-samples/138.webp';
 import sample139 from '@/assets/style-samples/139.webp';
+import sample140 from '@/assets/style-samples/140.webp';
 import sample141 from '@/assets/style-samples/141.webp';
 import sample142 from '@/assets/style-samples/142.webp';
 import sample143 from '@/assets/style-samples/143.webp';
@@ -161,14 +165,18 @@ import sample168 from '@/assets/style-samples/168.webp';
 import sample169 from '@/assets/style-samples/169.webp';
 import sample170 from '@/assets/style-samples/170.webp';
 import sample171 from '@/assets/style-samples/171.webp';
+import sample172 from '@/assets/style-samples/172.webp';
 import sample173 from '@/assets/style-samples/173.webp';
 import sample174 from '@/assets/style-samples/174.webp';
 import sample175 from '@/assets/style-samples/175.webp';
+import sample176 from '@/assets/style-samples/176.webp';
 import sample177 from '@/assets/style-samples/177.webp';
 import sample178 from '@/assets/style-samples/178.webp';
 import sample179 from '@/assets/style-samples/179.webp';
+import sample180 from '@/assets/style-samples/180.webp';
 import sample181 from '@/assets/style-samples/181.webp';
 import sample182 from '@/assets/style-samples/182.webp';
+import sample183 from '@/assets/style-samples/183.webp';
 import sample185 from '@/assets/style-samples/185.webp';
 import sample186 from '@/assets/style-samples/186.webp';
 import sample188 from '@/assets/style-samples/188.webp';
@@ -180,9 +188,12 @@ import sample194 from '@/assets/style-samples/194.webp';
 import sample195 from '@/assets/style-samples/195.webp';
 import sample196 from '@/assets/style-samples/196.webp';
 import sample197 from '@/assets/style-samples/197.webp';
+import sample198 from '@/assets/style-samples/198.webp';
+import sample199 from '@/assets/style-samples/199.webp';
 import sample200 from '@/assets/style-samples/200.webp';
 import sample201 from '@/assets/style-samples/201.webp';
 import sample202 from '@/assets/style-samples/202.webp';
+import sample203 from '@/assets/style-samples/203.webp';
 import sample204 from '@/assets/style-samples/204.webp';
 import sample205 from '@/assets/style-samples/205.webp';
 import sample206 from '@/assets/style-samples/206.webp';
@@ -242,6 +253,7 @@ export const sampleImages: Readonly<Record<number, ImageSourcePropType>> = {
   49: sample049,
   51: sample051,
   52: sample052,
+  53: sample053,
   54: sample054,
   55: sample055,
   56: sample056,
@@ -281,11 +293,13 @@ export const sampleImages: Readonly<Record<number, ImageSourcePropType>> = {
   92: sample092,
   93: sample093,
   94: sample094,
+  95: sample095,
   96: sample096,
   97: sample097,
   98: sample098,
   99: sample099,
   100: sample100,
+  101: sample101,
   102: sample102,
   103: sample103,
   104: sample104,
@@ -323,6 +337,7 @@ export const sampleImages: Readonly<Record<number, ImageSourcePropType>> = {
   137: sample137,
   138: sample138,
   139: sample139,
+  140: sample140,
   141: sample141,
   142: sample142,
   143: sample143,
@@ -354,14 +369,18 @@ export const sampleImages: Readonly<Record<number, ImageSourcePropType>> = {
   169: sample169,
   170: sample170,
   171: sample171,
+  172: sample172,
   173: sample173,
   174: sample174,
   175: sample175,
+  176: sample176,
   177: sample177,
   178: sample178,
   179: sample179,
+  180: sample180,
   181: sample181,
   182: sample182,
+  183: sample183,
   185: sample185,
   186: sample186,
   188: sample188,
@@ -373,9 +392,12 @@ export const sampleImages: Readonly<Record<number, ImageSourcePropType>> = {
   195: sample195,
   196: sample196,
   197: sample197,
+  198: sample198,
+  199: sample199,
   200: sample200,
   201: sample201,
   202: sample202,
+  203: sample203,
   204: sample204,
   205: sample205,
   206: sample206,
