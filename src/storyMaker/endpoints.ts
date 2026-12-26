@@ -52,7 +52,7 @@ export class MadeStory extends Entity {
   readonly place?: Habitat;
   /** The art style picked for its pictures: a style's number in src/artStyles/catalog.json. */
   readonly pictureStyle?: number;
-  /** A look made from the family's photo, which its pictures use instead of pictureStyle. */
+  /** A look made from the family's photo, for its pictures instead of pictureStyle once made stories are painted. */
   readonly newLook?: NewLook;
 
   static override key = 'MadeStory';

@@ -17,9 +17,10 @@ import { brand } from '@/theme/palette';
 
 import type { ArtStyle } from './catalog';
 import type { NewLook } from './photo/newLook';
-import { PhotoMatch, Swatches } from './photo/PhotoMatch';
+import { PhotoMatch } from './photo/PhotoMatch';
 import type { Ranked } from './recommend';
 import { stylePicture } from './samples';
+import { Swatches } from './Swatches';
 
 interface Props {
   /** The best fits for the story, best first. */

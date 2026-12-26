@@ -37,6 +37,14 @@
         }
       ],
       [
+        "expo-image-picker",
+        {
+          "cameraPermission": "Lullumi uses the camera to take a picture of a book's art or a favorite toy.",
+          "photosPermission": "Lullumi opens the picture you choose of a book's art or a favorite toy.",
+          "microphonePermission": false
+        }
+      ],
+      [
         "expo-font",
         {
           "ios": {

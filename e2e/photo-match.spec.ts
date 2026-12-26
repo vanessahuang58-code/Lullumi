@@ -37,6 +37,17 @@ test('a photo of a page in one of our looks finds that look', async ({ page }, i
   await expect(page.getByTestId('style-231').first()).toHaveAttribute('aria-checked', 'true');
 });
 
+test('a photo that can’t be opened takes the last answer away', async ({ page }) => {
+  const dialog = await matchPhoto(page, 'assets/style-samples/231.webp');
+  const chooser = page.waitForEvent('filechooser');
+  await dialog.getByRole('button', { name: /Choose a photo/ }).click();
+  await (
+    await chooser
+  ).setFiles({ name: 'broken.png', mimeType: 'image/png', buffer: Buffer.from('not a picture') });
+  await expect(dialog.getByTestId('photo-failed')).toBeVisible();
+  await expect(dialog.getByTestId('photo-answer')).toBeHidden();
+});
+
 test('a photo unlike all our looks becomes a new look', async ({ page }, info) => {
   // Soft stripes of color: nothing in the library is painted like this.
   await page.goto('./make');

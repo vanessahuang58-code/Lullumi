@@ -22,6 +22,7 @@ import { GrownUpQuestion } from '@/ui/GrownUpQuestion';
 
 import type { ArtStyle } from '../catalog';
 import { stylePicture } from '../samples';
+import { Swatches } from '../Swatches';
 import { type Material, materials } from './materials';
 import { newLook, type NewLook } from './newLook';
 import PhotoReader from './PhotoReader';
@@ -64,34 +65,33 @@ export function PhotoMatch(props: Props) {
   );
 }
 
+/** The photo in hand, and what was read from it once that is done. */
+interface Shot {
+  readonly photo: string;
+  readonly reading?: PhotoReading;
+}
+
 function Steps({ onDone, ...props }: Props & { readonly onDone: () => void }) {
   const [grownUp, setGrownUp] = useState(false);
-  const [photo, setPhoto] = useState<string | undefined>(undefined);
-  const [reading, setReading] = useState<PhotoReading | undefined>(undefined);
-  const [failed, setFailed] = useState(false);
+  const [shot, setShot] = useState<Shot | 'failed' | undefined>(undefined);
+
+  const { photo, reading } = typeof shot === 'object' ? shot : {};
 
   if (!grownUp) return <GrownUpQuestion onPass={() => setGrownUp(true)} />;
 
   async function get(from: () => Promise<string | undefined>) {
-    setFailed(false);
     try {
       const next = await from();
-      if (!next || next === photo) return;
-      setReading(undefined);
-      setPhoto(next);
+      if (next && next !== photo) setShot({ photo: next });
     } catch (error) {
       console.warn('Could not get a photo', error);
-      setFailed(true);
+      setShot('failed');
     }
   }
 
   return (
     <Stack gap="4">
-      {photo ? null : (
-        <Text role="body">
-          Find a page you love and fill the whole photo with its picture. Good light helps.
-        </Text>
-      )}
+      {photo ? null : <Text role="body">Fill the whole photo with a page you love.</Text>}
       <Inline gap="3" wrap="wrap">
         <Button
           tone="accent"
@@ -112,22 +112,19 @@ function Steps({ onDone, ...props }: Props & { readonly onDone: () => void }) {
         </Tooltip.Trigger>
         <Tooltip.Content>{aboutPhoto}</Tooltip.Content>
       </Tooltip.Root>
-      {failed ? (
+      {shot === 'failed' ? (
         <Text role="body" tone="secondary" testID="photo-failed">
           🦊 Lumi couldn’t see that photo. Please try another one.
         </Text>
       ) : null}
-      {photo && !failed && !reading ? (
+      {photo && !reading ? (
         <Inline gap="3" align="center">
           <Spinner size="sm" />
           <Text role="body">Looking at the colors and brush strokes…</Text>
           <PhotoReader
             photo={photo}
-            onRead={async (next) => setReading(next)}
-            onFail={async () => {
-              setPhoto(undefined);
-              setFailed(true);
-            }}
+            onRead={async (next) => setShot({ photo, reading: next })}
+            onFail={async () => setShot('failed')}
             dom={{ style: styles.hidden }}
           />
         </Inline>
@@ -243,22 +240,6 @@ function StylePictureOrColors({ style }: { readonly style: ArtStyle }) {
   );
 }
 
-export function Swatches({
-  palette,
-  style,
-}: {
-  readonly palette: readonly string[];
-  readonly style?: object;
-}) {
-  return (
-    <View style={[styles.swatches, style]}>
-      {palette.map((color) => (
-        <View key={color} style={[styles.swatch, { backgroundColor: color }]} />
-      ))}
-    </View>
-  );
-}
-
 const guesses = 4;
 
 /** A new look from the photo's own colors and light. The family says what it is made with. */
@@ -319,7 +300,5 @@ const styles = StyleSheet.create({
   square: { aspectRatio: 1 },
   fill: { width: '100%', height: '100%' },
   words: { padding: 10 },
-  swatches: { flexDirection: 'row', overflow: 'hidden' },
-  swatch: { flex: 1 },
   strip: { height: 48, borderRadius: 12 },
 });
