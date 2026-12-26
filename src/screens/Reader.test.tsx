@@ -50,6 +50,7 @@ describe('Reader', () => {
   beforeEach(() => {
     localStorage.clear();
     speech.speak.mockClear();
+    speech.stop.mockClear();
   });
 
   it('says so when the book is not on the shelf', async () => {
@@ -145,6 +146,20 @@ describe('Reader', () => {
     expect(said().slice(1)).toEqual(['A raincoat?', 'Or an umbrella?']);
     done();
     expect(screen.getByRole('button', { name: 'Read it to me' })).toBeTruthy();
+  });
+
+  it('stops reading when an answer is picked, and never stops a voice it did not start', async () => {
+    renderReader('collected-clouds');
+    await openAs('Arya');
+    next();
+    next();
+    // Passing choice pages, read or not, leaves the voice alone.
+    expect(speech.stop).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole('button', { name: 'Read it to me' }));
+    await screen.findByRole('button', { name: 'Stop reading' });
+    speech.stop.mockClear();
+    fireEvent.click(screen.getByRole('radio', { name: /An umbrella/ }));
+    expect(speech.stop).toHaveBeenCalledTimes(1);
   });
 
   it('saves the place at bedtime and offers it next time', async () => {

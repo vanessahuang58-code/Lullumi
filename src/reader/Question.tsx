@@ -97,22 +97,15 @@ function useReadAloud(ask: string, answers: readonly Answer[], night: boolean, s
   // Whether this page's reading is on, so other pages never stop the voice.
   const reading = useRef(false);
 
-  /** Ends this page's reading; then `after` runs once the voice is quiet. */
-  const quiet = (after?: () => void) => {
-    run.current += 1;
-    if (!reading.current) return;
-    reading.current = false;
-    void Speech.stop().then(after);
-  };
   const stop = () => {
     setPart(undefined);
-    quiet();
+    endReading(run, reading);
   };
 
   useEffect(() => {
-    if (!shown) quiet(() => setPart(undefined));
-  });
-  useEffect(() => () => quiet(), []);
+    if (!shown) endReading(run, reading, () => setPart(undefined));
+  }, [shown]);
+  useEffect(() => () => endReading(run, reading), []);
 
   const read = () => {
     const mine = ++run.current;
@@ -138,7 +131,9 @@ function useReadAloud(ask: string, answers: readonly Answer[], night: boolean, s
         pitch: 1.05,
         onDone: () => sayFrom(at + 1),
         onError: () => {
-          if (run.current === mine) setPart(undefined);
+          if (run.current !== mine) return;
+          reading.current = false;
+          setPart(undefined);
         },
       });
     };
@@ -146,6 +141,21 @@ function useReadAloud(ask: string, answers: readonly Answer[], night: boolean, s
   };
 
   return { part, stop, toggle: () => (part === undefined ? read() : stop()) };
+}
+
+/**
+ * Ends a page's reading, if it has one on, so a page never stops a voice it
+ * didn't start; then `after` runs once the voice is quiet.
+ */
+function endReading(
+  run: { current: number },
+  reading: { current: boolean },
+  after?: () => void,
+): void {
+  run.current += 1;
+  if (!reading.current) return;
+  reading.current = false;
+  void Speech.stop().then(after);
 }
 
 /** An answer read as a question, unless it already ends in its own ! or ?. */
