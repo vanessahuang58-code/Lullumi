@@ -10,11 +10,11 @@ import { brand, schemeSurfaces } from './palette';
 /** Body text: Nunito, rounded and easy for early readers. */
 const sans = 'Nunito, ui-rounded, system-ui, sans-serif';
 /**
- * Display: Mystery Quest, curly wizard's lettering (fills Silk's `serif` slot).
- * It comes in one weight; on the web Fredoka covers
- * the few letters it lacks (Hawaiian names); phones use their own font for those.
+ * Display: Macondo Swash Caps, rustic fairy-tale letters with a flourish on the
+ * capitals (fills Silk's `serif` slot). It comes in one weight; on the web Fredoka
+ * covers the few letters it lacks (Hawaiian names); phones use their own for those.
  */
-const display = '"Mystery Quest", Fredoka, ui-rounded, system-ui, sans-serif';
+const display = '"Macondo Swash Caps", Fredoka, ui-rounded, system-ui, sans-serif';
 
 const paired = generatePairedPalette(brand.violet, { grayChromaCap: 0.02 });
 
