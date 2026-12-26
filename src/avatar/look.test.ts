@@ -1,5 +1,6 @@
 import { describe, expect, it } from '@jest/globals';
 
+import { heldThing, topHolding } from './holding';
 import { kidSheets } from './kid-sheets';
 import {
   AvatarLook,
@@ -297,6 +298,25 @@ describe('saved looks', () => {
   });
 });
 
+describe('a closed hand', () => {
+  it('has every top to go with it', () => {
+    for (const kid of kids)
+      for (const outfit of kidLayers[kid].outfits.keys())
+        expect(topHolding(kid, outfit)).toMatchObject({
+          sheet: expect.anything(),
+          pattern: expect.anything(),
+          box: expect.any(Array),
+        });
+  });
+
+  it('holds one thing at a time', () => {
+    const accessories = [named('Little purse'), named('Ice cream')];
+    expect(AvatarLook.process({ kid: 'girl', accessories }).accessories).toEqual([
+      named('Ice cream'),
+    ]);
+  });
+});
+
 describe('painted accessories', () => {
   it('stay off the other, and keep their place free', () => {
     const purse = named('Little purse');
@@ -311,6 +331,7 @@ describe('painted accessories', () => {
       for (const a of accessoriesFor(kid)) {
         const { sheet, frame, back }: Accessory = accessories[a]!;
         if (sheet === 'held') expect(bags[frame]).toBeDefined();
+        if (sheet === 'hand') expect(heldThing(kid, frame)).toBeDefined();
         if (sheet !== 'piece') continue;
         for (const name of back ? [frame, back] : [frame])
           expect(pieceFor(name, kid)).toBeDefined();
