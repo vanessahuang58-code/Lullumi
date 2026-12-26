@@ -7,6 +7,7 @@ import { useEffect } from 'react';
 import { nightOf, type ModeSettingsValues } from '@/modes/settings';
 import { saveReaderSettings, type ReaderSettingsValues } from '@/reader/settings';
 import { loadSaved, save } from '@/storage/device';
+import { translations } from '@/stories/translations';
 import { ThemeRoot } from '@/theme/ThemeRoot';
 
 import { Reader } from './Reader';
@@ -301,6 +302,49 @@ describe('Reader', () => {
     expect(said().slice(1)).toEqual(['A raincoat?', 'Or an umbrella?']);
     done();
     expect(screen.getByRole('button', { name: 'Read it to me' })).toBeTruthy();
+  });
+
+  it('reads a translated book in its own language', async () => {
+    // Jest can't run `import()`, so the Spanish words load with `require`.
+    jest
+      .spyOn(translations.es, 'night-the-stars-fell-down')
+      .mockImplementationOnce(() =>
+        Promise.resolve(jest.requireActual('@/stories/translations/es/night-the-stars-fell-down')),
+      );
+    save('language', { language: 'es' });
+    renderReader('night-the-stars-fell-down');
+    await openAs('Arya');
+    next();
+    next();
+    fireEvent.click(await screen.findByRole('button', { name: 'Read it to me' }));
+    await screen.findByRole('button', { name: 'Stop reading' });
+    const done = () =>
+      act(() =>
+        (jest.mocked(Speech.speak).mock.calls.at(-1)![1] as { onDone: () => void }).onDone(),
+      );
+    done();
+    done();
+    expect(
+      jest
+        .mocked(Speech.speak)
+        .mock.calls.map(([text]) => text)
+        .slice(1),
+    ).toEqual(['En un bolsillo?', 'O en las manos?']);
+    expect(jest.mocked(Speech.speak).mock.calls[0]![1]).toMatchObject({ language: 'es-ES' });
+  });
+
+  it('says a tapped word of a translated book in its language, without the English word card', async () => {
+    jest
+      .spyOn(translations.es, 'night-the-stars-fell-down')
+      .mockImplementationOnce(() =>
+        Promise.resolve(jest.requireActual('@/stories/translations/es/night-the-stars-fell-down')),
+      );
+    save('language', { language: 'es' });
+    renderReader('night-the-stars-fell-down');
+    await openAs('Arya');
+    fireEvent.click(screen.getAllByRole('button', { name: /^Hear the word / })[0]!);
+    expect(jest.mocked(Speech.speak).mock.calls[0]![1]).toMatchObject({ language: 'es-ES' });
+    expect(screen.queryByText('🐢 Say it slowly')).toBeNull();
   });
 
   it('stops reading when an answer is picked, and never stops a voice it did not start', async () => {

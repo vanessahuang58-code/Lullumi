@@ -13,6 +13,7 @@ import { StyleSheet, View } from 'react-native';
 import Animated, { css } from 'react-native-reanimated';
 
 import { hush, say } from '@/reading/speech';
+import type { Language } from '@/language/language';
 import { brand, galaxy } from '@/theme/palette';
 
 import { BookHero } from './BookHero';
@@ -42,6 +43,7 @@ export function Question({
   details,
   hero,
   night,
+  language,
 }: {
   readonly ask: string;
   readonly answers: readonly Answer[];
@@ -54,9 +56,11 @@ export function Question({
   /** The child's character in a story they made; in a starring book they are in the painting. */
   readonly hero: Book['hero'];
   readonly night: boolean;
+  /** The language of the words, for the voice that reads them. */
+  readonly language: Language;
 }) {
   const shown = usePagerIsActive();
-  const reader = useReadAloud(ask, answers, shown);
+  const reader = useReadAloud(ask, answers, { language, shown });
   // Pages out of sight in a pager stay still, like their pictures.
   const still = useReducedMotion() || !shown;
   return (
@@ -108,7 +112,11 @@ type Part = 'ask' | number;
  * a child who can't read it yet, and says which part it is on so that answer's
  * card can light up. Stops when the page is left.
  */
-function useReadAloud(ask: string, answers: readonly Answer[], shown: boolean) {
+function useReadAloud(
+  ask: string,
+  answers: readonly Answer[],
+  { language, shown }: { readonly language: Language; readonly shown: boolean },
+) {
   const [part, setPart] = useState<Part | undefined>(undefined);
   // Whether this page's reading is on, so a page never stops a voice it didn't start.
   const reading = useRef(false);
@@ -122,7 +130,7 @@ function useReadAloud(ask: string, answers: readonly Answer[], shown: boolean) {
     { part: 'ask', text: ask },
     ...answers.map((answer, index) => ({
       part: index,
-      text: asked(index === 0 ? answer.label : `Or ${lowerFirst(answer.label)}`),
+      text: readAnswer[language](answer.label, index),
     })),
   ];
   const sayFrom = (at: number) => {
@@ -131,6 +139,7 @@ function useReadAloud(ask: string, answers: readonly Answer[], shown: boolean) {
     setPart(line?.part);
     if (!line) return;
     say(line.text, {
+      language,
       // Cut off, by `stop` or by other words, the reading is over.
       onDone: (how) => sayFrom(how === 'said' ? at + 1 : lines.length),
     });
@@ -145,12 +154,26 @@ function stopReading(reading: { readonly current: boolean }): void {
   if (reading.current) hush();
 }
 
-/** An answer read as a question, unless it already ends in its own ! or ?. */
-const asked = (text: string) => (/[!?.…]$/.test(text) ? text : `${text}?`);
+/** Ends with its own ! or ?, so it is read as it is. */
+const ended = /[!?.…！？。]$/;
 
 /** "A raincoat" as said after "or": "a raincoat". */
 const lowerFirst = (text: string) =>
-  text.replace(/^[A-Z](?=[a-z ])/, (first) => first.toLowerCase());
+  text.replace(/^\p{Lu}(?=[\p{Ll} ])/u, (first) => first.toLowerCase());
+
+/** The first answer read as a question, the next ones after "or": "A raincoat?", "Or an umbrella?" */
+const orAnswers =
+  (or: (label: string) => string, mark: string) => (label: string, index: number) => {
+    const said = index === 0 ? label : or(label);
+    return ended.test(said) ? said : `${said}${mark}`;
+  };
+
+/** How each language reads the answers. */
+const readAnswer: Readonly<Record<Language, (label: string, index: number) => string>> = {
+  en: orAnswers((label) => `Or ${lowerFirst(label)}`, '?'),
+  es: orAnswers((label) => `O ${lowerFirst(label)}`, '?'),
+  zh: orAnswers((label) => `还是${label}`, '？'),
+};
 
 /** A big round speaker button by the question: tap to hear it, tap again to stop. */
 function ReadAloudButton({

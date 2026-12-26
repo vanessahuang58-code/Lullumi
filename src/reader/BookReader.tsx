@@ -4,6 +4,7 @@ import { Link } from 'expo-router';
 import { Suspense, useEffect, useEffectEvent, useState, type ReactNode } from 'react';
 import { StyleSheet } from 'react-native';
 
+import type { Language } from '@/language/language';
 import { ClawMachine } from '@/modes/ClawMachine';
 import { LightsOff } from '@/modes/LightsOff';
 import {
@@ -314,13 +315,16 @@ function BookFlow({
   }
 
   const pages = storyPages(story, version, name);
+  // Word cards, word games and listening to the child read know English words only.
+  const language = book.language ?? 'en';
+  const english = language === 'en';
   const shown = steps.slice(0, reachableSteps(steps, progress));
   const current = Math.min(place.step, shown.length - 1);
   const next = current + 1 < shown.length ? current + 1 : undefined;
   // Just-listen nights never stop for reading aloud: the pages turn by themselves.
   const listening = night && modes.nightInteraction === 'listen';
   const readAloudHere =
-    hero.readAloud !== 'off' && (!night || hero.readAloudAtBedtime) && !listening;
+    hero.readAloud !== 'off' && (!night || hero.readAloudAtBedtime) && !listening && english;
 
   /** Whether the page at this step waits for the child to read it before the next one opens. */
   function waitsForReading(at: number): boolean {
@@ -357,18 +361,18 @@ function BookFlow({
    */
   function meetWordStars(at: number) {
     const step = shown[at];
-    if (step?.kind !== 'page' || metSteps.has(at)) return;
+    if (!english || step?.kind !== 'page' || metSteps.has(at)) return;
     setMetSteps(new Set(metSteps).add(at));
     const text = pageWords(step.page);
     if (bank.words.length > 0) void ctrl.fetch(meetSavedWords, text);
     void ctrl.fetch(countWordsMet, text);
   }
 
-  /** A tapped word: say it as printed ("brand-new"), then open its card. */
+  /** A tapped word: say it as printed ("brand-new"), then open its card if it is English. */
   function openWord(word: string, printed: string) {
     const spoken = spokenWord(printed);
-    say(spoken);
-    setHelp({ word, spoken });
+    say(spoken, { language });
+    if (english) setHelp({ word, spoken });
   }
 
   /** The child read the page aloud (`read`) or skipped it: the next page opens. */
@@ -416,7 +420,7 @@ function BookFlow({
             line={line === undefined ? undefined : withName(line, name)}
             text={pages[step.page]!}
             onWord={hero.wordHelp ? openWord : undefined}
-            markNewWords={hero.markNewWords}
+            markNewWords={hero.markNewWords && english}
             saved={savedWords}
           />
         );
@@ -437,6 +441,7 @@ function BookFlow({
             onPick={(option) => pick(step.choice, option, at)}
             picture={book.pictures[moment.afterPage - 1]!}
             night={night}
+            language={language}
           />
         );
       }
@@ -528,7 +533,7 @@ function BookFlow({
             if (currentText === undefined) return;
             // At night the narrator starts over, so the page still waits for it.
             if (narration !== undefined) setReplay(replay + 1);
-            else say(currentText);
+            else say(currentText, { language });
           }}
         >
           🔊
@@ -577,6 +582,7 @@ function BookFlow({
         page={steps.slice(0, current).filter((step) => step.kind === 'page').length}
         pages={pages.length}
         text={narration}
+        language={language}
         at={current}
         replay={replay}
         onRead={() => heard(current)}
@@ -584,6 +590,7 @@ function BookFlow({
       {inTheDark && lastPage?.kind === 'page' ? (
         <LightsOff
           text={pageWords(lastPage.page)}
+          language={language}
           name={name}
           onHeard={() => goTo(lastPageAt + 1)}
           onLightsOn={() => setLightsOn(true)}
@@ -604,12 +611,14 @@ function Narrator({
   page,
   pages,
   text,
+  language,
   at,
   replay,
   onRead,
 }: Narration & {
   /** The words to read; nothing is read while this is left out. */
   readonly text: string | undefined;
+  readonly language: Language;
   /** Which step is showing, so the same words on a new page are read again. */
   readonly at: number;
   /** Counts the times the page was asked for again (🔊): each one reads it from the start. */
@@ -625,6 +634,7 @@ function Narrator({
     let pause: ReturnType<typeof setTimeout> | undefined;
     const narrate = () =>
       say(text, {
+        language,
         onDone: (how) => {
           if (!live) return;
           if (how === 'cut') resumeWhenQuiet(1);
@@ -649,7 +659,7 @@ function Narrator({
       clearTimeout(pause);
       hush();
     };
-  }, [text, at, replay]);
+  }, [text, language, at, replay]);
   return null;
 }
 

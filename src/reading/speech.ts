@@ -1,5 +1,7 @@
 import * as Speech from 'expo-speech';
 
+import type { Language } from '@/language/language';
+
 import {
   clipsPlaying,
   playClips,
@@ -15,25 +17,30 @@ export { getRecordings, narrateAs, prepareNarration } from './recordedVoice';
  * Says words out loud: with Lullumi's recorded storyteller when the words
  * were recorded (see `recorded.ts`), else with the device's own voice. Both
  * are free, and nothing leaves the device. `slow` stretches each sound, for
- * sounding a word out, and always uses the device's voice.
+ * sounding a word out, and always uses the device's voice. The recordings are in
+ * English, so words in another `language` use the device's voice for it.
  */
-export function say(text: string, { slow = false, onDone }: SayOptions = {}): void {
+export function say(
+  text: string,
+  { slow = false, language = 'en', onDone }: SayOptions = {},
+): void {
   hush();
   const turn = ++sayings;
-  const ends = onDone && endOnce(onDone, text, slow);
+  const deviceOnly = slow || language !== 'en';
+  const ends = onDone && endOnce(onDone, sayingMs(text, slow, language));
   const speak = () => {
     // Other words, or a hush, came while the recordings were still on their way.
     if (turn !== sayings) return;
     const withDevice = () =>
       Speech.speak(text, {
-        language: 'en-US',
+        language: voiceCodes[language],
         rate: slow ? 0.5 : 0.85,
         pitch: 1.05,
         onDone: ends?.onDone,
         onError: ends?.onError,
         onStopped: ends?.onStopped,
       });
-    const clips = slow ? undefined : recordingsFor(text);
+    const clips = deviceOnly ? undefined : recordingsFor(text);
     if (clips === undefined) withDevice();
     else {
       // A recording that can't be fetched or played leaves the words to the device.
@@ -44,10 +51,13 @@ export function say(text: string, { slow = false, onDone }: SayOptions = {}): vo
       });
     }
   };
-  const pending = slow ? undefined : recordingsPending();
+  const pending = deviceOnly ? undefined : recordingsPending();
   if (pending === undefined) speak();
   else void pending.then(speak);
 }
+
+/** The device's voice for each language. */
+const voiceCodes: Readonly<Record<Language, string>> = { en: 'en-US', es: 'es-ES', zh: 'zh-CN' };
 
 /** Counts `say` and `hush` calls, so words still waiting to start know when they are stale. */
 let sayings = 0;
@@ -57,8 +67,10 @@ const wordMs = 700;
 const slackMs = 10_000;
 
 /** The longest the words can take to say before a silent voice counts as having said them. */
-function sayingMs(text: string, slow: boolean): number {
-  return tokens(text).length * wordMs * (slow ? 2 : 1) + slackMs;
+function sayingMs(text: string, slow: boolean, language: Language): number {
+  // Chinese has no spaces: about two characters to a word.
+  const words = language === 'zh' ? text.length / 2 : tokens(text).length;
+  return words * wordMs * (slow ? 2 : 1) + slackMs;
 }
 
 /**
@@ -75,7 +87,7 @@ let cutCurrent: (() => void) | undefined;
  * (some browsers drop the events) counts as having said them once they had
  * time to be said.
  */
-function endOnce(onDone: (how: SayEnd) => void, text: string, slow: boolean) {
+function endOnce(onDone: (how: SayEnd) => void, longestMs: number) {
   let ended = false;
   const end = (how: SayEnd) => {
     if (ended) return;
@@ -86,7 +98,7 @@ function endOnce(onDone: (how: SayEnd) => void, text: string, slow: boolean) {
   };
   const cut = () => end('cut');
   cutCurrent = cut;
-  const silentAfter = () => setTimeout(() => end('said'), sayingMs(text, slow));
+  const silentAfter = () => setTimeout(() => end('said'), longestMs);
   let silent = silentAfter();
   return {
     onDone: () => end('said'),
@@ -106,6 +118,8 @@ export type SayEnd = 'said' | 'cut';
 
 export interface SayOptions {
   readonly slow?: boolean;
+  /** The language of the words; English when left out. */
+  readonly language?: Language;
   /** Called once when the voice stops: always, even if the device never reports. */
   readonly onDone?: (how: SayEnd) => void;
 }

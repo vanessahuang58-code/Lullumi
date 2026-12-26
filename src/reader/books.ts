@@ -30,6 +30,8 @@ export interface Book {
   readonly hero?: 'painted' | StarringViews | undefined;
   /** A picture of each answer at its choice moments, one list per moment; none for a made story. */
   readonly answers?: readonly (readonly Picture[])[] | undefined;
+  /** The language its words are in; English when the book isn't translated. */
+  readonly language?: Language | undefined;
 }
 
 /** A round clock face painted in a (square) picture, as fractions of its side. */
@@ -103,13 +105,14 @@ export async function loadBook(id: string, language: Language = 'en'): Promise<B
       () => undefined,
     ),
   ]);
+  const read = { story, answers, language: translation ? language : 'en' } as const;
   // A book that stars the child keeps the pages made for them over any painted since.
   const starring = starringPages(id);
-  if (starring) return { story, pictures: starring, hero: starringViews(id), answers };
+  if (starring) return { ...read, pictures: starring, hero: starringViews(id) };
   const painted = paintedPages.get(id);
-  if (painted) return { story, pictures: painted, moving, answers };
+  if (painted) return { ...read, pictures: painted, moving };
   const cover = drawnCover(id);
-  return { story, pictures: story.scenes.map(() => cover), answers };
+  return { ...read, pictures: story.scenes.map(() => cover) };
 }
 
 /** One book, ready to read in a language; a book's words never change while the app runs. */

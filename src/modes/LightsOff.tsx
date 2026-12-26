@@ -3,6 +3,7 @@ import { useEffect, useEffectEvent, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Animated, { css } from 'react-native-reanimated';
 
+import type { Language } from '@/language/language';
 import { hush, say } from '@/reading/speech';
 import { brand, modeColors } from '@/theme/palette';
 
@@ -17,6 +18,13 @@ const breathe = css.keyframes({
   to: { opacity: 1, transform: [{ scale: 1.06 }] },
 });
 
+/** What the voice says after the last page, in the book's language. */
+const goodnight: Readonly<Record<Language, (name: string) => string>> = {
+  en: (name) => `Goodnight, ${name}. Sleep tight.`,
+  es: (name) => `Buenas noches, ${name}. Que descanses.`,
+  zh: (name) => `晚安，${name}。做个好梦。`,
+};
+
 /**
  * Lights-off listening: the last page's picture shows for a moment, then the
  * screen fades almost black while the voice reads the page and says
@@ -25,12 +33,15 @@ const breathe = css.keyframes({
  */
 export function LightsOff({
   text,
+  language,
   name,
   onHeard,
   onLightsOn,
 }: {
   /** The last page's words. */
   readonly text: string;
+  /** The language the page is in, for the voice. */
+  readonly language: Language;
   readonly name: string;
   /** The voice finished the page and its goodnight. */
   readonly onHeard: () => void;
@@ -46,6 +57,7 @@ export function LightsOff({
   useEffect(() => {
     let live = true;
     say(text, {
+      language,
       onDone: (how) => {
         if (!live) return;
         // Cut off: whatever cut in speaks now, so the book ends without the goodnight.
@@ -53,14 +65,14 @@ export function LightsOff({
           done();
           return;
         }
-        say(`Goodnight, ${name}. Sleep tight.`, { onDone: () => live && done() });
+        say(goodnight[language](name), { language, onDone: () => live && done() });
       },
     });
     return () => {
       live = false;
       hush();
     };
-  }, [text, name]);
+  }, [text, language, name]);
 
   return (
     <Animated.View style={[styles.dark, !reduced && motion.fadeOut]}>
