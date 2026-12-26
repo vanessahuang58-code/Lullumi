@@ -116,7 +116,7 @@ export type ChildSettings = Pick<ReaderSettings, 'name' | 'grade' | 'words'>;
 const settingsName = 'reader-settings';
 
 export const getReaderSettings = new Endpoint(
-  async () => ({ id: 'reader', ...loadSaved<ReaderSettingsValues>(settingsName) }),
+  async () => ({ id: 'reader' as const, ...loadSaved<ReaderSettingsValues>(settingsName) }),
   { schema: ReaderSettings, name: 'getReaderSettings' },
 );
 

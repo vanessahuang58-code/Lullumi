@@ -7,6 +7,11 @@ import { deafListener, type Hearing, type Listener, type ListenHandlers } from '
 
 export type { Hearing, Listener, ListenHandlers } from './listenTypes';
 
+/** Whether this device has on-device listening at all; `hearingSupport` gives the full answer. */
+export function mightHear(): boolean {
+  return false;
+}
+
 export async function hearingSupport(): Promise<Hearing> {
   return 'unavailable';
 }

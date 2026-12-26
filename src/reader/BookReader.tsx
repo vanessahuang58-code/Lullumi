@@ -11,7 +11,7 @@ import {
   Text,
 } from '@reactive/silk-native';
 import { Link } from 'expo-router';
-import { useEffect, useEffectEvent, useState, type ReactNode } from 'react';
+import { Suspense, useEffect, useEffectEvent, useState, type ReactNode } from 'react';
 import { StyleSheet } from 'react-native';
 
 import { ClawMachine } from '@/modes/ClawMachine';
@@ -44,6 +44,7 @@ import {
   prepareNarration,
   say,
 } from '@/reading/speech';
+import { countBookRead, countWordsMet } from '@/reading/vocab';
 import { canSave, getWordBank, meetSavedWords, toggleSavedWord } from '@/reading/wordBank';
 import { spokenWord } from '@/reading/words';
 import { NameBox } from '@/safety/NameBox';
@@ -72,6 +73,7 @@ import {
 
 import { BookHero } from './BookHero';
 import type { Book, Picture } from './books';
+import { HowItFelt } from './HowItFelt';
 import { keepUnscrolled } from './keepUnscrolled';
 import type { MovingDetails } from './moving/types';
 import { MovingPicture } from './MovingPicture';
@@ -242,6 +244,7 @@ function BookFlow({
     }
     if (finished) return;
     setFinished(true);
+    void ctrl.fetch(countBookRead);
     if (night) {
       void ctrl.fetch(finishNightStory, { night: nightKey });
     } else {
@@ -358,12 +361,17 @@ function BookFlow({
     goTo(at + 1);
   }
 
-  /** Counts the child's word stars on a page they read, once per page each reading. */
+  /**
+   * Counts the words on a page the child read, once per page each reading: as
+   * word stars met, and as words the games can quiz.
+   */
   function meetWordStars(at: number) {
     const step = shown[at];
     if (step?.kind !== 'page' || metSteps.has(at)) return;
     setMetSteps(new Set(metSteps).add(at));
-    if (bank.words.length > 0) void ctrl.fetch(meetSavedWords, pageWords(step.page));
+    const text = pageWords(step.page);
+    if (bank.words.length > 0) void ctrl.fetch(meetSavedWords, text);
+    void ctrl.fetch(countWordsMet, text);
   }
 
   /** A tapped word: say it as printed ("brand-new"), then open its card. */
@@ -454,6 +462,10 @@ function BookFlow({
             // Bedtime ends with goodnight, not another story.
             onAgain={night ? undefined : () => setPlace({ at: 'cover' })}
           >
+            {/* Its saved answers load on their own, so the page before never blinks out. */}
+            <Suspense fallback={null}>
+              <HowItFelt />
+            </Suspense>
             {night ? null : (
               <>
                 {fresh ? (
@@ -976,7 +988,7 @@ function Ending({
   readonly note: string;
   /** Read the book again from its cover; leave out where that makes no sense. */
   readonly onAgain: (() => void) | undefined;
-  /** What the ending gives, such as Day mode's sticker and shining clouds. */
+  /** What the ending gives or asks, such as Day mode's sticker, above the buttons. */
   readonly children?: ReactNode;
 }) {
   return (
@@ -989,10 +1001,10 @@ function Ending({
         <GlowHeading level="2" size="lg" style={styles.center}>
           {title}
         </GlowHeading>
-        {children}
         <Text role="bodySm" tone="secondary" style={styles.center}>
           {note}
         </Text>
+        {children}
         <Inline gap="3" wrap="wrap" justify="center">
           {onAgain ? (
             <Button tone="accent" variant="soft" size="lg" onPress={onAgain}>

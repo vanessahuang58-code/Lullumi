@@ -107,19 +107,33 @@ const endings: readonly (readonly [string, string])[] = [
 ];
 
 function meaningOf(word: string): string | undefined {
-  if (Object.hasOwn(meanings, word)) return meanings[word];
+  const base = baseWord(word);
+  return base === undefined ? undefined : meanings[base];
+}
+
+/**
+ * The listed word a page's word comes from, looking past endings like -s,
+ * -ing and -ed: "floating" is "float". Undefined when no meaning lists it.
+ */
+export function baseWord(word: string): string | undefined {
+  if (Object.hasOwn(meanings, word)) return word;
   for (const [ending, putBack] of endings) {
     if (!word.endsWith(ending)) continue;
     const base = word.slice(0, -ending.length) + putBack;
     if (base.length < 3) continue;
-    if (Object.hasOwn(meanings, base)) return meanings[base];
+    if (Object.hasOwn(meanings, base)) return base;
     // A doubled last letter, as in "hopping" or "bigger".
     if (putBack === '' && base.at(-1) === base.at(-2)) {
       const single = base.slice(0, -1);
-      if (Object.hasOwn(meanings, single)) return meanings[single];
+      if (Object.hasOwn(meanings, single)) return single;
     }
   }
   return undefined;
+}
+
+/** Whether a word is one children learn by sight, with no meaning card. */
+export function isSightWord(word: string): boolean {
+  return sightWords.has(word);
 }
 
 const vowels = new Set(['a', 'e', 'i', 'o', 'u']);

@@ -16,6 +16,15 @@ interface HearingOptions {
   readonly processLocally: boolean;
 }
 
+/**
+ * Whether this browser has on-device listening at all, without asking it
+ * whether the English listener is downloaded. Cheap enough to check on any
+ * page; `hearingSupport` gives the full answer when listening is about to start.
+ */
+export function mightHear(): boolean {
+  return recognitionClass() !== undefined;
+}
+
 export async function hearingSupport(): Promise<Hearing> {
   const Recognition = recognitionClass();
   if (!Recognition) return 'unavailable';

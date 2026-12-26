@@ -1,5 +1,5 @@
 import { a11yState, Button, Inline, Stack, Text } from '@reactive/silk-native';
-import { Stack as Screen, useLocalSearchParams, useRouter } from 'expo-router';
+import { Link, Stack as Screen, useLocalSearchParams, useRouter } from 'expo-router';
 import { Suspense } from 'react';
 
 import { useTimeOfDay } from '@/modes/useMode';
@@ -49,6 +49,18 @@ export function Library() {
       <Glass>
         <Stack gap="5">
           <PageTitle>My story library</PageTitle>
+          <Inline gap="2" wrap="wrap">
+            <Link href="/words" asChild>
+              <Button tone="accent" variant="soft">
+                ⭐ My word stars
+              </Button>
+            </Link>
+            <Link href="/arcade" asChild>
+              <Button tone="accent" variant="soft">
+                🕹️ Star Arcade
+              </Button>
+            </Link>
+          </Inline>
 
           <Inline
             gap="2"

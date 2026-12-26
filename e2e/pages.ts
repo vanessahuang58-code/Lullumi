@@ -23,5 +23,12 @@ export const pages = [
   'our-story',
   'signup',
   'login',
+  'arcade',
+  'play',
+  'play?game=picture-match',
+  'play?game=word-catch',
+  'play?game=sound-pop',
+  'play?game=sentence-builder',
+  'play?game=meaning-match',
   '+not-found',
 ] as const;

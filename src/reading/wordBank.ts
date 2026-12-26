@@ -63,6 +63,13 @@ export const meetSavedWords = new Endpoint(
   { schema: WordBank, name: 'meetSavedWords', sideEffect: true },
 );
 
+/** Saves the whole bank, as when practice words are added to it. */
+export const saveWordBank = new Endpoint(async (words: readonly SavedWord[]) => saveBank(words), {
+  schema: WordBank,
+  name: 'saveWordBank',
+  sideEffect: true,
+});
+
 /** The bank as last saved, rather than a page's copy of it, so two quick changes both stick. */
 function storedWords(): readonly SavedWord[] {
   return WordBank.process({ words: loadSaved<{ words: SavedWord[] }>(bankId)?.words }).words ?? [];
