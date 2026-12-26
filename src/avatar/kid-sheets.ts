@@ -210,7 +210,6 @@ import boyNeonSlickBackHat from '@/assets/avatar/kids/boy/neon-slick-back-hat.we
 import boyNeonSpiky from '@/assets/avatar/kids/boy/neon-spiky.webp';
 import boyNeonSpikyHat from '@/assets/avatar/kids/boy/neon-spiky-hat.webp';
 import boyNeonSpikyTop from '@/assets/avatar/kids/boy/neon-spiky-top.webp';
-import boyNeonSpikyTopHat from '@/assets/avatar/kids/boy/neon-spiky-top-hat.webp';
 import boyNeonBowlCut from '@/assets/avatar/kids/boy/neon-bowl-cut.webp';
 import boyNeonBowlCutHat from '@/assets/avatar/kids/boy/neon-bowl-cut-hat.webp';
 import boyNeonLowPonytail from '@/assets/avatar/kids/boy/neon-low-ponytail.webp';
@@ -218,7 +217,6 @@ import boyNeonLowPonytailHat from '@/assets/avatar/kids/boy/neon-low-ponytail-ha
 import boyNeonMessyHalfUp from '@/assets/avatar/kids/boy/neon-messy-half-up.webp';
 import boyNeonMessyHalfUpHat from '@/assets/avatar/kids/boy/neon-messy-half-up-hat.webp';
 import boyNeonSidePart from '@/assets/avatar/kids/boy/neon-side-part.webp';
-import boyNeonSidePartHat from '@/assets/avatar/kids/boy/neon-side-part-hat.webp';
 import boyNeonFluffyCurtains from '@/assets/avatar/kids/boy/neon-fluffy-curtains.webp';
 import boyNeonFluffyCurtainsHat from '@/assets/avatar/kids/boy/neon-fluffy-curtains-hat.webp';
 import boyNeonBigSpikes from '@/assets/avatar/kids/boy/neon-big-spikes.webp';
@@ -226,9 +224,7 @@ import boyNeonBigSpikesHat from '@/assets/avatar/kids/boy/neon-big-spikes-hat.we
 import boyNeonCurlyTop from '@/assets/avatar/kids/boy/neon-curly-top.webp';
 import boyNeonCurlyTopHat from '@/assets/avatar/kids/boy/neon-curly-top-hat.webp';
 import boyNeonShortCoils from '@/assets/avatar/kids/boy/neon-short-coils.webp';
-import boyNeonShortCoilsHat from '@/assets/avatar/kids/boy/neon-short-coils-hat.webp';
 import boyNeonAfro from '@/assets/avatar/kids/boy/neon-afro.webp';
-import boyNeonAfroHat from '@/assets/avatar/kids/boy/neon-afro-hat.webp';
 import boyNeonCornrows from '@/assets/avatar/kids/boy/neon-cornrows.webp';
 import boyNeonCornrowsHat from '@/assets/avatar/kids/boy/neon-cornrows-hat.webp';
 import boyNeonDreadPonytail from '@/assets/avatar/kids/boy/neon-dread-ponytail.webp';
@@ -414,7 +410,6 @@ import boyHairSlickBackHat from '@/assets/avatar/kids/boy/hair-slick-back-hat.we
 import boyHairSpiky from '@/assets/avatar/kids/boy/hair-spiky.webp';
 import boyHairSpikyHat from '@/assets/avatar/kids/boy/hair-spiky-hat.webp';
 import boyHairSpikyTop from '@/assets/avatar/kids/boy/hair-spiky-top.webp';
-import boyHairSpikyTopHat from '@/assets/avatar/kids/boy/hair-spiky-top-hat.webp';
 import boyHairBowlCut from '@/assets/avatar/kids/boy/hair-bowl-cut.webp';
 import boyHairBowlCutHat from '@/assets/avatar/kids/boy/hair-bowl-cut-hat.webp';
 import boyHairLowPonytail from '@/assets/avatar/kids/boy/hair-low-ponytail.webp';
@@ -422,7 +417,6 @@ import boyHairLowPonytailHat from '@/assets/avatar/kids/boy/hair-low-ponytail-ha
 import boyHairMessyHalfUp from '@/assets/avatar/kids/boy/hair-messy-half-up.webp';
 import boyHairMessyHalfUpHat from '@/assets/avatar/kids/boy/hair-messy-half-up-hat.webp';
 import boyHairSidePart from '@/assets/avatar/kids/boy/hair-side-part.webp';
-import boyHairSidePartHat from '@/assets/avatar/kids/boy/hair-side-part-hat.webp';
 import boyHairFluffyCurtains from '@/assets/avatar/kids/boy/hair-fluffy-curtains.webp';
 import boyHairFluffyCurtainsHat from '@/assets/avatar/kids/boy/hair-fluffy-curtains-hat.webp';
 import boyHairBigSpikes from '@/assets/avatar/kids/boy/hair-big-spikes.webp';
@@ -430,9 +424,7 @@ import boyHairBigSpikesHat from '@/assets/avatar/kids/boy/hair-big-spikes-hat.we
 import boyHairCurlyTop from '@/assets/avatar/kids/boy/hair-curly-top.webp';
 import boyHairCurlyTopHat from '@/assets/avatar/kids/boy/hair-curly-top-hat.webp';
 import boyHairShortCoils from '@/assets/avatar/kids/boy/hair-short-coils.webp';
-import boyHairShortCoilsHat from '@/assets/avatar/kids/boy/hair-short-coils-hat.webp';
 import boyHairAfro from '@/assets/avatar/kids/boy/hair-afro.webp';
-import boyHairAfroHat from '@/assets/avatar/kids/boy/hair-afro-hat.webp';
 import boyHairCornrows from '@/assets/avatar/kids/boy/hair-cornrows.webp';
 import boyHairCornrowsHat from '@/assets/avatar/kids/boy/hair-cornrows-hat.webp';
 import boyHairDreadPonytail from '@/assets/avatar/kids/boy/hair-dread-ponytail.webp';
@@ -472,7 +464,7 @@ export interface KidSheets {
   readonly fire: readonly number[];
   readonly electric: readonly number[];
   readonly hair: readonly number[];
-  /** The same hairstyles, cut to tuck under a hat. */
+  /** The same hairstyles, cut to tuck under a hat; one that leaves nothing in sight borrows another's (see `styleUnderHat`). */
   readonly hairUnderHat: readonly number[];
   /** Neon blue strands over each hairstyle, and over it under a hat: the hair behind, then in front. A bald head has none. */
   readonly neon: readonly (number | undefined)[];
@@ -843,16 +835,16 @@ export const kidSheets: Readonly<Record<Kid, KidSheets>> = {
       boyNeonSideSweepHat,
       boyNeonSlickBackHat,
       boyNeonSpikyHat,
-      boyNeonSpikyTopHat,
+      boyNeonSlickBackHat,
       boyNeonBowlCutHat,
       boyNeonLowPonytailHat,
       boyNeonMessyHalfUpHat,
-      boyNeonSidePartHat,
+      boyNeonSlickBackHat,
       boyNeonFluffyCurtainsHat,
       boyNeonBigSpikesHat,
       boyNeonCurlyTopHat,
-      boyNeonShortCoilsHat,
-      boyNeonAfroHat,
+      boyNeonCurlyTopHat,
+      boyNeonCurlyTopHat,
       boyNeonCornrowsHat,
       boyNeonDreadPonytailHat,
       boyNeonTwoCornrowBraidsHat,
@@ -869,16 +861,16 @@ export const kidSheets: Readonly<Record<Kid, KidSheets>> = {
       boyHairSideSweepHat,
       boyHairSlickBackHat,
       boyHairSpikyHat,
-      boyHairSpikyTopHat,
+      boyHairSlickBackHat,
       boyHairBowlCutHat,
       boyHairLowPonytailHat,
       boyHairMessyHalfUpHat,
-      boyHairSidePartHat,
+      boyHairSlickBackHat,
       boyHairFluffyCurtainsHat,
       boyHairBigSpikesHat,
       boyHairCurlyTopHat,
-      boyHairShortCoilsHat,
-      boyHairAfroHat,
+      boyHairCurlyTopHat,
+      boyHairCurlyTopHat,
       boyHairCornrowsHat,
       boyHairDreadPonytailHat,
       boyHairTwoCornrowBraidsHat,
