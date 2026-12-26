@@ -196,7 +196,7 @@ export const crew: readonly CrewFriend[] = [
   },
   {
     id: 'braille',
-    name: 'Lotti',
+    name: 'Braille',
     animal: 'Axolotl',
     time: 'day',
     home: 'Glimmer Lake',
@@ -288,7 +288,7 @@ export const crew: readonly CrewFriend[] = [
   },
   {
     id: 'homer',
-    name: 'Pebble',
+    name: 'Homer',
     animal: 'Otter',
     time: 'day',
     home: 'Where the river meets the sea',
@@ -351,7 +351,7 @@ export const crew: readonly CrewFriend[] = [
   },
   {
     id: 'mimi',
-    name: 'Mossy',
+    name: 'Mimi',
     animal: 'Turtle',
     time: 'night',
     home: 'Old Mossy Pond',
@@ -415,7 +415,7 @@ export const crew: readonly CrewFriend[] = [
   },
   {
     id: 'hypa',
-    name: 'Ripple',
+    name: 'Hypa',
     animal: 'Dolphin',
     time: 'day',
     home: 'Coral Cove',
