@@ -4,6 +4,7 @@ import { Link } from 'expo-router';
 import { Suspense } from 'react';
 import { StyleSheet, View } from 'react-native';
 
+import { AccountBar } from '@/account/AccountBar';
 import { SignUpButton } from '@/account/SignUpButton';
 import { welcome } from '@/info/content';
 import { getSafetyLog, needsGrownUp } from '@/safety/safetyNotes';
@@ -35,6 +36,7 @@ export function Home() {
   return (
     <BandPage>
       <Band ground="sky" vines>
+        <AccountBar />
         <View style={styles.hero}>
           <View style={[styles.half, styles.pitch]}>
             <Text role="heading" style={glow}>
@@ -142,15 +144,6 @@ function TimeOfDay() {
       )}
     </Stack>
   );
-}
-
-/**
- * A family that hasn't set Lullumi up yet, or hasn't agreed to the current
- * privacy promise, starts with the welcome steps.
- */
-function FirstVisit() {
-  const family = useSuspense(getFamilyProfile);
-  return needsSetup(family) ? <Redirect href="/welcome" /> : null;
 }
 
 /**

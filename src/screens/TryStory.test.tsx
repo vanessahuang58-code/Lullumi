@@ -9,6 +9,14 @@ import { ThemeRoot } from '@/theme/ThemeRoot';
 
 import { TryStory } from './TryStory';
 
+let mockSession: { user: { email: string } } | null = null;
+jest.mock('@supabase/supabase-js', () => ({
+  createClient: () => ({
+    auth: { getSession: async () => ({ data: { session: mockSession } }) },
+  }),
+}));
+const signedIn = { user: { email: 'parent@example.com' } };
+
 jest.mock('expo-router', () => ({
   ...jest.requireActual<object>('expo-router'),
   // The page title needs the app's navigator, which this test leaves out.
@@ -29,7 +37,7 @@ function press(name: string | RegExp) {
   fireEvent.click(screen.getByRole('button', { name }));
 }
 
-function open(name = 'Amara') {
+async function open(name = 'Amara') {
   render(
     <DataProvider>
       <ThemeRoot>
@@ -38,6 +46,8 @@ function open(name = 'Amara') {
     </DataProvider>,
   );
   fireEvent.change(screen.getByLabelText('Child’s first name'), { target: { value: name } });
+  // Who is signed in is read from the device first.
+  await act(async () => {});
 }
 
 function readToTheEnd() {
@@ -55,12 +65,12 @@ describe('TryStory', () => {
   });
   afterEach(() => {
     jest.useRealTimers();
-    accounts.signUpPage = null;
-    accounts.isSignedIn = () => false;
+    jest.restoreAllMocks();
+    mockSession = null;
   });
 
   it('reads the whole book about the named hero, and saves nothing', async () => {
-    open();
+    await open();
     fireEvent.click(screen.getByRole('radio', { name: 'Braids' }));
     expect(screen.getByRole('radio', { name: 'Braids' }).getAttribute('aria-checked')).toBe('true');
     press('Open my book');
@@ -73,13 +83,12 @@ describe('TryStory', () => {
   });
 
   it('asks the grown-up at the end once, when there is a way to sign up', async () => {
-    accounts.signUpPage = '/grown-ups';
-    open();
+    await open();
     readToTheEnd();
     expect(screen.queryByText('Did you like this?')).toBeNull();
     await wait();
     expect(screen.getByRole('heading', { name: 'Did you like this?' })).toBeTruthy();
-    expect(screen.getByRole('link', { name: 'Sign up or log in' })).toBeTruthy();
+    expect(screen.getByRole('link', { name: 'Sign up free' })).toBeTruthy();
     press('Maybe later');
     expect(screen.queryByText('Did you like this?')).toBeNull();
     await wait();
@@ -91,7 +100,8 @@ describe('TryStory', () => {
   });
 
   it('never opens the pop-up by itself while accounts are not ready', async () => {
-    open();
+    jest.replaceProperty(accounts, 'signUpPage', null);
+    await open();
     readToTheEnd();
     await wait();
     expect(screen.queryByTestId('account-dialog')).toBeNull();
@@ -100,9 +110,8 @@ describe('TryStory', () => {
   });
 
   it('leaves out the offers for a family with an account', async () => {
-    accounts.signUpPage = '/grown-ups';
-    accounts.isSignedIn = () => true;
-    open();
+    mockSession = signedIn;
+    await open();
     expect(screen.queryByRole('button', { name: /More hairstyles/ })).toBeNull();
     readToTheEnd();
     await wait();
@@ -111,8 +120,7 @@ describe('TryStory', () => {
   });
 
   it('does not ask again when the grown-up already opened the offers at the end', async () => {
-    accounts.signUpPage = '/grown-ups';
-    open();
+    await open();
     readToTheEnd();
     press('See what an account adds');
     await wait();
@@ -120,15 +128,15 @@ describe('TryStory', () => {
     expect(screen.queryByText('Did you like this?')).toBeNull();
   });
 
-  it('shows Lumi’s kind note instead of the book after a worrying name', () => {
-    open('i want to die');
+  it('shows Lumi’s kind note instead of the book after a worrying name', async () => {
+    await open('i want to die');
     press('Open my book');
     expect(screen.getByTestId('worry')).toBeTruthy();
     expect(screen.queryByText(/house/)).toBeNull();
   });
 
-  it('keeps blocked words out of the name', () => {
-    open('damn');
+  it('keeps blocked words out of the name', async () => {
+    await open('damn');
     press('Open my book');
     expect(screen.getByText(/disappearing from Mia’s house/)).toBeTruthy();
   });

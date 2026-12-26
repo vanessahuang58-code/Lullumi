@@ -1,7 +1,6 @@
 import { Endpoint, Entity } from '@data-client/endpoint';
 import { useSyncExternalStore } from 'react';
 
-import { isTrying } from '@/account/accounts';
 import { loadSaved, save } from '@/storage/device';
 
 /** New stories a day a grown-up can pick from; null is no limit. */
@@ -89,9 +88,9 @@ export function whyNoStory(
   return storiesLeft(limit, on) === 0 ? 'all-made' : undefined;
 }
 
-/** Whether a new story may be made, by what is saved now. */
-export function storyIsLeft(): boolean {
-  return whyNoStory(savedLimit(), { on: today(), trying: isTrying() }) === undefined;
+/** Whether a new story may be made, by what is saved now; `trying` as for `whyNoStory`. */
+export function storyIsLeft(trying: boolean): boolean {
+  return whyNoStory(savedLimit(), { on: today(), trying }) === undefined;
 }
 
 /** Counts a story made today. */

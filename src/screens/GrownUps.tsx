@@ -10,7 +10,7 @@ import {
   Text,
   Tooltip,
 } from '@reactive/silk-native';
-import { Stack as Screen } from 'expo-router';
+import { Link, Stack as Screen } from 'expo-router';
 import { Suspense, useEffect, useState } from 'react';
 import { StyleSheet } from 'react-native';
 

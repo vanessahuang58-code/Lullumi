@@ -6,11 +6,8 @@ import { Loaded } from '@/ui/Loaded';
 
 import { accountsReady, getAccount } from './session';
 
-/**
- * Where setup sends a family that skipped the account: the try-it-first page,
- * once it exists. Until then, home.
- */
-export const startWithoutAccount = '/';
+/** Where setup sends a family that skipped the account: the try-it-first page. */
+export const startWithoutAccount = '/try';
 
 /**
  * Shows `children` only to a signed-in grown-up while accounts are open; a

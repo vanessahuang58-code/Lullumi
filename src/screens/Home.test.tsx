@@ -12,6 +12,14 @@ import { ThemeRoot } from '@/theme/ThemeRoot';
 
 import { Home } from './Home';
 
+let mockSession: { user: { email: string } } | null = null;
+jest.mock('@supabase/supabase-js', () => ({
+  createClient: () => ({
+    auth: { getSession: async () => ({ data: { session: mockSession } }) },
+  }),
+}));
+const signedIn = { user: { email: 'parent@example.com' } };
+
 const mockPush = jest.fn();
 
 jest.mock('expo-router', () => ({
@@ -92,6 +100,7 @@ describe('Home story starter', () => {
   });
   afterEach(() => {
     jest.restoreAllMocks();
+    mockSession = null;
   });
 
   const box = () => screen.getByPlaceholderText(/A dragon named Sparkle/);
@@ -141,6 +150,7 @@ describe('Home story starter', () => {
 
   it('asks nobody to sign up while there is nowhere to', async () => {
     save('story-limit', { perDay: 3, day: dayOf(new Date()), made: 1 });
+    jest.replaceProperty(accounts, 'signUpPage', null);
     await renderHome();
     expect(screen.getByTestId('stories-left').textContent).toBe('2 new stories left today');
     const signUp = screen.getByRole('button', { name: /Sign up or log in/ });
@@ -148,10 +158,6 @@ describe('Home story starter', () => {
   });
 
   describe('once families can sign up', () => {
-    beforeEach(() => {
-      jest.replaceProperty(accounts, 'signUpPage', '/grown-ups');
-    });
-
     it('opens the free story', async () => {
       await renderHome();
       expect(screen.getByTestId('stories-left').textContent).toBe('Your first story is free');
@@ -167,7 +173,7 @@ describe('Home story starter', () => {
     });
 
     it('goes by the daily limit for a signed-in family', async () => {
-      jest.spyOn(accounts, 'isSignedIn').mockReturnValue(true);
+      mockSession = signedIn;
       save('story-limit', { perDay: 3, day: dayOf(new Date()), made: 1 });
       await renderHome();
       expect(screen.getByTestId('stories-left').textContent).toBe('2 new stories left today');

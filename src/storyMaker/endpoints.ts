@@ -1,5 +1,7 @@
 import { Collection, Endpoint, Entity, Invalidate } from '@data-client/endpoint';
 
+import { isTrying } from '@/account/accounts';
+import { isSignedIn } from '@/account/session';
 import type { StarterStory } from '@/stories/starter/types';
 import { bookmarkName } from '@/reader/settings';
 import { findWorry } from '@/safety/worry';
@@ -117,10 +119,12 @@ class NoStoryLeftError extends Error {
  */
 export const makeStory = new Endpoint(
   async (input: MakeStoryInput) => {
-    if (!storyIsLeft()) throw new NoStoryLeftError();
+    // Asked before making, so the second check below waits for nothing.
+    const trying = isTrying(await isSignedIn());
+    if (!storyIsLeft(trying)) throw new NoStoryLeftError();
     const made = await makeSafely(input);
     // Again, now that nothing below waits: another tab may have made the last one meanwhile.
-    if (!storyIsLeft()) throw new NoStoryLeftError();
+    if (!storyIsLeft(trying)) throw new NoStoryLeftError();
     // Read the notebook again: another story may have been made meanwhile.
     save(notebookName, writeInNotebook(savedNotebook(), made.entry));
     const id = newStoryId();

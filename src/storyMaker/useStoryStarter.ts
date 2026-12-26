@@ -3,6 +3,7 @@ import { useFocusEffect, useRouter } from 'expo-router';
 import { useCallback, useRef, useState } from 'react';
 
 import { isTrying } from '@/account/accounts';
+import { getAccount } from '@/account/session';
 import { getReaderSettings } from '@/reader/settings';
 import { useKindWords } from '@/safety/useKindWords';
 import { stretchedGrade } from '@/words/grades';
@@ -26,7 +27,7 @@ export function useStoryStarter() {
   const settings = useSuspense(getReaderSettings);
   const limit = useSuspense(getDailyLimit);
   const on = useToday();
-  const trying = isTrying();
+  const trying = isTrying(useSuspense(getAccount).signedIn);
   const [idea, setIdea] = useState('');
   const [kind, setKind] = useState<StoryKind | undefined>(undefined);
   const kindWords = useKindWords({ text: idea, onText: setIdea, place: 'idea', listen: true });

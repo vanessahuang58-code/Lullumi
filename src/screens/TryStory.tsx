@@ -15,7 +15,8 @@ import { StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 
 import { AccountDialog } from '@/account/AccountDialog';
 import { hairstylesWithAccount } from '@/account/AccountPerks';
-import { accounts, isTrying } from '@/account/accounts';
+import { isTrying } from '@/account/accounts';
+import { useSignedIn } from '@/account/useSignedIn';
 import moreHair from '@/assets/account/hairstyles.webp';
 import { NameBox } from '@/safety/NameBox';
 import { useKindWords } from '@/safety/useKindWords';
@@ -51,6 +52,9 @@ const askAfterMs = 1500;
  * hear what an account adds. Nothing here is saved.
  */
 export function TryStory() {
+  const signedIn = useSignedIn();
+  // Not known yet counts as signed in: better no offer than one to a family that has an account.
+  const trying = isTrying(signedIn ?? true);
   const [hero, setHero] = useState(firstHero);
   const [place, setPlace] = useState<Place>('make');
   /** The pop-up; it keeps its title while it fades away. */
@@ -59,13 +63,13 @@ export function TryStory() {
   const [asked, setAsked] = useState(false);
 
   useEffect(() => {
-    if (place !== 'end' || asked || !isTrying()) return;
+    if (place !== 'end' || asked || !trying) return;
     const timer = setTimeout(() => {
       setAsked(true);
       setPopUp({ title: 'Did you like this?', open: true });
     }, askAfterMs);
     return () => clearTimeout(timer);
-  }, [place, asked]);
+  }, [place, asked, trying]);
 
   function seeMore() {
     // Looked up at the end: no need to ask about it too.
@@ -80,14 +84,19 @@ export function TryStory() {
       <BandPage key={place}>
         <Band ground="sky">
           {place === 'make' ? (
-            <Maker hero={hero} onChange={setHero} onSeeMore={seeMore} onOpen={() => setPlace(0)} />
+            <Maker
+              hero={hero}
+              onChange={setHero}
+              onSeeMore={signedIn ? undefined : seeMore}
+              onOpen={() => setPlace(0)}
+            />
           ) : place === 'end' ? (
             <TheEnd hero={hero}>
               <SparkButton onPress={() => setPlace(0)}>Read it again</SparkButton>
               <SparkButton soft onPress={() => setPlace('make')}>
                 Change my hero
               </SparkButton>
-              {accounts.isSignedIn() ? null : (
+              {signedIn ? null : (
                 <SparkButton soft onPress={seeMore}>
                   See what an account adds
                 </SparkButton>
@@ -121,7 +130,8 @@ function Maker({
 }: {
   readonly hero: TryHero;
   readonly onChange: (hero: TryHero) => void;
-  readonly onSeeMore: () => void;
+  /** Shows what an account adds; left out for a family that has one. */
+  readonly onSeeMore?: () => void;
   readonly onOpen: () => void;
 }) {
   const kindWords = useKindWords({
@@ -165,7 +175,7 @@ function Maker({
                 <TryFace hero={{ ...hero, hairStyle }} size={faceSize} />
               </Pick>
             ))}
-            {accounts.isSignedIn() ? null : (
+            {onSeeMore && (
               <Pressable
                 style={[styles.facePick, styles.more]}
                 onPress={onSeeMore}

@@ -3,12 +3,19 @@ import { renderDataHook } from '@data-client/test';
 import { beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { act, waitFor } from '@testing-library/react';
 
-import { accounts } from '@/account/accounts';
 import { forget, loadSaved, save } from '@/storage/device';
 
 import { setPerDay } from './dailyLimit';
 import { getMadeStories, getMadeStory, keptStories, makeStory, storyMaker } from './endpoints';
 import type { MadeStory, Notebook } from './types';
+
+const signedIn = { user: { email: 'parent@example.com' } };
+let mockSession: typeof signedIn | null = signedIn;
+jest.mock('@supabase/supabase-js', () => ({
+  createClient: () => ({
+    auth: { getSession: async () => ({ data: { session: mockSession } }) },
+  }),
+}));
 
 const input = { idea: '', mood: 'daytime', grade: 'K' } as const;
 
@@ -86,16 +93,14 @@ describe('makeStory', () => {
 
   it('makes a family that is trying Lullumi one story, and more once it signs up', async () => {
     const make = jest.spyOn(storyMaker, 'make').mockResolvedValue(madeWith('The kite', 1));
-    const page = jest.replaceProperty(accounts, 'signUpPage', '/grown-ups');
-    const signedIn = jest.spyOn(accounts, 'isSignedIn').mockReturnValue(false);
+    mockSession = null;
     try {
       await makeStory(input);
       await expect(makeStory(input)).rejects.toThrow('No new story');
-      signedIn.mockReturnValue(true);
+      mockSession = signedIn;
       await expect(makeStory(input)).resolves.toBeTruthy();
     } finally {
-      signedIn.mockRestore();
-      page.restore();
+      mockSession = signedIn;
       make.mockRestore();
     }
   });

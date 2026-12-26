@@ -14,6 +14,7 @@ import { useId } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { AccountPerks } from '@/account/AccountPerks';
+import { accounts } from '@/account/accounts';
 import { SignUpButton } from '@/account/SignUpButton';
 import { tellAGrownUp, TuckedAway } from '@/safety/KindNotes';
 import { brand } from '@/theme/palette';
@@ -156,7 +157,7 @@ export function StoryStopCard({
         >
           <AccountPerks />
           <Inline gap="3" justify="center" wrap="wrap" testID="sign-up-for-more">
-            <SignUpButton />
+            {accounts.signUpPage && <SignUpButton href={accounts.signUpPage} />}
             <LibraryButton soft />
           </Inline>
         </NoticeCard>
