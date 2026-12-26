@@ -241,9 +241,12 @@ function FriendPages() {
               style={[styles.cell, { flexBasis: `${100 / columns}%` }]}
             >
               <View style={{ width: artWidth }}>
-                <View style={[styles.cellMat, { width: artWidth }]}>
-                  <HaloMat />
-                </View>
+                {/* A slot the last page filled and this one doesn't keeps no placemat. */}
+                {friend && (
+                  <View style={[styles.cellMat, { width: artWidth }]}>
+                    <HaloMat />
+                  </View>
+                )}
                 {gone && <Melting key={`${leaving.n}-${gone.id}`} friend={gone} width={artWidth} />}
                 {friend ? (
                   <Animated.View
