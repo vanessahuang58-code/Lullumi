@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { act, cleanup, render } from '@testing-library/react';
 
-import { BackgroundMusic, useMusicFadeOut } from './music';
+import { BackgroundMusic, useMusicFadeOut, useMusicPaused } from './music';
 
 interface FakePlayer {
   volume: number;
@@ -38,6 +38,11 @@ jest.mock('expo-audio', () => {
 
 function LightsOut() {
   useMusicFadeOut();
+  return null;
+}
+
+function Microphone({ on }: { readonly on: boolean }) {
+  useMusicPaused(on);
   return null;
 }
 
@@ -91,6 +96,21 @@ describe('background music', () => {
     settle();
     expect([beat?.playing, tune?.playing]).toEqual([true, false]);
     expect(beat?.volume).toBe(1);
+  });
+
+  it('stops while a microphone listens, and comes back after', () => {
+    const withMic = (on: boolean) => (
+      <BackgroundMusic mode="day" on>
+        <Microphone on={on} />
+      </BackgroundMusic>
+    );
+    const { rerender } = render(withMic(false));
+    settle();
+    const beat = mockPlayers[0];
+    rerender(withMic(true));
+    expect(beat?.playing).toBe(false);
+    rerender(withMic(false));
+    expect(beat?.playing).toBe(true);
   });
 
   it('rests while the phone is locked or another app is open, and goes on after', () => {

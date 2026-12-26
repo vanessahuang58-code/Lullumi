@@ -10,8 +10,8 @@ import {
   Text,
 } from '@reactive/silk-native';
 import { Link } from 'expo-router';
-import { useId } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { useEffect, useEffectEvent, useId, useRef, useState, type ComponentRef } from 'react';
+import { StyleSheet, View, type TextInput } from 'react-native';
 
 import { AccountPerks } from '@/account/AccountPerks';
 import { accounts } from '@/account/accounts';
@@ -22,29 +22,93 @@ import { LibraryButton } from '@/ui/LibraryButton';
 import { NoticeCard } from '@/ui/Notice';
 
 import { storyKindInfo, storyKinds } from './types';
+import { ideaMaxLength } from './useSpokenIdea';
 import type { StoryStarter, StoryStop } from './useStoryStarter';
 
 /** The box for the story's idea. Without a starter it rests, while the page gets ready. */
 export function IdeaBox({ starter }: { readonly starter?: StoryStarter }) {
   // Its own on each screen: the home page stays behind the story maker's.
   const label = useId();
+  const box = useRef<ComponentRef<typeof TextInput>>(null);
+  const spoken = starter?.spoken;
+  const listening = spoken?.mic === 'listening';
   return (
     <Stack gap="2">
       <Text role="label" nativeID={label}>
         What should the story be about?
       </Text>
       <Input
+        ref={box}
         size="lg"
-        value={starter?.idea ?? ''}
+        value={spoken?.shown ?? ''}
         onChangeText={starter?.changeIdea}
+        // Reaching for the box to type means the child is done talking.
+        onFocus={listening ? spoken.stop : undefined}
+        readOnly={listening}
         disabled={!starter}
         placeholder="A dragon named Sparkle who loves pancakes…"
         accessibilityLabelledBy={label}
         autoComplete="off"
-        maxLength={200}
+        maxLength={ideaMaxLength}
         multiline
       />
+      <SayIdea spoken={spoken} onKeyboard={() => box.current?.focus()} />
       {starter?.tuckedAway ? <TuckedAway /> : null}
+    </Stack>
+  );
+}
+
+/** The microphone under the idea box: a tap to talk, and another when done. */
+function SayIdea({
+  spoken,
+  onKeyboard,
+}: {
+  readonly spoken: StoryStarter['spoken'] | undefined;
+  /** Opens the keyboard, for a device that can only listen through it. */
+  readonly onKeyboard: () => void;
+}) {
+  const [asked, setAsked] = useState(false);
+  const mic = spoken?.mic ?? 'off';
+  const byKeyboard = asked && mic === 'keyboard';
+  const openKeyboard = useEffectEvent(onKeyboard);
+  // Found out only after the tap, such as when the microphone isn't allowed.
+  useEffect(() => {
+    if (byKeyboard) openKeyboard();
+  }, [byKeyboard]);
+  if (mic === 'listening') {
+    return (
+      <Inline gap="3" align="center" wrap="wrap">
+        <Button tone="accent" size="lg" onPress={spoken?.stop}>
+          👂 Listening… tap when done
+        </Button>
+      </Inline>
+    );
+  }
+  return (
+    <Stack gap="2">
+      {/* Right under the box, where the open keyboard doesn't cover it. */}
+      {byKeyboard ? (
+        <Text role="body" testID="keyboard-mic">
+          Now tap the little 🎤 on your keyboard and say your idea.
+        </Text>
+      ) : null}
+      <Inline gap="3" align="center" wrap="wrap">
+        <Button
+          tone="accent"
+          variant="outline"
+          size="lg"
+          disabled={!spoken || mic === 'readying'}
+          onPress={() => {
+            setAsked(true);
+            // Straight from the tap, or an iPhone won't open its keyboard.
+            if (mic === 'keyboard') onKeyboard();
+            else spoken?.start();
+          }}
+        >
+          🎤 Say it out loud
+        </Button>
+        {mic === 'readying' ? <Spinner size="sm" /> : null}
+      </Inline>
     </Stack>
   );
 }
@@ -96,10 +160,16 @@ export function KindPicker({
 /** Makes the story, with how many are left beside it and what to do when it fails. */
 export function MakeRow({ starter }: { readonly starter?: StoryStarter }) {
   const making = starter?.making ?? false;
+  const talking = starter?.spoken.mic === 'listening';
   return (
     <>
       <Inline gap="3" align="center" wrap="wrap">
-        <Button tone="accent" size="lg" disabled={!starter || making} onPress={starter?.make}>
+        <Button
+          tone="accent"
+          size="lg"
+          disabled={!starter || making || talking}
+          onPress={starter?.make}
+        >
           {making ? '🪄 Mixing…' : '🪄 Make my story'}
         </Button>
         {making ? <Spinner size="sm" /> : starter ? <StoriesLeft starter={starter} /> : null}

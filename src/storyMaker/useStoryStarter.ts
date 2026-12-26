@@ -11,6 +11,7 @@ import { stretchedGrade } from '@/words/grades';
 import { getDailyLimit, storiesLeft, useToday, whyNoStory } from './dailyLimit';
 import { makeStory } from './endpoints';
 import type { StoryKind } from './types';
+import { useSpokenIdea } from './useSpokenIdea';
 
 /** Why no story can be started right now. */
 export type StoryStop = 'worry' | NonNullable<ReturnType<typeof whyNoStory>>;
@@ -31,6 +32,7 @@ export function useStoryStarter() {
   const [idea, setIdea] = useState('');
   const [kind, setKind] = useState<StoryKind | undefined>(undefined);
   const kindWords = useKindWords({ text: idea, onText: setIdea, place: 'idea', listen: true });
+  const spoken = useSpokenIdea({ idea, onSaid: kindWords.said });
   // "opened": the new story is showing; back here, the form is ready for another.
   const [status, setStatus] = useState<'ready' | 'making' | 'opened' | 'failed'>('ready');
   const making = status === 'making' || status === 'opened';
@@ -80,6 +82,8 @@ export function useStoryStarter() {
   return {
     idea,
     changeIdea: kindWords.change,
+    /** Saying the idea out loud instead of typing it. */
+    spoken,
     /** Whether Lumi has tucked away a word that isn't for stories. */
     tuckedAway: kindWords.tuckedAway,
     kind,
