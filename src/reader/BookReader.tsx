@@ -24,7 +24,7 @@ import { themes } from '@/theme/themes';
 import { Page } from '@/ui/Page';
 import { schoolGradeLabels, schoolGrades, wordStretches, wordStretchLabels } from '@/words/grades';
 
-import type { Book } from './books';
+import type { Book, Picture } from './books';
 import { keepUnscrolled } from './keepUnscrolled';
 import { MovingPicture } from './MovingPicture';
 import { Question } from './Question';
@@ -415,7 +415,7 @@ function BookPage({
   line,
   text,
 }: {
-  readonly picture: number;
+  readonly picture: Picture;
   readonly night: boolean;
   readonly pageLabel: string;
   /** A line the child's last answer added, read before the page's own words. */

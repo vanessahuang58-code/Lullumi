@@ -1,5 +1,15 @@
 import { useController, useSuspense } from '@data-client/react';
-import { Button, Card, Heading, Inline, Input, Stack, Text, Tooltip } from '@reactive/silk-native';
+import {
+  a11yState,
+  Button,
+  Card,
+  Heading,
+  Inline,
+  Input,
+  Stack,
+  Text,
+  Tooltip,
+} from '@reactive/silk-native';
 import { Link, Stack as Screen } from 'expo-router';
 import { Suspense, useEffect, useState } from 'react';
 import { StyleSheet } from 'react-native';
@@ -14,6 +24,7 @@ import {
   type SafetyNote,
   type SafetyPlace,
 } from '@/safety/safetyNotes';
+import { dailyLimits, getDailyLimit, setPerDay } from '@/storyMaker/dailyLimit';
 import { Page } from '@/ui/Page';
 import { useHydrated } from '@/ui/useHydrated';
 import { Waiting } from '@/ui/Waiting';
@@ -23,7 +34,7 @@ const opening = 'Opening the grown-ups area…';
 const confirmMs = 4000;
 
 /**
- * The grown-ups area: safety notes from the story maker, behind a quick
+ * The grown-ups area: how many new stories a day, and safety notes from the story maker, behind a quick
  * question a young child can't answer.
  */
 export function GrownUps() {
@@ -48,7 +59,10 @@ export function GrownUps() {
           <Waiting text={opening} />
         ) : open ? (
           <Suspense fallback={<Waiting text={opening} />}>
-            <SafetyNotes />
+            <Stack gap="6">
+              <StoriesPerDay />
+              <SafetyNotes />
+            </Stack>
           </Suspense>
         ) : (
           <GrownUpQuestion onPass={() => setOpen(true)} />
@@ -101,6 +115,48 @@ function GrownUpQuestion({ onPass }: { readonly onPass: () => void }) {
           Not quite. Here is a new one.
         </Text>
       ) : null}
+    </Stack>
+  );
+}
+
+const aboutPerDay =
+  'How many new stories your child can make each day. Reading them again is always unlimited.';
+
+function StoriesPerDay() {
+  const ctrl = useController();
+  const limit = useSuspense(getDailyLimit);
+  return (
+    <Stack gap="3">
+      <Tooltip.Root>
+        <Tooltip.Trigger accessibilityHint={aboutPerDay} style={styles.trigger}>
+          <Heading level="2" size="md">
+            New stories each day ⓘ
+          </Heading>
+        </Tooltip.Trigger>
+        <Tooltip.Content>{aboutPerDay}</Tooltip.Content>
+      </Tooltip.Root>
+      <Inline
+        gap="2"
+        wrap="wrap"
+        accessibilityRole="radiogroup"
+        accessibilityLabel="New stories each day"
+      >
+        {dailyLimits.map((perDay) => {
+          const selected = perDay === limit.perDay;
+          return (
+            <Button
+              key={perDay ?? 'none'}
+              tone="accent"
+              variant={selected ? 'solid' : 'soft'}
+              accessibilityRole="radio"
+              {...a11yState({ checked: selected })}
+              onPress={() => void ctrl.fetch(setPerDay, { perDay })}
+            >
+              {perDay ?? 'No limit'}
+            </Button>
+          );
+        })}
+      </Inline>
     </Stack>
   );
 }

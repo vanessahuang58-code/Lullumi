@@ -3,13 +3,15 @@
 # Usage: publish-pages.sh <folder> <target>
 #   <target> "." replaces the site root and keeps pr-preview/; any other
 #   target (pr-preview/pr-<N>) is replaced alone. An empty <folder> ("")
-#   removes <target>. Needs GITHUB_TOKEN and GITHUB_REPOSITORY.
+#   removes <target>. Previews share the live site's files
+#   (share-assets.mjs). Needs GITHUB_TOKEN and GITHUB_REPOSITORY.
 # The deploy actions on the marketplace reject this repository's SHA-256
 # commit IDs, so this pushes with git directly.
 set -euo pipefail
 
 src=${1:+$(realpath "$1")}
 target=$2
+share=$(realpath "$(dirname "$0")/share-assets.mjs")
 work=$(mktemp -d)
 cd "$work"
 
@@ -32,6 +34,13 @@ for attempt in 1 2 3; do
   if [ -n "$src" ]; then
     mkdir -p "$target"
     cp -R "$src/." "$target/"
+    # The live site changing can touch every preview; a preview, only itself.
+    previews=("$target")
+    if [ "$target" = . ]; then previews=(pr-preview/*/); fi
+    # With no previews open, the pattern stays as it is written.
+    if [ -e "${previews[0]}" ]; then
+      node "$share" "/${GITHUB_REPOSITORY#*/}" "${previews[@]%/}"
+    fi
   fi
   git add -A
   if git diff --cached --quiet; then
