@@ -392,16 +392,18 @@ export function lookFromSaved(stored: SavedLook | null | undefined): Partial<Loo
       .map((name: unknown) => (typeof name === 'string' ? accessoryNames.indexOf(name) : -1))
       .filter((i) => i >= 0);
   // Hair and outfits are named among the saved kid's own, markings and worn things among the friend's.
-  const own = (key: keyof LookValues & keyof SavedLook, names: readonly string[]) => {
+  const own = (
+    key: keyof LookValues & keyof SavedLook,
+    names: readonly string[],
+    renamed: Readonly<Record<string, string>> = {},
+  ) => {
     const value = saved[key];
-    const i = typeof value === 'string' ? names.indexOf(value) : -1;
+    const i = typeof value === 'string' ? names.indexOf(renamed[value] ?? value) : -1;
     if (i >= 0) look[key] = i;
   };
   const kid = kids.find((k) => k === saved.kid);
   if (kid) {
-    const style = String(saved.hairStyle);
-    const hairStyle = kidLayers[kid].hair.indexOf(oldHair[kid][style] ?? style);
-    if (hairStyle >= 0) look.hairStyle = hairStyle;
+    own('hairStyle', kidLayers[kid].hair, oldHair[kid]);
     own(
       'outfit',
       kidLayers[kid].outfits.map((o) => o.name),

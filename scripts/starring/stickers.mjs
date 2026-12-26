@@ -1,5 +1,6 @@
 // Hairstyles, drawn once on the page-4 head and moved, turned or flipped to fit the head on every page.
-// Each style is a list of shapes: back (behind the head) and front (over the forehead).
+// Each style is a list of shapes: back (behind the head), front (over the forehead) and
+// top (braids, locs and coils over that, with finer lines).
 export function stickers() {
   const FACE = [450, 430];
   // a run of round curls through the points; out=true bulges away from the centre
@@ -184,12 +185,6 @@ export function stickers() {
   Object.assign(S, {
     tucked: { back: S.bob.back, front: parted, ...partedLines },
     middle: { back: [NAPE], front: parted, ...partedLines },
-    bun: {
-      back: [knot(446, 170, 72)],
-      front: parted,
-      lines: [...partedLines.lines, 'M408,170Q440,120 486,146', 'M416,188Q450,206 480,176'],
-      shine: partedLines.shine,
-    },
     bunBob: {
       back: [S.bob.back[0], knot(446, 170, 72)],
       front: parted,
@@ -326,6 +321,774 @@ export function stickers() {
       shine: ['M306,110Q318,150 346,178', 'M484,84Q470,124 456,152', 'M640,124Q612,150 596,182'],
     },
   });
+
+  // Braids, locs and loose tails follow a curve: start, bend, end.
+  const along = ([a, b, c], n) => {
+    const at = (t, k) => (1 - t) ** 2 * a[k] + 2 * t * (1 - t) * b[k] + t * t * c[k];
+    const fine = [...Array(81)].map((_, i) => [at(i / 80, 0), at(i / 80, 1)]);
+    const walked = [0];
+    for (let i = 1; i < 81; i++)
+      walked.push(
+        walked[i - 1] + Math.hypot(fine[i][0] - fine[i - 1][0], fine[i][1] - fine[i - 1][1]),
+      );
+    // evenly spaced, however the curve bends
+    return [...Array(n)].map((_, i) => {
+      const t = i / (n - 1);
+      const u =
+        Math.max(
+          0,
+          walked.findIndex((w) => w >= t * walked[80] - 1e-6),
+        ) / 80;
+      const dx = 2 * (1 - u) * (b[0] - a[0]) + 2 * u * (c[0] - b[0]);
+      const dy = 2 * (1 - u) * (b[1] - a[1]) + 2 * u * (c[1] - b[1]);
+      return { x: at(u, 0), y: at(u, 1), turn: Math.atan2(dy, dx), t };
+    });
+  };
+  const fix = (v) => +v.toFixed(1);
+  /** One strand with round ends, `w` wide at the start and `w2` at the end. */
+  const strand = (curve, w, w2 = w) => {
+    const side = (k) =>
+      along(curve, 9).map(({ x, y, turn, t }) => {
+        const r = ((w + (w2 - w) * t) / 2) * k;
+        return `${fix(x + Math.cos(turn + Math.PI / 2) * r)},${fix(y + Math.sin(turn + Math.PI / 2) * r)}`;
+      });
+    const near = side(1);
+    const far = side(-1).reverse();
+    return `M${near.join('L')}A${w2 / 2},${w2 / 2} 0 0 0 ${far[0]}L${far.slice(1).join('L')}A${w / 2},${w / 2} 0 0 0 ${near[0]}Z`;
+  };
+  /** The little slanted lines that make a strand a loc. */
+  const twisted = (curve, w, n) =>
+    along(curve, n + 2)
+      .slice(1, -1)
+      .map(({ x, y, turn }) => {
+        const a = turn + 1.1,
+          r = w * 0.4;
+        return `M${fix(x - Math.cos(a) * r)},${fix(y - Math.sin(a) * r)}L${fix(x + Math.cos(a) * r)},${fix(y + Math.sin(a) * r)}`;
+      });
+  /** A plait: leaves that cross over each other, two at each step. */
+  const plait = (curve, w, n, w2 = w * 0.7) =>
+    along(curve, n).flatMap(({ x, y, turn, t }) =>
+      [-1, 1].map((k) => {
+        const r = (w + (w2 - w) * t) / 2,
+          a = turn - k * 0.75,
+          px = x + Math.cos(turn + Math.PI / 2) * r * 0.42 * k,
+          py = y + Math.sin(turn + Math.PI / 2) * r * 0.42 * k,
+          dx = Math.cos(a) * r,
+          dy = Math.sin(a) * r,
+          bx = -dy * 0.75,
+          by = dx * 0.75,
+          p = (u, v) => `${fix(px + dx * u + bx * v)},${fix(py + dy * u + by * v)}`;
+        return `M${p(-1, 0)}C${p(-0.6, 1.1)} ${p(0.6, 1.1)} ${p(1, 0)}C${p(0.6, -1.1)} ${p(-0.6, -1.1)} ${p(-1, 0)}Z`;
+      }),
+    );
+  /** Where each cornrow starts on the hairline, its bend, and where it meets the edge of the head. */
+  const ROWS = [
+    [
+      [330, 418],
+      [292, 380],
+      [262, 342],
+    ],
+    [
+      [344, 372],
+      [312, 320],
+      [282, 272],
+    ],
+    [
+      [384, 326],
+      [356, 274],
+      [332, 226],
+    ],
+    [
+      [442, 306],
+      [426, 252],
+      [412, 206],
+    ],
+    [
+      [506, 306],
+      [508, 254],
+      [506, 212],
+    ],
+    [
+      [560, 328],
+      [576, 276],
+      [578, 246],
+    ],
+    [
+      [587, 378],
+      [606, 340],
+      [612, 318],
+    ],
+  ];
+  const rows = ROWS.flatMap((row) => plait(row, 46, 5, 40));
+  /** Six braids or locs falling behind the head, three to a side. */
+  const fall = (long) => [
+    [
+      [300, 440],
+      [238, 520],
+      [252, long],
+    ],
+    [
+      [290, 430],
+      [212, 500],
+      [204, long - 24],
+    ],
+    [
+      [330, 450],
+      [290, 540],
+      [306, long + 6],
+    ],
+    [
+      [596, 440],
+      [648, 520],
+      [634, long],
+    ],
+    [
+      [604, 430],
+      [676, 500],
+      [682, long - 24],
+    ],
+    [
+      [560, 450],
+      [590, 540],
+      [580, long + 6],
+    ],
+  ];
+  const ends = (list, color, up = 8) => list.map(([, , [x, y]]) => [x, y - up, color]);
+  const scalp = { front: [CAP + hairline + 'Z'], shine: [] };
+  const locs = [
+    [
+      [352, 214],
+      [236, 280],
+      [250, 470],
+    ],
+    [
+      [330, 236],
+      [270, 330],
+      [288, 500],
+    ],
+    [
+      [540, 210],
+      [660, 290],
+      [644, 470],
+    ],
+    [
+      [560, 232],
+      [628, 330],
+      [608, 500],
+    ],
+    [
+      [412, 200],
+      [296, 236],
+      [322, 400],
+    ],
+    [
+      [486, 200],
+      [604, 236],
+      [584, 390],
+    ],
+  ];
+  const backLocs = [
+    [
+      [270, 330],
+      [206, 480],
+      [226, 640],
+    ],
+    [
+      [300, 360],
+      [256, 520],
+      [276, 668],
+    ],
+    [
+      [350, 380],
+      [330, 540],
+      [330, 640],
+    ],
+    [
+      [620, 330],
+      [686, 480],
+      [664, 640],
+    ],
+    [
+      [590, 360],
+      [638, 520],
+      [616, 668],
+    ],
+    [
+      [540, 380],
+      [560, 540],
+      [562, 640],
+    ],
+  ];
+  const loc = (list, w) => list.map((c) => strand(c, w, w * 0.86));
+  const twists = (list, w, n = 6) => list.flatMap((c) => twisted(c, w, n));
+  const locTail = [
+    [
+      [440, 190],
+      [330, 40],
+      [232, 170],
+    ],
+    [
+      [440, 190],
+      [220, 30],
+      [136, 260],
+    ],
+    [
+      [440, 190],
+      [180, 80],
+      [150, 420],
+    ],
+    [
+      [440, 190],
+      [220, 90],
+      [196, 500],
+    ],
+    [
+      [440, 190],
+      [250, 110],
+      [240, 420],
+    ],
+    [
+      [440, 190],
+      [280, 120],
+      [262, 320],
+    ],
+  ];
+  const twistRows = [
+    [
+      [330, 250],
+      [250, 170],
+      [214, 310],
+    ],
+    [
+      [350, 226],
+      [270, 120],
+      [226, 238],
+    ],
+    [
+      [390, 206],
+      [330, 80],
+      [268, 176],
+    ],
+    [
+      [430, 200],
+      [390, 60],
+      [330, 134],
+    ],
+    [
+      [470, 200],
+      [480, 50],
+      [410, 110],
+    ],
+    [
+      [490, 200],
+      [520, 60],
+      [570, 134],
+    ],
+    [
+      [530, 214],
+      [620, 100],
+      [644, 210],
+    ],
+    [
+      [560, 240],
+      [690, 170],
+      [672, 320],
+    ],
+    [
+      [380, 230],
+      [310, 260],
+      [312, 372],
+    ],
+    [
+      [420, 220],
+      [356, 250],
+      [366, 352],
+    ],
+    [
+      [450, 216],
+      [420, 260],
+      [422, 336],
+    ],
+    [
+      [486, 216],
+      [484, 270],
+      [480, 338],
+    ],
+    [
+      [524, 230],
+      [556, 270],
+      [540, 348],
+    ],
+    [
+      [560, 250],
+      [626, 280],
+      [600, 376],
+    ],
+  ];
+  const coil = (x, y, r) =>
+    `M${x - r},${y}A${r},${r} 0 1 0 ${x + r},${y}A${r},${r} 0 1 0 ${x - r},${y}Z`;
+  const coils = [
+    ...[304, 352, 402, 452, 502, 552, 592].map((x, i) => [
+      x,
+      [262, 226, 206, 200, 208, 230, 268][i],
+    ]),
+    ...[292, 338, 386, 436, 486, 536, 580, 604].map((x, i) => [
+      x,
+      [312, 276, 256, 248, 252, 268, 300, 330][i],
+    ]),
+    ...[356, 404, 452, 500, 546].map((x, i) => [x, [318, 300, 292, 296, 312][i]]),
+  ];
+  const curl = (x, y, r) => `M${x - r * 0.4},${y}q${r * 0.2},${-r * 0.6} ${r * 0.7},${-r * 0.2}`;
+  const FADE = S.buzz.front[0];
+  const ponytail =
+    'M430,214C400,120 300,70 214,120C130,172 118,300 140,398C150,452 142,500 118,548C190,540 236,480 240,400C246,300 290,236 400,232Z';
+  Object.assign(S, {
+    locs: {
+      ...scalp,
+      back: loc(backLocs, 50),
+      top: loc(locs, 46),
+      backMarks: twists(backLocs, 50),
+      marks: twists(locs, 46),
+      lines: ['M446,302Q444,250 450,202'],
+    },
+    locsUp: {
+      ...scalp,
+      back: loc(locTail, 48),
+      backMarks: twists(locTail, 48, 9),
+      top: [
+        ...rows,
+        ...plait(
+          [
+            [336, 400],
+            [300, 450],
+            [312, 540],
+          ],
+          34,
+          9,
+        ),
+      ],
+      ties: [[424, 176, '#fbd66f']],
+    },
+    cornrows: {
+      ...scalp,
+      back: fall(620).flatMap((c) => plait(c, 44, 9)),
+      top: rows,
+      ties: ends(fall(620), '#fbd66f'),
+    },
+    boxBraids: {
+      ...scalp,
+      front: parted,
+      back: fall(720).flatMap((c) => plait(c, 46, 12)),
+      ties: ends(fall(720), '#f9b4d3'),
+      top: [
+        ...plait(
+          [
+            [462, 214],
+            [330, 240],
+            [304, 420],
+          ],
+          34,
+          9,
+        ),
+        ...plait(
+          [
+            [466, 214],
+            [596, 240],
+            [612, 410],
+          ],
+          34,
+          9,
+        ),
+      ],
+      lines: S.braids.lines,
+      shine: [],
+    },
+    braidedBun: {
+      ...scalp,
+      back: [
+        knot(434, 160, 74),
+        ...plait(
+          [
+            [366, 176],
+            [430, 80],
+            [500, 170],
+          ],
+          40,
+          8,
+        ),
+        ...plait(
+          [
+            [380, 200],
+            [440, 130],
+            [494, 200],
+          ],
+          36,
+          6,
+        ),
+      ],
+      top: [
+        ...rows,
+        ...plait(
+          [
+            [336, 400],
+            [300, 450],
+            [312, 540],
+          ],
+          30,
+          8,
+        ),
+      ],
+    },
+    braidsUp: {
+      ...scalp,
+      back: [
+        [
+          [440, 190],
+          [250, 30],
+          [150, 330],
+        ],
+        [
+          [440, 190],
+          [220, 60],
+          [146, 500],
+        ],
+        [
+          [440, 190],
+          [250, 80],
+          [184, 620],
+        ],
+        [
+          [440, 190],
+          [290, 80],
+          [226, 560],
+        ],
+        [
+          [440, 190],
+          [310, 90],
+          [256, 440],
+        ],
+      ].flatMap((c) => plait(c, 48, 22)),
+      top: rows,
+      ties: [[424, 176, '#fff3c4']],
+    },
+    twoBraids: {
+      front: [CAP + hairline + 'Z'],
+      back: [
+        ...plait(
+          [
+            [300, 450],
+            [236, 520],
+            [232, 620],
+          ],
+          60,
+          7,
+        ),
+        ...plait(
+          [
+            [600, 450],
+            [660, 520],
+            [656, 620],
+          ],
+          60,
+          7,
+        ),
+      ],
+      top: [
+        ...plait(
+          [
+            [440, 306],
+            [330, 270],
+            [282, 420],
+          ],
+          84,
+          7,
+          62,
+        ),
+        ...plait(
+          [
+            [486, 304],
+            [588, 262],
+            [606, 400],
+          ],
+          84,
+          7,
+          62,
+        ),
+      ],
+      ties: [
+        [232, 636, '#7ea6e6'],
+        [656, 636, '#7ea6e6'],
+      ],
+      lines: ['M466,300Q462,250 452,202'],
+      shine: [],
+    },
+    twists: {
+      front: [FADE],
+      back: [],
+      top: loc(twistRows, 42),
+      marks: twists(twistRows, 42, 5),
+      shine: [],
+    },
+    coils: {
+      front: [FADE],
+      back: [],
+      top: coils.map(([x, y]) => coil(x, y, 34)),
+      marks: coils.map(([x, y]) => curl(x, y, 26)),
+      shine: [],
+    },
+    mohawk: {
+      front: [FADE],
+      back: [],
+      top: [
+        [330, 190, 44],
+        [380, 140, 50],
+        [444, 116, 54],
+        [512, 134, 50],
+        [566, 184, 44],
+        [350, 252, 42],
+        [404, 206, 50],
+        [470, 190, 52],
+        [534, 224, 44],
+        [404, 288, 38],
+        [456, 272, 42],
+        [508, 296, 36],
+      ].map(([x, y, r]) => coil(x, y, r)),
+      marks: [
+        [330, 190, 34],
+        [380, 140, 38],
+        [444, 116, 40],
+        [512, 134, 38],
+        [566, 184, 34],
+        [350, 252, 32],
+        [404, 206, 38],
+        [470, 190, 38],
+        [534, 224, 34],
+        [456, 272, 32],
+      ].map(([x, y, r]) => curl(x, y, r)),
+      shine: [],
+    },
+    ponytail: {
+      back: [ponytail],
+      front: S.fringe.front,
+      lines: [
+        ...S.fringe.lines,
+        'M370,180C250,120 170,220 186,350',
+        'M360,206C260,180 208,270 214,390',
+      ],
+      shine: ['M206,176Q232,142 270,136', ...S.bob.shine],
+      ties: [[424, 196, '#fff3c4']],
+    },
+    curlyTails: {
+      back: [
+        puff(214, 330),
+        puff(196, 430),
+        puff(222, 520),
+        puff(660, 316),
+        puff(676, 418),
+        puff(650, 508),
+      ],
+      front: parted,
+      lines: partedLines.lines,
+      shine: partedLines.shine,
+      ties: [
+        [268, 272, '#fbee9a'],
+        [614, 262, '#fbee9a'],
+      ],
+    },
+    sideBraid: {
+      back: [NAPE],
+      front: [CAP + 'L' + DOWN + 'Q338,395 325,434Z'],
+      top: plait(
+        [
+          [292, 462],
+          [196, 560],
+          [250, 730],
+        ],
+        88,
+        8,
+        56,
+      ),
+      ties: [[252, 742, '#fbd66f']],
+      lines: S.fringe.lines,
+      shine: S.bob.shine,
+    },
+    topBun: {
+      back: [
+        (() => {
+          const r = ring(446, 132, 96, 84, 9, 16);
+          return `M${r.p[0]}${r.d}Z`;
+        })(),
+      ],
+      front: S.fringe.front,
+      top: [
+        strand(
+          [
+            [306, 420],
+            [270, 480],
+            [296, 560],
+          ],
+          20,
+          8,
+        ),
+        strand(
+          [
+            [600, 410],
+            [634, 470],
+            [612, 548],
+          ],
+          20,
+          8,
+        ),
+      ],
+      lines: [...S.fringe.lines, 'M392,138Q440,80 498,118', 'M410,168Q452,180 484,142'],
+      shine: S.bob.shine,
+    },
+    roseBuns: {
+      back: [
+        'M296,226C200,250 170,360 206,470C232,560 150,620 176,712C200,770 270,752 262,700C330,600 280,480 300,380Z',
+        'M588,216C690,240 716,350 684,460C660,552 742,612 716,704C692,762 622,744 630,692C566,592 612,470 590,370Z',
+        knot(296, 196, 66),
+        knot(588, 186, 66),
+      ],
+      front: S.fringe.front,
+      lines: [
+        ...S.fringe.lines,
+        'M262,196Q296,150 328,190Q312,222 286,206',
+        'M554,186Q588,140 620,180Q604,212 578,196',
+        'M226,420Q256,520 214,640',
+        'M664,410Q634,510 676,630',
+      ],
+      shine: S.bob.shine,
+    },
+    crownBraid: {
+      back: S.long.back,
+      front: parted,
+      top: plait(
+        [
+          [288, 392],
+          [300, 196],
+          [452, 226],
+        ],
+        54,
+        9,
+        50,
+      ).concat(
+        plait(
+          [
+            [602, 372],
+            [596, 196],
+            [470, 226],
+          ],
+          54,
+          8,
+          50,
+        ),
+      ),
+      lines: S.long.lines.slice(2),
+      shine: [],
+    },
+    lowPonytail: {
+      back: [
+        NAPE,
+        'M262,440C180,440 140,510 158,590C166,640 150,672 126,700C200,704 252,650 262,580C270,540 290,520 306,480Z',
+      ],
+      front: S.swept.front,
+      top: [
+        strand(
+          [
+            [336, 350],
+            [296, 430],
+            [318, 520],
+          ],
+          18,
+          6,
+        ),
+      ],
+      lines: S.swept.lines,
+      shine: S.swept.shine,
+      ties: [[256, 462, '#7ea6e6']],
+    },
+    halfKnot: {
+      back: [
+        sweep(
+          [350, 230],
+          [
+            [282, 128, 356, 140, 0.16],
+            [330, 52, 410, 104, 0.16],
+            [446, 26, 478, 104, 0.16],
+            [566, 64, 530, 142, 0.16],
+            [600, 150, 530, 220, 0.16],
+          ],
+        ) + 'Z',
+      ],
+      front: S.short.front,
+      lines: S.short.lines,
+      shine: S.short.shine,
+      ties: [[430, 192, '#fbd66f']],
+    },
+    curtains: {
+      back: [
+        'M253,320C222,410 236,480 214,546C206,590 226,612 256,622L340,560L560,560L640,622C672,606 684,580 668,540C650,480 660,410 634,320C620,200 265,200 253,320Z',
+      ],
+      front: S.long.front,
+      lines: ['M270,500Q262,420 286,350', 'M632,490Q636,420 620,350'],
+      shine: S.long.shine,
+    },
+    sideSweep: {
+      back: [],
+      front: [
+        FADE,
+        'M300,330C262,250 330,180 430,184C560,176 644,250 648,360C660,440 650,500 616,556C612,500 604,470 588,436C580,400 560,376 528,352C470,316 380,316 300,330Z',
+      ],
+      lines: ['M346,296C440,240 560,300 616,470', 'M380,236C500,210 610,290 632,420'],
+      shine: ['M352,232Q400,206 450,210'],
+    },
+    spikyTop: {
+      back: [],
+      front: [
+        FADE,
+        sweep(
+          [286, 330],
+          [
+            [214, 226, 306, 236, 0.12],
+            [262, 116, 366, 196, 0.12],
+            [366, 48, 430, 176, 0.12],
+            [482, 26, 500, 180, 0.12],
+            [612, 72, 572, 212, 0.12],
+            [690, 178, 606, 300, 0.12],
+          ],
+        ) + 'Q560,330 520,306L500,356L478,306Q400,300 286,330Z',
+      ],
+      lines: ['M330,240Q352,260 360,290', 'M430,186Q436,220 430,256', 'M530,200Q520,234 522,262'],
+      shine: ['M356,92Q362,130 380,156', 'M480,70Q476,110 470,136'],
+    },
+    upSpikes: {
+      back: [],
+      front: [
+        sweep(
+          [282, 430],
+          [
+            [176, 400, 250, 356, 0.1],
+            [156, 286, 268, 290, 0.1],
+            [186, 164, 316, 226, 0.1],
+            [288, 62, 390, 190, 0.1],
+            [432, 18, 470, 184, 0.1],
+            [580, 50, 550, 206, 0.1],
+            [696, 140, 606, 262, 0.1],
+            [736, 270, 622, 336, 0.1],
+            [712, 390, 611, 422, 0.1],
+          ],
+        ) + 'Q601,431 590,424L588,378Q560,330 520,318L470,336L420,318Q360,330 340,378L325,434Z',
+      ],
+      lines: [
+        'M316,232Q340,256 352,290',
+        'M392,196Q404,230 402,262',
+        'M548,212Q530,244 526,272',
+        'M604,266Q576,280 562,302',
+      ],
+      shine: ['M296,106Q312,146 338,174', 'M440,66Q446,106 452,136', 'M574,92Q560,130 546,156'],
+    },
+  });
   const HATLINE = 300;
   for (const k of ['big', 'spikes']) S[k + 'Hat'] = { ...S[k], from: HATLINE };
   const each = (a, f) => a.forEach((d) => f(new Path2D(d)));
@@ -345,13 +1108,13 @@ export function stickers() {
     const s = S[k];
     c.save();
     under(c, s);
-    each([...s.back, ...s.front], (p) => {
+    each([...s.back, ...s.front, ...(s.top || [])], (p) => {
       c.stroke(p);
       c.fill(p);
     });
     c.restore();
   }
-  function shape(c, p, h, line = true) {
+  function shape(c, p, h, line = 5.5) {
     c.fillStyle = h.base;
     c.fill(p);
     c.save();
@@ -364,10 +1127,17 @@ export function stickers() {
     c.restore();
     if (line) {
       c.strokeStyle = h.line;
-      c.lineWidth = 5.5;
+      c.lineWidth = line;
       c.stroke(p);
     }
   }
+  const marked = (c, list, h) => {
+    c.strokeStyle = h.line;
+    c.lineWidth = 3;
+    c.globalAlpha = 0.5;
+    each(list || [], (p) => c.stroke(p));
+    c.globalAlpha = 1;
+  };
   const extra = (c, s, h) => {
     c.strokeStyle = h.line;
     c.lineWidth = 3.2;
@@ -396,7 +1166,8 @@ export function stickers() {
     const s = S[k];
     c.save();
     under(c, s);
-    each(s.back, (p) => shape(c, p, h));
+    each(s.back, (p) => shape(c, p, h, s.top ? 4 : 5.5));
+    marked(c, s.backMarks, h);
     if (s.open) extra(c, s, h);
     (s.ties || []).forEach((b) => ball(c, b, h, 15));
     c.restore();
@@ -407,13 +1178,15 @@ export function stickers() {
     c.save();
     under(c, s);
     if (s.open) {
-      shape(c, new Path2D(s.front[0]), h, false);
+      shape(c, new Path2D(s.front[0]), h, 0);
       c.strokeStyle = h.line;
       c.lineWidth = 5.5;
       c.stroke(new Path2D('M590,424' + hairline));
     } else {
       each(s.front, (p) => shape(c, p, h));
       extra(c, s, h);
+      each(s.top || [], (p) => shape(c, p, h, 3.6));
+      marked(c, s.marks, h);
     }
     (s.beads || []).forEach((b) => ball(c, b, h));
     c.restore();
