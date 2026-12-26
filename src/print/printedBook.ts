@@ -10,31 +10,36 @@ import {
 } from '@/stories/starter/reading';
 import { display, paper, sans } from '@/theme/palette';
 
+/** What both folding layouts share: a sideways sheet with two book pages, folded down the middle. */
+const folded = {
+  folds: true,
+  orientation: 'landscape',
+  /** Width over height of the paper, for the preview. */
+  aspect: 11 / 8.5,
+  height: '7.4in',
+  /** The square every picture (or frame to draw in) fills, the same on facing pages. */
+  picture: '4.6in',
+  /** Room for the words under the picture, so facing pages' words start level. */
+  textHeight: '1.7in',
+  textSize: '14pt',
+  title: '24pt',
+  heading: '18pt',
+} as const;
+
 /**
  * How the pages sit on paper, and the sizes each way needs. Sheet sizes fit
  * both Letter and A4 inside the margins; the printer picks the paper.
  */
 export const sheetLayouts = {
-  /** The sheet turned sideways, two upright book pages side by side like an open book (the default). */
-  two: {
-    label: '📖 Two pages, sideways',
-    pagesPerSheet: 2,
-    orientation: 'landscape',
-    /** Width over height of the paper, for the preview. */
-    aspect: 11 / 8.5,
-    height: '7.4in',
-    /** The square every picture (or frame to draw in) fills, the same on facing pages. */
-    picture: '4.6in',
-    /** Room for the words under the picture, so facing pages' words start level. */
-    textHeight: '1.7in',
-    textSize: '14pt',
-    title: '24pt',
-    heading: '18pt',
-  },
+  /** Folds into a book with any printer: each sheet's back stays blank (the default). */
+  fold: { ...folded, label: '📖 Fold into a book', sidesPerSheet: 1 },
+  /** Folds into a book with half the paper, on a printer that prints both sides. */
+  foldBothSides: { ...folded, label: '📖 Fold into a book, both sides', sidesPerSheet: 2 },
   /** One upright page per sheet. */
   one: {
     label: '📄 One page, upright',
-    pagesPerSheet: 1,
+    sidesPerSheet: 1,
+    folds: false,
     orientation: 'portrait',
     aspect: 8.5 / 11,
     height: '10in',
@@ -69,7 +74,7 @@ export interface PrintSteps {
   readonly wanted: () => boolean;
 }
 
-export const defaultPrintOptions: PrintOptions = { layout: 'two', pictures: 'color' };
+export const defaultPrintOptions: PrintOptions = { layout: 'fold', pictures: 'color' };
 
 /** One page of the printed book. Pictures are the book's own. */
 export type PrintedPage =
@@ -93,8 +98,8 @@ export type PrintedPage =
       readonly farewell: string;
       readonly note: string;
     }
-  /** A blank frame to draw in, so a book printed two to a sheet ends on a full sheet. */
-  | { readonly kind: 'draw' };
+  /** A blank frame to draw in, so a folded book fills its last sheet. */
+  | { readonly kind: 'draw'; readonly idea: string };
 
 /** The picture a printed page shows, if any. */
 export function pagePicture(page: PrintedPage): Picture | undefined {
@@ -159,22 +164,40 @@ export function printedPages(
   return pages;
 }
 
+/** What to draw on each spare page: a folded book has three at most. */
+const drawingIdeas = [
+  'Draw your favorite part of the story',
+  'Draw a new friend for the story',
+  'Draw what happens next',
+] as const;
+
 /**
- * The pages grouped onto sheets of paper. A last sheet with room left gets a
- * page to draw on, so the book ends on a full sheet.
+ * The pages on each printed side of paper, in the order they print, left to
+ * right. A folded book's sides are in folding order: stack the sheets, fold
+ * the stack once, and the cover is on the front, The End on the back, and the
+ * pages between read in order. Spare pages to draw on go just before The End.
  */
-export function toSheets(
+export function toSides(
   pages: readonly PrintedPage[],
   layout: SheetLayout,
 ): readonly (readonly PrintedPage[])[] {
-  const perSheet = sheetLayouts[layout].pagesPerSheet;
-  const sheets: PrintedPage[][] = [];
-  for (let at = 0; at < pages.length; at += perSheet) {
-    const sheet = pages.slice(at, at + perSheet);
-    while (sheet.length < perSheet) sheet.push({ kind: 'draw' });
-    sheets.push(sheet);
-  }
-  return sheets;
+  const { folds, sidesPerSheet } = sheetLayouts[layout];
+  if (!folds) return pages.map((page) => [page]);
+  const perSheet = 2 * sidesPerSheet;
+  const spare = (perSheet - (pages.length % perSheet)) % perSheet;
+  const book: readonly PrintedPage[] = [
+    ...pages.slice(0, -1),
+    ...drawingIdeas.slice(0, spare).map((idea) => ({ kind: 'draw', idea }) as const),
+    ...pages.slice(-1),
+  ];
+  // Each side pairs a page from the front of the book with its partner from the back.
+  return Array.from({ length: book.length / 2 }, (_, at) => {
+    const early = book[at]!;
+    const late = book[book.length - 1 - at]!;
+    // The outside of a sheet has the earlier page on the right; the inside, on the left.
+    const inside = at % sidesPerSheet === 1;
+    return inside ? [early, late] : [late, early];
+  });
 }
 
 /** Escapes text for HTML. */
@@ -194,9 +217,9 @@ function pageCss(layout: SheetLayout): string {
 html, body { margin: 0; background: ${paper.sheet}; color: ${paper.ink};
   -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 body { font-family: ${sans}; }
-.sheet { display: flex; gap: 0.5in; width: 100%; height: ${size.height};
+.side { display: flex; gap: 0.5in; width: 100%; height: ${size.height};
   break-after: page; page-break-after: always; }
-.sheet:last-child { break-after: auto; page-break-after: auto; }
+.side:last-child { break-after: auto; page-break-after: auto; }
 .page { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center;
   padding-top: calc((${size.height} - ${size.picture} - ${size.textHeight}) / 2); text-align: center; }
 .art, .text { width: 100%; flex: none; display: flex; flex-direction: column; align-items: center; }
@@ -250,13 +273,13 @@ function pageHtml(page: PrintedPage, url: (picture: Picture) => string): string 
     case 'end':
       return `<div class="whole"><h1>The End</h1><p class="hero">${esc(page.farewell)}</p><p class="note">${esc(page.note)}</p></div>`;
     case 'draw':
-      return `${frame('Draw your favorite part of the story')}${text('')}`;
+      return `${frame(page.idea)}${text('')}`;
   }
 }
 
 /**
- * The printed book as one HTML document, ready for the printer, a sheet of
- * paper after another. `url` gives each picture's address (already turned to
+ * The printed book as one HTML document, ready for the printer, a printed
+ * side of paper after another. `url` gives each picture's address (already turned to
  * outlines for a coloring book); `fontCss` brings the app's fonts along.
  */
 export function printDocument(
@@ -265,13 +288,13 @@ export function printDocument(
   url: (picture: Picture) => string,
   { title, fontCss = '' }: { readonly title: string; readonly fontCss?: string },
 ): string {
-  const sheets = toSheets(pages, layout)
+  const sides = toSides(pages, layout)
     .map(
-      (sheet) =>
-        `<div class="sheet">${sheet
+      (side) =>
+        `<div class="side">${side
           .map((page) => `<section class="page">${pageHtml(page, url)}</section>`)
           .join('')}</div>`,
     )
     .join('');
-  return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>${esc(title)}</title><style>${fontCss}${pageCss(layout)}</style></head><body class="${pictures}">${sheets}</body></html>`;
+  return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>${esc(title)}</title><style>${fontCss}${pageCss(layout)}</style></head><body class="${pictures}">${sides}</body></html>`;
 }
