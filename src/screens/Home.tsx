@@ -48,6 +48,9 @@ export function Home() {
             </Text>
             <Inline gap="3" wrap="wrap">
               <SparkLink href="/world">Read a story free</SparkLink>
+              <SparkLink soft href="/make">
+                ✨ Make my own story
+              </SparkLink>
               <LibraryButton soft />
             </Inline>
           </View>

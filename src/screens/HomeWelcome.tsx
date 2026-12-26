@@ -12,9 +12,16 @@ import { firstQuestions, howItWorks, promises } from '@/info/content';
 import { brand } from '@/theme/palette';
 import { Band } from '@/ui/Band';
 
+/** The character maker's whole screen, so it needs the most room. */
+const heroShape = 1280 / 930;
+
 /** One picture per step of `howItWorks`, in the same order. */
 const stepPictures = [
-  { source: hero, label: 'A girl with a gold star in her long brown hair, under a starry sky.' },
+  {
+    source: hero,
+    label:
+      'The character maker: a girl with long brown hair beside rows of hair styles and colors to pick.',
+  },
   { source: openABook, label: 'The friends read a book together in a blanket fort.' },
   { source: choose, label: 'The friends point the way from a flying boat.' },
 ] as const;
@@ -28,14 +35,16 @@ export function HomeWelcome() {
           {howItWorks.map(({ title, text }, at) => {
             const { source, label } = stepPictures[at]!;
             return (
-              <View key={title} style={styles.step}>
+              <View key={title} style={at === 0 ? styles.heroStep : styles.step}>
                 <Image
                   source={source}
-                  style={styles.stepArt}
+                  style={at === 0 ? styles.heroArt : styles.stepArt}
                   contentFit="cover"
                   accessibilityLabel={label}
                 />
-                <Point title={title} text={text} />
+                <View style={at === 0 && styles.heroWords}>
+                  <Point title={title} text={text} />
+                </View>
               </View>
             );
           })}
@@ -164,8 +173,25 @@ function Point({ title, text }: { readonly title: string; readonly text: string 
 const styles = StyleSheet.create({
   // Side by side where they fit, one under another on a phone.
   row: { flexDirection: 'row', flexWrap: 'wrap', gap: 28 },
-  step: { flexGrow: 1, flexShrink: 1, flexBasis: 190, gap: 10 },
-  stepArt: { width: '100%', aspectRatio: 1.4, borderRadius: 20 },
+  heroStep: {
+    width: '100%',
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    alignItems: 'center',
+    columnGap: 28,
+    rowGap: 10,
+  },
+  heroArt: {
+    flexGrow: 3,
+    flexShrink: 1,
+    flexBasis: 280,
+    maxWidth: 700,
+    aspectRatio: heroShape,
+    borderRadius: 24,
+  },
+  heroWords: { flexGrow: 1, flexShrink: 1, flexBasis: 240 },
+  step: { flexGrow: 1, flexShrink: 1, flexBasis: 280, gap: 10 },
+  stepArt: { width: '100%', aspectRatio: 1.6, borderRadius: 20 },
   friends: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 28 },
   friendsArt: { flexGrow: 1, flexShrink: 1, flexBasis: 280, aspectRatio: 1.57, borderRadius: 24 },
   friendsWords: { flexGrow: 1, flexShrink: 1, flexBasis: 280, gap: 8 },

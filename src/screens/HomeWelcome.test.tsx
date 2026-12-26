@@ -18,7 +18,7 @@ describe('HomeWelcome', () => {
     );
     for (const step of ['Make your hero', 'Open a book', 'Choose what happens'])
       expect(screen.getByRole('heading', { level: 3, name: step })).toBeTruthy();
-    expect(screen.getByRole('img', { name: /gold star in her long brown hair/ })).toBeTruthy();
+    expect(screen.getByRole('img', { name: /character maker/ })).toBeTruthy();
     expect(screen.getByRole('link', { name: 'Meet the companions' }).getAttribute('href')).toMatch(
       /\/crew$/,
     );

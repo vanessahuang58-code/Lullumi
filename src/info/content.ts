@@ -40,7 +40,10 @@ export const welcome = {
 
 /** The front page's three pictures of how a story works, in order. */
 export const howItWorks = [
-  { title: 'Make your hero', text: 'Type your child’s name, and the story is about them.' },
+  {
+    title: 'Make your hero',
+    text: 'Type your child’s name, and the story is about them. Soon they can pick the hair, face and clothes too, on this screen.',
+  },
   {
     title: 'Open a book',
     text: 'Pick from more than 900 stories, with words that fit their grade.',
