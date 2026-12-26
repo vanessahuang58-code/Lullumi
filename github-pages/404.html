@@ -1,0 +1,21 @@
+<!doctype html>
+<!-- GitHub Pages, the site's old address, shows this for every page and sends the visitor to the same page at the new one. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lullumi has moved</title>
+    <link rel="canonical" href="https://lullumi.app/" />
+    <script>
+      const path = location.pathname.replace(/^\/Lullumi/, '');
+      const preview = /^\/pr-preview(\/pr-\d+)(\/.*)?$/.exec(path);
+      const page = preview
+        ? `https://preview.lullumi.app${preview[1]}${preview[2] ?? '/'}`
+        : `https://lullumi.app${path}`;
+      location.replace(page + location.search + location.hash);
+    </script>
+  </head>
+  <body>
+    <p>Lullumi has moved to <a href="https://lullumi.app/">lullumi.app</a>.</p>
+  </body>
+</html>
