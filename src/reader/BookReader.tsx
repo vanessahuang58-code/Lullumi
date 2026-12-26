@@ -20,6 +20,7 @@ import { tellAGrownUp, TuckedAway } from '@/safety/KindNotes';
 import { useKindWords } from '@/safety/useKindWords';
 import { storyPages, storyVersion, stretchAvailable, withName } from '@/stories/starter/reading';
 import { themes } from '@/theme/themes';
+import { GlowHeading } from '@/ui/GlowHeading';
 import { Page } from '@/ui/Page';
 import { schoolGradeLabels, schoolGrades, wordStretches, wordStretchLabels } from '@/words/grades';
 
@@ -277,9 +278,9 @@ function Cover({
               ←
             </Button>
           </Link>
-          <Heading level="1" size="lg" style={styles.shrink}>
+          <GlowHeading level="1" size="lg" style={styles.shrink}>
             {story.title}
-          </Heading>
+          </GlowHeading>
         </Inline>
 
         <MovingPicture
@@ -447,7 +448,7 @@ function Question({
         <Text role="headingXl" accessible={false}>
           ✨
         </Text>
-        <Heading level="2" size="md" style={styles.center}>
+        <Heading level="2" size="sm" style={styles.ask}>
           {ask}
         </Heading>
         <Stack
@@ -491,7 +492,7 @@ function RestOrContinue({
         <Text role="headingXl" accessible={false}>
           🌙
         </Text>
-        <Heading level="2" size="md" style={styles.center}>
+        <Heading level="2" size="sm" style={styles.ask}>
           {`What a journey, ${name}! Keep going, or save your place and say goodnight?`}
         </Heading>
         <Stack gap="3" align="stretch" style={styles.answers}>
@@ -526,9 +527,9 @@ function Ending({
         <Text role="headingXl" accessible={false}>
           {icon}
         </Text>
-        <Heading level="2" size="lg" style={styles.center}>
+        <GlowHeading level="2" size="lg" style={styles.center}>
           {title}
-        </Heading>
+        </GlowHeading>
         <Text role="bodySm" tone="secondary" style={styles.center}>
           {note}
         </Text>
@@ -552,6 +553,8 @@ function Ending({
 const styles = StyleSheet.create({
   fill: { flex: 1 },
   shrink: { flexShrink: 1 },
+  // Plain lettering, not the display face: a child just learning to read reads this.
+  ask: { fontSize: 24, lineHeight: 32, textAlign: 'center' },
   center: { textAlign: 'center' },
   words: { fontSize: 22, lineHeight: 34 },
   line: { fontStyle: 'italic' },

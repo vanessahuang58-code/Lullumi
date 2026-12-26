@@ -1,0 +1,120 @@
+import { useReducedMotion } from '@reactive/silk-native';
+import { Image } from 'expo-image';
+import { StyleSheet, View } from 'react-native';
+import Animated, { css, steps } from 'react-native-reanimated';
+
+import day from '@/assets/brand/sky/day.webp';
+import night from '@/assets/brand/sky/night.webp';
+import sunrise from '@/assets/brand/sky/sunrise.webp';
+import { brand } from '@/theme/palette';
+
+import { Twinkle } from './Twinkle';
+import { useHydrated } from './useHydrated';
+
+/** Seconds each sky stays before it starts to change (twice that at the ends, where it turns back). */
+const holdSeconds = 60;
+
+/** Seconds one sky takes to turn into the next: too slow to see happening. */
+const fadeSeconds = 270;
+
+/** Seconds from galaxy to day: three holds with a fade between each. */
+const dawnSeconds = 3 * holdSeconds + 2 * fadeSeconds;
+
+const at = (seconds: number) => `${(seconds / dawnSeconds) * 100}%` as const;
+
+/** A painting that fades in over the ones below it, starting at `start`, and stays. */
+const comesUp = (start: number) =>
+  css.keyframes({
+    '0%': { opacity: 0 },
+    [at(start)]: { opacity: 0 },
+    [at(start + fadeSeconds)]: { opacity: 1 },
+    '100%': { opacity: 1 },
+  });
+
+/** The few stars that twinkle in the galaxy, as percentages of the screen. Sunrise covers them. */
+const twinkles = [
+  { left: 6, top: 14, size: 26 },
+  { left: 13, top: 62, size: 12 },
+  { left: 21, top: 33, size: 11 },
+  { left: 35, top: 8, size: 13 },
+  { left: 48, top: 90, size: 22 },
+  { left: 66, top: 5, size: 11 },
+  { left: 79, top: 78, size: 13 },
+  { left: 88, top: 22, size: 28 },
+  { left: 94, top: 55, size: 12 },
+] as const;
+
+/**
+ * The painted galaxy behind the pages, which slowly turns to sunrise, then to
+ * day, and back again. It lives behind every screen, so moving between pages
+ * never restarts it. Only the colors change, so it runs with reduced
+ * motion too; the twinkling stars hold still.
+ */
+export function Sky() {
+  // The later paintings wait for the page to run, so they never slow its first look.
+  const hydrated = useHydrated();
+  const still = useReducedMotion();
+  return (
+    <View
+      style={[StyleSheet.absoluteFill, styles.sky]}
+      pointerEvents="none"
+      accessibilityElementsHidden
+      importantForAccessibility="no-hide-descendants"
+      aria-hidden
+      testID="sky"
+    >
+      <Painting source={night} />
+      {twinkles.map(({ left, top, size }, i) => (
+        <Twinkle
+          key={i}
+          light={size > 20 ? 'star' : 'spark'}
+          size={size}
+          seconds={4 + (i % 4) * 0.6}
+          wait={(i * 3.1) % 8}
+          still={still}
+          style={{ left: `${left}%`, top: `${top}%` }}
+        />
+      ))}
+      {hydrated ? (
+        <>
+          <Animated.View style={[StyleSheet.absoluteFill, dawn.layer, dawn.sunrise]}>
+            <Painting source={sunrise} />
+          </Animated.View>
+          <Animated.View style={[StyleSheet.absoluteFill, dawn.layer, dawn.day]}>
+            <Painting source={day} />
+          </Animated.View>
+        </>
+      ) : null}
+    </View>
+  );
+}
+
+function Painting({ source }: { readonly source: number }) {
+  return (
+    <Image
+      source={source}
+      style={StyleSheet.absoluteFill}
+      contentFit="cover"
+      accessible={false}
+      alt=""
+    />
+  );
+}
+
+const styles = StyleSheet.create({
+  sky: { backgroundColor: brand.night, overflow: 'hidden' },
+});
+
+const dawn = css.create({
+  layer: {
+    opacity: 0,
+    animationDuration: `${dawnSeconds}s`,
+    animationIterationCount: 'infinite',
+    animationDirection: 'alternate',
+    // Each fade moves one tiny step a second, under half a percent: too small to see, and
+    // the screen redraws once a second instead of sixty times.
+    animationTimingFunction: steps(fadeSeconds),
+  },
+  sunrise: { animationName: comesUp(holdSeconds) },
+  day: { animationName: comesUp(2 * holdSeconds + fadeSeconds) },
+});
