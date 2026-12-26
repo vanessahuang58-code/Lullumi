@@ -25,7 +25,7 @@ export function HomeWelcome() {
         <Step
           {...howItWorks.book}
           picture={openABook}
-          label="The friends read a book together in a blanket fort."
+          label="The friends laugh over a glowing book by lantern light, with a castle under the moon behind them."
         />
         <Step
           {...howItWorks.choice}
