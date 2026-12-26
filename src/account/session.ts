@@ -1,7 +1,7 @@
 import { Endpoint, Entity } from '@data-client/endpoint';
 import { createClient, type SupabaseClient, type User } from '@supabase/supabase-js';
 
-import { promiseVersion } from '@/family/profile';
+import { promiseVersion } from '@/family/promise';
 import { forget, loadSaved, save } from '@/storage/device';
 
 import { supabasePublishableKey, supabaseUrl } from './config';
@@ -87,7 +87,7 @@ function explain(error: { message: string; code?: string }): AccountProblem {
     return new AccountProblem('That email and password don’t match. Please try again.');
   if (code === 'weak_password')
     return new AccountProblem(
-      `Please pick a longer password, at least ${passwordMinLength} letters.`,
+      `Please pick a longer password, at least ${passwordMinLength} characters.`,
     );
   if (code === 'email_address_invalid' || code === 'validation_failed')
     return new AccountProblem('Please check the email address.');
@@ -150,7 +150,10 @@ export const logIn = new Endpoint(
 
 export const logOut = new Endpoint(
   async () => {
-    if (accountsReady) await accounts().auth.signOut({ scope: 'local' });
+    if (accountsReady) {
+      const { error } = await accounts().auth.signOut({ scope: 'local' });
+      if (error) throw explain(error);
+    }
     return signedOut;
   },
   { schema: Account, name: 'logOut', sideEffect: true },

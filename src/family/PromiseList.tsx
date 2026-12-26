@@ -6,7 +6,7 @@ import { brand } from '@/theme/palette';
 /**
  * What Lullumi promises a family, each with a tap-for-more note. It is the
  * notice a parent agrees to (COPPA): draft wording, which a lawyer reviews
- * before launch. Raise `promiseVersion` in ./profile when it changes.
+ * before launch. Raise `promiseVersion` in ./promise when it changes.
  */
 const promises = [
   {

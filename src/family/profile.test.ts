@@ -7,10 +7,10 @@ import {
   birthYears,
   likelyGrade,
   needsSetup,
-  promiseVersion,
   withConsent,
   type FamilyValues,
 } from './profile';
+import { promiseVersion } from './promise';
 
 describe('birthYears', () => {
   it('lists the years of children turning 2 to 9 this year, youngest first', () => {

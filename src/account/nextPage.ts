@@ -4,7 +4,8 @@
  */
 export function nextPage(next: string | string[] | undefined): string {
   const page = Array.isArray(next) ? next[0] : next;
-  return page && page.startsWith('/') && !page.startsWith('//') && !page.includes('\\')
+  // Browsers drop tabs and line breaks from addresses, so '/\t/x.com' would read as '//x.com'.
+  return page && page.startsWith('/') && !page.startsWith('//') && !/[\\\s]/.test(page)
     ? page
     : '/';
 }

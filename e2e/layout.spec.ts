@@ -3,7 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { storageKey } from '../src/storage/key';
 import { supabaseUrl } from '../src/account/config';
 import { accountsReady } from '../src/account/session';
-import { promiseVersion } from '../src/family/profile';
+import { promiseVersion } from '../src/family/promise';
 
 import { pages } from './pages';
 

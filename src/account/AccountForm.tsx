@@ -38,7 +38,7 @@ export function AccountForm({
   const missing = !emailShape.test(email.trim())
     ? 'Please type your email, like you@example.com.'
     : signingUp && password.length < passwordMinLength
-      ? `Please make a password with at least ${passwordMinLength} letters or numbers.`
+      ? `Please make a password with at least ${passwordMinLength} characters.`
       : password.length === 0
         ? 'Please type your password.'
         : signingUp && !consented && !ticked
@@ -76,7 +76,10 @@ export function AccountForm({
         <Input
           size="lg"
           value={email}
-          onChangeText={setEmail}
+          onChangeText={(text) => {
+            setEmail(text);
+            setProblem('');
+          }}
           placeholder="you@example.com"
           accessibilityLabelledBy="account-email"
           inputMode="email"
@@ -88,12 +91,15 @@ export function AccountForm({
       </Stack>
       <Stack gap="2">
         <Text role="label" nativeID="account-password">
-          {signingUp ? `Make a password (${passwordMinLength}+ letters or numbers)` : 'Password'}
+          {signingUp ? `Make a password (${passwordMinLength} or more characters)` : 'Password'}
         </Text>
         <Input
           size="lg"
           value={password}
-          onChangeText={setPassword}
+          onChangeText={(text) => {
+            setPassword(text);
+            setProblem('');
+          }}
           onSubmitEditing={submit}
           placeholder="Password"
           accessibilityLabelledBy="account-password"

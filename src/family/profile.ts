@@ -3,6 +3,8 @@ import { Endpoint, Entity } from '@data-client/endpoint';
 import { loadSaved, save } from '@/storage/device';
 import { schoolGrades, type SchoolGrade } from '@/words/grades';
 
+import { promiseVersion } from './promise';
+
 /** What a family can want from Lullumi; they pick as many as fit. */
 export const goals = {
   fun: { icon: '✨', label: 'Fun adventures' },
@@ -59,12 +61,6 @@ export function likelyGrade(
   const grade = schoolGrades.indexOf('K') + (age - 5);
   return schoolGrades[Math.min(Math.max(grade, 0), schoolGrades.length - 1)]!;
 }
-
-/**
- * The version of Lullumi's privacy promise a grown-up agrees to on the consent
- * step. Raise it when the promise changes, so families are asked again.
- */
-export const promiseVersion = '2026-12-19';
 
 /**
  * What the grown-up tells Lullumi the first time: the child's birth month and

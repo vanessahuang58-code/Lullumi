@@ -14,5 +14,7 @@ describe('nextPage', () => {
     expect(nextPage('https://example.com')).toBe('/');
     expect(nextPage('//example.com')).toBe('/');
     expect(nextPage('/\\example.com')).toBe('/');
+    expect(nextPage('/\t/example.com')).toBe('/');
+    expect(nextPage('/\n/example.com')).toBe('/');
   });
 });
