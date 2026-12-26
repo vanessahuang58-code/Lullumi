@@ -1,12 +1,11 @@
-import { a11yState, Button, Stack } from '@reactive/silk-native';
+import { a11yState, Button, Heading, Stack } from '@reactive/silk-native';
 import { Suspense, useEffect, useState } from 'react';
+import { StyleSheet, View } from 'react-native';
 
 import { getStoryMakerReady } from '@/storyMaker/endpoints';
 import { IdeaBox, KindPicker, MakeRow, StoryStopCard } from '@/storyMaker/StoryStart';
 import { storyKindInfo } from '@/storyMaker/types';
 import { useStoryStarter, type StoryStarter } from '@/storyMaker/useStoryStarter';
-import { Glass } from '@/ui/Glass';
-import { GlowHeading } from '@/ui/GlowHeading';
 import { useHydrated } from '@/ui/useHydrated';
 
 const typingPauseMs = 600;
@@ -42,11 +41,13 @@ function StarterForm({ starter }: { readonly starter?: StoryStarter }) {
   const [kindsOpen, setKindsOpen] = useState(false);
   const kind = starter?.kind;
   return (
-    <Glass>
-      <Stack gap="4">
-        <GlowHeading level="2" size="md">
+    <View style={styles.row}>
+      <View style={styles.words}>
+        <Heading level="2" size="lg">
           Make your own story
-        </GlowHeading>
+        </Heading>
+      </View>
+      <Stack gap="4" style={styles.form}>
         <IdeaBox starter={starter} />
         <Button
           variant="ghost"
@@ -64,6 +65,12 @@ function StarterForm({ starter }: { readonly starter?: StoryStarter }) {
         {kindsOpen && starter ? <KindPicker starter={starter} /> : null}
         <MakeRow starter={starter} />
       </Stack>
-    </Glass>
+    </View>
   );
 }
+
+const styles = StyleSheet.create({
+  row: { flexDirection: 'row', flexWrap: 'wrap', gap: 20 },
+  words: { flexGrow: 1, flexShrink: 1, flexBasis: 260 },
+  form: { flexGrow: 2, flexShrink: 1, flexBasis: 300 },
+});

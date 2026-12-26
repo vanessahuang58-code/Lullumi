@@ -1,7 +1,7 @@
 import { a11yState, Button, Heading, Inline, Pressable, Stack, Text } from '@reactive/silk-native';
 import { Image } from 'expo-image';
 import { Link } from 'expo-router';
-import { useState, type ReactNode } from 'react';
+import { useState, type ComponentProps, type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import choose from '@/assets/brand/home/welcome/choose.webp';
@@ -9,8 +9,8 @@ import friends from '@/assets/brand/home/welcome/friends.webp';
 import hero from '@/assets/brand/home/welcome/hero.webp';
 import openABook from '@/assets/brand/home/welcome/open-a-book.webp';
 import { firstQuestions, howItWorks, promises } from '@/info/content';
-import { Glass } from '@/ui/Glass';
-import { GlowHeading } from '@/ui/GlowHeading';
+import { brand } from '@/theme/palette';
+import { Band } from '@/ui/Band';
 
 /** One picture per step of `howItWorks`, in the same order. */
 const stepPictures = [
@@ -23,7 +23,7 @@ const stepPictures = [
 export function HomeWelcome() {
   return (
     <>
-      <Section title="How a Lullumi story works">
+      <Section ground="cream" title="How a Lullumi story works">
         <View style={styles.row}>
           {howItWorks.map(({ title, text }, at) => {
             const { source, label } = stepPictures[at]!;
@@ -42,7 +42,7 @@ export function HomeWelcome() {
         </View>
       </Section>
 
-      <Glass>
+      <Band ground="day">
         <View style={styles.friends}>
           <Image
             source={friends}
@@ -51,38 +51,33 @@ export function HomeWelcome() {
             accessibilityLabel="Dream the bunny, Lumi the fox, Nova the cat and Luna the wolf pup wave from a balloon basket."
           />
           <View style={styles.friendsWords}>
-            <GlowHeading level="2" size="md">
+            <Heading level="2" size="lg">
               Friends who come along
-            </GlowHeading>
-            <Text role="body" tone="secondary">
+            </Heading>
+            <Text role="body">
               Lumi, Luna, Dream, Nova and the rest of the crew have stories of their own.
             </Text>
           </View>
         </View>
-      </Glass>
+      </Band>
 
-      <Section title="Made so parents can relax">
+      <Section ground="navy" title="Made so parents can relax">
         <View style={styles.row}>
-          {promises.map(({ icon, title, text }) => (
+          {promises.map(({ title, text }) => (
             <View key={title} style={styles.promise}>
-              <Text role="body" style={styles.icon} accessible={false}>
-                {icon}
-              </Text>
-              <View style={styles.shrink}>
-                <Point title={title} text={text} />
-              </View>
+              <Point title={title} text={text} />
             </View>
           ))}
         </View>
       </Section>
 
-      <Section title="Parents ask">
+      <Section ground="violet" title="Parents ask">
         {firstQuestions.map((asked, at) => (
           <Question key={asked.question} {...asked} startOpen={at === 0} />
         ))}
-        <Inline justify="center">
+        <Inline>
           <Link href="/faq" asChild>
-            <Button variant="ghost" tone="accent" size="md">
+            <Button variant="soft" tone="accent" size="md">
               More questions
             </Button>
           </Link>
@@ -92,16 +87,22 @@ export function HomeWelcome() {
   );
 }
 
-function Section({ title, children }: { readonly title: string; readonly children: ReactNode }) {
+function Section({
+  ground,
+  title,
+  children,
+}: {
+  readonly ground: ComponentProps<typeof Band>['ground'];
+  readonly title: string;
+  readonly children: ReactNode;
+}) {
   return (
-    <Glass>
-      <Stack gap="4">
-        <GlowHeading level="2" size="md" style={styles.center}>
-          {title}
-        </GlowHeading>
-        {children}
-      </Stack>
-    </Glass>
+    <Band ground={ground}>
+      <Heading level="2" size="lg">
+        {title}
+      </Heading>
+      {children}
+    </Band>
   );
 }
 
@@ -155,17 +156,14 @@ function Point({ title, text }: { readonly title: string; readonly text: string 
 
 const styles = StyleSheet.create({
   // Side by side where they fit, one under another on a phone.
-  row: { flexDirection: 'row', flexWrap: 'wrap', gap: 20 },
+  row: { flexDirection: 'row', flexWrap: 'wrap', gap: 28 },
   step: { flexGrow: 1, flexShrink: 1, flexBasis: 190, gap: 10 },
   stepArt: { width: '100%', aspectRatio: 1.4, borderRadius: 20 },
   friends: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 28 },
   friendsArt: { flexGrow: 1, flexShrink: 1, flexBasis: 280, aspectRatio: 1.57, borderRadius: 24 },
   friendsWords: { flexGrow: 1, flexShrink: 1, flexBasis: 280, gap: 8 },
-  promise: { flexDirection: 'row', gap: 12, flexGrow: 1, flexShrink: 1, flexBasis: 360 },
-  icon: { fontSize: 28, lineHeight: 36 },
-  shrink: { flexShrink: 1 },
-  question: { width: '100%', maxWidth: 720, alignSelf: 'center' },
+  promise: { flexGrow: 1, flexShrink: 1, flexBasis: 360 },
+  question: { borderBottomWidth: 1, borderColor: brand.violetGlow, paddingBottom: 12 },
   ask: { flexDirection: 'row', alignItems: 'center', minHeight: 48, gap: 12 },
   askWords: { flexGrow: 1, flexShrink: 1, fontSize: 18, lineHeight: 26 },
-  center: { textAlign: 'center' },
 });

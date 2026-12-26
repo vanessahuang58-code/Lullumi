@@ -17,32 +17,29 @@ export function Page({ children }: { readonly children: ReactNode }) {
  * A scrolling screen on the slowly changing sky, with the side menu at its
  * edge. Text belongs on `Glass`: the sky behind it can be dark or light.
  */
-export function SkyPage({
-  children,
-  wide = false,
-}: {
-  readonly children: ReactNode;
-  /** Room for two panes side by side on a computer. */
-  readonly wide?: boolean;
-}) {
+export function SkyPage({ children }: { readonly children: ReactNode }) {
   return (
     <View style={styles.page}>
-      <Column wide={wide}>{children}</Column>
+      <Column>{children}</Column>
       <SideMenu />
     </View>
   );
 }
 
-function Column({
-  children,
-  wide = false,
-}: {
-  readonly children: ReactNode;
-  readonly wide?: boolean;
-}) {
+/** The same sky and menu for a page made of `Band`s, which reach the screen's edges. */
+export function BandPage({ children }: { readonly children: ReactNode }) {
+  return (
+    <View style={styles.page}>
+      <ScrollView>{children}</ScrollView>
+      <SideMenu />
+    </View>
+  );
+}
+
+function Column({ children }: { readonly children: ReactNode }) {
   return (
     <ScrollView contentContainerStyle={styles.scroll}>
-      <View style={[styles.column, wide && styles.wide]}>{children}</View>
+      <View style={styles.column}>{children}</View>
     </ScrollView>
   );
 }
@@ -51,5 +48,4 @@ const styles = StyleSheet.create({
   page: { flex: 1 },
   scroll: { alignItems: 'center', padding: 16, paddingBottom: 40 },
   column: { width: '100%', maxWidth: 760 },
-  wide: { maxWidth: 1120 },
 });

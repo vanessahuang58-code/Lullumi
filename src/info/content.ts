@@ -50,15 +50,13 @@ export const howItWorks = [
 
 /** Why a parent can relax. Say only what is true of the app today. */
 export const promises = [
-  { icon: '🚫', title: 'No ads', text: 'Nothing for sale pops up while your child reads.' },
+  { title: 'No ads', text: 'Nothing for sale pops up while your child reads.' },
   {
-    icon: '🌙',
     title: 'A real ending',
     text: 'Every story finishes, so it is easy to say goodnight.',
   },
-  { icon: '🏠', title: 'Kept at home', text: 'Names and made stories stay on your own device.' },
+  { title: 'Kept at home', text: 'Names and made stories stay on your own device.' },
   {
-    icon: '🔑',
     title: 'You hold the key',
     text: 'You choose how many new stories they can make each day.',
   },
