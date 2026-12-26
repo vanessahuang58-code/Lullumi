@@ -24,15 +24,14 @@ import type { ArtStyle } from '../catalog';
 import { stylePicture } from '../samples';
 import { Swatches } from '../Swatches';
 import { type Material, materials } from './materials';
-import { newLook, type NewLook } from './newLook';
+import { type Look, newLook, type NewLook } from './newLook';
 import PhotoReader from './PhotoReader';
-import { alikeFrom, type PhotoReading } from './read';
+import type { PhotoReading } from './read';
 
 interface Props {
   /** The styles that may be used for the story. */
   readonly styles: readonly ArtStyle[];
-  readonly onPick: (number: number) => void;
-  readonly onNewLook: (look: NewLook) => void;
+  readonly onPick: (look: Look) => void;
 }
 
 const aboutPhoto =
@@ -130,7 +129,7 @@ function Steps({ onDone, ...props }: Props & { readonly onDone: () => void }) {
         </Inline>
       ) : null}
       {photo && reading ? (
-        <Found key={photo} photo={photo} reading={reading} {...props} onDone={onDone} />
+        <Found photo={photo} reading={reading} {...props} onDone={onDone} />
       ) : null}
     </Stack>
   );
@@ -146,13 +145,12 @@ interface FoundProps extends Props {
 }
 
 /** The library's closest looks, then a new look; the new one leads when nothing is close. */
-function Found({ photo, reading, styles: allowed, onPick, onNewLook, onDone }: FoundProps) {
+function Found({ photo, reading, styles: allowed, onPick, onDone }: FoundProps) {
   const byNumber = new Map(allowed.map((s) => [s.number, s]));
-  const alike = reading.styles.filter(({ fit }) => fit >= alikeFrom);
-  const close = alike.flatMap(({ id }) => byNumber.get(id) ?? []).slice(0, shownStyles);
+  const close = reading.styles.flatMap((n) => byNumber.get(n) ?? []).slice(0, shownStyles);
   const books = reading.books
-    .filter(({ id, fit }) => fit >= alikeFrom && paintedPages.has(id))
-    .flatMap(({ id }) => stories.find((s) => s.id === id) ?? [])
+    .filter((id) => paintedPages.has(id))
+    .flatMap((id) => stories.find((s) => s.id === id) ?? [])
     .slice(0, shownBooks);
   const [making, setMaking] = useState(close.length === 0);
 
@@ -168,7 +166,7 @@ function Found({ photo, reading, styles: allowed, onPick, onNewLook, onDone }: F
         <Heading level="3" size="sm" style={styles.shrink} testID="photo-answer">
           {close.length
             ? 'We have looks like this! Tap the one you love.'
-            : alike.length
+            : reading.styles.length
               ? 'Our closest look doesn’t suit this kind of story, so here is a new one.'
               : 'Nothing we have is close enough, so here is a brand-new look.'}
         </Heading>
@@ -189,7 +187,14 @@ function Found({ photo, reading, styles: allowed, onPick, onNewLook, onDone }: F
                 onDone();
               }}
             >
-              <StylePictureOrColors style={style} />
+              {/* A bundled picture carries its own size, so it is given this square's outright. */}
+              <View style={styles.square}>
+                <Image
+                  source={stylePicture(style.number)}
+                  style={styles.fill}
+                  resizeMode="contain"
+                />
+              </View>
               <Heading level="4" size="sm" style={styles.words}>
                 {style.name}
               </Heading>
@@ -213,7 +218,7 @@ function Found({ photo, reading, styles: allowed, onPick, onNewLook, onDone }: F
         <MakeLook
           reading={reading}
           onUse={(look) => {
-            onNewLook(look);
+            onPick(look);
             onDone();
           }}
         />
@@ -223,20 +228,6 @@ function Found({ photo, reading, styles: allowed, onPick, onNewLook, onDone }: F
         </Button>
       )}
     </Stack>
-  );
-}
-
-function StylePictureOrColors({ style }: { readonly style: ArtStyle }) {
-  const picture = stylePicture(style.number);
-  return (
-    // A bundled picture carries its own size, so it is given this square's size outright.
-    <View style={styles.square}>
-      {picture ? (
-        <Image source={picture} style={styles.fill} resizeMode="contain" />
-      ) : (
-        <Swatches palette={style.palette} style={styles.fill} />
-      )}
-    </View>
   );
 }
 

@@ -19,4 +19,5 @@ src/storyMaker/givenNamesData.ts
 data/art-styles
 src/artStyles/catalog.json
 src/artStyles/sampleImages.ts
-src/artStyles/photo/model.json
+src/artStyles/photo/network.json
+src/artStyles/photo/library.json

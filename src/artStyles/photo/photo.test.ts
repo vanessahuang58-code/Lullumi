@@ -1,8 +1,10 @@
 import { describe, expect, it } from '@jest/globals';
 
+import { sampleImages } from '../sampleImages';
 import { colorNotes } from './colors';
+import library from './library.json';
 import { materials, type Material } from './materials';
-import { colorName, newLook, recipeFor } from './newLook';
+import { colorName, newLook } from './newLook';
 import { see, type Step } from './network';
 import { middleSquare } from './pixels';
 
@@ -38,7 +40,6 @@ describe('middleSquare', () => {
 
 describe('see', () => {
   const step = (over: Partial<Step>, weights: number[], offset: number[]): Step => ({
-    in: 1,
     out: 1,
     size: 3,
     stride: 1,
@@ -50,7 +51,7 @@ describe('see', () => {
   });
 
   it('filters with zeros around the picture, caps, adds the kept input and sums up', async () => {
-    const mix = step({ in: 3, size: 1, each: false }, [1, 1, 1], [0]);
+    const mix = step({ size: 1, each: false }, [1, 1, 1], [0]);
     // Adds up each pixel and its neighbors: 4 for every corner of a 2 x 2 picture of ones.
     const around = step({ keep: true, cap: true }, Array(9).fill(2) as number[], [0]);
     const same = step({ size: 1, add: true, read: true }, [1], [0]);
@@ -62,7 +63,7 @@ describe('see', () => {
   });
 
   it('skips every other place with a stride of 2', async () => {
-    const mix = step({ in: 3, size: 1, each: false }, [1, 0, 0], [0]);
+    const mix = step({ size: 1, each: false }, [1, 0, 0], [0]);
     const half = step({ stride: 2, read: true }, [0, 0, 0, 0, 1, 0, 0, 0, 0], [0]);
     // Of 0 to 15 in a 4 x 4 picture it keeps 0, 2, 8 and 10: a mean of 5.
     const count = new Float32Array(48).map((_, i) => (i < 16 ? i : 0));
@@ -99,14 +100,18 @@ describe('a new look', () => {
 
   it('stays short enough to leave the painter room for the page', () => {
     for (const material of Object.keys(materials) as Material[]) {
-      const recipe = recipeFor(newLook(night, material), true);
-      expect(recipe.split(' ').length).toBeLessThan(130);
+      const { recipe } = newLook(night, material);
+      expect(recipe.split(' ').length).toBeLessThan(115);
     }
   });
+});
 
-  it('is calm in a bedtime story', () => {
-    const look = newLook(night, 'comic');
-    expect(recipeFor(look, true)).toContain('bedtime');
-    expect(recipeFor(look, false)).toBe(look.recipe);
+describe('the library file', () => {
+  it('knows every style sample, and only materials the app has words for', () => {
+    // When this fails, run scripts/art-match/photo-match/train.py again.
+    expect(library.styles.map(({ name }) => Number(name)).sort((a, b) => a - b)).toEqual(
+      Object.keys(sampleImages).map(Number),
+    );
+    expect(Object.keys(materials)).toEqual(expect.arrayContaining(library.materials.names));
   });
 });

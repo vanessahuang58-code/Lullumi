@@ -10,9 +10,15 @@ export interface NewLook {
   readonly look: string;
   /** Its key colors, as #rrggbb. */
   readonly palette: readonly string[];
-  /** What the painter is told, in the order and size of the catalog's descriptions. */
+  /**
+   * What the painter is told about the look itself, in the order of the catalog's descriptions.
+   * Rules for every book, such as calm light at bedtime, are the painter's to add.
+   */
   readonly recipe: string;
 }
+
+/** What a family can pick for a story's pictures: a catalog style's number, or a new look. */
+export type Look = number | NewLook;
 
 /** Everyday color names, so a painter that reads words better than numbers gets the color right. */
 const named: readonly (readonly [name: string, color: string])[] = [
@@ -121,9 +127,3 @@ export function newLook(colors: ColorNotes, material: Material): NewLook {
     ].join(' '),
   };
 }
-
-/** The painter's words for a story: a bedtime story is always calm, whatever the photo was. */
-export const recipeFor = ({ recipe }: NewLook, bedtime: boolean) =>
-  bedtime
-    ? `${recipe} This is a bedtime book: a dim, warm evening version of these colors, still and quiet.`
-    : recipe;

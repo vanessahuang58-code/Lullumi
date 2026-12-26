@@ -29,7 +29,7 @@ import {
 import { StyleSheet, View } from 'react-native';
 
 import { artStyles } from '@/artStyles/catalog';
-import type { NewLook } from '@/artStyles/photo/newLook';
+import type { Look } from '@/artStyles/photo/newLook';
 import { recommend } from '@/artStyles/recommend';
 import { StylePicker } from '@/artStyles/StylePicker';
 import { BookReader } from '@/reader/BookReader';
@@ -148,10 +148,7 @@ function IdeaForm() {
   const left = storiesLeft(useSuspense(getDailyLimit), useToday());
   const [idea, setIdea] = useState('');
   const [kind, setKind] = useState<StoryKind | undefined>(undefined);
-  // A style from the catalog, or a look made from the family's photo.
-  const [look, setLook] = useState<number | NewLook | undefined>(undefined);
-  const picked = typeof look === 'number' ? look : undefined;
-  const newLook = typeof look === 'object' ? look : undefined;
+  const [look, setLook] = useState<Look | undefined>(undefined);
   // The looks that fit the idea, worked out again as the child types (without holding up typing).
   const lookFor = useDeferredValue(idea);
   const looks = useMemo(
@@ -162,9 +159,10 @@ function IdeaForm() {
     [lookFor, kind],
   );
   // A pick that no longer suits the story (a day style once it is a bedtime story) is dropped.
-  const pickedStyle = [...looks.top, ...looks.more].some((r) => r.style.number === picked)
-    ? picked
-    : undefined;
+  const picked =
+    typeof look === 'object' || [...looks.top, ...looks.more].some((r) => r.style.number === look)
+      ? look
+      : undefined;
   const kindWords = useKindWords({ text: idea, onText: setIdea, place: 'idea', listen: true });
   // Load the word list while the child types, not after they tap Make.
   useEffect(getStoryMakerReady, []);
@@ -187,7 +185,7 @@ function IdeaForm() {
   /** Checks the idea and makes a story from it, unless it worried Lumi. */
   function make() {
     const checked = kindWords.finish();
-    if (!checked.worried) void makeFrom(checked.text, kind, newLook ?? pickedStyle);
+    if (!checked.worried) void makeFrom(checked.text, kind, picked);
   }
 
   /** After a worry: a calm bedtime story from no idea, so nothing the child typed is in it. */
@@ -196,18 +194,13 @@ function IdeaForm() {
     void makeFrom('', 'bedtime');
   }
 
-  async function makeFrom(
-    storyIdea: string,
-    storyKind: StoryKind | undefined,
-    storyLook?: number | NewLook,
-  ) {
+  async function makeFrom(storyIdea: string, storyKind: StoryKind | undefined, storyLook?: Look) {
     setStatus('making');
     try {
       const { made } = await ctrl.fetch(makeStory, {
         idea: storyIdea,
         ...(storyKind && { kind: storyKind }),
-        ...(typeof storyLook === 'number' && { pictureStyle: storyLook }),
-        ...(typeof storyLook === 'object' && { newLook: storyLook }),
+        ...(storyLook !== undefined && { look: storyLook }),
         mood: storyKind === 'bedtime' ? 'bedtime' : 'daytime',
         // Words the child is reading now: the parent's easier or harder setting counts.
         grade: stretchedGrade(settings.grade, settings.words),
@@ -311,14 +304,7 @@ function IdeaForm() {
           </View>
         </Stack>
 
-        <StylePicker
-          top={looks.top}
-          more={looks.more}
-          picked={pickedStyle}
-          onPick={setLook}
-          newLook={newLook}
-          onNewLook={setLook}
-        />
+        <StylePicker top={looks.top} more={looks.more} picked={picked} onPick={setLook} />
 
         <Inline gap="3" align="center" wrap="wrap">
           <Button tone="accent" size="lg" disabled={making} onPress={make}>

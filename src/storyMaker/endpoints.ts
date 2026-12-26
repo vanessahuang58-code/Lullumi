@@ -1,7 +1,7 @@
 import { Collection, Endpoint, Entity, Invalidate } from '@data-client/endpoint';
 
 import { styleForStory } from '@/artStyles/forStory';
-import { type NewLook, recipeFor } from '@/artStyles/photo/newLook';
+import type { Look, NewLook } from '@/artStyles/photo/newLook';
 import type { StarterStory } from '@/stories/starter/types';
 import { bookmarkName } from '@/reader/settings';
 import { findWorry } from '@/safety/worry';
@@ -114,9 +114,8 @@ function savedNotebook(): Notebook {
 
 /** What the screen asks for; the notebook is added here. */
 export type MakeStoryInput = Omit<StoryRequest, 'notebook'> & {
-  /** The art style the family picked; the story's best fit is saved when it doesn't suit it. */
-  readonly pictureStyle?: number;
-  readonly newLook?: NewLook;
+  /** The look the family picked; the story's best fit is saved when a style doesn't suit it. */
+  readonly look?: Look;
 };
 
 class AllMadeTodayError extends Error {
@@ -129,7 +128,7 @@ class AllMadeTodayError extends Error {
  * the shelf. Rejects once the day's new stories are all made.
  */
 export const makeStory = new Endpoint(
-  async ({ pictureStyle: picked, newLook, ...input }: MakeStoryInput) => {
+  async ({ look, ...input }: MakeStoryInput) => {
     if (!storyIsLeft()) throw new AllMadeTodayError();
     const made = await makeSafely(input);
     const bedtime = made.kind === 'bedtime' || made.story.mood === 'bedtime';
@@ -140,7 +139,7 @@ export const makeStory = new Endpoint(
         bedtime,
         scenes: made.story.scenes,
       },
-      picked,
+      typeof look === 'number' ? look : undefined,
     );
     // Again, now that nothing below waits: another tab may have made the last one meanwhile.
     if (!storyIsLeft()) throw new AllMadeTodayError();
@@ -154,7 +153,7 @@ export const makeStory = new Endpoint(
       heard: made.heard,
       place: made.place,
       pictureStyle,
-      ...(newLook && { newLook: { ...newLook, recipe: recipeFor(newLook, bedtime) } }),
+      ...(typeof look === 'object' && { newLook: look }),
     };
     const gone = keepStory(values.id).map((old) => ({ id: old }));
     save(storyName(values.id), values);

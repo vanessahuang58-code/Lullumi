@@ -1,6 +1,5 @@
 /** One step of the picture network, as scripts/art-match/photo-match/train.py writes it. */
 export interface Step {
-  readonly in: number;
   readonly out: number;
   readonly size: number;
   readonly stride: number;
@@ -36,7 +35,7 @@ interface Layers {
   readonly side: number;
 }
 
-function runStep(step: Step, { values, side }: Layers): Layers {
+function runStep(step: Step, { values, channels, side }: Layers): Layers {
   const { size, stride, each } = step;
   const weights = int8s(step.weights);
   const scale = floats(step.scale);
@@ -46,7 +45,7 @@ function runStep(step: Step, { values, side }: Layers): Layers {
   const area = side * side;
   const outArea = outSide * outSide;
   const out = new Float32Array(step.out * outArea);
-  const inputs = each ? 1 : step.in;
+  const inputs = each ? 1 : channels;
   let w = 0;
   for (let o = 0; o < step.out; o++) {
     const to = o * outArea;

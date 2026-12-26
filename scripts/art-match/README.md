@@ -61,6 +61,6 @@ kind of art, never by name.
 
 In the story maker, "Match a book you love" reads the look of a photo on the family's own device
 (`src/artStyles/photo/`). `photo-match/train.py` teaches it from the style samples and painted books
-and writes `src/artStyles/photo/model.json`; its first lines say how to run it. Run it again after
+and writes `library.json` there; its first lines say how to run it. Run it again after
 adding either, or new ones are never found. `photo-match/materials.json` says what each style is made
-with, for the first guess at a new look: add new styles there too.
+with, for the first guess at a new look (`none` when nothing fits): add new styles there too.

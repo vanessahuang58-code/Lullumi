@@ -17,11 +17,11 @@ export function middleSquare({ data, width, height }: Pixels, side: number): Flo
   /** For each new pixel, the old ones it covers and how much of each. */
   const covers = Array.from({ length: side }, (_, i) => {
     const start = i * step;
-    const end = Math.max(start + step, start + 1e-6);
+    const end = start + step;
     const parts: [at: number, share: number][] = [];
     for (let at = Math.floor(start); at < Math.min(edge, Math.ceil(end)); at++) {
       const share = Math.min(end, at + 1) - Math.max(start, at);
-      if (share > 1e-9) parts.push([at, share / (end - start)]);
+      parts.push([at, share / step]);
     }
     return parts;
   });

@@ -1,8 +1,9 @@
 """Teaches the app to read an art style from a photo (src/artStyles/photo/).
 
-It writes src/artStyles/photo/model.json: a small picture network (the first five stages of
-EfficientNet-Lite0, Apache 2.0, from timm's GitHub releases), a table that turns what the network
-sees into a "look", and the look of every style sample and painted book. The app reads a photo
+It writes two files in src/artStyles/photo/. network.json is a small picture network (the first
+five stages of EfficientNet-Lite0, Apache 2.0, from timm's GitHub releases); it stays the same from
+run to run. library.json has a table that turns what the network sees into a "look", and the look of
+every style sample and painted book. The app reads a photo
 with it on the family's own device.
 
 Pages of one book share a look, so the table learns from them what a style is and which parts of
@@ -36,7 +37,7 @@ from sklearn.discriminant_analysis import LinearDiscriminantAnalysis
 from sklearn.linear_model import LogisticRegression
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '../../..'))
-OUT = f'{ROOT}/src/artStyles/photo/model.json'
+OUT = f'{ROOT}/src/artStyles/photo'
 SIDE = 224
 LOOK = 64
 STAGES = (0, 1, 2, 4)  # the blocks whose output is summed up
@@ -79,7 +80,7 @@ def square(path):
 
 
 def pixels(im):
-    # BOX averages the area under each new pixel, as shrink() in the app does.
+    # BOX averages the area under each new pixel, as middleSquare() in the app does.
     small = np.asarray(im.resize((SIDE, SIDE), Image.BOX)).astype('f4') / 255
     return torch.from_numpy(((small - MEAN) / STD).astype('f4')).permute(2, 0, 1)
 
@@ -133,6 +134,11 @@ def pictures():
     return items
 
 
+def standard(x):
+    mean, spread = x.mean(0), x.std(0) + 1e-4
+    return (x - mean) / spread, mean, spread
+
+
 unit = lambda a: a / np.linalg.norm(a, axis=-1, keepdims=True)
 
 
@@ -140,10 +146,9 @@ def learn(seen, names):
     """The table from summaries to looks: (weights, offset). `seen` is pictures x views x numbers."""
     x = seen.reshape(-1, seen.shape[-1])
     y = np.repeat(names, seen.shape[1])
-    mean, spread = x.mean(0), x.std(0) + 1e-4
-    pca = PCA(200, svd_solver='randomized', random_state=0).fit((x - mean) / spread)
-    lda = LinearDiscriminantAnalysis(solver='eigen', shrinkage=0.2, n_components=LOOK)
-    lda.fit(pca.transform((x - mean) / spread), y)
+    scaled, mean, spread = standard(x)
+    pca = PCA(200, svd_solver='randomized', random_state=0).fit(scaled)
+    lda = LinearDiscriminantAnalysis(solver='eigen', shrinkage=0.2).fit(pca.transform(scaled), y)
     turn = pca.components_.T @ lda.scalings_[:, :LOOK]
     table = turn / spread[:, None]
     return table, -(mean @ table) - pca.mean_ @ turn
@@ -184,7 +189,6 @@ def convolution(conv, norm):
     offset = (norm.bias - norm.running_mean * gain).detach().numpy()
     scale = np.abs(w).reshape(len(w), -1).max(1) / 127 + 1e-12
     return {
-        'in': conv.in_channels,
         'out': conv.out_channels,
         'size': conv.kernel_size[0],
         'stride': conv.stride[0],
@@ -217,9 +221,25 @@ def layers(net):
     return steps
 
 
+def refuse_to_forget(items):
+    """Stops when this checkout lacks pictures the library was made from: those would be lost."""
+    now = json.load(open(f'{OUT}/library.json'))
+    here = {name for _, name, _ in items}
+    if lost := [x['name'] for x in now['styles'] + now['books'] if x['name'] not in here]:
+        sys.exit(f'No pictures here of {len(lost)} the app knows, such as {lost[0]}: merge main first')
+
+
+def write(name, values):
+    with open(f'{OUT}/{name}.json', 'w') as f:
+        json.dump(values, f, separators=(',', ':'))
+        f.write('\n')
+
+
 def main():
     weights = sys.argv[1]
     items = pictures()
+    if '--check' not in sys.argv:
+        refuse_to_forget(items)
     jobs = [(weights, [(i, items[i][2]) for i in range(k, len(items), 16)]) for k in range(16)]
     seen = [None] * len(items)
     with ProcessPoolExecutor() as pool:
@@ -242,20 +262,23 @@ def main():
     # What each style is made with, from materials.json: a first guess for a new look.
     materials = json.load(open(os.path.join(os.path.dirname(__file__), 'materials.json')))
     made_with = {str(n): m for m, numbers in materials.items() for n in numbers}
-    known = np.array([k == 'style' and n in made_with for k, n in zip(kinds, names)])
+    if missing := set(names[kinds == 'style']) - set(made_with):
+        sys.exit(f'Say what these styles are made with in materials.json: {sorted(missing, key=int)}')
+    known = np.array([k == 'style' and made_with[n] != 'none' for k, n in zip(kinds, names)])
     x = seen[known].reshape(-1, seen.shape[-1])
     y = np.repeat([made_with[n] for n in names[known]], seen.shape[1])
-    mean, spread = x.mean(0), x.std(0) + 1e-4
-    guess = LogisticRegression(C=0.01, max_iter=500, class_weight='balanced').fit((x - mean) / spread, y)
+    scaled, mean, spread = standard(x)
+    guess = LogisticRegression(C=0.01, max_iter=500, class_weight='balanced').fit(scaled, y)
     guess_table = (guess.coef_ / spread).T
 
-    net = network(weights)
-    model = {
+    write('network', {
         'side': SIDE,
         'mean': MEAN.tolist(),
         'std': STD.tolist(),
-        'steps': layers(net),
-        'look': {'size': LOOK, 'table': pack(table, '<f4'), 'offset': pack(offset, '<f4')},
+        'steps': layers(network(weights)),
+    })
+    write('library', {
+        'look': {'table': pack(table, '<f4'), 'offset': pack(offset, '<f4')},
         'materials': {
             'names': guess.classes_.tolist(),
             'table': pack(guess_table, '<f4'),
@@ -263,12 +286,8 @@ def main():
         },
         'styles': library['style'],
         'books': library['book'],
-    }
-    os.makedirs(os.path.dirname(OUT), exist_ok=True)
-    with open(OUT, 'w') as f:
-        json.dump(model, f, separators=(',', ':'))
-        f.write('\n')
-    print(f'{OUT}: {os.path.getsize(OUT) / 1e6:.2f} MB, {len(library["style"])} styles, {len(library["book"])} books')
+    })
+    print(f'{len(library["style"])} styles, {len(library["book"])} books')
 
 
 if __name__ == '__main__':

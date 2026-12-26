@@ -16,7 +16,7 @@ import { Image, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { brand } from '@/theme/palette';
 
 import type { ArtStyle } from './catalog';
-import type { NewLook } from './photo/newLook';
+import type { Look, NewLook } from './photo/newLook';
 import { PhotoMatch } from './photo/PhotoMatch';
 import type { Ranked } from './recommend';
 import { stylePicture } from './samples';
@@ -27,12 +27,9 @@ interface Props {
   readonly top: readonly Ranked<ArtStyle>[];
   /** Every other style that may be used for it, best first. */
   readonly more: readonly Ranked<ArtStyle>[];
-  /** The picked style's number; nothing picked means the best fit. */
-  readonly picked: number | undefined;
-  readonly onPick: (number: number | undefined) => void;
-  /** A look made from a photo, used instead of a style. */
-  readonly newLook: NewLook | undefined;
-  readonly onNewLook: (look: NewLook | undefined) => void;
+  /** Nothing picked means the best fit. */
+  readonly picked: Look | undefined;
+  readonly onPick: (look: Look | undefined) => void;
 }
 
 /** Families spell colours both ways; search treats them the same. */
@@ -49,7 +46,7 @@ const aboutLooks =
  * "Pick a look": the styles that fit the story best in one row, with every other one a tap
  * away, so nobody scrolls through the whole catalog.
  */
-export function StylePicker({ top, more, picked, onPick, newLook, onNewLook }: Props) {
+export function StylePicker({ top, more, picked, onPick }: Props) {
   const [showMore, setShowMore] = useState(false);
   const [search, setSearch] = useState('');
   // A pick from "See more" stays in sight in the row, so it is never chosen but hidden.
@@ -91,14 +88,12 @@ export function StylePicker({ top, more, picked, onPick, newLook, onNewLook }: P
         accessibilityLabelledBy="story-look"
         testID="style-picks"
       >
-        {newLook ? <NewLookCard look={newLook} onDrop={() => onNewLook(undefined)} /> : null}
+        {typeof picked === 'object' ? (
+          <NewLookCard look={picked} onDrop={() => onPick(undefined)} />
+        ) : null}
         {row.map((r, i) => card(r, i < top.length ? i : undefined))}
       </ScrollView>
-      <PhotoMatch
-        styles={[...top, ...more].map((r) => r.style)}
-        onPick={onPick}
-        onNewLook={onNewLook}
-      />
+      <PhotoMatch styles={[...top, ...more].map((r) => r.style)} onPick={onPick} />
       {more.length ? (
         showMore ? (
           <Stack gap="3" testID="more-styles">
