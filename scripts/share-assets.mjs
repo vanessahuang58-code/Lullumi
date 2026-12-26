@@ -28,30 +28,43 @@ const addresses = (site) => new RegExp(`${site}/((?:${shared.join('|')})[^"'\`\\
 
 const same = (a, b) => existsSync(a) && existsSync(b) && readFileSync(a).equals(readFileSync(b));
 
-/** Live files the previews use that this publish took off the live site. */
-const gone = new Set();
+/** The files that `file` names on the live site but that aren't there. */
+function missing(file) {
+  return [...readFileSync(file, 'utf8').matchAll(addresses(base))]
+    .map(([, path]) => decodeURI(path))
+    .filter((asset) => !existsSync(asset));
+}
+
+const code = /\.(js|html|css)$/;
 
 for (const preview of previews) {
   const dropped = new Set();
-  for (const file of files(preview, /\.(js|html|css)$/)) {
-    const before = readFileSync(file, 'utf8');
-    for (const [, path] of before.matchAll(addresses(base))) {
-      const asset = decodeURI(path);
-      if (!existsSync(asset)) gone.add(asset);
+  // Pointing a script at live files can make it the same as its live copy, so
+  // go round until nothing changes, and only then delete.
+  let changed = true;
+  while (changed) {
+    changed = false;
+    for (const file of files(preview, code)) {
+      const before = readFileSync(file, 'utf8');
+      const after = before.replace(addresses(`${base}/${preview}`), (address, path) => {
+        const asset = decodeURI(path);
+        if (!dropped.has(asset) && !same(join(preview, asset), asset)) return address;
+        dropped.add(asset);
+        return `${base}/${path}`;
+      });
+      if (after === before) continue;
+      writeFileSync(file, after);
+      changed = true;
     }
-    const after = before.replace(addresses(`${base}/${preview}`), (address, path) => {
-      const asset = decodeURI(path);
-      if (!dropped.has(asset) && !same(join(preview, asset), asset)) return address;
-      dropped.add(asset);
-      return `${base}/${path}`;
-    });
-    if (after !== before) writeFileSync(file, after);
   }
   for (const asset of dropped) rmSync(join(preview, asset));
   console.log(`${preview}: shares ${dropped.size} files with the live site`);
 }
 
-// Kept until no preview uses them: the next publish of the live site drops them again.
+// Bring back live files that previews use and this publish took off the live
+// site, then the files those use in turn. The next publish of the live site
+// drops them again once no preview needs them.
+let gone = new Set(previews.flatMap((preview) => files(preview, code).flatMap(missing)));
 if (gone.size > 0) {
   const committed = new Set(
     execFileSync('git', ['ls-tree', '-r', '-z', '--name-only', 'HEAD', ...shared], {
@@ -59,11 +72,15 @@ if (gone.size > 0) {
       maxBuffer: 2 ** 28,
     }).split('\0'),
   );
-  const restored = [...gone].filter((asset) => committed.has(asset));
-  if (restored.length > 0) {
+  let kept = 0;
+  while (gone.size > 0) {
+    const restored = [...gone].filter((asset) => committed.has(asset));
+    if (restored.length === 0) break;
     execFileSync('git', ['checkout', 'HEAD', '--pathspec-from-file=-', '--pathspec-file-nul'], {
       input: restored.map((asset) => `:(literal)${asset}`).join('\0'),
     });
-    console.log(`Kept ${restored.length} older files that previews still use`);
+    kept += restored.length;
+    gone = new Set(restored.filter((asset) => code.test(asset)).flatMap(missing));
   }
+  if (kept > 0) console.log(`Kept ${kept} older files that previews still use`);
 }
