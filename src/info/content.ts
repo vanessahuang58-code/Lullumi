@@ -81,6 +81,13 @@ export const promises = [
   },
 ] as const;
 
+/** Why the founder started Lullumi, a paragraph at a time. */
+export const ourStory = [
+  'I started Lullumi because I saw kids watching more TV and spending less time learning and thinking for themselves. I wanted to build a fun world where games, stories and learning live together, and where children grow up around beautiful art.',
+  'Paper books can feel like a thing of the past. We want to bring that magic back.',
+  'Most of all, I love the idea of children creating their own stories, living out their dreams, and learning along the way.',
+] as const;
+
 export const mission = {
   promise: 'We help every child fall in love with reading, by making them the hero of the story.',
   beliefs: [

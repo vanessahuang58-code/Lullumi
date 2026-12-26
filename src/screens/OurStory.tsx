@@ -1,7 +1,7 @@
 import { Heading, Inline, Stack, Text } from '@reactive/silk-native';
 import { StyleSheet } from 'react-native';
 
-import { mission } from '@/info/content';
+import { mission, ourStory } from '@/info/content';
 import { GlowHeading } from '@/ui/GlowHeading';
 import { InfoPage } from '@/ui/InfoPage';
 
@@ -9,6 +9,11 @@ import { InfoPage } from '@/ui/InfoPage';
 export function OurStory() {
   return (
     <InfoPage title="Our story">
+      {ourStory.map((paragraph) => (
+        <Text key={paragraph} role="body">
+          {paragraph}
+        </Text>
+      ))}
       <GlowHeading level="2" size="md">
         {mission.promise}
       </GlowHeading>
