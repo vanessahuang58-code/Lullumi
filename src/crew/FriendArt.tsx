@@ -70,25 +70,27 @@ export function FriendArt({
     >
       {/* A softly glowing halo placemat under their feet; it stays put when they hop. */}
       {mat && <HaloMat />}
-      {/* A new key remounts the picture, which plays the move again. */}
-      <Animated.View
-        key={taps}
-        style={[
-          styles.origin,
-          !reduced && moves[taps ? move : firstMove],
-          !reduced && { animationDelay: `${taps ? 0 : delay}s` },
-        ]}
-      >
-        <Image
-          source={crewPictures[friend.id]}
-          style={styles.picture}
-          contentFit="contain"
-          contentPosition="bottom"
-          accessible={false}
-        />
-      </Animated.View>
-      {/* Light from the placemat spills over their feet. */}
-      {mat && <View style={styles.matSpill} pointerEvents="none" />}
+      <View>
+        {/* A soft shadow on the ground under their feet; it stays put when they hop. */}
+        <View style={styles.ground} pointerEvents="none" />
+        {/* A new key remounts the picture, which plays the move again. */}
+        <Animated.View
+          key={taps}
+          style={[
+            styles.origin,
+            !reduced && moves[taps ? move : firstMove],
+            !reduced && { animationDelay: `${taps ? 0 : delay}s` },
+          ]}
+        >
+          <Image
+            source={crewPictures[friend.id]}
+            style={styles.picture}
+            contentFit="contain"
+            contentPosition="bottom"
+            accessible={false}
+          />
+        </Animated.View>
+      </View>
       {mat && <View style={styles.matRoom} />}
       {taps > 0 && (
         <Animated.View
@@ -121,12 +123,23 @@ const styles = StyleSheet.create({
   origin: {
     transformOrigin: '50% 100%',
     // The friend is cut out along their own outline, so the shadow follows it too.
-    filter: 'drop-shadow(0 6px 6px rgba(10, 6, 30, 0.35))',
+    filter: 'drop-shadow(0 8px 10px rgba(10, 6, 30, 0.4))',
+  },
+  // The shadow they cast on the ground (Vanessa, 12-26: "give it a shadow even
+  // to look more realistic"): a dark oval centred on the line their feet stand on.
+  ground: {
+    position: 'absolute',
+    bottom: '-3.75%',
+    left: '18%',
+    right: '18%',
+    aspectRatio: 6,
+    borderRadius: '50%',
+    backgroundColor: 'rgba(10, 6, 30, 0.5)',
+    filter: 'blur(7px)',
   },
   picture: { width: '100%', aspectRatio: 3 / 4 },
   // The placemat is an oval of light: a soft haze, a glassy disc with a bright
-  // rim, a glowing middle, and a little light over the feet so the poster's flat
-  // cut under them doesn't show.
+  // rim and a glowing middle.
   mat: {
     position: 'absolute',
     bottom: 0,
@@ -168,16 +181,6 @@ const styles = StyleSheet.create({
   },
   // Room under the picture so the placemat sits round their feet.
   matRoom: { width: '100%', aspectRatio: 10 },
-  matSpill: {
-    position: 'absolute',
-    bottom: '7%',
-    left: '18%',
-    right: '18%',
-    aspectRatio: 7,
-    borderRadius: 999,
-    backgroundColor: 'rgba(210, 246, 255, 0.45)',
-    filter: 'blur(6px)',
-  },
   bubble: {
     position: 'absolute',
     top: -10,
