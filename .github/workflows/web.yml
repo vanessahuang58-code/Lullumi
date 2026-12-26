@@ -11,6 +11,8 @@ on:
 permissions:
   contents: write
   pull-requests: write
+  # The pass that scripts/upload-pages.mjs shows Cloudflare.
+  id-token: write
 
 concurrency:
   group: pages-deploy
@@ -42,8 +44,6 @@ jobs:
       - run: yarn install --immutable
       # The site loads painted pages from there, so they go first.
       - run: node scripts/upload-pages.mjs
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       - run: yarn export:web
         env:
           EXPO_BASE_URL: /${{ github.event.repository.name }}
@@ -81,8 +81,6 @@ jobs:
       # The preview loads painted pages from there, so they go first.
       - run: node scripts/upload-pages.mjs
         if: github.event.action != 'closed'
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       - run: yarn export:web
         if: github.event.action != 'closed'
         env:
