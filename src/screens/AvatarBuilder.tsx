@@ -716,12 +716,11 @@ function KidChoices({
           title="Add a Little Magic"
           options={own.map((a) => {
             const accessory = all[a]!;
-            const { name, sheet, back } = accessory;
+            const { name, place, sheet, back } = accessory;
             const wearing = { ...look, accessories: [a] };
             if (sheet === 'hair') return kidOption(name, wearing, 'all', closeUp.magic[kid]);
             // Worn on the back, so only the kid shows what it is.
-            if (sheet === 'piece' && back)
-              return kidOption(name, wearing, 'all', closeUp.back[kid]);
+            if (place === 'bag' && back) return kidOption(name, wearing, 'all', closeUp.back[kid]);
             return accessoryOption(accessory, kid);
           })}
           picked={-1}

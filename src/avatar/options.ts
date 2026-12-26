@@ -258,24 +258,27 @@ export function shoesWith(kid: Kid, outfit: number): number {
 export type Place = 'head' | 'face' | 'ears' | 'neck' | 'bag';
 
 /**
- * Accessories. `worn` ones are drawn around the kid's own head, front and
- * sometimes back, and the bag around the hand that holds it; `hair` ones are
- * magic in the hairstyle itself, with their own layers for each; `piece` ones
- * are pictures cut to fit each kid (pieces.ts); `painted` and
- * `drawn` ones are single pictures from the painted and the extras sheet.
+ * Accessories. `worn` ones are drawn around the kid's own head, `held` ones are
+ * painted bags hanging from the hand, `piece` ones are paintings cut to fit each
+ * kid (pieces.ts), and `hair` ones are magic in the hairstyle itself, with their
+ * own layers for each.
  */
 export interface Accessory {
   readonly name: string;
   readonly place: Place;
-  readonly sheet: 'worn' | 'held' | 'hair' | 'piece' | 'painted' | 'drawn';
-  /** The frame's name in a worn sheet, or its number in the others. */
-  readonly frame: string | number;
+  readonly sheet: 'worn' | 'held' | 'hair' | 'piece';
+  /** Its name in the worn sheet, among the pieces or among the bags. */
+  readonly frame: string;
   /** The only kid it is made for. */
   readonly only?: Kid;
-  /** The frame behind the head, or a piece's picture behind the whole kid. */
+  /** The part of it behind the whole kid. */
   readonly back?: string;
+  /** Whether that part stands apart from the front, so its own picture leaves it out. */
+  readonly apart?: true;
   /** Whether it goes over the clothes and under the chin. */
   readonly under?: true;
+  /** Whether it holds on to hair, so a kid with none wears it on a soft band. */
+  readonly clip?: true;
   /** Whether hair tucks under it. */
   readonly hat?: true;
   /** Whether it stands so high that the stage needs room above it. */
@@ -284,40 +287,68 @@ export interface Accessory {
 export const accessories = [
   { name: 'Fire hair', place: 'head', sheet: 'hair', frame: 'fire' },
   { name: 'Electric hair', place: 'head', sheet: 'hair', frame: 'electric' },
-  { name: 'Star cap', place: 'head', sheet: 'worn', frame: 'cap', hat: true },
-  { name: 'Star beanie', place: 'head', sheet: 'worn', frame: 'beanie', hat: true, tall: true },
-  { name: 'Princess crown', place: 'head', sheet: 'worn', frame: 'crown', tall: true },
-  { name: 'Sparkly tiara', place: 'head', sheet: 'worn', frame: 'tiara' },
-  { name: 'Flower crown', place: 'head', sheet: 'worn', frame: 'wreath' },
-  { name: 'Bunny ears', place: 'head', sheet: 'worn', frame: 'bunny', tall: true },
-  { name: 'Kitty ears', place: 'head', sheet: 'worn', frame: 'kitty' },
+  { name: 'Star cap', place: 'head', sheet: 'piece', frame: 'cap', hat: true },
+  { name: 'Star beanie', place: 'head', sheet: 'piece', frame: 'beanie', hat: true, tall: true },
+  {
+    name: 'Head scarf',
+    place: 'head',
+    sheet: 'piece',
+    frame: 'scarf',
+    back: 'scarfBehind',
+    apart: true,
+    hat: true,
+  },
+  { name: 'Princess crown', place: 'head', sheet: 'piece', frame: 'crown', tall: true },
+  { name: 'Royal crown', place: 'head', sheet: 'piece', frame: 'royal', tall: true },
+  { name: 'Sparkly tiara', place: 'head', sheet: 'piece', frame: 'tiara' },
+  { name: 'Flower crown', place: 'head', sheet: 'piece', frame: 'wreath' },
+  { name: 'Bunny ears', place: 'head', sheet: 'piece', frame: 'bunny', tall: true },
+  { name: 'Kitty ears', place: 'head', sheet: 'piece', frame: 'kitty' },
   {
     name: 'Headphones',
     place: 'head',
-    sheet: 'worn',
+    sheet: 'piece',
     frame: 'headphones',
-    back: 'headphonesBack',
+    back: 'headphonesBehind',
+    apart: true,
   },
-  { name: 'Straw hat', place: 'head', sheet: 'worn', frame: 'straw', hat: true },
-  { name: 'Sun hat', place: 'head', sheet: 'worn', frame: 'sun', hat: true },
-  { name: 'Midnight hat', place: 'head', sheet: 'worn', frame: 'midnight', hat: true },
-  { name: 'Top hat', place: 'head', sheet: 'worn', frame: 'topHat', hat: true, tall: true },
-  { name: 'Rose headband', place: 'head', sheet: 'worn', frame: 'roseband' },
-  { name: 'Pink flowers', place: 'head', sheet: 'worn', frame: 'blossoms' },
-  { name: 'Star clip', place: 'head', sheet: 'painted', frame: 0 },
-  { name: 'Bow', place: 'head', sheet: 'painted', frame: 1 },
-  { name: 'Heart clip', place: 'head', sheet: 'drawn', frame: 2 },
-  { name: 'Butterfly clip', place: 'head', sheet: 'drawn', frame: 3 },
+  {
+    name: 'Straw hat',
+    place: 'head',
+    sheet: 'piece',
+    frame: 'straw',
+    back: 'strawBehind',
+    hat: true,
+  },
+  { name: 'Sun hat', place: 'head', sheet: 'piece', frame: 'sun', back: 'sunBehind', hat: true },
+  {
+    name: 'Midnight hat',
+    place: 'head',
+    sheet: 'piece',
+    frame: 'midnight',
+    back: 'midnightBehind',
+    hat: true,
+  },
+  { name: 'Top hat', place: 'head', sheet: 'piece', frame: 'topHat', hat: true, tall: true },
+  { name: 'Rose headband', place: 'head', sheet: 'piece', frame: 'roseband' },
+  { name: 'White headband', place: 'head', sheet: 'piece', frame: 'knot' },
+  { name: 'Black velvet bow', place: 'head', sheet: 'piece', frame: 'velvet', tall: true },
+  { name: 'Hibiscus', place: 'head', sheet: 'piece', frame: 'hibiscus', clip: true },
+  { name: 'Star clip', place: 'head', sheet: 'piece', frame: 'star', clip: true },
+  { name: 'Bow', place: 'head', sheet: 'piece', frame: 'bow', clip: true },
+  { name: 'Heart clip', place: 'head', sheet: 'piece', frame: 'heart', clip: true },
+  { name: 'Butterfly clip', place: 'head', sheet: 'piece', frame: 'butterfly', clip: true },
   { name: 'Glasses', place: 'face', sheet: 'worn', frame: 'glasses' },
   { name: 'Heart sunglasses', place: 'face', sheet: 'worn', frame: 'heartShades' },
   { name: 'Round sunglasses', place: 'face', sheet: 'worn', frame: 'shades' },
   { name: 'Star earrings', place: 'ears', sheet: 'worn', frame: 'starEarring' },
   { name: 'Hoop earrings', place: 'ears', sheet: 'worn', frame: 'hoop' },
   { name: 'Diamond chain', place: 'neck', sheet: 'piece', frame: 'chain', only: 'boy' },
-  { name: 'Star necklace', place: 'neck', sheet: 'drawn', frame: 5 },
-  { name: 'Bow tie', place: 'neck', sheet: 'drawn', frame: 6 },
+  { name: 'Star necklace', place: 'neck', sheet: 'piece', frame: 'starNecklace' },
+  { name: 'Bow tie', place: 'neck', sheet: 'piece', frame: 'bowtie' },
   { name: 'Cozy scarf', place: 'neck', sheet: 'worn', frame: 'scarf', under: true },
-  { name: 'Little purse', place: 'bag', sheet: 'held', frame: 'bag' },
+  { name: 'Black handbag', place: 'bag', sheet: 'held', frame: 'handbag' },
+  { name: 'Little purse', place: 'bag', sheet: 'held', frame: 'purse' },
   {
     name: 'Backpack',
     place: 'bag',

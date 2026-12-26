@@ -1,6 +1,68 @@
 import boyBackpack from '@/assets/avatar/pieces/boy-backpack.webp';
 import boyBackpackBehind from '@/assets/avatar/pieces/boy-backpackBehind.webp';
+import boyBeanie from '@/assets/avatar/pieces/boy-beanie.webp';
+import boyBow from '@/assets/avatar/pieces/boy-bow.webp';
+import boyBowtie from '@/assets/avatar/pieces/boy-bowtie.webp';
+import boyBunny from '@/assets/avatar/pieces/boy-bunny.webp';
+import boyButterfly from '@/assets/avatar/pieces/boy-butterfly.webp';
+import boyCap from '@/assets/avatar/pieces/boy-cap.webp';
 import boyChain from '@/assets/avatar/pieces/boy-chain.webp';
+import boyCrown from '@/assets/avatar/pieces/boy-crown.webp';
+import boyHeadphones from '@/assets/avatar/pieces/boy-headphones.webp';
+import boyHeadphonesBehind from '@/assets/avatar/pieces/boy-headphonesBehind.webp';
+import boyHeart from '@/assets/avatar/pieces/boy-heart.webp';
+import boyHibiscus from '@/assets/avatar/pieces/boy-hibiscus.webp';
+import boyKitty from '@/assets/avatar/pieces/boy-kitty.webp';
+import boyKnot from '@/assets/avatar/pieces/boy-knot.webp';
+import boyMidnight from '@/assets/avatar/pieces/boy-midnight.webp';
+import boyMidnightBehind from '@/assets/avatar/pieces/boy-midnightBehind.webp';
+import boyRoseband from '@/assets/avatar/pieces/boy-roseband.webp';
+import boyRoyal from '@/assets/avatar/pieces/boy-royal.webp';
+import boyScarf from '@/assets/avatar/pieces/boy-scarf.webp';
+import boyScarfBehind from '@/assets/avatar/pieces/boy-scarfBehind.webp';
+import boySlim from '@/assets/avatar/pieces/boy-slim.webp';
+import boyStar from '@/assets/avatar/pieces/boy-star.webp';
+import boyStarNecklace from '@/assets/avatar/pieces/boy-starNecklace.webp';
+import boyStraw from '@/assets/avatar/pieces/boy-straw.webp';
+import boyStrawBehind from '@/assets/avatar/pieces/boy-strawBehind.webp';
+import boySun from '@/assets/avatar/pieces/boy-sun.webp';
+import boySunBehind from '@/assets/avatar/pieces/boy-sunBehind.webp';
+import boyTiara from '@/assets/avatar/pieces/boy-tiara.webp';
+import boyTopHat from '@/assets/avatar/pieces/boy-topHat.webp';
+import boyVelvet from '@/assets/avatar/pieces/boy-velvet.webp';
+import boyWreath from '@/assets/avatar/pieces/boy-wreath.webp';
+import girlBeanie from '@/assets/avatar/pieces/girl-beanie.webp';
+import girlBow from '@/assets/avatar/pieces/girl-bow.webp';
+import girlBowtie from '@/assets/avatar/pieces/girl-bowtie.webp';
+import girlBunny from '@/assets/avatar/pieces/girl-bunny.webp';
+import girlButterfly from '@/assets/avatar/pieces/girl-butterfly.webp';
+import girlCap from '@/assets/avatar/pieces/girl-cap.webp';
+import girlCrown from '@/assets/avatar/pieces/girl-crown.webp';
+import girlHeadphones from '@/assets/avatar/pieces/girl-headphones.webp';
+import girlHeadphonesBehind from '@/assets/avatar/pieces/girl-headphonesBehind.webp';
+import girlHeart from '@/assets/avatar/pieces/girl-heart.webp';
+import girlHibiscus from '@/assets/avatar/pieces/girl-hibiscus.webp';
+import girlKitty from '@/assets/avatar/pieces/girl-kitty.webp';
+import girlKnot from '@/assets/avatar/pieces/girl-knot.webp';
+import girlMidnight from '@/assets/avatar/pieces/girl-midnight.webp';
+import girlMidnightBehind from '@/assets/avatar/pieces/girl-midnightBehind.webp';
+import girlRoseband from '@/assets/avatar/pieces/girl-roseband.webp';
+import girlRoyal from '@/assets/avatar/pieces/girl-royal.webp';
+import girlScarf from '@/assets/avatar/pieces/girl-scarf.webp';
+import girlScarfBehind from '@/assets/avatar/pieces/girl-scarfBehind.webp';
+import girlSlim from '@/assets/avatar/pieces/girl-slim.webp';
+import girlStar from '@/assets/avatar/pieces/girl-star.webp';
+import girlStarNecklace from '@/assets/avatar/pieces/girl-starNecklace.webp';
+import girlStraw from '@/assets/avatar/pieces/girl-straw.webp';
+import girlStrawBehind from '@/assets/avatar/pieces/girl-strawBehind.webp';
+import girlSun from '@/assets/avatar/pieces/girl-sun.webp';
+import girlSunBehind from '@/assets/avatar/pieces/girl-sunBehind.webp';
+import girlTiara from '@/assets/avatar/pieces/girl-tiara.webp';
+import girlTopHat from '@/assets/avatar/pieces/girl-topHat.webp';
+import girlVelvet from '@/assets/avatar/pieces/girl-velvet.webp';
+import girlWreath from '@/assets/avatar/pieces/girl-wreath.webp';
+import handbag from '@/assets/avatar/pieces/handbag.webp';
+import purse from '@/assets/avatar/pieces/purse.webp';
 
 import type { Kid } from './options';
 import piecesJson from './pieces.json';
@@ -16,19 +78,68 @@ export interface Piece {
    * in this order, after the plain one.
    */
   readonly under?: readonly string[];
+  /** How much higher it sits on hair that stands up, by hairstyle. */
+  readonly lift?: Readonly<Record<string, number>>;
 }
 
 /** Each kid's own picture of a painted accessory, by the accessory's frame. */
-export const pieces: Readonly<Record<string, Readonly<Partial<Record<Kid, Piece>>>>> = {
-  backpack: {
-    boy: {
-      source: boyBackpack,
-      box: piecesJson.backpack.boy as unknown as Box,
-      under: piecesJson.backpack.under,
-    },
-  },
-  backpackBehind: {
-    boy: { source: boyBackpackBehind, box: piecesJson.backpackBehind.boy as unknown as Box },
-  },
-  chain: { boy: { source: boyChain, box: piecesJson.chain.boy as unknown as Box } },
+const sources = {
+  backpack: { boy: boyBackpack },
+  backpackBehind: { boy: boyBackpackBehind },
+  beanie: { girl: girlBeanie, boy: boyBeanie },
+  bow: { girl: girlBow, boy: boyBow },
+  bowtie: { girl: girlBowtie, boy: boyBowtie },
+  bunny: { girl: girlBunny, boy: boyBunny },
+  butterfly: { girl: girlButterfly, boy: boyButterfly },
+  cap: { girl: girlCap, boy: boyCap },
+  chain: { boy: boyChain },
+  crown: { girl: girlCrown, boy: boyCrown },
+  headphones: { girl: girlHeadphones, boy: boyHeadphones },
+  headphonesBehind: { girl: girlHeadphonesBehind, boy: boyHeadphonesBehind },
+  heart: { girl: girlHeart, boy: boyHeart },
+  hibiscus: { girl: girlHibiscus, boy: boyHibiscus },
+  kitty: { girl: girlKitty, boy: boyKitty },
+  knot: { girl: girlKnot, boy: boyKnot },
+  midnight: { girl: girlMidnight, boy: boyMidnight },
+  midnightBehind: { girl: girlMidnightBehind, boy: boyMidnightBehind },
+  roseband: { girl: girlRoseband, boy: boyRoseband },
+  royal: { girl: girlRoyal, boy: boyRoyal },
+  scarf: { girl: girlScarf, boy: boyScarf },
+  scarfBehind: { girl: girlScarfBehind, boy: boyScarfBehind },
+  slim: { girl: girlSlim, boy: boySlim },
+  star: { girl: girlStar, boy: boyStar },
+  starNecklace: { girl: girlStarNecklace, boy: boyStarNecklace },
+  straw: { girl: girlStraw, boy: boyStraw },
+  strawBehind: { girl: girlStrawBehind, boy: boyStrawBehind },
+  sun: { girl: girlSun, boy: boySun },
+  sunBehind: { girl: girlSunBehind, boy: boySunBehind },
+  tiara: { girl: girlTiara, boy: boyTiara },
+  topHat: { girl: girlTopHat, boy: boyTopHat },
+  velvet: { girl: girlVelvet, boy: boyVelvet },
+  wreath: { girl: girlWreath, boy: boyWreath },
+} as const satisfies Readonly<Record<string, Readonly<Partial<Record<Kid, number>>>>>;
+export type PieceName = keyof typeof sources;
+
+interface Fit extends Readonly<Partial<Record<Kid, Box>>> {
+  readonly under?: readonly string[];
+  readonly lift?: Readonly<Partial<Record<Kid, Readonly<Record<string, number>>>>>;
+}
+const { bags: bagBoxes, ...fits } = piecesJson;
+
+export function pieceFor(name: string, kid: Kid): Piece | undefined {
+  const source = (sources as Readonly<Record<string, Readonly<Partial<Record<Kid, number>>>>>)[
+    name
+  ]?.[kid];
+  const {
+    [kid]: box,
+    under,
+    lift,
+  } = (fits as unknown as Readonly<Record<string, Fit>>)[name] ?? {};
+  return source && box ? { source, box, under, lift: lift?.[kid] } : undefined;
+}
+
+/** Painted bags held by the handle, measured in half-fists from the middle of the fist. */
+export const bags: Readonly<Record<string, Piece>> = {
+  handbag: { source: handbag, box: bagBoxes.handbag as unknown as Box },
+  purse: { source: purse, box: bagBoxes.purse as unknown as Box },
 };

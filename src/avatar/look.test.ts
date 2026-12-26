@@ -25,7 +25,7 @@ import {
   shoesFor,
   thingsFor,
 } from './options';
-import { pieces } from './pieces';
+import { bags, pieceFor } from './pieces';
 
 const named = (name: string) => accessories.findIndex((a) => a.name === name);
 const outfitOf = (kid: 'girl' | 'boy', name: string) =>
@@ -118,6 +118,17 @@ describe('kid layers', () => {
       expect(kidSheets[kid].hairUnderHat).toHaveLength(kidLayers[kid].hair.length);
       expect(kidSheets[kid].outfits).toHaveLength(kidLayers[kid].outfits.length);
     }
+  });
+});
+
+describe('accessories saved under an old name', () => {
+  it('come back as what they are now', () => {
+    const { accessories: worn } = lookFromSaved({
+      kid: 'girl',
+      outfit: kidLayers.girl.outfits[0]!.name,
+      accessories: ['Pink flowers'],
+    });
+    expect(worn).toEqual([named('Hibiscus')]);
   });
 });
 
@@ -251,7 +262,7 @@ describe('saved looks', () => {
   });
 });
 
-describe('accessories made for one kid', () => {
+describe('painted accessories', () => {
   it('stay off the other, and keep their place free', () => {
     const purse = named('Little purse');
     const worn = (kid: 'girl' | 'boy') =>
@@ -264,17 +275,27 @@ describe('accessories made for one kid', () => {
     for (const kid of kids)
       for (const a of accessoriesFor(kid)) {
         const { sheet, frame, back }: Accessory = accessories[a]!;
+        if (sheet === 'held') expect(bags[frame]).toBeDefined();
         if (sheet !== 'piece') continue;
         for (const name of back ? [frame, back] : [frame])
-          expect(pieces[String(name)]?.[kid]).toBeDefined();
+          expect(pieceFor(name, kid)).toBeDefined();
       }
   });
 
-  it('name real outfits as going over them', () => {
-    for (const piece of Object.values(pieces))
-      for (const kid of kids)
-        for (const name of piece[kid]?.under ?? [])
-          expect(outfitOf(kid, name)).toBeGreaterThanOrEqual(0);
+  it('name real outfits as going over them, and real hairstyles as lifting them', () => {
+    for (const { frame } of accessories)
+      for (const kid of kids) {
+        const { under = [], lift = {} } = pieceFor(frame, kid) ?? {};
+        for (const name of under) expect(outfitOf(kid, name)).toBeGreaterThanOrEqual(0);
+        for (const name of Object.keys(lift)) expect(kidLayers[kid].hair).toContain(name);
+      }
+  });
+
+  it('put a clip on a soft band when there is no hair to hold it', () => {
+    for (const kid of kids) {
+      expect(pieceFor('slim', kid)).toBeDefined();
+      expect(kidLayers[kid].hair).toContain('Bald');
+    }
   });
 });
 

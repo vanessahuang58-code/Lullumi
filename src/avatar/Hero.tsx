@@ -2,31 +2,24 @@ import { View } from 'react-native';
 import Animated, { css } from 'react-native-reanimated';
 
 import {
-  accessorySheet,
-  collar,
-  drawnAccessoryFrames,
-  drawnAccessorySheet,
   earLobe,
   eyes,
   fitted,
   freckleDots,
   hairOverLobe,
   headFit,
-  heldSheet,
   kidSize,
   mouth,
-  paintedAccessoryFrames,
   smileSheet,
   wornSheet,
 } from './art';
 import { Crop } from './Crop';
 import { kidSheets } from './kid-sheets';
 import type { LookValues } from './look';
-import { pieces } from './pieces';
+import { bags, pieceFor } from './pieces';
 import {
   accessories,
   type Accessory,
-  type AccessoryName,
   eyeColors,
   garmentColor,
   hairColors,
@@ -140,7 +133,8 @@ export function Hero({
   const { w, h } = kidSize[kid];
   const worn: readonly Accessory[] =
     parts === 'all' ? look.accessories.flatMap((a) => accessories[a] ?? []) : [];
-  const placed = worn.flatMap((a) => placeAccessory(kid, a.name as AccessoryName) ?? []);
+  const painted = worn.filter((a) => a.sheet === 'piece');
+  const bald = kidLayers[kid].hair[look.hairStyle] === 'Bald';
   const fits = worn.filter((a) => a.sheet === 'worn' && a.place !== 'ears');
   const earring = worn.find((a) => a.place === 'ears');
   const magic = parts === 'all' ? hairMagic(look.accessories) : undefined;
@@ -162,19 +156,13 @@ export function Hero({
         ]}
       >
         {magic ? <MagicLayer look={look} magic={magic} layer="behind" still={still} /> : null}
-        {worn.map((a) =>
-          a.sheet === 'piece' && a.back ? <PieceOn key={a.name} look={look} name={a.back} /> : null,
-        )}
-        {fits.map((a) => (a.back ? <OnHead key={a.name} kid={kid} name={a.back} /> : null))}
+        {painted.map((a) => (a.back ? <PieceOn key={a.name} look={look} name={a.back} /> : null))}
         {head ? <HairBehind look={look} hat={worn.some((a) => a.hat)} magic={magic} /> : null}
-        {clothes ? <Clothes look={look} bag={worn.some((a) => a.sheet === 'held')} /> : null}
-        {placed.filter((p) => !p.front).map(renderPlaced)}
-        {worn.map((a) =>
-          a.sheet === 'piece' ? <PieceOn key={a.name} look={look} name={String(a.frame)} /> : null,
+        {clothes ? <Clothes look={look} bag={worn.find((a) => a.sheet === 'held')} /> : null}
+        {painted.map((a) =>
+          a.place === 'head' ? null : <PieceOn key={a.name} look={look} name={a.frame} />,
         )}
-        {fits.map((a) =>
-          a.under ? <OnHead key={a.name} kid={kid} name={String(a.frame)} neck /> : null,
-        )}
+        {fits.map((a) => (a.under ? <OnHead key={a.name} kid={kid} name={a.frame} neck /> : null))}
         {head ? (
           <Head
             look={look}
@@ -184,10 +172,11 @@ export function Hero({
             earring={earring}
           />
         ) : null}
-        {placed.filter((p) => p.front).map(renderPlaced)}
-        {fits.map((a) =>
-          a.under ? null : <OnHead key={a.name} kid={kid} name={String(a.frame)} />,
+        {bald && painted.some((a) => a.clip) ? <PieceOn look={look} name="slim" /> : null}
+        {painted.map((a) =>
+          a.place === 'head' ? <PieceOn key={a.name} look={look} name={a.frame} /> : null,
         )}
+        {fits.map((a) => (a.under ? null : <OnHead key={a.name} kid={kid} name={a.frame} />))}
       </Animated.View>
     </View>
   );
@@ -335,7 +324,13 @@ function Head({
 }
 
 /** The body, shoes and outfit, and the bag in the hand that holds it. */
-function Clothes({ look, bag }: { readonly look: LookValues; readonly bag: boolean }) {
+function Clothes({
+  look,
+  bag,
+}: {
+  readonly look: LookValues;
+  readonly bag: Accessory | undefined;
+}) {
   const outfit = kidLayers[look.kid].outfits[look.outfit]!;
   const skin = skinTones[look.skin]![1];
   const hands = {
@@ -352,7 +347,7 @@ function Clothes({ look, bag }: { readonly look: LookValues; readonly bag: boole
       {shoesFirst ? <Shoes look={look} /> : null}
       <OutfitLayers look={look} skin={skin} />
       {shoesFirst ? null : <Shoes look={look} />}
-      {bag ? <Bag kid={look.kid} grip={outfit.grip} /> : null}
+      {bag ? <Bag name={bag.frame} kid={look.kid} grip={outfit.grip} /> : null}
       <Frame {...hands} index={bag ? handFrame.heldSkin : handFrame.skin} tint={skin} />
       <Frame {...hands} index={bag ? handFrame.heldInk : handFrame.ink} />
     </>
@@ -423,32 +418,43 @@ function OutfitLayers({ look, skin }: { readonly look: LookValues; readonly skin
 
 /** A bag hanging from the fist: the handle passes under the fingers, drawn next. */
 function Bag({
+  name,
   kid,
   grip: [gx, gy],
 }: {
+  readonly name: string;
   readonly kid: Kid;
   readonly grip: readonly [number, number];
 }) {
+  const bag = bags[name];
+  if (!bag) return null;
   const s = kidLayers[kid].gripSize;
-  const [x, y, w, h] = fitted.held.frame;
+  const [x, y, w, h] = bag.box;
   return (
-    <Frame
-      source={heldSheet}
-      box={[gx + x * s, gy + y * s, w * s, h * s]}
-      index={0}
-      count={fitted.held.names.length}
-    />
+    <Frame source={bag.source} box={[gx + x * s, gy + y * s, w * s, h * s]} index={0} count={1} />
   );
 }
 
-/** A painted accessory cut to fit this kid, on the clothes and under the chin. */
+/** A painted accessory cut to fit this kid. */
 function PieceOn({ look, name }: { readonly look: LookValues; readonly name: string }) {
-  const piece = pieces[name]?.[look.kid];
+  const piece = pieceFor(name, look.kid);
   if (!piece) return null;
-  const { source, box, under = [] } = piece;
-  const outfit = kidLayers[look.kid].outfits[look.outfit]!.name;
+  const {
+    source,
+    box: [x, y, w, h],
+    under = [],
+    lift,
+  } = piece;
+  const layers = kidLayers[look.kid];
+  const outfit = layers.outfits[look.outfit]!.name;
+  const up = lift?.[layers.hair[look.hairStyle]!] ?? 0;
   return (
-    <Frame source={source} box={box} index={under.indexOf(outfit) + 1} count={under.length + 1} />
+    <Frame
+      source={source}
+      box={[x, y - up, w, h]}
+      index={under.indexOf(outfit) + 1}
+      count={under.length + 1}
+    />
   );
 }
 
@@ -638,82 +644,4 @@ function Freckles({ kid, amount }: { readonly kid: Kid; readonly amount: number 
       ))}
     </>
   );
-}
-
-/** A single picture placed on the kid: centre, width and turn, in the kid's pixels. */
-interface Placed {
-  readonly drawn: boolean;
-  readonly frame: number;
-  readonly cx: number;
-  readonly cy: number;
-  readonly w: number;
-  readonly turn: number;
-  /** In front of the head, or on the clothes under the chin. */
-  readonly front: boolean;
-}
-
-function renderPlaced(p: Placed) {
-  const sheet = p.drawn ? drawnAccessoryFrames : paintedAccessoryFrames;
-  const [bw, bh] = p.drawn
-    ? [drawnAccessoryFrames.w, drawnAccessoryFrames.h]
-    : paintedAccessoryFrames.boxes[p.frame]!;
-  const s = p.w / bw;
-  const h = bh * s;
-  const rows = p.drawn ? drawnAccessoryFrames.count : paintedAccessoryFrames.boxes.length;
-  return (
-    <Crop
-      key={`${p.drawn}-${p.frame}`}
-      source={p.drawn ? drawnAccessorySheet : accessorySheet}
-      sheet={[sheet.w * s, sheet.h * rows * s]}
-      from={[0, p.frame * sheet.h * s]}
-      at={[p.cx - p.w / 2, p.cy - h / 2]}
-      size={[p.w, h]}
-      style={{ transform: [{ rotate: `${p.turn}deg` }] }}
-    />
-  );
-}
-
-/**
- * Where each single-picture accessory sits on a kid. Spots on the head are
- * measured from the point between the eyes in eye-gaps, and turn with the
- * head's tilt. Worn and held things have none: they are drawn in place.
- */
-function placeAccessory(kid: Kid, name: AccessoryName): Placed | undefined {
-  const accessory = accessories.find((a) => a.name === name)!;
-  if (accessory.sheet !== 'painted' && accessory.sheet !== 'drawn') return undefined;
-  const { x, y, gap, tilt } = face(kid);
-  const picture = { drawn: accessory.sheet === 'drawn', frame: accessory.frame };
-  const onHead = (dx: number, dy: number, w: number, turn = 0): Placed => ({
-    ...picture,
-    cx: x + dx * gap,
-    cy: y + dy * gap,
-    w: w * gap,
-    turn: (tilt * 180) / Math.PI + turn,
-    front: true,
-  });
-  const below = ([px, py]: readonly [number, number], dy: number, w: number): Placed => ({
-    ...picture,
-    cx: px,
-    cy: py + dy * gap,
-    w: w * gap,
-    turn: 0,
-    front: false,
-  });
-  switch (accessory.name) {
-    case 'Star clip':
-      return onHead(-1.46, -0.58, 0.55);
-    case 'Bow':
-      return onHead(-1.46, -0.62, 0.9);
-    case 'Heart clip':
-      return onHead(-1.42, -0.7, 0.85, -12);
-    case 'Butterfly clip':
-      return onHead(-1.42, -0.72, 0.95, -12);
-    case 'Star necklace':
-      return below(collar[kid], 0.12, kid === 'girl' ? 0.7 : 0.8);
-    case 'Bow tie':
-      return below(collar[kid], 0.04, 0.72);
-    default:
-      // A new single-picture accessory needs a spot here.
-      return accessory satisfies never;
-  }
 }

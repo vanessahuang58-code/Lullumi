@@ -365,6 +365,8 @@ const oldHair: Readonly<Record<Kid, Readonly<Record<string, string>>>> = {
   },
 };
 
+/** What accessories saved under another name are now called. */
+const oldAccessories: Readonly<Record<string, string>> = { 'Pink flowers': 'Hibiscus' };
 /** Cloth patterns no longer offered, and the nearest one that is. */
 const oldPatterns: Readonly<Record<string, string>> = {
   Pinstripes: 'Stripes',
@@ -413,7 +415,9 @@ export function lookFromSaved(stored: SavedLook | null | undefined): Partial<Loo
   }
   if (Array.isArray(saved.accessories))
     look.accessories = saved.accessories
-      .map((name: unknown) => (typeof name === 'string' ? accessoryNames.indexOf(name) : -1))
+      .map((name: unknown) =>
+        typeof name === 'string' ? accessoryNames.indexOf(oldAccessories[name] ?? name) : -1,
+      )
       .filter((i) => i >= 0);
   // Hair and outfits are named among the saved kid's own, markings and worn things among the friend's.
   const own = (

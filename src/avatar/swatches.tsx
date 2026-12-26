@@ -5,17 +5,12 @@ import { StyleSheet, View } from 'react-native';
 import { storybook } from '@/theme/palette';
 
 import {
-  accessorySheet,
   cutPets,
   cutPetSize,
-  drawnAccessoryFrames,
-  drawnAccessorySheet,
   drawnPetFrames,
   drawnPetSheet,
   fitted,
-  heldSheet,
   moth,
-  paintedAccessoryFrames,
   paintedPets,
   patternSheet,
   patternTiles,
@@ -38,7 +33,7 @@ import {
   type PetId,
 } from './options';
 import { markingInk } from './PetLayers';
-import { pieces } from './pieces';
+import { bags, pieceFor } from './pieces';
 import type { Option } from './OptionRow';
 
 type Size = { readonly w: number; readonly h: number };
@@ -129,7 +124,7 @@ export function accessoryOption(accessory: Accessory, kid: Kid): Option {
 }
 
 function AccessoryPicture({
-  accessory: { sheet, frame, back },
+  accessory: { sheet, frame, back, apart },
   kid,
   size: { w, h },
 }: {
@@ -137,63 +132,51 @@ function AccessoryPicture({
   readonly kid: Kid;
   readonly size: Size;
 }) {
-  if (sheet === 'worn' || sheet === 'held') {
-    const { frame: box, names, inked } = fitted[sheet];
-    const frames = [back, frame]
-      .flatMap((name) => names.indexOf(String(name)))
-      .filter((i) => i >= 0);
-    // The front of a piece with a back sits on the near side: show all of both.
-    const shown = frames.map((i) => inked[i]!);
-    const left = Math.min(...shown.map((b) => b[0]));
-    const top = Math.min(...shown.map((b) => b[1]));
-    const across = Math.max(...shown.map((b) => b[0] + b[2])) - left;
-    const down = Math.max(...shown.map((b) => b[1] + b[3])) - top;
+  if (sheet === 'worn') {
+    const { frame: box, names, inked } = fitted.worn;
+    const i = names.indexOf(frame);
+    const [left, top, across, down] = inked[i]!;
     const s = Math.min((w * 0.82) / across, (h * 0.8) / down);
     return (
       <View style={{ width: w, height: h }}>
-        {frames.map((i) => (
-          <Crop
-            key={i}
-            source={sheet === 'worn' ? wornSheet : heldSheet}
-            sheet={[box[2] * s, box[3] * names.length * s]}
-            from={[(left - box[0]) * s, (i * box[3] + top - box[1]) * s]}
-            at={[(w - across * s) / 2, (h - down * s) / 2]}
-            size={[across * s, down * s]}
-          />
-        ))}
-      </View>
-    );
-  }
-  if (sheet === 'piece') {
-    const piece = pieces[String(frame)]?.[kid];
-    if (!piece) return null;
-    const { source, box } = piece;
-    const s = Math.min((w * 0.82) / box[2], (h * 0.8) / box[3]);
-    return (
-      <View style={styles.middle}>
-        <Image
-          source={source}
-          style={{ width: box[2] * s, height: box[3] * s }}
-          accessible={false}
+        <Crop
+          source={wornSheet}
+          sheet={[box[2] * s, box[3] * names.length * s]}
+          from={[(left - box[0]) * s, (i * box[3] + top - box[1]) * s]}
+          at={[(w - across * s) / 2, (h - down * s) / 2]}
+          size={[across * s, down * s]}
         />
       </View>
     );
   }
-  const frames = sheet === 'painted' ? paintedAccessoryFrames : drawnAccessoryFrames;
-  const count =
-    sheet === 'painted' ? paintedAccessoryFrames.boxes.length : drawnAccessoryFrames.count;
-  const [bw, bh] =
-    sheet === 'painted' ? paintedAccessoryFrames.boxes[Number(frame)]! : [frames.w, frames.h];
-  const s = Math.min((w * 0.78) / bw, (h * 0.76) / bh);
+  const parts =
+    sheet === 'held'
+      ? [bags[frame]]
+      : [back === undefined || apart ? undefined : pieceFor(back, kid), pieceFor(frame, kid)];
+  const shown = parts.flatMap((part) => part ?? []);
+  const left = Math.min(...shown.map(({ box }) => box[0]));
+  const top = Math.min(...shown.map(({ box }) => box[1]));
+  const across = Math.max(...shown.map(({ box }) => box[0] + box[2])) - left;
+  const down = Math.max(...shown.map(({ box }) => box[1] + box[3])) - top;
+  const s = Math.min((w * 0.82) / across, (h * 0.8) / down);
   return (
-    <View style={{ width: w, height: h }}>
-      <Crop
-        source={sheet === 'painted' ? accessorySheet : drawnAccessorySheet}
-        sheet={[frames.w * s, frames.h * count * s]}
-        from={[0, Number(frame) * frames.h * s]}
-        at={[(w - bw * s) / 2, (h - bh * s) / 2]}
-        size={[bw * s, bh * s]}
-      />
+    <View style={styles.middle}>
+      <View style={{ width: across * s, height: down * s }}>
+        {shown.map(({ source, box }) => (
+          <Image
+            key={source}
+            source={source}
+            style={{
+              position: 'absolute',
+              left: (box[0] - left) * s,
+              top: (box[1] - top) * s,
+              width: box[2] * s,
+              height: box[3] * s,
+            }}
+            accessible={false}
+          />
+        ))}
+      </View>
     </View>
   );
 }

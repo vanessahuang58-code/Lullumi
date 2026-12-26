@@ -145,6 +145,7 @@ const worn: Partial<Readonly<Record<AccessoryName, number>>> = {
   'Star cap': wornCap,
   'Star beanie': wornBeanie,
   'Princess crown': wornCrown,
+  'Royal crown': wornCrown,
   'Sparkly tiara': wornTiara,
   'Flower crown': wornWreath,
   'Bunny ears': wornBunny,
@@ -155,7 +156,7 @@ const worn: Partial<Readonly<Record<AccessoryName, number>>> = {
   'Midnight hat': wornMidnight,
   'Top hat': wornTopHat,
   'Rose headband': wornRoseband,
-  'Pink flowers': wornBlossoms,
+  Hibiscus: wornBlossoms,
   'Star clip': wornStarClip,
   Bow: wornBow,
   'Heart clip': wornHeartClip,
@@ -171,7 +172,8 @@ const worn: Partial<Readonly<Record<AccessoryName, number>>> = {
 export function stickerParts(look: LookValues) {
   const on = look.accessories.flatMap((index) => accessories[index] ?? []);
   const style = kidLayers[look.kid].hair[look.hairStyle]!;
-  const hat = on.some((a) => 'hat' in a);
+  // A hat with no sticker yet leaves the hair as it is.
+  const hat = on.some((a) => 'hat' in a && worn[a.name]);
   const drawn = (ears: boolean) =>
     on.flatMap((a) => ((a.place === 'ears') === ears ? (worn[a.name] ?? []) : []));
   return {
