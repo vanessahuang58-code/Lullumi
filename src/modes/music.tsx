@@ -76,13 +76,20 @@ function Tune({
     startSilent(player);
     tell(player);
     // Browsers only start sound after a tap or a key, so try again on the first one.
-    const start = () => player.play();
+    // A whole tap: iPhone browsers don't count a finger that has only touched down.
     const page = globalThis.document;
-    page?.addEventListener('pointerdown', start, { once: true });
-    page?.addEventListener('keydown', start, { once: true });
+    const start = () => {
+      stopWaiting();
+      player.play();
+    };
+    const stopWaiting = () => {
+      page?.removeEventListener('click', start, true);
+      page?.removeEventListener('keydown', start, true);
+    };
+    page?.addEventListener('click', start, true);
+    page?.addEventListener('keydown', start, true);
     return () => {
-      page?.removeEventListener('pointerdown', start);
-      page?.removeEventListener('keydown', start);
+      stopWaiting();
       // A tune that goes away is released, so nothing may fade it after.
       tell(undefined);
     };

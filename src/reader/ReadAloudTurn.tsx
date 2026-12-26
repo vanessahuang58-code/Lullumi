@@ -13,6 +13,7 @@ import { heardWords, passes, type PassLevel } from '@/reading/match';
 import { hush, say } from '@/reading/speech';
 import { isNameWord, isNewWord, soundParts, tokens } from '@/reading/words';
 import { wordToRead } from '@/theme/palette';
+import { useInFront } from '@/ui/useInFront';
 
 import type { ReadAloudWhat } from './settings';
 import { PageWords, SoundParts } from './WordHelp';
@@ -64,18 +65,21 @@ export function ReadAloudTurn({
   const transcript = useRef('');
   const listener = useRef<Listener | undefined>(undefined);
 
-  // False once the turn is put away, so a slow download doesn't start listening after.
-  const mounted = useRef(true);
-
   useEffect(() => {
-    mounted.current = true;
-    void hearingSupport().then((support) => mounted.current && setHearing(support));
+    let live = true;
+    void hearingSupport().then((support) => live && setHearing(support));
     return () => {
-      mounted.current = false;
-      listener.current?.cancel();
-      hush();
+      live = false;
     };
   }, []);
+
+  // Never listens, or talks, once the turn is put away or another page is open.
+  const inFront = useInFront(() => {
+    listener.current?.cancel();
+    listener.current = undefined;
+    setPhase({ at: 'ask' });
+    hush();
+  });
 
   function finish(failed: boolean) {
     listener.current = undefined;
@@ -98,7 +102,7 @@ export function ReadAloudTurn({
       setPhase({ at: 'readying' });
       const prepared = await prepareHearing();
       // The turn was put away during the download: don't start listening.
-      if (!mounted.current) return;
+      if (!inFront.current) return;
       if (!prepared) {
         setHearing('unavailable');
         setPhase({ at: 'ask' });
@@ -219,7 +223,14 @@ export function ReadAloudTurn({
           )}
           {phase.at === 'passed' || phase.at === 'listening' ? null : (
             <Inline gap="2" justify="center" wrap="wrap">
-              <Button tone="neutral" variant="soft" size="md" onPress={() => say(target)}>
+              <Button
+                tone="neutral"
+                variant="soft"
+                size="md"
+                // Listening starts by itself after a download, and must not hear the app's voice.
+                disabled={phase.at === 'readying'}
+                onPress={() => say(target)}
+              >
                 📖 Read it together
               </Button>
               <Button tone="neutral" variant="ghost" size="md" onPress={() => onPass(false)}>

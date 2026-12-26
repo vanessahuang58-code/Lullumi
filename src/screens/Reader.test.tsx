@@ -27,6 +27,9 @@ jest.mock('expo-speech', () => ({
 jest.mock('expo-router', () => ({
   ...jest.requireActual<object>('expo-router'),
   useLocalSearchParams: () => mockParams,
+  // Shown for as long as it is mounted, with no navigator to cover it.
+  useFocusEffect: (effect: () => void) =>
+    jest.requireActual<typeof import('react')>('react').useEffect(effect, [effect]),
   // The page title needs the app's navigator, which this test leaves out.
   Stack: { Screen: () => null },
 }));

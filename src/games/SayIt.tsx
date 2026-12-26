@@ -12,6 +12,7 @@ import {
 import { hush, say } from '@/reading/speech';
 import { soundParts } from '@/reading/words';
 import { wordToRead } from '@/theme/palette';
+import { useInFront } from '@/ui/useInFront';
 
 import type { Grade } from './content';
 import { GameShell, RoundDone } from './GameShell';
@@ -41,9 +42,16 @@ export function SayIt({ game, grade }: { readonly game: GameInfo; readonly grade
     void hearingSupport().then((support) => live && setHearing(support));
     return () => {
       live = false;
-      hush();
     };
   }, []);
+
+  // Never listens, or talks, once the child is on another page.
+  const inFront = useInFront(() => {
+    listener.current?.cancel();
+    listener.current = undefined;
+    setMic('off');
+    hush();
+  });
 
   // A new word (or leaving) stops any listening for the last one, so late speech can't count.
   useEffect(
@@ -69,7 +77,8 @@ export function SayIt({ game, grade }: { readonly game: GameInfo; readonly grade
     if (hearing === 'needs-download') {
       const ready = await prepareHearing();
       setHearing(ready ? 'ready' : 'unavailable');
-      if (!ready) {
+      // The child left during the download: don't start listening.
+      if (!ready || !inFront.current) {
         setMic('off');
         return;
       }
