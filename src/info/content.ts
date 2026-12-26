@@ -1,11 +1,25 @@
 /** The words on the pages about Lullumi. First drafts: change them here. */
 
-export const questions = [
+/** The first things a new parent asks: these are on the front page too. */
+export const firstQuestions = [
   {
     question: 'Who is Lullumi for?',
     answer:
       'Children ages 2 to 8 and the grown-ups who read with them. Bedtime stories are slow and cozy. Daytime stories are playful adventures.',
   },
+  {
+    question: 'What does it cost?',
+    answer: 'Lullumi is free to use right now.',
+  },
+  {
+    question: 'What do we need?',
+    answer: 'Any phone, tablet or computer with a web browser.',
+  },
+] as const;
+
+/** Every question on the Contact page. */
+export const questions = [
+  ...firstQuestions,
   {
     question: 'How does my child become the hero?',
     answer:
@@ -14,7 +28,7 @@ export const questions = [
   {
     question: 'Can we make our own story?',
     answer:
-      'Yes. Tap New story on the home page, type an idea and pick a kind of story. Lullumi mixes a brand-new book from it.',
+      'Yes. Type an idea in the box on the home page and tap Make my story. Lullumi mixes a brand-new book from it.',
   },
   {
     question: 'Will the words be right for my child?',
@@ -29,6 +43,39 @@ export const questions = [
   {
     question: 'Where is our information kept?',
     answer: 'Names, settings and the stories you make stay on your own device.',
+  },
+] as const;
+
+/** The first words on the front page. */
+export const welcome = {
+  headline: 'Stories where your child is the hero',
+  line: 'Calm, read-along adventures for ages 2 to 8, for bedtime and for big afternoons.',
+} as const;
+
+/** The front page's three steps of how a story works. */
+export const howItWorks = {
+  hero: {
+    title: 'Make your hero',
+    text: 'Type your child’s name, and the story is about them. Soon they can also pick the look, the outfit and a companion.',
+  },
+  book: {
+    title: 'Open a book',
+    text: 'Pick from more than 900 stories, with words that fit their grade.',
+  },
+  choice: { title: 'Choose what happens', text: 'Your child decides where the story goes next.' },
+} as const;
+
+/** Why a parent can relax. Say only what is true of the app today. */
+export const promises = [
+  { title: 'No ads', text: 'Nothing for sale pops up while your child reads.' },
+  {
+    title: 'A real ending',
+    text: 'Every story finishes, so it is easy to say goodnight.',
+  },
+  { title: 'Kept at home', text: 'Names and made stories stay on your own device.' },
+  {
+    title: 'You hold the key',
+    text: 'You choose how many new stories they can make each day.',
   },
 ] as const;
 
@@ -56,6 +103,22 @@ export const mission = {
       text: 'The best part of a story is sharing it. Lullumi is made for grown-ups and children side by side.',
     },
   ],
+} as const;
+
+/** The page about Lullumi's world, by night and by day. */
+export const world = {
+  intro:
+    'High above the clouds is the place where our stories live. It changes slowly from night to day, with books for both. Tap one to step inside.',
+  bedtime: {
+    title: 'The galaxy at night',
+    text: 'Quiet stars, soft light and gentle stories that end with goodnight.',
+    picture: 'A soft violet galaxy full of glowing stars.',
+  },
+  daytime: {
+    title: 'The castle in the clouds',
+    text: 'Morning comes, the castle wakes up, and big adventures begin.',
+    picture: 'A castle above pink and gold clouds in the morning.',
+  },
 } as const;
 
 /** Books that show what Lullumi's stories are like, by their ids in the library. */

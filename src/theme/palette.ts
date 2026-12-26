@@ -38,6 +38,11 @@ export const brand = {
   duskText: '#ece8ff',
   morning: 'linear-gradient(160deg, #8fd6ff, #cfe4ff 45%, #ffd3e4)',
   morningText: '#2b2350',
+  /** The front page's bands: a veil over the sky, evening violet, paper and morning blue. */
+  bandSky: 'rgba(27, 23, 72, 0.72)',
+  bandViolet: '#3b2a86',
+  bandCream: '#fff4dc',
+  bandDay: '#8fc7f7',
   /** The wide violet light round titles, buttons and the side menu. */
   violetGlow: 'rgba(108, 92, 231, 0.45)',
   /** The shade a glass pane casts on the sky. */

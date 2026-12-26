@@ -1,0 +1,54 @@
+import { SilkProvider } from '@reactive/silk-native';
+import type { ReactNode } from 'react';
+import { StyleSheet, View } from 'react-native';
+
+import { brand } from '@/theme/palette';
+import { themes } from '@/theme/themes';
+
+import { VineColumn } from './VineColumn';
+
+/** Each band's ground, and the scheme whose words read well on it at any hour. */
+const grounds = {
+  sky: { scheme: 'dark', color: brand.bandSky },
+  violet: { scheme: 'dark', color: brand.bandViolet },
+  navy: { scheme: 'dark', color: brand.night },
+  cream: { scheme: 'light', color: brand.bandCream },
+  day: { scheme: 'light', color: brand.bandDay },
+} as const;
+
+/**
+ * One calm section of the front page, from edge to edge, its content in a
+ * centered column with open space round it. Its colors stay the same in light
+ * and dark mode. `sky` lets the changing sky through.
+ */
+export function Band({
+  ground,
+  vines = false,
+  children,
+}: {
+  readonly ground: keyof typeof grounds;
+  /** Vines climbing the page's two edges. */
+  readonly vines?: boolean;
+  readonly children: ReactNode;
+}) {
+  const { scheme, color } = grounds[ground];
+  return (
+    <SilkProvider theme={themes[scheme]}>
+      <View style={[styles.band, { backgroundColor: color }]}>
+        {vines ? (
+          <>
+            <VineColumn side="left" />
+            <VineColumn side="right" />
+          </>
+        ) : null}
+        <View style={styles.column}>{children}</View>
+      </View>
+    </SilkProvider>
+  );
+}
+
+const styles = StyleSheet.create({
+  // Clips the outer half of the vines at the screen's edge.
+  band: { alignItems: 'center', paddingHorizontal: 28, paddingVertical: 56, overflow: 'hidden' },
+  column: { width: '100%', maxWidth: 1080, gap: 28 },
+});

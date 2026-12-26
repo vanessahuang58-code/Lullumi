@@ -8,7 +8,9 @@ import { SideMenu } from './SideMenu';
 export function Page({ children }: { readonly children: ReactNode }) {
   return (
     <Surface elevation="flat" radius="none" style={styles.page}>
-      <Column>{children}</Column>
+      <ScrollView>
+        <Column>{children}</Column>
+      </ScrollView>
     </Surface>
   );
 }
@@ -19,8 +21,17 @@ export function Page({ children }: { readonly children: ReactNode }) {
  */
 export function SkyPage({ children }: { readonly children: ReactNode }) {
   return (
-    <View style={styles.page}>
+    <BandPage>
       <Column>{children}</Column>
+    </BandPage>
+  );
+}
+
+/** The same sky and menu with no side margins, for a page made of full-width `Band`s. */
+export function BandPage({ children }: { readonly children: ReactNode }) {
+  return (
+    <View style={styles.page}>
+      <ScrollView>{children}</ScrollView>
       <SideMenu />
     </View>
   );
@@ -28,14 +39,14 @@ export function SkyPage({ children }: { readonly children: ReactNode }) {
 
 function Column({ children }: { readonly children: ReactNode }) {
   return (
-    <ScrollView contentContainerStyle={styles.scroll}>
+    <View style={styles.margins}>
       <View style={styles.column}>{children}</View>
-    </ScrollView>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   page: { flex: 1 },
-  scroll: { alignItems: 'center', padding: 16, paddingBottom: 40 },
+  margins: { alignItems: 'center', padding: 16, paddingBottom: 40 },
   column: { width: '100%', maxWidth: 760 },
 });
