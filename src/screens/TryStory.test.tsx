@@ -99,6 +99,14 @@ describe('TryStory', () => {
     expect(screen.queryByText('Did you like this?')).toBeNull();
   });
 
+  it('closes the pop-up as it opens the sign-up page', async () => {
+    await open();
+    readToTheEnd();
+    await wait();
+    fireEvent.click(screen.getByRole('link', { name: 'Sign up free' }));
+    expect(screen.queryByTestId('account-dialog')).toBeNull();
+  });
+
   it('never opens the pop-up by itself while accounts are not ready', async () => {
     jest.replaceProperty(accounts, 'signUpPage', null);
     await open();
