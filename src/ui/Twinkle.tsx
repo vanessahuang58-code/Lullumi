@@ -8,7 +8,7 @@ import star from '@/assets/brand/frame/star.png';
 
 const lights = { star, spark, violet };
 
-/** One glowing light, centered on its place, that softly fades on and off. */
+/** One glowing light, centered on its place, that softly fades on and off. Taps go through it. */
 export function Twinkle({
   light,
   size,
@@ -31,6 +31,7 @@ export function Twinkle({
   return (
     <Animated.View
       testID="twinkle"
+      pointerEvents="none"
       style={[
         styles.light,
         { width: size, height: size, margin: -size / 2 },
@@ -43,6 +44,31 @@ export function Twinkle({
       <Image source={lights[light]} accessible={false} alt="" style={StyleSheet.absoluteFill} />
     </Animated.View>
   );
+}
+
+/** A few stars, placed as percentages of their parent's width and height, each fading at its own time. */
+export function Stars({
+  places,
+  still,
+}: {
+  readonly places: readonly {
+    readonly left: number;
+    readonly top: number;
+    readonly size: number;
+  }[];
+  readonly still: boolean;
+}) {
+  return places.map(({ left, top, size }, i) => (
+    <Twinkle
+      key={i}
+      light="star"
+      size={size}
+      seconds={3 + i * 0.4}
+      wait={i * 2.3}
+      still={still}
+      style={{ left: `${left}%`, top: `${top}%` }}
+    />
+  ));
 }
 
 const styles = StyleSheet.create({ light: { position: 'absolute' } });

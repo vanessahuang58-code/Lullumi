@@ -12,9 +12,10 @@ const tipHeight = 110;
 
 /**
  * A soft green vine climbing one side of its parent, from foot to top, mostly
- * outside. As many stretches as fit stack up, each a little taller or
- * shorter so they meet the ends; a short parent gets none. It only decorates: taps go through, and
- * screen readers skip it.
+ * outside. As many stretches as fit stack up, each pulled taller or shorter so
+ * they meet the ends: by up to half when there is only one, less with more. A
+ * short parent gets none. It only decorates: taps go through, and screen
+ * readers skip it.
  */
 export function VineColumn({ side }: { readonly side: 'left' | 'right' }) {
   // Known once laid out; the vine comes in then.

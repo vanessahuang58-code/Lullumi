@@ -45,7 +45,7 @@ save(
 
 const rays = Array.from({ length: 12 }, (_, i) => {
   const long = i % 2 ? 26 : 38;
-  return `<path d="M137 ${62} Q150 ${62 - long * 1.9} 163 62 Q150 70 137 62Z" fill="url(#ray)" stroke="url(#ray)" stroke-width="8" stroke-linejoin="round" transform="rotate(${i * 30} 150 150)"/>`;
+  return `<path d="M137 62 Q150 ${62 - long * 1.9} 163 62 Q150 70 137 62Z" fill="url(#ray)" stroke="url(#ray)" stroke-width="8" stroke-linejoin="round" transform="rotate(${i * 30} 150 150)"/>`;
 }).join('');
 save(
   'sun',

@@ -10,7 +10,7 @@ import { moods, type Mood } from '@/stories/catalog';
 import { brand } from '@/theme/palette';
 import { playful } from '@/theme/themes';
 import { BouncyHeading } from '@/ui/BouncyHeading';
-import { Twinkle } from '@/ui/Twinkle';
+import { Stars } from '@/ui/Twinkle';
 
 /** The little stars round the sleepy moon, as percentages of its box. */
 const stars = [
@@ -52,17 +52,7 @@ export function VibeTile({
             />
           </Animated.View>
           {kind === 'bedtime' ? (
-            stars.map(({ left, top, size }, i) => (
-              <Twinkle
-                key={i}
-                light="star"
-                size={size}
-                seconds={3 + i * 0.5}
-                wait={i * 2.1}
-                still={still}
-                style={{ left: `${left}%`, top: `${top}%` }}
-              />
-            ))
+            <Stars places={stars} still={still} />
           ) : (
             <Animated.View style={[styles.cloud, !still && motion.drift]}>
               <Image source={cloud} alt="" style={StyleSheet.absoluteFill} />

@@ -260,6 +260,7 @@ function Cover({
   readonly onResume: (heroName: string) => void;
 }) {
   const { story } = book;
+  const night = story.mood === 'bedtime';
   const ready = hero.name.trim().length > 0;
   const kindWords = useKindWords({
     text: hero.name,
@@ -283,7 +284,7 @@ function Cover({
               tone="neutral"
               size="lg"
               accessibilityLabel="Back to the shelf"
-              style={story.mood === 'bedtime' ? buttonGlow.dim : buttonGlow.bright}
+              style={night ? buttonGlow.dim : buttonGlow.bright}
             >
               ←
             </Button>
@@ -296,7 +297,7 @@ function Cover({
         <MovingPicture
           picture={book.pictures[0]!}
           label={`Cover of ${story.title}`}
-          night={story.mood === 'bedtime'}
+          night={night}
         />
 
         <Text role="body" tone="secondary">
