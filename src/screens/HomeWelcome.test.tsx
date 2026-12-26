@@ -2,6 +2,7 @@ import { DataProvider } from '@data-client/react';
 import { describe, expect, it } from '@jest/globals';
 import { fireEvent, render, screen } from '@testing-library/react';
 
+import { howItWorks } from '@/info/content';
 import { stories } from '@/stories/catalog';
 import { ThemeRoot } from '@/theme/ThemeRoot';
 
@@ -43,6 +44,7 @@ describe('HomeWelcome', () => {
   });
 
   it('promises no more stories than the library has', () => {
-    expect(stories.length).toBeGreaterThan(900);
+    const promised = Number(/more than (\d+) stories/.exec(howItWorks.book.text)?.[1]);
+    expect(stories.length).toBeGreaterThan(promised);
   });
 });

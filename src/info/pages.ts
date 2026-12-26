@@ -1,4 +1,4 @@
-/** The side menu's tabs, in the order Vanessa gave them. */
+/** The side menu's tabs, in order: a child's first, then a parent's. */
 export const infoPages = [
   { href: '/crew', icon: '🦊', title: 'Meet the companions' },
   { href: '/world', icon: '🏰', title: 'Step into our world' },

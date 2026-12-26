@@ -12,43 +12,26 @@ import { firstQuestions, howItWorks, promises } from '@/info/content';
 import { brand } from '@/theme/palette';
 import { Band } from '@/ui/Band';
 
-/** The character maker's whole screen, so it needs the most room. */
-const heroShape = 3 / 2;
-
-/** One picture per step of `howItWorks`, in the same order. */
-const stepPictures = [
-  {
-    source: hero,
-    label:
-      'The character maker: a girl and her purple cat beside rows of looks, skin tones, hair, outfits and companions to pick.',
-  },
-  { source: openABook, label: 'The friends read a book together in a blanket fort.' },
-  { source: choose, label: 'The friends point the way from a flying boat.' },
-] as const;
-
 /** What a family new to Lullumi wants to know, below the stories on the home page. */
 export function HomeWelcome() {
   return (
     <>
       <Section ground="cream" title="How a Lullumi story works">
-        <View style={styles.row}>
-          {howItWorks.map(({ title, text }, at) => {
-            const { source, label } = stepPictures[at]!;
-            return (
-              <View key={title} style={at === 0 ? styles.heroStep : styles.step}>
-                <Image
-                  source={source}
-                  style={at === 0 ? styles.heroArt : styles.stepArt}
-                  contentFit="cover"
-                  accessibilityLabel={label}
-                />
-                <View style={at === 0 && styles.heroWords}>
-                  <Point title={title} text={text} />
-                </View>
-              </View>
-            );
-          })}
-        </View>
+        <Step
+          {...howItWorks.hero}
+          picture={hero}
+          label="The character maker: a girl and her purple cat beside rows of looks, skin tones, hair, outfits and companions to pick."
+        />
+        <Step
+          {...howItWorks.book}
+          picture={openABook}
+          label="The friends read a book together in a blanket fort."
+        />
+        <Step
+          {...howItWorks.choice}
+          picture={choose}
+          label="The friends point the way from a flying boat."
+        />
       </Section>
 
       <Band ground="day">
@@ -122,6 +105,33 @@ function Section({
   );
 }
 
+/** One step of how a story works: every step's picture has the same size and shape. */
+function Step({
+  picture,
+  label,
+  title,
+  text,
+}: {
+  readonly picture: number;
+  readonly label: string;
+  readonly title: string;
+  readonly text: string;
+}) {
+  return (
+    <View style={styles.step}>
+      <Image
+        source={picture}
+        style={styles.stepArt}
+        contentFit="cover"
+        accessibilityLabel={label}
+      />
+      <View style={styles.stepWords}>
+        <Point title={title} text={text} />
+      </View>
+    </View>
+  );
+}
+
 /** One question; pressing it shows or hides its answer. */
 function Question({
   question,
@@ -173,25 +183,17 @@ function Point({ title, text }: { readonly title: string; readonly text: string 
 const styles = StyleSheet.create({
   // Side by side where they fit, one under another on a phone.
   row: { flexDirection: 'row', flexWrap: 'wrap', gap: 28 },
-  heroStep: {
-    width: '100%',
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    alignItems: 'center',
-    columnGap: 28,
-    rowGap: 10,
-  },
-  heroArt: {
+  // The words sit beside the picture, or below it on a phone.
+  step: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', columnGap: 32, rowGap: 10 },
+  stepArt: {
     flexGrow: 3,
     flexShrink: 1,
     flexBasis: 280,
-    maxWidth: 700,
-    aspectRatio: heroShape,
+    maxWidth: 640,
+    aspectRatio: 1.5,
     borderRadius: 24,
   },
-  heroWords: { flexGrow: 1, flexShrink: 1, flexBasis: 240 },
-  step: { flexGrow: 1, flexShrink: 1, flexBasis: 280, gap: 10 },
-  stepArt: { width: '100%', aspectRatio: 1.6, borderRadius: 20 },
+  stepWords: { flexGrow: 1, flexShrink: 1, flexBasis: 240 },
   friends: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 28 },
   friendsArt: { flexGrow: 1, flexShrink: 1, flexBasis: 280, aspectRatio: 1.57, borderRadius: 24 },
   friendsWords: { flexGrow: 1, flexShrink: 1, flexBasis: 280, gap: 8 },

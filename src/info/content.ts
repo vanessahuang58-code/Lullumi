@@ -1,11 +1,25 @@
 /** The words on the pages about Lullumi. First drafts: change them here. */
 
-export const questions = [
+/** The first things a new parent asks: these are on the front page too. */
+export const firstQuestions = [
   {
     question: 'Who is Lullumi for?',
     answer:
       'Children ages 2 to 8 and the grown-ups who read with them. Bedtime stories are slow and cozy. Daytime stories are playful adventures.',
   },
+  {
+    question: 'What does it cost?',
+    answer: 'Lullumi is free to use right now.',
+  },
+  {
+    question: 'What do we need?',
+    answer: 'Any phone, tablet or computer with a web browser.',
+  },
+] as const;
+
+/** Every question on the Contact page. */
+export const questions = [
+  ...firstQuestions,
   {
     question: 'How does my child become the hero?',
     answer:
@@ -38,18 +52,18 @@ export const welcome = {
   line: 'Calm, read-along adventures for ages 2 to 8, for bedtime and for big afternoons.',
 } as const;
 
-/** The front page's three pictures of how a story works, in order. */
-export const howItWorks = [
-  {
+/** The front page's three steps of how a story works. */
+export const howItWorks = {
+  hero: {
     title: 'Make your hero',
     text: 'Type your child’s name, and the story is about them. Soon they can also pick the look, the outfit and a companion.',
   },
-  {
+  book: {
     title: 'Open a book',
     text: 'Pick from more than 900 stories, with words that fit their grade.',
   },
-  { title: 'Choose what happens', text: 'Your child decides where the story goes next.' },
-] as const;
+  choice: { title: 'Choose what happens', text: 'Your child decides where the story goes next.' },
+} as const;
 
 /** Why a parent can relax. Say only what is true of the app today. */
 export const promises = [
@@ -62,22 +76,6 @@ export const promises = [
   {
     title: 'You hold the key',
     text: 'You choose how many new stories they can make each day.',
-  },
-] as const;
-
-/** The first things a new parent asks. The rest are on the Contact page. */
-export const firstQuestions = [
-  {
-    question: 'What ages is it for?',
-    answer: 'Ages 2 to 8. Read to little ones, and let older children read to you.',
-  },
-  {
-    question: 'What does it cost?',
-    answer: 'Lullumi is free to use right now.',
-  },
-  {
-    question: 'What do we need?',
-    answer: 'Any phone, tablet or computer with a web browser.',
   },
 ] as const;
 
@@ -110,7 +108,7 @@ export const mission = {
 /** The page about Lullumi's world, by night and by day. */
 export const world = {
   intro:
-    'High above the clouds is the place where our stories live. It changes slowly from night to day, and there is a book waiting at every hour.',
+    'High above the clouds is the place where our stories live. It changes slowly from night to day, with books for both. Tap one to step inside.',
   bedtime: {
     title: 'The galaxy at night',
     text: 'Quiet stars, soft light and gentle stories that end with goodnight.',
