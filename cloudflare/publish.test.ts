@@ -148,6 +148,7 @@ describe('publish', () => {
     expect((await ask(main, 'PUT', 'previews/pr-7/index.html', { PREVIEWS }, 'x')).status).toBe(
       403,
     );
+    expect((await ask(pull, 'DELETE', 'previews/pr-70', { PREVIEWS })).status).toBe(403);
     // The run after a merge.
     const merged = { ...pull, ref: 'refs/heads/main' };
     expect((await ask(merged, 'DELETE', 'previews/pr-7', { PREVIEWS })).status).toBe(200);

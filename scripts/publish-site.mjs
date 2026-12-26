@@ -25,6 +25,7 @@ if (!folder) {
     });
   if (!files.some(({ name }) => name === 'index.html')) throw new Error(`No site in ${folder}`);
 
+  // The stored MD5 is the bucket's ETag, which is one for files sent in one piece.
   const stored = new Map(await listAll(where));
   const changed = files.filter(
     ({ name, body }) => stored.get(name) !== createHash('md5').update(body).digest('hex'),

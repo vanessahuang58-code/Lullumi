@@ -158,12 +158,14 @@ const publisher = {
     }
     const [, site, number, name] = /^\/(?:(site)|previews\/pr-(\d+))(?:\/(.+))?$/.exec(path) ?? [];
     if (number) {
+      const removes = request.method === 'DELETE' && !name;
+      const own = run.ref === `refs/pull/${number}/merge`;
       // A merged pull request's last run is for main, so its pass has lost the number.
-      const removes = request.method === 'DELETE' && !name && run.event_name === 'pull_request';
-      if (removes) return takeDown(env.PREVIEWS, `pr-${number}/`);
-      if (run.event_name !== 'pull_request' || run.ref !== `refs/pull/${number}/merge`) {
+      const merged = removes && run.ref === 'refs/heads/main';
+      if (run.event_name !== 'pull_request' || !(own || merged)) {
         return new Response('Not this pull request', { status: 403 });
       }
+      if (removes) return takeDown(env.PREVIEWS, `pr-${number}/`);
       return publish(request, url, env.PREVIEWS, `pr-${number}/`, name);
     }
     if (site) {
