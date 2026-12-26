@@ -535,10 +535,6 @@ function placeAccessory(kid: Kid, name: AccessoryName): Placed | undefined {
       return onHead(-1.42, -0.7, 0.85, -12);
     case 'Butterfly clip':
       return onHead(-1.42, -0.72, 0.95, -12);
-    case 'Glasses':
-      return onHead(0, 0.04, 1.85);
-    case 'Heart sunglasses':
-      return onHead(0, 0.04, 1.95);
     case 'Star earrings':
       return below(earLobe[kid], 0.2, 0.56);
     case 'Hoop earrings':

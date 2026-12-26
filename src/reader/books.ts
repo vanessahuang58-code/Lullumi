@@ -24,13 +24,19 @@ import collectedClouds from '@/stories/starter/collected-clouds';
 import nightTheStarsFellDown from '@/stories/starter/night-the-stars-fell-down';
 import type { StarterStory } from '@/stories/starter/types';
 
-import { starringPages } from './starring';
+import { starringPages, starringViews, type StarringViews } from './starring';
 
 /** A starter story with a picture for every page, ready to read in the app. */
 export interface Book {
   readonly story: StarterStory;
   /** One picture per page, in page order; the first is the cover. */
   readonly pictures: readonly number[];
+  /**
+   * How the child's character shows around the pages: as painted in the builder
+   * in a story the child made, or drawn the book's way in a book that stars
+   * them. A book in any other style leaves the character out.
+   */
+  readonly hero?: 'painted' | StarringViews | undefined;
 }
 
 /**
@@ -118,7 +124,11 @@ export async function loadBook(id: string): Promise<Book | null> {
     },
   );
   const cover = drawnCover(id);
-  return { story, pictures: starringPages(id) ?? story.scenes.map(() => cover) };
+  return {
+    story,
+    pictures: starringPages(id) ?? story.scenes.map(() => cover),
+    hero: starringViews(id),
+  };
 }
 
 /** One book, ready to read; a book's words never change while the app runs. */

@@ -169,11 +169,33 @@ const brimmed = (id, { brim, under, dome, lit, shade, ribbon, weave = '', extra 
 };
 
 /** The lenses and frame of the round sunglasses, the far one narrower as the face turns. */
-const lens = (x, y, rx, ry, id) => `
-  <ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="url(#lensTint)" stroke="${ink}" stroke-width=".1"/>
-  <ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="none" stroke="url(#gold)" stroke-width=".05"/>
-  <clipPath id="${id}"><ellipse cx="${x}" cy="${y}" rx="${rx - 0.03}" ry="${ry - 0.03}"/></clipPath>
-  <path clip-path="url(#${id})" d="M${x - 0.34} ${y + 0.1} L${x + 0.06} ${y - 0.5} L${x + 0.2} ${y - 0.5} L${x - 0.2} ${y + 0.3}Z" fill="#fff" opacity=".3"/>`;
+/** The girl's and boy's eyes lie here on the shared frame; glasses sit around them, the far lens turned away. */
+const nearEye = [-0.555, -0.005, 0.405, 0.39];
+const farEye = [0.495, -0.03, 0.285, 0.385];
+const round = ([x, y, rx, ry]) =>
+  `M${x - rx} ${y} a${rx} ${ry} 0 1 0 ${rx * 2} 0 a${rx} ${ry} 0 1 0 ${-rx * 2} 0Z`;
+const heartLens = ([x, y, rx, ry]) =>
+  `M${x} ${y + ry * 1.12} C${x - rx * 0.5} ${y + ry * 0.8} ${x - rx * 1.16} ${y + ry * 0.3} ${x - rx * 1.14} ${y - ry * 0.4} C${x - rx * 1.1} ${y - ry * 1.12} ${x - rx * 0.3} ${y - ry * 1.3} ${x} ${y - ry * 0.72} C${x + rx * 0.3} ${y - ry * 1.3} ${x + rx * 1.1} ${y - ry * 1.12} ${x + rx * 1.14} ${y - ry * 0.4} C${x + rx * 1.16} ${y + ry * 0.3} ${x + rx * 0.5} ${y + ry * 0.8} ${x} ${y + ry * 1.12}Z`;
+/** A pair of glasses resting on the nose, with an arm back to the ear and a soft shadow on the cheeks. */
+function glasses({ shape, rim, glass, glint, id }) {
+  const lenses = [nearEye, farEye].map(shape);
+  const near = nearEye[0] - nearEye[2];
+  const arm = `M${near} -0.09 C${near - 0.12} -0.12 ${near - 0.24} -0.06 -1.29 0.07`;
+  const bridge = `M-0.165 -0.07 C-0.08 -0.2 0.12 -0.21 0.222 -0.1`;
+  const stroke = (d, color, width) =>
+    `<path d="${d}" fill="none" stroke="${color}" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  return `
+    <g transform="translate(0.015 0.05)" opacity=".2">${lenses.map((d) => stroke(d, '#7A2E22', 0.09)).join('')}${stroke(bridge, '#7A2E22', 0.07)}</g>
+    ${[arm, bridge].map((d) => stroke(d, ink, 0.105) + stroke(d, rim, 0.055)).join('')}
+    ${lenses
+      .map(
+        (d, i) => `<path d="${d}" fill="${glass}"/>
+    <clipPath id="${id}${i}"><path d="${d}"/></clipPath>
+    <path clip-path="url(#${id}${i})" d="${[nearEye, farEye].map(([x, y, rx, ry]) => `M${x - rx * 0.85} ${y + ry * 0.25} L${x + rx * 0.15} ${y - ry * 1.3} L${x + rx * 0.5} ${y - ry * 1.3} L${x - rx * 0.5} ${y + ry * 0.75}Z`)[i]}" fill="#fff" opacity="${glint}"/>
+    ${stroke(d, ink, 0.115)}${stroke(d, rim, 0.062)}`,
+      )
+      .join('')}`;
+}
 
 /** Pieces that are spread out, by the part of them their button shows. */
 const closeUp = { blossoms: [-1.8, -1.24, 1, 0.92] };
@@ -409,11 +431,17 @@ const pieces = {
     ${flower(0.76, -0.98, 0.21, ['#FFC1D6', '#EC7FA8'], 0.66, 0.4)}`,
   shades: `
     <linearGradient id="lensTint" x1="0" y1="0" x2=".5" y2="1"><stop offset="0" stop-color="#2B2552"/><stop offset=".6" stop-color="#5A4796"/><stop offset="1" stop-color="#A884D8"/></linearGradient>
-    <path d="M-0.9 -0.1 C-1.04 -0.12 -1.18 -0.06 -1.28 0.06" fill="none" stroke="${ink}" stroke-width=".1" stroke-linecap="round"/>
-    <path d="M-0.9 -0.1 C-1.04 -0.12 -1.18 -0.06 -1.28 0.06" fill="none" stroke="url(#gold)" stroke-width=".045" stroke-linecap="round"/>
-    <path d="M-0.12 -0.06 C-0.04 -0.2 0.1 -0.2 0.17 -0.08" fill="none" stroke="${ink}" stroke-width=".1"/>
-    <path d="M-0.12 -0.06 C-0.04 -0.2 0.1 -0.2 0.17 -0.08" fill="none" stroke="url(#gold)" stroke-width=".045"/>
-    ${lens(-0.51, -0.03, 0.4, 0.4, 'nearLens')}${lens(0.48, -0.03, 0.32, 0.385, 'farLens')}`,
+    ${glasses({ shape: round, rim: '#F3BC58', glass: 'url(#lensTint)', glint: 0.3, id: 'shade' })}`,
+  glasses: glasses({
+    shape: round,
+    rim: '#B5654A',
+    glass: 'rgba(255,255,255,.1)',
+    glint: 0.2,
+    id: 'clear',
+  }),
+  heartShades: `
+    <linearGradient id="heartTint" x1="0" y1="0" x2=".4" y2="1"><stop offset="0" stop-color="#8E2C6E"/><stop offset=".6" stop-color="#D2578F"/><stop offset="1" stop-color="#F59DBE"/></linearGradient>
+    ${glasses({ shape: heartLens, rim: '#FF9DC0', glass: 'url(#heartTint)', glint: 0.32, id: 'love' })}`,
   scarf: `
     <path d="M-0.66 1.16 C-0.82 1.42 -0.92 1.6 -0.96 1.78 L-0.46 1.86 C-0.36 1.6 -0.24 1.4 -0.16 1.2Z" fill="#C5486A" ${line(0.036)}/>
     <path d="M-0.92 1.66 L-0.43 1.74 M-0.86 1.54 L-0.39 1.62" stroke="#FFE3B0" stroke-width=".05"/>

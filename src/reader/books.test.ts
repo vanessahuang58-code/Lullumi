@@ -1,11 +1,13 @@
 import { describe, expect, it, jest } from '@jest/globals';
 
-import { smiles } from '@/avatar/options';
+import { startingLook } from '@/avatar/look';
+import { kidLayers, kids } from '@/avatar/options';
 import { coverArt } from '@/stories/coverArt';
 import { starterStories } from '@/stories/starter';
 
 import { BookLoadError, books, clockFaces, loadBook } from './books';
-import { spots } from './starring';
+import { pageSide, scenes } from './starring';
+import { stickerParts } from './stickers';
 
 jest.mock('@/stories/library');
 const { mockLoad } = jest.requireMock<{ mockLoad: { fails: number } }>('@/stories/library');
@@ -38,10 +40,19 @@ describe('loadBook', () => {
     const book = await loadBook('sock-monster-who-wanted-a-pair');
     expect(book?.pictures).toHaveLength(book?.story.scenes.length ?? -1);
     for (const picture of book?.pictures ?? []) {
-      const spot = spots.get(picture)!;
-      expect(spot.foot).toBeLessThanOrEqual(1);
-      expect(spot.foot - spot.tall).toBeGreaterThanOrEqual(0);
-      if (spot.smile !== undefined) expect(smiles).toContain(spot.smile);
+      const [x, y, w, h] = scenes.get(picture)!.box as [number, number, number, number];
+      expect(Math.min(x, y)).toBeGreaterThanOrEqual(0);
+      expect(Math.max(x + w, y + h)).toBeLessThanOrEqual(pageSide);
+    }
+    expect(scenes.has(book!.hero !== 'painted' && book!.hero ? book!.hero.face[0] : 0)).toBe(true);
+  });
+
+  it('draws every hairstyle of the builder in the starring style', () => {
+    for (const kid of kids) {
+      kidLayers[kid].hair.forEach((name, hairStyle) => {
+        const { hair } = stickerParts({ ...startingLook(kid), hairStyle });
+        expect([name, hair]).toEqual([name, expect.anything()]);
+      });
     }
   });
 

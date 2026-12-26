@@ -8,7 +8,7 @@ import { brand } from '@/theme/palette';
 
 import { clockFaces, type ClockFace } from './books';
 import { HeroInPicture } from './HeroInPicture';
-import { spots } from './starring';
+import { scenes } from './starring';
 
 /**
  * Slow drift: the picture creeps closer and sideways and back with a soft
@@ -106,7 +106,7 @@ export function MovingPicture({
   const still = reduced || !shown;
   const pace = night ? 1.5 : 1;
   const clock = clockFaces.get(picture);
-  const spot = spots.get(picture);
+  const scene = scenes.get(picture);
   const [bursts, setBursts] = useState<readonly Burst[]>([]);
   const nextBurst = useRef(0);
   const timers = useRef(new Set<ReturnType<typeof setTimeout>>());
@@ -151,7 +151,7 @@ export function MovingPicture({
         {clock === undefined ? null : (
           <TickingClock picture={picture} face={clock} still={still} pace={pace} />
         )}
-        {spot === undefined ? null : <HeroInPicture spot={spot} still={still} />}
+        {scene === undefined ? null : <HeroInPicture scene={scene} />}
       </Animated.View>
       {still
         ? null
