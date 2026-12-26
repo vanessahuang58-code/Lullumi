@@ -21,7 +21,9 @@ def main() -> None:
     )
     parser.add_argument('--ref', type=Path, nargs='*', default=[])
     parser.add_argument('--start', type=Path, help='a small sketch to paint over')
-    parser.add_argument('--strength', type=float, default=0.6, help='how much of it to repaint')
+    parser.add_argument(
+        '--strength', type=float, default=0.6, help='how much of the sketch to repaint'
+    )
     parser.add_argument('--seeds', type=int, nargs='+', default=[1])
     parser.add_argument('--steps', type=int, default=4)
     parser.add_argument('--width', type=int, default=1024)
@@ -30,6 +32,8 @@ def main() -> None:
     parser.add_argument('--lora', nargs='*', help='trained style files')
     parser.add_argument('--out', type=Path, required=True)
     args = parser.parse_args()
+    if args.start and args.start.parent.resolve() == args.out.resolve():
+        parser.error('Pick another --out folder: this one holds the sketch.')
 
     painter = Painter.load(quantize=8, model_path=args.model_path, lora_paths=args.lora)
     prompt = build(json.loads(args.plan.read_text()), read_recipe(args.style), painter.count_tokens)

@@ -2,8 +2,8 @@
 
 Paints book pages with FLUX.2 klein 4B on a Mac, for $0 a picture, through
 [mflux](https://github.com/filipstrand/mflux). It turns a page plan and one of our art styles into a
-prompt klein can follow, and can paint over a small sketch (`--width 512 --height 512`) larger and
-finer with `--start`.
+prompt klein can follow. To try ideas faster, paint small sketches first with `--width 512
+--height 512`, then paint the best one again, larger and finer, with `--start`.
 
 `python teach.py crayon --out teaching/crayon` paints 60 candidate pictures for teaching FLUX a style,
 from the looks and scenes in `teaching-pictures.json`, each with its caption. A person picks the 15 to

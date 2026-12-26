@@ -38,10 +38,12 @@ class PerfectModel:
     def __init__(self):
         self.tokenizers = {'qwen3': WordTokenizer()}
         self.vae = ColorVae()
+        self.seen = []
 
     def transformer(
         self, hidden_states, encoder_hidden_states, timestep, img_ids, txt_ids, guidance
     ):
+        self.seen.append(hidden_states)
         sigma = timestep / 1000
         return (hidden_states - encoder_hidden_states) / sigma
 
@@ -92,10 +94,13 @@ class PainterTest(unittest.TestCase):
         self.assertEqual(picture.size, (64, 32))
         self.assert_color(picture, (30, 20), RED)
 
-    def test_paints_over_a_sketch(self):
+    def test_starts_from_the_sketch(self):
+        painter = color_painter()
         sketch = Image.new('RGB', (32, 32), BLUE)
-        picture = color_painter().paint('red', seed=1, size=(64, 64), start=sketch, strength=0.6)
-        self.assert_color(picture, (40, 40), RED)
+        painter.paint('red', seed=1, size=(64, 64), start=sketch, strength=0.6)
+        blue, _ = painter._read('blue')
+        expected = 0.4 * blue + 0.6 * noise(1, 64, 64, 1)[0]
+        self.assertLess(mx.abs(painter.model.seen[0] - expected).max().item(), 1e-3)
 
     def test_refuses_what_it_cannot_paint(self):
         painter = color_painter()
