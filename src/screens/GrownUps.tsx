@@ -63,7 +63,7 @@ export function GrownUps() {
         ) : open ? (
           <Suspense fallback={<Waiting text={opening} />}>
             <Stack gap="6">
-              <YourAccount />
+              {accountsReady ? <YourAccount /> : null}
               <StoriesPerDay />
               <SafetyNotes />
             </Stack>
@@ -83,7 +83,6 @@ function YourAccount() {
   const [signOut, busy, failed] = useSubmit(async () => {
     await ctrl.fetch(logOut);
   });
-  if (!accountsReady) return null;
   return (
     <Card padding="4" radius="lg">
       <Stack gap="3">

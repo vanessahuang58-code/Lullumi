@@ -121,6 +121,11 @@ describe('logIn and logOut', () => {
     );
   });
 
+  it('says so when logging out fails', async () => {
+    mockAuth.signOut.mockResolvedValue({ error: { message: 'Network error' } });
+    await expect(logOut()).rejects.toBeInstanceOf(AccountProblem);
+  });
+
   it('logs out on this device only', async () => {
     mockAuth.signOut.mockResolvedValue({ error: null });
     await expect(logOut()).resolves.toMatchObject({ signedIn: false });
