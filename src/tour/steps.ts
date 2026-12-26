@@ -58,8 +58,8 @@ export const tourSteps: readonly TourStep[] = [
     title: 'Feelings and the world',
     say: 'Some books are about feelings and friends, and some visit parties all around the world.',
     grownUps:
-      'Friends and feelings, learn and discover, celebrations around the world, holidays and little mysteries.',
-    shelves: ['feelings', 'learn', 'cultures', 'seasons', 'mysteries'],
+      'Friends and feelings, learn and discover, true stories of great writers, celebrations around the world, holidays and little mysteries.',
+    shelves: ['feelings', 'learn', 'cultures', 'trueWriters', 'seasons', 'mysteries'],
   },
   {
     title: 'Fables',
