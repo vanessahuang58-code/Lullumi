@@ -437,7 +437,7 @@ const lower = (s: string) => s.toLowerCase().replace(/[’']/g, "'");
 const regionPatterns = Object.fromEntries(
   Object.entries(regions).map(([r, words]) => [
     r,
-    new RegExp(`(?<!\\p{L})(${words.join('|')})(?!\\p{L})`, 'u'),
+    new RegExp(`(?:^|[^\\p{L}])(${words.join('|')})(?!\\p{L})`, 'u'),
   ]),
 );
 

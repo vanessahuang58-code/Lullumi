@@ -1,0 +1,192 @@
+// The Cloudflare Worker "lullumi-painter": paints one picture for a page of a story a family
+// made, with FLUX.2 [klein] 4B on Cloudflare's Workers AI, checks it, and keeps it in the
+// pictures bucket. The app shows today's place picture whenever this says no.
+//
+//   POST /api/paint  { scene, style }  ->  200 { url }   the picture, painted now or before
+//                                          429 { reason: 'daily-limit' }
+//                                          422 { reason: 'check-failed' }
+//                                          400 / 403 for a bad or foreign ask
+//
+// It never costs money: Workers AI gives 10,000 free units a day, a picture with its check
+// uses about 110 (painting 104, check 4), and this stops at `dailyPictures` paintings a day
+// (UTC, Cloudflare's own day), well under that. Past the free units Cloudflare refuses on the free plan, too.
+// Nothing about the child is sent: the app sends the page's scene with the child's name
+// already taken out, and the book's style.
+//
+// A merge doesn't deploy this file. Deploy it with Cloudflare's API as a module Worker with
+// the bindings AI (Workers AI) and PICTURES (R2 bucket lullumi-pictures), on the routes
+// <host>/api/paint* for lullumi.app, test.lullumi.app and preview.lullumi.app.
+
+export const painter = '@cf/black-forest-labs/flux-2-klein-4b';
+export const checker = '@cf/google/gemma-4-26b-a4b-it';
+/** Paintings a day, tries included. 80 x about 110 units stays under the free 10,000. */
+export const dailyPictures = 80;
+/** A picture that fails its check gets one more try. */
+const tries = 2;
+const maxScene = 700;
+const maxStyle = 1200;
+const picturesHost = 'https://pictures.lullumi.app';
+const allowedOrigin = /^https:\/\/((test|preview)\.)?lullumi\.app$/;
+
+const answer = (body, status, origin) =>
+  Response.json(body, {
+    status,
+    headers: origin ? { 'Access-Control-Allow-Origin': origin, Vary: 'Origin' } : {},
+  });
+
+/** A key that names a picture by what it shows, so the same page is painted once. */
+async function keyOf(prompt) {
+  const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(prompt));
+  return [...new Uint8Array(hash)].map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+/** The words the painter gets: what happens first, then the look, as FLUX reads best. */
+export function promptOf(scene, style) {
+  return `Children's picture book illustration. ${scene.trim()} ${style.trim()} No words or letters anywhere in the picture.`;
+}
+
+/** Takes one of today's paintings, or says none are left. Safe when two asks come at once. */
+export async function takeOne(bucket, day, limit = dailyPictures) {
+  const name = `painter/days/${day}.json`;
+  for (let attempt = 0; attempt < 5; attempt++) {
+    const current = await bucket.get(name);
+    const used = current ? Number((await current.json()).used) || 0 : 0;
+    if (used >= limit) return false;
+    const body = JSON.stringify({ used: used + 1 });
+    // The day's first painting can race another, which only undercounts by one.
+    const stored = await bucket.put(
+      name,
+      body,
+      current ? { onlyIf: { etagMatches: current.etag } } : {},
+    );
+    // put answers null when someone else counted first; read again and retry.
+    if (stored) return true;
+  }
+  return false;
+}
+
+async function paint(ai, prompt, seed) {
+  const form = new FormData();
+  form.append('prompt', prompt);
+  form.append('width', '1024');
+  form.append('height', '1024');
+  form.append('seed', String(seed));
+  const body = new Response(form);
+  const out = await ai.run(painter, {
+    multipart: { body: body.body, contentType: body.headers.get('content-type') },
+  });
+  const image = out?.image ?? out?.result?.image;
+  if (typeof image !== 'string') throw new Error('The painter sent no picture');
+  return Uint8Array.from(atob(image), (c) => c.charCodeAt(0));
+}
+
+const checkQuestion = `You check pictures for a picture book app for children aged 2 to 8.
+Answer with JSON only: {"childSafe": true|false, "scary": true|false, "words": true|false, "brokenBodies": true|false}.
+childSafe is false for anything violent, frightening, adult or unkind.
+words is true if the picture shows any letters or writing.
+brokenBodies is true for extra or missing limbs, fingers merged together, two heads, or a face that is melted or doubled.`;
+
+/** Whether a painted picture may be shown to a child. */
+export async function passesCheck(ai, jpeg) {
+  let binary = '';
+  for (const b of jpeg) binary += String.fromCharCode(b);
+  const out = await ai.run(checker, {
+    messages: [
+      {
+        role: 'user',
+        content: [
+          { type: 'text', text: checkQuestion },
+          { type: 'image_url', image_url: { url: `data:image/jpeg;base64,${btoa(binary)}` } },
+        ],
+      },
+    ],
+    max_tokens: 60,
+    // Thinking first would use up max_tokens before the answer.
+    chat_template_kwargs: { enable_thinking: false },
+  });
+  const text = out?.response ?? out?.choices?.[0]?.message?.content ?? '';
+  const found = String(text).match(/\{[^}]*\}/);
+  if (!found) return false;
+  try {
+    const verdict = JSON.parse(found[0]);
+    return (
+      verdict.childSafe === true &&
+      verdict.scary === false &&
+      verdict.words === false &&
+      verdict.brokenBodies === false
+    );
+  } catch {
+    return false;
+  }
+}
+
+const painterWorker = {
+  async fetch(request, env) {
+    const origin = request.headers.get('Origin') ?? '';
+    const allowed = allowedOrigin.test(origin) ? origin : '';
+    if (request.method === 'OPTIONS') {
+      return new Response(null, {
+        status: allowed ? 204 : 403,
+        headers: allowed
+          ? {
+              'Access-Control-Allow-Origin': allowed,
+              'Access-Control-Allow-Methods': 'POST',
+              'Access-Control-Allow-Headers': 'Content-Type',
+              'Access-Control-Max-Age': '86400',
+              Vary: 'Origin',
+            }
+          : {},
+      });
+    }
+    if (request.method !== 'POST') return answer({ reason: 'post-only' }, 405, allowed);
+    if (!allowed) return answer({ reason: 'not-ours' }, 403, '');
+
+    let ask;
+    try {
+      ask = await request.json();
+    } catch {
+      return answer({ reason: 'bad-ask' }, 400, allowed);
+    }
+    const { scene, style } = ask ?? {};
+    if (
+      typeof scene !== 'string' ||
+      typeof style !== 'string' ||
+      !scene.trim() ||
+      scene.length > maxScene ||
+      style.length > maxStyle ||
+      // The app takes the child's name out; a slot left in means it didn't.
+      /[{}]/.test(scene)
+    ) {
+      return answer({ reason: 'bad-ask' }, 400, allowed);
+    }
+
+    const prompt = promptOf(scene, style);
+    const key = `painter/pages/${await keyOf(prompt)}.jpg`;
+    const url = `${picturesHost}/${key}`;
+    if (await env.PICTURES.head(key)) return answer({ url }, 200, allowed);
+
+    const day = new Date().toISOString().slice(0, 10);
+    for (let attempt = 0; attempt < tries; attempt++) {
+      if (!(await takeOne(env.PICTURES, day)))
+        return answer({ reason: 'daily-limit' }, 429, allowed);
+      let jpeg;
+      try {
+        jpeg = await paint(env.AI, prompt, attempt + 1);
+        if (!(await passesCheck(env.AI, jpeg))) continue;
+      } catch {
+        // Cloudflare's free units ran out, or the painter or checker failed: today's art then.
+        return answer({ reason: 'painter-unavailable' }, 503, allowed);
+      }
+      await env.PICTURES.put(key, jpeg, {
+        httpMetadata: {
+          contentType: 'image/jpeg',
+          cacheControl: 'public, max-age=31536000, immutable',
+        },
+      });
+      return answer({ url }, 200, allowed);
+    }
+    return answer({ reason: 'check-failed' }, 422, allowed);
+  },
+};
+
+export default painterWorker;

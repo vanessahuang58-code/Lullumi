@@ -10,6 +10,7 @@ import { BookReader } from '@/reader/BookReader';
 import type { Book } from '@/reader/books';
 import { getMadeStory, getStoryMakerReady } from '@/storyMaker/endpoints';
 import { kindHint } from '@/storyMaker/kindHints';
+import { useLivePictures } from '@/storyMaker/livePictures';
 import { pictureOf } from '@/storyMaker/pictures';
 import { IdeaBox, KindPicker, MakeRow, StoryStopCard } from '@/storyMaker/StoryStart';
 import { TrueBookPicker } from '@/storyMaker/TrueBookPicker';
@@ -52,15 +53,11 @@ export function MakeStory() {
 
 function MadeReader({ id }: { readonly id: string }) {
   const made = useSuspense(getMadeStory, { id });
-  const picture = pictureOf(made);
-  const book: Book = {
-    story: made.story,
-    // Until made stories are painted, every page shows the child and Lumi in
-    // the story's kind of place, which drifts and twinkles like the shelf's
-    // unpainted books.
-    pictures: made.story.scenes.map(() => picture),
-    hero: 'painted',
-  };
+  // Each page shows the child and Lumi in the story's kind of place, which
+  // drifts and twinkles like the shelf's unpainted books, until the picture
+  // maker has painted it.
+  const pictures = useLivePictures(made, pictureOf(made));
+  const book: Book = { story: made.story, pictures, hero: 'painted' };
   return (
     <>
       <Screen.Screen options={{ title: made.story.title }} />

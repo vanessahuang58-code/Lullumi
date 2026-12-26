@@ -55,6 +55,8 @@ export class MadeStory extends Entity {
   readonly heard: readonly string[] = [];
   /** The kind of place it happens, for its pictures. */
   readonly place?: Habitat;
+  /** The art style of its pictures: a style's number in src/artStyles/catalog.json. */
+  readonly pictureStyle?: number;
 
   static override key = 'MadeStory';
 }
@@ -89,6 +91,7 @@ function keepStory(id: string): readonly string[] {
   for (const old of gone) {
     forget(storyName(old));
     forget(bookmarkName(old));
+    forget(`made-pictures:${old}`);
   }
   save(storyListName, ids.slice(0, keptStories));
   return gone;
@@ -125,7 +128,11 @@ class NoStoryLeftError extends Error {
  * the shelf. Rejects once the day's new stories, or a trying family's free one, are made.
  */
 async function makeAndKeep(
-  make: () => Promise<Omit<SavedStory, 'id' | 'story'> & Pick<MadeStoryValues, 'story'>>,
+  make: () => Promise<
+    Pick<SavedStory, 'kind' | 'heard' | 'place'> &
+      Partial<Pick<SavedStory, 'pictureStyle'>> &
+      Pick<MadeStoryValues, 'story'>
+  >,
   onKeep?: () => void,
 ) {
   // Asked before making, so the second check below waits for nothing.
