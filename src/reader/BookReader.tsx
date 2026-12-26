@@ -16,12 +16,22 @@ import { useState } from 'react';
 import { StyleSheet } from 'react-native';
 
 import { NameBox } from '@/safety/NameBox';
+import { canPrint } from '@/print/printBook';
+import { PrintSetup } from '@/print/PrintSetup';
 import { useKindWords } from '@/safety/useKindWords';
-import { storyPages, storyVersion, stretchAvailable, withName } from '@/stories/starter/reading';
+import {
+  answerLabels,
+  farewell,
+  grownUpsNote,
+  storyPages,
+  storyVersion,
+  stretchAvailable,
+  withName,
+} from '@/stories/starter/reading';
 import { themes } from '@/theme/themes';
 import { buttonGlow } from '@/ui/buttonGlow';
-import { ChoiceChips } from '@/ui/ChoiceChips';
 import { GlowHeading } from '@/ui/GlowHeading';
+import { Choices } from '@/ui/Choices';
 import { Page } from '@/ui/Page';
 import { PageTitle } from '@/ui/PageTitle';
 import {
@@ -57,11 +67,15 @@ export function BookReader({ book }: { readonly book: Book }) {
   return night ? <SilkProvider theme={themes.dark}>{reader}</SilkProvider> : reader;
 }
 
-/** Which screen shows: the cover, a step of the book, or goodnight after a bookmark. */
+/**
+ * Which screen shows: the cover, a step of the book, goodnight after a
+ * bookmark, or getting the book ready to print.
+ */
 type Place =
   | { readonly at: 'cover' }
   | { readonly at: 'step'; readonly step: number }
-  | { readonly at: 'saved' };
+  | { readonly at: 'saved' }
+  | { readonly at: 'print' };
 
 function BookFlow({ book, night }: { readonly book: Book; readonly night: boolean }) {
   const glow = night ? buttonGlow.dim : buttonGlow.bright;
@@ -82,9 +96,13 @@ function BookFlow({ book, night }: { readonly book: Book; readonly night: boolea
   const resumeAt = bookmark.step < steps.length - 1 ? bookmark.step : 0;
   const restAt = steps.findIndex((step) => step.kind === 'rest');
 
-  /** Opens the book as `heroName`, the name box's text with any blocked words out. */
-  function open(heroName: string, from: number, picks: readonly number[]) {
+  /** Keeps the hero's name (the name box's text with any blocked words out) for every book. */
+  function keepHero(heroName: string) {
     void ctrl.fetch(saveReaderSettings, { ...hero, name: heroName.trim() });
+  }
+
+  function open(heroName: string, from: number, picks: readonly number[]) {
+    keepHero(heroName);
     setProgress({ picks, keptGoing: restAt >= 0 && from > restAt });
     setPlace({ at: 'step', step: from });
   }
@@ -124,11 +142,27 @@ function BookFlow({ book, night }: { readonly book: Book; readonly night: boolea
         resumeAt={resumeAt}
         onOpen={(heroName) => open(heroName, 0, [])}
         onResume={(heroName) => open(heroName, resumeAt, bookmark.picks)}
+        onPrint={(heroName) => {
+          keepHero(heroName);
+          setPlace({ at: 'print' });
+        }}
       />
     );
   }
 
   const name = hero.name.trim();
+  const version = storyVersion(hero.grade, hero.words);
+
+  if (place.at === 'print') {
+    return (
+      <PrintSetup
+        book={book}
+        hero={name}
+        version={version}
+        onBack={() => setPlace({ at: 'cover' })}
+      />
+    );
+  }
 
   if (place.at === 'saved') {
     return (
@@ -143,7 +177,7 @@ function BookFlow({ book, night }: { readonly book: Book; readonly night: boolea
     );
   }
 
-  const pages = storyPages(story, storyVersion(hero.grade, hero.words), name);
+  const pages = storyPages(story, version, name);
   const shown = steps.slice(0, reachableSteps(steps, progress));
   const current = Math.min(place.step, shown.length - 1);
   const next = current + 1 < shown.length ? current + 1 : undefined;
@@ -168,7 +202,7 @@ function BookFlow({ book, night }: { readonly book: Book; readonly night: boolea
         return (
           <Question
             ask={withName(moment.ask, name)}
-            options={moment.options.map((o) => `${o.icon} ${withName(o.label, name)}`)}
+            options={answerLabels(moment, name)}
             picked={progress.picks[step.choice] ?? -1}
             onPick={(option) => pick(step.choice, option, at)}
           />
@@ -183,18 +217,11 @@ function BookFlow({ book, night }: { readonly book: Book; readonly night: boolea
           />
         );
       case 'end':
-        return night ? (
+        return (
           <Ending
-            icon="🌙"
-            title={`Goodnight, ${name}.`}
-            note={`For grown-ups: ${story.lesson}`}
-            onAgain={() => setPlace({ at: 'cover' })}
-          />
-        ) : (
-          <Ending
-            icon="🎉"
-            title={`Adventure complete, ${name}!`}
-            note={`For grown-ups: ${story.lesson}`}
+            icon={night ? '🌙' : '🎉'}
+            title={farewell(story, name)}
+            note={grownUpsNote(story)}
             onAgain={() => setPlace({ at: 'cover' })}
           />
         );
@@ -261,6 +288,7 @@ function Cover({
   resumeAt,
   onOpen,
   onResume,
+  onPrint,
 }: {
   readonly book: Book;
   readonly hero: ReaderSettingsValues;
@@ -272,6 +300,8 @@ function Cover({
   /** With the hero's name, checked for blocked words. */
   readonly onOpen: (heroName: string) => void;
   readonly onResume: (heroName: string) => void;
+  /** Get the book ready to print as a paper book, with the hero's name in it. */
+  readonly onPrint: (heroName: string) => void;
 }) {
   const { story } = book;
   const night = story.mood === 'bedtime';
@@ -369,6 +399,15 @@ function Cover({
           >
             {resumeAt > 0 ? '↺ Start over' : '📖 Open the book'}
           </Button>
+          <Button
+            tone="accent"
+            variant="soft"
+            size="lg"
+            disabled={!ready || !canPrint}
+            onPress={() => whenNamed(onPrint)}
+          >
+            🖨️ Print
+          </Button>
         </Inline>
       </Stack>
     </Page>
@@ -378,16 +417,6 @@ function Cover({
 /** "1st grade", or "Kindergarten" and "Preschool" as they are. */
 function gradeName(grade: SchoolGrade): string {
   return /^\d/.test(grade) ? `${schoolGradeLabels[grade]} grade` : schoolGradeLabels[grade];
-}
-
-/** A row of buttons that picks one value, for a grown-up setting. */
-function Choices<V extends string>(props: Parameters<typeof ChoiceChips<V>>[0]) {
-  return (
-    <Stack gap="2">
-      <Text role="label">{props.label}</Text>
-      <ChoiceChips {...props} />
-    </Stack>
-  );
 }
 
 /** One page: its painting, then the words, big enough to read together. */

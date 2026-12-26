@@ -2,8 +2,7 @@ import { Button, type ButtonProps } from '@reactive/silk-native';
 import { Link, type Href } from 'expo-router';
 import { StyleSheet, Text as Words } from 'react-native';
 
-import { brand } from '@/theme/palette';
-import { playful } from '@/theme/themes';
+import { brand, playful } from '@/theme/palette';
 
 import { buttonGlow } from './buttonGlow';
 

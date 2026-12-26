@@ -7,8 +7,7 @@ import cloud from '@/assets/brand/times/cloud.png';
 import moon from '@/assets/brand/times/moon.png';
 import sun from '@/assets/brand/times/sun.png';
 import { moods, type Mood } from '@/stories/catalog';
-import { brand } from '@/theme/palette';
-import { playful } from '@/theme/themes';
+import { brand, playful } from '@/theme/palette';
 import { BouncyHeading } from '@/ui/BouncyHeading';
 import { Stars } from '@/ui/Twinkle';
 

@@ -97,3 +97,28 @@ export const storybook = {
   tab: '#F3E3C6',
   tabEdge: '#B89A6A',
 } as const;
+
+/** Body text: Nunito, rounded and easy for early readers. */
+export const sans = 'Nunito, ui-rounded, system-ui, sans-serif';
+/**
+ * Display: Macondo Swash Caps, rustic fairy-tale letters with a flourish on the
+ * capitals (fills Silk's `serif` slot). It comes in one weight; on the web Fredoka
+ * covers the few letters it lacks (Hawaiian names); phones use their own for those.
+ */
+export const display = '"Macondo Swash Caps", Fredoka, ui-rounded, system-ui, sans-serif';
+/** Round and bouncy, for the few words children look for first: the times of day and the main buttons. */
+export const playful = 'Fredoka, ui-rounded, system-ui, sans-serif';
+
+/** A printed book's paper and ink, the same in light and dark: printers print on white. */
+export const paper = {
+  sheet: '#ffffff',
+  ink: schemeSurfaces.light.textPrimary,
+  softInk: schemeSurfaces.light.textSecondary,
+  faintInk: '#8a84a6',
+  line: '#b9b3d6',
+  /** A coloring page's outlines: pure black, the strongest line for a child to color up to. */
+  outline: '#000000',
+  /** The dashed frame a child draws in. */
+  frame: '#9a94b8',
+  shadow: 'rgba(20, 16, 48, 0.25)',
+} as const;
