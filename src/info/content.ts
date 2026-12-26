@@ -56,7 +56,7 @@ export const welcome = {
 export const howItWorks = {
   hero: {
     title: 'Make your hero',
-    text: 'Type your child’s name, and the story is about them. Soon they can also pick the look, the outfit and a companion.',
+    text: 'Try it now: type your child’s name, pick a simple look, and read a book about them. The full character maker is coming soon.',
   },
   book: {
     title: 'Open a book',

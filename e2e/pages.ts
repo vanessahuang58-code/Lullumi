@@ -9,6 +9,7 @@ export const pages = [
   'read?book=night-the-stars-fell-down',
   'read?book=night-bakery',
   'make',
+  'try',
   'grown-ups',
   'world',
   'contact',

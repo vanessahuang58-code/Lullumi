@@ -13,6 +13,7 @@ import { Link } from 'expo-router';
 import { useId } from 'react';
 import { StyleSheet, View } from 'react-native';
 
+import { AccountPerks } from '@/account/AccountPerks';
 import { SignUpButton } from '@/account/SignUpButton';
 import { tellAGrownUp, TuckedAway } from '@/safety/KindNotes';
 import { brand } from '@/theme/palette';
@@ -153,6 +154,7 @@ export function StoryStopCard({
           heading="✨ Want another story?"
           text="Ask your grown-up to sign up, and Lumi can make you more. Your first story is saved in your library to read again."
         >
+          <AccountPerks />
           <Inline gap="3" justify="center" wrap="wrap" testID="sign-up-for-more">
             <SignUpButton />
             <LibraryButton soft />
