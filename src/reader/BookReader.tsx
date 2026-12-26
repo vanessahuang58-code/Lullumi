@@ -26,8 +26,9 @@ import {
 import { useClock, useTimeOfDay } from '@/modes/useMode';
 import { canPrint } from '@/print/printBook';
 import { PrintSetup } from '@/print/PrintSetup';
+import { getAvatarLook } from '@/avatar/look';
 import { MysteryPrize } from '@/prizes/MysteryPrize';
-import { countBookForPrizes, getPrizes } from '@/prizes/prizes';
+import { countBookForPrizes, getPrizes, prizesLeft } from '@/prizes/prizes';
 import type { Narration } from '@/reading/recordedVoice';
 import {
   getRecordings,
@@ -165,6 +166,9 @@ function BookFlow({
   const tonight = useSuspense(getTonight, { night: nightKey });
   const treasure = useSuspense(getTreasure);
   const prizes = useSuspense(getPrizes);
+  const look = useSuspense(getAvatarLook);
+  const [prizeFor] = prizes.waiting;
+  const prizeWaits = !!prizeFor && prizesLeft(prizeFor, prizes, look).length > 0;
   /**
    * What the cover changed and has not saved yet. Only this is saved, so a book
    * left open under the grown-ups page doesn't undo what was changed there.
@@ -477,7 +481,7 @@ function BookFlow({
             <Suspense fallback={null}>{english ? <HowItFelt /> : null}</Suspense>
             {night ? (
               // Bedtime ends calmly: the boxes wait on the home page for the day.
-              prizes.waiting.length > 0 ? (
+              prizeWaits ? (
                 <Inline gap="3" align="center" justify="center" wrap="nowrap">
                   <Text role="body" style={[styles.center, { flexShrink: 1 }]}>
                     {copy.prizeInTheMorning}

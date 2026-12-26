@@ -100,20 +100,30 @@ function fits(prize: Prize, look: LookValues): boolean {
 }
 
 /**
- * A prize for each box, all different and none won before: from the theme when
- * the prize is for one. Otherwise any prize, but a theme's only once a book of
- * that theme has been read. Fewer when that many aren't left.
+ * What this child can still win for a reason, none won before: the theme's own
+ * prizes when it is for one. Otherwise any prize, but a theme's only once a
+ * book of that theme has been read.
  */
-export function fillBoxes(
+export function prizesLeft(
   reason: Reason,
   { themes, won }: Pick<PrizeValues, 'themes' | 'won'>,
   look: LookValues,
-  random: () => number = Math.random,
 ): readonly Prize[] {
   const left = allPrizes.filter((prize) => !won.includes(prizeKey(prize)) && fits(prize, look));
   const themed = left.filter((prize) => prize.theme === reason);
-  const any = left.filter((prize) => !prize.theme || themes.includes(prize.theme));
-  const from = [...(themed.length > 0 ? themed : any)];
+  return themed.length > 0
+    ? themed
+    : left.filter((prize) => !prize.theme || themes.includes(prize.theme));
+}
+
+/** A prize for each box, all different. Fewer when that many aren't left. */
+export function fillBoxes(
+  reason: Reason,
+  prizes: Pick<PrizeValues, 'themes' | 'won'>,
+  look: LookValues,
+  random: () => number = Math.random,
+): readonly Prize[] {
+  const from = [...prizesLeft(reason, prizes, look)];
   const boxes: Prize[] = [];
   while (boxes.length < boxCount && from.length > 0)
     boxes.push(...from.splice(Math.floor(random() * from.length), 1));

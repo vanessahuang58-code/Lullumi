@@ -184,7 +184,9 @@ function Boxes({
     );
   }
 
-  const why = reason === 'books' ? undefined : words.themes[reason];
+  // A theme whose prizes are all won gives any prize, so the boxes don't claim the theme.
+  const themed = prizes.every((prize) => prize.theme === reason);
+  const why = reason === 'books' || !themed ? undefined : words.themes[reason];
   return (
     <Stack gap="4" align="center" style={styles.full}>
       <Text role="heading" style={styles.center}>
