@@ -19,6 +19,9 @@ import {
   petThingSheets,
   wornSheet,
 } from './art';
+import { ToyPicture } from '@/toy/ToyInHand';
+import type { ToyValues } from '@/toy/toy';
+
 import { Crop } from './Crop';
 import {
   type Accessory,
@@ -181,6 +184,22 @@ function AccessoryPicture({
   );
 }
 
+/** The child's own toy, as painted from their photo. */
+export function toyOption(toy: ToyValues): Option {
+  return {
+    label: 'My favorite toy',
+    render: ({ w, h }) => {
+      const s = Math.min((w * 0.82) / toy.width, (h * 0.82) / toy.height);
+      const [across, down] = [toy.width * s, toy.height * s];
+      return (
+        <View style={{ width: w, height: h }}>
+          <ToyPicture toy={toy} box={[(w - across) / 2, (h - down) / 2, across, down]} />
+        </View>
+      );
+    },
+  };
+}
+
 /** A drawn friend's face, filling the cell. */
 export function drawnPetOption(label: string, frame: number): Option {
   return {
@@ -245,6 +264,23 @@ export function wordOption(label: string): Option {
 }
 
 /** Nothing worn or no markings: the "not this" ring, with its word under it. */
+/** A plus: something of the child's own goes here. */
+export function addOption(label: string): Option {
+  return {
+    label,
+    render: ({ w, h }) => (
+      <View style={{ width: w, height: h, alignItems: 'center', justifyContent: 'center' }}>
+        <Text style={styles.plus} accessible={false}>
+          +
+        </Text>
+        <Text role="label" style={styles.plusLabel} accessible={false} numberOfLines={1}>
+          {label}
+        </Text>
+      </View>
+    ),
+  };
+}
+
 export function noneOption(label = 'None'): Option {
   return {
     label,
@@ -335,4 +371,6 @@ export function markingOption(label: string, pet: PetId, marking: number, fur: s
 }
 const styles = StyleSheet.create({
   middle: { flex: 1, alignItems: 'center', justifyContent: 'center' },
+  plus: { color: storybook.gold, fontSize: 40, lineHeight: 42, fontWeight: '700' },
+  plusLabel: { color: storybook.ink, fontSize: 13, lineHeight: 18, fontWeight: '700' },
 });

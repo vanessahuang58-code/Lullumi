@@ -35,6 +35,8 @@ import {
   type HairMagic,
   type Kid,
 } from './options';
+import { ToyInHand } from '@/toy/ToyInHand';
+
 import { Zoom } from './zoom';
 
 /** A gentle sway, as if breathing. */
@@ -172,7 +174,13 @@ export function Hero({
           ) : null,
         )}
         {head ? <HairBehind look={look} hat={worn.some((a) => a.hat)} magic={magic} /> : null}
-        {clothes ? <Clothes look={look} bag={worn.find((a) => a.sheet === 'held')} /> : null}
+        {clothes ? (
+          <Clothes
+            look={look}
+            bag={worn.find((a) => a.sheet === 'held')}
+            toy={worn.some((a) => a.sheet === 'toy')}
+          />
+        ) : null}
         {painted.map((a) =>
           a.place === 'head' ? null : <PieceOn key={a.name} look={look} name={a.frame} />,
         )}
@@ -370,9 +378,12 @@ function Head({
 function Clothes({
   look,
   bag,
+  toy,
 }: {
   readonly look: LookValues;
   readonly bag: Accessory | undefined;
+  /** Whether the child's favorite toy comes along. */
+  readonly toy: boolean;
 }) {
   const {
     outfits,
@@ -427,7 +438,54 @@ function Clothes({
       {bag ? (
         <Bag name={bag.frame} kid={look.kid} grip={outfit.pocket ? gripPocket : grip} />
       ) : null}
+      {toy ? (
+        <ToyInHand
+          kid={look.kid}
+          pocket={outfit.pocket}
+          fingers={
+            <>
+              <Hand {...top} kid={look.kid} index={topFrame.skin} tint={skin} />
+              <Hand {...top} kid={look.kid} index={topFrame.shade} />
+            </>
+          }
+        />
+      ) : null}
     </>
+  );
+}
+
+/** The free hand, on the picture's right, from the wrist down. */
+const freeHand: Readonly<Record<Kid, readonly [number, number, number, number]>> = {
+  girl: [262, 322, 38, 42],
+  boy: [274, 432, 42, 54],
+};
+
+/** Just the free hand out of a top's frame, to go over what it holds. */
+function Hand({
+  source,
+  box: [x, y, w, h],
+  index,
+  count,
+  tint,
+  kid,
+}: {
+  readonly source: number;
+  readonly box: readonly [number, number, number, number];
+  readonly index: number;
+  readonly count: number;
+  readonly tint?: string;
+  readonly kid: Kid;
+}) {
+  const [left, top, across, down] = freeHand[kid];
+  return (
+    <Crop
+      source={source}
+      sheet={[w, h * count]}
+      from={[left - x, index * h + top - y]}
+      at={[left, top]}
+      size={[Math.min(across, x + w - left), Math.min(down, y + h - top)]}
+      tint={tint}
+    />
   );
 }
 

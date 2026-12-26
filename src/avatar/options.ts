@@ -312,18 +312,18 @@ export function shoesWith(kid: Kid, outfit: number): number {
  * Where an accessory goes. A kid wears one per place: picking another in the
  * same place swaps it. So there is one thing on the head, one on the face.
  */
-export type Place = 'head' | 'face' | 'ears' | 'neck' | 'bag';
+export type Place = 'head' | 'face' | 'ears' | 'neck' | 'bag' | 'toy';
 
 /**
  * Accessories. `worn` ones are drawn around the kid's own head, `held` ones are
  * painted bags hanging from the hand, `piece` ones are paintings cut to fit each
- * kid (pieces.ts), and `hair` ones are magic in the hairstyle itself, with their
- * own layers for each.
+ * kid (pieces.ts), `hair` ones are magic in the hairstyle itself, with their own
+ * layers for each, and `toy` is the family's own (src/toy/).
  */
 export interface Accessory {
   readonly name: string;
   readonly place: Place;
-  readonly sheet: 'worn' | 'held' | 'hair' | 'piece';
+  readonly sheet: 'worn' | 'held' | 'hair' | 'piece' | 'toy';
   /** Its name in the worn sheet, among the pieces or among the bags. */
   readonly frame: string;
   /** The only kid it is made for. */
@@ -433,7 +433,10 @@ export const accessories = [
     back: 'backpackBehind',
     only: 'boy',
   },
+  { name: 'Favorite toy', place: 'toy', sheet: 'toy', frame: 'toy' },
 ] as const satisfies readonly Accessory[];
+/** The child's own toy, among the accessories. */
+export const favoriteToy = accessories.findIndex((a) => a.sheet === 'toy');
 export type AccessoryName = (typeof accessories)[number]['name'];
 
 /** Magic that runs through the hair, whatever its style and colour. */
