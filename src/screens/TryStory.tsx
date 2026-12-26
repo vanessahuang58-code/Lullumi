@@ -179,7 +179,7 @@ function Maker({
                   accessible={false}
                 />
                 <Text role="label" style={styles.moreWords}>
-                  {hairstylesWithAccount}+ more
+                  {hairstylesWithAccount}+ styles
                 </Text>
               </Pressable>
             )}
