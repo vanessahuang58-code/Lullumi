@@ -9,6 +9,11 @@ Paints book pages with FLUX.2 klein 4B on a Mac, for $0 a picture. It adds to
 | `redraw` | Paints a small sketch again, larger and finer. Paint sketches with `--width 512 --height 512`.      |
 | `repair` | Repaints one spot (a hand, a face) zoomed in. Every pixel outside the soft edge stays the same.     |
 
+`python teach.py crayon --out teaching/crayon` paints 60 candidate pictures for teaching FLUX a style,
+from the looks and scenes in `teaching-pictures.json`, each with its caption. A person picks the 15 to
+40 best before any training. Use pictures painted by klein on the Mac: Google's and OpenAI's terms, and
+Black Forest Labs' terms for hosted FLUX (Cloudflare included), limit training on their pictures.
+
 It isn't part of the app, and CI doesn't run it.
 
 ## Use
