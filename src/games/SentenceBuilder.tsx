@@ -1,5 +1,5 @@
 import { Button, Card, Inline, Stack, Text } from '@reactive/silk-native';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { StyleSheet } from 'react-native';
 
 import { say } from '@/reading/speech';
@@ -20,10 +20,6 @@ export function SentenceBuilder({
 }) {
   const round = useRound(() => sentenceRound(grade));
   const sentence = round.question;
-
-  useEffect(() => {
-    if (sentence) say(sentence);
-  }, [sentence]);
 
   if (!sentence) {
     return (

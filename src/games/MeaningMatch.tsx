@@ -1,4 +1,4 @@
-import { Button, Heading, Stack } from '@reactive/silk-native';
+import { Button, Heading, Inline, Stack } from '@reactive/silk-native';
 import { StyleSheet } from 'react-native';
 
 import { say } from '@/reading/speech';
@@ -7,6 +7,7 @@ import { isPracticeWord } from '@/reading/vocab';
 import type { Grade } from './content';
 import { wordToRead } from '@/theme/palette';
 import { buttonGlow } from '@/ui/buttonGlow';
+import { ReadToMe } from '@/ui/ReadToMe';
 import { GameShell, RoundDone } from './GameShell';
 import type { GameInfo } from './games';
 import { meaningRound } from './rounds';
@@ -42,20 +43,23 @@ export function MeaningMatch({ game, grade }: { readonly game: GameInfo; readonl
         </Button>
         <Stack gap="3" style={styles.choices}>
           {choices.map((choice) => (
-            <Button
-              key={choice.word}
-              tone="accent"
-              variant="soft"
-              size="lg"
-              style={[styles.choice, buttonGlow.bright]}
-              disabled={round.cheering}
-              onPress={() => {
-                if (choice === answer) round.correct();
-                else round.miss(`Hmm, that one means “${choice.word}”. Try another!`);
-              }}
-            >
-              {choice.meaning}
-            </Button>
+            // Hearing a meaning doesn't give the answer away, so each one has a speaker.
+            <Inline key={choice.word} gap="3" align="center" wrap="nowrap">
+              <Button
+                tone="accent"
+                variant="soft"
+                size="lg"
+                style={[styles.choice, buttonGlow.bright]}
+                disabled={round.cheering}
+                onPress={() => {
+                  if (choice === answer) round.correct();
+                  else round.miss(`Hmm, that one means “${choice.word}”. Try another!`);
+                }}
+              >
+                {choice.meaning}
+              </Button>
+              <ReadToMe size="small" text={choice.meaning} />
+            </Inline>
           ))}
         </Stack>
         {round.canSkip ? (
@@ -70,5 +74,5 @@ export function MeaningMatch({ game, grade }: { readonly game: GameInfo; readonl
 
 const styles = StyleSheet.create({
   choices: { width: '100%', maxWidth: 520 },
-  choice: { minHeight: 64, justifyContent: 'flex-start' },
+  choice: { flex: 1, minHeight: 64, justifyContent: 'flex-start' },
 });

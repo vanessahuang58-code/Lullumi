@@ -6,9 +6,6 @@ import { say } from '@/reading/speech';
 
 import { buttonGlow } from './buttonGlow';
 
-/** Little pictures in the words, which a voice would read out by name ("house with garden"). */
-const emoji = /[\p{Extended_Pictographic}\u{FE0F}\u{200D}]/gu;
-
 /**
  * A speaker button that reads `text` aloud, for children who can't read it
  * yet. The voice starts only from a tap on it: nothing talks by itself.
@@ -32,16 +29,25 @@ export function ReadToMe({
       size="lg"
       style={[size === 'big' ? styles.big : styles.small, buttonGlow.bright]}
       accessibilityLabel={label}
-      onPress={() => say(text.replace(emoji, '').trim(), { language })}
+      onPress={() => say(spoken(text), { language })}
     >
-      <Text role={size === 'big' ? 'headingLg' : 'headingSm'} accessible={false}>
+      <Text role="headingLg" style={size === 'small' && styles.smallIcon} accessible={false}>
         🔊
       </Text>
     </Button>
   );
 }
 
+/** The words to say: pictures like 🔊 or ⭐ are for the eyes, so the voice skips them. */
+export function spoken(text: string): string {
+  return text
+    .replace(/[\p{Extended_Pictographic}\u{FE0F}\u{200D}]/gu, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
 const styles = StyleSheet.create({
+  smallIcon: { fontSize: 26, lineHeight: 32 },
   big: { width: 72, height: 72, borderRadius: 36, justifyContent: 'center', paddingHorizontal: 0 },
   small: {
     width: 52,
