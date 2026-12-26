@@ -59,7 +59,7 @@ export function TrueBookPicker({ starter }: { readonly starter: StoryStarter }) 
                 accessibilityRole="radio"
                 accessibilityLabel={one.name}
                 {...a11yState({ checked: selected })}
-                onPress={() => pick(one.id, [])}
+                onPress={() => selected || pick(one.id, [])}
               >
                 {`${one.icon} ${one.name}`}
               </Button>

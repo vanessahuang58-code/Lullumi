@@ -58,6 +58,7 @@ describe('topicIn', () => {
   it.each([
     ['why do SHARKS have so many teeth?', 'sharks'],
     ['a butterfly', 'butterflies'],
+    ['T-Rex!', 'dinosaurs'],
     ['octopuses and the moon', 'octopuses'],
     ['the moon and octopuses', 'moon'],
   ])('hears the topic in "%s"', (said, id) => {

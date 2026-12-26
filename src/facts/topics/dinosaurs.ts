@@ -18,7 +18,16 @@ export const dinosaurs: Topic = {
   icon: '🦕',
   name: 'Dinosaurs',
   title: 'The Real Dinosaurs',
-  words: ['dinosaur', 'dino', 'fossil', 'triceratops', 'stegosaurus', 'tyrannosaurus', 'trex'],
+  words: [
+    'dinosaur',
+    'dino',
+    'fossil',
+    'triceratops',
+    'stegosaurus',
+    'tyrannosaurus',
+    'trex',
+    't rex',
+  ],
   place: 'long-ago',
   hello: {
     tiny: 'Hi, {name}! Big footprints!',

@@ -51,7 +51,7 @@ export interface Topic {
   /** On its button: "Sharks". */
   readonly name: string;
   readonly title: string;
-  /** Words in what a child types that mean this topic, lowercase; plurals count by themselves. */
+  /** Words in what a child types that mean this topic, lowercase; plurals in s and es count by themselves. */
   readonly words: readonly string[];
   /** The new friends in made-up stories who are this animal: "humpback whale". */
   readonly friends?: RegExp;
