@@ -21,7 +21,13 @@ export function HomeWelcome() {
           {...howItWorks.hero}
           picture={hero}
           label="The character maker: a girl and her purple cat beside rows of looks, skin tones, hair, outfits and companions to pick."
-        />
+        >
+          <Link href="/try" asChild>
+            <Button variant="soft" tone="accent" size="md">
+              Try your own story
+            </Button>
+          </Link>
+        </Step>
         <Step
           {...howItWorks.book}
           picture={openABook}
@@ -111,11 +117,13 @@ function Step({
   label,
   title,
   text,
+  children,
 }: {
   readonly picture: number;
   readonly label: string;
   readonly title: string;
   readonly text: string;
+  readonly children?: ReactNode;
 }) {
   return (
     <View style={styles.step}>
@@ -127,6 +135,7 @@ function Step({
       />
       <View style={styles.stepWords}>
         <Point title={title} text={text} />
+        {children ? <Inline style={styles.stepMore}>{children}</Inline> : null}
       </View>
     </View>
   );
@@ -193,6 +202,7 @@ const styles = StyleSheet.create({
     aspectRatio: 1.5,
     borderRadius: 24,
   },
+  stepMore: { marginTop: 12 },
   stepWords: { flexGrow: 1, flexShrink: 1, flexBasis: 240 },
   friends: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 28 },
   friendsArt: { flexGrow: 1, flexShrink: 1, flexBasis: 280, aspectRatio: 1.57, borderRadius: 24 },

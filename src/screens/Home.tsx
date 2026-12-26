@@ -78,7 +78,7 @@ export function Home() {
             Try Lullumi first. No account needed.
           </Text>
           <Inline gap="3" justify="center" align="center" wrap="wrap">
-            <SparkLink href="/world">Read a story free</SparkLink>
+            <SparkLink href="/try">Try your own story</SparkLink>
             <SignUpButton />
           </Inline>
           <Inline justify="center">

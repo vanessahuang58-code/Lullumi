@@ -19,6 +19,8 @@ async function leafBoxes(page: Page) {
       if (style.visibility === 'hidden' || style.display === 'none') continue;
       // Text kept only for screen readers is out of sight by design.
       if (el.closest('[data-testid="sr-only"]')) continue;
+      // A picture made of layered parts (a hero in a painting) is one picture: only its frame counts.
+      if (el.parentElement?.closest('[role="img"]')) continue;
       // See-through lights and vines that sit over what's near them by design.
       if (
         el.closest(

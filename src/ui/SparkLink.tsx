@@ -1,4 +1,4 @@
-import { Button } from '@reactive/silk-native';
+import { Button, type ButtonProps } from '@reactive/silk-native';
 import { Link, type Href } from 'expo-router';
 import { StyleSheet, Text as Words } from 'react-native';
 
@@ -19,15 +19,30 @@ export function SparkLink({
 }) {
   return (
     <Link href={href} asChild>
-      <Button
-        tone="accent"
-        variant={soft ? 'soft' : 'solid'}
-        size="lg"
-        style={soft ? buttonGlow.bright : styles.spark}
-      >
-        <Words style={soft ? styles.words : styles.lightWords}>{children}</Words>
-      </Button>
+      <SparkButton soft={soft}>{children}</SparkButton>
     </Link>
+  );
+}
+
+/** The same as a button, for what stays on the page. */
+export function SparkButton({
+  soft = false,
+  children,
+  ...rest
+}: Omit<ButtonProps, 'children' | 'style' | 'tone' | 'variant' | 'size'> & {
+  readonly soft?: boolean;
+  readonly children: string;
+}) {
+  return (
+    <Button
+      {...rest}
+      tone="accent"
+      variant={soft ? 'soft' : 'solid'}
+      size="lg"
+      style={soft ? buttonGlow.bright : styles.spark}
+    >
+      <Words style={soft ? styles.words : styles.lightWords}>{children}</Words>
+    </Button>
   );
 }
 
