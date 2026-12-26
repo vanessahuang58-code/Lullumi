@@ -47,6 +47,31 @@ describe('share-assets', () => {
     );
   });
 
+  it('shares story scripts too, but keeps a script of its own', () => {
+    write('_expo/static/js/web/cinderella-aa.js', 'story');
+    write(`${preview}/_expo/static/js/web/cinderella-aa.js`, 'story');
+    write(
+      `${preview}/_expo/static/js/web/index-bb.js`,
+      `"/Site/${preview}/_expo/static/js/web/cinderella-aa.js"`,
+    );
+    write(
+      `${preview}/index.html`,
+      `<script src="/Site/${preview}/_expo/static/js/web/index-bb.js"></script>`,
+    );
+    share();
+    expect(has(`${preview}/_expo/static/js/web/cinderella-aa.js`)).toBe(false);
+    expect(read(`${preview}/_expo/static/js/web/index-bb.js`)).toBe(
+      '"/Site/_expo/static/js/web/cinderella-aa.js"',
+    );
+    expect(read(`${preview}/index.html`)).toContain(`/Site/${preview}/_expo/`);
+
+    git('add', '-A');
+    git('commit', '-q', '-m', 'Publish');
+    rmSync(join(site, '_expo'), { recursive: true });
+    share();
+    expect(read('_expo/static/js/web/cinderella-aa.js')).toBe('story');
+  });
+
   it('keeps a file that left the live site only while a preview uses it', () => {
     share();
     git('add', '-A');
