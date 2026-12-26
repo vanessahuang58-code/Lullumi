@@ -45,7 +45,7 @@ export function wovenFor(place: string, friend: string): readonly WovenFact[] {
       const fits =
         woven.when === 'friend'
           ? topic.friends?.test(friend)
-          : woven.when.some((id) => place === `place:${id}`);
+          : woven.when.some((placeId) => place === `place:${placeId}`);
       return fits ? [{ id, line: woven }] : [];
     }),
   );

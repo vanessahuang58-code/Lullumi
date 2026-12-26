@@ -189,6 +189,9 @@ describe('MakeStory true books', () => {
     expect(screen.getByText(/still learning about that/)).toBeTruthy();
     fireEvent.click(screen.getByRole('radio', { name: 'Volcanoes' }));
     expect(isPicked('Volcanoes')).toBe(true);
+    fireEvent.click(screen.getAllByRole('checkbox')[0]!);
+    fireEvent.change(box, { target: { value: 'volcanoes' } });
+    expect(screen.getAllByRole('checkbox')[0]!.getAttribute('aria-checked')).toBe('true');
     fireEvent.change(box, { target: { value: 'penguins' } });
     expect(isPicked('Penguins')).toBe(true);
     fireEvent.click(screen.getByRole('radio', { name: 'Sharks' }));

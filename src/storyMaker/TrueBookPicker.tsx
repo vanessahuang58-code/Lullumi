@@ -13,7 +13,7 @@ import type { StoryStarter } from './useStoryStarter';
 interface Tapped {
   readonly topic: string;
   /** The topic the typed words meant when they tapped. */
-  readonly typed: string | undefined;
+  readonly typedTopic: string | undefined;
   readonly wonders: readonly string[];
 }
 
@@ -26,11 +26,14 @@ export function TrueBookPicker({ starter }: { readonly starter: StoryStarter }) 
   const [tapped, setTapped] = useState<Tapped>();
   const said = starter.idea.trim();
   const typed = topicIn(said, topics);
-  const current = tapped && (!typed || typed.id === tapped.typed) ? tapped : undefined;
+  const current =
+    tapped && (!typed || typed.id === tapped.typedTopic || typed.id === tapped.topic)
+      ? tapped
+      : undefined;
   const topic = current ? topics.find((one) => one.id === current.topic) : typed;
   const wonders = current?.wonders ?? [];
   const pick = (id: string, next: readonly string[]) =>
-    setTapped({ topic: id, typed: typed?.id, wonders: next });
+    setTapped({ topic: id, typedTopic: typed?.id, wonders: next });
 
   return (
     <Stack gap="5">

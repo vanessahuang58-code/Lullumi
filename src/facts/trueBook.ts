@@ -1,4 +1,4 @@
-import { shuffle } from '@/games/rounds';
+import { shuffle } from '@/games/shuffle';
 import type { MadeStory } from '@/storyMaker/endpoints';
 import type { Random } from '@/storyMaker/random';
 import {
