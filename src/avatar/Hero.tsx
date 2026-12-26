@@ -1,6 +1,8 @@
 import { View } from 'react-native';
 import Animated, { css } from 'react-native-reanimated';
 
+import { ToyInHand } from '@/toy/ToyInHand';
+
 import {
   earLobe,
   eyes,
@@ -35,8 +37,6 @@ import {
   type HairMagic,
   type Kid,
 } from './options';
-import { ToyInHand } from '@/toy/ToyInHand';
-
 import { Zoom } from './zoom';
 
 /** A gentle sway, as if breathing. */

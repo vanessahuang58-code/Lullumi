@@ -263,7 +263,6 @@ export function wordOption(label: string): Option {
   };
 }
 
-/** Nothing worn or no markings: the "not this" ring, with its word under it. */
 /** A plus: something of the child's own goes here. */
 export function addOption(label: string): Option {
   return {
@@ -281,6 +280,7 @@ export function addOption(label: string): Option {
   };
 }
 
+/** Nothing worn or no markings: the "not this" ring, with its word under it. */
 export function noneOption(label = 'None'): Option {
   return {
     label,

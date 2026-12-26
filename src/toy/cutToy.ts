@@ -12,14 +12,19 @@ const room = 5;
 /** How wide the child's coloring is to the cutter, in its pixels. */
 export const brush = 16;
 
-/** A photo being cut: what the child has colored so far, and what is toy. */
+/** A toy found in a photo. */
+export interface FoundToy {
+  /** A see-through veil over everything that isn't the toy, as a data address. */
+  readonly veil: string;
+  readonly paint: () => ToyValues;
+}
+
+/** A photo to cut a toy out of. */
 export interface Cutting {
   /** The photo's height for each unit of its width. */
   readonly shape: number;
-  /** Finds the toy under everything colored so far. Resolves to a see-through veil over the rest, or null when it found none. */
-  readonly find: (strokes: readonly (readonly Place[])[]) => Promise<string | null>;
-  /** Paints the toy found last. */
-  readonly paint: () => Promise<ToyValues>;
+  /** Finds the toy under everything colored so far, or null when there is none. */
+  readonly find: (strokes: readonly (readonly Place[])[]) => Promise<FoundToy | null>;
 }
 
 function canvas(width: number, height: number) {
@@ -45,13 +50,12 @@ export async function startCutting(photo: string): Promise<Cutting> {
   const square = canvas(side, side);
   square.context.drawImage(image, 0, 0, side, side);
   const seen = square.context.getImageData(0, 0, side, side).data;
-  let mask: Float32Array | null = null;
 
   return {
     shape: image.naturalHeight / image.naturalWidth,
     async find(strokes) {
       const colored = color(strokes, side);
-      mask = await look(cut, seen, colored);
+      const mask = await look(cut, seen, colored);
       if (!mask) return null;
       const veil = canvas(side, side);
       const pixels = veil.context.createImageData(side, side);
@@ -60,11 +64,7 @@ export async function startCutting(photo: string): Promise<Cutting> {
         pixels.data[i * 4 + 3] = 205 * (1 - mask[i]!);
       }
       veil.context.putImageData(pixels, 0, 0);
-      return veil.element.toDataURL();
-    },
-    async paint() {
-      if (!mask) throw new Error('No toy is found yet');
-      return paintFrom(image, mask);
+      return { veil: veil.element.toDataURL(), paint: () => paintFrom(image, mask) };
     },
   };
 }

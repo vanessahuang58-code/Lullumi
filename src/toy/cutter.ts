@@ -1,5 +1,7 @@
 import type { Tensor, Tensor4D } from '@tensorflow/tfjs-core';
 
+import { halfToFloat } from '@/halfFloats';
+
 /** Where the cutter's files are on the site. They come from there and nowhere else. */
 const files = `${process.env.EXPO_BASE_URL ?? ''}/toy-cutter`;
 
@@ -137,25 +139,4 @@ async function fetchFile(name: string): Promise<Response> {
   const response = await fetch(`${files}/${name}`);
   if (!response.ok) throw new Error(`Couldn't load the toy cutter's ${name}`);
   return response;
-}
-
-/** 16-bit floats, which halve the download, widened to the 32 bits the cutter works in. */
-export function halfToFloat(halves: Uint16Array): Float32Array {
-  const floats = new Float32Array(halves.length);
-  for (let i = 0; i < halves.length; i++) {
-    const h = halves[i]!;
-    const sign = h & 0x8000 ? -1 : 1;
-    const power = (h >> 10) & 0x1f;
-    const part = h & 0x3ff;
-    floats[i] =
-      sign *
-      (power === 0
-        ? part * 2 ** -24
-        : power === 31
-          ? part
-            ? NaN
-            : Infinity
-          : (1 + part / 1024) * 2 ** (power - 15));
-  }
-  return floats;
 }

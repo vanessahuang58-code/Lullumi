@@ -851,7 +851,7 @@ function Magic({
       option: noneOption('None'),
       on: !worn.length,
       pick: () => {
-        if (worn.length) wear('hair', []);
+        if (look.accessories.length) wear('hair', []);
       },
     },
     // Cutting a toy out of a photo needs the browser, so the iPhone app doesn't offer it yet.

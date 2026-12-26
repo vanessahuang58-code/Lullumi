@@ -1,6 +1,7 @@
 import { describe, expect, it } from '@jest/globals';
 
-import { halfToFloat } from './cutter';
+import { halfToFloat } from '@/halfFloats';
+
 import { holdPoint, paintToy, tidyMask } from './paint';
 
 /** A square picture where `on` decides which pixels count. */

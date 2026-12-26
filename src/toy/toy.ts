@@ -55,6 +55,8 @@ function readable(saved: ToyValues | undefined): ToyValues | null {
     saved.picture.startsWith('data:image/') &&
     saved.width > 0 &&
     saved.height > 0 &&
-    Array.isArray(saved.hold);
+    Array.isArray(saved.hold) &&
+    saved.hold.length === 2 &&
+    saved.hold.every(Number.isFinite);
   return whole ? saved : null;
 }
