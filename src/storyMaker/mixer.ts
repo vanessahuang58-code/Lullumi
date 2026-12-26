@@ -394,8 +394,10 @@ function planPages({
   const openings = night ? nightOpenings : dayOpenings;
   const opening = pickToned(openings, tone, picker, `${night ? 'night' : 'day'}:opening`);
   // A mystery keeps its new friend hidden until the reveal, so its quirk belongs to the pal.
-  const ofFriend = (l: Line) => (isMystery ? quirkOfPal(l) : l);
-  const [slip, payoff] = [ofFriend(parts.quirk.lines[0]), ofFriend(parts.quirk.lines[1])];
+  const [slip, payoff] = parts.quirk.lines.map((l) => (isMystery ? quirkOfPal(l) : l)) as [
+    Line,
+    Line,
+  ];
   return [
     { lines: [opening], extras: ['place', 'smell'] },
     { lines: [premise.trigger], extras: ['sound', 'buddy'] },
