@@ -18,9 +18,9 @@ describe('starter stories', () => {
   });
 
   describe.each(starterStories.map((story) => [story.id, story] as const))('%s', (_id, story) => {
-    it('has 8 to 18 pages', () => {
+    it('has 8 to 20 pages', () => {
       expect(story.scenes.length).toBeGreaterThanOrEqual(8);
-      expect(story.scenes.length).toBeLessThanOrEqual(18);
+      expect(story.scenes.length).toBeLessThanOrEqual(20);
     });
 
     it("asks its questions by the child's name, between pages, in order", () => {

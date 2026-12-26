@@ -3,96 +3,144 @@ import type { PageTexts, StarterStory } from './types';
 /** Ages 2-3 at the simplest level. */
 const step1: PageTexts = [
   'Beauty loves books and stars.',
+  '“Bye, Papa! Bring a rose!”',
   'Papa picks a star-rose.',
   'ROAR! A big Beast!',
+  '“I will go,” says Beauty.',
   'The Beast is grumbly.',
   'He feeds the birds. Kind!',
+  'Boom! The Beast hides!',
+  'So many books! Ooooh!',
   '{name} says please. Thank you!',
   'Beauty goes home.',
+  'A big hug for Papa!',
   'The roses droop. Oh no!',
+  'Foggy! The mirror glows.',
   'The Beast is sad.',
+  '“You came back!”',
   '“You are my friend.”',
   'Sparkle! The roses bloom!',
+  '“Please come!” says the Beast.',
   'Friends forever. Goodnight!',
 ];
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
   'Beauty loves books and stars. Her friends {name} and Lumi love them too.',
+  'Papa is going away. “Please bring me a rose,” says Beauty.',
   'Papa gets lost. He finds a castle on the moon and picks one star-rose.',
   'ROAR! A big, shaggy Beast. “That is my only rose!”',
+  'Papa tells them all about it. “I will go,” says Beauty.',
   'Beauty comes to keep the Beast company. He is very grumbly.',
   'But the Beast feeds the moon birds. He is kind, just shy.',
+  'Boom! The Beast hides. They build a blanket den for him.',
+  'The Beast opens a door. So many books! Now they can read.',
   '{name} shows him how to say please and thank you.',
   'Beauty misses Papa. The Beast lets her go home for a visit.',
+  'Papa hugs Beauty. She saves a cookie for the Beast.',
   'In a magic mirror, she sees the star-roses drooping.',
+  'It is foggy. The magic mirror glows and shows the way.',
   'They hurry back. The Beast sits in the garden, very sad.',
+  '“You came back!” he says. He saved them a cushion each.',
   '“You are my dear friend,” says Beauty. “Just as you are.”',
   'Sparkle! The roses bloom, and the castle glows!',
+  'The Beast writes letters. “Please come to my house.”',
   'Now nobody is lonely. Friends forever. Goodnight!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
 const step3: PageTexts = [
   'Beauty loves books and stargazing. Her best friends {name} and Lumi the fox love them too.',
+  'Papa is going on a trip. “What shall I bring you?” he asks. “Just one rose, please,” says Beauty.',
   'One night, Papa gets lost in a starry fog. He finds a castle on a lonely moon and picks one glowing star-rose for Beauty.',
   'ROAR! Out comes a big, shaggy Beast. “That is my only rose! Please, someone come and keep me company.”',
+  'Papa comes home and tells them everything. Beauty looks at the rose. “I’ll go,” she says. “We’ll come too!” says {name}.',
   'So Beauty, {name} and Lumi go to the castle. The Beast is grumbly. He slurps his soup and hides in corners.',
   'But they see him feeding the moon birds and singing to the roses. He isn’t mean. He’s just very shy.',
+  'One night, shooting stars go boom, boom! The big Beast hides under a very small tablecloth. They build a blanket den, and everyone gets in.',
+  'The next day, the Beast opens a tall door. It’s a library! “I have nobody to read with,” he says. “You do now,” says Beauty.',
   '{name} shows the Beast how to say please and thank you, and how to use a napkin. The Beast laughs a big, rumbly laugh.',
   'One day, Beauty misses Papa. “Go and visit,” says the Beast. “Take this magic mirror. Come back if you want to.”',
+  'Papa hugs Beauty tight. They eat soup and tell him all about the Beast. But Beauty saves a cookie in her pocket for someone.',
   'At home, Beauty looks in the mirror. Oh no! The star-roses are drooping, and the Beast looks so lonely.',
+  'They set off at once. But the starry fog is thick. Beauty holds up the magic mirror. It glows and shows the way!',
   'They hurry back to the moon. The Beast is sitting in the garden, with his big head in his paws.',
+  'The Beast looks up. “I tried to read to the roses,” he says. “But I can’t do the voices. You came back!”',
   'Beauty hugs him. “You are my dear friend. I like you just as you are, fur and all.”',
   'Sparkle! The star-roses bloom, the castle glows, and the Beast smiles the biggest smile on the moon.',
+  'The Beast writes letters with his big paws. “Please come to my house.” He ties a star-rose on the one for Papa.',
   'Papa visits, and so do all their friends. Nobody on the moon is lonely anymore. Goodnight!',
 ];
 
 /** Ages 4-5 challenging, ages 6-7 harder and ages 8-9 simple. */
 const step4: PageTexts = [
   'Beauty loves two things most in the world: books and stargazing. Her best friends {name} and Lumi the fox love them too, and they spend every evening reading under the stars together.',
+  'Papa is going on a trip. “What shall I bring you?” he asks. Beauty looks up from her book. “Just one rose, please,” she says.',
   'One night, Beauty’s papa gets lost in a thick starry fog. He finds a castle on a lonely moon, where a warm supper is waiting for him, and on his way out he picks one glowing star-rose for Beauty.',
   'ROAR! Out stomps a big, shaggy Beast with horns and enormous paws. “That is my only rose! I share my supper and you take my rose? Please, someone must come and keep me company.”',
+  'Papa comes home and tells them everything. Beauty looks at the rose. “Someone who grows this can’t be all bad,” she says. “I’ll go.” “We’ll come too!” says {name}.',
   'So Beauty, {name} and Lumi go to live at the castle for a while. At first the Beast is very grumbly. He slurps his soup, wipes his mouth on his fur, and hides in dark corners.',
   'But slowly they notice things. The Beast feeds the moon birds every morning. He sings softly to his roses every night. He isn’t mean at all. He’s just shy, because everyone always runs away from him.',
+  'One night, shooting stars go boom, boom! The big Beast hides under a very small tablecloth. “I don’t like loud noises,” he says. They build a blanket den, and everyone gets in.',
+  'The next day, the Beast opens a tall door. It’s a library! The books are all dusty. “I have nobody to read with,” he says. “You do now,” says Beauty.',
   '{name} teaches the Beast to say please and thank you, and how to use a napkin instead of his fur. They read stories together, and the Beast laughs a big, rumbly laugh that shakes the teacups.',
   'One day, Beauty feels homesick for her papa. “Go and visit him,” says the Beast. “Take this magic mirror to look at the castle. And come back, if you want to.”',
+  'Papa hugs Beauty tight. They eat soup and tell him all about the Beast, the library and the blanket den. But Beauty saves a cookie in her pocket for someone.',
   'At home, Beauty looks into the magic mirror. Oh no! The star-roses are drooping, and the Beast is sitting all alone, looking very lonely.',
+  'They set off at once. But the starry fog is thick. Which way is the moon? Beauty holds up the magic mirror. It glows and shows the way!',
   'They hurry back to the moon as fast as they can. They find the Beast in the garden among the drooping roses, with his big head resting in his paws.',
+  'The Beast looks up. “I tried to read to the roses,” he says. “But I can’t do the voices like you.” He has saved a cushion for each of them. “You came back!”',
   'Beauty hugs him tight. “You are my dear friend. I don’t care that you are big and shaggy. I like you just as you are, fur and all.”',
   'Sparkle! The star-roses lift their heads and bloom, the whole castle glows with golden light, and the Beast smiles the biggest, happiest smile on the moon.',
+  'The Beast writes letters with his big paws. “Please come to my house.” There is ink on his nose. He ties a star-rose on the one for Papa.',
   'Papa comes to visit, and so do all their friends. They read stories in the garden every evening, and nobody on that moon is ever lonely again. Goodnight!',
 ];
 
 /** Ages 6-7 challenging and ages 8-9 harder. */
 const step5: PageTexts = [
   'Beauty loves two things most in the world: books and stargazing. Her best friends {name} and Lumi the fox love them too, and they spend every evening reading under the stars together, wrapped in a big blanket.',
+  'One day, Papa packs his bag for a trip. “What shall I bring you? A hat? A clock?” Beauty keeps one finger in her book. “Just one rose, please,” she says, “and you, home safe.”',
   'One night, Beauty’s papa gets lost in a thick starry fog. He finds a castle on a lonely moon, where a warm supper is waiting just for him, and on his way out he picks one glowing star-rose to bring home for Beauty.',
   'ROAR! Out stomps a big, shaggy Beast with curly horns and enormous paws. “That is my only rose! I share my supper and you take my rose? Please, someone must come and keep me company.”',
+  'Papa hurries home and tells them everything. Beauty looks at the star-rose. “Somebody waters this every day,” she says. “He can’t be all bad.” She packs six books. “I’ll go.” “Then so will we,” says {name}.',
   'So Beauty, {name} and Lumi go to live at the castle for a while. At first the Beast is very grumbly. He slurps his soup, wipes his mouth on his fur, and hides in dark corners whenever they look at him.',
   'But slowly they notice things. The Beast feeds the moon birds every morning. He sings softly to his roses every night. He isn’t mean at all. He’s just very shy, because everyone always runs away from him.',
+  'One night, shooting stars crackle and boom. They find the Beast under a very small tablecloth, with his feet sticking out. “I’m not here,” says the tablecloth. So they build a blanket den around him.',
+  'The next day, the Beast stops at a tall door and twists the end of his tail. He pushes it open. Books! Books up to the ceiling! “They’re dusty,” he mumbles. “I have nobody to read with.” “You do now,” says Beauty.',
   '{name} teaches the Beast to say please and thank you, and how to use a napkin instead of his fur. They read stories together by the fire, and the Beast laughs a big, rumbly laugh that shakes the teacups.',
   'One day, Beauty feels homesick for her papa. “Go and visit him,” says the Beast quietly. “Take this magic mirror, so you can look at the castle. And come back, if you want to.”',
+  'Papa hugs Beauty so hard that she drops her book. Over soup, they tell him about the library and the blanket den. It’s lovely to be home. But Beauty saves one cookie in her pocket.',
   'At home, Beauty looks into the magic mirror. Oh no! The star-roses are drooping, the windows are dark, and the Beast is sitting all alone, looking lonelier than ever.',
+  'They set off at once, but the starry fog rolls in, as thick as wool. “The mirror!” says {name}. “It always shows the castle!” Beauty holds it up, and a rosy light shines out. That way!',
   'They hurry back to the moon as fast as they can. They find the Beast in the garden among the drooping roses, with his big head resting sadly in his paws.',
+  'The Beast looks up. “I tried to read to the roses,” he says. “But I can’t do the voices.” Beside him are three cushions, all in a row. “I put them out every evening. You came back.”',
   'Beauty hugs him tight. “You are my dear friend. I don’t care that you are big and shaggy and slurp your soup. I like you just as you are, fur and all.”',
   'Sparkle! The star-roses lift their heads and bloom, the whole castle glows with golden light, and the Beast smiles the biggest, happiest smile on the moon. He doesn’t need to be anyone else.',
+  'The Beast has a brave idea. He takes a tiny pen in his enormous paw and writes to everyone he can think of. “Please come to my garden. There will be cake.” On Papa’s letter he ties a star-rose.',
   'Papa comes to visit, and so do all their friends. They read stories in the garden every evening, and nobody on that moon is ever lonely again. The Beast always says please. Goodnight!',
 ];
 
 /** Ages 8-9 at the most challenging level. */
 const step6: PageTexts = [
   'Beauty loves two things most in the world: books and stargazing. Her best friends {name} and Lumi the fox love them too, and they spend every evening reading under the stars together, wrapped in a big patchwork blanket.',
+  'One day, Papa packs his bag for a trip. “What shall I bring you? A hat? A clock?” Beauty keeps one finger in her book. “Just one rose, please,” she says, “and you, home safe.” {name} waves until he’s out of sight.',
   'One night, Beauty’s papa gets lost in a thick starry fog. He finds a castle on a lonely moon, where a warm supper is waiting just for him, and on his way out he picks one glowing star-rose to bring home as a present for Beauty.',
   'ROAR! Out stomps a big, shaggy Beast with curly horns and enormous paws. “That is my only rose! I share my supper and you take my rose? Please, someone must come and keep me company, at least for a while.”',
+  'Papa hurries home and tells them everything. Beauty looks at the star-rose. “Somebody waters this every day,” she says. “He can’t be all bad.” She packs six books, and then two more. “I’ll go.” “Then so will we,” says {name}.',
   'So Beauty, {name} and Lumi go to live at the castle for a while. At first the Beast is very grumbly. He slurps his soup, wipes his mouth on his fur, and hides in dark corners whenever anyone looks at him.',
   'But slowly they notice things. The Beast feeds the moon birds every morning. He sings softly to his roses every night. He isn’t mean at all. He’s just very shy, because everyone he has ever met has run away from him.',
+  'One night, shooting stars crackle and boom. They find the Beast under a very small tablecloth, with his feet sticking out. “I’m not here,” says the tablecloth. So they build a blanket den around him, and everyone squeezes in until the sky is quiet.',
+  'The next day, the Beast stops at a tall door and twists the end of his tail. He pushes it open. Books! Books up to the ceiling! “They’re dusty,” he mumbles. “I have nobody to read with.” “You do now,” says Beauty, rolling up her sleeves.',
   '{name} teaches the Beast to say please and thank you, and how to use a napkin instead of his fur. They read stories together by the crackling fire, and the Beast laughs a big, rumbly laugh that shakes all the teacups.',
   'One day, Beauty feels homesick for her papa. “Go and visit him,” says the Beast quietly. “Take this magic mirror, so you can look at the castle whenever you like. And come back, if you want to.”',
+  'Papa hugs Beauty so hard that she drops her book. Over soup, they tell him about the library and the blanket den. It’s lovely to be home. But Beauty saves one cookie in her pocket, without saying who it’s for.',
   'At home, Beauty looks into the magic mirror. Oh no! The star-roses are drooping, the windows are dark, and the Beast is sitting all alone in the garden, looking lonelier than ever before.',
+  'They set off at once, but the starry fog rolls in, as thick as wool. “The mirror!” says {name}. “It always shows the castle!” Beauty holds it up, and a rosy light shines out, like a lamp in a window. That way!',
   'They hurry back to the moon as fast as they can. They find the Beast in the garden among the drooping roses, with his big shaggy head resting sadly in his paws.',
+  'The Beast looks up. “I tried to read to the roses,” he says. “But I can’t do the voices.” Beside him are three cushions, all in a row. “I put them out every evening,” he whispers, “just in case. You came back.”',
   'Beauty hugs him tight. “You are my dear friend. I don’t care that you are big and shaggy and slurp your soup. What matters is your kind heart. I like you just as you are, fur and all.”',
   'Sparkle! The star-roses lift their heads and bloom, the whole castle glows with golden light, and the Beast smiles the biggest, happiest smile on the moon. He doesn’t need to be anyone else at all.',
+  'The Beast has a brave idea. He takes a tiny pen in his enormous paw and writes to everyone he can think of. “Please come to my garden. There will be cake.” On Papa’s letter he ties a star-rose. The moon birds carry them away.',
   'Papa comes to visit, and so do all their friends. They read stories in the garden every evening, and nobody on that moon is ever lonely again. The Beast always says please, and almost never slurps. Goodnight!',
 ];
 
@@ -112,16 +160,24 @@ export default {
     'Soft painterly storybook art with a gentle galaxy glow: deep indigo and violet skies, a cozy old castle on a small lonely moon, a garden of glowing star-roses, warm candlelight, rounded friendly shapes and a calm, cozy mood. Lumi is a small orange fox with a softly glowing tail. The Beast is big, shaggy and brown with curly horns and soft, shy eyes: huggable, never scary.',
   scenes: [
     'Beauty, the child and Lumi reading books under the stars on a patchwork blanket.',
+    'Papa at the door with a travelling bag and lantern, Beauty with a finger keeping her place in a book, the child and Lumi waving from the step.',
     'Papa in a starry fog, finding a castle on a lonely moon and picking one glowing star-rose.',
     'The big shaggy Beast stomping out, holding up a paw; Papa looking sorry.',
+    'Papa home by the fire telling his story, the glowing star-rose in a jug; Beauty already putting on her boots, the child and Lumi beside her with a small bag of books.',
     'Beauty, the child and Lumi at a long table; the Beast slurping soup and peeking from a corner.',
     'The Beast gently feeding moon birds and singing to his roses.',
+    'A night of shooting stars over the castle; the big Beast hiding under a tiny tablecloth, his tail and feet sticking out, while the child, Beauty and Lumi bring blankets to build a den around him.',
+    'The Beast shyly opening a tall door to a huge dusty library with ladders and books up to the ceiling; Beauty with her hands on her cheeks in delight, the child and Lumi peering in.',
     'The child showing the Beast how to use a napkin; everyone laughing by the fire.',
     'The Beast handing Beauty a magic mirror at the castle door.',
+    'Beauty hugging Papa in their cozy kitchen, soup on the table, the child and Lumi telling the story with big arm movements; the magic mirror lying face down on the shelf.',
     'Beauty at home looking into the mirror, seeing drooping roses and a lonely Beast.',
+    'Beauty, the child and Lumi walking through thick, glittering star-fog, Beauty holding the magic mirror out in front like a lamp, a beam of rose-colored light showing the path.',
     'The friends hurrying into the garden; the Beast sitting among drooping roses.',
+    'The Beast looking up from the garden bench with an open book on his knee and three empty cushions in a row beside him; one drooping rose bending towards the page.',
     'Beauty hugging the Beast; the child and Lumi joining in.',
     'The star-roses blooming, the castle glowing gold, the Beast smiling.',
+    'The Beast at a desk writing party invitations with a tiny quill in his huge paw, ink on his nose, letters pinned to moon birds’ legs; a rose tied to one letter for Papa.',
     'Everyone reading stories in the glowing garden; Papa visiting; the child yawning.',
   ],
   text: {
@@ -132,7 +188,7 @@ export default {
   },
   choices: [
     {
-      afterPage: 4,
+      afterPage: 6,
       ask: 'How should {name} help the shy Beast feel welcome: give him a big friendly wave, or save him a seat at the table?',
       options: [
         {
@@ -148,7 +204,7 @@ export default {
       ],
     },
     {
-      afterPage: 6,
+      afterPage: 10,
       ask: 'Which book should {name} read with the Beast next: a funny one about a dancing pig, or one about the stars?',
       options: [
         {

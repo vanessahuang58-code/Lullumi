@@ -3,96 +3,144 @@ import type { PageTexts, StarterStory } from './types';
 /** Ages 2-3 at the simplest level. */
 const step1: PageTexts = [
   'Socks are missing!',
+  'Hats on feet! Ha, ha!',
   'Big footprints!',
+  '“Is he mean?” Nobody knows.',
   'Up we go.',
   'Plop! Snow!',
+  'Look! A sock!',
   'Slippy ice.',
+  'Big snowmen! Who made them?',
   'Brrr! Snowy wind.',
+  'Soft! What is it?',
   'A yeti! Hello!',
+  'Snow pancakes! Thank you!',
   '{name} sees cold feet.',
   'Poor yeti.',
   'Knit, knit, knit.',
+  'Big, big socks for Bo!',
   'Big cozy socks!',
+  'Knock, knock. “Please?”',
   'A sock up high! Ha!',
 ];
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
   'Socks keep going missing in the village.',
+  'No socks! The mayor wears hats on his feet.',
   'Giant footprints go up the mountain.',
+  '“Is he mean?” Nobody has ever met him.',
   '{name}, Lumi and Dream climb up to look.',
   'Snow plops off a branch onto Dream!',
+  '{name} finds a sock, and then another one.',
   'They cross a slippery ice bridge.',
+  'Big snowmen have a tea party. Who made them?',
   'A snowy wind blows. They find a cave.',
+  'It’s dark. Dream steps on something soft.',
   'Inside is a big, shy, friendly yeti!',
+  'He makes snow pancakes. They’re very cold!',
   '{name} sees his big, cold, blue feet.',
   'He took the socks because he’s cold!',
   'The whole village knits giant socks.',
+  'It takes ten people to carry a sock! “For you, Bo!”',
   'Bo the yeti gives back every sock.',
+  '“I’m sorry,” says Bo. {name} shows him how to knock.',
   'But one sock is still on the weathervane!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
 const step3: PageTexts = [
   'In the village under Frosty Peak, socks keep disappearing from the washing lines!',
+  'Now nobody has any socks. The baker wears oven gloves on his feet. The mayor has a hat on each foot!',
   'In the snow are giant footprints, leading up the mountain. “The yeti!” everyone whispers.',
+  '“He has a hundred teeth!” says the baker. “He eats sleds!” says the mail carrier. Have they ever met him? No!',
   '{name}, Lumi and Dream pack a sled and set off up the mountain to find out.',
   'They climb through snowy pine trees. Plop! A heap of snow falls right onto Dream.',
+  '{name} finds a sock on a branch. Then another! They’re sewn together. Why would a yeti do that?',
   'They cross a slippery ice bridge, holding on tight, one careful step at a time.',
+  'On the other side sits a family of giant snowmen. They’re having a snow tea party. “Somebody wanted friends,” says {name}.',
   'A snowy wind starts to blow. Brrr! They hurry into a cave to shelter.',
+  'It’s dark inside. Dream steps on something soft. Lumi lifts a glowing tail to see.',
   'Inside is a mountain of socks, and a big, shaggy, white yeti! “Oh! Visitors!” he says shyly.',
+  'The yeti dusts off a rock. “Please sit down!” He makes them snow pancakes. “Yum,” says {name} kindly.',
   '{name} notices his huge bare feet. They are blue and shivering with cold!',
   '“You’re not a sock thief,” says {name}. “Your feet are just cold!” The yeti, Bo, nods sadly.',
   'They bring Bo down to the village. Everyone knits and knits, making giant socks.',
+  'In the morning, the socks are ready. It takes ten people to carry one! “Who is it for?” asks Bo. “For you!”',
   'Bo gives back every sock, and wears his new striped socks. His toes are toasty!',
+  '“I’m sorry I took your socks,” says Bo. {name} shows him how to knock. Tap, tap. “Please may I have a bun?” “Yes!”',
   'But one little sock is still stuck on top of the weathervane, flapping in the wind.',
 ];
 
 /** Ages 4-5 challenging, ages 6-7 harder and ages 8-9 simple. */
 const step4: PageTexts = [
   'In the little village at the bottom of Frosty Peak, something strange is happening. Every morning, socks are disappearing from the washing lines!',
+  'Now nobody has any socks. The baker wears oven gloves on his feet. The teacher wears mittens. The mayor has a hat on each foot!',
   'And in the fresh snow are giant footprints, as big as sledges, leading all the way up the mountain. “It must be the yeti!” the villagers whisper.',
+  '“He has a hundred teeth!” says the baker. “He eats sleds!” says the mail carrier. “Have you ever met him?” asks {name}. Nobody has.',
   '{name}, Lumi the fox and Dream the bunny decide to find out the truth. They pack a sled with rope, a flask of cocoa and a blanket, and set off up the mountain.',
   'They climb up through the snowy pine trees. Everything is white and quiet. Then, PLOP! A big heap of snow slides off a branch, right onto Dream’s head.',
+  '{name} finds a sock on a branch. Then another! They have been sewn together with big, wobbly stitches. Why would a yeti do that?',
   'Next they cross a narrow ice bridge over a deep valley. It’s very slippery, so they hold on to each other and take one careful step at a time.',
+  'On the other side sits a family of giant snowmen. They’re having a snow tea party. Each one has a smile made of pebbles. “Somebody wanted friends,” says {name}.',
   'Then a snowy wind starts to howl, whirling snowflakes everywhere. Brrr! They hurry into a big cave in the side of the mountain to shelter.',
+  'It’s dark inside. Dream steps on something soft. “It’s not snow. It’s warm,” Dream whispers. Lumi lifts a glowing tail to see.',
   'Inside the cave is a great big mountain of socks. And sitting next to it is a big, shaggy, white yeti! “Oh!” he says shyly. “Visitors! Hello!”',
+  'The yeti dusts off a rock. “Please sit down!” He makes them snow pancakes. They are very cold and very crunchy. “Yum,” says {name} kindly.',
   'The yeti seems very friendly. But {name} notices his huge bare feet. They are bright blue and shivering with cold, and he’s trying to sew the socks together.',
   '“You’re not a sock thief at all,” says {name} kindly. “Your feet are just cold, and no socks are big enough!” The yeti, whose name is Bo, nods sadly.',
   'So they bring Bo down the mountain to the village. When everyone hears the story, they all start knitting. Click, clack, click! They knit two giant socks.',
+  'In the morning, the socks are ready. It takes ten people to carry one! It looks like a stripy dragon. “Who is it for?” asks Bo. “It’s for you!” says {name}.',
   'Bo gives back every single sock and pulls on his giant striped socks. His toes are toasty at last! He’s so happy that he clears the snow from every path.',
+  '“I’m sorry I took your socks,” says Bo. “I didn’t know how to ask.” So {name} shows him how to knock. Tap, tap. “Please may I have a bun?” “Yes!”',
   'Everything is back to normal, except for one little sock, still stuck right on top of the weathervane, flapping in the wind like a tiny flag.',
 ];
 
 /** Ages 6-7 challenging and ages 8-9 harder. */
 const step5: PageTexts = [
   'In the little village at the bottom of Frosty Peak, something very strange is happening. Every single morning, socks are disappearing from the washing lines: stripy socks, spotty socks and woolly socks!',
+  'Before long, there isn’t a sock left in the village. The baker wears oven gloves on his feet. The mayor wears woolly hats on his, with bells on, and jingles when he walks. “This is perfectly normal,” says the mayor.',
   'And in the fresh snow are giant footprints, each one as big as a sledge, leading all the way up the mountain. “It must be the yeti!” the villagers whisper to each other, wide-eyed.',
+  '“He has a hundred teeth,” says the baker. “He eats sleds for breakfast,” says the mail carrier, “with jam.” {name} puts a hand up. “Has anybody actually met him?” Everybody looks at their feet.',
   '{name}, Lumi the fox and Dream the bunny decide to find out the truth. They pack a sled with rope, a flask of hot cocoa and a warm blanket, and set off bravely up the mountain.',
   'They climb up through the snowy pine trees. Everything is white and still and quiet. Then, PLOP! A big, soft heap of snow slides off a branch, right onto Dream’s head.',
+  '“Look!” says {name}. There’s a stripy sock caught on a twig, then a spotty one, then a woolly one, all sewn together with big, wobbly stitches. “Monsters don’t sew,” says Dream. “This one does,” says {name}.',
   'Next they cross a narrow ice bridge over a deep, deep valley. It’s very slippery, so they hold on to each other tightly and take one slow, careful step at a time.',
+  'On the other side, a family of giant snowmen is sitting around a table made of snow. Every one has a pebble smile. One chair is empty. “I don’t think he’s scary,” says {name} slowly. “I think he’s lonely.”',
   'Then a snowy wind starts to howl, whirling snowflakes all around them. Brrr! They can hardly see. They hurry into a big cave in the side of the mountain to shelter.',
+  'It’s as dark as a pocket in there. “I’m standing on something,” whispers Dream. “It’s soft, and it’s got a bobble on it.” Farther in, somebody says “Oh dear,” very quietly. Slowly, Lumi lifts up a glowing tail.',
   'Inside the cave is a great big mountain of socks. And sitting next to it is a big, shaggy, white yeti, with kind brown eyes! “Oh!” he says shyly. “Visitors! Hello!”',
+  '“Sit down! Sit down!” The yeti dusts off a rock, and then dusts off Dream by mistake. “Snow pancakes!” They’re made of snow, with snow on top. {name} takes a big, freezing bite. “Very fresh,” says {name}.',
   'The yeti seems very friendly indeed. But {name} notices his huge bare feet. They are bright blue and shivering with cold, and he’s trying to sew the little socks together.',
   '“You’re not a sock thief at all,” says {name} kindly. “Your feet are just cold, and no socks in the world are big enough!” The yeti, whose name is Bo, nods sadly.',
   'So they bring Bo down the mountain to the village. When everyone hears the story, they all start knitting at once. Click, clack, click! Together, they knit two giant socks.',
+  'In the morning, the socks are finished. It takes ten people to carry each one, like a long, stripy dragon in a parade. “Who are they for?” asks Bo in a very small voice. “They’re for you,” says {name}.',
   'Bo gives back every single sock and pulls on his giant striped socks. His toes are toasty at last! He’s so happy that he clears the snow from every path in the village.',
+  '“I’m sorry I took your socks,” says Bo. “I thought if I knocked, you’d all scream.” So {name} teaches him to knock with just one fingertip. Tap, tap. “Please may I have a bun?”',
   'Everything is back to normal, except for one little sock, which is still stuck right on top of the church weathervane, flapping in the wind like a tiny flag.',
 ];
 
 /** Ages 8-9 at the most challenging level. */
 const step6: PageTexts = [
   'In the little village at the bottom of Frosty Peak, something very strange is happening. Every single morning, socks are disappearing from the washing lines: stripy socks, spotty socks, woolly socks and even the mayor’s best Sunday socks!',
+  'Before long, there isn’t a sock left in the village. The baker wears oven gloves on his feet. The mayor wears woolly hats on his, with bells on, and jingles when he walks. “This is perfectly normal,” says the mayor, and slides into a snowdrift.',
   'And in the fresh snow are giant footprints, each one as big as a sledge, leading all the way up the mountain into the clouds. “It must be the yeti!” the villagers whisper to each other, wide-eyed, peeping out from behind their curtains.',
+  '“He has a hundred teeth,” says the baker. “He eats sleds for breakfast,” says the mail carrier, “with jam.” {name} puts a hand up. “Has anybody actually met him?” Everybody looks at their feet, and it goes very quiet.',
   '{name}, Lumi the fox and Dream the bunny decide to find out the truth for themselves. They pack a sled with rope, a flask of hot cocoa and a warm blanket, wrap up in scarves and set off bravely up the mountain.',
   'They climb up and up through the snowy pine trees. Everything is white and still and very quiet, apart from the crunch of their boots. Then, PLOP! A big, soft heap of snow slides off a branch, right onto Dream’s head.',
+  '“Look!” says {name}. There’s a stripy sock caught on a twig, then a spotty one, then a woolly one, all sewn together with big, wobbly stitches. “Monsters don’t sew,” says Dream, shaking snow out of an ear. “This one does,” says {name}.',
   'Next they cross a narrow ice bridge over a deep, deep valley, glittering blue in the sunlight. It’s terribly slippery, so they hold on to each other tightly and take one slow, careful step at a time, not looking down.',
+  'On the other side, a family of giant snowmen is sitting around a table made of snow. Every one has a pebble smile. One chair is empty. “I don’t think he’s scary,” says {name} slowly. “I think he’s lonely.” Lumi gently straightens one snowman’s hat.',
   'Then a snowy wind starts to howl, whirling snowflakes all around them in a white blur. Brrr! They can hardly see their own paws. They hurry into a big, dark cave in the side of the mountain to shelter from the storm.',
+  'It’s as dark as a pocket in there. “I’m standing on something,” whispers Dream. “It’s soft, and it’s got a bobble on it.” Farther in, somebody says “Oh dear,” very quietly. Slowly, Lumi lifts up a glowing tail, like someone lifting a lamp.',
   'Inside the cave is a great big mountain of socks, piled right up to the ceiling. And sitting next to it is a big, shaggy, white yeti, with kind brown eyes and a gentle smile! “Oh!” he says shyly. “Visitors! Hello! Nobody ever visits.”',
+  '“Sit down! Sit down!” The yeti dusts off a rock, and then dusts off Dream by mistake. “Snow pancakes!” They’re made of snow, with snow on top. {name} takes a big, freezing bite. “Very fresh,” says {name}, through chattering teeth.',
   'The yeti seems very friendly indeed. But {name} notices his huge bare feet. They are bright blue and shivering with cold, and he’s been trying, very clumsily, to sew all the little socks together with a needle and thread.',
   '“You’re not a sock thief at all,” says {name} kindly. “Your feet are just cold, and no socks in the whole world are big enough for you!” The yeti, whose name is Bo, nods sadly and wiggles his frozen toes.',
   'So they bring Bo down the mountain to the village. At first everyone hides, but when they hear the story, they all start knitting at once. Click, clack, click! All night long, together, they knit two giant, stripy socks.',
+  'In the morning, the socks are finished. It takes ten people to carry each one, like a long, stripy dragon in a parade. “Who are they for?” asks Bo in a very small voice. “They’re for you,” says {name}. Nobody has ever made him anything before.',
   'Bo gives back every single sock, even the mayor’s Sunday ones, and pulls on his giant striped socks. His toes are toasty at last! He’s so happy that he clears the snow from every path and doorstep in the village.',
+  '“I’m sorry I took your socks,” says Bo. “I thought if I knocked, you’d all scream.” So {name} teaches him to knock with just one fingertip. Tap, tap. “Please may I have a bun?” From then on, there’s always an extra-big chair at somebody’s table.',
   'Everything is back to normal in the village under Frosty Peak, except for one little red sock, which is still stuck right on top of the church weathervane, flapping in the wind like a tiny flag. Nobody can reach it, not even Bo.',
 ];
 
@@ -109,16 +157,24 @@ export default {
     'Crisp, cozy snowy adventure picture-book art in watercolor and colored pencil with exaggerated scale: a little alpine village under a towering snowy peak, washing lines missing socks, sledge-sized footprints, snowy pine forests, a glittering blue ice bridge over a deep valley, a whirling snowstorm, a cave with a mountain of mismatched socks, a huge shaggy white yeti with kind brown eyes and bright blue shivering bare feet, villagers knitting giant striped socks, one little red sock on a church weathervane. Snow white, icy blue, pine green and cozy red. Lumi is a small orange fox with a glowing tail, Dream a white bunny. Adventurous, warm and funny.',
   scenes: [
     'An alpine village under Frosty Peak; washing lines with socks missing.',
+    'Villagers in the snowy street with mittens, tea cozies and oven gloves on their feet; the mayor in his gold chain with a woolly hat on each foot.',
     'Giant footprints in the snow leading up the mountain; villagers whispering.',
+    'Villagers in a huddle at the shop, their rumor pictures floating over their heads as silly monster drawings; the child asking a question with one hand up.',
     'The child, Lumi the orange fox and Dream the white bunny setting off with a sled.',
     'Snow plopping off a pine branch onto Dream’s head.',
+    'A trail of small socks caught on pine twigs up the mountain; the child with Lumi and Dream holding one up to look at a neat, wobbly line of stitches joining it to another.',
     'The friends carefully crossing a glittering ice bridge over a deep valley.',
+    'A snowy ledge with a whole family of giant, smiling snowmen sitting around a table made of snow with snow cups; the child, Lumi and Dream looking up at them in wonder.',
     'A howling snowstorm; the friends hurrying into a mountain cave.',
+    'Inside the dark cave mouth: only Lumi’s glowing tail lighting the faces of the child, Lumi and Dream; Dream standing on something soft and colorful that isn’t snow.',
     'A cave with a mountain of socks and a big, shy, shaggy white yeti saying hello.',
+    'The yeti dusting off a rock with his furry arm for his guests and carefully serving snow pancakes on flat stones; Dream sitting politely, the child smiling.',
     'Close-up of the yeti’s huge bare blue feet, shivering; clumsy stitched socks.',
     'The child kindly explaining; Bo the yeti nodding sadly.',
     'Villagers knitting two giant striped socks together.',
+    'Morning in the village square: ten villagers carrying one enormous striped sock on their shoulders like a parade dragon, Bo the yeti with both paws on his cheeks in surprise, the child pointing at him with a smile.',
     'Bo in giant striped socks, clearing snow from village paths, happy.',
+    'Bo bending down to knock with one fingertip on a tiny cottage door, holding an empty cup; a smiling old woman opening it; the baker offering a tray of buns behind.',
     'One little red sock flapping on top of the church weathervane.',
   ],
   text: {
@@ -129,7 +185,7 @@ export default {
   },
   choices: [
     {
-      afterPage: 3,
+      afterPage: 5,
       ask: 'How should {name} climb the mountain: on snowshoes, or pulling the sled up behind?',
       options: [
         {
@@ -145,7 +201,7 @@ export default {
       ],
     },
     {
-      afterPage: 9,
+      afterPage: 15,
       ask: 'What should {name} give Bo right now: the warm blanket, or a cup of hot cocoa?',
       options: [
         {
