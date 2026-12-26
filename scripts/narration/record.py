@@ -44,7 +44,7 @@ NAMES_PER_FILE = 50
 
 # Words the voice gets wrong, spelled the way it should say them.
 SOUNDS_LIKE = {'zz+': 'zizz', 'diya': 'deeya', 'rangoli': 'rungohlee', 'glimmerwood': 'glimmer wood',
-               'belly-slides': 'belly slides'}
+               'belly-slides': 'belly slides', 'mochi': 'moh chee'}
 # Sentences to say before and after a short line, with the words next to it.
 AROUND = (('Here we go.', 'go', 'Then we went home.', 'then'),
           ('This is the book.', 'book', 'After that, we played.', 'after'))
