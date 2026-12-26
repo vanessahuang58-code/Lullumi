@@ -16,7 +16,7 @@ const step1: PageTexts = [
   '“Be loud!” says {name}.',
   '“SURPRISE!” Ha, ha!',
   'Cake! A gold ribbon!',
-  'Tiptoe with Bao. Creak! Oops!',
+  'Tiptoe like this. Creak! Oops!',
   'BONG! Dinner time!',
 ];
 

@@ -9,7 +9,7 @@ const step1: PageTexts = [
   'A banana slip? No laugh.',
   'Who did it? Professor Grumbleton!',
   'Fly, Hero {name}! Fly!',
-  'He is alone. Aww.',
+  'The Professor is alone. Aww.',
   'Jars and jars of giggles.',
   '“Nobody laughs with me.”',
   'His mustache twitches!',
@@ -18,7 +18,7 @@ const step1: PageTexts = [
   'HA HA HA! Pop, pop, pop!',
   'One old jar. His giggle!',
   '“Come and laugh with us!”',
-  'The blimp blows confetti! Whee!',
+  'The vacuum blows confetti! Whee!',
   'Giggles for everyone!',
 ];
 
@@ -31,16 +31,16 @@ const step2: PageTexts = [
   'The heroes try a tickle and a banana slip. No giggles!',
   'On the vacuum is a name: Professor Grumbleton. Hmm!',
   'Hero {name}, Lumi and Dream fly up to his cloud tower.',
-  'In every picture, he is alone. “Oh,” says {name}. “Poor him.”',
+  'In every picture on the wall, the Professor is alone. “Poor him,” says {name}.',
   'Inside are jars and jars of giggles, all shut up tight.',
   '“Mine!” says the Professor. “Nobody ever laughs with me.”',
   '{name} sees his big mustache twitch. “He wants to laugh too!”',
   'So they put on a silly show. Lumi sneezes. Dream wobbles her ears.',
   'Out pops the tiny giggle! It lands on the Professor’s mustache.',
   'HA HA HA! The Professor laughs so hard that all the jars pop open!',
-  'One old jar is left. It’s his very own giggle!',
+  'One old jar is left. It’s the Professor’s very own giggle!',
   'The giggles fly home. “Come and laugh with us,” says {name}.',
-  'They fly home in the blimp, and it blows out confetti!',
+  'They all fly home. Now the giant vacuum blows out confetti!',
   'Now the Professor tells the best jokes at the Giggle Festival!',
 ];
 
@@ -62,7 +62,7 @@ const step3: PageTexts = [
   'Snort! Then, HA HA HA! The Professor laughs so hard that the tower shakes and all the jars pop open. Giggles fly everywhere!',
   'One little jar is still shut. It’s very old and dusty. The Professor opens it. Out comes his very own giggle!',
   'The giggles fly home, and the whole town laughs again. “Come to the festival and laugh with us,” says {name}. The Professor says, “I’m sorry. Yes, please!”',
-  'They ride home in the blimp. {name} flips the switch from SUCK to BLOW. WHOOSH! Out come rubber chickens. Party time!',
+  'They ride home in the blimp. {name} flips the vacuum’s switch from SUCK to BLOW. WHOOSH! Out come rubber chickens. Party time!',
   'Now the Professor tells the best jokes at the Giggle Festival, and he does tricks with his mustache. Everyone laughs with him. Hooray!',
 ];
 
@@ -84,7 +84,7 @@ const step4: PageTexts = [
   'Snort! Then, HA HA HA HA! The Professor laughs so hard that the whole tower shakes. Pop, pop, pop! All the jar lids fly off, and giggles whoosh out everywhere.',
   'One little jar is still shut. It’s very old and dusty. The label says, “MINE. AGE 6.” The Professor opens it. Out comes his very own giggle!',
   'The giggles fly home, and down below, the whole town bursts out laughing. {name} holds out a hand. “Come to the festival and laugh with us, not at anyone.” The Professor wipes his eyes. “I’m sorry I took the giggles. Yes, please!”',
-  'They ride home in the blimp. {name} flips the switch from SUCK to BLOW. WHOOSH! Out come streamers and rubber chickens. Party time!',
+  'They ride home in the blimp. {name} flips the vacuum’s switch from SUCK to BLOW. WHOOSH! Out come streamers and rubber chickens. Party time for everyone!',
   'Now the Professor tells the best jokes at the Giggle Festival every year, and he can twirl his mustache into the shape of a duck. Everyone laughs with him, and he laughs loudest of all. Hooray!',
 ];
 

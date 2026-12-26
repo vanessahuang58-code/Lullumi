@@ -101,7 +101,7 @@ const step5: PageTexts = [
   'While planting flowers in the garden one morning, {name} lifts up a big, old, mossy flowerpot. And underneath it, hidden in the soil, is a tiny wooden door with a round brass handle!',
   'Creak. The little door opens onto a wooden ladder, going down into a tunnel lit by softly glowing tree roots. Down go {name}, Lumi the fox and Dream the bunny, step by careful step.',
   'At the bottom, a mole in little round glasses tips his tiny hat. “I’m Mister Dig,” he says. “A great explorer dug these tunnels long, long ago. Nobody has used them for years and years!”',
-  'Mister Dig hands {name} a small brass lantern. “There’s only one rule down here,” he says, polishing his glasses. “Look once. Then look again.” He turns around and walks into the wall. “You see?” he says',
+  'Mister Dig hands {name} a small brass lantern. “There’s only one rule down here,” he says, polishing his glasses. “Look once. Then look again.” He turns around and walks into the wall. “You see?” he says.',
   'Soon the tunnel splits three ways, with old wooden signposts. One says “To the Pond.” One says “To the Carrot Patch.” And one says “To the Treasure.” Which way? Treasure, of course!',
   'They follow the treasure sign until they reach an underground stream, gurgling along in the dark. Glow-worms light up the ceiling like tiny stars, and they hop across on slippery stepping stones.',
   'On the other side, glow-worms are practicing for a concert. One little one is completely dark. “I’m trying SO hard,” it says, holding its breath. {name} gives it a tiny tickle. It giggles, and ping!',

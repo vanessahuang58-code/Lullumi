@@ -18,7 +18,7 @@ const step1: PageTexts = [
   '{name} sees cold feet.',
   'Poor yeti.',
   'Knit, knit, knit.',
-  'Big, big socks for Bo!',
+  'Big, big socks! For you!',
   'Big cozy socks!',
   'Knock, knock. “Please?”',
   'A sock up high! Ha!',
@@ -42,9 +42,9 @@ const step2: PageTexts = [
   '{name} sees his big, cold, blue feet.',
   'He took the socks because he’s cold!',
   'The whole village knits giant socks.',
-  'It takes ten people to carry a sock! “For you, Bo!”',
+  'It takes ten people to carry a sock! “It’s for you!”',
   'Bo the yeti gives back every sock.',
-  '“I’m sorry,” says Bo. {name} shows him how to knock.',
+  '“Sorry I took them,” says Bo. {name} shows him how to knock.',
   'But one sock is still on the weathervane!',
 ];
 

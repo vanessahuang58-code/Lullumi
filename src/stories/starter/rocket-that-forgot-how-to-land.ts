@@ -13,7 +13,7 @@ const step1: PageTexts = [
   'Round and round. Dizzy!',
   'Home has a light, says {name}.',
   'Flashlights! Flash, flash!',
-  'Wrong way! This way!',
+  'A puppy! Wrong way! This way!',
   'Follow the light, Zoomer!',
   'Bump. Home! Hooray!',
   'Up. Down. Bump! Good!',

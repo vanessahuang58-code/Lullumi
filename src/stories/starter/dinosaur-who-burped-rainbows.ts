@@ -36,7 +36,7 @@ const step2: PageTexts = [
   '{name} remembers Lumi sliding. “Gumbo! Point it at the hill!”',
   'BUUUUURP! A giant rainbow goes from the top of the hill to the pond!',
   'It is a rainbow slide! Everyone slides down. Whee! Splash!',
-  'The sun goes down. The rainbow slide glows! They all eat toast.',
+  'The sun goes down. The rainbow slide glows! “I made that,” says Gumbo.',
   'Now Gumbo says “Excuse me!” after every burp. Even the rainbow ones.',
 ];
 
@@ -45,7 +45,7 @@ const step3: PageTexts = [
   '{name}, Lumi, Dream and Gumbo the little green dinosaur go to the summer fair. But the big slide has a sign: CLOSED. TOO WOBBLY.',
   'Gumbo is very thirsty. At the drink stand, he buys a new kind of soda called Rainbow Fizz. The sign says: EXTRA, EXTRA FIZZY!',
   'Gumbo’s tummy rumbles. Then, BUUURP! Out of his mouth pops a little rainbow. It floats in the air. Everyone stares.',
-  '“Hold your breath!” says {name}. Gumbo holds it. Dream pats his back. Gumbo thinks about pancakes. His cheeks go rounder and rounder. Uh-oh!',
+  '“Hold your breath!” says {name}. Gumbo holds it. Dream pats his back. But his cheeks go rounder and rounder. Uh-oh!',
   '“Oops,” says Gumbo. BURP! Another rainbow lands right on Dream’s ears. Now her ears are striped red, yellow and blue!',
   'BURP! A bigger rainbow lands across the duck pond like a bridge. The ducks look at each other and waddle right over it.',
   'One duck won’t come down. It sits on the red stripe and shuts its eyes. “Red is warm,” says {name}, who has touched it. “Lucky duck!”',

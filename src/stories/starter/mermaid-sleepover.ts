@@ -12,7 +12,7 @@ const step1: PageTexts = [
   'Lights out. Shh.',
   'SNOOORE! Who is that?',
   'A big sleepy whale!',
-  '“Barnaby? Hello?” SNOOORE!',
+  '“Wake up, whale!” SNOOORE!',
   'Tickle? Louder!',
   '“Roll over!” says {name}.',
   'A pillow for the whale. Shh.',

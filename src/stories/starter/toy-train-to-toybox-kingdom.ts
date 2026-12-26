@@ -15,12 +15,12 @@ const step1: PageTexts = [
   'BOING! Jack pops up!',
   'Stop! A gap!',
   'Too big. Too small.',
-  'Gray draws the gap.',
+  'The gray crayon draws it.',
   '{name}’s puzzle piece!',
   'Slow, slow. Creak!',
   'A party!',
   'A tiny crown.',
-  'Bye, Gray! Pretty moon!',
+  'Bye, gray crayon! Pretty moon!',
   'Home. Toot toot!',
 ];
 
@@ -39,12 +39,12 @@ const step2: PageTexts = [
   'A jack-in-the-box! “You must laugh to go past!”',
   'Stop! The block bridge has a gap!',
   'One block is too big. One is too small.',
-  'Gray draws the gap. {name} knows that shape!',
+  'The gray crayon draws the gap. {name} knows that shape!',
   'The puzzle piece fits! Click!',
   'The train goes slowly over. Creak! It holds!',
   'The Toybox Queen throws a party!',
   'She gives {name} a tiny crown.',
-  'The moon needs gray. “I can do it!”',
+  'The moon needs gray. “I can do it!” says the gray crayon.',
   'The train toots home. Now it’s small again.',
 ];
 
@@ -68,7 +68,7 @@ const step3: PageTexts = [
   'Now they must cross. Lumi drives as slowly as a snail. The puzzle piece holds!',
   'The train chugs across. The Toybox Queen, a rag doll, throws a tea party for everyone!',
   'The Queen gives {name} a tiny golden crown. Then the train toots all the way home.',
-  'They stop at Crayon Station. The moon needs its shadows. “Who has gray?” “I do!” says the little gray crayon. He colors all night.',
+  'On the way, they stop at Crayon Station. The moon needs its shadows. “Who has gray?” “I do!” says the little gray crayon.',
   'Back in the bedroom, the train is small again. But {name}’s teddy is wearing the tiny crown!',
 ];
 
@@ -92,7 +92,7 @@ const step4: PageTexts = [
   'Now they must cross. Lumi drives as slowly as a snail. Creak, goes the bridge. Everyone holds their breath. The puzzle piece holds!',
   'The train chugs safely across. The Toybox Queen, a rag doll with button eyes, is so happy that she throws a tea party for everyone, with tiny cakes.',
   'Before they leave, the Queen gives {name} a tiny golden crown. Then the train toots goodbye and chugs all the way home again.',
-  'They stop at Crayon Station. It’s night, and the moon needs its shadows. “Who has gray?” call the crayons. “I do!” says the little gray crayon. He colors all night.',
+  'On the way, they stop at Crayon Station. It’s night, and the moon needs its shadows. “Who has gray?” call the crayons. “I do!” says the little gray crayon.',
   'Back in the bedroom, the train is small again, sitting on the floor as if nothing happened. But {name}’s teddy bear is wearing a tiny golden crown!',
 ];
 

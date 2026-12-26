@@ -44,7 +44,7 @@ const step2: PageTexts = [
   'The Star Queen comes in. “Now I am alone again,” she says.',
   '{name} says, “You don’t have to take friends. Just ask!”',
   'The Queen smiles. Her cold palace glows warm and pink.',
-  'They plant Wren’s seed. Up comes a warm, pink rose!',
+  'They plant a star-rose seed in the ice. Up comes a warm, pink rose!',
   'Home again, the roses bloom. The Queen waves. Goodnight!',
 ];
 
@@ -68,7 +68,7 @@ const step3: PageTexts = [
   'Then the Star Queen sweeps in. She looks sad, not mean. “Now I will be alone again,” she whispers.',
   '{name} has an idea. “You don’t need to take friends. You can just ask! Do you want to be our friend?”',
   'The Star Queen smiles for the very first time. Her cold palace sparkles pink and gold and warm.',
-  'Wren gives the Queen her star-rose seed. They plant it in the ice. Up comes one warm, pink rose!',
+  'Wren gives the Queen a star-rose seed. They plant it in the ice. Up comes one warm, pink rose!',
   'She gives them a sleigh ride home, and the star-roses bloom. Now she visits every winter. Goodnight!',
 ];
 
@@ -92,7 +92,7 @@ const step4: PageTexts = [
   'Then the Star Queen sweeps into the room. But she doesn’t look angry. She looks sad. “Now he will leave, and I will be all alone again,” she whispers.',
   '{name} looks at the ice pieces on the floor. They spell FRIEND. “Oh! You don’t need to take a friend,” {name} says gently. “You can just ask. Would you like to be our friend?”',
   'The Star Queen smiles for the very first time in a thousand years. All at once her cold palace sparkles pink and gold, and it feels as warm as a hug.',
-  'Wren gives the Queen her star-rose seed. They plant it in the ice garden and water it. Up comes one warm, pink rose!',
+  'Wren has a star-rose seed in her pocket. She gives it to the Queen, and they plant it in the ice garden. Up comes one warm, pink rose!',
   'She gives everyone a sleigh ride home, where the star-roses are blooming again. Now the Star Queen visits every winter, bringing the softest snow for snow forts and sleepy snowflake songs. Goodnight!',
 ];
 

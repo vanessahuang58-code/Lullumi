@@ -8,7 +8,7 @@ const step1: PageTexts = [
   'Clunk! Clank falls down.',
   'Hello, Clank! says {name}.',
   'Wiggle! Sway! Oops!',
-  'Find the bolts! Here’s one!',
+  'Two bolts fell off! Found them!',
   '“I’m too stiff.”',
   '“Dance like you!”',
   'Click, whirr. Clank has a beat!',
@@ -28,7 +28,7 @@ const step2: PageTexts = [
   'Clank tries to dance. CLUNK! The other robots say, “Robots don’t dance.”',
   'That night, {name} and Lumi find Clank trying to twirl in the park.',
   '{name} helps. Lumi shows a wiggle. Nova shows a sway. Clank falls over.',
-  'They look for Clank’s bolts. Lumi’s tail lights the way. Found them!',
+  'Two bolts fell off Clank! Lumi’s tail lights the way. Found them!',
   '“My moves are too stiff,” says Clank sadly.',
   '{name} says, “Don’t dance like us. Dance like you!”',
   '{name} listens to Clank’s chest. Click-whirr, click-whirr! “That’s a beat!”',
@@ -36,7 +36,7 @@ const step2: PageTexts = [
   'At the Moon Disco, Clank is nervous. {name} dances right beside Clank.',
   'Soon everyone copies Clank’s moves. Even the factory robots dance!',
   'Clank wins the Most Original trophy. Hooray!',
-  'The boss robot comes up. “Could you teach me?” he asks. “Yes!”',
+  'The boss robot comes up. “Could you teach me to dance?” he asks. “Yes!”',
   'Now every Friday is dance day at the factory. Beep-boop boogie!',
 ];
 
@@ -48,7 +48,7 @@ const step3: PageTexts = [
   'Clank tries a spin. CLUNK! Down goes Clank with a crash. The other robots shake their heads. “Robots don’t dance. Back to work.”',
   'That night, {name} and Lumi the fox find Clank alone in the park, trying to twirl under the stars, and falling over.',
   '{name} says, “We’ll help you!” Lumi shows Clank a tail wiggle. Nova shows a graceful sway. But Clank wobbles and tips right over.',
-  'Now they have to find Clank’s bolts. Lumi’s tail makes a good lamp. {name} finds both bolts! Twist, twist, all fixed.',
+  'Oh no, two bolts fell off Clank! Lumi’s tail makes a good lamp. {name} finds them both. Twist, twist, all fixed.',
   'Clank sits on the grass. “My moves are all jerky and stiff,” Clank says. “I’ll never dance like you.”',
   '{name} has an idea. “Then don’t dance like us. Dance like YOU! Show us your robot moves.”',
   '{name} puts an ear on Clank’s metal chest. Click-whirr-click! Click-whirr-click! “It’s a beat!” says {name}. “You’ve had music in there all along!”',
@@ -56,7 +56,7 @@ const step3: PageTexts = [
   'At the Moon Disco dance contest, Clank is nervous and freezes. So {name} jumps up and does the robot moves right beside Clank.',
   'Soon everyone is copying them. Zip, zap, beep, boop! Even the factory robots come in and join the dance!',
   'The judges give Clank a shiny trophy that says MOST ORIGINAL. Clank’s lights blink in every color.',
-  'The boss robot comes over. He is very big and very serious. “I have always wanted to do that,” he says quietly. “Could you teach me?” “Beep-boop!” says Clank.',
+  'The boss robot comes over. He is very big and very serious. “I have always wanted to dance,” he says quietly. “Could you teach me?” “Beep-boop!” says Clank.',
   'Now every Friday is dance day at the factory, and Clank teaches everyone the robot. Beep-boop boogie!',
 ];
 
@@ -76,7 +76,7 @@ const step4: PageTexts = [
   'At the Moon Disco dance contest, the lights are bright and the crowd is huge. Clank freezes with nerves. So {name} jumps up and starts doing the robot moves right beside Clank.',
   'Soon everyone is copying them. Zip, zap, beep, boop! The whole disco is doing the robot. Then the factory robots march in, and they start dancing too!',
   'The judges give Clank a shiny golden trophy that says MOST ORIGINAL MOVES. Clank’s lights blink in every color of the rainbow.',
-  'The boss robot comes over. He is very big and very serious. Everybody stops dancing. “I have always wanted to do that,” he says quietly. “Could you teach me?” “Beep-boop!” says Clank.',
+  'The boss robot comes over. He is very big and very serious. Everybody stops dancing. “I have always wanted to dance,” he says quietly. “Could you teach me?” “Beep-boop!” says Clank.',
   'Now every Friday is dance day at the factory. At lunchtime, the music goes on, and Clank teaches everyone the robot. Beep-boop boogie, all together!',
 ];
 

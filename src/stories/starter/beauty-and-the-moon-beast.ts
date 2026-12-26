@@ -15,7 +15,7 @@ const step1: PageTexts = [
   'Beauty goes home.',
   'A big hug for Papa!',
   'The roses droop. Oh no!',
-  'Foggy! The mirror glows.',
+  'Back we go! So foggy!',
   'The Beast is sad.',
   '“You came back!”',
   '“You are my friend.”',

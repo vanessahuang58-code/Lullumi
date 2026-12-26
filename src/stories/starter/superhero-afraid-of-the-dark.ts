@@ -16,7 +16,7 @@ const step1: PageTexts = [
   'The moon! Soft and dusty.',
   'Push! Click! Light!',
   '“The dark has friends!”',
-  'Click. One, two, three.',
+  'Flashlight off! One, two, three.',
   'One night-light. Goodnight!',
 ];
 
@@ -33,7 +33,7 @@ const step2: PageTexts = [
   '{name} says, “Breathe slowly. Name three things you can see.”',
   'Flutter, flutter! Rex jumps. But it’s just the friendly Moonmoths!',
   'The Moonmoths glow and show them the way to the moon.',
-  'They land. Rex takes a step, all by himself.',
+  'They land on the moon. Rex takes a step, all by himself.',
   'Everyone pushes the big switch together. Click! Light!',
   'Rex smiles. “The dark isn’t empty. It’s full of friends!”',
   'Click. Rex turns off his flashlight. One, two, three!',
