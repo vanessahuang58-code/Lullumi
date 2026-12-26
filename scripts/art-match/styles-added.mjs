@@ -1299,4 +1299,16 @@ export const laterStyles = {
     '',
     'brave,curious,wonder,exciting,cozy | adventure,camping,castle,mountain,forest,dragon,travel,map,legend,flying | spooky | 3 4 4 w 4 4 | 3-9 | a,h,c | ',
   ],
+  233: [
+    'Sunny Leaf Paradise',
+    'paint',
+    'Bright gouache world of giant glossy leaves in every green, with sunbeams, flowers and butterflies.',
+    'Jungle trips, gardens, bugs and birds, nature explorations',
+    'day',
+    '#9be22d #19a974 #ff4fa3 #ffb627',
+    'gouache',
+    'bright tropical leaves jungle gouache children book illustration',
+    'Keep the jungle sunny and friendly, never dark or creepy.',
+    'playful,curious,wonder,exciting,cute | jungle,forest,garden,nature,animal,bird,bug,adventure,summer,spring,river | sleepy,calm,bedtime,spooky | 4 4 5 w 5 4 | 2-8 | a,h,c | ',
+  ],
 };

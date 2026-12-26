@@ -1,7 +1,8 @@
-// In-depth picture recipes, styles 228-232 (internal). Same fields as 001-020.mjs.
+// In-depth picture recipes, styles 228-233 (internal). Same fields as 001-020.mjs.
 // Added 12-26 from six cover pictures Vanessa loved (project files
 // book-styles/vanessa-favourites-12-26/); 213-227 are the famous-art styles kept in the
-// project files, so these start at 228.
+// project files, so these start at 228. 233 was asked for by Vanessa on 12-26: "a leafy awesome
+// bright style".
 export const recipes = {
   228: {
     medium:
@@ -108,5 +109,29 @@ export const recipes = {
     fact: 'Paper was invented in China about 2,000 years ago. Pop-up books with moving paper parts are more than 700 years old!',
     craft:
       'Cut every shape from thick textured card with slightly torn edges; stack shapes in many layers with soft shadows between them to show depth; let warm light glow through thinner paper; frame the front with an open storybook edge or paper leaves.',
+  },
+  233: {
+    medium:
+      'sunny leaf paradise: bright, juicy gouache painting of a lush world made of giant leaves, painted with fresh clean colour like a modern picture book',
+    texture:
+      'smooth opaque gouache with soft brush marks, glossy leaves with a bright white sheen line down each one, tiny dew drops that sparkle',
+    line: 'no black outlines; each leaf has a crisp painted edge and a lighter vein drawn in paint',
+    characters:
+      'cute round animals and children, small among the huge leaves, peeking out, riding on leaves and swinging from vines',
+    faces: 'big bright eyes with a white sparkle, wide happy smiles, rosy cheeks',
+    colours:
+      'many fresh greens from lime and chartreuse to emerald and teal, with pops of hot pink, tangerine, sunshine yellow and sky blue flowers, birds and butterflies',
+    light:
+      'bright midday sunshine pouring down in golden beams through gaps in the leaves, sunny dapples on everything, no dark shadows',
+    backgrounds:
+      'a jungle of oversized leaves of every shape: big split monstera leaves, long banana leaves, round lily pads, curly fern fronds, heart-shaped leaves, palm fans; hanging vines, bright flowers, a sparkling waterfall or a stream',
+    layout:
+      'giant leaves frame the whole page from every edge and overlap in front, with a sunny clearing in the middle where the characters are',
+    mood: 'bright, fresh, bouncy and full of life',
+    avoid:
+      'dark gloomy jungle, scary animals, snakes or spiders shown close, dull olive or brown greens, empty sky',
+    fact: 'Some rainforest leaves have holes and splits on purpose, so strong winds and heavy rain can pass right through without tearing them!',
+    craft:
+      'Fill the page with oversized leaves in many different shapes and many shades of bright green; give each leaf a crisp edge, a lighter painted vein and a glossy white sheen; overlap leaves in front so the page feels framed; let golden sunbeams fall through the gaps; scatter hot pink, orange and yellow flowers, birds and butterflies as bright pops.',
   },
 };
