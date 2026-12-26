@@ -6,7 +6,7 @@ const manifest: NarrationManifest = {
   sentences: {
     'Mabel has the hiccups!': ['a1'],
     '“Hold your breath!”': ['b1'],
-    'calls the keeper.': ['b2'],
+    'Lucky nods.': ['b2'],
     'With {name}, Mabel laughs.': ['f1', '{name}', 0.15, 'f2'],
     'The boat floats up to {name}.': ['c1', 0.2, '{name}.'],
     'Above {name}’s town, the stars jiggle.': ['d1', 0.02, '{name}’s', 0.02, 'd2'],
@@ -17,12 +17,20 @@ const manifest: NarrationManifest = {
 
 describe('sentences', () => {
   it('splits after . ! ? and …, and after a closing quote that follows one', () => {
-    expect(sentences('“Hold your breath!” calls the keeper. One, two… HIC! Oh?')).toEqual([
+    expect(sentences('“Hold your breath!” Lucky nods. One, two… HIC! Oh?')).toEqual([
       '“Hold your breath!”',
-      'calls the keeper.',
+      'Lucky nods.',
       'One, two…',
       'HIC!',
       'Oh?',
+    ]);
+  });
+
+  it('keeps who says it, and titles, in the sentence', () => {
+    expect(sentences('“Hold your breath!” calls the keeper. Excuse me, Mr. Giant. Hi!')).toEqual([
+      '“Hold your breath!” calls the keeper.',
+      'Excuse me, Mr. Giant.',
+      'Hi!',
     ]);
   });
 });
@@ -34,7 +42,7 @@ const pathsFor = (...args: Parameters<typeof clipsFor>) =>
 describe('clipsFor', () => {
   it('plays each recorded sentence in order', () => {
     expect(
-      pathsFor(manifest, 'Mabel has the hiccups! “Hold your breath!” calls the keeper.', ''),
+      pathsFor(manifest, 'Mabel has the hiccups! “Hold your breath!” Lucky nods.', ''),
     ).toEqual(['a1.mp3', 'b1.mp3', 'b2.mp3']);
   });
 

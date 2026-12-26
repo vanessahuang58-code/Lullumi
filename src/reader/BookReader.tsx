@@ -27,14 +27,8 @@ import { useClock, useTimeOfDay } from '@/modes/useMode';
 import { canPrint } from '@/print/printBook';
 import { PrintSetup } from '@/print/PrintSetup';
 import type { Narration } from '@/reading/recordedVoice';
-import {
-  getRecordings,
-  hush,
-  isSpeaking,
-  narrateAs,
-  prepareNarration,
-  say,
-} from '@/reading/speech';
+import { hush, isSpeaking, narrateAs, say } from '@/reading/speech';
+import { useStoryteller } from '@/reading/useStoryteller';
 import { countBookRead, countWordsMet } from '@/reading/vocab';
 import { canSave, getWordBank, meetSavedWords, toggleSavedWord } from '@/reading/wordBank';
 import { spokenWord } from '@/reading/words';
@@ -95,9 +89,6 @@ import { PageWords, WordCard } from './WordHelp';
  * earns a sticker and a turn at the galaxy claw machine.
  */
 export function BookReader({ book }: { readonly book: Book }) {
-  const ctrl = useController();
-  // While the cover shows, so the first page doesn't wait for the list of recordings.
-  useEffect(() => prepareNarration(() => ctrl.fetch(getRecordings)), [ctrl]);
   const modes = useSuspense(getModeSettings);
   // A book keeps the time of day it opened in, even if Auto turns to Night halfway.
   const { mode } = useTimeOfDay();
@@ -270,6 +261,7 @@ function BookFlow({
   }
 
   const name = hero.name.trim();
+  useStoryteller(night ? 'night' : 'day', name);
 
   if (place.at === 'cover' && asleep) {
     return <StoriesAsleep name={name} count={tonight.finished} />;

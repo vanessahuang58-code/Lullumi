@@ -1,9 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { waitFor } from '@testing-library/react';
 
-import { getRecordings, hush, isSpeaking, narrateAs, prepareNarration, say } from './speech';
+import { getRecordings, prepareNarration, recordingsPending } from './recordedVoice';
+import { hush, isSpeaking, narrateAs, say } from './speech';
 import type { Clip } from './recorded';
-import { recordingsPending } from './recordedVoice';
 
 jest.mock('expo-speech', () => ({
   speak: jest.fn(),

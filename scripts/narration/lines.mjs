@@ -1,6 +1,7 @@
 // Writes every sentence the recorded storyteller must be able to say, split the way the app
 // splits them, as a JSON list for record.py:
-//   node scripts/narration/lines.mjs <out.json> [more-lines.json ...]
+//   node scripts/narration/lines.mjs <out.json> scripts/narration/{app,game}-lines.json
+// The lists after the first hold what the app's other speakers say, as `say` gets it.
 import { readFileSync, writeFileSync } from 'node:fs';
 
 import { sentences } from '../../src/reading/recorded.ts';
@@ -22,9 +23,11 @@ const books = [
 ];
 
 const [out, ...more] = process.argv.slice(2);
-const lines = ['Goodnight, {name}. Sleep tight.'];
+const lines = [];
 for (const id of books) {
   const { default: story } = await import(`../../src/stories/starter/${id}.ts`);
+  // The cover's speaker, and the ending's.
+  lines.push(`${story.title}. ${story.blurb}`, `For grown-ups: ${story.lesson}`);
   for (const levels of Object.values(story.text))
     for (const pages of Object.values(levels)) lines.push(...pages);
   for (const { ask, options } of story.choices ?? [])
