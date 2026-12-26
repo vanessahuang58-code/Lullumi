@@ -22,6 +22,7 @@ import {
 import { Crop } from './Crop';
 import { kidSheets } from './kid-sheets';
 import type { LookValues } from './look';
+import { pieces } from './pieces';
 import {
   accessories,
   type Accessory,
@@ -165,6 +166,9 @@ export function Hero({
         {head ? <HairBehind look={look} hat={worn.some((a) => a.hat)} magic={magic} /> : null}
         {clothes ? <Clothes look={look} bag={worn.some((a) => a.sheet === 'held')} /> : null}
         {placed.filter((p) => !p.front).map(renderPlaced)}
+        {worn.map((a) =>
+          a.sheet === 'piece' ? <PieceOn key={a.name} kid={kid} name={String(a.frame)} /> : null,
+        )}
         {fits.map((a) =>
           a.under ? <OnHead key={a.name} kid={kid} name={String(a.frame)} neck /> : null,
         )}
@@ -432,6 +436,12 @@ function Bag({
       count={fitted.held.names.length}
     />
   );
+}
+
+/** A painted accessory cut to fit this kid, on the clothes and under the chin. */
+function PieceOn({ kid, name }: { readonly kid: Kid; readonly name: string }) {
+  const piece = pieces[name]?.[kid];
+  return piece ? <Frame source={piece.source} box={piece.box} index={0} count={1} /> : null;
 }
 
 /** Something worn around the head, front or back, or around the neck. */

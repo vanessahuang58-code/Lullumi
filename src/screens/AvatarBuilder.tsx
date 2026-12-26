@@ -705,37 +705,39 @@ function KidChoices({
         </>
       );
     }
-    case 'Magic':
+    case 'Magic': {
+      const all: readonly Accessory[] = accessories;
+      /** The accessories this kid can wear, as indexes into the whole list. */
+      const own = all.flatMap(({ only }, a) => (only && only !== kid ? [] : [a]));
       return (
         <Choices
           strip={false}
           title="Add a Little Magic"
-          options={accessories.map((accessory: Accessory, a) =>
-            accessory.sheet === 'hair'
+          options={own.map((a) => {
+            const accessory = all[a]!;
+            return accessory.sheet === 'hair'
               ? kidOption(accessory.name, { ...look, accessories: [a] }, 'all', closeUp.magic[kid])
-              : accessoryOption(accessory),
-          )}
+              : accessoryOption(accessory);
+          })}
           picked={-1}
-          isOn={(a) => look.accessories.includes(a)}
+          isOn={(i) => look.accessories.includes(own[i]!)}
           says={
             look.accessories.length
-              ? look.accessories.map((a) => accessories[a]!.name).join(', ')
+              ? look.accessories.map((a) => all[a]!.name).join(', ')
               : 'Tap to wear or take off'
           }
-          onPick={(a) =>
-            onChange(
-              accessories[a]!.place === 'neck' || accessories[a]!.place === 'bag'
-                ? 'outfit'
-                : 'hair',
-              {
-                ...look,
-                accessories: toggleAccessory(look.accessories, a),
-              },
-            )
-          }
+          onPick={(i) => {
+            const a = own[i]!;
+            const { place } = all[a]!;
+            onChange(place === 'neck' || place === 'bag' ? 'outfit' : 'hair', {
+              ...look,
+              accessories: toggleAccessory(look.accessories, a),
+            });
+          }}
           size={{ w: 92, h: 82 }}
         />
       );
+    }
     case 'Friend':
       return (
         <Choices

@@ -37,6 +37,7 @@ import {
   type PetId,
 } from './options';
 import { markingInk } from './PetLayers';
+import { pieces } from './pieces';
 import type { Option } from './OptionRow';
 
 type Size = { readonly w: number; readonly h: number };
@@ -157,6 +158,19 @@ function AccessoryPicture({
             size={[across * s, down * s]}
           />
         ))}
+      </View>
+    );
+  }
+  if (sheet === 'piece') {
+    const { source, box } = Object.values(pieces[String(frame)]!)[0]!;
+    const s = Math.min((w * 0.82) / box[2], (h * 0.8) / box[3]);
+    return (
+      <View style={styles.middle}>
+        <Image
+          source={source}
+          style={{ width: box[2] * s, height: box[3] * s }}
+          accessible={false}
+        />
       </View>
     );
   }

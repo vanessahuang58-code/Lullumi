@@ -260,15 +260,18 @@ export type Place = 'head' | 'face' | 'ears' | 'neck' | 'bag';
 /**
  * Accessories. `worn` ones are drawn around the kid's own head, front and
  * sometimes back, and the bag around the hand that holds it; `hair` ones are
- * magic in the hairstyle itself, with their own layers for each; `painted` and
+ * magic in the hairstyle itself, with their own layers for each; `piece` ones
+ * are pictures cut to fit each kid (pieces.ts); `painted` and
  * `drawn` ones are single pictures from the painted and the extras sheet.
  */
 export interface Accessory {
   readonly name: string;
   readonly place: Place;
-  readonly sheet: 'worn' | 'held' | 'hair' | 'painted' | 'drawn';
+  readonly sheet: 'worn' | 'held' | 'hair' | 'piece' | 'painted' | 'drawn';
   /** The frame's name in a worn sheet, or its number in the others. */
   readonly frame: string | number;
+  /** The only kid it is made for. */
+  readonly only?: Kid;
   /** The frame behind the head. */
   readonly back?: string;
   /** Whether it goes over the clothes and under the chin. */
@@ -310,6 +313,7 @@ export const accessories = [
   { name: 'Round sunglasses', place: 'face', sheet: 'worn', frame: 'shades' },
   { name: 'Star earrings', place: 'ears', sheet: 'worn', frame: 'starEarring' },
   { name: 'Hoop earrings', place: 'ears', sheet: 'worn', frame: 'hoop' },
+  { name: 'Diamond chain', place: 'neck', sheet: 'piece', frame: 'chain', only: 'boy' },
   { name: 'Star necklace', place: 'neck', sheet: 'drawn', frame: 5 },
   { name: 'Bow tie', place: 'neck', sheet: 'drawn', frame: 6 },
   { name: 'Cozy scarf', place: 'neck', sheet: 'worn', frame: 'scarf', under: true },
