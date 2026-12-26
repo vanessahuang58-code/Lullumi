@@ -74,9 +74,10 @@ const sockColor = '#F4E3D6';
 const headFrame = { hairBehind: 0, shadeBehind: 1, skin: 2, hair: 3, shade: 4, count: 5 } as const;
 const faceFrame = { blush: 0, iris: 1, features: 2, lids: 3, lashes: 4, count: 5 } as const;
 const bodyFrame = { skin: 0, socks: 1, shade: 2, count: 3 } as const;
+const legFrame = { skin: 0, shade: 1, ankleSkin: 2, ankleShade: 3, count: 4 } as const;
 const shoeFrame = { shape: 0, shade: 1, count: 2 } as const;
 const outfitFrame = { skin: 0, top: 1, bottom: 2, shade: 3, count: 4 } as const;
-/** The hands sheet has these four for every outfit. */
+/** Each outfit's own hands sheet. */
 const handFrame = { skin: 0, ink: 1, heldSkin: 2, heldInk: 3, count: 4 } as const;
 
 /** One frame of a layer sheet, where it sits on the kid. */
@@ -254,39 +255,75 @@ function Head({
 
 /** The body, shoes and outfit, and the bag in the hand that holds it. */
 function Clothes({ look, bag }: { readonly look: LookValues; readonly bag: boolean }) {
-  const layers = kidLayers[look.kid];
-  const sheets = kidSheets[look.kid];
+  const outfit = kidLayers[look.kid].outfits[look.outfit]!;
   const skin = skinTones[look.skin]![1];
-  const outfit = sheets.outfits[look.outfit]!;
-  const { box } = layers.outfits[look.outfit]!;
-  const body = { source: sheets.body, box: layers.body, count: bodyFrame.count };
-  const shoes = { source: sheets.shoes, box: layers.shoes, count: shoeFrame.count };
-  const worn = { source: outfit.sheet, box, count: outfitFrame.count };
   const hands = {
-    source: sheets.hands,
-    box: layers.hands,
-    count: layers.outfits.length * handFrame.count,
+    source: kidSheets[look.kid].outfits[look.outfit]!.hands,
+    box: outfit.hands,
+    count: handFrame.count,
   };
-  const hand = look.outfit * handFrame.count;
-  const color = (garment: Garment, pick: number) =>
-    garmentColor(look.kid, look.outfit, garment, pick);
-  const top = color('top', look.topColor);
-  const bottom = color('bottom', look.bottomColor);
-  const shoe = color('shoes', look.shoeColor);
+  // The first outfits were painted on the kid's body in socks, with the shoes under the hem.
+  const { boots } = kidLayers[look.kid].shoeStyles[look.shoeStyle]!;
+  const shoesFirst = outfit.over || (!outfit.shoes && !boots);
+  return (
+    <>
+      {outfit.shoes ? <Legs look={look} skin={skin} /> : <Body kid={look.kid} skin={skin} />}
+      {shoesFirst ? <Shoes look={look} /> : null}
+      <OutfitLayers look={look} skin={skin} />
+      {shoesFirst ? null : <Shoes look={look} />}
+      {bag ? <Bag kid={look.kid} grip={outfit.grip} /> : null}
+      <Frame {...hands} index={bag ? handFrame.heldSkin : handFrame.skin} tint={skin} />
+      <Frame {...hands} index={bag ? handFrame.heldInk : handFrame.ink} />
+    </>
+  );
+}
+
+function Body({ kid, skin }: { readonly kid: Kid; readonly skin: string }) {
+  const body = { source: kidSheets[kid].body, box: kidLayers[kid].body, count: bodyFrame.count };
   return (
     <>
       <Frame {...body} index={bodyFrame.skin} tint={skin} />
       <Frame {...body} index={bodyFrame.socks} tint={sockColor} />
       <Frame {...body} index={bodyFrame.shade} />
-      <Frame {...shoes} index={shoeFrame.shape} tint={shoe} />
-      <Pattern
-        source={sheets.shoesPattern}
-        box={layers.shoes}
-        garment="shoes"
-        pick={look.shoes}
-        color={shoe}
-      />
+    </>
+  );
+}
+
+function Legs({ look, skin }: { readonly look: LookValues; readonly skin: string }) {
+  const { legs: box, outfits } = kidLayers[look.kid];
+  const { bare } = outfits[look.outfit]!;
+  const legs = { source: kidSheets[look.kid].legs, box, count: legFrame.count };
+  return (
+    <>
+      <Frame {...legs} index={bare ? legFrame.skin : legFrame.ankleSkin} tint={skin} />
+      <Frame {...legs} index={bare ? legFrame.shade : legFrame.ankleShade} />
+    </>
+  );
+}
+
+function Shoes({ look }: { readonly look: LookValues }) {
+  const { sheet, pattern } = kidSheets[look.kid].shoes[look.shoeStyle]!;
+  const { box } = kidLayers[look.kid].shoeStyles[look.shoeStyle]!;
+  const color = garmentColor(look, 'shoes', look.shoeColor);
+  const shoes = { source: sheet, box, count: shoeFrame.count };
+  return (
+    <>
+      <Frame {...shoes} index={shoeFrame.shape} tint={color} />
+      <Pattern source={pattern} box={box} garment="shoes" pick={look.shoes} color={color} />
       <Frame {...shoes} index={shoeFrame.shade} />
+    </>
+  );
+}
+
+/** The outfit's own skin, top and bottom, under the painting's light, dark and ink. */
+function OutfitLayers({ look, skin }: { readonly look: LookValues; readonly skin: string }) {
+  const outfit = kidSheets[look.kid].outfits[look.outfit]!;
+  const { box } = kidLayers[look.kid].outfits[look.outfit]!;
+  const worn = { source: outfit.sheet, box, count: outfitFrame.count };
+  const top = garmentColor(look, 'top', look.topColor);
+  const bottom = garmentColor(look, 'bottom', look.bottomColor);
+  return (
+    <>
       <Frame {...worn} index={outfitFrame.skin} tint={skin} />
       <Frame {...worn} index={outfitFrame.top} tint={top} />
       <Pattern source={outfit.top} box={box} garment="top" pick={look.top} color={top} />
@@ -299,18 +336,20 @@ function Clothes({ look, bag }: { readonly look: LookValues; readonly bag: boole
         color={bottom}
       />
       <Frame {...worn} index={outfitFrame.shade} />
-      {bag ? <Bag kid={look.kid} outfit={look.outfit} /> : null}
-      <Frame {...hands} index={hand + (bag ? handFrame.heldSkin : handFrame.skin)} tint={skin} />
-      <Frame {...hands} index={hand + (bag ? handFrame.heldInk : handFrame.ink)} />
     </>
   );
 }
 
 /** A bag hanging from the fist: the handle passes under the fingers, drawn next. */
-function Bag({ kid, outfit }: { readonly kid: Kid; readonly outfit: number }) {
-  const { grips, gripSize: s } = kidLayers[kid];
+function Bag({
+  kid,
+  grip: [gx, gy],
+}: {
+  readonly kid: Kid;
+  readonly grip: readonly [number, number];
+}) {
+  const s = kidLayers[kid].gripSize;
   const [x, y, w, h] = fitted.held.frame;
-  const [gx, gy] = grips[outfit]!;
   return (
     <Frame
       source={heldSheet}

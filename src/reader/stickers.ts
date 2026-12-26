@@ -88,6 +88,7 @@ const hair: Readonly<Record<string, number | null>> = {
   'Messy top bun': hairTopBun,
   'Rose buns': hairRoseBuns,
   'Braided crown': hairCrownBraid,
+  'Glamour waves': hairLong,
   'Long straight': hairBangs,
   'Braided ponytail': hairBraidsUp,
   Bald: null,

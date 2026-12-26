@@ -29,6 +29,8 @@ import {
   eyeColors,
   freckles,
   garmentColor,
+  shoesFor,
+  shoesWith,
   hairColors,
   heights,
   type Kid,
@@ -517,9 +519,7 @@ function KidChoices({
     <Choices
       strip={strip}
       title={title}
-      options={clothColors.map(([name], i) =>
-        colorOption(name, garmentColor(kid, look.outfit, garment, i)),
-      )}
+      options={clothColors.map(([name], i) => colorOption(name, garmentColor(look, garment, i)))}
       picked={look[key]}
       onPick={pick(part, key)}
       size={dot}
@@ -530,7 +530,7 @@ function KidChoices({
       strip={strip}
       title={title}
       options={patternsFor[garment].map((name) =>
-        patternOption(name, garmentColor(kid, look.outfit, garment, color)),
+        patternOption(name, garmentColor(look, garment, color)),
       )}
       picked={look[garment]}
       onPick={pick(part, garment)}
@@ -625,14 +625,18 @@ function KidChoices({
           options={layers.outfits.map(({ name, box }, outfit) =>
             kidOption(
               name,
-              { ...look, outfit },
+              { ...look, outfit, shoeStyle: shoesWith(kid, outfit) },
               'clothes',
               // Trousers reach her shoes, so their picture takes in more of her.
               kid === 'girl' && box[3] > 200 ? trousersCloseUp : closeUp.outfit[kid],
             ),
           )}
           picked={look.outfit}
-          onPick={pick('outfit', 'outfit')}
+          onPick={(outfit) => {
+            // An outfit comes with its own shoes; another pair can go on after.
+            if (outfit !== look.outfit)
+              onChange('outfit', { ...look, outfit, shoeStyle: shoesWith(kid, outfit) });
+          }}
           size={{ w: 108, h: 120 }}
         />
       );
@@ -672,13 +676,30 @@ function KidChoices({
           )}
         </>
       );
-    case 'Shoes':
+    case 'Shoes': {
+      const shoes = shoesFor(kid, look.outfit);
       return (
         <>
+          <Choices
+            strip={strip}
+            title="Shoe Style"
+            options={shoes.map((shoeStyle) =>
+              kidOption(
+                layers.shoeStyles[shoeStyle]!.name,
+                { ...look, shoeStyle },
+                'clothes',
+                closeUp.shoes[kid],
+              ),
+            )}
+            picked={shoes.indexOf(look.shoeStyle)}
+            onPick={(i) => pick('shoes', 'shoeStyle')(shoes[i]!)}
+            size={tile}
+          />
           {colorRow('Shoe Color', 'shoes', 'shoes', 'shoeColor')}
           {patternRow('Shoe Pattern', 'shoes', 'shoes', look.shoeColor)}
         </>
       );
+    }
     case 'Magic':
       return (
         <Choices
