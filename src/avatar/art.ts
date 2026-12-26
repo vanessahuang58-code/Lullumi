@@ -1,12 +1,31 @@
 /** The character builder's paintings and drawings, and where things sit in them. */
+import barnabyOutfit1 from '@/assets/avatar/pets/outfits/barnaby-1.png';
+import barnabyOutfit2 from '@/assets/avatar/pets/outfits/barnaby-2.png';
+import barnabyOutfit3 from '@/assets/avatar/pets/outfits/barnaby-3.png';
+import brambleOutfit1 from '@/assets/avatar/pets/outfits/bramble-1.png';
+import brambleOutfit2 from '@/assets/avatar/pets/outfits/bramble-2.png';
+import brambleOutfit3 from '@/assets/avatar/pets/outfits/bramble-3.png';
+import cheddarOutfit1 from '@/assets/avatar/pets/outfits/cheddar-1.png';
+import cheddarOutfit2 from '@/assets/avatar/pets/outfits/cheddar-2.png';
+import cheddarOutfit3 from '@/assets/avatar/pets/outfits/cheddar-3.png';
+import dreamOutfit1 from '@/assets/avatar/pets/outfits/dream-1.png';
+import dreamOutfit2 from '@/assets/avatar/pets/outfits/dream-2.png';
+import dreamOutfit3 from '@/assets/avatar/pets/outfits/dream-3.png';
 import luluOutfit1 from '@/assets/avatar/pets/outfits/lulu-1.png';
 import luluOutfit2 from '@/assets/avatar/pets/outfits/lulu-2.png';
+import luluOutfit3 from '@/assets/avatar/pets/outfits/lulu-3.png';
 import lumiOutfit1 from '@/assets/avatar/pets/outfits/lumi-1.png';
 import lumiOutfit2 from '@/assets/avatar/pets/outfits/lumi-2.png';
 import lumiOutfit3 from '@/assets/avatar/pets/outfits/lumi-3.png';
 import lunaOutfit1 from '@/assets/avatar/pets/outfits/luna-1.png';
 import lunaOutfit2 from '@/assets/avatar/pets/outfits/luna-2.png';
 import lunaOutfit3 from '@/assets/avatar/pets/outfits/luna-3.png';
+import mochiOutfit1 from '@/assets/avatar/pets/outfits/mochi-1.png';
+import mochiOutfit2 from '@/assets/avatar/pets/outfits/mochi-2.png';
+import mochiOutfit3 from '@/assets/avatar/pets/outfits/mochi-3.png';
+import novaOutfit1 from '@/assets/avatar/pets/outfits/nova-1.png';
+import novaOutfit2 from '@/assets/avatar/pets/outfits/nova-2.png';
+import novaOutfit3 from '@/assets/avatar/pets/outfits/nova-3.png';
 import boyGarmentBottom from '@/assets/avatar/garments/boy-bottom.png';
 import boyGarmentShoes from '@/assets/avatar/garments/boy-shoes.png';
 import boyGarmentTop from '@/assets/avatar/garments/boy-top.png';
@@ -220,7 +239,13 @@ export const cutPetSize = 360;
 export const outfitArt: Readonly<Record<string, readonly number[]>> = {
   lumi: [lumiOutfit1, lumiOutfit2, lumiOutfit3],
   luna: [lunaOutfit1, lunaOutfit2, lunaOutfit3],
-  lulu: [luluOutfit1, luluOutfit2],
+  lulu: [luluOutfit1, luluOutfit2, luluOutfit3],
+  dream: [dreamOutfit1, dreamOutfit2, dreamOutfit3],
+  nova: [novaOutfit1, novaOutfit2, novaOutfit3],
+  barnaby: [barnabyOutfit1, barnabyOutfit2, barnabyOutfit3],
+  cheddar: [cheddarOutfit1, cheddarOutfit2, cheddarOutfit3],
+  mochi: [mochiOutfit1, mochiOutfit2, mochiOutfit3],
+  bramble: [brambleOutfit1, brambleOutfit2, brambleOutfit3],
 };
 /** The drawn pets sheet: 280 × 300 frames. */
 export const drawnPetFrames = { w: 280, h: 300, count: 4 } as const;
