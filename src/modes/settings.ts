@@ -74,8 +74,10 @@ export const getModeSettings = new Endpoint(
   { schema: ModeSettings, name: 'getModeSettings' },
 );
 
+/** Saves the settings given and keeps the rest. */
 export const saveModeSettings = new Endpoint(
-  async (values: ModeSettingsValues) => {
+  async (changes: Partial<ModeSettingsValues>) => {
+    const values = { ...loadSaved<Partial<ModeSettingsValues>>(modesName), ...changes };
     save(modesName, values);
     return { id: 'modes', ...values };
   },

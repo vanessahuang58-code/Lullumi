@@ -4,6 +4,7 @@ import { StyleSheet, View } from 'react-native';
 import Animated, { css } from 'react-native-reanimated';
 
 import type { Language } from '@/language/language';
+import { readerWords } from '@/reader/readerWords';
 import { hush, say } from '@/reading/speech';
 import { brand, modeColors } from '@/theme/palette';
 
@@ -17,13 +18,6 @@ const breathe = css.keyframes({
   from: { opacity: 0.55, transform: [{ scale: 1 }] },
   to: { opacity: 1, transform: [{ scale: 1.06 }] },
 });
-
-/** What the voice says after the last page, in the book's language. */
-const goodnight: Readonly<Record<Language, (name: string) => string>> = {
-  en: (name) => `Goodnight, ${name}. Sleep tight.`,
-  es: (name) => `Buenas noches, ${name}. Que descanses.`,
-  zh: (name) => `晚安，${name}。做个好梦。`,
-};
 
 /**
  * Lights-off listening: the last page's picture shows for a moment, then the
@@ -40,13 +34,14 @@ export function LightsOff({
 }: {
   /** The last page's words. */
   readonly text: string;
-  /** The language the page is in, for the voice. */
+  /** The language the page is in, for the voice and the words on screen. */
   readonly language: Language;
   readonly name: string;
   /** The voice finished the page and its goodnight. */
   readonly onHeard: () => void;
   readonly onLightsOn: () => void;
 }) {
+  const copy = readerWords[language];
   const reduced = useReducedMotion();
   const [heard, setHeard] = useState(false);
   useMusicFadeOut();
@@ -65,29 +60,32 @@ export function LightsOff({
           done();
           return;
         }
-        say(goodnight[language](name), { language, onDone: () => live && done() });
+        say(`${copy.goodnight(name)} ${copy.sleepTight}`, {
+          language,
+          onDone: () => live && done(),
+        });
       },
     });
     return () => {
       live = false;
       hush();
     };
-  }, [text, language, name]);
+  }, [text, language, name, copy]);
 
   return (
     <Animated.View style={[styles.dark, !reduced && motion.fadeOut]}>
       <Stack gap="5" align="center" style={styles.middle}>
         <Animated.View style={[styles.moon, !reduced && motion.breathe]} accessible={false} />
         <Text role="headingLg" style={styles.words}>
-          {heard ? `Goodnight, ${name}.` : 'Lights off. Just listen.'}
+          {heard ? copy.goodnight(name) : copy.lightsOff}
         </Text>
         <Text role="bodySm" style={[styles.words, styles.soft]}>
-          {heard ? 'Sweet dreams.' : 'The pictures are sleeping. The story goes on.'}
+          {heard ? copy.dreams : copy.picturesSleeping}
         </Text>
       </Stack>
       <View style={styles.corner}>
         <Button tone="neutral" variant="ghost" size="sm" onPress={onLightsOn}>
-          ☀️ Lights on
+          {copy.lightsOn}
         </Button>
       </View>
     </Animated.View>

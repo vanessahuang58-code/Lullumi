@@ -40,7 +40,13 @@ import { canSave, getWordBank, meetSavedWords, toggleSavedWord } from '@/reading
 import { spokenWord } from '@/reading/words';
 import { NameBox } from '@/safety/NameBox';
 import { useKindWords } from '@/safety/useKindWords';
-import { storyPages, storyVersion, stretchAvailable, withName } from '@/stories/starter/reading';
+import {
+  storyPages,
+  storyVersion,
+  stretchAvailable,
+  stretchFor,
+  withName,
+} from '@/stories/starter/reading';
 import { buttonGlow } from '@/ui/buttonGlow';
 import { Choices } from '@/ui/Choices';
 import { GlowHeading } from '@/ui/GlowHeading';
@@ -404,7 +410,6 @@ function BookFlow({
             picture={book.pictures[step.page]!}
             details={book.moving?.get(step.page + 1)}
             night={night}
-            playful={!night}
             pageLabel={copy.pageOf(step.page + 1, pages.length)}
             line={line === undefined ? undefined : withName(line, name)}
             text={pages[step.page]!}
@@ -418,7 +423,6 @@ function BookFlow({
         const moment = story.choices![step.choice]!;
         return (
           <Question
-            copy={copy}
             hero={book.hero}
             details={book.moving?.get(moment.afterPage)}
             ask={withName(moment.ask, name)}
@@ -455,9 +459,7 @@ function BookFlow({
             onAgain={night ? undefined : () => setPlace({ at: 'cover' })}
           >
             {/* Its saved answers load on their own, so the page before never blinks out. */}
-            <Suspense fallback={null}>
-              <HowItFelt />
-            </Suspense>
+            <Suspense fallback={null}>{english ? <HowItFelt /> : null}</Suspense>
             {night ? null : (
               <>
                 {fresh ? (
@@ -764,7 +766,7 @@ function Cover({
               onChange={(grade) =>
                 onHeroChange({
                   grade,
-                  words: stretchAvailable(grade, hero.words) ? hero.words : 'right',
+                  words: stretchFor(grade, hero.words),
                 })
               }
             />
@@ -791,7 +793,10 @@ function Cover({
           </Inline>
         )}
 
-        <ReadingHelpSettings settings={hero} onChange={onHeroChange} />
+        {/* Reading help knows English words only. */}
+        {(book.language ?? 'en') === 'en' ? (
+          <ReadingHelpSettings settings={hero} onChange={onHeroChange} />
+        ) : null}
 
         <Inline gap="3" wrap="wrap">
           {resumeAt > 0 ? (
@@ -828,7 +833,6 @@ function BookPage({
   picture,
   details,
   night,
-  playful,
   pageLabel,
   line,
   text,
@@ -839,8 +843,6 @@ function BookPage({
   readonly picture: Picture;
   readonly details: MovingDetails | undefined;
   readonly night: boolean;
-  /** A tap makes the picture wiggle: Day mode's playful touch. */
-  readonly playful: boolean;
   readonly pageLabel: string;
   /** A line the child's last answer added, read before the page's own words. */
   readonly line: string | undefined;
@@ -857,7 +859,8 @@ function BookPage({
         details={details}
         label={pageLabel}
         night={night}
-        playful={playful}
+        // A tap makes it wiggle: Day mode's playful touch.
+        playful={!night}
       />
       {line === undefined ? null : (
         <PageWords

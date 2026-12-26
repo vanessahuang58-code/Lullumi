@@ -46,6 +46,7 @@ export function HomeWelcome() {
             source={friends}
             style={styles.friendsArt}
             contentFit="cover"
+            loading="lazy"
             accessibilityLabel="Dream the bunny, Lumi the fox, Nova the cat and Luna the wolf pup wave from a balloon basket."
           />
           <View style={styles.friendsWords}>
@@ -131,6 +132,7 @@ function Step({
         source={picture}
         style={styles.stepArt}
         contentFit="cover"
+        loading="lazy"
         accessibilityLabel={label}
       />
       <View style={styles.stepWords}>

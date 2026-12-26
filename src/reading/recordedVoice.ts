@@ -30,16 +30,6 @@ export function narrateAs(next: Narration): void {
 /** Only the website serves the recordings; the iPhone app and the export use the device's voice. */
 const hasRecordings = Platform.OS === 'web' && typeof document !== 'undefined';
 
-/**
- * Where the recordings may be: this site's own `narration/`, or for a
- * pull-request preview the live site's, because `share-assets.mjs` leaves
- * recordings the live site already has out of a preview.
- */
-const sites = (() => {
-  const own = Constants.expoConfig?.experiments?.baseUrl ?? '';
-  return [...new Set([own, own.replace(/\/pr-preview\/.*$/, '')])];
-})();
-
 /** The list of recordings and the folder they are served from. */
 interface Recordings {
   readonly folder: string;
@@ -49,18 +39,12 @@ interface Recordings {
 /** The list of recordings; a slow one is given up on, so the device can read. */
 export const getRecordings = new Endpoint(
   async (): Promise<Recordings> => {
-    for (const site of sites) {
-      const folder = `${site}/narration/`;
-      try {
-        const response = await fetch(`${folder}manifest.json`, {
-          signal: AbortSignal.timeout?.(5_000),
-        });
-        if (response.ok) return { folder, manifest: (await response.json()) as NarrationManifest };
-      } catch {
-        // Too slow or unreachable: the next site may still have them.
-      }
-    }
-    throw new Error('No recordings on this site');
+    const folder = `${Constants.expoConfig?.experiments?.baseUrl ?? ''}/narration/`;
+    const response = await fetch(`${folder}manifest.json`, {
+      signal: AbortSignal.timeout?.(5_000),
+    });
+    if (!response.ok) throw new Error('No recordings on this site');
+    return { folder, manifest: (await response.json()) as NarrationManifest };
   },
   { name: 'getRecordings', dataExpiryLength: Infinity },
 );

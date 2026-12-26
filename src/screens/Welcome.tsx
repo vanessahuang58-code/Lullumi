@@ -38,7 +38,7 @@ import {
   saveReaderSettings,
   type ChildSettings,
 } from '@/reader/settings';
-import { stretchAvailable } from '@/stories/starter/reading';
+import { stretchFor } from '@/stories/starter/reading';
 import { brand } from '@/theme/palette';
 import { Page } from '@/ui/Page';
 import { ChoiceChips } from '@/ui/ChoiceChips';
@@ -421,7 +421,7 @@ function AboutChild({
     onChild({
       ...child,
       grade,
-      words: stretchAvailable(grade, child.words) ? child.words : 'right',
+      words: stretchFor(grade, child.words),
     });
   }
 

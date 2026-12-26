@@ -19,7 +19,7 @@ import { BookHero } from './BookHero';
 import type { Book, Picture } from './books';
 import type { MovingDetails } from './moving/types';
 import { MovingPicture } from './MovingPicture';
-import type { ReaderWords } from './readerWords';
+import { readerWords, type ReaderWords } from './readerWords';
 
 /** One answer a child can tap: a big picture to pick by, and its words. */
 export interface Answer {
@@ -35,7 +35,6 @@ export interface Answer {
  * picture on a glowing moon, so a child who can't read yet can still choose.
  */
 export function Question({
-  copy,
   ask,
   answers,
   picked,
@@ -46,8 +45,6 @@ export function Question({
   night,
   language,
 }: {
-  /** The reader's words, in the story's language. */
-  readonly copy: ReaderWords;
   readonly ask: string;
   readonly answers: readonly Answer[];
   /** The answer picked before, or -1 for none yet. */
@@ -62,8 +59,9 @@ export function Question({
   /** The language of the words, for the voice that reads them. */
   readonly language: Language;
 }) {
+  const copy = readerWords[language];
   const shown = usePagerIsActive();
-  const reader = useReadAloud(ask, answers, { copy, language, shown });
+  const reader = useReadAloud(ask, answers, { language, shown });
   // Pages out of sight in a pager stay still, like their pictures.
   const still = useReducedMotion() || !shown;
   return (
@@ -118,11 +116,7 @@ type Part = 'ask' | number;
 function useReadAloud(
   ask: string,
   answers: readonly Answer[],
-  {
-    copy,
-    language,
-    shown,
-  }: { readonly copy: ReaderWords; readonly language: Language; readonly shown: boolean },
+  { language, shown }: { readonly language: Language; readonly shown: boolean },
 ) {
   const [part, setPart] = useState<Part | undefined>(undefined);
   // Whether this page's reading is on, so a page never stops a voice it didn't start.
@@ -137,7 +131,7 @@ function useReadAloud(
     { part: 'ask', text: ask },
     ...answers.map((answer, index) => ({
       part: index,
-      text: copy.answerAsked(answer.label, index),
+      text: readerWords[language].answerAsked(answer.label, index),
     })),
   ];
   const sayFrom = (at: number) => {

@@ -34,9 +34,9 @@ import {
   saveReaderSettings,
   type ChildSettings,
 } from '@/reader/settings';
-import { stretchAvailable } from '@/stories/starter/reading';
+import { stretchAvailable, stretchFor } from '@/stories/starter/reading';
 import { dailyLimits, getDailyLimit, setPerDay } from '@/storyMaker/dailyLimit';
-import { ChoiceChips } from '@/ui/ChoiceChips';
+import { Choices } from '@/ui/Choices';
 import { Glass } from '@/ui/Glass';
 import { GlowHeading } from '@/ui/GlowHeading';
 import { SkyPage } from '@/ui/Page';
@@ -227,8 +227,7 @@ function YourChild() {
         autoComplete="off"
         maxLength={nameMaxLength}
       />
-      <Text role="label">School grade</Text>
-      <ChoiceChips
+      <Choices
         label="School grade"
         options={schoolGrades.map((grade) => ({ value: grade, text: schoolGradeLabels[grade] }))}
         value={child.grade}
@@ -236,12 +235,11 @@ function YourChild() {
           setChild({
             ...child,
             grade,
-            words: stretchAvailable(grade, child.words) ? child.words : 'right',
+            words: stretchFor(grade, child.words),
           })
         }
       />
-      <Text role="label">Words in books</Text>
-      <ChoiceChips
+      <Choices
         label="Words in books"
         options={wordStretches.map((words) => ({
           value: words,

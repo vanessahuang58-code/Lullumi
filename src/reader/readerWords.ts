@@ -1,5 +1,12 @@
 import type { Language } from '@/language/language';
-import { schoolGradeLabels, type SchoolGrade, type WordStretch } from '@/words/grades';
+import { tellAGrownUp } from '@/safety/KindNotes';
+import { farewell } from '@/stories/starter/reading';
+import {
+  schoolGradeLabels,
+  wordStretchLabels,
+  type SchoolGrade,
+  type WordStretch,
+} from '@/words/grades';
 
 /** Everything the book reader says around a story's own words, in one language. */
 export interface ReaderWords {
@@ -40,6 +47,12 @@ export interface ReaderWords {
   readonly sweetDreams: (name: string) => string;
   readonly placeSaved: string;
   readonly goodnight: (name: string) => string;
+  /** Said after goodnight, in the dark. */
+  readonly sleepTight: string;
+  readonly lightsOff: string;
+  readonly picturesSleeping: string;
+  readonly lightsOn: string;
+  readonly dreams: string;
   readonly adventureComplete: (name: string) => string;
   readonly forGrownUps: (lesson: string) => string;
   readonly readAgain: string;
@@ -62,16 +75,8 @@ const en: ReaderWords = {
   childsName: "Child's name",
   schoolGrade: 'School grade',
   words: 'Words',
-  grades: {
-    pre: 'Preschool',
-    K: 'Kindergarten',
-    '1': '1st',
-    '2': '2nd',
-    '3': '3rd',
-    '4': '4th',
-    '5': '5th',
-  },
-  stretches: { easier: '🐢 Easier', right: '⭐ Just right', harder: '🚀 Harder' },
+  grades: schoolGradeLabels,
+  stretches: wordStretchLabels,
   keepReading: '🔖 Keep reading',
   startOver: '↺ Start over',
   openTheBook: '📖 Open the book',
@@ -97,13 +102,17 @@ const en: ReaderWords = {
   saveMyPlace: '🔖 Save my place',
   sweetDreams: (name) => `Sweet dreams, ${name}.`,
   placeSaved: 'Your place is saved. Tomorrow the story starts right where you stopped.',
-  goodnight: (name) => `Goodnight, ${name}.`,
-  adventureComplete: (name) => `Adventure complete, ${name}!`,
+  goodnight: (name) => farewell(true, name),
+  sleepTight: 'Sleep tight.',
+  lightsOff: 'Lights off. Just listen.',
+  picturesSleeping: 'The pictures are sleeping. The story goes on.',
+  lightsOn: '☀️ Lights on',
+  dreams: 'Sweet dreams.',
+  adventureComplete: (name) => farewell(false, name),
   forGrownUps: (lesson) => `For grown-ups: ${lesson}`,
   readAgain: '↺ Read again',
   shelf: '📚 Back to the shelf',
-  tellAGrownUp:
-    'That sounds really important. If someone is hurting you, or you feel sad or scared, please tell a grown-up you trust, like a teacher, a parent or another grown-up who keeps you safe. You are not in trouble.',
+  tellAGrownUp,
 };
 
 const es: ReaderWords = {
@@ -155,6 +164,11 @@ const es: ReaderWords = {
   sweetDreams: (name) => `Dulces sueños, ${name}.`,
   placeSaved: 'Tu página está guardada. Mañana la historia sigue justo donde la dejaste.',
   goodnight: (name) => `Buenas noches, ${name}.`,
+  sleepTight: 'Que descanses.',
+  lightsOff: 'Luces apagadas. Solo escucha.',
+  picturesSleeping: 'Los dibujos duermen. La historia sigue.',
+  lightsOn: '☀️ Encender la luz',
+  dreams: 'Dulces sueños.',
   adventureComplete: (name) => `¡Terminaste la aventura, ${name}!`,
   forGrownUps: (lesson) => `Para los adultos: ${lesson}`,
   readAgain: '↺ Leer otra vez',
@@ -207,6 +221,11 @@ const zh: ReaderWords = {
   sweetDreams: (name) => `做个好梦，${name}。`,
   placeSaved: '已经记下这一页了。明天故事会从你停下的地方接着讲。',
   goodnight: (name) => `晚安，${name}。`,
+  sleepTight: '睡个好觉。',
+  lightsOff: '关灯啦，静静地听。',
+  picturesSleeping: '图画睡着了，故事还在继续。',
+  lightsOn: '☀️ 开灯',
+  dreams: '做个好梦。',
   adventureComplete: (name) => `冒险完成啦，${name}！`,
   forGrownUps: (lesson) => `给大人的话：${lesson}`,
   readAgain: '↺ 再读一遍',

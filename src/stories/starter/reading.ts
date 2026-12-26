@@ -51,6 +51,11 @@ export function stretchAvailable(grade: SchoolGrade, stretch: WordStretch): bool
   return stretched.age !== right.age || stretched.level !== right.level;
 }
 
+/** The stretch a new grade keeps: the same one where that grade has it, else just right. */
+export function stretchFor(grade: SchoolGrade, stretch: WordStretch): WordStretch {
+  return stretchAvailable(grade, stretch) ? stretch : 'right';
+}
+
 /**
  * The grade that reads a version, for settings an older version of the app
  * saved as an age group and reading level; the nearest younger grade when no
