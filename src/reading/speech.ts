@@ -28,12 +28,13 @@ export function say(
   const turn = ++sayings;
   const deviceOnly = slow || language !== 'en';
   const ends = onDone && endOnce(onDone, sayingMs(text, slow, language));
-  const speak = () => {
+  const speak = (voice?: string) => {
     // Other words, or a hush, came while the recordings were still on their way.
     if (turn !== sayings) return;
-    const withDevice = () =>
+    const withDevice = (voice?: string) =>
       Speech.speak(text, {
         language: voiceCodes[language],
+        voice,
         rate: slow ? 0.5 : 0.85,
         pitch: 1.05,
         onDone: ends?.onDone,
@@ -41,23 +42,49 @@ export function say(
         onStopped: ends?.onStopped,
       });
     const clips = deviceOnly ? undefined : recordingsFor(text);
-    if (clips === undefined) withDevice();
+    if (clips === undefined) withDevice(voice);
     else {
       // A recording that can't be fetched or played leaves the words to the device.
       playClips(clips, {
         onDone: ends?.onDone,
-        onError: withDevice,
+        onError: () => withDevice(),
         onTalking: ends?.stillTalking,
       });
     }
   };
+  if (language !== 'en') {
+    void deviceVoice(voiceCodes[language]).then(speak);
+    return;
+  }
   const pending = deviceOnly ? undefined : recordingsPending();
   if (pending === undefined) speak();
-  else void pending.then(speak);
+  else void pending.then(() => speak());
 }
 
 /** The device's voice for each language. */
 const voiceCodes: Readonly<Record<Language, string>> = { en: 'en-US', es: 'es-US', zh: 'zh-CN' };
+
+/** How long to wait for the device to list its voices before leaving the choice to it. */
+const voicesMs = 500;
+
+/**
+ * A voice on this device for a language code: the exact one, else any voice of the same language
+ * (an iPhone may have Spanish for Mexico but not for the US), so a Spanish story is never read in
+ * an English voice. None when the device doesn't list one; the code alone then picks.
+ */
+async function deviceVoice(code: string): Promise<string | undefined> {
+  const voices = await Promise.race([
+    // Some browsers never answer when they have no voices.
+    Speech.getAvailableVoicesAsync().catch(() => []),
+    new Promise<[]>((resolve) => setTimeout(() => resolve([]), voicesMs)),
+  ]);
+  const normal = (language: string) => language.replace('_', '-').toLowerCase();
+  const base = (language: string) => normal(language).split('-')[0];
+  const found =
+    voices.find((voice) => normal(voice.language) === normal(code)) ??
+    voices.find((voice) => base(voice.language) === base(code));
+  return found?.identifier;
+}
 
 /** Counts `say` and `hush` calls, so words still waiting to start know when they are stale. */
 let sayings = 0;

@@ -754,6 +754,7 @@ function Cover({
               placeholder={copy.childsName}
               maxLength={nameMaxLength}
               worryText={copy.tellAGrownUp}
+              tuckedAwayText={copy.tuckedAway}
             />
 
             <Choices

@@ -6,6 +6,8 @@ jest.mock('expo-speech', () => ({
   speak: jest.fn(),
   stop: jest.fn(async () => {}),
   isSpeakingAsync: jest.fn(async () => false),
+  // Like a browser with no voices, which never answers.
+  getAvailableVoicesAsync: jest.fn(() => new Promise(() => {})),
 }));
 
 const { speak, stop } = jest.requireMock<{ speak: jest.Mock; stop: jest.Mock }>('expo-speech');
@@ -53,6 +55,15 @@ describe('say', () => {
     expect(stop.mock.invocationCallOrder.at(-1)!).toBeLessThan(
       speak.mock.invocationCallOrder.at(-1)!,
     );
+  });
+
+  it('leaves the voice to the device when it never lists its voices', async () => {
+    say('Buenas noches', { language: 'es' });
+    await jest.advanceTimersByTimeAsync(1000);
+    expect(speak.mock.lastCall).toMatchObject([
+      'Buenas noches',
+      { language: 'es-US', voice: undefined },
+    ]);
   });
 
   it('says words to the end when nothing cuts in', () => {

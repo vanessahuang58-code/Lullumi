@@ -17,6 +17,11 @@ jest.mock('expo-speech', () => ({
   speak: jest.fn(),
   stop: jest.fn(async () => {}),
   isSpeakingAsync: jest.fn(async () => false),
+  // A device with Spanish for Mexico but none for the US, like many iPhones.
+  getAvailableVoicesAsync: jest.fn(async () => [
+    { identifier: 'en-voice', language: 'en-US' },
+    { identifier: 'mx-voice', language: 'es-MX' },
+  ]),
 }));
 
 jest.mock('expo-router', () => ({
@@ -322,19 +327,25 @@ describe('Reader', () => {
     nextInSpanish();
     fireEvent.click(await screen.findByRole('button', { name: 'Léemelo' }));
     await screen.findByRole('button', { name: 'Dejar de leer' });
-    const done = () =>
+    const done = async (lines: number) => {
+      await waitFor(() => expect(Speech.speak).toHaveBeenCalledTimes(lines));
       act(() =>
         (jest.mocked(Speech.speak).mock.calls.at(-1)![1] as { onDone: () => void }).onDone(),
       );
-    done();
-    done();
+    };
+    await done(1);
+    await done(2);
+    await waitFor(() => expect(Speech.speak).toHaveBeenCalledTimes(3));
     expect(
       jest
         .mocked(Speech.speak)
         .mock.calls.map(([text]) => text)
         .slice(1),
     ).toEqual(['¿En un bolsillo?', '¿O en las manos?']);
-    expect(jest.mocked(Speech.speak).mock.calls[0]![1]).toMatchObject({ language: 'es-US' });
+    expect(jest.mocked(Speech.speak).mock.calls[0]![1]).toMatchObject({
+      language: 'es-US',
+      voice: 'mx-voice',
+    });
   });
 
   it('says a tapped word of a translated book in its language, without the English word card', async () => {
@@ -342,7 +353,9 @@ describe('Reader', () => {
     renderReader('night-the-stars-fell-down');
     await openInSpanish('Arya');
     fireEvent.click(screen.getAllByRole('button', { name: /^Hear the word / })[0]!);
-    expect(jest.mocked(Speech.speak).mock.calls[0]![1]).toMatchObject({ language: 'es-US' });
+    await waitFor(() =>
+      expect(jest.mocked(Speech.speak).mock.calls[0]?.[1]).toMatchObject({ language: 'es-US' }),
+    );
     expect(screen.queryByText('🐢 Say it slowly')).toBeNull();
   });
 

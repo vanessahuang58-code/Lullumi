@@ -12,6 +12,7 @@ export function NameBox({
   placeholder,
   maxLength,
   worryText = tellAGrownUp,
+  tuckedAwayText,
 }: {
   readonly label: string;
   readonly name: string;
@@ -20,6 +21,8 @@ export function NameBox({
   readonly maxLength: number;
   /** The kind note for a worrying name, where the page isn't in English. */
   readonly worryText?: string;
+  /** Lumi's word for an unkind name, where the page isn't in English. */
+  readonly tuckedAwayText?: string;
 }) {
   const id = useId();
   return (
@@ -41,7 +44,7 @@ export function NameBox({
           💛 {worryText}
         </Text>
       )}
-      {kindWords.tuckedAway ? <TuckedAway /> : null}
+      {kindWords.tuckedAway ? <TuckedAway text={tuckedAwayText} /> : null}
     </Stack>
   );
 }
