@@ -165,6 +165,14 @@ describe('Reader', () => {
     const [text, options] = speech.speak.mock.calls[0]!;
     expect(text).toContain('Arya');
     expect(options).toMatchObject({ language: 'es-US' });
+    const done = () =>
+      act(() => (speech.speak.mock.calls.at(-1)![1] as { onDone: () => void }).onDone());
+    done();
+    done();
+    expect(speech.speak.mock.calls.map(([said]) => said).slice(1)).toEqual([
+      '¿En un bolsillo?',
+      '¿O en las manos?',
+    ]);
   });
 
   it('stops reading when an answer is picked, and never stops a voice it did not start', async () => {
