@@ -4,12 +4,17 @@
 //   /books/...            painted pages: https://pictures.lullumi.app
 //   /site/...             the website: https://test.lullumi.app and https://lullumi.app
 //   /previews/pr-<N>/...  a pull request's preview: https://preview.lullumi.app/pr-<N>/
+//   /shared/...           files previews have in common: https://preview.lullumi.app/shared/
+//
+// The free plan allows 100,000 requests a day for the whole account, families
+// using the website included, so files travel many to a request.
 //
 // No key is saved anywhere: GitHub signs a short-lived pass for each run, which
 // says what it runs for, and only this repository's passes are taken. Any run
 // can add painted pages, whose names must hold their own fingerprint and which
 // are never changed or deleted. Only a push to main changes the website, and
-// only a pull request's own run changes its preview.
+// only a pull request's own run changes its preview. Any pull request can add
+// shared files, whose names are their own fingerprint too.
 //
 // A merge doesn't deploy this file. After changing it, deploy it with
 // Cloudflare's API as a module Worker with the R2 bindings PICTURES
@@ -17,7 +22,8 @@
 //
 // Set up in Cloudflare beside it: each address above is its bucket's custom
 // domain, and two URL rewrite rules on lullumi.app add `index.html` to a path
-// ending in a slash and `.html` to one with no file ending.
+// ending in a slash and `.html` to one with no file ending. A lifecycle rule on
+// lullumi-previews deletes shared files 60 days after they were last sent.
 
 const issuer = 'https://token.actions.githubusercontent.com';
 const audience = 'https://publish.lullumi.app';
@@ -26,6 +32,8 @@ const repository = '1488728465';
 const owner = '366616127';
 const maxPageBytes = 5_000_000;
 const maxFileBytes = 25_000_000;
+/** Shared files older than this are sent again, long before they are deleted at 60 days. */
+const freshMs = 30 * 24 * 60 * 60 * 1000;
 
 const bytes = (text) =>
   Uint8Array.from(atob(text.replace(/-/g, '+').replace(/_/g, '/')), (char) => char.charCodeAt(0));
@@ -80,7 +88,7 @@ async function store(name, request, bucket) {
     onlyIf: new Headers({ 'if-none-match': '*' }),
     httpMetadata: {
       contentType: 'image/webp',
-      cacheControl: 'public, max-age=31536000, immutable',
+      cacheControl: forever,
     },
   });
   return Response.json({ stored: name });
@@ -106,10 +114,56 @@ const types = {
   woff2: 'font/woff2',
 };
 
+const forever = 'public, max-age=31536000, immutable';
+
 /** How long browsers may keep a file. Expo puts a hash of its contents in the name of everything in assets/. */
 function keepFor(name) {
   if (name.endsWith('.html')) return 'no-cache';
-  return name.startsWith('assets/') ? 'public, max-age=31536000, immutable' : 'public, max-age=600';
+  return name.startsWith('assets/') ? forever : 'public, max-age=600';
+}
+
+const metadata = (name, cacheControl) => ({
+  contentType: types[/\.(\w+)$/.exec(name)?.[1]] ?? 'application/octet-stream',
+  cacheControl,
+});
+
+/** The files of a bundle: a line of JSON, `[[name, size], ...]`, and then their contents in that order. */
+function unpack(bundle) {
+  const all = new Uint8Array(bundle);
+  let at = all.indexOf(10) + 1;
+  return JSON.parse(new TextDecoder().decode(all.subarray(0, at))).map(([name, size]) => {
+    const body = all.subarray(at, at + size);
+    if (body.length !== size) throw new Error(`${name} is cut short`);
+    at += size;
+    return { name, body };
+  });
+}
+
+/** Lists the shared files that needn't be sent again, or stores a bundle of them. */
+async function share(request, url, bucket) {
+  if (request.method === 'GET') {
+    const cursor = url.searchParams.get('cursor') ?? undefined;
+    const found = await bucket.list({ prefix: 'shared/', cursor });
+    const fresh = found.objects.filter(({ uploaded }) => Date.now() - uploaded < freshMs);
+    return Response.json({
+      keys: fresh.map(({ key }) => key.slice('shared/'.length)),
+      ...(found.truncated ? { cursor: found.cursor } : {}),
+    });
+  }
+  if (request.method !== 'PUT') return new Response('Not found', { status: 404 });
+  const files = unpack(await request.arrayBuffer());
+  const prints = files.map(({ name }) => /^([0-9a-f]{32})\.\w+$/.exec(name)?.[1]);
+  if (!prints.every(Boolean)) return new Response('Not a shared name', { status: 400 });
+  await Promise.all(
+    files.map(({ name, body }, i) =>
+      // The bucket refuses contents that don't match the fingerprint.
+      bucket.put(`shared/${name}`, body, {
+        md5: prints[i],
+        httpMetadata: metadata(name, forever),
+      }),
+    ),
+  );
+  return Response.json({ stored: files.length });
 }
 
 /** Lists, stores or removes the files of one published site, kept under `prefix`. */
@@ -122,14 +176,21 @@ async function publish(request, url, bucket, prefix, name) {
       ...(found.truncated ? { cursor: found.cursor } : {}),
     });
   }
-  if (request.method === 'PUT' && name) {
-    const contentType = types[/\.(\w+)$/.exec(name)?.[1]] ?? 'application/octet-stream';
-    const file = await request.arrayBuffer();
-    if (file.byteLength > maxFileBytes) return new Response('Too big', { status: 413 });
-    await bucket.put(prefix + name, file, {
-      httpMetadata: { contentType, cacheControl: keepFor(name) },
-    });
-    return Response.json({ stored: name });
+  if (request.method === 'PUT') {
+    const sent = await request.arrayBuffer();
+    // A branch from before bundles names one file in the address.
+    const files = name ? [{ name, body: sent }] : unpack(sent);
+    if (files.some(({ body }) => body.byteLength > maxFileBytes)) {
+      return new Response('Too big', { status: 413 });
+    }
+    await Promise.all(
+      files.map((file) =>
+        bucket.put(prefix + file.name, file.body, {
+          httpMetadata: metadata(file.name, keepFor(file.name)),
+        }),
+      ),
+    );
+    return Response.json({ stored: files.length });
   }
   if (request.method === 'POST' && !name) {
     const names = await request.json();
@@ -159,6 +220,12 @@ const publisher = {
     if (request.method === 'GET' && path === '/books') return list(url, env.PICTURES);
     if (request.method === 'PUT' && path.startsWith('/books/')) {
       return store(path.slice(1), request, env.PICTURES);
+    }
+    if (path === '/shared') {
+      if (run.event_name !== 'pull_request') {
+        return new Response('Only pull requests share files', { status: 403 });
+      }
+      return share(request, url, env.PREVIEWS);
     }
     const [, site, number, name] = /^\/(?:(site)|previews\/pr-(\d+))(?:\/(.+))?$/.exec(path) ?? [];
     if (number) {
