@@ -3,12 +3,11 @@ import { Image } from 'expo-image';
 import { Suspense, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
-import { getAvatarLook, type LookValues } from '@/avatar/look';
-import { clothColors, hairColors, skinTones } from '@/avatar/options';
+import { getAvatarLook } from '@/avatar/look';
 
 import { pageSide, scenes, type Scene } from './starring';
 import { StickerHero } from './StickerHero';
-import { stickerParts } from './stickers';
+import { savedStickerLook } from './stickerLayers';
 
 /**
  * The child in a picture painted without a hero: their saved character, drawn
@@ -68,34 +67,9 @@ function Hero(props: { readonly scene: Scene; readonly side: number }) {
   );
 }
 
-/** Mixes a colour towards white, `by` of the way. */
-function soften(color: string, by: number): string {
-  const parts = [1, 3, 5].map((at) => {
-    const value = parseInt(color.slice(at, at + 2), 16);
-    return Math.round(value + (255 - value) * by);
-  });
-  return `rgb(${parts.join(', ')})`;
-}
-
-/** The pajamas' own yellow, for clothes left in the colours they were painted in. */
-const pajamaYellow = 'rgb(253, 242, 174)';
-
 function Saved({ scene, side }: { readonly scene: Scene; readonly side: number }) {
-  const look: LookValues = useSuspense(getAvatarLook);
-  const cloth = clothColors[look.topColor]![1];
-  return (
-    <StickerHero
-      scene={scene}
-      side={side}
-      look={{
-        ...stickerParts(look),
-        // The book is drawn in soft colours: lines show on the darkest skin and hair, and clothes go pastel.
-        skin: soften(skinTones[look.skin]![1], 0.1),
-        hairColor: soften(hairColors[look.hairColor]![1], 0.13),
-        pajamas: cloth === '' ? pajamaYellow : soften(cloth, 0.55),
-      }}
-    />
-  );
+  const look = useSuspense(getAvatarLook);
+  return <StickerHero scene={scene} side={side} look={savedStickerLook(look)} />;
 }
 
 const styles = StyleSheet.create({

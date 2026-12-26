@@ -10,7 +10,11 @@ jest.mock('expo-speech', () => ({
   getAvailableVoicesAsync: jest.fn(() => new Promise(() => {})),
 }));
 
-const { speak, stop } = jest.requireMock<{ speak: jest.Mock; stop: jest.Mock }>('expo-speech');
+const { speak, stop, getAvailableVoicesAsync } = jest.requireMock<{
+  speak: jest.Mock;
+  stop: jest.Mock;
+  getAvailableVoicesAsync: jest.Mock;
+}>('expo-speech');
 
 /** The voice events say() handed the device for its last words. */
 const events = () =>
@@ -55,6 +59,16 @@ describe('say', () => {
     expect(stop.mock.invocationCallOrder.at(-1)!).toBeLessThan(
       speak.mock.invocationCallOrder.at(-1)!,
     );
+  });
+
+  it('picks a voice on the device over one that sends the words away', async () => {
+    getAvailableVoicesAsync.mockImplementationOnce(async () => [
+      { identifier: 'away', language: 'zh-CN', localService: false },
+      { identifier: 'here', language: 'zh-TW', localService: true },
+    ]);
+    say('从前', { language: 'zh' });
+    await jest.advanceTimersByTimeAsync(0);
+    expect(speak.mock.lastCall?.[1]).toMatchObject({ voice: 'here' });
   });
 
   it('leaves the voice to the device when it never lists its voices', async () => {

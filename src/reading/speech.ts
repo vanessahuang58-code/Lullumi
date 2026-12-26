@@ -86,7 +86,8 @@ const voicesMs = 500;
 /**
  * A voice on this device for a language code: the exact one, else any voice of the same language
  * (an iPhone may have Spanish for Mexico but not for the US), so a Spanish story is never read in
- * an English voice. None when the device doesn't list one; the code alone then picks.
+ * an English voice. A voice that works on the device itself comes before one that sends the words
+ * away to be spoken. None when the device doesn't list one; the code alone then picks.
  */
 async function deviceVoice(code: string): Promise<string | undefined> {
   const voices = await Promise.race([
@@ -96,9 +97,11 @@ async function deviceVoice(code: string): Promise<string | undefined> {
   ]);
   const normal = (language: string) => language.replace('_', '-').toLowerCase();
   const base = (language: string) => normal(language).split('-')[0];
-  const found =
-    voices.find((voice) => normal(voice.language) === normal(code)) ??
-    voices.find((voice) => base(voice.language) === base(code));
+  const speakers = voices.filter((voice) => base(voice.language) === base(code));
+  // Only browsers say where a voice works; the app's own voices are all on the device.
+  const here = speakers.filter((voice) => !('localService' in voice) || voice.localService);
+  const choices = here.length > 0 ? here : speakers;
+  const found = choices.find((voice) => normal(voice.language) === normal(code)) ?? choices[0];
   return found?.identifier;
 }
 

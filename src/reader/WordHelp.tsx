@@ -3,6 +3,7 @@ import { StyleSheet, Text as Words } from 'react-native';
 
 import { say } from '@/reading/speech';
 import { isNewWord, noteFor, soundParts, tokens } from '@/reading/words';
+import { wordToRead } from '@/theme/palette';
 
 /**
  * A page's words, big enough to read together. With word help on, each word
@@ -99,7 +100,9 @@ export function WordCard({
       <Dialog.Content placement="bottom">
         <Stack gap="4">
           <Inline justify="between" align="center" wrap="nowrap">
-            <Dialog.Title size="xl">{spoken}</Dialog.Title>
+            <Dialog.Title size="xl" style={wordToRead}>
+              {spoken}
+            </Dialog.Title>
             <Button
               variant="ghost"
               tone="neutral"

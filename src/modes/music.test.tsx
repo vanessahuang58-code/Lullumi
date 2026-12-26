@@ -107,6 +107,13 @@ describe('background music', () => {
     rerender(music({ lightsOut: true }));
     act(() => jest.advanceTimersByTime(45_000));
     expect(tune?.volume).toBeCloseTo(0.5);
+    expect(tune?.playing).toBe(true);
+
+    // iPhone browsers ignore the volume, so the tune has to stop, not only go quiet.
+    act(() => jest.advanceTimersByTime(45_000));
+    expect(tune?.playing).toBe(false);
+    rerender(music());
+    expect([tune?.playing, tune?.volume]).toEqual([true, 1]);
 
     rerender(music({ on: false }));
     settle();

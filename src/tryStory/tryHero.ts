@@ -6,7 +6,7 @@ import hairLong from '@/assets/starring/stickers/hair-long.webp';
 import hairPuffs from '@/assets/starring/stickers/hair-puffs.webp';
 import hairShort from '@/assets/starring/stickers/hair-short.webp';
 import glasses from '@/assets/starring/stickers/worn-glasses.webp';
-import type { StickerLook } from '@/reader/StickerHero';
+import type { StickerLook } from '@/reader/stickerLayers';
 
 /** The few looks to pick from without an account, in the book's sticker style. */
 export const hairStyles = [

@@ -11,6 +11,7 @@ import {
 } from '@/reading/listen';
 import { hush, say } from '@/reading/speech';
 import { soundParts } from '@/reading/words';
+import { wordToRead } from '@/theme/palette';
 
 import type { Grade } from './content';
 import { GameShell, RoundDone } from './GameShell';
@@ -103,7 +104,7 @@ export function SayIt({ game, grade }: { readonly game: GameInfo; readonly grade
   return (
     <GameShell game={game} at={round.at} of={round.of} feedback={round.feedback}>
       <Stack gap="5" align="center">
-        <Heading level="2" size="xl">
+        <Heading level="2" size="xl" style={wordToRead}>
           {word}
         </Heading>
         <Inline gap="3" justify="center" wrap="wrap">

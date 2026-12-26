@@ -5,6 +5,7 @@ import { say } from '@/reading/speech';
 import { isPracticeWord } from '@/reading/vocab';
 
 import type { Grade } from './content';
+import { wordToRead } from '@/theme/palette';
 import { buttonGlow } from '@/ui/buttonGlow';
 import { GameShell, RoundDone } from './GameShell';
 import type { GameInfo } from './games';
@@ -35,7 +36,7 @@ export function MeaningMatch({ game, grade }: { readonly game: GameInfo; readonl
           accessibilityLabel={`Hear ${answer.word}`}
           onPress={() => say(answer.word)}
         >
-          <Heading level="2" size="xl">
+          <Heading level="2" size="xl" style={wordToRead}>
             {answer.word}
           </Heading>
         </Button>

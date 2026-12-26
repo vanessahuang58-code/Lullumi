@@ -158,6 +158,9 @@ export const display = '"Macondo Swash Caps", Fredoka, ui-rounded, system-ui, sa
 /** Round and bouncy, for the few words children look for first: the times of day and the main buttons. */
 export const playful = 'Fredoka, ui-rounded, system-ui, sans-serif';
 
+/** A word or letter a child is learning to read: plain shapes, never the display font's flourishes. */
+export const wordToRead = { fontFamily: sans, fontWeight: 700 } as const;
+
 /** A printed book's paper and ink, the same in light and dark: printers print on white. */
 export const paper = {
   sheet: '#ffffff',

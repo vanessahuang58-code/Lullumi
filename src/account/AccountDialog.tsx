@@ -60,7 +60,7 @@ export function AccountDialog({
             <Button variant="ghost" tone="neutral" size="lg" onPress={onClose}>
               Maybe later
             </Button>
-            <SignUpButton />
+            <SignUpButton onPress={onClose} />
           </View>
         </Dialog.Content>
       </Dialog.Root>

@@ -1,4 +1,6 @@
 import type { Picture } from '@/reader/books';
+import type { Scene } from '@/reader/starring';
+import type { StickerLook } from '@/reader/stickerLayers';
 
 import type { PrintedPage, PrintOptions } from './printedBook';
 
@@ -12,11 +14,15 @@ export function coloringPage(_picture: Picture): Promise<string> {
   return Promise.reject(new Error('Coloring pages are made in the browser for now'));
 }
 
+export function pictureWithChild(_scene: Scene, _look: StickerLook): Promise<string> {
+  return Promise.reject(new Error('Pages to print are made in the browser for now'));
+}
+
 export function printBook(
   _pages: readonly PrintedPage[],
   _options: PrintOptions,
   _title: string,
-  _outlines: (picture: Picture) => Promise<string>,
+  _finished: (picture: Picture) => Promise<Picture>,
 ): Promise<void> {
   return Promise.reject(new Error('Printing works in the browser for now'));
 }

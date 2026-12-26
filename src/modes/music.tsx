@@ -123,7 +123,10 @@ function fade(player: AudioPlayer, from: number, to: number, done?: () => void):
 /** How long the music takes to fade away once the lights go off. */
 const fadeSeconds = 90;
 
-/** Fades the music out slowly while this is shown; it comes back after. */
+/**
+ * Fades the music out slowly while this is shown, then stops it, since iPhone
+ * browsers can't fade; it comes back after.
+ */
 export function useMusicFadeOut(): void {
   const player = use(Playing);
   useEffect(() => {
@@ -133,11 +136,14 @@ export function useMusicFadeOut(): void {
     const timer = setInterval(() => {
       left -= 1;
       player.volume = (start * left) / fadeSeconds;
-      if (left === 0) clearInterval(timer);
+      if (left > 0) return;
+      clearInterval(timer);
+      player.pause();
     }, 1000);
     return () => {
       clearInterval(timer);
       player.volume = start;
+      if (left === 0) player.play();
     };
   }, [player]);
 }

@@ -1,6 +1,8 @@
 import { Asset } from 'expo-asset';
 
 import type { Picture } from '@/reader/books';
+import { pageSide, type Scene } from '@/reader/starring';
+import { headSteps, stickerLayers, type StickerLook } from '@/reader/stickerLayers';
 import { paper } from '@/theme/palette';
 
 import { printDocument, printedPictures, type PrintedPage, type PrintOptions } from './printedBook';
@@ -99,6 +101,51 @@ export async function coloringPage(picture: Picture): Promise<string> {
   return page.toDataURL('image/png');
 }
 
+/**
+ * A starring book's page with the child in it, as one picture for the printer:
+ * the same drawings `StickerHero` lays over each other on the screen.
+ */
+export async function pictureWithChild(scene: Scene, look: StickerLook): Promise<string> {
+  const layers = stickerLayers(scene, look);
+  const sources = [...new Set([scene.page, ...layers.map((layer) => layer.source)])];
+  const sheets = new Map(
+    await Promise.all(
+      sources.map(async (source) => [source, await loadImage(pictureAddress(source))] as const),
+    ),
+  );
+  const canvas = document.createElement('canvas');
+  canvas.width = pageSide;
+  canvas.height = pageSide;
+  const page = canvas.getContext('2d')!;
+  page.drawImage(sheets.get(scene.page)!, 0, 0, pageSide, pageSide);
+  for (const { source, box, count, index, tint, head } of layers) {
+    const [x, y, w, h] = box as [number, number, number, number];
+    const sheet = sheets.get(source)!;
+    const frameHeight = sheet.naturalHeight / count;
+    // Each frame is cut out and tinted on its own before it goes on the page.
+    const frame = document.createElement('canvas');
+    frame.width = sheet.naturalWidth;
+    frame.height = Math.round(frameHeight);
+    const cut = frame.getContext('2d')!;
+    cut.drawImage(sheet, 0, -index * frameHeight);
+    if (tint !== undefined) {
+      cut.globalCompositeOperation = 'source-in';
+      cut.fillStyle = tint;
+      cut.fillRect(0, 0, frame.width, frame.height);
+    }
+    page.save();
+    if (head) {
+      const steps = headSteps(head);
+      page.translate(steps.x, steps.y);
+      page.rotate(steps.turn);
+      page.scale(steps.scaleX, steps.scaleY);
+    }
+    page.drawImage(frame, x, y, w, h);
+    page.restore();
+  }
+  return canvas.toDataURL('image/jpeg', 0.92);
+}
+
 /** The app's @font-face rules, so the printed book uses its letters. */
 function fontCss(): string {
   const rules: string[] = [];
@@ -115,24 +162,21 @@ function fontCss(): string {
 }
 
 /**
- * Opens the printer's window for the book: pictures in color, or as outlines
- * to color in (`outlines` gives a picture's coloring page). Resolves once the
- * window is open.
+ * Opens the printer's window for the book. `finished` gives each picture as it
+ * prints: with the child in it, and as outlines for a coloring book. Resolves
+ * once the window is open.
  */
 export async function printBook(
   pages: readonly PrintedPage[],
   options: PrintOptions,
   title: string,
-  outlines: (picture: Picture) => Promise<string>,
+  finished: (picture: Picture) => Promise<Picture>,
 ): Promise<void> {
   const pictures = printedPictures(pages);
   const addresses = new Map<Picture, string>();
   // One at a time: each coloring page holds the screen for a moment, and the screen draws between them.
   for (const picture of pictures) {
-    addresses.set(
-      picture,
-      options.pictures === 'coloring' ? await outlines(picture) : pictureAddress(picture),
-    );
+    addresses.set(picture, pictureAddress(await finished(picture)));
   }
   const html = printDocument(pages, options, (picture) => addresses.get(picture)!, {
     title,

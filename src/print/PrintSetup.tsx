@@ -4,14 +4,17 @@ import { Image } from 'expo-image';
 import { Suspense, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
+import { getAvatarLook } from '@/avatar/look';
 import type { Book, Picture } from '@/reader/books';
+import { scenes } from '@/reader/starring';
+import { savedStickerLook } from '@/reader/stickerLayers';
 import type { StoryVersion } from '@/stories/starter/reading';
 import { paper } from '@/theme/palette';
 import { Choices } from '@/ui/Choices';
 import { GlowHeading } from '@/ui/GlowHeading';
 import { Page } from '@/ui/Page';
 
-import { getColoringPage } from './endpoints';
+import { getPrintedPicture, type PictureToPrint } from './endpoints';
 import { printBook } from './printBook';
 import {
   defaultPrintOptions,
@@ -58,6 +61,7 @@ export function PrintSetup({
   readonly onBack: () => void;
 }) {
   const ctrl = useController();
+  const look = savedStickerLook(useSuspense(getAvatarLook));
   const [options, setOptions] = useState<PrintOptions>(defaultPrintOptions);
   const [status, setStatus] = useState<'ready' | 'preparing' | 'failed'>('ready');
   /** Coloring pages drawn so far for this print. */
@@ -69,13 +73,14 @@ export function PrintSetup({
   function print() {
     setStatus('preparing');
     setDrawn(0);
-    // Pictures the preview already traced come from the cache.
-    const outlines = async (picture: Picture) => {
-      const page = await ctrl.fetchIfStale(getColoringPage, { picture });
+    const coloring = options.pictures === 'coloring';
+    // Pictures the preview already drew or traced come from the cache.
+    const finished = async (picture: Picture) => {
+      const page = await ctrl.fetchIfStale(getPrintedPicture, { picture, look, coloring });
       setDrawn((count) => count + 1);
       return page;
     };
-    printBook(pages, options, book.story.title, outlines).then(
+    printBook(pages, options, book.story.title, finished).then(
       () => setStatus('ready'),
       () => setStatus('failed'),
     );
@@ -121,7 +126,12 @@ export function PrintSetup({
           onChange={(pictures) => setOptions({ ...options, pictures })}
         />
 
-        <SheetPreview pages={sheets[0]!} layout={options.layout} pictures={options.pictures} />
+        <SheetPreview
+          pages={sheets[0]!}
+          layout={options.layout}
+          look={look}
+          coloring={options.pictures === 'coloring'}
+        />
 
         <Tooltip.Root>
           <Tooltip.Trigger accessibilityHint={aboutPrinting} style={styles.trigger}>
@@ -152,12 +162,11 @@ export function PrintSetup({
 function SheetPreview({
   pages,
   layout,
-  pictures,
+  ...style
 }: {
   readonly pages: readonly PrintedPage[];
   readonly layout: SheetLayout;
-  readonly pictures: PictureStyle;
-}) {
+} & Omit<PictureToPrint, 'picture'>) {
   const { aspect, pagesPerSheet } = sheetLayouts[layout];
   return (
     <View
@@ -166,7 +175,7 @@ function SheetPreview({
     >
       {pages.map((page, at) => (
         <View key={at} style={styles.sheetPage}>
-          <PreviewPage page={page} pictures={pictures} />
+          <PreviewPage page={page} {...style} />
         </View>
       ))}
     </View>
@@ -175,15 +184,14 @@ function SheetPreview({
 
 function PreviewPage({
   page,
-  pictures,
+  ...style
 }: {
   readonly page: PrintedPage;
-  readonly pictures: PictureStyle;
-}) {
+} & Omit<PictureToPrint, 'picture'>) {
   const picture = pagePicture(page);
   return (
     <>
-      {picture === undefined ? null : <PreviewPicture picture={picture} pictures={pictures} />}
+      {picture === undefined ? null : <PreviewPicture picture={picture} {...style} />}
       {page.kind === 'cover' ? (
         <Text role="label" style={styles.ink}>
           {page.title}
@@ -198,32 +206,27 @@ function PreviewPage({
   );
 }
 
-/** A picture on the preview sheet: the painting, or its outlines for a coloring book. */
-function PreviewPicture({
-  picture,
-  pictures,
-}: {
-  readonly picture: Picture;
-  readonly pictures: PictureStyle;
-}) {
-  if (pictures === 'color') return <SheetPicture source={picture} />;
-  // Tracing takes a moment; a blank space stands in, and stays if tracing fails.
+/** A picture on the preview sheet, as it will print. */
+function PreviewPicture(printed: PictureToPrint) {
+  const { picture, coloring } = printed;
+  // A painting that is ready as it is.
+  if (!coloring && !scenes.has(picture)) return <SheetPicture source={picture} />;
+  // Drawing or tracing takes a moment; a blank space stands in, and stays if tracing fails.
   const blank = <View style={styles.picture} />;
   return (
-    <ErrorBoundary key={picture} fallbackComponent={() => blank}>
+    <ErrorBoundary key={`${picture} ${coloring}`} fallbackComponent={() => blank}>
       <Suspense fallback={blank}>
-        <Outlines picture={picture} />
+        <Drawn {...printed} />
       </Suspense>
     </ErrorBoundary>
   );
 }
 
-function Outlines({ picture }: { readonly picture: Picture }) {
-  const uri = useSuspense(getColoringPage, { picture });
-  return <SheetPicture source={{ uri }} />;
+function Drawn(printed: PictureToPrint) {
+  return <SheetPicture source={useSuspense(getPrintedPicture, printed)} />;
 }
 
-function SheetPicture({ source }: { readonly source: Picture | { readonly uri: string } }) {
+function SheetPicture({ source }: { readonly source: Picture }) {
   return <Image source={source} style={styles.picture} contentFit="contain" accessible={false} />;
 }
 

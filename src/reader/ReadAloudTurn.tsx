@@ -12,6 +12,7 @@ import {
 import { heardWords, passes, type PassLevel } from '@/reading/match';
 import { hush, say } from '@/reading/speech';
 import { isNameWord, isNewWord, soundParts, tokens } from '@/reading/words';
+import { wordToRead } from '@/theme/palette';
 
 import type { ReadAloudWhat } from './settings';
 import { PageWords, SoundParts } from './WordHelp';
@@ -170,7 +171,7 @@ export function ReadAloudTurn({
                 </Text>
               ) : null}
               {what === 'word' ? (
-                <Text role="headingXl" style={styles.center}>
+                <Text role="headingXl" style={[styles.center, wordToRead]}>
                   {target}
                 </Text>
               ) : (
@@ -249,7 +250,9 @@ function Practice({
       <Dialog.Title size="lg" style={styles.center}>
         {`So close, ${name}! Let’s try this one together.`}
       </Dialog.Title>
-      <Text role="headingXl">{word}</Text>
+      <Text role="headingXl" style={wordToRead}>
+        {word}
+      </Text>
       <Inline gap="2" wrap="wrap" justify="center">
         <SoundParts parts={soundParts(word)} />
         <Button

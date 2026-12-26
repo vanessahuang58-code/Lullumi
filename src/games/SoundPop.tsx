@@ -5,6 +5,7 @@ import { StyleSheet } from 'react-native';
 import { say } from '@/reading/speech';
 
 import type { Grade } from './content';
+import { wordToRead } from '@/theme/palette';
 import { buttonGlow } from '@/ui/buttonGlow';
 import { GameShell, RoundDone } from './GameShell';
 import type { GameInfo } from './games';
@@ -60,7 +61,9 @@ export function SoundPop({ game, grade }: { readonly game: GameInfo; readonly gr
                 say(answer.like);
               }}
             >
-              <Text role="headingXl">{choice.letters}</Text>
+              <Text role="headingXl" style={wordToRead}>
+                {choice.letters}
+              </Text>
             </Button>
           ))}
         </Inline>
