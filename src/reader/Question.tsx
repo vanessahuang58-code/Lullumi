@@ -19,6 +19,7 @@ import { BookHero } from './BookHero';
 import type { Book, Picture } from './books';
 import type { MovingDetails } from './moving/types';
 import { MovingPicture } from './MovingPicture';
+import type { ReaderWords } from './readerWords';
 
 /** One answer a child can tap: a big picture to pick by, and its words. */
 export interface Answer {
@@ -34,6 +35,7 @@ export interface Answer {
  * picture on a glowing moon, so a child who can't read yet can still choose.
  */
 export function Question({
+  copy,
   ask,
   answers,
   picked,
@@ -44,6 +46,8 @@ export function Question({
   night,
   language,
 }: {
+  /** The reader's words, in the story's language. */
+  readonly copy: ReaderWords;
   readonly ask: string;
   readonly answers: readonly Answer[];
   /** The answer picked before, or -1 for none yet. */
@@ -59,7 +63,7 @@ export function Question({
   readonly language: Language;
 }) {
   const shown = usePagerIsActive();
-  const reader = useReadAloud(ask, answers, { language, shown });
+  const reader = useReadAloud(ask, answers, { copy, language, shown });
   // Pages out of sight in a pager stay still, like their pictures.
   const still = useReducedMotion() || !shown;
   return (
@@ -67,7 +71,7 @@ export function Question({
       <MovingPicture
         picture={picture}
         details={details}
-        label="The story so far"
+        label={copy.storySoFar}
         night={night}
         wide
       />
@@ -77,7 +81,7 @@ export function Question({
         </View>
       ) : null}
       <View style={styles.askRow}>
-        <ReadAloudButton reading={reader.part !== undefined} onPress={reader.toggle} />
+        <ReadAloudButton copy={copy} reading={reader.part !== undefined} onPress={reader.toggle} />
         <Text role="body" accessibilityRole="header" aria-level={2} style={styles.ask}>
           {ask}
         </Text>
@@ -114,7 +118,11 @@ type Part = 'ask' | number;
 function useReadAloud(
   ask: string,
   answers: readonly Answer[],
-  { language, shown }: { readonly language: Language; readonly shown: boolean },
+  {
+    copy,
+    language,
+    shown,
+  }: { readonly copy: ReaderWords; readonly language: Language; readonly shown: boolean },
 ) {
   const [part, setPart] = useState<Part | undefined>(undefined);
   // Whether this page's reading is on, so a page never stops a voice it didn't start.
@@ -129,7 +137,7 @@ function useReadAloud(
     { part: 'ask', text: ask },
     ...answers.map((answer, index) => ({
       part: index,
-      text: readAnswer[language](answer.label, index),
+      text: copy.answerAsked(answer.label, index),
     })),
   ];
   const sayFrom = (at: number) => {
@@ -153,39 +161,20 @@ function stopReading(reading: { readonly current: boolean }): void {
   if (reading.current) hush();
 }
 
-/** Ends with its own ! or ?, so it is read as it is. */
-const ended = /[!?.…！？。]$/;
-
-/** "A raincoat" as said after "or": "a raincoat". */
-const lowerFirst = (text: string) =>
-  text.replace(/^\p{Lu}(?=[\p{Ll} ])/u, (first) => first.toLowerCase());
-
-/** The first answer read as a question, the next ones after "or": "A raincoat?", "Or an umbrella?" */
-const orAnswers =
-  (or: (label: string) => string, mark: string) => (label: string, index: number) => {
-    const said = index === 0 ? label : or(label);
-    return ended.test(said) ? said : `${said}${mark}`;
-  };
-
-/** How each language reads the answers. */
-const readAnswer: Readonly<Record<Language, (label: string, index: number) => string>> = {
-  en: orAnswers((label) => `Or ${lowerFirst(label)}`, '?'),
-  es: orAnswers((label) => `O ${lowerFirst(label)}`, '?'),
-  zh: orAnswers((label) => `还是${label}`, '？'),
-};
-
 /** A big round speaker button by the question: tap to hear it, tap again to stop. */
 function ReadAloudButton({
+  copy,
   reading,
   onPress,
 }: {
+  readonly copy: ReaderWords;
   readonly reading: boolean;
   readonly onPress: () => void;
 }) {
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={reading ? 'Stop reading' : 'Read it to me'}
+      accessibilityLabel={reading ? copy.stopReading : copy.readItToMe}
       onPress={onPress}
       style={({ pressed, hovered }) => [
         styles.speaker,

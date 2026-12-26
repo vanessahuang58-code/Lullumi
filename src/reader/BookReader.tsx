@@ -40,30 +40,18 @@ import { canSave, getWordBank, meetSavedWords, toggleSavedWord } from '@/reading
 import { spokenWord } from '@/reading/words';
 import { NameBox } from '@/safety/NameBox';
 import { useKindWords } from '@/safety/useKindWords';
-import {
-  farewell,
-  grownUpsNote,
-  storyPages,
-  storyVersion,
-  stretchAvailable,
-  withName,
-} from '@/stories/starter/reading';
+import { storyPages, storyVersion, stretchAvailable, withName } from '@/stories/starter/reading';
 import { buttonGlow } from '@/ui/buttonGlow';
 import { Choices } from '@/ui/Choices';
 import { GlowHeading } from '@/ui/GlowHeading';
 import { Page } from '@/ui/Page';
 import { PageTitle } from '@/ui/PageTitle';
-import {
-  schoolGradeLabels,
-  schoolGrades,
-  wordStretches,
-  wordStretchLabels,
-  type SchoolGrade,
-} from '@/words/grades';
+import { schoolGrades, wordStretches } from '@/words/grades';
 
 import { BookHero } from './BookHero';
 import type { Book, Picture } from './books';
 import { HowItFelt } from './HowItFelt';
+import { readerWords } from './readerWords';
 import { keepUnscrolled } from './keepUnscrolled';
 import type { MovingDetails } from './moving/types';
 import { MovingPicture } from './MovingPicture';
@@ -150,6 +138,8 @@ function BookFlow({
 }) {
   const glow = night ? buttonGlow.dim : buttonGlow.bright;
   const { story } = book;
+  const language = book.language ?? 'en';
+  const copy = readerWords[language];
   const ctrl = useController();
   const settings = useSuspense(getReaderSettings);
   const bank = useSuspense(getWordBank);
@@ -306,8 +296,8 @@ function BookFlow({
         <Ending
           book={book}
           icon="🔖"
-          title={`Sweet dreams, ${name}.`}
-          note="Your place is saved. Tomorrow the story starts right where you stopped."
+          title={copy.sweetDreams(name)}
+          note={copy.placeSaved}
           onAgain={undefined}
         />
       </Page>
@@ -316,7 +306,6 @@ function BookFlow({
 
   const pages = storyPages(story, version, name);
   // Word cards, word games and listening to the child read know English words only.
-  const language = book.language ?? 'en';
   const english = language === 'en';
   const shown = steps.slice(0, reachableSteps(steps, progress));
   const current = Math.min(place.step, shown.length - 1);
@@ -416,7 +405,7 @@ function BookFlow({
             details={book.moving?.get(step.page + 1)}
             night={night}
             playful={!night}
-            pageLabel={`Page ${step.page + 1} of ${pages.length}`}
+            pageLabel={copy.pageOf(step.page + 1, pages.length)}
             line={line === undefined ? undefined : withName(line, name)}
             text={pages[step.page]!}
             onWord={hero.wordHelp ? openWord : undefined}
@@ -429,6 +418,7 @@ function BookFlow({
         const moment = story.choices![step.choice]!;
         return (
           <Question
+            copy={copy}
             hero={book.hero}
             details={book.moving?.get(moment.afterPage)}
             ask={withName(moment.ask, name)}
@@ -459,8 +449,8 @@ function BookFlow({
           <Ending
             book={book}
             icon={night ? '🌙' : '🎉'}
-            title={farewell(night, name)}
-            note={grownUpsNote(story)}
+            title={night ? copy.goodnight(name) : copy.adventureComplete(name)}
+            note={copy.forGrownUps(story.lesson)}
             // Bedtime ends with goodnight, not another story.
             onAgain={night ? undefined : () => setPlace({ at: 'cover' })}
           >
@@ -507,7 +497,7 @@ function BookFlow({
           variant="ghost"
           tone="neutral"
           size="lg"
-          accessibilityLabel="Back a page"
+          accessibilityLabel={copy.backAPage}
           disabled={current === 0}
           onPress={() => goTo(current - 1)}
           style={glow}
@@ -518,7 +508,7 @@ function BookFlow({
           variant="ghost"
           tone="neutral"
           size="lg"
-          accessibilityLabel="Close the book"
+          accessibilityLabel={copy.closeTheBook}
           onPress={() => setPlace({ at: 'cover' })}
         >
           ✕
@@ -527,7 +517,7 @@ function BookFlow({
           variant="ghost"
           tone="neutral"
           size="lg"
-          accessibilityLabel="Read this page to me"
+          accessibilityLabel={copy.readThisPage}
           disabled={currentText === undefined}
           onPress={() => {
             if (currentText === undefined) return;
@@ -543,11 +533,7 @@ function BookFlow({
           tone="accent"
           size="lg"
           accessibilityLabel={
-            hearing
-              ? 'Listen to this page: the next one opens after it'
-              : locked
-                ? 'Read this page aloud to open the next one'
-                : 'Next page'
+            hearing ? copy.listenFirst : locked ? copy.readAloudFirst : copy.nextPage
           }
           disabled={next === undefined || hearing}
           onPress={() => next !== undefined && turnTo(next)}
@@ -723,6 +709,7 @@ function Cover({
   readonly onPrint: (heroName: string) => void;
 }) {
   const { story } = book;
+  const copy = readerWords[book.language ?? 'en'];
   const [changing, setChanging] = useState(!known);
   const ready = hero.name.trim().length > 0;
   const kindWords = useKindWords({
@@ -740,37 +727,38 @@ function Cover({
   return (
     <Page>
       <Stack gap="5">
-        <PageTitle back="/library" backLabel="Back to the shelf" replace dim={night}>
+        <PageTitle back="/library" backLabel={copy.backToShelf} replace dim={night}>
           {story.title}
         </PageTitle>
 
         <MovingPicture
           picture={book.pictures[0]!}
           details={book.moving?.get(1)}
-          label={`Cover of ${story.title}`}
+          label={copy.coverOf(story.title)}
           night={night}
           playful={!night}
         />
 
         <Text role="body" tone="secondary">
-          {withName(story.blurb, hero.name.trim() || 'your child')}
+          {withName(story.blurb, hero.name.trim() || copy.yourChild)}
         </Text>
 
         {changing ? (
           <>
             <NameBox
-              label="Who is the hero?"
+              label={copy.whoIsTheHero}
               name={hero.name}
               kindWords={kindWords}
-              placeholder="Child's name"
+              placeholder={copy.childsName}
               maxLength={nameMaxLength}
+              worryText={copy.tellAGrownUp}
             />
 
             <Choices
-              label="School grade"
+              label={copy.schoolGrade}
               options={schoolGrades.map((grade) => ({
                 value: grade,
-                text: schoolGradeLabels[grade],
+                text: copy.grades[grade],
               }))}
               value={hero.grade}
               onChange={(grade) =>
@@ -781,10 +769,10 @@ function Cover({
               }
             />
             <Choices
-              label="Words"
+              label={copy.words}
               options={wordStretches.map((words) => ({
                 value: words,
-                text: wordStretchLabels[words],
+                text: copy.stretches[words],
                 disabled: !stretchAvailable(hero.grade, words),
               }))}
               value={hero.words}
@@ -795,10 +783,10 @@ function Cover({
           <Inline gap="3" align="center" wrap="wrap">
             <BookHero hero={book.hero} show="face" size={72} />
             <Text role="body" style={styles.starring}>
-              ⭐ Starring {hero.name.trim()} · {gradeName(hero.grade)}
+              {copy.starring(hero.name.trim(), hero.grade)}
             </Text>
             <Button variant="ghost" tone="neutral" size="sm" onPress={() => setChanging(true)}>
-              Change
+              {copy.change}
             </Button>
           </Inline>
         )}
@@ -808,7 +796,7 @@ function Cover({
         <Inline gap="3" wrap="wrap">
           {resumeAt > 0 ? (
             <Button tone="accent" size="lg" disabled={!ready} onPress={() => whenNamed(onResume)}>
-              🔖 Keep reading
+              {copy.keepReading}
             </Button>
           ) : null}
           <Button
@@ -818,7 +806,7 @@ function Cover({
             disabled={!ready}
             onPress={() => whenNamed(onOpen)}
           >
-            {resumeAt > 0 ? '↺ Start over' : '📖 Open the book'}
+            {resumeAt > 0 ? copy.startOver : copy.openTheBook}
           </Button>
           <Button
             tone="accent"
@@ -827,17 +815,12 @@ function Cover({
             disabled={!ready || !canPrint}
             onPress={() => whenNamed(onPrint)}
           >
-            🖨️ Print
+            {copy.print}
           </Button>
         </Inline>
       </Stack>
     </Page>
   );
-}
-
-/** "1st grade", or "Kindergarten" and "Preschool" as they are. */
-function gradeName(grade: SchoolGrade): string {
-  return /^\d/.test(grade) ? `${schoolGradeLabels[grade]} grade` : schoolGradeLabels[grade];
 }
 
 /** One page: its painting, then the words, big enough to read together. */
@@ -902,6 +885,7 @@ function RestOrContinue({
   readonly onKeepGoing: () => void;
   readonly onBookmark: () => void;
 }) {
+  const copy = readerWords[book.language ?? 'en'];
   return (
     <Card padding="5" radius="lg" style={styles.moment}>
       <Stack gap="5" align="center">
@@ -910,14 +894,14 @@ function RestOrContinue({
         </Text>
         <BookHero hero={book.hero} show="face" size={96} />
         <Heading level="2" size="sm" style={styles.ask}>
-          {`What a journey, ${name}! Keep going, or save your place and say goodnight?`}
+          {copy.journey(name)}
         </Heading>
         <Stack gap="3" align="stretch" style={styles.answers}>
           <Button tone="accent" variant="soft" size="lg" onPress={onKeepGoing}>
-            📖 Keep going
+            {copy.keepGoing}
           </Button>
           <Button tone="accent" size="lg" onPress={onBookmark}>
-            🔖 Save my place
+            {copy.saveMyPlace}
           </Button>
         </Stack>
       </Stack>
@@ -943,6 +927,7 @@ function Ending({
   /** What the ending gives or asks, such as Day mode's sticker, above the buttons. */
   readonly children?: ReactNode;
 }) {
+  const copy = readerWords[book.language ?? 'en'];
   return (
     <Card padding="5" radius="lg" style={styles.moment}>
       <Stack gap="5" align="center">
@@ -960,12 +945,12 @@ function Ending({
         <Inline gap="3" wrap="wrap" justify="center">
           {onAgain ? (
             <Button tone="accent" variant="soft" size="lg" onPress={onAgain}>
-              ↺ Read again
+              {copy.readAgain}
             </Button>
           ) : null}
           <Link href="/library" replace asChild>
             <Button tone="accent" size="lg">
-              📚 Back to the shelf
+              {copy.shelf}
             </Button>
           </Link>
         </Inline>

@@ -11,12 +11,15 @@ export function NameBox({
   kindWords,
   placeholder,
   maxLength,
+  worryText = tellAGrownUp,
 }: {
   readonly label: string;
   readonly name: string;
   readonly kindWords: ReturnType<typeof useKindWords>;
   readonly placeholder: string;
   readonly maxLength: number;
+  /** The kind note for a worrying name, where the page isn't in English. */
+  readonly worryText?: string;
 }) {
   const id = useId();
   return (
@@ -35,7 +38,7 @@ export function NameBox({
       />
       {kindWords.worry === undefined ? null : (
         <Text role="body" testID="worry">
-          💛 {tellAGrownUp}
+          💛 {worryText}
         </Text>
       )}
       {kindWords.tuckedAway ? <TuckedAway /> : null}
