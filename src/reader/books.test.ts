@@ -6,7 +6,9 @@ import { choiceArt } from '@/stories/choiceArt';
 import { coverArt } from '@/stories/coverArt';
 import { starterStories } from '@/stories/starter';
 
-import { BookLoadError, clockFaces, loadBook, type Picture } from './books';
+import { madePictures } from '@/storyMaker/madePictures';
+
+import { BookLoadError, clockFaces, loadBook, lowPictures, type Picture } from './books';
 import { paintedPages } from './paintedPages';
 import { pageSide, scenes, starringPages } from './starring';
 import { stickerParts } from './stickers';
@@ -28,6 +30,14 @@ describe('clockFaces', () => {
       expect(face.y + face.radius).toBeLessThanOrEqual(1);
     }
   });
+});
+
+it('takes a lower slice only of pictures a book shows', () => {
+  const pictures = new Set<Picture>([
+    ...[...paintedPages.values()].flat(),
+    ...Object.values(madePictures),
+  ]);
+  for (const picture of lowPictures) expect(pictures.has(picture)).toBe(true);
 });
 
 describe('loadBook', () => {

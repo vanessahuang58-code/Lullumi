@@ -6,7 +6,7 @@ import Animated, { css } from 'react-native-reanimated';
 
 import { brand } from '@/theme/palette';
 
-import { clockFaces, type ClockFace, type Picture } from './books';
+import { clockFaces, lowPictures, type ClockFace, type Picture } from './books';
 import { HeroInPicture } from './HeroInPicture';
 import { MovingDetailsLayer } from './moving/MovingDetailsLayer';
 import { PictureCrop } from './moving/PictureCrop';
@@ -179,6 +179,7 @@ export function MovingPicture({
       <Animated.View
         style={[
           wide ? styles.whole : StyleSheet.absoluteFill,
+          wide && lowPictures.has(picture) && styles.low,
           !still && motion.drift,
           !still && { animationDuration: `${20 * pace}s` },
         ]}
@@ -314,6 +315,7 @@ const styles = StyleSheet.create({
   wide: { aspectRatio: 16 / 10 },
   // The whole square painting behind the wide frame, set to show above its middle, where faces are.
   whole: { position: 'absolute', left: 0, right: 0, top: '-8%', aspectRatio: 1 },
+  low: { top: '-32%' },
   sparkle: {
     position: 'absolute',
     width: 10,

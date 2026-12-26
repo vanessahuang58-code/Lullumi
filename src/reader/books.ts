@@ -6,6 +6,7 @@ import { coverArt } from '@/stories/coverArt';
 import { library } from '@/stories/library';
 import type { StarterStory } from '@/stories/starter/types';
 import { inLanguage, translationOf } from '@/stories/translations';
+import { madePictures } from '@/storyMaker/madePictures';
 
 import { movingBooks } from './moving';
 import type { MovingPages } from './moving/types';
@@ -41,8 +42,19 @@ export interface ClockFace {
   readonly radius: number;
 }
 
+/** A painted book's page, by page number. */
+const paintedPage = (id: string, page: number) => paintedPages.get(id)![page - 1]!;
+
 /** A page of The Night the Stars Fell Down, by page number. */
-const starsPage = (page: number) => paintedPages.get('night-the-stars-fell-down')![page - 1]!;
+const starsPage = (page: number) => paintedPage('night-the-stars-fell-down', page);
+
+/** Pictures whose child stands low, so a wide slice of one is taken lower down. */
+export const lowPictures: ReadonlySet<Picture> = new Set([
+  starsPage(2),
+  paintedPage('moon-who-lost-her-slippers', 2),
+  paintedPage('library-of-lost-yawns', 6),
+  ...Object.values(madePictures),
+]);
 
 /** Clock faces that gently tick, keyed by the picture they sit in. */
 export const clockFaces: ReadonlyMap<Picture, ClockFace> = new Map([
