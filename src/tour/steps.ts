@@ -81,7 +81,7 @@ export const tourSteps: readonly TourStep[] = [
     title: 'Open a book',
     say: 'Tap any cover to open a book. You’re the hero inside! Ready, {name}?',
     grownUps:
-      'Books read aloud and let the child choose what happens. Your child’s name and character appear in every story.',
+      'Books read aloud and let the child choose what happens. Your child’s name goes in every story, and their character stars in the ones you make.',
     shelves: [],
   },
 ];

@@ -57,6 +57,7 @@ export const lowPictures: ReadonlySet<Picture> = new Set([
   paintedPage('secret-tunnel-under-the-garden', 5),
   paintedPage('thank-you-echo', 3),
   paintedPage('thank-you-echo', 6),
+  paintedPage('cloud-that-followed-lumi', 4),
   ...Object.values(madePictures),
 ]);
 

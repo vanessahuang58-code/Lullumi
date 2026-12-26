@@ -30,5 +30,6 @@ export const pages = [
   'play?game=sound-pop',
   'play?game=sentence-builder',
   'play?game=meaning-match',
+  'play?game=say-it',
   '+not-found',
 ] as const;

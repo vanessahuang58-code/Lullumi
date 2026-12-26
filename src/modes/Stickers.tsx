@@ -9,13 +9,19 @@ import { InfoTip } from '@/ui/InfoTip';
 import { stickerParts, type Sticker } from './treasure';
 
 /** How stickers are earned, behind an ⓘ beside the sticker book. */
-export function StickersTip() {
-  return (
-    <InfoTip label="About stickers">
-      Finish a book for a sticker. Reading pages out loud earns shiny ones, and magic stars.
-    </InfoTip>
-  );
+export function StickersTip({ words = englishTip }: { readonly words?: StickersTipWords }) {
+  return <InfoTip label={words.label}>{words.about}</InfoTip>;
 }
+
+export interface StickersTipWords {
+  readonly label: string;
+  readonly about: string;
+}
+
+export const englishTip: StickersTipWords = {
+  label: 'About stickers',
+  about: 'Finish a book for a sticker. Reading pages out loud earns shiny ones, and magic stars.',
+};
 
 /** Every story by its id, for the covers on story stickers. */
 const storyById = new Map(stories.map((story) => [story.id, story]));

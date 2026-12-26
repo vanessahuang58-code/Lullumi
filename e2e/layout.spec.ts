@@ -78,6 +78,9 @@ async function leafBoxes(page: Page) {
 
 // Set up as a family that has finished the welcome steps, so the home page stays put.
 test.beforeEach(async ({ page }) => {
+  // The test browser crashes when asked about its speech listener, so pages open as on a
+  // browser without one, which is what an iPhone has.
+  await page.addInitScript(() => Reflect.deleteProperty(window, 'SpeechRecognition'));
   await page.addInitScript(([key, value]) => localStorage.setItem(key, value), [
     storageKey('family'),
     JSON.stringify({
@@ -124,6 +127,10 @@ for (const path of pages) {
     // Pages that need the address or saved data show "waiting" until they've read them.
     await expect(page.getByTestId('waiting')).toHaveCount(0);
     if (needsLogin) expect(page.url(), 'sent to sign up instead').not.toContain('signup');
+
+    // An image tinted by the browser holds its whole sheet once more in an iPhone's memory,
+    // which crashed "Try your own story". `TintedPart` tints on a canvas instead.
+    await expect(page.locator('[style*="expo-image-tint"]')).toHaveCount(0);
 
     const width = page.viewportSize()!.width;
     const scrollWidth = await page.evaluate(() => document.documentElement.scrollWidth);

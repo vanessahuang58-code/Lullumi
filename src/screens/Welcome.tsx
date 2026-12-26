@@ -18,6 +18,7 @@ import { AccountForm, type AccountMode } from '@/account/AccountForm';
 import { startWithoutAccount } from '@/account/RequireAccount';
 import { accountsReady, getAccount } from '@/account/session';
 import { PaintedFriend } from '@/avatar/PaintedFriend';
+import { useGrownUpQuestion } from '@/family/useGrownUpQuestion';
 import { ParentOk, PromiseList } from '@/family/PromiseList';
 import {
   agreedToPromise,
@@ -77,6 +78,7 @@ function Setup() {
   const [step, setStep] = useState<Step>('who');
   const account = useSuspense(getAccount);
   // Asked once accounts are open; a parent who signs in here or elsewhere skips it.
+  const canMakeCharacter = !accountsReady || account.signedIn;
   const [needsAccount] = useState(accountsReady && !account.signedIn);
   const grownUpSteps = needsAccount
     ? allGrownUpSteps
@@ -161,10 +163,11 @@ function Setup() {
         {step === 'handover' ? (
           <Handover
             name={name}
+            canMakeCharacter={canMakeCharacter}
             onGo={() =>
-              accountsReady && !account.signedIn
-                ? router.replace(startWithoutAccount as never)
-                : router.replace({ pathname: '/avatar', params: { first: '1' } })
+              canMakeCharacter
+                ? router.replace({ pathname: '/avatar', params: { first: '1' } })
+                : router.replace(startWithoutAccount as never)
             }
           />
         ) : null}
@@ -244,11 +247,6 @@ function GetAGrownUp({ onHere }: { readonly onHere: () => void }) {
   );
 }
 
-/** Two numbers that add up to something a 2-to-8-year-old can't easily work out. */
-function newSum(): readonly [number, number] {
-  return [11 + Math.floor(Math.random() * 9), 6 + Math.floor(Math.random() * 4)];
-}
-
 function GrownUpCheck({
   onPassed,
   onBack,
@@ -256,16 +254,7 @@ function GrownUpCheck({
   readonly onPassed: () => void;
   readonly onBack: () => void;
 }) {
-  const [sum, setSum] = useState(newSum);
-  const [answer, setAnswer] = useState('');
-  const [wrong, setWrong] = useState(false);
-  function check() {
-    if (answer.trim() === '') return;
-    if (Number(answer.trim()) === sum[0] + sum[1]) return onPassed();
-    setWrong(true);
-    setAnswer('');
-    setSum(newSum());
-  }
+  const { question, answer, setAnswer, wrong, check } = useGrownUpQuestion(onPassed);
   return (
     <Stack gap="4" align="center">
       <Heading level="1" size="lg" style={styles.center}>
@@ -275,7 +264,7 @@ function GrownUpCheck({
         So little hands don’t change the settings.
       </Text>
       <Text role="label" nativeID="sum" style={styles.sum}>
-        What is {sum[0]} + {sum[1]}?
+        What is {question}?
       </Text>
       <View style={styles.narrowField}>
         <Input
@@ -580,7 +569,16 @@ function Goals({
   );
 }
 
-function Handover({ name, onGo }: { readonly name: string; readonly onGo: () => void }) {
+function Handover({
+  name,
+  canMakeCharacter,
+  onGo,
+}: {
+  readonly name: string;
+  /** The character builder is part of an account; without one, the child tries a story. */
+  readonly canMakeCharacter: boolean;
+  readonly onGo: () => void;
+}) {
   return (
     <Stack gap="5" align="center">
       <Lumi size={200} />
@@ -591,7 +589,7 @@ function Handover({ name, onGo }: { readonly name: string; readonly onGo: () => 
         Now pass it to {name}. ✨
       </Text>
       <Button tone="accent" size="lg" style={styles.middle} onPress={onGo}>
-        🌟 I’m {name}! Let’s make my character
+        🌟 I’m {name}! {canMakeCharacter ? 'Let’s make my character' : 'Let’s try a story'}
       </Button>
     </Stack>
   );

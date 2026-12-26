@@ -25,6 +25,9 @@ export function mightHear(): boolean {
   return recognitionClass() !== undefined;
 }
 
+/** How long a child waits for the listener to download before the page goes on without it. */
+const downloadMs = 45_000;
+
 export async function hearingSupport(): Promise<Hearing> {
   const Recognition = recognitionClass();
   if (!Recognition) return 'unavailable';
@@ -40,13 +43,17 @@ export async function hearingSupport(): Promise<Hearing> {
 
 /**
  * Fetches the browser's on-device English listener. Call it straight from a
- * tap: browsers only allow the download then. Resolves whether it is ready.
+ * tap: browsers only allow the download then. Resolves whether it is ready;
+ * a download that takes too long counts as not ready, so the child isn't stuck.
  */
 export async function prepareHearing(): Promise<boolean> {
   const Recognition = recognitionClass();
   if (!Recognition) return false;
   try {
-    return await Recognition.install(options);
+    return await Promise.race([
+      Recognition.install(options),
+      new Promise<false>((resolve) => setTimeout(() => resolve(false), downloadMs)),
+    ]);
   } catch {
     return false;
   }
