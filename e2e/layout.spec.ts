@@ -19,11 +19,21 @@ async function leafBoxes(page: Page) {
       if (style.visibility === 'hidden' || style.display === 'none') continue;
       // Text kept only for screen readers is out of sight by design.
       if (el.closest('[data-testid="sr-only"]')) continue;
-      // See-through lights that shine over what's near them by design.
-      if (el.closest('[data-testid="star-frame"], [data-testid="twinkle"]')) continue;
-      const isText = Array.from(el.childNodes).some(
-        (n) => n.nodeType === Node.TEXT_NODE && n.textContent?.trim(),
-      );
+      // See-through lights and vines that sit over what's near them by design.
+      if (
+        el.closest(
+          '[data-testid="star-frame"], [data-testid="twinkle"], [data-testid="vine-column"]',
+        )
+      )
+        continue;
+      // A bouncy heading counts as one box: its tilted letters lean into each other by design.
+      const bouncy = el.closest('[data-testid="bouncy-heading"]');
+      if (bouncy && bouncy !== el) continue;
+      const isText =
+        el === bouncy ||
+        Array.from(el.childNodes).some(
+          (n) => n.nodeType === Node.TEXT_NODE && n.textContent?.trim(),
+        );
       const isImage = el.tagName === 'IMG' || el.getAttribute('role') === 'img';
       if (!isText && !isImage) continue;
       // Only the part a clipping ancestor lets through shows (a moving picture inside its frame).

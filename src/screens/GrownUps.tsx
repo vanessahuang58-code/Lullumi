@@ -10,7 +10,7 @@ import {
   Text,
   Tooltip,
 } from '@reactive/silk-native';
-import { Link, Stack as Screen } from 'expo-router';
+import { Stack as Screen } from 'expo-router';
 import { Suspense, useEffect, useState } from 'react';
 import { StyleSheet } from 'react-native';
 
@@ -28,6 +28,7 @@ import { dailyLimits, getDailyLimit, setPerDay } from '@/storyMaker/dailyLimit';
 import { Glass } from '@/ui/Glass';
 import { GlowHeading } from '@/ui/GlowHeading';
 import { SkyPage } from '@/ui/Page';
+import { PageTitle } from '@/ui/PageTitle';
 import { useHydrated } from '@/ui/useHydrated';
 import { Waiting } from '@/ui/Waiting';
 
@@ -47,16 +48,7 @@ export function GrownUps() {
       <Screen.Screen options={{ title: 'For grown-ups' }} />
       <Glass>
         <Stack gap="5">
-          <Inline gap="2" align="center" wrap="nowrap">
-            <Link href="/" replace asChild>
-              <Button variant="ghost" tone="neutral" size="lg" accessibilityLabel="Back home">
-                ←
-              </Button>
-            </Link>
-            <GlowHeading level="1" size="lg">
-              🔒 For grown-ups
-            </GlowHeading>
-          </Inline>
+          <PageTitle replace>🔒 For grown-ups</PageTitle>
           {/* The question is random, so it waits for the page to run. */}
           {!hydrated ? (
             <Waiting text={opening} />

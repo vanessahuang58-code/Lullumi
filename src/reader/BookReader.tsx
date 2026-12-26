@@ -20,11 +20,13 @@ import { tellAGrownUp, TuckedAway } from '@/safety/KindNotes';
 import { useKindWords } from '@/safety/useKindWords';
 import { storyPages, storyVersion, stretchAvailable, withName } from '@/stories/starter/reading';
 import { themes } from '@/theme/themes';
+import { buttonGlow } from '@/ui/buttonGlow';
 import { GlowHeading } from '@/ui/GlowHeading';
 import { Page } from '@/ui/Page';
+import { PageTitle } from '@/ui/PageTitle';
 import { schoolGradeLabels, schoolGrades, wordStretches, wordStretchLabels } from '@/words/grades';
 
-import type { Book } from './books';
+import type { Book, Picture } from './books';
 import { keepUnscrolled } from './keepUnscrolled';
 import { MovingPicture } from './MovingPicture';
 import {
@@ -54,6 +56,7 @@ type Place =
   | { readonly at: 'saved' };
 
 function BookFlow({ book, night }: { readonly book: Book; readonly night: boolean }) {
+  const glow = night ? buttonGlow.dim : buttonGlow.bright;
   const { story } = book;
   const ctrl = useController();
   const settings = useSuspense(getReaderSettings);
@@ -210,6 +213,7 @@ function BookFlow({ book, night }: { readonly book: Book; readonly night: boolea
           accessibilityLabel="Back a page"
           disabled={current === 0}
           onPress={() => goTo(current - 1)}
+          style={glow}
         >
           ←
         </Button>
@@ -229,6 +233,7 @@ function BookFlow({ book, night }: { readonly book: Book; readonly night: boolea
           accessibilityLabel="Next page"
           disabled={next === undefined}
           onPress={() => next !== undefined && goTo(next)}
+          style={glow}
         >
           →
         </Button>
@@ -256,6 +261,7 @@ function Cover({
   readonly onResume: (heroName: string) => void;
 }) {
   const { story } = book;
+  const night = story.mood === 'bedtime';
   const ready = hero.name.trim().length > 0;
   const kindWords = useKindWords({
     text: hero.name,
@@ -272,21 +278,14 @@ function Cover({
   return (
     <Page>
       <Stack gap="5">
-        <Inline gap="2" align="center" wrap="nowrap">
-          <Link href="/library" replace asChild>
-            <Button variant="ghost" tone="neutral" size="lg" accessibilityLabel="Back to the shelf">
-              ←
-            </Button>
-          </Link>
-          <GlowHeading level="1" size="lg" style={styles.shrink}>
-            {story.title}
-          </GlowHeading>
-        </Inline>
+        <PageTitle back="/library" backLabel="Back to the shelf" replace dim={night}>
+          {story.title}
+        </PageTitle>
 
         <MovingPicture
           picture={book.pictures[0]!}
           label={`Cover of ${story.title}`}
-          night={story.mood === 'bedtime'}
+          night={night}
         />
 
         <Text role="body" tone="secondary">
@@ -408,7 +407,7 @@ function BookPage({
   line,
   text,
 }: {
-  readonly picture: number;
+  readonly picture: Picture;
   readonly night: boolean;
   readonly pageLabel: string;
   /** A line the child's last answer added, read before the page's own words. */
@@ -552,7 +551,6 @@ function Ending({
 
 const styles = StyleSheet.create({
   fill: { flex: 1 },
-  shrink: { flexShrink: 1 },
   // Plain lettering, not the display face: a child just learning to read reads this.
   ask: { fontSize: 24, lineHeight: 32, textAlign: 'center' },
   center: { textAlign: 'center' },

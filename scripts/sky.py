@@ -1,15 +1,20 @@
-"""Paints the three skies behind the app: galaxy, sunrise and day.
+"""Paints the skies behind the app: galaxy, sunrise and day.
 
-Needs Pillow and NumPy. Writes night.webp, sunrise.webp and day.webp in
-assets/brand/sky/: the same mist and stars in three sets of colors, so src/ui/Sky.tsx
-can fade from one to the next. Everything is soft light with no drawn lines, so the
-pictures on top stand out. Never edit the three by hand.
+Needs Pillow, NumPy, Node and the repository's packages (`yarn install`). Writes, in
+assets/brand/sky/, the same mist and stars in three sets of colors:
+  night.webp, sunrise.webp
+  day.webp, day-tall.webp   with the castles and beanstalk that cloud-kingdom.mjs draws;
+                            the tall one is for phones
+src/ui/Sky.tsx fades from one to the next. Everything is soft light with no drawn lines,
+so the pictures on top stand out. Never edit these by hand.
 """
 
+import subprocess
+import tempfile
 from pathlib import Path
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageOps
 
 SKY = Path(__file__).resolve().parent.parent / "assets/brand/sky"
 WIDTH, HEIGHT = 2400, 1350
@@ -79,7 +84,7 @@ glow = np.clip(soften(glow, 9) * 420, 0, 1)
 grain = random.normal(0, 0.004, (HEIGHT, WIDTH, 1))
 
 
-def paint(name, sky, tints, stars, shine):
+def paint(sky, tints, stars, shine):
     """`sky` runs from top to bottom; each tint is (where, color, strength)."""
     places = [place for place, _ in sky]
     colors = np.array([color(code) for _, code in sky])
@@ -89,28 +94,41 @@ def paint(name, sky, tints, stars, shine):
         picture = picture * (1 - cover) + color(code) * cover
     light = np.clip(points + 0.5 * glow, 0, 1)[..., None] * shine
     picture = picture * (1 - light) + color(stars) * light + grain
-    image = Image.fromarray((np.clip(picture, 0, 1) * 255).astype("uint8"))
+    return Image.fromarray((np.clip(picture, 0, 1) * 255).astype("uint8"))
+
+
+def save(name, image):
     image.save(SKY / f"{name}.webp", quality=80, method=6)
 
 
-paint(
+save(
     "night",
-    [(0, "#090b30"), (0.45, "#14154a"), (1, "#2a2068")],
-    [(blue, "#1f4aa8", 0.5), (violet, "#6a4fd0", 0.75), (rose, "#b867cf", 0.55), (heart, "#f0b6e4", 0.5), (mist, "#8a6fdc", 0.6)],
-    stars="#fff4da",
-    shine=1,
+    paint(
+        [(0, "#090b30"), (0.45, "#14154a"), (1, "#2a2068")],
+        [(blue, "#1f4aa8", 0.5), (violet, "#6a4fd0", 0.75), (rose, "#b867cf", 0.55), (heart, "#f0b6e4", 0.5), (mist, "#8a6fdc", 0.6)],
+        stars="#fff4da",
+        shine=1,
+    ),
 )
-paint(
+save(
     "sunrise",
-    [(0, "#4a3b8c"), (0.45, "#9a62ad"), (1, "#f29a9c")],
-    [(blue, "#6f74cc", 0.45), (violet, "#c57fc6", 0.6), (rose, "#ff9fb0", 0.6), (heart, "#ffe0c0", 0.7), (mist, "#ffd0a4", 0.75)],
-    stars="#fff4da",
-    shine=0.6,
+    paint(
+        [(0, "#4a3b8c"), (0.45, "#9a62ad"), (1, "#f29a9c")],
+        [(blue, "#6f74cc", 0.45), (violet, "#c57fc6", 0.6), (rose, "#ff9fb0", 0.6), (heart, "#ffe0c0", 0.7), (mist, "#ffd0a4", 0.75)],
+        stars="#fff4da",
+        shine=0.6,
+    ),
 )
-paint(
-    "day",
+day = paint(
     [(0, "#5fa4ea"), (0.45, "#93c8f6"), (1, "#d3dffb")],
     [(blue, "#74cdf0", 0.45), (violet, "#cfd2ff", 0.6), (rose, "#ffd0e2", 0.65), (heart, "#fff6ea", 0.8), (mist, "#ffe6dc", 0.8)],
     stars="#ffffff",
     shine=0.4,
 )
+
+with tempfile.TemporaryDirectory() as folder:
+    subprocess.run(["node", Path(__file__).with_name("cloud-kingdom.mjs"), folder], check=True)
+    for name in ("day", "day-tall"):
+        kingdom = Image.open(Path(folder) / f"{name}.png")
+        air = ImageOps.fit(day, kingdom.size, Image.LANCZOS).convert("RGBA")
+        save(name, Image.alpha_composite(air, kingdom).convert("RGB"))

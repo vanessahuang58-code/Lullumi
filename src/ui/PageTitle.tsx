@@ -1,15 +1,36 @@
 import { Button, Inline } from '@reactive/silk-native';
-import { Link } from 'expo-router';
+import { Link, type Href } from 'expo-router';
 import { StyleSheet } from 'react-native';
 
+import { buttonGlow } from './buttonGlow';
 import { GlowHeading } from './GlowHeading';
 
-/** A page's title, with the way back home beside it. */
-export function PageTitle({ children }: { readonly children: string }) {
+/** A page's title, with the way back beside it: home, unless `back` says otherwise. */
+export function PageTitle({
+  children,
+  back = '/',
+  backLabel = 'Back home',
+  replace,
+  dim = false,
+}: {
+  readonly children: string;
+  readonly back?: Href;
+  readonly backLabel?: string;
+  /** Leaves this page out of the browser's history. */
+  readonly replace?: boolean;
+  /** For bedtime books, where nothing glows brightly. */
+  readonly dim?: boolean;
+}) {
   return (
     <Inline gap="2" align="center" wrap="nowrap">
-      <Link href="/" asChild>
-        <Button variant="ghost" tone="neutral" size="lg" accessibilityLabel="Back home">
+      <Link href={back} replace={replace} asChild>
+        <Button
+          variant="ghost"
+          tone="neutral"
+          size="lg"
+          accessibilityLabel={backLabel}
+          style={dim ? buttonGlow.dim : buttonGlow.bright}
+        >
           ←
         </Button>
       </Link>

@@ -16,6 +16,9 @@ const sans = 'Nunito, ui-rounded, system-ui, sans-serif';
  */
 const display = '"Macondo Swash Caps", Fredoka, ui-rounded, system-ui, sans-serif';
 
+/** Round and bouncy, for the few words children look for first: the times of day and the main buttons. */
+export const playful = 'Fredoka, ui-rounded, system-ui, sans-serif';
+
 const paired = generatePairedPalette(brand.violet, { grayChromaCap: 0.02 });
 
 function lullumiTheme(colorScheme: ColorScheme): Theme {
@@ -25,7 +28,8 @@ function lullumiTheme(colorScheme: ColorScheme): Theme {
     semantic: {
       color: schemeSurfaces[colorScheme],
       fontFamily: { sans, serif: display },
-      radius: { sm: 8, md: 14, lg: 22 },
+      // Medium is half a large button's height or more, so buttons have round ends.
+      radius: { sm: 10, md: 24, lg: 26 },
       typography: {
         body: { size: 17 },
         heading: { family: 'serif', size: 26, weight: 400 },

@@ -42,6 +42,8 @@ jobs:
     runs-on: ubuntu-latest
     env:
       EXPO_BASE_URL: /Lullumi
+      # Painted pages come from assets/books/, so new ones show before they are stored.
+      EXPO_PUBLIC_PICTURES_URL: /Lullumi
     steps:
       - name: Check out (SHA-256)
         # This repository uses SHA-256 object IDs, which actions/checkout can't

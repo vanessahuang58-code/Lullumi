@@ -1,9 +1,9 @@
 /**
  * Lullumi's look: a storybook lit by a night-light.
  *
- * Light is a warm dawn meadow (cream paper, ink-indigo text, peach and honey
- * accents). Dark is the moonlit bedtime sky (deep indigo, moonlight-cream text,
- * the same honey glow). Both share the lullaby violet brand tone.
+ * Light is a warm dawn meadow (cream paper, ink-indigo text, peach accents).
+ * Dark is the moonlit bedtime sky (deep indigo, moonlight-cream text). Both
+ * share the lullaby violet brand tone and silver-white trim.
  */
 export const brand = {
   /** Lullaby violet: the brand seed every accent scale is generated from. */
@@ -20,11 +20,25 @@ export const brand = {
   moonlight: '#fff6e3',
   /** The soft halo around a twinkling sparkle. */
   starGlow: 'rgba(255, 230, 170, 0.8)',
-  /** The lantern light behind a glowing title. */
-  honeyGlow: 'rgba(246, 185, 74, 0.55)',
-  /** The bright rim of a glass pane over the sky. */
+  /** Silver and white: the trim. Gold is only for the moon, the sun and the stars. */
+  silver: 'linear-gradient(160deg, #ffffff, #e6eaf8 55%, #bfc9e8)',
+  silverEdge: 'rgba(255, 255, 255, 0.85)',
+  /** The soft white light round a title or a button, and as dim as bedtime needs. */
+  silverGlow: 'rgba(255, 255, 255, 0.7)',
+  silverGlowDim: 'rgba(214, 220, 250, 0.28)',
+  /** The bright rim of the side menu and its handle. */
   glassEdge: 'rgba(255, 246, 227, 0.4)',
-  /** The violet light a glass pane gives off. */
+  /** The line of light round a pane, from corner to corner, and the soft light it gives off. */
+  lightLine: 'linear-gradient(135deg, #ffffff, #b8c6ee 25%, #ffffff 50%, #c4b8f2 75%, #ffffff)',
+  lightLineGlow: 'rgba(130, 120, 255, 0.7)',
+  /** The one thing to press first. */
+  spark: 'linear-gradient(100deg, #3a6fe0, #7a4be0 60%, #a945cf)',
+  /** The two times of day, on their tiles. */
+  dusk: 'linear-gradient(160deg, #2b2a86, #5a44c0 60%, #8a60d6)',
+  duskText: '#ece8ff',
+  morning: 'linear-gradient(160deg, #8fd6ff, #cfe4ff 45%, #ffd3e4)',
+  morningText: '#2b2350',
+  /** The wide violet light round titles, buttons and the side menu. */
   violetGlow: 'rgba(108, 92, 231, 0.45)',
   /** The shade a glass pane casts on the sky. */
   nightShadow: 'rgba(27, 23, 72, 0.4)',

@@ -1,15 +1,18 @@
 import { useReducedMotion } from '@reactive/silk-native';
 import { Image } from 'expo-image';
-import { StyleSheet, View } from 'react-native';
+import { useState } from 'react';
+import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import Animated, { css, steps } from 'react-native-reanimated';
 
 import day from '@/assets/brand/sky/day.webp';
+import dayTall from '@/assets/brand/sky/day-tall.webp';
 import night from '@/assets/brand/sky/night.webp';
 import sunrise from '@/assets/brand/sky/sunrise.webp';
 import { brand } from '@/theme/palette';
 
 import { Twinkle } from './Twinkle';
 import { useHydrated } from './useHydrated';
+import { useWorldMood } from './worldMood';
 
 /** Seconds each sky stays before it starts to change (twice that at the ends, where it turns back). */
 const holdSeconds = 60;
@@ -31,7 +34,7 @@ const comesUp = (start: number) =>
     '100%': { opacity: 1 },
   });
 
-/** The few stars that twinkle in the galaxy, as percentages of the screen. Sunrise covers them. */
+/** The few stars that twinkle in the galaxy, as percentages of the screen. */
 const twinkles = [
   { left: 6, top: 14, size: 26 },
   { left: 13, top: 62, size: 12 },
@@ -45,15 +48,20 @@ const twinkles = [
 ] as const;
 
 /**
- * The painted galaxy behind the pages, which slowly turns to sunrise, then to
- * day, and back again. It lives behind every screen, so moving between pages
- * never restarts it. Only the colors change, so it runs with reduced
- * motion too; the twinkling stars hold still.
+ * The painted world behind the pages. The galaxy slowly turns to sunrise, then
+ * to a fairy tale above the clouds, and back again, for good. Picking a vibe
+ * (`useWorldMood`) brings its world up within seconds, and the slow change goes
+ * on from there. It lives behind every screen, so moving between pages never
+ * restarts it. Only the colors change, so it runs with reduced motion too; the
+ * twinkling stars hold still.
  */
 export function Sky() {
-  // The later paintings wait for the page to run, so they never slow its first look.
-  const hydrated = useHydrated();
-  const still = useReducedMotion();
+  const [mood] = useWorldMood();
+  // The newest drift fades in over the one before it, so a pick never jumps,
+  // and lets go of what it covers once it's in.
+  const [drifts, setDrifts] = useState([{ id: 0, mood }]);
+  const last = drifts[drifts.length - 1];
+  if (last.mood !== mood) setDrifts([last, { id: last.id + 1, mood }]);
   return (
     <View
       style={[StyleSheet.absoluteFill, styles.sky]}
@@ -63,6 +71,47 @@ export function Sky() {
       aria-hidden
       testID="sky"
     >
+      {drifts.map(({ id, mood: from }) => (
+        <Animated.View
+          key={id}
+          style={[StyleSheet.absoluteFill, id > 0 && pick.arrives]}
+          onCSSAnimationEnd={() => setDrifts((all) => all.filter((drift) => drift.id >= id))}
+          testID={from ? `sky-from-${from}` : 'sky-from-start'}
+        >
+          <Drift fromDay={from === 'daytime'} />
+        </Animated.View>
+      ))}
+    </View>
+  );
+}
+
+/** The slow change from galaxy to day and back, starting at either end. */
+function Drift({ fromDay }: { readonly fromDay: boolean }) {
+  // The later paintings wait for the page to run, so they never slow its first look.
+  const hydrated = useHydrated();
+  const still = useReducedMotion();
+  const start = fromDay && dawn.fromDay;
+  return (
+    <>
+      <NightPainting still={still} />
+      {hydrated ? (
+        <>
+          <Animated.View style={[StyleSheet.absoluteFill, dawn.layer, dawn.sunrise, start]}>
+            <Painting source={sunrise} />
+          </Animated.View>
+          <Animated.View style={[StyleSheet.absoluteFill, dawn.layer, dawn.day, start]}>
+            <DayPainting />
+          </Animated.View>
+        </>
+      ) : null}
+    </>
+  );
+}
+
+/** The galaxy, with a few stars that twinkle unless `still`. */
+function NightPainting({ still }: { readonly still: boolean }) {
+  return (
+    <>
       <Painting source={night} />
       {twinkles.map(({ left, top, size }, i) => (
         <Twinkle
@@ -75,18 +124,14 @@ export function Sky() {
           style={{ left: `${left}%`, top: `${top}%` }}
         />
       ))}
-      {hydrated ? (
-        <>
-          <Animated.View style={[StyleSheet.absoluteFill, dawn.layer, dawn.sunrise]}>
-            <Painting source={sunrise} />
-          </Animated.View>
-          <Animated.View style={[StyleSheet.absoluteFill, dawn.layer, dawn.day]}>
-            <Painting source={day} />
-          </Animated.View>
-        </>
-      ) : null}
-    </View>
+    </>
   );
+}
+
+/** The fairy tale above the clouds, in the version that fits the screen. */
+function DayPainting() {
+  const { width, height } = useWindowDimensions();
+  return <Painting source={height > width ? dayTall : day} />;
 }
 
 function Painting({ source }: { readonly source: number }) {
@@ -105,6 +150,14 @@ const styles = StyleSheet.create({
   sky: { backgroundColor: brand.night, overflow: 'hidden' },
 });
 
+const pick = css.create({
+  arrives: {
+    animationName: css.keyframes({ '0%': { opacity: 0 }, '100%': { opacity: 1 } }),
+    animationDuration: '2.5s',
+    animationTimingFunction: 'ease-in-out',
+  },
+});
+
 const dawn = css.create({
   layer: {
     opacity: 0,
@@ -115,6 +168,8 @@ const dawn = css.create({
     // the screen redraws once a second instead of sixty times.
     animationTimingFunction: steps(fadeSeconds),
   },
+  // As if the way from galaxy to day had just ended.
+  fromDay: { animationDelay: `-${dawnSeconds}s` },
   sunrise: { animationName: comesUp(holdSeconds) },
   day: { animationName: comesUp(2 * holdSeconds + fadeSeconds) },
 });
