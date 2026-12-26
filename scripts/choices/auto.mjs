@@ -277,19 +277,25 @@ const placeOf = (story) =>
     ? { sky: 'night', ground: 'hills', moon: [480, 110, 40] }
     : { sky: 'sunny', ground: 'meadow', sun: [490, 110, 40] };
 
-/** The story's own friend on its cover: its biggest subject that isn't the child. */
-function friendOf(coverSpec) {
-  const friend = coverSpec?.subjects?.find((s) => s.kind !== 'child' && drawable(s.kind));
-  if (!friend) return undefined;
-  const { x: _x, y: _y, s: _s, r: _r, ...look } = friend;
-  return look;
-}
-
 /**
  * The part of the 600x800 cover a card shows: closer in, so the child and what
  * they do fill it, with less empty sky.
  */
 export const closeUp = (svg) => svg.replace('viewBox="0 0 600 800"', 'viewBox="60 160 480 640"');
+
+/**
+ * Paints an answer's emoji, big and softly glowing, into a drawing at (x, y),
+ * under the paper texture so it sits in the picture like the rest.
+ */
+export function withEmoji(svg, emoji) {
+  if (!emoji) return svg;
+  const { icon, x, y } = emoji;
+  const glyph = icon.replace(/[&<>]/g, '');
+  const art = `<radialGradient id="emoji-glow"><stop offset="0" stop-color="#fff8e6" stop-opacity="0.75"/><stop offset="1" stop-color="#fff8e6" stop-opacity="0"/></radialGradient><circle cx="${x}" cy="${y}" r="120" fill="url(#emoji-glow)"/><text x="${x}" y="${y}" font-family="Noto Color Emoji" font-size="150" text-anchor="middle" dominant-baseline="central">${glyph}</text>`;
+  const overlays = '<rect width="600" height="800" fill="url(#light)"/>';
+  if (!svg.includes(overlays)) throw new Error('withEmoji: the cover layout changed');
+  return svg.replace(overlays, art + overlays);
+}
 
 /** The spec of the drawing for one answer (index 0 or 1) of one choice moment. */
 export function autoSpec(story, coverSpec, answer, index) {
@@ -334,9 +340,6 @@ export function autoSpec(story, coverSpec, answer, index) {
         ? { kind: thing, x: childX, y: 615, s: 0.36, float: true }
         : { kind: thing, x: besideX, y: animal ? 600 : 560, s: animal ? 0.72 : 0.62 },
     );
-  } else {
-    const friend = friendOf(coverSpec);
-    if (friend) subjects.push({ ...friend, x: besideX, y: 600, s: 0.7 });
   }
   // Held things go in front of the child's hands; others stand behind.
   const front = subjects.filter((s) => s.float);
@@ -347,5 +350,7 @@ export function autoSpec(story, coverSpec, answer, index) {
     front,
     props: air && props[air] ? [air] : ['sparkles'],
     noHalo: true,
+    // Nothing the toolkit draws: the answer's own emoji stands beside the child instead.
+    emoji: thing ? undefined : { icon: answer.icon, x: besideX, y: 520 },
   };
 }
