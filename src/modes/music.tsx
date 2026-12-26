@@ -145,6 +145,16 @@ function fade(player: AudioPlayer, from: number, to: number, done?: () => void):
   return () => clearInterval(timer);
 }
 
+/** Stops the music while `paused`, so a microphone hears only the child. */
+export function useMusicPaused(paused: boolean): void {
+  const player = use(Playing);
+  useEffect(() => {
+    if (!player || !paused) return;
+    player.pause();
+    return () => player.play();
+  }, [player, paused]);
+}
+
 /** How long the music takes to fade away once the lights go off. */
 const fadeSeconds = 90;
 

@@ -11,8 +11,8 @@ import {
   useTheme,
 } from '@reactive/silk-native';
 import { Link } from 'expo-router';
-import { useId } from 'react';
-import { StyleSheet, Text as Words, View } from 'react-native';
+import { useEffect, useEffectEvent, useId, useRef, useState, type ComponentRef } from 'react';
+import { StyleSheet, Text as Words, View, type TextInput } from 'react-native';
 
 import { AccountPerks } from '@/account/AccountPerks';
 import { accounts } from '@/account/accounts';
@@ -24,6 +24,7 @@ import { NoticeCard } from '@/ui/Notice';
 import { ReadToMe } from '@/ui/ReadToMe';
 
 import { storyKindInfo, storyKinds } from './types';
+import { ideaMaxLength } from './useSpokenIdea';
 import type { StoryStarter, StoryStop } from './useStoryStarter';
 
 const ideaQuestion = 'What should the story be about?';
@@ -50,6 +51,9 @@ export function IdeaBox({
   // Its own on each screen: the home page stays behind the story maker's.
   const label = useId();
   const byDay = useByDay();
+  const box = useRef<ComponentRef<typeof TextInput>>(null);
+  const talk = starter?.spoken;
+  const listening = talk?.mic === 'listening';
   return (
     <Stack gap="2">
       <Inline gap="3" align="center" wrap="nowrap">
@@ -59,17 +63,22 @@ export function IdeaBox({
         </Text>
       </Inline>
       <Input
+        ref={box}
         size="lg"
-        value={starter?.idea ?? ''}
+        value={talk?.shown ?? ''}
         onChangeText={starter?.changeIdea}
+        // Reaching for the box to type means the child is done talking.
+        onFocus={listening ? talk.stop : undefined}
+        readOnly={listening}
         disabled={!starter}
         placeholder={example}
         accessibilityLabelledBy={label}
         autoComplete="off"
-        maxLength={200}
+        maxLength={ideaMaxLength}
         multiline
         style={byDay && styles.mist}
       />
+      <SayIdea spoken={talk} onKeyboard={() => box.current?.focus()} />
       {starter?.tuckedAway ? <TuckedAway /> : null}
     </Stack>
   );
@@ -78,6 +87,61 @@ export function IdeaBox({
 /** By day the maker is lavender; the night colors are the theme's own. */
 function useByDay(): boolean {
   return useTheme().theme.colorScheme === 'light';
+}
+
+/** The microphone under the idea box: a tap to talk, and another when done. */
+function SayIdea({
+  spoken,
+  onKeyboard,
+}: {
+  readonly spoken: StoryStarter['spoken'] | undefined;
+  /** Opens the keyboard, for a device that can only listen through it. */
+  readonly onKeyboard: () => void;
+}) {
+  const [asked, setAsked] = useState(false);
+  const mic = spoken?.mic ?? 'off';
+  const byKeyboard = asked && mic === 'keyboard';
+  const openKeyboard = useEffectEvent(onKeyboard);
+  // Found out only after the tap, such as when the microphone isn't allowed.
+  useEffect(() => {
+    if (byKeyboard) openKeyboard();
+  }, [byKeyboard]);
+  if (mic === 'listening') {
+    return (
+      <Inline gap="3" align="center" wrap="wrap">
+        <Button tone="accent" size="lg" onPress={spoken?.stop}>
+          👂 Listening… tap when done
+        </Button>
+      </Inline>
+    );
+  }
+  return (
+    <Stack gap="2">
+      {/* Right under the box, where the open keyboard doesn't cover it. */}
+      {byKeyboard ? (
+        <Text role="body" testID="keyboard-mic">
+          Now tap the little 🎤 on your keyboard and say your idea.
+        </Text>
+      ) : null}
+      <Inline gap="3" align="center" wrap="wrap">
+        <Button
+          tone="accent"
+          variant="outline"
+          size="lg"
+          disabled={!spoken || mic === 'readying'}
+          onPress={() => {
+            setAsked(true);
+            // Straight from the tap, or an iPhone won't open its keyboard.
+            if (mic === 'keyboard') onKeyboard();
+            else spoken?.start();
+          }}
+        >
+          🎤 Say it out loud
+        </Button>
+        {mic === 'readying' ? <Spinner size="sm" /> : null}
+      </Inline>
+    </Stack>
+  );
 }
 
 /** The kinds of story to pick from; picking the same one again lets it go. */
@@ -155,13 +219,14 @@ export function MakeRow({
 }) {
   const making = starter?.making ?? false;
   const byDay = useByDay();
+  const talking = starter?.spoken.mic === 'listening';
   return (
     <>
       <Inline gap="3" align="center" wrap="wrap">
         <Button
           tone="accent"
           size="lg"
-          disabled={!starter || making || !ready}
+          disabled={!starter || making || talking || !ready}
           onPress={make}
           style={byDay && styles.make}
         >
