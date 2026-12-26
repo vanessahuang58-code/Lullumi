@@ -5,8 +5,9 @@ import { kidLayers, kids } from '@/avatar/options';
 import { coverArt } from '@/stories/coverArt';
 import { starterStories } from '@/stories/starter';
 
-import { BookLoadError, books, clockFaces, loadBook } from './books';
-import { pageSide, scenes } from './starring';
+import { BookLoadError, clockFaces, loadBook, type Picture } from './books';
+import { paintedPages } from './paintedPages';
+import { pageSide, scenes, starringPages } from './starring';
 import { stickerParts } from './stickers';
 
 jest.mock('@/stories/library');
@@ -14,7 +15,7 @@ const { mockLoad } = jest.requireMock<{ mockLoad: { fails: number } }>('@/storie
 
 describe('clockFaces', () => {
   it('marks only pictures a book shows, with the face inside the picture', () => {
-    const pictures = new Set(books.flatMap((book) => book.pictures));
+    const pictures = new Set<Picture>([...paintedPages.values()].flat());
     for (const [picture, face] of clockFaces) {
       expect(pictures.has(picture)).toBe(true);
       expect(face.x - face.radius).toBeGreaterThanOrEqual(0);
@@ -26,8 +27,12 @@ describe('clockFaces', () => {
 });
 
 describe('loadBook', () => {
-  it('opens a painted book with its painted pages', async () => {
-    expect(await loadBook(books[0]!.story.id)).toBe(books[0]);
+  // The starring book has its own pages, tested below.
+  const plain = [...paintedPages].filter(([id]) => !starringPages(id));
+  it.each(plain)('opens %s with a painted picture for every page', async (id, pages) => {
+    const book = await loadBook(id);
+    expect(book?.pictures).toBe(pages);
+    expect(pages).toHaveLength(book?.story.scenes.length ?? -1);
   });
 
   it('shows an unpainted book its own drawn cover on every page', async () => {
@@ -68,8 +73,7 @@ describe('loadBook', () => {
   });
 
   it('has a drawn cover for every unpainted story, and none left over', () => {
-    const painted = new Set(books.map((book) => book.story.id));
-    const unpainted = starterStories.filter((story) => !painted.has(story.id));
+    const unpainted = starterStories.filter((story) => !paintedPages.has(story.id));
     expect(new Set(Object.keys(coverArt))).toEqual(new Set(unpainted.map((story) => story.id)));
   });
 });

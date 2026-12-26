@@ -31,7 +31,7 @@ import {
 } from '@/words/grades';
 
 import { BookHero } from './BookHero';
-import type { Book } from './books';
+import type { Book, Picture } from './books';
 import { keepUnscrolled } from './keepUnscrolled';
 import { MovingPicture } from './MovingPicture';
 import {
@@ -416,7 +416,7 @@ function BookPage({
   line,
   text,
 }: {
-  readonly picture: number;
+  readonly picture: Picture;
   readonly night: boolean;
   readonly pageLabel: string;
   /** A line the child's last answer added, read before the page's own words. */

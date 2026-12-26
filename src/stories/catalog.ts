@@ -1,4 +1,5 @@
-import { drawnCover, paintedById } from '@/reader/books';
+import { drawnCover, type Picture } from '@/reader/books';
+import { paintedPages } from '@/reader/paintedPages';
 
 import { library } from './library';
 import { withName } from './starter/reading';
@@ -15,7 +16,7 @@ export interface Story {
   readonly genre?: Genre;
   readonly pages: number;
   /** Its first painted page, or its drawn cover until it is painted. */
-  readonly cover: number;
+  readonly cover: Picture;
   /** One line on what happens. */
   readonly blurb?: string;
 }
@@ -29,31 +30,22 @@ export function shelfBlurb(blurb: string): string {
   return text.charAt(0).toUpperCase() + text.slice(1);
 }
 
-const shelfEntry = new Map(library.map((entry) => [entry.id, entry]));
-
-function paintedEntry(id: string) {
-  const entry = shelfEntry.get(id);
-  if (!entry) throw new Error(`Painted book ${id} is not in src/stories/library.ts`);
-  return entry;
-}
-
 /**
  * The stories on the shelf, every one ready to read: the painted books first,
  * then the starter library. The family's own stories are on their own row
  * (src/stories/MadeShelf.tsx).
  */
 export const stories: readonly Story[] = [
-  // Painted books first, in their own order.
-  ...[...paintedById.keys()].map(paintedEntry),
-  ...library.filter((entry) => !paintedById.has(entry.id)),
+  ...library.filter((entry) => paintedPages.has(entry.id)),
+  ...library.filter((entry) => !paintedPages.has(entry.id)),
 ].map((entry) => {
-  const pictures = paintedById.get(entry.id)?.pictures;
+  const pictures = paintedPages.get(entry.id);
   return {
     id: entry.id,
     title: entry.title,
     mood: entry.mood,
     ...(entry.genre ? { genre: entry.genre } : {}),
-    pages: pictures?.length ?? entry.pages,
+    pages: entry.pages,
     cover: pictures?.[0] ?? drawnCover(entry.id),
     blurb: shelfBlurb(entry.blurb),
   };

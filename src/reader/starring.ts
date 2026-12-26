@@ -23,6 +23,7 @@ import page06 from '@/assets/books/starring/sock-monster-who-wanted-a-pair/page-
 import page07 from '@/assets/books/starring/sock-monster-who-wanted-a-pair/page-07.webp';
 import page08 from '@/assets/books/starring/sock-monster-who-wanted-a-pair/page-08.webp';
 
+import type { Picture } from './books';
 import scenesJson from './sticker-scenes.json';
 
 /**
@@ -69,7 +70,7 @@ const starring: Readonly<Record<string, readonly (readonly [number, Scene])[]>> 
 };
 
 /** The child's scene, keyed by the empty picture it goes over. */
-export const scenes: ReadonlyMap<number, Scene> = new Map(Object.values(starring).flat());
+export const scenes: ReadonlyMap<Picture, Scene> = new Map(Object.values(starring).flat());
 
 /** A book's pages with a place for the child's character, if it has them. */
 export function starringPages(id: string): readonly number[] | undefined {
