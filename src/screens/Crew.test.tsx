@@ -39,9 +39,9 @@ describe('Crew', () => {
     const page = () => screen.getAllByRole('link', { name: /’s page$/ }).map((l) => l.textContent);
     expect(page()).toEqual(['Lulu', 'The Moonmoths', 'Barnaby', 'Cheddar', 'Mochi', 'Bramble']);
     fireEvent.click(screen.getByRole('button', { name: 'Next page of friends' }));
-    expect(page()).toEqual(['Hazel', 'Mimi', 'Maple', 'Braille', 'Merlin', 'Rory']);
+    expect(page()).toEqual(['Hazel', 'Mossy', 'Maple', 'Lotti', 'Merlin', 'Rory']);
     fireEvent.click(screen.getByRole('button', { name: 'Friends page 4' }));
-    expect(page()).toEqual(['Fizz', 'Opal', 'Stretch', 'Rascal']);
+    expect(page()).toEqual(['Sparky', 'Opal', 'Stretch', 'Rascal']);
     // The last page wraps round to the first.
     fireEvent.click(screen.getByRole('button', { name: 'Next page of friends' }));
     expect(page()[0]).toBe('Lulu');
@@ -50,7 +50,7 @@ describe('Crew', () => {
   it('shows the friends in the water and on the ground', () => {
     show(<Crew />);
     fireEvent.click(screen.getByRole('button', { name: /In the water/ }));
-    expect(screen.getByText('Braille')).toBeTruthy();
+    expect(screen.getByText('Lotti')).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: /On the ground/ }));
     expect(screen.getByText('Barnaby')).toBeTruthy();
   });
@@ -62,7 +62,7 @@ describe('Friend', () => {
     expect(screen.getByRole('heading', { name: 'Hi, I’m Cheddar!' })).toBeTruthy();
     expect(screen.getByText(/Grandma is WRONG/)).toBeTruthy();
     expect(screen.getByRole('link', { name: /Open Cheddar’s Grand Plan/ })).toBeTruthy();
-    expect(screen.getByRole('link', { name: /Meet Braille/ })).toBeTruthy();
+    expect(screen.getByRole('link', { name: /Meet Lotti/ })).toBeTruthy();
   });
 
   it('says hi in the friend’s own way when tapped', () => {
