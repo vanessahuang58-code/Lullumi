@@ -27,22 +27,24 @@ async function smallCopy(
   const photo = picked.assets?.[0];
   if (!photo) return undefined;
   const whole = await ImageManipulator.manipulate(photo.uri).renderAsync();
-  const side = Math.max(whole.width, whole.height);
-  const small =
-    side > longest
-      ? await ImageManipulator.manipulate(whole)
-          .resize(whole.width === side ? { width: longest } : { height: longest })
-          .renderAsync()
-      : whole;
-  const { base64 } = await small.saveAsync({
-    base64: true,
-    compress: 0.9,
-    format: SaveFormat.JPEG,
-  });
-  // A camera photo is large: don't wait for the app to tidy it away.
-  whole.release();
-  if (small !== whole) small.release();
-  if (!base64) throw new Error('The photo could not be read');
-  // The web returns a whole data address; the iPhone app only what goes in it.
-  return base64.startsWith('data:') ? base64 : `data:image/jpeg;base64,${base64}`;
+  let small = whole;
+  try {
+    const side = Math.max(whole.width, whole.height);
+    if (side > longest)
+      small = await ImageManipulator.manipulate(whole)
+        .resize(whole.width === side ? { width: longest } : { height: longest })
+        .renderAsync();
+    const { base64 } = await small.saveAsync({
+      base64: true,
+      compress: 0.9,
+      format: SaveFormat.JPEG,
+    });
+    if (!base64) throw new Error('The photo could not be read');
+    // The web returns a whole data address; the iPhone app only what goes in it.
+    return base64.startsWith('data:') ? base64 : `data:image/jpeg;base64,${base64}`;
+  } finally {
+    // A camera photo is large: don't wait for the app to tidy it away.
+    whole.release();
+    if (small !== whole) small.release();
+  }
 }
