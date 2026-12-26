@@ -1,6 +1,8 @@
 import { expect, test, type Page } from '@playwright/test';
 
 import { storageKey } from '../src/storage/key';
+import { supabaseUrl } from '../src/account/config';
+import { accountsReady } from '../src/account/session';
 import { promiseVersion } from '../src/family/profile';
 
 import { pages } from './pages';
@@ -76,8 +78,31 @@ test.beforeEach(async ({ page }) => {
   ] as const);
 });
 
+/** Pages only a signed-in grown-up sees; the check opens them with a made-up login. */
+const accountOnly = ['avatar'];
+
+/** A login the account service accepts from storage without asking the network. */
+function madeUpLogin() {
+  const user = { id: 'layout-check', email: 'grown-up@example.com', aud: 'authenticated' };
+  return JSON.stringify({
+    access_token: 'layout-check',
+    refresh_token: 'layout-check',
+    token_type: 'bearer',
+    expires_in: 3600,
+    expires_at: 4102444800, // 2100
+    user,
+  });
+}
+
 for (const path of pages) {
   test(`"/${path}" fits the screen`, async ({ page }) => {
+    if (accountsReady && accountOnly.includes(path.split('?')[0]!)) {
+      const key = storageKey(`sb-${new URL(supabaseUrl).hostname.split('.')[0]}-auth-token`);
+      await page.addInitScript(([k, v]) => localStorage.setItem(k, v), [
+        key,
+        JSON.stringify(madeUpLogin()),
+      ] as const);
+    }
     await page.goto(`./${path}`);
     await page.evaluate(() => document.fonts.ready);
     // Pages that need the address or saved data show "waiting" until they've read them.

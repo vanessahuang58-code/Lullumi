@@ -15,6 +15,7 @@ import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { AccountForm, type AccountMode } from '@/account/AccountForm';
+import { startWithoutAccount } from '@/account/RequireAccount';
 import { accountsReady, getAccount } from '@/account/session';
 import { PaintedFriend } from '@/avatar/PaintedFriend';
 import { ParentOk, PromiseList } from '@/family/PromiseList';
@@ -160,7 +161,11 @@ function Setup() {
         {step === 'handover' ? (
           <Handover
             name={name}
-            onGo={() => router.replace({ pathname: '/avatar', params: { first: '1' } })}
+            onGo={() =>
+              accountsReady && !account.signedIn
+                ? router.replace(startWithoutAccount as never)
+                : router.replace({ pathname: '/avatar', params: { first: '1' } })
+            }
           />
         ) : null}
       </Stack>
@@ -361,7 +366,7 @@ function GrownUpAccount({
         </Heading>
         <Text role="body" tone="secondary">
           {mode === 'signup'
-            ? 'It’s free and lets your family make more stories. You can skip it and make one later.'
+            ? 'It’s free, and it opens the full character builder and more stories. You can skip it and try a story first.'
             : 'Use the email and password you signed up with.'}
         </Text>
       </Stack>
