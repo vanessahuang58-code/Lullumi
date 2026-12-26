@@ -1,6 +1,5 @@
 import { useController, useSuspense } from '@data-client/react';
 import {
-  a11yState,
   Button,
   Card,
   Heading,
@@ -50,7 +49,6 @@ import { spokenWord } from '@/reading/words';
 import { NameBox } from '@/safety/NameBox';
 import { useKindWords } from '@/safety/useKindWords';
 import {
-  answerLabels,
   farewell,
   grownUpsNote,
   storyPages,
@@ -79,6 +77,7 @@ import type { MovingDetails } from './moving/types';
 import { MovingPicture } from './MovingPicture';
 import { ReadAloudTurn } from './ReadAloudTurn';
 import { ReadingHelpSettings } from './ReadingHelpSettings';
+import { Question } from './Question';
 import {
   getBookmark,
   getReaderSettings,
@@ -435,11 +434,18 @@ function BookFlow({
         const moment = story.choices![step.choice]!;
         return (
           <Question
-            book={book}
+            hero={book.hero}
+            details={book.moving?.get(moment.afterPage)}
             ask={withName(moment.ask, name)}
-            options={answerLabels(moment, name)}
+            answers={moment.options.map((o, i) => ({
+              ...o,
+              label: withName(o.label, name),
+              picture: book.answers?.[step.choice]?.[i],
+            }))}
             picked={progress.picks[step.choice] ?? -1}
             onPick={(option) => pick(step.choice, option, at)}
+            picture={book.pictures[moment.afterPage - 1]!}
+            night={night}
           />
         );
       }
@@ -880,61 +886,6 @@ function BookPage({
       )}
       <PageWords text={text} onWord={onWord} markNewWords={markNewWords} saved={saved} />
     </Stack>
-  );
-}
-
-/** A choice moment: the story asks the child by name, and waits for an answer. */
-function Question({
-  book,
-  ask,
-  options,
-  picked,
-  onPick,
-}: {
-  readonly book: Book;
-  readonly ask: string;
-  readonly options: readonly string[];
-  readonly picked: number;
-  readonly onPick: (option: number) => void;
-}) {
-  return (
-    <Card padding="5" radius="lg" style={styles.moment}>
-      <Stack gap="5" align="center">
-        <BookHero
-          hero={book.hero}
-          show="face"
-          size={96}
-          otherwise={
-            <Text role="headingXl" accessible={false}>
-              ✨
-            </Text>
-          }
-        />
-        <Heading level="2" size="sm" style={styles.ask}>
-          {ask}
-        </Heading>
-        <Stack
-          gap="3"
-          style={styles.answers}
-          accessibilityRole="radiogroup"
-          accessibilityLabel={ask}
-        >
-          {options.map((option, index) => (
-            <Button
-              key={option}
-              tone="accent"
-              variant={picked === index ? 'solid' : 'soft'}
-              size="lg"
-              accessibilityRole="radio"
-              {...a11yState({ checked: picked === index })}
-              onPress={() => onPick(index)}
-            >
-              {option}
-            </Button>
-          ))}
-        </Stack>
-      </Stack>
-    </Card>
   );
 }
 

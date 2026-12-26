@@ -37,6 +37,7 @@ jest.mock('@/print/printBook', () => ({
 const { printBook: mockPrintBook } = jest.requireMock<{ printBook: jest.Mock }>(
   '@/print/printBook',
 );
+jest.mock('@/stories/choiceArt');
 const { mockLoad } = jest.requireMock<{ mockLoad: { fails: number } }>('@/stories/library');
 
 /** Saves settings as another page would while the book stays open. */
@@ -119,6 +120,8 @@ describe('Reader', () => {
     // This visit's saves outlive the browser's storage, so start each test afresh.
     for (const name of ['reader-settings', 'treasure', 'tonight']) save(name, {});
     setMode({ choice: 'day' });
+    jest.mocked(Speech.speak).mockClear();
+    jest.mocked(Speech.stop).mockClear();
   });
 
   afterEach(() => {
@@ -275,6 +278,43 @@ describe('Reader', () => {
     expect(
       screen.getByText(words('Arya pops open a big umbrella. Pitter-patter, pitter-patter!')),
     ).toBeTruthy();
+  });
+
+  it('reads the question and then each answer aloud', async () => {
+    renderReader('collected-clouds');
+    await openAs('Arya');
+    next();
+    next();
+    fireEvent.click(screen.getByRole('button', { name: 'Read it to me' }));
+    await screen.findByRole('button', { name: 'Stop reading' });
+    const said = () => jest.mocked(Speech.speak).mock.calls.map(([text]) => text);
+    expect(said()).toEqual([
+      'Before chasing the storm cloud, does Arya grab a raincoat or an umbrella?',
+    ]);
+    // Each line starts the next when it is done.
+    const done = () =>
+      act(() =>
+        (jest.mocked(Speech.speak).mock.calls.at(-1)![1] as { onDone: () => void }).onDone(),
+      );
+    done();
+    done();
+    expect(said().slice(1)).toEqual(['A raincoat?', 'Or an umbrella?']);
+    done();
+    expect(screen.getByRole('button', { name: 'Read it to me' })).toBeTruthy();
+  });
+
+  it('stops reading when an answer is picked, and never stops a voice it did not start', async () => {
+    renderReader('collected-clouds');
+    await openAs('Arya');
+    next();
+    next();
+    // Passing choice pages, read or not, leaves the voice alone.
+    expect(Speech.stop).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole('button', { name: 'Read it to me' }));
+    await screen.findByRole('button', { name: 'Stop reading' });
+    jest.mocked(Speech.stop).mockClear();
+    fireEvent.click(screen.getByRole('radio', { name: /An umbrella/ }));
+    expect(Speech.stop).toHaveBeenCalledTimes(1);
   });
 
   // Turns many pages, each a run of tappable words, so it needs longer than the default on CI.

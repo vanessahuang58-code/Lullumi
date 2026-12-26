@@ -2,6 +2,7 @@ import { describe, expect, it, jest } from '@jest/globals';
 
 import { startingLook } from '@/avatar/look';
 import { kidLayers, kids } from '@/avatar/options';
+import { choiceArt } from '@/stories/choiceArt';
 import { coverArt } from '@/stories/coverArt';
 import { starterStories } from '@/stories/starter';
 
@@ -12,6 +13,7 @@ import { stickerParts } from './stickers';
 
 jest.mock('@/stories/library');
 jest.mock('./moving');
+jest.mock('@/stories/choiceArt');
 const { mockLoad } = jest.requireMock<{ mockLoad: { fails: number } }>('@/stories/library');
 const { mockMoving } = jest.requireMock<{ mockMoving: { fails: number } }>('./moving');
 
@@ -61,6 +63,21 @@ describe('loadBook', () => {
         expect([name, hair]).toEqual([name, name === 'Bald' ? null : expect.anything()]);
       });
     }
+  });
+
+  it('loads each answer picture with its book', async () => {
+    const book = await loadBook('whale-with-the-hiccups');
+    expect(book?.answers).toHaveLength(book?.story.choices?.length ?? -1);
+  });
+
+  it('still opens a book whose answer pictures could not download', async () => {
+    const answers = jest
+      .spyOn(choiceArt, 'whale-with-the-hiccups')
+      .mockRejectedValueOnce(new Error('offline'));
+    const book = await loadBook('whale-with-the-hiccups');
+    expect(answers).toHaveBeenCalled();
+    expect(book?.story.id).toBe('whale-with-the-hiccups');
+    expect(book?.answers).toBeUndefined();
   });
 
   it('says which book could not download, and why', async () => {

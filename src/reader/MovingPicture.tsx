@@ -117,6 +117,7 @@ export function MovingPicture({
   label,
   night,
   playful = false,
+  wide = false,
 }: {
   readonly picture: Picture;
   /** What moves in the painting itself, if anything does. */
@@ -125,6 +126,8 @@ export function MovingPicture({
   readonly night: boolean;
   /** A tap makes the whole picture wiggle. */
   readonly playful?: boolean;
+  /** Show a wide slice of the painting instead of all of it. */
+  readonly wide?: boolean;
 }) {
   // Pages out of sight in a pager stay still, so only the shown picture animates.
   const reduced = useReducedMotion();
@@ -166,6 +169,7 @@ export function MovingPicture({
     <Animated.View
       style={[
         styles.frame,
+        wide && styles.wide,
         playful && !still && wiggled > 0 && motion.wiggle,
         playful && !still && wiggled > 0 && { animationName: wiggles[wiggled % 2] },
       ]}
@@ -174,7 +178,7 @@ export function MovingPicture({
     >
       <Animated.View
         style={[
-          StyleSheet.absoluteFill,
+          wide ? styles.whole : StyleSheet.absoluteFill,
           !still && motion.drift,
           !still && { animationDuration: `${20 * pace}s` },
         ]}
@@ -307,6 +311,9 @@ function TickingClock({
 
 const styles = StyleSheet.create({
   frame: { width: '100%', aspectRatio: 1, borderRadius: 28, overflow: 'hidden' },
+  wide: { aspectRatio: 16 / 10 },
+  // The whole square painting, centered behind the wide frame.
+  whole: { position: 'absolute', left: 0, right: 0, top: '-30%', aspectRatio: 1 },
   sparkle: {
     position: 'absolute',
     width: 10,

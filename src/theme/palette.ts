@@ -49,6 +49,20 @@ export const brand = {
   nightShadow: 'rgba(27, 23, 72, 0.4)',
 } as const;
 
+/**
+ * The painted "Storybook Galaxy" night sky, for art drawn in code (the story
+ * choice cards): deep blues and violets with a gold moon.
+ */
+export const galaxy = {
+  navy: '#0b0e36',
+  indigo: '#20235d',
+  violet: '#5a4b91',
+  plum: '#734ca2',
+  periwinkle: '#536fb4',
+  gold: '#ecb37d',
+  moonCream: '#f6d19d',
+} as const;
+
 /** Surfaces and text per scheme; tones come from the brand seed. */
 export const schemeSurfaces = {
   light: {

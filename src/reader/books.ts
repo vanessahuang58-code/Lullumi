@@ -1,6 +1,7 @@
 import { Endpoint } from '@data-client/endpoint';
 
 import type { Language } from '@/language/language';
+import { choiceArt } from '@/stories/choiceArt';
 import { coverArt } from '@/stories/coverArt';
 import { library } from '@/stories/library';
 import type { StarterStory } from '@/stories/starter/types';
@@ -27,6 +28,8 @@ export interface Book {
    * them. A book in any other style leaves the character out.
    */
   readonly hero?: 'painted' | StarringViews | undefined;
+  /** A picture of each answer at its choice moments, one list per moment; none for a made story. */
+  readonly answers?: readonly (readonly Picture[])[] | undefined;
 }
 
 /** A round clock face painted in a (square) picture, as fractions of its side. */
@@ -80,7 +83,7 @@ export async function loadBook(id: string, language: Language = 'en'): Promise<B
   const entry = libraryById.get(id);
   if (!entry) return null;
   const translation = translationOf(id, language);
-  const [story, moving] = await Promise.all([
+  const [story, moving, answers] = await Promise.all([
     Promise.all([entry.load(), translation?.()]).then(
       ([english, words]) => (words ? inLanguage(english.default, words.default) : english.default),
       (cause: unknown) => {
@@ -94,14 +97,19 @@ export async function loadBook(id: string, language: Language = 'en'): Promise<B
         (file) => file.default,
         () => undefined,
       ),
+    // The answer pictures are extra: without them the cards show each answer's emoji.
+    choiceArt[id]?.().then(
+      (file) => file.default,
+      () => undefined,
+    ),
   ]);
   // A book that stars the child keeps the pages made for them over any painted since.
   const starring = starringPages(id);
-  if (starring) return { story, pictures: starring, hero: starringViews(id) };
+  if (starring) return { story, pictures: starring, hero: starringViews(id), answers };
   const painted = paintedPages.get(id);
-  if (painted) return { story, pictures: painted, moving };
+  if (painted) return { story, pictures: painted, moving, answers };
   const cover = drawnCover(id);
-  return { story, pictures: story.scenes.map(() => cover) };
+  return { story, pictures: story.scenes.map(() => cover), answers };
 }
 
 /** One book, ready to read in a language; a book's words never change while the app runs. */
