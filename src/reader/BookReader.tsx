@@ -478,9 +478,17 @@ function BookFlow({
             {night ? (
               // Bedtime ends calmly: the boxes wait on the home page for the day.
               prizes.waiting.length > 0 ? (
-                <Text role="body" style={styles.center}>
-                  {copy.prizeInTheMorning}
-                </Text>
+                <Inline gap="3" align="center" justify="center" wrap="nowrap">
+                  <Text role="body" style={[styles.center, { flexShrink: 1 }]}>
+                    {copy.prizeInTheMorning}
+                  </Text>
+                  <ReadToMe
+                    size="small"
+                    language={language}
+                    text={copy.prizeInTheMorning}
+                    label={copy.prize.readItToMe}
+                  />
+                </Inline>
               ) : null
             ) : (
               <>
