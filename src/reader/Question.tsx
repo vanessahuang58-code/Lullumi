@@ -48,7 +48,10 @@ export function Question({
   readonly picture: Picture;
   readonly night: boolean;
 }) {
-  const reader = useReadAloud(ask, answers, night);
+  const shown = usePagerIsActive();
+  const reader = useReadAloud(ask, answers, night, shown);
+  // Pages out of sight in a pager stay still, like their pictures.
+  const still = useReducedMotion() || !shown;
   return (
     <Stack gap="5" style={styles.moment}>
       <MovingPicture picture={picture} label="The story so far" night={night} wide />
@@ -67,6 +70,7 @@ export function Question({
             picked={picked === index}
             heard={reader.part === index}
             night={night}
+            still={still}
             onPress={() => {
               reader.stop();
               onPick(index);
@@ -86,45 +90,45 @@ type Part = 'ask' | number;
  * child who can't read it yet, and says which part it is on so that answer's
  * card can light up. Slower at night. Stops when the page is left.
  */
-function useReadAloud(ask: string, answers: readonly Answer[], night: boolean) {
+function useReadAloud(ask: string, answers: readonly Answer[], night: boolean, shown: boolean) {
   const [part, setPart] = useState<Part | undefined>(undefined);
   // Each reading gets a number, so a stopped one can't light a card up later.
   const run = useRef(0);
-  const shown = usePagerIsActive();
+  // Whether this page's reading is on, so other pages never stop the voice.
+  const reading = useRef(false);
 
-  const stop = () => {
+  /** Ends this page's reading; then `after` runs once the voice is quiet. */
+  const quiet = (after?: () => void) => {
     run.current += 1;
+    if (!reading.current) return;
+    reading.current = false;
+    void Speech.stop().then(after);
+  };
+  const stop = () => {
     setPart(undefined);
-    void Speech.stop();
+    quiet();
   };
 
   useEffect(() => {
-    if (shown) return undefined;
-    run.current += 1;
-    void Speech.stop().then(() => setPart(undefined));
-    return undefined;
-  }, [shown]);
-  useEffect(
-    () => () => {
-      run.current += 1;
-      void Speech.stop();
-    },
-    [],
-  );
+    if (!shown) quiet(() => setPart(undefined));
+  });
+  useEffect(() => () => quiet(), []);
 
   const read = () => {
     const mine = ++run.current;
+    reading.current = true;
     const lines: readonly { readonly part: Part; readonly text: string }[] = [
       { part: 'ask', text: ask },
       ...answers.map((answer, index) => ({
         part: index,
-        text: index === 0 ? `${answer.label}?` : `Or ${lowerFirst(answer.label)}?`,
+        text: asked(index === 0 ? answer.label : `Or ${lowerFirst(answer.label)}`),
       })),
     ];
     const sayFrom = (at: number) => {
       const line = lines[at];
       if (run.current !== mine) return;
       if (!line) {
+        reading.current = false;
         setPart(undefined);
         return;
       }
@@ -143,6 +147,9 @@ function useReadAloud(ask: string, answers: readonly Answer[], night: boolean) {
 
   return { part, stop, toggle: () => (part === undefined ? read() : stop()) };
 }
+
+/** An answer read as a question, unless it already ends in its own ! or ?. */
+const asked = (text: string) => (/[!?.…]$/.test(text) ? text : `${text}?`);
 
 /** "A raincoat" as said after "or": "a raincoat". */
 const lowerFirst = (text: string) =>
@@ -196,6 +203,7 @@ function AnswerCard({
   picked,
   heard,
   night,
+  still,
   onPress,
 }: {
   readonly answer: Answer;
@@ -204,9 +212,10 @@ function AnswerCard({
   /** Its words are being read aloud right now. */
   readonly heard: boolean;
   readonly night: boolean;
+  /** Nothing moves: reduced motion, or the page is out of sight. */
+  readonly still: boolean;
   readonly onPress: () => void;
 }) {
-  const still = useReducedMotion();
   const pace = night ? 1.5 : 1;
   return (
     <Pressable

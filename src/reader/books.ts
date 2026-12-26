@@ -67,7 +67,11 @@ export class BookLoadError extends Error {
 export async function loadBook(id: string): Promise<Book | null> {
   const entry = libraryById.get(id);
   if (!entry) return null;
-  const [story, answers] = await Promise.all([entry.load(), choiceArt[id]?.()]).then(
+  const [story, answers] = await Promise.all([
+    entry.load(),
+    // The answer pictures are extra: without them the cards show each answer's emoji.
+    choiceArt[id]?.().catch(() => undefined),
+  ]).then(
     ([file, drawings]) => [file.default, drawings?.default] as const,
     (cause: unknown) => {
       throw new BookLoadError(id, { cause });

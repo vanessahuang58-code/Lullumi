@@ -61,6 +61,7 @@ mkdirSync(lists, { recursive: true });
 // A small picture: a card shows it at most about 230 points wide.
 const painter = await openPainter({ width: 360, height: 480, quality: 0.72 });
 let drawn = 0;
+let painted = 0;
 for (const story of stories) {
   const folder = join(art, story.id);
   rmSync(folder, { recursive: true, force: true });
@@ -68,9 +69,10 @@ for (const story of stories) {
   for (const [choice, moment] of story.choices.entries()) {
     for (const [index, answer] of moment.options.entries()) {
       const file = `${choice}-${index}.webp`;
-      const painted = join(root, 'scripts/choices/painted', story.id, file);
-      if (existsSync(painted)) {
-        copyFileSync(painted, join(folder, file));
+      const paintedFile = join(root, 'scripts/choices/painted', story.id, file);
+      if (existsSync(paintedFile)) {
+        copyFileSync(paintedFile, join(folder, file));
+        painted += 1;
         continue;
       }
       const id = `${story.id}-${choice}-${index}`;
@@ -127,4 +129,6 @@ writeFileSync(
     '',
   ].join('\n'),
 );
-console.log(`Drew ${drawn} answer pictures for ${stories.length} books, the rest painted`);
+console.log(
+  `${stories.length} books: drew ${drawn} answer pictures, copied ${painted} painted ones`,
+);

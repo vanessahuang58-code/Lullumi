@@ -278,8 +278,8 @@ const placeOf = (story) =>
     : { sky: 'sunny', ground: 'meadow', sun: [490, 110, 40] };
 
 /** The story's own friend on its cover: its biggest subject that isn't the child. */
-function friendOf(cover) {
-  const friend = cover?.subjects?.find((s) => s.kind !== 'child' && drawable(s.kind));
+function friendOf(coverSpec) {
+  const friend = coverSpec?.subjects?.find((s) => s.kind !== 'child' && drawable(s.kind));
   if (!friend) return undefined;
   const { x: _x, y: _y, s: _s, r: _r, ...look } = friend;
   return look;
@@ -292,28 +292,25 @@ function friendOf(cover) {
 export const closeUp = (svg) => svg.replace('viewBox="0 0 600 800"', 'viewBox="60 160 480 640"');
 
 /** The spec of the drawing for one answer (index 0 or 1) of one choice moment. */
-export function autoSpec(story, cover, answer, index) {
+export function autoSpec(story, coverSpec, answer, index) {
   // The answer's own emoji and words say most; its story line only when they don't.
   const said = `${answer.icon} ${answer.label}`.toLowerCase();
   const text = `${said} ${answer.line}`.toLowerCase();
-  const { pose, mouth } = poses.find(({ test }) => test.test(said)) ??
-    poses.find(({ test }) => test.test(text)) ?? {
-      pose: index === 0 ? 'wave' : 'up',
-      mouth: 'smile',
-    };
-  const place = cover
+  const match = (list) =>
+    list.find(({ test }) => test.test(said)) ?? list.find(({ test }) => test.test(text));
+  const { pose, mouth } = match(poses) ?? { pose: index === 0 ? 'wave' : 'up', mouth: 'smile' };
+  const place = coverSpec
     ? {
-        sky: cover.sky,
-        ground: cover.ground,
-        moon: cover.moon,
-        sun: cover.sun,
-        wall: cover.wall,
-        noStars: cover.noStars,
+        sky: coverSpec.sky,
+        ground: coverSpec.ground,
+        moon: coverSpec.moon,
+        sun: coverSpec.sun,
+        wall: coverSpec.wall,
+        noStars: coverSpec.noStars,
       }
     : placeOf(story);
   const thing = thingOf(answer);
-  const air = (airs.find(({ test }) => test.test(said)) ?? airs.find(({ test }) => test.test(text)))
-    ?.prop;
+  const air = match(airs)?.prop;
   const bedtime = story.mood === 'bedtime';
   // The child stands to one side, facing what they do; the second answer mirrors the first.
   const left = index === 0;
@@ -338,7 +335,7 @@ export function autoSpec(story, cover, answer, index) {
         : { kind: thing, x: besideX, y: animal ? 600 : 560, s: animal ? 0.72 : 0.62 },
     );
   } else {
-    const friend = friendOf(cover);
+    const friend = friendOf(coverSpec);
     if (friend) subjects.push({ ...friend, x: besideX, y: 600, s: 0.7 });
   }
   // Held things go in front of the child's hands; others stand behind.

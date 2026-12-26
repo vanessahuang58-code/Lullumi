@@ -29,7 +29,6 @@ export const brand = {
 export const galaxy = {
   navy: '#0b0e36',
   indigo: '#20235d',
-  royal: '#36478a',
   violet: '#5a4b91',
   plum: '#734ca2',
   periwinkle: '#536fb4',
