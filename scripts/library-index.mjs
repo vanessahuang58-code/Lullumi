@@ -25,7 +25,7 @@ const notStories = new Set(['index.ts', 'types.ts', 'craft.ts', 'reading.ts']);
 
 /** Each story's file, as an import path from `src/stories/`, by story id. */
 const files = new Map();
-for (const folder of ['starter', 'starter/friends', 'fables']) {
+for (const folder of ['starter', 'starter/friends', 'starter/true-stories', 'fables']) {
   for (const file of readdirSync(join(stories, folder))) {
     if (!file.endsWith('.ts') || file.endsWith('.test.ts') || notStories.has(file)) continue;
     const path = join(stories, folder, file);

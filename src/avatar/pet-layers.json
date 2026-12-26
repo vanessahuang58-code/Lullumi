@@ -2,361 +2,127 @@
   "fox": {
     "w": 360,
     "h": 360,
-    "parts": [
-      "body"
-    ],
+    "parts": ["body"],
     "fur": "#FB8022",
-    "markings": [
-      "Patches",
-      "Freckles",
-      "Stripes"
-    ],
+    "markings": ["Patches", "Freckles", "Stripes"],
     "eyes": [
-      [
-        250,
-        145,
-        20,
-        19
-      ],
-      [
-        309,
-        122,
-        9,
-        14
-      ]
+      [250, 145, 20, 19],
+      [309, 122, 9, 14]
     ],
     "eyeColor": true,
-    "head": [
-      228,
-      84,
-      150,
-      -8
-    ],
-    "neck": [
-      262,
-      222,
-      110,
-      -6
-    ]
+    "head": [228, 84, 150, -8],
+    "neck": [262, 222, 110, -6]
   },
   "wolf": {
     "w": 360,
     "h": 360,
-    "parts": [
-      "body"
-    ],
+    "parts": ["body"],
     "fur": "#8260AC",
-    "markings": [
-      "Patches",
-      "Stripes",
-      "Freckles"
-    ],
+    "markings": ["Patches", "Stripes", "Freckles"],
     "eyes": [
-      [
-        249,
-        147,
-        21,
-        19
-      ],
-      [
-        310,
-        125,
-        8,
-        13
-      ]
+      [249, 147, 21, 19],
+      [310, 125, 8, 13]
     ],
     "eyeColor": true,
-    "head": [
-      205,
-      80,
-      150,
-      -10
-    ],
-    "neck": [
-      240,
-      212,
-      110,
-      -6
-    ]
+    "head": [205, 80, 150, -10],
+    "neck": [240, 212, 110, -6]
   },
   "firefly": {
     "w": 360,
     "h": 360,
-    "parts": [
-      "body"
-    ],
+    "parts": ["body"],
     "fur": "#FDE273",
-    "markings": [
-      "Stripes",
-      "Spots",
-      "Freckles"
-    ],
+    "markings": ["Stripes", "Spots", "Freckles"],
     "eyes": [
-      [
-        252,
-        182,
-        22,
-        22
-      ],
-      [
-        337,
-        165,
-        8,
-        18
-      ]
+      [252, 182, 22, 22],
+      [337, 165, 8, 18]
     ],
     "eyeColor": true,
-    "head": [
-      258,
-      128,
-      170,
-      6
-    ],
-    "neck": [
-      212,
-      268,
-      110,
-      15
-    ]
+    "head": [258, 128, 170, 6],
+    "neck": [212, 268, 110, 15]
   },
   "bunny": {
     "w": 360,
     "h": 360,
-    "parts": [
-      "body"
-    ],
+    "parts": ["body"],
     "fur": "#FBD9D4",
-    "markings": [
-      "Patches",
-      "Freckles",
-      "Spots"
-    ],
+    "markings": ["Patches", "Freckles", "Spots"],
     "eyes": [
-      [
-        198,
-        128,
-        34,
-        24
-      ],
-      [
-        280,
-        102,
-        12,
-        20
-      ]
+      [198, 128, 34, 24],
+      [280, 102, 12, 20]
     ],
     "eyeColor": true,
-    "head": [
-      205,
-      80,
-      180,
-      -4
-    ],
-    "neck": [
-      212,
-      196,
-      130,
-      -2
-    ]
+    "head": [205, 80, 180, -4],
+    "neck": [212, 196, 130, -2]
   },
   "cat": {
     "w": 360,
     "h": 360,
-    "parts": [
-      "body"
-    ],
+    "parts": ["body"],
     "fur": "#6C339B",
-    "markings": [
-      "Tabby stripes",
-      "Patches",
-      "Spots"
-    ],
+    "markings": ["Tabby stripes", "Patches", "Spots"],
     "eyes": [
-      [
-        235,
-        157,
-        27,
-        20
-      ],
-      [
-        310,
-        135,
-        10,
-        14
-      ]
+      [235, 157, 27, 20],
+      [310, 135, 10, 14]
     ],
     "eyeColor": true,
-    "head": [
-      232,
-      95,
-      150,
-      -10
-    ],
-    "neck": [
-      242,
-      216,
-      110,
-      -6
-    ]
+    "head": [232, 95, 150, -10],
+    "neck": [242, 216, 110, -6]
   },
   "bear": {
     "w": 360,
     "h": 360,
-    "parts": [
-      "body"
-    ],
+    "parts": ["body"],
     "fur": "#D46F3D",
-    "markings": [
-      "Patches",
-      "Spots",
-      "Freckles"
-    ],
+    "markings": ["Patches", "Spots", "Freckles"],
     "eyes": [
-      [
-        217,
-        108,
-        22,
-        22
-      ],
-      [
-        280,
-        72,
-        10,
-        12
-      ]
+      [217, 108, 22, 22],
+      [280, 72, 10, 12]
     ],
     "eyeColor": true,
-    "head": [
-      205,
-      58,
-      200,
-      -8
-    ],
-    "neck": [
-      212,
-      196,
-      170,
-      -4
-    ]
+    "head": [205, 58, 200, -8],
+    "neck": [212, 196, 170, -4]
   },
   "mouse": {
     "w": 360,
     "h": 360,
-    "parts": [
-      "body"
-    ],
+    "parts": ["body"],
     "fur": "#FDAE37",
-    "markings": [
-      "Spots",
-      "Patches",
-      "Stripes"
-    ],
+    "markings": ["Spots", "Patches", "Stripes"],
     "eyes": [
-      [
-        165,
-        110,
-        26,
-        22
-      ],
-      [
-        260,
-        90,
-        12,
-        18
-      ]
+      [165, 110, 26, 22],
+      [260, 90, 12, 18]
     ],
     "eyeColor": true,
-    "head": [
-      190,
-      55,
-      200,
-      -6
-    ],
-    "neck": [
-      168,
-      202,
-      150,
-      -4
-    ]
+    "head": [190, 55, 200, -6],
+    "neck": [168, 202, 150, -4]
   },
   "panda": {
     "w": 360,
     "h": 360,
-    "parts": [
-      "body"
-    ],
+    "parts": ["body"],
     "fur": "#3A263F",
-    "markings": [
-      "Patches",
-      "Spots",
-      "Freckles"
-    ],
+    "markings": ["Patches", "Spots", "Freckles"],
     "eyes": [
-      [
-        160,
-        140,
-        18,
-        18
-      ],
-      [
-        240,
-        116,
-        14,
-        15
-      ]
+      [160, 140, 18, 18],
+      [240, 116, 14, 15]
     ],
     "eyeColor": true,
-    "head": [
-      160,
-      92,
-      190,
-      6
-    ],
-    "neck": [
-      165,
-      232,
-      170,
-      4
-    ]
+    "head": [160, 92, 190, 6],
+    "neck": [165, 232, 170, 4]
   },
   "hedgehog": {
     "w": 360,
     "h": 360,
-    "parts": [
-      "body"
-    ],
+    "parts": ["body"],
     "fur": "#824B37",
-    "markings": [
-      "Patches",
-      "Freckles",
-      "Spots"
-    ],
+    "markings": ["Patches", "Freckles", "Spots"],
     "eyes": [
-      [
-        235,
-        145,
-        25,
-        22
-      ],
-      [
-        315,
-        118,
-        8,
-        14
-      ]
+      [235, 145, 25, 22],
+      [315, 118, 8, 14]
     ],
     "eyeColor": true,
-    "head": [
-      240,
-      88,
-      150,
-      -8
-    ],
-    "neck": [
-      237,
-      216,
-      110,
-      -4
-    ]
+    "head": [240, 88, 150, -8],
+    "neck": [237, 216, 110, -4]
   }
 }

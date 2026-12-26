@@ -1,39 +1,39 @@
 import { Text } from '@reactive/silk-native';
-import { Image } from 'expo-image';
-import { View } from 'react-native';
+import { Image } from '@/ui/Image';
+import { StyleSheet, View } from 'react-native';
 
 import { storybook } from '@/theme/palette';
 
 import {
   cutPets,
   cutPetSize,
-  drawnAccessoryFrames,
-  drawnAccessorySheet,
   drawnPetFrames,
   drawnPetSheet,
-  hairFaceSheet,
-  hairLineSheet,
-  hairShapeSheet,
-  hairSketchFrames,
+  fitted,
+  moth,
+  paintedPets,
   patternSheet,
   patternTiles,
   petMarkingSheets,
   petThingFrame,
   petThingSheets,
-  thumbSheet,
+  wornSheet,
 } from './art';
 import { Crop } from './Crop';
 import {
+  type Accessory,
+  type Kid,
   patternInk,
   patternTile,
   petBodyThings,
   petHeadThings,
   petLayers,
-  thumbs,
+  type PaintedPet,
   type CutPet,
   type PetId,
 } from './options';
 import { markingInk } from './PetLayers';
+import { bags, pieceFor } from './pieces';
 import type { Option } from './OptionRow';
 
 type Size = { readonly w: number; readonly h: number };
@@ -61,36 +61,45 @@ export function colorOption(label: string, color: string): Option {
   };
 }
 
-/** A painting from the builder's thumbnail sheet, centred and filling the cell. */
-export function thumbOption(label: string, cell: string): Option {
-  return { label, render: (size) => <Thumb cell={cell} size={size} /> };
+/**
+ * A painted companion cut out along its own outline, the whole animal fitted
+ * into the cell, so it sits on the parchment instead of in a painted square.
+ */
+export function paintedPetOption(label: string, pet: PaintedPet): Option {
+  const art =
+    pet === 'moth' ? { w: moth.w, h: moth.h, layers: [moth.wings[0], moth.body] } : cutOut(pet);
+  return {
+    label,
+    render: ({ w, h }) => {
+      const s = Math.min(w / art.w, h / art.h) * 0.92;
+      return (
+        <View style={styles.middle}>
+          <View style={{ width: art.w * s, height: art.h * s }}>
+            {art.layers.map((layer, i) => (
+              <Image key={i} source={layer} style={StyleSheet.absoluteFill} accessible={false} />
+            ))}
+          </View>
+        </View>
+      );
+    },
+  };
 }
 
-function Thumb({ cell, size }: { readonly cell: string; readonly size: Size }) {
-  const index = thumbs.items.indexOf(cell);
-  const s = Math.max(size.w / thumbs.w, size.h / thumbs.h);
-  return (
-    <Crop
-      source={thumbSheet}
-      sheet={[thumbs.w * s, thumbs.h * thumbs.items.length * s]}
-      from={[(thumbs.w * s - size.w) / 2, index * thumbs.h * s + (thumbs.h * s - size.h) / 2]}
-      at={[0, 0]}
-      size={[size.w, size.h]}
-    />
-  );
+function cutOut(pet: Exclude<PaintedPet, 'moth'>) {
+  const art = paintedPets[pet];
+  return { w: art.w, h: art.h, layers: [art.body, art.head] };
 }
 
 /** A pattern swatch in the garment's colour, the pattern drawn as it will be on the clothes. */
 export function patternOption(label: string, color: string): Option {
-  const base = color || '#C9B79A';
   return {
     label,
     render: ({ w, h }) => {
       const s = Math.max(w, h) / patternTiles.size;
-      const tile = patternTile[label] ?? 0;
+      const tile = patternTile(label);
       return (
-        <View style={{ width: w, height: h, backgroundColor: base }}>
-          {tile === 0 ? null : (
+        <View style={{ width: w, height: h, backgroundColor: color }}>
+          {tile <= 0 ? null : (
             <Crop
               source={patternSheet}
               sheet={[patternTiles.size * s, patternTiles.size * patternTiles.count * s]}
@@ -106,55 +115,70 @@ export function patternOption(label: string, color: string): Option {
   };
 }
 
-/** A hairstyle still to be painted: a sketched face with the hair in the picked colour. */
-export function sketchOption(label: string, sketch: number, hairColor: string): Option {
+/** An accessory on its own, fitted into the cell with a little room around it. Hair magic is shown on the kid. */
+export function accessoryOption(accessory: Accessory, kid: Kid): Option {
   return {
-    label,
-    render: ({ w, h }) => {
-      const s = Math.max(w / hairSketchFrames.w, h / hairSketchFrames.h);
-      const sheet = [
-        hairSketchFrames.w * s,
-        hairSketchFrames.h * hairSketchFrames.count * s,
-      ] as const;
-      const from = [
-        (hairSketchFrames.w * s - w) / 2,
-        sketch * hairSketchFrames.h * s + (hairSketchFrames.h * s - h) / 2,
-      ] as const;
-      const part = (source: number, tint?: string) => (
-        <Crop source={source} sheet={sheet} from={from} at={[0, 0]} size={[w, h]} tint={tint} />
-      );
-      return (
-        <View style={{ width: w, height: h }}>
-          {part(hairFaceSheet)}
-          {part(hairShapeSheet, hairColor)}
-          {part(hairLineSheet)}
-        </View>
-      );
-    },
+    label: accessory.name,
+    render: (size) => <AccessoryPicture accessory={accessory} kid={kid} size={size} />,
   };
 }
 
-/** A drawn accessory, fitted into the cell with a little room around it. */
-export function drawnAccessoryOption(label: string, frame: number): Option {
-  return {
-    label,
-    render: ({ w, h }) => {
-      const s = Math.min((w * 0.84) / drawnAccessoryFrames.w, (h * 0.84) / drawnAccessoryFrames.h);
-      const fw = drawnAccessoryFrames.w * s;
-      const fh = drawnAccessoryFrames.h * s;
-      return (
-        <View style={{ width: w, height: h }}>
-          <Crop
-            source={drawnAccessorySheet}
-            sheet={[fw, fh * drawnAccessoryFrames.count]}
-            from={[0, frame * fh]}
-            at={[(w - fw) / 2, (h - fh) / 2]}
-            size={[fw, fh]}
+function AccessoryPicture({
+  accessory: { sheet, frame, back, apart },
+  kid,
+  size: { w, h },
+}: {
+  readonly accessory: Accessory;
+  readonly kid: Kid;
+  readonly size: Size;
+}) {
+  if (sheet === 'worn') {
+    const { frame: box, names, inked } = fitted.worn;
+    const i = names.indexOf(frame);
+    const [left, top, across, down] = inked[i]!;
+    const s = Math.min((w * 0.82) / across, (h * 0.8) / down);
+    return (
+      <View style={{ width: w, height: h }}>
+        <Crop
+          source={wornSheet}
+          sheet={[box[2] * s, box[3] * names.length * s]}
+          from={[(left - box[0]) * s, (i * box[3] + top - box[1]) * s]}
+          at={[(w - across * s) / 2, (h - down * s) / 2]}
+          size={[across * s, down * s]}
+        />
+      </View>
+    );
+  }
+  const parts =
+    sheet === 'held'
+      ? [bags[frame]]
+      : [back === undefined || apart ? undefined : pieceFor(back, kid), pieceFor(frame, kid)];
+  const shown = parts.flatMap((part) => part ?? []);
+  const left = Math.min(...shown.map(({ box }) => box[0]));
+  const top = Math.min(...shown.map(({ box }) => box[1]));
+  const across = Math.max(...shown.map(({ box }) => box[0] + box[2])) - left;
+  const down = Math.max(...shown.map(({ box }) => box[1] + box[3])) - top;
+  const s = Math.min((w * 0.82) / across, (h * 0.8) / down);
+  return (
+    <View style={styles.middle}>
+      <View style={{ width: across * s, height: down * s }}>
+        {shown.map(({ source, box }) => (
+          <Image
+            key={source}
+            source={source}
+            style={{
+              position: 'absolute',
+              left: (box[0] - left) * s,
+              top: (box[1] - top) * s,
+              width: box[2] * s,
+              height: box[3] * s,
+            }}
+            accessible={false}
           />
-        </View>
-      );
-    },
-  };
+        ))}
+      </View>
+    </View>
+  );
 }
 
 /** A drawn friend's face, filling the cell. */
@@ -220,24 +244,45 @@ export function wordOption(label: string): Option {
   };
 }
 
-/** Nothing worn or no markings: an empty cell with a soft cross. */
+/** Nothing worn or no markings: the "not this" ring, with its word under it. */
 export function noneOption(label = 'None'): Option {
   return {
     label,
-    render: ({ w, h }) => (
-      <View style={{ width: w, height: h, alignItems: 'center', justifyContent: 'center' }}>
-        <View
-          style={{
-            width: h * 0.5,
-            height: h * 0.5,
-            borderRadius: h,
-            borderWidth: 2.5,
-            borderColor: storybook.accent,
-            opacity: 0.55,
-          }}
-        />
-      </View>
-    ),
+    render: ({ w, h }) => {
+      const ring = h * 0.42;
+      return (
+        <View style={{ width: w, height: h, alignItems: 'center', justifyContent: 'center' }}>
+          <View
+            style={{
+              width: ring,
+              height: ring,
+              borderRadius: ring,
+              borderWidth: 3.5,
+              borderColor: storybook.ink,
+              alignItems: 'center',
+              justifyContent: 'center',
+            }}
+          >
+            <View
+              style={{
+                width: ring - 5,
+                height: 3.5,
+                backgroundColor: storybook.ink,
+                transform: [{ rotate: '-45deg' }],
+              }}
+            />
+          </View>
+          {h > 60 ? (
+            <Text
+              role="label"
+              style={{ color: storybook.ink, fontSize: 15, fontWeight: '700', marginTop: 5 }}
+            >
+              {label}
+            </Text>
+          ) : null}
+        </View>
+      );
+    },
   };
 }
 
@@ -288,3 +333,6 @@ export function markingOption(label: string, pet: PetId, marking: number, fur: s
     ),
   };
 }
+const styles = StyleSheet.create({
+  middle: { flex: 1, alignItems: 'center', justifyContent: 'center' },
+});

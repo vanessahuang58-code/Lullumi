@@ -1,10 +1,13 @@
-import { describe, expect, it, jest } from '@jest/globals';
-import { fireEvent, render, screen, within } from '@testing-library/react';
+import { DataProvider } from '@data-client/react';
+import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 
 import { shelfList, shelfNames, shelfOf, stories } from '@/stories/catalog';
+import { storyCount } from '@/stories/ShelfRow';
+import { forget, save } from '@/storage/device';
 import { ThemeRoot } from '@/theme/ThemeRoot';
 
-import { Library, storyCount } from './Library';
+import { Library } from './Library';
 
 const mockParams: { mood?: string } = {};
 const mockSetParams = jest.fn();
@@ -20,13 +23,18 @@ jest.mock('expo-router', () => ({
 function renderLibrary(mood?: string) {
   mockParams.mood = mood;
   render(
-    <ThemeRoot>
-      <Library />
-    </ThemeRoot>,
+    <DataProvider>
+      <ThemeRoot>
+        <Library />
+      </ThemeRoot>
+    </DataProvider>,
   );
 }
 
 describe('Library', () => {
+  // Auto would follow the clock, and at night the shelf opens on bedtime stories.
+  beforeEach(() => save('mode-settings', { choice: 'day' }));
+
   it('shows every story on the shelf', () => {
     renderLibrary();
     expect(screen.getAllByRole('img', { name: /^Cover of / })).toHaveLength(stories.length);
@@ -87,11 +95,61 @@ describe('Library', () => {
     },
   );
 
+  describe('with stories this family made', () => {
+    const shared = { blurb: '{name} finds a friend.', scenes: ['one', 'two'] };
+    const made = (id: string, title: string, mood: string) => {
+      save(`made-story:${id}`, { id, kind: 'silly', story: { ...shared, id, title, mood } });
+      return id;
+    };
+    afterEach(() => forget('made-stories'));
+
+    it('puts them on their own row, each opening its book', async () => {
+      const ids = [
+        made('b', 'The Moon Pancake', 'bedtime'),
+        made('a', 'The Sock Parade', 'daytime'),
+      ];
+      // One whose book is gone is left out.
+      save('made-stories', [...ids, 'gone']);
+      renderLibrary();
+      const row = await screen.findByLabelText('✨ Stories You Made, 2 stories');
+      const links = within(row).getAllByRole('link');
+      expect(links.map((link) => link.getAttribute('aria-label'))).toEqual([
+        'Open The Moon Pancake',
+        'Open The Sock Parade',
+      ]);
+      expect(links[0]!.getAttribute('href')).toBe('/make?story=b');
+    });
+
+    it('shows only those of the chosen kind', async () => {
+      save('made-stories', [made('a', 'The Sock Parade', 'daytime'), made('b', 'Moon', 'bedtime')]);
+      renderLibrary('bedtime');
+      expect(await screen.findByLabelText('✨ Stories You Made, 1 story')).toBeTruthy();
+      expect(screen.queryByText('The Sock Parade')).toBeNull();
+    });
+  });
+
   it('puts the chosen kind in the address', () => {
     renderLibrary();
     fireEvent.click(screen.getByRole('radio', { name: /Daytime/ }));
     expect(mockSetParams).toHaveBeenLastCalledWith({ mood: 'daytime' });
     fireEvent.click(screen.getByRole('radio', { name: /All/ }));
     expect(mockSetParams).toHaveBeenLastCalledWith({ mood: undefined });
+  });
+
+  it('opens on the bedtime shelf in Night mode', async () => {
+    save('mode-settings', { choice: 'night' });
+    mockParams.mood = undefined;
+    render(
+      <DataProvider>
+        <ThemeRoot>
+          <Library />
+        </ThemeRoot>
+      </DataProvider>,
+    );
+    await waitFor(() =>
+      expect(screen.getByRole('radio', { name: /Bedtime/ }).getAttribute('aria-checked')).toBe(
+        'true',
+      ),
+    );
   });
 });

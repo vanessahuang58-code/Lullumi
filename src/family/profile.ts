@@ -1,8 +1,9 @@
 import { Endpoint, Entity } from '@data-client/endpoint';
 
 import { loadSaved, save } from '@/storage/device';
-import { ageGroups } from '@/stories/starter/reading';
-import type { AgeGroup } from '@/stories/starter/types';
+import { schoolGrades, type SchoolGrade } from '@/words/grades';
+
+import { promiseVersion } from './promise';
 
 /** What a family can want from Lullumi; they pick as many as fit. */
 export const goals = {
@@ -45,37 +46,42 @@ export function ageOn(today: Date, month: number, year: number): number {
   return today.getMonth() + 1 < month ? age - 1 : age;
 }
 
-/** The oldest age in each story age group. */
-const oldestIn: Readonly<Record<AgeGroup, number>> = { '2-3': 3, '4-5': 5, '6-7': 7, '8-9': 9 };
-
-/** The story age group for a child's age. */
-export function ageGroupFor(age: number): AgeGroup {
-  // `ageGroups` runs youngest first, so the first group old enough is the child's.
-  return ageGroups.find((g) => age <= oldestIn[g]) ?? ageGroups.at(-1)!;
-}
-
-/** The story age group for a child, from their birth month and year. */
-export function ageGroupOn(
+/**
+ * The school grade a child is likely in today, from their birth month and
+ * year: a child who is 5 when the school year starts in September is in
+ * kindergarten. Setup offers it as a starting pick; the grown-up can change it.
+ */
+export function likelyGrade(
   today: Date,
   child: Pick<FamilyValues, 'birthMonth' | 'birthYear'>,
-): AgeGroup {
-  return ageGroupFor(ageOn(today, child.birthMonth, child.birthYear));
+): SchoolGrade {
+  // From August on, the coming school year counts.
+  const schoolYear = today.getMonth() >= 7 ? today.getFullYear() : today.getFullYear() - 1;
+  const age = ageOn(new Date(schoolYear, 8, 1), child.birthMonth, child.birthYear);
+  const grade = schoolGrades.indexOf('K') + (age - 5);
+  return schoolGrades[Math.min(Math.max(grade, 0), schoolGrades.length - 1)]!;
 }
 
 /**
- * What the grown-up tells Lullumi the first time: the child's first name,
- * birth month and year (never the day, to keep less about them), and what the
- * family wants from the app. Asked once; kept on this device only. The
- * reader keeps its own copy of the name and age group, which a grown-up can
- * change later in the book settings.
+ * What the grown-up tells Lullumi the first time: the child's birth month and
+ * year (never the day, to keep less about them) and what the family wants
+ * from the app. Asked once; kept on this device only. The child's name and
+ * school grade live in the reader settings, which every book and the
+ * grown-ups area share.
  */
 export class FamilyProfile extends Entity {
   readonly id = 'family';
-  readonly name: string = '';
   /** 1 to 12. */
   readonly birthMonth: number = 0;
   readonly birthYear: number = 0;
   readonly goals: readonly Goal[] = [];
+  /**
+   * When the grown-up said they are the child's parent or guardian and agreed
+   * to the privacy promise (an ISO time), and which version; '' until then.
+   * Kids'-privacy law (COPPA) asks us to keep this record.
+   */
+  readonly consentedAt: string = '';
+  readonly consentVersion: string = '';
   /** True once the grown-up finishes setup. */
   readonly done: boolean = false;
 
@@ -84,18 +90,52 @@ export class FamilyProfile extends Entity {
   static override process(input: Partial<FamilyProfile>): Partial<FamilyProfile> {
     const month =
       Number.isInteger(input.birthMonth) && input.birthMonth! >= 1 && input.birthMonth! <= 12;
+    const consented =
+      typeof input.consentedAt === 'string' &&
+      typeof input.consentVersion === 'string' &&
+      input.consentVersion !== '' &&
+      !Number.isNaN(Date.parse(input.consentedAt));
     return {
       id: 'family',
-      name: typeof input.name === 'string' ? input.name : '',
       birthMonth: month ? input.birthMonth : 0,
       birthYear: Number.isInteger(input.birthYear) ? input.birthYear : 0,
       goals: Array.isArray(input.goals) ? input.goals.filter((g) => Object.hasOwn(goals, g)) : [],
+      // A consent needs a real time and a version; without both, drop it so setup asks again.
+      ...(consented
+        ? { consentedAt: input.consentedAt, consentVersion: input.consentVersion }
+        : { consentedAt: '', consentVersion: '' }),
       done: input.done === true,
     };
   }
 }
 
-export type FamilyValues = Pick<FamilyProfile, 'name' | 'birthMonth' | 'birthYear' | 'goals'>;
+export type FamilyValues = Pick<
+  FamilyProfile,
+  'birthMonth' | 'birthYear' | 'goals' | 'consentedAt' | 'consentVersion'
+>;
+
+/** Whether the grown-up has agreed to the current privacy promise. */
+export function agreedToPromise(family: Pick<FamilyValues, 'consentVersion'>): boolean {
+  return family.consentVersion === promiseVersion;
+}
+
+/**
+ * The family's answers once the grown-up agrees to the current promise. An
+ * OK already given to this version keeps its first time, so the record says
+ * when the parent first agreed.
+ */
+export function withConsent<T extends FamilyValues>(family: T, now: Date): T {
+  if (agreedToPromise(family) && family.consentedAt !== '') return family;
+  return { ...family, consentedAt: now.toISOString(), consentVersion: promiseVersion };
+}
+
+/**
+ * Whether the welcome steps still need the grown-up: setup was never
+ * finished, or they haven't agreed to the current version of the promise.
+ */
+export function needsSetup(family: Pick<FamilyProfile, 'done' | 'consentVersion'>): boolean {
+  return !family.done || !agreedToPromise(family);
+}
 
 const profileName = 'family';
 
@@ -106,7 +146,7 @@ export const getFamilyProfile = new Endpoint(
 
 export const saveFamilyProfile = new Endpoint(
   async (values: FamilyValues) => {
-    const profile = { ...values, name: values.name.trim(), done: true };
+    const profile = { ...values, done: true };
     save(profileName, profile);
     return { id: 'family', ...profile };
   },

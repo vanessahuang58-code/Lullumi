@@ -1,0 +1,222 @@
+import {
+  a11yState,
+  Button,
+  Card,
+  Heading,
+  Inline,
+  Input,
+  Spinner,
+  Stack,
+  Text,
+} from '@reactive/silk-native';
+import { Link } from 'expo-router';
+import { useId } from 'react';
+import { StyleSheet, View } from 'react-native';
+
+import { AccountPerks } from '@/account/AccountPerks';
+import { accounts } from '@/account/accounts';
+import { SignUpButton } from '@/account/SignUpButton';
+import { tellAGrownUp, TuckedAway } from '@/safety/KindNotes';
+import { brand } from '@/theme/palette';
+import { LibraryButton } from '@/ui/LibraryButton';
+import { NoticeCard } from '@/ui/Notice';
+import { ReadToMe } from '@/ui/ReadToMe';
+
+import { storyKindInfo, storyKinds } from './types';
+import type { StoryStarter, StoryStop } from './useStoryStarter';
+
+const ideaQuestion = 'What should the story be about?';
+const kindQuestion = 'What kind of story?';
+/** The question, then each kind to pick, for children who can't read the cards. */
+const kindsAloud = [
+  kindQuestion,
+  ...storyKinds.map((kind) => `${storyKindInfo[kind].label}: ${storyKindInfo[kind].feel}`),
+].join(' ');
+
+/** The box for the story's idea. Without a starter it rests, while the page gets ready. */
+export function IdeaBox({
+  starter,
+  spoken = false,
+}: {
+  readonly starter?: StoryStarter;
+  /** Has a speaker that reads the question, for children who can't. */
+  readonly spoken?: boolean;
+}) {
+  // Its own on each screen: the home page stays behind the story maker's.
+  const label = useId();
+  return (
+    <Stack gap="2">
+      <Inline gap="3" align="center" wrap="nowrap">
+        {spoken ? <ReadToMe size="small" text={ideaQuestion} /> : null}
+        <Text role="label" nativeID={label} style={styles.shrink}>
+          {ideaQuestion}
+        </Text>
+      </Inline>
+      <Input
+        size="lg"
+        value={starter?.idea ?? ''}
+        onChangeText={starter?.changeIdea}
+        disabled={!starter}
+        placeholder="A dragon named Sparkle who loves pancakes…"
+        accessibilityLabelledBy={label}
+        autoComplete="off"
+        maxLength={200}
+        multiline
+      />
+      {starter?.tuckedAway ? <TuckedAway /> : null}
+    </Stack>
+  );
+}
+
+/** The kinds of story to pick from; picking the same one again lets it go. */
+export function KindPicker({
+  starter: { kind, pickKind },
+  spoken = false,
+}: {
+  /** Has a speaker that reads the question and the kinds, for children who can't. */
+  readonly spoken?: boolean;
+  readonly starter: Pick<StoryStarter, 'kind' | 'pickKind'>;
+}) {
+  return (
+    <Stack gap="2">
+      <Inline gap="3" align="center" wrap="nowrap">
+        {spoken ? (
+          <ReadToMe size="small" text={kindsAloud} label={`Read it to me: ${kindQuestion}`} />
+        ) : null}
+        <Text role="label" style={styles.shrink}>
+          {kindQuestion}
+        </Text>
+      </Inline>
+      <View style={styles.kinds} accessibilityRole="radiogroup" accessibilityLabel="Kind of story">
+        {storyKinds.map((k) => {
+          const selected = k === kind;
+          return (
+            <Card
+              key={k}
+              interactive="true"
+              padding="3"
+              radius="lg"
+              style={[styles.kind, selected && styles.selected]}
+              accessibilityRole="radio"
+              {...a11yState({ checked: selected })}
+              onPress={() => pickKind(selected ? undefined : k)}
+            >
+              <Inline gap="3" align="center" wrap="nowrap">
+                <Text role="body" style={styles.icon}>
+                  {storyKindInfo[k].icon}
+                </Text>
+                <Stack gap="1" style={styles.shrink}>
+                  <Heading level="2" size="sm">
+                    {storyKindInfo[k].label}
+                  </Heading>
+                  <Text role="bodySm" tone="secondary">
+                    {storyKindInfo[k].feel}
+                  </Text>
+                </Stack>
+              </Inline>
+            </Card>
+          );
+        })}
+      </View>
+    </Stack>
+  );
+}
+
+/** Makes the story, with how many are left beside it and what to do when it fails. */
+export function MakeRow({ starter }: { readonly starter?: StoryStarter }) {
+  const making = starter?.making ?? false;
+  return (
+    <>
+      <Inline gap="3" align="center" wrap="wrap">
+        <Button tone="accent" size="lg" disabled={!starter || making} onPress={starter?.make}>
+          {making ? '🪄 Mixing…' : '🪄 Make my story'}
+        </Button>
+        {making ? <Spinner size="sm" /> : starter ? <StoriesLeft starter={starter} /> : null}
+      </Inline>
+      {starter?.failed ? (
+        <Text role="body" tone="secondary" testID="make-failed">
+          🦊 Lumi dropped the story pages. Tap Make my story to try again.
+        </Text>
+      ) : null}
+    </>
+  );
+}
+
+function StoriesLeft({ starter: { free, left } }: { readonly starter: StoryStarter }) {
+  if (!free && !Number.isFinite(left)) return null;
+  return (
+    <Text role="bodySm" tone="secondary" testID="stories-left">
+      {free
+        ? 'Your first story is free'
+        : `${left} new ${left === 1 ? 'story' : 'stories'} left today`}
+    </Text>
+  );
+}
+
+/** Says why no story can be started now, and what to do instead. */
+export function StoryStopCard({
+  stop,
+  starter,
+  level,
+}: {
+  readonly stop: StoryStop;
+  readonly starter: StoryStarter;
+  readonly level: '1' | '2';
+}) {
+  switch (stop) {
+    case 'worry':
+      return (
+        <NoticeCard spoken level={level} heading="💛 Lumi is listening" text={tellAGrownUp}>
+          <Inline gap="3" justify="center" wrap="wrap" testID="worry">
+            <Button tone="accent" size="lg" onPress={starter.makeCozy}>
+              🌙 Make a cozy story
+            </Button>
+            <Button tone="accent" variant="soft" size="lg" onPress={starter.startOver}>
+              ✏️ New idea
+            </Button>
+          </Inline>
+        </NoticeCard>
+      );
+    case 'sign-up':
+      return (
+        <NoticeCard
+          spoken
+          level={level}
+          heading="✨ Want another story?"
+          text="Ask your grown-up to sign up, and Lumi can make you more. Your first story is saved in your library to read again."
+        >
+          <AccountPerks />
+          <Inline gap="3" justify="center" wrap="wrap" testID="sign-up-for-more">
+            {accounts.signUpPage && <SignUpButton href={accounts.signUpPage} />}
+            <LibraryButton soft />
+          </Inline>
+        </NoticeCard>
+      );
+    case 'all-made':
+      return (
+        <NoticeCard
+          spoken
+          level={level}
+          heading="🌙 That’s all the new stories for today"
+          text="Lumi will be ready to make more tomorrow. You can read your stories again as many times as you like!"
+        >
+          <Inline gap="3" justify="center" wrap="wrap" testID="all-made">
+            <LibraryButton />
+            <Link href="/grown-ups" asChild>
+              <Button variant="ghost" tone="neutral" size="lg">
+                🔒 For grown-ups
+              </Button>
+            </Link>
+          </Inline>
+        </NoticeCard>
+      );
+  }
+}
+
+const styles = StyleSheet.create({
+  kinds: { flexDirection: 'row', flexWrap: 'wrap', gap: 12 },
+  kind: { flexGrow: 1, flexShrink: 1, flexBasis: 260 },
+  selected: { borderWidth: 2, borderColor: brand.violet },
+  icon: { fontSize: 32, lineHeight: 40 },
+  shrink: { flexShrink: 1 },
+});

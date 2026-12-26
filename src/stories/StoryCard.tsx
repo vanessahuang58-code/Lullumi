@@ -1,24 +1,29 @@
 import { Badge, Inline, Pressable, Stack, Text } from '@reactive/silk-native';
-import { Image } from 'expo-image';
-import { Link } from 'expo-router';
+import { Image } from '@/ui/Image';
+import { Link, type Href } from 'expo-router';
 import { StyleSheet } from 'react-native';
 
 import { moodLabel, type Story } from './catalog';
 
 /**
  * A book on the shelf: its cover, title, what happens and what kind of story
- * it is. A tap opens it. Its parent sets the width; the cover fills it.
+ * it is. A tap opens it, at `href` when it isn't one of the library's books. Its parent sets the width; the cover fills it.
  */
-export function StoryCard({ story }: { readonly story: Story }) {
+export function StoryCard({
+  story,
+  href = { pathname: '/read', params: { book: story.id } },
+}: {
+  readonly story: Story;
+  readonly href?: Href;
+}) {
   return (
-    <Link href={{ pathname: '/read', params: { book: story.id } }} asChild>
+    <Link href={href} asChild>
       <Pressable accessibilityRole="link" accessibilityLabel={`Open ${story.title}`}>
         <Stack gap="2">
           <Image
             source={story.cover}
             style={styles.cover}
             accessibilityLabel={`Cover of ${story.title}`}
-            accessibilityRole="image"
           />
           <Text role="label" numberOfLines={2}>
             {story.title}

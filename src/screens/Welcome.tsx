@@ -14,33 +14,49 @@ import { Stack as Screen, useRouter } from 'expo-router';
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
+import { AccountForm, type AccountMode } from '@/account/AccountForm';
+import { startWithoutAccount } from '@/account/RequireAccount';
+import { accountsReady, getAccount } from '@/account/session';
 import { PaintedFriend } from '@/avatar/PaintedFriend';
+import { useGrownUpQuestion } from '@/family/useGrownUpQuestion';
+import { ParentOk, PromiseList } from '@/family/PromiseList';
 import {
-  ageGroupOn,
+  agreedToPromise,
   birthYears,
+  likelyGrade,
   getFamilyProfile,
   goalList,
   goals,
   months,
   saveFamilyProfile,
+  withConsent,
   type FamilyValues,
   type Goal,
 } from '@/family/profile';
-import { getReaderSettings, nameMaxLength, saveReaderSettings } from '@/reader/settings';
+import {
+  getReaderSettings,
+  nameMaxLength,
+  saveReaderSettings,
+  type ChildSettings,
+} from '@/reader/settings';
+import { stretchFor } from '@/stories/starter/reading';
 import { brand } from '@/theme/palette';
 import { Page } from '@/ui/Page';
 import { ChoiceChips } from '@/ui/ChoiceChips';
 import { Loaded } from '@/ui/Loaded';
 import { saveFailedMessage, useSubmit } from '@/ui/useSubmit';
+import { schoolGradeLabels, schoolGrades, type SchoolGrade } from '@/words/grades';
 
-type Step = 'who' | 'kid' | 'check' | 'child' | 'goals' | 'handover';
+type Step = 'who' | 'kid' | 'check' | 'promise' | 'account' | 'child' | 'goals' | 'handover';
 
 /** The grown-up's steps, for the "step 2 of 3" line. */
-const grownUpSteps: readonly Step[] = ['check', 'child', 'goals'];
+const allGrownUpSteps: readonly Step[] = ['check', 'promise', 'account', 'child', 'goals'];
 
 /**
  * First-time setup, about a minute: who is holding the device, a quick
- * grown-up check, the child's first name and birth month, what the family
+ * grown-up check, the parent's OK to our privacy promise, a free parent
+ * account (once accounts are open, unless already signed in), the child's first name,
+ * birth month and school grade, what the family
  * wants from Lullumi, then the device goes to the child to make their
  * character.
  */
@@ -60,25 +76,33 @@ function Setup() {
   const ctrl = useController();
   const router = useRouter();
   const [step, setStep] = useState<Step>('who');
+  const account = useSuspense(getAccount);
+  // Asked once accounts are open; a parent who signs in here or elsewhere skips it.
+  const canMakeCharacter = !accountsReady || account.signedIn;
+  const [needsAccount] = useState(accountsReady && !account.signedIn);
+  const grownUpSteps = needsAccount
+    ? allGrownUpSteps
+    : allGrownUpSteps.filter((s) => s !== 'account');
   const [family, setFamily] = useState<FamilyValues>({
-    name: saved.name,
     birthMonth: saved.birthMonth,
     birthYear: saved.birthYear,
     goals: saved.goals,
+    consentedAt: saved.consentedAt,
+    consentVersion: saved.consentVersion,
   });
-
+  // Every book, the story maker and the grown-ups area read the name and grade from here.
   const reader = useSuspense(getReaderSettings);
-  const name = family.name.trim();
+  const [child, setChild] = useState<ChildSettings>({
+    name: reader.name,
+    grade: reader.grade,
+    words: reader.words,
+  });
+  const name = child.name.trim();
 
   const [finish, saving, failed] = useSubmit(async () => {
     await Promise.all([
       ctrl.fetch(saveFamilyProfile, family),
-      // The books call the child by name and pitch the words to their age.
-      ctrl.fetch(saveReaderSettings, {
-        name,
-        age: ageGroupOn(new Date(), family),
-        level: reader.level,
-      }),
+      ctrl.fetch(saveReaderSettings, { ...child, name }),
     ]);
     setStep('handover');
   });
@@ -97,10 +121,33 @@ function Setup() {
         ) : null}
         {step === 'kid' ? <GetAGrownUp onHere={() => setStep('check')} /> : null}
         {step === 'check' ? (
-          <GrownUpCheck onPassed={() => setStep('child')} onBack={() => setStep('who')} />
+          <GrownUpCheck onPassed={() => setStep('promise')} onBack={() => setStep('who')} />
+        ) : null}
+        {step === 'promise' ? (
+          <OurPromise
+            agreed={agreedToPromise(family)}
+            onBack={() => setStep('check')}
+            onAgree={() => {
+              setFamily(withConsent(family, new Date()));
+              setStep(needsAccount ? 'account' : 'child');
+            }}
+          />
+        ) : null}
+        {step === 'account' ? (
+          <GrownUpAccount
+            consentedAt={family.consentedAt}
+            onBack={() => setStep('promise')}
+            onDone={() => setStep('child')}
+          />
         ) : null}
         {step === 'child' ? (
-          <AboutChild family={family} onChange={setFamily} onNext={() => setStep('goals')} />
+          <AboutChild
+            family={family}
+            child={child}
+            onFamily={setFamily}
+            onChild={setChild}
+            onNext={() => setStep('goals')}
+          />
         ) : null}
         {step === 'goals' ? (
           <Goals
@@ -116,7 +163,12 @@ function Setup() {
         {step === 'handover' ? (
           <Handover
             name={name}
-            onGo={() => router.replace({ pathname: '/avatar', params: { first: '1' } })}
+            canMakeCharacter={canMakeCharacter}
+            onGo={() =>
+              canMakeCharacter
+                ? router.replace({ pathname: '/avatar', params: { first: '1' } })
+                : router.replace(startWithoutAccount as never)
+            }
           />
         ) : null}
       </Stack>
@@ -195,11 +247,6 @@ function GetAGrownUp({ onHere }: { readonly onHere: () => void }) {
   );
 }
 
-/** Two numbers that add up to something a 2-to-8-year-old can't easily work out. */
-function newSum(): readonly [number, number] {
-  return [11 + Math.floor(Math.random() * 9), 6 + Math.floor(Math.random() * 4)];
-}
-
 function GrownUpCheck({
   onPassed,
   onBack,
@@ -207,16 +254,7 @@ function GrownUpCheck({
   readonly onPassed: () => void;
   readonly onBack: () => void;
 }) {
-  const [sum, setSum] = useState(newSum);
-  const [answer, setAnswer] = useState('');
-  const [wrong, setWrong] = useState(false);
-  function check() {
-    if (answer.trim() === '') return;
-    if (Number(answer.trim()) === sum[0] + sum[1]) return onPassed();
-    setWrong(true);
-    setAnswer('');
-    setSum(newSum());
-  }
+  const { question, answer, setAnswer, wrong, check } = useGrownUpQuestion(onPassed);
   return (
     <Stack gap="4" align="center">
       <Heading level="1" size="lg" style={styles.center}>
@@ -226,7 +264,7 @@ function GrownUpCheck({
         So little hands don’t change the settings.
       </Text>
       <Text role="label" nativeID="sum" style={styles.sum}>
-        What is {sum[0]} + {sum[1]}?
+        What is {question}?
       </Text>
       <View style={styles.narrowField}>
         <Input
@@ -258,18 +296,124 @@ function GrownUpCheck({
   );
 }
 
+/**
+ * The parent's notice and OK, which kids'-privacy law (COPPA) asks for
+ * before a child's details are kept. Draft wording: a lawyer reviews it
+ * before launch.
+ */
+function OurPromise({
+  agreed,
+  onBack,
+  onAgree,
+}: {
+  readonly agreed: boolean;
+  readonly onBack: () => void;
+  readonly onAgree: () => void;
+}) {
+  const [ticked, setTicked] = useState(agreed);
+  return (
+    <Stack gap="5">
+      <Lumi size={120} />
+      <Stack gap="2">
+        <Heading level="1" size="lg" style={styles.center}>
+          Our promise to your family
+        </Heading>
+        <Text role="body" tone="secondary" style={styles.center}>
+          Before we ask about your child, here’s what we keep and why. Tap any line for more.
+        </Text>
+      </Stack>
+      <PromiseList />
+      <ParentOk checked={ticked} onChange={setTicked} />
+      <Inline gap="3" justify="between" wrap="wrap">
+        <Button variant="soft" tone="neutral" size="lg" onPress={onBack}>
+          Back
+        </Button>
+        <Button tone="accent" size="lg" disabled={!ticked} onPress={onAgree}>
+          I agree
+        </Button>
+      </Inline>
+    </Stack>
+  );
+}
+
+/** A free parent account, so the family can make more stories and get updates later. */
+function GrownUpAccount({
+  consentedAt,
+  onBack,
+  onDone,
+}: {
+  readonly consentedAt: string;
+  readonly onBack: () => void;
+  readonly onDone: () => void;
+}) {
+  const [mode, setMode] = useState<AccountMode>('signup');
+  return (
+    <Stack gap="5">
+      <Stack gap="2">
+        <Heading level="1" size="lg">
+          {mode === 'signup' ? 'Create your free grown-up account' : 'Log in to your account'}
+        </Heading>
+        <Text role="body" tone="secondary">
+          {mode === 'signup'
+            ? 'It’s free, and it opens the full character builder and more stories. You can skip it and try a story first.'
+            : 'Use the email and password you signed up with.'}
+        </Text>
+      </Stack>
+      <AccountForm key={mode} mode={mode} consentedAt={consentedAt} onDone={onDone} />
+      <Inline gap="3" justify="between" align="center" wrap="wrap">
+        <Button variant="soft" tone="neutral" size="lg" onPress={onBack}>
+          Back
+        </Button>
+        <Button
+          variant="ghost"
+          tone="accent"
+          size="sm"
+          onPress={() => setMode(mode === 'signup' ? 'login' : 'signup')}
+        >
+          {mode === 'signup' ? 'I already have an account' : 'Create a new account'}
+        </Button>
+        <Button variant="ghost" tone="neutral" size="sm" onPress={onDone}>
+          Skip for now
+        </Button>
+      </Inline>
+    </Stack>
+  );
+}
+
 function AboutChild({
   family,
-  onChange,
+  child,
+  onFamily,
+  onChild,
   onNext,
 }: {
   readonly family: FamilyValues;
-  readonly onChange: (family: FamilyValues) => void;
+  readonly child: ChildSettings;
+  readonly onFamily: (family: FamilyValues) => void;
+  readonly onChild: (child: ChildSettings) => void;
   readonly onNext: () => void;
 }) {
   const years = birthYears(new Date());
-  const ready =
-    family.name.trim() !== '' && family.birthMonth > 0 && years.includes(family.birthYear);
+  const born = family.birthMonth > 0 && years.includes(family.birthYear);
+  const ready = child.name.trim() !== '' && born;
+
+  /** A new birthday also moves the grade to where a child that age likely is. */
+  function setBirthday(birthday: Pick<FamilyValues, 'birthMonth' | 'birthYear'>) {
+    const next = { ...family, ...birthday };
+    onFamily(next);
+    if (next.birthMonth > 0 && years.includes(next.birthYear)) {
+      setGrade(likelyGrade(new Date(), next));
+    }
+  }
+
+  function setGrade(grade: SchoolGrade) {
+    onChild({
+      ...child,
+      grade,
+      words: stretchFor(grade, child.words),
+    });
+  }
+
   return (
     <Stack gap="5">
       <Heading level="1" size="lg">
@@ -281,8 +425,8 @@ function AboutChild({
         </Text>
         <Input
           size="lg"
-          value={family.name}
-          onChangeText={(name) => onChange({ ...family, name })}
+          value={child.name}
+          onChangeText={(name) => onChild({ ...child, name })}
           placeholder="First name"
           accessibilityLabelledBy="child-name"
           autoComplete="off"
@@ -304,15 +448,39 @@ function AboutChild({
           label="Birth month"
           options={months.map((m, i) => ({ value: i + 1, text: m }))}
           value={family.birthMonth}
-          onChange={(birthMonth) => onChange({ ...family, birthMonth })}
+          onChange={(birthMonth) => setBirthday({ birthMonth, birthYear: family.birthYear })}
         />
         <ChoiceChips
           label="Birth year"
           options={years.map((y) => ({ value: y, text: String(y) }))}
           value={family.birthYear}
-          onChange={(birthYear) => onChange({ ...family, birthYear })}
+          onChange={(birthYear) => setBirthday({ birthMonth: family.birthMonth, birthYear })}
         />
       </Stack>
+      {born ? (
+        <Stack gap="2">
+          <Tooltip.Root>
+            <Tooltip.Trigger>
+              <Text role="label">School grade ⓘ</Text>
+            </Tooltip.Trigger>
+            <Tooltip.Content>
+              <Text role="bodySm">
+                Picked from the birthday; change it if that’s not right. Books use it to choose
+                words your child can read.
+              </Text>
+            </Tooltip.Content>
+          </Tooltip.Root>
+          <ChoiceChips
+            label="School grade"
+            options={schoolGrades.map((grade) => ({
+              value: grade,
+              text: schoolGradeLabels[grade],
+            }))}
+            value={child.grade}
+            onChange={setGrade}
+          />
+        </Stack>
+      ) : null}
       <Inline justify="end">
         <Button tone="accent" size="lg" disabled={!ready} onPress={onNext}>
           Next
@@ -401,7 +569,16 @@ function Goals({
   );
 }
 
-function Handover({ name, onGo }: { readonly name: string; readonly onGo: () => void }) {
+function Handover({
+  name,
+  canMakeCharacter,
+  onGo,
+}: {
+  readonly name: string;
+  /** The character builder is part of an account; without one, the child tries a story. */
+  readonly canMakeCharacter: boolean;
+  readonly onGo: () => void;
+}) {
   return (
     <Stack gap="5" align="center">
       <Lumi size={200} />
@@ -412,7 +589,7 @@ function Handover({ name, onGo }: { readonly name: string; readonly onGo: () => 
         Now pass it to {name}. ✨
       </Text>
       <Button tone="accent" size="lg" style={styles.middle} onPress={onGo}>
-        🌟 I’m {name}! Let’s make my character
+        🌟 I’m {name}! {canMakeCharacter ? 'Let’s make my character' : 'Let’s try a story'}
       </Button>
     </Stack>
   );

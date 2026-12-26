@@ -1,7 +1,8 @@
-import { Button, Heading, Inline, Stack, Text } from '@reactive/silk-native';
+import { a11yState, Button, Inline, Stack, Text } from '@reactive/silk-native';
 import { Link, Stack as Screen, useLocalSearchParams, useRouter } from 'expo-router';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { Suspense } from 'react';
 
+import { useTimeOfDay } from '@/modes/useMode';
 import {
   isMood,
   moodLabel,
@@ -12,9 +13,13 @@ import {
   stories,
   type Mood,
 } from '@/stories/catalog';
+import { MadeShelf } from '@/stories/MadeShelf';
+import { ShelfRow, storyCount } from '@/stories/ShelfRow';
 import { StoryCard } from '@/stories/StoryCard';
-import { ChoiceChips } from '@/ui/ChoiceChips';
-import { Page } from '@/ui/Page';
+import { Glass } from '@/ui/Glass';
+import { SkyPage } from '@/ui/Page';
+import { PageTitle } from '@/ui/PageTitle';
+import { tapSize } from '@/ui/tapSize';
 import { useHydrated } from '@/ui/useHydrated';
 
 type Shelf = Mood | 'all';
@@ -32,70 +37,81 @@ export function Library() {
   const router = useRouter();
   const params = useLocalSearchParams<{ mood?: string }>();
   const hydrated = useHydrated();
-  const shelf: Shelf = hydrated && isMood(params.mood) ? params.mood : 'all';
+  const { mode } = useTimeOfDay();
+  // At night the shelf opens on bedtime stories; any other shelf is a tap away.
+  const fallback: Shelf = mode === 'night' ? 'bedtime' : 'all';
+  const asked = params.mood === 'all' || isMood(params.mood) ? params.mood : undefined;
+  const shelf: Shelf = hydrated && asked ? asked : fallback;
   const shown = shelf === 'all' ? stories : stories.filter((s) => s.mood === shelf);
 
   return (
-    <Page>
+    <SkyPage>
       <Screen.Screen options={{ title: 'My story library' }} />
-      <Stack gap="5">
-        <Inline gap="2" align="center" wrap="nowrap">
-          <Link href="/" asChild>
-            <Button variant="ghost" tone="neutral" size="lg" accessibilityLabel="Back home">
-              ←
-            </Button>
-          </Link>
-          <Heading level="1" size="lg" style={styles.shrink}>
-            My story library
-          </Heading>
-        </Inline>
+      <Glass>
+        <Stack gap="5">
+          <PageTitle>My story library</PageTitle>
+          <Inline gap="2" wrap="wrap">
+            <Link href="/words" asChild>
+              <Button tone="accent" variant="soft" style={tapSize.least}>
+                ⭐ My word stars
+              </Button>
+            </Link>
+            <Link href="/arcade" asChild>
+              <Button tone="accent" variant="soft" style={tapSize.least}>
+                🕹️ Star Arcade
+              </Button>
+            </Link>
+          </Inline>
 
-        <ChoiceChips
-          label="Kind of story"
-          options={shelves.map(({ value, label }) => ({ value, text: label }))}
-          value={shelf}
-          onChange={(value) => router.setParams({ mood: value === 'all' ? undefined : value })}
-        />
+          <Inline
+            gap="2"
+            wrap="wrap"
+            accessibilityRole="radiogroup"
+            accessibilityLabel="Kind of story"
+          >
+            {shelves.map(({ value, label }) => {
+              const selected = value === shelf;
+              return (
+                <Button
+                  key={value}
+                  tone="accent"
+                  variant={selected ? 'solid' : 'soft'}
+                  size="sm"
+                  style={tapSize.least}
+                  accessibilityRole="radio"
+                  {...a11yState({ checked: selected })}
+                  onPress={() => router.setParams({ mood: value === fallback ? undefined : value })}
+                >
+                  {label}
+                </Button>
+              );
+            })}
+          </Inline>
 
-        <Text role="bodySm" tone="secondary">
-          {storyCount(shown.length)}
-        </Text>
+          {/* Saved stories are only known once the page is running. */}
+          {hydrated ? (
+            <Suspense fallback={null}>
+              <MadeShelf mood={shelf === 'all' ? undefined : shelf} />
+            </Suspense>
+          ) : null}
 
-        {shelfList.map((name) => {
-          const row = shown.filter((story) => shelfOf(story) === name);
-          if (row.length === 0) return null;
-          return (
-            <Stack key={name} gap="3">
-              <Heading level="2" size="sm">
-                {shelfNames[name]}
-              </Heading>
-              <ScrollView
-                horizontal
-                showsHorizontalScrollIndicator={false}
-                contentContainerStyle={styles.row}
-                accessibilityLabel={`${shelfNames[name]}, ${storyCount(row.length)}`}
-              >
+          <Text role="bodySm" tone="secondary">
+            {storyCount(shown.length)}
+          </Text>
+
+          {shelfList.map((name) => {
+            const row = shown.filter((story) => shelfOf(story) === name);
+            if (row.length === 0) return null;
+            return (
+              <ShelfRow key={name} name={shelfNames[name]} count={row.length}>
                 {row.map((story) => (
-                  <View key={story.id} style={styles.book}>
-                    <StoryCard story={story} />
-                  </View>
+                  <StoryCard key={story.id} story={story} />
                 ))}
-              </ScrollView>
-            </Stack>
-          );
-        })}
-      </Stack>
-    </Page>
+              </ShelfRow>
+            );
+          })}
+        </Stack>
+      </Glass>
+    </SkyPage>
   );
-}
-
-const styles = StyleSheet.create({
-  shrink: { flexShrink: 1 },
-  row: { gap: 16, paddingBottom: 4 },
-  book: { width: 150 },
-});
-
-/** "1 story" or "12 stories". */
-export function storyCount(count: number): string {
-  return count === 1 ? '1 story' : `${count} stories`;
 }

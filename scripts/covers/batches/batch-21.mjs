@@ -80,7 +80,7 @@ export default {
     subjects: [
       S('ringCake', 300, 470, 0.75),
       kid(105, 600, 0.55, { pose: 'hug', mouth: 'smile' }),
-      S('wolf', 490, 610, 0.45, { mouth: 'smile' }),
+      luna(490, 610, 0.45, { mouth: 'smile' }),
     ],
     props: ['notes'],
   },
