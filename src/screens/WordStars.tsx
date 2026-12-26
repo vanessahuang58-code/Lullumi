@@ -10,6 +10,7 @@ import { getStoriesWithWords } from '@/reading/wordStories';
 import { Glass } from '@/ui/Glass';
 import { SkyPage } from '@/ui/Page';
 import { PageTitle } from '@/ui/PageTitle';
+import { ReadToMe } from '@/ui/ReadToMe';
 import { useHydrated } from '@/ui/useHydrated';
 
 /** The child's word stars: every word saved from a story, and books to meet them again. */
@@ -37,6 +38,9 @@ export function WordStars() {
   );
 }
 
+const howStarsWork =
+  'Tap a word in a story, then tap the star. It shines here, and you’ll meet it again in more stories.';
+
 function Words() {
   const { words } = useSuspense(getWordBank);
   if (words.length === 0) {
@@ -47,9 +51,9 @@ function Words() {
             ☆
           </Text>
           <Text role="body" style={styles.center}>
-            Tap a word in a story, then tap the star. It shines here, and you’ll meet it again in
-            more stories.
+            {howStarsWork}
           </Text>
+          <ReadToMe size="small" text={howStarsWork} />
         </Stack>
       </Card>
     );

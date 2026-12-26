@@ -1,4 +1,4 @@
-import { Image } from 'expo-image';
+import { Image } from '@/ui/Image';
 
 export interface SheetPartProps {
   readonly source: number;

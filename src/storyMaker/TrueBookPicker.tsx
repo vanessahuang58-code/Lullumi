@@ -1,9 +1,11 @@
 import { useSuspense } from '@data-client/react';
 import { a11yState, Button, Inline, Stack, Text } from '@reactive/silk-native';
 import { useState } from 'react';
+import { StyleSheet } from 'react-native';
 
 import { topicIn } from '@/facts/topicIn';
 import type { Topic } from '@/facts/types';
+import { ReadToMe } from '@/ui/ReadToMe';
 
 import { getTopics } from './endpoints';
 import { MakeRow } from './StoryStart';
@@ -38,11 +40,14 @@ export function TrueBookPicker({ starter }: { readonly starter: StoryStarter }) 
   return (
     <Stack gap="5">
       <Stack gap="2">
-        <Text role="label" testID="topics-ready">
-          {said && !topic
-            ? 'Lumi is still learning about that. Lumi knows lots about these:'
-            : 'Lumi knows lots about these'}
-        </Text>
+        <SpokenLabel
+          text={
+            said && !topic
+              ? 'Lumi is still learning about that. Lumi knows lots about these:'
+              : 'Lumi knows lots about these:'
+          }
+          options={topics.map(({ name }) => name)}
+        />
         <Inline gap="2" wrap="wrap" accessibilityRole="radiogroup" accessibilityLabel="Topic">
           {topics.map((one) => {
             const selected = one === topic;
@@ -75,6 +80,28 @@ export function TrueBookPicker({ starter }: { readonly starter: StoryStarter }) 
   );
 }
 
+/** A question, with a speaker that reads it and its answers for children who can't. */
+function SpokenLabel({
+  text,
+  options,
+}: {
+  readonly text: string;
+  readonly options: readonly string[];
+}) {
+  return (
+    <Inline gap="3" align="center" wrap="nowrap">
+      <ReadToMe
+        size="small"
+        text={`${text} ${options.join('. ')}`}
+        label={`Read it to me: ${text}`}
+      />
+      <Text role="label" style={styles.shrink}>
+        {text}
+      </Text>
+    </Inline>
+  );
+}
+
 function WonderPicker({
   topic,
   picked,
@@ -86,7 +113,10 @@ function WonderPicker({
 }) {
   return (
     <Stack gap="2">
-      <Text role="label">What do you want to find out first?</Text>
+      <SpokenLabel
+        text="What do you want to find out first?"
+        options={topic.wonders.map(({ ask }) => ask)}
+      />
       <Inline gap="2" wrap="wrap">
         {topic.wonders.map(({ id, ask }) => {
           const selected = picked.includes(id);
@@ -109,3 +139,5 @@ function WonderPicker({
     </Stack>
   );
 }
+
+const styles = StyleSheet.create({ shrink: { flexShrink: 1 } });

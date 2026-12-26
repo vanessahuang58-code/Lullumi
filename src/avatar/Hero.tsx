@@ -596,6 +596,7 @@ export function KidWindow({
     <View
       // Its painted layers are one picture. The button around it has the name.
       accessibilityRole="image"
+      aria-hidden
       pointerEvents="none"
       style={{ width: size.w, height: size.h, overflow: 'hidden' }}
     >

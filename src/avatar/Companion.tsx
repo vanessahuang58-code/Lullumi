@@ -1,4 +1,4 @@
-import { Image } from 'expo-image';
+import { Image } from '@/ui/Image';
 import { View } from 'react-native';
 import Animated, { css } from 'react-native-reanimated';
 
@@ -266,6 +266,7 @@ export function Companion({
   return (
     <Animated.View
       key={playing ? `${playing.kind}-${playing.count}` : 'rest'}
+      accessibilityRole="image"
       accessibilityLabel={companionLabel(companion)}
       style={[
         { position: 'absolute', ...box, transformOrigin: '50% 100%' },

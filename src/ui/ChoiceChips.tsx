@@ -1,5 +1,7 @@
 import { a11yState, Button, Inline } from '@reactive/silk-native';
 
+import { tapSize } from './tapSize';
+
 /** A row of chips where one is picked, like radio buttons; `label` names the group. */
 export function ChoiceChips<V extends string | number>({
   label,
@@ -26,6 +28,7 @@ export function ChoiceChips<V extends string | number>({
             tone="accent"
             variant={selected ? 'solid' : 'soft'}
             size="sm"
+            style={tapSize.least}
             accessibilityRole="radio"
             {...a11yState({ checked: selected })}
             disabled={option.disabled}

@@ -1,5 +1,5 @@
 import { Button, Inline, Stack, Text } from '@reactive/silk-native';
-import { Image } from 'expo-image';
+import { Image } from '@/ui/Image';
 import { Link } from 'expo-router';
 import { StyleSheet } from 'react-native';
 

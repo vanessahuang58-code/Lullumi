@@ -74,6 +74,7 @@ function StoryGone({ error }: { readonly error: Error & { readonly status?: numb
       <Screen.Screen options={{ title: 'Make a story' }} />
       <Notice
         heading="✨ This story isn’t here"
+        spoken
         text="It may be on another device, or it made room for newer stories. Let’s make a new one!"
       >
         <Link href="/make" asChild>
@@ -127,6 +128,7 @@ function MakeForm({ isTrue }: { readonly isTrue: boolean }) {
           {isTrue ? (
             <>
               <IdeaBox
+                spoken
                 starter={starter}
                 ask="What do you wonder about?"
                 example="Sharks, the Moon, honey bees…"
@@ -137,8 +139,8 @@ function MakeForm({ isTrue }: { readonly isTrue: boolean }) {
             </>
           ) : (
             <>
-              <IdeaBox starter={starter} />
-              <KindPicker starter={starter} />
+              <IdeaBox spoken starter={starter} />
+              <KindPicker spoken starter={starter} />
               <MakeRow starter={starter} />
             </>
           )}

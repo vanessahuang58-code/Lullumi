@@ -1,4 +1,4 @@
-import { Image } from 'expo-image';
+import { Image } from '@/ui/Image';
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
