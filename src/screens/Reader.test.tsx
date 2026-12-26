@@ -2,12 +2,14 @@ import { DataProvider, useController } from '@data-client/react';
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import * as Speech from 'expo-speech';
-import { useEffect } from 'react';
+import { useEffect, useEffectEvent } from 'react';
 
 import { nightOf, type ModeSettingsValues } from '@/modes/settings';
 import { saveReaderSettings, type ReaderSettingsValues } from '@/reader/settings';
 import { loadSaved, save } from '@/storage/device';
+import type { Mood } from '@/stories/catalog';
 import { ThemeRoot } from '@/theme/ThemeRoot';
+import { useWorldMood } from '@/ui/worldMood';
 
 import { Reader } from './Reader';
 
@@ -59,12 +61,20 @@ function Elsewhere() {
   return null;
 }
 
-function renderReader(book?: string) {
+/** The reader, opened after a child tapped a vibe on the home page. */
+function AfterPicking({ mood }: { readonly mood: Mood }) {
+  const [picked, pick] = useWorldMood();
+  const pickIt = useEffectEvent(() => pick(mood));
+  useEffect(() => pickIt(), []);
+  return picked ? <Reader /> : null;
+}
+
+function renderReader(book?: string, picked?: Mood) {
   mockParams.book = book;
   render(
     <DataProvider>
       <ThemeRoot>
-        <Reader />
+        {picked ? <AfterPicking mood={picked} /> : <Reader />}
         <Elsewhere />
       </ThemeRoot>
     </DataProvider>,
@@ -509,6 +519,28 @@ describe('Reader', () => {
     renderReader('collected-clouds');
     expect(await screen.findByText('The stories are asleep now.')).toBeTruthy();
     expect(screen.queryByRole('button', { name: /Open the book/ })).toBeNull();
+  });
+
+  it('keeps the stories asleep when a child taps adventure at night', async () => {
+    setMode({ choice: 'night', storiesPerNight: 2 });
+    save('tonight', { night: nightOf(new Date()), finished: 2 });
+    renderReader('collected-clouds', 'daytime');
+    expect(await screen.findByText('The stories are asleep now.')).toBeTruthy();
+  });
+
+  it('counts a story toward tonight even when a child tapped adventure', async () => {
+    setMode({ choice: 'night', storiesPerNight: 2 });
+    renderReader('collected-clouds', 'daytime');
+    await openAs('Arya');
+    next();
+    next();
+    fireEvent.click(screen.getByRole('radio', { name: /An umbrella/ }));
+    for (let i = 0; i < 4; i++) next();
+    fireEvent.click(screen.getAllByRole('radio')[0]!);
+    next();
+    next();
+    expect(await screen.findByText('Adventure complete, Arya!')).toBeTruthy();
+    expect(loadSaved<{ finished: number }>('tonight')?.finished).toBe(1);
   });
 
   it('turns the lights off for the last page at night, then says goodnight', async () => {

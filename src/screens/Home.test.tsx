@@ -81,6 +81,8 @@ describe('Home', () => {
     );
 
     fireEvent.click(screen.getByRole('radio', { name: /Time for adventure/ }));
+    // A child's taps are for this visit only: what a grown-up set stays.
+    expect(loadSaved('mode-settings')).toBeUndefined();
     expect(stories.filter((s) => s.mood === 'daytime').length).toBeGreaterThan(8);
     expect(screen.getAllByRole('img', { name: /^Cover of / })).toHaveLength(8);
   });

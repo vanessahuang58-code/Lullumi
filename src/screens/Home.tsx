@@ -9,6 +9,7 @@ import { SignUpButton } from '@/account/SignUpButton';
 import { getAvatarLook } from '@/avatar/look';
 import { MyHero } from '@/avatar/MyHero';
 import { welcome } from '@/info/content';
+import { timeForMood } from '@/modes/useMode';
 import { useModeChoice } from '@/modes/useModeChoice';
 import { StickerShelf } from '@/modes/StickerShelf';
 import { getReaderSettings } from '@/reader/settings';
@@ -99,7 +100,7 @@ export function Home() {
   );
 }
 
-/** Asks what time it is, then turns the app to Night or Day and shows books for it. */
+/** Asks what time it is, then turns the app to Night or Day for this visit and shows books for it. */
 function TimeOfDay() {
   const hydrated = useHydrated();
   if (!hydrated) return <VibePicker />;
@@ -111,10 +112,10 @@ function TimeOfDay() {
 }
 
 function ModeVibePicker() {
-  const { choose, help } = useModeChoice();
+  const { offerNightShift, help } = useModeChoice();
   return (
     <>
-      <VibePicker onPick={(mood) => choose(mood === 'bedtime' ? 'night' : 'day')} />
+      <VibePicker onPick={(mood) => offerNightShift(timeForMood[mood])} />
       {help}
     </>
   );

@@ -5,7 +5,7 @@ import { modeColors } from '@/theme/palette';
 import { ThemeRoot } from '@/theme/ThemeRoot';
 
 import { BackgroundMusic } from './music';
-import { useTimeOfDay } from './useMode';
+import { useMoodUntilTheClockTurns, useTimeOfDay } from './useMode';
 
 /**
  * The app's look for the time of day: Day follows the device's light or dark
@@ -13,6 +13,7 @@ import { useTimeOfDay } from './useMode';
  * Night mode that takes out much of the screen's blue light.
  */
 export function ModeRoot({ children }: { readonly children: ReactNode }) {
+  useMoodUntilTheClockTurns();
   const { mode, settings } = useTimeOfDay();
   const night = mode === 'night';
   const warm = night && settings?.warmLight === true;

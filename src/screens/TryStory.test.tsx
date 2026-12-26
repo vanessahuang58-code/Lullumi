@@ -4,7 +4,7 @@ import { act, fireEvent, render, screen } from '@testing-library/react';
 import type { ComponentProps } from 'react';
 
 import { accounts } from '@/account/accounts';
-import { forget, loadSaved } from '@/storage/device';
+import { forget, loadSaved, save } from '@/storage/device';
 import { ThemeRoot } from '@/theme/ThemeRoot';
 
 import { TryStory } from './TryStory';
@@ -49,6 +49,19 @@ async function open(name = 'Amara') {
   // Who is signed in is read from the device first.
   await act(async () => {});
 }
+
+it('starts with the name a grown-up gave in setup', async () => {
+  save('reader-settings', { name: 'Theo' });
+  render(
+    <DataProvider>
+      <ThemeRoot>
+        <TryStory />
+      </ThemeRoot>
+    </DataProvider>,
+  );
+  expect(await screen.findByDisplayValue('Theo')).toBeTruthy();
+  forget('reader-settings');
+});
 
 function readToTheEnd() {
   press('Open my book');

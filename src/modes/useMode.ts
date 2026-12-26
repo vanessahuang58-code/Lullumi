@@ -1,7 +1,9 @@
 import { useCache, useFetch } from '@data-client/react';
 import { useEffect, useEffectEvent, useState } from 'react';
 
+import type { Mood } from '@/stories/catalog';
 import { useHydrated } from '@/ui/useHydrated';
+import { useWorldMood } from '@/ui/worldMood';
 
 import { getModeSettings, type ModeChoice, type ModeSettings } from './settings';
 import { timeOfDay, type TimeOfDay } from './time';
@@ -26,8 +28,24 @@ export function useModeOf(): (choice: ModeChoice) => TimeOfDay {
   return (choice) => (choice === 'auto' ? auto : choice);
 }
 
+/** The time of day each vibe on the home page turns the app to. */
+export const timeForMood: Readonly<Record<Mood, TimeOfDay>> = {
+  bedtime: 'night',
+  daytime: 'day',
+};
+
+/** Lets go of the vibe picked this visit when evening or morning comes, so Auto still turns. */
+export function useMoodUntilTheClockTurns() {
+  const [, pick] = useWorldMood();
+  const letGo = useEffectEvent(() => pick(undefined));
+  const auto = useModeOf()('auto');
+  // Runs again only when the clock turns; the first run finds nothing picked.
+  useEffect(() => letGo(), [auto]);
+}
+
 /**
- * Day or Night right now, without waiting: Day until the saved settings are
+ * Day or Night right now, without waiting: the vibe picked on the home page
+ * this visit, or else the grown-up's choice. Day until the saved settings are
  * read. The web's pre-rendered first paint is always Day, so the first client
  * render matches it.
  */
@@ -40,5 +58,7 @@ export function useTimeOfDay(): {
   useFetch(getModeSettings, ...args);
   const settings = useCache(getModeSettings, ...args);
   const modeOf = useModeOf();
-  return { mode: settings ? modeOf(settings.choice) : 'day', settings };
+  const [mood] = useWorldMood();
+  if (!settings) return { mode: 'day', settings };
+  return { mode: mood ? timeForMood[mood] : modeOf(settings.choice), settings };
 }

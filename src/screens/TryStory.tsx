@@ -1,3 +1,4 @@
+import { useCache, useFetch } from '@data-client/react';
 import {
   a11yState,
   Checkbox,
@@ -18,6 +19,7 @@ import { hairstylesWithAccount } from '@/account/AccountPerks';
 import { isTrying } from '@/account/accounts';
 import { useSignedIn } from '@/account/useSignedIn';
 import moreHair from '@/assets/account/hairstyles.webp';
+import { getReaderSettings } from '@/reader/settings';
 import { NameBox } from '@/safety/NameBox';
 import { useKindWords } from '@/safety/useKindWords';
 import { storyPages, storyVersion } from '@/stories/starter/reading';
@@ -38,6 +40,7 @@ import { GlowHeading } from '@/ui/GlowHeading';
 import { BandPage } from '@/ui/Page';
 import { PageTitle } from '@/ui/PageTitle';
 import { SparkButton } from '@/ui/SparkLink';
+import { useHydrated } from '@/ui/useHydrated';
 
 /** Which part shows: making the hero, a page of the book, or its end. */
 type Place = 'make' | 'end' | number;
@@ -55,7 +58,8 @@ export function TryStory() {
   const signedIn = useSignedIn();
   // Not known yet counts as signed in: better no offer than one to a family that has an account.
   const trying = isTrying(signedIn ?? true);
-  const [hero, setHero] = useState(firstHero);
+  const [changes, setChanges] = useState<Partial<TryHero>>({});
+  const hero = { ...firstHero, name: useSavedName(), ...changes };
   const [place, setPlace] = useState<Place>('make');
   /** The pop-up; it keeps its title while it fades away. */
   const [popUp, setPopUp] = useState({ title: '', open: false });
@@ -86,7 +90,7 @@ export function TryStory() {
           {place === 'make' ? (
             <Maker
               hero={hero}
-              onChange={setHero}
+              onChange={setChanges}
               onSeeMore={signedIn ? undefined : seeMore}
               onOpen={() => setPlace(0)}
             />
@@ -119,6 +123,14 @@ export function TryStory() {
       />
     </>
   );
+}
+
+/** The name a grown-up already gave in setup, so nobody types it twice. */
+function useSavedName() {
+  const hydrated = useHydrated();
+  const args = hydrated ? ([] as const) : ([null] as const);
+  useFetch(getReaderSettings, ...args);
+  return useCache(getReaderSettings, ...args)?.name ?? '';
 }
 
 /** The simple hero: a name, a few looks, and the cover changing to match. */

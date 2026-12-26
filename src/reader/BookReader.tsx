@@ -23,7 +23,7 @@ import {
   storySticker,
   type Sticker,
 } from '@/modes/treasure';
-import { useClock } from '@/modes/useMode';
+import { useClock, useTimeOfDay } from '@/modes/useMode';
 import { canPrint } from '@/print/printBook';
 import { PrintSetup } from '@/print/PrintSetup';
 import type { Narration } from '@/reading/recordedVoice';
@@ -98,8 +98,11 @@ export function BookReader({ book }: { readonly book: Book }) {
   useEffect(() => prepareNarration(() => ctrl.fetch(getRecordings)), [ctrl]);
   const modes = useSuspense(getModeSettings);
   // A book keeps the time of day it opened in, even if Auto turns to Night halfway.
-  const [night] = useState(() => timeOfDay(modes.choice, new Date()) === 'night');
-  return <BookFlow book={book} night={night} modes={modes} />;
+  const { mode } = useTimeOfDay();
+  const [night] = useState(mode === 'night');
+  // The nightly limit goes by the grown-up's choice alone: no tap on the home page lifts it.
+  const [limited] = useState(() => timeOfDay(modes.choice, new Date()) === 'night');
+  return <BookFlow book={book} night={night} limited={limited} modes={modes} />;
 }
 
 /** Questions a child answers at night, by how much the grown-up wants them to do. */
@@ -136,10 +139,13 @@ type Place =
 function BookFlow({
   book,
   night,
+  limited,
   modes,
 }: {
   readonly book: Book;
   readonly night: boolean;
+  /** Whether the grown-up's stories per night hold, and this book counts toward them. */
+  readonly limited: boolean;
   readonly modes: ModeSettings;
 }) {
   const glow = night ? buttonGlow.dim : buttonGlow.bright;
@@ -187,7 +193,7 @@ function BookFlow({
 
   const questions = night ? nightQuestions[modes.nightInteraction] : Infinity;
   const steps = bookSteps(story, { rest: night, questions });
-  const asleep = night && tonight.finished >= modes.storiesPerNight;
+  const asleep = limited && tonight.finished >= modes.storiesPerNight;
   // A bookmark is only ever saved at the rest moment, and Day and Night lay a
   // book out in different steps, so it reopens on the first page after the rest
   // (the saved step only says that there is a bookmark).
@@ -227,7 +233,7 @@ function BookFlow({
 
   /**
    * The book reached its end: it opens from the cover next time, and counts
-   * once per reading, toward tonight's stories at night and as a sticker by day.
+   * once per reading, toward tonight's stories and as a sticker in Day mode.
    */
   function finishBook() {
     if (bookmark.step !== 0) {
@@ -236,9 +242,8 @@ function BookFlow({
     if (finished) return;
     setFinished(true);
     void ctrl.fetch(countBookRead);
-    if (night) {
-      void ctrl.fetch(finishNightStory, { night: nightKey });
-    } else if (givesSticker(story.id)) {
+    if (limited) void ctrl.fetch(finishNightStory, { night: nightKey });
+    if (!night && givesSticker(story.id)) {
       const sticker = storySticker(story.id);
       if (!treasure.stickers.includes(sticker)) setFresh(sticker);
       void ctrl.fetch(finishDayStory, { story: story.id });

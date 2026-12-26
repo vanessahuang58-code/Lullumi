@@ -1,6 +1,8 @@
 import { useController, useSuspense } from '@data-client/react';
 import { useState } from 'react';
 
+import { useWorldMood } from '@/ui/worldMood';
+
 import { nightShiftDevice } from './nightShift';
 import { NightShiftHelp } from './NightShiftHelp';
 import {
@@ -9,7 +11,8 @@ import {
   type ModeChoice,
   type ModeSettingsValues,
 } from './settings';
-import { useModeOf } from './useMode';
+import type { TimeOfDay } from './time';
+import { useModeOf, useTimeOfDay } from './useMode';
 
 /** Labels for each choice a grown-up can make. */
 export const modeChoiceText: Readonly<Record<ModeChoice, string>> = {
@@ -19,13 +22,16 @@ export const modeChoiceText: Readonly<Record<ModeChoice, string>> = {
 };
 
 /**
- * Saves a Day or Night choice. Switching to Night offers the Night Shift
- * helper, until the grown-up says not to ask again.
+ * The grown-up's saved settings, and `choose` to save Day, Night or Auto, which
+ * also lets go of a vibe picked this visit. Turning to Night offers the Night
+ * Shift helper, until the grown-up says not to ask again.
  */
 export function useModeChoice() {
   const ctrl = useController();
   const settings = useSuspense(getModeSettings);
   const modeOf = useModeOf();
+  const { mode } = useTimeOfDay();
+  const [, pickMood] = useWorldMood();
   const [helping, setHelping] = useState(false);
   const device = nightShiftDevice();
 
@@ -34,11 +40,14 @@ export function useModeChoice() {
   }
 
   function choose(choice: ModeChoice) {
-    const wasNight = modeOf(settings.choice) === 'night';
     update({ choice });
-    if (!wasNight && modeOf(choice) === 'night' && settings.askNightShift && device) {
-      setHelping(true);
-    }
+    pickMood(undefined);
+    offerNightShift(modeOf(choice));
+  }
+
+  /** Call as the app turns to `next`: only turning from Day to Night offers it. */
+  function offerNightShift(next: TimeOfDay) {
+    if (mode === 'day' && next === 'night' && settings.askNightShift && device) setHelping(true);
   }
 
   const help =
@@ -53,5 +62,5 @@ export function useModeChoice() {
       />
     ) : null;
 
-  return { settings, choose, update, help };
+  return { settings, choose, update, offerNightShift, help };
 }
