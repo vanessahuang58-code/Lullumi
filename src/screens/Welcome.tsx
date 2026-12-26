@@ -14,8 +14,13 @@ import { Stack as Screen, useRouter } from 'expo-router';
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
+import { AccountForm, type AccountMode } from '@/account/AccountForm';
+import { startWithoutAccount } from '@/account/RequireAccount';
+import { accountsReady, getAccount } from '@/account/session';
 import { PaintedFriend } from '@/avatar/PaintedFriend';
+import { ParentOk, PromiseList } from '@/family/PromiseList';
 import {
+  agreedToPromise,
   birthYears,
   likelyGrade,
   getFamilyProfile,
@@ -23,6 +28,7 @@ import {
   goals,
   months,
   saveFamilyProfile,
+  withConsent,
   type FamilyValues,
   type Goal,
 } from '@/family/profile';
@@ -40,14 +46,16 @@ import { Loaded } from '@/ui/Loaded';
 import { saveFailedMessage, useSubmit } from '@/ui/useSubmit';
 import { schoolGradeLabels, schoolGrades, type SchoolGrade } from '@/words/grades';
 
-type Step = 'who' | 'kid' | 'check' | 'child' | 'goals' | 'handover';
+type Step = 'who' | 'kid' | 'check' | 'promise' | 'account' | 'child' | 'goals' | 'handover';
 
 /** The grown-up's steps, for the "step 2 of 3" line. */
-const grownUpSteps: readonly Step[] = ['check', 'child', 'goals'];
+const allGrownUpSteps: readonly Step[] = ['check', 'promise', 'account', 'child', 'goals'];
 
 /**
  * First-time setup, about a minute: who is holding the device, a quick
- * grown-up check, the child's first name, birth month and school grade, what the family
+ * grown-up check, the parent's OK to our privacy promise, a free parent
+ * account (once accounts are open, unless already signed in), the child's first name,
+ * birth month and school grade, what the family
  * wants from Lullumi, then the device goes to the child to make their
  * character.
  */
@@ -67,10 +75,18 @@ function Setup() {
   const ctrl = useController();
   const router = useRouter();
   const [step, setStep] = useState<Step>('who');
+  const account = useSuspense(getAccount);
+  // Asked once accounts are open; a parent who signs in here or elsewhere skips it.
+  const [needsAccount] = useState(accountsReady && !account.signedIn);
+  const grownUpSteps = needsAccount
+    ? allGrownUpSteps
+    : allGrownUpSteps.filter((s) => s !== 'account');
   const [family, setFamily] = useState<FamilyValues>({
     birthMonth: saved.birthMonth,
     birthYear: saved.birthYear,
     goals: saved.goals,
+    consentedAt: saved.consentedAt,
+    consentVersion: saved.consentVersion,
   });
   // Every book, the story maker and the grown-ups area read the name and grade from here.
   const reader = useSuspense(getReaderSettings);
@@ -103,7 +119,24 @@ function Setup() {
         ) : null}
         {step === 'kid' ? <GetAGrownUp onHere={() => setStep('check')} /> : null}
         {step === 'check' ? (
-          <GrownUpCheck onPassed={() => setStep('child')} onBack={() => setStep('who')} />
+          <GrownUpCheck onPassed={() => setStep('promise')} onBack={() => setStep('who')} />
+        ) : null}
+        {step === 'promise' ? (
+          <OurPromise
+            agreed={agreedToPromise(family)}
+            onBack={() => setStep('check')}
+            onAgree={() => {
+              setFamily(withConsent(family, new Date()));
+              setStep(needsAccount ? 'account' : 'child');
+            }}
+          />
+        ) : null}
+        {step === 'account' ? (
+          <GrownUpAccount
+            consentedAt={family.consentedAt}
+            onBack={() => setStep('promise')}
+            onDone={() => setStep('child')}
+          />
         ) : null}
         {step === 'child' ? (
           <AboutChild
@@ -128,7 +161,11 @@ function Setup() {
         {step === 'handover' ? (
           <Handover
             name={name}
-            onGo={() => router.replace({ pathname: '/avatar', params: { first: '1' } })}
+            onGo={() =>
+              accountsReady && !account.signedIn
+                ? router.replace(startWithoutAccount as never)
+                : router.replace({ pathname: '/avatar', params: { first: '1' } })
+            }
           />
         ) : null}
       </Stack>
@@ -264,6 +301,90 @@ function GrownUpCheck({
         </Button>
         <Button tone="accent" size="lg" disabled={answer === ''} onPress={check}>
           Check
+        </Button>
+      </Inline>
+    </Stack>
+  );
+}
+
+/**
+ * The parent's notice and OK, which kids'-privacy law (COPPA) asks for
+ * before a child's details are kept. Draft wording: a lawyer reviews it
+ * before launch.
+ */
+function OurPromise({
+  agreed,
+  onBack,
+  onAgree,
+}: {
+  readonly agreed: boolean;
+  readonly onBack: () => void;
+  readonly onAgree: () => void;
+}) {
+  const [ticked, setTicked] = useState(agreed);
+  return (
+    <Stack gap="5">
+      <Lumi size={120} />
+      <Stack gap="2">
+        <Heading level="1" size="lg" style={styles.center}>
+          Our promise to your family
+        </Heading>
+        <Text role="body" tone="secondary" style={styles.center}>
+          Before we ask about your child, here’s what we keep and why. Tap any line for more.
+        </Text>
+      </Stack>
+      <PromiseList />
+      <ParentOk checked={ticked} onChange={setTicked} />
+      <Inline gap="3" justify="between" wrap="wrap">
+        <Button variant="soft" tone="neutral" size="lg" onPress={onBack}>
+          Back
+        </Button>
+        <Button tone="accent" size="lg" disabled={!ticked} onPress={onAgree}>
+          I agree
+        </Button>
+      </Inline>
+    </Stack>
+  );
+}
+
+/** A free parent account, so the family can make more stories and get updates later. */
+function GrownUpAccount({
+  consentedAt,
+  onBack,
+  onDone,
+}: {
+  readonly consentedAt: string;
+  readonly onBack: () => void;
+  readonly onDone: () => void;
+}) {
+  const [mode, setMode] = useState<AccountMode>('signup');
+  return (
+    <Stack gap="5">
+      <Stack gap="2">
+        <Heading level="1" size="lg">
+          {mode === 'signup' ? 'Create your free grown-up account' : 'Log in to your account'}
+        </Heading>
+        <Text role="body" tone="secondary">
+          {mode === 'signup'
+            ? 'It’s free, and it opens the full character builder and more stories. You can skip it and try a story first.'
+            : 'Use the email and password you signed up with.'}
+        </Text>
+      </Stack>
+      <AccountForm key={mode} mode={mode} consentedAt={consentedAt} onDone={onDone} />
+      <Inline gap="3" justify="between" align="center" wrap="wrap">
+        <Button variant="soft" tone="neutral" size="lg" onPress={onBack}>
+          Back
+        </Button>
+        <Button
+          variant="ghost"
+          tone="accent"
+          size="sm"
+          onPress={() => setMode(mode === 'signup' ? 'login' : 'signup')}
+        >
+          {mode === 'signup' ? 'I already have an account' : 'Create a new account'}
+        </Button>
+        <Button variant="ghost" tone="neutral" size="sm" onPress={onDone}>
+          Skip for now
         </Button>
       </Inline>
     </Stack>

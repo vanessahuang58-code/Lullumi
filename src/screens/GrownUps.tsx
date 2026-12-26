@@ -14,6 +14,7 @@ import { Link, Stack as Screen } from 'expo-router';
 import { Suspense, useEffect, useState } from 'react';
 import { StyleSheet } from 'react-native';
 
+import { accountsReady, getAccount, logOut } from '@/account/session';
 import {
   clearSafetyNotes,
   getSafetyLog,
@@ -70,6 +71,7 @@ export function GrownUps() {
         ) : open ? (
           <Suspense fallback={<Waiting text={opening} />}>
             <Stack gap="6">
+              <YourAccount />
               <YourChild />
               <StoriesPerDay />
               <SafetyNotes />
@@ -127,6 +129,51 @@ function GrownUpQuestion({ onPass }: { readonly onPass: () => void }) {
         </Text>
       ) : null}
     </Stack>
+  );
+}
+
+/** The parent's account: who is signed in, and a way out; or ways in. Hidden until accounts open. */
+function YourAccount() {
+  const ctrl = useController();
+  const account = useSuspense(getAccount);
+  const [signOut, busy, failed] = useSubmit(async () => {
+    await ctrl.fetch(logOut);
+  });
+  if (!accountsReady) return null;
+  return (
+    <Card padding="4" radius="lg">
+      <Stack gap="3">
+        <Heading level="2" size="md">
+          Your account
+        </Heading>
+        {account.signedIn ? (
+          <Inline gap="3" align="center" justify="between" wrap="wrap">
+            <Text role="body">Signed in as {account.email}</Text>
+            <Button variant="soft" tone="neutral" size="sm" disabled={busy} onPress={signOut}>
+              Log out
+            </Button>
+          </Inline>
+        ) : (
+          <Inline gap="3" align="center" wrap="wrap">
+            <Link href={{ pathname: '/signup', params: { next: '/grown-ups' } }} asChild>
+              <Button tone="accent" size="sm">
+                Create a free account
+              </Button>
+            </Link>
+            <Link href={{ pathname: '/login', params: { next: '/grown-ups' } }} asChild>
+              <Button variant="soft" tone="neutral" size="sm">
+                Log in
+              </Button>
+            </Link>
+          </Inline>
+        )}
+        {failed ? (
+          <Text role="bodySm" tone="secondary">
+            That didn’t work. Please try again.
+          </Text>
+        ) : null}
+      </Stack>
+    </Card>
   );
 }
 
