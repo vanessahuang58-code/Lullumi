@@ -17,7 +17,7 @@ import {
 import { Crop } from './Crop';
 import { kidSheets } from './kid-sheets';
 import type { LookValues } from './look';
-import { bags, pieceFor } from './pieces';
+import { bagFor, pieceFor } from './pieces';
 import {
   accessories,
   type Accessory,
@@ -509,7 +509,7 @@ function Bag({
   readonly kid: Kid;
   readonly grip: readonly [number, number];
 }) {
-  const bag = bags[name];
+  const bag = bagFor(name);
   if (!bag) return null;
   const s = kidLayers[kid].gripSize;
   const [x, y, w, h] = bag.box;

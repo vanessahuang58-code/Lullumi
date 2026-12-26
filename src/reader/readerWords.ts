@@ -1,6 +1,7 @@
 import type { Language } from '@/language/language';
 import type { ClawWords } from '@/modes/ClawMachine';
 import { englishTip, type StickersTipWords } from '@/modes/Stickers';
+import { englishPrizeWords, type PrizeWords } from '@/prizes/MysteryPrize';
 import { tellAGrownUp, tuckedAway } from '@/safety/KindNotes';
 import { farewell } from '@/stories/starter/reading';
 import {
@@ -63,6 +64,9 @@ export interface ReaderWords {
   readonly stickerBook: string;
   readonly stickersTip: StickersTipWords;
   readonly claw: ClawWords;
+  readonly prize: PrizeWords;
+  /** At bedtime, when a mystery prize was earned. */
+  readonly prizeInTheMorning: string;
   readonly tellAGrownUp: string;
   /** Said when a word that isn't for stories vanishes from the name box. */
   readonly tuckedAway: string;
@@ -129,6 +133,8 @@ const en: ReaderWords = {
     won: (sticker) => `You got a sticker ${sticker}!`,
     wonRare: (sticker) => `Wow, a rare sticker ${sticker}!`,
   },
+  prize: englishPrizeWords,
+  prizeInTheMorning: '🎁 You earned a mystery prize! It will be on the home page in the morning.',
   tuckedAway,
   tellAGrownUp,
 };
@@ -204,6 +210,25 @@ const es: ReaderWords = {
     won: (sticker) => `¡Ganaste una calcomanía ${sticker}!`,
     wonRare: (sticker) => `¡Guau, una calcomanía rara ${sticker}!`,
   },
+  prize: {
+    youGotOne: '¡Ganaste un premio sorpresa para tu avatar!',
+    themes: {
+      halloween: 'Leíste un cuento de sustos, así que este premio es de Halloween.',
+      sea: 'Leíste un cuento del mar, así que este premio es del océano.',
+      space: 'Leíste un cuento del espacio, así que este premio es espacial.',
+      royal: 'Leíste un cuento de la realeza, así que este premio es real.',
+      winter: 'Leíste un cuento de nieve, así que este premio es de invierno.',
+    },
+    pickABox: '¡Elige una caja!',
+    box: (number) => `Caja sorpresa ${number}`,
+    won: () => '¡Mira lo que ganaste!',
+    wear: 'Ponérmelo ahora',
+    wearing: '¡Ya lo llevas puesto!',
+    makeCharacter: 'Crear mi personaje',
+    another: 'Abrir otra caja',
+    readItToMe: 'Léemelo',
+  },
+  prizeInTheMorning: '🎁 ¡Ganaste un premio sorpresa! Estará en la página de inicio por la mañana.',
   tuckedAway: 'Lumi guardó una palabra que no es para cuentos.',
   tellAGrownUp:
     'Eso suena muy importante. Si alguien te está haciendo daño, o te sientes triste o con miedo, por favor cuéntaselo a un adulto de confianza, como tu maestra o maestro, tu mamá, tu papá u otro adulto que te cuide. No vas a tener problemas por contarlo.',
@@ -274,6 +299,25 @@ const zh: ReaderWords = {
     won: (sticker) => `你得到了一张贴纸${sticker}！`,
     wonRare: (sticker) => `哇，一张稀有贴纸${sticker}！`,
   },
+  prize: {
+    youGotOne: '你的小人得到了一份神秘奖品！',
+    themes: {
+      halloween: '你读了一本万圣节风格的书，所以这是一份万圣节奖品。',
+      sea: '你读了一个大海的故事，所以这是一份海洋奖品。',
+      space: '你读了一个太空的故事，所以这是一份太空奖品。',
+      royal: '你读了一个王室的故事，所以这是一份王室奖品。',
+      winter: '你读了一个冰雪的故事，所以这是一份冬天的奖品。',
+    },
+    pickABox: '选一个盒子吧！',
+    box: (number) => `神秘盒子${number}`,
+    won: () => '看看你得到了什么！',
+    wear: '现在就戴上',
+    wearing: '已经戴上啦！',
+    makeCharacter: '制作我的小人',
+    another: '再开一个盒子',
+    readItToMe: '读给我听',
+  },
+  prizeInTheMorning: '🎁 你得到了一份神秘奖品！明天早上在首页就能打开。',
   tuckedAway: 'Lumi把一个不适合故事的词收起来了。',
   tellAGrownUp:
     '这听起来很重要。如果有人伤害你，或者你觉得难过、害怕，请告诉一个你信任的大人，比如老师、爸爸妈妈，或者其他保护你的大人。你没有做错事。',

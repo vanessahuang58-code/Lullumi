@@ -12,6 +12,7 @@ import { welcome } from '@/info/content';
 import { timeForMood } from '@/modes/useMode';
 import { useModeChoice } from '@/modes/useModeChoice';
 import { StickerShelf } from '@/modes/StickerShelf';
+import { PrizeShelf } from '@/prizes/PrizeShelf';
 import { getReaderSettings } from '@/reader/settings';
 import { getSafetyLog, needsGrownUp } from '@/safety/safetyNotes';
 import { Bookshelf } from '@/stories/Bookshelf';
@@ -72,6 +73,7 @@ export function Home() {
       <Band ground="violet">
         <View style={styles.stories}>
           <TimeOfDay />
+          <PrizeShelf />
           <StickerShelf />
           <HomeStarter />
         </View>

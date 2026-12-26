@@ -26,6 +26,8 @@ import {
 import { useClock, useTimeOfDay } from '@/modes/useMode';
 import { canPrint } from '@/print/printBook';
 import { PrintSetup } from '@/print/PrintSetup';
+import { MysteryPrize } from '@/prizes/MysteryPrize';
+import { countBookForPrizes, getPrizes } from '@/prizes/prizes';
 import type { Narration } from '@/reading/recordedVoice';
 import {
   getRecordings,
@@ -162,6 +164,7 @@ function BookFlow({
   const nightKey = useClock(nightOf);
   const tonight = useSuspense(getTonight, { night: nightKey });
   const treasure = useSuspense(getTreasure);
+  const prizes = useSuspense(getPrizes);
   /**
    * What the cover changed and has not saved yet. Only this is saved, so a book
    * left open under the grown-ups page doesn't undo what was changed there.
@@ -244,6 +247,7 @@ function BookFlow({
     if (finished) return;
     setFinished(true);
     void ctrl.fetch(countBookRead);
+    void ctrl.fetch(countBookForPrizes, { story: story.id });
     if (limited) void ctrl.fetch(finishNightStory, { night: nightKey });
     if (!night && givesSticker(story.id)) {
       const sticker = storySticker(story.id);
@@ -471,14 +475,28 @@ function BookFlow({
           >
             {/* Its saved answers load on their own, so the page before never blinks out. */}
             <Suspense fallback={null}>{english ? <HowItFelt /> : null}</Suspense>
-            {night ? null : (
+            {night ? (
+              // Bedtime ends calmly: the boxes wait on the home page for the day.
+              prizes.waiting.length > 0 ? (
+                <Text role="body" style={styles.center}>
+                  {copy.prizeInTheMorning}
+                </Text>
+              ) : null
+            ) : (
               <>
                 {fresh ? (
                   <Text role="label" style={styles.center}>
                     {copy.newSticker}
                   </Text>
                 ) : null}
-                <ClawMachine words={copy.claw} />
+                {/* One game at a time: a mystery prize takes the claw machine's turn. */}
+                <Suspense fallback={null}>
+                  <MysteryPrize
+                    words={copy.prize}
+                    language={language}
+                    otherwise={<ClawMachine words={copy.claw} />}
+                  />
+                </Suspense>
                 <Inline gap="2" align="center" justify="center">
                   <Text role="label">{copy.stickerBook}</Text>
                   <StickersTip words={copy.stickersTip} />

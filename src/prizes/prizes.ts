@@ -1,0 +1,163 @@
+import { Endpoint, Entity } from '@data-client/endpoint';
+
+import type { LookValues } from '@/avatar/look';
+import { toggleAccessory } from '@/avatar/look';
+import { accessories, accessoriesFor, hairColors, kidLayers, type Kid } from '@/avatar/options';
+import { prizeHair, prizeThemes, type PrizeTheme } from '@/avatar/prizeItems';
+import { loadSaved, save } from '@/storage/device';
+
+import { themeOf } from './themes';
+
+/** Finished books for each mystery prize (Vanessa, 12-26: "every like 10 or 15 books"). */
+export const booksPerPrize = 10;
+
+/** Boxes to choose from. Every one holds a prize. */
+export const boxCount = 3;
+
+/** Why a mystery prize was given: a book's theme, or enough books of any kind. */
+export type Reason = PrizeTheme | 'books';
+
+/** Something won for the child's character: a recoloured accessory or a hair colour, by name. */
+export interface Prize {
+  readonly kind: 'accessory' | 'hair';
+  readonly name: string;
+  readonly theme?: PrizeTheme | undefined;
+}
+
+/** How a prize is saved: "accessory:Witch hat". */
+export const prizeKey = ({ kind, name }: Prize) => `${kind}:${name}`;
+
+const allPrizes: readonly Prize[] = [
+  ...accessories.flatMap((a): Prize[] =>
+    a.of ? [{ kind: 'accessory', name: a.name, theme: a.theme }] : [],
+  ),
+  ...prizeHair.map(({ name, theme }): Prize => ({ kind: 'hair', name, theme })),
+];
+
+/**
+ * The child's mystery prizes. Every book finished counts toward the next one, and
+ * the first book of a theme gives a prize from that theme. Prizes only come from
+ * reading: nothing here is ever sold, runs out or is lost.
+ */
+export class Prizes extends Entity {
+  readonly id = 'prizes';
+  /** Books finished so far. */
+  readonly books: number = 0;
+  /** Themes that have given their prize. */
+  readonly themes: readonly PrizeTheme[] = [];
+  /** Prizes earned and not opened yet, first come first. */
+  readonly waiting: readonly Reason[] = [];
+  /** Prizes won, by `prizeKey`. */
+  readonly won: readonly string[] = [];
+
+  static override key = 'Prizes';
+
+  static override process(input: Partial<Prizes>): Partial<Prizes> {
+    const list = (value: unknown): readonly unknown[] => (Array.isArray(value) ? value : []);
+    const isTheme = (value: unknown): value is PrizeTheme =>
+      prizeThemes.some((theme) => theme === value);
+    return {
+      id: 'prizes',
+      books: Number.isInteger(input.books) && input.books! > 0 ? input.books! : 0,
+      themes: list(input.themes).filter(isTheme),
+      waiting: list(input.waiting).filter((r): r is Reason => r === 'books' || isTheme(r)),
+      won: list(input.won).filter((key): key is string => typeof key === 'string'),
+    };
+  }
+}
+
+type PrizeValues = Pick<Prizes, 'books' | 'themes' | 'waiting' | 'won'>;
+
+/** What finishing a book adds: one more book, and any prize it earns. */
+export function afterBook(now: PrizeValues, story: string): PrizeValues {
+  const books = now.books + 1;
+  const theme = themeOf(story);
+  const newTheme = theme && !now.themes.includes(theme) ? [theme] : [];
+  return {
+    ...now,
+    books,
+    themes: [...now.themes, ...newTheme],
+    waiting: [
+      ...now.waiting,
+      ...newTheme,
+      ...(books % booksPerPrize === 0 ? ['books' as const] : []),
+    ],
+  };
+}
+
+/** Whether a prize can be worn by this child's character as it is now. */
+function fits(prize: Prize, look: LookValues): boolean {
+  // A child with no hair is never handed a hair colour.
+  if (prize.kind === 'hair') return kidLayers[look.kid].hair[look.hairStyle] !== 'Bald';
+  return accessoriesFor(look.kid).some((a) => accessories[a]!.name === prize.name);
+}
+
+/**
+ * A prize for each box, all different and none won before: from the theme when
+ * the prize is for one. Otherwise any prize, but a theme's only once a book of
+ * that theme has been read. Fewer when that many aren't left.
+ */
+export function fillBoxes(
+  reason: Reason,
+  { themes, won }: Pick<PrizeValues, 'themes' | 'won'>,
+  look: LookValues,
+  random: () => number = Math.random,
+): readonly Prize[] {
+  const left = allPrizes.filter((prize) => !won.includes(prizeKey(prize)) && fits(prize, look));
+  const themed = left.filter((prize) => prize.theme === reason);
+  const any = left.filter((prize) => !prize.theme || themes.includes(prize.theme));
+  const from = [...(themed.length > 0 ? themed : any)];
+  const boxes: Prize[] = [];
+  while (boxes.length < boxCount && from.length > 0)
+    boxes.push(...from.splice(Math.floor(random() * from.length), 1));
+  return boxes;
+}
+
+/** The look with a prize put on. */
+export function wearPrize(look: LookValues, { kind, name }: Prize): LookValues {
+  if (kind === 'hair') return { ...look, hairColor: hairColors.findIndex(([n]) => n === name) };
+  const index = accessories.findIndex((a) => a.name === name);
+  if (look.accessories.includes(index)) return look;
+  return { ...look, accessories: toggleAccessory(look.accessories, index) };
+}
+
+/** The accessories the builder offers a kid: the free ones, and the prizes this child has won. */
+export function ownAccessories(kid: Kid, won: readonly string[]): readonly number[] {
+  return accessoriesFor(kid).filter((a) => {
+    const { of, name } = accessories[a]!;
+    return !of || won.includes(prizeKey({ kind: 'accessory', name }));
+  });
+}
+
+const savedName = 'prizes';
+
+function change(next: (now: PrizeValues) => PrizeValues) {
+  const { books, themes, waiting, won } = Prizes.process({
+    ...loadSaved<Partial<Prizes>>(savedName),
+  }) as PrizeValues;
+  const values = next({ books, themes, waiting, won });
+  save(savedName, values);
+  return { id: 'prizes', ...values };
+}
+
+export const getPrizes = new Endpoint(
+  async () => ({ id: 'prizes', ...loadSaved<Partial<Prizes>>(savedName) }),
+  { schema: Prizes, name: 'getPrizes' },
+);
+
+/** Counts a finished book toward the child's prizes. */
+export const countBookForPrizes = new Endpoint(
+  async ({ story }: { story: string }) => change((now) => afterBook(now, story)),
+  { schema: Prizes, name: 'countBookForPrizes', sideEffect: true },
+);
+
+/** Opens the first box waiting: its prize joins the child's choices in the builder. */
+export const winPrize = new Endpoint(
+  async (prize: Prize) =>
+    change((now) => ({
+      ...now,
+      waiting: now.waiting.slice(1),
+      won: [...new Set([...now.won, prizeKey(prize)])],
+    })),
+  { schema: Prizes, name: 'winPrize', sideEffect: true },
+);

@@ -84,6 +84,7 @@ import purse from '@/assets/avatar/pieces/purse.webp';
 
 import type { Kid } from './options';
 import piecesJson from './pieces.json';
+import { prizeArt, witchFit } from './prizeArt';
 
 type Box = readonly [x: number, y: number, w: number, h: number];
 
@@ -154,23 +155,40 @@ interface Fit extends Readonly<Partial<Record<Kid, Box>>> {
   readonly lift?: Readonly<Partial<Record<Kid, Readonly<Record<string, number>>>>>;
   readonly by?: Readonly<Partial<Record<Kid, Readonly<Record<string, Box>>>>>;
 }
-const { bags: bagBoxes, ...fits } = piecesJson;
+const { bags: bagBoxes, ...freeFits } = piecesJson;
+const fits = { ...freeFits, witch: witchFit };
 
+/** The free piece a prize recolours: "beanie" for "beanie:Red". */
+const plain = (name: string) => name.split(':')[0]!;
+
+/**
+ * A painted accessory on a kid. A prize ("beanie:Red") is the same piece from
+ * its own picture, so it sits just as the free one does.
+ */
 export function pieceFor(name: string, kid: Kid): Piece | undefined {
-  const source = (sources as Readonly<Record<string, Readonly<Partial<Record<Kid, number>>>>>)[
-    name
-  ]?.[kid];
+  const source = (
+    (name.includes(':') ? prizeArt : sources) as Readonly<
+      Record<string, Readonly<Partial<Record<Kid, number>>>>
+    >
+  )[name]?.[kid];
   const {
     [kid]: box,
     under,
     lift,
     by,
-  } = (fits as unknown as Readonly<Record<string, Fit>>)[name] ?? {};
+  } = (fits as unknown as Readonly<Record<string, Fit>>)[plain(name)] ?? {};
   return source && box ? { source, box, under, lift: lift?.[kid], by: by?.[kid] } : undefined;
 }
 
 /** Painted bags held by the handle, measured in half-fists from the middle of the fist. */
-export const bags: Readonly<Record<string, Piece>> = {
+const freeBags: Readonly<Record<string, Piece>> = {
   handbag: { source: handbag, box: bagBoxes.handbag as unknown as Box },
   purse: { source: purse, box: bagBoxes.purse as unknown as Box },
 };
+
+/** A bag by its frame, a prize's in its own colour. Both kids hold the same picture. */
+export function bagFor(name: string): Piece | undefined {
+  const bag = freeBags[plain(name)];
+  const source = name.includes(':') ? prizeArt[name]?.girl : bag?.source;
+  return bag && source ? { ...bag, source } : undefined;
+}

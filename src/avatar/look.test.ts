@@ -27,7 +27,7 @@ import {
   markingsFor,
   thingsFor,
 } from './options';
-import { bags, pieceFor } from './pieces';
+import { bagFor, pieceFor } from './pieces';
 
 const named = (name: string) => accessories.findIndex((a) => a.name === name);
 const outfitOf = (kid: 'girl' | 'boy', name: string) =>
@@ -298,7 +298,7 @@ describe('painted accessories', () => {
     for (const kid of kids)
       for (const a of accessoriesFor(kid)) {
         const { sheet, frame, back }: Accessory = accessories[a]!;
-        if (sheet === 'held') expect(bags[frame]).toBeDefined();
+        if (sheet === 'held') expect(bagFor(frame)).toBeDefined();
         if (sheet !== 'piece') continue;
         for (const name of back ? [frame, back] : [frame])
           expect(pieceFor(name, kid)).toBeDefined();

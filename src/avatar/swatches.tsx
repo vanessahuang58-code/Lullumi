@@ -33,7 +33,7 @@ import {
   type PetId,
 } from './options';
 import { markingInk } from './PetLayers';
-import { bags, pieceFor } from './pieces';
+import { bagFor, pieceFor } from './pieces';
 import type { Option } from './OptionRow';
 
 type Size = { readonly w: number; readonly h: number };
@@ -151,7 +151,7 @@ function AccessoryPicture({
   }
   const parts =
     sheet === 'held'
-      ? [bags[frame]]
+      ? [bagFor(frame)]
       : [back === undefined || apart ? undefined : pieceFor(back, kid), pieceFor(frame, kid)];
   const shown = parts.flatMap((part) => part ?? []);
   const left = Math.min(...shown.map(({ box }) => box[0]));
