@@ -1,7 +1,7 @@
 """Paints the thin line of light round the home page's pictures.
 
 Needs Pillow and NumPy. Writes assets/brand/frame/line.webp: a line that melts from
-blue to purple and back, glowing on both sides. src/ui/StarFrame.tsx lays it over a
+icy blue to purple and back, glowing on both sides. src/ui/StarFrame.tsx lays it over a
 picture of this same shape. Never edit the picture by hand.
 """
 
@@ -26,12 +26,12 @@ away = np.abs(edge - 3)
 
 # Blue at the top left and bottom right, purple at the other two corners.
 turn = (0.5 + 0.5 * np.sin(2 * np.arctan2(y, x)))[..., None]
-blue, purple = np.array([70, 165, 255.0]), np.array([186, 92, 255.0])
+blue, purple = np.array([196, 218, 255.0]), np.array([190, 150, 252.0])
 color = blue * turn + purple * (1 - turn)
 
 line = np.clip(3.4 - away, 0, 1)
-near = np.exp(-((away / 9) ** 2)) * 0.75
-far = np.exp(-away / 21) * 0.62 * np.clip((ROOM - edge) / 30, 0, 1)
+near = np.exp(-((away / 9) ** 2)) * 0.6
+far = np.exp(-away / 21) * 0.5 * np.clip((ROOM - edge) / 30, 0, 1)
 # Less light inside, so it never washes over the pictures.
 glow = np.maximum(near, far) * np.where(edge < 0, np.exp(edge / 14), 1)
 white = np.maximum(line * 0.72, np.exp(-((away / 4.5) ** 2)) * 0.4)[..., None]
