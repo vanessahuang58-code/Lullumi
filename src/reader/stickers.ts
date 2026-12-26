@@ -48,12 +48,15 @@ import wornButterfly from '@/assets/starring/stickers/worn-butterfly.webp';
 import wornCap from '@/assets/starring/stickers/worn-cap.webp';
 import wornCrown from '@/assets/starring/stickers/worn-crown.webp';
 import wornGlasses from '@/assets/starring/stickers/worn-glasses.webp';
+import wornHeadScarf from '@/assets/starring/stickers/worn-head-scarf.webp';
 import wornHeadphones from '@/assets/starring/stickers/worn-headphones.webp';
 import wornHeartClip from '@/assets/starring/stickers/worn-heart-clip.webp';
 import wornHeartShades from '@/assets/starring/stickers/worn-heart-shades.webp';
 import wornHoops from '@/assets/starring/stickers/worn-hoops.webp';
 import wornKitty from '@/assets/starring/stickers/worn-kitty.webp';
+import wornKnot from '@/assets/starring/stickers/worn-knot.webp';
 import wornMidnight from '@/assets/starring/stickers/worn-midnight.webp';
+import wornPrincess from '@/assets/starring/stickers/worn-princess.webp';
 import wornRoseband from '@/assets/starring/stickers/worn-roseband.webp';
 import wornShades from '@/assets/starring/stickers/worn-shades.webp';
 import wornStarClip from '@/assets/starring/stickers/worn-star-clip.webp';
@@ -62,6 +65,7 @@ import wornStraw from '@/assets/starring/stickers/worn-straw.webp';
 import wornSun from '@/assets/starring/stickers/worn-sun.webp';
 import wornTiara from '@/assets/starring/stickers/worn-tiara.webp';
 import wornTopHat from '@/assets/starring/stickers/worn-top-hat.webp';
+import wornVelvet from '@/assets/starring/stickers/worn-velvet.webp';
 import wornWreath from '@/assets/starring/stickers/worn-wreath.webp';
 import type { LookValues } from '@/avatar/look';
 import { accessories, kidLayers, type AccessoryName } from '@/avatar/options';
@@ -144,7 +148,8 @@ const underHat: Readonly<Record<string, number>> = {
 const worn: Partial<Readonly<Record<AccessoryName, number>>> = {
   'Star cap': wornCap,
   'Star beanie': wornBeanie,
-  'Princess crown': wornCrown,
+  'Head scarf': wornHeadScarf,
+  'Princess crown': wornPrincess,
   'Royal crown': wornCrown,
   'Sparkly tiara': wornTiara,
   'Flower crown': wornWreath,
@@ -156,6 +161,8 @@ const worn: Partial<Readonly<Record<AccessoryName, number>>> = {
   'Midnight hat': wornMidnight,
   'Top hat': wornTopHat,
   'Rose headband': wornRoseband,
+  'White headband': wornKnot,
+  'Black velvet bow': wornVelvet,
   Hibiscus: wornBlossoms,
   'Star clip': wornStarClip,
   Bow: wornBow,
@@ -172,8 +179,7 @@ const worn: Partial<Readonly<Record<AccessoryName, number>>> = {
 export function stickerParts(look: LookValues) {
   const on = look.accessories.flatMap((index) => accessories[index] ?? []);
   const style = kidLayers[look.kid].hair[look.hairStyle]!;
-  // A hat with no sticker yet leaves the hair as it is.
-  const hat = on.some((a) => 'hat' in a && worn[a.name]);
+  const hat = on.some((a) => 'hat' in a);
   const drawn = (ears: boolean) =>
     on.flatMap((a) => ((a.place === 'ears') === ears ? (worn[a.name] ?? []) : []));
   return {

@@ -118,7 +118,6 @@ const sources = {
   velvet: { girl: girlVelvet, boy: boyVelvet },
   wreath: { girl: girlWreath, boy: boyWreath },
 } as const satisfies Readonly<Record<string, Readonly<Partial<Record<Kid, number>>>>>;
-export type PieceName = keyof typeof sources;
 
 interface Fit extends Readonly<Partial<Record<Kid, Box>>> {
   readonly under?: readonly string[];

@@ -273,7 +273,7 @@ export interface Accessory {
   readonly only?: Kid;
   /** The part of it behind the whole kid. */
   readonly back?: string;
-  /** Whether that part stands apart from the front, so its own picture leaves it out. */
+  /** Whether that part stands apart from the front: then only the kid shows it, not its picture in the picker. */
   readonly apart?: true;
   /** Whether it goes over the clothes and under the chin. */
   readonly under?: true;
