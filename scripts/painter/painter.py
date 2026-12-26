@@ -1,14 +1,7 @@
-"""Paints with FLUX.2 klein, plus three habits that make Stable Diffusion's tools good.
+"""Paints with FLUX.2 klein through mflux (https://github.com/filipstrand/mflux, MIT).
 
-Built on mflux (https://github.com/filipstrand/mflux, MIT), which has none of these for klein:
-
-- masked painting: the page outside the mask is put back after every step, so the new part is
-  painted to fit what surrounds it (idea: Stable Diffusion inpainting);
-- zoomed repair: a small spot is cut out, painted at full size and shrunk back, so a hand gets as
-  much detail as a whole page (idea: "Only masked" in the Stable Diffusion web UI);
-- redraw: start from a small sketch instead of from noise (idea: "Hires. fix").
-
-Written from those ideas; no Stable Diffusion code or model is used.
+It adds two things mflux lacks for klein: a start from a small sketch instead of from noise (the
+idea behind "Hires. fix" in Stable Diffusion's tools), and a refusal of prompts klein would cut.
 """
 
 from __future__ import annotations
@@ -17,7 +10,6 @@ import math
 from itertools import pairwise
 
 import mlx.core as mx
-import numpy as np
 from mflux.models.common.config.model_config import ModelConfig
 from mflux.models.common.schedulers.flow_match_euler_discrete_scheduler import (
     FlowMatchEulerDiscreteScheduler,
@@ -27,11 +19,10 @@ from mflux.models.flux2.latent_creator.flux2_latent_creator import Flux2LatentCr
 from mflux.models.flux2.variants import Flux2KleinEdit
 from mflux.models.flux2.variants.edit.flux2_klein_edit_helpers import _Flux2KleinEditHelpers
 from mflux.utils.image_util import ImageUtil
-from PIL import Image, ImageFilter
+from PIL import Image
 
 TOKEN = 16  # one latent token covers 16 x 16 pixels
 TOKEN_LIMIT = 512  # klein reads this much of a prompt and silently drops the rest
-WORK_AREA = 1024 * 1024  # the picture size klein paints best
 
 
 class Painter:
@@ -58,15 +49,11 @@ class Painter:
         references: list[Image.Image] | None = None,
         start: Image.Image | None = None,
         strength: float = 1.0,
-        mask: Image.Image | None = None,
     ) -> Image.Image:
         """Paints one picture.
 
         `start` is a picture to begin from: `strength` 1 repaints it completely, lower keeps more.
-        With `mask` only its white area changes.
         """
-        if mask is not None and start is None:
-            raise ValueError('A mask needs a start picture to keep.')
         if not 0 < strength <= 1:
             raise ValueError('Strength goes from just above 0 to 1.')
         if strength < 1 and start is None:
@@ -83,60 +70,19 @@ class Painter:
             seed=seed, height=height, width=width, batch_size=1
         )
         sigmas = schedule(steps, rows * columns, strength)
-        clean = None if start is None else self._encode(_fit(start, size))
-        latents = noise if clean is None else _noised(clean, noise, sigmas[0])
-        free = None if mask is None else _token_mask(_fit(mask.convert('L'), size))
+        latents = noise
+        if start is not None:
+            fitted = start if start.size == size else start.resize(size, Image.LANCZOS)
+            latents = (1 - sigmas[0]) * self._encode(fitted) + sigmas[0] * noise
 
         for now, then in pairwise(sigmas):
             direction = self._direction(latents, ids, text, now, reference)
             latents = latents + (then - now) * direction
-            if free is not None:
-                latents = free * latents + (1 - free) * _noised(clean, noise, then)
             latents = latents.astype(noise.dtype)
             mx.eval(latents)
 
         packed = latents.reshape(1, rows, columns, -1).transpose(0, 3, 1, 2)
         return ImageUtil.to_pil(self.model.vae.decode_packed_latents(packed))
-
-    def repair(
-        self,
-        page: Image.Image,
-        mask: Image.Image,
-        prompt: str,
-        *,
-        seed: int,
-        references: list[Image.Image] | None = None,
-        steps: int = 4,
-        margin: float = 0.5,
-        feather: int = 12,
-    ) -> Image.Image:
-        """Repaints the white area of `mask` zoomed in, and leaves every other pixel as it was.
-
-        `margin` is how much of the page around the spot the painter sees, as a share of the spot's
-        longest side. The cut-out goes in as image 1, before `references`, with the spot
-        filled in from its surroundings: klein copies whatever it sees there, mistakes included.
-        """
-        page = page.convert('RGB')
-        mask = _fit(mask.convert('L'), page.size)
-        soft = _feathered(mask, feather)
-        box = zoom_box(mask, margin, feather)
-        cutout = page.crop(box)
-        size = work_size(cutout.size)
-        large = cutout.resize(size, Image.LANCZOS)
-        edge = soft.crop(box)
-        covered = fill(large, _fit(edge.point(lambda value: 255 * (value > 0)), size))
-        painted = self.paint(
-            prompt,
-            seed=seed,
-            size=size,
-            steps=steps,
-            references=[covered, *(references or [])],
-            start=covered,
-            mask=edge,
-        )
-        result = page.copy()
-        result.paste(painted.resize(cutout.size, Image.LANCZOS), box[:2], edge)
-        return result
 
     def _read(self, prompt: str) -> tuple[mx.array, mx.array]:
         count = self.count_tokens(prompt)
@@ -196,74 +142,3 @@ def schedule(steps: int, tokens: int, strength: float) -> list[float]:
     first = strength / (strength + shift * (1 - strength))
     evenly = [first * (1 - i / steps) for i in range(steps)]
     return [shift * t / (shift * t + 1 - t) for t in evenly] + [0.0]
-
-
-def zoom_box(
-    mask: Image.Image, margin: float, feather: int = 0, smallest: int = 256
-) -> tuple[int, int, int, int]:
-    """The part of the page to zoom in on: the spot, some surroundings, and at least `smallest`."""
-    spot = mask.getbbox()
-    if spot is None:
-        raise ValueError('The mask is empty: paint the spot to repair in white.')
-    # At least the whole soft edge, which grows and then blurs by `feather`.
-    extra = max(2 * feather, margin * max(spot[2] - spot[0], spot[3] - spot[1]))
-
-    def side(low: int, high: int, limit: int) -> tuple[int, int]:
-        length = min(limit, max(smallest, round(high - low + 2 * extra)))
-        begin = min(max(0, (low + high - length) // 2), limit - length)
-        return begin, begin + length
-
-    left, right = side(spot[0], spot[2], mask.width)
-    top, bottom = side(spot[1], spot[3], mask.height)
-    return left, top, right, bottom
-
-
-def work_size(size: tuple[int, int]) -> tuple[int, int]:
-    """The same shape at the size klein paints best."""
-    scale = math.sqrt(WORK_AREA / (size[0] * size[1]))
-    width, height = (max(TOKEN, round(side * scale / TOKEN) * TOKEN) for side in size)
-    return width, height
-
-
-def fill(picture: Image.Image, hole: Image.Image, detail: int = 96) -> Image.Image:
-    """Covers the hole with a smooth blend of the colors around it."""
-    scale = detail / max(picture.size)
-    size = tuple(max(1, round(side * scale)) for side in picture.size)
-    # A small pixel is only known if no part of it lies in the hole.
-    unknown = np.asarray(hole.resize(size, Image.BOX))[..., None] > 0
-    if unknown.all():
-        raise ValueError('Nothing around the hole to fill it from: use `paint` for a whole page.')
-    known = np.asarray(picture.resize(size, Image.BOX)).astype(np.float32)
-    colors = np.where(unknown, known[~unknown[..., 0]].mean(axis=0), known)
-    # Each pass carries colors one small pixel further, and this many even them out.
-    for _ in range(detail * 10):
-        around = np.pad(colors, ((1, 1), (1, 1), (0, 0)), mode='edge')
-        average = (around[2:, 1:-1] + around[:-2, 1:-1] + around[1:-1, 2:] + around[1:-1, :-2]) / 4
-        colors = np.where(unknown, average, known)
-    smooth = Image.fromarray(colors.round().astype(np.uint8)).resize(picture.size, Image.BICUBIC)
-    return Image.composite(smooth, picture, hole)
-
-
-def _noised(clean: mx.array, noise: mx.array, sigma: float) -> mx.array:
-    return (1 - sigma) * clean + sigma * noise
-
-
-def _fit(picture: Image.Image, size: tuple[int, int]) -> Image.Image:
-    return picture if picture.size == size else picture.resize(size, Image.LANCZOS)
-
-
-def _feathered(mask: Image.Image, feather: int) -> Image.Image:
-    """Softens the edge outward, so the whole marked spot is still fully repainted."""
-    if feather <= 0:
-        return mask
-    grown = mask.filter(ImageFilter.MaxFilter(2 * feather + 1))
-    # A box blur reaches exactly `feather` pixels, so the marked spot stays white.
-    return grown.filter(ImageFilter.BoxBlur(feather))
-
-
-def _token_mask(mask: Image.Image) -> mx.array:
-    """1 for every token the mask touches, so no old paint is left under the soft edge."""
-    pixels = np.asarray(mask)
-    rows, columns = pixels.shape[0] // TOKEN, pixels.shape[1] // TOKEN
-    touched = pixels.reshape(rows, TOKEN, columns, TOKEN).max(axis=(1, 3)) > 0
-    return mx.array(touched.reshape(1, -1, 1).astype(np.float32))

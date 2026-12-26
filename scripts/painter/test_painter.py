@@ -8,7 +8,7 @@ import unittest
 import mlx.core as mx
 import numpy as np
 from page_prompt import build, positive, read_recipe, style_lines
-from painter import Painter, fill, schedule, work_size, zoom_box
+from painter import Painter, schedule
 from PIL import Image
 
 RED, GREEN, BLUE = (255, 0, 0), (0, 255, 0), (0, 0, 255)
@@ -60,7 +60,6 @@ class ColorPainter(Painter):
     def _references(self, pictures):
         if not pictures:
             return None
-        self.shown = pictures
         count = sum(p.width * p.height // 256 for p in pictures)
         return mx.zeros((1, count, 3)), mx.zeros((1, count, 4), dtype=mx.int32)
 
@@ -93,39 +92,10 @@ class PainterTest(unittest.TestCase):
         self.assertEqual(picture.size, (64, 32))
         self.assert_color(picture, (30, 20), RED)
 
-    def test_changes_only_the_masked_part(self):
-        mask = Image.new('L', (64, 64))
-        mask.paste(255, (0, 0, 32, 64))
-        picture = color_painter().paint(
-            'red', seed=1, size=(64, 64), start=Image.new('RGB', (64, 64), BLUE), mask=mask
-        )
-        self.assert_color(picture, (8, 40), RED)
-        self.assert_color(picture, (40, 40), BLUE)
-
-    def test_repair_zooms_in_and_leaves_the_rest_untouched(self):
-        pixels = np.random.default_rng(0).integers(0, 255, (800, 1200, 3), dtype=np.uint8)
-        page = Image.fromarray(pixels)
-        mask = Image.new('L', page.size)
-        mask.paste(255, (1100, 700, 1160, 760))
-        painter = color_painter()
-        fixed = painter.repair(page, mask, 'green', seed=1, references=[Image.new('RGB', (64, 64))])
-        self.assert_color(fixed, (1130, 730), GREEN)
-        self.assert_color(fixed, (1100, 700), GREEN)
-        changed = np.argwhere((np.asarray(fixed) != pixels).any(axis=2))
-        # The soft edge reaches 24 pixels (twice the feather) past the marked spot.
-        self.assertEqual(changed.min(axis=0).tolist(), [676, 1076])
-        self.assertEqual(changed.max(axis=0).tolist(), [783, 1183])
-        self.assertEqual(painter.shown[0].size, (1024, 1024))
-        self.assertEqual(len(painter.shown), 2)
-
-    def test_repair_hides_the_old_mistake_from_the_painter(self):
-        page = Image.new('RGB', (512, 512), BLUE)
-        page.paste(RED, (200, 200, 260, 260))
-        mask = Image.new('L', page.size)
-        mask.paste(255, (200, 200, 260, 260))
-        painter = color_painter()
-        painter.repair(page, mask, 'green', seed=1)
-        self.assertEqual(np.asarray(painter.shown[0])[..., 0].max(), 0)
+    def test_paints_over_a_sketch(self):
+        sketch = Image.new('RGB', (32, 32), BLUE)
+        picture = color_painter().paint('red', seed=1, size=(64, 64), start=sketch, strength=0.6)
+        self.assert_color(picture, (40, 40), RED)
 
     def test_refuses_what_it_cannot_paint(self):
         painter = color_painter()
@@ -133,8 +103,6 @@ class PainterTest(unittest.TestCase):
             painter.paint('red', seed=1, size=(60, 64))
         with self.assertRaises(ValueError):
             painter.paint('red', seed=1, strength=0.5)
-        with self.assertRaises(ValueError):
-            painter.repair(Image.new('RGB', (64, 64)), Image.new('L', (64, 64)), 'red', seed=1)
 
     def test_refuses_a_prompt_that_would_be_cut(self):
         with self.assertRaisesRegex(ValueError, '600 tokens'):
@@ -151,25 +119,6 @@ class HelpersTest(unittest.TestCase):
         almost = schedule(4, 4096, 0.999999)
         for a, b in zip(almost, full):
             self.assertAlmostEqual(a, b, places=3)
-
-    def test_fills_a_hole_from_its_surroundings(self):
-        picture = Image.new('RGB', (96, 96), BLUE)
-        picture.paste(GREEN, (48, 0, 96, 96))
-        picture.paste(RED, (30, 30, 66, 66))
-        hole = Image.new('L', picture.size)
-        hole.paste(255, (30, 30, 66, 66))
-        filled = np.asarray(fill(picture, hole)).astype(int)
-        self.assertEqual(filled[..., 0].max(), 0)
-        self.assertGreater(filled[48, 32, 2], filled[48, 63, 2])
-        self.assertEqual(filled[5, 5].tolist(), list(BLUE))
-        with self.assertRaisesRegex(ValueError, 'whole page'):
-            fill(picture, Image.new('L', picture.size, 255))
-
-    def test_zoom_box_stays_on_the_page(self):
-        mask = Image.new('L', (1000, 600))
-        mask.paste(255, (980, 10, 1000, 40))
-        self.assertEqual(zoom_box(mask, 0.5), (744, 0, 1000, 256))
-        self.assertEqual(work_size((256, 256)), (1024, 1024))
 
 
 class PagePromptTest(unittest.TestCase):
