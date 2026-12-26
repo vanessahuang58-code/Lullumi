@@ -158,7 +158,7 @@ function StyleCard({ style, why, rank, picked, onPress }: CardProps) {
     >
       <View style={[styles.art, { backgroundColor: b ?? brand.violet }]}>
         {picture ? (
-          <Image source={{ uri: picture }} style={StyleSheet.absoluteFill} resizeMode="cover" />
+          <Image source={picture} style={StyleSheet.absoluteFill} resizeMode="cover" />
         ) : (
           // Until a style's sample is painted, a little splash of its own colours.
           <>

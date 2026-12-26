@@ -1,4 +1,8 @@
+import type { ImageSourcePropType } from 'react-native';
+
 import { paintedPages } from '@/reader/paintedPages';
+
+import { sampleImages } from './sampleImages';
 
 /**
  * A painted page that shows each style, by style number: a page of a library book painted in
@@ -15,8 +19,14 @@ const bookPages: Readonly<Record<number, readonly [story: string, page: number]>
   187: ['lantern-that-wouldnt-let-go', 1],
 };
 
-/** The address of a picture that shows a style, or undefined until one is painted. */
-export function stylePicture(number: number): string | undefined {
+/**
+ * A picture that shows a style: its own sample, else a library page painted in it, else
+ * undefined until one is painted.
+ */
+export function stylePicture(number: number): ImageSourcePropType | undefined {
+  const own = sampleImages[number];
+  if (own !== undefined) return own;
   const [story, page] = bookPages[number] ?? [];
-  return story && page ? paintedPages.get(story)?.[page - 1] : undefined;
+  const uri = story && page ? paintedPages.get(story)?.[page - 1] : undefined;
+  return uri ? { uri } : undefined;
 }

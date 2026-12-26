@@ -10,6 +10,7 @@ node scripts/art-match/match.mjs --diversity 40 # 0 = always the best match, 100
 node scripts/art-match/dashboard.mjs <folder>   # the review page (index.html + data.json)
 node scripts/art-match/recommend.mjs "a sleepy owl" --bedtime  # the 12 looks the app offers
 node scripts/art-match/app-styles.mjs           # after changing a style: the app's catalog
+node scripts/art-match/style-samples.mjs        # after adding assets/style-samples/NNN.webp
 ```
 
 Needs Node 22.18 or later (it loads the stories' TypeScript directly). The review page loads
