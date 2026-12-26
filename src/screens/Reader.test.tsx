@@ -3,7 +3,6 @@ import { beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 
 import { loadSaved, save } from '@/storage/device';
-import { translations } from '@/stories/translations';
 import { ThemeRoot } from '@/theme/ThemeRoot';
 
 import { Reader } from './Reader';
@@ -20,11 +19,19 @@ jest.mock('expo-router', () => ({
 jest.mock('expo-speech', () => ({
   speak: jest.fn(),
   stop: jest.fn(() => Promise.resolve()),
+  // A device with Spanish for Mexico but none for the US, like many iPhones.
+  getAvailableVoicesAsync: jest.fn(() =>
+    Promise.resolve([
+      { identifier: 'en-voice', language: 'en-US' },
+      { identifier: 'mx-voice', language: 'es-MX' },
+    ]),
+  ),
 }));
 const speech = jest.requireMock<{ speak: jest.Mock; stop: jest.Mock }>('expo-speech');
 
 jest.mock('@/stories/library');
 jest.mock('@/stories/choiceArt');
+jest.mock('@/stories/translations');
 const { mockLoad } = jest.requireMock<{ mockLoad: { fails: number } }>('@/stories/library');
 
 function renderReader(book?: string) {
@@ -149,29 +156,30 @@ describe('Reader', () => {
     expect(screen.getByRole('button', { name: 'Read it to me' })).toBeTruthy();
   });
 
-  it('reads a translated book in its own language', async () => {
-    // Jest can't run `import()`, so the Spanish words load with `require`.
-    jest
-      .spyOn(translations.es, 'night-the-stars-fell-down')
-      .mockImplementationOnce(() =>
-        Promise.resolve(jest.requireActual('@/stories/translations/es/night-the-stars-fell-down')),
-      );
+  it('reads a translated book, and its question aloud, in the family’s language', async () => {
     save('language', { language: 'es' });
     renderReader('night-the-stars-fell-down');
-    await openAs('Arya');
-    next();
-    next();
-    fireEvent.click(await screen.findByRole('button', { name: 'Read it to me' }));
-    await screen.findByRole('button', { name: 'Stop reading' });
+    fireEvent.change(await screen.findByPlaceholderText('Nombre del niño o la niña'), {
+      target: { value: 'Arya' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: /Abrir el libro/ }));
+    const nextPage = () =>
+      fireEvent.click(screen.getByRole('button', { name: 'Página siguiente' }));
+    nextPage();
+    nextPage();
+    fireEvent.click(screen.getByRole('button', { name: 'Léemelo' }));
+    await screen.findByRole('button', { name: 'Dejar de leer' });
+    const [text, options] = speech.speak.mock.calls[0]!;
+    expect(text).toContain('Arya');
+    expect(options).toMatchObject({ language: 'es-US', voice: 'mx-voice' });
     const done = () =>
       act(() => (speech.speak.mock.calls.at(-1)![1] as { onDone: () => void }).onDone());
     done();
     done();
-    expect(speech.speak.mock.calls.map(([text]) => text).slice(1)).toEqual([
-      'En un bolsillo?',
-      'O en las manos?',
+    expect(speech.speak.mock.calls.map(([said]) => said).slice(1)).toEqual([
+      '¿En un bolsillo?',
+      '¿O en las manos?',
     ]);
-    expect(speech.speak.mock.calls[0]![1]).toMatchObject({ language: 'es-ES' });
   });
 
   it('stops reading when an answer is picked, and never stops a voice it did not start', async () => {

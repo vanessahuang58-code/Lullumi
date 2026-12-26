@@ -16,17 +16,18 @@ import { Link } from 'expo-router';
 import { useState } from 'react';
 import { StyleSheet } from 'react-native';
 
-import { tellAGrownUp, TuckedAway } from '@/safety/KindNotes';
+import { TuckedAway } from '@/safety/KindNotes';
 import { useKindWords } from '@/safety/useKindWords';
 import { storyPages, storyVersion, stretchAvailable, withName } from '@/stories/starter/reading';
 import { themes } from '@/theme/themes';
 import { Page } from '@/ui/Page';
-import { schoolGradeLabels, schoolGrades, wordStretches, wordStretchLabels } from '@/words/grades';
+import { schoolGrades, wordStretches } from '@/words/grades';
 
 import type { Book, Picture } from './books';
 import { keepUnscrolled } from './keepUnscrolled';
 import { MovingPicture } from './MovingPicture';
 import { Question } from './Question';
+import { readerWords, type ReaderWords } from './readerWords';
 import {
   getBookmark,
   getReaderSettings,
@@ -55,6 +56,7 @@ type Place =
 
 function BookFlow({ book, night }: { readonly book: Book; readonly night: boolean }) {
   const { story } = book;
+  const say = readerWords[book.language ?? 'en'];
   const ctrl = useController();
   const settings = useSuspense(getReaderSettings);
   const bookmark = useSuspense(getBookmark, { book: story.id });
@@ -122,9 +124,10 @@ function BookFlow({ book, night }: { readonly book: Book; readonly night: boolea
     return (
       <Page>
         <Ending
+          say={say}
           icon="🔖"
-          title={`Sweet dreams, ${name}.`}
-          note="Your place is saved. Tomorrow the story starts right where you stopped."
+          title={say.sweetDreams(name)}
+          note={say.placeSaved}
           onAgain={undefined}
         />
       </Page>
@@ -144,7 +147,7 @@ function BookFlow({ book, night }: { readonly book: Book; readonly night: boolea
           <BookPage
             picture={book.pictures[step.page]!}
             night={night}
-            pageLabel={`Page ${step.page + 1} of ${pages.length}`}
+            pageLabel={say.pageOf(step.page + 1, pages.length)}
             line={line === undefined ? undefined : withName(line, name)}
             text={pages[step.page]!}
           />
@@ -154,6 +157,7 @@ function BookFlow({ book, night }: { readonly book: Book; readonly night: boolea
         const moment = story.choices![step.choice]!;
         return (
           <Question
+            say={say}
             ask={withName(moment.ask, name)}
             answers={moment.options.map((o, i) => ({
               ...o,
@@ -164,13 +168,13 @@ function BookFlow({ book, night }: { readonly book: Book; readonly night: boolea
             onPick={(option) => pick(step.choice, option, at)}
             picture={book.pictures[moment.afterPage - 1]!}
             night={night}
-            language={book.language ?? 'en'}
           />
         );
       }
       case 'rest':
         return (
           <RestOrContinue
+            say={say}
             name={name}
             onKeepGoing={() => keepGoing(at)}
             onBookmark={() => bookmarkForTomorrow(at)}
@@ -179,16 +183,18 @@ function BookFlow({ book, night }: { readonly book: Book; readonly night: boolea
       case 'end':
         return night ? (
           <Ending
+            say={say}
             icon="🌙"
-            title={`Goodnight, ${name}.`}
-            note={`For grown-ups: ${story.lesson}`}
+            title={say.goodnight(name)}
+            note={say.forGrownUps(story.lesson)}
             onAgain={() => setPlace({ at: 'cover' })}
           />
         ) : (
           <Ending
+            say={say}
             icon="🎉"
-            title={`Adventure complete, ${name}!`}
-            note={`For grown-ups: ${story.lesson}`}
+            title={say.adventureComplete(name)}
+            note={say.forGrownUps(story.lesson)}
             onAgain={() => setPlace({ at: 'cover' })}
           />
         );
@@ -214,7 +220,7 @@ function BookFlow({ book, night }: { readonly book: Book; readonly night: boolea
           variant="ghost"
           tone="neutral"
           size="lg"
-          accessibilityLabel="Back a page"
+          accessibilityLabel={say.backAPage}
           disabled={current === 0}
           onPress={() => goTo(current - 1)}
         >
@@ -224,7 +230,7 @@ function BookFlow({ book, night }: { readonly book: Book; readonly night: boolea
           variant="ghost"
           tone="neutral"
           size="lg"
-          accessibilityLabel="Close the book"
+          accessibilityLabel={say.closeTheBook}
           onPress={() => setPlace({ at: 'cover' })}
         >
           ✕
@@ -233,7 +239,7 @@ function BookFlow({ book, night }: { readonly book: Book; readonly night: boolea
           variant="soft"
           tone="accent"
           size="lg"
-          accessibilityLabel="Next page"
+          accessibilityLabel={say.nextPage}
           disabled={next === undefined}
           onPress={() => next !== undefined && goTo(next)}
         >
@@ -263,6 +269,7 @@ function Cover({
   readonly onResume: (heroName: string) => void;
 }) {
   const { story } = book;
+  const say = readerWords[book.language ?? 'en'];
   const ready = hero.name.trim().length > 0;
   const kindWords = useKindWords({
     text: hero.name,
@@ -281,7 +288,7 @@ function Cover({
       <Stack gap="5">
         <Inline gap="2" align="center" wrap="nowrap">
           <Link href="/library" replace asChild>
-            <Button variant="ghost" tone="neutral" size="lg" accessibilityLabel="Back to the shelf">
+            <Button variant="ghost" tone="neutral" size="lg" accessibilityLabel={say.backToShelf}>
               ←
             </Button>
           </Link>
@@ -292,38 +299,38 @@ function Cover({
 
         <MovingPicture
           picture={book.pictures[0]!}
-          label={`Cover of ${story.title}`}
+          label={say.coverOf(story.title)}
           night={story.mood === 'bedtime'}
         />
 
         <Text role="body" tone="secondary">
-          {withName(story.blurb, hero.name.trim() || 'your child')}
+          {withName(story.blurb, hero.name.trim() || say.yourChild)}
         </Text>
 
         <Stack gap="2">
           <Text role="label" nativeID="hero-name">
-            Who is the hero?
+            {say.whoIsTheHero}
           </Text>
           <Input
             size="lg"
             value={hero.name}
             onChangeText={kindWords.change}
-            placeholder="Child's name"
+            placeholder={say.childsName}
             accessibilityLabelledBy="hero-name"
             autoComplete="off"
             maxLength={24}
           />
           {kindWords.worry === undefined ? null : (
             <Text role="body" testID="worry">
-              💛 {tellAGrownUp}
+              💛 {say.tellAGrownUp}
             </Text>
           )}
-          {kindWords.tuckedAway ? <TuckedAway /> : null}
+          {kindWords.tuckedAway ? <TuckedAway text={say.tuckedAway} /> : null}
         </Stack>
 
         <Choices
-          label="School grade"
-          options={schoolGrades.map((grade) => ({ value: grade, text: schoolGradeLabels[grade] }))}
+          label={say.schoolGrade}
+          options={schoolGrades.map((grade) => ({ value: grade, text: say.grades[grade] }))}
           value={hero.grade}
           onChange={(grade) =>
             onHeroChange({
@@ -334,10 +341,10 @@ function Cover({
           }
         />
         <Choices
-          label="Words"
+          label={say.words}
           options={wordStretches.map((words) => ({
             value: words,
-            text: wordStretchLabels[words],
+            text: say.stretches[words],
             disabled: !stretchAvailable(hero.grade, words),
           }))}
           value={hero.words}
@@ -347,7 +354,7 @@ function Cover({
         <Inline gap="3" wrap="wrap">
           {resumeAt > 0 ? (
             <Button tone="accent" size="lg" disabled={!ready} onPress={() => whenNamed(onResume)}>
-              🔖 Keep reading
+              {say.keepReading}
             </Button>
           ) : null}
           <Button
@@ -357,7 +364,7 @@ function Cover({
             disabled={!ready}
             onPress={() => whenNamed(onOpen)}
           >
-            {resumeAt > 0 ? '↺ Start over' : '📖 Open the book'}
+            {resumeAt > 0 ? say.startOver : say.openTheBook}
           </Button>
         </Inline>
       </Stack>
@@ -439,10 +446,12 @@ function BookPage({
 
 /** Night mode's pause after eight pages: keep going, or bookmark and sleep. */
 function RestOrContinue({
+  say,
   name,
   onKeepGoing,
   onBookmark,
 }: {
+  readonly say: ReaderWords;
   readonly name: string;
   readonly onKeepGoing: () => void;
   readonly onBookmark: () => void;
@@ -454,14 +463,14 @@ function RestOrContinue({
           🌙
         </Text>
         <Heading level="2" size="md" style={styles.center}>
-          {`What a journey, ${name}! Keep going, or save your place and say goodnight?`}
+          {say.journey(name)}
         </Heading>
         <Stack gap="3" align="stretch" style={styles.answers}>
           <Button tone="accent" variant="soft" size="lg" onPress={onKeepGoing}>
-            📖 Keep going
+            {say.keepGoing}
           </Button>
           <Button tone="accent" size="lg" onPress={onBookmark}>
-            🔖 Save my place
+            {say.saveMyPlace}
           </Button>
         </Stack>
       </Stack>
@@ -471,11 +480,13 @@ function RestOrContinue({
 
 /** The last screen: goodnight in Night mode, a cheer in Day mode. */
 function Ending({
+  say,
   icon,
   title,
   note,
   onAgain,
 }: {
+  readonly say: ReaderWords;
   readonly icon: string;
   readonly title: string;
   readonly note: string;
@@ -497,12 +508,12 @@ function Ending({
         <Inline gap="3" wrap="wrap" justify="center">
           {onAgain ? (
             <Button tone="accent" variant="soft" size="lg" onPress={onAgain}>
-              ↺ Read again
+              {say.readAgain}
             </Button>
           ) : null}
           <Link href="/library" replace asChild>
             <Button tone="accent" size="lg">
-              📚 Back to the shelf
+              {say.shelf}
             </Button>
           </Link>
         </Inline>

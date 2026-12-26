@@ -13,11 +13,11 @@ import { useEffect, useRef, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Animated, { css } from 'react-native-reanimated';
 
-import type { Language } from '@/language/language';
 import { brand, galaxy } from '@/theme/palette';
 
 import type { Picture } from './books';
 import { MovingPicture } from './MovingPicture';
+import type { ReaderWords } from './readerWords';
 
 /** One answer a child can tap: a big picture to pick by, and its words. */
 export interface Answer {
@@ -33,14 +33,16 @@ export interface Answer {
  * picture on a glowing moon, so a child who can't read yet can still choose.
  */
 export function Question({
+  say,
   ask,
   answers,
   picked,
   onPick,
   picture,
   night,
-  language,
 }: {
+  /** The reader's words and voice, in the story's language. */
+  readonly say: ReaderWords;
   readonly ask: string;
   readonly answers: readonly Answer[];
   /** The answer picked before, or -1 for none yet. */
@@ -49,18 +51,16 @@ export function Question({
   /** The painting of the page just read, so the question sits in its scene. */
   readonly picture: Picture;
   readonly night: boolean;
-  /** The language of the words, for the voice that reads them. */
-  readonly language: Language;
 }) {
   const shown = usePagerIsActive();
-  const reader = useReadAloud(ask, answers, { night, language, shown });
+  const reader = useReadAloud(say, ask, answers, night, shown);
   // Pages out of sight in a pager stay still, like their pictures.
   const still = useReducedMotion() || !shown;
   return (
     <Stack gap="5" style={styles.moment}>
-      <MovingPicture picture={picture} label="The story so far" night={night} wide />
+      <MovingPicture picture={picture} label={say.storySoFar} night={night} wide />
       <View style={styles.askRow}>
-        <ReadAloudButton reading={reader.part !== undefined} onPress={reader.toggle} />
+        <ReadAloudButton say={say} reading={reader.part !== undefined} onPress={reader.toggle} />
         <Heading level="2" size="lg" style={[styles.center, styles.shrink]}>
           {ask}
         </Heading>
@@ -90,14 +90,16 @@ export function Question({
 type Part = 'ask' | number;
 
 /**
- * Reads the question and then each answer aloud in the device's voice, for a
+ * Reads the question and then each answer aloud in the device's voice for the story's language, for a
  * child who can't read it yet, and says which part it is on so that answer's
  * card can light up. Slower at night. Stops when the page is left.
  */
 function useReadAloud(
+  say: ReaderWords,
   ask: string,
   answers: readonly Answer[],
-  { night, language, shown }: { night: boolean; language: Language; shown: boolean },
+  night: boolean,
+  shown: boolean,
 ) {
   const [part, setPart] = useState<Part | undefined>(undefined);
   // Each reading gets a number, so a stopped one can't light a card up later.
@@ -122,9 +124,11 @@ function useReadAloud(
       { part: 'ask', text: ask },
       ...answers.map((answer, index) => ({
         part: index,
-        text: voices[language].answer(answer.label, index),
+        text: say.answerAsked(answer.label, index),
       })),
     ];
+    // The device's voice for the story's language, found before the first line.
+    let voice: Speech.Voice | undefined;
     const sayFrom = (at: number) => {
       const line = lines[at];
       if (run.current !== mine) return;
@@ -135,7 +139,8 @@ function useReadAloud(
       }
       setPart(line.part);
       Speech.speak(line.text, {
-        language: voices[language].code,
+        language: say.voice,
+        voice: voice?.identifier,
         rate: night ? 0.8 : 0.9,
         pitch: 1.05,
         onDone: () => sayFrom(at + 1),
@@ -146,7 +151,10 @@ function useReadAloud(
         },
       });
     };
-    void Speech.stop().then(() => sayFrom(0));
+    void Promise.all([Speech.stop(), voiceFor(say.voice)]).then(([, found]) => {
+      voice = found;
+      sayFrom(0);
+    });
   };
 
   return { part, stop, toggle: () => (part === undefined ? read() : stop()) };
@@ -167,41 +175,39 @@ function endReading(
   void Speech.stop().then(after);
 }
 
-/** Ends with its own ! or ?, so it is read as it is. */
-const ended = /[!?.…！？。]$/;
+/** The device's voices, asked for once. */
+let voices: Promise<readonly Speech.Voice[]> | undefined;
 
-/** "A raincoat" as said after "or": "a raincoat". */
-const lowerFirst = (text: string) =>
-  text.replace(/^\p{Lu}(?=[\p{Ll} ])/u, (first) => first.toLowerCase());
-
-/** The first answer read as a question, the next ones after "or": "A raincoat?", "Or an umbrella?" */
-const orAnswers =
-  (or: (label: string) => string, mark: string) => (label: string, index: number) => {
-    const said = index === 0 ? label : or(label);
-    return ended.test(said) ? said : `${said}${mark}`;
-  };
-
-/** Each language's voice, and how it reads the answers. */
-const voices: Readonly<
-  Record<Language, { code: string; answer: (label: string, index: number) => string }>
-> = {
-  en: { code: 'en-US', answer: orAnswers((label) => `Or ${lowerFirst(label)}`, '?') },
-  es: { code: 'es-ES', answer: orAnswers((label) => `O ${lowerFirst(label)}`, '?') },
-  zh: { code: 'zh-CN', answer: orAnswers((label) => `还是${label}`, '？') },
-};
+/**
+ * A voice on this device for a language tag: the exact one, else any voice of the same language
+ * (an iPhone may have Spanish for Mexico but not for the US), so a Spanish story is never read in
+ * an English voice. None when the device can't list its voices; the language tag alone then picks.
+ */
+async function voiceFor(tag: string): Promise<Speech.Voice | undefined> {
+  voices ??= Speech.getAvailableVoicesAsync().catch(() => []);
+  const all = await voices;
+  const base = tag.split('-')[0]!.toLowerCase();
+  const normal = (language: string) => language.replace('_', '-').toLowerCase();
+  return (
+    all.find((voice) => normal(voice.language) === tag.toLowerCase()) ??
+    all.find((voice) => normal(voice.language).split('-')[0] === base)
+  );
+}
 
 /** A big round speaker button by the question: tap to hear it, tap again to stop. */
 function ReadAloudButton({
+  say,
   reading,
   onPress,
 }: {
+  readonly say: ReaderWords;
   readonly reading: boolean;
   readonly onPress: () => void;
 }) {
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={reading ? 'Stop reading' : 'Read it to me'}
+      accessibilityLabel={reading ? say.stopReading : say.readItToMe}
       onPress={onPress}
       style={({ pressed, hovered }) => [
         styles.speaker,

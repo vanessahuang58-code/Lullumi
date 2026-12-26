@@ -19,8 +19,8 @@ export interface Book {
   readonly pictures: readonly Picture[];
   /** A picture of each answer at its choice moments, one list per moment; none for a made story. */
   readonly answers?: readonly (readonly Picture[])[] | undefined;
-  /** The language its words are in; English when the book isn't translated. */
-  readonly language?: Language | undefined;
+  /** The language the story's words are in, which the reader around them speaks too; English when left out. */
+  readonly language?: Language;
 }
 
 /** A round clock face painted in a (square) picture, as fractions of its side. */
@@ -73,24 +73,24 @@ export class BookLoadError extends Error {
 export async function loadBook(id: string, language: Language = 'en'): Promise<Book | null> {
   const entry = libraryById.get(id);
   if (!entry) return null;
-  const translation = translationOf(id, language);
   const [english, words, answers] = await Promise.all([
     entry.load(),
-    translation?.().then((file) => file.default),
+    translationOf(id, language)?.(),
     // The answer pictures are extra: without them the cards show each answer's emoji.
-    choiceArt[id]?.().then(
-      (file) => file.default,
-      () => undefined,
-    ),
-  ]).catch((cause: unknown) => {
-    throw new BookLoadError(id, language, { cause });
-  });
-  const story = words ? inLanguage(english.default, words) : english.default;
-  const read = { story, answers, language: words ? language : 'en' } as const;
+    choiceArt[id]?.().catch(() => undefined),
+  ]).then(
+    ([file, translated, drawings]) =>
+      [file.default, translated?.default, drawings?.default] as const,
+    (cause: unknown) => {
+      throw new BookLoadError(id, language, { cause });
+    },
+  );
+  const story = words ? inLanguage(english, words) : english;
+  const spoken: Language = words ? language : 'en';
   const painted = paintedPages.get(id);
-  if (painted) return { ...read, pictures: painted };
+  if (painted) return { story, pictures: painted, answers, language: spoken };
   const cover = drawnCover(id);
-  return { ...read, pictures: story.scenes.map(() => cover) };
+  return { story, pictures: story.scenes.map(() => cover), answers, language: spoken };
 }
 
 /** One book, ready to read in a language; a book's words never change while the app runs. */
