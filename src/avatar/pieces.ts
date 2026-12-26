@@ -1,6 +1,8 @@
+import boyAntlers from '@/assets/avatar/pieces/boy-antlers.webp';
 import boyBackpack from '@/assets/avatar/pieces/boy-backpack.webp';
 import boyBackpackBehind from '@/assets/avatar/pieces/boy-backpackBehind.webp';
 import boyBeanie from '@/assets/avatar/pieces/boy-beanie.webp';
+import boyBearEars from '@/assets/avatar/pieces/boy-bearEars.webp';
 import boyBow from '@/assets/avatar/pieces/boy-bow.webp';
 import boyBowtie from '@/assets/avatar/pieces/boy-bowtie.webp';
 import boyBunny from '@/assets/avatar/pieces/boy-bunny.webp';
@@ -8,6 +10,8 @@ import boyButterfly from '@/assets/avatar/pieces/boy-butterfly.webp';
 import boyCap from '@/assets/avatar/pieces/boy-cap.webp';
 import boyChain from '@/assets/avatar/pieces/boy-chain.webp';
 import boyCrown from '@/assets/avatar/pieces/boy-crown.webp';
+import boyFoxEars from '@/assets/avatar/pieces/boy-foxEars.webp';
+import boyHeadChain from '@/assets/avatar/pieces/boy-headChain.webp';
 import boyHeadphones from '@/assets/avatar/pieces/boy-headphones.webp';
 import boyHeadphonesBehind from '@/assets/avatar/pieces/boy-headphonesBehind.webp';
 import boyHeart from '@/assets/avatar/pieces/boy-heart.webp';
@@ -17,6 +21,7 @@ import boyKnot from '@/assets/avatar/pieces/boy-knot.webp';
 import boyMidnight from '@/assets/avatar/pieces/boy-midnight.webp';
 import boyMidnightBehind from '@/assets/avatar/pieces/boy-midnightBehind.webp';
 import boyRoseband from '@/assets/avatar/pieces/boy-roseband.webp';
+import boyRoseCrown from '@/assets/avatar/pieces/boy-roseCrown.webp';
 import boyRoyal from '@/assets/avatar/pieces/boy-royal.webp';
 import boyScarf from '@/assets/avatar/pieces/boy-scarf.webp';
 import boyScarfBehind from '@/assets/avatar/pieces/boy-scarfBehind.webp';
@@ -29,15 +34,20 @@ import boySun from '@/assets/avatar/pieces/boy-sun.webp';
 import boySunBehind from '@/assets/avatar/pieces/boy-sunBehind.webp';
 import boyTiara from '@/assets/avatar/pieces/boy-tiara.webp';
 import boyTopHat from '@/assets/avatar/pieces/boy-topHat.webp';
+import boyUnicorn from '@/assets/avatar/pieces/boy-unicorn.webp';
 import boyVelvet from '@/assets/avatar/pieces/boy-velvet.webp';
 import boyWreath from '@/assets/avatar/pieces/boy-wreath.webp';
+import girlAntlers from '@/assets/avatar/pieces/girl-antlers.webp';
 import girlBeanie from '@/assets/avatar/pieces/girl-beanie.webp';
+import girlBearEars from '@/assets/avatar/pieces/girl-bearEars.webp';
 import girlBow from '@/assets/avatar/pieces/girl-bow.webp';
 import girlBowtie from '@/assets/avatar/pieces/girl-bowtie.webp';
 import girlBunny from '@/assets/avatar/pieces/girl-bunny.webp';
 import girlButterfly from '@/assets/avatar/pieces/girl-butterfly.webp';
 import girlCap from '@/assets/avatar/pieces/girl-cap.webp';
 import girlCrown from '@/assets/avatar/pieces/girl-crown.webp';
+import girlFoxEars from '@/assets/avatar/pieces/girl-foxEars.webp';
+import girlHeadChain from '@/assets/avatar/pieces/girl-headChain.webp';
 import girlHeadphones from '@/assets/avatar/pieces/girl-headphones.webp';
 import girlHeadphonesBehind from '@/assets/avatar/pieces/girl-headphonesBehind.webp';
 import girlHeart from '@/assets/avatar/pieces/girl-heart.webp';
@@ -47,6 +57,7 @@ import girlKnot from '@/assets/avatar/pieces/girl-knot.webp';
 import girlMidnight from '@/assets/avatar/pieces/girl-midnight.webp';
 import girlMidnightBehind from '@/assets/avatar/pieces/girl-midnightBehind.webp';
 import girlRoseband from '@/assets/avatar/pieces/girl-roseband.webp';
+import girlRoseCrown from '@/assets/avatar/pieces/girl-roseCrown.webp';
 import girlRoyal from '@/assets/avatar/pieces/girl-royal.webp';
 import girlScarf from '@/assets/avatar/pieces/girl-scarf.webp';
 import girlScarfBehind from '@/assets/avatar/pieces/girl-scarfBehind.webp';
@@ -59,6 +70,7 @@ import girlSun from '@/assets/avatar/pieces/girl-sun.webp';
 import girlSunBehind from '@/assets/avatar/pieces/girl-sunBehind.webp';
 import girlTiara from '@/assets/avatar/pieces/girl-tiara.webp';
 import girlTopHat from '@/assets/avatar/pieces/girl-topHat.webp';
+import girlUnicorn from '@/assets/avatar/pieces/girl-unicorn.webp';
 import girlVelvet from '@/assets/avatar/pieces/girl-velvet.webp';
 import girlWreath from '@/assets/avatar/pieces/girl-wreath.webp';
 import handbag from '@/assets/avatar/pieces/handbag.webp';
@@ -84,9 +96,11 @@ export interface Piece {
 
 /** Each kid's own picture of a painted accessory, by the accessory's frame. */
 const sources = {
+  antlers: { girl: girlAntlers, boy: boyAntlers },
   backpack: { boy: boyBackpack },
   backpackBehind: { boy: boyBackpackBehind },
   beanie: { girl: girlBeanie, boy: boyBeanie },
+  bearEars: { girl: girlBearEars, boy: boyBearEars },
   bow: { girl: girlBow, boy: boyBow },
   bowtie: { girl: girlBowtie, boy: boyBowtie },
   bunny: { girl: girlBunny, boy: boyBunny },
@@ -94,6 +108,8 @@ const sources = {
   cap: { girl: girlCap, boy: boyCap },
   chain: { boy: boyChain },
   crown: { girl: girlCrown, boy: boyCrown },
+  foxEars: { girl: girlFoxEars, boy: boyFoxEars },
+  headChain: { girl: girlHeadChain, boy: boyHeadChain },
   headphones: { girl: girlHeadphones, boy: boyHeadphones },
   headphonesBehind: { girl: girlHeadphonesBehind, boy: boyHeadphonesBehind },
   heart: { girl: girlHeart, boy: boyHeart },
@@ -103,6 +119,7 @@ const sources = {
   midnight: { girl: girlMidnight, boy: boyMidnight },
   midnightBehind: { girl: girlMidnightBehind, boy: boyMidnightBehind },
   roseband: { girl: girlRoseband, boy: boyRoseband },
+  roseCrown: { girl: girlRoseCrown, boy: boyRoseCrown },
   royal: { girl: girlRoyal, boy: boyRoyal },
   scarf: { girl: girlScarf, boy: boyScarf },
   scarfBehind: { girl: girlScarfBehind, boy: boyScarfBehind },
@@ -115,6 +132,7 @@ const sources = {
   sunBehind: { girl: girlSunBehind, boy: boySunBehind },
   tiara: { girl: girlTiara, boy: boyTiara },
   topHat: { girl: girlTopHat, boy: boyTopHat },
+  unicorn: { girl: girlUnicorn, boy: boyUnicorn },
   velvet: { girl: girlVelvet, boy: boyVelvet },
   wreath: { girl: girlWreath, boy: boyWreath },
 } as const satisfies Readonly<Record<string, Readonly<Partial<Record<Kid, number>>>>>;

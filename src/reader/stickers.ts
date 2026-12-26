@@ -40,14 +40,18 @@ import hairTucked from '@/assets/starring/stickers/hair-tucked.webp';
 import hairTwists from '@/assets/starring/stickers/hair-twists.webp';
 import hairTwoBraids from '@/assets/starring/stickers/hair-two-braids.webp';
 import hairUpSpikes from '@/assets/starring/stickers/hair-up-spikes.webp';
+import wornAntlers from '@/assets/starring/stickers/worn-antlers.webp';
 import wornBeanie from '@/assets/starring/stickers/worn-beanie.webp';
+import wornBear from '@/assets/starring/stickers/worn-bear.webp';
 import wornBlossoms from '@/assets/starring/stickers/worn-blossoms.webp';
 import wornBow from '@/assets/starring/stickers/worn-bow.webp';
 import wornBunny from '@/assets/starring/stickers/worn-bunny.webp';
 import wornButterfly from '@/assets/starring/stickers/worn-butterfly.webp';
 import wornCap from '@/assets/starring/stickers/worn-cap.webp';
 import wornCrown from '@/assets/starring/stickers/worn-crown.webp';
+import wornFox from '@/assets/starring/stickers/worn-fox.webp';
 import wornGlasses from '@/assets/starring/stickers/worn-glasses.webp';
+import wornHeadChain from '@/assets/starring/stickers/worn-head-chain.webp';
 import wornHeadScarf from '@/assets/starring/stickers/worn-head-scarf.webp';
 import wornHeadphones from '@/assets/starring/stickers/worn-headphones.webp';
 import wornHeartClip from '@/assets/starring/stickers/worn-heart-clip.webp';
@@ -57,6 +61,7 @@ import wornKitty from '@/assets/starring/stickers/worn-kitty.webp';
 import wornKnot from '@/assets/starring/stickers/worn-knot.webp';
 import wornMidnight from '@/assets/starring/stickers/worn-midnight.webp';
 import wornPrincess from '@/assets/starring/stickers/worn-princess.webp';
+import wornRoseCrown from '@/assets/starring/stickers/worn-rose-crown.webp';
 import wornRoseband from '@/assets/starring/stickers/worn-roseband.webp';
 import wornShades from '@/assets/starring/stickers/worn-shades.webp';
 import wornStarClip from '@/assets/starring/stickers/worn-star-clip.webp';
@@ -65,6 +70,7 @@ import wornStraw from '@/assets/starring/stickers/worn-straw.webp';
 import wornSun from '@/assets/starring/stickers/worn-sun.webp';
 import wornTiara from '@/assets/starring/stickers/worn-tiara.webp';
 import wornTopHat from '@/assets/starring/stickers/worn-top-hat.webp';
+import wornUnicorn from '@/assets/starring/stickers/worn-unicorn.webp';
 import wornVelvet from '@/assets/starring/stickers/worn-velvet.webp';
 import wornWreath from '@/assets/starring/stickers/worn-wreath.webp';
 import type { LookValues } from '@/avatar/look';
@@ -153,8 +159,14 @@ const worn: Partial<Readonly<Record<AccessoryName, number>>> = {
   'Royal crown': wornCrown,
   'Sparkly tiara': wornTiara,
   'Flower crown': wornWreath,
+  'Rose crown': wornRoseCrown,
+  'Gold head chain': wornHeadChain,
   'Bunny ears': wornBunny,
   'Kitty ears': wornKitty,
+  'Bear ears': wornBear,
+  'Fox ears': wornFox,
+  'Fawn antlers': wornAntlers,
+  'Unicorn horn': wornUnicorn,
   Headphones: wornHeadphones,
   'Straw hat': wornStraw,
   'Sun hat': wornSun,
