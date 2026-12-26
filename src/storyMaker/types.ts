@@ -36,7 +36,7 @@ export function isStoryKind(value: unknown): value is StoryKind {
 }
 
 /** The mascots who can come along on an adventure. */
-export const companions = ['Lumi', 'Luna', 'Dream', 'Nova', 'Storm'] as const;
+export const companions = ['Lumi', 'Luna', 'Dream', 'Nova'] as const;
 export type Companion = (typeof companions)[number];
 
 /** What a family asks for when they make a story. */
