@@ -5,4 +5,7 @@ import choicePlacesPlease10 from '@/assets/choices/places-please/1-0.webp';
 import choicePlacesPlease11 from '@/assets/choices/places-please/1-1.webp';
 
 /** A drawing of each answer, one pair per choice moment, in the order of its `choices`. */
-export default [[choicePlacesPlease00, choicePlacesPlease01], [choicePlacesPlease10, choicePlacesPlease11]];
+export default [
+  [choicePlacesPlease00, choicePlacesPlease01],
+  [choicePlacesPlease10, choicePlacesPlease11],
+];

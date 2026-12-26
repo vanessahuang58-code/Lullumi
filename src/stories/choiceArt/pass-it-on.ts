@@ -5,4 +5,7 @@ import choicePassItOn10 from '@/assets/choices/pass-it-on/1-0.webp';
 import choicePassItOn11 from '@/assets/choices/pass-it-on/1-1.webp';
 
 /** A drawing of each answer, one pair per choice moment, in the order of its `choices`. */
-export default [[choicePassItOn00, choicePassItOn01], [choicePassItOn10, choicePassItOn11]];
+export default [
+  [choicePassItOn00, choicePassItOn01],
+  [choicePassItOn10, choicePassItOn11],
+];

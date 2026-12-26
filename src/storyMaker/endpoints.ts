@@ -50,8 +50,6 @@ export class MadeStory extends Entity {
   readonly heard: readonly string[] = [];
   /** The kind of place it happens, for its pictures. */
   readonly place?: Habitat;
-  /** The art style picked for its pictures: a style's number in src/artStyles/catalog.json. */
-  readonly pictureStyle?: number;
 
   static override key = 'MadeStory';
 }
@@ -71,7 +69,7 @@ function savedIds(): readonly string[] {
   return Array.isArray(saved) ? saved : [];
 }
 
-type SavedStory = Pick<MadeStory, 'id' | 'story' | 'kind' | 'heard' | 'place' | 'pictureStyle'>;
+type SavedStory = Pick<MadeStory, 'id' | 'story' | 'kind' | 'heard' | 'place'>;
 
 /** A saved story, or undefined when it is gone or can't be read. */
 function savedStory(id: string): SavedStory | undefined {
@@ -108,10 +106,7 @@ function savedNotebook(): Notebook {
 }
 
 /** What the screen asks for; the notebook is added here. */
-export type MakeStoryInput = Omit<StoryRequest, 'notebook'> & {
-  /** The art style the family picked for the pictures, saved with the story. */
-  readonly pictureStyle?: number;
-};
+export type MakeStoryInput = Omit<StoryRequest, 'notebook'>;
 
 class NoStoryLeftError extends Error {
   override message = 'No new story is left to make';
@@ -123,7 +118,7 @@ class NoStoryLeftError extends Error {
  * the shelf. Rejects once the day's new stories, or a trying family's free one, are made.
  */
 export const makeStory = new Endpoint(
-  async ({ pictureStyle, ...input }: MakeStoryInput) => {
+  async (input: MakeStoryInput) => {
     // Asked before making, so the second check below waits for nothing.
     const trying = isTrying(await isSignedIn());
     if (!storyIsLeft(trying)) throw new NoStoryLeftError();
@@ -139,7 +134,6 @@ export const makeStory = new Endpoint(
       kind: made.kind,
       heard: made.heard,
       place: made.place,
-      pictureStyle,
     };
     const gone = keepStory(values.id).map((old) => ({ id: old }));
     save(storyName(values.id), values);
@@ -167,7 +161,7 @@ function newStoryId(): string {
  * blocked-words list, whoever wrote it. A live AI writer can slip; the mixer
  * should never, so a miss here is a bug in its parts.
  */
-async function makeSafely(input: Omit<StoryRequest, 'notebook'>): Promise<MadeStoryValues> {
+async function makeSafely(input: MakeStoryInput): Promise<MadeStoryValues> {
   const notebook = savedNotebook();
   // The screen answers a worrying idea with a kind note and the grown-ups' note; should one
   // still get here, no story tells it.

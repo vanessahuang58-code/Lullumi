@@ -5,4 +5,7 @@ import choiceTheStoryCollectors10 from '@/assets/choices/the-story-collectors/1-
 import choiceTheStoryCollectors11 from '@/assets/choices/the-story-collectors/1-1.webp';
 
 /** A drawing of each answer, one pair per choice moment, in the order of its `choices`. */
-export default [[choiceTheStoryCollectors00, choiceTheStoryCollectors01], [choiceTheStoryCollectors10, choiceTheStoryCollectors11]];
+export default [
+  [choiceTheStoryCollectors00, choiceTheStoryCollectors01],
+  [choiceTheStoryCollectors10, choiceTheStoryCollectors11],
+];

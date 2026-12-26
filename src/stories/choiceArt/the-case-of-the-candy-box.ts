@@ -5,4 +5,7 @@ import choiceTheCaseOfTheCandyBox10 from '@/assets/choices/the-case-of-the-candy
 import choiceTheCaseOfTheCandyBox11 from '@/assets/choices/the-case-of-the-candy-box/1-1.webp';
 
 /** A drawing of each answer, one pair per choice moment, in the order of its `choices`. */
-export default [[choiceTheCaseOfTheCandyBox00, choiceTheCaseOfTheCandyBox01], [choiceTheCaseOfTheCandyBox10, choiceTheCaseOfTheCandyBox11]];
+export default [
+  [choiceTheCaseOfTheCandyBox00, choiceTheCaseOfTheCandyBox01],
+  [choiceTheCaseOfTheCandyBox10, choiceTheCaseOfTheCandyBox11],
+];

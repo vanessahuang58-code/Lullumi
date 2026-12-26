@@ -1,11 +1,9 @@
 // The art director: gives every library book one art style from the portfolio.
-// The catalog lives in styles.mjs; Book DNA and scoring live in the app (src/artStyles), so a
-// story made in the app is matched the same way.
 //
 //   node scripts/art-match/match.mjs [--pilot 50] [--diversity 40]
 //
 // 1. Style catalog: the portfolio's styles with the matcher's profile of each.
-// 2. Book DNA: what each story is about and how it feels (src/artStyles/bookDna.ts).
+// 2. Book DNA: what each story is about and how it feels (book-dna.mjs).
 // 3. Scores every book against every style with the owner's weights.
 // 4. Shares styles out across the whole library: no style takes over, similar books
 //    look different, series keep one style, and no book gets a poor fit to fill a gap.
@@ -16,11 +14,14 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { registerHooks } from 'node:module';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import vm from 'node:vm';
 
 import { scanPainted } from '../painted-pages.mjs';
-import { bookDna } from '../../src/artStyles/bookDna.ts';
-import { bookTopics, score, weights } from '../../src/artStyles/score.ts';
-import { loadStyles } from './styles.mjs';
+import { bookDna, mediumWords, shelfKey } from './book-dna.mjs';
+import { recipes } from './recipes/index.mjs';
+import { inspiration, inspirationLine } from './recipes/inspiration.mjs';
+import { profiles } from './style-profiles.mjs';
+import { addedStyles } from './styles-added.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, '../..');
@@ -41,6 +42,17 @@ const creativeDiversity = diversityPercent / 100;
 const pilot = option('pilot', 0, 100000);
 if (!Number.isInteger(pilot)) throw new Error('--pilot needs a whole number');
 
+/** The owner's weights (12-21 plan). */
+export const weights = {
+  emotion: 25,
+  atmosphere: 20,
+  genre: 15,
+  visual: 15,
+  palette: 10,
+  audience: 10,
+  character: 5,
+};
+
 /** Books already painted keep the style they were painted in. */
 const painted = new Set(Object.keys(scanPainted(root)));
 
@@ -60,6 +72,193 @@ const seriesRules = [
     family: ['Storybook Galaxy', 'Low-Poly Galaxy'],
   },
 ];
+
+// ---------------------------------------------------------------- style catalog
+
+function parseProfile(line) {
+  const [moods, topics, avoid, look, ages, chars, flags] = line.split('|').map((p) => p.trim());
+  const [energy, detail, brightness, temp, strength, versatility] = look.split(/\s+/);
+  const [ageMin, ageMax] = ages.split('-').map(Number);
+  const list = (s) =>
+    s
+      .split(',')
+      .map((x) => x.trim())
+      .filter(Boolean);
+  const flag = (name) =>
+    list(flags)
+      .find((f) => f.startsWith(name))
+      ?.slice(name.length + 1);
+  return {
+    moods: list(moods),
+    topics: list(topics),
+    avoid: list(avoid),
+    energy: Number(energy),
+    detail: Number(detail),
+    brightness: Number(brightness),
+    temp,
+    strength: Number(strength),
+    versatility: Number(versatility),
+    ages: [ageMin, ageMax],
+    characters: list(chars),
+    off: list(flags).includes('off'),
+    culture: flag('culture')?.split(',') ?? null,
+    home: flag('home')?.split(',') ?? null,
+  };
+}
+
+function loadPortfolio() {
+  const sandbox = { window: {} };
+  vm.runInNewContext(readFileSync(join(here, 'portfolio-styles.js'), 'utf8'), sandbox);
+  return sandbox.window.STYLES;
+}
+
+/**
+ * The words an image generator gets for a style (the "style prompt"), built from its in-depth
+ * recipe. Artist and studio care notes stay on the review page; the recipe's "avoid" carries the
+ * picture rules (no religious images, no lettering and so on). Switched-off styles get none.
+ */
+function stylePrompt(s) {
+  const r = recipes[s.number];
+  if (!r) throw new Error(`Style ${s.number} (${s.name}) has no recipe`);
+  if (s.profile.off) return '';
+  return [
+    "Children's picture-book illustration of [SCENE: describe what happens on this page].",
+    `Art style: ${r.medium}.`,
+    `Texture: ${r.texture}.`,
+    `Line: ${r.line}.`,
+    `Characters: ${r.characters}. Faces: ${r.faces}.`,
+    `Colours: ${r.colours}; key colours ${s.palette.join(', ')}.`,
+    `Light: ${r.light}.`,
+    `Backgrounds: ${r.backgrounds}.`,
+    `Composition: ${r.layout}.`,
+    `Mood: ${r.mood}.`,
+    r.craft && `Signature details: ${r.craft}`,
+    ...drawingRules(s),
+    'Keep it consistent on every page: the same medium, line, colours and character designs, and the child hero drawn in this same style with the same face, hair and clothes each time. Original characters only. Friendly and safe for children aged 2 to 8. No words, letters, numbers, signatures or watermarks anywhere in the picture.',
+    `Avoid: ${r.avoid}; anything scary, violent or sad-looking; text in the picture; copying any existing character or artwork.`,
+  ]
+    .filter(Boolean)
+    .join('\n');
+}
+
+// Extra drawing rules worked out from the style's profile, so every prompt also says how
+// busy, how bright and how lively its pages are, and how to use its four key colours.
+const detailRule = [
+  'one to three big, simple things per page, nothing small or fiddly',
+  'a few clear things per page with plenty of empty space around them',
+  'a main subject with a little supporting detail, and calm areas for the eye to rest',
+  'a rich scene with small things to discover, while the main subject stays easy to spot',
+  'a packed, busy scene full of little things to find, with the main subject still clearly placed',
+];
+const energyRule = [
+  'still and hushed: resting, sleeping or slow poses, soft curves, nothing moving fast',
+  'gentle: relaxed poses and slow movement',
+  'lively but calm: friendly action with clear, readable poses',
+  'energetic: bouncy poses, diagonal lines and a sense of movement',
+  'big and bold: dramatic movement, strong diagonals and lots of action (never frightening)',
+];
+const brightnessRule = [
+  'mostly dark, with small warm glowing spots of light',
+  'dim and soft, with deep colours and gentle glows',
+  'balanced light and shadow',
+  'bright and clear',
+  'very bright and airy, with lots of light colour and white space',
+];
+const tempWords = { w: 'warm', c: 'cool', n: 'a balance of warm and cool' };
+const castWords = {
+  a: 'animals',
+  h: 'children and grown-ups of many skin tones and hair types',
+  c: 'friendly made-up creatures',
+  o: 'everyday things that come alive',
+  r: 'friendly robots',
+};
+
+function drawingRules(s) {
+  const p = s.profile;
+  const [young, old] = p.ages;
+  const rules = [
+    `How busy: ${detailRule[p.detail - 1]}.`,
+    `Movement: ${energyRule[p.energy - 1]}.`,
+    `Brightness and colour temperature: ${brightnessRule[p.brightness - 1]}, overall ${tempWords[p.temp]}.`,
+    `Using the key colours: let one key colour lead over the biggest areas, use the second for main shapes and the others as small accents; keep this balance the same on every page.`,
+    `Cast that suits it: ${p.characters.map((c) => castWords[c]).join(', ')}.`,
+    young <= 3
+      ? 'Proportions for little children: big heads, round bodies and large clear eyes, with every shape simple enough for a toddler to name.'
+      : `Proportions: friendly, rounded characters suited to children about ${young} to ${old}, with clear silhouettes and readable expressions.`,
+  ];
+  if (s.when === 'night')
+    rules.push(
+      'Night pages: keep the whole picture dim and warm, no pure white and no bright blue light; the brightest spot is no bigger than a lamp or the moon; soft edges so it feels sleepy.',
+    );
+  else if (s.when === 'day')
+    rules.push('Day pages: clear, cheerful light with one main light direction and soft shadows.');
+  return rules;
+}
+
+const quotedTitle = (n) => inspiration[n]?.by.match(/"([^"]+)"/)?.[1];
+
+// The star-page fun fact, plus where the style came from unless the fact already names it.
+function funFact(n) {
+  const fact = recipes[n].fact;
+  const title = quotedTitle(n);
+  return title && fact.includes(title) ? fact : `${fact} ${inspirationLine(n)}`.trim();
+}
+
+function checkInspiration(count) {
+  for (const [n, i] of Object.entries(inspiration)) {
+    if (n < 1 || n > count) throw new Error(`inspiration.mjs: style ${n} does not exist`);
+    if (i.pd && !quotedTitle(n))
+      throw new Error(`inspiration.mjs: style ${n} is public domain but quotes no artwork`);
+  }
+}
+
+export function loadStyles() {
+  const rows = [...loadPortfolio().map((r, i) => [...r, profiles[i + 1]]), ...addedStyles];
+  checkInspiration(rows.length);
+  return rows.map((r, i) => {
+    const [name, group, look, fits, when, palette, texture, search, watchOut, profile] = r;
+    if (!profile) throw new Error(`Style ${i + 1} (${name}) has no profile`);
+    const style = {
+      id: `STYLE_${String(i + 1).padStart(3, '0')}`,
+      number: i + 1,
+      name,
+      group,
+      look,
+      fits,
+      when,
+      palette: palette.split(' '),
+      texture,
+      search,
+      watchOut,
+      profile: parseProfile(profile),
+    };
+    const text = `${name} ${look} ${texture}`.toLowerCase();
+    const mediums = new Set(
+      Object.entries(mediumWords)
+        .filter(([, words]) => words.some((w) => text.includes(w)))
+        .map(([m]) => m),
+    );
+    const n = i + 1;
+    return {
+      ...style,
+      prompt: stylePrompt(style),
+      fun_fact: funFact(n),
+      inspired_by: inspiration[n]?.by ?? null,
+      // public-domain-artwork (may be shown), copyrighted-artist (never show their work),
+      // kind-of-art (no one named), or null (the style grew from a technique or craft).
+      inspiration_kind: !inspiration[n]
+        ? null
+        : inspiration[n].pd
+          ? 'public-domain-artwork'
+          : inspiration[n].pd === false
+            ? 'copyrighted-artist'
+            : 'kind-of-art',
+      // true: the quoted artwork is public domain and may be shown; otherwise never show one.
+      inspiration_public_domain: inspiration[n]?.pd === true,
+      mediums,
+    };
+  });
+}
 
 // ---------------------------------------------------------------- books
 
@@ -96,6 +295,139 @@ const seriesOf = (book) => {
   const rule = seriesRules.find((r) => r.test(book));
   return rule ? { id: rule.id, kind: rule.kind, family: rule.family } : null;
 };
+
+/** Each shelf also counts as a topic, so a fable leans to fable-friendly styles. */
+const shelfTopics = {
+  sleepy: ['bedtime', 'night'],
+  cultures: ['festival'],
+  learn: ['learn', 'science'],
+  mysteries: ['mystery'],
+  heroes: ['superhero'],
+  robots: ['robot', 'invention'],
+  sparkle: ['fairy', 'princess', 'magic'],
+  fairytales: ['legend', 'castle', 'fairy'],
+  friends: ['companion', 'friendship'],
+  seasons: ['holiday', 'festival'],
+  magic: ['magic'],
+  adventure: ['adventure', 'travel'],
+  feelings: ['feelings'],
+  funny: ['joke'],
+  fables: ['fable', 'legend', 'animal'],
+};
+
+// ---------------------------------------------------------------- scoring
+
+const clamp01 = (n) => Math.max(0, Math.min(1, n));
+const closeness = (a, b, range = 4) => clamp01(1 - Math.abs(a - b) / range);
+const rankWeight = (i) => [1, 0.85, 0.72, 0.62, 0.55][i] ?? 0.5;
+
+function bookTopics(dna) {
+  const topics = { ...dna.topics };
+  const key = shelfKey(dna.shelf);
+  for (const t of shelfTopics[key] ?? []) topics[t] = (topics[t] ?? 0) + 0.3;
+  if (dna.mood === 'bedtime') topics.bedtime = (topics.bedtime ?? 0) + 0.3;
+  return topics;
+}
+
+/** Each factor scored 0-1, with the reasons a person would give. */
+function factors(dna, style) {
+  const p = style.profile;
+  const why = [];
+
+  // Emotion: does the style carry the book's main feelings, start to finish?
+  let emotion = 0;
+  const em = Object.entries(dna.emotions);
+  for (const [mood, w] of em) {
+    const i = p.moods.indexOf(mood);
+    if (i !== -1) emotion += w * rankWeight(i);
+    if (p.avoid.includes(mood)) emotion -= w * 1.2;
+  }
+  const ending = Object.keys(dna.journey.ending)[0];
+  if (ending && p.moods.includes(ending)) emotion += 0.1;
+  emotion = clamp01(emotion * 1.25);
+  const shared = em.map(([m]) => m).filter((m) => p.moods.includes(m));
+  if (shared.length) why.push(`feels ${shared.slice(0, 3).join(', ')}`);
+
+  // Atmosphere: energy, brightness, and day or night.
+  const bedtime = dna.mood === 'bedtime';
+  let whenFit = 1;
+  if (bedtime) whenFit = style.when === 'night' ? 1 : style.when === 'both' ? 0.75 : 0;
+  else if (style.when === 'night') whenFit = dna.look.nightShare > 0.4 ? 0.95 : 0.55;
+  const atmosphere =
+    0.4 * closeness(dna.look.energy, p.energy) +
+    0.25 * closeness(dna.look.brightness, p.brightness) +
+    0.35 * whenFit;
+  if (bedtime && style.when !== 'day') why.push('calm enough for bedtime');
+
+  // Genre: the book's topics and shelf against what the style suits.
+  const topics = dna.allTopics;
+  let topicHit = 0;
+  let avoidHit = 0;
+  const hits = [];
+  for (const [t, w] of Object.entries(topics)) {
+    if (p.topics.includes(t)) {
+      topicHit += w;
+      hits.push(t);
+    }
+    if (p.avoid.includes(t)) avoidHit += w;
+  }
+  const genre = clamp01(0.25 + topicHit * 1.3 - avoidHit * 1.5);
+  if (hits.length) why.push(`suits ${hits.slice(0, 3).join(', ')}`);
+
+  // Visual storytelling: how busy the pages are, the medium the story's notes ask for,
+  // and simple pictures for the youngest readers.
+  const mediumHit = dna.mediums.some((m) => style.mediums.has(m));
+  const youngPenalty = dna.ages[0] <= 2 && p.detail >= 4 ? 0.3 : 0;
+  const visual = clamp01(
+    0.6 * closeness(dna.look.detail, p.detail) + 0.4 * (mediumHit ? 1 : 0.45) - youngPenalty,
+  );
+
+  // Palette: warm or cool, soft or strong, light or dark.
+  const tempFit = p.temp === 'n' ? 0.8 : p.temp === dna.palette.temp ? 1 : 0.5;
+  const palette =
+    0.4 * tempFit +
+    0.3 * closeness(dna.palette.strength, p.strength) +
+    0.3 * closeness(dna.look.brightness, p.brightness);
+
+  // Audience: how much of the book's age range the style suits.
+  const [a0, a1] = dna.ages;
+  const overlap = Math.max(0, Math.min(a1, p.ages[1]) - Math.max(a0, p.ages[0]));
+  const audience = clamp01(overlap / Math.max(1, a1 - a0) + (p.ages[0] <= a0 ? 0.1 : 0));
+
+  // Characters: can the style draw who is in the story?
+  const need = dna.characters.filter((c) => c !== 'h');
+  const character =
+    need.length === 0 ? 0.9 : need.filter((c) => p.characters.includes(c)).length / need.length;
+
+  return { parts: { emotion, atmosphere, genre, visual, palette, audience, character }, why };
+}
+
+/** 0-100 compatibility, or null when the style may never be used for this book. */
+function score(dna, style) {
+  const p = style.profile;
+  if (p.off) return null;
+  if (p.culture && !p.culture.includes(dna.region)) return null;
+  if (dna.mood === 'bedtime' && style.when === 'day') return null; // hard rule: calm styles only at bedtime
+  const { parts, why } = factors(dna, style);
+  let total = 0;
+  for (const [k, w] of Object.entries(weights)) total += parts[k] * w;
+  let value = 30 + total * 0.72;
+  if (p.home && p.home.includes(dna.region)) {
+    value += 8;
+    why.push('made for books set there');
+  }
+  if (p.culture) {
+    value += 10;
+    why.push('from the culture the book celebrates');
+  }
+  // A book set in one place shouldn't wear another culture's art.
+  const tied = [...(p.culture ?? []), ...(p.home ?? [])];
+  if ((dna.region || dna.shelf === 'cultures') && tied.length && !tied.includes(dna.region))
+    value -= 15;
+  // Animal stories need a style that draws animals well.
+  if (dna.characters.includes('a') && !p.characters.includes('a')) value -= 8;
+  return { score: Math.round(Math.min(99, value)), parts, why };
+}
 
 // ---------------------------------------------------------------- feedback
 

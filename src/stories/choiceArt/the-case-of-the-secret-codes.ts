@@ -5,4 +5,7 @@ import choiceTheCaseOfTheSecretCodes10 from '@/assets/choices/the-case-of-the-se
 import choiceTheCaseOfTheSecretCodes11 from '@/assets/choices/the-case-of-the-secret-codes/1-1.webp';
 
 /** A drawing of each answer, one pair per choice moment, in the order of its `choices`. */
-export default [[choiceTheCaseOfTheSecretCodes00, choiceTheCaseOfTheSecretCodes01], [choiceTheCaseOfTheSecretCodes10, choiceTheCaseOfTheSecretCodes11]];
+export default [
+  [choiceTheCaseOfTheSecretCodes00, choiceTheCaseOfTheSecretCodes01],
+  [choiceTheCaseOfTheSecretCodes10, choiceTheCaseOfTheSecretCodes11],
+];

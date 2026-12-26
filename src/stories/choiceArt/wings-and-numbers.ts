@@ -5,4 +5,7 @@ import choiceWingsAndNumbers10 from '@/assets/choices/wings-and-numbers/1-0.webp
 import choiceWingsAndNumbers11 from '@/assets/choices/wings-and-numbers/1-1.webp';
 
 /** A drawing of each answer, one pair per choice moment, in the order of its `choices`. */
-export default [[choiceWingsAndNumbers00, choiceWingsAndNumbers01], [choiceWingsAndNumbers10, choiceWingsAndNumbers11]];
+export default [
+  [choiceWingsAndNumbers00, choiceWingsAndNumbers01],
+  [choiceWingsAndNumbers10, choiceWingsAndNumbers11],
+];

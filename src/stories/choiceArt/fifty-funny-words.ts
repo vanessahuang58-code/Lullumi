@@ -5,4 +5,7 @@ import choiceFiftyFunnyWords10 from '@/assets/choices/fifty-funny-words/1-0.webp
 import choiceFiftyFunnyWords11 from '@/assets/choices/fifty-funny-words/1-1.webp';
 
 /** A drawing of each answer, one pair per choice moment, in the order of its `choices`. */
-export default [[choiceFiftyFunnyWords00, choiceFiftyFunnyWords01], [choiceFiftyFunnyWords10, choiceFiftyFunnyWords11]];
+export default [
+  [choiceFiftyFunnyWords00, choiceFiftyFunnyWords01],
+  [choiceFiftyFunnyWords10, choiceFiftyFunnyWords11],
+];

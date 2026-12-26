@@ -5,4 +5,7 @@ import choiceHypatiaAndTheStarFinder10 from '@/assets/choices/hypatia-and-the-st
 import choiceHypatiaAndTheStarFinder11 from '@/assets/choices/hypatia-and-the-star-finder/1-1.webp';
 
 /** A drawing of each answer, one pair per choice moment, in the order of its `choices`. */
-export default [[choiceHypatiaAndTheStarFinder00, choiceHypatiaAndTheStarFinder01], [choiceHypatiaAndTheStarFinder10, choiceHypatiaAndTheStarFinder11]];
+export default [
+  [choiceHypatiaAndTheStarFinder00, choiceHypatiaAndTheStarFinder01],
+  [choiceHypatiaAndTheStarFinder10, choiceHypatiaAndTheStarFinder11],
+];

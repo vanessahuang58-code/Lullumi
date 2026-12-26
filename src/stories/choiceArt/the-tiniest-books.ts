@@ -5,4 +5,7 @@ import choiceTheTiniestBooks10 from '@/assets/choices/the-tiniest-books/1-0.webp
 import choiceTheTiniestBooks11 from '@/assets/choices/the-tiniest-books/1-1.webp';
 
 /** A drawing of each answer, one pair per choice moment, in the order of its `choices`. */
-export default [[choiceTheTiniestBooks00, choiceTheTiniestBooks01], [choiceTheTiniestBooks10, choiceTheTiniestBooks11]];
+export default [
+  [choiceTheTiniestBooks00, choiceTheTiniestBooks01],
+  [choiceTheTiniestBooks10, choiceTheTiniestBooks11],
+];

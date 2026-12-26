@@ -5,4 +5,7 @@ import choiceTheManWhoAskedWhy10 from '@/assets/choices/the-man-who-asked-why/1-
 import choiceTheManWhoAskedWhy11 from '@/assets/choices/the-man-who-asked-why/1-1.webp';
 
 /** A drawing of each answer, one pair per choice moment, in the order of its `choices`. */
-export default [[choiceTheManWhoAskedWhy00, choiceTheManWhoAskedWhy01], [choiceTheManWhoAskedWhy10, choiceTheManWhoAskedWhy11]];
+export default [
+  [choiceTheManWhoAskedWhy00, choiceTheManWhoAskedWhy01],
+  [choiceTheManWhoAskedWhy10, choiceTheManWhoAskedWhy11],
+];

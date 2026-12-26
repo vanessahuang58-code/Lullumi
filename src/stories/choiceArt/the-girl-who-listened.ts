@@ -5,4 +5,7 @@ import choiceTheGirlWhoListened10 from '@/assets/choices/the-girl-who-listened/1
 import choiceTheGirlWhoListened11 from '@/assets/choices/the-girl-who-listened/1-1.webp';
 
 /** A drawing of each answer, one pair per choice moment, in the order of its `choices`. */
-export default [[choiceTheGirlWhoListened00, choiceTheGirlWhoListened01], [choiceTheGirlWhoListened10, choiceTheGirlWhoListened11]];
+export default [
+  [choiceTheGirlWhoListened00, choiceTheGirlWhoListened01],
+  [choiceTheGirlWhoListened10, choiceTheGirlWhoListened11],
+];

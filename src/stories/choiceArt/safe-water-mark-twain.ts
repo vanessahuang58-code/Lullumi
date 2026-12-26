@@ -5,4 +5,7 @@ import choiceSafeWaterMarkTwain10 from '@/assets/choices/safe-water-mark-twain/1
 import choiceSafeWaterMarkTwain11 from '@/assets/choices/safe-water-mark-twain/1-1.webp';
 
 /** A drawing of each answer, one pair per choice moment, in the order of its `choices`. */
-export default [[choiceSafeWaterMarkTwain00, choiceSafeWaterMarkTwain01], [choiceSafeWaterMarkTwain10, choiceSafeWaterMarkTwain11]];
+export default [
+  [choiceSafeWaterMarkTwain00, choiceSafeWaterMarkTwain01],
+  [choiceSafeWaterMarkTwain10, choiceSafeWaterMarkTwain11],
+];

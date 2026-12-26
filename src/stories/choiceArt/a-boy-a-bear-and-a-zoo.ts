@@ -5,4 +5,7 @@ import choiceABoyABearAndAZoo10 from '@/assets/choices/a-boy-a-bear-and-a-zoo/1-
 import choiceABoyABearAndAZoo11 from '@/assets/choices/a-boy-a-bear-and-a-zoo/1-1.webp';
 
 /** A drawing of each answer, one pair per choice moment, in the order of its `choices`. */
-export default [[choiceABoyABearAndAZoo00, choiceABoyABearAndAZoo01], [choiceABoyABearAndAZoo10, choiceABoyABearAndAZoo11]];
+export default [
+  [choiceABoyABearAndAZoo00, choiceABoyABearAndAZoo01],
+  [choiceABoyABearAndAZoo10, choiceABoyABearAndAZoo11],
+];

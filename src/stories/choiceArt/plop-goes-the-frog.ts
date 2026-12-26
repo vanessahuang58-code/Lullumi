@@ -5,4 +5,7 @@ import choicePlopGoesTheFrog10 from '@/assets/choices/plop-goes-the-frog/1-0.web
 import choicePlopGoesTheFrog11 from '@/assets/choices/plop-goes-the-frog/1-1.webp';
 
 /** A drawing of each answer, one pair per choice moment, in the order of its `choices`. */
-export default [[choicePlopGoesTheFrog00, choicePlopGoesTheFrog01], [choicePlopGoesTheFrog10, choicePlopGoesTheFrog11]];
+export default [
+  [choicePlopGoesTheFrog00, choicePlopGoesTheFrog01],
+  [choicePlopGoesTheFrog10, choicePlopGoesTheFrog11],
+];

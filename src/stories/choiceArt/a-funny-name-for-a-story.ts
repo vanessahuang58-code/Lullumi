@@ -5,4 +5,7 @@ import choiceAFunnyNameForAStory10 from '@/assets/choices/a-funny-name-for-a-sto
 import choiceAFunnyNameForAStory11 from '@/assets/choices/a-funny-name-for-a-story/1-1.webp';
 
 /** A drawing of each answer, one pair per choice moment, in the order of its `choices`. */
-export default [[choiceAFunnyNameForAStory00, choiceAFunnyNameForAStory01], [choiceAFunnyNameForAStory10, choiceAFunnyNameForAStory11]];
+export default [
+  [choiceAFunnyNameForAStory00, choiceAFunnyNameForAStory01],
+  [choiceAFunnyNameForAStory10, choiceAFunnyNameForAStory11],
+];

@@ -5,4 +5,7 @@ import choiceLettersForEveryone10 from '@/assets/choices/letters-for-everyone/1-
 import choiceLettersForEveryone11 from '@/assets/choices/letters-for-everyone/1-1.webp';
 
 /** A drawing of each answer, one pair per choice moment, in the order of its `choices`. */
-export default [[choiceLettersForEveryone00, choiceLettersForEveryone01], [choiceLettersForEveryone10, choiceLettersForEveryone11]];
+export default [
+  [choiceLettersForEveryone00, choiceLettersForEveryone01],
+  [choiceLettersForEveryone10, choiceLettersForEveryone11],
+];

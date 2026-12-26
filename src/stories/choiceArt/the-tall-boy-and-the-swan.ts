@@ -5,4 +5,7 @@ import choiceTheTallBoyAndTheSwan10 from '@/assets/choices/the-tall-boy-and-the-
 import choiceTheTallBoyAndTheSwan11 from '@/assets/choices/the-tall-boy-and-the-swan/1-1.webp';
 
 /** A drawing of each answer, one pair per choice moment, in the order of its `choices`. */
-export default [[choiceTheTallBoyAndTheSwan00, choiceTheTallBoyAndTheSwan01], [choiceTheTallBoyAndTheSwan10, choiceTheTallBoyAndTheSwan11]];
+export default [
+  [choiceTheTallBoyAndTheSwan00, choiceTheTallBoyAndTheSwan01],
+  [choiceTheTallBoyAndTheSwan10, choiceTheTallBoyAndTheSwan11],
+];

@@ -5,4 +5,7 @@ import choiceBeforeItHappened10 from '@/assets/choices/before-it-happened/1-0.we
 import choiceBeforeItHappened11 from '@/assets/choices/before-it-happened/1-1.webp';
 
 /** A drawing of each answer, one pair per choice moment, in the order of its `choices`. */
-export default [[choiceBeforeItHappened00, choiceBeforeItHappened01], [choiceBeforeItHappened10, choiceBeforeItHappened11]];
+export default [
+  [choiceBeforeItHappened00, choiceBeforeItHappened01],
+  [choiceBeforeItHappened10, choiceBeforeItHappened11],
+];

@@ -5,4 +5,7 @@ import choiceTheOliveTreeSchool10 from '@/assets/choices/the-olive-tree-school/1
 import choiceTheOliveTreeSchool11 from '@/assets/choices/the-olive-tree-school/1-1.webp';
 
 /** A drawing of each answer, one pair per choice moment, in the order of its `choices`. */
-export default [[choiceTheOliveTreeSchool00, choiceTheOliveTreeSchool01], [choiceTheOliveTreeSchool10, choiceTheOliveTreeSchool11]];
+export default [
+  [choiceTheOliveTreeSchool00, choiceTheOliveTreeSchool01],
+  [choiceTheOliveTreeSchool10, choiceTheOliveTreeSchool11],
+];

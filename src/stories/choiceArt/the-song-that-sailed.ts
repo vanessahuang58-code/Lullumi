@@ -5,4 +5,7 @@ import choiceTheSongThatSailed10 from '@/assets/choices/the-song-that-sailed/1-0
 import choiceTheSongThatSailed11 from '@/assets/choices/the-song-that-sailed/1-1.webp';
 
 /** A drawing of each answer, one pair per choice moment, in the order of its `choices`. */
-export default [[choiceTheSongThatSailed00, choiceTheSongThatSailed01], [choiceTheSongThatSailed10, choiceTheSongThatSailed11]];
+export default [
+  [choiceTheSongThatSailed00, choiceTheSongThatSailed01],
+  [choiceTheSongThatSailed10, choiceTheSongThatSailed11],
+];

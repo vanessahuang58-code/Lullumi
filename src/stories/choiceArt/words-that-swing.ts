@@ -5,4 +5,7 @@ import choiceWordsThatSwing10 from '@/assets/choices/words-that-swing/1-0.webp';
 import choiceWordsThatSwing11 from '@/assets/choices/words-that-swing/1-1.webp';
 
 /** A drawing of each answer, one pair per choice moment, in the order of its `choices`. */
-export default [[choiceWordsThatSwing00, choiceWordsThatSwing01], [choiceWordsThatSwing10, choiceWordsThatSwing11]];
+export default [
+  [choiceWordsThatSwing00, choiceWordsThatSwing01],
+  [choiceWordsThatSwing10, choiceWordsThatSwing11],
+];

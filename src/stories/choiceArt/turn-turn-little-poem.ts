@@ -5,4 +5,7 @@ import choiceTurnTurnLittlePoem10 from '@/assets/choices/turn-turn-little-poem/1
 import choiceTurnTurnLittlePoem11 from '@/assets/choices/turn-turn-little-poem/1-1.webp';
 
 /** A drawing of each answer, one pair per choice moment, in the order of its `choices`. */
-export default [[choiceTurnTurnLittlePoem00, choiceTurnTurnLittlePoem01], [choiceTurnTurnLittlePoem10, choiceTurnTurnLittlePoem11]];
+export default [
+  [choiceTurnTurnLittlePoem00, choiceTurnTurnLittlePoem01],
+  [choiceTurnTurnLittlePoem10, choiceTurnTurnLittlePoem11],
+];

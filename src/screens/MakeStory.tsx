@@ -1,11 +1,8 @@
 import { ErrorBoundary, useSuspense } from '@data-client/react';
 import { Button, Stack } from '@reactive/silk-native';
 import { Link, Stack as Screen, useLocalSearchParams } from 'expo-router';
-import { Suspense, useDeferredValue, useEffect, useMemo, useState } from 'react';
+import { Suspense, useEffect } from 'react';
 
-import { artStyles } from '@/artStyles/catalog';
-import { recommend } from '@/artStyles/recommend';
-import { StylePicker } from '@/artStyles/StylePicker';
 import { BookReader } from '@/reader/BookReader';
 import type { Book } from '@/reader/books';
 import { getMadeStory, getStoryMakerReady } from '@/storyMaker/endpoints';
@@ -88,18 +85,6 @@ function StoryGone({ error }: { readonly error: Error & { readonly status?: numb
 
 function IdeaForm() {
   const starter = useStoryStarter();
-  const { idea, kind } = starter;
-  const [picked, setPicked] = useState<number | undefined>(undefined);
-  // The looks that fit the idea, worked out again as the child types (without holding up typing).
-  const lookFor = useDeferredValue(idea);
-  const looks = useMemo(
-    () => recommend(lookFor, artStyles, { bedtime: kind === 'bedtime' }),
-    [lookFor, kind],
-  );
-  // A pick that no longer suits the story (a day style once it is a bedtime story) is dropped.
-  const pickedStyle = [...looks.top, ...looks.more].some((r) => r.style.number === picked)
-    ? picked
-    : undefined;
   // Load the word list while the child types, not after they tap Make.
   useEffect(getStoryMakerReady, []);
 
@@ -125,9 +110,7 @@ function IdeaForm() {
 
           <KindPicker starter={starter} />
 
-          <StylePicker top={looks.top} more={looks.more} picked={pickedStyle} onPick={setPicked} />
-
-          <MakeRow starter={starter} pictureStyle={pickedStyle ?? looks.top[0]?.style.number} />
+          <MakeRow starter={starter} />
         </Stack>
       </Glass>
     </SkyPage>

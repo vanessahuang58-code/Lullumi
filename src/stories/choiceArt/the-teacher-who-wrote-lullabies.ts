@@ -5,4 +5,7 @@ import choiceTheTeacherWhoWroteLullabies10 from '@/assets/choices/the-teacher-wh
 import choiceTheTeacherWhoWroteLullabies11 from '@/assets/choices/the-teacher-who-wrote-lullabies/1-1.webp';
 
 /** A drawing of each answer, one pair per choice moment, in the order of its `choices`. */
-export default [[choiceTheTeacherWhoWroteLullabies00, choiceTheTeacherWhoWroteLullabies01], [choiceTheTeacherWhoWroteLullabies10, choiceTheTeacherWhoWroteLullabies11]];
+export default [
+  [choiceTheTeacherWhoWroteLullabies00, choiceTheTeacherWhoWroteLullabies01],
+  [choiceTheTeacherWhoWroteLullabies10, choiceTheTeacherWhoWroteLullabies11],
+];

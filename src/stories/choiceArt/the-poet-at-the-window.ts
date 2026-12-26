@@ -5,4 +5,7 @@ import choiceThePoetAtTheWindow10 from '@/assets/choices/the-poet-at-the-window/
 import choiceThePoetAtTheWindow11 from '@/assets/choices/the-poet-at-the-window/1-1.webp';
 
 /** A drawing of each answer, one pair per choice moment, in the order of its `choices`. */
-export default [[choiceThePoetAtTheWindow00, choiceThePoetAtTheWindow01], [choiceThePoetAtTheWindow10, choiceThePoetAtTheWindow11]];
+export default [
+  [choiceThePoetAtTheWindow00, choiceThePoetAtTheWindow01],
+  [choiceThePoetAtTheWindow10, choiceThePoetAtTheWindow11],
+];

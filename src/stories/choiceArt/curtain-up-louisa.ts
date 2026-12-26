@@ -5,4 +5,7 @@ import choiceCurtainUpLouisa10 from '@/assets/choices/curtain-up-louisa/1-0.webp
 import choiceCurtainUpLouisa11 from '@/assets/choices/curtain-up-louisa/1-1.webp';
 
 /** A drawing of each answer, one pair per choice moment, in the order of its `choices`. */
-export default [[choiceCurtainUpLouisa00, choiceCurtainUpLouisa01], [choiceCurtainUpLouisa10, choiceCurtainUpLouisa11]];
+export default [
+  [choiceCurtainUpLouisa00, choiceCurtainUpLouisa01],
+  [choiceCurtainUpLouisa10, choiceCurtainUpLouisa11],
+];

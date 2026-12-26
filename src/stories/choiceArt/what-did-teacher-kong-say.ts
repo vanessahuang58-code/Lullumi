@@ -5,4 +5,7 @@ import choiceWhatDidTeacherKongSay10 from '@/assets/choices/what-did-teacher-kon
 import choiceWhatDidTeacherKongSay11 from '@/assets/choices/what-did-teacher-kong-say/1-1.webp';
 
 /** A drawing of each answer, one pair per choice moment, in the order of its `choices`. */
-export default [[choiceWhatDidTeacherKongSay00, choiceWhatDidTeacherKongSay01], [choiceWhatDidTeacherKongSay10, choiceWhatDidTeacherKongSay11]];
+export default [
+  [choiceWhatDidTeacherKongSay00, choiceWhatDidTeacherKongSay01],
+  [choiceWhatDidTeacherKongSay10, choiceWhatDidTeacherKongSay11],
+];

@@ -5,4 +5,7 @@ import choiceTheSchoolUnderTheTrees10 from '@/assets/choices/the-school-under-th
 import choiceTheSchoolUnderTheTrees11 from '@/assets/choices/the-school-under-the-trees/1-1.webp';
 
 /** A drawing of each answer, one pair per choice moment, in the order of its `choices`. */
-export default [[choiceTheSchoolUnderTheTrees00, choiceTheSchoolUnderTheTrees01], [choiceTheSchoolUnderTheTrees10, choiceTheSchoolUnderTheTrees11]];
+export default [
+  [choiceTheSchoolUnderTheTrees00, choiceTheSchoolUnderTheTrees01],
+  [choiceTheSchoolUnderTheTrees10, choiceTheSchoolUnderTheTrees11],
+];

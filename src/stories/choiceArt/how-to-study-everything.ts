@@ -5,4 +5,7 @@ import choiceHowToStudyEverything10 from '@/assets/choices/how-to-study-everythi
 import choiceHowToStudyEverything11 from '@/assets/choices/how-to-study-everything/1-1.webp';
 
 /** A drawing of each answer, one pair per choice moment, in the order of its `choices`. */
-export default [[choiceHowToStudyEverything00, choiceHowToStudyEverything01], [choiceHowToStudyEverything10, choiceHowToStudyEverything11]];
+export default [
+  [choiceHowToStudyEverything00, choiceHowToStudyEverything01],
+  [choiceHowToStudyEverything10, choiceHowToStudyEverything11],
+];

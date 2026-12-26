@@ -5,4 +5,7 @@ import choiceTheBackwardsNotebook10 from '@/assets/choices/the-backwards-noteboo
 import choiceTheBackwardsNotebook11 from '@/assets/choices/the-backwards-notebook/1-1.webp';
 
 /** A drawing of each answer, one pair per choice moment, in the order of its `choices`. */
-export default [[choiceTheBackwardsNotebook00, choiceTheBackwardsNotebook01], [choiceTheBackwardsNotebook10, choiceTheBackwardsNotebook11]];
+export default [
+  [choiceTheBackwardsNotebook00, choiceTheBackwardsNotebook01],
+  [choiceTheBackwardsNotebook10, choiceTheBackwardsNotebook11],
+];

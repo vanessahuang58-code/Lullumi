@@ -5,4 +5,7 @@ import choiceAPoemAndAFlower10 from '@/assets/choices/a-poem-and-a-flower/1-0.we
 import choiceAPoemAndAFlower11 from '@/assets/choices/a-poem-and-a-flower/1-1.webp';
 
 /** A drawing of each answer, one pair per choice moment, in the order of its `choices`. */
-export default [[choiceAPoemAndAFlower00, choiceAPoemAndAFlower01], [choiceAPoemAndAFlower10, choiceAPoemAndAFlower11]];
+export default [
+  [choiceAPoemAndAFlower00, choiceAPoemAndAFlower01],
+  [choiceAPoemAndAFlower10, choiceAPoemAndAFlower11],
+];

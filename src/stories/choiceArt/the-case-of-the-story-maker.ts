@@ -5,4 +5,7 @@ import choiceTheCaseOfTheStoryMaker10 from '@/assets/choices/the-case-of-the-sto
 import choiceTheCaseOfTheStoryMaker11 from '@/assets/choices/the-case-of-the-story-maker/1-1.webp';
 
 /** A drawing of each answer, one pair per choice moment, in the order of its `choices`. */
-export default [[choiceTheCaseOfTheStoryMaker00, choiceTheCaseOfTheStoryMaker01], [choiceTheCaseOfTheStoryMaker10, choiceTheCaseOfTheStoryMaker11]];
+export default [
+  [choiceTheCaseOfTheStoryMaker00, choiceTheCaseOfTheStoryMaker01],
+  [choiceTheCaseOfTheStoryMaker10, choiceTheCaseOfTheStoryMaker11],
+];

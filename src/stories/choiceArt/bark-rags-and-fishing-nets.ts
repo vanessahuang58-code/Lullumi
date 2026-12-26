@@ -5,4 +5,7 @@ import choiceBarkRagsAndFishingNets10 from '@/assets/choices/bark-rags-and-fishi
 import choiceBarkRagsAndFishingNets11 from '@/assets/choices/bark-rags-and-fishing-nets/1-1.webp';
 
 /** A drawing of each answer, one pair per choice moment, in the order of its `choices`. */
-export default [[choiceBarkRagsAndFishingNets00, choiceBarkRagsAndFishingNets01], [choiceBarkRagsAndFishingNets10, choiceBarkRagsAndFishingNets11]];
+export default [
+  [choiceBarkRagsAndFishingNets00, choiceBarkRagsAndFishingNets01],
+  [choiceBarkRagsAndFishingNets10, choiceBarkRagsAndFishingNets11],
+];

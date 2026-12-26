@@ -5,4 +5,7 @@ import choiceABookFullOfLists10 from '@/assets/choices/a-book-full-of-lists/1-0.
 import choiceABookFullOfLists11 from '@/assets/choices/a-book-full-of-lists/1-1.webp';
 
 /** A drawing of each answer, one pair per choice moment, in the order of its `choices`. */
-export default [[choiceABookFullOfLists00, choiceABookFullOfLists01], [choiceABookFullOfLists10, choiceABookFullOfLists11]];
+export default [
+  [choiceABookFullOfLists00, choiceABookFullOfLists01],
+  [choiceABookFullOfLists10, choiceABookFullOfLists11],
+];

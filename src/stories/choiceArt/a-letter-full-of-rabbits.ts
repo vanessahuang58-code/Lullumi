@@ -5,4 +5,7 @@ import choiceALetterFullOfRabbits10 from '@/assets/choices/a-letter-full-of-rabb
 import choiceALetterFullOfRabbits11 from '@/assets/choices/a-letter-full-of-rabbits/1-1.webp';
 
 /** A drawing of each answer, one pair per choice moment, in the order of its `choices`. */
-export default [[choiceALetterFullOfRabbits00, choiceALetterFullOfRabbits01], [choiceALetterFullOfRabbits10, choiceALetterFullOfRabbits11]];
+export default [
+  [choiceALetterFullOfRabbits00, choiceALetterFullOfRabbits01],
+  [choiceALetterFullOfRabbits10, choiceALetterFullOfRabbits11],
+];

@@ -5,4 +5,7 @@ import choiceTheLandOfBlanketHills10 from '@/assets/choices/the-land-of-blanket-
 import choiceTheLandOfBlanketHills11 from '@/assets/choices/the-land-of-blanket-hills/1-1.webp';
 
 /** A drawing of each answer, one pair per choice moment, in the order of its `choices`. */
-export default [[choiceTheLandOfBlanketHills00, choiceTheLandOfBlanketHills01], [choiceTheLandOfBlanketHills10, choiceTheLandOfBlanketHills11]];
+export default [
+  [choiceTheLandOfBlanketHills00, choiceTheLandOfBlanketHills01],
+  [choiceTheLandOfBlanketHills10, choiceTheLandOfBlanketHills11],
+];
