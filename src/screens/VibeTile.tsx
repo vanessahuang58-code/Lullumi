@@ -42,7 +42,8 @@ export function VibeTile({
         onPress={onPick}
         style={[styles.card, look.card, selected && styles.picked]}
       >
-        <View style={styles.art} accessible={false} aria-hidden>
+        {/* One picture in layers: the cloud passes over the sun. */}
+        <View style={styles.art} accessible={false} aria-hidden role="img">
           <Animated.View style={[styles.face, !still && motion.rock]}>
             <Image source={look.face} alt="" style={StyleSheet.absoluteFill} />
           </Animated.View>
