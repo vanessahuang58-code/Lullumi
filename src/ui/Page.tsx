@@ -27,7 +27,7 @@ export function SkyPage({ children }: { readonly children: ReactNode }) {
   );
 }
 
-/** The same sky and menu for a page made of `Band`s, which reach the screen's edges. */
+/** The same sky and menu with no side margins, for a page made of full-width `Band`s. */
 export function BandPage({ children }: { readonly children: ReactNode }) {
   return (
     <View style={styles.page}>
