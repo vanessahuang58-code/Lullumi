@@ -208,6 +208,7 @@ import sample229 from '@/assets/style-samples/229.webp';
 import sample230 from '@/assets/style-samples/230.webp';
 import sample231 from '@/assets/style-samples/231.webp';
 import sample232 from '@/assets/style-samples/232.webp';
+import sample233 from '@/assets/style-samples/233.webp';
 
 /** Each style's own sample picture, painted from its full recipe, by style number. */
 export const sampleImages: Readonly<Record<number, ImageSourcePropType>> = {
@@ -418,4 +419,5 @@ export const sampleImages: Readonly<Record<number, ImageSourcePropType>> = {
   230: sample230,
   231: sample231,
   232: sample232,
+  233: sample233,
 };
