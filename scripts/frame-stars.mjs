@@ -11,12 +11,12 @@ import { fileURLToPath } from 'node:url';
 const out = join(dirname(fileURLToPath(import.meta.url)), '../assets/brand/frame');
 mkdirSync(out, { recursive: true });
 
-function save(name, size, body, [bright, deep] = ['#7fe0ff', '#2f8df0']) {
+function save(name, size, body, [bright, deep] = ['#f2f8ff', '#b4cffa']) {
   const c = size / 2;
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}"><defs>
-    <radialGradient id="ray" gradientUnits="userSpaceOnUse" cx="${c}" cy="${c}" r="${c}"><stop offset="0" stop-color="#fff"/><stop offset=".22" stop-color="#8fe9ff"/><stop offset=".6" stop-color="#2fb4f5" stop-opacity=".8"/><stop offset="1" stop-color="#1c7fe0" stop-opacity="0"/></radialGradient>
+    <radialGradient id="ray" gradientUnits="userSpaceOnUse" cx="${c}" cy="${c}" r="${c}"><stop offset="0" stop-color="#fff"/><stop offset=".25" stop-color="#f4f9ff"/><stop offset=".6" stop-color="#d3e4ff" stop-opacity=".6"/><stop offset="1" stop-color="#bcd3ff" stop-opacity="0"/></radialGradient>
     <radialGradient id="glow"><stop offset="0" stop-color="${bright}" stop-opacity=".95"/><stop offset=".35" stop-color="${deep}" stop-opacity=".5"/><stop offset="1" stop-color="${deep}" stop-opacity="0"/></radialGradient>
-    <radialGradient id="core"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#fff"/><stop offset="1" stop-color="#bff3ff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="core"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#fff"/><stop offset="1" stop-color="#eef5ff" stop-opacity="0"/></radialGradient>
     </defs>${body(c)}</svg>`;
   writeFileSync(join(out, `${name}.png`), new Resvg(svg).render().asPng());
 }
@@ -37,4 +37,4 @@ save(
 const spark = (c) => `<circle cx="${c}" cy="${c}" r="${c}" fill="url(#glow)"/>
     <circle cx="${c}" cy="${c}" r="${c * 0.36}" fill="url(#core)"/>`;
 save('spark', 72, spark);
-save('spark-violet', 72, spark, ['#e2b0ff', '#a04df5']);
+save('spark-violet', 72, spark, ['#f1e4ff', '#c3a2f7']);

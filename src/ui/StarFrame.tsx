@@ -42,7 +42,7 @@ const sparks = Array.from({ length: 40 }, (_, i) => ({
 }));
 
 /**
- * A thin line of blue and purple light round its parent, with stars along it
+ * A thin line of icy blue and purple light round its parent, with stars along it
  * that softly fade on and off, each at its own time. `still` keeps them all lit.
  * Its parent must have the shape `frameRatio`. It only decorates: taps go
  * through, and screen readers skip it.
