@@ -30,7 +30,7 @@ export function HomeWelcome() {
         <Step
           {...howItWorks.choice}
           picture={choose}
-          label="The friends point the way from a flying boat."
+          label="Lumi the fox points to a castle in the sky from a flying boat full of friends."
         />
       </Section>
 
