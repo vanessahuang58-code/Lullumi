@@ -19,6 +19,13 @@ jest.mock('expo-router', () => ({
 jest.mock('expo-speech', () => ({
   speak: jest.fn(),
   stop: jest.fn(() => Promise.resolve()),
+  // A device with Spanish for Mexico but none for the US, like many iPhones.
+  getAvailableVoicesAsync: jest.fn(() =>
+    Promise.resolve([
+      { identifier: 'en-voice', language: 'en-US' },
+      { identifier: 'mx-voice', language: 'es-MX' },
+    ]),
+  ),
 }));
 const speech = jest.requireMock<{ speak: jest.Mock; stop: jest.Mock }>('expo-speech');
 
@@ -164,7 +171,7 @@ describe('Reader', () => {
     await screen.findByRole('button', { name: 'Dejar de leer' });
     const [text, options] = speech.speak.mock.calls[0]!;
     expect(text).toContain('Arya');
-    expect(options).toMatchObject({ language: 'es-US' });
+    expect(options).toMatchObject({ language: 'es-US', voice: 'mx-voice' });
     const done = () =>
       act(() => (speech.speak.mock.calls.at(-1)![1] as { onDone: () => void }).onDone());
     done();

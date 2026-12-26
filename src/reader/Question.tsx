@@ -127,6 +127,8 @@ function useReadAloud(
         text: say.answerAsked(answer.label, index),
       })),
     ];
+    // The device's voice for the story's language, found before the first line.
+    let voice: Speech.Voice | undefined;
     const sayFrom = (at: number) => {
       const line = lines[at];
       if (run.current !== mine) return;
@@ -138,6 +140,7 @@ function useReadAloud(
       setPart(line.part);
       Speech.speak(line.text, {
         language: say.voice,
+        voice: voice?.identifier,
         rate: night ? 0.8 : 0.9,
         pitch: 1.05,
         onDone: () => sayFrom(at + 1),
@@ -148,7 +151,10 @@ function useReadAloud(
         },
       });
     };
-    void Speech.stop().then(() => sayFrom(0));
+    void Promise.all([Speech.stop(), voiceFor(say.voice)]).then(([, found]) => {
+      voice = found;
+      sayFrom(0);
+    });
   };
 
   return { part, stop, toggle: () => (part === undefined ? read() : stop()) };
@@ -167,6 +173,25 @@ function endReading(
   if (!reading.current) return;
   reading.current = false;
   void Speech.stop().then(after);
+}
+
+/** The device's voices, asked for once. */
+let voices: Promise<readonly Speech.Voice[]> | undefined;
+
+/**
+ * A voice on this device for a language tag: the exact one, else any voice of the same language
+ * (an iPhone may have Spanish for Mexico but not for the US), so a Spanish story is never read in
+ * an English voice. None when the device can't list its voices; the language tag alone then picks.
+ */
+async function voiceFor(tag: string): Promise<Speech.Voice | undefined> {
+  voices ??= Speech.getAvailableVoicesAsync().catch(() => []);
+  const all = await voices;
+  const base = tag.split('-')[0]!.toLowerCase();
+  const normal = (language: string) => language.replace('_', '-').toLowerCase();
+  return (
+    all.find((voice) => normal(voice.language) === tag.toLowerCase()) ??
+    all.find((voice) => normal(voice.language).split('-')[0] === base)
+  );
 }
 
 /** A big round speaker button by the question: tap to hear it, tap again to stop. */

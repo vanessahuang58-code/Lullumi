@@ -325,7 +325,7 @@ function Cover({
               💛 {say.tellAGrownUp}
             </Text>
           )}
-          {kindWords.tuckedAway ? <TuckedAway /> : null}
+          {kindWords.tuckedAway ? <TuckedAway text={say.tuckedAway} /> : null}
         </Stack>
 
         <Choices
