@@ -42,7 +42,10 @@ async function fetchAgain(url, init) {
 /** Calls the publisher and returns its answer. */
 export async function call(path, init = {}) {
   const authorization = `Bearer ${await getPass()}`;
-  const response = await fetchAgain(`${publisher}/${path}`, { ...init, headers: { authorization } });
+  const response = await fetchAgain(`${publisher}/${path}`, {
+    ...init,
+    headers: { authorization },
+  });
   return response.json();
 }
 
