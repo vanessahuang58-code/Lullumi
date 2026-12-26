@@ -88,7 +88,7 @@ export function ModeSettingsPanel() {
         <Stack gap="4">
           <SettingSwitch
             label="🎵 Background music"
-            about="Lullabies at night, playful tunes by day."
+            about="Bouncy beats by day and floaty ones at night, with softer tunes inside stories."
             checked={settings.music}
             onChange={(music) => update({ music })}
           />
