@@ -65,33 +65,14 @@ async function readPass(pass) {
   return ours ? claims : undefined;
 }
 
-/** Lists 1,000 stored pages at a time: `{ keys, cursor? }`. */
-async function list(url, bucket) {
+/** Lists 1,000 stored files at a time: `{ keys, cursor? }`, where `toKeys` picks what to tell of them. */
+async function list(url, bucket, prefix, toKeys) {
   const cursor = url.searchParams.get('cursor') ?? undefined;
-  const found = await bucket.list({ prefix: 'books/', cursor });
+  const found = await bucket.list({ prefix, cursor });
   return Response.json({
-    keys: found.objects.map((object) => object.key),
+    keys: toKeys(found.objects),
     ...(found.truncated ? { cursor: found.cursor } : {}),
   });
-}
-
-/** Stores one page, if its name is a page's and holds the picture's own fingerprint. */
-async function store(name, request, bucket) {
-  const print = /^books\/[a-z0-9-]+\/page-\d{2,3}\.([0-9a-f]{10})\.webp$/.exec(name)?.[1];
-  if (!print) return new Response('Not a page name', { status: 400 });
-  const picture = await request.arrayBuffer();
-  if (picture.byteLength > maxPageBytes) return new Response('Too big', { status: 413 });
-  const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', picture));
-  const hex = Array.from(digest, (byte) => byte.toString(16).padStart(2, '0')).join('');
-  if (!hex.startsWith(print)) return new Response('Wrong fingerprint', { status: 400 });
-  await bucket.put(name, picture, {
-    onlyIf: new Headers({ 'if-none-match': '*' }),
-    httpMetadata: {
-      contentType: 'image/webp',
-      cacheControl: forever,
-    },
-  });
-  return Response.json({ stored: name });
 }
 
 const types = {
@@ -114,18 +95,34 @@ const types = {
   woff2: 'font/woff2',
 };
 
-const forever = 'public, max-age=31536000, immutable';
-
-/** How long browsers may keep a file. Expo puts a hash of its contents in the name of everything in assets/. */
-function keepFor(name) {
-  if (name.endsWith('.html')) return 'no-cache';
-  return name.startsWith('assets/') ? forever : 'public, max-age=600';
-}
+const immutable = 'public, max-age=31536000, immutable';
 
 const metadata = (name, cacheControl) => ({
   contentType: types[/\.(\w+)$/.exec(name)?.[1]] ?? 'application/octet-stream',
   cacheControl,
 });
+
+/** Stores one page, if its name is a page's and holds the picture's own fingerprint. */
+async function store(name, request, bucket) {
+  const print = /^books\/[a-z0-9-]+\/page-\d{2,3}\.([0-9a-f]{10})\.webp$/.exec(name)?.[1];
+  if (!print) return new Response('Not a page name', { status: 400 });
+  const picture = await request.arrayBuffer();
+  if (picture.byteLength > maxPageBytes) return new Response('Too big', { status: 413 });
+  const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', picture));
+  const hex = Array.from(digest, (byte) => byte.toString(16).padStart(2, '0')).join('');
+  if (!hex.startsWith(print)) return new Response('Wrong fingerprint', { status: 400 });
+  await bucket.put(name, picture, {
+    onlyIf: new Headers({ 'if-none-match': '*' }),
+    httpMetadata: metadata(name, immutable),
+  });
+  return Response.json({ stored: name });
+}
+
+/** How long browsers may keep a file. Expo puts a hash of its contents in the name of everything in assets/. */
+function keepFor(name) {
+  if (name.endsWith('.html')) return 'no-cache';
+  return name.startsWith('assets/') ? immutable : 'public, max-age=600';
+}
 
 /** The files of a bundle: a line of JSON, `[[name, size], ...]`, and then their contents in that order. */
 function unpack(bundle) {
@@ -139,58 +136,52 @@ function unpack(bundle) {
   });
 }
 
+/** Stores files, `toOptions` giving the bucket's options for each name. */
+async function storeAll(files, bucket, prefix, toOptions) {
+  if (files.some(({ body }) => body.byteLength > maxFileBytes)) {
+    return new Response('Too big', { status: 413 });
+  }
+  await Promise.all(
+    files.map(({ name, body }) => bucket.put(prefix + name, body, toOptions(name))),
+  );
+  return Response.json({ stored: files.length });
+}
+
 /** Lists the shared files that needn't be sent again, or stores a bundle of them. */
 async function share(request, url, bucket) {
   if (request.method === 'GET') {
-    const cursor = url.searchParams.get('cursor') ?? undefined;
-    const found = await bucket.list({ prefix: 'shared/', cursor });
-    const fresh = found.objects.filter(({ uploaded }) => Date.now() - uploaded < freshMs);
-    return Response.json({
-      keys: fresh.map(({ key }) => key.slice('shared/'.length)),
-      ...(found.truncated ? { cursor: found.cursor } : {}),
-    });
+    return list(url, bucket, 'shared/', (objects) =>
+      objects
+        .filter(({ uploaded }) => Date.now() - uploaded < freshMs)
+        .map(({ key }) => key.slice('shared/'.length)),
+    );
   }
   if (request.method !== 'PUT') return new Response('Not found', { status: 404 });
   const files = unpack(await request.arrayBuffer());
-  const prints = files.map(({ name }) => /^([0-9a-f]{32})\.\w+$/.exec(name)?.[1]);
-  if (!prints.every(Boolean)) return new Response('Not a shared name', { status: 400 });
-  await Promise.all(
-    files.map(({ name, body }, i) =>
-      // The bucket refuses contents that don't match the fingerprint.
-      bucket.put(`shared/${name}`, body, {
-        md5: prints[i],
-        httpMetadata: metadata(name, forever),
-      }),
-    ),
-  );
-  return Response.json({ stored: files.length });
+  if (!files.every(({ name }) => /^[0-9a-f]{32}\.\w+$/.test(name))) {
+    return new Response('Not a shared name', { status: 400 });
+  }
+  // The bucket refuses contents that don't match the MD5.
+  return storeAll(files, bucket, 'shared/', (name) => ({
+    md5: name.slice(0, 32),
+    httpMetadata: metadata(name, immutable),
+  }));
 }
 
 /** Lists, stores or removes the files of one published site, kept under `prefix`. */
 async function publish(request, url, bucket, prefix, name) {
   if (request.method === 'GET' && !name) {
-    const cursor = url.searchParams.get('cursor') ?? undefined;
-    const found = await bucket.list({ prefix, cursor });
-    return Response.json({
-      keys: found.objects.map(({ key, etag }) => [key.slice(prefix.length), etag]),
-      ...(found.truncated ? { cursor: found.cursor } : {}),
-    });
+    return list(url, bucket, prefix, (objects) =>
+      objects.map(({ key, etag }) => [key.slice(prefix.length), etag]),
+    );
   }
   if (request.method === 'PUT') {
     const sent = await request.arrayBuffer();
-    // A branch from before bundles names one file in the address.
+    // A name in the address means one file, as scripts/publish-site.mjs on older branches sends them.
     const files = name ? [{ name, body: sent }] : unpack(sent);
-    if (files.some(({ body }) => body.byteLength > maxFileBytes)) {
-      return new Response('Too big', { status: 413 });
-    }
-    await Promise.all(
-      files.map((file) =>
-        bucket.put(prefix + file.name, file.body, {
-          httpMetadata: metadata(file.name, keepFor(file.name)),
-        }),
-      ),
-    );
-    return Response.json({ stored: files.length });
+    return storeAll(files, bucket, prefix, (stored) => ({
+      httpMetadata: metadata(stored, keepFor(stored)),
+    }));
   }
   if (request.method === 'POST' && !name) {
     const names = await request.json();
@@ -217,7 +208,9 @@ const publisher = {
 
     const url = new URL(request.url);
     const path = decodeURIComponent(url.pathname);
-    if (request.method === 'GET' && path === '/books') return list(url, env.PICTURES);
+    if (request.method === 'GET' && path === '/books') {
+      return list(url, env.PICTURES, 'books/', (objects) => objects.map(({ key }) => key));
+    }
     if (request.method === 'PUT' && path.startsWith('/books/')) {
       return store(path.slice(1), request, env.PICTURES);
     }

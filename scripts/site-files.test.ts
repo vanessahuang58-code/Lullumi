@@ -1,10 +1,6 @@
-import { createHash } from 'node:crypto';
-
 import { describe, expect, it } from '@jest/globals';
 
-import { bundles, splitShared } from './site-files';
-
-const md5 = (body: string) => createHash('md5').update(body).digest('hex');
+import { bundles, md5, splitShared } from './site-files';
 
 /** Splits a build given as names and contents, and gives the contents back as text. */
 function split(build: Record<string, string>, base = '/pr-7') {
@@ -18,34 +14,39 @@ function split(build: Record<string, string>, base = '/pr-7') {
 describe('splitShared', () => {
   it('shares files that code names in full, and points the code at them', () => {
     const { own, shared } = split({
-      'index.html': '<script src="/pr-7/js/app-1.js"></script><a href="/pr-7/library">',
-      'js/app-1.js': 'load("/pr-7/js/story-2.js");show("/pr-7/assets/fox.3.png")',
-      'js/story-2.js': 'story',
+      'index.html':
+        '<script src="/pr-7/_expo/static/js/app-1.js"></script><a href="/pr-7/library">',
+      '_expo/static/js/app-1.js':
+        'load("/pr-7/_expo/static/js/story-2.js");show("/pr-7/assets/fox.3.png")',
+      '_expo/static/js/story-2.js': 'story',
       'assets/fox.3.png': 'fox',
     });
     expect(shared).toEqual({ [`${md5('story')}.js`]: 'story', [`${md5('fox')}.png`]: 'fox' });
     expect(own).toEqual({
-      'index.html': '<script src="/pr-7/js/app-1.js"></script><a href="/pr-7/library">',
-      'js/app-1.js': `load("/shared/${md5('story')}.js");show("/shared/${md5('fox')}.png")`,
+      'index.html':
+        '<script src="/pr-7/_expo/static/js/app-1.js"></script><a href="/pr-7/library">',
+      '_expo/static/js/app-1.js': `load("/shared/${md5('story')}.js");show("/shared/${md5('fox')}.png")`,
     });
   });
 
-  it('keeps files whose address no code holds in full', () => {
+  it('keeps files whose address code may put together', () => {
     const build = {
-      'app.js': 'const base="/pr-7";fetch(`${base}/narration/${clip}.mp3`);show("/pr-7/icon.png")',
+      'app.js':
+        'const base="/pr-7";fetch(`${base}/narration/${clip}.mp3`);show("/pr-7/assets/icon.png")',
       'narration/a.mp3': 'clip',
-      'icon.png': 'icon',
-      'icon@2x.png': 'large icon',
-      'other.json': '"/pr-70/narration/a.mp3"',
+      'assets/icon.png': 'icon',
+      'assets/icon@2x.png': 'large icon',
+      'other.json': '"/pr-7/narration/a.mp3","/pr-70/assets/a.png"',
+      'assets/a.png': 'unnamed',
     };
     expect(split(build)).toEqual({ own: build, shared: {} });
   });
 
   it('stores two files with the same contents once', () => {
     const { shared } = split({
-      'app.js': '"/pr-7/a.png","/pr-7/b.png"',
-      'a.png': 'x',
-      'b.png': 'x',
+      'app.js': '"/pr-7/assets/a.png","/pr-7/assets/b.png"',
+      'assets/a.png': 'x',
+      'assets/b.png': 'x',
     });
     expect(Object.keys(shared)).toEqual([`${md5('x')}.png`]);
   });

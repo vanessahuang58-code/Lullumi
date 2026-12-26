@@ -1,25 +1,28 @@
 // How a site's files are split and packed before scripts/publish-site.mjs sends
 // them: as few of them and in as few requests as Cloudflare's free limits need.
-// This is a .js file because Jest can't load an .mjs one.
+// This is a .js file because Jest can't load an .mjs one. Node 22 sees that it is a module.
 import { Buffer } from 'node:buffer';
 import { createHash } from 'node:crypto';
+import { extname } from 'node:path';
 
 export const md5 = (body) => createHash('md5').update(body).digest('hex');
 
 const text = /\.(css|html|js|json)$/;
 
+/** Folders whose addresses only Expo makes, so code never puts one together while it runs. */
+const fromExpo = /^(assets|_expo\/static)\//;
+
 /**
  * Finds the files of a preview that are kept once for all previews. Nearly every
  * file of a build is the same for every pull request, and there are thousands.
  *
- * Expo writes the full address of a picture, sound, font or script into the code
- * that uses it, so such a file can move to an address made of its MD5,
+ * Expo writes the full address of a picture, sound or script into the code that
+ * uses it, so such a file can move to an address made of its MD5,
  * `/shared/<MD5>.<ending>`, and never clash with another build's.
  *
- * Splits `files` (`{ name, body }`) of a site built for `base`, such as "/pr-7".
- * `shared` files are named `<MD5>.<ending>`, and `own` ones, which the preview
- * keeps, name them by their shared address. A file stays its preview's own when
- * it names the preview's address, or when no code holds its full address.
+ * Splits `files` (`{ name, body }`) of a site built for `base`, such as "/pr-7",
+ * into the preview's `own` files, whose code names the others by their new
+ * address, and the `shared` ones, named `<MD5>.<ending>`.
  */
 export function splitShared(files, base) {
   const address = new RegExp(`${base}/([^"'\`\\\\\\s()<>?#]+)`, 'g');
@@ -30,22 +33,25 @@ export function splitShared(files, base) {
   const addressed = new Set(
     [...texts.values()].flatMap((code) => [...code.matchAll(address)].map(([, name]) => name)),
   );
+  // Code can work out the address of a picture's larger sizes from the first one's.
+  const hasSizes = (name) => names.has(name.replace(/(\.\w+)$/, '@2x$1'));
 
   const own = [];
   const shared = new Map();
   const moved = new Map();
   for (const file of files) {
     const { name, body } = file;
-    const ending = /\.\w+$/.exec(name)?.[0];
-    // Code can work out the address of a picture's larger sizes from the first one's.
-    const hasSizes = ending && names.has(`${name.slice(0, -ending.length)}@2x${ending}`);
-    const stays = !ending || ending === '.html' || hasSizes || texts.get(name)?.includes(base);
-    if (stays || !addressed.has(name)) {
-      own.push(file);
-    } else {
-      const print = `${md5(body)}${ending}`;
+    const moves =
+      fromExpo.test(name) &&
+      addressed.has(name) &&
+      !hasSizes(name) &&
+      !texts.get(name)?.includes(base);
+    if (moves) {
+      const print = `${md5(body)}${extname(name)}`;
       shared.set(print, { name: print, body });
       moved.set(name, `/shared/${print}`);
+    } else {
+      own.push(file);
     }
   }
   return {
@@ -62,6 +68,7 @@ export function splitShared(files, base) {
 /** Packs files into bundles as cloudflare/publish.js reads them: a line of JSON, then the contents. */
 export function bundles(files, maxFiles = 100, maxBytes = 5_000_000) {
   const groups = [];
+  // The first file starts the first group.
   let bytes = Infinity;
   for (const file of files) {
     bytes += file.body.length;
