@@ -1,28 +1,29 @@
-import back01 from '@/assets/books/starring/sock-monster-who-wanted-a-pair/back-01.webp';
-import back02 from '@/assets/books/starring/sock-monster-who-wanted-a-pair/back-02.webp';
-import back03 from '@/assets/books/starring/sock-monster-who-wanted-a-pair/back-03.webp';
-import back04 from '@/assets/books/starring/sock-monster-who-wanted-a-pair/back-04.webp';
-import back05 from '@/assets/books/starring/sock-monster-who-wanted-a-pair/back-05.webp';
-import back06 from '@/assets/books/starring/sock-monster-who-wanted-a-pair/back-06.webp';
-import back07 from '@/assets/books/starring/sock-monster-who-wanted-a-pair/back-07.webp';
-import back08 from '@/assets/books/starring/sock-monster-who-wanted-a-pair/back-08.webp';
-import kid01 from '@/assets/books/starring/sock-monster-who-wanted-a-pair/kid-01.webp';
-import kid02 from '@/assets/books/starring/sock-monster-who-wanted-a-pair/kid-02.webp';
-import kid03 from '@/assets/books/starring/sock-monster-who-wanted-a-pair/kid-03.webp';
-import kid04 from '@/assets/books/starring/sock-monster-who-wanted-a-pair/kid-04.webp';
-import kid05 from '@/assets/books/starring/sock-monster-who-wanted-a-pair/kid-05.webp';
-import kid06 from '@/assets/books/starring/sock-monster-who-wanted-a-pair/kid-06.webp';
-import kid07 from '@/assets/books/starring/sock-monster-who-wanted-a-pair/kid-07.webp';
-import kid08 from '@/assets/books/starring/sock-monster-who-wanted-a-pair/kid-08.webp';
-import page01 from '@/assets/books/starring/sock-monster-who-wanted-a-pair/page-01.webp';
-import page02 from '@/assets/books/starring/sock-monster-who-wanted-a-pair/page-02.webp';
-import page03 from '@/assets/books/starring/sock-monster-who-wanted-a-pair/page-03.webp';
-import page04 from '@/assets/books/starring/sock-monster-who-wanted-a-pair/page-04.webp';
-import page05 from '@/assets/books/starring/sock-monster-who-wanted-a-pair/page-05.webp';
-import page06 from '@/assets/books/starring/sock-monster-who-wanted-a-pair/page-06.webp';
-import page07 from '@/assets/books/starring/sock-monster-who-wanted-a-pair/page-07.webp';
-import page08 from '@/assets/books/starring/sock-monster-who-wanted-a-pair/page-08.webp';
+import back01 from '@/assets/starring/sock-monster-who-wanted-a-pair/back-01.webp';
+import back02 from '@/assets/starring/sock-monster-who-wanted-a-pair/back-02.webp';
+import back03 from '@/assets/starring/sock-monster-who-wanted-a-pair/back-03.webp';
+import back04 from '@/assets/starring/sock-monster-who-wanted-a-pair/back-04.webp';
+import back05 from '@/assets/starring/sock-monster-who-wanted-a-pair/back-05.webp';
+import back06 from '@/assets/starring/sock-monster-who-wanted-a-pair/back-06.webp';
+import back07 from '@/assets/starring/sock-monster-who-wanted-a-pair/back-07.webp';
+import back08 from '@/assets/starring/sock-monster-who-wanted-a-pair/back-08.webp';
+import kid01 from '@/assets/starring/sock-monster-who-wanted-a-pair/kid-01.webp';
+import kid02 from '@/assets/starring/sock-monster-who-wanted-a-pair/kid-02.webp';
+import kid03 from '@/assets/starring/sock-monster-who-wanted-a-pair/kid-03.webp';
+import kid04 from '@/assets/starring/sock-monster-who-wanted-a-pair/kid-04.webp';
+import kid05 from '@/assets/starring/sock-monster-who-wanted-a-pair/kid-05.webp';
+import kid06 from '@/assets/starring/sock-monster-who-wanted-a-pair/kid-06.webp';
+import kid07 from '@/assets/starring/sock-monster-who-wanted-a-pair/kid-07.webp';
+import kid08 from '@/assets/starring/sock-monster-who-wanted-a-pair/kid-08.webp';
+import page01 from '@/assets/starring/sock-monster-who-wanted-a-pair/page-01.webp';
+import page02 from '@/assets/starring/sock-monster-who-wanted-a-pair/page-02.webp';
+import page03 from '@/assets/starring/sock-monster-who-wanted-a-pair/page-03.webp';
+import page04 from '@/assets/starring/sock-monster-who-wanted-a-pair/page-04.webp';
+import page05 from '@/assets/starring/sock-monster-who-wanted-a-pair/page-05.webp';
+import page06 from '@/assets/starring/sock-monster-who-wanted-a-pair/page-06.webp';
+import page07 from '@/assets/starring/sock-monster-who-wanted-a-pair/page-07.webp';
+import page08 from '@/assets/starring/sock-monster-who-wanted-a-pair/page-08.webp';
 
+import type { Picture } from './books';
 import scenesJson from './sticker-scenes.json';
 
 /**
@@ -69,7 +70,7 @@ const starring: Readonly<Record<string, readonly (readonly [number, Scene])[]>> 
 };
 
 /** The child's scene, keyed by the empty picture it goes over. */
-export const scenes: ReadonlyMap<number, Scene> = new Map(Object.values(starring).flat());
+export const scenes: ReadonlyMap<Picture, Scene> = new Map(Object.values(starring).flat());
 
 /** A book's pages with a place for the child's character, if it has them. */
 export function starringPages(id: string): readonly number[] | undefined {

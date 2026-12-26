@@ -1,11 +1,11 @@
-import hairBig from '@/assets/books/starring/stickers/hair-big.webp';
-import hairBob from '@/assets/books/starring/stickers/hair-bob.webp';
-import hairBraids from '@/assets/books/starring/stickers/hair-braids.webp';
-import hairCurls from '@/assets/books/starring/stickers/hair-curls.webp';
-import hairLong from '@/assets/books/starring/stickers/hair-long.webp';
-import hairPuffs from '@/assets/books/starring/stickers/hair-puffs.webp';
-import hairShort from '@/assets/books/starring/stickers/hair-short.webp';
-import glasses from '@/assets/books/starring/stickers/worn-glasses.webp';
+import hairBig from '@/assets/starring/stickers/hair-big.webp';
+import hairBob from '@/assets/starring/stickers/hair-bob.webp';
+import hairBraids from '@/assets/starring/stickers/hair-braids.webp';
+import hairCurls from '@/assets/starring/stickers/hair-curls.webp';
+import hairLong from '@/assets/starring/stickers/hair-long.webp';
+import hairPuffs from '@/assets/starring/stickers/hair-puffs.webp';
+import hairShort from '@/assets/starring/stickers/hair-short.webp';
+import glasses from '@/assets/starring/stickers/worn-glasses.webp';
 import type { StickerLook } from '@/reader/StickerHero';
 
 /** The few looks to pick from without an account, in the book's sticker style. */
