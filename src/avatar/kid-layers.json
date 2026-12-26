@@ -15,47 +15,84 @@
       "Two braids",
       "Long with bangs"
     ],
-    "outfit": [106.0, 192.0, 204.0, 192.0],
     "outfits": [
       {
         "name": "Star blouse",
         "top": "#F9C99F",
-        "bottom": "#41497E"
+        "bottom": "#41497E",
+        "box": [106.0, 192.0, 204.0, 192.0]
       },
       {
         "name": "Star dress",
         "top": "#453F80",
-        "bottom": "#4A3E86"
+        "bottom": "#4A3E86",
+        "box": [106.0, 192.0, 204.0, 192.0]
       },
       {
         "name": "Star sweater",
         "top": "#FED4A0",
-        "bottom": "#815E8C"
+        "bottom": "#815E8C",
+        "box": [106.0, 192.0, 204.0, 192.0]
       },
       {
         "name": "Star jacket",
         "top": "#6070A4",
-        "bottom": "#815E8C"
+        "bottom": "#815E8C",
+        "box": [106.0, 192.0, 204.0, 192.0]
       },
       {
         "name": "Overalls",
         "top": "#A66F9B",
-        "bottom": "#805D8D"
+        "bottom": "#805D8D",
+        "box": [106.0, 192.0, 204.0, 192.0]
       },
       {
         "name": "Layered tee",
         "top": "#FDDAB2",
-        "bottom": "#4A3E58"
+        "bottom": "#4A3E58",
+        "box": [106.0, 192.0, 204.0, 192.0]
       },
       {
         "name": "Zip hoodie",
         "top": "#6C7D90",
-        "bottom": "#40497E"
+        "bottom": "#40497E",
+        "box": [106.0, 192.0, 204.0, 192.0]
       },
       {
         "name": "Pinafore",
         "top": "#F8C89F",
-        "bottom": "#2D375C"
+        "bottom": "#2D375C",
+        "box": [106.0, 192.0, 204.0, 192.0]
+      },
+      {
+        "name": "Star sweater and jeans",
+        "top": "#FED4A0",
+        "bottom": "#5D6C9E",
+        "box": [136.0, 198.0, 146.0, 290.0]
+      },
+      {
+        "name": "Hoodie and joggers",
+        "top": "#6C7D90",
+        "bottom": "#7D6A9A",
+        "box": [128.0, 192.0, 162.0, 288.0]
+      },
+      {
+        "name": "Blouse and wide pants",
+        "top": "#F9C99F",
+        "bottom": "#4A4A80",
+        "box": [128.0, 194.0, 172.0, 304.0]
+      },
+      {
+        "name": "Jacket and cargo pants",
+        "top": "#6070A4",
+        "bottom": "#8A7060",
+        "box": [132.0, 196.0, 154.0, 286.0]
+      },
+      {
+        "name": "Long overalls",
+        "top": "#A66F9B",
+        "bottom": "#805D8D",
+        "box": [136.0, 196.0, 146.0, 292.0]
       }
     ],
     "face": [144.0, 70.0, 148.0, 116.0],
@@ -71,7 +108,12 @@
       [152.5, 293.0],
       [121.0, 347.0],
       [145.5, 310.0],
-      [144.5, 336.0]
+      [144.5, 336.0],
+      [150.5, 304.0],
+      [145.5, 310.0],
+      [143.5, 335.0],
+      [148.0, 302.0],
+      [152.5, 293.0]
     ],
     "gripSize": 13.0,
     "heads": [
@@ -103,42 +145,48 @@
       "Buzz cut",
       "Curly top"
     ],
-    "outfit": [53.0, 246.0, 260.0, 436.0],
     "outfits": [
       {
         "name": "Star hoodie",
         "top": "#4F3844",
-        "bottom": "#5B3E4C"
+        "bottom": "#5B3E4C",
+        "box": [53.0, 246.0, 260.0, 436.0]
       },
       {
         "name": "Patch jacket",
         "top": "#3F3449",
-        "bottom": "#5B3E4C"
+        "bottom": "#5B3E4C",
+        "box": [53.0, 246.0, 260.0, 436.0]
       },
       {
         "name": "Pocket hoodie",
         "top": "#E7BDB2",
-        "bottom": "#5B3E4C"
+        "bottom": "#5B3E4C",
+        "box": [53.0, 246.0, 260.0, 436.0]
       },
       {
         "name": "Open jacket",
         "top": "#64454E",
-        "bottom": "#5B3E4C"
+        "bottom": "#5B3E4C",
+        "box": [53.0, 246.0, 260.0, 436.0]
       },
       {
         "name": "Star sweater",
         "top": "#FED4A0",
-        "bottom": "#5B3E4C"
+        "bottom": "#5B3E4C",
+        "box": [53.0, 246.0, 260.0, 436.0]
       },
       {
         "name": "Zip hoodie",
         "top": "#6C7D90",
-        "bottom": "#5B3E4C"
+        "bottom": "#5B3E4C",
+        "box": [53.0, 246.0, 260.0, 436.0]
       },
       {
         "name": "Button jacket",
         "top": "#6070A4",
-        "bottom": "#5B3E4C"
+        "bottom": "#5B3E4C",
+        "box": [53.0, 246.0, 260.0, 436.0]
       }
     ],
     "face": [111.0, 128.0, 156.0, 114.0],
@@ -164,7 +212,7 @@
       [-1.0, -4.0, 324.0, 294.0],
       [-1.0, -4.0, 324.0, 294.0],
       [-21.0, -42.0, 352.0, 324.0],
-      [-9.0, -56.0, 338.0, 322.0],
+      [-21.0, -58.0, 380.0, 340.0],
       [63.0, 32.0, 202.0, 220.0],
       [59.0, -20.0, 228.0, 272.0]
     ]

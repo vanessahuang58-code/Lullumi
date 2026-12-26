@@ -247,9 +247,10 @@ function Clothes({ look, bag }: { readonly look: LookValues; readonly bag: boole
   const sheets = kidSheets[look.kid];
   const skin = skinTones[look.skin]![1];
   const outfit = sheets.outfits[look.outfit]!;
+  const { box } = layers.outfits[look.outfit]!;
   const body = { source: sheets.body, box: layers.body, count: bodyFrame.count };
   const shoes = { source: sheets.shoes, box: layers.shoes, count: shoeFrame.count };
-  const worn = { source: outfit.sheet, box: layers.outfit, count: outfitFrame.count };
+  const worn = { source: outfit.sheet, box, count: outfitFrame.count };
   const hands = {
     source: sheets.hands,
     box: layers.hands,
@@ -277,11 +278,11 @@ function Clothes({ look, bag }: { readonly look: LookValues; readonly bag: boole
       <Frame {...shoes} index={shoeFrame.shade} />
       <Frame {...worn} index={outfitFrame.skin} tint={skin} />
       <Frame {...worn} index={outfitFrame.top} tint={top} />
-      <Pattern source={outfit.top} box={layers.outfit} garment="top" pick={look.top} color={top} />
+      <Pattern source={outfit.top} box={box} garment="top" pick={look.top} color={top} />
       <Frame {...worn} index={outfitFrame.bottom} tint={bottom} />
       <Pattern
         source={outfit.bottom}
-        box={layers.outfit}
+        box={box}
         garment="bottom"
         pick={look.bottom}
         color={bottom}

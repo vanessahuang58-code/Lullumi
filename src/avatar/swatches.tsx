@@ -20,7 +20,6 @@ import {
   petMarkingSheets,
   petThingFrame,
   petThingSheets,
-  thumbSheet,
   wornSheet,
 } from './art';
 import { Crop } from './Crop';
@@ -31,7 +30,6 @@ import {
   petBodyThings,
   petHeadThings,
   petLayers,
-  thumbs,
   type PaintedPet,
   type PetId,
 } from './options';
@@ -61,25 +59,6 @@ export function colorOption(label: string, color: string): Option {
       </View>
     ),
   };
-}
-
-/** A painting from the builder's thumbnail sheet, centred and filling the cell. */
-export function thumbOption(label: string, cell: string): Option {
-  return { label, render: (size) => <Thumb cell={cell} size={size} /> };
-}
-
-function Thumb({ cell, size }: { readonly cell: string; readonly size: Size }) {
-  const index = thumbs.items.indexOf(cell);
-  const s = Math.max(size.w / thumbs.w, size.h / thumbs.h);
-  return (
-    <Crop
-      source={thumbSheet}
-      sheet={[thumbs.w * s, thumbs.h * thumbs.items.length * s]}
-      from={[(thumbs.w * s - size.w) / 2, index * thumbs.h * s + (thumbs.h * s - size.h) / 2]}
-      at={[0, 0]}
-      size={[size.w, size.h]}
-    />
-  );
 }
 
 /**

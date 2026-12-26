@@ -51,7 +51,6 @@ import frameCorner from '@/assets/avatar/frame-corner.png';
 import glow from '@/assets/avatar/glow.png';
 import pedestal from '@/assets/avatar/pedestal.png';
 import sky from '@/assets/avatar/sky.webp';
-import thumbSheet from '@/assets/avatar/thumbs.webp';
 
 import wornJson from './worn.json';
 
@@ -69,7 +68,6 @@ export {
   pedestal,
   sky,
   smileSheet,
-  thumbSheet,
   wornSheet,
 };
 

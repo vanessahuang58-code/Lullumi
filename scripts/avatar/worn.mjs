@@ -2,7 +2,7 @@
 // itself: each piece is drawn in one shared frame whose origin is the point
 // between the eyes and whose unit is the distance between them, so it wraps
 // the head instead of floating on it. Hats come with contact shadows, and
-// export.py cuts the hair to fit under them.
+// each hairstyle has a second sheet, cut to fit under them.
 //
 // Run `node scripts/avatar/worn.mjs` after changing it; never edit what it
 // writes by hand: worn.png, held.png and smiles.png in assets/avatar/extras, and

@@ -12,7 +12,9 @@ import {
   toggleAccessory,
   wearOnePerPlace,
 } from './look';
+import { fitted } from './art';
 import {
+  type Accessory,
   accessories,
   clothPatterns,
   companions,
@@ -110,6 +112,15 @@ describe('kid layers', () => {
       expect(kidSheets[kid].hair).toHaveLength(kidLayers[kid].hair.length);
       expect(kidSheets[kid].outfits).toHaveLength(kidLayers[kid].outfits.length);
     }
+  });
+});
+
+describe('accessories', () => {
+  it('have a drawing for every piece worn on the head', () => {
+    for (const { sheet, frame, back } of accessories as readonly Accessory[])
+      if (sheet === 'worn')
+        for (const name of back === undefined ? [frame] : [back, frame])
+          expect(fitted.worn.names).toContain(name);
   });
 });
 

@@ -74,6 +74,21 @@ import girlHairTwoBraids from '@/assets/avatar/kids/girl/hair-two-braids.webp';
 import girlHairTwoBraidsHat from '@/assets/avatar/kids/girl/hair-two-braids-hat.webp';
 import girlHairLongWithBangs from '@/assets/avatar/kids/girl/hair-long-with-bangs.webp';
 import girlHairLongWithBangsHat from '@/assets/avatar/kids/girl/hair-long-with-bangs-hat.webp';
+import girlOutfitStarSweaterAndJeans from '@/assets/avatar/kids/girl/outfit-star-sweater-and-jeans.webp';
+import girlOutfitStarSweaterAndJeansBottom from '@/assets/avatar/kids/girl/outfit-star-sweater-and-jeans-bottom.webp';
+import girlOutfitStarSweaterAndJeansTop from '@/assets/avatar/kids/girl/outfit-star-sweater-and-jeans-top.webp';
+import girlOutfitHoodieAndJoggers from '@/assets/avatar/kids/girl/outfit-hoodie-and-joggers.webp';
+import girlOutfitHoodieAndJoggersBottom from '@/assets/avatar/kids/girl/outfit-hoodie-and-joggers-bottom.webp';
+import girlOutfitHoodieAndJoggersTop from '@/assets/avatar/kids/girl/outfit-hoodie-and-joggers-top.webp';
+import girlOutfitBlouseAndWidePants from '@/assets/avatar/kids/girl/outfit-blouse-and-wide-pants.webp';
+import girlOutfitBlouseAndWidePantsBottom from '@/assets/avatar/kids/girl/outfit-blouse-and-wide-pants-bottom.webp';
+import girlOutfitBlouseAndWidePantsTop from '@/assets/avatar/kids/girl/outfit-blouse-and-wide-pants-top.webp';
+import girlOutfitJacketAndCargoPants from '@/assets/avatar/kids/girl/outfit-jacket-and-cargo-pants.webp';
+import girlOutfitJacketAndCargoPantsBottom from '@/assets/avatar/kids/girl/outfit-jacket-and-cargo-pants-bottom.webp';
+import girlOutfitJacketAndCargoPantsTop from '@/assets/avatar/kids/girl/outfit-jacket-and-cargo-pants-top.webp';
+import girlOutfitLongOveralls from '@/assets/avatar/kids/girl/outfit-long-overalls.webp';
+import girlOutfitLongOverallsBottom from '@/assets/avatar/kids/girl/outfit-long-overalls-bottom.webp';
+import girlOutfitLongOverallsTop from '@/assets/avatar/kids/girl/outfit-long-overalls-top.webp';
 import girlOutfitLayeredTee from '@/assets/avatar/kids/girl/outfit-layered-tee.webp';
 import girlOutfitLayeredTeeBottom from '@/assets/avatar/kids/girl/outfit-layered-tee-bottom.webp';
 import girlOutfitLayeredTeeTop from '@/assets/avatar/kids/girl/outfit-layered-tee-top.webp';
@@ -189,6 +204,31 @@ export const kidSheets: Readonly<Record<Kid, KidSheets>> = {
         bottom: girlOutfitZipHoodieBottom,
       },
       { sheet: girlOutfitPinafore, top: girlOutfitPinaforeTop, bottom: girlOutfitPinaforeBottom },
+      {
+        sheet: girlOutfitStarSweaterAndJeans,
+        top: girlOutfitStarSweaterAndJeansTop,
+        bottom: girlOutfitStarSweaterAndJeansBottom,
+      },
+      {
+        sheet: girlOutfitHoodieAndJoggers,
+        top: girlOutfitHoodieAndJoggersTop,
+        bottom: girlOutfitHoodieAndJoggersBottom,
+      },
+      {
+        sheet: girlOutfitBlouseAndWidePants,
+        top: girlOutfitBlouseAndWidePantsTop,
+        bottom: girlOutfitBlouseAndWidePantsBottom,
+      },
+      {
+        sheet: girlOutfitJacketAndCargoPants,
+        top: girlOutfitJacketAndCargoPantsTop,
+        bottom: girlOutfitJacketAndCargoPantsBottom,
+      },
+      {
+        sheet: girlOutfitLongOveralls,
+        top: girlOutfitLongOverallsTop,
+        bottom: girlOutfitLongOverallsBottom,
+      },
     ],
   },
   boy: {

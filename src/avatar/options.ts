@@ -1,7 +1,6 @@
 import kidLayersJson from './kid-layers.json';
 import petLayersJson from './pet-layers.json';
 import petThings from './pet-things.json';
-import sprites from './sprites.json';
 
 /** The two kids a child can be. Each has its own hairstyles and outfits. */
 export type Kid = 'girl' | 'boy';
@@ -19,12 +18,12 @@ export interface KidLayers {
   readonly hair: readonly string[];
   /** Where each hairstyle's sheet sits. */
   readonly heads: readonly Box[];
-  readonly outfit: Box;
-  /** Each outfit's name and the colours it was painted in. */
+  /** Each outfit's name, the colours it was painted in and where its sheet sits. */
   readonly outfits: readonly {
     readonly name: string;
     readonly top: string;
     readonly bottom: string;
+    readonly box: Box;
   }[];
   readonly face: Box;
   readonly body: Box;
@@ -38,13 +37,6 @@ export interface KidLayers {
 export const kidLayers = kidLayersJson as unknown as Readonly<Record<Kid, KidLayers>>;
 
 export type Garment = 'top' | 'bottom' | 'shoes';
-
-/** The thumbnail sheet: one 128 × 104 painting per name, top to bottom. */
-export const thumbs = sprites.thumbs as {
-  readonly w: number;
-  readonly h: number;
-  readonly items: readonly string[];
-};
 
 export type Named = readonly [name: string, color: string];
 

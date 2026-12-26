@@ -467,6 +467,7 @@ const closeUp = {
   eyes: { girl: [150, 88, 146], boy: [116, 140, 146] },
   smile: { girl: [172, 116, 112], boy: [138, 172, 122] },
 } as const satisfies Record<string, Readonly<Record<Kid, readonly [number, number, number]>>>;
+const trousersCloseUp = [66, 188, 292] as const;
 
 /** A choice shown on the child's own character. */
 function kidOption(
@@ -620,8 +621,14 @@ function KidChoices({
         <Choices
           strip={strip}
           title="Outfit"
-          options={layers.outfits.map(({ name }, outfit) =>
-            kidOption(name, { ...look, outfit }, 'clothes', closeUp.outfit[kid]),
+          options={layers.outfits.map(({ name, box }, outfit) =>
+            kidOption(
+              name,
+              { ...look, outfit },
+              'clothes',
+              // Trousers reach her shoes, so their picture takes in more of her.
+              kid === 'girl' && box[3] > 200 ? trousersCloseUp : closeUp.outfit[kid],
+            ),
           )}
           picked={look.outfit}
           onPick={pick('outfit', 'outfit')}
