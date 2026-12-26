@@ -1,8 +1,8 @@
 import type { ConfigContext, ExpoConfig } from 'expo/config';
 
 /**
- * The site is served from a sub-path on GitHub Pages (`/Lullumi`, or
- * `/Lullumi/pr-preview/pr-<N>` for a preview), which CI passes in.
+ * A pull request's preview (`/pr-<N>`) and the copy of the site on GitHub Pages
+ * (`/Lullumi`) are served from a sub-path, which CI passes in.
  */
 export default ({ config }: ConfigContext): ExpoConfig => ({
   ...(config as ExpoConfig),
