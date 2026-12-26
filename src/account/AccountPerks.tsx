@@ -1,5 +1,5 @@
 import { Heading, Stack, Text } from '@reactive/silk-native';
-import { Image } from 'expo-image';
+import { Image } from '@/ui/Image';
 import { StyleSheet, View } from 'react-native';
 
 import companion from '@/assets/account/companion.webp';

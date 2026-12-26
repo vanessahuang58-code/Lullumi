@@ -1,5 +1,5 @@
 import { a11yState, Button, Heading, Inline, Pressable, Stack, Text } from '@reactive/silk-native';
-import { Image } from 'expo-image';
+import { Image } from '@/ui/Image';
 import { Link } from 'expo-router';
 import { useState, type ComponentProps, type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';

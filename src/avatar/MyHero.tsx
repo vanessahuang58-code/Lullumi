@@ -1,5 +1,5 @@
 import { useSuspense } from '@data-client/react';
-import { Image } from 'expo-image';
+import { Image } from '@/ui/Image';
 import { Suspense } from 'react';
 import { StyleSheet, View } from 'react-native';
 

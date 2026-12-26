@@ -4,10 +4,13 @@ import type { ReactNode } from 'react';
 import { Glass } from './Glass';
 import { GlowHeading } from './GlowHeading';
 import { SkyPage } from './Page';
+import { ReadToMe } from './ReadToMe';
 
 interface NoticeProps {
   readonly heading: string;
   readonly text: string;
+  /** Has a speaker that reads it, on pages children use. */
+  readonly spoken?: boolean;
   readonly children: ReactNode;
 }
 
@@ -25,6 +28,7 @@ export function NoticeCard({
   level,
   heading,
   text,
+  spoken = false,
   children,
 }: NoticeProps & { readonly level: '1' | '2' }) {
   return (
@@ -36,6 +40,7 @@ export function NoticeCard({
         <Text role="body" tone="secondary">
           {text}
         </Text>
+        {spoken ? <ReadToMe size="small" text={`${heading}. ${text}`} /> : null}
         {children}
       </Stack>
     </Glass>

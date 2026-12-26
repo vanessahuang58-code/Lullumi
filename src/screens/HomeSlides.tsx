@@ -1,5 +1,5 @@
 import { Button, Pager, Pressable, Text, useReducedMotion, useTheme } from '@reactive/silk-native';
-import { Image } from 'expo-image';
+import { Image } from '@/ui/Image';
 import { useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 

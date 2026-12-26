@@ -1,5 +1,13 @@
-import { Button, Inline, Pressable, Stack, Text, useReducedMotion } from '@reactive/silk-native';
-import { Image } from 'expo-image';
+import {
+  a11yState,
+  Button,
+  Inline,
+  Pressable,
+  Stack,
+  Text,
+  useReducedMotion,
+} from '@reactive/silk-native';
+import { Image } from '@/ui/Image';
 import { Link, Stack as Screen } from 'expo-router';
 import { useRef, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
@@ -21,6 +29,8 @@ import { brand } from '@/theme/palette';
 import { Glass } from '@/ui/Glass';
 import { GlowHeading } from '@/ui/GlowHeading';
 import { SkyPage } from '@/ui/Page';
+import { ReadToMe } from '@/ui/ReadToMe';
+import { tapSize } from '@/ui/tapSize';
 
 const mains = mainIds.map((id) => findFriend(id)!);
 const places = Object.keys(crewPlaces) as CrewPlace[];
@@ -66,9 +76,10 @@ export function Crew() {
                 <Text role="bodySm" style={[styles.light, styles.center]}>
                   {friend.about}
                 </Text>
-                <Inline justify="center">
+                <Inline gap="2" justify="center" align="center">
+                  <ReadToMe size="small" text={`${friend.name}. ${friend.about}`} />
                   <Link href={{ pathname: '/friend', params: { id: friend.id } }} asChild>
-                    <Button tone="accent" variant="soft" size="sm">
+                    <Button tone="accent" variant="soft" size="sm" style={tapSize.least}>
                       {`More about ${friend.name}`}
                     </Button>
                   </Link>
@@ -208,7 +219,8 @@ function FriendPages() {
             tone="accent"
             variant={one === group ? 'solid' : 'soft'}
             size="sm"
-            accessibilityState={{ selected: one === group }}
+            style={tapSize.least}
+            {...a11yState({ selected: one === group })}
             onPress={() => {
               setGroup(one);
               setPage(0);
@@ -272,6 +284,7 @@ function FriendPages() {
                 >
                   <Link href={{ pathname: '/friend', params: { id: friend.id } }} asChild>
                     <Pressable
+                      style={[tapSize.least, styles.cellName]}
                       accessibilityRole="link"
                       accessibilityLabel={`${friend.name}’s page`}
                     >
@@ -369,6 +382,7 @@ const styles = StyleSheet.create({
   cell: { alignItems: 'center', gap: 4 },
   // The placemat stays put under each spot while friends come and go.
   cellMat: { position: 'absolute', bottom: 0 },
+  cellName: { justifyContent: 'center' },
   cellText: { alignItems: 'center', gap: 2 },
   dots: { flexDirection: 'row', gap: 8, alignItems: 'center' },
   dot: { width: 12, height: 12, borderRadius: 6, backgroundColor: 'rgba(255, 246, 227, 0.35)' },

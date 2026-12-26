@@ -19,6 +19,7 @@ import { StoryCard } from '@/stories/StoryCard';
 import { Glass } from '@/ui/Glass';
 import { SkyPage } from '@/ui/Page';
 import { PageTitle } from '@/ui/PageTitle';
+import { tapSize } from '@/ui/tapSize';
 import { useHydrated } from '@/ui/useHydrated';
 
 type Shelf = Mood | 'all';
@@ -51,12 +52,12 @@ export function Library() {
           <PageTitle>My story library</PageTitle>
           <Inline gap="2" wrap="wrap">
             <Link href="/words" asChild>
-              <Button tone="accent" variant="soft">
+              <Button tone="accent" variant="soft" style={tapSize.least}>
                 ⭐ My word stars
               </Button>
             </Link>
             <Link href="/arcade" asChild>
-              <Button tone="accent" variant="soft">
+              <Button tone="accent" variant="soft" style={tapSize.least}>
                 🕹️ Star Arcade
               </Button>
             </Link>
@@ -76,6 +77,7 @@ export function Library() {
                   tone="accent"
                   variant={selected ? 'solid' : 'soft'}
                   size="sm"
+                  style={tapSize.least}
                   accessibilityRole="radio"
                   {...a11yState({ checked: selected })}
                   onPress={() => router.setParams({ mood: value === fallback ? undefined : value })}
