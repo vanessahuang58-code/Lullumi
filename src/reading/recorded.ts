@@ -36,13 +36,17 @@ export interface Clip {
 const nameSlot = '{name}';
 const possessiveSlot = '{name}’s';
 
+/** Marks where a sentence ends while splitting; no story has this character. */
+const sentenceBreak = '\u0000';
+
 /**
  * Splits words into sentences the way the recordings were made: after
  * . ! ? or …, with an optional closing quote. Must match `record.py`.
  */
 export function sentences(text: string): string[] {
   return text
-    .split(/(?<=[.!?…])\s+|(?<=[.!?…][”’"])\s+/)
+    .replace(/([.!?…][”’"]?)\s+/g, `$1${sentenceBreak}`)
+    .split(sentenceBreak)
     .map((sentence) => sentence.trim())
     .filter((sentence) => sentence !== '');
 }
@@ -58,7 +62,7 @@ export function nameSlug(name: string): string {
 /** The sentence with `{name}` where the child's name stands as a word of its own. */
 function withNameSlot(sentence: string, name: string): string {
   const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  return sentence.replace(new RegExp(`(?<!\\p{L})${escaped}(?!\\p{L})`, 'gu'), nameSlot);
+  return sentence.replace(new RegExp(`(^|[^\\p{L}])${escaped}(?!\\p{L})`, 'gu'), `$1${nameSlot}`);
 }
 
 /**
