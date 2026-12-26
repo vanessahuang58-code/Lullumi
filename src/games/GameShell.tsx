@@ -1,10 +1,9 @@
-import { useController } from '@data-client/react';
 import { Button, Card, Heading, Inline, Stack, Text } from '@reactive/silk-native';
 import { Link } from 'expo-router';
-import { useEffect, type ReactNode } from 'react';
+import { type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 
-import { getRecordings, hush, narrateAs, prepareNarration } from '@/reading/speech';
+import { hush } from '@/reading/speech';
 import { brand } from '@/theme/palette';
 import { PageTitle } from '@/ui/PageTitle';
 import { useInFront } from '@/ui/useInFront';
@@ -35,12 +34,6 @@ export function GameShell({
   readonly feedback?: RoundFeedback | undefined;
   readonly children: ReactNode;
 }) {
-  const ctrl = useController();
-  // The speakers use the storyteller's recorded daytime voice where a line was recorded.
-  useEffect(() => {
-    narrateAs({ voice: 'day', name: '', page: 0, pages: 1 });
-    prepareNarration(() => ctrl.fetch(getRecordings));
-  }, [ctrl]);
   // Whatever the child asked to hear stops once they leave the game.
   useInFront(hush);
   const done = of > 0 && at >= of;
