@@ -16,7 +16,7 @@ import { cover } from '../covers/compose.mjs';
 import { importName } from '../covers/list.mjs';
 import { openPainter } from '../covers/paint.mjs';
 import { specs as coverSpecs } from '../covers/specs.mjs';
-import { autoSpec, closeUp } from './auto.mjs';
+import { autoSpec, closeUp, withEmoji } from './auto.mjs';
 import { choiceSpecs } from './specs.mjs';
 
 // The stories import each other without file endings, as Metro allows; Node needs them.
@@ -49,6 +49,9 @@ const heroes = {
   'collected-clouds': { look: 1, outfit: '#5a7ad8' },
 };
 
+/** An answer's drawing, closer in, with its emoji when the toolkit draws nothing for it. */
+const drawing = (id, { emoji, ...spec }) => closeUp(withEmoji(cover(id, spec), emoji));
+
 const asked = process.argv.slice(2);
 const stories = starterStories.filter(
   (story) => story.choices?.length && (!asked.length || asked.includes(story.id)),
@@ -80,7 +83,7 @@ for (const story of stories) {
       const hero = heroes[story.id] ?? mia;
       const svg = hand
         ? cover(id, { ...hero, ...hand })
-        : closeUp(cover(id, { ...hero, ...autoSpec(story, coverSpecs[story.id], answer, index) }));
+        : drawing(id, { ...hero, ...autoSpec(story, coverSpecs[story.id], answer, index) });
       await painter.paint(svg, join(folder, file));
       drawn += 1;
     }
