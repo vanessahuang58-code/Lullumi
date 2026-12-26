@@ -7,8 +7,9 @@ const manifest: NarrationManifest = {
     'Mabel has the hiccups!': ['a1'],
     '“Hold your breath!”': ['b1'],
     'calls the keeper.': ['b2'],
-    'The boat floats up to {name}.': ['c1', '{name}', 'c2'],
-    'Above {name}’s town, the stars jiggle.': ['d1', '{name}’s', 'd2'],
+    'With {name}, Mabel laughs.': ['f1', '{name}', 0.15, 'f2'],
+    'The boat floats up to {name}.': ['c1', 0.2, '{name}.'],
+    'Above {name}’s town, the stars jiggle.': ['d1', 0.02, '{name}’s', 0.02, 'd2'],
   },
   names: ['Emma', 'Noah', 'Ava'],
   namesPerFile: 2,
@@ -37,27 +38,26 @@ describe('clipsFor', () => {
     ).toEqual(['a1.mp3', 'b1.mp3', 'b2.mp3']);
   });
 
-  it('puts the recorded name in, plain or possessive', () => {
+  it('puts the recorded name in: plain, possessive or as the last word', () => {
     expect(
       pathsFor(
         manifest,
         'The boat floats up to Emma. Above Emma’s town, the stars jiggle.',
         'Emma',
       ),
-    ).toEqual(['c1.mp3', 'names/0.json emma', 'c2.mp3', 'd1.mp3', 'names/0.json emma-s', 'd2.mp3']);
+    ).toEqual(['c1.mp3', 'names/0.json emma-end', 'd1.mp3', 'names/0.json emma-s', 'd2.mp3']);
   });
 
   it('asks for a file of many names, never one that tells the child’s name', () => {
     expect(
       clipsFor(manifest, 'The boat floats up to Ava.', 'Ava')?.map((clip) => clip.file),
-    ).toEqual(['c1.mp3', 'names/1.json', 'c2.mp3']);
+    ).toEqual(['c1.mp3', 'names/1.json']);
   });
 
   it('finds a name typed in another case', () => {
     expect(pathsFor(manifest, 'The boat floats up to noah.', 'noah')).toEqual([
       'c1.mp3',
-      'names/0.json noah',
-      'c2.mp3',
+      'names/0.json noah-end',
     ]);
   });
 
@@ -79,13 +79,10 @@ describe('clipsFor', () => {
     ]);
   });
 
-  it('knows which recordings run on inside a sentence', () => {
-    const text = 'Mabel has the hiccups! The boat floats up to Emma.';
-    expect(clipsFor(manifest, text, 'Emma')?.map((clip) => clip.joined)).toEqual([
-      false,
-      false,
-      true,
-      true,
+  it('pauses between sentences, and where a recorded sentence does', () => {
+    const text = 'Mabel has the hiccups! With Emma, Mabel laughs. The boat floats up to Emma.';
+    expect(clipsFor(manifest, text, 'Emma')?.map((clip) => clip.pause)).toEqual([
+      0, 0.55, 0, 0.15, 0.55, 0.2,
     ]);
   });
 

@@ -574,7 +574,7 @@ function BookFlow({
         />
       ) : null}
       <Narrator
-        voice={night ? 'night' : 'day'}
+        time={night ? 'night' : 'day'}
         name={name}
         page={steps.slice(0, current).filter((step) => step.kind === 'page').length}
         pages={pages.length}
@@ -601,12 +601,12 @@ function BookFlow({
 }
 
 /**
- * Reads the page aloud whenever the page changes, in the voice for the time
- * of day and how far into the book it is.
+ * Reads the page aloud whenever the page changes, settling as the time of day
+ * and how far into the book it is call for.
  * Once it has finished, and after the settling pause, `onRead` runs.
  */
 function Narrator({
-  voice,
+  time,
   name,
   page,
   pages,
@@ -626,8 +626,8 @@ function Narrator({
   readonly onRead: () => void;
 }) {
   const read = useEffectEvent(onRead);
-  // Before the reading below, so its words come in the right voice.
-  useEffect(() => narrateAs({ voice, name, page, pages }), [voice, name, page, pages]);
+  // Before the reading below, so its words come as they should at this time of day.
+  useEffect(() => narrateAs({ time, name, page, pages }), [time, name, page, pages]);
   useEffect(() => {
     if (text === undefined) return;
     let live = true;

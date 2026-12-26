@@ -30,7 +30,7 @@ const recorded = async (clips: readonly Clip[], folder: string) =>
 const { speak } = jest.requireMock<{ speak: jest.Mock }>('expo-speech');
 
 const manifest = {
-  sentences: { 'Hello, {name}.': ['a1', '{name}', 'a2'], 'The end.': ['b1'] },
+  sentences: { 'Hello, {name}.': ['a1', 0.1, '{name}', 'a2'], 'The end.': ['b1'] },
   names: ['Emma'],
   namesPerFile: 50,
 };
@@ -68,7 +68,7 @@ beforeEach(async () => {
   } as unknown as typeof Audio;
   prepareNarration(getRecordings);
   await waitFor(() => expect(recordingsPending()).toBeUndefined());
-  narrateAs({ voice: 'day', name: 'Emma', page: 0, pages: 20 });
+  narrateAs({ time: 'day', name: 'Emma', page: 0, pages: 20 });
 });
 
 afterEach(() => {
@@ -84,7 +84,7 @@ describe('say with recordings', () => {
     const onDone = jest.fn();
     say('Hello, Emma.', { onDone });
     expect(await isSpeaking()).toBe(true);
-    await started('day/a1.mp3', 'day/names/0.json', 'day/a2.mp3');
+    await started('heart/a1.mp3', 'heart/names/0.json', 'heart/a2.mp3');
     expect(onDone).not.toHaveBeenCalled();
     end();
     end();
@@ -93,10 +93,10 @@ describe('say with recordings', () => {
     expect(await isSpeaking()).toBe(false);
   });
 
-  it('plays night’s blend, slower and softer near the end of the book', async () => {
-    narrateAs({ voice: 'night', name: 'Emma', page: 19, pages: 20 });
+  it('reads slower and softer at night, near the end of the book', async () => {
+    narrateAs({ time: 'night', name: 'Emma', page: 19, pages: 20 });
     say('The end.');
-    await started('night/b1.mp3');
+    await started('heart/b1.mp3');
     expect(element?.playbackRate).toBeLessThan(1);
     expect(mockRecordingOf.mock.lastCall?.[2]).toBeLessThan(1);
   });
@@ -104,7 +104,7 @@ describe('say with recordings', () => {
   it('ends as cut when other words come first, and plays no more of it', async () => {
     const onDone = jest.fn();
     say('Hello, Emma.', { onDone });
-    await started('day/a1.mp3', 'day/names/0.json', 'day/a2.mp3');
+    await started('heart/a1.mp3', 'heart/names/0.json', 'heart/a2.mp3');
     say('zebra');
     expect(onDone.mock.calls).toEqual([['cut']]);
     end();
@@ -152,7 +152,7 @@ describe('say with recordings', () => {
   });
 
   it('uses the device for a name that was not recorded', () => {
-    narrateAs({ voice: 'day', name: 'Zephyrine', page: 0, pages: 20 });
+    narrateAs({ time: 'day', name: 'Zephyrine', page: 0, pages: 20 });
     say('Hello, Zephyrine.');
     expect(speak).toHaveBeenCalledTimes(1);
   });
