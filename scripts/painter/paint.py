@@ -1,7 +1,7 @@
 """Paints or repairs a book page with FLUX.2 klein on a Mac. See README.md.
 
-python paint.py page --plan plan.json --recipe recipe.txt --ref hero.png --seeds 1 2 3 4 --out out/
-python paint.py redraw --plan plan.json --recipe recipe.txt --start out/seed-3.png --seeds 1 --out out/
+python paint.py page --plan plan.json --style 14 --ref hero.png --seeds 1 2 3 4 --out out/
+python paint.py redraw --plan plan.json --style 14 --start out/seed-3.png --seeds 1 --out out/
 python paint.py repair --page page.png --mask hand.png --prompt "..." --seeds 1 2 3 --out out/
 """
 
@@ -10,7 +10,7 @@ import json
 import time
 from pathlib import Path
 
-from page_prompt import build
+from page_prompt import build, read_recipe
 from painter import Painter
 from PIL import Image
 
@@ -21,11 +21,13 @@ def main() -> None:
 
     page = commands.add_parser('page', help='paint a page from its plan')
     redraw = commands.add_parser('redraw', help='paint a small sketch again, larger and finer')
-    for command, side in ((page, 1024), (redraw, 1024)):
+    for command in (page, redraw):
         command.add_argument('--plan', type=Path, required=True)
-        command.add_argument('--recipe', type=Path, required=True)
-        command.add_argument('--width', type=int, default=side)
-        command.add_argument('--height', type=int, default=side)
+        command.add_argument(
+            '--style', type=int, required=True, help='number in data/art-styles/styles.json'
+        )
+        command.add_argument('--width', type=int, default=1024)
+        command.add_argument('--height', type=int, default=1024)
     page.add_argument('--no-places', action='store_true', help='ignore the boxes in the plan')
     redraw.add_argument('--start', type=Path, required=True)
 
@@ -66,7 +68,7 @@ def main() -> None:
             )
     else:
         prompt = build(
-            json.loads(args.plan.read_text()), args.recipe.read_text(), painter.count_tokens
+            json.loads(args.plan.read_text()), read_recipe(args.style), painter.count_tokens
         )
         if prompt.left_out:
             print('Style lines that did not fit:', ', '.join(prompt.left_out))

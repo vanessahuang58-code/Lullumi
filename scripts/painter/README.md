@@ -17,7 +17,7 @@ With mflux 0.25 (it uses mflux's internals, so another version may need changes)
 
 ```sh
 cd scripts/painter
-python paint.py page --plan plan.json --recipe recipe.txt --ref hero.png --seeds 1 2 3 4 --out out/
+python paint.py page --plan plan.json --style 14 --ref hero.png --seeds 1 2 3 4 --out out/
 python paint.py repair --page page.png --mask hand.png --ref hero.png --seeds 1 2 3 --out out/ \
   --prompt "Repaint the hand in image 1 as one small hand holding a slipper. The child is the one in image 2."
 ```
@@ -52,7 +52,8 @@ python paint.py repair --page page.png --mask hand.png --ref hero.png --seeds 1 
 }
 ```
 
-Only `scene` is required. A `box` is left, top, right, bottom, from 0 to 1. `mustNot` is for
+Only `scene` is required, and `who` for each character. `--style` is an art style's number in
+`data/art-styles/styles.json`. A `box` is left, top, right, bottom, from 0 to 1. `mustNot` is for
 checking the picture and never reaches the painter:
 [FLUX.2 has no negative prompts](https://help.bfl.ai/articles/7734566352-does-flux-2-support-negative-prompting).
 

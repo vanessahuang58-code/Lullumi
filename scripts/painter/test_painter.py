@@ -7,7 +7,7 @@ import unittest
 
 import mlx.core as mx
 import numpy as np
-from page_prompt import build, positive, style_lines
+from page_prompt import build, positive, read_recipe, style_lines
 from painter import Painter, Place, blend, schedule, work_size, zoom_box
 from PIL import Image
 
@@ -26,14 +26,7 @@ class WordTokenizer:
 
 
 class ColorVae:
-    """Stores each 16 x 16 square's average color, so latents can be read as a picture."""
-
-    class bn:
-        running_mean, running_var, eps = mx.zeros(12), mx.ones(12), 0.0
-
-    def encode(self, image):
-        small = image[:, :, ::8, ::8]
-        return small
+    """Shows each latent token as a 16 x 16 square of its color."""
 
     def decode_packed_latents(self, packed):
         return mx.repeat(mx.repeat(packed[:, :3], 16, axis=2), 16, axis=3)
@@ -45,7 +38,6 @@ class PerfectModel:
     def __init__(self):
         self.tokenizers = {'qwen3': WordTokenizer()}
         self.vae = ColorVae()
-        self.text_encoder = None
         self.calls = []
 
     def transformer(
@@ -61,7 +53,7 @@ class ColorPainter(Painter):
 
     def _read(self, prompt):
         color = np.array({'red': RED, 'green': GREEN, 'blue': BLUE}[prompt]) / 127.5 - 1
-        return mx.array(np.tile(color, 1).astype(np.float32)).reshape(1, 1, 3), None
+        return mx.array(color.astype(np.float32)).reshape(1, 1, 3), None
 
     def _encode(self, picture):
         pixels = np.asarray(picture.convert('RGB'))[8::16, 8::16] / 127.5 - 1
@@ -141,7 +133,9 @@ class PainterTest(unittest.TestCase):
         self.assert_color(fixed, (1130, 730), GREEN)
         self.assert_color(fixed, (1100, 700), GREEN)
         changed = np.argwhere((np.asarray(fixed) != pixels).any(axis=2))
-        self.assertGreaterEqual(changed.min(axis=0).tolist(), [676, 1076])
+        # The soft edge reaches 24 pixels (twice the feather) past the marked spot.
+        self.assertEqual(changed.min(axis=0).tolist(), [676, 1076])
+        self.assertEqual(changed.max(axis=0).tolist(), [783, 1183])
         self.assertEqual(painter.shown[0].size, (1024, 1024))
         self.assertEqual(len(painter.shown), 2)
 
@@ -212,7 +206,8 @@ class PagePromptTest(unittest.TestCase):
             ],
         )
         self.assertEqual(
-            positive('No fur. Colours rich but never neon; bright'), 'Colours rich; bright'
+            positive('No fur. Not shiny. Colours rich but never neon; bright'),
+            'Colours rich; bright',
         )
 
     def test_scene_comes_first_and_must_nots_stay_out(self):
@@ -230,6 +225,15 @@ class PagePromptTest(unittest.TestCase):
         prompt = build({**self.plan, 'light': 'moonlight'}, self.recipe, lambda text: 10)
         self.assertIn('Moonlight.', prompt.page)
         self.assertNotIn('sunny', prompt.page)
+
+    def test_skips_empty_fields(self):
+        prompt = build({'scene': 'A hill', 'mood': ''}, '', lambda text: 10)
+        self.assertEqual(prompt.page, 'A hill.')
+
+    def test_reads_a_style_by_number(self):
+        self.assertIn('Big Adventure Comic', read_recipe(1))
+        with self.assertRaisesRegex(ValueError, 'no recipe'):
+            read_recipe(75)
 
     def test_says_which_style_lines_did_not_fit(self):
         prompt = build(self.plan, self.recipe, lambda text: 600 if 'thread' in text else 10)

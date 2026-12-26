@@ -9,17 +9,20 @@ first, and style lines are added while they fit.
 
 from __future__ import annotations
 
+import json
 import re
 from collections.abc import Callable
 from dataclasses import dataclass
+from pathlib import Path
 
 from painter import TOKEN_LIMIT, Place
 
+STYLES = Path(__file__).resolve().parents[2] / 'data/art-styles/styles.json'
 # The recipe lines that change a picture's look most come first.
 STYLE_ORDER = ['Art style', 'Texture', 'Line', 'Colours', 'Characters', 'Light', 'Backgrounds']
 # A character's own prompt leaves out the lines that could bring other people or things into it.
 PLACE_STYLE = ('Art style', 'Texture', 'Line', 'Colours')
-NEGATIVE = re.compile(r'^(no|never|avoid|without|do not|don\'t)\b', re.IGNORECASE)
+NEGATIVE = re.compile(r'^(no|not|never|avoid|without|do not|don\'t)\b', re.IGNORECASE)
 NEGATIVE_ASIDE = re.compile(r'\s*\((?:never|not|no)\b[^)]*\)', re.IGNORECASE)
 NEGATIVE_TAIL = re.compile(r'(?:,| but)\s+(?:no|never|not)\b[^,;.]*', re.IGNORECASE)
 
@@ -38,7 +41,7 @@ def build(plan: dict, recipe: str, count_tokens: Callable[[str], int]) -> PagePr
         *(f'{o["what"]}, {o["where"]}' for o in plan.get('objects', [])),
         *(plan[key] for key in ('setting', 'light', 'mood', 'camera', 'wordSpace') if key in plan),
     ]
-    base = ' '.join(_sentence(part) for part in scene)
+    base = ' '.join(_sentence(part) for part in scene if part.strip())
     if count_tokens(base) > TOKEN_LIMIT:
         raise ValueError(f'The plan alone is over {TOKEN_LIMIT} tokens: shorten it.')
     style = style_lines(recipe)
@@ -55,6 +58,14 @@ def build(plan: dict, recipe: str, count_tokens: Callable[[str], int]) -> PagePr
         if 'box' in c
     ]
     return PagePrompt(page=page, places=places, left_out=left_out)
+
+
+def read_recipe(number: int) -> str:
+    """The recipe of an art style, by its number in data/art-styles/styles.json."""
+    for style in json.loads(STYLES.read_text()):
+        if style['number'] == number and style['prompt']:
+            return style['prompt']
+    raise ValueError(f'Art style {number} has no recipe in {STYLES}.')
 
 
 def style_lines(recipe: str) -> list[str]:

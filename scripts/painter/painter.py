@@ -145,7 +145,7 @@ class Painter:
         page = page.convert('RGB')
         mask = _fit(mask.convert('L'), page.size)
         soft = _feathered(mask, feather)
-        box = zoom_box(soft, margin)
+        box = zoom_box(mask, margin, feather)
         cutout = page.crop(box)
         size = work_size(cutout.size)
         large = cutout.resize(size, Image.LANCZOS)
@@ -231,12 +231,15 @@ def blend(page: mx.array, places: list[tuple[mx.array, mx.array]], weight: float
     return (1 - share) * page + weight * mixed
 
 
-def zoom_box(mask: Image.Image, margin: float, smallest: int = 256) -> tuple[int, int, int, int]:
+def zoom_box(
+    mask: Image.Image, margin: float, feather: int = 0, smallest: int = 256
+) -> tuple[int, int, int, int]:
     """The part of the page to zoom in on: the spot, some surroundings, and at least `smallest`."""
     spot = mask.getbbox()
     if spot is None:
         raise ValueError('The mask is empty: paint the spot to repair in white.')
-    extra = margin * max(spot[2] - spot[0], spot[3] - spot[1])
+    # At least the whole soft edge, which grows and then blurs by `feather`.
+    extra = max(2 * feather, margin * max(spot[2] - spot[0], spot[3] - spot[1]))
 
     def side(low: int, high: int, limit: int) -> tuple[int, int]:
         length = min(limit, max(smallest, round(high - low + 2 * extra)))
