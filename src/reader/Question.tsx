@@ -4,14 +4,18 @@ import {
   Pressable,
   Stack,
   Text,
+  usePagerIsActive,
   useReducedMotion,
 } from '@reactive/silk-native';
 import { Image } from 'expo-image';
+import * as Speech from 'expo-speech';
+import { useEffect, useRef, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Animated, { css } from 'react-native-reanimated';
 
 import { brand, galaxy } from '@/theme/palette';
 
+import type { Picture } from './books';
 import { MovingPicture } from './MovingPicture';
 
 /** One answer a child can tap: a big picture to pick by, and its words. */
@@ -19,7 +23,7 @@ export interface Answer {
   readonly icon: string;
   readonly label: string;
   /** A drawing of the child doing this answer; without one, the icon shows on a moon. */
-  readonly picture?: number | undefined;
+  readonly picture?: Picture | undefined;
 }
 
 /**
@@ -41,15 +45,19 @@ export function Question({
   readonly picked: number;
   readonly onPick: (answer: number) => void;
   /** The painting of the page just read, so the question sits in its scene. */
-  readonly picture: number;
+  readonly picture: Picture;
   readonly night: boolean;
 }) {
+  const reader = useReadAloud(ask, answers, night);
   return (
     <Stack gap="5" style={styles.moment}>
       <MovingPicture picture={picture} label="The story so far" night={night} wide />
-      <Heading level="2" size="lg" style={styles.center}>
-        {ask}
-      </Heading>
+      <View style={styles.askRow}>
+        <ReadAloudButton reading={reader.part !== undefined} onPress={reader.toggle} />
+        <Heading level="2" size="lg" style={[styles.center, styles.shrink]}>
+          {ask}
+        </Heading>
+      </View>
       <View style={styles.cards} accessibilityRole="radiogroup" accessibilityLabel={ask}>
         {answers.map((answer, index) => (
           <AnswerCard
@@ -57,12 +65,113 @@ export function Question({
             answer={answer}
             sky={skies[index % skies.length]!}
             picked={picked === index}
+            heard={reader.part === index}
             night={night}
-            onPress={() => onPick(index)}
+            onPress={() => {
+              reader.stop();
+              onPick(index);
+            }}
           />
         ))}
       </View>
     </Stack>
+  );
+}
+
+/** What is being read aloud now: the question, or an answer by its index. */
+type Part = 'ask' | number;
+
+/**
+ * Reads the question and then each answer aloud in the device's voice, for a
+ * child who can't read it yet, and says which part it is on so that answer's
+ * card can light up. Slower at night. Stops when the page is left.
+ */
+function useReadAloud(ask: string, answers: readonly Answer[], night: boolean) {
+  const [part, setPart] = useState<Part | undefined>(undefined);
+  // Each reading gets a number, so a stopped one can't light a card up later.
+  const run = useRef(0);
+  const shown = usePagerIsActive();
+
+  const stop = () => {
+    run.current += 1;
+    setPart(undefined);
+    void Speech.stop();
+  };
+
+  useEffect(() => {
+    if (shown) return undefined;
+    run.current += 1;
+    void Speech.stop().then(() => setPart(undefined));
+    return undefined;
+  }, [shown]);
+  useEffect(
+    () => () => {
+      run.current += 1;
+      void Speech.stop();
+    },
+    [],
+  );
+
+  const read = () => {
+    const mine = ++run.current;
+    const lines: readonly { readonly part: Part; readonly text: string }[] = [
+      { part: 'ask', text: ask },
+      ...answers.map((answer, index) => ({
+        part: index,
+        text: index === 0 ? `${answer.label}?` : `Or ${lowerFirst(answer.label)}?`,
+      })),
+    ];
+    const sayFrom = (at: number) => {
+      const line = lines[at];
+      if (run.current !== mine) return;
+      if (!line) {
+        setPart(undefined);
+        return;
+      }
+      setPart(line.part);
+      Speech.speak(line.text, {
+        rate: night ? 0.8 : 0.9,
+        pitch: 1.05,
+        onDone: () => sayFrom(at + 1),
+        onError: () => {
+          if (run.current === mine) setPart(undefined);
+        },
+      });
+    };
+    void Speech.stop().then(() => sayFrom(0));
+  };
+
+  return { part, stop, toggle: () => (part === undefined ? read() : stop()) };
+}
+
+/** "A raincoat" as said after "or": "a raincoat". */
+const lowerFirst = (text: string) =>
+  text.replace(/^[A-Z](?=[a-z ])/, (first) => first.toLowerCase());
+
+/** A big round speaker button by the question: tap to hear it, tap again to stop. */
+function ReadAloudButton({
+  reading,
+  onPress,
+}: {
+  readonly reading: boolean;
+  readonly onPress: () => void;
+}) {
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={reading ? 'Stop reading' : 'Read it to me'}
+      onPress={onPress}
+      style={({ pressed, hovered }) => [
+        styles.speaker,
+        reading && styles.speakerOn,
+        hovered && styles.hovered,
+        pressed && styles.pressed,
+      ]}
+    >
+      <Text accessible={false} style={styles.speakerIcon}>
+        {reading ? '⏹️' : '🔊'}
+      </Text>
+    </Pressable>
   );
 }
 
@@ -85,12 +194,15 @@ function AnswerCard({
   answer,
   sky,
   picked,
+  heard,
   night,
   onPress,
 }: {
   readonly answer: Answer;
   readonly sky: string;
   readonly picked: boolean;
+  /** Its words are being read aloud right now. */
+  readonly heard: boolean;
   readonly night: boolean;
   readonly onPress: () => void;
 }) {
@@ -105,7 +217,8 @@ function AnswerCard({
       style={({ pressed, hovered }) => [
         styles.card,
         answer.picture === undefined ? { backgroundImage: sky } : styles.drawn,
-        picked && styles.picked,
+        (picked || heard) && styles.picked,
+        heard && styles.heard,
         hovered && !picked && styles.hovered,
         pressed && styles.pressed,
       ]}
@@ -221,6 +334,23 @@ const moonSize = 116;
 const styles = StyleSheet.create({
   moment: { width: '100%', maxWidth: 600, alignSelf: 'center' },
   center: { textAlign: 'center' },
+  shrink: { flexShrink: 1 },
+  askRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 12 },
+  speaker: {
+    width: 64,
+    height: 64,
+    borderRadius: 32,
+    flexShrink: 0,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundImage: `radial-gradient(circle at 35% 30%, ${brand.moonlight} 0%, ${galaxy.moonCream} 55%, ${galaxy.gold} 100%)`,
+    borderWidth: 3,
+    borderColor: 'rgba(255, 246, 227, 0.85)',
+    boxShadow: `0 0 18px 4px ${brand.starGlow}`,
+  },
+  speakerOn: { boxShadow: `0 0 0 3px ${galaxy.gold}, 0 0 26px 8px ${brand.starGlow}` },
+  speakerIcon: { fontSize: 30, lineHeight: 36 },
+  heard: { transform: [{ scale: 1.04 }] },
   cards: {
     flexDirection: 'row',
     gap: 14,

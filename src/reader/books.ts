@@ -1,5 +1,6 @@
 import { Endpoint } from '@data-client/endpoint';
 
+import { choiceArt } from '@/stories/choiceArt';
 import { coverArt } from '@/stories/coverArt';
 import { library } from '@/stories/library';
 import type { StarterStory } from '@/stories/starter/types';
@@ -14,6 +15,8 @@ export interface Book {
   readonly story: StarterStory;
   /** One picture per page, in page order; the first is the cover. */
   readonly pictures: readonly Picture[];
+  /** A picture of each answer at its choice moments, one list per moment; none for a made story. */
+  readonly answers?: readonly (readonly Picture[])[] | undefined;
 }
 
 /** A round clock face painted in a (square) picture, as fractions of its side. */
@@ -64,16 +67,16 @@ export class BookLoadError extends Error {
 export async function loadBook(id: string): Promise<Book | null> {
   const entry = libraryById.get(id);
   if (!entry) return null;
-  const story = await entry.load().then(
-    (file) => file.default,
+  const [story, answers] = await Promise.all([entry.load(), choiceArt[id]?.()]).then(
+    ([file, drawings]) => [file.default, drawings?.default] as const,
     (cause: unknown) => {
       throw new BookLoadError(id, { cause });
     },
   );
   const painted = paintedPages.get(id);
-  if (painted) return { story, pictures: painted };
+  if (painted) return { story, pictures: painted, answers };
   const cover = drawnCover(id);
-  return { story, pictures: story.scenes.map(() => cover) };
+  return { story, pictures: story.scenes.map(() => cover), answers };
 }
 
 /** One book, ready to read; a book's words never change while the app runs. */

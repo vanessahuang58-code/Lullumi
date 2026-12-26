@@ -1,6 +1,6 @@
 import { DataProvider } from '@data-client/react';
 import { beforeEach, describe, expect, it, jest } from '@jest/globals';
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 
 import { loadSaved } from '@/storage/device';
 import { ThemeRoot } from '@/theme/ThemeRoot';
@@ -16,7 +16,14 @@ jest.mock('expo-router', () => ({
   Stack: { Screen: () => null },
 }));
 
+jest.mock('expo-speech', () => ({
+  speak: jest.fn(),
+  stop: jest.fn(() => Promise.resolve()),
+}));
+const speech = jest.requireMock<{ speak: jest.Mock; stop: jest.Mock }>('expo-speech');
+
 jest.mock('@/stories/library');
+jest.mock('@/stories/choiceArt');
 const { mockLoad } = jest.requireMock<{ mockLoad: { fails: number } }>('@/stories/library');
 
 function renderReader(book?: string) {
@@ -40,7 +47,10 @@ async function openAs(name: string) {
 const next = () => fireEvent.click(screen.getByRole('button', { name: 'Next page' }));
 
 describe('Reader', () => {
-  beforeEach(() => localStorage.clear());
+  beforeEach(() => {
+    localStorage.clear();
+    speech.speak.mockClear();
+  });
 
   it('says so when the book is not on the shelf', async () => {
     renderReader('no-such-book');
@@ -114,6 +124,27 @@ describe('Reader', () => {
     expect(
       screen.getByText('Arya pops open a big umbrella. Pitter-patter, pitter-patter!'),
     ).toBeTruthy();
+  });
+
+  it('reads the question and then each answer aloud', async () => {
+    renderReader('collected-clouds');
+    await openAs('Arya');
+    next();
+    next();
+    fireEvent.click(screen.getByRole('button', { name: 'Read it to me' }));
+    await screen.findByRole('button', { name: 'Stop reading' });
+    const said = () => speech.speak.mock.calls.map(([text]) => text);
+    expect(said()).toEqual([
+      'Before chasing the storm cloud, does Arya grab a raincoat or an umbrella?',
+    ]);
+    // Each line starts the next when it is done.
+    const done = () =>
+      act(() => (speech.speak.mock.calls.at(-1)![1] as { onDone: () => void }).onDone());
+    done();
+    done();
+    expect(said().slice(1)).toEqual(['A raincoat?', 'Or an umbrella?']);
+    done();
+    expect(screen.getByRole('button', { name: 'Read it to me' })).toBeTruthy();
   });
 
   it('saves the place at bedtime and offers it next time', async () => {

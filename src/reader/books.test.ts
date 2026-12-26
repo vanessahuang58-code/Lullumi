@@ -7,6 +7,7 @@ import { BookLoadError, clockFaces, loadBook, type Picture } from './books';
 import { paintedPages } from './paintedPages';
 
 jest.mock('@/stories/library');
+jest.mock('@/stories/choiceArt');
 const { mockLoad } = jest.requireMock<{ mockLoad: { fails: number } }>('@/stories/library');
 
 describe('clockFaces', () => {
