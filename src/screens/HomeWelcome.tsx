@@ -7,7 +7,7 @@ import { StyleSheet, View } from 'react-native';
 import choose from '@/assets/brand/home/welcome/choose.webp';
 import friends from '@/assets/brand/home/welcome/friends.webp';
 import hero from '@/assets/brand/home/welcome/hero.webp';
-import openABook from '@/assets/brand/home/welcome/open-a-book.webp';
+import readingInTheLeaves from '@/assets/brand/home/welcome/reading-in-the-leaves.webp';
 import { firstQuestions, howItWorks, promises } from '@/info/content';
 import { brand } from '@/theme/palette';
 import { Band } from '@/ui/Band';
@@ -30,8 +30,8 @@ export function HomeWelcome() {
         </Step>
         <Step
           {...howItWorks.book}
-          picture={openABook}
-          label="The friends laugh over a glowing book by lantern light, with a castle under the moon behind them."
+          picture={readingInTheLeaves}
+          label="A bunny, Lumi the fox, Luna the wolf pup and a purple cat laugh over a glowing book among big sunny leaves."
         />
         <Step
           {...howItWorks.choice}

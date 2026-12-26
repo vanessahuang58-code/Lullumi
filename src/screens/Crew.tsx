@@ -1,12 +1,4 @@
-import {
-  a11yState,
-  Button,
-  Inline,
-  Pressable,
-  Stack,
-  Text,
-  useReducedMotion,
-} from '@reactive/silk-native';
+import { Button, Inline, Pressable, Stack, Text, useReducedMotion } from '@reactive/silk-native';
 import { Image } from '@/ui/Image';
 import { Link, Stack as Screen } from 'expo-router';
 import { useRef, useState } from 'react';
@@ -220,7 +212,7 @@ function FriendPages() {
             variant={one === group ? 'solid' : 'soft'}
             size="sm"
             style={tapSize.least}
-            {...a11yState({ selected: one === group })}
+            aria-pressed={one === group}
             onPress={() => {
               setGroup(one);
               setPage(0);
