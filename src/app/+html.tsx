@@ -1,11 +1,13 @@
 import { ScrollViewStyleReset, useServerDocumentContext } from 'expo-router/html';
 import type { PropsWithChildren } from 'react';
 
+import { cursorCss } from '@/theme/cursor';
 import { webTheme } from '@/theme/web';
 
 const base = process.env.EXPO_BASE_URL ?? '';
 
 const faces = [
+  ['"Macondo Swash Caps"', 400, 'MacondoSwashCaps_400Regular'],
   ['Nunito', 400, 'Nunito_400Regular'],
   ['Nunito', 500, 'Nunito_500Medium'],
   ['Nunito', 600, 'Nunito_600SemiBold'],
@@ -41,9 +43,16 @@ export default function Root({ children }: PropsWithChildren) {
           name="description"
           content="Personalized, animated storybook adventures where your child is the hero."
         />
-        <link rel="preload" href={`${base}/fonts/Fredoka_700Bold.ttf`} as="font" crossOrigin="" />
+        <link
+          rel="preload"
+          href={`${base}/fonts/MacondoSwashCaps_400Regular.ttf`}
+          as="font"
+          crossOrigin=""
+        />
         <ScrollViewStyleReset />
-        <style dangerouslySetInnerHTML={{ __html: webTheme.css + fontCss + pageCss }} />
+        <style
+          dangerouslySetInnerHTML={{ __html: webTheme.css + fontCss + pageCss + cursorCss(base) }}
+        />
         {headNodes}
       </head>
       <body {...bodyAttributes}>

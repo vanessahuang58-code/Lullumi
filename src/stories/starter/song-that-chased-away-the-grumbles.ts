@@ -107,7 +107,7 @@ export default {
     'Little grey grumble clouds settle on every head in Twinkletown. {name} and Luna discover that two notes sung together turn a grumble pink, so the whole town climbs the clock tower to sing.',
   lesson: 'Grumpy feelings get lighter when we share them and sing together.',
   artStyle:
-    'Soft, rounded watercolor and colored-pencil art with lots of white space, like a cheerful songbook: a hilly little town of crooked pastel houses, a bakery with cinnamon buns in the window, a round green town bus, a stone fountain with ducks, and a tall clock tower with a brass bell and ninety-nine twisty steps. Grumbles are small, soft grey clouds with sulky little faces that sit on heads like hats; happy ones turn strawberry pink and float up like balloons. The biggest grumble is a huge, gentle grey cloud with a deep, sleepy face. Luna is a small silver star pup with a glowing star-shaped spot. Warm, musical, gently funny, never scary.',
+    'Soft, rounded watercolor and colored-pencil art with lots of white space, like a cheerful songbook: a hilly little town of crooked pastel houses, a bakery with cinnamon buns in the window, a round green town bus, a stone fountain with ducks, and a tall clock tower with a brass bell and ninety-nine twisty steps. Grumbles are small, soft grey clouds with sulky little faces that sit on heads like hats; happy ones turn strawberry pink and float up like balloons. The biggest grumble is a huge, gentle grey cloud with a deep, sleepy face. Luna is a small grey wolf pup with a glowing gold star on her head. Warm, musical, gently funny, never scary.',
   scenes: [
     'A pastel town waking up, people humming, the clock tower at noon.',
     'Teacup-sized grey clouds settling on heads like little hats.',

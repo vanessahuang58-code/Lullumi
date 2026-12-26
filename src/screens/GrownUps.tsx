@@ -10,7 +10,7 @@ import {
   Text,
   Tooltip,
 } from '@reactive/silk-native';
-import { Link, Stack as Screen } from 'expo-router';
+import { Stack as Screen } from 'expo-router';
 import { Suspense, useEffect, useState } from 'react';
 import { StyleSheet } from 'react-native';
 
@@ -25,7 +25,10 @@ import {
   type SafetyPlace,
 } from '@/safety/safetyNotes';
 import { dailyLimits, getDailyLimit, setPerDay } from '@/storyMaker/dailyLimit';
-import { Page } from '@/ui/Page';
+import { Glass } from '@/ui/Glass';
+import { GlowHeading } from '@/ui/GlowHeading';
+import { SkyPage } from '@/ui/Page';
+import { PageTitle } from '@/ui/PageTitle';
 import { useHydrated } from '@/ui/useHydrated';
 import { Waiting } from '@/ui/Waiting';
 
@@ -41,34 +44,27 @@ export function GrownUps() {
   const hydrated = useHydrated();
   const [open, setOpen] = useState(false);
   return (
-    <Page>
+    <SkyPage>
       <Screen.Screen options={{ title: 'For grown-ups' }} />
-      <Stack gap="5">
-        <Inline gap="2" align="center" wrap="nowrap">
-          <Link href="/" replace asChild>
-            <Button variant="ghost" tone="neutral" size="lg" accessibilityLabel="Back home">
-              ←
-            </Button>
-          </Link>
-          <Heading level="1" size="lg">
-            🔒 For grown-ups
-          </Heading>
-        </Inline>
-        {/* The question is random, so it waits for the page to run. */}
-        {!hydrated ? (
-          <Waiting text={opening} />
-        ) : open ? (
-          <Suspense fallback={<Waiting text={opening} />}>
-            <Stack gap="6">
-              <StoriesPerDay />
-              <SafetyNotes />
-            </Stack>
-          </Suspense>
-        ) : (
-          <GrownUpQuestion onPass={() => setOpen(true)} />
-        )}
-      </Stack>
-    </Page>
+      <Glass>
+        <Stack gap="5">
+          <PageTitle replace>🔒 For grown-ups</PageTitle>
+          {/* The question is random, so it waits for the page to run. */}
+          {!hydrated ? (
+            <Waiting text={opening} />
+          ) : open ? (
+            <Suspense fallback={<Waiting text={opening} />}>
+              <Stack gap="6">
+                <StoriesPerDay />
+                <SafetyNotes />
+              </Stack>
+            </Suspense>
+          ) : (
+            <GrownUpQuestion onPass={() => setOpen(true)} />
+          )}
+        </Stack>
+      </Glass>
+    </SkyPage>
   );
 }
 
@@ -129,9 +125,9 @@ function StoriesPerDay() {
     <Stack gap="3">
       <Tooltip.Root>
         <Tooltip.Trigger accessibilityHint={aboutPerDay} style={styles.trigger}>
-          <Heading level="2" size="md">
+          <GlowHeading level="2" size="md">
             New stories each day ⓘ
-          </Heading>
+          </GlowHeading>
         </Tooltip.Trigger>
         <Tooltip.Content>{aboutPerDay}</Tooltip.Content>
       </Tooltip.Root>
@@ -198,9 +194,9 @@ function SafetyNotes() {
     <Stack gap="4">
       <Tooltip.Root>
         <Tooltip.Trigger accessibilityHint={aboutNotes} style={styles.trigger}>
-          <Heading level="2" size="md">
+          <GlowHeading level="2" size="md">
             Safety notes ⓘ
-          </Heading>
+          </GlowHeading>
         </Tooltip.Trigger>
         <Tooltip.Content>{aboutNotes}</Tooltip.Content>
       </Tooltip.Root>

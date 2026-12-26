@@ -1,40 +1,20 @@
-import { ErrorBoundary, useController, useSuspense } from '@data-client/react';
-import {
-  a11yState,
-  Button,
-  Card,
-  Heading,
-  Inline,
-  Input,
-  Spinner,
-  Stack,
-  Text,
-} from '@reactive/silk-native';
-import {
-  Link,
-  Stack as Screen,
-  useFocusEffect,
-  useLocalSearchParams,
-  useRouter,
-} from 'expo-router';
-import { Suspense, useCallback, useEffect, useRef, useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { ErrorBoundary, useSuspense } from '@data-client/react';
+import { Button, Stack } from '@reactive/silk-native';
+import { Link, Stack as Screen, useLocalSearchParams } from 'expo-router';
+import { Suspense, useEffect } from 'react';
 
 import { BookReader } from '@/reader/BookReader';
 import type { Book } from '@/reader/books';
-import { getReaderSettings } from '@/reader/settings';
-import { tellAGrownUp, TuckedAway } from '@/safety/KindNotes';
-import { useKindWords } from '@/safety/useKindWords';
-import { getDailyLimit, storiesLeft, useToday } from '@/storyMaker/dailyLimit';
-import { getMadeStory, getStoryMakerReady, makeStory } from '@/storyMaker/endpoints';
+import { getMadeStory, getStoryMakerReady } from '@/storyMaker/endpoints';
 import { pictureOf } from '@/storyMaker/pictures';
-import { storyKindInfo, storyKinds, type StoryKind } from '@/storyMaker/types';
-import { brand } from '@/theme/palette';
+import { IdeaBox, KindPicker, MakeRow, StoryStopCard } from '@/storyMaker/StoryStart';
+import { useStoryStarter } from '@/storyMaker/useStoryStarter';
+import { GlowHeading } from '@/ui/GlowHeading';
+import { Glass } from '@/ui/Glass';
 import { Notice } from '@/ui/Notice';
-import { Page } from '@/ui/Page';
+import { SkyPage } from '@/ui/Page';
 import { useHydrated } from '@/ui/useHydrated';
 import { Waiting } from '@/ui/Waiting';
-import { stretchedGrade } from '@/words/grades';
 
 const gettingReady = 'Getting the story mixer ready…';
 
@@ -102,205 +82,36 @@ function StoryGone({ error }: { readonly error: Error & { readonly status?: numb
   );
 }
 
-/** The day's new stories are all made: a calm stop, with the ones they made to read again. */
-function AllMadeToday() {
-  return (
-    <>
-      <Screen.Screen options={{ title: 'Make a story' }} />
-      <Notice
-        heading="🌙 That’s all the new stories for today"
-        text="Lumi will be ready to make more tomorrow. You can read your stories again as many times as you like!"
-      >
-        <Inline gap="3" justify="center" wrap="wrap" testID="all-made">
-          <Link href="/library" asChild>
-            <Button tone="accent" size="lg">
-              📚 My library
-            </Button>
-          </Link>
-          <Link href="/grown-ups" asChild>
-            <Button variant="ghost" tone="neutral" size="lg">
-              🔒 For grown-ups
-            </Button>
-          </Link>
-        </Inline>
-      </Notice>
-    </>
-  );
-}
-
 function IdeaForm() {
-  const ctrl = useController();
-  const router = useRouter();
-  const settings = useSuspense(getReaderSettings);
-  const left = storiesLeft(useSuspense(getDailyLimit), useToday());
-  const [idea, setIdea] = useState('');
-  const [kind, setKind] = useState<StoryKind | undefined>(undefined);
-  const kindWords = useKindWords({ text: idea, onText: setIdea, place: 'idea', listen: true });
+  const starter = useStoryStarter();
   // Load the word list while the child types, not after they tap Make.
   useEffect(getStoryMakerReady, []);
-  // "opened": the new story is showing; back here, the form is ready for another.
-  const [status, setStatus] = useState<'ready' | 'making' | 'opened' | 'failed'>('ready');
-  const making = status === 'making' || status === 'opened';
-  // Whether this screen is showing: a story finished after the child left opens nowhere.
-  const showing = useRef(true);
-  // Back from the story it opened: ready to make another.
-  useFocusEffect(
-    useCallback(() => {
-      showing.current = true;
-      setStatus((now) => (now === 'opened' ? 'ready' : now));
-      return () => {
-        showing.current = false;
-      };
-    }, []),
-  );
 
-  /** Checks the idea and makes a story from it, unless it worried Lumi. */
-  function make() {
-    const checked = kindWords.finish();
-    if (!checked.worried) void makeFrom(checked.text, kind);
-  }
-
-  /** After a worry: a calm bedtime story from no idea, so nothing the child typed is in it. */
-  function makeCozy() {
-    kindWords.startOver();
-    void makeFrom('', 'bedtime');
-  }
-
-  async function makeFrom(storyIdea: string, storyKind: StoryKind | undefined) {
-    setStatus('making');
-    try {
-      const { made } = await ctrl.fetch(makeStory, {
-        idea: storyIdea,
-        ...(storyKind && { kind: storyKind }),
-        mood: storyKind === 'bedtime' ? 'bedtime' : 'daytime',
-        // Words the child is reading now: the parent's easier or harder setting counts.
-        grade: stretchedGrade(settings.grade, settings.words),
-      });
-      // The child went elsewhere while it was being made: it is saved, and they stay put.
-      if (!showing.current) {
-        setStatus('ready');
-        return;
-      }
-      setStatus('opened');
-      router.push({ pathname: '/make', params: { story: made.id } });
-    } catch (error) {
-      console.warn('Could not make a story', error);
-      setStatus('failed');
-      // It may be that another tab made the last of today's stories: ask how many are left.
-      void ctrl.fetch(getDailyLimit);
-    }
-  }
-
-  if (kindWords.worry !== undefined && !making) {
+  if (starter.stop) {
     return (
-      <>
+      <SkyPage>
         <Screen.Screen options={{ title: 'Make a story' }} />
-        <Notice heading="💛 Lumi is listening" text={tellAGrownUp}>
-          <Inline gap="3" justify="center" wrap="wrap" testID="worry">
-            <Button tone="accent" size="lg" onPress={makeCozy}>
-              🌙 Make a cozy story
-            </Button>
-            <Button tone="accent" variant="soft" size="lg" onPress={kindWords.startOver}>
-              ✏️ New idea
-            </Button>
-          </Inline>
-        </Notice>
-      </>
+        <StoryStopCard stop={starter.stop} starter={starter} level="1" />
+      </SkyPage>
     );
   }
 
-  if (left === 0 && !making) return <AllMadeToday />;
-
   return (
-    <Page>
+    <SkyPage>
       <Screen.Screen options={{ title: 'Make a story' }} />
-      <Stack gap="5">
-        <Heading level="1" size="lg">
-          ✨ Make a new story
-        </Heading>
+      <Glass>
+        <Stack gap="5">
+          <GlowHeading level="1" size="lg">
+            ✨ Make a new story
+          </GlowHeading>
 
-        <Stack gap="2">
-          <Text role="label" nativeID="story-idea">
-            What should the story be about?
-          </Text>
-          <Input
-            size="lg"
-            value={idea}
-            onChangeText={kindWords.change}
-            placeholder="A dragon named Sparkle who loves pancakes…"
-            accessibilityLabelledBy="story-idea"
-            autoComplete="off"
-            maxLength={200}
-            multiline
-          />
-          {kindWords.tuckedAway ? <TuckedAway /> : null}
+          <IdeaBox starter={starter} />
+
+          <KindPicker starter={starter} />
+
+          <MakeRow starter={starter} />
         </Stack>
-
-        <Stack gap="2">
-          <Text role="label">What kind of story?</Text>
-          <View
-            style={styles.kinds}
-            accessibilityRole="radiogroup"
-            accessibilityLabel="Kind of story"
-          >
-            {storyKinds.map((k) => {
-              const selected = k === kind;
-              return (
-                <Card
-                  key={k}
-                  interactive="true"
-                  padding="3"
-                  radius="lg"
-                  style={[styles.kind, selected && styles.selected]}
-                  accessibilityRole="radio"
-                  {...a11yState({ checked: selected })}
-                  onPress={() => setKind(selected ? undefined : k)}
-                >
-                  <Inline gap="3" align="center" wrap="nowrap">
-                    <Text role="body" style={styles.icon}>
-                      {storyKindInfo[k].icon}
-                    </Text>
-                    <Stack gap="1" style={styles.shrink}>
-                      <Heading level="3" size="sm">
-                        {storyKindInfo[k].label}
-                      </Heading>
-                      <Text role="bodySm" tone="secondary">
-                        {storyKindInfo[k].feel}
-                      </Text>
-                    </Stack>
-                  </Inline>
-                </Card>
-              );
-            })}
-          </View>
-        </Stack>
-
-        <Inline gap="3" align="center" wrap="wrap">
-          <Button tone="accent" size="lg" disabled={making} onPress={make}>
-            {making ? '🪄 Mixing…' : '🪄 Make my story'}
-          </Button>
-          {making ? (
-            <Spinner size="sm" />
-          ) : Number.isFinite(left) ? (
-            <Text role="bodySm" tone="secondary" testID="stories-left">
-              {left} new {left === 1 ? 'story' : 'stories'} left today
-            </Text>
-          ) : null}
-        </Inline>
-        {status === 'failed' ? (
-          <Text role="body" tone="secondary" testID="make-failed">
-            🦊 Lumi dropped the story pages. Tap Make my story to try again.
-          </Text>
-        ) : null}
-      </Stack>
-    </Page>
+      </Glass>
+    </SkyPage>
   );
 }
-
-const styles = StyleSheet.create({
-  kinds: { flexDirection: 'row', flexWrap: 'wrap', gap: 12 },
-  kind: { flexGrow: 1, flexBasis: 260 },
-  selected: { borderWidth: 2, borderColor: brand.violet },
-  icon: { fontSize: 32, lineHeight: 40 },
-  shrink: { flexShrink: 1 },
-});

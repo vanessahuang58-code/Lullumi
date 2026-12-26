@@ -2,10 +2,16 @@
 export const pages = [
   '',
   'library',
+  'crew',
+  'friend?id=lumi',
+  'friend?id=stretch',
   'read',
   'read?book=night-the-stars-fell-down',
   'read?book=night-bakery',
   'make',
   'grown-ups',
+  'world',
+  'contact',
+  'our-story',
   '+not-found',
 ] as const;
