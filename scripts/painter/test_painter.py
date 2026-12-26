@@ -231,7 +231,7 @@ class PagePromptTest(unittest.TestCase):
         self.assertEqual(prompt.page, 'A hill.')
 
     def test_reads_a_style_by_number(self):
-        self.assertIn('Big Adventure Comic', read_recipe(1))
+        self.assertIn('Art style: digital comic art', read_recipe(1))
         with self.assertRaisesRegex(ValueError, 'no recipe'):
             read_recipe(75)
 
