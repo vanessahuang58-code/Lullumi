@@ -9,11 +9,12 @@ import {
   Stack,
   Text,
   Tooltip,
+  useTheme,
 } from '@reactive/silk-native';
 import { useState } from 'react';
 import { Image, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
-import { brand } from '@/theme/palette';
+import { brand, lavender } from '@/theme/palette';
 
 import type { ArtStyle } from './catalog';
 import type { Ranked } from './recommend';
@@ -145,6 +146,7 @@ interface CardProps {
 function StyleCard({ style, why, rank, picked, onPress }: CardProps) {
   const picture = stylePicture(style.number);
   const [big, setBig] = useState(false);
+  const byDay = useTheme().theme.colorScheme === 'light';
   const [a, b, c, d] = style.palette;
   return (
     <>
@@ -152,7 +154,12 @@ function StyleCard({ style, why, rank, picked, onPress }: CardProps) {
         interactive="true"
         padding="0"
         radius="lg"
-        style={[styles.card, picked && styles.picked]}
+        style={[
+          styles.card,
+          byDay && styles.mist,
+          picked && styles.picked,
+          byDay && picked && styles.pickedByDay,
+        ]}
         accessibilityRole="radio"
         accessibilityLabel={`${style.name}. ${style.look}`}
         {...a11yState({ checked: picked })}
@@ -257,6 +264,9 @@ const styles = StyleSheet.create({
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 12 },
   card: { width: 240, overflow: 'hidden' },
   picked: { borderWidth: 3, borderColor: brand.violet },
+  // By day the story maker is lavender.
+  mist: { backgroundColor: lavender.mist, borderColor: lavender.edge },
+  pickedByDay: { backgroundColor: lavender.picked },
   // Square, like the painted samples, so the whole picture fills the card.
   art: { aspectRatio: 1, overflow: 'hidden' },
   picture: { width: '100%', height: '100%' },
