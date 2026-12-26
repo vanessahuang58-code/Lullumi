@@ -23,8 +23,8 @@ import { stickers } from './stickers.mjs';
 const from = process.argv[2];
 if (!from) throw new Error('Say which folder holds a1..a8.webp and m1..m8.png');
 const root = join(import.meta.dirname, '../..');
-const pagesOut = join(root, 'assets/books/starring/sock-monster-who-wanted-a-pair');
-const partsOut = join(root, 'assets/books/starring/stickers');
+const pagesOut = join(root, 'assets/starring/sock-monster-who-wanted-a-pair');
+const partsOut = join(root, 'assets/starring/stickers');
 mkdirSync(partsOut, { recursive: true });
 
 /** Where the head of page 4, which all hair is drawn on, sits on each page. */
