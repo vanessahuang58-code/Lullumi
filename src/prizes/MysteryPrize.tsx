@@ -5,12 +5,15 @@ import { useState, type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Animated, { css } from 'react-native-reanimated';
 
+import heavenly from '@/assets/sounds/prize.mp3';
 import { KidWindow } from '@/avatar/Hero';
 import { getAvatarLook, saveAvatarLook } from '@/avatar/look';
 import { accessories, type Kid } from '@/avatar/options';
 import { pieceFor } from '@/avatar/pieces';
 import type { PrizeTheme } from '@/avatar/prizeItems';
+import { playClip } from '@/games/sounds';
 import type { Language } from '@/language/language';
+import { getModeSettings } from '@/modes/settings';
 import { brand, storybook } from '@/theme/palette';
 import { Image } from '@/ui/Image';
 import { ReadToMe } from '@/ui/ReadToMe';
@@ -120,6 +123,7 @@ function Boxes({
   const still = useReducedMotion();
   const saved = useSuspense(getPrizes);
   const look = useSuspense(getAvatarLook);
+  const { music } = useSuspense(getModeSettings);
   // Filled once, so the boxes hold the same prizes until one is picked.
   const [{ reason, prizes }] = useState(() => ({
     reason: given,
@@ -146,6 +150,7 @@ function Boxes({
           />
         </Inline>
         <Animated.View style={[styles.reveal, !still && moving.popIn]}>
+          <Animated.View aria-hidden style={[styles.light, !still && moving.shine]} />
           <KidWindow
             look={wearing}
             parts="all"
@@ -220,6 +225,7 @@ function Boxes({
               accessibilityLabel={words.box(i + 1)}
               onPress={() => {
                 setWon(prize);
+                if (music) playClip(heavenly);
                 onOpen();
                 void ctrl.fetch(winPrize, prize);
               }}
@@ -288,6 +294,13 @@ const poppingIn = css.keyframes({
   '100%': { opacity: 1, transform: [{ scale: 1 }] },
 });
 
+/** The light behind a prize swells and settles as slowly as a breath: never a flash. */
+const shining = css.keyframes({
+  '0%': { opacity: 0.7 },
+  '50%': { opacity: 1 },
+  '100%': { opacity: 0.7 },
+});
+
 const styles = StyleSheet.create({
   full: { width: '100%' },
   center: { textAlign: 'center' },
@@ -332,13 +345,24 @@ const styles = StyleSheet.create({
     borderWidth: 3,
     borderColor: storybook.gold,
     backgroundColor: storybook.sky,
-    boxShadow: `0 0 22px ${storybook.goldGlow}`,
+    boxShadow: `0 0 18px ${storybook.goldGlow}, 0 0 56px 10px ${storybook.goldGlow}`,
+  },
+  light: {
+    ...StyleSheet.absoluteFill,
+    backgroundImage:
+      'radial-gradient(circle at 50% 46%, #fff3c4 0%, #ffd97a 30%, rgba(246, 176, 74, 0.6) 55%, rgba(246, 176, 74, 0) 82%)',
   },
 });
 const moving = css.create({
   bob: {
     animationName: bobbing,
     animationDuration: '3.6s',
+    animationIterationCount: 'infinite',
+    animationTimingFunction: 'ease-in-out',
+  },
+  shine: {
+    animationName: shining,
+    animationDuration: '4.8s',
     animationIterationCount: 'infinite',
     animationTimingFunction: 'ease-in-out',
   },
