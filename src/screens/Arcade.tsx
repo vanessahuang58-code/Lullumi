@@ -1,5 +1,6 @@
 import { useController, useSuspense } from '@data-client/react';
 import { Button, Card, Heading, Inline, Stack, Text, Tooltip } from '@reactive/silk-native';
+import { Image } from 'expo-image';
 import { Link, Stack as Screen } from 'expo-router';
 import { Suspense } from 'react';
 import { StyleSheet } from 'react-native';
@@ -8,6 +9,7 @@ import { getArcade, saveArcade } from '@/games/arcade';
 import { gradeLabel, grades, type Grade } from '@/games/content';
 import { games, type GameInfo } from '@/games/games';
 import { mightHear } from '@/reading/listen';
+import { getVocab, saveVocab, startLevel, vocabValues } from '@/reading/vocab';
 import { Choices } from '@/reader/Choices';
 import { Page } from '@/ui/Page';
 import { Waiting } from '@/ui/Waiting';
@@ -46,7 +48,12 @@ export function Arcade() {
 function Machines() {
   const arcade = useSuspense(getArcade);
   const ctrl = useController();
-  const pickGrade = (grade: Grade) => void ctrl.fetch(saveArcade, { grade, stars: arcade.stars });
+  const vocab = useSuspense(getVocab);
+  function pickGrade(grade: Grade) {
+    void ctrl.fetch(saveArcade, { grade, stars: arcade.stars });
+    // A new grade starts the word games over at that grade's words.
+    void ctrl.fetch(saveVocab, { ...vocabValues(vocab), level: startLevel(grade), wins: 0 });
+  }
   const forGrade = games.filter((game) => game.grades.includes(arcade.grade));
   // Only whether the browser can listen on the device at all: asking whether its
   // English listener is downloaded waits until the child opens the game.
@@ -65,6 +72,11 @@ function Machines() {
         />
       </Inline>
       <Stack gap="3">
+        <Link href="/words" asChild>
+          <Button tone="accent" variant="soft" size="lg" style={styles.words}>
+            ⭐ My word stars
+          </Button>
+        </Link>
         {forGrade.map((game) => (
           <Machine key={game.id} game={game} canPlay={!game.listens || canListen} />
         ))}
@@ -79,18 +91,26 @@ function Machine({ game, canPlay }: { readonly game: GameInfo; readonly canPlay:
       interactive={canPlay ? 'true' : undefined}
       padding="4"
       radius="lg"
-      style={!canPlay && styles.off}
+      // A link passes its style on to the card, and links take only one style object.
+      style={StyleSheet.flatten([styles.machine, !canPlay && styles.off])}
     >
       <Inline gap="4" align="center" wrap="nowrap">
-        <Text role="headingXl" accessible={false}>
-          {game.icon}
-        </Text>
+        <Image
+          source={game.host.picture}
+          contentFit="contain"
+          accessible={false}
+          alt=""
+          style={styles.host}
+        />
         <Stack gap="1" style={styles.shrink}>
           <Heading level="2" size="sm">
             {game.title}
           </Heading>
           <Text role="bodySm" tone="secondary">
             {game.blurb}
+          </Text>
+          <Text role="label" tone="accent">
+            {`${game.icon} with ${game.host.name}`}
           </Text>
         </Stack>
       </Inline>
@@ -119,4 +139,12 @@ function Machine({ game, canPlay }: { readonly game: GameInfo; readonly canPlay:
 const styles = StyleSheet.create({
   shrink: { flexShrink: 1 },
   off: { opacity: 0.5 },
+  host: { width: 72, height: 88 },
+  // The Lullumi line of icy blue and purple light.
+  machine: {
+    borderWidth: 1.5,
+    borderColor: 'rgba(170, 190, 255, 0.85)',
+    boxShadow: '0 0 12px 1px rgba(120, 150, 255, 0.4)',
+  },
+  words: { alignSelf: 'flex-start' },
 });

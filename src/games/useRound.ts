@@ -1,6 +1,8 @@
 import { useController, useSuspense } from '@data-client/react';
 import { useEffect, useRef, useState } from 'react';
 
+import { afterRound, getVocab, saveVocab, vocabValues } from '@/reading/vocab';
+
 import { getArcade, saveArcade } from './arcade';
 import { starsFor } from './rounds';
 import { playDing } from './sounds';
@@ -28,12 +30,16 @@ export function useRound<Q>(
   make: () => readonly Q[],
   {
     missesBeforeSkip = 2,
+    words = false,
   }: {
     /** Misses on a question before "Next one" shows, so nobody gets stuck. */
     readonly missesBeforeSkip?: number;
+    /** Whether the game quizzes words, so how the round went moves the child's word level. */
+    readonly words?: boolean;
   } = {},
 ) {
   const arcade = useSuspense(getArcade);
+  const vocab = useSuspense(getVocab);
   const ctrl = useController();
   const [questions, setQuestions] = useState(make);
   const [at, setAt] = useState(0);
@@ -57,6 +63,12 @@ export function useRound<Q>(
   function finish(rightNow: number): number {
     const won = starsFor(rightNow);
     void ctrl.fetch(saveArcade, { grade: arcade.grade, stars: arcade.stars + won });
+    if (words) {
+      void ctrl.fetch(
+        saveVocab,
+        afterRound(vocabValues(vocab), arcade.grade, rightNow, questions.length),
+      );
+    }
     return won;
   }
 

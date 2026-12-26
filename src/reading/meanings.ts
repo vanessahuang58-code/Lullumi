@@ -1,11 +1,5 @@
-/**
- * A short, kid-friendly meaning for the words children meet most in Lullumi's
- * stories, by base word ("float" also covers "floats" and "floating"). Words
- * missing here still get "hear it" and sound-it-out help, just no meaning.
- * Keep each meaning one short sentence a 4-year-old can follow.
- */
-export const meanings: Readonly<Record<string, string>> = {
-  // Names and friends in the stories
+/** Names of people, friends and places in the stories: on word cards, never in word games. */
+export const storyNames: Readonly<Record<string, string>> = {
   lumi: 'Lumi the fox, a glowing friend from the Lullumi sky.',
   luna: 'Luna the pup, a sparkly friend from the Lullumi sky.',
   moonmoth: 'A soft little moth that glows like the moon.',
@@ -32,6 +26,17 @@ export const meanings: Readonly<Record<string, string>> = {
   glimmerwood: 'The name of a sparkly, magic forest.',
   "chang'e": 'The lady who lives on the moon in a Chinese story.',
   santa: 'Santa Claus, who brings presents at Christmas.',
+};
+
+/**
+ * A short, kid-friendly meaning for the words children meet most in Lullumi's
+ * stories, by base word ("float" also covers "floats" and "floating"). Words
+ * missing here still get "hear it" and sound-it-out help, just no meaning.
+ * Keep each meaning one short sentence a 4-year-old can follow.
+ */
+export const meanings: Readonly<Record<string, string>> = {
+  // Names and friends in the stories
+  ...storyNames,
 
   // Sound words
   whoosh: 'The sound of something moving very fast.',

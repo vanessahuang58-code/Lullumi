@@ -2,16 +2,20 @@ import { Button, Heading, Stack } from '@reactive/silk-native';
 import { StyleSheet } from 'react-native';
 
 import { say } from '@/reading/speech';
+import { isPracticeWord } from '@/reading/vocab';
 
 import type { Grade } from './content';
-import { Feedback, GameShell, RoundDone } from './GameShell';
+import { buttonGlow } from './GlowFrame';
+import { GameShell, RoundDone } from './GameShell';
 import type { GameInfo } from './games';
 import { meaningRound } from './rounds';
+import { usePractice } from './usePractice';
 import { useRound } from './useRound';
 
 /** Meaning Match: read a word, then pick what it means. */
 export function MeaningMatch({ game, grade }: { readonly game: GameInfo; readonly grade: Grade }) {
-  const round = useRound(() => meaningRound(grade));
+  const practice = usePractice(grade, isPracticeWord);
+  const round = useRound(() => meaningRound(practice()), { words: true });
   const question = round.question;
   if (!question) {
     return (
@@ -22,7 +26,7 @@ export function MeaningMatch({ game, grade }: { readonly game: GameInfo; readonl
   }
   const { answer, choices } = question;
   return (
-    <GameShell game={game} at={round.at} of={round.of}>
+    <GameShell game={game} at={round.at} of={round.of} feedback={round.feedback}>
       <Stack gap="5" align="center">
         <Button
           variant="ghost"
@@ -42,7 +46,7 @@ export function MeaningMatch({ game, grade }: { readonly game: GameInfo; readonl
               tone="accent"
               variant="soft"
               size="lg"
-              style={styles.choice}
+              style={[styles.choice, buttonGlow]}
               disabled={round.cheering}
               onPress={() => {
                 if (choice === answer) round.correct();
@@ -53,7 +57,6 @@ export function MeaningMatch({ game, grade }: { readonly game: GameInfo; readonl
             </Button>
           ))}
         </Stack>
-        {round.feedback ? <Feedback {...round.feedback} /> : null}
         {round.canSkip ? (
           <Button variant="ghost" tone="neutral" onPress={round.skip}>
             {`It means: ${answer.meaning} Next one →`}

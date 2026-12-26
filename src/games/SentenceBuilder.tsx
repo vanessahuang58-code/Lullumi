@@ -5,7 +5,7 @@ import { StyleSheet } from 'react-native';
 import { say } from '@/reading/speech';
 
 import type { Grade } from './content';
-import { Feedback, GameShell, RoundDone } from './GameShell';
+import { GameShell, RoundDone } from './GameShell';
 import type { GameInfo } from './games';
 import { sentenceRound, sentenceWords, shuffle } from './rounds';
 import { useRound } from './useRound';
@@ -33,14 +33,13 @@ export function SentenceBuilder({
     );
   }
   return (
-    <GameShell game={game} at={round.at} of={round.of}>
+    <GameShell game={game} at={round.at} of={round.of} feedback={round.feedback}>
       <Tiles
         key={`${round.at}:${sentence}`}
         sentence={sentence}
         onRight={round.correct}
         onWrong={() => round.miss('Almost! Listen again and fix the order.')}
       />
-      {round.feedback ? <Feedback {...round.feedback} /> : null}
       {round.canSkip ? (
         <Button variant="ghost" tone="neutral" onPress={round.skip}>
           {`It was: “${sentence}” Next one →`}
