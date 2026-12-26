@@ -16,16 +16,12 @@ import { Link } from 'expo-router';
 import { useState } from 'react';
 import { StyleSheet } from 'react-native';
 
-import {
-  ageGroupLabels,
-  ageGroups,
-  readingLevels,
-  storyPages,
-  withName,
-} from '@/stories/starter/reading';
-import type { ReadingLevel } from '@/stories/starter/types';
+import { tellAGrownUp, TuckedAway } from '@/safety/KindNotes';
+import { useKindWords } from '@/safety/useKindWords';
+import { storyPages, storyVersion, stretchAvailable, withName } from '@/stories/starter/reading';
 import { themes } from '@/theme/themes';
 import { Page } from '@/ui/Page';
+import { schoolGradeLabels, schoolGrades, wordStretches, wordStretchLabels } from '@/words/grades';
 
 import type { Book } from './books';
 import { keepUnscrolled } from './keepUnscrolled';
@@ -38,8 +34,6 @@ import {
   type ReaderSettingsValues,
 } from './settings';
 import { bookSteps, pickedLine, reachableSteps, type Progress, type Step } from './steps';
-
-const levelList = Object.keys(readingLevels) as readonly ReadingLevel[];
 
 /**
  * A book from cover to ending. Bedtime books read in Night mode: always the
@@ -65,8 +59,8 @@ function BookFlow({ book, night }: { readonly book: Book; readonly night: boolea
   const bookmark = useSuspense(getBookmark, { book: story.id });
   const [hero, setHero] = useState<ReaderSettingsValues>({
     name: settings.name,
-    age: settings.age,
-    level: settings.level,
+    grade: settings.grade,
+    words: settings.words,
   });
   const [place, setPlace] = useState<Place>({ at: 'cover' });
   const [progress, setProgress] = useState<Progress>({ picks: [], keptGoing: false });
@@ -76,8 +70,9 @@ function BookFlow({ book, night }: { readonly book: Book; readonly night: boolea
   const resumeAt = bookmark.step < steps.length - 1 ? bookmark.step : 0;
   const restAt = steps.findIndex((step) => step.kind === 'rest');
 
-  function open(from: number, picks: readonly number[]) {
-    void ctrl.fetch(saveReaderSettings, { ...hero, name: hero.name.trim() });
+  /** Opens the book as `heroName`, the name box's text with any blocked words out. */
+  function open(heroName: string, from: number, picks: readonly number[]) {
+    void ctrl.fetch(saveReaderSettings, { ...hero, name: heroName.trim() });
     setProgress({ picks, keptGoing: restAt >= 0 && from > restAt });
     setPlace({ at: 'step', step: from });
   }
@@ -107,8 +102,6 @@ function BookFlow({ book, night }: { readonly book: Book; readonly night: boolea
     setPlace({ at: 'saved' });
   }
 
-  const name = hero.name.trim();
-
   if (place.at === 'cover') {
     return (
       <Cover
@@ -116,11 +109,13 @@ function BookFlow({ book, night }: { readonly book: Book; readonly night: boolea
         hero={hero}
         onHeroChange={setHero}
         resumeAt={resumeAt}
-        onOpen={() => open(0, [])}
-        onResume={() => open(resumeAt, bookmark.picks)}
+        onOpen={(heroName) => open(heroName, 0, [])}
+        onResume={(heroName) => open(heroName, resumeAt, bookmark.picks)}
       />
     );
   }
+
+  const name = hero.name.trim();
 
   if (place.at === 'saved') {
     return (
@@ -135,7 +130,7 @@ function BookFlow({ book, night }: { readonly book: Book; readonly night: boolea
     );
   }
 
-  const pages = storyPages(story, hero.age, hero.level, name);
+  const pages = storyPages(story, storyVersion(hero.grade, hero.words), name);
   const shown = steps.slice(0, reachableSteps(steps, progress));
   const current = Math.min(place.step, shown.length - 1);
   const next = current + 1 < shown.length ? current + 1 : undefined;
@@ -159,7 +154,7 @@ function BookFlow({ book, night }: { readonly book: Book; readonly night: boolea
         return (
           <Question
             ask={withName(moment.ask, name)}
-            options={moment.options.map((o) => `${o.icon} ${o.label}`)}
+            options={moment.options.map((o) => `${o.icon} ${withName(o.label, name)}`)}
             picked={progress.picks[step.choice] ?? -1}
             onPick={(option) => pick(step.choice, option, at)}
           />
@@ -255,11 +250,24 @@ function Cover({
   readonly onHeroChange: (hero: ReaderSettingsValues) => void;
   /** The step a bookmark saved, or 0 for none. */
   readonly resumeAt: number;
-  readonly onOpen: () => void;
-  readonly onResume: () => void;
+  /** With the hero's name, checked for blocked words. */
+  readonly onOpen: (heroName: string) => void;
+  readonly onResume: (heroName: string) => void;
 }) {
   const { story } = book;
   const ready = hero.name.trim().length > 0;
+  const kindWords = useKindWords({
+    text: hero.name,
+    onText: (name) => onHeroChange({ ...hero, name }),
+    place: 'name',
+    listen: true,
+  });
+
+  /** Opens the book once the name is checked, if a kind name is left. */
+  function whenNamed(open: (heroName: string) => void) {
+    const checked = kindWords.finish();
+    if (!checked.worried && checked.text.trim()) open(checked.text);
+  }
   return (
     <Page>
       <Stack gap="5">
@@ -291,30 +299,46 @@ function Cover({
           <Input
             size="lg"
             value={hero.name}
-            onChangeText={(name) => onHeroChange({ ...hero, name })}
+            onChangeText={kindWords.change}
             placeholder="Child's name"
             accessibilityLabelledBy="hero-name"
             autoComplete="off"
             maxLength={24}
           />
+          {kindWords.worry === undefined ? null : (
+            <Text role="body" testID="worry">
+              💛 {tellAGrownUp}
+            </Text>
+          )}
+          {kindWords.tuckedAway ? <TuckedAway /> : null}
         </Stack>
 
         <Choices
-          label="Age"
-          options={ageGroups.map((age) => ({ value: age, text: ageGroupLabels[age] }))}
-          value={hero.age}
-          onChange={(age) => onHeroChange({ ...hero, age })}
+          label="School grade"
+          options={schoolGrades.map((grade) => ({ value: grade, text: schoolGradeLabels[grade] }))}
+          value={hero.grade}
+          onChange={(grade) =>
+            onHeroChange({
+              ...hero,
+              grade,
+              words: stretchAvailable(grade, hero.words) ? hero.words : 'right',
+            })
+          }
         />
         <Choices
-          label="Reading level"
-          options={levelList.map((level) => ({ value: level, text: readingLevels[level] }))}
-          value={hero.level}
-          onChange={(level) => onHeroChange({ ...hero, level })}
+          label="Words"
+          options={wordStretches.map((words) => ({
+            value: words,
+            text: wordStretchLabels[words],
+            disabled: !stretchAvailable(hero.grade, words),
+          }))}
+          value={hero.words}
+          onChange={(words) => onHeroChange({ ...hero, words })}
         />
 
         <Inline gap="3" wrap="wrap">
           {resumeAt > 0 ? (
-            <Button tone="accent" size="lg" disabled={!ready} onPress={onResume}>
+            <Button tone="accent" size="lg" disabled={!ready} onPress={() => whenNamed(onResume)}>
               🔖 Keep reading
             </Button>
           ) : null}
@@ -323,7 +347,7 @@ function Cover({
             variant={resumeAt > 0 ? 'soft' : 'solid'}
             size="lg"
             disabled={!ready}
-            onPress={onOpen}
+            onPress={() => whenNamed(onOpen)}
           >
             {resumeAt > 0 ? '↺ Start over' : '📖 Open the book'}
           </Button>
@@ -341,7 +365,11 @@ function Choices<V extends string>({
   onChange,
 }: {
   readonly label: string;
-  readonly options: readonly { readonly value: V; readonly text: string }[];
+  readonly options: readonly {
+    readonly value: V;
+    readonly text: string;
+    readonly disabled?: boolean;
+  }[];
   readonly value: V;
   readonly onChange: (value: V) => void;
 }) {
@@ -359,6 +387,7 @@ function Choices<V extends string>({
               size="sm"
               accessibilityRole="radio"
               {...a11yState({ checked: selected })}
+              disabled={option.disabled}
               onPress={() => onChange(option.value)}
             >
               {option.text}
