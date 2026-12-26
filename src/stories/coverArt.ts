@@ -61,6 +61,7 @@ import coverBrisketIsGuardingTheHay from '@/assets/covers/brisket-is-guarding-th
 import coverBrushBrushBrushasaurus from '@/assets/covers/brush-brush-brushasaurus.webp';
 import coverBubbaSplotchJumpsBeforeBedtime from '@/assets/covers/bubba-splotch-jumps-before-bedtime.webp';
 import coverBubbleThatWouldntPop from '@/assets/covers/bubble-that-wouldnt-pop.webp';
+import coverBubblegumBubbleRide from '@/assets/covers/bubblegum-bubble-ride.webp';
 import coverBuildABoatThatFloats from '@/assets/covers/build-a-boat-that-floats.webp';
 import coverBusyTapperlyIsNotRestingYet from '@/assets/covers/busy-tapperly-is-not-resting-yet.webp';
 import coverButThePotIsStillEmptySaidMrsCrankshaw from '@/assets/covers/but-the-pot-is-still-empty-said-mrs-crankshaw.webp';
@@ -314,6 +315,7 @@ import coverHopwellJanglesHasNoQuietButton from '@/assets/covers/hopwell-jangles
 import coverHotelPillowFort from '@/assets/covers/hotel-pillow-fort.webp';
 import coverHouseThatKeptGettingFuller from '@/assets/covers/house-that-kept-getting-fuller.webp';
 import coverHouseThatWantedPatterns from '@/assets/covers/house-that-wanted-patterns.webp';
+import coverHowAnimalsTalk from '@/assets/covers/how-animals-talk.webp';
 import coverHowDoesARainbowGetMade from '@/assets/covers/how-does-a-rainbow-get-made.webp';
 import coverHowLumisTailLearnedToGlow from '@/assets/covers/how-lumis-tail-learned-to-glow.webp';
 import coverHowMuchForQuillbyStarwing from '@/assets/covers/how-much-for-quillby-starwing.webp';
@@ -955,6 +957,7 @@ export const coverArt: Readonly<Record<string, number>> = {
   'brush-brush-brushasaurus': coverBrushBrushBrushasaurus,
   'bubba-splotch-jumps-before-bedtime': coverBubbaSplotchJumpsBeforeBedtime,
   'bubble-that-wouldnt-pop': coverBubbleThatWouldntPop,
+  'bubblegum-bubble-ride': coverBubblegumBubbleRide,
   'build-a-boat-that-floats': coverBuildABoatThatFloats,
   'busy-tapperly-is-not-resting-yet': coverBusyTapperlyIsNotRestingYet,
   'but-the-pot-is-still-empty-said-mrs-crankshaw': coverButThePotIsStillEmptySaidMrsCrankshaw,
@@ -1216,6 +1219,7 @@ export const coverArt: Readonly<Record<string, number>> = {
   'hotel-pillow-fort': coverHotelPillowFort,
   'house-that-kept-getting-fuller': coverHouseThatKeptGettingFuller,
   'house-that-wanted-patterns': coverHouseThatWantedPatterns,
+  'how-animals-talk': coverHowAnimalsTalk,
   'how-does-a-rainbow-get-made': coverHowDoesARainbowGetMade,
   'how-lumis-tail-learned-to-glow': coverHowLumisTailLearnedToGlow,
   'how-much-for-quillby-starwing': coverHowMuchForQuillbyStarwing,
