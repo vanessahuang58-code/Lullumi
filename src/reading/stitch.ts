@@ -78,12 +78,26 @@ export async function recordingOf(
 ): Promise<Blob> {
   const decoder = new OfflineAudioContext(1, 1, sampleRate);
   const pieces = await Promise.all(
-    clips.map(async ({ path, joined }) => {
-      const response = await fetch(`${folder}${path}.mp3`, { signal });
-      if (!response.ok) throw new Error(`No recording ${path}`);
-      const sound = await decoder.decodeAudioData(await response.arrayBuffer());
+    clips.map(async (clip) => {
+      const { joined } = clip;
+      const sound = await decoder.decodeAudioData(await bytesOf(clip, folder, signal));
       return { samples: sound.getChannelData(0), joined };
     }),
   );
   return wav(stitch(pieces), volume);
+}
+
+/** A clip's mp3: a file of its own, or one of the names in a shared file (see `Clip.key`). */
+async function bytesOf(
+  { file, key }: Clip,
+  folder: string,
+  signal: AbortSignal,
+): Promise<ArrayBuffer> {
+  const response = await fetch(`${folder}${file}`, { signal });
+  if (!response.ok) throw new Error(`No recording ${file}`);
+  if (key === undefined) return response.arrayBuffer();
+  const mp3 = ((await response.json()) as Readonly<Record<string, string>>)[key];
+  // Not the name itself, which could end up in an error report.
+  if (mp3 === undefined) throw new Error(`A name is missing from ${file}`);
+  return Uint8Array.from(atob(mp3), (byte) => byte.charCodeAt(0)).buffer;
 }

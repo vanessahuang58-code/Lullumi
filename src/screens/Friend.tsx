@@ -44,16 +44,18 @@ export function Friend() {
         {friend ? (
           <AboutFriend friend={friend} />
         ) : hydrated ? (
-          <Stack gap="3">
-            <Text role="body">We couldn’t find that friend. They might be hiding!</Text>
-            <Inline>
-              <Link href="/crew" asChild>
-                <Button tone="accent" size="lg">
-                  See the whole crew
-                </Button>
-              </Link>
-            </Inline>
-          </Stack>
+          <Glass>
+            <Stack gap="3">
+              <Text role="body">We couldn’t find that friend. They might be hiding!</Text>
+              <Inline>
+                <Link href="/crew" asChild>
+                  <Button tone="accent" size="lg">
+                    See the whole crew
+                  </Button>
+                </Link>
+              </Inline>
+            </Stack>
+          </Glass>
         ) : null}
       </Stack>
     </SkyPage>

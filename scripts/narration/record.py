@@ -14,9 +14,10 @@ little higher so it sounds like a character.
 
 The unit is a sentence, split the same way as the app splits (see split()).
 A sentence with the child's name is recorded in pieces around the name, and
-each name is recorded once per voice, plain and possessive.
+each name is recorded once per voice, plain and possessive. Names are saved many
+to a file, so the file a page asks for never tells the site the child's name.
 """
-import hashlib, json, os, re, subprocess, sys, unicodedata
+import base64, glob, hashlib, json, os, re, subprocess, sys, tempfile, unicodedata
 from math import gcd
 
 import numpy as np
@@ -38,6 +39,10 @@ VOICES = {
 SPLIT = re.compile(r'(?<=[.!?…])\s+|(?<=[.!?…][”’"])\s+')
 SFX = re.compile(r"^(plink|plonk|bong|boom|whoosh|poof|pop|splash|ding|dong|hoot|thump|crash|swish|zoom|whizz|whiz|bang|crunch|munch|chomp|squeak|creak|knock|ribbit|woof|meow|tweet|honk|beep|boop|clang|clink|thud|splat|hic|achoo|ta-da|tada|zap|ping|toot|vroom|wheee|whee|yawn)$", re.I)
 NAME = '{name}'
+
+# How many names share a file. They go in by the order of the list, most common first,
+# so the names in a file are about as common as each other.
+NAMES_PER_FILE = 50
 
 
 def split(text):
@@ -140,6 +145,42 @@ def write_mp3(a, path):
     os.remove(tmp)
 
 
+def name_slug(name):
+    """Same rule as nameSlug in recorded.ts: accents dropped, so Zoë is zoe."""
+    return re.sub(r'[^a-z]', '', unicodedata.normalize('NFD', name).lower())
+
+
+def pack_names(names, clips, folder):
+    """Saves the names' recordings, by slug (and slug-s), as {folder}/<n>.json files."""
+    os.makedirs(folder, exist_ok=True)
+    seen = set()
+    for at in range(0, len(names), NAMES_PER_FILE):
+        # Two spellings can share a slug (Zoe, Zoë); the app looks in the first one's file.
+        slugs = [s for s in map(name_slug, names[at:at + NAMES_PER_FILE]) if s not in seen]
+        seen.update(slugs)
+        keys = [s + suffix for s in slugs for suffix in ('', '-s')]
+        with open(f'{folder}/{at // NAMES_PER_FILE}.json', 'w') as file:
+            json.dump({key: clips[key] for key in keys}, file, indent=0)
+
+
+def record_names(names, voice, folder):
+    """Records the names not in the folder's files yet, then saves them all."""
+    clips = {}
+    for path in glob.glob(f'{folder}/*.json'):
+        clips.update(json.load(open(path)))
+    v = VOICES[voice]
+    with tempfile.TemporaryDirectory() as tmp:
+        for name in names:
+            for suffix, said in (('', name), ('-s', name + '’s')):
+                key = name_slug(name) + suffix
+                if key in clips:
+                    continue
+                path = f'{tmp}/{key}.mp3'
+                write_mp3(level(pitched(said, v['style'], v['speed']), v['rms_db']), path)
+                clips[key] = base64.b64encode(open(path, 'rb').read()).decode()
+    pack_names(names, clips, folder)
+
+
 def gather(books):
     """Every sentence the books can say, including choice questions and answer lines."""
     sentences = set()
@@ -162,7 +203,7 @@ def main():
     out = sys.argv[3]
     voices = sys.argv[4:] or ['day', 'night']
     sentences = gather(books)
-    manifest = {'sentences': {}, 'names': [n for n in names]}
+    manifest = {'sentences': {}, 'names': names, 'namesPerFile': NAMES_PER_FILE}
     jobs = {}
     for s in sentences:
         ps = pieces(s)
@@ -186,14 +227,7 @@ def main():
             done += 1
             if done % 100 == 0:
                 print(voice, done, '/', len(jobs), flush=True)
-        for n in names:
-            # Same rule as nameSlug in recorded.ts: accents dropped, so Zoë is zoe.
-            slug = re.sub(r'[^a-z]', '', unicodedata.normalize('NFD', n).lower())
-            for suffix, said in (('', n), ('-s', n + '’s')):
-                path = f'{out}/{voice}/names/{slug}{suffix}.mp3'
-                if not os.path.exists(path):
-                    v = VOICES[voice]
-                    write_mp3(level(pitched(said, v['style'], v['speed']), v['rms_db']), path)
+        record_names(names, voice, f'{out}/{voice}/names')
         print(voice, 'done', flush=True)
 
 

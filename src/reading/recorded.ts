@@ -16,12 +16,19 @@ export interface NarrationManifest {
   /** A sentence with `{name}` for the child, to its pieces: clip ids, `{name}` or `{name}’s`. */
   readonly sentences: Readonly<Record<string, readonly string[]>>;
   readonly names: readonly string[];
+  /** How many names share a file, in the order of `names`. */
+  readonly namesPerFile: number;
 }
 
 /** One recording to play. */
 export interface Clip {
-  /** Its path under `narration/<voice>/`, without `.mp3`. */
-  readonly path: string;
+  /** Its file under `narration/<voice>/`. */
+  readonly file: string;
+  /**
+   * Which recording in the file, for a name. Many names share each file, so
+   * asking for one never tells the site what the child is called.
+   */
+  readonly key?: string;
   /** Whether it runs on from the clip before, inside one sentence. */
   readonly joined: boolean;
 }
@@ -64,7 +71,7 @@ export function clipsFor(
   name: string,
 ): readonly Clip[] | undefined {
   const slug = nameSlug(name);
-  const nameRecorded = manifest.names.some((known) => nameSlug(known) === slug);
+  const nameAt = manifest.names.findIndex((known) => nameSlug(known) === slug);
   const clips: Clip[] = [];
   // Not a plain lookup, which would find "constructor" and the like in any object.
   const piecesOf = (sentence: string) =>
@@ -76,9 +83,13 @@ export function clipsFor(
     for (const [at, piece] of pieces.entries()) {
       const joined = at > 0;
       if (piece === nameSlot || piece === possessiveSlot) {
-        if (!nameRecorded) return undefined;
-        clips.push({ path: `names/${slug}${piece === possessiveSlot ? '-s' : ''}`, joined });
-      } else clips.push({ path: piece, joined });
+        if (nameAt === -1) return undefined;
+        clips.push({
+          file: `names/${Math.floor(nameAt / manifest.namesPerFile)}.json`,
+          key: `${slug}${piece === possessiveSlot ? '-s' : ''}`,
+          joined,
+        });
+      } else clips.push({ file: `${piece}.mp3`, joined });
     }
   }
   return clips.length > 0 ? clips : undefined;

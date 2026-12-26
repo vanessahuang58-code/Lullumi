@@ -1,6 +1,6 @@
-import { describe, expect, it } from '@jest/globals';
+import { afterEach, describe, expect, it, jest } from '@jest/globals';
 
-import { stitch, wav } from './stitch';
+import { recordingOf, stitch, wav } from './stitch';
 
 /** `quiet` silent samples, then `loud` loud ones, then `after` silent ones. */
 const sound = (quiet: number, loud: number, after: number) =>
@@ -43,5 +43,35 @@ describe('wav', () => {
     const file = wav(sound(0, 100, 0), 0.5);
     expect(file.type).toBe('audio/wav');
     expect(file.size).toBe(44 + 200);
+  });
+});
+
+describe('recordingOf', () => {
+  const originalFetch = globalThis.fetch;
+  afterEach(() => {
+    globalThis.fetch = originalFetch;
+  });
+
+  it('takes one name out of a file of many', async () => {
+    const files: Readonly<Record<string, object>> = {
+      '/n/a1.mp3': { arrayBuffer: async () => new ArrayBuffer(3) },
+      '/n/names/0.json': { json: async () => ({ emma: btoa('12345'), noah: btoa('1') }) },
+    };
+    globalThis.fetch = jest.fn(async (url: string) => ({
+      ok: true,
+      ...files[url],
+    })) as unknown as typeof fetch;
+    // Decodes each byte as one loud sample.
+    globalThis.OfflineAudioContext = class {
+      async decodeAudioData(bytes: ArrayBuffer) {
+        return { getChannelData: () => sound(0, bytes.byteLength, 0) };
+      }
+    } as unknown as typeof OfflineAudioContext;
+    const clips = [
+      { file: 'a1.mp3', joined: false },
+      { file: 'names/0.json', key: 'emma', joined: true },
+    ];
+    const recording = await recordingOf(clips, '/n/', 1, new AbortController().signal);
+    expect(recording.size).toBe(44 + 2 * (3 + 5));
   });
 });

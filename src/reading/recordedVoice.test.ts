@@ -25,13 +25,14 @@ jest.mock('./stitch', () => ({
   recordingOf: (...args: Parameters<typeof mockRecordingOf>) => mockRecordingOf(...args),
 }));
 const recorded = async (clips: readonly Clip[], folder: string) =>
-  clips.map((clip) => folder + clip.path).join(' ');
+  clips.map((clip) => folder + clip.file).join(' ');
 
 const { speak } = jest.requireMock<{ speak: jest.Mock }>('expo-speech');
 
 const manifest = {
   sentences: { 'Hello, {name}.': ['a1', '{name}', 'a2'], 'The end.': ['b1'] },
   names: ['Emma'],
+  namesPerFile: 50,
 };
 
 /** The audio element the storyteller made, with what it was asked to play. */
@@ -83,7 +84,7 @@ describe('say with recordings', () => {
     const onDone = jest.fn();
     say('Hello, Emma.', { onDone });
     expect(await isSpeaking()).toBe(true);
-    await started('day/a1', 'day/names/emma', 'day/a2');
+    await started('day/a1.mp3', 'day/names/0.json', 'day/a2.mp3');
     expect(onDone).not.toHaveBeenCalled();
     end();
     end();
@@ -95,7 +96,7 @@ describe('say with recordings', () => {
   it('plays night’s blend, slower and softer near the end of the book', async () => {
     narrateAs({ voice: 'night', name: 'Emma', page: 19, pages: 20 });
     say('The end.');
-    await started('night/b1');
+    await started('night/b1.mp3');
     expect(element?.playbackRate).toBeLessThan(1);
     expect(mockRecordingOf.mock.lastCall?.[2]).toBeLessThan(1);
   });
@@ -103,7 +104,7 @@ describe('say with recordings', () => {
   it('ends as cut when other words come first, and plays no more of it', async () => {
     const onDone = jest.fn();
     say('Hello, Emma.', { onDone });
-    await started('day/a1', 'day/names/emma', 'day/a2');
+    await started('day/a1.mp3', 'day/names/0.json', 'day/a2.mp3');
     say('zebra');
     expect(onDone.mock.calls).toEqual([['cut']]);
     end();
