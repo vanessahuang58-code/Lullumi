@@ -83,6 +83,5 @@ yarn export:web && yarn test:layout   # layout check
 - Tests sit beside the code and import `describe`, `it` and `expect` from `@jest/globals`. They run
   the web build in jsdom (`jest-expo/web`); render components with `@testing-library/react`.
 - The layout check opens the exported site in Chromium at phone and tablet sizes, light and dark:
-  each page fits the screen, and nothing is clipped or overlaps. What a swiped row, or a list that
-  scrolls in part of the screen, keeps out of sight isn't checked. With a Chromium other than
+  each page fits the screen, and nothing is clipped or overlaps. With a Chromium other than
   Playwright's own, set `PLAYWRIGHT_CHROMIUM_PATH`.
