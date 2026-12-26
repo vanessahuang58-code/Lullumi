@@ -23,6 +23,7 @@ import { themes } from '@/theme/themes';
 import { buttonGlow } from '@/ui/buttonGlow';
 import { GlowHeading } from '@/ui/GlowHeading';
 import { Page } from '@/ui/Page';
+import { PageTitle } from '@/ui/PageTitle';
 import { schoolGradeLabels, schoolGrades, wordStretches, wordStretchLabels } from '@/words/grades';
 
 import type { Book } from './books';
@@ -277,22 +278,9 @@ function Cover({
   return (
     <Page>
       <Stack gap="5">
-        <Inline gap="2" align="center" wrap="nowrap">
-          <Link href="/library" replace asChild>
-            <Button
-              variant="ghost"
-              tone="neutral"
-              size="lg"
-              accessibilityLabel="Back to the shelf"
-              style={night ? buttonGlow.dim : buttonGlow.bright}
-            >
-              ←
-            </Button>
-          </Link>
-          <GlowHeading level="1" size="lg" style={styles.shrink}>
-            {story.title}
-          </GlowHeading>
-        </Inline>
+        <PageTitle back="/library" backLabel="Back to the shelf" replace dim={night}>
+          {story.title}
+        </PageTitle>
 
         <MovingPicture
           picture={book.pictures[0]!}

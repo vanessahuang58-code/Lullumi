@@ -9,7 +9,6 @@ import { storyMaker } from '@/storyMaker/endpoints';
 import type { MadeStory } from '@/storyMaker/types';
 import { stories } from '@/stories/catalog';
 import { ThemeRoot } from '@/theme/ThemeRoot';
-import { WorldMoodProvider } from '@/ui/worldMood';
 
 import { Home } from './Home';
 
@@ -37,9 +36,7 @@ async function renderHome() {
   render(
     <DataProvider>
       <ThemeRoot>
-        <WorldMoodProvider>
-          <Home />
-        </WorldMoodProvider>
+        <Home />
       </ThemeRoot>
     </DataProvider>,
   );
