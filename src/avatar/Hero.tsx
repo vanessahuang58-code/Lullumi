@@ -22,6 +22,7 @@ import {
 import { Crop } from './Crop';
 import { kidSheets } from './kid-sheets';
 import type { LookValues } from './look';
+import { pieces } from './pieces';
 import {
   accessories,
   type Accessory,
@@ -29,11 +30,13 @@ import {
   eyeColors,
   garmentColor,
   hairColors,
+  hairMagic,
   kidLayers,
   patternInk,
   patternsFor,
   skinTones,
   type Garment,
+  type HairMagic,
   type Kid,
 } from './options';
 
@@ -45,6 +48,12 @@ const idle = css.keyframes({
   '75%': { transform: [{ translateY: -1.5 }, { rotate: '-0.5deg' }] },
   '100%': { transform: [{ translateY: 0 }, { rotate: '0deg' }] },
 });
+
+/** Flames and sparks drift between two shapes: slow and soft, never a flash. */
+const drift = [
+  css.keyframes({ '0%': { opacity: 1 }, '50%': { opacity: 0.2 }, '100%': { opacity: 1 } }),
+  css.keyframes({ '0%': { opacity: 0.2 }, '50%': { opacity: 1 }, '100%': { opacity: 0.2 } }),
+] as const;
 
 /** Eyelids close and open: once, then later a quick double blink. */
 const blinkFor = (h: number) =>
@@ -72,6 +81,8 @@ const sockColor = '#F4E3D6';
 
 /** What each frame of a sheet holds, top to bottom. White shapes are tinted to a picked colour. */
 const headFrame = { hairBehind: 0, shadeBehind: 1, skin: 2, hair: 3, shade: 4, count: 5 } as const;
+/** Behind the kid twice, to fade between; a glow on the hair behind and in front; over it twice. */
+const magicFrame = { behind: [0, 1], hairBehind: 2, hair: 3, over: [4, 5], count: 6 } as const;
 const faceFrame = { blush: 0, iris: 1, features: 2, lids: 3, lashes: 4, count: 5 } as const;
 const bodyFrame = { skin: 0, socks: 1, shade: 2, count: 3 } as const;
 const legFrame = { skin: 0, shade: 1, ankleSkin: 2, ankleShade: 3, count: 4 } as const;
@@ -132,6 +143,7 @@ export function Hero({
   const placed = worn.flatMap((a) => placeAccessory(kid, a.name as AccessoryName) ?? []);
   const fits = worn.filter((a) => a.sheet === 'worn' && a.place !== 'ears');
   const earring = worn.find((a) => a.place === 'ears');
+  const magic = parts === 'all' ? hairMagic(look.accessories) : undefined;
   const head = parts !== 'clothes';
   const clothes = parts !== 'head';
 
@@ -149,15 +161,28 @@ export function Hero({
           },
         ]}
       >
+        {magic ? <MagicLayer look={look} magic={magic} layer="behind" still={still} /> : null}
+        {worn.map((a) =>
+          a.sheet === 'piece' && a.back ? <PieceOn key={a.name} look={look} name={a.back} /> : null,
+        )}
         {fits.map((a) => (a.back ? <OnHead key={a.name} kid={kid} name={a.back} /> : null))}
-        {head ? <HairBehind look={look} hat={worn.some((a) => a.hat)} /> : null}
+        {head ? <HairBehind look={look} hat={worn.some((a) => a.hat)} magic={magic} /> : null}
         {clothes ? <Clothes look={look} bag={worn.some((a) => a.sheet === 'held')} /> : null}
         {placed.filter((p) => !p.front).map(renderPlaced)}
+        {worn.map((a) =>
+          a.sheet === 'piece' ? <PieceOn key={a.name} look={look} name={String(a.frame)} /> : null,
+        )}
         {fits.map((a) =>
           a.under ? <OnHead key={a.name} kid={kid} name={String(a.frame)} neck /> : null,
         )}
         {head ? (
-          <Head look={look} hat={worn.some((a) => a.hat)} still={still} earring={earring} />
+          <Head
+            look={look}
+            hat={worn.some((a) => a.hat)}
+            magic={magic}
+            still={still}
+            earring={earring}
+          />
         ) : null}
         {placed.filter((p) => p.front).map(renderPlaced)}
         {fits.map((a) =>
@@ -179,12 +204,64 @@ function headSheet(look: LookValues, hat: boolean) {
   };
 }
 
+/** The fire or electricity cut to the shape of the hairstyle. */
+function magicSheet(look: LookValues, magic: HairMagic) {
+  return {
+    source: kidSheets[look.kid][magic][look.hairStyle]!,
+    box: kidLayers[look.kid][magic][look.hairStyle]!,
+    count: magicFrame.count,
+  };
+}
+
+/** Flames or sparks around the hair or over it, fading slowly from one shape into another. */
+function MagicLayer({
+  look,
+  magic,
+  layer,
+  still,
+}: {
+  readonly look: LookValues;
+  readonly magic: HairMagic;
+  readonly layer: 'behind' | 'over';
+  readonly still: boolean;
+}) {
+  const sheet = magicSheet(look, magic);
+  const [first, second] = magicFrame[layer];
+  if (still) return <Frame {...sheet} index={first} />;
+  return [first, second].map((index, i) => (
+    <Animated.View
+      key={index}
+      pointerEvents="none"
+      style={{
+        position: 'absolute',
+        left: 0,
+        top: 0,
+        animationName: drift[i]!,
+        animationDuration: '4s',
+        animationIterationCount: 'infinite',
+        animationTimingFunction: 'ease-in-out',
+      }}
+    >
+      <Frame {...sheet} index={index} />
+    </Animated.View>
+  ));
+}
+
 /** The hair that falls behind the shoulders. */
-function HairBehind({ look, hat }: { readonly look: LookValues; readonly hat: boolean }) {
+function HairBehind({
+  look,
+  hat,
+  magic,
+}: {
+  readonly look: LookValues;
+  readonly hat: boolean;
+  readonly magic: HairMagic | undefined;
+}) {
   const { hair, ...sheet } = headSheet(look, hat);
   return (
     <>
       <Frame {...sheet} index={headFrame.hairBehind} tint={hair} />
+      {magic ? <Frame {...magicSheet(look, magic)} index={magicFrame.hairBehind} /> : null}
       <Frame {...sheet} index={headFrame.shadeBehind} />
     </>
   );
@@ -193,11 +270,13 @@ function HairBehind({ look, hat }: { readonly look: LookValues; readonly hat: bo
 function Head({
   look,
   hat,
+  magic,
   still,
   earring,
 }: {
   readonly look: LookValues;
   readonly hat: boolean;
+  readonly magic: HairMagic | undefined;
   readonly still: boolean;
   readonly earring: Accessory | undefined;
 }) {
@@ -212,7 +291,9 @@ function Head({
       <Frame {...sheet} index={headFrame.skin} tint={skin} />
       {earring && underHair ? <Earring kid={look.kid} name={earring.frame} at={underHair} /> : null}
       <Frame {...sheet} index={headFrame.hair} tint={hair} />
+      {magic ? <Frame {...magicSheet(look, magic)} index={magicFrame.hair} /> : null}
       <Frame {...sheet} index={headFrame.shade} />
+      {magic ? <MagicLayer look={look} magic={magic} layer="over" still={still} /> : null}
       {earring && !underHair ? (
         <Earring kid={look.kid} name={earring.frame} at={earLobe[look.kid]} />
       ) : null}
@@ -357,6 +438,17 @@ function Bag({
       index={0}
       count={fitted.held.names.length}
     />
+  );
+}
+
+/** A painted accessory cut to fit this kid, on the clothes and under the chin. */
+function PieceOn({ look, name }: { readonly look: LookValues; readonly name: string }) {
+  const piece = pieces[name]?.[look.kid];
+  if (!piece) return null;
+  const { source, box, under = [] } = piece;
+  const outfit = kidLayers[look.kid].outfits[look.outfit]!.name;
+  return (
+    <Frame source={source} box={box} index={under.indexOf(outfit) + 1} count={under.length + 1} />
   );
 }
 
@@ -588,7 +680,7 @@ function renderPlaced(p: Placed) {
  */
 function placeAccessory(kid: Kid, name: AccessoryName): Placed | undefined {
   const accessory = accessories.find((a) => a.name === name)!;
-  if (accessory.sheet === 'worn' || accessory.sheet === 'held') return undefined;
+  if (accessory.sheet !== 'painted' && accessory.sheet !== 'drawn') return undefined;
   const { x, y, gap, tilt } = face(kid);
   const picture = { drawn: accessory.sheet === 'drawn', frame: accessory.frame };
   const onHead = (dx: number, dy: number, w: number, turn = 0): Placed => ({

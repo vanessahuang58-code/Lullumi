@@ -13,6 +13,7 @@ import type { LookValues } from './look';
 import {
   accessories,
   companionLabel,
+  hairMagic,
   companions,
   kidLayers,
   kidNames,
@@ -99,8 +100,10 @@ export function Stage({
     const accessory = accessories[a];
     return accessory ? [accessory] : [];
   });
-  // Hair that stands higher than the painting's frame needs room, as a tall hat does.
-  const { heads } = kidLayers[look.kid];
+  // Hair that stands higher than the painting's frame needs room, as a tall hat or flames do.
+  const layers = kidLayers[look.kid];
+  const magic = hairMagic(look.accessories);
+  const hairTop = -(magic ? layers[magic] : layers.heads)[look.hairStyle]![1];
   const view = camera(
     look.kid,
     look.height,
@@ -111,7 +114,7 @@ export function Stage({
       : worn.some((a) => a.tall)
         ? 60
         : focus === 'body'
-          ? Math.max(0, -heads[look.hairStyle]![1])
+          ? Math.max(0, hairTop)
           : 0,
   );
   const parts = friendOnly ? [] : partsInRoom(look.kid, look.height, view, room);

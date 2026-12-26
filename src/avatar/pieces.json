@@ -1,0 +1,12 @@
+{
+  "chain": {
+    "boy": [140, 250, 76, 56]
+  },
+  "backpack": {
+    "boy": [115.0, 265.5, 123.0, 147.5],
+    "under": ["Star hoodie", "Patch jacket", "Pocket hoodie", "Zip hoodie", "Button jacket"]
+  },
+  "backpackBehind": {
+    "boy": [74.5, 252.5, 102.5, 194.0]
+  }
+}
