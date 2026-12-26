@@ -14,6 +14,7 @@ import { Link, Stack as Screen } from 'expo-router';
 import { Suspense, useEffect, useState } from 'react';
 import { StyleSheet } from 'react-native';
 
+import { accountsReady, deleteAccount, getAccount, logOut } from '@/account/session';
 import { getLanguage, languageNames, languages, setLanguage } from '@/language/language';
 import {
   clearSafetyNotes,
@@ -27,6 +28,7 @@ import {
 } from '@/safety/safetyNotes';
 import { dailyLimits, getDailyLimit, setPerDay } from '@/storyMaker/dailyLimit';
 import { Page } from '@/ui/Page';
+import { useSubmit } from '@/ui/useSubmit';
 import { useHydrated } from '@/ui/useHydrated';
 import { Waiting } from '@/ui/Waiting';
 
@@ -61,6 +63,7 @@ export function GrownUps() {
         ) : open ? (
           <Suspense fallback={<Waiting text={opening} />}>
             <Stack gap="6">
+              {accountsReady ? <YourAccount /> : null}
               <BookLanguage />
               <StoriesPerDay />
               <SafetyNotes />
@@ -71,6 +74,95 @@ export function GrownUps() {
         )}
       </Stack>
     </Page>
+  );
+}
+
+/** The parent's account: who is signed in, and a way out; or ways in. Hidden until accounts open. */
+function YourAccount() {
+  const ctrl = useController();
+  const account = useSuspense(getAccount);
+  const [signOut, signingOut, signOutFailed] = useSubmit(async () => {
+    await ctrl.fetch(logOut);
+  });
+  const [askingToDelete, setAskingToDelete] = useState(false);
+  const [remove, removing, removeFailed] = useSubmit(async () => {
+    await ctrl.fetch(deleteAccount);
+    setAskingToDelete(false);
+  });
+  const busy = signingOut || removing;
+  const failed = signOutFailed || removeFailed;
+  return (
+    <Card padding="4" radius="lg">
+      <Stack gap="3">
+        <Heading level="2" size="md">
+          Your account
+        </Heading>
+        {account.signedIn ? (
+          <Inline gap="3" align="center" justify="between" wrap="wrap">
+            <Text role="body" numberOfLines={1} style={styles.email}>
+              Signed in as {account.email}
+            </Text>
+            <Button variant="soft" tone="neutral" size="sm" disabled={busy} onPress={signOut}>
+              Log out
+            </Button>
+          </Inline>
+        ) : null}
+        {account.signedIn && !askingToDelete ? (
+          <Inline>
+            <Button
+              variant="ghost"
+              tone="neutral"
+              size="sm"
+              disabled={busy}
+              onPress={() => setAskingToDelete(true)}
+            >
+              Delete my account
+            </Button>
+          </Inline>
+        ) : null}
+        {account.signedIn && askingToDelete ? (
+          <Stack gap="2">
+            <Text role="body">
+              Delete your account for good? Your email and your OK go away and can’t be brought
+              back. Stories and settings on this device stay.
+            </Text>
+            <Inline gap="3" wrap="wrap">
+              <Button
+                variant="soft"
+                tone="neutral"
+                size="sm"
+                disabled={busy}
+                onPress={() => setAskingToDelete(false)}
+              >
+                Keep my account
+              </Button>
+              <Button tone="accent" size="sm" disabled={busy} onPress={remove}>
+                Yes, delete it
+              </Button>
+            </Inline>
+          </Stack>
+        ) : null}
+        {!account.signedIn ? (
+          <Inline gap="3" align="center" wrap="wrap">
+            <Link href={{ pathname: '/signup', params: { next: '/grown-ups' } }} asChild>
+              <Button tone="accent" size="sm">
+                Create a free account
+              </Button>
+            </Link>
+            <Link href={{ pathname: '/login', params: { next: '/grown-ups' } }} asChild>
+              <Button variant="soft" tone="neutral" size="sm">
+                Log in
+              </Button>
+            </Link>
+          </Inline>
+        ) : null}
+        {failed ? (
+          <Text role="bodySm" tone="secondary">
+            That didn’t work. Please try again.
+          </Text>
+        ) : null}
+      </Stack>
+    </Card>
   );
 }
 
@@ -316,4 +408,7 @@ function NoteCard({ note, isNew }: { readonly note: SafetyNote; readonly isNew: 
   );
 }
 
-const styles = StyleSheet.create({ trigger: { alignSelf: 'flex-start' } });
+const styles = StyleSheet.create({
+  email: { flexShrink: 1, minWidth: 0 },
+  trigger: { alignSelf: 'flex-start' },
+});
