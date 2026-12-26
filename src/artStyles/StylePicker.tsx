@@ -2,6 +2,7 @@ import {
   a11yState,
   Button,
   Card,
+  Dialog,
   Heading,
   Inline,
   Input,
@@ -10,7 +11,7 @@ import {
   Tooltip,
 } from '@reactive/silk-native';
 import { useState } from 'react';
-import { Image, ScrollView, StyleSheet, View } from 'react-native';
+import { Image, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
 import { brand } from '@/theme/palette';
 
@@ -143,55 +144,97 @@ interface CardProps {
 
 function StyleCard({ style, why, rank, picked, onPress }: CardProps) {
   const picture = stylePicture(style.number);
+  const [big, setBig] = useState(false);
   const [a, b, c, d] = style.palette;
   return (
-    <Card
-      interactive="true"
-      padding="0"
-      radius="lg"
-      style={[styles.card, picked && styles.picked]}
-      accessibilityRole="radio"
-      accessibilityLabel={`${style.name}. ${style.look}`}
-      {...a11yState({ checked: picked })}
-      onPress={onPress}
-      testID={`style-${style.number}`}
-    >
-      <View style={[styles.art, { backgroundColor: b ?? brand.violet }]}>
-        {picture ? (
-          <Image source={picture} style={StyleSheet.absoluteFill} resizeMode="cover" />
-        ) : (
-          // Until a style's sample is painted, a little splash of its own colours.
-          <>
-            <View style={[styles.blob, styles.blobA, { backgroundColor: a }]} />
-            <View style={[styles.blob, styles.blobB, { backgroundColor: c }]} />
-            <View style={[styles.blob, styles.blobC, { backgroundColor: d }]} />
-          </>
-        )}
-        {rank === undefined ? null : (
-          <Text role="bodySm" style={[styles.badge, styles.rank]}>
-            {rank === 0 ? 'Best fit' : `#${rank + 1}`}
+    <>
+      <Card
+        interactive="true"
+        padding="0"
+        radius="lg"
+        style={[styles.card, picked && styles.picked]}
+        accessibilityRole="radio"
+        accessibilityLabel={`${style.name}. ${style.look}`}
+        {...a11yState({ checked: picked })}
+        onPress={onPress}
+        testID={`style-${style.number}`}
+      >
+        <View style={[styles.art, { backgroundColor: b ?? brand.violet }]}>
+          {picture ? (
+            // The whole picture, never a cropped corner: a bundled picture carries its own size,
+            // so it is given the card's size outright.
+            <Image source={picture} style={styles.picture} resizeMode="contain" />
+          ) : (
+            // Until a style's sample is painted, a little splash of its own colours.
+            <>
+              <View style={[styles.blob, styles.blobA, { backgroundColor: a }]} />
+              <View style={[styles.blob, styles.blobB, { backgroundColor: c }]} />
+              <View style={[styles.blob, styles.blobC, { backgroundColor: d }]} />
+            </>
+          )}
+          {rank === undefined ? null : (
+            <Text role="bodySm" style={[styles.badge, styles.rank]}>
+              {rank === 0 ? 'Best fit' : `#${rank + 1}`}
+            </Text>
+          )}
+          {picked ? (
+            <Text role="bodySm" style={[styles.badge, styles.check]}>
+              ✓ Picked
+            </Text>
+          ) : null}
+          {picture ? (
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel={`See the ${style.name} picture big`}
+              onPress={() => setBig(true)}
+              style={styles.zoom}
+              testID={`style-${style.number}-big`}
+            >
+              <Text role="bodySm" style={styles.zoomText}>
+                🔍 See it big
+              </Text>
+            </Pressable>
+          ) : null}
+        </View>
+        <Stack gap="1" style={styles.words}>
+          <Heading level="4" size="sm">
+            {style.name}
+          </Heading>
+          <Text role="bodySm" tone="secondary">
+            {style.look}
           </Text>
-        )}
-        {picked ? (
-          <Text role="bodySm" style={[styles.badge, styles.check]}>
-            ✓ Picked
-          </Text>
-        ) : null}
-      </View>
-      <Stack gap="1" style={styles.words}>
-        <Heading level="4" size="sm">
-          {style.name}
-        </Heading>
-        <Text role="bodySm" tone="secondary">
-          {style.look}
-        </Text>
-        {why.length ? (
-          <Text role="bodySm" tone="accent">
-            {because(why)}
-          </Text>
-        ) : null}
-      </Stack>
-    </Card>
+          {why.length ? (
+            <Text role="bodySm" tone="accent">
+              {because(why)}
+            </Text>
+          ) : null}
+        </Stack>
+      </Card>
+      {picture ? (
+        <Dialog.Root open={big} onOpenChange={setBig}>
+          <Dialog.Content size="lg">
+            <Stack gap="3">
+              <Dialog.Title>{style.name}</Dialog.Title>
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel="Close the big picture"
+                onPress={() => setBig(false)}
+              >
+                <View style={styles.bigPicture}>
+                  <Image source={picture} style={styles.picture} resizeMode="contain" />
+                </View>
+              </Pressable>
+              <Text role="bodySm" tone="secondary">
+                {style.look}
+              </Text>
+              <Button variant="soft" onPress={() => setBig(false)}>
+                Close
+              </Button>
+            </Stack>
+          </Dialog.Content>
+        </Dialog.Root>
+      ) : null}
+    </>
   );
 }
 
@@ -212,9 +255,22 @@ const styles = StyleSheet.create({
   trigger: { alignSelf: 'flex-start' },
   row: { gap: 12, paddingBottom: 8 },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 12 },
-  card: { width: 200, overflow: 'hidden' },
+  card: { width: 240, overflow: 'hidden' },
   picked: { borderWidth: 3, borderColor: brand.violet },
-  art: { aspectRatio: 4 / 3, overflow: 'hidden' },
+  // Square, like the painted samples, so the whole picture fills the card.
+  art: { aspectRatio: 1, overflow: 'hidden' },
+  picture: { width: '100%', height: '100%' },
+  bigPicture: { width: '100%', maxWidth: 560, aspectRatio: 1, alignSelf: 'center' },
+  zoom: {
+    position: 'absolute',
+    right: 8,
+    bottom: 8,
+    paddingHorizontal: 10,
+    paddingVertical: 4,
+    borderRadius: 999,
+    backgroundColor: 'rgba(20, 16, 50, 0.75)',
+  },
+  zoomText: { color: '#ffffff' },
   blob: { position: 'absolute', borderRadius: 999 },
   blobA: { width: '45%', aspectRatio: 1, left: '5%', top: '6%' },
   blobB: { width: '50%', aspectRatio: 1, right: '3%', top: '32%' },

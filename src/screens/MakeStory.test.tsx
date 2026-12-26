@@ -233,4 +233,17 @@ describe('MakeStory look picker', () => {
     expect(within(more).getAllByRole('radio').length).toBe(us);
     expect(us).toBeGreaterThan(0);
   });
+
+  it('shows a style picture big without picking it', async () => {
+    await renderForm();
+    const row = screen.getByTestId('style-picks');
+    const zoom = within(row).getAllByRole('button', { name: /picture big/ })[0] as HTMLElement;
+    fireEvent.click(zoom);
+    expect(await screen.findByRole('button', { name: 'Close' })).toBeTruthy();
+    expect(
+      within(row)
+        .getAllByRole('radio')
+        .some((r) => r.getAttribute('aria-checked') === 'true'),
+    ).toBe(false);
+  });
 });
