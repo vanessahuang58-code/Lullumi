@@ -46,7 +46,7 @@
               "./public/fonts/Nunito_600SemiBold.ttf",
               "./public/fonts/Nunito_700Bold.ttf",
               "./public/fonts/Nunito_800ExtraBold.ttf",
-              "./public/fonts/MysteryQuest_400Regular.ttf",
+              "./public/fonts/MacondoSwashCaps_400Regular.ttf",
               "./public/fonts/Fredoka_500Medium.ttf",
               "./public/fonts/Fredoka_600SemiBold.ttf",
               "./public/fonts/Fredoka_700Bold.ttf"
@@ -80,10 +80,10 @@
                 ]
               },
               {
-                "fontFamily": "Mystery Quest",
+                "fontFamily": "Macondo Swash Caps",
                 "fontDefinitions": [
                   {
-                    "path": "./public/fonts/MysteryQuest_400Regular.ttf",
+                    "path": "./public/fonts/MacondoSwashCaps_400Regular.ttf",
                     "weight": 400
                   }
                 ]

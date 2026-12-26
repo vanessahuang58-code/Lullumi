@@ -7,7 +7,7 @@ import { webTheme } from '@/theme/web';
 const base = process.env.EXPO_BASE_URL ?? '';
 
 const faces = [
-  ['"Mystery Quest"', 400, 'MysteryQuest_400Regular'],
+  ['"Macondo Swash Caps"', 400, 'MacondoSwashCaps_400Regular'],
   ['Nunito', 400, 'Nunito_400Regular'],
   ['Nunito', 500, 'Nunito_500Medium'],
   ['Nunito', 600, 'Nunito_600SemiBold'],
@@ -45,7 +45,7 @@ export default function Root({ children }: PropsWithChildren) {
         />
         <link
           rel="preload"
-          href={`${base}/fonts/MysteryQuest_400Regular.ttf`}
+          href={`${base}/fonts/MacondoSwashCaps_400Regular.ttf`}
           as="font"
           crossOrigin=""
         />
