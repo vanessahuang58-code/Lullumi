@@ -1,6 +1,6 @@
 import { useController, useSuspense } from '@data-client/react';
 import { a11yState, Pressable, Text } from '@reactive/silk-native';
-import { Image } from 'expo-image';
+import { Image } from '@/ui/Image';
 import { Stack as Screen, useLocalSearchParams, useRouter } from 'expo-router';
 import { useRef, useState, type ComponentRef } from 'react';
 import { ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
@@ -68,6 +68,7 @@ import {
   petThingOption,
   wordOption,
 } from '@/avatar/swatches';
+import { Zoom } from '@/avatar/zoom';
 import { storybook } from '@/theme/palette';
 import { Loaded } from '@/ui/Loaded';
 import { saveFailedMessage, useSubmit } from '@/ui/useSubmit';
@@ -201,7 +202,9 @@ function GirlOrBoy({
               >
                 <View style={{ width: size.w * scale, height: size.h * scale }}>
                   <View style={{ transformOrigin: 'top left', transform: [{ scale }] }}>
-                    <Hero look={lookOf(kid)} still />
+                    <Zoom value={scale}>
+                      <Hero look={lookOf(kid)} still />
+                    </Zoom>
                   </View>
                 </View>
               </View>
@@ -315,7 +318,7 @@ function Builder({
         <View
           style={styles.steps}
           accessible
-          accessibilityRole="text"
+          accessibilityRole="image"
           accessibilityLabel={`Page ${page + 1} of ${lastPage + 1}`}
         >
           {Array.from({ length: lastPage + 1 }, (_, i) => (

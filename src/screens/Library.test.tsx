@@ -1,6 +1,6 @@
 import { DataProvider } from '@data-client/react';
-import { afterEach, describe, expect, it, jest } from '@jest/globals';
-import { fireEvent, render, screen, within } from '@testing-library/react';
+import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 
 import { shelfList, shelfNames, shelfOf, stories } from '@/stories/catalog';
 import { storyCount } from '@/stories/ShelfRow';
@@ -32,6 +32,9 @@ function renderLibrary(mood?: string) {
 }
 
 describe('Library', () => {
+  // Auto would follow the clock, and at night the shelf opens on bedtime stories.
+  beforeEach(() => save('mode-settings', { choice: 'day' }));
+
   it('shows every story on the shelf', () => {
     renderLibrary();
     expect(screen.getAllByRole('img', { name: /^Cover of / })).toHaveLength(stories.length);
@@ -131,5 +134,22 @@ describe('Library', () => {
     expect(mockSetParams).toHaveBeenLastCalledWith({ mood: 'daytime' });
     fireEvent.click(screen.getByRole('radio', { name: /All/ }));
     expect(mockSetParams).toHaveBeenLastCalledWith({ mood: undefined });
+  });
+
+  it('opens on the bedtime shelf in Night mode', async () => {
+    save('mode-settings', { choice: 'night' });
+    mockParams.mood = undefined;
+    render(
+      <DataProvider>
+        <ThemeRoot>
+          <Library />
+        </ThemeRoot>
+      </DataProvider>,
+    );
+    await waitFor(() =>
+      expect(screen.getByRole('radio', { name: /Bedtime/ }).getAttribute('aria-checked')).toBe(
+        'true',
+      ),
+    );
   });
 });

@@ -11,19 +11,19 @@ import howTheLullumiFriendsFoundEachOther from './how-the-lullumi-friends-found-
 import imHereWhereAreYou from './im-here-where-are-you';
 import justOneMoreMinuteLuna from './just-one-more-minute-luna';
 import lettersToTheMoon from './letters-to-the-moon';
-import libertyIsInCharge from './liberty-is-in-charge';
-import lottiAndTheWigglyLetters from './lotti-and-the-wiggly-letters';
+import merlinIsInCharge from './merlin-is-in-charge';
+import brailleAndTheWigglyLetters from './braille-and-the-wiggly-letters';
 import lulusSecretBlinks from './lulus-secret-blinks';
 import lumiCanDoItAllByMyself from './lumi-can-do-it-all-by-myself';
 import lunaFellOutOfTheSky from './luna-fell-out-of-the-sky';
 import mochisQuietMinute from './mochis-quiet-minute';
-import mossyTakesTheLongWay from './mossy-takes-the-long-way';
+import mimiTakesTheLongWay from './mimi-takes-the-long-way';
 import noriAndTheStaringFish from './nori-and-the-staring-fish';
 import novaOfTheRooftops from './nova-of-the-rooftops';
-import pebbleHasTenIdeas from './pebble-has-ten-ideas';
+import homerHasTenIdeas from './homer-has-ten-ideas';
 import pleaseDoNotHugNova from './please-do-not-hug-nova';
-import rippleHasSomethingToSay from './ripple-has-something-to-say';
-import stormIsNotScaredOfThunder from './storm-is-not-scared-of-thunder';
+import hypaHasSomethingToSay from './hypa-has-something-to-say';
+import lunaIsNotScaredOfThunder from './luna-is-not-scared-of-thunder';
 import theDayLumiMetLuna from './the-day-lumi-met-luna';
 import theGrumpyMorningClub from './the-grumpy-morning-club';
 import theRoarThatGotAway from './the-roar-that-got-away';
@@ -47,26 +47,26 @@ export const friendsBooks: readonly StarterStory[] = [
   dreamsBiggestBinky,
   pleaseDoNotHugNova,
   novaOfTheRooftops,
-  stormIsNotScaredOfThunder,
+  lunaIsNotScaredOfThunder,
   imHereWhereAreYou,
   weAreNotTheSameMoth,
   barnabyIsAwakeAlmost,
   theGrumpyMorningClub,
   cheddarsGrandPlanToEatTheMoon,
   grandmaSaysTheMoonIsNotCheese,
-  lottiAndTheWigglyLetters,
-  libertyIsInCharge,
+  brailleAndTheWigglyLetters,
+  merlinIsInCharge,
   theRoarThatGotAway,
   hazelHearsATinySomething,
-  pebbleHasTenIdeas,
+  homerHasTenIdeas,
   aVeryProperGuideToBeingNew,
   whatsInMaplesBag,
   mochisQuietMinute,
-  mossyTakesTheLongWay,
+  mimiTakesTheLongWay,
   whatIfSaidBramble,
   gumdropWillNotEatThat,
   lulusSecretBlinks,
-  rippleHasSomethingToSay,
+  hypaHasSomethingToSay,
   noriAndTheStaringFish,
   tinyIsNotTiny,
   howTheLullumiFriendsFoundEachOther,

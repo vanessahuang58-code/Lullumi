@@ -872,7 +872,7 @@ export const library: readonly LibraryEntry[] = [
     genre: 'sleepy',
     blurb:
       'At bedtime your bed creaks, your blanket rises like a sail, and you float out of the window onto the Milky Way, a river of starlight, where a tiny lost star needs help getting home.',
-    pages: 12,
+    pages: 18,
     load: () => import('./starter/dream-boat-on-the-milky-way'),
   },
   {
@@ -952,7 +952,7 @@ export const library: readonly LibraryEntry[] = [
     genre: 'magic',
     blurb:
       'Every night a tiny dancer twirls in your music box, but tonight there’s no music. Then the dancer blinks, steps out onto the shelf and asks for help: her little gold key is lost.',
-    pages: 12,
+    pages: 16,
     load: () => import('./starter/music-box-dancer'),
   },
   {
@@ -962,7 +962,7 @@ export const library: readonly LibraryEntry[] = [
     genre: 'adventure',
     blurb:
       'On a wild, windy day you find a big blue kite tangled in seaweed. You untangle it, and WHOOSH, a gust lifts the kite, and you, high into the sky and far out over the sea!',
-    pages: 12,
+    pages: 20,
     load: () => import('./starter/kite-that-pulled-us-across-the-sea'),
   },
   {
@@ -982,7 +982,7 @@ export const library: readonly LibraryEntry[] = [
     genre: 'adventure',
     blurb:
       'Socks keep vanishing from the washing lines, and giant footprints lead up Frosty Peak. Everyone whispers about the yeti. So you, Lumi and Dream pack a sled and climb up to find out the truth.',
-    pages: 12,
+    pages: 20,
     load: () => import('./starter/friendly-yeti-of-frosty-peak'),
   },
   {
@@ -992,7 +992,7 @@ export const library: readonly LibraryEntry[] = [
     genre: 'adventure',
     blurb:
       'You ride Kamal the camel across the hot desert to the oasis for a drink, but it isn’t there! Then you spot it far away, shimmering. You ride closer, and WHOOSH, the whole oasis slides away!',
-    pages: 12,
+    pages: 18,
     load: () => import('./starter/camel-and-the-moving-oasis'),
   },
   {
@@ -1002,7 +1002,7 @@ export const library: readonly LibraryEntry[] = [
     genre: 'adventure',
     blurb:
       'Under an old flowerpot in the garden, you find a tiny wooden door. Below it is a tunnel lit by glowing roots, with signposts, an underground stream, a mole train and a sign that says “To the Treasure.”',
-    pages: 12,
+    pages: 20,
     load: () => import('./starter/secret-tunnel-under-the-garden'),
   },
   {
@@ -1012,7 +1012,7 @@ export const library: readonly LibraryEntry[] = [
     genre: 'adventure',
     blurb:
       'Toot toot! Your little wooden train grows big enough to ride, and Lumi in a driver’s hat calls, “All aboard!” Next stops: Crayon Station, Rubber Duck Lake, Puzzle Mountain and the Toybox Kingdom.',
-    pages: 12,
+    pages: 20,
     load: () => import('./starter/toy-train-to-toybox-kingdom'),
   },
   {
@@ -1022,7 +1022,7 @@ export const library: readonly LibraryEntry[] = [
     genre: 'adventure',
     blurb:
       'At Dino Cliffs, Professor Pebble the tortoise says the biggest dinosaur ever found is buried somewhere close. Grab a brush and a spade: there are teeth, footprints and giant bones to dig up!',
-    pages: 12,
+    pages: 18,
     load: () => import('./starter/great-dinosaur-fossil-hunt'),
   },
   {
@@ -1032,7 +1032,7 @@ export const library: readonly LibraryEntry[] = [
     genre: 'adventure',
     blurb:
       'You row out to a tiny island with one palm tree for a picnic. Then the island rumbles, the sandwiches bounce, and the whole island starts zooming out to sea, with you on it!',
-    pages: 12,
+    pages: 18,
     load: () => import('./starter/island-that-was-a-turtle'),
   },
   {
@@ -1682,7 +1682,7 @@ export const library: readonly LibraryEntry[] = [
     genre: 'fairytales',
     blurb:
       'A frosty speck makes Tobin grumpy and the lonely Star Queen whisks him away, so {name}, Lumi and Tobin’s best friend Wren ride a starlight reindeer to bring him home.',
-    pages: 12,
+    pages: 20,
     load: () => import('./starter/star-queen-and-the-frozen-garden'),
   },
   {
@@ -1692,7 +1692,7 @@ export const library: readonly LibraryEntry[] = [
     genre: 'fairytales',
     blurb:
       'Rapunzel lives at the top of a doorless tower on a comet, and {name} and Lumi help her build a ribbon ladder and a brave plan to see the world.',
-    pages: 12,
+    pages: 18,
     load: () => import('./starter/rapunzel-and-the-comet-tower'),
   },
   {
@@ -1712,7 +1712,7 @@ export const library: readonly LibraryEntry[] = [
     genre: 'fairytales',
     blurb:
       'A big, grumbly Beast lives alone on a moon with his star-roses, until Beauty, {name} and Lumi discover the shy, gentle friend hiding under all that fur.',
-    pages: 12,
+    pages: 20,
     load: () => import('./starter/beauty-and-the-moon-beast'),
   },
   {
@@ -1722,7 +1722,7 @@ export const library: readonly LibraryEntry[] = [
     genre: 'fairytales',
     blurb:
       'Five magic beans grow a stalk all the way to the stars, and {name}, Jack and Lumi find a lonely giant at the top who needs friends more than anyone needs his gold.',
-    pages: 12,
+    pages: 20,
     load: () => import('./starter/jack-and-the-starstalk'),
   },
   {
@@ -1741,7 +1741,7 @@ export const library: readonly LibraryEntry[] = [
     mood: 'daytime',
     genre: 'heroes',
     blurb:
-      'Super Nova says brains win and Captain Storm says strength wins, until a baby space whale needs both, and Hero {name} helps two rivals become a team.',
+      'Super Nova says brains win and Captain Luna says strength wins, until a baby space whale needs both, and Hero {name} helps two rivals become a team.',
     pages: 12,
     load: () => import('./starter/superheroes-who-couldnt-agree'),
   },
@@ -1752,7 +1752,7 @@ export const library: readonly LibraryEntry[] = [
     genre: 'heroes',
     blurb:
       'Professor Grumbleton’s giant vacuum sucks every giggle out of Star City, so Hero {name}, Lumi and Dream fly to his cloud tower to win them back the silliest way possible.',
-    pages: 12,
+    pages: 18,
     load: () => import('./starter/villain-who-stole-the-giggles'),
   },
   {
@@ -1842,7 +1842,7 @@ export const library: readonly LibraryEntry[] = [
     genre: 'heroes',
     blurb:
       'Rocket Rex can lift a bus, but he’s scared of the dark, and tonight the Moon Lamp has gone out. {name} and Lumi fly up with him and find out the dark is full of friends.',
-    pages: 12,
+    pages: 16,
     load: () => import('./starter/superhero-afraid-of-the-dark'),
   },
   {
@@ -1882,7 +1882,7 @@ export const library: readonly LibraryEntry[] = [
     genre: 'robots',
     blurb:
       'Clank the factory robot hears music for the first time and wants to dance, but every move ends in a CLUNK, until {name} helps Clank find moves nobody else could do.',
-    pages: 12,
+    pages: 16,
     load: () => import('./starter/robot-who-wanted-to-dance'),
   },
   {
@@ -1942,7 +1942,7 @@ export const library: readonly LibraryEntry[] = [
     genre: 'robots',
     blurb:
       'Zoomer the friendly rocket flies {name}, Lumi and Nova to the moon, then bonks his nose on an asteroid and forgets how to land. A cloud? A giraffe? Not quite!',
-    pages: 12,
+    pages: 16,
     load: () => import('./starter/rocket-that-forgot-how-to-land'),
   },
   {
@@ -1962,7 +1962,7 @@ export const library: readonly LibraryEntry[] = [
     genre: 'funny',
     blurb:
       'Gumbo the little dinosaur drinks a whole bottle of Rainbow Fizz at the fair, and every burp makes a rainbow. Then the biggest burp of all is coming, and {name} has an idea.',
-    pages: 12,
+    pages: 16,
     load: () => import('./starter/dinosaur-who-burped-rainbows'),
   },
   {
@@ -1982,7 +1982,7 @@ export const library: readonly LibraryEntry[] = [
     genre: 'funny',
     blurb:
       'Bea wants to be a pirate captain, but every time she tries a growly ARRR, out comes AWWW, AHHH or ARF! Then a big ship gets stuck, and {name} remembers who answered her ARF.',
-    pages: 12,
+    pages: 16,
     load: () => import('./starter/pirate-who-couldnt-say-arrr'),
   },
   {
@@ -1992,7 +1992,7 @@ export const library: readonly LibraryEntry[] = [
     genre: 'funny',
     blurb:
       'Kiko the little red panda loves ninja school, but his sandals squeak, his nose sneezes and pots go CLANG. At Grandmaster Bao’s surprise party, {name} finds the perfect job for the loudest ninja.',
-    pages: 12,
+    pages: 16,
     load: () => import('./starter/ninja-who-was-too-loud'),
   },
   {
@@ -2002,7 +2002,7 @@ export const library: readonly LibraryEntry[] = [
     genre: 'funny',
     blurb:
       'Zib the little alien smells {name}’s pizza from space and lands in the backyard. He eats the box, wears a slice as a hat, then beams up every pizza on the street! Which button sends them back?',
-    pages: 12,
+    pages: 18,
     load: () => import('./starter/alien-who-came-for-pizza'),
   },
   {
@@ -2011,7 +2011,7 @@ export const library: readonly LibraryEntry[] = [
     mood: 'daytime',
     genre: 'funny',
     blurb:
-      'Scoop the little digger, {name} and Storm try to dig all the way to the other side of the world. Worm weddings, a sleepy mole, a dinosaur bone… and then it gets HOT!',
+      'Scoop the little digger, {name} and Luna try to dig all the way to the other side of the world. Worm weddings, a sleepy mole, a dinosaur bone… and then it gets HOT!',
     pages: 12,
     load: () => import('./starter/digger-who-dug-to-the-other-side'),
   },
@@ -2062,7 +2062,7 @@ export const library: readonly LibraryEntry[] = [
     genre: 'fairytales',
     blurb:
       'Every morning, twelve princesses have holes in their dancing shoes. {name} and Lumi follow them down a secret stair, through silver, gold and glass forests, to a ballroom of stars.',
-    pages: 12,
+    pages: 20,
     load: () => import('./starter/twelve-princesses-who-danced-with-the-stars'),
   },
   {
@@ -2192,7 +2192,7 @@ export const library: readonly LibraryEntry[] = [
     genre: 'sparkle',
     blurb:
       'Coral the mermaid invites {name}, Dream and Nova to a sleepover under the sea, with glitter nails, sponge pillow fights and jellyfish nightlights. Then a giant SNORE shakes the shell house!',
-    pages: 12,
+    pages: 16,
     load: () => import('./starter/mermaid-sleepover'),
   },
   {
@@ -2212,7 +2212,7 @@ export const library: readonly LibraryEntry[] = [
     genre: 'sparkle',
     blurb:
       'Princess Lily’s perfect tea party gets a surprise guest: Cinder the little dragon, who slurps, sneezes smoke and eats a teacup! Then the tea goes cold, and {name} remembers the toasty crumpets.',
-    pages: 12,
+    pages: 18,
     load: () => import('./starter/royal-tea-party-and-the-dragon'),
   },
   {
@@ -3391,7 +3391,7 @@ export const library: readonly LibraryEntry[] = [
     mood: 'daytime',
     genre: 'feelings',
     blurb:
-      'One kind word, one pebble, one PLOP! At Puddingstone Pond, {name}’s kindness ripples from Nova to Storm to a grumpy toad to a very polite beaver… and then, when {name} needs help, it comes all the way back.',
+      'One kind word, one pebble, one PLOP! At Puddingstone Pond, {name}’s kindness ripples from Nova to Luna to a grumpy toad to a very polite beaver… and then, when {name} needs help, it comes all the way back.',
     pages: 12,
     load: () => import('./starter/kindness-pebbles'),
   },
@@ -4111,7 +4111,7 @@ export const library: readonly LibraryEntry[] = [
     mood: 'daytime',
     genre: 'feelings',
     blurb:
-      'When Storm the wolf’s tower falls and her turn gets skipped, {name} teaches her a little lemon song for big mad feelings. By the third mad moment, Storm sings it herself.',
+      'When Luna the wolf pup’s tower falls and her turn gets skipped, {name} teaches her a little lemon song for big mad feelings. By the third mad moment, Luna sings it herself.',
     pages: 12,
     load: () => import('./starter/squeeze-the-lemon'),
   },
@@ -4291,7 +4291,7 @@ export const library: readonly LibraryEntry[] = [
     mood: 'daytime',
     genre: 'mysteries',
     blurb:
-      'Pebbles keep vanishing from the nests at Pebble Point, and everyone blames Osgood the penguin. Detectives {name} and Storm follow the flipper prints to a much kinder answer.',
+      'Pebbles keep vanishing from the nests at Pebble Point, and everyone blames Osgood the penguin. Detectives {name} and Luna follow the flipper prints to a much kinder answer.',
     pages: 12,
     load: () => import('./starter/case-of-the-penguin-pebble-gift'),
   },
@@ -5156,14 +5156,14 @@ export const library: readonly LibraryEntry[] = [
     load: () => import('./starter/friends/nova-of-the-rooftops'),
   },
   {
-    id: 'storm-is-not-scared-of-thunder',
-    title: 'Storm Is NOT Scared of Thunder',
+    id: 'luna-is-not-scared-of-thunder',
+    title: 'Luna Is NOT Scared of Thunder',
     mood: 'bedtime',
     genre: 'friends',
     blurb:
-      'Storm the wolf is big and brave and NOT scared of thunder. She is just checking under the bed. For dust. During the thunderstorm. A sleepover story about a scared kind of brave.',
+      'Luna the wolf pup is brave, very brave, and NOT scared of thunder. She is just checking under the bed. For dust. During the thunderstorm. A sleepover story about a scared kind of brave.',
     pages: 16,
-    load: () => import('./starter/friends/storm-is-not-scared-of-thunder'),
+    load: () => import('./starter/friends/luna-is-not-scared-of-thunder'),
   },
   {
     id: 'im-here-where-are-you',
@@ -5171,7 +5171,7 @@ export const library: readonly LibraryEntry[] = [
     mood: 'daytime',
     genre: 'friends',
     blurb:
-      'Long before Storm was a big, brave wolf, she was the smallest pup with the squeakiest howl. When a snowstorm scatters the pack, {name} helps her find a howl big enough to bring everyone home.',
+      'Luna is the smallest pup in her wolf family, with the squeakiest howl. When a snowstorm scatters the pack, {name} helps her find a howl big enough to bring everyone home.',
     pages: 16,
     load: () => import('./starter/friends/im-here-where-are-you'),
   },
@@ -5226,24 +5226,24 @@ export const library: readonly LibraryEntry[] = [
     load: () => import('./starter/friends/grandma-says-the-moon-is-not-cheese'),
   },
   {
-    id: 'lotti-and-the-wiggly-letters',
-    title: 'Lotti and the Wiggly Letters',
+    id: 'braille-and-the-wiggly-letters',
+    title: 'Braille and the Wiggly Letters',
     mood: 'daytime',
     genre: 'friends',
     blurb:
-      'Lotti the axolotl is making the WELCOME sign for the Splash Party, but her letters keep wiggling away in the water. Shout “Try again!” as {name} helps her find letters that stay put.',
+      'Braille the axolotl is making the WELCOME sign for the Splash Party, but her letters keep wiggling away in the water. Shout “Try again!” as {name} helps her find letters that stay put.',
     pages: 16,
-    load: () => import('./starter/friends/lotti-and-the-wiggly-letters'),
+    load: () => import('./starter/friends/braille-and-the-wiggly-letters'),
   },
   {
-    id: 'liberty-is-in-charge',
-    title: 'Liberty Is in Charge',
+    id: 'merlin-is-in-charge',
+    title: 'Merlin Is in Charge',
     mood: 'daytime',
     genre: 'friends',
     blurb:
-      'Liberty the eagle is in charge of Kite Day. Nobody said so; she just is. But her jobs all go wrong, until {name} asks a question she has never tried: what is everyone good at?',
+      'Merlin the eagle has a wizard hat, a Big Book of Plans and a plan for Kite Day. Nobody said he was in charge; he just is. But his jobs all go wrong, until {name} asks a question he has never tried: what is everyone good at?',
     pages: 16,
-    load: () => import('./starter/friends/liberty-is-in-charge'),
+    load: () => import('./starter/friends/merlin-is-in-charge'),
   },
   {
     id: 'the-roar-that-got-away',
@@ -5266,14 +5266,14 @@ export const library: readonly LibraryEntry[] = [
     load: () => import('./starter/friends/hazel-hears-a-tiny-something'),
   },
   {
-    id: 'pebble-has-ten-ideas',
-    title: 'Pebble Has Ten Ideas',
+    id: 'homer-has-ten-ideas',
+    title: 'Homer Has Ten Ideas',
     mood: 'daytime',
     genre: 'friends',
     blurb:
-      'Rain on Sandcastle Day! Pebble the otter has ten ideas to fix it, all at once, and every one goes splashily wrong. Then {name} suggests something new: asking everyone what they like.',
+      'Rain on Sandcastle Day! Homer the otter has ten ideas to fix it, all at once, and every one goes splashily wrong. Then {name} suggests something new: asking everyone what they like.',
     pages: 16,
-    load: () => import('./starter/friends/pebble-has-ten-ideas'),
+    load: () => import('./starter/friends/homer-has-ten-ideas'),
   },
   {
     id: 'a-very-proper-guide-to-being-new',
@@ -5306,14 +5306,14 @@ export const library: readonly LibraryEntry[] = [
     load: () => import('./starter/friends/mochis-quiet-minute'),
   },
   {
-    id: 'mossy-takes-the-long-way',
-    title: 'Mossy Takes the Long Way',
+    id: 'mimi-takes-the-long-way',
+    title: 'Mimi Takes the Long Way',
     mood: 'bedtime',
     genre: 'friends',
     blurb:
-      'Everyone rushes over the hill to see the Moon Lily open, but Mossy the hundred-year-old turtle takes the long way, with {name} beside him. Guess who gets lost in the fog, and who knows the way?',
+      'Everyone rushes over the hill to see the Moon Lily open, but Mimi the hundred-year-old turtle takes the long way, with {name} beside him. Guess who gets lost in the fog, and who knows the way?',
     pages: 16,
-    load: () => import('./starter/friends/mossy-takes-the-long-way'),
+    load: () => import('./starter/friends/mimi-takes-the-long-way'),
   },
   {
     id: 'what-if-said-bramble',
@@ -5346,14 +5346,14 @@ export const library: readonly LibraryEntry[] = [
     load: () => import('./starter/friends/lulus-secret-blinks'),
   },
   {
-    id: 'ripple-has-something-to-say',
-    title: 'Ripple Has Something to Say',
+    id: 'hypa-has-something-to-say',
+    title: 'Hypa Has Something to Say',
     mood: 'daytime',
     genre: 'friends',
     blurb:
-      'The narrator is trying to tell a calm, quiet story about a beach picnic, but Ripple the dolphin keeps interrupting. When Pip’s bow tie washes away, {name} decides it’s time to let Ripple talk.',
+      'The narrator is trying to tell a calm, quiet story about a beach picnic, but Hypa the dolphin keeps interrupting. When Pip’s bow tie washes away, {name} decides it’s time to let Hypa talk.',
     pages: 16,
-    load: () => import('./starter/friends/ripple-has-something-to-say'),
+    load: () => import('./starter/friends/hypa-has-something-to-say'),
   },
   {
     id: 'nori-and-the-staring-fish',
@@ -5381,9 +5381,409 @@ export const library: readonly LibraryEntry[] = [
     mood: 'bedtime',
     genre: 'friends',
     blurb:
-      'Long ago, Lantern Meadow was dark and empty, until {name} made a wish. One friend brings the next, and the next, and the count goes up and up, all the way to twenty-five friends and two rare visitors.',
+      'Long ago, Lantern Meadow was dark and empty, until {name} made a wish. One friend brings the next, and the next, and the count goes up and up, all the way to twenty-four friends and two rare visitors.',
     pages: 16,
     load: () => import('./starter/friends/how-the-lullumi-friends-found-each-other'),
+  },
+  {
+    id: 'six-little-dots',
+    title: 'Six Little Dots: The True Story of Louis Braille',
+    mood: 'daytime',
+    genre: 'trueWriters',
+    blurb:
+      'Braille the axolotl tells the true story of the boy she was named after: Louis Braille, who could not see and, at about fifteen, invented a way to read with six little dots. {name} gets to feel the letter A.',
+    pages: 12,
+    load: () => import('./starter/true-stories/six-little-dots'),
+  },
+  {
+    id: 'the-song-that-sailed',
+    title: 'The Song That Sailed: The True Story of Homer the Poet',
+    mood: 'daytime',
+    genre: 'trueWriters',
+    blurb:
+      'Homer the otter sings the true story of the poet he was named after: Homer of ancient Greece, whose giant story-songs were remembered by heart with a beat. {name} claps the beat and hears how Odysseus sailed home.',
+    pages: 12,
+    load: () => import('./starter/true-stories/the-song-that-sailed'),
+  },
+  {
+    id: 'hypatia-and-the-star-finder',
+    title: 'Hypatia and the Star-Finder: The True Story of Hypatia of Alexandria',
+    mood: 'daytime',
+    genre: 'trueWriters',
+    blurb:
+      'Hypa the dolphin tells the true story behind the name Hypa: Hypatia of Alexandria, who asked why about numbers, shapes and stars and became a teacher whose students sailed from far away. {name} learns what a star-finder measures.',
+    pages: 12,
+    load: () => import('./starter/true-stories/hypatia-and-the-star-finder'),
+  },
+  {
+    id: 'the-olive-tree-school',
+    title: 'The Olive Tree School: The True Story of Plato',
+    mood: 'daytime',
+    genre: 'trueWriters',
+    blurb:
+      'Plato the lion tells the true story of the thinker he was named after: Plato of Athens, a young wrestler who learned from Socrates to ask big questions and then started a school under the olive trees. {name} picks a big question to ask.',
+    pages: 12,
+    load: () => import('./starter/true-stories/the-olive-tree-school'),
+  },
+  {
+    id: 'the-case-of-the-secret-codes',
+    title: 'The Case of the Secret Codes: The True Story of Edgar Allan Poe, Puzzle Solver',
+    mood: 'daytime',
+    genre: 'trueWriters',
+    blurb:
+      'Poe the penguin opens a case file to find out where the name Poe comes from: Edgar Allan Poe, the writer who dared newspaper readers to send him secret codes and invented the story detective. {name} helps follow three clues.',
+    pages: 12,
+    load: () => import('./starter/true-stories/the-case-of-the-secret-codes'),
+  },
+  {
+    id: 'the-creaky-door',
+    title: 'The Creaky Door: The True Story of Jane Austen',
+    mood: 'daytime',
+    genre: 'trueWriters',
+    blurb:
+      'Austen the red panda pulls notes out of his bag to tell the true story of the writer he was named after: Jane Austen, who made her family laugh with her stories, hid her pages when a creaky door warned her, and then shared her books with everyone. {name} helps hide the pages.',
+    pages: 12,
+    load: () => import('./starter/true-stories/the-creaky-door'),
+  },
+  {
+    id: 'pass-it-on',
+    title: 'Pass It On: The True Story of Aesop’s Fables',
+    mood: 'daytime',
+    genre: 'trueWriters',
+    blurb:
+      'Cheddar the mouse tells {name} about Aesop, the storyteller of ancient Greece, and how his short animal fables were passed from teller to teller for 2,600 years, all the way to {name}.',
+    pages: 10,
+    load: () => import('./starter/true-stories/pass-it-on'),
+  },
+  {
+    id: 'the-man-who-asked-why',
+    title: 'The Man Who Asked Why: The True Story of Socrates',
+    mood: 'daytime',
+    genre: 'trueWriters',
+    blurb:
+      'Bramble the hedgehog is afraid her question is silly, so she and {name} meet Socrates, the barefoot thinker of ancient Athens who asked “Why?” in the marketplace all day and never wrote a single book.',
+    pages: 10,
+    load: () => import('./starter/true-stories/the-man-who-asked-why'),
+  },
+  {
+    id: 'how-to-study-everything',
+    title: 'How to Study Everything: The True Story of Aristotle',
+    mood: 'daytime',
+    genre: 'trueWriters',
+    blurb:
+      'Merlin the eagle plans to learn everything by teatime, so he and {name} follow the five steps of Aristotle, the ancient Greek thinker who watched octopuses and bees, sorted the animals, taught a prince and walked while he taught.',
+    pages: 10,
+    load: () => import('./starter/true-stories/how-to-study-everything'),
+  },
+  {
+    id: 'what-did-teacher-kong-say',
+    title: 'What Did Teacher Kong Say? The True Story of Confucius',
+    mood: 'daytime',
+    genre: 'trueWriters',
+    blurb:
+      'Mochi the panda and {name} guess the answers of Confucius, the kind teacher of ancient China who welcomed any student, loved music and taught: do not do to others what you would not want done to you.',
+    pages: 10,
+    load: () => import('./starter/true-stories/what-did-teacher-kong-say'),
+  },
+  {
+    id: 'turn-turn-little-poem',
+    title: 'Turn, Turn, Little Poem: The True Story of Rumi',
+    mood: 'daytime',
+    genre: 'trueWriters',
+    blurb:
+      'Lulu the firefly hums a turning song with {name} and tells of Rumi, the Persian poet whose great friendship filled him with poems about love and joy, and whose followers still turn in a slow, peaceful dance.',
+    pages: 10,
+    load: () => import('./starter/true-stories/turn-turn-little-poem'),
+  },
+  {
+    id: 'plop-goes-the-frog',
+    title: 'Plop! The True Story of Bashō and the Frog',
+    mood: 'bedtime',
+    genre: 'trueWriters',
+    blurb:
+      'Hazel the owl, who loves quiet, tells {name} about Bashō, the Japanese poet who named himself after a banana plant, wrote a tiny world-famous poem about a frog and walked for five months with a notebook.',
+    pages: 10,
+    load: () => import('./starter/true-stories/plop-goes-the-frog'),
+  },
+  {
+    id: 'a-book-full-of-lists',
+    title: 'A Book Full of Lists: The True Story of Sei Shōnagon',
+    mood: 'daytime',
+    genre: 'trueWriters',
+    blurb:
+      'Nova the cat tells {name}, with plenty of opinions, about Sei Shōnagon, the witty lady of the Japanese court who filled a gift of precious paper with lists of cute, annoying and heart-thumping things, then invites {name} to make a list too.',
+    pages: 10,
+    load: () => import('./starter/true-stories/a-book-full-of-lists'),
+  },
+  {
+    id: 'the-girl-who-listened',
+    title: 'The Girl Who Listened: The True Story of Murasaki Shikibu',
+    mood: 'daytime',
+    genre: 'trueWriters',
+    blurb:
+      'Stretch the shy giraffe tells {name} about Murasaki Shikibu, the quiet girl in Japan who learned by listening to her brother’s lessons and grew up to write The Tale of Genji, often called one of the world’s first novels.',
+    pages: 10,
+    load: () => import('./starter/true-stories/the-girl-who-listened'),
+  },
+  {
+    id: 'bark-rags-and-fishing-nets',
+    title: 'Bark, Rags and Fishing Nets: The True Story of Cai Lun',
+    mood: 'daytime',
+    genre: 'trueWriters',
+    blurb:
+      'Mochi the panda wonders where paper comes from, so {name} and Mochi watch Cai Lun in ancient China fill his pot with bark and rags and fishing nets and hemp, and carry the first fine paper to the emperor.',
+    pages: 10,
+    load: () => import('./starter/true-stories/bark-rags-and-fishing-nets'),
+  },
+  {
+    id: 'clink-clank-print',
+    title: 'Clink, Clank, Print! The True Story of Johannes Gutenberg',
+    mood: 'daytime',
+    genre: 'trueWriters',
+    blurb:
+      'Rascal the raccoon wants to make a book, so {name} and Rascal follow Johannes Gutenberg step by step: metal letters, a press borrowed from wine makers, smudgy mistakes, and at last a printed book.',
+    pages: 10,
+    load: () => import('./starter/true-stories/clink-clank-print'),
+  },
+  {
+    id: 'letters-for-everyone',
+    title: 'Letters for Everyone: The True Story of King Sejong the Great',
+    mood: 'daytime',
+    genre: 'trueWriters',
+    blurb:
+      'Hazel the owl asks why Korean letters are made of circles, lines and little boxes, and {name} helps her find out: King Sejong the Great shaped them like the mouth making each sound, so that everyone could learn to read.',
+    pages: 10,
+    load: () => import('./starter/true-stories/letters-for-everyone'),
+  },
+  {
+    id: 'not-home-yet',
+    title: 'Not Home Yet! The True Story of Ibn Battuta',
+    mood: 'daytime',
+    genre: 'trueWriters',
+    blurb:
+      'Merlin the eagle thinks every trip should go there and come straight back, until {name} and Merlin follow Ibn Battuta, who set out from Morocco at twenty-one and kept travelling for about thirty years. Is he going home now? Not yet!',
+    pages: 10,
+    load: () => import('./starter/true-stories/not-home-yet'),
+  },
+  {
+    id: 'the-backwards-notebook',
+    title: 'The Case of the Backwards Notebook: The True Story of Leonardo da Vinci',
+    mood: 'daytime',
+    genre: 'trueWriters',
+    blurb:
+      'Lumi the fox finds an old notebook nobody can read, and {name} helps follow the clues: mirror writing, bird wings, flying machines and a lady with a little smile all lead to Leonardo da Vinci, who was curious about everything.',
+    pages: 10,
+    load: () => import('./starter/true-stories/the-backwards-notebook'),
+  },
+  {
+    id: 'wings-and-numbers',
+    title: 'Wings and Numbers: The True Story of Ada Lovelace',
+    mood: 'bedtime',
+    genre: 'trueWriters',
+    blurb:
+      'Lulu the firefly glows beside {name} and softly tells the true story of Ada Lovelace, the girl who studied birds and designed a flying machine, then grew up to write steps for a thinking machine: what is often called the first computer program.',
+    pages: 10,
+    load: () => import('./starter/true-stories/wings-and-numbers'),
+  },
+  {
+    id: 'before-it-happened',
+    title: 'Before It Happened: The True Story of Jules Verne',
+    mood: 'daytime',
+    genre: 'trueWriters',
+    blurb:
+      'Nori the narwhal never leaves the ocean, but she tells {name} the true story of Jules Verne, the writer who loved science and maps and imagined moon trips, a great submarine and a race around the world long before they happened.',
+    pages: 10,
+    load: () => import('./starter/true-stories/before-it-happened'),
+  },
+  {
+    id: 'places-please',
+    title: 'Places, Please! The True Story of William Shakespeare',
+    mood: 'daytime',
+    genre: 'trueWriters',
+    blurb:
+      'The book itself asks {name} to help put on a play, with Tiny the dinosaur bumping about backstage: the true story of William Shakespeare, the glove maker’s son from Stratford who filled the Globe theater with kings, fairies and brand-new words.',
+    pages: 10,
+    load: () => import('./starter/true-stories/places-please'),
+  },
+  {
+    id: 'the-tiniest-books',
+    title: 'The Tiniest Books: The True Story of the Brontë Sisters',
+    mood: 'daytime',
+    genre: 'trueWriters',
+    blurb:
+      'Cheddar the mouse finds a book just his size and tells {name} the true story of Charlotte, Emily and Anne Brontë, who made matchbox-sized books for toy soldiers and grew up to be famous writers.',
+    pages: 10,
+    load: () => import('./starter/true-stories/the-tiniest-books'),
+  },
+  {
+    id: 'the-case-of-the-story-maker',
+    title: 'The Case of the Story Maker: The True Story of Charles Dickens',
+    mood: 'daytime',
+    genre: 'trueWriters',
+    blurb:
+      'Detective Hazel the owl and {name} follow six clues (old books, a sticky label, worn-out shoes, a raven’s feather, a mirror) to discover where Charles Dickens found his stories.',
+    pages: 10,
+    load: () => import('./starter/true-stories/the-case-of-the-story-maker'),
+  },
+  {
+    id: 'safe-water-mark-twain',
+    title: 'Safe Water! The True Story of Mark Twain',
+    mood: 'daytime',
+    genre: 'trueWriters',
+    blurb:
+      'Luna the wolf pup tells {name} the true story of Sam Clemens, the river-loving boy who became a steamboat pilot, borrowed the river call “mark twain” for his writing name and wrote Tom Sawyer.',
+    pages: 10,
+    load: () => import('./starter/true-stories/safe-water-mark-twain'),
+  },
+  {
+    id: 'curtain-up-louisa',
+    title: 'Curtain Up, Louisa! The True Story of Louisa May Alcott',
+    mood: 'daytime',
+    genre: 'trueWriters',
+    blurb:
+      'Tiny the dinosaur and Dream the bunny put on a barn play with {name} about Louisa May Alcott, who acted in family plays with her sisters and then turned those sisters into Little Women.',
+    pages: 10,
+    load: () => import('./starter/true-stories/curtain-up-louisa'),
+  },
+  {
+    id: 'the-tall-boy-and-the-swan',
+    title: 'The Tall Boy and the Swan: The True Story of Hans Christian Andersen',
+    mood: 'daytime',
+    genre: 'trueWriters',
+    blurb:
+      'To cheer up shy, too-tall Stretch the giraffe, {name} hears the true story of Hans Christian Andersen, the shoemaker’s son with a toy theater who followed his dream and wrote The Ugly Duckling.',
+    pages: 10,
+    load: () => import('./starter/true-stories/the-tall-boy-and-the-swan'),
+  },
+  {
+    id: 'the-story-collectors',
+    title: 'The Story Collectors: The True Story of the Brothers Grimm',
+    mood: 'daytime',
+    genre: 'trueWriters',
+    blurb:
+      'Merlin the eagle and his Big Book of Plans show {name} how two brothers, Jacob and Wilhelm Grimm, collected old fairy tales by listening to storytellers, and then began a giant dictionary.',
+    pages: 10,
+    load: () => import('./starter/true-stories/the-story-collectors'),
+  },
+  {
+    id: 'a-poem-and-a-flower',
+    title: 'A Poem and a Flower: The True Story of Emily Dickinson',
+    mood: 'daytime',
+    genre: 'trueWriters',
+    blurb:
+      'Quiet Mochi the panda leaves {name} a trail of little notes, each with a flower, telling the true story of Emily Dickinson: her garden, her prize bread and the drawer full of nearly 1,800 poems.',
+    pages: 10,
+    load: () => import('./starter/true-stories/a-poem-and-a-flower'),
+  },
+  {
+    id: 'the-land-of-blanket-hills',
+    title: 'The Land of Blanket Hills: The True Story of Robert Louis Stevenson',
+    mood: 'bedtime',
+    genre: 'trueWriters',
+    blurb:
+      'Sleepy Barnaby the bear tells {name} a soft bedtime true story: Robert Louis Stevenson, the boy who made a whole world on his blanket and grew up to draw a treasure map that became Treasure Island.',
+    pages: 10,
+    load: () => import('./starter/true-stories/the-land-of-blanket-hills'),
+  },
+  {
+    id: 'a-letter-full-of-rabbits',
+    title: 'A Letter Full of Rabbits: The True Story of Beatrix Potter',
+    mood: 'daytime',
+    genre: 'trueWriters',
+    blurb:
+      'Dream the bunny sends {name} a stack of letters telling the true story of Beatrix Potter: a schoolroom full of pets, a picture letter to a sick little boy, and the small book she printed herself.',
+    pages: 10,
+    load: () => import('./starter/true-stories/a-letter-full-of-rabbits'),
+  },
+  {
+    id: 'fifty-funny-words',
+    title: 'Fifty Funny Words: The True Story of Dr. Seuss',
+    mood: 'daytime',
+    genre: 'trueWriters',
+    blurb:
+      'Tiny the clumsy dinosaur bounces {name} through the true story of Dr. Seuss in rhyme: a boy who drew silly animals, a book made from a short list of easy words, and a bet to write a whole book with only fifty.',
+    pages: 10,
+    load: () => import('./starter/true-stories/fifty-funny-words'),
+  },
+  {
+    id: 'the-blank-page',
+    title: 'The Blank Page: The True Story of J. R. R. Tolkien',
+    mood: 'daytime',
+    genre: 'trueWriters',
+    blurb:
+      'Merlin the eagle has a bossy step-by-step plan for making a whole world and reads it to {name}, but the true life of J. R. R. Tolkien keeps proving the steps wrong: made-up languages, Father Christmas letters and one blank page.',
+    pages: 10,
+    load: () => import('./starter/true-stories/the-blank-page'),
+  },
+  {
+    id: 'a-boy-a-bear-and-a-zoo',
+    title: 'A Boy, a Bear and a Zoo: The True Story of A. A. Milne',
+    mood: 'daytime',
+    genre: 'trueWriters',
+    blurb:
+      'Over breakfast, grumpy-in-the-morning Barnaby the bear tells {name} the true story of A. A. Milne, whose famous stories came from his son’s toy animals and a real, gentle black bear called Winnipeg at the London Zoo.',
+    pages: 10,
+    load: () => import('./starter/true-stories/a-boy-a-bear-and-a-zoo'),
+  },
+  {
+    id: 'words-that-swing',
+    title: 'Words That Swing: The True Story of Langston Hughes',
+    mood: 'daytime',
+    genre: 'trueWriters',
+    blurb:
+      'Lulu the firefly leads {name} in a tap-and-snap sing-along through the true story of Langston Hughes, the Harlem poet who put the beat of jazz and blues into his poems and told children to hold on to their dreams.',
+    pages: 10,
+    load: () => import('./starter/true-stories/words-that-swing'),
+  },
+  {
+    id: 'the-poet-at-the-window',
+    title: 'The Poet at the Window: The True Story of Gwendolyn Brooks',
+    mood: 'daytime',
+    genre: 'trueWriters',
+    blurb:
+      'Hazel the owl, who notices tiny things, whispers {name} the true story of Gwendolyn Brooks, who wrote poems from age seven about what she saw from her porch and her window, and became the first Black author to win the Pulitzer Prize.',
+    pages: 10,
+    load: () => import('./starter/true-stories/the-poet-at-the-window'),
+  },
+  {
+    id: 'the-school-under-the-trees',
+    title: 'The School Under the Trees: The True Story of Rabindranath Tagore',
+    mood: 'daytime',
+    genre: 'trueWriters',
+    blurb:
+      'Under a shady tree, calm Mochi the panda and {name} ask why after why, and uncover the true story of Rabindranath Tagore of India: the boy who disliked stuffy classrooms, started a school outdoors, and wrote songs two countries sing.',
+    pages: 10,
+    load: () => import('./starter/true-stories/the-school-under-the-trees'),
+  },
+  {
+    id: 'the-teacher-who-wrote-lullabies',
+    title: 'The Teacher Who Wrote Lullabies: The True Story of Gabriela Mistral',
+    mood: 'bedtime',
+    genre: 'trueWriters',
+    blurb:
+      'Luna the wolf pup whispers {name} a sleepy goodnight list that is also a true story: Gabriela Mistral of Chile, the shy village teacher who wrote lullabies for children and became the first Latin American writer to win the Nobel Prize.',
+    pages: 10,
+    load: () => import('./starter/true-stories/the-teacher-who-wrote-lullabies'),
+  },
+  {
+    id: 'a-funny-name-for-a-story',
+    title: 'A Funny Name for a Story: The True Story of Astrid Lindgren',
+    mood: 'daytime',
+    genre: 'trueWriters',
+    blurb:
+      'At the foot of a tree, worried Bramble the hedgehog tells {name} the true story of Astrid Lindgren of Sweden, who made up a story when her sick daughter asked about “Pippi Longstocking,” and who climbed trees even as an old lady.',
+    pages: 10,
+    load: () => import('./starter/true-stories/a-funny-name-for-a-story'),
+  },
+  {
+    id: 'the-case-of-the-candy-box',
+    title: 'The Case of the Candy Box: The True Story of E. B. White',
+    mood: 'daytime',
+    genre: 'trueWriters',
+    blurb:
+      'Detective Cheddar the mouse and {name} follow five true clues to find out what E. B. White carried from his Maine farm to New York in a candy box, and how a real barn spider led to “Charlotte’s Web.”',
+    pages: 10,
+    load: () => import('./starter/true-stories/the-case-of-the-candy-box'),
   },
   {
     id: 'cinderella',

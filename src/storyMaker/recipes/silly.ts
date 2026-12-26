@@ -10,6 +10,7 @@ export const silly: Recipe = {
   premises: [
     {
       id: 'runaway-food',
+      troubles: ['search', 'object', 'creature'],
       titles: ['The Runaway {food}', 'Catch That {food}!'],
       blurb: 'Lunch grows legs and runs away, and the chase goes all over town.',
       problem: 'the runaway {food}',
@@ -38,6 +39,7 @@ export const silly: Recipe = {
     },
     {
       id: 'sneeze-magic',
+      troubles: ['wish', 'creature', 'object'],
       titles: ['{friend} Sneezes', 'The Very Big Achoo'],
       blurb: 'Every time a new friend sneezes, something turns into something else.',
       problem: 'the magic sneezes',
@@ -49,7 +51,7 @@ export const silly: Recipe = {
       ),
       grow: [
         line(
-          'Achoo! The {toy} can talk!',
+          'Achoo! {toy} can talk!',
           '“Oh dear,” said {friend}. “ACHOO!” Now {toy} could talk, and it would not stop telling jokes.',
         ),
         line(
@@ -66,6 +68,7 @@ export const silly: Recipe = {
     },
     {
       id: 'giant-thing',
+      troubles: ['object', 'build', 'wish'],
       titles: ['The Enormous {thing.kind}', 'Too Big!'],
       blurb: 'A little thing starts growing and does not know how to stop.',
       problem: 'the growing {thing.kind}',
@@ -94,6 +97,7 @@ export const silly: Recipe = {
     },
     {
       id: 'toy-party',
+      troubles: ['object', 'creature', 'night'],
       titles: ['When the {toy.kind} Woke Up', 'The Toy Who Wanted to Play'],
       blurb: 'A toy comes alive and throws the wildest party anyone has ever seen.',
       problem: 'the wild toy party',
@@ -122,6 +126,7 @@ export const silly: Recipe = {
     },
     {
       id: 'upside-down',
+      troubles: ['wish', 'weather', 'creature'],
       titles: ['The Upside-Down Day', 'Topsy-Turvy'],
       blurb: 'Everything flips upside down, and a new friend needs help flipping it back.',
       problem: 'the upside-down day',
@@ -151,6 +156,7 @@ export const silly: Recipe = {
     },
     {
       id: 'hiccup-bounce',
+      troubles: ['creature', 'wish'],
       titles: ['{friend} and the Bouncing Hiccups', 'Hic! Hic! Hooray!'],
       blurb: 'A friend’s hiccups make everyone bounce like rubber balls.',
       problem: 'the bouncing hiccups',
@@ -179,6 +185,7 @@ export const silly: Recipe = {
     },
     {
       id: 'color-swap',
+      troubles: ['wish', 'object', 'weather'],
       titles: ['The Day the Colors Swapped', 'Purple Grass, Green Sky'],
       blurb: 'All the colors get mixed up, and a new friend helps put them back.',
       problem: 'the mixed-up colors',
@@ -207,6 +214,7 @@ export const silly: Recipe = {
     },
     {
       id: 'shrunk',
+      troubles: ['object', 'wish', 'journey'],
       titles: ['The Shrinking Button', 'Small as a Bean'],
       blurb: 'A mix-up with a magic button shrinks everyone down to the size of a bean.',
       problem: 'the shrinking spell',
@@ -235,6 +243,7 @@ export const silly: Recipe = {
     },
     {
       id: 'joke-weather',
+      troubles: ['weather', 'wish'],
       titles: ['The Day It Rained {food}', 'Cloudy with a Chance of {food}'],
       blurb: 'The sky starts raining lunch, and the town needs a lot of umbrellas.',
       problem: 'the storm of {food}',
@@ -263,6 +272,7 @@ export const silly: Recipe = {
     },
     {
       id: 'swapped-voices',
+      troubles: ['creature', 'message', 'wish'],
       titles: ['Who Said Moo?', 'The Great Voice Swap'],
       blurb: 'Everyone wakes up with someone else’s voice, and nobody can stop laughing.',
       problem: 'the voice mix-up',
@@ -289,78 +299,6 @@ export const silly: Recipe = {
       words: ['voice', 'voices', 'talk', 'moo', 'quack', 'sound', 'swap'],
       leansOn: ['friend'],
     },
-  ],
-  middles: [
-    line(
-      'Then {pal} came along.',
-      'On the way, they bumped into {pal}. “Can I come too?” {pal} asked. “The more the sillier!” said {name}.',
-    ),
-    line(
-      'They went faster and faster.',
-      'They hurried past {place.see}. Things were getting sillier every minute.',
-    ),
-    line(
-      '{pal} had a plan.',
-      '{pal} popped up from behind a bush. “I’ve seen this before,” {pal} said. “Follow me!” Nobody had seen this before, but they followed anyway.',
-    ),
-    line(
-      'They took {ride}!',
-      'They jumped onto {ride} to get there faster. It wobbled, it honked, and it went sideways, but it got them there.',
-    ),
-  ],
-  tries: [
-    line(
-      'They tried. Oops!',
-      '{name} tried to {goal} with a big net. Whoosh! The net caught {buddy} instead. “Hey!” laughed {buddy}.',
-    ),
-    line(
-      'It did not work!',
-      'They tried shouting “STOP!” as loudly as they could. But that only made everything worse, and a bit louder too.',
-    ),
-    line(
-      'Oh no. Again!',
-      'They built a trap out of pillows and string. It was a wonderful trap. It just caught all the wrong things.',
-    ),
-    line(
-      'Nope. Still silly!',
-      '{buddy} tried asking nicely. {friend} tried asking even more nicely. But it was still all wonderfully, terribly silly.',
-    ),
-  ],
-  climaxes: [
-    line(
-      '{sound}! What a mess!',
-      'Just as {name} was about to {goal}, there was a loud {sound}! Everything went topsy-turvy. Hats flew, spoons danced, and {buddy} ended up wearing a teapot.',
-    ),
-    line(
-      'Everything floated up!',
-      'Then the silliest thing of all happened: everything began to float! {name}, {buddy} and {friend} bobbed up into the air like balloons, still trying to {goal}.',
-    ),
-    line(
-      'Oh no! It got bigger!',
-      'Uh-oh. Instead of getting better, everything got bigger and sillier. It was the biggest mix-up anyone had ever seen, and they still had to {goal}!',
-    ),
-    line(
-      'Everyone was stuck!',
-      'Then everyone got stuck in a great big tangle. A paw here, a foot there, a tail somewhere it shouldn’t be. “We have to {goal},” giggled {name}, “but I can’t find my own elbow!”',
-    ),
-  ],
-  aftermaths: [
-    line(
-      'Everyone laughed and laughed.',
-      'Everyone laughed until their tummies hurt. Even {friend}, who had been in the middle of it all, couldn’t stop giggling.',
-    ),
-    line(
-      'One more silly thing!',
-      'Everything was back to normal. Well, almost. {buddy} still had one hiccup left, and it came out as a tiny squeak. Squeak!',
-    ),
-    line(
-      'Time for a snack!',
-      'After all that, everyone was very hungry. They sat down together and shared {food}, telling the story again and again.',
-    ),
-    line(
-      'What a day!',
-      '“That was the silliest day ever,” said {friend}. “Can we do it again tomorrow?” Everybody said, “NO!” and then, “Well... maybe.”',
-    ),
   ],
   endings: [
     {

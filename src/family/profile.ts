@@ -3,6 +3,8 @@ import { Endpoint, Entity } from '@data-client/endpoint';
 import { loadSaved, save } from '@/storage/device';
 import { schoolGrades, type SchoolGrade } from '@/words/grades';
 
+import { promiseVersion } from './promise';
+
 /** What a family can want from Lullumi; they pick as many as fit. */
 export const goals = {
   fun: { icon: '✨', label: 'Fun adventures' },
@@ -73,6 +75,13 @@ export class FamilyProfile extends Entity {
   readonly birthMonth: number = 0;
   readonly birthYear: number = 0;
   readonly goals: readonly Goal[] = [];
+  /**
+   * When the grown-up said they are the child's parent or guardian and agreed
+   * to the privacy promise (an ISO time), and which version; '' until then.
+   * Kids'-privacy law (COPPA) asks us to keep this record.
+   */
+  readonly consentedAt: string = '';
+  readonly consentVersion: string = '';
   /** True once the grown-up finishes setup. */
   readonly done: boolean = false;
 
@@ -81,17 +90,52 @@ export class FamilyProfile extends Entity {
   static override process(input: Partial<FamilyProfile>): Partial<FamilyProfile> {
     const month =
       Number.isInteger(input.birthMonth) && input.birthMonth! >= 1 && input.birthMonth! <= 12;
+    const consented =
+      typeof input.consentedAt === 'string' &&
+      typeof input.consentVersion === 'string' &&
+      input.consentVersion !== '' &&
+      !Number.isNaN(Date.parse(input.consentedAt));
     return {
       id: 'family',
       birthMonth: month ? input.birthMonth : 0,
       birthYear: Number.isInteger(input.birthYear) ? input.birthYear : 0,
       goals: Array.isArray(input.goals) ? input.goals.filter((g) => Object.hasOwn(goals, g)) : [],
+      // A consent needs a real time and a version; without both, drop it so setup asks again.
+      ...(consented
+        ? { consentedAt: input.consentedAt, consentVersion: input.consentVersion }
+        : { consentedAt: '', consentVersion: '' }),
       done: input.done === true,
     };
   }
 }
 
-export type FamilyValues = Pick<FamilyProfile, 'birthMonth' | 'birthYear' | 'goals'>;
+export type FamilyValues = Pick<
+  FamilyProfile,
+  'birthMonth' | 'birthYear' | 'goals' | 'consentedAt' | 'consentVersion'
+>;
+
+/** Whether the grown-up has agreed to the current privacy promise. */
+export function agreedToPromise(family: Pick<FamilyValues, 'consentVersion'>): boolean {
+  return family.consentVersion === promiseVersion;
+}
+
+/**
+ * The family's answers once the grown-up agrees to the current promise. An
+ * OK already given to this version keeps its first time, so the record says
+ * when the parent first agreed.
+ */
+export function withConsent<T extends FamilyValues>(family: T, now: Date): T {
+  if (agreedToPromise(family) && family.consentedAt !== '') return family;
+  return { ...family, consentedAt: now.toISOString(), consentVersion: promiseVersion };
+}
+
+/**
+ * Whether the welcome steps still need the grown-up: setup was never
+ * finished, or they haven't agreed to the current version of the promise.
+ */
+export function needsSetup(family: Pick<FamilyProfile, 'done' | 'consentVersion'>): boolean {
+  return !family.done || !agreedToPromise(family);
+}
 
 const profileName = 'family';
 

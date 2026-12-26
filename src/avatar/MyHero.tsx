@@ -1,5 +1,5 @@
 import { useSuspense } from '@data-client/react';
-import { Image } from 'expo-image';
+import { Image } from '@/ui/Image';
 import { Suspense } from 'react';
 import { StyleSheet, View } from 'react-native';
 
@@ -9,6 +9,7 @@ import { glow, kidSize } from './art';
 import { Hero, KidWindow } from './Hero';
 import { getAvatarLook, type AvatarLook } from './look';
 import type { Kid } from './options';
+import { Zoom } from './zoom';
 
 /** The part of each kid a portrait shows: the face with its hair, as [x, y, width]. */
 const portrait: Readonly<Record<Kid, readonly [number, number, number]>> = {
@@ -85,7 +86,9 @@ function Standing({ look, size }: { readonly look: AvatarLook; readonly size: nu
           transform: [{ scale }],
         }}
       >
-        <Hero look={look} still />
+        <Zoom value={scale}>
+          <Hero look={look} still />
+        </Zoom>
       </View>
     </View>
   );

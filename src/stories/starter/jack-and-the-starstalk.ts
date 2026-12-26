@@ -3,96 +3,144 @@ import type { PageTexts, StarterStory } from './types';
 /** Ages 2-3 at the simplest level. */
 const step1: PageTexts = [
   'Jack has a cow. Moo!',
+  'Jack sings. Moo-oo-oo!',
   'Swap! Five magic beans.',
   'A starstalk grows up high!',
   'Climb, climb, {name}!',
+  'A snail! “Say hello up there.”',
   'Fee-fi-fo-fum! Hide!',
+  'Peek! A giant spoon!',
   'The Giant is sad.',
   'Gold eggs! Not ours.',
   'Hello, Giant!',
+  'Tea for the friends.',
   'Fix the harp. It sings!',
+  'The Giant sings! LA LA LAAA!',
   'Ho ho ho! He laughs.',
+  '“Sorry,” says Jack.',
+  '“Come down with us!”',
   'The Giant comes to visit.',
+  'Milky White is home! Moo!',
   'Soup for all. Goodnight!',
 ];
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
   'Jack lives with his mum and an old cow called Milky White.',
+  'The cupboard is empty. But Jack sings, and the cow moos along.',
   'Jack swaps the cow for five magic beans. Mum throws them outside.',
   'In the night, a starstalk grows up and up, all the way to the stars!',
   'Jack, {name} and Lumi climb up the starstalk. Higher and higher!',
+  'A star snail says, “Nobody ever says hello to the Giant.”',
   'At the top is a cloud castle. “Fee-fi-fo-fum!” They hide in a teacup.',
+  '{name} peeks out. The spoon is as big as a boat!',
   'It’s a giant! He looks sad. His golden harp won’t sing.',
   'Jack sees golden eggs. {name} says, “Those aren’t ours.”',
   'So they say hello. “Nobody visits,” says the Giant. “They just take.”',
+  'The Giant gives them tea in a thimble, and one giant cookie.',
   '{name} fixes a broken harp string. The harp sings again!',
+  'The Giant sings, too. He is very, very loud!',
   'The Giant laughs a big, booming laugh. “Thank you, friends!”',
+  '“I nearly took an egg,” says Jack. The Giant gives him one.',
+  '“Come and visit us!” says {name}. The Giant is a bit scared.',
   'Now the Giant comes down to visit. He helps pick the high apples.',
+  'Jack swaps his egg, and Milky White comes home. Moo!',
   'Everyone shares a big pot of soup. The harp sings. Goodnight!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
 const step3: PageTexts = [
   'Jack lives in a tiny cottage with his mum and an old cow called Milky White. {name} and Lumi the fox live next door.',
+  'There is only one onion left in the cupboard. When Jack sings, Milky White moos along.',
   'One day, Jack swaps the cow for five magic beans. “Beans?” sighs Mum, and she throws them out of the window.',
   'In the night, the beans grow into a starstalk. It grows up, up, up, past the clouds, all the way to the stars!',
   'Jack, {name} and Lumi climb the starstalk, leaf by leaf. The houses below look as tiny as crumbs.',
+  'They rest on a big, curly leaf. A star snail slides by. “The Giant is loud,” it says. “But nobody ever says hello to him.”',
   'At the top is a castle on a cloud. Boom, boom! “Fee-fi-fo-fum!” They hide inside a giant teacup.',
+  '{name} peeks over the edge. The spoon is as long as a boat! The boots come closer. Boom!',
   'In comes a giant. But he doesn’t look scary. He looks sad. His golden harp is silent, and his golden goose won’t lay.',
   'Jack whispers, “Let’s grab a golden egg and run!” {name} shakes a head. “No. Those aren’t ours to take.”',
   'So they climb out and say hello. The Giant blinks. “Nobody ever visits me. They only come to take my things.”',
+  'The Giant gives them tea in a thimble. He shares a cookie as big as a wheel!',
   '{name} spots a broken string on the harp. Lumi fetches a silver thread, and they tie it on. The harp sings again!',
+  'The Giant sings along. LA LA LAAA! He is very loud and not in tune at all.',
   'The goose lays an egg, and the Giant laughs a big, booming laugh. “You are honest friends. Thank you!”',
+  '“I nearly took an egg,” says Jack. “I’m sorry.” The Giant smiles and gives him a golden egg. “This one is a present.”',
+  '“Come and visit!” says {name}. The Giant looks down and gulps. “We’ll go first,” says {name}, “and tell them you’re nice.”',
   'Now the Giant climbs down to visit the village. He picks the highest apples and carries everyone’s shopping.',
+  'Jack swaps the golden egg to get Milky White back. Now the Giant sings and she moos!',
   'Jack’s mum makes a huge pot of soup, and they all share it while the golden harp sings a lullaby. Goodnight!',
 ];
 
 /** Ages 4-5 challenging, ages 6-7 harder and ages 8-9 simple. */
 const step4: PageTexts = [
   'Jack lives in a tiny cottage with his mum and an old cow called Milky White, who doesn’t give milk anymore. {name} and Lumi the fox live right next door.',
+  'There is only one onion left in the cupboard. But there is always a song. When Jack sings, Milky White moos along.',
   'One day, Jack goes to market and swaps the cow for five shiny magic beans from a funny old man. “Beans?” sighs Mum. “Only beans?” And she tosses them out of the window.',
   'In the night, the beans grow into a starstalk. It twists and grows up, up, up, past the clouds and the moon, all the way to the stars!',
   'Up and up go Jack, {name} and Lumi, leaf by leaf. The houses below look as tiny as breadcrumbs, and the clouds tickle their noses.',
+  'They rest on a big, curly leaf. A star snail slides by with a lantern on its shell. “The Giant is loud,” it says. “But nobody ever says hello to him.”',
   'At the very top is a castle sitting on a cloud. Boom, boom, boom! Giant footsteps! “Fee-fi-fo-fum!” says a big voice. Quick, they hide inside a giant teacup.',
+  '{name} peeks over the edge. The spoon is as long as a boat! One crumb is as big as a whole loaf of bread. The boots come closer. Boom!',
   'In comes the Giant. But he doesn’t look scary. He looks sad. His golden harp sits silent, and his golden goose won’t lay a single egg. “Nobody sings anymore,” he sighs.',
   'Jack spots a pile of golden eggs and whispers, “Let’s grab one and run!” But {name} shakes a head. “No, Jack. They aren’t ours to take. That’s not fair.”',
   'So they climb out of the teacup and say, “Hello!” The Giant jumps. Then he blinks. “Nobody ever visits me,” he says. “People only come to take my things.”',
+  'The Giant gives them tea in a thimble. He is so nervous that he spills it. He shares a cookie as big as a wheel!',
   '{name} looks closely at the harp and spots a broken string. Lumi fetches a silver thread from the starstalk, and together they tie it on. Ting! The harp begins to sing again.',
+  'The Giant sings along. LA LA LAAA! The teacups hop on the shelf. He is very loud and not in tune at all. “You sound just like my cow!” says Jack.',
   'The golden goose honks happily and lays an egg, and the Giant laughs a big, booming laugh. “You could have taken my treasures, but you didn’t. You are honest friends!”',
+  '“I nearly took an egg,” says Jack. “I’m sorry.” The Giant looks at him for a long time. Then he gives Jack a golden egg. “This one is a present.”',
+  '“Come and visit!” says {name}. The Giant looks down. “What if everyone runs away?” “We’ll go first and tell them you’re nice.”',
   'After that, the Giant climbs carefully down the starstalk to visit the village. He picks the highest apples, carries everyone’s shopping, and gives the best piggyback rides ever.',
+  'Jack swaps the golden egg to get Milky White back. The Giant carries her home on his shoulder. Now the Giant sings and she moos!',
   'Jack’s mum makes an enormous pot of soup, and they all share it in the garden while the golden harp sings a soft lullaby. Goodnight, Jack. Goodnight, Giant!',
 ];
 
 /** Ages 6-7 challenging and ages 8-9 harder. */
 const step5: PageTexts = [
   'Jack lives in a tiny cottage with his mum and an old cow called Milky White, who doesn’t give milk anymore, not even a drop. {name} and Lumi the fox live right next door.',
+  'There’s only one onion left in the cupboard, but there is always a song in Jack’s house. Milky White moos along at the end of every line, very loudly. She is never in tune.',
   'One day, Jack goes to market and swaps the cow for five shiny magic beans from a funny old man with a twinkle in his eye. “Beans?” sighs Mum. “Only beans?” And she tosses them out of the window.',
   'In the night, the beans grow into a starstalk. It twists and curls and grows up, up, up, past the clouds and the moon, all the way to the stars!',
   'Up and up go Jack, {name} and Lumi, leaf by leaf. The houses below look as tiny as breadcrumbs, and the fluffy clouds tickle their noses as they pass.',
+  'Halfway up, they rest on a big curly leaf. A star snail slides by with a lantern on its shell. “The Giant is very loud,” it says. “But I don’t think anybody has ever said hello to him.”',
   'At the very top is a castle sitting on a cloud. Boom, boom, boom! Giant footsteps shake the floor! “Fee-fi-fo-fum!” says a big voice. Quick, they hide inside a giant teacup.',
+  '{name} peeks over the rim. There’s a spoon as long as a rowboat, and a crumb as big as a loaf of bread. But there is only one plate and only one chair. Boom, boom! The boots come closer.',
   'In comes the Giant. But he doesn’t look scary. He looks sad. His golden harp sits silent, and his golden goose won’t lay a single egg. “Nobody sings in this castle anymore,” he sighs.',
   'Jack spots a pile of golden eggs and whispers, “Let’s grab one and run! We’d be rich!” But {name} shakes a head. “No, Jack. They aren’t ours to take. That’s not fair.”',
   'So they climb out of the teacup and say, “Hello!” The Giant jumps in surprise. Then he blinks. “Nobody ever visits me,” he says slowly. “People only come to take my things.”',
+  'The Giant has never had guests before. He pours their tea into a thimble, and his big hands shake. He shares his last cookie, which is as big as a cartwheel. “It tastes better with company,” he says.',
   '{name} looks closely at the harp and spots one broken string. Lumi fetches a silver thread from the starstalk, and together they tie it on, nice and tight. Ting! The harp begins to sing again.',
+  'The Giant hums. Then he sings. LA LA LAAA! The teacups hop along the shelf. He isn’t in tune at all. “You sound just like my old cow,” says Jack. “It’s the best sound I know.”',
   'The golden goose honks happily and lays an egg, and the Giant laughs a big, booming laugh. “You could have taken my treasures, but you didn’t. You are honest friends, and that’s worth more than gold!”',
+  'Jack could keep quiet, but he doesn’t. “I nearly took one of your eggs,” he says. “I’m sorry.” The Giant bends down close. “You told me, and you didn’t have to. This one is a present.”',
+  '“Come and visit us,” says {name}. The Giant puts one toe over the edge of the cloud and takes it back. “What if they run away?” “We’ll go first,” says {name}, “and tell them who you are.”',
   'After that, the Giant climbs carefully down the starstalk to visit the village. He picks the highest apples, carries everyone’s shopping, and gives the best piggyback rides in the world.',
+  'Jack takes his golden egg to market and swaps it to get Milky White back. The Giant carries her home on one shoulder. He sings, and she moos. It’s the worst duet in the world.',
   'Jack’s mum makes an enormous pot of soup, and they all share it in the garden while the golden harp sings a soft lullaby. The Giant needs a very big spoon. Goodnight, Jack. Goodnight, Giant!',
 ];
 
 /** Ages 8-9 at the most challenging level. */
 const step6: PageTexts = [
   'Jack lives in a tiny cottage with his mum and an old cow called Milky White, who doesn’t give milk anymore, not even a drop. {name} and Lumi the fox live right next door, over the crooked fence.',
+  'There’s only one onion left in the cupboard, but there is always a song in Jack’s house. Milky White moos along at the end of every line, very loudly, with her eyes closed, like an opera star. She is never in tune.',
   'One day, Jack goes to market and swaps the cow for five shiny magic beans from a funny old man with a twinkle in his eye. “Beans?” sighs Mum. “Only beans?” And she tosses them out of the window into the garden.',
   'In the night, the beans grow into a starstalk. It twists and curls and grows up, up, up, past the clouds and the moon and the sleepy satellites, all the way to the stars!',
   'Up and up go Jack, {name} and Lumi, leaf by leaf. The houses below look as tiny as breadcrumbs, and the fluffy clouds tickle their noses as they climb past.',
+  'Halfway up, they rest on a big curly leaf. A star snail slides by with a lantern on its shell. “The Giant is very loud,” it says. “Everybody says so. But I don’t think anybody has ever said hello to him.”',
   'At the very top is a castle sitting on a cloud. Boom, boom, boom! Giant footsteps shake the floor! “Fee-fi-fo-fum!” rumbles a big voice. Quick, they hide inside a giant teacup.',
+  '{name} peeks over the rim. There’s a spoon as long as a rowboat, and a crumb as big as a loaf of bread. But there is only one plate and only one chair, at a very big table. Boom, boom! The boots come closer.',
   'In comes the Giant. But he doesn’t look scary. He looks sad. His golden harp sits silent, and his golden goose won’t lay a single egg. “Nobody sings in this castle anymore,” he sighs, slumping into his chair.',
   'Jack spots a pile of golden eggs and whispers, “Let’s grab one and run! We’d be rich!” But {name} shakes a head. “No, Jack. They aren’t ours to take. How would you feel if someone took yours?”',
   'So they climb out of the teacup and say, “Hello!” The Giant jumps in surprise. Then he blinks. “Nobody ever visits me,” he says slowly. “People only climb up here to take my things.”',
+  'The Giant has never had guests before. He pours their tea into a thimble, and his big hands shake. He shares his last cookie, which is as big as a cartwheel. “It tastes better with company,” he says, sounding surprised.',
   '{name} looks closely at the harp and spots one snapped string. Lumi fetches a silver thread from the starstalk, and together they tie it on, nice and tight. Ting! The harp begins to sing again.',
+  'The Giant hums. Then he sings. LA LA LAAA! The teacups hop along the shelf, and dust falls like snow. He isn’t in tune at all. “You sound just like my old cow,” says Jack. “It’s the best sound I know.”',
   'The golden goose honks happily and lays an egg, and the Giant laughs a big, booming laugh. “You could have taken my treasures, but you didn’t. You are honest friends, and that’s worth more than all the gold in the sky!”',
+  'Jack could keep quiet, but he doesn’t. “I nearly took one of your eggs,” he says. “I’m sorry.” The Giant bends down close. “You told me, and you didn’t have to,” he says. “That was brave. This one is a present.”',
+  '“Come and visit us,” says {name}. The Giant puts one toe over the edge of the cloud and takes it back. “What if they run away?” “We’ll go first,” says {name}, “and tell them who you are.” The Giant thinks, and nods.',
   'After that, the Giant climbs very carefully down the starstalk to visit the village. He picks the highest apples, carries everyone’s shopping, and gives the best piggyback rides in the whole world.',
+  'Jack takes his golden egg to market and swaps it to get Milky White back. The Giant carries her home on one shoulder. He sings, and she moos. It’s the worst duet in the world, and the neighbors clap very politely.',
   'Jack’s mum makes an enormous pot of soup, and they all share it in the garden while the golden harp sings a soft lullaby. The Giant needs a very, very big spoon. Goodnight, Jack. Goodnight, Giant!',
 ];
 
@@ -112,16 +160,24 @@ export default {
     'Bright painterly storybook art with a gentle galaxy glow: a tiny cottage and village below, a twisting green starstalk with leaves like stairs climbing past clouds and moon to the stars, a castle on a cloud, golden harp and golden goose, rounded friendly shapes and a warm, playful mood. Lumi is a small orange fox with a softly glowing tail. The Giant is huge, round-faced and bearded with a soft, sad-then-happy face, never scary.',
   scenes: [
     'A tiny cottage; Jack, his mum and old cow Milky White; the child and Lumi waving over the fence.',
+    'The cottage kitchen with an almost empty cupboard and one onion on the shelf; Jack singing at the open door while Milky White the cow moos along outside.',
     'Jack holding five shiny beans; Mum tossing them out of the window.',
     'A twisting starstalk growing up past the clouds and moon to the stars at night.',
     'Jack, the child and Lumi climbing the leaves; the village tiny below.',
+    'The climbers resting on a broad curled leaf like a hammock among the first stars; a small snail with a tiny lantern on its shell talking to the child.',
     'A castle on a cloud; giant boots; the friends hiding in a huge teacup.',
+    'View from inside the giant teacup: Jack, the child and Lumi peeping over the rim at a table where a spoon is as long as a rowboat and one bread crumb is as big as a loaf.',
     'The sad Giant in his chair beside a silent golden harp and a golden goose.',
     'Jack eyeing a pile of golden eggs; the child shaking a head.',
     'The friends climbing out of the teacup to say hello; the Giant surprised.',
+    'The huge Giant kneeling at the table to pour tea into a thimble for Jack, the child and Lumi, who sit on a matchbox; a cookie as big as a cartwheel between them.',
     'The child and Lumi tying a silver thread onto the harp; music notes floating up.',
+    'The golden harp singing with music notes in the air; the Giant singing with his mouth wide open, teacups hopping along the shelf, the child and Lumi with paws and hands over their ears, laughing.',
     'The goose laying an egg; the Giant laughing.',
+    'Jack standing small on the table, looking up and confessing to the Giant, who holds out one golden egg on his enormous palm; the child beside Jack.',
+    'The Giant sitting at the edge of the cloud, dangling one enormous boot over the top of the starstalk and looking nervously down; the child and Jack each holding one of his fingers.',
     'The Giant visiting the village, picking apples and giving piggyback rides.',
+    'Milky White the cow back in the garden with a ribbon of flowers around her neck, mooing with her eyes closed beside the singing Giant; Jack hugging her.',
     'Everyone sharing a huge pot of soup in the garden; the harp singing; the child yawning.',
   ],
   text: {
@@ -132,7 +188,7 @@ export default {
   },
   choices: [
     {
-      afterPage: 3,
+      afterPage: 4,
       ask: 'How should {name} start climbing the starstalk: hop up like a frog, or swing up like a monkey?',
       options: [
         {
@@ -148,7 +204,7 @@ export default {
       ],
     },
     {
-      afterPage: 6,
+      afterPage: 9,
       ask: 'How could {name} cheer up the sad Giant: hum him a happy tune, or make a funny face from the teacup?',
       options: [
         {

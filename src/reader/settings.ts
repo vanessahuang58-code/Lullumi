@@ -1,5 +1,6 @@
 import { Endpoint, Entity } from '@data-client/endpoint';
 
+import { passLevels, type PassLevel } from '@/reading/match';
 import { gradeForVersion, stretchAvailable } from '@/stories/starter/reading';
 import {
   ageGroups,
@@ -16,7 +17,20 @@ const defaultGrade: SchoolGrade = 'K';
 /** The longest name a child can type. */
 export const nameMaxLength = 24;
 
-/** Who the hero is and how the words read: set once, used by every book. */
+/** How often a page waits for the child to read it aloud before the next one opens. */
+export const readAloudOften = ['off', 'some', 'every'] as const;
+export type ReadAloudOften = (typeof readAloudOften)[number];
+
+/** Whether a page (counted from 0) waits to be read aloud: "Sometimes" is every third page. */
+export function pageWaits(often: ReadAloudOften, page: number): boolean {
+  return often === 'every' || (often === 'some' && page % 3 === 1);
+}
+
+/** What the child reads aloud at a read-aloud turn: the page's trickiest word, or the whole page. */
+export const readAloudWhat = ['word', 'page'] as const;
+export type ReadAloudWhat = (typeof readAloudWhat)[number];
+
+/** Who the hero is, how the words read, and the grown-up's reading help: set once, used by every book. */
 export class ReaderSettings extends Entity {
   readonly id = 'reader';
   /** The child's name, which the story uses wherever it says `{name}`. */
@@ -25,6 +39,15 @@ export class ReaderSettings extends Entity {
   readonly grade: SchoolGrade = defaultGrade;
   /** Easier or harder words than the child's grade, or just right. */
   readonly words: WordStretch = 'right';
+  /** A tap on a word says it, sounds it out and tells what it means. */
+  readonly wordHelp: boolean = true;
+  /** A soft dotted line under words that may be new. */
+  readonly markNewWords: boolean = true;
+  readonly readAloud: ReadAloudOften = 'off';
+  readonly readAloudWhat: ReadAloudWhat = 'page';
+  readonly passLevel: PassLevel = 'try';
+  /** Read-aloud turns in bedtime books too; off keeps Night mode calm. */
+  readonly readAloudAtBedtime: boolean = false;
 
   static override key = 'ReaderSettings';
 
@@ -46,6 +69,14 @@ export class ReaderSettings extends Entity {
         typeof input.name === 'string' ? removeBlocked(input.name, { name: true }).text.trim() : '',
       ...(grade && { grade }),
       ...(keepWords && { words }),
+      ...(typeof input.wordHelp === 'boolean' && { wordHelp: input.wordHelp }),
+      ...(typeof input.markNewWords === 'boolean' && { markNewWords: input.markNewWords }),
+      ...(readAloudOften.includes(input.readAloud!) && { readAloud: input.readAloud }),
+      ...(readAloudWhat.includes(input.readAloudWhat!) && { readAloudWhat: input.readAloudWhat }),
+      ...(passLevels.includes(input.passLevel!) && { passLevel: input.passLevel }),
+      ...(typeof input.readAloudAtBedtime === 'boolean' && {
+        readAloudAtBedtime: input.readAloudAtBedtime,
+      }),
     };
   }
 }
@@ -66,17 +97,33 @@ function gradeSavedBefore({ age, level }: SavedBefore): SchoolGrade | undefined 
   });
 }
 
-export type ReaderSettingsValues = Pick<ReaderSettings, 'name' | 'grade' | 'words'>;
+export type ReaderSettingsValues = Pick<
+  ReaderSettings,
+  | 'name'
+  | 'grade'
+  | 'words'
+  | 'wordHelp'
+  | 'markNewWords'
+  | 'readAloud'
+  | 'readAloudWhat'
+  | 'passLevel'
+  | 'readAloudAtBedtime'
+>;
+
+/** The child's part of the settings, which setup asks for. */
+export type ChildSettings = Pick<ReaderSettings, 'name' | 'grade' | 'words'>;
 
 const settingsName = 'reader-settings';
 
 export const getReaderSettings = new Endpoint(
-  async () => ({ id: 'reader', ...loadSaved<ReaderSettingsValues>(settingsName) }),
+  async () => ({ id: 'reader' as const, ...loadSaved<ReaderSettingsValues>(settingsName) }),
   { schema: ReaderSettings, name: 'getReaderSettings' },
 );
 
+/** Saves the settings given and keeps the rest, so setup and each page change only their own. */
 export const saveReaderSettings = new Endpoint(
-  async (values: ReaderSettingsValues) => {
+  async (changes: Partial<ReaderSettingsValues>) => {
+    const values = { ...loadSaved<Partial<ReaderSettingsValues>>(settingsName), ...changes };
     save(settingsName, values);
     return { id: 'reader', ...values };
   },

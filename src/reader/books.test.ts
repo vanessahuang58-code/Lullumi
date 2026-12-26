@@ -2,16 +2,22 @@ import { describe, expect, it, jest } from '@jest/globals';
 
 import { startingLook } from '@/avatar/look';
 import { kidLayers, kids } from '@/avatar/options';
+import { choiceArt } from '@/stories/choiceArt';
 import { coverArt } from '@/stories/coverArt';
 import { starterStories } from '@/stories/starter';
 
-import { BookLoadError, clockFaces, loadBook, type Picture } from './books';
+import { madePictures } from '@/storyMaker/madePictures';
+
+import { BookLoadError, clockFaces, loadBook, lowPictures, type Picture } from './books';
 import { paintedPages } from './paintedPages';
 import { pageSide, scenes, starringPages } from './starring';
 import { stickerParts } from './stickers';
 
 jest.mock('@/stories/library');
+jest.mock('./moving');
+jest.mock('@/stories/choiceArt');
 const { mockLoad } = jest.requireMock<{ mockLoad: { fails: number } }>('@/stories/library');
+const { mockMoving } = jest.requireMock<{ mockMoving: { fails: number } }>('./moving');
 
 describe('clockFaces', () => {
   it('marks only pictures a book shows, with the face inside the picture', () => {
@@ -24,6 +30,14 @@ describe('clockFaces', () => {
       expect(face.y + face.radius).toBeLessThanOrEqual(1);
     }
   });
+});
+
+it('takes a lower slice only of pictures a book shows', () => {
+  const pictures = new Set<Picture>([
+    ...[...paintedPages.values()].flat(),
+    ...Object.values(madePictures),
+  ]);
+  for (const picture of lowPictures) expect(pictures.has(picture)).toBe(true);
 });
 
 describe('loadBook', () => {
@@ -61,11 +75,33 @@ describe('loadBook', () => {
     }
   });
 
+  it('loads each answer picture with its book', async () => {
+    const book = await loadBook('whale-with-the-hiccups');
+    expect(book?.answers).toHaveLength(book?.story.choices?.length ?? -1);
+  });
+
+  it('still opens a book whose answer pictures could not download', async () => {
+    const answers = jest
+      .spyOn(choiceArt, 'whale-with-the-hiccups')
+      .mockRejectedValueOnce(new Error('offline'));
+    const book = await loadBook('whale-with-the-hiccups');
+    expect(answers).toHaveBeenCalled();
+    expect(book?.story.id).toBe('whale-with-the-hiccups');
+    expect(book?.answers).toBeUndefined();
+  });
+
   it('says which book could not download, and why', async () => {
     mockLoad.fails = 1;
     const failed = loadBook('night-bakery');
     await expect(failed).rejects.toBeInstanceOf(BookLoadError);
     await expect(failed).rejects.toMatchObject({ book: 'night-bakery', cause: expect.any(Error) });
+  });
+
+  it('opens a book with still pictures when only its movement could not download', async () => {
+    mockMoving.fails = 1;
+    const book = await loadBook('whale-with-the-hiccups');
+    expect(book?.pictures).toBe(paintedPages.get('whale-with-the-hiccups'));
+    expect(book?.moving).toBeUndefined();
   });
 
   it('finds no book for an id that is not on the shelf', async () => {

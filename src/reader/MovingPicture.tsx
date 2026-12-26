@@ -1,13 +1,16 @@
 import { Pressable, usePagerIsActive, useReducedMotion } from '@reactive/silk-native';
-import { Image } from 'expo-image';
+import { Image } from '@/ui/Image';
 import { useEffect, useRef, useState } from 'react';
 import { StyleSheet, View, type GestureResponderEvent } from 'react-native';
 import Animated, { css } from 'react-native-reanimated';
 
 import { brand } from '@/theme/palette';
 
-import { clockFaces, type ClockFace, type Picture } from './books';
+import { clockFaces, lowPictures, type ClockFace, type Picture } from './books';
 import { HeroInPicture } from './HeroInPicture';
+import { MovingDetailsLayer } from './moving/MovingDetailsLayer';
+import { PictureCrop } from './moving/PictureCrop';
+import type { MovingDetails } from './moving/types';
 import { scenes } from './starring';
 
 /**
@@ -49,6 +52,21 @@ const tick = css.keyframes({
   '100%': { transform: [{ rotate: '-2deg' }] },
 });
 
+/** A happy wiggle when a child taps the picture in Day mode. */
+const wiggleFrames = {
+  '0%': { transform: [{ rotate: '0deg' }, { scale: 1 }] },
+  '20%': { transform: [{ rotate: '-3deg' }, { scale: 1.03 }] },
+  '45%': { transform: [{ rotate: '3deg' }, { scale: 1.04 }] },
+  '70%': { transform: [{ rotate: '-1.5deg' }, { scale: 1.02 }] },
+  '100%': { transform: [{ rotate: '0deg' }, { scale: 1 }] },
+} as const;
+
+/**
+ * Two copies of the wiggle, used in turn: a new animation name starts the
+ * wiggle over on each tap without rebuilding the picture.
+ */
+const wiggles = [css.keyframes(wiggleFrames), css.keyframes(wiggleFrames)] as const;
+
 /** Directions the sparkles of a tap fly out in, as unit steps. */
 const burstDirections = [0, 60, 120, 180, 240, 300].map((degrees) => {
   const radians = (degrees * Math.PI) / 180;
@@ -87,18 +105,29 @@ const sparkles = [
 
 /**
  * A book's painting, gently alive: it drifts and sways slowly, a few sparkles
- * twinkle over it, now and then a star drifts down and painted clocks tick.
- * A tap sends out a little puff of sparkles. Night mode moves slower still.
+ * twinkle over it, now and then a star drifts down, painted clocks tick, fire
+ * flickers, water runs, vapor drifts and shiny things catch the light. A tap
+ * sends out a little puff of sparkles, and in Day mode the picture wiggles
+ * too. Night mode moves slower still.
  * Nothing moves when the device asks for reduced motion.
  */
 export function MovingPicture({
   picture,
+  details,
   label,
   night,
+  playful = false,
+  wide = false,
 }: {
   readonly picture: Picture;
+  /** What moves in the painting itself, if anything does. */
+  readonly details: MovingDetails | undefined;
   readonly label: string;
   readonly night: boolean;
+  /** A tap makes the whole picture wiggle. */
+  readonly playful?: boolean;
+  /** Show a wide slice of the painting instead of all of it. */
+  readonly wide?: boolean;
 }) {
   // Pages out of sight in a pager stay still, so only the shown picture animates.
   const reduced = useReducedMotion();
@@ -108,6 +137,8 @@ export function MovingPicture({
   const clock = clockFaces.get(picture);
   const scene = scenes.get(picture);
   const [bursts, setBursts] = useState<readonly Burst[]>([]);
+  /** Taps that wiggled the picture so far. */
+  const [wiggled, setWiggled] = useState(0);
   const nextBurst = useRef(0);
   const timers = useRef(new Set<ReturnType<typeof setTimeout>>());
   // Timers that would clear a puff stop with the picture.
@@ -126,6 +157,7 @@ export function MovingPicture({
     const x = tap.locationX ?? tap.offsetX ?? 0;
     const y = tap.locationY ?? tap.offsetY ?? 0;
     setBursts((current) => [...current.slice(1 - maxBursts), { id, x, y }]);
+    if (playful) setWiggled((count) => count + 1);
     const timer = setTimeout(() => {
       timers.current.delete(timer);
       setBursts((current) => current.filter((burst) => burst.id !== id));
@@ -134,10 +166,20 @@ export function MovingPicture({
   };
   return (
     // The frame carries the label: the painting inside it moves past its edges.
-    <View style={styles.frame} accessibilityLabel={label} accessibilityRole="image">
+    <Animated.View
+      style={[
+        styles.frame,
+        wide && styles.wide,
+        playful && !still && wiggled > 0 && motion.wiggle,
+        playful && !still && wiggled > 0 && { animationName: wiggles[wiggled % 2] },
+      ]}
+      accessibilityLabel={label}
+      accessibilityRole="image"
+    >
       <Animated.View
         style={[
-          StyleSheet.absoluteFill,
+          wide ? styles.whole : StyleSheet.absoluteFill,
+          wide && lowPictures.has(picture) && styles.low,
           !still && motion.drift,
           !still && { animationDuration: `${20 * pace}s` },
         ]}
@@ -150,6 +192,9 @@ export function MovingPicture({
         />
         {clock === undefined ? null : (
           <TickingClock picture={picture} face={clock} still={still} pace={pace} />
+        )}
+        {details === undefined || still ? null : (
+          <MovingDetailsLayer details={details} pace={pace} />
         )}
         {scene === undefined ? null : <HeroInPicture scene={scene} />}
       </Animated.View>
@@ -214,7 +259,7 @@ export function MovingPicture({
               ))}
             </View>
           ))}
-    </View>
+    </Animated.View>
   );
 }
 
@@ -256,17 +301,10 @@ function TickingClock({
         !still && { animationDuration: `${2 * pace}s` },
       ]}
     >
-      <Image
-        source={picture}
-        style={{
-          position: 'absolute',
-          width: `${100 / size}%`,
-          height: `${100 / size}%`,
-          left: `${(-(face.x - face.radius) / size) * 100}%`,
-          top: `${(-(face.y - face.radius) / size) * 100}%`,
-        }}
-        contentFit="cover"
-        accessible={false}
+      <PictureCrop
+        picture={picture}
+        size={[1, 1]}
+        crop={[face.x - face.radius, face.y - face.radius, size, size]}
       />
     </Animated.View>
   );
@@ -274,6 +312,10 @@ function TickingClock({
 
 const styles = StyleSheet.create({
   frame: { width: '100%', aspectRatio: 1, borderRadius: 28, overflow: 'hidden' },
+  wide: { aspectRatio: 16 / 10 },
+  // The whole square painting behind the wide frame, set to show above its middle, where faces are.
+  whole: { position: 'absolute', left: 0, right: 0, top: '-8%', aspectRatio: 1 },
+  low: { top: '-40%' },
   sparkle: {
     position: 'absolute',
     width: 10,
@@ -306,6 +348,10 @@ const styles = StyleSheet.create({
 });
 
 const motion = css.create({
+  wiggle: {
+    animationDuration: '700ms',
+    animationTimingFunction: 'ease-in-out',
+  },
   drift: {
     animationName: drift,
     animationDuration: '20s',

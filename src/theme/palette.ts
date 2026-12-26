@@ -1,9 +1,9 @@
 /**
  * Lullumi's look: a storybook lit by a night-light.
  *
- * Light is a warm dawn meadow (cream paper, ink-indigo text, peach and honey
- * accents). Dark is the moonlit bedtime sky (deep indigo, moonlight-cream text,
- * the same honey glow). Both share the lullaby violet brand tone.
+ * Light is a warm dawn meadow (cream paper, ink-indigo text, peach accents).
+ * Dark is the moonlit bedtime sky (deep indigo, moonlight-cream text). Both
+ * share the lullaby violet brand tone and silver-white trim.
  */
 export const brand = {
   /** Lullaby violet: the brand seed every accent scale is generated from. */
@@ -20,6 +20,47 @@ export const brand = {
   moonlight: '#fff6e3',
   /** The soft halo around a twinkling sparkle. */
   starGlow: 'rgba(255, 230, 170, 0.8)',
+  /** Silver and white: the trim. Gold is only for the moon, the sun and the stars. */
+  silver: 'linear-gradient(160deg, #ffffff, #e6eaf8 55%, #bfc9e8)',
+  silverEdge: 'rgba(255, 255, 255, 0.85)',
+  /** The soft white light round a title or a button, and as dim as bedtime needs. */
+  silverGlow: 'rgba(255, 255, 255, 0.7)',
+  silverGlowDim: 'rgba(214, 220, 250, 0.28)',
+  /** The bright rim of the side menu and its handle. */
+  glassEdge: 'rgba(255, 246, 227, 0.4)',
+  /** The line of light round a pane, from corner to corner, and the soft light it gives off. */
+  lightLine: 'linear-gradient(135deg, #ffffff, #b8c6ee 25%, #ffffff 50%, #c4b8f2 75%, #ffffff)',
+  lightLineGlow: 'rgba(130, 120, 255, 0.7)',
+  /** The one thing to press first. */
+  spark: 'linear-gradient(100deg, #3a6fe0, #7a4be0 60%, #a945cf)',
+  /** The two times of day, on their tiles. */
+  dusk: 'linear-gradient(160deg, #2b2a86, #5a44c0 60%, #8a60d6)',
+  duskText: '#ece8ff',
+  morning: 'linear-gradient(160deg, #8fd6ff, #cfe4ff 45%, #ffd3e4)',
+  morningText: '#2b2350',
+  /** The front page's bands: a veil over the sky, evening violet, paper and morning blue. */
+  bandSky: 'rgba(27, 23, 72, 0.72)',
+  bandViolet: '#3b2a86',
+  bandCream: '#fff4dc',
+  bandDay: '#8fc7f7',
+  /** The wide violet light round titles, buttons and the side menu. */
+  violetGlow: 'rgba(108, 92, 231, 0.45)',
+  /** The shade a glass pane casts on the sky. */
+  nightShadow: 'rgba(27, 23, 72, 0.4)',
+} as const;
+
+/**
+ * The painted "Storybook Galaxy" night sky, for art drawn in code (the story
+ * choice cards): deep blues and violets with a gold moon.
+ */
+export const galaxy = {
+  navy: '#0b0e36',
+  indigo: '#20235d',
+  violet: '#5a4b91',
+  plum: '#734ca2',
+  periwinkle: '#536fb4',
+  gold: '#ecb37d',
+  moonCream: '#f6d19d',
 } as const;
 
 /** Surfaces and text per scheme; tones come from the brand seed. */
@@ -40,6 +81,26 @@ export const schemeSurfaces = {
     textSecondary: '#bdb5dc',
     borderSubtle: '#322d68',
   },
+} as const;
+
+/** Day and Night mode's own colors: the claw machine, stickers, lights-off and the warm filter. */
+export const modeColors = {
+  /** The claw machine's capsules, one per slot. */
+  capsules: [brand.honey, '#8f7cf0', '#ff9db5', '#5fc3e4', '#9ee39b'],
+  /** The rail the claw runs along. */
+  clawRail: '#3b3480',
+  /** The claw's string. */
+  clawString: '#c9c0ea',
+  /** An empty place in the sticker book. */
+  stickerSlot: '#c9b48f',
+  /** Lights-off listening: the darkest sky. */
+  lightsOff: '#04051a',
+  /** The sleepy moon in the dark. */
+  moon: '#e0b787',
+  /** The moon's faint glow. */
+  moonGlow: 'rgba(236, 179, 125, 0.25)',
+  /** The extra-warm night light: multiplying by this peach cuts blue to about half. */
+  warmFilter: '#ffc78a',
 } as const;
 
 /**
@@ -84,4 +145,32 @@ export const storybook = {
   tilePicked: '#9A92EA',
   gold: '#FFD675',
   goldGlow: 'rgba(255, 205, 110, 0.6)',
+} as const;
+
+/** Body text: Nunito, rounded and easy for early readers. */
+export const sans = 'Nunito, ui-rounded, system-ui, sans-serif';
+/**
+ * Display: Macondo Swash Caps, rustic fairy-tale letters with a flourish on the
+ * capitals (fills Silk's `serif` slot). It comes in one weight; on the web Fredoka
+ * covers the few letters it lacks (Hawaiian names); phones use their own for those.
+ */
+export const display = '"Macondo Swash Caps", Fredoka, ui-rounded, system-ui, sans-serif';
+/** Round and bouncy, for the few words children look for first: the times of day and the main buttons. */
+export const playful = 'Fredoka, ui-rounded, system-ui, sans-serif';
+
+/** A word or letter a child is learning to read: plain shapes, never the display font's flourishes. */
+export const wordToRead = { fontFamily: sans, fontWeight: 700 } as const;
+
+/** A printed book's paper and ink, the same in light and dark: printers print on white. */
+export const paper = {
+  sheet: '#ffffff',
+  ink: schemeSurfaces.light.textPrimary,
+  softInk: schemeSurfaces.light.textSecondary,
+  faintInk: '#8a84a6',
+  line: '#b9b3d6',
+  /** A coloring page's outlines: pure black, the strongest line for a child to color up to. */
+  outline: '#000000',
+  /** The dashed frame a child draws in. */
+  frame: '#9a94b8',
+  shadow: 'rgba(20, 16, 48, 0.25)',
 } as const;

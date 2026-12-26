@@ -58,8 +58,8 @@ export const tourSteps: readonly TourStep[] = [
     title: 'Feelings and the world',
     say: 'Some books are about feelings and friends, and some visit parties all around the world.',
     grownUps:
-      'Friends and feelings, learn and discover, celebrations around the world, holidays and little mysteries.',
-    shelves: ['feelings', 'learn', 'cultures', 'seasons', 'mysteries'],
+      'Friends and feelings, learn and discover, true stories of great writers, celebrations around the world, holidays and little mysteries.',
+    shelves: ['feelings', 'learn', 'cultures', 'trueWriters', 'seasons', 'mysteries'],
   },
   {
     title: 'Fables',
@@ -81,7 +81,7 @@ export const tourSteps: readonly TourStep[] = [
     title: 'Open a book',
     say: 'Tap any cover to open a book. You’re the hero inside! Ready, {name}?',
     grownUps:
-      'Books read aloud and let the child choose what happens. Your child’s name and character appear in every story.',
+      'Books read aloud and let the child choose what happens. Your child’s name goes in every story, and their character stars in the ones you make.',
     shelves: [],
   },
 ];

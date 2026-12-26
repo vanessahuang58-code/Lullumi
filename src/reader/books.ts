@@ -1,9 +1,15 @@
 import { Endpoint } from '@data-client/endpoint';
 
+import type { Language } from '@/language/language';
+import { choiceArt } from '@/stories/choiceArt';
 import { coverArt } from '@/stories/coverArt';
 import { library } from '@/stories/library';
 import type { StarterStory } from '@/stories/starter/types';
+import { inLanguage, translationOf } from '@/stories/translations';
+import { madePictures } from '@/storyMaker/madePictures';
 
+import { movingBooks } from './moving';
+import type { MovingPages } from './moving/types';
 import { paintedPages } from './paintedPages';
 import { starringPages, starringViews, type StarringViews } from './starring';
 
@@ -15,12 +21,18 @@ export interface Book {
   readonly story: StarterStory;
   /** One picture per page, in page order; the first is the cover. */
   readonly pictures: readonly Picture[];
+  /** What moves by itself in its painted pages, if anything does. */
+  readonly moving?: MovingPages;
   /**
    * How the child's character shows around the pages: as painted in the builder
    * in a story the child made, or drawn the book's way in a book that stars
    * them. A book in any other style leaves the character out.
    */
   readonly hero?: 'painted' | StarringViews | undefined;
+  /** A picture of each answer at its choice moments, one list per moment; none for a made story. */
+  readonly answers?: readonly (readonly Picture[])[] | undefined;
+  /** The language its words are in; English when the book isn't translated. */
+  readonly language?: Language | undefined;
 }
 
 /** A round clock face painted in a (square) picture, as fractions of its side. */
@@ -30,8 +42,24 @@ export interface ClockFace {
   readonly radius: number;
 }
 
+/** A painted book's page, by page number. */
+const paintedPage = (id: string, page: number) => paintedPages.get(id)![page - 1]!;
+
 /** A page of The Night the Stars Fell Down, by page number. */
-const starsPage = (page: number) => paintedPages.get('night-the-stars-fell-down')![page - 1]!;
+const starsPage = (page: number) => paintedPage('night-the-stars-fell-down', page);
+
+/** Pictures whose child stands low, so a wide slice of one is taken lower down. */
+export const lowPictures: ReadonlySet<Picture> = new Set([
+  starsPage(2),
+  paintedPage('moon-who-lost-her-slippers', 2),
+  paintedPage('library-of-lost-yawns', 6),
+  paintedPage('hush-goes-the-wheat', 6),
+  paintedPage('secret-tunnel-under-the-garden', 5),
+  paintedPage('thank-you-echo', 3),
+  paintedPage('thank-you-echo', 6),
+  paintedPage('cloud-that-followed-lumi', 4),
+  ...Object.values(madePictures),
+]);
 
 /** Clock faces that gently tick, keyed by the picture they sit in. */
 export const clockFaces: ReadonlyMap<Picture, ClockFace> = new Map([
@@ -53,10 +81,11 @@ export function drawnCover(id: string): number {
 
 const libraryById = new Map(library.map((entry) => [entry.id, entry]));
 
-/** A book's words didn't download, most often because the connection dropped. */
+/** A book didn't download, most often because the connection dropped. */
 export class BookLoadError extends Error {
   constructor(
     readonly book: string,
+    readonly language: Language,
     options: ErrorOptions,
   ) {
     super(`Couldn't load the book ${book}`, options);
@@ -64,29 +93,47 @@ export class BookLoadError extends Error {
 }
 
 /**
- * Loads a book's words when it is opened, so the shelf downloads none of them.
- * A story read before its pages are painted shows its drawn cover on every
- * page, which drifts and twinkles like a painting. `null` for an unknown id.
+ * Loads a book's words, and what moves in its pictures, when it is opened, so the
+ * shelf downloads neither: in `language` when the book is translated into it and in
+ * English otherwise. A story read before its pages are painted shows its drawn cover
+ * on every page, which drifts and twinkles like a painting. `null` for an unknown id.
  */
-export async function loadBook(id: string): Promise<Book | null> {
+export async function loadBook(id: string, language: Language = 'en'): Promise<Book | null> {
   const entry = libraryById.get(id);
   if (!entry) return null;
-  const story = await entry.load().then(
-    (file) => file.default,
-    (cause: unknown) => {
-      throw new BookLoadError(id, { cause });
-    },
-  );
+  const translation = translationOf(id, language);
+  const [story, moving, answers] = await Promise.all([
+    Promise.all([entry.load(), translation?.()]).then(
+      ([english, words]) => (words ? inLanguage(english.default, words.default) : english.default),
+      (cause: unknown) => {
+        throw new BookLoadError(id, language, { cause });
+      },
+    ),
+    // Movement is a treat: a book whose words arrived still opens, with still pictures.
+    movingBooks
+      .get(id)?.()
+      .then(
+        (file) => file.default,
+        () => undefined,
+      ),
+    // The answer pictures are extra: without them the cards show each answer's emoji.
+    choiceArt[id]?.().then(
+      (file) => file.default,
+      () => undefined,
+    ),
+  ]);
+  const read = { story, answers, language: translation ? language : 'en' } as const;
+  // A book that stars the child keeps the pages made for them over any painted since.
   const starring = starringPages(id);
-  if (starring) return { story, pictures: starring, hero: starringViews(id) };
+  if (starring) return { ...read, pictures: starring, hero: starringViews(id) };
   const painted = paintedPages.get(id);
-  if (painted) return { story, pictures: painted };
+  if (painted) return { ...read, pictures: painted, moving };
   const cover = drawnCover(id);
-  return { story, pictures: story.scenes.map(() => cover) };
+  return { ...read, pictures: story.scenes.map(() => cover) };
 }
 
-/** One book, ready to read; a book's words never change while the app runs. */
-export const getBook = new Endpoint(({ book }: { book: string }) => loadBook(book), {
-  name: 'getBook',
-  dataExpiryLength: Infinity,
-});
+/** One book, ready to read in a language; a book's words never change while the app runs. */
+export const getBook = new Endpoint(
+  ({ book, language }: { book: string; language: Language }) => loadBook(book, language),
+  { name: 'getBook', dataExpiryLength: Infinity },
+);

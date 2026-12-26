@@ -1,6 +1,16 @@
 import { describe, expect, it } from '@jest/globals';
 
-import { FamilyProfile, ageOn, birthYears, likelyGrade } from './profile';
+import {
+  FamilyProfile,
+  ageOn,
+  agreedToPromise,
+  birthYears,
+  likelyGrade,
+  needsSetup,
+  withConsent,
+  type FamilyValues,
+} from './profile';
+import { promiseVersion } from './promise';
 
 describe('birthYears', () => {
   it('lists the years of children turning 2 to 9 this year, youngest first', () => {
@@ -55,6 +65,8 @@ describe('FamilyProfile.process', () => {
         birthMonth: 4,
         birthYear: 2021,
         goals: ['fun', 'bedtime'],
+        consentedAt: '2026-12-19T20:00:00.000Z',
+        consentVersion: '2026-12-19',
         done: true,
       }),
     ).toEqual({
@@ -62,6 +74,8 @@ describe('FamilyProfile.process', () => {
       birthMonth: 4,
       birthYear: 2021,
       goals: ['fun', 'bedtime'],
+      consentedAt: '2026-12-19T20:00:00.000Z',
+      consentVersion: '2026-12-19',
       done: true,
     });
   });
@@ -73,6 +87,67 @@ describe('FamilyProfile.process', () => {
         birthYear: 2021.5,
         goals: ['fun', 'nope'] as unknown as FamilyProfile['goals'],
       }),
-    ).toEqual({ id: 'family', birthMonth: 0, birthYear: 0, goals: ['fun'], done: false });
+    ).toEqual({
+      id: 'family',
+      birthMonth: 0,
+      birthYear: 0,
+      goals: ['fun'],
+      consentedAt: '',
+      consentVersion: '',
+      done: false,
+    });
+  });
+});
+
+describe('consent to the privacy promise', () => {
+  const family: FamilyValues = {
+    birthMonth: 4,
+    birthYear: 2021,
+    goals: ['fun'],
+    consentedAt: '',
+    consentVersion: '',
+  };
+  const first = new Date('2026-12-19T20:00:00.000Z');
+  const later = new Date('2026-12-20T09:00:00.000Z');
+
+  it('records when the grown-up agrees, and to which version', () => {
+    const agreed = withConsent(family, first);
+    expect(agreed.consentedAt).toBe(first.toISOString());
+    expect(agreed.consentVersion).toBe(promiseVersion);
+    expect(agreedToPromise(agreed)).toBe(true);
+  });
+
+  it('keeps the first time when the same version is agreed again', () => {
+    expect(withConsent(withConsent(family, first), later).consentedAt).toBe(first.toISOString());
+  });
+
+  it('asks again when the promise has a newer version', () => {
+    const old = { ...family, consentedAt: first.toISOString(), consentVersion: '2000-01-01' };
+    expect(agreedToPromise(old)).toBe(false);
+    expect(withConsent(old, later)).toMatchObject({
+      consentedAt: later.toISOString(),
+      consentVersion: promiseVersion,
+    });
+  });
+
+  it('sends families back to setup until they agree to this version', () => {
+    expect(needsSetup({ done: false, consentVersion: promiseVersion })).toBe(true);
+    expect(needsSetup({ done: true, consentVersion: '' })).toBe(true);
+    expect(needsSetup({ done: true, consentVersion: promiseVersion })).toBe(false);
+  });
+
+  it('drops a consent without a real time or version', () => {
+    expect(
+      FamilyProfile.process({ consentedAt: 'soon', consentVersion: promiseVersion }),
+    ).toMatchObject({ consentedAt: '', consentVersion: '' });
+    expect(
+      FamilyProfile.process({
+        consentedAt: '2026-12-19T20:00:00.000Z',
+        consentVersion: 3 as unknown as string,
+      }),
+    ).toMatchObject({ consentedAt: '', consentVersion: '' });
+    expect(
+      FamilyProfile.process({ consentedAt: '2026-12-19T20:00:00.000Z', consentVersion: '' }),
+    ).toMatchObject({ consentedAt: '', consentVersion: '' });
   });
 });

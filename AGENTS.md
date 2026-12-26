@@ -19,8 +19,7 @@ need a check on a device.
 ## Choices to keep
 
 - **Web**: a static export in Cloudflare storage. Every push to `main` publishes it
-  (`scripts/publish-site.mjs`) to `https://test.lullumi.app`, and to GitHub Pages under `/Lullumi`
-  until `https://lullumi.app` is on; every pull request gets a preview at
+  (`scripts/publish-site.mjs`) to `https://lullumi.app`; every pull request gets a preview at
   `https://preview.lullumi.app/pr-<N>/`. `EXPO_BASE_URL` holds the sub-path. There is no server:
   Cloudflare rewrites `/library` to `library.html`.
 - **Publishing** needs no key: `cloudflare/publish.js` takes files from this repository's GitHub
@@ -84,6 +83,5 @@ yarn export:web && yarn test:layout   # layout check
 - Tests sit beside the code and import `describe`, `it` and `expect` from `@jest/globals`. They run
   the web build in jsdom (`jest-expo/web`); render components with `@testing-library/react`.
 - The layout check opens the exported site in Chromium at phone and tablet sizes, light and dark:
-  each page fits the screen, and nothing is clipped or overlaps. What a swiped row, or a list that
-  scrolls in part of the screen, keeps out of sight isn't checked. With a Chromium other than
+  each page fits the screen, and nothing is clipped or overlaps. With a Chromium other than
   Playwright's own, set `PLAYWRIGHT_CHROMIUM_PATH`.

@@ -1,5 +1,5 @@
 import { Badge, Inline, Pressable, Stack, Text } from '@reactive/silk-native';
-import { Image } from 'expo-image';
+import { Image } from '@/ui/Image';
 import { Link, type Href } from 'expo-router';
 import { StyleSheet } from 'react-native';
 
@@ -24,7 +24,6 @@ export function StoryCard({
             source={story.cover}
             style={styles.cover}
             accessibilityLabel={`Cover of ${story.title}`}
-            accessibilityRole="image"
           />
           <Text role="label" numberOfLines={2}>
             {story.title}

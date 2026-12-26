@@ -1,13 +1,8 @@
-import { Image } from 'expo-image';
 import { View, type StyleProp, type ViewStyle } from 'react-native';
 
-import { TintedPart, type SheetPart } from './TintedPart';
+import { SheetPart, type SheetPartProps } from './SheetPart';
 
-/**
- * Shows one part of a sprite sheet: the sheet is laid at `from`'s negative,
- * inside a box that hides everything else. `tint` paints every visible pixel
- * one colour, keeping its see-through edges.
- */
+/** Shows one part of a sprite sheet in a box of its size, which hides everything else. */
 export function Crop({
   source,
   sheet,
@@ -17,10 +12,9 @@ export function Crop({
   tint,
   opacity,
   style,
-}: SheetPart & {
+}: SheetPartProps & {
   /** Where the part goes. */
   readonly at: readonly [number, number];
-  readonly tint?: string;
   readonly opacity?: number;
   readonly style?: StyleProp<ViewStyle>;
 }) {
@@ -40,22 +34,7 @@ export function Crop({
         style,
       ]}
     >
-      {tint === undefined ? (
-        <Image
-          source={source}
-          contentFit="fill"
-          accessible={false}
-          style={{
-            position: 'absolute',
-            left: -from[0],
-            top: -from[1],
-            width: sheet[0],
-            height: sheet[1],
-          }}
-        />
-      ) : (
-        <TintedPart source={source} sheet={sheet} from={from} size={size} tint={tint} />
-      )}
+      <SheetPart source={source} sheet={sheet} from={from} size={size} tint={tint} />
     </View>
   );
 }
