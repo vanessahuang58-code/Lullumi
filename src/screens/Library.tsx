@@ -1,7 +1,6 @@
-import { a11yState, Button, Heading, Inline, Stack, Text } from '@reactive/silk-native';
-import { Link, Stack as Screen, useLocalSearchParams, useRouter } from 'expo-router';
+import { a11yState, Button, Inline, Stack, Text } from '@reactive/silk-native';
+import { Stack as Screen, useLocalSearchParams, useRouter } from 'expo-router';
 import { Suspense } from 'react';
-import { StyleSheet } from 'react-native';
 
 import {
   isMood,
@@ -16,7 +15,9 @@ import {
 import { MadeShelf } from '@/stories/MadeShelf';
 import { ShelfRow, storyCount } from '@/stories/ShelfRow';
 import { StoryCard } from '@/stories/StoryCard';
-import { Page } from '@/ui/Page';
+import { Glass } from '@/ui/Glass';
+import { SkyPage } from '@/ui/Page';
+import { PageTitle } from '@/ui/PageTitle';
 import { useHydrated } from '@/ui/useHydrated';
 
 type Shelf = Mood | 'all';
@@ -38,69 +39,60 @@ export function Library() {
   const shown = shelf === 'all' ? stories : stories.filter((s) => s.mood === shelf);
 
   return (
-    <Page>
+    <SkyPage>
       <Screen.Screen options={{ title: 'My story library' }} />
-      <Stack gap="5">
-        <Inline gap="2" align="center" wrap="nowrap">
-          <Link href="/" asChild>
-            <Button variant="ghost" tone="neutral" size="lg" accessibilityLabel="Back home">
-              ←
-            </Button>
-          </Link>
-          <Heading level="1" size="lg" style={styles.shrink}>
-            My story library
-          </Heading>
-        </Inline>
+      <Glass>
+        <Stack gap="5">
+          <PageTitle>My story library</PageTitle>
 
-        <Inline
-          gap="2"
-          wrap="wrap"
-          accessibilityRole="radiogroup"
-          accessibilityLabel="Kind of story"
-        >
-          {shelves.map(({ value, label }) => {
-            const selected = value === shelf;
+          <Inline
+            gap="2"
+            wrap="wrap"
+            accessibilityRole="radiogroup"
+            accessibilityLabel="Kind of story"
+          >
+            {shelves.map(({ value, label }) => {
+              const selected = value === shelf;
+              return (
+                <Button
+                  key={value}
+                  tone="accent"
+                  variant={selected ? 'solid' : 'soft'}
+                  size="sm"
+                  accessibilityRole="radio"
+                  {...a11yState({ checked: selected })}
+                  onPress={() => router.setParams({ mood: value === 'all' ? undefined : value })}
+                >
+                  {label}
+                </Button>
+              );
+            })}
+          </Inline>
+
+          {/* Saved stories are only known once the page is running. */}
+          {hydrated ? (
+            <Suspense fallback={null}>
+              <MadeShelf mood={shelf === 'all' ? undefined : shelf} />
+            </Suspense>
+          ) : null}
+
+          <Text role="bodySm" tone="secondary">
+            {storyCount(shown.length)}
+          </Text>
+
+          {shelfList.map((name) => {
+            const row = shown.filter((story) => shelfOf(story) === name);
+            if (row.length === 0) return null;
             return (
-              <Button
-                key={value}
-                tone="accent"
-                variant={selected ? 'solid' : 'soft'}
-                size="sm"
-                accessibilityRole="radio"
-                {...a11yState({ checked: selected })}
-                onPress={() => router.setParams({ mood: value === 'all' ? undefined : value })}
-              >
-                {label}
-              </Button>
+              <ShelfRow key={name} name={shelfNames[name]} count={row.length}>
+                {row.map((story) => (
+                  <StoryCard key={story.id} story={story} />
+                ))}
+              </ShelfRow>
             );
           })}
-        </Inline>
-
-        {/* Saved stories are only known once the page is running. */}
-        {hydrated ? (
-          <Suspense fallback={null}>
-            <MadeShelf mood={shelf === 'all' ? undefined : shelf} />
-          </Suspense>
-        ) : null}
-
-        <Text role="bodySm" tone="secondary">
-          {storyCount(shown.length)}
-        </Text>
-
-        {shelfList.map((name) => {
-          const row = shown.filter((story) => shelfOf(story) === name);
-          if (row.length === 0) return null;
-          return (
-            <ShelfRow key={name} name={shelfNames[name]} count={row.length}>
-              {row.map((story) => (
-                <StoryCard key={story.id} story={story} />
-              ))}
-            </ShelfRow>
-          );
-        })}
-      </Stack>
-    </Page>
+        </Stack>
+      </Glass>
+    </SkyPage>
   );
 }
-
-const styles = StyleSheet.create({ shrink: { flexShrink: 1 } });

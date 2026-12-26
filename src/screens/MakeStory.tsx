@@ -30,8 +30,10 @@ import { getMadeStory, getStoryMakerReady, makeStory } from '@/storyMaker/endpoi
 import { pictureOf } from '@/storyMaker/pictures';
 import { storyKindInfo, storyKinds, type StoryKind } from '@/storyMaker/types';
 import { brand } from '@/theme/palette';
+import { GlowHeading } from '@/ui/GlowHeading';
+import { Glass } from '@/ui/Glass';
 import { Notice } from '@/ui/Notice';
-import { Page } from '@/ui/Page';
+import { SkyPage } from '@/ui/Page';
 import { useHydrated } from '@/ui/useHydrated';
 import { Waiting } from '@/ui/Waiting';
 import { stretchedGrade } from '@/words/grades';
@@ -212,88 +214,90 @@ function IdeaForm() {
   if (left === 0 && !making) return <AllMadeToday />;
 
   return (
-    <Page>
+    <SkyPage>
       <Screen.Screen options={{ title: 'Make a story' }} />
-      <Stack gap="5">
-        <Heading level="1" size="lg">
-          ✨ Make a new story
-        </Heading>
+      <Glass>
+        <Stack gap="5">
+          <GlowHeading level="1" size="lg">
+            ✨ Make a new story
+          </GlowHeading>
 
-        <Stack gap="2">
-          <Text role="label" nativeID="story-idea">
-            What should the story be about?
-          </Text>
-          <Input
-            size="lg"
-            value={idea}
-            onChangeText={kindWords.change}
-            placeholder="A dragon named Sparkle who loves pancakes…"
-            accessibilityLabelledBy="story-idea"
-            autoComplete="off"
-            maxLength={200}
-            multiline
-          />
-          {kindWords.tuckedAway ? <TuckedAway /> : null}
-        </Stack>
+          <Stack gap="2">
+            <Text role="label" nativeID="story-idea">
+              What should the story be about?
+            </Text>
+            <Input
+              size="lg"
+              value={idea}
+              onChangeText={kindWords.change}
+              placeholder="A dragon named Sparkle who loves pancakes…"
+              accessibilityLabelledBy="story-idea"
+              autoComplete="off"
+              maxLength={200}
+              multiline
+            />
+            {kindWords.tuckedAway ? <TuckedAway /> : null}
+          </Stack>
 
-        <Stack gap="2">
-          <Text role="label">What kind of story?</Text>
-          <View
-            style={styles.kinds}
-            accessibilityRole="radiogroup"
-            accessibilityLabel="Kind of story"
-          >
-            {storyKinds.map((k) => {
-              const selected = k === kind;
-              return (
-                <Card
-                  key={k}
-                  interactive="true"
-                  padding="3"
-                  radius="lg"
-                  style={[styles.kind, selected && styles.selected]}
-                  accessibilityRole="radio"
-                  {...a11yState({ checked: selected })}
-                  onPress={() => setKind(selected ? undefined : k)}
-                >
-                  <Inline gap="3" align="center" wrap="nowrap">
-                    <Text role="body" style={styles.icon}>
-                      {storyKindInfo[k].icon}
-                    </Text>
-                    <Stack gap="1" style={styles.shrink}>
-                      <Heading level="3" size="sm">
-                        {storyKindInfo[k].label}
-                      </Heading>
-                      <Text role="bodySm" tone="secondary">
-                        {storyKindInfo[k].feel}
+          <Stack gap="2">
+            <Text role="label">What kind of story?</Text>
+            <View
+              style={styles.kinds}
+              accessibilityRole="radiogroup"
+              accessibilityLabel="Kind of story"
+            >
+              {storyKinds.map((k) => {
+                const selected = k === kind;
+                return (
+                  <Card
+                    key={k}
+                    interactive="true"
+                    padding="3"
+                    radius="lg"
+                    style={[styles.kind, selected && styles.selected]}
+                    accessibilityRole="radio"
+                    {...a11yState({ checked: selected })}
+                    onPress={() => setKind(selected ? undefined : k)}
+                  >
+                    <Inline gap="3" align="center" wrap="nowrap">
+                      <Text role="body" style={styles.icon}>
+                        {storyKindInfo[k].icon}
                       </Text>
-                    </Stack>
-                  </Inline>
-                </Card>
-              );
-            })}
-          </View>
-        </Stack>
+                      <Stack gap="1" style={styles.shrink}>
+                        <Heading level="3" size="sm">
+                          {storyKindInfo[k].label}
+                        </Heading>
+                        <Text role="bodySm" tone="secondary">
+                          {storyKindInfo[k].feel}
+                        </Text>
+                      </Stack>
+                    </Inline>
+                  </Card>
+                );
+              })}
+            </View>
+          </Stack>
 
-        <Inline gap="3" align="center" wrap="wrap">
-          <Button tone="accent" size="lg" disabled={making} onPress={make}>
-            {making ? '🪄 Mixing…' : '🪄 Make my story'}
-          </Button>
-          {making ? (
-            <Spinner size="sm" />
-          ) : Number.isFinite(left) ? (
-            <Text role="bodySm" tone="secondary" testID="stories-left">
-              {left} new {left === 1 ? 'story' : 'stories'} left today
+          <Inline gap="3" align="center" wrap="wrap">
+            <Button tone="accent" size="lg" disabled={making} onPress={make}>
+              {making ? '🪄 Mixing…' : '🪄 Make my story'}
+            </Button>
+            {making ? (
+              <Spinner size="sm" />
+            ) : Number.isFinite(left) ? (
+              <Text role="bodySm" tone="secondary" testID="stories-left">
+                {left} new {left === 1 ? 'story' : 'stories'} left today
+              </Text>
+            ) : null}
+          </Inline>
+          {status === 'failed' ? (
+            <Text role="body" tone="secondary" testID="make-failed">
+              🦊 Lumi dropped the story pages. Tap Make my story to try again.
             </Text>
           ) : null}
-        </Inline>
-        {status === 'failed' ? (
-          <Text role="body" tone="secondary" testID="make-failed">
-            🦊 Lumi dropped the story pages. Tap Make my story to try again.
-          </Text>
-        ) : null}
-      </Stack>
-    </Page>
+        </Stack>
+      </Glass>
+    </SkyPage>
   );
 }
 

@@ -20,6 +20,14 @@ export const brand = {
   moonlight: '#fff6e3',
   /** The soft halo around a twinkling sparkle. */
   starGlow: 'rgba(255, 230, 170, 0.8)',
+  /** The lantern light behind a glowing title. */
+  honeyGlow: 'rgba(246, 185, 74, 0.55)',
+  /** The bright rim of a glass pane over the sky. */
+  glassEdge: 'rgba(255, 246, 227, 0.4)',
+  /** The violet light a glass pane gives off. */
+  violetGlow: 'rgba(108, 92, 231, 0.45)',
+  /** The shade a glass pane casts on the sky. */
+  nightShadow: 'rgba(27, 23, 72, 0.4)',
 } as const;
 
 /** Surfaces and text per scheme; tones come from the brand seed. */

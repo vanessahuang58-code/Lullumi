@@ -2,14 +2,35 @@ import { Surface } from '@reactive/silk-native';
 import type { ReactNode } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
+import { SideMenu } from './SideMenu';
+
 /** A scrolling screen on the theme's surface, its content in one centered column. */
 export function Page({ children }: { readonly children: ReactNode }) {
   return (
     <Surface elevation="flat" radius="none" style={styles.page}>
-      <ScrollView contentContainerStyle={styles.scroll}>
-        <View style={styles.column}>{children}</View>
-      </ScrollView>
+      <Column>{children}</Column>
     </Surface>
+  );
+}
+
+/**
+ * A scrolling screen on the slowly changing sky, with the side menu at its
+ * edge. Text belongs on `Glass`: the sky behind it can be dark or light.
+ */
+export function SkyPage({ children }: { readonly children: ReactNode }) {
+  return (
+    <View style={styles.page}>
+      <Column>{children}</Column>
+      <SideMenu />
+    </View>
+  );
+}
+
+function Column({ children }: { readonly children: ReactNode }) {
+  return (
+    <ScrollView contentContainerStyle={styles.scroll}>
+      <View style={styles.column}>{children}</View>
+    </ScrollView>
   );
 }
 
