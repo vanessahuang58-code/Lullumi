@@ -312,8 +312,8 @@ function TickingClock({
 const styles = StyleSheet.create({
   frame: { width: '100%', aspectRatio: 1, borderRadius: 28, overflow: 'hidden' },
   wide: { aspectRatio: 16 / 10 },
-  // The whole square painting, centered behind the wide frame.
-  whole: { position: 'absolute', left: 0, right: 0, top: '-30%', aspectRatio: 1 },
+  // The whole square painting behind the wide frame, set to show above its middle, where faces are.
+  whole: { position: 'absolute', left: 0, right: 0, top: '-8%', aspectRatio: 1 },
   sparkle: {
     position: 'absolute',
     width: 10,

@@ -1,6 +1,5 @@
 import {
   a11yState,
-  Heading,
   Pressable,
   Stack,
   Text,
@@ -79,9 +78,9 @@ export function Question({
       ) : null}
       <View style={styles.askRow}>
         <ReadAloudButton reading={reader.part !== undefined} onPress={reader.toggle} />
-        <Heading level="2" size="lg" style={[styles.center, styles.shrink]}>
+        <Text role="body" accessibilityRole="header" aria-level={2} style={styles.ask}>
           {ask}
-        </Heading>
+        </Text>
       </View>
       <View style={styles.cards} accessibilityRole="radiogroup" accessibilityLabel={ask}>
         {answers.map((answer, index) => (
@@ -363,7 +362,8 @@ const moonSize = 116;
 const styles = StyleSheet.create({
   moment: { width: '100%', maxWidth: 600, alignSelf: 'center' },
   center: { textAlign: 'center' },
-  shrink: { flexShrink: 1 },
+  // In the pages' own letters, small enough that the answers show below it on a phone.
+  ask: { flexShrink: 1, fontSize: 22, lineHeight: 30, fontWeight: '700', textAlign: 'center' },
   face: { alignItems: 'center' },
   askRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 12 },
   speaker: {
