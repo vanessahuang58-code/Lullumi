@@ -3,7 +3,7 @@
 # Usage: publish-pages.sh <folder> <target>
 #   <target> "." replaces the site root and keeps pr-preview/; any other
 #   target (pr-preview/pr-<N>) is replaced alone. An empty <folder> ("")
-#   removes <target>. Previews share the live site's pictures and sounds
+#   removes <target>. Previews share the live site's files
 #   (share-assets.mjs). Needs GITHUB_TOKEN and GITHUB_REPOSITORY.
 # The deploy actions on the marketplace reject this repository's SHA-256
 # commit IDs, so this pushes with git directly.
