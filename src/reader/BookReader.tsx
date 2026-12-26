@@ -165,11 +165,8 @@ function BookFlow({
    */
   const [changes, setChanges] = useState<Partial<ReaderSettingsValues>>({});
   const hero = { ...settings, ...changes };
-  const { poem } = asWritten;
-  const book =
-    poem && hero.telling === 'poem'
-      ? { ...asWritten, story: inPoem(asWritten.story, poem) }
-      : asWritten;
+  const poem = poemPicked(asWritten, hero);
+  const book = poem ? { ...asWritten, story: inPoem(asWritten.story, poem) } : asWritten;
   const { story } = book;
   const language = book.language ?? 'en';
   const copy = readerWords[language];
@@ -703,6 +700,10 @@ function StoriesAsleep({ name, count }: { readonly name: string; readonly count:
   );
 }
 
+/** The book's poem, if it has one and is to be told that way. */
+const poemPicked = (book: Book, hero: ReaderSettingsValues) =>
+  hero.telling === 'poem' ? book.poem : undefined;
+
 const tellingOptions: readonly { readonly value: Telling; readonly text: string }[] = [
   { value: 'story', text: '📖 Story' },
   { value: 'poem', text: '✨ Poem' },
@@ -738,7 +739,7 @@ function Cover({
   const copy = readerWords[book.language ?? 'en'];
   const [changing, setChanging] = useState(!known);
   const ready = hero.name.trim().length > 0;
-  const asPoem = book.poem !== undefined && hero.telling === 'poem';
+  const asPoem = poemPicked(book, hero) !== undefined;
   const kindWords = useKindWords({
     text: hero.name,
     onText: (name) => onHeroChange({ name }),
