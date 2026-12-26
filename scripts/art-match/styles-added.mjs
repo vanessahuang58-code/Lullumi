@@ -1311,4 +1311,16 @@ export const laterStyles = {
     'Keep the jungle sunny and friendly, never dark or creepy.',
     'playful,curious,wonder,exciting,cute | jungle,forest,garden,nature,animal,bird,bug,adventure,summer,spring,river | sleepy,calm,bedtime,spooky | 4 4 5 w 5 4 | 2-8 | a,h,c | ',
   ],
+  234: [
+    'Stardust Glass',
+    'dream',
+    'Everything made of glowing blown glass filled with tiny gold stars, in electric blue, violet and golden light.',
+    'Magical journeys, sky and space adventures, wishes, wonder',
+    'both',
+    '#2f6bff #5b2a9e #b9a7ff #ffd23f',
+    'glass',
+    'glowing glass figurines magical night sky children illustration',
+    'Never show broken or sharp glass.',
+    'magical,wonder,exciting,joyful,grand | magic,sky,space,star,flying,castle,ocean,sea-creature,wish,adventure,fairy,dream | sleepy,spooky,sad | 5 4 4 c 5 3 | 2-8 | a,h,c | ',
+  ],
 };

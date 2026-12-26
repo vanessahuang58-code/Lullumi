@@ -1,8 +1,9 @@
-// In-depth picture recipes, styles 228-233 (internal). Same fields as 001-020.mjs.
+// In-depth picture recipes, styles 228-234 (internal). Same fields as 001-020.mjs.
 // Added 12-26 from six cover pictures Vanessa loved (project files
 // book-styles/vanessa-favourites-12-26/); 213-227 are the famous-art styles kept in the
 // project files, so these start at 228. 233 was asked for by Vanessa on 12-26: "a leafy awesome
 // bright style", tuned to the ChatGPT picture she made from our description.
+// 234 Stardust Glass: her 12-26 ask for a magical blue, purple and yellow style that pops.
 export const recipes = {
   228: {
     medium:
@@ -133,5 +134,29 @@ export const recipes = {
     fact: 'Some rainforest leaves have holes and splits on purpose, so strong winds and heavy rain can pass right through without tearing them!',
     craft:
       'Paint in thick creamy gouache with visible brushstrokes; frame the page with giant glossy leaves in many shapes and many bright greens, each with one crisp lighter vein and a dry-brush sparkle on the edge; add round dew drops; let golden sunbeams come from the top left and drop round spots of light; shade with deep teal only; hide one tiny ladybug, snail or butterfly among the leaves; add coral and orange lilies as bright pops.',
+  },
+  234: {
+    medium:
+      'stardust glass: a magical world where everything is made of smooth hand-blown glass that glows softly from the inside, like marbles and glass ornaments lit by candlelight',
+    texture:
+      'glossy see-through glass with swirls of colour, tiny gold stars and sparkles floating inside, soft rainbow glints and bright white highlights on every curve',
+    line: 'no outlines; shapes are defined by glowing glass edges and highlights',
+    characters:
+      'round, cute, joyful animals and children that look like glowing glass figurines with soft fur painted inside the glass, flowing scarves of coloured glass',
+    faces: 'big sparkling eyes or happy closed eyes, wide open laughing smiles, rosy cheeks',
+    colours:
+      'electric blue, deep violet and lavender, with bright lemon and golden yellow as the glowing light; the yellow is strongest at the main subject',
+    light:
+      'warm golden light shining up from the main subject, cool blue and purple reflections, soft rainbow glints on the glass and a gentle glow around each character',
+    backgrounds:
+      'a deep starry night sky in blue and violet with glowing gold stars; floating glass castles, a glass whale, glass hot-air balloons, bubble clouds and clusters of glowing crystals',
+    layout:
+      'one big sweeping shape, like a ribbon of starlight, carries the eye across the page; big simple shapes that read clearly even when small; faces and ears well inside the edges',
+    mood: 'wonder, giggles and "I want to jump in!"',
+    avoid:
+      'broken or sharp glass, cracks, cold grey glass, dark empty scenes, sharp crystal points near faces',
+    fact: 'Glass is made by melting sand in a super-hot fire. Glassblowers blow into a long tube to puff hot glass up like a bubble, and people have done it for over 2,000 years!',
+    craft:
+      'Make every character and object look like glowing hand-blown glass: smooth rounded forms, colour swirls and tiny floating gold stars inside, white highlights and rainbow glints on the curves; light the scene with warm gold from the main subject against a deep blue and violet starry sky; add floating glass objects and glowing crystal clusters as magical extras.',
   },
 };
