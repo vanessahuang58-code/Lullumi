@@ -8,6 +8,7 @@ import { nightOf, type ModeSettingsValues } from '@/modes/settings';
 import { saveReaderSettings, type ReaderSettingsValues } from '@/reader/settings';
 import { loadSaved, save } from '@/storage/device';
 import type { Mood } from '@/stories/catalog';
+import { poems } from '@/stories/poems';
 import { ThemeRoot } from '@/theme/ThemeRoot';
 import { useWorldMood } from '@/ui/worldMood';
 
@@ -202,12 +203,15 @@ describe('Reader', () => {
     expect(await screen.findByText(words(/^Dream has an apron/))).toBeTruthy();
   });
 
-  it('tells a book with no poem as a story, whatever was picked before', async () => {
+  it('tells a book without its poem as a story, whatever was picked before', async () => {
+    const load = jest.spyOn(poems, 'collected-clouds').mockRejectedValue(new Error('offline'));
     save('reader-settings', { name: 'Arya', telling: 'poem' });
     renderReader('collected-clouds');
-    fireEvent.click(await screen.findByRole('button', { name: /Open the book/ }));
+    const open = await screen.findByRole('button', { name: /Open the book/ });
     expect(screen.queryByRole('radio', { name: /Poem/ })).toBeNull();
+    fireEvent.click(open);
     expect(await screen.findByText(words(/^Arya collects clouds in glass jars!/))).toBeTruthy();
+    load.mockRestore();
   });
 
   it('says when a book could not open, and opens it on try again', async () => {
