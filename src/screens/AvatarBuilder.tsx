@@ -22,7 +22,6 @@ import {
 } from '@/avatar/look';
 import {
   accessories,
-  accessoriesFor,
   clothColors,
   companionLabel,
   companions,
@@ -41,7 +40,6 @@ import {
   petFurColors,
   petLayers,
   petSexes,
-  places,
   thingsFor,
   type Garment,
   skinTones,
@@ -173,8 +171,7 @@ function GirlOrBoy({
       <View style={styles.whoCards}>
         {kids.map((kid) => {
           const size = kidSize[kid];
-          // The hair reaches past the body on both sides; it may run to the card's edge.
-          const scale = Math.min(kidHeight / size.h, cardWidth / size.w / 0.78);
+          const scale = Math.min(kidHeight / size.h, (cardWidth - 28) / size.w);
           return (
             <Pressable
               key={kid}
@@ -191,7 +188,7 @@ function GirlOrBoy({
               <View
                 accessibilityRole="image"
                 accessibilityLabel={`A ${kidNames[kid].toLowerCase()} to make your own`}
-                style={[styles.whoKid, { height: kidHeight }]}
+                style={{ height: kidHeight, justifyContent: 'flex-end' }}
               >
                 <View style={{ width: size.w * scale, height: size.h * scale }}>
                   <View style={{ transformOrigin: 'top left', transform: [{ scale }] }}>
@@ -463,12 +460,12 @@ const tile = { w: 104, h: 98 };
 
 /** The close-ups shown on choices and tabs, as [x, y, width] on each kid. */
 const closeUp = {
-  hair: { girl: [52, -42, 312], boy: [12, -8, 320] },
-  outfit: { girl: [122, 190, 172], boy: [60, 238, 230] },
-  shoes: { girl: [138, 412, 138], boy: [92, 548, 164] },
-  freckles: { girl: [146, 104, 138], boy: [117, 163, 138] },
-  eyes: { girl: [146, 92, 142], boy: [117, 149, 142] },
-  smile: { girl: [204, 134, 74], boy: [175, 193, 74] },
+  hair: { girl: [22, -48, 300], boy: [8, -8, 312] },
+  outfit: { girl: [96, 186, 226], boy: [22, 236, 330] },
+  shoes: { girl: [116, 440, 220], boy: [52, 560, 310] },
+  freckles: { girl: [176, 98, 108], boy: [122, 150, 132] },
+  eyes: { girl: [150, 88, 146], boy: [116, 140, 146] },
+  smile: { girl: [172, 116, 112], boy: [138, 172, 122] },
 } as const satisfies Record<string, Readonly<Record<Kid, readonly [number, number, number]>>>;
 
 /** A choice shown on the child's own character. */
@@ -545,7 +542,7 @@ function KidChoices({
           <Choices
             strip={strip}
             title="Hair Style"
-            options={layers.hair.map(({ name }, hairStyle) =>
+            options={layers.hair.map((name, hairStyle) =>
               kidOption(name, { ...look, hairStyle }, 'head', closeUp.hair[kid]),
             )}
             picked={look.hairStyle}
@@ -676,38 +673,30 @@ function KidChoices({
       );
     case 'Magic':
       return (
-        <>
-          {places.map(([place, title]) => {
-            const offered = accessoriesFor(kid, place);
-            const worn = look.accessories.find((a) => accessories[a]!.place === place);
-            return (
-              <Choices
-                key={place}
-                strip={strip}
-                title={title}
-                options={offered.map((a) =>
-                  accessories[a]!.thing
-                    ? accessoryOption(accessories[a]!)
-                    : kidOption(
-                        accessories[a]!.name,
-                        { ...look, accessories: [a] },
-                        'head',
-                        closeUp.eyes[kid],
-                      ),
-                )}
-                picked={worn === undefined ? -1 : offered.indexOf(worn)}
-                says={worn === undefined ? 'Tap to wear' : accessories[worn]!.name}
-                onPick={(i) =>
-                  onChange(
-                    place === 'neck' || place === 'back' || place === 'hand' ? 'outfit' : 'hair',
-                    { ...look, accessories: toggleAccessory(look.accessories, offered[i]!) },
-                  )
-                }
-                size={{ w: 92, h: 82 }}
-              />
-            );
-          })}
-        </>
+        <Choices
+          strip={false}
+          title="Add a Little Magic"
+          options={accessories.map(accessoryOption)}
+          picked={-1}
+          isOn={(a) => look.accessories.includes(a)}
+          says={
+            look.accessories.length
+              ? look.accessories.map((a) => accessories[a]!.name).join(', ')
+              : 'Tap to wear or take off'
+          }
+          onPick={(a) =>
+            onChange(
+              accessories[a]!.place === 'neck' || accessories[a]!.place === 'bag'
+                ? 'outfit'
+                : 'hair',
+              {
+                ...look,
+                accessories: toggleAccessory(look.accessories, a),
+              },
+            )
+          }
+          size={{ w: 92, h: 82 }}
+        />
       );
     case 'Friend':
       return (
@@ -1027,7 +1016,6 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
     boxShadow: `0 0 22px ${storybook.frameGlow}`,
   },
-  whoKid: { alignSelf: 'stretch', alignItems: 'center', justifyContent: 'flex-end' },
   whoGlow: { position: 'absolute', inset: 0 },
   whoName: { color: storybook.onGlass, fontSize: 28, lineHeight: 36 },
   bar: {

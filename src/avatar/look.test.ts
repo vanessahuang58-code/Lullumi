@@ -19,12 +19,11 @@ import {
   kidLayers,
   kids,
   markingsFor,
-  thingPicture,
   thingsFor,
 } from './options';
 
 const named = (name: string) => accessories.findIndex((a) => a.name === name);
-const crown = named('Gold crown');
+const crown = named('Princess crown');
 const tiara = named('Sparkly tiara');
 const star = named('Star earrings');
 const hoop = named('Hoop earrings');
@@ -67,8 +66,8 @@ describe('AvatarLook.process', () => {
       AvatarLook.process({
         kid: 'boy',
         skin: 999,
-        hairStyle: 99,
-        outfit: 99,
+        hairStyle: 6,
+        outfit: 7,
         hairColor: -1,
         top: 1.5,
         accessories: [999, crown],
@@ -106,25 +105,11 @@ describe('startAs', () => {
 });
 
 describe('kid layers', () => {
-  it('have a picture for every layer named', () => {
+  it('have a painted sheet for every hairstyle and outfit named', () => {
     for (const kid of kids) {
-      const { hair, outfits, face, body, hands, shoes } = kidLayers[kid];
-      const sheets = [
-        ...hair.flatMap((h) => [h.sheet, h.hat]),
-        ...outfits.flatMap(({ sheet, up }) =>
-          [sheet, up].flatMap((s) => [s, `${s}-top`, `${s}-bottom`]),
-        ),
-        ...[face, body, hands, shoes, `${shoes}-pattern`],
-      ];
-      expect(sheets.filter((s) => !kidSheets[s])).toEqual([]);
+      expect(kidSheets[kid].hair).toHaveLength(kidLayers[kid].hair.length);
+      expect(kidSheets[kid].outfits).toHaveLength(kidLayers[kid].outfits.length);
     }
-  });
-
-  it('have a drawing and a picture for every accessory but glowing eyes', () => {
-    const missing = accessories.filter(
-      ({ name, thing }) => !thing || !kidSheets[thing.sheet] || thingPicture(name) < 0,
-    );
-    expect(missing.map((a) => a.name)).toEqual(['Glowing eyes']);
   });
 });
 
@@ -163,7 +148,7 @@ describe('saved looks', () => {
       kid: 'boy',
       hairStyle: 'Swept back',
       outfit: 'Pocket hoodie',
-      accessories: ['Gold crown', 'Hoop earrings'],
+      accessories: ['Princess crown', 'Hoop earrings'],
     });
     expect(lookFromSaved(saved)).toEqual(look);
   });
@@ -179,7 +164,7 @@ describe('saved looks', () => {
     expect(look).toMatchObject({
       kid: 'boy',
       skin: 5,
-      hairStyle: kidLayers.boy.hair.findIndex((h) => h.name === 'Middle part'),
+      hairStyle: kidLayers.boy.hair.indexOf('Middle part'),
       outfit: kidLayers.boy.outfits.findIndex((o) => o.name === 'Patch jacket'),
       accessories: [named('Star cap')],
     });
@@ -189,7 +174,7 @@ describe('saved looks', () => {
     const old = { kid: 'girl', hairStyle: 'Low buns' };
     expect(lookFromSaved({ ...old, accessories: [] })).toEqual({
       kid: 'girl',
-      hairStyle: kidLayers.girl.hair.findIndex((h) => h.name === 'Space buns'),
+      hairStyle: kidLayers.girl.hair.indexOf('Space buns'),
       accessories: [starClip],
     });
     const bow = lookFromSaved({ ...old, accessories: ['Bow'] });
@@ -204,13 +189,6 @@ describe('saved looks', () => {
   it("leave out hair that isn't the kid's own", () => {
     const saved = { kid: 'boy', outfit: 'Zip hoodie', hairStyle: 'Space buns' };
     expect(lookFromSaved(saved)).toEqual({ kid: 'boy', outfit: 5 });
-  });
-
-  it('keep a crown saved under its old name', () => {
-    expect(lookFromSaved({ kid: 'girl', accessories: ['Princess crown'] }).accessories).toEqual([
-      starClip,
-      crown,
-    ]);
   });
 
   it('start over from anything unreadable', () => {

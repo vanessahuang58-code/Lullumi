@@ -16,7 +16,6 @@ import {
   companions,
   kidLayers,
   kidNames,
-  sheetAt,
   type Accessory,
 } from './options';
 import { Sparkles } from './Sparkles';
@@ -47,19 +46,6 @@ const partLabels: Readonly<Record<KidPart, string>> = {
   outfit: 'Change outfit',
   shoes: 'Change shoes',
 };
-
-/** How much higher than the scene the kid's hair, hat or ears reach, at medium height. */
-function headroom(look: LookValues): number {
-  const { hair, head } = kidLayers[look.kid];
-  const things = look.accessories.flatMap((a) => accessories[a]?.thing ?? []);
-  const style = hair[look.hairStyle];
-  const tops = [
-    ...(style ? [sheetAt(things.some((t) => t.hat) ? style.hat : style.sheet).box[1]] : []),
-    ...things.flatMap((t) => (t.on === 'head' ? [head[1] + sheetAt(t.sheet).box[1]] : [])),
-  ];
-  const { y, scale } = standing(look.kid, 1);
-  return Math.max(0, 14 - (y + Math.min(...tops) * scale));
-}
 
 /** Something just picked: where on the kid, and a count so each pick is celebrated. */
 export interface Cheer {
@@ -103,7 +89,7 @@ export function Stage({
       ? `Your friend, ${companionLabel(companion)}`
       : 'Your friend'
     : `Your character: a ${kidNames[look.kid].toLowerCase()} with ${(
-        kidLayers[look.kid].hair[look.hairStyle]?.name ?? ''
+        kidLayers[look.kid].hair[look.hairStyle] ?? ''
       ).toLowerCase()} hair${companion ? `, and ${companionLabel(companion)}` : ''}`;
   const worn = look.accessories.flatMap((a): readonly Accessory[] => {
     const accessory = accessories[a];
@@ -114,7 +100,7 @@ export function Stage({
     look.height,
     friendOnly ? 'body' : focus,
     room,
-    friendOnly || focus === 'shoes' ? 0 : headroom(look),
+    worn.some((a) => a.tall) && !friendOnly && focus !== 'shoes' ? 60 : 0,
   );
   const parts = friendOnly ? [] : partsInRoom(look.kid, look.height, view, room);
   /** A box in the scene, where it shows. */
@@ -134,8 +120,8 @@ export function Stage({
     setTrick((t) => ({ kind, count: (t?.count ?? 0) + 1 }));
   }
 
-  // A bag or anything else held low hangs where the friend sits, so they sit a step back.
-  const behind = !friendOnly && worn.some((a) => a.place === 'hand' && !a.thing?.up);
+  // A carried bag hangs where the friend sits, so they sit a step back.
+  const behind = !friendOnly && worn.some((a) => a.place === 'bag');
   const friend = (
     <View
       style={[

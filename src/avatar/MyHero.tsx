@@ -12,8 +12,8 @@ import type { Kid } from './options';
 
 /** The part of each kid a portrait shows: the face with its hair, as [x, y, width]. */
 const portrait: Readonly<Record<Kid, readonly [number, number, number]>> = {
-  girl: [77, -28, 250],
-  boy: [46, 28, 250],
+  girl: [22, -62, 312],
+  boy: [8, -14, 312],
 };
 
 /**

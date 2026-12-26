@@ -1,7 +1,11 @@
-// Draws the four newest pets, which have no painting yet. Run
-// `node scripts/avatar/extras.mjs` after changing it; never edit what it writes
-// by hand: assets/avatar/extras/pets.png, 280 × 300 frames stacked top to
-// bottom in the order of `pets` below.
+// Draws the character builder's extra pieces that have no painting yet: more
+// accessories and the four newest pets. Hats, crowns and the bag are in worn.mjs. Run
+// `node scripts/avatar/extras.mjs` after changing it; never edit the generated
+// files in assets/avatar/extras by hand.
+//
+// Writes, each a sprite sheet of equal frames stacked top to bottom:
+//   accessories.png  260 × 210 frames, in the order of `accessories` below
+//   pets.png         280 × 300 frames, in the order of `pets` below
 import { Resvg } from '@resvg/resvg-js';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -13,6 +17,7 @@ mkdirSync(out, { recursive: true });
 
 // The storybook ink and paints, as in the painted kids.
 const ink = '#3A2A1E';
+const gold = '#F4C95A';
 const goldDeep = '#D99A3A';
 const line = `stroke="${ink}" stroke-linejoin="round" stroke-linecap="round"`;
 
@@ -20,7 +25,11 @@ const line = `stroke="${ink}" stroke-linejoin="round" stroke-linecap="round"`;
 const defs = `
 <defs>
   <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE29A"/><stop offset="1" stop-color="${goldDeep}"/></linearGradient>
+  <linearGradient id="silver" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#B9B4D6"/></linearGradient>
+  <linearGradient id="pink" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFC2DA"/><stop offset="1" stop-color="#E0679A"/></linearGradient>
+  <linearGradient id="lilac" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E3D6FF"/><stop offset="1" stop-color="#8D6FD1"/></linearGradient>
   <linearGradient id="navy" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5468B8"/><stop offset="1" stop-color="#26306E"/></linearGradient>
+  <linearGradient id="lens" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7B4B8E"/><stop offset="1" stop-color="#3B2150"/></linearGradient>
   <radialGradient id="blush"><stop offset="0" stop-color="#F49A9A" stop-opacity=".75"/><stop offset="1" stop-color="#F49A9A" stop-opacity="0"/></radialGradient>
 </defs>`;
 
@@ -33,6 +42,52 @@ function star(x, y, r, fill = 'url(#gold)', sw = 4, inner = 0.48) {
   }
   return `<polygon points="${pts.join(' ')}" fill="${fill}" stroke-width="${sw}" ${line}/>`;
 }
+
+const shine = (d) =>
+  `<path d="${d}" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".65"/>`;
+
+const heart = (cx, cy, r, fill, sw = 5) =>
+  `<path d="M${cx} ${cy + r * 0.9} C${cx - r * 1.5} ${cy - r * 0.1} ${cx - r * 0.9} ${cy - r * 1.25} ${cx} ${cy - r * 0.45} C${cx + r * 0.9} ${cy - r * 1.25} ${cx + r * 1.5} ${cy - r * 0.1} ${cx} ${cy + r * 0.9} Z" fill="${fill}" stroke-width="${sw}" ${line}/>`;
+
+/** Each new accessory, drawn centred in a 260 × 210 frame. */
+const accessories = {
+  'star-earring': `
+    <circle cx="130" cy="40" r="14" fill="url(#gold)" stroke-width="6" ${line}/>
+    <path d="M130 54 L130 92" stroke="${ink}" stroke-width="9" stroke-linecap="round"/>
+    <path d="M130 54 L130 92" stroke="${gold}" stroke-width="4" stroke-linecap="round"/>
+    ${star(130, 132, 52, 'url(#gold)', 8)}${shine('M112 118 L124 108')}`,
+  'hoop-earring': `
+    <circle cx="130" cy="112" r="70" fill="none" stroke="${ink}" stroke-width="28"/>
+    <circle cx="130" cy="112" r="70" fill="none" stroke="url(#gold)" stroke-width="16"/>
+    ${shine('M78 76 Q90 60 108 52')}`,
+  'heart-clip': `
+    <rect x="34" y="90" width="192" height="30" rx="15" fill="url(#silver)" stroke-width="6" ${line}/>
+    ${heart(130, 108, 70, 'url(#pink)', 8)}${shine('M92 76 Q100 62 116 60')}`,
+  'butterfly-clip': `
+    <path d="M130 105 C90 20 20 30 30 90 C36 125 90 120 130 105 Z" fill="url(#lilac)" stroke-width="7" ${line}/>
+    <path d="M130 105 C170 20 240 30 230 90 C224 125 170 120 130 105 Z" fill="url(#lilac)" stroke-width="7" ${line}/>
+    <path d="M130 110 C96 120 52 150 70 185 C88 200 120 160 130 110 Z" fill="url(#pink)" stroke-width="7" ${line}/>
+    <path d="M130 110 C164 120 208 150 190 185 C172 200 140 160 130 110 Z" fill="url(#pink)" stroke-width="7" ${line}/>
+    <ellipse cx="130" cy="112" rx="11" ry="40" fill="${ink}"/>
+    ${star(70, 78, 13, 'url(#gold)', 3)}${star(190, 78, 13, 'url(#gold)', 3)}`,
+  'heart-glasses': `
+    <path d="M118 96 Q130 84 142 96" fill="none" stroke="${ink}" stroke-width="9" stroke-linecap="round"/>
+    ${heart(66, 104, 56, 'url(#lens)', 9)}${heart(194, 104, 56, 'url(#lens)', 9)}
+    <path d="M8 86 L-6 80" stroke="${ink}" stroke-width="9"/>
+    <path d="M252 86 L266 80" stroke="${ink}" stroke-width="9"/>
+    ${shine('M44 82 Q52 72 64 72')}${shine('M172 82 Q180 72 192 72')}`,
+  'star-necklace': `
+    <path d="M20 20 Q130 150 240 20" fill="none" stroke="${ink}" stroke-width="10" stroke-linecap="round"/>
+    <path d="M20 20 Q130 150 240 20" fill="none" stroke="${gold}" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 9"/>
+    ${star(130, 132, 46, 'url(#gold)', 7)}${shine('M114 118 L124 110')}`,
+  'bow-tie': `
+    <path d="M130 105 L36 52 Q20 105 36 158 Z" fill="url(#navy)" stroke-width="8" ${line}/>
+    <path d="M130 105 L224 52 Q240 105 224 158 Z" fill="url(#navy)" stroke-width="8" ${line}/>
+    <rect x="108" y="80" width="44" height="50" rx="14" fill="url(#navy)" stroke-width="8" ${line}/>
+    ${star(130, 105, 15, 'url(#gold)', 3)}
+    <circle cx="70" cy="90" r="6" fill="${gold}"/><circle cx="64" cy="124" r="6" fill="${gold}"/>
+    <circle cx="190" cy="90" r="6" fill="${gold}"/><circle cx="196" cy="124" r="6" fill="${gold}"/>`,
+};
 
 const face = (cx, cy, s = 1, sleepy = false) => `
   ${
@@ -117,5 +172,13 @@ function sheet(file, w, h, frames, viewBox = `0 0 ${w} ${h}`, scale = 1) {
   writeFileSync(join(out, file), png);
 }
 
+// The kids are inked darker than the pets.
+sheet(
+  'accessories.png',
+  260,
+  210,
+  Object.values(accessories).map((a) => a.replaceAll(ink, '#1E1420')),
+);
 sheet('pets.png', 280, 300, Object.values(pets));
+console.log('accessories:', Object.keys(accessories).join(', '));
 console.log('pets:', Object.keys(pets).join(', '));

@@ -1,0 +1,131 @@
+{
+  "girl": {
+    "head": [-2.0, -46.0, 336.0, 398.0],
+    "hair": [
+      "Long waves",
+      "Wavy bob",
+      "Bun and curls",
+      "Top bun",
+      "Half up",
+      "Space buns",
+      "Bob and bun",
+      "Tucked back"
+    ],
+    "outfit": [106.0, 192.0, 204.0, 192.0],
+    "outfits": [
+      {
+        "name": "Star blouse",
+        "top": "#F9C99F",
+        "bottom": "#41497E"
+      },
+      {
+        "name": "Star dress",
+        "top": "#453F80",
+        "bottom": "#4A3E86"
+      },
+      {
+        "name": "Star sweater",
+        "top": "#FED4A0",
+        "bottom": "#815E8C"
+      },
+      {
+        "name": "Star jacket",
+        "top": "#6070A4",
+        "bottom": "#815E8C"
+      },
+      {
+        "name": "Overalls",
+        "top": "#A66F9B",
+        "bottom": "#805D8D"
+      },
+      {
+        "name": "Layered tee",
+        "top": "#FDDAB2",
+        "bottom": "#4A3E58"
+      },
+      {
+        "name": "Zip hoodie",
+        "top": "#6C7D90",
+        "bottom": "#40497E"
+      },
+      {
+        "name": "Pinafore",
+        "top": "#F8C89F",
+        "bottom": "#2D375C"
+      }
+    ],
+    "face": [144.0, 70.0, 148.0, 116.0],
+    "body": [150.0, 172.0, 114.0, 316.0],
+    "shoes": [124.0, 468.0, 204.0, 98.0],
+    "shoeColor": "#3F4071",
+    "hands": [102.0, 268.0, 68.0, 100.0],
+    "grips": [
+      [143.5, 335.0],
+      [148.0, 297.0],
+      [150.5, 304.0],
+      [148.0, 302.0],
+      [152.5, 293.0],
+      [121.0, 347.0],
+      [145.5, 310.0],
+      [144.5, 336.0]
+    ],
+    "gripSize": 13.0
+  },
+  "boy": {
+    "head": [-1.0, -4.0, 324.0, 294.0],
+    "hair": ["Messy", "Middle part", "Soft fringe", "Top knot", "Swept back", "Loose waves"],
+    "outfit": [53.0, 246.0, 260.0, 436.0],
+    "outfits": [
+      {
+        "name": "Star hoodie",
+        "top": "#4F3844",
+        "bottom": "#5B3E4C"
+      },
+      {
+        "name": "Patch jacket",
+        "top": "#3F3449",
+        "bottom": "#5B3E4C"
+      },
+      {
+        "name": "Pocket hoodie",
+        "top": "#E7BDB2",
+        "bottom": "#5B3E4C"
+      },
+      {
+        "name": "Open jacket",
+        "top": "#64454E",
+        "bottom": "#5B3E4C"
+      },
+      {
+        "name": "Star sweater",
+        "top": "#FED4A0",
+        "bottom": "#5B3E4C"
+      },
+      {
+        "name": "Zip hoodie",
+        "top": "#6C7D90",
+        "bottom": "#5B3E4C"
+      },
+      {
+        "name": "Button jacket",
+        "top": "#6070A4",
+        "bottom": "#5B3E4C"
+      }
+    ],
+    "face": [111.0, 128.0, 156.0, 114.0],
+    "body": [139.0, 224.0, 72.0, 72.0],
+    "shoes": [59.0, 630.0, 298.0, 92.0],
+    "shoeColor": "#513A46",
+    "hands": [59.0, 372.0, 88.0, 84.0],
+    "grips": [
+      [125.0, 436.0],
+      [127.0, 434.0],
+      [79.0, 425.0],
+      [85.0, 430.0],
+      [91.0, 394.0],
+      [84.0, 392.0],
+      [88.0, 388.0]
+    ],
+    "gripSize": 15.5
+  }
+}

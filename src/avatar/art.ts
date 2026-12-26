@@ -1,6 +1,11 @@
 /** The character builder's paintings and drawings, and where things sit in them. */
 import patternSheet from '@/assets/avatar/garments/patterns.png';
+import accessorySheet from '@/assets/avatar/acc.webp';
+import drawnAccessorySheet from '@/assets/avatar/extras/accessories.png';
+import heldSheet from '@/assets/avatar/extras/held.png';
 import drawnPetSheet from '@/assets/avatar/extras/pets.png';
+import smileSheet from '@/assets/avatar/extras/smiles.png';
+import wornSheet from '@/assets/avatar/extras/worn.png';
 import paper from '@/assets/avatar/paper.png';
 import bunnyBody from '@/assets/avatar/pets/bunny-body.png';
 import bunnyHead from '@/assets/avatar/pets/bunny-head.png';
@@ -46,10 +51,27 @@ import frameCorner from '@/assets/avatar/frame-corner.png';
 import glow from '@/assets/avatar/glow.png';
 import pedestal from '@/assets/avatar/pedestal.png';
 import sky from '@/assets/avatar/sky.webp';
+import thumbSheet from '@/assets/avatar/thumbs.webp';
 
-import { kidLayers, type Kid, type PaintedPet as PaintedPetName, type PetId } from './options';
+import wornJson from './worn.json';
 
-export { drawnPetSheet, frameCorner, glow, paper, patternSheet, pedestal, sky };
+import type { Kid, PaintedPet as PaintedPetName, PetId } from './options';
+
+export {
+  accessorySheet,
+  drawnAccessorySheet,
+  drawnPetSheet,
+  frameCorner,
+  glow,
+  heldSheet,
+  paper,
+  patternSheet,
+  pedestal,
+  sky,
+  smileSheet,
+  thumbSheet,
+  wornSheet,
+};
 
 /** How scripts/avatar/stage.mjs draws the frame's corner: where its line runs and how it bends, for its size. */
 export const frameCornerFit = { inset: 54 / 560, radius: 66 / 560 } as const;
@@ -73,42 +95,129 @@ export const kidPlace: Readonly<
     }
   >
 > = {
-  girl: { x: 39, y: 78, scale: 1.08, feet: 507, middle: 207 },
-  boy: { x: 90, y: 26, scale: 0.93, feet: 645, middle: 174 },
+  girl: { x: 40, y: 58, scale: 1.0147, feet: 560, middle: 226 },
+  boy: { x: 66, y: 37, scale: 0.822, feet: 716, middle: 205 },
 };
 
-/** Each kid's size, from the feet up, with the body in the middle of its width. */
+/** The painted accessories sheet: 260 × 210 frames, each item's size inside its frame. */
+export const paintedAccessoryFrames = {
+  w: 260,
+  h: 210,
+  boxes: [
+    [224, 210],
+    [260, 197],
+    [260, 106],
+  ],
+} as const;
+/** The drawn accessories sheet: 260 × 210 frames, 7 of them. */
+export const drawnAccessoryFrames = { w: 260, h: 210, count: 7 } as const;
+
+/** Each kid's size, as painted: every layer, freckle and accessory is placed on it. */
 export const kidSize: Readonly<Record<Kid, { readonly w: number; readonly h: number }>> = {
-  girl: { w: 415, h: 508 },
-  boy: { w: 348, h: 647 },
+  girl: { w: 332, h: 562 },
+  boy: { w: 356, h: 718 },
 };
 
-/** Freckle dots across the cheeks and nose, as [x, y, radius]: the boy's are where the girl's are. */
-const freckleSpots: readonly (readonly [number, number, number])[] = [
-  [166, 151, 1.9],
-  [228, 143, 1.5],
-  [262, 150, 1.7],
-  [180, 162, 1.5],
-  [174, 155, 1.6],
-  [273, 150, 1.6],
-  [163, 166, 1.4],
-  [236, 152, 1.6],
-  [248, 147, 1.5],
-  [170, 163, 1.8],
-  [266, 156, 1.5],
-  [186, 155, 1.4],
-  [177, 170, 1.6],
-  [268, 146, 1.5],
-  [159, 157, 1.6],
-  [253, 151, 1.4],
-  [275, 143, 1.3],
-  [155, 164, 1.3],
-  [168, 172, 1.3],
-  [259, 157, 1.3],
-];
-export const freckleDots = (kid: Kid) => {
-  const [dx, dy] = kidLayers[kid].head;
-  return freckleSpots.map(([x, y, r]) => [x + dx, y + dy, r] as const);
+/** Freckle dots, as [x, y, radius]. */
+export const freckleDots: Readonly<Record<Kid, readonly (readonly [number, number, number])[]>> = {
+  girl: [
+    [210.7, 138.0, 2.0],
+    [240.4, 144.7, 1.5],
+    [213.5, 136.2, 1.7],
+    [225.2, 148.1, 2.1],
+    [240.2, 150.9, 2.1],
+    [210.2, 132.4, 1.8],
+    [225.8, 144.6, 2.0],
+    [231.7, 146.6, 1.7],
+    [209.0, 153.7, 1.5],
+    [243.1, 151.6, 1.9],
+    [203.8, 147.6, 1.7],
+    [244.3, 140.5, 1.8],
+    [272.0, 133.9, 2.0],
+    [279.5, 145.7, 1.8],
+    [281.9, 133.9, 1.7],
+    [269.7, 140.5, 1.4],
+    [281.8, 137.8, 2.0],
+    [281.5, 133.4, 2.0],
+    [279.0, 133.8, 1.5],
+    [289.0, 144.4, 1.4],
+  ],
+  boy: [
+    [160.3, 209.3, 1.8],
+    [157.0, 218.8, 2.0],
+    [146.5, 204.4, 1.3],
+    [157.2, 209.9, 1.9],
+    [139.8, 219.3, 1.5],
+    [149.0, 223.3, 1.4],
+    [142.3, 216.3, 1.7],
+    [157.5, 207.3, 1.3],
+    [142.6, 216.7, 1.9],
+    [156.5, 210.1, 1.5],
+    [150.5, 216.1, 1.5],
+    [135.1, 219.9, 1.8],
+    [157.8, 207.8, 1.9],
+    [135.5, 220.2, 1.7],
+    [245.8, 205.7, 1.8],
+    [238.7, 208.0, 1.3],
+    [245.5, 209.2, 1.8],
+    [244.7, 209.3, 1.8],
+    [243.2, 205.0, 1.8],
+    [239.2, 207.0, 1.6],
+    [246.7, 203.7, 1.9],
+    [238.9, 208.2, 2.0],
+  ],
+};
+
+/** Each kid's eyes, left then right: accessories are placed from them. */
+export const eyes: Readonly<
+  Record<Kid, readonly [readonly [number, number], readonly [number, number]]>
+> = {
+  girl: [
+    [188, 133],
+    [262, 118],
+  ],
+  boy: [
+    [157, 191],
+    [234, 182],
+  ],
+};
+
+type Box = readonly [x: number, y: number, w: number, h: number];
+/** A sheet drawn around the face or the fist: its frames' box and what is drawn in each, in its own units. */
+export interface FittedSheet {
+  readonly frame: Box;
+  readonly names: readonly string[];
+  readonly inked: readonly Box[];
+}
+/**
+ * What scripts/avatar/worn.mjs draws: things worn on the head and smiles, in
+ * eye-gaps from the point between the eyes (or the middle of the mouth), and
+ * the bag, in half-fists from the fist that holds it.
+ */
+export const fitted = wornJson as unknown as Readonly<
+  Record<'worn' | 'held' | 'smiles', FittedSheet>
+>;
+/** How large each kid's head is for its eye-gap, and how much higher its hats sit. */
+export const headFit: Readonly<Record<Kid, { readonly scale: number; readonly up: number }>> = {
+  girl: { scale: 1, up: 0 },
+  boy: { scale: 1.1, up: 0.05 },
+};
+/** The middle of each kid's mouth, in eye-gaps from the point between the eyes. */
+export const mouth: Readonly<Record<Kid, readonly [number, number]>> = {
+  girl: [-0.1, 0.49],
+  boy: [-0.02, 0.46],
+};
+
+/** The middle of each kid's collar, where necklaces and bow ties sit. */
+export const collar: Readonly<Record<Kid, readonly [number, number]>> = {
+  girl: [217, 208],
+  boy: [190, 268],
+};
+
+/** Each kid's visible ear lobe, where an earring hangs. */
+export const earLobe: Readonly<Record<Kid, readonly [number, number]>> = {
+  girl: [125, 171],
+  boy: [94, 224],
 };
 
 /** A painted companion: its body and its nodding head, drawn the same size. */
