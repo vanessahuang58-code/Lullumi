@@ -32,7 +32,8 @@ export function StickerHero({
   readonly look: StickerLook;
   readonly side: number;
 }) {
-  const [ready, setReady] = useState(0);
+  /** Pictures that have arrived, or failed to. */
+  const [settled, setSettled] = useState<ReadonlySet<number>>(new Set());
   const { hair, ears, over } = look;
   const kid = { source: scene.kid, box: scene.box, count: kidFrame.count };
   /** One frame of the hair, unless the head is bald. */
@@ -41,7 +42,6 @@ export function StickerHero({
       ? []
       : [{ source: hair, box: partBox, count: hairFrame.count, head: scene.head, index, tint }];
   const thing = { box: partBox, count: wornFrame.count, head: scene.head };
-  const onLoad = () => setReady((count) => count + 1);
 
   const layers: readonly Layer[] = [
     ...strand(hairFrame.edge),
@@ -58,27 +58,26 @@ export function StickerHero({
     { ...kid, index: kidFrame.pajamas, tint: look.pajamas },
     { ...kid, index: kidFrame.lines },
   ];
+  const settle = (source: number) =>
+    setSettled((before) => (before.has(source) ? before : new Set(before).add(source)));
+  const ready = [scene.page, ...layers.map((layer) => layer.source)].every((s) => settled.has(s));
   return (
     <View
       testID="sticker-hero"
       pointerEvents="none"
       // Shown once every part is in, so nobody sees the child without hair.
-      style={[
-        styles.page,
-        { transform: [{ scale: side / pageSide }] },
-        ready <= layers.length && styles.hidden,
-      ]}
+      style={[styles.page, { transform: [{ scale: side / pageSide }] }, !ready && styles.hidden]}
     >
       <Image
         source={scene.page}
         style={styles.whole}
         contentFit="fill"
         accessible={false}
-        onLoad={onLoad}
-        onError={onLoad}
+        onLoad={() => settle(scene.page)}
+        onError={() => settle(scene.page)}
       />
       {layers.map((layer, i) => (
-        <Part key={i} {...layer} onLoad={onLoad} />
+        <Part key={i} {...layer} onLoad={() => settle(layer.source)} />
       ))}
     </View>
   );

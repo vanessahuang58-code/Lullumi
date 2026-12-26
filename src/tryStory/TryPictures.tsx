@@ -79,7 +79,11 @@ export function TryFace({ hero, size }: { readonly hero: TryHero; readonly size:
   const [picture, x, y, side] = face;
   const scale = size / side;
   return (
-    <View style={[styles.face, { width: size, height: size }]} accessibilityRole="image">
+    <View
+      style={[styles.face, { width: size, height: size }]}
+      accessibilityRole="image"
+      aria-hidden
+    >
       <View style={{ position: 'absolute', left: -x * scale, top: -y * scale }}>
         <StickerHero
           scene={scenes.get(picture)!}
@@ -117,9 +121,13 @@ function SquarePicture({
   );
 }
 
-/** The size that fits `text` into `room`: rounded letters are at most about 0.68 of their size wide. */
+/** About how wide a bold rounded letter is, as a share of its size, rounded up. */
+const letterWidth = (letter: string) =>
+  /[mw]/i.test(letter) ? 1 : letter !== letter.toLowerCase() ? 0.76 : 0.64;
+
+/** The size, up to `size`, that fits `text` into `room` on one line. */
 const fitted = (text: string, size: number, room: number) =>
-  Math.min(size, room / (0.68 * text.length));
+  Math.min(size, room / [...text].reduce((wide, letter) => wide + letterWidth(letter), 0));
 
 const outline = [0, 45, 90, 135, 180, 225, 270, 315].map((degrees) => {
   const turn = (degrees * Math.PI) / 180;

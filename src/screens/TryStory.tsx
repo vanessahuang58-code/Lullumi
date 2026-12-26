@@ -53,8 +53,8 @@ const askAfterMs = 1500;
 export function TryStory() {
   const [hero, setHero] = useState(firstHero);
   const [place, setPlace] = useState<Place>('make');
-  /** The pop-up's title while it shows. */
-  const [asking, setAsking] = useState<string>();
+  /** The pop-up; it keeps its title while it fades away. */
+  const [popUp, setPopUp] = useState({ title: '', open: false });
   /** Whether the grown-up was asked at the end once; reading again stays quiet. */
   const [asked, setAsked] = useState(false);
 
@@ -62,12 +62,16 @@ export function TryStory() {
     if (place !== 'end' || asked || !isTrying()) return;
     const timer = setTimeout(() => {
       setAsked(true);
-      setAsking('Did you like this?');
+      setPopUp({ title: 'Did you like this?', open: true });
     }, askAfterMs);
     return () => clearTimeout(timer);
   }, [place, asked]);
 
-  const seeMore = () => setAsking('There’s much more to try');
+  function seeMore() {
+    // Looked up at the end: no need to ask about it too.
+    if (place === 'end') setAsked(true);
+    setPopUp({ title: 'There’s much more to try', open: true });
+  }
 
   return (
     <>
@@ -100,9 +104,9 @@ export function TryStory() {
         </Band>
       </BandPage>
       <AccountDialog
-        title={asking ?? ''}
-        open={asking !== undefined}
-        onClose={() => setAsking(undefined)}
+        title={popUp.title}
+        open={popUp.open}
+        onClose={() => setPopUp({ ...popUp, open: false })}
       />
     </>
   );
@@ -359,7 +363,7 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
   },
   picked: {
-    borderColor: '#ffffff',
+    borderColor: brand.silverEdge,
     boxShadow: `0 0 0 3px ${brand.violet}, 0 0 18px ${brand.silverGlow}`,
   },
   more: { borderColor: brand.silverEdge, justifyContent: 'flex-end' },
