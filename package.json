@@ -7,6 +7,7 @@
     "@data-client/react": "^0.19.2",
     "@reactive/silk-core": "file:./vendor/silk/silk-core.tgz",
     "@reactive/silk-native": "file:./vendor/silk/silk-native.tgz",
+    "@supabase/supabase-js": "^2.121.0",
     "expo": "~58.1.1",
     "expo-constants": "~58.0.16",
     "expo-font": "~58.0.12",
