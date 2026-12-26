@@ -244,24 +244,45 @@ export function wordOption(label: string): Option {
   };
 }
 
-/** Nothing worn or no markings: an empty cell with a soft cross. */
+/** Nothing worn or no markings: the "not this" ring, with its word under it. */
 export function noneOption(label = 'None'): Option {
   return {
     label,
-    render: ({ w, h }) => (
-      <View style={{ width: w, height: h, alignItems: 'center', justifyContent: 'center' }}>
-        <View
-          style={{
-            width: h * 0.5,
-            height: h * 0.5,
-            borderRadius: h,
-            borderWidth: 2.5,
-            borderColor: storybook.accent,
-            opacity: 0.55,
-          }}
-        />
-      </View>
-    ),
+    render: ({ w, h }) => {
+      const ring = h * 0.42;
+      return (
+        <View style={{ width: w, height: h, alignItems: 'center', justifyContent: 'center' }}>
+          <View
+            style={{
+              width: ring,
+              height: ring,
+              borderRadius: ring,
+              borderWidth: 3.5,
+              borderColor: storybook.ink,
+              alignItems: 'center',
+              justifyContent: 'center',
+            }}
+          >
+            <View
+              style={{
+                width: ring - 5,
+                height: 3.5,
+                backgroundColor: storybook.ink,
+                transform: [{ rotate: '-45deg' }],
+              }}
+            />
+          </View>
+          {h > 60 ? (
+            <Text
+              role="label"
+              style={{ color: storybook.ink, fontSize: 15, fontWeight: '700', marginTop: 5 }}
+            >
+              {label}
+            </Text>
+          ) : null}
+        </View>
+      );
+    },
   };
 }
 

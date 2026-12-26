@@ -55,24 +55,15 @@ export function Choices({
   const step = (by: number) => pick((Math.max(picked, 0) + by + n) % n);
 
   const choices = options.map((option, index) => {
-    const on = isOn(index);
     return (
-      <Pressable
+      <Choice
         key={option.label}
-        accessibilityRole={steps ? 'radio' : 'checkbox'}
-        accessibilityLabel={option.label}
-        {...a11yState({ checked: on })}
-        onPress={() => pick(index)}
-        style={({ pressed }) => [
-          styles.choice,
-          { width: size.w, height: size.h, borderRadius: option.round ? size.h / 2 : 18 },
-          option.round ? styles.dot : styles.tile,
-          on && (option.round ? styles.dotOn : styles.tileOn),
-          pressed && styles.pressed,
-        ]}
-      >
-        {option.render(size)}
-      </Pressable>
+        option={option}
+        on={isOn(index)}
+        size={size}
+        onPick={() => pick(index)}
+        role={steps ? 'radio' : 'checkbox'}
+      />
     );
   });
   return (
@@ -119,7 +110,40 @@ export function Choices({
   );
 }
 
-function Arrow({
+/** One choice to tap: its picture on glass, with a gold edge once picked. */
+export function Choice({
+  option,
+  on,
+  size,
+  onPick,
+  role = 'radio',
+}: {
+  readonly option: Option;
+  readonly on: boolean;
+  readonly size: { readonly w: number; readonly h: number };
+  readonly onPick: () => void;
+  readonly role?: 'radio' | 'checkbox';
+}) {
+  return (
+    <Pressable
+      accessibilityRole={role}
+      accessibilityLabel={option.label}
+      {...a11yState({ checked: on })}
+      onPress={onPick}
+      style={({ pressed }) => [
+        styles.choice,
+        { width: size.w, height: size.h, borderRadius: option.round ? size.h / 2 : 18 },
+        option.round ? styles.dot : styles.tile,
+        on && (option.round ? styles.dotOn : styles.tileOn),
+        pressed && styles.pressed,
+      ]}
+    >
+      {option.render(size)}
+    </Pressable>
+  );
+}
+
+export function Arrow({
   label,
   onPress,
   back = false,

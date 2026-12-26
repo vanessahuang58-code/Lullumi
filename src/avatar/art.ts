@@ -178,6 +178,12 @@ export const freckleDots: Readonly<Record<Kid, readonly (readonly [number, numbe
   ],
 };
 
+/** Where each kid's jaw sheets go, one for every face shape. */
+export const jawBox: Readonly<Record<Kid, readonly [number, number, number, number]>> = {
+  girl: [140, 88, 160, 130],
+  boy: [96, 140, 180, 136],
+};
+
 /** Each kid's eyes, left then right: accessories are placed from them. */
 export const eyes: Readonly<
   Record<Kid, readonly [readonly [number, number], readonly [number, number]]>

@@ -18,6 +18,7 @@ import {
   surprise,
   switchCompanion,
   toggleAccessory,
+  wearOutfit,
   type LookValues,
 } from '@/avatar/look';
 import {
@@ -29,10 +30,11 @@ import {
   companions,
   cutOf,
   eyeColors,
+  faceShapes,
   freckles,
   garmentColor,
-  shoesFor,
-  shoesWith,
+  bottomOf,
+  looseBottoms,
   hairColors,
   heights,
   type Kid,
@@ -49,6 +51,7 @@ import {
   skinTones,
   smiles,
 } from '@/avatar/options';
+import { FoldingChoices } from '@/avatar/FoldingChoices';
 import { OptionGrid } from '@/avatar/OptionGrid';
 import { OptionRow, type Option } from '@/avatar/OptionRow';
 import { type Cheer, Stage } from '@/avatar/Stage';
@@ -468,14 +471,16 @@ const closeUp = {
   hair: { girl: [2, -66, 346], boy: [-8, -58, 344] },
   magic: { girl: [-14, -110, 372], boy: [-22, -88, 372] },
   back: { girl: [70, 190, 240], boy: [58, 238, 236] },
-  outfit: { girl: [96, 186, 226], boy: [22, 236, 330] },
+  set: { girl: [60, 184, 312], boy: [-14, 236, 396] },
+  top: { girl: [94, 184, 222], boy: [36, 236, 290] },
+  bottom: { girl: [96, 248, 230], boy: [48, 362, 290] },
   shoes: { girl: [116, 440, 220], boy: [52, 560, 310] },
   shoeTile: { girl: [116, 396, 214], boy: [52, 486, 310] },
   freckles: { girl: [176, 98, 108], boy: [122, 150, 132] },
   eyes: { girl: [150, 88, 146], boy: [116, 140, 146] },
+  face: { girl: [92, 46, 214], boy: [58, 92, 224] },
   smile: { girl: [172, 116, 112], boy: [138, 172, 122] },
 } as const satisfies Record<string, Readonly<Record<Kid, readonly [number, number, number]>>>;
-const trousersCloseUp = [66, 188, 292] as const;
 
 /** A choice shown on the child's own character. */
 function kidOption(
@@ -488,6 +493,13 @@ function kidOption(
     label,
     render: (size) => <KidWindow look={look} parts={parts} view={view} size={size} />,
   };
+}
+
+/** The look with bare legs, so no hem hides the tops of boots. */
+function bareLegged(look: LookValues): LookValues {
+  const { outfits, bottoms } = kidLayers[look.kid];
+  const outfit = outfits.findIndex((o) => bottoms.some((b) => b.bare && b.name === o.bottom));
+  return { ...look, outfit, pants: bottoms.findIndex((b) => b.name === outfits[outfit]?.bottom) };
 }
 
 /** The choices of one tab, each shown on the child's own character where it can be. */
@@ -599,53 +611,99 @@ function KidChoices({
       );
     case 'Face':
       return (
-        <>
-          <Choices
-            strip={strip}
-            title="Smile"
-            options={smiles.map((name, smile) =>
-              kidOption(name, { ...look, smile }, 'head', closeUp.smile[kid]),
-            )}
-            picked={look.smile}
-            onPick={pick('eyes', 'smile')}
-            size={{ w: 88, h: 68 }}
-          />
-          <Choices
-            strip={strip}
-            title="Eye Color"
-            options={eyeColors.map(([name], eye) =>
-              kidOption(name, { ...look, eye }, 'head', closeUp.eyes[kid]),
-            )}
-            picked={look.eye}
-            onPick={pick('eyes', 'eye')}
-            size={{ w: 96, h: 58 }}
-          />
-        </>
-      );
-    case 'Outfit':
-      return (
-        <Choices
-          strip={strip}
-          title="Outfit"
-          options={layers.outfits.map(({ name, box }, outfit) =>
-            kidOption(
-              name,
-              { ...look, outfit, shoeStyle: shoesWith(kid, outfit) },
-              'clothes',
-              // Trousers reach her shoes, so their picture takes in more of her.
-              kid === 'girl' && box[3] > 200 ? trousersCloseUp : closeUp.outfit[kid],
-            ),
-          )}
-          picked={look.outfit}
-          onPick={(outfit) => {
-            // An outfit comes with its own shoes; another pair can go on after.
-            if (outfit !== look.outfit)
-              onChange('outfit', { ...look, outfit, shoeStyle: shoesWith(kid, outfit) });
-          }}
-          size={{ w: 108, h: 120 }}
+        <FoldingChoices
+          sets={[
+            {
+              title: 'Smile',
+              options: smiles.map((name, smile) =>
+                kidOption(name, { ...look, smile }, 'head', closeUp.smile[kid]),
+              ),
+              picked: look.smile,
+              onPick: pick('eyes', 'smile'),
+              shape: 0.77,
+            },
+            {
+              title: 'Eye Color',
+              options: eyeColors.map(([name], eye) =>
+                kidOption(name, { ...look, eye }, 'head', closeUp.eyes[kid]),
+              ),
+              picked: look.eye,
+              onPick: pick('eyes', 'eye'),
+              shape: 0.6,
+            },
+            {
+              title: 'Face Shape',
+              options: faceShapes.map((name, faceShape) =>
+                kidOption(name, { ...look, faceShape }, 'head', closeUp.face[kid]),
+              ),
+              picked: look.faceShape,
+              onPick: pick('eyes', 'faceShape'),
+              shape: 0.86,
+            },
+          ]}
         />
       );
-    case 'Colors':
+    case 'Outfit': {
+      const all = layers.outfits.map((_, i) => i);
+      const sets = all.filter((i) => layers.outfits[i]!.set);
+      const tops = all.filter((i) => !layers.outfits[i]!.set);
+      const loose = looseBottoms(kid);
+      const isSet = sets.includes(look.outfit);
+      /** Under a set, a bottom is shown and picked with the first top. */
+      const withTop = isSet ? wearOutfit(look, tops[0]!) : look;
+      const outfits = (title: string, own: readonly number[], view: 'set' | 'top') => ({
+        title,
+        options: own.map((outfit) =>
+          kidOption(
+            layers.outfits[outfit]!.name,
+            wearOutfit(look, outfit),
+            'clothes',
+            closeUp[view][kid],
+          ),
+        ),
+        picked: own.indexOf(look.outfit),
+        onPick: (i: number) => {
+          if (own[i] !== look.outfit) onChange('outfit', wearOutfit(look, own[i]!));
+        },
+        shape: 1.25,
+      });
+      return (
+        <FoldingChoices
+          first={isSet ? 0 : 1}
+          sets={[
+            outfits('Outfit sets', sets, 'set'),
+            outfits('Tops', tops, 'top'),
+            {
+              title: 'Bottoms',
+              options: loose.map((pants) =>
+                kidOption(
+                  layers.bottoms[pants]!.name,
+                  { ...withTop, pants },
+                  'clothes',
+                  closeUp.bottom[kid],
+                ),
+              ),
+              picked: isSet ? -1 : loose.indexOf(look.pants),
+              onPick: (i) => {
+                if (isSet || loose[i] !== look.pants)
+                  onChange('outfit', { ...withTop, pants: loose[i]! });
+              },
+              shape: 1.25,
+            },
+          ]}
+        />
+      );
+    }
+    case 'Colors': {
+      const outfit = layers.outfits[look.outfit]!;
+      if (outfit.own)
+        return (
+          <Text role="body" style={styles.ownColors}>
+            {`The ${outfit.name.toLowerCase()} keeps its own colors.`}
+          </Text>
+        );
+      const parts = bottomOf(look) < 0 ? (['top'] as const) : (['top', 'bottom'] as const);
+      const shownCloth = parts.length > 1 ? cloth : 'top';
       return (
         <>
           <View
@@ -653,14 +711,14 @@ function KidChoices({
             accessibilityRole="radiogroup"
             accessibilityLabel="Which part"
           >
-            {(['top', 'bottom'] as const).map((part) => (
+            {parts.map((part) => (
               <Pressable
                 key={part}
                 accessibilityRole="radio"
                 accessibilityLabel={part === 'top' ? 'Top' : 'Bottom'}
-                {...a11yState({ checked: cloth === part })}
+                {...a11yState({ checked: shownCloth === part })}
                 onPress={() => setCloth(part)}
-                style={[styles.half, cloth === part && styles.halfOn]}
+                style={[styles.half, shownCloth === part && styles.halfOn]}
               >
                 <Text role="label" style={styles.halfText} accessible={false}>
                   {part === 'top' ? 'Top' : 'Bottom'}
@@ -668,7 +726,7 @@ function KidChoices({
               </Pressable>
             ))}
           </View>
-          {cloth === 'top' ? (
+          {shownCloth === 'top' ? (
             <>
               {colorRow('Top Color', 'outfit', 'top', 'topColor')}
               {patternRow('Top Pattern', 'outfit', 'top', look.topColor)}
@@ -681,25 +739,18 @@ function KidChoices({
           )}
         </>
       );
+    }
     case 'Shoes': {
-      const shoes = shoesFor(kid, look.outfit);
-      // Shown on bare legs, so trousers don't hide the tops of boots.
-      const bareLegs = layers.outfits.findIndex((o) => o.bare);
       return (
         <>
           <Choices
             strip={strip}
             title="Shoe Style"
-            options={shoes.map((shoeStyle) =>
-              kidOption(
-                layers.shoeStyles[shoeStyle]!.name,
-                { ...look, shoeStyle, outfit: shoeStyle ? bareLegs : look.outfit },
-                'clothes',
-                closeUp.shoeTile[kid],
-              ),
+            options={layers.shoeStyles.map(({ name }, shoeStyle) =>
+              kidOption(name, { ...bareLegged(look), shoeStyle }, 'clothes', closeUp.shoeTile[kid]),
             )}
-            picked={shoes.indexOf(look.shoeStyle)}
-            onPick={(i) => pick('shoes', 'shoeStyle')(shoes[i]!)}
+            picked={look.shoeStyle}
+            onPick={pick('shoes', 'shoeStyle')}
             size={tile}
           />
           {colorRow('Shoe Color', 'shoes', 'shoes', 'shoeColor')}
@@ -714,24 +765,31 @@ function KidChoices({
         <Choices
           strip={false}
           title="Add a Little Magic"
-          options={own.map((a) => {
-            const accessory = all[a]!;
-            const { name, place, sheet, back } = accessory;
-            const wearing = { ...look, accessories: [a] };
-            if (sheet === 'hair') return kidOption(name, wearing, 'all', closeUp.magic[kid]);
-            // Worn on the back, so only the kid shows what it is.
-            if (place === 'bag' && back) return kidOption(name, wearing, 'all', closeUp.back[kid]);
-            return accessoryOption(accessory, kid);
-          })}
+          options={[noneOption('None')].concat(
+            own.map((a) => {
+              const accessory = all[a]!;
+              const { name, place, sheet, back } = accessory;
+              const wearing = { ...look, accessories: [a] };
+              if (sheet === 'hair') return kidOption(name, wearing, 'all', closeUp.magic[kid]);
+              // Worn on the back, so only the kid shows what it is.
+              if (place === 'bag' && back)
+                return kidOption(name, wearing, 'all', closeUp.back[kid]);
+              return accessoryOption(accessory, kid);
+            }),
+          )}
           picked={-1}
-          isOn={(i) => look.accessories.includes(own[i]!)}
+          isOn={(i) => (i ? look.accessories.includes(own[i - 1]!) : !look.accessories.length)}
           says={
             look.accessories.length
               ? look.accessories.map((a) => all[a]!.name).join(', ')
               : 'Tap to wear or take off'
           }
           onPick={(i) => {
-            const a = own[i]!;
+            if (!i) {
+              if (look.accessories.length) onChange('hair', { ...look, accessories: [] });
+              return;
+            }
+            const a = own[i - 1]!;
             const { place } = all[a]!;
             onChange(place === 'neck' || place === 'bag' ? 'outfit' : 'hair', {
               ...look,
@@ -1029,6 +1087,7 @@ function MainButton({
 }
 
 const styles = StyleSheet.create({
+  ownColors: { color: storybook.onGlass, textAlign: 'center', padding: 24 },
   page: { flex: 1, backgroundColor: storybook.sky },
   sky: { position: 'absolute', inset: 0 },
   fill: { flex: 1 },

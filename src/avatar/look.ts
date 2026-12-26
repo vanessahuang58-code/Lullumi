@@ -5,15 +5,18 @@ import { loadSaved, save } from '@/storage/device';
 import {
   accessories,
   accessoriesFor,
+  bottomWith,
   clothColors,
   clothPatterns,
   companions,
   eyeColors,
+  faceShapes,
   freckles,
   hairColors,
   heights,
   kidLayers,
   kids,
+  looseBottoms,
   markingsFor,
   petEyeColors,
   petFurColors,
@@ -33,12 +36,15 @@ export interface LookValues {
   readonly eye: number;
   readonly freckles: number;
   readonly smile: number;
+  readonly faceShape: number;
   readonly height: number;
   /** An index into the kid's own hairstyles, `kidLayers[kid].hair`. */
   readonly hairStyle: number;
   readonly hairColor: number;
   /** An index into the kid's own outfits, `kidLayers[kid].outfits`. */
   readonly outfit: number;
+  /** The bottom worn with a top, an index into `kidLayers[kid].bottoms`. A set brings its own. */
+  readonly pants: number;
   /** Patterns and colours; colour 0 is the one the outfit was painted in. */
   readonly top: number;
   readonly topColor: number;
@@ -112,9 +118,11 @@ export function startingLook(kid: Kid, companion = 0): LookValues {
     kid,
     ...painted[kid],
     smile: 0,
+    faceShape: 0,
     height: 1,
     hairStyle: 0,
     outfit: 0,
+    pants: bottomWith(kid, 0),
     top: 0,
     topColor: 0,
     bottom: 0,
@@ -123,6 +131,31 @@ export function startingLook(kid: Kid, companion = 0): LookValues {
     shoes: 0,
     shoeColor: 0,
     ...friendStart(companion),
+  };
+}
+
+/** The loose bottom that goes with an outfit; a set leaves the first top's, for when it comes off. */
+function matchFor(kid: Kid, outfit: number): number {
+  const own = bottomWith(kid, outfit);
+  return looseBottoms(kid).includes(own) ? own : bottomWith(kid, 0);
+}
+
+/**
+ * Puts on another top or set, with the shoes that go with it. A top brings its
+ * matching bottom and colours too, unless the child picked another bottom
+ * before: then theirs stays.
+ */
+export function wearOutfit(look: LookValues, outfit: number): LookValues {
+  const { outfits } = kidLayers[look.kid];
+  const matched = outfits[look.outfit]?.set || look.pants === matchFor(look.kid, look.outfit);
+  return {
+    ...look,
+    outfit,
+    pants: matched ? matchFor(look.kid, outfit) : look.pants,
+    shoeStyle:
+      look.shoeStyle === shoesWith(look.kid, look.outfit)
+        ? shoesWith(look.kid, outfit)
+        : look.shoeStyle,
   };
 }
 
@@ -138,10 +171,12 @@ export class AvatarLook extends Entity implements LookValues {
   readonly eye: number = girlStart.eye;
   readonly freckles: number = girlStart.freckles;
   readonly smile: number = girlStart.smile;
+  readonly faceShape: number = girlStart.faceShape;
   readonly height: number = girlStart.height;
   readonly hairStyle: number = girlStart.hairStyle;
   readonly hairColor: number = girlStart.hairColor;
   readonly outfit: number = 0;
+  readonly pants: number = girlStart.pants;
   readonly top: number = 0;
   readonly topColor: number = 0;
   readonly bottom: number = 0;
@@ -181,10 +216,12 @@ export class AvatarLook extends Entity implements LookValues {
       eye: pick(input.eye, eyeColors.length, start.eye),
       freckles: pick(input.freckles, freckles.length, start.freckles),
       smile: pick(input.smile, smiles.length, start.smile),
+      faceShape: pick(input.faceShape, faceShapes.length, start.faceShape),
       height: pick(input.height, heights.length, start.height),
       hairStyle: pick(input.hairStyle, kidLayers[kid].hair.length, 0),
       hairColor: pick(input.hairColor, hairColors.length, start.hairColor),
       outfit,
+      pants: looseBottoms(kid).includes(input.pants!) ? input.pants! : matchFor(kid, outfit),
       top: pick(input.top, clothPatterns.length, 0),
       topColor: pick(input.topColor, clothColors.length, 0),
       bottom: pick(input.bottom, clothPatterns.length, 0),
@@ -244,10 +281,12 @@ export function surprise(
   // Mostly plain cloth, so a pattern is a treat.
   const pattern = (count: number) => (random() < 0.35 ? any(count) : 0);
   const outfit = other(layers.outfits.length, look.outfit);
+  const loose = looseBottoms(look.kid);
   return {
     ...look,
     outfit,
-    shoeStyle: shoesWith(look.kid, outfit),
+    pants: random() < 0.6 ? matchFor(look.kid, outfit) : loose[any(loose.length)]!,
+    shoeStyle: any(layers.shoeStyles.length),
     topColor: any(clothColors.length),
     top: pattern(clothPatterns.length),
     bottomColor: any(clothColors.length),
@@ -278,6 +317,7 @@ const choiceNames: Readonly<
       | 'kid'
       | 'hairStyle'
       | 'outfit'
+      | 'pants'
       | 'shoeStyle'
       | 'accessories'
       | 'petMarkings'
@@ -291,6 +331,7 @@ const choiceNames: Readonly<
   eye: eyeColors.map(([name]) => name),
   freckles,
   smile: smiles,
+  faceShape: faceShapes,
   height: heights.map(([name]) => name),
   hairColor: hairColors.map(([name]) => name),
   top: clothPatterns,
@@ -312,6 +353,7 @@ type SavedLook = {
   readonly kid?: unknown;
   readonly hairStyle?: unknown;
   readonly outfit?: unknown;
+  readonly pants?: unknown;
   readonly shoeStyle?: unknown;
   readonly accessories?: unknown;
   readonly petMarkings?: unknown;
@@ -327,6 +369,7 @@ export function lookToSaved(look: LookValues): SavedLook {
   for (const key of choiceKeys) saved[key] = choiceNames[key][look[key]];
   saved.hairStyle = kidLayers[look.kid].hair[look.hairStyle];
   saved.outfit = kidLayers[look.kid].outfits[look.outfit]?.name;
+  saved.pants = kidLayers[look.kid].bottoms[look.pants]?.name;
   saved.shoeStyle = kidLayers[look.kid].shoeStyles[look.shoeStyle]?.name;
   saved.accessories = look.accessories.map((a) => accessoryNames[a]);
   saved.petMarkings = markingsFor(look.companion)[look.petMarkings];
@@ -365,8 +408,67 @@ const oldHair: Readonly<Record<Kid, Readonly<Record<string, string>>>> = {
   },
 };
 
+/** Outfits from before tops and bottoms came apart (12-26), and the closest one now. */
+const oldOutfits: Readonly<Record<Kid, Readonly<Record<string, string>>>> = {
+  girl: {
+    'Cozy knit and jeans': 'Cable knit sweater',
+    'Moon hoodie and jeans': 'Moon hoodie',
+    'Yoga set': 'Soft long sleeve',
+    'Wrap yoga set': 'Soft long sleeve',
+    'Tee and denim skirt': 'Star tee',
+    'Pom-pom knit set': 'Cable knit sweater',
+    'Star sweater': 'Cable knit sweater',
+    'Star jacket': 'Zip hoodie',
+    'Layered tee': 'Star tee',
+    'Star sweater and jeans': 'Cable knit sweater',
+    'Hoodie and joggers': 'Zip hoodie',
+    'Blouse and wide pants': 'Flutter top',
+    'Jacket and cargo pants': 'Denim jacket',
+  },
+  boy: {
+    'Star hoodie': 'Zip hoodie',
+    'Gym set': 'Basketball set',
+    'Fluffy denim jacket': 'Star jacket',
+    'Plaid suit': 'Suit jacket',
+    'Grid shirt and jeans': 'Polo shirt',
+    'Karate gi': 'Basketball set',
+    'Patch jacket': 'Star jacket',
+    'Pocket hoodie': 'Zip hoodie',
+    'Open jacket': 'Star jacket',
+    'Star sweater': 'Quarter-zip sweater',
+    'Button jacket': 'Suit jacket',
+  },
+};
+const oldShoes: Readonly<Record<Kid, Readonly<Record<string, string>>>> = {
+  girl: {
+    Classic: 'Star sneakers',
+    'Chunky sneakers': 'Star sneakers',
+    'Canvas sneakers': 'Star sneakers',
+    Trainers: 'Star sneakers',
+    'Slip-ons': 'Star sneakers',
+    'Black strap shoes': 'Star sneakers',
+    'Cream strap shoes': 'Star sneakers',
+    'Bow boots': 'Lace-up boots',
+    'Fluffy boots': 'Lace-up boots',
+    'Rain boots': 'Lace-up boots',
+    'Space boots': 'Lace-up boots',
+  },
+  boy: {
+    Classic: 'White sneakers',
+    Trainers: 'White sneakers',
+    'High-tops': 'White sneakers',
+    'Dress shoes': 'White sneakers',
+    'Slip-ons': 'White sneakers',
+    'Fluffy boots': 'White sneakers',
+    'Rain boots': 'White sneakers',
+    'Space boots': 'White sneakers',
+  },
+};
+
 /** What accessories saved under another name are now called. */
 const oldAccessories: Readonly<Record<string, string>> = { 'Pink flowers': 'Hibiscus' };
+/** Eye colours no longer offered, and the nearest one that is. */
+const oldEyes: Readonly<Record<string, string>> = { Emerald: 'Dark green' };
 /** Cloth patterns no longer offered, and the nearest one that is. */
 const oldPatterns: Readonly<Record<string, string>> = {
   Pinstripes: 'Stripes',
@@ -406,11 +508,8 @@ export function lookFromSaved(stored: SavedLook | null | undefined): Partial<Loo
   if (typeof saved.kid === 'string') look.kid = saved.kid;
   for (const key of choiceKeys) {
     const name = saved[key];
-    const value =
-      (key === 'top' || key === 'bottom') && typeof name === 'string'
-        ? (oldPatterns[name] ?? name)
-        : name;
-    const i = typeof value === 'string' ? choiceNames[key].indexOf(value) : -1;
+    const renamed = key === 'top' || key === 'bottom' ? oldPatterns : key === 'eye' ? oldEyes : {};
+    const i = typeof name === 'string' ? choiceNames[key].indexOf(renamed[name] ?? name) : -1;
     if (i >= 0) look[key] = i;
   }
   if (Array.isArray(saved.accessories))
@@ -435,10 +534,16 @@ export function lookFromSaved(stored: SavedLook | null | undefined): Partial<Loo
     own(
       'outfit',
       kidLayers[kid].outfits.map((o) => o.name),
+      oldOutfits[kid],
+    );
+    own(
+      'pants',
+      kidLayers[kid].bottoms.map((b) => b.name),
     );
     own(
       'shoeStyle',
       kidLayers[kid].shoeStyles.map((s) => s.name),
+      oldShoes[kid],
     );
   }
   if (typeof look.companion === 'number') {

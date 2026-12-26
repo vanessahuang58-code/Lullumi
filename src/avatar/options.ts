@@ -9,27 +9,44 @@ export const kidNames: Readonly<Record<Kid, string>> = { girl: 'Girl', boy: 'Boy
 
 type Box = readonly [x: number, y: number, w: number, h: number];
 
-/** An outfit: the colours it was painted in, and where its sheets sit. */
+/** A top, or a whole outfit set that can't be taken apart: its colour and where its sheet sits. */
 export interface Outfit {
   readonly name: string;
-  readonly top: string;
-  readonly bottom: string;
+  readonly color: string;
   readonly box: Box;
-  /** The shoes it was painted with. Only outfits that bring their own bare legs name them. */
-  readonly shoes?: string;
-  /** Whether its trousers fall over the shoes. */
-  readonly over?: boolean;
-  /** Whether it leaves the legs bare; else only the ankles show under it. */
+  /** The bottom it goes with: a set's own, or the match a top is put on with. A dress has none. */
+  readonly bottom: string | null;
+  /** The colour its bottom has with it, when that differs from the bottom's own. */
+  readonly bottomColor?: string;
+  /** The shoes it is put on with. */
+  readonly shoes: string;
+  /** A set: it is worn whole. */
+  readonly set?: boolean;
+  /** A set that always keeps its own colours, like a costume. */
+  readonly own?: boolean;
+  /** A dress that leaves the legs bare. */
   readonly bare?: boolean;
-  readonly hands: Box;
-  /** Where its hand holds a bag. */
-  readonly grip: readonly [number, number];
+  /** Whether its hands rest in the pockets. */
+  readonly pocket?: boolean;
+}
+
+/** Trousers, shorts or a skirt. */
+export interface Bottom {
+  readonly name: string;
+  readonly color: string;
+  readonly box: Box;
+  /** Part of a set, so it is never offered alone. */
+  readonly set?: boolean;
+  /** Whether it leaves the legs bare. */
+  readonly bare?: boolean;
+  /** Whether it is so slim that tall boots go over it. */
+  readonly slim?: boolean;
 }
 
 /**
- * Each kid's painted layers: every hairstyle and outfit is cut to fit the same
- * body, so any of them can be swapped in. Boxes say where a sheet's frames sit
- * on the kid; the sheets themselves are in kid-sheets.ts.
+ * Each kid's painted layers: every hairstyle, top, bottom and pair of shoes is
+ * cut to fit the same body, so any of them can be swapped in. Boxes say where a
+ * sheet's frames sit on the kid; the sheets themselves are in kid-sheets.ts.
  */
 export interface KidLayers {
   readonly hair: readonly string[];
@@ -39,19 +56,22 @@ export interface KidLayers {
   readonly fire: readonly Box[];
   readonly electric: readonly Box[];
   readonly outfits: readonly Outfit[];
+  readonly bottoms: readonly Bottom[];
   readonly face: Box;
-  readonly body: Box;
-  /** Bare legs, for the outfits that come without the painted body. */
+  /** Bare legs, for skirts and shorts; the shoes bring the ankle. */
   readonly legs: Box;
   /** The shoes this kid can wear with any outfit, and the colour each was painted in. */
   readonly shoeStyles: readonly {
     readonly name: string;
     readonly color: string;
     readonly box: Box;
-    /** Whether narrow trousers tuck into them. */
+    /** Whether they are so tall that trousers fall over them, or slim ones tuck in. */
     readonly boots?: boolean;
   }[];
-  /** Half the width of the fist that holds a bag. */
+  /** Where a bag hangs, and half the width of the fist that holds it. */
+  readonly grip: readonly [number, number];
+  /** The same with that hand in a pocket: the bag hangs from the wrist. */
+  readonly gripPocket?: readonly [number, number];
   readonly gripSize: number;
 }
 export const kidLayers = kidLayersJson as unknown as Readonly<Record<Kid, KidLayers>>;
@@ -100,23 +120,41 @@ export const hairColors: readonly Named[] = [
 export const eyeColors: readonly Named[] = [
   ['Dark brown', '#3E2418'],
   ['Brown', '#5A3426'],
-  ['Hazel', '#8A6A3A'],
-  ['Amber', '#B07A2A'],
-  ['Gold', '#C9962E'],
-  ['Green', '#3F8A6A'],
-  ['Emerald', '#2E7A4E'],
-  ['Teal', '#2F8A8A'],
-  ['Blue', '#4F7FC0'],
-  ['Sky blue', '#6FA8DC'],
+  ['Hazel', '#8F6B33'],
+  ['Amber', '#C9781E'],
+  ['Honey', '#D9A766'],
+  ['Gold', '#F2C531'],
+  ['Dark green', '#1F5A3A'],
+  ['Green', '#4E9A5A'],
+  ['Lime', '#A6DB3C'],
+  ['Mint', '#B5EBCB'],
+  ['Teal', '#1F8F8F'],
+  ['Aqua', '#7FE0DC'],
   ['Navy', '#2E3F7A'],
-  ['Grey', '#7A7F88'],
-  ['Violet', '#8A5AA8'],
-  ['Lilac', '#A98ACB'],
-  ['Rose', '#B5677F'],
+  ['Blue', '#3F78D0'],
+  ['Sky blue', '#9CD3F7'],
+  ['Ice blue', '#D8F0FC'],
+  ['Silver', '#DFE3EA'],
+  ['Grey', '#A3A9B4'],
+  ['Violet', '#7A45B0'],
+  ['Lilac', '#BFA0E6'],
+  ['Lavender', '#E6DAFA'],
+  ['Rose', '#C85A7C'],
+  ['Pink', '#F59DBB'],
+  ['Blush', '#FBD9E2'],
+  ['Peach', '#FBC59A'],
+  ['Copper', '#A8482A'],
+  ['Midnight', '#1B1722'],
 ];
 
 /** Smiles, in the order of their frames in the smile sheet. */
 export const smiles = ['Sweet', 'Happy', 'Big grin', 'Cheeky', 'Surprised', 'Shy'] as const;
+
+/**
+ * Face shapes, after the chart Vanessa sent (12-26). The first is the kids as they
+ * were painted. Each kid has a jaw sheet for every one, in this order.
+ */
+export const faceShapes = ['Round', 'Square', 'Oblong', 'Oval', 'Diamond', 'Heart'] as const;
 
 /** How tall the kid stands: its name and its size on the stage. */
 export const heights = [
@@ -219,36 +257,52 @@ function isDark(hex: string): boolean {
   return r * 0.3 + g * 0.59 + b * 0.11 < 150;
 }
 
-/** A garment's colour: the picked one, or the colour the worn outfit or shoes were painted in. */
-export function garmentColor(
-  look: { readonly kid: Kid; readonly outfit: number; readonly shoeStyle: number },
-  garment: Garment,
-  color: number,
-): string {
-  const picked = clothColors[color]?.[1];
+/** What a look wears: enough of it to know the clothes. */
+interface Clothed {
+  readonly kid: Kid;
+  readonly outfit: number;
+  readonly pants: number;
+  readonly shoeStyle: number;
+}
+
+/** The bottom a top is put on with, or a set's own, as an index into `bottoms`; -1 for a dress. */
+export function bottomWith(kid: Kid, outfit: number): number {
+  const { outfits, bottoms } = kidLayers[kid];
+  const own = outfits[outfit]?.bottom;
+  return own ? bottoms.findIndex((b) => b.name === own) : -1;
+}
+
+/** The bottom worn: a set's own, or the picked one. None under a dress. */
+export function bottomOf(look: Clothed): number {
+  return kidLayers[look.kid].outfits[look.outfit]?.set
+    ? bottomWith(look.kid, look.outfit)
+    : look.pants;
+}
+
+/** The bottoms that can go with any top, as indexes into `bottoms`. */
+export function looseBottoms(kid: Kid): number[] {
+  return kidLayers[kid].bottoms.flatMap((b, i) => (b.set ? [] : [i]));
+}
+
+/** A garment's colour: the picked one, or the one the worn clothes were painted in. */
+export function garmentColor(look: Clothed, garment: Garment, color: number): string {
+  const { outfits, bottoms, shoeStyles } = kidLayers[look.kid];
+  const outfit = outfits[look.outfit] ?? outfits[0]!;
+  const picked = garment !== 'shoes' && outfit.own ? undefined : clothColors[color]?.[1];
   if (picked) return picked;
-  const { outfits, shoeStyles } = kidLayers[look.kid];
-  return garment === 'shoes'
-    ? (shoeStyles[look.shoeStyle] ?? shoeStyles[0]!).color
-    : (outfits[look.outfit] ?? outfits[0]!)[garment];
+  if (garment === 'shoes') return (shoeStyles[look.shoeStyle] ?? shoeStyles[0]!).color;
+  if (garment === 'top') return outfit.color;
+  const bottom = bottoms[bottomOf(look)];
+  return (bottom?.name === outfit.bottom && outfit.bottomColor) || bottom?.color || outfit.color;
 }
 
-/**
- * The shoes that go with an outfit, as indexes into `shoeStyles`. The boy's
- * classic pair was painted under wide trouser hems, so it needs them over it.
- */
-export function shoesFor(kid: Kid, outfit: number): number[] {
-  const { outfits, shoeStyles } = kidLayers[kid];
-  const worn = outfits[outfit];
-  const all = shoeStyles.map((_, i) => i);
-  return kid === 'boy' && worn?.shoes && !worn.over ? all.slice(1) : all;
-}
-
-/** The shoes an outfit is put on with: its own, or the classic pair, first in the list. */
+/** The shoes an outfit is put on with, as an index into `shoeStyles`. */
 export function shoesWith(kid: Kid, outfit: number): number {
   const { outfits, shoeStyles } = kidLayers[kid];
-  const own = outfits[outfit]?.shoes;
-  return own ? shoeStyles.findIndex((s) => s.name === own) : 0;
+  return Math.max(
+    0,
+    shoeStyles.findIndex((s) => s.name === outfits[outfit]?.shoes),
+  );
 }
 
 /**

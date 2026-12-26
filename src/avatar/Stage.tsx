@@ -135,6 +135,7 @@ export function Stage({
     setTrick((t) => ({ kind, count: (t?.count ?? 0) + 1 }));
   }
 
+  // The boy stands wider, so his friend is smaller and further left, clear of his shoe.
   // A carried bag hangs where the friend sits, so they sit a step back.
   const behind = !friendOnly && worn.some((a) => a.place === 'bag');
   const friend = (
@@ -145,6 +146,11 @@ export function Stage({
           transformOrigin: `${friendSpot.x}px ${friendSpot.y}px`,
           transform: [{ translateX: -22 }, { translateY: -12 }, { scale: 0.86 }],
         },
+        !friendOnly &&
+          look.kid === 'boy' && {
+            transformOrigin: `${friendSpot.x}px ${friendSpot.y}px`,
+            transform: [{ translateX: -42 }, { translateY: behind ? -12 : 0 }, { scale: 0.72 }],
+          },
         friendOnly && {
           transformOrigin: `${friendSpot.x}px ${friendSpot.y}px`,
           transform: [

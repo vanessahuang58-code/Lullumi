@@ -8,6 +8,7 @@ import {
   freckleDots,
   hairOverLobe,
   headFit,
+  jawBox,
   kidSize,
   mouth,
   smileSheet,
@@ -20,6 +21,7 @@ import { bags, pieceFor } from './pieces';
 import {
   accessories,
   type Accessory,
+  bottomOf,
   eyeColors,
   garmentColor,
   hairColors,
@@ -69,20 +71,18 @@ const blinks: Readonly<Record<Kid, ReturnType<typeof blinkFor>>> = {
   boy: blinkFor(kidLayers.boy.face[3]),
 };
 
-/** Her socks, under every outfit. */
-const sockColor = '#F4E3D6';
-
 /** What each frame of a sheet holds, top to bottom. White shapes are tinted to a picked colour. */
 const headFrame = { hairBehind: 0, shadeBehind: 1, skin: 2, hair: 3, shade: 4, count: 5 } as const;
 /** Behind the kid twice, to fade between; a glow on the hair behind and in front; over it twice. */
 const magicFrame = { behind: [0, 1], hairBehind: 2, hair: 3, over: [4, 5], count: 6 } as const;
+/** The jaw drawn for one face shape, over the head's skin and under the hair. */
+const jawFrame = { skin: 0, ink: 1, count: 2 } as const;
 const faceFrame = { blush: 0, iris: 1, features: 2, lids: 3, lashes: 4, count: 5 } as const;
-const bodyFrame = { skin: 0, socks: 1, shade: 2, count: 3 } as const;
-const legFrame = { skin: 0, shade: 1, ankleSkin: 2, ankleShade: 3, count: 4 } as const;
-const shoeFrame = { shape: 0, shade: 1, count: 2 } as const;
-const outfitFrame = { skin: 0, top: 1, bottom: 2, shade: 3, count: 4 } as const;
-/** Each outfit's own hands sheet. */
-const handFrame = { skin: 0, ink: 1, heldSkin: 2, heldInk: 3, count: 4 } as const;
+const legFrame = { skin: 0, shade: 1, count: 2 } as const;
+/** The leg going into the shoe, then the shoe. Boots have it all again, cut to stay under a hem. */
+const shoeFrame = { skin: 0, shape: 1, shade: 2, count: 3 } as const;
+const topFrame = { skin: 0, shape: 1, shade: 2, count: 3 } as const;
+const bottomFrame = { shape: 0, shade: 1, count: 2 } as const;
 
 /** One frame of a layer sheet, where it sits on the kid. */
 function Frame({
@@ -273,11 +273,18 @@ function Head({
   const skin = skinTones[look.skin]![1];
   const box = kidLayers[look.kid].face;
   const paint = { source: kidSheets[look.kid].face, count: faceFrame.count };
+  const jaw = {
+    source: kidSheets[look.kid].jaws[look.faceShape]!,
+    box: jawBox[look.kid],
+    count: jawFrame.count,
+  };
   const lidBox = [0, 0, box[2], box[3]] as const;
   const underHair = hairOverLobe[kidLayers[look.kid].hair[look.hairStyle]!];
   return (
     <>
       <Frame {...sheet} index={headFrame.skin} tint={skin} />
+      <Frame {...jaw} index={jawFrame.skin} tint={skin} />
+      <Frame {...jaw} index={jawFrame.ink} />
       {earring && underHair ? <Earring kid={look.kid} name={earring.frame} at={underHair} /> : null}
       <Frame {...sheet} index={headFrame.hair} tint={hair} />
       {magic ? <Frame {...magicSheet(look, magic)} index={magicFrame.hair} /> : null}
@@ -323,7 +330,10 @@ function Head({
   );
 }
 
-/** The body, shoes and outfit, and the bag in the hand that holds it. */
+/**
+ * Legs, shoes, bottom and top, each painted to go over the one before. Trousers
+ * fall over the shoes, but slim ones tuck into boots.
+ */
 function Clothes({
   look,
   bag,
@@ -331,87 +341,127 @@ function Clothes({
   readonly look: LookValues;
   readonly bag: Accessory | undefined;
 }) {
-  const outfit = kidLayers[look.kid].outfits[look.outfit]!;
+  const {
+    outfits,
+    bottoms,
+    shoeStyles,
+    legs: legBox,
+    grip,
+    gripPocket = grip,
+  } = kidLayers[look.kid];
+  const sheets = kidSheets[look.kid];
   const skin = skinTones[look.skin]![1];
-  const hands = {
-    source: kidSheets[look.kid].outfits[look.outfit]!.hands,
-    box: outfit.hands,
-    count: handFrame.count,
-  };
-  // The first outfits were painted on the kid's body in socks, with the shoes under the hem.
-  const { boots } = kidLayers[look.kid].shoeStyles[look.shoeStyle]!;
-  const shoesFirst = outfit.over || (!outfit.shoes && !boots);
+  const outfit = outfits[look.outfit]!;
+  const worn = bottomOf(look);
+  const bottom = bottoms[worn];
+  const bare = bottom ? bottom.bare : outfit.bare;
+  const { boots } = shoeStyles[look.shoeStyle]!;
+  const tucked = !bare && boots && bottom?.slim;
+  const legs = { source: sheets.legs, box: legBox, count: legFrame.count };
+  const shoes = <Shoes look={look} skin={skin} under={!bare && !tucked} />;
+  const top = { source: sheets.tops[look.outfit]!.sheet, box: outfit.box, count: topFrame.count };
+  const topColor = garmentColor(look, 'top', look.topColor);
+  const bottomColor = garmentColor(look, 'bottom', look.bottomColor);
   return (
     <>
-      {outfit.shoes ? <Legs look={look} skin={skin} /> : <Body kid={look.kid} skin={skin} />}
-      {shoesFirst ? <Shoes look={look} /> : null}
-      <OutfitLayers look={look} skin={skin} />
-      {shoesFirst ? null : <Shoes look={look} />}
-      {bag ? <Bag name={bag.frame} kid={look.kid} grip={outfit.grip} /> : null}
-      <Frame {...hands} index={bag ? handFrame.heldSkin : handFrame.skin} tint={skin} />
-      <Frame {...hands} index={bag ? handFrame.heldInk : handFrame.ink} />
-    </>
-  );
-}
-
-function Body({ kid, skin }: { readonly kid: Kid; readonly skin: string }) {
-  const body = { source: kidSheets[kid].body, box: kidLayers[kid].body, count: bodyFrame.count };
-  return (
-    <>
-      <Frame {...body} index={bodyFrame.skin} tint={skin} />
-      <Frame {...body} index={bodyFrame.socks} tint={sockColor} />
-      <Frame {...body} index={bodyFrame.shade} />
-    </>
-  );
-}
-
-function Legs({ look, skin }: { readonly look: LookValues; readonly skin: string }) {
-  const { legs: box, outfits } = kidLayers[look.kid];
-  const { bare } = outfits[look.outfit]!;
-  const legs = { source: kidSheets[look.kid].legs, box, count: legFrame.count };
-  return (
-    <>
-      <Frame {...legs} index={bare ? legFrame.skin : legFrame.ankleSkin} tint={skin} />
-      <Frame {...legs} index={bare ? legFrame.shade : legFrame.ankleShade} />
-    </>
-  );
-}
-
-function Shoes({ look }: { readonly look: LookValues }) {
-  const { sheet, pattern } = kidSheets[look.kid].shoes[look.shoeStyle]!;
-  const { box } = kidLayers[look.kid].shoeStyles[look.shoeStyle]!;
-  const color = garmentColor(look, 'shoes', look.shoeColor);
-  const shoes = { source: sheet, box, count: shoeFrame.count };
-  return (
-    <>
-      <Frame {...shoes} index={shoeFrame.shape} tint={color} />
-      <Pattern source={pattern} box={box} garment="shoes" pick={look.shoes} color={color} />
-      <Frame {...shoes} index={shoeFrame.shade} />
-    </>
-  );
-}
-
-/** The outfit's own skin, top and bottom, under the painting's light, dark and ink. */
-function OutfitLayers({ look, skin }: { readonly look: LookValues; readonly skin: string }) {
-  const outfit = kidSheets[look.kid].outfits[look.outfit]!;
-  const { box } = kidLayers[look.kid].outfits[look.outfit]!;
-  const worn = { source: outfit.sheet, box, count: outfitFrame.count };
-  const top = garmentColor(look, 'top', look.topColor);
-  const bottom = garmentColor(look, 'bottom', look.bottomColor);
-  return (
-    <>
-      <Frame {...worn} index={outfitFrame.skin} tint={skin} />
-      <Frame {...worn} index={outfitFrame.top} tint={top} />
-      <Pattern source={outfit.top} box={box} garment="top" pick={look.top} color={top} />
-      <Frame {...worn} index={outfitFrame.bottom} tint={bottom} />
-      <Pattern
-        source={outfit.bottom}
-        box={box}
-        garment="bottom"
-        pick={look.bottom}
-        color={bottom}
+      {bare ? (
+        <>
+          <Frame {...legs} index={legFrame.skin} tint={skin} />
+          <Frame {...legs} index={legFrame.shade} />
+        </>
+      ) : null}
+      {tucked ? null : shoes}
+      {bottom ? (
+        <Cloth
+          sheet={sheets.bottoms[worn]!}
+          box={bottom.box}
+          frames={bottomFrame}
+          garment="bottom"
+          pick={outfit.own ? 0 : look.bottom}
+          color={bottomColor}
+        />
+      ) : null}
+      {tucked ? shoes : null}
+      <Frame {...top} index={topFrame.skin} tint={skin} />
+      <Cloth
+        sheet={sheets.tops[look.outfit]!}
+        box={outfit.box}
+        frames={topFrame}
+        garment="top"
+        pick={outfit.own ? 0 : look.top}
+        color={topColor}
       />
-      <Frame {...worn} index={outfitFrame.shade} />
+      {bag ? (
+        <Bag name={bag.frame} kid={look.kid} grip={outfit.pocket ? gripPocket : grip} />
+      ) : null}
+    </>
+  );
+}
+
+/** A garment in its colour and pattern, under the painting's light, dark and ink. */
+function Cloth({
+  sheet: { sheet, pattern },
+  box,
+  frames,
+  offset = 0,
+  copies = 1,
+  garment,
+  pick,
+  color,
+}: {
+  readonly sheet: { readonly sheet: number; readonly pattern: number };
+  readonly box: readonly [number, number, number, number];
+  readonly frames: { readonly shape: number; readonly shade: number; readonly count: number };
+  /** Skips to a later copy of the frames, out of `copies`. */
+  readonly offset?: number;
+  readonly copies?: number;
+  readonly garment: Garment;
+  readonly pick: number;
+  readonly color: string;
+}) {
+  const cloth = { source: sheet, box, count: frames.count * copies };
+  return (
+    <>
+      <Frame {...cloth} index={offset + frames.shape} tint={color} />
+      <Pattern source={pattern} box={box} garment={garment} pick={pick} color={color} />
+      <Frame {...cloth} index={offset + frames.shade} />
+    </>
+  );
+}
+
+/** The shoes with the leg going into them; `under` keeps tall ones below a trouser hem. */
+function Shoes({
+  look,
+  skin,
+  under,
+}: {
+  readonly look: LookValues;
+  readonly skin: string;
+  readonly under: boolean;
+}) {
+  const { box, boots } = kidLayers[look.kid].shoeStyles[look.shoeStyle]!;
+  const sheet = kidSheets[look.kid].shoes[look.shoeStyle]!;
+  const copies = boots ? 2 : 1;
+  const offset = boots && under ? shoeFrame.count : 0;
+  return (
+    <>
+      <Frame
+        source={sheet.sheet}
+        box={box}
+        count={shoeFrame.count * copies}
+        index={offset + shoeFrame.skin}
+        tint={skin}
+      />
+      <Cloth
+        sheet={sheet}
+        box={box}
+        frames={shoeFrame}
+        offset={offset}
+        copies={copies}
+        garment="shoes"
+        pick={under && boots ? 0 : look.shoes}
+        color={garmentColor(look, 'shoes', look.shoeColor)}
+      />
     </>
   );
 }
