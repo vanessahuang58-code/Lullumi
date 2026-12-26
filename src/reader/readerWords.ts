@@ -1,5 +1,5 @@
 import type { Language } from '@/language/language';
-import { tellAGrownUp } from '@/safety/KindNotes';
+import { tellAGrownUp, tuckedAway } from '@/safety/KindNotes';
 import { farewell } from '@/stories/starter/reading';
 import {
   schoolGradeLabels,
@@ -114,7 +114,7 @@ const en: ReaderWords = {
   forGrownUps: (lesson) => `For grown-ups: ${lesson}`,
   readAgain: '↺ Read again',
   shelf: '📚 Back to the shelf',
-  tuckedAway: 'Lumi tucked away a word that isn’t for stories.',
+  tuckedAway,
   tellAGrownUp,
 };
 

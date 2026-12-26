@@ -57,7 +57,15 @@ export function say(
     }
   };
   if (language !== 'en') {
-    void deviceVoice(voiceCodes[language]).then(speak);
+    const known = deviceVoices.get(language);
+    // At once where possible: some browsers only speak right after a tap.
+    if (known !== undefined) speak(known);
+    else {
+      void deviceVoice(voiceCodes[language]).then((voice) => {
+        if (voice !== undefined) deviceVoices.set(language, voice);
+        speak(voice);
+      });
+    }
     return stop;
   }
   const pending = deviceOnly ? undefined : recordingsPending();
@@ -68,6 +76,9 @@ export function say(
 
 /** The device's voice for each language. */
 const voiceCodes: Readonly<Record<Language, string>> = { en: 'en-US', es: 'es-US', zh: 'zh-CN' };
+
+/** The device's own voice found for each language so far. */
+const deviceVoices = new Map<Language, string>();
 
 /** How long to wait for the device to list its voices before leaving the choice to it. */
 const voicesMs = 500;
