@@ -44,6 +44,7 @@ import sample042 from '@/assets/style-samples/042.webp';
 import sample043 from '@/assets/style-samples/043.webp';
 import sample044 from '@/assets/style-samples/044.webp';
 import sample045 from '@/assets/style-samples/045.webp';
+import sample046 from '@/assets/style-samples/046.webp';
 import sample047 from '@/assets/style-samples/047.webp';
 import sample048 from '@/assets/style-samples/048.webp';
 import sample049 from '@/assets/style-samples/049.webp';
@@ -202,6 +203,9 @@ import sample208 from '@/assets/style-samples/208.webp';
 import sample209 from '@/assets/style-samples/209.webp';
 import sample211 from '@/assets/style-samples/211.webp';
 import sample212 from '@/assets/style-samples/212.webp';
+import sample228 from '@/assets/style-samples/228.webp';
+import sample229 from '@/assets/style-samples/229.webp';
+import sample232 from '@/assets/style-samples/232.webp';
 
 /** Each style's own sample picture, painted from its full recipe, by style number. */
 export const sampleImages: Readonly<Record<number, ImageSourcePropType>> = {
@@ -248,6 +252,7 @@ export const sampleImages: Readonly<Record<number, ImageSourcePropType>> = {
   43: sample043,
   44: sample044,
   45: sample045,
+  46: sample046,
   47: sample047,
   48: sample048,
   49: sample049,
@@ -406,4 +411,7 @@ export const sampleImages: Readonly<Record<number, ImageSourcePropType>> = {
   209: sample209,
   211: sample211,
   212: sample212,
+  228: sample228,
+  229: sample229,
+  232: sample232,
 };
