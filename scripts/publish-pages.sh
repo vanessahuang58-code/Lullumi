@@ -23,9 +23,8 @@ git config user.name 'github-actions[bot]'
 git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
 
 for attempt in 1 2 3 4 5 6; do
-  if git fetch -q --depth=1 origin gh-pages 2>/dev/null; then
-    git checkout -q -B gh-pages FETCH_HEAD
-  fi
+  git fetch -q --depth=1 origin gh-pages
+  git checkout -q -B gh-pages FETCH_HEAD
   if [ "$target" = . ]; then
     find . -mindepth 1 -maxdepth 1 ! -name .git ! -name pr-preview -exec rm -rf {} +
   else

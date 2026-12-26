@@ -16,7 +16,7 @@ project on this repo. Plain agent sessions follow `AGENTS.md` alone.
 - Sign-off review: none. No reviewer posts on PRs; the [Autoland](.agents/projects/autoland.md)
   review (a GOALS review and an adversarial review, Sonnet subagents) decides alone.
 
-- PR preview: `https://preview.lullumi.app/pr-<N>/`. It serves the head when the `github-actions[bot]` comment that starts with `**Preview:**` names the head SHA (`Built from <head>`).
+- PR preview: `https://preview.lullumi.app/pr-<N>/`. It serves the head when the `github-actions[bot]` comment that starts with `**Preview:**` links there and names the head SHA (`Built from <head>`).
 
 - Waits for the person, besides the paths [Autoland](.agents/projects/autoland.md) lists: `.github/workflows/`, `eas.json`, `app.config.ts`, the `scripts` in `package.json` (the deploy runs `export:web`), and `vendor/silk/`.
 

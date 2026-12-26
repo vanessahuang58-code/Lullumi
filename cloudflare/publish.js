@@ -14,6 +14,10 @@
 // A merge doesn't deploy this file. After changing it, deploy it with
 // Cloudflare's API as a module Worker with the R2 bindings PICTURES
 // (lullumi-pictures), SITE (lullumi-site) and PREVIEWS (lullumi-previews).
+//
+// Set up in Cloudflare beside it: each address above is its bucket's custom
+// domain, and two URL rewrite rules on lullumi.app add `index.html` to a path
+// ending in a slash and `.html` to one with no file ending.
 
 const issuer = 'https://token.actions.githubusercontent.com';
 const audience = 'https://publish.lullumi.app';
@@ -160,8 +164,8 @@ const publisher = {
     if (number) {
       const removes = request.method === 'DELETE' && !name;
       const own = run.ref === `refs/pull/${number}/merge`;
-      // A merged pull request's last run is for main, so its pass has lost the number.
-      const merged = removes && run.ref === 'refs/heads/main';
+      // A merged pull request's last run is for the branch it went into, so its pass has lost the number.
+      const merged = removes && run.ref.startsWith('refs/heads/');
       if (run.event_name !== 'pull_request' || !(own || merged)) {
         return new Response('Not this pull request', { status: 403 });
       }

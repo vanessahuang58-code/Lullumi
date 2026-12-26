@@ -149,8 +149,8 @@ describe('publish', () => {
       403,
     );
     expect((await ask(pull, 'DELETE', 'previews/pr-70', { PREVIEWS })).status).toBe(403);
-    // The run after a merge.
-    const merged = { ...pull, ref: 'refs/heads/main' };
+    // The run after a merge, here into another pull request's branch.
+    const merged = { ...pull, ref: 'refs/heads/parent' };
     expect((await ask(merged, 'DELETE', 'previews/pr-7', { PREVIEWS })).status).toBe(200);
     expect([...PREVIEWS.files.keys()]).toEqual(['pr-70/index.html']);
   });
