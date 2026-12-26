@@ -2,7 +2,7 @@ import { Inline, Text } from '@reactive/silk-native';
 import { Image } from '@/ui/Image';
 import { StyleSheet, View } from 'react-native';
 
-import { stories } from '@/stories/catalog';
+import { allStories } from '@/stories/catalog';
 import { brand, modeColors } from '@/theme/palette';
 import { InfoTip } from '@/ui/InfoTip';
 
@@ -24,7 +24,7 @@ export const englishTip: StickersTipWords = {
 };
 
 /** Every story by its id, for the covers on story stickers. */
-const storyById = new Map(stories.map((story) => [story.id, story]));
+const storyById = new Map(allStories.map((story) => [story.id, story]));
 
 /** Whether finishing a story gives a sticker: its cover, so only a library story does. */
 export const givesSticker = (story: string) => storyById.has(story);

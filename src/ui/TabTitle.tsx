@@ -3,7 +3,7 @@ import { useEffect } from 'react';
 import { Platform } from 'react-native';
 
 import { findFriend } from '@/crew/friends';
-import { stories } from '@/stories/catalog';
+import { allStories } from '@/stories/catalog';
 
 const titles: Readonly<Record<string, string>> = {
   '/welcome': 'Welcome',
@@ -34,7 +34,7 @@ export function TabTitle() {
   const path = usePathname();
   const { book, id } = useGlobalSearchParams<{ book?: string; id?: string }>();
   const page =
-    (path === '/read' && stories.find((story) => story.id === book)?.title) ||
+    (path === '/read' && allStories.find((story) => story.id === book)?.title) ||
     (path === '/friend' && findFriend(id)?.name) ||
     titles[path];
   useEffect(() => {

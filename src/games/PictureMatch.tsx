@@ -1,9 +1,9 @@
 import { useSuspense } from '@data-client/react';
 import { Button, Inline, Stack, Text } from '@reactive/silk-native';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
-import { hush, say } from '@/reading/speech';
+import { say } from '@/reading/speech';
 import { getVocab, levelOf } from '@/reading/vocab';
 
 import { pictureRound, topics, type Topic } from './categories';
@@ -20,7 +20,6 @@ const pickTopic = { text: 'Pick a topic, and let’s play!', good: false } as co
 /** Picture Match: pick a topic, like Animals, then match each picture to its word. */
 export function PictureMatch({ game, grade }: { readonly game: GameInfo; readonly grade: Grade }) {
   const [topic, setTopic] = useState<Topic | undefined>(undefined);
-  useEffect(() => hush, []);
   if (!topic) {
     return (
       <GameShell game={game} at={0} of={0} feedback={pickTopic}>

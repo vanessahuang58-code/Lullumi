@@ -1,12 +1,4 @@
-import {
-  a11yState,
-  Button,
-  Inline,
-  Pressable,
-  Stack,
-  Text,
-  useReducedMotion,
-} from '@reactive/silk-native';
+import { Button, Inline, Pressable, Stack, Text, useReducedMotion } from '@reactive/silk-native';
 import { Image } from '@/ui/Image';
 import { Link, Stack as Screen } from 'expo-router';
 import { useRef, useState } from 'react';
@@ -25,6 +17,7 @@ import {
   crewPictures,
 } from '@/crew/friends';
 import { SoundToggle } from '@/crew/SoundToggle';
+import { stories } from '@/stories/catalog';
 import { brand } from '@/theme/palette';
 import { Glass } from '@/ui/Glass';
 import { GlowHeading } from '@/ui/GlowHeading';
@@ -91,13 +84,15 @@ export function Crew() {
 
         <FriendPages />
 
-        <Inline justify="center">
-          <Link href={{ pathname: '/read', params: { book: crewStoryId } }} asChild>
-            <Button tone="accent" size="md">
-              📖 Read how we all met
-            </Button>
-          </Link>
-        </Inline>
+        {stories.some((story) => story.id === crewStoryId) ? (
+          <Inline justify="center">
+            <Link href={{ pathname: '/read', params: { book: crewStoryId } }} asChild>
+              <Button tone="accent" size="md">
+                📖 Read how we all met
+              </Button>
+            </Link>
+          </Inline>
+        ) : null}
         <Glass>
           <Text role="caption" style={styles.center}>
             Animal sounds from Wikimedia Commons: US Fish and Wildlife Service, US National Park
@@ -220,7 +215,7 @@ function FriendPages() {
             variant={one === group ? 'solid' : 'soft'}
             size="sm"
             style={tapSize.least}
-            {...a11yState({ selected: one === group })}
+            aria-pressed={one === group}
             onPress={() => {
               setGroup(one);
               setPage(0);

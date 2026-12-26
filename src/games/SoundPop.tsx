@@ -1,5 +1,4 @@
 import { Button, Inline, Stack, Text } from '@reactive/silk-native';
-import { useEffect } from 'react';
 import { StyleSheet } from 'react-native';
 
 import { say } from '@/reading/speech';
@@ -18,10 +17,6 @@ export function SoundPop({ game, grade }: { readonly game: GameInfo; readonly gr
   const round = useRound(() => soundRound(grade));
   const question = round.question;
 
-  useEffect(() => {
-    if (question) playClip(question.answer.clip);
-  }, [question]);
-
   if (!question) {
     return (
       <GameShell game={game} at={round.of} of={round.of}>
@@ -36,7 +31,7 @@ export function SoundPop({ game, grade }: { readonly game: GameInfo; readonly gr
         <Button
           tone="accent"
           size="lg"
-          accessibilityLabel="Hear the sound again"
+          accessibilityLabel="Hear the sound"
           onPress={() => playClip(answer.clip)}
         >
           🔊 Hear the sound

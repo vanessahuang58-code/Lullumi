@@ -10,6 +10,7 @@ import foodWorld from '@/assets/brand/home/slides/food-world.webp';
 import foxAndGlowingBook from '@/assets/brand/home/slides/fox-and-glowing-book.webp';
 import glassWhale from '@/assets/brand/home/slides/glass-whale.webp';
 import popUpAdventure from '@/assets/brand/home/slides/pop-up-adventure.webp';
+import stardustSlide from '@/assets/brand/home/slides/stardust-slide.webp';
 import superheroFriends from '@/assets/brand/home/slides/superhero-friends.webp';
 import underseaBook from '@/assets/brand/home/slides/undersea-book.webp';
 import childIsTheHero from '@/assets/brand/home/slides/your-child-is-the-hero.webp';
@@ -36,6 +37,11 @@ export const slides = [
     source: flyingBook,
     label:
       'The friends, made of felt, fly over a village on a giant book: fun challenges, creative play and memories where your child is the hero.',
+  },
+  {
+    source: stardustSlide,
+    label:
+      'The friends, made of glowing glass, laugh as they ride a slide of starlight that pours out of a giant storybook.',
   },
   {
     source: popUpAdventure,
