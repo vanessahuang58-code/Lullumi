@@ -259,7 +259,8 @@ export const paintedOn: Readonly<Record<Kid, AccessoryName | undefined>> = {
 export type PaintedPet = 'cat' | 'bunny' | 'fox' | 'pup' | 'moth' | 'wolf';
 
 /** Friends painted in the final style (see `cutPets` in art.ts). */
-export type CutPet = 'lumi' | 'mochi';
+export type CutPet =
+  'lumi' | 'luna' | 'lulu' | 'dream' | 'nova' | 'barnaby' | 'cheddar' | 'mochi' | 'bramble';
 
 /** A friend whose fur, eyes and outfit can change: one with a layer sheet in assets/avatar/pets/layers. */
 export type PetId = keyof typeof petLayersJson;
@@ -279,23 +280,22 @@ export interface Companion {
     | { readonly cut: CutPet };
 }
 export const companions: readonly Companion[] = [
-  { name: 'Nova', kind: 'cat', girl: true, pet: 'cat', art: { painted: 'cat', thumb: 'cp1' } },
-  {
-    name: 'Dream',
-    kind: 'bunny',
-    girl: true,
-    pet: 'bunny',
-    art: { painted: 'bunny', thumb: 'cp2' },
-  },
   { name: 'Lumi', kind: 'fox', girl: false, pet: 'fox', art: { cut: 'lumi' } },
-  { name: 'Luna', kind: 'star pup', girl: true, pet: 'pup', art: { painted: 'pup', thumb: 'cp4' } },
+  { name: 'Luna', kind: 'star wolf', girl: true, pet: 'wolf', art: { cut: 'luna' } },
+  { name: 'Lulu', kind: 'firefly', girl: true, pet: 'firefly', art: { cut: 'lulu' } },
   { name: 'The Moonmoths', kind: 'moths', girl: true, art: { painted: 'moth', thumb: 'cp5' } },
-  { name: 'Storm', kind: 'wolf', girl: true, pet: 'wolf', art: { painted: 'wolf', thumb: 'wolf' } },
-  { name: 'Barnaby', kind: 'sleepy bear', girl: false, pet: 'bear', art: { drawn: 0 } },
-  { name: 'Cheddar', kind: 'moon-cheese mouse', girl: false, pet: 'mouse', art: { drawn: 1 } },
-  { name: 'Braille', kind: 'axolotl', girl: true, pet: 'axolotl', art: { drawn: 2 } },
-  { name: 'Maple', kind: 'red panda', girl: false, pet: 'redpanda', art: { drawn: 3 } },
+  { name: 'Dream', kind: 'bunny', girl: true, pet: 'bunny', art: { cut: 'dream' } },
+  { name: 'Nova', kind: 'cat', girl: true, pet: 'cat', art: { cut: 'nova' } },
+  { name: 'Barnaby', kind: 'sleepy bear', girl: false, pet: 'bear', art: { cut: 'barnaby' } },
+  {
+    name: 'Cheddar',
+    kind: 'moon-cheese mouse',
+    girl: false,
+    pet: 'mouse',
+    art: { cut: 'cheddar' },
+  },
   { name: 'Mochi', kind: 'panda', girl: true, pet: 'panda', art: { cut: 'mochi' } },
+  { name: 'Bramble', kind: 'hedgehog', girl: true, pet: 'hedgehog', art: { cut: 'bramble' } },
 ];
 
 export function companionLabel(c: Companion): string {
@@ -388,10 +388,6 @@ const wardrobes: Readonly<Record<PetId, { head: readonly string[]; body: readonl
       'Bandana',
     ],
   },
-  pup: {
-    head: ['Wizard hat', 'Bow', 'Party hat', 'Goggles', 'Beanie', 'Crown', 'Headphones'],
-    body: ['Bandana', 'Bell collar', 'Star cape', 'Scarf', 'Bow tie', 'Party dress', 'Flower lei'],
-  },
   wolf: {
     head: ['Wizard hat', 'Beanie', 'Goggles', 'Crown', 'Headphones', 'Flower crown', 'Bow'],
     body: [
@@ -420,16 +416,28 @@ const wardrobes: Readonly<Record<PetId, { head: readonly string[]; body: readonl
       'Party dress',
     ],
   },
-  axolotl: {
-    head: ['Flower crown', 'Bow', 'Crown', 'Party hat', 'Beret', 'Headphones', 'Beanie'],
+  firefly: {
+    head: ['Flower crown', 'Bow', 'Party hat', 'Crown', 'Headphones', 'Wizard hat', 'Beret'],
     body: [
       'Flower lei',
+      'Bow tie',
+      'Ruffle collar',
+      'Star cape',
+      'Scarf',
+      'Party dress',
+      'Bell collar',
+    ],
+  },
+  hedgehog: {
+    head: ['Beanie', 'Flower crown', 'Bow', 'Beret', 'Sleepy cap', 'Goggles', 'Crown'],
+    body: [
+      'Scarf',
+      'Bandana',
+      'Bow tie',
+      'Flower lei',
+      'Bell collar',
       'Ruffle collar',
       'Party dress',
-      'Scarf',
-      'Bow tie',
-      'Bell collar',
-      'Star cape',
     ],
   },
   panda: {
@@ -443,10 +451,6 @@ const wardrobes: Readonly<Record<PetId, { head: readonly string[]; body: readonl
       'Party dress',
       'Bandana',
     ],
-  },
-  redpanda: {
-    head: ['Beanie', 'Beret', 'Headphones', 'Crown', 'Goggles', 'Party hat', 'Bow'],
-    body: ['Scarf', 'Bandana', 'Bell collar', 'Bow tie', 'Star cape', 'Flower lei', 'Party dress'],
   },
 };
 

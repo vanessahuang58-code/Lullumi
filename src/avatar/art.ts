@@ -33,34 +33,35 @@ import pupBody from '@/assets/avatar/pets/pup-body.png';
 import pupHead from '@/assets/avatar/pets/pup-head.png';
 import wolfBody from '@/assets/avatar/pets/wolf-body.png';
 import wolfHead from '@/assets/avatar/pets/wolf-head.png';
-import axolotlBodyLayers from '@/assets/avatar/pets/layers/axolotl-body.png';
-import bearBodyLayers from '@/assets/avatar/pets/layers/bear-body.png';
-import bunnyBodyLayers from '@/assets/avatar/pets/layers/bunny-body.png';
-import bunnyHeadLayers from '@/assets/avatar/pets/layers/bunny-head.png';
-import catBodyLayers from '@/assets/avatar/pets/layers/cat-body.png';
-import catHeadLayers from '@/assets/avatar/pets/layers/cat-head.png';
-import foxBodyLayers from '@/assets/avatar/pets/layers/fox-body.png';
-import pandaBodyLayers from '@/assets/avatar/pets/layers/panda-body.png';
-import pandaMarkings from '@/assets/avatar/pets/layers/panda-markings.png';
-import lumiCut from '@/assets/avatar/pets/cut/lumi.png';
-import mochiCut from '@/assets/avatar/pets/cut/mochi.png';
-import mouseBodyLayers from '@/assets/avatar/pets/layers/mouse-body.png';
 import petBodyThingSheet from '@/assets/avatar/pets/things/body.png';
 import petHeadThingSheet from '@/assets/avatar/pets/things/head.png';
-import pupBodyLayers from '@/assets/avatar/pets/layers/pup-body.png';
-import pupHeadLayers from '@/assets/avatar/pets/layers/pup-head.png';
-import redpandaBodyLayers from '@/assets/avatar/pets/layers/redpanda-body.png';
-import wolfBodyLayers from '@/assets/avatar/pets/layers/wolf-body.png';
-import wolfHeadLayers from '@/assets/avatar/pets/layers/wolf-head.png';
-import catMarkings from '@/assets/avatar/pets/layers/cat-markings.png';
-import bunnyMarkings from '@/assets/avatar/pets/layers/bunny-markings.png';
+import foxLayers from '@/assets/avatar/pets/layers/fox-body.png';
 import foxMarkings from '@/assets/avatar/pets/layers/fox-markings.png';
-import pupMarkings from '@/assets/avatar/pets/layers/pup-markings.png';
+import wolfLayers from '@/assets/avatar/pets/layers/wolf-body.png';
 import wolfMarkings from '@/assets/avatar/pets/layers/wolf-markings.png';
+import fireflyLayers from '@/assets/avatar/pets/layers/firefly-body.png';
+import fireflyMarkings from '@/assets/avatar/pets/layers/firefly-markings.png';
+import bunnyLayers from '@/assets/avatar/pets/layers/bunny-body.png';
+import bunnyMarkings from '@/assets/avatar/pets/layers/bunny-markings.png';
+import catLayers from '@/assets/avatar/pets/layers/cat-body.png';
+import catMarkings from '@/assets/avatar/pets/layers/cat-markings.png';
+import bearLayers from '@/assets/avatar/pets/layers/bear-body.png';
 import bearMarkings from '@/assets/avatar/pets/layers/bear-markings.png';
+import mouseLayers from '@/assets/avatar/pets/layers/mouse-body.png';
 import mouseMarkings from '@/assets/avatar/pets/layers/mouse-markings.png';
-import axolotlMarkings from '@/assets/avatar/pets/layers/axolotl-markings.png';
-import redpandaMarkings from '@/assets/avatar/pets/layers/redpanda-markings.png';
+import pandaLayers from '@/assets/avatar/pets/layers/panda-body.png';
+import pandaMarkings from '@/assets/avatar/pets/layers/panda-markings.png';
+import hedgehogLayers from '@/assets/avatar/pets/layers/hedgehog-body.png';
+import hedgehogMarkings from '@/assets/avatar/pets/layers/hedgehog-markings.png';
+import lumiCut from '@/assets/avatar/pets/cut/lumi.png';
+import lunaCut from '@/assets/avatar/pets/cut/luna.png';
+import luluCut from '@/assets/avatar/pets/cut/lulu.png';
+import dreamCut from '@/assets/avatar/pets/cut/dream.png';
+import novaCut from '@/assets/avatar/pets/cut/nova.png';
+import barnabyCut from '@/assets/avatar/pets/cut/barnaby.png';
+import cheddarCut from '@/assets/avatar/pets/cut/cheddar.png';
+import mochiCut from '@/assets/avatar/pets/cut/mochi.png';
+import brambleCut from '@/assets/avatar/pets/cut/bramble.png';
 import petTabSheet from '@/assets/avatar/pets/things/tabs.png';
 import ribbon from '@/assets/avatar/ribbon.webp';
 import companionRibbonImage from '@/assets/avatar/ribbon-companion.png';
@@ -192,7 +193,17 @@ export const paintedPets: Readonly<Record<Exclude<PaintedPetName, 'moth'>, Paint
 };
 export const moth = { body: mothBody, wings: [mothWingA, mothWingB], w: 323, h: 214 } as const;
 /** Friends painted in the final style, each one cut-out on a 360 × 360 frame, feet at the bottom middle. */
-export const cutPets = { lumi: lumiCut, mochi: mochiCut } as const;
+export const cutPets = {
+  lumi: lumiCut,
+  luna: lunaCut,
+  lulu: luluCut,
+  dream: dreamCut,
+  nova: novaCut,
+  barnaby: barnabyCut,
+  cheddar: cheddarCut,
+  mochi: mochiCut,
+  bramble: brambleCut,
+} as const;
 export const cutPetSize = 360;
 /** The drawn pets sheet: 280 × 300 frames. */
 export const drawnPetFrames = { w: 280, h: 300, count: 4 } as const;
@@ -203,29 +214,27 @@ export const hairSketchFrames = { w: 128, h: 104, count: 9 } as const;
 
 /** Each dress-up friend's layer sheets, by part (see scripts/avatar/pets.py). */
 export const petLayerSheets: Readonly<Record<PetId, { body: number; head?: number }>> = {
-  cat: { body: catBodyLayers, head: catHeadLayers },
-  bunny: { body: bunnyBodyLayers, head: bunnyHeadLayers },
-  fox: { body: foxBodyLayers },
-  panda: { body: pandaBodyLayers },
-  pup: { body: pupBodyLayers, head: pupHeadLayers },
-  wolf: { body: wolfBodyLayers, head: wolfHeadLayers },
-  bear: { body: bearBodyLayers },
-  mouse: { body: mouseBodyLayers },
-  axolotl: { body: axolotlBodyLayers },
-  redpanda: { body: redpandaBodyLayers },
+  fox: { body: foxLayers },
+  wolf: { body: wolfLayers },
+  firefly: { body: fireflyLayers },
+  bunny: { body: bunnyLayers },
+  cat: { body: catLayers },
+  bear: { body: bearLayers },
+  mouse: { body: mouseLayers },
+  panda: { body: pandaLayers },
+  hedgehog: { body: hedgehogLayers },
 };
 /** Each dress-up friend's marking swatches: 64 × 64 each, in the order of its markings. */
 export const petMarkingSheets: Readonly<Record<PetId, number>> = {
-  cat: catMarkings,
-  bunny: bunnyMarkings,
   fox: foxMarkings,
-  pup: pupMarkings,
   wolf: wolfMarkings,
+  firefly: fireflyMarkings,
+  bunny: bunnyMarkings,
+  cat: catMarkings,
   bear: bearMarkings,
   mouse: mouseMarkings,
-  axolotl: axolotlMarkings,
-  redpanda: redpandaMarkings,
   panda: pandaMarkings,
+  hedgehog: hedgehogMarkings,
 };
 /** The sheets of things a friend wears: 200 × 200 frames (drawn at twice that). */
 export const petThingSheets = { head: petHeadThingSheet, body: petBodyThingSheet } as const;
