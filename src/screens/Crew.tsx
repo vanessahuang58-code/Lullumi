@@ -284,7 +284,7 @@ function FriendPages() {
                 >
                   <Link href={{ pathname: '/friend', params: { id: friend.id } }} asChild>
                     <Pressable
-                      style={[tapSize.least, styles.cellName]}
+                      style={styles.cellName}
                       accessibilityRole="link"
                       accessibilityLabel={`${friend.name}’s page`}
                     >
@@ -382,7 +382,7 @@ const styles = StyleSheet.create({
   cell: { alignItems: 'center', gap: 4 },
   // The placemat stays put under each spot while friends come and go.
   cellMat: { position: 'absolute', bottom: 0 },
-  cellName: { justifyContent: 'center' },
+  cellName: { ...tapSize.least, justifyContent: 'center' },
   cellText: { alignItems: 'center', gap: 2 },
   dots: { flexDirection: 'row', gap: 8, alignItems: 'center' },
   dot: { width: 12, height: 12, borderRadius: 6, backgroundColor: 'rgba(255, 246, 227, 0.35)' },

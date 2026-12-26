@@ -84,7 +84,7 @@ const step4: PageTexts = [
   '“The oasis isn’t running away from us,” says {name}. “It’s hiding from the hot sun! It’s following the shade of that cloud so it doesn’t dry up!”',
   'So everyone works together to build a big shady roof over a dip in the sand. The cloud floats away, and the oasis slides in under the shade with a happy sigh, and stays.',
   'The oasis is so happy. A palm tree bends down and shakes itself. Plop, plop, plop! Sweet, sticky dates for everyone!',
-  'At last, everyone has a long, cool drink. The camels slurp. The frog swims. Kamal drinks and drinks and drinks, until his humps wobble.',
+  'At last, everyone has a long, cool drink. The camels slurp. The frog swims. Kamal drinks and drinks and drinks, until his hump wobbles.',
   'Now the oasis stays put, nice and shady. But if anybody says the word “sun,” it still scoots a little bit sideways, just to be safe.',
 ];
 
@@ -106,7 +106,7 @@ const step5: PageTexts = [
   '“The oasis isn’t running away from us,” says {name}. “It’s hiding from the hot sun! It’s following the shade of that cloud so that its pond doesn’t dry up!”',
   'So everyone works together, camels and all, to build a big shady roof over a dip in the sand. The little cloud floats away, and the oasis slides in under the shade with a happy sigh, and stays.',
   'The oasis wriggles a little, the way you do in a comfy bed. Then the tallest palm tree bends all the way down to {name}, with a big bunch of golden dates. “I think it’s saying thank you,” says Dream.',
-  'At last, everyone has a long, cool drink of water. The camels slurp. The frog swims happy laps. And Kamal drinks and drinks and drinks, until both his humps wobble.',
+  'At last, everyone has a long, cool drink of water. The camels slurp. The frog swims happy laps. And Kamal drinks and drinks and drinks, until his hump wobbles.',
   'Now the oasis stays right where it is, nice and shady. But if anybody says the word “sun,” it still scoots a little bit sideways, just to be on the safe side.',
 ];
 
@@ -128,7 +128,7 @@ const step6: PageTexts = [
   '“The oasis isn’t running away from us at all,” says {name}. “It’s hiding from the hot sun! It’s following the shade of that cloud, so that its pond doesn’t dry up in the heat!”',
   'So everyone works together, camels and all, to build a big, shady roof over a dip in the sand. The little cloud floats off on its way, and the oasis slides in under the cool shade with a long, happy sigh, and stays.',
   'The oasis wriggles a little, the way you do in a comfy bed. Then the tallest palm tree bends all the way down to {name}, with a big bunch of golden dates. “I think it’s saying thank you,” says Dream. There are enough for every single camel.',
-  'At last, everyone has a long, cool drink of water. The camels slurp noisily. The frog swims happy laps around the pond. And Kamal drinks and drinks and drinks, until both his humps are wobbling like jelly.',
+  'At last, everyone has a long, cool drink of water. The camels slurp noisily. The frog swims happy laps around the pond. And Kamal drinks and drinks and drinks, until his hump is wobbling like jelly.',
   'Now the oasis stays right where it is, nice and shady and cool, and travelers come from far and wide. But if anybody says the word “sun” too loudly, it still scoots a little bit sideways, just to be on the safe side.',
 ];
 
@@ -159,7 +159,7 @@ export default {
     'The child explaining, pointing from the cloud to the oasis.',
     'Everyone building a shady roof over a sandy dip; the oasis sliding in.',
     'The oasis settled under the new roof, one palm tree bending down to offer a bunch of golden dates to the child; camels in a polite line, the frog on a lily pad at last.',
-    'Camels slurping, the frog swimming, Kamal drinking until his humps wobble.',
+    'Camels slurping, the frog swimming, Kamal drinking until his hump wobbles.',
     'The settled oasis under its shady roof, scooting sideways at the word “sun.”',
   ],
   text: {
