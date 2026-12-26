@@ -62,7 +62,7 @@ const step3: PageTexts = [
   'Snort! Then, HA HA HA! The Professor laughs so hard that the tower shakes and all the jars pop open. Giggles fly everywhere!',
   'One little jar is still shut. It’s very old and dusty. The Professor opens it. Out comes his very own giggle!',
   'The giggles fly home, and the whole town laughs again. “Come to the festival and laugh with us,” says {name}. The Professor says, “I’m sorry. Yes, please!”',
-  'They ride home in the blimp. {name} flips the vacuum’s switch from SUCK to BLOW. WHOOSH! Out come rubber chickens. Party time!',
+  'They ride home in the blimp. {name} flips the vacuum’s switch from IN to OUT. WHOOSH! Out come rubber chickens. Party time!',
   'Now the Professor tells the best jokes at the Giggle Festival, and he does tricks with his mustache. Everyone laughs with him. Hooray!',
 ];
 
@@ -84,7 +84,7 @@ const step4: PageTexts = [
   'Snort! Then, HA HA HA HA! The Professor laughs so hard that the whole tower shakes. Pop, pop, pop! All the jar lids fly off, and giggles whoosh out everywhere.',
   'One little jar is still shut. It’s very old and dusty. The label says, “MINE. AGE 6.” The Professor opens it. Out comes his very own giggle!',
   'The giggles fly home, and down below, the whole town bursts out laughing. {name} holds out a hand. “Come to the festival and laugh with us, not at anyone.” The Professor wipes his eyes. “I’m sorry I took the giggles. Yes, please!”',
-  'They ride home in the blimp. {name} flips the vacuum’s switch from SUCK to BLOW. WHOOSH! Out come streamers and rubber chickens. Party time for everyone!',
+  'They ride home in the blimp. {name} flips the vacuum’s switch from IN to OUT. WHOOSH! Out come streamers and rubber chickens. Party time for everyone!',
   'Now the Professor tells the best jokes at the Giggle Festival every year, and he can twirl his mustache into the shape of a duck. Everyone laughs with him, and he laughs loudest of all. Hooray!',
 ];
 
@@ -106,7 +106,7 @@ const step5: PageTexts = [
   'Snort! Then, HA HA HA HA! The Professor laughs so hard that the whole tower shakes like a jelly. Pop, pop, pop! All the jar lids fly off, and giggles whoosh out of every window.',
   'There’s one small, dusty jar left at the back of the shelf. The label says, “MINE. AGE 6.” “Somebody said it was a silly giggle,” says the Professor quietly. “Silly is the best kind,” says {name}. Hee-hic! It still fits.',
   'The giggles fly home, and down below, the whole town bursts out laughing. {name} holds out a hand. “Come to the festival and laugh with us, not at anyone.” The Professor wipes his eyes. “I’m sorry I took the giggles. Yes, please!”',
-  'They all fly home in the blimp. “What does this switch do?” asks {name}. It says SUCK at one end and BLOW at the other. Click. FWOOOSH! Out come confetti, streamers and a rubber chicken.',
+  'They all fly home in the blimp. “What does this switch do?” asks {name}. It says IN at one end and OUT at the other. Click. FWOOOSH! Out come confetti, streamers and a rubber chicken.',
   'Now the Professor tells the best jokes at the Giggle Festival every year, and he can twirl his mustache into the shape of a duck. Everyone laughs with him, and he laughs loudest of all. His new doormat says COME IN. Hooray!',
 ];
 
@@ -128,7 +128,7 @@ const step6: PageTexts = [
   'Snort! Then, HA HA HA HA! The Professor laughs so hard that the whole tower wobbles like a jelly. Pop, pop, pop! All the jar lids fly off, and giggles whoosh out of every window and chimney.',
   'There’s one small, dusty jar left at the back of the shelf. The label says, “MINE. AGE 6.” “Somebody said it was a silly giggle,” says the Professor quietly. “Silly is the best kind,” says {name}. He takes off the lid. Hee-hic! It still fits.',
   'The giggles fly home, and down below, the whole town bursts out laughing at once. {name} holds out a hand. “Come to the festival and laugh with us, not at anyone.” The Professor wipes his happy tears. “I’m sorry I took the giggles. Yes, please!”',
-  'They all fly home in the blimp. “What does this switch do?” asks {name}. It says SUCK at one end and BLOW at the other. Click. FWOOOSH! Out come confetti, streamers and a rubber chicken. “That’s MY chicken!” laughs the baker down below.',
+  'They all fly home in the blimp. “What does this switch do?” asks {name}. It says IN at one end and OUT at the other. Click. FWOOOSH! Out come confetti, streamers and a rubber chicken. “That’s MY chicken!” laughs the baker down below.',
   'Now the Professor tells the best jokes at the Giggle Festival every year, and he can twirl his mustache into the shape of a duck. Everyone laughs with him, and he laughs loudest of all. His new doormat says COME IN, AND BRING A JOKE. Hooray!',
 ];
 

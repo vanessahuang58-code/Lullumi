@@ -101,7 +101,7 @@ const step5: PageTexts = [
   'Lily feels cross, and her cheeks go pink. But {name} whispers to her, “He isn’t being rude on purpose. He just doesn’t know how yet. Nobody ever showed him. Let’s show him.”',
   'So they show Cinder how to sip his tea, not slurp it. “And teacups are not snacks,” says Nova kindly, passing him a biscuit instead. Cinder tries very, very hard, with his pinky claw up.',
   'Ta-ra! A trumpet sounds. Queen Grandma has arrived! But oh no, while everyone was busy teaching, the tea has gone stone cold, and the kitchen fire has gone out completely.',
-  '“Cold tea! For a QUEEN!” cries Lily. She fans the kitchen fire. Nothing. Nova sits on the teapot like a hen on an egg. “It might take until Thursday,” says Nova. Queen Grandma has only stopped to smell the roses.',
+  '“Cold tea! For a QUEEN!” cries Lily. She fans the kitchen fire. Nothing. Nova sits on the teapot like a hen on an egg. “It might take until Thursday,” says Nova. By the gate, Queen Grandma stops to smell the roses.',
   '{name} remembers the perfectly toasted crumpets. “Cinder! Can you breathe on the teapot? Very, very gently, like a summer breeze?”',
   'Cinder takes a careful breath and breathes out as softly as he possibly can. Hhhhh. The teapot starts to steam and whistle. Perfect hot tea, just in time!',
   'Queen Grandma sits down, very straight, and puts on her tiny glasses. She looks at the spoons. She looks at the napkin swans. She looks at Cinder for a long, long time. “Well,” she says at last, “who is going to pour?”',
