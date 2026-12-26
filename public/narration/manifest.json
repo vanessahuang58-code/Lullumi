@@ -1,7 +1,13 @@
 {
 "sentences": {
+"(Do noodles have noses?": [
+"f395a12ab0f3"
+],
 "A baby dragon has the crystal!": [
 "1ebdaf41a7c0"
+],
+"A baby owl has number three and hoots it, “Hoo, hoo, hoo!”": [
+"706fa53932b5"
 ],
 "A big giant is sleeping.": [
 "b183af5e0488"
@@ -12,6 +18,9 @@
 "A big gust of wind rushes down the street.": [
 "3588a5efce6f"
 ],
+"A big slide!": [
+"a6d07691c226"
+],
 "A big snail is eating the flower palace.": [
 "b71e7f53260f"
 ],
@@ -21,6 +30,9 @@
 "A big, gentle giant is snoring there.": [
 "e0e47fa3375b"
 ],
+"A blanket up.": [
+"0bc180a40b22"
+],
 "A brave ladybug knight and a nervous caterpillar come too.": [
 "2e26c4b4d7f9"
 ],
@@ -29,13 +41,36 @@
 "{name}",
 "590ffdb8fa18"
 ],
+"A cake like a castle is ready to eat, and here comes the birthday girl, big happy feet.": [
+"c32dcd53b65a"
+],
 "A cloud friend comes.": [
 "d4824e555194"
+],
+"A cloud needs lots of skies.”": [
+"fe82cbbf5533"
+],
+"A cloud-shaped elephant, so bright, toots past on puffy tracks.": [
+"2ab89481783e"
+],
+"A corner for Tansy, a corner for {name}.": [
+"2024a4108816",
+"{name}",
+"590ffdb8fa18"
+],
+"A crown jumps it, too, and it wobbles a bit.": [
+"025b033ff9b6"
+],
+"A curl.": [
+"41ccd542253c"
 ],
 "A dinosaur eats {name}'s homework!": [
 "a5e8d4544a82",
 "{name}’s",
 "ce53f3fb66d5"
+],
+"A dusty silver trail, so thin, goes winding through the trees, and out, and in.": [
+"56ed178d9004"
 ],
 "A few minutes later, the entire refrigerator is sitting in the sink, getting a bubble bath, and soap bubbles are floating through every room in the house!": [
 "38247f0d6858"
@@ -49,14 +84,32 @@
 "A few minutes later, the whole refrigerator is sitting in the sink, getting a bubble bath, and bubbles are floating through every room!": [
 "376291a9a174"
 ],
+"A fish leaps from the foam, its mouth is open wide!": [
+"87203569e3c5"
+],
+"A flag!": [
+"4b5d877a14c5"
+],
 "A flamingo costume!": [
 "099928db38b3"
+],
+"A fluffy cloud pulled to her chin, a whisper, soft and deep: “Your toes are warm, and mine are, too.": [
+"79b39389a5c9"
 ],
 "A fluffy cloud, a rainbow cloud, and one shaped like an elephant.": [
 "c103ca8a6616"
 ],
+"A footprint, three toes, like a bathtub gone flat.": [
+"07fd96676465"
+],
 "A friendly cloud fairy comes with a basket.": [
 "3e7276bfc5c6"
+],
+"A frog rows round and round.": [
+"cd08d8c09972"
+],
+"A fuzzy sock is softer still.": [
+"1c07f7fa24e5"
 ],
 "A giant garden snail is munching the royal flower palace, and a whole tower is already gone!": [
 "58cdaac6eb29"
@@ -73,11 +126,17 @@
 "A giant garden snail is slowly munching the royal flower palace, one petal at a time, and a whole tower is already gone!": [
 "980be5809810"
 ],
+"A giant is scary.": [
+"e98eeb8782a1"
+],
 "A giant is sleeping there.": [
 "688f39729247"
 ],
 "A giant snail is munching on the flower palace.": [
 "9f6d9cdfd14c"
+],
+"A giggle’s down there, and it’s giggling out loud.": [
+"c2f29804f13f"
 ],
 "A grandma gives them oranges for good luck.": [
 "a76b68253d46"
@@ -96,6 +155,12 @@
 ],
 "A grandmother is sweeping her doorstep with a long broom.": [
 "cedf9dd776f9"
+],
+"A gray cloud pops out in a flash and grows a whole sky wide.": [
+"09d749f04fc7"
+],
+"A house!": [
+"831311a64abb"
 ],
 "A huge, gentle face is peeking in the window.": [
 "c0fa2fa6f157"
@@ -118,17 +183,49 @@
 "A jar falls.": [
 "17b03bfdaa67"
 ],
+"A ladder of moonbeams hangs down through the night, and down climbs the Keeper, who looks after light.": [
+"329479fe4848"
+],
 "A ladybug knight and a caterpillar want to help.": [
 "23787fbf8029"
+],
+"A lily pad floats by.": [
+"3b701451c0cf"
 ],
 "A little cave.": [
 "2bccbbc928d2"
 ],
+"A little gold star is stuck under, stuck tight, and tickling that planet all day and all night.": [
+"97564a750491"
+],
+"A little house, a valley deep.": [
+"c5dc52a6ae1d"
+],
 "A little octopus has swallowed your singing pearl.”": [
 "8fec68ac2e72"
 ],
+"A little octopus swallowed it.”": [
+"9b0fd6465767"
+],
 "A little octopus swallowed your singing pearl.”": [
 "16cb04bb2e32"
+],
+"A little room on the step, right beside {name}.": [
+"86fa3e884296",
+"{name}",
+"590ffdb8fa18"
+],
+"A little sniffle, then a sigh.": [
+"2d029854d3c5"
+],
+"A lot.": [
+"edd3bfa2e862"
+],
+"A mama.": [
+"e3595aea9242"
+],
+"A moonbeam road floats up from land.": [
+"f1b75fa2bec1"
 ],
 "A music note escapes from his mouth and floats away.": [
 "b56dbffa8035"
@@ -147,6 +244,9 @@
 ],
 "A new year has begun, full of luck and new beginnings.": [
 "5702ee044439"
+],
+"A paper moth flutters, soft as folded cloth.": [
+"7cfbe684c55e"
 ],
 "A path of moonbeams lifts it up and up, all the way to Mabel.": [
 "24b3e6b9198f"
@@ -169,8 +269,20 @@
 "A powerful gust of wind sweeps down the street.": [
 "793331b3aa69"
 ],
+"A print!": [
+"156f29b25f3a"
+],
+"A purple dragon, round and very small, is hugging it against the mossy wall.": [
+"153310dbd4d1"
+],
 "A rainbow!": [
 "dad28e0f54d1"
+],
+"A rainbow, bright!": [
+"f5953e711462"
+],
+"A reach, a bump, a wobble, crash!": [
+"594718d29d71"
 ],
 "A real dog stares at it, extremely confused.": [
 "5fe166547b61"
@@ -205,11 +317,26 @@
 "A ribbon of golden light spreads down the street, up the steps and onto the rooftops!": [
 "9d3e1a00f68c"
 ],
+"A rowboat waits upon the sand.": [
+"5acc5ec7fd5f"
+],
 "A seagull circles hopefully overhead.": [
 "c07ac2cca480"
 ],
+"A slipper, silver-bright!": [
+"6c560850024e"
+],
+"A small hand pats her big blue nose.": [
+"2bd17720c5c3"
+],
+"A small, chubby dragon says, “Yum, yum, yum, yum!”": [
+"ca489e4a265b"
+],
 "A snail eats the flower palace!": [
 "ab6afc9cf069"
+],
+"A soft blanket, shared.": [
+"fb95e691ce54"
 ],
 "A soft light glows from inside, and someone is sniffling.": [
 "63997ba23d38"
@@ -229,11 +356,32 @@
 "A soft, silvery light spills out of the doorway, and someone inside is sniffling.": [
 "239fc1adab33"
 ],
+"A sparkly pile grows taller than Dream.": [
+"6dbb8555e39b"
+],
+"A sprinkle.": [
+"bd83338b17b9"
+],
+"A squirrel’s hiding something.": [
+"d675cca313e7"
+],
+"A tail lights the way.": [
+"8200b28fae08"
+],
+"A tangerine.": [
+"dc3ee59b1c74"
+],
+"A thousand eggs were hidden here in clover, moss and fern.": [
+"93d3d373e976"
+],
 "A tiny dinosaur eats it!": [
 "be74bcc95121"
 ],
 "A tiny dinosaur jumps out of the toy box.": [
 "40e190928497"
+],
+"A tiny frog on a lily pad waves hello.": [
+"908b846de599"
 ],
 "A tiny golden flame appears!": [
 "b74dde6b209b"
@@ -293,6 +441,33 @@
 "A trail of silver dust sparkles on the ground, winding between the trees.": [
 "fe52611440de"
 ],
+"A voice, from around the next bend.": [
+"89febdef8cb6"
+],
+"A wave made of noodle, the whole wet kaboodle, came rolling.": [
+"cb865c1a4272"
+],
+"A wobble again.": [
+"3460fa8a7126"
+],
+"A yawn.": [
+"a2f65b5dd807"
+],
+"A yawn?": [
+"7590c8daff97"
+],
+"A yellow duck.": [
+"f6c40590350c"
+],
+"AH-CHOO!": [
+"59a771697a3e"
+],
+"AHHH…": [
+"9a187ebb2db0"
+],
+"Above the sleepy seaside town a big blue whale swims up and down.": [
+"03a29731e793"
+],
 "Across the bridge are floating islands with tiny houses.": [
 "826484dceeee"
 ],
@@ -326,11 +501,23 @@
 "Across town, the clock tower softly chimes.": [
 "8260c20690f8"
 ],
+"Ahhh.": [
+"e4530465775d"
+],
+"Ah…": [
+"5d8eaf046feb"
+],
+"All black.": [
+"b09622100fc1"
+],
 "All done.": [
 "2bcb97389b9c"
 ],
 "All gone!": [
 "48e03b9e04d8"
+],
+"All of the penguins just stare, and they blink.": [
+"0df9793a2694"
 ],
 "All over town, eyes close and lights go out.": [
 "7f9343f2c1d1"
@@ -341,11 +528,23 @@
 "All over town, people sit up in bed, wondering what on earth that noise could be.": [
 "fc9f41661156"
 ],
+"All right.": [
+"90c3d85a1459"
+],
+"All the jars yawn, side by side.": [
+"e3df073b0426"
+],
 "All the little lamps glow, but Deepa can't.": [
 "8e386e1cd1a2"
 ],
 "All the sea creatures gather around, worried.": [
 "a9a701e05d00"
+],
+"All!": [
+"ad7c4c311161"
+],
+"An old man, in the snow, has lost his mittens.": [
+"ad15ae453cdb"
 ],
 "An owl has a star.": [
 "7775991da99b"
@@ -353,17 +552,141 @@
 "An owl is sitting on a star.": [
 "1e8b47ce8e7d"
 ],
+"And Dream brings a bedsheet.": [
+"b960241bdf17"
+],
+"And Dream stretches under.": [
+"fb2bb9dadf5e"
+],
+"And Grandpa goes SNORT, the best snort that he’s had.": [
+"b7df74b7a43f"
+],
 "And I saw your golden friend rushing toward the pond.”": [
 "0c9185489e0a"
 ],
+"And Saturdays, oh, what a clatter and clink!": [
+"5908afc5ea05"
+],
+"And a hic!": [
+"3212a2ea837d"
+],
+"And bubbles to pop!": [
+"f89ae55039ee"
+],
+"And by star five, without a stop, the hiccups float off.": [
+"5d6ad85ee042"
+],
+"And down the other side they go, a whoosh, a whee, a cloud of snow.": [
+"360cee810238"
+],
+"And each star is keeping watch on you, right where you are.": [
+"65814b12e717"
+],
+"And every breath, we’ll count a star.”": [
+"79e6d887776b"
+],
+"And every night, when it is nearly bed, the Glimmerwood is glowing overhead.": [
+"258786b2b049"
+],
+"And he hugs {name} tight.": [
+"2867c147d0be",
+"{name}",
+"660abeb53bf4"
+],
+"And here comes a new…": [
+"3e7db504e950"
+],
+"And here is a flower, all sparkle and fluff, a Tickleblossom!": [
+"897ab360f8eb"
+],
+"And here is a spud.": [
+"b61014f89280"
+],
+"And here is our boat.": [
+"55dd2137d12e"
+],
+"And here: one sprinkle, one mouse, and the proudest one here.": [
+"c8c06278c969"
+],
+"And how many noodles caught?": [
+"d610f55d0a09"
+],
+"And it still cannot stop.": [
+"96c113b1af3b"
+],
+"And let the sails unfurl!”": [
+"a84d7e3a35c4"
+],
+"And now on the river, the slow boats are two.": [
+"02cb24f04b10"
+],
+"And now there’s no spinning, just breathing, just night, just one sleepy yawn and a star for a light.": [
+"8675adfe085b"
+],
+"And on the highest, snowy peak, the storm cloud sits and cries.": [
+"cf6f7fab3cf5"
+],
+"And one small star, before you sleep, peeks in.": [
+"de732939b699"
+],
+"And plop!": [
+"6cd84bf92308"
+],
+"And pop!": [
+"f3f5245a3ab2"
+],
+"And she smiled.": [
+"733c9b357a0f"
+],
+"And slower.": [
+"cbed00ea21b2"
+],
+"And slowly they follow the lights, one, two, three.": [
+"51b7e0e34795"
+],
+"And so goodnight, you trees.": [
+"7ea295e1d1cc"
+],
+"And soon they’re slicing golden cheese and stacking it up high.": [
+"3d1a4c42501d"
+],
+"And splat goes the flowerpot, splat goes the lawn, and hop go the cupcakes.": [
+"cda8a3e13e1e"
+],
+"And tails go hop, and noses, too.": [
+"aae81ed9894e"
+],
 "And that one looks like you!”": [
 "f0e01150fe43"
+],
+"And that one looks like {name}.": [
+"267bea0ae146",
+"{name}",
+"f2a041d5c08f"
 ],
 "And the Glimmerwood glows softly and steadily as, one by one, everyone drifts off to sleep.": [
 "5c34a67e6144"
 ],
 "And the Glimmerwood glows softly as everyone drifts off to sleep.": [
 "58b9c0bde891"
+],
+"And the cat floats back down to its bed.": [
+"fd68e1310691"
+],
+"And the fountain in town?": [
+"dbc665ddd54d"
+],
+"And the fountain’s still wearing its bow.": [
+"b4338a3b3a9f"
+],
+"And the planet is free!": [
+"cfef50279b38"
+],
+"And the planet says, “Hee!”": [
+"81526d3448e9"
+],
+"And the snacks!": [
+"c696865cc60d"
 ],
 "And the whole Glimmerwood glows softly as everyone drifts off to sleep.": [
 "8e22344be0e0"
@@ -374,17 +697,119 @@
 "And the whole town is waiting to welcome you.": [
 "bec47a239ddd"
 ],
+"And then came the bus with a beep and a beep.": [
+"d09d8c633df0"
+],
+"And then it got dark, and a big face came near, as big as the window, as worried, as sad.": [
+"3a37c42d9f96"
+],
+"And then it sighs, and it slows, and it slows down again.": [
+"939245c4ab9e"
+],
+"And then warmer.": [
+"87d61980f7ea"
+],
+"And then, splat, it hopped in the pan, and the supper began, the best that they’d had.": [
+"0ea0b9a6e4af"
+],
+"And then…": [
+"e0c8de15b755"
+],
+"And there at the top, with the town far below, the clock hands stretch out, and across them they go.": [
+"fcd5ea7ea42d"
+],
+"And there is the star, tucked in tight with his toes.": [
+"ef28e6a2e6d6"
+],
+"And there, inside the darkest nook, there sits a skinny rat, his arms around the Golden Wheel.": [
+"834cd2ef0aee"
+],
+"And they’re off!": [
+"6080b961e5cc"
+],
+"And under the twinkle, with everyone there, they party till moonlight gets into their hair.": [
+"aa03de534620"
+],
+"And under the whirring, there’s hee, hee, hee, hee.": [
+"07b22ad4b552"
+],
+"And up the star floats, home again.": [
+"67f2b4c5d7cb"
+],
+"And up they go, and on they go.": [
+"ad1456781e98"
+],
 "And we can count the stars as we go.”": [
 "cf70a2bb5bee"
 ],
 "And we can count the stars while we do it.”": [
 "808b9c464227"
 ],
+"And what comes out now?": [
+"911abb6f85a1"
+],
+"And what does a pancake say?": [
+"ecab5ddecacd"
+],
+"And whee!": [
+"127a0c929dfe"
+],
+"And when the moon can’t fall asleep, the stars stay up as well.”": [
+"be31bc6aa51a"
+],
+"And who goes bobbing slowly by, as big as any boat?": [
+"04ccb6eefc8a"
+],
+"And who has found the most?": [
+"9f85e0935131"
+],
+"And who sits on a pile, up there, of pink and blue and green?": [
+"bb5e2afa1916"
+],
+"And whoosh!": [
+"38d018030aae"
+],
+"And who’s right behind it?": [
+"d32ece9d8c1b"
+],
+"And wobble to two.": [
+"7ad04149c11f"
+],
+"And you, too.": [
+"79b9ae070945"
+],
+"And {name} hums along.": [
+"51e73dddc330",
+"{name}",
+"8b0e81910377"
+],
+"And {name} laughs and laughs.": [
+"51e73dddc330",
+"{name}",
+"a2ddf59c38ab"
+],
+"And, if you sing the song through, the birthday song, Ellie’s ears glitter for you.": [
+"4e318bc6f558"
+],
+"And…?": [
+"4d82b400f933"
+],
 "Another one!": [
 "0d3c43be1df5"
 ],
+"Anybody there?”": [
+"be314a777ce9"
+],
 "Apparently, it wants to go to school too!": [
 "b78cb9d82506"
+],
+"Arms open up, and they’re metal, but snug.": [
+"9a9d692e8758"
+],
+"As the Moonmoths get ready to hum the lullaby, what should {name} do: hum along very softly, or just lie back and listen?": [
+"ed62cca4b298",
+"{name}",
+"9c85fc968388"
 ],
 "As the sun rises, the grateful queen hands {name} the red button.": [
 "ac38a5f0ed22",
@@ -595,8 +1020,14 @@
 "At the very top, with a creak and a whir, the clock's great hands stretch outward and become a bridge into the sky.": [
 "208e69a37d95"
 ],
+"Away!": [
+"0d236355eec3"
+],
 "BOO!": [
 "b6b1fd2c838a"
+],
+"Baby’s squeaks and rolls away.": [
+"714f78ae0cc9"
 ],
 "Back at the palace, plip!": [
 "79542e53d38b"
@@ -659,6 +1090,12 @@
 ],
 "Back it goes.": [
 "0f7c87219fcb"
+],
+"Back to the square now, one step, and one more.": [
+"e1daaad3e1c2"
+],
+"Balloons on the gate and balloons on the wall, a cake that is pink and is ever so tall, with candles on top, and a cherry, bright red.": [
+"3a0d1d4955ac"
 ],
 "Beep beep!": [
 "1ee2d3281145"
@@ -768,6 +1205,18 @@
 "Beep washes the whole refrigerator, and bubbles fill the room!": [
 "1380eefc9b72"
 ],
+"Beep!": [
+"73410d836b91"
+],
+"Beep, beep, BEEP!": [
+"da59f4a6ebf6"
+],
+"Beep, they are laughing, and they just can’t stop.”": [
+"9273f44b0001"
+],
+"Beep.": [
+"57b7e166b687"
+],
 "Beep’s antenna droops.": [
 "0ac71965fc0c"
 ],
@@ -850,6 +1299,11 @@
 "Below, the town looks like a toy village.": [
 "0d19eb686903"
 ],
+"Best friend,” says Beep to {name}.": [
+"26aba09e9739",
+"{name}",
+"f2a041d5c08f"
+],
 "Big again!": [
 "0a40b3ad20e8"
 ],
@@ -858,6 +1312,33 @@
 ],
 "Big hugs!": [
 "413f412fe83b"
+],
+"Bloop!": [
+"07047b608631"
+],
+"Blow up the balloons!": [
+"0e3f78fd24cc"
+],
+"Blue and pink and gold burst all around.": [
+"21b4c69f048f"
+],
+"Bob…": [
+"738ccede7c5d"
+],
+"Boing!": [
+"e1ac828b0829"
+],
+"Boing, boing, boing!": [
+"075a9e57e985"
+],
+"Bones and capes sleep, every one.": [
+"487398305da2"
+],
+"Bones go jigging down the street.": [
+"f5b7e22f8813"
+],
+"Bong!": [
+"b7d10c9ecb67"
 ],
 "Boom goes the thunder!": [
 "108811490b61"
@@ -871,11 +1352,50 @@
 "Boom, boom.": [
 "0157c1ca1bc5"
 ],
+"Brave, brave Wiggles.": [
+"61ad64175c8d"
+],
+"Breakfast goes on till it’s practically lunch.": [
+"01c55f0615a2"
+],
+"Breathe in.": [
+"7b716753e27e"
+],
+"Breathe out, a whisper, soft and far.": [
+"73cc9f39973e"
+],
+"Breathe out.": [
+"dc70a5654379"
+],
+"Bring all your forks and your hungriest heads!”": [
+"0dc5d62ff43f"
+],
+"Bubbles are bigger than anyone’s found.": [
+"7027220ae719"
+],
 "Bubbles everywhere!": [
 "768c4438b5af"
 ],
+"Bubbles go up and the bubbles go round.": [
+"31514406a0d2"
+],
+"Buckets hop, with sweets inside.": [
+"8e830403e25d"
+],
+"Building the wildest things two friends can think.": [
+"6a19854b509f"
+],
 "Bump!": [
 "fa9b2334880f"
+],
+"But Deepa?": [
+"9811ded1b2f2"
+],
+"But Dream isn’t sighing.": [
+"55eca304b89d"
+],
+"But Dream’s long ears can brush the sky, and down it floats, so slow.": [
+"6623d444b7a8"
 ],
 "But a giant garden snail is munching the royal flower palace, one petal at a time!": [
 "6765961620eb"
@@ -886,17 +1406,32 @@
 "But brave doesn't mean not scared.": [
 "3d5e048af72a"
 ],
+"But here at the fountain, it slows, and it stops.": [
+"c6178b88e63e"
+],
 "But in the town square, the giant golden dragon for the parade is gone!": [
 "c976a4dafa1a"
 ],
 "But in the town square, the giant golden dragon isn't there!": [
 "b76c12899d4f"
 ],
+"But it doesn’t know how.": [
+"f93cf0117e31"
+],
 "But its tail is still wiggling out!": [
 "589d03a4eec4"
 ],
+"But look up at the tallest tree.": [
+"2d9783c85c28"
+],
 "But look!": [
 "507a8dee18d4"
+],
+"But me is the best thing to be!”": [
+"3cca99afe748"
+],
+"But now, what is this?": [
+"9ea9b890f4f1"
 ],
 "But on stage, a big gust of wind comes.": [
 "d9e0e6881a5f"
@@ -912,6 +1447,24 @@
 ],
 "But one small diya named Deepa can't shine, no matter how hard she tries.": [
 "faf2fe7000df"
+],
+"But peep, peep, peep!": [
+"db6742782d79"
+],
+"But pillows go sliding and blankets go whirl, and beds go round corners with twirl after twirl.": [
+"565575c39460"
+],
+"But something goes soft on the quick otter’s face.": [
+"fdf136877ada"
+],
+"But take a breath.": [
+"dfeaf7a338c0"
+],
+"But take it,” he smiles, “since you asked me so nice.”": [
+"977fafe95bfd"
+],
+"But the basil!": [
+"a5caa3355cd1"
 ],
 "But the big golden dragon for the parade is gone!": [
 "001872816070"
@@ -942,6 +1495,15 @@
 ],
 "But then…": [
 "5c7d6f6dc47f"
+],
+"But there’s a hedgehog curled inside, and snoring for the night.": [
+"a2c184071293"
+],
+"But they don’t talk at all.": [
+"571e18b7e6e8"
+],
+"But tick, tick, tick, its key winds down.": [
+"80a98f11a22f"
 ],
 "But tonight her lullaby goes, “Hmmm, hmmm, HIC!”": [
 "94728a352af3"
@@ -982,11 +1544,26 @@
 "But tonight, the lights go out!": [
 "86b17c42403c"
 ],
+"But wait!": [
+"511ed05640d5"
+],
+"But wait.": [
+"aaad2bd9a718"
+],
+"But what can you do with a pancake?": [
+"70be12af36a0"
+],
+"But what’s that?": [
+"dd2e10b18ded"
+],
 "But when everyone gathers in the town square, the giant golden dragon is missing!": [
 "d48a87f9678a"
 ],
 "But when everyone gathers in the town square, the giant golden dragon isn't there!": [
 "fd5af0478c6a"
+],
+"But whirr!": [
+"a585ac2e7a59"
 ],
 "But {name} points out the window.": [
 "5920ebcf1e44",
@@ -1018,6 +1595,12 @@
 "{name}",
 "6beb46c03c66"
 ],
+"But, Teacher, its tail was still wiggling around.": [
+"af229ea8f501"
+],
+"Buttons and yarn, and some glue, and some thread.": [
+"88905ec23385"
+],
 "By the fifth star, the hiccups drift away from Mabel like little silver bubbles.": [
 "4c3a3a720463"
 ],
@@ -1033,20 +1616,64 @@
 "Bye-bye!": [
 "3a507c84b73a"
 ],
+"Can do.": [
+"201742af0537"
+],
+"Can do.”": [
+"c4893ae4fa52"
+],
+"Candy sweetens all the air.": [
+"f6de5aa4bbbd"
+],
+"Capes flap up on no one’s feet.": [
+"1da7a5ed1ecd"
+],
+"Carry it softly.": [
+"2ff7bf637184"
+],
+"Case closed, says {name}, and very kindly, too.": [
+"9beaa041f886",
+"{name}",
+"03da574364bc"
+],
 "Caterpillar reaches up and gets the golden dewdrop!": [
 "aa8bbb3ed227"
 ],
 "Chomp!": [
 "76b63c8f965e"
 ],
+"Choo.": [
+"ead55b0c7ce0"
+],
 "Click!": [
 "301e5e59883a"
+],
+"Click.": [
+"cccf80f03de5"
+],
+"Climb it and see!": [
+"197e0764fae0"
 ],
 "Clouds, it turns out, are even better when they're free.": [
 "9c88485e048e"
 ],
 "Clouds, it turns out, are far more wonderful when they're free.": [
 "53799cec3096"
+],
+"Clue number one is on the ground.": [
+"8d71cefbe6ae"
+],
+"Clue number two: “Chocolatey feet.”": [
+"ca8e14c2acc3"
+],
+"Come close, and hear it ring.": [
+"a1838a1665fb"
+],
+"Come sing with us, too!”": [
+"3abc5e59137f"
+],
+"Coral begins.": [
+"99d6264069d8"
 ],
 "Coral can't sing.": [
 "4d060e78812d"
@@ -1086,8 +1713,29 @@
 "Coral wakes up.": [
 "dd359ca6966d"
 ],
+"Could we have back that one?”": [
+"396643b7e1b4"
+],
+"Creak!": [
+"fe413db9ea15"
+],
+"Dad’s paper’s confetti.": [
+"da867ca6279d"
+],
 "Dance, dragon!": [
 "0521a010071b"
+],
+"Dark are the steps and the rooftops.": [
+"3c919a924ba5"
+],
+"Dark, with the stars all aglow.": [
+"b1473e442030"
+],
+"Dear Teacher, I did it.": [
+"8f8e76391af5"
+],
+"Deep in a cave, there’s a hic!": [
+"ae38d5f47510"
 ],
 "Deepa discovers something wonderful: sharing her light doesn't make her own flame one bit smaller.": [
 "6f18f58f08d6"
@@ -1146,11 +1794,58 @@
 "Deepa shines proudly in the very middle of the rangoli.": [
 "1744bb6c46a5"
 ],
+"Deepa’s the brightest of all.": [
+"fd358a05417d"
+],
+"Detectives: Rosie Rabbit and {name}.": [
+"70ec2d662dd9",
+"{name}",
+"f2a041d5c08f"
+],
+"Ding.": [
+"4dd07b58fef4"
+],
+"Do NOT!”": [
+"9b071434b91f"
+],
 "Don't let anyone see!": [
 "5b23e93905c1"
 ],
+"Done.": [
+"619449fb4553"
+],
+"Don’t hide.”": [
+"71dbbdb226a1"
+],
+"Don’t let it slip.": [
+"b9b9d9f183c4"
+],
+"Don’t sway.”": [
+"93c8b2fa4e74"
+],
 "Down below, the town looks like a toy village.": [
 "064967b1f29e"
+],
+"Down by the snail now.": [
+"01ebc3bf8707"
+],
+"Down in the dark by a flowerpot, that’s where a small lamp can hide.": [
+"8570632565d5"
+],
+"Down it goes.": [
+"b83bc22ab6e7"
+],
+"Down slides a pancakey, buttery drip.": [
+"95346a67f112"
+],
+"Down the dinosaur bends, slow.": [
+"43e592e6dd1e"
+],
+"Down to the washer that rumbles and hums.": [
+"4b4726be86e1"
+],
+"Down where the water is green and is deep, hush, goes the sea, Coral the mermaid sings fishes to sleep, soft as can be.": [
+"d9ee6ee367a5"
 ],
 "Dragon and {name} put the crystal back.": [
 "675054458e5c",
@@ -1193,8 +1888,59 @@
 "Dragon takes a deep, brave breath.": [
 "bb03c4c1cbc7"
 ],
+"Dragon’s brave heart starts to grow.": [
+"bf11b62fb155"
+],
+"Dragon’s puffs a smoky ring.": [
+"970f8fc8305c"
+],
+"Dream found an old jar, way up high.": [
+"73b52f75b474"
+],
+"Dream has a pan.": [
+"14e4dfa9fc02"
+],
+"Dream has an apron.": [
+"79c5a24c0ca1"
+],
+"Dream stirred, too.": [
+"80131ef1b996"
+],
+"Drummers play soft as the snow.": [
+"7a4c0b926119"
+],
+"Drums at the ready, and crowds in the square, everyone’s here for the show.": [
+"6c3c03bdfb5d"
+],
+"Dum, says one drum, like a tap on a door.": [
+"7c38a59f8811"
+],
+"Dum.": [
+"0bd657ca4cdf"
+],
+"Dum…": [
+"1caf9550f8d8"
+],
+"Each Snoozle goes “Ahhh” in its little night hat.": [
+"b8cf31b0286d"
+],
 "Each hiccup makes the stars jiggle and the boats bob, and the whole town wakes up.": [
 "67a1d705b0dc"
+],
+"Each night the Moonmoths cross the hill and hum the world to sleep.": [
+"272a255e2c23"
+],
+"Each yawn is like a book.”": [
+"70e40cd50c4e"
+],
+"Earmuffs, all fluffy!": [
+"331af864b4ec"
+],
+"Eight little drums play a tap, tap for you, soft as can be.": [
+"feb1463ed774"
+],
+"Even the biggest lights start small.": [
+"9c4b7a9436fc"
 ],
 "Even the smallest heroes can do big things!": [
 "8f12217b0ece"
@@ -1284,6 +2030,9 @@
 "Every night, the magic forest glows.": [
 "63013497b93b"
 ],
+"Every pair has lost its brother.": [
+"16c6d6a12941"
+],
 "Every problem looks smaller from up high.”": [
 "94c864cfa0af"
 ],
@@ -1296,6 +2045,9 @@
 "Every snore makes the cave walls rumble, and the star is tucked snugly between his enormous toes.": [
 "bd7473ae8b07"
 ],
+"Everybody giggles.": [
+"5ac4cb14b5da"
+],
 "Everyone cheers!": [
 "0ac691265b38"
 ],
@@ -1304,6 +2056,9 @@
 ],
 "Everyone giggles.": [
 "3ae83d28caca"
+],
+"Everyone holds hands.": [
+"fa9fb5cd8e72"
 ],
 "Everyone is looking for it.": [
 "a4a68ab5c66c"
@@ -1337,6 +2092,15 @@
 ],
 "Everyone smiles and waves.": [
 "f0a5faa48c43"
+],
+"Everyone wants one, a turn on the slide, buttery, slippery, sticky and wide.": [
+"c3409484a9da"
+],
+"Everyone’s cheering!": [
+"4c2f13d49dc7"
+],
+"Everyone’s watching, from cat to Grandma.": [
+"18a74df62011"
 ],
 "Everything drifts gently back down, including one thoroughly startled cat.": [
 "5f946ba557f3"
@@ -1392,6 +2156,21 @@
 "Families share sweets, and Deepa shines in the middle of the rangoli.": [
 "15f32f1ba0d3"
 ],
+"Far away, in a garden: {name}, blowing the moon a kiss.": [
+"b454359e864c",
+"{name}",
+"000ae5732e93"
+],
+"Far away, in a garden: {name}, waving at the moon.": [
+"b454359e864c",
+"{name}",
+"89215a7f76d3"
+],
+"Far away, {name} sees the moon too.": [
+"985c153d4718",
+"{name}",
+"e6520619192f"
+],
 "Far below, the town looks like a toy village sprinkled with umbrellas.": [
 "e4570bd1744d"
 ],
@@ -1428,6 +2207,12 @@
 "Fireflies show the way to the tall sunflower.": [
 "ba1bd5547953"
 ],
+"Fireflies twinkle left and right.": [
+"0355960ebb45"
+],
+"Fireworks bring me to tears.”": [
+"3c5c53d367b7"
+],
 "First, Pablo pulls on bright pink socks up to his knees.": [
 "a688dd3608ce"
 ],
@@ -1446,6 +2231,9 @@
 "Fish, seahorses and crabs gather around, whispering anxiously.": [
 "f4b2bbad3250"
 ],
+"Flip, flip.": [
+"50ebdc081349"
+],
 "Floating islands drift by.": [
 "4eed3822d75d"
 ],
@@ -1458,17 +2246,35 @@
 "Flop!": [
 "8956b366f688"
 ],
+"Flowers aren’t bigger.": [
+"e0005805a17b"
+],
+"Fluff on the carpet.": [
+"dfc2f32d30ba"
+],
+"Fluff on the stair.": [
+"d8a3e14b820a"
+],
 "Fluffy ones and rainbow ones!": [
 "221588d42ec3"
 ],
 "Fly free, clouds!": [
 "f3766e7f3927"
 ],
+"Fold a plump dumpling, then fold a few more.": [
+"61e7050a9ec8"
+],
 "Follow it!": [
 "914fb0d815b2"
 ],
+"Follow the fluff, and the fluff goes…": [
+"b6026f64ac44"
+],
 "Follow the gold scales!": [
 "e53e48597da8"
+],
+"Follow the lanterns through the night.": [
+"109dcf8b4110"
 ],
 "Food for the snail.": [
 "190137013fce"
@@ -1482,6 +2288,12 @@
 "For one wonderful minute, it seems like the most amazing thing that has ever happened.": [
 "91287eb83bfd"
 ],
+"Forget it?": [
+"ea8eb66002d3"
+],
+"Friends don’t all think the same way.": [
+"2dcaa90cffb7"
+],
 "From now on, the family draws picture instructions for Beep, and on weekends they build wild, wonderful inventions together!": [
 "7351c7ebd6f4"
 ],
@@ -1493,6 +2305,9 @@
 ],
 "From then on, the family draws picture instructions so Beep can understand, and every weekend they build wild, wonderful inventions together.": [
 "791659263947"
+],
+"Get out of your beds!": [
+"2e13d1c6d568"
 ],
 "Giant.": [
 "1711915b0842"
@@ -1506,8 +2321,26 @@
 "Glowing jellyfish light the way.": [
 "3fb102fb0d43"
 ],
+"Go down on your tummy and peek from the cloud.": [
+"9ade81b177fd"
+],
+"Go heel and toe, as quiet as a mouse, past every tree, like tiptoes through a house.": [
+"6b779c5cfe14"
+],
+"Go slow, and you’ll find the prettiest bits are the bits left behind.”": [
+"6e2406f06a7c"
+],
+"Gold on the ground!": [
+"a91cbe8bb1b7"
+],
+"Goodbye, palace.": [
+"a13566f902f3"
+],
 "Goodnight!": [
 "ecb626b0eff0"
+],
+"Goodnight, Tansy.": [
+"cb3142a25518"
 ],
 "Goodnight, everyone!": [
 "dad3ddfd46ff"
@@ -1524,6 +2357,9 @@
 "Goodnight, little dragon.": [
 "eeaa948fad0d"
 ],
+"Goodnight, river.": [
+"256377aca25f"
+],
 "Goodnight, sea!": [
 "ccbf9e281485"
 ],
@@ -1536,6 +2372,9 @@
 "Goodnight, stars.": [
 "5b5d11c617b9"
 ],
+"Goodnight, you forest glow.": [
+"04d6fcc47517"
+],
 "Goodnight, {name}.": [
 "497f5974005f",
 "{name}",
@@ -1544,14 +2383,29 @@
 "Goodnight.": [
 "c42c2cf89a29"
 ],
+"Got it!": [
+"363ee936e7f2"
+],
 "Got them!": [
 "f2c0f052ff73"
+],
+"Grandpa’s runs and runs and runs.": [
+"df5d9ba7ce29"
+],
+"Gray’s all around.": [
+"0b7b8f0e03b0"
 ],
 "HIC!": [
 "2a2082afc9df"
 ],
 "HIC!”": [
 "421cd06299f3"
+],
+"Half past, now.": [
+"10466840a4e9"
+],
+"Hang up the ribbons, and polish the spoons!": [
+"312cf369fc46"
 ],
 "Happy Diwali!": [
 "a8941b575525"
@@ -1563,6 +2417,21 @@
 "a94e14d64d7f",
 "{name}",
 "590ffdb8fa18"
+],
+"Happy Easter, {name}!": [
+"f034947b8436",
+"{name}",
+"a6170e222dfb"
+],
+"Happy Halloween, {name}!": [
+"fc0dd01afdd4",
+"{name}",
+"a6170e222dfb"
+],
+"Happy Halloween, {name}.": [
+"fc0dd01afdd4",
+"{name}",
+"f2a041d5c08f"
 ],
 "Happy Lunar New Year!": [
 "19af88614e56"
@@ -1582,6 +2451,14 @@
 "00c37cdcc941",
 "{name}",
 "642332982b16"
+],
+"Happy birthday, {name}!": [
+"b04041fd977b",
+"{name}",
+"a6170e222dfb"
+],
+"Have a look.": [
+"6e1e6c554ab5"
 ],
 "He belly-slides across the ice faster than anyone has ever seen, plunges into the lagoon, and swims, spins and leaps through the water like a ballet dancer!": [
 "2396bb224fb4"
@@ -1613,6 +2490,9 @@
 "He falls into the snow.": [
 "217bb3726430"
 ],
+"He fell off the table and landed, ker-thud.": [
+"55101c141af9"
+],
 "He flaps his flippers frantically, like a windmill in a storm.": [
 "afb201867091"
 ],
@@ -1622,14 +2502,29 @@
 "He flaps his flippers wildly.": [
 "99bc22ed1f99"
 ],
+"He hides his face in four of his arms.": [
+"4a2dfe99e5fc"
+],
 "He hides, embarrassed.": [
 "06b2b9adf5d0"
+],
+"He hops on with a bound.": [
+"b7f5b3c0ccd6"
 ],
 "He is amazing!": [
 "9adf6fc5e05e"
 ],
+"He laughs a big laugh, and the pearl pops through.": [
+"423c8405d984"
+],
+"He leaps, and he lands in the frosting, and hard.": [
+"26a8cf1a56dd"
+],
 "He paints his feathers pink.": [
 "18d7a042cd74"
+],
+"He points.": [
+"ab53676bc5e9"
 ],
 "He slides across the ice on his belly, dives into the lagoon, and swims and leaps like a dancer!": [
 "bf2dabc23ef8"
@@ -1642,6 +2537,9 @@
 ],
 "He slides on his belly, dives, and swims like a dancer!": [
 "afe0a95288ff"
+],
+"He snores in his blanket.": [
+"efa3e1e08020"
 ],
 "He stands on one leg.": [
 "b2683045aa61"
@@ -1673,6 +2571,9 @@
 "He wants to be a flamingo!": [
 "5e4aee4e575e"
 ],
+"He wipes a whiskery eye.": [
+"7718448e4545"
+],
 "He wobbles left, wobbles right and flaps his flippers wildly.": [
 "ccd19d9b96be"
 ],
@@ -1688,16 +2589,43 @@
 "He wobbles to the right.": [
 "30af688f2ad4"
 ],
+"He yawns.": [
+"b0f938a0898d"
+],
+"Heave-ho!": [
+"bebb9ac0085a"
+],
 "Hee hee!": [
 "8146ae0f79a7"
 ],
 "Hello, Beep!": [
 "f20f2b4c3440"
 ],
+"Hello, lunch.": [
+"7fd93d68c29f"
+],
 "Hello, {name}!": [
 "f52ab57fa51d",
 "{name}",
 "642332982b16"
+],
+"Help him.": [
+"5602b0787223"
+],
+"Help is a wonderful thing.”": [
+"1f66bcec795d"
+],
+"Help!": [
+"dc8885aad9c4"
+],
+"Her ears are up tall.": [
+"5f6db8800584"
+],
+"Her ears drooped in two, like leaves that had wilted.": [
+"b8f60d24285d"
+],
+"Her paws hurt.": [
+"d0c6841b50a4"
 ],
 "Her songs are what help the coral gardens grow and glow.": [
 "9ed0f0111488"
@@ -1708,11 +2636,53 @@
 "Her songs make the coral gardens grow.": [
 "e59995c17bec"
 ],
+"Her trunk starts to wiggle.": [
+"d4c579ea1ed0"
+],
+"Here come the badgers with berries, a heap.": [
+"7c83b633dba0"
+],
+"Here come the bees, bringing honey.": [
+"e0450227115f"
+],
+"Here come the geese with whipped cream, piled up deep.": [
+"6dc8a64ea08f"
+],
+"Here is a dragon.": [
+"4478fdbc0b8c"
+],
+"Here is a queen with a crown on her head.": [
+"aa24e88c6005"
+],
+"Here is one sock.": [
+"af65edd6201d"
+],
 "Here's Mama Dinosaur!": [
 "2c4c7da1ec50"
 ],
+"Here, for good fortune.": [
+"074c48e16f5c"
+],
+"Here, one for you.”": [
+"00d2f1378f66"
+],
 "Here, soft earmuffs.": [
 "88b71e867251"
+],
+"Heroes can be no size at all.": [
+"cf14298e8665"
+],
+"Hey!": [
+"90441ee96143"
+],
+"He’s in it in a zip.": [
+"285030bd0f39"
+],
+"He’s mostly still asleep.": [
+"4cbe3c261a45"
+],
+"He’s pink to the chin, sticky and spotty and wearing a grin.": [
+"40736c609142"
 ],
 "Hi, Caterpillar!": [
 "96048370df56"
@@ -1726,11 +2696,17 @@
 "Hide in the basket.": [
 "82eff0e4d469"
 ],
+"Hippo’s yawn smells green, like hay.": [
+"be4dc870d200"
+],
 "His beard is full of stardust, and he's holding a cracked golden lantern.": [
 "6289e69abbc8"
 ],
 "His beard is full of stardust, and his golden lantern is cracked.": [
 "6015dfdba339"
+],
+"His beard’s full of stardust, as gold as can be.": [
+"18c13bac5b8c"
 ],
 "His cheeks burn with embarrassment.": [
 "ae90fd5b799a"
@@ -1765,6 +2741,12 @@
 "His long beard is sprinkled with stardust, and he's holding a cracked golden lantern.": [
 "cda35884d9da"
 ],
+"His name is Fuzzwick.": [
+"3c23b3b83ebd"
+],
+"His sword comes down.": [
+"5b2574300044"
+],
 "His whole costume flies away into the sky!": [
 "506d5cdf3954"
 ],
@@ -1780,8 +2762,36 @@
 "Hmmm.": [
 "631f6541d547"
 ],
+"Hold a lollipop up, so.": [
+"6115d637a387"
+],
+"Hold it tight!": [
+"74d05fc8bcf9"
+],
+"Hold on to that crown, {name}!": [
+"867cefe246f3",
+"{name}",
+"a6170e222dfb"
+],
+"Hold on, {name}!": [
+"f9056e901ffd",
+"{name}",
+"a6170e222dfb"
+],
 "Hold your breath.": [
 "655deac4d919"
+],
+"Home by moth, and into bed, Teddy tucked beside your head.": [
+"a27b77b620b4"
+],
+"Home on a cloud, on a lilac-soft cloud, go five sleepy friends, and they’re not very loud.": [
+"b96ef7620cb9"
+],
+"Honest.": [
+"d304a9d297c2"
+],
+"Hoo.": [
+"44264d642ac2"
 ],
 "Hooray!": [
 "2ee7e589fcaf"
@@ -1796,6 +2806,9 @@
 "2fc7b333199f",
 "{name}",
 "3d470b5dee09"
+],
+"Hop, hop, hop.": [
+"9cc841fb7a58"
 ],
 "How can I help?”": [
 "ec44b0d022c2"
@@ -1814,10 +2827,30 @@
 "{name}",
 "d72c7a06852e"
 ],
+"How should {name} carry the notes they find: in a little glass jar, or in cupped hands?": [
+"bb58b883706b",
+"{name}",
+"be4be5d6111b"
+],
 "How should {name} cheer up the storm cloud: a big hug, or a silly song?": [
 "bb58b883706b",
 "{name}",
 "449d68ea3d76"
+],
+"How should {name} clear the glitter: sweep it with a big broom, or blow it away with a fan?": [
+"bb58b883706b",
+"{name}",
+"32a35b28a7a8"
+],
+"How should {name} go up to the clouds: riding the paper moth, or climbing pillow stairs?": [
+"bb58b883706b",
+"{name}",
+"ee3d954b98fc"
+],
+"How should {name} peek behind the washing machine: tiptoe in quietly, or knock and say hello?": [
+"bb58b883706b",
+"{name}",
+"6082c1974a03"
 ],
 "How should {name} say goodnight to the owls: with a wave, or a soft hoot?": [
 "bb58b883706b",
@@ -1829,11 +2862,45 @@
 "{name}",
 "d2f27f4dfe24"
 ],
+"How should {name} send the slippers up: with a gentle wish or a tiny tug?": [
+"bb58b883706b",
+"{name}",
+"8cba10e094e9"
+],
+"How should {name} slide down the Pancake Mountain: on a big spatula, or on a frying pan?": [
+"bb58b883706b",
+"{name}",
+"385a654ae3c1"
+],
+"How should {name} thank the turtles: a goodbye wave, or a gentle pat on their shells?": [
+"bb58b883706b",
+"{name}",
+"dcfa0660259f"
+],
+"How should {name} try to catch the runaway spaghetti: with a giant fork, or with the biggest colander in town?": [
+"bb58b883706b",
+"{name}",
+"9ecee05e093d"
+],
+"How should {name} wake the sleeping yawn: with a gentle tap, or a soft little song?": [
+"bb58b883706b",
+"{name}",
+"a9ac2a8409c6"
+],
 "Hug and click.": [
 "117fe675d42f"
 ],
 "Hugs!": [
 "624acdd4cb5b"
+],
+"Hush, goes the sea.": [
+"296d37cc7478"
+],
+"Hush, in glasses round, hardly makes a single sound.": [
+"cfa7819f5bee"
+],
+"Hush.": [
+"0e4b13861417"
 ],
 "I am Beep, your brand-new helper.": [
 "c40429b0dad1"
@@ -1844,11 +2911,53 @@
 "I am Beep, your helper.": [
 "f1764c5a90b6"
 ],
+"I am Beep.": [
+"cc1b9ccb40b8"
+],
 "I am a bad robot.”": [
 "29e8d7c29f31"
 ],
 "I am a defective robot.”": [
 "39c9de4c90eb"
+],
+"I am bad.": [
+"b3cfc0094c25"
+],
+"I am here.": [
+"50b3507baa40"
+],
+"I am new.": [
+"1a1fddf1da90"
+],
+"I am sad.”": [
+"0dc46eea8aa9"
+],
+"I cannot sleep with toes that shake and shake.”": [
+"5be402312e52"
+],
+"I couldn’t speak.": [
+"165dcd613ca5"
+],
+"I did every line.": [
+"0ecf682b4152"
+],
+"I did it!": [
+"be5ca5337ee6"
+],
+"I drew you new homework.": [
+"0d1d57ef5624"
+],
+"I hear something small.”": [
+"3b5a2c29e56b"
+],
+"I hid it in socks in the laundry-day cart, and tiptoed right past them, without any sound.": [
+"2ed56930b80a"
+],
+"I hid it.": [
+"162e5fe638f4"
+],
+"I know it isn’t right.": [
+"a37119be5ab2"
 ],
 "I like being me!”": [
 "54ee0a70cc8f"
@@ -1856,8 +2965,14 @@
 "I long to be a glamorous pink flamingo!”": [
 "09220126872f"
 ],
+"I made some sock friends.": [
+"ed6c68c7fb0d"
+],
 "I needed a nightlight.”": [
 "b4f02da52bc3"
+],
+"I only wanted something for a light.”": [
+"d416776e24ff"
 ],
 "I saw your golden friend go that way.”": [
 "f1c634a62262"
@@ -1871,8 +2986,26 @@
 "I saw your golden friend rushing toward the pond.”": [
 "1b2eccd8c0d8"
 ],
+"I shall.”": [
+"57eb9a479fee"
+],
+"I simply can not.”": [
+"baf2d2a7c15b"
+],
+"I think that it’s missing its whole family.": [
+"e0630b08493e"
+],
 "I want to be a glamorous pink flamingo!”": [
 "967ba7ce7cac"
+],
+"I was slightly dismayed.": [
+"d30833038e60"
+],
+"I wrote it so neatly.": [
+"a62428793784"
+],
+"I zigged when I should have been starting to zag.”": [
+"0d1b417334c3"
 ],
 "I'll stay right here with you.”": [
 "3e85ab3f3ab3"
@@ -1888,6 +3021,9 @@
 ],
 "I'm lonely.”": [
 "4995ea7500ad"
+],
+"If midnight rings, they will stay such silly things!": [
+"d665eefca570"
 ],
 "In Pablo’s cozy igloo workshop, {name} helps construct a flamingo costume with pink paper feathers, a long cardboard neck and two dangerously wobbly stilts.": [
 "b913966de70a",
@@ -1932,6 +3068,15 @@
 "In and out.”": [
 "8cac3c14e264"
 ],
+"In goes the batter.": [
+"8c37c21da1a8"
+],
+"In it wiggles.": [
+"e9517342a129"
+],
+"In the garden, a star on the ground!": [
+"8574748cc17d"
+],
 "In the kitchen, it gobbles the toast, slurps the cereal and licks the bowl clean.": [
 "217d534284f1"
 ],
@@ -1943,6 +3088,12 @@
 ],
 "In the kitchen, it gobbles the toast, slurps the cereal, and licks the bowl until it squeaks.": [
 "29eddc2a03c8"
+],
+"In the pocket, folded small, is a note.": [
+"26dd60e05aac"
+],
+"In the sand, what is that?": [
+"90f852eeab50"
 ],
 "In through the nose, like smelling a flower, then out like a whisper.": [
 "2ecabbefa635"
@@ -2007,6 +3158,42 @@
 "Into the snow he goes!": [
 "80456a446c7f"
 ],
+"Is it big?": [
+"c4c0a3a86248"
+],
+"Is it new?": [
+"0b14c30124fe"
+],
+"Is that daisy now a tree?": [
+"e6c3b675cdf1"
+],
+"Is there a friend?”": [
+"45760d19f12f"
+],
+"Is there anyone?": [
+"141477c1a3db"
+],
+"Is there some here?”": [
+"3d40f74ff057"
+],
+"It ate all my toast, and the cereal, too.": [
+"6443530c271c"
+],
+"It bubbles.": [
+"ae353b575ec7"
+],
+"It came to keep that window bright.": [
+"77206c27055d"
+],
+"It comes free.": [
+"9c437d4f41bd"
+],
+"It comes.": [
+"45f17c458d54"
+],
+"It curled round the pot like a cat.": [
+"97a969de8de6"
+],
 "It didn’t work, and now she feels a bit dizzy.": [
 "43b008c5adbc"
 ],
@@ -2018,6 +3205,9 @@
 ],
 "It didn’t work.": [
 "3ed165fe33cb"
+],
+"It doesn’t speak.": [
+"d6696f3d96c9"
 ],
 "It eats breakfast too.": [
 "3fcf1bac0d95"
@@ -2043,11 +3233,23 @@
 "It floats up a path of moonbeams.": [
 "5f176704928e"
 ],
+"It flutters each time that she breathes in and out.": [
+"1f781d0bc817"
+],
+"It followed them home.": [
+"6326cdd0f88c"
+],
 "It gets a gold star!": [
 "49a23fece92d"
 ],
 "It gets a shiny gold star.": [
 "6356120615f7"
+],
+"It gets to the park, and what’s there?": [
+"900050e6052c"
+],
+"It gives a little wink, and Lumi scoops the silver gleam that sings a tiny plink.": [
+"abbedc4bc338"
 ],
 "It gives a sleepy yawn and a bright smile.": [
 "bd7262bb2e15"
@@ -2073,8 +3275,56 @@
 "It gobbles toast and cereal.": [
 "9f0c500b892f"
 ],
+"It goes for a slippery, strawberry ride.": [
+"2756d870edf0"
+],
+"It got tired.": [
+"214b7272ab21"
+],
+"It has a goofy grin.": [
+"be701818b791"
+],
+"It has a watch to keep.": [
+"93032bf749f8"
+],
 "It has decided it wants to go to school too!": [
 "ed39b03414a6"
+],
+"It hopped out the window with style, tied socks in a knot (quite a pile), gave the mailbox a squeeze, and, in case he should freeze, wrapped the gnome in a scarf, with a smile.": [
+"0d240f512dd8"
+],
+"It hopped up the steps with a skip and a leap.": [
+"dd61a5a0d586"
+],
+"It is hot.": [
+"89c4f8028366"
+],
+"It is not.”": [
+"f0cea6751649"
+],
+"It is red.": [
+"8720f7a3db77"
+],
+"It isn’t at play.": [
+"efcdb4a67bf7"
+],
+"It isn’t chasing.": [
+"44f97d741fae"
+],
+"It isn’t escaping.": [
+"17169419ba0e"
+],
+"It leans to the next one, and then light runs like ribbon, up doorsteps, to rooftops, and back down again.": [
+"c4f6eb9b5fd7"
+],
+"It licked the bowl clean.": [
+"de6fef5987ad"
+],
+"It looked very fine.": [
+"d5ccb4b2051a"
+],
+"It looks very small and very happy.": [
+"a34fed9c38ac"
 ],
 "It makes the forest glow.”": [
 "ef5ec4346fc7"
@@ -2085,14 +3335,86 @@
 "It nibbles the backpack and Dad's newspaper.": [
 "f4d337f8ba5d"
 ],
+"It only likes to float.": [
+"1df041c68070"
+],
+"It peeks softly in.": [
+"8cab8b258f8d"
+],
+"It rains on benches, rains on cats.": [
+"1f2feb294a82"
+],
+"It rains on hats.": [
+"42381e9a113c"
+],
+"It rains on roofs.": [
+"0df2f5bc5674"
+],
+"It sat in a seat, and it grinned, and it stayed.": [
+"7426f81b2290"
+],
+"It says it all: “Hocus pocus, giggle, grin, let the costume fun begin!”": [
+"73036e90c314"
+],
+"It says, “You were brave,” and it glows all the night.": [
+"b53f572904c5"
+],
+"It shone on the fox cub.": [
+"4e3f505f1463"
+],
+"It sits on a star, and it puffs out its chest.": [
+"c09a97a1dcb2"
+],
+"It sizzles and wiggles and swells where it sits.": [
+"b1ee61cc10f5"
+],
+"It slipped, with a whee, through each hole, and rolled free.": [
+"c2a11864f3a2"
+],
+"It slurped and it gobbled.": [
+"e898b3e04692"
+],
 "It smiles.": [
 "c1220d9f8fa1"
+],
+"It sniffed at the dog’s tail.": [
+"773c6232e75a"
+],
+"It sniffed every pot that it chose.": [
+"0c94d35c95f1"
+],
+"It sniffed them, and squeaked, and it looked up at me.": [
+"98c407de23b1"
 ],
 "It sniffs the dog's tail, and the dog runs away!": [
 "38bb7b3b2921"
 ],
 "It sniffs the dog's tail.": [
 "1ed3916b665c"
+],
+"It sounds just right.": [
+"3afdeed796dc"
+],
+"It spits.": [
+"b83b9d1fd5b9"
+],
+"It stared, and it shone.": [
+"1e49dc5880a8"
+],
+"It stops, like a ball at the foot of a hill.": [
+"de906ed3df43"
+],
+"It swung from the lampposts.": [
+"685e9f7e8614"
+],
+"It tickles his nose.": [
+"3dbde55e35f2"
+],
+"It tickles right through.": [
+"9e7c72ecf439"
+],
+"It tickles.": [
+"446449fbef12"
 ],
 "It took ages!": [
 "4c95fa8a3439"
@@ -2109,11 +3431,42 @@
 "It turns out the snail wasn’t wicked, just terribly hungry!": [
 "8754269072c2"
 ],
+"It turns, and it turns, and it peeks, and it hops.": [
+"4d841750e2f9"
+],
 "It wants to go to school too!": [
 "488c31a79642"
 ],
 "It wants to go to school!": [
 "facc66fda41a"
+],
+"It wants to see school!": [
+"a9886b004738"
+],
+"It was tall as the bakery, too.": [
+"f4c05e638aa5"
+],
+"It was {name}.": [
+"c4c1518fd00b",
+"{name}",
+"f2a041d5c08f"
+],
+"It watches you.”": [
+"c99274c6c703"
+],
+"It waves goodnight to {name}.": [
+"ae8142e7ea6e",
+"{name}",
+"f2a041d5c08f"
+],
+"It went round it, and down, and it tied the whole thing in a bow.": [
+"826cd9dfc2b3"
+],
+"It would have held on, but it hasn’t got claws.": [
+"fd381cee7ab2"
+],
+"It would not sleep.": [
+"0852d4119c0a"
 ],
 "It yawns a sleepy yawn and smiles.": [
 "12a698703e8a"
@@ -2125,6 +3478,9 @@
 ],
 "It yawns and smiles.": [
 "99c657d79b1e"
+],
+"It yawns, and it smiles, and it looks all around.": [
+"fa6e34722679"
 ],
 "It's Lunar New Year!": [
 "0c2af90e0210"
@@ -2180,14 +3536,215 @@
 "It's the only light in the whole dark street, and everyone turns to look.": [
 "ba7b737a1a0e"
 ],
+"Its clouds settle round it.": [
+"c08542729de5"
+],
+"Its eyes start to droop, and they droop, and they…": [
+"f2e340353892"
+],
+"Its oceans lie still.": [
+"dbda3f6a6d4a"
+],
 "Its tail is sticking out!": [
 "b19debc18d71"
+],
+"It’s Christmas Eve, and snow comes down on every roof in Santa’s town.": [
+"0c8f87986de8"
+],
+"It’s Ellie’s big birthday!": [
+"07ad90867eb5"
+],
+"It’s Pancake Mountain!": [
+"1a7760ed1110"
+],
+"It’s Zip, the quick otter, as stuck as can be, in reeds just as tall as a tall, skinny tree.": [
+"cae3da4d6c84"
+],
+"It’s a dinosaur.": [
+"658bef075c2b"
+],
+"It’s a heap!": [
+"23b00b4232ce"
+],
+"It’s a scale.": [
+"622d199ef836"
+],
+"It’s all ended well.": [
+"ec87250d5e53"
+],
+"It’s all in his lap.": [
+"de2e1e44cc71"
+],
+"It’s all of that pink.": [
+"38bf3cef0dc9"
+],
+"It’s all right.": [
+"789e3c651acc"
+],
+"It’s big as a barrel.": [
+"5a85e6dd6f06"
+],
+"It’s big as a bathtub.": [
+"c497c160c3db"
+],
+"It’s big as a bunk.": [
+"66e8200f552c"
+],
+"It’s big as a shed.": [
+"468224a81bf4"
+],
+"It’s big as the pan now.": [
+"1526ae3df1e3"
+],
+"It’s bigger than two.": [
+"cefac9960d99"
+],
+"It’s breezy up there.": [
+"e18b50a7585d"
+],
+"It’s called Dawdle.": [
+"87b82dcdcd24"
+],
+"It’s chocolate, too.": [
+"459e8504cc76"
+],
+"It’s dark, and it’s so deep.”": [
+"c32fb2e73c9e"
+],
+"It’s deep!": [
+"3d55f8a45966"
+],
+"It’s done.": [
+"938c94e3fcc4"
+],
+"It’s eating wall by wall the palace made of petals.": [
+"9bcafc2c3fb5"
+],
+"It’s gone!": [
+"8f0a8c4b742b"
+],
+"It’s grand!": [
+"5c7f68bd84f1"
+],
+"It’s leaning.": [
+"7005c847c032"
+],
+"It’s looking for something that’s fallen away.": [
+"9fc3afb2da45"
+],
+"It’s made of just a matchbox, and they haven’t yet been fed.": [
+"3a18d2e2345f"
+],
+"It’s magical Giggle Sugar!": [
+"4663b7867c6a"
+],
+"It’s me.”": [
+"18d93fe1d4bb"
+],
+"It’s not here, it’s not…": [
+"3978f6f5960a"
+],
+"It’s one tiny sparkle, one wee little…": [
+"0fbff31c641b"
+],
+"It’s only a light.": [
+"8d33ccbda9a4"
+],
+"It’s only a small one.": [
+"08b3ace1d593"
+],
+"It’s perched on the top of the guard’s big black hat!": [
+"7dc073488346"
+],
+"It’s really the squeakiest bowl that I’ve seen.": [
+"f9d42cea6ed7"
+],
+"It’s small.": [
+"05ebe4095ae7"
+],
+"It’s sneaky!": [
+"dbf9393b68bd"
+],
+"It’s snowing with glitter as far as you see.": [
+"5416799d28a0"
+],
+"It’s starting to tip.": [
+"995b11c4a5ba"
+],
+"It’s them, hug and all.": [
+"80d8e807de2a"
+],
+"It’s true.": [
+"f47dee3bc977"
+],
+"It’s true.”": [
+"3970918ea2c3"
+],
+"It’s warm and it’s golden, and look at it now!": [
+"405c5aeee28e"
+],
+"It’s wet!": [
+"74d30ca717fe"
+],
+"It’s wild!": [
+"4b969393822a"
+],
+"It’s…": [
+"226cbff0a909"
+],
+"I’d like to stop spinning.": [
+"b4ce0b9b3d65"
+],
+"I’d rather, with you.”": [
+"282e8dab2ee7"
+],
+"I’ll sing it, too.”": [
+"e3f9bf2c6da2"
+],
+"I’ll think.”": [
+"f1c21f51acd2"
+],
+"I’ll try.”": [
+"d0517530c8dc"
 ],
 "I’m Beep!”": [
 "c8c377cc4493"
 ],
 "I’m Beep.": [
 "57d20039b9aa"
+],
+"I’m black and I’m white.": [
+"0de6194f5647"
+],
+"I’m glad that I tried.": [
+"8555fe37a1b9"
+],
+"I’m hot.": [
+"594ffaecf6ed"
+],
+"I’m sorry that I took it, sir.": [
+"2b71bf2fcfbe"
+],
+"I’ve got, in the end,” says Fuzzwick, all shy, “one whole, talking friend.”": [
+"77f4f80cf41d"
+],
+"I’ve never once seen…": [
+"07b6d9cb41b8"
+],
+"Jars and jars on every shelf, each yawn napping by itself.": [
+"aa536058968f"
+],
+"Just Pablo, in black and in white.": [
+"a596d7d1e2ed"
+],
+"Just his feet show.": [
+"b9b8e685e287"
+],
+"Just hold your breath with all your might!”": [
+"16d9a282f879"
+],
+"Just one, on a plate.": [
+"7deac9b236b4"
 ],
 "Just then, a round, smiling cloud fairy drifts down from above.": [
 "fb9ac550d81d"
@@ -2201,11 +3758,29 @@
 "Just then, a round, smiling cloud fairy floats down.": [
 "0a82d27367e9"
 ],
+"Just watch it.": [
+"0ae28a5cfdcb"
+],
+"Knock, knock!": [
+"af7c6260e431"
+],
+"La, la, la!": [
+"6a2a96923514"
+],
 "Lanterns glow and fireworks bloom.": [
 "c83d985ca74f"
 ],
 "Lanterns glow and gentle fireworks bloom overhead.": [
 "f8167be868ef"
+],
+"Leaf for a boat on a puddle sea.": [
+"580611c4282e"
+],
+"Lean in to Nani, and yawn now.": [
+"9735a09e3a7f"
+],
+"Leap like a dancer, and spin in a swirl!": [
+"29035580b658"
 ],
 "Let's fix this.”": [
 "d2ceed6b92ad"
@@ -2215,6 +3790,9 @@
 ],
 "Let’s play!": [
 "a9a1d2e97311"
+],
+"Lift the lid, now, soft and slow.": [
+"fef5ddcd4eb7"
 ],
 "Light bursts across the forest in waves of pink and blue, and every animal cheers.": [
 "1669f623406a"
@@ -2246,17 +3824,47 @@
 "Light, light, more light!": [
 "e85eae580818"
 ],
+"Lights down!": [
+"55ada1375372"
+],
+"Like a top, it goes out of her paws.": [
+"8f9d6c40caac"
+],
+"Like so.”": [
+"cb541c1a4227"
+],
 "Lined up on a tall wooden shelf are a fluffy cloud, a sparkly rainbow cloud, a grumpy gray storm cloud that grumbles when anyone walks past, and even one shaped exactly like a giant elephant, complete with a curly trunk and flapping ears.": [
 "e80b7e9373db"
 ],
 "Lined up on a tall wooden shelf are a fluffy cloud, a sparkly rainbow cloud, a grumpy gray storm cloud, and even one shaped exactly like a giant elephant, complete with a curly trunk.": [
 "2bdeb9202e95"
 ],
+"Lion yawns and kitten ones.": [
+"6840832ec7bc"
+],
+"Listen.": [
+"d808fcf621bf"
+],
 "Little lamp Deepa can't glow.": [
 "aca848eba4d2"
 ],
+"Little-duck-in-tow sock.": [
+"0669073c6baa"
+],
+"Look at flamingos!": [
+"783bd68ab6cd"
+],
+"Look at it dance!": [
+"b6e74950cc4f"
+],
+"Look at it go!": [
+"316144eaff54"
+],
 "Look at the clouds.": [
 "e3360554274e"
+],
+"Look who has got your pearl!": [
+"df14f9225d94"
 ],
 "Look!": [
 "b0a21ab0109e"
@@ -2265,6 +3873,13 @@
 "15ef4199f2a2",
 "{name}",
 "642332982b16"
+],
+"Lost!": [
+"413636aee547"
+],
+"Love, {name}": [
+"c388d31956a9",
+"{name}"
 ],
 "Lucky gently pats its big nose.": [
 "a5971b95021b"
@@ -2284,6 +3899,9 @@
 "Lucky pats its nose.": [
 "5e3599c07250"
 ],
+"Lucky says softly, “I don’t like a boom.”": [
+"16551ba2e107"
+],
 "Lucky spots something glittering on the cobblestones.": [
 "1ed39b27d36b"
 ],
@@ -2295,6 +3913,18 @@
 ],
 "Lucky spots something shiny.": [
 "6eb6844f6d89"
+],
+"Lucky’s on top of it, up in the sky.": [
+"b0f0b2e62432"
+],
+"Lumi climbs up to the tippity-top, steps on some butter, and can’t seem to stop.": [
+"c2c4b0ec5b28"
+],
+"Lumi stirred.": [
+"0846bc694a34"
+],
+"Lunch.": [
+"e1b10e55653c"
 ],
 "Mabel has the hiccups!": [
 "9eae4b3d85bf"
@@ -2398,8 +4028,16 @@
 "Marigold garlands hang over every door, paper lanterns sway in the breeze, and the smell of sweets drifts from every kitchen.": [
 "2cbe26402bc8"
 ],
+"Marigolds over the doorway, paper lamps starting to sway, petals and swirls in bright powder: Diwali is nearly today.": [
+"be1e1eb554d1"
+],
 "May I please have the star?”": [
 "fbea7768cfda"
+],
+"Merry Christmas, {name}.": [
+"f9ef94345b41",
+"{name}",
+"f2a041d5c08f"
 ],
 "Minutes later, the entire refrigerator is perched in the sink, enjoying a bubble bath, while soap bubbles drift through every room in the house.": [
 "7ad405aa92e8"
@@ -2410,17 +4048,53 @@
 "Moments later, the Star Keeper climbs down a ladder woven from moonbeams.": [
 "e3f9231f0b2f"
 ],
+"Moon above and sweets to share, wave goodnight to everywhere.": [
+"122e63a37daf"
+],
+"More?": [
+"0e50f272cf54"
+],
+"Morning.": [
+"9de9d6a61836"
+],
+"Mossy pathway, mushroom door, butterflies waving, three, now four.": [
+"e80a996da14d"
+],
+"Most Fabulous Bird!": [
+"a14e9783afda"
+],
+"Mrs.": [
+"3391ceebb258"
+],
+"Munch goes the leaning side.": [
+"01bb6a80a688"
+],
 "Munch!": [
 "19242c6dc8ac"
 ],
+"Munch, munch and munch.": [
+"615520a6acc9"
+],
 "Munch, munch!": [
 "ebf58fd90215"
+],
+"Munch, munch, munch!": [
+"8c7fdc68a63f"
+],
+"Munch, munch.": [
+"53fb313fba2d"
+],
+"Munch.": [
+"4fe53693efa9"
 ],
 "Music notes pop out of his mouth, and he hides his face.": [
 "b81bd53f1a77"
 ],
 "Music notes pop out of his mouth.": [
 "2fa6c925802b"
+],
+"My backpack has only one strap.": [
+"81c9519384d5"
 ],
 "Nani gives Deepa a little oil and fixes her wick.": [
 "b992bbd20f03"
@@ -2430,6 +4104,9 @@
 ],
 "Nani helps Deepa.": [
 "370cea53404f"
+],
+"Nani just smiles, and she pours out oil, and she straightens the string.": [
+"4c9d0979ea93"
 ],
 "Nani pours a little oil into Deepa and straightens her wick.": [
 "22afa5b4698a"
@@ -2448,6 +4125,9 @@
 ],
 "Nestled inside is a gleaming little robot with glowing blue eyes and a wiggly antenna.": [
 "2f539efe20b6"
+],
+"Next time, a teeny one.": [
+"bf8206bff39e"
 ],
 "Next, he dips his feathers in a puddle of pink berry juice.": [
 "187d27077211"
@@ -2479,6 +4159,12 @@
 "Next, it gnaws on the backpack strap, shreds Dad's newspaper into confetti, and burps out a tiny blizzard of paper snow.": [
 "4061cd317ce5"
 ],
+"No fear!": [
+"be0350157604"
+],
+"No ladder goes that far.": [
+"56065315021e"
+],
 "No luck again.": [
 "aba526c39a2b"
 ],
@@ -2492,6 +4178,9 @@
 "1b16a0956d63",
 "{name}",
 "76fdf7fbaafe"
+],
+"No.": [
+"8141d6dc8049"
 ],
 "Nobody ever plays with me.”": [
 "95aa4aad8cf3"
@@ -2508,26 +4197,89 @@
 "Nobody plays with me.”": [
 "079a1fdbc300"
 ],
+"Nobody seems to know.": [
+"6cffbfb068a0"
+],
+"Nobody’s arms can reach the top.": [
+"dc370736a8ac"
+],
+"None of them’s the missing thing.": [
+"bb2a4c730660"
+],
+"None.": [
+"5144f4a20f97"
+],
+"Not a peep.": [
+"b872cec08eea"
+],
 "Not a single note!": [
 "1fd73d5a2d89"
 ],
 "Not a single note, not even a squeak!": [
 "b0bd820664d7"
 ],
+"Not a sound.": [
+"6aba27fc6367"
+],
 "Not an egg!”": [
 "25f9069ab8c8"
+],
+"Not far, not near!": [
+"c4ed4afbce63"
+],
+"Not guilty.": [
+"6a77bd8c09e5"
+],
+"Not one little light.": [
+"765007f91f3e"
 ],
 "Not one note!": [
 "0f88fecfb848"
 ],
+"Not quite.": [
+"a0efabdf210d"
+],
 "Not so loud now!": [
 "4fbb11debad2"
+],
+"Notes pop like bubbles, all tiny and quick, one, two and three.": [
+"e4aadbbbccdf"
 ],
 "Now Beep helps make fun inventions for everyone!": [
 "e90193bfd86e"
 ],
 "Now Beep is the family’s fun inventor!": [
 "bffb08617340"
+],
+"Now Lumi is pulling, and Dream pushes, too.": [
+"0164b06cf7df"
+],
+"Now Luna holds steady.": [
+"5b01466362b9"
+],
+"Now Mabel hums, so soft, so deep, and one by one they fall asleep.": [
+"1618f55a82f2"
+],
+"Now Saturday’s Silly Sock Day.": [
+"d39e79db9c78"
+],
+"Now Zip could go zoom.": [
+"bb0fbba2e82e"
+],
+"Now all can sleep till dawn.": [
+"c659bfeac3ac"
+],
+"Now all of us can sleep.”": [
+"9a22392f9bb0"
+],
+"Now blankets up and lamp down low.": [
+"f3c7abd9b6dd"
+],
+"Now everybody hunts and hops.": [
+"4dd6b5899888"
+],
+"Now everything’s normal.": [
+"27c0a9bc41ba"
 ],
 "Now he is pink and spotty!": [
 "d7f5f50e1e02"
@@ -2556,6 +4308,15 @@
 "Now he’s pink, spotty and very sticky.": [
 "9cf22ef4f498"
 ],
+"Now home, to a quilt pulled up close to the chin.": [
+"c3954d373727"
+],
+"Now not a one!": [
+"26a103e90da4"
+],
+"Now tell me, is it true?”": [
+"21c78e9bbc9e"
+],
 "Now the family draws picture instructions for Beep, and on weekends they build wonderful inventions together!": [
 "52a29f59f1a1"
 ],
@@ -2567,6 +4328,18 @@
 ],
 "Now the moon is lost!”": [
 "5dcdc85d9854"
+],
+"Now the refrigerator’s in the sink.": [
+"500d2b80e3a1"
+],
+"Now two.": [
+"a500fd844904"
+],
+"Now up on your tiptoes, as high as they go.": [
+"9b5728a12957"
+],
+"Now what could they do?": [
+"6383aa0d018b"
 ],
 "Now {name} is as tiny as a ladybug, in a kingdom of mushroom houses and talking butterflies.": [
 "3fe8fe3b2fe9",
@@ -2623,6 +4396,18 @@
 "{name}’s",
 "b53cb59d4959"
 ],
+"Now, quietly, climb softly, as you should.": [
+"1638849e03e1"
+],
+"Now, wait.": [
+"206552090500"
+],
+"Now, what do I find?": [
+"2d27b9ab8fa7"
+],
+"Now, whose feet leave that clue?": [
+"ccae01bfefb7"
+],
 "Octopus feels lonely.": [
 "5120b68de978"
 ],
@@ -2632,11 +4417,61 @@
 "Octopus laughs.": [
 "285a69463853"
 ],
+"Off for a walk goes the trash, like a pal, clipped to a leash, past a dog on the way.": [
+"41cc12a1df96"
+],
 "Oh no!": [
 "5ebe73aeaa92"
 ],
 "Oh no, hiccups!": [
 "3576c1d08b57"
+],
+"Oh no.": [
+"9246c0167778"
+],
+"Oh!": [
+"68a13882ffe1"
+],
+"Oh, Captain Whiskers wears a coat as red as any cherry, and guards the biggest cheese there is, from Swiss to cheddar-berry.": [
+"1463d006cfd2"
+],
+"Oh, Pablo.": [
+"bce4df0c2cc8"
+],
+"Oh, dear!": [
+"3395214ac7c8"
+],
+"Oh, dear.": [
+"c1321783fc86"
+],
+"Oh, how he grins!": [
+"dd3105c7105e"
+],
+"Oh, it will not.": [
+"82435c5ccb63"
+],
+"Oh, me.": [
+"07d8da887e33"
+],
+"Oh, no!": [
+"c9868a594505"
+],
+"Oh, no.": [
+"77f651e3cb0b"
+],
+"Oh, trouble.": [
+"dda908e36bb8"
+],
+"Oh, whee!": [
+"b2af7b9a888b"
+],
+"Oh, {name}!": [
+"73582c89d260",
+"{name}",
+"a6170e222dfb"
+],
+"Old Badger’s gray beard is still sparkly and bright.": [
+"126fe0691e50"
 ],
 "On a crescent-moon swing perch three round owls with enormous golden eyes.": [
 "323a3a454315"
@@ -2677,11 +4512,20 @@
 "On stage, the flamingos pose gracefully and the peacock fans its tail.": [
 "743df6859fe7"
 ],
+"On tiptoe, tiptoe, out they go to where the bluebells swing, and one blue bell is all aglow.": [
+"356ba61d5cd3"
+],
+"One Moonmoth stays to hum the softest note, so soft, so slow, until the good dreams come.": [
+"2662d230ff9e"
+],
 "One after another, the diyas bloom with golden light, like tiny suns perched along the steps and windowsills.": [
 "48460a1303d3"
 ],
 "One after another, the diyas bloom with golden light, like tiny suns perched on the steps.": [
 "47d638d5bca5"
+],
+"One blanket’s big enough for two in here.": [
+"f884bbd24bb6"
 ],
 "One by one, the diyas glow golden, like tiny suns sitting on the steps.": [
 "f9cf2f2e5afd"
@@ -2713,6 +4557,27 @@
 "{name}",
 "97a1f4cd7045"
 ],
+"One crumb is left.": [
+"7eaba9e2cdbf"
+],
+"One deep, brave breath.": [
+"5bc01009fa24"
+],
+"One drop of batter.": [
+"b2de01f7745f"
+],
+"One eye opens up.": [
+"c269b65a8fef"
+],
+"One for our breakfast.": [
+"7ed54d4b1a2a"
+],
+"One green, leafy pot was held high, and guess what?": [
+"6a3bbfe621f7"
+],
+"One hair is my proof.": [
+"642dc4613bdf"
+],
 "One is sitting on a star.": [
 "5fa7aabe0181"
 ],
@@ -2722,8 +4587,23 @@
 "One is sitting very proudly on a star.": [
 "81a19b2eba79"
 ],
+"One jar tips on its side.": [
+"6c97a00e9d87"
+],
+"One leg, the way a flamingo would do.": [
+"373022cd2e7c"
+],
 "One leg.": [
 "d574f7f25d76"
+],
+"One little lamp, and it’s glowing.": [
+"551fe87e226b"
+],
+"One little light, and one more, and one more.": [
+"d281e5e25eb2"
+],
+"One little light.": [
+"52cf6e973e8e"
 ],
 "One little star stays behind on the windowsill as a nightlight.": [
 "08a3ddec928e"
@@ -2736,6 +4616,9 @@
 ],
 "One little star stays.": [
 "3bac62ec78c0"
+],
+"One more yawn, a cozy one.": [
+"09134b4d11da"
 ],
 "One morning, {name} bumps the shelf.": [
 "e4116a8bd2f2",
@@ -2795,6 +4678,9 @@
 "{name}",
 "841ae726809a"
 ],
+"One noodle, with basil to grow, lives up on the sill, where it waves to us still.": [
+"16ead42b6a64"
+],
 "One of them drops a fish.": [
 "17c60f19f6a8"
 ],
@@ -2810,6 +4696,26 @@
 "One owl is sitting very proudly on a star.": [
 "40d2734dec7a"
 ],
+"One pinch, and a bloop, and a whirl and a loop, and the noodles sat up, nice and spry.": [
+"a96375309dc8"
+],
+"One pluck, and it’s off, just as light as a feather.": [
+"2ce9a3f6c49c"
+],
+"One red button, shiny, small, down the flowerpot.": [
+"bb90cd5cc289"
+],
+"One slipper for {name}.": [
+"bfca3f609ff9",
+"{name}",
+"f2a041d5c08f"
+],
+"One snore, then a few.": [
+"74b2b640e75b"
+],
+"One sock, two sock.": [
+"f233be26859e"
+],
 "One star, two stars, three stars, four.": [
 "5bcf2d0e0a5e"
 ],
@@ -2819,8 +4725,23 @@
 "One star, two stars, three, four, five.": [
 "6f3d79653f29"
 ],
+"One star.": [
+"ee2d3ea2fa75"
+],
+"One star’s at the window.": [
+"78a9ab36a568"
+],
+"One tug and one wiggle, and pop!": [
+"7ab86d515473"
+],
+"One yawn, then another.": [
+"a3b5db077520"
+],
 "One, two, three stars.": [
 "6eda989a047d"
+],
+"One, two, three!": [
+"04a2a5cd24b3"
 ],
 "One, two, three, four, five stars.": [
 "fc89b8cc2285"
@@ -2834,11 +4755,44 @@
 "One, two, three…": [
 "96c417b193a3"
 ],
+"One,” says the bunny.": [
+"442fc9b569c4"
+],
+"One?": [
+"232e95087e3b"
+],
+"One’s green and has stars on.": [
+"31112541b441"
+],
+"One’s red, with a hook.": [
+"ce5b7d287c96"
+],
 "Oops!": [
 "2147f13c671d"
 ],
+"Open the box.": [
+"1c1f77cf251c"
+],
+"Open wide!": [
+"b39680a5507b"
+],
+"Open wide, and…": [
+"ebcbbf253fd9"
+],
+"Open wide.": [
+"f0f3f4304fc1"
+],
+"Or a spot on the wall.": [
+"175e5cfd9e8f"
+],
+"Or three?”": [
+"dcf50f6dfcab"
+],
 "Oranges for good luck!": [
 "32f3b9184b71"
+],
+"Our whale goes HIC!": [
+"bc2f1c02a221"
 ],
 "Out come music notes!": [
 "3da64f86d173"
@@ -2846,8 +4800,20 @@
 "Out comes a rainbow!": [
 "3167de7a4031"
 ],
+"Out comes one eye.": [
+"4d06f8c128f0"
+],
 "Out comes the pearl!": [
 "5188f25bfd5b"
+],
+"Out dance the clouds, so light.": [
+"11b80059d1b0"
+],
+"Out goes each lamp in its row.": [
+"069891599eff"
+],
+"Out it floats and stretches.": [
+"89fa306633f1"
 ],
 "Out pops the glowing pearl, and Coral's beautiful voice comes back!": [
 "a30aa177b791"
@@ -2885,6 +4851,12 @@
 "Out.": [
 "db5c3297d70f"
 ],
+"Over the big ears it goes.": [
+"93d706d011dd"
+],
+"Over the stove and across the wide floor, out of the window (it can’t use the door).": [
+"8d57e08b5b5c"
+],
 "Owl bonks into a branch, and three little bunnies huddle in the dark.": [
 "c02d940e9a83"
 ],
@@ -2894,11 +4866,20 @@
 "Owl bonks right into a branch.": [
 "141f5f3e40d9"
 ],
+"Owl brings a little mushroom, glowing bright, for Dragon’s very own, to keep at night.": [
+"9fe895f830a4"
+],
+"Owl bumps a branch and has to flutter back.": [
+"d325a1e1aa45"
+],
 "Owl bumps a branch.": [
 "f4c657ae7fa9"
 ],
 "Owl bumps into a branch, and the bunnies can't find their way home.": [
 "99a6fa038f1a"
+],
+"Owl cries.": [
+"ad6133646525"
 ],
 "Owl gives Dragon a glowing mushroom to keep as a nightlight.": [
 "d3fe80cd12e5"
@@ -2917,6 +4898,21 @@
 ],
 "Owl presents Dragon with a little glowing mushroom to keep as a nightlight forever.": [
 "673f7b0c169a"
+],
+"P.P.P.S.": [
+"65803dc5ab8b"
+],
+"P.P.S.": [
+"1f1ff4cb95bd"
+],
+"P.S.": [
+"acfe9206a7e9"
+],
+"POP!": [
+"91125dda44c8"
+],
+"Pablo cried.": [
+"3f0e77cb8238"
 ],
 "Pablo declares, admiring himself in an icy mirror.": [
 "be587c4bb5b9"
@@ -2966,6 +4962,12 @@
 "Pablo stands there in his plain black-and-white feathers, and the crowd goes quiet.": [
 "16d1dd3225cf"
 ],
+"Pablo the penguin is round, and he’s small.": [
+"1a7975504da7"
+],
+"Pablo wears socks that go up to his knees, pinker than bubble gum.": [
+"d2cae44c8936"
+],
 "Pablo wins a medal for Most Fabulous Bird.": [
 "b4a0024e866b"
 ],
@@ -2978,8 +4980,29 @@
 "Pablo wins!": [
 "9f675ef5ac82"
 ],
+"Pablo’s two eyebrows say nearly it all.": [
+"acc603c4241a"
+],
+"Paddle, paddle, one, two, three.": [
+"95d0e1a0b34e"
+],
+"Pancakes for neighbors!": [
+"f2b2c4f111d6"
+],
 "Pancakes up to the sky!": [
 "9b8fe6f4af0e"
+],
+"Past the ladder, past the stair, curled up small, a yawn, asleep.": [
+"67c433d900ee"
+],
+"Pat, pat, and pat on its nose.": [
+"76e357a4e869"
+],
+"Peek round the edge.": [
+"317444b6a5fe"
+],
+"Peep, peep!": [
+"5c835642ec29"
 ],
 "People run for umbrellas, and a cat hides under a bench.": [
 "889d27fa17e2"
@@ -3001,6 +5024,15 @@
 ],
 "Petals drift onto its back.": [
 "b8d5a8ce57a8"
+],
+"Pick one from the twigs, and another, then three, as gently as picking ripe plums from a tree.": [
+"8858e2f2e728"
+],
+"Pictures help Beep know what’s wanted today.": [
+"2df8dadde780"
+],
+"Pinch it, and pinch it, just so.": [
+"b88a4ef024d2"
 ],
 "Pink and blue flowers shine like lamps, mushrooms sparkle like sugar crystals, and tiny stars dance between the leaves.": [
 "7923f2b2c9d6"
@@ -3026,6 +5058,9 @@
 "Pink flowers shine like lamps, mushrooms sparkle, and tiny stars dance between the leaves.": [
 "1dfd0238c16a"
 ],
+"Pink is the garden, and gold, and then blue.": [
+"fd824c89cced"
+],
 "Pink paint!": [
 "05d925f0867c"
 ],
@@ -3035,11 +5070,31 @@
 "Pitter-patter, pitter-patter!": [
 "a03074112718"
 ],
+"Please give it a star.": [
+"24fc6e1f1da3"
+],
 "Plink!": [
 "9a2b9d52b602"
 ],
+"Plink.": [
+"0ffdde0ba56e"
+],
 "Plip!": [
 "f5ad29f03ce7"
+],
+"Pointy hat and purple gown, off to trick-or-treat the town.": [
+"ce1d389e3250"
+],
+"Poof!": [
+"db347502c617"
+],
+"Poor Tansy!": [
+"2973ea7bd7a9"
+],
+"Poor {name} can’t yawn.": [
+"8d3fefc32beb",
+"{name}",
+"7d3d48777e77"
 ],
 "Pop!": [
 "6343d1910cc4"
@@ -3049,6 +5104,24 @@
 ],
 "Pop, pop, pop.": [
 "a9ba3151b0df"
+],
+"Pumpkins drum and hats all fly.": [
+"b38e13852769"
+],
+"Pumpkins grin on every stair.": [
+"e9cdec274d20"
+],
+"Put hands over ears, everybody, and then…": [
+"fde132b9c204"
+],
+"Putt.": [
+"f4b2f5ecae23"
+],
+"Quick!": [
+"0169d6a27ed8"
+],
+"Quiet.": [
+"ad2e529ac5f5"
 ],
 "Rain pours down on the whole town.": [
 "815acde78bf7"
@@ -3067,6 +5140,18 @@
 ],
 "Rain, rain!": [
 "7b1ae64de7c7"
+],
+"Reach for the switch on his back.": [
+"68c27b523739"
+],
+"Reach in.": [
+"82bccae831e9"
+],
+"Read soft, and the words drift like ribbons outside.": [
+"ef9194e23dc6"
+],
+"Read the tag.": [
+"800e2a259943"
 ],
 "Red lanterns are everywhere.": [
 "d636cc507634"
@@ -3092,6 +5177,18 @@
 "Red lanterns hang over every street, red paper decorations cover the doors, and the smell of dumplings fills the air.": [
 "d91037939837"
 ],
+"Red on the windows and red on the door, lanterns up high in a row.": [
+"bcc725a5c6b5"
+],
+"Ring all the doorbells!": [
+"ffdbe897341a"
+],
+"Row after row of them golden.": [
+"d2c4c4c0d341"
+],
+"Run, cake, run!": [
+"f9415f83c297"
+],
 "Run, doggy!": [
 "985ee5c6b92d"
 ],
@@ -3100,6 +5197,27 @@
 ],
 "Sail, sail in the dark.": [
 "a2ac8ea986c5"
+],
+"Scoot in, nice and near.": [
+"d3ba415f17a2"
+],
+"See crumbs along the floor.": [
+"98c447d105ac"
+],
+"See it fall?": [
+"61c1bd7ab6b7"
+],
+"See it?": [
+"3693aa779c96"
+],
+"See the clock hands, up there, high?": [
+"b4c35f30340e"
+],
+"Shake, shake, shake.": [
+"a061767b60ac"
+],
+"Shall we do it again?": [
+"d56cb8d41115"
 ],
 "Sharing her light doesn't make Deepa's flame any smaller.": [
 "b605dbc40ccf"
@@ -3112,6 +5230,18 @@
 ],
 "She can't sing!": [
 "67b0cf3de72e"
+],
+"She curled, tail on nose, as the best fox cubs do.": [
+"b16e02008ca4"
+],
+"She didn’t once check it.": [
+"d862106066f9"
+],
+"She flaps her tail, she gives a kick, she almost has it…": [
+"4d358e6cf1df"
+],
+"She gives it a snuff.": [
+"3b9a1dfa6e31"
 ],
 "She gives them oranges for good luck.": [
 "e8a0a52b499f"
@@ -3152,8 +5282,14 @@
 "She has silver curls, twinkly eyes and a teapot shaped like a snail.": [
 "ad0ff61ca853"
 ],
+"She hid in a log, and she counted right through to ten, which is long when a fox cub is new.": [
+"f6fe0d75cb2e"
+],
 "She hides.": [
 "8c9a022b8558"
+],
+"She holds it as soft as a crumb from a pie.": [
+"d206969ef7ae"
 ],
 "She hums a deep, soft song, “Hmmm, hmmm,” and one by one, every window goes dark as the whole town falls asleep.": [
 "f9d02f1f5ee7"
@@ -3169,6 +5305,33 @@
 ],
 "She hums a soft song, “Hmmm, hmmm,” and everyone falls asleep.": [
 "68dfae377de7"
+],
+"She hums a song so soft, so deep, that one by one they fall asleep.": [
+"f19d642c8e65"
+],
+"She just simply knew.": [
+"36e8e479e4f6"
+],
+"She laughs so hard the clouds laugh, too.": [
+"2470e23b6e35"
+],
+"She leans to the next, and she shares it.": [
+"8ebfac9068cc"
+],
+"She lets a long, bright moonbeam down, a string beside a star.": [
+"16385711f0b7"
+],
+"She looked back.": [
+"c131de0f3629"
+],
+"She looked up.": [
+"4b7fa8c882b8"
+],
+"She opens her mouth for a song.": [
+"5ef9868f0c5b"
+],
+"She peeked out.": [
+"6f579378a7f0"
 ],
 "She peers into her crystal ball and gasps.": [
 "2a271e61370d"
@@ -3191,17 +5354,52 @@
 "She puffs up big.": [
 "16da7544ba27"
 ],
+"She puffs up like a blue balloon.": [
+"737669ff6181"
+],
+"She ran past the gate, and the barn, and a moo, as fast as a fox with four paws ever flew.": [
+"d353626431ab"
+],
 "She squeezes and puffs, but nothing happens.": [
 "c8e73204a20c"
 ],
 "She strains and wishes, but her wick stays dark.": [
 "7af1b94bed0e"
 ],
+"She tiptoed, tail first, as the sneakiest do, to the edge of the stream, where the tall rushes grew.": [
+"af231e1141c8"
+],
+"She walked through the grass, all silver with dew, where the crickets were singing the songs that they knew.": [
+"9f4e773209bd"
+],
+"She wiggles every toe.": [
+"b92c4c44f6f1"
+],
+"She wiggles, she wiggles, as soft as can be, and pop!": [
+"f5214b07ebc4"
+],
+"She’s going to…": [
+"c2a3c69d5395"
+],
+"She’s sweeping her floor.": [
+"1a3361e4fcee"
+],
 "Shh!": [
 "c0ce3179b2ea"
 ],
 "Shh.": [
 "8538c6cd0aeb"
+],
+"Shhh.": [
+"4d6e27dc36a5"
+],
+"Shine, little star.": [
+"75017be2fbb9"
+],
+"Should {name} wave at it, or blow it a kiss?": [
+"0d1dc93648bc",
+"{name}",
+"383c1750f2a9"
 ],
 "Shouting won’t help, but kindness might.": [
 "97cef4fee032"
@@ -3229,13 +5427,28 @@
 "Slide and swim, Pablo!": [
 "224377cf922b"
 ],
+"Slide on a tummy, and splash, and then twirl!": [
+"a3fa943b90f9"
+],
 "Slow breaths, {name}.": [
 "2426f07d21e5",
 "{name}",
 "590ffdb8fa18"
 ],
+"Small islands float by with their windows lit bright, and stars in the branches are tangled up tight.": [
+"ebef11996c54"
+],
 "Sniff, sniff.": [
 "5a72b0498e18"
+],
+"So I wondered, what if…": [
+"7e4de6f1a8d2"
+],
+"So Lumi holds on to the trunk.": [
+"cd825e8cb81b"
+],
+"So Luna, the strongest, says, “Hold still.": [
+"d02f6804dac9"
 ],
 "So Pablo attempts absolutely everything.": [
 "84cf1aeefa35"
@@ -3252,17 +5465,77 @@
 "So Pablo tries everything.": [
 "4541c0c4372d"
 ],
+"So follow, follow, softly through the night.": [
+"68e80267141e"
+],
+"So home Tansy trotted, the quiet way through, by the stream, up the hill, where the big oak tree grew.": [
+"641b72aeb243"
+],
+"So is Dream.": [
+"c4c7b1eccae2"
+],
+"So look at it closely, from candle to plate.": [
+"f3b68783381e"
+],
+"So near and so stuck, and so round and so quick!": [
+"374d4df8f90a"
+],
+"So now things are normal.": [
+"d45c32d270c5"
+],
+"So off come lids.": [
+"c2f71186ddb2"
+],
+"So pink!": [
+"60ed55706450"
+],
 "So pretty!": [
 "31ff3f8f5710"
 ],
+"So she wasn’t alone.": [
+"b7e5c2ccc367"
+],
 "So silly!": [
 "a8fbe991b1a7"
+],
+"So that is that!”": [
+"844abe0e0edf"
+],
+"So that’s the whole truth, and it’s better to tell.": [
+"d9fa780f011f"
+],
+"So that’s what this sneezing is all about!": [
+"b649e3fba1ec"
+],
+"So.": [
+"9774bf8dcea5"
+],
+"Some bunnies shiver in the breeze.": [
+"1d00b19dae6c"
+],
+"Some dragonflies land on the sail, and they glow.": [
+"e2eb7bcd2889"
+],
+"Some people pick up shells or rocks, or buttons, small and round.": [
+"ba839627eaf6"
+],
+"Somebody walked here, carrying the light.": [
+"102db0d18495"
+],
+"Somebody’s fish drops.": [
+"ff727a63437f"
 ],
 "Someone is crying.": [
 "c8799c87036b"
 ],
 "Something flickers deep inside her.": [
 "109de91271ff"
+],
+"Something is missing, and something is wrong.": [
+"5015df9ddcf5"
+],
+"Something.": [
+"1cdb8c5336e2"
 ],
 "Soon everything glows again.": [
 "ad26c53f41fe"
@@ -3306,11 +5579,35 @@
 "Soon the whole village glows.": [
 "1bb426cf076c"
 ],
+"Sparkle, sparkle, swirl.": [
+"a323c48fdd92"
+],
+"Sparkles!": [
+"03b82bc567f9"
+],
+"Spin, spin, SPIN!": [
+"a0a1ffed5452"
+],
+"Spin, spin, spin.": [
+"d60824958b8b"
+],
+"Spin…": [
+"11daac401cf1"
+],
+"Splash, splash!": [
+"584d9345fbd7"
+],
+"Splat in the berries!": [
+"baa210a27625"
+],
 "Splat!": [
 "31fb15b2306e"
 ],
 "Splat, splat!": [
 "d607b9e2743f"
+],
+"Spotted sock.": [
+"eaab5605efa9"
 ],
 "Stars are falling down!": [
 "de4b0e8c0b34"
@@ -3353,8 +5650,20 @@
 "Stars in a tree.": [
 "43de876cbb60"
 ],
+"Sticky to elbow and sticky to knee.": [
+"5652ec3ef090"
+],
 "Still hiccups.": [
 "048183d9f416"
+],
+"Straighter and straighter and straighter it stands, held up by nothing but sticky small hands.": [
+"83094034c734"
+],
+"Stretch…": [
+"36f8e47da639"
+],
+"Striped sock.": [
+"f347e3f62fb2"
 ],
 "Suddenly, a big gust of wind blows.": [
 "f78fa5c3c93a"
@@ -3374,6 +5683,15 @@
 "Suddenly, whoosh!": [
 "be6beeba36cf"
 ],
+"Sweet dreams.”": [
+"cd8c4de4bea0"
+],
+"Sweets, and the sparklers are singing.": [
+"550ca5337f2b"
+],
+"Swim through the seaweed that sways like a sleeve, hush, goes the sea, jellyfish lanterns to light every leaf, ship, let us be.": [
+"f1e863266c3c"
+],
 "Swim, swim, swim!": [
 "3d84bc865691"
 ],
@@ -3383,8 +5701,41 @@
 "Swirling blue clouds roll across the sky.": [
 "63f70921fdef"
 ],
+"Swish goes a grandma.": [
+"1dd728adc360"
+],
+"Swish, swish!": [
+"6bb84da7bc58"
+],
+"Swoosh!": [
+"fcb708c9dd76"
+],
 "Swoosh, splash, twirl!": [
 "23f0c70a1e47"
+],
+"Syrup pours down in a waterfall.": [
+"ccd11d1d0c11"
+],
+"THAT!": [
+"4b779488988d"
+],
+"Ta-da!": [
+"3a5aab7d148d"
+],
+"Take a look!": [
+"a6e696812be8"
+],
+"Take a look.": [
+"85346c567647"
+],
+"Take care!": [
+"b83ee0373272"
+],
+"Tansy was sure she was followed by things: a beetle, a bug with two butterfly wings, and once by a tail that was fluffy and red.": [
+"bae655c6b527"
+],
+"Tap, tap on his nose, which is round as a bun.": [
+"90dd4ad28574"
 ],
 "Tap, tap on the giant's big round nose.": [
 "70e43024ab12"
@@ -3392,11 +5743,26 @@
 "Tap, tap on the giant's nose.": [
 "5f3a949531bd"
 ],
+"Tap, tap, tap.": [
+"a7841b3692d0"
+],
 "Tap, tap.": [
 "df4125569ddb"
 ],
+"Tea?": [
+"95527f6a5081"
+],
+"Teddy points.": [
+"46f4dc9b378a"
+],
+"Teeny.": [
+"e87577f3218e"
+],
 "Thank you for being brave with me.”": [
 "d76098e99131"
+],
+"Thank you, Jingle.”": [
+"9f047d0da616"
 ],
 "That didn’t work either.": [
 "b1e15fd51c85"
@@ -3409,6 +5775,9 @@
 ],
 "That diya lights the one beside it, and that one lights the next.": [
 "2c867edf57c2"
+],
+"That is the plan.": [
+"46a8f8f18c4a"
 ],
 "That night, Coral sings her song, and the coral gardens glow pink, gold and blue, brighter than ever before.": [
 "8e2c938122c0"
@@ -3443,8 +5812,20 @@
 "That night, they sail across a giant puddle on a leaf boat.": [
 "4519e9645f79"
 ],
+"That one is mine,” little Tansy had said.": [
+"b4ffb6e1d2a1"
+],
 "That one looks like a bunny!": [
 "d391215dd59e"
+],
+"That size is just right.": [
+"ec27f0c4f9a6"
+],
+"That was that.": [
+"a0a99e329cb4"
+],
+"That wasn’t so smart.": [
+"16fa59797206"
 ],
 "That's okay.”": [
 "2c02a767a86c"
@@ -3455,8 +5836,40 @@
 "That's perfectly okay.”": [
 "802c44b9c0fe"
 ],
+"That’s Pablo and {name}.": [
+"6b0d79b40aeb",
+"{name}",
+"f2a041d5c08f"
+],
+"That’s okay.": [
+"eed335fbf2ee"
+],
+"That’s {name}, with a very good idea.": [
+"90dcf017cfaa",
+"{name}",
+"2e928e6a0fe5"
+],
+"That’s {name}.": [
+"90dcf017cfaa",
+"{name}",
+"f2a041d5c08f"
+],
+"That’s {name}’s big idea.": [
+"90dcf017cfaa",
+"{name}’s",
+"8583a0c179f1"
+],
 "The Bird Beauty Contest is tomorrow.": [
 "a45717444649"
+],
+"The Case of the Missing Eggs.": [
+"ceae9d8ab0d6"
+],
+"The Golden Wheel has gone!": [
+"cfb42ff1ee92"
+],
+"The Moonmoths hum it, high and deep, across the silver hill.": [
+"56c98007d763"
 ],
 "The Sea Witch can help.": [
 "5c9d08ec2922"
@@ -3469,6 +5882,9 @@
 ],
 "The Sea Witch who lives there isn't scary at all.": [
 "348b7cae1ce2"
+],
+"The Snoozles live there.": [
+"6b914e3a2de8"
 ],
 "The Star Keeper climbs down a ladder made of moonbeams, holding a cracked golden lantern.": [
 "01e73058373a"
@@ -3527,6 +5943,15 @@
 "The baby hugs Mama.": [
 "227c35754d02"
 ],
+"The baker shakes sugar.": [
+"119ea572c471"
+],
+"The bathtub’s spilled across the floor.": [
+"18f8bead040b"
+],
+"The beds have stopped spinning.": [
+"03e73683b130"
+],
 "The big clock hands stretch out like a bridge.": [
 "ec11e8ff725e"
 ],
@@ -3545,8 +5970,23 @@
 "The big trees are sleeping.": [
 "edcbe4c7c515"
 ],
+"The biggest that anyone’s had.": [
+"80ae3fa719ee"
+],
+"The blankets lie flat.": [
+"3a8a8b3ee5d6"
+],
+"The boats all bounce.": [
+"701ddb07e25a"
+],
+"The book full of words that can float!": [
+"5c3874436960"
+],
 "The bunnies can't find home.": [
 "6eee75b43e90"
+],
+"The bunnies cheer and hop back underground.": [
+"e14a92ea6155"
 ],
 "The bunnies hop home, and every animal cheers.": [
 "f89e26e9893b"
@@ -3560,8 +6000,38 @@
 "The bunnies hop home, cheering.": [
 "f5bc1b4e20bb"
 ],
+"The cake gives a hop!": [
+"7e4215e2a3c4"
+],
+"The cake jumps the hedge, with its candles all lit.": [
+"1bbc1e3950df"
+],
+"The cake takes a bow, from its toes to its top, and marches back home to the party, and then: one wish, and one blow!": [
+"d9f2bb1bca38"
+],
+"The candy canes are tall as trees.": [
+"084b81249fbc"
+],
+"The captain lifts his tiny sword.": [
+"6e7f2ecf8a78"
+],
+"The captain thinks.": [
+"8f51e44df545"
+],
+"The card said!": [
+"2666766fef04"
+],
 "The caterpillar stretches up and grabs the glowing dewdrop!": [
 "d7152217f3e0"
+],
+"The cheer!": [
+"e82049dd6640"
+],
+"The cherry goes on, with a soft little plop.": [
+"c78e5c28d4f6"
+],
+"The cherry!": [
+"3e8a57a7d84e"
 ],
 "The clock hands make a bridge!": [
 "d6b9c4c81f8b"
@@ -3581,6 +6051,9 @@
 "The costume flies away, and Pablo is just Pablo.": [
 "58836d168456"
 ],
+"The crew is very small, it’s true, and shaking at the knees, but up it goes, the hanky sail, and catches half a breeze.": [
+"ba67c010ead4"
+],
 "The crowd cheers!": [
 "10be67507020"
 ],
@@ -3590,6 +6063,9 @@
 "The crowd smiles, waves and cheers its name, and the dragon feels its heart swell with courage.": [
 "1d5beefacdb1"
 ],
+"The curtain’s a towel.": [
+"80a0981cd1e3"
+],
 "The dark is just the sky tucking us in.”": [
 "beff9cf8cac6"
 ],
@@ -3598,6 +6074,9 @@
 ],
 "The dark isn't empty.": [
 "9b8f0dff363d"
+],
+"The day is done, all done.": [
+"8b787e066f48"
 ],
 "The dewdrop falls into the soil, and fresh lettuce and clover sprout up all around.": [
 "144f7c1e5596"
@@ -3638,6 +6117,9 @@
 "The dog bolts out of the room like a furry rocket.": [
 "2dec42f0d7cd"
 ],
+"The dog gave a “Woof!”": [
+"23d8ccbf075b"
+],
 "The dog runs away!": [
 "dd053121d516"
 ],
@@ -3667,6 +6149,12 @@
 ],
 "The dragon walks back to the square.": [
 "a60df603eb79"
+],
+"The dragonflies light up a path, gold and thin, like wee little lanterns, to show the way in.": [
+"53f55e9b14a9"
+],
+"The dragon’s not there!": [
+"5ad6615bcc64"
 ],
 "The driver blinks twice.": [
 "9c97be24cd44"
@@ -3707,6 +6195,9 @@
 "The drums play softly.": [
 "0f42aa2f17be"
 ],
+"The ducks put on sunglasses, two ducks by two.": [
+"644bb84a0e6f"
+],
 "The end!": [
 "f11b2acf1439"
 ],
@@ -3721,6 +6212,12 @@
 ],
 "The fish, the seahorses and the crabs gather around, worried.": [
 "44b8f9d8c65d"
+],
+"The flowers float open wherever they go.": [
+"c795f38d24d8"
+],
+"The flowers glow like lamps in pink and blue.": [
+"863849a2fdc5"
 ],
 "The flowers seem to be growing bigger and bigger and BIGGER!": [
 "6b8c9f7f5d02"
@@ -3737,11 +6234,32 @@
 "The flowers seem to be growing taller and taller, until they tower overhead like trees!": [
 "f4cdd9a1161d"
 ],
+"The footprints go right up a tree, the biggest in the wood.": [
+"060a597d59f0"
+],
 "The forest glows again!": [
 "91c53a2e4da8"
 ],
 "The forest is very, very quiet.": [
 "ae6779de5950"
+],
+"The fourth one whistles, way up high, where no one’s arms can go.": [
+"fa08e450b2c5"
+],
+"The friends wave goodbye.": [
+"1dc7a98f5905"
+],
+"The frogs have wobbly knees!”": [
+"c7be2b74d559"
+],
+"The garden is drooping without her.": [
+"c024face9c42"
+],
+"The garden’s dark.": [
+"7148233aecd2"
+],
+"The giant gets socks, and the lantern shines gold.": [
+"4d11f99d72f9"
 ],
 "The giant opens one drowsy eye and smiles a slow, kind smile.": [
 "58c37ad5f325"
@@ -3763,6 +6281,9 @@
 ],
 "The giant smiles.": [
 "164e8f86f529"
+],
+"The glitter swirls up and lands on Lumi’s nose.": [
+"d43814e2bb4f"
 ],
 "The golden dewdrop!": [
 "fa3ed86cf12d"
@@ -3823,6 +6344,12 @@
 "The golden dragon slips on the earmuffs and slowly follows them back to the square.": [
 "e58a0dcc44db"
 ],
+"The grass is cool.": [
+"daa5c29d8260"
+],
+"The grass is soft and deep.": [
+"12ce29fbf321"
+],
 "The gray cloud puffs out and grows huge!": [
 "b4f2830e87f8"
 ],
@@ -3859,6 +6386,20 @@
 "The homework vanishes in a single, crunchy bite.": [
 "26794e61ddca"
 ],
+"The jar says {name}.": [
+"ab862157d856",
+"{name}",
+"f2a041d5c08f"
+],
+"The jars hold daisies now instead.": [
+"45de5d10f012"
+],
+"The joke’s not too bad.": [
+"cacce8216e84"
+],
+"The judges all stand.": [
+"63e5c1e4fb40"
+],
 "The judges award Pablo a gleaming medal for Most Fabulous Bird, and even the flamingos applaud.": [
 "b82c6733982f"
 ],
@@ -3892,8 +6433,23 @@
 "The kingdom is in trouble.": [
 "073b510fa334"
 ],
+"The lamp is low.": [
+"b6c7d4fa2613"
+],
+"The lamp!": [
+"c77f5bbfd1f5"
+],
 "The lantern is fixed, and up, up go all the stars.": [
 "e930dfabe3e6"
+],
+"The lanterns are lit, and the race is tonight.": [
+"267e8e9db73c"
+],
+"The last soft note will not turn up, and morning’s coming soon.": [
+"f958baa2801b"
+],
+"The last star is down in a cave, dark and deep, where somebody big as a hill is asleep.": [
+"90c54c8be48e"
 ],
 "The last star is hidden in a cave in the hills.": [
 "0b5b58d1c202"
@@ -3904,11 +6460,17 @@
 "The last star is in a cave.": [
 "91eb27753dda"
 ],
+"The lighthouse keeper calls, “Hold tight!": [
+"37ceefdc748e"
+],
 "The lights go out!": [
 "40cd60ee3583"
 ],
 "The lights went out!": [
 "f2372faed649"
+],
+"The lilac cloud carries them home through the sky.": [
+"8f388d3e9151"
 ],
 "The little clouds fly free, the storm cloud smiles, and a rainbow appears!": [
 "fd6887b08d43"
@@ -3948,6 +6510,21 @@
 "The loud drums scare it.": [
 "06c5d05cee41"
 ],
+"The mail goose’s bike wouldn’t go.": [
+"8add2a0d32d3"
+],
+"The man, the bunnies, every friend.": [
+"1c62d8a2ea54"
+],
+"The missing star!": [
+"c00fe27ddf69"
+],
+"The moon came, too.": [
+"4f367d70d384"
+],
+"The moon cannot see!”": [
+"7fe1de5ad5d6"
+],
 "The moon finds its path and beams with relief.": [
 "24c731254fa6"
 ],
@@ -3959,6 +6536,9 @@
 ],
 "The moon finds its way.": [
 "0911d8d6faf5"
+],
+"The moon had come out.": [
+"df5ebeb0487f"
 ],
 "The moon is a big nightlight, and every star is a friend keeping watch.": [
 "685b66c8ad71"
@@ -3972,8 +6552,44 @@
 "The moon is lost!”": [
 "38152d944385"
 ],
+"The moon peeked, too.": [
+"ec5f9439c539"
+],
+"The moon peeks in, a little cross, and wobbly, and awake.": [
+"edd3ba9fced2"
+],
+"The moon ran, too.": [
+"c6c3c23ccfde"
+],
 "The moon smiles.": [
 "66e1c8b8e7d7"
+],
+"The moon tiptoed, too.": [
+"d3bbf024ba77"
+],
+"The moon walked, too.": [
+"200831d018aa"
+],
+"The moon wasn’t tired.": [
+"7e967000782e"
+],
+"The moon watched over her.": [
+"7f40185ea70c"
+],
+"The moonbeam road leads home to bed, a pillow for a sleepy head.": [
+"05f09f5b393e"
+],
+"The moon’s a night-light.": [
+"d2cdf251f91b"
+],
+"The mountain’s high.": [
+"c63f7e6e7be4"
+],
+"The mountain’s ice.": [
+"ee6731a87f6a"
+],
+"The mushrooms shine.": [
+"87f997ac3762"
 ],
 "The neighbors are sharing pancakes and popping bubbles!": [
 "e4461784ef87"
@@ -4010,6 +6626,21 @@
 ],
 "The nervous caterpillar is scared, but stretches up and grabs the glowing dewdrop!": [
 "91645cbcc958"
+],
+"The newest of the crew!": [
+"d6b43ec80e66"
+],
+"The next one is bigger.": [
+"ada2e7ac7ec2"
+],
+"The noodle wave purred, loud and clear.": [
+"fc7f81d07252"
+],
+"The noodles slip out of every hole.": [
+"12aadae08550"
+],
+"The oars go dip, the oars go creak, up to a great big whale-sized cheek.": [
+"3296e1919c79"
 ],
 "The octopus covers his face with four arms, embarrassed.": [
 "c307660b458f"
@@ -4074,6 +6705,9 @@
 "The octopus plays eight little drums.": [
 "a18fa28b4a3a"
 ],
+"The one to blame is me.”": [
+"dab84eb77301"
+],
 "The other penguins blink and stare, and one is so astonished that it drops its fish.": [
 "cb20d535c123"
 ],
@@ -4102,6 +6736,18 @@
 "{name}",
 "20025ea0db9d"
 ],
+"The other’s floating in the pond.": [
+"0bd4ac4673b4"
+],
+"The owls are up as if it’s day.": [
+"f5f19610f489"
+],
+"The owls, the frogs, all fall asleep.": [
+"12c40badee79"
+],
+"The pan’s nice and hot.": [
+"11bbc985cab0"
+],
 "The parade begins!": [
 "005f2b37c2fa"
 ],
@@ -4110,6 +6756,24 @@
 ],
 "The pearl pops out!": [
 "825834a60a9b"
+],
+"The pillows stay put, as good pillows should do.": [
+"4524bf2593e2"
+],
+"The planet blinks a dizzy, sleepy blink.": [
+"7033cd79de34"
+],
+"The planet gives a tiny, tired smile.": [
+"39d46538a8f7"
+],
+"The planet is dreaming.": [
+"c3275cb0dfd5"
+],
+"The planet spins slower.": [
+"9830e6a835ee"
+],
+"The pond is so bright that it’s simply absurd.": [
+"609ac9cab76c"
 ],
 "The poor octopus covers his face with four of his eight arms, feeling terribly embarrassed.": [
 "14cb1ec1366c"
@@ -4124,6 +6788,21 @@
 "019422690ee6",
 "{name}",
 "56d95217727a"
+],
+"The recipe card said, “It isn’t that hard.": [
+"0d358f1e0f20"
+],
+"The rest of them whoosh till they’re all out of sight, and Dawdle just dawdles along in the night.": [
+"5b7c89eb40f0"
+],
+"The ribbons curl, the reindeer prance, and all the elves are in a dance.": [
+"dc65191c6636"
+],
+"The river is shining with ribbons of light.": [
+"687a7782a21d"
+],
+"The river, too, lies still.": [
+"4571d6eb56cc"
 ],
 "The scales went that way.”": [
 "e5c85c099534"
@@ -4143,11 +6822,29 @@
 "The seagulls shout BOO!": [
 "7eea2b46f43d"
 ],
+"The second’s bobbing in the stream.": [
+"42588c862bf4"
+],
 "The shelf wobbles, and the storm cloud jar falls.": [
 "9dfa7e0009d3"
 ],
+"The sky goes rumble, rumble.": [
+"b2ae01d5bb1e"
+],
+"The sky is all swirly, the clock tower is tall, and one little star starts to wobble, then fall.": [
+"35186b49d7a6"
+],
+"The sky is bright.": [
+"cc997f47cb56"
+],
 "The sky is full of swirly blue clouds.": [
 "9ce93b88d9a3"
+],
+"The sleepy trees have faces, and they snore.": [
+"253243bad9e0"
+],
+"The sleigh bells ring.": [
+"b06a235b0a30"
 ],
 "The snail eats that instead.": [
 "c246f1c5b8c3"
@@ -4163,6 +6860,9 @@
 ],
 "The snail wasn’t mean, just hungry!": [
 "33b74f24a4f4"
+],
+"The snow falls soft on Christmas night.": [
+"471d5335001b"
 ],
 "The sofa flies!": [
 "27c64afaa4a5"
@@ -4194,8 +6894,29 @@
 "The sofa, the lamp, the cushions and even the cat start floating around the room!": [
 "456490313757"
 ],
+"The softest note was tucked inside!": [
+"81370ea7805b"
+],
+"The spaghetti twirls right off it, giggling.": [
+"07b9763e2651"
+],
+"The spaghetti wiggles proudly.": [
+"fa1f0ad12187"
+],
+"The spaghetti wiggles, which seems to mean yes.": [
+"9e960ba02145"
+],
+"The stars all float up, and no toes are left cold.": [
+"908dce1213a6"
+],
+"The stars hang still, the lamps burn low.": [
+"61a2e80f141a"
+],
 "The stars jiggle and the whole town wakes up.": [
 "9639fc225c9a"
+],
+"The stars yawn, too, all in a sleepy row.": [
+"19c0cf785efb"
 ],
 "The storm cloud brightens, rains gently on the thirsty fields below, and a giant rainbow arches across the sky.": [
 "7144e53a3317"
@@ -4230,6 +6951,9 @@
 "The storm cloud jar tumbles over.": [
 "06d91c04a981"
 ],
+"The storm cloud rains as soft as tea, and look!": [
+"09eeb1751398"
+],
 "The storm cloud sits there, sad.": [
 "ac78a371dd57"
 ],
@@ -4238,6 +6962,9 @@
 ],
 "The storm cloud smiles and rains gently on the thirsty fields, and a rainbow appears.": [
 "1c322f70ecc1"
+],
+"The storm had blown out every light.": [
+"c60cbeb6d132"
 ],
 "The sun comes up.": [
 "16447d8bb8af"
@@ -4253,6 +6980,15 @@
 ],
 "The teacher laughs and gives it a shiny gold star.": [
 "b2b2ef59bf1b"
+],
+"The tent’s in a tree.": [
+"4be913d74172"
+],
+"The thunder starts to grumble.": [
+"df3a22441745"
+],
+"The tiny stars dance, too.": [
+"08e6a26d4b06"
 ],
 "The town closes its eyes.": [
 "ec445aa8b720"
@@ -4297,8 +7033,20 @@
 "The trail leads through a maze of sleepy trees.": [
 "2068bae524ee"
 ],
+"The trail stops at a cave of mossy stone.": [
+"24cbdca19919"
+],
 "The trees are sleeping.": [
 "af5bb01620e5"
+],
+"The trunk shrinks back down.": [
+"d96f8ec5eb59"
+],
+"The turtles look very pleased.": [
+"4b185fe0cb2a"
+],
+"The turtles wave back, very, very slowly.": [
+"b0969cc9110d"
 ],
 "The very last star is hidden in a cave deep among the hills.": [
 "24a23e394dbb"
@@ -4312,11 +7060,17 @@
 "The very last star is in a cave in the hills.": [
 "697131c61224"
 ],
+"The view is nice!": [
+"49017e2ae9bf"
+],
 "The village glows again.": [
 "3af87a22ce99"
 ],
 "The village shines again.": [
 "b11bcfc51ea2"
+],
+"The waves come crashing on the bow, the biggest ever yet.": [
+"7f99d941d99f"
 ],
 "The whole forest glows again, and the animals cheer.": [
 "5e71e1da5c62"
@@ -4332,6 +7086,9 @@
 ],
 "The whole forest holds its breath.": [
 "920b74777669"
+],
+"The whole town goes skating in slipper and shoe, and nobody’s steady.": [
+"4fad8cd3126a"
 ],
 "The whole village goes dark, and the children hold their families close.": [
 "c88774cb6275"
@@ -4408,6 +7165,15 @@
 "Then Deepa shares her flame with the next diya, and that one lights the next.": [
 "5c30cafc5583"
 ],
+"Then Lumi pulls faces: a cross-eyed one first, a puffed-out-cheeks face that is ready to burst, a wiggly-nose face.": [
+"11c70073f4d6"
+],
+"Then Nova sits still, and she sings, soft and low, “Hush, hush, little planet, go slow, now, go slow.”": [
+"524ae7ffc2ca"
+],
+"Then Nova’s soft paw gives a boost, nice and high, and twinkle, it’s back in its spot in the sky.": [
+"588c49671c83"
+],
 "Then Pablo tries balancing on one leg, exactly like a flamingo.": [
 "b81d8b12d9e0"
 ],
@@ -4425,6 +7191,9 @@
 ],
 "Then a big, friendly face peeks in the window.": [
 "22bf6b5906cf"
+],
+"Then a dinosaur, all air, bounces loose from who knows where!": [
+"8e420481c4f8"
 ],
 "Then a smiling cloud fairy floats down with a basket.": [
 "2eba6d44c683"
@@ -4450,6 +7219,15 @@
 "Then another, until the cave is full of floating notes!": [
 "241cf65b131e"
 ],
+"Then back along the track, and up into its nest, the light goes back.": [
+"5b1ae7ac8630"
+],
+"Then down there floats, on tippy toes, a fairy, curly-horned.": [
+"9a3508fd6b57"
+],
+"Then every last sock, in a neat little pair, goes back in its drawer, folded up with great care.": [
+"03e0a96939af"
+],
 "Then he has an idea.": [
 "7e761ac5efb1"
 ],
@@ -4474,6 +7252,21 @@
 "Then it’s Pablo’s turn.": [
 "aece5648c98f"
 ],
+"Then out of the toy box, so little and green, jumped somebody hungry.": [
+"eb09c7f5b982"
+],
+"Then snap!": [
+"aa2c018ed3f7"
+],
+"Then someone’s mouth goes open wide: one long and sleepy yawn.": [
+"8f9e9e51ff65"
+],
+"Then something starts to feel suddenly right.": [
+"7035ab2e852e"
+],
+"Then ten of them tumble and sparkle and spin, like raindrops with little gold candles within.": [
+"eecbdc369f03"
+],
 "Then the Star Keeper climbs down a ladder made of moonbeams, holding a cracked golden lantern.": [
 "9ebe5dc374cf"
 ],
@@ -4489,11 +7282,23 @@
 "Then the classroom suddenly goes dim.": [
 "10cac2eab980"
 ],
+"Then the hat, up on its head, opens eyes.": [
+"f9f57c856b50"
+],
 "Then the room goes dim.": [
 "96efff0c8ce4"
 ],
 "Then the window goes dark.": [
 "8f1358a2f019"
+],
+"Then there, by a gate that was little and blue, sat someone with milk, looking up at it, too.": [
+"db42dfdcfba3"
+],
+"Then three, then four stars in the blue.": [
+"0b5a03968377"
+],
+"Then up the hill come lights, a line, and every lantern has a shine.": [
+"820626181843"
 ],
 "Then whoosh!": [
 "394568c13699"
@@ -4503,8 +7308,17 @@
 "{name}",
 "fd73d40d9043"
 ],
+"Then, all at once, the lights go out.": [
+"46d9e209bd5c"
+],
+"Then, clomp, clomp and clomp, out on his stilts for a wobble and stomp, Pablo steps forward.": [
+"40edf9cef934"
+],
 "Then, in the middle of a polite bow, Beep accidentally bumps his own MAX POWER button.": [
 "434c5e7a90e6"
+],
+"Then, plop!": [
+"a0d4df57dfd7"
 ],
 "Then, while bowing politely, Beep accidentally bumps his own MAX POWER button.": [
 "a39f601a22cc"
@@ -4524,8 +7338,20 @@
 "There are mushroom houses and talking butterflies.": [
 "30b8e666ea64"
 ],
+"There goes the costume, like so much pink dust.": [
+"731d06540f86"
+],
+"There goes the peacock.": [
+"72c6281db7ed"
+],
 "There it is!": [
 "a9299c9edc3b"
+],
+"There it is, on the tip of her nose: one petal, as pink as a little pink rose.": [
+"9551336746e6"
+],
+"There once was a big, bubbly pot of noodles, all slurpy and hot.": [
+"3086750c6bfc"
 ],
 "There sits the storm cloud, grumbling and raining little tears.": [
 "5d2ae3a55df3"
@@ -4535,6 +7361,15 @@
 ],
 "There sits the storm cloud, hunched over, grumbling and raining little tears.": [
 "fcdc99af75cb"
+],
+"There stands the village, so little, so sweet, and here leans a breakfast as big as a street.": [
+"f22d7cbaafdb"
+],
+"There was something long gone, and it hunted from daisy to rose.": [
+"9b4032a8562c"
+],
+"There!”": [
+"6ca4b550d698"
 ],
 "There's a fluffy cloud, a rainbow cloud, a grumpy gray storm cloud, and even one shaped like an elephant.": [
 "94ef4d2ac758"
@@ -4551,11 +7386,91 @@
 "There's a little cave.": [
 "eb0d7691e99d"
 ],
+"There, in a shell, is a witch who is kind.": [
+"008a1aec6cbb"
+],
+"There’s a medal.": [
+"2c978dfcd293"
+],
+"There’s a planet, so small and so round, going round, going round, going round, going round!": [
+"581ded8e19f3"
+],
+"There’s a puff in her trunk.": [
+"cb70c3129e10"
+],
+"There’s a robot, straight out of a book.": [
+"2080b831388d"
+],
+"There’s a snail, enormous, slow.": [
+"518fe444beaf"
+],
+"There’s a trail, in and around and between oranges, envelopes, buns by the pail, brightest trail anyone’s seen.": [
+"cde495a9c9db"
+],
+"There’s cheese for mice, and cheese for rats, and cheese for me and you, and look who’s got a hat today!": [
+"00130caa1140"
+],
+"There’s frosting on elbow and frosting on lip.": [
+"604b9eb89f56"
+],
+"There’s glitter on cake, and there’s glitter on bird.": [
+"095ea93ad34d"
+],
+"There’s no star where the star should be!": [
+"c128d1235332"
+],
+"There’s nothing.": [
+"e559cf3d0787"
+],
+"There’s plenty of room.": [
+"5dff604b4d7d"
+],
+"There’s silver light.": [
+"d8d7314ef4a2"
+],
+"There’s someone all alone.": [
+"f3dad5449613"
+],
+"There’s something not there!": [
+"e6ff39de0507"
+],
+"There’s still some time.”": [
+"89a839299c11"
+],
+"There’s the tag: “Now, wiggle, spin, put the magic back within!”": [
+"2d18928559c7"
+],
+"These jars hold clouds, with lids and locks, the finest clouds around.": [
+"6d7e1eb5dcde"
+],
+"They all belong to {name}.": [
+"25d9ede19e00",
+"{name}",
+"f2a041d5c08f"
+],
 "They all glow, but one little lamp, Deepa, can't.": [
 "084dcd76b262"
 ],
 "They all glow, except one little lamp named Deepa.": [
 "72620cbd0eaa"
+],
+"They all hurried past.”": [
+"aa08b9539e4d"
+],
+"They all wait, all together.": [
+"a1f4dd8f6fad"
+],
+"They are only nuts I keep.”": [
+"73b7d83ecfb1"
+],
+"They blink through a small bit of silvery fog.": [
+"bb3bac6577e9"
+],
+"They bump and they bob, and they wiggle on through.": [
+"5cc9263debf2"
+],
+"They came with big forks, at a run, and a colander, big as the sun.": [
+"83832203076a"
 ],
 "They carry it carefully back to the snail.": [
 "82fc03b9130a"
@@ -4584,14 +7499,32 @@
 "They climb up, up, up the stalk.": [
 "833076db0d5a"
 ],
+"They come in the last of the last of the last, and everyone cheers.": [
+"63040f1f55e1"
+],
+"They cut and they glue feathers of paper, a neck made up, too.": [
+"07bd2422a0f3"
+],
 "They discover the octopus hiding in a rocky cave.": [
 "376c4cbbd805"
+],
+"They don’t match a bit, and they don’t even care.": [
+"dde501dc7ee0"
+],
+"They feel warm and hum very softly.": [
+"b7a08d7b12a7"
+],
+"They fell.": [
+"4ccfb3e3c06d"
 ],
 "They find Octopus in a cave.": [
 "42fdd0dff4c7"
 ],
 "They find Octopus in a rocky cave.": [
 "0d98c991b01f"
+],
+"They find a hedgehog’s bed.": [
+"0863dd084097"
 ],
 "They find the octopus hiding in a rocky cave.": [
 "ef3b00ad2f14"
@@ -4620,14 +7553,62 @@
 "They follow them through the busy market.": [
 "6fb2f33bd3d3"
 ],
+"They follow.": [
+"518d51fd799f"
+],
+"They glow inside like fireflies.": [
+"a5071527197c"
+],
+"They haven’t got a ship.": [
+"4ff91bafc276"
+],
+"They just sort of flop there, all small, by the wall.”": [
+"21d24311e74c"
+],
+"They laugh until their whiskers shake from tail to wobbly chin.": [
+"baa8393308c3"
+],
+"They lift it up lightly, and up it will go.": [
+"c920ce446d02"
+],
+"They load them up, in back, in front, and stack their arms up high.": [
+"c69214996192"
+],
+"They look in every acorn cup.": [
+"128789c50ced"
+],
+"They love to be sleeping in snug little beds.": [
+"d99a7add286f"
+],
 "They love you!”": [
 "e9216be275f2"
+],
+"They need the Golden Dewdrop.": [
+"dba796a6ae4b"
+],
+"They paddle up slow.": [
+"b12b98c6e1a1"
+],
+"They peek beneath the moon.": [
+"5b3119ec2b85"
 ],
 "They put the crystal back.": [
 "b45ddf4ed7fc"
 ],
 "They reach a cozy shell cottage.": [
 "df7a485ce013"
+],
+"They reach for the star, and it’s bobble, bob, bobble.": [
+"1697c46b4cd1"
+],
+"They reach for the star, and the planet goes wobble.": [
+"64b3a8f7f5b3"
+],
+"They reach the top.": [
+"54a0903d6a8b"
+],
+"They sail through blue, they sail through white, the wind is at their backs.": [
+"2a471821af87"
 ],
 "They snore and yawn, so {name} tiptoes very quietly.": [
 "1cbfcca21adf",
@@ -4640,6 +7621,15 @@
 "They snore.": [
 "80bbbeccda07"
 ],
+"They sparkle in a little line beneath the basement door.": [
+"3f787d41a16e"
+],
+"They stick from the snow, waving hello in socks, to and fro.": [
+"0bacf140f67d"
+],
+"They sweep all the glitter in jar after jar, and hang them in trees, and each jar is a star.": [
+"1607af891957"
+],
 "They swim past jellyfish lights to find help.": [
 "862fe5604c6a"
 ],
@@ -4649,14 +7639,80 @@
 "They swim through a tall seaweed forest, where glowing jellyfish float like little lanterns to light the way.": [
 "6d0a8461f54d"
 ],
+"They tip.": [
+"90d1521ef615"
+],
+"They tumbled through the trees!": [
+"b44184c917b5"
+],
+"They wear caps on their heads.": [
+"962d033d5e15"
+],
+"They went by so fast that nobody saw me.": [
+"9b48c19ccbfa"
+],
+"They wobble.": [
+"2ce88bd3bf72"
+],
+"They’ll need a new trick.": [
+"8beb217b0b18"
+],
+"They’ll need something gentle.": [
+"fa5b6f702af2"
+],
+"They’re all of them glad!": [
+"f1316cd1f062"
+],
+"They’re dragon eggs, all warm and clean!”": [
+"16e1abf06a39"
+],
+"They’re for the hunt.”": [
+"ce19ae3297d6"
+],
+"They’re gone!": [
+"6db677fb3969"
+],
+"They’re happy.": [
+"8b189daa6863"
+],
+"They’re hugging.": [
+"bf375d1dcb0f"
+],
+"They’re new!”": [
+"10433b1659da"
+],
+"They’re open again.": [
+"6ad86972f67e"
+],
+"They’re the best kind of pair.": [
+"99fa71d8a859"
+],
+"They’ve got a box for soap, a hanky with some yellow dots, a twig, a bit of rope.": [
+"439df5e9fbcd"
+],
 "Things are flying!": [
 "10edf4de9cd2"
+],
+"Three baby dragons!": [
+"bd7e210ed9aa"
+],
+"Three baby rats look out from in their bed.": [
+"803e1bcc6987"
+],
+"Three bunnies squeak and huddle in a heap.": [
+"123d41c059ba"
 ],
 "Three cheeky seagulls sneak up behind her, nudging each other and trying not to giggle.": [
 "c93d512c912e"
 ],
 "Three cheeky seagulls sneak up behind her.": [
 "7bcaefbaa788"
+],
+"Three chicks hop on behind.": [
+"7d9e16f204ac"
+],
+"Three dragons, wearing bunny tops, “We did!”": [
+"4a229ab2489e"
 ],
 "Three little bunnies huddle in the dark.": [
 "212865d01ebc"
@@ -4676,6 +7732,9 @@
 "Three owls hoot hello.": [
 "cc0293f9a167"
 ],
+"Three owls ride a moon-swing, and one has a nest.": [
+"1f7b765b07db"
+],
 "Three round owls are sitting on a moon swing.": [
 "223eb2543f34"
 ],
@@ -4688,14 +7747,41 @@
 "Three seagulls shout, “BOO!”": [
 "669290f8d86b"
 ],
+"Three seagulls sneak behind her.": [
+"922c9fa327f3"
+],
 "Three seagulls sneak up and squawk, “BOO!”": [
 "059be280e994"
 ],
 "Three seagulls sneak up behind her.": [
 "3b822f700207"
 ],
+"Three toes, it has, all small and round.": [
+"69b59b358b0d"
+],
+"Three turtles are yawning on top of a log.": [
+"35990da1aa3b"
+],
+"Tick, tock, go the gears with their grumbly old sound.": [
+"5c9aeeef8376"
+],
+"Tick, tock.": [
+"1c679391a6b2"
+],
+"Tick…": [
+"eccddfe504cf"
+],
+"Time for bed.": [
+"bd2de498db2a"
+],
+"Tiny arms and great big toes, into mailboxes it goes.": [
+"ca0504ac82ea"
+],
 "Tiptoe, tiptoe.": [
 "456a462b8928"
+],
+"To ship, I say!": [
+"4204ea86eb1e"
 ],
 "Together they carry the crystal back and place it in its nest.": [
 "ddbff07ffeb9"
@@ -4750,6 +7836,9 @@
 "{name}",
 "c4173e2f3bda"
 ],
+"Together.”": [
+"2dcd6ffc3860"
+],
 "Tomorrow is the Ocean Festival, and Coral has been chosen to sing the big song!": [
 "4b04bb42adcb"
 ],
@@ -4765,8 +7854,38 @@
 "Tomorrow is the Ocean Festival, and Coral will sing the most important song of all!": [
 "9ac84c12ab3b"
 ],
+"Tomorrow’s the contest!": [
+"d6004790f181"
+],
+"Tonight by the woods there was something brand-new, a big, round, bright eye in the deep of the blue.": [
+"bb023198a7a7"
+],
+"Tonight the humming starts out slow.": [
+"14457f02919d"
+],
+"Tonight they tap the window sill, and no one hums a peep.": [
+"51f032105fef"
+],
+"Too soon.": [
+"be3cdc72ec51"
+],
+"Toot-toot!": [
+"26704bc9787e"
+],
 "Trash is not a dog.": [
 "780420076a87"
+],
+"Two button eyes and a sock for a hat, soft as a pillow and round as a cat, socks for his elbows and socks for his knee.": [
+"ae8e143157e0"
+],
+"Two friends are laughing the morning away.": [
+"e97895cb6b7c"
+],
+"Two gentle hands come and lift her.": [
+"006c1f2af265"
+],
+"Two hands go round, like a blanket, keeping the wind from her flame.": [
+"f398627fab5a"
 ],
 "Two helpers step forward: Sir Dot, a brave ladybug knight with a thimble for a helmet and a toothpick for a lance, and Wiggles, a very nervous caterpillar who shivers at every sound.": [
 "13ea884d2a00"
@@ -4780,14 +7899,40 @@
 "Two helpers step forward: Sir Dot, a brave ladybug knight with a thimble helmet, and Wiggles, a very nervous caterpillar.": [
 "682552e1b437"
 ],
+"Two legs and a wiggle.": [
+"2bf27800b665"
+],
+"Two little lamps, like the sun.": [
+"66c1bac5d250"
+],
+"Two on a sled go swish, go slide, as fast as any sled can glide.": [
+"3f3bac46ec08"
+],
+"Two slippers for {name}!": [
+"30cebe20f0fa",
+"{name}",
+"a6170e222dfb"
+],
+"Two slippers, but the moon’s so high!": [
+"1d507b43e3fe"
+],
 "Two volunteers step forward: Sir Dot, a gallant ladybug knight with a thimble helmet and a toothpick lance, and Wiggles, an extremely nervous caterpillar who flinches at every sound, even his own hiccups.": [
 "b2be136b0306"
 ],
 "Two volunteers step forward: Sir Dot, a gallant ladybug knight with a thimble helmet and a toothpick lance, and Wiggles, an extremely nervous caterpillar who flinches at every sound.": [
 "a1f7d0d857b6"
 ],
+"Two wobbly stilts, and he’s ever so tall.": [
+"0e9e923c2175"
+],
+"Two?": [
+"50165c15eca3"
+],
 "Uh-oh.": [
 "3688cf25b93c"
+],
+"Under the plum tree, all curled in a heap, claws over both of its ears, “Drums are so loud that they rattle my sleep.": [
+"2c2eb033d710"
 ],
 "Up and up the clock tower stairs they go.": [
 "dc98e9170b4a"
@@ -4795,8 +7940,49 @@
 "Up and up the winding clock tower stairs they go, past big turning gears.": [
 "36fbc949108d"
 ],
+"Up comes the sun on roof and stem.": [
+"0f65e3f13380"
+],
+"Up go Rosie and {name}.": [
+"d3dc1240ea1a",
+"{name}",
+"f2a041d5c08f"
+],
+"Up go the pancakes.": [
+"0f875d572e03"
+],
+"Up goes the cat, with a look on its face, floating around like a cat out in space.": [
+"7c238bf0c4c4"
+],
+"Up goes the sofa!": [
+"23c706c34a04"
+],
+"Up it goes!": [
+"0bfe880626f2"
+],
+"Up past the chimney and up past the tree!": [
+"916f7f002290"
+],
+"Up past the crickets, up past sleep.": [
+"fbca65b0746f"
+],
+"Up past the window, the roof, and the tree.": [
+"ac4300c9ece3"
+],
+"Up pops the lettuce, clover, too.": [
+"6c58dce46910"
+],
+"Up steps Sir Dot, spotted knight, thimble helmet shining bright.": [
+"6009e6c45e5f"
+],
+"Up steps Wiggles.": [
+"7bcd7ed16644"
+],
 "Up the clock tower we go!": [
 "d998e959a610"
+],
+"Up the sunflower, fuzzy, steep.": [
+"81c8a44b6fe5"
 ],
 "Up the winding clock tower stairs they climb, past enormous brass gears that tick and tock like a giant's heartbeat.": [
 "c04308f4c605"
@@ -4813,8 +7999,14 @@
 "Up the winding clock tower stairs they go, past big turning gears.": [
 "4f6dd52b0135"
 ],
+"Up, small and golden, it came!": [
+"fc80d6c54cbc"
+],
 "Up, up go all the stars.": [
 "4a1122c9f2de"
+],
+"Up, up go the stairs, where the big wheels go round.": [
+"137db2531b5b"
 ],
 "Up, up go the stars!": [
 "a688b5e37a65"
@@ -4849,6 +8041,9 @@
 "Up, up, up we fly!": [
 "a780a9d99fee"
 ],
+"Up, up, up!": [
+"010e215a859d"
+],
 "Waking a giant feels scary!": [
 "1a17db47dada"
 ],
@@ -4860,6 +8055,12 @@
 ],
 "Waking a sleeping giant feels terrifying!": [
 "0909984567f0"
+],
+"Warm.": [
+"dddea49459d1"
+],
+"Wave from the wall.": [
+"2cd2ad68af5a"
 ],
 "We all fell out of the sky!”": [
 "3eb7982a9299"
@@ -4879,11 +8080,26 @@
 "We fell out of the sky!”": [
 "297cf3ae3ad6"
 ],
+"We forgot it!": [
+"5c9ab4f24594"
+],
+"We know where to go.”": [
+"5444f267e0f5"
+],
+"We slipped.": [
+"ee1b6ad521d9"
+],
+"We went to the park.": [
+"34102fb512de"
+],
 "We were never meant to sit on a shelf where nobody needs us.”": [
 "2974a26bf99f"
 ],
 "We were never meant to sit on a shelf.”": [
 "c76710aa3420"
+],
+"We were sleepy, that’s why, and all of us tumbled right out of the sky.”": [
+"e79aa9b63f0e"
 ],
 "We'll find them together.”": [
 "7bb8a60a3fa2"
@@ -4912,8 +8128,98 @@
 "We've all fallen out of the sky, and not one of us knows how to get back up!”": [
 "a8c9b82b1149"
 ],
+"Well done, {name}.": [
+"548d568402af",
+"{name}",
+"f2a041d5c08f"
+],
+"Well, nearly.": [
+"1a7d63ca8b6e"
+],
+"Well, no.": [
+"987f18a2fdc9"
+],
+"We’ll glow down here.": [
+"da24623e2131"
+],
+"What a gust!": [
+"42199e6efe44"
+],
 "What a mess!": [
 "5f0c93330065"
+],
+"What a sight!”": [
+"f5d1b6807a49"
+],
+"What a trip!": [
+"c5027667e1cb"
+],
+"What can it be?”": [
+"4610ef45ba80"
+],
+"What does it do?": [
+"8aec15214283"
+],
+"What else could she do?": [
+"5dd61f6ea870"
+],
+"What is missing?": [
+"5abe60d36014"
+],
+"What is something that Beep can do?”": [
+"5fd74a1074f8"
+],
+"What should {name} call down to the little stuck star: “Hold on, we’re coming!”": [
+"dadd3ab861cd",
+"{name}",
+"56545c5819b6"
+],
+"What should {name} do for tired Tansy: share a blanket, or sit close?": [
+"dadd3ab861cd",
+"{name}",
+"dfcdb11e1454"
+],
+"What should {name} do now: paddle hard like Lumi wants, or put the paddle down and look around?": [
+"dadd3ab861cd",
+"{name}",
+"7fee3816f617"
+],
+"What should {name} give Ellie now: a party hat, or a birthday song?": [
+"dadd3ab861cd",
+"{name}",
+"ff8ad982e048"
+],
+"What should {name} name the happy spaghetti: Noodle, or Wiggles?": [
+"dadd3ab861cd",
+"{name}",
+"7fe3d1e54f0a"
+],
+"What should {name} say to the tired little planet: “Hello, little planet,” or “Don’t worry, we’re here to help”?": [
+"dadd3ab861cd",
+"{name}",
+"b27a227cc26f"
+],
+"What should {name} take into the dark garden: a flashlight or a jar of fireflies?": [
+"dadd3ab861cd",
+"{name}",
+"d135e3d7d047"
+],
+"What should {name}’s puppet do for a bow: a wobbly twirl, or a giant flop?": [
+"dadd3ab861cd",
+"{name}’s",
+"12d0854c073f"
+],
+"What the dog thought of it, no one can say.": [
+"d34b31abce9b"
+],
+"What’s behind it?": [
+"1f75212ebf78"
+],
+"What’s inside?": [
+"13660c77aa80"
+],
+"Whee!": [
+"5e27e86b7af5"
 ],
 "When Beep powers back on, his antenna droops miserably.": [
 "91bf3a55e823"
@@ -4997,8 +8303,17 @@
 "{name}",
 "65ba36ea2029"
 ],
+"Where are you?": [
+"203bf87f22da"
+],
+"Where can it be?”": [
+"41251edef7af"
+],
 "Where is the big dragon?": [
 "7fec9eb861d1"
+],
+"Where is the dragon?": [
+"2398c9e3aa8f"
 ],
 "Where the snowy beach meets a warm blue lagoon, {name} meets Pablo, a chubby little penguin with very expressive eyebrows.": [
 "2f5a69d66c7d",
@@ -5015,16 +8330,51 @@
 "{name}",
 "2a8bb0f8d063"
 ],
+"Where’d you go, sock?": [
+"4f74d8187b96"
+],
+"Where’s the other?": [
+"7fba2461708e"
+],
 "Which stars should {name} and Mabel count: the twinkly ones, or the sleepy ones?": [
 "928a77a2f033",
 "{name}",
 "99c4b6ea247e"
 ],
+"Which topping does {name} bring to the giant breakfast: strawberries, or a mountain of whipped cream?": [
+"db7b6d21a16e",
+"{name}",
+"8349c3d54f34"
+],
+"Which way should detectives turn?": [
+"31486d8fdd78"
+],
 "Whispers ripple through the crowd.": [
 "c9aa0fee3879"
 ],
+"Who is it?": [
+"35809921cc9a"
+],
+"Who knew?": [
+"a8e8f5a5aba2"
+],
+"Who knows?) It sighed, and moved on.": [
+"d1d516c0ce5c"
+],
+"Who would cry?": [
+"665c50396d50"
+],
+"Whoa!": [
+"6894e3444acf"
+],
+"Whoo.": [
+"e36fdceb2499"
+],
 "Whoosh!": [
 "dd1dd2a25978"
+],
+"Wiggles breathes in.": [
+"b718af46cbb5"
 ],
 "Wiggles hides under the leaf the whole time.": [
 "c305f408d242"
@@ -5050,6 +8400,9 @@
 "Wiggles is trembling, but takes a deep breath, stretches out longer than ever before, and snatches the glowing dewdrop!": [
 "0ec6015c1d72"
 ],
+"Wiggles shivers for shivering’s sake.": [
+"9c1cb85976b3"
+],
 "Wiggles spends the entire voyage hiding under the leaf, whispering, “I’m not brave enough for this.”": [
 "53249cb8ec64"
 ],
@@ -5061,6 +8414,9 @@
 ],
 "Wiggles waves back, bursting with pride.": [
 "9a1417098f07"
+],
+"Will it stay little, then?": [
+"f4f2837af803"
 ],
 "Wise Owl adjusts a pair of round spectacles and points a feathery wing at an empty silver nest high in the tallest tree.": [
 "5a91a6e34a35"
@@ -5077,6 +8433,9 @@
 "Wise Owl adjusts round spectacles and points to an empty silver nest high in the tallest tree.": [
 "93cd3d89c9c0"
 ],
+"Wise Owl looks up with two big worried eyes.": [
+"a380d82614c5"
+],
 "Wise Owl points to an empty silver nest at the top of the tallest tree.": [
 "1166196a2acd"
 ],
@@ -5092,6 +8451,18 @@
 "db58316da11e",
 "{name}",
 "8369168e3f0e"
+],
+"With a zip and a zoom, Zip’s shiny fast boat goes ahead with a vroom.": [
+"bc432d181356"
+],
+"With each street it rolled down, it grew.": [
+"91e5ef698b6a"
+],
+"With just a wink, you’re small as he, with room inside his galley, so climb aboard, you tiny crew, and answer to his rally!": [
+"ef6316963817"
+],
+"With reeds to the left, and more reeds to the right, now which way is safe on a river at night?": [
+"40b4d1cce9a1"
 ],
 "Without her song, the coral gardens begin to turn gray and droopy, and the fish, the seahorse and the crab gather around, worried.": [
 "88db3869a8c8"
@@ -5126,6 +8497,9 @@
 "Without it, the forest can't glow.”": [
 "ce40d0460c11"
 ],
+"Without it, there’s no glowing in the night.”": [
+"d19933be5c4f"
+],
 "Without the stars, the moon can't find its way across the sky.”": [
 "8cd5e1e8c2f6"
 ],
@@ -5141,6 +8515,9 @@
 "Without warning, whoosh!": [
 "20e5693c8147"
 ],
+"Wobble to one side.": [
+"a6fb5e3035e0"
+],
 "Wobble, wobble!": [
 "eea2c92e9394"
 ],
@@ -5153,8 +8530,17 @@
 "Woof!": [
 "7ca33334c56c"
 ],
+"Would you like syrup?": [
+"2c12aa85a03b"
+],
 "Yay!": [
 "c00cb21ad58d"
+],
+"You are small, just about a ladybug tall.": [
+"11285e903838"
+],
+"You bite!": [
+"182bbf2b7774"
 ],
 "You have fun ideas,” says {name}.": [
 "7ed2c3098721",
@@ -5165,6 +8551,12 @@
 "7f01c83e59ec",
 "{name}",
 "590ffdb8fa18"
+],
+"You know the next part, for you saw it.": [
+"0536609f260f"
+],
+"You took the finest cheese we have!": [
+"c506d7eac009"
 ],
 "You're never really alone.”": [
 "22f1b0cbae58"
@@ -5178,6 +8570,9 @@
 "You're the most important guest!”": [
 "28495c789d1f"
 ],
+"Your friend went by here today.”": [
+"60a6e4633f00"
+],
 "Your ideas are different, and they make people happy,” says {name}.": [
 "3c77cdd919e3",
 "{name}",
@@ -5188,11 +8583,28 @@
 "{name}",
 "590ffdb8fa18"
 ],
+"Your yawn!": [
+"2b45565c7866"
+],
+"Yours truly, {name}.": [
+"d50d8b7da99d",
+"{name}",
+"f2a041d5c08f"
+],
+"You’re bigger.": [
+"0a200bd4c1de"
+],
+"You’ve been warned!”": [
+"2f8feeda5761"
+],
 "Yum!": [
 "9f4958115826"
 ],
 "Yummy lettuce grows.": [
 "356ae429f219"
+],
+"Zip could still win the race.": [
+"d5c2e6e4e045"
 ],
 "Zoom!": [
 "5718c1828e8e"
@@ -5200,10 +8612,43 @@
 "Zzzz.": [
 "760d7233f17e"
 ],
+"acorns.": [
+"37c48e730ee9"
+],
+"ah…": [
+"0d13d7759486"
+],
+"ah…”": [
+"eea056240c04"
+],
+"almost…": [
+"c56c694e5c58"
+],
+"and gallops along with a grumbly old tum.": [
+"8ef4fd8afd62"
+],
+"and giggles, and spins even faster.": [
+"c386c40743b3"
+],
+"and zoomed like a rocket.": [
+"b43f825703b7"
+],
+"and…": [
+"85e1b6312d2a"
+],
 "asks {name}.": [
 "a199cd961a6b",
 "{name}",
 "590ffdb8fa18"
+],
+"bob…": [
+"bf53d6ecdfab"
+],
+"call the smallest voices.": [
+"f4c759cc8161"
+],
+"call the turtles.": [
+"ec2f8dfa5ab8"
 ],
 "calls the lighthouse keeper from far below, waving his lantern in wide circles.": [
 "2b804606e2e1"
@@ -5217,14 +8662,67 @@
 "calls the lighthouse keeper.": [
 "87725f0afec0"
 ],
+"calls {name} softly.": [
+"53dc00618f0d",
+"{name}",
+"087110fda78e"
+],
+"calls {name}.": [
+"ec20655a8133",
+"{name}",
+"f2a041d5c08f"
+],
+"comes the wind down the village.": [
+"6d0e71b56c1a"
+],
+"counts {name}.": [
+"7ed13078c5e4",
+"{name}",
+"f2a041d5c08f"
+],
+"cried {name}.": [
+"a1e021032fde",
+"{name}",
+"f2a041d5c08f"
+],
+"cries the big-mustached guard.": [
+"70f63e0e8a18"
+],
+"cries the tiny queen.": [
+"b6131f11d009"
+],
+"declares Lumi.": [
+"00a00bff89c3"
+],
+"dum…?": [
+"a0278c7d8d84"
+],
+"goes the button marked POWER, MAX.": [
+"7d7c46fae8f4"
+],
+"goes the drum, and the dragon swoops by, gold in the lantern light’s glow!": [
+"f6791b8894e9"
+],
+"goes the star.": [
+"ff8076b727f5"
+],
+"groans Lumi.": [
+"3c99c5505813"
+],
 "he says.": [
 "d5ab1e92841f"
+],
+"hollers Dream.": [
+"2c9cfdaf81d1"
 ],
 "hoots Owl.": [
 "1502cf721a81"
 ],
 "it announces.": [
 "445d97df1927"
+],
+"it giggles.": [
+"93cf57b206f3"
 ],
 "it hoots.": [
 "26a499b1bb04"
@@ -5241,14 +8739,41 @@
 "it sighs, and munches the lettuce instead of the palace.": [
 "24454d4c627d"
 ],
+"nothing.": [
+"335c53c42da9"
+],
+"oh, quick!": [
+"78119581ae90"
+],
+"or “Are you okay down there?”": [
+"4a666ea9113d"
+],
+"plop.": [
+"585911ec682e"
+],
+"pop!": [
+"64e2730808f8"
+],
+"putt.": [
+"19dfe5471502"
+],
 "says Owl.": [
 "9764d6d4ca30"
 ],
 "says Pablo.": [
 "9598a85f6112"
 ],
+"says midnight.": [
+"26316d59bbac"
+],
 "says the giant.": [
 "4108254f21da"
+],
+"says the little star.": [
+"548294d77802"
+],
+"says the monster.": [
+"fc12fed10447"
 ],
 "says the snail happily, and munches that instead of the palace.": [
 "7d9c06511e8b"
@@ -5274,6 +8799,40 @@
 "{name}",
 "590ffdb8fa18"
 ],
+"shouts {name}.": [
+"6e36c8120bd0",
+"{name}",
+"f2a041d5c08f"
+],
+"sings {name}.": [
+"d65a3b0db0c1",
+"{name}",
+"f2a041d5c08f"
+],
+"someone said.": [
+"e08adc6ab3a3"
+],
+"spin…": [
+"e72db5e22b90"
+],
+"stop!": [
+"fe425f160c4f"
+],
+"stop.": [
+"ed3b96437191"
+],
+"the buckets cried.": [
+"1507f5654056"
+],
+"the captain cries, and gives his whiskers all a twirl.": [
+"8e7bb4f6d2a8"
+],
+"the dragons cry.": [
+"690682c53faa"
+],
+"the little sailors squeak, and try to run and hide.": [
+"cbde7db877c8"
+],
 "the owl hoots, and {name} giggles.": [
 "aa962ca4bc0d",
 "{name}",
@@ -5282,11 +8841,45 @@
 "the owl hoots.": [
 "51ac545b2b56"
 ],
+"the trunk gives a wobble.": [
+"2989d043165a"
+],
+"they proudly boast.": [
+"d842e8e447bd"
+],
+"they said.": [
+"2c5454232ad3"
+],
 "they squawk.": [
 "c2c7c5b74c60"
 ],
 "they squeak.": [
 "55db8418a91c"
+],
+"they whisper.": [
+"0695e5d00008"
+],
+"tick…": [
+"e46ce43ee94a"
+],
+"to…": [
+"22317ed37042"
+],
+"where?": [
+"fb6951b673bd"
+],
+"whispers Dream.": [
+"a726ecd0bb40"
+],
+"whispers {name}.": [
+"2d19fc61f35c",
+"{name}",
+"590ffdb8fa18"
+],
+"yawns {name}.": [
+"f2e7dd662b9d",
+"{name}",
+"f2a041d5c08f"
 ],
 "{name} and Coral swim through the seaweed forest, where glowing jellyfish light the way.": [
 "{name}",
@@ -5295,6 +8888,10 @@
 "{name} and Coral swim through the seaweed forest.": [
 "{name}",
 "a18e2bb75f63"
+],
+"{name} and Fuzzwick.": [
+"{name}",
+"70cb7660d7f2"
 ],
 "{name} and Lucky find shiny gold scales on the ground and follow them through the busy market.": [
 "{name}",
@@ -5344,6 +8941,10 @@
 "{name}",
 "2426b2c713e6"
 ],
+"{name} and Lucky pinch one each.": [
+"{name}",
+"17f14dd35ff5"
+],
 "{name} and Lucky the baby dragon make dumplings.": [
 "{name}",
 "5f2d14b03c21"
@@ -5380,6 +8981,10 @@
 "{name}",
 "67bb2a213e52"
 ],
+"{name} and Lumi have come to breakfast.": [
+"{name}",
+"d276401e3f03"
+],
 "{name} and Nani get ready for Diwali, the festival of lights.": [
 "{name}",
 "40b0c4c64751"
@@ -5412,6 +9017,14 @@
 "{name}",
 "8820bedb544c"
 ],
+"{name} and Teddy climb a staircase of pillows, one squishy step at a time.": [
+"{name}",
+"b45d99fb0f6f"
+],
+"{name} and Teddy hold on to the paper moth, which flutters softly upward.": [
+"{name}",
+"d381dd7f918d"
+],
 "{name} and the cloud fairy lie in the grass, pointing at cloud shapes.": [
 "{name}",
 "6b86e4c81c52"
@@ -5440,9 +9053,33 @@
 "{name}",
 "b6dca4b61484"
 ],
+"{name} brings a basket of strawberries, plump and shiny red.": [
+"{name}",
+"408cb5b54902"
+],
+"{name} brings a wobbly tower of whipped cream, taller than Lumi.": [
+"{name}",
+"1f1e166d548f"
+],
+"{name} carries a jar of fireflies that blink hello, hello, hello.": [
+"{name}",
+"6787510bea75"
+],
 "{name} carries the little star in cupped hands, warm as a cup of cocoa.": [
 "{name}",
 "a4db632e4e88"
+],
+"{name} carries the notes in a little glass jar.": [
+"{name}",
+"3d65111293ec"
+],
+"{name} carries the notes in cupped hands.": [
+"{name}",
+"1ecc96979098"
+],
+"{name} clicks on a flashlight, and a little circle of light leads the way.": [
+"{name}",
+"cb0c200e74d9"
 ],
 "{name} climbs into a little rowboat on the beach.": [
 "{name}",
@@ -5460,6 +9097,10 @@
 "{name}",
 "816c9bf77fd2"
 ],
+"{name} closes both eyes and makes a gentle wish for warm moon toes.": [
+"{name}",
+"e08a153ec9fb"
+],
 "{name} collects clouds in glass jars!": [
 "{name}",
 "921b300b1059"
@@ -5467,6 +9108,14 @@
 "{name} collects clouds in jars!": [
 "{name}",
 "503f739ad0de"
+],
+"{name} comes in pajamas, with a blanket.": [
+"{name}",
+"6d6e75005a77"
+],
+"{name} counts to three.": [
+"{name}",
+"4b229d2355c8"
 ],
 "{name} cups both hands around Deepa to keep the wind away.": [
 "{name}",
@@ -5544,6 +9193,10 @@
 "{name}",
 "0572016e629b"
 ],
+"{name} floats down in a bubble to hear.": [
+"{name}",
+"f82bcd4ba9cf"
+],
 "{name} floats home through the moonlit water, humming Coral's tune.": [
 "{name}",
 "4f7dfd930fe9"
@@ -5588,6 +9241,10 @@
 "{name}",
 "0dd6afc0edba"
 ],
+"{name} giggles till the swing wobbles.": [
+"{name}",
+"e47c7a1d086c"
+],
 "{name} giggles.": [
 "{name}",
 "175ac314da1b"
@@ -5607,6 +9264,10 @@
 "{name} gives a hug.": [
 "{name}",
 "3a1c530599a5"
+],
+"{name} gives each shell a gentle pat.": [
+"{name}",
+"2f00e5e46c40"
 ],
 "{name} gives him a pair of warm socks instead.": [
 "{name}",
@@ -5632,9 +9293,17 @@
 "{name}",
 "6b3ac6e6f668"
 ],
+"{name} gives the biggest yawn of all.": [
+"{name}",
+"310d8e42212d"
+],
 "{name} gives the dragon soft red earmuffs.": [
 "{name}",
 "92e2de6c0ffd"
+],
+"{name} gives the moonbeam a tiny tug, like ringing a very quiet bell.": [
+"{name}",
+"478cb9fc93e5"
 ],
 "{name} gives the storm cloud a big, soft hug.": [
 "{name}",
@@ -5664,6 +9333,10 @@
 "{name}",
 "36838df7d0a7"
 ],
+"{name} had found just the thing.": [
+"{name}",
+"f0060ae9958c"
+],
 "{name} has a most unusual hobby: collecting clouds in little glass jars!": [
 "{name}",
 "4e21b20b6d61"
@@ -5679,6 +9352,10 @@
 "{name} has clouds in jars!": [
 "{name}",
 "dbbcfbca6e18"
+],
+"{name} helps Nani make the rangoli.": [
+"{name}",
+"f30793c7417d"
 ],
 "{name} helps Pablo build a flamingo costume with a long neck and stilts for the Bird Beauty Contest.": [
 "{name}",
@@ -5708,6 +9385,18 @@
 "{name}",
 "bb2ac39b0421"
 ],
+"{name} holds on tight.": [
+"{name}",
+"391a0043c567"
+],
+"{name} holds the basket tight.": [
+"{name}",
+"c98aaccbd780"
+],
+"{name} hops into a frying pan and holds the handle like a steering wheel.": [
+"{name}",
+"bfa8312568e8"
+],
 "{name} hugs him and reaches the off button on his back.": [
 "{name}",
 "201578d2c91b"
@@ -5724,6 +9413,14 @@
 "{name}",
 "663aa3038d60"
 ],
+"{name} hums a soft little song, and the sleepy yawn begins to stir.": [
+"{name}",
+"325eead8b202"
+],
+"{name} hums along very softly as the Moonmoths begin.": [
+"{name}",
+"611d6cc92b7f"
+],
 "{name} is as tiny as a ladybug!": [
 "{name}",
 "d431923bdf7a"
@@ -5731,6 +9428,10 @@
 "{name} is brave.": [
 "{name}",
 "0572922e1c03"
+],
+"{name} is ready.": [
+"{name}",
+"8c9f453f000e"
 ],
 "{name} is shrinking!": [
 "{name}",
@@ -5760,9 +9461,17 @@
 "{name}",
 "cb1d6e5b9c01"
 ],
+"{name} knocks on the washing machine.": [
+"{name}",
+"02e1d3669d3e"
+],
 "{name} laughs so hard that the swing wobbles.": [
 "{name}",
 "ca9fafaee5b8"
+],
+"{name} lies back to listen, eyes half closed, ready for the lullaby.": [
+"{name}",
+"6d0deee108c2"
 ],
 "{name} lies in the grass with the cloud fairy, watching the clouds float by.": [
 "{name}",
@@ -5872,6 +9581,14 @@
 "{name}",
 "2744a0a5013e"
 ],
+"{name} paddles hard, but Dawdle just bobs and giggles along at the same slow speed.": [
+"{name}",
+"f30f7dcfb02f"
+],
+"{name} paddles.": [
+"{name}",
+"9e161ac2a11a"
+],
 "{name} pats Mabel’s big blue nose.": [
 "{name}",
 "ec89dabf2713"
@@ -5891,6 +9608,10 @@
 "{name} peeks in.": [
 "{name}",
 "ca70c23670f9"
+],
+"{name} peeks.": [
+"{name}",
+"b801b1c1db76"
 ],
 "{name} picks stars from a tree.": [
 "{name}",
@@ -5944,6 +9665,18 @@
 "{name}",
 "504df0108ece"
 ],
+"{name} pulls the rope.": [
+"{name}",
+"e0ca8feecce4"
+],
+"{name} puts a tiny party hat on Ellie’s head.": [
+"{name}",
+"3b0d38c5206a"
+],
+"{name} puts the paddle down and looks.": [
+"{name}",
+"6cc930a27ad8"
+],
 "{name} reaches in to get it.": [
 "{name}",
 "8b3ec5ec7edd"
@@ -5959,6 +9692,14 @@
 "{name} reaches up and plucks them gently, one by one, careful not to bump a single point.": [
 "{name}",
 "5b3905ecbceb"
+],
+"{name} read it out loud.": [
+"{name}",
+"3868e96fb754"
+],
+"{name} reads every word.": [
+"{name}",
+"1159041795ee"
 ],
 "{name} rows a boat up a path of moonbeams.": [
 "{name}",
@@ -5980,6 +9721,10 @@
 "{name}",
 "742e016b28ee"
 ],
+"{name} says what Coral cannot.": [
+"{name}",
+"296343e403fa"
+],
 "{name} says, “Let’s breathe slowly.": [
 "{name}",
 "6c3c766a60ce"
@@ -5999,6 +9744,14 @@
 "{name} sees a trail of silver sparkles.": [
 "{name}",
 "bb5cbc610f3e"
+],
+"{name} sees every one.": [
+"{name}",
+"db96815b9f8a"
+],
+"{name} sees it first.": [
+"{name}",
+"4599ddea0aee"
 ],
 "{name} sees the forest glow.": [
 "{name}",
@@ -6024,6 +9777,10 @@
 "{name}",
 "43dc027666c9"
 ],
+"{name} sings “Happy Birthday,” and Ellie trumpets along.": [
+"{name}",
+"c72866179dd0"
+],
 "{name} sits down, wraps the blanket around them both and points to the sky.": [
 "{name}",
 "a99aa0764827"
@@ -6031,6 +9788,10 @@
 "{name} sits down, wraps the blanket around them both and points toward the sky.": [
 "{name}",
 "0146f510001b"
+],
+"{name} sits on a big spatula like a sled.": [
+"{name}",
+"b1d0f1fae1e1"
 ],
 "{name} snuggles against Nani, watching the flames dance.": [
 "{name}",
@@ -6048,9 +9809,25 @@
 "{name}",
 "2afe2b976a55"
 ],
+"{name} spots it.": [
+"{name}",
+"541321d0b2d9"
+],
 "{name} squeezes him tight and reaches around to the red off button on his back.": [
 "{name}",
 "023e7ad715f2"
+],
+"{name} steers.": [
+"{name}",
+"13c4015cfab1"
+],
+"{name} stirred.": [
+"{name}",
+"a5fa3b05f402"
+],
+"{name} sweeps and sweeps.": [
+"{name}",
+"085d20f2353f"
 ],
 "{name} swims under the sea and meets Coral the mermaid.": [
 "{name}",
@@ -6063,6 +9840,10 @@
 "{name} swims under the sea in a magic bubble and meets Coral, a mermaid who loves to sing.": [
 "{name}",
 "514ccf865a4c"
+],
+"{name} swoops the colander down.": [
+"{name}",
+"16c3c8435b54"
 ],
 "{name} takes a breath and peeks around the edge.": [
 "{name}",
@@ -6087,6 +9868,10 @@
 "{name} taps the giant's nose.": [
 "{name}",
 "2259ebbdc9c6"
+],
+"{name} taps the jar, tap, tap, as gently as a raindrop.": [
+"{name}",
+"56db37695528"
 ],
 "{name} tells the teacher the true story and draws new homework: the happy dinosaur family.": [
 "{name}",
@@ -6128,6 +9913,10 @@
 "{name}",
 "f3da14746304"
 ],
+"{name} ties red bows with Jingle.": [
+"{name}",
+"c747e525a321"
+],
 "{name} tiptoes between them so carefully that not a single tree stirs, though one does mumble something about blueberry pancakes.": [
 "{name}",
 "1a6ef77f558e"
@@ -6135,6 +9924,14 @@
 "{name} tiptoes between them so softly that not a single tree stirs.": [
 "{name}",
 "fd5f64eb13e0"
+],
+"{name} tiptoes close.": [
+"{name}",
+"340a7b142385"
+],
+"{name} tiptoes closer, quiet as a sock on a soft carpet.": [
+"{name}",
+"90a59e35c5f9"
 ],
 "{name} tiptoes past so softly that not one tree stirs.": [
 "{name}",
@@ -6152,6 +9949,10 @@
 "{name}",
 "e131b30ee8dc"
 ],
+"{name} tries not to giggle.": [
+"{name}",
+"9e36fe8c5509"
+],
 "{name} tries very hard not to giggle.": [
 "{name}",
 "20025ea0db9d"
@@ -6164,13 +9965,33 @@
 "{name}",
 "73aaa430b61e"
 ],
+"{name} twirls the giant fork.": [
+"{name}",
+"c586e284dc92"
+],
+"{name} walked by the fence.": [
+"{name}",
+"bffa7e14d52f"
+],
+"{name} waves a giant fan.": [
+"{name}",
+"da43e3f5195d"
+],
 "{name} waves both arms, and Mabel waves a giant fin back.": [
 "{name}",
 "ce7cd57f2f0f"
 ],
+"{name} waves goodbye, very slowly, the turtle way.": [
+"{name}",
+"5b5c2c842c83"
+],
 "{name} waves goodnight, and the owls wave their soft wings back.": [
 "{name}",
 "e64f702cdbef"
+],
+"{name} waves.": [
+"{name}",
+"d430b70630db"
 ],
 "{name} whispers, “Goodnight, forest.”": [
 "{name}",
@@ -6204,6 +10025,10 @@
 "{name}",
 "b7c6fb8fbf3c"
 ],
+"{name} yawns with them.": [
+"{name}",
+"750e0bfb724a"
+],
 "{name} zips up a sunny yellow raincoat, ready for anything.": [
 "{name}",
 "2b74aa2c8fee"
@@ -6215,6 +10040,14 @@
 "{name}'s heart thumps.": [
 "{name}’s",
 "ef2dcd1c45cd"
+],
+"{name}, Lumi and Dream did it all.": [
+"{name}",
+"7a440389aac2"
+],
+"{name}, Lumi, Dream, Nova and Luna.": [
+"{name}",
+"6ddaf02bd0cc"
 ],
 "{name}’s button falls into a flowerpot.": [
 "{name}’s",
@@ -6252,14 +10085,49 @@
 "{name}’s",
 "8a057c5ff768"
 ],
+"{name}’s puppet does a wobbly twirl and takes a very grand bow.": [
+"{name}’s",
+"52b21d89dbc7"
+],
+"{name}’s puppet flops over like a noodle, and the cat pounces on it.": [
+"{name}’s",
+"a3a51154aa29"
+],
 "“A little octopus swallowed your singing pearl!”": [
 "c623f1fde568"
+],
+"“A thief!”": [
+"add7207bf86c"
+],
+"“Again!”": [
+"3e04b8762263"
+],
+"“Aha!": [
+"5a2160f28e8c"
+],
+"“Ahh,” sigh the turtles happily.": [
+"cb45d83c3ccf"
+],
+"“Ahhh,” sighs the moon.": [
+"7092004194ea"
+],
+"“All lost yawns go, by and by, to a place up in the sky.”": [
+"bd881948cb8f"
+],
+"“And I am so shy.”": [
+"595552a15926"
+],
+"“And that one is a sheep.”": [
+"d34d9fef71d7"
 ],
 "“And that one looks just like you!”": [
 "7d03be8a4d3d"
 ],
 "“And the whole town is waiting to welcome you.”": [
 "fe72c071f73f"
+],
+"“Are you okay down there?”": [
+"cc156a1aa9dd"
 ],
 "“At last, I’ll be truly fabulous!”": [
 "e1debf612c25"
@@ -6270,11 +10138,20 @@
 "“Beep boop!": [
 "6b91a2dff2b7"
 ],
+"“Beep gets it wrong.": [
+"a81e32f44c6f"
+],
 "“Beep, can I have a hug?”": [
 "df9c228b18ba"
 ],
+"“Beep, could I please have a great big hug?”": [
+"fbd0d84a7539"
+],
 "“Beep, may I have a hug?”": [
 "a3dfb5dbf564"
+],
+"“Beep.": [
+"4ab0e717f90e"
 ],
 "“Black and white, black and white, every single day.": [
 "43876fd94a94"
@@ -6282,8 +10159,14 @@
 "“Black and white, black and white.": [
 "09f68240870b"
 ],
+"“Breathe in, as slow as honey flows.": [
+"234b62b13222"
+],
 "“Bye, tiny friends!”": [
 "00cfe2e4f803"
+],
+"“Catch it!”": [
+"ff1f9b5370ae"
 ],
 "“Clean the kitchen,” says {name}.": [
 "184252f820cf",
@@ -6311,11 +10194,17 @@
 "“Clouds are meant to float, not sit on a shelf.”": [
 "7167e2abbb2a"
 ],
+"“Come back!”": [
+"38ee0f1166bd"
+],
 "“Come to our party!”": [
 "5e0368a6da97"
 ],
 "“Come to the Ocean Festival with us!”": [
 "395cabab65ff"
+],
+"“Come to the party!": [
+"346d026df274"
 ],
 "“Come to the party!”": [
 "66f46389d74e"
@@ -6362,6 +10251,14 @@
 "“Don't worry.": [
 "b013a4a4aebb"
 ],
+"“Don’t fret,” it said.": [
+"92d4adec2a49"
+],
+"“Don’t worry, we’re here to help,” says {name}.": [
+"595f611224ef",
+"{name}",
+"590ffdb8fa18"
+],
 "“Every diya has a spark inside,” she murmurs.": [
 "2ba047b06983"
 ],
@@ -6374,17 +10271,57 @@
 "“Every lamp has a spark inside,” she says.": [
 "c90ec74c9a3b"
 ],
+"“Every spell’s undone by rhyme.": [
+"c86fe3b05547"
+],
+"“Everyone carries a spark, dear.": [
+"9f9d3bb7a1e2"
+],
 "“Excuse me, Mr.": [
 "bd46a7559e56"
+],
+"“Excuse me, please, sir.": [
+"0a5c20379917"
 ],
 "“Excuse me.": [
 "7203ad7b747b"
 ],
+"“Excuse us.": [
+"c861a9c7ca92"
+],
+"“Extra Lively,” it said.": [
+"cf76c3585fb8"
+],
+"“Five!”": [
+"5219a86e9f4a"
+],
+"“Float, little planet, be gentle, be slow.”": [
+"64d5c921b307"
+],
+"“Follow me, {name}.”": [
+"282ee613ba5a",
+"{name}",
+"12b78838363e"
+],
 "“For good fortune!": [
 "7d456436fc99"
 ],
+"“Four!”": [
+"b8371c60b9c5"
+],
+"“Go and fly!”": [
+"545675a289f6"
+],
+"“Go, Pablo!”": [
+"1d094fbe3808"
+],
 "“Golden scales!”": [
 "77d99bc89842"
+],
+"“Goodbye, {name}!”": [
+"a474bf45a2be",
+"{name}",
+"7ab90c20ad68"
 ],
 "“Goodness me!": [
 "a930a3172268"
@@ -6407,6 +10344,11 @@
 "{name}",
 "d2b80dbc403d"
 ],
+"“Goodnight, {name},” whispers Dragon.": [
+"41a15ec2ca6f",
+"{name}",
+"ecc2afa0580d"
+],
 "“Goodnight, {name}.": [
 "b60588cf772b",
 "{name}",
@@ -6420,20 +10362,69 @@
 "“Goodnight.”": [
 "aa5f2e5b19ab"
 ],
+"“Happy birthday, Ellie!”": [
+"f42c918d4066"
+],
+"“Hee-hee, it tickles!”": [
+"0d8dd3ce6b00"
+],
+"“Hello, Beep!”": [
+"8ba87276cd75"
+],
 "“Hello, Mabel,” {name} whispers, and Mabel whispers back, “Hello…": [
 "2f13560efb4f",
 "{name}",
 "05c30d11df81"
+],
+"“Hello, little planet,” says {name} softly.": [
+"38c4d7c4bff9",
+"{name}",
+"087110fda78e"
 ],
 "“Hello, {name}!": [
 "5977189fc131",
 "{name}",
 "642332982b16"
 ],
+"“Hello, {name}!”": [
+"e8a7612823eb",
+"{name}",
+"7ab90c20ad68"
+],
 "“Hello, {name}.": [
 "5977189fc131",
 "{name}",
 "590ffdb8fa18"
+],
+"“Hello?": [
+"fd89bdd69ebb"
+],
+"“Help us, {name}!”": [
+"b6e51d4c15a0",
+"{name}",
+"7ab90c20ad68"
+],
+"“Help!": [
+"da50a1c1bd4d"
+],
+"“Here is your button, bright as a gem.”": [
+"96aeed43de32"
+],
+"“Hmm,” says {name}.": [
+"7e475750d428",
+"{name}",
+"f2a041d5c08f"
+],
+"“Hmmm, hmmm,” she sings, and then…": [
+"d7e046065e09"
+],
+"“Hmmm, hmmm,” sings Mabel to {name}.": [
+"dcdde2997840",
+"{name}",
+"f2a041d5c08f"
+],
+"“Hold on, little star, we’re coming!”": [
+"703232da4129"
 ],
 "“Hold your breath!”": [
 "a435cbec4b46"
@@ -6442,6 +10433,9 @@
 "09a73184d3a4",
 "{name}",
 "2b35b4385613"
+],
+"“Hop in my basket.": [
+"acc885afe30e"
 ],
 "“Hop in!": [
 "7f4a7174072b"
@@ -6459,6 +10453,12 @@
 "{name}",
 "3d470b5dee09"
 ],
+"“How do I smell?”": [
+"a099eadad28a"
+],
+"“Hush!": [
+"c5cb1b8c0709"
+],
 "“I borrowed it because I needed a nightlight.”": [
 "af8e1a48e26c"
 ],
@@ -6467,6 +10467,9 @@
 ],
 "“I don't like jars!”": [
 "f460d68e9e26"
+],
+"“I don’t need to keep them.": [
+"f55670577364"
 ],
 "“I don’t want to be a flamingo anymore,” he says.": [
 "c2139fd1bf3f"
@@ -6482,6 +10485,9 @@
 ],
 "“I get everything wrong.”": [
 "20a715f8b35d"
+],
+"“I hear something funny.": [
+"ecec958d2cde"
 ],
 "“I just wanted to be free.”": [
 "52f24b5c6469"
@@ -6502,6 +10508,9 @@
 ],
 "“I only borrowed it.": [
 "cbef8cf61130"
+],
+"“I played comet tag.": [
+"e156ee8571c0"
 ],
 "“I saw your golden friend go that way.”": [
 "61251c912e20"
@@ -6545,8 +10554,14 @@
 "“I thought it was candy,” he says.": [
 "a7b4b99b9299"
 ],
+"“I thought it was candy,” the octopus cried.": [
+"fa646efd1984"
+],
 "“I thought the pearl was candy,” says Octopus.": [
 "8fe27c86a86b"
+],
+"“I tiptoed on the rooftops, so.": [
+"d340a2041a39"
 ],
 "“I took it to be my nightlight,” Dragon says.": [
 "09a97a895f64"
@@ -6568,6 +10583,9 @@
 ],
 "“I was squished in that jar,” it sniffles.": [
 "a056e6c15e26"
+],
+"“I wondered,” the owl says, “why eggs are so hot.”": [
+"cab7ad5e71ad"
 ],
 "“I'll help you collect them!”": [
 "fe245a21e3c2"
@@ -6689,6 +10707,21 @@
 "“Is that your mama?”": [
 "6f88ee7c3485"
 ],
+"“Is this the plain sugar?": [
+"ea030bff534b"
+],
+"“It didn’t want them to be sad,” whispers Jingle.": [
+"4edd3603a0ae"
+],
+"“It fits me to the tip.”": [
+"f9281aa466bb"
+],
+"“It follows me also.": [
+"67093729dbef"
+],
+"“It follows me,” Tansy said.": [
+"df30c17822a2"
+],
 "“It holds all of the forest's magic.": [
 "97c41b898772"
 ],
@@ -6698,6 +10731,9 @@
 "“It holds the forest's magic.": [
 "607b065343b8"
 ],
+"“It sat up in its nest, so round, so bright.": [
+"300a6b4a3710"
+],
 "“It turns out the most fabulous thing I can be is me!”": [
 "a19e271e7587"
 ],
@@ -6706,6 +10742,69 @@
 ],
 "“It's okay.": [
 "4014ec006685"
+],
+"“It’s looking for something,” said {name}.": [
+"1353273e2d86",
+"{name}",
+"f2a041d5c08f"
+],
+"“It’s nearly too pretty to eat!”": [
+"aa7121737be1"
+],
+"“It’s so far away, it can see the world through: each fox and each kid, and the whole meadow, too.": [
+"8407dbc4bee9"
+],
+"“I’d rather go slowly.": [
+"5586c720fddf"
+],
+"“I’ll help you,” says {name}.": [
+"42d28a1d7701",
+"{name}",
+"f2a041d5c08f"
+],
+"“I’ll stay with you, here at your side.”": [
+"1b1cdbe7949f"
+],
+"“I’m coming, Mabel!”": [
+"a26adeaca12b"
+],
+"“I’m dizzy.": [
+"b463496dc0ae"
+],
+"“I’m hatching an egg!”": [
+"9b1ad26d1c65"
+],
+"“I’m keeping it!”": [
+"dd39ed3a96a2"
+],
+"“I’m only one.": [
+"70659365d650"
+],
+"“I’m sorry!": [
+"728c18862579"
+],
+"“I’m sorry,” says Ellie.": [
+"893445eb64a4"
+],
+"“I’m sorry,” says {name}.": [
+"00c7a6d4197c",
+"{name}",
+"f2a041d5c08f"
+],
+"“I’m sorry.": [
+"e2086942682c"
+],
+"“I’m tired,” it whispers.": [
+"9d63073c05f8"
+],
+"“I’ve been a flamingo.": [
+"de8b3385770f"
+],
+"“Just wiggle.": [
+"293126a76e52"
+],
+"“Knock, knock,” says Potato.": [
+"29ebdf8862d1"
 ],
 "“Let's follow it and find the crystal!”": [
 "3657d4f7fcb3"
@@ -6727,6 +10826,14 @@
 "“Let’s breathe slowly together.": [
 "8d5c4d256b2c"
 ],
+"“Let’s follow them,” says {name}.": [
+"76ab163156be",
+"{name}",
+"f2a041d5c08f"
+],
+"“Let’s put on a show!”": [
+"6591f471da50"
+],
 "“Let’s try something quiet,” {name} says.": [
 "0131484f7f3a",
 "{name}",
@@ -6736,6 +10843,18 @@
 "0131484f7f3a",
 "{name}",
 "ef5f35da1976"
+],
+"“Like a smoothie,” they say.": [
+"18bdf72720e1"
+],
+"“Look at me, please!”": [
+"9831221f8ead"
+],
+"“Look in my crystal.": [
+"ebc253949df7"
+],
+"“Look out the window.": [
+"94e568135d37"
 ],
 "“Look up.": [
 "e231cd226a87"
@@ -6782,8 +10901,17 @@
 "“My lantern broke,” says the Star Keeper.": [
 "8b5cf7318827"
 ],
+"“My lantern is broken.": [
+"1a4e9e4919fc"
+],
 "“My lantern shattered,” he sighs, “and every star spilled out.": [
 "78dc87652dd7"
+],
+"“My little ones,” the rat says low, “had nothing for their tea.": [
+"cff9df3a5464"
+],
+"“My slippers fell!": [
+"629d5d2645b0"
 ],
 "“My toes were cold, but you asked so kindly!”": [
 "39a69036e51b"
@@ -6797,8 +10925,14 @@
 "“My toes were terribly cold, but you asked so politely!”": [
 "f650aeb36f75"
 ],
+"“No looking!”": [
+"3bb553606530"
+],
 "“No!": [
 "0c17e647bf93"
+],
+"“Nobody’s angry.": [
+"311466fd7df6"
 ],
 "“None of us can do that,” one admits.": [
 "3da0b620a27f"
@@ -6806,8 +10940,16 @@
 "“None of us could ever do that,” one admits.": [
 "4e8013e47b52"
 ],
+"“Not mine,” says {name}.": [
+"5be55bfa4d8c",
+"{name}",
+"f2a041d5c08f"
+],
 "“Now I’ll be fabulous!”": [
 "16743b570992"
+],
+"“Now I’ll be fabulous, best of them all!”": [
+"2e4ac1aa7a29"
 ],
 "“Now I’ll finally be fabulous!”": [
 "6713be75e662"
@@ -6820,6 +10962,11 @@
 ],
 "“Oh my!": [
 "6c8997090f17"
+],
+"“Oh no, Moon,” says {name}.": [
+"9cc7325b41db",
+"{name}",
+"f2a041d5c08f"
 ],
 "“Oh no, what a disaster!”": [
 "138d4b05645c"
@@ -6839,6 +10986,39 @@
 "2f90258f89fa",
 "{name}",
 "c45b863944ae"
+],
+"“Oh!”": [
+"43bcc20c43ee"
+],
+"“Oh, but we went so fast!”": [
+"a37323c9fbe6"
+],
+"“Oh, look!”": [
+"1e17d4ac6b05"
+],
+"“Oh, oops!”": [
+"5297c856db35"
+],
+"“Oh, they’re lovely!": [
+"f6031ccaf9c8"
+],
+"“Oh, this will do.”": [
+"d17363d638f9"
+],
+"“Oh,” says Teddy, “now I see.": [
+"d7f9cd1f87dd"
+],
+"“Oh.": [
+"8192d6c70e78"
+],
+"“One little pancake.": [
+"3c28d19ac548"
+],
+"“One will be great.”": [
+"f70f88fbb610"
+],
+"“One!”": [
+"0b5325430a95"
 ],
 "“Only the Golden Dewdrop can save our home.”": [
 "67ad5e1db184"
@@ -6861,8 +11041,14 @@
 "“Oranges stand for good fortune and happiness!": [
 "f1252d474707"
 ],
+"“Out with the old year!": [
+"bb9158438b53"
+],
 "“Penguins are boring,” he sighs.": [
 "c4de125d132e"
+],
+"“Penguins are boring.": [
+"b757ed872839"
 ],
 "“Penguins are so boring,” Pablo sighs, gazing at a poster of a flamingo.": [
 "c51d48fef9fb"
@@ -6887,6 +11073,9 @@
 "{name}",
 "590ffdb8fa18"
 ],
+"“Please clean the kitchen.”": [
+"2db74bb381aa"
+],
 "“Please don't be cross,” Dragon squeaks, eyes wide and shiny with tears.": [
 "1be1651bc27e"
 ],
@@ -6901,6 +11090,9 @@
 ],
 "“Please don't be mad,” says Dragon.": [
 "f2f13270de15"
+],
+"“Please don’t be mad.": [
+"e69b38b0041d"
 ],
 "“Please help us,” cries the tiny flower queen.": [
 "d9d4f583b301"
@@ -6919,6 +11111,9 @@
 ],
 "“Please make breakfast.”": [
 "7f37296d3354"
+],
+"“Please make some breakfast.”": [
+"0b4bb3fde744"
 ],
 "“Please may I have the star?”": [
 "ae3548e5009d"
@@ -6941,8 +11136,39 @@
 "“Please take out the trash.”": [
 "31b4bc91aa71"
 ],
+"“Please take the trash out.”": [
+"a41dea0765a3"
+],
+"“Please?”": [
+"cfa15cd9ffce"
+],
+"“Row, row!”": [
+"67232a3ed107"
+],
+"“Shall I try?”": [
+"ec5091113ce8"
+],
+"“Sharing,” says {name}.": [
+"abb7cff5932d",
+"{name}",
+"f2a041d5c08f"
+],
+"“Shhh,” says the old owl to {name}.": [
+"5f79621bafd9",
+"{name}",
+"f2a041d5c08f"
+],
+"“Shhh.": [
+"36dc22214054"
+],
 "“So cool!”": [
 "3b799317d7e1"
+],
+"“So sorry!”": [
+"4beb8116ad8b"
+],
+"“Socks come in twos,” says he, sniffing a sniff.": [
+"34d3e9a60071"
 ],
 "“Someone carried the crystal this way,” {name} reasons, kneeling for a closer look.": [
 "75f948077f60",
@@ -6980,6 +11206,12 @@
 "“Sometimes it simply needs a little help and a little love to find it.”": [
 "921b64bc4667"
 ],
+"“Stop that cake!”": [
+"ef0c0c458bae"
+],
+"“Stop!”": [
+"6d5965dab920"
+],
 "“Take out the trash.”": [
 "72c1a41575a1"
 ],
@@ -7000,6 +11232,17 @@
 "{name}",
 "d2b80dbc403d"
 ],
+"“Thank you, {name}.": [
+"79ccdd9d4d3d",
+"{name}",
+"f2a041d5c08f"
+],
+"“That cloud’s a bunny,” someone said.": [
+"920784f2bb0a"
+],
+"“That jar was small.": [
+"b02a44166ce8"
+],
 "“That one looks like a bunny!": [
 "2b1895bf37f3"
 ],
@@ -7016,8 +11259,25 @@
 "{name}",
 "478760603ede"
 ],
+"“That way,” he said.": [
+"598dd0525695"
+],
 "“That's so cool!”": [
 "118e70189e70"
+],
+"“That’s a star that you’ve got.”": [
+"4f9ffffd19f0"
+],
+"“That’s the idea.”": [
+"675b0db5f44c"
+],
+"“That’s what moons do,” said {name}.": [
+"d62152a4b6b1",
+"{name}",
+"f2a041d5c08f"
+],
+"“The Crystal of the Moon is gone!”": [
+"a34a3ff5d1f5"
 ],
 "“The Moon Crystal has vanished!”": [
 "0faaa810d141"
@@ -7033,6 +11293,18 @@
 ],
 "“The Moon Crystal is missing!”": [
 "c32400ce035d"
+],
+"“The basil!": [
+"ee17807e1463"
+],
+"“The biggest sneeze ever is coming!”": [
+"138169b82164"
+],
+"“The coziest of beds,” he yawns.": [
+"adf800480017"
+],
+"“The dark is scary.”": [
+"cf1bd2d8357f"
 ],
 "“The dewdrop is on the tallest sunflower,” says Sir Dot.": [
 "c3a313e7dd14"
@@ -7061,14 +11333,45 @@
 "“The moon is a giant nightlight, and every star is a friend keeping watch.": [
 "bfc45955d896"
 ],
+"“The top one!": [
+"4ea78b6d0ea6"
+],
 "“The whole town is waiting to welcome you.”": [
 "693e5d7ab64f"
+],
+"“The wind blew all five notes away!": [
+"b92e8ceb0450"
 ],
 "“Then come to the Ocean Festival with us!”": [
 "37ff61dfaa1a"
 ],
+"“There goes the moon,” says {name}.": [
+"42dd0fb937ad",
+"{name}",
+"f2a041d5c08f"
+],
+"“There!”": [
+"ad3906064c73"
+],
+"“There’s racing to do!”": [
+"d0a427fac1e2"
+],
+"“There’s something that’s tickling it.": [
+"28bfaf2d92e5"
+],
 "“These will help.": [
 "0b1cfb2722e6"
+],
+"“They love you,” says {name}.": [
+"72928c1ff35c",
+"{name}",
+"f2a041d5c08f"
+],
+"“They zoomed right on by me.": [
+"272491c8e648"
+],
+"“They’re Easter eggs.": [
+"c283f0af57f7"
 ],
 "“This is all my fault.”": [
 "8cd2d0621657"
@@ -7076,8 +11379,33 @@
 "“This is entirely my fault.”": [
 "11e6dd39bf7d"
 ],
+"“This is my fault,” says {name}.": [
+"7ef9506ce1ac",
+"{name}",
+"f2a041d5c08f"
+],
 "“This is my fault.”": [
 "a01a959ffdf4"
+],
+"“This way!”": [
+"ca3e79469deb"
+],
+"“This way,” says {name}.": [
+"cede394d834f",
+"{name}",
+"f2a041d5c08f"
+],
+"“Three!”": [
+"c5f7bf25e7bb"
+],
+"“To ship, my mice!": [
+"55e27d84bce0"
+],
+"“Trick or treat!”": [
+"6c2b2a5eedb0"
+],
+"“Two!”": [
+"40ba108554cf"
 ],
 "“Um, please make breakfast,” says {name}.": [
 "6d709bab7758",
@@ -7088,6 +11416,12 @@
 "6e01fe24bf9b",
 "{name}",
 "fd6ace415a1e"
+],
+"“We can’t push it back, and we can’t tie it tight.": [
+"ac6fbe6c6e97"
+],
+"“We know!”": [
+"d6dc713e9bea"
 ],
 "“We must find the Golden Dewdrop before sunrise!”": [
 "ec2a1495a569"
@@ -7103,6 +11437,14 @@
 ],
 "“We need the Golden Dewdrop!”": [
 "d8e98f3e9239"
+],
+"“We saw flowers glowing, saw turtles, saw things that danced in the dark upon shimmery wings.”": [
+"952305228af9"
+],
+"“We saw it all,” says {name}.": [
+"eaf0a451a9e4",
+"{name}",
+"f2a041d5c08f"
 ],
 "“We sweep away the old year to make room for good luck in the new one,” she explains, handing them each a tangerine.": [
 "543a9e50cdcd"
@@ -7124,8 +11466,75 @@
 "{name}",
 "590ffdb8fa18"
 ],
+"“Welcome aboard, {name}!”": [
+"1ab64a2b0b5b",
+"{name}",
+"7ab90c20ad68"
+],
+"“Well, my toes were like ice.": [
+"41f6e4e6a2b7"
+],
+"“Well,” says Dream, “now I know.": [
+"b8480b08cd5a"
+],
+"“We’ll beat one and all!”": [
+"f303c7e74157"
+],
 "“We’ll breathe slowly together.": [
 "d9ecc5e77d08"
+],
+"“We’ll find a way,” says {name}.": [
+"d42b25b7632a",
+"{name}",
+"f2a041d5c08f"
+],
+"“We’ll find them,” says {name}.": [
+"1ef93bc84480",
+"{name}",
+"f2a041d5c08f"
+],
+"“We’ll find your voice,” says {name}.": [
+"a2d972d102c3",
+"{name}",
+"f2a041d5c08f"
+],
+"“We’ll fix it, {name}.": [
+"f9396aa2d37a",
+"{name}",
+"f2a041d5c08f"
+],
+"“We’ll win!”": [
+"91adbd9526da"
+],
+"“We’re lunch!”": [
+"591716f9af1a"
+],
+"“We’re sitting here until they hatch!”": [
+"0726c2a01fa6"
+],
+"“We’ve seen every reed here.": [
+"4ab6c7c73bbf"
+],
+"“We’ve sweets enough.": [
+"0e61be6e89fd"
+],
+"“What did I do?”": [
+"b17919b4d94e"
+],
+"“What is it, Cake?”": [
+"26a25642a5e3"
+],
+"“What’s all of the hurry?": [
+"6e5ff5003247"
+],
+"“Where are you?”": [
+"349a5d131fec"
+],
+"“Which tag?”": [
+"8f3f6e022ad4"
+],
+"“Which way is home?": [
+"1b0b050f08af"
 ],
 "“Which way is home?”": [
 "b6e4b2c5cd45"
@@ -7135,6 +11544,9 @@
 ],
 "“Without it, the forest can't glow.”": [
 "a7fbf2a42d2b"
+],
+"“Without its light,” old Santa sighs, “I’ll lose my way in all these skies.”": [
+"43ef62325f46"
 ],
 "“Without the stars, the moon can't find its way across the night.”": [
 "4901f9c26ffa"
@@ -7153,6 +11565,9 @@
 "{name}",
 "590ffdb8fa18"
 ],
+"“You sneaky snatcher, you!": [
+"1094e2e898f3"
+],
 "“Your family is looking for you!”": [
 "cb16dc793ec0"
 ],
@@ -7169,6 +11584,24 @@
 "{name}",
 "590ffdb8fa18"
 ],
+"“Your name is Noodle,” says {name}.": [
+"1692b205eae6",
+"{name}",
+"590ffdb8fa18"
+],
+"“Your name is Wiggles,” says {name}.": [
+"52ab46cf662a",
+"{name}",
+"590ffdb8fa18"
+],
+"“You’d like to borrow it from me?": [
+"9bd77c86b747"
+],
+"“You’re not alone,” says {name}.": [
+"096bd1309587",
+"{name}",
+"f2a041d5c08f"
+],
 "“You’re not bad, Beep.": [
 "36becc5d89a3"
 ],
@@ -7178,8 +11611,17 @@
 "“You’re not defective, Beep.": [
 "a55d4dabe7c5"
 ],
+"“You’ve found me.": [
+"7e3f22ca2f61"
+],
 "“Yum!”": [
 "988a66dfea5c"
+],
+"“Yum,” says the snail.": [
+"6d143dae32fc"
+],
+"“Zzzz, zzzz,” they rumble, and they droop some more.": [
+"103e2e4d76e9"
 ],
 "“Zzzzz,” they rumble, and their branches droop.": [
 "d8a0f9af9ec5"
@@ -7192,6 +11634,16 @@
 ],
 "“Zzzzz,” they rumble.": [
 "76017d632314"
+],
+"“{name}!”": [
+"e2baf0fe3a7c",
+"{name}",
+"7ab90c20ad68"
+],
+"“{name}, come quick!”": [
+"e2baf0fe3a7c",
+"{name}",
+"a887b8c581ac"
 ]
 },
 "names": [

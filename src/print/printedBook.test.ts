@@ -6,6 +6,7 @@ import { answerLabels, grownUpsNote } from '@/stories/starter/reading';
 import { defaultPrintOptions, printDocument, printedPages, toSheets } from './printedBook';
 
 jest.mock('@/stories/library');
+jest.mock('@/stories/poems');
 jest.mock('@/reader/moving');
 
 let clouds: Book;

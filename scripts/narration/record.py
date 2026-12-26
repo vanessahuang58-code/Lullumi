@@ -4,6 +4,7 @@ Day voice: af_heart. Night voice: 60/40 af_nicole + af_heart, slower and softer
 (the three night steps are made at playback: a touch slower and quieter each step).
 
 Usage: python3 record.py <books.json> <names.json> <out dir> [day|night ...]
+Then run poems.py: this starts the manifest over with only the books it is given.
 Model files kokoro.onnx + voices.bin come from the kokoro-onnx GitHub release
 model-files-v1.0 (set KOKORO_DIR, default /tmp/voicetest).
 
@@ -46,7 +47,7 @@ NAMES_PER_FILE = 50
 
 
 def split(text):
-    return [s for s in (p.strip() for p in SPLIT.split(text)) if s]
+    return [s for s in SPLIT.split(' '.join(text.split())) if s]
 
 
 def pieces(sentence):
@@ -127,6 +128,33 @@ def piece_audio(text, voice, ends_sentence):
     return np.concatenate(out) if out else sil(0.05)
 
 
+def plan(sentences, mark=''):
+    """Each sentence's clip ids and name slots, and what each clip says: (text, ends the sentence)."""
+    ids, clips = {}, {}
+    for sentence in sentences:
+        parts = pieces(sentence)
+        ids[sentence] = []
+        for i, part in enumerate(parts):
+            if part.startswith(NAME):
+                ids[sentence].append(part)
+                continue
+            end = i == len(parts) - 1
+            cid = clip_id(part + ('|end' if end else '') + mark)
+            clips[cid] = (part, end)
+            ids[sentence].append(cid)
+    return ids, clips
+
+
+def record(clips, voice, out, say=piece_audio):
+    """Records the clips that don't exist yet."""
+    for done, (cid, (text, end)) in enumerate(clips.items(), 1):
+        path = f'{out}/{voice}/{cid}.mp3'
+        if not os.path.exists(path):
+            write_mp3(level(say(text, voice, end), VOICES[voice]['rms_db']), path)
+        if done % 100 == 0:
+            print(voice, done, '/', len(clips), flush=True)
+
+
 def level(a, rms_db):
     voiced = a[np.abs(a) > 1e-4]
     rms = np.sqrt(np.mean(voiced ** 2)) if voiced.size else 1.0
@@ -203,30 +231,12 @@ def main():
     out = sys.argv[3]
     voices = sys.argv[4:] or ['day', 'night']
     sentences = gather(books)
-    manifest = {'sentences': {}, 'names': names, 'namesPerFile': NAMES_PER_FILE}
-    jobs = {}
-    for s in sentences:
-        ps = pieces(s)
-        ids = []
-        for i, p in enumerate(ps):
-            if p.startswith(NAME):
-                ids.append(p)
-            else:
-                cid = clip_id(p + ('|end' if i == len(ps) - 1 else ''))
-                jobs[cid] = (p, i == len(ps) - 1)
-                ids.append(cid)
-        manifest['sentences'][s] = ids
+    ids, clips = plan(sentences)
+    manifest = {'sentences': ids, 'names': names, 'namesPerFile': NAMES_PER_FILE}
     json.dump(manifest, open(f'{out}/manifest.json', 'w'), ensure_ascii=False, indent=0)
-    print(len(sentences), 'sentences', len(jobs), 'clips', flush=True)
+    print(len(sentences), 'sentences', len(clips), 'clips', flush=True)
     for voice in voices:
-        done = 0
-        for cid, (text, end) in jobs.items():
-            path = f'{out}/{voice}/{cid}.mp3'
-            if not os.path.exists(path):
-                write_mp3(level(piece_audio(text, voice, end), VOICES[voice]['rms_db']), path)
-            done += 1
-            if done % 100 == 0:
-                print(voice, done, '/', len(jobs), flush=True)
+        record(clips, voice, out)
         record_names(names, voice, f'{out}/{voice}/names')
         print(voice, 'done', flush=True)
 

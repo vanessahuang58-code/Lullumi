@@ -14,6 +14,7 @@ import { pageSide, scenes, starringPages } from './starring';
 import { stickerParts } from './stickers';
 
 jest.mock('@/stories/library');
+jest.mock('@/stories/poems');
 jest.mock('./moving');
 jest.mock('@/stories/choiceArt');
 const { mockLoad } = jest.requireMock<{ mockLoad: { fails: number } }>('@/stories/library');

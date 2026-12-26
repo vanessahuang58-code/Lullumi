@@ -24,6 +24,13 @@ describe('sentences', () => {
       'Oh?',
     ]);
   });
+
+  it('reads on over the line breaks of a poem', () => {
+    expect(sentences('Above the town\na whale swims by.\n\nHic!')).toEqual([
+      'Above the town a whale swims by.',
+      'Hic!',
+    ]);
+  });
 });
 
 /** The recordings in order: each one's file, and which one of a file of names. */

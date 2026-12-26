@@ -30,6 +30,10 @@ export function pageWaits(often: ReadAloudOften, page: number): boolean {
 export const readAloudWhat = ['word', 'page'] as const;
 export type ReadAloudWhat = (typeof readAloudWhat)[number];
 
+/** How a book that has a poem version is told: in its usual words, or in rhyme. */
+export const tellings = ['story', 'poem'] as const;
+export type Telling = (typeof tellings)[number];
+
 /** Who the hero is, how the words read, and the grown-up's reading help: set once, used by every book. */
 export class ReaderSettings extends Entity {
   readonly id = 'reader';
@@ -39,6 +43,8 @@ export class ReaderSettings extends Entity {
   readonly grade: SchoolGrade = defaultGrade;
   /** Easier or harder words than the child's grade, or just right. */
   readonly words: WordStretch = 'right';
+  /** Kept from book to book; a book with no poem version is always told as a story. */
+  readonly telling: Telling = 'story';
   /** A tap on a word says it, sounds it out and tells what it means. */
   readonly wordHelp: boolean = true;
   /** A soft dotted line under words that may be new. */
@@ -69,6 +75,7 @@ export class ReaderSettings extends Entity {
         typeof input.name === 'string' ? removeBlocked(input.name, { name: true }).text.trim() : '',
       ...(grade && { grade }),
       ...(keepWords && { words }),
+      ...(tellings.includes(input.telling!) && { telling: input.telling }),
       ...(typeof input.wordHelp === 'boolean' && { wordHelp: input.wordHelp }),
       ...(typeof input.markNewWords === 'boolean' && { markNewWords: input.markNewWords }),
       ...(readAloudOften.includes(input.readAloud!) && { readAloud: input.readAloud }),
@@ -102,6 +109,7 @@ export type ReaderSettingsValues = Pick<
   | 'name'
   | 'grade'
   | 'words'
+  | 'telling'
   | 'wordHelp'
   | 'markNewWords'
   | 'readAloud'

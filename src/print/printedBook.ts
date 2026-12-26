@@ -201,7 +201,7 @@ body { font-family: ${sans}; }
 .coloring .picture { border-radius: 0; }
 .frame { border: 3px dashed ${paper.frame}; border-radius: 0.2in; display: flex;
   align-items: center; justify-content: center; color: ${paper.softInk}; font-size: 14pt; }
-.words { font-size: ${size.textSize}; line-height: 1.45; margin: 0; }
+.words { font-size: ${size.textSize}; line-height: 1.45; margin: 0; white-space: pre-line; }
 h1, h2 { font-family: ${display}; margin: 0; }
 h1 { font-size: ${size.title}; }
 h2 { font-size: ${size.heading}; }

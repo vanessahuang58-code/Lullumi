@@ -6,14 +6,16 @@ export interface Token {
   readonly text: string;
   /** The word in lower case, letters and apostrophes only; empty for a lone mark like "—". */
   readonly word: string;
+  /** How many line breaks come right before it, if any: a poem's lines and verses. */
+  readonly breaks?: number;
 }
 
 /** A page's words in order, each with the plain word a child taps or reads aloud. */
 export function tokens(text: string): readonly Token[] {
-  return text
-    .split(/\s+/)
-    .filter(Boolean)
-    .map((part) => ({ text: part, word: plainWord(part) }));
+  return Array.from(text.matchAll(/(\s*)(\S+)/g), ([, space, part], at) => {
+    const breaks = at > 0 ? space!.split('\n').length - 1 : 0;
+    return { text: part!, word: plainWord(part!), ...(breaks > 0 && { breaks }) };
+  });
 }
 
 /**
