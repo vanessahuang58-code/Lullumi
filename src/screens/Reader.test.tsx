@@ -17,6 +17,7 @@ jest.mock('expo-router', () => ({
 }));
 
 jest.mock('@/stories/library');
+jest.mock('@/reader/moving');
 const { mockLoad } = jest.requireMock<{ mockLoad: { fails: number } }>('@/stories/library');
 
 function renderReader(book?: string) {
