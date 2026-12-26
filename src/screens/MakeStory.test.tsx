@@ -15,14 +15,17 @@ const mockPush = jest.fn();
 
 jest.mock('@/reading/speech', () => ({ say: () => {}, hush: () => {} }));
 
+let mockMightHear = true;
 let mockHearing: Hearing = 'ready';
+const mockSupport = jest.fn(async () => mockHearing);
 let mockEar: ListenHandlers | undefined;
 let mockDownloaded: (ready: boolean) => void;
 /** What the page does as another opens over it, and as it shows again. */
 let mockLeave = () => {};
 let mockReturn = () => {};
 jest.mock('@/reading/listen', () => ({
-  hearingSupport: async () => mockHearing,
+  mightHear: () => mockMightHear,
+  hearingSupport: () => mockSupport(),
   prepareHearing: () => new Promise((resolve) => (mockDownloaded = resolve)),
   listen: (handlers: ListenHandlers) => {
     mockEar = handlers;
@@ -171,22 +174,25 @@ describe('MakeStory daily limit', () => {
 
 describe('MakeStory out loud', () => {
   const micButton = () => screen.findByRole('button', { name: /Say it out loud/ });
+  const tapMic = async () => {
+    const button = await micButton();
+    await act(async () => void fireEvent.click(button));
+  };
   const hear = (transcript: string) => act(() => mockEar!.onHeard(transcript));
 
   beforeEach(() => {
     forget('safety-notes');
     forget('story-limit');
+    mockMightHear = true;
     mockHearing = 'ready';
+    mockSupport.mockClear();
     mockEar = undefined;
   });
 
-  /** Opens the form, and waits until the device has said whether it can listen. */
+  /** Opens the form, ready for a tap on the microphone. */
   async function talk() {
     const box = (await renderForm()) as HTMLTextAreaElement;
-    await waitFor(async () =>
-      expect((await micButton()).getAttribute('aria-disabled')).not.toBe('true'),
-    );
-    // The button takes taps once its effects have run too.
+    // The button takes taps once its effects have run.
     await act(async () => {});
     return box;
   }
@@ -194,7 +200,7 @@ describe('MakeStory out loud', () => {
   it('writes what the child says after what the box holds, and stops at a tap', async () => {
     const box = await talk();
     fireEvent.change(box, { target: { value: 'a dragon' } });
-    fireEvent.click(await micButton());
+    await tapMic();
     hear('named Sparkle');
     hear('named Sparkle who loves pancakes');
     expect(box.value).toBe('a dragon named Sparkle who loves pancakes');
@@ -210,7 +216,7 @@ describe('MakeStory out loud', () => {
     const box = await talk();
     jest.useFakeTimers();
     try {
-      fireEvent.click(screen.getByRole('button', { name: /Say it out loud/ }));
+      await tapMic();
       hear('a sleepy bear');
       act(() => jest.advanceTimersByTime(3000));
       expect(screen.getByRole('button', { name: /Listening/ })).toBeTruthy();
@@ -224,7 +230,7 @@ describe('MakeStory out loud', () => {
 
   it('never shows a blocked word it heard, and notes it once', async () => {
     const box = await talk();
-    fireEvent.click(await micButton());
+    await tapMic();
     hear('a dragon with a gun');
     expect(box.value).toBe('a dragon with a ');
     hear('a dragon with a gun and a hat');
@@ -236,7 +242,7 @@ describe('MakeStory out loud', () => {
 
   it('answers a worry said out loud', async () => {
     await talk();
-    fireEvent.click(await micButton());
+    await tapMic();
     hear('my dad hits me');
     await act(async () => mockEar!.onEnd(false));
     expect(screen.getByTestId('worry')).toBeTruthy();
@@ -244,17 +250,27 @@ describe('MakeStory out loud', () => {
   });
 
   it('opens the keyboard, with its own microphone, where the device can’t listen', async () => {
-    mockHearing = 'unavailable';
+    mockMightHear = false;
     const box = await talk();
+    // In the tap itself: an iPhone opens its keyboard only then.
     fireEvent.click(await micButton());
     expect(document.activeElement).toBe(box);
     expect(screen.getByTestId('keyboard-mic')).toBeTruthy();
     expect(mockEar).toBeUndefined();
   });
 
+  it('doesn’t ask what the browser can hear until the tap, and then may turn to the keyboard', async () => {
+    mockHearing = 'unavailable';
+    const box = await talk();
+    expect(mockSupport).not.toHaveBeenCalled();
+    await tapMic();
+    expect(screen.getByTestId('keyboard-mic')).toBeTruthy();
+    expect(document.activeElement).toBe(box);
+  });
+
   it('turns to the keyboard when the microphone isn’t allowed', async () => {
     await talk();
-    fireEvent.click(await micButton());
+    await tapMic();
     await act(async () => mockEar!.onEnd(true));
     expect(screen.getByTestId('keyboard-mic')).toBeTruthy();
   });
@@ -262,7 +278,7 @@ describe('MakeStory out loud', () => {
   it('listens once its listener is downloaded', async () => {
     mockHearing = 'needs-download';
     await talk();
-    fireEvent.click(await micButton());
+    await tapMic();
     expect(mockEar).toBeUndefined();
     await act(async () => mockDownloaded(true));
     expect(screen.getByRole('button', { name: /Listening/ })).toBeTruthy();
@@ -271,7 +287,7 @@ describe('MakeStory out loud', () => {
   it('never listens after the child left during the download, even once they are back', async () => {
     mockHearing = 'needs-download';
     await talk();
-    fireEvent.click(await micButton());
+    await tapMic();
     act(() => mockLeave());
     act(() => mockReturn());
     await act(async () => mockDownloaded(true));
@@ -281,7 +297,7 @@ describe('MakeStory out loud', () => {
 
   it('keeps what was said when another page opens', async () => {
     const box = await talk();
-    fireEvent.click(await micButton());
+    await tapMic();
     hear('a sleepy bear');
     act(() => mockLeave());
     expect(box.value).toBe('a sleepy bear');
@@ -290,7 +306,7 @@ describe('MakeStory out loud', () => {
 
   it('stops once the box is full', async () => {
     await talk();
-    fireEvent.click(await micButton());
+    await tapMic();
     hear('a very long dragon '.repeat(11));
     expect(screen.queryByRole('button', { name: /Listening/ })).toBeNull();
   });

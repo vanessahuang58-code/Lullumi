@@ -1,13 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 
 import { useMusicPaused } from '@/modes/music';
-import {
-  hearingSupport,
-  listen,
-  prepareHearing,
-  type Hearing,
-  type Listener,
-} from '@/reading/listen';
+import { hearingSupport, listen, mightHear, prepareHearing, type Listener } from '@/reading/listen';
 import { hush } from '@/reading/speech';
 import { removeBlocked } from '@/safety/blockedWords';
 import { useInFront } from '@/ui/useInFront';
@@ -19,11 +13,11 @@ export const ideaMaxLength = 200;
 const doneTalkingMs = 4000;
 
 /**
- * Where saying an idea stands: `checking` what the device can do, `off`,
- * `readying` its one-time listener download, or `listening`. `keyboard`: this
+ * Where saying an idea stands: `off`, `readying` the device's listener (which
+ * may take a one-time download), or `listening`. `keyboard`: this
  * device can't listen by itself, so the child uses the keyboard's own microphone.
  */
-type Mic = 'checking' | 'off' | 'readying' | 'listening' | 'keyboard';
+type Mic = 'off' | 'readying' | 'listening' | 'keyboard';
 
 /**
  * Saying a story's idea out loud. Listening stays on the device (see
@@ -40,7 +34,7 @@ export function useSpokenIdea({
   /** The whole box, with what was just said at its end. */
   readonly onSaid: (idea: string) => void;
 }) {
-  const [hearing, setHearing] = useState<Hearing | undefined>(undefined);
+  const [canHear, setCanHear] = useState(mightHear);
   const [phase, setPhase] = useState<'off' | 'readying' | 'listening'>('off');
   const [said, setSaid] = useState('');
   const heard = useRef('');
@@ -52,14 +46,6 @@ export function useSpokenIdea({
     latest.current = { idea, onSaid };
   });
   useMusicPaused(phase === 'listening');
-
-  useEffect(() => {
-    let live = true;
-    void hearingSupport().then((support) => live && setHearing(support));
-    return () => {
-      live = false;
-    };
-  }, []);
 
   // Never listens once the child is on another page; what they said so far is kept.
   const visit = useRef(0);
@@ -83,16 +69,17 @@ export function useSpokenIdea({
     if (phase !== 'off' || listener.current) return;
     // The app's own voice must not end up in the idea.
     hush();
-    if (hearing === 'needs-download') {
-      setPhase('readying');
-      const asked = visit.current;
-      const ready = await prepareHearing();
-      setHearing(ready ? 'ready' : 'unavailable');
-      // The child left during the download: don't start listening, even if they are back.
-      if (!ready || !inFront.current || visit.current !== asked) {
-        setPhase('off');
-        return;
-      }
+    setPhase('readying');
+    const asked = visit.current;
+    // Asked only now, not as the page opens: this box is on the front page, and
+    // asking crashes the page in some browsers (Chromium 159 without Google's parts).
+    const support = await hearingSupport();
+    const ready = support === 'needs-download' ? await prepareHearing() : support === 'ready';
+    if (!ready) setCanHear(false);
+    // The child left meanwhile: don't start listening, even if they are back.
+    if (!ready || !inFront.current || visit.current !== asked) {
+      setPhase('off');
+      return;
     }
     setPhase('listening');
     listener.current = listen({
@@ -106,7 +93,7 @@ export function useSpokenIdea({
       onEnd: (failed) => {
         finish();
         // Such as a microphone that is missing or not allowed.
-        if (failed) setHearing('unavailable');
+        if (failed) setCanHear(false);
       },
     });
   }
@@ -115,8 +102,7 @@ export function useSpokenIdea({
     listener.current?.stop();
   }
 
-  const mic: Mic =
-    hearing === undefined ? 'checking' : hearing === 'unavailable' ? 'keyboard' : phase;
+  const mic: Mic = canHear ? phase : 'keyboard';
   return {
     mic,
     /** What the box shows: the idea, and what is being said, with no word that isn't for stories. */

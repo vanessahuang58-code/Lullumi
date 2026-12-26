@@ -10,7 +10,7 @@ import {
   Text,
 } from '@reactive/silk-native';
 import { Link } from 'expo-router';
-import { useId, useRef, useState, type ComponentRef } from 'react';
+import { useEffect, useEffectEvent, useId, useRef, useState, type ComponentRef } from 'react';
 import { StyleSheet, View, type TextInput } from 'react-native';
 
 import { AccountPerks } from '@/account/AccountPerks';
@@ -68,7 +68,13 @@ function SayIdea({
   readonly onKeyboard: () => void;
 }) {
   const [asked, setAsked] = useState(false);
-  const mic = spoken?.mic ?? 'checking';
+  const mic = spoken?.mic ?? 'off';
+  const byKeyboard = asked && mic === 'keyboard';
+  const openKeyboard = useEffectEvent(onKeyboard);
+  // Found out only after the tap, such as when the microphone isn't allowed.
+  useEffect(() => {
+    if (byKeyboard) openKeyboard();
+  }, [byKeyboard]);
   if (mic === 'listening') {
     return (
       <Inline gap="3" align="center" wrap="wrap">
@@ -81,7 +87,7 @@ function SayIdea({
   return (
     <Stack gap="2">
       {/* Right under the box, where the open keyboard doesn't cover it. */}
-      {asked && mic === 'keyboard' ? (
+      {byKeyboard ? (
         <Text role="body" testID="keyboard-mic">
           Now tap the little 🎤 on your keyboard and say your idea.
         </Text>
@@ -91,9 +97,10 @@ function SayIdea({
           tone="accent"
           variant="outline"
           size="lg"
-          disabled={mic === 'checking' || mic === 'readying'}
+          disabled={!spoken || mic === 'readying'}
           onPress={() => {
             setAsked(true);
+            // Straight from the tap, or an iPhone won't open its keyboard.
             if (mic === 'keyboard') onKeyboard();
             else spoken?.start();
           }}
