@@ -11,7 +11,7 @@ import { brand } from '@/theme/palette';
 const promises = [
   {
     icon: '📱',
-    text: 'Your child’s name, birth month and character stay on this device.',
+    text: 'Your child’s details stay on this device.',
     more: 'We don’t send them to us, so removing Lullumi or clearing its data on this device deletes them for good.',
   },
   {
@@ -77,8 +77,7 @@ export function ParentOk({
     <Card padding="4" radius="lg" style={[styles.ok, checked && styles.okOn]}>
       <Checkbox checked={checked} onCheckedChange={(c) => onChange(c === true)}>
         <Text role="body" style={styles.shrink}>
-          I’m my child’s parent or legal guardian, and I agree to Lullumi’s privacy promise and
-          terms.
+          I’m my child’s parent or legal guardian, and I agree to Lullumi’s privacy promise.
         </Text>
       </Checkbox>
     </Card>

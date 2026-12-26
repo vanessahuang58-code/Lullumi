@@ -148,7 +148,7 @@ function SignedInOr() {
   return (
     <Link href="/grown-ups" asChild>
       <Button variant="ghost" tone="neutral" size="sm">
-        {`👋 ${account.email}`}
+        👋 Your account
       </Button>
     </Link>
   );

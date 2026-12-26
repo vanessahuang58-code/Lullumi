@@ -91,7 +91,9 @@ function YourAccount() {
         </Heading>
         {account.signedIn ? (
           <Inline gap="3" align="center" justify="between" wrap="wrap">
-            <Text role="body">Signed in as {account.email}</Text>
+            <Text role="body" numberOfLines={1} style={styles.email}>
+              Signed in as {account.email}
+            </Text>
             <Button variant="soft" tone="neutral" size="sm" disabled={busy} onPress={signOut}>
               Log out
             </Button>
@@ -324,4 +326,7 @@ function NoteCard({ note, isNew }: { readonly note: SafetyNote; readonly isNew: 
   );
 }
 
-const styles = StyleSheet.create({ trigger: { alignSelf: 'flex-start' } });
+const styles = StyleSheet.create({
+  email: { flexShrink: 1, minWidth: 0 },
+  trigger: { alignSelf: 'flex-start' },
+});

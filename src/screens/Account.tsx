@@ -15,7 +15,7 @@ const titles: Readonly<Record<AccountMode, string>> = {
   login: 'Welcome back, grown-up',
 };
 
-/** The sign-up page: a free parent account, so the family can make more stories. */
+/** The sign-up page: a free parent account. */
 export function SignUp() {
   return <AccountPage mode="signup" />;
 }
@@ -30,6 +30,17 @@ function AccountPage({ mode }: { readonly mode: AccountMode }) {
     <Page>
       <Screen.Screen options={{ title: titles[mode] }} />
       <Stack gap="5">
+        <Link href="/" asChild>
+          <Button
+            variant="ghost"
+            tone="neutral"
+            size="lg"
+            accessibilityLabel="Back home"
+            style={styles.back}
+          >
+            ←
+          </Button>
+        </Link>
         <Text role="body" style={styles.fox} accessible={false}>
           🦊
         </Text>
@@ -81,8 +92,7 @@ function AccountBody({ mode }: { readonly mode: AccountMode }) {
       {mode === 'signup' ? (
         <>
           <Text role="body" tone="secondary" style={styles.center}>
-            It’s free, and lets your family make more stories. Here’s what we keep and why. Tap any
-            line for more.
+            It’s free. Here’s what we keep and why. Tap any line for more.
           </Text>
           <PromiseList />
         </>
@@ -107,6 +117,7 @@ function AccountBody({ mode }: { readonly mode: AccountMode }) {
 }
 
 const styles = StyleSheet.create({
+  back: { alignSelf: 'flex-start' },
   fox: { fontSize: 72, lineHeight: 84, textAlign: 'center' },
   center: { textAlign: 'center' },
 });

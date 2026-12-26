@@ -152,7 +152,8 @@ export const logOut = new Endpoint(
   async () => {
     if (accountsReady) {
       const { error } = await accounts().auth.signOut({ scope: 'local' });
-      if (error) throw explain(error);
+      // The login on this device can be gone even when the service couldn't be told.
+      if (error && (await accounts().auth.getSession()).data.session) throw explain(error);
     }
     return signedOut;
   },
