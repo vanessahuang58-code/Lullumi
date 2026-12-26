@@ -94,12 +94,24 @@ export function KindPicker({
 }
 
 /** Makes the story, with how many are left beside it and what to do when it fails. */
-export function MakeRow({ starter }: { readonly starter?: StoryStarter }) {
+export function MakeRow({
+  starter,
+  pictureStyle,
+}: {
+  readonly starter?: StoryStarter;
+  /** The art style for the pictures, saved with the story. */
+  readonly pictureStyle?: number;
+}) {
   const making = starter?.making ?? false;
   return (
     <>
       <Inline gap="3" align="center" wrap="wrap">
-        <Button tone="accent" size="lg" disabled={!starter || making} onPress={starter?.make}>
+        <Button
+          tone="accent"
+          size="lg"
+          disabled={!starter || making}
+          onPress={() => starter?.make(pictureStyle)}
+        >
           {making ? '🪄 Mixing…' : '🪄 Make my story'}
         </Button>
         {making ? <Spinner size="sm" /> : starter ? <StoriesLeft starter={starter} /> : null}

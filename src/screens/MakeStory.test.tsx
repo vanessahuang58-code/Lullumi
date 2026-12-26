@@ -1,6 +1,6 @@
 import { DataProvider } from '@data-client/react';
 import { beforeEach, describe, expect, it, jest } from '@jest/globals';
-import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 
 import { forget, loadSaved, save } from '@/storage/device';
 import { dayOf } from '@/storyMaker/dailyLimit';
@@ -139,5 +139,57 @@ describe('MakeStory daily limit', () => {
     );
     expect(await screen.findByTestId('all-made')).toBeTruthy();
     expect(screen.queryByRole('button', { name: /Make my story/ })).toBeNull();
+  });
+});
+
+describe('MakeStory look picker', () => {
+  beforeEach(() => {
+    save('story-limit', { perDay: 3, day: dayOf(new Date()), made: 0 });
+    mockPush.mockClear();
+  });
+
+  const makeWith = async (pick?: (cards: HTMLElement[]) => HTMLElement) => {
+    const make = jest.spyOn(storyMaker, 'make').mockResolvedValue({
+      story: { title: 'The owl' } as MadeStory['story'],
+      kind: 'bedtime',
+      heard: [],
+      entry: { keys: [], combo: 'owl' },
+    });
+    const box = await renderForm();
+    fireEvent.change(box, { target: { value: 'a sleepy owl counts the stars' } });
+    fireEvent.click(screen.getByRole('radio', { name: /Bedtime adventure/ }));
+    const cards = await waitFor(() => {
+      const found = within(screen.getByTestId('style-picks')).getAllByRole('radio');
+      expect(found).toHaveLength(12);
+      return found;
+    });
+    const chosen = pick?.(cards);
+    if (chosen) fireEvent.click(chosen);
+    fireEvent.click(screen.getByRole('button', { name: /Make my story/ }));
+    await waitFor(() => expect(mockPush).toHaveBeenCalledTimes(1));
+    make.mockRestore();
+    const { story } = (mockPush.mock.calls[0]?.[0] as { params: { story: string } }).params;
+    return { cards, saved: loadSaved<{ pictureStyle?: number }>(`made-story:${story}`) };
+  };
+
+  it('saves the picked look with the story', async () => {
+    const { cards, saved } = await makeWith((c) => c[3] as HTMLElement);
+    expect(saved?.pictureStyle).toBe(Number(cards[3]?.dataset.testid?.replace('style-', '')));
+  });
+
+  it('uses the best fit when nothing is picked', async () => {
+    const { cards, saved } = await makeWith();
+    expect(saved?.pictureStyle).toBe(Number(cards[0]?.dataset.testid?.replace('style-', '')));
+  });
+
+  it('shows the other styles behind See more', async () => {
+    await renderForm();
+    fireEvent.click(screen.getByRole('button', { name: /See more styles/ }));
+    const more = screen.getByTestId('more-styles');
+    const all = within(more).getAllByRole('radio').length;
+    fireEvent.change(within(more).getByLabelText('Search styles'), { target: { value: 'crayon' } });
+    const found = within(more).getAllByRole('radio');
+    expect(found.length).toBeGreaterThan(0);
+    expect(found.length).toBeLessThan(all);
   });
 });

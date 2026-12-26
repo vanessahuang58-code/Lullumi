@@ -47,12 +47,17 @@ export function useStoryStarter() {
     }, []),
   );
 
-  async function makeFrom(storyIdea: string, storyKind: StoryKind | undefined) {
+  async function makeFrom(
+    storyIdea: string,
+    storyKind: StoryKind | undefined,
+    pictureStyle?: number,
+  ) {
     setStatus('making');
     try {
       const { made } = await ctrl.fetch(makeStory, {
         idea: storyIdea,
         ...(storyKind && { kind: storyKind }),
+        ...(pictureStyle !== undefined && { pictureStyle }),
         mood: storyKind === 'bedtime' ? 'bedtime' : 'daytime',
         // Words the child is reading now: the parent's easier or harder setting counts.
         grade: stretchedGrade(settings.grade, settings.words),
@@ -93,9 +98,9 @@ export function useStoryStarter() {
     /** Set when a story can't be started now; `StoryStopCard` says why. */
     stop,
     /** Checks the idea and makes a story from it, unless it worried Lumi. */
-    make: () => {
+    make: (pictureStyle?: number) => {
       const checked = kindWords.finish();
-      if (!checked.worried) void makeFrom(checked.text, kind);
+      if (!checked.worried) void makeFrom(checked.text, kind, pictureStyle);
     },
     /** After a worry: a calm bedtime story from no idea, so nothing the child typed is in it. */
     makeCozy: () => {

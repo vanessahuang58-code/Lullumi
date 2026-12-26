@@ -2,10 +2,55 @@
 // finish, how busy and bright its pictures should be, and who is in it. Words are
 // counted from the title, blurb, lesson, picture notes (scenes and artStyle) and the
 // 4-5 year old text, with the title and scenes counting most.
-import { regions } from './style-profiles.mjs';
+import { regions } from './regions.ts';
+
+/** Word weights: each tag's share, adding up to 1. */
+export type Shares = Record<string, number>;
+
+/** What the matcher reads from a story. */
+export interface BookText {
+  readonly id: string;
+  readonly title: string;
+  readonly blurb: string;
+  readonly lesson?: string;
+  /** "bedtime" or "day". */
+  readonly mood: string;
+  /** The story's own notes on how its pictures look; may be empty. */
+  readonly artStyle: string;
+  /** One picture note per page. */
+  readonly scenes: readonly string[];
+  readonly text: string;
+  readonly genre?: string;
+}
+
+/** A story's Book DNA: what it is about, how it feels, and how its pictures should look. */
+export interface BookDna {
+  readonly id: string;
+  readonly title: string;
+  readonly shelf: string;
+  readonly mood: string;
+  readonly series: string | null;
+  /** Youngest and oldest reader. */
+  readonly ages: readonly [number, number];
+  readonly topics: Shares;
+  readonly emotions: Shares;
+  readonly journey: { readonly opening: Shares; readonly ending: Shares };
+  /** 1-5 each, nightShare 0-1. */
+  readonly look: {
+    readonly energy: number;
+    readonly detail: number;
+    readonly brightness: number;
+    readonly nightShare: number;
+  };
+  readonly palette: { readonly temp: 'w' | 'c'; readonly strength: number };
+  /** a animals, h people, c creatures, o things that come alive, r robots. */
+  readonly characters: readonly string[];
+  readonly mediums: readonly string[];
+  readonly region: string | null;
+}
 
 /** Topic words. A tag is found when any of its word stems appears. */
-const topicWords = {
+const topicWords: Record<string, readonly string[]> = {
   space: ['space', 'planet', 'rocket', 'astronaut', 'galaxy', 'comet', 'orbit', 'alien', 'nebula'],
   sky: ['sky', 'cloud', 'rainbow', 'balloon', 'kite', 'sunset', 'sunrise'],
   night: ['night', 'moonlight', 'midnight', 'dark', 'lantern', 'starlight', 'dusk'],
@@ -296,7 +341,7 @@ const topicWords = {
 };
 
 /** Feeling words, for the emotional profile and how it changes. */
-const moodWords = {
+const moodWords: Record<string, readonly string[]> = {
   sleepy: [
     'sleep',
     'yawn',
@@ -356,7 +401,13 @@ const moodWords = {
 };
 
 /** Each shelf's usual feelings, energy and readers. */
-const shelves = {
+interface Shelf {
+  readonly moods: Readonly<Record<string, number>>;
+  readonly energy: number;
+  readonly ages: readonly [number, number];
+}
+
+const shelves: Readonly<Record<string, Shelf>> = {
   funny: { moods: { silly: 3, playful: 2 }, energy: 4, ages: [3, 8] },
   sleepy: { moods: { sleepy: 3, calm: 2, cozy: 2 }, energy: 1, ages: [2, 6] },
   magic: { moods: { magical: 3, wonder: 3 }, energy: 3, ages: [3, 8] },
@@ -375,11 +426,12 @@ const shelves = {
 };
 
 /** The shelf a book's feelings and topics come from: every fables shelf counts as one. */
-export const shelfKey = (genre) => (genre?.startsWith('fables') ? 'fables' : genre);
+export const shelfKey = (genre: string | undefined) =>
+  genre?.startsWith('fables') ? 'fables' : genre;
 
-const clamp15 = (n) => Math.max(1, Math.min(5, n));
+const clamp15 = (n: number) => Math.max(1, Math.min(5, n));
 
-const lower = (s) => s.toLowerCase().replace(/[’']/g, "'");
+const lower = (s: string) => s.toLowerCase().replace(/[’']/g, "'");
 
 /** Place words as whole words, so "holi" doesn't match "holiday" or "tet" "stethoscope". */
 const regionPatterns = Object.fromEntries(
@@ -389,9 +441,9 @@ const regionPatterns = Object.fromEntries(
   ]),
 );
 
-const patterns = new Map();
+const patterns = new Map<string, RegExp>();
 /** A stem of 4 letters or fewer must be a whole word (plurals allowed); longer stems match word starts. */
-function pattern(stem) {
+function pattern(stem: string) {
   let re = patterns.get(stem);
   if (!re) {
     const word = stem.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -401,14 +453,14 @@ function pattern(stem) {
   return re;
 }
 
-function count(text, stems) {
+function count(text: string, stems: readonly string[]) {
   let n = 0;
   for (const stem of stems) n += text.match(pattern(stem))?.length ?? 0;
   return n;
 }
 
 /** Turns counts into weights that add up to 1, keeping the strongest `keep`. */
-function normalise(counts, keep) {
+function normalise(counts: Readonly<Record<string, number>>, keep: number): Shares {
   const top = Object.entries(counts)
     .filter(([, n]) => n > 0)
     .sort((a, b) => b[1] - a[1])
@@ -417,7 +469,7 @@ function normalise(counts, keep) {
   return Object.fromEntries(top.map(([k, n]) => [k, Math.round((n / total) * 100) / 100]));
 }
 
-function weightedText(book) {
+function weightedText(book: BookText) {
   // Title x4, scenes and blurb x2, everything else x1.
   const title = lower(book.title);
   const parts = [
@@ -434,15 +486,16 @@ function weightedText(book) {
   return ` ${parts.join(' ')} `;
 }
 
-function moodCounts(text) {
+function moodCounts(text: string): Record<string, number> {
   return Object.fromEntries(Object.entries(moodWords).map(([m, w]) => [m, count(text, w)]));
 }
 
 /** The Book DNA profile for one story. */
-export function bookDna(book, seriesOf) {
+export function bookDna(book: BookText, seriesOf: (book: BookText) => string | null): BookDna {
   const all = weightedText(book);
   const art = lower(book.artStyle);
-  const shelf = shelves[shelfKey(book.genre)] ?? null;
+  const key = shelfKey(book.genre);
+  const shelf = key === undefined ? null : (shelves[key] ?? null);
 
   const topics = normalise(
     Object.fromEntries(Object.entries(topicWords).map(([t, w]) => [t, count(all, w)])),
@@ -451,7 +504,7 @@ export function bookDna(book, seriesOf) {
 
   // Feelings: shelf baseline + words + bedtime/daytime.
   const moods = moodCounts(all);
-  for (const [m, n] of Object.entries(shelf?.moods ?? {})) moods[m] += n * 4;
+  for (const [m, n] of Object.entries(shelf?.moods ?? {})) moods[m] = (moods[m] ?? 0) + n * 4;
   if (book.mood === 'bedtime') {
     moods.sleepy += 8;
     moods.calm += 6;
@@ -467,7 +520,7 @@ export function bookDna(book, seriesOf) {
   const ending = normalise(moodCounts(lower(book.scenes.slice(-third).join(' '))), 3);
 
   // Look: night pages make pictures darker; loud words and busy scenes raise energy.
-  const nightScenes = book.scenes.filter((s) =>
+  const nightScenes = book.scenes.filter((s: string) =>
     /\b(night|moon|dark|stars?|starlight|lanterns?|dusk|bedtime|asleep)\b/i.test(s),
   ).length;
   const nightShare = nightScenes / book.scenes.length;
@@ -492,7 +545,7 @@ export function bookDna(book, seriesOf) {
   );
   const brightness = clamp15(4.5 - nightShare * 3 - (book.mood === 'bedtime' ? 0.7 : 0));
 
-  const palette = {
+  const palette: BookDna['palette'] = {
     temp:
       count(art, ['warm', 'golden', 'honey', 'amber', 'orange', 'candle', 'sunny', 'peach']) >=
       count(art, ['blue', 'indigo', 'teal', 'silver', 'cool', 'navy', 'violet', 'icy'])
@@ -507,7 +560,7 @@ export function bookDna(book, seriesOf) {
     ),
   };
 
-  const characters = [];
+  const characters: string[] = [];
   if (count(all, topicWords.animal) + count(all, topicWords.bird) + count(all, topicWords.bug) > 2)
     characters.push('a');
   characters.push('h'); // the child is always the hero
@@ -588,7 +641,7 @@ export function bookDna(book, seriesOf) {
 }
 
 /** Medium words in a story's picture notes, and the words a style uses for the same medium. */
-export const mediumWords = {
+export const mediumWords: Readonly<Record<string, readonly string[]>> = {
   watercolo: ['watercolour', 'wash', 'wet'],
   gouache: ['gouache', 'matte', 'chalky'],
   crayon: ['crayon', 'wax'],
@@ -618,4 +671,4 @@ export const mediumWords = {
   mosaic: ['mosaic', 'tile'],
 };
 
-const round = (n) => Math.round(n * 10) / 10;
+const round = (n: number) => Math.round(n * 10) / 10;
