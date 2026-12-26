@@ -103,7 +103,7 @@ const step5: PageTexts = [
   'One day, Jack goes to market and swaps the cow for five shiny magic beans from a funny old man with a twinkle in his eye. “Beans?” sighs Mum. “Only beans?” And she tosses them out of the window.',
   'In the night, the beans grow into a starstalk. It twists and curls and grows up, up, up, past the clouds and the moon, all the way to the stars!',
   'Up and up go Jack, {name} and Lumi, leaf by leaf. The houses below look as tiny as breadcrumbs, and the fluffy clouds tickle their noses as they pass.',
-  'Halfway up, they rest on a big curly leaf. A star snail slides by with a lantern on its shell. “The Giant is very loud,” it says. But I don’t think anybody has ever said hello to him.”',
+  'Halfway up, they rest on a big curly leaf. A star snail slides by with a lantern on its shell. “The Giant is very loud,” it says. “But I don’t think anybody has ever said hello to him.”',
   'At the very top is a castle sitting on a cloud. Boom, boom, boom! Giant footsteps shake the floor! “Fee-fi-fo-fum!” says a big voice. Quick, they hide inside a giant teacup.',
   '{name} peeks over the rim. There’s a spoon as long as a rowboat, and a crumb as big as a loaf of bread. But there is only one plate and only one chair. Boom, boom! The boots come closer.',
   'In comes the Giant. But he doesn’t look scary. He looks sad. His golden harp sits silent, and his golden goose won’t lay a single egg. “Nobody sings in this castle anymore,” he sighs.',

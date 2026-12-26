@@ -105,7 +105,7 @@ const step5: PageTexts = [
   'First, Mother Moonwick has to pack. She packs three pillows, two umbrellas and a frying pan. One by one, Rapunzel gently puts the things back. In the end, Mother Moonwick takes just one bandage.',
   'So down the ribbon ladder they all go, slowly and together, one step at a time. At the bottom, Rapunzel sniffs her very first real flower. Mother Moonwick looks around and smiles. “Oh. It’s lovely.”',
   'Then Mother Moonwick steps on her own scarf. Whoops! Down she goes, bump, into the long grass. Nobody moves. She looks at the small scrape on her knee. “Is that all it is?” she says. “A BUMP?”',
-  'Rapunzel has brought her old flowerpot down with her. {name} fills it with real, crumbly soil, and Lumi digs up a small daisy, roots and all. Mother Moonwick pats it down. “It’ll need sun,” she says.”',
+  'Rapunzel has brought her old flowerpot down with her. {name} fills it with real, crumbly soil, and Lumi digs up a small daisy, roots and all. Mother Moonwick pats it down. “It’ll need plenty of sun,” she says.',
   'Then everybody helps to build a big, round door at the bottom of the tower, with a jingly bell, a little round window and a welcome mat that says COME IN.',
   'Now friends can come and go whenever they like, and nobody ever has to shout about hair again. Rapunzel and Mother Moonwick wave from their new door as the comet sails on. Goodnight!',
 ];
