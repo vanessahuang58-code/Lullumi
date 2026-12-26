@@ -1,6 +1,16 @@
-import { a11yState, Button, Card, Heading, Input, Stack, Text } from '@reactive/silk-native';
+import {
+  a11yState,
+  Button,
+  Card,
+  Heading,
+  Inline,
+  Input,
+  Stack,
+  Text,
+  Tooltip,
+} from '@reactive/silk-native';
 import { useState } from 'react';
-import { Image, StyleSheet, View } from 'react-native';
+import { Image, ScrollView, StyleSheet, View } from 'react-native';
 
 import { brand } from '@/theme/palette';
 
@@ -18,19 +28,33 @@ interface Props {
   readonly onPick: (number: number | undefined) => void;
 }
 
+/** Families spell colours both ways; search treats them the same. */
+const spelling = (text: string) =>
+  text
+    .toLowerCase()
+    .replace(/colour/g, 'color')
+    .replace(/grey/g, 'gray');
+
+const aboutLooks =
+  'The styles that fit this story best, best first. Nothing picked? The story gets its best fit. Bedtime stories only get calm night styles.';
+
 /**
- * "Pick a look": the styles that fit the story best, with every other one a tap away, so
- * nobody scrolls through the whole catalog.
+ * "Pick a look": the styles that fit the story best in one row, with every other one a tap
+ * away, so nobody scrolls through the whole catalog.
  */
 export function StylePicker({ top, more, picked, onPick }: Props) {
   const [showMore, setShowMore] = useState(false);
   const [search, setSearch] = useState('');
-  const words = search.trim().toLowerCase();
+  // A pick from "See more" stays in sight in the row, so it is never chosen but hidden.
+  const pickedMore = more.find((r) => r.style.number === picked);
+  const row = pickedMore ? [...top, pickedMore] : top;
+  const rest = pickedMore ? more.filter((r) => r !== pickedMore) : more;
+  const words = spelling(search.trim());
   const found = words
-    ? more.filter(({ style }) =>
-        `${style.name} ${style.look} ${style.group}`.toLowerCase().includes(words),
+    ? [...top, ...more].filter(({ style }) =>
+        spelling(`${style.name} ${style.look} ${style.group}`).includes(words),
       )
-    : more;
+    : rest;
 
   const card = ({ style, why }: Ranked<ArtStyle>, rank?: number) => (
     <StyleCard
@@ -45,28 +69,34 @@ export function StylePicker({ top, more, picked, onPick }: Props) {
 
   return (
     <Stack gap="3">
-      <Stack gap="1">
-        <Text role="label" nativeID="story-look">
-          Pick a look for the pictures
-        </Text>
-        <Text role="bodySm" tone="secondary">
-          The {top.length} styles that fit this story best. Nothing picked? We use the best fit.
-        </Text>
-      </Stack>
-      <View
-        style={styles.grid}
+      <Tooltip.Root>
+        <Tooltip.Trigger accessibilityHint={aboutLooks} style={styles.trigger}>
+          <Text role="label" nativeID="story-look">
+            🎨 Pick a look for the pictures ⓘ
+          </Text>
+        </Tooltip.Trigger>
+        <Tooltip.Content>{aboutLooks}</Tooltip.Content>
+      </Tooltip.Root>
+      <ScrollView
+        horizontal
+        contentContainerStyle={styles.row}
         accessibilityRole="radiogroup"
         accessibilityLabelledBy="story-look"
         testID="style-picks"
       >
-        {top.map((r, i) => card(r, i))}
-      </View>
+        {row.map((r, i) => card(r, i < top.length ? i : undefined))}
+      </ScrollView>
       {more.length ? (
         showMore ? (
           <Stack gap="3" testID="more-styles">
-            <Heading level="3" size="sm">
-              All other styles that suit this story
-            </Heading>
+            <Inline gap="3" align="center" justify="between" wrap="wrap">
+              <Heading level="3" size="sm">
+                All other styles that suit this story
+              </Heading>
+              <Button variant="ghost" tone="neutral" onPress={() => setShowMore(false)}>
+                Show fewer
+              </Button>
+            </Inline>
             <Input
               value={search}
               onChangeText={setSearch}
@@ -88,7 +118,12 @@ export function StylePicker({ top, more, picked, onPick }: Props) {
             )}
           </Stack>
         ) : (
-          <Button variant="soft" tone="accent" onPress={() => setShowMore(true)}>
+          <Button
+            variant="soft"
+            tone="accent"
+            onPress={() => setShowMore(true)}
+            style={styles.trigger}
+          >
             {`See more styles (${more.length})`}
           </Button>
         )
@@ -133,7 +168,7 @@ function StyleCard({ style, why, rank, picked, onPress }: CardProps) {
           </>
         )}
         {rank === undefined ? null : (
-          <Text role="bodySm" style={styles.badge}>
+          <Text role="bodySm" style={[styles.badge, styles.rank]}>
             {rank === 0 ? 'Best fit' : `#${rank + 1}`}
           </Text>
         )}
@@ -174,8 +209,10 @@ function because(why: readonly string[]): string {
 }
 
 const styles = StyleSheet.create({
+  trigger: { alignSelf: 'flex-start' },
+  row: { gap: 12, paddingBottom: 8 },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 12 },
-  card: { flexGrow: 1, flexBasis: 160, maxWidth: 260, overflow: 'hidden' },
+  card: { width: 200, overflow: 'hidden' },
   picked: { borderWidth: 3, borderColor: brand.violet },
   art: { aspectRatio: 4 / 3, overflow: 'hidden' },
   blob: { position: 'absolute', borderRadius: 999 },
@@ -184,7 +221,6 @@ const styles = StyleSheet.create({
   blobC: { width: '60%', aspectRatio: 1, left: '12%', top: '62%' },
   badge: {
     position: 'absolute',
-    left: 8,
     top: 8,
     paddingHorizontal: 8,
     paddingVertical: 2,
@@ -193,6 +229,7 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(20, 16, 50, 0.75)',
     color: '#ffffff',
   },
-  check: { left: undefined, right: 8 },
+  rank: { left: 8 },
+  check: { right: 8 },
   words: { padding: 12 },
 });

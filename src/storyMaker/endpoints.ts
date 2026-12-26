@@ -1,5 +1,6 @@
 import { Collection, Endpoint, Entity, Invalidate } from '@data-client/endpoint';
 
+import { styleForStory } from '@/artStyles/forStory';
 import type { StarterStory } from '@/stories/starter/types';
 import { bookmarkName } from '@/reader/settings';
 import { findWorry } from '@/safety/worry';
@@ -107,7 +108,7 @@ function savedNotebook(): Notebook {
 
 /** What the screen asks for; the notebook is added here. */
 export type MakeStoryInput = Omit<StoryRequest, 'notebook'> & {
-  /** The art style the family picked for the pictures, saved with the story. */
+  /** The art style the family picked; the story's best fit is saved when it doesn't suit it. */
   readonly pictureStyle?: number;
 };
 
@@ -121,9 +122,18 @@ class AllMadeTodayError extends Error {
  * the shelf. Rejects once the day's new stories are all made.
  */
 export const makeStory = new Endpoint(
-  async ({ pictureStyle, ...input }: MakeStoryInput) => {
+  async ({ pictureStyle: picked, ...input }: MakeStoryInput) => {
     if (!storyIsLeft()) throw new AllMadeTodayError();
     const made = await makeSafely(input);
+    const pictureStyle = styleForStory(
+      input.idea,
+      {
+        title: made.story.title,
+        bedtime: made.kind === 'bedtime' || made.story.mood === 'bedtime',
+        scenes: made.story.scenes,
+      },
+      picked,
+    );
     // Again, now that nothing below waits: another tab may have made the last one meanwhile.
     if (!storyIsLeft()) throw new AllMadeTodayError();
     // Read the notebook again: another story may have been made meanwhile.

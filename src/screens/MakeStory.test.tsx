@@ -2,6 +2,7 @@ import { DataProvider } from '@data-client/react';
 import { beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 
+import { artStyle } from '@/artStyles/catalog';
 import { forget, loadSaved, save } from '@/storage/device';
 import { dayOf } from '@/storyMaker/dailyLimit';
 import { storyMaker } from '@/storyMaker/endpoints';
@@ -174,6 +175,44 @@ describe('MakeStory look picker', () => {
     expect(saved?.pictureStyle).toBe(Number(cards[0]?.dataset.testid?.replace('style-', '')));
   });
 
+  it('keeps a pick from See more in sight', async () => {
+    await renderForm();
+    fireEvent.click(screen.getByRole('button', { name: /See more styles/ }));
+    const extra = within(screen.getByTestId('more-styles')).getAllByRole('radio')[5] as HTMLElement;
+    const id = extra.dataset.testid;
+    fireEvent.click(extra);
+    fireEvent.click(screen.getByRole('button', { name: /Show fewer/ }));
+    const row = within(screen.getByTestId('style-picks')).getAllByRole('radio');
+    expect(row).toHaveLength(13);
+    expect(row[12]?.dataset.testid).toBe(id);
+    expect(row[12]?.getAttribute('aria-checked')).toBe('true');
+  });
+
+  it('gives a story that turned out bedtime a calm style, whatever was picked', async () => {
+    const make = jest.spyOn(storyMaker, 'make').mockResolvedValue({
+      story: { title: 'One last snack', mood: 'bedtime' } as MadeStory['story'],
+      kind: 'bedtime',
+      heard: [],
+      entry: { keys: [], combo: 'snack' },
+    });
+    const box = await renderForm();
+    fireEvent.change(box, { target: { value: 'a puppy finds a treasure' } });
+    const day = await waitFor(() => {
+      const found = within(screen.getByTestId('style-picks'))
+        .getAllByRole('radio')
+        .find((c) => artStyle(Number(c.dataset.testid?.replace('style-', '')))?.when === 'day');
+      expect(found).toBeTruthy();
+      return found as HTMLElement;
+    });
+    fireEvent.click(day);
+    fireEvent.click(screen.getByRole('button', { name: /Make my story/ }));
+    await waitFor(() => expect(mockPush).toHaveBeenCalledTimes(1));
+    make.mockRestore();
+    const { story } = (mockPush.mock.calls[0]?.[0] as { params: { story: string } }).params;
+    const saved = loadSaved<{ pictureStyle?: number }>(`made-story:${story}`);
+    expect(artStyle(saved?.pictureStyle ?? 0)?.when).not.toBe('day');
+  });
+
   it('shows the other styles behind See more', async () => {
     await renderForm();
     fireEvent.click(screen.getByRole('button', { name: /See more styles/ }));
@@ -183,5 +222,15 @@ describe('MakeStory look picker', () => {
     const found = within(more).getAllByRole('radio');
     expect(found.length).toBeGreaterThan(0);
     expect(found.length).toBeLessThan(all);
+    // Either spelling finds the same styles, the best fits above included.
+    fireEvent.change(within(more).getByLabelText('Search styles'), {
+      target: { value: 'watercolor' },
+    });
+    const us = within(more).getAllByRole('radio').length;
+    fireEvent.change(within(more).getByLabelText('Search styles'), {
+      target: { value: 'watercolour' },
+    });
+    expect(within(more).getAllByRole('radio').length).toBe(us);
+    expect(us).toBeGreaterThan(0);
   });
 });

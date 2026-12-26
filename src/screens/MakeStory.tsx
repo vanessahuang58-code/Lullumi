@@ -37,6 +37,7 @@ import { getReaderSettings } from '@/reader/settings';
 import { tellAGrownUp, TuckedAway } from '@/safety/KindNotes';
 import { useKindWords } from '@/safety/useKindWords';
 import { getDailyLimit, storiesLeft, useToday } from '@/storyMaker/dailyLimit';
+import { kindHint } from '@/storyMaker/kindHints';
 import { getMadeStory, getStoryMakerReady, makeStory } from '@/storyMaker/endpoints';
 import { pictureOf } from '@/storyMaker/pictures';
 import { storyKindInfo, storyKinds, type StoryKind } from '@/storyMaker/types';
@@ -150,7 +151,10 @@ function IdeaForm() {
   // The looks that fit the idea, worked out again as the child types (without holding up typing).
   const lookFor = useDeferredValue(idea);
   const looks = useMemo(
-    () => recommend(lookFor, artStyles, { bedtime: kind === 'bedtime' }),
+    () =>
+      recommend(lookFor, artStyles, {
+        bedtime: (kind ?? kindHint(lookFor)) === 'bedtime',
+      }),
     [lookFor, kind],
   );
   // A pick that no longer suits the story (a day style once it is a bedtime story) is dropped.
@@ -179,8 +183,7 @@ function IdeaForm() {
   /** Checks the idea and makes a story from it, unless it worried Lumi. */
   function make() {
     const checked = kindWords.finish();
-    if (!checked.worried)
-      void makeFrom(checked.text, kind, pickedStyle ?? looks.top[0]?.style.number);
+    if (!checked.worried) void makeFrom(checked.text, kind, pickedStyle);
   }
 
   /** After a worry: a calm bedtime story from no idea, so nothing the child typed is in it. */
