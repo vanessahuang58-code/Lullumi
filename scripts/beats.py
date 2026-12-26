@@ -1,7 +1,7 @@
 """Writes the two beats that play on Lullumi's own screens, before a story opens.
 
-A bouncy one for Day, with an electric piano over deep, soft bass, and a slow
-one for Night, with floating bells. The melodies, chords and every sound are Lullumi's own,
+Spacey plucked bells over a deep, soft bass: a bouncy one for Day and a slow,
+floating one for Night. The melodies, chords and every sound are Lullumi's own,
 made here from plain tones and noise (no samples or recordings), so keep new
 tunes original too: a feel can be borrowed, a melody can't.
 
@@ -36,27 +36,13 @@ def bell(freq, seconds=1.6, decay=0.45, bright=1.0):
     return (body + octave) * np.minimum(1, t / 0.004) * fade_out(t)
 
 
-def keys(freq, seconds=1.1, decay=0.5):
-    """A warm electric piano: round and soft, with a small chime as the key lands."""
-    t = clock(seconds)
-    body = np.sin(2 * np.pi * freq * t + 1.3 * np.exp(-t / 0.25) * np.sin(2 * np.pi * freq * t))
-    chime = 0.1 * np.exp(-t / 0.03) * np.sin(2 * np.pi * freq * 7 * t)
-    tremble = 1 + 0.12 * np.sin(2 * np.pi * 5.5 * t)
-    return (body * tremble * np.exp(-t / decay) + chime) * np.minimum(1, t / 0.006) * fade_out(t)
-
-
-def drop(freq, seconds=0.5):
-    """A smooth synth note that dives away, like a slide at the playground."""
-    t = clock(seconds)
-    phase = 2 * np.pi * np.cumsum(freq * 2 ** (-2 * np.maximum(0, t - 0.12) / (seconds - 0.12))) / RATE
-    return (np.sin(phase) + 0.2 * np.sin(2 * phase)) * np.minimum(1, t / 0.015) * np.minimum(1, (t[-1] - t) / 0.3)
-
-
-def lead(freq, seconds):
-    """A mellow, steady synth, for answering the tune."""
-    t = clock(seconds + 0.15)
-    env = np.minimum(1, t / 0.03) * np.minimum(1, np.maximum(0, (seconds + 0.15 - t) / 0.15))
-    return sum(np.sin(2 * np.pi * freq * m * t) / m**1.9 for m in (1, 2, 3, 5)) * env
+def whistle(freq, seconds):
+    """A soft, breathy lead with a little wobble."""
+    t = clock(seconds + 0.25)
+    wobble = 0.006 * np.minimum(1, t / 0.5) * np.sin(2 * np.pi * 5 * t)
+    phase = 2 * np.pi * np.cumsum(freq * (1 + wobble)) / RATE
+    env = np.minimum(1, t / 0.06) * np.minimum(1, np.maximum(0, (seconds + 0.25 - t) / 0.25))
+    return (np.sin(phase) + 0.12 * np.sin(2 * phase)) * env
 
 
 def bass(freq, seconds, drive=1.6):
@@ -165,95 +151,52 @@ def play_line(mix, line, start, voice, **how):
 
 
 def day_beat():
-    """Sunny and bouncy: 48 bars at 126 beats a minute, with the snap on beat three."""
-    mix = Mix(126, 48)
+    """Sunny and bouncy: 40 bars at 126 beats a minute, with the snap on beat three."""
+    mix = Mix(126, 40)
     # Two bars each.
-    chords = [('F3', 'A3', 'C4', 'E4'), ('D3', 'F3', 'A3', 'C4'), ('A#2', 'D3', 'F3', 'A3'), ('C3', 'E3', 'G3', 'A#3')]
+    chords = [('F3', 'A3', 'C4', 'E4'), ('D3', 'F3', 'A3', 'C4'), ('A#2', 'D3', 'F3', 'A3'), ('C3', 'E3', 'G3', 'A3')]
     roots = ['F1', 'D1', 'A#1', 'C1']
-    # The tune, and three ways to play with it. A note marked '>' dives away.
-    # The tunes step through the whole scale, with half steps and bluesy in-between
-    # notes, for a hip-hop and R&B sound: Vanessa heard five-note tunes on plucked
-    # bells as folk music from another place.
-    tune = [
-        'A4 . C5 E5 . F5 . E5  . C5 . A4 G4 . . .',
-        'F4 . A4 C5 . E5 . D5  . C5 . G#4 A4 . . .',
-        'D5 . F5 A5 . G5 . F5  . D5 . C5 A#4 . . .',
-        'E5 . G5 A#5 . G5 . E5  F5 . E5 . C5 . A#4 .',
+    hook = [
+        'A4 . C5 F5 . C5 . D5  . C5 . A4 C5 . . .',
+        'A4 . D5 F5 . D5 . E5  . D5 . A4 C5 . . .',
+        'A#4 . D5 F5 . D5 . G5  . F5 . D5 F5 . . .',
+        'G4 . C5 E5 . C5 . D5  E5 . G5 . E5 . D5 .',
     ]
-    walking = [
-        'A4 . C5 E5 . F5 . >E5  . . C5 B4 A#4 . A4 .',
-        'D5 . F5 E5 . D5 . >C5  . . A4 G#4 G4 . F4 .',
-        'A#4 . D5 F5 . A5 . >G5  . . F5 E5 D#5 . D5 .',
-        'E5 . G5 A#5 . A5 . >G5  . . E5 . D5 . C5 .',
-    ]
-    skipping = [
-        'C5 E5 F5 . C5 E5 F5 .  G5 . F5 . E5 . . .',
-        'A4 C5 E5 . A4 C5 D5 .  F5 . E5 . D5 . . .',
-        'A#4 D5 F5 . A#4 D5 A5 .  G5 . F5 . D5 . . .',
-        'C5 E5 G5 . A#4 E5 G5 .  A5 . G5 . >E5 . . .',
-    ]
-    sleepy = [
-        'E5 . . . C5 . . .  A4 . . G4 . . . .',
-        'F5 . . . E5 . . .  C5 . . A4 . . . .',
-        'D5 . . . F5 . . .  A5 . . G5 . . . .',
-        'G5 . . . >E5 . . .  A#4 . . . . . . .',
-    ]
-    answer = [('E5', 0, 3), ('F5', 3, 3), ('G5', 6, 5), ('F5', 16, 3), ('E5', 19, 3), ('D5', 22, 6),
-              ('D5', 32, 3), ('F5', 35, 3), ('A5', 38, 5), ('A#5', 48, 3), ('G5', 51, 3), ('E5', 54, 5)]
-    # Each section is eight bars: its melody, and which parts play in it.
-    sections = [
-        (tune, set()),
-        (tune, {'beat'}),
-        (walking, {'beat', 'sparkle'}),
-        (skipping, {'beat', 'answer'}),
-        (sleepy, {'light'}),
-        (walking, {'beat', 'answer', 'sparkle'}),
-    ]
-    for s, (melody, parts) in enumerate(sections):
+    answer = [('C5', 0, 3), ('A5', 3, 3), ('G5', 6, 5), ('F5', 16, 3), ('E5', 19, 3), ('A4', 22, 6),
+              ('D5', 32, 3), ('F5', 35, 3), ('A5', 38, 5), ('G5', 48, 3), ('E5', 51, 3), ('C5', 54, 7)]
+    # Each section is eight bars: which parts play in it.
+    sections = [{'hook'}, {'hook', 'beat'}, {'beat', 'answer', 'hook'}, {'hook', 'beat', 'sparkle'}, {'answer', 'light'}]
+    for s, parts in enumerate(sections):
         for c in range(4):
             at = s * 64 + c * 16
-            # Before the beat comes back in, everything holds its breath and notes tumble down.
-            last = c == 3 and s in (0, 2, 4, 5)
-            mix.add(pad([note(n) for n in chords[c]], (12 if last else 16) * mix.step, 0.5), at, 0.10, room=0.5)
-            for i, name in enumerate(melody[c].split()):
-                if name == '.' or (last and i >= 12):
-                    continue
-                voice = drop if name[0] == '>' else keys
-                level = 0.2 if 'answer' in parts else 0.3
-                mix.add(voice(note(name.lstrip('>'))), at + i, level, pan=0.35 * (-1) ** i, room=0.4)
-            if last:
-                for i, name in enumerate(('A#5', 'G5', 'E5', 'C5', 'B4', 'A#4')):
-                    mix.add(keys(note(name), 0.9, 0.25), at + 12 + i / 2, 0.24, pan=0.7 - 0.28 * i, room=0.5)
-                mix.add(drop(note('G5')), at + 15, 0.16, room=0.5)
+            mix.add(pad([note(n) for n in chords[c]], 16 * mix.step, 0.5), at, 0.10, room=0.5)
+            if 'hook' in parts:
+                quiet = 0.17 if 'answer' in parts else 0.3
+                play_line(mix, hook[c], at, bell, level=quiet, room=0.4)
             if 'sparkle' in parts:
-                for i, n in ((2, 3), (6, 1), (10, 2)):
+                for i, n in ((2, 3), (6, 1), (10, 2), (14, 3)):
                     mix.add(bell(note(chords[c][n]) * 4, 0.9, 0.2), at + i, 0.07, pan=0.6 * (-1) ** n, room=0.8)
-            if 'light' in parts:
-                for i in (4,) if last else (4, 12):
-                    mix.add(snap(i), at + i, 0.2, pan=0.1, room=0.4)
+            if 'light' in parts and c < 3:
+                for i in (4, 12):
+                    mix.add(snap(i), at + i, 0.16, pan=0.1, room=0.4)
             if 'beat' in parts:
                 root = note(roots[c])
-                end = 12 if last else 16
-                # Every other pair of bars the bass and drum trip along a little differently.
-                line = ((0, 5), (6, 2), (8, 4), (13, 3)) if c % 2 == 0 else ((0, 3), (3, 3), (6, 2), (10, 2), (13, 1), (14, 2))
-                for i, long in line:
-                    if i < end:
-                        mix.add(bass(root * 2 if i >= 13 else root, min(long, end - i) * mix.step), at + i, 0.34)
-                for i in (0, 6, 8, 11) if c % 2 == 0 else (0, 3, 6, 10):
+                for i, long in ((0, 5), (6, 2), (8, 4), (13, 3)):
+                    mix.add(bass(root * 2 if i == 13 else root, long * mix.step), at + i, 0.34)
+                for i in (0, 6, 8, 11):
                     mix.add(thump(), at + i, 0.42)
-                for i in range(4, end, 8):
-                    mix.add(snap(i), at + i, 0.28, pan=0.1, room=0.35)
-                for i in range(end):
+                for i in (4, 12):
+                    mix.add(snap(i), at + i, 0.26, pan=0.1, room=0.35)
+                for i in range(16):
                     mix.add(tick(i), at + i, 0.17 if i % 2 else 0.1, pan=-0.25)
-                if not last:
-                    # A little tumbling roll into the next bars.
-                    for i in range(6):
-                        mix.add(tick(40 + i), at + 14 + i / 3, 0.06 + 0.018 * i, pan=-0.4 + 0.15 * i)
-                    mix.add(pop(560), at + 15, 0.14, pan=-0.5, room=0.4)
+                # A little tumbling roll into the next bars.
+                for i in range(6):
+                    mix.add(tick(40 + i), at + 14 + i / 3, 0.06 + 0.018 * i, pan=-0.4 + 0.15 * i)
                 mix.add(pop(420), at + 7, 0.14, pan=0.5, room=0.4)
+                mix.add(pop(560), at + 15, 0.14, pan=-0.5, room=0.4)
         if 'answer' in parts:
             for name, i, long in answer:
-                mix.add(lead(note(name), long * mix.step), s * 64 + i, 0.12, room=0.6)
+                mix.add(whistle(note(name), long * mix.step), s * 64 + i, 0.12, room=0.6)
     return mix.finish(2.0, 3)
 
 

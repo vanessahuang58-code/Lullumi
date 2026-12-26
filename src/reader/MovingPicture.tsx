@@ -315,7 +315,7 @@ const styles = StyleSheet.create({
   wide: { aspectRatio: 16 / 10 },
   // The whole square painting behind the wide frame, set to show above its middle, where faces are.
   whole: { position: 'absolute', left: 0, right: 0, top: '-8%', aspectRatio: 1 },
-  low: { top: '-32%' },
+  low: { top: '-40%' },
   sparkle: {
     position: 'absolute',
     width: 10,
