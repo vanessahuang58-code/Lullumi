@@ -30,3 +30,14 @@ it('answers plainly when there is no not-found page either', async () => {
   const lost = await open('/nope.html');
   expect([lost.status, await lost.text()]).toEqual([404, 'no such file']);
 });
+
+it('answers plainly when the not-found page fails to load', async () => {
+  let calls = 0;
+  globalThis.fetch = async () => {
+    calls += 1;
+    if (calls > 1) throw new Error('no connection');
+    return new Response('no such file', { status: 404 });
+  };
+  const lost = await open('/nope.html');
+  expect([lost.status, await lost.text()]).toEqual([404, 'no such file']);
+});

@@ -7,7 +7,7 @@
     <title>Lullumi has moved</title>
     <link rel="canonical" href="https://lullumi.app/" />
     <script>
-      const path = location.pathname.replace(/^\/Lullumi/, '');
+      const path = location.pathname.replace(/^\/Lullumi(?=\/|$)/i, '');
       const preview = /^\/pr-preview(\/pr-\d+)(\/.*)?$/.exec(path);
       const page = preview
         ? `https://preview.lullumi.app${preview[1]}${preview[2] ?? '/'}`
