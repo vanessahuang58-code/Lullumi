@@ -56,18 +56,20 @@ const foldingSteps = (printerSetting: string) =>
     '4. Staple along the fold.',
   ].join('\n');
 
-/** How to print and finish the book, for each way to print. */
-const aboutPrinting: Record<SheetLayout, string> = {
-  fold: `${foldingSteps('turn off two-sided printing')}\n\nThe blank sides inside are for drawing. ${aboutPictures}`,
-  foldBothSides: `${foldingSteps('turn on two-sided printing and pick “flip on short edge”')}\n\n${aboutPictures}`,
-  one: `Staple the sheets down the left side. ${aboutPictures}`,
-};
-
-/** What the grown-up can open to read, by way to print. */
-const aboutLabel: Record<SheetLayout, string> = {
-  fold: 'How to fold',
-  foldBothSides: 'How to print and fold',
-  one: 'About printing',
+/** The steps to a finished book, for each way to print, and the words that open them. */
+const howTo: Record<SheetLayout, { readonly label: string; readonly steps: string }> = {
+  fold: {
+    label: 'How to fold',
+    steps: `${foldingSteps('turn off two-sided printing')}\n\nThe blank sides inside are for drawing. ${aboutPictures}`,
+  },
+  foldBothSides: {
+    label: 'How to print and fold',
+    steps: `${foldingSteps('turn on two-sided printing and pick “flip on short edge”')}\n\n${aboutPictures}`,
+  },
+  one: {
+    label: 'About printing',
+    steps: `Staple the sheets down the left side. ${aboutPictures}`,
+  },
 };
 
 /** Choose how a book prints (sheet layout, color or coloring book), see a sheet, then print. */
@@ -91,7 +93,7 @@ export function PrintSetup({
   const pages = printedPages(book, hero, version);
   const sides = toSides(pages, options.layout);
   const sheetCount = sides.length / sheetLayouts[options.layout].sidesPerSheet;
-  const about = aboutPrinting[options.layout];
+  const { label, steps } = howTo[options.layout];
   const pictureCount = printedPictures(pages).size;
 
   function print() {
@@ -158,12 +160,12 @@ export function PrintSetup({
         />
 
         <Tooltip.Root>
-          <Tooltip.Trigger accessibilityHint={about} style={styles.trigger}>
+          <Tooltip.Trigger accessibilityHint={steps} style={styles.trigger}>
             <Text role="body" tone="secondary">
-              {`${sides.flat().length} pages on ${sheetCount} ${sheetCount === 1 ? 'sheet' : 'sheets'} of paper · ${aboutLabel[options.layout]} ⓘ`}
+              {`${sides.flat().length} pages on ${sheetCount} ${sheetCount === 1 ? 'sheet' : 'sheets'} of paper · ${label} ⓘ`}
             </Text>
           </Tooltip.Trigger>
-          <Tooltip.Content>{about}</Tooltip.Content>
+          <Tooltip.Content>{steps}</Tooltip.Content>
         </Tooltip.Root>
 
         {status === 'failed' ? (
@@ -194,8 +196,7 @@ function SheetPreview({
   readonly pages: readonly PrintedPage[];
   readonly layout: SheetLayout;
 } & Omit<PictureToPrint, 'picture'>) {
-  const { aspect, pagesPerSide } = sheetLayouts[layout];
-  const folds = pagesPerSide === 2;
+  const { aspect, folds } = sheetLayouts[layout];
   return (
     <View
       accessibilityLabel={

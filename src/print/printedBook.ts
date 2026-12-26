@@ -10,9 +10,9 @@ import {
 } from '@/stories/starter/reading';
 import { display, paper, sans } from '@/theme/palette';
 
-/** The sheet turned sideways with two upright book pages on it, to fold down the middle. */
+/** What both folding layouts share: a sideways sheet with two book pages, folded down the middle. */
 const folded = {
-  pagesPerSide: 2,
+  folds: true,
   orientation: 'landscape',
   /** Width over height of the paper, for the preview. */
   aspect: 11 / 8.5,
@@ -39,7 +39,7 @@ export const sheetLayouts = {
   one: {
     label: '📄 One page, upright',
     sidesPerSheet: 1,
-    pagesPerSide: 1,
+    folds: false,
     orientation: 'portrait',
     aspect: 8.5 / 11,
     height: '10in',
@@ -173,9 +173,9 @@ export function toSides(
   pages: readonly PrintedPage[],
   layout: SheetLayout,
 ): readonly (readonly PrintedPage[])[] {
-  const { pagesPerSide, sidesPerSheet } = sheetLayouts[layout];
-  if (pagesPerSide === 1) return pages.map((page) => [page]);
-  const perSheet = pagesPerSide * sidesPerSheet;
+  const { folds, sidesPerSheet } = sheetLayouts[layout];
+  if (!folds) return pages.map((page) => [page]);
+  const perSheet = 2 * sidesPerSheet;
   const spare = (perSheet - (pages.length % perSheet)) % perSheet;
   const book: readonly PrintedPage[] = [
     ...pages.slice(0, -1),
