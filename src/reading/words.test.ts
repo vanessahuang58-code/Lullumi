@@ -12,6 +12,15 @@ describe('tokens', () => {
     ]);
   });
 
+  it('keeps the line breaks of a poem, but none before its first word', () => {
+    expect(tokens('\nHush, moon,\nhush.\n\nGoodnight!')).toEqual([
+      { text: 'Hush,', word: 'hush' },
+      { text: 'moon,', word: 'moon' },
+      { text: 'hush.', word: 'hush', breaks: 1 },
+      { text: 'Goodnight!', word: 'goodnight', breaks: 2 },
+    ]);
+  });
+
   it('keeps letters beyond a to z and joins hyphenated words', () => {
     expect(plainWord('Zoë,')).toBe('zoë');
     expect(plainWord('brand-new')).toBe('brandnew');

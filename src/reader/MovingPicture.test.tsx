@@ -8,6 +8,7 @@ import { loadBook } from './books';
 import { MovingPicture } from './MovingPicture';
 
 jest.mock('@/stories/library');
+jest.mock('@/stories/poems');
 jest.mock('./moving');
 jest.mock('@reactive/silk-native', () => ({
   ...jest.requireActual<object>('@reactive/silk-native'),

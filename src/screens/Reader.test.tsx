@@ -49,6 +49,7 @@ const { printBook: mockPrintBook } = jest.requireMock<{ printBook: jest.Mock }>(
 );
 jest.mock('@/stories/choiceArt');
 jest.mock('@/stories/translations');
+jest.mock('@/stories/poems');
 const { mockLoad } = jest.requireMock<{ mockLoad: { fails: number } }>('@/stories/library');
 
 /** Saves settings as another page would while the book stays open. */
@@ -182,6 +183,27 @@ describe('Reader', () => {
     renderReader('night-bakery');
     fireEvent.click(await screen.findByRole('button', { name: /Open the book/ }));
     expect(await screen.findByRole('button', { name: 'Next page' })).toBeTruthy();
+  });
+
+  it('tells a book as a poem once that is picked, and remembers it for the next poem', async () => {
+    renderReader('whale-with-the-hiccups');
+    fireEvent.click(await screen.findByRole('radio', { name: /Poem/ }));
+    await openAs('Arya');
+    expect(
+      await screen.findByText(words(/^Above the sleepy seaside town\na big blue whale/)),
+    ).toBeTruthy();
+    cleanup();
+    renderReader('pancake-mountain');
+    fireEvent.click(await screen.findByRole('button', { name: /Open the book/ }));
+    expect(await screen.findByText(words(/^Dream has an apron/))).toBeTruthy();
+  });
+
+  it('tells a book with no poem as a story, whatever was picked before', async () => {
+    save('reader-settings', { name: 'Arya', telling: 'poem' });
+    renderReader('collected-clouds');
+    fireEvent.click(await screen.findByRole('button', { name: /Open the book/ }));
+    expect(screen.queryByRole('radio', { name: /Poem/ })).toBeNull();
+    expect(await screen.findByText(words(/^Arya collects clouds in glass jars!/))).toBeTruthy();
   });
 
   it('says when a book could not open, and opens it on try again', async () => {

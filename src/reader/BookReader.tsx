@@ -40,6 +40,7 @@ import { canSave, getWordBank, meetSavedWords, toggleSavedWord } from '@/reading
 import { spokenWord } from '@/reading/words';
 import { NameBox } from '@/safety/NameBox';
 import { useKindWords } from '@/safety/useKindWords';
+import { inPoem } from '@/stories/poems';
 import {
   storyPages,
   storyVersion,
@@ -71,6 +72,7 @@ import {
   saveBookmark,
   saveReaderSettings,
   type ReaderSettingsValues,
+  type Telling,
   nameMaxLength,
 } from './settings';
 import {
@@ -137,7 +139,7 @@ type Place =
   | { readonly at: 'print' };
 
 function BookFlow({
-  book,
+  book: asWritten,
   night,
   limited,
   modes,
@@ -149,14 +151,11 @@ function BookFlow({
   readonly modes: ModeSettings;
 }) {
   const glow = night ? buttonGlow.dim : buttonGlow.bright;
-  const { story } = book;
-  const language = book.language ?? 'en';
-  const copy = readerWords[language];
   const ctrl = useController();
   const settings = useSuspense(getReaderSettings);
   const bank = useSuspense(getWordBank);
   const savedWords = new Set(bank.words.map((saved) => saved.word));
-  const bookmark = useSuspense(getBookmark, { book: story.id });
+  const bookmark = useSuspense(getBookmark, { book: asWritten.story.id });
   const nightKey = useClock(nightOf);
   const tonight = useSuspense(getTonight, { night: nightKey });
   const treasure = useSuspense(getTreasure);
@@ -166,6 +165,14 @@ function BookFlow({
    */
   const [changes, setChanges] = useState<Partial<ReaderSettingsValues>>({});
   const hero = { ...settings, ...changes };
+  const { poem } = asWritten;
+  const book =
+    poem && hero.telling === 'poem'
+      ? { ...asWritten, story: inPoem(asWritten.story, poem) }
+      : asWritten;
+  const { story } = book;
+  const language = book.language ?? 'en';
+  const copy = readerWords[language];
   const [place, setPlace] = useState<Place>({ at: 'cover' });
   const [progress, setProgress] = useState<Progress>({ picks: [], keptGoing: false });
   /** Steps whose page the child has read aloud (or skipped), so they turn freely now. */
@@ -696,6 +703,11 @@ function StoriesAsleep({ name, count }: { readonly name: string; readonly count:
   );
 }
 
+const tellingOptions: readonly { readonly value: Telling; readonly text: string }[] = [
+  { value: 'story', text: '📖 Story' },
+  { value: 'poem', text: '🎵 Poem' },
+];
+
 /** The closed book: moving cover art, who the hero is, how the words read, and Open. */
 function Cover({
   book,
@@ -805,6 +817,16 @@ function Cover({
             </Button>
           </Inline>
         )}
+
+        {book.poem ? (
+          <Choices
+            label="How should we tell it?"
+            about="A poem tells the same story in rhyme, with one set of words for every grade."
+            options={tellingOptions}
+            value={hero.telling}
+            onChange={(telling) => onHeroChange({ telling })}
+          />
+        ) : null}
 
         {/* Reading help knows English words only. */}
         {(book.language ?? 'en') === 'en' ? (

@@ -41,13 +41,14 @@ const sentenceBreak = '\u0000';
 
 /**
  * Splits words into sentences the way the recordings were made: after
- * . ! ? or …, with an optional closing quote. Must match `record.py`.
+ * . ! ? or …, with an optional closing quote. A poem's line breaks count as spaces.
+ * Must match `record.py`.
  */
 export function sentences(text: string): string[] {
   return text
     .replace(/([.!?…][”’"]?)\s+/g, `$1${sentenceBreak}`)
     .split(sentenceBreak)
-    .map((sentence) => sentence.trim())
+    .map((sentence) => sentence.replace(/\s+/g, ' ').trim())
     .filter((sentence) => sentence !== '');
 }
 
