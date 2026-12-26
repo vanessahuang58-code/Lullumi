@@ -1,4 +1,96 @@
 /** Each kid's painted layer sheets, in the order of the names in kid-layers.json. */
+import girlNeonLongWaves from '@/assets/avatar/kids/girl/neon-long-waves.webp';
+import girlNeonLongWavesHat from '@/assets/avatar/kids/girl/neon-long-waves-hat.webp';
+import girlNeonHighPonytail from '@/assets/avatar/kids/girl/neon-high-ponytail.webp';
+import girlNeonHighPonytailHat from '@/assets/avatar/kids/girl/neon-high-ponytail-hat.webp';
+import girlNeonTwoBraids from '@/assets/avatar/kids/girl/neon-two-braids.webp';
+import girlNeonTwoBraidsHat from '@/assets/avatar/kids/girl/neon-two-braids-hat.webp';
+import girlNeonSpaceBuns from '@/assets/avatar/kids/girl/neon-space-buns.webp';
+import girlNeonSpaceBunsHat from '@/assets/avatar/kids/girl/neon-space-buns-hat.webp';
+import girlNeonShortBob from '@/assets/avatar/kids/girl/neon-short-bob.webp';
+import girlNeonShortBobHat from '@/assets/avatar/kids/girl/neon-short-bob-hat.webp';
+import girlNeonLittlePigtails from '@/assets/avatar/kids/girl/neon-little-pigtails.webp';
+import girlNeonLittlePigtailsHat from '@/assets/avatar/kids/girl/neon-little-pigtails-hat.webp';
+import girlNeonHalfUpPonytail from '@/assets/avatar/kids/girl/neon-half-up-ponytail.webp';
+import girlNeonHalfUpPonytailHat from '@/assets/avatar/kids/girl/neon-half-up-ponytail-hat.webp';
+import girlNeonCurlyPigtails from '@/assets/avatar/kids/girl/neon-curly-pigtails.webp';
+import girlNeonCurlyPigtailsHat from '@/assets/avatar/kids/girl/neon-curly-pigtails-hat.webp';
+import girlNeonLowBun from '@/assets/avatar/kids/girl/neon-low-bun.webp';
+import girlNeonLowBunHat from '@/assets/avatar/kids/girl/neon-low-bun-hat.webp';
+import girlNeonShaggyWaves from '@/assets/avatar/kids/girl/neon-shaggy-waves.webp';
+import girlNeonShaggyWavesHat from '@/assets/avatar/kids/girl/neon-shaggy-waves-hat.webp';
+import girlNeonLowPonytail from '@/assets/avatar/kids/girl/neon-low-ponytail.webp';
+import girlNeonLowPonytailHat from '@/assets/avatar/kids/girl/neon-low-ponytail-hat.webp';
+import girlNeonSpiralCurls from '@/assets/avatar/kids/girl/neon-spiral-curls.webp';
+import girlNeonSpiralCurlsHat from '@/assets/avatar/kids/girl/neon-spiral-curls-hat.webp';
+import girlNeonCurlyPuffs from '@/assets/avatar/kids/girl/neon-curly-puffs.webp';
+import girlNeonCurlyPuffsHat from '@/assets/avatar/kids/girl/neon-curly-puffs-hat.webp';
+import girlNeonAfro from '@/assets/avatar/kids/girl/neon-afro.webp';
+import girlNeonAfroHat from '@/assets/avatar/kids/girl/neon-afro-hat.webp';
+import girlNeonBoxBraids from '@/assets/avatar/kids/girl/neon-box-braids.webp';
+import girlNeonBoxBraidsHat from '@/assets/avatar/kids/girl/neon-box-braids-hat.webp';
+import girlNeonLocs from '@/assets/avatar/kids/girl/neon-locs.webp';
+import girlNeonLocsHat from '@/assets/avatar/kids/girl/neon-locs-hat.webp';
+import girlNeonBraidedPonytail from '@/assets/avatar/kids/girl/neon-braided-ponytail.webp';
+import girlNeonBraidedPonytailHat from '@/assets/avatar/kids/girl/neon-braided-ponytail-hat.webp';
+import girlNeonLongStraight from '@/assets/avatar/kids/girl/neon-long-straight.webp';
+import girlNeonLongStraightHat from '@/assets/avatar/kids/girl/neon-long-straight-hat.webp';
+import girlNeonSideBraid from '@/assets/avatar/kids/girl/neon-side-braid.webp';
+import girlNeonSideBraidHat from '@/assets/avatar/kids/girl/neon-side-braid-hat.webp';
+import girlNeonMessyTopBun from '@/assets/avatar/kids/girl/neon-messy-top-bun.webp';
+import girlNeonMessyTopBunHat from '@/assets/avatar/kids/girl/neon-messy-top-bun-hat.webp';
+import girlNeonRoseBuns from '@/assets/avatar/kids/girl/neon-rose-buns.webp';
+import girlNeonRoseBunsHat from '@/assets/avatar/kids/girl/neon-rose-buns-hat.webp';
+import girlNeonBraidedCrown from '@/assets/avatar/kids/girl/neon-braided-crown.webp';
+import girlNeonBraidedCrownHat from '@/assets/avatar/kids/girl/neon-braided-crown-hat.webp';
+import girlNeonGlamourWaves from '@/assets/avatar/kids/girl/neon-glamour-waves.webp';
+import girlNeonGlamourWavesHat from '@/assets/avatar/kids/girl/neon-glamour-waves-hat.webp';
+import boyNeonMessy from '@/assets/avatar/kids/boy/neon-messy.webp';
+import boyNeonMessyHat from '@/assets/avatar/kids/boy/neon-messy-hat.webp';
+import boyNeonLongCurtains from '@/assets/avatar/kids/boy/neon-long-curtains.webp';
+import boyNeonLongCurtainsHat from '@/assets/avatar/kids/boy/neon-long-curtains-hat.webp';
+import boyNeonSideSweep from '@/assets/avatar/kids/boy/neon-side-sweep.webp';
+import boyNeonSideSweepHat from '@/assets/avatar/kids/boy/neon-side-sweep-hat.webp';
+import boyNeonSlickBack from '@/assets/avatar/kids/boy/neon-slick-back.webp';
+import boyNeonSlickBackHat from '@/assets/avatar/kids/boy/neon-slick-back-hat.webp';
+import boyNeonSpiky from '@/assets/avatar/kids/boy/neon-spiky.webp';
+import boyNeonSpikyHat from '@/assets/avatar/kids/boy/neon-spiky-hat.webp';
+import boyNeonSpikyTop from '@/assets/avatar/kids/boy/neon-spiky-top.webp';
+import boyNeonSpikyTopHat from '@/assets/avatar/kids/boy/neon-spiky-top-hat.webp';
+import boyNeonBowlCut from '@/assets/avatar/kids/boy/neon-bowl-cut.webp';
+import boyNeonBowlCutHat from '@/assets/avatar/kids/boy/neon-bowl-cut-hat.webp';
+import boyNeonLowPonytail from '@/assets/avatar/kids/boy/neon-low-ponytail.webp';
+import boyNeonLowPonytailHat from '@/assets/avatar/kids/boy/neon-low-ponytail-hat.webp';
+import boyNeonMessyHalfUp from '@/assets/avatar/kids/boy/neon-messy-half-up.webp';
+import boyNeonMessyHalfUpHat from '@/assets/avatar/kids/boy/neon-messy-half-up-hat.webp';
+import boyNeonSidePart from '@/assets/avatar/kids/boy/neon-side-part.webp';
+import boyNeonSidePartHat from '@/assets/avatar/kids/boy/neon-side-part-hat.webp';
+import boyNeonFluffyCurtains from '@/assets/avatar/kids/boy/neon-fluffy-curtains.webp';
+import boyNeonFluffyCurtainsHat from '@/assets/avatar/kids/boy/neon-fluffy-curtains-hat.webp';
+import boyNeonBigSpikes from '@/assets/avatar/kids/boy/neon-big-spikes.webp';
+import boyNeonBigSpikesHat from '@/assets/avatar/kids/boy/neon-big-spikes-hat.webp';
+import boyNeonCurlyTop from '@/assets/avatar/kids/boy/neon-curly-top.webp';
+import boyNeonCurlyTopHat from '@/assets/avatar/kids/boy/neon-curly-top-hat.webp';
+import boyNeonShortCoils from '@/assets/avatar/kids/boy/neon-short-coils.webp';
+import boyNeonShortCoilsHat from '@/assets/avatar/kids/boy/neon-short-coils-hat.webp';
+import boyNeonAfro from '@/assets/avatar/kids/boy/neon-afro.webp';
+import boyNeonAfroHat from '@/assets/avatar/kids/boy/neon-afro-hat.webp';
+import boyNeonCornrows from '@/assets/avatar/kids/boy/neon-cornrows.webp';
+import boyNeonCornrowsHat from '@/assets/avatar/kids/boy/neon-cornrows-hat.webp';
+import boyNeonDreadPonytail from '@/assets/avatar/kids/boy/neon-dread-ponytail.webp';
+import boyNeonDreadPonytailHat from '@/assets/avatar/kids/boy/neon-dread-ponytail-hat.webp';
+import boyNeonTwoCornrowBraids from '@/assets/avatar/kids/boy/neon-two-cornrow-braids.webp';
+import boyNeonTwoCornrowBraidsHat from '@/assets/avatar/kids/boy/neon-two-cornrow-braids-hat.webp';
+import boyNeonTwists from '@/assets/avatar/kids/boy/neon-twists.webp';
+import boyNeonTwistsHat from '@/assets/avatar/kids/boy/neon-twists-hat.webp';
+import boyNeonCurlyMohawk from '@/assets/avatar/kids/boy/neon-curly-mohawk.webp';
+import boyNeonCurlyMohawkHat from '@/assets/avatar/kids/boy/neon-curly-mohawk-hat.webp';
+import boyNeonBraidedBun from '@/assets/avatar/kids/boy/neon-braided-bun.webp';
+import boyNeonBraidedBunHat from '@/assets/avatar/kids/boy/neon-braided-bun-hat.webp';
+import boyNeonLongLocs from '@/assets/avatar/kids/boy/neon-long-locs.webp';
+import boyNeonLongLocsHat from '@/assets/avatar/kids/boy/neon-long-locs-hat.webp';
+import boyNeonBuzzCut from '@/assets/avatar/kids/boy/neon-buzz-cut.webp';
+import boyNeonBuzzCutHat from '@/assets/avatar/kids/boy/neon-buzz-cut-hat.webp';
 import girlLegs from '@/assets/avatar/kids/girl/legs.webp';
 import girlShoesStarSneakers from '@/assets/avatar/kids/girl/shoes-star-sneakers.webp';
 import girlShoesStarSneakersPattern from '@/assets/avatar/kids/girl/shoes-star-sneakers-pattern.webp';
@@ -324,6 +416,9 @@ export interface KidSheets {
   readonly hair: readonly number[];
   /** The same hairstyles, cut to tuck under a hat. */
   readonly hairUnderHat: readonly number[];
+  /** Neon blue strands over each hairstyle, and over it under a hat: the hair behind, then in front. A bald head has none. */
+  readonly neon: readonly (number | undefined)[];
+  readonly neonUnderHat: readonly (number | undefined)[];
 }
 export const kidSheets: Readonly<Record<Kid, KidSheets>> = {
   girl: {
@@ -444,6 +539,58 @@ export const kidSheets: Readonly<Record<Kid, KidSheets>> = {
       girlHairRoseBuns,
       girlHairBraidedCrown,
       girlHairGlamourWaves,
+    ],
+    neon: [
+      girlNeonLongWaves,
+      undefined,
+      girlNeonHighPonytail,
+      girlNeonTwoBraids,
+      girlNeonSpaceBuns,
+      girlNeonShortBob,
+      girlNeonLittlePigtails,
+      girlNeonHalfUpPonytail,
+      girlNeonCurlyPigtails,
+      girlNeonLowBun,
+      girlNeonShaggyWaves,
+      girlNeonLowPonytail,
+      girlNeonSpiralCurls,
+      girlNeonCurlyPuffs,
+      girlNeonAfro,
+      girlNeonBoxBraids,
+      girlNeonLocs,
+      girlNeonBraidedPonytail,
+      girlNeonLongStraight,
+      girlNeonSideBraid,
+      girlNeonMessyTopBun,
+      girlNeonRoseBuns,
+      girlNeonBraidedCrown,
+      girlNeonGlamourWaves,
+    ],
+    neonUnderHat: [
+      girlNeonLongWavesHat,
+      undefined,
+      girlNeonHighPonytailHat,
+      girlNeonTwoBraidsHat,
+      girlNeonSpaceBunsHat,
+      girlNeonShortBobHat,
+      girlNeonLittlePigtailsHat,
+      girlNeonHalfUpPonytailHat,
+      girlNeonCurlyPigtailsHat,
+      girlNeonLowBunHat,
+      girlNeonShaggyWavesHat,
+      girlNeonLowPonytailHat,
+      girlNeonSpiralCurlsHat,
+      girlNeonCurlyPuffsHat,
+      girlNeonAfroHat,
+      girlNeonBoxBraidsHat,
+      girlNeonLocsHat,
+      girlNeonBraidedPonytailHat,
+      girlNeonLongStraightHat,
+      girlNeonSideBraidHat,
+      girlNeonMessyTopBunHat,
+      girlNeonRoseBunsHat,
+      girlNeonBraidedCrownHat,
+      girlNeonGlamourWavesHat,
     ],
     hairUnderHat: [
       girlHairLongWavesHat,
@@ -573,6 +720,58 @@ export const kidSheets: Readonly<Record<Kid, KidSheets>> = {
       boyHairBraidedBun,
       boyHairLongLocs,
       boyHairBuzzCut,
+    ],
+    neon: [
+      boyNeonMessy,
+      undefined,
+      boyNeonLongCurtains,
+      boyNeonSideSweep,
+      boyNeonSlickBack,
+      boyNeonSpiky,
+      boyNeonSpikyTop,
+      boyNeonBowlCut,
+      boyNeonLowPonytail,
+      boyNeonMessyHalfUp,
+      boyNeonSidePart,
+      boyNeonFluffyCurtains,
+      boyNeonBigSpikes,
+      boyNeonCurlyTop,
+      boyNeonShortCoils,
+      boyNeonAfro,
+      boyNeonCornrows,
+      boyNeonDreadPonytail,
+      boyNeonTwoCornrowBraids,
+      boyNeonTwists,
+      boyNeonCurlyMohawk,
+      boyNeonBraidedBun,
+      boyNeonLongLocs,
+      boyNeonBuzzCut,
+    ],
+    neonUnderHat: [
+      boyNeonMessyHat,
+      undefined,
+      boyNeonLongCurtainsHat,
+      boyNeonSideSweepHat,
+      boyNeonSlickBackHat,
+      boyNeonSpikyHat,
+      boyNeonSpikyTopHat,
+      boyNeonBowlCutHat,
+      boyNeonLowPonytailHat,
+      boyNeonMessyHalfUpHat,
+      boyNeonSidePartHat,
+      boyNeonFluffyCurtainsHat,
+      boyNeonBigSpikesHat,
+      boyNeonCurlyTopHat,
+      boyNeonShortCoilsHat,
+      boyNeonAfroHat,
+      boyNeonCornrowsHat,
+      boyNeonDreadPonytailHat,
+      boyNeonTwoCornrowBraidsHat,
+      boyNeonTwistsHat,
+      boyNeonCurlyMohawkHat,
+      boyNeonBraidedBunHat,
+      boyNeonLongLocsHat,
+      boyNeonBuzzCutHat,
     ],
     hairUnderHat: [
       boyHairMessyHat,

@@ -36,6 +36,7 @@ import {
   bottomOf,
   looseBottoms,
   hairColors,
+  neonHair,
   heights,
   type Kid,
   kidLayers,
@@ -571,7 +572,9 @@ function KidChoices({
           <Choices
             strip={strip}
             title="Hair Color"
-            options={hairColors.map(([name, color]) => colorOption(name, color))}
+            options={hairColors.map(([name, color]) =>
+              colorOption(name, name === neonHair.name ? neonHair.swatch : color),
+            )}
             picked={look.hairColor}
             onPick={pick('hair', 'hairColor')}
             size={dot}

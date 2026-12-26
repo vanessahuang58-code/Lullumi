@@ -116,7 +116,10 @@ export const hairColors: readonly Named[] = [
   ['Lavender', '#A88FD6'],
   ['Pink', '#E39AB8'],
   ['Teal', '#4E9A9A'],
+  ['Neon blue', '#222454'],
 ];
+/** The dark hair colour with glowing strands of its own (`neon` in kid-sheets.ts), and how it shows as a swatch. */
+export const neonHair = { name: 'Neon blue', swatch: '#2F6BFF' } as const;
 export const eyeColors: readonly Named[] = [
   ['Dark brown', '#3E2418'],
   ['Brown', '#5A3426'],

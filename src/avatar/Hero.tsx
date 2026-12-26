@@ -27,6 +27,7 @@ import {
   hairColors,
   hairMagic,
   kidLayers,
+  neonHair,
   patternInk,
   patternsFor,
   skinTones,
@@ -205,6 +206,23 @@ function headSheet(look: LookValues, hat: boolean) {
   };
 }
 
+/** Glowing strands over the hair, when its colour has them. */
+function Neon({
+  look,
+  hat,
+  layer,
+}: {
+  readonly look: LookValues;
+  readonly hat: boolean;
+  readonly layer: 'behind' | 'front';
+}) {
+  const sheets = kidSheets[look.kid];
+  const source = (hat ? sheets.neonUnderHat : sheets.neon)[look.hairStyle];
+  if (source === undefined || hairColors[look.hairColor]![0] !== neonHair.name) return null;
+  const box = kidLayers[look.kid].heads[look.hairStyle]!;
+  return <Frame source={source} box={box} index={layer === 'behind' ? 0 : 1} count={2} />;
+}
+
 /** The fire or electricity cut to the shape of the hairstyle. */
 function magicSheet(look: LookValues, magic: HairMagic) {
   return {
@@ -264,6 +282,7 @@ function HairBehind({
       <Frame {...sheet} index={headFrame.hairBehind} tint={hair} />
       {magic ? <Frame {...magicSheet(look, magic)} index={magicFrame.hairBehind} /> : null}
       <Frame {...sheet} index={headFrame.shadeBehind} />
+      <Neon look={look} hat={hat} layer="behind" />
     </>
   );
 }
@@ -301,6 +320,7 @@ function Head({
       <Frame {...sheet} index={headFrame.hair} tint={hair} />
       {magic ? <Frame {...magicSheet(look, magic)} index={magicFrame.hair} /> : null}
       <Frame {...sheet} index={headFrame.shade} />
+      <Neon look={look} hat={hat} layer="front" />
       {magic ? <MagicLayer look={look} magic={magic} layer="over" still={still} /> : null}
       {earring && !underHair ? (
         <Earring kid={look.kid} name={earring.frame} at={earLobe[look.kid]} />
