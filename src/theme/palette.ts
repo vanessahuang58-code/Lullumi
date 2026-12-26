@@ -83,6 +83,14 @@ export const schemeSurfaces = {
   },
 } as const;
 
+/** The story maker's boxes and button by day: the lightest lavender, soft on the cream paper. */
+export const lavender = {
+  mist: '#f5f1ff',
+  /** The box that is picked. */
+  picked: '#e4dbff',
+  edge: '#d5caf5',
+} as const;
+
 /** Day and Night mode's own colors: the claw machine, stickers, lights-off and the warm filter. */
 export const modeColors = {
   /** The claw machine's capsules, one per slot. */
