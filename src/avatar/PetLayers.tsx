@@ -10,7 +10,6 @@ import {
   petBodyThings,
   petEyeColors,
   petFrame,
-  petFurColors,
   petHeadThings,
   petLayers,
   petThingScale,
@@ -48,7 +47,7 @@ export function PetLayers({
   const source = petLayerSheets[pet][part]!;
   const frames = petFrame.markings + info.markings.length;
   const face = part === 'head' || info.parts.length === 1;
-  const furHex = petFurColors[look.petFur]?.[1] ?? '';
+  const furHex = ''; // fur always stays as painted
   const eyeHex = info.eyeColor ? (petEyeColors[look.petEye]?.[1] ?? '') : '';
   const marking = markingsFor(look.companion)[look.petMarkings] ?? 'None';
 

@@ -30,7 +30,6 @@ import {
   markingsFor,
   patternsFor,
   petEyeColors,
-  petFurColors,
   petLayers,
   petSexes,
   thingsFor,
@@ -344,19 +343,14 @@ function friendFace(c: (typeof companions)[number], name: string): Option {
 }
 
 /** The dress-up page's tabs, in the order of their icons in the tab sheet. */
-const friendTabs = [
-  'Head Accessory',
-  'Body Accessory',
-  'Color & Pattern',
-  'Style Details',
-] as const;
+const friendTabs = ['Head Accessory', 'Body Accessory', 'Markings', 'Style Details'] as const;
 type FriendTab = 0 | 1 | 2 | 3;
 
 /**
  * Page 3, "Customize Your Companion!": the friend picked on page 2, dressed up
- * at once. Four tabs: a head thing, a body thing, fur colour and markings
- * (each friend has its own), and girl or boy (girls get eyelashes) and eye
- * colour. Fur colours also sit along the bottom. Its name stays its own, and
+ * at once. Four tabs: a head thing, a body thing, markings (each friend has
+ * its own), and girl or boy (girls get eyelashes) and eye colour. Fur always
+ * stays as Vanessa painted it. Its name stays its own, and
  * the Moonmoths come as they are.
  */
 function Friend({ look, set }: PageProps) {
@@ -373,7 +367,7 @@ function Friend({ look, set }: PageProps) {
     );
   }
   const info = petLayers[pet];
-  const fur = petFurColors[look.petFur]?.[1] || info.fur;
+  const fur = info.fur;
   const cell = { w: 76, h: 66 };
   const things = (kind: 'head' | 'body') =>
     thingsFor(look.companion, kind).map((name, i) =>
@@ -454,35 +448,9 @@ function Friend({ look, set }: PageProps) {
       </View>
       <Parchment>
         <View style={styles.gridBox}>{grid}</View>
-        <View style={styles.swatchBar}>
-          <View style={styles.swatchBox}>
-            <OptionRow
-              title="Fur Color"
-              options={petFurColors.map(([name, color]) =>
-                color ? colorOption(name, color) : thumbOrDrawn(companion, name),
-              )}
-              picked={look.petFur}
-              onPick={set('petFur')}
-              size={{ w: 42, h: 42 }}
-            />
-          </View>
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel="Markings"
-            onPress={() => setTab(2)}
-            style={styles.pawBox}
-          >
-            <TabIcon index={4} />
-          </Pressable>
-        </View>
       </Parchment>
     </View>
   );
-}
-
-/** The friend's own face, for its natural fur. */
-function thumbOrDrawn(c: (typeof companions)[number], name: string): Option {
-  return { ...friendFace(c, name), round: true };
 }
 
 /** A tab's picture (a hat, a shirt, a paint palette or sparkles), or the paw. */
