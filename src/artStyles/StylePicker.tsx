@@ -16,6 +16,8 @@ import { Image, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { brand } from '@/theme/palette';
 
 import type { ArtStyle } from './catalog';
+import type { NewLook } from './photo/newLook';
+import { PhotoMatch, Swatches } from './photo/PhotoMatch';
 import type { Ranked } from './recommend';
 import { stylePicture } from './samples';
 
@@ -27,6 +29,9 @@ interface Props {
   /** The picked style's number; nothing picked means the best fit. */
   readonly picked: number | undefined;
   readonly onPick: (number: number | undefined) => void;
+  /** A look made from a photo, used instead of a style. */
+  readonly newLook: NewLook | undefined;
+  readonly onNewLook: (look: NewLook | undefined) => void;
 }
 
 /** Families spell colours both ways; search treats them the same. */
@@ -43,7 +48,7 @@ const aboutLooks =
  * "Pick a look": the styles that fit the story best in one row, with every other one a tap
  * away, so nobody scrolls through the whole catalog.
  */
-export function StylePicker({ top, more, picked, onPick }: Props) {
+export function StylePicker({ top, more, picked, onPick, newLook, onNewLook }: Props) {
   const [showMore, setShowMore] = useState(false);
   const [search, setSearch] = useState('');
   // A pick from "See more" stays in sight in the row, so it is never chosen but hidden.
@@ -85,8 +90,14 @@ export function StylePicker({ top, more, picked, onPick }: Props) {
         accessibilityLabelledBy="story-look"
         testID="style-picks"
       >
+        {newLook ? <NewLookCard look={newLook} onDrop={() => onNewLook(undefined)} /> : null}
         {row.map((r, i) => card(r, i < top.length ? i : undefined))}
       </ScrollView>
+      <PhotoMatch
+        styles={[...top, ...more].map((r) => r.style)}
+        onPick={onPick}
+        onNewLook={onNewLook}
+      />
       {more.length ? (
         showMore ? (
           <Stack gap="3" testID="more-styles">
@@ -235,6 +246,38 @@ function StyleCard({ style, why, rank, picked, onPress }: CardProps) {
         </Dialog.Root>
       ) : null}
     </>
+  );
+}
+
+/** The look made from the family's photo, picked until they tap it or pick a style. */
+function NewLookCard({ look, onDrop }: { readonly look: NewLook; readonly onDrop: () => void }) {
+  return (
+    <Card
+      interactive="true"
+      padding="0"
+      radius="lg"
+      style={[styles.card, styles.picked]}
+      accessibilityRole="radio"
+      accessibilityLabel={`Your new look. ${look.look}`}
+      {...a11yState({ checked: true })}
+      onPress={onDrop}
+      testID="picked-new-look"
+    >
+      <View style={styles.art}>
+        <Swatches palette={look.palette} style={styles.picture} />
+        <Text role="bodySm" style={[styles.badge, styles.check]}>
+          ✓ Picked
+        </Text>
+      </View>
+      <Stack gap="1" style={styles.words}>
+        <Heading level="4" size="sm">
+          Your new look
+        </Heading>
+        <Text role="bodySm" tone="secondary">
+          {look.look}
+        </Text>
+      </Stack>
+    </Card>
   );
 }
 

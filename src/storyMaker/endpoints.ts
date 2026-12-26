@@ -1,6 +1,7 @@
 import { Collection, Endpoint, Entity, Invalidate } from '@data-client/endpoint';
 
 import { styleForStory } from '@/artStyles/forStory';
+import { type NewLook, recipeFor } from '@/artStyles/photo/newLook';
 import type { StarterStory } from '@/stories/starter/types';
 import { bookmarkName } from '@/reader/settings';
 import { findWorry } from '@/safety/worry';
@@ -51,6 +52,8 @@ export class MadeStory extends Entity {
   readonly place?: Habitat;
   /** The art style picked for its pictures: a style's number in src/artStyles/catalog.json. */
   readonly pictureStyle?: number;
+  /** A look made from the family's photo, which its pictures use instead of pictureStyle. */
+  readonly newLook?: NewLook;
 
   static override key = 'MadeStory';
 }
@@ -70,7 +73,10 @@ function savedIds(): readonly string[] {
   return Array.isArray(saved) ? saved : [];
 }
 
-type SavedStory = Pick<MadeStory, 'id' | 'story' | 'kind' | 'heard' | 'place' | 'pictureStyle'>;
+type SavedStory = Pick<
+  MadeStory,
+  'id' | 'story' | 'kind' | 'heard' | 'place' | 'pictureStyle' | 'newLook'
+>;
 
 /** A saved story, or undefined when it is gone or can't be read. */
 function savedStory(id: string): SavedStory | undefined {
@@ -110,6 +116,7 @@ function savedNotebook(): Notebook {
 export type MakeStoryInput = Omit<StoryRequest, 'notebook'> & {
   /** The art style the family picked; the story's best fit is saved when it doesn't suit it. */
   readonly pictureStyle?: number;
+  readonly newLook?: NewLook;
 };
 
 class AllMadeTodayError extends Error {
@@ -122,14 +129,15 @@ class AllMadeTodayError extends Error {
  * the shelf. Rejects once the day's new stories are all made.
  */
 export const makeStory = new Endpoint(
-  async ({ pictureStyle: picked, ...input }: MakeStoryInput) => {
+  async ({ pictureStyle: picked, newLook, ...input }: MakeStoryInput) => {
     if (!storyIsLeft()) throw new AllMadeTodayError();
     const made = await makeSafely(input);
+    const bedtime = made.kind === 'bedtime' || made.story.mood === 'bedtime';
     const pictureStyle = styleForStory(
       input.idea,
       {
         title: made.story.title,
-        bedtime: made.kind === 'bedtime' || made.story.mood === 'bedtime',
+        bedtime,
         scenes: made.story.scenes,
       },
       picked,
@@ -146,6 +154,7 @@ export const makeStory = new Endpoint(
       heard: made.heard,
       place: made.place,
       pictureStyle,
+      ...(newLook && { newLook: { ...newLook, recipe: recipeFor(newLook, bedtime) } }),
     };
     const gone = keepStory(values.id).map((old) => ({ id: old }));
     save(storyName(values.id), values);

@@ -56,3 +56,11 @@ The fun fact also says where the style came from (`recipes/inspiration.mjs`, sum
 book may show it), other artists as
 "artists like ..." with no pictures shown, and living picture-book artists or studios only by the
 kind of art, never by name.
+
+## Matching a photo of a book page
+
+In the story maker, "Match a book you love" reads the look of a photo on the family's own device
+(`src/artStyles/photo/`). `photo-match/train.py` teaches it from the style samples and painted books
+and writes `src/artStyles/photo/model.json`; its first lines say how to run it. Run it again after
+adding either, or new ones are never found. `photo-match/materials.json` says what each style is made
+with, for the first guess at a new look: add new styles there too.
