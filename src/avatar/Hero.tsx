@@ -50,6 +50,14 @@ const drift = [
   css.keyframes({ '0%': { opacity: 0.2 }, '50%': { opacity: 1 }, '100%': { opacity: 0.2 } }),
 ] as const;
 
+/** Vapor leaves the head, thins and fades. A second puff, half a cycle later, keeps the glow even. */
+const vapor = css.keyframes({
+  '0%': { opacity: 0, transform: [{ scale: 0.8 }] },
+  '35%': { opacity: 0.9, transform: [{ scale: 0.93 }] },
+  '65%': { opacity: 0.7, transform: [{ scale: 1.04 }] },
+  '100%': { opacity: 0, transform: [{ scale: 1.17 }] },
+});
+
 /** Eyelids close and open: once, then later a quick double blink. */
 const blinkFor = (h: number) =>
   css.keyframes({
@@ -156,7 +164,11 @@ export function Hero({
         ]}
       >
         {magic ? <MagicLayer look={look} magic={magic} layer="behind" still={still} /> : null}
-        {painted.map((a) => (a.back ? <PieceOn key={a.name} look={look} name={a.back} /> : null))}
+        {painted.map((a) =>
+          a.back ? (
+            <PieceOn key={a.name} look={look} name={a.back} drifts={a.vapor && !still} />
+          ) : null,
+        )}
         {head ? <HairBehind look={look} hat={worn.some((a) => a.hat)} magic={magic} /> : null}
         {clothes ? <Clothes look={look} bag={worn.find((a) => a.sheet === 'held')} /> : null}
         {painted.map((a) =>
@@ -486,26 +498,45 @@ function Bag({
 }
 
 /** A painted accessory cut to fit this kid. */
-function PieceOn({ look, name }: { readonly look: LookValues; readonly name: string }) {
+function PieceOn({
+  look,
+  name,
+  drifts = false,
+}: {
+  readonly look: LookValues;
+  readonly name: string;
+  /** Whether it floats away from the head like vapor, over and over. */
+  readonly drifts?: boolean;
+}) {
   const piece = pieceFor(name, look.kid);
   if (!piece) return null;
-  const {
-    source,
-    box: [x, y, w, h],
-    under = [],
-    lift,
-  } = piece;
+  const { source, under = [], lift, by } = piece;
   const layers = kidLayers[look.kid];
+  const [x, y, w, h] = by?.[layers.hair[look.hairStyle]!] ?? piece.box;
   const outfit = layers.outfits[look.outfit]!.name;
   const up = lift?.[layers.hair[look.hairStyle]!] ?? 0;
-  return (
-    <Frame
-      source={source}
-      box={[x, y - up, w, h]}
-      index={under.indexOf(outfit) + 1}
-      count={under.length + 1}
-    />
-  );
+  const art = { source, index: under.indexOf(outfit) + 1, count: under.length + 1 };
+  if (!drifts) return <Frame {...art} box={[x, y - up, w, h]} />;
+  return (['0s', '-3.5s'] as const).map((delay) => (
+    <Animated.View
+      key={delay}
+      pointerEvents="none"
+      style={{
+        position: 'absolute',
+        left: x,
+        top: y - up,
+        width: w,
+        height: h,
+        animationName: vapor,
+        animationDuration: '7s',
+        animationDelay: delay,
+        animationIterationCount: 'infinite',
+        animationTimingFunction: 'linear',
+      }}
+    >
+      <Frame {...art} box={[0, 0, w, h]} />
+    </Animated.View>
+  ));
 }
 
 /** Something worn around the head, front or back, or around the neck. */

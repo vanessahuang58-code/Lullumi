@@ -329,6 +329,8 @@ export interface Accessory {
   readonly back?: string;
   /** Whether that part stands apart from the front: then only the kid shows it, not its picture in the picker. */
   readonly apart?: true;
+  /** Whether the part behind drifts outward and fades, like vapor. */
+  readonly vapor?: true;
   /** Whether it goes over the clothes and under the chin. */
   readonly under?: true;
   /** Whether it holds on to hair, so a kid with none wears it on a soft band. */
@@ -341,6 +343,15 @@ export interface Accessory {
 export const accessories = [
   { name: 'Fire hair', place: 'head', sheet: 'hair', frame: 'fire' },
   { name: 'Electric hair', place: 'head', sheet: 'hair', frame: 'electric' },
+  {
+    name: 'Energy crown',
+    place: 'head',
+    sheet: 'piece',
+    frame: 'energy',
+    back: 'energyBehind',
+    vapor: true,
+    tall: true,
+  },
   { name: 'Star cap', place: 'head', sheet: 'piece', frame: 'cap', hat: true },
   { name: 'Star beanie', place: 'head', sheet: 'piece', frame: 'beanie', hat: true, tall: true },
   {
@@ -404,6 +415,8 @@ export const accessories = [
   { name: 'Star earrings', place: 'ears', sheet: 'worn', frame: 'starEarring' },
   { name: 'Hoop earrings', place: 'ears', sheet: 'worn', frame: 'hoop' },
   { name: 'Diamond chain', place: 'neck', sheet: 'piece', frame: 'chain', only: 'boy' },
+  { name: 'Gold chain', place: 'neck', sheet: 'piece', frame: 'goldChain' },
+  { name: 'Iced-out chain', place: 'neck', sheet: 'piece', frame: 'iced' },
   { name: 'Star necklace', place: 'neck', sheet: 'piece', frame: 'starNecklace' },
   { name: 'Bow tie', place: 'neck', sheet: 'piece', frame: 'bowtie' },
   { name: 'Cozy scarf', place: 'neck', sheet: 'worn', frame: 'scarf', under: true },

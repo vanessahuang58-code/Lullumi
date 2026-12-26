@@ -768,9 +768,11 @@ function KidChoices({
           options={[noneOption('None')].concat(
             own.map((a) => {
               const accessory = all[a]!;
-              const { name, place, sheet, back } = accessory;
+              const { name, place, sheet, back, vapor } = accessory;
               const wearing = { ...look, accessories: [a] };
-              if (sheet === 'hair') return kidOption(name, wearing, 'all', closeUp.magic[kid]);
+              // A glow shows best around the kid's own head.
+              if (sheet === 'hair' || vapor)
+                return kidOption(name, wearing, 'all', closeUp.magic[kid]);
               // Worn on the back, so only the kid shows what it is.
               if (place === 'bag' && back)
                 return kidOption(name, wearing, 'all', closeUp.back[kid]);

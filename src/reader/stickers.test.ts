@@ -6,7 +6,7 @@ import { accessories } from '@/avatar/options';
 import { stickerParts } from './stickers';
 
 describe('stickerParts', () => {
-  it('draws everything worn on the head but the glow of fire and electric hair', () => {
+  it('draws everything worn on the head but glows', () => {
     const look = startingLook('girl', 3);
     const missing = accessories
       .filter(({ place }, i) => {
@@ -14,6 +14,6 @@ describe('stickerParts', () => {
         return place === 'head' && over.length === 0;
       })
       .map(({ name }) => name);
-    expect(missing).toEqual(['Fire hair', 'Electric hair']);
+    expect(missing).toEqual(['Fire hair', 'Electric hair', 'Energy crown']);
   });
 });
