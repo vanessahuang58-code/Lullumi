@@ -199,10 +199,12 @@ export interface FittedSheet {
 export const fitted = wornJson as unknown as Readonly<
   Record<'worn' | 'held' | 'smiles', FittedSheet>
 >;
-/** How large each kid's head is for its eye-gap, and how much higher its hats sit. */
-export const headFit: Readonly<Record<Kid, { readonly scale: number; readonly up: number }>> = {
-  girl: { scale: 1, up: 0 },
-  boy: { scale: 1.1, up: 0.05 },
+/** How large each kid's head is for its eye-gap, and how much higher its hats and scarves sit. */
+export const headFit: Readonly<
+  Record<Kid, { readonly scale: number; readonly up: number; readonly neckUp: number }>
+> = {
+  girl: { scale: 1, up: 0, neckUp: 0 },
+  boy: { scale: 1.1, up: 0.05, neckUp: 0.17 },
 };
 /** The middle of each kid's mouth, in eye-gaps from the point between the eyes. */
 export const mouth: Readonly<Record<Kid, readonly [number, number]>> = {
@@ -216,10 +218,15 @@ export const collar: Readonly<Record<Kid, readonly [number, number]>> = {
   boy: [190, 268],
 };
 
-/** Each kid's visible ear lobe, where an earring hangs. */
+/** The hole in each kid's visible ear lobe, where an earring hangs. */
 export const earLobe: Readonly<Record<Kid, readonly [number, number]>> = {
-  girl: [125, 171],
-  boy: [94, 224],
+  girl: [142.5, 181.5],
+  boy: [86, 222],
+};
+/** Hairstyles that fall over the lobe: the earring hangs a little further back, partly under the hair. */
+export const hairOverLobe: Readonly<Record<string, readonly [number, number]>> = {
+  'Wavy bob': [131, 179],
+  'Bob and bun': [131, 179],
 };
 
 /** A painted companion: its body and its nodding head, drawn the same size. */

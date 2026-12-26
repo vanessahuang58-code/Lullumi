@@ -10,6 +10,7 @@ import {
   eyes,
   fitted,
   freckleDots,
+  hairOverLobe,
   headFit,
   heldSheet,
   kidSize,
@@ -128,7 +129,8 @@ export function Hero({
   const worn: readonly Accessory[] =
     parts === 'all' ? look.accessories.flatMap((a) => accessories[a] ?? []) : [];
   const placed = worn.flatMap((a) => placeAccessory(kid, a.name as AccessoryName) ?? []);
-  const fits = worn.filter((a) => a.sheet === 'worn');
+  const fits = worn.filter((a) => a.sheet === 'worn' && a.place !== 'ears');
+  const earring = worn.find((a) => a.place === 'ears');
   const head = parts !== 'clothes';
   const clothes = parts !== 'head';
 
@@ -151,9 +153,11 @@ export function Hero({
         {clothes ? <Clothes look={look} bag={worn.some((a) => a.sheet === 'held')} /> : null}
         {placed.filter((p) => !p.front).map(renderPlaced)}
         {fits.map((a) =>
-          a.under ? <OnHead key={a.name} kid={kid} name={String(a.frame)} /> : null,
+          a.under ? <OnHead key={a.name} kid={kid} name={String(a.frame)} neck /> : null,
         )}
-        {head ? <Head look={look} hat={worn.some((a) => a.hat)} still={still} /> : null}
+        {head ? (
+          <Head look={look} hat={worn.some((a) => a.hat)} still={still} earring={earring} />
+        ) : null}
         {placed.filter((p) => p.front).map(renderPlaced)}
         {fits.map((a) =>
           a.under ? null : <OnHead key={a.name} kid={kid} name={String(a.frame)} />,
@@ -189,21 +193,28 @@ function Head({
   look,
   hat,
   still,
+  earring,
 }: {
   readonly look: LookValues;
   readonly hat: boolean;
   readonly still: boolean;
+  readonly earring: Accessory | undefined;
 }) {
   const { hair, ...sheet } = headSheet(look, hat);
   const skin = skinTones[look.skin]![1];
   const box = kidLayers[look.kid].face;
   const paint = { source: kidSheets[look.kid].face, count: faceFrame.count };
   const lidBox = [0, 0, box[2], box[3]] as const;
+  const underHair = hairOverLobe[kidLayers[look.kid].hair[look.hairStyle]!];
   return (
     <>
       <Frame {...sheet} index={headFrame.skin} tint={skin} />
+      {earring && underHair ? <Earring kid={look.kid} name={earring.frame} at={underHair} /> : null}
       <Frame {...sheet} index={headFrame.hair} tint={hair} />
       <Frame {...sheet} index={headFrame.shade} />
+      {earring && !underHair ? (
+        <Earring kid={look.kid} name={earring.frame} at={earLobe[look.kid]} />
+      ) : null}
       <Frame {...paint} box={box} index={faceFrame.blush} />
       <Freckles kid={look.kid} amount={look.freckles} />
       <Frame {...paint} box={box} index={faceFrame.iris} tint={eyeColors[look.eye]![1]} />
@@ -310,17 +321,48 @@ function Bag({ kid, outfit }: { readonly kid: Kid; readonly outfit: number }) {
   );
 }
 
-/** Something worn around the head, front or back. */
-function OnHead({ kid, name }: { readonly kid: Kid; readonly name: string }) {
-  const { scale, up } = headFit[kid];
+/** Something worn around the head, front or back, or around the neck. */
+function OnHead({
+  kid,
+  name,
+  neck = false,
+}: {
+  readonly kid: Kid;
+  readonly name: string;
+  readonly neck?: boolean;
+}) {
+  const { scale, up, neckUp } = headFit[kid];
   return (
     <Fitted
       source={wornSheet}
       sheet="worn"
       index={fitted.worn.names.indexOf(name)}
       kid={kid}
-      at={[0, -up * scale]}
+      at={[0, -(neck ? neckUp : up) * scale]}
       scale={scale}
+    />
+  );
+}
+
+/** An earring hanging straight down from the hole in the lobe at `at`. */
+function Earring({
+  kid,
+  name,
+  at: [x, y],
+}: {
+  readonly kid: Kid;
+  readonly name: string | number;
+  readonly at: readonly [number, number];
+}) {
+  const { frame, names } = fitted.worn;
+  const s = face(kid).gap * headFit[kid].scale;
+  const [fx, fy, w, h] = [frame[0] * s, frame[1] * s, frame[2] * s, frame[3] * s];
+  return (
+    <Frame
+      source={wornSheet}
+      box={[x + fx, y + fy, w, h]}
+      index={names.indexOf(String(name))}
+      count={names.length}
     />
   );
 }
@@ -524,7 +566,7 @@ function placeAccessory(kid: Kid, name: AccessoryName): Placed | undefined {
     cy: py + dy * gap,
     w: w * gap,
     turn: 0,
-    front: accessory.place === 'ears',
+    front: false,
   });
   switch (accessory.name) {
     case 'Star clip':
@@ -535,10 +577,6 @@ function placeAccessory(kid: Kid, name: AccessoryName): Placed | undefined {
       return onHead(-1.42, -0.7, 0.85, -12);
     case 'Butterfly clip':
       return onHead(-1.42, -0.72, 0.95, -12);
-    case 'Star earrings':
-      return below(earLobe[kid], 0.2, 0.56);
-    case 'Hoop earrings':
-      return below(earLobe[kid], 0.16, 0.44);
     case 'Star necklace':
       return below(collar[kid], 0.12, kid === 'girl' ? 0.7 : 0.8);
     case 'Bow tie':
