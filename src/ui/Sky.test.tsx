@@ -10,20 +10,22 @@ function DayButton() {
   return <Pressable testID="day" onPress={() => pick('daytime')} />;
 }
 
-const opacity = (id: string) => getComputedStyle(screen.getByTestId(id)).opacity;
-
 describe('Sky', () => {
-  it('shows a world for good only once its vibe is picked', () => {
+  it('brings up the day once its vibe is picked, over the sky before it', () => {
     render(
       <WorldMoodProvider>
         <Sky />
         <DayButton />
       </WorldMoodProvider>,
     );
-    expect([opacity('picked-day'), opacity('picked-night')]).toEqual(['0', '0']);
+    expect(screen.queryByTestId('sky-from-daytime')).toBeNull();
 
     fireEvent.click(screen.getByTestId('day'));
 
-    expect([opacity('picked-day'), opacity('picked-night')]).toEqual(['1', '0']);
+    const skies = Array.from(screen.getByTestId('sky').children);
+    expect(skies.map((sky) => sky.getAttribute('data-testid'))).toEqual([
+      'sky-from-start',
+      'sky-from-daytime',
+    ]);
   });
 });

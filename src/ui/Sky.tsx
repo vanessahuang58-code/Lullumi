@@ -1,5 +1,6 @@
 import { useReducedMotion } from '@reactive/silk-native';
 import { Image } from 'expo-image';
+import { useState } from 'react';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import Animated, { css, steps } from 'react-native-reanimated';
 
@@ -48,16 +49,18 @@ const twinkles = [
 
 /**
  * The painted world behind the pages. The galaxy slowly turns to sunrise, then
- * to a fairy tale above the clouds, and back again. Once someone picks a vibe
- * (`useWorldMood`), its world comes up within seconds and stays. It lives
- * behind every screen, so moving between pages never restarts it. Only the
- * colors change, so it runs with reduced motion too; the twinkling stars hold still.
+ * to a fairy tale above the clouds, and back again, for good. Picking a vibe
+ * (`useWorldMood`) brings its world up within seconds, and the slow change goes
+ * on from there. It lives behind every screen, so moving between pages never
+ * restarts it. Only the colors change, so it runs with reduced motion too; the
+ * twinkling stars hold still.
  */
 export function Sky() {
-  // The later paintings wait for the page to run, so they never slow its first look.
-  const hydrated = useHydrated();
-  const still = useReducedMotion();
   const [mood] = useWorldMood();
+  // The newest drift fades in over the one before it, so a pick never jumps.
+  const [drifts, setDrifts] = useState([{ id: 0, mood }]);
+  const last = drifts[drifts.length - 1];
+  if (last.mood !== mood) setDrifts([last, { id: last.id + 1, mood }]);
   return (
     <View
       style={[StyleSheet.absoluteFill, styles.sky]}
@@ -67,30 +70,42 @@ export function Sky() {
       aria-hidden
       testID="sky"
     >
+      {drifts.map(({ id, mood: from }) => (
+        <Animated.View
+          key={id}
+          style={[StyleSheet.absoluteFill, id > 0 && pick.arrives]}
+          testID={from ? `sky-from-${from}` : 'sky-from-start'}
+        >
+          <Drift fromDay={from === 'daytime'} />
+        </Animated.View>
+      ))}
+    </View>
+  );
+}
+
+/** The slow change from galaxy to day and back, starting at either end. */
+function Drift({ fromDay }: { readonly fromDay: boolean }) {
+  // The later paintings wait for the page to run, so they never slow its first look.
+  const hydrated = useHydrated();
+  const still = useReducedMotion();
+  const start = fromDay && dawn.fromDay;
+  return (
+    <>
       <NightPainting still={still} />
       {hydrated ? (
         <>
-          <Animated.View style={[StyleSheet.absoluteFill, dawn.layer, dawn.sunrise]}>
+          <Animated.View style={[StyleSheet.absoluteFill, dawn.layer, dawn.sunrise, start]}>
             <Painting source={sunrise} />
           </Animated.View>
-          <Animated.View style={[StyleSheet.absoluteFill, dawn.layer, dawn.day]}>
-            <DayPainting />
-          </Animated.View>
           <Animated.View
-            style={[StyleSheet.absoluteFill, pick.layer, mood === 'bedtime' && pick.up]}
-            testID="picked-night"
-          >
-            <NightPainting still={still || mood !== 'bedtime'} />
-          </Animated.View>
-          <Animated.View
-            style={[StyleSheet.absoluteFill, pick.layer, mood === 'daytime' && pick.up]}
-            testID="picked-day"
+            style={[StyleSheet.absoluteFill, dawn.layer, dawn.day, start]}
+            testID="day-painting"
           >
             <DayPainting />
           </Animated.View>
         </>
       ) : null}
-    </View>
+    </>
   );
 }
 
@@ -137,8 +152,11 @@ const styles = StyleSheet.create({
 });
 
 const pick = css.create({
-  layer: { opacity: 0, transitionProperty: 'opacity', transitionDuration: '2.5s' },
-  up: { opacity: 1 },
+  arrives: {
+    animationName: css.keyframes({ '0%': { opacity: 0 }, '100%': { opacity: 1 } }),
+    animationDuration: '2.5s',
+    animationTimingFunction: 'ease-in-out',
+  },
 });
 
 const dawn = css.create({
@@ -151,6 +169,8 @@ const dawn = css.create({
     // the screen redraws once a second instead of sixty times.
     animationTimingFunction: steps(fadeSeconds),
   },
+  // As if the way from galaxy to day had just ended.
+  fromDay: { animationDelay: `-${dawnSeconds}s` },
   sunrise: { animationName: comesUp(holdSeconds) },
   day: { animationName: comesUp(2 * holdSeconds + fadeSeconds) },
 });
