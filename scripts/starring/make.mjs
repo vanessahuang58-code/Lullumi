@@ -53,15 +53,15 @@ await tab.evaluate((source) => {
   };
   /**
    * What must lie over a flat `base` to give the colour `v` back: as clear as
-   * can be, but at least `least` solid.
+   * can be, but at least `least` solid. Tiny differences are only the painting's grain.
    */
   const over = (v, base, least) => {
     let a = 0;
     for (let k = 0; k < 3; k++) {
       const d = v[k] - base[k];
-      a = Math.max(a, d < 0 ? -d / base[k] : d / (255 - base[k]));
+      a = Math.max(a, d < 0 ? -d / base[k] : d / Math.max(40, 255 - base[k]));
     }
-    a = Math.max(least, a < 0.025 ? 0 : a);
+    a = Math.max(least, a < 0.04 ? 0 : a);
     return a === 0 ? [0, 0, 0, 0] : [...v.map((c, k) => (c - (1 - a) * base[k]) / a), a];
   };
   window.kit = { canvas, over, draw: new Function(`return ${source}`)()() };
@@ -119,6 +119,19 @@ const scenes = await Promise.all(
           d[at + 3] = alpha * 255;
         };
         const white = [255, 255, 255];
+        /** Whether pajamas are close by on every side, as around a printed star. */
+        const onCloth = (x, y) =>
+          [
+            [1, 0],
+            [-1, 0],
+            [0, 1],
+            [0, -1],
+          ].every(([dx, dy]) => {
+            for (let step = 1; step <= 34; step++) {
+              if (m[((y + dy * step) * N + x + dx * step) * 4 + 1] > 128) return true;
+            }
+            return false;
+          });
         for (let y = 0; y < h; y++) {
           for (let x = 0; x < w; x++) {
             const i = ((y + y0) * N + x + x0) * 4;
@@ -126,7 +139,10 @@ const scenes = await Promise.all(
             if (m[i + 2] <= 60) continue;
             const v = [a[i], a[i + 1], a[i + 2]];
             const skin = m[i] / 255;
-            const wear = m[i + 1] / 255;
+            // The mask cuts wide around the stars printed on the pajamas: keep their colour, not the cloth's.
+            const printed = m[i + 1] < 128 && skin === 0 && onCloth(x + x0, y + y0);
+            const off = Math.max(...yellow.map((c, k) => Math.abs(a[i + k] - c)));
+            const wear = printed ? 1 : m[i + 1] / 255;
             const front = m[i + 2] > 200;
             // The part in front of the hair is drawn under it too, so no seam shows between them.
             if (skin > 0 && skin >= wear) {
@@ -139,7 +155,7 @@ const scenes = await Promise.all(
               }
             } else if (wear > 0) {
               put(3, at, white, 1);
-              const [r, g, b, s] = over(v, yellow, 1 - wear);
+              const [r, g, b, s] = over(v, yellow, printed ? Math.min(1, off / 45) : 1 - wear);
               put(4, at, [r, g, b], s);
             } else put(front ? 4 : 1, at, v, 1);
           }
