@@ -5,7 +5,15 @@ import { Stack as Screen, useLocalSearchParams, useRouter } from 'expo-router';
 import { useRef, useState, type ComponentRef } from 'react';
 import { ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 
-import { companionRibbon, paper, petTabSheet, ribbon, ribbonSize, stageSize } from '@/avatar/art';
+import {
+  companionRibbon,
+  outfitArt,
+  paper,
+  petTabSheet,
+  ribbon,
+  ribbonSize,
+  stageSize,
+} from '@/avatar/art';
 import {
   getAvatarLook,
   saveAvatarLook,
@@ -21,6 +29,7 @@ import {
   clothColors,
   companionLabel,
   companions,
+  cutOf,
   eyeColors,
   freckles,
   hairColors,
@@ -369,19 +378,31 @@ function Friend({ look, set }: PageProps) {
   const info = petLayers[pet];
   const fur = info.fur;
   const cell = { w: 76, h: 66 };
+  const cut = cutOf(look.companion);
   const things = (kind: 'head' | 'body') =>
     thingsFor(look.companion, kind).map((name, i) =>
-      i === 0 ? noneOption() : petThingOption(name, kind),
+      cut
+        ? cutPetOption(i === 0 ? 'Just me' : name, cut, outfitArt[cut]?.[i - 1])
+        : i === 0
+          ? noneOption()
+          : petThingOption(name, kind),
     );
+  const outfits = things('head');
   const grid =
     tab === 0 ? (
-      <OptionGrid
-        title="Head accessory"
-        options={things('head')}
-        picked={look.petHead}
-        onPick={set('petHead')}
-        cell={cell}
-      />
+      cut && outfits.length === 1 ? (
+        <Text role="bodySm" style={styles.note}>
+          New outfits for {companion.name} are on the way!
+        </Text>
+      ) : (
+        <OptionGrid
+          title={cut ? 'Outfits' : 'Head accessory'}
+          options={outfits}
+          picked={look.petHead}
+          onPick={set('petHead')}
+          cell={cell}
+        />
+      )
     ) : tab === 1 ? (
       <OptionGrid
         title="Body accessory"
@@ -426,25 +447,27 @@ function Friend({ look, set }: PageProps) {
   return (
     <View>
       <View style={styles.tabs} accessibilityRole="tablist">
-        {friendTabs.map((label, i) => (
-          <Pressable
-            key={label}
-            accessibilityRole="tab"
-            accessibilityLabel={label}
-            {...a11yState({ selected: tab === i })}
-            onPress={() => setTab(i as FriendTab)}
-            style={[styles.tab, tab === i && styles.tabOn]}
-          >
-            <TabIcon index={i} />
-            <Text
-              role="label"
-              style={[styles.tabText, tab === i && styles.tabTextOn]}
-              accessible={false}
+        {friendTabs.map((label, i) =>
+          cut && i === 1 ? null : (
+            <Pressable
+              key={label}
+              accessibilityRole="tab"
+              accessibilityLabel={label}
+              {...a11yState({ selected: tab === i })}
+              onPress={() => setTab(i as FriendTab)}
+              style={[styles.tab, tab === i && styles.tabOn]}
             >
-              {label}
-            </Text>
-          </Pressable>
-        ))}
+              <TabIcon index={i} />
+              <Text
+                role="label"
+                style={[styles.tabText, tab === i && styles.tabTextOn]}
+                accessible={false}
+              >
+                {cut && i === 0 ? 'Outfits' : label}
+              </Text>
+            </Pressable>
+          ),
+        )}
       </View>
       <Parchment>
         <View style={styles.gridBox}>{grid}</View>

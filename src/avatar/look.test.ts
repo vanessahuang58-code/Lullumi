@@ -125,33 +125,38 @@ describe('saved looks', () => {
 describe('companion dress-up', () => {
   const fox = companions.findIndex((c) => c.pet === 'fox');
   const cat = companions.findIndex((c) => c.pet === 'cat');
+  const wolf = companions.findIndex((c) => c.pet === 'wolf');
 
   it('starts each friend as their own girl or boy', () => {
     expect(startingLook('girl', fox).petSex).toBe(1);
     expect(startingLook('girl', cat).petSex).toBe(0);
   });
 
-  it('keeps a worn thing the new friend also has, and starts its markings plain', () => {
-    const goggles = thingsFor(fox, 'head').indexOf('Goggles');
-    const crown = thingsFor(fox, 'head').indexOf('Crown');
-    const dressed = { ...startingLook('girl', fox), petHead: crown, petMarkings: 1 };
-    const switched = switchCompanion(dressed, cat);
-    expect(thingsFor(cat, 'head')[switched.petHead]).toBe('Crown');
+  it('keeps an outfit the new friend also has, and starts its markings plain', () => {
+    const wizard = thingsFor(fox, 'head').indexOf('Little wizard');
+    const flowers = thingsFor(fox, 'head').indexOf('Flower crown');
+    const dressed = { ...startingLook('girl', fox), petHead: flowers, petMarkings: 1 };
+    const switched = switchCompanion(dressed, wolf);
+    expect(thingsFor(wolf, 'head')[switched.petHead]).toBe('Flower crown');
     expect(switched.petMarkings).toBe(0);
     expect(switched.petSex).toBe(0);
-    // The cat has no goggles, so they come off.
-    expect(switchCompanion({ ...dressed, petHead: goggles }, cat).petHead).toBe(0);
+    // Luna has no wizard outfit, so it comes off.
+    expect(switchCompanion({ ...dressed, petHead: wizard }, wolf).petHead).toBe(0);
+  });
+
+  it('dresses painted friends in whole outfits, with no separate body things', () => {
+    expect(thingsFor(fox, 'body')).toEqual(['None']);
+    expect(thingsFor(fox, 'head')).toContain('Cozy beanie');
   });
 
   it("saves markings and worn things by name, among that friend's own", () => {
-    const look = { ...startingLook('boy', cat), petMarkings: 1, petHead: 2, petBody: 3, petFur: 4 };
+    const look = { ...startingLook('boy', wolf), petMarkings: 1, petHead: 2, petFur: 4 };
     const saved = lookToSaved(look);
-    expect(saved.petMarkings).toBe(markingsFor(cat)[1]);
+    expect(saved.petMarkings).toBe(markingsFor(wolf)[1]);
     expect(lookFromSaved(saved)).toMatchObject({
-      companion: cat,
+      companion: wolf,
       petMarkings: 1,
       petHead: 2,
-      petBody: 3,
       petFur: 4,
     });
   });

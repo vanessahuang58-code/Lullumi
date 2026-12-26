@@ -2,7 +2,7 @@ import { Image } from 'expo-image';
 import { View } from 'react-native';
 import Animated, { css } from 'react-native-reanimated';
 
-import { cutPets, drawnPetFrames, drawnPetSheet, moth, paintedPets } from './art';
+import { cutPets, drawnPetFrames, drawnPetSheet, moth, outfitArt, paintedPets } from './art';
 import { Crop } from './Crop';
 import { companions, companionLabel } from './options';
 import { PetBehind, PetLayers, type PetLook } from './PetLayers';
@@ -157,6 +157,8 @@ export function Companion({
     );
   } else if ('cut' in art) {
     const size = 240;
+    // A painted outfit is the whole friend, so the tint layers sit it out.
+    const outfit = look.petHead > 0 ? outfitArt[art.cut]?.[look.petHead - 1] : undefined;
     box = { left: spot.cx - size / 2, top: spot.bottom - size, width: size, height: size };
     body = (
       <Animated.View
@@ -165,9 +167,13 @@ export function Companion({
           on && loopMotion.breathe,
         ]}
       >
-        {pet ? <PetBehind pet={pet} look={look} width={size} /> : null}
-        <Image source={cutPets[art.cut]} style={{ width: size, height: size }} accessible={false} />
-        {pet ? <PetLayers pet={pet} part="body" look={look} width={size} /> : null}
+        {outfit ? null : pet ? <PetBehind pet={pet} look={look} width={size} /> : null}
+        <Image
+          source={outfit ?? cutPets[art.cut]}
+          style={{ width: size, height: size }}
+          accessible={false}
+        />
+        {outfit ? null : pet ? <PetLayers pet={pet} part="body" look={look} width={size} /> : null}
       </Animated.View>
     );
   } else if (art.painted === 'moth') {

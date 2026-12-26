@@ -1,4 +1,12 @@
 /** The character builder's paintings and drawings, and where things sit in them. */
+import luluOutfit1 from '@/assets/avatar/pets/outfits/lulu-1.png';
+import luluOutfit2 from '@/assets/avatar/pets/outfits/lulu-2.png';
+import lumiOutfit1 from '@/assets/avatar/pets/outfits/lumi-1.png';
+import lumiOutfit2 from '@/assets/avatar/pets/outfits/lumi-2.png';
+import lumiOutfit3 from '@/assets/avatar/pets/outfits/lumi-3.png';
+import lunaOutfit1 from '@/assets/avatar/pets/outfits/luna-1.png';
+import lunaOutfit2 from '@/assets/avatar/pets/outfits/luna-2.png';
+import lunaOutfit3 from '@/assets/avatar/pets/outfits/luna-3.png';
 import boyGarmentBottom from '@/assets/avatar/garments/boy-bottom.png';
 import boyGarmentShoes from '@/assets/avatar/garments/boy-shoes.png';
 import boyGarmentTop from '@/assets/avatar/garments/boy-top.png';
@@ -205,6 +213,15 @@ export const cutPets = {
   bramble: brambleCut,
 } as const;
 export const cutPetSize = 360;
+/**
+ * Friends repainted wearing whole outfits (Vanessa 12-26), on the same frames
+ * as `cutPets`; `petOutfits` names them in this order.
+ */
+export const outfitArt: Readonly<Record<string, readonly number[]>> = {
+  lumi: [lumiOutfit1, lumiOutfit2, lumiOutfit3],
+  luna: [lunaOutfit1, lunaOutfit2, lunaOutfit3],
+  lulu: [luluOutfit1, luluOutfit2],
+};
 /** The drawn pets sheet: 280 × 300 frames. */
 export const drawnPetFrames = { w: 280, h: 300, count: 4 } as const;
 /** The pattern tile sheet: 64 × 64 tiles. */
