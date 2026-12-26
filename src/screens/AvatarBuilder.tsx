@@ -792,7 +792,7 @@ function KidChoices({
               // Worn on the back, so only the kid shows what it is.
               if (place === 'bag' && back)
                 return kidOption(name, wearing, 'all', closeUp.back[kid]);
-              return accessoryOption(accessory, kid);
+              return accessoryOption(accessory, kid, skinTones[look.skin]![1]);
             }),
           )}
           picked={-1}
