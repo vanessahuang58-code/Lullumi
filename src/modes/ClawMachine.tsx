@@ -23,6 +23,14 @@ const liftMs = 700;
 /** A spring that settles without a bounce in about `duration` ms. */
 const settle = (duration: number) => ({ duration, dampingRatio: 1 });
 
+/** What the machine says, in the book's language. */
+export interface ClawWords {
+  readonly pickACapsule: string;
+  readonly capsule: (number: number) => string;
+  readonly won: (sticker: string) => string;
+  readonly wonRare: (sticker: string) => string;
+}
+
 type Phase =
   | { readonly at: 'ready' }
   | { readonly at: 'grabbing'; readonly slot: number }
@@ -33,7 +41,7 @@ type Phase =
  * taps a capsule, the claw slides over, drops, and lifts it out. Every grab
  * wins a sticker, now and then a rare one. No coins, no tries to run out of.
  */
-export function ClawMachine() {
+export function ClawMachine({ words }: { readonly words: ClawWords }) {
   const ctrl = useController();
   const reduced = useReducedMotion();
   const [prizes] = useState(() => clawPrizes(capsuleCount));
@@ -86,7 +94,7 @@ export function ClawMachine() {
   return (
     <Stack gap="3" align="center" style={styles.full}>
       <Text role="label" style={styles.center}>
-        {won ? wonText(won) : '🕹️ Galaxy claw machine: pick a capsule!'}
+        {won ? wonText(won, words) : words.pickACapsule}
       </Text>
       <View
         style={styles.machine}
@@ -109,7 +117,7 @@ export function ClawMachine() {
               <Animated.View key={slot} style={[styles.slot, picked && liftedStyle]}>
                 <Pressable
                   accessibilityRole="button"
-                  accessibilityLabel={open ? wonText(prize) : `Capsule ${slot + 1}`}
+                  accessibilityLabel={open ? wonText(prize, words) : words.capsule(slot + 1)}
                   disabled={phase.at !== 'ready'}
                   onPress={() => grab(slot)}
                   style={[
@@ -132,9 +140,9 @@ export function ClawMachine() {
   );
 }
 
-function wonText(prize: Sticker): string {
+function wonText(prize: Sticker, words: ClawWords): string {
   const { kind, what } = stickerParts(prize);
-  return kind === 'rare' ? `Wow, a rare sticker ${what}!` : `You got a sticker ${what}!`;
+  return kind === 'rare' ? words.wonRare(what) : words.won(what);
 }
 
 const styles = StyleSheet.create({

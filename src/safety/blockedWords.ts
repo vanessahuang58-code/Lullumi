@@ -113,7 +113,8 @@ function wordsOf(text: string): Word[] {
 
 /**
  * The blocked words and phrases in a list of words, as [first, last] word
- * indexes. A phrase is caught however its words are joined ("blue-waffle").
+ * indexes. A phrase is caught however its words are joined ("blue-waffle"), and
+ * a word however its letters are spread out ("k i l l").
  */
 function blockedRuns(
   words: readonly Word[],
@@ -131,6 +132,19 @@ function blockedRuns(
     ) {
       glued += words[j]!.lower;
       if (isBlocked(glued)) runs.push([i, j]);
+    }
+    // A word spelled out with something between its letters ("k i l l", "k.i.l.l").
+    let spelled = word.lower;
+    for (
+      let j = i + 1;
+      spelled.length === j - i &&
+      words[j]?.lower.length === 1 &&
+      words[j]!.start > words[j - 1]!.end &&
+      spelled.length < longestBlocked;
+      j++
+    ) {
+      spelled += words[j]!.lower;
+      if (spelled.length > 2 && isBlocked(spelled)) runs.push([i, j]);
     }
     for (const phrase of phrasesByFirst.get(word.lower) ?? []) {
       if (phrase.every((part, j) => words[i + j]?.lower === part)) {

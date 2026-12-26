@@ -473,13 +473,13 @@ function BookFlow({
               <>
                 {fresh ? (
                   <Text role="label" style={styles.center}>
-                    ⭐ New sticker!
+                    {copy.newSticker}
                   </Text>
                 ) : null}
-                <ClawMachine />
+                <ClawMachine words={copy.claw} />
                 <Inline gap="2" align="center" justify="center">
-                  <Text role="label">📒 My sticker book</Text>
-                  <StickersTip />
+                  <Text role="label">{copy.stickerBook}</Text>
+                  <StickersTip words={copy.stickersTip} />
                 </Inline>
                 <Stickers stickers={treasure.stickers} fresh={fresh} />
               </>

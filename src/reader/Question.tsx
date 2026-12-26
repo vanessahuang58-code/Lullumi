@@ -8,7 +8,7 @@ import {
 } from '@reactive/silk-native';
 import { Image } from 'expo-image';
 import { useEffect, useRef, useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import Animated, { css } from 'react-native-reanimated';
 
 import { hush, say } from '@/reading/speech';
@@ -64,15 +64,18 @@ export function Question({
   const reader = useReadAloud(ask, answers, { language, shown });
   // Pages out of sight in a pager stay still, like their pictures.
   const still = useReducedMotion() || !shown;
+  const { height } = useWindowDimensions();
   return (
     <Stack gap="5" style={styles.moment}>
-      <MovingPicture
-        picture={picture}
-        details={details}
-        label={copy.storySoFar}
-        night={night}
-        wide
-      />
+      <View style={[styles.scene, { maxWidth: height * sceneWidth }]}>
+        <MovingPicture
+          picture={picture}
+          details={details}
+          label={copy.storySoFar}
+          night={night}
+          wide
+        />
+      </View>
       {hero === 'painted' ? (
         <View style={styles.face}>
           <BookHero hero={hero} show="face" size={96} />
@@ -84,7 +87,11 @@ export function Question({
           {ask}
         </Text>
       </View>
-      <View style={styles.cards} accessibilityRole="radiogroup" accessibilityLabel={ask}>
+      <View
+        style={[styles.cards, { maxWidth: Math.min(cardsMaxWidth, height * cardsWidth) }]}
+        accessibilityRole="radiogroup"
+        accessibilityLabel={ask}
+      >
         {answers.map((answer, index) => (
           <AnswerCard
             key={answer.label}
@@ -340,11 +347,19 @@ const motion = css.create({
   },
 });
 
+/**
+ * How wide the picture and the cards may be for each point of screen height, so
+ * the answers' words show without scrolling on a short screen.
+ */
+const sceneWidth = 0.43;
+const cardsWidth = 0.47;
+const cardsMaxWidth = 460;
+
 const moonSize = 116;
 
 const styles = StyleSheet.create({
   moment: { width: '100%', maxWidth: 600, alignSelf: 'center' },
-  center: { textAlign: 'center' },
+  scene: { width: '100%', alignSelf: 'center' },
   // In the pages' own letters, small enough that the answers show below it on a phone.
   ask: { flexShrink: 1, fontSize: 22, lineHeight: 30, fontWeight: '700', textAlign: 'center' },
   face: { alignItems: 'center' },
@@ -369,7 +384,6 @@ const styles = StyleSheet.create({
     gap: 14,
     alignItems: 'stretch',
     width: '100%',
-    maxWidth: 460,
     alignSelf: 'center',
   },
   card: {

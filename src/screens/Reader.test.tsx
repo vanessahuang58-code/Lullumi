@@ -5,6 +5,7 @@ import * as Speech from 'expo-speech';
 import { useEffect, useEffectEvent } from 'react';
 
 import { nightOf, type ModeSettingsValues } from '@/modes/settings';
+import type { PrintSteps } from '@/print/printedBook';
 import { saveReaderSettings, type ReaderSettingsValues } from '@/reader/settings';
 import { loadSaved, save } from '@/storage/device';
 import type { Mood } from '@/stories/catalog';
@@ -262,8 +263,8 @@ describe('Reader', () => {
     // Printing draws one coloring page, then waits until the test lets it finish.
     let finish = () => {};
     mockPrintBook.mockImplementationOnce((...args: unknown[]) => {
-      const outlines = args[3] as (picture: number) => Promise<string>;
-      return outlines(1).then(() => new Promise<void>((resolve) => (finish = resolve)));
+      const { finished } = args[3] as PrintSteps;
+      return finished(1).then(() => new Promise<void>((resolve) => (finish = resolve)));
     });
     fireEvent.click(screen.getByRole('button', { name: '🖨️ Print' }));
     const [pages, options] = mockPrintBook.mock.calls.at(-1) as [
@@ -278,18 +279,13 @@ describe('Reader', () => {
     expect(
       await screen.findByRole('button', { name: /Drawing coloring pages… 1 of \d+/ }),
     ).toBeTruthy();
-    // Back waits until the pages are ready, so the print window can't open after leaving.
-    expect(
-      screen.getByRole('button', { name: 'Back to the cover' }).getAttribute('aria-disabled'),
-    ).toBe('true');
-    act(() => finish());
-    await waitFor(() =>
-      expect(
-        screen.getByRole('button', { name: 'Back to the cover' }).getAttribute('aria-disabled'),
-      ).not.toBe('true'),
-    );
+    // Leaving takes the print back, so its window can't open over the next page.
+    const { wanted } = mockPrintBook.mock.calls.at(-1)![3] as PrintSteps;
+    expect(wanted()).toBe(true);
     fireEvent.click(screen.getByRole('button', { name: 'Back to the cover' }));
     expect(await screen.findByRole('button', { name: /Open the book/ })).toBeTruthy();
+    expect(wanted()).toBe(false);
+    await act(async () => finish());
   });
 
   it('asks the child by name and opens the next page with the answer', async () => {

@@ -51,7 +51,7 @@ export const silly: Recipe = {
       ),
       grow: [
         line(
-          'Achoo! The {toy} can talk!',
+          'Achoo! {toy} can talk!',
           '“Oh dear,” said {friend}. “ACHOO!” Now {toy} could talk, and it would not stop telling jokes.',
         ),
         line(

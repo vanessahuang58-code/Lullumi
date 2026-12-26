@@ -1,7 +1,7 @@
 import { ErrorBoundary, useController, useSuspense } from '@data-client/react';
 import { Button, Inline, Stack, Text, Tooltip } from '@reactive/silk-native';
 import { Image } from 'expo-image';
-import { Suspense, useState } from 'react';
+import { Suspense, useEffect, useRef, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { getAvatarLook } from '@/avatar/look';
@@ -90,6 +90,14 @@ export function PrintSetup({
   const [status, setStatus] = useState<'ready' | 'preparing' | 'failed'>('ready');
   /** Coloring pages drawn so far for this print. */
   const [drawn, setDrawn] = useState(0);
+  // Counts prints begun or left, so one the grown-up walked away from opens no window.
+  const printing = useRef(0);
+  useEffect(
+    () => () => {
+      printing.current += 1;
+    },
+    [],
+  );
   const pages = printedPages(book, hero, version);
   const sides = toSides(pages, options.layout);
   const sheetCount = sides.length / sheetLayouts[options.layout].sidesPerSheet;
@@ -99,6 +107,8 @@ export function PrintSetup({
   function print() {
     setStatus('preparing');
     setDrawn(0);
+    const turn = ++printing.current;
+    const wanted = () => turn === printing.current;
     const coloring = options.pictures === 'coloring';
     // Pictures the preview already drew or traced come from the cache.
     const finished = async (picture: Picture) => {
@@ -106,9 +116,9 @@ export function PrintSetup({
       setDrawn((count) => count + 1);
       return page;
     };
-    printBook(pages, options, book.story.title, finished).then(
-      () => setStatus('ready'),
-      () => setStatus('failed'),
+    printBook(pages, options, book.story.title, { finished, wanted }).then(
+      () => wanted() && setStatus('ready'),
+      () => wanted() && setStatus('failed'),
     );
   }
 
@@ -129,7 +139,6 @@ export function PrintSetup({
             tone="neutral"
             size="lg"
             accessibilityLabel="Back to the cover"
-            disabled={status === 'preparing'}
             onPress={onBack}
           >
             ←
