@@ -6,6 +6,7 @@ import { StyleSheet } from 'react-native';
 import { AccountForm, type AccountMode } from '@/account/AccountForm';
 import { nextPage } from '@/account/nextPage';
 import { accountsReady, getAccount } from '@/account/session';
+import { PaintedFriend } from '@/avatar/PaintedFriend';
 import { PromiseList } from '@/family/PromiseList';
 import { Loaded } from '@/ui/Loaded';
 import { Page } from '@/ui/Page';
@@ -15,7 +16,7 @@ const titles: Readonly<Record<AccountMode, string>> = {
   login: 'Welcome back, grown-up',
 };
 
-/** The sign-up page: a free parent account. */
+/** The sign-up page: a free parent account, so the family can make more stories. */
 export function SignUp() {
   return <AccountPage mode="signup" />;
 }
@@ -41,9 +42,7 @@ function AccountPage({ mode }: { readonly mode: AccountMode }) {
             ←
           </Button>
         </Link>
-        <Text role="body" style={styles.fox} accessible={false}>
-          🦊
-        </Text>
+        <PaintedFriend pet="fox" label="Lumi the fox" size={120} style={styles.middle} />
         <Heading level="1" size="lg" style={styles.center}>
           {titles[mode]}
         </Heading>
@@ -92,7 +91,8 @@ function AccountBody({ mode }: { readonly mode: AccountMode }) {
       {mode === 'signup' ? (
         <>
           <Text role="body" tone="secondary" style={styles.center}>
-            It’s free. Here’s what we keep and why. Tap any line for more.
+            It’s free, and lets your family make more stories. Here’s what we keep and why. Tap any
+            line for more.
           </Text>
           <PromiseList />
         </>
@@ -118,6 +118,6 @@ function AccountBody({ mode }: { readonly mode: AccountMode }) {
 
 const styles = StyleSheet.create({
   back: { alignSelf: 'flex-start' },
-  fox: { fontSize: 72, lineHeight: 84, textAlign: 'center' },
   center: { textAlign: 'center' },
+  middle: { alignSelf: 'center' },
 });

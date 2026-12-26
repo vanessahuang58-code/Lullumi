@@ -1,0 +1,321 @@
+/** The character builder's paintings and drawings, and where things sit in them. */
+import luluOutfit1 from '@/assets/avatar/pets/outfits/lulu-1.png';
+import luluOutfit2 from '@/assets/avatar/pets/outfits/lulu-2.png';
+import lumiOutfit1 from '@/assets/avatar/pets/outfits/lumi-1.png';
+import lumiOutfit2 from '@/assets/avatar/pets/outfits/lumi-2.png';
+import lumiOutfit3 from '@/assets/avatar/pets/outfits/lumi-3.png';
+import lunaOutfit1 from '@/assets/avatar/pets/outfits/luna-1.png';
+import lunaOutfit2 from '@/assets/avatar/pets/outfits/luna-2.png';
+import lunaOutfit3 from '@/assets/avatar/pets/outfits/luna-3.png';
+import patternSheet from '@/assets/avatar/garments/patterns.png';
+import accessorySheet from '@/assets/avatar/acc.webp';
+import drawnAccessorySheet from '@/assets/avatar/extras/accessories.png';
+import heldSheet from '@/assets/avatar/extras/held.png';
+import drawnPetSheet from '@/assets/avatar/extras/pets.png';
+import smileSheet from '@/assets/avatar/extras/smiles.png';
+import wornSheet from '@/assets/avatar/extras/worn.png';
+import paper from '@/assets/avatar/paper.png';
+import bunnyBody from '@/assets/avatar/pets/bunny-body.png';
+import bunnyHead from '@/assets/avatar/pets/bunny-head.png';
+import catBody from '@/assets/avatar/pets/cat-body.png';
+import catHead from '@/assets/avatar/pets/cat-head.png';
+import foxBody from '@/assets/avatar/pets/fox-body.png';
+import foxHead from '@/assets/avatar/pets/fox-head.png';
+import mothBody from '@/assets/avatar/pets/moth-body.png';
+import mothWingA from '@/assets/avatar/pets/moth-wing-a.png';
+import mothWingB from '@/assets/avatar/pets/moth-wing-b.png';
+import pupBody from '@/assets/avatar/pets/pup-body.png';
+import pupHead from '@/assets/avatar/pets/pup-head.png';
+import wolfBody from '@/assets/avatar/pets/wolf-body.png';
+import wolfHead from '@/assets/avatar/pets/wolf-head.png';
+import petBodyThingSheet from '@/assets/avatar/pets/things/body.png';
+import petHeadThingSheet from '@/assets/avatar/pets/things/head.png';
+import foxLayers from '@/assets/avatar/pets/layers/fox-body.png';
+import foxMarkings from '@/assets/avatar/pets/layers/fox-markings.png';
+import wolfLayers from '@/assets/avatar/pets/layers/wolf-body.png';
+import wolfMarkings from '@/assets/avatar/pets/layers/wolf-markings.png';
+import fireflyLayers from '@/assets/avatar/pets/layers/firefly-body.png';
+import fireflyMarkings from '@/assets/avatar/pets/layers/firefly-markings.png';
+import bunnyLayers from '@/assets/avatar/pets/layers/bunny-body.png';
+import bunnyMarkings from '@/assets/avatar/pets/layers/bunny-markings.png';
+import catLayers from '@/assets/avatar/pets/layers/cat-body.png';
+import catMarkings from '@/assets/avatar/pets/layers/cat-markings.png';
+import bearLayers from '@/assets/avatar/pets/layers/bear-body.png';
+import bearMarkings from '@/assets/avatar/pets/layers/bear-markings.png';
+import mouseLayers from '@/assets/avatar/pets/layers/mouse-body.png';
+import mouseMarkings from '@/assets/avatar/pets/layers/mouse-markings.png';
+import pandaLayers from '@/assets/avatar/pets/layers/panda-body.png';
+import pandaMarkings from '@/assets/avatar/pets/layers/panda-markings.png';
+import hedgehogLayers from '@/assets/avatar/pets/layers/hedgehog-body.png';
+import hedgehogMarkings from '@/assets/avatar/pets/layers/hedgehog-markings.png';
+import lumiCut from '@/assets/avatar/pets/cut/lumi.png';
+import lunaCut from '@/assets/avatar/pets/cut/luna.png';
+import luluCut from '@/assets/avatar/pets/cut/lulu.png';
+import dreamCut from '@/assets/avatar/pets/cut/dream.png';
+import novaCut from '@/assets/avatar/pets/cut/nova.png';
+import barnabyCut from '@/assets/avatar/pets/cut/barnaby.png';
+import cheddarCut from '@/assets/avatar/pets/cut/cheddar.png';
+import mochiCut from '@/assets/avatar/pets/cut/mochi.png';
+import brambleCut from '@/assets/avatar/pets/cut/bramble.png';
+import petTabSheet from '@/assets/avatar/pets/things/tabs.png';
+import companionRibbonImage from '@/assets/avatar/ribbon-companion.png';
+import frameCorner from '@/assets/avatar/frame-corner.png';
+import glow from '@/assets/avatar/glow.png';
+import pedestal from '@/assets/avatar/pedestal.png';
+import sky from '@/assets/avatar/sky.webp';
+
+import wornJson from './worn.json';
+
+import type { Kid, PaintedPet as PaintedPetName, PetId } from './options';
+
+export {
+  accessorySheet,
+  drawnAccessorySheet,
+  drawnPetSheet,
+  frameCorner,
+  glow,
+  heldSheet,
+  paper,
+  patternSheet,
+  pedestal,
+  sky,
+  smileSheet,
+  wornSheet,
+};
+
+/** How scripts/avatar/stage.mjs draws the frame's corner: where its line runs and how it bends, for its size. */
+export const frameCornerFit = { inset: 54 / 560, radius: 66 / 560 } as const;
+
+/** Where the stone the kid stands on lies in the scene, as [x, y, w, h]. */
+export const pedestalPlace = [-25, 562, 480, 130] as const;
+
+/**
+ * Where each kid stands in the scene and how large, and the point on the kid
+ * between their feet, which stays put when they grow taller.
+ */
+export const kidPlace: Readonly<
+  Record<
+    Kid,
+    {
+      readonly x: number;
+      readonly y: number;
+      readonly scale: number;
+      readonly feet: number;
+      readonly middle: number;
+    }
+  >
+> = {
+  girl: { x: 40, y: 58, scale: 1.0147, feet: 560, middle: 226 },
+  boy: { x: 66, y: 37, scale: 0.822, feet: 716, middle: 205 },
+};
+
+/** The painted accessories sheet: 260 × 210 frames, each item's size inside its frame. */
+export const paintedAccessoryFrames = {
+  w: 260,
+  h: 210,
+  boxes: [
+    [224, 210],
+    [260, 197],
+    [260, 106],
+  ],
+} as const;
+/** The drawn accessories sheet: 260 × 210 frames, 7 of them. */
+export const drawnAccessoryFrames = { w: 260, h: 210, count: 7 } as const;
+
+/** Each kid's size, as painted: every layer, freckle and accessory is placed on it. */
+export const kidSize: Readonly<Record<Kid, { readonly w: number; readonly h: number }>> = {
+  girl: { w: 332, h: 562 },
+  boy: { w: 356, h: 718 },
+};
+
+/** Freckle dots, as [x, y, radius]. */
+export const freckleDots: Readonly<Record<Kid, readonly (readonly [number, number, number])[]>> = {
+  girl: [
+    [210.7, 138.0, 2.0],
+    [240.4, 144.7, 1.5],
+    [213.5, 136.2, 1.7],
+    [225.2, 148.1, 2.1],
+    [240.2, 150.9, 2.1],
+    [210.2, 132.4, 1.8],
+    [225.8, 144.6, 2.0],
+    [231.7, 146.6, 1.7],
+    [209.0, 153.7, 1.5],
+    [243.1, 151.6, 1.9],
+    [203.8, 147.6, 1.7],
+    [244.3, 140.5, 1.8],
+    [272.0, 133.9, 2.0],
+    [279.5, 145.7, 1.8],
+    [281.9, 133.9, 1.7],
+    [269.7, 140.5, 1.4],
+    [281.8, 137.8, 2.0],
+    [281.5, 133.4, 2.0],
+    [279.0, 133.8, 1.5],
+    [289.0, 144.4, 1.4],
+  ],
+  boy: [
+    [160.3, 209.3, 1.8],
+    [157.0, 218.8, 2.0],
+    [146.5, 204.4, 1.3],
+    [157.2, 209.9, 1.9],
+    [139.8, 219.3, 1.5],
+    [149.0, 223.3, 1.4],
+    [142.3, 216.3, 1.7],
+    [157.5, 207.3, 1.3],
+    [142.6, 216.7, 1.9],
+    [156.5, 210.1, 1.5],
+    [150.5, 216.1, 1.5],
+    [135.1, 219.9, 1.8],
+    [157.8, 207.8, 1.9],
+    [135.5, 220.2, 1.7],
+    [245.8, 205.7, 1.8],
+    [238.7, 208.0, 1.3],
+    [245.5, 209.2, 1.8],
+    [244.7, 209.3, 1.8],
+    [243.2, 205.0, 1.8],
+    [239.2, 207.0, 1.6],
+    [246.7, 203.7, 1.9],
+    [238.9, 208.2, 2.0],
+  ],
+};
+
+/** Each kid's eyes, left then right: accessories are placed from them. */
+export const eyes: Readonly<
+  Record<Kid, readonly [readonly [number, number], readonly [number, number]]>
+> = {
+  girl: [
+    [188, 133],
+    [262, 118],
+  ],
+  boy: [
+    [157, 191],
+    [234, 182],
+  ],
+};
+
+type Box = readonly [x: number, y: number, w: number, h: number];
+/** A sheet drawn around the face or the fist: its frames' box and what is drawn in each, in its own units. */
+export interface FittedSheet {
+  readonly frame: Box;
+  readonly names: readonly string[];
+  readonly inked: readonly Box[];
+}
+/**
+ * What scripts/avatar/worn.mjs draws: things worn on the head and smiles, in
+ * eye-gaps from the point between the eyes (or the middle of the mouth), and
+ * the bag, in half-fists from the fist that holds it.
+ */
+export const fitted = wornJson as unknown as Readonly<
+  Record<'worn' | 'held' | 'smiles', FittedSheet>
+>;
+/** How large each kid's head is for its eye-gap, and how much higher its hats and scarves sit. */
+export const headFit: Readonly<
+  Record<Kid, { readonly scale: number; readonly up: number; readonly neckUp: number }>
+> = {
+  girl: { scale: 1, up: 0, neckUp: 0 },
+  boy: { scale: 1.1, up: 0.05, neckUp: 0.17 },
+};
+/** The middle of each kid's mouth, in eye-gaps from the point between the eyes. */
+export const mouth: Readonly<Record<Kid, readonly [number, number]>> = {
+  girl: [-0.1, 0.49],
+  boy: [-0.02, 0.46],
+};
+
+/** The middle of each kid's collar, where necklaces and bow ties sit. */
+export const collar: Readonly<Record<Kid, readonly [number, number]>> = {
+  girl: [217, 208],
+  boy: [190, 268],
+};
+
+/** The hole in each kid's visible ear lobe, where an earring hangs. */
+export const earLobe: Readonly<Record<Kid, readonly [number, number]>> = {
+  girl: [142.5, 181.5],
+  boy: [86, 222],
+};
+/** Hairstyles that fall over the lobe: the earring hangs a little further back, partly under the hair. */
+export const hairOverLobe: Readonly<Record<string, readonly [number, number]>> = {
+  'Curly pigtails': [131, 179],
+  'Spiral curls': [131, 179],
+};
+
+/** A painted companion: its body and its nodding head, drawn the same size. */
+export interface PaintedPet {
+  readonly body: number;
+  readonly head: number;
+  readonly w: number;
+  readonly h: number;
+  /** The point the head nods around. */
+  readonly nod: `${number}% ${number}%`;
+  /** Height on the stage. */
+  readonly height: number;
+}
+export const paintedPets: Readonly<Record<Exclude<PaintedPetName, 'moth'>, PaintedPet>> = {
+  cat: { body: catBody, head: catHead, w: 178, h: 228, nod: '62% 56%', height: 231 },
+  fox: { body: foxBody, head: foxHead, w: 258, h: 275, nod: '58% 54.5%', height: 196 },
+  pup: { body: pupBody, head: pupHead, w: 265, h: 282, nod: '49% 55%', height: 196 },
+  bunny: { body: bunnyBody, head: bunnyHead, w: 222, h: 295, nod: '49.5% 59.3%', height: 214 },
+  wolf: { body: wolfBody, head: wolfHead, w: 187, h: 269, nod: '53.5% 57.6%', height: 196 },
+};
+export const moth = { body: mothBody, wings: [mothWingA, mothWingB], w: 323, h: 214 } as const;
+/** Friends painted in the final style, each one cut-out on a 360 × 360 frame, feet at the bottom middle. */
+export const cutPets = {
+  lumi: lumiCut,
+  luna: lunaCut,
+  lulu: luluCut,
+  dream: dreamCut,
+  nova: novaCut,
+  barnaby: barnabyCut,
+  cheddar: cheddarCut,
+  mochi: mochiCut,
+  bramble: brambleCut,
+} as const;
+export const cutPetSize = 360;
+/**
+ * Friends repainted wearing whole outfits (Vanessa 12-26), on the same frames
+ * as `cutPets`; `petOutfits` names them in this order.
+ */
+export const outfitArt: Readonly<Record<string, readonly number[]>> = {
+  lumi: [lumiOutfit1, lumiOutfit2, lumiOutfit3],
+  luna: [lunaOutfit1, lunaOutfit2, lunaOutfit3],
+  lulu: [luluOutfit1, luluOutfit2],
+};
+/** The drawn pets sheet: 280 × 300 frames. */
+export const drawnPetFrames = { w: 280, h: 300, count: 4 } as const;
+/** The pattern tile sheet: 64 × 64 tiles. */
+export const patternTiles = { size: 64, count: 15 } as const;
+/** Each dress-up friend's layer sheets, by part (see scripts/avatar/pets.py). */
+export const petLayerSheets: Readonly<Record<PetId, { body: number; head?: number }>> = {
+  fox: { body: foxLayers },
+  wolf: { body: wolfLayers },
+  firefly: { body: fireflyLayers },
+  bunny: { body: bunnyLayers },
+  cat: { body: catLayers },
+  bear: { body: bearLayers },
+  mouse: { body: mouseLayers },
+  panda: { body: pandaLayers },
+  hedgehog: { body: hedgehogLayers },
+};
+/** Each dress-up friend's marking swatches: 64 × 64 each, in the order of its markings. */
+export const petMarkingSheets: Readonly<Record<PetId, number>> = {
+  fox: foxMarkings,
+  wolf: wolfMarkings,
+  firefly: fireflyMarkings,
+  bunny: bunnyMarkings,
+  cat: catMarkings,
+  bear: bearMarkings,
+  mouse: mouseMarkings,
+  panda: pandaMarkings,
+  hedgehog: hedgehogMarkings,
+};
+/** The sheets of things a friend wears: 200 × 200 frames (drawn at twice that). */
+export const petThingSheets = { head: petHeadThingSheet, body: petBodyThingSheet } as const;
+/** Where a thing's frame meets the friend: the top of the head, or the neck, and the width it is drawn for. */
+export const petThingFrame = {
+  size: 200,
+  head: { x: 100, y: 120, width: 120 },
+  body: { x: 100, y: 60, width: 100 },
+} as const;
+
+/** The dress-up page's tab icons: 100 × 100 each, head, body, colour, style. */
+export { petTabSheet };
+/** "Customize Your Companion!": the dress-up page's title ribbon, cut from Vanessa's design. */
+export const companionRibbon = { source: companionRibbonImage, size: { w: 951, h: 170 } } as const;

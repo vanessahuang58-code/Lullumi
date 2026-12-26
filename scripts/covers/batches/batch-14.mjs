@@ -19,7 +19,7 @@ export default {
     ground: 'garden',
     sun: [490, 110, 40],
     subjects: [
-      S('wolf', 300, 440, 1.1, { mouth: 'smile' }),
+      luna(300, 440, 1.1, { mouth: 'smile' }),
       kid(105, 610, 0.52, { pose: 'hug', mouth: 'smile' }),
       S('planet', 470, 640, 0.3, { color: '#ffe03a', r: 80, mouth: 'smile' }),
       S('blocks', 490, 300, 0.3, { float: true }),

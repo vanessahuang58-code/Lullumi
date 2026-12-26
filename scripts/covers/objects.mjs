@@ -752,6 +752,9 @@ function edgeSpot(rand) {
 
 /** Small scattered things, drawn over the scene. */
 export const props = {
+  /** An emoji, big and softly glowing, at (x, y): `{ kind: 'emoji', icon, x, y }`. */
+  emoji: (p, _rand, { icon, x, y }) =>
+    `<circle cx="${f(x)}" cy="${f(y)}" r="120" fill="${p.glow('#fff8e6', 0.75)}"/><text x="${f(x)}" y="${f(y)}" font-family="Noto Color Emoji" font-size="150" text-anchor="middle" dominant-baseline="central">${icon.replace(/[&<>]/g, '')}</text>`,
   confetti: (p, rand) =>
     Array.from(
       { length: 50 },

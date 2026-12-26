@@ -7,7 +7,8 @@ import { loadSaved, save } from '@/storage/device';
 export const dailyLimits = [1, 2, 3, 5, 10, null] as const;
 export type PerDay = (typeof dailyLimits)[number];
 
-const usualPerDay: PerDay = 3;
+/** Until a grown-up picks another. */
+export const usualPerDay = 3 satisfies PerDay;
 
 /** How many new stories a child may make each day, and how many were made. One child per device for now. */
 export class DailyLimit extends Entity {
@@ -74,9 +75,22 @@ export function storiesLeft(limit: DailyLimitValues, on: string): number {
   return limit.perDay === null ? Infinity : Math.max(0, limit.perDay - madeOn(limit, on));
 }
 
-/** Whether any of today's new stories are left, by what is saved now. */
-export function storyIsLeft(): boolean {
-  return storiesLeft(savedLimit(), today()) > 0;
+/**
+ * Why no new story may be made on the day `on`, if so. A family `trying`
+ * Lullumi before signing up gets one free story, ever: `day` is empty only
+ * before the first.
+ */
+export function whyNoStory(
+  limit: DailyLimitValues,
+  { on, trying }: { readonly on: string; readonly trying: boolean },
+): 'sign-up' | 'all-made' | undefined {
+  if (trying && limit.day !== '') return 'sign-up';
+  return storiesLeft(limit, on) === 0 ? 'all-made' : undefined;
+}
+
+/** Whether a new story may be made, by what is saved now; `trying` as for `whyNoStory`. */
+export function storyIsLeft(trying: boolean): boolean {
+  return whyNoStory(savedLimit(), { on: today(), trying }) === undefined;
 }
 
 /** Counts a story made today. */

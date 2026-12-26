@@ -1,5 +1,7 @@
 import { Collection, Endpoint, Entity, Invalidate } from '@data-client/endpoint';
 
+import { isTrying } from '@/account/accounts';
+import { isSignedIn } from '@/account/session';
 import type { StarterStory } from '@/stories/starter/types';
 import { bookmarkName } from '@/reader/settings';
 import { findWorry } from '@/safety/worry';
@@ -106,21 +108,23 @@ function savedNotebook(): Notebook {
 /** What the screen asks for; the notebook is added here. */
 export type MakeStoryInput = Omit<StoryRequest, 'notebook'>;
 
-class AllMadeTodayError extends Error {
-  override message = 'All of today’s new stories are made';
+class NoStoryLeftError extends Error {
+  override message = 'No new story is left to make';
 }
 
 /**
  * Makes a new story from the family's idea, writes what it used in the
  * child's notebook, counts it toward the day's limit, and saves the story on
- * the shelf. Rejects once the day's new stories are all made.
+ * the shelf. Rejects once the day's new stories, or a trying family's free one, are made.
  */
 export const makeStory = new Endpoint(
   async (input: MakeStoryInput) => {
-    if (!storyIsLeft()) throw new AllMadeTodayError();
+    // Asked before making, so the second check below waits for nothing.
+    const trying = isTrying(await isSignedIn());
+    if (!storyIsLeft(trying)) throw new NoStoryLeftError();
     const made = await makeSafely(input);
     // Again, now that nothing below waits: another tab may have made the last one meanwhile.
-    if (!storyIsLeft()) throw new AllMadeTodayError();
+    if (!storyIsLeft(trying)) throw new NoStoryLeftError();
     // Read the notebook again: another story may have been made meanwhile.
     save(notebookName, writeInNotebook(savedNotebook(), made.entry));
     const id = newStoryId();

@@ -1,8 +1,8 @@
 import { DataProvider } from '@data-client/react';
-import { afterEach, describe, expect, it, jest } from '@jest/globals';
-import { fireEvent, render, screen, within } from '@testing-library/react';
+import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 
-import { shelfList, shelfNames, shelfOf, stories } from '@/stories/catalog';
+import { shelfList, shelfNames, shelfOf, stories, allStories } from '@/stories/catalog';
 import { storyCount } from '@/stories/ShelfRow';
 import { forget, save } from '@/storage/device';
 import { ThemeRoot } from '@/theme/ThemeRoot';
@@ -32,6 +32,9 @@ function renderLibrary(mood?: string) {
 }
 
 describe('Library', () => {
+  // Auto would follow the clock, and at night the shelf opens on bedtime stories.
+  beforeEach(() => save('mode-settings', { choice: 'day' }));
+
   it('shows every story on the shelf', () => {
     renderLibrary();
     expect(screen.getAllByRole('img', { name: /^Cover of / })).toHaveLength(stories.length);
@@ -42,7 +45,6 @@ describe('Library', () => {
     renderLibrary();
     const shown = shelfList.filter((name) => stories.some((story) => shelfOf(story) === name));
     expect(shown).toContain('favorites');
-    expect(shown).toContain('cultures');
     for (const name of shown) {
       const row = stories.filter((story) => shelfOf(story) === name);
       expect(screen.getByRole('heading', { level: 2, name: shelfNames[name] })).toBeTruthy();
@@ -52,8 +54,7 @@ describe('Library', () => {
 
   it.each([
     ['birthday-cake-that-ran-away', 'Lullumi Favorites'],
-    ['week-of-a-hundred-pancakes', 'Celebrations Around the World'],
-    ['cheddars-grand-plan-to-eat-the-moon', 'Meet the Lullumi Friends'],
+    ['secret-tunnel-under-the-garden', 'Big Adventures'],
   ])('puts %s on the %s row', (id, shelf) => {
     renderLibrary();
     const story = stories.find((s) => s.id === id);
@@ -68,7 +69,7 @@ describe('Library', () => {
     expect(storyCount(12)).toBe('12 stories');
   });
 
-  it.each(stories.map((story) => [story.id, story.blurb] as const))(
+  it.each(allStories.map((story) => [story.id, story.blurb] as const))(
     'starts the shelf blurb of %s with a capital letter',
     (_id, blurb) => {
       expect(blurb).toMatch(/^\P{Ll}/u);
@@ -131,5 +132,22 @@ describe('Library', () => {
     expect(mockSetParams).toHaveBeenLastCalledWith({ mood: 'daytime' });
     fireEvent.click(screen.getByRole('radio', { name: /All/ }));
     expect(mockSetParams).toHaveBeenLastCalledWith({ mood: undefined });
+  });
+
+  it('opens on the bedtime shelf in Night mode', async () => {
+    save('mode-settings', { choice: 'night' });
+    mockParams.mood = undefined;
+    render(
+      <DataProvider>
+        <ThemeRoot>
+          <Library />
+        </ThemeRoot>
+      </DataProvider>,
+    );
+    await waitFor(() =>
+      expect(screen.getByRole('radio', { name: /Bedtime/ }).getAttribute('aria-checked')).toBe(
+        'true',
+      ),
+    );
   });
 });

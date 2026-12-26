@@ -3,6 +3,7 @@ import { describe, expect, it } from '@jest/globals';
 import { findBlocked } from '@/safety/blockedWords';
 
 import { places } from '../places';
+import { quirks, shapes, twists } from '../skeletons';
 import { storyText } from '../storyText';
 import { fill, Mentions, type Cast, type Mention } from '../template';
 
@@ -38,20 +39,24 @@ const cast: Cast = {
   fixed: 'the moon was free',
 };
 
-/** Every hand-written line in every recipe and shared list, with its slots still in. */
-const templates = storyText({ recipes, shared }).filter((text) => text.includes('{'));
+const skeletonParts = { shapes, twists, quirks };
+
+/** Every hand-written line in every recipe, shared list and story skeleton part, with its slots still in. */
+const templates = storyText({ recipes, shared, skeletonParts }).filter((text) =>
+  text.includes('{'),
+);
 
 describe('the hand-written story parts', () => {
   it('only use slots the story mixer can fill', () => {
-    // About 410 today: a guard that the walk finds the lists at all.
-    expect(templates.length).toBeGreaterThan(400);
+    // About 460 today: a guard that the walk finds the lists at all.
+    expect(templates.length).toBeGreaterThan(450);
     for (const template of templates) {
       expect(() => fill(template, cast, Mentions.everyoneMet())).not.toThrow();
     }
   });
 
   it('never use a blocked word, and nor do the places', () => {
-    for (const text of storyText({ recipes, shared, places })) {
+    for (const text of storyText({ recipes, shared, places, skeletonParts })) {
       expect([text, findBlocked(text.replace(/\{[^}]*\}/g, ''))]).toEqual([text, []]);
     }
   });

@@ -1,173 +1,205 @@
-import { a11yState, Button, Card, Heading, Inline, Stack, Text } from '@reactive/silk-native';
-import { Image } from 'expo-image';
+import { Button, Inline, Stack, Text } from '@reactive/silk-native';
 import { useSuspense } from '@data-client/react';
 import { Link } from 'expo-router';
-import { Suspense, useState } from 'react';
+import { Suspense } from 'react';
 import { StyleSheet, View } from 'react-native';
 
-import hero from '@/assets/brand/home/hero.webp';
-import { accountsReady, getAccount } from '@/account/session';
+import { AccountBar } from '@/account/AccountBar';
+import { SignUpButton } from '@/account/SignUpButton';
+import { getAvatarLook } from '@/avatar/look';
+import { MyHero } from '@/avatar/MyHero';
+import { welcome } from '@/info/content';
+import { timeForMood } from '@/modes/useMode';
+import { useModeChoice } from '@/modes/useModeChoice';
+import { StickerShelf } from '@/modes/StickerShelf';
+import { getReaderSettings } from '@/reader/settings';
 import { getSafetyLog, needsGrownUp } from '@/safety/safetyNotes';
 import { Bookshelf } from '@/stories/Bookshelf';
 import { moodList, moods, stories, type Mood } from '@/stories/catalog';
-import { brand } from '@/theme/palette';
-import { Page } from '@/ui/Page';
+import { Band } from '@/ui/Band';
+import { BouncyHeading } from '@/ui/BouncyHeading';
+import { glow, GlowHeading } from '@/ui/GlowHeading';
+import { LibraryButton } from '@/ui/LibraryButton';
+import { BandPage } from '@/ui/Page';
+import { SparkLink } from '@/ui/SparkLink';
 import { useHydrated } from '@/ui/useHydrated';
+import { useWorldMood } from '@/ui/worldMood';
+
+import { HomeSlides } from './HomeSlides';
+import { HomeStarter } from './HomeStarter';
+import { HomeWelcome } from './HomeWelcome';
+import { VibeTile } from './VibeTile';
 
 /** At most this many books show on the home page; "See all" opens the rest. */
 const shelfPeek = 8;
 
+/**
+ * The front page, for a family's first visit and every one after: what Lullumi
+ * is beside the picture show, a story to pick or make, then what a parent
+ * wants to know.
+ */
 export function Home() {
-  // Nothing is picked at first, so the page offers the two vibes and no stories yet.
-  const [mood, setMood] = useState<Mood>();
-
   return (
-    <Page>
-      <Stack gap="6">
+    <BandPage>
+      <Band ground="sky" vines>
         <AccountBar />
+        <Greeting />
         <View style={styles.hero}>
-          <Image
-            source={hero}
-            style={styles.heroArt}
-            contentFit="cover"
-            accessibilityLabel="Lumi the fox reads a glowing storybook on the clouds under the moon."
-          />
-          {/* The picture already shows the name and promise; these keep them for screen readers and search. */}
-          <View style={styles.srOnly} testID="sr-only">
-            <Heading level="1" size="xl">
+          <View style={[styles.half, styles.pitch]}>
+            <Text role="heading" style={glow}>
               Lullumi
-            </Heading>
-            <Text role="body">
-              Personalized, read-along storybook adventures where your child is the hero.
             </Text>
+            <GlowHeading level="1" size="xl" style={styles.headline}>
+              {welcome.headline}
+            </GlowHeading>
+            <Text role="body" style={styles.line}>
+              {welcome.line}
+            </Text>
+            <Inline gap="3" wrap="wrap">
+              <SparkLink href="/world">Read a story free</SparkLink>
+              <SparkLink soft href="/make">
+                ✨ Make my own story
+              </SparkLink>
+              <LibraryButton soft />
+            </Inline>
+          </View>
+          <View style={styles.half}>
+            <HomeSlides />
           </View>
         </View>
+      </Band>
 
-        <Inline gap="3" justify="center" wrap="wrap">
-          <Link href="/make" asChild>
-            <Button tone="accent" size="lg">
-              ✨ New story
-            </Button>
-          </Link>
-          <Link href="/library" asChild>
-            <Button tone="accent" variant="soft" size="lg">
-              📚 My library
-            </Button>
-          </Link>
-        </Inline>
+      <Band ground="violet">
+        <View style={styles.stories}>
+          <TimeOfDay />
+          <StickerShelf />
+          <HomeStarter />
+        </View>
+      </Band>
 
-        <Stack gap="3">
-          <Heading level="2" size="md">
-            What time is it?
-          </Heading>
-          <Inline
-            gap="3"
-            wrap="wrap"
-            accessibilityRole="radiogroup"
-            accessibilityLabel="Story vibe"
-          >
-            {moodList.map((kind) => {
-              const selected = kind === mood;
-              return (
-                <Card
-                  key={kind}
-                  interactive="true"
-                  padding="4"
-                  radius="lg"
-                  accessibilityRole="radio"
-                  {...a11yState({ checked: selected })}
-                  onPress={() => setMood(kind)}
-                  style={[styles.vibe, selected && styles.picked]}
-                >
-                  <Inline gap="3" align="center" wrap="nowrap">
-                    <Text role="body" style={styles.vibeIcon} accessible={false}>
-                      {moods[kind].icon}
-                    </Text>
-                    <Stack gap="1" style={styles.shrink}>
-                      <Heading level="3" size="sm">
-                        {moods[kind].vibe}
-                      </Heading>
-                      <Text role="bodySm" tone="secondary">
-                        {moods[kind].feel}
-                      </Text>
-                    </Stack>
-                  </Inline>
-                </Card>
-              );
-            })}
+      <HomeWelcome />
+
+      <Band ground="sky" vines>
+        <Stack gap="4" align="center">
+          <GlowHeading level="2" size="lg" style={styles.center}>
+            Your next story is ready
+          </GlowHeading>
+          <Text role="body" style={styles.center}>
+            Try Lullumi first. No account needed.
+          </Text>
+          <Inline gap="3" justify="center" align="center" wrap="wrap">
+            <SparkLink href="/try">Try your own story</SparkLink>
+            <SignUpButton />
+          </Inline>
+          <Inline justify="center">
+            <GrownUpsLink />
           </Inline>
         </Stack>
-
-        {mood && (
-          <Stack gap="3">
-            <Inline justify="between" align="center">
-              <Heading level="2" size="md">
-                {moods[mood].icon} {moods[mood].vibe}
-              </Heading>
-              <Link href={{ pathname: '/library', params: { mood } }} asChild>
-                <Button variant="ghost" tone="accent" size="sm">
-                  See all
-                </Button>
-              </Link>
-            </Inline>
-            <Bookshelf stories={stories.filter((s) => s.mood === mood).slice(0, shelfPeek)} />
-          </Stack>
-        )}
-
-        <Inline justify="center">
-          <GrownUpsLink />
-        </Inline>
-      </Stack>
-    </Page>
+      </Band>
+    </BandPage>
   );
 }
 
-/**
- * Sign up and log in for grown-ups, at the top of the front page. Who is
- * signed in is only read once the page runs.
- */
-function AccountBar() {
+/** Asks what time it is, then turns the app to Night or Day for this visit and shows books for it. */
+function TimeOfDay() {
   const hydrated = useHydrated();
-  if (!accountsReady) return null;
+  if (!hydrated) return <VibePicker />;
   return (
-    <Inline gap="2" justify="end" align="center" wrap="wrap">
-      {hydrated ? (
-        <Suspense fallback={<SignUpLinks />}>
-          <SignedInOr />
-        </Suspense>
-      ) : (
-        <SignUpLinks />
-      )}
-    </Inline>
+    <Suspense fallback={<VibePicker />}>
+      <ModeVibePicker />
+    </Suspense>
   );
 }
 
-function SignedInOr() {
-  const account = useSuspense(getAccount);
-  if (!account.signedIn) return <SignUpLinks />;
-  return (
-    <Link href="/grown-ups" asChild>
-      <Button variant="ghost" tone="neutral" size="sm">
-        👋 Your account
-      </Button>
-    </Link>
-  );
-}
-
-function SignUpLinks() {
+function ModeVibePicker() {
+  const { offerNightShift, help } = useModeChoice();
   return (
     <>
-      <Link href="/login" asChild>
-        <Button variant="ghost" tone="neutral" size="sm">
-          Log in
-        </Button>
-      </Link>
-      <Link href="/signup" asChild>
-        <Button tone="accent" variant="soft" size="sm">
-          Sign up free
-        </Button>
-      </Link>
+      <VibePicker onPick={(mood) => offerNightShift(timeForMood[mood])} />
+      {help}
     </>
+  );
+}
+
+/** The two vibes, and books for the one picked. */
+function VibePicker({ onPick }: { readonly onPick?: (mood: Mood) => void }) {
+  // Nothing is picked at first, so the page offers the two vibes and no stories yet.
+  const [mood, pickMood] = useWorldMood();
+  return (
+    <Stack gap="6">
+      <Stack gap="3">
+        <BouncyHeading
+          level={2}
+          letter={(letter) => (
+            <Text role="heading" style={styles.asking}>
+              {letter}
+            </Text>
+          )}
+        >
+          What time is it?
+        </BouncyHeading>
+        <Inline
+          gap="3"
+          align="stretch"
+          wrap="wrap"
+          accessibilityRole="radiogroup"
+          accessibilityLabel="Story vibe"
+        >
+          {moodList.map((kind) => (
+            <VibeTile
+              key={kind}
+              kind={kind}
+              selected={kind === mood}
+              onPick={() => {
+                pickMood(kind);
+                onPick?.(kind);
+              }}
+            />
+          ))}
+        </Inline>
+      </Stack>
+
+      {mood && (
+        <Stack gap="3">
+          <Inline justify="between" align="center">
+            <GlowHeading level="2" size="md">
+              {moods[mood].icon} {moods[mood].vibe}
+            </GlowHeading>
+            <Link href={{ pathname: '/library', params: { mood } }} asChild>
+              <Button variant="ghost" tone="accent" size="sm">
+                See all
+              </Button>
+            </Link>
+          </Inline>
+          <Bookshelf stories={stories.filter((s) => s.mood === mood).slice(0, shelfPeek)} />
+        </Stack>
+      )}
+    </Stack>
+  );
+}
+
+/** The child's own character says hello, once they have made one. */
+function Greeting() {
+  const hydrated = useHydrated();
+  if (!hydrated) return null;
+  return (
+    <Suspense fallback={null}>
+      <Hello />
+    </Suspense>
+  );
+}
+
+function Hello() {
+  const { name } = useSuspense(getReaderSettings);
+  const { made } = useSuspense(getAvatarLook);
+  if (!made) return null;
+  return (
+    <Inline gap="3" align="center" wrap="nowrap">
+      <MyHero show="face" size={84} />
+      <GlowHeading level="2" size="md" style={styles.shrink}>
+        {name ? `Hi, ${name}!` : 'Hi there!'}
+      </GlowHeading>
+    </Inline>
   );
 }
 
@@ -206,20 +238,15 @@ function GrownUpsButton({ alert = false }: { readonly alert?: boolean }) {
 }
 
 const styles = StyleSheet.create({
-  hero: { width: '100%', maxWidth: 620, alignSelf: 'center', borderRadius: 28, overflow: 'hidden' },
-  // The picture is 1228 × 1281.
-  heroArt: { width: '100%', aspectRatio: 1228 / 1281 },
-  srOnly: {
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    width: 1,
-    height: 1,
-    overflow: 'hidden',
-    opacity: 0,
-  },
-  vibe: { flexGrow: 1, flexBasis: 280, borderWidth: 2, borderColor: 'transparent' },
-  picked: { borderColor: brand.honey },
-  vibeIcon: { fontSize: 36, lineHeight: 44 },
   shrink: { flexShrink: 1 },
+  // Side by side where both fit, one under the other on a phone.
+  hero: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 36 },
+  half: { flexGrow: 1, flexShrink: 1, flexBasis: 300 },
+  stories: { gap: 48 },
+  pitch: { gap: 18 },
+  // As large as the other bands' headings.
+  asking: { fontSize: 32, lineHeight: 42 },
+  headline: { fontSize: 46, lineHeight: 54 },
+  line: { fontSize: 18, lineHeight: 27, maxWidth: 440 },
+  center: { textAlign: 'center' },
 });

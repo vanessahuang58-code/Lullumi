@@ -1,8 +1,8 @@
-import { Image } from 'expo-image';
+import { Image } from '@/ui/Image';
 
-import logo from '@/assets/brand/logo.svg';
+import logo from '@/assets/brand/logo.png';
 
-/** Lullumi's mark: a crescent moon cradling a star, on its night-sky tile. */
+/** Lullumi's logo: the purple star pup reading on the moon, on a rounded tile. */
 export function Logo({ size }: { readonly size: number }) {
   return (
     <Image

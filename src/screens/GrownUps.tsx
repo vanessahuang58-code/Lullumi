@@ -15,7 +15,9 @@ import { Suspense, useEffect, useState } from 'react';
 import { StyleSheet } from 'react-native';
 
 import { accountsReady, deleteAccount, getAccount, logOut } from '@/account/session';
+import { MyHero } from '@/avatar/MyHero';
 import { getLanguage, languageNames, languages, setLanguage } from '@/language/language';
+import { ModeSettingsPanel } from '@/modes/ModeSettingsPanel';
 import {
   clearSafetyNotes,
   getSafetyLog,
@@ -26,168 +28,74 @@ import {
   type SafetyNote,
   type SafetyPlace,
 } from '@/safety/safetyNotes';
+import { useGrownUpQuestion } from '@/family/useGrownUpQuestion';
+import {
+  getReaderSettings,
+  nameMaxLength,
+  saveReaderSettings,
+  type ChildSettings,
+} from '@/reader/settings';
+import { stretchAvailable, stretchFor } from '@/stories/starter/reading';
 import { dailyLimits, getDailyLimit, setPerDay } from '@/storyMaker/dailyLimit';
-import { Page } from '@/ui/Page';
-import { useSubmit } from '@/ui/useSubmit';
+import { Choices } from '@/ui/Choices';
+import { Glass } from '@/ui/Glass';
+import { GlowHeading } from '@/ui/GlowHeading';
+import { SkyPage } from '@/ui/Page';
+import { PageTitle } from '@/ui/PageTitle';
 import { useHydrated } from '@/ui/useHydrated';
+import { saveFailedMessage, useSubmit } from '@/ui/useSubmit';
 import { Waiting } from '@/ui/Waiting';
+import { schoolGradeLabels, schoolGrades, wordStretches, wordStretchLabels } from '@/words/grades';
 
 const opening = 'Opening the grown-ups area…';
 /** How long the second tap that clears the notes may wait. */
 const confirmMs = 4000;
 
 /**
- * The grown-ups area: the books' language, how many new stories a day, and safety notes from the story maker, behind a quick
- * question a young child can't answer.
+ * The grown-ups area: the parent's account, the child's name, grade and
+ * character, the books' language, Day and Night, how many new stories a day, and
+ * safety notes from the story maker, behind a quick question a young child can't
+ * answer.
  */
 export function GrownUps() {
   const hydrated = useHydrated();
   const [open, setOpen] = useState(false);
   return (
-    <Page>
+    <SkyPage>
       <Screen.Screen options={{ title: 'For grown-ups' }} />
-      <Stack gap="5">
-        <Inline gap="2" align="center" wrap="nowrap">
-          <Link href="/" replace asChild>
-            <Button variant="ghost" tone="neutral" size="lg" accessibilityLabel="Back home">
-              ←
-            </Button>
-          </Link>
-          <Heading level="1" size="lg">
-            🔒 For grown-ups
-          </Heading>
-        </Inline>
-        {/* The question is random, so it waits for the page to run. */}
-        {!hydrated ? (
-          <Waiting text={opening} />
-        ) : open ? (
-          <Suspense fallback={<Waiting text={opening} />}>
-            <Stack gap="6">
-              {accountsReady ? <YourAccount /> : null}
-              <BookLanguage />
-              <StoriesPerDay />
-              <SafetyNotes />
-            </Stack>
-          </Suspense>
-        ) : (
-          <GrownUpQuestion onPass={() => setOpen(true)} />
-        )}
-      </Stack>
-    </Page>
+      <Glass>
+        <Stack gap="5">
+          <PageTitle replace>🔒 For grown-ups</PageTitle>
+          {/* The question is random, so it waits for the page to run. */}
+          {!hydrated ? (
+            <Waiting text={opening} />
+          ) : open ? (
+            <Suspense fallback={<Waiting text={opening} />}>
+              <Stack gap="6">
+                <YourAccount />
+                <YourChild />
+                <BookLanguage />
+                <DayAndNight />
+                <StoriesPerDay />
+                <SafetyNotes />
+              </Stack>
+            </Suspense>
+          ) : (
+            <GrownUpQuestion onPass={() => setOpen(true)} />
+          )}
+        </Stack>
+      </Glass>
+    </SkyPage>
   );
 }
 
-/** The parent's account: who is signed in, and a way out; or ways in. Hidden until accounts open. */
-function YourAccount() {
-  const ctrl = useController();
-  const account = useSuspense(getAccount);
-  const [signOut, signingOut, signOutFailed] = useSubmit(async () => {
-    await ctrl.fetch(logOut);
-  });
-  const [askingToDelete, setAskingToDelete] = useState(false);
-  const [remove, removing, removeFailed] = useSubmit(async () => {
-    await ctrl.fetch(deleteAccount);
-    setAskingToDelete(false);
-  });
-  const busy = signingOut || removing;
-  const failed = signOutFailed || removeFailed;
-  return (
-    <Card padding="4" radius="lg">
-      <Stack gap="3">
-        <Heading level="2" size="md">
-          Your account
-        </Heading>
-        {account.signedIn ? (
-          <Inline gap="3" align="center" justify="between" wrap="wrap">
-            <Text role="body" numberOfLines={1} style={styles.email}>
-              Signed in as {account.email}
-            </Text>
-            <Button variant="soft" tone="neutral" size="sm" disabled={busy} onPress={signOut}>
-              Log out
-            </Button>
-          </Inline>
-        ) : null}
-        {account.signedIn && !askingToDelete ? (
-          <Inline>
-            <Button
-              variant="ghost"
-              tone="neutral"
-              size="sm"
-              disabled={busy}
-              onPress={() => setAskingToDelete(true)}
-            >
-              Delete my account
-            </Button>
-          </Inline>
-        ) : null}
-        {account.signedIn && askingToDelete ? (
-          <Stack gap="2">
-            <Text role="body">
-              Delete your account for good? Your email and your OK go away and can’t be brought
-              back. Stories and settings on this device stay.
-            </Text>
-            <Inline gap="3" wrap="wrap">
-              <Button
-                variant="soft"
-                tone="neutral"
-                size="sm"
-                disabled={busy}
-                onPress={() => setAskingToDelete(false)}
-              >
-                Keep my account
-              </Button>
-              <Button tone="accent" size="sm" disabled={busy} onPress={remove}>
-                Yes, delete it
-              </Button>
-            </Inline>
-          </Stack>
-        ) : null}
-        {!account.signedIn ? (
-          <Inline gap="3" align="center" wrap="wrap">
-            <Link href={{ pathname: '/signup', params: { next: '/grown-ups' } }} asChild>
-              <Button tone="accent" size="sm">
-                Create a free account
-              </Button>
-            </Link>
-            <Link href={{ pathname: '/login', params: { next: '/grown-ups' } }} asChild>
-              <Button variant="soft" tone="neutral" size="sm">
-                Log in
-              </Button>
-            </Link>
-          </Inline>
-        ) : null}
-        {failed ? (
-          <Text role="bodySm" tone="secondary">
-            That didn’t work. Please try again.
-          </Text>
-        ) : null}
-      </Stack>
-    </Card>
-  );
-}
-
-/** A number from `low` to `high`. */
-const randomFrom = (low: number, high: number) =>
-  low + Math.floor(Math.random() * (high - low + 1));
-const newFactors = () => [randomFrom(12, 19), randomFrom(3, 9)] as const;
-
-/** A two-digit multiplication: a quick sum for a grown-up, past a young child's times tables. */
 function GrownUpQuestion({ onPass }: { readonly onPass: () => void }) {
-  const [[a, b], setFactors] = useState(newFactors);
-  const [answer, setAnswer] = useState('');
-  const [wrong, setWrong] = useState(false);
-
-  function check() {
-    if (Number(answer.trim()) === a * b) return onPass();
-    setWrong(true);
-    setAnswer('');
-    setFactors(newFactors());
-  }
+  const { question, answer, setAnswer, wrong, check } = useGrownUpQuestion(onPass);
 
   return (
     <Stack gap="3">
       <Text role="label" nativeID="grown-up-question">
-        Grown-ups only: what is {a} × {b}?
+        Grown-ups only: what is {question}?
       </Text>
       <Inline gap="3" align="center" wrap="wrap">
         <Input
@@ -213,6 +121,196 @@ function GrownUpQuestion({ onPass }: { readonly onPass: () => void }) {
   );
 }
 
+/** The parent's account: who is signed in, and a way out; or ways in. Hidden until accounts open. */
+function YourAccount() {
+  const account = useSuspense(getAccount);
+  if (!accountsReady) return null;
+  return (
+    <Card padding="4" radius="lg">
+      <Stack gap="3">
+        <Heading level="2" size="md">
+          Your account
+        </Heading>
+        {account.signedIn ? <SignedIn email={account.email} /> : <WaysIn />}
+      </Stack>
+    </Card>
+  );
+}
+
+function SignedIn({ email }: { readonly email: string }) {
+  const ctrl = useController();
+  const [signOut, signingOut, signOutFailed] = useSubmit(async () => {
+    await ctrl.fetch(logOut);
+  });
+  const [askingToDelete, setAskingToDelete] = useState(false);
+  const [remove, removing, removeFailed] = useSubmit(async () => {
+    await ctrl.fetch(deleteAccount);
+  });
+  const busy = signingOut || removing;
+  return (
+    <>
+      <Inline gap="3" align="center" justify="between" wrap="wrap">
+        <Text role="body" numberOfLines={1} style={styles.email}>
+          Signed in as {email}
+        </Text>
+        <Button variant="soft" tone="neutral" size="sm" disabled={busy} onPress={signOut}>
+          Log out
+        </Button>
+      </Inline>
+      {askingToDelete ? (
+        <Stack gap="2">
+          <Text role="body">
+            Delete your account for good? Your email and your OK go away and can’t be brought back.
+            Stories and settings on this device stay.
+          </Text>
+          <Inline gap="3" wrap="wrap">
+            <Button
+              variant="soft"
+              tone="neutral"
+              size="sm"
+              disabled={busy}
+              onPress={() => setAskingToDelete(false)}
+            >
+              Keep my account
+            </Button>
+            <Button tone="accent" size="sm" disabled={busy} onPress={remove}>
+              Yes, delete it
+            </Button>
+          </Inline>
+        </Stack>
+      ) : (
+        <Inline>
+          <Button
+            variant="ghost"
+            tone="neutral"
+            size="sm"
+            disabled={busy}
+            onPress={() => setAskingToDelete(true)}
+          >
+            Delete my account
+          </Button>
+        </Inline>
+      )}
+      {signOutFailed || removeFailed ? (
+        <Text role="bodySm" tone="secondary">
+          That didn’t work. Please try again.
+        </Text>
+      ) : null}
+    </>
+  );
+}
+
+function WaysIn() {
+  return (
+    <Inline gap="3" align="center" wrap="wrap">
+      <Link href={{ pathname: '/signup', params: { next: '/grown-ups' } }} asChild>
+        <Button tone="accent" size="sm">
+          Create a free account
+        </Button>
+      </Link>
+      <Link href={{ pathname: '/login', params: { next: '/grown-ups' } }} asChild>
+        <Button variant="soft" tone="neutral" size="sm">
+          Log in
+        </Button>
+      </Link>
+    </Inline>
+  );
+}
+
+const aboutChild =
+  'Every book and the story maker use this name and grade, so your child never types them again.';
+
+/** The child's name and school grade from setup, and how hard the words read. */
+function YourChild() {
+  const ctrl = useController();
+  const saved = useSuspense(getReaderSettings);
+  const [child, setChild] = useState<ChildSettings>({
+    name: saved.name,
+    grade: saved.grade,
+    words: saved.words,
+  });
+  const name = child.name.trim();
+  const changed = name !== saved.name || child.grade !== saved.grade || child.words !== saved.words;
+  const [saveChild, saving, failed] = useSubmit(async () => {
+    await ctrl.fetch(saveReaderSettings, { ...child, name });
+  });
+
+  return (
+    <Stack gap="3">
+      <Tooltip.Root>
+        <Tooltip.Trigger accessibilityHint={aboutChild} style={styles.trigger}>
+          <Heading level="2" size="md">
+            Your child ⓘ
+          </Heading>
+        </Tooltip.Trigger>
+        <Tooltip.Content>{aboutChild}</Tooltip.Content>
+      </Tooltip.Root>
+      <Inline gap="3" align="center" wrap="wrap">
+        <MyHero show="face" size={84} />
+        <Link href="/avatar" asChild>
+          <Button variant="soft" tone="accent" size="sm">
+            🧒 Change their character
+          </Button>
+        </Link>
+      </Inline>
+      <Text role="label" nativeID="child-name">
+        First name
+      </Text>
+      <Input
+        size="lg"
+        value={child.name}
+        onChangeText={(text) => setChild({ ...child, name: text })}
+        accessibilityLabelledBy="child-name"
+        autoComplete="off"
+        maxLength={nameMaxLength}
+      />
+      <Choices
+        label="School grade"
+        options={schoolGrades.map((grade) => ({ value: grade, text: schoolGradeLabels[grade] }))}
+        value={child.grade}
+        onChange={(grade) =>
+          setChild({
+            ...child,
+            grade,
+            words: stretchFor(grade, child.words),
+          })
+        }
+      />
+      <Choices
+        label="Words in books"
+        options={wordStretches.map((words) => ({
+          value: words,
+          text: wordStretchLabels[words],
+          disabled: !stretchAvailable(child.grade, words),
+        }))}
+        value={child.words}
+        onChange={(words) => setChild({ ...child, words })}
+      />
+      <Inline gap="3" align="center" wrap="wrap">
+        <Button tone="accent" disabled={!changed || !name || saving} onPress={saveChild}>
+          Save
+        </Button>
+        {failed ? (
+          <Text role="bodySm" tone="secondary">
+            {saveFailedMessage}
+          </Text>
+        ) : null}
+      </Inline>
+    </Stack>
+  );
+}
+
+function DayAndNight() {
+  return (
+    <Stack gap="3">
+      <GlowHeading level="2" size="md">
+        Day and Night
+      </GlowHeading>
+      <ModeSettingsPanel />
+    </Stack>
+  );
+}
+
 const aboutPerDay =
   'How many new stories your child can make each day. Reading them again is always unlimited.';
 
@@ -223,9 +321,9 @@ function StoriesPerDay() {
     <Stack gap="3">
       <Tooltip.Root>
         <Tooltip.Trigger accessibilityHint={aboutPerDay} style={styles.trigger}>
-          <Heading level="2" size="md">
+          <GlowHeading level="2" size="md">
             New stories each day ⓘ
-          </Heading>
+          </GlowHeading>
         </Tooltip.Trigger>
         <Tooltip.Content>{aboutPerDay}</Tooltip.Content>
       </Tooltip.Root>
@@ -330,9 +428,9 @@ function SafetyNotes() {
     <Stack gap="4">
       <Tooltip.Root>
         <Tooltip.Trigger accessibilityHint={aboutNotes} style={styles.trigger}>
-          <Heading level="2" size="md">
+          <GlowHeading level="2" size="md">
             Safety notes ⓘ
-          </Heading>
+          </GlowHeading>
         </Tooltip.Trigger>
         <Tooltip.Content>{aboutNotes}</Tooltip.Content>
       </Tooltip.Root>
