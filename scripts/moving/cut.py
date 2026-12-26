@@ -137,13 +137,13 @@ def make_light(pixels):
     return with_alpha(np.broadcast_to(color, (*alpha.shape, 3)), alpha)
 
 
-def make_wisp(pixels, shape):
-    """A curling wisp of vapor to drift over these pixels; `shape` picks how it curls."""
+def make_wisp(pixels, nth):
+    """A curling wisp of vapor to drift over these pixels; the page's `nth` wisp curls its own way."""
     height, width = WISP_SIZE
     rows, columns = np.mgrid[:height, :width] + 0.5
     along, up = columns / width, rows / height
     alpha = np.zeros(WISP_SIZE)
-    turn = shape * 2.1
+    turn = nth * 2.1
     # Strands side by side that swell and thin out as one curl, and never cross.
     for offset, strength in ((-0.17, 0.6), (0, 1), (0.16, 0.7)):
         sway = np.sin(2 * np.pi * along * 0.9 + turn + offset * 3)
@@ -247,8 +247,8 @@ def cut_page(painting, marks):
                 "light": light(x, y - h * 0.45, h * 1.5, w * 0.4),
             }
         )
-    for shape, (x, y, w, h) in enumerate(marks.get("vapor", [])):
-        wisp = make_wisp(painting[y : y + h, x : x + w], shape)
+    for nth, (x, y, w, h) in enumerate(marks.get("vapor", [])):
+        wisp = make_wisp(painting[y : y + h, x : x + w], nth)
         # It drifts a third of its place and fills the rest, so it never leaves it.
         if h > w:
             rise = round(h / 3)

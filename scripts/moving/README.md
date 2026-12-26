@@ -31,7 +31,8 @@ page that is repainted: marks belong to one painting, and a test fails until the
    }
    ```
 
-   - `fire`: a candle or lamp flame, as the middle of its foot (x, y), its width and its height.
+   - `fire`: a candle or lamp flame, as the middle of its foot (x, y), its width and its height. Mark at
+     most about 12 on a page, nearest first, so phones stay smooth; tiny far ones can stay still.
    - `glow`: a lantern, star, moon or magic light, as its middle and how far its light reaches. A
      big fire that isn't one clear flame also reads best as a glow.
    - `water`: the outline of the water only, never of what floats in it: cut boats, animals and lily

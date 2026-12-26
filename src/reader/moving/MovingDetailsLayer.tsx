@@ -109,11 +109,11 @@ function spread(offset: number) {
   return (offset * 0.618) % 1;
 }
 
-/** How long one round of a movement takes, starting part-way (0 to 1) through it. */
-function timing(seconds: number, partWay: number) {
+/** How long one round of a movement takes, starting some rounds (such as 0.5) in. */
+function timing(seconds: number, roundsIn: number) {
   return {
     animationDuration: `${seconds}s`,
-    animationDelay: `${-partWay * seconds}s`,
+    animationDelay: `${-roundsIn * seconds}s`,
   } as const;
 }
 
