@@ -1,11 +1,8 @@
-import { createHash } from 'node:crypto';
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
-
 import { describe, expect, it, jest } from '@jest/globals';
 
 import paintings from '../../../scripts/moving/paintings.json';
 import { paintedPages } from '../paintedPages';
+import prints from '../paintedPages.json';
 
 import { movingBooks } from '.';
 import { pageSize, type Box } from './types';
@@ -41,10 +38,9 @@ describe.each([...movingBooks])('what moves in %s', (id, load) => {
   // marks in scripts/moving/marks/ to match, and run scripts/moving/cut.py.
   it('was marked on the paintings the book shows now', () => {
     const marked = (paintings as Record<string, Record<string, string>>)[id]!;
-    for (const [page, hash] of Object.entries(marked)) {
-      const file = join('assets/books', id, `page-${page.padStart(2, '0')}.webp`);
-      const now = createHash('sha256').update(readFileSync(file)).digest('hex');
-      expect({ page, hash: now }).toEqual({ page, hash });
+    const shown = (prints as Record<string, string>)[id]!.split(' ');
+    for (const [page, print] of Object.entries(marked)) {
+      expect({ page, print: shown[Number(page) - 1] }).toEqual({ page, print });
     }
   });
 });

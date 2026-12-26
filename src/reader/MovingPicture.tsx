@@ -6,7 +6,7 @@ import Animated, { css } from 'react-native-reanimated';
 
 import { brand } from '@/theme/palette';
 
-import { clockFaces, type ClockFace } from './books';
+import { clockFaces, type ClockFace, type Picture } from './books';
 import { MovingDetailsLayer } from './moving/MovingDetailsLayer';
 import { PictureCrop } from './moving/PictureCrop';
 import type { MovingDetails } from './moving/types';
@@ -99,7 +99,7 @@ export function MovingPicture({
   label,
   night,
 }: {
-  readonly picture: number;
+  readonly picture: Picture;
   /** What moves in the painting itself, if anything does. */
   readonly details: MovingDetails | undefined;
   readonly label: string;
@@ -242,7 +242,7 @@ function TickingClock({
   still,
   pace,
 }: {
-  readonly picture: number;
+  readonly picture: Picture;
   readonly face: ClockFace;
   readonly still: boolean;
   readonly pace: number;

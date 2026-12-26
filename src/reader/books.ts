@@ -1,8 +1,5 @@
 import { Endpoint } from '@data-client/endpoint';
 
-import stars01 from '@/assets/books/night-the-stars-fell-down/page-01.webp';
-import stars04 from '@/assets/books/night-the-stars-fell-down/page-04.webp';
-import stars10 from '@/assets/books/night-the-stars-fell-down/page-10.webp';
 import { coverArt } from '@/stories/coverArt';
 import { library } from '@/stories/library';
 import type { StarterStory } from '@/stories/starter/types';
@@ -11,11 +8,14 @@ import { movingBooks } from './moving';
 import type { MovingPages } from './moving/types';
 import { paintedPages } from './paintedPages';
 
+/** A picture to show: a drawing in the app's own files (a number), or a painted page's address. */
+export type Picture = number | string;
+
 /** A starter story with a picture for every page, ready to read in the app. */
 export interface Book {
   readonly story: StarterStory;
   /** One picture per page, in page order; the first is the cover. */
-  readonly pictures: readonly number[];
+  readonly pictures: readonly Picture[];
   /** What moves by itself in its painted pages, if anything does. */
   readonly moving?: MovingPages;
 }
@@ -27,11 +27,14 @@ export interface ClockFace {
   readonly radius: number;
 }
 
+/** A page of The Night the Stars Fell Down, by page number. */
+const starsPage = (page: number) => paintedPages.get('night-the-stars-fell-down')![page - 1]!;
+
 /** Clock faces that gently tick, keyed by the picture they sit in. */
-export const clockFaces: ReadonlyMap<number, ClockFace> = new Map([
-  [stars01, { x: 0.512, y: 0.45, radius: 0.17 }],
-  [stars04, { x: 0.41, y: 0.5, radius: 0.16 }],
-  [stars10, { x: 0.7, y: 0.39, radius: 0.085 }],
+export const clockFaces: ReadonlyMap<Picture, ClockFace> = new Map([
+  [starsPage(1), { x: 0.512, y: 0.45, radius: 0.17 }],
+  [starsPage(4), { x: 0.41, y: 0.5, radius: 0.16 }],
+  [starsPage(10), { x: 0.7, y: 0.39, radius: 0.085 }],
 ]);
 
 /** A story's drawn cover (from `scripts/covers/`), for a book whose pages aren't painted. */

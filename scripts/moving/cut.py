@@ -16,7 +16,6 @@ To check marks by eye, draw them over their paintings instead, as one picture pe
     python3 scripts/moving/cut.py --show <folder>
 """
 
-import hashlib
 import json
 import shutil
 import sys
@@ -31,6 +30,8 @@ BOOKS = ROOT / "assets/books"
 SHEETS = ROOT / "assets/moving"
 LIGHT = ROOT / "assets/moving-light"
 LISTING = ROOT / "src/reader/moving"
+PRINTS = ROOT / "src/reader/paintedPages.json"
+"""Every painted page's fingerprint, listed by scripts/painted-pages.mjs."""
 PAINTINGS = ROOT / "scripts/moving/paintings.json"
 """Which painting each page's marks were made for, so a repainted page can't go unnoticed."""
 
@@ -335,12 +336,13 @@ def main():
     shutil.rmtree(SHEETS, ignore_errors=True)
     shutil.rmtree(LISTING / "books", ignore_errors=True)
     (LISTING / "books").mkdir()
+    prints = json.loads(PRINTS.read_text())
     paintings = {}
     for book, pages in read_marks():
         paintings[book] = {}
         imports, rows = [], []
         for page, marks in pages.items():
-            paintings[book][page] = hashlib.sha256(painting_file(book, page).read_bytes()).hexdigest()
+            paintings[book][page] = prints[book].split()[page - 1]
             details, picture = cut_page(read_painting(book, page), marks)
             text = json.dumps(details)
             if picture:

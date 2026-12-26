@@ -10,12 +10,13 @@
 // 5. Checks every pick a second time and flags weak or risky ones.
 // 6. Writes data/art-styles/: styles.json, book-dna.json, assignments.json.
 // Feedback in scripts/art-match/feedback.json is applied on every run.
-import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { registerHooks } from 'node:module';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import vm from 'node:vm';
 
+import { scanPainted } from '../painted-pages.mjs';
 import { bookDna, mediumWords, shelfKey } from './book-dna.mjs';
 import { recipes } from './recipes/index.mjs';
 import { inspiration, inspirationLine } from './recipes/inspiration.mjs';
@@ -53,11 +54,7 @@ export const weights = {
 };
 
 /** Books already painted keep the style they were painted in. */
-const painted = new Set([
-  ...readdirSync(join(root, 'assets/books')),
-  // Its style is chosen, but its pages aren't in the app yet.
-  'mermaid-who-lost-her-voice',
-]);
+const painted = new Set(Object.keys(scanPainted(root)));
 
 /** Book series share one style; a universe shares a small family of related styles. */
 const seriesRules = [

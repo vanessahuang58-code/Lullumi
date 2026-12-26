@@ -1,5 +1,7 @@
 import { Image } from 'expo-image';
 
+import type { Picture } from '../books';
+
 import type { Box } from './types';
 
 /**
@@ -11,7 +13,7 @@ export function PictureCrop({
   size: [wide, high],
   crop: [left, top, width, height],
 }: {
-  readonly picture: number;
+  readonly picture: Picture;
   readonly size: readonly [width: number, height: number];
   readonly crop: Box;
 }) {

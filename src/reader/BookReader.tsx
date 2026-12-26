@@ -23,7 +23,7 @@ import { themes } from '@/theme/themes';
 import { Page } from '@/ui/Page';
 import { schoolGradeLabels, schoolGrades, wordStretches, wordStretchLabels } from '@/words/grades';
 
-import type { Book } from './books';
+import type { Book, Picture } from './books';
 import { keepUnscrolled } from './keepUnscrolled';
 import type { MovingDetails } from './moving/types';
 import { MovingPicture } from './MovingPicture';
@@ -411,7 +411,7 @@ function BookPage({
   line,
   text,
 }: {
-  readonly picture: number;
+  readonly picture: Picture;
   readonly details: MovingDetails | undefined;
   readonly night: boolean;
   readonly pageLabel: string;
