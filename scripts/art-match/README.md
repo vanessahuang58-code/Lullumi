@@ -19,7 +19,7 @@ Needs Node 22.18 or later (it loads the stories' TypeScript directly). The revie
 How it decides:
 
 1. **Style catalog**: the portfolio's styles (`portfolio-styles.js`, 1-111, and `styles-added.mjs`,
-   112 onwards) with a matcher profile of each in `style-profiles.mjs`: moods, what it suits and
+   112-212, then 228 onwards; 213-227 are famous-art styles kept outside the matcher for now) with a matcher profile of each in `style-profiles.mjs`: moods, what it suits and
    doesn't, energy, detail, brightness, colour, ages, and which culture it belongs to.
 2. **Book DNA** (`src/artStyles/bookDna.ts`, shared with the app): topics, feelings at the start and end, night pages, who is in it,
    where it is set, and the medium its picture notes ask for.

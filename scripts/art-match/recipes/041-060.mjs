@@ -83,17 +83,25 @@ export const recipes = {
   },
   46: {
     medium:
-      'stained glass window: pieces of coloured glass joined by dark lead lines, glowing with light from behind',
-    texture: 'glass with slight ripples, bubbles and colour variation inside each piece',
-    line: 'thick black lead lines around every colour shape',
-    characters: 'simple, stylised animals and children made of a few glass pieces',
-    faces: 'simple shapes with painted dark features',
-    colours: 'deep violet, magenta, bright cyan and golden yellow, glowing like jewels',
-    light: 'light shining through the glass so colours glow',
-    backgrounds: 'stars, moons, flowers and swirling sky pieces',
-    layout: 'framed in an arched window shape, balanced and symmetrical',
-    mood: 'glowing, magical and calm',
-    avoid: 'religious figures or symbols',
+      'bright stained glass: sparkly jewel-coloured glass panes joined by thin glowing gold lines, with sunlight shining through',
+    texture:
+      'glittering glass with crackled facets, prism sparkles and little rainbow flares inside each pane',
+    line: 'thin glowing gold leading around every colour piece, never thick black',
+    characters:
+      'cute round animals and children made of glass panes, with soft painted faces and capes, hats and crowns in glass pieces',
+    faces:
+      'softly painted faces on pale glass: happy closed eyes or shiny dark eyes, open smiles, pink blush',
+    colours:
+      'rainbow jewels: amethyst purple, ruby pink, turquoise, amber and sunshine gold, with pastel pink and peach clouds',
+    light:
+      'warm light pouring through the glass so every pane glows, with sparkles and a soft sunburst',
+    backgrounds:
+      'glass clouds, sea waves, floating castles and waterfalls, birds and stars, all built from glowing panes',
+    layout:
+      'a full-page glass scene from edge to edge, balanced, with the characters large in the middle',
+    mood: 'glowing, joyful, magical and dreamy',
+    avoid:
+      'religious figures or symbols, church windows, thick black lead lines, dark gloomy glass',
     fact: 'Stained glass windows were made over 1,000 years ago. Glassmakers added metals to make colours: gold for red and cobalt for blue!',
   },
   47: {

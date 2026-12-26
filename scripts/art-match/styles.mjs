@@ -9,7 +9,7 @@ import { mediumWords } from '../../src/artStyles/bookDna.ts';
 import { recipes } from './recipes/index.mjs';
 import { inspiration, inspirationLine } from './recipes/inspiration.mjs';
 import { profiles } from './style-profiles.mjs';
-import { addedStyles } from './styles-added.mjs';
+import { addedStyles, laterStyles } from './styles-added.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 
@@ -142,23 +142,26 @@ function funFact(n) {
   return title && fact.includes(title) ? fact : `${fact} ${inspirationLine(n)}`.trim();
 }
 
-function checkInspiration(count) {
+function checkInspiration(numbers) {
   for (const [n, i] of Object.entries(inspiration)) {
-    if (n < 1 || n > count) throw new Error(`inspiration.mjs: style ${n} does not exist`);
+    if (!numbers.has(Number(n))) throw new Error(`inspiration.mjs: style ${n} does not exist`);
     if (i.pd && !quotedTitle(n))
       throw new Error(`inspiration.mjs: style ${n} is public domain but quotes no artwork`);
   }
 }
 
 export function loadStyles() {
-  const rows = [...loadPortfolio().map((r, i) => [...r, profiles[i + 1]]), ...addedStyles];
-  checkInspiration(rows.length);
-  return rows.map((r, i) => {
+  const rows = [...loadPortfolio().map((r, i) => [...r, profiles[i + 1]]), ...addedStyles].map(
+    (r, i) => [i + 1, r],
+  );
+  rows.push(...Object.entries(laterStyles).map(([n, r]) => [Number(n), r]));
+  checkInspiration(new Set(rows.map(([n]) => n)));
+  return rows.map(([n, r]) => {
     const [name, group, look, fits, when, palette, texture, search, watchOut, profile] = r;
-    if (!profile) throw new Error(`Style ${i + 1} (${name}) has no profile`);
+    if (!profile) throw new Error(`Style ${n} (${name}) has no profile`);
     const style = {
-      id: `STYLE_${String(i + 1).padStart(3, '0')}`,
-      number: i + 1,
+      id: `STYLE_${String(n).padStart(3, '0')}`,
+      number: n,
       name,
       group,
       look,
@@ -176,7 +179,6 @@ export function loadStyles() {
         .filter(([, words]) => words.some((w) => text.includes(w)))
         .map(([m]) => m),
     );
-    const n = i + 1;
     return {
       ...style,
       prompt: stylePrompt(style),

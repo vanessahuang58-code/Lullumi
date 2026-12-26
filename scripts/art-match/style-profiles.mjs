@@ -58,7 +58,7 @@ export const profiles = {
   43: 'silly,curious,playful | city,invention,food,science,travel | sleepy,bedtime,tender | 4 3 5 n 4 2 | 5-9 | h,o | ',
   44: 'calm,wonder,tender | bird,wish,ocean,nature,animal,magic | loud | 2 2 4 c 2 2 | 3-9 | a,c | home:japan',
   45: 'playful,calm,cute | toy,farm,vehicle,home,family,animal | spooky,grand | 2 2 4 w 3 2 | 2-5 | h,a,o | ',
-  46: 'wonder,grand,magical,festive | legend,castle,holiday,magic,light,dragon,fairy,princess | silly | 3 3 2 n 5 2 | 4-9 | h,a,c | ',
+  46: 'wonder,grand,magical,festive,exciting | legend,castle,holiday,magic,light,dragon,fairy,princess,sky,ocean,sea-creature,flying,adventure,festival | sleepy | 3 4 4 n 5 3 | 3-9 | h,a,c | ',
   47: 'cute,silly,playful,magical | magic,birthday,friendship,animal,fairy,food | grand,spooky,sad | 3 2 5 w 4 3 | 2-7 | a,c,h,o | ',
   48: 'cute,silly,playful | food,object,toy,home,kitchen | grand,mysterious,sad | 3 1 5 w 3 2 | 2-6 | o,a | ',
   49: 'playful,calm,cute | animal,shape,learn,home,family,first | grand,mysterious | 2 1 5 n 4 3 | 2-3 | a,h,o | ',
