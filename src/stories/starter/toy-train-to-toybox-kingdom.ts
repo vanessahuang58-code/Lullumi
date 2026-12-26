@@ -3,96 +3,144 @@ import type { PageTexts, StarterStory } from './types';
 /** Ages 2-3 at the simplest level. */
 const step1: PageTexts = [
   'Toot! A big train!',
+  'Teddy comes too!',
   'All aboard!',
   'Crayon Station.',
+  'Hello, little gray crayon!',
   'Squeak! Duck Lake.',
+  'Wind-up penguins! Click, click.',
+  'Spin, spin, spinning tops!',
   'Puzzle Mountain.',
   'Clack! Marbles.',
+  'BOING! Jack pops up!',
   'Stop! A gap!',
   'Too big. Too small.',
+  'The gray crayon draws it.',
   '{name}’s puzzle piece!',
+  'Slow, slow. Creak!',
   'A party!',
   'A tiny crown.',
+  'Bye, gray crayon! Pretty moon!',
   'Home. Toot toot!',
 ];
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
   '{name}’s toy train toots and grows big!',
+  'Teddy comes, too. Teddy looks very serious.',
   'All aboard for the Toybox Kingdom!',
   'Crayon people color the sky at Crayon Station.',
+  'A little gray crayon is sad. “Come with us!”',
   'They cross a bridge of squeaky ducks.',
+  'One penguin stops. {name} winds the key.',
+  'The tops spin and spin. Dream is dizzy.',
   '{name} picks up a loose puzzle piece.',
   'Marbles clack in the Marble Tunnel.',
+  'A jack-in-the-box! “You must laugh to go past!”',
   'Stop! The block bridge has a gap!',
   'One block is too big. One is too small.',
+  'The gray crayon draws the gap. {name} knows that shape!',
   'The puzzle piece fits! Click!',
+  'The train goes slowly over. Creak! It holds!',
   'The Toybox Queen throws a party!',
   'She gives {name} a tiny crown.',
+  'The moon needs gray. “I can do it!” says the gray crayon.',
   'The train toots home. Now it’s small again.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
 const step3: PageTexts = [
   '{name} is playing with the toy train. Toot toot! It grows bigger and bigger, until it’s big enough to ride!',
+  '{name} puts Teddy on a seat. Teddy looks very serious. Teddy always looks very serious.',
   '“All aboard for the Toybox Kingdom!” calls Lumi in a driver’s hat. Dream punches the tickets.',
   'First stop: Crayon Station. The crayon people are coloring the sky in stripes.',
+  'One little gray crayon sits all alone. “Nobody needs gray,” he sighs. “Come with us!” says {name}.',
   'Next they cross Rubber Duck Lake on a bridge of ducks. Squeak, squeak, squeak!',
+  'Stop! Wind-up penguins are crossing. The last one gets stuck on the track! {name} winds the key. Off he waddles!',
+  'In Spinning Top Valley, everything whirls round and round. Dream feels dizzy. Teddy still looks serious.',
   'Then they chug up Puzzle Mountain. {name} picks up a loose puzzle piece and keeps it.',
   'They whoosh through the Marble Tunnel. Marbles roll and clack all around them.',
+  'BOING! A jack-in-the-box pops up at a gate. “To go past, you must laugh!” {name} giggles. Up goes the gate!',
   'Screech! The train stops. The block bridge to the Toybox Kingdom has a gap in it!',
   'They try a block. Too big. They try another. Too small. The toys wait on the other side.',
+  '“I can draw it,” says the little gray crayon. He draws the gap’s shape, with a round bump. {name} has seen that shape before!',
   '{name} remembers the puzzle piece. It fits the gap perfectly. Click!',
+  'Now they must cross. Lumi drives as slowly as a snail. The puzzle piece holds!',
   'The train chugs across. The Toybox Queen, a rag doll, throws a tea party for everyone!',
   'The Queen gives {name} a tiny golden crown. Then the train toots all the way home.',
+  'On the way, they stop at Crayon Station. The moon needs its shadows. “Who has gray?” “I do!” says the little gray crayon.',
   'Back in the bedroom, the train is small again. But {name}’s teddy is wearing the tiny crown!',
 ];
 
 /** Ages 4-5 challenging, ages 6-7 harder and ages 8-9 simple. */
 const step4: PageTexts = [
   '{name} is playing with the little wooden toy train on the bedroom floor. Toot toot! Suddenly, it grows bigger and bigger, until it’s big enough to ride!',
+  '{name} puts Teddy on a seat. A sock makes a good seat belt. Teddy looks very serious. Teddy always looks very serious.',
   '“All aboard for the Toybox Kingdom!” calls Lumi the fox, wearing a driver’s hat. Dream the bunny punches the tickets, click, click, and off they chug.',
   'The first stop is Crayon Station. The crayon people are busy coloring the sky in bright stripes: red, then yellow, then a lovely swirly blue.',
+  'One little gray crayon sits all alone. “Nobody needs gray,” he sighs. “The sky has enough colors.” “Come with us!” says {name}.',
   'Next they cross Rubber Duck Lake on a bridge made of yellow rubber ducks. Every time the wheels roll over one, it goes squeak! Squeak, squeak, squeak!',
+  'Stop! Wind-up penguins are crossing. Tick, tick, tick. The last one slows down and stops on the track. {name} winds the key. Off he waddles!',
+  'In Spinning Top Valley, everything whirls round and round. The train has to wiggle between the tops. Dream feels dizzy. Teddy still looks serious.',
   'Then they chug slowly up Puzzle Mountain, which is made of giant jigsaw pieces. {name} spots a loose puzzle piece by the track and tucks it into a pocket.',
   'They whoosh down through the Marble Tunnel. All around them, shiny glass marbles roll along the walls, clicking and clacking like tiny drums.',
+  'BOING! A jack-in-the-box pops up at a gate. “To go past, you must laugh!” {name} is laughing already. Up goes the gate!',
   'SCREECH! The train stops. Just ahead, the bridge of building blocks that leads to the Toybox Kingdom has a big gap in the middle!',
   'On the other side, the toys are waiting and waving. They try one block. Too big. They try another. Too small. Nothing fits the gap.',
+  '“I can draw it,” says the little gray crayon. Gray is just right for drawing a plan. He draws the gap’s shape, with a round bump. {name} has seen that shape before!',
   'Then {name} remembers the puzzle piece from Puzzle Mountain. {name} holds it up to the gap. It fits perfectly! Click!',
+  'Now they must cross. Lumi drives as slowly as a snail. Creak, goes the bridge. Everyone holds their breath. The puzzle piece holds!',
   'The train chugs safely across. The Toybox Queen, a rag doll with button eyes, is so happy that she throws a tea party for everyone, with tiny cakes.',
   'Before they leave, the Queen gives {name} a tiny golden crown. Then the train toots goodbye and chugs all the way home again.',
+  'On the way, they stop at Crayon Station. It’s night, and the moon needs its shadows. “Who has gray?” call the crayons. “I do!” says the little gray crayon.',
   'Back in the bedroom, the train is small again, sitting on the floor as if nothing happened. But {name}’s teddy bear is wearing a tiny golden crown!',
 ];
 
 /** Ages 6-7 challenging and ages 8-9 harder. */
 const step5: PageTexts = [
   '{name} is playing with the little wooden toy train on the bedroom floor. Toot toot! All of a sudden, it starts to grow bigger and bigger and bigger, until it’s big enough to ride!',
+  '{name} climbs in and finds a seat for Teddy, with an old sock for a seat belt. “Are you excited?” Teddy looks straight ahead, very seriously. “I think that means yes,” says {name}.',
   '“All aboard for the Toybox Kingdom!” calls Lumi the fox, wearing a smart blue driver’s hat. Dream the bunny punches the tickets, click, click, and off they chug through the bedroom door.',
   'The first stop is Crayon Station. The crayon people are busy coloring in the sky in big, bright stripes: red, then yellow, then a lovely swirly blue, right to the edges.',
+  'At the end of the platform sits one little gray crayon with a tiny suitcase. “Nobody ever asks for gray,” he sighs. “We’re asking,” says {name}, and holds out a hand. He hops on board.',
   'Next they cross Rubber Duck Lake on a bridge made of yellow rubber ducks, floating side by side. Every time the wheels roll over one, it goes squeak! Squeak, squeak, squeak!',
+  'Clang, clang! A long line of wind-up penguins waddles over the track. The last one goes slower and slower, and stops with one foot in the air. {name} winds the key on his back. Click, click!',
+  'After that comes Spinning Top Valley, where striped tops whirl and hum like giant bees. Lumi steers left, right, left, wiggling the train between them. Dream’s eyes go round and round.',
   'Then they chug slowly up Puzzle Mountain, which is made entirely of giant jigsaw pieces. {name} spots a loose puzzle piece lying by the track and tucks it safely into a pocket.',
   'They whoosh down through the Marble Tunnel. All around them, shiny glass marbles roll along the curving walls, clicking and clacking and sparkling like tiny drums.',
+  'A striped gate blocks the track, next to a big, quiet box. BOING! “It costs one laugh each!” shouts a jack-in-the-box. Everybody laughs but Teddy, who looks serious. “Oh, that face!” howls Jack.',
   'SCREECH! The train stops with a jolt. Just ahead, the bridge of building blocks that leads to the Toybox Kingdom has a big gap right in the middle of it!',
   'On the other side, the toys are waiting and waving. They try one block. Too big. They try another. Too small. They try a whole pile. Nothing fits the gap.',
+  '“I could draw it,” says a small voice. It’s the gray crayon. Very neatly, he draws the shape of the gap. It has a wiggly edge and a round knob on one side. {name} looks, and looks again.',
   'Then {name} remembers the loose puzzle piece from Puzzle Mountain. {name} takes it out and holds it up to the gap. It fits absolutely perfectly! Click!',
+  'Now for the scary part. Lumi drives as slowly as a snail going uphill. Creak, goes the bridge. Creak. The front wheels roll onto the puzzle piece, and it doesn’t wobble one bit.',
   'The train chugs safely across. The Toybox Queen, a rag doll with button eyes and a patchwork dress, is so happy that she throws a tea party for everyone, with tiny cakes.',
   'Before they leave, the Queen gives {name} a tiny golden crown, to say thank you. Then the train toots goodbye and chugs all the way home again, past the ducks and the crayons.',
+  'At Crayon Station, it’s night. “The moon looks flat,” say the crayons. “Does anybody have gray?” The little gray crayon puts down his suitcase. “I do,” he says. The last thing {name} sees is a small crayon on a tall ladder.',
   'Back in the bedroom, the train is small again, sitting on the floor as if nothing has happened at all. But {name}’s teddy bear is wearing a tiny golden crown!',
 ];
 
 /** Ages 8-9 at the most challenging level. */
 const step6: PageTexts = [
   '{name} is playing with the little wooden toy train on the bedroom floor, pushing it round and round its track. Toot toot! All of a sudden, it starts to grow bigger and bigger and bigger, until it’s big enough to ride!',
+  '{name} climbs in and finds a seat for Teddy, with an old sock for a seat belt. “Are you excited?” Teddy looks straight ahead, very seriously. Teddy has never been excited about anything, not even birthdays. “I think that means yes,” says {name}.',
   '“All aboard for the Toybox Kingdom!” calls Lumi the fox, wearing a smart blue driver’s hat and pulling the whistle cord. Dream the bunny punches the tickets, click, click, and off they chug, right through the bedroom door into a land of toys.',
   'The first stop is Crayon Station. The crayon people are busy coloring in the sky in big, bright, scribbly stripes: red, then yellow, then a lovely swirly blue, carefully staying inside the lines all the way to the edges.',
+  'At the end of the platform sits one little gray crayon with a tiny suitcase. “Nobody ever asks for gray,” he sighs. “We’re asking,” says {name}, and holds out a hand. He hops on board, leaving a small gray squiggle on the step.',
   'Next they cross Rubber Duck Lake on a bridge made of yellow rubber ducks, floating side by side. Every time the wheels roll over one, it goes squeak! Squeak, squeak, squeak, all the way across, like a very silly song.',
+  'Clang, clang! A long line of wind-up penguins waddles over the track. The last one goes slower and slower, and stops with one foot in the air. {name} winds the key on his back. Click, click! He salutes with one stiff flipper, and off he goes.',
+  'After that comes Spinning Top Valley, where striped tops whirl and hum like giant bees. Lumi steers left, right, left, wiggling the train between them. Dream’s eyes go round and round. Only Teddy looks exactly the same as before.',
   'Then they chug slowly, puffing, up Puzzle Mountain, which is made entirely of giant jigsaw pieces fitted together. Near the top, {name} spots a loose puzzle piece lying by the track and tucks it safely into a pocket, just in case.',
   'They whoosh down the other side through the Marble Tunnel. All around them, shiny glass marbles roll along the curving walls, clicking and clacking and sparkling in every color, like tiny drums playing a tune.',
+  'A striped gate blocks the track, next to a big, quiet box. BOING! “It costs one laugh each!” shouts a jack-in-the-box. Everybody laughs but Teddy, who looks serious. “Oh, that face!” howls Jack, and he laughs so hard that he opens the gate himself.',
   'SCREECH! The train stops with a jolt that sends Dream’s ticket punch flying. Just ahead, the bridge of building blocks that leads to the Toybox Kingdom has a big gap right in the middle of it!',
   'On the far side, the toys are waiting and waving anxiously. They try one block. Too big. They try another. Too small. They try a whole pile of blocks, every shape and color. But nothing fits that gap.',
+  '“I could draw it,” says a small voice. It’s the gray crayon. Very neatly, he draws the shape of the gap. It has a wiggly edge and a round knob on one side. {name} looks, and looks again. “Wait. I’ve seen that shape before!”',
   'Then {name} remembers the loose puzzle piece from Puzzle Mountain. {name} takes it out of a pocket and holds it up to the gap, turning it this way and that. It fits absolutely perfectly! Click!',
+  'Now for the scary part. Lumi drives as slowly as a snail going uphill. Creak, goes the bridge. Creak. The gray crayon holds Teddy’s paw, or maybe Teddy holds his. The front wheels roll onto the puzzle piece, and it doesn’t wobble one bit.',
   'The train chugs safely across. The Toybox Queen, a rag doll with button eyes and a patchwork dress, is so delighted that she throws a tea party for everyone, with tiny cakes, tiny cups and a wind-up band playing music.',
   'Before they leave, the Queen gives {name} a tiny golden crown, to say thank you for saving the bridge. Then the train toots goodbye and chugs all the way home again, past the marbles, the ducks and the crayons.',
+  'At Crayon Station, it’s night. “The moon looks flat,” say the crayons. “Does anybody have gray?” The little gray crayon puts down his suitcase. “I do,” he says. The last thing {name} sees is a small crayon on a tall ladder, coloring in the moon.',
   'Back in the bedroom, the train is small again, sitting on its track on the floor as if nothing has happened at all. But if you look closely, {name}’s teddy bear is wearing a tiny golden crown!',
 ];
 
@@ -108,16 +156,24 @@ export default {
     'Bright, playful adventure picture-book art in toy-like watercolor and gouache with chunky shapes: a wooden toy train grown big enough to ride, a land made of toys, crayon people coloring the sky in stripes, a bridge of floating yellow rubber ducks, a mountain of giant jigsaw pieces, a tunnel of rolling glass marbles, a bridge of building blocks with a gap, a rag doll queen with button eyes and a patchwork dress, a tiny tea party, a teddy bear wearing a tiny golden crown. Primary red, sunny yellow, toy blue and wooden browns. Lumi is a small orange fox with a glowing tail in a driver’s hat, Dream a white bunny conductor. Cheerful, bouncy and clear.',
   scenes: [
     'The child on a bedroom floor as a wooden toy train grows big enough to ride.',
+    'The child buckling a teddy bear with a very serious face into a seat of the now-big wooden train, using a sock as a seat belt; the bedroom around them.',
     'Lumi the orange fox in a driver’s hat and Dream the white bunny punching tickets; the train chugging off.',
     'Crayon Station: crayon people coloring the sky in bright stripes.',
+    'A small gray crayon standing alone at the end of the station platform with a tiny suitcase; the child holding out a hand to help him aboard.',
     'The train crossing Rubber Duck Lake on a bridge of squeaky yellow ducks.',
+    'The train stopped at a crossing while a long line of wind-up penguins waddles over the track; the last penguin stuck still, the child gently turning the key on its back while Lumi and Dream watch from the train.',
+    'A wide valley full of spinning tops in bright stripes, whirling like dancers; the train with Lumi driving, the child and Teddy aboard, weaving between them, Dream’s eyes swirling, the gray crayon holding his hat.',
     'Puzzle Mountain made of giant jigsaw pieces; the child pocketing a loose piece.',
     'The Marble Tunnel with shiny marbles rolling along the walls.',
+    'A striped toll gate across the track with a huge jack-in-the-box springing out of it, arms wide; the child, Lumi, Dream and the gray crayon laughing in the train, Teddy the bear serious.',
     'The train screeching to a stop before a block bridge with a gap; toys waving on the far side.',
     'The friends trying blocks that are too big and too small.',
+    'The little gray crayon drawing the exact outline of the gap on the ground: a wiggly shape with a round knob on one side; the child leaning over it with a finger on the chin.',
     'The child fitting the puzzle piece perfectly into the gap. Click!',
+    'The train inching slowly on to the mended bridge, Lumi driving, the child, Dream, the gray crayon and Teddy aboard, holding their breath; the puzzle piece glowing in place; toys on the far side peeking through their fingers.',
     'The Toybox Queen, a rag doll, hosting a tiny tea party in a castle of boxes.',
     'The Queen giving the child a tiny golden crown; the train tooting goodbye.',
+    'Night over the toy land: the train passing Crayon Station, where the gray crayon stands proudly on a ladder coloring a soft gray moon shadow and raindrops in the sky, waving his thanks.',
     'Back in the bedroom: the small train on its track and a teddy wearing a tiny crown.',
   ],
   text: {
@@ -128,7 +184,7 @@ export default {
   },
   choices: [
     {
-      afterPage: 2,
+      afterPage: 3,
       ask: 'Where should {name} sit on the train: up front by the whistle, or in the very last car?',
       options: [
         {
@@ -144,7 +200,7 @@ export default {
       ],
     },
     {
-      afterPage: 10,
+      afterPage: 17,
       ask: 'What should {name} have at the tea party: a tiny pink cake, or a tiny cup of cocoa?',
       options: [
         {
