@@ -248,14 +248,14 @@ describe('Reader', () => {
     expect(loadSaved<{ notes: { kind: string }[] }>('safety-notes')?.notes[0]?.kind).toBe('worry');
   });
 
-  it('prints the book with the hero in it, two pages to a sideways sheet unless picked otherwise', async () => {
+  it('prints the book with the hero in it, ready to fold into a book unless picked otherwise', async () => {
     renderReader('collected-clouds');
     fireEvent.change(await screen.findByPlaceholderText("Child's name"), {
       target: { value: 'Arya' },
     });
     fireEvent.click(screen.getByRole('button', { name: /Print/ }));
-    const two = await screen.findByRole('radio', { name: /Two pages, sideways/ });
-    expect(two.getAttribute('aria-checked')).toBe('true');
+    const fold = await screen.findByRole('radio', { name: '📖 Fold into a book' });
+    expect(fold.getAttribute('aria-checked')).toBe('true');
 
     fireEvent.click(screen.getByRole('radio', { name: /One page, upright/ }));
     fireEvent.click(screen.getByRole('radio', { name: /Coloring book/ }));

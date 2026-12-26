@@ -3,7 +3,13 @@ import { beforeAll, describe, expect, it, jest } from '@jest/globals';
 import { loadBook, type Book, type Picture } from '@/reader/books';
 import { answerLabels, grownUpsNote } from '@/stories/starter/reading';
 
-import { defaultPrintOptions, printDocument, printedPages, toSheets } from './printedBook';
+import {
+  defaultPrintOptions,
+  printDocument,
+  printedPages,
+  toSides,
+  type PrintedPage,
+} from './printedBook';
 
 jest.mock('@/stories/library');
 jest.mock('@/reader/moving');
@@ -63,16 +69,6 @@ describe('printedPages', () => {
     });
   });
 
-  it('fills every sideways sheet with two pages, drawing on a spare half', () => {
-    for (const book of [clouds, stars]) {
-      const pages = printedPages(book, 'Arya', version);
-      const two = toSheets(pages, 'two');
-      expect(two.every((sheet) => sheet.length === 2)).toBe(true);
-      expect(two.flat().filter((page) => page.kind === 'draw')).toHaveLength(pages.length % 2);
-      expect(toSheets(pages, 'one')).toHaveLength(pages.length);
-    }
-  });
-
   it('gives a picture that already showed a frame to draw in instead', () => {
     const pages = printedPages(unpainted, 'Arya', version).filter((page) => page.kind === 'page');
     expect(pages[0]?.picture).toBe(clouds.pictures[0]);
@@ -80,18 +76,87 @@ describe('printedPages', () => {
   });
 });
 
+describe('toSides', () => {
+  /** A book of this many pages: the cover, numbered pages, The End. */
+  const bookOf = (count: number): readonly PrintedPage[] => [
+    { kind: 'cover', title: 'Clouds', hero: 'Arya', picture: 'cover' },
+    ...Array.from({ length: count - 2 }, (_, at) => ({
+      kind: 'page' as const,
+      number: at + 1,
+      picture: undefined,
+      text: `Page ${at + 1}`,
+    })),
+    { kind: 'end', farewell: 'Goodnight', note: '' },
+  ];
+
+  /**
+   * The pages in the order a reader meets them: the sheets stacked with the
+   * first on the outside, folded once, then turned leaf by leaf.
+   */
+  function foldAndRead(
+    sides: readonly (readonly PrintedPage[])[],
+    sidesPerSheet: 1 | 2,
+  ): readonly PrintedPage[] {
+    const front: (PrintedPage | undefined)[] = [];
+    const back: (PrintedPage | undefined)[] = [];
+    for (let at = 0; at < sides.length; at += sidesPerSheet) {
+      const outside = sides[at]!;
+      const inside = sidesPerSheet === 2 ? sides[at + 1]! : [];
+      // The right half's outside and the left half inside it are one leaf; the rest, its partner.
+      front.push(outside[1], inside[0]);
+      back.unshift(inside[1], outside[0]);
+    }
+    return [...front, ...back].filter((page) => page !== undefined);
+  }
+
+  it.each([
+    ['fold', 1],
+    ['foldBothSides', 2],
+  ] as const)('reads in order once folded, cover to The End (%s)', (layout, sidesPerSheet) => {
+    for (let count = 9; count <= 24; count++) {
+      const book = bookOf(count);
+      const read = foldAndRead(toSides(book, layout), sidesPerSheet);
+      expect(read.filter((page) => page.kind !== 'draw')).toEqual(book);
+      expect(read.at(-1)?.kind).toBe('end');
+      expect(read.length % (2 * sidesPerSheet)).toBe(0);
+      expect(read.length - count).toBeLessThan(2 * sidesPerSheet);
+    }
+  });
+
+  it('prints 12 pages on 6 sheets, or on both sides of 3', () => {
+    const book = bookOf(12);
+    expect(toSides(book, 'fold')).toHaveLength(6);
+    expect(toSides(book, 'foldBothSides')).toHaveLength(3 * 2);
+    expect(toSides(book, 'fold')[0]).toEqual([book[11], book[0]]);
+    expect(toSides(book, 'foldBothSides')[1]).toEqual([book[1], book[10]]);
+  });
+
+  it('gives each spare page its own drawing idea', () => {
+    const spare = toSides(bookOf(9), 'foldBothSides')
+      .flat()
+      .flatMap((page) => (page.kind === 'draw' ? [page.idea] : []));
+    expect(new Set(spare).size).toBe(3);
+  });
+
+  it('keeps one page a sheet in reading order', () => {
+    const book = bookOf(9);
+    expect(toSides(book, 'one').flat()).toEqual(book);
+  });
+});
+
 describe('printDocument', () => {
   const url = (picture: Picture) => `https://example.test/${picture}.webp`;
 
-  it('puts two pages on each sideways sheet by default', () => {
+  it('puts two pages on each sideways sheet by default, the cover on the right of the first', () => {
     const pages = printedPages(clouds, 'Arya', version);
     const html = printDocument(pages, defaultPrintOptions, url, {
       title: 'Clouds',
     });
     expect(html).toContain('size: landscape');
-    expect(html.match(/class="sheet"/g)).toHaveLength(Math.ceil(pages.length / 2));
+    expect(html.match(/class="side"/g)).toHaveLength(Math.ceil(pages.length / 2));
     expect(html.match(/class="page"/g)).toHaveLength(Math.ceil(pages.length / 2) * 2);
     expect(html).toContain(url(clouds.pictures[1]!));
+    expect(html.indexOf('The End')).toBeLessThan(html.indexOf('alt="Cover"'));
   });
 
   it('puts one page on each upright sheet', () => {
@@ -101,7 +166,7 @@ describe('printDocument', () => {
     });
     expect(html).toContain('size: portrait');
     expect(html).toContain('<body class="coloring">');
-    expect(html.match(/class="sheet"/g)).toHaveLength(pages.length);
+    expect(html.match(/class="side"/g)).toHaveLength(pages.length);
   });
 
   it('keeps a typed name as words, never as page code', () => {

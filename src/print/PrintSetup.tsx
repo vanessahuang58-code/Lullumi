@@ -23,7 +23,7 @@ import {
   pictureStyles,
   printedPages,
   sheetLayouts,
-  toSheets,
+  toSides,
   type PictureStyle,
   type PrintedPage,
   type PrintOptions,
@@ -43,10 +43,32 @@ const pictureOptions = Object.entries(pictureStyles).map(([value, text]) => ({
 /** The preview sheet's height at most, in points; its width follows the paper's shape. */
 const sheetHeight = 440;
 
-const aboutPrinting =
-  'Two pages, sideways: fold or cut each sheet down the middle, or staple the sheets like a book. ' +
+const aboutPictures =
   'For full color, pick Color in the printer window. A page whose picture showed earlier gets a ' +
   'frame for your child to draw in.';
+
+/** From the printer window to a finished folded book. */
+const foldingSteps = (printerSetting: string) =>
+  [
+    `1. In the printer window, ${printerSetting}.`,
+    '2. Keep the sheets in order, with the cover sheet on top, facing you.',
+    '3. Fold the whole stack in half, away from you, so the cover stays on the outside.',
+    '4. Staple along the fold.',
+  ].join('\n');
+
+/** How to print and finish the book, for each way to print. */
+const aboutPrinting: Record<SheetLayout, string> = {
+  fold: `${foldingSteps('turn off two-sided printing')}\n\nThe blank sides inside are for drawing. ${aboutPictures}`,
+  foldBothSides: `${foldingSteps('turn on two-sided printing and pick “flip on short edge”')}\n\n${aboutPictures}`,
+  one: `Staple the sheets down the left side. ${aboutPictures}`,
+};
+
+/** What the grown-up can open to read, by way to print. */
+const aboutLabel: Record<SheetLayout, string> = {
+  fold: 'How to fold',
+  foldBothSides: 'How to print and fold',
+  one: 'About printing',
+};
 
 /** Choose how a book prints (sheet layout, color or coloring book), see a sheet, then print. */
 export function PrintSetup({
@@ -67,7 +89,9 @@ export function PrintSetup({
   /** Coloring pages drawn so far for this print. */
   const [drawn, setDrawn] = useState(0);
   const pages = printedPages(book, hero, version);
-  const sheets = toSheets(pages, options.layout);
+  const sides = toSides(pages, options.layout);
+  const sheetCount = sides.length / sheetLayouts[options.layout].sidesPerSheet;
+  const about = aboutPrinting[options.layout];
   const pictureCount = printedPictures(pages).size;
 
   function print() {
@@ -127,19 +151,19 @@ export function PrintSetup({
         />
 
         <SheetPreview
-          pages={sheets[0]!}
+          pages={sides[0]!}
           layout={options.layout}
           look={look}
           coloring={options.pictures === 'coloring'}
         />
 
         <Tooltip.Root>
-          <Tooltip.Trigger accessibilityHint={aboutPrinting} style={styles.trigger}>
+          <Tooltip.Trigger accessibilityHint={about} style={styles.trigger}>
             <Text role="body" tone="secondary">
-              {`${sheets.flat().length} pages on ${sheets.length} ${sheets.length === 1 ? 'sheet' : 'sheets'} of paper ⓘ`}
+              {`${sides.flat().length} pages on ${sheetCount} ${sheetCount === 1 ? 'sheet' : 'sheets'} of paper · ${aboutLabel[options.layout]} ⓘ`}
             </Text>
           </Tooltip.Trigger>
-          <Tooltip.Content>{aboutPrinting}</Tooltip.Content>
+          <Tooltip.Content>{about}</Tooltip.Content>
         </Tooltip.Root>
 
         {status === 'failed' ? (
@@ -158,7 +182,10 @@ export function PrintSetup({
   );
 }
 
-/** The first sheet as it will print, so a grown-up sees the layout before using paper. */
+/**
+ * The first side as it will print, so a grown-up sees the layout before using
+ * paper. A folded book's shows its fold, with the cover to the right of it.
+ */
 function SheetPreview({
   pages,
   layout,
@@ -167,10 +194,15 @@ function SheetPreview({
   readonly pages: readonly PrintedPage[];
   readonly layout: SheetLayout;
 } & Omit<PictureToPrint, 'picture'>) {
-  const { aspect, pagesPerSheet } = sheetLayouts[layout];
+  const { aspect, pagesPerSide } = sheetLayouts[layout];
+  const folds = pagesPerSide === 2;
   return (
     <View
-      accessibilityLabel={`The first sheet of paper, with ${pagesPerSheet === 1 ? 'one page' : `${pagesPerSheet} pages`}`}
+      accessibilityLabel={
+        folds
+          ? 'The first sheet of paper: the back of the book on the left, the front cover on the right'
+          : 'The first sheet of paper, with the cover'
+      }
       style={[styles.sheet, { maxWidth: sheetHeight * aspect, aspectRatio: aspect }]}
     >
       {pages.map((page, at) => (
@@ -178,6 +210,7 @@ function SheetPreview({
           <PreviewPage page={page} {...style} />
         </View>
       ))}
+      {folds ? <View style={styles.fold} /> : null}
     </View>
   );
 }
@@ -201,6 +234,13 @@ function PreviewPage({
         <Text role="caption" style={styles.ink}>
           {page.text}
         </Text>
+      ) : null}
+      {page.kind === 'end' ? (
+        <View style={styles.whole}>
+          <Text role="label" style={styles.ink}>
+            The End
+          </Text>
+        </View>
       ) : null}
     </>
   );
@@ -256,5 +296,17 @@ const styles = StyleSheet.create({
   },
   // Smaller than on paper, so a page's words still fit below the picture on a small preview.
   picture: { width: '78%', aspectRatio: 1 },
+  // A page without a picture centers its words, as on paper.
+  whole: { flex: 1, justifyContent: 'center' },
+  // Where the sheet folds, down the middle.
+  fold: {
+    position: 'absolute',
+    top: 0,
+    bottom: 0,
+    left: '50%',
+    borderLeftWidth: 1,
+    borderStyle: 'dashed',
+    borderColor: paper.frame,
+  },
   ink: { color: paper.ink, textAlign: 'center' },
 });
