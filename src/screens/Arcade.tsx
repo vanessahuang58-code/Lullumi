@@ -1,5 +1,6 @@
 import { useController, useSuspense } from '@data-client/react';
 import { Button, Card, Heading, Inline, Stack, Text, Tooltip } from '@reactive/silk-native';
+import { Image } from 'expo-image';
 import { Link, Stack as Screen } from 'expo-router';
 import { Suspense } from 'react';
 import { StyleSheet } from 'react-native';
@@ -90,18 +91,26 @@ function Machine({ game, canPlay }: { readonly game: GameInfo; readonly canPlay:
       interactive={canPlay ? 'true' : undefined}
       padding="4"
       radius="lg"
-      style={!canPlay && styles.off}
+      // A link passes its style on to the card, and links take only one style object.
+      style={StyleSheet.flatten([styles.machine, !canPlay && styles.off])}
     >
       <Inline gap="4" align="center" wrap="nowrap">
-        <Text role="headingXl" accessible={false}>
-          {game.icon}
-        </Text>
+        <Image
+          source={game.host.picture}
+          contentFit="contain"
+          accessible={false}
+          alt=""
+          style={styles.host}
+        />
         <Stack gap="1" style={styles.shrink}>
           <Heading level="2" size="sm">
             {game.title}
           </Heading>
           <Text role="bodySm" tone="secondary">
             {game.blurb}
+          </Text>
+          <Text role="label" tone="accent">
+            {`${game.icon} with ${game.host.name}`}
           </Text>
         </Stack>
       </Inline>
@@ -130,5 +139,12 @@ function Machine({ game, canPlay }: { readonly game: GameInfo; readonly canPlay:
 const styles = StyleSheet.create({
   shrink: { flexShrink: 1 },
   off: { opacity: 0.5 },
+  host: { width: 72, height: 88 },
+  // The Lullumi line of icy blue and purple light.
+  machine: {
+    borderWidth: 1.5,
+    borderColor: 'rgba(170, 190, 255, 0.85)',
+    boxShadow: '0 0 12px 1px rgba(120, 150, 255, 0.4)',
+  },
   words: { alignSelf: 'flex-start' },
 });

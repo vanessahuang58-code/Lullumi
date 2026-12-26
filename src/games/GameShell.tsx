@@ -3,24 +3,38 @@ import { Link } from 'expo-router';
 import type { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 
-import type { GameInfo } from './games';
+import { brand } from '@/theme/palette';
 
-/** A game's frame: back to the arcade, its name, and a dot for each question in the round. */
+import type { GameInfo } from './games';
+import { GlowFrame } from './GlowFrame';
+import { Host } from './Host';
+import type { RoundFeedback } from './useRound';
+
+/**
+ * A game's frame: back to the arcade, its name, a star for each question in
+ * the round, and the Lullumi friend who hosts it, inside a glowing star line.
+ * The host says what to do, then cheers or hints after each answer.
+ */
 export function GameShell({
   game,
   at,
   of,
+  feedback,
   children,
 }: {
   readonly game: GameInfo;
   /** The question the child is on, from 0. */
   readonly at: number;
-  /** Questions in the round; 0 before a round starts, which hides the dots. */
+  /** Questions in the round; 0 before a round starts, which hides the stars. */
   readonly of: number;
+  /** The cheer or hint for the last answer, said by the host. */
+  readonly feedback?: RoundFeedback | undefined;
   readonly children: ReactNode;
 }) {
+  const done = of > 0 && at >= of;
+  const says = done ? 'You did it! Look at all your stars!' : (feedback?.text ?? game.host.ask);
   return (
-    <Stack gap="5">
+    <Stack gap="4">
       <Inline gap="2" align="center" wrap="nowrap">
         <Link href="/arcade" asChild>
           <Button variant="ghost" tone="neutral" size="lg" accessibilityLabel="Back to the arcade">
@@ -28,7 +42,7 @@ export function GameShell({
           </Button>
         </Link>
         <Heading level="1" size="lg" style={styles.shrink}>
-          {`${game.icon} ${game.title}`}
+          {game.title}
         </Heading>
       </Inline>
       {of > 0 ? (
@@ -38,13 +52,19 @@ export function GameShell({
           accessible
         >
           {Array.from({ length: of }, (_, i) => (
-            <Text key={i} role="body" tone={i < at ? 'accent' : 'secondary'} accessible={false}>
+            <Text
+              key={i}
+              role="headingSm"
+              style={i < at ? styles.won : styles.toWin}
+              accessible={false}
+            >
               {i < at ? '★' : '☆'}
             </Text>
           ))}
         </View>
       ) : null}
-      {children}
+      <Host host={game.host} says={says} happy={done || feedback?.good === true} />
+      <GlowFrame>{children}</GlowFrame>
     </Stack>
   );
 }
@@ -81,22 +101,11 @@ export function RoundDone({
   );
 }
 
-/** A short line under a question: a cheer after a right answer, a hint after a miss. */
-export function Feedback({ text, good }: { readonly text: string; readonly good: boolean }) {
-  return (
-    <Text
-      role="headingSm"
-      tone={good ? 'accent' : 'secondary'}
-      style={styles.center}
-      accessibilityLiveRegion="polite"
-    >
-      {text}
-    </Text>
-  );
-}
-
 const styles = StyleSheet.create({
   shrink: { flexShrink: 1 },
   center: { textAlign: 'center' },
-  dots: { flexDirection: 'row', justifyContent: 'center', gap: 8 },
+  dots: { flexDirection: 'row', justifyContent: 'center', gap: 10 },
+  // Gold is kept for stars, moons and suns.
+  won: { color: brand.honey, textShadowColor: brand.starGlow, textShadowRadius: 8 },
+  toWin: { color: 'rgba(170, 190, 255, 0.9)' },
 });

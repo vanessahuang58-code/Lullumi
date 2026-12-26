@@ -13,7 +13,7 @@ import { hush, say } from '@/reading/speech';
 import { soundParts } from '@/reading/words';
 
 import type { Grade } from './content';
-import { Feedback, GameShell, RoundDone } from './GameShell';
+import { GameShell, RoundDone } from './GameShell';
 import type { GameInfo } from './games';
 import { sayRound, saidWord } from './rounds';
 import { usePractice } from './usePractice';
@@ -101,7 +101,7 @@ export function SayIt({ game, grade }: { readonly game: GameInfo; readonly grade
   // While the mic is open the speaker stays quiet, so the app can't hear its own voice.
   const quiet = mic !== 'off';
   return (
-    <GameShell game={game} at={round.at} of={round.of}>
+    <GameShell game={game} at={round.at} of={round.of} feedback={round.feedback}>
       <Stack gap="5" align="center">
         <Heading level="2" size="xl">
           {word}
@@ -147,7 +147,6 @@ export function SayIt({ game, grade }: { readonly game: GameInfo; readonly grade
             </Button>
           )}
         </Inline>
-        {round.feedback ? <Feedback {...round.feedback} /> : null}
         {round.canSkip && mic === 'off' ? (
           <Button variant="ghost" tone="neutral" onPress={round.skip}>
             Next one →

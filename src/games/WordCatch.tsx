@@ -5,7 +5,8 @@ import { StyleSheet } from 'react-native';
 import { hush, say } from '@/reading/speech';
 
 import type { Grade } from './content';
-import { Feedback, GameShell, RoundDone } from './GameShell';
+import { buttonGlow, playful } from './GlowFrame';
+import { GameShell, RoundDone } from './GameShell';
 import type { GameInfo } from './games';
 import { catchRound } from './rounds';
 import { usePractice } from './usePractice';
@@ -31,7 +32,7 @@ export function WordCatch({ game, grade }: { readonly game: GameInfo; readonly g
   }
   const { answer, choices } = question;
   return (
-    <GameShell game={game} at={round.at} of={round.of}>
+    <GameShell game={game} at={round.at} of={round.of} feedback={round.feedback}>
       <Stack gap="5" align="center">
         <Button
           tone="accent"
@@ -48,7 +49,7 @@ export function WordCatch({ game, grade }: { readonly game: GameInfo; readonly g
               tone="accent"
               variant="soft"
               size="lg"
-              style={styles.star}
+              style={[styles.star, buttonGlow]}
               disabled={round.cheering}
               accessibilityLabel={`Catch ${choice}`}
               onPress={() => {
@@ -60,11 +61,10 @@ export function WordCatch({ game, grade }: { readonly game: GameInfo; readonly g
                 say(answer);
               }}
             >
-              <Text role="headingSm">{`⭐ ${choice}`}</Text>
+              <Text role="headingSm" style={playful}>{`⭐ ${choice}`}</Text>
             </Button>
           ))}
         </Inline>
-        {round.feedback ? <Feedback {...round.feedback} /> : null}
         {round.canSkip ? (
           <Button variant="ghost" tone="neutral" onPress={round.skip}>
             {`It was “${answer}”. Next one →`}

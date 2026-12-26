@@ -1,16 +1,20 @@
 import { useSuspense } from '@data-client/react';
-import { Button, Heading, Inline, Stack, Text } from '@reactive/silk-native';
+import { Button, Inline, Stack, Text } from '@reactive/silk-native';
 import { useEffect, useState } from 'react';
-import { StyleSheet } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { hush, say } from '@/reading/speech';
 import { getVocab, levelOf } from '@/reading/vocab';
 
 import { pictureRound, topics, type Topic } from './categories';
 import type { Grade } from './content';
-import { Feedback, GameShell, RoundDone } from './GameShell';
+import { buttonGlow, playful } from './GlowFrame';
+import { GameShell, RoundDone } from './GameShell';
 import type { GameInfo } from './games';
 import { useRound } from './useRound';
+
+/** What Dream says while the child picks a topic. */
+const pickTopic = { text: 'Pick a topic, and let’s play!', good: false } as const;
 
 /** Picture Match: pick a topic, like Animals, then match each picture to its word. */
 export function PictureMatch({ game, grade }: { readonly game: GameInfo; readonly grade: Grade }) {
@@ -18,11 +22,8 @@ export function PictureMatch({ game, grade }: { readonly game: GameInfo; readonl
   useEffect(() => hush, []);
   if (!topic) {
     return (
-      <GameShell game={game} at={0} of={0}>
+      <GameShell game={game} at={0} of={0} feedback={pickTopic}>
         <Stack gap="4" align="center">
-          <Heading level="2" size="md">
-            Pick a topic
-          </Heading>
           <Inline gap="3" justify="center" wrap="wrap">
             {topics.map((choice) => (
               <Button
@@ -30,7 +31,7 @@ export function PictureMatch({ game, grade }: { readonly game: GameInfo; readonl
                 tone="accent"
                 variant="soft"
                 size="lg"
-                style={styles.topic}
+                style={[styles.topic, buttonGlow]}
                 accessibilityLabel={choice.title}
                 onPress={() => setTopic(choice)}
               >
@@ -89,11 +90,13 @@ function TopicRound({
   }
   const { answer, choices } = question;
   return (
-    <GameShell game={title} at={round.at} of={round.of}>
+    <GameShell game={title} at={round.at} of={round.of} feedback={round.feedback}>
       <Stack gap="5" align="center">
-        <Text role="headingXl" style={styles.picture} accessibilityLabel="Which word is this?">
-          {answer.picture}
-        </Text>
+        <View style={styles.halo}>
+          <Text role="headingXl" style={styles.picture} accessibilityLabel="Which word is this?">
+            {answer.picture}
+          </Text>
+        </View>
         <Inline gap="3" justify="center" wrap="wrap">
           {choices.map((choice) => (
             <Button
@@ -101,7 +104,7 @@ function TopicRound({
               tone="accent"
               variant="soft"
               size="lg"
-              style={styles.word}
+              style={[styles.word, buttonGlow]}
               disabled={round.cheering}
               onPress={() => {
                 if (choice === answer) {
@@ -113,11 +116,12 @@ function TopicRound({
                 say(choice.word);
               }}
             >
-              <Text role="headingSm">{choice.word}</Text>
+              <Text role="headingSm" style={playful}>
+                {choice.word}
+              </Text>
             </Button>
           ))}
         </Inline>
-        {round.feedback ? <Feedback {...round.feedback} /> : null}
         {round.canSkip ? (
           <Button variant="ghost" tone="neutral" onPress={round.skip}>
             {`It was “${answer.word}”. Next one →`}
@@ -134,6 +138,18 @@ function TopicRound({
 
 const styles = StyleSheet.create({
   topic: { minWidth: 132, minHeight: 112, justifyContent: 'center' },
-  picture: { fontSize: 96, lineHeight: 120 },
+  picture: { fontSize: 88, lineHeight: 112 },
+  // The picture sits in a soft circle of light, like a moon.
+  halo: {
+    width: 168,
+    height: 168,
+    borderRadius: 84,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: 'rgba(230, 236, 255, 0.35)',
+    borderWidth: 1.5,
+    borderColor: 'rgba(170, 190, 255, 0.85)',
+    boxShadow: '0 0 28px 6px rgba(150, 170, 255, 0.45)',
+  },
   word: { minWidth: 140, minHeight: 72, justifyContent: 'center' },
 });

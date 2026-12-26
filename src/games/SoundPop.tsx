@@ -5,7 +5,8 @@ import { StyleSheet } from 'react-native';
 import { say } from '@/reading/speech';
 
 import type { Grade } from './content';
-import { Feedback, GameShell, RoundDone } from './GameShell';
+import { buttonGlow } from './GlowFrame';
+import { GameShell, RoundDone } from './GameShell';
 import type { GameInfo } from './games';
 import { soundRound } from './rounds';
 import { playClip } from './sounds';
@@ -29,7 +30,7 @@ export function SoundPop({ game, grade }: { readonly game: GameInfo; readonly gr
   }
   const { answer, choices } = question;
   return (
-    <GameShell game={game} at={round.at} of={round.of}>
+    <GameShell game={game} at={round.at} of={round.of} feedback={round.feedback}>
       <Stack gap="5" align="center">
         <Button
           tone="accent"
@@ -46,7 +47,7 @@ export function SoundPop({ game, grade }: { readonly game: GameInfo; readonly gr
               tone="accent"
               variant="soft"
               size="lg"
-              style={styles.bubble}
+              style={[styles.bubble, buttonGlow]}
               disabled={round.cheering}
               accessibilityLabel={`Letter ${choice.letters}`}
               onPress={() => {
@@ -63,7 +64,6 @@ export function SoundPop({ game, grade }: { readonly game: GameInfo; readonly gr
             </Button>
           ))}
         </Inline>
-        {round.feedback ? <Feedback {...round.feedback} /> : null}
         {round.canSkip ? (
           <Button variant="ghost" tone="neutral" onPress={round.skip}>
             {`It was “${answer.letters}”. Next one →`}
