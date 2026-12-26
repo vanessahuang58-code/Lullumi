@@ -17,6 +17,7 @@ import {
   wornSheet,
 } from './art';
 import { Crop } from './Crop';
+import { heldThing, topHolding } from './holding';
 import { kidSheets } from './kid-sheets';
 import type { LookValues } from './look';
 import { bags, pieceFor } from './pieces';
@@ -33,6 +34,7 @@ import {
   patternInk,
   patternsFor,
   skinTones,
+  styleUnderHat,
   type Garment,
   type HairMagic,
   type Kid,
@@ -94,6 +96,8 @@ const legFrame = { skin: 0, shade: 1, count: 2 } as const;
 /** The leg going into the shoe, then the shoe. Boots have it all again, cut to stay under a hem. */
 const shoeFrame = { skin: 0, shape: 1, shade: 2, count: 3 } as const;
 const topFrame = { skin: 0, shape: 1, shade: 2, count: 3 } as const;
+/** Each layer of a hand is its skin, then its shade with the thing it holds. */
+const handFrame = { under: 0, over: 2 } as const;
 const bottomFrame = { shape: 0, shade: 1, count: 2 } as const;
 
 /** One frame of a layer sheet, where it sits on the kid. */
@@ -150,6 +154,8 @@ export function Hero({
   const fits = worn.filter((a) => a.sheet === 'worn' && a.place !== 'ears');
   const earring = worn.find((a) => a.place === 'ears');
   const magic = parts === 'all' ? hairMagic(look.accessories) : undefined;
+  const hat = worn.some((a) => a.hat);
+  const headLook = hat ? { ...look, hairStyle: styleUnderHat(kid, look.hairStyle) } : look;
   const head = parts !== 'clothes';
   const clothes = parts !== 'head';
 
@@ -173,12 +179,13 @@ export function Hero({
             <PieceOn key={a.name} look={look} name={a.back} drifts={a.vapor && !still} />
           ) : null,
         )}
-        {head ? <HairBehind look={look} hat={worn.some((a) => a.hat)} magic={magic} /> : null}
+        {head ? <HairBehind look={headLook} hat={hat} magic={magic} /> : null}
         {clothes ? (
           <Clothes
             look={look}
             bag={worn.find((a) => a.sheet === 'held')}
             toy={worn.some((a) => a.sheet === 'toy')}
+            hand={worn.find((a) => a.sheet === 'hand')}
           />
         ) : null}
         {painted.map((a) =>
@@ -186,13 +193,7 @@ export function Hero({
         )}
         {fits.map((a) => (a.under ? <OnHead key={a.name} kid={kid} name={a.frame} neck /> : null))}
         {head ? (
-          <Head
-            look={look}
-            hat={worn.some((a) => a.hat)}
-            magic={magic}
-            still={still}
-            earring={earring}
-          />
+          <Head look={headLook} hat={hat} magic={magic} still={still} earring={earring} />
         ) : null}
         {bald && painted.some((a) => a.clip) ? <PieceOn look={look} name="slim" /> : null}
         {painted.map((a) =>
@@ -379,11 +380,13 @@ function Clothes({
   look,
   bag,
   toy,
+  hand,
 }: {
   readonly look: LookValues;
   readonly bag: Accessory | undefined;
   /** Whether the child's favorite toy comes along. */
   readonly toy: boolean;
+  readonly hand: Accessory | undefined;
 }) {
   const {
     outfits,
@@ -402,10 +405,15 @@ function Clothes({
   const { boots } = shoeStyles[look.shoeStyle]!;
   const tucked = !bare && boots && bottom?.slim;
   const legs = { source: sheets.legs, box: legBox, count: legFrame.count };
-  const shoes = <Shoes look={look} skin={skin} under={!bare && !tucked} />;
-  const top = { source: sheets.tops[look.outfit]!.sheet, box: outfit.box, count: topFrame.count };
+  const thing = hand && heldThing(look.kid, hand.frame);
+  const garment = thing
+    ? topHolding(look.kid, look.outfit)
+    : { ...sheets.tops[look.outfit]!, box: outfit.box };
+  const top = { source: garment.sheet, box: garment.box, count: topFrame.count };
   const topColor = garmentColor(look, 'top', look.topColor);
   const bottomColor = garmentColor(look, 'bottom', look.bottomColor);
+  // Slim trousers go on down into the boots, where a bare leg would show.
+  const shoes = <Shoes look={look} skin={tucked ? bottomColor : skin} under={!bare && !tucked} />;
   return (
     <>
       {bare ? (
@@ -426,10 +434,11 @@ function Clothes({
         />
       ) : null}
       {tucked ? shoes : null}
+      {thing ? <InHand {...thing} skin={skin} layer="under" /> : null}
       <Frame {...top} index={topFrame.skin} tint={skin} />
       <Cloth
-        sheet={sheets.tops[look.outfit]!}
-        box={outfit.box}
+        sheet={garment}
+        box={garment.box}
         frames={topFrame}
         garment="top"
         pick={outfit.own ? 0 : look.top}
@@ -441,7 +450,7 @@ function Clothes({
       {toy ? (
         <ToyInHand
           kid={look.kid}
-          pocket={outfit.pocket}
+          pocket={outfit.pocket && !thing}
           fingers={
             <>
               <Hand {...top} kid={look.kid} index={topFrame.skin} tint={skin} />
@@ -450,6 +459,29 @@ function Clothes({
           }
         />
       ) : null}
+      {thing ? <InHand {...thing} skin={skin} layer="over" /> : null}
+    </>
+  );
+}
+
+/** The closed hand around a thing: the part up the sleeve, or the hand and the thing over it. */
+export function InHand({
+  source,
+  box,
+  skin,
+  layer,
+}: {
+  readonly source: number;
+  readonly box: readonly [number, number, number, number];
+  readonly skin: string;
+  readonly layer: keyof typeof handFrame;
+}) {
+  const sheet = { source, box, count: 4 };
+  const index = handFrame[layer];
+  return (
+    <>
+      <Frame {...sheet} index={index} tint={skin} />
+      <Frame {...sheet} index={index + 1} />
     </>
   );
 }
@@ -592,9 +624,10 @@ function PieceOn({
   const { source, under = [], lift, by } = piece;
   const layers = kidLayers[look.kid];
   const [x, y, w, h] = by?.[layers.hair[look.hairStyle]!] ?? piece.box;
-  const outfit = layers.outfits[look.outfit]!.name;
-  const up = lift?.[layers.hair[look.hairStyle]!] ?? 0;
-  const art = { source, index: under.indexOf(outfit) + 1, count: under.length + 1 };
+  const hair = layers.hair[look.hairStyle]!;
+  const up = lift?.[hair] ?? 0;
+  const own = Math.max(under.indexOf(layers.outfits[look.outfit]!.name), under.indexOf(hair));
+  const art = { source, index: own + 1, count: under.length + 1 };
   if (!drifts) return <Frame {...art} box={[x, y - up, w, h]} />;
   return (['0s', '-3.5s'] as const).map((delay) => (
     <Animated.View

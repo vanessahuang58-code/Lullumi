@@ -7,7 +7,7 @@ export type Kid = 'girl' | 'boy';
 export const kids: readonly Kid[] = ['girl', 'boy'];
 export const kidNames: Readonly<Record<Kid, string>> = { girl: 'Girl', boy: 'Boy' };
 
-type Box = readonly [x: number, y: number, w: number, h: number];
+export type Box = readonly [x: number, y: number, w: number, h: number];
 
 /** A top, or a whole outfit set that can't be taken apart: its colour and where its sheet sits. */
 export interface Outfit {
@@ -75,6 +75,26 @@ export interface KidLayers {
   readonly gripSize: number;
 }
 export const kidLayers = kidLayersJson as unknown as Readonly<Record<Kid, KidLayers>>;
+
+/**
+ * Hairstyles whose sides are shaved or all on top: under a hat the kid would look
+ * bald, so the hair of the closest style with sides shows instead.
+ */
+const sidesUnderHat: Readonly<Partial<Record<Kid, Readonly<Record<string, string>>>>> = {
+  boy: {
+    'Side part': 'Slick back',
+    'Spiky top': 'Slick back',
+    'Short coils': 'Curly top',
+    Afro: 'Curly top',
+  },
+};
+
+/** The hairstyle to draw for one tucked under a hat. */
+export function styleUnderHat(kid: Kid, hairStyle: number): number {
+  const { hair } = kidLayers[kid];
+  const other = sidesUnderHat[kid]?.[hair[hairStyle]!];
+  return other === undefined ? hairStyle : hair.indexOf(other);
+}
 
 export type Garment = 'top' | 'bottom' | 'shoes';
 
@@ -317,14 +337,15 @@ export type Place = 'head' | 'face' | 'ears' | 'neck' | 'bag' | 'toy';
 /**
  * Accessories. `worn` ones are drawn around the kid's own head, `held` ones are
  * painted bags hanging from the hand, `piece` ones are paintings cut to fit each
- * kid (pieces.ts), `hair` ones are magic in the hairstyle itself, with their own
+ * kid (pieces.ts), `hand` ones are painted in the kid's own closed hand
+ * (holding.ts), `hair` ones are magic in the hairstyle itself, with their own
  * layers for each, and `toy` is the family's own (src/toy/).
  */
 export interface Accessory {
   readonly name: string;
   readonly place: Place;
-  readonly sheet: 'worn' | 'held' | 'hair' | 'piece' | 'toy';
-  /** Its name in the worn sheet, among the pieces or among the bags. */
+  readonly sheet: 'worn' | 'held' | 'hair' | 'piece' | 'hand' | 'toy';
+  /** Its name in the worn sheet, among the pieces, the bags or the things in a hand. */
   readonly frame: string;
   /** The only kid it is made for. */
   readonly only?: Kid;
@@ -342,6 +363,8 @@ export interface Accessory {
   readonly hat?: true;
   /** Whether it stands so high that the stage needs room above it. */
   readonly tall?: true;
+  /** Whether it hangs so low that the friend moves aside for it. */
+  readonly low?: true;
 }
 export const accessories = [
   { name: 'Fire hair', place: 'head', sheet: 'hair', frame: 'fire' },
@@ -423,8 +446,8 @@ export const accessories = [
   { name: 'Star necklace', place: 'neck', sheet: 'piece', frame: 'starNecklace' },
   { name: 'Bow tie', place: 'neck', sheet: 'piece', frame: 'bowtie' },
   { name: 'Cozy scarf', place: 'neck', sheet: 'worn', frame: 'scarf', under: true },
-  { name: 'Black handbag', place: 'bag', sheet: 'held', frame: 'handbag' },
-  { name: 'Little purse', place: 'bag', sheet: 'held', frame: 'purse' },
+  { name: 'Black handbag', place: 'bag', sheet: 'held', frame: 'handbag', low: true },
+  { name: 'Little purse', place: 'bag', sheet: 'held', frame: 'purse', low: true },
   {
     name: 'Backpack',
     place: 'bag',
@@ -432,6 +455,18 @@ export const accessories = [
     frame: 'backpack',
     back: 'backpackBehind',
     only: 'boy',
+  },
+  { name: 'Ice cream', place: 'bag', sheet: 'hand', frame: 'cone' },
+  { name: 'Ice pop', place: 'bag', sheet: 'hand', frame: 'pop' },
+  { name: 'Star sword', place: 'bag', sheet: 'hand', frame: 'starSword', only: 'girl' },
+  { name: 'Pirate sword', place: 'bag', sheet: 'hand', frame: 'pirateSword', only: 'boy' },
+  {
+    name: 'Briefcase',
+    place: 'bag',
+    sheet: 'hand',
+    frame: 'briefcase',
+    only: 'boy',
+    low: true,
   },
   { name: 'Favorite toy', place: 'toy', sheet: 'toy', frame: 'toy' },
 ] as const satisfies readonly Accessory[];

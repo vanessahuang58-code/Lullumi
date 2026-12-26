@@ -34,7 +34,7 @@ ROWS = {
 }
 # Where the background may show inside the outline: between arm and side, and between the legs.
 GAPS = {
-    'girl': [(130, 225, 195, 335), (240, 225, 285, 360), (165, 330, 262, 560)],
+    'girl': [(130, 225, 195, 335), (130, 335, 145, 362), (240, 225, 285, 360), (165, 330, 262, 560)],
     'boy': [(95, 300, 145, 440), (225, 300, 275, 440), (120, 480, 260, 720)],
 }
 slug = lambda name: name.lower().replace(' ', '-').replace("'", '')
@@ -187,6 +187,17 @@ def looks(kid):
                 yield kid, outfit, bottom, shoes
 
 
+def cut_off(kids):
+    """Clothes and shoes whose art touches the side of its sheet: a toe or a sleeve was cut away there."""
+    for kid in kids:
+        for part in ('shoes', 'top', 'bottom'):
+            for path in sorted((ART / kid).glob(f'{part}-*.webp')):
+                alpha = np.asarray(Image.open(path).convert('RGBA'))[..., 3]
+                size = max((alpha[:, 0] > 60).sum(), (alpha[:, -1] > 60).sum())
+                if size:
+                    yield kid, path.stem, int(size)
+
+
 def main():
     kids = [a for a in sys.argv[1:] if a in KIDS] or list(KIDS)
     jobs = [job for kid in kids for job in looks(kid)]
@@ -199,6 +210,9 @@ def main():
             seen.setdefault(key, []).append((f'{top} + {bottom or "-"} + {shoes}', size))
     for (kid, what, box), where in sorted(seen.items(), key=lambda s: -len(s[1])):
         print(f'{kid}: {what} at {box}, size {max(s for _, s in where)}: {len(where)}x, e.g. {where[0][0]}')
+    for kid, name, size in cut_off(kids):
+        seen[kid, name, ()] = [name]
+        print(f'{kid}: {name} runs off the edge of its sheet, {size} px')
     print(f'{len(jobs)} looks, {len(seen)} kinds of fault')
     return 1 if seen else 0
 
