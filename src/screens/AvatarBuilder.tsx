@@ -69,6 +69,7 @@ import {
   wordOption,
 } from '@/avatar/swatches';
 import { Zoom } from '@/avatar/zoom';
+import { MusicButton, MusicCorner } from '@/modes/MusicButton';
 import { storybook } from '@/theme/palette';
 import { Loaded } from '@/ui/Loaded';
 import { ReadToMe } from '@/ui/ReadToMe';
@@ -219,6 +220,7 @@ function GirlOrBoy({
           );
         })}
       </View>
+      <MusicCorner />
     </ScrollView>
   );
 }
@@ -317,7 +319,7 @@ function Builder({
       </RoundButton>
       <View style={styles.titles}>
         <Text role="heading" style={styles.title} numberOfLines={1}>
-          {onFriend ? 'Your Companion' : width < 360 ? 'Your Avatar' : 'Create Your Avatar'}
+          {onFriend ? 'Your Companion' : width < 420 ? 'Your Avatar' : 'Create Your Avatar'}
         </Text>
         <View
           style={styles.steps}
@@ -356,6 +358,7 @@ function Builder({
             🎲
           </Text>
         </RoundButton>
+        <MusicButton />
       </View>
     </View>
   );
