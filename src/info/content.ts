@@ -32,6 +32,48 @@ export const questions = [
   },
 ] as const;
 
+/** The front page's three pictures of how a story works, in order. */
+export const howItWorks = [
+  { title: 'Make your hero', text: 'Type your child’s name, and the story is about them.' },
+  {
+    title: 'Open a book',
+    text: 'Pick from more than 900 stories, with words that fit their grade.',
+  },
+  { title: 'Choose what happens', text: 'Your child decides where the story goes next.' },
+] as const;
+
+/** Why a parent can relax. Say only what is true of the app today. */
+export const promises = [
+  { icon: '🚫', title: 'No ads', text: 'Nothing for sale pops up while your child reads.' },
+  {
+    icon: '🌙',
+    title: 'A real ending',
+    text: 'Every story finishes, so it is easy to say goodnight.',
+  },
+  { icon: '🏠', title: 'Kept at home', text: 'Names and made stories stay on your own device.' },
+  {
+    icon: '🔑',
+    title: 'You hold the key',
+    text: 'You choose how many new stories they can make each day.',
+  },
+] as const;
+
+/** The first things a new parent asks. The rest are on the FAQ page. */
+export const firstQuestions = [
+  {
+    question: 'What ages is it for?',
+    answer: 'Ages 2 to 8. Read to little ones, and let older children read to you.',
+  },
+  {
+    question: 'What does it cost?',
+    answer: 'Lullumi is free to use right now.',
+  },
+  {
+    question: 'What do we need?',
+    answer: 'Any phone, tablet or computer with a web browser.',
+  },
+] as const;
+
 export const mission = {
   promise: 'We help every child fall in love with reading, by making them the hero of the story.',
   beliefs: [

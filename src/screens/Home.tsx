@@ -18,6 +18,7 @@ import { useHydrated } from '@/ui/useHydrated';
 import { useWorldMood } from '@/ui/worldMood';
 
 import { HomeSlides } from './HomeSlides';
+import { HomeWelcome } from './HomeWelcome';
 import { VibeTile } from './VibeTile';
 
 /** At most this many books show on the home page; "See all" opens the rest. */
@@ -105,6 +106,8 @@ export function Home() {
             )}
           </Stack>
         </Glass>
+
+        <HomeWelcome />
 
         <Glass>
           <Stack gap="3" align="center">
