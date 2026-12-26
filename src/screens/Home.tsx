@@ -4,16 +4,19 @@ import { Link } from 'expo-router';
 import { Suspense, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
+import { SignUpButton } from '@/account/SignUpButton';
 import { getSafetyLog, needsGrownUp } from '@/safety/safetyNotes';
 import { Bookshelf } from '@/stories/Bookshelf';
 import { moodList, moods, stories, type Mood } from '@/stories/catalog';
 import { brand } from '@/theme/palette';
 import { GlowHeading } from '@/ui/GlowHeading';
 import { Glass } from '@/ui/Glass';
+import { LibraryButton } from '@/ui/LibraryButton';
 import { SkyPage } from '@/ui/Page';
 import { useHydrated } from '@/ui/useHydrated';
 
 import { HomeSlides } from './HomeSlides';
+import { HomeStarter } from './HomeStarter';
 
 /** At most this many books show on the home page; "See all" opens the rest. */
 const shelfPeek = 8;
@@ -25,8 +28,13 @@ export function Home() {
   return (
     <SkyPage>
       <Stack gap="6">
-        <View>
-          <HomeSlides />
+        <View style={styles.top}>
+          <View style={styles.show}>
+            <HomeSlides />
+          </View>
+          <View style={styles.starter}>
+            <HomeStarter />
+          </View>
           {/* The pictures already show the name and promise; these keep them for screen readers and search. */}
           <View style={styles.srOnly} testID="sr-only">
             <GlowHeading level="1" size="xl">
@@ -38,17 +46,8 @@ export function Home() {
           </View>
         </View>
 
-        <Inline gap="3" justify="center" wrap="wrap">
-          <Link href="/make" asChild>
-            <Button tone="accent" size="lg">
-              ✨ New story
-            </Button>
-          </Link>
-          <Link href="/library" asChild>
-            <Button tone="accent" variant="soft" size="lg">
-              📚 My library
-            </Button>
-          </Link>
+        <Inline justify="center">
+          <LibraryButton soft />
         </Inline>
 
         <Glass>
@@ -122,10 +121,7 @@ export function Home() {
               Try Lullumi first. No account needed.
             </Text>
             <Inline gap="3" justify="center" align="center" wrap="wrap">
-              {/* Off until parent accounts are ready to keep a phone number or email safe. */}
-              <Button tone="accent" size="lg" disabled>
-                Sign up or log in (coming soon)
-              </Button>
+              <SignUpButton />
               <GrownUpsLink />
             </Inline>
           </Stack>
@@ -170,6 +166,10 @@ function GrownUpsButton({ alert = false }: { readonly alert?: boolean }) {
 }
 
 const styles = StyleSheet.create({
+  // Side by side where both fit, so the idea box is on the first screenful of a laptop too.
+  top: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'flex-start', gap: 20 },
+  show: { flexGrow: 1, flexShrink: 1, flexBasis: 380 },
+  starter: { flexGrow: 1, flexShrink: 1, flexBasis: 300 },
   srOnly: {
     position: 'absolute',
     top: 0,

@@ -14,7 +14,7 @@ export const questions = [
   {
     question: 'Can we make our own story?',
     answer:
-      'Yes. Tap New story on the home page, type an idea and pick a kind of story. Lullumi mixes a brand-new book from it.',
+      'Yes. Type an idea in the box on the home page and tap Make my story. Lullumi mixes a brand-new book from it.',
   },
   {
     question: 'Will the words be right for my child?',

@@ -3,6 +3,7 @@ import { renderDataHook } from '@data-client/test';
 import { beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { act, waitFor } from '@testing-library/react';
 
+import { accounts } from '@/account/accounts';
 import { forget, loadSaved, save } from '@/storage/device';
 
 import { setPerDay } from './dailyLimit';
@@ -83,6 +84,22 @@ describe('makeStory', () => {
     make.mockRestore();
   });
 
+  it('makes a family that is trying Lullumi one story, and more once it signs up', async () => {
+    const make = jest.spyOn(storyMaker, 'make').mockResolvedValue(madeWith('The kite', 1));
+    const page = jest.replaceProperty(accounts, 'signUpPage', '/grown-ups');
+    const signedIn = jest.spyOn(accounts, 'isSignedIn').mockReturnValue(false);
+    try {
+      await makeStory(input);
+      await expect(makeStory(input)).rejects.toThrow('No new story');
+      signedIn.mockReturnValue(true);
+      await expect(makeStory(input)).resolves.toBeTruthy();
+    } finally {
+      signedIn.mockRestore();
+      page.restore();
+      make.mockRestore();
+    }
+  });
+
   it('gives the last story of the day to only one of two tabs', async () => {
     forget('story-limit');
     await setPerDay({ perDay: 1 });
@@ -104,7 +121,7 @@ describe('makeStory', () => {
       for (let i = 1; i <= 3; i++) {
         expect((await makeStory(input)).limit).toMatchObject({ perDay: 3, made: i });
       }
-      await expect(makeStory(input)).rejects.toThrow('All of today’s');
+      await expect(makeStory(input)).rejects.toThrow('No new story');
       expect(make).toHaveBeenCalledTimes(4);
 
       jest.setSystemTime(new Date(2026, 11, 25, 7));
