@@ -28,7 +28,6 @@ def main() -> None:
         )
         command.add_argument('--width', type=int, default=1024)
         command.add_argument('--height', type=int, default=1024)
-    page.add_argument('--no-places', action='store_true', help='ignore the boxes in the plan')
     redraw.add_argument('--start', type=Path, required=True)
 
     repair = commands.add_parser('repair', help='repaint one spot, zoomed in')
@@ -75,12 +74,10 @@ def main() -> None:
         extra = {}
         if args.command == 'redraw':
             extra = {'start': Image.open(args.start).convert('RGB'), 'strength': args.strength}
-        elif not args.no_places:
-            extra = {'places': prompt.places}
 
         def paint(seed):
             return painter.paint(
-                prompt.page,
+                prompt.text,
                 seed=seed,
                 size=(args.width, args.height),
                 steps=args.steps,

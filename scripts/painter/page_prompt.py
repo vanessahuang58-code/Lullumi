@@ -1,4 +1,4 @@
-"""Turns a page plan and an art style recipe into prompts FLUX.2 klein can follow.
+"""Turns a page plan and an art style recipe into a prompt FLUX.2 klein can follow.
 
 Klein has no negative prompt: the makers say to describe what you want instead
 (https://help.bfl.ai/articles/7734566352-does-flux-2-support-negative-prompting). So a plan's
@@ -15,13 +15,11 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
 
-from painter import TOKEN_LIMIT, Place
+from painter import TOKEN_LIMIT
 
 STYLES = Path(__file__).resolve().parents[2] / 'data/art-styles/styles.json'
 # The recipe lines that change a picture's look most come first.
 STYLE_ORDER = ['Art style', 'Texture', 'Line', 'Colours', 'Characters', 'Light', 'Backgrounds']
-# A character's own prompt leaves out the lines that could bring other people or things into it.
-PLACE_STYLE = ('Art style', 'Texture', 'Line', 'Colours')
 NEGATIVE = re.compile(r'^(no|not|never|avoid|without|do not|don\'t)\b', re.IGNORECASE)
 NEGATIVE_ASIDE = re.compile(r'\s*\((?:never|not|no)\b[^)]*\)', re.IGNORECASE)
 NEGATIVE_TAIL = re.compile(r'(?:,| but)\s+(?:no|never|not)\b[^,;.]*', re.IGNORECASE)
@@ -29,8 +27,7 @@ NEGATIVE_TAIL = re.compile(r'(?:,| but)\s+(?:no|never|not)\b[^,;.]*', re.IGNOREC
 
 @dataclass(frozen=True)
 class PagePrompt:
-    page: str
-    places: list[Place]
+    text: str
     left_out: list[str]  # style lines that did not fit
 
 
@@ -47,17 +44,8 @@ def build(plan: dict, recipe: str, count_tokens: Callable[[str], int]) -> PagePr
     style = style_lines(recipe)
     if 'light' in plan:  # a night page must not also ask for the recipe's sunshine
         style = [line for line in style if not line.startswith('Light:')]
-    place_style = [line for line in style if line.startswith(PLACE_STYLE)]
-    page, left_out = _add_while_it_fits(base, style, count_tokens)
-    places = [
-        Place(
-            box=tuple(c['box']),
-            prompt=_add_while_it_fits(_sentence(_who(c)), place_style, count_tokens)[0],
-        )
-        for c in plan.get('cast', [])
-        if 'box' in c
-    ]
-    return PagePrompt(page=page, places=places, left_out=left_out)
+    text, left_out = _add_while_it_fits(base, style, count_tokens)
+    return PagePrompt(text=text, left_out=left_out)
 
 
 def read_recipe(number: int) -> str:

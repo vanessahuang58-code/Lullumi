@@ -1,4 +1,4 @@
-"""Paints with FLUX.2 klein, plus four habits that make Stable Diffusion's tools good.
+"""Paints with FLUX.2 klein, plus three habits that make Stable Diffusion's tools good.
 
 Built on mflux (https://github.com/filipstrand/mflux, MIT), which has none of these for klein:
 
@@ -6,8 +6,6 @@ Built on mflux (https://github.com/filipstrand/mflux, MIT), which has none of th
   painted to fit what surrounds it (idea: Stable Diffusion inpainting);
 - zoomed repair: a small spot is cut out, painted at full size and shrunk back, so a hand gets as
   much detail as a whole page (idea: "Only masked" in the Stable Diffusion web UI);
-- places: each character gets a prompt of their own, used only in their part of the page while the
-  layout forms (idea: MultiDiffusion / Latent Couple);
 - redraw: start from a small sketch instead of from noise (idea: "Hires. fix").
 
 Written from those ideas; no Stable Diffusion code or model is used.
@@ -16,7 +14,6 @@ Written from those ideas; no Stable Diffusion code or model is used.
 from __future__ import annotations
 
 import math
-from dataclasses import dataclass
 from itertools import pairwise
 
 import mlx.core as mx
@@ -35,16 +32,6 @@ from PIL import Image, ImageFilter
 TOKEN = 16  # one latent token covers 16 x 16 pixels
 TOKEN_LIMIT = 512  # klein reads this much of a prompt and silently drops the rest
 WORK_AREA = 1024 * 1024  # the picture size klein paints best
-
-Box = tuple[float, float, float, float]  # left, top, right, bottom, each from 0 to 1
-
-
-@dataclass(frozen=True)
-class Place:
-    """What to paint in one part of the page."""
-
-    box: Box
-    prompt: str
 
 
 class Painter:
@@ -69,9 +56,6 @@ class Painter:
         size: tuple[int, int] = (1024, 1024),
         steps: int = 4,
         references: list[Image.Image] | None = None,
-        places: list[Place] | None = None,
-        place_steps: int = 2,
-        place_weight: float = 0.7,
         start: Image.Image | None = None,
         strength: float = 1.0,
         mask: Image.Image | None = None,
@@ -79,8 +63,7 @@ class Painter:
         """Paints one picture.
 
         `start` is a picture to begin from: `strength` 1 repaints it completely, lower keeps more.
-        With `mask` only its white area changes. `places` steer the first `place_steps` steps, each
-        costing one extra pass per place; the later steps paint the page as a whole.
+        With `mask` only its white area changes.
         """
         if mask is not None and start is None:
             raise ValueError('A mask needs a start picture to keep.')
@@ -93,10 +76,7 @@ class Painter:
             raise ValueError(f'Width and height must be multiples of {TOKEN}.')
         rows, columns = height // TOKEN, width // TOKEN
 
-        page_text = self._read(prompt)
-        place_texts = [
-            (_box_weights(p.box, rows, columns), self._read(p.prompt)) for p in places or []
-        ]
+        text = self._read(prompt)
         reference = self._references(references)
 
         noise, ids, _, _ = Flux2LatentCreator.prepare_packed_latents(
@@ -107,14 +87,8 @@ class Painter:
         latents = noise if clean is None else _noised(clean, noise, sigmas[0])
         free = None if mask is None else _token_mask(_fit(mask.convert('L'), size))
 
-        for step, (now, then) in enumerate(pairwise(sigmas)):
-            direction = self._direction(latents, ids, page_text, now, reference)
-            if place_texts and step < place_steps:
-                direction = blend(
-                    direction,
-                    [(w, self._direction(latents, ids, t, now, reference)) for w, t in place_texts],
-                    place_weight,
-                )
+        for now, then in pairwise(sigmas):
+            direction = self._direction(latents, ids, text, now, reference)
             latents = latents + (then - now) * direction
             if free is not None:
                 latents = free * latents + (1 - free) * _noised(clean, noise, then)
@@ -140,7 +114,8 @@ class Painter:
         """Repaints the white area of `mask` zoomed in, and leaves every other pixel as it was.
 
         `margin` is how much of the page around the spot the painter sees, as a share of the spot's
-        longest side. The cut-out goes in as image 1, before `references`.
+        longest side. The cut-out goes in as image 1, before `references`, with the spot
+        filled in from its surroundings: klein copies whatever it sees there, mistakes included.
         """
         page = page.convert('RGB')
         mask = _fit(mask.convert('L'), page.size)
@@ -149,18 +124,20 @@ class Painter:
         cutout = page.crop(box)
         size = work_size(cutout.size)
         large = cutout.resize(size, Image.LANCZOS)
+        area = soft.crop(box)
+        surroundings = fill(large, _fit(area.point(lambda value: 255 * (value > 0)), size))
         painted = self.paint(
             prompt,
             seed=seed,
             size=size,
             steps=steps,
-            references=[large, *(references or [])],
+            references=[surroundings, *(references or [])],
             start=large,
             strength=strength,
-            mask=soft.crop(box),
+            mask=area,
         )
         result = page.copy()
-        result.paste(painted.resize(cutout.size, Image.LANCZOS), box[:2], soft.crop(box))
+        result.paste(painted.resize(cutout.size, Image.LANCZOS), box[:2], area)
         return result
 
     def _read(self, prompt: str) -> tuple[mx.array, mx.array]:
@@ -223,14 +200,6 @@ def schedule(steps: int, tokens: int, strength: float) -> list[float]:
     return [shift * t / (shift * t + 1 - t) for t in evenly] + [0.0]
 
 
-def blend(page: mx.array, places: list[tuple[mx.array, mx.array]], weight: float) -> mx.array:
-    """Mixes each place's direction into the page's, sharing evenly where places overlap."""
-    cover = sum(area for area, _ in places)
-    mixed = sum(area * direction for area, direction in places) / mx.maximum(cover, 1)
-    share = weight * mx.minimum(cover, 1)
-    return (1 - share) * page + weight * mixed
-
-
 def zoom_box(
     mask: Image.Image, margin: float, feather: int = 0, smallest: int = 256
 ) -> tuple[int, int, int, int]:
@@ -258,6 +227,24 @@ def work_size(size: tuple[int, int]) -> tuple[int, int]:
     return width, height
 
 
+def fill(picture: Image.Image, hole: Image.Image, detail: int = 96) -> Image.Image:
+    """Covers the hole with a smooth blend of the colors around it."""
+    scale = detail / max(picture.size)
+    size = tuple(max(1, round(side * scale)) for side in picture.size)
+    # A small pixel is only known if no part of it lies in the hole.
+    unknown = np.asarray(hole.resize(size, Image.BOX))[..., None] > 0
+    if unknown.all():
+        raise ValueError('The spot covers the whole cut-out: use a bigger margin.')
+    known = np.asarray(picture.resize(size, Image.BOX)).astype(np.float32)
+    colors = np.where(unknown, known[~unknown[..., 0]].mean(axis=0), known)
+    for _ in range(detail * 10):
+        around = np.pad(colors, ((1, 1), (1, 1), (0, 0)), mode='edge')
+        average = (around[2:, 1:-1] + around[:-2, 1:-1] + around[1:-1, 2:] + around[1:-1, :-2]) / 4
+        colors = np.where(unknown, average, known)
+    smooth = Image.fromarray(colors.round().astype(np.uint8)).resize(picture.size, Image.BICUBIC)
+    return Image.composite(smooth, picture, hole)
+
+
 def _noised(clean: mx.array, noise: mx.array, sigma: float) -> mx.array:
     return (1 - sigma) * clean + sigma * noise
 
@@ -281,15 +268,3 @@ def _token_mask(mask: Image.Image) -> mx.array:
     rows, columns = pixels.shape[0] // TOKEN, pixels.shape[1] // TOKEN
     touched = pixels.reshape(rows, TOKEN, columns, TOKEN).max(axis=(1, 3)) > 0
     return mx.array(touched.reshape(1, -1, 1).astype(np.float32))
-
-
-def _box_weights(box: Box, rows: int, columns: int) -> mx.array:
-    left, top, right, bottom = box
-    if not (0 <= left < right <= 1 and 0 <= top < bottom <= 1):
-        raise ValueError(f'A place goes from 0 to 1, left to right and top to bottom, not {box}.')
-    down = (np.arange(rows) + 0.5) / rows
-    across = (np.arange(columns) + 0.5) / columns
-    inside = np.outer((down >= top) & (down < bottom), (across >= left) & (across < right))
-    if not inside.any():
-        raise ValueError(f'The place {box} is too small to paint.')
-    return mx.array(inside.reshape(1, -1, 1).astype(np.float32))

@@ -8,7 +8,7 @@ import unittest
 import mlx.core as mx
 import numpy as np
 from page_prompt import build, positive, read_recipe, style_lines
-from painter import Painter, Place, blend, schedule, work_size, zoom_box
+from painter import Painter, fill, schedule, work_size, zoom_box
 from PIL import Image
 
 RED, GREEN, BLUE = (255, 0, 0), (0, 255, 0), (0, 0, 255)
@@ -38,12 +38,10 @@ class PerfectModel:
     def __init__(self):
         self.tokenizers = {'qwen3': WordTokenizer()}
         self.vae = ColorVae()
-        self.calls = []
 
     def transformer(
         self, hidden_states, encoder_hidden_states, timestep, img_ids, txt_ids, guidance
     ):
-        self.calls.append(hidden_states.shape[1])
         sigma = timestep / 1000
         return (hidden_states - encoder_hidden_states) / sigma
 
@@ -104,25 +102,6 @@ class PainterTest(unittest.TestCase):
         self.assert_color(picture, (8, 40), RED)
         self.assert_color(picture, (40, 40), BLUE)
 
-    def test_each_place_is_painted_where_it_belongs(self):
-        picture = color_painter().paint(
-            'blue',
-            seed=1,
-            size=(64, 64),
-            places=[Place((0, 0, 0.5, 1), 'red')],
-            place_steps=4,
-            place_weight=1,
-        )
-        self.assert_color(picture, (8, 30), RED)
-        self.assert_color(picture, (56, 30), BLUE)
-
-    def test_places_cost_passes_only_while_the_layout_forms(self):
-        painter = color_painter()
-        painter.paint(
-            'blue', seed=1, size=(64, 64), places=[Place((0, 0, 0.5, 1), 'red')], place_steps=2
-        )
-        self.assertEqual(len(painter.model.calls), 4 + 2)
-
     def test_repair_zooms_in_and_leaves_the_rest_untouched(self):
         pixels = np.random.default_rng(0).integers(0, 255, (800, 1200, 3), dtype=np.uint8)
         page = Image.fromarray(pixels)
@@ -138,6 +117,15 @@ class PainterTest(unittest.TestCase):
         self.assertEqual(changed.max(axis=0).tolist(), [783, 1183])
         self.assertEqual(painter.shown[0].size, (1024, 1024))
         self.assertEqual(len(painter.shown), 2)
+
+    def test_repair_hides_the_old_mistake_from_the_painter(self):
+        page = Image.new('RGB', (512, 512), BLUE)
+        page.paste(RED, (200, 200, 260, 260))
+        mask = Image.new('L', page.size)
+        mask.paste(255, (200, 200, 260, 260))
+        painter = color_painter()
+        painter.repair(page, mask, 'green', seed=1)
+        self.assertEqual(np.asarray(painter.shown[0])[..., 0].max(), 0)
 
     def test_refuses_what_it_cannot_paint(self):
         painter = color_painter()
@@ -164,10 +152,18 @@ class HelpersTest(unittest.TestCase):
         for a, b in zip(almost, full):
             self.assertAlmostEqual(a, b, places=3)
 
-    def test_overlapping_places_share(self):
-        page, half = mx.zeros((1, 1, 1)), mx.ones((1, 1, 1))
-        mixed = blend(page, [(half, half * 2), (half, half * 4)], 0.5)
-        self.assertAlmostEqual(mixed.item(), 1.5)
+    def test_fills_a_hole_from_its_surroundings(self):
+        picture = Image.new('RGB', (96, 96), BLUE)
+        picture.paste(GREEN, (48, 0, 96, 96))
+        picture.paste(RED, (30, 30, 66, 66))
+        hole = Image.new('L', picture.size)
+        hole.paste(255, (30, 30, 66, 66))
+        filled = np.asarray(fill(picture, hole)).astype(int)
+        self.assertEqual(filled[..., 0].max(), 0)
+        self.assertGreater(filled[48, 32, 2], filled[48, 63, 2])
+        self.assertEqual(filled[5, 5].tolist(), list(BLUE))
+        with self.assertRaisesRegex(ValueError, 'bigger margin'):
+            fill(picture, Image.new('L', picture.size, 255))
 
     def test_zoom_box_stays_on_the_page(self):
         mask = Image.new('L', (1000, 600))
@@ -189,7 +185,7 @@ class PagePromptTest(unittest.TestCase):
     plan = {
         'scene': 'Leo waves at the moon',
         'cast': [
-            {'who': 'one boy, Leo', 'look': 'red coat', 'box': [0, 0, 0.5, 1]},
+            {'who': 'one boy, Leo', 'look': 'red coat'},
             {'who': 'a fox'},
         ],
         'mustNot': ['extra moons'],
@@ -213,22 +209,19 @@ class PagePromptTest(unittest.TestCase):
     def test_scene_comes_first_and_must_nots_stay_out(self):
         prompt = build(self.plan, self.recipe, lambda text: len(text.split()))
         self.assertTrue(
-            prompt.page.startswith('Leo waves at the moon. One boy, Leo, red coat. A fox.')
+            prompt.text.startswith('Leo waves at the moon. One boy, Leo, red coat. A fox.')
         )
-        self.assertNotIn('extra moons', prompt.page)
-        self.assertIn('tiny sailors', prompt.page)
-        self.assertNotIn('sailors', prompt.places[0].prompt)
-        self.assertEqual([p.box for p in prompt.places], [(0, 0, 0.5, 1)])
-        self.assertTrue(prompt.places[0].prompt.startswith('One boy, Leo, red coat. Art style'))
+        self.assertNotIn('extra moons', prompt.text)
+        self.assertIn('tiny sailors', prompt.text)
 
     def test_the_page_s_own_light_wins(self):
         prompt = build({**self.plan, 'light': 'moonlight'}, self.recipe, lambda text: 10)
-        self.assertIn('Moonlight.', prompt.page)
-        self.assertNotIn('sunny', prompt.page)
+        self.assertIn('Moonlight.', prompt.text)
+        self.assertNotIn('sunny', prompt.text)
 
     def test_skips_empty_fields(self):
         prompt = build({'scene': 'A hill', 'mood': ''}, '', lambda text: 10)
-        self.assertEqual(prompt.page, 'A hill.')
+        self.assertEqual(prompt.text, 'A hill.')
 
     def test_reads_a_style_by_number(self):
         self.assertIn('Art style: digital comic art', read_recipe(1))
