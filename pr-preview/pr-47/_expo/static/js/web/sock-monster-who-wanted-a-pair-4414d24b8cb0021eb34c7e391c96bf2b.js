@@ -1,0 +1,1 @@
+__d(function(g,r,i,a,m,e,d){"use strict";Object.defineProperty(e,'__esModule',{value:!0}),Object.defineProperty(e,"default",{enumerable:!0,get:function(){return n}});var n=new Map([[2,{shine:[[735,440,155,170,1]]}],[3,{shine:[[735,310,150,165,1]]}],[5,{shine:[[860,750,95,70,.2]]}],[6,{shine:[[550,190,80,45,.2]]}]])},985918082462,[]);
