@@ -584,7 +584,13 @@ const wardrobes: Readonly<Record<PetId, { head: readonly string[]; body: readonl
 export const petOutfits: Readonly<Partial<Record<CutPet, readonly string[]>>> = {
   lumi: ['Cozy beanie', 'Little wizard', 'Flower crown'],
   luna: ['Cozy beanie', 'Moon cape', 'Flower crown'],
-  lulu: ['Cozy beanie', 'Flower crown'],
+  lulu: ['Cozy beanie', 'Flower crown', 'Acorn explorer'],
+  dream: ['Cozy beanie', 'Little princess', 'Flower crown'],
+  nova: ['Cozy beanie', 'Little wizard', 'Flower crown'],
+  barnaby: ['Sleepy nightcap', 'Little king', 'Flower crown'],
+  cheddar: ['Cozy beanie', 'Little king', 'Flower crown'],
+  mochi: ['Cozy beanie', 'Little wizard', 'Flower crown'],
+  bramble: ['Cozy beanie', 'Little crown', 'Flower crown'],
 };
 
 /** The painted friend a companion is, if any. */
