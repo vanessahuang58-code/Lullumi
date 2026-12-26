@@ -4,6 +4,7 @@ import { Link, Stack as Screen, useLocalSearchParams } from 'expo-router';
 import { Suspense } from 'react';
 
 import { BookReader } from '@/reader/BookReader';
+import { getLanguage } from '@/language/language';
 import { BookLoadError, getBook } from '@/reader/books';
 import { Notice } from '@/ui/Notice';
 import { useHydrated } from '@/ui/useHydrated';
@@ -27,9 +28,10 @@ export function Reader() {
   );
 }
 
-/** Loads the book's words, then reads it. */
+/** Loads the book's words, in the family's language when it is translated, then reads it. */
 function OpenBook({ id }: { readonly id: string }) {
-  const book = useSuspense(getBook, { book: id });
+  const { language } = useSuspense(getLanguage);
+  const book = useSuspense(getBook, { book: id, language });
   if (!book) return <NoBook />;
   return (
     <>
@@ -51,7 +53,9 @@ function CouldNotOpen({
   if (!(error instanceof BookLoadError)) throw error;
   const retry = () => {
     // Asks again, then shows the book, or this page if it still can't load.
-    ctrl.fetch(getBook, { book: error.book }).then(resetErrorBoundary, resetErrorBoundary);
+    ctrl
+      .fetch(getBook, { book: error.book, language: error.language })
+      .then(resetErrorBoundary, resetErrorBoundary);
   };
   return (
     <Notice

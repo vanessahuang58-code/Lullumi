@@ -1,8 +1,10 @@
 import { Endpoint } from '@data-client/endpoint';
 
+import type { Language } from '@/language/language';
 import { coverArt } from '@/stories/coverArt';
 import { library } from '@/stories/library';
 import type { StarterStory } from '@/stories/starter/types';
+import { inLanguage, translationOf } from '@/stories/translations';
 
 import { movingBooks } from './moving';
 import type { MovingPages } from './moving/types';
@@ -54,6 +56,7 @@ const libraryById = new Map(library.map((entry) => [entry.id, entry]));
 export class BookLoadError extends Error {
   constructor(
     readonly book: string,
+    readonly language: Language,
     options: ErrorOptions,
   ) {
     super(`Couldn't load the book ${book}`, options);
@@ -62,18 +65,19 @@ export class BookLoadError extends Error {
 
 /**
  * Loads a book's words, and what moves in its pictures, when it is opened, so the
- * shelf downloads neither.
- * A story read before its pages are painted shows its drawn cover on every
- * page, which drifts and twinkles like a painting. `null` for an unknown id.
+ * shelf downloads neither: in `language` when the book is translated into it and in
+ * English otherwise. A story read before its pages are painted shows its drawn cover
+ * on every page, which drifts and twinkles like a painting. `null` for an unknown id.
  */
-export async function loadBook(id: string): Promise<Book | null> {
+export async function loadBook(id: string, language: Language = 'en'): Promise<Book | null> {
   const entry = libraryById.get(id);
   if (!entry) return null;
+  const translation = translationOf(id, language);
   const [story, moving] = await Promise.all([
-    entry.load().then(
-      (file) => file.default,
+    Promise.all([entry.load(), translation?.()]).then(
+      ([english, words]) => (words ? inLanguage(english.default, words.default) : english.default),
       (cause: unknown) => {
-        throw new BookLoadError(id, { cause });
+        throw new BookLoadError(id, language, { cause });
       },
     ),
     // Movement is a treat: a book whose words arrived still opens, with still pictures.
@@ -90,8 +94,8 @@ export async function loadBook(id: string): Promise<Book | null> {
   return { story, pictures: story.scenes.map(() => cover) };
 }
 
-/** One book, ready to read; a book's words never change while the app runs. */
-export const getBook = new Endpoint(({ book }: { book: string }) => loadBook(book), {
-  name: 'getBook',
-  dataExpiryLength: Infinity,
-});
+/** One book, ready to read in a language; a book's words never change while the app runs. */
+export const getBook = new Endpoint(
+  ({ book, language }: { book: string; language: Language }) => loadBook(book, language),
+  { name: 'getBook', dataExpiryLength: Infinity },
+);
