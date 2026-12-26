@@ -25,7 +25,13 @@ export function BouncyHeading({
 }) {
   let count = 0;
   return (
-    <View role="heading" aria-level={level} aria-label={children} style={[styles.words, style]}>
+    <View
+      role="heading"
+      aria-level={level}
+      aria-label={children}
+      testID="bouncy-heading"
+      style={[styles.words, style]}
+    >
       {children.split(' ').map((word, at) => (
         <View
           key={at}
