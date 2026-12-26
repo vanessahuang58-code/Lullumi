@@ -17,9 +17,13 @@ jest.mock('@/reading/speech', () => ({ say: () => {}, hush: () => {} }));
 
 let mockHearing: Hearing = 'ready';
 let mockEar: ListenHandlers | undefined;
+let mockDownloaded: (ready: boolean) => void;
+/** What the page does as another opens over it, and as it shows again. */
+let mockLeave = () => {};
+let mockReturn = () => {};
 jest.mock('@/reading/listen', () => ({
   hearingSupport: async () => mockHearing,
-  prepareHearing: async () => true,
+  prepareHearing: () => new Promise((resolve) => (mockDownloaded = resolve)),
   listen: (handlers: ListenHandlers) => {
     mockEar = handlers;
     return { stop: () => handlers.onEnd(false), cancel: () => {} };
@@ -38,7 +42,16 @@ jest.mock('expo-router', () => ({
   ...jest.requireActual<object>('expo-router'),
   useLocalSearchParams: () => ({}),
   useRouter: () => ({ push: mockPush }),
-  useFocusEffect: () => {},
+  useFocusEffect: (effect: () => () => void) =>
+    jest.requireActual<typeof import('react')>('react').useEffect(() => {
+      const leave = effect();
+      const [leaveBefore, returnBefore] = [mockLeave, mockReturn];
+      mockLeave = () => (leaveBefore(), leave());
+      mockReturn = () => (returnBefore(), void effect());
+      return () => {
+        [mockLeave, mockReturn] = [leaveBefore, returnBefore];
+      };
+    }, [effect]),
   // The page title needs the app's navigator, which this test leaves out.
   Stack: { Screen: () => null },
 }));
@@ -221,7 +234,7 @@ describe('MakeStory out loud', () => {
     expect(notes()).toEqual([expect.objectContaining({ kind: 'words' })]);
   });
 
-  it('answers a worry said out loud at once', async () => {
+  it('answers a worry said out loud', async () => {
     await talk();
     fireEvent.click(await micButton());
     hear('my dad hits me');
@@ -244,5 +257,41 @@ describe('MakeStory out loud', () => {
     fireEvent.click(await micButton());
     await act(async () => mockEar!.onEnd(true));
     expect(screen.getByTestId('keyboard-mic')).toBeTruthy();
+  });
+
+  it('listens once its listener is downloaded', async () => {
+    mockHearing = 'needs-download';
+    await talk();
+    fireEvent.click(await micButton());
+    expect(mockEar).toBeUndefined();
+    await act(async () => mockDownloaded(true));
+    expect(screen.getByRole('button', { name: /Listening/ })).toBeTruthy();
+  });
+
+  it('never listens after the child left during the download, even once they are back', async () => {
+    mockHearing = 'needs-download';
+    await talk();
+    fireEvent.click(await micButton());
+    act(() => mockLeave());
+    act(() => mockReturn());
+    await act(async () => mockDownloaded(true));
+    expect(mockEar).toBeUndefined();
+    expect(await micButton()).toBeTruthy();
+  });
+
+  it('keeps what was said when another page opens', async () => {
+    const box = await talk();
+    fireEvent.click(await micButton());
+    hear('a sleepy bear');
+    act(() => mockLeave());
+    expect(box.value).toBe('a sleepy bear');
+    expect(await micButton()).toBeTruthy();
+  });
+
+  it('stops once the box is full', async () => {
+    await talk();
+    fireEvent.click(await micButton());
+    hear('a very long dragon '.repeat(11));
+    expect(screen.queryByRole('button', { name: /Listening/ })).toBeNull();
   });
 });

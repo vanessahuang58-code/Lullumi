@@ -12,6 +12,9 @@ import { hush } from '@/reading/speech';
 import { removeBlocked } from '@/safety/blockedWords';
 import { useInFront } from '@/ui/useInFront';
 
+/** The longest idea the box takes; listening ends once it is full. */
+export const ideaMaxLength = 200;
+
 /** How long the child is quiet before the idea counts as said. Long enough to think mid-sentence. */
 const doneTalkingMs = 4000;
 
@@ -20,7 +23,7 @@ const doneTalkingMs = 4000;
  * `readying` its one-time listener download, or `listening`. `keyboard`: this
  * device can't listen by itself, so the child uses the keyboard's own microphone.
  */
-export type Mic = 'checking' | 'off' | 'readying' | 'listening' | 'keyboard';
+type Mic = 'checking' | 'off' | 'readying' | 'listening' | 'keyboard';
 
 /**
  * Saying a story's idea out loud. Listening stays on the device (see
@@ -59,7 +62,9 @@ export function useSpokenIdea({
   }, []);
 
   // Never listens once the child is on another page; what they said so far is kept.
+  const visit = useRef(0);
   const inFront = useInFront(() => {
+    visit.current += 1;
     listener.current?.cancel();
     finish();
   });
@@ -80,10 +85,11 @@ export function useSpokenIdea({
     hush();
     if (hearing === 'needs-download') {
       setPhase('readying');
+      const asked = visit.current;
       const ready = await prepareHearing();
       setHearing(ready ? 'ready' : 'unavailable');
-      // The child left during the download: don't start listening.
-      if (!ready || !inFront.current) {
+      // The child left during the download: don't start listening, even if they are back.
+      if (!ready || !inFront.current || visit.current !== asked) {
         setPhase('off');
         return;
       }
@@ -94,7 +100,8 @@ export function useSpokenIdea({
         heard.current = transcript;
         setSaid(transcript);
         clearTimeout(quiet.current);
-        quiet.current = setTimeout(stop, doneTalkingMs);
+        if (join(latest.current.idea, transcript).length >= ideaMaxLength) stop();
+        else quiet.current = setTimeout(stop, doneTalkingMs);
       },
       onEnd: (failed) => {
         finish();

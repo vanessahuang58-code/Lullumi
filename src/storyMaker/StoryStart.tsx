@@ -22,6 +22,7 @@ import { LibraryButton } from '@/ui/LibraryButton';
 import { NoticeCard } from '@/ui/Notice';
 
 import { storyKindInfo, storyKinds } from './types';
+import { ideaMaxLength } from './useSpokenIdea';
 import type { StoryStarter, StoryStop } from './useStoryStarter';
 
 /** The box for the story's idea. Without a starter it rests, while the page gets ready. */
@@ -48,7 +49,7 @@ export function IdeaBox({ starter }: { readonly starter?: StoryStarter }) {
         placeholder="A dragon named Sparkle who loves pancakes…"
         accessibilityLabelledBy={label}
         autoComplete="off"
-        maxLength={200}
+        maxLength={ideaMaxLength}
         multiline
       />
       <SayIdea spoken={spoken} onKeyboard={() => box.current?.focus()} />
