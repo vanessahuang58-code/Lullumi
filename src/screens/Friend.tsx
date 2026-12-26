@@ -163,9 +163,9 @@ const styles = StyleSheet.create({
     borderRadius: 28,
     backgroundColor: brand.night,
     borderWidth: 2,
-    borderColor: brand.honey,
+    borderColor: brand.silverEdge,
   },
-  bubble: { borderWidth: 2, borderColor: brand.honey },
+  bubble: { borderWidth: 2, borderColor: brand.silverEdge },
   row: { gap: 16, paddingBottom: 4 },
   book: { width: 150 },
 });

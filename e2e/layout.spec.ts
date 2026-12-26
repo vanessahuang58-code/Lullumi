@@ -113,10 +113,12 @@ function madeUpLogin() {
 
 for (const path of pages) {
   test(`"/${path}" fits the screen`, async ({ page }) => {
-    if (accountsReady && accountOnly.includes(path.split('?')[0]!)) {
+    const needsLogin = accountsReady && accountOnly.includes(path.split('?')[0]!);
+    if (needsLogin) {
       const key = storageKey(`sb-${new URL(supabaseUrl).hostname.split('.')[0]}-auth-token`);
       await page.addInitScript(([k, v]) => localStorage.setItem(k, v), [
         key,
+        // Saved the app's way: the account service's text, inside the app's own JSON.
         JSON.stringify(madeUpLogin()),
       ] as const);
     }
@@ -124,6 +126,7 @@ for (const path of pages) {
     await page.evaluate(() => document.fonts.ready);
     // Pages that need the address or saved data show "waiting" until they've read them.
     await expect(page.getByTestId('waiting')).toHaveCount(0);
+    if (needsLogin) expect(page.url(), 'sent to sign up instead').not.toContain('signup');
 
     const width = page.viewportSize()!.width;
     const scrollWidth = await page.evaluate(() => document.documentElement.scrollWidth);

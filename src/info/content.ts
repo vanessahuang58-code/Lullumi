@@ -56,7 +56,7 @@ export const welcome = {
 export const howItWorks = {
   hero: {
     title: 'Make your hero',
-    text: 'Try it now: type your child’s name, pick a simple look, and read a book about them. The full character maker is coming soon.',
+    text: 'Try it now: type your child’s name, pick a simple look, and read a book about them. The full character maker comes with a free account.',
   },
   book: {
     title: 'Open a book',

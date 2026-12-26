@@ -339,8 +339,8 @@ const styles = StyleSheet.create({
     borderRadius: 28,
     backgroundColor: brand.night,
     borderWidth: 2,
-    borderColor: brand.honey,
-    boxShadow: `0 0 28px 4px ${brand.starGlow}`,
+    borderColor: brand.silverEdge,
+    boxShadow: `0 0 28px 4px ${brand.lightLineGlow}`,
   },
   // The main four: two across on a phone, all four in a row on a wide screen.
   mains: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', rowGap: 18 },
@@ -372,7 +372,7 @@ const styles = StyleSheet.create({
   cellText: { alignItems: 'center', gap: 2 },
   dots: { flexDirection: 'row', gap: 8, alignItems: 'center' },
   dot: { width: 12, height: 12, borderRadius: 6, backgroundColor: 'rgba(255, 246, 227, 0.35)' },
-  dotOn: { width: 26, backgroundColor: brand.honey },
+  dotOn: { width: 26, backgroundColor: brand.moonlight },
   light: { color: brand.moonlight },
   center: { textAlign: 'center' },
 });
