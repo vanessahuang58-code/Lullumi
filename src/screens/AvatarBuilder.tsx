@@ -466,6 +466,7 @@ const tile = { w: 104, h: 98 };
 const closeUp = {
   hair: { girl: [2, -66, 346], boy: [-8, -58, 344] },
   magic: { girl: [-14, -110, 372], boy: [-22, -88, 372] },
+  back: { girl: [70, 190, 240], boy: [58, 238, 236] },
   outfit: { girl: [96, 186, 226], boy: [22, 236, 330] },
   shoes: { girl: [116, 440, 220], boy: [52, 560, 310] },
   shoeTile: { girl: [116, 396, 214], boy: [52, 486, 310] },
@@ -715,9 +716,13 @@ function KidChoices({
           title="Add a Little Magic"
           options={own.map((a) => {
             const accessory = all[a]!;
-            return accessory.sheet === 'hair'
-              ? kidOption(accessory.name, { ...look, accessories: [a] }, 'all', closeUp.magic[kid])
-              : accessoryOption(accessory);
+            const { name, sheet, back } = accessory;
+            const wearing = { ...look, accessories: [a] };
+            if (sheet === 'hair') return kidOption(name, wearing, 'all', closeUp.magic[kid]);
+            // Worn on the back, so only the kid shows what it is.
+            if (sheet === 'piece' && back)
+              return kidOption(name, wearing, 'all', closeUp.back[kid]);
+            return accessoryOption(accessory);
           })}
           picked={-1}
           isOn={(i) => look.accessories.includes(own[i]!)}

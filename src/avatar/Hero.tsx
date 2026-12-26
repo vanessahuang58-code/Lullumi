@@ -162,12 +162,15 @@ export function Hero({
         ]}
       >
         {magic ? <MagicLayer look={look} magic={magic} layer="behind" still={still} /> : null}
+        {worn.map((a) =>
+          a.sheet === 'piece' && a.back ? <PieceOn key={a.name} look={look} name={a.back} /> : null,
+        )}
         {fits.map((a) => (a.back ? <OnHead key={a.name} kid={kid} name={a.back} /> : null))}
         {head ? <HairBehind look={look} hat={worn.some((a) => a.hat)} magic={magic} /> : null}
         {clothes ? <Clothes look={look} bag={worn.some((a) => a.sheet === 'held')} /> : null}
         {placed.filter((p) => !p.front).map(renderPlaced)}
         {worn.map((a) =>
-          a.sheet === 'piece' ? <PieceOn key={a.name} kid={kid} name={String(a.frame)} /> : null,
+          a.sheet === 'piece' ? <PieceOn key={a.name} look={look} name={String(a.frame)} /> : null,
         )}
         {fits.map((a) =>
           a.under ? <OnHead key={a.name} kid={kid} name={String(a.frame)} neck /> : null,
@@ -439,9 +442,14 @@ function Bag({
 }
 
 /** A painted accessory cut to fit this kid, on the clothes and under the chin. */
-function PieceOn({ kid, name }: { readonly kid: Kid; readonly name: string }) {
-  const piece = pieces[name]?.[kid];
-  return piece ? <Frame source={piece.source} box={piece.box} index={0} count={1} /> : null;
+function PieceOn({ look, name }: { readonly look: LookValues; readonly name: string }) {
+  const piece = pieces[name]?.[look.kid];
+  if (!piece) return null;
+  const { source, box, under = [] } = piece;
+  const outfit = kidLayers[look.kid].outfits[look.outfit]!.name;
+  return (
+    <Frame source={source} box={box} index={under.indexOf(outfit) + 1} count={under.length + 1} />
+  );
 }
 
 /** Something worn around the head, front or back, or around the neck. */

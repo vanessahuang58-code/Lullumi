@@ -272,7 +272,7 @@ export interface Accessory {
   readonly frame: string | number;
   /** The only kid it is made for. */
   readonly only?: Kid;
-  /** The frame behind the head. */
+  /** The frame behind the head, or a piece's picture behind the whole kid. */
   readonly back?: string;
   /** Whether it goes over the clothes and under the chin. */
   readonly under?: true;
@@ -318,6 +318,14 @@ export const accessories = [
   { name: 'Bow tie', place: 'neck', sheet: 'drawn', frame: 6 },
   { name: 'Cozy scarf', place: 'neck', sheet: 'worn', frame: 'scarf', under: true },
   { name: 'Little purse', place: 'bag', sheet: 'held', frame: 'bag' },
+  {
+    name: 'Backpack',
+    place: 'bag',
+    sheet: 'piece',
+    frame: 'backpack',
+    back: 'backpackBehind',
+    only: 'boy',
+  },
 ] as const satisfies readonly Accessory[];
 export type AccessoryName = (typeof accessories)[number]['name'];
 
