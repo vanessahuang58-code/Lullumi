@@ -217,7 +217,7 @@ describe('saved looks', () => {
       kid: 'boy',
       skin: 5,
       hairStyle: kidLayers.boy.hair.indexOf('Fluffy curtains'),
-      outfit: kidLayers.boy.outfits.findIndex((o) => o.name === 'Star jacket'),
+      outfit: kidLayers.boy.outfits.findIndex((o) => o.name === 'Varsity jacket'),
       accessories: [named('Star cap')],
     });
   });
