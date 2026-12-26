@@ -92,8 +92,9 @@ export interface Piece {
   readonly source: number;
   readonly box: Box;
   /**
-   * Outfits whose hood or collar goes over it, by name. Each has its own frame,
-   * in this order, after the plain one.
+   * Outfits and hairstyles it is worn another way with, by name: a hood over it,
+   * or a band stretched over an Afro. Each has its own frame, in this order, after
+   * the plain one.
    */
   readonly under?: readonly string[];
   /** How much higher it sits on hair that stands up, by hairstyle. */

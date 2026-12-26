@@ -76,6 +76,26 @@ export interface KidLayers {
 }
 export const kidLayers = kidLayersJson as unknown as Readonly<Record<Kid, KidLayers>>;
 
+/**
+ * Hairstyles whose sides are shaved or all on top: under a hat the kid would look
+ * bald, so the hair of the closest style with sides shows instead.
+ */
+const sidesUnderHat: Readonly<Partial<Record<Kid, Readonly<Record<string, string>>>>> = {
+  boy: {
+    'Side part': 'Slick back',
+    'Spiky top': 'Slick back',
+    'Short coils': 'Curly top',
+    Afro: 'Curly top',
+  },
+};
+
+/** The hairstyle to draw for one tucked under a hat. */
+export function styleUnderHat(kid: Kid, hairStyle: number): number {
+  const { hair } = kidLayers[kid];
+  const other = sidesUnderHat[kid]?.[hair[hairStyle]!];
+  return other === undefined ? hairStyle : hair.indexOf(other);
+}
+
 export type Garment = 'top' | 'bottom' | 'shoes';
 
 export type Named = readonly [name: string, color: string];

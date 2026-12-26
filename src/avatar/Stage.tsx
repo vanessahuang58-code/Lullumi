@@ -143,9 +143,12 @@ export function Stage({
     <View
       style={[
         styles.friend,
-        behind && {
+        // A little aside, so no paw or ear covers her shoe.
+        {
           transformOrigin: `${friendSpot.x}px ${friendSpot.y}px`,
-          transform: [{ translateX: -22 }, { translateY: -12 }, { scale: 0.86 }],
+          transform: behind
+            ? [{ translateX: -22 }, { translateY: -12 }, { scale: 0.86 }]
+            : [{ translateX: -16 }, { scale: 0.9 }],
         },
         !friendOnly &&
           look.kid === 'boy' && {

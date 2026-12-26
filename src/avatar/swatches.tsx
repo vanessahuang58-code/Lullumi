@@ -162,19 +162,25 @@ function AccessoryPicture({
   return (
     <View style={styles.middle}>
       <View style={{ width: across * s, height: down * s }}>
-        {shown.map(({ source, box }) => (
-          <Image
+        {shown.map(({ source, box, under = [] }) => (
+          <View
             key={source}
-            source={source}
             style={{
               position: 'absolute',
               left: (box[0] - left) * s,
               top: (box[1] - top) * s,
               width: box[2] * s,
               height: box[3] * s,
+              overflow: 'hidden',
             }}
-            accessible={false}
-          />
+          >
+            <Image
+              source={source}
+              // The plain frame is the first.
+              style={{ width: box[2] * s, height: box[3] * s * (under.length + 1) }}
+              accessible={false}
+            />
+          </View>
         ))}
       </View>
     </View>

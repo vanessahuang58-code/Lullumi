@@ -25,6 +25,7 @@ import {
   kidLayers,
   kids,
   markingsFor,
+  styleUnderHat,
   thingsFor,
 } from './options';
 import { bags, pieceFor } from './pieces';
@@ -121,6 +122,17 @@ describe('kid layers', () => {
       expect(kidSheets[kid].tops).toHaveLength(kidLayers[kid].outfits.length);
       expect(kidSheets[kid].bottoms).toHaveLength(kidLayers[kid].bottoms.length);
     }
+  });
+});
+
+describe('hair under a hat', () => {
+  it('shows sides from another style where a style has none', () => {
+    const { hair } = kidLayers.boy;
+    expect(hair[styleUnderHat('boy', hair.indexOf('Afro'))]).toBe('Curly top');
+    expect(hair[styleUnderHat('boy', hair.indexOf('Messy'))]).toBe('Messy');
+    for (const kid of kids)
+      for (const style of kidLayers[kid].hair.keys())
+        expect(kidLayers[kid].hair[styleUnderHat(kid, style)]).toBeDefined();
   });
 });
 
@@ -305,11 +317,16 @@ describe('painted accessories', () => {
       }
   });
 
-  it('name real outfits as going over them, and real hairstyles as lifting them', () => {
+  it('name real outfits and hairstyles they are worn another way with, and real hairstyles as lifting them', () => {
+    const worn = kids.flatMap((k) => [
+      ...kidLayers[k].outfits.map((o) => o.name),
+      ...kidLayers[k].hair,
+    ]);
     for (const { frame } of accessories)
       for (const kid of kids) {
         const { under = [], lift = {} } = pieceFor(frame, kid) ?? {};
-        for (const name of under) expect(outfitOf(kid, name)).toBeGreaterThanOrEqual(0);
+        // Both kids' sheets have the same frames, so a name may be the other kid's.
+        for (const name of under) expect(worn).toContain(name);
         for (const name of Object.keys(lift)) expect(kidLayers[kid].hair).toContain(name);
       }
   });

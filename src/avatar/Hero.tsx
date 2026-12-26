@@ -31,6 +31,7 @@ import {
   patternInk,
   patternsFor,
   skinTones,
+  styleUnderHat,
   type Garment,
   type HairMagic,
   type Kid,
@@ -148,6 +149,8 @@ export function Hero({
   const fits = worn.filter((a) => a.sheet === 'worn' && a.place !== 'ears');
   const earring = worn.find((a) => a.place === 'ears');
   const magic = parts === 'all' ? hairMagic(look.accessories) : undefined;
+  const hat = worn.some((a) => a.hat);
+  const headLook = hat ? { ...look, hairStyle: styleUnderHat(kid, look.hairStyle) } : look;
   const head = parts !== 'clothes';
   const clothes = parts !== 'head';
 
@@ -171,20 +174,14 @@ export function Hero({
             <PieceOn key={a.name} look={look} name={a.back} drifts={a.vapor && !still} />
           ) : null,
         )}
-        {head ? <HairBehind look={look} hat={worn.some((a) => a.hat)} magic={magic} /> : null}
+        {head ? <HairBehind look={headLook} hat={hat} magic={magic} /> : null}
         {clothes ? <Clothes look={look} bag={worn.find((a) => a.sheet === 'held')} /> : null}
         {painted.map((a) =>
           a.place === 'head' ? null : <PieceOn key={a.name} look={look} name={a.frame} />,
         )}
         {fits.map((a) => (a.under ? <OnHead key={a.name} kid={kid} name={a.frame} neck /> : null))}
         {head ? (
-          <Head
-            look={look}
-            hat={worn.some((a) => a.hat)}
-            magic={magic}
-            still={still}
-            earring={earring}
-          />
+          <Head look={headLook} hat={hat} magic={magic} still={still} earring={earring} />
         ) : null}
         {bald && painted.some((a) => a.clip) ? <PieceOn look={look} name="slim" /> : null}
         {painted.map((a) =>
@@ -391,10 +388,11 @@ function Clothes({
   const { boots } = shoeStyles[look.shoeStyle]!;
   const tucked = !bare && boots && bottom?.slim;
   const legs = { source: sheets.legs, box: legBox, count: legFrame.count };
-  const shoes = <Shoes look={look} skin={skin} under={!bare && !tucked} />;
   const top = { source: sheets.tops[look.outfit]!.sheet, box: outfit.box, count: topFrame.count };
   const topColor = garmentColor(look, 'top', look.topColor);
   const bottomColor = garmentColor(look, 'bottom', look.bottomColor);
+  // Slim trousers go on down into the boots, where a bare leg would show.
+  const shoes = <Shoes look={look} skin={tucked ? bottomColor : skin} under={!bare && !tucked} />;
   return (
     <>
       {bare ? (
@@ -534,9 +532,10 @@ function PieceOn({
   const { source, under = [], lift, by } = piece;
   const layers = kidLayers[look.kid];
   const [x, y, w, h] = by?.[layers.hair[look.hairStyle]!] ?? piece.box;
-  const outfit = layers.outfits[look.outfit]!.name;
-  const up = lift?.[layers.hair[look.hairStyle]!] ?? 0;
-  const art = { source, index: under.indexOf(outfit) + 1, count: under.length + 1 };
+  const hair = layers.hair[look.hairStyle]!;
+  const up = lift?.[hair] ?? 0;
+  const own = Math.max(under.indexOf(layers.outfits[look.outfit]!.name), under.indexOf(hair));
+  const art = { source, index: own + 1, count: under.length + 1 };
   if (!drifts) return <Frame {...art} box={[x, y - up, w, h]} />;
   return (['0s', '-3.5s'] as const).map((delay) => (
     <Animated.View
