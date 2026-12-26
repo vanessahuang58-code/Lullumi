@@ -2,9 +2,10 @@ import { Image } from 'expo-image';
 import { View } from 'react-native';
 import Animated, { css } from 'react-native-reanimated';
 
-import { drawnPetFrames, drawnPetSheet, moth, paintedPets } from './art';
+import { cutPets, drawnPetFrames, drawnPetSheet, moth, outfitArt, paintedPets } from './art';
 import { Crop } from './Crop';
 import { companions, companionLabel } from './options';
+import { PetBehind, PetLayers, type PetLook } from './PetLayers';
 
 /** The body breathes in and out a little. */
 const breathe = css.keyframes({
@@ -115,17 +116,20 @@ const spot = { cx: 98, bottom: 626 };
  * flutters), and does a little trick each time `trick` changes.
  */
 export function Companion({
-  index,
+  look,
   still,
   trick,
 }: {
-  readonly index: number;
+  /** The picked friend and its dress-up. */
+  readonly look: PetLook;
   readonly still: boolean;
   /** The latest trick and a count, so the same trick twice still plays. */
   readonly trick: { readonly kind: Trick; readonly count: number } | null;
 }) {
+  const index = look.companion;
   const companion = companions[index];
   if (!companion) return null;
+  const pet = companion.pet;
   const art = companion.art;
   const on = !still;
 
@@ -140,6 +144,7 @@ export function Companion({
       <Animated.View
         style={[{ width, height, transformOrigin: '50% 100%' }, on && loopMotion.breathe]}
       >
+        {pet ? <PetBehind pet={pet} look={look} width={width} /> : null}
         <Crop
           source={drawnPetSheet}
           sheet={[drawnPetFrames.w * s, drawnPetFrames.h * drawnPetFrames.count * s]}
@@ -147,6 +152,28 @@ export function Companion({
           at={[0, 0]}
           size={[width, height]}
         />
+        {pet ? <PetLayers pet={pet} part="body" look={look} width={width} /> : null}
+      </Animated.View>
+    );
+  } else if ('cut' in art) {
+    const size = 240;
+    // A painted outfit is the whole friend, so the tint layers sit it out.
+    const outfit = look.petHead > 0 ? outfitArt[art.cut]?.[look.petHead - 1] : undefined;
+    box = { left: spot.cx - size / 2, top: spot.bottom - size, width: size, height: size };
+    body = (
+      <Animated.View
+        style={[
+          { width: size, height: size, transformOrigin: '50% 100%' },
+          on && loopMotion.breathe,
+        ]}
+      >
+        {outfit ? null : pet ? <PetBehind pet={pet} look={look} width={size} /> : null}
+        <Image
+          source={outfit ?? cutPets[art.cut]}
+          style={{ width: size, height: size }}
+          accessible={false}
+        />
+        {outfit ? null : pet ? <PetLayers pet={pet} part="body" look={look} width={size} /> : null}
       </Animated.View>
     );
   } else if (art.painted === 'moth') {
@@ -170,7 +197,7 @@ export function Companion({
                 {
                   position: 'absolute',
                   inset: 0,
-                  transformOrigin: i === 0 ? '55.5% 50%' : '76.6% 50%',
+                  transformOrigin: i === 0 ? '55.5% 52%' : '76.4% 52%',
                 },
                 on && loopMotion.flutter,
                 on && { animationDelay: i === 0 ? '0s' : '0.05s' },
@@ -196,9 +223,9 @@ export function Companion({
       </View>
     );
   } else {
-    const pet = paintedPets[art.painted];
-    const height = pet.height;
-    const width = (pet.w * height) / pet.h;
+    const painted = paintedPets[art.painted];
+    const height = painted.height;
+    const width = (painted.w * height) / painted.h;
     // Nova keeps the exact spot she has in Vanessa's painted builder.
     box =
       art.painted === 'cat'
@@ -214,11 +241,13 @@ export function Companion({
           on && { animationDelay: `${-0.7 * index}s` },
         ]}
       >
-        <Image source={pet.body} style={[size, { position: 'absolute' }]} accessible={false} />
+        {pet ? <PetBehind pet={pet} look={look} width={box.width} /> : null}
+        <Image source={painted.body} style={[size, { position: 'absolute' }]} accessible={false} />
+        {pet ? <PetLayers pet={pet} part="body" look={look} width={box.width} /> : null}
         <Animated.View
           style={[
             size,
-            { position: 'absolute', transformOrigin: pet.nod },
+            { position: 'absolute', transformOrigin: painted.nod },
             on && loopMotion.nod,
             on && {
               animationDelay: `${-0.7 * index}s`,
@@ -226,7 +255,8 @@ export function Companion({
             },
           ]}
         >
-          <Image source={pet.head} style={size} accessible={false} />
+          <Image source={painted.head} style={size} accessible={false} />
+          {pet ? <PetLayers pet={pet} part="head" look={look} width={box.width} /> : null}
         </Animated.View>
       </Animated.View>
     );

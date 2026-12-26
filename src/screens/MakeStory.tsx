@@ -55,6 +55,7 @@ function MadeReader({ id }: { readonly id: string }) {
     // the story's kind of place, which drifts and twinkles like the shelf's
     // unpainted books.
     pictures: made.story.scenes.map(() => picture),
+    hero: 'painted',
   };
   return (
     <>

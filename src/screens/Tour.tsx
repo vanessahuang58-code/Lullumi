@@ -5,6 +5,7 @@ import { Stack as Screen, useRouter } from 'expo-router';
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
+import { MyHero } from '@/avatar/MyHero';
 import { PaintedFriend } from '@/avatar/PaintedFriend';
 import { getReaderSettings } from '@/reader/settings';
 import { shelfNames } from '@/stories/catalog';
@@ -59,6 +60,7 @@ function Walk() {
             size={150}
             style={styles.guide}
           />
+          <MyHero show="whole" size={190} />
           <View style={styles.bubble}>
             <Heading level="1" size="sm" style={styles.bubbleTitle}>
               {step.title}

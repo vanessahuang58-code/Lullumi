@@ -42,6 +42,7 @@ import {
   type SchoolGrade,
 } from '@/words/grades';
 
+import { BookHero } from './BookHero';
 import type { Book, Picture } from './books';
 import { keepUnscrolled } from './keepUnscrolled';
 import type { MovingDetails } from './moving/types';
@@ -168,6 +169,7 @@ function BookFlow({ book, night }: { readonly book: Book; readonly night: boolea
     return (
       <Page>
         <Ending
+          book={book}
           icon="🔖"
           title={`Sweet dreams, ${name}.`}
           note="Your place is saved. Tomorrow the story starts right where you stopped."
@@ -201,6 +203,7 @@ function BookFlow({ book, night }: { readonly book: Book; readonly night: boolea
         const moment = story.choices![step.choice]!;
         return (
           <Question
+            book={book}
             ask={withName(moment.ask, name)}
             options={answerLabels(moment, name)}
             picked={progress.picks[step.choice] ?? -1}
@@ -211,6 +214,7 @@ function BookFlow({ book, night }: { readonly book: Book; readonly night: boolea
       case 'rest':
         return (
           <RestOrContinue
+            book={book}
             name={name}
             onKeepGoing={() => keepGoing(at)}
             onBookmark={() => bookmarkForTomorrow(at)}
@@ -219,6 +223,7 @@ function BookFlow({ book, night }: { readonly book: Book; readonly night: boolea
       case 'end':
         return (
           <Ending
+            book={book}
             icon={night ? '🌙' : '🎉'}
             title={farewell(story, name)}
             note={grownUpsNote(story)}
@@ -375,6 +380,7 @@ function Cover({
           </>
         ) : (
           <Inline gap="3" align="center" wrap="wrap">
+            <BookHero hero={book.hero} show="face" size={72} />
             <Text role="body" style={styles.starring}>
               ⭐ Starring {hero.name.trim()} · {gradeName(hero.grade)}
             </Text>
@@ -453,11 +459,13 @@ function BookPage({
 
 /** A choice moment: the story asks the child by name, and waits for an answer. */
 function Question({
+  book,
   ask,
   options,
   picked,
   onPick,
 }: {
+  readonly book: Book;
   readonly ask: string;
   readonly options: readonly string[];
   readonly picked: number;
@@ -466,9 +474,16 @@ function Question({
   return (
     <Card padding="5" radius="lg" style={styles.moment}>
       <Stack gap="5" align="center">
-        <Text role="headingXl" accessible={false}>
-          ✨
-        </Text>
+        <BookHero
+          hero={book.hero}
+          show="face"
+          size={96}
+          otherwise={
+            <Text role="headingXl" accessible={false}>
+              ✨
+            </Text>
+          }
+        />
         <Heading level="2" size="sm" style={styles.ask}>
           {ask}
         </Heading>
@@ -499,10 +514,12 @@ function Question({
 
 /** Night mode's pause after eight pages: keep going, or bookmark and sleep. */
 function RestOrContinue({
+  book,
   name,
   onKeepGoing,
   onBookmark,
 }: {
+  readonly book: Book;
   readonly name: string;
   readonly onKeepGoing: () => void;
   readonly onBookmark: () => void;
@@ -513,6 +530,7 @@ function RestOrContinue({
         <Text role="headingXl" accessible={false}>
           🌙
         </Text>
+        <BookHero hero={book.hero} show="face" size={96} />
         <Heading level="2" size="sm" style={styles.ask}>
           {`What a journey, ${name}! Keep going, or save your place and say goodnight?`}
         </Heading>
@@ -531,11 +549,13 @@ function RestOrContinue({
 
 /** The last screen: goodnight in Night mode, a cheer in Day mode. */
 function Ending({
+  book,
   icon,
   title,
   note,
   onAgain,
 }: {
+  readonly book: Book;
   readonly icon: string;
   readonly title: string;
   readonly note: string;
@@ -548,6 +568,7 @@ function Ending({
         <Text role="headingXl" accessible={false}>
           {icon}
         </Text>
+        <BookHero hero={book.hero} show="whole" size={240} />
         <GlowHeading level="2" size="lg" style={styles.center}>
           {title}
         </GlowHeading>

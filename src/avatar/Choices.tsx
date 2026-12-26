@@ -1,0 +1,204 @@
+import { a11yState, Pressable, Text } from '@reactive/silk-native';
+import { useRef, type ComponentRef } from 'react';
+import { ScrollView, StyleSheet, View } from 'react-native';
+
+import { storybook } from '@/theme/palette';
+
+import type { Option } from './OptionRow';
+
+const gap = 9;
+
+/**
+ * One set of choices: its title, the picked one's name between two arrows that
+ * step through them, then the choices themselves. With `strip` they are one row
+ * to swipe, which keeps the kid in sight on a phone; without, all are laid out.
+ */
+export function Choices({
+  title,
+  options,
+  picked,
+  onPick,
+  size: drawn,
+  strip,
+  isOn = (index) => index === picked,
+  says,
+}: {
+  readonly title: string;
+  readonly options: readonly Option[];
+  /** The picked option's index, or -1 for none. */
+  readonly picked: number;
+  readonly onPick: (index: number) => void;
+  readonly size: { readonly w: number; readonly h: number };
+  readonly strip: boolean;
+  /** Which choices show as picked, where several can be. */
+  readonly isOn?: (index: number) => boolean;
+  /** What is picked, in place of the picked name. There are no arrows to step through then. */
+  readonly says?: string;
+}) {
+  const n = options.length;
+  // Two rows of choices show at once on a phone; a big screen has room for larger ones.
+  const zoom = options[0]?.round ? 1 : strip ? 0.88 : 1.16;
+  const size = { w: Math.round(drawn.w * zoom), h: Math.round(drawn.h * zoom) };
+  const steps = says === undefined;
+  const row = useRef<ComponentRef<typeof ScrollView>>(null);
+  const rowWidth = useRef(0);
+  /** Brings a choice to the middle of the row. */
+  const show = (index: number, animated: boolean) =>
+    row.current?.scrollTo({
+      x: Math.max(0, index * (size.w + gap) + size.w / 2 - rowWidth.current / 2),
+      animated,
+    });
+  const pick = (index: number) => {
+    onPick(index);
+    show(index, true);
+  };
+  const step = (by: number) => pick((Math.max(picked, 0) + by + n) % n);
+
+  const choices = options.map((option, index) => {
+    const on = isOn(index);
+    return (
+      <Pressable
+        key={option.label}
+        accessibilityRole={steps ? 'radio' : 'checkbox'}
+        accessibilityLabel={option.label}
+        {...a11yState({ checked: on })}
+        onPress={() => pick(index)}
+        style={({ pressed }) => [
+          styles.choice,
+          { width: size.w, height: size.h, borderRadius: option.round ? size.h / 2 : 18 },
+          option.round ? styles.dot : styles.tile,
+          on && (option.round ? styles.dotOn : styles.tileOn),
+          pressed && styles.pressed,
+        ]}
+      >
+        {option.render(size)}
+      </Pressable>
+    );
+  });
+  return (
+    <View style={styles.set}>
+      <View style={styles.heading}>
+        <Text role="label" style={styles.title}>
+          {title}
+        </Text>
+        {steps ? (
+          <View style={styles.stepper}>
+            <Arrow label={`Previous ${title.toLowerCase()}`} onPress={() => step(-1)} back />
+            <Text role="caption" style={styles.says} numberOfLines={1}>
+              {options[picked]?.label}
+            </Text>
+            <Arrow label={`Next ${title.toLowerCase()}`} onPress={() => step(1)} />
+          </View>
+        ) : (
+          <Text role="caption" style={[styles.says, styles.worn]} numberOfLines={2}>
+            {says}
+          </Text>
+        )}
+      </View>
+      {strip ? (
+        <ScrollView
+          ref={row}
+          horizontal
+          showsHorizontalScrollIndicator={false}
+          contentContainerStyle={styles.strip}
+          accessibilityRole="radiogroup"
+          accessibilityLabel={title}
+          onLayout={(e) => {
+            rowWidth.current = e.nativeEvent.layout.width;
+            if (picked > 0) show(picked, false);
+          }}
+        >
+          {choices}
+        </ScrollView>
+      ) : (
+        <View style={styles.grid} accessibilityRole="radiogroup" accessibilityLabel={title}>
+          {choices}
+        </View>
+      )}
+    </View>
+  );
+}
+
+function Arrow({
+  label,
+  onPress,
+  back = false,
+}: {
+  readonly label: string;
+  readonly onPress: () => void;
+  readonly back?: boolean;
+}) {
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      onPress={onPress}
+      style={styles.arrow}
+    >
+      <View style={[styles.chevron, back ? styles.chevronBack : styles.chevronNext]} />
+    </Pressable>
+  );
+}
+
+const styles = StyleSheet.create({
+  set: { paddingVertical: 2 },
+  heading: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingHorizontal: 16,
+    minHeight: 44,
+    gap: 12,
+  },
+  title: {
+    color: storybook.onGlass,
+    fontSize: 17,
+    lineHeight: 24,
+    fontWeight: '700',
+    flexShrink: 0,
+  },
+  stepper: { flexDirection: 'row', alignItems: 'center' },
+  says: {
+    color: storybook.gold,
+    fontSize: 15,
+    lineHeight: 22,
+    fontWeight: '600',
+    textAlign: 'center',
+    minWidth: 104,
+  },
+  worn: { flexShrink: 1, textAlign: 'right' },
+  strip: { gap, paddingHorizontal: 16, paddingVertical: 6 },
+  grid: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: gap + 1,
+    paddingHorizontal: 16,
+    paddingVertical: 6,
+  },
+  pressed: { transform: [{ scale: 0.93 }] },
+  choice: { overflow: 'hidden', alignItems: 'center', justifyContent: 'center' },
+  tile: { borderWidth: 1.5, borderColor: storybook.tileEdge, backgroundColor: storybook.tile },
+  tileOn: {
+    borderWidth: 3,
+    borderColor: storybook.gold,
+    backgroundColor: storybook.tilePicked,
+    boxShadow: `0 0 14px ${storybook.goldGlow}`,
+  },
+  dot: { borderWidth: 2, borderColor: storybook.tileEdge },
+  dotOn: {
+    borderWidth: 3,
+    borderColor: storybook.gold,
+    boxShadow: `0 0 12px ${storybook.goldGlow}`,
+  },
+  arrow: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
+  chevron: {
+    width: 11,
+    height: 11,
+    borderColor: storybook.onGlass,
+    borderLeftWidth: 3,
+    borderBottomWidth: 3,
+    borderRadius: 2,
+  },
+  chevronBack: { transform: [{ rotate: '45deg' }], marginLeft: 5 },
+  chevronNext: { transform: [{ rotate: '-135deg' }], marginRight: 5 },
+});

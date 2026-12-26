@@ -96,6 +96,21 @@ export const storybook = {
   /** The pager's small parchment buttons. */
   tab: '#F3E3C6',
   tabEdge: '#B89A6A',
+  /** The gold frame's line where the vines thin out, and its light. */
+  frameLine: 'rgba(255, 222, 150, 0.4)',
+  frameGlow: 'rgba(255, 205, 120, 0.22)',
+  /** The builder's panels: night glass over the galaxy, with gold for what is picked. */
+  glass: 'rgba(30, 24, 74, 0.84)',
+  glassCard: 'rgba(58, 48, 128, 0.62)',
+  glassEdge: 'rgba(214, 200, 255, 0.34)',
+  glassButton: 'rgba(52, 42, 116, 0.86)',
+  onGlass: '#FFF6E3',
+  onGlassQuiet: '#CFC6F2',
+  tile: '#7D7BCB',
+  tileEdge: 'rgba(222, 214, 255, 0.4)',
+  tilePicked: '#9A92EA',
+  gold: '#FFD675',
+  goldGlow: 'rgba(255, 205, 110, 0.6)',
 } as const;
 
 /** Body text: Nunito, rounded and easy for early readers. */

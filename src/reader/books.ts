@@ -9,6 +9,7 @@ import { inLanguage, translationOf } from '@/stories/translations';
 import { movingBooks } from './moving';
 import type { MovingPages } from './moving/types';
 import { paintedPages } from './paintedPages';
+import { starringPages, starringViews, type StarringViews } from './starring';
 
 /** A picture to show: a drawing in the app's own files (a number), or a painted page's address. */
 export type Picture = number | string;
@@ -20,6 +21,12 @@ export interface Book {
   readonly pictures: readonly Picture[];
   /** What moves by itself in its painted pages, if anything does. */
   readonly moving?: MovingPages;
+  /**
+   * How the child's character shows around the pages: as painted in the builder
+   * in a story the child made, or drawn the book's way in a book that stars
+   * them. A book in any other style leaves the character out.
+   */
+  readonly hero?: 'painted' | StarringViews | undefined;
 }
 
 /** A round clock face painted in a (square) picture, as fractions of its side. */
@@ -88,6 +95,9 @@ export async function loadBook(id: string, language: Language = 'en'): Promise<B
         () => undefined,
       ),
   ]);
+  // A book that stars the child keeps the pages made for them over any painted since.
+  const starring = starringPages(id);
+  if (starring) return { story, pictures: starring, hero: starringViews(id) };
   const painted = paintedPages.get(id);
   if (painted) return { story, pictures: painted, moving };
   const cover = drawnCover(id);

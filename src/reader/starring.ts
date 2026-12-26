@@ -69,7 +69,7 @@ const starring: Readonly<Record<string, readonly (readonly [number, Scene])[]>> 
 };
 
 /** The child's scene, keyed by the empty picture it goes over. */
-export const scenes: ReadonlyMap<number, Scene> = new Map(Object.values(starring).flat());
+export const scenes: ReadonlyMap<number | string, Scene> = new Map(Object.values(starring).flat());
 
 /** A book's pages with a place for the child's character, if it has them. */
 export function starringPages(id: string): readonly number[] | undefined {

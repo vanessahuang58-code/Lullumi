@@ -6,7 +6,10 @@ import { StyleSheet, View } from 'react-native';
 
 import { AccountBar } from '@/account/AccountBar';
 import { SignUpButton } from '@/account/SignUpButton';
+import { getAvatarLook } from '@/avatar/look';
+import { MyHero } from '@/avatar/MyHero';
 import { welcome } from '@/info/content';
+import { getReaderSettings } from '@/reader/settings';
 import { getSafetyLog, needsGrownUp } from '@/safety/safetyNotes';
 import { Bookshelf } from '@/stories/Bookshelf';
 import { moodList, moods, stories } from '@/stories/catalog';
@@ -37,6 +40,7 @@ export function Home() {
     <BandPage>
       <Band ground="sky" vines>
         <AccountBar />
+        <Greeting />
         <View style={styles.hero}>
           <View style={[styles.half, styles.pitch]}>
             <Text role="heading" style={glow}>
@@ -146,6 +150,31 @@ function TimeOfDay() {
   );
 }
 
+/** The child's own character says hello, once they have made one. */
+function Greeting() {
+  const hydrated = useHydrated();
+  if (!hydrated) return null;
+  return (
+    <Suspense fallback={null}>
+      <Hello />
+    </Suspense>
+  );
+}
+
+function Hello() {
+  const { name } = useSuspense(getReaderSettings);
+  const { made } = useSuspense(getAvatarLook);
+  if (!made) return null;
+  return (
+    <Inline gap="3" align="center" wrap="nowrap">
+      <MyHero show="face" size={84} />
+      <GlowHeading level="2" size="md" style={styles.shrink}>
+        {name ? `Hi, ${name}!` : 'Hi there!'}
+      </GlowHeading>
+    </Inline>
+  );
+}
+
 /**
  * The way into the grown-ups area. A quiet dot asks for a look when the story
  * maker has left notes that need one; saved notes are only read once the page runs.
@@ -181,6 +210,7 @@ function GrownUpsButton({ alert = false }: { readonly alert?: boolean }) {
 }
 
 const styles = StyleSheet.create({
+  shrink: { flexShrink: 1 },
   // Side by side where both fit, one under the other on a phone.
   hero: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 36 },
   half: { flexGrow: 1, flexShrink: 1, flexBasis: 300 },

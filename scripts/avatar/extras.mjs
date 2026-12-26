@@ -1,14 +1,11 @@
 // Draws the character builder's extra pieces that have no painting yet: more
-// accessories, the four newest pets, and the hairstyle sketches. Run
+// accessories and the four newest pets. Hats, crowns and the bag are in worn.mjs. Run
 // `node scripts/avatar/extras.mjs` after changing it; never edit the generated
 // files in assets/avatar/extras by hand.
 //
 // Writes, each a sprite sheet of equal frames stacked top to bottom:
 //   accessories.png  260 × 210 frames, in the order of `accessories` below
 //   pets.png         280 × 300 frames, in the order of `pets` below
-//   hair-face.png    128 × 104 frames: a face for each hairstyle sketch
-//   hair-shape.png   128 × 104 frames: that sketch's hair in white, tinted in the app
-//   hair-line.png    128 × 104 frames: that hair's ink outline, laid on top
 import { Resvg } from '@resvg/resvg-js';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -46,53 +43,14 @@ function star(x, y, r, fill = 'url(#gold)', sw = 4, inner = 0.48) {
   return `<polygon points="${pts.join(' ')}" fill="${fill}" stroke-width="${sw}" ${line}/>`;
 }
 
-const gem = (x, y, r, fill) =>
-  `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke-width="3.5" ${line}/>
-   <circle cx="${x - r * 0.35}" cy="${y - r * 0.35}" r="${r * 0.3}" fill="#fff" opacity=".8"/>`;
-
 const shine = (d) =>
   `<path d="${d}" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".65"/>`;
 
 const heart = (cx, cy, r, fill, sw = 5) =>
   `<path d="M${cx} ${cy + r * 0.9} C${cx - r * 1.5} ${cy - r * 0.1} ${cx - r * 0.9} ${cy - r * 1.25} ${cx} ${cy - r * 0.45} C${cx + r * 0.9} ${cy - r * 1.25} ${cx + r * 1.5} ${cy - r * 0.1} ${cx} ${cy + r * 0.9} Z" fill="${fill}" stroke-width="${sw}" ${line}/>`;
 
-function flower(cx, cy, r, petal, middle = gold) {
-  let s = '';
-  for (let i = 0; i < 5; i++) {
-    const a = (i * 2 * Math.PI) / 5 - Math.PI / 2;
-    s += `<circle cx="${(cx + Math.cos(a) * r * 0.62).toFixed(1)}" cy="${(cy + Math.sin(a) * r * 0.62).toFixed(1)}" r="${(r * 0.48).toFixed(1)}" fill="${petal}" stroke-width="3.5" ${line}/>`;
-  }
-  return (
-    s + `<circle cx="${cx}" cy="${cy}" r="${r * 0.32}" fill="${middle}" stroke-width="3" ${line}/>`
-  );
-}
-
-const leaf = (x, y, a) =>
-  `<path transform="rotate(${a} ${x} ${y})" d="M${x} ${y} q 16 -14 30 0 q -14 14 -30 0 Z" fill="#7FB77E" stroke-width="3" ${line}/>`;
-
 /** Each new accessory, drawn centred in a 260 × 210 frame. */
 const accessories = {
-  crown: `
-    <path d="M40 160 L30 70 L82 112 L130 40 L178 112 L230 70 L220 160 Z" fill="url(#gold)" stroke-width="7" ${line}/>
-    <path d="M40 160 Q130 180 220 160 L222 186 Q130 206 38 186 Z" fill="url(#gold)" stroke-width="7" ${line}/>
-    <circle cx="30" cy="62" r="12" fill="url(#gold)" stroke-width="5" ${line}/>
-    <circle cx="130" cy="32" r="13" fill="url(#gold)" stroke-width="5" ${line}/>
-    <circle cx="230" cy="62" r="12" fill="url(#gold)" stroke-width="5" ${line}/>
-    ${gem(130, 122, 18, 'url(#pink)')}${gem(78, 140, 12, '#7FC8E8')}${gem(182, 140, 12, '#7FC8E8')}
-    ${gem(90, 183, 7, '#B48CF0')}${gem(130, 187, 8, '#E0679A')}${gem(170, 183, 7, '#B48CF0')}
-    ${shine('M58 150 L52 100')}`,
-  tiara: `
-    <path d="M22 178 Q130 120 238 178" fill="none" stroke="${ink}" stroke-width="20" stroke-linecap="round"/>
-    <path d="M22 178 Q130 120 238 178" fill="none" stroke="url(#silver)" stroke-width="11" stroke-linecap="round"/>
-    <path d="M64 150 L82 108 L100 140 L130 62 L160 140 L178 108 L196 150" fill="url(#silver)" stroke-width="6" ${line}/>
-    ${gem(130, 116, 16, '#B48CF0')}${gem(82, 128, 8, 'url(#pink)')}${gem(178, 128, 8, 'url(#pink)')}
-    ${star(130, 62, 14, 'url(#gold)', 4)}`,
-  'flower-crown': `
-    <path d="M18 168 Q130 112 242 168" fill="none" stroke="${ink}" stroke-width="14" stroke-linecap="round"/>
-    <path d="M18 168 Q130 112 242 168" fill="none" stroke="#7FB77E" stroke-width="7" stroke-linecap="round"/>
-    ${leaf(40, 150, -40)}${leaf(196, 132, 20)}${leaf(92, 128, -70)}${leaf(150, 120, -110)}
-    ${flower(36, 162, 26, '#FFC2DA')}${flower(84, 138, 30, '#FFF1C4')}${flower(130, 128, 34, '#C9B6FF')}
-    ${flower(176, 138, 30, '#FFC2DA')}${flower(224, 162, 26, '#FFF1C4')}`,
   'star-earring': `
     <circle cx="130" cy="40" r="14" fill="url(#gold)" stroke-width="6" ${line}/>
     <path d="M130 54 L130 92" stroke="${ink}" stroke-width="9" stroke-linecap="round"/>
@@ -112,21 +70,6 @@ const accessories = {
     <path d="M130 110 C164 120 208 150 190 185 C172 200 140 160 130 110 Z" fill="url(#pink)" stroke-width="7" ${line}/>
     <ellipse cx="130" cy="112" rx="11" ry="40" fill="${ink}"/>
     ${star(70, 78, 13, 'url(#gold)', 3)}${star(190, 78, 13, 'url(#gold)', 3)}`,
-  'bunny-ears': `
-    <path d="M24 196 Q130 140 236 196" fill="none" stroke="${ink}" stroke-width="22" stroke-linecap="round"/>
-    <path d="M24 196 Q130 140 236 196" fill="none" stroke="url(#pink)" stroke-width="12" stroke-linecap="round"/>
-    <path d="M78 170 C40 90 56 6 88 8 C118 10 118 90 104 164 Z" fill="#FFF8F0" stroke-width="7" ${line}/>
-    <path d="M86 150 C66 96 74 36 88 30 C102 34 102 96 96 150 Z" fill="url(#pink)"/>
-    <path d="M156 164 C142 90 142 10 172 8 C204 6 220 90 182 170 Z" fill="#FFF8F0" stroke-width="7" ${line}/>
-    <path d="M164 150 C158 96 158 34 172 30 C186 36 194 96 174 150 Z" fill="url(#pink)"/>`,
-  'cat-ears': `
-    <path d="M24 196 Q130 140 236 196" fill="none" stroke="${ink}" stroke-width="22" stroke-linecap="round"/>
-    <path d="M24 196 Q130 140 236 196" fill="none" stroke="url(#lilac)" stroke-width="12" stroke-linecap="round"/>
-    <path d="M44 178 L60 52 L128 150 Z" fill="url(#lilac)" stroke-width="7" ${line}/>
-    <path d="M62 160 L68 88 L106 146 Z" fill="url(#pink)"/>
-    <path d="M216 178 L200 52 L132 150 Z" fill="url(#lilac)" stroke-width="7" ${line}/>
-    <path d="M198 160 L192 88 L154 146 Z" fill="url(#pink)"/>
-    ${star(130, 158, 15, 'url(#gold)', 4)}`,
   'heart-glasses': `
     <path d="M118 96 Q130 84 142 96" fill="none" stroke="${ink}" stroke-width="9" stroke-linecap="round"/>
     ${heart(66, 104, 56, 'url(#lens)', 9)}${heart(194, 104, 56, 'url(#lens)', 9)}
@@ -216,52 +159,6 @@ const pets = {
     <path d="M128 178 q12 9 24 0" fill="none" stroke="${ink}" stroke-width="5" stroke-linecap="round"/>`,
 };
 
-// The hairstyle sketches from the builder canvas (60 × 50 drawing space, shown in a 128 × 104 frame).
-const hairSketches = [
-  [
-    'M15 28 C14 14 22 8 32 8 C40 4 48 8 46 16 C47 22 45 26 45 28 C40 22 30 20 22 22 C19 23 17 26 15 28 Z',
-    'M30 9 C34 12 38 13 43 12',
-  ],
-  [
-    'M15.5 27 C15 15 22 11 30 11 C38 11 45 15 44.5 27 C42 21 38 18 30 18 C22 18 18 21 15.5 27 Z',
-    'M22 14 C25 13 28 13 31 14',
-  ],
-  [
-    'M15 30 C13 16 21 9 30 9 C40 9 47 16 45 30 L42 24 L39 29 L36 23 L32 28 L29 22 L25 28 L22 23 L19 29 Z',
-    'M24 12 L27 16 M33 11 L35 15',
-  ],
-  [
-    'M15 28 L14 18 L19 20 L19 9 L25 15 L28 5 L32 14 L37 6 L39 16 L45 11 L44 20 L47 21 L45 28 C40 21 21 21 15 28 Z',
-    'M28 12 L29 18 M37 12 L36 18',
-  ],
-  [
-    'M15 29 C10 26 12 19 16 18 C15 12 21 9 25 11 C27 6 34 6 36 10 C41 8 46 12 44 17 C49 19 48 26 45 29 C40 22 21 22 15 29 Z',
-    'M20 17 C22 15 24 17 22 19 M29 12 C31 10 33 12 31 14 M38 15 C40 13 42 15 40 17',
-  ],
-  [
-    'M15 28 C14 15 22 10 31 10 C40 10 46 15 45 28 C44 22 41 19 38 18 C33 16 26 17 22 20 C19 22 17 25 15 28 Z',
-    'M24 11 C25 15 27 17 28 18',
-  ],
-  [
-    'M15.5 26 C16 15 22 12 30 12 C38 12 44 15 44.5 26 C40 20 20 20 15.5 26 Z',
-    'M22 16 L22.5 16 M28 14 L28.5 14 M34 15 L34.5 15 M39 18 L39.5 18',
-  ],
-  [
-    'M15 28 C14 15 22 10 30 10 C38 10 46 15 45 28 L45 23 C38 21 22 21 15 23 Z',
-    'M20 22 L20 18 M26 21.5 L26 17 M32 21.5 L32 17 M38 22 L38 18',
-  ],
-  [
-    'M15 26 C15 14 22 9 31 9 C41 9 47 14 46 22 C42 20 37 21 33 25 C28 29 22 29 18 26 C17 27 16 27 15 26 Z',
-    'M24 13 C30 12 38 14 43 18',
-  ],
-];
-
-const sketchFace = `
-  <path d="M13 29 C11 27 11 33 14 33 M47 29 C49 27 49 33 46 33" fill="#F2B98E" stroke="${ink}" stroke-width="1.6"/>
-  <path d="M15 30 C15 19 22 14 30 14 C38 14 45 19 45 30 C45 39 38 45 30 45 C22 45 15 39 15 30 Z" fill="#F2B98E" stroke="${ink}" stroke-width="1.8"/>
-  <path d="M24.5 31 L24.5 32.5 M35.5 31 L35.5 32.5" fill="none" stroke="${ink}" stroke-width="2.4" stroke-linecap="round"/>
-  <path d="M27 38 C29 39.5 31 39.5 33 38" fill="none" stroke="${ink}" stroke-width="1.4" stroke-linecap="round"/>`;
-
 /** Renders SVG frames of one size into one PNG, stacked top to bottom. */
 function sheet(file, w, h, frames, viewBox = `0 0 ${w} ${h}`, scale = 1) {
   const body = frames
@@ -275,31 +172,13 @@ function sheet(file, w, h, frames, viewBox = `0 0 ${w} ${h}`, scale = 1) {
   writeFileSync(join(out, file), png);
 }
 
-sheet('accessories.png', 260, 210, Object.values(accessories));
+// The kids are inked darker than the pets.
+sheet(
+  'accessories.png',
+  260,
+  210,
+  Object.values(accessories).map((a) => a.replaceAll(ink, '#1E1420')),
+);
 sheet('pets.png', 280, 300, Object.values(pets));
-sheet(
-  'hair-face.png',
-  128,
-  104,
-  hairSketches.map(() => sketchFace),
-  '9 3 42 44',
-);
-sheet(
-  'hair-shape.png',
-  128,
-  104,
-  hairSketches.map(([d, detail]) => `<path d="${d}" fill="#fff"/>`),
-  '9 3 42 44',
-);
-sheet(
-  'hair-line.png',
-  128,
-  104,
-  hairSketches.map(
-    ([d, detail]) =>
-      `<path d="${d}" fill="none" stroke="${ink}" stroke-width="1.8" stroke-linejoin="round"/><path d="${detail}" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="1.3" stroke-linecap="round"/>`,
-  ),
-  '9 3 42 44',
-);
 console.log('accessories:', Object.keys(accessories).join(', '));
 console.log('pets:', Object.keys(pets).join(', '));

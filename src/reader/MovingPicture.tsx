@@ -7,9 +7,11 @@ import Animated, { css } from 'react-native-reanimated';
 import { brand } from '@/theme/palette';
 
 import { clockFaces, type ClockFace, type Picture } from './books';
+import { HeroInPicture } from './HeroInPicture';
 import { MovingDetailsLayer } from './moving/MovingDetailsLayer';
 import { PictureCrop } from './moving/PictureCrop';
 import type { MovingDetails } from './moving/types';
+import { scenes } from './starring';
 
 /**
  * Slow drift: the picture creeps closer and sideways and back with a soft
@@ -111,6 +113,7 @@ export function MovingPicture({
   const still = reduced || !shown;
   const pace = night ? 1.5 : 1;
   const clock = clockFaces.get(picture);
+  const scene = scenes.get(picture);
   const [bursts, setBursts] = useState<readonly Burst[]>([]);
   const nextBurst = useRef(0);
   const timers = useRef(new Set<ReturnType<typeof setTimeout>>());
@@ -158,6 +161,7 @@ export function MovingPicture({
         {details === undefined || still ? null : (
           <MovingDetailsLayer details={details} pace={pace} />
         )}
+        {scene === undefined ? null : <HeroInPicture scene={scene} />}
       </Animated.View>
       {still
         ? null

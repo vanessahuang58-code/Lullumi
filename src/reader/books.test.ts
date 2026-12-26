@@ -1,10 +1,14 @@
 import { describe, expect, it, jest } from '@jest/globals';
 
+import { startingLook } from '@/avatar/look';
+import { kidLayers, kids } from '@/avatar/options';
 import { coverArt } from '@/stories/coverArt';
 import { starterStories } from '@/stories/starter';
 
 import { BookLoadError, clockFaces, loadBook, type Picture } from './books';
 import { paintedPages } from './paintedPages';
+import { pageSide, scenes, starringPages } from './starring';
+import { stickerParts } from './stickers';
 
 jest.mock('@/stories/library');
 jest.mock('./moving');
@@ -25,7 +29,7 @@ describe('clockFaces', () => {
 });
 
 describe('loadBook', () => {
-  it.each([...paintedPages])(
+  it.each([...paintedPages].filter(([id]) => !starringPages(id)))(
     'opens %s with a painted picture for every page',
     async (id, pages) => {
       const book = await loadBook(id);
@@ -38,6 +42,26 @@ describe('loadBook', () => {
     const book = await loadBook('night-bakery');
     expect(book?.pictures).toHaveLength(book?.story.scenes.length ?? -1);
     expect(new Set(book?.pictures)).toEqual(new Set([coverArt['night-bakery']]));
+  });
+
+  it('gives a starring book its pages, with a place for the hero on each one', async () => {
+    const book = await loadBook('sock-monster-who-wanted-a-pair');
+    expect(book?.pictures).toHaveLength(book?.story.scenes.length ?? -1);
+    for (const picture of book?.pictures ?? []) {
+      const [x, y, w, h] = scenes.get(picture)!.box as [number, number, number, number];
+      expect(Math.min(x, y)).toBeGreaterThanOrEqual(0);
+      expect(Math.max(x + w, y + h)).toBeLessThanOrEqual(pageSide);
+    }
+    expect(scenes.has(book!.hero !== 'painted' && book!.hero ? book!.hero.face[0] : 0)).toBe(true);
+  });
+
+  it('draws every hairstyle of the builder in the starring style', () => {
+    for (const kid of kids) {
+      kidLayers[kid].hair.forEach((name, hairStyle) => {
+        const { hair } = stickerParts({ ...startingLook(kid), hairStyle });
+        expect([name, hair]).toEqual([name, name === 'Bald' ? null : expect.anything()]);
+      });
+    }
   });
 
   it('says which book could not download, and why', async () => {
