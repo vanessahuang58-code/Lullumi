@@ -6,6 +6,7 @@
 //                                          429 { reason: 'daily-limit' }
 //                                          422 { reason: 'check-failed' }
 //                                          400 / 403 for a bad or foreign ask
+//   Add lane: 'library' to paint from the library's share of the day.
 //
 // It never costs money: Workers AI gives 10,000 free units a day, a picture with its check
 // uses about 110 (painting 104, check 4), and this stops at `dailyPictures` paintings a day
@@ -22,8 +23,10 @@ export const painter = '@cf/black-forest-labs/flux-2-klein-4b';
 export const checker = '@cf/google/gemma-4-26b-a4b-it';
 /** Paintings a day, tries included. 80 x about 110 units stays under the free 10,000. */
 export const dailyPictures = 80;
-/** Paintings a day for one visitor, so one family can't use up everyone's. */
-export const visitorPictures = 20;
+/** Of those, the library's share (`lane: 'library'`) until the launch; stories get the rest. */
+export const libraryPictures = 60;
+/** Story paintings a day for one visitor, so one family can't use up everyone's. */
+export const visitorPictures = 10;
 /** A picture that fails its check gets one more try. */
 const tries = 2;
 const maxScene = 700;
@@ -154,8 +157,9 @@ const painterWorker = {
     } catch {
       return answer({ reason: 'bad-ask' }, 400, allowed);
     }
-    const { scene, style } = ask ?? {};
+    const { scene, style, lane } = ask ?? {};
     if (
+      (lane !== undefined && lane !== 'library') ||
       typeof scene !== 'string' ||
       typeof style !== 'string' ||
       !scene.trim() ||
@@ -177,16 +181,19 @@ const painterWorker = {
 
     const day = new Date().toISOString().slice(0, 10);
     const visitor = await keyOf(`${day} ${request.headers.get('CF-Connecting-IP') ?? ''}`);
+    // The library's and the stories' counts are kept apart, so neither can use up the other's.
+    const counts =
+      lane === 'library'
+        ? [[`painter/days/${day}-library.json`, libraryPictures]]
+        : [
+            [`painter/visitors/${day}/${visitor}.json`, visitorPictures],
+            [`painter/days/${day}.json`, dailyPictures - libraryPictures],
+          ];
     for (let attempt = 0; attempt < tries; attempt++) {
-      if (
-        !(await takeOne(
-          env.PICTURES,
-          `painter/visitors/${day}/${visitor}.json`,
-          visitorPictures,
-        )) ||
-        !(await takeOne(env.PICTURES, `painter/days/${day}.json`, dailyPictures))
-      ) {
-        return answer({ reason: 'daily-limit' }, 429, allowed);
+      for (const [name, limit] of counts) {
+        if (!(await takeOne(env.PICTURES, name, limit))) {
+          return answer({ reason: 'daily-limit' }, 429, allowed);
+        }
       }
       let jpeg;
       try {

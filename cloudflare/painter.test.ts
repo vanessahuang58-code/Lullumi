@@ -3,6 +3,7 @@ import { expect, it } from '@jest/globals';
 
 import painterWorker, {
   dailyPictures,
+  libraryPictures,
   painter,
   promptOf,
   takeOne,
@@ -118,13 +119,27 @@ it("stops at the day's limit so it can never cost money", async () => {
   const pictures = bucket();
   const day = new Date().toISOString().slice(0, 10);
   pictures.files.set(`painter/days/${day}.json`, {
-    body: JSON.stringify({ used: dailyPictures }),
+    body: JSON.stringify({ used: dailyPictures - libraryPictures }),
     etag: 'x',
   });
   const env = { AI: ai([]), PICTURES: pictures };
   const response = await painterWorker.fetch(ask(page), env);
   expect([response.status, await response.json()]).toEqual([429, { reason: 'daily-limit' }]);
   expect(env.AI.asked).toEqual([]);
+});
+
+it("keeps the library's paintings apart from the stories'", async () => {
+  const pictures = bucket();
+  const day = new Date().toISOString().slice(0, 10);
+  pictures.files.set(`painter/days/${day}-library.json`, {
+    body: JSON.stringify({ used: libraryPictures }),
+    etag: 'x',
+  });
+  const env = { AI: ai([]), PICTURES: pictures };
+  const library = await painterWorker.fetch(ask({ ...page, lane: 'library' }), env);
+  expect(library.status).toBe(429);
+  expect((await painterWorker.fetch(ask(page), env)).status).toBe(200);
+  expect((await painterWorker.fetch(ask({ ...page, lane: 'other' }), env)).status).toBe(400);
 });
 
 it('counts every painting of the day', async () => {
