@@ -7,7 +7,9 @@ import { BookLoadError, clockFaces, loadBook, type Picture } from './books';
 import { paintedPages } from './paintedPages';
 
 jest.mock('@/stories/library');
+jest.mock('./moving');
 const { mockLoad } = jest.requireMock<{ mockLoad: { fails: number } }>('@/stories/library');
+const { mockMoving } = jest.requireMock<{ mockMoving: { fails: number } }>('./moving');
 
 describe('clockFaces', () => {
   it('marks only pictures a book shows, with the face inside the picture', () => {
@@ -43,6 +45,13 @@ describe('loadBook', () => {
     const failed = loadBook('night-bakery');
     await expect(failed).rejects.toBeInstanceOf(BookLoadError);
     await expect(failed).rejects.toMatchObject({ book: 'night-bakery', cause: expect.any(Error) });
+  });
+
+  it('opens a book with still pictures when only its movement could not download', async () => {
+    mockMoving.fails = 1;
+    const book = await loadBook('whale-with-the-hiccups');
+    expect(book?.pictures).toBe(paintedPages.get('whale-with-the-hiccups'));
+    expect(book?.moving).toBeUndefined();
   });
 
   it('finds no book for an id that is not on the shelf', async () => {

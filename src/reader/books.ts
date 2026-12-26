@@ -4,6 +4,8 @@ import { coverArt } from '@/stories/coverArt';
 import { library } from '@/stories/library';
 import type { StarterStory } from '@/stories/starter/types';
 
+import { movingBooks } from './moving';
+import type { MovingPages } from './moving/types';
 import { paintedPages } from './paintedPages';
 
 /** A picture to show: a drawing in the app's own files (a number), or a painted page's address. */
@@ -14,6 +16,8 @@ export interface Book {
   readonly story: StarterStory;
   /** One picture per page, in page order; the first is the cover. */
   readonly pictures: readonly Picture[];
+  /** What moves by itself in its painted pages, if anything does. */
+  readonly moving?: MovingPages;
 }
 
 /** A round clock face painted in a (square) picture, as fractions of its side. */
@@ -46,7 +50,7 @@ export function drawnCover(id: string): number {
 
 const libraryById = new Map(library.map((entry) => [entry.id, entry]));
 
-/** A book's words didn't download, most often because the connection dropped. */
+/** A book didn't download, most often because the connection dropped. */
 export class BookLoadError extends Error {
   constructor(
     readonly book: string,
@@ -57,21 +61,31 @@ export class BookLoadError extends Error {
 }
 
 /**
- * Loads a book's words when it is opened, so the shelf downloads none of them.
+ * Loads a book's words, and what moves in its pictures, when it is opened, so the
+ * shelf downloads neither.
  * A story read before its pages are painted shows its drawn cover on every
  * page, which drifts and twinkles like a painting. `null` for an unknown id.
  */
 export async function loadBook(id: string): Promise<Book | null> {
   const entry = libraryById.get(id);
   if (!entry) return null;
-  const story = await entry.load().then(
-    (file) => file.default,
-    (cause: unknown) => {
-      throw new BookLoadError(id, { cause });
-    },
-  );
+  const [story, moving] = await Promise.all([
+    entry.load().then(
+      (file) => file.default,
+      (cause: unknown) => {
+        throw new BookLoadError(id, { cause });
+      },
+    ),
+    // Movement is a treat: a book whose words arrived still opens, with still pictures.
+    movingBooks
+      .get(id)?.()
+      .then(
+        (file) => file.default,
+        () => undefined,
+      ),
+  ]);
   const painted = paintedPages.get(id);
-  if (painted) return { story, pictures: painted };
+  if (painted) return { story, pictures: painted, moving };
   const cover = drawnCover(id);
   return { story, pictures: story.scenes.map(() => cover) };
 }
