@@ -4,6 +4,7 @@ import { loadSaved, save } from '@/storage/device';
 
 import {
   accessories,
+  accessoriesFor,
   clothColors,
   clothPatterns,
   companions,
@@ -168,7 +169,7 @@ export class AvatarLook extends Entity implements LookValues {
         ? (value as number)
         : fallback;
     const worn = Array.isArray(input.accessories)
-      ? input.accessories.filter((a) => pick(a, accessories.length, -1) >= 0)
+      ? input.accessories.filter((a) => accessoriesFor(kid).includes(a))
       : start.accessories;
     const outfit = pick(input.outfit, kidLayers[kid].outfits.length, 0);
     const companion = pick(input.companion, companions.length, 0);

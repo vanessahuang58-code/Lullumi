@@ -16,13 +16,16 @@ import { fitted } from './art';
 import {
   type Accessory,
   accessories,
+  accessoriesFor,
   clothPatterns,
   companions,
   kidLayers,
   kids,
   markingsFor,
+  shoesFor,
   thingsFor,
 } from './options';
+import { pieces } from './pieces';
 
 const named = (name: string) => accessories.findIndex((a) => a.name === name);
 const outfitOf = (kid: 'girl' | 'boy', name: string) =>
@@ -248,7 +251,39 @@ describe('saved looks', () => {
   });
 });
 
+describe('accessories made for one kid', () => {
+  it('stay off the other, and keep their place free', () => {
+    const purse = named('Little purse');
+    const worn = (kid: 'girl' | 'boy') =>
+      AvatarLook.process({ kid, accessories: [purse, named('Backpack')] }).accessories;
+    expect(worn('girl')).toEqual([purse]);
+    expect(worn('boy')).toEqual([named('Backpack')]);
+  });
+
+  it('have a picture for every kid who can wear them', () => {
+    for (const kid of kids)
+      for (const a of accessoriesFor(kid)) {
+        const { sheet, frame, back }: Accessory = accessories[a]!;
+        if (sheet !== 'piece') continue;
+        for (const name of back ? [frame, back] : [frame])
+          expect(pieces[String(name)]?.[kid]).toBeDefined();
+      }
+  });
+
+  it('name real outfits as going over them', () => {
+    for (const piece of Object.values(pieces))
+      for (const kid of kids)
+        for (const name of piece[kid]?.under ?? [])
+          expect(outfitOf(kid, name)).toBeGreaterThanOrEqual(0);
+  });
+});
+
 describe('shoes', () => {
+  it("offer the boy's first pair only with the trousers it was painted under", () => {
+    expect(shoesFor('boy', outfitOf('boy', 'Zip hoodie'))).toContain(0);
+    expect(shoesFor('boy', outfitOf('boy', 'Gym set'))).not.toContain(0);
+  });
+
   it('come with each outfit, and stay when another pair was picked', () => {
     const { shoeStyles } = kidLayers.girl;
     const own = (outfit: string) =>

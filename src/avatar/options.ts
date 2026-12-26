@@ -331,6 +331,12 @@ export type AccessoryName = (typeof accessories)[number]['name'];
 
 /** Magic that runs through the hair, whatever its style and colour. */
 export type HairMagic = 'fire' | 'electric';
+/** The accessories a kid can wear, as places in the whole list. */
+export function accessoriesFor(kid: Kid): readonly number[] {
+  const all: readonly Accessory[] = accessories;
+  return all.flatMap(({ only }, a) => (only && only !== kid ? [] : [a]));
+}
+
 export function hairMagic(worn: readonly number[]): HairMagic | undefined {
   const magic = worn.map((a) => accessories[a]).find((a) => a?.sheet === 'hair');
   return magic?.frame as HairMagic | undefined;

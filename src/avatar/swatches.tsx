@@ -27,6 +27,7 @@ import {
 import { Crop } from './Crop';
 import {
   type Accessory,
+  type Kid,
   patternInk,
   patternTile,
   petBodyThings,
@@ -120,18 +121,20 @@ export function patternOption(label: string, color: string): Option {
 }
 
 /** An accessory on its own, fitted into the cell with a little room around it. Hair magic is shown on the kid. */
-export function accessoryOption(accessory: Accessory): Option {
+export function accessoryOption(accessory: Accessory, kid: Kid): Option {
   return {
     label: accessory.name,
-    render: (size) => <AccessoryPicture accessory={accessory} size={size} />,
+    render: (size) => <AccessoryPicture accessory={accessory} kid={kid} size={size} />,
   };
 }
 
 function AccessoryPicture({
   accessory: { sheet, frame, back },
+  kid,
   size: { w, h },
 }: {
   readonly accessory: Accessory;
+  readonly kid: Kid;
   readonly size: Size;
 }) {
   if (sheet === 'worn' || sheet === 'held') {
@@ -162,7 +165,9 @@ function AccessoryPicture({
     );
   }
   if (sheet === 'piece') {
-    const { source, box } = Object.values(pieces[String(frame)]!)[0]!;
+    const piece = pieces[String(frame)]?.[kid];
+    if (!piece) return null;
+    const { source, box } = piece;
     const s = Math.min((w * 0.82) / box[2], (h * 0.8) / box[3]);
     return (
       <View style={styles.middle}>

@@ -23,6 +23,7 @@ import {
 import {
   type Accessory,
   accessories,
+  accessoriesFor,
   clothColors,
   companionLabel,
   companions,
@@ -708,8 +709,7 @@ function KidChoices({
     }
     case 'Magic': {
       const all: readonly Accessory[] = accessories;
-      /** The accessories this kid can wear, as indexes into the whole list. */
-      const own = all.flatMap(({ only }, a) => (only && only !== kid ? [] : [a]));
+      const own = accessoriesFor(kid);
       return (
         <Choices
           strip={false}
@@ -722,7 +722,7 @@ function KidChoices({
             // Worn on the back, so only the kid shows what it is.
             if (sheet === 'piece' && back)
               return kidOption(name, wearing, 'all', closeUp.back[kid]);
-            return accessoryOption(accessory);
+            return accessoryOption(accessory, kid);
           })}
           picked={-1}
           isOn={(i) => look.accessories.includes(own[i]!)}
@@ -1189,22 +1189,5 @@ const styles = StyleSheet.create({
   tabTextOn: { color: storybook.buttonText },
   gridBox: { paddingVertical: 10, minHeight: 170, justifyContent: 'center' },
   styleTab: { gap: 8 },
-  swatchBar: { flexDirection: 'row', gap: 8, paddingHorizontal: 8, alignItems: 'stretch' },
-  swatchBox: {
-    flex: 1,
-    borderRadius: 14,
-    borderWidth: 2,
-    borderColor: storybook.cellEdge,
-    backgroundColor: storybook.cell,
-  },
-  pawBox: {
-    width: 76,
-    borderRadius: 14,
-    borderWidth: 2,
-    borderColor: storybook.cellEdge,
-    backgroundColor: storybook.cell,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
   note: { color: storybook.accent, textAlign: 'center', paddingVertical: 12 },
 });
