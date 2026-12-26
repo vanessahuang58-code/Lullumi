@@ -1,5 +1,6 @@
 import { describe, expect, it, jest } from '@jest/globals';
 
+import { choiceArt } from '@/stories/choiceArt';
 import { coverArt } from '@/stories/coverArt';
 import { starterStories } from '@/stories/starter';
 
@@ -7,6 +8,7 @@ import { BookLoadError, clockFaces, loadBook, type Picture } from './books';
 import { paintedPages } from './paintedPages';
 
 jest.mock('@/stories/library');
+jest.mock('@/stories/choiceArt');
 const { mockLoad } = jest.requireMock<{ mockLoad: { fails: number } }>('@/stories/library');
 
 describe('clockFaces', () => {
@@ -36,6 +38,21 @@ describe('loadBook', () => {
     const book = await loadBook('night-bakery');
     expect(book?.pictures).toHaveLength(book?.story.scenes.length ?? -1);
     expect(new Set(book?.pictures)).toEqual(new Set([coverArt['night-bakery']]));
+  });
+
+  it('loads each answer picture with its book', async () => {
+    const book = await loadBook('whale-with-the-hiccups');
+    expect(book?.answers).toHaveLength(book?.story.choices?.length ?? -1);
+  });
+
+  it('still opens a book whose answer pictures could not download', async () => {
+    const answers = jest
+      .spyOn(choiceArt, 'whale-with-the-hiccups')
+      .mockRejectedValueOnce(new Error('offline'));
+    const book = await loadBook('whale-with-the-hiccups');
+    expect(answers).toHaveBeenCalled();
+    expect(book?.story.id).toBe('whale-with-the-hiccups');
+    expect(book?.answers).toBeUndefined();
   });
 
   it('says which book could not download, and why', async () => {

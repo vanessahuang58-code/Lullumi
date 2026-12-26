@@ -6058,6 +6058,15 @@ __metadata:
   languageName: node
   linkType: hard
 
+"expo-speech@npm:~58.0.4":
+  version: 58.0.4
+  resolution: "expo-speech@npm:58.0.4"
+  peerDependencies:
+    expo: "*"
+  checksum: 10c0/99680f9b54c92c14e68909c8f224c03ba20cd627ec9ae8825f02fe92c65e8993eccd97adb357d7e58a05d9b46eb9d6cc2015f0d4cfac1cc90cdbaad3109bc1bf
+  languageName: node
+  linkType: hard
+
 "expo-splash-screen@npm:~58.0.15":
   version: 58.0.15
   resolution: "expo-splash-screen@npm:58.0.15"
@@ -8400,6 +8409,7 @@ __metadata:
     expo-image: "npm:~58.0.19"
     expo-linking: "npm:~58.0.17"
     expo-router: "npm:~58.0.34"
+    expo-speech: "npm:~58.0.4"
     expo-splash-screen: "npm:~58.0.15"
     expo-status-bar: "npm:~58.0.5"
     expo-system-ui: "npm:~58.0.7"

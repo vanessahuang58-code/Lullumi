@@ -61,7 +61,7 @@ function subject(p, rand, s, look) {
 }
 
 /**
- * A spec: { sky, ground, wall?, moon?, sun?, subjects: [{ kind, x, y, s, r, ...look }], props: [...], tint? }.
+ * A spec: { sky, ground, wall?, moon?, sun?, subjects: [{ kind, x, y, s, r, ...look }], props: [name | { kind, ...options }], tint? }.
  * In a subject, x and y place its center on the 600x800 cover, s scales it (1 = normal size), r turns it
  * in degrees, float drops its ground shadow, and shadowY moves that shadow (pixels below center at s 1).
  * Subjects are drawn in order; give the main one first with the biggest scale.

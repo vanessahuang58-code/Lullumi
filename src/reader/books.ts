@@ -1,6 +1,7 @@
 import { Endpoint } from '@data-client/endpoint';
 
 import type { Language } from '@/language/language';
+import { choiceArt } from '@/stories/choiceArt';
 import { coverArt } from '@/stories/coverArt';
 import { library } from '@/stories/library';
 import type { StarterStory } from '@/stories/starter/types';
@@ -16,6 +17,10 @@ export interface Book {
   readonly story: StarterStory;
   /** One picture per page, in page order; the first is the cover. */
   readonly pictures: readonly Picture[];
+  /** A picture of each answer at its choice moments, one list per moment; none for a made story. */
+  readonly answers?: readonly (readonly Picture[])[] | undefined;
+  /** The language its words are in; English when the book isn't translated. */
+  readonly language?: Language | undefined;
 }
 
 /** A round clock face painted in a (square) picture, as fractions of its side. */
@@ -69,17 +74,23 @@ export async function loadBook(id: string, language: Language = 'en'): Promise<B
   const entry = libraryById.get(id);
   if (!entry) return null;
   const translation = translationOf(id, language);
-  const [english, words] = await Promise.all([
+  const [english, words, answers] = await Promise.all([
     entry.load(),
     translation?.().then((file) => file.default),
+    // The answer pictures are extra: without them the cards show each answer's emoji.
+    choiceArt[id]?.().then(
+      (file) => file.default,
+      () => undefined,
+    ),
   ]).catch((cause: unknown) => {
     throw new BookLoadError(id, language, { cause });
   });
   const story = words ? inLanguage(english.default, words) : english.default;
+  const read = { story, answers, language: words ? language : 'en' } as const;
   const painted = paintedPages.get(id);
-  if (painted) return { story, pictures: painted };
+  if (painted) return { ...read, pictures: painted };
   const cover = drawnCover(id);
-  return { story, pictures: story.scenes.map(() => cover) };
+  return { ...read, pictures: story.scenes.map(() => cover) };
 }
 
 /** One book, ready to read in a language; a book's words never change while the app runs. */
