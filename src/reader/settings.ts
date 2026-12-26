@@ -13,6 +13,9 @@ import { schoolGrades, wordStretches, type SchoolGrade, type WordStretch } from 
 
 const defaultGrade: SchoolGrade = 'K';
 
+/** The longest name a child can type. */
+export const nameMaxLength = 24;
+
 /** Who the hero is and how the words read: set once, used by every book. */
 export class ReaderSettings extends Entity {
   readonly id = 'reader';

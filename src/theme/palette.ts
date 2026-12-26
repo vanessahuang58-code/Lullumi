@@ -68,3 +68,32 @@ export const schemeSurfaces = {
     borderSubtle: '#322d68',
   },
 } as const;
+
+/**
+ * The character builder's painted storybook: a night sky behind parchment
+ * cards. It is the same in light and dark, matched to the painting.
+ */
+export const storybook = {
+  /** The sky of the builder's painted stage. */
+  sky: '#212A5A',
+  paper: '#F4E2C2',
+  edge: 'rgba(140, 96, 48, 0.45)',
+  rule: 'rgba(150, 110, 60, 0.28)',
+  ink: '#2E2440',
+  accent: '#6E55B8',
+  picked: '#8D6FD1',
+  pickedWash: 'rgba(170, 140, 235, 0.28)',
+  pickedGlow: 'rgba(141, 111, 209, 0.6)',
+  cell: 'rgba(236, 214, 176, 0.7)',
+  cellEdge: 'rgba(150, 110, 60, 0.35)',
+  swatchEdge: 'rgba(80, 55, 30, 0.55)',
+  swatchRing: '#FFF4DC',
+  /** The purple pill buttons. */
+  button: '#7458C8',
+  buttonQuiet: '#5A4B91',
+  buttonEdge: '#E9D7FF',
+  buttonText: '#FFFFFF',
+  /** The pager's small parchment buttons. */
+  tab: '#F3E3C6',
+  tabEdge: '#B89A6A',
+} as const;

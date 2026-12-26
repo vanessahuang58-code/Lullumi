@@ -1,6 +1,9 @@
 /** Every page the export builds. Add each new page here so the layout check covers it. */
 export const pages = [
   '',
+  'welcome',
+  'avatar',
+  'tour',
   'library',
   'crew',
   'friend?id=lumi',
@@ -14,5 +17,7 @@ export const pages = [
   'world',
   'contact',
   'our-story',
+  'signup',
+  'login',
   '+not-found',
 ] as const;

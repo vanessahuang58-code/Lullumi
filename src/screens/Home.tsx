@@ -145,6 +145,15 @@ function TimeOfDay() {
 }
 
 /**
+ * A family that hasn't set Lullumi up yet, or hasn't agreed to the current
+ * privacy promise, starts with the welcome steps.
+ */
+function FirstVisit() {
+  const family = useSuspense(getFamilyProfile);
+  return needsSetup(family) ? <Redirect href="/welcome" /> : null;
+}
+
+/**
  * The way into the grown-ups area. A quiet dot asks for a look when the story
  * maker has left notes that need one; saved notes are only read once the page runs.
  */

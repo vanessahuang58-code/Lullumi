@@ -14,6 +14,7 @@ import { Stack as Screen } from 'expo-router';
 import { Suspense, useEffect, useState } from 'react';
 import { StyleSheet } from 'react-native';
 
+import { accountsReady, getAccount, logOut } from '@/account/session';
 import {
   clearSafetyNotes,
   getSafetyLog,
@@ -24,20 +25,30 @@ import {
   type SafetyNote,
   type SafetyPlace,
 } from '@/safety/safetyNotes';
+import {
+  getReaderSettings,
+  nameMaxLength,
+  saveReaderSettings,
+  type ReaderSettingsValues,
+} from '@/reader/settings';
+import { stretchAvailable } from '@/stories/starter/reading';
 import { dailyLimits, getDailyLimit, setPerDay } from '@/storyMaker/dailyLimit';
+import { ChoiceChips } from '@/ui/ChoiceChips';
 import { Glass } from '@/ui/Glass';
 import { GlowHeading } from '@/ui/GlowHeading';
 import { SkyPage } from '@/ui/Page';
 import { PageTitle } from '@/ui/PageTitle';
 import { useHydrated } from '@/ui/useHydrated';
+import { saveFailedMessage, useSubmit } from '@/ui/useSubmit';
 import { Waiting } from '@/ui/Waiting';
+import { schoolGradeLabels, schoolGrades, wordStretches, wordStretchLabels } from '@/words/grades';
 
 const opening = 'Opening the grown-ups area…';
 /** How long the second tap that clears the notes may wait. */
 const confirmMs = 4000;
 
 /**
- * The grown-ups area: how many new stories a day, and safety notes from the story maker, behind a quick
+ * The grown-ups area: the child's name and grade, how many new stories a day, and safety notes from the story maker, behind a quick
  * question a young child can't answer.
  */
 export function GrownUps() {
@@ -55,6 +66,8 @@ export function GrownUps() {
           ) : open ? (
             <Suspense fallback={<Waiting text={opening} />}>
               <Stack gap="6">
+                <YourAccount />
+                <YourChild />
                 <StoriesPerDay />
                 <SafetyNotes />
               </Stack>
@@ -111,6 +124,128 @@ function GrownUpQuestion({ onPass }: { readonly onPass: () => void }) {
           Not quite. Here is a new one.
         </Text>
       ) : null}
+    </Stack>
+  );
+}
+
+/** The parent's account: who is signed in, and a way out; or ways in. Hidden until accounts open. */
+function YourAccount() {
+  const ctrl = useController();
+  const account = useSuspense(getAccount);
+  const [signOut, busy, failed] = useSubmit(async () => {
+    await ctrl.fetch(logOut);
+  });
+  if (!accountsReady) return null;
+  return (
+    <Card padding="4" radius="lg">
+      <Stack gap="3">
+        <Heading level="2" size="md">
+          Your account
+        </Heading>
+        {account.signedIn ? (
+          <Inline gap="3" align="center" justify="between" wrap="wrap">
+            <Text role="body">Signed in as {account.email}</Text>
+            <Button variant="soft" tone="neutral" size="sm" disabled={busy} onPress={signOut}>
+              Log out
+            </Button>
+          </Inline>
+        ) : (
+          <Inline gap="3" align="center" wrap="wrap">
+            <Link href={{ pathname: '/signup', params: { next: '/grown-ups' } }} asChild>
+              <Button tone="accent" size="sm">
+                Create a free account
+              </Button>
+            </Link>
+            <Link href={{ pathname: '/login', params: { next: '/grown-ups' } }} asChild>
+              <Button variant="soft" tone="neutral" size="sm">
+                Log in
+              </Button>
+            </Link>
+          </Inline>
+        )}
+        {failed ? (
+          <Text role="bodySm" tone="secondary">
+            That didn’t work. Please try again.
+          </Text>
+        ) : null}
+      </Stack>
+    </Card>
+  );
+}
+
+const aboutChild =
+  'Every book and the story maker use this name and grade, so your child never types them again.';
+
+/** The child's name and school grade from setup, and how hard the words read. */
+function YourChild() {
+  const ctrl = useController();
+  const saved = useSuspense(getReaderSettings);
+  const [child, setChild] = useState<ReaderSettingsValues>({
+    name: saved.name,
+    grade: saved.grade,
+    words: saved.words,
+  });
+  const name = child.name.trim();
+  const changed = name !== saved.name || child.grade !== saved.grade || child.words !== saved.words;
+  const [saveChild, saving, failed] = useSubmit(async () => {
+    await ctrl.fetch(saveReaderSettings, { ...child, name });
+  });
+
+  return (
+    <Stack gap="3">
+      <Tooltip.Root>
+        <Tooltip.Trigger accessibilityHint={aboutChild} style={styles.trigger}>
+          <Heading level="2" size="md">
+            Your child ⓘ
+          </Heading>
+        </Tooltip.Trigger>
+        <Tooltip.Content>{aboutChild}</Tooltip.Content>
+      </Tooltip.Root>
+      <Text role="label" nativeID="child-name">
+        First name
+      </Text>
+      <Input
+        size="lg"
+        value={child.name}
+        onChangeText={(text) => setChild({ ...child, name: text })}
+        accessibilityLabelledBy="child-name"
+        autoComplete="off"
+        maxLength={nameMaxLength}
+      />
+      <Text role="label">School grade</Text>
+      <ChoiceChips
+        label="School grade"
+        options={schoolGrades.map((grade) => ({ value: grade, text: schoolGradeLabels[grade] }))}
+        value={child.grade}
+        onChange={(grade) =>
+          setChild({
+            ...child,
+            grade,
+            words: stretchAvailable(grade, child.words) ? child.words : 'right',
+          })
+        }
+      />
+      <Text role="label">Words in books</Text>
+      <ChoiceChips
+        label="Words in books"
+        options={wordStretches.map((words) => ({
+          value: words,
+          text: wordStretchLabels[words],
+          disabled: !stretchAvailable(child.grade, words),
+        }))}
+        value={child.words}
+        onChange={(words) => setChild({ ...child, words })}
+      />
+      <Inline gap="3" align="center" wrap="wrap">
+        <Button tone="accent" disabled={!changed || !name || saving} onPress={saveChild}>
+          Save
+        </Button>
+        {failed ? (
+          <Text role="bodySm" tone="secondary">
+            {saveFailedMessage}
+          </Text>
+        ) : null}
+      </Inline>
     </Stack>
   );
 }
