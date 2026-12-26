@@ -1,0 +1,63 @@
+import { Image } from 'expo-image';
+import { StyleSheet, type StyleProp, type ViewStyle } from 'react-native';
+import Animated, { css } from 'react-native-reanimated';
+
+import spark from '@/assets/brand/frame/spark.png';
+import violet from '@/assets/brand/frame/spark-violet.png';
+import star from '@/assets/brand/frame/star.png';
+
+const lights = { star, spark, violet };
+
+/** One glowing light, centered on its place, that softly fades on and off. */
+export function Twinkle({
+  light,
+  size,
+  seconds,
+  wait,
+  still,
+  style,
+}: {
+  readonly light: keyof typeof lights;
+  readonly size: number;
+  /** How long it takes to come on or go off. */
+  readonly seconds: number;
+  /** How far into its first turn it starts, so the lights never change together. */
+  readonly wait: number;
+  /** Holds it lit. */
+  readonly still: boolean;
+  /** Where its middle goes. */
+  readonly style: StyleProp<ViewStyle>;
+}) {
+  return (
+    <Animated.View
+      testID="twinkle"
+      style={[
+        styles.light,
+        { width: size, height: size, margin: -size / 2 },
+        style,
+        still
+          ? twinkle.still
+          : [twinkle.turning, { animationDuration: `${seconds}s`, animationDelay: `${-wait}s` }],
+      ]}
+    >
+      <Image source={lights[light]} accessible={false} alt="" style={StyleSheet.absoluteFill} />
+    </Animated.View>
+  );
+}
+
+const styles = StyleSheet.create({ light: { position: 'absolute' } });
+
+const twinkle = css.create({
+  still: { opacity: 0.85 },
+  turning: {
+    animationName: css.keyframes({
+      '0%': { opacity: 0, transform: [{ scale: 0.7 }] },
+      '15%': { opacity: 0, transform: [{ scale: 0.7 }] },
+      '85%': { opacity: 1, transform: [{ scale: 1 }] },
+      '100%': { opacity: 1, transform: [{ scale: 1 }] },
+    }),
+    animationDirection: 'alternate',
+    animationIterationCount: 'infinite',
+    animationTimingFunction: 'ease-in-out',
+  },
+});
