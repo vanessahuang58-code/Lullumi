@@ -41,7 +41,7 @@ export const slides = [
   {
     source: stardustSlide,
     label:
-      'The friends, made of glowing glass, laugh as they ride a slide of starlight that pours out of a giant storybook.',
+      'The friends, made of glowing glass, ride a slide of starlight out of a giant storybook: make your own story, choose what happens, hear it read aloud, print it as a book.',
   },
   {
     source: popUpAdventure,
