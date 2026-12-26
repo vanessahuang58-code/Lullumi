@@ -10,10 +10,6 @@ export const brand = {
   violet: '#6c5ce7',
   /** The moon's glow, used in the logo and for warm highlights. */
   honey: '#f6b94a',
-  /** The deep and the bright of the gold frames, either side of honey, and the ink round them. */
-  gilt: '#b8762a',
-  giltShine: '#fff0b8',
-  frameInk: '#4a3560',
   /** Dawn peach, the meadow's second warm tone. */
   peach: '#ffb59a',
   /** Deepest night, the logo's sky. */
@@ -24,10 +20,24 @@ export const brand = {
   moonlight: '#fff6e3',
   /** The soft halo around a twinkling sparkle. */
   starGlow: 'rgba(255, 230, 170, 0.8)',
-  /** The lantern light behind a glowing title. */
-  honeyGlow: 'rgba(246, 185, 74, 0.55)',
+  /** Silver and white: the trim. Gold is only for the moon, the sun and the stars. */
+  silver: 'linear-gradient(160deg, #ffffff, #e6eaf8 55%, #bfc9e8)',
+  silverEdge: 'rgba(255, 255, 255, 0.85)',
+  /** The soft white light round a title or a button, and as dim as bedtime needs. */
+  silverGlow: 'rgba(255, 255, 255, 0.7)',
+  silverGlowDim: 'rgba(214, 220, 250, 0.28)',
   /** The bright rim of a glass pane over the sky. */
   glassEdge: 'rgba(255, 246, 227, 0.4)',
+  /** The line of light round a pane, from corner to corner, and the soft light it gives off. */
+  lightLine: 'linear-gradient(135deg, #ffffff, #b8c6ee 25%, #ffffff 50%, #c4b8f2 75%, #ffffff)',
+  lightLineGlow: 'rgba(130, 120, 255, 0.7)',
+  /** The one thing to press first. */
+  spark: 'linear-gradient(100deg, #3a6fe0, #7a4be0 60%, #a945cf)',
+  /** The two times of day, on their tiles. */
+  dusk: 'linear-gradient(160deg, #2b2a86, #5a44c0 60%, #8a60d6)',
+  duskText: '#ece8ff',
+  morning: 'linear-gradient(160deg, #8fd6ff, #cfe4ff 45%, #ffd3e4)',
+  morningText: '#2b2350',
   /** The violet light a glass pane gives off. */
   violetGlow: 'rgba(108, 92, 231, 0.45)',
   /** The shade a glass pane casts on the sky. */

@@ -25,6 +25,7 @@ import {
   type SafetyPlace,
 } from '@/safety/safetyNotes';
 import { dailyLimits, getDailyLimit, setPerDay } from '@/storyMaker/dailyLimit';
+import { buttonGlow } from '@/ui/buttonGlow';
 import { Glass } from '@/ui/Glass';
 import { GlowHeading } from '@/ui/GlowHeading';
 import { SkyPage } from '@/ui/Page';
@@ -49,7 +50,13 @@ export function GrownUps() {
         <Stack gap="5">
           <Inline gap="2" align="center" wrap="nowrap">
             <Link href="/" replace asChild>
-              <Button variant="ghost" tone="neutral" size="lg" accessibilityLabel="Back home">
+              <Button
+                variant="ghost"
+                tone="neutral"
+                size="lg"
+                accessibilityLabel="Back home"
+                style={buttonGlow.bright}
+              >
                 ←
               </Button>
             </Link>

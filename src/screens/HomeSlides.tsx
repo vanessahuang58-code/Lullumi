@@ -14,6 +14,7 @@ import superheroFriends from '@/assets/brand/home/slides/superhero-friends.webp'
 import underseaBook from '@/assets/brand/home/slides/undersea-book.webp';
 import childIsTheHero from '@/assets/brand/home/slides/your-child-is-the-hero.webp';
 import { brand } from '@/theme/palette';
+import { buttonGlow } from '@/ui/buttonGlow';
 import { frameRadius, frameRatio, StarFrame } from '@/ui/StarFrame';
 import { useHydrated } from '@/ui/useHydrated';
 
@@ -159,7 +160,7 @@ function Arrow({
 }) {
   return (
     <Pressable
-      style={styles.arrow}
+      style={[styles.arrow, buttonGlow.bright]}
       onPress={onPress}
       accessibilityRole="button"
       accessibilityLabel={label}
@@ -188,8 +189,7 @@ const styles = StyleSheet.create({
     borderRadius: 22,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: brand.honey,
-    boxShadow: `0 0 0 2px ${brand.glassEdge}, 0 0 18px ${brand.starGlow}`,
+    backgroundImage: brand.silver,
   },
   arrowInk: { color: brand.night, fontSize: 32, lineHeight: 36, fontWeight: 700 },
   frame: { width: '100%', maxWidth: 620, alignSelf: 'center' },

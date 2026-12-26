@@ -10,7 +10,7 @@ import { join } from 'node:path';
 import {
   blossom,
   f,
-  inkDefs,
+  shapeDefs,
   leaf,
   lerp,
   path,
@@ -20,7 +20,7 @@ import {
   star,
   stroke,
   twinkle,
-} from './ink.mjs';
+} from './shapes.mjs';
 
 /** Light, middle and shaded color of each kind of cloud. */
 const cloudTones = {
@@ -218,7 +218,7 @@ function beanstalk(spine, thick, twists, seed, { leaves = 14, size = 1 } = {}) {
     const [x, y] = at(u, side * thick * 0.55 * taper(u));
     const s = size * random(0.72, 1.12) * lerp(1.05, 0.8, u);
     const deg = (heading(u) * 180) / Math.PI + side * random(48, 84);
-    const drawn = leaf(x, y, deg, s, random() < 0.6 ? 'leaf' : 'lime', 0);
+    const drawn = leaf(x, y, deg, s, random() < 0.6 ? 'leaf' : 'lime');
     if (random() < 0.45) front += drawn;
     else behind += drawn;
     if (i % 3 !== 1) {
@@ -231,11 +231,11 @@ function beanstalk(spine, thick, twists, seed, { leaves = 14, size = 1 } = {}) {
         lerp(tx, curl[0][0], k / 10),
         lerp(ty, curl[0][1], k / 10) + Math.sin((k / 10) * Math.PI) * -6,
       ]);
-      behind += ribbon([...run, ...curl], (t) => lerp(9, 3, t) * size, '#8ccf8b', 0);
+      behind += ribbon([...run, ...curl], (t) => lerp(9, 3, t) * size, '#8ccf8b');
     }
     if (i % 3 === 0) {
       const [bx, by] = at(u + 0.035, side * thick * 0.3);
-      front += blossom(bx, by, 19 * size, random(0, 1), i % 2 ? '#fff4f7' : '#ffc3d3', 0);
+      front += blossom(bx, by, 19 * size, random(0, 1), i % 2 ? '#fff4f7' : '#ffc3d3');
     }
   }
   return behind + stems + front;
@@ -250,11 +250,11 @@ function vine(points, seed, { size = 0.3, gap = 5 } = {}) {
     const [nx, ny] = points[i + 1];
     const side = (i / gap) % 2 < 1 ? 1 : -1;
     const deg = (Math.atan2(ny - y, nx - x) * 180) / Math.PI + side * random(40, 80);
-    leaves += leaf(x, y, deg, size * random(0.8, 1.25), random() < 0.5 ? 'leaf' : 'lime', 0);
+    leaves += leaf(x, y, deg, size * random(0.8, 1.25), random() < 0.5 ? 'leaf' : 'lime');
     if (random() < 0.3)
-      leaves += blossom(x, y, 34 * size, random(0, 1), random() < 0.5 ? '#fff4f7' : '#ffb7cb', 0);
+      leaves += blossom(x, y, 34 * size, random(0, 1), random() < 0.5 ? '#fff4f7' : '#ffb7cb');
   }
-  return ribbon(points, (u) => lerp(26, 9, u) * size, '#6fbb80', 0) + leaves;
+  return ribbon(points, (u) => lerp(26, 9, u) * size, '#6fbb80') + leaves;
 }
 
 /** A vine hanging in waves along the top edge, from `x` for `length` (leftward when negative). */
@@ -286,7 +286,7 @@ const ivy = `
     { size: 0.21, gap: 3 },
   )}`;
 
-const defs = `${inkDefs}
+const defs = `${shapeDefs}
   <radialGradient id="sun"><stop offset="0" stop-color="#fffbea" stop-opacity=".9"/><stop offset=".35" stop-color="#fff3ea" stop-opacity=".5"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient>
   <radialGradient id="shine" cx=".38" cy=".2" r=".62"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#fff" stop-opacity=".6"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
   <radialGradient id="lamp"><stop offset="0" stop-color="#ffe08a" stop-opacity=".75"/><stop offset="1" stop-color="#ffd9a0" stop-opacity="0"/></radialGradient>
@@ -322,7 +322,7 @@ const rainbow = (x, y, r, w) =>
     .join('')}</g>`;
 
 const glowingStar = (x, y, r, turn = 0) =>
-  `<circle cx="${x}" cy="${y}" r="${r * 2.6}" fill="url(#lamp)"/>${star(x, y, r, turn, 0)}`;
+  `<circle cx="${x}" cy="${y}" r="${r * 2.6}" fill="url(#lamp)"/>${star(x, y, r, turn)}`;
 
 function sprinkle(w, h, count, seed) {
   const random = seeded(seed);

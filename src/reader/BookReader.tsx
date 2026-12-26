@@ -20,6 +20,7 @@ import { tellAGrownUp, TuckedAway } from '@/safety/KindNotes';
 import { useKindWords } from '@/safety/useKindWords';
 import { storyPages, storyVersion, stretchAvailable, withName } from '@/stories/starter/reading';
 import { themes } from '@/theme/themes';
+import { buttonGlow } from '@/ui/buttonGlow';
 import { GlowHeading } from '@/ui/GlowHeading';
 import { Page } from '@/ui/Page';
 import { schoolGradeLabels, schoolGrades, wordStretches, wordStretchLabels } from '@/words/grades';
@@ -54,6 +55,7 @@ type Place =
   | { readonly at: 'saved' };
 
 function BookFlow({ book, night }: { readonly book: Book; readonly night: boolean }) {
+  const glow = night ? buttonGlow.dim : buttonGlow.bright;
   const { story } = book;
   const ctrl = useController();
   const settings = useSuspense(getReaderSettings);
@@ -210,6 +212,7 @@ function BookFlow({ book, night }: { readonly book: Book; readonly night: boolea
           accessibilityLabel="Back a page"
           disabled={current === 0}
           onPress={() => goTo(current - 1)}
+          style={glow}
         >
           ←
         </Button>
@@ -229,6 +232,7 @@ function BookFlow({ book, night }: { readonly book: Book; readonly night: boolea
           accessibilityLabel="Next page"
           disabled={next === undefined}
           onPress={() => next !== undefined && goTo(next)}
+          style={glow}
         >
           →
         </Button>
@@ -274,7 +278,13 @@ function Cover({
       <Stack gap="5">
         <Inline gap="2" align="center" wrap="nowrap">
           <Link href="/library" replace asChild>
-            <Button variant="ghost" tone="neutral" size="lg" accessibilityLabel="Back to the shelf">
+            <Button
+              variant="ghost"
+              tone="neutral"
+              size="lg"
+              accessibilityLabel="Back to the shelf"
+              style={story.mood === 'bedtime' ? buttonGlow.dim : buttonGlow.bright}
+            >
               ←
             </Button>
           </Link>

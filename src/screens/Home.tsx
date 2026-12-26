@@ -1,20 +1,24 @@
-import { a11yState, Button, Card, Heading, Inline, Stack, Text } from '@reactive/silk-native';
+import { Button, Inline, Stack, Text } from '@reactive/silk-native';
 import { useSuspense } from '@data-client/react';
 import { Link } from 'expo-router';
 import { Suspense } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, Text as Words, View } from 'react-native';
 
 import { getSafetyLog, needsGrownUp } from '@/safety/safetyNotes';
 import { Bookshelf } from '@/stories/Bookshelf';
 import { moodList, moods, stories } from '@/stories/catalog';
 import { brand } from '@/theme/palette';
-import { GlowHeading } from '@/ui/GlowHeading';
+import { playful } from '@/theme/themes';
+import { BouncyHeading } from '@/ui/BouncyHeading';
+import { buttonGlow } from '@/ui/buttonGlow';
+import { glow, GlowHeading } from '@/ui/GlowHeading';
 import { Glass } from '@/ui/Glass';
 import { SkyPage } from '@/ui/Page';
 import { useHydrated } from '@/ui/useHydrated';
 import { useWorldMood } from '@/ui/worldMood';
 
 import { HomeSlides } from './HomeSlides';
+import { VibeTile } from './VibeTile';
 
 /** At most this many books show on the home page; "See all" opens the rest. */
 const shelfPeek = 8;
@@ -41,13 +45,14 @@ export function Home() {
 
         <Inline gap="3" justify="center" wrap="wrap">
           <Link href="/make" asChild>
-            <Button tone="accent" size="lg">
-              ✨ New story
+            <Button tone="accent" size="lg" style={styles.first}>
+              {/* Light words in dark mode too, where a button's own are dark. */}
+              <Words style={[styles.playful, styles.firstWords]}>✨ New story</Words>
             </Button>
           </Link>
           <Link href="/library" asChild>
-            <Button tone="accent" variant="soft" size="lg">
-              📚 My library
+            <Button tone="accent" variant="soft" size="lg" style={buttonGlow.bright}>
+              <Words style={styles.playful}>📚 My library</Words>
             </Button>
           </Link>
         </Inline>
@@ -55,44 +60,31 @@ export function Home() {
         <Glass>
           <Stack gap="6">
             <Stack gap="3">
-              <GlowHeading level="2" size="md">
+              <BouncyHeading
+                level={2}
+                letter={(letter) => (
+                  <Text role="heading" style={glow}>
+                    {letter}
+                  </Text>
+                )}
+              >
                 What time is it?
-              </GlowHeading>
+              </BouncyHeading>
               <Inline
                 gap="3"
+                align="stretch"
                 wrap="wrap"
                 accessibilityRole="radiogroup"
                 accessibilityLabel="Story vibe"
               >
-                {moodList.map((kind) => {
-                  const selected = kind === mood;
-                  return (
-                    <Card
-                      key={kind}
-                      interactive="true"
-                      padding="4"
-                      radius="lg"
-                      accessibilityRole="radio"
-                      {...a11yState({ checked: selected })}
-                      onPress={() => pickMood(kind)}
-                      style={[styles.vibe, selected && styles.picked]}
-                    >
-                      <Inline gap="3" align="center" wrap="nowrap">
-                        <Text role="body" style={styles.vibeIcon} accessible={false}>
-                          {moods[kind].icon}
-                        </Text>
-                        <Stack gap="1" style={styles.shrink}>
-                          <Heading level="3" size="sm">
-                            {moods[kind].vibe}
-                          </Heading>
-                          <Text role="bodySm" tone="secondary">
-                            {moods[kind].feel}
-                          </Text>
-                        </Stack>
-                      </Inline>
-                    </Card>
-                  );
-                })}
+                {moodList.map((kind) => (
+                  <VibeTile
+                    key={kind}
+                    kind={kind}
+                    selected={kind === mood}
+                    onPick={() => pickMood(kind)}
+                  />
+                ))}
               </Inline>
             </Stack>
 
@@ -180,9 +172,9 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
     opacity: 0,
   },
-  vibe: { flexGrow: 1, flexBasis: 280, borderWidth: 2, borderColor: 'transparent' },
-  picked: { borderColor: brand.honey },
-  vibeIcon: { fontSize: 36, lineHeight: 44 },
-  shrink: { flexShrink: 1 },
+  // One plain style each: a list of them gets lost on its way through the link.
+  first: { ...StyleSheet.flatten(buttonGlow.bright), backgroundImage: brand.spark },
+  playful: { fontFamily: playful, fontSize: 19, fontWeight: 600 },
+  firstWords: { color: brand.moonlight },
   center: { textAlign: 'center' },
 });
