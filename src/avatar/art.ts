@@ -1,16 +1,32 @@
 /** The character builder's paintings and drawings, and where things sit in them. */
+import barnabyOutfit1 from '@/assets/avatar/pets/outfits/barnaby-1.png';
+import barnabyOutfit2 from '@/assets/avatar/pets/outfits/barnaby-2.png';
+import barnabyOutfit3 from '@/assets/avatar/pets/outfits/barnaby-3.png';
+import brambleOutfit1 from '@/assets/avatar/pets/outfits/bramble-1.png';
+import brambleOutfit2 from '@/assets/avatar/pets/outfits/bramble-2.png';
+import brambleOutfit3 from '@/assets/avatar/pets/outfits/bramble-3.png';
+import cheddarOutfit1 from '@/assets/avatar/pets/outfits/cheddar-1.png';
+import cheddarOutfit2 from '@/assets/avatar/pets/outfits/cheddar-2.png';
+import cheddarOutfit3 from '@/assets/avatar/pets/outfits/cheddar-3.png';
+import dreamOutfit1 from '@/assets/avatar/pets/outfits/dream-1.png';
+import dreamOutfit2 from '@/assets/avatar/pets/outfits/dream-2.png';
+import dreamOutfit3 from '@/assets/avatar/pets/outfits/dream-3.png';
 import luluOutfit1 from '@/assets/avatar/pets/outfits/lulu-1.png';
 import luluOutfit2 from '@/assets/avatar/pets/outfits/lulu-2.png';
+import luluOutfit3 from '@/assets/avatar/pets/outfits/lulu-3.png';
 import lumiOutfit1 from '@/assets/avatar/pets/outfits/lumi-1.png';
 import lumiOutfit2 from '@/assets/avatar/pets/outfits/lumi-2.png';
 import lumiOutfit3 from '@/assets/avatar/pets/outfits/lumi-3.png';
 import lunaOutfit1 from '@/assets/avatar/pets/outfits/luna-1.png';
 import lunaOutfit2 from '@/assets/avatar/pets/outfits/luna-2.png';
 import lunaOutfit3 from '@/assets/avatar/pets/outfits/luna-3.png';
+import mochiOutfit1 from '@/assets/avatar/pets/outfits/mochi-1.png';
+import mochiOutfit2 from '@/assets/avatar/pets/outfits/mochi-2.png';
+import mochiOutfit3 from '@/assets/avatar/pets/outfits/mochi-3.png';
+import novaOutfit1 from '@/assets/avatar/pets/outfits/nova-1.png';
+import novaOutfit2 from '@/assets/avatar/pets/outfits/nova-2.png';
+import novaOutfit3 from '@/assets/avatar/pets/outfits/nova-3.png';
 import patternSheet from '@/assets/avatar/garments/patterns.png';
-import accessorySheet from '@/assets/avatar/acc.webp';
-import drawnAccessorySheet from '@/assets/avatar/extras/accessories.png';
-import heldSheet from '@/assets/avatar/extras/held.png';
 import drawnPetSheet from '@/assets/avatar/extras/pets.png';
 import smileSheet from '@/assets/avatar/extras/smiles.png';
 import wornSheet from '@/assets/avatar/extras/worn.png';
@@ -69,12 +85,9 @@ import wornJson from './worn.json';
 import type { Kid, PaintedPet as PaintedPetName, PetId } from './options';
 
 export {
-  accessorySheet,
-  drawnAccessorySheet,
   drawnPetSheet,
   frameCorner,
   glow,
-  heldSheet,
   paper,
   patternSheet,
   pedestal,
@@ -108,19 +121,6 @@ export const kidPlace: Readonly<
   girl: { x: 40, y: 58, scale: 1.0147, feet: 560, middle: 226 },
   boy: { x: 66, y: 37, scale: 0.822, feet: 716, middle: 205 },
 };
-
-/** The painted accessories sheet: 260 × 210 frames, each item's size inside its frame. */
-export const paintedAccessoryFrames = {
-  w: 260,
-  h: 210,
-  boxes: [
-    [224, 210],
-    [260, 197],
-    [260, 106],
-  ],
-} as const;
-/** The drawn accessories sheet: 260 × 210 frames, 7 of them. */
-export const drawnAccessoryFrames = { w: 260, h: 210, count: 7 } as const;
 
 /** Each kid's size, as painted: every layer, freckle and accessory is placed on it. */
 export const kidSize: Readonly<Record<Kid, { readonly w: number; readonly h: number }>> = {
@@ -178,6 +178,12 @@ export const freckleDots: Readonly<Record<Kid, readonly (readonly [number, numbe
   ],
 };
 
+/** Where each kid's jaw sheets go, one for every face shape. */
+export const jawBox: Readonly<Record<Kid, readonly [number, number, number, number]>> = {
+  girl: [140, 88, 160, 130],
+  boy: [96, 140, 180, 136],
+};
+
 /** Each kid's eyes, left then right: accessories are placed from them. */
 export const eyes: Readonly<
   Record<Kid, readonly [readonly [number, number], readonly [number, number]]>
@@ -193,21 +199,18 @@ export const eyes: Readonly<
 };
 
 type Box = readonly [x: number, y: number, w: number, h: number];
-/** A sheet drawn around the face or the fist: its frames' box and what is drawn in each, in its own units. */
+/** A sheet drawn around the face: its frames' box and what is drawn in each, in its own units. */
 export interface FittedSheet {
   readonly frame: Box;
   readonly names: readonly string[];
   readonly inked: readonly Box[];
 }
 /**
- * What scripts/avatar/worn.mjs draws: things worn on the head and smiles, in
- * eye-gaps from the point between the eyes (or the middle of the mouth), and
- * the bag, in half-fists from the fist that holds it.
+ * What scripts/avatar/worn.mjs draws: things worn on the face and round the neck, and
+ * smiles, in eye-gaps from the point between the eyes (or the middle of the mouth).
  */
-export const fitted = wornJson as unknown as Readonly<
-  Record<'worn' | 'held' | 'smiles', FittedSheet>
->;
-/** How large each kid's head is for its eye-gap, and how much higher its hats and scarves sit. */
+export const fitted = wornJson as unknown as Readonly<Record<'worn' | 'smiles', FittedSheet>>;
+/** How large each kid's head is for its eye-gap, and how much higher its glasses and scarves sit. */
 export const headFit: Readonly<
   Record<Kid, { readonly scale: number; readonly up: number; readonly neckUp: number }>
 > = {
@@ -218,12 +221,6 @@ export const headFit: Readonly<
 export const mouth: Readonly<Record<Kid, readonly [number, number]>> = {
   girl: [-0.1, 0.49],
   boy: [-0.02, 0.46],
-};
-
-/** The middle of each kid's collar, where necklaces and bow ties sit. */
-export const collar: Readonly<Record<Kid, readonly [number, number]>> = {
-  girl: [217, 208],
-  boy: [190, 268],
 };
 
 /** The hole in each kid's visible ear lobe, where an earring hangs. */
@@ -276,7 +273,13 @@ export const cutPetSize = 360;
 export const outfitArt: Readonly<Record<string, readonly number[]>> = {
   lumi: [lumiOutfit1, lumiOutfit2, lumiOutfit3],
   luna: [lunaOutfit1, lunaOutfit2, lunaOutfit3],
-  lulu: [luluOutfit1, luluOutfit2],
+  lulu: [luluOutfit1, luluOutfit2, luluOutfit3],
+  dream: [dreamOutfit1, dreamOutfit2, dreamOutfit3],
+  nova: [novaOutfit1, novaOutfit2, novaOutfit3],
+  barnaby: [barnabyOutfit1, barnabyOutfit2, barnabyOutfit3],
+  cheddar: [cheddarOutfit1, cheddarOutfit2, cheddarOutfit3],
+  mochi: [mochiOutfit1, mochiOutfit2, mochiOutfit3],
+  bramble: [brambleOutfit1, brambleOutfit2, brambleOutfit3],
 };
 /** The drawn pets sheet: 280 × 300 frames. */
 export const drawnPetFrames = { w: 280, h: 300, count: 4 } as const;
