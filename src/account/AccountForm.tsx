@@ -34,13 +34,23 @@ export function AccountForm({
 
   const signingUp = mode === 'signup';
   const consented = consentedAt !== '';
-  const ready =
-    emailShape.test(email.trim()) &&
-    password.length >= (signingUp ? passwordMinLength : 1) &&
-    (!signingUp || consented || ticked);
+  // What the parent still has to do, said in words, so the button never just sits there.
+  const missing = !emailShape.test(email.trim())
+    ? 'Please type your email, like you@example.com.'
+    : signingUp && password.length < passwordMinLength
+      ? `Please make a password with at least ${passwordMinLength} letters or numbers.`
+      : password.length === 0
+        ? 'Please type your password.'
+        : signingUp && !consented && !ticked
+          ? 'Please tick the box to say you’re the parent or guardian and agree.'
+          : '';
 
   async function submit() {
-    if (!ready || running.current) return;
+    if (running.current) return;
+    if (missing) {
+      setProblem(missing);
+      return;
+    }
     running.current = true;
     setBusy(true);
     setProblem('');
@@ -95,12 +105,12 @@ export function AccountForm({
       </Stack>
       {signingUp && !consented ? <ParentOk checked={ticked} onChange={setTicked} /> : null}
       {problem ? (
-        <Text role="bodySm" tone="secondary" testID="account-problem">
-          {problem}
+        <Text role="body" testID="account-problem" aria-live="polite">
+          ⚠️ {problem}
         </Text>
       ) : null}
       <Inline justify="end">
-        <Button tone="accent" size="lg" disabled={!ready || busy} onPress={submit}>
+        <Button tone="accent" size="lg" disabled={busy} onPress={submit}>
           {signingUp ? 'Create account' : 'Log in'}
         </Button>
       </Inline>
