@@ -12,6 +12,9 @@ export function seeded(seed) {
   };
 }
 
+/** Points at even steps from `at(0)` to `at(1)`. */
+export const along = (n, at) => Array.from({ length: n + 1 }, (_, i) => at(i / n));
+
 export const path = (points) => `M${points.map((p) => p.map(f).join(' ')).join(' L')}`;
 
 /** A brush stroke along `points` that is `width(u)` wide at `u` (0 to 1). */
@@ -30,7 +33,7 @@ export function ribbon(points, width, fill) {
 }
 
 /** A line winding in from the edge of a circle to its middle. */
-export function spiral(x, y, r, start, spin, turns = 1.5) {
+export function spiral(x, y, r, start, spin, turns) {
   return Array.from({ length: 50 }, (_, i) => {
     const u = i / 49;
     const a = start + spin * u * turns * 2 * Math.PI;
@@ -42,7 +45,7 @@ export function spiral(x, y, r, start, spin, turns = 1.5) {
 export const stroke = (d, width, color, opacity = 1, cap = 'round') =>
   `<path d="${d}" fill="none" stroke="${color}" stroke-width="${width}" stroke-linecap="${cap}" stroke-linejoin="round" opacity="${opacity}"/>`;
 
-export const twinkle = (x, y, r, color = '#fff8dc', o = 1) =>
+export const twinkle = (x, y, r, color, o) =>
   `<path d="M${x} ${y - r} Q${x} ${y} ${x + r} ${y} Q${x} ${y} ${x} ${y + r} Q${x} ${y} ${x - r} ${y} Q${x} ${y} ${x} ${y - r}Z" fill="${color}" opacity="${o}"/>`;
 
 export function star(x, y, r, turn = 0) {
@@ -54,7 +57,7 @@ export function star(x, y, r, turn = 0) {
   return `<path d="${path(points)}Z" fill="url(#gold)"/>`;
 }
 
-export function leaf(x, y, deg, s, tone = 'leaf') {
+export function leaf(x, y, deg, s, tone) {
   return `<g transform="translate(${f(x)} ${f(y)}) rotate(${f(deg)}) scale(${f(s * 100)}e-2)">
     ${stroke('M-26 6 Q-12 6 2 0', 4, '#5da36c')}
     <path d="M0 0 C-14 -34 22 -58 58 -44 C92 -32 112 -14 138 4 C108 14 92 38 56 44 C20 50 -12 32 0 0Z" fill="url(#${tone})"/>

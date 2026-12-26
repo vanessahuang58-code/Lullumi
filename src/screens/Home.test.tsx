@@ -4,7 +4,6 @@ import { fireEvent, render, screen } from '@testing-library/react';
 
 import { stories } from '@/stories/catalog';
 import { ThemeRoot } from '@/theme/ThemeRoot';
-import { WorldMoodProvider } from '@/ui/worldMood';
 
 import { Home } from './Home';
 
@@ -24,9 +23,7 @@ function renderHome() {
   render(
     <DataProvider>
       <ThemeRoot>
-        <WorldMoodProvider>
-          <Home />
-        </WorldMoodProvider>
+        <Home />
       </ThemeRoot>
     </DataProvider>,
   );

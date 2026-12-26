@@ -3,11 +3,12 @@
 // `scripts/sky.py` runs it and lays it over the painted sky, so run that one.
 //
 //   node scripts/cloud-kingdom.mjs <folder>   writes day.png and day-tall.png there
-import { Resvg } from '@resvg/resvg-js';
-import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
+import { mix } from './covers/lib.mjs';
+import { savePng } from './save-art.mjs';
 import {
+  along,
   blossom,
   f,
   shapeDefs,
@@ -130,28 +131,21 @@ const castle = `
   ${tower(96, -60, 58, 300, { roof: 'plum', windows: 2 })}
   ${tower(6, -80, 96, 300, { roof: 'rose', tall: 1.7, windows: 2 })}
   ${wall(-120, 0, 250, 150, 15)}
-  ${tower(-168, 6, 70, 190, { roof: 'rose', windows: 1 })}
-  ${tower(172, 6, 74, 170, { roof: 'sky', windows: 1, flag: '#ffb3cb' })}
-  ${tower(-58, 6, 46, 172, { roof: 'plum', tall: 1.4, windows: 1, flag: '#b9ebe4' })}
-  ${tower(74, 6, 46, 172, { roof: 'plum', tall: 1.4, windows: 1, flag: '#b9ebe4' })}
+  ${tower(-168, 6, 70, 190, { roof: 'rose' })}
+  ${tower(172, 6, 74, 170, { roof: 'sky', flag: '#ffb3cb' })}
+  ${tower(-58, 6, 46, 172, { roof: 'plum', tall: 1.4, flag: '#b9ebe4' })}
+  ${tower(74, 6, 46, 172, { roof: 'plum', tall: 1.4, flag: '#b9ebe4' })}
   ${gate(8, 6, 58, 96)}
-  ${tower(228, 20, 44, 96, { roof: 'rose', tall: 1.3, windows: 1 })}
-  ${tower(-222, 20, 42, 104, { roof: 'plum', tall: 1.3, windows: 1 })}`;
+  ${tower(228, 20, 44, 96, { roof: 'rose', tall: 1.3 })}
+  ${tower(-222, 20, 42, 104, { roof: 'plum', tall: 1.3 })}`;
 
 /** A small castle for far away. */
 const cottageCastle = `
   ${tower(-46, 0, 40, 96, { roof: 'plum' })}
   ${tower(44, 0, 38, 84, { roof: 'sky', flag: '#ffb3cb' })}
   ${wall(-36, 4, 72, 62, 9)}
-  ${tower(0, 0, 50, 134, { roof: 'rose', windows: 1 })}
+  ${tower(0, 0, 50, 134, { roof: 'rose' })}
   ${gate(0, 6, 26, 40)}`;
-
-/** Points at even steps from `at(0)` to `at(1)`. */
-const along = (n, at) => Array.from({ length: n + 1 }, (_, i) => at(i / n));
-
-/** `t` of the way from one hex color to another. */
-const mix = (from, to, t) =>
-  `rgb(${[1, 3, 5].map((i) => Math.round(lerp(parseInt(from.slice(i, i + 2), 16), parseInt(to.slice(i, i + 2), 16), t)))})`;
 
 /** Shaded, middle and light color of each stem of the beanstalk. */
 const stemTones = [
@@ -166,16 +160,16 @@ const stemTones = [
  */
 function beanstalk(spine, thick, twists, seed, { leaves = 14, size = 1 } = {}) {
   const random = seeded(seed);
-  const at = (u, off = 0) => {
-    const [x, y] = spine(u);
-    const [nx, ny] = spine(u + 0.004);
-    const len = Math.hypot(nx - x, ny - y) || 1;
-    return [x + (-(ny - y) / len) * off, y + ((nx - x) / len) * off];
-  };
   const heading = (u) => {
     const [x, y] = spine(u);
     const [nx, ny] = spine(u + 0.004);
     return Math.atan2(ny - y, nx - x);
+  };
+  /** The spine at `u`, or `off` to its side. */
+  const at = (u, off = 0) => {
+    const [x, y] = spine(u);
+    const a = heading(u);
+    return [x - Math.sin(a) * off, y + Math.cos(a) * off];
   };
   const taper = (u) => lerp(1, 0.5, u);
   // Each stem in half turns. Where two stems cross, one is always on its back half and
@@ -302,8 +296,7 @@ const defs = `${shapeDefs}
   <filter id="melt" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="9"/></filter>
   <filter id="soft"><feGaussianBlur stdDeviation=".7"/></filter>`;
 
-const place = (x, y, s, what, opacity = 1) =>
-  `<g transform="translate(${x} ${y}) scale(${s})" opacity="${opacity}">${what}</g>`;
+const place = (x, y, s, what) => `<g transform="translate(${x} ${y}) scale(${s})">${what}</g>`;
 
 /** Bands of light melting into one another, their ends lost in the clouds. */
 const rainbow = (x, y, r, w) =>
@@ -403,7 +396,5 @@ const tall = {
 const folder = process.argv[2];
 if (!folder) throw new Error('Say which folder to write to');
 for (const { name, w, h, scene } of [wide, tall]) {
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><defs>${defs}</defs>
-    <g filter="url(#soft)">${scene}</g></svg>`;
-  writeFileSync(join(folder, `${name}.png`), new Resvg(svg).render().asPng());
+  savePng(join(folder, `${name}.png`), w, h, defs, `<g filter="url(#soft)">${scene}</g>`);
 }

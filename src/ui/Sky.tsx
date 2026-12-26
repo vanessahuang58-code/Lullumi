@@ -57,7 +57,8 @@ const twinkles = [
  */
 export function Sky() {
   const [mood] = useWorldMood();
-  // The newest drift fades in over the one before it, so a pick never jumps.
+  // The newest drift fades in over the one before it, so a pick never jumps,
+  // and lets go of what it covers once it's in.
   const [drifts, setDrifts] = useState([{ id: 0, mood }]);
   const last = drifts[drifts.length - 1];
   if (last.mood !== mood) setDrifts([last, { id: last.id + 1, mood }]);
@@ -74,6 +75,7 @@ export function Sky() {
         <Animated.View
           key={id}
           style={[StyleSheet.absoluteFill, id > 0 && pick.arrives]}
+          onCSSAnimationEnd={() => setDrifts((all) => all.filter((drift) => drift.id >= id))}
           testID={from ? `sky-from-${from}` : 'sky-from-start'}
         >
           <Drift fromDay={from === 'daytime'} />
@@ -97,10 +99,7 @@ function Drift({ fromDay }: { readonly fromDay: boolean }) {
           <Animated.View style={[StyleSheet.absoluteFill, dawn.layer, dawn.sunrise, start]}>
             <Painting source={sunrise} />
           </Animated.View>
-          <Animated.View
-            style={[StyleSheet.absoluteFill, dawn.layer, dawn.day, start]}
-            testID="day-painting"
-          >
+          <Animated.View style={[StyleSheet.absoluteFill, dawn.layer, dawn.day, start]}>
             <DayPainting />
           </Animated.View>
         </>

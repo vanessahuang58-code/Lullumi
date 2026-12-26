@@ -3,15 +3,12 @@
 //   stem.png  a stretch of vine whose top and bottom meet, so any number stack up
 //   tip.png   the curling end that goes on top; turned upside down, it ends the bottom too
 // src/ui/VineColumn.tsx puts them together at a third of this size.
-import { Resvg } from '@resvg/resvg-js';
-import { mkdirSync, writeFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { join } from 'node:path';
 
-import { blossom, leaf, lerp, path, ribbon, shapeDefs, spiral, stroke } from './shapes.mjs';
+import { brandFolder, savePng } from './save-art.mjs';
+import { along, blossom, leaf, lerp, path, ribbon, shapeDefs, spiral, stroke } from './shapes.mjs';
 
-const out = join(dirname(fileURLToPath(import.meta.url)), '../assets/brand/vine');
-mkdirSync(out, { recursive: true });
+const out = brandFolder('vine');
 
 const wide = 156;
 const stemTall = 1080;
@@ -21,16 +18,13 @@ const thick = 13;
 /** Where the vine's middle is at height `y`: two gentle waves to each stretch. */
 const sway = (y) => wide / 2 + Math.sin((y / stemTall) * 4 * Math.PI) * 15;
 
-const climb = (from, to, n = 60) =>
-  Array.from({ length: n + 1 }, (_, i) => {
-    const y = lerp(from, to, i / n);
+const climb = (from, to, n) =>
+  along(n, (u) => {
+    const y = lerp(from, to, u);
     return [sway(y), y];
   });
 
-function save(name, tall, body) {
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${wide}" height="${tall}"><defs>${shapeDefs}</defs>${body}</svg>`;
-  writeFileSync(join(out, `${name}.png`), new Resvg(svg).render().asPng());
-}
+const save = (name, tall, body) => savePng(join(out, `${name}.png`), wide, tall, shapeDefs, body);
 
 /** The vine along `points`, lit from the left. */
 const stem = (points, width) =>
