@@ -31,13 +31,13 @@ def main() -> None:
             path = args.out / f'{number:02}-seed-{seed}.png'
             if path.exists():
                 continue
-            # The caption names what is in the picture and leaves the look to the trigger word.
-            path.with_suffix('.txt').write_text(f'{style["trigger"]}. {scene}.')
             painting = painter.paint(
                 f'{scene}. {style["look"]}', seed=seed, size=(args.size, args.size)
             )
             unfinished = path.with_suffix('.part.png')
             painting.save(unfinished)
+            # The caption names what is in the picture and leaves the look to the trigger word.
+            path.with_suffix('.txt').write_text(f'{style["trigger"]}. {scene}.')
             unfinished.rename(path)
             print(path, flush=True)
 
