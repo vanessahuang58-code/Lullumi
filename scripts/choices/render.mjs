@@ -5,7 +5,9 @@
 // (hand-made drawings) or ./auto.mjs (the rest), then run
 //   node scripts/choices/render.mjs && yarn prettier --write src/stories/choiceArt
 // To redraw some books only: node scripts/choices/render.mjs <story id>...
-import { existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+// A painted answer, ./painted/<story id>/<choice>-<answer>.webp (480x640),
+// takes the place of its drawing.
+import { copyFileSync, existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { registerHooks } from 'node:module';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -35,8 +37,17 @@ const { starterStories } = await import(
   pathToFileURL(join(root, 'src/stories/starter/index.ts')).href
 );
 
-/** The same child in every answer picture, until pictures follow the child's own avatar. */
-const hero = { look: 1, outfit: '#5a7ad8' };
+/**
+ * The child in the answer pictures, like the hero of the book's painted pages
+ * until pictures follow the child's own avatar: Mia (warm brown skin, dark
+ * curls in two puffs, yellow star pajamas), and the red-haired boy of the
+ * first two painted books.
+ */
+const mia = { look: 3, outfit: '#f2c94c' };
+const heroes = {
+  'night-the-stars-fell-down': { look: 1, outfit: '#5a7ad8' },
+  'collected-clouds': { look: 1, outfit: '#5a7ad8' },
+};
 
 const asked = process.argv.slice(2);
 const stories = starterStories.filter(
@@ -56,12 +67,19 @@ for (const story of stories) {
   mkdirSync(folder, { recursive: true });
   for (const [choice, moment] of story.choices.entries()) {
     for (const [index, answer] of moment.options.entries()) {
+      const file = `${choice}-${index}.webp`;
+      const painted = join(root, 'scripts/choices/painted', story.id, file);
+      if (existsSync(painted)) {
+        copyFileSync(painted, join(folder, file));
+        continue;
+      }
       const id = `${story.id}-${choice}-${index}`;
       const hand = choiceSpecs[story.id]?.[choice]?.[index];
+      const hero = heroes[story.id] ?? mia;
       const svg = hand
         ? cover(id, { ...hero, ...hand })
         : closeUp(cover(id, { ...hero, ...autoSpec(story, coverSpecs[story.id], answer, index) }));
-      await painter.paint(svg, join(folder, `${choice}-${index}.webp`));
+      await painter.paint(svg, join(folder, file));
       drawn += 1;
     }
   }
@@ -109,4 +127,4 @@ writeFileSync(
     '',
   ].join('\n'),
 );
-console.log(`Drew ${drawn} answer pictures for ${stories.length} books`);
+console.log(`Drew ${drawn} answer pictures for ${stories.length} books, the rest painted`);

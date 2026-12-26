@@ -293,11 +293,14 @@ export const closeUp = (svg) => svg.replace('viewBox="0 0 600 800"', 'viewBox="6
 
 /** The spec of the drawing for one answer (index 0 or 1) of one choice moment. */
 export function autoSpec(story, cover, answer, index) {
-  const text = `${answer.icon} ${answer.label} ${answer.line}`.toLowerCase();
-  const { pose, mouth } = poses.find(({ test }) => test.test(text)) ?? {
-    pose: index === 0 ? 'wave' : 'up',
-    mouth: 'smile',
-  };
+  // The answer's own emoji and words say most; its story line only when they don't.
+  const said = `${answer.icon} ${answer.label}`.toLowerCase();
+  const text = `${said} ${answer.line}`.toLowerCase();
+  const { pose, mouth } = poses.find(({ test }) => test.test(said)) ??
+    poses.find(({ test }) => test.test(text)) ?? {
+      pose: index === 0 ? 'wave' : 'up',
+      mouth: 'smile',
+    };
   const place = cover
     ? {
         sky: cover.sky,
@@ -309,7 +312,8 @@ export function autoSpec(story, cover, answer, index) {
       }
     : placeOf(story);
   const thing = thingOf(answer);
-  const air = airs.find(({ test }) => test.test(text))?.prop;
+  const air = (airs.find(({ test }) => test.test(said)) ?? airs.find(({ test }) => test.test(text)))
+    ?.prop;
   const bedtime = story.mood === 'bedtime';
   // The child stands to one side, facing what they do; the second answer mirrors the first.
   const left = index === 0;
