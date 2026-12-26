@@ -9,7 +9,8 @@
 //
 // It never costs money: Workers AI gives 10,000 free units a day, a picture with its check
 // uses about 110 (painting 104, check 4), and this stops at `dailyPictures` paintings a day
-// (UTC, Cloudflare's own day), well under that. Past the free units Cloudflare refuses on the free plan, too.
+// (UTC, Cloudflare's own day), well under that. Past the free units, Cloudflare refuses on
+// the free plan, too.
 // Nothing about the child is sent: the app sends the page's scene with the child's name
 // already taken out, and the book's style.
 //
@@ -21,12 +22,16 @@ export const painter = '@cf/black-forest-labs/flux-2-klein-4b';
 export const checker = '@cf/google/gemma-4-26b-a4b-it';
 /** Paintings a day, tries included. 80 x about 110 units stays under the free 10,000. */
 export const dailyPictures = 80;
+/** Paintings a day for one visitor, so one family can't use up everyone's. */
+export const visitorPictures = 20;
 /** A picture that fails its check gets one more try. */
 const tries = 2;
 const maxScene = 700;
 const maxStyle = 1200;
 const picturesHost = 'https://pictures.lullumi.app';
 const allowedOrigin = /^https:\/\/((test|preview)\.)?lullumi\.app$/;
+const hex = (bytes) =>
+  [...new Uint8Array(bytes)].map((b) => b.toString(16).padStart(2, '0')).join('');
 
 const answer = (body, status, origin) =>
   Response.json(body, {
@@ -34,10 +39,9 @@ const answer = (body, status, origin) =>
     headers: origin ? { 'Access-Control-Allow-Origin': origin, Vary: 'Origin' } : {},
   });
 
-/** A key that names a picture by what it shows, so the same page is painted once. */
-async function keyOf(prompt) {
-  const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(prompt));
-  return [...new Uint8Array(hash)].map((b) => b.toString(16).padStart(2, '0')).join('');
+/** A fingerprint: names a picture by what it shows, or a visitor without their address. */
+async function keyOf(text) {
+  return hex(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)));
 }
 
 /** The words the painter gets: what happens first, then the look, as FLUX reads best. */
@@ -45,15 +49,17 @@ export function promptOf(scene, style) {
   return `Children's picture book illustration. ${scene.trim()} ${style.trim()} No words or letters anywhere in the picture.`;
 }
 
-/** Takes one of today's paintings, or says none are left. Safe when two asks come at once. */
-export async function takeOne(bucket, day, limit = dailyPictures) {
-  const name = `painter/days/${day}.json`;
+/**
+ * Takes one painting from a count kept in the bucket, or says none are left. Two asks at
+ * once can't both take the last one; only the very first asks of a count, made at the same
+ * moment, can each count as the first, which leaves it a painting or two short.
+ */
+export async function takeOne(bucket, name, limit) {
   for (let attempt = 0; attempt < 5; attempt++) {
     const current = await bucket.get(name);
     const used = current ? Number((await current.json()).used) || 0 : 0;
     if (used >= limit) return false;
     const body = JSON.stringify({ used: used + 1 });
-    // The day's first painting can race another, which only undercounts by one.
     const stored = await bucket.put(
       name,
       body,
@@ -122,8 +128,9 @@ export async function passesCheck(ai, jpeg) {
 
 const painterWorker = {
   async fetch(request, env) {
-    const origin = request.headers.get('Origin') ?? '';
-    const allowed = allowedOrigin.test(origin) ? origin : '';
+    // The iPhone app sends no Origin; a browser always does, and only ours may ask.
+    const origin = request.headers.get('Origin');
+    const allowed = origin && allowedOrigin.test(origin) ? origin : '';
     if (request.method === 'OPTIONS') {
       return new Response(null, {
         status: allowed ? 204 : 403,
@@ -139,7 +146,7 @@ const painterWorker = {
       });
     }
     if (request.method !== 'POST') return answer({ reason: 'post-only' }, 405, allowed);
-    if (!allowed) return answer({ reason: 'not-ours' }, 403, '');
+    if (origin && !allowed) return answer({ reason: 'not-ours' }, 403, '');
 
     let ask;
     try {
@@ -164,11 +171,23 @@ const painterWorker = {
     const key = `painter/pages/${await keyOf(prompt)}.jpg`;
     const url = `${picturesHost}/${key}`;
     if (await env.PICTURES.head(key)) return answer({ url }, 200, allowed);
+    // A page whose paintings failed their check isn't painted again on every reread.
+    const failed = `painter/failed/${key.slice('painter/pages/'.length, -'.jpg'.length)}`;
+    if (await env.PICTURES.head(failed)) return answer({ reason: 'check-failed' }, 422, allowed);
 
     const day = new Date().toISOString().slice(0, 10);
+    const visitor = await keyOf(`${day} ${request.headers.get('CF-Connecting-IP') ?? ''}`);
     for (let attempt = 0; attempt < tries; attempt++) {
-      if (!(await takeOne(env.PICTURES, day)))
+      if (
+        !(await takeOne(
+          env.PICTURES,
+          `painter/visitors/${day}/${visitor}.json`,
+          visitorPictures,
+        )) ||
+        !(await takeOne(env.PICTURES, `painter/days/${day}.json`, dailyPictures))
+      ) {
         return answer({ reason: 'daily-limit' }, 429, allowed);
+      }
       let jpeg;
       try {
         jpeg = await paint(env.AI, prompt, attempt + 1);
@@ -185,6 +204,7 @@ const painterWorker = {
       });
       return answer({ url }, 200, allowed);
     }
+    await env.PICTURES.put(failed, '');
     return answer({ reason: 'check-failed' }, 422, allowed);
   },
 };

@@ -1,7 +1,13 @@
 /** @jest-environment node */
 import { expect, it } from '@jest/globals';
 
-import painterWorker, { dailyPictures, painter, promptOf, takeOne } from './painter';
+import painterWorker, {
+  dailyPictures,
+  painter,
+  promptOf,
+  takeOne,
+  visitorPictures,
+} from './painter';
 
 /** A stand-in for the pictures bucket, with R2's etag check. */
 function bucket() {
@@ -45,10 +51,14 @@ function ai(checks: boolean[]) {
   };
 }
 
-const ask = (body: unknown, origin = 'https://test.lullumi.app') =>
+const ask = (body: unknown, origin: string | null = 'https://test.lullumi.app', ip = '1.2.3.4') =>
   new Request('https://test.lullumi.app/api/paint', {
     method: 'POST',
-    headers: { Origin: origin, 'Content-Type': 'application/json' },
+    headers: {
+      ...(origin ? { Origin: origin } : {}),
+      'CF-Connecting-IP': ip,
+      'Content-Type': 'application/json',
+    },
     body: JSON.stringify(body),
   });
 
@@ -74,6 +84,34 @@ it('tries once more when the check fails, then gives up', async () => {
   const response = await painterWorker.fetch(ask(page), env);
   expect([response.status, await response.json()]).toEqual([422, { reason: 'check-failed' }]);
   expect([...env.PICTURES.files.keys()].filter((k) => k.startsWith('painter/pages/'))).toEqual([]);
+  // Rereading the story doesn't paint that page again.
+  const again = await painterWorker.fetch(ask(page), env);
+  expect(again.status).toBe(422);
+  expect(env.AI.asked).toHaveLength(4);
+});
+
+it('paints for the iPhone app, which sends no Origin', async () => {
+  const env = { AI: ai([true]), PICTURES: bucket() };
+  expect((await painterWorker.fetch(ask(page, null), env)).status).toBe(200);
+});
+
+it('lets one visitor use only part of the day', async () => {
+  const pictures = bucket();
+  const day = new Date().toISOString().slice(0, 10);
+  const env = { AI: ai([]), PICTURES: pictures };
+  for (let i = 0; i < visitorPictures; i++) {
+    expect((await painterWorker.fetch(ask({ ...page, scene: `Page ${i}.` }), env)).status).toBe(
+      200,
+    );
+  }
+  expect((await painterWorker.fetch(ask({ ...page, scene: 'One more.' }), env)).status).toBe(429);
+  expect(
+    (await painterWorker.fetch(ask({ ...page, scene: 'One more.' }, undefined, '5.6.7.8'), env))
+      .status,
+  ).toBe(200);
+  expect(JSON.parse(String(pictures.files.get(`painter/days/${day}.json`)!.body)).used).toBe(
+    visitorPictures + 1,
+  );
 });
 
 it("stops at the day's limit so it can never cost money", async () => {
@@ -91,8 +129,8 @@ it("stops at the day's limit so it can never cost money", async () => {
 
 it('counts every painting of the day', async () => {
   const pictures = bucket();
-  for (let i = 0; i < 3; i++) expect(await takeOne(pictures, '2027-01-05', 3)).toBe(true);
-  expect(await takeOne(pictures, '2027-01-05', 3)).toBe(false);
+  for (let i = 0; i < 3; i++) expect(await takeOne(pictures, 'count.json', 3)).toBe(true);
+  expect(await takeOne(pictures, 'count.json', 3)).toBe(false);
 });
 
 it('turns away other sites, a name slot left in, and odd asks', async () => {
