@@ -23,7 +23,7 @@ function files(folder, name) {
     .map((entry) => join(entry.parentPath, entry.name));
 }
 
-/** Finds the addresses of `site`'s files in the shared folders; the first group is the path within it. */
+/** Finds the addresses of `site`'s files in the shared folders; the first group is the path from the site's root. */
 const addresses = (site) => new RegExp(`${site}/((?:${shared.join('|')})[^"'\`\\\\?#)]+)`, 'g');
 
 const same = (a, b) => existsSync(a) && existsSync(b) && readFileSync(a).equals(readFileSync(b));

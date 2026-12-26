@@ -47,7 +47,7 @@ describe('share-assets', () => {
     );
   });
 
-  it('shares story scripts too, but keeps a script of its own', () => {
+  it('shares story scripts too, and brings back one that left the live site', () => {
     write('_expo/static/js/web/cinderella-aa.js', 'story');
     write(`${preview}/_expo/static/js/web/cinderella-aa.js`, 'story');
     write(
