@@ -55,6 +55,7 @@ import {
   type Mention,
 } from './template';
 import {
+  mascotKinds,
   storyKinds,
   type Companion,
   type MadeStory,
@@ -62,15 +63,6 @@ import {
   type StoryMaker,
   type StoryRequest,
 } from './types';
-
-/** What each mascot is, for "Lumi the fox". */
-const mascotKinds: Readonly<Record<Companion, string>> = {
-  Lumi: 'fox',
-  Luna: 'star pup',
-  Dream: 'bunny',
-  Nova: 'cat',
-  Storm: 'wolf',
-};
 
 /** How the art of a mixed story is described, for a future painter. */
 const artStyle =

@@ -39,6 +39,15 @@ export function isStoryKind(value: unknown): value is StoryKind {
 export const companions = ['Lumi', 'Luna', 'Dream', 'Nova', 'Storm'] as const;
 export type Companion = (typeof companions)[number];
 
+/** What each mascot is, for "Lumi the fox". */
+export const mascotKinds: Readonly<Record<Companion, string>> = {
+  Lumi: 'fox',
+  Luna: 'star pup',
+  Dream: 'bunny',
+  Nova: 'cat',
+  Storm: 'wolf',
+};
+
 /** What a family asks for when they make a story. */
 export interface StoryRequest {
   /** The idea, typed or said: "a dragon who loves pancakes". May be empty. */

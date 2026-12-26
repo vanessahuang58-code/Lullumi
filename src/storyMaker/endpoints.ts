@@ -82,6 +82,7 @@ function keepStory(id: string): readonly string[] {
   for (const old of gone) {
     forget(storyName(old));
     forget(bookmarkName(old));
+    forget(`made-pictures:${old}`);
   }
   save(storyListName, ids.slice(0, keptStories));
   return gone;

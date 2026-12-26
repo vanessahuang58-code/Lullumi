@@ -1,0 +1,130 @@
+/** @jest-environment node */
+import { expect, it } from '@jest/globals';
+
+import painterWorker, { dailyPictures, painter, promptOf, takeOne } from './painter';
+
+/** A stand-in for the pictures bucket, with R2's etag check. */
+function bucket() {
+  const files = new Map<string, { body: string | Uint8Array; etag: string }>();
+  let version = 0;
+  return {
+    files,
+    async head(name: string) {
+      return files.get(name) ?? null;
+    },
+    async get(name: string) {
+      const file = files.get(name);
+      return file ? { etag: file.etag, json: async () => JSON.parse(String(file.body)) } : null;
+    },
+    async put(
+      name: string,
+      body: string | Uint8Array,
+      options?: { onlyIf?: { etagMatches?: string } },
+    ) {
+      const want = options?.onlyIf?.etagMatches;
+      if (want && files.get(name)?.etag !== want) return null;
+      files.set(name, { body, etag: String(++version) });
+      return {};
+    },
+  };
+}
+
+const jpeg = btoa(String.fromCharCode(0xff, 0xd8, 0xff, 0xe0));
+const verdict = (ok: boolean) =>
+  JSON.stringify({ childSafe: ok, scary: false, words: false, brokenBodies: false });
+
+function ai(checks: boolean[]) {
+  const asked: string[] = [];
+  return {
+    asked,
+    async run(model: string) {
+      asked.push(model);
+      if (model === painter) return { image: jpeg };
+      return { response: verdict(checks.shift() ?? true) };
+    },
+  };
+}
+
+const ask = (body: unknown, origin = 'https://test.lullumi.app') =>
+  new Request('https://test.lullumi.app/api/paint', {
+    method: 'POST',
+    headers: { Origin: origin, 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+  });
+
+const page = {
+  scene: 'A child kneels by a tiny sleepy star in a garden.',
+  style: 'Soft watercolour.',
+};
+
+it('paints a page once, keeps it, and gives the same picture again', async () => {
+  const env = { AI: ai([true]), PICTURES: bucket() };
+  const first = await painterWorker.fetch(ask(page), env);
+  const { url } = (await first.json()) as { url: string };
+  expect(first.status).toBe(200);
+  expect(url).toMatch(/^https:\/\/pictures\.lullumi\.app\/painter\/pages\/[0-9a-f]{64}\.jpg$/);
+  const again = await painterWorker.fetch(ask(page), env);
+  expect(await again.json()).toEqual({ url });
+  // One painting and one check: the second ask came from the bucket.
+  expect(env.AI.asked).toHaveLength(2);
+});
+
+it('tries once more when the check fails, then gives up', async () => {
+  const env = { AI: ai([false, false]), PICTURES: bucket() };
+  const response = await painterWorker.fetch(ask(page), env);
+  expect([response.status, await response.json()]).toEqual([422, { reason: 'check-failed' }]);
+  expect([...env.PICTURES.files.keys()].filter((k) => k.startsWith('painter/pages/'))).toEqual([]);
+});
+
+it("stops at the day's limit so it can never cost money", async () => {
+  const pictures = bucket();
+  const day = new Date().toISOString().slice(0, 10);
+  pictures.files.set(`painter/days/${day}.json`, {
+    body: JSON.stringify({ used: dailyPictures }),
+    etag: 'x',
+  });
+  const env = { AI: ai([]), PICTURES: pictures };
+  const response = await painterWorker.fetch(ask(page), env);
+  expect([response.status, await response.json()]).toEqual([429, { reason: 'daily-limit' }]);
+  expect(env.AI.asked).toEqual([]);
+});
+
+it('counts every painting of the day', async () => {
+  const pictures = bucket();
+  for (let i = 0; i < 3; i++) expect(await takeOne(pictures, '2027-01-05', 3)).toBe(true);
+  expect(await takeOne(pictures, '2027-01-05', 3)).toBe(false);
+});
+
+it('turns away other sites, a name slot left in, and odd asks', async () => {
+  const env = { AI: ai([]), PICTURES: bucket() };
+  expect((await painterWorker.fetch(ask(page, 'https://example.com'), env)).status).toBe(403);
+  expect((await painterWorker.fetch(ask({ ...page, scene: '{name} waves.' }), env)).status).toBe(
+    400,
+  );
+  expect((await painterWorker.fetch(ask({ scene: 'x'.repeat(701), style: '' }), env)).status).toBe(
+    400,
+  );
+  expect(env.AI.asked).toEqual([]);
+});
+
+it('says when the painter is unavailable instead of failing', async () => {
+  const env = {
+    AI: {
+      async run() {
+        throw new Error('free units used up');
+      },
+    },
+    PICTURES: bucket(),
+  };
+  const response = await painterWorker.fetch(ask(page), env);
+  expect([response.status, await response.json()]).toEqual([
+    503,
+    { reason: 'painter-unavailable' },
+  ]);
+});
+
+it('puts what happens before the look', () => {
+  expect(promptOf(' A fox naps. ', 'Watercolour.')).toBe(
+    "Children's picture book illustration. A fox naps. Watercolour. No words or letters anywhere in the picture.",
+  );
+});
