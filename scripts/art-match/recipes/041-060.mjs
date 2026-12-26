@@ -147,14 +147,15 @@ export const recipes = {
     texture: 'old film grain, slightly yellowed paper, soft vignette',
     line: 'smooth bold black ink lines, round bouncy shapes',
     characters:
-      'bendy characters with arms and legs like rubber hoses, white gloved hands, round bodies, big shoes, bouncing to music',
+      'bendy characters with arms and legs like rubber hoses, plain round hands in the same colour as the body, round bodies, big shoes, bouncing to music',
     faces: 'pie-cut eyes (black ovals with a wedge cut out), big grins, round noses',
     colours: 'black, cream, faded red and old-gold yellow',
     light: 'flat with old-film flicker feel',
     backgrounds: 'simple bouncing trees, smiling clouds and dancing houses',
     layout: 'bouncy, symmetrical, musical scenes, things dancing in rhythm',
     mood: 'bouncy, cheerful and old-timey',
-    avoid: 'any real 1930s cartoon characters, white gloves copied from famous mice',
+    avoid:
+      'any real 1930s cartoon characters, white cartoon gloves, minstrel-era faces (big white mouths, exaggerated lips)',
     fact: 'In the 1920s and 30s cartoon characters had bendy "rubber hose" arms because they were easier and faster to draw for every frame!',
   },
   51: {
