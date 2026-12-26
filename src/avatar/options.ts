@@ -258,6 +258,9 @@ export const paintedOn: Readonly<Record<Kid, AccessoryName | undefined>> = {
 /** The painted companions, each cut into parts that move. */
 export type PaintedPet = 'cat' | 'bunny' | 'fox' | 'pup' | 'moth' | 'wolf';
 
+/** Friends painted in the final style (see `cutPets` in art.ts). */
+export type CutPet = 'lumi' | 'mochi';
+
 /** A friend whose fur, eyes and outfit can change: one with a layer sheet in assets/avatar/pets/layers. */
 export type PetId = keyof typeof petLayersJson;
 
@@ -271,7 +274,9 @@ export interface Companion {
   readonly pet?: PetId;
   /** The painted friend's parts and thumbnail, or the frame of a drawn friend. */
   readonly art:
-    { readonly painted: PaintedPet; readonly thumb: string } | { readonly drawn: number };
+    | { readonly painted: PaintedPet; readonly thumb: string }
+    | { readonly drawn: number }
+    | { readonly cut: CutPet };
 }
 export const companions: readonly Companion[] = [
   { name: 'Nova', kind: 'cat', girl: true, pet: 'cat', art: { painted: 'cat', thumb: 'cp1' } },
@@ -282,14 +287,15 @@ export const companions: readonly Companion[] = [
     pet: 'bunny',
     art: { painted: 'bunny', thumb: 'cp2' },
   },
-  { name: 'Lumi', kind: 'fox', girl: false, pet: 'fox', art: { painted: 'fox', thumb: 'cp3' } },
+  { name: 'Lumi', kind: 'fox', girl: false, pet: 'fox', art: { cut: 'lumi' } },
   { name: 'Luna', kind: 'star pup', girl: true, pet: 'pup', art: { painted: 'pup', thumb: 'cp4' } },
   { name: 'The Moonmoths', kind: 'moths', girl: true, art: { painted: 'moth', thumb: 'cp5' } },
   { name: 'Storm', kind: 'wolf', girl: true, pet: 'wolf', art: { painted: 'wolf', thumb: 'wolf' } },
   { name: 'Barnaby', kind: 'sleepy bear', girl: false, pet: 'bear', art: { drawn: 0 } },
   { name: 'Cheddar', kind: 'moon-cheese mouse', girl: false, pet: 'mouse', art: { drawn: 1 } },
-  { name: 'Lotti', kind: 'axolotl', girl: true, pet: 'axolotl', art: { drawn: 2 } },
+  { name: 'Braille', kind: 'axolotl', girl: true, pet: 'axolotl', art: { drawn: 2 } },
   { name: 'Maple', kind: 'red panda', girl: false, pet: 'redpanda', art: { drawn: 3 } },
+  { name: 'Mochi', kind: 'panda', girl: true, pet: 'panda', art: { cut: 'mochi' } },
 ];
 
 export function companionLabel(c: Companion): string {
@@ -424,6 +430,18 @@ const wardrobes: Readonly<Record<PetId, { head: readonly string[]; body: readonl
       'Bow tie',
       'Bell collar',
       'Star cape',
+    ],
+  },
+  panda: {
+    head: ['Flower crown', 'Bow', 'Sleepy cap', 'Beret', 'Crown', 'Party hat', 'Headphones'],
+    body: [
+      'Bell collar',
+      'Bow tie',
+      'Flower lei',
+      'Ruffle collar',
+      'Star cape',
+      'Party dress',
+      'Bandana',
     ],
   },
   redpanda: {

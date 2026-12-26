@@ -1,9 +1,12 @@
 import { Text } from '@reactive/silk-native';
+import { Image } from 'expo-image';
 import { View } from 'react-native';
 
 import { storybook } from '@/theme/palette';
 
 import {
+  cutPets,
+  cutPetSize,
   drawnAccessoryFrames,
   drawnAccessorySheet,
   drawnPetFrames,
@@ -27,6 +30,7 @@ import {
   petHeadThings,
   petLayers,
   thumbs,
+  type CutPet,
   type PetId,
 } from './options';
 import { markingInk } from './PetLayers';
@@ -169,6 +173,32 @@ export function drawnPetOption(label: string, frame: number): Option {
             from={[(fw - w) / 2, (frame * drawnPetFrames.h + 40) * s]}
             at={[0, 0]}
             size={[w, h]}
+          />
+        </View>
+      );
+    },
+  };
+}
+
+/** A friend painted in the final style, shown by its head and shoulders. */
+export function cutPetOption(label: string, pet: CutPet): Option {
+  return {
+    label,
+    render: ({ w, h }) => {
+      const s = w / (cutPetSize * 0.62);
+      const size = cutPetSize * s;
+      return (
+        <View style={{ width: w, height: h, overflow: 'hidden' }}>
+          <Image
+            source={cutPets[pet]}
+            style={{
+              position: 'absolute',
+              width: size,
+              height: size,
+              left: (w - size) / 2,
+              top: -size * 0.06,
+            }}
+            accessible={false}
           />
         </View>
       );

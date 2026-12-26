@@ -2,7 +2,7 @@ import { Image } from 'expo-image';
 import { View } from 'react-native';
 import Animated, { css } from 'react-native-reanimated';
 
-import { drawnPetFrames, drawnPetSheet, moth, paintedPets } from './art';
+import { cutPets, drawnPetFrames, drawnPetSheet, moth, paintedPets } from './art';
 import { Crop } from './Crop';
 import { companions, companionLabel } from './options';
 import { PetBehind, PetLayers, type PetLook } from './PetLayers';
@@ -153,6 +153,21 @@ export function Companion({
           size={[width, height]}
         />
         {pet ? <PetLayers pet={pet} part="body" look={look} width={width} /> : null}
+      </Animated.View>
+    );
+  } else if ('cut' in art) {
+    const size = 240;
+    box = { left: spot.cx - size / 2, top: spot.bottom - size, width: size, height: size };
+    body = (
+      <Animated.View
+        style={[
+          { width: size, height: size, transformOrigin: '50% 100%' },
+          on && loopMotion.breathe,
+        ]}
+      >
+        {pet ? <PetBehind pet={pet} look={look} width={size} /> : null}
+        <Image source={cutPets[art.cut]} style={{ width: size, height: size }} accessible={false} />
+        {pet ? <PetLayers pet={pet} part="body" look={look} width={size} /> : null}
       </Animated.View>
     );
   } else if (art.painted === 'moth') {

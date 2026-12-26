@@ -43,6 +43,7 @@ import { Stage } from '@/avatar/Stage';
 import {
   colorOption,
   drawnAccessoryOption,
+  cutPetOption,
   drawnPetOption,
   markingOption,
   noneOption,
@@ -332,11 +333,15 @@ function Outfit({
   );
 }
 
-const companionOptions: Option[] = companions.map((c) =>
-  'drawn' in c.art
-    ? drawnPetOption(companionLabel(c), c.art.drawn)
-    : thumbOption(companionLabel(c), c.art.thumb),
-);
+const companionOptions: Option[] = companions.map((c) => friendFace(c, companionLabel(c)));
+
+/** A friend's face, from whichever kind of art it has. */
+function friendFace(c: (typeof companions)[number], name: string): Option {
+  const art = c.art;
+  if ('drawn' in art) return drawnPetOption(name, art.drawn);
+  if ('cut' in art) return cutPetOption(name, art.cut);
+  return thumbOption(name, art.thumb);
+}
 
 /** The dress-up page's tabs, in the order of their icons in the tab sheet. */
 const friendTabs = [
@@ -477,9 +482,7 @@ function Friend({ look, set }: PageProps) {
 
 /** The friend's own face, for its natural fur. */
 function thumbOrDrawn(c: (typeof companions)[number], name: string): Option {
-  const face =
-    'drawn' in c.art ? drawnPetOption(name, c.art.drawn) : thumbOption(name, c.art.thumb);
-  return { ...face, round: true };
+  return { ...friendFace(c, name), round: true };
 }
 
 /** A tab's picture (a hat, a shirt, a paint palette or sparkles), or the paw. */

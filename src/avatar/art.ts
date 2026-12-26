@@ -40,7 +40,10 @@ import bunnyHeadLayers from '@/assets/avatar/pets/layers/bunny-head.png';
 import catBodyLayers from '@/assets/avatar/pets/layers/cat-body.png';
 import catHeadLayers from '@/assets/avatar/pets/layers/cat-head.png';
 import foxBodyLayers from '@/assets/avatar/pets/layers/fox-body.png';
-import foxHeadLayers from '@/assets/avatar/pets/layers/fox-head.png';
+import pandaBodyLayers from '@/assets/avatar/pets/layers/panda-body.png';
+import pandaMarkings from '@/assets/avatar/pets/layers/panda-markings.png';
+import lumiCut from '@/assets/avatar/pets/cut/lumi.png';
+import mochiCut from '@/assets/avatar/pets/cut/mochi.png';
 import mouseBodyLayers from '@/assets/avatar/pets/layers/mouse-body.png';
 import petBodyThingSheet from '@/assets/avatar/pets/things/body.png';
 import petHeadThingSheet from '@/assets/avatar/pets/things/head.png';
@@ -188,6 +191,9 @@ export const paintedPets: Readonly<Record<Exclude<PaintedPetName, 'moth'>, Paint
   wolf: { body: wolfBody, head: wolfHead, w: 187, h: 269, nod: '53.5% 57.6%', height: 196 },
 };
 export const moth = { body: mothBody, wings: [mothWingA, mothWingB], w: 323, h: 214 } as const;
+/** Friends painted in the final style, each one cut-out on a 360 × 360 frame, feet at the bottom middle. */
+export const cutPets = { lumi: lumiCut, mochi: mochiCut } as const;
+export const cutPetSize = 360;
 /** The drawn pets sheet: 280 × 300 frames. */
 export const drawnPetFrames = { w: 280, h: 300, count: 4 } as const;
 /** The pattern tile sheet: 64 × 64 tiles. */
@@ -199,7 +205,8 @@ export const hairSketchFrames = { w: 128, h: 104, count: 9 } as const;
 export const petLayerSheets: Readonly<Record<PetId, { body: number; head?: number }>> = {
   cat: { body: catBodyLayers, head: catHeadLayers },
   bunny: { body: bunnyBodyLayers, head: bunnyHeadLayers },
-  fox: { body: foxBodyLayers, head: foxHeadLayers },
+  fox: { body: foxBodyLayers },
+  panda: { body: pandaBodyLayers },
   pup: { body: pupBodyLayers, head: pupHeadLayers },
   wolf: { body: wolfBodyLayers, head: wolfHeadLayers },
   bear: { body: bearBodyLayers },
@@ -218,6 +225,7 @@ export const petMarkingSheets: Readonly<Record<PetId, number>> = {
   mouse: mouseMarkings,
   axolotl: axolotlMarkings,
   redpanda: redpandaMarkings,
+  panda: pandaMarkings,
 };
 /** The sheets of things a friend wears: 200 × 200 frames (drawn at twice that). */
 export const petThingSheets = { head: petHeadThingSheet, body: petBodyThingSheet } as const;
