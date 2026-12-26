@@ -14,6 +14,7 @@ export const mystery: Recipe = {
   premises: [
     {
       id: 'missing-thing',
+      troubles: ['search', 'object'],
       titles: ['The Case of the Missing {thing.kind}', 'Where Did It Go?'],
       blurb: 'Something precious goes missing, and a trail of little clues leads to a surprise.',
       problem: 'the missing {thing.kind}',
@@ -47,6 +48,7 @@ export const mystery: Recipe = {
     },
     {
       id: 'midnight-sound',
+      troubles: ['night', 'creature', 'fear', 'search'],
       titles: ['The Mystery of the {sound} Sound', 'What Goes {sound}?'],
       blurb: 'A strange sound every night leads to a hidden friend who needs help.',
       problem: 'the mystery sound',
@@ -78,6 +80,7 @@ export const mystery: Recipe = {
     },
     {
       id: 'glowing-trail',
+      troubles: ['search', 'journey', 'night'],
       titles: ['The Glowing Footprints', 'Follow the Glow'],
       blurb: 'Glowing footprints appear overnight, and following them leads somewhere magical.',
       problem: 'the glowing trail',
@@ -109,6 +112,7 @@ export const mystery: Recipe = {
     },
     {
       id: 'secret-door',
+      troubles: ['journey', 'object', 'search'],
       titles: ['The Door That Wasn’t There Yesterday', 'The Secret Door'],
       blurb: 'A little door appears where no door should be. What is behind it?',
       problem: 'the secret door',
@@ -140,6 +144,7 @@ export const mystery: Recipe = {
     },
     {
       id: 'moved-things',
+      troubles: ['search', 'night', 'creature'],
       titles: ['Who Moved Everything?', 'The Mixed-Up Morning'],
       blurb: 'Every night, things get moved around. Who is doing it, and why?',
       problem: 'the moving-things mystery',
@@ -172,6 +177,7 @@ export const mystery: Recipe = {
     },
     {
       id: 'message-bottle',
+      troubles: ['message', 'search', 'journey'],
       titles: ['The Message in a Bottle', 'A Letter from Far Away'],
       blurb: 'A message arrives from someone far away, with a puzzle inside.',
       problem: 'the puzzle in the message',
@@ -204,6 +210,7 @@ export const mystery: Recipe = {
     },
     {
       id: 'shrinking-garden',
+      troubles: ['creature', 'search', 'night'],
       titles: ['The Nibbled Garden', 'Who Nibbled the Garden?'],
       blurb: 'Someone is nibbling the garden every night, and the answer is a happy surprise.',
       problem: 'the nibbled garden',
@@ -235,6 +242,7 @@ export const mystery: Recipe = {
     },
     {
       id: 'stars-shapes',
+      troubles: ['night', 'message'],
       titles: ['The Stars That Spelled a Word', 'A Message in the Stars'],
       blurb: 'The stars start forming letters, and someone up there is trying to say something.',
       problem: 'the star message',
@@ -264,70 +272,6 @@ export const mystery: Recipe = {
       ),
       words: ['stars', 'star', 'sky', 'letters', 'message', 'night', 'twinkle'],
     },
-  ],
-  middles: [
-    line(
-      '{pal} wanted to help.',
-      '{pal} came along with a notebook. “Every good mystery needs a notebook,” {pal} said, writing down CLUE in big letters.',
-    ),
-    line(
-      'They looked everywhere.',
-      'They searched high and low, past {place.see}. Every corner might hold a clue.',
-    ),
-    line(
-      'Was it a ghost? No!',
-      '“Maybe it’s a ghost,” said {buddy}, eyes wide. {name} laughed. “Ghosts don’t eat snacks. This is someone real.”',
-    ),
-    line(
-      'Hmm. A list of ideas.',
-      'They made a list of ideas. A sneaky squirrel? The wind? A wizard? {name} crossed them out one by one.',
-    ),
-  ],
-  tries: [
-    line(
-      'They waited. Nothing!',
-      'They hid and waited for a very long time. Nothing happened, except that {buddy} fell asleep and snored.',
-    ),
-    line(
-      'A wrong guess!',
-      '“I know who it is!” said {buddy}, pointing at a cat. The cat just yawned. It had been asleep all day. Wrong guess.',
-    ),
-    line(
-      'The clue went cold.',
-      'Then the trail stopped. No more footprints, no more crumbs. They were stuck.',
-    ),
-    line(
-      'Hmm. Not that way.',
-      'They tried going left, but it was a dead end. They tried going right, but it went in a circle.',
-    ),
-  ],
-  climaxes: [
-    line(
-      'Shh! There it is!',
-      'Then, at last, {name} heard something. Everyone held their breath. Slowly, slowly, {name} peeked around the corner...',
-    ),
-    line(
-      'The answer was close!',
-      'All the clues pointed to one spot. {name} took a step closer, then another. The answer was right there.',
-    ),
-    line(
-      'Look! Who is that?',
-      'Something moved. {buddy} grabbed {name}’s hand. Together they pushed the leaves aside and looked...',
-    ),
-  ],
-  aftermaths: [
-    line(
-      'Mystery solved!',
-      '“Mystery solved!” said {name}. {pal} cheered and drew a big gold star in the air with one paw.',
-    ),
-    line(
-      'A new friend!',
-      'The mystery was over, but something better had begun. {friend} came over to visit, and everyone shared {food}.',
-    ),
-    line(
-      'All the clues made sense.',
-      'Now every clue made sense: the tracks, the crumbs, the little sounds. {name} smiled. The best mysteries end with a friend.',
-    ),
   ],
   endings: [
     {
