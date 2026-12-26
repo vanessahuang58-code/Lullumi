@@ -14,6 +14,7 @@ import { Stack as Screen } from 'expo-router';
 import { Suspense, useEffect, useState } from 'react';
 import { StyleSheet } from 'react-native';
 
+import { getLanguage, languageNames, languages, setLanguage } from '@/language/language';
 import {
   clearSafetyNotes,
   getSafetyLog,
@@ -37,7 +38,7 @@ const opening = 'Opening the grown-ups area…';
 const confirmMs = 4000;
 
 /**
- * The grown-ups area: how many new stories a day, and safety notes from the story maker, behind a quick
+ * The grown-ups area: the books' language, how many new stories a day, and safety notes from the story maker, behind a quick
  * question a young child can't answer.
  */
 export function GrownUps() {
@@ -55,6 +56,7 @@ export function GrownUps() {
           ) : open ? (
             <Suspense fallback={<Waiting text={opening} />}>
               <Stack gap="6">
+                <BookLanguage />
                 <StoriesPerDay />
                 <SafetyNotes />
               </Stack>
@@ -149,6 +151,44 @@ function StoriesPerDay() {
               onPress={() => void ctrl.fetch(setPerDay, { perDay })}
             >
               {perDay ?? 'No limit'}
+            </Button>
+          );
+        })}
+      </Inline>
+    </Stack>
+  );
+}
+
+// Said in all three languages, so a grown-up who reads any of them finds it.
+const aboutLanguage =
+  'The language your child’s books are read in. Books not translated yet stay in English. · El idioma de los libros. Los que aún no están traducidos siguen en inglés. · 故事书的语言。还没有翻译的书仍然是英文。';
+
+function BookLanguage() {
+  const ctrl = useController();
+  const { language } = useSuspense(getLanguage);
+  return (
+    <Stack gap="3">
+      <Tooltip.Root>
+        <Tooltip.Trigger accessibilityHint={aboutLanguage} style={styles.trigger}>
+          <Heading level="2" size="md">
+            🌎 Language · Idioma · 语言 ⓘ
+          </Heading>
+        </Tooltip.Trigger>
+        <Tooltip.Content>{aboutLanguage}</Tooltip.Content>
+      </Tooltip.Root>
+      <Inline gap="2" wrap="wrap" accessibilityRole="radiogroup" accessibilityLabel="Language">
+        {languages.map((each) => {
+          const selected = each === language;
+          return (
+            <Button
+              key={each}
+              tone="accent"
+              variant={selected ? 'solid' : 'soft'}
+              accessibilityRole="radio"
+              {...a11yState({ checked: selected })}
+              onPress={() => void ctrl.fetch(setLanguage, { language: each })}
+            >
+              {languageNames[each]}
             </Button>
           );
         })}

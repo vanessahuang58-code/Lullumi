@@ -19,8 +19,7 @@ need a check on a device.
 ## Choices to keep
 
 - **Web**: a static export in Cloudflare storage. Every push to `main` publishes it
-  (`scripts/publish-site.mjs`) to `https://test.lullumi.app`, and to GitHub Pages under `/Lullumi`
-  until `https://lullumi.app` is on; every pull request gets a preview at
+  (`scripts/publish-site.mjs`) to `https://lullumi.app`; every pull request gets a preview at
   `https://preview.lullumi.app/pr-<N>/`. `EXPO_BASE_URL` holds the sub-path. There is no server:
   Cloudflare rewrites `/library` to `library.html`.
 - **Publishing** needs no key: `cloudflare/publish.js` takes files from this repository's GitHub
