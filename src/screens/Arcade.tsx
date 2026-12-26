@@ -96,7 +96,8 @@ function Machine({ game, canPlay }: { readonly game: GameInfo; readonly canPlay:
           contentFit="contain"
           accessible={false}
           alt=""
-          style={styles.host}
+          // Only the picture fades on a game this device can't play, so the words stay easy to read.
+          style={[styles.host, !canPlay && styles.faded]}
         />
         <Stack gap="1" style={styles.shrink}>
           <Heading level="2" size="sm">
@@ -108,6 +109,11 @@ function Machine({ game, canPlay }: { readonly game: GameInfo; readonly canPlay:
           <Text role="label" tone="accent">
             {`${game.icon} with ${game.host.name}`}
           </Text>
+          {canPlay ? null : (
+            <Text role="label" tone="secondary">
+              Needs Chrome on a computer for now
+            </Text>
+          )}
         </Stack>
       </Inline>
     </Card>
@@ -152,7 +158,8 @@ function Machine({ game, canPlay }: { readonly game: GameInfo; readonly canPlay:
 const styles = StyleSheet.create({
   shrink: { flexShrink: 1 },
   grow: { flex: 1, flexShrink: 1 },
-  off: { opacity: 0.5 },
+  off: { borderStyle: 'dashed' },
+  faded: { opacity: 0.45 },
   host: { width: 72, height: 88 },
   // The Lullumi line of icy blue and purple light.
   machine: {
