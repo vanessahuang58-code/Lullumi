@@ -159,3 +159,19 @@ export const logOut = new Endpoint(
   },
   { schema: Account, name: 'logOut', sideEffect: true },
 );
+
+/**
+ * Deletes the signed-in parent's account for good (the project's
+ * `delete_my_account` function, in supabase/migrations), then forgets the
+ * login on this device.
+ */
+export const deleteAccount = new Endpoint(
+  async () => {
+    if (!accountsReady) return signedOut;
+    const { error } = await accounts().rpc('delete_my_account');
+    if (error) throw explain(error);
+    await accounts().auth.signOut({ scope: 'local' });
+    return signedOut;
+  },
+  { schema: Account, name: 'deleteAccount', sideEffect: true },
+);
