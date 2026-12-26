@@ -1,15 +1,19 @@
 import { ErrorBoundary, useSuspense } from '@data-client/react';
 import { Button, Stack } from '@reactive/silk-native';
 import { Link, Stack as Screen, useLocalSearchParams, useRouter } from 'expo-router';
-import { Suspense, useEffect } from 'react';
+import { Suspense, useDeferredValue, useEffect, useMemo, useState } from 'react';
 
+import { artStyles } from '@/artStyles/catalog';
+import { recommend } from '@/artStyles/recommend';
+import { StylePicker } from '@/artStyles/StylePicker';
 import { BookReader } from '@/reader/BookReader';
 import type { Book } from '@/reader/books';
 import { getMadeStory, getStoryMakerReady } from '@/storyMaker/endpoints';
+import { kindHint } from '@/storyMaker/kindHints';
 import { pictureOf } from '@/storyMaker/pictures';
 import { IdeaBox, KindPicker, MakeRow, StoryStopCard } from '@/storyMaker/StoryStart';
 import { TrueBookPicker } from '@/storyMaker/TrueBookPicker';
-import { useStoryStarter } from '@/storyMaker/useStoryStarter';
+import { useStoryStarter, type StoryStarter } from '@/storyMaker/useStoryStarter';
 import { ChoiceChips } from '@/ui/ChoiceChips';
 import { GlowHeading } from '@/ui/GlowHeading';
 import { Glass } from '@/ui/Glass';
@@ -141,11 +145,33 @@ function MakeForm({ isTrue }: { readonly isTrue: boolean }) {
             <>
               <IdeaBox spoken starter={starter} />
               <KindPicker spoken starter={starter} />
-              <MakeRow starter={starter} />
+              <LookAndMake starter={starter} />
             </>
           )}
         </Stack>
       </Glass>
     </SkyPage>
+  );
+}
+
+/** The looks that fit the idea, to pick one for the pictures, then the button that makes the story. */
+function LookAndMake({ starter }: { readonly starter: StoryStarter }) {
+  const { idea, kind } = starter;
+  const [picked, setPicked] = useState<number | undefined>(undefined);
+  // Worked out again as the child types (without holding up typing).
+  const lookFor = useDeferredValue(idea);
+  const looks = useMemo(
+    () => recommend(lookFor, artStyles, { bedtime: (kind ?? kindHint(lookFor)) === 'bedtime' }),
+    [lookFor, kind],
+  );
+  // A pick that no longer suits the story (a day style once it is a bedtime story) is dropped.
+  const pickedStyle = [...looks.top, ...looks.more].some((r) => r.style.number === picked)
+    ? picked
+    : undefined;
+  return (
+    <>
+      <StylePicker top={looks.top} more={looks.more} picked={pickedStyle} onPick={setPicked} />
+      <MakeRow starter={starter} make={() => starter.make(pickedStyle)} />
+    </>
   );
 }

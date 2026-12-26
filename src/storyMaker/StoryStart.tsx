@@ -227,7 +227,7 @@ export function MakeRow({
           tone="accent"
           size="lg"
           disabled={!starter || making || talking || !ready}
-          onPress={make}
+          onPress={() => make?.()}
           style={byDay && styles.make}
         >
           <Words style={byDay && styles.makeWords}>{making ? '🪄 Mixing…' : `🪄 ${label}`}</Words>

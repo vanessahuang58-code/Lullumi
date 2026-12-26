@@ -2,6 +2,7 @@ import { Collection, Endpoint, Entity, Invalidate } from '@data-client/endpoint'
 
 import { isTrying } from '@/account/accounts';
 import { isSignedIn } from '@/account/session';
+import { styleForStory } from '@/artStyles/forStory';
 import type { StarterStory } from '@/stories/starter/types';
 import { bookmarkName } from '@/reader/settings';
 import { findWorry } from '@/safety/worry';
@@ -73,7 +74,7 @@ function savedIds(): readonly string[] {
   return Array.isArray(saved) ? saved : [];
 }
 
-type SavedStory = Pick<MadeStory, 'id' | 'story' | 'kind' | 'heard' | 'place'>;
+type SavedStory = Pick<MadeStory, 'id' | 'story' | 'kind' | 'heard' | 'place' | 'pictureStyle'>;
 
 /** A saved story, or undefined when it is gone or can't be read. */
 function savedStory(id: string): SavedStory | undefined {
@@ -110,7 +111,10 @@ function savedNotebook(): Notebook {
 }
 
 /** What the screen asks for; the notebook is added here. */
-export type MakeStoryInput = Omit<StoryRequest, 'notebook'>;
+export type MakeStoryInput = Omit<StoryRequest, 'notebook'> & {
+  /** The art style the family picked; the story's best fit is saved when it doesn't suit it. */
+  readonly pictureStyle?: number;
+};
 
 class NoStoryLeftError extends Error {
   override message = 'No new story is left to make';
@@ -138,6 +142,7 @@ async function makeAndKeep(
     kind: made.kind,
     heard: made.heard,
     place: made.place,
+    pictureStyle: made.pictureStyle,
   };
   const gone = keepStory(values.id).map((old) => ({ id: old }));
   save(storyName(values.id), values);
@@ -153,13 +158,24 @@ const madeSchema = {
 
 /** Makes a new story from the family's idea, and writes what it used in the child's notebook. */
 export const makeStory = new Endpoint(
-  (input: MakeStoryInput) => {
+  ({ pictureStyle, ...input }: MakeStoryInput) => {
     let entry: NotebookEntry;
     return makeAndKeep(
       async () => {
         const made = await makeSafely(input);
         entry = made.entry;
-        return made;
+        return {
+          ...made,
+          pictureStyle: styleForStory(
+            input.idea,
+            {
+              title: made.story.title,
+              bedtime: made.kind === 'bedtime' || made.story.mood === 'bedtime',
+              scenes: made.story.scenes,
+            },
+            pictureStyle,
+          ),
+        };
       },
       // Read the notebook again: another story may have been made meanwhile.
       () => save(notebookName, writeInNotebook(savedNotebook(), entry)),

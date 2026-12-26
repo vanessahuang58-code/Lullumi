@@ -69,11 +69,12 @@ export function useStoryStarter() {
     }
   }
 
-  const makeFrom = (storyIdea: string, storyKind: StoryKind | undefined) =>
+  const makeFrom = (storyIdea: string, storyKind: StoryKind | undefined, pictureStyle?: number) =>
     open(() =>
       ctrl.fetch(makeStory, {
         idea: storyIdea,
         ...(storyKind && { kind: storyKind }),
+        ...(pictureStyle !== undefined && { pictureStyle }),
         mood: storyKind === 'bedtime' ? 'bedtime' : 'daytime',
         // Words the child is reading now: the parent's easier or harder setting counts.
         grade: stretchedGrade(settings.grade, settings.words),
@@ -103,9 +104,9 @@ export function useStoryStarter() {
     /** Set when a story can't be started now; `StoryStopCard` says why. */
     stop,
     /** Checks the idea and makes a story from it, unless it worried Lumi. */
-    make: () => {
+    make: (pictureStyle?: number) => {
       const checked = kindWords.finish();
-      if (!checked.worried) void makeFrom(checked.text, kind);
+      if (!checked.worried) void makeFrom(checked.text, kind, pictureStyle);
     },
     /** Checks what the child typed and makes a true book, unless it worried Lumi. */
     makeTrue: (book: TrueBookInput) => {
