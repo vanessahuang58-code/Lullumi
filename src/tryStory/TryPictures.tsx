@@ -127,7 +127,8 @@ function SquarePicture({
 
 /** About how wide a bold rounded letter is, as a share of its size, rounded up. */
 function letterWidth(letter: string) {
-  // Wide letters, and emoji and scripts whose letters fill a square.
+  if (/\p{Extended_Pictographic}/u.test(letter)) return 1.4;
+  // Wide letters, and scripts whose letters fill a square.
   if (/[mw]|[^\p{Script=Latin}\s'’-]/iu.test(letter)) return 1;
   return letter === letter.toLowerCase() ? 0.64 : 0.76;
 }
