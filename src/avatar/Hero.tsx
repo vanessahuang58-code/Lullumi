@@ -15,6 +15,7 @@ import {
   wornSheet,
 } from './art';
 import { Crop } from './Crop';
+import { heldThing, topHolding } from './holding';
 import { kidSheets } from './kid-sheets';
 import type { LookValues } from './look';
 import { bags, pieceFor } from './pieces';
@@ -93,6 +94,8 @@ const legFrame = { skin: 0, shade: 1, count: 2 } as const;
 /** The leg going into the shoe, then the shoe. Boots have it all again, cut to stay under a hem. */
 const shoeFrame = { skin: 0, shape: 1, shade: 2, count: 3 } as const;
 const topFrame = { skin: 0, shape: 1, shade: 2, count: 3 } as const;
+/** Each layer of a hand is its skin, then its shade with the thing it holds. */
+const handFrame = { under: 0, over: 2 } as const;
 const bottomFrame = { shape: 0, shade: 1, count: 2 } as const;
 
 /** One frame of a layer sheet, where it sits on the kid. */
@@ -175,7 +178,13 @@ export function Hero({
           ) : null,
         )}
         {head ? <HairBehind look={headLook} hat={hat} magic={magic} /> : null}
-        {clothes ? <Clothes look={look} bag={worn.find((a) => a.sheet === 'held')} /> : null}
+        {clothes ? (
+          <Clothes
+            look={look}
+            bag={worn.find((a) => a.sheet === 'held')}
+            hand={worn.find((a) => a.sheet === 'hand')}
+          />
+        ) : null}
         {painted.map((a) =>
           a.place === 'head' ? null : <PieceOn key={a.name} look={look} name={a.frame} />,
         )}
@@ -367,9 +376,11 @@ function Head({
 function Clothes({
   look,
   bag,
+  hand,
 }: {
   readonly look: LookValues;
   readonly bag: Accessory | undefined;
+  readonly hand: Accessory | undefined;
 }) {
   const {
     outfits,
@@ -388,7 +399,11 @@ function Clothes({
   const { boots } = shoeStyles[look.shoeStyle]!;
   const tucked = !bare && boots && bottom?.slim;
   const legs = { source: sheets.legs, box: legBox, count: legFrame.count };
-  const top = { source: sheets.tops[look.outfit]!.sheet, box: outfit.box, count: topFrame.count };
+  const thing = hand && heldThing(look.kid, hand.frame);
+  const garment = thing
+    ? topHolding(look.kid, look.outfit)
+    : { ...sheets.tops[look.outfit]!, box: outfit.box };
+  const top = { source: garment.sheet, box: garment.box, count: topFrame.count };
   const topColor = garmentColor(look, 'top', look.topColor);
   const bottomColor = garmentColor(look, 'bottom', look.bottomColor);
   // Slim trousers go on down into the boots, where a bare leg would show.
@@ -413,10 +428,11 @@ function Clothes({
         />
       ) : null}
       {tucked ? shoes : null}
+      {thing ? <InHand {...thing} skin={skin} layer="under" /> : null}
       <Frame {...top} index={topFrame.skin} tint={skin} />
       <Cloth
-        sheet={sheets.tops[look.outfit]!}
-        box={outfit.box}
+        sheet={garment}
+        box={garment.box}
         frames={topFrame}
         garment="top"
         pick={outfit.own ? 0 : look.top}
@@ -425,6 +441,29 @@ function Clothes({
       {bag ? (
         <Bag name={bag.frame} kid={look.kid} grip={outfit.pocket ? gripPocket : grip} />
       ) : null}
+      {thing ? <InHand {...thing} skin={skin} layer="over" /> : null}
+    </>
+  );
+}
+
+/** The closed hand around a thing: the part up the sleeve, or the hand and the thing over it. */
+export function InHand({
+  source,
+  box,
+  skin,
+  layer,
+}: {
+  readonly source: number;
+  readonly box: readonly [number, number, number, number];
+  readonly skin: string;
+  readonly layer: keyof typeof handFrame;
+}) {
+  const sheet = { source, box, count: 4 };
+  const index = handFrame[layer];
+  return (
+    <>
+      <Frame {...sheet} index={index} tint={skin} />
+      <Frame {...sheet} index={index + 1} />
     </>
   );
 }

@@ -34,7 +34,7 @@ ROWS = {
 }
 # Where the background may show inside the outline: between arm and side, and between the legs.
 GAPS = {
-    'girl': [(130, 225, 195, 335), (240, 225, 285, 360), (165, 330, 262, 560)],
+    'girl': [(130, 225, 195, 335), (130, 335, 145, 362), (240, 225, 285, 360), (165, 330, 262, 560)],
     'boy': [(95, 300, 145, 440), (225, 300, 275, 440), (120, 480, 260, 720)],
 }
 slug = lambda name: name.lower().replace(' ', '-').replace("'", '')
