@@ -33,7 +33,6 @@ import {
   garmentColor,
   bottomOf,
   looseBottoms,
-  freeHairColors,
   hairColors,
   neonHair,
   heights,
@@ -68,7 +67,7 @@ import {
   wordOption,
 } from '@/avatar/swatches';
 import { Zoom } from '@/avatar/zoom';
-import { getPrizes, ownAccessories, prizeKey } from '@/prizes/prizes';
+import { getPrizes, ownAccessories, ownHairColors } from '@/prizes/prizes';
 import { storybook } from '@/theme/palette';
 import { Loaded } from '@/ui/Loaded';
 import { ReadToMe } from '@/ui/ReadToMe';
@@ -565,10 +564,7 @@ function KidChoices({
   );
   switch (tab) {
     case 'Hair': {
-      // The free colours, then the ones won, by their places in the whole list.
-      const colors = hairColors.flatMap(([name], i) =>
-        i < freeHairColors || won.includes(prizeKey({ kind: 'hair', name })) ? [i] : [],
-      );
+      const colors = ownHairColors(won);
       return (
         <>
           <Choices

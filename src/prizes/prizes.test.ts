@@ -12,6 +12,7 @@ import {
   boxCount,
   fillBoxes,
   ownAccessories,
+  ownHairColors,
   Prizes,
   prizeKey,
   wearPrize,
@@ -91,7 +92,10 @@ describe('prizes', () => {
   it('show in the builder only once won', () => {
     const hat = accessories.findIndex((a) => a.name === 'Witch hat');
     expect(ownAccessories('girl', [])).not.toContain(hat);
-    expect(ownAccessories('girl', ['accessory:Witch hat'])).toContain(hat);
+    expect(ownAccessories('girl', ['accessory:Witch hat'])[0]).toBe(hat);
+    const { name } = prizeHair[0]!;
+    expect(ownHairColors([])).toHaveLength(freeHairColors);
+    expect(ownHairColors([`hair:${name}`])[0]).toBe(freeHairColors);
   });
 
   it('can be put on, once', () => {

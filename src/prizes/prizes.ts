@@ -2,7 +2,14 @@ import { Endpoint, Entity } from '@data-client/endpoint';
 
 import type { LookValues } from '@/avatar/look';
 import { toggleAccessory } from '@/avatar/look';
-import { accessories, accessoriesFor, hairColors, kidLayers, type Kid } from '@/avatar/options';
+import {
+  accessories,
+  accessoriesFor,
+  freeHairColors,
+  hairColors,
+  kidLayers,
+  type Kid,
+} from '@/avatar/options';
 import { prizeHair, prizeThemes, type PrizeTheme } from '@/avatar/prizeItems';
 import { loadSaved, save } from '@/storage/device';
 
@@ -121,12 +128,22 @@ export function wearPrize(look: LookValues, { kind, name }: Prize): LookValues {
   return { ...look, accessories: toggleAccessory(look.accessories, index) };
 }
 
-/** The accessories the builder offers a kid: the free ones, and the prizes this child has won. */
+/** The accessories the builder offers a kid: the prizes this child has won, then the free ones. */
 export function ownAccessories(kid: Kid, won: readonly string[]): readonly number[] {
-  return accessoriesFor(kid).filter((a) => {
-    const { of, name } = accessories[a]!;
-    return !of || won.includes(prizeKey({ kind: 'accessory', name }));
-  });
+  const all = accessoriesFor(kid);
+  const prizes = all.filter((a) =>
+    won.includes(prizeKey({ kind: 'accessory', name: accessories[a]!.name })),
+  );
+  return [...prizes, ...all.filter((a) => !accessories[a]!.of)];
+}
+
+/** The hair colours the builder offers, in the same order: won, then free. */
+export function ownHairColors(won: readonly string[]): readonly number[] {
+  const all = hairColors.map((_, i) => i);
+  return [
+    ...all.filter((i) => won.includes(prizeKey({ kind: 'hair', name: hairColors[i]![0] }))),
+    ...all.slice(0, freeHairColors),
+  ];
 }
 
 const savedName = 'prizes';
