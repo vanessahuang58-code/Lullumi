@@ -20,6 +20,25 @@ import girlHoldPirateOutfit from '@/assets/avatar/kids/girl/top-pirate-outfit-ho
 import girlHeldCone from '@/assets/avatar/kids/girl/held-cone.webp';
 import girlHeldPop from '@/assets/avatar/kids/girl/held-pop.webp';
 import girlHeldStarSword from '@/assets/avatar/kids/girl/held-starSword.webp';
+import girlStrapStarBlouse from '@/assets/avatar/kids/girl/strap-star-blouse.webp';
+import girlStrapMoonHoodie from '@/assets/avatar/kids/girl/strap-moon-hoodie.webp';
+import girlStrapCableKnitSweater from '@/assets/avatar/kids/girl/strap-cable-knit-sweater.webp';
+import girlStrapFlutterTop from '@/assets/avatar/kids/girl/strap-flutter-top.webp';
+import girlStrapStarTee from '@/assets/avatar/kids/girl/strap-star-tee.webp';
+import girlStrapSoftLongSleeve from '@/assets/avatar/kids/girl/strap-soft-long-sleeve.webp';
+import girlStrapStarSweater from '@/assets/avatar/kids/girl/strap-star-sweater.webp';
+import girlStrapChunkyCardigan from '@/assets/avatar/kids/girl/strap-chunky-cardigan.webp';
+import girlStrapBomberJacket from '@/assets/avatar/kids/girl/strap-bomber-jacket.webp';
+import girlStrapZipHoodie from '@/assets/avatar/kids/girl/strap-zip-hoodie.webp';
+import girlStrapDenimJacket from '@/assets/avatar/kids/girl/strap-denim-jacket.webp';
+import girlStrapStarDress from '@/assets/avatar/kids/girl/strap-star-dress.webp';
+import girlStrapRuffleDress from '@/assets/avatar/kids/girl/strap-ruffle-dress.webp';
+import girlStrapCollarDress from '@/assets/avatar/kids/girl/strap-collar-dress.webp';
+import girlStrapPinafore from '@/assets/avatar/kids/girl/strap-pinafore.webp';
+import girlStrapOveralls from '@/assets/avatar/kids/girl/strap-overalls.webp';
+import girlStrapLongOveralls from '@/assets/avatar/kids/girl/strap-long-overalls.webp';
+import girlStrapKarateUniform from '@/assets/avatar/kids/girl/strap-karate-uniform.webp';
+import girlStrapPirateOutfit from '@/assets/avatar/kids/girl/strap-pirate-outfit.webp';
 import boyHoldZipHoodie from '@/assets/avatar/kids/boy/top-zip-hoodie-hold.webp';
 import boyHoldZipHoodiePattern from '@/assets/avatar/kids/boy/top-zip-hoodie-hold-pattern.webp';
 import boyHoldStarJacket from '@/assets/avatar/kids/boy/top-star-jacket-hold.webp';
@@ -49,6 +68,20 @@ import boyHeldBriefcase from '@/assets/avatar/kids/boy/held-briefcase.webp';
 import boyHeldCone from '@/assets/avatar/kids/boy/held-cone.webp';
 import boyHeldPirateSword from '@/assets/avatar/kids/boy/held-pirateSword.webp';
 import boyHeldPop from '@/assets/avatar/kids/boy/held-pop.webp';
+import boyStrapZipHoodie from '@/assets/avatar/kids/boy/strap-zip-hoodie.webp';
+import boyStrapStarJacket from '@/assets/avatar/kids/boy/strap-star-jacket.webp';
+import boyStrapPoloShirt from '@/assets/avatar/kids/boy/strap-polo-shirt.webp';
+import boyStrapFleeceDenimJacket from '@/assets/avatar/kids/boy/strap-fleece-denim-jacket.webp';
+import boyStrapVarsityJacket from '@/assets/avatar/kids/boy/strap-varsity-jacket.webp';
+import boyStrapFlannelShirt from '@/assets/avatar/kids/boy/strap-flannel-shirt.webp';
+import boyStrapStarSweatshirt from '@/assets/avatar/kids/boy/strap-star-sweatshirt.webp';
+import boyStrapSportyTee from '@/assets/avatar/kids/boy/strap-sporty-tee.webp';
+import boyStrapQuarterZipSweater from '@/assets/avatar/kids/boy/strap-quarter-zip-sweater.webp';
+import boyStrapSuitJacket from '@/assets/avatar/kids/boy/strap-suit-jacket.webp';
+import boyStrapWolfPoloLook from '@/assets/avatar/kids/boy/strap-wolf-polo-look.webp';
+import boyStrapKarateUniform from '@/assets/avatar/kids/boy/strap-karate-uniform.webp';
+import boyStrapPirateOutfit from '@/assets/avatar/kids/boy/strap-pirate-outfit.webp';
+import boyStrapBasketballSet from '@/assets/avatar/kids/boy/strap-basketball-set.webp';
 
 import holdingJson from './holding.json';
 import { kidSheets } from './kid-sheets';
@@ -111,9 +144,51 @@ const held: Readonly<Record<Kid, Readonly<Record<string, number>>>> = {
   },
 };
 
+/** A guitar's strap, on the shoulder and behind the hip, over each top. */
+const straps: Readonly<Record<Kid, readonly number[]>> = {
+  girl: [
+    girlStrapStarBlouse,
+    girlStrapMoonHoodie,
+    girlStrapCableKnitSweater,
+    girlStrapFlutterTop,
+    girlStrapStarTee,
+    girlStrapSoftLongSleeve,
+    girlStrapStarSweater,
+    girlStrapChunkyCardigan,
+    girlStrapBomberJacket,
+    girlStrapZipHoodie,
+    girlStrapDenimJacket,
+    girlStrapStarDress,
+    girlStrapRuffleDress,
+    girlStrapCollarDress,
+    girlStrapPinafore,
+    girlStrapOveralls,
+    girlStrapLongOveralls,
+    girlStrapKarateUniform,
+    girlStrapPirateOutfit,
+  ],
+  boy: [
+    boyStrapZipHoodie,
+    boyStrapStarJacket,
+    boyStrapPoloShirt,
+    boyStrapFleeceDenimJacket,
+    boyStrapVarsityJacket,
+    boyStrapFlannelShirt,
+    boyStrapStarSweatshirt,
+    boyStrapSportyTee,
+    boyStrapQuarterZipSweater,
+    boyStrapSuitJacket,
+    boyStrapWolfPoloLook,
+    boyStrapKarateUniform,
+    boyStrapPirateOutfit,
+    boyStrapBasketballSet,
+  ],
+};
+
 const boxes = holdingJson as unknown as {
   readonly tops: Readonly<Record<Kid, Readonly<Record<string, Box>>>>;
   readonly held: Readonly<Record<Kid, Readonly<Record<string, Box>>>>;
+  readonly straps: Readonly<Record<Kid, Readonly<Record<string, Box>>>>;
 };
 
 /** The top to draw on a kid whose hand holds something. */
@@ -121,6 +196,12 @@ export function topHolding(kid: Kid, outfit: number) {
   const { name, box } = kidLayers[kid].outfits[outfit]!;
   const { sheet, pattern = kidSheets[kid].tops[outfit]!.pattern } = tops[kid][outfit]!;
   return { sheet, pattern, box: boxes.tops[kid][name] ?? box };
+}
+
+/** The strap across an outfit's top. */
+export function strapOver(kid: Kid, outfit: number) {
+  const { name } = kidLayers[kid].outfits[outfit]!;
+  return { source: straps[kid][outfit]!, box: boxes.straps[kid][name]! };
 }
 
 /** A held thing's sheet, and where it sits on the kid. */
