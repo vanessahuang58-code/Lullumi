@@ -153,7 +153,7 @@ export const logOut = new Endpoint(
     if (accountsReady) {
       const { error } = await accounts().auth.signOut({ scope: 'local' });
       // The login on this device can be gone even when the service couldn't be told.
-      if (error && (await accounts().auth.getSession()).data.session) throw explain(error);
+      if (error && (await isSignedIn())) throw explain(error);
     }
     return signedOut;
   },
@@ -167,10 +167,12 @@ export const logOut = new Endpoint(
  */
 export const deleteAccount = new Endpoint(
   async () => {
-    if (!accountsReady) return signedOut;
+    if (!accountsReady) throw new AccountProblem('Accounts aren’t open yet.');
     const { error } = await accounts().rpc('delete_my_account');
     if (error) throw explain(error);
-    await accounts().auth.signOut({ scope: 'local' });
+    const { error: signOutError } = await accounts().auth.signOut({ scope: 'local' });
+    if (signOutError && (await isSignedIn()))
+      throw new AccountProblem('Your account is deleted. Please reload the page to finish.');
     return signedOut;
   },
   { schema: Account, name: 'deleteAccount', sideEffect: true },

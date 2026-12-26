@@ -32,7 +32,7 @@ const promises = [
   {
     icon: '🗝️',
     text: 'You’re in charge.',
-    more: 'Take back this OK any time: delete your account in the grown-ups area, and clear Lullumi’s data on this device.',
+    more: 'Take back this OK any time: log in and delete your account in the grown-ups area, and clear Lullumi’s data on this device.',
   },
 ] as const;
 
