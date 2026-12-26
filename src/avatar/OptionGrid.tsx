@@ -148,7 +148,13 @@ const styles = StyleSheet.create({
     borderColor: '#FFFFFF',
     transform: [{ rotate: '-45deg' }],
   },
-  arrow: { width: 32, height: 56, alignItems: 'center', justifyContent: 'center' },
+  arrow: {
+    width: 44,
+    height: 56,
+    marginHorizontal: -4,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   arrowOff: { opacity: 0.35 },
   chevron: {
     width: 15,

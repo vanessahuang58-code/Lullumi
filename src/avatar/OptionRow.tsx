@@ -170,7 +170,13 @@ const styles = StyleSheet.create({
     borderColor: storybook.picked,
     boxShadow: `0 0 0 3px ${storybook.swatchRing}, 0 0 10px ${storybook.pickedGlow}`,
   },
-  arrow: { width: 32, height: 44, alignItems: 'center', justifyContent: 'center' },
+  arrow: {
+    width: 44,
+    height: 44,
+    marginHorizontal: -4,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   chevron: {
     width: 13,
     height: 13,

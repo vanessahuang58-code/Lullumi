@@ -611,7 +611,7 @@ function KidChoices({
             options={heights.map(([name]) => wordOption(name))}
             picked={look.height}
             onPick={pick('outfit', 'height')}
-            size={{ w: 100, h: 48 }}
+            size={{ w: 100, h: 51 }}
           />
         </>
       );
@@ -983,7 +983,7 @@ function Friend({ look, set }: { readonly look: LookValues; readonly set: Setter
             options={petEyeColors.map(([name, color]) => colorOption(name, color || '#3A2620'))}
             picked={look.petEye}
             onPick={set('petEye')}
-            size={{ w: 36, h: 36 }}
+            size={{ w: 44, h: 44 }}
           />
         ) : null}
       </View>
@@ -1182,7 +1182,7 @@ const styles = StyleSheet.create({
     borderColor: 'transparent',
   },
   kidTabOn: { backgroundColor: storybook.button, borderColor: storybook.buttonEdge },
-  kidTabText: { color: storybook.onGlassQuiet, fontSize: 13, lineHeight: 16 },
+  kidTabText: { color: storybook.onGlassQuiet, fontSize: 14, lineHeight: 17 },
   kidTabTextOn: { color: storybook.buttonText, fontWeight: '700' },
   choices: { paddingBottom: 12 },
   next: { alignItems: 'center', paddingVertical: 8, paddingHorizontal: 12 },
