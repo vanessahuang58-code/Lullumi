@@ -3,22 +3,20 @@
 // writes in assets/brand/frame by hand:
 //   star.png   a bright star with long, soft rays
 //   spark.png, spark-violet.png  a small round light in each of the frame's colors
-import { Resvg } from '@resvg/resvg-js';
-import { mkdirSync, writeFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { join } from 'node:path';
 
-const out = join(dirname(fileURLToPath(import.meta.url)), '../assets/brand/frame');
-mkdirSync(out, { recursive: true });
+import { brandFolder, savePng } from './save-art.mjs';
+
+const out = brandFolder('frame');
 
 function save(name, size, body, [bright, deep] = ['#f2f8ff', '#b4cffa']) {
   const c = size / 2;
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}"><defs>
+  const defs = `
     <radialGradient id="ray" gradientUnits="userSpaceOnUse" cx="${c}" cy="${c}" r="${c}"><stop offset="0" stop-color="#fff"/><stop offset=".25" stop-color="#f4f9ff"/><stop offset=".6" stop-color="#d3e4ff" stop-opacity=".6"/><stop offset="1" stop-color="#bcd3ff" stop-opacity="0"/></radialGradient>
     <radialGradient id="glow"><stop offset="0" stop-color="${bright}" stop-opacity=".95"/><stop offset=".35" stop-color="${deep}" stop-opacity=".5"/><stop offset="1" stop-color="${deep}" stop-opacity="0"/></radialGradient>
     <radialGradient id="core"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#fff"/><stop offset="1" stop-color="#eef5ff" stop-opacity="0"/></radialGradient>
-    </defs>${body(c)}</svg>`;
-  writeFileSync(join(out, `${name}.png`), new Resvg(svg).render().asPng());
+  `;
+  savePng(join(out, `${name}.png`), size, size, defs, body(c));
 }
 
 /** A ray through the middle, `long` each way, that narrows to nothing at both ends. */
