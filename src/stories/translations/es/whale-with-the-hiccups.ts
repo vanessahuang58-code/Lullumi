@@ -77,7 +77,7 @@ export default {
       harder: [
         'Cada noche, una gran ballena azul llamada Mabel nada por el cielo, sobre el pueblo de {name}, y canta para que todos se duerman.',
         'Pero esta noche su canción hace: “Mmm, mmm, ¡HIP!”. ¡Mabel tiene hipo! Las estrellas tiemblan y todo el pueblo se despierta.',
-        '{name} se sube a un botecito de remos. Un camino de rayos de luna lo levanta, y sube y sube, hasta llegar a Mabel.',
+        '{name} se sube a un botecito de remos. Un camino de rayos de luna levanta el bote, que sube y sube hasta llegar a Mabel.',
         '“¡Aguanta la respiración!”, grita el guardián del faro. Mabel se infla, redonda como un globo. Uno, dos, tres… ¡HIP!',
         'Tres gaviotas se acercan sin hacer ruido y graznan: “¡BU!”. Mabel se ríe tanto que se le agita la cola. Y luego… ¡HIP! Sigue con hipo.',
         '{name} le acaricia a Mabel su gran nariz. “Vamos a respirar despacito, tú y yo”, dice {name}. “Entra y sale, y contamos las estrellas”.',

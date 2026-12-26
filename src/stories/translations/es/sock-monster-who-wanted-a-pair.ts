@@ -10,7 +10,7 @@ const fourToFiveChallenging: PageTexts = [
   '{name} tiene una idea. “¡Hagamos títeres de calcetín y presentemos un show!”. Les pegan botones y pelo de lana, y pronto hay un dragón de calcetín, una reina de calcetín y una papa de calcetín muy, muy chistosa.',
   'Presentan el show para toda la familia. Hasta el gato mira. La papa de calcetín cuenta un chiste, y todos se ríen tanto que al abuelo se le escapa un resoplido.',
   'Después del show, Fuzzwick devuelve todos los calcetines, doblados con cuidado en pares. “Ya no los necesito”, dice con timidez. “Ahora tengo con quién jugar de verdad”.',
-  'Ahora cada sábado es el Día de los Calcetines Locos. {name} y Fuzzwick usan calcetines que no combinan para nada, a propósito. Sus calcetines nunca hacen par, pero {name} y Fuzzwick siempre lo hacen.',
+  'Ahora cada sábado es el Día de los Calcetines Locos. {name} y Fuzzwick usan calcetines que no combinan para nada, a propósito. Sus calcetines nunca son un par, pero {name} y Fuzzwick siempre lo son.',
 ];
 
 /** Ages 6-7 at the middle level and ages 8-9 at the easiest share these words. */
@@ -22,7 +22,7 @@ const sixToSevenHarder: PageTexts = [
   '{name} tiene una idea. “¡Hagamos títeres de calcetín y presentemos un show!”. Entre {name} y Fuzzwick les pegan botones, pelo de lana y coronas de fieltro. Pronto hay un dragón de calcetín, una reina de calcetín y una papa de calcetín muy chistosa que se llama Steve.',
   'Presentan el show para toda la familia, con una manta como telón. Hasta el gato mira. Cuando Steve, la papa de calcetín, cuenta su chiste de la zanahoria aguada, todos se ríen tanto que al abuelo se le sale el té por la nariz.',
   'Después del show, Fuzzwick devuelve todos los calcetines, doblados con cuidado en pares. “Ya no los necesito”, dice con timidez, retorciendo su gorro de calcetín. “Ahora tengo una amistad de verdad, y una amistad de verdad vale más que un cajón lleno de calcetines”.',
-  'Por eso ahora cada sábado es el Día de los Calcetines Locos. {name} y Fuzzwick usan calcetines que no combinan para nada, a propósito: uno con estrellas, otro con rayas. Sus calcetines nunca hacen par, pero {name} y Fuzzwick siempre lo hacen.',
+  'Por eso ahora cada sábado es el Día de los Calcetines Locos. {name} y Fuzzwick usan calcetines que no combinan para nada, a propósito: uno con estrellas, otro con rayas. Sus calcetines nunca son un par, pero {name} y Fuzzwick siempre lo son.',
 ];
 
 export default {
@@ -81,7 +81,7 @@ export default {
         'Ahí detrás hay un monstruito suave, hecho de calcetines disparejos, con ojos de botón. “¡Oh! Soy Fuzzwick”, dice con una vocecita.',
         '“Perdón”, dice Fuzzwick, sorbiendo por la nariz. “Hice amigos de calcetín, pero no pueden jugar. Solo quería alguien con quien hacer par”.',
         '{name} tiene una idea. “¡Hagamos títeres de calcetín!”. Pronto hay un dragón de calcetín, una reina de calcetín y una papa de calcetín muy chistosa.',
-        'Hacen una función de títeres para la familia. Hasta el gato mira. La papa cuenta un chiste, y a todos les dan risitas.',
+        'Hacen una función de títeres para la familia. Hasta el gato mira. La papa cuenta un chiste, y a todos les da risa.',
         'Fuzzwick devuelve todos los calcetines, doblados en pares. “Ya no los necesito”, dice. “Ahora tengo con quién jugar”.',
         'Ahora cada sábado es el Día de los Calcetines Locos. {name} y Fuzzwick usan calcetines que no combinan. ¡Pero el par perfecto son {name} y Fuzzwick!',
       ],
@@ -98,7 +98,7 @@ export default {
         '{name} tiene una idea. “¡Hagamos títeres de calcetín y presentemos un show!”. Entre {name} y Fuzzwick les pegan botones, pelo de lana y coronas de fieltro. Pronto hay un dragón de calcetín, una reina de calcetín y una papa de calcetín muy chistosa que se llama Steve y que tiene mucho que decir.',
         'Presentan el show para toda la familia, con una manta colgada entre dos sillas como telón. Hasta el gato mira, moviendo la cola. Cuando Steve, la papa de calcetín, cuenta su chiste de la zanahoria aguada, todos se ríen tanto que al abuelo se le sale el té por la nariz.',
         'Después del show, Fuzzwick devuelve todos los calcetines, doblados con cuidado en pares y apilados en una torre. “Ya no los necesito”, dice con timidez, retorciendo su gorro de calcetín. “Ahora tengo una amistad de verdad, y una amistad de verdad vale más que un cajón lleno de calcetines”.',
-        'Por eso ahora cada sábado es el Día de los Calcetines Locos. {name} y Fuzzwick usan calcetines que no combinan para nada, a propósito: uno con estrellas, otro con rayas y, a veces, uno con un patito. Sus calcetines nunca hacen par, pero {name} y Fuzzwick siempre lo hacen.',
+        'Por eso ahora cada sábado es el Día de los Calcetines Locos. {name} y Fuzzwick usan calcetines que no combinan para nada, a propósito: uno con estrellas, otro con rayas y, a veces, uno con un patito. Sus calcetines nunca son un par, pero {name} y Fuzzwick siempre lo son.',
       ],
     },
     '8-9': {
@@ -111,7 +111,7 @@ export default {
         '{name} tiene una idea. “¡Hagamos títeres de calcetín y presentemos un show!”. Entre {name} y Fuzzwick les pegan botones, pelo de lana y coronas de fieltro. Al poco rato hay un dragón de calcetín, una reina de calcetín y una papa de calcetín especialmente chistosa que se llama Steve.',
         'Actúan para toda la familia, con una manta colgada entre dos sillas como telón. Hasta el gato mira, moviendo la cola. Cuando Steve, la papa de calcetín, cuenta su chiste de la zanahoria aguada, todos se ríen tanto que al abuelo se le sale el té por la nariz.',
         'Después del show, Fuzzwick devuelve todos y cada uno de los calcetines, doblados con cuidado en pares y apilados en una torre tambaleante. “Ya no los necesito”, dice con timidez, retorciendo su gorro de calcetín. “Ahora tengo una amistad de verdad, y eso vale más que un cajón lleno de calcetines”.',
-        'Por eso ahora cada sábado es el Día de los Calcetines Locos. {name} y Fuzzwick usan calcetines que no combinan para nada, a propósito: uno con estrellas, otro con rayas y, de vez en cuando, uno con un patito. Sus calcetines nunca hacen par, pero {name} y Fuzzwick siempre lo hacen.',
+        'Por eso ahora cada sábado es el Día de los Calcetines Locos. {name} y Fuzzwick usan calcetines que no combinan para nada, a propósito: uno con estrellas, otro con rayas y, de vez en cuando, uno con un patito. Sus calcetines nunca son un par, pero {name} y Fuzzwick siempre lo son.',
       ],
       challenging: [
         'En la casa de {name} siguen desapareciendo calcetines. Uno de rayas, uno de lunares, uno con un patito en el tobillo. Misteriosamente, siempre falta solo uno de cada par, así que el cajón está repleto de calcetines solitarios que no combinan absolutamente con nada. ¿Adónde se irán? ¿Y quién querría solo uno?',
@@ -121,7 +121,7 @@ export default {
         '{name} tiene una idea. “¡Hagamos títeres de calcetín y presentemos un show!”. Entre {name} y Fuzzwick vacían la caja de manualidades y pegan botones, pelo de lana y coronas de fieltro. Al poco rato hay un dragón de calcetín, una reina de calcetín y una papa de calcetín especialmente chistosa que se llama Steve y que insiste en ser la estrella del show.',
         'Actúan para toda la familia, con una manta colgada entre dos sillas como telón y una linterna como reflector. Hasta el gato mira, moviendo la cola. Cuando Steve, la papa de calcetín, cuenta su chiste de la zanahoria aguada, todos se ríen tanto que al abuelo se le sale el té por la nariz.',
         'Después del show, Fuzzwick devuelve todos y cada uno de los calcetines, doblados con cuidado en pares y apilados en una torre tambaleante más alta que él. “Ya no los necesito”, dice con timidez, retorciendo su gorro de calcetín. “Ahora tengo una amistad de verdad, y eso vale más que un cajón lleno de calcetines”.',
-        'Por eso ahora cada sábado es el Día de los Calcetines Locos. {name} y Fuzzwick usan calcetines que no combinan para nada, a propósito: uno con estrellas, otro con rayas, de vez en cuando uno con un patito y una vez (¡quién podría olvidarlo!) uno con taquitos diminutos. Sus calcetines nunca hacen par, pero {name} y Fuzzwick siempre lo hacen.',
+        'Por eso ahora cada sábado es el Día de los Calcetines Locos. {name} y Fuzzwick usan calcetines que no combinan para nada, a propósito: uno con estrellas, otro con rayas, de vez en cuando uno con un patito y una vez (¡quién podría olvidarlo!) uno con taquitos diminutos. Sus calcetines nunca son un par, pero {name} y Fuzzwick siempre lo son.',
       ],
     },
   },

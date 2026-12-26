@@ -3,13 +3,13 @@ import type { StoryTranslation } from '../types';
 export default {
   title: 'El dragoncito y el desfile del Año Nuevo Lunar',
   blurb:
-    'El pueblo está listo para el Año Nuevo Lunar: faroles rojos, empanaditas y un gran desfile del dragón. Pero el enorme dragón dorado se escapó, ¡porque los tambores le dan miedo! Un dragoncito llamado Lucky encabeza la búsqueda.',
+    'El pueblo está listo para el Año Nuevo Lunar: faroles rojos, dumplings y un gran desfile del dragón. Pero el enorme dragón dorado se escapó, ¡porque los tambores le dan miedo! Un dragoncito llamado Lucky encabeza la búsqueda.',
   lesson:
     'Está bien sentir miedo de las cosas nuevas; los amigos y la familia nos ayudan a ser valientes.',
   text: {
     '2-3': {
       simple: [
-        '{name} y Lucky hacen empanaditas.',
+        '{name} y Lucky hacen dumplings.',
         '¿Dónde está el dragón grande?',
         '¡Sigue las escamas doradas!',
         '¡Naranjas para la buena suerte!',
@@ -19,7 +19,7 @@ export default {
         '¡Baila, dragón! ¡Feliz Año Nuevo!',
       ],
       harder: [
-        '¡Es el Año Nuevo Lunar! {name} y Lucky, el dragoncito, hacen empanaditas.',
+        '¡Es el Año Nuevo Lunar! {name} y Lucky, el dragoncito, hacen dumplings.',
         '¡Ay, no! ¡El gran dragón dorado del desfile no está!',
         '{name} y Lucky siguen unas escamas doradas por el mercado.',
         'Una abuelita les da naranjas para la buena suerte.',
@@ -29,7 +29,7 @@ export default {
         '¡El dragón baila en el desfile! ¡Feliz Año Nuevo, {name}!',
       ],
       challenging: [
-        '¡Es el Año Nuevo Lunar! Hay faroles rojos por todas partes. {name} y Lucky, un dragoncito bebé, ayudan a hacer empanaditas.',
+        '¡Es el Año Nuevo Lunar! Hay faroles rojos por todas partes. {name} y Lucky, un dragoncito bebé, ayudan a hacer dumplings.',
         '¡Pero el gran dragón dorado del desfile no está! Todos lo están buscando.',
         '{name} y Lucky encuentran escamas doradas y brillantes en el suelo. Las siguen por el mercado lleno de gente.',
         'Una abuelita barre la entrada de su casa para recibir el año nuevo. Les da naranjas para la buena suerte.',
@@ -41,7 +41,7 @@ export default {
     },
     '4-5': {
       simple: [
-        '¡Es el Año Nuevo Lunar! Hay faroles rojos colgados por todas partes. {name} y Lucky, un dragoncito bebé, ayudan a una familia a hacer empanaditas.',
+        '¡Es el Año Nuevo Lunar! Hay faroles rojos colgados por todas partes. {name} y Lucky, un dragoncito bebé, ayudan a una familia a hacer dumplings.',
         'Pero en la plaza del pueblo, ¡el enorme dragón dorado del desfile no está! Todos miran a su alrededor con sorpresa.',
         '{name} y Lucky encuentran escamas doradas y brillantes en el suelo, y las siguen por el mercado lleno de gente.',
         'Una abuelita que barre la entrada de su casa les dice: “Barremos para hacerle lugar a la buena suerte”. Y les da mandarinas.',
@@ -51,7 +51,7 @@ export default {
         '¡El dragón dorado baila en el desfile, con Lucky montado en su cabeza! ¡Feliz Año Nuevo Lunar, {name}!',
       ],
       harder: [
-        '¡Es el Año Nuevo Lunar! Hay faroles rojos colgados en todas las calles, y adornos de papel rojo en todas las puertas. {name} y Lucky, un dragoncito bebé verde jade, ayudan a una familia a hacer empanaditas para la gran cena.',
+        '¡Es el Año Nuevo Lunar! Hay faroles rojos colgados en todas las calles, y adornos de papel rojo en todas las puertas. {name} y Lucky, un dragoncito bebé verde jade, ayudan a una familia a hacer dumplings para la gran cena.',
         'Pronto será la hora del desfile del dragón. Pero en la plaza del pueblo, ¡el enorme dragón dorado no está! Los tambores están listos, pero el dragón desapareció. Todos miran a su alrededor con sorpresa.',
         'Lucky ve algo que brilla. “¡Escamas doradas!”. {name} y Lucky siguen el rastro por el mercado lleno de gente, entre montones de naranjas, sobres rojos y faroles.',
         'Una abuelita está barriendo la entrada de su casa. “Barremos el año viejo para hacerle lugar a la buena suerte”, explica, y le da una mandarina a cada quien. “¡Para la buena fortuna! Las escamas se fueron por allá”.',
@@ -61,7 +61,7 @@ export default {
         '¡Bum, bum! ¡Empieza el desfile! El dragón dorado baila y da vueltas por la calle, con Lucky montado en su cabeza y {name} marchando a su lado. ¡Feliz Año Nuevo Lunar!',
       ],
       challenging: [
-        '¡Es el Año Nuevo Lunar! Hay faroles rojos colgados en todas las calles, adornos de papel rojo en todas las puertas, y el aire huele a empanaditas. {name} y Lucky, un dragoncito bebé verde jade, ayudan a una familia a hacer empanaditas para la gran cena de reunión familiar.',
+        '¡Es el Año Nuevo Lunar! Hay faroles rojos colgados en todas las calles, adornos de papel rojo en todas las puertas, y el aire huele a dumplings. {name} y Lucky, un dragoncito bebé verde jade, ayudan a una familia a hacer dumplings para la gran cena de reunión familiar.',
         'Pronto será la hora del famoso desfile del dragón. Pero cuando todos se reúnen en la plaza del pueblo, ¡el enorme dragón dorado no está! Los tambores están listos y la gente está esperando, pero el dragón desapareció.',
         'Lucky ve algo que brilla en el suelo. “¡Escamas doradas!”. {name} y Lucky siguen el rastro brillante por el mercado lleno de gente, entre montones de naranjas, sobres rojos, faroles de papel y panecitos al vapor.',
         'Una abuelita está barriendo la entrada de su casa. “Barremos el año viejo para hacerle lugar a la buena suerte”, explica, y le da una mandarina a cada quien. “¡Para la buena fortuna! Vi a su amigo dorado irse por allá”.',
@@ -73,7 +73,7 @@ export default {
     },
     '6-7': {
       simple: [
-        '¡Es el Año Nuevo Lunar! Hay faroles rojos colgados en todas las calles, y adornos rojos en todas las puertas. {name} y Lucky, un dragoncito bebé verde jade, ayudan a una familia a hacer empanaditas para la gran cena de reunión familiar.',
+        '¡Es el Año Nuevo Lunar! Hay faroles rojos colgados en todas las calles, y adornos rojos en todas las puertas. {name} y Lucky, un dragoncito bebé verde jade, ayudan a una familia a hacer dumplings para la gran cena de reunión familiar.',
         'Pronto será la hora del desfile del dragón. Pero en la plaza del pueblo, ¡el enorme dragón dorado no está! Los tambores están listos y la gente está esperando, pero el dragón desapareció.',
         'Lucky ve algo que brilla. “¡Escamas doradas!”. {name} y Lucky siguen el rastro por el mercado lleno de gente, entre montones de naranjas, sobres rojos y faroles de papel.',
         'Una abuelita está barriendo la entrada de su casa. “Barremos el año viejo para hacerle lugar a la buena suerte”, explica, y le da una mandarina a cada quien. “Vi a su amigo dorado irse por allá”.',
@@ -83,7 +83,7 @@ export default {
         '¡Bum, bum! ¡Empieza el desfile! El dragón dorado baila por la calle, con Lucky sobre la cabeza y {name} marchando a su lado. ¡Feliz Año Nuevo Lunar!',
       ],
       harder: [
-        '¡Es el Año Nuevo Lunar! Hay faroles rojos colgados en todas las calles, adornos de papel rojo en todas las puertas, y el aire huele a empanaditas. {name} y Lucky, un dragoncito bebé verde jade, ayudan a una familia a hacer empanaditas para la gran cena de reunión familiar, pellizcando los bordes en pliegues pequeñitos y ordenados.',
+        '¡Es el Año Nuevo Lunar! Hay faroles rojos colgados en todas las calles, adornos de papel rojo en todas las puertas, y el aire huele a dumplings. {name} y Lucky, un dragoncito bebé verde jade, ayudan a una familia a hacer dumplings para la gran cena de reunión familiar, pellizcando los bordes en pliegues pequeñitos y ordenados.',
         'Pronto será la hora del famoso desfile del dragón. Pero cuando todos se reúnen en la plaza del pueblo, ¡el enorme dragón dorado no está! Los tambores están listos, la gente está esperando, y el dragón no aparece por ningún lado.',
         'Lucky ve algo que destella en el suelo. “¡Escamas doradas!”. {name} y Lucky siguen el rastro brillante por el mercado bullicioso, entre montones de naranjas, sobres rojos, faroles de papel y panecitos al vapor.',
         'Una abuelita está barriendo la entrada de su casa. “Barremos el año viejo para hacerle lugar a la buena suerte”, explica, y le da una mandarina a cada quien. “¡Las naranjas significan buena fortuna! Vi a su amigo dorado irse corriendo por allá”.',
@@ -93,7 +93,7 @@ export default {
         '¡Bum, bum! ¡Empieza el desfile! El dragón dorado baila y da vueltas por la calle, con Lucky montado con orgullo en su cabeza y {name} marchando a su lado. Los faroles brillan y los fuegos artificiales florecen en el cielo. ¡Feliz Año Nuevo Lunar!',
       ],
       challenging: [
-        '¡Es el Año Nuevo Lunar! Hay faroles rojos colgados en todas las calles, adornos de papel rojo en todas las puertas, y el aire huele a empanaditas. {name} y Lucky, un dragoncito bebé verde jade de alitas cortitas, ayudan a una familia a hacer empanaditas para la gran cena de reunión familiar, pellizcando los bordes en pliegues pequeñitos y ordenados.',
+        '¡Es el Año Nuevo Lunar! Hay faroles rojos colgados en todas las calles, adornos de papel rojo en todas las puertas, y el aire huele a dumplings. {name} y Lucky, un dragoncito bebé verde jade de alitas cortitas, ayudan a una familia a hacer dumplings para la gran cena de reunión familiar, pellizcando los bordes en pliegues pequeñitos y ordenados.',
         'Pronto será la hora del famoso desfile del dragón, la mejor parte de toda la celebración. Pero cuando todos se reúnen en la plaza del pueblo, ¡el enorme dragón dorado no está! Los tambores están listos, la gente está esperando, y el dragón no aparece por ningún lado.',
         'Lucky ve algo que destella sobre los adoquines. “¡Escamas doradas!”. {name} y Lucky siguen el rastro brillante por el mercado bullicioso, entre montones de naranjas, pilas de sobres rojos, faroles de papel y canastas de panecitos al vapor.',
         'Una abuelita está barriendo la entrada de su casa con una escoba larga. “Barremos el año viejo para hacerle lugar a la buena suerte”, explica, y le da una mandarina a cada quien. “¡Las naranjas significan buena fortuna y felicidad! Vi a su amigo dorado irse corriendo hacia el estanque”.',
@@ -105,7 +105,7 @@ export default {
     },
     '8-9': {
       simple: [
-        '¡Es el Año Nuevo Lunar! Hay faroles rojos colgados en todas las calles, adornos rojos en todas las puertas, y el aire huele a empanaditas. {name} y Lucky, un dragoncito bebé verde jade, ayudan a una familia a hacer empanaditas para la gran cena de reunión familiar.',
+        '¡Es el Año Nuevo Lunar! Hay faroles rojos colgados en todas las calles, adornos rojos en todas las puertas, y el aire huele a dumplings. {name} y Lucky, un dragoncito bebé verde jade, ayudan a una familia a hacer dumplings para la gran cena de reunión familiar.',
         'Pronto será la hora del famoso desfile del dragón. Pero cuando todos se reúnen en la plaza del pueblo, ¡el enorme dragón dorado no está! Los tambores están listos y la gente está esperando, pero el dragón desapareció.',
         'Lucky ve algo que destella sobre los adoquines. “¡Escamas doradas!”. {name} y Lucky siguen el rastro por el mercado bullicioso, entre montones de naranjas, sobres rojos, faroles y panecitos al vapor.',
         'Una abuelita está barriendo la entrada de su casa. “Barremos el año viejo para hacerle lugar a la buena suerte”, explica, mientras le da una mandarina a cada quien. “¡Las naranjas significan buena fortuna! Vi a su amigo dorado irse corriendo hacia el estanque”.',
@@ -115,7 +115,7 @@ export default {
         '¡Bum, bum! ¡Empieza el desfile! El dragón dorado baila y da vueltas por la calle, con Lucky sobre la cabeza y {name} marchando a su lado. Los faroles brillan y los fuegos artificiales florecen en el cielo. ¡Feliz Año Nuevo Lunar!',
       ],
       harder: [
-        '¡Es el Año Nuevo Lunar! Hay hileras de faroles rojos en todas las calles, adornos de papel rojo alegran cada puerta, y el aroma de las empanaditas flota en el aire. {name} y Lucky, un dragoncito bebé verde jade de alitas cortitas, ayudan a una familia a hacer empanaditas para la gran cena de reunión familiar, pellizcando cada borde en pliegues ordenados.',
+        '¡Es el Año Nuevo Lunar! Hay hileras de faroles rojos en todas las calles, adornos de papel rojo alegran cada puerta, y el aroma de los dumplings flota en el aire. {name} y Lucky, un dragoncito bebé verde jade de alitas cortitas, ayudan a una familia a hacer dumplings para la gran cena de reunión familiar, pellizcando cada borde en pliegues ordenados.',
         'Pronto será la hora del famoso desfile del dragón, el momento más esperado de toda la celebración. Pero cuando todos se reúnen en la plaza del pueblo, ¡el enorme dragón dorado no está! Los tambores están listos, la gente murmura emocionada, y el dragón no aparece por ninguna parte.',
         'Lucky nota algo que destella sobre los adoquines. “¡Escamas doradas!”. {name} y Lucky siguen el rastro reluciente por el mercado bullicioso, zigzagueando entre pirámides de naranjas, pilas de sobres rojos, faroles que se mecen y canastas de panecitos al vapor.',
         'Una abuela está barriendo la entrada de su casa con una escoba larga. “Barremos el año viejo para hacerle lugar a la buena suerte”, explica, mientras le da una mandarina a cada quien. “¡Las naranjas representan la buena fortuna y la felicidad! Vi a su amigo dorado irse a toda prisa hacia el estanque”.',
@@ -125,7 +125,7 @@ export default {
         '¡Bum, bum! ¡Empieza el desfile! El dragón dorado baila y da vueltas por la calle, los bigotes al viento, con Lucky muy orgulloso en lo alto de su cabeza y {name} marchando a su lado. Los faroles brillan y unos fuegos artificiales suaves florecen en el cielo. ¡Feliz Año Nuevo Lunar a todos!',
       ],
       challenging: [
-        '¡Es el Año Nuevo Lunar! Hay hileras de faroles rojos en todas las calles, adornos de papel rojo con caracteres dorados alegran cada puerta, y el aroma de las empanaditas flota en el aire. {name} y Lucky, un dragoncito bebé verde jade de alitas cortitas, ayudan a una familia a hacer empanaditas para la gran cena de reunión familiar, pellizcando cada borde en pliegues ordenados para que parezcan pequeños tesoros.',
+        '¡Es el Año Nuevo Lunar! Hay hileras de faroles rojos en todas las calles, adornos de papel rojo con caracteres dorados alegran cada puerta, y el aroma de los dumplings flota en el aire. {name} y Lucky, un dragoncito bebé verde jade de alitas cortitas, ayudan a una familia a hacer dumplings para la gran cena de reunión familiar, pellizcando cada borde en pliegues ordenados para que parezcan pequeños tesoros.',
         'Pronto será la hora del famoso desfile del dragón, el momento más esperado de toda la celebración. Pero cuando todos se reúnen en la plaza del pueblo, ¡el enorme dragón dorado no está! Los tambores están listos, la gente murmura emocionada, y el dragón no aparece por ninguna parte. Los susurros corren entre la multitud.',
         'Lucky nota algo que destella sobre los adoquines. “¡Escamas doradas!”. {name} y Lucky siguen el rastro reluciente por el mercado bullicioso, zigzagueando entre pirámides de naranjas, pilas de sobres rojos, faroles que se mecen y canastas de panecitos al vapor que le hacen rugir la pancita a Lucky.',
         'Una abuela está barriendo la entrada de su casa con una escoba larga. “Barremos el año viejo para hacerle lugar a la buena suerte del año nuevo”, explica, mientras le da una mandarina a cada quien. “¡Las naranjas representan la buena fortuna y la felicidad! Y vi a su amigo dorado irse a toda prisa hacia el estanque”.',

@@ -128,18 +128,18 @@ const es: ReaderWords = {
     return `¿${or} ${lowerFirst(label)}?`;
   },
   journey: (name) =>
-    `¡Qué viaje, ${name}! ¿Seguimos leyendo, o guardamos la página y decimos buenas noches?`,
+    `¡Qué viaje, ${name}! ¿Seguimos leyendo o guardamos la página y decimos buenas noches?`,
   keepGoing: '📖 Seguir',
   saveMyPlace: '🔖 Guardar mi página',
   sweetDreams: (name) => `Dulces sueños, ${name}.`,
   placeSaved: 'Tu página está guardada. Mañana la historia sigue justo donde la dejaste.',
   goodnight: (name) => `Buenas noches, ${name}.`,
-  adventureComplete: (name) => `¡Aventura terminada, ${name}!`,
+  adventureComplete: (name) => `¡Terminaste la aventura, ${name}!`,
   forGrownUps: (lesson) => `Para los adultos: ${lesson}`,
   readAgain: '↺ Leer otra vez',
   shelf: '📚 Volver al librero',
   tellAGrownUp:
-    'Eso suena muy importante. Si alguien te está haciendo daño, o te sientes triste o con miedo, por favor cuéntaselo a un adulto de confianza, como un maestro, tu mamá, tu papá u otro adulto que te cuide. No estás en problemas.',
+    'Eso suena muy importante. Si alguien te está haciendo daño, o te sientes triste o con miedo, por favor cuéntaselo a un adulto de confianza, como tu maestra o maestro, tu mamá, tu papá u otro adulto que te cuide. No vas a tener problemas por contarlo.',
 };
 
 const zh: ReaderWords = {
@@ -150,9 +150,9 @@ const zh: ReaderWords = {
   whoIsTheHero: '谁是故事的主角？',
   childsName: '孩子的名字',
   schoolGrade: '年级',
-  words: '用词',
+  words: '词语难度',
   grades: {
-    pre: '幼儿园小中班',
+    pre: '幼儿园',
     K: '学前班',
     '1': '一年级',
     '2': '二年级',
@@ -182,7 +182,7 @@ const zh: ReaderWords = {
   placeSaved: '已经记下这一页了。明天故事会从你停下的地方接着讲。',
   goodnight: (name) => `晚安，${name}。`,
   adventureComplete: (name) => `冒险完成啦，${name}！`,
-  forGrownUps: (lesson) => `给大人看：${lesson}`,
+  forGrownUps: (lesson) => `给大人的话：${lesson}`,
   readAgain: '↺ 再读一遍',
   shelf: '📚 回到书架',
   tellAGrownUp:

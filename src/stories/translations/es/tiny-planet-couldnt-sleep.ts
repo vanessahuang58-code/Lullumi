@@ -33,7 +33,7 @@ const step2: PageTexts = [
   'El planeta es muy redondo y tambaleante. Nadie alcanza a llegar por debajo.',
   '{name} lee un libro mágico. Las palabras levantan el planeta.',
   'Dream mueve y mueve a la estrellita hasta que sale.',
-  '“Perdón”, dice la estrellita. “¡Me atasqué jugando a perseguirnos!”',
+  '“Perdón”, dice la estrellita. “¡Me atasqué jugando a perseguir cometas!”',
   'El planeta va más despacio. Gira… gira… se detiene.',
   'Los Dormilitos se tapan con sus mantas y se quedan dormidos.',
   'El planetita sueña. Buenas noches, planetita.',
@@ -41,7 +41,7 @@ const step2: PageTexts = [
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
 const step3: PageTexts = [
-  'Una noche suave y tranquila, {name}, el zorrito Lumi, la conejita Dream, la gatita Nova y la loba Storm flotan de regreso a casa en una nube lila y esponjosa.',
+  'Una noche suave y tranquila, {name}, Lumi con su colita de zorro, la conejita Dream, la gatita Nova y la loba Storm flotan de regreso a casa en una nube lila y esponjosa.',
   'A lo lejos, un planetita da vueltas y vueltas, tan rápido que da mareo verlo. “Tengo muuucho sueño”, susurra. “Pero no puedo dejar de girar”.',
   'En el planeta viven unos Dormilitos chiquitos y redondos, con gorros de dormir. Sus almohadas se resbalan, sus mantas dan vueltas y sus camas giran, giran, giran. “¡Por favor, ayúdennos a dormir!”',
   '“Te vamos a ayudar”, dice {name}. Storm sostiene el planetita con mucho cuidado entre sus patas grandes. Pero ¡fiuuu! Se le escapa girando.',
@@ -60,7 +60,7 @@ const step3: PageTexts = [
 
 /** Ages 4-5 challenging, ages 6-7 harder and ages 8-9 simple. */
 const step4: PageTexts = [
-  'Una noche suave y tranquila, {name}, el zorrito Lumi, la conejita Dream, la gatita Nova y la loba Storm flotan de regreso a casa en una nube lila y esponjosa. Lumi bosteza. A Dream se le caen las orejas.',
+  'Una noche suave y tranquila, {name}, Lumi con su colita de zorro, la conejita Dream, la gatita Nova y la loba Storm flotan de regreso a casa en una nube lila y esponjosa. Lumi bosteza. A Dream se le caen las orejas.',
   'Entonces Storm señala algo. A lo lejos, un planetita da vueltas y vueltas y vueltas, tan rápido que da mareo solo verlo. “Tengo muuucho sueño”, susurra. “Pero no puedo dejar de girar”.',
   'En el planeta viven unas criaturitas redondas llamadas Dormilitos, con gorritos de dormir. A los Dormilitos les encanta dormir más que nada. Pero esta noche sus almohadas se resbalan, sus mantas dan vueltas y sus camas giran, giran, giran.',
   '“Te vamos a ayudar”, dice {name}. Primero, Storm sostiene el planetita con mucho cuidado entre sus patas grandes y fuertes. Pero ¡fiuuu! Se le escapa girando, como un trompo.',
@@ -79,7 +79,7 @@ const step4: PageTexts = [
 
 /** Ages 6-7 challenging and ages 8-9 harder. */
 const step5: PageTexts = [
-  'Una noche suave y tranquila, {name}, el zorrito Lumi, la conejita Dream, la gatita Nova y la loba Storm flotan de regreso a casa en una nube lila y esponjosa, después de un largo día de aventuras. Lumi da un gran bostezo. A Dream se le caen las orejas.',
+  'Una noche suave y tranquila, {name}, Lumi con su colita de zorro, la conejita Dream, la gatita Nova y la loba Storm flotan de regreso a casa en una nube lila y esponjosa, después de un largo día de aventuras. Lumi da un gran bostezo. A Dream se le caen las orejas.',
   'Entonces Storm señala algo. A lo lejos, un planetita con un anillo lila da vueltas y vueltas y vueltas, tan rápido que da mareo solo verlo. “Tengo muuucho sueño”, susurra. “Pero no puedo dejar de girar”.',
   'En el planeta viven unas criaturitas redondas llamadas Dormilitos, con gorritos de dormir a rayas. A los Dormilitos les encanta dormir más que nada en el mundo. Pero esta noche sus almohadas se resbalan, sus mantas dan vueltas y sus camas giran, giran, giran.',
   '“Te vamos a ayudar”, dice {name}. Primero, Storm sostiene el planetita con mucho cuidado entre sus patas grandes y fuertes, para frenarlo. Pero ¡fiuuu! Se le escapa girando, como un trompo.',
@@ -98,7 +98,7 @@ const step5: PageTexts = [
 
 /** Ages 8-9 at the most challenging level. */
 const step6: PageTexts = [
-  'Una noche suave y tranquila, {name}, el zorrito Lumi, la conejita Dream, la gatita Nova y la loba Storm flotan de regreso a casa en una nube lila y esponjosa, después de un largo día de aventuras. Lumi da un bostezo enorme. A Dream se le caen las orejas sobre los ojos, de puro sueño.',
+  'Una noche suave y tranquila, {name}, Lumi con su colita de zorro, la conejita Dream, la gatita Nova y la loba Storm flotan de regreso a casa en una nube lila y esponjosa, después de un largo día de aventuras. Lumi da un bostezo enorme. A Dream se le caen las orejas sobre los ojos, de puro sueño.',
   'Entonces Storm señala algo. A lo lejos, un planetita con un anillo lila da vueltas y vueltas y vueltas, tan rápido que da mareo solo verlo. Se acercan flotando. “Tengo muuucho sueño”, susurra. “Pero no puedo dejar de girar”.',
   'En el planeta viven unas criaturitas redondas llamadas Dormilitos, con gorritos de dormir a rayas. A los Dormilitos les encanta dormir más que nada en el mundo entero. Pero esta noche sus almohadas se resbalan, sus mantas dan vueltas y sus camas giran, giran, giran por todo el piso.',
   '“Te vamos a ayudar”, dice {name}. Primero, Storm sostiene el planetita con mucho cuidado entre sus patas grandes y fuertes, para intentar frenarlo. Pero ¡fiuuu! Se le escapa girando, como un trompo que no quiere parar.',

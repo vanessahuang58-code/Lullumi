@@ -28,7 +28,7 @@ export default {
         '¡Pablo gana una medalla por ser Pablo!',
       ],
       challenging: [
-        '{name} conoce a Pablo el pingüino. “Los pingüinos son aburridos”, suspira. “¡Yo quiero ser un flamenco rosado!”',
+        '{name} conoce a Pablo el pingüino. “Los pingüinos son aburridos”, suspira Pablo. “¡Yo quiero ser un flamenco rosado!”',
         'Primero, Pablo se pone unos calcetines rosados muy brillantes. Los otros pingüinos parpadean. {name} se ríe.',
         'Después, Pablo intenta pararse en una pata. Se tambalea, se tambalea… ¡y se cae! ¡Directo a la nieve!',
         'Luego, se pinta las plumas con jugo de moras rosado. ¡Splash! ¡Ahora está rosado y lleno de manchas!',
@@ -40,7 +40,7 @@ export default {
     },
     '4-5': {
       simple: [
-        '{name} conoce a Pablo el pingüino. “Los pingüinos son aburridos”, suspira. “¡Yo quiero ser un hermoso flamenco rosado!”',
+        '{name} conoce a Pablo el pingüino. “Los pingüinos son aburridos”, suspira Pablo. “¡Yo quiero ser un hermoso flamenco rosado!”',
         'Primero, Pablo se sube unos calcetines rosados muy brillantes hasta las rodillas. Los otros pingüinos parpadean, y {name} se ríe.',
         'Después, Pablo intenta pararse en una pata como un flamenco. Se tambalea, se tambalea… ¡y se cae! Termina en la nieve.',
         'Luego, moja sus plumas en jugo de moras rosado. ¡Splash! Ahora está rosado, lleno de manchas y muy pegajoso.',

@@ -3,7 +3,7 @@ import type { StoryTranslation } from '../types';
 
 /** Ages 4-5 at the hardest level and ages 6-7 at the easiest share these words. */
 const fourToFiveChallenging: PageTexts = [
-  'Hoy es la fiesta de cumpleaños de Ellie, la elefanta, en la pradera. {name}, Lumi el zorrito y Dream la conejita cuelgan globos y ponen un pastel gigante. Todo está listo.',
+  'Hoy es la fiesta de cumpleaños de Ellie, la elefanta, en la pradera. {name}, Lumi y Dream la conejita cuelgan globos y ponen un pastel gigante. Todo está listo.',
   'Dream trae un regalo: una flor rara y brillante llamada Cosquiflor. Ellie la huele con ganas. Se le mueve la trompa. Le lloran los ojos. “Ah… ah… ¡ACHÍS!”. ¡Sale una nube de brillantina!',
   '¡Brillantina por todas partes! El pastel se vuelve de arcoíris. Los pájaros brillan. El estanque brilla tanto que los patos tienen que ponerse lentes de sol. “¡Perdón!”, dice Ellie. “¡Achís!”',
   'Cada estornudo es más grande que el anterior. Uno lanza la carpa de la fiesta a un árbol. Otro hace una tormenta de nieve de brillantina sobre todo el pueblo. Todo el mundo patina y resbala. ¡Uiii!',
@@ -17,7 +17,7 @@ const fourToFiveChallenging: PageTexts = [
 
 /** Ages 6-7 at the middle level and ages 8-9 at the easiest share these words. */
 const sixToSevenHarder: PageTexts = [
-  'Hoy es la fiesta de cumpleaños de Ellie, la elefanta, en la pradera soleada. {name}, Lumi el zorrito y Dream la conejita cuelgan globos, ponen un pastel gigante de fresa e inflan una carpa de fiesta. Todo está perfectamente listo.',
+  'Hoy es la fiesta de cumpleaños de Ellie, la elefanta, en la pradera soleada. {name}, Lumi y Dream la conejita cuelgan globos, ponen un pastel gigante de fresa e inflan una carpa de fiesta. Todo está perfectamente listo.',
   'Dream trae un regalo especial: una flor rara y brillante llamada Cosquiflor. Ellie la huele un buen rato, muy feliz. Se le mueve la trompa. Le lloran los ojos. “Ah… ah… ¡ACHÍS!”. ¡Sale una nube enorme de brillantina!',
   '¡Brillantina por todas partes! El pastel se pone de todos los colores del arcoíris. Los pájaros brillan como joyitas. El estanque brilla tanto que los patos tienen que ponerse lentes de sol. “¡Perdón!”, dice Ellie. “¡No puedo parar! ¡Achís!”',
   'Cada estornudo es más grande que el anterior. Uno lanza la carpa de la fiesta directo a un árbol. Otro hace una tormenta de nieve de brillantina sobre todo el pueblo. Todo el mundo patina y resbala por las calles brillantes. ¡Uiii!',
@@ -105,7 +105,7 @@ export default {
       simple: fourToFiveChallenging,
       harder: sixToSevenHarder,
       challenging: [
-        'Hoy es la fiesta de cumpleaños de Ellie, la elefanta, en la pradera soleada, y todo el mundo está invitado. {name}, Lumi el zorrito y Dream la conejita cuelgan globos y banderines, ponen un pastel gigante de fresa de tres pisos e inflan una carpa de fiesta a rayas. Todo está perfecta y maravillosamente listo.',
+        'Hoy es la fiesta de cumpleaños de Ellie, la elefanta, en la pradera soleada, y todo el mundo está invitado. {name}, Lumi y Dream la conejita cuelgan globos y banderines, ponen un pastel gigante de fresa de tres pisos e inflan una carpa de fiesta a rayas. Todo está perfecta y maravillosamente listo.',
         'Dream trae un regalo muy especial: una flor rara y brillante llamada Cosquiflor, que encontró a la orilla del bosque encantado. Ellie la huele un buen rato, muy feliz. Se le mueve la trompa. Le lloran los ojos. “Ah… ah… ¡ACHÍS!”. ¡Sale una nube gigantesca de brillantina de arcoíris!',
         '¡Brillantina por todas partes! El pastel se pone de todos los colores del arcoíris. Los pájaros brillan como joyitas voladoras. El estanque brilla tanto que los patos tienen que ponerse unos lentecitos de sol. “¡Perdón, perdón!”, dice Ellie. “¡No puedo parar! ¡Me hace cosquillas! ¡Achís!”',
         'Cada estornudo es más grande que el anterior. Uno lanza la carpa de la fiesta hasta lo alto de un roble. Otro manda una tormenta de nieve de brillantina a dar vueltas sobre todo el pueblo. Todo el mundo patina y resbala por las calles brillantes, y el abuelo Tejón pasa deslizándose sobre la panza. ¡Uiii!',
@@ -120,7 +120,7 @@ export default {
     '8-9': {
       simple: sixToSevenHarder,
       harder: [
-        'Hoy es la fiesta de cumpleaños de Ellie, la elefanta, en la pradera soleada. {name}, Lumi el zorrito y Dream la conejita cuelgan globos y banderines, ponen un pastel gigante de fresa y levantan una carpa de fiesta a rayas. Todo está perfectamente listo.',
+        'Hoy es la fiesta de cumpleaños de Ellie, la elefanta, en la pradera soleada. {name}, Lumi y Dream la conejita cuelgan globos y banderines, ponen un pastel gigante de fresa y levantan una carpa de fiesta a rayas. Todo está perfectamente listo.',
         'Dream trae un regalo especial: una flor rara y brillante llamada Cosquiflor. Ellie la huele un buen rato, muy feliz. Se le estremece la trompa. Le lloran los ojos. “Ah… ah… ¡ACHÍS!”. ¡Estalla una nube enorme de brillantina de arcoíris!',
         '¡Brillantina por todas partes! El pastel se pone de todos los colores del arcoíris. Los pájaros brillan como joyitas. El estanque resplandece tanto que los patos deben usar lentes de sol. “¡Perdón, perdón!”, dice Ellie. “¡No puedo parar! ¡Achís!”',
         'Cada estornudo es más grande que el anterior. Uno lanza la carpa de la fiesta hasta un roble. Otro manda una ventisca de brillantina a dar vueltas sobre todo el pueblo. Todo el mundo patina y resbala por las calles brillantes. ¡Uiii!',
@@ -132,7 +132,7 @@ export default {
         'Todo vuelve a la normalidad. Bueno, casi. La barba tupida del abuelo Tejón sigue brillando, y él insiste en dejarla así. Y cada vez que alguien canta “Feliz cumpleaños”, a Ellie le brillan las orejas, solo un poquito.',
       ],
       challenging: [
-        'Hoy es la fiesta de cumpleaños de Ellie, la elefanta, en la pradera soleada, y todo el pueblo está invitado. {name}, Lumi el zorrito y Dream la conejita cuelgan globos y banderines, ponen un altísimo pastel de fresa de tres pisos y levantan una carpa de fiesta a rayas. Todo está perfecta, maravillosa y absolutamente listo.',
+        'Hoy es la fiesta de cumpleaños de Ellie, la elefanta, en la pradera soleada, y todo el pueblo está invitado. {name}, Lumi y Dream la conejita cuelgan globos y banderines, ponen un altísimo pastel de fresa de tres pisos y levantan una carpa de fiesta a rayas. Todo está perfecta, maravillosa y absolutamente listo.',
         'Dream trae un regalo muy especial: una flor rara y brillante llamada Cosquiflor, que descubrió a la orilla del bosque encantado. Ellie la huele un buen rato, encantada. Se le estremece la trompa. Le lloran los ojos. “Ah… ah… ¡ACHÍS!”. ¡Estalla una nube gigantesca y arremolinada de brillantina de arcoíris!',
         '¡Brillantina por todas partes! El pastel se pone de todos los colores del arcoíris. Los pájaros brillan como joyitas voladoras. El estanque resplandece tanto que los patos deben ponerse unos lentecitos de sol, que, por cierto, les parecen muy elegantes. “¡Perdón, perdón!”, dice Ellie. “¡No puedo parar! ¡Me hace muchísimas cosquillas! ¡Achís!”',
         'Cada estornudo es más grande que el anterior. Uno lanza la carpa de la fiesta de un solo golpe hasta lo alto de un roble. Otro manda una ventisca de brillantina a dar vueltas sobre el pueblo entero. Todo el mundo patina y resbala por las calles brillantes, y el abuelo Tejón pasa deslizándose sobre la panza como en un trineo, gritando: “¡Uiiiii!”.',
@@ -164,7 +164,7 @@ export default {
       options: [
         {
           label: 'Un gorro de fiesta',
-          line: '{name} le pone a Ellie un gorrito de fiesta en la cabeza. Se ve muy chiquito y muy contento.',
+          line: '{name} le pone a Ellie un gorrito de fiesta en la cabeza. El gorrito se ve muy chiquito y muy contento.',
         },
         {
           label: 'Una canción',
