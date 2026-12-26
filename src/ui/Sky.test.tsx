@@ -1,9 +1,10 @@
+import { DataProvider } from '@data-client/react';
 import { describe, expect, it } from '@jest/globals';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { Pressable } from 'react-native';
 
 import { Sky } from './Sky';
-import { useWorldMood, WorldMoodProvider } from './worldMood';
+import { useWorldMood } from './worldMood';
 
 function DayButton() {
   const [, pick] = useWorldMood();
@@ -13,10 +14,10 @@ function DayButton() {
 describe('Sky', () => {
   it('brings up the day once its vibe is picked, over the sky before it', () => {
     render(
-      <WorldMoodProvider>
+      <DataProvider>
         <Sky />
         <DayButton />
-      </WorldMoodProvider>,
+      </DataProvider>,
     );
     expect(screen.queryByTestId('sky-from-daytime')).toBeNull();
 

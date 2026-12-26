@@ -1,15 +1,12 @@
 // Draws the sleepy moon, the smiling sun and the little cloud on the home page's two
 // tiles. Run `node scripts/times-of-day.mjs` after changing it; never edit what it
 // writes in assets/brand/times by hand.
-import { Resvg } from '@resvg/resvg-js';
-import { mkdirSync, writeFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { join } from 'node:path';
 
+import { brandFolder, savePng } from './save-art.mjs';
 import { stroke } from './shapes.mjs';
 
-const out = join(dirname(fileURLToPath(import.meta.url)), '../assets/brand/times');
-mkdirSync(out, { recursive: true });
+const out = brandFolder('times');
 
 const face = '#8a4a2c';
 const defs = `
@@ -22,10 +19,7 @@ const defs = `
   <filter id="shine" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="10"/></filter>
   <mask id="crescent"><rect width="300" height="300" fill="#fff"/><circle cx="212" cy="112" r="88" fill="#000"/></mask>`;
 
-function save(name, w, h, body) {
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><defs>${defs}</defs>${body}</svg>`;
-  writeFileSync(join(out, `${name}.png`), new Resvg(svg).render().asPng());
-}
+const save = (name, w, h, body) => savePng(join(out, `${name}.png`), w, h, defs, body);
 
 const blush = (x, y) => `<ellipse cx="${x}" cy="${y}" rx="15" ry="10" fill="url(#blush)"/>`;
 

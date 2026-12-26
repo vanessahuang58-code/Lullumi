@@ -26,7 +26,7 @@ export const brand = {
   /** The soft white light round a title or a button, and as dim as bedtime needs. */
   silverGlow: 'rgba(255, 255, 255, 0.7)',
   silverGlowDim: 'rgba(214, 220, 250, 0.28)',
-  /** The bright rim of a glass pane over the sky. */
+  /** The bright rim of the side menu and its handle. */
   glassEdge: 'rgba(255, 246, 227, 0.4)',
   /** The line of light round a pane, from corner to corner, and the soft light it gives off. */
   lightLine: 'linear-gradient(135deg, #ffffff, #b8c6ee 25%, #ffffff 50%, #c4b8f2 75%, #ffffff)',
@@ -43,7 +43,7 @@ export const brand = {
   bandViolet: '#3b2a86',
   bandCream: '#fff4dc',
   bandDay: '#8fc7f7',
-  /** The violet light a glass pane gives off. */
+  /** The wide violet light round titles, buttons and the side menu. */
   violetGlow: 'rgba(108, 92, 231, 0.45)',
   /** The shade a glass pane casts on the sky. */
   nightShadow: 'rgba(27, 23, 72, 0.4)',

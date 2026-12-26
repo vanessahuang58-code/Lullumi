@@ -45,11 +45,7 @@ export function VibeTile({
       >
         <View style={styles.art} accessible={false} aria-hidden>
           <Animated.View style={[styles.face, !still && motion.rock]}>
-            <Image
-              source={kind === 'bedtime' ? moon : sun}
-              alt=""
-              style={StyleSheet.absoluteFill}
-            />
+            <Image source={look.face} alt="" style={StyleSheet.absoluteFill} />
           </Animated.View>
           {kind === 'bedtime' ? (
             <Stars places={stars} still={still} />
@@ -95,14 +91,16 @@ const styles = StyleSheet.create({
 });
 
 const looks = {
-  bedtime: StyleSheet.create({
+  bedtime: {
+    face: moon,
     card: { backgroundImage: brand.dusk },
     words: { color: brand.duskText },
-  }),
-  daytime: StyleSheet.create({
+  },
+  daytime: {
+    face: sun,
     card: { backgroundImage: brand.morning },
     words: { color: brand.morningText },
-  }),
+  },
 };
 
 const sway = {
