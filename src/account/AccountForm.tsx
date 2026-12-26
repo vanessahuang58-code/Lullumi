@@ -30,11 +30,11 @@ export function AccountForm({
   const [ticked, setTicked] = useState(false);
   const running = useRef(false);
   // A parent who leaves while the form is still sending stays where they went.
-  const shown = useRef(true);
+  const mounted = useRef(true);
   useEffect(() => {
-    shown.current = true;
+    mounted.current = true;
     return () => {
-      shown.current = false;
+      mounted.current = false;
     };
   }, []);
   const [busy, setBusy] = useState(false);
@@ -66,7 +66,7 @@ export function AccountForm({
       if (signingUp)
         await ctrl.fetch(signUp, { email, password, consentedAt: consentedAt || undefined });
       else await ctrl.fetch(logIn, { email, password });
-      if (shown.current) onDone();
+      if (mounted.current) onDone();
     } catch (error) {
       setProblem(error instanceof AccountProblem ? error.message : somethingWentWrong);
     } finally {
