@@ -1,9 +1,11 @@
 import { Endpoint } from '@data-client/endpoint';
 
+import type { Language } from '@/language/language';
 import { choiceArt } from '@/stories/choiceArt';
 import { coverArt } from '@/stories/coverArt';
 import { library } from '@/stories/library';
 import type { StarterStory } from '@/stories/starter/types';
+import { inLanguage, translationOf } from '@/stories/translations';
 
 import { paintedPages } from './paintedPages';
 
@@ -17,6 +19,8 @@ export interface Book {
   readonly pictures: readonly Picture[];
   /** A picture of each answer at its choice moments, one list per moment; none for a made story. */
   readonly answers?: readonly (readonly Picture[])[] | undefined;
+  /** The language its words are in; English when the book isn't translated. */
+  readonly language?: Language | undefined;
 }
 
 /** A round clock face painted in a (square) picture, as fractions of its side. */
@@ -53,6 +57,7 @@ const libraryById = new Map(library.map((entry) => [entry.id, entry]));
 export class BookLoadError extends Error {
   constructor(
     readonly book: string,
+    readonly language: Language,
     options: ErrorOptions,
   ) {
     super(`Couldn't load the book ${book}`, options);
@@ -60,31 +65,36 @@ export class BookLoadError extends Error {
 }
 
 /**
- * Loads a book's words when it is opened, so the shelf downloads none of them.
- * A story read before its pages are painted shows its drawn cover on every
- * page, which drifts and twinkles like a painting. `null` for an unknown id.
+ * Loads a book's words when it is opened, so the shelf downloads none of them, in `language` when
+ * the book is translated into it and in English otherwise. A story read before its pages are
+ * painted shows its drawn cover on every page, which drifts and twinkles like a painting. `null`
+ * for an unknown id.
  */
-export async function loadBook(id: string): Promise<Book | null> {
+export async function loadBook(id: string, language: Language = 'en'): Promise<Book | null> {
   const entry = libraryById.get(id);
   if (!entry) return null;
-  const [story, answers] = await Promise.all([
+  const translation = translationOf(id, language);
+  const [english, words, answers] = await Promise.all([
     entry.load(),
+    translation?.().then((file) => file.default),
     // The answer pictures are extra: without them the cards show each answer's emoji.
-    choiceArt[id]?.().catch(() => undefined),
-  ]).then(
-    ([file, drawings]) => [file.default, drawings?.default] as const,
-    (cause: unknown) => {
-      throw new BookLoadError(id, { cause });
-    },
-  );
+    choiceArt[id]?.().then(
+      (file) => file.default,
+      () => undefined,
+    ),
+  ]).catch((cause: unknown) => {
+    throw new BookLoadError(id, language, { cause });
+  });
+  const story = words ? inLanguage(english.default, words) : english.default;
+  const read = { story, answers, language: words ? language : 'en' } as const;
   const painted = paintedPages.get(id);
-  if (painted) return { story, pictures: painted, answers };
+  if (painted) return { ...read, pictures: painted };
   const cover = drawnCover(id);
-  return { story, pictures: story.scenes.map(() => cover), answers };
+  return { ...read, pictures: story.scenes.map(() => cover) };
 }
 
-/** One book, ready to read; a book's words never change while the app runs. */
-export const getBook = new Endpoint(({ book }: { book: string }) => loadBook(book), {
-  name: 'getBook',
-  dataExpiryLength: Infinity,
-});
+/** One book, ready to read in a language; a book's words never change while the app runs. */
+export const getBook = new Endpoint(
+  ({ book, language }: { book: string; language: Language }) => loadBook(book, language),
+  { name: 'getBook', dataExpiryLength: Infinity },
+);

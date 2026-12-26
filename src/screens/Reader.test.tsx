@@ -2,7 +2,8 @@ import { DataProvider } from '@data-client/react';
 import { beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 
-import { loadSaved } from '@/storage/device';
+import { loadSaved, save } from '@/storage/device';
+import { translations } from '@/stories/translations';
 import { ThemeRoot } from '@/theme/ThemeRoot';
 
 import { Reader } from './Reader';
@@ -146,6 +147,31 @@ describe('Reader', () => {
     expect(said().slice(1)).toEqual(['A raincoat?', 'Or an umbrella?']);
     done();
     expect(screen.getByRole('button', { name: 'Read it to me' })).toBeTruthy();
+  });
+
+  it('reads a translated book in its own language', async () => {
+    // Jest can't run `import()`, so the Spanish words load with `require`.
+    jest
+      .spyOn(translations.es, 'night-the-stars-fell-down')
+      .mockImplementationOnce(() =>
+        Promise.resolve(jest.requireActual('@/stories/translations/es/night-the-stars-fell-down')),
+      );
+    save('language', { language: 'es' });
+    renderReader('night-the-stars-fell-down');
+    await openAs('Arya');
+    next();
+    next();
+    fireEvent.click(await screen.findByRole('button', { name: 'Read it to me' }));
+    await screen.findByRole('button', { name: 'Stop reading' });
+    const done = () =>
+      act(() => (speech.speak.mock.calls.at(-1)![1] as { onDone: () => void }).onDone());
+    done();
+    done();
+    expect(speech.speak.mock.calls.map(([text]) => text).slice(1)).toEqual([
+      'En un bolsillo?',
+      'O en las manos?',
+    ]);
+    expect(speech.speak.mock.calls[0]![1]).toMatchObject({ language: 'es-ES' });
   });
 
   it('stops reading when an answer is picked, and never stops a voice it did not start', async () => {

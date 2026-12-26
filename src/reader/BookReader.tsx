@@ -164,6 +164,7 @@ function BookFlow({ book, night }: { readonly book: Book; readonly night: boolea
             onPick={(option) => pick(step.choice, option, at)}
             picture={book.pictures[moment.afterPage - 1]!}
             night={night}
+            language={book.language ?? 'en'}
           />
         );
       }
