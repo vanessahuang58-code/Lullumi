@@ -26,3 +26,6 @@ export function seededRandom(seed: number): Random {
     chance: (chance) => next() < chance,
   };
 }
+
+/** A seed that differs each time. */
+export const newSeed = (): number => Math.floor(Math.random() * 2 ** 32);

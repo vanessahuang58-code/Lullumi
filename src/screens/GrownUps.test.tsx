@@ -7,6 +7,8 @@ import { ThemeRoot } from '@/theme/ThemeRoot';
 
 import { GrownUps } from './GrownUps';
 
+jest.mock('@/facts/load');
+
 jest.mock('expo-router', () => ({
   ...jest.requireActual<object>('expo-router'),
   Stack: { Screen: () => null },
@@ -68,6 +70,13 @@ describe('GrownUps', () => {
     fireEvent.click(screen.getByRole('radio', { name: 'Español' }));
     await waitFor(() => expect(english.getAttribute('aria-checked')).toBe('false'));
     expect(loadSaved('language')).toEqual({ language: 'es' });
+  });
+
+  it('links to the pages the true facts come from', async () => {
+    renderPage();
+    answer('36');
+    const [nasa] = await screen.findAllByRole('link', { name: /NASA/ });
+    expect(nasa!.getAttribute('href')).toMatch(/^https:\/\/.*nasa\.gov/);
   });
 
   it('shows the notes, with where to get help after a worry, and marks them seen', async () => {
