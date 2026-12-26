@@ -1,4 +1,6 @@
 import type { Language } from '@/language/language';
+import type { ClawWords } from '@/modes/ClawMachine';
+import { englishTip, type StickersTipWords } from '@/modes/Stickers';
 import { tellAGrownUp, tuckedAway } from '@/safety/KindNotes';
 import { farewell } from '@/stories/starter/reading';
 import {
@@ -57,6 +59,10 @@ export interface ReaderWords {
   readonly forGrownUps: (lesson: string) => string;
   readonly readAgain: string;
   readonly shelf: string;
+  readonly newSticker: string;
+  readonly stickerBook: string;
+  readonly stickersTip: StickersTipWords;
+  readonly claw: ClawWords;
   readonly tellAGrownUp: string;
   /** Said when a word that isn't for stories vanishes from the name box. */
   readonly tuckedAway: string;
@@ -114,6 +120,15 @@ const en: ReaderWords = {
   forGrownUps: (lesson) => `For grown-ups: ${lesson}`,
   readAgain: '↺ Read again',
   shelf: '📚 Back to the shelf',
+  newSticker: '⭐ New sticker!',
+  stickerBook: '📒 My sticker book',
+  stickersTip: englishTip,
+  claw: {
+    pickACapsule: '🕹️ Galaxy claw machine: pick a capsule!',
+    capsule: (number) => `Capsule ${number}`,
+    won: (sticker) => `You got a sticker ${sticker}!`,
+    wonRare: (sticker) => `Wow, a rare sticker ${sticker}!`,
+  },
   tuckedAway,
   tellAGrownUp,
 };
@@ -176,6 +191,19 @@ const es: ReaderWords = {
   forGrownUps: (lesson) => `Para los adultos: ${lesson}`,
   readAgain: '↺ Leer otra vez',
   shelf: '📚 Volver al librero',
+  newSticker: '⭐ ¡Calcomanía nueva!',
+  stickerBook: '📒 Mi álbum de calcomanías',
+  stickersTip: {
+    label: 'Sobre las calcomanías',
+    about:
+      'Termina un libro para ganar una calcomanía. Leer en voz alta gana calcomanías brillantes y estrellas mágicas.',
+  },
+  claw: {
+    pickACapsule: '🕹️ La garra de la galaxia: ¡elige una cápsula!',
+    capsule: (number) => `Cápsula ${number}`,
+    won: (sticker) => `¡Ganaste una calcomanía ${sticker}!`,
+    wonRare: (sticker) => `¡Guau, una calcomanía rara ${sticker}!`,
+  },
   tuckedAway: 'Lumi guardó una palabra que no es para cuentos.',
   tellAGrownUp:
     'Eso suena muy importante. Si alguien te está haciendo daño, o te sientes triste o con miedo, por favor cuéntaselo a un adulto de confianza, como tu maestra o maestro, tu mamá, tu papá u otro adulto que te cuide. No vas a tener problemas por contarlo.',
@@ -234,6 +262,18 @@ const zh: ReaderWords = {
   forGrownUps: (lesson) => `给大人的话：${lesson}`,
   readAgain: '↺ 再读一遍',
   shelf: '📚 回到书架',
+  newSticker: '⭐ 新贴纸！',
+  stickerBook: '📒 我的贴纸本',
+  stickersTip: {
+    label: '贴纸怎么来',
+    about: '读完一本书就能得到一张贴纸。大声朗读还能得到闪亮的贴纸和魔法星星。',
+  },
+  claw: {
+    pickACapsule: '🕹️ 银河抓娃娃机：选一个扭蛋吧！',
+    capsule: (number) => `扭蛋${number}`,
+    won: (sticker) => `你得到了一张贴纸${sticker}！`,
+    wonRare: (sticker) => `哇，一张稀有贴纸${sticker}！`,
+  },
   tuckedAway: 'Lumi把一个不适合故事的词收起来了。',
   tellAGrownUp:
     '这听起来很重要。如果有人伤害你，或者你觉得难过、害怕，请告诉一个你信任的大人，比如老师、爸爸妈妈，或者其他保护你的大人。你没有做错事。',

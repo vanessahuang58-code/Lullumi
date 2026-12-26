@@ -1,24 +1,30 @@
 import { Inline, Text } from '@reactive/silk-native';
-import { Image } from 'expo-image';
+import { Image } from '@/ui/Image';
 import { StyleSheet, View } from 'react-native';
 
-import { stories } from '@/stories/catalog';
+import { allStories } from '@/stories/catalog';
 import { brand, modeColors } from '@/theme/palette';
 import { InfoTip } from '@/ui/InfoTip';
 
 import { stickerParts, type Sticker } from './treasure';
 
 /** How stickers are earned, behind an ⓘ beside the sticker book. */
-export function StickersTip() {
-  return (
-    <InfoTip label="About stickers">
-      Finish a book for a sticker. Reading pages out loud earns shiny ones, and magic stars.
-    </InfoTip>
-  );
+export function StickersTip({ words = englishTip }: { readonly words?: StickersTipWords }) {
+  return <InfoTip label={words.label}>{words.about}</InfoTip>;
 }
 
+export interface StickersTipWords {
+  readonly label: string;
+  readonly about: string;
+}
+
+export const englishTip: StickersTipWords = {
+  label: 'About stickers',
+  about: 'Finish a book for a sticker. Reading pages out loud earns shiny ones, and magic stars.',
+};
+
 /** Every story by its id, for the covers on story stickers. */
-const storyById = new Map(stories.map((story) => [story.id, story]));
+const storyById = new Map(allStories.map((story) => [story.id, story]));
 
 /** Whether finishing a story gives a sticker: its cover, so only a library story does. */
 export const givesSticker = (story: string) => storyById.has(story);

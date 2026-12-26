@@ -102,7 +102,7 @@ export function SayIt({ game, grade }: { readonly game: GameInfo; readonly grade
         if (failed) setHearing('unavailable');
         // Silence isn't a miss: the child just hasn't read yet.
         else if (!heardIt && saidSomething) {
-          round.miss('So close! Tap 🔊 to hear it, then try again.');
+          round.miss('So close! Tap the speaker to hear it, then try again.');
         }
       },
     });

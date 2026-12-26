@@ -2,7 +2,7 @@ import type { Picture } from '@/reader/books';
 import type { Scene } from '@/reader/starring';
 import type { StickerLook } from '@/reader/stickerLayers';
 
-import type { PrintedPage, PrintOptions } from './printedBook';
+import type { PrintedPage, PrintOptions, PrintSteps } from './printedBook';
 
 /**
  * Printing runs in the browser for now. The iPhone app needs its own printer
@@ -22,7 +22,7 @@ export function printBook(
   _pages: readonly PrintedPage[],
   _options: PrintOptions,
   _title: string,
-  _finished: (picture: Picture) => Promise<Picture>,
+  _steps: PrintSteps,
 ): Promise<void> {
   return Promise.reject(new Error('Printing works in the browser for now'));
 }

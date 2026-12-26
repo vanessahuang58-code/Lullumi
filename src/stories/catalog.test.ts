@@ -2,11 +2,20 @@ import { describe, expect, it } from '@jest/globals';
 
 import { paintedPages } from '@/reader/paintedPages';
 
-import { stories } from './catalog';
+import { allStories, isIllustrated, onlyIllustratedBooks, stories } from './catalog';
 
 describe('stories', () => {
+  it('shows a book only once every page has its picture, and loses none', () => {
+    expect(isIllustrated({ id: 'night-the-stars-fell-down', pages: 10 })).toBe(true);
+    expect(isIllustrated({ id: 'night-the-stars-fell-down', pages: 11 })).toBe(false);
+    expect(isIllustrated({ id: 'sock-monster-who-wanted-a-pair', pages: 8 })).toBe(true);
+    expect(isIllustrated({ id: 'night-bakery', pages: 10 })).toBe(false);
+    expect(stories).toEqual(onlyIllustratedBooks ? allStories.filter(isIllustrated) : allStories);
+    expect(allStories.length).toBeGreaterThan(900);
+  });
+
   it('shelves the painted books first, each with its first page as the cover', () => {
-    const first = stories.slice(0, paintedPages.size);
+    const first = allStories.slice(0, paintedPages.size);
     expect(first.map((story) => paintedPages.get(story.id)?.[0])).toEqual(
       first.map((story) => story.cover),
     );

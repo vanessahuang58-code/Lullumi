@@ -1,5 +1,5 @@
 import { Inline, Switch, Text, Tooltip } from '@reactive/silk-native';
-import { StyleSheet } from 'react-native';
+import { Pressable, StyleSheet } from 'react-native';
 
 /** An ⓘ that explains the setting beside it on hover or tap. */
 export function InfoTip({
@@ -11,7 +11,12 @@ export function InfoTip({
 }) {
   return (
     <Tooltip.Root>
-      <Tooltip.Trigger accessible accessibilityRole="button" accessibilityLabel={label}>
+      <Tooltip.Trigger
+        accessible
+        accessibilityRole="button"
+        accessibilityLabel={label}
+        style={styles.trigger}
+      >
         <Text role="body" tone="secondary">
           ⓘ
         </Text>
@@ -61,7 +66,16 @@ export function SettingSwitch({
 }) {
   return (
     <Inline justify="between" align="center" gap="3" wrap="nowrap">
-      <SettingLabel label={label} about={about} />
+      {/* A finger can tap the words too; keyboards and screen readers use the switch itself. */}
+      <Pressable
+        accessible={false}
+        focusable={false}
+        disabled={disabled}
+        onPress={() => onChange(!checked)}
+        style={styles.words}
+      >
+        <SettingLabel label={label} about={about} />
+      </Pressable>
       <Switch
         checked={checked}
         disabled={disabled}
@@ -75,4 +89,6 @@ export function SettingSwitch({
 const styles = StyleSheet.create({
   shrink: { flexShrink: 1 },
   tip: { maxWidth: 280 },
+  words: { flexGrow: 1, flexShrink: 1, minHeight: 44, justifyContent: 'center' },
+  trigger: { minWidth: 44, minHeight: 44, alignItems: 'center', justifyContent: 'center' },
 });

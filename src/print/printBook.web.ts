@@ -1,32 +1,20 @@
-import { Asset } from 'expo-asset';
-
 import type { Picture } from '@/reader/books';
 import { pageSide, type Scene } from '@/reader/starring';
-import { headSteps, stickerLayers, type StickerLook } from '@/reader/stickerLayers';
+import { drawStickers, stickerSources } from '@/reader/stickerCanvas';
+import type { StickerLook } from '@/reader/stickerLayers';
 import { paper } from '@/theme/palette';
+import { loadImage, pictureAddress } from '@/ui/loadImage';
 
-import { printDocument, printedPictures, type PrintedPage, type PrintOptions } from './printedBook';
+import {
+  printDocument,
+  printedPictures,
+  type PrintedPage,
+  type PrintOptions,
+  type PrintSteps,
+} from './printedBook';
 
 /** The browser prints; the iPhone app doesn't yet (see `printBook.ts`). */
 export const canPrint = true;
-
-/** A picture's full address, so the print frame can load it. */
-function pictureAddress(picture: Picture): string {
-  return new URL(
-    typeof picture === 'string' ? picture : Asset.fromModule(picture).uri,
-    document.baseURI,
-  ).href;
-}
-
-function loadImage(src: string): Promise<HTMLImageElement> {
-  return new Promise((resolve, reject) => {
-    const image = new Image();
-    image.crossOrigin = 'anonymous';
-    image.onload = () => resolve(image);
-    image.onerror = () => reject(new Error(`Couldn't load the picture ${src}`));
-    image.src = src;
-  });
-}
 
 /** Width the outline finder looks at: enough to see a small child's face, and a few seconds of work. */
 const findWidth = 768;
@@ -48,7 +36,7 @@ function pause(): Promise<void> {
 export async function coloringPage(picture: Picture): Promise<string> {
   // The outline finder's code and trained numbers load only when someone colors.
   const [image, { lineArt }, { outlineStrength }, { smoothBrushwork }] = await Promise.all([
-    loadImage(pictureAddress(picture)),
+    loadImage(picture),
     import('./lineArt'),
     import('./outlineModel'),
     import('./brushwork'),
@@ -106,43 +94,16 @@ export async function coloringPage(picture: Picture): Promise<string> {
  * the same drawings `StickerHero` lays over each other on the screen.
  */
 export async function pictureWithChild(scene: Scene, look: StickerLook): Promise<string> {
-  const layers = stickerLayers(scene, look);
-  const sources = [...new Set([scene.page, ...layers.map((layer) => layer.source)])];
+  const sources = [scene.page, ...stickerSources(scene, look)];
   const sheets = new Map(
-    await Promise.all(
-      sources.map(async (source) => [source, await loadImage(pictureAddress(source))] as const),
-    ),
+    await Promise.all(sources.map(async (source) => [source, await loadImage(source)] as const)),
   );
   const canvas = document.createElement('canvas');
   canvas.width = pageSide;
   canvas.height = pageSide;
   const page = canvas.getContext('2d')!;
   page.drawImage(sheets.get(scene.page)!, 0, 0, pageSide, pageSide);
-  for (const { source, box, count, index, tint, head } of layers) {
-    const [x, y, w, h] = box as [number, number, number, number];
-    const sheet = sheets.get(source)!;
-    const frameHeight = sheet.naturalHeight / count;
-    // Each frame is cut out and tinted on its own before it goes on the page.
-    const frame = document.createElement('canvas');
-    frame.width = sheet.naturalWidth;
-    frame.height = Math.round(frameHeight);
-    const cut = frame.getContext('2d')!;
-    cut.drawImage(sheet, 0, -index * frameHeight);
-    if (tint !== undefined) {
-      cut.globalCompositeOperation = 'source-in';
-      cut.fillStyle = tint;
-      cut.fillRect(0, 0, frame.width, frame.height);
-    }
-    page.save();
-    if (head) {
-      const steps = headSteps(head);
-      page.translate(steps.x, steps.y);
-      page.rotate(steps.turn);
-      page.scale(steps.scaleX, steps.scaleY);
-    }
-    page.drawImage(frame, x, y, w, h);
-    page.restore();
-  }
+  drawStickers(page, scene, look, sheets);
   return canvas.toDataURL('image/jpeg', 0.92);
 }
 
@@ -162,31 +123,31 @@ function fontCss(): string {
 }
 
 /**
- * Opens the printer's window for the book. `finished` gives each picture as it
- * prints: with the child in it, and as outlines for a coloring book. Resolves
- * once the window is open.
+ * Opens the printer's window for the book, and resolves once it is open; or
+ * resolves with no window as soon as the book is no longer `wanted`.
  */
 export async function printBook(
   pages: readonly PrintedPage[],
   options: PrintOptions,
   title: string,
-  finished: (picture: Picture) => Promise<Picture>,
+  { finished, wanted }: PrintSteps,
 ): Promise<void> {
   const pictures = printedPictures(pages);
   const addresses = new Map<Picture, string>();
   // One at a time: each coloring page holds the screen for a moment, and the screen draws between them.
   for (const picture of pictures) {
+    if (!wanted()) return;
     addresses.set(picture, pictureAddress(await finished(picture)));
   }
   const html = printDocument(pages, options, (picture) => addresses.get(picture)!, {
     title,
     fontCss: fontCss(),
   });
-  await printInFrame(html);
+  await printInFrame(html, wanted);
 }
 
 /** Prints a page from a hidden frame, once its pictures and letters have loaded. */
-async function printInFrame(html: string): Promise<void> {
+async function printInFrame(html: string, wanted: () => boolean): Promise<void> {
   // A browser that never says printing ended leaves the last frame behind: clear it first.
   document.querySelectorAll('iframe[data-print-book]').forEach((old) => old.remove());
   const frame = document.createElement('iframe');
@@ -202,6 +163,10 @@ async function printInFrame(html: string): Promise<void> {
     ...Array.from(printed.document.images, (image) => image.decode().catch(() => undefined)),
     printed.document.fonts.ready,
   ]);
+  if (!wanted()) {
+    frame.remove();
+    return;
+  }
   printed.addEventListener('afterprint', () => frame.remove(), { once: true });
   printed.focus();
   printed.print();

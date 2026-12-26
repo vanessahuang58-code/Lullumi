@@ -82,14 +82,32 @@ function Tune({
       stopWaiting();
       player.play();
     };
+    const startOnTap = () => {
+      page?.addEventListener('click', start, true);
+      page?.addEventListener('keydown', start, true);
+    };
     const stopWaiting = () => {
       page?.removeEventListener('click', start, true);
       page?.removeEventListener('keydown', start, true);
     };
-    page?.addEventListener('click', start, true);
-    page?.addEventListener('keydown', start, true);
+    startOnTap();
+    // Quiet while the phone is locked or another app or tab is open; back after,
+    // unless the music had already stopped for lights off.
+    let resting = false;
+    const restWhileHidden = () => {
+      if (page.hidden) {
+        resting = player.playing;
+        player.pause();
+      } else if (resting) {
+        resting = false;
+        player.play();
+        startOnTap();
+      }
+    };
+    page?.addEventListener('visibilitychange', restWhileHidden);
     return () => {
       stopWaiting();
+      page?.removeEventListener('visibilitychange', restWhileHidden);
       // A tune that goes away is released, so nothing may fade it after.
       tell(undefined);
     };
