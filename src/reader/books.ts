@@ -56,6 +56,10 @@ export const lowPictures: ReadonlySet<Picture> = new Set([
   starsPage(2),
   paintedPage('moon-who-lost-her-slippers', 2),
   paintedPage('library-of-lost-yawns', 6),
+  paintedPage('hush-goes-the-wheat', 6),
+  paintedPage('secret-tunnel-under-the-garden', 5),
+  paintedPage('thank-you-echo', 3),
+  paintedPage('thank-you-echo', 6),
   ...Object.values(madePictures),
 ]);
 
