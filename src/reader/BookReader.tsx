@@ -1,7 +1,7 @@
 import { useController, useSuspense } from '@data-client/react';
 import { Button, Card, Heading, Inline, Pager, Stack, Surface, Text } from '@reactive/silk-native';
 import { Link } from 'expo-router';
-import { Suspense, useEffect, useEffectEvent, useState, type ReactNode } from 'react';
+import { Suspense, useEffect, useEffectEvent, useRef, useState, type ReactNode } from 'react';
 import { StyleSheet } from 'react-native';
 
 import type { Language } from '@/language/language';
@@ -14,7 +14,7 @@ import {
   nightOf,
   type ModeSettings,
 } from '@/modes/settings';
-import { Stickers, StickersTip } from '@/modes/Stickers';
+import { givesSticker, Stickers, StickersTip } from '@/modes/Stickers';
 import { timeOfDay } from '@/modes/time';
 import {
   finishDayStory,
@@ -181,6 +181,10 @@ function BookFlow({
   /** Night: times the child asked to hear the page again. */
   const [replay, setReplay] = useState(0);
 
+  /** Stops the page being read with 🔊 by day; turning or closing the page does too. */
+  const stopPage = useRef<(() => void) | undefined>(undefined);
+  useEffect(() => () => stopPage.current?.(), [place]);
+
   const questions = night ? nightQuestions[modes.nightInteraction] : Infinity;
   const steps = bookSteps(story, { rest: night, questions });
   const asleep = night && tonight.finished >= modes.storiesPerNight;
@@ -234,7 +238,7 @@ function BookFlow({
     void ctrl.fetch(countBookRead);
     if (night) {
       void ctrl.fetch(finishNightStory, { night: nightKey });
-    } else {
+    } else if (givesSticker(story.id)) {
       const sticker = storySticker(story.id);
       if (!treasure.stickers.includes(sticker)) setFresh(sticker);
       void ctrl.fetch(finishDayStory, { story: story.id });
@@ -525,7 +529,7 @@ function BookFlow({
             if (currentText === undefined) return;
             // At night the narrator starts over, so the page still waits for it.
             if (narration !== undefined) setReplay(replay + 1);
-            else say(currentText, { language });
+            else stopPage.current = say(currentText, { language });
           }}
         >
           🔊
@@ -580,7 +584,10 @@ function BookFlow({
           text={pageWords(lastPage.page)}
           language={language}
           name={name}
-          onHeard={() => goTo(lastPageAt + 1)}
+          onHeard={() => {
+            meetWordStars(lastPageAt);
+            goTo(lastPageAt + 1);
+          }}
           onLightsOn={() => setLightsOn(true)}
         />
       ) : null}

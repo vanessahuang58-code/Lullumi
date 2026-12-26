@@ -66,6 +66,16 @@ describe('say', () => {
     ]);
   });
 
+  it('hands back a stop that leaves words said later alone', () => {
+    const stopPage = say('The page');
+    say('elephant');
+    stop.mockClear();
+    stopPage();
+    expect(stop).not.toHaveBeenCalled();
+    say('The page')();
+    expect(stop).toHaveBeenCalledTimes(2);
+  });
+
   it('says words to the end when nothing cuts in', () => {
     const onDone = jest.fn();
     say('Goodnight', { onDone });

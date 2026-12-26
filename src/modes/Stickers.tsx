@@ -20,6 +20,9 @@ export function StickersTip() {
 /** Every story by its id, for the covers on story stickers. */
 const storyById = new Map(stories.map((story) => [story.id, story]));
 
+/** Whether finishing a story gives a sticker: its cover, so only a library story does. */
+export const givesSticker = (story: string) => storyById.has(story);
+
 /** Sticker slots in a row of the book. */
 const perRow = 5;
 

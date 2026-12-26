@@ -373,6 +373,18 @@ describe('Reader', () => {
     expect(Speech.stop).toHaveBeenCalledTimes(1);
   });
 
+  it('stops reading a page aloud by day when the page turns', async () => {
+    renderReader('collected-clouds');
+    await openAs('Arya');
+    fireEvent.click(screen.getByRole('button', { name: 'Read this page to me' }));
+    expect(Speech.speak).toHaveBeenCalledTimes(1);
+    jest.mocked(Speech.stop).mockClear();
+    next();
+    expect(Speech.stop).toHaveBeenCalledTimes(1);
+    next();
+    expect(Speech.stop).toHaveBeenCalledTimes(1);
+  });
+
   // Turns many pages, each a run of tappable words, so it needs longer than the default on CI.
   it('saves the place at bedtime and offers it next time', async () => {
     jest.useFakeTimers();

@@ -1,5 +1,5 @@
 import { useAudioPlayer, type AudioPlayer } from 'expo-audio';
-import { usePathname } from 'expo-router';
+import { useGlobalSearchParams, usePathname } from 'expo-router';
 import { createContext, use, useEffect, useEffectEvent, useState, type ReactNode } from 'react';
 
 import dayBeat from '@/assets/music/day-beat.mp3';
@@ -39,7 +39,10 @@ export function BackgroundMusic({
   readonly children: ReactNode;
 }) {
   const hydrated = useHydrated();
-  const inStory = usePathname() === '/read';
+  const path = usePathname();
+  const { story: madeStory } = useGlobalSearchParams<{ story?: string }>();
+  // A story the family made opens on the story maker's page.
+  const inStory = path === '/read' || (path === '/make' && madeStory !== undefined);
   const [player, setPlayer] = useState<AudioPlayer | undefined>(undefined);
   const { app, story } = tracks[mode];
   return (

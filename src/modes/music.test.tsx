@@ -11,9 +11,13 @@ interface FakePlayer {
 }
 
 let mockPath = '/';
+let mockParams: { story?: string } = {};
 const mockPlayers: FakePlayer[] = [];
 
-jest.mock('expo-router', () => ({ usePathname: () => mockPath }));
+jest.mock('expo-router', () => ({
+  usePathname: () => mockPath,
+  useGlobalSearchParams: () => mockParams,
+}));
 
 jest.mock('expo-audio', () => {
   const { useState } = jest.requireActual<typeof import('react')>('react');
@@ -47,6 +51,7 @@ const settle = () => act(() => jest.advanceTimersByTime(1500));
 beforeEach(() => {
   jest.useFakeTimers();
   mockPath = '/';
+  mockParams = {};
   mockPlayers.length = 0;
 });
 
@@ -56,6 +61,19 @@ afterEach(() => {
 });
 
 describe('background music', () => {
+  it('plays the softer tune in a story the family made, and the beat while they make one', () => {
+    mockPath = '/make';
+    const { rerender } = render(music());
+    settle();
+    const [beat, tune] = mockPlayers;
+    expect([beat?.playing, tune?.playing]).toEqual([true, false]);
+
+    mockParams = { story: 'made-1' };
+    rerender(music());
+    settle();
+    expect([beat?.playing, tune?.playing]).toEqual([false, true]);
+  });
+
   it('plays the beat on the app’s screens and the softer tune inside a story', () => {
     const { rerender } = render(music());
     settle();

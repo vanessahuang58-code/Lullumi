@@ -19,13 +19,17 @@ export { getRecordings, narrateAs, prepareNarration } from './recordedVoice';
  * are free, and nothing leaves the device. `slow` stretches each sound, for
  * sounding a word out, and always uses the device's voice. The recordings are in
  * English, so words in another `language` use the device's voice for it.
+ * Returns how to stop these words, which leaves any said after them alone.
  */
 export function say(
   text: string,
   { slow = false, language = 'en', onDone }: SayOptions = {},
-): void {
+): () => void {
   hush();
   const turn = ++sayings;
+  const stop = () => {
+    if (turn === sayings) hush();
+  };
   const deviceOnly = slow || language !== 'en';
   const ends = onDone && endOnce(onDone, sayingMs(text, slow, language));
   const speak = (voice?: string) => {
@@ -54,11 +58,12 @@ export function say(
   };
   if (language !== 'en') {
     void deviceVoice(voiceCodes[language]).then(speak);
-    return;
+    return stop;
   }
   const pending = deviceOnly ? undefined : recordingsPending();
   if (pending === undefined) speak();
   else void pending.then(() => speak());
+  return stop;
 }
 
 /** The device's voice for each language. */
