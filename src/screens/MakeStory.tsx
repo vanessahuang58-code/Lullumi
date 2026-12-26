@@ -94,7 +94,7 @@ const bookTypes = [
 function MakeForm({ isTrue }: { readonly isTrue: boolean }) {
   const router = useRouter();
   const starter = useStoryStarter();
-  // Load the word list while the child types, not after they tap Make.
+  // Load the word list while the child types, not after they tap Make. True books don't use it.
   useEffect(() => {
     if (!isTrue) getStoryMakerReady();
   }, [isTrue]);

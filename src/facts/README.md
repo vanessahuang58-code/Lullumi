@@ -16,7 +16,7 @@ device.
 2. Write it in our own words. `tiny`, `core` and `more` may say nothing that the page doesn't; keep
    its "some", "may" and "about". A joke or a thing to try must not read as another fact.
 3. Have someone who didn't write it check every line against its page.
-4. Leave out how animals hunt, die or get hurt: these books are read at bedtime too.
+4. Leave out animals chasing, killing or being hurt (what they eat is fine): these books are read at bedtime too.
 
 ## Hiding a fact in a made-up story
 

@@ -106,16 +106,19 @@ export function MakeRow({
   starter,
   label = 'Make my story',
   make = starter?.make,
+  ready = true,
 }: {
   readonly starter?: StoryStarter;
   readonly label?: string;
   readonly make?: () => void;
+  /** Whether there is something to make yet. */
+  readonly ready?: boolean;
 }) {
   const making = starter?.making ?? false;
   return (
     <>
       <Inline gap="3" align="center" wrap="wrap">
-        <Button tone="accent" size="lg" disabled={!starter || making} onPress={make}>
+        <Button tone="accent" size="lg" disabled={!starter || making || !ready} onPress={make}>
           {making ? '🪄 Mixing…' : `🪄 ${label}`}
         </Button>
         {making ? <Spinner size="sm" /> : starter ? <StoriesLeft starter={starter} /> : null}

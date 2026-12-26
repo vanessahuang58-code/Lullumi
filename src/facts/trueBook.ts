@@ -1,3 +1,4 @@
+import { shuffle } from '@/games/rounds';
 import type { MadeStory } from '@/storyMaker/endpoints';
 import type { Random } from '@/storyMaker/random';
 import {
@@ -72,18 +73,11 @@ export function writeTrueBook(
 /** The book's facts: a wonder's stay together, and the picked ones come first, in the order picked. */
 function pickFacts(topic: Topic, picked: readonly string[], random: Random): readonly Fact[] {
   const asked = picked.flatMap((id) => topic.wonders.filter((wonder) => wonder.id === id));
-  const others = shuffled(
+  const others = shuffle(
     topic.wonders.filter((wonder) => !picked.includes(wonder.id)),
-    random,
+    () => random.next(),
   );
   return [...asked, ...others].flatMap((wonder) => wonder.facts).slice(0, factPages);
-}
-
-function shuffled<T>(items: readonly T[], random: Random): readonly T[] {
-  return items
-    .map((item) => [random.next(), item] as const)
-    .sort(([a], [b]) => a - b)
-    .map(([, item]) => item);
 }
 
 /** "NASA", "NASA and NOAA", "NASA, NOAA and the Smithsonian". */

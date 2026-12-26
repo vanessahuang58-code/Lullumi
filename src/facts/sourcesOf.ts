@@ -10,8 +10,9 @@ export function sourcesOf(
     ),
   );
   const pages = [...names];
-  return pages.map(([url, name], i) => {
-    const nth = pages.slice(0, i + 1).filter(([, other]) => other === name).length;
-    return { url, label: nth > 1 ? `${name}, page ${nth}` : name };
+  return pages.map(([url, name]) => {
+    const same = pages.filter(([, other]) => other === name);
+    const nth = same.findIndex(([other]) => other === url) + 1;
+    return { url, label: same.length > 1 ? `${name}, page ${nth}` : name };
   });
 }

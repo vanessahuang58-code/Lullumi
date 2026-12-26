@@ -9,10 +9,11 @@ import { getTopics } from './endpoints';
 import { MakeRow } from './StoryStart';
 import type { StoryStarter } from './useStoryStarter';
 
-/** What the child tapped, which counts until they type something else. */
+/** What the child tapped, which counts until they type another topic. */
 interface Tapped {
   readonly topic: string;
-  readonly said: string;
+  /** The topic the typed words meant when they tapped. */
+  readonly typed: string | undefined;
   readonly wonders: readonly string[];
 }
 
@@ -25,11 +26,11 @@ export function TrueBookPicker({ starter }: { readonly starter: StoryStarter }) 
   const [tapped, setTapped] = useState<Tapped>();
   const said = starter.idea.trim();
   const typed = topicIn(said, topics);
-  const current = tapped && (tapped.said === said || !typed) ? tapped : undefined;
+  const current = tapped && (!typed || typed.id === tapped.typed) ? tapped : undefined;
   const topic = current ? topics.find((one) => one.id === current.topic) : typed;
   const wonders = current?.wonders ?? [];
   const pick = (id: string, next: readonly string[]) =>
-    setTapped({ topic: id, said, wonders: next });
+    setTapped({ topic: id, typed: typed?.id, wonders: next });
 
   return (
     <Stack gap="5">
@@ -59,15 +60,14 @@ export function TrueBookPicker({ starter }: { readonly starter: StoryStarter }) 
         </Inline>
       </Stack>
       {topic && (
-        <>
-          <WonderPicker topic={topic} picked={wonders} onPick={(next) => pick(topic.id, next)} />
-          <MakeRow
-            starter={starter}
-            label="Make my true book"
-            make={() => starter.makeTrue({ topic: topic.id, wonders })}
-          />
-        </>
+        <WonderPicker topic={topic} picked={wonders} onPick={(next) => pick(topic.id, next)} />
       )}
+      <MakeRow
+        starter={starter}
+        label="Make my true book"
+        ready={topic !== undefined}
+        make={() => topic && starter.makeTrue({ topic: topic.id, wonders })}
+      />
     </Stack>
   );
 }

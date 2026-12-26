@@ -37,13 +37,15 @@ export interface WovenFact {
   readonly line: Woven;
 }
 
-/** The facts that fit a made-up story, by its place and its new friend's kind. */
+/** The facts that fit a made-up story, by its place's id and its new friend's kind. */
 export function wovenFor(place: string, friend: string): readonly WovenFact[] {
   return topics.flatMap((topic) =>
     factsOf(topic).flatMap(({ id, woven }) => {
       if (!woven) return [];
       const fits =
-        woven.when === 'friend' ? topic.friends?.test(friend) : woven.when.includes(place);
+        woven.when === 'friend'
+          ? topic.friends?.test(friend)
+          : woven.when.some((id) => place === `place:${id}`);
       return fits ? [{ id, line: woven }] : [];
     }),
   );

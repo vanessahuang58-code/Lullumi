@@ -7,6 +7,7 @@ import { seededRandom } from '@/storyMaker/random';
 import { storyText } from '@/storyMaker/storyText';
 
 import { factsOf, topics, wovenFor } from './library';
+import { sourcesOf } from './sourcesOf';
 import { topicIn } from './topicIn';
 import { factPages, writeTrueBook } from './trueBook';
 
@@ -31,16 +32,26 @@ describe('the fact library', () => {
       if (woven.when !== 'friend') {
         expect(woven.when.filter((place) => !known.has(place))).toEqual([]);
       }
-      expect(woven.core).not.toMatch(/did you know|fun fact|in real life|scientists/i);
+      expect(`${woven.tiny} ${woven.core}`).not.toMatch(
+        /did you know|fun fact|in real life|scientists/i,
+      );
     }
   });
 
   it('finds the facts for a friend or a place, and none elsewhere', () => {
-    const ids = (place: string, friend: string) => wovenFor(place, friend).map(({ id }) => id);
+    const ids = (place: string, friend: string) =>
+      wovenFor(`place:${place}`, friend).map(({ id }) => id);
     expect(ids('town-square', 'octopus')).toContain('octopuses:hearts');
     expect(ids('dino-valley', 'robot')).toContain('dinosaurs:triceratops');
     expect(ids('town-square', 'robot')).toEqual([]);
   });
+});
+
+it('names each source page apart from the others', () => {
+  for (const topic of topics) {
+    const labels = sourcesOf(topic).map(({ label }) => label);
+    expect(new Set(labels).size).toBe(labels.length);
+  }
 });
 
 describe('topicIn', () => {

@@ -171,7 +171,8 @@ describe('MakeStory true books', () => {
 
   it('makes a true book from what the child wonders about', async () => {
     const box = await renderTrue();
-    expect(screen.queryByRole('button', { name: /Make my true book/ })).toBeNull();
+    const make = () => screen.getByRole('button', { name: /Make my true book/ });
+    expect(make().getAttribute('aria-disabled')).toBe('true');
     fireEvent.change(box, { target: { value: 'how big is a whale?' } });
     expect(isPicked('Whales')).toBe(true);
     fireEvent.click(screen.getAllByRole('checkbox')[1]!);
@@ -190,5 +191,17 @@ describe('MakeStory true books', () => {
     expect(isPicked('Volcanoes')).toBe(true);
     fireEvent.change(box, { target: { value: 'penguins' } });
     expect(isPicked('Penguins')).toBe(true);
+    fireEvent.click(screen.getByRole('radio', { name: 'Sharks' }));
+    fireEvent.change(box, { target: { value: 'penguins!' } });
+    expect(isPicked('Sharks')).toBe(true);
+  });
+
+  it('answers a worry kindly instead of making a true book', async () => {
+    const box = await renderTrue();
+    fireEvent.click(screen.getByRole('radio', { name: 'Sharks' }));
+    fireEvent.change(box, { target: { value: 'my dad hits me' } });
+    fireEvent.click(screen.getByRole('button', { name: /Make my true book/ }));
+    expect(await screen.findByText(/please tell a grown-up you trust/)).toBeTruthy();
+    expect(mockPush).not.toHaveBeenCalled();
   });
 });

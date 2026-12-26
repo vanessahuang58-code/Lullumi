@@ -20,7 +20,7 @@ import {
   type Setting,
 } from './ingredients';
 import { places } from './places';
-import { seededRandom, type Random } from './random';
+import { newSeed, seededRandom, type Random } from './random';
 import {
   mixerSkeletons,
   quirks,
@@ -90,7 +90,7 @@ const artStyle =
  */
 export const storyMixer: StoryMaker = {
   async make(request) {
-    const seed = Math.floor(Math.random() * 2 ** 32);
+    const seed = newSeed();
     return mixStory({ ...request, seed }, await loadDictionary());
   },
   prepare: loadDictionary,
@@ -444,22 +444,22 @@ function weaveFact(
   picker: Picker,
 ): readonly PagePlan[] {
   const key = ({ id }: WovenFact) => `fact:${id}`;
-  const rested = wovenFor(place.id.replace('place:', ''), cast.friend.kind).filter(
+  const rested = wovenFor(place.id, cast.friend.kind).filter(
     (fact) => !picker.isResting(key(fact)),
   );
   if (!rested.length) return pages;
   const { line } = picker.pick(rested, key);
   // In the quiet moments, where nothing is at stake: a place's while the story looks around on
   // page 1, a friend's while everyone is happy on page 9, before its closing lines.
-  const [at, before] = line.when === 'friend' ? [8, 2] : [0, 0];
+  const [at, linesAfter] = line.when === 'friend' ? [8, 2] : [0, 0];
   return pages.map((page, i) =>
     i === at
       ? {
           ...page,
           lines: [
-            ...page.lines.slice(0, page.lines.length - before),
+            ...page.lines.slice(0, page.lines.length - linesAfter),
             line,
-            ...page.lines.slice(page.lines.length - before),
+            ...page.lines.slice(page.lines.length - linesAfter),
           ],
         }
       : page,

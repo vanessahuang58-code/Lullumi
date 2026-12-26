@@ -10,7 +10,7 @@ import { forget, loadSaved, save } from '@/storage/device';
 
 import { countStory, DailyLimit, storyIsLeft } from './dailyLimit';
 import type { Habitat } from './ingredients';
-import { seededRandom } from './random';
+import { newSeed, seededRandom } from './random';
 import { blockedIn } from './storyText';
 import {
   emptyNotebook,
@@ -188,7 +188,7 @@ export const makeTrueBook = new Endpoint(
       const [topics, writeTrueBook] = await Promise.all([loadTopics(), loadTrueBookWriter()]);
       const topic = topics.find((one) => one.id === id);
       if (!topic) throw new Error(`No facts about ${id}`);
-      return writeTrueBook(topic, wonders, seededRandom(Math.floor(Math.random() * 2 ** 32)));
+      return writeTrueBook(topic, wonders, seededRandom(newSeed()));
     }),
   { schema: madeSchema, name: 'makeTrueBook', sideEffect: true },
 );
