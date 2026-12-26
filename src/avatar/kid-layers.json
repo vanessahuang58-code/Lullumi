@@ -72,6 +72,28 @@
         "box": [114.0, 162.0, 186.0, 206.0]
       },
       {
+        "name": "Star sweater",
+        "color": "#8E9BD6",
+        "bottom": "Corduroy pants",
+        "shoes": "Chunky sneakers",
+        "bottomColor": "#B88A5E",
+        "box": [114.0, 162.0, 186.0, 206.0]
+      },
+      {
+        "name": "Chunky cardigan",
+        "color": "#E8B7A0",
+        "bottom": "Pom-pom skirt",
+        "shoes": "Fluffy boots",
+        "box": [114.0, 162.0, 186.0, 206.0]
+      },
+      {
+        "name": "Bomber jacket",
+        "color": "#6B5B95",
+        "bottom": "Pleated skirt",
+        "shoes": "Chunky sneakers",
+        "box": [114.0, 162.0, 186.0, 206.0]
+      },
+      {
         "name": "Zip hoodie",
         "color": "#7FA9C9",
         "bottom": "Twirl skirt",
@@ -98,10 +120,10 @@
         "name": "Ruffle dress",
         "color": "#E6A6B4",
         "bottom": null,
-        "shoes": "Lace-up boots",
+        "shoes": "Bow flats",
         "set": true,
         "bare": true,
-        "box": [112.0, 162.0, 194.0, 292.0]
+        "box": [114.0, 162.0, 186.0, 246.0]
       },
       {
         "name": "Collar dress",
@@ -188,13 +210,41 @@
       {
         "name": "Star sneakers",
         "color": "#F0E3DE",
-        "box": [126.0, 438.0, 202.0, 130.0]
+        "box": [126.0, 444.0, 202.0, 124.0]
       },
       {
         "name": "Lace-up boots",
         "color": "#7A4A35",
         "boots": true,
         "box": [126.0, 424.0, 198.0, 140.0]
+      },
+      {
+        "name": "Chunky sneakers",
+        "color": "#F1C6D0",
+        "box": [124.0, 444.0, 204.0, 124.0]
+      },
+      {
+        "name": "Bow flats",
+        "color": "#2E2A36",
+        "box": [126.0, 444.0, 200.0, 124.0]
+      },
+      {
+        "name": "Fluffy boots",
+        "color": "#C79A6B",
+        "boots": true,
+        "box": [124.0, 444.0, 202.0, 122.0]
+      },
+      {
+        "name": "Rain boots",
+        "color": "#E3B33C",
+        "boots": true,
+        "box": [124.0, 444.0, 202.0, 122.0]
+      },
+      {
+        "name": "Space boots",
+        "color": "#9FA6C9",
+        "boots": true,
+        "box": [124.0, 444.0, 202.0, 124.0]
       }
     ],
     "legs": [148.0, 338.0, 118.0, 118.0],
@@ -254,28 +304,28 @@
       {
         "name": "Wide jeans",
         "color": "#5E7FB0",
-        "box": [130.0, 256.0, 154.0, 256.0]
+        "box": [130.0, 256.0, 154.0, 250.0]
       },
       {
         "name": "Joggers",
         "color": "#8E8BB0",
-        "box": [138.0, 264.0, 142.0, 254.0]
+        "box": [138.0, 264.0, 140.0, 244.0]
       },
       {
         "name": "Cuffed jeans",
         "color": "#7F9FCB",
-        "box": [138.0, 256.0, 146.0, 258.0]
+        "box": [138.0, 256.0, 138.0, 250.0]
       },
       {
         "name": "Cargo pants",
         "color": "#A59A7C",
-        "box": [138.0, 252.0, 148.0, 260.0]
+        "box": [138.0, 252.0, 140.0, 252.0]
       },
       {
         "name": "Leggings",
         "color": "#4A4458",
         "slim": true,
-        "box": [140.0, 250.0, 146.0, 270.0]
+        "box": [144.0, 250.0, 128.0, 252.0]
       },
       {
         "name": "Ruffle skirt",
@@ -296,6 +346,23 @@
         "box": [150.0, 232.0, 120.0, 174.0]
       },
       {
+        "name": "Pleated skirt",
+        "color": "#4F5D8C",
+        "bare": true,
+        "box": [146.0, 236.0, 130.0, 166.0]
+      },
+      {
+        "name": "Pom-pom skirt",
+        "color": "#7A6BA8",
+        "bare": true,
+        "box": [144.0, 234.0, 136.0, 168.0]
+      },
+      {
+        "name": "Corduroy pants",
+        "color": "#B88A5E",
+        "box": [136.0, 260.0, 144.0, 244.0]
+      },
+      {
         "name": "Shorts",
         "color": "#8FB0D6",
         "bare": true,
@@ -312,13 +379,13 @@
         "name": "Long overalls",
         "color": "#6E8FC0",
         "set": true,
-        "box": [138.0, 198.0, 148.0, 322.0]
+        "box": [138.0, 198.0, 140.0, 308.0]
       },
       {
         "name": "Karate pants",
         "color": "#F6F1E6",
         "set": true,
-        "box": [134.0, 290.0, 150.0, 226.0]
+        "box": [134.0, 290.0, 146.0, 212.0]
       },
       {
         "name": "Pirate skirt",
@@ -383,10 +450,51 @@
         "box": [74.0, 218.0, 202.0, 248.0]
       },
       {
+        "name": "Fleece denim jacket",
+        "color": "#6F93BF",
+        "bottom": "Shorts",
+        "shoes": "High-tops",
+        "pocket": true,
+        "box": [68.0, 218.0, 214.0, 248.0]
+      },
+      {
+        "name": "Varsity jacket",
+        "color": "#8C2F3A",
+        "bottom": "Joggers",
+        "shoes": "High-tops",
+        "pocket": true,
+        "bottomColor": "#4A4A55",
+        "box": [68.0, 218.0, 218.0, 246.0]
+      },
+      {
+        "name": "Flannel shirt",
+        "color": "#B5483F",
+        "bottom": "Straight jeans",
+        "shoes": "Adventure boots",
+        "pocket": true,
+        "box": [68.0, 218.0, 216.0, 252.0]
+      },
+      {
+        "name": "Star sweatshirt",
+        "color": "#4F6D9E",
+        "bottom": "Cuffed jeans",
+        "shoes": "White sneakers",
+        "pocket": true,
+        "box": [68.0, 218.0, 218.0, 246.0]
+      },
+      {
+        "name": "Sporty tee",
+        "color": "#5DA39A",
+        "bottom": "Sport shorts",
+        "shoes": "Running shoes",
+        "pocket": true,
+        "box": [72.0, 218.0, 204.0, 246.0]
+      },
+      {
         "name": "Quarter-zip sweater",
         "color": "#A9C6E2",
         "bottom": "Chinos",
-        "shoes": "White sneakers",
+        "shoes": "Loafers",
         "pocket": true,
         "box": [68.0, 218.0, 218.0, 246.0]
       },
@@ -394,7 +502,7 @@
         "name": "Suit jacket",
         "color": "#3D4566",
         "bottom": "Suit pants",
-        "shoes": "White sneakers",
+        "shoes": "Loafers",
         "pocket": true,
         "box": [68.0, 218.0, 214.0, 250.0]
       },
@@ -402,11 +510,29 @@
         "name": "Wolf polo look",
         "color": "#2B3557",
         "bottom": "Rolled chinos",
-        "shoes": "White sneakers",
+        "shoes": "Loafers",
         "set": true,
         "own": true,
         "pocket": true,
         "box": [74.0, 218.0, 202.0, 248.0]
+      },
+      {
+        "name": "Karate uniform",
+        "color": "#F6F1E6",
+        "bottom": "Karate pants",
+        "shoes": "White sneakers",
+        "set": true,
+        "own": true,
+        "box": [44.0, 218.0, 268.0, 292.0]
+      },
+      {
+        "name": "Pirate outfit",
+        "color": "#3E5A7A",
+        "bottom": "Pirate pants",
+        "shoes": "Adventure boots",
+        "set": true,
+        "own": true,
+        "box": [52.0, 218.0, 260.0, 292.0]
       },
       {
         "name": "Basketball set",
@@ -449,10 +575,37 @@
       {
         "name": "White sneakers",
         "color": "#F7F3E8",
-        "box": [66.0, 600.0, 292.0, 128.0]
+        "box": [66.0, 576.0, 292.0, 152.0]
+      },
+      {
+        "name": "High-tops",
+        "color": "#35323D",
+        "box": [68.0, 576.0, 290.0, 150.0]
+      },
+      {
+        "name": "Running shoes",
+        "color": "#6C8FC4",
+        "box": [68.0, 576.0, 288.0, 152.0]
+      },
+      {
+        "name": "Loafers",
+        "color": "#6B3F2A",
+        "box": [66.0, 576.0, 294.0, 150.0]
+      },
+      {
+        "name": "Adventure boots",
+        "color": "#A9713F",
+        "boots": true,
+        "box": [66.0, 576.0, 292.0, 152.0]
+      },
+      {
+        "name": "Rain boots",
+        "color": "#E3B33C",
+        "boots": true,
+        "box": [72.0, 566.0, 280.0, 158.0]
       }
     ],
-    "legs": [98.0, 484.0, 180.0, 136.0],
+    "legs": [100.0, 484.0, 174.0, 106.0],
     "fire": [
       [6.0, -49.0, 322.0, 344.0],
       [30.0, -43.0, 266.0, 304.0],
@@ -534,13 +687,47 @@
       {
         "name": "Cuffed jeans",
         "color": "#5E7FB0",
-        "box": [88.0, 376.0, 204.0, 286.0]
+        "box": [88.0, 372.0, 204.0, 288.0]
+      },
+      {
+        "name": "Straight jeans",
+        "color": "#4F6D9E",
+        "box": [88.0, 372.0, 202.0, 286.0]
+      },
+      {
+        "name": "Joggers",
+        "color": "#4A4A55",
+        "box": [88.0, 368.0, 200.0, 292.0]
+      },
+      {
+        "name": "Shorts",
+        "color": "#C9B07E",
+        "bare": true,
+        "box": [96.0, 368.0, 184.0, 200.0]
+      },
+      {
+        "name": "Sport shorts",
+        "color": "#33363F",
+        "bare": true,
+        "box": [96.0, 372.0, 184.0, 190.0]
       },
       {
         "name": "Rolled chinos",
         "color": "#CDAE80",
         "set": true,
         "box": [88.0, 350.0, 204.0, 310.0]
+      },
+      {
+        "name": "Karate pants",
+        "color": "#F6F1E6",
+        "set": true,
+        "box": [86.0, 418.0, 204.0, 226.0]
+      },
+      {
+        "name": "Pirate pants",
+        "color": "#6B4A35",
+        "set": true,
+        "box": [88.0, 364.0, 200.0, 272.0]
       },
       {
         "name": "Basketball shorts",
