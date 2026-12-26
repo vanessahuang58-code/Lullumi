@@ -113,6 +113,22 @@ describe('background music', () => {
     expect(beat?.playing).toBe(true);
   });
 
+  it('rests while the phone is locked or another app is open, and goes on after', () => {
+    const show = (hidden: boolean) => {
+      jest.spyOn(document, 'hidden', 'get').mockReturnValue(hidden);
+      document.dispatchEvent(new Event('visibilitychange'));
+    };
+    render(music());
+    settle();
+    const [beat, tune] = mockPlayers;
+    show(true);
+    expect(beat?.playing).toBe(false);
+    show(false);
+    // Only the one that was playing comes back.
+    expect([beat?.playing, tune?.playing]).toEqual([true, false]);
+    jest.restoreAllMocks();
+  });
+
   it('is silent when a grown-up turned it off', () => {
     render(music({ on: false }));
     settle();

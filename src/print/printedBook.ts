@@ -61,6 +61,14 @@ export interface PrintOptions {
   readonly pictures: PictureStyle;
 }
 
+/** How the book's pictures get ready to print, one after the other. */
+export interface PrintSteps {
+  /** A picture as it prints: with the child in it, and as outlines for a coloring book. */
+  readonly finished: (picture: Picture) => Promise<Picture>;
+  /** Whether the grown-up still waits for this print; asked before each picture and the window. */
+  readonly wanted: () => boolean;
+}
+
 export const defaultPrintOptions: PrintOptions = { layout: 'two', pictures: 'color' };
 
 /** One page of the printed book. Pictures are the book's own. */
