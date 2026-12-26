@@ -8,31 +8,52 @@ import {
   Spinner,
   Stack,
   Text,
+  useTheme,
 } from '@reactive/silk-native';
 import { Link } from 'expo-router';
 import { useId } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, Text as Words, View } from 'react-native';
 
 import { AccountPerks } from '@/account/AccountPerks';
 import { accounts } from '@/account/accounts';
 import { SignUpButton } from '@/account/SignUpButton';
 import { tellAGrownUp, TuckedAway } from '@/safety/KindNotes';
-import { brand } from '@/theme/palette';
+import { brand, lavender, schemeSurfaces } from '@/theme/palette';
 import { LibraryButton } from '@/ui/LibraryButton';
 import { NoticeCard } from '@/ui/Notice';
+import { ReadToMe } from '@/ui/ReadToMe';
 
 import { storyKindInfo, storyKinds } from './types';
 import type { StoryStarter, StoryStop } from './useStoryStarter';
 
+const ideaQuestion = 'What should the story be about?';
+const kindQuestion = 'What kind of story?';
+/** The question, then each kind to pick, for children who can't read the cards. */
+const kindsAloud = [
+  kindQuestion,
+  ...storyKinds.map((kind) => `${storyKindInfo[kind].label}: ${storyKindInfo[kind].feel}`),
+].join(' ');
+
 /** The box for the story's idea. Without a starter it rests, while the page gets ready. */
-export function IdeaBox({ starter }: { readonly starter?: StoryStarter }) {
+export function IdeaBox({
+  starter,
+  spoken = false,
+}: {
+  readonly starter?: StoryStarter;
+  /** Has a speaker that reads the question, for children who can't. */
+  readonly spoken?: boolean;
+}) {
   // Its own on each screen: the home page stays behind the story maker's.
   const label = useId();
+  const byDay = useByDay();
   return (
     <Stack gap="2">
-      <Text role="label" nativeID={label}>
-        What should the story be about?
-      </Text>
+      <Inline gap="3" align="center" wrap="nowrap">
+        {spoken ? <ReadToMe size="small" text={ideaQuestion} /> : null}
+        <Text role="label" nativeID={label} style={styles.shrink}>
+          {ideaQuestion}
+        </Text>
+      </Inline>
       <Input
         size="lg"
         value={starter?.idea ?? ''}
@@ -43,21 +64,38 @@ export function IdeaBox({ starter }: { readonly starter?: StoryStarter }) {
         autoComplete="off"
         maxLength={200}
         multiline
+        style={byDay && styles.mist}
       />
       {starter?.tuckedAway ? <TuckedAway /> : null}
     </Stack>
   );
 }
 
+/** By day the maker is lavender; the night colors are the theme's own. */
+function useByDay(): boolean {
+  return useTheme().theme.colorScheme === 'light';
+}
+
 /** The kinds of story to pick from; picking the same one again lets it go. */
 export function KindPicker({
   starter: { kind, pickKind },
+  spoken = false,
 }: {
+  /** Has a speaker that reads the question and the kinds, for children who can't. */
+  readonly spoken?: boolean;
   readonly starter: Pick<StoryStarter, 'kind' | 'pickKind'>;
 }) {
+  const byDay = useByDay();
   return (
     <Stack gap="2">
-      <Text role="label">What kind of story?</Text>
+      <Inline gap="3" align="center" wrap="nowrap">
+        {spoken ? (
+          <ReadToMe size="small" text={kindsAloud} label={`Read it to me: ${kindQuestion}`} />
+        ) : null}
+        <Text role="label" style={styles.shrink}>
+          {kindQuestion}
+        </Text>
+      </Inline>
       <View style={styles.kinds} accessibilityRole="radiogroup" accessibilityLabel="Kind of story">
         {storyKinds.map((k) => {
           const selected = k === kind;
@@ -67,7 +105,12 @@ export function KindPicker({
               interactive="true"
               padding="3"
               radius="lg"
-              style={[styles.kind, selected && styles.selected]}
+              style={[
+                styles.kind,
+                byDay && styles.mist,
+                selected && styles.selected,
+                byDay && selected && styles.pickedByDay,
+              ]}
               accessibilityRole="radio"
               {...a11yState({ checked: selected })}
               onPress={() => pickKind(selected ? undefined : k)}
@@ -77,7 +120,7 @@ export function KindPicker({
                   {storyKindInfo[k].icon}
                 </Text>
                 <Stack gap="1" style={styles.shrink}>
-                  <Heading level="3" size="sm">
+                  <Heading level="2" size="sm">
                     {storyKindInfo[k].label}
                   </Heading>
                   <Text role="bodySm" tone="secondary">
@@ -96,11 +139,20 @@ export function KindPicker({
 /** Makes the story, with how many are left beside it and what to do when it fails. */
 export function MakeRow({ starter }: { readonly starter?: StoryStarter }) {
   const making = starter?.making ?? false;
+  const byDay = useByDay();
   return (
     <>
       <Inline gap="3" align="center" wrap="wrap">
-        <Button tone="accent" size="lg" disabled={!starter || making} onPress={starter?.make}>
-          {making ? '🪄 Mixing…' : '🪄 Make my story'}
+        <Button
+          tone="accent"
+          size="lg"
+          disabled={!starter || making}
+          onPress={starter?.make}
+          style={byDay && styles.make}
+        >
+          <Words style={byDay && styles.makeWords}>
+            {making ? '🪄 Mixing…' : '🪄 Make my story'}
+          </Words>
         </Button>
         {making ? <Spinner size="sm" /> : starter ? <StoriesLeft starter={starter} /> : null}
       </Inline>
@@ -137,7 +189,7 @@ export function StoryStopCard({
   switch (stop) {
     case 'worry':
       return (
-        <NoticeCard level={level} heading="💛 Lumi is listening" text={tellAGrownUp}>
+        <NoticeCard spoken level={level} heading="💛 Lumi is listening" text={tellAGrownUp}>
           <Inline gap="3" justify="center" wrap="wrap" testID="worry">
             <Button tone="accent" size="lg" onPress={starter.makeCozy}>
               🌙 Make a cozy story
@@ -151,6 +203,7 @@ export function StoryStopCard({
     case 'sign-up':
       return (
         <NoticeCard
+          spoken
           level={level}
           heading="✨ Want another story?"
           text="Ask your grown-up to sign up, and Lumi can make you more. Your first story is saved in your library to read again."
@@ -165,6 +218,7 @@ export function StoryStopCard({
     case 'all-made':
       return (
         <NoticeCard
+          spoken
           level={level}
           heading="🌙 That’s all the new stories for today"
           text="Lumi will be ready to make more tomorrow. You can read your stories again as many times as you like!"
@@ -186,6 +240,10 @@ const styles = StyleSheet.create({
   kinds: { flexDirection: 'row', flexWrap: 'wrap', gap: 12 },
   kind: { flexGrow: 1, flexShrink: 1, flexBasis: 260 },
   selected: { borderWidth: 2, borderColor: brand.violet },
+  mist: { backgroundColor: lavender.mist, borderColor: lavender.edge },
+  pickedByDay: { backgroundColor: lavender.picked },
+  make: { backgroundColor: lavender.mist, borderWidth: 1.5, borderColor: brand.violet },
+  makeWords: { color: schemeSurfaces.light.textPrimary },
   icon: { fontSize: 32, lineHeight: 40 },
   shrink: { flexShrink: 1 },
 });

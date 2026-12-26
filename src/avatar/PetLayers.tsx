@@ -1,4 +1,4 @@
-import { Image } from 'expo-image';
+import { Image } from '@/ui/Image';
 import { View } from 'react-native';
 
 import { petLayerSheets, petThingFrame, petThingSheets } from './art';

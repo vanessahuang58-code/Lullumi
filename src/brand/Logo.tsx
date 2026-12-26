@@ -1,4 +1,4 @@
-import { Image } from 'expo-image';
+import { Image } from '@/ui/Image';
 
 import logo from '@/assets/brand/logo.png';
 

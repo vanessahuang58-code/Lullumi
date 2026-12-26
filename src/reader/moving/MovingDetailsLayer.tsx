@@ -1,4 +1,4 @@
-import { Image } from 'expo-image';
+import { Image } from '@/ui/Image';
 import { View, StyleSheet, type ViewStyle } from 'react-native';
 import Animated, { css } from 'react-native-reanimated';
 

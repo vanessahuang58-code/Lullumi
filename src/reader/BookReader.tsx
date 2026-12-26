@@ -52,6 +52,8 @@ import { Choices } from '@/ui/Choices';
 import { GlowHeading } from '@/ui/GlowHeading';
 import { Page } from '@/ui/Page';
 import { PageTitle } from '@/ui/PageTitle';
+import { ReadToMe } from '@/ui/ReadToMe';
+import { tapSize } from '@/ui/tapSize';
 import { schoolGrades, wordStretches } from '@/words/grades';
 
 import { BookHero } from './BookHero';
@@ -733,6 +735,8 @@ function Cover({
     listen: true,
   });
 
+  const blurb = withName(story.blurb, hero.name.trim() || copy.yourChild);
+
   /** Opens the book once the name is checked, if a kind name is left. */
   function whenNamed(open: (heroName: string) => void) {
     const checked = kindWords.finish();
@@ -753,9 +757,17 @@ function Cover({
           playful={!night}
         />
 
-        <Text role="body" tone="secondary">
-          {withName(story.blurb, hero.name.trim() || copy.yourChild)}
-        </Text>
+        <Inline gap="3" align="center" wrap="nowrap">
+          <Text role="body" tone="secondary" style={styles.blurb}>
+            {blurb}
+          </Text>
+          <ReadToMe
+            size="small"
+            text={`${story.title}. ${blurb}`}
+            language={book.language}
+            label={copy.readItToMe}
+          />
+        </Inline>
 
         {changing ? (
           <>
@@ -800,7 +812,13 @@ function Cover({
             <Text role="body" style={styles.starring}>
               {copy.starring(hero.name.trim(), hero.grade)}
             </Text>
-            <Button variant="ghost" tone="neutral" size="sm" onPress={() => setChanging(true)}>
+            <Button
+              variant="ghost"
+              tone="neutral"
+              size="sm"
+              style={tapSize.least}
+              onPress={() => setChanging(true)}
+            >
               {copy.change}
             </Button>
           </Inline>
@@ -912,6 +930,12 @@ function RestOrContinue({
         <Heading level="2" size="sm" style={styles.ask}>
           {copy.journey(name)}
         </Heading>
+        <ReadToMe
+          size="small"
+          text={`${copy.journey(name)} ${copy.keepGoing}. ${copy.saveMyPlace}.`}
+          language={book.language}
+          label={copy.readItToMe}
+        />
         <Stack gap="3" align="stretch" style={styles.answers}>
           <Button tone="accent" variant="soft" size="lg" onPress={onKeepGoing}>
             {copy.keepGoing}
@@ -957,6 +981,12 @@ function Ending({
         <Text role="bodySm" tone="secondary" style={styles.center}>
           {note}
         </Text>
+        <ReadToMe
+          size="small"
+          text={`${title} ${note}`}
+          language={book.language}
+          label={copy.readItToMe}
+        />
         {children}
         <Inline gap="3" wrap="wrap" justify="center">
           {onAgain ? (
@@ -977,6 +1007,7 @@ function Ending({
 
 const styles = StyleSheet.create({
   fill: { flex: 1 },
+  blurb: { flex: 1 },
   // Plain lettering, not the display face: a child just learning to read reads this.
   ask: { fontSize: 24, lineHeight: 32, textAlign: 'center' },
   shrink: { flexShrink: 1 },

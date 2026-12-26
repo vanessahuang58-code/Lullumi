@@ -1,8 +1,7 @@
 import { Button, Inline, Stack, Text } from '@reactive/silk-native';
-import { useEffect } from 'react';
 import { StyleSheet } from 'react-native';
 
-import { hush, say } from '@/reading/speech';
+import { say } from '@/reading/speech';
 
 import type { Grade } from './content';
 import { playful } from '@/theme/palette';
@@ -19,11 +18,6 @@ export function WordCatch({ game, grade }: { readonly game: GameInfo; readonly g
   const round = useRound(() => catchRound(practice()), { words: true });
   const question = round.question;
 
-  useEffect(() => {
-    if (question) say(question.answer);
-  }, [question]);
-  useEffect(() => hush, []);
-
   if (!question) {
     return (
       <GameShell game={game} at={round.of} of={round.of}>
@@ -38,7 +32,7 @@ export function WordCatch({ game, grade }: { readonly game: GameInfo; readonly g
         <Button
           tone="accent"
           size="lg"
-          accessibilityLabel="Hear the word again"
+          accessibilityLabel="Hear the word"
           onPress={() => say(answer)}
         >
           🔊 Hear the word

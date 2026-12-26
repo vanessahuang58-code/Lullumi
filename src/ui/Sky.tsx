@@ -1,5 +1,5 @@
 import { useReducedMotion } from '@reactive/silk-native';
-import { Image } from 'expo-image';
+import { Image } from '@/ui/Image';
 import { useState } from 'react';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import Animated, { css, steps } from 'react-native-reanimated';

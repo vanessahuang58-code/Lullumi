@@ -1,4 +1,6 @@
-import { Button } from '@reactive/silk-native';
+import { a11yState, Button } from '@reactive/silk-native';
+
+import { tapSize } from '@/ui/tapSize';
 
 import { setSoundsOff, useSoundsOff } from './sounds';
 
@@ -11,7 +13,8 @@ export function SoundToggle() {
       variant="soft"
       size="sm"
       accessibilityRole="switch"
-      accessibilityState={{ checked: !off }}
+      {...a11yState({ checked: !off })}
+      style={tapSize.least}
       accessibilityLabel="Animal sounds"
       onPress={() => setSoundsOff(!off)}
     >

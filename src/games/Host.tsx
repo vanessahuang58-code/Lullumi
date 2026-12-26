@@ -1,13 +1,16 @@
 import { Text, useReducedMotion, useTheme } from '@reactive/silk-native';
-import { Image } from 'expo-image';
+import { Image } from '@/ui/Image';
 import { StyleSheet, View } from 'react-native';
 import Animated, { css } from 'react-native-reanimated';
+
+import { ReadToMe } from '@/ui/ReadToMe';
 
 import type { GameHost } from './games';
 
 /**
  * The Lullumi friend who hosts a game, with a speech bubble: what to do, a
  * cheer after a right answer (with a happy hop), or a gentle hint after a miss.
+ * A big speaker button reads the bubble aloud, for children who can't read yet.
  */
 export function Host({
   host,
@@ -43,12 +46,15 @@ export function Host({
           { borderColor: accent.border, backgroundColor: semantic.color.surface },
         ]}
       >
-        <Text role="label" tone="secondary">
-          {host.name}
-        </Text>
-        <Text role="headingSm" accessibilityLiveRegion="polite">
-          {says}
-        </Text>
+        <View style={styles.words}>
+          <Text role="label" tone="secondary">
+            {host.name}
+          </Text>
+          <Text role="headingSm" accessibilityLiveRegion="polite">
+            {says}
+          </Text>
+        </View>
+        <ReadToMe text={says} />
       </View>
     </View>
   );
@@ -58,6 +64,7 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'flex-end', gap: 12, alignSelf: 'stretch' },
   friend: { width: 88, height: 104 },
   picture: { width: '100%', height: '100%' },
+  words: { flex: 1, flexShrink: 1, gap: 2 },
   bubble: {
     flex: 1,
     flexShrink: 1,
@@ -67,7 +74,9 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     paddingVertical: 10,
     marginBottom: 18,
-    gap: 2,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
     boxShadow: '0 0 10px 1px rgba(255, 255, 255, 0.5)',
   },
 });

@@ -26,7 +26,7 @@ export interface TourStep {
   readonly shelves: readonly ShelfName[];
 }
 
-export const tourSteps: readonly TourStep[] = [
+const everyStep: readonly TourStep[] = [
   {
     title: 'Welcome to your library',
     say: 'Hi {name}! I’m {guide}. Every book in Lullumi lives in your library. Come, I’ll show you around!',
@@ -42,23 +42,21 @@ export const tourSteps: readonly TourStep[] = [
   },
   {
     title: 'Lullumi favorites',
-    say: 'These are the stories everyone loves, and books about me and my friends!',
-    grownUps:
-      'A good place to start: the first stories, plus the friends the child meets in the app.',
+    say: 'These are the stories everyone loves. They’re a great place to start!',
+    grownUps: 'A good place to start: the first Lullumi stories, a mix of sleepy and playful ones.',
     shelves: ['favorites', 'friends'],
   },
   {
     title: 'Adventures and magic',
-    say: 'Want magic, fairies, robots, or something silly? Those shelves are full of them.',
-    grownUps:
-      'Magic, fairy tales, princesses and unicorns, kind superheroes, robots, big adventures and funny stories.',
+    say: 'Want magic, fairies, heroes, or something silly? Those shelves are full of them.',
+    grownUps: 'Magic, fairy tales, kind superheroes, big adventures and funny stories.',
     shelves: ['magic', 'fairytales', 'sparkle', 'adventure', 'heroes', 'robots', 'funny'],
   },
   {
     title: 'Feelings and the world',
-    say: 'Some books are about feelings and friends, and some visit parties all around the world.',
+    say: 'Some books are about feelings and friends, and some show you how the world works.',
     grownUps:
-      'Friends and feelings, learn and discover, true stories of great writers, celebrations around the world, holidays and little mysteries.',
+      'Friends and feelings, for talking about a big day, and books to learn and discover from.',
     shelves: ['feelings', 'learn', 'cultures', 'trueWriters', 'seasons', 'mysteries'],
   },
   {
@@ -85,6 +83,14 @@ export const tourSteps: readonly TourStep[] = [
     shelves: [],
   },
 ];
+
+const shelvesWithBooks: ReadonlySet<ShelfName> = new Set(stories.map(shelfOf));
+
+/** The tour's stops, each with the shelves that have books; a stop whose shelves are all empty is left out. */
+export const tourSteps: readonly TourStep[] = everyStep.flatMap((step) => {
+  const shelves = step.shelves.filter((shelf) => shelvesWithBooks.has(shelf));
+  return step.shelves.length > 0 && shelves.length === 0 ? [] : [{ ...step, shelves }];
+});
 
 /** The first cover on each of a stop's first few shelves. */
 export function coversFor(step: TourStep, count = 3): Story[] {

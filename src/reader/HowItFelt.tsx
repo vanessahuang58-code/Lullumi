@@ -15,7 +15,9 @@ import {
   type Feel,
 } from '@/reading/vocab';
 import { getWordBank, saveWordBank } from '@/reading/wordBank';
+import { ReadToMe } from '@/ui/ReadToMe';
 
+const question = 'How did that book feel?';
 const faces: readonly { readonly how: Feel; readonly icon: string; readonly label: string }[] = [
   { how: 'easy', icon: '😌', label: 'Easy' },
   { how: 'right', icon: '🙂', label: 'Just right' },
@@ -72,9 +74,16 @@ export function HowItFelt() {
 
   return (
     <Stack gap="3" align="center">
-      <Text role="headingSm" style={styles.center}>
-        How did that book feel?
-      </Text>
+      <Inline gap="3" align="center" justify="center" wrap="nowrap">
+        <ReadToMe
+          size="small"
+          text={`${question} ${faces.map(({ label }) => label).join(', ')}?`}
+          label={`Read it to me: ${question}`}
+        />
+        <Text role="headingSm" style={styles.question}>
+          {question}
+        </Text>
+      </Inline>
       <Inline gap="3" justify="center" wrap="wrap">
         {faces.map(({ how, icon, label }) => (
           <Button
@@ -101,5 +110,6 @@ export function HowItFelt() {
 
 const styles = StyleSheet.create({
   center: { textAlign: 'center' },
+  question: { textAlign: 'center', flexShrink: 1 },
   face: { minWidth: 104, minHeight: 104, justifyContent: 'center' },
 });

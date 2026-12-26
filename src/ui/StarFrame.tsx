@@ -1,4 +1,4 @@
-import { Image } from 'expo-image';
+import { Image } from '@/ui/Image';
 import { StyleSheet, View } from 'react-native';
 
 import line from '@/assets/brand/frame/line.webp';

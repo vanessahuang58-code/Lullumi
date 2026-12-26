@@ -1,6 +1,6 @@
 import { ErrorBoundary, useController, useSuspense } from '@data-client/react';
 import { Button, Inline, Stack, Text, Tooltip } from '@reactive/silk-native';
-import { Image } from 'expo-image';
+import { Image } from '@/ui/Image';
 import { Suspense, useEffect, useRef, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
