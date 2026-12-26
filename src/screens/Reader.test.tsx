@@ -1,6 +1,6 @@
 import { DataProvider } from '@data-client/react';
 import { beforeEach, describe, expect, it, jest } from '@jest/globals';
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 
 import { loadSaved } from '@/storage/device';
 import { ThemeRoot } from '@/theme/ThemeRoot';
@@ -17,6 +17,15 @@ jest.mock('expo-router', () => ({
 }));
 
 jest.mock('@/stories/library');
+
+jest.mock('@/print/printBook', () => ({
+  canPrint: true,
+  coloringPage: () => Promise.resolve('data:image/png;base64,'),
+  printBook: jest.fn(() => Promise.resolve()),
+}));
+const { printBook: mockPrintBook } = jest.requireMock<{ printBook: jest.Mock }>(
+  '@/print/printBook',
+);
 const { mockLoad } = jest.requireMock<{ mockLoad: { fails: number } }>('@/stories/library');
 
 function renderReader(book?: string) {
@@ -97,6 +106,50 @@ describe('Reader', () => {
     expect(await screen.findByTestId('worry')).toBeTruthy();
     expect((screen.getByPlaceholderText("Child's name") as HTMLInputElement).value).toBe('');
     expect(loadSaved<{ notes: { kind: string }[] }>('safety-notes')?.notes[0]?.kind).toBe('worry');
+  });
+
+  it('prints the book with the hero in it, two pages to a sideways sheet unless picked otherwise', async () => {
+    renderReader('collected-clouds');
+    fireEvent.change(await screen.findByPlaceholderText("Child's name"), {
+      target: { value: 'Arya' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: /Print/ }));
+    const two = await screen.findByRole('radio', { name: /Two pages, sideways/ });
+    expect(two.getAttribute('aria-checked')).toBe('true');
+
+    fireEvent.click(screen.getByRole('radio', { name: /One page, upright/ }));
+    fireEvent.click(screen.getByRole('radio', { name: /Coloring book/ }));
+    // Printing draws one coloring page, then waits until the test lets it finish.
+    let finish = () => {};
+    mockPrintBook.mockImplementationOnce((...args: unknown[]) => {
+      const outlines = args[3] as (picture: number) => Promise<string>;
+      return outlines(1).then(() => new Promise<void>((resolve) => (finish = resolve)));
+    });
+    fireEvent.click(screen.getByRole('button', { name: '🖨️ Print' }));
+    const [pages, options] = mockPrintBook.mock.calls.at(-1) as [
+      { kind: string; hero?: string }[],
+      object,
+    ];
+    expect(options).toEqual({ layout: 'one', pictures: 'coloring' });
+    expect(pages[0]).toMatchObject({ kind: 'cover', hero: 'Arya' });
+    expect(loadSaved<{ name: string }>('reader-settings')?.name).toBe('Arya');
+
+    // The Print button counts the coloring pages drawn so far.
+    expect(
+      await screen.findByRole('button', { name: /Drawing coloring pages… 1 of \d+/ }),
+    ).toBeTruthy();
+    // Back waits until the pages are ready, so the print window can't open after leaving.
+    expect(
+      screen.getByRole('button', { name: 'Back to the cover' }).getAttribute('aria-disabled'),
+    ).toBe('true');
+    act(() => finish());
+    await waitFor(() =>
+      expect(
+        screen.getByRole('button', { name: 'Back to the cover' }).getAttribute('aria-disabled'),
+      ).not.toBe('true'),
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'Back to the cover' }));
+    expect(await screen.findByRole('button', { name: /Open the book/ })).toBeTruthy();
   });
 
   it('asks the child by name and opens the next page with the answer', async () => {
