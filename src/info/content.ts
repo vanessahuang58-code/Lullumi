@@ -60,7 +60,9 @@ export const howItWorks = {
   },
   book: {
     title: 'Open a book',
-    text: 'Pick from more than 900 stories, with words that fit their grade.',
+    /** `count` is how many stories the shelves have; the promise rounds it down. */
+    text: (count: number) =>
+      `Pick from more than ${Math.floor((count - 1) / 10) * 10} stories, with words that fit their grade.`,
   },
   choice: { title: 'Choose what happens', text: 'Your child decides where the story goes next.' },
 } as const;
@@ -126,9 +128,9 @@ export const exampleBooks: readonly string[] = [
   'night-the-stars-fell-down',
   'collected-clouds',
   'forest-that-forgot-to-glow',
-  'night-bakery',
-  'cheddars-grand-plan-to-eat-the-moon',
+  'moon-who-lost-her-slippers',
+  'secret-tunnel-under-the-garden',
   'dinosaur-who-ate-the-homework',
   'haunted-house-pumpkin-street',
-  'how-the-lullumi-friends-found-each-other',
+  'cloud-that-followed-lumi',
 ];

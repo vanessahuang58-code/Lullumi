@@ -44,7 +44,9 @@ describe('HomeWelcome', () => {
   });
 
   it('promises no more stories than the library has', () => {
-    const promised = Number(/more than (\d+) stories/.exec(howItWorks.book.text)?.[1]);
+    const promised = Number(
+      /more than (\d+) stories/.exec(howItWorks.book.text(stories.length))?.[1],
+    );
     expect(stories.length).toBeGreaterThan(promised);
   });
 });

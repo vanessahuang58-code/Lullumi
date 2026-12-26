@@ -1,6 +1,6 @@
 import { describe, expect, it } from '@jest/globals';
 
-import { shelfList, shelfOf } from '@/stories/catalog';
+import { shelfOf, stories } from '@/stories/catalog';
 
 import { coversFor, guideAt, guideLine, tourSteps } from './steps';
 
@@ -17,13 +17,10 @@ describe('guideAt', () => {
 });
 
 describe('tourSteps', () => {
-  it('only names shelves the library has', () => {
-    for (const step of tourSteps)
-      for (const shelf of step.shelves) expect(shelfList).toContain(shelf);
-  });
-
-  it('visits every shelf in the library', () => {
-    expect(new Set(tourSteps.flatMap((step) => step.shelves))).toEqual(new Set(shelfList));
+  it('visits every shelf that has books, and no empty one', () => {
+    expect(new Set(tourSteps.flatMap((step) => step.shelves))).toEqual(
+      new Set(stories.map(shelfOf)),
+    );
   });
 
   it('shows one cover from each of a stop’s first shelves', () => {

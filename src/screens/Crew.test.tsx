@@ -19,6 +19,12 @@ jest.mock('expo-asset', () => ({
   Asset: { fromModule: () => ({ uri: 'sound.mp3' }) },
 }));
 
+// The friends' own books, whether or not they are illustrated and on the shelf yet.
+jest.mock('@/stories/catalog', () => {
+  const actual = jest.requireActual<typeof import('@/stories/catalog')>('@/stories/catalog');
+  return { ...actual, stories: actual.allStories };
+});
+
 const play = jest.spyOn(HTMLMediaElement.prototype, 'play').mockResolvedValue(undefined);
 beforeEach(() => {
   play.mockClear();
