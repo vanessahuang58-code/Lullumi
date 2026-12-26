@@ -466,6 +466,7 @@ const closeUp = {
   hair: { girl: [2, -66, 346], boy: [-8, -58, 344] },
   outfit: { girl: [96, 186, 226], boy: [22, 236, 330] },
   shoes: { girl: [116, 440, 220], boy: [52, 560, 310] },
+  shoeTile: { girl: [116, 396, 214], boy: [52, 486, 310] },
   freckles: { girl: [176, 98, 108], boy: [122, 150, 132] },
   eyes: { girl: [150, 88, 146], boy: [116, 140, 146] },
   smile: { girl: [172, 116, 112], boy: [138, 172, 122] },
@@ -678,6 +679,8 @@ function KidChoices({
       );
     case 'Shoes': {
       const shoes = shoesFor(kid, look.outfit);
+      // Shown on bare legs, so trousers don't hide the tops of boots.
+      const bareLegs = layers.outfits.findIndex((o) => o.bare);
       return (
         <>
           <Choices
@@ -686,9 +689,9 @@ function KidChoices({
             options={shoes.map((shoeStyle) =>
               kidOption(
                 layers.shoeStyles[shoeStyle]!.name,
-                { ...look, shoeStyle },
+                { ...look, shoeStyle, outfit: shoeStyle ? bareLegs : look.outfit },
                 'clothes',
-                closeUp.shoes[kid],
+                closeUp.shoeTile[kid],
               ),
             )}
             picked={shoes.indexOf(look.shoeStyle)}
