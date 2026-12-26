@@ -12,11 +12,11 @@ import {
   sayRound,
   sentenceRound,
   sentenceWords,
-  shuffle,
   soundChoices,
   soundRound,
   starsFor,
 } from './rounds';
+import { shuffle } from './shuffle';
 
 /** The same "random" numbers every run, so tests don't flicker. */
 function seeded(seed = 7) {

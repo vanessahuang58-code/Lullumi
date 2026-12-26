@@ -1,6 +1,6 @@
 import { ErrorBoundary, useSuspense } from '@data-client/react';
 import { Button, Stack } from '@reactive/silk-native';
-import { Link, Stack as Screen, useLocalSearchParams } from 'expo-router';
+import { Link, Stack as Screen, useLocalSearchParams, useRouter } from 'expo-router';
 import { Suspense, useEffect } from 'react';
 
 import { BookReader } from '@/reader/BookReader';
@@ -8,7 +8,9 @@ import type { Book } from '@/reader/books';
 import { getMadeStory, getStoryMakerReady } from '@/storyMaker/endpoints';
 import { pictureOf } from '@/storyMaker/pictures';
 import { IdeaBox, KindPicker, MakeRow, StoryStopCard } from '@/storyMaker/StoryStart';
+import { TrueBookPicker } from '@/storyMaker/TrueBookPicker';
 import { useStoryStarter } from '@/storyMaker/useStoryStarter';
+import { ChoiceChips } from '@/ui/ChoiceChips';
 import { GlowHeading } from '@/ui/GlowHeading';
 import { Glass } from '@/ui/Glass';
 import { Notice } from '@/ui/Notice';
@@ -20,10 +22,11 @@ const gettingReady = 'Getting the story mixer ready…';
 
 /**
  * The Story mixer: the family types an idea and picks a kind of story, and a
- * new book is made for them. `?story=` opens a book made earlier.
+ * new book is made for them; or, with `?type=true`, picks a topic for a true
+ * book. `?story=` opens a book made earlier.
  */
 export function MakeStory() {
-  const params = useLocalSearchParams<{ story?: string }>();
+  const params = useLocalSearchParams<{ story?: string; type?: string }>();
   const hydrated = useHydrated();
   // The address and saved stories are only known once the page is running.
   if (!hydrated) return <Waiting text={gettingReady} />;
@@ -38,7 +41,7 @@ export function MakeStory() {
   }
   return (
     <Suspense fallback={<Waiting text={gettingReady} />}>
-      <IdeaForm />
+      <MakeForm isTrue={params.type === 'true'} />
     </Suspense>
   );
 }
@@ -84,10 +87,18 @@ function StoryGone({ error }: { readonly error: Error & { readonly status?: numb
   );
 }
 
-function IdeaForm() {
+const bookTypes = [
+  { value: 'story', text: '✨ Made-up story' },
+  { value: 'true', text: '🔎 True book' },
+] as const;
+
+function MakeForm({ isTrue }: { readonly isTrue: boolean }) {
+  const router = useRouter();
   const starter = useStoryStarter();
-  // Load the word list while the child types, not after they tap Make.
-  useEffect(getStoryMakerReady, []);
+  // Load the word list while the child types, not after they tap Make. True books don't use it.
+  useEffect(() => {
+    if (!isTrue) getStoryMakerReady();
+  }, [isTrue]);
 
   if (starter.stop) {
     return (
@@ -104,14 +115,35 @@ function IdeaForm() {
       <Glass>
         <Stack gap="5">
           <GlowHeading level="1" size="lg">
-            ✨ Make a new story
+            {isTrue ? '🔎 Make a true book' : '✨ Make a new story'}
           </GlowHeading>
 
-          <IdeaBox spoken starter={starter} />
+          <ChoiceChips
+            label="Kind of book"
+            options={bookTypes}
+            value={isTrue ? 'true' : 'story'}
+            onChange={(type) => router.setParams({ type: type === 'true' ? type : undefined })}
+          />
 
-          <KindPicker spoken starter={starter} />
-
-          <MakeRow starter={starter} />
+          {isTrue ? (
+            <>
+              <IdeaBox
+                spoken
+                starter={starter}
+                ask="What do you wonder about?"
+                example="Sharks, the Moon, honey bees…"
+              />
+              <Suspense fallback={<Waiting text="Finding the facts…" />}>
+                <TrueBookPicker starter={starter} />
+              </Suspense>
+            </>
+          ) : (
+            <>
+              <IdeaBox spoken starter={starter} />
+              <KindPicker spoken starter={starter} />
+              <MakeRow starter={starter} />
+            </>
+          )}
         </Stack>
       </Glass>
     </SkyPage>

@@ -16,6 +16,7 @@ export const pages = [
   'read?book=night-bakery',
   'read?book=sock-monster-who-wanted-a-pair',
   'make',
+  'make?type=true',
   'try',
   'grown-ups',
   'world',

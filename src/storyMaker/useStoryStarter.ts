@@ -9,7 +9,7 @@ import { useKindWords } from '@/safety/useKindWords';
 import { stretchedGrade } from '@/words/grades';
 
 import { getDailyLimit, storiesLeft, useToday, whyNoStory } from './dailyLimit';
-import { makeStory } from './endpoints';
+import { makeStory, makeTrueBook, type TrueBookInput } from './endpoints';
 import type { StoryKind } from './types';
 
 /** Why no story can be started right now. */
@@ -18,8 +18,8 @@ export type StoryStop = 'worry' | NonNullable<ReturnType<typeof whyNoStory>>;
 export type StoryStarter = ReturnType<typeof useStoryStarter>;
 
 /**
- * Starting a new story from a typed idea, for every screen that offers it:
- * checks the words, keeps to the day's limit, makes the story and opens it.
+ * Starting a new story from a typed idea, or a true book, for every screen that
+ * offers it: checks the words, keeps to the day's limit, makes the book and opens it.
  */
 export function useStoryStarter() {
   const ctrl = useController();
@@ -47,16 +47,11 @@ export function useStoryStarter() {
     }, []),
   );
 
-  async function makeFrom(storyIdea: string, storyKind: StoryKind | undefined) {
+  /** Makes a book with `make`, whatever kind it is, then opens it. */
+  async function open(make: () => Promise<{ readonly made: { readonly id: string } }>) {
     setStatus('making');
     try {
-      const { made } = await ctrl.fetch(makeStory, {
-        idea: storyIdea,
-        ...(storyKind && { kind: storyKind }),
-        mood: storyKind === 'bedtime' ? 'bedtime' : 'daytime',
-        // Words the child is reading now: the parent's easier or harder setting counts.
-        grade: stretchedGrade(settings.grade, settings.words),
-      });
+      const { made } = await make();
       // The child went elsewhere while it was being made: it is saved, and they stay put.
       if (!showing.current) {
         setStatus('ready');
@@ -71,6 +66,17 @@ export function useStoryStarter() {
       void ctrl.fetch(getDailyLimit);
     }
   }
+
+  const makeFrom = (storyIdea: string, storyKind: StoryKind | undefined) =>
+    open(() =>
+      ctrl.fetch(makeStory, {
+        idea: storyIdea,
+        ...(storyKind && { kind: storyKind }),
+        mood: storyKind === 'bedtime' ? 'bedtime' : 'daytime',
+        // Words the child is reading now: the parent's easier or harder setting counts.
+        grade: stretchedGrade(settings.grade, settings.words),
+      }),
+    );
 
   let stop: StoryStop | undefined;
   if (making) stop = undefined;
@@ -96,6 +102,10 @@ export function useStoryStarter() {
     make: () => {
       const checked = kindWords.finish();
       if (!checked.worried) void makeFrom(checked.text, kind);
+    },
+    /** Checks what the child typed and makes a true book, unless it worried Lumi. */
+    makeTrue: (book: TrueBookInput) => {
+      if (!kindWords.finish().worried) void open(() => ctrl.fetch(makeTrueBook, book));
     },
     /** After a worry: a calm bedtime story from no idea, so nothing the child typed is in it. */
     makeCozy: () => {
