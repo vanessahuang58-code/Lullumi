@@ -1,0 +1,108 @@
+import { useSuspense } from '@data-client/react';
+import { a11yState, Button, Inline, Stack, Text } from '@reactive/silk-native';
+import { useState } from 'react';
+
+import { topicIn } from '@/facts/topicIn';
+import type { Topic } from '@/facts/types';
+
+import { getTopics } from './endpoints';
+import { MakeRow } from './StoryStart';
+import type { StoryStarter } from './useStoryStarter';
+
+/** What the child tapped, which counts until they type something else. */
+interface Tapped {
+  readonly topic: string;
+  readonly said: string;
+  readonly wonders: readonly string[];
+}
+
+/**
+ * Picks what a true book is about: a topic the child typed or tapped, and what
+ * they want to know first. Then makes the book.
+ */
+export function TrueBookPicker({ starter }: { readonly starter: StoryStarter }) {
+  const topics = useSuspense(getTopics);
+  const [tapped, setTapped] = useState<Tapped>();
+  const said = starter.idea.trim();
+  const typed = topicIn(said, topics);
+  const current = tapped && (tapped.said === said || !typed) ? tapped : undefined;
+  const topic = current ? topics.find((one) => one.id === current.topic) : typed;
+  const wonders = current?.wonders ?? [];
+  const pick = (id: string, next: readonly string[]) =>
+    setTapped({ topic: id, said, wonders: next });
+
+  return (
+    <Stack gap="5">
+      <Stack gap="2">
+        <Text role="label" testID="topics-ready">
+          {said && !topic
+            ? 'Lumi is still learning about that. Lumi knows lots about these:'
+            : 'Lumi knows lots about these'}
+        </Text>
+        <Inline gap="2" wrap="wrap" accessibilityRole="radiogroup" accessibilityLabel="Topic">
+          {topics.map((one) => {
+            const selected = one === topic;
+            return (
+              <Button
+                key={one.id}
+                tone="accent"
+                variant={selected ? 'solid' : 'soft'}
+                accessibilityRole="radio"
+                accessibilityLabel={one.name}
+                {...a11yState({ checked: selected })}
+                onPress={() => pick(one.id, [])}
+              >
+                {`${one.icon} ${one.name}`}
+              </Button>
+            );
+          })}
+        </Inline>
+      </Stack>
+      {topic && (
+        <>
+          <WonderPicker topic={topic} picked={wonders} onPick={(next) => pick(topic.id, next)} />
+          <MakeRow
+            starter={starter}
+            label="Make my true book"
+            make={() => starter.makeTrue({ topic: topic.id, wonders })}
+          />
+        </>
+      )}
+    </Stack>
+  );
+}
+
+function WonderPicker({
+  topic,
+  picked,
+  onPick,
+}: {
+  readonly topic: Topic;
+  readonly picked: readonly string[];
+  readonly onPick: (wonders: readonly string[]) => void;
+}) {
+  return (
+    <Stack gap="2">
+      <Text role="label">What do you want to find out first?</Text>
+      <Inline gap="2" wrap="wrap">
+        {topic.wonders.map(({ id, ask }) => {
+          const selected = picked.includes(id);
+          return (
+            <Button
+              key={id}
+              tone="accent"
+              variant={selected ? 'solid' : 'soft'}
+              accessibilityRole="checkbox"
+              {...a11yState({ checked: selected })}
+              onPress={() =>
+                onPick(selected ? picked.filter((one) => one !== id) : [...picked, id])
+              }
+            >
+              {ask}
+            </Button>
+          );
+        })}
+      </Inline>
+    </Stack>
+  );
+}

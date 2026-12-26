@@ -1,5 +1,5 @@
 import { DataProvider } from '@data-client/react';
-import { beforeEach, describe, expect, it, jest } from '@jest/globals';
+import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 
 import { forget, loadSaved, save } from '@/storage/device';
@@ -11,6 +11,7 @@ import { ThemeRoot } from '@/theme/ThemeRoot';
 import { MakeStory } from './MakeStory';
 
 const mockPush = jest.fn();
+let mockParams: { type?: string } = {};
 
 jest.mock('@supabase/supabase-js', () => ({
   createClient: () => ({
@@ -20,9 +21,11 @@ jest.mock('@supabase/supabase-js', () => ({
   }),
 }));
 
+jest.mock('@/facts/load');
+
 jest.mock('expo-router', () => ({
   ...jest.requireActual<object>('expo-router'),
-  useLocalSearchParams: () => ({}),
+  useLocalSearchParams: () => mockParams,
   useRouter: () => ({ push: mockPush }),
   useFocusEffect: () => {},
   // The page title needs the app's navigator, which this test leaves out.
@@ -139,5 +142,53 @@ describe('MakeStory daily limit', () => {
     );
     expect(await screen.findByTestId('all-made')).toBeTruthy();
     expect(screen.queryByRole('button', { name: /Make my story/ })).toBeNull();
+  });
+});
+
+describe('MakeStory true books', () => {
+  beforeEach(() => {
+    forget('story-limit');
+    mockPush.mockClear();
+    mockParams = { type: 'true' };
+  });
+  afterEach(() => {
+    mockParams = {};
+  });
+
+  const renderTrue = async () => {
+    render(
+      <DataProvider>
+        <ThemeRoot>
+          <MakeStory />
+        </ThemeRoot>
+      </DataProvider>,
+    );
+    await screen.findByRole('radio', { name: 'Sharks' });
+    return screen.getByPlaceholderText(/Sharks, the Moon/);
+  };
+  const isPicked = (name: string) =>
+    screen.getByRole('radio', { name }).getAttribute('aria-checked') === 'true';
+
+  it('makes a true book from what the child wonders about', async () => {
+    const box = await renderTrue();
+    expect(screen.queryByRole('button', { name: /Make my true book/ })).toBeNull();
+    fireEvent.change(box, { target: { value: 'how big is a whale?' } });
+    expect(isPicked('Whales')).toBe(true);
+    fireEvent.click(screen.getAllByRole('checkbox')[1]!);
+    expect(screen.getAllByRole('checkbox')[1]!.getAttribute('aria-checked')).toBe('true');
+    fireEvent.click(screen.getByRole('button', { name: /Make my true book/ }));
+    await waitFor(() => expect(mockPush).toHaveBeenCalledTimes(1));
+    const [{ params }] = mockPush.mock.calls[0] as [{ params: { story: string } }];
+    expect(loadSaved(`made-story:${params.story}`)).toMatchObject({ kind: 'true' });
+  });
+
+  it('says so when it has no facts yet, and lets the child tap a topic', async () => {
+    const box = await renderTrue();
+    fireEvent.change(box, { target: { value: 'trains' } });
+    expect(screen.getByText(/still learning about that/)).toBeTruthy();
+    fireEvent.click(screen.getByRole('radio', { name: 'Volcanoes' }));
+    expect(isPicked('Volcanoes')).toBe(true);
+    fireEvent.change(box, { target: { value: 'penguins' } });
+    expect(isPicked('Penguins')).toBe(true);
   });
 });

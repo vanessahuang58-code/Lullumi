@@ -67,6 +67,23 @@ describe('the Story mixer', () => {
     }
   });
 
+  it('slips a true thing into a story that has a fit for it, once, then rests it', () => {
+    const facts = (story: MadeStory) => story.entry.keys.filter((key) => key.startsWith('fact:'));
+    const octopus = { kind: 'silly', idea: 'an octopus named Inky' } as const;
+    let notebook = emptyNotebook;
+    const seen: string[] = [];
+    for (let i = 0; i < 4; i++) {
+      const story = make({ ...octopus, notebook, seed: i });
+      expect(facts(story)).toHaveLength(1);
+      seen.push(...facts(story));
+      notebook = writeInNotebook(notebook, story.entry);
+    }
+    expect(new Set(seen).size).toBe(4);
+    expect(facts(make({ ...octopus, idea: 'a robot named Bolt at the farm', seed: 1 }))).toEqual(
+      [],
+    );
+  });
+
   it('fills every slot, and leaves only the child’s name for the reader', () => {
     for (const story of made) {
       for (const text of storyText(story.story)) {

@@ -10,7 +10,7 @@ import {
   Text,
   Tooltip,
 } from '@reactive/silk-native';
-import { Link, Stack as Screen } from 'expo-router';
+import { Link, Stack as Screen, type Href } from 'expo-router';
 import { Suspense, useEffect, useState } from 'react';
 import { StyleSheet } from 'react-native';
 
@@ -28,6 +28,7 @@ import {
   type SafetyNote,
   type SafetyPlace,
 } from '@/safety/safetyNotes';
+import { sourcesOf } from '@/facts/sourcesOf';
 import { useGrownUpQuestion } from '@/family/useGrownUpQuestion';
 import {
   getReaderSettings,
@@ -36,6 +37,7 @@ import {
   type ChildSettings,
 } from '@/reader/settings';
 import { stretchAvailable, stretchFor } from '@/stories/starter/reading';
+import { getTopics } from '@/storyMaker/endpoints';
 import { dailyLimits, getDailyLimit, setPerDay } from '@/storyMaker/dailyLimit';
 import { Choices } from '@/ui/Choices';
 import { Glass } from '@/ui/Glass';
@@ -77,6 +79,7 @@ export function GrownUps() {
                 <BookLanguage />
                 <DayAndNight />
                 <StoriesPerDay />
+                <FactSources />
                 <SafetyNotes />
               </Stack>
             </Suspense>
@@ -391,6 +394,42 @@ function BookLanguage() {
   );
 }
 
+const aboutFacts =
+  'We read every fact in a true book on one of these pages before it went into Lullumi, and wrote it in our own words. The app looks nothing up online, and nothing your child types leaves this device.';
+
+/** The pages behind the true books' facts, by topic. */
+function FactSources() {
+  const topics = useSuspense(getTopics);
+  return (
+    <Stack gap="3">
+      <Tooltip.Root>
+        <Tooltip.Trigger accessibilityHint={aboutFacts} style={styles.trigger}>
+          <Heading level="2" size="md">
+            🔎 Where true facts come from ⓘ
+          </Heading>
+        </Tooltip.Trigger>
+        <Tooltip.Content>{aboutFacts}</Tooltip.Content>
+      </Tooltip.Root>
+      {topics.map((topic) => (
+        <Stack key={topic.id} gap="1">
+          <Text role="label">
+            {topic.icon} {topic.name}
+          </Text>
+          <Inline gap="3" wrap="wrap">
+            {sourcesOf(topic).map((source) => (
+              <Link key={source.url} href={source.url as Href} target="_blank">
+                <Text role="bodySm" style={styles.source}>
+                  {source.label}
+                </Text>
+              </Link>
+            ))}
+          </Inline>
+        </Stack>
+      ))}
+    </Stack>
+  );
+}
+
 const placeLabels: Readonly<Record<SafetyPlace, string>> = {
   idea: 'Story idea',
   name: 'Hero’s name',
@@ -509,4 +548,5 @@ function NoteCard({ note, isNew }: { readonly note: SafetyNote; readonly isNew: 
 const styles = StyleSheet.create({
   email: { flexShrink: 1, minWidth: 0 },
   trigger: { alignSelf: 'flex-start' },
+  source: { textDecorationLine: 'underline' },
 });

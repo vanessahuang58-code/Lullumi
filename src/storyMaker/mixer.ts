@@ -6,6 +6,7 @@ import {
   type ReadingLevel,
   type StarterStory,
 } from '@/stories/starter/types';
+import { wovenFor, type WovenFact } from '@/facts/library';
 import { loadDictionary, type Dictionary } from '@/words/dictionary';
 import { schoolGrades, wordGrades, type SchoolGrade } from '@/words/grades';
 
@@ -194,7 +195,12 @@ export function mixStory(request: MixRequest, dictionary: Dictionary): MadeStory
   const place = pickPlace(kind, night, premise, idea, picker);
   const cast = castStory({ night, premise, place, idea, picker, fits, request });
 
-  const pages = planPages({ recipe, premise, parts, tone, night, picker });
+  const pages = weaveFact(
+    planPages({ recipe, premise, parts, tone, night, picker }),
+    place,
+    cast,
+    picker,
+  );
   const pageExtras = pickExtras(pages, cast, random);
 
   // The two questions come after pages 2 and 6: once the trouble starts, and before the big moment.
@@ -424,6 +430,40 @@ function planPages({
     },
     { lines: [parts.ending], extras: ['happy'] },
   ];
+}
+
+/**
+ * The pages with one true thing slipped in, when the fact library has one that
+ * fits the place or the new friend and has rested. It happens in the story, so
+ * the story never says that it is a fact.
+ */
+function weaveFact(
+  pages: readonly PagePlan[],
+  place: Setting,
+  cast: Cast,
+  picker: Picker,
+): readonly PagePlan[] {
+  const key = ({ id }: WovenFact) => `fact:${id}`;
+  const rested = wovenFor(place.id.replace('place:', ''), cast.friend.kind).filter(
+    (fact) => !picker.isResting(key(fact)),
+  );
+  if (!rested.length) return pages;
+  const { line } = picker.pick(rested, key);
+  // In the quiet moments, where nothing is at stake: a place's while the story looks around on
+  // page 1, a friend's while everyone is happy on page 9, before its closing lines.
+  const [at, before] = line.when === 'friend' ? [8, 2] : [0, 0];
+  return pages.map((page, i) =>
+    i === at
+      ? {
+          ...page,
+          lines: [
+            ...page.lines.slice(0, page.lines.length - before),
+            line,
+            ...page.lines.slice(page.lines.length - before),
+          ],
+        }
+      : page,
+  );
 }
 
 /** A quirk line about the pal instead of the new friend. */

@@ -25,20 +25,28 @@ import { storyKindInfo, storyKinds } from './types';
 import type { StoryStarter, StoryStop } from './useStoryStarter';
 
 /** The box for the story's idea. Without a starter it rests, while the page gets ready. */
-export function IdeaBox({ starter }: { readonly starter?: StoryStarter }) {
+export function IdeaBox({
+  starter,
+  ask = 'What should the story be about?',
+  example = 'A dragon named Sparkle who loves pancakes…',
+}: {
+  readonly starter?: StoryStarter;
+  readonly ask?: string;
+  readonly example?: string;
+}) {
   // Its own on each screen: the home page stays behind the story maker's.
   const label = useId();
   return (
     <Stack gap="2">
       <Text role="label" nativeID={label}>
-        What should the story be about?
+        {ask}
       </Text>
       <Input
         size="lg"
         value={starter?.idea ?? ''}
         onChangeText={starter?.changeIdea}
         disabled={!starter}
-        placeholder="A dragon named Sparkle who loves pancakes…"
+        placeholder={example}
         accessibilityLabelledBy={label}
         autoComplete="off"
         maxLength={200}
@@ -93,20 +101,28 @@ export function KindPicker({
   );
 }
 
-/** Makes the story, with how many are left beside it and what to do when it fails. */
-export function MakeRow({ starter }: { readonly starter?: StoryStarter }) {
+/** Makes the story, or what `make` makes, with how many are left beside it and what to do when it fails. */
+export function MakeRow({
+  starter,
+  label = 'Make my story',
+  make = starter?.make,
+}: {
+  readonly starter?: StoryStarter;
+  readonly label?: string;
+  readonly make?: () => void;
+}) {
   const making = starter?.making ?? false;
   return (
     <>
       <Inline gap="3" align="center" wrap="wrap">
-        <Button tone="accent" size="lg" disabled={!starter || making} onPress={starter?.make}>
-          {making ? '🪄 Mixing…' : '🪄 Make my story'}
+        <Button tone="accent" size="lg" disabled={!starter || making} onPress={make}>
+          {making ? '🪄 Mixing…' : `🪄 ${label}`}
         </Button>
         {making ? <Spinner size="sm" /> : starter ? <StoriesLeft starter={starter} /> : null}
       </Inline>
       {starter?.failed ? (
         <Text role="body" tone="secondary" testID="make-failed">
-          🦊 Lumi dropped the story pages. Tap Make my story to try again.
+          🦊 Lumi dropped the story pages. Tap {label} to try again.
         </Text>
       ) : null}
     </>
