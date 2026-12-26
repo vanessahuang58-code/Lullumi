@@ -188,6 +188,10 @@ describe('Reader', () => {
   it('tells a book as a poem once that is picked, and remembers it for the next poem', async () => {
     renderReader('whale-with-the-hiccups');
     fireEvent.click(await screen.findByRole('radio', { name: /Poem/ }));
+    // A poem has one set of words.
+    expect(screen.getByRole('radio', { name: /Easier/ }).getAttribute('aria-disabled')).toBe(
+      'true',
+    );
     await openAs('Arya');
     expect(
       await screen.findByText(words(/^Above the sleepy seaside town\na big blue whale/)),

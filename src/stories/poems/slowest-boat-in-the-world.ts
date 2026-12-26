@@ -31,8 +31,8 @@ It’s Zip, the quick otter, as stuck as can be,
 in reeds just as tall as a tall, skinny tree.`,
   `“They zoomed right on by me. They went by so fast
 that nobody saw me. They all hurried past.”
-There’s reeds to the left, and there’s reeds to the right,
-and which way is safe on a river at night?`,
+With reeds to the left, and more reeds to the right,
+now which way is safe on a river at night?`,
   `“We know!” call the turtles. They paddle up slow.
 “We’ve seen every reed here. We know where to go.”
 The dragonflies light up a path, gold and thin,

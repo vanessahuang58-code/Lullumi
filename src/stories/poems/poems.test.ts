@@ -1,8 +1,17 @@
+import { readdirSync } from 'node:fs';
+
 import { describe, expect, it, jest } from '@jest/globals';
 
 import { starterStories } from '../starter';
-import type { PageTexts } from '../starter/types';
+import { ageGroups, readingLevels, type PageTexts } from '../starter/types';
 import { inPoem, poems } from '.';
+
+it('lists every poem file', () => {
+  const files = readdirSync(__dirname).filter((file) => /^[a-z0-9-]+\.ts$/.test(file));
+  expect(files.map((file) => file.slice(0, -3)).filter((id) => id !== 'index')).toEqual(
+    Object.keys(poems).sort(),
+  );
+});
 
 const byId = new Map(starterStories.map((story) => [story.id, story]));
 
@@ -14,7 +23,9 @@ describe.each(Object.keys(poems))('the poem of %s', (id) => {
   it('has a page for every page of its story, and names the child', () => {
     expect(poem).toHaveLength(story.scenes.length);
     expect(poem.join()).toContain('{name}');
-    expect(inPoem(story, poem).text['8-9'].challenging).toBe(poem);
+    const { text } = inPoem(story, poem);
+    for (const age of ageGroups)
+      for (const level of readingLevels) expect(text[age][level]).toBe(poem);
   });
 
   it('keeps the name out of its verses, where its beats would break the rhythm', () => {

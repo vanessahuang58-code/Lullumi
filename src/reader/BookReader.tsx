@@ -738,6 +738,7 @@ function Cover({
   const copy = readerWords[book.language ?? 'en'];
   const [changing, setChanging] = useState(!known);
   const ready = hero.name.trim().length > 0;
+  const asPoem = book.poem !== undefined && hero.telling === 'poem';
   const kindWords = useKindWords({
     text: hero.name,
     onText: (name) => onHeroChange({ name }),
@@ -797,10 +798,11 @@ function Cover({
             />
             <Choices
               label={copy.words}
+              about={asPoem ? 'A poem has one set of words for every grade.' : undefined}
               options={wordStretches.map((words) => ({
                 value: words,
                 text: copy.stretches[words],
-                disabled: !stretchAvailable(hero.grade, words),
+                disabled: !stretchAvailable(hero.grade, words) || asPoem,
               }))}
               value={hero.words}
               onChange={(words) => onHeroChange({ words })}
@@ -821,7 +823,7 @@ function Cover({
         {book.poem ? (
           <Choices
             label="How should we tell it?"
-            about="A poem tells the same story in rhyme, with one set of words for every grade."
+            about="A poem tells the same story in rhyme."
             options={tellingOptions}
             value={hero.telling}
             onChange={(telling) => onHeroChange({ telling })}
