@@ -8,7 +8,8 @@ import { loadSaved, save } from '@/storage/device';
 export const dailyLimits = [1, 2, 3, 5, 10, null] as const;
 export type PerDay = (typeof dailyLimits)[number];
 
-const usualPerDay: PerDay = 3;
+/** Until a grown-up picks another. */
+export const usualPerDay = 3 satisfies PerDay;
 
 /** How many new stories a child may make each day, and how many were made. One child per device for now. */
 export class DailyLimit extends Entity {

@@ -58,7 +58,8 @@ export const firstHero: TryHero = {
 /** The hero in the book's example, until a name is typed. */
 export const heroName = (hero: TryHero) => hero.name.trim() || 'Mia';
 
-export function stickerLook(hero: TryHero): StickerLook {
+/** The hero as stickers; the name is no part of it. */
+export function stickerLook(hero: Omit<TryHero, 'name'>): StickerLook {
   return {
     hair: hairStyles[hero.hairStyle]!.sheet,
     ears: [],

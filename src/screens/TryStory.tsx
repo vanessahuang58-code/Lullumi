@@ -2,7 +2,6 @@ import {
   a11yState,
   Checkbox,
   Heading,
-  Input,
   Pressable,
   SilkProvider,
   Stack,
@@ -15,9 +14,10 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 
 import { AccountDialog } from '@/account/AccountDialog';
+import { hairstylesWithAccount } from '@/account/AccountPerks';
 import { accounts, isTrying } from '@/account/accounts';
 import moreHair from '@/assets/account/hairstyles.webp';
-import { tellAGrownUp, TuckedAway } from '@/safety/KindNotes';
+import { NameBox } from '@/safety/NameBox';
 import { useKindWords } from '@/safety/useKindWords';
 import { storyPages, storyVersion } from '@/stories/starter/reading';
 import story from '@/stories/starter/sock-monster-who-wanted-a-pair';
@@ -145,26 +145,13 @@ function Maker({
           </View>
         </View>
         <View style={styles.picks}>
-          <Stack gap="2">
-            <Text role="label" nativeID="try-name">
-              Child’s first name
-            </Text>
-            <Input
-              size="lg"
-              value={hero.name}
-              onChangeText={kindWords.change}
-              placeholder="Mia"
-              accessibilityLabelledBy="try-name"
-              autoComplete="off"
-              maxLength={16}
-            />
-            {kindWords.worry === undefined ? null : (
-              <Text role="body" testID="worry">
-                💛 {tellAGrownUp}
-              </Text>
-            )}
-            {kindWords.tuckedAway ? <TuckedAway /> : null}
-          </Stack>
+          <NameBox
+            label="Child’s first name"
+            name={hero.name}
+            kindWords={kindWords}
+            placeholder="Mia"
+            maxLength={16}
+          />
 
           <Choice label="Hair">
             {hairStyles.map(({ name }, hairStyle) => (
@@ -192,7 +179,7 @@ function Maker({
                   accessible={false}
                 />
                 <Text role="label" style={styles.moreWords}>
-                  40+ more
+                  {hairstylesWithAccount}+ more
                 </Text>
               </Pressable>
             )}

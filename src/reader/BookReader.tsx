@@ -5,7 +5,6 @@ import {
   Card,
   Heading,
   Inline,
-  Input,
   Pager,
   SilkProvider,
   Stack,
@@ -16,7 +15,7 @@ import { Link } from 'expo-router';
 import { useState } from 'react';
 import { StyleSheet } from 'react-native';
 
-import { tellAGrownUp, TuckedAway } from '@/safety/KindNotes';
+import { NameBox } from '@/safety/NameBox';
 import { useKindWords } from '@/safety/useKindWords';
 import { storyPages, storyVersion, stretchAvailable, withName } from '@/stories/starter/reading';
 import { themes } from '@/theme/themes';
@@ -292,26 +291,13 @@ function Cover({
           {withName(story.blurb, hero.name.trim() || 'your child')}
         </Text>
 
-        <Stack gap="2">
-          <Text role="label" nativeID="hero-name">
-            Who is the hero?
-          </Text>
-          <Input
-            size="lg"
-            value={hero.name}
-            onChangeText={kindWords.change}
-            placeholder="Child's name"
-            accessibilityLabelledBy="hero-name"
-            autoComplete="off"
-            maxLength={24}
-          />
-          {kindWords.worry === undefined ? null : (
-            <Text role="body" testID="worry">
-              💛 {tellAGrownUp}
-            </Text>
-          )}
-          {kindWords.tuckedAway ? <TuckedAway /> : null}
-        </Stack>
+        <NameBox
+          label="Who is the hero?"
+          name={hero.name}
+          kindWords={kindWords}
+          placeholder="Child's name"
+          maxLength={24}
+        />
 
         <Choices
           label="School grade"

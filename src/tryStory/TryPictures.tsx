@@ -1,9 +1,9 @@
 import { Image } from 'expo-image';
 import { useState, type ReactNode } from 'react';
-import { StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 
 import coverBack from '@/assets/books/starring/sock-monster-who-wanted-a-pair/cover-back.webp';
-import { pageSide, scenes, starringPages, starringViews } from '@/reader/starring';
+import { pageSide, scenes, starringPages, starringViews, type Scene } from '@/reader/starring';
 import { StickerHero } from '@/reader/StickerHero';
 import { playful } from '@/theme/themes';
 
@@ -11,7 +11,7 @@ import { heroName, stickerLook, type TryHero } from './tryHero';
 
 const bookId = 'sock-monster-who-wanted-a-pair';
 const pages = starringPages(bookId)!;
-const { face } = starringViews(bookId)!;
+const { face, whole } = starringViews(bookId)!;
 
 /** What the child does on each page, for screen readers. */
 const doing = [
@@ -36,12 +36,7 @@ export function TryPage({ page, hero }: { readonly page: number; readonly hero: 
     <SquarePicture label={`${name} ${doing[page]}`} back={picture}>
       {(side) => (
         <>
-          <StickerHero
-            key={page}
-            scene={scenes.get(picture)!}
-            look={stickerLook(hero)}
-            side={side}
-          />
+          <HeroOnPage key={page} scene={scenes.get(picture)!} hero={hero} side={side} />
           {page === showPage ? <ShowSign name={name} scale={side / pageSide} /> : null}
         </>
       )}
@@ -59,11 +54,7 @@ export function TryCover({ hero }: { readonly hero: TryHero }) {
         return (
           <>
             <View style={{ position: 'absolute', left: 120 * scale, top: 240 * scale }}>
-              <StickerHero
-                scene={scenes.get(pages[7]!)!}
-                look={stickerLook(hero)}
-                side={1160 * scale}
-              />
+              <HeroOnPage scene={scenes.get(whole[0])!} hero={hero} side={1160 * scale} />
             </View>
             <TitleLine text={name} size={fitted(name, 150, 1150) * scale} top={28 * scale} />
             <TitleLine text="and the Sock Monster" size={88 * scale} top={176 * scale} />
@@ -82,17 +73,30 @@ export function TryFace({ hero, size }: { readonly hero: TryHero; readonly size:
     <View
       style={[styles.face, { width: size, height: size }]}
       accessibilityRole="image"
+      // The choice it sits in says what it is.
+      accessibilityElementsHidden
+      importantForAccessibility="no-hide-descendants"
       aria-hidden
     >
       <View style={{ position: 'absolute', left: -x * scale, top: -y * scale }}>
-        <StickerHero
-          scene={scenes.get(picture)!}
-          look={stickerLook(hero)}
-          side={pageSide * scale}
-        />
+        <HeroOnPage scene={scenes.get(picture)!} hero={hero} side={pageSide * scale} />
       </View>
     </View>
   );
+}
+
+/** The hero as one page draws them. Picks each look apart from the name, so typing it redraws nothing. */
+function HeroOnPage({
+  hero: { hairStyle, hairColor, skin, glasses },
+  scene,
+  side,
+}: {
+  readonly hero: TryHero;
+  readonly scene: Scene;
+  readonly side: number;
+}) {
+  const look = stickerLook({ hairStyle, hairColor, skin, glasses });
+  return <StickerHero scene={scene} look={look} side={side} />;
 }
 
 /** A square picture as wide as its place, with `children` drawn over it to its measured size. */
@@ -122,8 +126,11 @@ function SquarePicture({
 }
 
 /** About how wide a bold rounded letter is, as a share of its size, rounded up. */
-const letterWidth = (letter: string) =>
-  /[mw]/i.test(letter) ? 1 : letter !== letter.toLowerCase() ? 0.76 : 0.64;
+function letterWidth(letter: string) {
+  // Wide letters, and emoji and scripts whose letters fill a square.
+  if (/[mw]|[^\p{Script=Latin}\s'’-]/iu.test(letter)) return 1;
+  return letter === letter.toLowerCase() ? 0.64 : 0.76;
+}
 
 /** The size, up to `size`, that fits `text` into `room` on one line. */
 const fitted = (text: string, size: number, room: number) =>
@@ -144,8 +151,7 @@ function TitleLine({
   readonly size: number;
   readonly top: number;
 }) {
-  const letters: StyleProp<ViewStyle> & object = { left: 0, right: 0, top };
-  const words = { fontSize: size, lineHeight: size * 1.2 };
+  const words = { left: 0, right: 0, top, fontSize: size, lineHeight: size * 1.2 };
   return (
     <View testID="sticker-title" style={StyleSheet.absoluteFill}>
       {outline.map(([x, y], i) => (
@@ -154,7 +160,6 @@ function TitleLine({
           style={[
             styles.title,
             styles.edge,
-            letters,
             words,
             { transform: [{ translateX: x * size * 0.11 }, { translateY: y * size * 0.11 }] },
           ]}
@@ -162,7 +167,7 @@ function TitleLine({
           {text}
         </Text>
       ))}
-      <Text style={[styles.title, letters, words]}>{text}</Text>
+      <Text style={[styles.title, words]}>{text}</Text>
     </View>
   );
 }

@@ -6,12 +6,16 @@ import companion from '@/assets/account/companion.webp';
 import hairstyles from '@/assets/account/hairstyles.webp';
 import saved from '@/assets/account/saved.webp';
 import stories from '@/assets/brand/home/welcome/open-a-book.webp';
+import { usualPerDay } from '@/storyMaker/dailyLimit';
+
+/** The full character builder has more than this many. */
+export const hairstylesWithAccount = 40;
 
 const perks = [
   {
     picture: hairstyles,
     title: 'The full character builder',
-    text: 'More than 40 hairstyles and 20 outfits, plus hats, scarves, glasses and more.',
+    text: `More than ${hairstylesWithAccount} hairstyles and 20 outfits, plus hats, scarves, glasses and more.`,
   },
   {
     picture: saved,
@@ -26,7 +30,7 @@ const perks = [
   {
     picture: stories,
     title: 'More stories of your own',
-    text: 'Turn new ideas into new stories, up to three a day.',
+    text: `Turn new ideas into new stories, up to ${usualPerDay} a day.`,
   },
 ] as const;
 
