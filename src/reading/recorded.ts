@@ -71,10 +71,10 @@ export function nameSlug(name: string): string {
     .replace(/[^a-z]/g, '');
 }
 
-/** The sentence with `{name}` where the child's name stands as a word of its own. */
-function withNameSlot(sentence: string, name: string): string {
+/** The words with `{name}` where the child's name stands as a word of its own. */
+function withNameSlot(text: string, name: string): string {
   const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  return sentence.replace(new RegExp(`(^|[^\\p{L}])${escaped}(?!\\p{L})`, 'gu'), `$1${nameSlot}`);
+  return text.replace(new RegExp(`(^|[^\\p{L}])${escaped}(?!\\p{L})`, 'gu'), `$1${nameSlot}`);
 }
 
 /**
@@ -92,9 +92,10 @@ export function clipsFor(
   // Not a plain lookup, which would find "constructor" and the like in any object.
   const piecesOf = (sentence: string) =>
     Object.hasOwn(manifest.sentences, sentence) ? manifest.sentences[sentence] : undefined;
-  for (const sentence of sentences(text)) {
-    const pieces =
-      piecesOf(sentence) ?? (name === '' ? undefined : piecesOf(withNameSlot(sentence, name)));
+  // Split with the slot in place, so a name typed in small letters still starts a sentence.
+  for (const sentence of sentences(name === '' ? text : withNameSlot(text, name))) {
+    // The words as printed come first: a name can also be a word or friend in the story.
+    const pieces = piecesOf(sentence.replaceAll(nameSlot, () => name)) ?? piecesOf(sentence);
     if (pieces === undefined) return undefined;
     let pause = clips.length > 0 ? sentencePause : 0;
     for (const piece of pieces) {

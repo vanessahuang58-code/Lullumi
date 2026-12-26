@@ -16,10 +16,13 @@ export interface Narration {
   readonly pages: number;
 }
 
-let narration: Narration = { time: 'day', name: '', page: 0, pages: 1 };
+/** By day, with no name. */
+const plain: Narration = { time: 'day', name: '', page: 0, pages: 1 };
 
-/** Tells the storyteller the time of day, the child's name and the page; the reader calls it. */
-export function narrateAs(next: Narration): void {
+let narration = plain;
+
+/** Tells the storyteller the time of day, the child's name and the page, or goes back to plain. */
+export function narrateAs(next = plain): void {
   narration = next;
 }
 

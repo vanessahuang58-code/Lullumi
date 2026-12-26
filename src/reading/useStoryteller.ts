@@ -1,5 +1,5 @@
 import { useController } from '@data-client/react';
-import { useEffect } from 'react';
+import { useEffect, useLayoutEffect } from 'react';
 
 import type { TimeOfDay } from '@/modes/time';
 
@@ -14,9 +14,9 @@ export function useRecordings(): void {
 /** The same, for a screen that says the child's name or reads as night does. */
 export function useStoryteller(time: TimeOfDay, name: string): void {
   useRecordings();
-  useEffect(() => {
+  // Before a page inside this screen says which one it is, in an effect of its own.
+  useLayoutEffect(() => {
     narrateAs({ time, name, page: 0, pages: 1 });
-    // The next screen starts plain: by day, with no name.
-    return () => narrateAs({ time: 'day', name: '', page: 0, pages: 1 });
+    return () => narrateAs();
   }, [time, name]);
 }

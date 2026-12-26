@@ -220,7 +220,7 @@ def sentence_pieces(sentence):
             comma = texts[(i - 1) // 2].endswith(', ') if i % 2 else texts[i // 2].startswith(',')
             pieces.append(gap(parts[i - 1], part, comma))
         pieces.append(slot_names[i // 2] if i % 2 else part)
-    return pieces, True, heard
+    return pieces, right, heard
 
 
 def trimmed(sound):

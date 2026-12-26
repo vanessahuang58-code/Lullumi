@@ -94,6 +94,20 @@ describe('clipsFor', () => {
     ]);
   });
 
+  it('finds a name typed in small letters', () => {
+    const text = 'Lucky nods. With emma, Mabel laughs. The boat floats up to emma.';
+    expect(pathsFor(manifest, text, 'emma')).toHaveLength(6);
+    const starts: NarrationManifest = {
+      ...manifest,
+      sentences: { 'Lucky nods.': ['b2'], '{name} laughs.': ['{name}', 'g1'] },
+    };
+    expect(pathsFor(starts, 'Lucky nods. emma laughs.', 'emma')).toEqual([
+      'b2.mp3',
+      'names/0.json emma',
+      'g1.mp3',
+    ]);
+  });
+
   it('gives nothing for a word every object has', () => {
     expect(clipsFor(manifest, 'constructor', '')).toBeUndefined();
   });
