@@ -8,7 +8,7 @@ import { join } from 'node:path';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { isDeepStrictEqual } from 'node:util';
 
-import { pageFile, readPainted, scanPainted } from './painted-pages.mjs';
+import { pageFile, readPainted, scanPainted, storedName } from './painted-pages.mjs';
 
 const account = 'https://api.cloudflare.com/client/v4/accounts/88ed7eed1a2f2d7c1ef6a7f56b4635b1';
 const objects = `${account}/r2/buckets/lullumi-pictures/objects`;
@@ -27,22 +27,22 @@ async function keyProblem() {
     : 'the key is not a working one; roll it in Cloudflare and save the new one in GitHub';
 }
 
-/** Calls Cloudflare, waiting when it asks to slow down (1,200 calls per 5 minutes). */
+/** Calls Cloudflare. It allows 1,200 calls per 5 minutes, so the waits add up to more than that. */
 async function call(path, init = {}) {
   for (let attempt = 1; ; attempt += 1) {
     const response = await fetch(`${objects}${path}`, {
       ...init,
       headers: { ...init.headers, authorization: `Bearer ${token}` },
-    });
+    }).catch((error) => new Response(String(error.cause ?? error), { status: 503 }));
     if (response.ok) return response.json();
     if (response.status === 401 || response.status === 403) {
       throw new Error(`Cloudflare turned down CLOUDFLARE_API_TOKEN: ${await keyProblem()}`);
     }
     const retry = response.status === 429 || response.status >= 500;
-    if (!retry || attempt === 6) {
+    if (!retry || attempt === 8) {
       throw new Error(`Cloudflare answered ${response.status}: ${await response.text()}`);
     }
-    const wait = Number(response.headers.get('retry-after')) || 10 * attempt;
+    const wait = Number(response.headers.get('retry-after')) || 15 * attempt;
     console.log(`Cloudflare answered ${response.status}; trying again in ${wait}s`);
     await sleep(wait * 1000);
   }
@@ -64,12 +64,11 @@ do {
   cursor = page.result_info?.is_truncated ? page.result_info.cursor : undefined;
 } while (cursor);
 
-// The same name as pageUrl in src/reader/paintedPages.ts.
 const missing = Object.entries(books).flatMap(([id, prints]) =>
   prints
     .map((print, i) => ({
       file: join(root, 'assets/books', id, pageFile(i + 1)),
-      key: `books/${id}/${pageFile(i + 1).replace('.webp', `.${print}.webp`)}`,
+      key: storedName(id, i + 1, print),
     }))
     .filter(({ key }) => !stored.has(key)),
 );

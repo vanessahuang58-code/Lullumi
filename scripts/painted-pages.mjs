@@ -27,6 +27,10 @@ export function readPainted(root) {
 /** A page's file name in `assets/books/<id>/`; the first page is 1. */
 export const pageFile = (page) => `page-${String(page).padStart(2, '0')}.webp`;
 
+/** A page's name in the bucket, which `paintedPages` in src/reader/ gives the app as an address. */
+export const storedName = (id, page, print) =>
+  `books/${id}/${pageFile(page).replace('.webp', `.${print}.webp`)}`;
+
 /** Fingerprints a page, so a repainted page gets a new address. */
 const fingerprint = (file) =>
   createHash('sha256').update(readFileSync(file)).digest('hex').slice(0, 10);
@@ -44,12 +48,13 @@ export function scanPainted(root) {
     const files = readdirSync(join(folder, id))
       .filter((name) => name.endsWith('.webp'))
       .sort();
+    if (files.length === 0) throw new Error(`assets/books/${id} has no pages; remove the folder`);
     files.forEach((file, i) => {
       if (file !== pageFile(i + 1)) {
         throw new Error(`assets/books/${id}: expected ${pageFile(i + 1)}, found ${file}`);
       }
     });
-    if (files.length > 0) books[id] = files.map((file) => fingerprint(join(folder, id, file)));
+    books[id] = files.map((file) => fingerprint(join(folder, id, file)));
   }
   return Object.fromEntries(Object.entries(books).sort(([a], [b]) => (a < b ? -1 : 1)));
 }

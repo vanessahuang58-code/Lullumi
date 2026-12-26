@@ -16,7 +16,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import vm from 'node:vm';
 
-import { readPainted } from '../painted-pages.mjs';
+import { scanPainted } from '../painted-pages.mjs';
 import { bookDna, mediumWords, shelfKey } from './book-dna.mjs';
 import { recipes } from './recipes/index.mjs';
 import { inspiration, inspirationLine } from './recipes/inspiration.mjs';
@@ -54,7 +54,7 @@ export const weights = {
 };
 
 /** Books already painted keep the style they were painted in. */
-const painted = new Set(Object.keys(readPainted(root)));
+const painted = new Set(Object.keys(scanPainted(root)));
 
 /** Book series share one style; a universe shares a small family of related styles. */
 const seriesRules = [
