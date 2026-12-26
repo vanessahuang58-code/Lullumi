@@ -94,20 +94,24 @@ function Saved({ scene, side }: { readonly scene: Scene; readonly side: number }
   const cloth = clothColors[look.topColor]![1];
   const pajamas = cloth === '' ? pajamaYellow : soften(cloth, 0.55);
   const kid = { source: scene.kid, box: scene.box, count: kidFrame.count };
-  const strand = { source: hair, box: partBox, count: hairFrame.count, head: scene.head };
+  /** One frame of the hair, unless the head is bald. */
+  const strand = (index: number, tint?: string): readonly Layer[] =>
+    hair === null
+      ? []
+      : [{ source: hair, box: partBox, count: hairFrame.count, head: scene.head, index, tint }];
   const thing = { box: partBox, count: wornFrame.count, head: scene.head };
   const onLoad = () => setReady((count) => count + 1);
 
   const layers: readonly Layer[] = [
-    { ...strand, index: hairFrame.edge },
+    ...strand(hairFrame.edge),
     ...[...ears, ...over].map((source) => ({ ...thing, source, index: wornFrame.edge })),
-    { ...strand, index: hairFrame.back, tint: hairTint },
-    { ...strand, index: hairFrame.backLines },
+    ...strand(hairFrame.back, hairTint),
+    ...strand(hairFrame.backLines),
     { ...kid, index: kidFrame.head, tint: skin },
     { ...kid, index: kidFrame.headLines },
     ...ears.map((source) => ({ ...thing, source, index: wornFrame.drawing })),
-    { ...strand, index: hairFrame.front, tint: hairTint },
-    { ...strand, index: hairFrame.frontLines },
+    ...strand(hairFrame.front, hairTint),
+    ...strand(hairFrame.frontLines),
     ...over.map((source) => ({ ...thing, source, index: wornFrame.drawing })),
     { ...kid, index: kidFrame.skin, tint: skin },
     { ...kid, index: kidFrame.pajamas, tint: pajamas },

@@ -45,44 +45,54 @@ import wornWreath from '@/assets/books/starring/stickers/worn-wreath.webp';
 import type { LookValues } from '@/avatar/look';
 import { accessories, kidLayers, type AccessoryName } from '@/avatar/options';
 
-/** Hairstyles in the sticker style, by the builder's names. */
-const hair: Readonly<Record<string, number>> = {
+/** Hairstyles in the sticker style, by the builder's names; a bald head has none. */
+const hair: Readonly<Record<string, number | null>> = {
   'Long waves': hairLong,
-  'Wavy bob': hairBob,
-  'Bun and curls': hairBunBob,
-  'Top bun': hairBun,
-  'Half up': hairHalfUp,
-  'Space buns': hairBuns,
-  'Bob and bun': hairBunBob,
-  'Tucked back': hairMiddle,
-  Afro: hairBig,
-  'Curly puffs': hairPuffs,
-  'Long pigtails': hairPigtails,
+  'High ponytail': hairHalfUp,
   'Two braids': hairBraids,
-  'Long with bangs': hairBangs,
+  'Space buns': hairBuns,
+  'Short bob': hairBob,
+  'Little pigtails': hairPigtails,
+  'Half-up ponytail': hairHalfUp,
+  'Curly pigtails': hairPigtails,
+  'Low bun': hairBunBob,
+  'Shaggy waves': hairTucked,
+  'Low ponytail': hairMiddle,
+  'Spiral curls': hairCurls,
+  'Curly puffs': hairPuffs,
+  Afro: hairBig,
+  'Box braids': hairBraids,
+  Locs: hairBangs,
+  Bald: null,
   Messy: hairShort,
-  'Middle part': hairMiddle,
-  'Soft fringe': hairFringe,
-  'Top knot': hairBun,
+  'Wolf cut': hairTucked,
+  'Curtain hair': hairMiddle,
+  'Bowl cut': hairFringe,
   'Swept back': hairSwept,
-  'Loose waves': hairTucked,
+  'Faux hawk': hairSwept,
   'Big spikes': hairSpikes,
-  'Buzz cut': hairBuzz,
   'Curly top': hairCurls,
+  'Short coils': hairCurls,
+  Cornrows: hairBuzz,
+  'Braided bun': hairBun,
+  'Locs ponytail': hairBun,
+  'Long locs': hairTucked,
+  'Buzz cut': hairBuzz,
 };
 
 /** Hair that stands too tall for a hat, tucked in under one. */
 const underHat: Readonly<Record<string, number>> = {
-  'Bun and curls': hairTucked,
-  'Top bun': hairMiddle,
-  'Half up': hairLong,
+  'High ponytail': hairLong,
   'Space buns': hairMiddle,
-  'Bob and bun': hairTucked,
+  'Half-up ponytail': hairLong,
+  'Low bun': hairTucked,
   Afro: hairBigHat,
   'Curly puffs': hairCurls,
-  'Top knot': hairMiddle,
   'Swept back': hairShort,
+  'Faux hawk': hairShort,
   'Big spikes': hairSpikesHat,
+  'Braided bun': hairBuzz,
+  'Locs ponytail': hairMiddle,
 };
 
 /** Things worn on the head, face and ears. The story's pajamas and busy hands leave out the rest. */
@@ -120,7 +130,7 @@ export function stickerParts(look: LookValues) {
   const drawn = (ears: boolean) =>
     on.flatMap((a) => ((a.place === 'ears') === ears ? (worn[a.name] ?? []) : []));
   return {
-    hair: ((hat ? underHat[style] : undefined) ?? hair[style])!,
+    hair: (hat ? underHat[style] : undefined) ?? hair[style] ?? null,
     /** Under the hair at the sides of the face. */
     ears: drawn(true),
     /** Over the hair. */

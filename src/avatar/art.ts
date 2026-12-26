@@ -225,8 +225,8 @@ export const earLobe: Readonly<Record<Kid, readonly [number, number]>> = {
 };
 /** Hairstyles that fall over the lobe: the earring hangs a little further back, partly under the hair. */
 export const hairOverLobe: Readonly<Record<string, readonly [number, number]>> = {
-  'Wavy bob': [131, 179],
-  'Bob and bun': [131, 179],
+  'Curly pigtails': [131, 179],
+  'Spiral curls': [131, 179],
 };
 
 /** A painted companion: its body and its nodding head, drawn the same size. */

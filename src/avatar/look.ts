@@ -316,13 +316,29 @@ export function lookToSaved(look: LookValues): SavedLook {
   return saved;
 }
 
-/** Hairstyles from before each kid had their own, and the closest one now. */
-const oldHair: Readonly<Record<string, string>> = {
-  Curly: 'Wavy bob',
-  'Low buns': 'Space buns',
-  Shaggy: 'Messy',
-  Wavy: 'Loose waves',
-  'Little ponytail': 'Top knot',
+/** Hairstyles no longer offered, and the closest one each kid has now. */
+const oldHair: Readonly<Record<Kid, Readonly<Record<string, string>>>> = {
+  girl: {
+    Curly: 'Spiral curls',
+    'Low buns': 'Space buns',
+    'Wavy bob': 'Short bob',
+    'Bun and curls': 'Low bun',
+    'Top bun': 'High ponytail',
+    'Half up': 'Half-up ponytail',
+    'Bob and bun': 'Short bob',
+    'Tucked back': 'Low ponytail',
+    'Long pigtails': 'Curly pigtails',
+    'Long with bangs': 'Long waves',
+  },
+  boy: {
+    Shaggy: 'Messy',
+    Wavy: 'Wolf cut',
+    'Little ponytail': 'Low ponytail',
+    'Middle part': 'Curtain hair',
+    'Soft fringe': 'Bowl cut',
+    'Top knot': 'Low ponytail',
+    'Loose waves': 'Wolf cut',
+  },
 };
 
 /** Cloth patterns no longer offered, and the nearest one that is. */
@@ -342,19 +358,15 @@ const oldPatterns: Readonly<Record<string, string>> = {
 function fromOldLook(saved: SavedLook): SavedLook {
   if (saved.outfit !== undefined || typeof saved.kid !== 'string') return saved;
   const worn = Array.isArray(saved.accessories) ? saved.accessories : [];
-  const old = String(saved.hairStyle);
-  const hairStyle = oldHair[old] ?? old;
   if (saved.kid === 'boy2')
     return {
       ...saved,
       kid: 'boy',
-      hairStyle,
       outfit: 'Patch jacket',
       accessories: [...worn, 'Star cap'],
     };
   return {
     ...saved,
-    hairStyle,
     // First, so a clip picked since then takes its place.
     accessories: saved.kid === 'girl' ? ['Star clip', ...worn] : worn,
   };
@@ -387,7 +399,9 @@ export function lookFromSaved(stored: SavedLook | null | undefined): Partial<Loo
   };
   const kid = kids.find((k) => k === saved.kid);
   if (kid) {
-    own('hairStyle', kidLayers[kid].hair);
+    const style = String(saved.hairStyle);
+    const hairStyle = kidLayers[kid].hair.indexOf(oldHair[kid][style] ?? style);
+    if (hairStyle >= 0) look.hairStyle = hairStyle;
     own(
       'outfit',
       kidLayers[kid].outfits.map((o) => o.name),

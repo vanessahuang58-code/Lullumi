@@ -47,6 +47,12 @@ const partLabels: Readonly<Record<KidPart, string>> = {
   shoes: 'Change shoes',
 };
 
+/** The hairstyle in words, for a screen reader. */
+function hairWords({ kid, hairStyle }: LookValues): string {
+  const name = (kidLayers[kid].hair[hairStyle] ?? '').toLowerCase();
+  return name === 'bald' ? 'a bald head' : `${name} hair`;
+}
+
 /** Something just picked: where on the kid, and a count so each pick is celebrated. */
 export interface Cheer {
   readonly part: KidPart;
@@ -88,14 +94,12 @@ export function Stage({
     ? companion
       ? `Your friend, ${companionLabel(companion)}`
       : 'Your friend'
-    : `Your character: a ${kidNames[look.kid].toLowerCase()} with ${(
-        kidLayers[look.kid].hair[look.hairStyle] ?? ''
-      ).toLowerCase()} hair${companion ? `, and ${companionLabel(companion)}` : ''}`;
+    : `Your character: a ${kidNames[look.kid].toLowerCase()} with ${hairWords(look)}${companion ? `, and ${companionLabel(companion)}` : ''}`;
   const worn = look.accessories.flatMap((a): readonly Accessory[] => {
     const accessory = accessories[a];
     return accessory ? [accessory] : [];
   });
-  // Hair that stands higher than the first style needs room, as a tall hat does.
+  // Hair that stands higher than the painting's frame needs room, as a tall hat does.
   const { heads } = kidLayers[look.kid];
   const view = camera(
     look.kid,
@@ -107,7 +111,7 @@ export function Stage({
       : worn.some((a) => a.tall)
         ? 60
         : focus === 'body'
-          ? Math.max(0, heads[0]![1] - heads[look.hairStyle]![1])
+          ? Math.max(0, -heads[look.hairStyle]![1])
           : 0,
   );
   const parts = friendOnly ? [] : partsInRoom(look.kid, look.height, view, room);

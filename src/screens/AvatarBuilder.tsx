@@ -461,7 +461,7 @@ const tile = { w: 104, h: 98 };
 
 /** The close-ups shown on choices and tabs, as [x, y, width] on each kid. */
 const closeUp = {
-  hair: { girl: [2, -66, 346], boy: [-8, -40, 340] },
+  hair: { girl: [2, -66, 346], boy: [-8, -58, 344] },
   outfit: { girl: [96, 186, 226], boy: [22, 236, 330] },
   shoes: { girl: [116, 440, 220], boy: [52, 560, 310] },
   freckles: { girl: [176, 98, 108], boy: [122, 150, 132] },

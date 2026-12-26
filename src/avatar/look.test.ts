@@ -175,7 +175,7 @@ describe('saved looks', () => {
     expect(look).toMatchObject({
       kid: 'boy',
       skin: 5,
-      hairStyle: kidLayers.boy.hair.indexOf('Middle part'),
+      hairStyle: kidLayers.boy.hair.indexOf('Curtain hair'),
       outfit: kidLayers.boy.outfits.findIndex((o) => o.name === 'Patch jacket'),
       accessories: [named('Star cap')],
     });
@@ -200,6 +200,16 @@ describe('saved looks', () => {
   it("leave out hair that isn't the kid's own", () => {
     const saved = { kid: 'boy', outfit: 'Zip hoodie', hairStyle: 'Space buns' };
     expect(lookFromSaved(saved)).toEqual({ kid: 'boy', outfit: 5 });
+  });
+
+  it('turn a hairstyle no longer offered into the closest one, for each kid', () => {
+    const hair = (kid: 'girl' | 'boy', hairStyle: string) => {
+      const look = lookFromSaved({ kid, outfit: 'Star sweater', hairStyle });
+      return kidLayers[kid].hair[look.hairStyle!];
+    };
+    expect(hair('girl', 'Long pigtails')).toBe('Curly pigtails');
+    expect(hair('girl', 'Curly')).toBe('Spiral curls');
+    expect(hair('boy', 'Top knot')).toBe('Low ponytail');
   });
 
   it('start over from anything unreadable', () => {

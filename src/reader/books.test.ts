@@ -51,7 +51,7 @@ describe('loadBook', () => {
     for (const kid of kids) {
       kidLayers[kid].hair.forEach((name, hairStyle) => {
         const { hair } = stickerParts({ ...startingLook(kid), hairStyle });
-        expect([name, hair]).toEqual([name, expect.anything()]);
+        expect([name, hair]).toEqual([name, name === 'Bald' ? null : expect.anything()]);
       });
     }
   });
