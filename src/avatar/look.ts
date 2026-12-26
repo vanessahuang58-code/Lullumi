@@ -332,12 +332,17 @@ const oldHair: Readonly<Record<Kid, Readonly<Record<string, string>>>> = {
   },
   boy: {
     Shaggy: 'Messy',
-    Wavy: 'Wolf cut',
+    Wavy: 'Fluffy curtains',
     'Little ponytail': 'Low ponytail',
-    'Middle part': 'Curtain hair',
+    'Middle part': 'Fluffy curtains',
     'Soft fringe': 'Bowl cut',
     'Top knot': 'Low ponytail',
-    'Loose waves': 'Wolf cut',
+    'Loose waves': 'Fluffy curtains',
+    'Wolf cut': 'Fluffy curtains',
+    'Curtain hair': 'Fluffy curtains',
+    'Swept back': 'Slick back',
+    'Faux hawk': 'Spiky top',
+    'Locs ponytail': 'Dread ponytail',
   },
 };
 

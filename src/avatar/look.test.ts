@@ -176,7 +176,7 @@ describe('saved looks', () => {
     expect(look).toMatchObject({
       kid: 'boy',
       skin: 5,
-      hairStyle: kidLayers.boy.hair.indexOf('Curtain hair'),
+      hairStyle: kidLayers.boy.hair.indexOf('Fluffy curtains'),
       outfit: kidLayers.boy.outfits.findIndex((o) => o.name === 'Patch jacket'),
       accessories: [named('Star cap')],
     });
