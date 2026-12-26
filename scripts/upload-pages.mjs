@@ -10,10 +10,22 @@ import { isDeepStrictEqual } from 'node:util';
 
 import { pageFile, readPainted, scanPainted } from './painted-pages.mjs';
 
-const objects =
-  'https://api.cloudflare.com/client/v4/accounts/88ed7eed1a2f2d7c1ef6a7f56b4635b1/r2/buckets/lullumi-pictures/objects';
-const token = process.env.CLOUDFLARE_API_TOKEN;
+const account = 'https://api.cloudflare.com/client/v4/accounts/88ed7eed1a2f2d7c1ef6a7f56b4635b1';
+const objects = `${account}/r2/buckets/lullumi-pictures/objects`;
+const token = process.env.CLOUDFLARE_API_TOKEN?.trim();
 if (!token) throw new Error('CLOUDFLARE_API_TOKEN is not set');
+
+/** Says why Cloudflare turned the key down, without showing any of it. */
+async function keyProblem() {
+  if (!/^[\w-]+$/.test(token))
+    return 'the secret holds more than the key itself; paste only the key';
+  const check = await fetch(`${account}/tokens/verify`, {
+    headers: { authorization: `Bearer ${token}` },
+  });
+  return check.ok
+    ? 'the key works but may not write to R2 storage'
+    : 'the key is not a working one; roll it in Cloudflare and save the new one in GitHub';
+}
 
 /** Calls Cloudflare, waiting when it asks to slow down (1,200 calls per 5 minutes). */
 async function call(path, init = {}) {
@@ -23,6 +35,9 @@ async function call(path, init = {}) {
       headers: { ...init.headers, authorization: `Bearer ${token}` },
     });
     if (response.ok) return response.json();
+    if (response.status === 401 || response.status === 403) {
+      throw new Error(`Cloudflare turned down CLOUDFLARE_API_TOKEN: ${await keyProblem()}`);
+    }
     const retry = response.status === 429 || response.status >= 500;
     if (!retry || attempt === 6) {
       throw new Error(`Cloudflare answered ${response.status}: ${await response.text()}`);
