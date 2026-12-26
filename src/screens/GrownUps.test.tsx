@@ -32,6 +32,7 @@ describe('GrownUps', () => {
   beforeEach(() => {
     forget('safety-notes');
     forget('story-limit');
+    forget('language');
     jest.spyOn(Math, 'random').mockReturnValue(0);
   });
   afterEach(() => {
@@ -57,6 +58,16 @@ describe('GrownUps', () => {
     fireEvent.click(screen.getByRole('radio', { name: 'No limit' }));
     await waitFor(() => expect(usual.getAttribute('aria-checked')).toBe('false'));
     expect(loadSaved('story-limit')).toMatchObject({ perDay: null });
+  });
+
+  it('lets a grown-up pick the books’ language', async () => {
+    renderPage();
+    answer('36');
+    const english = await screen.findByRole('radio', { name: 'English' });
+    expect(english.getAttribute('aria-checked')).toBe('true');
+    fireEvent.click(screen.getByRole('radio', { name: 'Español' }));
+    await waitFor(() => expect(english.getAttribute('aria-checked')).toBe('false'));
+    expect(loadSaved('language')).toEqual({ language: 'es' });
   });
 
   it('shows the notes, with where to get help after a worry, and marks them seen', async () => {
