@@ -39,6 +39,7 @@ import {
   type HairMagic,
   type Kid,
 } from './options';
+import { Zoom } from './zoom';
 
 /** A gentle sway, as if breathing. */
 const idle = css.keyframes({
@@ -607,7 +608,9 @@ export function KidWindow({
           transform: [{ scale }],
         }}
       >
-        <Hero look={look} parts={parts} still />
+        <Zoom value={scale}>
+          <Hero look={look} parts={parts} still />
+        </Zoom>
       </View>
     </View>
   );

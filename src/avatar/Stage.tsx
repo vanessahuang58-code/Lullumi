@@ -20,6 +20,7 @@ import {
   type Accessory,
 } from './options';
 import { Sparkles } from './Sparkles';
+import { Zoom } from './zoom';
 
 /** Where the companion sits on the stage (its feet), and how much bigger it shows on its own. */
 const friendSpot = { x: 98, y: 626 };
@@ -155,7 +156,9 @@ export function Stage({
         },
       ]}
     >
-      <Companion look={look} still={still} trick={trick} />
+      <Zoom value={view.scale * (friendOnly ? friendZoom : 1)}>
+        <Companion look={look} still={still} trick={trick} />
+      </Zoom>
     </View>
   );
 
@@ -202,7 +205,9 @@ export function Stage({
                       },
                   ]}
                 >
-                  <Hero look={look} still={still} />
+                  <Zoom value={view.scale * place.scale}>
+                    <Hero look={look} still={still} />
+                  </Zoom>
                 </Animated.View>
               </View>
             )}

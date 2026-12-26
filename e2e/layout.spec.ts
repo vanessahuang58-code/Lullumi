@@ -129,7 +129,7 @@ for (const path of pages) {
     if (needsLogin) expect(page.url(), 'sent to sign up instead').not.toContain('signup');
 
     // An image tinted by the browser holds its whole sheet once more in an iPhone's memory,
-    // which crashed "Try your own story". `TintedPart` tints on a canvas instead.
+    // which crashed "Try your own story". `SheetPart` tints on a canvas instead.
     await expect(page.locator('[style*="expo-image-tint"]')).toHaveCount(0);
 
     const width = page.viewportSize()!.width;

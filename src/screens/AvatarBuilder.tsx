@@ -64,6 +64,7 @@ import {
   petThingOption,
   wordOption,
 } from '@/avatar/swatches';
+import { Zoom } from '@/avatar/zoom';
 import { storybook } from '@/theme/palette';
 import { Loaded } from '@/ui/Loaded';
 import { saveFailedMessage, useSubmit } from '@/ui/useSubmit';
@@ -197,7 +198,9 @@ function GirlOrBoy({
               >
                 <View style={{ width: size.w * scale, height: size.h * scale }}>
                   <View style={{ transformOrigin: 'top left', transform: [{ scale }] }}>
-                    <Hero look={lookOf(kid)} still />
+                    <Zoom value={scale}>
+                      <Hero look={lookOf(kid)} still />
+                    </Zoom>
                   </View>
                 </View>
               </View>
