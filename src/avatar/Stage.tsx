@@ -95,12 +95,20 @@ export function Stage({
     const accessory = accessories[a];
     return accessory ? [accessory] : [];
   });
+  // Hair that stands higher than the first style needs room, as a tall hat does.
+  const { heads } = kidLayers[look.kid];
   const view = camera(
     look.kid,
     look.height,
     friendOnly ? 'body' : focus,
     room,
-    worn.some((a) => a.tall) && !friendOnly && focus !== 'shoes' ? 60 : 0,
+    friendOnly || focus === 'shoes'
+      ? 0
+      : worn.some((a) => a.tall)
+        ? 60
+        : focus === 'body'
+          ? Math.max(0, heads[0]![1] - heads[look.hairStyle]![1])
+          : 0,
   );
   const parts = friendOnly ? [] : partsInRoom(look.kid, look.height, view, room);
   /** A box in the scene, where it shows. */

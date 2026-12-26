@@ -111,6 +111,73 @@ const brow = [
   [0.86, -0.92],
 ];
 
+/** A rose seen from the front: petals folded round a dark heart. */
+const rose = (x, y, r) => `<g transform="translate(${x} ${y}) scale(${r})">
+  <path d="M-1 .1 C-1.1 -.6 -.5 -1.05 0 -.95 C.6 -1.1 1.12 -.5 1 .1 C1.08 .7 .5 1.05 0 .95 C-.55 1.08 -1.08 .7 -1 .1Z" fill="#E8638F" ${line(0.17)}/>
+  <path d="M-.95 .1 C-.6 .75 .3 .95 .9 .3 C.8 .8 .4 .98 0 .92 C-.5 1 -.95 .7 -.95 .1Z" fill="#A93564" opacity=".7"/>
+  <path d="M-.86 -.2 C-.7 -.8 -.2 -.9 .1 -.82 C-.3 -.7 -.6 -.4 -.62 0Z" fill="#FFC2D6"/>
+  <path d="M-.6 .05 C-.62 -.45 -.1 -.72 .3 -.52 C.72 -.3 .62 .36 .2 .5 C-.2 .62 -.56 .4 -.6 .05Z" fill="#F487AB" ${line(0.09)}/>
+  <path d="M-.26 .1 C-.3 -.26 .1 -.4 .28 -.18 C.42 .06 .16 .3 -.02 .22 M-.95 .2 C-.7 .5 -.4 .62 -.1 .58 M.98 .1 C.84 -.1 .74 -.3 .5 -.44" fill="none" ${line(0.08)}/></g>`;
+
+/** A bow with two loops and two tails, tied where `x`, `y` is. */
+const bow = (
+  x,
+  y,
+  s,
+  turn,
+  light,
+  dark,
+) => `<g transform="translate(${x} ${y}) rotate(${turn}) scale(${s})">
+  <path d="M-.05 .05 C-.3 .5 -.5 .8 -.62 1.15 L-.3 1.02 L-.16 1.24 C-.1 .8 0 .5 .06 .1Z M.05 .05 C.3 .4 .5 .7 .66 .95 L.36 .92 L.3 1.16 C.14 .8 .04 .5 -.04 .1Z" fill="${dark}" ${line(0.09)}/>
+  <path d="M0 0 C-.3 -.52 -.95 -.62 -1 -.12 C-1.02 .4 -.4 .36 0 0Z M0 0 C.3 -.56 .95 -.6 1 -.12 C1.02 .38 .4 .34 0 0Z" fill="${light}" ${line(0.09)}/>
+  <path d="M-.14 .02 C-.4 -.06 -.6 -.04 -.94 .06 C-.8 .34 -.4 .26 -.14 .02Z M.14 .02 C.4 -.06 .6 -.04 .94 .06 C.8 .3 .4 .24 .14 .02Z" fill="${dark}"/>
+  <ellipse rx=".17" ry=".2" fill="${light}" ${line(0.09)}/></g>`;
+
+/**
+ * A wide-brimmed hat pulled down over the head: the brim runs all the way
+ * round, dips over the forehead, and throws a shadow on the hair below it.
+ */
+const brimmed = (id, { brim, under, dome, lit, shade, ribbon, weave = '', extra = '' }) => {
+  const crown =
+    'M-1.42 -0.74 C-1.56 -1.5 -1.12 -2.12 -0.4 -2.16 C0.36 -2.2 0.92 -1.8 0.98 -1.2 C0.5 -0.94 -0.7 -0.72 -1.42 -0.74Z';
+  const edge =
+    'M-2.16 -0.36 C-2.12 -0.74 -1.5 -1.06 -0.7 -1.2 C0.3 -1.42 1.44 -1.62 1.74 -1.34 C1.96 -1.08 1.3 -0.74 0.5 -0.54 C-0.4 -0.3 -1.96 0.02 -2.16 -0.36Z';
+  return `
+    ${shadow('M-1.66 -0.12 C-1 -0.24 0 -0.42 0.6 -0.6 C0.9 -0.68 1.1 -0.76 1.24 -0.84', 0.5)}
+    <path d="${edge}" fill="${under}" ${line(0.036)} transform="translate(0 .05)"/>
+    <path d="${edge}" fill="${brim}" ${line(0.034)}/>
+    <clipPath id="${id}Brim"><path d="${edge}"/></clipPath>
+    <g clip-path="url(#${id}Brim)">
+      <path d="M-2.2 -0.5 C-1.8 -0.9 -1.2 -1.04 -0.7 -1.14 L-1.2 -0.62 L-1.9 -0.3Z" fill="${lit}" opacity=".55"/>
+      <path d="M-1.5 -0.66 C-0.7 -0.5 0.6 -0.78 1.06 -1.14 L1.3 -0.98 C0.6 -0.56 -0.8 -0.24 -1.6 -0.42Z" fill="${shade}" opacity=".45"/>
+      <path d="M1.2 -1.5 L1.9 -1.4 L1.7 -0.9 L1.1 -0.8Z" fill="${lit}" opacity=".35"/>
+      ${weave && `<g fill="none" stroke="${weave}" stroke-width=".016" opacity=".75"><path d="M-2.02 -0.34 C-1.6 -0.1 -0.3 -0.32 0.5 -0.62 C1.2 -0.86 1.7 -1.1 1.66 -1.3"/><path d="M-1.84 -0.42 C-1.4 -0.24 -0.3 -0.44 0.46 -0.72 C1.06 -0.92 1.5 -1.12 1.5 -1.34"/><path d="M-1.66 -0.54 C-1.3 -0.38 -0.3 -0.56 0.42 -0.82 C0.96 -1 1.34 -1.16 1.34 -1.36"/></g>`}
+    </g>
+    <path d="${crown}" fill="${dome}" ${line(0.034)}/>
+    <clipPath id="${id}Dome"><path d="${crown}"/></clipPath>
+    <g clip-path="url(#${id}Dome)">
+      <path d="M-1.4 -1.3 L-1 -1.84 L-0.36 -2.14 L-0.6 -1.66 L-1.06 -1.16Z" fill="${lit}" opacity=".6"/>
+      <path d="M-0.36 -2.14 L0.3 -2.06 L0.42 -1.86 L-0.12 -1.84Z" fill="${lit}" opacity=".4"/>
+      <path d="M0.62 -2 L1.1 -1.7 L1.1 -0.9 L0.3 -0.9 L0.72 -1.36Z" fill="${shade}" opacity=".5"/>
+      ${weave && `<g fill="none" stroke="${weave}" stroke-width=".016" opacity=".75">${[0, 0.17, 0.34, 0.51, 0.68].map((d) => `<path d="M-1.6 ${f(-1.1 - d)} C-0.9 ${f(-1.16 - d)} 0.2 ${f(-1.3 - d)} 1.1 ${f(-1.54 - d)}"/>`).join('')}</g>`}
+      <path d="M-1.5 -0.94 C-0.8 -0.92 0.4 -1.12 1.1 -1.44" fill="none" stroke="${ink}" stroke-width=".32"/>
+      <path d="M-1.5 -0.94 C-0.8 -0.92 0.4 -1.12 1.1 -1.44" fill="none" stroke="${ribbon[0]}" stroke-width=".26"/>
+      <path d="M-1.5 -0.86 C-0.8 -0.84 0.4 -1.04 1.1 -1.36" fill="none" stroke="${ribbon[1]}" stroke-width=".09" opacity=".8"/>
+    </g>
+    <path d="${crown}" fill="none" ${line(0.034)}/>
+    ${extra}`;
+};
+
+/** The lenses and frame of the round sunglasses, the far one narrower as the face turns. */
+const lens = (x, y, rx, ry, id) => `
+  <ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="url(#lensTint)" stroke="${ink}" stroke-width=".1"/>
+  <ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="none" stroke="url(#gold)" stroke-width=".05"/>
+  <clipPath id="${id}"><ellipse cx="${x}" cy="${y}" rx="${rx - 0.03}" ry="${ry - 0.03}"/></clipPath>
+  <path clip-path="url(#${id})" d="M${x - 0.34} ${y + 0.1} L${x + 0.06} ${y - 0.5} L${x + 0.2} ${y - 0.5} L${x - 0.2} ${y + 0.3}Z" fill="#fff" opacity=".3"/>`;
+
+/** Pieces that are spread out, by the part of them their button shows. */
+const closeUp = { blossoms: [-1.8, -1.24, 1, 0.92] };
+
 const pieces = {
   cap: `
     ${shadow('M-1.55 -0.34 C-1 -0.56 -0.2 -0.68 0.35 -0.76 C0.5 -0.78 0.6 -0.8 0.66 -0.82')}
@@ -280,6 +347,82 @@ const pieces = {
     <ellipse cx="-1.34" cy=".03" rx=".3" ry=".39" fill="url(#peach)" ${line(0.036)} transform="rotate(-6 -1.34 .03)"/>
     <path d="M-1.54 -.1 C-1.5 -.24 -1.4 -.3 -1.32 -.3" fill="none" stroke="#fff" stroke-width=".04" stroke-linecap="round" opacity=".7"/>
     ${star(-1.35, 0.05, 0.18, { sw: 0.022, turn: -6 })}`,
+  straw: brimmed('straw', {
+    brim: '#EDC67C',
+    under: '#A87436',
+    dome: '#E9BE70',
+    lit: '#FFE9B4',
+    shade: '#B67B3C',
+    ribbon: ['#3F8E9A', '#27606E'],
+    weave: '#A06C30',
+    extra: star(-0.06, -1.16, 0.2, { turn: -8, sw: 0.024 }),
+  }),
+  sun: brimmed('sun', {
+    brim: '#FBEBD0',
+    under: '#C9A083',
+    dome: '#F7E3C4',
+    lit: '#FFFDF2',
+    shade: '#D3A98C',
+    ribbon: ['#F5A3C0', '#C9668E'],
+    weave: '#D8B48E',
+    extra: bow(-1.02, -0.98, 0.4, -8, '#F8B4CC', '#D9789E'),
+  }),
+  midnight: brimmed('midnight', {
+    brim: '#34325C',
+    under: '#17142E',
+    dome: '#38365F',
+    lit: '#6C6AA6',
+    shade: '#15132C',
+    ribbon: ['#F2CE72', '#BE8B34'],
+    extra: bow(0.5, -1.24, 0.5, 10, '#F8DC8E', '#CE9A40'),
+  }),
+  topHat: `
+    ${shadow('M-1.4 -0.4 C-0.9 -0.5 0 -0.66 0.5 -0.76 C0.8 -0.84 1 -0.92 1.1 -0.98', 0.5)}
+    <path d="M-1.8 -0.56 C-1.82 -0.86 -1.2 -1.1 -0.5 -1.22 C0.3 -1.38 1.2 -1.5 1.4 -1.28 C1.56 -1.06 1 -0.86 0.4 -0.7 C-0.4 -0.5 -1.7 -0.26 -1.8 -0.56Z" fill="#4A477F" ${line(0.036)}/>
+    <path d="M-1.74 -0.5 C-1.5 -0.3 -0.4 -0.5 0.4 -0.7 C1 -0.86 1.5 -1.04 1.42 -1.22 C1.2 -1.02 0.5 -0.86 0 -0.76 C-0.6 -0.62 -1.4 -0.44 -1.74 -0.5Z" fill="#22204A" opacity=".6"/>
+    <path d="M-1.16 -0.94 C-1.2 -1.5 -1.3 -2.1 -1.4 -2.56 C-1 -2.86 0.2 -3.02 0.62 -2.86 C0.62 -2.3 0.66 -1.8 0.76 -1.3 C0.4 -1.1 -0.8 -0.86 -1.16 -0.94Z" fill="#3D3A70" ${line(0.036)}/>
+    <path d="M-1.4 -2.56 C-1 -2.86 0.2 -3.02 0.62 -2.86 C0.4 -2.66 -0.8 -2.44 -1.4 -2.56Z" fill="#5C599A" ${line(0.03)}/>
+    <path d="M-1.33 -2.44 L-0.92 -2.46 L-0.76 -1.42 L-1.13 -1.36Z" fill="#8683C8" opacity=".5"/>
+    <path d="M0.2 -2.66 L0.58 -2.78 L0.72 -1.44 L0.4 -1.34Z" fill="#17153A" opacity=".5"/>
+    <path d="M-1.18 -1.36 C-0.7 -1.3 0.3 -1.5 0.7 -1.72 L0.77 -1.3 C0.4 -1.1 -0.8 -0.86 -1.16 -0.94Z" fill="#8C6BD8" ${line(0.03)}/>
+    <path d="M-1.17 -1.06 C-0.8 -1 0.3 -1.2 0.75 -1.42 L0.77 -1.3 C0.4 -1.1 -0.8 -0.86 -1.16 -0.94Z" fill="#5A3FA0" opacity=".75"/>
+    ${star(-0.16, -1.2, 0.24, { turn: -8, sw: 0.026 })}`,
+  roseband: `
+    <mask id="tucked"><rect x="-3" y="-3" width="6" height="6" fill="#fff"/><path d="M-1.7 -0.2 L-1.7 -0.72 L-1.3 -0.72 L-1.16 -0.52 L-1.2 -0.64 L-1.06 -0.5 L-1.1 -0.2Z M1.1 -0.4 L0.6 -0.5 L0.52 -0.76 L0.6 -0.72 L0.54 -0.92 L0.66 -0.84 L0.62 -1.06 L1.1 -1.2Z" fill="#000"/></mask><g mask="url(#tucked)">
+    ${shadow('M-1.3 -0.56 Q-0.3 -1.42 0.7 -0.84', 0.34)}
+    ${strip(arc(brow), 'url(#inner)', 0.15, 0.034)}
+    ${Array.from({ length: 17 }, (_, i) => {
+      const [x, y] = along(brow, (i + 0.5) / 17);
+      const r = i % 3 === 0 ? 0.034 : 0.02;
+      const dy = [0.03, -0.035, 0][i % 3];
+      return `<path d="M${f(x)} ${f(y + dy - r * 1.6)} L${f(x + r * 0.5)} ${f(y + dy)} L${f(x)} ${f(y + dy + r * 1.6)} L${f(x - r * 0.5)} ${f(y + dy)}Z M${f(x - r * 1.6)} ${f(y + dy)} L${f(x)} ${f(y + dy - r * 0.5)} L${f(x + r * 1.6)} ${f(y + dy)} L${f(x)} ${f(y + dy + r * 0.5)}Z" fill="#FFF6E2"/>`;
+    }).join('')}
+    </g>
+    ${leaf(-1.12, -0.86, 150, 1.25)}${leaf(-0.72, -1.2, -62, 1.25)}${leaf(-0.7, -0.92, 30, 1.1)}
+    ${rose(-0.93, -1.06, 0.27)}`,
+  blossoms: `
+    <ellipse cx="-1.3" cy="-0.62" rx=".36" ry=".3" fill="#1A0E1C" opacity=".32" filter="url(#soft)"/>
+    ${leaf(-1.52, -0.62, 160, 1.2)}${leaf(-1.12, -0.92, -70, 1.1)}
+    ${flower(-1.12, -0.6, 0.2, ['#FFE3EC', '#F2A0BE'], 0.95, 0.7)}
+    ${flower(-1.36, -0.78, 0.34, ['#FFC1D6', '#EC7FA8'], 0.94, 0.2)}
+    ${leaf(0.86, -0.86, 60, 0.8)}
+    ${flower(0.76, -0.98, 0.21, ['#FFC1D6', '#EC7FA8'], 0.66, 0.4)}`,
+  shades: `
+    <linearGradient id="lensTint" x1="0" y1="0" x2=".5" y2="1"><stop offset="0" stop-color="#2B2552"/><stop offset=".6" stop-color="#5A4796"/><stop offset="1" stop-color="#A884D8"/></linearGradient>
+    <path d="M-0.9 -0.1 C-1.04 -0.12 -1.18 -0.06 -1.28 0.06" fill="none" stroke="${ink}" stroke-width=".1" stroke-linecap="round"/>
+    <path d="M-0.9 -0.1 C-1.04 -0.12 -1.18 -0.06 -1.28 0.06" fill="none" stroke="url(#gold)" stroke-width=".045" stroke-linecap="round"/>
+    <path d="M-0.12 -0.06 C-0.04 -0.2 0.1 -0.2 0.17 -0.08" fill="none" stroke="${ink}" stroke-width=".1"/>
+    <path d="M-0.12 -0.06 C-0.04 -0.2 0.1 -0.2 0.17 -0.08" fill="none" stroke="url(#gold)" stroke-width=".045"/>
+    ${lens(-0.51, -0.03, 0.4, 0.4, 'nearLens')}${lens(0.48, -0.03, 0.32, 0.385, 'farLens')}`,
+  scarf: `
+    <path d="M-0.66 1.16 C-0.82 1.42 -0.92 1.6 -0.96 1.78 L-0.46 1.86 C-0.36 1.6 -0.24 1.4 -0.16 1.2Z" fill="#C5486A" ${line(0.036)}/>
+    <path d="M-0.92 1.66 L-0.43 1.74 M-0.86 1.54 L-0.39 1.62" stroke="#FFE3B0" stroke-width=".05"/>
+    <path d="M-0.86 1.8 L-0.88 1.9 M-0.74 1.82 L-0.76 1.92 M-0.62 1.84 L-0.63 1.93 M-0.51 1.85 L-0.51 1.93" fill="none" ${line(0.04)}/>
+    <path d="M-1.04 0.98 C-1.1 0.62 -0.66 0.5 -0.26 0.5 C0.16 0.48 0.58 0.56 0.54 0.9 C0.52 1.22 0.14 1.38 -0.26 1.38 C-0.68 1.38 -1 1.28 -1.04 0.98Z" fill="#E0607F" ${line(0.036)}/>
+    <path d="M-0.78 0.72 C-0.6 0.58 0.1 0.54 0.3 0.68 C0.2 0.86 -0.6 0.92 -0.78 0.72Z" fill="#6E1F3C" ${line(0.03)}/>
+    <path d="M-1.02 1.06 C-0.6 1.24 0.1 1.2 0.53 0.94 C0.5 1.22 0.12 1.37 -0.26 1.37 C-0.66 1.37 -0.96 1.26 -1.02 1.06Z" fill="#A83558" opacity=".6"/>
+    <path d="M-0.98 0.8 C-0.96 0.7 -0.9 0.64 -0.84 0.62 C-0.86 0.82 -0.5 0.92 -0.16 0.92 L-0.3 1.06 C-0.6 1.06 -0.9 0.98 -0.98 0.8Z" fill="#FF9DB0" opacity=".7"/>
+    <path d="M-1.03 0.94 C-0.66 1.16 0.1 1.14 0.54 0.8 M-0.8 0.94 C-0.76 1 -0.78 1.02 -0.74 1.06 M-0.56 1 L-0.52 1.12 M-0.28 1.02 L-0.24 1.14 M0 0.99 L0.06 1.1 M0.26 0.9 L0.32 1.01 M-0.84 1.12 L-0.76 1.26 M-0.58 1.2 L-0.52 1.34 M-0.3 1.22 L-0.24 1.36 M-0.02 1.2 L0.06 1.33 M0.24 1.12 L0.32 1.22" fill="none" ${line(0.02)}/>`,
 };
 
 /** Draws a column of equal frames into a sheet: `pieces` top to bottom, each seen through `box`. */
@@ -299,7 +442,9 @@ function writeSheet(file, pieces, box, unit) {
   return {
     frame: [-box.left, -box.up, w, h],
     names,
-    inked: names.map((_, i) => inkedBox(image.pixels, px(w), px(h), i, box, unit)),
+    inked: names.map(
+      (name, i) => closeUp[name] ?? inkedBox(image.pixels, px(w), px(h), i, box, unit),
+    ),
   };
 }
 
@@ -401,7 +546,7 @@ const smiles = {
 };
 
 const sheets = {
-  worn: writeSheet('worn', pieces, { left: 2.25, right: 1.95, up: 3.05, down: 0.95 }, 144),
+  worn: writeSheet('worn', pieces, { left: 2.25, right: 1.95, up: 3.05, down: 1.95 }, 144),
   held: writeSheet('held', held, { left: 3, right: 3, up: 2, down: 6 }, 48),
   smiles: writeSheet('smiles', smiles, { left: 0.4, right: 0.4, up: 0.25, down: 0.35 }, 220),
 };

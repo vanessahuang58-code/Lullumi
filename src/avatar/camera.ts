@@ -13,8 +13,8 @@ type Box = readonly [x: number, y: number, w: number, h: number];
 const scene: Box = [0, 4, 430, 690];
 /** The part of each kid a close-up shows. */
 const closeUps: Readonly<Record<Kid, Readonly<Record<Exclude<Focus, 'body'>, Box>>>> = {
-  girl: { face: [8, -52, 330, 290], shoes: [92, 366, 260, 210] },
-  boy: { face: [6, -6, 330, 300], shoes: [40, 520, 330, 210] },
+  girl: { face: [-22, -72, 384, 316], shoes: [92, 366, 260, 210] },
+  boy: { face: [-24, -62, 392, 372], shoes: [40, 520, 330, 210] },
 };
 
 /** Where each part is on the kid, as [x, y, w, h], back to front: the last under a tap wins. */
@@ -22,14 +22,14 @@ const partBoxes: Readonly<
   Record<Kid, readonly (readonly [KidPart, number, number, number, number])[]>
 > = {
   girl: [
-    ['hair', 30, -40, 280, 260],
+    ['hair', 0, -60, 340, 280],
     ['outfit', 110, 196, 190, 190],
     ['shoes', 124, 390, 204, 176],
     ['skin', 140, 90, 160, 112],
     ['eyes', 150, 92, 145, 80],
   ],
   boy: [
-    ['hair', 10, 0, 310, 260],
+    ['hair', -10, -40, 336, 300],
     ['outfit', 54, 258, 260, 370],
     ['shoes', 60, 628, 296, 90],
     ['skin', 100, 140, 180, 116],

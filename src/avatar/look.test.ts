@@ -66,8 +66,8 @@ describe('AvatarLook.process', () => {
       AvatarLook.process({
         kid: 'boy',
         skin: 999,
-        hairStyle: 6,
-        outfit: 7,
+        hairStyle: 99,
+        outfit: 99,
         hairColor: -1,
         top: 1.5,
         accessories: [999, crown],

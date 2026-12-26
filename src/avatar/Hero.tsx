@@ -150,11 +150,14 @@ export function Hero({
         {head ? <HairBehind look={look} hat={worn.some((a) => a.hat)} /> : null}
         {clothes ? <Clothes look={look} bag={worn.some((a) => a.sheet === 'held')} /> : null}
         {placed.filter((p) => !p.front).map(renderPlaced)}
+        {fits.map((a) =>
+          a.under ? <OnHead key={a.name} kid={kid} name={String(a.frame)} /> : null,
+        )}
         {head ? <Head look={look} hat={worn.some((a) => a.hat)} still={still} /> : null}
         {placed.filter((p) => p.front).map(renderPlaced)}
-        {fits.map((a) => (
-          <OnHead key={a.name} kid={kid} name={String(a.frame)} />
-        ))}
+        {fits.map((a) =>
+          a.under ? null : <OnHead key={a.name} kid={kid} name={String(a.frame)} />,
+        )}
       </Animated.View>
     </View>
   );
@@ -165,7 +168,7 @@ function headSheet(look: LookValues, hat: boolean) {
   const sheets = kidSheets[look.kid];
   return {
     source: (hat ? sheets.hairUnderHat : sheets.hair)[look.hairStyle]!,
-    box: kidLayers[look.kid].head,
+    box: kidLayers[look.kid].heads[look.hairStyle]!,
     count: headFrame.count,
     hair: hairColors[look.hairColor]![1],
   };

@@ -16,8 +16,9 @@ type Box = readonly [x: number, y: number, w: number, h: number];
  * on the kid; the sheets themselves are in kid-sheets.ts.
  */
 export interface KidLayers {
-  readonly head: Box;
   readonly hair: readonly string[];
+  /** Where each hairstyle's sheet sits. */
+  readonly heads: readonly Box[];
   readonly outfit: Box;
   /** Each outfit's name and the colours it was painted in. */
   readonly outfits: readonly {
@@ -235,6 +236,8 @@ export interface Accessory {
   readonly frame: string | number;
   /** The frame behind the head. */
   readonly back?: string;
+  /** Whether it goes over the clothes and under the chin. */
+  readonly under?: true;
   /** Whether hair tucks under it. */
   readonly hat?: true;
   /** Whether it stands so high that the stage needs room above it. */
@@ -255,16 +258,24 @@ export const accessories = [
     frame: 'headphones',
     back: 'headphonesBack',
   },
+  { name: 'Straw hat', place: 'head', sheet: 'worn', frame: 'straw', hat: true },
+  { name: 'Sun hat', place: 'head', sheet: 'worn', frame: 'sun', hat: true },
+  { name: 'Midnight hat', place: 'head', sheet: 'worn', frame: 'midnight', hat: true },
+  { name: 'Top hat', place: 'head', sheet: 'worn', frame: 'topHat', hat: true, tall: true },
+  { name: 'Rose headband', place: 'head', sheet: 'worn', frame: 'roseband' },
+  { name: 'Pink flowers', place: 'head', sheet: 'worn', frame: 'blossoms' },
   { name: 'Star clip', place: 'head', sheet: 'painted', frame: 0 },
   { name: 'Bow', place: 'head', sheet: 'painted', frame: 1 },
   { name: 'Heart clip', place: 'head', sheet: 'drawn', frame: 2 },
   { name: 'Butterfly clip', place: 'head', sheet: 'drawn', frame: 3 },
   { name: 'Glasses', place: 'face', sheet: 'painted', frame: 2 },
   { name: 'Heart sunglasses', place: 'face', sheet: 'drawn', frame: 4 },
+  { name: 'Round sunglasses', place: 'face', sheet: 'worn', frame: 'shades' },
   { name: 'Star earrings', place: 'ears', sheet: 'drawn', frame: 0 },
   { name: 'Hoop earrings', place: 'ears', sheet: 'drawn', frame: 1 },
   { name: 'Star necklace', place: 'neck', sheet: 'drawn', frame: 5 },
   { name: 'Bow tie', place: 'neck', sheet: 'drawn', frame: 6 },
+  { name: 'Cozy scarf', place: 'neck', sheet: 'worn', frame: 'scarf', under: true },
   { name: 'Little purse', place: 'bag', sheet: 'held', frame: 'bag' },
 ] as const satisfies readonly Accessory[];
 export type AccessoryName = (typeof accessories)[number]['name'];
