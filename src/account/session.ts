@@ -56,6 +56,10 @@ const emailName = 'account.email';
  * tab closes.
  */
 export function remembersLogin(): boolean {
+  // A sign-in trip that hasn't finished (cancelled at Google, say) keeps the
+  // choice the parent made before leaving.
+  const trip = forNow.load(tripPlaceName);
+  if (trip) return trip !== 'tab';
   return loadSaved<boolean>(rememberName) ?? true;
 }
 
@@ -86,6 +90,7 @@ async function placingLogin<T>(on: boolean, make: () => Promise<T>): Promise<T> 
  * the browser's or phone's own password saver.
  */
 function remember(on: boolean, email: string): void {
+  forNow.forget(tripPlaceName);
   save(rememberName, on);
   if (on) save(emailName, email.trim());
   else forget(emailName);
@@ -99,21 +104,25 @@ function accounts(): SupabaseClient {
     auth: {
       // A remembered login stays on this device with the rest of Lullumi's
       // saves; any other lasts until the browser tab closes. A new login goes
-      // where this tab's parent chose; after that it stays where it is kept,
-      // so another tab's choice never moves it.
+      // where this tab's parent chose and replaces any older login on this
+      // device; after that it stays where it is kept, so another tab's choice
+      // never moves it. Removing a login clears both places, so logging out
+      // never brings back another parent's login.
       storage: {
         getItem: (key) => forNow.load(key) ?? loadSaved<string>(key) ?? null,
         setItem: (key, value) => {
           const forThisTab = newLoginPlace ? newLoginPlace === 'tab' : forNow.load(key) !== null;
-          if (forThisTab) forNow.save(key, value);
-          else {
+          if (forThisTab) {
+            forNow.save(key, value);
+            if (newLoginPlace) forget(key);
+          } else {
             save(key, value);
             forNow.forget(key);
           }
         },
         removeItem: (key) => {
-          if (forNow.load(key) !== null) forNow.forget(key);
-          else forget(key);
+          forNow.forget(key);
+          forget(key);
         },
       },
       persistSession: true,
@@ -347,10 +356,10 @@ function takePendingConsent(): string | undefined {
 export const finishGoogle = new Endpoint(
   async ({ code }: { readonly code: string }) => {
     const rememberMe = forNow.load(tripPlaceName) !== 'tab';
-    forNow.forget(tripPlaceName);
     const { data, error } = await placingLogin(rememberMe, () =>
       accounts().auth.exchangeCodeForSession(code),
     );
+    forNow.forget(tripPlaceName);
     const consentedAt = takePendingConsent();
     if (error || !data.user)
       throw new AccountProblem('That sign-in didn’t finish. Please try again.');

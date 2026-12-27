@@ -10,5 +10,6 @@ export const pages = [
   'signup',
   'login',
   'signed-in',
+  'privacy',
   '+not-found',
 ] as const;

@@ -114,8 +114,13 @@ export function Home() {
           </Stack>
         )}
 
-        <Inline justify="center">
+        <Inline justify="center" align="center" gap="2" wrap="wrap">
           <GrownUpsLink />
+          <Link href="/privacy" asChild>
+            <Button variant="ghost" tone="neutral" size="sm">
+              Privacy policy
+            </Button>
+          </Link>
         </Inline>
       </Stack>
     </Page>

@@ -293,6 +293,16 @@ describe('Google sign-in', () => {
     expect(rememberedEmail()).toBe('');
   });
 
+  it('shows the parent’s choice again after they cancel at Google', async () => {
+    mockAuth.signInWithOAuth.mockResolvedValue({ data: {}, error: null });
+    await startGoogle({ next: '/', here, rememberMe: false });
+    // Back from Google without a code: the form opens again.
+    expect(remembersLogin()).toBe(false);
+    mockAuth.signInWithPassword.mockResolvedValue({ data: { user, session: {} }, error: null });
+    await logIn({ email: 'parent@example.com', password: 'moonbeam' });
+    expect(remembersLogin()).toBe(true);
+  });
+
   it('says so when the code does not work', async () => {
     mockAuth.exchangeCodeForSession.mockResolvedValue({
       data: { user: null },
@@ -365,13 +375,29 @@ describe('remember me', () => {
     expect(storage().getItem(loginKey)).toBe('refreshed token');
   });
 
-  it('keeps a new unticked login for the tab even when another tab’s login is remembered', async () => {
-    // A stale login page: another tab logged in ticked since this page opened.
+  it('keeps a new unticked login for the tab and drops an older remembered one', async () => {
+    // A stale login page: another parent logged in ticked since this page opened.
     localStorage.setItem(`lullumi:${loginKey}`, 'their token');
     await logInWriting('my token', false);
-    expect(localStorage.getItem(`lullumi:${loginKey}`)).toBe('their token');
+    expect(localStorage.getItem(`lullumi:${loginKey}`)).toBeNull();
     expect(storage().getItem(loginKey)).toBe('my token');
     expect(savedFor(sessionStorage)).toBe(1);
+  });
+
+  it('never brings back another parent’s login after logging out', async () => {
+    await logInWriting('parent A', true);
+    await logInWriting('parent B', false);
+    storage().removeItem(loginKey);
+    expect(storage().getItem(loginKey)).toBeNull();
+  });
+
+  it('logs out everywhere it is kept', async () => {
+    localStorage.setItem(`lullumi:${loginKey}`, 'their token');
+    sessionStorage.setItem(`lullumi:${loginKey}`, 'my token');
+    expect(storage().getItem(loginKey)).toBe('my token');
+    storage().removeItem(loginKey);
+    expect(localStorage.getItem(`lullumi:${loginKey}`)).toBeNull();
+    expect(storage().getItem(loginKey)).toBeNull();
   });
 
   it('changes nothing when the login fails', async () => {
