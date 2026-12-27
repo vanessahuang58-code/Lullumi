@@ -105,6 +105,7 @@ import coverDanceOffAtTheDinoDisco from '@/assets/covers/dance-off-at-the-dino-d
 import coverDancingShoesThatClickedTooLoud from '@/assets/covers/dancing-shoes-that-clicked-too-loud.webp';
 import coverDashiellVelvetpawGoesABitPink from '@/assets/covers/dashiell-velvetpaw-goes-a-bit-pink.webp';
 import coverDashwoodFirstwhistleIsFirstToNap from '@/assets/covers/dashwood-firstwhistle-is-first-to-nap.webp';
+import coverDayTheDogsWoreFlowers from '@/assets/covers/day-the-dogs-wore-flowers.webp';
 import coverDayTheShoesWalkedAway from '@/assets/covers/day-the-shoes-walked-away.webp';
 import coverDayTheWholeCityPlayedMusic from '@/assets/covers/day-the-whole-city-played-music.webp';
 import coverDearAntsJolyonSkipwhistleGivesWinterTwoOutOfTen from '@/assets/covers/dear-ants-jolyon-skipwhistle-gives-winter-two-out-of-ten.webp';
@@ -133,6 +134,7 @@ import coverDoodleZabbingtonWantsASwap from '@/assets/covers/doodle-zabbington-w
 import coverDorabellaDustykneesAndTheVeryBigSigh from '@/assets/covers/dorabella-dustyknees-and-the-very-big-sigh.webp';
 import coverDorianSortingtonPutsEveryoneInTheRightPile from '@/assets/covers/dorian-sortington-puts-everyone-in-the-right-pile.webp';
 import coverDottieLumpwhistleWouldLikeToDance from '@/assets/covers/dottie-lumpwhistle-would-like-to-dance.webp';
+import coverDreamsBiggestBinky from '@/assets/covers/dreams-biggest-binky.webp';
 import coverDreidelThatSpunTooLong from '@/assets/covers/dreidel-that-spun-too-long.webp';
 import coverDucklingWhoWasAlwaysLast from '@/assets/covers/duckling-who-was-always-last.webp';
 import coverDunmoreHaybottomHasTheJealousHiccups from '@/assets/covers/dunmore-haybottom-has-the-jealous-hiccups.webp';
@@ -143,6 +145,7 @@ import coverEggThatNeededOneMoreColor from '@/assets/covers/egg-that-needed-one-
 import coverElephantWhoForgotToSaySorry from '@/assets/covers/elephant-who-forgot-to-say-sorry.webp';
 import coverElsieAndTheFallingStars from '@/assets/covers/elsie-and-the-falling-stars.webp';
 import coverEmpanadaWhoKeptASecret from '@/assets/covers/empanada-who-kept-a-secret.webp';
+import coverEsmeFlitterbankBlowsTheWhistle from '@/assets/covers/esme-flitterbank-blows-the-whistle.webp';
 import coverEsmeraldaPlumewrightGoesRoundAndRound from '@/assets/covers/esmeralda-plumewright-goes-round-and-round.webp';
 import coverEudoraChewsomeIsNotJealous from '@/assets/covers/eudora-chewsome-is-not-jealous.webp';
 import coverEverardTrimwhistleWouldLikeOneSmallStick from '@/assets/covers/everard-trimwhistle-would-like-one-small-stick.webp';
@@ -283,6 +286,7 @@ import coverHubbardBrayworthIsWonderfulSayIt from '@/assets/covers/hubbard-brayw
 import coverHugoFluffmaneHasACarefulList from '@/assets/covers/hugo-fluffmane-has-a-careful-list.webp';
 import coverHumbugWantsToFlyBeforeBedtime from '@/assets/covers/humbug-wants-to-fly-before-bedtime.webp';
 import coverHumphreyTidyfootLendsHisKennelTillTuesday from '@/assets/covers/humphrey-tidyfoot-lends-his-kennel-till-tuesday.webp';
+import coverHungryRumbleInTheWood from '@/assets/covers/hungry-rumble-in-the-wood.webp';
 import coverHushfordLoftswayCouldDoThat from '@/assets/covers/hushford-loftsway-could-do-that.webp';
 import coverHutWithARoofOfStars from '@/assets/covers/hut-with-a-roof-of-stars.webp';
 import coverHuxleySootbottomNeedsAHousemate from '@/assets/covers/huxley-sootbottom-needs-a-housemate.webp';
@@ -530,6 +534,7 @@ import coverPumpkinWhoWantedToBePicked from '@/assets/covers/pumpkin-who-wanted-
 import coverPumpkinWhoWantedToGlow from '@/assets/covers/pumpkin-who-wanted-to-glow.webp';
 import coverPuppyWhoCountedEverything from '@/assets/covers/puppy-who-counted-everything.webp';
 import coverPuzzlePieceWhoDidntFit from '@/assets/covers/puzzle-piece-who-didnt-fit.webp';
+import coverQueenOzzalineHasFifteenForksInHerHair from '@/assets/covers/queen-ozzaline-has-fifteen-forks-in-her-hair.webp';
 import coverQuentinTallyworthCountsEveryPenny from '@/assets/covers/quentin-tallyworth-counts-every-penny.webp';
 import coverQuietOxQuietOxWhatWillYouDo from '@/assets/covers/quiet-ox-quiet-ox-what-will-you-do.webp';
 import coverQuimbyScruffleAndThePillowPatrol from '@/assets/covers/quimby-scruffle-and-the-pillow-patrol.webp';
@@ -741,6 +746,7 @@ import coverZebStripesbyIsNotScaredOfSplashes from '@/assets/covers/zeb-stripesb
 import coverZebedeeWobblesockShoutsWolf from '@/assets/covers/zebedee-wobblesock-shouts-wolf.webp';
 import coverZebraWhoWantedSpots from '@/assets/covers/zebra-who-wanted-spots.webp';
 import coverZeldaLongsnootSniffsAnEmptyJar from '@/assets/covers/zelda-longsnoot-sniffs-an-empty-jar.webp';
+import coverZibbleZabbleZoo from '@/assets/covers/zibble-zabble-zoo.webp';
 import coverZiggySlatewingStaysCoolMostly from '@/assets/covers/ziggy-slatewing-stays-cool-mostly.webp';
 import coverZippityFleckSaysItIsOnlyASmidge from '@/assets/covers/zippity-fleck-says-it-is-only-a-smidge.webp';
 
@@ -853,6 +859,7 @@ export const coverArt: Readonly<Record<string, number>> = {
   'dancing-shoes-that-clicked-too-loud': coverDancingShoesThatClickedTooLoud,
   'dashiell-velvetpaw-goes-a-bit-pink': coverDashiellVelvetpawGoesABitPink,
   'dashwood-firstwhistle-is-first-to-nap': coverDashwoodFirstwhistleIsFirstToNap,
+  'day-the-dogs-wore-flowers': coverDayTheDogsWoreFlowers,
   'day-the-shoes-walked-away': coverDayTheShoesWalkedAway,
   'day-the-whole-city-played-music': coverDayTheWholeCityPlayedMusic,
   'dear-ants-jolyon-skipwhistle-gives-winter-two-out-of-ten':
@@ -883,6 +890,7 @@ export const coverArt: Readonly<Record<string, number>> = {
   'dorian-sortington-puts-everyone-in-the-right-pile':
     coverDorianSortingtonPutsEveryoneInTheRightPile,
   'dottie-lumpwhistle-would-like-to-dance': coverDottieLumpwhistleWouldLikeToDance,
+  'dreams-biggest-binky': coverDreamsBiggestBinky,
   'dreidel-that-spun-too-long': coverDreidelThatSpunTooLong,
   'duckling-who-was-always-last': coverDucklingWhoWasAlwaysLast,
   'dunmore-haybottom-has-the-jealous-hiccups': coverDunmoreHaybottomHasTheJealousHiccups,
@@ -893,6 +901,7 @@ export const coverArt: Readonly<Record<string, number>> = {
   'elephant-who-forgot-to-say-sorry': coverElephantWhoForgotToSaySorry,
   'elsie-and-the-falling-stars': coverElsieAndTheFallingStars,
   'empanada-who-kept-a-secret': coverEmpanadaWhoKeptASecret,
+  'esme-flitterbank-blows-the-whistle': coverEsmeFlitterbankBlowsTheWhistle,
   'esmeralda-plumewright-goes-round-and-round': coverEsmeraldaPlumewrightGoesRoundAndRound,
   'eudora-chewsome-is-not-jealous': coverEudoraChewsomeIsNotJealous,
   'everard-trimwhistle-would-like-one-small-stick': coverEverardTrimwhistleWouldLikeOneSmallStick,
@@ -1039,6 +1048,7 @@ export const coverArt: Readonly<Record<string, number>> = {
   'hugo-fluffmane-has-a-careful-list': coverHugoFluffmaneHasACarefulList,
   'humbug-wants-to-fly-before-bedtime': coverHumbugWantsToFlyBeforeBedtime,
   'humphrey-tidyfoot-lends-his-kennel-till-tuesday': coverHumphreyTidyfootLendsHisKennelTillTuesday,
+  'hungry-rumble-in-the-wood': coverHungryRumbleInTheWood,
   'hushford-loftsway-could-do-that': coverHushfordLoftswayCouldDoThat,
   'hut-with-a-roof-of-stars': coverHutWithARoofOfStars,
   'huxley-sootbottom-needs-a-housemate': coverHuxleySootbottomNeedsAHousemate,
@@ -1296,6 +1306,7 @@ export const coverArt: Readonly<Record<string, number>> = {
   'pumpkin-who-wanted-to-glow': coverPumpkinWhoWantedToGlow,
   'puppy-who-counted-everything': coverPuppyWhoCountedEverything,
   'puzzle-piece-who-didnt-fit': coverPuzzlePieceWhoDidntFit,
+  'queen-ozzaline-has-fifteen-forks-in-her-hair': coverQueenOzzalineHasFifteenForksInHerHair,
   'quentin-tallyworth-counts-every-penny': coverQuentinTallyworthCountsEveryPenny,
   'quiet-ox-quiet-ox-what-will-you-do': coverQuietOxQuietOxWhatWillYouDo,
   'quimby-scruffle-and-the-pillow-patrol': coverQuimbyScruffleAndThePillowPatrol,
@@ -1512,6 +1523,7 @@ export const coverArt: Readonly<Record<string, number>> = {
   'zebedee-wobblesock-shouts-wolf': coverZebedeeWobblesockShoutsWolf,
   'zebra-who-wanted-spots': coverZebraWhoWantedSpots,
   'zelda-longsnoot-sniffs-an-empty-jar': coverZeldaLongsnootSniffsAnEmptyJar,
+  'zibble-zabble-zoo': coverZibbleZabbleZoo,
   'ziggy-slatewing-stays-cool-mostly': coverZiggySlatewingStaysCoolMostly,
   'zippity-fleck-says-it-is-only-a-smidge': coverZippityFleckSaysItIsOnlyASmidge,
 };
