@@ -1,6 +1,7 @@
 import kidLayersJson from './kid-layers.json';
 import petLayersJson from './pet-layers.json';
 import petThings from './pet-things.json';
+import { prizeHair, recolors, witchHats, type PrizeTheme } from './prizeItems';
 
 /** The two kids a child can be. Each has its own hairstyles and outfits. */
 export type Kid = 'girl' | 'boy';
@@ -137,7 +138,10 @@ export const hairColors: readonly Named[] = [
   ['Pink', '#E39AB8'],
   ['Teal', '#4E9A9A'],
   ['Neon blue', '#222454'],
+  ...prizeHair.map(({ name, color }): Named => [name, color]),
 ];
+/** The hair colours every child has from the start: all before the prizes. */
+export const freeHairColors = hairColors.length - prizeHair.length;
 /** The dark hair colour with glowing strands of its own (`neon` in kid-sheets.ts), and how it shows as a swatch. */
 export const neonHair = { name: 'Neon blue', swatch: '#2F6BFF' } as const;
 export const eyeColors: readonly Named[] = [
@@ -358,10 +362,14 @@ export interface Accessory {
   readonly hat?: true;
   /** Whether it stands so high that the stage needs room above it. */
   readonly tall?: true;
+  /** A prize: the free accessory it is another colour of. The builder shows it once it is won. */
+  readonly of?: FreeAccessoryName;
+  /** The kind of book a prize comes from, if it has one. */
+  readonly theme?: PrizeTheme;
   /** Whether it hangs so low that the friend moves aside for it. */
   readonly low?: true;
 }
-export const accessories = [
+const freeAccessories = [
   { name: 'Fire hair', place: 'head', sheet: 'hair', frame: 'fire' },
   { name: 'Electric hair', place: 'head', sheet: 'hair', frame: 'electric' },
   {
@@ -464,15 +472,47 @@ export const accessories = [
     only: 'boy',
     low: true,
   },
-] as const satisfies readonly Accessory[];
-export type AccessoryName = (typeof accessories)[number]['name'];
+] as const satisfies readonly Omit<Accessory, 'of' | 'theme'>[];
+export type FreeAccessoryName = (typeof freeAccessories)[number]['name'];
+
+/** Parts behind the kid that change colour with the front; straw and ear cushions don't. */
+const dyedBacks: ReadonlySet<string> = new Set(['scarfBehind', 'midnightBehind', 'backpackBehind']);
+
+/** A free accessory in a prize's colour: the same piece, worn the same way, from another picture. */
+function recolored(
+  of: FreeAccessoryName,
+  { color, name, theme }: { color: string; name: string; theme?: PrizeTheme },
+  frame?: string,
+): Accessory {
+  const free: Accessory = freeAccessories.find((a) => a.name === of)!;
+  const back = free.back && (dyedBacks.has(free.back) ? `${free.back}:${color}` : free.back);
+  return {
+    ...free,
+    name,
+    of,
+    frame: `${frame ?? free.frame}:${color}`,
+    ...(back ? { back } : {}),
+    ...(theme ? { theme } : {}),
+  };
+}
+
+/** Every accessory: the free ones, then the prizes. */
+export const accessories: readonly Accessory[] = [
+  ...freeAccessories,
+  ...Object.entries(recolors).flatMap(([of, colors]) =>
+    colors.map((prize) => recolored(of as keyof typeof recolors, prize)),
+  ),
+  ...witchHats.map((prize) => ({
+    ...recolored('Midnight hat', prize, 'witch'),
+    tall: true as const,
+  })),
+];
 
 /** Magic that runs through the hair, whatever its style and colour. */
 export type HairMagic = 'fire' | 'electric';
 /** The accessories a kid can wear, as places in the whole list. */
 export function accessoriesFor(kid: Kid): readonly number[] {
-  const all: readonly Accessory[] = accessories;
-  return all.flatMap(({ only }, a) => (only && only !== kid ? [] : [a]));
+  return accessories.flatMap(({ only }, a) => (only && only !== kid ? [] : [a]));
 }
 
 export function hairMagic(worn: readonly number[]): HairMagic | undefined {

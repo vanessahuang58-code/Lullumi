@@ -4,9 +4,11 @@ import { useEffect, useRef, useState } from 'react';
 import { StyleSheet, View, type LayoutChangeEvent } from 'react-native';
 import Animated, { useAnimatedStyle, useSharedValue, withSpring } from 'react-native-reanimated';
 
+import { findFriend } from '@/crew/friends';
+import { stickerArt, stickerFriends, type StickerFriend } from '@/stickers/art';
+import { chooseFriend } from '@/stickers/stickers';
 import { brand, modeColors } from '@/theme/palette';
-
-import { clawPrizes, grabPrize, stickerParts, type Sticker } from './treasure';
+import { Image } from '@/ui/Image';
 
 /** Capsules in the machine: one per capsule color. */
 const capsuleCount = modeColors.capsules.length;
@@ -27,8 +29,7 @@ const settle = (duration: number) => ({ duration, dampingRatio: 1 });
 export interface ClawWords {
   readonly pickACapsule: string;
   readonly capsule: (number: number) => string;
-  readonly won: (sticker: string) => string;
-  readonly wonRare: (sticker: string) => string;
+  readonly won: (friend: string) => string;
 }
 
 type Phase =
@@ -39,12 +40,12 @@ type Phase =
 /**
  * The galaxy claw machine: a little game after every finished book. The child
  * taps a capsule, the claw slides over, drops, and lifts it out. Every grab
- * wins a sticker, now and then a rare one. No coins, no tries to run out of.
+ * wins: the friend inside is on the child's new sticker. No coins, no tries to run out of.
  */
 export function ClawMachine({ words }: { readonly words: ClawWords }) {
   const ctrl = useController();
   const reduced = useReducedMotion();
-  const [prizes] = useState(() => clawPrizes(capsuleCount));
+  const [prizes] = useState(() => someFriends(capsuleCount));
   const [phase, setPhase] = useState<Phase>({ at: 'ready' });
   const [width, setWidth] = useState(0);
   const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
@@ -63,7 +64,7 @@ export function ClawMachine({ words }: { readonly words: ClawWords }) {
     if (phase.at !== 'ready') return;
     const win = () => {
       setPhase({ at: 'won', slot });
-      void ctrl.fetch(grabPrize, { prize: prizes[slot]! });
+      void ctrl.fetch(chooseFriend, prizes[slot]!);
     };
     if (reduced) {
       win();
@@ -127,9 +128,18 @@ export function ClawMachine({ words }: { readonly words: ClawWords }) {
                     open && styles.open,
                   ]}
                 >
-                  <Text role="headingLg" accessible={false}>
-                    {open ? stickerParts(prize).what : '?'}
-                  </Text>
+                  {open ? (
+                    <Image
+                      source={stickerArt[prize][0]}
+                      style={styles.friend}
+                      contentFit="contain"
+                      accessible={false}
+                    />
+                  ) : (
+                    <Text role="headingLg" accessible={false}>
+                      ?
+                    </Text>
+                  )}
                 </Pressable>
               </Animated.View>
             );
@@ -140,9 +150,15 @@ export function ClawMachine({ words }: { readonly words: ClawWords }) {
   );
 }
 
-function wonText(prize: Sticker, words: ClawWords): string {
-  const { kind, what } = stickerParts(prize);
-  return kind === 'rare' ? words.wonRare(what) : words.won(what);
+const wonText = (friend: StickerFriend, words: ClawWords) =>
+  words.won(findFriend(friend)?.name ?? '');
+
+/** A different friend for each capsule. */
+function someFriends(count: number): readonly StickerFriend[] {
+  const left = [...stickerFriends];
+  return Array.from({ length: count }, () =>
+    left.splice(Math.floor(Math.random() * left.length), 1),
+  ).flat();
 }
 
 const styles = StyleSheet.create({
@@ -190,6 +206,7 @@ const styles = StyleSheet.create({
     borderColor: brand.moonlight,
     boxShadow: `0 0 10px 2px ${brand.starGlow}`,
   },
+  friend: { width: 60, height: 60 },
   dim: { opacity: 0.45 },
   open: { backgroundColor: brand.moonlight, borderColor: brand.honey },
 });

@@ -74,7 +74,7 @@ import wornUnicorn from '@/assets/starring/stickers/worn-unicorn.webp';
 import wornVelvet from '@/assets/starring/stickers/worn-velvet.webp';
 import wornWreath from '@/assets/starring/stickers/worn-wreath.webp';
 import type { LookValues } from '@/avatar/look';
-import { accessories, kidLayers, type AccessoryName } from '@/avatar/options';
+import { accessories, kidLayers, type FreeAccessoryName } from '@/avatar/options';
 
 /** Hairstyles in the sticker style, by the builder's names; a bald head has none. */
 const hair: Readonly<Record<string, number | null>> = {
@@ -150,8 +150,8 @@ const underHat: Readonly<Record<string, number>> = {
   'Curly mohawk': hairBuzz,
 };
 
-/** Things worn on the head, face and ears. The story's pajamas and busy hands leave out the rest. */
-const worn: Partial<Readonly<Record<AccessoryName, number>>> = {
+/** Things worn on the head, face and ears. A prize shows as the free one it recolours. The story's pajamas and busy hands leave out the rest. */
+const worn: Partial<Readonly<Record<FreeAccessoryName, number>>> = {
   'Star cap': wornCap,
   'Star beanie': wornBeanie,
   'Head scarf': wornHeadScarf,
@@ -191,9 +191,11 @@ const worn: Partial<Readonly<Record<AccessoryName, number>>> = {
 export function stickerParts(look: LookValues) {
   const on = look.accessories.flatMap((index) => accessories[index] ?? []);
   const style = kidLayers[look.kid].hair[look.hairStyle]!;
-  const hat = on.some((a) => 'hat' in a);
+  const hat = on.some((a) => a.hat);
   const drawn = (ears: boolean) =>
-    on.flatMap((a) => ((a.place === 'ears') === ears ? (worn[a.name] ?? []) : []));
+    on.flatMap((a) =>
+      (a.place === 'ears') === ears ? (worn[a.of ?? (a.name as FreeAccessoryName)] ?? []) : [],
+    );
   return {
     hair: (hat ? underHat[style] : undefined) ?? hair[style] ?? null,
     /** Under the hair at the sides of the face. */

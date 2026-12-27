@@ -35,6 +35,7 @@ describe('GrownUps', () => {
     forget('safety-notes');
     forget('story-limit');
     forget('language');
+    forget('reader-settings');
     jest.spyOn(Math, 'random').mockReturnValue(0);
   });
   afterEach(() => {
@@ -77,6 +78,16 @@ describe('GrownUps', () => {
     answer('36');
     const [nasa] = await screen.findAllByRole('link', { name: /NASA/ });
     expect(nasa!.getAttribute('href')).toMatch(/^https:\/\/.*nasa\.gov/);
+  });
+
+  it('changes the reading help, and books’ covers still don’t ask about it', async () => {
+    save('reader-settings', { name: 'Mia', sameHelp: 2 });
+    renderPage();
+    answer('36');
+    fireEvent.click(await screen.findByRole('radio', { name: 'Every page' }));
+    await waitFor(() =>
+      expect(loadSaved('reader-settings')).toMatchObject({ readAloud: 'every', sameHelp: 2 }),
+    );
   });
 
   it('shows the notes, with where to get help after a worry, and marks them seen', async () => {

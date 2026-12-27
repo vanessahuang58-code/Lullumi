@@ -30,6 +30,12 @@ const passText: Readonly<Record<PassLevel, string>> = {
   every: 'Every word',
 };
 
+const aboutListening =
+  'Lullumi listens only where this device can hear on its own, so your child’s voice never leaves it. Elsewhere, tap “We read it!” once your child has read. “Skip for now” is always there.';
+
+const aboutSettling =
+  'After two books with the same choices, Lullumi remembers them and this box goes away. Change them any time in Settings, the gear at the top.';
+
 /**
  * The grown-up's reading help: word help on a tap, dotted new words, and how
  * often a page waits for the child to read it aloud before the next one opens.
@@ -37,9 +43,12 @@ const passText: Readonly<Record<PassLevel, string>> = {
 export function ReadingHelpSettings({
   settings,
   onChange,
+  onCover = false,
 }: {
   readonly settings: ReaderSettingsValues;
   readonly onChange: (changes: Partial<ReaderSettingsValues>) => void;
+  /** On a book's cover, where the box goes away once the choices settle. */
+  readonly onCover?: boolean;
 }) {
   const readAloudOn = settings.readAloud !== 'off';
   return (
@@ -49,10 +58,8 @@ export function ReadingHelpSettings({
           <Heading level="2" size="sm" style={styles.shrink}>
             Reading help for grown-ups
           </Heading>
-          <InfoTip label="About listening">
-            Lullumi listens only where this device can hear on its own, so your child’s voice never
-            leaves it. Elsewhere, tap “We read it!” once your child has read. “Skip for now” is
-            always there.
+          <InfoTip label="About reading help">
+            {onCover ? `${aboutSettling} ${aboutListening}` : aboutListening}
           </InfoTip>
         </Inline>
         <SettingSwitch

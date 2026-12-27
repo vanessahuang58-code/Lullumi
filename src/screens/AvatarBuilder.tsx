@@ -22,9 +22,7 @@ import {
   type LookValues,
 } from '@/avatar/look';
 import {
-  type Accessory,
   accessories,
-  accessoriesFor,
   clothColors,
   companionLabel,
   companions,
@@ -69,6 +67,7 @@ import {
 } from '@/avatar/swatches';
 import { Zoom } from '@/avatar/zoom';
 import { MusicButton, MusicCorner } from '@/modes/MusicButton';
+import { getPrizes, ownAccessories, ownHairColors } from '@/prizes/prizes';
 import { storybook } from '@/theme/palette';
 import { Loaded } from '@/ui/Loaded';
 import { ReadToMe } from '@/ui/ReadToMe';
@@ -536,6 +535,7 @@ function KidChoices({
   const [cloth, setCloth] = useState<'top' | 'bottom'>('top');
   const kid = look.kid;
   const layers = kidLayers[kid];
+  const { won } = useSuspense(getPrizes);
   const pick =
     <K extends keyof LookValues>(part: KidPart, key: K) =>
     (value: LookValues[K]) => {
@@ -570,7 +570,8 @@ function KidChoices({
     />
   );
   switch (tab) {
-    case 'Hair':
+    case 'Hair': {
+      const colors = ownHairColors(won);
       return (
         <>
           <Choices
@@ -586,15 +587,17 @@ function KidChoices({
           <Choices
             strip={strip}
             title="Hair Color"
-            options={hairColors.map(([name, color]) =>
-              colorOption(name, name === neonHair.name ? neonHair.swatch : color),
-            )}
-            picked={look.hairColor}
-            onPick={pick('hair', 'hairColor')}
+            options={colors.map((i) => {
+              const [name, color] = hairColors[i]!;
+              return colorOption(name, name === neonHair.name ? neonHair.swatch : color);
+            })}
+            picked={colors.indexOf(look.hairColor)}
+            onPick={(i) => pick('hair', 'hairColor')(colors[i]!)}
             size={dot}
           />
         </>
       );
+    }
     case 'Skin':
       return (
         <>
@@ -767,15 +770,14 @@ function KidChoices({
       );
     }
     case 'Magic': {
-      const all: readonly Accessory[] = accessories;
-      const own = accessoriesFor(kid);
+      const own = ownAccessories(kid, won);
       return (
         <Choices
           strip={false}
           title="Add a Little Magic"
           options={[noneOption('None')].concat(
             own.map((a) => {
-              const accessory = all[a]!;
+              const accessory = accessories[a]!;
               const { name, place, sheet, back, vapor } = accessory;
               const wearing = { ...look, accessories: [a] };
               // A glow shows best around the kid's own head.
@@ -791,7 +793,7 @@ function KidChoices({
           isOn={(i) => (i ? look.accessories.includes(own[i - 1]!) : !look.accessories.length)}
           says={
             look.accessories.length
-              ? look.accessories.map((a) => all[a]!.name).join(', ')
+              ? look.accessories.map((a) => accessories[a]!.name).join(', ')
               : 'Tap to wear or take off'
           }
           onPick={(i) => {
@@ -800,7 +802,7 @@ function KidChoices({
               return;
             }
             const a = own[i - 1]!;
-            const { place } = all[a]!;
+            const { place } = accessories[a]!;
             onChange(place === 'neck' || place === 'bag' ? 'outfit' : 'hair', {
               ...look,
               accessories: toggleAccessory(look.accessories, a),

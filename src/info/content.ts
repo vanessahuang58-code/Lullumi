@@ -38,7 +38,7 @@ export const questions = [
   {
     question: 'How do you keep my child safe?',
     answer:
-      'Words that aren’t for stories are kept out of new ones. If a child types something worrying, Lullumi gently asks them to talk to a grown-up and leaves you a note under For grown-ups.',
+      'Words that aren’t for stories are kept out of new ones. If a child types something worrying, Lullumi gently asks them to talk to a grown-up and leaves you a note in Settings.',
   },
   {
     question: 'Where is our information kept?',

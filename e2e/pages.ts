@@ -13,6 +13,8 @@ export const pages = [
   'read',
   'read?book=night-the-stars-fell-down',
   'words',
+  'stickers',
+  'goals',
   'read?book=night-bakery',
   'read?book=sock-monster-who-wanted-a-pair',
   'make',

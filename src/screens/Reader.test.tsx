@@ -149,7 +149,8 @@ describe('Reader', () => {
   beforeEach(() => {
     localStorage.clear();
     // This visit's saves outlive the browser's storage, so start each test afresh.
-    for (const name of ['reader-settings', 'treasure', 'tonight']) save(name, {});
+    for (const name of ['reader-settings', 'stickers', 'goals', 'prizes', 'tonight'])
+      save(name, {});
     setMode({ choice: 'day' });
     jest.mocked(Speech.speak).mockClear();
     jest.mocked(Speech.stop).mockClear();
@@ -456,6 +457,30 @@ describe('Reader', () => {
     expect(await screen.findByText(words(/^Bump! The shelf wobbles/))).toBeTruthy();
   });
 
+  it('stops asking about reading help after two books with the same choices, and keeps them', async () => {
+    const box = () => screen.queryByRole('switch', { name: /Dotted line/ });
+    /** Opens a book whose cover asks, with what `pick` changes first. */
+    async function openOne(pick?: () => void) {
+      renderReader('collected-clouds');
+      await screen.findByRole('button', { name: /Open the book/ });
+      expect(box()).toBeTruthy();
+      pick?.();
+      fireEvent.click(screen.getByRole('button', { name: /Open the book/ }));
+      await screen.findByRole('button', { name: 'Close the book' });
+      cleanup();
+    }
+    save('reader-settings', { name: 'Mia' });
+    await openOne();
+    // Different choices start the count again.
+    await openOne(() => fireEvent.click(screen.getByRole('radio', { name: 'Every page' })));
+    await openOne();
+
+    renderReader('collected-clouds');
+    await screen.findByRole('button', { name: /Open the book/ });
+    expect(box()).toBeNull();
+    expect(loadSaved('reader-settings')).toMatchObject({ readAloud: 'every' });
+  });
+
   it('reads every page aloud at night, and asks no questions in Just listen', async () => {
     jest.useFakeTimers();
     setMode({ choice: 'night', nightInteraction: 'listen', lightsOff: false });
@@ -554,6 +579,9 @@ describe('Reader', () => {
     // The book counts as tonight's story, and the lights can come back on.
     fireEvent.click(screen.getByRole('button', { name: /Lights on/ }));
     expect(await screen.findByText('Goodnight, Arya.')).toBeTruthy();
+    // Nothing opens at bedtime: what was won waits for the day.
+    expect(screen.getByText(/in the morning/)).toBeTruthy();
+    expect(screen.queryByRole('button', { name: /sticker page/ })).toBeNull();
   });
 
   it('ends the book in the dark if the voice is cut off there', async () => {
@@ -569,25 +597,32 @@ describe('Reader', () => {
     expect(lastSaid()).toBe(page);
   });
 
-  it('gives a sticker and a claw machine game for a story finished by day', async () => {
-    renderReader('collected-clouds');
+  /** Reads the short book through by day, `each` page first. */
+  async function readThrough(each: () => Promise<void> | void = () => {}) {
     await openAs('Arya');
-    next();
-    next();
+    const page = async () => {
+      await each();
+      next();
+    };
+    await page();
+    await page();
     fireEvent.click(screen.getByRole('radio', { name: /An umbrella/ }));
-    for (let i = 0; i < 4; i++) next();
+    for (let i = 0; i < 4; i++) await page();
     fireEvent.click(screen.getAllByRole('radio')[0]!);
-    next();
-    next();
+    await page();
+    await page();
     expect(await screen.findByText('Adventure complete, Arya!')).toBeTruthy();
-    expect(screen.getByText('⭐ New sticker!')).toBeTruthy();
-    fireEvent.click(screen.getByRole('button', { name: 'Capsule 3' }));
-    // The claw slides over, drops and lifts the capsule out before it opens.
-    expect(
-      await screen.findByText(/^(You got a sticker|Wow, a rare sticker)/, undefined, {
-        timeout: 5000,
-      }),
-    ).toBeTruthy();
+  }
+
+  it('gives a sticker for a story finished by day, and opens the sticker page after it', async () => {
+    renderReader('collected-clouds');
+    await readThrough();
+    expect(await screen.findByText('You finished a book, so you get a sticker!')).toBeTruthy();
+    // A child's first book also gives a present.
+    expect(await screen.findByText('You reached a goal!')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: /Go to my sticker page/ }));
+    expect(await screen.findByText('My stickers')).toBeTruthy();
+    expect(await screen.findByText(/Drag it anywhere you like/)).toBeTruthy();
   }, 15_000);
 
   it('saves a tapped word to the word stars, where it shows with a star', async () => {

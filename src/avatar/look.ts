@@ -11,6 +11,7 @@ import {
   companions,
   eyeColors,
   freckles,
+  freeHairColors,
   hairColors,
   heights,
   kidLayers,
@@ -270,7 +271,7 @@ export function surprise(
     return {
       ...look,
       hairStyle: other(layers.hair.length, look.hairStyle),
-      hairColor: other(hairColors.length, look.hairColor),
+      hairColor: other(freeHairColors, look.hairColor),
       eye: other(eyeColors.length, look.eye),
     };
   // Mostly plain cloth, so a pattern is a treat.

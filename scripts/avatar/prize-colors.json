@@ -1,0 +1,252 @@
+{
+  "cap": {
+    "of": "Star cap",
+    "hues": [200, 300],
+    "colors": {
+      "Red": "#D8474A",
+      "Green": "#4C9A5C",
+      "Purple": "#8A62D6",
+      "Pink": "#F08DB8"
+    }
+  },
+  "beanie": {
+    "of": "Star beanie",
+    "hues": [250, 340],
+    "colors": {
+      "Red": "#D8474A",
+      "Sky blue": "#7FC0EA",
+      "Mint": "#8FD8B8",
+      "Black": "#3A3644",
+      "Pumpkin": "#EE8A35"
+    }
+  },
+  "headphones": {
+    "of": "Headphones",
+    "hues": [250, 340],
+    "colors": {
+      "Teal": "#35ABA3",
+      "Red": "#D8474A",
+      "Black": "#3A3644"
+    }
+  },
+  "bow": {
+    "of": "Bow",
+    "hues": "all",
+    "colors": {
+      "Blue": "#6FA6EE",
+      "Purple": "#A98AE8",
+      "Red": "#D8474A",
+      "Mint": "#8FD8B8",
+      "Black": "#3A3644"
+    }
+  },
+  "butterfly": {
+    "of": "Butterfly clip",
+    "hues": "all",
+    "colors": {
+      "Golden": "#F2A93B",
+      "Pink": "#F59DC4"
+    }
+  },
+  "heart": {
+    "of": "Heart clip",
+    "hues": [340, 40],
+    "colors": {
+      "Pink": "#F58FBE",
+      "Purple": "#9A6CE0",
+      "Blue": "#4F8DEB"
+    }
+  },
+  "hibiscus": {
+    "of": "Hibiscus",
+    "hues": [320, 50],
+    "colors": {
+      "Blue": "#6FA6EE",
+      "Purple": "#A98AE8",
+      "Yellow": "#F7CE55"
+    }
+  },
+  "crown": {
+    "of": "Princess crown",
+    "hues": [320, 60],
+    "colors": {
+      "Blue": "#7DB4F0",
+      "Mint": "#8FD8B8",
+      "Purple": "#B79AF0"
+    }
+  },
+  "royal": {
+    "of": "Royal crown",
+    "hues": [2, 95],
+    "colors": {
+      "Silver": "#C9CEDA",
+      "Rose gold": "#EBA596"
+    }
+  },
+  "tiara": {
+    "of": "Sparkly tiara",
+    "hues": "all",
+    "colors": {
+      "Gold": "#F0C050",
+      "Ice blue": "#9FD6F5"
+    }
+  },
+  "topHat": {
+    "of": "Top hat",
+    "hues": [195, 266],
+    "inkOnly": true,
+    "colors": {
+      "Red": "#B93A48",
+      "Green": "#3F8A55"
+    }
+  },
+  "scarf": {
+    "of": "Head scarf",
+    "hues": [250, 345],
+    "with": "scarfBehind",
+    "colors": {
+      "Pirate red": "#C93B40",
+      "Blue": "#4F7FD0",
+      "Black": "#3A3644"
+    }
+  },
+  "velvet": {
+    "of": "Black velvet bow",
+    "hues": "all",
+    "colors": {
+      "Red": "#C53545",
+      "Blue": "#3F5BC4",
+      "Purple": "#7B55C9"
+    }
+  },
+  "knot": {
+    "of": "White headband",
+    "hues": "all",
+    "colors": {
+      "Pink": "#F5A3C4",
+      "Blue": "#7DB4F0",
+      "Lavender": "#B9A6EC"
+    }
+  },
+  "bunny": {
+    "of": "Bunny ears",
+    "hues": "all",
+    "keepPink": true,
+    "colors": {
+      "Grey": "#A5A2AC",
+      "Chocolate": "#8A5A3E"
+    }
+  },
+  "kitty": {
+    "of": "Kitty ears",
+    "hues": "all",
+    "keepPink": true,
+    "colors": {
+      "Black": "#37323F",
+      "White": "#F1ECE8",
+      "Ginger": "#DE8A45"
+    }
+  },
+  "bearEars": {
+    "of": "Bear ears",
+    "hues": "all",
+    "colors": {
+      "Panda": "#3A3644",
+      "Polar": "#EEF0F4"
+    }
+  },
+  "foxEars": {
+    "of": "Fox ears",
+    "hues": "all",
+    "colors": {
+      "Snow": "#E9EFF7",
+      "Midnight": "#4A4A86"
+    }
+  },
+  "bowtie": {
+    "of": "Bow tie",
+    "hues": [200, 300],
+    "colors": {
+      "Red": "#C93B40",
+      "Green": "#3F8A55",
+      "Purple": "#7B55C9"
+    }
+  },
+  "goldChain": {
+    "of": "Gold chain",
+    "hues": "all",
+    "colors": {
+      "Silver": "#C9CEDA",
+      "Rose gold": "#EBA596"
+    }
+  },
+  "starNecklace": {
+    "of": "Star necklace",
+    "hues": "all",
+    "colors": {
+      "Silver": "#C9CEDA",
+      "Blue": "#6FA6EE"
+    }
+  },
+  "star": {
+    "of": "Star clip",
+    "hues": "all",
+    "colors": {
+      "Silver": "#C9CEDA",
+      "Blue": "#6FA6EE",
+      "Pink": "#F58FBE"
+    }
+  },
+  "straw": {
+    "of": "Straw hat",
+    "hues": [140, 215],
+    "colors": {
+      "Red": "#C93B40",
+      "Navy": "#34457F"
+    }
+  },
+  "handbag": {
+    "of": "Black handbag",
+    "hues": "dark",
+    "colors": {
+      "Red": "#C53545",
+      "Blue": "#4F7FD0",
+      "Pink": "#EE8FB6"
+    }
+  },
+  "purse": {
+    "of": "Little purse",
+    "hues": [250, 340],
+    "colors": {
+      "Pink": "#F58FBE",
+      "Mint": "#8FD8B8",
+      "Blue": "#6FA6EE"
+    }
+  },
+  "backpack": {
+    "of": "Backpack",
+    "hues": "all",
+    "with": "backpackBehind",
+    "colors": {
+      "Red": "#C53545",
+      "Green": "#4C9A5C"
+    }
+  },
+  "midnight": {
+    "of": "Midnight hat",
+    "hues": [195, 300],
+    "with": "midnightBehind",
+    "colors": {
+      "Purple": "#7B55C9",
+      "Red": "#B93A48"
+    }
+  },
+  "witch": {
+    "hues": [195, 300],
+    "with": "midnightBehind",
+    "colors": {
+      "Black": "#3B3350",
+      "Purple": "#7B55C9"
+    }
+  }
+}

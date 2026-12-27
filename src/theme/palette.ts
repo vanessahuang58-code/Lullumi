@@ -96,6 +96,23 @@ export const lavender = {
   edge: '#d5caf5',
 } as const;
 
+/** Stickers, stars and goals: gold for what is won, violet for what is picked. */
+export const reward = {
+  star: '#ffc23d',
+  wonPaper: '#fff3cf',
+  wonGlow: 'rgba(255, 224, 143, 0.8)',
+  picked: '#574bb8',
+  /** An empty place, waiting for a sticker or a step. */
+  slot: '#b9a5cf',
+  track: '#e3e2f6',
+  /** The edge round a white title on a painting. */
+  titleEdge: '#3b3a8d',
+  /** Behind the cheer for a star. */
+  cheer: 'rgba(42, 32, 104, 0.92)',
+  /** What shows before the softened painting loads. */
+  haze: '#b9a5d8',
+} as const;
+
 /** Day and Night mode's own colors: the claw machine, stickers, lights-off and the warm filter. */
 export const modeColors = {
   /** The claw machine's capsules, one per slot. */
@@ -104,8 +121,6 @@ export const modeColors = {
   clawRail: '#3b3480',
   /** The claw's string. */
   clawString: '#c9c0ea',
-  /** An empty place in the sticker book. */
-  stickerSlot: '#c9b48f',
   /** Lights-off listening: the darkest sky. */
   lightsOff: '#04051a',
   /** The sleepy moon in the dark. */
