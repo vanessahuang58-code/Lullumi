@@ -4,15 +4,18 @@ import { Image } from 'expo-image';
 import { useEffect, useRef, useState } from 'react';
 import { Platform, Pressable, StyleSheet, View } from 'react-native';
 
+import appleLogo from '@/assets/account/apple-logo.svg';
 import googleG from '@/assets/account/google-g.svg';
 import { ParentOk } from '@/family/PromiseList';
 
 import {
   AccountProblem,
+  appleReady,
   googleReady,
   logIn,
   passwordMinLength,
   signUp,
+  type SignInCompany,
   somethingWentWrong,
   startGoogle,
 } from './session';
@@ -21,8 +24,11 @@ export type AccountMode = 'signup' | 'login';
 
 const emailShape = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-/** "Continue with Google" shows on the website once it is switched on. */
-const withGoogle = googleReady && Platform.OS === 'web';
+/** "Continue with Google" and "Continue with Apple" show on the website once switched on. */
+const onWeb = Platform.OS === 'web';
+const withGoogle = googleReady && onWeb;
+const withApple = appleReady && onWeb;
+const withCompany = withGoogle || withApple;
 
 const tickFirst = 'Please tick the box to say you’re the parent or guardian and agree.';
 
@@ -85,7 +91,7 @@ export function AccountForm({
           : '';
 
   const [googleProblem, setGoogleProblem] = useState('');
-  async function google() {
+  async function google(company: SignInCompany) {
     if (running.current) return;
     if (signingUp && !consented && !ticked) {
       setGoogleProblem(tickFirst);
@@ -97,6 +103,7 @@ export function AccountForm({
     try {
       // The browser leaves for Google, so the button stays busy.
       await startGoogle({
+        company,
         next,
         consentedAt: signingUp ? consentedAt || new Date().toISOString() : undefined,
       });
@@ -142,22 +149,49 @@ export function AccountForm({
 
   return (
     <Stack gap="4">
-      {withGoogle ? (
+      {withCompany ? (
         <>
           {parentOk}
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel="Continue with Google"
-            accessibilityState={{ disabled: busy }}
-            disabled={busy}
-            onPress={google}
-            style={({ pressed }) => [styles.google, pressed && styles.pressed, busy && styles.busy]}
-          >
-            <Image source={googleG} style={styles.g} accessible={false} />
-            <Text role="body" style={styles.googleText}>
-              Continue with Google
-            </Text>
-          </Pressable>
+          {withApple ? (
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel="Continue with Apple"
+              accessibilityState={{ disabled: busy }}
+              disabled={busy}
+              onPress={() => google('apple')}
+              style={({ pressed }) => [
+                styles.company,
+                styles.apple,
+                pressed && styles.applePressed,
+                busy && styles.busy,
+              ]}
+            >
+              <Image source={appleLogo} style={styles.logo} accessible={false} />
+              <Text role="body" style={styles.appleText}>
+                Continue with Apple
+              </Text>
+            </Pressable>
+          ) : null}
+          {withGoogle ? (
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel="Continue with Google"
+              accessibilityState={{ disabled: busy }}
+              disabled={busy}
+              onPress={() => google('google')}
+              style={({ pressed }) => [
+                styles.company,
+                styles.google,
+                pressed && styles.pressed,
+                busy && styles.busy,
+              ]}
+            >
+              <Image source={googleG} style={styles.logo} accessible={false} />
+              <Text role="body" style={styles.googleText}>
+                Continue with Google
+              </Text>
+            </Pressable>
+          ) : null}
           {googleProblem ? (
             <Text role="body" testID="google-problem" aria-live="polite">
               ⚠️ {googleProblem}
@@ -212,7 +246,7 @@ export function AccountForm({
           autoComplete={signingUp ? 'new-password' : 'current-password'}
         />
       </Stack>
-      {withGoogle ? null : parentOk}
+      {withCompany ? null : parentOk}
       {problem ? (
         <Text role="body" testID="account-problem" aria-live="polite">
           ⚠️ {problem}
@@ -228,7 +262,7 @@ export function AccountForm({
 }
 
 const styles = StyleSheet.create({
-  google: {
+  company: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
@@ -237,12 +271,14 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
     borderRadius: 16,
     borderWidth: 1,
-    borderColor: '#7477',
-    backgroundColor: '#fff',
   },
+  google: { borderColor: '#7477', backgroundColor: '#fff' },
+  apple: { borderColor: '#000', backgroundColor: '#000' },
+  applePressed: { backgroundColor: '#333' },
+  appleText: { color: '#fff', fontWeight: '600' },
   pressed: { backgroundColor: '#f2f2f2' },
   busy: { opacity: 0.6 },
-  g: { width: 20, height: 20 },
+  logo: { width: 20, height: 20 },
   googleText: { color: '#1f1f1f', fontWeight: '600' },
   rule: { flex: 1, height: StyleSheet.hairlineWidth, backgroundColor: '#8885' },
 });

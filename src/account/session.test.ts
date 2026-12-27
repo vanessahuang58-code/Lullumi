@@ -32,6 +32,7 @@ jest.mock('./config', () => ({
   supabaseUrl: 'https://example.supabase.co',
   supabasePublishableKey: 'sb_publishable_test',
   googleSignInOn: true,
+  appleSignInOn: true,
 }));
 jest.mock('@supabase/supabase-js', () => ({
   createClient: () => ({ auth: mockAuth, rpc: mockRpc }),
@@ -191,6 +192,15 @@ describe('Google sign-in', () => {
         redirectTo: 'https://preview.lullumi.app/pr-80/signed-in?next=%2Fmake',
         queryParams: { prompt: 'select_account' },
       },
+    });
+  });
+
+  it('goes to Apple the same way, without Google’s account picker', async () => {
+    mockAuth.signInWithOAuth.mockResolvedValue({ data: {}, error: null });
+    await startGoogle({ company: 'apple', next: '/make', here });
+    expect(mockAuth.signInWithOAuth).toHaveBeenCalledWith({
+      provider: 'apple',
+      options: { redirectTo: 'https://preview.lullumi.app/pr-80/signed-in?next=%2Fmake' },
     });
   });
 

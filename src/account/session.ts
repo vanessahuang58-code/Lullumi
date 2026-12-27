@@ -4,13 +4,21 @@ import { createClient, type SupabaseClient, type User } from '@supabase/supabase
 import { promiseVersion } from '@/family/promise';
 import { forget, loadSaved, save } from '@/storage/device';
 
-import { googleSignInOn, supabasePublishableKey, supabaseUrl } from './config';
+import { appleSignInOn, googleSignInOn, supabasePublishableKey, supabaseUrl } from './config';
 
 /** True once Lullumi's account service is set up, so sign-up and login work. */
 export const accountsReady = supabaseUrl !== '' && supabasePublishableKey !== '';
 
 /** True once "Continue with Google" is switched on in the account service (website only). */
 export const googleReady = accountsReady && googleSignInOn;
+
+/** True once "Continue with Apple" is switched on in the account service (website only). */
+export const appleReady = accountsReady && appleSignInOn;
+
+/** The companies a parent can sign in with instead of a password. */
+export type SignInCompany = 'google' | 'apple';
+
+const companyNames: Readonly<Record<SignInCompany, string>> = { google: 'Google', apple: 'Apple' };
 
 /** The shortest password we accept. */
 export const passwordMinLength = 8;
@@ -207,6 +215,8 @@ export function dropPendingConsent(): void {
 }
 
 export interface GoogleValues {
+  /** Who the parent signs in with; Google unless said. */
+  readonly company?: SignInCompany;
   /** The page to go on to once signed in. */
   readonly next: string;
   /** When the parent ticked their OK on the sign-up page, kept until they're back. */
@@ -216,15 +226,17 @@ export interface GoogleValues {
 }
 
 /**
- * Sends the parent to Google to sign in or sign up, then back to
+ * Sends the parent to Google (or Apple) to sign in or sign up, then back to
  * `backFromGooglePage`, which goes on to `next`.
  */
 export async function startGoogle({
+  company = 'google',
   next,
   consentedAt,
   here = globalThis.location.href,
 }: GoogleValues): Promise<void> {
-  if (!googleReady) throw new AccountProblem('Google sign-in isn’t open yet.');
+  if (!(company === 'apple' ? appleReady : googleReady))
+    throw new AccountProblem(`${companyNames[company]} sign-in isn’t open yet.`);
   // Only this trip to Google carries an OK: one from an earlier trip never does.
   if (consentedAt) save(pendingConsentName, consentedAt);
   else forget(pendingConsentName);
@@ -232,8 +244,12 @@ export async function startGoogle({
   const back = new URL(backFromGooglePage.slice(1), here);
   back.searchParams.set('next', next);
   const { error } = await accounts().auth.signInWithOAuth({
-    provider: 'google',
-    options: { redirectTo: back.href, queryParams: { prompt: 'select_account' } },
+    provider: company,
+    options: {
+      redirectTo: back.href,
+      // Google asks which of the parent's Google accounts to use.
+      ...(company === 'google' ? { queryParams: { prompt: 'select_account' } } : {}),
+    },
   });
   if (error) throw explain(error);
 }
@@ -256,7 +272,7 @@ export const finishGoogle = new Endpoint(
     const { data, error } = await accounts().auth.exchangeCodeForSession(code);
     const consentedAt = takePendingConsent();
     if (error || !data.user)
-      throw new AccountProblem('That Google sign-in didn’t finish. Please try again.');
+      throw new AccountProblem('That sign-in didn’t finish. Please try again.');
     let user = data.user;
     if (consentedAt && !fromUser(user).consented) {
       const saved = await accounts().auth.updateUser({

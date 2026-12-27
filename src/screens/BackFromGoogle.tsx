@@ -48,7 +48,7 @@ function Finish() {
   const cancelled = typeof params.error === 'string';
   const [step, setStep] = useState<Step>(cancelled ? 'problem' : 'working');
   const [problem, setProblem] = useState(
-    cancelled ? 'Google sign-in was stopped before it finished.' : '',
+    cancelled ? 'Sign-in was stopped before it finished.' : '',
   );
   // The one-time code works once, so it is never sent twice.
   const started = useRef(false);
@@ -103,7 +103,7 @@ function Finish() {
   return (
     <Stack gap="4" align="center">
       <Text role="body" testID="google-problem" style={styles.center}>
-        ⚠️ {problem || 'That Google sign-in didn’t finish. Please try again.'}
+        ⚠️ {problem || 'That sign-in didn’t finish. Please try again.'}
       </Text>
       <Link href={{ pathname: '/login', params: { next } }} replace asChild>
         <Button tone="accent" size="lg">
