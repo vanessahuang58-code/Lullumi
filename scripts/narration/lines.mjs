@@ -20,6 +20,7 @@ const books = [
   'night-the-stars-fell-down',
   'collected-clouds',
   'mermaid-who-lost-her-voice',
+  'moonmoths-lost-lullaby',
 ];
 
 const [out, ...more] = process.argv.slice(2);
