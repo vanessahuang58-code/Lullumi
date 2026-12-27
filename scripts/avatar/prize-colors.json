@@ -6,7 +6,9 @@
       "Red": "#D8474A",
       "Green": "#4C9A5C",
       "Purple": "#8A62D6",
-      "Pink": "#F08DB8"
+      "Pink": "#F08DB8",
+      "Orange": "#EE8A35",
+      "Galaxy": "galaxy"
     }
   },
   "beanie": {
@@ -17,7 +19,8 @@
       "Sky blue": "#7FC0EA",
       "Mint": "#8FD8B8",
       "Black": "#3A3644",
-      "Pumpkin": "#EE8A35"
+      "Pumpkin": "#EE8A35",
+      "Galaxy": "galaxy"
     }
   },
   "headphones": {
@@ -26,7 +29,9 @@
     "colors": {
       "Teal": "#35ABA3",
       "Red": "#D8474A",
-      "Black": "#3A3644"
+      "Black": "#3A3644",
+      "Orange": "#F0924A",
+      "Rainbow": "rainbow"
     }
   },
   "bow": {
@@ -37,7 +42,9 @@
       "Purple": "#A98AE8",
       "Red": "#D8474A",
       "Mint": "#8FD8B8",
-      "Black": "#3A3644"
+      "Black": "#3A3644",
+      "Yellow": "#F7CE55",
+      "Rainbow": "rainbow"
     }
   },
   "butterfly": {
@@ -45,7 +52,8 @@
     "hues": "all",
     "colors": {
       "Golden": "#F2A93B",
-      "Pink": "#F59DC4"
+      "Pink": "#F59DC4",
+      "Green": "#7CCF8E"
     }
   },
   "heart": {
@@ -107,7 +115,9 @@
     "colors": {
       "Pirate red": "#C93B40",
       "Blue": "#4F7FD0",
-      "Black": "#3A3644"
+      "Black": "#3A3644",
+      "Sunset": "#F0924A",
+      "Galaxy": "galaxy"
     }
   },
   "velvet": {
@@ -134,7 +144,8 @@
     "keepPink": true,
     "colors": {
       "Grey": "#A5A2AC",
-      "Chocolate": "#8A5A3E"
+      "Chocolate": "#8A5A3E",
+      "Rainbow": "rainbow"
     }
   },
   "kitty": {
@@ -169,7 +180,8 @@
     "colors": {
       "Red": "#C93B40",
       "Green": "#3F8A55",
-      "Purple": "#7B55C9"
+      "Purple": "#7B55C9",
+      "Teal": "#35ABA3"
     }
   },
   "goldChain": {
@@ -220,7 +232,8 @@
     "colors": {
       "Pink": "#F58FBE",
       "Mint": "#8FD8B8",
-      "Blue": "#6FA6EE"
+      "Blue": "#6FA6EE",
+      "Lavender": "#B9A6EC"
     }
   },
   "backpack": {
@@ -247,6 +260,35 @@
     "colors": {
       "Black": "#3B3350",
       "Purple": "#7B55C9"
+    }
+  },
+  "roseband": {
+    "of": "Rose headband",
+    "hues": [320, 40],
+    "colors": {
+      "Blue": "#6FA6EE"
+    }
+  },
+  "roseCrown": {
+    "of": "Rose crown",
+    "hues": [325, 28],
+    "colors": {
+      "Blue": "#6F92EA"
+    }
+  },
+  "antlers": {
+    "of": "Fawn antlers",
+    "hues": [2, 54],
+    "colors": {
+      "Snowy": "#EEF2FA"
+    }
+  },
+  "guitar": {
+    "of": "Guitar",
+    "hues": [15, 60],
+    "colors": {
+      "Cherry": "#C9343F",
+      "Galaxy": "galaxy"
     }
   }
 }

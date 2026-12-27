@@ -6,7 +6,7 @@ import { reward } from '@/theme/palette';
 export const { paintedTitle } = StyleSheet.create({
   paintedTitle: {
     flexShrink: 1,
-    color: '#ffffff',
+    color: reward.light,
     ...Platform.select<TextStyle & { textShadow?: string }>({
       web: {
         textShadow: [3, 5, 8, 18].map((blur) => `0 0 ${blur}px ${reward.titleEdge}`).join(', '),

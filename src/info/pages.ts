@@ -2,6 +2,7 @@
 export const infoPages = [
   { href: '/stickers', icon: '⭐', title: 'My stickers' },
   { href: '/goals', icon: '🎯', title: 'My goals' },
+  { href: '/shop', icon: '🛍️', title: 'Lumi shop' },
   { href: '/crew', icon: '🦊', title: 'Meet the companions' },
   { href: '/world', icon: '🏰', title: 'Step into our world' },
   { href: '/arcade', icon: '🕹️', title: 'Star Arcade' },

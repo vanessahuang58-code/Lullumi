@@ -15,6 +15,7 @@ export const pages = [
   'words',
   'stickers',
   'goals',
+  'shop',
   'read?book=night-bakery',
   'read?book=sock-monster-who-wanted-a-pair',
   'make',

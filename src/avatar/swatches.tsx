@@ -193,7 +193,8 @@ function AccessoryPicture({
               left: (box[0] - left) * s,
               top: (box[1] - top) * s,
               width: box[2] * s,
-              height: box[3] * s,
+              // A hair less with another frame below, whose top edge would show.
+              height: box[3] * s - Math.sign(under.length),
               overflow: 'hidden',
             }}
           >

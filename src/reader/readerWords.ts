@@ -127,7 +127,7 @@ const en: ReaderWords = {
   claw: {
     pickACapsule: '🕹️ Pick a capsule to see who is on your new sticker!',
     capsule: (number) => `Capsule ${number}`,
-    won: (sticker) => `You got ${sticker}!`,
+    won: (friend) => `You got ${friend}!`,
   },
   prize: englishPrizeWords,
   prizeInTheMorning:
@@ -199,7 +199,7 @@ const es: ReaderWords = {
   claw: {
     pickACapsule: '🕹️ ¡Elige una cápsula para ver quién sale en tu calcomanía!',
     capsule: (number) => `Cápsula ${number}`,
-    won: (sticker) => `¡Te tocó ${sticker}!`,
+    won: (friend) => `¡Te tocó ${friend}!`,
   },
   prize: {
     youGotOne: '¡Ganaste un premio sorpresa para tu avatar!',
@@ -285,7 +285,7 @@ const zh: ReaderWords = {
   claw: {
     pickACapsule: '🕹️ 选一个扭蛋，看看新贴纸上是谁！',
     capsule: (number) => `扭蛋${number}`,
-    won: (sticker) => `你得到了${sticker}！`,
+    won: (friend) => `你得到了${friend}！`,
   },
   prize: {
     youGotOne: '你的小人得到了一份神秘奖品！',

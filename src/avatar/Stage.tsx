@@ -104,7 +104,7 @@ export function Stage({
   // Hair that stands higher than the painting's frame needs room, as a tall hat or flames do.
   const layers = kidLayers[look.kid];
   const magic = hairMagic(look.accessories);
-  const hairTop = -(magic ? layers[magic] : layers.heads)[look.hairStyle]![1];
+  const hairTop = -(magic ? layers[magic.kind] : layers.heads)[look.hairStyle]![1];
   const view = camera(
     look.kid,
     look.height,

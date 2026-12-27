@@ -12,6 +12,7 @@ import {
   eyeColors,
   freckles,
   freeHairColors,
+  freeOutfits,
   hairColors,
   heights,
   kidLayers,
@@ -276,7 +277,7 @@ export function surprise(
     };
   // Mostly plain cloth, so a pattern is a treat.
   const pattern = (count: number) => (random() < 0.35 ? any(count) : 0);
-  const outfit = other(layers.outfits.length, look.outfit);
+  const outfit = other(freeOutfits(look.kid), look.outfit);
   const loose = looseBottoms(look.kid);
   return {
     ...look,

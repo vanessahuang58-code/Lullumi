@@ -231,7 +231,7 @@ const styles = StyleSheet.create({
     padding: 12,
     pointerEvents: 'none',
   },
-  light: { color: '#ffffff' },
+  light: { color: reward.light },
   center: { textAlign: 'center' },
   won: {
     ...StyleSheet.absoluteFill,
