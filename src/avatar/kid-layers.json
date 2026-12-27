@@ -196,29 +196,36 @@
       },
       {
         "name": "Golden ball gown",
-        "wrist": { "x": 157, "y": 298, "slope": 0 },
         "color": "#F3CF7E",
         "bottom": null,
         "shoes": "Bow flats",
         "set": true,
         "own": true,
         "bare": true,
-        "box": [84.0, 162.0, 244.0, 340.0]
+        "box": [84.0, 162.0, 244.0, 340.0],
+        "wrist": {
+          "x": 157,
+          "y": 298,
+          "slope": 0
+        }
       },
       {
         "name": "Starry ball gown",
-        "wrist": { "x": 157, "y": 298, "slope": 0 },
         "color": "#A9CDE8",
         "bottom": null,
         "shoes": "Bow flats",
         "set": true,
         "own": true,
         "bare": true,
-        "box": [78.0, 162.0, 258.0, 350.0]
+        "box": [78.0, 162.0, 258.0, 350.0],
+        "wrist": {
+          "x": 157,
+          "y": 298,
+          "slope": 0
+        }
       },
       {
         "name": "Ocean gown",
-        "wrist": { "x": 157, "y": 298, "slope": 0 },
         "color": "#4E9FA6",
         "bottom": null,
         "shoes": "Bow flats",
@@ -227,11 +234,15 @@
         "bare": true,
         "shoeColor": "#3E8E8C",
         "from": "prize",
-        "box": [56.0, 162.0, 272.0, 344.0]
+        "box": [56.0, 162.0, 272.0, 344.0],
+        "wrist": {
+          "x": 157,
+          "y": 298,
+          "slope": 0
+        }
       },
       {
         "name": "Moon hero",
-        "wrist": { "x": 148, "y": 324, "slope": 25 },
         "color": "#9A78B8",
         "bottom": null,
         "shoes": "Bow flats",
@@ -239,7 +250,12 @@
         "own": true,
         "shod": true,
         "from": "shop",
-        "box": [68.0, 162.0, 254.0, 402.0]
+        "box": [68.0, 162.0, 254.0, 402.0],
+        "wrist": {
+          "x": 148,
+          "y": 324,
+          "slope": 25
+        }
       }
     ],
     "face": [144.0, 70.0, 148.0, 116.0],
@@ -275,6 +291,11 @@
         "name": "Star sneakers",
         "color": "#F0E3DE",
         "box": [126.0, 444.0, 202.0, 124.0]
+      },
+      {
+        "name": "Slip-ons",
+        "color": "#F1E7D6",
+        "box": [124.0, 444.0, 204.0, 124.0]
       },
       {
         "name": "Lace-up boots",
