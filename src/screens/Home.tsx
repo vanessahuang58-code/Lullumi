@@ -23,11 +23,11 @@ import { LibraryButton } from '@/ui/LibraryButton';
 import { BandPage } from '@/ui/Page';
 import { SparkLink } from '@/ui/SparkLink';
 import { useHydrated } from '@/ui/useHydrated';
-import { fluid } from '@/ui/wide';
+import { fluid, useWide } from '@/ui/wide';
 import { useWorldMood } from '@/ui/worldMood';
 
 import { HomeCovers } from './HomeCovers';
-import { HomeSlides } from './HomeSlides';
+import { HomeSlides, underPicture } from './HomeSlides';
 import { HomeStarter } from './HomeStarter';
 import { HomeWelcome } from './HomeWelcome';
 import { VibeTile } from './VibeTile';
@@ -41,12 +41,13 @@ const shelfPeek = 8;
  * wants to know.
  */
 export function Home() {
+  const wide = useWide();
   return (
     <BandPage>
       <Band ground="sky" vines>
         <AccountBar />
-        <View style={styles.hero}>
-          <View style={[styles.half, styles.pitch]}>
+        <View style={[styles.hero, wide && styles.level]}>
+          <View style={[styles.half, styles.pitch, wide && styles.clearOfControls]}>
             <Greeting />
             <Text role="heading" style={glow}>
               Lullumi
@@ -244,6 +245,9 @@ const styles = StyleSheet.create({
   shrink: { flexShrink: 1 },
   // Side by side where both fit, one under the other on a phone.
   hero: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 36 },
+  // On a laptop the covers end level with the picture, above its arrows.
+  level: { alignItems: 'flex-end' },
+  clearOfControls: { paddingBottom: underPicture },
   half: { flexGrow: 1, flexShrink: 1, flexBasis: 300 },
   stories: { gap: 48 },
   // From a wider start than the pictures, so the three buttons stay on one line on a laptop.

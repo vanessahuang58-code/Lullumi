@@ -2,7 +2,10 @@ import { useSuspense } from '@data-client/react';
 import { Button, Inline } from '@reactive/silk-native';
 import { Link } from 'expo-router';
 import { Suspense } from 'react';
+import { StyleSheet } from 'react-native';
 
+import { LightsUp } from '@/ui/LightsUp';
+import { SparkLink } from '@/ui/SparkLink';
 import { useHydrated } from '@/ui/useHydrated';
 
 import { accountsReady, getAccount } from './session';
@@ -15,7 +18,7 @@ export function AccountBar() {
   const hydrated = useHydrated();
   if (!accountsReady) return null;
   return (
-    <Inline gap="2" justify="end" align="center" wrap="wrap">
+    <Inline gap="4" justify="end" align="center" wrap="wrap" style={styles.bar}>
       {/* Who is signed in is only read once the page runs. */}
       {hydrated ? (
         <Suspense fallback={<SignUpLinks />}>
@@ -50,17 +53,20 @@ function SignedInOr() {
 function SignUpLinks() {
   return (
     <>
-      <Link href="/login" asChild>
-        <Button variant="ghost" tone="neutral" size="sm">
+      <LightsUp light="white">
+        <SparkLink soft href="/login">
           Log in
-        </Button>
-      </Link>
+        </SparkLink>
+      </LightsUp>
       {/* Setup makes the account, then the child's own character. */}
-      <Link href="/welcome" asChild>
-        <Button tone="accent" variant="soft" size="sm">
+      <LightsUp light="white">
+        <SparkLink silver href="/welcome">
           Sign up free
-        </Button>
-      </Link>
+        </SparkLink>
+      </LightsUp>
     </>
   );
 }
+
+// Clear of the corner's own buttons.
+const styles = StyleSheet.create({ bar: { marginTop: 14 } });

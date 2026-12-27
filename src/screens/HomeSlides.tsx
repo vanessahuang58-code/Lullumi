@@ -1,4 +1,4 @@
-import { Button, Pager, Pressable, Text, useReducedMotion, useTheme } from '@reactive/silk-native';
+import { Button, Pager, useReducedMotion, useTheme } from '@reactive/silk-native';
 import { Image } from '@/ui/Image';
 import { useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
@@ -14,14 +14,16 @@ import stardustSlide from '@/assets/brand/home/slides/stardust-slide.webp';
 import superheroFriends from '@/assets/brand/home/slides/superhero-friends.webp';
 import underseaBook from '@/assets/brand/home/slides/undersea-book.webp';
 import childIsTheHero from '@/assets/brand/home/slides/your-child-is-the-hero.webp';
-import { brand } from '@/theme/palette';
-import { buttonGlow } from '@/ui/buttonGlow';
 import { frameRadius, frameRatio, StarFrame } from '@/ui/StarFrame';
+import { ArrowButton } from '@/ui/ArrowButton';
 import { useHydrated } from '@/ui/useHydrated';
 import { fluid } from '@/ui/wide';
 
 /** How long each picture stays before the next slides in. */
 const slideMs = 5000;
+
+/** The height of the dots and arrows under the picture, with the space above them. */
+export const underPicture = 56;
 
 /**
  * Each picture shows the friends in a different art style, and similar scenes
@@ -133,12 +135,8 @@ export function HomeSlides() {
         <StarFrame still={reduced || paused} />
       </View>
       <View style={styles.arrows} pointerEvents="box-none">
-        <Arrow label="Previous picture" onPress={() => turn(-1)}>
-          ‹
-        </Arrow>
-        <Arrow label="Next picture" onPress={() => turn(1)}>
-          ›
-        </Arrow>
+        <ArrowButton to="previous" label="Previous picture" onPress={() => turn(-1)} />
+        <ArrowButton to="next" label="Next picture" onPress={() => turn(1)} />
       </View>
       {hydrated && !reduced && (
         <Button
@@ -156,29 +154,6 @@ export function HomeSlides() {
   );
 }
 
-function Arrow({
-  label,
-  onPress,
-  children,
-}: {
-  readonly label: string;
-  readonly onPress: () => void;
-  readonly children: string;
-}) {
-  return (
-    <Pressable
-      style={[styles.arrow, buttonGlow.bright]}
-      onPress={onPress}
-      accessibilityRole="button"
-      accessibilityLabel={label}
-    >
-      <Text role="body" style={styles.arrowInk}>
-        {children}
-      </Text>
-    </Pressable>
-  );
-}
-
 const styles = StyleSheet.create({
   // On either side of the dots, so they never cover a friend's face on a phone.
   arrows: {
@@ -190,15 +165,6 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
   },
-  arrow: {
-    width: 44,
-    height: 44,
-    borderRadius: 22,
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundImage: brand.silver,
-  },
-  arrowInk: { color: brand.night, fontSize: 32, lineHeight: 36, fontWeight: 700 },
   frame: { width: '100%', maxWidth: fluid(620, 39, 740), alignSelf: 'center' },
   // The tallest picture's shape, so the labels along the bottoms are never cut off. The
   // others are near square, so filling the frame trims a sliver at the sides.
