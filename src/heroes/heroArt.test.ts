@@ -85,6 +85,12 @@ describe('HeroArt', () => {
     expect(art.layers(1, look)).toHaveLength(1);
   });
 
+  it('shows looks on the cover, or on a page with the child if the cover has none', () => {
+    const later = { ...drawings, views: { ...drawings.views, whole: [2, 0, 0, 1200] } };
+    expect(art.showPage).toBe(0);
+    expect(new HeroArt('moon', { ...later, pages: [{}, page] }).showPage).toBe(1);
+  });
+
   it('leaves out hair and glasses the child doesn’t wear', () => {
     expect(art.layers(0, { ...look, hair: 'none', glasses: false })).toHaveLength(3);
   });

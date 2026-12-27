@@ -108,6 +108,11 @@ export class HeroArt {
     ];
   }
 
+  /** The page (from 0) to watch the look change on: the cover, or in a book whose cover has no child, a page with a big one. */
+  get showPage(): number {
+    return this.drawings.pages[0]!.head ? 0 : this.view('whole').page;
+  }
+
   /** A close view: the page it is on (from 0), and its square as shares of the page's side. */
   view(view: HeroView) {
     const [page, x, y, side] = this.drawings.views[view] as [number, number, number, number];

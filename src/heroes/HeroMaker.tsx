@@ -19,7 +19,7 @@ import { TwoSides } from './TwoSides';
 
 /**
  * The first of two calm steps before a book that stars the child: who they are
- * and how they look, with the cover changing to match. How the book reads comes
+ * and how they look, with a picture from the book changing to match. How the book reads comes
  * next, on the book's cover.
  */
 export function HeroMaker({
@@ -56,9 +56,9 @@ export function HeroMaker({
         <TwoSides
           picture={
             <MovingPicture
-              picture={book.pictures[0]!}
+              picture={book.pictures[art.showPage]!}
               details={undefined}
-              label={`The cover of ${book.story.title}, with your hero`}
+              label={`A picture in ${book.story.title}, with your hero`}
               night={night}
             />
           }
