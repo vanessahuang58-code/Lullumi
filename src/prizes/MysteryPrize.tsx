@@ -268,7 +268,8 @@ function PrizePicture({ prize, look }: { readonly prize: Prize; readonly look: L
     <KidWindow
       look={wearPrize(look, prize)}
       parts="all"
-      view={closeUp[prize.kind === 'outfit' ? 'whole' : 'head'][look.kid]}
+      // Hair by the face, an outfit whole.
+      view={closeUp[prize.kind === 'hair' ? 'head' : 'whole'][look.kid]}
       size={revealSize}
     />
   );
