@@ -34,8 +34,8 @@ class PagePrompt:
 def build(plan: dict, recipe: str, count_tokens: Callable[[str], int]) -> PagePrompt:
     scene = [
         plan['scene'],
-        *(_who(c) for c in plan.get('cast', [])),
-        *(f'{o["what"]}, {o["where"]}' for o in plan.get('objects', [])),
+        *(_joined(c, 'who', 'look', 'doing', 'where') for c in plan.get('cast', [])),
+        *(_joined(o, 'what', 'where') for o in plan.get('objects', [])),
         *(plan[key] for key in ('setting', 'light', 'mood', 'camera', 'wordSpace') if key in plan),
     ]
     base = ' '.join(_sentence(part) for part in scene if part.strip())
@@ -78,18 +78,13 @@ def positive(text: str) -> str:
     return ' '.join(clause for clause in kept if clause).strip()
 
 
-def _who(character: dict) -> str:
-    parts = [
-        character['who'],
-        character.get('look'),
-        character.get('doing'),
-        character.get('where'),
-    ]
+def _joined(item: dict, name: str, *details: str) -> str:
+    parts = [item[name], *(item.get(detail) for detail in details)]
     return ', '.join(part.rstrip('.') for part in parts if part)
 
 
 def _sentence(text: str) -> str:
-    text = text.strip()
+    text = text.strip().rstrip(',;')
     text = text[0].upper() + text[1:]
     return text if text[-1] in '.!?' else f'{text}.'
 

@@ -22,7 +22,7 @@ def main() -> None:
     parser.add_argument('--ref', type=Path, nargs='*', default=[])
     parser.add_argument('--start', type=Path, help='a small sketch to paint over')
     parser.add_argument(
-        '--strength', type=float, default=0.6, help='how much of the sketch to repaint'
+        '--strength', type=float, help='how much of the sketch to repaint: 0.6 if not given'
     )
     parser.add_argument('--seeds', type=int, nargs='+', default=[1])
     parser.add_argument('--steps', type=int, default=4)
@@ -32,26 +32,29 @@ def main() -> None:
     parser.add_argument('--lora', nargs='*', help='trained style files')
     parser.add_argument('--out', type=Path, required=True)
     args = parser.parse_args()
-    if args.start and args.start.parent.resolve() == args.out.resolve():
-        parser.error('Pick another --out folder: this one holds the sketch.')
+    if args.strength is not None and not args.start:
+        parser.error('--strength needs a sketch: add --start.')
+    paths = {seed: args.out / f'seed-{seed}.png' for seed in args.seeds}
+    if taken := [str(path) for path in paths.values() if path.exists()]:
+        parser.error(f'Already painted: {", ".join(taken)}. Pick another --out folder or seed.')
+    plan, recipe = json.loads(args.plan.read_text()), read_recipe(args.style)
 
     painter = Painter.load(quantize=8, model_path=args.model_path, lora_paths=args.lora)
-    prompt = build(json.loads(args.plan.read_text()), read_recipe(args.style), painter.count_tokens)
+    prompt = build(plan, recipe, painter.count_tokens)
     if prompt.left_out:
         print('Style lines that did not fit:', ', '.join(prompt.left_out))
     options = {
         'size': (args.width, args.height),
         'steps': args.steps,
-        'references': [Image.open(path).convert('RGB') for path in args.ref],
+        'references': [Image.open(path) for path in args.ref],
     }
     if args.start:
         sketch = Image.open(args.start).convert('RGB')
-        options |= {'start': sketch, 'strength': args.strength}
+        options |= {'start': sketch, 'strength': 0.6 if args.strength is None else args.strength}
     args.out.mkdir(parents=True, exist_ok=True)
 
-    for seed in args.seeds:
+    for seed, path in paths.items():
         began = time.monotonic()
-        path = args.out / f'seed-{seed}.png'
         painter.paint(prompt.text, seed=seed, **options).save(path)
         print(f'{path}  {time.monotonic() - began:.0f} s')
 

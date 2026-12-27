@@ -174,8 +174,9 @@ class PagePromptTest(unittest.TestCase):
         self.assertNotIn('sunny', prompt.text)
 
     def test_skips_empty_fields(self):
-        prompt = build({'scene': 'A hill', 'mood': ''}, '', lambda text: 10)
-        self.assertEqual(prompt.text, 'A hill.')
+        plan = {'scene': 'A hill', 'mood': '', 'objects': [{'what': 'one gold moon'}]}
+        prompt = build(plan, 'Line: soft edges; never ink', lambda text: 10)
+        self.assertEqual(prompt.text, 'A hill. One gold moon. Line: soft edges.')
 
     def test_reads_a_style_by_number(self):
         self.assertIn('Art style: digital comic art', read_recipe(1))

@@ -28,7 +28,7 @@ def main() -> None:
     args.out.mkdir(parents=True, exist_ok=True)
     for seed in args.seeds:
         for number, scene in enumerate(plan['scenes'], 1):
-            path = args.out / f'{number:02}-seed-{seed}.png'
+            path = args.out / f'{args.style}-{number:02}-seed-{seed}.png'
             if path.exists():
                 continue
             painting = painter.paint(
