@@ -28,6 +28,9 @@ const fontCss = faces
 
 const pageCss = `body{background-color:${webTheme.theme.semantic.color.surface};}`;
 
+/** Starts public/sw.js, which opens the star game when there's no internet. Old browsers go without. */
+const keepOfflineGame = `navigator.serviceWorker?.register('${base}/sw.js').catch(()=>{})`;
+
 /**
  * The web page shell, rendered once at build time for every page. It must
  * render Expo's head and body nodes (the app's scripts and styles).
@@ -57,6 +60,7 @@ export default function Root({ children }: PropsWithChildren) {
         />
         <style dangerouslySetInnerHTML={{ __html: hidePlayedToday.css }} />
         <script dangerouslySetInnerHTML={{ __html: hidePlayedToday.script }} />
+        <script dangerouslySetInnerHTML={{ __html: keepOfflineGame }} />
         {headNodes}
       </head>
       <body {...bodyAttributes}>

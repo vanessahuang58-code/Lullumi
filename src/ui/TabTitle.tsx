@@ -24,6 +24,7 @@ const titles: Readonly<Record<string, string>> = {
   '/login': 'Log in',
   '/arcade': 'Star Arcade',
   '/play': 'Play a word game',
+  '/offline': 'No internet',
 };
 
 /**

@@ -1,7 +1,8 @@
 import { ErrorBoundary, useController, useSuspense } from '@data-client/react';
 import { Button } from '@reactive/silk-native';
 import { Link, Stack as Screen, useLocalSearchParams } from 'expo-router';
-import { Suspense } from 'react';
+import { Suspense, useEffect, useEffectEvent } from 'react';
+import { StyleSheet, View } from 'react-native';
 
 import { BookReader } from '@/reader/BookReader';
 import { getLanguage } from '@/language/language';
@@ -57,6 +58,23 @@ function CouldNotOpen({
       .fetch(getBook, { book: error.book, language: error.language })
       .then(resetErrorBoundary, resetErrorBoundary);
   };
+  const retryNow = useEffectEvent(retry);
+  useEffect(() => {
+    // The iPhone app has no such event, and its books are on the device.
+    const back = () => retryNow();
+    globalThis.addEventListener?.('online', back);
+    return () => globalThis.removeEventListener?.('online', back);
+  }, []);
+  if (globalThis.navigator?.onLine === false) {
+    return (
+      <View style={styles.offline}>
+        <Waiting now text="No internet right now. Your book will open as soon as it’s back." />
+        <View style={styles.shelf}>
+          <ShelfLink variant="soft" />
+        </View>
+      </View>
+    );
+  }
   return (
     <Notice
       heading="📖 The book is stuck"
@@ -90,3 +108,8 @@ function ShelfLink({ variant }: { readonly variant?: 'soft' }) {
     </Link>
   );
 }
+
+const styles = StyleSheet.create({
+  offline: { flex: 1 },
+  shelf: { padding: 16, alignItems: 'center' },
+});

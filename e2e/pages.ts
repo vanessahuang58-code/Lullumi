@@ -1,4 +1,7 @@
-/** Every page the export builds. Add each new page here so the layout check covers it. */
+/**
+ * Every page the export builds but `offline`, a game whose pieces pass over each other (see
+ * offline.spec.ts). Add each new page here so the layout check covers it.
+ */
 export const pages = [
   '',
   'welcome',
