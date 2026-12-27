@@ -1,14 +1,19 @@
 import { beforeEach, describe, expect, it, jest } from '@jest/globals';
 
 // jest.mock calls below run first, so this module sees an open account service.
+import { save } from '@/storage/device';
+
 import {
   AccountProblem,
   deleteAccount,
+  finishGoogle,
   getAccount,
+  giveConsent,
   isSignedIn,
   logIn,
   logOut,
   signUp,
+  startGoogle,
 } from './session';
 
 const mockAuth = {
@@ -16,12 +21,16 @@ const mockAuth = {
   signUp: jest.fn<(input: unknown) => Promise<unknown>>(),
   signInWithPassword: jest.fn<(input: unknown) => Promise<unknown>>(),
   signOut: jest.fn<(input: unknown) => Promise<unknown>>(),
+  signInWithOAuth: jest.fn<(input: unknown) => Promise<unknown>>(),
+  exchangeCodeForSession: jest.fn<(code: string) => Promise<unknown>>(),
+  updateUser: jest.fn<(input: unknown) => Promise<unknown>>(),
 };
 const mockRpc = jest.fn<(name: string) => Promise<unknown>>();
 
 jest.mock('./config', () => ({
   supabaseUrl: 'https://example.supabase.co',
   supabasePublishableKey: 'sb_publishable_test',
+  googleSignInOn: true,
 }));
 jest.mock('@supabase/supabase-js', () => ({
   createClient: () => ({ auth: mockAuth, rpc: mockRpc }),
@@ -41,6 +50,7 @@ describe('who is signed in', () => {
       id: 'me',
       signedIn: true,
       email: 'parent@example.com',
+      consented: false,
     });
   });
 
@@ -58,6 +68,7 @@ describe('signUp', () => {
       id: 'me',
       signedIn: true,
       email: 'parent@example.com',
+      consented: false,
     });
     expect(mockAuth.signUp).toHaveBeenCalledWith({
       email: 'parent@example.com',
@@ -164,5 +175,78 @@ describe('deleteAccount', () => {
     mockRpc.mockResolvedValue({ error: { message: 'Network error' } });
     await expect(deleteAccount()).rejects.toBeInstanceOf(AccountProblem);
     expect(mockAuth.signOut).not.toHaveBeenCalled();
+  });
+});
+
+describe('Google sign-in', () => {
+  const here = 'https://preview.lullumi.app/pr-80/signup?next=%2Fmake';
+
+  it('comes back to the signed-in page next to sign-up, then goes on', async () => {
+    mockAuth.signInWithOAuth.mockResolvedValue({ data: {}, error: null });
+    await startGoogle({ next: '/make', here });
+    expect(mockAuth.signInWithOAuth).toHaveBeenCalledWith({
+      provider: 'google',
+      options: {
+        redirectTo: 'https://preview.lullumi.app/pr-80/signed-in?next=%2Fmake',
+        queryParams: { prompt: 'select_account' },
+      },
+    });
+  });
+
+  it('keeps the OK given before leaving with the new account', async () => {
+    const consentedAt = new Date().toISOString();
+    mockAuth.signInWithOAuth.mockResolvedValue({ data: {}, error: null });
+    await startGoogle({ next: '/', consentedAt, here });
+    mockAuth.exchangeCodeForSession.mockResolvedValue({ data: { user }, error: null });
+    const withOk = { ...user, user_metadata: { consentedAt } };
+    mockAuth.updateUser.mockResolvedValue({ data: { user: withOk }, error: null });
+    await expect(finishGoogle({ code: 'abc' })).resolves.toMatchObject({
+      signedIn: true,
+      consented: true,
+    });
+    expect(mockAuth.exchangeCodeForSession).toHaveBeenCalledWith('abc');
+    expect(mockAuth.updateUser).toHaveBeenCalledWith({
+      data: { consentedAt, consentVersion: expect.any(String) },
+    });
+  });
+
+  it('uses that OK only once', async () => {
+    mockAuth.signInWithOAuth.mockResolvedValue({ data: {}, error: null });
+    await startGoogle({ next: '/', consentedAt: new Date().toISOString(), here });
+    mockAuth.exchangeCodeForSession.mockResolvedValue({ data: { user }, error: null });
+    mockAuth.updateUser.mockResolvedValue({ data: { user }, error: null });
+    await finishGoogle({ code: 'first' });
+    mockAuth.updateUser.mockClear();
+    await expect(finishGoogle({ code: 'second' })).resolves.toMatchObject({ consented: false });
+    expect(mockAuth.updateUser).not.toHaveBeenCalled();
+  });
+
+  it('ignores an OK from hours ago', async () => {
+    save('account.pendingConsent', new Date(Date.now() - 3 * 60 * 60 * 1000).toISOString());
+    mockAuth.exchangeCodeForSession.mockResolvedValue({ data: { user }, error: null });
+    await expect(finishGoogle({ code: 'abc' })).resolves.toMatchObject({ consented: false });
+    expect(mockAuth.updateUser).not.toHaveBeenCalled();
+  });
+
+  it('keeps an account that already has an OK as it is', async () => {
+    save('account.pendingConsent', new Date().toISOString());
+    const known = { ...user, user_metadata: { consentedAt: '2026-12-26T00:00:00Z' } };
+    mockAuth.exchangeCodeForSession.mockResolvedValue({ data: { user: known }, error: null });
+    await expect(finishGoogle({ code: 'abc' })).resolves.toMatchObject({ consented: true });
+    expect(mockAuth.updateUser).not.toHaveBeenCalled();
+  });
+
+  it('says so when the code does not work', async () => {
+    mockAuth.exchangeCodeForSession.mockResolvedValue({
+      data: { user: null },
+      error: { message: 'invalid flow state' },
+    });
+    await expect(finishGoogle({ code: 'old' })).rejects.toThrow(AccountProblem);
+  });
+
+  it('gives the OK later for a parent who came from the login page', async () => {
+    const withOk = { ...user, user_metadata: { consentedAt: 'now' } };
+    mockAuth.updateUser.mockResolvedValue({ data: { user: withOk }, error: null });
+    await expect(giveConsent()).resolves.toMatchObject({ consented: true });
   });
 });

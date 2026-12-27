@@ -9,5 +9,6 @@ export const pages = [
   'grown-ups',
   'signup',
   'login',
+  'signed-in',
   '+not-found',
 ] as const;

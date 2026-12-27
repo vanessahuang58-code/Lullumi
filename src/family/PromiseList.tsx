@@ -16,8 +16,8 @@ const promises = [
   },
   {
     icon: '🔑',
-    text: 'Your account keeps only your email and this OK.',
-    more: 'Your password is stored scrambled so nobody can read it, not even us.',
+    text: 'Your account keeps your email and this OK, nothing about your child.',
+    more: 'Your password is stored scrambled so nobody can read it, not even us. If you sign in with Google, Google also shares your name and profile picture with us; we don’t use or show them.',
   },
   {
     icon: '🚫',

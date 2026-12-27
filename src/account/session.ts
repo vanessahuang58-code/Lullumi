@@ -4,10 +4,13 @@ import { createClient, type SupabaseClient, type User } from '@supabase/supabase
 import { promiseVersion } from '@/family/promise';
 import { forget, loadSaved, save } from '@/storage/device';
 
-import { supabasePublishableKey, supabaseUrl } from './config';
+import { googleSignInOn, supabasePublishableKey, supabaseUrl } from './config';
 
 /** True once Lullumi's account service is set up, so sign-up and login work. */
 export const accountsReady = supabaseUrl !== '' && supabasePublishableKey !== '';
+
+/** True once "Continue with Google" is switched on in the account service (website only). */
+export const googleReady = accountsReady && googleSignInOn;
 
 /** The shortest password we accept. */
 export const passwordMinLength = 8;
@@ -17,14 +20,23 @@ export class Account extends Entity {
   readonly id = 'me';
   readonly signedIn: boolean = false;
   readonly email: string = '';
+  /** Whether the parent has given their OK to the privacy promise. */
+  readonly consented: boolean = false;
 
   static override key = 'Account';
 }
 
-const signedOut = { id: 'me', signedIn: false, email: '' } as const;
+const signedOut = { id: 'me', signedIn: false, email: '', consented: false } as const;
 
 function fromUser(user: User | null | undefined) {
-  return user ? { id: 'me', signedIn: true, email: user.email ?? '' } : signedOut;
+  return user
+    ? {
+        id: 'me',
+        signedIn: true,
+        email: user.email ?? '',
+        consented: typeof user.user_metadata?.consentedAt === 'string',
+      }
+    : signedOut;
 }
 
 let client: SupabaseClient | undefined;
@@ -42,6 +54,8 @@ function accounts(): SupabaseClient {
       persistSession: true,
       autoRefreshToken: true,
       detectSessionInUrl: false,
+      // Google sends the parent back with a one-time code, which only this browser can use.
+      flowType: 'pkce',
     },
   });
   return client;
@@ -176,4 +190,86 @@ export const deleteAccount = new Endpoint(
     return signedOut;
   },
   { schema: Account, name: 'deleteAccount', sideEffect: true },
+);
+
+/** The page Google sends the parent back to. */
+export const backFromGooglePage = '/signed-in';
+
+/** Where the OK a parent gave just before leaving for Google waits, on this device. */
+const pendingConsentName = 'account.pendingConsent';
+
+/** How long that OK still counts, so an old tick never lands on a different account. */
+const pendingConsentLife = 60 * 60 * 1000;
+
+export interface GoogleValues {
+  /** The page to go on to once signed in. */
+  readonly next: string;
+  /** When the parent ticked their OK on the sign-up page, kept until they're back. */
+  readonly consentedAt?: string;
+  /** The page the parent is on: sign-up or login. */
+  readonly here?: string;
+}
+
+/**
+ * Sends the parent to Google to sign in or sign up, then back to
+ * `backFromGooglePage`, which goes on to `next`.
+ */
+export async function startGoogle({
+  next,
+  consentedAt,
+  here = globalThis.location.href,
+}: GoogleValues): Promise<void> {
+  if (!googleReady) throw new AccountProblem('Google sign-in isn’t open yet.');
+  if (consentedAt) save(pendingConsentName, consentedAt);
+  // A sibling of the sign-up and login pages, so previews under /pr-N/ come back to themselves.
+  const back = new URL(backFromGooglePage.slice(1), here);
+  back.searchParams.set('next', next);
+  const { error } = await accounts().auth.signInWithOAuth({
+    provider: 'google',
+    options: { redirectTo: back.href, queryParams: { prompt: 'select_account' } },
+  });
+  if (error) throw explain(error);
+}
+
+/** The OK the parent gave before leaving for Google, if it's recent; it's used once. */
+function takePendingConsent(): string | undefined {
+  const at = loadSaved<string>(pendingConsentName);
+  forget(pendingConsentName);
+  if (!at) return undefined;
+  const age = Date.now() - Date.parse(at);
+  return age >= 0 && age < pendingConsentLife ? at : undefined;
+}
+
+/**
+ * Finishes a Google sign-in with the one-time `code` Google sent back, and
+ * keeps the parent's OK with the account when they gave it before leaving.
+ */
+export const finishGoogle = new Endpoint(
+  async ({ code }: { readonly code: string }) => {
+    const { data, error } = await accounts().auth.exchangeCodeForSession(code);
+    const consentedAt = takePendingConsent();
+    if (error || !data.user)
+      throw new AccountProblem('That Google sign-in didn’t finish. Please try again.');
+    let user = data.user;
+    if (consentedAt && !fromUser(user).consented) {
+      const saved = await accounts().auth.updateUser({
+        data: { consentedAt, consentVersion: promiseVersion },
+      });
+      if (!saved.error && saved.data.user) user = saved.data.user;
+    }
+    return fromUser(user);
+  },
+  { schema: Account, name: 'finishGoogle', sideEffect: true },
+);
+
+/** Keeps the signed-in parent's OK to the privacy promise with their account. */
+export const giveConsent = new Endpoint(
+  async () => {
+    const { data, error } = await accounts().auth.updateUser({
+      data: { consentedAt: new Date().toISOString(), consentVersion: promiseVersion },
+    });
+    if (error) throw explain(error);
+    return fromUser(data.user);
+  },
+  { schema: Account, name: 'giveConsent', sideEffect: true },
 );
