@@ -69,7 +69,7 @@ describe('Home', () => {
 
     fireEvent.click(screen.getByRole('radio', { name: /Time for bed/ }));
     expect(stories.filter((s) => s.mood === 'bedtime').length).toBeGreaterThan(8);
-    expect(screen.getAllByRole('img', { name: /^Cover of / })).toHaveLength(8);
+    expect(screen.getAllByRole('img', { name: /^Cover of / })).toHaveLength(12);
     expect(screen.getByRole('radio', { name: /Time for bed/ }).getAttribute('aria-checked')).toBe(
       'true',
     );
@@ -84,7 +84,7 @@ describe('Home', () => {
     // A child's taps are for this visit only: what a grown-up set stays.
     expect(loadSaved('mode-settings')).toBeUndefined();
     expect(stories.filter((s) => s.mood === 'daytime').length).toBeGreaterThan(8);
-    expect(screen.getAllByRole('img', { name: /^Cover of / })).toHaveLength(8);
+    expect(screen.getAllByRole('img', { name: /^Cover of / })).toHaveLength(12);
   });
 });
 

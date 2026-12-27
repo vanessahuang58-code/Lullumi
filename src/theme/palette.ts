@@ -46,6 +46,8 @@ export const brand = {
   bandDay: '#8fc7f7',
   /** Quiets the sky behind a page with something to read or do. */
   skyVeil: { light: 'rgba(108, 92, 231, 0.35)', dark: 'rgba(20, 18, 53, 0.55)' },
+  /** Pales the fairy tale behind words to read by day. */
+  dayVeil: 'rgba(251, 248, 255, 0.62)',
   /** The wide violet light round titles, buttons and the side menu. */
   violetGlow: 'rgba(108, 92, 231, 0.45)',
   /** The music button's dark glass. */

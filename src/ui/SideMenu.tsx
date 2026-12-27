@@ -8,6 +8,7 @@ import { infoPages } from '@/info/pages';
 import { brand } from '@/theme/palette';
 
 import { buttonGlow } from './buttonGlow';
+import { LightsUp } from './LightsUp';
 import { tapSize } from './tapSize';
 import { fluid } from './wide';
 
@@ -133,15 +134,8 @@ function MenuLine({
   readonly onPress: () => void;
   readonly children: string;
 }) {
-  const [touched, setTouched] = useState(false);
-  const [focused, setFocused] = useState(false);
-  const lit = touched || focused;
   return (
-    <View
-      onPointerEnter={() => setTouched(true)}
-      onPointerLeave={() => setTouched(false)}
-      style={[styles.line, lit && styles.lit]}
-    >
+    <LightsUp light="violet">
       <Link href={href} asChild>
         <Button
           variant={here ? 'soft' : 'ghost'}
@@ -149,14 +143,12 @@ function MenuLine({
           size="lg"
           tabIndex={reachable ? 0 : -1}
           onPress={onPress}
-          onFocus={() => setFocused(true)}
-          onBlur={() => setFocused(false)}
           style={styles.tab}
         >
           {children}
         </Button>
       </Link>
-    </View>
+    </LightsUp>
   );
 }
 
@@ -193,12 +185,6 @@ const styles = StyleSheet.create({
     boxShadow: `0 0 48px ${brand.violetGlow}`,
   },
   close: { alignSelf: 'flex-end' },
-  line: { borderRadius: 999 },
-  // Violet, where the buttons' white glow is lost on the pale panel.
-  lit: {
-    backgroundColor: brand.violetGlow,
-    boxShadow: `0 0 0 2px ${brand.violet}, 0 0 24px 6px ${brand.violetGlow}`,
-  },
   // Fills the box that glows.
   tab: { width: '100%', justifyContent: 'flex-start' },
 });

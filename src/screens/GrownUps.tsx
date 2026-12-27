@@ -205,12 +205,12 @@ function WaysIn() {
   return (
     <Inline gap="3" align="center" wrap="wrap">
       <Link href={{ pathname: '/signup', params: { next: '/grown-ups' } }} asChild>
-        <Button tone="accent" size="sm">
+        <Button tone="accent" size="lg">
           Create a free account
         </Button>
       </Link>
       <Link href={{ pathname: '/login', params: { next: '/grown-ups' } }} asChild>
-        <Button variant="soft" tone="neutral" size="sm">
+        <Button variant="soft" tone="neutral" size="lg">
           Log in
         </Button>
       </Link>

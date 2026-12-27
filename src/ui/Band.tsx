@@ -57,7 +57,8 @@ const styles = StyleSheet.create({
   band: {
     flexGrow: 1,
     alignItems: 'center',
-    paddingHorizontal: 28,
+    // Clear of the menu's handle, which grows with the window.
+    paddingHorizontal: fluid(32, 5, 60),
     paddingVertical: 56,
     overflow: 'hidden',
   },
