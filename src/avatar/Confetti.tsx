@@ -3,9 +3,8 @@ import { StyleSheet, View } from 'react-native';
 import Animated, { css } from 'react-native-reanimated';
 
 import { seededRandom } from '@/storyMaker/random';
-import { brand } from '@/theme/palette';
+import { party } from '@/theme/palette';
 
-const colors = [brand.honey, brand.peach, '#ff8fb8', '#8fd6ff', '#b7a4ff', '#9be8c4', '#fff6e3'];
 const count = 72;
 
 /** The same party every time, so it always looks right. */
@@ -18,7 +17,7 @@ const rains = 4;
 
 /** One paper: its color, shape and size, and where it drifts across the room, as shares of the width. */
 const papers = Array.from({ length: count }, (_, i) => ({
-  color: colors[i % colors.length]!,
+  color: party.papers[i % party.papers.length]!,
   round: i % 4 === 0,
   size: 8 + random.next() * 7,
   across: random.next(),

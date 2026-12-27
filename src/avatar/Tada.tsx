@@ -3,7 +3,7 @@ import { type ReactNode, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Animated, { css } from 'react-native-reanimated';
 
-import { storybook } from '@/theme/palette';
+import { party, storybook } from '@/theme/palette';
 import { glow as lit } from '@/ui/GlowHeading';
 import { ReadToMe } from '@/ui/ReadToMe';
 
@@ -21,15 +21,15 @@ const cheerWidth = 420;
 const cheers = {
   narrow: [
     { word: 'Awesome!', x: 0.27, y: 0.07, turn: -9, size: 38, color: storybook.gold },
-    { word: 'Yay!', x: 0.79, y: 0.08, turn: 9, size: 46, color: '#ffb0cf' },
-    { word: 'Wow!', x: 0.13, y: 0.52, turn: -8, size: 32, color: '#a5e3ff' },
-    { word: 'You\ndid it!', x: 0.86, y: 0.6, turn: 8, size: 30, color: '#b5f0d3' },
+    { word: 'Yay!', x: 0.79, y: 0.08, turn: 9, size: 46, color: party.pink },
+    { word: 'Wow!', x: 0.13, y: 0.52, turn: -8, size: 32, color: party.blue },
+    { word: 'You\ndid it!', x: 0.86, y: 0.6, turn: 8, size: 30, color: party.mint },
   ],
   wide: [
     { word: 'Awesome!', x: 0.2, y: 0.2, turn: -9, size: 72, color: storybook.gold },
-    { word: 'Yay!', x: 0.79, y: 0.18, turn: 9, size: 84, color: '#ffb0cf' },
-    { word: 'Wow!', x: 0.17, y: 0.58, turn: 7, size: 64, color: '#a5e3ff' },
-    { word: 'You did it!', x: 0.81, y: 0.6, turn: -7, size: 60, color: '#b5f0d3' },
+    { word: 'Yay!', x: 0.79, y: 0.18, turn: 9, size: 84, color: party.pink },
+    { word: 'Wow!', x: 0.17, y: 0.58, turn: 7, size: 64, color: party.blue },
+    { word: 'You did it!', x: 0.81, y: 0.6, turn: -7, size: 60, color: party.mint },
   ],
 } as const;
 

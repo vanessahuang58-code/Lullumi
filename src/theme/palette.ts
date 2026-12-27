@@ -191,3 +191,11 @@ export const paper = {
   frame: '#9a94b8',
   shadow: 'rgba(20, 16, 48, 0.25)',
 } as const;
+
+/** The confetti and the glowing cheers when a character is finished. */
+export const party = {
+  papers: [brand.honey, brand.peach, '#ff8fb8', '#8fd6ff', '#b7a4ff', '#9be8c4', '#fff6e3'],
+  pink: '#ffb0cf',
+  blue: '#a5e3ff',
+  mint: '#b5f0d3',
+} as const;
