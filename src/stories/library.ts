@@ -5116,6 +5116,16 @@ export const library: readonly LibraryEntry[] = [
     load: () => import('./starter/aliens-who-came-for-the-weekend'),
   },
   {
+    id: 'lighthouse-at-farthing-point-2',
+    title: 'The Lighthouse at Farthing Point: The Girl Who Rowed',
+    mood: 'daytime',
+    genre: 'adventure',
+    blurb:
+      'Book 2 of a longer adventure. The bridge of light leads to a tiny rock in a stormy harbor, where a real girl called Ida Lewis keeps the lamp all by herself. When a boat tips over, she needs a lookout, and that’s {name}. Two chapters, 27 pages.',
+    pages: 27,
+    load: () => import('./starter/lighthouse-at-farthing-point-2'),
+  },
+  {
     id: 'how-lumis-tail-learned-to-glow',
     title: 'How Lumi’s Tail Learned to Glow',
     mood: 'bedtime',

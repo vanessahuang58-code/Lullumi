@@ -67,6 +67,7 @@ import lighthouseAtFarthingPoint1 from './lighthouse-at-farthing-point-1';
 import bellUnderTheLake1 from './bell-under-the-lake-1';
 import mummyWhoLostHisName from './mummy-who-lost-his-name';
 import aliensWhoCameForTheWeekend from './aliens-who-came-for-the-weekend';
+import lighthouseAtFarthingPoint2 from './lighthouse-at-farthing-point-2';
 import cinderella from './cinderella';
 import clapStompWiggleRocket from './clap-stomp-wiggle-rocket';
 import clockThatRanBackwards from './clock-that-ran-backwards';
@@ -1039,6 +1040,7 @@ export const starterStories: readonly StarterStory[] = [
   bellUnderTheLake1,
   mummyWhoLostHisName,
   aliensWhoCameForTheWeekend,
+  lighthouseAtFarthingPoint2,
   ...friendsBooks,
   cinderella,
   ...fableStories,

@@ -53,4 +53,14 @@ export default {
     ],
     props: ['stars'],
   },
+  'lighthouse-at-farthing-point-2': {
+    sky: 'dusk',
+    ground: 'sea',
+    subjects: [
+      S('lighthouse', 440, 400, 0.9),
+      S('boat', 230, 570, 0.8),
+      kid(230, 520, 0.42, { mouth: 'smile' }),
+    ],
+    props: ['stars'],
+  },
 };
