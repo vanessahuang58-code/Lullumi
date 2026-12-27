@@ -76,8 +76,8 @@ export function filesIn(folder) {
 }
 
 /** Sends files (`{ name, body }`) many at a time, because each request counts toward a daily limit. */
-export async function sendFiles(path, files) {
-  await sendAll(bundles(files), (body) => call(path, { method: 'PUT', body }));
+export async function sendFiles(path, files, maxFiles) {
+  await sendAll(bundles(files, maxFiles), (body) => call(path, { method: 'PUT', body }));
 }
 
 /** Runs `send` for every item, a few at a time. */

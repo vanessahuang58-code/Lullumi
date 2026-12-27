@@ -39,10 +39,10 @@ const noted = await fetch(`https://preview.lullumi.app/shared/${note.name}`, { m
 const missing = new Set(noted ? [] : wanted);
 if (missing.size > 0) for (const name of await listAll('voice')) missing.delete(name.slice(0, 32));
 const before = missing.size;
-await sendFiles(
-  'voice',
-  older.filter(({ name }) => missing.delete(name.slice(0, 32))),
-);
+// Half as many in a request as usual: with tens of thousands to send, the publisher
+// ran out of its time for a request with 50 (Cloudflare's error 1102), again and again.
+const sendVoice = (files) => sendFiles('voice', files, 25);
+await sendVoice(older.filter(({ name }) => missing.delete(name.slice(0, 32))));
 
 async function github(url, accept) {
   const response = await fetch(url, {
@@ -79,7 +79,7 @@ if (missing.size > 0) {
   for (const { url } of assets) {
     if (missing.size === 0) break;
     const tar = await (await github(url, 'application/octet-stream')).arrayBuffer();
-    await sendFiles('voice', missingIn(Buffer.from(tar)));
+    await sendVoice(missingIn(Buffer.from(tar)));
   }
 }
 if (missing.size > 0) {
