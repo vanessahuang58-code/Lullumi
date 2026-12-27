@@ -1,7 +1,6 @@
-import { a11yState, Button, Inline, Stack, Text } from '@reactive/silk-native';
+import { Button, Inline, Stack, Text } from '@reactive/silk-native';
 import { Link, Stack as Screen, useLocalSearchParams, useRouter } from 'expo-router';
 import { Suspense } from 'react';
-import { StyleSheet, Text as Words } from 'react-native';
 
 import { useTimeOfDay } from '@/modes/useMode';
 import {
@@ -17,7 +16,7 @@ import {
 import { MadeShelf } from '@/stories/MadeShelf';
 import { ShelfRow, storyCount } from '@/stories/ShelfRow';
 import { StoryCard } from '@/stories/StoryCard';
-import { brand } from '@/theme/palette';
+import { ChoiceChips } from '@/ui/ChoiceChips';
 import { Glass } from '@/ui/Glass';
 import { SkyPage } from '@/ui/Page';
 import { PageTitle } from '@/ui/PageTitle';
@@ -27,9 +26,9 @@ import { useWide } from '@/ui/wide';
 
 type Shelf = Mood | 'all';
 
-const shelves: readonly { value: Shelf; label: string }[] = [
-  { value: 'all', label: '📚 All' },
-  ...moodList.map((mood) => ({ value: mood, label: moodLabel(mood) })),
+const shelves: readonly { value: Shelf; text: string }[] = [
+  { value: 'all', text: '📚 All' },
+  ...moodList.map((mood) => ({ value: mood, text: moodLabel(mood) })),
 ];
 
 /**
@@ -67,30 +66,13 @@ export function Library() {
             </Link>
           </Inline>
 
-          <Inline
-            gap="2"
-            wrap="wrap"
-            accessibilityRole="radiogroup"
-            accessibilityLabel="Kind of story"
-          >
-            {shelves.map(({ value, label }) => {
-              const selected = value === shelf;
-              return (
-                <Button
-                  key={value}
-                  tone="accent"
-                  variant={selected ? 'solid' : 'soft'}
-                  size={wide ? 'lg' : 'sm'}
-                  style={[tapSize.least, selected && styles.picked]}
-                  accessibilityRole="radio"
-                  {...a11yState({ checked: selected })}
-                  onPress={() => router.setParams({ mood: value === fallback ? undefined : value })}
-                >
-                  {selected ? <Words style={styles.pickedWords}>{label}</Words> : label}
-                </Button>
-              );
-            })}
-          </Inline>
+          <ChoiceChips
+            label="Kind of story"
+            options={shelves}
+            value={shelf}
+            size={wide ? 'lg' : 'sm'}
+            onChange={(value) => router.setParams({ mood: value === fallback ? undefined : value })}
+          />
 
           {/* Saved stories are only known once the page is running. */}
           {hydrated ? (
@@ -119,9 +101,3 @@ export function Library() {
     </SkyPage>
   );
 }
-
-const styles = StyleSheet.create({
-  picked: { backgroundImage: brand.spark },
-  // Light in dark mode too, where a button's own words are dark.
-  pickedWords: { color: brand.moonlight, fontWeight: 700 },
-});
