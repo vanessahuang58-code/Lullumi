@@ -10,7 +10,7 @@ const step1: PageTexts = [
   'Tangly snow! Silly cow!',
   'Square snow. Tick, tick, tick.',
   'Brrr! Poor little hedgehog.',
-  '{name} finds a tin.',
+  'Back up! {name} finds a tin.',
   'One old snowflake. So pretty!',
   '“We made it!”',
   'Holes and stitches. Both!',
