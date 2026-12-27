@@ -163,6 +163,15 @@ describe('say with recordings', () => {
     expect(onDone.mock.calls).toEqual([['said']]);
   });
 
+  it('leaves only a part whose recordings can’t load to the device', async () => {
+    narrateAs({ time: 'day', name: 'Zephyrine', page: 0, pages: 20 });
+    mockRecordingOf.mockRejectedValueOnce(new Error('offline'));
+    say('Hello, Zephyrine. The end.');
+    (speak.mock.lastCall?.[1] as { onDone: () => void }).onDone();
+    await waitFor(() => expect(speak).toHaveBeenCalledTimes(2));
+    expect(speak.mock.lastCall?.[0]).toBe('The end.');
+  });
+
   it('says no more once hushed during the device’s part', () => {
     narrateAs({ time: 'day', name: 'Zephyrine', page: 0, pages: 20 });
     say('Hello, Zephyrine. The end.');

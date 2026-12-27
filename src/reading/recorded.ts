@@ -77,8 +77,12 @@ function withNameSlot(text: string, name: string): string {
   return text.replace(new RegExp(`(^|[^\\p{L}])${escaped}(?!\\p{L})`, 'gu'), `$1${nameSlot}`);
 }
 
-/** Recordings to play as one, or words that need the device's voice. */
-export type Part = readonly Clip[] | string;
+/** Words to say without a change of voice. */
+export interface Part {
+  readonly words: string;
+  /** The recordings that say them, to play as one; without them the device's voice does. */
+  readonly clips?: readonly Clip[];
+}
 
 /**
  * What says `text`, in order: its recordings, with the device's voice for only
@@ -88,7 +92,7 @@ export type Part = readonly Clip[] | string;
 export function partsFor(manifest: NarrationManifest, text: string, name: string): readonly Part[] {
   const slug = nameSlug(name);
   const nameAt = manifest.names.findIndex((known) => nameSlug(known) === slug);
-  const parts: (Clip[] | string)[] = [];
+  const parts: { words: string; clips?: Clip[] }[] = [];
   // Not a plain lookup, which would find "constructor" and the like in any object.
   const piecesOf = (sentence: string) =>
     Object.hasOwn(manifest.sentences, sentence) ? manifest.sentences[sentence] : undefined;
@@ -97,31 +101,32 @@ export function partsFor(manifest: NarrationManifest, text: string, name: string
     const printed = sentence.replaceAll(nameSlot, () => name);
     // The words as printed come first: a name can also be a word or friend in the story.
     const pieces = piecesOf(printed) ?? piecesOf(sentence);
-    if (pieces === undefined) return [text];
-    const last = parts.at(-1);
-    if (nameAt === -1 && pieces.some((piece) => Object.hasOwn(slotKeys, piece))) {
-      if (typeof last === 'string') parts[parts.length - 1] = `${last} ${printed}`;
-      else parts.push(printed);
-      continue;
+    if (pieces === undefined) return [{ words: text }];
+    const unknownName = nameAt === -1 && pieces.some((piece) => Object.hasOwn(slotKeys, piece));
+    let part = parts.at(-1);
+    if (part !== undefined && (part.clips === undefined) === unknownName) {
+      part.words += ` ${printed}`;
+    } else {
+      part = { words: printed, clips: unknownName ? undefined : [] };
+      parts.push(part);
     }
-    const clips = Array.isArray(last) ? last : [];
-    if (clips !== last) parts.push(clips);
-    let pause = parts.length > 1 || clips.length > 0 ? sentencePause : 0;
+    if (part.clips === undefined) continue;
+    let pause = parts.length > 1 || part.clips.length > 0 ? sentencePause : 0;
     for (const piece of pieces) {
       if (typeof piece === 'number') {
         pause = piece;
         continue;
       }
       const slot = slotKeys[piece];
-      if (slot === undefined) clips.push({ file: `${piece}.mp3`, pause });
+      if (slot === undefined) part.clips.push({ file: `${piece}.mp3`, pause });
       else {
         const file = `names/${Math.floor(nameAt / manifest.namesPerFile)}.json`;
-        clips.push({ file, key: slug + slot, pause });
+        part.clips.push({ file, key: slug + slot, pause });
       }
       pause = 0;
     }
   }
-  return parts.length > 0 ? parts : [text];
+  return parts.length > 0 ? parts : [{ words: text }];
 }
 
 /**

@@ -40,7 +40,7 @@ export const getRecordings = new Endpoint(
   async (): Promise<Recordings> => {
     const folder = `${Constants.expoConfig?.experiments?.baseUrl ?? ''}/narration/`;
     const response = await fetch(`${folder}manifest.json`, {
-      signal: AbortSignal.timeout?.(5_000),
+      signal: AbortSignal.timeout?.(20_000),
     });
     if (!response.ok) throw new Error('No recordings on this site');
     return { folder, manifest: (await response.json()) as NarrationManifest };
@@ -79,9 +79,9 @@ export function recordingsPending(): Promise<void> | undefined {
   return loading;
 }
 
-/** What says `text`, in order: recordings where there are any, else words for the device. */
+/** What says `text`, in order; without a list of recordings, the device says it all. */
 export function partsOf(text: string): readonly Part[] {
-  return recordings ? partsFor(recordings.manifest, text, narration.name) : [text];
+  return recordings ? partsFor(recordings.manifest, text, narration.name) : [{ words: text }];
 }
 
 /**

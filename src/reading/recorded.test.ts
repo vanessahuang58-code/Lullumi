@@ -37,9 +37,9 @@ describe('sentences', () => {
 
 /** The recordings, for words that have them all, with no part left to the device. */
 const clipsFor = (...args: Parameters<typeof partsFor>) => {
-  const [clips, ...more] = partsFor(...args);
-  if (typeof clips !== 'object' || more.length > 0) throw new Error('Not all recorded');
-  return clips;
+  const [part, ...more] = partsFor(...args);
+  if (part?.clips === undefined || more.length > 0) throw new Error('Not all recorded');
+  return part.clips;
 };
 
 /** The recordings in order: each one's file, and which one of a file of names. */
@@ -116,23 +116,23 @@ describe('partsFor', () => {
   });
 
   it('leaves a word every object has to the device', () => {
-    expect(partsFor(manifest, 'constructor', '')).toEqual(['constructor']);
+    expect(partsFor(manifest, 'constructor', '')).toEqual([{ words: 'constructor' }]);
   });
 
   it('leaves only the sentences with a name that was not recorded to the device', () => {
     const text =
       'Lucky nods. With Zephyrine, Mabel laughs. The boat floats up to Zephyrine. Lucky nods.';
     expect(partsFor(manifest, text, 'Zephyrine')).toEqual([
-      [{ file: 'b2.mp3', pause: 0 }],
-      'With Zephyrine, Mabel laughs. The boat floats up to Zephyrine.',
-      [{ file: 'b2.mp3', pause: 0.55 }],
+      { words: 'Lucky nods.', clips: [{ file: 'b2.mp3', pause: 0 }] },
+      { words: 'With Zephyrine, Mabel laughs. The boat floats up to Zephyrine.' },
+      { words: 'Lucky nods.', clips: [{ file: 'b2.mp3', pause: 0.55 }] },
     ]);
   });
 
   it('leaves it all to the device when another sentence was not recorded', () => {
     const text = 'Mabel has the hiccups! Something new.';
-    expect(partsFor(manifest, text, '')).toEqual([text]);
-    expect(partsFor(manifest, '', '')).toEqual(['']);
+    expect(partsFor(manifest, text, '')).toEqual([{ words: text }]);
+    expect(partsFor(manifest, '', '')).toEqual([{ words: '' }]);
   });
 });
 
