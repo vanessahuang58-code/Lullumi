@@ -10,6 +10,7 @@ import numpy as np
 from page_prompt import build, positive, read_recipe, style_lines
 from painter import Painter, schedule
 from PIL import Image
+from tweak import tweak
 
 RED, GREEN, BLUE = (255, 0, 0), (0, 255, 0), (0, 0, 255)
 
@@ -186,6 +187,31 @@ class PagePromptTest(unittest.TestCase):
     def test_says_which_style_lines_did_not_fit(self):
         prompt = build(self.plan, self.recipe, lambda text: 600 if 'thread' in text else 10)
         self.assertEqual(prompt.left_out, ['Line'])
+
+
+class TweakTest(unittest.TestCase):
+    def setUp(self):
+        rows, columns = np.mgrid[0:120, 0:120]
+        sky = np.stack([40 + columns // 4, 60 + rows // 4, 150 + columns // 8], axis=-1)
+        self.clean = Image.fromarray(sky.astype(np.uint8))
+        self.page = self.clean.copy()
+        self.page.paste(RED, (70, 40, 90, 60))
+        self.spot = [(65, 35), (95, 35), (95, 65), (65, 65)]
+
+    def assert_fixed(self, fixed):
+        difference = np.abs(np.array(fixed, int) - np.array(self.clean, int))
+        self.assertLessEqual(difference.max(), 4)
+
+    def test_covers_a_stray_thing_with_a_clean_part_in_the_colors_around_it(self):
+        self.assert_fixed(tweak(self.page, self.spot, self.page, move=(-50, 20)))
+
+    def test_takes_the_good_version_from_another_try_and_matches_its_colors(self):
+        lighter = Image.fromarray(np.array(self.clean) + 30)
+        self.assert_fixed(tweak(self.page, self.spot, lighter))
+
+    def test_refuses_a_clean_part_outside_the_page(self):
+        with self.assertRaises(ValueError):
+            tweak(self.page, self.spot, self.page, move=(-80, 0))
 
 
 if __name__ == '__main__':

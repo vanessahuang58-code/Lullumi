@@ -55,6 +55,37 @@ reaches the painter:
 klein reads 512 tokens and drops the rest without a word. The plan goes first, then as much of the
 style recipe as fits, and the command names the style lines it left out.
 
+## Fix one small mistake
+
+`tweak.py` covers a stray star, tail or button with a clean part of the same page, or with the good
+version of that spot from another try, and blends it into the colors around it. It uses no AI, takes a
+second and leaves the rest of the page untouched. Look at the result: next to a dark outline the blend
+can leave a smudge. If it shows, or if the mistake is in a hand or a face, repaint the page.
+
+```sh
+python tweak.py page.png --spot 180,600 310,600 310,780 180,780 --move -130 0 --out fixed.png
+python tweak.py seed-1.png --spot 400,500 520,500 460,620 --take-from seed-3.png --out fixed.png
+```
+
+## Score out of ten
+
+`score.py` paints the ten pages in `test-pages.json`, always with the same words and seeds. A page is
+clean when every one of its checks holds, and the score is how many come out clean on the first try.
+Count tweaked pages separately. None of the ten scenes is in the teaching pictures.
+
+```sh
+python score.py --out scores/before
+python score.py --lora crayon.safetensors --trigger --out scores/after
+```
+
+## Teach a style
+
+Put the picked pictures and their captions in a folder named `pictures` beside a copy of
+`training.json`, then run `mflux-train --config training.json`. The settings are for a Mac with 24 GB:
+18 pictures, 60 rounds, 512 pixels, on klein's base model (Apache 2.0). A checkpoint is saved every 90
+steps, and `mflux-train --resume <checkpoint.zip>` goes on after a stop. Each zip holds an
+`adapter.safetensors` for `--lora`. The best one is often not the last: compare a few by eye.
+
 ## Tried and dropped
 
 On the Mac, repainting only a marked spot, zoomed in, gave no usable hand in 12 tries: klein copied the
