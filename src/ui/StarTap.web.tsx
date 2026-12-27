@@ -1,4 +1,5 @@
 import { Asset } from 'expo-asset';
+import type { CSSProperties } from 'react';
 
 import leaping from '@/assets/brand/opening/leaping.webp';
 import night from '@/assets/brand/opening/night.webp';
@@ -10,30 +11,50 @@ import { brand, sans } from '@/theme/palette';
 
 import type { StarTapProps } from './StarTap';
 
-/** The clouds a star hides behind: the middle, in percent of the sky, and when it peeks out. */
+/** The clouds a star hides behind: the middle, in percent of the sky, and how far into a round's
+    `peek` it comes out. */
 const clouds = [
-  { left: 20, top: 45, wait: 0.2 },
-  { left: 78, top: 42, wait: 2.1 },
-  { left: 50, top: 56, wait: 1.1 },
-  { left: 17, top: 74, wait: 3 },
-  { left: 83, top: 73, wait: 0.7 },
+  { left: 20, top: 45, wait: 0.04 },
+  { left: 78, top: 42, wait: 0.46 },
+  { left: 50, top: 56, wait: 0.24 },
+  { left: 17, top: 74, wait: 0.65 },
+  { left: 83, top: 73, wait: 0.15 },
 ] as const;
 
-/** The stars that zoom across the sky and out again: how high, and when. */
+/** The stars that zoom across the sky and out again: how high, and which way. */
 const zooms = [
-  { top: 29, wait: 1.4, back: false },
-  { top: 50, wait: 3.6, back: true },
-  { top: 66, wait: 5.6, back: false },
+  { top: 29, way: 'over' },
+  { top: 50, way: 'back' },
+  { top: 66, way: 'over' },
+  { top: 38, way: 'loop' },
+  { top: 58, way: 'back' },
+  { top: 33, way: 'loop' },
+  { top: 46, way: 'over' },
 ] as const;
 
-const total = clouds.length + zooms.length;
+/**
+ * Each round is harder: seconds for a star to peek and to zoom, how many zoom, and how far up and
+ * down they swing. A missed star always comes again, so little fingers can win the last one too.
+ */
+const rounds = [
+  { title: 'Catch all the stars!', peek: 4.6, zoom: 9, zooming: 3, swing: 1 },
+  { title: 'You did it! Now faster!', peek: 3.8, zoom: 7.2, zooming: 4, swing: 1.6 },
+  { title: 'Wow! Even more stars!', peek: 3.2, zoom: 5.9, zooming: 5, swing: 2.2 },
+  { title: 'Look out, wild stars!', peek: 2.7, zoom: 4.9, zooming: 6, swing: 2.8 },
+  { title: 'Super fast stars!', peek: 2.3, zoom: 4.2, zooming: 7, swing: 3.4 },
+] as const;
+
+/** Seconds the astronaut kid cheers before the next round's stars come. */
+const cheer = 1.6;
 
 /**
  * A little game while a page loads, or while there's no internet: stars peek out from behind
- * clouds and zoom through the sky, and when all are caught the astronaut kid cheers.
+ * clouds and zoom through the sky. When all are caught the astronaut kid cheers, and a faster
+ * round begins.
  *
  * Most of a slow wait is for the app's scripts, and without internet there are none, so the game
  * works without any: each star is a checkbox, the styles do the rest, and "Again" resets the form.
+ * Every round's stars are there from the start, out of sight until the round before is won.
  *
  * It fills the waiting place, and makes room for itself where that is one short line in a page.
  * It comes in after a second, so a quick page never flashes it.
@@ -45,38 +66,65 @@ export function StarTap({ text, now }: StarTapProps) {
       <div className={now ? 'star-tap-room star-tap-now' : 'star-tap-room'} />
       <form className={now ? 'star-tap star-tap-now' : 'star-tap'} autoComplete="off">
         <Art source={night} className="star-tap-sky" />
-        {/* The count starts here: it can't come in from the form, which keeps its own sizes. */}
+        {/* The counts start here: they can't come in from the form, which keeps its own sizes. */}
         <span className="star-tap-kid">
-          <Art source={striding} className="star-tap-ask" />
-          <Art source={leaping} className="star-tap-cheer" />
+          {rounds.map((_, n) => (
+            <span key={n} className={`star-tap-turn star-tap-${n}`}>
+              <Art source={striding} />
+              {n > 0 && <Art source={leaping} />}
+            </span>
+          ))}
+          <Art source={leaping} className={`star-tap-won star-tap-${rounds.length}`} />
         </span>
-        {clouds.map(({ left, top, wait }, n) => (
-          <span key={n} className="star-tap-cloud" style={{ left: `${left}%`, top: `${top}%` }}>
-            <Star n={n} className="star-tap-peek" wait={wait} />
+        {clouds.map(({ left, top, wait }, c) => (
+          <span key={c} className="star-tap-cloud" style={{ left: `${left}%`, top: `${top}%` }}>
+            {rounds.map(({ peek }, n) => (
+              <Star
+                key={n}
+                n={c}
+                className={`star-tap-peek star-tap-${n}`}
+                style={{ animationDuration: `${peek}s`, animationDelay: after(n, wait * peek) }}
+              />
+            ))}
             {/* In front, so a hidden star can't be caught through it. */}
             <Art source={puff} />
           </span>
         ))}
-        {zooms.map(({ top, wait, back }, n) => (
-          <span
-            key={n}
-            className={back ? 'star-tap-zoom star-tap-back' : 'star-tap-zoom'}
-            style={{ top: `${top}%`, animationDelay: `${wait}s` }}
-          >
-            <Star n={clouds.length + n} />
-          </span>
-        ))}
+        {rounds.map(({ zoom, zooming, swing }, n) =>
+          zooms.slice(0, zooming).map(({ top, way }, z) => (
+            <span
+              key={`${n} ${z}`}
+              className={`star-tap-zoom star-tap-${way} star-tap-${n}`}
+              style={
+                {
+                  top: `${top}%`,
+                  animationDuration: `${zoom}s`,
+                  animationDelay: after(n, ((z + 0.5) / zooming) * zoom),
+                  '--swing': swing,
+                } as CSSProperties
+              }
+            >
+              <Star n={clouds.length + z} />
+            </span>
+          )),
+        )}
         {/* After the stars, so it can count the caught ones. */}
         <div className="star-tap-words">
-          <b className="star-tap-ask">Catch all the stars!</b>
-          <b className="star-tap-cheer">You caught them all!</b>
+          {rounds.map(({ title }, n) => (
+            <b key={n} className={`star-tap-turn star-tap-${n}`}>
+              {title}
+            </b>
+          ))}
+          <b className={`star-tap-won star-tap-${rounds.length}`}>You caught them all!</b>
           {/* `Waiting` already says it to screen readers. */}
           <span aria-hidden>{text}</span>
-          <b className="star-tap-count">
-            <Art source={star} />
-          </b>
+          {rounds.map((_, n) => (
+            <b key={n} className={`star-tap-count star-tap-turn star-tap-${n}`}>
+              <Art source={star} />
+            </b>
+          ))}
         </div>
-        <button type="reset" className="star-tap-cheer star-tap-again">
+        <button type="reset" className={`star-tap-won star-tap-again star-tap-${rounds.length}`}>
           Again!
         </button>
       </form>
@@ -84,17 +132,20 @@ export function StarTap({ text, now }: StarTapProps) {
   );
 }
 
+/** A delay from the start of round `n`, whose stars let the kid cheer first. */
+const after = (n: number, seconds: number) => `${(seconds + (n && cheer)).toFixed(2)}s`;
+
 function Star({
   n,
   className = '',
-  wait = 0,
+  style,
 }: {
   readonly n: number;
   readonly className?: string;
-  readonly wait?: number;
+  readonly style?: CSSProperties;
 }) {
   return (
-    <span className={`star-tap-star ${className}`} style={{ animationDelay: `${wait}s` }}>
+    <span className={`star-tap-star ${className}`} style={style}>
       <input type="checkbox" aria-label={`Star ${n + 1}`} />
       <Art source={star} className="star-tap-body" />
       <Art source={spark} className="star-tap-spark" />
@@ -115,8 +166,17 @@ function Art({ source, className }: { readonly source: number; readonly classNam
   );
 }
 
-/** Once every star is caught. */
-const all = '.star-tap:not(:has(input:not(:checked)))';
+/** Class `star-tap-n` is for round n: its stars, its words, its kid. After the last comes the win. */
+const perRound = rounds
+  .map(({ zooming }, n) => {
+    const playing = `:has(.star-tap-${n} input:not(:checked))`;
+    return `
+.star-tap${playing} .star-tap-${n + 1}{display:none}
+.star-tap:not(${playing}) .star-tap-turn.star-tap-${n}{display:none}
+.star-tap-${n} input:checked{counter-increment:caught-${n}}
+.star-tap-count.star-tap-${n}::after{content:counter(caught-${n}) " / ${clouds.length + zooming}"}`;
+  })
+  .join('');
 
 const css = `
 .star-tap{position:absolute;inset:0;overflow:hidden;container-type:size;background:${brand.night};color:${brand.moonlight};font-family:${sans};text-align:center;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;animation:star-tap-in .5s 1s both}
@@ -129,18 +189,18 @@ const css = `
 .star-tap-words>span{display:block;opacity:.9}
 .star-tap .star-tap-count{display:flex;justify-content:center;align-items:center;gap:4px;margin-top:4px;font-size:24px}
 .star-tap-count img{width:34px;height:34px}
-.star-tap-kid{counter-reset:caught}
-.star-tap input:checked{counter-increment:caught}
-.star-tap-count::after{content:counter(caught) " / ${total}"}
+.star-tap-kid{counter-reset:${rounds.map((_, n) => `caught-${n}`).join(' ')}}
 .star-tap-cloud{position:absolute;width:clamp(96px,36vmin,200px);width:clamp(96px,36cqmin,200px);aspect-ratio:300/220;translate:-50% -50%}
 .star-tap .star-tap-cloud>img{position:absolute;inset:0;width:100%;height:100%;pointer-events:auto}
 .star-tap-star{position:absolute;left:18%;bottom:12%;width:64%;aspect-ratio:1}
-.star-tap-peek{animation:star-tap-peek 4.6s ease-in-out infinite both}
-.star-tap-zoom{position:absolute;left:0;width:100%;height:0;pointer-events:none;animation:star-tap-zoom 7s linear infinite both}
+.star-tap-peek{animation:star-tap-peek ease-in-out infinite both}
+.star-tap-zoom{position:absolute;left:0;width:100%;height:0;pointer-events:none;animation:star-tap-over linear infinite both}
 .star-tap-back{animation-name:star-tap-back}
-.star-tap-zoom .star-tap-star{left:50%;bottom:auto;width:clamp(68px,20vmin,120px);width:clamp(68px,20cqmin,120px);translate:-50% -50%;pointer-events:auto;animation:star-tap-spin 3s linear infinite}
+.star-tap-loop{animation-name:star-tap-loop}
+.star-tap-zoom .star-tap-star{left:50%;bottom:auto;width:clamp(68px,20vmin,120px);width:clamp(68px,20cqmin,120px);translate:-50% -50%;animation:star-tap-spin 3s linear infinite}
 .star-tap-star:has(input:checked),.star-tap-zoom:has(input:checked){animation-play-state:paused}
 .star-tap-star input{position:absolute;inset:-12%;width:124%;height:124%;margin:0;opacity:0;cursor:inherit;z-index:1}
+.star-tap-zoom .star-tap-star input{inset:-30%;width:160%;height:160%;pointer-events:auto}
 .star-tap-star img{position:absolute;inset:0;width:100%;height:100%}
 .star-tap-star input:focus-visible+img{outline:3px solid ${brand.moonlight};border-radius:50%}
 .star-tap-star input:checked{pointer-events:none}
@@ -148,20 +208,24 @@ const css = `
 .star-tap-spark{opacity:0}
 .star-tap-star input:checked~.star-tap-spark{animation:star-tap-spark .7s .15s ease-out}
 .star-tap-kid{position:absolute;left:50%;bottom:3%;height:24%;aspect-ratio:360/460;translate:-50% 0;animation:star-tap-float 4s ease-in-out infinite alternate}
-.star-tap-kid img{width:100%;height:100%}
-.star-tap .star-tap-cheer{display:none}
-${all} .star-tap-ask{display:none}
-${all} .star-tap-cheer{display:revert;animation:star-tap-cheer .6s ease-out}
-.star-tap .star-tap-again{position:absolute;left:0;right:0;margin:auto;width:fit-content;top:36%;min-height:56px;padding:0 32px;border:0;border-radius:28px;background:${brand.moonlight};color:${brand.night};font:700 22px ${sans};cursor:inherit}
+.star-tap-kid img{position:absolute;inset:0;width:100%;height:100%}
+.star-tap-turn>img:nth-child(2){opacity:0;animation:star-tap-cheer ${cheer}s ease-out}
+.star-tap-turn>img:first-child:not(:last-child){animation:star-tap-wait ${cheer}s}
+.star-tap-words .star-tap-turn:not(.star-tap-count){animation:star-tap-won .6s ease-out}
+.star-tap-won{animation:star-tap-won .6s ease-out}
+.star-tap .star-tap-again{position:absolute;left:0;right:0;margin:auto;width:fit-content;top:36%;min-height:56px;padding:0 32px;border:0;border-radius:28px;background:${brand.moonlight};color:${brand.night};font:700 22px ${sans};cursor:inherit}${perRound}
 @keyframes star-tap-in{from{opacity:0;visibility:hidden}to{opacity:1;visibility:visible}}
 @keyframes star-tap-room{to{height:min(420px,62vh)}}
 @keyframes star-tap-float{from{transform:translateY(-4%) rotate(-5deg)}to{transform:translateY(4%) rotate(6deg)}}
 @keyframes star-tap-peek{0%,30%,100%{transform:scale(.8)}42%,82%{transform:translateY(-68%) rotate(-8deg)}62%{transform:translateY(-74%) rotate(8deg)}}
-@keyframes star-tap-zoom{0%{transform:translate(-75%,20px)}30%{transform:translate(0,-24px)}60%,100%{transform:translate(75%,30px)}}
-@keyframes star-tap-back{0%{transform:translate(75%,-24px)}30%{transform:translate(0,24px)}60%,100%{transform:translate(-75%,-30px)}}
+@keyframes star-tap-over{0%{transform:translate(-75%,calc(var(--swing)*20px))}45%{transform:translate(0,calc(var(--swing)*-24px))}90%,100%{transform:translate(75%,calc(var(--swing)*30px))}}
+@keyframes star-tap-back{0%{transform:translate(75%,calc(var(--swing)*-24px))}45%{transform:translate(0,calc(var(--swing)*24px))}90%,100%{transform:translate(-75%,calc(var(--swing)*-30px))}}
+@keyframes star-tap-loop{0%{transform:translate(-75%,0)}30%{transform:translate(15%,calc(var(--swing)*20px))}44%{transform:translate(22%,calc(var(--swing)*-20px))}60%{transform:translate(-15%,calc(var(--swing)*-14px))}90%,100%{transform:translate(75%,calc(var(--swing)*10px))}}
 @keyframes star-tap-spin{to{transform:rotate(360deg)}}
 @keyframes star-tap-pop{40%{transform:scale(1.25);opacity:1}to{transform:scale(0);opacity:0}}
 @keyframes star-tap-spark{from{transform:scale(.4);opacity:1}to{transform:scale(1.9) rotate(60deg);opacity:0}}
-@keyframes star-tap-cheer{0%{transform:scale(.6)}45%{transform:scale(1.12) translateY(-10%)}100%{transform:none}}
-@media (prefers-reduced-motion:reduce){.star-tap *{animation:none!important}.star-tap-peek{transform:translateY(-68%)}.star-tap-back{transform:translateX(18%)}.star-tap-star input:checked~img{opacity:0}}
+@keyframes star-tap-wait{0%,99%{opacity:0}}
+@keyframes star-tap-cheer{0%{transform:scale(.6)}30%{transform:scale(1.12) translateY(-10%)}60%{transform:none}80%{transform:translateY(-8%)}0%,99%{opacity:1}}
+@keyframes star-tap-won{0%{transform:scale(.6)}45%{transform:scale(1.12) translateY(-10%)}100%{transform:none}}
+@media (prefers-reduced-motion:reduce){.star-tap *{animation:none!important}.star-tap-peek{transform:translateY(-68%)}.star-tap-back{transform:translateX(18%)}.star-tap-loop{transform:translateX(-18%)}.star-tap-star input:checked~img{opacity:0}}
 `;
