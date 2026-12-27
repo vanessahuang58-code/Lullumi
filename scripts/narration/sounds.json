@@ -1,5 +1,6 @@
 {
   "words": {
+    "sutton-ton": "sˌuːtoʊntˈoʊn",
     "st": "sˈeɪnt",
     "pl": "plˈʌ",
     "ms": "mˈɪz",
@@ -747,6 +748,9 @@
     },
     "construct": {
       "": "kənstɹˈʌkt"
+    },
+    "un": {
+      "": "ˈʌn"
     }
   },
   "by_phrase": {
