@@ -71,6 +71,7 @@ export function Glass({
 function Daylight({ shown, still }: { readonly shown: boolean; readonly still: boolean }) {
   return (
     <Animated.View
+      testID="daylight"
       pointerEvents="none"
       style={[
         styles.inside,
