@@ -35,7 +35,7 @@ ROWS = {
 # Where the background may show inside the outline: between arm and side, and between the legs.
 GAPS = {
     'girl': [(130, 225, 195, 335), (130, 335, 145, 362), (240, 225, 285, 360), (165, 330, 262, 560)],
-    'boy': [(95, 300, 145, 440), (225, 300, 275, 440), (120, 480, 260, 720)],
+    'boy': [(95, 300, 145, 440), (225, 300, 275, 440), (268, 455, 282, 475), (120, 480, 260, 720)],
 }
 slug = lambda name: name.lower().replace(' ', '-').replace("'", '')
 
@@ -91,7 +91,8 @@ def dress(kid, outfit, bottom, shoes):
         legs = frames(kid, 'legs', 2)
         c.put(legs[0], layers['legs'], SKIN)
         c.put(legs[1], layers['legs'])
-    if not tucked:
+    # a costume painted down to its own boots shows no other shoes
+    if not tucked and not outfit.get('shod'):
         put_shoes()
     if bottom:
         sheet = frames(kid, 'bottom-' + slug(bottom['name']), 2)
@@ -183,7 +184,7 @@ def looks(kid):
     own = {b['name']: b for b in layers['bottoms']}
     for outfit in layers['outfits']:
         for bottom in [own.get(outfit['bottom'])] if outfit.get('set') else loose:
-            for shoes in layers['shoeStyles']:
+            for shoes in layers['shoeStyles'][: 1 if outfit.get('shod') else None]:
                 yield kid, outfit, bottom, shoes
 
 

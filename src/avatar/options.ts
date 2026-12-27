@@ -20,12 +20,18 @@ export interface Outfit {
   readonly bottomColor?: string;
   /** The shoes it is put on with. */
   readonly shoes: string;
+  /** The colour those shoes have with it, when that differs from the shoes' own. */
+  readonly shoeColor?: string;
   /** A set: it is worn whole. */
   readonly set?: boolean;
   /** A set that always keeps its own colours, like a costume. */
   readonly own?: boolean;
   /** A dress that leaves the legs bare. */
   readonly bare?: boolean;
+  /** A costume painted down to its own boots, so no legs or other shoes show. */
+  readonly shod?: boolean;
+  /** Where a child gets it, when it isn't free from the start. The builder leaves it out until then. */
+  readonly from?: 'shop' | 'prize';
   /** Whether its hands rest in the pockets. */
   readonly pocket?: boolean;
 }
@@ -310,11 +316,18 @@ export function garmentColor(look: Clothed, garment: Garment, color: number): st
   const outfit = outfits[look.outfit] ?? outfits[0]!;
   const picked = garment !== 'shoes' && outfit.own ? undefined : clothColors[color]?.[1];
   if (picked) return picked;
-  if (garment === 'shoes') return (shoeStyles[look.shoeStyle] ?? shoeStyles[0]!).color;
+  if (garment === 'shoes') {
+    const shoes = shoeStyles[look.shoeStyle] ?? shoeStyles[0]!;
+    return (shoes.name === outfit.shoes && outfit.shoeColor) || shoes.color;
+  }
   if (garment === 'top') return outfit.color;
   const bottom = bottoms[bottomOf(look)];
   return (bottom?.name === outfit.bottom && outfit.bottomColor) || bottom?.color || outfit.color;
 }
+
+/** The outfits every child has from the start, as indexes into `outfits`. */
+export const freeOutfits = (kid: Kid): readonly number[] =>
+  kidLayers[kid].outfits.flatMap(({ from }, i) => (from ? [] : [i]));
 
 /** The shoes an outfit is put on with, as an index into `shoeStyles`. */
 export function shoesWith(kid: Kid, outfit: number): number {
