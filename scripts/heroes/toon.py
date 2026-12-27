@@ -150,17 +150,20 @@ def bald(B, p):
     d = ni.distance_transform_edt(S)
     e = np.exp(-((d / (26 * k)) ** 1.5))[..., None]
     skin = skin * (1 - e * np.array(getattr(B, "EDGE", (0.10, 0.075, 0.03))))
-    lashes = ~H & ~tan & ~grow(3) | P(B.KEEP.get(p, []))
+    brows = P(B.KEEP.get(p, []))
+    # brows too pale to stand out: all that is in their outlines stays
+    pale = brows & getattr(B, "BROWS", False)
+    lashes = ~H & ~tan & ~grow(3) | brows
     wipe = P(getattr(B, "WIPE", {}).get(p, []))
-    lashes &= ~(C(B.FOREHEAD) | wipe | clear) | P(B.KEEP.get(p, []))
+    lashes &= ~(C(B.FOREHEAD) | wipe | clear) | brows
     # brows and lids: dark pieces of their own, not crumbs of hair
     part, _ = ni.label(lashes & (v < B.INKV))
     size = np.bincount(part.ravel())
     size[0] = 0
-    lashes &= ni.binary_dilation(size[part] > 90 * k * k, iterations=2)
+    lashes &= ni.binary_dilation(size[part] > 90 * k * k, iterations=2) | pale
     near = S & (grow(int(B.SHADE * k)) | C(B.FOREHEAD) | wipe) & ~keep | patch
     lashes &= ~patch
-    brow = np.clip((B.INKV - v) / 60.0, 0, 1) * (lashes & ~grow(1))
+    brow = np.clip((B.INKV - v) / 60.0, 0, 1) * (lashes & (~grow(1) | pale & ~H))
     out = over(near & ~(lashes & (v > B.INKV)), skin, 1.0)
     # the line around the head, under ears and hands
     ink = np.zeros((*sh, 4), np.uint8)
@@ -246,6 +249,11 @@ def pieces(B, p, b, m, keep):
         whole = ni.binary_opening(ni.binary_fill_holes(whole & ~sky))
     if hasattr(B, "pale"):
         whole &= ~(poly(B.HANDS.get(p, []), sh) & B.pale(*hsv(b)))
+    if getattr(B, "FIRM", False):
+        # the ink around the child stays in front of the hair behind
+        rim = ni.binary_dilation(head | poly(B.BODY[p], sh), iterations=3)
+        ink = rim & (b.max(-1) < 130) & (cv2.absdiff(b, room).max(-1) > 40)
+        whole |= ni.binary_dilation(ink & ni.binary_dilation(whole, iterations=5))
     hero = whole | keep | near | (m > 0.5)
     for name, q in ("hero", hero), ("near", near), ("hand", keep & ~near):
         cv2.imwrite(f"{B.O}{name}{p}.png", (soft(q) * 255).astype(np.uint8))
