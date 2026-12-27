@@ -145,6 +145,7 @@ import holdingJson from './holding.json';
 import { kidSheets } from './kid-sheets';
 import { type Box, type Kid, kidLayers, paintedOutfit } from './options';
 import { prizeArt } from './prizeArt';
+import { shopWorn } from './shopWorn';
 
 /**
  * Every top again without its open hand, and hands out of their pockets, in the
@@ -313,7 +314,7 @@ export function strapOver(kid: Kid, outfit: number) {
 
 /** A held thing's sheet, and where it sits on the kid. Another colour of it ("boba:Taro") sits the same way. */
 export function heldThing(kid: Kid, frame: string) {
-  const source = held[kid][frame] ?? prizeArt[frame]?.[kid];
+  const source = held[kid][frame] ?? prizeArt[frame]?.[kid] ?? shopWorn[frame]?.[kid];
   const box = boxes.held[kid][frame.split(':')[0]!];
   return source && box ? { source, box } : undefined;
 }

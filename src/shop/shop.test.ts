@@ -5,6 +5,7 @@ import {
   accessories,
   freeHairColors,
   freeOutfits,
+  freeShoes,
   hairColors,
   kidLayers,
   kids,
@@ -17,6 +18,7 @@ import {
   ownAccessories,
   ownHairColors,
   ownOutfits,
+  ownShoes,
   prizeKey,
   wearPrize,
 } from '@/prizes/prizes';
@@ -41,9 +43,8 @@ describe('the shop', () => {
         if (sheet === 'hand') expect(heldThing(kid, frame)).toBeDefined();
         else if (sheet === 'hair')
           expect(glowHair[frame]![kid]).toHaveLength(kidLayers[kid].hair.length);
-        else
-          for (const f of [frame, ...(back ? [back] : []), ...parts])
-            expect(pieceFor(f, kid)?.source).toBeDefined();
+        else for (const f of [frame, ...parts]) expect(pieceFor(f, kid)?.source).toBeDefined();
+        if (back) expect(pieceFor(back, kid)?.source).toBeDefined();
       }
   });
 
@@ -61,6 +62,16 @@ describe('the shop', () => {
         expect(wearing).not.toEqual(look);
         expect(AvatarLook.process(wearing)).toMatchObject(wearing);
       }
+    }
+  });
+
+  it('swaps a costume with boots of its own for clothes that show new shoes', () => {
+    const pair = shopItems.find(({ kind }) => kind === 'shoes')!;
+    for (const kid of kids) {
+      const costume = kidLayers[kid].outfits.findIndex(({ shod }) => shod);
+      const look = wearPrize(wearOutfit(startingLook(kid), costume), pair);
+      expect(kidLayers[kid].outfits[look.outfit]!.shod).toBeFalsy();
+      expect(kidLayers[kid].shoeStyles[look.shoeStyle]!.name).toBe(pair.name);
     }
   });
 
@@ -142,6 +153,9 @@ describe('what the builder offers', () => {
       expect(ownOutfits(kid, ['outfit:Sea captain outfit'])).toHaveLength(free.length + 1);
       const costume = kidLayers[kid].outfits.findIndex(({ name }) => name.endsWith('hero'));
       expect(ownOutfits(kid, [], costume)).toEqual([costume, ...free]);
+      const boots = kidLayers[kid].shoeStyles.findIndex(({ name }) => name === 'Red Santa boots');
+      expect(ownShoes(kid, [], 0)).toEqual(freeShoes(kid));
+      expect(ownShoes(kid, ['shoes:Red Santa boots'], 0)).toEqual([boots, ...freeShoes(kid)]);
     }
   });
 

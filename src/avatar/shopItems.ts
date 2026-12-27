@@ -75,7 +75,17 @@ export interface ShopDesign {
   /** What it is, after its colour: "Pink beret". */
   readonly name: string;
   readonly frame: string;
-  readonly place: 'head' | 'neck' | 'ears';
+  readonly place: 'head' | 'neck' | 'ears' | 'back' | 'bag';
+  /** Whether the kid's hand closes around it. */
+  readonly held?: true;
+  /** Whether it has a part behind the kid. A hat always has. */
+  readonly back?: true;
+  /** Whether all of it is behind the kid. */
+  readonly behind?: true;
+  /** Whether what sticks up from the back shows in front of hair that hangs down there. */
+  readonly overHair?: true;
+  /** Whether it hangs so low that the friend moves aside for it. */
+  readonly low?: true;
   /** What the first one costs. Another colour of something the child has costs `anotherColor`. */
   readonly price: number;
   /** Whether hair tucks under it. */
@@ -91,6 +101,7 @@ export interface ShopDesign {
 export const anotherColor = 5;
 
 const hat = { place: 'head', hat: true } as const;
+const inHand = { place: 'bag', held: true } as const;
 const onHair = { place: 'head', clip: true } as const;
 export const shopDesigns: readonly ShopDesign[] = [
   {
@@ -290,6 +301,157 @@ export const shopDesigns: readonly ShopDesign[] = [
     place: 'neck',
     price: 35,
     colors: ['Gold', 'Silver', 'Pink', 'Blue'],
+  },
+  {
+    name: 'beret',
+    frame: 'beret',
+    ...hat,
+    price: 10,
+    colors: ['Pink', 'Red', 'Blue', 'Black', 'Cream'],
+  },
+  {
+    name: 'square-tile beret',
+    frame: 'tileBeret',
+    ...hat,
+    price: 15,
+    colors: ['Pink', 'Blue', 'Black', 'Purple'],
+  },
+  {
+    name: 'confetti party hat',
+    frame: 'party',
+    place: 'head',
+    price: 30,
+    colors: ['Pink', 'Blue', 'Purple', 'Gold', 'Rainbow'],
+  },
+  {
+    name: 'striped top hat',
+    frame: 'stripeHat',
+    ...hat,
+    price: 25,
+    colors: ['Purple', 'Red', 'Green', 'Pink'],
+  },
+  {
+    name: 'dragon wings',
+    frame: 'wings',
+    place: 'back',
+    behind: true,
+    price: 60,
+    colors: ['Dream purple', 'Dragon green', 'Ember red', 'Moonlight blue', 'Night black'],
+  },
+  {
+    name: 'bow and arrows',
+    frame: 'quiver',
+    place: 'back',
+    back: true,
+    overHair: true,
+    price: 50,
+    colors: ['Forest brown', 'Moon silver', 'Rose pink', 'Leaf green', 'Midnight blue'],
+  },
+  {
+    name: 'jester cape',
+    frame: 'cape',
+    place: 'back',
+    back: true,
+    price: 45,
+    colors: ['Ruby red', 'Royal purple', 'Emerald green', 'Bubblegum pink', 'Ocean blue'],
+  },
+  {
+    name: 'cloud umbrella',
+    frame: 'umbrella',
+    ...inHand,
+    back: true,
+    price: 30,
+    colors: ['Sky blue', 'Cotton candy pink', 'Starry night', 'Mint green', 'Lavender'],
+  },
+  {
+    name: 'happy balloon',
+    frame: 'balloon',
+    ...inHand,
+    back: true,
+    price: 15,
+    colors: ['Bubblegum pink', 'Sky blue', 'Sunny yellow', 'Mint green', 'Grape purple'],
+  },
+  {
+    name: 'lasso',
+    frame: 'lasso',
+    ...inHand,
+    low: true,
+    price: 20,
+    colors: ['Trail tan', 'Rodeo red', 'Sky blue', 'Rose pink', 'Rainbow'],
+  },
+  {
+    name: 'soda bottle',
+    frame: 'soda',
+    ...inHand,
+    price: 15,
+    colors: ['Lime green', 'Orange', 'Berry pink', 'Galaxy', 'Tie-dye'],
+  },
+  {
+    name: 'soda can',
+    frame: 'sodaCan',
+    ...inHand,
+    price: 10,
+    colors: ['Ocean teal', 'Silver', 'Lime green', 'Orange', 'Galaxy', 'Tie-dye'],
+  },
+  {
+    name: 'game controller',
+    frame: 'controller',
+    ...inHand,
+    price: 35,
+    colors: ['Clear teal', 'Clear pink', 'Clear purple', 'Clear orange', 'Clear blue'],
+  },
+];
+
+/** Shoes painted for the shop, in a few colours of their own. They come last in a kid's `shoeStyles`. */
+export const shopShoes: readonly {
+  /** What they are, after their colour: "Cherry red rain boots". */
+  readonly name: string;
+  readonly frame: string;
+  readonly price: number;
+  /** Whether they are so tall that trousers fall over them, or slim ones tuck in. */
+  readonly boots?: true;
+  readonly colors: readonly string[];
+}[] = [
+  {
+    name: 'rain boots',
+    frame: 'rain',
+    boots: true,
+    price: 15,
+    colors: ['Cherry red', 'Ocean blue', 'Bubblegum pink', 'Frog green', 'Grape purple'],
+  },
+  {
+    name: 'Santa boots',
+    frame: 'santa',
+    boots: true,
+    price: 25,
+    colors: ['Red', 'Pine green', 'Winter blue', 'Berry purple', 'Rose pink'],
+  },
+  {
+    name: 'jester shoes',
+    frame: 'jester',
+    boots: true,
+    price: 30,
+    colors: ['Royal purple', 'Ruby red', 'Emerald green', 'Bubblegum pink', 'Ocean blue'],
+  },
+  {
+    name: 'flying shoes',
+    frame: 'flying',
+    price: 40,
+    colors: ['Sky blue', 'Rose pink', 'Leaf green', 'Royal purple', 'Midnight'],
+  },
+  {
+    name: 'rollerblades',
+    frame: 'roller',
+    boots: true,
+    price: 40,
+    colors: ['Mint', 'Bubblegum pink', 'Lavender', 'Sky blue', 'Sunny yellow'],
+  },
+  {
+    name: 'ice skates',
+    frame: 'ice',
+    boots: true,
+    price: 40,
+    colors: ['Periwinkle', 'Snow white', 'Rose pink', 'Mint', 'Lavender'],
   },
 ];
 

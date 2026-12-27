@@ -14,7 +14,7 @@ import { AccessoryAlone } from '@/avatar/swatches';
 import { pretendStars } from '@/goals/goals';
 import { prizeKey, wearPrize } from '@/prizes/prizes';
 import { byDesign, getShop, itemsFor, priceNow, type ShopItem } from '@/shop/shop';
-import { TryOn } from '@/shop/TryOn';
+import { shopChoice, TryOn } from '@/shop/TryOn';
 import { useOwn } from '@/shop/useOwn';
 import { LumiHello } from '@/stickers/LumiHello';
 import { StarJar } from '@/stickers/StarJar';
@@ -59,7 +59,7 @@ const shelves = [
     has: (item: ShopItem) => item.kind === 'accessory' && !isMagic(item),
   },
   { name: 'Magic hair', has: isMagic },
-  { name: 'Outfits', has: (item: ShopItem) => item.kind === 'outfit' },
+  { name: 'Clothes', has: ({ kind }: ShopItem) => kind === 'outfit' || kind === 'shoes' },
 ] as const;
 
 const hello = 'Welcome to my shop!';
@@ -243,6 +243,7 @@ function pictureOf(item: ShopItem, look: LookValues) {
       accessoryChoice(look, a).render(pictureSize)
     );
   }
+  if (kind === 'shoes') return shopChoice(look, item).render(pictureSize);
   const worn = wearPrize(look, item);
   const choice =
     kind === 'hair'

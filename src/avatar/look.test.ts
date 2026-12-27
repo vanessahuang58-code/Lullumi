@@ -2,6 +2,7 @@ import { describe, expect, it } from '@jest/globals';
 
 import { heldThing, strapOver, topHolding } from './holding';
 import { kidSheets } from './kid-sheets';
+import { shopShoeArt } from './shopShoes';
 import {
   AvatarLook,
   lookFromSaved,
@@ -24,6 +25,7 @@ import {
   clothPatterns,
   companions,
   cutOf,
+  freeShoes,
   kidLayers,
   kids,
   markingsFor,
@@ -43,7 +45,7 @@ const starClip = named('Star clip');
 
 describe('accessories', () => {
   it('wears one in each place, keeping the last picked', () => {
-    expect(wearOnePerPlace([crown, star, tiara])).toEqual([tiara, star]);
+    expect(wearOnePerPlace([crown, star, tiara])).toEqual([star, tiara]);
   });
 
   it('swaps out the one already in that place', () => {
@@ -51,7 +53,18 @@ describe('accessories', () => {
   });
 
   it('swaps a hat for a clip, since both go on the head', () => {
-    expect(toggleAccessory([crown, star], starClip)).toEqual([starClip, star]);
+    expect(toggleAccessory([crown, star], starClip)).toEqual([star, starClip]);
+  });
+
+  it('leaves a hand free under wings, but not under a guitar, which is on the back too', () => {
+    const [wings, balloon, guitar] = [
+      'Ember red dragon wings',
+      'Sky blue happy balloon',
+      'Guitar',
+    ].map((name) => accessories.findIndex((a) => a.name === name)) as [number, number, number];
+    expect(wearOnePerPlace([wings, balloon])).toEqual([wings, balloon]);
+    expect(wearOnePerPlace([wings, balloon, guitar])).toEqual([guitar]);
+    expect(wearOnePerPlace([guitar, wings])).toEqual([wings]);
   });
 
   it('takes one off when picked again', () => {
@@ -428,7 +441,9 @@ describe('shoes', () => {
   it('have a sheet for each style, and every outfit names one of them', () => {
     for (const kid of kids) {
       const { shoeStyles, outfits } = kidLayers[kid];
-      expect(kidSheets[kid].shoes).toHaveLength(shoeStyles.length);
+      expect(kidSheets[kid].shoes).toHaveLength(freeShoes(kid).length);
+      for (const { sold } of shoeStyles)
+        if (sold) expect(shopShoeArt[sold.art]?.[kid]).toBeDefined();
       for (const { shoes } of outfits)
         if (shoes) expect(shoeStyles.map((s) => s.name)).toContain(shoes);
     }

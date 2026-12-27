@@ -1,5 +1,6 @@
 import kidLayersJson from './kid-layers.json';
 import petLayersJson from './pet-layers.json';
+import shopShoesJson from './shop-shoes.json';
 import { prizeHair, recolors, witchHats, type PrizeTheme } from './prizeItems';
 import {
   shopAccessories,
@@ -8,6 +9,7 @@ import {
   shopHeld,
   shopOutfits,
   shopSets,
+  shopShoes,
   wizardHat,
 } from './shopItems';
 
@@ -62,6 +64,43 @@ export interface Bottom {
   readonly slim?: boolean;
 }
 
+export interface ShoeStyle {
+  readonly name: string;
+  /** The colour they were painted in. */
+  readonly color: string;
+  readonly box: Box;
+  /** Whether they are so tall that trousers fall over them, or slim ones tuck in. */
+  readonly boots?: boolean;
+  /** What only shoes from the Lumi shop have: they always keep their own colours. */
+  readonly sold?: {
+    /** Their name in shopShoes.ts. */
+    readonly art: string;
+    /** What they are one colour of. */
+    readonly design: string;
+    /** In stars. */
+    readonly price: number;
+    /** How high slim trousers end that go into them, on a kid who has any. */
+    readonly mouth?: number;
+  };
+}
+
+/** Shoes from the shop, in each colour, where they sit on a kid. */
+const soldShoes = (kid: Kid) =>
+  shopShoes.flatMap(({ name, frame, boots, price, colors }) => {
+    const { box, mouth } = (
+      shopShoesJson as unknown as Readonly<
+        Record<string, Readonly<Record<Kid, { readonly box: Box; readonly mouth?: number }>>>
+      >
+    )[frame]![kid];
+    return colors.map((color): ShoeStyle => ({
+      name: `${color} ${name}`,
+      color: '#ffffff',
+      box,
+      ...(boots ? { boots } : {}),
+      sold: { art: `${frame}:${color}`, design: name, price, ...(mouth ? { mouth } : {}) },
+    }));
+  });
+
 /**
  * Each kid's painted layers: every hairstyle, top, bottom and pair of shoes is
  * cut to fit the same body, so any of them can be swapped in. Boxes say where a
@@ -79,14 +118,8 @@ export interface KidLayers {
   readonly face: Box;
   /** Bare legs, for skirts and shorts; the shoes bring the ankle. */
   readonly legs: Box;
-  /** The shoes this kid can wear with any outfit, and the colour each was painted in. */
-  readonly shoeStyles: readonly {
-    readonly name: string;
-    readonly color: string;
-    readonly box: Box;
-    /** Whether they are so tall that trousers fall over them, or slim ones tuck in. */
-    readonly boots?: boolean;
-  }[];
+  /** The shoes this kid can wear with any outfit. */
+  readonly shoeStyles: readonly ShoeStyle[];
   /** Where a bag hangs, and half the width of the fist that holds it. */
   readonly grip: readonly [number, number];
   readonly gripSize: number;
@@ -107,6 +140,7 @@ export const kidLayers = Object.fromEntries(
             return painted ? [{ ...painted, ...sold, from: 'shop' }] : [];
           }),
         ],
+        shoeStyles: [...layers.shoeStyles, ...soldShoes(kid as Kid)],
       },
     ],
   ),
@@ -382,6 +416,10 @@ export function garmentColor(look: Clothed, garment: Garment, color: number): st
 export const freeOutfits = (kid: Kid): readonly number[] =>
   kidLayers[kid].outfits.flatMap(({ from, price }, i) => (from || price ? [] : [i]));
 
+/** The shoes every child has from the start, as indexes into `shoeStyles`. */
+export const freeShoes = (kid: Kid): readonly number[] =>
+  kidLayers[kid].shoeStyles.flatMap(({ sold }, i) => (sold ? [] : [i]));
+
 /** The shoes an outfit is put on with, as an index into `shoeStyles`. */
 export function shoesWith(kid: Kid, outfit: number): number {
   const { outfits, shoeStyles } = kidLayers[kid];
@@ -395,7 +433,7 @@ export function shoesWith(kid: Kid, outfit: number): number {
  * Where an accessory goes. A kid wears one per place: picking another in the
  * same place swaps it. So there is one thing on the head, one on the face.
  */
-export type Place = 'head' | 'face' | 'ears' | 'neck' | 'bag';
+export type Place = 'head' | 'face' | 'ears' | 'neck' | 'back' | 'bag';
 
 /**
  * Accessories. `worn` ones are drawn around the kid's own head, `held` ones are
@@ -415,6 +453,12 @@ export interface Accessory {
   readonly only?: Kid;
   /** The part of it behind the whole kid. */
   readonly back?: string;
+  /** Whether all of it is behind the kid. */
+  readonly behind?: true;
+  /** What sticks up from the back, in front of hair that hangs down there. The part behind is then over that hair too. */
+  readonly over?: string;
+  /** Whether it is on the back as well as in the place it takes, so nothing else fits there. */
+  readonly onBack?: true;
   /** Whether that part stands apart from the front: then only the kid shows it, not its picture in the picker. */
   readonly apart?: true;
   /** Whether the part behind drifts outward and fades, like vapor. */
@@ -580,8 +624,9 @@ const freeAccessories = [
     frame: 'backpack',
     back: 'backpackBehind',
     only: 'boy',
+    onBack: true,
   },
-  { name: 'Guitar', place: 'bag', sheet: 'strap', frame: 'guitar' },
+  { name: 'Guitar', place: 'bag', sheet: 'strap', frame: 'guitar', onBack: true },
   { name: 'Ice cream', place: 'bag', sheet: 'hand', frame: 'cone' },
   { name: 'Ice pop', place: 'bag', sheet: 'hand', frame: 'pop' },
   { name: 'Star sword', place: 'bag', sheet: 'hand', frame: 'starSword', only: 'girl' },
@@ -657,17 +702,16 @@ export const accessories: readonly Accessory[] = [
     hat: true,
     tall: true,
   },
-  ...shopDesigns.flatMap(({ name, frame, place, price, hat, clip, parts = [], colors }) =>
+  ...shopDesigns.flatMap(({ name, frame, colors, held, back, overHair, parts = [], ...design }) =>
     colors.map((color): Accessory => ({
+      ...design,
       name: `${color} ${name}`,
       design: name,
-      place,
-      sheet: 'piece',
+      sheet: held ? 'hand' : 'piece',
       frame: `${frame}:${color}`,
-      ...(place === 'head' ? { tall: true } : {}),
-      price,
-      ...(hat ? { hat, back: `${frame}Behind:${color}` } : {}),
-      ...(clip ? { clip } : {}),
+      ...(design.place === 'head' || (held && back) ? { tall: true } : {}),
+      ...(design.hat || back ? { back: `${frame}Behind:${color}` } : {}),
+      ...(overHair ? { over: `${frame}Over:${color}` } : {}),
       ...(parts.length ? { parts: parts.map((part) => `${part}:${color}`) } : {}),
     })),
   ),

@@ -16,8 +16,10 @@ import kaching from '@/assets/sounds/kaching.mp3';
 import { accessoryChoice, closeUp } from '@/avatar/closeUp';
 import { KidWindow } from '@/avatar/Hero';
 import { heldThing } from '@/avatar/holding';
-import { getAvatarLook, saveAvatarLook, type LookValues } from '@/avatar/look';
-import { accessories } from '@/avatar/options';
+import { bareLegged, getAvatarLook, saveAvatarLook, type LookValues } from '@/avatar/look';
+import { accessories, kidLayers } from '@/avatar/options';
+import { pieceFor } from '@/avatar/pieces';
+import { shoesOption } from '@/avatar/swatches';
 import { useSoundsOff } from '@/crew/sounds';
 import { playClip } from '@/games/sounds';
 import { getModeSettings } from '@/modes/settings';
@@ -85,11 +87,13 @@ function Wearing({ item, colors, onPick, onClose }: Parameters<typeof TryOn>[0])
   const paying = agreed && owned && !got;
   const [countWidth, setCountWidth] = useState(0);
   const wearing = wearPrize(look, item);
-  // A hat would hide the hair it is about.
+  // A hat would hide the hair it is about, and a hem the tops of boots.
   const shown =
     item.kind === 'hair'
       ? { ...wearing, accessories: wearing.accessories.filter((a) => !accessories[a]?.hat) }
-      : wearing;
+      : item.kind === 'shoes'
+        ? bareLegged(wearing)
+        : wearing;
   const missing = price - stars;
   const [title, line] = paying
     ? ['Thank you!', 'Here come your stars.']
@@ -217,6 +221,18 @@ function Wearing({ item, colors, onPick, onClose }: Parameters<typeof TryOn>[0])
   );
 }
 
+/** A small picture of something that comes in a few colours. */
+export function shopChoice(look: LookValues, { kind, name }: ShopItem) {
+  const pair =
+    kind === 'shoes' && kidLayers[look.kid].shoeStyles.find((one) => one.name === name)?.sold;
+  return pair
+    ? shoesOption(name, pair.art)
+    : accessoryChoice(
+        look,
+        accessories.findIndex((one) => one.name === name),
+      );
+}
+
 /** The other colours of it, to try each with one tap. */
 function Colors({
   item,
@@ -245,10 +261,7 @@ function Colors({
             onPress={() => onPick(one)}
             style={[styles.color, yours && styles.colorYours, picked && styles.colorPicked]}
           >
-            {accessoryChoice(
-              look,
-              accessories.findIndex(({ name }) => name === one.name),
-            ).render(colorSize)}
+            {shopChoice(look, one).render(colorSize)}
           </Pressable>
         );
       })}
@@ -258,15 +271,24 @@ function Colors({
 
 const colorSize = { w: 48, h: 48 };
 
-/** Where to look on the character to see it: by the face, the hand or the whole outfit. */
+/** Where to look on the character to see it: by the face, the hand, the feet or the whole outfit. */
 function viewOf({ kid, accessories: worn }: LookValues, { kind, name }: ShopItem) {
   if (kind === 'outfit') return closeUp.whole[kid];
+  if (kind === 'shoes') return closeUp.shoeTile[kid];
   const thing = accessories.find((a) => a.name === name);
-  if (thing?.place === 'bag') {
-    const [x, y, w] = closeUp.bag[kid];
-    // A long thing in the hand reaches out to the side.
-    const out = Math.max(0, x + 12 - (heldThing(kid, thing.frame)?.box[0] ?? x + 12));
-    return [x - out, y, w + 2 * out] as const;
+  if (thing?.place === 'bag' || thing?.place === 'back') {
+    const [x, y, w] = closeUp[thing.place === 'bag' ? 'bag' : 'low'][kid];
+    // Whatever reaches further, like wings or an umbrella, is all in sight.
+    const boxes = [
+      heldThing(kid, thing.frame)?.box,
+      ...[thing.frame, thing.back].map((part) => part && pieceFor(part, kid)?.box),
+    ].flatMap((box) => (box ? [box] : []));
+    const left = Math.min(x, ...boxes.map((box) => box[0] - 12));
+    const top = Math.min(y, ...boxes.map((box) => box[1] - 12));
+    const right = Math.max(x + w, ...boxes.map((box) => box[0] + box[2] + 12));
+    const bottom = Math.max(y + w, ...boxes.map((box) => box[1] + box[3] + 12));
+    const side = Math.max(right - left, bottom - top);
+    return [(left + right - side) / 2, top, side] as const;
   }
   if (thing?.place === 'neck') return closeUp.neck[kid];
   if (thing?.place === 'ears') return closeUp.face[kid];

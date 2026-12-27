@@ -29,6 +29,7 @@ import {
 import { PaintedFriend, type PetLook } from './PetLayers';
 import { bagFor, pieceFor } from './pieces';
 import { alonePrizeArt } from './prizeArt';
+import { shopShoeArt } from './shopShoes';
 import { shopWornAlone } from './shopWorn';
 import type { Option } from './OptionRow';
 
@@ -135,6 +136,11 @@ export function AccessoryAlone({
   const own = alonePrizeArt[accessory.frame];
   if (!own) return <AccessoryPicture accessory={accessory} kid={kid} skin={skin} size={size} />;
   return <Alone source={own} size={size} />;
+}
+
+/** A pair of shoes from the shop by itself, by its name in shopShoes.ts. */
+export function shoesOption(label: string, art: string): Option {
+  return { label, render: (size) => <Alone source={shopShoeArt[art]!.alone} size={size} /> };
 }
 
 /** A picture of the whole thing by itself, fitted into the cell. */

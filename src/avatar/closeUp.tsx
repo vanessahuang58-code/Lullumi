@@ -49,6 +49,7 @@ export function accessoryChoice(look: LookValues, a: number): Option {
   // A glow shows best around the kid's own head.
   if (sheet === 'hair' || vapor) return kidOption(name, wearing, 'all', closeUp.magic[look.kid]);
   // Worn on the back, so only the kid shows what it is.
-  if (place === 'bag' && back) return kidOption(name, wearing, 'all', closeUp.back[look.kid]);
+  if (sheet === 'piece' && place === 'bag' && back)
+    return kidOption(name, wearing, 'all', closeUp.back[look.kid]);
   return accessoryOption(accessory, look.kid, skinTones[look.skin]![1]);
 }

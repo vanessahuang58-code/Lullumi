@@ -11,6 +11,7 @@ import { accessoryChoice, closeUp, kidOption } from '@/avatar/closeUp';
 import { Choices } from '@/avatar/Choices';
 import { Hero, KidWindow } from '@/avatar/Hero';
 import {
+  bareLegged,
   friendOf,
   getAvatarLook,
   saveAvatarLook,
@@ -71,7 +72,7 @@ import { useSoundsOff } from '@/crew/sounds';
 import { playClip } from '@/games/sounds';
 import { MusicButton, MusicCorner } from '@/modes/MusicButton';
 import { useTimeOfDay } from '@/modes/useMode';
-import { ownAccessories, ownHairColors, ownOutfits } from '@/prizes/prizes';
+import { ownAccessories, ownHairColors, ownOutfits, ownShoes } from '@/prizes/prizes';
 import { useOwn } from '@/shop/useOwn';
 import { storybook } from '@/theme/palette';
 import { Loaded } from '@/ui/Loaded';
@@ -511,13 +512,6 @@ const barHeight = 56;
 const dot = { w: 44, h: 44 };
 const tile = { w: 104, h: 98 };
 
-/** The look with bare legs, so no hem hides the tops of boots. */
-function bareLegged(look: LookValues): LookValues {
-  const { outfits, bottoms } = kidLayers[look.kid];
-  const outfit = outfits.findIndex((o) => bottoms.some((b) => b.bare && b.name === o.bottom));
-  return { ...look, outfit, pants: bottoms.findIndex((b) => b.name === outfits[outfit]?.bottom) };
-}
-
 /** The choices of one tab, each shown on the child's own character where it can be. */
 function KidChoices({
   tab,
@@ -770,20 +764,35 @@ function KidChoices({
             {`The ${outfit.name.toLowerCase()} set comes with its own shoes.`}
           </Text>
         );
+      const shown = ownShoes(kid, own, look.shoeStyle);
+      const { name: shoes, sold } = layers.shoeStyles[look.shoeStyle]!;
       return (
         <>
           <Choices
             strip={strip}
             title="Shoe Style"
-            options={layers.shoeStyles.map(({ name }, shoeStyle) =>
-              kidOption(name, { ...bareLegged(look), shoeStyle }, 'clothes', closeUp.shoeTile[kid]),
+            options={shown.map((shoeStyle) =>
+              kidOption(
+                layers.shoeStyles[shoeStyle]!.name,
+                { ...bareLegged(look), shoeStyle },
+                'clothes',
+                closeUp.shoeTile[kid],
+              ),
             )}
-            picked={look.shoeStyle}
-            onPick={pick('shoes', 'shoeStyle')}
+            picked={shown.indexOf(look.shoeStyle)}
+            onPick={(i) => pick('shoes', 'shoeStyle')(shown[i]!)}
             size={tile}
           />
-          {colorRow('Shoe Color', 'shoes', 'shoes', 'shoeColor')}
-          {patternRow('Shoe Pattern', 'shoes', 'shoes', look.shoeColor)}
+          {sold ? (
+            <Text role="body" style={styles.ownColors}>
+              {`The ${shoes[0]!.toLowerCase()}${shoes.slice(1)} keep their own colors.`}
+            </Text>
+          ) : (
+            <>
+              {colorRow('Shoe Color', 'shoes', 'shoes', 'shoeColor')}
+              {patternRow('Shoe Pattern', 'shoes', 'shoes', look.shoeColor)}
+            </>
+          )}
         </>
       );
     }
@@ -808,7 +817,7 @@ function KidChoices({
             }
             const a = shown[i - 1]!;
             const { place } = accessories[a]!;
-            onChange(place === 'neck' || place === 'bag' ? 'outfit' : 'hair', {
+            onChange(place === 'neck' || place === 'back' || place === 'bag' ? 'outfit' : 'hair', {
               ...look,
               accessories: toggleAccessory(look.accessories, a),
             });

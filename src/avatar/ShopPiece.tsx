@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Animated, { css } from 'react-native-reanimated';
 
@@ -8,7 +9,7 @@ import { Twinkle } from '@/ui/Twinkle';
 import type { Piece } from './pieces';
 
 /**
- * Something painted for the Lumi shop, on the kid. Springs bounce, confetti flies
+ * Something painted for the Lumi shop, on the kid. Springs bounce, confetti rains
  * and sparkles twinkle, all slowly, unless it is `still`.
  */
 export function ShopPiece({
@@ -29,7 +30,7 @@ export function ShopPiece({
 }) {
   const frame = name.split(':')[0]!;
   const foot = springFeet[frame];
-  return (
+  const art = (
     <View
       pointerEvents="none"
       style={{
@@ -49,8 +50,16 @@ export function ShopPiece({
       >
         <Image source={source} style={StyleSheet.absoluteFill} accessible={false} />
       </Animated.View>
-      {frame === 'party' && !still ? <Confetti at={[w * 0.22, h * 0.15]} /> : null}
       <PieceLights name={name} box={[0, 0, w, h]} still={still} />
+    </View>
+  );
+  if (frame !== 'party' || still) return art;
+  const rain = { at: [x, y - up, w, h], color: name.split(':')[1]! } as const;
+  return (
+    <View pointerEvents="none" style={{ position: 'absolute' }}>
+      <Confetti {...rain} under />
+      {art}
+      <Confetti {...rain} under={false} />
     </View>
   );
 }
@@ -134,82 +143,75 @@ export function PieceLights({
   );
 }
 
-const flight = 4.2;
-/** Each paper: which way it flies, and how high before it drifts down. */
-const papers = Array.from({ length: 14 }, (_, i) => {
-  const angle = -Math.PI / 2 + (((i * 5) % 14) / 13 - 0.5) * 2.4;
-  const far = 34 + ((i * 7) % 5) * 7;
-  const [dx, dy] = [Math.cos(angle) * far, Math.sin(angle) * far];
-  const spin = (i % 2 ? 1 : -1) * (200 + i * 14);
+/**
+ * Little square papers that rain down all around the party hat: `under` it and in front of it.
+ * Each sways from side to side and turns as it falls. `at` is the hat's own place.
+ */
+const paperCount = 44;
+const papers = Array.from({ length: paperCount }, (_, i) => {
+  // Spread evenly over the width and the time, with no two neighbours falling together.
+  const across = ((i * 13) % paperCount) / (paperCount - 1);
+  const sway = (i % 2 ? 1 : -1) * (7 + ((i * 5) % 4) * 3);
+  const turn = (i % 3 ? 1 : -1) * (180 + ((i * 7) % 5) * 45);
+  const seconds = 4.6 + ((i * 3) % 5) * 0.5;
+  // Those at the sides fall past the brim, those in the middle stop on the hat.
+  const down = 0.72 + Math.abs(across - 0.5) * 0.7;
   return {
-    color: shopConfetti[i % shopConfetti.length]!,
-    wait: (i * flight) / 14,
-    fall: css.keyframes({
-      '0%': {
-        opacity: 0,
-        transform: [{ translateX: 0 }, { translateY: 0 }, { rotate: '0deg' }, { scale: 0.4 }],
-      },
-      '10%': {
-        opacity: 1,
-        transform: [
-          { translateX: dx * 0.5 },
-          { translateY: dy * 0.7 },
-          { rotate: `${spin * 0.2}deg` },
-          { scale: 1 },
-        ],
-      },
-      '30%': {
-        opacity: 1,
-        transform: [
-          { translateX: dx },
-          { translateY: dy },
-          { rotate: `${spin * 0.45}deg` },
-          { scale: 1 },
-        ],
-      },
-      '80%': {
-        opacity: 1,
-        transform: [
-          { translateX: dx * 1.35 },
-          { translateY: dy + 62 },
-          { rotate: `${spin * 0.9}deg` },
-          { scale: 1 },
-        ],
-      },
-      '100%': {
-        opacity: 0,
-        transform: [
-          { translateX: dx * 1.4 },
-          { translateY: dy + 86 },
-          { rotate: `${spin}deg` },
-          { scale: 0.8 },
-        ],
-      },
-    }),
+    across,
+    seconds,
+    wait: (((i * 7) % paperCount) / paperCount) * seconds,
+    size: 6 + (i % 3) * 1.5,
+    fall: (height: number) =>
+      css.keyframes(
+        Object.fromEntries(
+          [0, 0.12, 0.25, 0.5, 0.75, 0.88, 1].map((t) => [
+            `${t * 100}%`,
+            {
+              opacity: t === 0 || t === 1 ? 0 : 1,
+              transform: [
+                { translateX: Math.sin(t * Math.PI * 4) * sway },
+                { translateY: t * down * height },
+                { rotate: `${t * turn}deg` },
+              ],
+            },
+          ]),
+        ),
+      ),
   };
 });
 
-/** Little papers that puff out of the party hat's top and drift down. */
-function Confetti({ at: [left, top] }: { readonly at: readonly [number, number] }) {
-  return papers.map(({ color, wait, fall }, i) => (
-    <Animated.View
-      key={i}
-      style={{
-        position: 'absolute',
-        left,
-        top,
-        width: i % 3 ? 5 : 6,
-        height: i % 3 ? 8 : 6,
-        borderRadius: i % 3 ? 1.5 : 3,
-        backgroundColor: color,
-        animationName: fall,
-        animationDuration: `${flight}s`,
-        animationDelay: `${-wait}s`,
-        animationIterationCount: 'infinite',
-        animationTimingFunction: 'ease-out',
-      }}
-    />
-  ));
+function Confetti({
+  at: [left, top, width, height],
+  color,
+  under,
+}: {
+  readonly at: readonly [number, number, number, number];
+  readonly color: string;
+  readonly under: boolean;
+}) {
+  const [falls] = useState(() => papers.map(({ fall }) => fall(height * 1.12)));
+  const colors = shopConfetti[color] ?? shopConfetti.Rainbow!;
+  return papers.map(({ across, seconds, wait, size }, i) =>
+    (i % 3 === 0) === under ? (
+      <Animated.View
+        key={i}
+        style={{
+          position: 'absolute',
+          left: left + (across * 1.7 - 0.35) * width,
+          top: top - height * 0.12,
+          width: size,
+          height: size,
+          borderRadius: 1.2,
+          backgroundColor: colors[i % colors.length]!,
+          animationName: falls[i]!,
+          animationDuration: `${seconds}s`,
+          animationDelay: `${-wait}s`,
+          animationIterationCount: 'infinite',
+          animationTimingFunction: 'linear',
+        }}
+      />
+    ) : null,
+  );
 }
 
 const moving = css.create({
