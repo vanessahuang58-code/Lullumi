@@ -7,14 +7,18 @@ import { moodLabel, type Story } from './catalog';
 
 /**
  * A book on the shelf: its cover, title, what happens and what kind of story
- * it is. A tap opens it, at `href` when it isn't one of the library's books. Its parent sets the width; the cover fills it.
+ * it is. A tap opens it, at `href` when it isn't one
+ * of the library's books. Its parent sets the width; the cover fills it.
  */
 export function StoryCard({
   story,
   href = { pathname: '/read', params: { book: story.id } },
+  big = false,
 }: {
   readonly story: Story;
   readonly href?: Href;
+  /** For a wide book: bigger words, and the whole title however long. */
+  readonly big?: boolean;
 }) {
   return (
     <Link href={href} asChild>
@@ -25,19 +29,29 @@ export function StoryCard({
             style={styles.cover}
             accessibilityLabel={`Cover of ${story.title}`}
           />
-          <Text role="label" numberOfLines={2}>
+          <Text role="label" numberOfLines={big ? undefined : 2} style={big && styles.bigTitle}>
             {story.title}
           </Text>
           {story.blurb ? (
-            <Text role="caption" tone="secondary">
+            <Text role={big ? 'body' : 'caption'} tone="secondary">
               {story.blurb}
             </Text>
           ) : null}
-          <Inline gap="2" wrap="wrap">
-            <Badge tone={story.mood === 'bedtime' ? 'accent' : 'neutral'} variant="soft" size="sm">
+          {/* One under the other in a narrow book, where "10 pages" wouldn't fit beside the kind. */}
+          <Inline
+            gap="2"
+            wrap="nowrap"
+            align={big ? 'center' : 'start'}
+            style={!big && styles.stacked}
+          >
+            <Badge
+              tone={story.mood === 'bedtime' ? 'accent' : 'neutral'}
+              variant="soft"
+              size={big ? 'md' : 'sm'}
+            >
               {moodLabel(story.mood)}
             </Badge>
-            <Text role="caption" tone="secondary">
+            <Text role={big ? 'body' : 'caption'} tone="secondary">
               {story.pages} pages
             </Text>
           </Inline>
@@ -49,4 +63,6 @@ export function StoryCard({
 
 const styles = StyleSheet.create({
   cover: { width: '100%', aspectRatio: 3 / 4, borderRadius: 18 },
+  stacked: { flexDirection: 'column' },
+  bigTitle: { fontSize: 20, lineHeight: 26, fontWeight: 700 },
 });

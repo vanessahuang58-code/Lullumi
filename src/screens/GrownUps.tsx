@@ -18,6 +18,7 @@ import { accountsReady, deleteAccount, getAccount, logOut } from '@/account/sess
 import { MyHero } from '@/avatar/MyHero';
 import { getLanguage, languageNames, languages, setLanguage } from '@/language/language';
 import { ModeSettingsPanel } from '@/modes/ModeSettingsPanel';
+import { NameSoundBox } from '@/nameSound/NameSoundBox';
 import {
   clearSafetyNotes,
   getSafetyLog,
@@ -204,12 +205,12 @@ function WaysIn() {
   return (
     <Inline gap="3" align="center" wrap="wrap">
       <Link href={{ pathname: '/signup', params: { next: '/grown-ups' } }} asChild>
-        <Button tone="accent" size="sm">
+        <Button tone="accent" size="lg">
           Create a free account
         </Button>
       </Link>
       <Link href={{ pathname: '/login', params: { next: '/grown-ups' } }} asChild>
-        <Button variant="soft" tone="neutral" size="sm">
+        <Button variant="soft" tone="neutral" size="lg">
           Log in
         </Button>
       </Link>
@@ -226,11 +227,16 @@ function YourChild() {
   const saved = useSuspense(getReaderSettings);
   const [child, setChild] = useState<ChildSettings>({
     name: saved.name,
+    nameSound: saved.nameSound,
     grade: saved.grade,
     words: saved.words,
   });
   const name = child.name.trim();
-  const changed = name !== saved.name || child.grade !== saved.grade || child.words !== saved.words;
+  const changed =
+    name !== saved.name ||
+    child.nameSound !== saved.nameSound ||
+    child.grade !== saved.grade ||
+    child.words !== saved.words;
   const [saveChild, saving, failed] = useSubmit(async () => {
     await ctrl.fetch(saveReaderSettings, { ...child, name });
   });
@@ -263,6 +269,12 @@ function YourChild() {
         accessibilityLabelledBy="child-name"
         autoComplete="off"
         maxLength={nameMaxLength}
+      />
+      <NameSoundBox
+        name={child.name}
+        value={child.nameSound}
+        onChange={(nameSound) => setChild({ ...child, nameSound })}
+        grownUpHere
       />
       <Choices
         label="School grade"

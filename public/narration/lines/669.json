@@ -1,0 +1,10 @@
+{
+"Curious and eager, always the first to say “Let’s go!”": ["11705451e3e3"],
+"She looked back over her shoulder, very casually, as if she didn’t care.": ["05006a32dc22"],
+"That says “kangaroo”.": ["c4f66c2d45d4"],
+"The moon is lost!”": ["2895103abaa7"],
+"Tiptoe, tiptoe.": ["2610229c3bfe"],
+"“It follows me too,” says {name}, and walks.": ["1fcf74895299", 0.02, "{name}", 0.15, "e82d74a32e12"],
+"“Let’s try something quiet,” {name} says.": ["e4140aeeff35", 0.02, "{name}", 0.02, "4ebff48328f6"],
+"": []
+}

@@ -4,9 +4,10 @@ import type { Language } from '@/language/language';
 
 import {
   clipsPlaying,
+  loadMs,
+  partsOf,
   playClips,
-  recordingsFor,
-  recordingsPending,
+  prepareNarration,
   stopClips,
 } from './recordedVoice';
 import { tokens } from './words';
@@ -31,30 +32,39 @@ export function say(
     if (turn === sayings) hush();
   };
   const deviceOnly = slow || language !== 'en';
+  const pending = deviceOnly ? undefined : prepareNarration(text);
   const ends = onDone && endOnce(onDone, sayingMs(text, slow, language));
+  if (pending) ends?.wait(loadMs);
   const speak = (voice?: string) => {
-    // Other words, or a hush, came while the recordings were still on their way.
-    if (turn !== sayings) return;
-    const withDevice = (voice?: string) =>
-      Speech.speak(text, {
-        language: voiceCodes[language],
-        voice,
-        rate: slow ? 0.5 : 0.85,
-        pitch: 1.05,
-        onDone: ends?.onDone,
-        onError: ends?.onError,
-        onStopped: ends?.onStopped,
-      });
-    const clips = deviceOnly ? undefined : recordingsFor(text);
-    if (clips === undefined) withDevice(voice);
-    else {
-      // A recording that can't be fetched or played leaves the words to the device.
-      playClips(clips, {
-        onDone: ends?.onDone,
-        onError: () => withDevice(),
-        onTalking: ends?.stillTalking,
-      });
-    }
+    const parts = deviceOnly ? [{ words: text }] : partsOf(text);
+    const sayFrom = (at: number) => {
+      // Other words, or a hush, came while the recordings loaded or the last part was said.
+      if (turn !== sayings) return;
+      const part = parts[at];
+      if (part === undefined) return ends?.onDone();
+      const next = () => sayFrom(at + 1);
+      const withDevice = () =>
+        Speech.speak(part.words, {
+          language: voiceCodes[language],
+          voice,
+          rate: slow ? 0.5 : 0.85,
+          pitch: 1.05,
+          onDone: next,
+          onError: next,
+          onStopped: ends?.onStopped,
+        });
+      if (part.clips === undefined) withDevice();
+      else {
+        ends?.wait(loadMs);
+        playClips(part.clips, {
+          onDone: next,
+          // Recordings that can't be fetched or played leave these words to the device.
+          onError: withDevice,
+          onTalking: () => ends?.wait(),
+        });
+      }
+    };
+    sayFrom(0);
   };
   if (language !== 'en') {
     const known = deviceVoices.get(language);
@@ -68,9 +78,14 @@ export function say(
     }
     return stop;
   }
-  const pending = deviceOnly ? undefined : recordingsPending();
   if (pending === undefined) speak();
-  else void pending.then(() => speak());
+  else {
+    void pending.then(() => {
+      if (turn !== sayings) return;
+      ends?.wait();
+      speak();
+    });
+  }
   return stop;
 }
 
@@ -144,17 +159,19 @@ function endOnce(onDone: (how: SayEnd) => void, longestMs: number) {
   };
   const cut = () => end('cut');
   cutCurrent = cut;
-  const silentAfter = () => setTimeout(() => end('said'), longestMs);
-  let silent = silentAfter();
+  let silent = setTimeout(() => end('said'), longestMs);
   return {
     onDone: () => end('said'),
     onError: () => end('said'),
     onStopped: cut,
-    /** Starts the wait over: a recording that plays on shows the voice is not silent. */
-    stillTalking: () => {
+    /**
+     * Starts the wait for a silent voice over, `more` longer while words load: a
+     * recording that plays on shows the voice is not silent.
+     */
+    wait: (more = 0) => {
       if (ended) return;
       clearTimeout(silent);
-      silent = silentAfter();
+      silent = setTimeout(() => end('said'), longestMs + more);
     },
   };
 }

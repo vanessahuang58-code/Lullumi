@@ -30,6 +30,7 @@ const books = [
   'collected-clouds',
   'mermaid-who-lost-her-voice',
   'fox-cub-who-followed-the-moon',
+  'moonmoths-lost-lullaby',
 ];
 
 /** The books recorded in little bits too, for "Repeat after me". */

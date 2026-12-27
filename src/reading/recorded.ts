@@ -6,18 +6,39 @@
  * child's name recorded on its own, so any book page, any answer line and
  * any common name can be put together from them. Words with no recording
  * fall back to the device's voice.
+ *
+ * The list of recorded sentences is split into many small files by a hash of
+ * the sentence, so a page fetches only the few that hold its own sentences.
  */
 
-/** What the manifest knows: how to put each sentence together, and the recorded names. */
-export interface NarrationManifest {
-  /**
-   * A sentence with `{name}` for the child, to its pieces in order: clip ids, name slots
-   * (`{name}`, `{name}’s`, or `{name}.` as a sentence's last word), and pauses in seconds.
-   */
-  readonly sentences: Readonly<Record<string, readonly (string | number)[]>>;
+/**
+ * How to put a sentence together: clip ids, name slots (`{name}`, `{name}’s`,
+ * or `{name}.` as a sentence's last word), and pauses in seconds.
+ */
+export type Pieces = readonly (string | number)[];
+
+/** The recorded names. */
+export interface RecordedNames {
   readonly names: readonly string[];
   /** How many names share a file, in the order of `names`. */
   readonly namesPerFile: number;
+}
+
+/** What is known to be recorded: the sentences, with `{name}` for the child, and the names. */
+export interface Recorded extends RecordedNames {
+  readonly lines: ReadonlyMap<string, Pieces>;
+}
+
+/** How many files the list of sentences is split into; record.py's LINE_FILES. */
+const lineFiles = 1024;
+
+/** Which file of the list holds a sentence: its FNV-1a hash, as record.py's line_file. */
+export function lineFile(sentence: string): string {
+  let hash = 2_166_136_261;
+  for (let at = 0; at < sentence.length; at++) {
+    hash = Math.imul(hash ^ sentence.charCodeAt(at), 16_777_619) >>> 0;
+  }
+  return `lines/${hash % lineFiles}.json`;
 }
 
 /** One recording to play. */
@@ -33,7 +54,7 @@ export interface Clip {
   readonly pause: number;
 }
 
-const nameSlot = '{name}';
+export const nameSlot = '{name}';
 
 /** Each name slot, to what its recording's key ends with. */
 const slotKeys: Readonly<Record<string, string>> = {
@@ -59,7 +80,7 @@ export function sentences(text: string): string[] {
       end === undefined ? found : `${end}${sentenceBreak}`,
     )
     .split(sentenceBreak)
-    .map((sentence) => sentence.trim())
+    .map((sentence) => sentence.replace(/\s+/g, ' ').trim())
     .filter((sentence) => sentence !== '');
 }
 
@@ -71,48 +92,87 @@ export function nameSlug(name: string): string {
     .replace(/[^a-z]/g, '');
 }
 
-/** The sentence with `{name}` where the child's name stands as a word of its own. */
-function withNameSlot(sentence: string, name: string): string {
+/** The words with `{name}` where the child's name stands as a word of its own. */
+function withNameSlot(text: string, name: string): string {
   const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  return sentence.replace(new RegExp(`(^|[^\\p{L}])${escaped}(?!\\p{L})`, 'gu'), `$1${nameSlot}`);
+  return text.replace(new RegExp(`(^|[^\\p{L}])${escaped}(?!\\p{L})`, 'gu'), `$1${nameSlot}`);
 }
 
 /**
- * The recordings that say `text`, in order, or undefined if any sentence of
- * it was not recorded, or it uses a name that was not.
+ * The sentences of `text` with `{name}` for the child's name. What is fetched is
+ * picked by these, so it never tells the site what the child is called.
  */
-export function clipsFor(
-  manifest: NarrationManifest,
+export function slottedSentences(text: string, name: string): string[] {
+  // Split with the slot in place, so a name typed in small letters still starts a sentence.
+  return sentences(name === '' ? text : withNameSlot(text, name));
+}
+
+/** The slots that say the name, the most common first. */
+export const nameSlots = Object.keys(slotKeys);
+
+/** The file with the child's name, and others, as said in `slot`; undefined if it was not recorded. */
+export function nameFile(
+  { names, namesPerFile }: RecordedNames,
+  name: string,
+  slot: string,
+): string | undefined {
+  const slug = nameSlug(name);
+  const at = names.findIndex((known) => nameSlug(known) === slug);
+  return at === -1 ? undefined : `names/${Math.floor(at / namesPerFile)}${slotKeys[slot]}.json`;
+}
+
+/** Words to say without a change of voice. */
+export interface Part {
+  readonly words: string;
+  /** The recordings that say them, to play as one; without them the device's voice does. */
+  readonly clips?: readonly Clip[];
+}
+
+/**
+ * What says `text`, in order: its recordings, with the device's voice for only
+ * the sentences that say a name with no recording. If any other sentence was
+ * not recorded, the device says it all, so voices don't take turns on a page.
+ * `said` is the recorded name to say for `name`, where a grown-up picked another.
+ */
+export function partsFor(
+  recorded: Recorded,
   text: string,
   name: string,
-): readonly Clip[] | undefined {
-  const slug = nameSlug(name);
-  const nameAt = manifest.names.findIndex((known) => nameSlug(known) === slug);
-  const clips: Clip[] = [];
-  // Not a plain lookup, which would find "constructor" and the like in any object.
-  const piecesOf = (sentence: string) =>
-    Object.hasOwn(manifest.sentences, sentence) ? manifest.sentences[sentence] : undefined;
-  for (const sentence of sentences(text)) {
-    const pieces =
-      piecesOf(sentence) ?? (name === '' ? undefined : piecesOf(withNameSlot(sentence, name)));
-    if (pieces === undefined) return undefined;
-    let pause = clips.length > 0 ? sentencePause : 0;
+  said = name,
+): readonly Part[] {
+  const nameKnown = nameFile(recorded, said, nameSlot) !== undefined;
+  const parts: { words: string; clips?: Clip[] }[] = [];
+  for (const sentence of slottedSentences(text, name)) {
+    const printed = sentence.replaceAll(nameSlot, () => name);
+    // The words as printed come first: a name can also be a word or friend in the story.
+    const pieces = recorded.lines.get(printed) ?? recorded.lines.get(sentence);
+    if (pieces === undefined) return [{ words: text }];
+    const unknownName = !nameKnown && pieces.some((piece) => slotKeys[piece] !== undefined);
+    let part = parts.at(-1);
+    if (part !== undefined && (part.clips === undefined) === unknownName) {
+      part.words += ` ${printed}`;
+    } else {
+      part = { words: printed, clips: unknownName ? undefined : [] };
+      parts.push(part);
+    }
+    if (part.clips === undefined) continue;
+    let pause = parts.length > 1 || part.clips.length > 0 ? sentencePause : 0;
     for (const piece of pieces) {
       if (typeof piece === 'number') {
         pause = piece;
         continue;
       }
       const slot = slotKeys[piece];
-      if (slot === undefined) clips.push({ file: `${piece}.mp3`, pause });
-      else {
-        if (nameAt === -1) return undefined;
-        const file = `names/${Math.floor(nameAt / manifest.namesPerFile)}.json`;
-        clips.push({ file, key: slug + slot, pause });
-      }
+      const file = slot === undefined ? undefined : nameFile(recorded, said, piece);
+      part.clips.push(
+        file === undefined
+          ? { file: `${piece}.mp3`, pause }
+          : { file, key: `${nameSlug(said)}${slot}`, pause },
+      );
       pause = 0;
     }
   }
-  return clips.length > 0 ? clips : undefined;
+  return parts.length > 0 ? parts : [{ words: text }];
 }
 
 /**

@@ -18,3 +18,5 @@ src/storyMaker/ingredientsData.ts
 src/storyMaker/madePictures.ts
 src/storyMaker/givenNamesData.ts
 data/art-styles
+# The name listener, as its makers ship it.
+public/name-listener/*.js

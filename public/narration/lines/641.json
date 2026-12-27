@@ -1,0 +1,8 @@
+{
+"A food baked from flour.": ["a9f54c873a73"],
+"It eats the toast and cereal!": ["0c0d2c37f3d2"],
+"The listener and detective in mystery stories.": ["ba48e6054748"],
+"{name} finds her and picks her up gently.": ["{name}", 0.02, "a0bbfaf22bbf"],
+"{name} loves to visit.": ["{name}", 0.02, "6e1542b70bb5"],
+"": []
+}

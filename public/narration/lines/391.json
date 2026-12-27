@@ -1,0 +1,7 @@
+{
+"A happy shout when something good happens.": ["a1aceb418c04"],
+"The moon finds its path and beams.": ["0dcf43e86cb2"],
+"{name} and Nani make a pretty rangoli with colorful powder.": ["{name}", 0.02, "4df1a51574ec"],
+"“I'm so sorry,” says {name}, and opens every single jar.": ["039d1f5d7f0d", 0.02, "{name}", 0.15, "d4fab4391cb7"],
+"": []
+}

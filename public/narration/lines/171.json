@@ -1,0 +1,9 @@
+{
+"A machine that can move and do jobs.": ["41480bf9a289"],
+"Just one.": ["2d943a4d2287"],
+"Something you keep to yourself.": ["8c150b856eac"],
+"To float along slowly.": ["fb8707fbc857"],
+"kangaroo": ["308fdc1f6931"],
+"“It follows everyone,” says {name}.": ["f771bca3df1b", 0.02, "{name}."],
+"": []
+}

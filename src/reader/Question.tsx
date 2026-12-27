@@ -12,6 +12,7 @@ import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import Animated, { css } from 'react-native-reanimated';
 
 import { hush, say } from '@/reading/speech';
+import { useRecordings } from '@/reading/useStoryteller';
 import type { Language } from '@/language/language';
 import { brand, galaxy } from '@/theme/palette';
 
@@ -141,6 +142,7 @@ function useReadAloud(
       text: readerWords[language].answerAsked(answer.label, index),
     })),
   ];
+  useRecordings(language === 'en' ? lines.map((line) => line.text).join('\n') : '');
   const sayFrom = (at: number) => {
     const line = lines[at];
     reading.current = line !== undefined;

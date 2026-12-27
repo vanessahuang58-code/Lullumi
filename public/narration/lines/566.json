@@ -1,0 +1,11 @@
+{
+"A sea animal with eight wiggly arms.": ["db8656d4d872"],
+"Can I help you?”": ["bc6f15601223"],
+"Deepa discovers something wonderful: sharing her light doesn't make her own flame one bit smaller.": ["e5475ac34ff5"],
+"Should {name} wave at it, or blow it a kiss?": ["c6ba9ba3276b", 0.02, "{name}", 0.02, "bddf772d4c89"],
+"So close!": ["0067a73acb4b"],
+"The Moonmoths come to {name}’s window.": ["f25b125e9071", 0.02, "{name}’s", 0.02, "285b325cc2b1"],
+"The cold time of the year.": ["4b9ace9488d8"],
+"The drums play softly.": ["fe4276472552"],
+"": []
+}

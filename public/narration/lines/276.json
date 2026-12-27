@@ -1,0 +1,8 @@
+{
+"A water bird that says quack.": ["30ee6f2f50d0"],
+"She never gives up.": ["a5fede5e9fef"],
+"The Cloud Collector.": ["330f562d0295"],
+"They climb and climb.": ["f130e9534e78"],
+"When {name} explains, everyone laughs so hard that the swing wobbles.": ["c3f66bd3052d", 0.02, "{name}", 0.02, "b705904cab22"],
+"": []
+}

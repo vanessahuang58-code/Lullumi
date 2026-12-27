@@ -1,0 +1,8 @@
+{
+"A warm chocolate drink.": ["dc8b70a9157d"],
+"Funny and cozy.": ["6d9a74416639"],
+"She has just turned her cat into a polka-dot teapot, and it is not amused.": ["5f04f06c17e6"],
+"{name} hugs him and reaches the off button on his back.": ["{name}", 0.02, "14aea31eefd5"],
+"“Clean the kitchen,” says {name}.": ["51ddf489f108", 0.02, "{name}."],
+"": []
+}

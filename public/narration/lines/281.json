@@ -1,0 +1,9 @@
+{
+"A loud, deep sound, like a lion.": ["45b90233eb31"],
+"She peeked out.": ["8f23b04036b2"],
+"The other penguins blink.": ["bd6ba0e500f9"],
+"trots": ["7755282bbd9e"],
+"“Every lamp has a spark inside,” she says.": ["fc0b06b88906"],
+"“You have amazing ideas,” says {name}.": ["e002697995b3", 0.02, "{name}."],
+"": []
+}

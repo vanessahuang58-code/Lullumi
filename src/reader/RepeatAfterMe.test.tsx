@@ -1,9 +1,7 @@
-import { DataProvider, useFetch } from '@data-client/react';
 import { beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { useState } from 'react';
 
-import { getRecordings } from '@/reading/recordedVoice';
 import type { SayOptions } from '@/reading/speech';
 import { ThemeRoot } from '@/theme/ThemeRoot';
 
@@ -13,16 +11,19 @@ const mockSay = jest.fn<(text: string, options?: SayOptions) => () => void>();
 jest.mock('@/reading/speech', () => ({
   say: (text: string, options?: SayOptions) => mockSay(text, options),
 }));
+const mockRecorded = jest.fn<(texts: readonly string[]) => boolean>();
+jest.mock('@/reading/useStoryteller', () => ({
+  useRecordings: () => undefined,
+  useRecorded: (texts: readonly string[]) => mockRecorded(texts),
+}));
 jest.mock('expo-router', () => ({ useFocusEffect: () => undefined }));
 
 const text = 'Tansy runs down the lane. Peek!';
 const onSaid = jest.fn();
 
 function Page({ asked }: { readonly asked: boolean }) {
-  useFetch(getRecordings);
   const [phase, setPhase] = useState<EchoPhase>();
   const [how, setHow] = useState({
-    name: 'Kit',
     echoSize: 'few' as 'few' | 'one',
     echoWait: 'normal' as 'normal' | 'longer',
     echoAsked: asked,
@@ -43,17 +44,12 @@ function Page({ asked }: { readonly asked: boolean }) {
   );
 }
 
-const open = async (asked: boolean, sentences: Record<string, string[]>) => {
-  globalThis.fetch = jest.fn(async () => ({
-    ok: true,
-    json: async () => ({ sentences, names: [], namesPerFile: 50 }),
-  })) as never;
+const open = async (asked: boolean, recorded = true) => {
+  mockRecorded.mockReturnValue(recorded);
   render(
-    <DataProvider>
-      <ThemeRoot>
-        <Page asked={asked} />
-      </ThemeRoot>
-    </DataProvider>,
+    <ThemeRoot>
+      <Page asked={asked} />
+    </ThemeRoot>,
   );
   await act(async () => {});
 };
@@ -64,8 +60,6 @@ const finishWords = async (how: 'said' | 'cut' = 'said') =>
 const press = async (name: RegExp) =>
   act(async () => void fireEvent.click(screen.getByRole('button', { name })));
 
-const recorded = { 'Peek!': ['a'], Tansy: ['b'] };
-
 describe('RepeatAfterMe', () => {
   beforeEach(() => {
     // A tap wakes the page's audio up, which jsdom can't play.
@@ -75,12 +69,12 @@ describe('RepeatAfterMe', () => {
   });
 
   it('is not offered on a page whose bits were not recorded', async () => {
-    await open(true, {});
+    await open(true, false);
     expect(screen.queryByRole('button', { name: /Repeat after me/ })).toBeNull();
   });
 
   it('reads a bit, gives the child a turn, and ends by asking if it was said', async () => {
-    await open(true, recorded);
+    await open(true);
     await press(/Repeat after me/);
     expect(lastWords()).toBe('Tansy runs down the lane.');
     expect(screen.getByRole('status').textContent).toBe('0-5');
@@ -96,7 +90,7 @@ describe('RepeatAfterMe', () => {
   });
 
   it('asks how to read the first time only', async () => {
-    await open(false, recorded);
+    await open(false);
     await press(/Repeat after me/);
     await act(async () => void fireEvent.click(screen.getByText('One word')));
     await press(/Let’s read/);
@@ -109,7 +103,7 @@ describe('RepeatAfterMe', () => {
   });
 
   it('ends when another voice cuts in', async () => {
-    await open(true, recorded);
+    await open(true);
     await press(/Repeat after me/);
     await finishWords('cut');
     expect(screen.getByRole('button', { name: /Repeat after me/ })).toBeTruthy();

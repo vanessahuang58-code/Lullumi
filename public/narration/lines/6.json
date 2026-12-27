@@ -1,0 +1,8 @@
+{
+"It sounds just right.": ["f94414dae7fc"],
+"Ready, {name}?": ["1051a5f8d365", 0.15, "{name}."],
+"The funny one.": ["cdf0fa7c7764"],
+"To look closely.": ["2f583512fcd9"],
+"“I'm truly sorry,” says {name}, and understands at last.": ["798683e6bcdc", 0.02, "{name}", 0.16, "702a1d43e6bc"],
+"": []
+}

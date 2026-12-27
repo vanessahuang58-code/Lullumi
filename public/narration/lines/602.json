@@ -1,0 +1,11 @@
+{
+"It sniffs the dog's tail.": ["340bbfd8eda5"],
+"Once, by her own tail.": ["097068b1a271"],
+"Owl hoots gravely.": ["c8b5528dedec"],
+"Sweet, cuddly and the most loyal friend.": ["3fb8395cd494"],
+"The big round light we see in the night sky.": ["d79816b67bd7"],
+"Up on the crooked roof, Count Wiggly turns into a round little bat and flies high, holding Mimi’s long bandage like a kite string.": ["88049c1aca0c"],
+"{name} feels a little scared, but taps the giant's nose.": ["{name}", 0.02, "4d0e06672c35"],
+"“Come back every Halloween, {name}!” they cheer.": ["6a90ffeeaeef", 0.15, "{name}.", 0.02, "d8a036f1c186"],
+"": []
+}

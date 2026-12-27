@@ -7,7 +7,7 @@ import { StyleSheet, View } from 'react-native';
 
 import { MyHero } from '@/avatar/MyHero';
 import { PaintedFriend } from '@/avatar/PaintedFriend';
-import { getReaderSettings } from '@/reader/settings';
+import { getReaderSettings, nameSoundOf } from '@/reader/settings';
 import { shelfNames } from '@/stories/catalog';
 import { storybook } from '@/theme/palette';
 import { coversFor, guideAt, guideLine, guides, tourSteps, type Guide } from '@/tour/steps';
@@ -34,14 +34,15 @@ export function Tour() {
 }
 
 function Walk() {
-  const { name } = useSuspense(getReaderSettings);
+  const settings = useSuspense(getReaderSettings);
+  const { name } = settings;
   const router = useRouter();
   const [guide] = useState<Guide>(() => guideAt(new Date()));
   const [stepIndex, setStepIndex] = useState(0);
   const step = tourSteps[stepIndex]!;
   const last = stepIndex === tourSteps.length - 1;
   const night = guide === 'luna';
-  useStoryteller(night ? 'night' : 'day', name);
+  useStoryteller(night ? 'night' : 'day', name, nameSoundOf(settings));
   const open = () => router.replace('/library');
   const covers = coversFor(step);
   const line = guideLine(step, name, guide);

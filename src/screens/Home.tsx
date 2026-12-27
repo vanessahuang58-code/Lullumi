@@ -14,8 +14,8 @@ import { useModeChoice } from '@/modes/useModeChoice';
 import { StickerShelf } from '@/modes/StickerShelf';
 import { getReaderSettings } from '@/reader/settings';
 import { getSafetyLog, needsGrownUp } from '@/safety/safetyNotes';
-import { BookPeek } from '@/stories/Bookshelf';
 import { moodList, moods, stories, type Mood } from '@/stories/catalog';
+import { ShelfRow } from '@/stories/ShelfRow';
 import { Band } from '@/ui/Band';
 import { BouncyHeading } from '@/ui/BouncyHeading';
 import { glow, GlowHeading } from '@/ui/GlowHeading';
@@ -23,17 +23,17 @@ import { LibraryButton } from '@/ui/LibraryButton';
 import { BandPage } from '@/ui/Page';
 import { SparkLink } from '@/ui/SparkLink';
 import { useHydrated } from '@/ui/useHydrated';
-import { fluid } from '@/ui/wide';
+import { fluid, useWide } from '@/ui/wide';
 import { useWorldMood } from '@/ui/worldMood';
 
 import { HomeCovers } from './HomeCovers';
-import { HomeSlides } from './HomeSlides';
+import { HomeSlides, underPicture } from './HomeSlides';
 import { HomeStarter } from './HomeStarter';
 import { HomeWelcome } from './HomeWelcome';
 import { VibeTile } from './VibeTile';
 
 /** At most this many books show on the home page; "See all" opens the rest. */
-const shelfPeek = 8;
+const shelfPeek = 12;
 
 /**
  * The front page, for a family's first visit and every one after: what Lullumi
@@ -41,12 +41,13 @@ const shelfPeek = 8;
  * wants to know.
  */
 export function Home() {
+  const wide = useWide();
   return (
     <BandPage>
       <Band ground="sky" vines>
         <AccountBar />
-        <View style={styles.hero}>
-          <View style={[styles.half, styles.pitch]}>
+        <View style={[styles.hero, wide && styles.level]}>
+          <View style={[styles.half, styles.pitch, wide && styles.clearOfControls]}>
             <Greeting />
             <Text role="heading" style={glow}>
               Lullumi
@@ -163,19 +164,25 @@ function VibePicker({ onPick }: { readonly onPick?: (mood: Mood) => void }) {
       </Stack>
 
       {mood && (
-        <Stack gap="3">
-          <Inline justify="between" align="center">
+        <ShelfRow
+          name={moods[mood].vibe}
+          title={
             <GlowHeading level="2" size="md">
               {moods[mood].icon} {moods[mood].vibe}
             </GlowHeading>
+          }
+          beside={
             <Link href={{ pathname: '/library', params: { mood } }} asChild>
-              <Button variant="ghost" tone="accent" size="sm">
+              <Button variant="ghost" tone="accent" size="sm" style={styles.seeAll}>
                 See all
               </Button>
             </Link>
-          </Inline>
-          <BookPeek stories={stories.filter((s) => s.mood === mood).slice(0, shelfPeek)} />
-        </Stack>
+          }
+          books={stories
+            .filter((story) => story.mood === mood)
+            .slice(0, shelfPeek)
+            .map((story) => ({ story }))}
+        />
       )}
     </Stack>
   );
@@ -244,6 +251,9 @@ const styles = StyleSheet.create({
   shrink: { flexShrink: 1 },
   // Side by side where both fit, one under the other on a phone.
   hero: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 36 },
+  // On a laptop the covers end level with the picture, above its arrows.
+  level: { alignItems: 'flex-end' },
+  clearOfControls: { paddingBottom: underPicture },
   half: { flexGrow: 1, flexShrink: 1, flexBasis: 300 },
   stories: { gap: 48 },
   // From a wider start than the pictures, so the three buttons stay on one line on a laptop.
@@ -256,5 +266,6 @@ const styles = StyleSheet.create({
     lineHeight: fluid(27, 2, 37),
     maxWidth: fluid(440, 34, 620),
   },
+  seeAll: { alignSelf: 'center' },
   center: { textAlign: 'center' },
 });

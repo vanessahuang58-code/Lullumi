@@ -1,0 +1,9 @@
+{
+"Beep clips a leash on the trash bag and takes it for a walk down the street, like a puppy!": ["eb590af48616"],
+"It’s {name}!": ["3d66617f9ab1", 0.02, "{name}."],
+"She has silver curls and twinkly eyes.": ["8257d7e06228"],
+"The judges give Pablo a shiny medal for Most Fabulous Bird.": ["8e002ba49abf"],
+"The side or end of something.": ["07fbc2d0fd72"],
+"“Hello!” says {name}, waving with a friendly smile.": ["5d72a44d76dc", 0.02, "{name}", 0.15, "18af9591d541"],
+"": []
+}

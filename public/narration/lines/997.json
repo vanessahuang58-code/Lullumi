@@ -1,0 +1,12 @@
+{
+"A long stream of water that flows to the sea.": ["5d14f650b895"],
+"Now {name}'s jars hold flowers.": ["6874f35143a0", 0.02, "{name}’s", 0.02, "d907a8c03def"],
+"Sad because you are alone.": ["f4c7f2763e76"],
+"The monsters dive behind the sofa.": ["a83635a42755"],
+"bread": ["55fe3f488360"],
+"“I thought it was an egg!” the owl hoots, and {name} giggles.": ["62ef972aadcf", 0.02, "{name}", 0.02, "c8509d022804"],
+"“It follows me too,” said {name}.": ["73b4e763bf30", 0.02, "{name}."],
+"“The Moon Crystal is gone!": ["c07200c06435"],
+"“Without the stars, the moon can't find its way.”": ["b0542681e24e"],
+"": []
+}

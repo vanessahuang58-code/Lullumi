@@ -1,4 +1,3 @@
-import { useCache } from '@data-client/react';
 import { Button, Dialog, Inline, Progress, Stack, Text } from '@reactive/silk-native';
 import { useEffect, useEffectEvent, useState } from 'react';
 import { StyleSheet } from 'react-native';
@@ -12,9 +11,8 @@ import {
   type EchoSize,
   type EchoWait,
 } from '@/reading/echo';
-import { clipsFor } from '@/reading/recorded';
-import { getRecordings } from '@/reading/recordedVoice';
 import { say } from '@/reading/speech';
+import { useRecorded } from '@/reading/useStoryteller';
 import { buttonGlow } from '@/ui/buttonGlow';
 import { Choices } from '@/ui/Choices';
 import { ReadToMe } from '@/ui/ReadToMe';
@@ -72,7 +70,7 @@ export function RepeatAfterMe({
 }: {
   /** The page's words. */
   readonly text: string;
-  readonly settings: HowToRepeatValues & Pick<ReaderSettingsValues, 'name'>;
+  readonly settings: HowToRepeatValues;
   /** Left out while the page is not being repeated. */
   readonly phase: EchoPhase | undefined;
   readonly onPhase: (phase: EchoPhase | undefined) => void;
@@ -80,15 +78,16 @@ export function RepeatAfterMe({
   /** The child said the whole page out loud. */
   readonly onSaid: () => void;
 }) {
-  const { name, echoSize, echoWait, echoAsked } = settings;
-  const recordings = useCache(getRecordings);
+  const { echoSize, echoWait, echoAsked } = settings;
   const bits = echoBits(text, echoSize);
   // Never talks once the book is closed or another page is over it.
   useInFront(() => onPhase(undefined));
 
-  const recorded =
-    recordings !== undefined &&
-    bits.some(({ say: words }) => clipsFor(recordings.manifest, words, name) !== undefined);
+  const recorded = useRecorded(bits.map(({ say: words }) => words));
+  const leave = useEffectEvent(() => phase && onPhase(undefined));
+  useEffect(() => {
+    if (recorded === false) leave();
+  }, [recorded]);
   if (!recorded) return null;
 
   const goOn = (bit: number) =>

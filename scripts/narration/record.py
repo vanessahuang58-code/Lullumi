@@ -8,32 +8,45 @@ Usage:
   node scripts/narration/lines.mjs lines.json
   python3 scripts/narration/record.py lines <lines.json> <out dir> [shard/of]
   python3 scripts/narration/record.py names <names.json> <out dir> [shard/of]
-  python3 scripts/narration/record.py pack <lines.json> <names.json> <out dir>
-Shards (0/4, 1/4 ...) share the work between processes. `pack` writes what the app reads:
-<out dir>/heart/*.mp3, <out dir>/heart/names/<n>.json and <out dir>/manifest.json.
+  python3 scripts/narration/record.py sounds <lines.json>
+  python3 scripts/narration/record.py pack <out dir> public/narration <lines.json>...
+  python3 scripts/narration/record.py keep public/narration <lines.json>...
+Shards (0/4, 1/4 ...) share the work between processes. `pack` adds what is recorded so far, of
+the sentences in the lists and of all names, to what the app has: heart/*.mp3, the names'
+heart/names/<n>.json, <n>-s.json and <n>-end.json, and the lists of them, lines/<n>.json and
+names.json. Run it as often as there is more; a sentence recorded again takes the place of the
+old one. `keep` drops every sentence that is in none of the lists, which must then hold all the
+app says.
+
+How a word sounds can depend on its sentence ("monsters live inside", "a live dinosaur"), and the
+recognizer can't hear a mistake there, since both are spelled the same. sounds.json holds those
+words, by their part in the sentence and by phrase, and the words the voice always gets wrong.
+`sounds` prints every such word with its sentences: read them before recording new text.
 
 Every recording is checked by a speech recognizer; what it hears differently, after other
 tries, is listed in <out dir>/work/check-<shard>.txt for a person to look at.
 
 NARRATION_MODELS (default /tmp/voicetest) holds kokoro.onnx and voices.bin (kokoro-onnx GitHub
 release model-files-v1.0) and pk/, the recognizer (sherpa-onnx GitHub release asr-models,
-sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8). Python: kokoro-onnx, sherpa-onnx, soundfile.
+sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8). Python 3.12: kokoro-onnx, sherpa-onnx, soundfile,
+spacy and its model en_core_web_lg (spacy-models GitHub release).
 
 A sentence with the child's name is said whole with a stand-in name, then the stand-in is cut
 out. The stand-ins start and end on a stopped breath, so the cuts fall in silence. Each name is
 cut the same way out of a sentence, and once more as a sentence's last word. Names are saved
 many to a file, so the file a page asks for never tells the site the child's name.
 """
-import base64, hashlib, json, os, re, subprocess, sys, unicodedata
+import base64, collections, difflib, glob, hashlib, itertools, json, os, re, shutil, subprocess, sys, unicodedata
 
 import numpy as np
 import sherpa_onnx
 import soundfile as sf
+import spacy
 from kokoro_onnx import Kokoro
 
 SR = 24000
 MODELS = os.environ.get('NARRATION_MODELS', '/tmp/voicetest')
-SPEED = 0.88
+SPEED = 0.84
 RMS_DB = -20.0
 # Quieter than this counts as silence. Same as `silent` in src/reading/stitch.ts.
 SILENT = 0.008
@@ -41,13 +54,18 @@ NAME = '{name}'
 STAND_INS = ('Pat', 'Kate', 'Kit')
 # How many names share a file, in the order of the list, most common first.
 NAMES_PER_FILE = 50
+# How many files the list of sentences is split into, as lineFiles in recorded.ts.
+LINE_FILES = 1024
 
-# Words the voice gets wrong, spelled the way it should say them.
-SOUNDS_LIKE = {'zz+': 'zizz', 'diya': 'deeya', 'rangoli': 'rungohlee', 'glimmerwood': 'glimmer wood',
-               'belly-slides': 'belly slides', 'mochi': 'moh chee'}
+SOUNDS = json.load(open(f'{os.path.dirname(os.path.abspath(__file__))}/sounds.json'))
+# A word that always sounds the same may have an s after it; the others are listed with theirs.
+LISTED = re.compile(rf"""\b(?:(?:{'|'.join(SOUNDS['words'])})(?=(?:'?s)?\b)
+                       |(?:{'|'.join(SOUNDS['by_grammar'])})(?=(?:'s)?\b)
+                       |(?-i:{'|'.join(SOUNDS['names'])})(?=(?:'s)?\b))""", re.I | re.X)
 # Sentences to say before and after a short line, with the words next to it.
 AROUND = (('Here we go.', 'go', 'Then we went home.', 'then'),
-          ('This is the book.', 'book', 'After that, we played.', 'after'))
+          ('This is the book.', 'book', 'After that, we played.', 'after'),
+          ('The story goes on.', 'on', 'Now turn the page.', 'now'))
 
 _loaded = {}
 
@@ -58,18 +76,84 @@ def loaded(what, load):
     return _loaded[what]
 
 
-def speak(text, speed=SPEED):
-    """The words in Heart's voice, at the narration's loudness."""
-    kokoro = loaded('kokoro', lambda: Kokoro(f'{MODELS}/kokoro.onnx', f'{MODELS}/voices.bin'))
+def voice():
+    return loaded('kokoro', lambda: Kokoro(f'{MODELS}/kokoro.onnx', f'{MODELS}/voices.bin'))
+
+
+def chosen_sounds(text):
+    """The words of the text that are in sounds.json, as (match, sound) pairs in order."""
+    grammar = loaded('grammar', lambda: spacy.load('en_core_web_lg'))
+    tags = {word.idx: word.tag_ for word in grammar(text)}
+    by_phrase = {}
+    for phrase, sound in SOUNDS['by_phrase'].items():
+        for found in re.finditer(re.sub('<(.+)>', r'\\b(?P<word>\1)\\b', phrase), text, re.I):
+            by_phrase[found.start('word')] = sound
+    chosen = []
+    for word in LISTED.finditer(text):
+        sounds = SOUNDS['by_grammar'].get(word[0].lower())
+        if word.start() in by_phrase:
+            sound = by_phrase[word.start()]
+        elif sounds:
+            tag = tags.get(word.start(), '')
+            # The longest part of speech that fits: VBD before V, and "" for any other.
+            sound = sounds[max((part for part in sounds if tag.startswith(part)), key=len)]
+        elif word[0] in SOUNDS['names']:
+            sound = SOUNDS['names'][word[0]]
+        else:
+            sound = next(sound for spelled, sound in SOUNDS['words'].items()
+                         if re.fullmatch(spelled, word[0], re.I))
+        chosen.append((word, sound))
+    return chosen
+
+
+def phonemes(text):
+    """How the voice should say the text, in the symbols it reads."""
+    chosen = chosen_sounds(text)
+    say = lambda words: voice().tokenizer.phonemize(words, 'en-us')
+    usual = say(text)
+    if not chosen:
+        return usual
+    # A made-up word holds the place of each, so that the words around it sound as they should.
+    # It starts with a vowel, and ends without voice, where the word it stands for does.
+    for word, sound in reversed(chosen):
+        start = 'oz' if re.match('[ˈˌ]?[aeiouæɑɐəɛɪɔʊʌᵻ]', sound) else 'z'
+        text = f'{text[:word.start()]}{start}or{"p" if sound[-1] in "ptkfθ" else "b"}{text[word.end():]}'
+    parts = re.split('[ˈˌ]?(?:ˈoʊ)?zˈ?ˌ?ɔːɹ[pb]', say(text))
+    if len(parts) != len(chosen) + 1:
+        raise ValueError(f'Lost a word of sounds.json in: {say(text)}')
+    fixed = parts[0] + ''.join(sound + after for (_, sound), after in zip(chosen, parts[1:]))
+    # The usual way has the better rhythm, where the sounds are the same.
+    without_stress = str.maketrans('', '', 'ˈˌ')
+    return usual if usual.translate(without_stress) == fixed.translate(without_stress) else fixed
+
+
+def spoken_text(text):
+    """The text as the voice should read it."""
+    text = re.sub(r'\bI’M\b', 'I’m', text)
     # Shouted words in capitals would be spelled out.
     text = re.sub(r'\b[A-Z]{2,}\b', lambda m: m[0].capitalize(), text)
-    for word, sound in SOUNDS_LIKE.items():
-        text = re.sub(rf'\b{word}(?=s?\b)', sound, text, flags=re.I)
-    text = text.translate(str.maketrans('’“”', '\'""'))
-    sound, _ = kokoro.create(text, voice=kokoro.get_voice_style('af_heart'), speed=speed, trim=True)
+    return text.translate(str.maketrans('’“”', '\'""'))
+
+
+def speak(text, speed=SPEED):
+    """The words in Heart's voice, at the narration's loudness."""
+    sound, _ = voice().create(phonemes(spoken_text(text)), voice=voice().get_voice_style('af_heart'),
+                              speed=speed, trim=True, is_phonemes=True)
     voiced = sound[np.abs(sound) > 1e-4]
     gain = 10 ** (RMS_DB / 20) / np.sqrt(np.mean(voiced**2))
     return np.clip(sound * gain, -0.97, 0.97)
+
+
+def show_sounds(sentences):
+    """Prints the words of sounds.json in these sentences, with the sound each one gets."""
+    said = collections.defaultdict(list)
+    for sentence in sentences:
+        text = spoken_text(sentence.replace(NAME, STAND_INS[0]))
+        for word, sound in chosen_sounds(text):
+            around = text[max(0, word.start() - 40):word.start()] + f'[{word[0]}]' + text[word.end():word.end() + 40]
+            said[word[0].lower(), sound].append(around)
+    for (word, sound), places in sorted(said.items()):
+        print(f'{word} {sound}', *dict.fromkeys(places), sep='\n  ')
 
 
 def hear(sound):
@@ -93,12 +177,18 @@ def hear(sound):
 
 
 # The recognizer's spelling of words that sound the same.
-SPELLINGS = {'cosy': 'cozy', 'nanny': 'nani', 'grey': 'gray'}
+SPELLINGS = {'cosy': 'cozy', 'nanny': 'nani', 'grey': 'gray', 'pyjamas': 'pajamas', 'colour': 'color',
+             'coloured': 'colored', 'colourful': 'colorful', 'mamma': 'mama', 'mammas': 'mamas',
+             'neighbour': 'neighbor', 'neighbours': 'neighbors', 'hiccupping': 'hiccuping',
+             'who': 'woo', 'whoo': 'woo', 'hick': 'hic', 'hmm': 'hm', 'hum': 'hm', 'hem': 'hm',
+             'shh': 'sh', 'ahh': 'ah', 'knight': 'night'}
 
 
 def plain(text):
     """The words alone, to compare what was heard with what was written."""
-    words = re.sub(r"[^a-z0-9 ]", '', re.sub(r'[-–—…]', ' ', text.lower())).split()
+    words = re.sub(r"[^a-z0-9 ]", '', re.sub(r'[-–—…]', ' ', text.lower()))
+    # Stretched words are heard short: ahhhh as "ah".
+    words = re.sub(r'(.)\1{2,}', r'\1', words).split()
     return [SPELLINGS.get(word, word) for word in words]
 
 
@@ -133,7 +223,7 @@ def best(text):
     """The words said so that the recognizer hears exactly them, or else as usual, and what it heard."""
     first = None
     for around in AROUND if len(plain(text)) <= 4 else (None,):
-        for speed in (SPEED, 0.84, 0.92, 0.8):
+        for speed in (SPEED, 0.88, 0.8, 0.92):
             if around:
                 said = say_short(text, speed, around)
                 if said is None:
@@ -169,14 +259,17 @@ def edges(sound):
     return (loud[0], loud[-1] + 1) if loud.size else (0, 0)
 
 
-def cut_out(sound, heard, at):
-    """Where the stand-in heard at `at` starts and ends, as sample numbers."""
+def cut_out(sound, heard, at, which):
+    """Where the stand-in heard at `at` starts and ends, as sample numbers.
+
+    `which` of the silences near its start to take: -1 is the last, 0 the first.
+    """
     begins = heard[at][1]
     if at == 0:
         start = 0
     else:
         # The silence of its first letter, or the pause before it.
-        start = hushes(sound, max(begins - 0.16, heard[at - 1][1] + 0.06), begins + 0.18)[-1][0]
+        start = hushes(sound, max(begins - 0.16, heard[at - 1][1] + 0.06), begins + 0.18)[which][0]
     if at + 1 == len(heard):
         return start, len(sound)
     # Past the click its last letter can end with.
@@ -195,32 +288,56 @@ def sentence_pieces(sentence):
         sound, heard, right = best(sentence)
         return [sound], right, heard
     slots = re.findall(r"\{name\}([’']s)?(?=([.!?…]*))", sentence)
-    for stand_in in STAND_INS:
-        sound, heard, right = best(sentence.replace(NAME, stand_in))
+    texts = re.split(r"\{name\}(?:[’']s)?", sentence)
+    best_cut = None
+    said = {}
+    # As written first. Where the stand-in runs into the next word ("Pat is"), a comma after it,
+    # then also before it, makes a pause to cut in.
+    for (before, after), which, stand_in in itertools.product(
+            (('', ''), ('', ','), (',', ',')), (-1, 0), STAND_INS):
+        spoken = re.sub(r'(?<=\w)(?= \{name\})', before, sentence)
+        spoken = re.sub(r'\{name\}(?= )', NAME + after, spoken).replace(NAME, stand_in)
+        if spoken not in said:
+            said[spoken] = best(spoken)
+        sound, heard, right = said[spoken]
         found = [i for i, (word, _) in enumerate(heard)
                  if ''.join(plain(word)) in (stand_in.lower(), stand_in.lower() + 's')]
-        if right and len(found) == len(slots):
+        if len(found) != len(slots):
+            continue
+        parts, slot_names, at = [], [], 0
+        for i, (possessive, stop) in zip(found, slots):
+            start, end = cut_out(sound, heard, i, which)
+            parts += [sound[at:start], sound[start:end]]
+            # The last word of a sentence falls in tone, so a name there has its own recording.
+            slot_names.append(NAME + ('’s' if possessive else '.' if stop else ''))
+            at = end
+        parts.append(sound[at:])
+        left, match = left_over(parts[::2], ' '.join(texts))
+        if best_cut is None or match > best_cut[0]:
+            best_cut = match, parts, slot_names, right and match == 1, left, bool(after)
+        if right and match == 1:
             break
-    if len(found) != len(slots):
+    if best_cut is None:
         return None, False, heard
-    parts, slot_names, at = [], [], 0
-    for i, (possessive, stop) in zip(found, slots):
-        start, end = cut_out(sound, heard, i)
-        parts += [sound[at:start], sound[start:end]]
-        # The last word of a sentence falls in tone, so a name there has its own recording.
-        slot_names.append(NAME + ('’s' if possessive else '.' if stop else ''))
-        at = end
-    parts.append(sound[at:])
-    texts = re.split(r"\{name\}(?:[’']s)?", sentence)
+    _, parts, slot_names, right, left, paused = best_cut
     pieces = []
     for i, part in enumerate(parts):
         if i % 2 == 0 and edges(part)[1] - edges(part)[0] < SR * 0.04:
             continue
         if pieces:
             comma = texts[(i - 1) // 2].endswith(', ') if i % 2 else texts[i // 2].startswith(',')
-            pieces.append(gap(parts[i - 1], part, comma))
+            pause = gap(parts[i - 1], part, comma)
+            pieces.append(min(pause, 0.05) if paused and not comma else pause)
         pieces.append(slot_names[i // 2] if i % 2 else part)
-    return pieces, True, heard
+    return pieces, right, left
+
+
+def left_over(parts, text):
+    """What is heard once the stand-in is out, and how much of it is the sentence's own words, up to 1."""
+    pause = np.zeros(SR // 4, np.float32)
+    heard = hear(np.concatenate([sound for part in parts for sound in (trimmed(part), pause)]))
+    words = ''.join(plain(' '.join(word for word, _ in heard)))
+    return heard, difflib.SequenceMatcher(None, words, ''.join(plain(text)), False).ratio()
 
 
 def trimmed(sound):
@@ -270,31 +387,35 @@ def record_lines(sentences, out, log):
 
 
 def record_names(names, out, log):
-    """Each name mid-sentence, with ’s, and as the last word."""
+    """Each name mid-sentence, with ’s, and as the last word.
+
+    It starts a sentence, so that the pause before it keeps its first sound whole.
+    """
     for name in names:
         slug = name_slug(name)
         path = f'{out}/work/names/{slug}.json'
         if os.path.exists(path):
             continue
         clips = {}
-        for suffix, said in (('', f'Today, {name} took the train.'),
-                             ('-s', f'Today, {name}’s train came too.'),
-                             ('-end', f'This is for you, {name}.')):
-            sound = speak(said)
+        for suffix, said, next_word in (('', f'{name} took the train.', 'took'),
+                                        ('-s', f'{name}’s train came too.', 'train'),
+                                        ('-end', f'{name}.', None)):
+            sound = speak(f'Look at that. {said}')
             heard = hear(sound)
-            # Names can be spelled many ways, so the words around the name place it.
-            before = next((i for i, (w, _) in enumerate(heard)
-                           if plain(w) in (['today'], ['you'])), None)
-            after = next((i for i, (w, _) in enumerate(heard) if plain(w) in (['took'], ['train'])), None)
-            if before is None or before + 1 >= len(heard) or (after is None and suffix != '-end'):
+            words = [''.join(plain(w)) for w, _ in heard]
+            that = words.index('that') if 'that' in words else None
+            if that is None or that + 1 == len(words) or (next_word and next_word not in words[that:]):
                 log(f'{name}{suffix}\t{" ".join(w for w, _ in heard)}')
-                sound, start, end = speak(name + ('’s' if suffix == '-s' else '') + '.'), 0, None
+                sound = speak(name + ('’s' if suffix == '-s' else '') + '.')
+                start, end = 0, len(sound)
             else:
-                begins = heard[before + 1][1]
-                # From the pause before it, as its first letter can be a soft one.
-                start = hushes(sound, begins - 0.2, begins + 0.1)[-1][0] + SR // 50
-                # The silence of the T after it, before its click.
-                end = hushes(sound, heard[after][1] - 0.2, heard[after][1] - 0.03)[-1][0] if after else None
+                pauses = hushes(sound, heard[that][1] + 0.15, heard[that + 1][1] + 0.1)
+                start = max(pauses, key=lambda pause: pause[1] - pause[0])[1] - SR // 50
+                end = len(sound)
+                if next_word:
+                    # The silence of the T after it, before its click.
+                    begins = heard[words.index(next_word)][1]
+                    end = hushes(sound, begins - 0.2, begins - 0.03)[-1][0]
             mp3 = f'{out}/work/names/{slug}{suffix}.mp3'
             write_mp3(sound[max(0, start):end], mp3)
             clips[slug + suffix] = base64.b64encode(open(mp3, 'rb').read()).decode()
@@ -302,33 +423,121 @@ def record_names(names, out, log):
         json.dump(clips, open(path, 'w'))
 
 
-def pack(sentences, names, out):
-    """Writes the manifest and the names' files from what was recorded so far."""
-    recorded = {}
+# How the name listener (src/nameSound/) writes each sound of the voice, longest first.
+ARPABET = {
+    'dʒ': 'JH', 'tʃ': 'CH', 'ɜːɹ': 'ER', 'ɜː': 'ER', 'ɚ': 'ER', 'aɪ': 'AY', 'aʊ': 'AW', 'eɪ': 'EY',
+    'oʊ': 'OW', 'ɔɪ': 'OY', 'iə': 'IY AH', 'i': 'IY', 'u': 'UW', 'ɑ': 'AA', 'ɔ': 'AO', 'o': 'OW',
+    'ᵻ': 'IH', 'ɪ': 'IH', 'ʊ': 'UH', 'ɛ': 'EH', 'e': 'EY', 'æ': 'AE', 'ʌ': 'AH', 'ə': 'AH', 'ɐ': 'AH',
+    'a': 'AA', 'b': 'B', 'd': 'D', 'ð': 'DH', 'f': 'F', 'ɡ': 'G', 'h': 'HH', 'j': 'Y', 'k': 'K',
+    'l': 'L', 'm': 'M', 'n': 'N', 'ŋ': 'NG', 'p': 'P', 'ɹ': 'R', 'r': 'R', 's': 'S', 'ʃ': 'SH',
+    't': 'T', 'ɾ': 'T', 'θ': 'TH', 'v': 'V', 'w': 'W', 'x': 'K', 'z': 'Z', 'ʒ': 'ZH',
+}
+
+
+def name_sounds(name):
+    """The name's speech sounds as the name listener hears them: Mia is M IY AH."""
+    said = re.sub('[ˈˌ]', '', phonemes(f'{name}.'))
+    return ' '.join(ARPABET[sound] for sound in re.findall('|'.join(ARPABET), said))
+
+
+def line_file(sentence):
+    """Which file of the list holds a sentence, as lineFile in recorded.ts."""
+    value = 2166136261
+    units = sentence.encode('utf-16-le')
+    for at in range(0, len(units), 2):
+        value = (value ^ int.from_bytes(units[at:at + 2], 'little')) * 16777619 % 2 ** 32
+    return f'lines/{value % LINE_FILES}.json'
+
+
+def packed_lines(app):
+    """Every sentence the app's list has, with its pieces."""
+    return {sentence: pieces for path in glob.glob(f'{app}/lines/*.json')
+            for sentence, pieces in json.load(open(path)).items() if sentence}
+
+
+def write_lines(lines, app):
+    """Writes the app's list, a sentence to a line, and drops the recordings no sentence uses."""
+    files = {f'lines/{at}.json': {} for at in range(LINE_FILES)}
+    for sentence in sorted(lines):
+        files[line_file(sentence)][sentence] = lines[sentence]
+    os.makedirs(f'{app}/lines', exist_ok=True)
+    for path, some in files.items():
+        with open(f'{app}/{path}', 'w') as file:
+            file.write('{\n')
+            # The empty last entry has every other line end in a comma, so that git's union
+            # merge (see .gitattributes) can put sentences that two branches add together.
+            for sentence, pieces in some.items():
+                file.write(f'{json.dumps(sentence, ensure_ascii=False)}: {json.dumps(pieces, ensure_ascii=False)},\n')
+            file.write('"": []\n}\n')
+    used = {f'{piece}.mp3' for pieces in lines.values() for piece in pieces
+            if isinstance(piece, str) and NAME not in piece}
+    there = {os.path.basename(path) for path in glob.glob(f'{app}/heart/*.mp3')}
+    for name in there - used:
+        os.remove(f'{app}/heart/{name}')
+    print(len(lines), 'sentences;', len(there - used), 'unused recordings dropped;',
+          len(used - there), 'missing', *sorted(used - there)[:3])
+
+
+def pack(out, app, sentences):
+    """Adds what was recorded so far, of these sentences and all names, to what the app has."""
+    lines = packed_lines(app)
+    added = 0
+    os.makedirs(f'{app}/heart/names', exist_ok=True)
     for sentence in sentences:
         path = f'{out}/work/lines/{clip_id(sentence, 0)}.json'
-        if os.path.exists(path):
-            recorded[sentence] = json.load(open(path))
-    names = [n for n in names if os.path.exists(f'{out}/work/names/{name_slug(n)}.json')]
-    os.makedirs(f'{out}/heart/names', exist_ok=True)
-    seen = set()
-    for at in range(0, len(names), NAMES_PER_FILE):
-        clips = {}
-        for slug in map(name_slug, names[at:at + NAMES_PER_FILE]):
-            # Two spellings can share a slug (Zoe, Zoë); the app looks in the first one's file.
-            if slug not in seen:
-                clips.update(json.load(open(f'{out}/work/names/{slug}.json')))
-            seen.add(slug)
-        json.dump(clips, open(f'{out}/heart/names/{at // NAMES_PER_FILE}.json', 'w'), indent=0)
-    json.dump({'sentences': recorded, 'names': names, 'namesPerFile': NAMES_PER_FILE},
-              open(f'{out}/manifest.json', 'w'), ensure_ascii=False, separators=(',', ':'))
-    print(len(recorded), 'of', len(sentences), 'sentences,', len(names), 'names')
+        if not os.path.exists(path):
+            continue
+        lines[sentence] = json.load(open(path))
+        added += 1
+        for piece in lines[sentence]:
+            if isinstance(piece, str) and NAME not in piece:
+                shutil.copy(f'{out}/heart/{piece}.mp3', f'{app}/heart/{piece}.mp3')
+    print(added, 'of', len(sentences), 'sentences added')
+    write_lines(lines, app)
+    pack_names(out, app)
+
+
+def pack_names(out, app):
+    """Adds the recorded names; each keeps its place in the list, which tells its file."""
+    path = f'{app}/names.json'
+    names = json.load(open(path))['names'] if os.path.exists(path) else []
+    at = {name_slug(name): i for i, name in enumerate(names)}
+    files = collections.defaultdict(dict)
+    for recorded in sorted(glob.glob(f'{out}/work/names/*.json')):
+        slug = os.path.basename(recorded)[:-len('.json')]
+        if slug not in at:
+            at[slug] = len(names)
+            names.append(slug)
+        # Each way to say the name has a file of its own, as a page seldom needs them all.
+        for key, mp3 in json.load(open(recorded)).items():
+            files[f'{at[slug] // NAMES_PER_FILE}{key[len(slug):]}'][key] = mp3
+    for shared, clips in files.items():
+        shared = f'{app}/heart/names/{shared}.json'
+        before = json.load(open(shared)) if os.path.exists(shared) else {}
+        json.dump({**before, **clips}, open(shared, 'w'), indent=0)
+    with open(path, 'w') as file:
+        json.dump({'names': names, 'namesPerFile': NAMES_PER_FILE}, file, ensure_ascii=False,
+                  separators=(',', ':'))
+        file.write('\n')
+    # What the name listener looks a name up by, in the list's order.
+    with open(f'{app}/name-sounds.json', 'w') as file:
+        # Two spellings can share a slug (Zoe, Zoë); the first is the one with a recording.
+        first = {}
+        for name in names:
+            first.setdefault(name_slug(name), name_sounds(name))
+        json.dump(first, file, separators=(',', ':'))
+    print(len(names), 'names')
 
 
 def main():
     what, *args = sys.argv[1:]
     if what == 'pack':
-        return pack(json.load(open(args[0])), json.load(open(args[1])), args[2])
+        return pack(*args[:2], [s for path in args[2:] for s in json.load(open(path))])
+    if what == 'keep':
+        wanted = {s for path in args[1:] for s in json.load(open(path))}
+        return write_lines({s: p for s, p in packed_lines(args[0]).items() if s in wanted}, args[0])
+    if what == 'sounds':
+        return show_sounds(json.load(open(args[0])))
     items, out = json.load(open(args[0])), args[1]
     shard, of = map(int, (args[2] if len(args) > 2 else '0/1').split('/'))
     os.makedirs(f'{out}/work/names', exist_ok=True)
