@@ -33,7 +33,7 @@ const step3: PageTexts = [
   'At the fair, Grandma gives {name} a piece of her old-fashioned Super Stretch Bubblegum. “Don’t blow too hard,” she says.',
   '{name} chews and blows. The bubble gets bigger than a ball, bigger than a beach ball, bigger than {name}!',
   'Then a breeze comes, and WHOOSH! The giant pink bubble lifts {name} right up into the sky!',
-  'Lumi the fox grabs {name}’s feet, and Dream the bunny grabs Lumi’s tail. Now they’re all flying! But the bubble is strong enough to carry them all.',
+  'Lumi the fox grabs {name}’s feet, and Dream the bunny grabs Lumi’s tail. Now they’re all flying! The bubble is strong enough to carry them all.',
   'They float over the zoo. A tall giraffe stretches up and licks the bubble. Slurp! “Strawberry!” she says.',
   'A flock of pigeons tries to peck the bubble. Peck, peck! {name} blows harder, and the bubble zooms higher.',
   'Then the wind pushes them toward the cactus shop, which has a roof covered in prickly cactuses! One prickle could pop it!',

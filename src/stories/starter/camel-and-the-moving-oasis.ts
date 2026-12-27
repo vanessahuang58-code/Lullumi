@@ -59,7 +59,7 @@ const step3: PageTexts = [
   'A bag of spice bursts open. Poof! “Ah… ah… ACHOO!” Forty camels sneeze all at once.',
   'Then {name} looks up. There is one little cloud, and the oasis always stays in its shadow.',
   '{name} watches. The cloud goes left. The oasis goes left. The cloud stops. The oasis stops! It’s following the cloud!',
-  '“The oasis isn’t running away,” says {name}. “It’s hiding from the hot sun!” That’s why it keeps moving to stay in the shade.”',
+  '“The oasis isn’t running away,” says {name}. “It’s hiding from the hot sun! That’s why it keeps moving, to stay in the shade.”',
   'So they build a big shady roof over a sandy dip. The oasis slides in happily and stays. Now it has all the shade it needs.',
   'The oasis is so happy. A palm tree bends down. Plop, plop, plop! Sweet, sticky dates for everyone!',
   'Everyone has a long, cool drink. Kamal slurps and slurps and slurps. The water stays perfectly still.',

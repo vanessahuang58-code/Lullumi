@@ -18,7 +18,7 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Bobbin is a baby owl. He wants a night-light. So Mama Owl flew off to fetch him a glowing moonbeam.',
+  'Bobbin was a baby owl. He wanted a night-light. So Mama Owl flew off to fetch him a glowing moonbeam.',
   'Mama was gone a long time. Bobbin was so worried that he puffed up like a ball. “Hurry up, Moonbeam, hurry up home!”',
   'Along came {name} and sat by the nest. “I’ll stay with you until Mama comes home.”',
   'Rustle, rustle! Was it Mama? No, just a moth. Bobbin puffed up even bigger. “Hurry up home!”',

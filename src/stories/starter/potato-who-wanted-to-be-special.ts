@@ -26,7 +26,7 @@ const step2: PageTexts = [
   'Splash! Papita lands in a puddle. Now it’s all muddy! And the judge is coming to pick the best potato.',
   '“Papita isn’t special,” says Killa sadly. “It’s just brown and muddy.”',
   '{name} looks closely at Papita. It got a scrape when it rolled down the hill. Under the brown skin, it is bright purple!',
-  '“Papita is brown on the outside and purple on the inside!” says Grandma. “That kind of potato is very hard to find!”',
+  '“Papita is brown on the outside and purple on the inside!” says Killa’s grandma. “That kind of potato is very hard to find!”',
   'The judge gives Papita a ribbon for the biggest surprise. Hooray!',
   '“You were special all along,” says Killa. Grandma says, “Let’s plant Papita in the ground. Then more purple potatoes will grow!”',
   'Lumi helps dig a hole. Lumi digs so fast that dirt flies all over everyone!',

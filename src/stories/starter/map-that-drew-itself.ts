@@ -109,7 +109,7 @@ export default {
         'At a deep river, there’s a rope bridge and some stepping stones. The map stops and waits to see which way they pick. Then it draws that too.',
         'Next is a dark cave. But the walls are full of crystals that glow pink, blue and green, so they can see. Their footsteps echo. Pat, pat!',
         'Then comes a steep, rocky hill. Dream’s legs get tired. “One step at a time,” says {name}. “Together.”',
-        'At the top of Lookout Hill, right on the red X, sits an old wooden treasure chest. Which way now?',
+        'At the top of Lookout Hill, right on the red X, sits an old wooden treasure chest. They found it!',
         'Inside, there’s no gold. There are hundreds of maps, each with a child’s name at the bottom!',
         '“Every child who found a map left it here,” whispers Dream. Their own map shows the whole adventure: the woods, the river, the cave and the hill!',
         '{name} signs the map and adds it to the chest with all the others. Then a new blank map appears, rolled up in a bottle, ready for the next adventurer.',

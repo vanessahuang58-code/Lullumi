@@ -31,7 +31,7 @@ const step2: PageTexts = [
   'So every day, Twyla sings in the flowers. {name} brings water to Ingmar. “She thinks it’s easy to be special,” says Ingmar. “She’ll see.”',
   'One night, the farmer brings soap, a brush and a giant bow. “Tomorrow we go to the fair!” she tells Twyla.',
   'It’s the day of the fair! “You can rest today, Ingmar,” says the farmer. Then she takes Twyla to the fair, all dressed up.',
-  '“This contest is for the cow who can stand the most still,” says the judge. “Don’t move for three hours. FREEZE!” Oh no! Twyla never stands still!',
+  '“This contest is for the cow who can stand still the longest,” says the judge. “Don’t move for three hours. FREEZE!” Oh no! Twyla never stands still!',
   'Twyla freezes. But she wants to wiggle so much! Then a fly lands on her nose. It’s so itchy! Freeze, Twyla!',
   'At home, Ingmar is resting in the cool pond. He has a carrot. Ahh!',
   'Now Twyla starts to wobble. Oh no! “Think of Ingmar,” whispers {name}. “He goes slow and steady. Hum his slow song in your head.” Twyla does. It helps! She stands still.',

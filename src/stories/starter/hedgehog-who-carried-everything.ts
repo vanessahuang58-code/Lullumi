@@ -108,7 +108,7 @@ export default {
         '“Leave some things?” asks Lumi. “No!” says Bramble. In the bag: a rock, a broken umbrella and one roller skate. “I might need them one day!”',
         'Then the wind blows, and big gray clouds roll in. “A storm is coming!” says Dream. “Find a cave!”',
         'The rain pours. Bramble’s backpack soaks up water and gets so heavy that Bramble sinks into the mud. Bramble can’t take one more step!',
-        'The friends pull Bramble into a cozy cave. “Everything is so heavy,” Bramble sighs. “But I might need it!” That’s much lighter!',
+        'The friends pull Bramble into a cozy cave. “Everything is so heavy,” Bramble sighs. “But I might need it! I might need all of it!”',
         '“Let’s sort it together,” says {name}. “Things you need, things you love, and things you can let go.”',
         'Bramble keeps a scarf, a cup and Grandma’s picture. The rocks go back, and the toys go to a mouse family. They clap their tiny paws.',
         'The storm ends with a rainbow. Bramble’s bag is light, and each friend carries a part of the picnic.',

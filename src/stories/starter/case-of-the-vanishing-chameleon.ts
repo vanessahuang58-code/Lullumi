@@ -20,7 +20,7 @@ const step1: PageTexts = [
 const step2: PageTexts = [
   'There is a mystery at the garden party. Pomelo the chameleon was here, and now nobody can find him!',
   'Mrs. Fanshawe the peacock is giving the party. When she talks, her big tail opens up. FWOOMP! “Please find him, Detective {name}!”',
-  'A chameleon is a lizard that can change color. So he is hard to see! Is he in the red flowers? Nope!',
+  'A chameleon is a small lizard who sits very still. So he is hard to find! {name} looks in the red flowers. Nope!',
   'Is he on the blue table? Nope! That is just a blue teapot. FWOOMP goes the big tail.',
   'Look! There is a curly tail on a green leaf! That is clue one. {name} looks again. Now it is gone!',
   '“He turned green to hide in the hedge!” says a guest. No. A chameleon’s color shows how he feels.',
