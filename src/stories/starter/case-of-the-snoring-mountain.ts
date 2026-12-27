@@ -23,7 +23,7 @@ const step2: PageTexts = [
   '“I think it’s a sleeping giant,” whispers Otto. “Walk very quietly, so he won’t wake up.” Then they look for clues.',
   'Here’s the first clue. White steam comes out of cracks in the ground. It looks like the steam from hot soup.',
   'Here’s another clue. The ground is warm! That’s because there’s very hot rock deep down under it.',
-  'Here’s another clue. Hot water bubbles in little pools. Pee-yew! It smells like old eggs! Is it Otto’s sandwich? No. It’s the water!',
+  'Here’s another clue. Hot water bubbles in little pools. Phew! It smells like old eggs! Is it Otto’s sandwich? No. It’s the water!',
   'Here’s the last clue. There’s a round hole in the ground. It’s filling up with water. Gurgle, gurgle.',
   '{name} thinks about all the clues. Hot rock. Water. A hole. “It’s not a giant!” says {name}. “Get back!”',
   'WHOOSH! Hot water shoots up out of the hole, high into the sky! It’s called a geyser!',

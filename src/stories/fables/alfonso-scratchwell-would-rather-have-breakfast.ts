@@ -35,7 +35,7 @@ const step2: PageTexts = [
   '“Thank you!” says the mouse. She gives Alfonso a big bag of corn. He’s so happy! “Hello, breakfast!”',
   'Apricotta is a little sad. She doesn’t have a jewel now. Then she looks in a puddle. The pink light makes HER look pink! “I look like a queen!”',
   '“A treasure is something you can use,” says Alfonso. “My treasure is corn.” “My treasure is this pretty pink light!” says Apricotta.',
-  'Now the two friends sit under the lamp every night. “See you tomorrow?” asks Apricotta. “Yes,” says Alfonso. “But breakfast first!”',
+  'Now the two friends sit under the lantern every night. “See you tomorrow?” asks Apricotta. “Yes,” says Alfonso. “But breakfast first!”',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
