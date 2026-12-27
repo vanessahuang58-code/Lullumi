@@ -158,6 +158,8 @@ export function Hero({
   const head = parts !== 'clothes';
   const clothes = parts !== 'head';
   const face = faces[kid][look.faceShape]!;
+  const hand = clothes ? worn.find((a) => a.sheet === 'hand') : undefined;
+  const thing = hand && heldThing(kid, hand.frame);
 
   return (
     <View style={{ width: w, height: h }}>
@@ -194,7 +196,7 @@ export function Hero({
           <Clothes
             look={look}
             bag={worn.find((a) => a.sheet === 'held')}
-            hand={worn.find((a) => a.sheet === 'hand')}
+            hand={hand}
             strap={strap !== undefined}
           />
         ) : null}
@@ -214,6 +216,8 @@ export function Hero({
             a.under ? null : <OnFace key={a.name} kid={kid} face={face} name={a.frame} />,
           )}
         </Raised>
+        {/* In front of long hair too, so braids never hide what the kid holds. */}
+        {thing ? <InHand {...thing} skin={skinTones[look.skin]![1]} layer="over" /> : null}
       </Animated.View>
     </View>
   );
@@ -437,7 +441,9 @@ function Clothes({
   const topColor = garmentColor(look, 'top', look.topColor);
   const bottomColor = garmentColor(look, 'bottom', look.bottomColor);
   // Slim trousers go on down into the boots, where a bare leg would show.
-  const shoes = <Shoes look={look} skin={tucked ? bottomColor : skin} under={!bare && !tucked} />;
+  const shoes = outfit.shod ? null : (
+    <Shoes look={look} skin={tucked ? bottomColor : skin} under={!bare && !tucked} />
+  );
   return (
     <>
       {bare ? (
@@ -472,7 +478,6 @@ function Clothes({
         <Bag name={bag.frame} kid={look.kid} grip={outfit.pocket ? gripPocket : grip} />
       ) : null}
       {strap ? <Frame {...strapOver(look.kid, look.outfit)} index={0} count={1} /> : null}
-      {thing ? <InHand {...thing} skin={skin} layer="over" /> : null}
     </>
   );
 }
