@@ -50,7 +50,7 @@ export function ShopPiece({
         <Image source={source} style={StyleSheet.absoluteFill} accessible={false} />
       </Animated.View>
       {frame === 'party' && !still ? <Confetti at={[w * 0.22, h * 0.15]} /> : null}
-      {frame === 'dotBow' ? <Sparkles still={still} size={w * 0.2} /> : null}
+      <PieceLights name={name} box={[0, 0, w, h]} still={still} />
     </View>
   );
 }
@@ -63,26 +63,75 @@ const springFeet: Readonly<Record<string, string>> = {
   cloverSpringR: '22% 95%',
 };
 
-/** Lights on the bow, as shares of its width and height. */
-const sparkles = [
-  { left: '16%', top: '30%', seconds: 1.7, wait: 0 },
-  { left: '83%', top: '22%', seconds: 2.1, wait: 1.4 },
-  { left: '70%', top: '74%', seconds: 1.9, wait: 2.6 },
-  { left: '33%', top: '66%', seconds: 2.3, wait: 3.5 },
-] as const;
+/** Lights on what glitters, by frame, as shares of its picture's width and height. */
+const lights: Readonly<
+  Record<
+    string,
+    {
+      /** How large each is, as a share of the width. */
+      readonly size: number;
+      readonly at: readonly {
+        readonly left: `${number}%`;
+        readonly top: `${number}%`;
+        readonly seconds: number;
+        readonly wait: number;
+      }[];
+    }
+  >
+> = {
+  dotBow: {
+    size: 0.2,
+    at: [
+      { left: '16%', top: '30%', seconds: 1.7, wait: 0 },
+      { left: '83%', top: '22%', seconds: 2.1, wait: 1.4 },
+      { left: '70%', top: '74%', seconds: 1.9, wait: 2.6 },
+      { left: '33%', top: '66%', seconds: 2.3, wait: 3.5 },
+    ],
+  },
+  gem: {
+    size: 1.1,
+    at: [
+      { left: '30%', top: '60%', seconds: 1.8, wait: 0 },
+      { left: '72%', top: '82%', seconds: 2.3, wait: 2.1 },
+    ],
+  },
+};
 
-function Sparkles({ still, size }: { readonly still: boolean; readonly size: number }) {
-  return sparkles.map(({ left, top, seconds, wait }) => (
-    <Twinkle
-      key={left}
-      light="spark"
-      size={size}
-      seconds={seconds}
-      wait={wait}
-      still={still}
-      style={{ left, top }}
-    />
-  ));
+const share = (part: number) => `${part * 100}%` as const;
+const glintLight = { seconds: 2.2, wait: 0.6 };
+
+/** Soft lights that come and go on a piece that glitters, laid over its `box`. */
+export function PieceLights({
+  name,
+  box: [left, top, width, height],
+  glint,
+  still,
+}: {
+  readonly name: string;
+  readonly box: Piece['box'];
+  /** The one place that shines in the frame that shows, for a piece that hangs another way on each top. */
+  readonly glint?: readonly [number, number] | undefined;
+  readonly still: boolean;
+}) {
+  const { size, at } = glint
+    ? { size: 0.26, at: [{ left: share(glint[0]), top: share(glint[1]), ...glintLight }] }
+    : (lights[name.split(':')[0]!] ?? {});
+  if (!size || !at) return null;
+  return (
+    <View pointerEvents="none" style={{ position: 'absolute', left, top, width, height }}>
+      {at.map(({ seconds, wait, ...place }) => (
+        <Twinkle
+          key={place.left}
+          light="spark"
+          size={width * size}
+          seconds={seconds}
+          wait={wait}
+          still={still}
+          style={place}
+        />
+      ))}
+    </View>
+  );
 }
 
 const flight = 4.2;

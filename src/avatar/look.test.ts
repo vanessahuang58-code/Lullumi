@@ -378,6 +378,34 @@ describe('painted accessories', () => {
       }
   });
 
+  it('have a picture on each kid for every piece and colour', () => {
+    for (const { sheet, frame, only } of accessories as readonly Accessory[])
+      for (const kid of kids)
+        if (sheet === 'piece' && (only ?? kid) === kid)
+          expect([frame, kid, pieceFor(frame, kid)?.source]).toEqual([
+            frame,
+            kid,
+            expect.anything(),
+          ]);
+  });
+
+  it('hang the star necklace its own way on every top, with its light on the star', () => {
+    for (const kid of kids) {
+      const { under = [], glint = [] } = pieceFor('shiningStar:Gold', kid)!;
+      // The first top wears the plain frame.
+      expect(kidLayers[kid].outfits.slice(1).map(({ name }) => name)).toEqual(
+        expect.arrayContaining([...under]),
+      );
+      expect(glint).toHaveLength(under.length + 1);
+      for (const [x, y] of glint) {
+        expect(x).toBeGreaterThan(0);
+        expect(x).toBeLessThan(1);
+        expect(y).toBeGreaterThan(0);
+        expect(y).toBeLessThan(1);
+      }
+    }
+  });
+
   it('put a clip on a soft band when there is no hair to hold it', () => {
     for (const kid of kids) {
       expect(pieceFor('slim', kid)).toBeDefined();

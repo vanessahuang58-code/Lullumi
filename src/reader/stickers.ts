@@ -63,6 +63,11 @@ import wornButterfly from '@/assets/starring/stickers/worn-butterfly.webp';
 import wornCap from '@/assets/starring/stickers/worn-cap.webp';
 import wornCrown from '@/assets/starring/stickers/worn-crown.webp';
 import wornFox from '@/assets/starring/stickers/worn-fox.webp';
+import wornGemBlue from '@/assets/starring/stickers/worn-gem-earrings-blue.webp';
+import wornGemGreen from '@/assets/starring/stickers/worn-gem-earrings-green.webp';
+import wornGemPink from '@/assets/starring/stickers/worn-gem-earrings-pink.webp';
+import wornGemPurple from '@/assets/starring/stickers/worn-gem-earrings-purple.webp';
+import wornGemYellow from '@/assets/starring/stickers/worn-gem-earrings-yellow.webp';
 import wornGlasses from '@/assets/starring/stickers/worn-glasses.webp';
 import wornHeadChain from '@/assets/starring/stickers/worn-head-chain.webp';
 import wornHeadScarf from '@/assets/starring/stickers/worn-head-scarf.webp';
@@ -213,6 +218,11 @@ const worn: Readonly<Record<string, number | undefined>> = {
   'Wrap sunglasses': wornWrapShades,
   'Star earrings': wornStarEarrings,
   'Hoop earrings': wornHoops,
+  'Blue gem earrings': wornGemBlue,
+  'Green gem earrings': wornGemGreen,
+  'Pink gem earrings': wornGemPink,
+  'Purple gem earrings': wornGemPurple,
+  'Yellow gem earrings': wornGemYellow,
   'Stud earring': wornStud,
 };
 

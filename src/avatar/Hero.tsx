@@ -17,7 +17,7 @@ import {
 import { Crop } from './Crop';
 import { glowHair } from './glowArt';
 import { heldThing, strapOver, topHolding } from './holding';
-import { ShopPiece } from './ShopPiece';
+import { PieceLights, ShopPiece } from './ShopPiece';
 import { kidSheets } from './kid-sheets';
 import type { LookValues } from './look';
 import { bagFor, pieceFor } from './pieces';
@@ -183,7 +183,7 @@ export function Hero({
   const strap = worn.find((a) => a.sheet === 'strap');
   const bald = kidLayers[kid].hair[look.hairStyle] === 'Bald';
   const fits = worn.filter((a) => a.sheet === 'worn' && a.place !== 'ears');
-  const earring = worn.find((a) => a.place === 'ears');
+  const earring = worn.find((a) => a.place === 'ears' && a.sheet === 'worn');
   const magic = parts === 'all' ? hairMagic(look.accessories) : undefined;
   const hat = worn.some((a) => a.hat);
   const headLook = hat ? { ...look, hairStyle: styleUnderHat(kid, look.hairStyle) } : look;
@@ -236,13 +236,21 @@ export function Hero({
           />
         ) : null}
         {painted.map((a) =>
-          a.place === 'head' ? null : <PieceOn key={a.name} look={look} name={a.frame} />,
+          a.place === 'head' || a.place === 'ears' ? null : (
+            <PieceOn key={a.name} look={look} name={a.frame} still={still} />
+          ),
         )}
         {fits.map((a) => (a.under ? <OnNeck key={a.name} kid={kid} name={a.frame} /> : null))}
         <Raised by={face.up}>
           {head ? (
             <Head look={headLook} hat={hat} magic={magic} still={still} earring={earring} />
           ) : null}
+          {/* Over the hair and under a hat, whose flaps may cover the ears. */}
+          {painted.map((a) =>
+            a.place === 'ears' ? (
+              <PieceOn key={a.name} look={look} name={a.frame} still={still} />
+            ) : null,
+          )}
           {bald && painted.some((a) => a.clip) ? <PieceOn look={look} name="slim" /> : null}
           {painted.map((a) =>
             a.place === 'head'
@@ -711,7 +719,18 @@ function PieceOn({
     return <ShopPiece piece={piece} name={name} up={up} still={still} />;
   }
   const art = { source, index: own + 1, count: under.length + 1 };
-  if (!drifts) return <Frame {...art} box={[x, y - up, w, h]} />;
+  if (!drifts)
+    return (
+      <>
+        <Frame {...art} box={[x, y - up, w, h]} />
+        <PieceLights
+          name={name}
+          box={[x, y - up, w, h]}
+          glint={piece.glint?.[own + 1]}
+          still={still}
+        />
+      </>
+    );
   return (['0s', '-3.5s'] as const).map((delay) => (
     <Animated.View
       key={delay}

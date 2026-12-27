@@ -1,0 +1,136 @@
+{
+  "boa": {
+    "girl": [168.62, 190.24, 83.85, 122.06],
+    "boy": [112.77, 247.36, 133.79, 183.31]
+  },
+  "diamondScarf": {
+    "girl": [170.3, 188.6, 72.2, 85.08],
+    "boy": [111.71, 243.13, 120.02, 145.7]
+  },
+  "bellBow": {
+    "girl": [189.89, 194.71, 46.31, 44.67],
+    "boy": [151.26, 259.84, 64.31, 63.67]
+  },
+  "charmCollar": {
+    "girl": [195.96, 195.47, 21.9, 19.3],
+    "boy": [155.26, 258.37, 35.5, 30.05]
+  },
+  "gem": {
+    "girl": [135.07, 177.41, 11.47, 29.65],
+    "boy": [95.42, 228.02, 12.77, 34.1]
+  },
+  "shiningStar": {
+    "girl": [185.0, 194.0, 45.0, 52.0],
+    "boy": [137.0, 251.0, 74.0, 77.0],
+    "under": {
+      "girl": [
+        "Moon hoodie",
+        "Cable knit sweater",
+        "Flutter top",
+        "Star tee",
+        "Soft long sleeve",
+        "Star sweater",
+        "Chunky cardigan",
+        "Bomber jacket",
+        "Zip hoodie",
+        "Denim jacket",
+        "Leather jacket",
+        "Star dress",
+        "Ruffle dress",
+        "Collar dress",
+        "Pinafore",
+        "Overalls",
+        "Long overalls",
+        "Karate uniform",
+        "Pirate outfit",
+        "Pink princess gown",
+        "Golden ball gown",
+        "Starry ball gown",
+        "Ocean gown",
+        "Moon hero"
+      ],
+      "boy": [
+        "Star jacket",
+        "Polo shirt",
+        "Fleece denim jacket",
+        "Varsity jacket",
+        "Flannel shirt",
+        "Star sweatshirt",
+        "Sporty tee",
+        "Quarter-zip sweater",
+        "Suit jacket",
+        "Leather jacket",
+        "Tropical shirt",
+        "Striped polo",
+        "Slate suit jacket",
+        "Cable sweater",
+        "Turtleneck",
+        "Wolf polo look",
+        "Karate uniform",
+        "Pirate outfit",
+        "Windbreaker",
+        "Puffer vest",
+        "Orange tracksuit",
+        "Basketball set",
+        "Star hero",
+        "Wizard student"
+      ]
+    },
+    "glint": {
+      "girl": [
+        [0.533, 0.269],
+        [0.622, 0.365],
+        [0.533, 0.788],
+        [0.6, 0.731],
+        [0.578, 0.692],
+        [0.578, 0.731],
+        [0.533, 0.75],
+        [0.6, 0.712],
+        [0.6, 0.692],
+        [0.644, 0.423],
+        [0.622, 0.712],
+        [0.556, 0.712],
+        [0.578, 0.442],
+        [0.556, 0.365],
+        [0.556, 0.308],
+        [0.556, 0.288],
+        [0.578, 0.712],
+        [0.578, 0.712],
+        [0.667, 0.538],
+        [0.578, 0.404],
+        [0.578, 0.404],
+        [0.578, 0.404],
+        [0.578, 0.404],
+        [0.578, 0.481],
+        [0.578, 0.692]
+      ],
+      "boy": [
+        [0.676, 0.429],
+        [0.676, 0.429],
+        [0.635, 0.416],
+        [0.608, 0.675],
+        [0.608, 0.675],
+        [0.608, 0.675],
+        [0.581, 0.779],
+        [0.595, 0.753],
+        [0.581, 0.26],
+        [0.595, 0.234],
+        [0.608, 0.675],
+        [0.662, 0.519],
+        [0.635, 0.429],
+        [0.608, 0.766],
+        [0.635, 0.377],
+        [0.554, 0.805],
+        [0.635, 0.403],
+        [0.676, 0.558],
+        [0.554, 0.468],
+        [0.716, 0.506],
+        [0.689, 0.468],
+        [0.703, 0.481],
+        [0.554, 0.61],
+        [0.581, 0.636],
+        [0.595, 0.247]
+      ]
+    }
+  }
+}
