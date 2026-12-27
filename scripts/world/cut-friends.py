@@ -14,6 +14,7 @@ from pathlib import Path
 
 import cv2
 import numpy as np
+from cutting import blur, clean, smooth
 from PIL import Image
 from rembg import new_session, remove
 from scipy.interpolate import CubicSpline
@@ -23,15 +24,6 @@ painting = Image.open(sys.argv[1]).convert("RGB")
 src = np.array(painting).astype(np.float32) / 255
 m = np.array(remove(painting, session=new_session("isnet-anime"), only_mask=True)).astype(np.float32) / 255
 H, W = m.shape
-
-
-def blur(a, s):
-    return cv2.GaussianBlur(a.astype(np.float32), (0, 0), s)
-
-
-def smooth(x, a, b):
-    t = np.clip((x - a) / (b - a), 0, 1)
-    return t * t * (3 - 2 * t)
 
 
 def fill(draw):
@@ -45,11 +37,10 @@ def ellipse(cx, cy, w, h, ang):
 
 
 def poly(p):
+    """A shape traced on a 3 times enlarged crop of the pup, which began at (700, 280)."""
     return fill(lambda a: cv2.fillPoly(a, [np.round((np.array(p) / 3 + (700, 280)) * 4).astype(int)], 255))
 
 
-local = blur(src, 0.7)
-ratio = local[..., 0] / np.maximum(local[..., 2], 0.01)
 # keep only the two figures
 n, lab, st, _ = cv2.connectedComponentsWithStats((m > 0.35).astype(np.uint8))
 big = [i for i in range(1, n) if st[i, 4] > 5000]
@@ -112,6 +103,7 @@ R = [
     (100, 870),
     (50, 760),
 ]
+# traced on a 2.4 times enlarged crop that began at (200, 280)
 rimPts = np.array(R) / 2.4 + (200, 280)
 
 
@@ -134,6 +126,7 @@ src = np.where(
 local = blur(src, 0.7)
 ratio = local[..., 0] / np.maximum(local[..., 2], 0.01)
 for name, E in (("girl", girlE), ("pup", pupE)):
+    # the girl is the one on the left
     i = next(k for k in big if (st[k, 0] < 400) == (name == "girl"))
     near = cv2.dilate((lab == i).astype(np.uint8), np.ones((5, 5)))
     a = m * near
@@ -195,11 +188,7 @@ for name, E in (("girl", girlE), ("pup", pupE)):
     g = glass[..., None]
     color = col * (1 - g) + front * g
     alpha = a * (1 - glass) + np.minimum(a, ga) * glass
-    # edge colours: borrow from just inside, so no old sky rides along
-    solid = (cv2.erode((a > 0.97).astype(np.uint8), np.ones((3, 3))) > 0).astype(np.float32)
-    near_col = blur(color * solid[..., None], 1.5) / np.maximum(blur(solid, 1.5), 1e-3)[..., None]
-    e = ((solid == 0) & (blur(solid, 1.5) > 0.02))[..., None]
-    color = np.where(e, near_col, color)
+    color = clean(color, a)
     out[name] = np.dstack([color, alpha])
 
 
@@ -222,7 +211,7 @@ lavender = (150, 118, 240)
 save("girl", out["girl"], (170, 356, 870, 890), lavender, 14, 0.55)
 save("pup", out["pup"], (672, 254, 1068, 602), lavender, 14, 0.55)
 yellow = smooth(local[..., 1], 0.68, 0.84) * smooth(local[..., 0], 0.85, 0.95)
-count, parts, sizes, _ = cv2.connectedComponentsWithStats((yellow[388:476, 616:704] > 0.4).astype(np.uint8))
+_, parts, sizes, _ = cv2.connectedComponentsWithStats((yellow[388:476, 616:704] > 0.4).astype(np.uint8))
 star = np.zeros((H, W), np.float32)
 star[388:476, 616:704] = parts == 1 + np.argmax(sizes[1:, 4])
 star = blur(star, 0.8)

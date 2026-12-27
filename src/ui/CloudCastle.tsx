@@ -44,8 +44,8 @@ const place = placeIn({ left: 0, top: (1080 - height) / 2, width: 1920, height }
 
 // The numbers scripts/world/cut-climbers.py prints.
 const styles = StyleSheet.create({
-  boy: place(157.6, 195.2, 280, 654.4),
-  lumi: place(867.2, 659.2, 389.6, 273.6),
+  boy: place(161.6, 210.4, 252.8, 576),
+  lumi: place(892.8, 683.2, 341.6, 240.8),
 });
 
 const leaping = css.create({

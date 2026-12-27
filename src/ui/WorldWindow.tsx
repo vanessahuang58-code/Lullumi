@@ -23,7 +23,7 @@ export function WorldWindow({
   );
 }
 
-/** One picture of a window, filling its parent. */
+/** One picture of a scene, filling its parent. */
 export function Layer({ source }: { readonly source: number }) {
   return (
     <Image

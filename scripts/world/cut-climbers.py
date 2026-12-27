@@ -14,6 +14,7 @@ from pathlib import Path
 
 import cv2
 import numpy as np
+from cutting import blur, clean, smooth
 from PIL import Image
 from rembg import new_session, remove
 
@@ -32,15 +33,6 @@ def outline(left, top, right, bottom):
     return found
 
 
-def blur(a, s):
-    return cv2.GaussianBlur(a.astype(np.float32), (0, 0), s)
-
-
-def smooth(x, a, b):
-    t = np.clip((x - a) / (b - a), 0, 1)
-    return t * t * (3 - 2 * t)
-
-
 def poly(p, sh=(H, W)):
     a = np.zeros((sh[0] * 4, sh[1] * 4), np.uint8)
     cv2.fillPoly(a, [np.round(np.array(p) * 4).astype(int)], 255)
@@ -49,7 +41,7 @@ def poly(p, sh=(H, W)):
 
 m = outline(150, 40, 520, 880)
 # the painted beanstalk is greener than anything the boy wears
-R, G, B = [blur(src, 0.6)[..., i] for i in range(3)]
+R, G, B = np.moveaxis(blur(src, 0.6), -1, 0)
 plant = np.minimum(
     smooth(G / np.maximum(R, 0.01), 0.88, 0.98), smooth(G / np.maximum(B, 0.01), 1.18, 1.34)
 ) * (G > 0.12)
@@ -128,13 +120,6 @@ n, l, s, _ = cv2.connectedComponentsWithStats((a > 0.3).astype(np.uint8))
 a *= cv2.dilate((l == 1 + np.argmax(s[1:, 4])).astype(np.uint8), np.ones((3, 3)))
 
 
-def clean(col, a):
-    solid = (cv2.erode((a > 0.97).astype(np.uint8), np.ones((3, 3))) > 0).astype(np.float32)
-    w = blur(solid, 1.5)
-    near = blur(col * solid[..., None], 1.5) / np.maximum(w, 1e-3)[..., None]
-    return np.where(((solid == 0) & (w > 0.02))[..., None], near, col)
-
-
 col = clean(src, a)
 # the far shoe was hidden by the painted stalk: use the near one again, a little shaded
 sh = a * poly([(190, 640), (248, 612), (262, 632), (318, 630), (326, 640), (326, 720), (190, 720)])
@@ -152,10 +137,10 @@ day = (
     / 255
 )
 K = 1.25
-k = 0.8 * K
-t = np.radians(3.0)
+k = 0.7 * K
+t = np.radians(4.5)
 P = np.array([195, 225.0])
-Q = np.array([194, 336.0]) * K
+Q = np.array([196, 338.0]) * K
 Rm = k * np.array([[np.cos(t), np.sin(t)], [-np.sin(t), np.cos(t)]])
 
 
@@ -172,8 +157,7 @@ g = blur(day, 0.6)
 stalk = smooth(g[..., 1] - g[..., 2], 0.02, 0.09) * smooth(g[..., 1] - g[..., 0], 0.03, 0.1)
 # the stalk passes in front of the top hand
 yy, xx = np.mgrid[:1350, :2400]
-flower = np.clip(1 - (np.hypot(xx - 200 * K, yy - 297 * K) - 23 * K), 0, 1)
-front = flower
+front = np.clip(1 - (np.hypot(xx - 200 * K, yy - 297 * K) - 23 * K), 0, 1)
 br *= (1 - front)[..., None]
 ba *= 1 - front
 # shade where the boy leans on the stalk
@@ -195,8 +179,8 @@ marks = smooth(src[..., 0] - src[..., 2], 0.45, 0.65) * poly(
     [(955, 440), (1025, 395), (1045, 465), (1025, 490), (955, 490)]
 )
 ml = np.maximum(ml, marks)
-k2 = 0.8 * K
-lr, la = put(lc * ml[..., None], ml, k2 * np.eye(2), np.array([1008, 418.0]), np.array([905, 672.0]) * K)
+k2 = 0.7 * K
+lr, la = put(lc * ml[..., None], ml, k2 * np.eye(2), np.array([1008, 418.0]), np.array([927, 695.0]) * K)
 lu = (lr / np.maximum(la, 1e-3)[..., None]).clip(0, 1) * 0.96 + light * 0.04
 lumi = np.dstack([lu, la]).clip(0, 1)
 
