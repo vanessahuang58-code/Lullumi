@@ -1,7 +1,7 @@
 import { Endpoint, Entity } from '@data-client/endpoint';
 
 import { wearOutfit, type LookValues } from '@/avatar/look';
-import { accessories, accessoriesFor, kidLayers, type Kid } from '@/avatar/options';
+import { accessories, accessoriesFor, kidLayers } from '@/avatar/options';
 import { shopHair, shopOutfits } from '@/avatar/shopItems';
 import { savedGoals, starsEarned } from '@/goals/goals';
 import { prizeKey, wearPrize } from '@/prizes/prizes';
