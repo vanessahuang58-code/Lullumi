@@ -3,7 +3,7 @@ import { type ReactNode, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Animated, { css } from 'react-native-reanimated';
 
-import { storybook } from '@/theme/palette';
+import { party, storybook } from '@/theme/palette';
 import { glow as lit } from '@/ui/GlowHeading';
 import { ReadToMe } from '@/ui/ReadToMe';
 
@@ -11,29 +11,32 @@ import { Confetti } from './Confetti';
 import type { LookValues } from './look';
 import { Stage } from './Stage';
 
-/** What the speaker button says: everything on the screen. */
+/** What the speaker button says: everything on the screen. Its recording is listed in scripts/narration/app-lines.json. */
 const allWords = 'Ta-da! Awesome! Yay! Wow! You did it!';
+
+/** Room for the longest cheer, centered on its spot. */
+const cheerWidth = 420;
 
 /** The cheers around the kid: where their middles are, as shares of the stage, and their tilt and color. */
 const cheers = {
   narrow: [
     { word: 'Awesome!', x: 0.27, y: 0.07, turn: -9, size: 38, color: storybook.gold },
-    { word: 'Yay!', x: 0.79, y: 0.08, turn: 9, size: 46, color: '#ffb0cf' },
-    { word: 'Wow!', x: 0.13, y: 0.52, turn: -8, size: 32, color: '#a5e3ff' },
-    { word: 'You\ndid it!', x: 0.86, y: 0.6, turn: 8, size: 30, color: '#b5f0d3' },
+    { word: 'Yay!', x: 0.79, y: 0.08, turn: 9, size: 46, color: party.pink },
+    { word: 'Wow!', x: 0.13, y: 0.52, turn: -8, size: 32, color: party.blue },
+    { word: 'You\ndid it!', x: 0.86, y: 0.6, turn: 8, size: 30, color: party.mint },
   ],
   wide: [
     { word: 'Awesome!', x: 0.2, y: 0.2, turn: -9, size: 72, color: storybook.gold },
-    { word: 'Yay!', x: 0.79, y: 0.18, turn: 9, size: 84, color: '#ffb0cf' },
-    { word: 'Wow!', x: 0.17, y: 0.58, turn: 7, size: 64, color: '#a5e3ff' },
-    { word: 'You did it!', x: 0.81, y: 0.6, turn: -7, size: 60, color: '#b5f0d3' },
+    { word: 'Yay!', x: 0.79, y: 0.18, turn: 9, size: 84, color: party.pink },
+    { word: 'Wow!', x: 0.17, y: 0.58, turn: 7, size: 64, color: party.blue },
+    { word: 'You did it!', x: 0.81, y: 0.6, turn: -7, size: 60, color: party.mint },
   ],
 } as const;
 
 const popIn = css.keyframes({
   '0%': { opacity: 0, transform: [{ scale: 0.2 }] },
-  '60%': { opacity: 1, transform: [{ scale: 1.18 }] },
-  '80%': { transform: [{ scale: 0.95 }] },
+  '60%': { opacity: 1, transform: [{ scale: 1.1 }] },
+  '80%': { transform: [{ scale: 0.97 }] },
   '100%': { opacity: 1, transform: [{ scale: 1 }] },
 });
 const bob = css.keyframes({
@@ -69,7 +72,7 @@ export function Tada({
     >
       {room.w > 0 ? <Confetti {...room} still={still} layer="behind" /> : null}
       <View style={styles.top}>
-        <Animated.View style={!still && moving.pop}>
+        <Animated.View style={[styles.rising, !still && moving.pop]}>
           <Text role="headingXl" aria-level={1} style={[styles.tada, lit]}>
             Ta-da!
           </Text>
@@ -89,6 +92,8 @@ export function Tada({
                 <Animated.View
                   key={word}
                   pointerEvents="none"
+                  // The speaker button says them all.
+                  aria-hidden
                   style={[
                     styles.cheer,
                     { left: x * stage.w - cheerWidth / 2, top: Math.max(2, y * stage.h - size) },
@@ -127,8 +132,6 @@ export function Tada({
   );
 }
 
-const cheerWidth = 420;
-
 const moving = css.create({
   pop: {
     animationName: popIn,
@@ -150,10 +153,11 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    // Room for the title to pop a little bigger without touching the speaker button.
-    gap: 22,
+    gap: 14,
     paddingTop: 10,
   },
+  // It pops up from its foot, off the kid below.
+  rising: { transformOrigin: '50% 100%' },
   tada: { color: storybook.onGlass, fontSize: 58, lineHeight: 68 },
   stage: { flex: 1, minHeight: 160 },
   cheer: { position: 'absolute', width: cheerWidth, alignItems: 'center' },
