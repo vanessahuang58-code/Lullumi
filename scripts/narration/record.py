@@ -287,6 +287,8 @@ def sentence_pieces(sentence):
     if NAME not in sentence:
         sound, heard, right = best(sentence)
         return [sound], right, heard
+    # So that the name can be cut out of "{name}-o-saurus".
+    sentence = sentence.replace(NAME + '-', NAME + ' ')
     slots = re.findall(r"\{name\}([’']s)?(?=([.!?…]*))", sentence)
     texts = re.split(r"\{name\}(?:[’']s)?", sentence)
     best_cut = None

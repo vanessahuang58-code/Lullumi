@@ -6,7 +6,7 @@
 // Stored ones are never changed or removed, so sites published earlier keep working.
 import { Buffer } from 'node:buffer';
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
@@ -38,7 +38,9 @@ function missingIn(tar) {
   const folder = mkdtempSync(join(tmpdir(), 'voice-'));
   try {
     writeFileSync(join(folder, 'part.tar'), tar);
-    execFileSync('tar', ['xf', 'part.tar', './heart'], { cwd: folder });
+    execFileSync('tar', ['xf', 'part.tar'], { cwd: folder });
+    // A part that recorded nothing has no such folder.
+    if (!existsSync(join(folder, 'heart'))) return [];
     return readdirSync(join(folder, 'heart'))
       .filter((file) => file.endsWith('.mp3'))
       .map((file) => readFileSync(join(folder, 'heart', file)))
