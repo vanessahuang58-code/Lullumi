@@ -4,11 +4,9 @@ import Animated, { css } from 'react-native-reanimated';
 
 import {
   type Face,
-  earLobe,
   faces,
   fitted,
   freckleDots,
-  hairOverLobe,
   headFit,
   kidSize,
   smileSheet,
@@ -179,8 +177,7 @@ export function Hero({
   const painted = worn.filter((a) => a.sheet === 'piece');
   const strap = worn.find((a) => a.sheet === 'strap');
   const bald = kidLayers[kid].hair[look.hairStyle] === 'Bald';
-  const fits = worn.filter((a) => a.sheet === 'worn' && a.place !== 'ears');
-  const earring = worn.find((a) => a.place === 'ears');
+  const fits = worn.filter((a) => a.sheet === 'worn');
   const magic = parts === 'all' ? hairMagic(look.accessories) : undefined;
   const hat = worn.some((a) => a.hat);
   const headLook = hat ? { ...look, hairStyle: styleUnderHat(kid, look.hairStyle) } : look;
@@ -233,13 +230,17 @@ export function Hero({
           />
         ) : null}
         {painted.map((a) =>
-          a.place === 'head' ? null : <PieceOn key={a.name} look={look} name={a.frame} />,
+          a.place === 'head' || a.place === 'ears' ? null : (
+            <PieceOn key={a.name} look={look} name={a.frame} />
+          ),
         )}
         {fits.map((a) => (a.under ? <OnNeck key={a.name} kid={kid} name={a.frame} /> : null))}
         <Raised by={face.up}>
-          {head ? (
-            <Head look={headLook} hat={hat} magic={magic} still={still} earring={earring} />
-          ) : null}
+          {head ? <Head look={headLook} hat={hat} magic={magic} still={still} /> : null}
+          {/* In the lobe, so over the ear and any hair that falls across it. */}
+          {painted.map((a) =>
+            a.place === 'ears' ? <PieceOn key={a.name} look={look} name={a.frame} /> : null,
+          )}
           {bald && painted.some((a) => a.clip) ? <PieceOn look={look} name="slim" /> : null}
           {painted.map((a) =>
             a.place === 'head' ? <PieceOn key={a.name} look={look} name={a.frame} /> : null,
@@ -365,13 +366,11 @@ function Head({
   hat,
   magic,
   still,
-  earring,
 }: {
   readonly look: LookValues;
   readonly hat: boolean;
   readonly magic: HairMagic | undefined;
   readonly still: boolean;
-  readonly earring: Accessory | undefined;
 }) {
   const { hair, ...sheet } = headSheet(look, hat, magic);
   const skin = skinTones[look.skin]![1];
@@ -381,7 +380,6 @@ function Head({
   const paint = { source: sheets.face, count: faceFrame.count };
   const depth = skinDepth(look.skin);
   const jaw = { source: sheets.jaw, box: face.jaw, count: jawFrame.count };
-  const underHair = hairOverLobe[kidLayers[look.kid].hair[look.hairStyle]!];
   return (
     <>
       <Frame {...sheet} index={headFrame.farHair} tint={hair} />
@@ -428,15 +426,11 @@ function Head({
               <Frame {...paint} box={[-x, -y, box[2], box[3]]} index={faceFrame.lashes} />
             </Animated.View>
           ))}
-      {earring && underHair ? <Earring kid={look.kid} name={earring.frame} at={underHair} /> : null}
       <Frame {...sheet} index={headFrame.hair} tint={hair} />
       {magic ? <Frame {...magicSheet(look, magic)} index={magicFrame.hair} /> : null}
       <Frame {...sheet} index={headFrame.shade} />
       <Neon look={look} hat={hat} layer="front" />
       {magic ? <MagicLayer look={look} magic={magic} layer="over" still={still} /> : null}
-      {earring && !underHair ? (
-        <Earring kid={look.kid} name={earring.frame} at={earLobe[look.kid]} />
-      ) : null}
     </>
   );
 }
@@ -741,29 +735,6 @@ function OnNeck({ kid, name }: { readonly kid: Kid; readonly name: string }) {
       face={faces[kid][0]!}
       at={[0, -neckUp * scale]}
       scale={scale}
-    />
-  );
-}
-
-/** An earring hanging straight down from the hole in the lobe at `at`. */
-function Earring({
-  kid,
-  name,
-  at: [x, y],
-}: {
-  readonly kid: Kid;
-  readonly name: string | number;
-  readonly at: readonly [number, number];
-}) {
-  const { frame, names } = fitted.worn;
-  const s = eyeLine(faces[kid][0]!).gap * headFit[kid].scale;
-  const [fx, fy, w, h] = [frame[0] * s, frame[1] * s, frame[2] * s, frame[3] * s];
-  return (
-    <Frame
-      source={wornSheet}
-      box={[x + fx, y + fy, w, h]}
-      index={names.indexOf(String(name))}
-      count={names.length}
     />
   );
 }
