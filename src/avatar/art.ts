@@ -80,6 +80,7 @@ import glow from '@/assets/avatar/glow.png';
 import pedestal from '@/assets/avatar/pedestal.png';
 import sky from '@/assets/avatar/sky.webp';
 
+import facesJson from './faces.json';
 import wornJson from './worn.json';
 
 import type { Kid, PaintedPet as PaintedPetName, PetId } from './options';
@@ -178,27 +179,27 @@ export const freckleDots: Readonly<Record<Kid, readonly (readonly [number, numbe
   ],
 };
 
-/** Where each kid's jaw sheet goes. */
-export const jawBox: Readonly<Record<Kid, readonly [number, number, number, number]>> = {
-  girl: [140, 88, 160, 130],
-  boy: [96, 140, 180, 136],
-};
-
-/** Each kid's eyes, left then right: accessories are placed from them. */
-export const eyes: Readonly<
-  Record<Kid, readonly [readonly [number, number], readonly [number, number]]>
-> = {
-  girl: [
-    [188, 133],
-    [262, 118],
-  ],
-  boy: [
-    [157, 191],
-    [234, 182],
-  ],
-};
-
 type Box = readonly [x: number, y: number, w: number, h: number];
+type Point = readonly [number, number];
+/** One face a kid can have: where its sheets go and what sits on it. */
+export interface Face {
+  readonly name: string;
+  readonly box: Box;
+  readonly jaw: Box;
+  /** The eyes, left then right: glasses and the smile are placed from them. */
+  readonly eyes: readonly [Point, Point];
+  /** The middle of the mouth, in eye-gaps from the point between the eyes. */
+  readonly mouth: Point;
+  /** How much higher the head sits, so a longer chin leaves the neck in view. */
+  readonly up: number;
+  /** Each eye's lid, on the face. One window over both would shut the higher eye first. */
+  readonly lids: readonly [Box, Box];
+}
+/**
+ * Each kid's faces, `faceShapes` in order. The first is the face they were painted
+ * with; the rest are traced from pictures Vanessa sent (12-27).
+ */
+export const faces = facesJson as unknown as Readonly<Record<Kid, readonly Face[]>>;
 /** A sheet drawn around the face: its frames' box and what is drawn in each, in its own units. */
 export interface FittedSheet {
   readonly frame: Box;
@@ -217,12 +218,6 @@ export const headFit: Readonly<
   girl: { scale: 1, up: 0, neckUp: 0 },
   boy: { scale: 1.1, up: 0.05, neckUp: 0.17 },
 };
-/** The middle of each kid's mouth, in eye-gaps from the point between the eyes. */
-export const mouth: Readonly<Record<Kid, readonly [number, number]>> = {
-  girl: [-0.1, 0.49],
-  boy: [-0.02, 0.46],
-};
-
 /** The hole in each kid's visible ear lobe, where an earring hangs. */
 export const earLobe: Readonly<Record<Kid, readonly [number, number]>> = {
   girl: [142.5, 181.5],

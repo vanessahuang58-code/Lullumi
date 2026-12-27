@@ -9,6 +9,7 @@ import girlHoldChunkyCardigan from '@/assets/avatar/kids/girl/top-chunky-cardiga
 import girlHoldBomberJacket from '@/assets/avatar/kids/girl/top-bomber-jacket-hold.webp';
 import girlHoldZipHoodie from '@/assets/avatar/kids/girl/top-zip-hoodie-hold.webp';
 import girlHoldDenimJacket from '@/assets/avatar/kids/girl/top-denim-jacket-hold.webp';
+import girlHoldLeatherJacket from '@/assets/avatar/kids/girl/top-leather-jacket-hold.webp';
 import girlHoldStarDress from '@/assets/avatar/kids/girl/top-star-dress-hold.webp';
 import girlHoldRuffleDress from '@/assets/avatar/kids/girl/top-ruffle-dress-hold.webp';
 import girlHoldCollarDress from '@/assets/avatar/kids/girl/top-collar-dress-hold.webp';
@@ -31,6 +32,7 @@ import girlStrapChunkyCardigan from '@/assets/avatar/kids/girl/strap-chunky-card
 import girlStrapBomberJacket from '@/assets/avatar/kids/girl/strap-bomber-jacket.webp';
 import girlStrapZipHoodie from '@/assets/avatar/kids/girl/strap-zip-hoodie.webp';
 import girlStrapDenimJacket from '@/assets/avatar/kids/girl/strap-denim-jacket.webp';
+import girlStrapLeatherJacket from '@/assets/avatar/kids/girl/strap-leather-jacket.webp';
 import girlStrapStarDress from '@/assets/avatar/kids/girl/strap-star-dress.webp';
 import girlStrapRuffleDress from '@/assets/avatar/kids/girl/strap-ruffle-dress.webp';
 import girlStrapCollarDress from '@/assets/avatar/kids/girl/strap-collar-dress.webp';
@@ -59,6 +61,18 @@ import boyHoldQuarterZipSweater from '@/assets/avatar/kids/boy/top-quarter-zip-s
 import boyHoldQuarterZipSweaterPattern from '@/assets/avatar/kids/boy/top-quarter-zip-sweater-hold-pattern.webp';
 import boyHoldSuitJacket from '@/assets/avatar/kids/boy/top-suit-jacket-hold.webp';
 import boyHoldSuitJacketPattern from '@/assets/avatar/kids/boy/top-suit-jacket-hold-pattern.webp';
+import boyHoldLeatherJacket from '@/assets/avatar/kids/boy/top-leather-jacket-hold.webp';
+import boyHoldLeatherJacketPattern from '@/assets/avatar/kids/boy/top-leather-jacket-hold-pattern.webp';
+import boyHoldTropicalShirt from '@/assets/avatar/kids/boy/top-tropical-shirt-hold.webp';
+import boyHoldTropicalShirtPattern from '@/assets/avatar/kids/boy/top-tropical-shirt-hold-pattern.webp';
+import boyHoldStripedPolo from '@/assets/avatar/kids/boy/top-striped-polo-hold.webp';
+import boyHoldStripedPoloPattern from '@/assets/avatar/kids/boy/top-striped-polo-hold-pattern.webp';
+import boyHoldSlateSuitJacket from '@/assets/avatar/kids/boy/top-slate-suit-jacket-hold.webp';
+import boyHoldSlateSuitJacketPattern from '@/assets/avatar/kids/boy/top-slate-suit-jacket-hold-pattern.webp';
+import boyHoldCableSweater from '@/assets/avatar/kids/boy/top-cable-sweater-hold.webp';
+import boyHoldCableSweaterPattern from '@/assets/avatar/kids/boy/top-cable-sweater-hold-pattern.webp';
+import boyHoldTurtleneck from '@/assets/avatar/kids/boy/top-turtleneck-hold.webp';
+import boyHoldTurtleneckPattern from '@/assets/avatar/kids/boy/top-turtleneck-hold-pattern.webp';
 import boyHoldWolfPoloLook from '@/assets/avatar/kids/boy/top-wolf-polo-look-hold.webp';
 import boyHoldWolfPoloLookPattern from '@/assets/avatar/kids/boy/top-wolf-polo-look-hold-pattern.webp';
 import boyHoldKarateUniform from '@/assets/avatar/kids/boy/top-karate-uniform-hold.webp';
@@ -78,6 +92,12 @@ import boyStrapStarSweatshirt from '@/assets/avatar/kids/boy/strap-star-sweatshi
 import boyStrapSportyTee from '@/assets/avatar/kids/boy/strap-sporty-tee.webp';
 import boyStrapQuarterZipSweater from '@/assets/avatar/kids/boy/strap-quarter-zip-sweater.webp';
 import boyStrapSuitJacket from '@/assets/avatar/kids/boy/strap-suit-jacket.webp';
+import boyStrapLeatherJacket from '@/assets/avatar/kids/boy/strap-leather-jacket.webp';
+import boyStrapTropicalShirt from '@/assets/avatar/kids/boy/strap-tropical-shirt.webp';
+import boyStrapStripedPolo from '@/assets/avatar/kids/boy/strap-striped-polo.webp';
+import boyStrapSlateSuitJacket from '@/assets/avatar/kids/boy/strap-slate-suit-jacket.webp';
+import boyStrapCableSweater from '@/assets/avatar/kids/boy/strap-cable-sweater.webp';
+import boyStrapTurtleneck from '@/assets/avatar/kids/boy/strap-turtleneck.webp';
 import boyStrapWolfPoloLook from '@/assets/avatar/kids/boy/strap-wolf-polo-look.webp';
 import boyStrapKarateUniform from '@/assets/avatar/kids/boy/strap-karate-uniform.webp';
 import boyStrapPirateOutfit from '@/assets/avatar/kids/boy/strap-pirate-outfit.webp';
@@ -106,6 +126,7 @@ const tops: Readonly<
     { sheet: girlHoldBomberJacket },
     { sheet: girlHoldZipHoodie },
     { sheet: girlHoldDenimJacket },
+    { sheet: girlHoldLeatherJacket },
     { sheet: girlHoldStarDress },
     { sheet: girlHoldRuffleDress },
     { sheet: girlHoldCollarDress },
@@ -126,6 +147,12 @@ const tops: Readonly<
     { sheet: boyHoldSportyTee, pattern: boyHoldSportyTeePattern },
     { sheet: boyHoldQuarterZipSweater, pattern: boyHoldQuarterZipSweaterPattern },
     { sheet: boyHoldSuitJacket, pattern: boyHoldSuitJacketPattern },
+    { sheet: boyHoldLeatherJacket, pattern: boyHoldLeatherJacketPattern },
+    { sheet: boyHoldTropicalShirt, pattern: boyHoldTropicalShirtPattern },
+    { sheet: boyHoldStripedPolo, pattern: boyHoldStripedPoloPattern },
+    { sheet: boyHoldSlateSuitJacket, pattern: boyHoldSlateSuitJacketPattern },
+    { sheet: boyHoldCableSweater, pattern: boyHoldCableSweaterPattern },
+    { sheet: boyHoldTurtleneck, pattern: boyHoldTurtleneckPattern },
     { sheet: boyHoldWolfPoloLook, pattern: boyHoldWolfPoloLookPattern },
     { sheet: boyHoldKarateUniform },
     { sheet: boyHoldPirateOutfit },
@@ -158,6 +185,7 @@ const straps: Readonly<Record<Kid, readonly number[]>> = {
     girlStrapBomberJacket,
     girlStrapZipHoodie,
     girlStrapDenimJacket,
+    girlStrapLeatherJacket,
     girlStrapStarDress,
     girlStrapRuffleDress,
     girlStrapCollarDress,
@@ -178,6 +206,12 @@ const straps: Readonly<Record<Kid, readonly number[]>> = {
     boyStrapSportyTee,
     boyStrapQuarterZipSweater,
     boyStrapSuitJacket,
+    boyStrapLeatherJacket,
+    boyStrapTropicalShirt,
+    boyStrapStripedPolo,
+    boyStrapSlateSuitJacket,
+    boyStrapCableSweater,
+    boyStrapTurtleneck,
     boyStrapWolfPoloLook,
     boyStrapKarateUniform,
     boyStrapPirateOutfit,

@@ -1,16 +1,16 @@
+import type { ReactNode } from 'react';
 import { View } from 'react-native';
 import Animated, { css } from 'react-native-reanimated';
 
 import {
+  type Face,
   earLobe,
-  eyes,
+  faces,
   fitted,
   freckleDots,
   hairOverLobe,
   headFit,
-  jawBox,
   kidSize,
-  mouth,
   smileSheet,
   wornSheet,
 } from './art';
@@ -78,20 +78,9 @@ const blinkFor = (h: number) =>
     '70.2%': { height: 0 },
     '100%': { height: 0 },
   });
-/** Each eye's lid, as [x, y, w, h] on the face. One window over both would shut the higher eye first. */
-const eyelids = {
-  girl: [
-    [0, 35, 82, 61],
-    [82, 18, 66, 59],
-  ],
-  boy: [
-    [0, 31, 86, 61],
-    [86, 19, 70, 58],
-  ],
-} as const satisfies Readonly<Record<Kid, unknown>>;
 const blinks = {
-  girl: eyelids.girl.map(([, , , h]) => blinkFor(h)),
-  boy: eyelids.boy.map(([, , , h]) => blinkFor(h)),
+  girl: faces.girl.map(({ lids }) => lids.map(([, , , h]) => blinkFor(h))),
+  boy: faces.boy.map(({ lids }) => lids.map(([, , , h]) => blinkFor(h))),
 };
 
 /** What each frame of a sheet holds, top to bottom. White shapes are tinted to a picked colour. */
@@ -168,6 +157,7 @@ export function Hero({
   const headLook = hat ? { ...look, hairStyle: styleUnderHat(kid, look.hairStyle) } : look;
   const head = parts !== 'clothes';
   const clothes = parts !== 'head';
+  const face = faces[kid][look.faceShape]!;
 
   return (
     <View style={{ width: w, height: h }}>
@@ -183,14 +173,23 @@ export function Hero({
           },
         ]}
       >
-        {magic ? <MagicLayer look={look} magic={magic} layer="behind" still={still} /> : null}
+        <Raised by={face.up}>
+          {magic ? <MagicLayer look={look} magic={magic} layer="behind" still={still} /> : null}
+          {painted.map((a) =>
+            a.back && a.place === 'head' ? (
+              <PieceOn key={a.name} look={look} name={a.back} drifts={a.vapor && !still} />
+            ) : null,
+          )}
+        </Raised>
         {painted.map((a) =>
-          a.back ? (
+          a.back && a.place !== 'head' ? (
             <PieceOn key={a.name} look={look} name={a.back} drifts={a.vapor && !still} />
           ) : null,
         )}
         {strap ? <PieceOn look={look} name={strap.frame} /> : null}
-        {head ? <HairBehind look={headLook} hat={hat} magic={magic} /> : null}
+        <Raised by={face.up}>
+          {head ? <HairBehind look={headLook} hat={hat} magic={magic} /> : null}
+        </Raised>
         {clothes ? (
           <Clothes
             look={look}
@@ -202,16 +201,30 @@ export function Hero({
         {painted.map((a) =>
           a.place === 'head' ? null : <PieceOn key={a.name} look={look} name={a.frame} />,
         )}
-        {fits.map((a) => (a.under ? <OnHead key={a.name} kid={kid} name={a.frame} neck /> : null))}
-        {head ? (
-          <Head look={headLook} hat={hat} magic={magic} still={still} earring={earring} />
-        ) : null}
-        {bald && painted.some((a) => a.clip) ? <PieceOn look={look} name="slim" /> : null}
-        {painted.map((a) =>
-          a.place === 'head' ? <PieceOn key={a.name} look={look} name={a.frame} /> : null,
-        )}
-        {fits.map((a) => (a.under ? null : <OnHead key={a.name} kid={kid} name={a.frame} />))}
+        {fits.map((a) => (a.under ? <OnNeck key={a.name} kid={kid} name={a.frame} /> : null))}
+        <Raised by={face.up}>
+          {head ? (
+            <Head look={headLook} hat={hat} magic={magic} still={still} earring={earring} />
+          ) : null}
+          {bald && painted.some((a) => a.clip) ? <PieceOn look={look} name="slim" /> : null}
+          {painted.map((a) =>
+            a.place === 'head' ? <PieceOn key={a.name} look={look} name={a.frame} /> : null,
+          )}
+          {fits.map((a) =>
+            a.under ? null : <OnFace key={a.name} kid={kid} face={face} name={a.frame} />,
+          )}
+        </Raised>
       </Animated.View>
+    </View>
+  );
+}
+
+/** Moves the head and all it wears up off the shoulders, for a face with a longer chin. */
+function Raised({ by, children }: { readonly by: number; readonly children: ReactNode }) {
+  if (by === 0) return children;
+  return (
+    <View pointerEvents="none" style={{ position: 'absolute', left: 0, top: -by }}>
+      {children}
     </View>
   );
 }
@@ -323,43 +336,32 @@ function Head({
 }) {
   const { hair, ...sheet } = headSheet(look, hat);
   const skin = skinTones[look.skin]![1];
-  const box = kidLayers[look.kid].face;
-  const paint = { source: kidSheets[look.kid].face, count: faceFrame.count };
-  const jaw = {
-    source: kidSheets[look.kid].jaw,
-    box: jawBox[look.kid],
-    count: jawFrame.count,
-  };
+  const face = faces[look.kid][look.faceShape]!;
+  const { box } = face;
+  const sheets = kidSheets[look.kid].faces[look.faceShape]!;
+  const paint = { source: sheets.face, count: faceFrame.count };
+  const jaw = { source: sheets.jaw, box: face.jaw, count: jawFrame.count };
   const underHair = hairOverLobe[kidLayers[look.kid].hair[look.hairStyle]!];
   return (
     <>
       <Frame {...sheet} index={headFrame.skin} tint={skin} />
       <Frame {...jaw} index={jawFrame.skin} tint={skin} />
       <Frame {...jaw} index={jawFrame.ink} />
-      {earring && underHair ? <Earring kid={look.kid} name={earring.frame} at={underHair} /> : null}
-      <Frame {...sheet} index={headFrame.hair} tint={hair} />
-      {magic ? <Frame {...magicSheet(look, magic)} index={magicFrame.hair} /> : null}
-      <Frame {...sheet} index={headFrame.shade} />
-      <Neon look={look} hat={hat} layer="front" />
-      {magic ? <MagicLayer look={look} magic={magic} layer="over" still={still} /> : null}
-      {earring && !underHair ? (
-        <Earring kid={look.kid} name={earring.frame} at={earLobe[look.kid]} />
-      ) : null}
       <Frame {...paint} box={box} index={faceFrame.blush} />
-      <Freckles kid={look.kid} amount={look.freckles} />
+      <Freckles kid={look.kid} face={face} amount={look.freckles} />
       <Frame {...paint} box={box} index={faceFrame.iris} tint={eyeColors[look.eye]![1]} />
       <Frame {...paint} box={box} index={faceFrame.features} />
       <Fitted
         source={smileSheet}
         sheet="smiles"
         index={look.smile}
-        kid={look.kid}
-        at={mouth[look.kid]}
+        face={face}
+        at={face.mouth}
         scale={1}
       />
       {still
         ? null
-        : eyelids[look.kid].map(([x, y, w], eye) => (
+        : face.lids.map(([x, y, w], eye) => (
             <Animated.View
               key={x}
               pointerEvents="none"
@@ -370,7 +372,7 @@ function Head({
                 width: w,
                 height: 0,
                 overflow: 'hidden',
-                animationName: blinks[look.kid][eye],
+                animationName: blinks[look.kid][look.faceShape]![eye],
                 animationDuration: '7.4s',
                 animationDelay: '1.2s',
                 animationIterationCount: 'infinite',
@@ -381,6 +383,15 @@ function Head({
               <Frame {...paint} box={[-x, -y, box[2], box[3]]} index={faceFrame.lashes} />
             </Animated.View>
           ))}
+      {earring && underHair ? <Earring kid={look.kid} name={earring.frame} at={underHair} /> : null}
+      <Frame {...sheet} index={headFrame.hair} tint={hair} />
+      {magic ? <Frame {...magicSheet(look, magic)} index={magicFrame.hair} /> : null}
+      <Frame {...sheet} index={headFrame.shade} />
+      <Neon look={look} hat={hat} layer="front" />
+      {magic ? <MagicLayer look={look} magic={magic} layer="over" still={still} /> : null}
+      {earring && !underHair ? (
+        <Earring kid={look.kid} name={earring.frame} at={earLobe[look.kid]} />
+      ) : null}
     </>
   );
 }
@@ -618,24 +629,39 @@ function PieceOn({
   ));
 }
 
-/** Something worn around the head, front or back, or around the neck. */
-function OnHead({
+/** Something worn on the face, placed by its eyes. */
+function OnFace({
   kid,
+  face,
   name,
-  neck = false,
 }: {
   readonly kid: Kid;
+  readonly face: Face;
   readonly name: string;
-  readonly neck?: boolean;
 }) {
-  const { scale, up, neckUp } = headFit[kid];
+  const { scale, up } = headFit[kid];
   return (
     <Fitted
       source={wornSheet}
       sheet="worn"
       index={fitted.worn.names.indexOf(name)}
-      kid={kid}
-      at={[0, -(neck ? neckUp : up) * scale]}
+      face={face}
+      at={[0, -up * scale]}
+      scale={scale}
+    />
+  );
+}
+
+/** Something worn around the neck, which is the same under every face. */
+function OnNeck({ kid, name }: { readonly kid: Kid; readonly name: string }) {
+  const { scale, neckUp } = headFit[kid];
+  return (
+    <Fitted
+      source={wornSheet}
+      sheet="worn"
+      index={fitted.worn.names.indexOf(name)}
+      face={faces[kid][0]!}
+      at={[0, -neckUp * scale]}
       scale={scale}
     />
   );
@@ -652,7 +678,7 @@ function Earring({
   readonly at: readonly [number, number];
 }) {
   const { frame, names } = fitted.worn;
-  const s = face(kid).gap * headFit[kid].scale;
+  const s = eyeLine(faces[kid][0]!).gap * headFit[kid].scale;
   const [fx, fy, w, h] = [frame[0] * s, frame[1] * s, frame[2] * s, frame[3] * s];
   return (
     <Frame
@@ -672,19 +698,19 @@ function Fitted({
   source,
   sheet,
   index,
-  kid,
+  face,
   at: [ax, ay],
   scale,
 }: {
   readonly source: number;
   readonly sheet: 'worn' | 'smiles';
   readonly index: number;
-  readonly kid: Kid;
+  readonly face: Face;
   readonly at: readonly [number, number];
   readonly scale: number;
 }) {
   const { frame, names } = fitted[sheet];
-  const { x, y, gap, tilt } = face(kid);
+  const { x, y, gap, tilt } = eyeLine(face);
   const s = gap * scale;
   const [fx, fy, w, h] = [frame[0] * s, frame[1] * s, frame[2] * s, frame[3] * s];
   // A frame turns about its own middle, so find where that lands.
@@ -703,9 +729,8 @@ function Fitted({
   );
 }
 
-/** The middle of a kid's eyes, the distance between them, and the head's tilt in radians. */
-function face(kid: Kid) {
-  const [[lx, ly], [rx, ry]] = eyes[kid];
+/** The middle of a face's eyes, the distance between them, and the head's tilt in radians. */
+function eyeLine({ eyes: [[lx, ly], [rx, ry]] }: Face) {
   return {
     x: (lx + rx) / 2,
     y: (ly + ry) / 2,
@@ -782,11 +807,38 @@ export function KidWindow({
   );
 }
 
-function Freckles({ kid, amount }: { readonly kid: Kid; readonly amount: number }) {
+/**
+ * A point on the round face, moved to the same place on another: it keeps its
+ * spot between the eyes and the mouth.
+ */
+function moveTo(face: Face, round: Face, [px, py]: readonly [number, number]) {
+  const [from, to] = [eyeLine(round), eyeLine(face)];
+  const [dx, dy] = [(px - from.x) / from.gap, (py - from.y) / from.gap];
+  const down = (dy * Math.cos(from.tilt) - dx * Math.sin(from.tilt)) / round.mouth[1];
+  const across = dx * Math.cos(from.tilt) + dy * Math.sin(from.tilt);
+  // The far cheek is narrower on the other faces.
+  const near = face === round ? across : Math.min(across, 0.3 + (across - 0.3) * 0.35);
+  const along = near + down * (face.mouth[0] - round.mouth[0]);
+  const deep = down * face.mouth[1];
+  return [
+    to.x + to.gap * (along * Math.cos(to.tilt) - deep * Math.sin(to.tilt)),
+    to.y + to.gap * (along * Math.sin(to.tilt) + deep * Math.cos(to.tilt)),
+  ] as const;
+}
+
+function Freckles({
+  kid,
+  face,
+  amount,
+}: {
+  readonly kid: Kid;
+  readonly face: Face;
+  readonly amount: number;
+}) {
   if (amount === 0) return null;
-  const dots = freckleDots[kid].filter(
-    (_, i) => amount === 3 || (amount === 2 ? i % 2 === 0 : i % 3 === 0),
-  );
+  const dots = freckleDots[kid]
+    .filter((_, i) => amount === 3 || (amount === 2 ? i % 2 === 0 : i % 3 === 0))
+    .map(([x, y, r]) => [...moveTo(face, faces[kid][0]!, [x, y]), r] as const);
   return (
     <>
       {dots.map(([x, y, r]) => (
