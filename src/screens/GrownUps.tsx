@@ -14,7 +14,7 @@ import { Link, Stack as Screen } from 'expo-router';
 import { Suspense, useEffect, useState } from 'react';
 import { StyleSheet } from 'react-native';
 
-import { accountsReady, deleteAccount, getAccount, logOut } from '@/account/session';
+import { accountsReady, deleteAccount, getAccount, logOut, type Account } from '@/account/session';
 import { MyHero } from '@/avatar/MyHero';
 import { getLanguage, languageNames, languages, setLanguage } from '@/language/language';
 import { ModeSettingsPanel } from '@/modes/ModeSettingsPanel';
@@ -132,13 +132,13 @@ function YourAccount() {
         <Heading level="2" size="md">
           Your account
         </Heading>
-        {account.signedIn ? <SignedIn email={account.email} /> : <WaysIn />}
+        {account.signedIn ? <SignedIn account={account} /> : <WaysIn />}
       </Stack>
     </Card>
   );
 }
 
-function SignedIn({ email }: { readonly email: string }) {
+function SignedIn({ account }: { readonly account: Account }) {
   const ctrl = useController();
   const [signOut, signingOut, signOutFailed] = useSubmit(async () => {
     await ctrl.fetch(logOut);
@@ -152,12 +152,21 @@ function SignedIn({ email }: { readonly email: string }) {
     <>
       <Inline gap="3" align="center" justify="between" wrap="wrap">
         <Text role="body" numberOfLines={1} style={styles.email}>
-          Signed in as {email}
+          Signed in as {account.email}
         </Text>
         <Button variant="soft" tone="neutral" size="sm" disabled={busy} onPress={signOut}>
           Log out
         </Button>
       </Inline>
+      {account.consented ? null : (
+        <Inline>
+          <Link href={{ pathname: '/signup', params: { next: '/grown-ups' } }} asChild>
+            <Button tone="accent" size="sm">
+              Finish signing up
+            </Button>
+          </Link>
+        </Inline>
+      )}
       {askingToDelete ? (
         <Stack gap="2">
           <Text role="body">
