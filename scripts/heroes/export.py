@@ -1,6 +1,7 @@
 """Writes a book's hero pictures and where they go: export.py butterfly (flat books) or colors (toon)."""
 
 import importlib, sys, os, json, hashlib, shutil, cv2, numpy as np, flat, toon
+from functools import partial
 from multiprocessing import Pool
 from export_dino import crop, box, cut, soft, TONES, R
 
@@ -32,7 +33,8 @@ def drawn(st):
     return _drawn[st]
 
 
-def save(name, im, q=86):
+def save(name, im, q=86, flip=False):
+    im = im[:, ::-1] if flip else im
     cv2.imwrite(f"{D}/{name}.webp", im.clip(0, 255).astype(np.uint8), [cv2.IMWRITE_WEBP_QUALITY, q])
 
 
@@ -55,6 +57,21 @@ def sheet(s):
 
 
 def page(p):
+    # Worked on as in a mirror: written the right way round, with the head as in the mirror.
+    flip = p in getattr(B, "MIRRORED", ())
+    W = cv2.imread(B.B % p).shape[1]
+    pg = _page(p, partial(save, flip=flip))
+    if flip:
+        for b in [
+            *(pg[k] for k in ("skin", "near", "hand") if k in pg),
+            *sum(pg["back"].values(), []),
+        ]:
+            b[0] = W - b[0] - b[2]
+        pg["mirrored"] = True
+    return pg
+
+
+def _page(p, save):
     if p not in AT:
         save(f"page-{p:02d}", cv2.imread(B.B % p), 90)
         return {}

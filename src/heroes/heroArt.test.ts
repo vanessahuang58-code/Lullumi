@@ -56,11 +56,12 @@ it('are listed with the fingerprints of their files', () => {
 
 describe('HeroArt', () => {
   const box = [0, 0, heroPageSide / 2, heroPageSide / 2];
-  const art = new HeroArt('moon', {
+  const page = { head: [0, 1, 0, heroPageSide], skin: box, near: box, back: { long: [box] } };
+  const drawings = {
     views: { face: [1, 0, 0, 600], whole: [1, 0, 0, 1200] },
     glasses: box,
     hair: { long: box },
-    pages: [{ head: [0, 1, 0, heroPageSide], skin: box, near: box, back: { long: [box] } }, {}],
+    pages: [page, {}],
     pieces: {
       'page-01': 'p',
       'page-02': 'q',
@@ -70,7 +71,8 @@ describe('HeroArt', () => {
       'hair-long-blonde': 'h',
       'near-01': 'n',
     },
-  });
+  };
+  const art = new HeroArt('moon', drawings);
 
   it('stacks a page from back to front, with what is near over the hair', () => {
     const prints = art
@@ -91,5 +93,12 @@ describe('HeroArt', () => {
     // A quarter turn to the left about the corner, then down by a page.
     const worn = art.layers(0, look)[3]!;
     expect(worn).toMatchObject({ x: 0, y: 0.5, width: 0.5, height: 0.5, turn: -90 });
+  });
+
+  it('mirrors only what is worn on a head that looks left', () => {
+    const left = new HeroArt('moon', { ...drawings, pages: [{ ...page, mirrored: true }] });
+    const [, skin, , worn] = left.layers(0, look);
+    expect(skin).toMatchObject({ x: 0, mirrored: false });
+    expect(worn).toMatchObject({ x: 0.5, y: 0.5, turn: 90, mirrored: true });
   });
 });

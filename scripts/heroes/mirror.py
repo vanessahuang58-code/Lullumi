@@ -1,5 +1,6 @@
-"""A book whose child looks left is worked on, and shown, as in a mirror: our hair is drawn for a
-head that looks right. Only for books without writing, and without moving details."""
+"""A book whose child looks left is worked on, as in a mirror: our hair is drawn for a head that
+looks right. A book without writing or moving details can be shown that way too; in any other, name
+the pages in MIRRORED and export.py turns them back."""
 
 import os
 import cv2

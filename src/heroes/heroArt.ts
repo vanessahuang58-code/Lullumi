@@ -14,6 +14,8 @@ interface HeroPage {
    * takes (u, v) to (a·u + b·v + x, a·v − b·u + y).
    */
   readonly head: readonly number[];
+  /** On a page whose child looks left, `head` is its place in a mirror. */
+  readonly mirrored?: boolean;
   readonly skin: Box;
   /** The second outfit, in a book that has one, and the skin it leaves bare. */
   readonly outfit?: Box;
@@ -52,6 +54,8 @@ export interface HeroLayer {
   readonly height: number;
   /** In degrees, clockwise. */
   readonly turn: number;
+  /** Seen as in a mirror, left to right, before it is turned. */
+  readonly mirrored: boolean;
 }
 
 /**
@@ -93,8 +97,8 @@ export class HeroArt {
       ...(second ? [this.piece(`outfit-${nn}`, place.outfit)] : []),
       ...(second && place.bare ? [this.piece(`bare-${nn}-${look.skin}`, place.bare)] : []),
       ...(back ? [this.piece(`back-${nn}-${backAt}-${look.hair}-${color}`, back[backAt]!)] : []),
-      ...(look.glasses ? [this.piece('glasses', glasses, place.head)] : []),
-      ...(front ? [this.piece(`hair-${look.hair}-${color}`, front, place.head)] : []),
+      ...(look.glasses ? [this.worn('glasses', glasses, place)] : []),
+      ...(front ? [this.worn(`hair-${look.hair}-${color}`, front, place)] : []),
       ...(place.near ? [this.piece(`near-${nn}`, place.near)] : []),
       ...(place.hand ? [this.piece(`hand-${nn}-${look.skin}`, place.hand)] : []),
     ];
@@ -111,7 +115,14 @@ export class HeroArt {
     };
   }
 
-  /** One piece in its box, moved along with the head if it is worn on it. */
+  /** A piece worn on the head, moved along with it. */
+  private worn(name: string, box: Box, { head, mirrored = false }: HeroPage): HeroLayer {
+    const layer = this.piece(name, box, head);
+    if (!mirrored) return layer;
+    return { ...layer, x: 1 - layer.x - layer.width, turn: -layer.turn, mirrored };
+  }
+
+  /** One piece in its box, moved as `head` says. */
   private piece(name: string, box: Box, head: readonly number[] = [1, 0, 0, 0]): HeroLayer {
     const print = this.drawings.pieces[name];
     if (print === undefined) throw new Error(`${this.id} has no drawing ${name}`);
@@ -126,6 +137,7 @@ export class HeroArt {
       width: (w * scale) / heroPageSide,
       height: (h * scale) / heroPageSide,
       turn: (Math.atan2(-b, a) * 180) / Math.PI,
+      mirrored: false,
     };
   }
 }

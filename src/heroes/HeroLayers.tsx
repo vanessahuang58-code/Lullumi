@@ -29,7 +29,7 @@ export function HeroLayers({ layers }: { readonly layers: Layers }) {
           key={nameOf(look)}
           style={[StyleSheet.absoluteFill, look === layers && !ready && styles.hidden]}
         >
-          {look.map(({ source, x, y, width, height, turn }) => (
+          {look.map(({ source, x, y, width, height, turn, mirrored }) => (
             <Image
               key={source}
               source={source}
@@ -44,7 +44,7 @@ export function HeroLayers({ layers }: { readonly layers: Layers }) {
                   top: `${y * 100}%`,
                   width: `${width * 100}%`,
                   height: `${height * 100}%`,
-                  transform: [{ rotate: `${turn}deg` }],
+                  transform: [{ rotate: `${turn}deg` }, { scaleX: mirrored ? -1 : 1 }],
                 },
               ]}
             />

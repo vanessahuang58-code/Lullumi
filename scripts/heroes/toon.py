@@ -114,11 +114,13 @@ def bald(B, p):
     cv2.imwrite(f"{B.O}room{p}.png", bg.astype(np.uint8))
     ear = getattr(B, "EARAT", {}).get(p, at)
     ears = P([tuple(v) for v in put(B.EARS[0], ear)]) | C(B.EARS[1])
-    clear &= ~(ears & ~H)
+    clear &= ~(ears & ~H | friends)
     ears = ears & (B.tan(h, s, v) | line) if not hasattr(B, "EARLINES") else ears
     keep = ears | P(B.HANDS.get(p, []))
     for q, _ in B.TOUCH.get(p, []):
         keep &= ~P(q)
+    patch = P(getattr(B, "SKIN", {}).get(p, []))
+    keep &= ~patch
     out = a.astype(np.float32)
     over = lambda m, x, b=0.7: out * (1 - soft(m, b)[..., None]) + x * soft(m, b)[..., None]
     keep &= cv2.absdiff(a, bg.astype(np.uint8)).max(-1) > 18
@@ -130,7 +132,11 @@ def bald(B, p):
     # soft toward the room, but never into the face
     far = soft(clear & ~keep, 2) * (1 - soft(P(face(B, p)) & B.tan(h, s, v) & ~grow(1)))
     out = out * (1 - far[..., None]) + bg * far[..., None]
-    out = over((grow(4) | grow(9) & ~inside) & ~line & ~keep, bg)
+    edge = grow(4)
+    if getattr(B, "FIRM", False):
+        # clothes right beside the hair keep their edge
+        edge &= ~P(B.BODY[p]) | grow(1)
+    out = over((edge | grow(9) & ~inside) & ~line & ~keep, bg)
     # skin: what shows of the face, spread upward
     f = a.astype(np.float64)
     tan = B.tan(h, s, v)
@@ -152,7 +158,8 @@ def bald(B, p):
     size = np.bincount(part.ravel())
     size[0] = 0
     lashes &= ni.binary_dilation(size[part] > 90 * k * k, iterations=2)
-    near = S & (grow(int(B.SHADE * k)) | C(B.FOREHEAD) | wipe) & ~keep
+    near = S & (grow(int(B.SHADE * k)) | C(B.FOREHEAD) | wipe) & ~keep | patch
+    lashes &= ~patch
     brow = np.clip((B.INKV - v) / 60.0, 0, 1) * (lashes & ~grow(1))
     out = over(near & ~(lashes & (v > B.INKV)), skin, 1.0)
     # the line around the head, under ears and hands
@@ -168,6 +175,7 @@ def bald(B, p):
     out = out * (1 - al) + np.float32([int(B.LINE[i : i + 2], 16) for i in (4, 2, 0)]) * al
     out = out * (1 - brow[..., None]) + a * brow[..., None]
     out = over(ni.binary_erosion(keep), a) if keep.any() else out
+    out = over(ni.binary_erosion(friends), a) if friends.any() else out
     ink[:] = 0
     sf = skia.Surface(ink, colorType=skia.kBGRA_8888_ColorType)
     for q in B.EARTOPS + B.JAW.get(p, []):
@@ -179,6 +187,14 @@ def bald(B, p):
     out = out * (1 - al) + np.float32([int(B.LINE[i : i + 2], 16) for i in (4, 2, 0)]) * al
     for q, (x, y) in B.TOUCH.get(p, []):
         out = over(P(q), np.median(out[y - 2 : y + 3, x - 2 : x + 3].reshape(-1, 3), 0))
+    ink[:] = 0
+    sf = skia.Surface(ink, colorType=skia.kBGRA_8888_ColorType)
+    for q in getattr(B, "LINES", {}).get(p, []):
+        sk = skia.Path()
+        sk.addPoly([skia.Point(float(x), float(y)) for x, y in spline(q)], False)
+        sf.getCanvas().drawPath(sk, pen)
+    al = ink[..., 3:].astype(np.float32) / 255
+    out = out * (1 - al) + np.float32([int(B.LINE[i : i + 2], 16) for i in (4, 2, 0)]) * al
     return out.clip(0, 255).astype(np.uint8), S, keep, base
 
 
