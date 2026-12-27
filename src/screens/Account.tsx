@@ -95,6 +95,11 @@ function AccountBody({ mode }: { readonly mode: AccountMode }) {
             It’s free. Here’s what we keep and why. Tap any line for more.
           </Text>
           <PromiseList />
+          <Link href="/privacy" asChild>
+            <Button variant="ghost" tone="accent" size="sm">
+              Read our full privacy policy
+            </Button>
+          </Link>
         </>
       ) : null}
       <AccountForm mode={mode} onDone={leave} />
