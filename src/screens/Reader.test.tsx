@@ -106,10 +106,22 @@ function renderReader(book?: string, picked?: Mood) {
 }
 
 async function openAs(name: string) {
+  await nameHero(name);
+  fireEvent.click(screen.getByRole('button', { name: /Open the book/ }));
+}
+
+async function nameHero(name: string) {
   fireEvent.change(await screen.findByPlaceholderText("Child's name"), {
     target: { value: name },
   });
-  fireEvent.click(screen.getByRole('button', { name: /Open the book/ }));
+  await pastHero();
+}
+
+/** Goes from making the hero to the cover, in a book that stars the child. */
+async function pastHero() {
+  await screen.findByRole('button', { name: /Open the book|Next: how to read it/ });
+  const next = screen.queryByRole('button', { name: 'Next: how to read it' });
+  if (next) fireEvent.click(next);
 }
 
 async function openInSpanish(name: string) {
@@ -218,11 +230,11 @@ describe('Reader', () => {
   });
 
   it('opens only once the hero has a name', async () => {
-    renderReader('collected-clouds');
+    renderReader('secret-garden-kingdom');
     const open = await screen.findByRole('button', { name: /Open the book/ });
     expect(open.getAttribute('aria-disabled')).toBe('true');
     await openAs('Arya');
-    expect(await screen.findByText(words(/^Arya collects clouds in glass jars!/))).toBeTruthy();
+    expect(await screen.findByRole('button', { name: 'Next page' })).toBeTruthy();
   });
 
   it('keeps words that are not for stories out of the hero name', async () => {
@@ -238,7 +250,9 @@ describe('Reader', () => {
   it('keeps what a grown-up changed elsewhere while the book was on its cover', async () => {
     save('reader-settings', { name: 'Mia', grade: '1', wordHelp: true });
     renderReader('collected-clouds');
+    await pastHero();
     const open = await screen.findByRole('button', { name: /Open the book/ });
+    fireEvent.click(screen.getByRole('button', { name: /Reading help/ }));
     fireEvent.click(screen.getByText('Sometimes'));
     await act(async () => {
       await saveElsewhere({ grade: '2', wordHelp: false });
@@ -260,7 +274,7 @@ describe('Reader', () => {
   });
 
   it('stays on the cover, kindly, when the name box holds only words that are not kind', async () => {
-    renderReader('collected-clouds');
+    renderReader('secret-garden-kingdom');
     await openAs('stupid');
     expect(screen.getByTestId('tucked-away')).toBeTruthy();
     expect(screen.getByRole('button', { name: /Open the book/ })).toBeTruthy();
@@ -276,9 +290,7 @@ describe('Reader', () => {
 
   it('prints the book with the hero in it, ready to fold into a book unless picked otherwise', async () => {
     renderReader('collected-clouds');
-    fireEvent.change(await screen.findByPlaceholderText("Child's name"), {
-      target: { value: 'Arya' },
-    });
+    await nameHero('Arya');
     fireEvent.click(screen.getByRole('button', { name: /Print/ }));
     const fold = await screen.findByRole('radio', { name: '📖 Fold into a book' });
     expect(fold.getAttribute('aria-checked')).toBe('true');
@@ -453,8 +465,10 @@ describe('Reader', () => {
 
   it('waits for the page to be read aloud when a grown-up asks for it', async () => {
     renderReader('collected-clouds');
+    await nameHero('Arya');
+    fireEvent.click(screen.getByRole('button', { name: /Reading help/ }));
     fireEvent.click(await screen.findByRole('radio', { name: 'Every page' }));
-    await openAs('Arya');
+    fireEvent.click(screen.getByRole('button', { name: /Open the book/ }));
     fireEvent.click(
       screen.getByRole('button', { name: 'Read this page aloud to open the next one' }),
     );
@@ -471,8 +485,10 @@ describe('Reader', () => {
 
   it('always lets the child skip the read-aloud turn', async () => {
     renderReader('collected-clouds');
+    await nameHero('Arya');
+    fireEvent.click(screen.getByRole('button', { name: /Reading help/ }));
     fireEvent.click(await screen.findByRole('radio', { name: 'Every page' }));
-    await openAs('Arya');
+    fireEvent.click(screen.getByRole('button', { name: /Open the book/ }));
     fireEvent.click(
       screen.getByRole('button', { name: 'Read this page aloud to open the next one' }),
     );
@@ -637,6 +653,13 @@ describe('Reader', () => {
       expect(screen.queryByRole('button', { name: /Reading help/ })).toBeNull();
       fireEvent.click(screen.getByRole('button', { name: /Open the book/ }));
       expect(drawings('hair-braids-dark')).toBeGreaterThan(0);
+    });
+
+    it('waits, kindly, while the name box holds only words that are not kind', async () => {
+      renderReader('dinosaur-who-ate-the-homework');
+      await nameHero('stupid');
+      expect(screen.getByTestId('tucked-away')).toBeTruthy();
+      expect(screen.queryByRole('button', { name: /Open the book/ })).toBeNull();
     });
 
     it('invites a grown-up without an account to keep the hero, and takes no for an answer', async () => {

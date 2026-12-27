@@ -106,7 +106,7 @@ def bald(B, p):
         ni.binary_dilation(P(B.BODY[p]) | P(face(B, p)) | friends, iterations=6)
     )
     clear = P(getattr(B, "CLEAR", {}).get(p, []))
-    room |= clear
+    room |= clear | ni.binary_dilation(P(B.HANDS.get(p, [])), iterations=6)
     c = f"{B.O}bg{p}-{zlib.crc32(room.tobytes())}.png"
     if not os.path.exists(c):
         cv2.imwrite(c, small(a, room))
@@ -114,7 +114,8 @@ def bald(B, p):
     cv2.imwrite(f"{B.O}room{p}.png", bg.astype(np.uint8))
     ear = getattr(B, "EARAT", {}).get(p, at)
     ears = P([tuple(v) for v in put(B.EARS[0], ear)]) | C(B.EARS[1])
-    clear &= ~(ears & ~H | friends)
+    brows = P(B.KEEP.get(p, []))
+    clear &= ~(ears & ~H | friends | brows)
     ears = ears & (B.tan(h, s, v) | line) if not hasattr(B, "EARLINES") else ears
     keep = ears | P(B.HANDS.get(p, []))
     for q, _ in B.TOUCH.get(p, []):
@@ -136,7 +137,7 @@ def bald(B, p):
     if getattr(B, "FIRM", False):
         # clothes right beside the hair keep their edge
         edge &= ~P(B.BODY[p]) | grow(1)
-    out = over((edge | grow(9) & ~inside) & ~line & ~keep, bg)
+    out = over((edge | grow(9) & ~inside) & ~line & ~keep & ~brows, bg)
     # skin: what shows of the face, spread upward
     f = a.astype(np.float64)
     tan = B.tan(h, s, v)
@@ -150,7 +151,6 @@ def bald(B, p):
     d = ni.distance_transform_edt(S)
     e = np.exp(-((d / (26 * k)) ** 1.5))[..., None]
     skin = skin * (1 - e * np.array(getattr(B, "EDGE", (0.10, 0.075, 0.03))))
-    brows = P(B.KEEP.get(p, []))
     # brows too pale to stand out: all that is in their outlines stays
     pale = brows & getattr(B, "BROWS", False)
     lashes = ~H & ~tan & ~grow(3) | brows
@@ -193,11 +193,15 @@ def bald(B, p):
     ink[:] = 0
     sf = skia.Surface(ink, colorType=skia.kBGRA_8888_ColorType)
     for q in getattr(B, "LINES", {}).get(p, []):
+        # clothes can have lines of their own color
+        cloth = isinstance(q[0], str)
+        pen.setColor(col(q[0] if cloth else B.LINE))
         sk = skia.Path()
-        sk.addPoly([skia.Point(float(x), float(y)) for x, y in spline(q)], False)
+        q = spline(q[1:] if cloth else q)
+        sk.addPoly([skia.Point(float(x), float(y)) for x, y in q], False)
         sf.getCanvas().drawPath(sk, pen)
     al = ink[..., 3:].astype(np.float32) / 255
-    out = out * (1 - al) + np.float32([int(B.LINE[i : i + 2], 16) for i in (4, 2, 0)]) * al
+    out = out * (1 - al) + ink[..., :3] * al
     return out.clip(0, 255).astype(np.uint8), S, keep, base
 
 
@@ -242,7 +246,21 @@ def pieces(B, p, b, m, keep):
     near = poly(B.NEAR.get(p, []), sh)
     head = ni.binary_fill_holes(poly(face(B, p), sh) | (cv2.imread(f"{B.O}S{p}.png", 0) > 90))
     room = cv2.imread(f"{B.O}room{p}.png")
-    kid = (head | poly(B.BODY[p], sh)) & (cv2.absdiff(b, room).max(-1) > 14)
+    body = poly(B.BODY[p], sh)
+    if hasattr(B, "cloth"):
+        # the traced outline moved to where the color of the clothes ends
+        about = ni.binary_dilation(body, iterations=9) & B.cloth(*hsv(b))
+        lab, _ = ni.label(ni.binary_opening(about | ni.binary_erosion(body, iterations=9)))
+        body = lab == np.bincount(lab[body & (lab > 0)]).argmax()
+        body |= poly(getattr(B, "RIMS", {}).get(p, []), sh)
+        # smooth, and out to the end of its line
+        n = max(1, round(3 * np.hypot(*B.AT[p][:2])))
+        body = ni.binary_dilation(
+            soft(ni.binary_closing(body, iterations=3), 2) > 0.5, iterations=n
+        )
+        kid = head & (cv2.absdiff(b, room).max(-1) > 30) | body
+    else:
+        kid = (head | body) & (cv2.absdiff(b, room).max(-1) > 14)
     whole = ni.binary_erosion(ni.binary_fill_holes(ni.binary_closing(kid, iterations=2)))
     if hasattr(B, "sky"):
         sky = ni.binary_dilation(B.sky(p, *hsv(b)))
@@ -251,9 +269,10 @@ def pieces(B, p, b, m, keep):
         whole &= ~(poly(B.HANDS.get(p, []), sh) & B.pale(*hsv(b)))
     if getattr(B, "FIRM", False):
         # the ink around the child stays in front of the hair behind
-        rim = ni.binary_dilation(head | poly(B.BODY[p], sh), iterations=3)
+        rim = ni.binary_dilation(head | body, iterations=3)
         ink = rim & (b.max(-1) < 130) & (cv2.absdiff(b, room).max(-1) > 40)
-        whole |= ni.binary_dilation(ink & ni.binary_dilation(whole, iterations=5))
+        ink &= ni.binary_dilation(whole, iterations=5)
+        whole |= ink if hasattr(B, "cloth") else ni.binary_dilation(ink)
     hero = whole | keep | near | (m > 0.5)
     for name, q in ("hero", hero), ("near", near), ("hand", keep & ~near):
         cv2.imwrite(f"{B.O}{name}{p}.png", (soft(q) * 255).astype(np.uint8))

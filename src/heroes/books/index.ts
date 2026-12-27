@@ -56,6 +56,13 @@ export const heroBooks: ReadonlyMap<string, () => Promise<{ readonly default: He
         }>,
     ],
     [
+      'great-galaxy-bubble',
+      () =>
+        import('./great-galaxy-bubble.json') as unknown as Promise<{
+          default: HeroDrawings;
+        }>,
+    ],
+    [
       'hero-school-test-day',
       () =>
         import('./hero-school-test-day.json') as unknown as Promise<{
