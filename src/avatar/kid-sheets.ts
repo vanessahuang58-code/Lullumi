@@ -241,6 +241,26 @@ import boyNeonLongLocs from '@/assets/avatar/kids/boy/neon-long-locs.webp';
 import boyNeonLongLocsHat from '@/assets/avatar/kids/boy/neon-long-locs-hat.webp';
 import boyNeonBuzzCut from '@/assets/avatar/kids/boy/neon-buzz-cut.webp';
 import boyNeonBuzzCutHat from '@/assets/avatar/kids/boy/neon-buzz-cut-hat.webp';
+import girlFaceWideCheeks from '@/assets/avatar/kids/girl/face-wide-cheeks.webp';
+import girlFaceSlim from '@/assets/avatar/kids/girl/face-slim.webp';
+import girlFaceFullCheeks from '@/assets/avatar/kids/girl/face-full-cheeks.webp';
+import girlFaceAngular from '@/assets/avatar/kids/girl/face-angular.webp';
+import girlFaceSoftOval from '@/assets/avatar/kids/girl/face-soft-oval.webp';
+import girlJawWideCheeks from '@/assets/avatar/kids/girl/jaw-wide-cheeks.webp';
+import girlJawSlim from '@/assets/avatar/kids/girl/jaw-slim.webp';
+import girlJawFullCheeks from '@/assets/avatar/kids/girl/jaw-full-cheeks.webp';
+import girlJawAngular from '@/assets/avatar/kids/girl/jaw-angular.webp';
+import girlJawSoftOval from '@/assets/avatar/kids/girl/jaw-soft-oval.webp';
+import boyFaceWideCheeks from '@/assets/avatar/kids/boy/face-wide-cheeks.webp';
+import boyFaceSlim from '@/assets/avatar/kids/boy/face-slim.webp';
+import boyFaceFullCheeks from '@/assets/avatar/kids/boy/face-full-cheeks.webp';
+import boyFaceAngular from '@/assets/avatar/kids/boy/face-angular.webp';
+import boyFaceSoftOval from '@/assets/avatar/kids/boy/face-soft-oval.webp';
+import boyJawWideCheeks from '@/assets/avatar/kids/boy/jaw-wide-cheeks.webp';
+import boyJawSlim from '@/assets/avatar/kids/boy/jaw-slim.webp';
+import boyJawFullCheeks from '@/assets/avatar/kids/boy/jaw-full-cheeks.webp';
+import boyJawAngular from '@/assets/avatar/kids/boy/jaw-angular.webp';
+import boyJawSoftOval from '@/assets/avatar/kids/boy/jaw-soft-oval.webp';
 import girlJaw from '@/assets/avatar/kids/girl/jaw.webp';
 import boyJaw from '@/assets/avatar/kids/boy/jaw.webp';
 import girlFireLongWaves from '@/assets/avatar/kids/girl/fire-long-waves.webp';
@@ -442,8 +462,8 @@ interface GarmentSheets {
   readonly pattern: number;
 }
 export interface KidSheets {
-  readonly face: number;
-  readonly jaw: number;
+  /** The face and jaw of each face shape, in the order of `faces`. */
+  readonly faces: readonly { readonly face: number; readonly jaw: number }[];
   /** Bare legs, under skirts and shorts. */
   readonly legs: number;
   readonly shoes: readonly GarmentSheets[];
@@ -461,7 +481,14 @@ export interface KidSheets {
 }
 export const kidSheets: Readonly<Record<Kid, KidSheets>> = {
   girl: {
-    face: girlFace,
+    faces: [
+      { face: girlFace, jaw: girlJaw },
+      { face: girlFaceWideCheeks, jaw: girlJawWideCheeks },
+      { face: girlFaceSlim, jaw: girlJawSlim },
+      { face: girlFaceFullCheeks, jaw: girlJawFullCheeks },
+      { face: girlFaceAngular, jaw: girlJawAngular },
+      { face: girlFaceSoftOval, jaw: girlJawSoftOval },
+    ],
     legs: girlLegs,
     shoes: [
       { sheet: girlShoesStarSneakers, pattern: girlShoesStarSneakersPattern },
@@ -511,7 +538,6 @@ export const kidSheets: Readonly<Record<Kid, KidSheets>> = {
       { sheet: girlBottomKaratePants, pattern: girlBottomKaratePantsPattern },
       { sheet: girlBottomPirateSkirt, pattern: girlBottomPirateSkirtPattern },
     ],
-    jaw: girlJaw,
     fire: [
       girlFireLongWaves,
       girlFireBald,
@@ -670,7 +696,14 @@ export const kidSheets: Readonly<Record<Kid, KidSheets>> = {
     ],
   },
   boy: {
-    face: boyFace,
+    faces: [
+      { face: boyFace, jaw: boyJaw },
+      { face: boyFaceWideCheeks, jaw: boyJawWideCheeks },
+      { face: boyFaceSlim, jaw: boyJawSlim },
+      { face: boyFaceFullCheeks, jaw: boyJawFullCheeks },
+      { face: boyFaceAngular, jaw: boyJawAngular },
+      { face: boyFaceSoftOval, jaw: boyJawSoftOval },
+    ],
     legs: boyLegs,
     shoes: [
       { sheet: boyShoesWhiteSneakers, pattern: boyShoesWhiteSneakersPattern },
@@ -712,7 +745,6 @@ export const kidSheets: Readonly<Record<Kid, KidSheets>> = {
       { sheet: boyBottomPiratePants, pattern: boyBottomPiratePantsPattern },
       { sheet: boyBottomBasketballShorts, pattern: boyBottomBasketballShortsPattern },
     ],
-    jaw: boyJaw,
     fire: [
       boyFireMessy,
       boyFireBald,
