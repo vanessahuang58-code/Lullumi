@@ -17,6 +17,9 @@ export const firstQuestions = [
   },
 ] as const;
 
+/** Where parents write to us. */
+export const supportEmail = 'support@lullumi.app';
+
 /** Every question on the Contact page. */
 export const questions = [
   ...firstQuestions,
