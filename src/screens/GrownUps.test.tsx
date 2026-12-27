@@ -72,9 +72,12 @@ describe('GrownUps', () => {
     expect(loadSaved('language')).toEqual({ language: 'es' });
   });
 
-  it('links to the pages the true facts come from', async () => {
+  it('links to the pages the true facts come from, once a grown-up asks', async () => {
     renderPage();
     answer('36');
+    const show = await screen.findByRole('button', { name: 'Show the sources' });
+    expect(screen.queryByRole('link', { name: /NASA/ })).toBeNull();
+    fireEvent.click(show);
     const [nasa] = await screen.findAllByRole('link', { name: /NASA/ });
     expect(nasa!.getAttribute('href')).toMatch(/^https:\/\/.*nasa\.gov/);
   });
