@@ -3,6 +3,7 @@ import { beforeEach, describe, expect, it, jest } from '@jest/globals';
 // jest.mock calls below run first, so this module sees an open account service.
 import {
   AccountProblem,
+  changePassword,
   deleteAccount,
   getAccount,
   isSignedIn,
@@ -15,6 +16,7 @@ const mockAuth = {
   getSession: jest.fn<() => Promise<unknown>>(),
   signUp: jest.fn<(input: unknown) => Promise<unknown>>(),
   signInWithPassword: jest.fn<(input: unknown) => Promise<unknown>>(),
+  updateUser: jest.fn<(input: unknown) => Promise<unknown>>(),
   signOut: jest.fn<(input: unknown) => Promise<unknown>>(),
 };
 const mockRpc = jest.fn<(name: string) => Promise<unknown>>();
@@ -164,5 +166,31 @@ describe('deleteAccount', () => {
     mockRpc.mockResolvedValue({ error: { message: 'Network error' } });
     await expect(deleteAccount()).rejects.toBeInstanceOf(AccountProblem);
     expect(mockAuth.signOut).not.toHaveBeenCalled();
+  });
+});
+
+describe('changePassword', () => {
+  const values = { current: 'moonbeam', password: 'starlight' };
+
+  it('checks the password they have now, then saves the new one', async () => {
+    mockAuth.getSession.mockResolvedValue({ data: { session: { user } } });
+    mockAuth.signInWithPassword.mockResolvedValue({ data: { user }, error: null });
+    mockAuth.updateUser.mockResolvedValue({ data: { user }, error: null });
+    await expect(changePassword(values)).resolves.toMatchObject({ signedIn: true });
+    expect(mockAuth.signInWithPassword).toHaveBeenCalledWith({
+      email: 'parent@example.com',
+      password: 'moonbeam',
+    });
+    expect(mockAuth.updateUser).toHaveBeenCalledWith({ password: 'starlight' });
+  });
+
+  it('changes nothing when the password they have now is wrong', async () => {
+    mockAuth.getSession.mockResolvedValue({ data: { session: { user } } });
+    mockAuth.signInWithPassword.mockResolvedValue({
+      data: { user: null },
+      error: { message: 'Invalid login credentials', code: 'invalid_credentials' },
+    });
+    await expect(changePassword(values)).rejects.toThrow('isn’t the password you have now');
+    expect(mockAuth.updateUser).not.toHaveBeenCalled();
   });
 });

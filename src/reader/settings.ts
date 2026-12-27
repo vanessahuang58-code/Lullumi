@@ -48,7 +48,7 @@ export class ReaderSettings extends Entity {
   readonly passLevel: PassLevel = 'try';
   /** Read-aloud turns in bedtime books too; off keeps Night mode calm. */
   readonly readAloudAtBedtime: boolean = false;
-  /** How many books in a row a grown-up opened with the same reading help on the cover. */
+  /** How many books were started since the reading help last changed; it stays once covers stop asking. */
   readonly sameHelp: number = 0;
 
   static override key = 'ReaderSettings';
@@ -114,16 +114,6 @@ export type ReaderSettingsValues = Pick<
   | 'sameHelp'
 >;
 
-/** The choices in the reading help box. */
-const readingHelp = [
-  'wordHelp',
-  'markNewWords',
-  'readAloud',
-  'readAloudWhat',
-  'passLevel',
-  'readAloudAtBedtime',
-] as const satisfies readonly (keyof ReaderSettingsValues)[];
-
 /** After this many books in a row with the same reading help, covers stop asking about it. */
 const sameHelpToSettle = 2;
 
@@ -132,13 +122,12 @@ export function asksReadingHelp({ sameHelp }: Pick<ReaderSettings, 'sameHelp'>):
   return sameHelp < sameHelpToSettle;
 }
 
-/** The `sameHelp` to save when a book opens from a cover that showed the box, with what it changed. */
-export function countSameHelp(
-  saved: ReaderSettingsValues,
+/** What to save when a grown-up changes the reading help: until it settles, the count starts over. */
+export function newHelp(
+  saved: Pick<ReaderSettings, 'sameHelp'>,
   changes: Partial<ReaderSettingsValues>,
-): number {
-  const changed = readingHelp.some((key) => (changes[key] ?? saved[key]) !== saved[key]);
-  return changed ? 1 : saved.sameHelp + 1;
+): Partial<ReaderSettingsValues> {
+  return asksReadingHelp(saved) ? { ...changes, sameHelp: 0 } : changes;
 }
 
 /** The child's part of the settings, which setup asks for. */

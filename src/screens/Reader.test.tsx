@@ -460,11 +460,11 @@ describe('Reader', () => {
   it('stops asking about reading help after two books with the same choices, and keeps them', async () => {
     const box = () => screen.queryByRole('switch', { name: /Dotted line/ });
     /** Opens a book whose cover asks, with what `pick` changes first. */
-    async function openOne(pick?: () => void) {
+    async function openOne(pick?: () => Promise<void>) {
       renderReader('collected-clouds');
       await screen.findByRole('button', { name: /Open the book/ });
       expect(box()).toBeTruthy();
-      pick?.();
+      await pick?.();
       fireEvent.click(screen.getByRole('button', { name: /Open the book/ }));
       await screen.findByRole('button', { name: 'Close the book' });
       cleanup();
@@ -472,7 +472,11 @@ describe('Reader', () => {
     save('reader-settings', { name: 'Mia' });
     await openOne();
     // Different choices start the count again.
-    await openOne(() => fireEvent.click(screen.getByRole('radio', { name: 'Every page' })));
+    await openOne(async () => {
+      const everyPage = screen.getByRole('radio', { name: 'Every page' });
+      fireEvent.click(everyPage);
+      await waitFor(() => expect(everyPage.getAttribute('aria-checked')).toBe('true'));
+    });
     await openOne();
 
     renderReader('collected-clouds');

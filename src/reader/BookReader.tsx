@@ -64,9 +64,9 @@ import { ReadingHelpSettings } from './ReadingHelpSettings';
 import { Question } from './Question';
 import {
   asksReadingHelp,
-  countSameHelp,
   getBookmark,
   getReaderSettings,
+  newHelp,
   pageWaits,
   saveBookmark,
   saveReaderSettings,
@@ -194,10 +194,9 @@ function BookFlow({
 
   /** Stops the page being read with 🔊 by day; turning or closing the page does too. */
   const stopPage = useRef<(() => void) | undefined>(undefined);
-  useEffect(() => () => stopPage.current?.(), [place]);
-  // Settings can open over a page: its voice stops, and at night starts the page over after.
+  // Settings can open over a page: its voice stops too, and at night starts the page over after.
   const showing = useShowing();
-  useEffect(() => () => stopPage.current?.(), [showing]);
+  useEffect(() => () => stopPage.current?.(), [place, showing]);
 
   const questions = night ? nightQuestions[modes.nightInteraction] : Infinity;
   const steps = bookSteps(story, { rest: night, questions });
@@ -219,7 +218,8 @@ function BookFlow({
   }
 
   function open(heroName: string, from: number, picks: readonly number[]) {
-    keepHero(heroName, askHelp ? { sameHelp: countSameHelp(settings, changes) } : undefined);
+    const starting = askHelp && from === 0;
+    keepHero(heroName, starting ? { sameHelp: settings.sameHelp + 1 } : undefined);
     setProgress({
       picks: withStoryPicks(story, questions, picks),
       keptGoing: restAt >= 0 && from > restAt,
@@ -292,6 +292,8 @@ function BookFlow({
         onHeroChange={(more) => setChanges((earlier) => ({ ...earlier, ...more }))}
         known={settings.name !== ''}
         askHelp={askHelp}
+        // Saved at once, so Settings opened from here shows the same.
+        onHelpChange={(help) => void ctrl.fetch(saveReaderSettings, newHelp(settings, help))}
         resumeAt={resumeAt}
         night={night}
         onOpen={(heroName) => open(heroName, 0, [])}
@@ -792,6 +794,7 @@ function Cover({
   onHeroChange,
   known,
   askHelp,
+  onHelpChange,
   resumeAt,
   night,
   onOpen,
@@ -805,6 +808,7 @@ function Cover({
   readonly known: boolean;
   /** Whether the reading help box shows. */
   readonly askHelp: boolean;
+  readonly onHelpChange: (changes: Partial<ReaderSettingsValues>) => void;
   /** The step a bookmark saved, or 0 for none. */
   readonly resumeAt: number;
   readonly night: boolean;
@@ -914,7 +918,7 @@ function Cover({
           </Inline>
         )}
 
-        {askHelp ? <ReadingHelpSettings onCover settings={hero} onChange={onHeroChange} /> : null}
+        {askHelp ? <ReadingHelpSettings onCover settings={hero} onChange={onHelpChange} /> : null}
 
         <Inline gap="3" wrap="wrap">
           {resumeAt > 0 ? (

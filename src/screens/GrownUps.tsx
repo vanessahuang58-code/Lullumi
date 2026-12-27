@@ -14,6 +14,7 @@ import { Link, Stack as Screen } from 'expo-router';
 import { Suspense, useEffect, useState } from 'react';
 import { StyleSheet } from 'react-native';
 
+import { ChangePassword } from '@/account/ChangePassword';
 import { accountsReady, deleteAccount, getAccount, logOut } from '@/account/session';
 import { MyHero } from '@/avatar/MyHero';
 import { getLanguage, languageNames, languages, setLanguage } from '@/language/language';
@@ -33,6 +34,7 @@ import { ReadingHelpSettings } from '@/reader/ReadingHelpSettings';
 import {
   getReaderSettings,
   nameMaxLength,
+  newHelp,
   saveReaderSettings,
   type ChildSettings,
 } from '@/reader/settings';
@@ -145,6 +147,7 @@ function SignedIn({ email }: { readonly email: string }) {
     await ctrl.fetch(logOut);
   });
   const [askingToDelete, setAskingToDelete] = useState(false);
+  const [changingPassword, setChangingPassword] = useState(false);
   const [remove, removing, removeFailed] = useSubmit(async () => {
     await ctrl.fetch(deleteAccount);
   });
@@ -180,8 +183,19 @@ function SignedIn({ email }: { readonly email: string }) {
             </Button>
           </Inline>
         </Stack>
+      ) : changingPassword ? (
+        <ChangePassword onClose={() => setChangingPassword(false)} />
       ) : (
-        <Inline>
+        <Inline gap="3" wrap="wrap">
+          <Button
+            variant="soft"
+            tone="neutral"
+            size="sm"
+            disabled={busy}
+            onPress={() => setChangingPassword(true)}
+          >
+            Change my password
+          </Button>
           <Button
             variant="ghost"
             tone="neutral"
@@ -309,7 +323,7 @@ function ReadingHelp() {
   return (
     <ReadingHelpSettings
       settings={settings}
-      onChange={(changes) => void ctrl.fetch(saveReaderSettings, changes)}
+      onChange={(changes) => void ctrl.fetch(saveReaderSettings, newHelp(settings, changes))}
     />
   );
 }
