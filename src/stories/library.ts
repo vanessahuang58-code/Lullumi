@@ -5091,7 +5091,7 @@ export const library: readonly LibraryEntry[] = [
     mood: 'daytime',
     genre: 'magic',
     blurb:
-      'Book 1 of a big magical adventure. In the lake’s reflection there’s a village where somebody has just lit a lamp, and {name} falls through the water to find a stolen bell and the end of Gran’s song. Two chapters, 30 pages, with extra-rich versions for 4th and 5th grade.',
+      'Book 1 of a big magical adventure. In the lake’s reflection there’s a village where somebody has just lit a lamp, and {name} falls through the water to find a stolen bell and the end of Gran’s song. 30 pages, with a scarier, twistier version for 5th grade.',
     pages: 30,
     load: () => import('./starter/bell-under-the-lake-1'),
   },
@@ -5174,6 +5174,16 @@ export const library: readonly LibraryEntry[] = [
       'There are twelve stairs in Aunt Ottie’s house in the daytime. At night, there are thirteen, and something is climbing them, one more each night. A longer, shivery book with a warm ending, 30 pages.',
     pages: 30,
     load: () => import('./starter/thirteenth-stair'),
+  },
+  {
+    id: 'bell-under-the-lake-2',
+    title: 'The Bell Under the Lake: The Borrowed Face',
+    mood: 'daytime',
+    genre: 'magic',
+    blurb:
+      'Book 2 of a big magical adventure. {name}’s own reflection has climbed out of the lake and stolen two bells, and now everybody is forgetting {name}’s name. 29 pages of magic, chills and laughs, with a scarier, twistier version for 4th and 5th grade.',
+    pages: 29,
+    load: () => import('./starter/bell-under-the-lake-2'),
   },
   {
     id: 'how-lumis-tail-learned-to-glow',

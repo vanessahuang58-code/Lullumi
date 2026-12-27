@@ -31,6 +31,16 @@ export default {
     ],
     props: ['stars'],
   },
+  'bell-under-the-lake-2': {
+    sky: 'under',
+    ground: 'sea',
+    subjects: [
+      kid(270, 560, 0.85, { mouth: 'open' }),
+      kid(530, 560, 0.85, { flip: true }),
+      S('lantern', 400, 640, 0.5),
+    ],
+    props: ['stars'],
+  },
   'mummy-who-lost-his-name': {
     sky: 'deepnight',
     ground: 'room',

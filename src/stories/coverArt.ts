@@ -31,6 +31,7 @@ import coverBartrumHushmaneMustNeverHearARooster from '@/assets/covers/bartrum-h
 import coverBeachDayThatKeptBlowingAway from '@/assets/covers/beach-day-that-kept-blowing-away.webp';
 import coverBearWhoWouldntShareTheSwing from '@/assets/covers/bear-who-wouldnt-share-the-swing.webp';
 import coverBellUnderTheLake1 from '@/assets/covers/bell-under-the-lake-1.webp';
+import coverBellUnderTheLake2 from '@/assets/covers/bell-under-the-lake-2.webp';
 import coverBellamyRoarwellAndTheVeryLastDeckchair from '@/assets/covers/bellamy-roarwell-and-the-very-last-deckchair.webp';
 import coverBellowsBlusterbyCountsHisPuffs from '@/assets/covers/bellows-blusterby-counts-his-puffs.webp';
 import coverBeneditoStaysCoolAsAPuddle from '@/assets/covers/benedito-stays-cool-as-a-puddle.webp';
@@ -750,6 +751,7 @@ export const coverArt: Readonly<Record<string, number>> = {
   'beach-day-that-kept-blowing-away': coverBeachDayThatKeptBlowingAway,
   'bear-who-wouldnt-share-the-swing': coverBearWhoWouldntShareTheSwing,
   'bell-under-the-lake-1': coverBellUnderTheLake1,
+  'bell-under-the-lake-2': coverBellUnderTheLake2,
   'bellamy-roarwell-and-the-very-last-deckchair': coverBellamyRoarwellAndTheVeryLastDeckchair,
   'bellows-blusterby-counts-his-puffs': coverBellowsBlusterbyCountsHisPuffs,
   'benedito-stays-cool-as-a-puddle': coverBeneditoStaysCoolAsAPuddle,
