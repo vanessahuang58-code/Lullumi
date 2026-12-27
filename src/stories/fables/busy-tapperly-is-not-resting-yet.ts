@@ -27,7 +27,7 @@ const step2: PageTexts = [
   '“Is it so the bow won’t be bored?” asks Tapperly. “No!” says the Professor. Are you resting yet, Tapperly? “Not yet!”',
   'Tapperly is so tired that he can’t tap the right way. Oops! He taps a hole in his own lunchbox!',
   '“Is it so the bow will be small?” “No!” Oops! He taps the baker’s roof, and makes a hole. Dough comes out!',
-  '{name} looks at Tapperly. His eyes are almost shut. His belt is much too tight. He needs a rest!',
+  'Oh dear. Tapperly’s eyes are almost shut. His belt is much too tight. He needs a rest!',
   'The Fuzzlings want to play. “Go away! I’m busy!” says Tapperly. Then he feels bad. Are you resting yet? “Not… yet…”',
   'Tapperly takes the fiddle. He makes the strings tight, and then tighter, and then… PING! A string breaks!',
   '“That’s the answer!” says the Professor. “If something is tight all the time, it breaks. So I let my bow rest.”',
