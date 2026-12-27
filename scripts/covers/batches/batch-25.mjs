@@ -73,4 +73,48 @@ export default {
     ],
     props: ['stars'],
   },
+  // Look 0 is Nettie Bravo's black curls, the same on all of her books.
+  'nettie-bravo-substitute-teacher': {
+    sky: 'sunny',
+    ground: 'room',
+    look: 5,
+    subjects: [
+      S('child', 350, 480, 1.15, { look: 0, pose: 'up', mouth: 'open' }),
+      S('snail', 510, 700, 0.35),
+      kid(130, 610, 0.58, { mouth: 'smile', pose: 'down' }),
+    ],
+    props: ['bubbles'],
+  },
+  'nettie-bravo-priceless-teapot': {
+    sky: 'sunny',
+    ground: 'garden',
+    look: 5,
+    subjects: [
+      S('teapot', 390, 380, 1.05, { color: '#a5714a', float: true }),
+      S('bird', 415, 225, 0.42, { float: true }),
+      S('child', 330, 600, 0.72, { look: 0, pose: 'up', mouth: 'open' }),
+      kid(130, 620, 0.55, { mouth: 'smile' }),
+    ],
+    props: ['petals'],
+  },
+  'nettie-bravo-volunteers-everybody': {
+    sky: 'dusk',
+    ground: 'town',
+    look: 5,
+    subjects: [
+      S('child', 350, 500, 1.1, { look: 0, pose: 'wave', mouth: 'open' }),
+      kid(135, 610, 0.58, { mouth: 'smile', pose: 'down' }),
+    ],
+    props: ['bunting', 'lanterns'],
+  },
+  'thirteenth-stair': {
+    sky: 'deepnight',
+    ground: 'room',
+    subjects: [
+      S('stairs', 340, 520, 1.1),
+      S('cat', 505, 303, 0.34, { float: true }),
+      kid(120, 625, 0.55, { mouth: 'open' }),
+    ],
+    props: ['stars'],
+  },
 };

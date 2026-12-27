@@ -5136,6 +5136,46 @@ export const library: readonly LibraryEntry[] = [
     load: () => import('./starter/marvelous-mistakes-of-professor-kaboodle'),
   },
   {
+    id: 'nettie-bravo-substitute-teacher',
+    title: 'Nettie Bravo, Substitute Teacher',
+    mood: 'daytime',
+    genre: 'funny',
+    blurb:
+      'Nettie Bravo is bold. When Room 12 needs a substitute, she looks up the word, borrows a tie and takes over, for forty-one minutes. Luckily, her best friend {name} is there. A longer, laugh-out-loud book, 20 pages.',
+    pages: 20,
+    load: () => import('./starter/nettie-bravo-substitute-teacher'),
+  },
+  {
+    id: 'nettie-bravo-priceless-teapot',
+    title: 'Nettie Bravo and the Priceless Teapot',
+    mood: 'daytime',
+    genre: 'funny',
+    blurb:
+      'Shoeless means no shoes. So priceless must mean no price, right? Bold Nettie Bravo gives away Nana’s teapot, and she and {name} have to follow it all over town. A longer book with laughs and a big heart, 21 pages.',
+    pages: 21,
+    load: () => import('./starter/nettie-bravo-priceless-teapot'),
+  },
+  {
+    id: 'nettie-bravo-volunteers-everybody',
+    title: 'Nettie Bravo Volunteers Everybody',
+    mood: 'daytime',
+    genre: 'funny',
+    blurb:
+      'Who will help with the street party? Bold Nettie Bravo puts up her hand, and promises that everybody else will do it, even {name}. Now she has some doors to knock on. A longer, funny book about asking first, 20 pages.',
+    pages: 20,
+    load: () => import('./starter/nettie-bravo-volunteers-everybody'),
+  },
+  {
+    id: 'thirteenth-stair',
+    title: 'The Thirteenth Stair',
+    mood: 'daytime',
+    genre: 'mysteries',
+    blurb:
+      'There are twelve stairs in Aunt Ottie’s house in the daytime. At night, there are thirteen, and something is climbing them, one more each night. A longer, shivery book with a warm ending, 30 pages.',
+    pages: 30,
+    load: () => import('./starter/thirteenth-stair'),
+  },
+  {
     id: 'how-lumis-tail-learned-to-glow',
     title: 'How Lumi’s Tail Learned to Glow',
     mood: 'bedtime',

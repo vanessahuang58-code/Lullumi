@@ -69,6 +69,10 @@ import mummyWhoLostHisName from './mummy-who-lost-his-name';
 import aliensWhoCameForTheWeekend from './aliens-who-came-for-the-weekend';
 import lighthouseAtFarthingPoint2 from './lighthouse-at-farthing-point-2';
 import professorKaboodle from './marvelous-mistakes-of-professor-kaboodle';
+import nettieBravoSubstituteTeacher from './nettie-bravo-substitute-teacher';
+import nettieBravoPricelessTeapot from './nettie-bravo-priceless-teapot';
+import nettieBravoVolunteersEverybody from './nettie-bravo-volunteers-everybody';
+import thirteenthStair from './thirteenth-stair';
 import cinderella from './cinderella';
 import clapStompWiggleRocket from './clap-stomp-wiggle-rocket';
 import clockThatRanBackwards from './clock-that-ran-backwards';
@@ -1043,6 +1047,10 @@ export const starterStories: readonly StarterStory[] = [
   aliensWhoCameForTheWeekend,
   lighthouseAtFarthingPoint2,
   professorKaboodle,
+  nettieBravoSubstituteTeacher,
+  nettieBravoPricelessTeapot,
+  nettieBravoVolunteersEverybody,
+  thirteenthStair,
   ...friendsBooks,
   cinderella,
   ...fableStories,

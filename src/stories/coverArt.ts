@@ -439,6 +439,9 @@ import coverMurgatroydSnoozewortBlamesHisLuck from '@/assets/covers/murgatroyd-s
 import coverMusicBoxDancer from '@/assets/covers/music-box-dancer.webp';
 import coverMusicBoxRoom from '@/assets/covers/music-box-room.webp';
 import coverNanaGrumblegristSaysRighto from '@/assets/covers/nana-grumblegrist-says-righto.webp';
+import coverNettieBravoPricelessTeapot from '@/assets/covers/nettie-bravo-priceless-teapot.webp';
+import coverNettieBravoSubstituteTeacher from '@/assets/covers/nettie-bravo-substitute-teacher.webp';
+import coverNettieBravoVolunteersEverybody from '@/assets/covers/nettie-bravo-volunteers-everybody.webp';
 import coverNeverAskThePondbottomsToBuildTogether from '@/assets/covers/never-ask-the-pondbottoms-to-build-together.webp';
 import coverNeverFeedACloudAPickle from '@/assets/covers/never-feed-a-cloud-a-pickle.webp';
 import coverNeverGiveMrsQuiltsbyStarFluff from '@/assets/covers/never-give-mrs-quiltsby-star-fluff.webp';
@@ -669,6 +672,7 @@ import coverThePebbletopBrothersFindAComb from '@/assets/covers/the-pebbletop-br
 import coverTheSnowThatWasNotPretend from '@/assets/covers/the-snow-that-was-not-pretend.webp';
 import coverTheStewCrewGoesOnStrike from '@/assets/covers/the-stew-crew-goes-on-strike.webp';
 import coverTheTurnipPatrolAndTheSquealWithAHiccup from '@/assets/covers/the-turnip-patrol-and-the-squeal-with-a-hiccup.webp';
+import coverThirteenthStair from '@/assets/covers/thirteenth-stair.webp';
 import coverThisBookIsNotSleepy from '@/assets/covers/this-book-is-not-sleepy.webp';
 import coverThorntonIsNotBotheredAboutTheBackSeat from '@/assets/covers/thornton-is-not-bothered-about-the-back-seat.webp';
 import coverThurstonHayworthWantsThatStagGone from '@/assets/covers/thurston-hayworth-wants-that-stag-gone.webp';
@@ -1215,6 +1219,9 @@ export const coverArt: Readonly<Record<string, number>> = {
   'music-box-dancer': coverMusicBoxDancer,
   'music-box-room': coverMusicBoxRoom,
   'nana-grumblegrist-says-righto': coverNanaGrumblegristSaysRighto,
+  'nettie-bravo-priceless-teapot': coverNettieBravoPricelessTeapot,
+  'nettie-bravo-substitute-teacher': coverNettieBravoSubstituteTeacher,
+  'nettie-bravo-volunteers-everybody': coverNettieBravoVolunteersEverybody,
   'never-ask-the-pondbottoms-to-build-together': coverNeverAskThePondbottomsToBuildTogether,
   'never-feed-a-cloud-a-pickle': coverNeverFeedACloudAPickle,
   'never-give-mrs-quiltsby-star-fluff': coverNeverGiveMrsQuiltsbyStarFluff,
@@ -1451,6 +1458,7 @@ export const coverArt: Readonly<Record<string, number>> = {
   'the-snow-that-was-not-pretend': coverTheSnowThatWasNotPretend,
   'the-stew-crew-goes-on-strike': coverTheStewCrewGoesOnStrike,
   'the-turnip-patrol-and-the-squeal-with-a-hiccup': coverTheTurnipPatrolAndTheSquealWithAHiccup,
+  'thirteenth-stair': coverThirteenthStair,
   'this-book-is-not-sleepy': coverThisBookIsNotSleepy,
   'thornton-is-not-bothered-about-the-back-seat': coverThorntonIsNotBotheredAboutTheBackSeat,
   'thurston-hayworth-wants-that-stag-gone': coverThurstonHayworthWantsThatStagGone,
