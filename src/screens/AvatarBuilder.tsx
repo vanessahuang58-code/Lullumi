@@ -69,6 +69,7 @@ import {
   wordOption,
 } from '@/avatar/swatches';
 import { Zoom } from '@/avatar/zoom';
+import { MusicButton, MusicCorner } from '@/modes/MusicButton';
 import { storybook } from '@/theme/palette';
 import { Loaded } from '@/ui/Loaded';
 import { ReadToMe } from '@/ui/ReadToMe';
@@ -219,6 +220,7 @@ function GirlOrBoy({
           );
         })}
       </View>
+      <MusicCorner />
     </ScrollView>
   );
 }
@@ -246,11 +248,17 @@ function Builder({
   const { width, height } = useWindowDimensions();
   const wide = width >= sideBySide;
   /** Every pick is saved as it is made, so the child never has to make their character again. */
+  const latest = useRef(look);
   const wear = (next: LookValues) => {
     setLook(next);
+    latest.current = next;
+    // An earlier save that answers late says nothing about the look worn now.
+    const settle = (failed: boolean) => {
+      if (latest.current === next) setUnsaved(failed);
+    };
     ctrl.fetch(saveAvatarLook, next).then(
-      () => setUnsaved(false),
-      () => setUnsaved(true),
+      () => settle(false),
+      () => settle(true),
     );
   };
   const set =
@@ -317,7 +325,7 @@ function Builder({
       </RoundButton>
       <View style={styles.titles}>
         <Text role="heading" style={styles.title} numberOfLines={1}>
-          {onFriend ? 'Your Companion' : width < 360 ? 'Your Avatar' : 'Create Your Avatar'}
+          {onFriend ? 'Your Companion' : width < 420 ? 'Your Avatar' : 'Create Your Avatar'}
         </Text>
         <View
           style={styles.steps}
@@ -356,6 +364,7 @@ function Builder({
             🎲
           </Text>
         </RoundButton>
+        <MusicButton />
       </View>
     </View>
   );
@@ -786,7 +795,7 @@ function KidChoices({
               // Worn on the back, so only the kid shows what it is.
               if (place === 'bag' && back)
                 return kidOption(name, wearing, 'all', closeUp.back[kid]);
-              return accessoryOption(accessory, kid);
+              return accessoryOption(accessory, kid, skinTones[look.skin]![1]);
             }),
           )}
           picked={-1}

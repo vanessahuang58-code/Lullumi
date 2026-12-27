@@ -497,7 +497,7 @@ function BookFlow({
       >
         {shown.map((step, at) => (
           <Pager.Page key={at} value={String(at)} style={styles.fill}>
-            <Page>{renderStep(step, at)}</Page>
+            <Page pictureFirst={step.kind === 'page'}>{renderStep(step, at)}</Page>
           </Pager.Page>
         ))}
       </Pager.Root>
