@@ -390,7 +390,6 @@ import coverLullabyGarden from '@/assets/covers/lullaby-garden.webp';
 import coverLulusSecretBlinks from '@/assets/covers/lulus-secret-blinks.webp';
 import coverLumiCanDoItAllByMyself from '@/assets/covers/lumi-can-do-it-all-by-myself.webp';
 import coverLunaAndTheMissingEcho from '@/assets/covers/luna-and-the-missing-echo.webp';
-import coverLunaIsNotScaredOfThunder from '@/assets/covers/luna-is-not-scared-of-thunder.webp';
 import coverLunasStarRescueSquad from '@/assets/covers/lunas-star-rescue-squad.webp';
 import coverLunchboxDetectives from '@/assets/covers/lunchbox-detectives.webp';
 import coverLupinCrankworthCannotSleepInABorrowedNightgown from '@/assets/covers/lupin-crankworth-cannot-sleep-in-a-borrowed-nightgown.webp';
@@ -1199,7 +1198,6 @@ export const coverArt: Readonly<Record<string, number>> = {
   'lulus-secret-blinks': coverLulusSecretBlinks,
   'lumi-can-do-it-all-by-myself': coverLumiCanDoItAllByMyself,
   'luna-and-the-missing-echo': coverLunaAndTheMissingEcho,
-  'luna-is-not-scared-of-thunder': coverLunaIsNotScaredOfThunder,
   'lunas-star-rescue-squad': coverLunasStarRescueSquad,
   'lunchbox-detectives': coverLunchboxDetectives,
   'lupin-crankworth-cannot-sleep-in-a-borrowed-nightgown':
