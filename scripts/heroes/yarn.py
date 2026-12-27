@@ -209,15 +209,15 @@ def sheet(me, side, z):
         def curly(s, ring, fillpoly, r0, r1, top, bot, front=()):
             """A cloud of little loops."""
             s.bare = False
-            ring = me.warp(ring)
-            p = hair.path(fillpoly)
+            ring = me.warp(me.aside(ring))
+            p = hair.path(me.aside(fillpoly))
             d = np.r_[0, np.cumsum(np.linalg.norm(np.diff(ring, axis=0), axis=1))]
             cs, x = [], 0
             while x < d[-1]:
                 r = s.r.uniform(r0, r1) * me.k
                 cs.append((*[np.interp(x, d, ring[:, i]) for i in (0, 1)], r))
                 x += r * 1.35
-            for x, y, r in [*cs, *[(*me.one(q[:2]), q[2] * me.k) for q in front]]:
+            for x, y, r in [*cs, *[(*me.one(me.aside([q[:2]])[0]), q[2] * me.k) for q in front]]:
                 c = skia.Path()
                 c.addCircle(float(x), float(y), float(r) * 0.9)
                 p = skia.Op(p, c, skia.PathOp.kUnion_PathOp)

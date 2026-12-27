@@ -67,6 +67,25 @@ def felt(sh, deep, k, seed):
     return (a / a.std() * 0.7 + b / b.std() * 0.7) * deep
 
 
+def weave(f, seen, S, k, at):
+    """The fibers of the face's own felt, to lay on new skin: each spot borrows from below it."""
+    n = 6 * k
+    w = soft(seen, n)[..., None]
+    fine = (f - np.dstack([soft(f[..., i] * seen, n) for i in range(3)]) / np.maximum(w, 1e-3)) * (
+        soft(ni.binary_erosion(seen, iterations=2), 1)[..., None]
+    )
+    out, have = np.zeros_like(fine), np.zeros(seen.shape, np.float32)
+    good = np.float32(ni.binary_erosion(seen, iterations=2))
+    for u, v in [(0, 60), (30, 80), (-30, 80), (0, 110), (50, 110), (-50, 110), (0, 150)]:
+        x, y = put([u, v], (at[0], at[1], 0, 0)).round().astype(int)
+        M = np.float32([[1, 0, -x], [0, 1, -y]])
+        size = seen.shape[::-1]
+        g = soft(cv2.warpAffine(good, M, size) * (1 - have), 1.5) * (1 - have)
+        out += cv2.warpAffine(fine, M, size) * g[..., None]
+        have = np.minimum(1, have + g)
+    return out * S[..., None]
+
+
 def small(a, m, f=0.4):
     """The room filled in from half afar, where LaMa sees all of it at once."""
     from lama import lama
@@ -121,6 +140,10 @@ def bald(B, p):
     if not os.path.exists(c):
         cv2.imwrite(c, small(a, room))
     bg = cv2.imread(c).astype(np.float32)
+    if hasattr(B, "scene"):
+        # a background simple enough to make again from what is around it
+        old, bg = bg, B.scene(p, a, bg, room)
+        clear |= ni.binary_dilation((np.abs(bg - old).max(-1) > 2) & ~room, iterations=2)
     cv2.imwrite(f"{B.O}room{p}.png", bg.astype(np.uint8))
     ear = getattr(B, "EARAT", {}).get(p, at)
     ears = P([tuple(v) for v in put(B.EARS[0], ear)]) | C(B.EARS[1])
@@ -138,6 +161,9 @@ def bald(B, p):
         keep &= ~P(q)
     patch = P(getattr(B, "SKIN", {}).get(p, []))
     keep &= ~patch
+    # the ear on the far side stays, but hair may cover it
+    behind = P(getattr(B, "FAREAR", {}).get(p, []))
+    keep |= behind
     out = a.astype(np.float32)
     over = lambda m, x, b=0.7: out * (1 - soft(m, b)[..., None]) + x * soft(m, b)[..., None]
     keep &= cv2.absdiff(a, bg.astype(np.uint8)).max(-1) > 18
@@ -172,6 +198,8 @@ def bald(B, p):
     skin = skin * (1 - e * np.array(getattr(B, "EDGE", (0.10, 0.075, 0.03))))
     if hasattr(B, "GRAIN"):
         skin = skin + felt(sh, B.GRAIN, k, p)[..., None]
+    if getattr(B, "WEAVE", False):
+        skin = skin + weave(f, seen, S, k, at)
     # brows too pale to stand out: all that is in their outlines stays
     pale = brows & getattr(B, "BROWS", False)
     lashes = ~H & ~tan & ~grow(3) | brows
@@ -235,7 +263,7 @@ def bald(B, p):
         sf.getCanvas().drawPath(sk, pen)
     al = ink[..., 3:].astype(np.float32) / 255
     out = out * (1 - al) + ink[..., :3] * al
-    return out.clip(0, 255).astype(np.uint8), S, keep, base
+    return out.clip(0, 255).astype(np.uint8), S, keep & ~behind, base
 
 
 def skinmask(B, p, b):
@@ -248,6 +276,15 @@ def skinmask(B, p, b):
     never = P(B.NOTSKIN.get(p, []))
     m = B.tan(h, s, v) & where & ~(never & (B.tongue(h, s, v) if hasattr(B, "tongue") else True))
     m = ni.binary_opening(m)
+    if hasattr(B, "rind"):
+        # skin so deep in shade that its color says little, around the face, neck and hands
+        edge = P(face(B, p)) | P(
+            B.NECK[p] + B.HANDS.get(p, []) + getattr(B, "FAREAR", {}).get(p, [])
+        )
+        edge = ni.binary_dilation(edge, iterations=4)
+        eyes = B.EYES.mean(0) + (B.EYES - B.EYES.mean(0)) * 0.82
+        edge &= ~poly([tuple(q) for q in put(eyes, B.AT[p])], sh) & ~never
+        m |= edge & B.rind(h, s, v)
     # limbs traced so well that all in them but the clothes is skin
     if hasattr(B, "SOLID"):
         m |= P(B.SOLID.get(p, [])) & ~B.cloth(h, s, v)
@@ -262,6 +299,15 @@ def skinmask(B, p, b):
         n = int(9 * np.hypot(*B.AT[p][:2])) * 2 + 1
         rise = cv2.medianBlur(b.max(-1), n).astype(float) - b.max(-1)
         rise[P(getattr(B, "PLAIN", {}).get(p, []))] = 0
+        if hasattr(B, "LINED"):
+            # only the one real line in each place, not the fibers around it
+            line = np.zeros(sh, bool)
+            for q in B.LINED[p]:
+                lab, _ = ni.label((rise > 14) & P([q]))
+                z = np.bincount(lab.ravel())
+                z[0] = 0
+                line |= lab == z.argmax()
+            rise[~ni.binary_dilation(line)] = 0
         m = m * (1 - np.clip((rise - 8) / 14, 0, 1))
     return np.float32(m)
 
@@ -365,6 +411,10 @@ class Hair:
         q[:, 0] += (
             getattr(self.B, "ASIDE", 0) * (q[:, 0] > 590) * np.clip((q[:, 1] - 440) / 90, 0, 1)
         )
+        # and beside the jaw, no lower than the book wants
+        for side, y in ((q[:, 0] < 420), 590), ((q[:, 0] > 590), 540):
+            low = side & (q[:, 1] > y)
+            q[low, 1] = y + (q[low, 1] - y) * getattr(self.B, "LOW", 1)
         return q
 
     def draw(self, style):
