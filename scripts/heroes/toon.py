@@ -99,12 +99,15 @@ def bald(B, p):
     room = (grow(9) | ni.binary_dilation(S, iterations=6)) | (
         ni.binary_dilation(P(B.BODY[p]) | C(B.HEAD) | friends, iterations=6)
     )
+    clear = P(getattr(B, "CLEAR", {}).get(p, []))
+    room |= clear
     c = f"{B.O}bg{p}-{zlib.crc32(room.tobytes())}.png"
     if not os.path.exists(c):
         cv2.imwrite(c, small(a, room))
     bg = cv2.imread(c).astype(np.float32)
     cv2.imwrite(f"{B.O}room{p}.png", bg.astype(np.uint8))
-    ears = C(B.EARS[0]) | C(B.EARS[1])
+    ear = getattr(B, "EARAT", {}).get(p, at)
+    ears = P([tuple(v) for v in put(B.EARS[0], ear)]) | C(B.EARS[1])
     ears = ears & (B.tan(h, s, v) | line) if not hasattr(B, "EARLINES") else ears
     keep = ears | P(B.HANDS.get(p, []))
     for q, _ in B.TOUCH.get(p, []):
@@ -115,6 +118,7 @@ def bald(B, p):
     if hasattr(B, "sky"):
         keep = ni.binary_opening(keep & ~B.sky(p, h, s, v))
     inside = ni.binary_dilation(C(B.HEAD) | P(B.BODY[p]) | friends, iterations=3)
+    out = over(clear & ~keep, bg, 2)
     out = over((grow(4) | grow(9) & ~inside) & ~line & ~keep, bg)
     # skin: what shows of the face, spread upward
     f = a.astype(np.float64)
@@ -157,7 +161,7 @@ def bald(B, p):
     sf = skia.Surface(ink, colorType=skia.kBGRA_8888_ColorType)
     for q in B.EARTOPS + B.JAW.get(p, []):
         sk = skia.Path()
-        q = spline([tuple(v) for v in put(np.array(q, float), at)])
+        q = spline([tuple(v) for v in put(np.array(q, float), ear)])
         sk.addPoly([skia.Point(float(x), float(y)) for x, y in q], False)
         sf.getCanvas().drawPath(sk, pen)
     al = ink[..., 3:].astype(np.float32) / 255
@@ -173,7 +177,8 @@ def skinmask(B, p, b):
     h, s, v = hsv(b)
     where = P([tuple(q) for q in put(B.HEAD, B.AT[p])]) | P(B.REACH.get(p, []))
     where |= cv2.imread(f"{B.O}S{p}.png", 0) > 90
-    m = B.tan(h, s, v) & where & ~P(B.NOTSKIN.get(p, []))
+    never = P(B.NOTSKIN.get(p, []))
+    m = B.tan(h, s, v) & where & ~(never & (B.tongue(h, s, v) if hasattr(B, "tongue") else True))
     m = ni.binary_opening(m)
     lab, _ = ni.label(m)
     z = np.bincount(lab.ravel())
