@@ -98,7 +98,7 @@ const blinks = {
 const headFrame = { hairBehind: 0, shadeBehind: 1, skin: 2, hair: 3, shade: 4, count: 5 } as const;
 /** Behind the kid twice, to fade between; a glow on the hair behind and in front; over it twice. */
 const magicFrame = { behind: [0, 1], hairBehind: 2, hair: 3, over: [4, 5], count: 6 } as const;
-/** The jaw drawn for one face shape, over the head's skin and under the hair. */
+/** The jaw, over the head's skin and under the hair. */
 const jawFrame = { skin: 0, ink: 1, count: 2 } as const;
 const faceFrame = { blush: 0, iris: 1, features: 2, lids: 3, lashes: 4, count: 5 } as const;
 const legFrame = { skin: 0, shade: 1, count: 2 } as const;
@@ -326,7 +326,7 @@ function Head({
   const box = kidLayers[look.kid].face;
   const paint = { source: kidSheets[look.kid].face, count: faceFrame.count };
   const jaw = {
-    source: kidSheets[look.kid].jaws[look.faceShape]!,
+    source: kidSheets[look.kid].jaw,
     box: jawBox[look.kid],
     count: jawFrame.count,
   };

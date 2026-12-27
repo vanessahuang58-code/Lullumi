@@ -241,18 +241,8 @@ import boyNeonLongLocs from '@/assets/avatar/kids/boy/neon-long-locs.webp';
 import boyNeonLongLocsHat from '@/assets/avatar/kids/boy/neon-long-locs-hat.webp';
 import boyNeonBuzzCut from '@/assets/avatar/kids/boy/neon-buzz-cut.webp';
 import boyNeonBuzzCutHat from '@/assets/avatar/kids/boy/neon-buzz-cut-hat.webp';
-import girlJawRound from '@/assets/avatar/kids/girl/jaw-round.webp';
-import girlJawSquare from '@/assets/avatar/kids/girl/jaw-square.webp';
-import girlJawOblong from '@/assets/avatar/kids/girl/jaw-oblong.webp';
-import girlJawOval from '@/assets/avatar/kids/girl/jaw-oval.webp';
-import girlJawDiamond from '@/assets/avatar/kids/girl/jaw-diamond.webp';
-import girlJawHeart from '@/assets/avatar/kids/girl/jaw-heart.webp';
-import boyJawRound from '@/assets/avatar/kids/boy/jaw-round.webp';
-import boyJawSquare from '@/assets/avatar/kids/boy/jaw-square.webp';
-import boyJawOblong from '@/assets/avatar/kids/boy/jaw-oblong.webp';
-import boyJawOval from '@/assets/avatar/kids/boy/jaw-oval.webp';
-import boyJawDiamond from '@/assets/avatar/kids/boy/jaw-diamond.webp';
-import boyJawHeart from '@/assets/avatar/kids/boy/jaw-heart.webp';
+import girlJaw from '@/assets/avatar/kids/girl/jaw.webp';
+import boyJaw from '@/assets/avatar/kids/boy/jaw.webp';
 import girlFireLongWaves from '@/assets/avatar/kids/girl/fire-long-waves.webp';
 import girlFireBald from '@/assets/avatar/kids/girl/fire-bald.webp';
 import girlFireHighPonytail from '@/assets/avatar/kids/girl/fire-high-ponytail.webp';
@@ -453,8 +443,7 @@ interface GarmentSheets {
 }
 export interface KidSheets {
   readonly face: number;
-  /** The jaw of each face shape, in the order of `faceShapes`. */
-  readonly jaws: readonly number[];
+  readonly jaw: number;
   /** Bare legs, under skirts and shorts. */
   readonly legs: number;
   readonly shoes: readonly GarmentSheets[];
@@ -522,7 +511,7 @@ export const kidSheets: Readonly<Record<Kid, KidSheets>> = {
       { sheet: girlBottomKaratePants, pattern: girlBottomKaratePantsPattern },
       { sheet: girlBottomPirateSkirt, pattern: girlBottomPirateSkirtPattern },
     ],
-    jaws: [girlJawRound, girlJawSquare, girlJawOblong, girlJawOval, girlJawDiamond, girlJawHeart],
+    jaw: girlJaw,
     fire: [
       girlFireLongWaves,
       girlFireBald,
@@ -723,7 +712,7 @@ export const kidSheets: Readonly<Record<Kid, KidSheets>> = {
       { sheet: boyBottomPiratePants, pattern: boyBottomPiratePantsPattern },
       { sheet: boyBottomBasketballShorts, pattern: boyBottomBasketballShortsPattern },
     ],
-    jaws: [boyJawRound, boyJawSquare, boyJawOblong, boyJawOval, boyJawDiamond, boyJawHeart],
+    jaw: boyJaw,
     fire: [
       boyFireMessy,
       boyFireBald,
