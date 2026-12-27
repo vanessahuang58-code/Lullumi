@@ -1,77 +1,118 @@
 import { Heading, Inline, Stack, useReducedMotion } from '@reactive/silk-native';
-import { Children, useEffect, useRef, useState, type ReactNode } from 'react';
-import { ScrollView, StyleSheet, View, type ScrollViewInstance } from 'react-native';
+import type { Href } from 'expo-router';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
+import {
+  ScrollView,
+  StyleSheet,
+  View,
+  type ScrollViewInstance,
+  type ViewStyle,
+} from 'react-native';
 
 import { ArrowButton } from '@/ui/ArrowButton';
-import { useWide } from '@/ui/wide';
 
-/** On a laptop, the space between two books and the least width a book gets. */
-const gap = 24;
-const leastBook = 240;
+import type { Story } from './catalog';
+import { StoryCard } from './StoryCard';
+
+/** A book in a row, and where it opens when that isn't the library's own reader. */
+export interface ShelfBook {
+  readonly story: Story;
+  readonly href?: Href;
+}
 
 /**
- * A named row of books that scrolls sideways. On a laptop the books are bigger,
- * a whole number of them fills the row, and arrows bring the next ones.
+ * How a row fits its room: the widest layout whose `from` the room reaches, with
+ * the least width a book gets in it and the space between two. Two books on a phone.
+ */
+const layouts = [
+  { from: 1100, least: 235, gap: 24 },
+  { from: 700, least: 200, gap: 20 },
+  { from: 480, least: 165, gap: 20 },
+  { from: 0, least: 120, gap: 16 },
+] as const;
+
+/** A book from this width has room for bigger words. */
+const bigFrom = 215;
+
+/**
+ * A named row of books, always one line. A whole number of them fills it at any
+ * size, so none is cut at the edge; a swipe or the arrows bring the next ones.
  */
 export function ShelfRow({
   name,
-  count,
-  children,
+  title,
+  beside,
+  books,
 }: {
   readonly name: string;
-  readonly count: number;
-  readonly children: ReactNode;
+  /** Shown in place of the plain name. */
+  readonly title?: ReactNode;
+  /** A control to go with the arrows. */
+  readonly beside?: ReactNode;
+  readonly books: readonly ShelfBook[];
 }) {
-  const wide = useWide();
   const still = useReducedMotion();
   const scroller = useRef<ScrollViewInstance>(null);
+  // Measured once the page runs; until then the pre-rendered page uses a width that suits a phone.
   const [room, setRoom] = useState(0);
   const [offset, setOffset] = useState(0);
 
-  const big = wide && room > 0;
-  const fit = Math.floor((room + gap) / (leastBook + gap));
-  const bookWidth = (room + gap) / fit - gap;
-  const last = Math.ceil(count * (bookWidth + gap) - gap - room);
-  // Other books on the shelf, such as only the bedtime ones, start from the first.
-  useEffect(() => scroller.current?.scrollTo({ x: 0, animated: false }), [count]);
+  const { least, gap } = layouts.find(({ from }) => room >= from) ?? layouts[3];
+  const fit = Math.max(1, Math.floor((room + gap) / (least + gap)));
+  const bookWidth = room > 0 ? (room + gap) / fit - gap : 150;
+  const last = books.length * (bookWidth + gap) - gap - room;
   const turn = (by: 1 | -1) =>
     scroller.current?.scrollTo({ x: offset + by * (room + gap), animated: !still });
+  // Other books on the shelf, such as only the bedtime ones, start from the first.
+  const first = books[0]?.story.id;
+  useEffect(() => scroller.current?.scrollTo({ x: 0, animated: false }), [first]);
 
   return (
     <Stack gap="3">
-      <Inline justify="between" align="center" wrap="nowrap">
-        <Heading level="2" size={big ? 'md' : 'sm'} style={styles.name}>
-          {name}
-        </Heading>
-        {big && count > fit ? (
-          <Inline gap="4" wrap="nowrap">
-            <ArrowButton
-              to="previous"
-              label={`Books before these in ${name}`}
-              disabled={offset < 2}
-              onPress={() => turn(-1)}
-            />
-            <ArrowButton
-              to="next"
-              label={`More books in ${name}`}
-              disabled={offset > last - 2}
-              onPress={() => turn(1)}
-            />
-          </Inline>
-        ) : null}
+      <Inline justify="between" align="center" wrap="wrap" gap="2">
+        {title ?? (
+          <Heading level="2" size={bookWidth >= bigFrom ? 'md' : 'sm'} style={styles.name}>
+            {name}
+          </Heading>
+        )}
+        <Inline gap="4" align="center" wrap="nowrap" style={styles.controls}>
+          {beside}
+          {room > 0 && books.length > fit ? (
+            <>
+              <ArrowButton
+                to="previous"
+                label={`Books before these in ${name}`}
+                disabled={offset < 2}
+                onPress={() => turn(-1)}
+              />
+              <ArrowButton
+                to="next"
+                label={`More books in ${name}`}
+                disabled={offset > last - 2}
+                onPress={() => turn(1)}
+              />
+            </>
+          ) : null}
+        </Inline>
       </Inline>
       <ScrollView
         ref={scroller}
         horizontal
         showsHorizontalScrollIndicator={false}
-        contentContainerStyle={[styles.row, big && styles.bigRow]}
-        accessibilityLabel={`${name}, ${storyCount(count)}`}
+        // For the phone apps; the browser has `snap`.
+        snapToInterval={bookWidth + gap}
+        decelerationRate="fast"
+        style={snap.row}
+        contentContainerStyle={[styles.row, { gap }]}
+        accessibilityLabel={`${name}, ${storyCount(books.length)}`}
         onLayout={(event) => setRoom(event.nativeEvent.layout.width)}
         onScroll={(event) => setOffset(event.nativeEvent.contentOffset.x)}
         scrollEventThrottle={100}
       >
-        {Children.map(children, (book) => (
-          <View style={[styles.book, big && { width: bookWidth }]}>{book}</View>
+        {books.map(({ story, href }) => (
+          <View key={story.id} style={[snap.book, { width: bookWidth }]}>
+            <StoryCard story={story} href={href} big={bookWidth >= bigFrom} />
+          </View>
         ))}
       </ScrollView>
     </Stack>
@@ -83,9 +124,14 @@ export function storyCount(count: number): string {
   return count === 1 ? '1 story' : `${count} stories`;
 }
 
+/** A swipe ends with a book at the row's start, so whole ones are in view. */
+const snap = StyleSheet.create({
+  row: { scrollSnapType: 'x mandatory' } as ViewStyle,
+  book: { scrollSnapAlign: 'start' } as ViewStyle,
+});
+
 const styles = StyleSheet.create({
   name: { flexShrink: 1 },
-  row: { gap: 16, paddingBottom: 4 },
-  bigRow: { gap },
-  book: { width: 150 },
+  controls: { marginLeft: 'auto' },
+  row: { paddingBottom: 4 },
 });

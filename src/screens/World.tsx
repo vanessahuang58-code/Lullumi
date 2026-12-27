@@ -6,8 +6,8 @@ import { StyleSheet } from 'react-native';
 import day from '@/assets/brand/sky/day.webp';
 import night from '@/assets/brand/sky/night.webp';
 import { exampleBooks, world } from '@/info/content';
-import { Bookshelf } from '@/stories/Bookshelf';
 import { moodList, stories } from '@/stories/catalog';
+import { ShelfRow } from '@/stories/ShelfRow';
 import { GlowHeading } from '@/ui/GlowHeading';
 import { InfoPage } from '@/ui/InfoPage';
 
@@ -33,7 +33,10 @@ export function World() {
           <Text role="body" tone="secondary">
             {world[mood].text}
           </Text>
-          <Bookshelf stories={examples.filter((story) => story.mood === mood)} />
+          <ShelfRow
+            name="Stories to open"
+            books={examples.filter((story) => story.mood === mood).map((story) => ({ story }))}
+          />
         </Stack>
       ))}
       <Inline justify="center">

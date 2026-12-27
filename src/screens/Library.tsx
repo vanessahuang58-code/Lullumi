@@ -15,7 +15,6 @@ import {
 } from '@/stories/catalog';
 import { MadeShelf } from '@/stories/MadeShelf';
 import { ShelfRow, storyCount } from '@/stories/ShelfRow';
-import { StoryCard } from '@/stories/StoryCard';
 import { ChoiceChips } from '@/ui/ChoiceChips';
 import { Glass } from '@/ui/Glass';
 import { SkyPage } from '@/ui/Page';
@@ -89,11 +88,11 @@ export function Library() {
             const row = shown.filter((story) => shelfOf(story) === name);
             if (row.length === 0) return null;
             return (
-              <ShelfRow key={name} name={shelfNames[name]} count={row.length}>
-                {row.map((story) => (
-                  <StoryCard key={story.id} story={story} />
-                ))}
-              </ShelfRow>
+              <ShelfRow
+                key={name}
+                name={shelfNames[name]}
+                books={row.map((story) => ({ story }))}
+              />
             );
           })}
         </Stack>
