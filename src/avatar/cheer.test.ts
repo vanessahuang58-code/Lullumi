@@ -1,6 +1,5 @@
 import { describe, expect, it } from '@jest/globals';
 
-import cheerJson from './cheer.json';
 import { topCheering } from './cheer';
 import { kidLayers, kids, paintedOutfit } from './options';
 
