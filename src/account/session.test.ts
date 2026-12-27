@@ -8,6 +8,8 @@ import {
   isSignedIn,
   logIn,
   logOut,
+  rememberedEmail,
+  remembersLogin,
   signUp,
 } from './session';
 
@@ -18,19 +20,30 @@ const mockAuth = {
   signOut: jest.fn<(input: unknown) => Promise<unknown>>(),
 };
 const mockRpc = jest.fn<(name: string) => Promise<unknown>>();
+interface LoginStorage {
+  getItem(key: string): string | null;
+  setItem(key: string, value: string): void;
+  removeItem(key: string): void;
+}
+const mockMade: { storage?: LoginStorage } = {};
 
 jest.mock('./config', () => ({
   supabaseUrl: 'https://example.supabase.co',
   supabasePublishableKey: 'sb_publishable_test',
 }));
 jest.mock('@supabase/supabase-js', () => ({
-  createClient: () => ({ auth: mockAuth, rpc: mockRpc }),
+  createClient: (_url: string, _key: string, options: { auth: { storage: LoginStorage } }) => {
+    mockMade.storage = options.auth.storage;
+    return { auth: mockAuth, rpc: mockRpc };
+  },
 }));
 
 const user = { email: 'parent@example.com' };
 
 beforeEach(() => {
   jest.clearAllMocks();
+  localStorage.clear();
+  sessionStorage.clear();
 });
 
 describe('who is signed in', () => {
@@ -164,5 +177,74 @@ describe('deleteAccount', () => {
     mockRpc.mockResolvedValue({ error: { message: 'Network error' } });
     await expect(deleteAccount()).rejects.toBeInstanceOf(AccountProblem);
     expect(mockAuth.signOut).not.toHaveBeenCalled();
+  });
+});
+
+describe('remember me', () => {
+  const ok = { data: { user, session: {} }, error: null };
+  const loginKey = 'sb-login';
+  const storage = () => {
+    if (!mockMade.storage) throw new Error('the account service was never made');
+    return mockMade.storage;
+  };
+  const savedFor = (store: Storage) =>
+    Object.keys(store).filter((key) => key.endsWith(loginKey)).length;
+
+  it('is on until a parent turns it off, and fills in the email next time', async () => {
+    expect(remembersLogin()).toBe(true);
+    expect(rememberedEmail()).toBe('');
+    mockAuth.signInWithPassword.mockResolvedValue(ok);
+    await logIn({ email: ' parent@example.com ', password: 'moonbeam' });
+    expect(remembersLogin()).toBe(true);
+    expect(rememberedEmail()).toBe('parent@example.com');
+  });
+
+  it('keeps a remembered login after the tab closes', async () => {
+    mockAuth.signInWithPassword.mockResolvedValue(ok);
+    await logIn({ email: 'parent@example.com', password: 'moonbeam', rememberMe: true });
+    storage().setItem(loginKey, 'token');
+    expect(savedFor(localStorage)).toBe(1);
+    expect(savedFor(sessionStorage)).toBe(0);
+    expect(storage().getItem(loginKey)).toBe('token');
+  });
+
+  it('keeps any other login only until the tab closes, and forgets the email', async () => {
+    mockAuth.signInWithPassword.mockResolvedValue(ok);
+    await logIn({ email: 'parent@example.com', password: 'moonbeam' });
+    storage().setItem(loginKey, 'old token');
+    await logIn({ email: 'parent@example.com', password: 'moonbeam', rememberMe: false });
+    storage().setItem(loginKey, 'token');
+    expect(savedFor(localStorage)).toBe(0);
+    expect(savedFor(sessionStorage)).toBe(1);
+    expect(storage().getItem(loginKey)).toBe('token');
+    expect(remembersLogin()).toBe(false);
+    expect(rememberedEmail()).toBe('');
+  });
+
+  it('applies to sign-up too', async () => {
+    mockAuth.signUp.mockResolvedValue(ok);
+    await signUp({ email: 'parent@example.com', password: 'moonbeam', rememberMe: false });
+    expect(remembersLogin()).toBe(false);
+    await signUp({ email: 'parent@example.com', password: 'moonbeam' });
+    expect(rememberedEmail()).toBe('parent@example.com');
+  });
+
+  it('removes a login from both places', async () => {
+    mockAuth.signInWithPassword.mockResolvedValue(ok);
+    await logIn({ email: 'parent@example.com', password: 'moonbeam' });
+    storage().setItem(loginKey, 'token');
+    storage().removeItem(loginKey);
+    expect(storage().getItem(loginKey)).toBeNull();
+  });
+
+  it('forgets the email when the account is deleted, but not on log out', async () => {
+    mockAuth.signInWithPassword.mockResolvedValue(ok);
+    await logIn({ email: 'parent@example.com', password: 'moonbeam' });
+    mockAuth.signOut.mockResolvedValue({ error: null });
+    await logOut();
+    expect(rememberedEmail()).toBe('parent@example.com');
+    mockRpc.mockResolvedValue({ error: null });
+    await deleteAccount();
+    expect(rememberedEmail()).toBe('');
   });
 });

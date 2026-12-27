@@ -2,7 +2,7 @@ import { Endpoint, Entity } from '@data-client/endpoint';
 import { createClient, type SupabaseClient, type User } from '@supabase/supabase-js';
 
 import { promiseVersion } from '@/family/promise';
-import { forget, loadSaved, save } from '@/storage/device';
+import { forget, forNow, loadSaved, save } from '@/storage/device';
 
 import { supabasePublishableKey, supabaseUrl } from './config';
 
@@ -27,17 +27,57 @@ function fromUser(user: User | null | undefined) {
   return user ? { id: 'me', signedIn: true, email: user.email ?? '' } : signedOut;
 }
 
+const rememberName = 'account.remember';
+const emailName = 'account.email';
+
+/**
+ * Whether this device keeps the parent logged in. On by default; a parent on
+ * a shared computer turns it off, and the login then ends when the browser
+ * tab closes.
+ */
+export function remembersLogin(): boolean {
+  return loadSaved<boolean>(rememberName) ?? true;
+}
+
+/** The email last used to log in on this device, when the parent asked us to remember it. */
+export function rememberedEmail(): string {
+  return remembersLogin() ? (loadSaved<string>(emailName) ?? '') : '';
+}
+
+/**
+ * Sets whether this device remembers the parent before a login is written,
+ * so the login lands in the right place. Only the email is remembered: the
+ * password is left to the browser's or phone's own password saver.
+ */
+function remember(on: boolean, email: string): void {
+  save(rememberName, on);
+  if (on) save(emailName, email.trim());
+  else forget(emailName);
+}
+
 let client: SupabaseClient | undefined;
 
 /** The account service, made the first time it is needed (never while pre-rendering). */
 function accounts(): SupabaseClient {
   client ??= createClient(supabaseUrl, supabasePublishableKey, {
     auth: {
-      // The login stays on this device with the rest of Lullumi's saves.
+      // A remembered login stays on this device with the rest of Lullumi's
+      // saves; any other lasts until the browser tab closes.
       storage: {
-        getItem: (key) => loadSaved<string>(key) ?? null,
-        setItem: (key, value) => save(key, value),
-        removeItem: (key) => forget(key),
+        getItem: (key) => forNow.load(key) ?? loadSaved<string>(key) ?? null,
+        setItem: (key, value) => {
+          if (remembersLogin()) {
+            save(key, value);
+            forNow.forget(key);
+          } else {
+            forNow.save(key, value);
+            forget(key);
+          }
+        },
+        removeItem: (key) => {
+          forNow.forget(key);
+          forget(key);
+        },
       },
       persistSession: true,
       autoRefreshToken: true,
@@ -101,6 +141,8 @@ export interface SignUpValues {
   readonly password: string;
   /** When the parent gave their OK to the privacy promise (ISO time); now if left out. */
   readonly consentedAt?: string;
+  /** Keep the parent logged in on this device and fill in their email next time (default on). */
+  readonly rememberMe?: boolean;
 }
 
 const alreadyHasAccount = 'That email already has an account. Try logging in instead.';
@@ -111,7 +153,13 @@ const alreadyHasAccount = 'That email already has an account. Try logging in ins
  * keeps that consent record (time and version), as kids'-privacy law asks.
  */
 export const signUp = new Endpoint(
-  async ({ email, password, consentedAt = new Date().toISOString() }: SignUpValues) => {
+  async ({
+    email,
+    password,
+    consentedAt = new Date().toISOString(),
+    rememberMe = true,
+  }: SignUpValues) => {
+    remember(rememberMe, email);
     const { data, error } = await accounts().auth.signUp({
       email: email.trim(),
       password,
@@ -134,10 +182,13 @@ export const signUp = new Endpoint(
 export interface LogInValues {
   readonly email: string;
   readonly password: string;
+  /** Keep the parent logged in on this device and fill in their email next time (default on). */
+  readonly rememberMe?: boolean;
 }
 
 export const logIn = new Endpoint(
-  async ({ email, password }: LogInValues) => {
+  async ({ email, password, rememberMe = true }: LogInValues) => {
+    remember(rememberMe, email);
     const { data, error } = await accounts().auth.signInWithPassword({
       email: email.trim(),
       password,
@@ -170,6 +221,7 @@ export const deleteAccount = new Endpoint(
     if (!accountsReady) throw new AccountProblem('Accounts aren’t open yet.');
     const { error } = await accounts().rpc('delete_my_account');
     if (error) throw explain(error);
+    forget(emailName);
     const { error: signOutError } = await accounts().auth.signOut({ scope: 'local' });
     if (signOutError && (await isSignedIn()))
       throw new AccountProblem('Your account is deleted. Please reload the page to finish.');
