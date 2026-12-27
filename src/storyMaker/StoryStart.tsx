@@ -5,13 +5,14 @@ import {
   Heading,
   Inline,
   Input,
+  SilkProvider,
   Spinner,
   Stack,
   Text,
   useTheme,
 } from '@reactive/silk-native';
 import { Link } from 'expo-router';
-import { useId } from 'react';
+import { useId, type ReactNode } from 'react';
 import { StyleSheet, Text as Words, View } from 'react-native';
 
 import { AccountPerks } from '@/account/AccountPerks';
@@ -19,8 +20,10 @@ import { accounts } from '@/account/accounts';
 import { SignUpButton } from '@/account/SignUpButton';
 import { tellAGrownUp, TuckedAway } from '@/safety/KindNotes';
 import { brand, lavender, schemeSurfaces } from '@/theme/palette';
+import { themes } from '@/theme/themes';
 import { LibraryButton } from '@/ui/LibraryButton';
 import { NoticeCard } from '@/ui/Notice';
+import { SparkButton } from '@/ui/SparkLink';
 import { ReadToMe } from '@/ui/ReadToMe';
 
 import { storyKindInfo, storyKinds } from './types';
@@ -54,18 +57,20 @@ export function IdeaBox({
           {ideaQuestion}
         </Text>
       </Inline>
-      <Input
-        size="lg"
-        value={starter?.idea ?? ''}
-        onChangeText={starter?.changeIdea}
-        disabled={!starter}
-        placeholder="A dragon named Sparkle who loves pancakes…"
-        accessibilityLabelledBy={label}
-        autoComplete="off"
-        maxLength={200}
-        multiline
-        style={byDay && styles.mist}
-      />
+      <ByDay>
+        <Input
+          size="lg"
+          value={starter?.idea ?? ''}
+          onChangeText={starter?.changeIdea}
+          disabled={!starter}
+          placeholder="A dragon named Sparkle who loves pancakes…"
+          accessibilityLabelledBy={label}
+          autoComplete="off"
+          maxLength={200}
+          multiline
+          style={byDay && styles.mist}
+        />
+      </ByDay>
       {starter?.tuckedAway ? <TuckedAway /> : null}
     </Stack>
   );
@@ -74,6 +79,12 @@ export function IdeaBox({
 /** By day the maker is lavender; the night colors are the theme's own. */
 function useByDay(): boolean {
   return useTheme().theme.colorScheme === 'light';
+}
+
+/** Dark words for the lavender boxes, which stay pale on a computer whose own look is dark. */
+function ByDay({ children }: { readonly children: ReactNode }) {
+  const { theme } = useTheme();
+  return <SilkProvider theme={useByDay() ? themes.light : theme}>{children}</SilkProvider>;
 }
 
 /** The kinds of story to pick from; picking the same one again lets it go. */
@@ -96,42 +107,48 @@ export function KindPicker({
           {kindQuestion}
         </Text>
       </Inline>
-      <View style={styles.kinds} accessibilityRole="radiogroup" accessibilityLabel="Kind of story">
-        {storyKinds.map((k) => {
-          const selected = k === kind;
-          return (
-            <Card
-              key={k}
-              interactive="true"
-              padding="3"
-              radius="lg"
-              style={[
-                styles.kind,
-                byDay && styles.mist,
-                selected && styles.selected,
-                byDay && selected && styles.pickedByDay,
-              ]}
-              accessibilityRole="radio"
-              {...a11yState({ checked: selected })}
-              onPress={() => pickKind(selected ? undefined : k)}
-            >
-              <Inline gap="3" align="center" wrap="nowrap">
-                <Text role="body" style={styles.icon}>
-                  {storyKindInfo[k].icon}
-                </Text>
-                <Stack gap="1" style={styles.shrink}>
-                  <Heading level="2" size="sm">
-                    {storyKindInfo[k].label}
-                  </Heading>
-                  <Text role="bodySm" tone="secondary">
-                    {storyKindInfo[k].feel}
+      <ByDay>
+        <View
+          style={styles.kinds}
+          accessibilityRole="radiogroup"
+          accessibilityLabel="Kind of story"
+        >
+          {storyKinds.map((k) => {
+            const selected = k === kind;
+            return (
+              <Card
+                key={k}
+                interactive="true"
+                padding="3"
+                radius="lg"
+                style={[
+                  styles.kind,
+                  byDay && styles.mist,
+                  selected && styles.selected,
+                  byDay && selected && styles.pickedByDay,
+                ]}
+                accessibilityRole="radio"
+                {...a11yState({ checked: selected })}
+                onPress={() => pickKind(selected ? undefined : k)}
+              >
+                <Inline gap="3" align="center" wrap="nowrap">
+                  <Text role="body" style={styles.icon}>
+                    {storyKindInfo[k].icon}
                   </Text>
-                </Stack>
-              </Inline>
-            </Card>
-          );
-        })}
-      </View>
+                  <Stack gap="1" style={styles.shrink}>
+                    <Heading level="2" size="sm">
+                      {storyKindInfo[k].label}
+                    </Heading>
+                    <Text role="bodySm" tone="secondary">
+                      {storyKindInfo[k].feel}
+                    </Text>
+                  </Stack>
+                </Inline>
+              </Card>
+            );
+          })}
+        </View>
+      </ByDay>
     </Stack>
   );
 }
@@ -140,20 +157,18 @@ export function KindPicker({
 export function MakeRow({ starter }: { readonly starter?: StoryStarter }) {
   const making = starter?.making ?? false;
   const byDay = useByDay();
+  const words = making ? '🪄 Mixing…' : '🪄 Make my story';
+  const press = { disabled: !starter || making, onPress: starter?.make };
   return (
     <>
       <Inline gap="3" align="center" wrap="wrap">
-        <Button
-          tone="accent"
-          size="lg"
-          disabled={!starter || making}
-          onPress={starter?.make}
-          style={byDay && styles.make}
-        >
-          <Words style={byDay && styles.makeWords}>
-            {making ? '🪄 Mixing…' : '🪄 Make my story'}
-          </Words>
-        </Button>
+        {byDay ? (
+          <Button tone="accent" size="lg" {...press} style={styles.make}>
+            <Words style={styles.makeWords}>{words}</Words>
+          </Button>
+        ) : (
+          <SparkButton {...press}>{words}</SparkButton>
+        )}
         {making ? <Spinner size="sm" /> : starter ? <StoriesLeft starter={starter} /> : null}
       </Inline>
       {starter?.failed ? (

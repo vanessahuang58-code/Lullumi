@@ -68,6 +68,84 @@ function glasses({ shape, rim, edge, glass, glint, id }) {
       .join('')}`;
 }
 
+/** The dark of a pair of sunglasses: a streak of light across each lens, and a soft shadow on the cheeks. */
+const streaks = (d, id, [x, y, rx, ry], glint) => `
+    <clipPath id="${id}"><path d="${d}"/></clipPath>
+    <g clip-path="url(#${id})" fill="#fff" opacity="${glint}"><path d="M${x - rx * 0.62} ${y + ry * 0.62} L${x + rx * 0.12} ${y - ry * 1.2} L${x + rx * 0.36} ${y - ry * 1.2} L${x - rx * 0.38} ${y + ry * 0.75}Z"/><path d="M${x - rx * 0.22} ${y + ry * 0.72} L${x + rx * 0.48} ${y - ry * 1.2} L${x + rx * 0.56} ${y - ry * 1.2} L${x - rx * 0.14} ${y + ry * 0.75}Z"/></g>`;
+const cheekShadow = (lenses) =>
+  `<g transform="translate(0.012 0.05)" opacity=".26" filter="url(#soft)">${lenses.map((d) => `<path d="${d}" fill="none" stroke="#7A2E22" stroke-width=".07"/>`).join('')}</g>`;
+const line = (d, color, width) =>
+  `<path d="${d}" fill="none" stroke="${color}" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round"/>`;
+/** An arm back to the ear, `wide` where it leaves the frame, thinner where it goes under the hair. */
+const armBack = (x, y, wide, fill, edge) =>
+  `<path d="M${x} ${y} Q${x - 0.13} ${y * 0.5} -1.26 .04 L-1.26 .08 Q${x - 0.09} ${y * 0.5 + wide} ${x} ${y + wide}Z" fill="${fill}" stroke="${edge}" stroke-width=".02" stroke-linejoin="round"/>`;
+
+/** Squared, with a heavy black brow over a thin silver rim. */
+function browline() {
+  const lens = ([x, y, rx, ry]) =>
+    `M${x - rx} ${y - ry * 0.78} C${x - rx * 0.4} ${y - ry * 0.98} ${x + rx * 0.4} ${y - ry * 0.98} ${x + rx} ${y - ry * 0.8} C${x + rx * 1.06} ${y - ry * 0.1} ${x + rx * 1.02} ${y + ry * 0.98} ${x + rx * 0.05} ${y + ry} C${x - rx * 0.86} ${y + ry * 1.01} ${x - rx * 1.02} ${y + ry * 0.25} ${x - rx} ${y - ry * 0.78}Z`;
+  const brow = ([x, y, rx, ry], near) => {
+    const [a, b] = near ? [1.2, 1.1] : [1.12, 1.24];
+    return `M${x - rx * a} ${y - ry * 0.9} C${x - rx * 0.5} ${y - ry * 1.2} ${x + rx * 0.5} ${y - ry * 1.2} ${x + rx * b} ${y - ry * 0.92} C${x + rx * (b + 0.03)} ${y - ry * 0.7} ${x + rx * b} ${y - ry * 0.5} ${x + rx * (b - 0.09)} ${y - ry * (near ? 0.52 : 0.34)} C${x + rx * 0.98} ${y - ry * 0.4} ${x + rx * 0.96} ${y - ry * 0.55} ${x + rx * 0.9} ${y - ry * 0.68} C${x + rx * 0.4} ${y - ry * 0.84} ${x - rx * 0.4} ${y - ry * 0.84} ${x - rx * 0.9} ${y - ry * 0.66} C${x - rx * 0.96} ${y - ry * 0.55} ${x - rx * 0.98} ${y - ry * 0.4} ${x - rx * (a - 0.09)} ${y - ry * (near ? 0.34 : 0.52)} C${x - rx * a} ${y - ry * 0.5} ${x - rx * (a + 0.03)} ${y - ry * 0.7} ${x - rx * a} ${y - ry * 0.9}Z`;
+  };
+  const eyes = [nearEye, farEye];
+  const lenses = eyes.map(lens);
+  const bridge = 'M-.09 -.2 C-.03 -.29 .1 -.29 .165 -.21';
+  return `
+    <linearGradient id="blackTint" x1="0" y1="0" x2=".2" y2="1"><stop offset="0" stop-color="#1D1922"/><stop offset=".65" stop-color="#3A3038"/><stop offset="1" stop-color="#5E4B50"/></linearGradient>
+    ${cheekShadow(lenses)}
+    ${armBack(-1.03, -0.27, 0.09, '#B9BAC4', '#3A3640')}
+    ${line(bridge, '#4A4650', 0.06)}${line(bridge, '#D9DAE2', 0.03)}
+    ${lenses.map((d, i) => `<path d="${d}" fill="url(#blackTint)"/>${streaks(d, `black${i}`, eyes[i], 0.2)}${line(d, '#4A4650', 0.055)}${line(d, '#DDDEE6', 0.028)}`).join('')}
+    ${eyes
+      .map(([x, y, rx, ry], i) => {
+        const side = i ? x + rx * 1.12 : x - rx * 1.08;
+        return `<path d="${brow([x, y, rx, ry], !i)}" fill="#1F1B24" stroke="#0F0C14" stroke-width=".02" stroke-linejoin="round"/>
+    ${line(`M${x - rx * 0.75} ${y - ry * 0.97} C${x - rx * 0.3} ${y - ry * 1.07} ${x + rx * 0.2} ${y - ry * 1.07} ${x + rx * 0.6} ${y - ry * 0.99}`, '#6B6473', 0.022)}
+    <ellipse cx="${side}" cy="${y - ry * 0.72}" rx=".034" ry=".018" fill="#E9EAF0"/>`;
+      })
+      .join('')}`;
+}
+
+/** Teardrop lenses in thin gold, with a second bar over the bridge. */
+function aviators() {
+  const lens = ([x, y, rx, ry], out) => {
+    const at = (u, v) => `${x + rx * u * out} ${y + ry * v}`;
+    return `M${at(-0.92, -0.78)} C${at(-0.3, -1)} ${at(0.6, -0.98)} ${at(0.98, -0.74)} C${at(1.2, -0.2)} ${at(1.02, 1.04)} ${at(0.3, 1.08)} C${at(-0.55, 1.12)} ${at(-1.2, 0.42)} ${at(-0.92, -0.78)}Z`;
+  };
+  const eyes = [nearEye, farEye];
+  const lenses = [lens(nearEye, -1), lens(farEye, 1)];
+  const bars = [
+    'M-.19 -.36 C-.08 -.43 .15 -.43 .26 -.37',
+    'M-.13 -.14 C-.06 -.24 .13 -.25 .215 -.16',
+  ];
+  return `
+    <linearGradient id="blueTint" x1="0" y1="0" x2=".2" y2="1"><stop offset="0" stop-color="#17213F"/><stop offset=".6" stop-color="#28406F"/><stop offset="1" stop-color="#5D7FB0"/></linearGradient>
+    ${cheekShadow(lenses)}
+    ${armBack(-1.0, -0.26, 0.055, '#E9B44E', '#7A4A1C')}
+    ${bars.map((d) => line(d, '#7A4A1C', 0.056) + line(d, '#F3C566', 0.03)).join('')}
+    ${lenses.map((d, i) => `<path d="${d}" fill="url(#blueTint)"/>${streaks(d, `blue${i}`, eyes[i], 0.24)}${line(d, '#7A4A1C', 0.054)}${line(d, '#F3C566', 0.029)}`).join('')}`;
+}
+
+/** One wide mirrored lens under a black sports frame. */
+function wrap() {
+  const lens =
+    'M-1.03 -.34 C-.7 -.47 -.3 -.47 .02 -.36 C.3 -.47 .66 -.49 .93 -.4 C.985 -.2 .97 .14 .86 .29 C.74 .43 .46 .43 .34 .32 C.25 .24 .24 .06 .15 -.03 C.09 -.08 0 -.08 -.06 -.02 C-.15 .08 -.17 .27 -.28 .37 C-.46 .5 -.8 .5 -.93 .32 C-1.03 .16 -1.07 -.12 -1.03 -.34Z';
+  const top =
+    'M-1.1 -.36 C-.74 -.56 -.3 -.56 .02 -.44 C.3 -.56 .68 -.59 .97 -.49 C1.01 -.42 1.01 -.3 .985 -.2 C.95 -.22 .93 -.3 .9 -.35 C.64 -.42 .3 -.4 .03 -.29 C-.3 -.4 -.7 -.39 -.97 -.26 C-.99 -.2 -1 -.12 -1.04 -.06 C-1.1 -.08 -1.13 -.26 -1.1 -.36Z';
+  const nose =
+    'M-.17 .16 C-.14 .06 -.1 -.02 -.05 -.06 C.02 -.11 .11 -.1 .16 -.04 C.21 .02 .24 .1 .26 .17';
+  return `
+    <linearGradient id="wrapTint" x1="0" y1="0" x2=".12" y2="1"><stop offset="0" stop-color="#3A2F6B"/><stop offset=".45" stop-color="#37599F"/><stop offset="1" stop-color="#3FD3D6"/></linearGradient>
+    ${cheekShadow([lens])}
+    ${armBack(-1.03, -0.3, 0.17, '#2A2530', '#120E18')}
+    <path d="${lens}" fill="url(#wrapTint)" stroke="#1E2C55" stroke-width=".026" stroke-linejoin="round"/>
+    ${streaks(lens, 'wrapNear', nearEye, 0.3)}${streaks(lens, 'wrapFar', farEye, 0.3)}
+    ${line(nose, '#1F1B24', 0.062)}
+    <path d="${top}" fill="#2A2530" stroke="#120E18" stroke-width=".02" stroke-linejoin="round"/>
+    ${line('M-.96 -.4 C-.7 -.49 -.34 -.49 -.06 -.41', '#6B6473', 0.022)}${line('M.14 -.43 C.36 -.5 .62 -.52 .84 -.47', '#6B6473', 0.022)}`;
+}
+
 const pieces = {
   shades: `
     <linearGradient id="lensTint" x1="0" y1="0" x2=".5" y2="1"><stop offset="0" stop-color="#2B2552"/><stop offset=".6" stop-color="#5A4796"/><stop offset="1" stop-color="#A884D8"/></linearGradient>
@@ -96,6 +174,17 @@ const pieces = {
       )
       .join('')}
     <path d="M-.145 .14 C-.15 .2 -.12 .26 -.06 .285" fill="none" stroke="#FFF1C0" stroke-width=".016" stroke-linecap="round"/>`,
+  // One small stone in four silver claws, flat on the lobe.
+  stud: `
+    <ellipse cx=".012" cy=".045" rx=".085" ry=".08" fill="#4A2418" opacity=".3" filter="url(#soft)"/>
+    <circle cx="0" cy=".03" r=".082" fill="#C9CEDB" stroke="#4B4A5E" stroke-width=".018"/>
+    <path d="M-.056 .03 L-.03 -.022 L.03 -.022 L.056 .03 L.03 .082 L-.03 .082Z" fill="#EAF6FF"/>
+    <path d="M-.056 .03 L-.03 -.022 L-.012 .03Z M.03 .082 L-.03 .082 L0 .045Z" fill="#A9CBEA"/>
+    <path d="M.056 .03 L.03 -.022 L.012 .03Z" fill="#D3C8F2"/>
+    <path d="M-.028 -.038 L-.018 -.012 L.008 -.002 L-.018 .008 L-.028 .034 L-.038 .008 L-.064 -.002 L-.038 -.012Z" fill="#fff"/>`,
+  blackShades: browline(),
+  aviators: aviators(),
+  wrapShades: wrap(),
 };
 
 /** Draws a column of equal frames into a sheet: `pieces` top to bottom, each seen through `box`. */

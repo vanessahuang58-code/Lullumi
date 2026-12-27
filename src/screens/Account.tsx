@@ -107,7 +107,7 @@ function AccountBody({ mode }: { readonly mode: AccountMode }) {
           replace
           asChild
         >
-          <Button variant="ghost" tone="accent" size="sm">
+          <Button variant="soft" tone="accent" size="lg">
             {other === 'signup' ? 'Create an account' : 'Log in'}
           </Button>
         </Link>

@@ -1,6 +1,6 @@
 import { DataProvider } from '@data-client/react';
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
-import { act, fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import type { ComponentProps } from 'react';
 
 import { accounts } from '@/account/accounts';
@@ -101,7 +101,9 @@ describe('TryStory', () => {
     expect(screen.queryByText('Did you like this?')).toBeNull();
     await wait();
     expect(screen.getByRole('heading', { name: 'Did you like this?' })).toBeTruthy();
-    expect(screen.getByRole('link', { name: 'Sign up free' })).toBeTruthy();
+    expect(
+      within(screen.getByTestId('account-dialog')).getByRole('link', { name: 'Sign up free' }),
+    ).toBeTruthy();
     press('Maybe later');
     expect(screen.queryByText('Did you like this?')).toBeNull();
     await wait();
@@ -116,7 +118,9 @@ describe('TryStory', () => {
     await open();
     readToTheEnd();
     await wait();
-    fireEvent.click(screen.getByRole('link', { name: 'Sign up free' }));
+    fireEvent.click(
+      within(screen.getByTestId('account-dialog')).getByRole('link', { name: 'Sign up free' }),
+    );
     expect(screen.queryByTestId('account-dialog')).toBeNull();
   });
 

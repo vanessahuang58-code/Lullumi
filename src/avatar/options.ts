@@ -177,11 +177,8 @@ export const eyeColors: readonly Named[] = [
 /** Smiles, in the order of their frames in the smile sheet. */
 export const smiles = ['Sweet', 'Happy', 'Big grin', 'Cheeky', 'Surprised', 'Shy'] as const;
 
-/**
- * Face shapes, after the chart Vanessa sent (12-26). The first is the kids as they
- * were painted. Each kid has a jaw sheet for every one, in this order.
- */
-export const faceShapes = ['Round', 'Square', 'Oblong', 'Oval', 'Diamond', 'Heart'] as const;
+/** Face shapes, in the order of each kid's `faces` in ./art. */
+export const faceShapes = ['Round', 'Wide cheeks', 'Slim', 'Angular', 'Soft oval'] as const;
 
 /** How tall the kid stands: its name and its size on the stage. */
 export const heights = [
@@ -436,6 +433,53 @@ const freeAccessories = [
     hat: true,
   },
   { name: 'Top hat', place: 'head', sheet: 'piece', frame: 'topHat', hat: true, tall: true },
+  {
+    name: 'Black beanie',
+    place: 'head',
+    sheet: 'piece',
+    frame: 'blackBeanie',
+    hat: true,
+    tall: true,
+  },
+  { name: 'Dinosaur hat', place: 'head', sheet: 'piece', frame: 'dino', hat: true, tall: true },
+  {
+    name: 'Backwards cap',
+    place: 'head',
+    sheet: 'piece',
+    frame: 'backCap',
+    back: 'backCapBehind',
+    hat: true,
+    tall: true,
+  },
+  {
+    name: 'Explorer hat',
+    place: 'head',
+    sheet: 'piece',
+    frame: 'explorer',
+    back: 'explorerBehind',
+    hat: true,
+    tall: true,
+  },
+  {
+    name: 'Cowboy hat',
+    place: 'head',
+    sheet: 'piece',
+    frame: 'cowboy',
+    back: 'cowboyBehind',
+    hat: true,
+    tall: true,
+  },
+  { name: 'Pirate hat', place: 'head', sheet: 'piece', frame: 'pirate', hat: true, tall: true },
+  {
+    name: 'Red head scarf',
+    place: 'head',
+    sheet: 'piece',
+    frame: 'redScarf',
+    hat: true,
+    tall: true,
+  },
+  { name: 'Sweatband', place: 'head', sheet: 'piece', frame: 'sweatband' },
+  { name: 'Star bandana', place: 'head', sheet: 'piece', frame: 'bandana' },
   { name: 'Rose headband', place: 'head', sheet: 'piece', frame: 'roseband' },
   { name: 'White headband', place: 'head', sheet: 'piece', frame: 'knot' },
   { name: 'Black velvet bow', place: 'head', sheet: 'piece', frame: 'velvet', tall: true },
@@ -447,8 +491,12 @@ const freeAccessories = [
   { name: 'Glasses', place: 'face', sheet: 'worn', frame: 'glasses' },
   { name: 'Heart sunglasses', place: 'face', sheet: 'worn', frame: 'heartShades' },
   { name: 'Round sunglasses', place: 'face', sheet: 'worn', frame: 'shades' },
+  { name: 'Black sunglasses', place: 'face', sheet: 'worn', frame: 'blackShades' },
+  { name: 'Gold aviators', place: 'face', sheet: 'worn', frame: 'aviators' },
+  { name: 'Wrap sunglasses', place: 'face', sheet: 'worn', frame: 'wrapShades' },
   { name: 'Star earrings', place: 'ears', sheet: 'worn', frame: 'starEarring' },
   { name: 'Hoop earrings', place: 'ears', sheet: 'worn', frame: 'hoop' },
+  { name: 'Stud earring', place: 'ears', sheet: 'worn', frame: 'stud', only: 'boy' },
   { name: 'Diamond chain', place: 'neck', sheet: 'piece', frame: 'chain', only: 'boy' },
   { name: 'Gold chain', place: 'neck', sheet: 'piece', frame: 'goldChain' },
   { name: 'Iced-out chain', place: 'neck', sheet: 'piece', frame: 'iced' },
