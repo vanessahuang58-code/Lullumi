@@ -3,6 +3,7 @@ import { StyleSheet } from 'react-native';
 
 import type { Language } from '@/language/language';
 import { say } from '@/reading/speech';
+import { useRecordings } from '@/reading/useStoryteller';
 
 import { buttonGlow } from './buttonGlow';
 
@@ -23,6 +24,7 @@ export function ReadToMe({
   readonly language?: Language;
   readonly label?: string;
 }) {
+  useRecordings();
   return (
     <Button
       tone="accent"

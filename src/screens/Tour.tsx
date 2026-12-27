@@ -13,6 +13,7 @@ import { storybook } from '@/theme/palette';
 import { coversFor, guideAt, guideLine, guides, tourSteps, type Guide } from '@/tour/steps';
 import { Loaded } from '@/ui/Loaded';
 import { Page } from '@/ui/Page';
+import { useStoryteller } from '@/reading/useStoryteller';
 import { ReadToMe } from '@/ui/ReadToMe';
 import { tapSize } from '@/ui/tapSize';
 
@@ -40,6 +41,7 @@ function Walk() {
   const step = tourSteps[stepIndex]!;
   const last = stepIndex === tourSteps.length - 1;
   const night = guide === 'luna';
+  useStoryteller(night ? 'night' : 'day', name);
   const open = () => router.replace('/library');
   const covers = coversFor(step);
   const line = guideLine(step, name, guide);

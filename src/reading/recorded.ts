@@ -1,6 +1,6 @@
 /**
- * Lullumi's recorded storyteller: Heart by day, a softer Heart blend at
- * night, made with the free Kokoro voice by `scripts/narration/record.py`.
+ * Lullumi's recorded storyteller: Heart, day and night, made with the free
+ * Kokoro voice by `scripts/narration/record.py`.
  *
  * Recordings are kept a sentence at a time in `public/narration/`, with the
  * child's name recorded on its own, so any book page, any answer line and
@@ -8,13 +8,13 @@
  * fall back to the device's voice.
  */
 
-/** Which recorded voice reads: day's Heart, or night's softer blend. */
-export type NarrationVoice = 'day' | 'night';
-
-/** What the manifest knows: each sentence as clip ids and name slots, and the recorded names. */
+/** What the manifest knows: how to put each sentence together, and the recorded names. */
 export interface NarrationManifest {
-  /** A sentence with `{name}` for the child, to its pieces: clip ids, `{name}` or `{name}’s`. */
-  readonly sentences: Readonly<Record<string, readonly string[]>>;
+  /**
+   * A sentence with `{name}` for the child, to its pieces in order: clip ids, name slots
+   * (`{name}`, `{name}’s`, or `{name}.` as a sentence's last word), and pauses in seconds.
+   */
+  readonly sentences: Readonly<Record<string, readonly (string | number)[]>>;
   readonly names: readonly string[];
   /** How many names share a file, in the order of `names`. */
   readonly namesPerFile: number;
@@ -22,31 +22,43 @@ export interface NarrationManifest {
 
 /** One recording to play. */
 export interface Clip {
-  /** Its file under `narration/<voice>/`. */
+  /** Its file under `narration/heart/`. */
   readonly file: string;
   /**
    * Which recording in the file, for a name. Many names share each file, so
    * asking for one never tells the site what the child is called.
    */
   readonly key?: string;
-  /** Whether it runs on from the clip before, inside one sentence. */
-  readonly joined: boolean;
+  /** Seconds of silence before it. */
+  readonly pause: number;
 }
 
 const nameSlot = '{name}';
-const possessiveSlot = '{name}’s';
+
+/** Each name slot, to what its recording's key ends with. */
+const slotKeys: Readonly<Record<string, string>> = {
+  [nameSlot]: '',
+  [`${nameSlot}’s`]: '-s',
+  [`${nameSlot}.`]: '-end',
+};
+
+/** Seconds of silence between sentences. */
+const sentencePause = 0.55;
 
 /** Marks where a sentence ends while splitting; no story has this character. */
 const sentenceBreak = '\u0000';
 
 /**
  * Splits words into sentences the way the recordings were made: after
- * . ! ? or …, with an optional closing quote. A poem's line breaks count as spaces.
- * Must match `record.py`.
+ * . ! ? or …, with an optional closing quote. A small letter after it means
+ * the sentence goes on (“Boo!” cries Owl), and so does a title like Mr.
+ * A poem's line breaks count as spaces.
  */
 export function sentences(text: string): string[] {
   return text
-    .replace(/([.!?…][”’"]?)\s+/g, `$1${sentenceBreak}`)
+    .replace(/\b(?:Mrs?|Dr)\.\s+|([.!?…][”’"]?)\s+(?![a-z\s])/g, (found, end?: string) =>
+      end === undefined ? found : `${end}${sentenceBreak}`,
+    )
     .split(sentenceBreak)
     .map((sentence) => sentence.replace(/\s+/g, ' ').trim())
     .filter((sentence) => sentence !== '');
@@ -85,16 +97,20 @@ export function clipsFor(
     const pieces =
       piecesOf(sentence) ?? (name === '' ? undefined : piecesOf(withNameSlot(sentence, name)));
     if (pieces === undefined) return undefined;
-    for (const [at, piece] of pieces.entries()) {
-      const joined = at > 0;
-      if (piece === nameSlot || piece === possessiveSlot) {
+    let pause = clips.length > 0 ? sentencePause : 0;
+    for (const piece of pieces) {
+      if (typeof piece === 'number') {
+        pause = piece;
+        continue;
+      }
+      const slot = slotKeys[piece];
+      if (slot === undefined) clips.push({ file: `${piece}.mp3`, pause });
+      else {
         if (nameAt === -1) return undefined;
-        clips.push({
-          file: `names/${Math.floor(nameAt / manifest.namesPerFile)}.json`,
-          key: `${slug}${piece === possessiveSlot ? '-s' : ''}`,
-          joined,
-        });
-      } else clips.push({ file: `${piece}.mp3`, joined });
+        const file = `names/${Math.floor(nameAt / manifest.namesPerFile)}.json`;
+        clips.push({ file, key: slug + slot, pause });
+      }
+      pause = 0;
     }
   }
   return clips.length > 0 ? clips : undefined;

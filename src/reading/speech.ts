@@ -11,7 +11,7 @@ import {
 } from './recordedVoice';
 import { tokens } from './words';
 
-export { getRecordings, narrateAs, prepareNarration } from './recordedVoice';
+export { narrateAs } from './recordedVoice';
 
 /**
  * Says words out loud: with Lullumi's recorded storyteller when the words
