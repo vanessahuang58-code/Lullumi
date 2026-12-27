@@ -16,6 +16,7 @@ export const closeUp = {
   shoeTile: { girl: [116, 396, 214], boy: [52, 486, 310] },
   freckles: { girl: [176, 98, 108], boy: [122, 150, 132] },
   eyes: { girl: [150, 88, 146], boy: [116, 140, 146] },
+  face: { girl: [92, 46, 214], boy: [58, 92, 224] },
   /** On the whole character: by the face, in the hand, and head to toe. */
   head: { girl: [-14, -110, 372], boy: [-22, -96, 372] },
   /** The same without the room for a tall hat. */

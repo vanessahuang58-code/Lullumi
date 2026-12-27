@@ -108,6 +108,13 @@
         "box": [114.0, 162.0, 186.0, 206.0]
       },
       {
+        "name": "Leather jacket",
+        "color": "#34303B",
+        "bottom": "Skinny jeans",
+        "shoes": "Lace-up boots",
+        "box": [108.0, 160.0, 184.0, 208.0]
+      },
+      {
         "name": "Star dress",
         "color": "#4B4F8F",
         "bottom": null,
@@ -304,7 +311,7 @@
       {
         "name": "Wide jeans",
         "color": "#5E7FB0",
-        "box": [130.0, 256.0, 154.0, 250.0]
+        "box": [130.0, 254.0, 154.0, 252.0]
       },
       {
         "name": "Joggers",
@@ -326,6 +333,11 @@
         "color": "#4A4458",
         "slim": true,
         "box": [144.0, 250.0, 128.0, 252.0]
+      },
+      {
+        "name": "Skinny jeans",
+        "color": "#6E8FBF",
+        "box": [136.0, 260.0, 134.0, 246.0]
       },
       {
         "name": "Ruffle skirt",
@@ -505,6 +517,56 @@
         "shoes": "Loafers",
         "pocket": true,
         "box": [68.0, 218.0, 214.0, 250.0]
+      },
+      {
+        "name": "Leather jacket",
+        "color": "#34303B",
+        "bottom": "Skinny jeans",
+        "shoes": "High-tops",
+        "pocket": true,
+        "box": [66.0, 218.0, 218.0, 246.0]
+      },
+      {
+        "name": "Tropical shirt",
+        "color": "#232C4A",
+        "bottom": "Linen pants",
+        "shoes": "Loafers",
+        "own": true,
+        "pocket": true,
+        "box": [66.0, 218.0, 214.0, 242.0]
+      },
+      {
+        "name": "Striped polo",
+        "color": "#B5483F",
+        "bottom": "Pleated shorts",
+        "shoes": "White sneakers",
+        "pocket": true,
+        "box": [70.0, 218.0, 210.0, 242.0]
+      },
+      {
+        "name": "Slate suit jacket",
+        "color": "#5F7288",
+        "bottom": "Suit pants",
+        "shoes": "Loafers",
+        "pocket": true,
+        "bottomColor": "#5F7288",
+        "box": [68.0, 218.0, 214.0, 248.0]
+      },
+      {
+        "name": "Cable sweater",
+        "color": "#B3262E",
+        "bottom": "Slacks",
+        "shoes": "Adventure boots",
+        "pocket": true,
+        "box": [68.0, 218.0, 216.0, 248.0]
+      },
+      {
+        "name": "Turtleneck",
+        "color": "#2B2832",
+        "bottom": "Checked trousers",
+        "shoes": "Loafers",
+        "pocket": true,
+        "box": [68.0, 218.0, 214.0, 248.0]
       },
       {
         "name": "Wolf polo look",
@@ -693,6 +755,27 @@
         "name": "Straight jeans",
         "color": "#4F6D9E",
         "box": [88.0, 372.0, 202.0, 286.0]
+      },
+      {
+        "name": "Skinny jeans",
+        "color": "#6E8FBF",
+        "box": [94.0, 374.0, 188.0, 286.0]
+      },
+      {
+        "name": "Pleated shorts",
+        "color": "#F7F3E8",
+        "bare": true,
+        "box": [96.0, 370.0, 184.0, 200.0]
+      },
+      {
+        "name": "Linen pants",
+        "color": "#F5F1E8",
+        "box": [90.0, 372.0, 198.0, 286.0]
+      },
+      {
+        "name": "Checked trousers",
+        "color": "#8E8E98",
+        "box": [88.0, 374.0, 202.0, 286.0]
       },
       {
         "name": "Joggers",

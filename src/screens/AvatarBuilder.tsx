@@ -29,6 +29,7 @@ import {
   companions,
   cutOf,
   eyeColors,
+  faceShapes,
   freckles,
   garmentColor,
   bottomOf,
@@ -624,6 +625,15 @@ function KidChoices({
               picked: look.eye,
               onPick: pick('eyes', 'eye'),
               shape: 0.6,
+            },
+            {
+              title: 'Face Shape',
+              options: faceShapes.map((name, faceShape) =>
+                kidOption(name, { ...look, faceShape }, 'head', closeUp.face[kid]),
+              ),
+              picked: look.faceShape,
+              onPick: pick('eyes', 'faceShape'),
+              shape: 0.86,
             },
           ]}
         />
