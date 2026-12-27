@@ -80,6 +80,8 @@ def _page(p, save):
     sh = a.shape[:2]
     m = cv2.imread(O + f"skin{p}.png", 0)
     pg = {"head": [round(float(v), 4) for v in AT[p]]}
+    if p in getattr(B, "EYESAT", {}):
+        pg["eyes"] = [round(float(v), 4) for v in B.EYESAT[p]]
     save(f"page-{p:02d}", a, 88)
     deep = cv2.imread(O + f"deep{p}.png", 0)
     m = m if deep is None else np.maximum(m, deep)

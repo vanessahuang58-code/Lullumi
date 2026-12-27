@@ -27,9 +27,10 @@ def look(B, p, st, c, t, g):
     lay = lambda o, w, a=1.0: o * (1 - w[..., 3:] / 255 * a) + w[..., :3] * a
     if back is not None:
         o = lay(o, toon.layer(back, at, b.shape[:2], B.DOWN), 1 - hero[..., None])
-    for i in [B.H.glasses() if g else None, front]:
+    eyes = getattr(B, "EYESAT", {}).get(p, at)
+    for i, to in [(B.H.glasses() if g else None, eyes), (front, at)]:
         if i is not None:
-            o = lay(o, toon.layer(i, at, b.shape[:2], B.DOWN))
+            o = lay(o, toon.layer(i, to, b.shape[:2], B.DOWN))
     o = o * (1 - near[..., None]) + b * near[..., None]
     o = o * (1 - hand[..., None]) + kid * hand[..., None]
     return o.clip(0, 255).astype(np.uint8)

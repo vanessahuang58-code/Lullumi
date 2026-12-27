@@ -114,7 +114,18 @@ def bald(B, p):
     C = lambda q: poly([tuple(v) for v in put(q, at)], sh)
     h, s, v = hsv(a)
     # her hair: the dark pieces that reach the top of the head
-    dark = B.dark(h, s, v) & C(B.HULL) & ~P(B.KEEP.get(p, []))
+    brows = P(B.KEEP.get(p, []))
+    if getattr(B, "NEAT", False):
+        # the brow alone, without a curl in a corner of its box
+        only = np.zeros(sh, bool)
+        for q in B.KEEP.get(p, []):
+            lab, _ = ni.label((v < 135) & P([q]))
+            only |= lab == np.bincount(lab[lab > 0]).argmax()
+        brows &= ni.binary_dilation(only, iterations=2)
+    dark = B.dark(h, s, v) & C(B.HULL) & ~brows
+    if hasattr(B, "AROUND"):
+        # no dark room beyond the hair
+        dark &= P(B.AROUND[p])
     lab, _ = ni.label(ni.binary_opening(dark))
     top = ni.binary_erosion(C(B.SKULL), iterations=3) & C(B.TOP)
     seeds = top | P(B.HAIR.get(p, []))
@@ -127,7 +138,8 @@ def bald(B, p):
     grow = lambda n: ni.binary_dilation(H, iterations=n)
     ends = getattr(B, "ENDS", {}).get(p, [])
     skull = spline([tuple(q) for q in put(B.SKULL[: len(B.SKULL) - len(ends)], at)] + ends)
-    S = P([tuple(q) for q in skull] + [tuple(q) for q in put(B.UNDER, at)])
+    under = getattr(B, "UNDERS", {}).get(p) or [tuple(q) for q in put(B.UNDER, at)]
+    S = P([tuple(q) for q in skull] + under)
     friends = P(B.NEAR.get(p, []))
     room = (grow(9) | ni.binary_dilation(S, iterations=6)) | (
         ni.binary_dilation(P(B.BODY[p]) | P(face(B, p)) | friends, iterations=6)
@@ -147,7 +159,6 @@ def bald(B, p):
     cv2.imwrite(f"{B.O}room{p}.png", bg.astype(np.uint8))
     ear = getattr(B, "EARAT", {}).get(p, at)
     ears = P([tuple(v) for v in put(B.EARS[0], ear)]) | C(B.EARS[1])
-    brows = P(B.KEEP.get(p, []))
     clear &= ~(ears & ~H | friends | brows)
     if getattr(B, "WORN", False):
         # clothes are never background
@@ -218,11 +229,15 @@ def bald(B, p):
     fresh = near & ~(lashes & (v > B.INKV))
     if hasattr(B, "FEATHER"):
         # the new skin runs softly into the old, but not over the edge of the head
-        head = S | P(face(B, p)) | patch
+        neat = getattr(B, "NEAT", False)
+        head = S | P(face(B, p)) & ~(neat & H) | patch
         m = (soft(fresh, B.FEATHER * k) / np.maximum(soft(head, B.FEATHER * k), 0.05)).clip(0, 1)
         m = np.maximum(m * soft(head, 1.0), soft(patch & fresh, 1.0) * getattr(B, "PATCH", 1))[
             ..., None
         ]
+        if neat:
+            # nor over the brows
+            m *= 1 - soft(ni.binary_dilation(brows & (v < 135) & ~H), 0.7)[..., None]
         out = out * (1 - m) + skin * m
     else:
         out = over(fresh, skin, 1.0)
@@ -230,7 +245,8 @@ def bald(B, p):
     ink = np.zeros((*sh, 4), np.uint8)
     sf = skia.Surface(ink, colorType=skia.kBGRA_8888_ColorType)
     pen = skia.Paint(AntiAlias=True, Color=col(B.LINE), Style=skia.Paint.kStroke_Style)
-    pen.setStrokeWidth(B.WIDTH * k)
+    # a thin line is soft in the painting, so no thinner than the book's own
+    pen.setStrokeWidth(max(B.WIDTH * k, getattr(B, "THIN", 0)))
     pen.setStrokeCap(skia.Paint.kRound_Cap)
     sk = skia.Path()
     sk.addPoly([skia.Point(float(x), float(y)) for x, y in skull], False)
@@ -301,6 +317,12 @@ def skinmask(B, p, b):
         # darker skin they darken with it (deep)
         n = int(9 * np.hypot(*B.AT[p][:2])) * 2 + 1
         rise = cv2.medianBlur(b.max(-1), n).astype(float) - b.max(-1)
+        if hasattr(B, "THREAD"):
+            # only what is thin: a shadow under the chin or on an arm is skin
+            n = max(3, int(B.THREAD * np.hypot(*B.AT[p][:2])) // 2 * 2 + 1)
+            e = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (n, n))
+            thin = cv2.morphologyEx(b.max(-1), cv2.MORPH_BLACKHAT, e).astype(float)
+            rise = np.minimum(rise, thin)
         rise[P(getattr(B, "PLAIN", {}).get(p, []))] = 0
         if hasattr(B, "LINED"):
             # only the one real line in each place, not the fibers around it

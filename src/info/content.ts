@@ -132,6 +132,7 @@ export const starringBooks: readonly string[] = [
   'hush-goes-the-wheat',
   'easter-egg-mystery',
   'captain-whiskers',
+  'haunted-house-pumpkin-street',
   'great-galaxy-bubble',
   'dinosaur-who-ate-the-homework',
   'collected-clouds',
