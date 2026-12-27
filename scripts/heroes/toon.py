@@ -14,6 +14,7 @@ from scipy.interpolate import RBFInterpolator
 import hair
 import clay
 import cloth
+import crayon
 import yarn
 from hair import col, spline
 from skin import recolor, TONES
@@ -131,7 +132,7 @@ def bald(B, p):
     if hasattr(B, "AROUND"):
         # no dark room beyond the hair
         dark &= P(B.AROUND[p])
-    lab, _ = ni.label(ni.binary_opening(dark))
+    lab, _ = ni.label(dark if getattr(B, "LOOPS", False) else ni.binary_opening(dark))
     top = ni.binary_erosion(C(B.SKULL), iterations=3) & C(B.TOP)
     seeds = top | P(B.HAIR.get(p, []))
     big = np.bincount(lab[seeds & (lab > 0)], minlength=lab.max() + 1)
@@ -222,6 +223,8 @@ def bald(B, p):
         skin = skin + felt(sh, B.GRAIN, k, p)[..., None]
     if getattr(B, "WEAVE", False):
         skin = skin + weave(f, seen, S, k, at)
+    if hasattr(B, "scribble"):
+        skin = B.scribble(p, skin, S, k)
     # brows too pale to stand out: all that is in their outlines stays
     pale = brows & getattr(B, "BROWS", False)
     lashes = ~H & ~tan & ~grow(3) | brows
@@ -234,7 +237,7 @@ def bald(B, p):
     size = np.bincount(part.ravel())
     size[0] = 0
     lashes &= ni.binary_dilation(size[part] > 90 * k * k, iterations=2) | pale
-    near = S & (grow(int(B.SHADE * k)) | C(B.FOREHEAD) | wipe) | patch
+    near = S & (grow(max(int(B.SHADE * k), getattr(B, "LEAST", 0))) | C(B.FOREHEAD) | wipe) | patch
     # with FAR the skin goes on under an ear, whose soft edge then shows no wall
     near &= ~keep | hasattr(B, "FAR")
     lashes &= ~patch
@@ -356,6 +359,9 @@ def skinmask(B, p, b):
             thin = cv2.morphologyEx(b.max(-1), cv2.MORPH_BLACKHAT, e).astype(float)
             rise = np.minimum(rise, thin)
         rise[P(getattr(B, "PLAIN", {}).get(p, []))] = 0
+        if hasattr(B, "INKS"):
+            # only beside real ink: the grain of the paper is skin
+            rise[~ni.binary_dilation(b.max(-1) < B.INKS, iterations=2)] = 0
         if hasattr(B, "LINED"):
             # only the one real line in each place, not the fibers around it
             line = np.zeros(sh, bool)
@@ -491,6 +497,7 @@ class Hair:
 
     def draw(self, style):
         me = self
+        me.style = style
         plain = hair.path
 
         class Sheet(hair.Sheet):
@@ -572,6 +579,8 @@ class Hair:
             hair.Sheet = clay.sheet(me, SIDE, Z)
         elif hasattr(me.B, "CLOTH"):
             hair.Sheet = cloth.sheet(me, SIDE, Z)
+        elif hasattr(me.B, "CRAYON"):
+            hair.Sheet = crayon.sheet(me, Sheet, Z)
         hair.INK = me.B.INK
         try:
             back, front = {**hair.STYLES, "puffs": self.puffs, "long": self.long}[style]()
@@ -749,9 +758,9 @@ def layer(im, at, sh, down=0):
     q[..., :3] *= q[..., 3:] / 255
     a, b, x, y = at
     M = [[a / Z, b / Z, x - b * down], [-b / Z, a / Z, y - a * down]]
-    return cv2.warpAffine(
-        cv2.GaussianBlur(q, (0, 0), 0.7), np.float32(M), sh[::-1], flags=cv2.INTER_AREA
-    )
+    # softer first the smaller it gets, or fine strokes break into dots
+    q = cv2.GaussianBlur(q, (0, 0), max(0.7, 0.35 / np.hypot(a, b)))
+    return cv2.warpAffine(q, np.float32(M), sh[::-1], flags=cv2.INTER_AREA)
 
 
 if __name__ == "__main__":

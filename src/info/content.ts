@@ -136,6 +136,7 @@ export const starringBooks: readonly string[] = [
   'mermaid-who-lost-her-voice',
   'robot-who-couldnt-follow-instructions',
   'moonmoths-lost-lullaby',
+  'great-jelly-wobble',
   'great-galaxy-bubble',
   'dinosaur-who-ate-the-homework',
   'collected-clouds',

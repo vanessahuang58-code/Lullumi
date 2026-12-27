@@ -3,8 +3,11 @@ import { createRequire } from 'module';
 const { chromium } = createRequire('/')('playwright');
 const [id, out, hair, color, skin, g, base = 'http://localhost:4199/Lullumi'] =
   process.argv.slice(2);
+// Somewhere it is noon now: at night the book waits for its narration.
+const ahead = 12 - new Date().getUTCHours();
+const timezoneId = `Etc/GMT${ahead > 0 ? '-' : '+'}${Math.abs(ahead)}`;
 const b = await chromium.launch();
-const c = await b.newContext({ viewport: { width: 760, height: 960 }, timezoneId: 'Asia/Tokyo' });
+const c = await b.newContext({ viewport: { width: 760, height: 960 }, timezoneId });
 const p = await c.newPage();
 p.setDefaultTimeout(12000);
 p.on('pageerror', (e) => console.log('ERR', e.message.slice(0, 200)));
