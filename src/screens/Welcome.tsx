@@ -10,7 +10,7 @@ import {
   Text,
   Tooltip,
 } from '@reactive/silk-native';
-import { Stack as Screen, useRouter } from 'expo-router';
+import { Stack as Screen, useLocalSearchParams, useRouter } from 'expo-router';
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
@@ -28,6 +28,7 @@ import {
   goalList,
   goals,
   months,
+  saveConsent,
   saveFamilyProfile,
   withConsent,
   type FamilyValues,
@@ -76,8 +77,13 @@ function Setup() {
   const saved = useSuspense(getFamilyProfile);
   const ctrl = useController();
   const router = useRouter();
-  const [step, setStep] = useState<Step>('who');
   const account = useSuspense(getAccount);
+  // Back from signing in with Google, setup goes on where the grown-up left it.
+  const { from } = useLocalSearchParams<{ from?: string }>();
+  const backFromSignIn = from === 'account' && account.signedIn;
+  const [step, setStep] = useState<Step>(
+    !backFromSignIn ? 'who' : agreedToPromise(saved) ? 'child' : 'promise',
+  );
   // Asked once accounts are open; a parent who signs in here or elsewhere skips it.
   const canMakeCharacter = !accountsReady || account.signedIn;
   const [needsAccount] = useState(accountsReady && !account.signedIn);
@@ -130,7 +136,9 @@ function Setup() {
             agreed={agreedToPromise(family)}
             onBack={() => setStep('check')}
             onAgree={() => {
-              setFamily(withConsent(family, new Date()));
+              const agreed = withConsent(family, new Date());
+              setFamily(agreed);
+              void ctrl.fetch(saveConsent, agreed);
               setStep(needsAccount ? 'account' : 'child');
             }}
           />
@@ -361,7 +369,13 @@ function GrownUpAccount({
             : 'Use the email and password you signed up with.'}
         </Text>
       </Stack>
-      <AccountForm key={mode} mode={mode} consentedAt={consentedAt} onDone={onDone} />
+      <AccountForm
+        key={mode}
+        mode={mode}
+        consentedAt={consentedAt}
+        next="/welcome?from=account"
+        onDone={onDone}
+      />
       <Inline gap="3" justify="between" align="center" wrap="wrap">
         <Button variant="soft" tone="neutral" size="lg" onPress={onBack}>
           Back
