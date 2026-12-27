@@ -53,7 +53,7 @@ for (const id of books) {
     for (const size of echoSizes)
       // A stand-in for the name, as the app cuts a page once the name is in it.
       for (const bit of echoBits(text.replaceAll('{name}', 'NAME'), size))
-        lines.push(bit.say.replace('NAME', '{name}'));
+        lines.push(bit.say.replaceAll('NAME', '{name}'));
 }
 for (const file of more) lines.push(...JSON.parse(readFileSync(file, 'utf8')));
 const all = [...new Set(lines.flatMap(sentences))];

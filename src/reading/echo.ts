@@ -77,7 +77,10 @@ export function echoBits(text: string, size: EchoSize): readonly EchoBit[] {
 /** Where to cut a part too long to say back: near its middle, where a new phrase starts. */
 function bestCut(printed: readonly Token[]): number | undefined {
   if (printed.length <= mostWords) return undefined;
-  const words = printed.map(({ word }) => word);
+  // A name such as Will is no small word, or a page would be cut elsewhere than when it was recorded.
+  const words = printed.map(({ text, word }) =>
+    /^\W*\p{Lu}/u.test(text) && word !== 'i' ? '' : word,
+  );
   const cost = (at: number) => {
     const [before, after] = [words[at - 1]!, words[at]!];
     return (
