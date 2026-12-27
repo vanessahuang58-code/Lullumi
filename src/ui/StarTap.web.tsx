@@ -133,7 +133,7 @@ export function StarTap({ text, now }: StarTapProps) {
 }
 
 /** A delay from the start of round `n`, whose stars let the kid cheer first. */
-const after = (n: number, seconds: number) => `${(seconds + (n && cheer)).toFixed(2)}s`;
+const after = (n: number, seconds: number) => `${(seconds + (n > 0 ? cheer : 0)).toFixed(2)}s`;
 
 function Star({
   n,
@@ -214,6 +214,7 @@ const css = `
 .star-tap-words .star-tap-turn:not(.star-tap-count){animation:star-tap-won .6s ease-out}
 .star-tap-won{animation:star-tap-won .6s ease-out}
 .star-tap .star-tap-again{position:absolute;left:0;right:0;margin:auto;width:fit-content;top:36%;min-height:56px;padding:0 32px;border:0;border-radius:28px;background:${brand.moonlight};color:${brand.night};font:700 22px ${sans};cursor:inherit}${perRound}
+@supports not selector(:has(*)){.star-tap-turn:not(.star-tap-0),.star-tap-peek:not(.star-tap-0),.star-tap-zoom:not(.star-tap-0),.star-tap .star-tap-won{display:none}}
 @keyframes star-tap-in{from{opacity:0;visibility:hidden}to{opacity:1;visibility:visible}}
 @keyframes star-tap-room{to{height:min(420px,62vh)}}
 @keyframes star-tap-float{from{transform:translateY(-4%) rotate(-5deg)}to{transform:translateY(4%) rotate(6deg)}}

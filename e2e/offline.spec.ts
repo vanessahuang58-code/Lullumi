@@ -37,11 +37,9 @@ test('without internet, any page is the star game, until the internet is back', 
 
   const picture = page.locator('.star-tap-kid img').first();
   expect(await picture.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
-  // Each round won brings a faster one, with more stars. Only the round's own can be caught.
-  for (const stars of [8, 9, 10, 11, 12]) {
-    await expect(page.getByRole('checkbox', { checked: false })).toHaveCount(
-      stars === 8 ? 7 : stars,
-    );
+  // One of the first round's 8 is caught already. Each round won brings a faster one, with more stars. Only the round's own can be caught.
+  for (const left of [7, 9, 10, 11, 12]) {
+    await expect(page.getByRole('checkbox', { checked: false })).toHaveCount(left);
     await page.evaluate(() => {
       const visible = [...document.querySelectorAll<HTMLInputElement>('.star-tap input')].filter(
         (star) => star.checkVisibility() && !star.checked,

@@ -8,7 +8,7 @@ it('brings every caught star back for another go', () => {
   const stars = screen.getAllByRole<HTMLInputElement>('checkbox');
   stars.forEach((star) => fireEvent.click(star));
   expect(stars.every((star) => star.checked)).toBe(true);
-  // Hidden by the styles until every star is caught.
+  // The styles hide it until the last round is won: see e2e/offline.spec.ts.
   fireEvent.click(screen.getByText('Again!'));
   expect(stars.some((star) => star.checked)).toBe(false);
 });
