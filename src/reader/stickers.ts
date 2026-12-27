@@ -89,6 +89,8 @@ import wornWreath from '@/assets/starring/stickers/worn-wreath.webp';
 import type { LookValues } from '@/avatar/look';
 import { accessories, kidLayers } from '@/avatar/options';
 
+import { shopStickers } from './shopStickers';
+
 /** Hairstyles in the sticker style, by the builder's names; a bald head has none. */
 const hair: Readonly<Record<string, number | null>> = {
   'Long waves': hairLong,
@@ -220,7 +222,9 @@ export function stickerParts(look: LookValues) {
   const style = kidLayers[look.kid].hair[look.hairStyle]!;
   const hat = on.some((a) => a.hat);
   const drawn = (ears: boolean) =>
-    on.flatMap((a) => ((a.place === 'ears') === ears ? (worn[a.of ?? a.name] ?? []) : []));
+    on.flatMap((a) =>
+      (a.place === 'ears') === ears ? (shopStickers[a.frame] ?? worn[a.of ?? a.name] ?? []) : [],
+    );
   return {
     hair: (hat ? underHat[style] : undefined) ?? hair[style] ?? null,
     /** Under the hair at the sides of the face. */

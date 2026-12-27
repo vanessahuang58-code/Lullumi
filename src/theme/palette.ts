@@ -126,6 +126,16 @@ export const reward = {
   haze: '#b9a5d8',
 } as const;
 
+/** The papers that fly from the shop's party hat. */
+export const shopConfetti = [
+  '#ff8fb8',
+  '#ffc93c',
+  '#67a9f0',
+  '#8fd8b8',
+  '#a98ae8',
+  '#ff9d5c',
+] as const;
+
 /** Day and Night mode's own colors: the claw machine, stickers, lights-off and the warm filter. */
 export const modeColors = {
   /** The claw machine's capsules, one per slot. */

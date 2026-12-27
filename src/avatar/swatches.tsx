@@ -146,7 +146,7 @@ export function AccessoryAlone({
 }
 
 function AccessoryPicture({
-  accessory: { sheet, frame, back, apart },
+  accessory: { sheet, frame, back, apart, parts: front = [] },
   kid,
   skin,
   size: { w, h },
@@ -195,7 +195,9 @@ function AccessoryPicture({
   const parts =
     sheet === 'held'
       ? [bagFor(frame)]
-      : [back === undefined || apart ? undefined : pieceFor(back, kid), pieceFor(frame, kid)];
+      : [...(back === undefined || apart ? [] : [back]), frame, ...front].map((name) =>
+          pieceFor(name, kid),
+        );
   const shown = parts.flatMap((part) => part ?? []);
   const left = Math.min(...shown.map(({ box }) => box[0]));
   const top = Math.min(...shown.map(({ box }) => box[1]));
@@ -205,7 +207,7 @@ function AccessoryPicture({
   return (
     <View style={styles.middle}>
       <View style={{ width: across * s, height: down * s }}>
-        {shown.map(({ source, box, under = [] }) => (
+        {shown.map(({ source, box, under = [], turn = 0 }) => (
           <View
             key={source}
             style={{
@@ -216,6 +218,7 @@ function AccessoryPicture({
               // A hair less with another frame below, whose top edge would show.
               height: box[3] * s - Math.sign(under.length),
               overflow: 'hidden',
+              transform: [{ rotate: `${turn}deg` }],
             }}
           >
             <Image

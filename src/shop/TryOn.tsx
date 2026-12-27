@@ -1,11 +1,19 @@
 import { useController, useSuspense } from '@data-client/react';
-import { Dialog, Inline, SilkProvider, Stack, Text, useReducedMotion } from '@reactive/silk-native';
+import {
+  Dialog,
+  Inline,
+  Pressable,
+  SilkProvider,
+  Stack,
+  Text,
+  useReducedMotion,
+} from '@reactive/silk-native';
 import { useState } from 'react';
 import { ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 import Animated, { css } from 'react-native-reanimated';
 
 import kaching from '@/assets/sounds/kaching.mp3';
-import { closeUp } from '@/avatar/closeUp';
+import { accessoryChoice, closeUp } from '@/avatar/closeUp';
 import { KidWindow } from '@/avatar/Hero';
 import { heldThing } from '@/avatar/holding';
 import { getAvatarLook, saveAvatarLook, type LookValues } from '@/avatar/look';
@@ -13,7 +21,7 @@ import { accessories } from '@/avatar/options';
 import { useSoundsOff } from '@/crew/sounds';
 import { playClip } from '@/games/sounds';
 import { getModeSettings } from '@/modes/settings';
-import { wearPrize } from '@/prizes/prizes';
+import { prizeKey, wearPrize } from '@/prizes/prizes';
 import { StarCount } from '@/stickers/StarJar';
 import { useStars } from '@/stickers/useStars';
 import { playful, reward, schemeSurfaces, storybook } from '@/theme/palette';
@@ -22,7 +30,7 @@ import { ReadToMe } from '@/ui/ReadToMe';
 import { SparkButton, SparkLink } from '@/ui/SparkLink';
 import { StarIcon } from '@/ui/StarIcon';
 
-import { buyItem, type ShopItem } from './shop';
+import { buyItem, getShop, priceNow, type Shop, type ShopItem } from './shop';
 import { useSpending } from './spending';
 import { StarStream } from './StarStream';
 
@@ -33,15 +41,31 @@ const starWords = (n: number) => `${n} ${n === 1 ? 'star' : 'stars'}`;
  * they like. Getting it takes a second tap that says what it costs, so no star is
  * spent by accident. Then the stars fly from the child's count to the price.
  */
-export function TryOn({
-  item,
-  owned,
-  onClose,
-}: {
+export function TryOn(props: {
   readonly item: ShopItem;
-  readonly owned: boolean;
+  /** All its colours, itself too. */
+  readonly colors: readonly ShopItem[];
+  readonly onPick: (item: ShopItem) => void;
   readonly onClose: () => void;
 }) {
+  const window = useWindowDimensions();
+  return (
+    <SilkProvider theme={themes.light}>
+      <Dialog.Root open onOpenChange={(open) => !open && props.onClose()}>
+        <Dialog.Content
+          style={{ width: Math.min(window.width - 24, 460), maxHeight: window.height - 24 }}
+        >
+          {/* The margin keeps the glow round buttons from being cut off. */}
+          <ScrollView style={styles.scroll} contentContainerStyle={styles.inside}>
+            <Wearing key={prizeKey(props.item)} {...props} />
+          </ScrollView>
+        </Dialog.Content>
+      </Dialog.Root>
+    </SilkProvider>
+  );
+}
+
+function Wearing({ item, colors, onPick, onClose }: Parameters<typeof TryOn>[0]) {
   const ctrl = useController();
   const window = useWindowDimensions();
   const still = useReducedMotion();
@@ -49,12 +73,15 @@ export function TryOn({
   const { music } = useSuspense(getModeSettings);
   const soundsOff = useSoundsOff();
   const stars = useStars();
+  const { bought } = useSuspense(getShop);
+  const owned = prizeKey(item) in bought;
+  const price = priceNow(item, bought);
   const [asking, setAsking] = useState(false);
   const [agreed, setAgreed] = useState(false);
   const [worn, setWorn] = useState(false);
 
   // The shop has the last word on whether there were stars enough.
-  const { left, done: got } = useSpending(item.price, agreed && owned);
+  const { left, done: got } = useSpending(price, agreed && owned);
   const paying = agreed && owned && !got;
   const [countWidth, setCountWidth] = useState(0);
   const wearing = wearPrize(look, item);
@@ -63,7 +90,7 @@ export function TryOn({
     item.kind === 'hair'
       ? { ...wearing, accessories: wearing.accessories.filter((a) => !accessories[a]?.hat) }
       : wearing;
-  const missing = item.price - stars;
+  const missing = price - stars;
   const [title, line] = paying
     ? ['Thank you!', 'Here come your stars.']
     : got
@@ -74,10 +101,10 @@ export function TryOn({
           ? [item.name, `${starWords(missing)} to go. Books and goals give you stars!`]
           : asking
             ? [
-                `Trade ${starWords(item.price)}?`,
+                `Trade ${starWords(price)}?`,
                 `${item.name}. You will have ${starWords(-missing)} left.`,
               ]
-            : [item.name, `It costs ${starWords(item.price)}.`];
+            : [item.name, `It costs ${starWords(price)}.`];
   const size = Math.min(300, window.width - 88, window.height * 0.4);
   // What has not landed yet still counts as the child's.
   const mine = paying ? stars + left : stars;
@@ -99,103 +126,137 @@ export function TryOn({
   );
 
   return (
-    <SilkProvider theme={themes.light}>
-      <Dialog.Root open onOpenChange={(open) => !open && onClose()}>
-        <Dialog.Content
-          style={{ width: Math.min(window.width - 24, 460), maxHeight: window.height - 24 }}
+    <Stack gap="4" align="center">
+      <View>
+        <View
+          style={styles.mine}
+          onLayout={(event) => setCountWidth(event.nativeEvent.layout.width)}
         >
-          {/* The margin keeps the glow round buttons from being cut off. */}
-          <ScrollView style={styles.scroll} contentContainerStyle={styles.inside}>
-            <Stack gap="4" align="center">
-              <View>
-                <View
-                  style={styles.mine}
-                  onLayout={(event) => setCountWidth(event.nativeEvent.layout.width)}
-                >
-                  <StarCount stars={mine} />
-                </View>
-                <View style={[styles.mirror, got && styles.gotIt]}>
-                  {got ? (
-                    <Animated.View aria-hidden style={[styles.light, !still && moving.shine]} />
-                  ) : null}
-                  <KidWindow
-                    look={shown}
-                    parts="all"
-                    view={viewOf(shown, item)}
-                    size={{ w: size, h: size }}
-                  />
-                </View>
-                {!owned || paying ? (
-                  <View style={styles.priceRow}>
-                    <View style={paying && styles.priceFills}>
-                      <StarCount stars={left} />
-                    </View>
-                  </View>
-                ) : null}
-                {paying && !still ? (
-                  <StarStream
-                    price={item.price}
-                    from={[size - countWidth + 29, 22]}
-                    to={[size / 2, size + 50]}
-                  />
-                ) : null}
-              </View>
-              <Inline gap="3" align="center" justify="center" wrap="nowrap">
-                <View style={styles.words} aria-live="polite">
-                  <Dialog.Title size="lg" style={styles.title}>
-                    {title}
-                  </Dialog.Title>
-                  <Text style={styles.line}>{line}</Text>
-                </View>
-                <ReadToMe size="small" text={`${title}. ${line}`} label="Read this out loud" />
-              </Inline>
-              {!owned && missing > 0 ? (
-                <View style={styles.saving}>
-                  <View style={styles.bar}>
-                    <View style={[styles.barFill, { width: `${(stars / item.price) * 100}%` }]} />
-                  </View>
-                  <StarIcon size={28} />
-                  <Text style={styles.count} accessible={false}>{`${stars} / ${item.price}`}</Text>
-                </View>
-              ) : null}
-              <Inline gap="3" justify="center" wrap="wrap">
-                {paying ? (
-                  yes
-                ) : owned ? (
-                  look.made ? (
-                    <SparkButton
-                      disabled={worn}
-                      onPress={() => {
-                        setWorn(true);
-                        void ctrl.fetch(saveAvatarLook, wearing);
-                      }}
-                    >
-                      {worn ? 'You are wearing it!' : 'Wear it now'}
-                    </SparkButton>
-                  ) : (
-                    <SparkLink href="/avatar">Make my character</SparkLink>
-                  )
-                ) : missing > 0 ? (
-                  <SparkLink href="/library">📖 Find a book</SparkLink>
-                ) : asking ? (
-                  yes
-                ) : (
-                  <SparkButton onPress={() => setAsking(true)}>Get it</SparkButton>
-                )}
-                <SparkButton
-                  soft
-                  onPress={() => (asking && !owned && missing <= 0 ? setAsking(false) : onClose())}
-                >
-                  {asking && !owned && missing <= 0 ? 'Not now' : 'Back to the shop'}
-                </SparkButton>
-              </Inline>
-            </Stack>
-          </ScrollView>
-        </Dialog.Content>
-      </Dialog.Root>
-    </SilkProvider>
+          <StarCount stars={mine} />
+        </View>
+        <View style={[styles.mirror, got && styles.gotIt]}>
+          {got ? (
+            <Animated.View aria-hidden style={[styles.light, !still && moving.shine]} />
+          ) : null}
+          <KidWindow
+            look={shown}
+            parts="all"
+            view={viewOf(shown, item)}
+            size={{ w: size, h: size }}
+            still={still}
+          />
+        </View>
+        {!owned || paying ? (
+          <View style={styles.priceRow}>
+            <View style={paying && styles.priceFills}>
+              <StarCount stars={left} />
+            </View>
+          </View>
+        ) : null}
+        {paying && !still ? (
+          <StarStream
+            price={price}
+            from={[size - countWidth + 29, 22]}
+            to={[size / 2, size + 50]}
+          />
+        ) : null}
+      </View>
+      {colors.length > 1 && !paying ? (
+        <Colors item={item} colors={colors} look={look} bought={bought} onPick={onPick} />
+      ) : null}
+      <Inline gap="3" align="center" justify="center" wrap="nowrap">
+        <View style={styles.words} aria-live="polite">
+          <Dialog.Title size="lg" style={styles.title}>
+            {title}
+          </Dialog.Title>
+          <Text style={styles.line}>{line}</Text>
+        </View>
+        <ReadToMe size="small" text={`${title}. ${line}`} label="Read this out loud" />
+      </Inline>
+      {!owned && missing > 0 ? (
+        <View style={styles.saving}>
+          <View style={styles.bar}>
+            <View style={[styles.barFill, { width: `${(stars / price) * 100}%` }]} />
+          </View>
+          <StarIcon size={28} />
+          <Text style={styles.count} accessible={false}>{`${stars} / ${price}`}</Text>
+        </View>
+      ) : null}
+      <Inline gap="3" justify="center" wrap="wrap">
+        {paying ? (
+          yes
+        ) : owned ? (
+          look.made ? (
+            <SparkButton
+              disabled={worn}
+              onPress={() => {
+                setWorn(true);
+                void ctrl.fetch(saveAvatarLook, wearing);
+              }}
+            >
+              {worn ? 'You are wearing it!' : 'Wear it now'}
+            </SparkButton>
+          ) : (
+            <SparkLink href="/avatar">Make my character</SparkLink>
+          )
+        ) : missing > 0 ? (
+          <SparkLink href="/library">📖 Find a book</SparkLink>
+        ) : asking ? (
+          yes
+        ) : (
+          <SparkButton onPress={() => setAsking(true)}>Get it</SparkButton>
+        )}
+        <SparkButton
+          soft
+          onPress={() => (asking && !owned && missing <= 0 ? setAsking(false) : onClose())}
+        >
+          {asking && !owned && missing <= 0 ? 'Not now' : 'Back to the shop'}
+        </SparkButton>
+      </Inline>
+    </Stack>
   );
 }
+
+/** The other colours of it, to try each with one tap. */
+function Colors({
+  item,
+  colors,
+  look,
+  bought,
+  onPick,
+}: {
+  readonly item: ShopItem;
+  readonly colors: readonly ShopItem[];
+  readonly look: LookValues;
+  readonly bought: Shop['bought'];
+  readonly onPick: (item: ShopItem) => void;
+}) {
+  return (
+    <View accessibilityRole="radiogroup" accessibilityLabel="Colors" style={styles.colors}>
+      {colors.map((one) => {
+        const picked = one === item;
+        const yours = prizeKey(one) in bought;
+        return (
+          <Pressable
+            key={one.name}
+            accessibilityRole="radio"
+            accessibilityState={{ checked: picked }}
+            accessibilityLabel={yours ? `${one.name}, yours` : one.name}
+            onPress={() => onPick(one)}
+            style={[styles.color, yours && styles.colorYours, picked && styles.colorPicked]}
+          >
+            {accessoryChoice(
+              look,
+              accessories.findIndex(({ name }) => name === one.name),
+            ).render(colorSize)}
+          </Pressable>
+        );
+      })}
+    </View>
+  );
+}
+
+const colorSize = { w: 48, h: 48 };
 
 /** Where to look on the character to see it: by the face, the hand or the whole outfit. */
 function viewOf({ kid, accessories: worn }: LookValues, { kind, name }: ShopItem) {
@@ -246,6 +307,18 @@ const styles = StyleSheet.create({
   },
   light: { ...StyleSheet.absoluteFill, backgroundImage: reward.prizeLight },
   resting: { opacity: 0.45 },
+  colors: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 6 },
+  color: {
+    minHeight: 52,
+    justifyContent: 'center',
+    padding: 3,
+    borderRadius: 30,
+    borderWidth: 3,
+    borderColor: 'transparent',
+    backgroundColor: reward.track,
+  },
+  colorYours: { backgroundColor: reward.wonPaper, borderColor: reward.star },
+  colorPicked: { borderColor: reward.picked },
   words: { flexShrink: 1, gap: 4 },
   title: { textAlign: 'center', fontFamily: playful, fontSize: 27, lineHeight: 32 },
   line: {

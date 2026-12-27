@@ -1,7 +1,15 @@
 import kidLayersJson from './kid-layers.json';
 import petLayersJson from './pet-layers.json';
 import { prizeHair, recolors, witchHats, type PrizeTheme } from './prizeItems';
-import { shopAccessories, shopHair, shopHats, shopHeld, shopOutfits, shopSets } from './shopItems';
+import {
+  shopAccessories,
+  shopDesigns,
+  shopHair,
+  shopHeld,
+  shopOutfits,
+  shopSets,
+  wizardHat,
+} from './shopItems';
 
 /** The two kids a child can be. Each has its own hairstyles and outfits. */
 export type Kid = 'girl' | 'boy';
@@ -423,6 +431,10 @@ export interface Accessory {
   readonly of?: FreeAccessoryName;
   /** Its price in stars, when the Lumi shop sells it. */
   readonly price?: number;
+  /** What it is one colour of, when the shop has it in a few. */
+  readonly design?: string;
+  /** Parts in front of it that move by themselves, among the pieces. */
+  readonly parts?: readonly string[];
   /** The kind of book a prize comes from, if it has one. */
   readonly theme?: PrizeTheme;
   /** Whether it hangs so low that the friend moves aside for it. */
@@ -637,16 +649,28 @@ export const accessories: readonly Accessory[] = [
     frame: color ? `${thing}:${color}` : thing,
     price,
   })),
-  ...shopHats.map(({ name, frame, price }): Accessory => ({
-    name,
+  {
+    ...wizardHat,
     place: 'head',
     sheet: 'piece',
-    frame,
-    back: `${frame}Behind`,
+    back: `${wizardHat.frame}Behind`,
     hat: true,
     tall: true,
-    price,
-  })),
+  },
+  ...shopDesigns.flatMap(({ name, frame, place, price, hat, clip, parts = [], colors }) =>
+    colors.map((color): Accessory => ({
+      name: `${color} ${name}`,
+      design: name,
+      place,
+      sheet: 'piece',
+      frame: `${frame}:${color}`,
+      tall: true,
+      price,
+      ...(hat ? { hat, back: `${frame}Behind:${color}` } : {}),
+      ...(clip ? { clip } : {}),
+      ...(parts.length ? { parts: parts.map((part) => `${part}:${color}`) } : {}),
+    })),
+  ),
 ];
 
 /** Magic that runs through the hair, whatever its style and colour. */

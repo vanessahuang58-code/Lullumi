@@ -67,12 +67,189 @@ export const shopHeld: readonly {
   { name: 'Star wand', thing: 'wand', price: 25 },
 ];
 
-/** Hats painted for the shop, each a front and a part behind the head. */
-export const shopHats: readonly {
+/** An accessory painted for the shop, in a few colours. Its pictures come from scripts/avatar/shop-pieces.py. */
+export interface ShopDesign {
+  /** What it is, after its colour: "Pink beret". */
   readonly name: string;
   readonly frame: string;
+  readonly place: 'head';
+  /** What the first one costs. Another colour of something the child has costs `anotherColor`. */
   readonly price: number;
-}[] = [{ name: 'Wizard hat', frame: 'wizardHat', price: 30 }];
+  /** Whether hair tucks under it. */
+  readonly hat?: true;
+  /** Whether it holds on to hair, so a kid with none wears it on a soft band. */
+  readonly clip?: true;
+  /** Parts that move by themselves, in front of it. */
+  readonly parts?: readonly string[];
+  readonly colors: readonly string[];
+}
+
+/** What another colour of something the child has already costs, in stars. */
+export const anotherColor = 5;
+
+const hat = { place: 'head', hat: true } as const;
+const onHair = { place: 'head', clip: true } as const;
+export const shopDesigns: readonly ShopDesign[] = [
+  {
+    name: 'butterfly pair',
+    frame: 'flutters',
+    ...onHair,
+    price: 10,
+    colors: ['Pink', 'Blue', 'Yellow', 'Purple'],
+  },
+  {
+    name: 'big butterfly',
+    frame: 'bigButterfly',
+    ...onHair,
+    price: 15,
+    colors: ['Blue', 'Pink', 'Golden', 'Green'],
+  },
+  {
+    name: 'rose clip',
+    frame: 'rose',
+    ...onHair,
+    price: 10,
+    colors: ['Pink', 'Red', 'White', 'Yellow', 'Blue'],
+  },
+  {
+    name: 'sparkly bow',
+    frame: 'dotBow',
+    ...onHair,
+    price: 20,
+    colors: ['Pink', 'Red', 'Blue', 'Purple', 'Mint', 'Black'],
+  },
+  {
+    name: 'cat hat',
+    frame: 'cat',
+    ...hat,
+    price: 20,
+    colors: ['Gray', 'Black', 'Orange', 'White', 'Pink'],
+  },
+  {
+    name: 'frog hat',
+    frame: 'frog',
+    ...hat,
+    price: 25,
+    colors: ['Green', 'Pink', 'Blue', 'Purple'],
+  },
+  {
+    name: 'pilot cap',
+    frame: 'pilot',
+    ...hat,
+    price: 25,
+    colors: ['Brown', 'Navy', 'Red', 'Pink'],
+  },
+  {
+    name: 'striped antlers',
+    frame: 'reindeer',
+    place: 'head',
+    price: 20,
+    colors: ['Brown', 'Snowy', 'Pink', 'Midnight'],
+  },
+  {
+    name: 'bouncy hearts',
+    frame: 'heartBand',
+    place: 'head',
+    parts: ['heartSpringL', 'heartSpringR'],
+    price: 25,
+    colors: ['Red', 'Pink', 'Purple', 'Blue'],
+  },
+  {
+    name: 'bouncy clovers',
+    frame: 'cloverBand',
+    place: 'head',
+    parts: ['cloverSpringL', 'cloverSpringR'],
+    price: 25,
+    colors: ['Green', 'Gold', 'Pink'],
+  },
+  {
+    name: 'lucky clover hat',
+    frame: 'cloverHat',
+    ...hat,
+    price: 25,
+    colors: ['Green', 'Gold', 'White', 'Pink'],
+  },
+  {
+    name: 'present hat',
+    frame: 'present',
+    ...hat,
+    price: 25,
+    colors: ['Red', 'Blue', 'Pink', 'Purple', 'Gold'],
+  },
+  {
+    name: 'cheese hat',
+    frame: 'cheese',
+    ...hat,
+    price: 15,
+    colors: ['Yellow', 'Orange', 'Pink', 'Blue'],
+  },
+  {
+    name: 'strawberry hat',
+    frame: 'strawberry',
+    ...hat,
+    price: 15,
+    colors: ['Red', 'Pink', 'Golden', 'Blue'],
+  },
+  {
+    name: 'donut hat',
+    frame: 'donut',
+    place: 'head',
+    price: 20,
+    colors: ['Pink', 'Chocolate', 'Blueberry', 'Mint', 'Galaxy'],
+  },
+  {
+    name: 'cupcake hat',
+    frame: 'cupcake',
+    ...hat,
+    price: 25,
+    colors: ['Strawberry', 'Chocolate', 'Vanilla', 'Mint'],
+  },
+  {
+    name: 'pizza hat',
+    frame: 'pizza',
+    ...hat,
+    price: 20,
+    colors: ['Cheesy', 'Pesto', 'Candy', 'Galaxy'],
+  },
+  {
+    name: 'taco hat',
+    frame: 'taco',
+    ...hat,
+    price: 20,
+    colors: ['Golden', 'Blue', 'Pink', 'Green'],
+  },
+  {
+    name: 'French fry hat',
+    frame: 'fries',
+    ...hat,
+    price: 20,
+    colors: ['Red', 'Blue', 'Pink', 'Purple'],
+  },
+  {
+    name: 'hot dog hat',
+    frame: 'hotdog',
+    ...hat,
+    price: 25,
+    colors: ['Red', 'Blue', 'Green', 'Purple'],
+  },
+  {
+    name: 'princess hat',
+    frame: 'princessHat',
+    ...hat,
+    price: 35,
+    colors: ['Pink', 'Lavender', 'Blue', 'Mint'],
+  },
+  {
+    name: 'jester hat',
+    frame: 'jester',
+    ...hat,
+    price: 40,
+    colors: ['Purple', 'Red', 'Pink', 'Green'],
+  },
+];
+
+/** The wizard's hat, a front and a part behind the head. */
+export const wizardHat = { name: 'Wizard hat', frame: 'wizardHat', price: 30 } as const;
 
 /** Hair colours with glowing strands. They come last in `hairColors`. */
 export const shopHair: readonly (Recolor & {
