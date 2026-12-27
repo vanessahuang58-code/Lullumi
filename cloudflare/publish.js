@@ -2,6 +2,7 @@
 // what this repository's GitHub Actions publish and stores it in the buckets
 // behind Lullumi's addresses. The scripts using scripts/publisher.mjs call it.
 //   /books/...            painted pages: https://pictures.lullumi.app
+//   /voice                the storyteller's recordings: https://pictures.lullumi.app/voice/
 //   /site/...             the website: https://test.lullumi.app and https://lullumi.app
 //   /previews/pr-<N>/...  a pull request's preview: https://preview.lullumi.app/pr-<N>/
 //   /shared/...           files previews have in common: https://preview.lullumi.app/shared/
@@ -11,10 +12,11 @@
 //
 // No key is saved anywhere: GitHub signs a short-lived pass for each run, which
 // says what it runs for, and only this repository's passes are taken. Any run
-// can add painted pages, whose names must hold their own fingerprint and which
-// are never changed or deleted. Only a push to main changes the website, and
-// only a pull request's own run changes its preview. Any pull request can add
-// shared files, whose names are their own fingerprint too.
+// can add painted pages and recordings, whose names must hold their own
+// fingerprint and which are never changed or deleted. Only a push to main
+// changes the website, and only a pull request's own run changes its preview.
+// Any pull request can add shared files, whose names are their own fingerprint
+// too.
 //
 // A merge doesn't deploy this file. After changing it, deploy it with
 // Cloudflare's API as a module Worker with the R2 bindings PICTURES
@@ -157,12 +159,28 @@ async function share(request, url, bucket) {
     );
   }
   if (request.method !== 'PUT') return new Response('Not found', { status: 404 });
-  const files = unpack(await request.arrayBuffer());
-  if (!files.every(({ name }) => /^[0-9a-f]{32}\.\w+$/.test(name))) {
-    return new Response('Not a shared name', { status: 400 });
+  return storePrints(await request.arrayBuffer(), bucket, 'shared/', /^[0-9a-f]{32}\.\w+$/);
+}
+
+/** Lists the storyteller's recordings, or stores a bundle of them. */
+async function voice(request, url, bucket) {
+  if (request.method === 'GET') {
+    return list(url, bucket, 'voice/', (objects) =>
+      objects.map(({ key }) => key.slice('voice/'.length)),
+    );
+  }
+  if (request.method !== 'PUT') return new Response('Not found', { status: 404 });
+  return storePrints(await request.arrayBuffer(), bucket, 'voice/', /^[0-9a-f]{32}\.mp3$/);
+}
+
+/** Stores a bundle of files that are all named after the MD5 of their contents. */
+async function storePrints(bundle, bucket, prefix, names) {
+  const files = unpack(bundle);
+  if (!files.every(({ name }) => names.test(name))) {
+    return new Response('Not a fingerprint', { status: 400 });
   }
   // The bucket refuses contents that don't match the MD5.
-  return storeAll(files, bucket, 'shared/', (name) => ({
+  return storeAll(files, bucket, prefix, (name) => ({
     md5: name.slice(0, 32),
     httpMetadata: metadata(name, immutable),
   }));
@@ -214,6 +232,7 @@ const publisher = {
     if (request.method === 'PUT' && path.startsWith('/books/')) {
       return store(path.slice(1), request, env.PICTURES);
     }
+    if (path === '/voice') return voice(request, url, env.PICTURES);
     if (path === '/shared') {
       if (run.event_name !== 'pull_request') {
         return new Response('Only pull requests share files', { status: 403 });

@@ -43,7 +43,7 @@ export function lineFile(sentence: string): string {
 
 /** One recording to play. */
 export interface Clip {
-  /** Its file under `narration/heart/`. */
+  /** Its file under `narration/heart/`, or its whole address if it is stored apart from the site. */
   readonly file: string;
   /**
    * Which recording in the file, for a name. Many names share each file, so
@@ -62,6 +62,14 @@ const slotKeys: Readonly<Record<string, string>> = {
   [`${nameSlot}’s`]: '-s',
   [`${nameSlot}.`]: '-end',
 };
+
+/**
+ * Where the recordings named after their contents' MD5 are; the site's own files
+ * have the older ones, with shorter names. scripts/upload-voice.mjs sends them there.
+ */
+const voiceStore = 'https://pictures.lullumi.app/voice';
+
+const clipFile = (id: string) => (id.length === 32 ? `${voiceStore}/${id}.mp3` : `${id}.mp3`);
 
 /** Seconds of silence between sentences. */
 const sentencePause = 0.55;
@@ -166,7 +174,7 @@ export function partsFor(
       const file = slot === undefined ? undefined : nameFile(recorded, said, piece);
       part.clips.push(
         file === undefined
-          ? { file: `${piece}.mp3`, pause }
+          ? { file: clipFile(piece), pause }
           : { file, key: `${nameSlug(said)}${slot}`, pause },
       );
       pause = 0;

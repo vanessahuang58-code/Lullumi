@@ -36,7 +36,7 @@ out. The stand-ins start and end on a stopped breath, so the cuts fall in silenc
 cut the same way out of a sentence, and once more as a sentence's last word. Names are saved
 many to a file, so the file a page asks for never tells the site the child's name.
 """
-import base64, collections, difflib, glob, hashlib, itertools, json, os, re, shutil, subprocess, sys, unicodedata
+import base64, collections, difflib, glob, hashlib, itertools, json, os, re, subprocess, sys, unicodedata
 
 import numpy as np
 import sherpa_onnx
@@ -470,7 +470,7 @@ def write_lines(lines, app):
                 file.write(f'{json.dumps(sentence, ensure_ascii=False)}: {json.dumps(pieces, ensure_ascii=False)},\n')
             file.write('"": []\n}\n')
     used = {f'{piece}.mp3' for pieces in lines.values() for piece in pieces
-            if isinstance(piece, str) and NAME not in piece}
+            if isinstance(piece, str) and NAME not in piece and len(piece) < 32}
     there = {os.path.basename(path) for path in glob.glob(f'{app}/heart/*.mp3')}
     for name in there - used:
         os.remove(f'{app}/heart/{name}')
@@ -489,9 +489,11 @@ def pack(out, app, sentences):
             continue
         lines[sentence] = json.load(open(path))
         added += 1
-        for piece in lines[sentence]:
+        for at, piece in enumerate(lines[sentence]):
             if isinstance(piece, str) and NAME not in piece:
-                shutil.copy(f'{out}/heart/{piece}.mp3', f'{app}/heart/{piece}.mp3')
+                # scripts/upload-voice.mjs stores it under this name, away from the repository.
+                with open(f'{out}/heart/{piece}.mp3', 'rb') as mp3:
+                    lines[sentence][at] = hashlib.md5(mp3.read()).hexdigest()
     print(added, 'of', len(sentences), 'sentences added')
     write_lines(lines, app)
     pack_names(out, app)
