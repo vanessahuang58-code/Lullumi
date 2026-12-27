@@ -10,6 +10,8 @@ import { SayIt } from '@/games/SayIt';
 import { SentenceBuilder } from '@/games/SentenceBuilder';
 import { PictureMatch } from '@/games/PictureMatch';
 import { SoundPop } from '@/games/SoundPop';
+import { SoundSlide } from '@/games/SoundSlide';
+import { StarTrace } from '@/games/StarTrace';
 import { WordCatch } from '@/games/WordCatch';
 import { SkyPage } from '@/ui/Page';
 import { Glass } from '@/ui/Glass';
@@ -50,6 +52,10 @@ function Game({ game }: { readonly game: GameInfo }) {
       return <WordCatch key={grade} game={game} grade={grade} />;
     case 'sound-pop':
       return <SoundPop key={grade} game={game} grade={grade} />;
+    case 'sound-slide':
+      return <SoundSlide key={grade} game={game} />;
+    case 'star-trace':
+      return <StarTrace key={grade} game={game} />;
     case 'say-it':
       return <SayIt key={grade} game={game} grade={grade} />;
     case 'sentence-builder':
