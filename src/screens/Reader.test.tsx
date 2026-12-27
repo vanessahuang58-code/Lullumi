@@ -457,6 +457,30 @@ describe('Reader', () => {
     expect(await screen.findByText(words(/^Bump! The shelf wobbles/))).toBeTruthy();
   });
 
+  it('stops asking about reading help after two books with the same choices, and keeps them', async () => {
+    const box = () => screen.queryByRole('switch', { name: /Dotted line/ });
+    /** Opens a book whose cover asks, with what `pick` changes first. */
+    async function openOne(pick?: () => void) {
+      renderReader('collected-clouds');
+      await screen.findByRole('button', { name: /Open the book/ });
+      expect(box()).toBeTruthy();
+      pick?.();
+      fireEvent.click(screen.getByRole('button', { name: /Open the book/ }));
+      await screen.findByRole('button', { name: 'Close the book' });
+      cleanup();
+    }
+    save('reader-settings', { name: 'Mia' });
+    await openOne();
+    // Different choices start the count again.
+    await openOne(() => fireEvent.click(screen.getByRole('radio', { name: 'Every page' })));
+    await openOne();
+
+    renderReader('collected-clouds');
+    await screen.findByRole('button', { name: /Open the book/ });
+    expect(box()).toBeNull();
+    expect(loadSaved('reader-settings')).toMatchObject({ readAloud: 'every' });
+  });
+
   it('reads every page aloud at night, and asks no questions in Just listen', async () => {
     jest.useFakeTimers();
     setMode({ choice: 'night', nightInteraction: 'listen', lightsOff: false });

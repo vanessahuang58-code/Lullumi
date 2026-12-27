@@ -209,7 +209,7 @@ function Hello() {
 }
 
 /**
- * The way into the grown-ups area. A quiet dot asks for a look when the story
+ * The way into the grown-ups' settings. A quiet dot asks for a look when the story
  * maker has left notes that need one; saved notes are only read once the page runs.
  */
 function GrownUpsLink() {
@@ -234,9 +234,9 @@ function GrownUpsButton({ alert = false }: { readonly alert?: boolean }) {
         variant="ghost"
         tone="neutral"
         size="sm"
-        accessibilityLabel={alert ? 'For grown-ups: new notes to read' : undefined}
+        accessibilityLabel={alert ? 'Account settings: new notes to read' : undefined}
       >
-        {alert ? '🔒 For grown-ups ●' : '🔒 For grown-ups'}
+        {alert ? '⚙️ Account settings ●' : '⚙️ Account settings'}
       </Button>
     </Link>
   );

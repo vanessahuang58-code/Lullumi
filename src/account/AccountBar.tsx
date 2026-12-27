@@ -40,7 +40,7 @@ function SignedInOr() {
       </Link>
       <Link href="/grown-ups" asChild>
         <Button variant="ghost" tone="neutral" size="sm">
-          Your account
+          ⚙️ Account settings
         </Button>
       </Link>
     </>

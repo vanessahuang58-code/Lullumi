@@ -226,7 +226,7 @@ export function StoryStopCard({
             <LibraryButton />
             <Link href="/grown-ups" asChild>
               <Button variant="ghost" tone="neutral" size="lg">
-                🔒 For grown-ups
+                ⚙️ Settings
               </Button>
             </Link>
           </Inline>

@@ -33,6 +33,7 @@ describe('GrownUps', () => {
     forget('safety-notes');
     forget('story-limit');
     forget('language');
+    forget('reader-settings');
     jest.spyOn(Math, 'random').mockReturnValue(0);
   });
   afterEach(() => {
@@ -68,6 +69,16 @@ describe('GrownUps', () => {
     fireEvent.click(screen.getByRole('radio', { name: 'Español' }));
     await waitFor(() => expect(english.getAttribute('aria-checked')).toBe('false'));
     expect(loadSaved('language')).toEqual({ language: 'es' });
+  });
+
+  it('changes the reading help, and books’ covers still don’t ask about it', async () => {
+    save('reader-settings', { name: 'Mia', sameHelp: 2 });
+    renderPage();
+    answer('36');
+    fireEvent.click(await screen.findByRole('radio', { name: 'Every page' }));
+    await waitFor(() =>
+      expect(loadSaved('reader-settings')).toMatchObject({ readAloud: 'every', sameHelp: 2 }),
+    );
   });
 
   it('shows the notes, with where to get help after a worry, and marks them seen', async () => {

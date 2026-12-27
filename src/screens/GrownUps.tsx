@@ -29,6 +29,7 @@ import {
   type SafetyPlace,
 } from '@/safety/safetyNotes';
 import { useGrownUpQuestion } from '@/family/useGrownUpQuestion';
+import { ReadingHelpSettings } from '@/reader/ReadingHelpSettings';
 import {
   getReaderSettings,
   nameMaxLength,
@@ -47,14 +48,14 @@ import { saveFailedMessage, useSubmit } from '@/ui/useSubmit';
 import { Waiting } from '@/ui/Waiting';
 import { schoolGradeLabels, schoolGrades, wordStretches, wordStretchLabels } from '@/words/grades';
 
-const opening = 'Opening the grown-ups area…';
+const opening = 'Opening the settings…';
 /** How long the second tap that clears the notes may wait. */
 const confirmMs = 4000;
 
 /**
- * The grown-ups area: the parent's account, the child's name, grade and
- * character, the books' language, Day and Night, how many new stories a day, and
- * safety notes from the story maker, behind a quick question a young child can't
+ * Settings, for grown-ups: the parent's account, the child's name, grade and
+ * character, reading help, the books' language, Day and Night, how many new
+ * stories a day, and safety notes from the story maker, behind a quick question a young child can't
  * answer.
  */
 export function GrownUps() {
@@ -62,10 +63,10 @@ export function GrownUps() {
   const [open, setOpen] = useState(false);
   return (
     <SkyPage>
-      <Screen.Screen options={{ title: 'For grown-ups' }} />
+      <Screen.Screen options={{ title: 'Settings' }} />
       <Glass>
         <Stack gap="5">
-          <PageTitle replace>🔒 For grown-ups</PageTitle>
+          <PageTitle replace>⚙️ Settings for grown-ups</PageTitle>
           {/* The question is random, so it waits for the page to run. */}
           {!hydrated ? (
             <Waiting text={opening} />
@@ -74,6 +75,7 @@ export function GrownUps() {
               <Stack gap="6">
                 <YourAccount />
                 <YourChild />
+                <ReadingHelp />
                 <BookLanguage />
                 <DayAndNight />
                 <StoriesPerDay />
@@ -297,6 +299,18 @@ function YourChild() {
         ) : null}
       </Inline>
     </Stack>
+  );
+}
+
+/** The same choices a book's cover asks for until they settle. Each saves as it is picked. */
+function ReadingHelp() {
+  const ctrl = useController();
+  const settings = useSuspense(getReaderSettings);
+  return (
+    <ReadingHelpSettings
+      settings={settings}
+      onChange={(changes) => void ctrl.fetch(saveReaderSettings, changes)}
+    />
   );
 }
 

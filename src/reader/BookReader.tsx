@@ -49,6 +49,7 @@ import { Page } from '@/ui/Page';
 import { PageTitle } from '@/ui/PageTitle';
 import { ReadToMe } from '@/ui/ReadToMe';
 import { tapSize } from '@/ui/tapSize';
+import { useShowing } from '@/ui/useInFront';
 import { schoolGrades, wordStretches } from '@/words/grades';
 
 import { BookHero } from './BookHero';
@@ -62,6 +63,8 @@ import { ReadAloudTurn } from './ReadAloudTurn';
 import { ReadingHelpSettings } from './ReadingHelpSettings';
 import { Question } from './Question';
 import {
+  asksReadingHelp,
+  countSameHelp,
   getBookmark,
   getReaderSettings,
   pageWaits,
@@ -166,6 +169,8 @@ function BookFlow({
    */
   const [changes, setChanges] = useState<Partial<ReaderSettingsValues>>({});
   const hero = { ...settings, ...changes };
+  // Reading help knows English words only.
+  const askHelp = language === 'en' && asksReadingHelp(settings);
   const [place, setPlace] = useState<Place>({ at: 'cover' });
   const [progress, setProgress] = useState<Progress>({ picks: [], keptGoing: false });
   /** Steps whose page the child has read aloud (or skipped), so they turn freely now. */
@@ -190,6 +195,9 @@ function BookFlow({
   /** Stops the page being read with 🔊 by day; turning or closing the page does too. */
   const stopPage = useRef<(() => void) | undefined>(undefined);
   useEffect(() => () => stopPage.current?.(), [place]);
+  // Settings can open over a page: its voice stops, and at night starts the page over after.
+  const showing = useShowing();
+  useEffect(() => () => stopPage.current?.(), [showing]);
 
   const questions = night ? nightQuestions[modes.nightInteraction] : Infinity;
   const steps = bookSteps(story, { rest: night, questions });
@@ -204,14 +212,14 @@ function BookFlow({
   const restAt = steps.findIndex((step) => step.kind === 'rest');
 
   /** Saves what the cover changed, with the name box's text once any blocked words are out. */
-  function keepHero(heroName: string) {
-    const named = { ...changes, name: heroName.trim() };
+  function keepHero(heroName: string, more?: Partial<ReaderSettingsValues>) {
+    const named = { ...changes, name: heroName.trim(), ...more };
     setChanges(named);
     void ctrl.fetch(saveReaderSettings, named).then(() => setChanges({}));
   }
 
   function open(heroName: string, from: number, picks: readonly number[]) {
-    keepHero(heroName);
+    keepHero(heroName, askHelp ? { sameHelp: countSameHelp(settings, changes) } : undefined);
     setProgress({
       picks: withStoryPicks(story, questions, picks),
       keptGoing: restAt >= 0 && from > restAt,
@@ -283,6 +291,7 @@ function BookFlow({
         hero={hero}
         onHeroChange={(more) => setChanges((earlier) => ({ ...earlier, ...more }))}
         known={settings.name !== ''}
+        askHelp={askHelp}
         resumeAt={resumeAt}
         night={night}
         onOpen={(heroName) => open(heroName, 0, [])}
@@ -658,7 +667,7 @@ function BookFlow({
         name={name}
         page={steps.slice(0, current).filter((step) => step.kind === 'page').length}
         pages={pages.length}
-        text={narration}
+        text={showing ? narration : undefined}
         language={language}
         at={current}
         replay={replay}
@@ -761,7 +770,7 @@ function StoriesAsleep({ name, count }: { readonly name: string; readonly count:
           <Inline gap="3" wrap="wrap" justify="center">
             <Link href="/grown-ups" asChild>
               <Button tone="neutral" variant="ghost" size="md">
-                ⚙️ For grown-ups
+                ⚙️ Settings
               </Button>
             </Link>
             <Link href="/" asChild>
@@ -782,6 +791,7 @@ function Cover({
   hero,
   onHeroChange,
   known,
+  askHelp,
   resumeAt,
   night,
   onOpen,
@@ -793,6 +803,8 @@ function Cover({
   readonly onHeroChange: (changes: Partial<ReaderSettingsValues>) => void;
   /** Setup or an earlier book already saved the child's name, so the cover doesn't ask again. */
   readonly known: boolean;
+  /** Whether the reading help box shows. */
+  readonly askHelp: boolean;
   /** The step a bookmark saved, or 0 for none. */
   readonly resumeAt: number;
   readonly night: boolean;
@@ -902,10 +914,7 @@ function Cover({
           </Inline>
         )}
 
-        {/* Reading help knows English words only. */}
-        {(book.language ?? 'en') === 'en' ? (
-          <ReadingHelpSettings settings={hero} onChange={onHeroChange} />
-        ) : null}
+        {askHelp ? <ReadingHelpSettings onCover settings={hero} onChange={onHeroChange} /> : null}
 
         <Inline gap="3" wrap="wrap">
           {resumeAt > 0 ? (
