@@ -5066,6 +5066,26 @@ export const library: readonly LibraryEntry[] = [
     load: () => import('./starter/opal-and-the-grey-day'),
   },
   {
+    id: 'sisters-who-knitted-the-snow',
+    title: 'The Sisters Who Knitted the Snow',
+    mood: 'daytime',
+    genre: 'magic',
+    blurb:
+      'Rilla knits fast and holey, Odile knits slow and perfect, and the valley needs its first snow by tonight. When the sisters snip their wool in half, {name} has to find out what a snowflake is really made of.',
+    pages: 16,
+    load: () => import('./starter/sisters-who-knitted-the-snow'),
+  },
+  {
+    id: 'night-we-listened-to-the-waves',
+    title: 'The Night We Listened to the Waves',
+    mood: 'bedtime',
+    genre: 'adventure',
+    blurb:
+      'Clouds hide the stars on a night sail in the Marshall Islands. To reach baby Mina’s first birthday, {name} helps chatty Selina get quiet enough to feel the way in the waves, as sailors there really learned to do.',
+    pages: 16,
+    load: () => import('./starter/night-we-listened-to-the-waves'),
+  },
+  {
     id: 'how-lumis-tail-learned-to-glow',
     title: 'How Lumi’s Tail Learned to Glow',
     mood: 'bedtime',

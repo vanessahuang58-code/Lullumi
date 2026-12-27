@@ -22,6 +22,7 @@ import b20 from './batch-20.mjs';
 import b21 from './batch-21.mjs';
 import b22 from './batch-22.mjs';
 import b23 from './batch-23.mjs';
+import b24 from './batch-24.mjs';
 
 export default {
   ...b01,
@@ -47,4 +48,5 @@ export default {
   ...b21,
   ...b22,
   ...b23,
+  ...b24,
 };

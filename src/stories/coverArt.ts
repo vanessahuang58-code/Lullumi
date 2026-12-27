@@ -445,6 +445,7 @@ import coverNightTheDrummerLostHisVoice from '@/assets/covers/night-the-drummer-
 import coverNightTheMatarikiStarsCameBack from '@/assets/covers/night-the-matariki-stars-came-back.webp';
 import coverNightTrainToDreamland from '@/assets/covers/night-train-to-dreamland.webp';
 import coverNightWatchOwls from '@/assets/covers/night-watch-owls.webp';
+import coverNightWeListenedToTheWaves from '@/assets/covers/night-we-listened-to-the-waves.webp';
 import coverNoFoxHereSaidElwoodChipwhistle from '@/assets/covers/no-fox-here-said-elwood-chipwhistle.webp';
 import coverNoJobTooTiny from '@/assets/covers/no-job-too-tiny.webp';
 import coverNobodyFixedIt from '@/assets/covers/nobody-fixed-it.webp';
@@ -596,6 +597,7 @@ import coverSirGnarlwoodThickbarkMustNeverHaveATantrum from '@/assets/covers/sir
 import coverSirGulpwellWantsAKing from '@/assets/covers/sir-gulpwell-wants-a-king.webp';
 import coverSirRodneyRattlebadgeOnlyWantsFootprints from '@/assets/covers/sir-rodney-rattlebadge-only-wants-footprints.webp';
 import coverSirZebulonWhinemoreIsVeryHeavyActually from '@/assets/covers/sir-zebulon-whinemore-is-very-heavy-actually.webp';
+import coverSistersWhoKnittedTheSnow from '@/assets/covers/sisters-who-knitted-the-snow.webp';
 import coverSkerryAndSpudHaveAWobblyFeeling from '@/assets/covers/skerry-and-spud-have-a-wobbly-feeling.webp';
 import coverSleepySeaCliff from '@/assets/covers/sleepy-sea-cliff.webp';
 import coverSleepySnowGlobe from '@/assets/covers/sleepy-snow-globe.webp';
@@ -1214,6 +1216,7 @@ export const coverArt: Readonly<Record<string, number>> = {
   'night-the-matariki-stars-came-back': coverNightTheMatarikiStarsCameBack,
   'night-train-to-dreamland': coverNightTrainToDreamland,
   'night-watch-owls': coverNightWatchOwls,
+  'night-we-listened-to-the-waves': coverNightWeListenedToTheWaves,
   'no-fox-here-said-elwood-chipwhistle': coverNoFoxHereSaidElwoodChipwhistle,
   'no-job-too-tiny': coverNoJobTooTiny,
   'nobody-fixed-it': coverNobodyFixedIt,
@@ -1370,6 +1373,7 @@ export const coverArt: Readonly<Record<string, number>> = {
   'sir-gulpwell-wants-a-king': coverSirGulpwellWantsAKing,
   'sir-rodney-rattlebadge-only-wants-footprints': coverSirRodneyRattlebadgeOnlyWantsFootprints,
   'sir-zebulon-whinemore-is-very-heavy-actually': coverSirZebulonWhinemoreIsVeryHeavyActually,
+  'sisters-who-knitted-the-snow': coverSistersWhoKnittedTheSnow,
   'skerry-and-spud-have-a-wobbly-feeling': coverSkerryAndSpudHaveAWobblyFeeling,
   'sleepy-sea-cliff': coverSleepySeaCliff,
   'sleepy-snow-globe': coverSleepySnowGlobe,
