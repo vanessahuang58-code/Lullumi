@@ -5071,7 +5071,7 @@ export const library: readonly LibraryEntry[] = [
     mood: 'daytime',
     genre: 'magic',
     blurb:
-      'Rilla knits fast and holey, Odile knits slow and perfect, and the valley needs its first snow by tonight. When the sisters snip their wool in half, {name} has to find out what a snowflake is really made of.',
+      'Two sisters knit clouds into snow with the magic in their hands. Rilla’s magic is wild, Odile’s is neat, and when they stop sharing it, {name} has to find out what makes snow warm.',
     pages: 16,
     load: () => import('./starter/sisters-who-knitted-the-snow'),
   },
@@ -5081,7 +5081,7 @@ export const library: readonly LibraryEntry[] = [
     mood: 'bedtime',
     genre: 'adventure',
     blurb:
-      'Clouds hide the stars on a night sail in the Marshall Islands. To reach baby Mina’s first birthday, {name} helps chatty Selina get quiet enough to feel the way in the waves, as sailors there really learned to do.',
+      'Selina has water magic that splashes whenever she talks, and she talks a lot. When clouds hide the stars on a night sail in the Marshall Islands, {name} helps her calm the water so they can feel the way in the waves, as sailors there really learned to do.',
     pages: 16,
     load: () => import('./starter/night-we-listened-to-the-waves'),
   },
