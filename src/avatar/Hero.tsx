@@ -32,6 +32,8 @@ import {
   patternInk,
   patternsFor,
   skinTones,
+  skinDepth,
+  smiles,
   styleUnderHat,
   type Garment,
   type HairMagic,
@@ -89,7 +91,16 @@ const headFrame = { hairBehind: 0, shadeBehind: 1, skin: 2, hair: 3, shade: 4, c
 const magicFrame = { behind: [0, 1], hairBehind: 2, hair: 3, over: [4, 5], count: 6 } as const;
 /** The jaw, over the head's skin and under the hair. */
 const jawFrame = { skin: 0, ink: 1, count: 2 } as const;
-const faceFrame = { blush: 0, iris: 1, features: 2, lids: 3, lashes: 4, count: 5 } as const;
+/** Eyes, then the blush and the marks (brows and nose) once per depth of skin. */
+const faceFrame = {
+  iris: 1,
+  eyes: 2,
+  lids: 3,
+  lashes: 4,
+  blush: [0, 6, 8],
+  marks: [5, 7, 9],
+  count: 10,
+} as const;
 const legFrame = { skin: 0, shade: 1, count: 2 } as const;
 /** The leg going into the shoe, then the shoe. Boots have it all again, cut to stay under a hem. */
 const shoeFrame = { skin: 0, shape: 1, shade: 2, count: 3 } as const;
@@ -344,6 +355,7 @@ function Head({
   const { box } = face;
   const sheets = kidSheets[look.kid].faces[look.faceShape]!;
   const paint = { source: sheets.face, count: faceFrame.count };
+  const depth = skinDepth(look.skin);
   const jaw = { source: sheets.jaw, box: face.jaw, count: jawFrame.count };
   const underHair = hairOverLobe[kidLayers[look.kid].hair[look.hairStyle]!];
   return (
@@ -351,14 +363,15 @@ function Head({
       <Frame {...sheet} index={headFrame.skin} tint={skin} />
       <Frame {...jaw} index={jawFrame.skin} tint={skin} />
       <Frame {...jaw} index={jawFrame.ink} />
-      <Frame {...paint} box={box} index={faceFrame.blush} />
+      <Frame {...paint} box={box} index={faceFrame.blush[depth]} />
       <Freckles kid={look.kid} face={face} amount={look.freckles} />
       <Frame {...paint} box={box} index={faceFrame.iris} tint={eyeColors[look.eye]![1]} />
-      <Frame {...paint} box={box} index={faceFrame.features} />
+      <Frame {...paint} box={box} index={faceFrame.eyes} />
+      <Frame {...paint} box={box} index={faceFrame.marks[depth]} />
       <Fitted
         source={smileSheet}
         sheet="smiles"
-        index={look.smile}
+        index={look.smile + depth * smiles.length}
         face={face}
         at={face.mouth}
         scale={1}
