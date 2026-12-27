@@ -26,6 +26,7 @@ import { StyleSheet, Text as Words, View, type TextInput } from 'react-native';
 import { AccountPerks } from '@/account/AccountPerks';
 import { accounts } from '@/account/accounts';
 import { SignUpButton } from '@/account/SignUpButton';
+import { voicePromise } from '@/family/promise';
 import { tellAGrownUp, TuckedAway } from '@/safety/KindNotes';
 import { brand, lavender, schemeSurfaces } from '@/theme/palette';
 import { themes } from '@/theme/themes';
@@ -121,11 +122,14 @@ function SayIdea({
   }, [byKeyboard]);
   if (mic === 'listening') {
     return (
-      <Inline gap="3" align="center" wrap="wrap">
-        <Button tone="accent" size="lg" onPress={spoken?.stop}>
-          👂 Listening… tap when done
-        </Button>
-      </Inline>
+      <Stack gap="2">
+        <Inline gap="3" align="center" wrap="wrap">
+          <Button tone="accent" size="lg" onPress={spoken?.stop}>
+            👂 Listening… tap when done
+          </Button>
+        </Inline>
+        <VoicePromise mic={mic} />
+      </Stack>
     );
   }
   return (
@@ -153,7 +157,17 @@ function SayIdea({
         </Button>
         {mic === 'readying' ? <Spinner size="sm" /> : null}
       </Inline>
+      {spoken ? <VoicePromise mic={mic} /> : null}
     </Stack>
+  );
+}
+
+/** What happens to the child's voice, for a grown-up reading along. */
+function VoicePromise({ mic }: { readonly mic: StoryStarter['spoken']['mic'] }) {
+  return (
+    <Text role="bodySm" tone="secondary" testID="voice-promise">
+      {mic === 'keyboard' ? voicePromise.keyboard : voicePromise.beside}
+    </Text>
   );
 }
 

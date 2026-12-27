@@ -3,6 +3,8 @@ import { StyleSheet } from 'react-native';
 
 import { brand } from '@/theme/palette';
 
+import { voicePromise } from './promise';
+
 /**
  * What Lullumi promises a family, each with a tap-for-more note. It is the
  * notice a parent agrees to (COPPA): draft wording, which a lawyer reviews
@@ -12,7 +14,12 @@ const promises = [
   {
     icon: '📱',
     text: 'Your child’s details stay on this device.',
-    more: 'We don’t send them to us, so removing Lullumi or clearing its data on this device deletes them for good.',
+    more: 'We don’t send them to us, so removing Lullumi or clearing its data on this device deletes them for good. They don’t move to another phone or tablet yet, even when you log in.',
+  },
+  {
+    icon: '🎙️',
+    text: voicePromise.short,
+    more: voicePromise.more,
   },
   {
     icon: '🔑',

@@ -51,6 +51,15 @@ const music = ({ on = true, lightsOut = false } = {}) => (
     {lightsOut && <LightsOut />}
   </BackgroundMusic>
 );
+const show = (hidden: boolean) => {
+  jest.spyOn(document, 'hidden', 'get').mockReturnValue(hidden);
+  document.dispatchEvent(new Event('visibilitychange'));
+};
+const withMic = (on: boolean) => (
+  <BackgroundMusic mode="day" on>
+    <Microphone on={on} />
+  </BackgroundMusic>
+);
 const settle = () => act(() => jest.advanceTimersByTime(1500));
 
 beforeEach(() => {
@@ -99,11 +108,6 @@ describe('background music', () => {
   });
 
   it('stops while a microphone listens, and comes back after', () => {
-    const withMic = (on: boolean) => (
-      <BackgroundMusic mode="day" on>
-        <Microphone on={on} />
-      </BackgroundMusic>
-    );
     const { rerender } = render(withMic(false));
     settle();
     const beat = mockPlayers[0];
@@ -113,11 +117,20 @@ describe('background music', () => {
     expect(beat?.playing).toBe(true);
   });
 
+  it('stays quiet when a microphone stops in a hidden tab, until the tab is back', () => {
+    const { rerender } = render(withMic(false));
+    settle();
+    const beat = mockPlayers[0];
+    rerender(withMic(true));
+    show(true);
+    rerender(withMic(false));
+    expect(beat?.playing).toBe(false);
+    show(false);
+    expect(beat?.playing).toBe(true);
+    jest.restoreAllMocks();
+  });
+
   it('rests while the phone is locked or another app is open, and goes on after', () => {
-    const show = (hidden: boolean) => {
-      jest.spyOn(document, 'hidden', 'get').mockReturnValue(hidden);
-      document.dispatchEvent(new Event('visibilitychange'));
-    };
     render(music());
     settle();
     const [beat, tune] = mockPlayers;
