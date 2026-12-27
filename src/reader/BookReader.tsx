@@ -14,21 +14,18 @@ import {
   nightOf,
   type ModeSettings,
 } from '@/modes/settings';
-import { givesSticker, Stickers, StickersTip } from '@/modes/Stickers';
 import { timeOfDay } from '@/modes/time';
-import {
-  finishDayStory,
-  getTreasure,
-  readPageAloud,
-  storySticker,
-  type Sticker,
-} from '@/modes/treasure';
 import { useClock, useTimeOfDay } from '@/modes/useMode';
 import { canPrint } from '@/print/printBook';
 import { PrintSetup } from '@/print/PrintSetup';
 import { getAvatarLook } from '@/avatar/look';
 import { MysteryPrize } from '@/prizes/MysteryPrize';
-import { countBookForPrizes, getPrizes, prizesLeft } from '@/prizes/prizes';
+import { finishReading, getGoals } from '@/goals/goals';
+import { getPrizes, prizesLeft } from '@/prizes/prizes';
+import { StickerPage } from '@/stickers/StickerPage';
+import { playful } from '@/theme/palette';
+import { earnedBy, getStickers, type Earned } from '@/stickers/stickers';
+import { stickerWords } from '@/stickers/words';
 import type { Narration } from '@/reading/recordedVoice';
 import { hush, isSpeaking, narrateAs, say } from '@/reading/speech';
 import { useStoryteller } from '@/reading/useStoryteller';
@@ -45,6 +42,7 @@ import {
   withName,
 } from '@/stories/starter/reading';
 import { buttonGlow } from '@/ui/buttonGlow';
+import { SparkButton, SparkLink } from '@/ui/SparkLink';
 import { Choices } from '@/ui/Choices';
 import { GlowHeading } from '@/ui/GlowHeading';
 import { Page } from '@/ui/Page';
@@ -124,12 +122,13 @@ const quietChecks = 30;
 
 /**
  * Which screen shows: the cover, a step of the book, goodnight after a
- * bookmark, or getting the book ready to print.
+ * bookmark, the sticker page, or getting the book ready to print.
  */
 type Place =
   | { readonly at: 'cover' }
   | { readonly at: 'step'; readonly step: number }
   | { readonly at: 'saved' }
+  | { readonly at: 'stickers' }
   | { readonly at: 'print' };
 
 function BookFlow({
@@ -155,7 +154,8 @@ function BookFlow({
   const bookmark = useSuspense(getBookmark, { book: story.id });
   const nightKey = useClock(nightOf);
   const tonight = useSuspense(getTonight, { night: nightKey });
-  const treasure = useSuspense(getTreasure);
+  const { reads } = useSuspense(getStickers);
+  const goals = useSuspense(getGoals);
   const prizes = useSuspense(getPrizes);
   const look = useSuspense(getAvatarLook);
   const [prizeFor] = prizes.waiting;
@@ -176,10 +176,10 @@ function BookFlow({
   const [help, setHelp] = useState({ word: '', spoken: '' });
   /** A grown-up turned the lights back on after lights-off listening. */
   const [lightsOn, setLightsOn] = useState(false);
-  /** The sticker this reading earned, once it reaches the end. */
-  const [fresh, setFresh] = useState<Sticker | undefined>(undefined);
-  /** Whether this reading reached the end and was counted. */
-  const [finished, setFinished] = useState(false);
+  /** Steps whose page the child read out loud this reading. */
+  const aloudSteps = useRef(new Set<number>());
+  /** What this reading earned, once it reached the end and was counted. */
+  const [earned, setEarned] = useState<Earned>();
   /** Steps whose page already counted toward the child's word stars this reading. */
   const [metSteps, setMetSteps] = useState<ReadonlySet<number>>(() => new Set());
   /** Night: steps whose page the narrator has finished reading, pause included. */
@@ -218,8 +218,8 @@ function BookFlow({
     });
     setReadSteps(new Set());
     setLightsOn(false);
-    setFresh(undefined);
-    setFinished(false);
+    aloudSteps.current = new Set();
+    setEarned(undefined);
     setMetSteps(new Set());
     setHeardSteps(new Set());
     setPlace({ at: 'step', step: from });
@@ -233,22 +233,23 @@ function BookFlow({
 
   /**
    * The book reached its end: it opens from the cover next time, and counts
-   * once per reading, toward tonight's stories and as a sticker in Day mode.
+   * once per reading, toward tonight's stories, stickers, mystery prizes and goals.
    */
   function finishBook() {
     if (bookmark.step !== 0) {
       void ctrl.fetch(saveBookmark, { id: story.id, step: 0, picks: [] });
     }
-    if (finished) return;
-    setFinished(true);
+    if (earned) return;
+    const reading = {
+      story: story.id,
+      pages: steps.filter((step) => step.kind === 'page').length,
+      aloudPages: aloudSteps.current.size,
+      canHear: language === 'en',
+    };
+    setEarned(earnedBy(reading, reads));
     void ctrl.fetch(countBookRead);
-    void ctrl.fetch(countBookForPrizes, { story: story.id });
+    void ctrl.fetch(finishReading, reading);
     if (limited) void ctrl.fetch(finishNightStory, { night: nightKey });
-    if (!night && givesSticker(story.id)) {
-      const sticker = storySticker(story.id);
-      if (!treasure.stickers.includes(sticker)) setFresh(sticker);
-      void ctrl.fetch(finishDayStory, { story: story.id });
-    }
   }
 
   function pick(choice: number, option: number, at: number) {
@@ -321,6 +322,23 @@ function BookFlow({
     );
   }
 
+  if (place.at === 'stickers') {
+    return (
+      <StickerPage
+        earned={earned}
+        language={language}
+        footer={
+          <Inline gap="3" justify="center" wrap="wrap">
+            <SparkButton soft onPress={() => setPlace({ at: 'cover' })}>
+              {copy.readAgain}
+            </SparkButton>
+            <SparkLink href="/library">{copy.shelf}</SparkLink>
+          </Inline>
+        }
+      />
+    );
+  }
+
   const pages = storyPages(story, version, name);
   // Word cards, word games and listening to the child read know English words only.
   const english = language === 'en';
@@ -384,12 +402,18 @@ function BookFlow({
   /** The child read the page aloud (`read`) or skipped it: the next page opens. */
   function readIt(read: boolean) {
     meetWordStars(current);
-    // Reading aloud by day earns a magic star, and every few pages a sticker.
-    if (read && !night) void ctrl.fetch(readPageAloud);
+    if (read) aloudSteps.current.add(current);
     setReadSteps(new Set(readSteps).add(current));
     setTurning(false);
     if (next !== undefined) goTo(next);
   }
+
+  // What bedtime saves for the day, in one calm line.
+  const inTheMorning = prizeWaits
+    ? copy.prizeInTheMorning
+    : earned === 'tryAloud'
+      ? stickerWords[language].earned.tryAloud
+      : stickerWords[language].inTheMorning;
 
   const locked = next !== undefined && waitsForReading(current);
   const currentStep = shown[current];
@@ -399,7 +423,7 @@ function BookFlow({
   const lastPageAt = steps.findLastIndex((step) => step.kind === 'page');
   const lastPage = steps[lastPageAt];
   const lightsOffHere = night && modes.lightsOff && !lightsOn;
-  const inTheDark = lightsOffHere && (current === lastPageAt || (current > lastPageAt && finished));
+  const inTheDark = lightsOffHere && (current === lastPageAt || (current > lastPageAt && !!earned));
   // At night the narrator reads every page aloud, except the one heard in the dark.
   const narration = night && !inTheDark ? currentText : undefined;
   // ...and the next page waits until it has.
@@ -473,24 +497,44 @@ function BookFlow({
             <Suspense fallback={null}>{english ? <HowItFelt /> : null}</Suspense>
             {night ? (
               // Bedtime ends calmly: the boxes wait on the home page for the day.
-              prizeWaits ? (
-                <Inline gap="3" align="center" justify="center" wrap="nowrap">
-                  <Text role="body" style={[styles.center, { flexShrink: 1 }]}>
-                    {copy.prizeInTheMorning}
-                  </Text>
-                  <ReadToMe
-                    size="small"
-                    language={language}
-                    text={copy.prizeInTheMorning}
-                    label={copy.prize.readItToMe}
-                  />
-                </Inline>
-              ) : null
+              <Inline gap="3" align="center" justify="center" wrap="nowrap">
+                <Text role="body" style={[styles.center, styles.shrink]}>
+                  {inTheMorning}
+                </Text>
+                <ReadToMe
+                  size="small"
+                  language={language}
+                  text={inTheMorning}
+                  label={copy.readItToMe}
+                />
+              </Inline>
             ) : (
               <>
-                {fresh ? (
+                {earned ? (
+                  <>
+                    <Inline gap="3" align="center" justify="center" wrap="nowrap">
+                      <Text style={[styles.center, styles.shrink, styles.won]}>
+                        {stickerWords[language].earned[earned]}
+                      </Text>
+                      <ReadToMe
+                        size="small"
+                        language={language}
+                        text={stickerWords[language].earned[earned]}
+                        label={copy.readItToMe}
+                      />
+                    </Inline>
+                    {earned === 'tryAloud' ? null : (
+                      <Inline justify="center">
+                        <SparkButton onPress={() => setPlace({ at: 'stickers' })}>
+                          {stickerWords[language].open}
+                        </SparkButton>
+                      </Inline>
+                    )}
+                  </>
+                ) : null}
+                {goals.news.some(({ gave }) => gave === 'star') ? (
                   <Text role="label" style={styles.center}>
-                    {copy.newSticker}
+                    {copy.goalStar}
                   </Text>
                 ) : null}
                 {/* One game at a time: a mystery prize takes the claw machine's turn. */}
@@ -498,14 +542,11 @@ function BookFlow({
                   <MysteryPrize
                     words={copy.prize}
                     language={language}
-                    otherwise={<ClawMachine words={copy.claw} />}
+                    otherwise={
+                      earned && earned !== 'tryAloud' ? <ClawMachine words={copy.claw} /> : null
+                    }
                   />
                 </Suspense>
-                <Inline gap="2" align="center" justify="center">
-                  <Text role="label">{copy.stickerBook}</Text>
-                  <StickersTip words={copy.stickersTip} />
-                </Inline>
-                <Stickers stickers={treasure.stickers} fresh={fresh} />
               </>
             )}
           </Ending>
@@ -563,6 +604,21 @@ function BookFlow({
         >
           🔊
         </Button>
+        {night ? null : (
+          <Button
+            variant="ghost"
+            tone="neutral"
+            size="lg"
+            accessibilityLabel={copy.readAloud}
+            disabled={!english || currentStep?.kind !== 'page' || readSteps.has(current)}
+            onPress={() => {
+              stopPage.current?.();
+              setTurning(true);
+            }}
+          >
+            🎤
+          </Button>
+        )}
         <Button
           variant={locked || hearing ? 'outline' : 'soft'}
           tone="accent"
@@ -1032,6 +1088,7 @@ const styles = StyleSheet.create({
   blurb: { flex: 1 },
   // Plain lettering, not the display face: a child just learning to read reads this.
   ask: { fontSize: 24, lineHeight: 32, textAlign: 'center' },
+  won: { fontFamily: playful, fontSize: 20, lineHeight: 26 },
   shrink: { flexShrink: 1 },
   starring: { fontWeight: '700' },
   center: { textAlign: 'center' },

@@ -11,7 +11,7 @@ import { MyHero } from '@/avatar/MyHero';
 import { welcome } from '@/info/content';
 import { timeForMood } from '@/modes/useMode';
 import { useModeChoice } from '@/modes/useModeChoice';
-import { StickerShelf } from '@/modes/StickerShelf';
+import { GoalShelf } from '@/goals/GoalShelf';
 import { PrizeShelf } from '@/prizes/PrizeShelf';
 import { getReaderSettings } from '@/reader/settings';
 import { getSafetyLog, needsGrownUp } from '@/safety/safetyNotes';
@@ -74,7 +74,7 @@ export function Home() {
         <View style={styles.stories}>
           <TimeOfDay />
           <PrizeShelf />
-          <StickerShelf />
+          <GoalShelf />
           <HomeStarter />
         </View>
       </Band>

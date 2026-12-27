@@ -14,6 +14,8 @@ const titles: Readonly<Record<string, string>> = {
   '/friend': 'Meet the crew',
   '/read': 'Read a story',
   '/words': 'My word stars',
+  '/stickers': 'My stickers',
+  '/goals': 'My goals',
   '/make': 'Make a story',
   '/try': 'Try your own story',
   '/grown-ups': 'For grown-ups',

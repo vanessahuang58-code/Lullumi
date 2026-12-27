@@ -1,6 +1,5 @@
 import type { Language } from '@/language/language';
 import type { ClawWords } from '@/modes/ClawMachine';
-import { englishTip, type StickersTipWords } from '@/modes/Stickers';
 import { englishPrizeWords, type PrizeWords } from '@/prizes/MysteryPrize';
 import { tellAGrownUp, tuckedAway } from '@/safety/KindNotes';
 import { farewell } from '@/stories/starter/reading';
@@ -60,9 +59,8 @@ export interface ReaderWords {
   readonly forGrownUps: (lesson: string) => string;
   readonly readAgain: string;
   readonly shelf: string;
-  readonly newSticker: string;
-  readonly stickerBook: string;
-  readonly stickersTip: StickersTipWords;
+  readonly readAloud: string;
+  readonly goalStar: string;
   readonly claw: ClawWords;
   readonly prize: PrizeWords;
   /** At bedtime, when a mystery prize was earned. */
@@ -124,14 +122,12 @@ const en: ReaderWords = {
   forGrownUps: (lesson) => `For grown-ups: ${lesson}`,
   readAgain: '↺ Read again',
   shelf: '📚 Back to the shelf',
-  newSticker: '⭐ New sticker!',
-  stickerBook: '📒 My sticker book',
-  stickersTip: englishTip,
+  readAloud: 'Read this page out loud',
+  goalStar: '⭐ You reached a goal, so you won a star!',
   claw: {
-    pickACapsule: '🕹️ Galaxy claw machine: pick a capsule!',
+    pickACapsule: '🕹️ Pick a capsule to see who is on your new sticker!',
     capsule: (number) => `Capsule ${number}`,
-    won: (sticker) => `You got a sticker ${sticker}!`,
-    wonRare: (sticker) => `Wow, a rare sticker ${sticker}!`,
+    won: (sticker) => `You got ${sticker}!`,
   },
   prize: englishPrizeWords,
   prizeInTheMorning:
@@ -198,21 +194,16 @@ const es: ReaderWords = {
   forGrownUps: (lesson) => `Para los adultos: ${lesson}`,
   readAgain: '↺ Leer otra vez',
   shelf: '📚 Volver al librero',
-  newSticker: '⭐ ¡Calcomanía nueva!',
-  stickerBook: '📒 Mi álbum de calcomanías',
-  stickersTip: {
-    label: 'Sobre las calcomanías',
-    about:
-      'Termina un libro para ganar una calcomanía. Leer en voz alta gana calcomanías brillantes y estrellas mágicas.',
-  },
+  readAloud: 'Leer esta página en voz alta',
+  goalStar: '⭐ ¡Cumpliste una meta y ganaste una estrella!',
   claw: {
-    pickACapsule: '🕹️ La garra de la galaxia: ¡elige una cápsula!',
+    pickACapsule: '🕹️ ¡Elige una cápsula para ver quién sale en tu calcomanía!',
     capsule: (number) => `Cápsula ${number}`,
-    won: (sticker) => `¡Ganaste una calcomanía ${sticker}!`,
-    wonRare: (sticker) => `¡Guau, una calcomanía rara ${sticker}!`,
+    won: (sticker) => `¡Te tocó ${sticker}!`,
   },
   prize: {
     youGotOne: '¡Ganaste un premio sorpresa para tu avatar!',
+    goal: '¡Cumpliste una meta!',
     themes: {
       halloween: 'Leíste un cuento de sustos, así que este premio es de Halloween.',
       sea: 'Leíste un cuento del mar, así que este premio es del océano.',
@@ -289,20 +280,16 @@ const zh: ReaderWords = {
   forGrownUps: (lesson) => `给大人的话：${lesson}`,
   readAgain: '↺ 再读一遍',
   shelf: '📚 回到书架',
-  newSticker: '⭐ 新贴纸！',
-  stickerBook: '📒 我的贴纸本',
-  stickersTip: {
-    label: '贴纸怎么来',
-    about: '读完一本书就能得到一张贴纸。大声朗读还能得到闪亮的贴纸和魔法星星。',
-  },
+  readAloud: '大声读这一页',
+  goalStar: '⭐ 你完成了一个目标，得到一颗星星！',
   claw: {
-    pickACapsule: '🕹️ 银河抓娃娃机：选一个扭蛋吧！',
+    pickACapsule: '🕹️ 选一个扭蛋，看看新贴纸上是谁！',
     capsule: (number) => `扭蛋${number}`,
-    won: (sticker) => `你得到了一张贴纸${sticker}！`,
-    wonRare: (sticker) => `哇，一张稀有贴纸${sticker}！`,
+    won: (sticker) => `你得到了${sticker}！`,
   },
   prize: {
     youGotOne: '你的小人得到了一份神秘奖品！',
+    goal: '你完成了一个目标！',
     themes: {
       halloween: '你读了一本万圣节风格的书，所以这是一份万圣节奖品。',
       sea: '你读了一个大海的故事，所以这是一份海洋奖品。',

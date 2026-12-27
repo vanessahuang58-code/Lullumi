@@ -32,6 +32,8 @@ import {
 /** What the mystery boxes say, in the book's language. */
 export interface PrizeWords {
   readonly youGotOne: string;
+  /** Why, when a goal gave it. */
+  readonly goal: string;
   /** Why, when a kind of book gave it. */
   readonly themes: Readonly<Record<PrizeTheme, string>>;
   readonly pickABox: string;
@@ -48,6 +50,7 @@ export interface PrizeWords {
 
 export const englishPrizeWords: PrizeWords = {
   youGotOne: 'You got a mystery prize for your avatar!',
+  goal: 'You reached a goal!',
   themes: {
     halloween: 'You read a spooky book, so this one is a Halloween prize.',
     sea: 'You read a sea story, so this one is an ocean prize.',
@@ -73,10 +76,13 @@ export function MysteryPrize({
   words = englishPrizeWords,
   language,
   otherwise = null,
+  frame = (present) => present,
 }: {
   readonly words?: PrizeWords;
   readonly language?: Language | undefined;
   readonly otherwise?: ReactNode;
+  /** What goes round the boxes, so nothing is drawn when none waits. */
+  readonly frame?: (present: ReactNode) => ReactNode;
 }) {
   const { waiting } = useSuspense(getPrizes);
   /** The prize being opened, kept while its box is open though it no longer waits. */
@@ -84,7 +90,7 @@ export function MysteryPrize({
   const [open, setOpen] = useState(false);
   const [reason] = waiting;
   if (!open && !reason) return otherwise;
-  return (
+  return frame(
     <Boxes
       key={opened}
       reason={reason ?? 'books'}
@@ -100,7 +106,7 @@ export function MysteryPrize({
             }
           : undefined
       }
-    />
+    />,
   );
 }
 
@@ -193,7 +199,12 @@ function Boxes({
 
   // A theme whose prizes are all won gives any prize, so the boxes don't claim the theme.
   const themed = prizes.every((prize) => prize.theme === reason);
-  const why = reason === 'books' || !themed ? undefined : words.themes[reason];
+  const why =
+    reason === 'goal'
+      ? words.goal
+      : reason === 'books' || !themed
+        ? undefined
+        : words.themes[reason];
   return (
     <Stack gap="4" align="center" style={styles.full}>
       <Text role="heading" style={styles.center}>

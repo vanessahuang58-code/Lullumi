@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
 import { MusicCorner } from '@/modes/MusicButton';
+import { StickerMeter } from '@/stickers/StickerMeter';
 
 import { SideMenu } from './SideMenu';
 
@@ -43,7 +44,9 @@ export function BandPage({ children }: { readonly children: ReactNode }) {
     <View style={styles.page}>
       <ScrollView>
         {children}
-        <MusicCorner />
+        <MusicCorner>
+          <StickerMeter />
+        </MusicCorner>
       </ScrollView>
       <SideMenu />
     </View>

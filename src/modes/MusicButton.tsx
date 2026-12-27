@@ -1,5 +1,6 @@
 import { useController } from '@data-client/react';
 import { a11yState, Pressable, Text } from '@reactive/silk-native';
+import type { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { brand } from '@/theme/palette';
@@ -31,17 +32,18 @@ export function MusicButton() {
   );
 }
 
-/** The button in a page's top right corner. Goes after the content, so the page's own controls come first. */
-export function MusicCorner() {
+/** The button in a page's top right corner. Goes after the content, so the page's own controls come first. `children` go beside it. */
+export function MusicCorner({ children }: { readonly children?: ReactNode }) {
   return (
     <View style={styles.corner}>
+      {children}
       <MusicButton />
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  corner: { position: 'absolute', top: 8, right: 12 },
+  corner: { position: 'absolute', top: 8, right: 12, flexDirection: 'row', gap: 8 },
   // Dark glass, so it reads on the sky, on cream paper and over a picture.
   button: {
     width: 44,

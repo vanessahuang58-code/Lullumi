@@ -21,8 +21,8 @@ export const booksPerPrize = 10;
 /** Boxes to choose from. Every one holds a prize. */
 export const boxCount = 3;
 
-/** Why a mystery prize was given: a book's theme, or enough books of any kind. */
-export type Reason = PrizeTheme | 'books';
+/** Why a mystery prize was given: a book's theme, enough books of any kind, or a goal reached. */
+export type Reason = PrizeTheme | 'books' | 'goal';
 
 /** Something won for the child's character: a recoloured accessory or a hair colour, by name. */
 export interface Prize {
@@ -67,7 +67,9 @@ export class Prizes extends Entity {
       id: 'prizes',
       books: Number.isInteger(input.books) && input.books! > 0 ? input.books! : 0,
       themes: list(input.themes).filter(isTheme),
-      waiting: list(input.waiting).filter((r): r is Reason => r === 'books' || isTheme(r)),
+      waiting: list(input.waiting).filter(
+        (r): r is Reason => r === 'books' || r === 'goal' || isTheme(r),
+      ),
       won: list(input.won).filter((key): key is string => typeof key === 'string'),
     };
   }
@@ -158,7 +160,8 @@ export function ownHairColors(won: readonly string[]): readonly number[] {
 
 const savedName = 'prizes';
 
-function change(next: (now: PrizeValues) => PrizeValues) {
+/** Changes the prizes as last saved, so two quick changes both stick. */
+export function changePrizes(next: (now: PrizeValues) => PrizeValues) {
   const { books, themes, waiting, won } = Prizes.process({
     ...loadSaved<Partial<Prizes>>(savedName),
   }) as PrizeValues;
@@ -172,16 +175,10 @@ export const getPrizes = new Endpoint(
   { schema: Prizes, name: 'getPrizes' },
 );
 
-/** Counts a finished book toward the child's prizes. */
-export const countBookForPrizes = new Endpoint(
-  async ({ story }: { story: string }) => change((now) => afterBook(now, story)),
-  { schema: Prizes, name: 'countBookForPrizes', sideEffect: true },
-);
-
 /** Opens the first box waiting: its prize joins the child's choices in the builder. */
 export const winPrize = new Endpoint(
   async (prize: Prize) =>
-    change((now) => ({
+    changePrizes((now) => ({
       ...now,
       waiting: now.waiting.slice(1),
       won: [...new Set([...now.won, prizeKey(prize)])],
