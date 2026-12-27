@@ -2,14 +2,24 @@ import { Surface } from '@reactive/silk-native';
 import type { ReactNode } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
+import { MusicCorner } from '@/modes/MusicButton';
+
 import { SideMenu } from './SideMenu';
 
 /** A scrolling screen on the theme's surface, its content in one centered column. */
-export function Page({ children }: { readonly children: ReactNode }) {
+export function Page({
+  children,
+  pictureFirst = false,
+}: {
+  readonly children: ReactNode;
+  /** Opens with a picture, which may run under the music button. */
+  readonly pictureFirst?: boolean;
+}) {
   return (
     <Surface elevation="flat" radius="none" style={styles.page}>
       <ScrollView>
-        <Column>{children}</Column>
+        <Column underCorner={pictureFirst}>{children}</Column>
+        <MusicCorner />
       </ScrollView>
     </Surface>
   );
@@ -31,15 +41,24 @@ export function SkyPage({ children }: { readonly children: ReactNode }) {
 export function BandPage({ children }: { readonly children: ReactNode }) {
   return (
     <View style={styles.page}>
-      <ScrollView>{children}</ScrollView>
+      <ScrollView>
+        {children}
+        <MusicCorner />
+      </ScrollView>
       <SideMenu />
     </View>
   );
 }
 
-function Column({ children }: { readonly children: ReactNode }) {
+function Column({
+  children,
+  underCorner = false,
+}: {
+  readonly children: ReactNode;
+  readonly underCorner?: boolean;
+}) {
   return (
-    <View style={styles.margins}>
+    <View style={[styles.margins, !underCorner && styles.belowCorner]}>
       <View style={styles.column}>{children}</View>
     </View>
   );
@@ -48,5 +67,7 @@ function Column({ children }: { readonly children: ReactNode }) {
 const styles = StyleSheet.create({
   page: { flex: 1 },
   margins: { alignItems: 'center', padding: 16, paddingBottom: 40 },
+  // Clears the music button.
+  belowCorner: { paddingTop: 60 },
   column: { width: '100%', maxWidth: 760 },
 });

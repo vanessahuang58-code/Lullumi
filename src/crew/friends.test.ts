@@ -1,6 +1,6 @@
 import { describe, expect, it } from '@jest/globals';
 
-import { stories } from '@/stories/catalog';
+import { allStories } from '@/stories/catalog';
 
 import {
   crew,
@@ -22,8 +22,8 @@ describe('the crew', () => {
     expect(Object.keys(crewPictures).sort()).toEqual([...ids].sort());
   });
 
-  it('links only to books on the shelf', () => {
-    const shelf = new Set(stories.map((story) => story.id));
+  it('links only to books in the app', () => {
+    const shelf = new Set(allStories.map((story) => story.id));
     expect(shelf.has(crewStoryId)).toBe(true);
     for (const friend of crew)
       for (const book of friend.books)

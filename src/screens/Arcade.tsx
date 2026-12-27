@@ -1,9 +1,9 @@
 import { useController, useSuspense } from '@data-client/react';
 import { Button, Card, Heading, Inline, Stack, Text, Tooltip } from '@reactive/silk-native';
-import { Image } from 'expo-image';
+import { Image } from '@/ui/Image';
 import { Link, Stack as Screen } from 'expo-router';
 import { Suspense } from 'react';
-import { StyleSheet } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { getArcade, saveArcade } from '@/games/arcade';
 import { gradeLabel, grades, type Grade } from '@/games/content';
@@ -13,6 +13,7 @@ import { getVocab, saveVocab, startLevel, vocabValues } from '@/reading/vocab';
 import { Choices } from '@/ui/Choices';
 import { SkyPage } from '@/ui/Page';
 import { PageTitle } from '@/ui/PageTitle';
+import { ReadToMe } from '@/ui/ReadToMe';
 import { Glass } from '@/ui/Glass';
 import { Waiting } from '@/ui/Waiting';
 import { useHydrated } from '@/ui/useHydrated';
@@ -95,7 +96,8 @@ function Machine({ game, canPlay }: { readonly game: GameInfo; readonly canPlay:
           contentFit="contain"
           accessible={false}
           alt=""
-          style={styles.host}
+          // Only the picture fades on a game this device can't play, so the words stay easy to read.
+          style={[styles.host, !canPlay && styles.faded]}
         />
         <Stack gap="1" style={styles.shrink}>
           <Heading level="2" size="sm">
@@ -107,33 +109,57 @@ function Machine({ game, canPlay }: { readonly game: GameInfo; readonly canPlay:
           <Text role="label" tone="accent">
             {`${game.icon} with ${game.host.name}`}
           </Text>
+          {canPlay ? null : (
+            <Text role="label" tone="secondary">
+              Needs Chrome on a computer for now
+            </Text>
+          )}
         </Stack>
       </Inline>
     </Card>
   );
+  // The speaker sits beside the card, since a tap on the card opens the game.
+  const hear = (
+    <ReadToMe
+      size="small"
+      text={`${game.title}${/[.!?]$/.test(game.title) ? '' : '.'} ${game.blurb}`}
+    />
+  );
   if (!canPlay) {
     return (
-      <Tooltip.Root>
-        <Tooltip.Trigger>{card}</Tooltip.Trigger>
-        <Tooltip.Content>
-          <Text role="bodySm">
-            This game listens to your child read. It works in Chrome on a computer, where listening
-            stays on the device. The iPhone app gets it soon.
-          </Text>
-        </Tooltip.Content>
-      </Tooltip.Root>
+      <Inline gap="3" align="center" wrap="nowrap">
+        <View style={styles.grow}>
+          <Tooltip.Root>
+            <Tooltip.Trigger>{card}</Tooltip.Trigger>
+            <Tooltip.Content>
+              <Text role="bodySm">
+                This game listens to your child read. It works in Chrome on a computer, where
+                listening stays on the device. The iPhone app gets it soon.
+              </Text>
+            </Tooltip.Content>
+          </Tooltip.Root>
+        </View>
+        {hear}
+      </Inline>
     );
   }
   return (
-    <Link href={{ pathname: '/play', params: { game: game.id } }} asChild>
-      {card}
-    </Link>
+    <Inline gap="3" align="center" wrap="nowrap">
+      <View style={styles.grow}>
+        <Link href={{ pathname: '/play', params: { game: game.id } }} asChild>
+          {card}
+        </Link>
+      </View>
+      {hear}
+    </Inline>
   );
 }
 
 const styles = StyleSheet.create({
   shrink: { flexShrink: 1 },
-  off: { opacity: 0.5 },
+  grow: { flex: 1, flexShrink: 1 },
+  off: { borderStyle: 'dashed' },
+  faded: { opacity: 0.45 },
   host: { width: 72, height: 88 },
   // The Lullumi line of icy blue and purple light.
   machine: {

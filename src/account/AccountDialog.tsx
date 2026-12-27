@@ -1,5 +1,5 @@
 import { Button, Dialog, SilkProvider, Text } from '@reactive/silk-native';
-import { Image } from 'expo-image';
+import { Image } from '@/ui/Image';
 import { ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import boy from '@/assets/account/boy.webp';

@@ -1,5 +1,5 @@
 import { Pressable, useReducedMotion } from '@reactive/silk-native';
-import { Image } from 'expo-image';
+import { Image } from '@/ui/Image';
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Animated, { css, cubicBezier } from 'react-native-reanimated';
@@ -20,6 +20,7 @@ import {
   type Accessory,
 } from './options';
 import { Sparkles } from './Sparkles';
+import { Zoom } from './zoom';
 
 /** Where the companion sits on the stage (its feet), and how much bigger it shows on its own. */
 const friendSpot = { x: 98, y: 626 };
@@ -117,7 +118,15 @@ export function Stage({
           ? Math.max(0, hairTop)
           : 0,
   );
-  const parts = friendOnly ? [] : partsInRoom(look.kid, look.height, view, room);
+  const behind = !friendOnly && worn.some((a) => a.low);
+  // The boy's case is as big as his friend, so he steps aside to show both.
+  const aside = behind && look.kid === 'boy' && focus === 'body' ? 34 : 0;
+  const parts = friendOnly
+    ? []
+    : partsInRoom(look.kid, look.height, view, room).map((p) => ({
+        ...p,
+        left: p.left + aside * view.scale,
+      }));
   /** A box in the scene, where it shows. */
   const shown = (x: number, y: number, bw: number, bh: number) => ({
     position: 'absolute' as const,
@@ -135,16 +144,26 @@ export function Stage({
     setTrick((t) => ({ kind, count: (t?.count ?? 0) + 1 }));
   }
 
+  // The boy stands wider, so his friend is smaller and further left, clear of his shoe.
   // A carried bag hangs where the friend sits, so they sit a step back.
-  const behind = !friendOnly && worn.some((a) => a.place === 'bag');
   const friend = (
     <View
       style={[
         styles.friend,
-        behind && {
+        // A little aside, so no paw or ear covers her shoe.
+        {
           transformOrigin: `${friendSpot.x}px ${friendSpot.y}px`,
-          transform: [{ translateX: -22 }, { translateY: -12 }, { scale: 0.86 }],
+          transform: behind
+            ? [{ translateX: -36 }, { translateY: -8 }, { scale: 0.78 }]
+            : [{ translateX: -16 }, { scale: 0.9 }],
         },
+        !friendOnly &&
+          look.kid === 'boy' && {
+            transformOrigin: `${friendSpot.x}px ${friendSpot.y}px`,
+            transform: behind
+              ? [{ translateX: -56 }, { scale: 0.64 }]
+              : [{ translateX: -42 }, { scale: 0.72 }],
+          },
         friendOnly && {
           transformOrigin: `${friendSpot.x}px ${friendSpot.y}px`,
           transform: [
@@ -155,7 +174,9 @@ export function Stage({
         },
       ]}
     >
-      <Companion look={look} still={still} trick={trick} />
+      <Zoom value={view.scale * (friendOnly ? friendZoom : 1)}>
+        <Companion look={look} still={still} trick={trick} />
+      </Zoom>
     </View>
   );
 
@@ -182,13 +203,16 @@ export function Stage({
             <Image source={pedestal} style={styles.pedestal} contentFit="fill" accessible={false} />
             {behind ? friend : null}
             {friendOnly ? null : (
-              <View
+              <Animated.View
                 style={{
                   position: 'absolute',
                   left: place.x,
                   top: place.y,
                   transformOrigin: 'top left',
-                  transform: [{ scale: place.scale }],
+                  transform: [{ translateX: aside }, { scale: place.scale }],
+                  transitionProperty: 'transform',
+                  transitionDuration: still ? '0s' : '0.75s',
+                  transitionTimingFunction: glide,
                 }}
               >
                 <Animated.View
@@ -202,9 +226,11 @@ export function Stage({
                       },
                   ]}
                 >
-                  <Hero look={look} still={still} />
+                  <Zoom value={view.scale * place.scale}>
+                    <Hero look={look} still={still} />
+                  </Zoom>
                 </Animated.View>
-              </View>
+              </Animated.View>
             )}
             {behind ? null : friend}
           </Animated.View>

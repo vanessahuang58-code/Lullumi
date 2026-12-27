@@ -1,4 +1,4 @@
-import { Image } from 'expo-image';
+import { Image } from '@/ui/Image';
 
 import type { Picture } from '../books';
 

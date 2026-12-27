@@ -71,6 +71,7 @@ function StoryGone({ error }: { readonly error: Error & { readonly status?: numb
       <Screen.Screen options={{ title: 'Make a story' }} />
       <Notice
         heading="✨ This story isn’t here"
+        spoken
         text="It may be on another device, or it made room for newer stories. Let’s make a new one!"
       >
         <Link href="/make" asChild>
@@ -106,9 +107,9 @@ function IdeaForm() {
             ✨ Make a new story
           </GlowHeading>
 
-          <IdeaBox starter={starter} />
+          <IdeaBox spoken starter={starter} />
 
-          <KindPicker starter={starter} />
+          <KindPicker spoken starter={starter} />
 
           <MakeRow starter={starter} />
         </Stack>

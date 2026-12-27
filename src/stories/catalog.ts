@@ -1,5 +1,6 @@
 import { drawnCover, type Picture } from '@/reader/books';
 import { paintedPages } from '@/reader/paintedPages';
+import { starringPages } from '@/reader/starring';
 
 import { library } from './library';
 import { withName } from './starter/reading';
@@ -31,11 +32,19 @@ export function shelfBlurb(blurb: string): string {
 }
 
 /**
- * The stories on the shelf, every one ready to read: the painted books first,
- * then the starter library. The family's own stories are on their own row
- * (src/stories/MadeShelf.tsx).
+ * Shows only the books whose every page is illustrated. The others stay in the app,
+ * open from a saved link, and join the shelves by themselves once their pages are
+ * painted. Set it to false to show every book again.
  */
-export const stories: readonly Story[] = [
+export const onlyIllustratedBooks: boolean = true;
+
+/** Whether every page of a book has its own picture, painted or starring the child. */
+export function isIllustrated({ id, pages }: Pick<Story, 'id' | 'pages'>): boolean {
+  return (starringPages(id) ?? paintedPages.get(id) ?? []).length >= pages;
+}
+
+/** Every story in the app, on the shelf or not, the painted books first. */
+export const allStories: readonly Story[] = [
   ...library.filter((entry) => paintedPages.has(entry.id)),
   ...library.filter((entry) => !paintedPages.has(entry.id)),
 ].map((entry) => {
@@ -50,6 +59,14 @@ export const stories: readonly Story[] = [
     blurb: shelfBlurb(entry.blurb),
   };
 });
+
+/**
+ * The stories families can find: on the shelves, in suggestions, and counted. The
+ * family's own stories are on their own row (src/stories/MadeShelf.tsx).
+ */
+export const stories: readonly Story[] = onlyIllustratedBooks
+  ? allStories.filter(isIllustrated)
+  : allStories;
 
 /** A shelf row: a genre's books, or the first stories, which have no genre. */
 export type ShelfName = Genre | 'favorites';

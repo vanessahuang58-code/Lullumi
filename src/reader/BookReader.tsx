@@ -27,14 +27,8 @@ import { useClock, useTimeOfDay } from '@/modes/useMode';
 import { canPrint } from '@/print/printBook';
 import { PrintSetup } from '@/print/PrintSetup';
 import type { Narration } from '@/reading/recordedVoice';
-import {
-  getRecordings,
-  hush,
-  isSpeaking,
-  narrateAs,
-  prepareNarration,
-  say,
-} from '@/reading/speech';
+import { hush, isSpeaking, narrateAs, say } from '@/reading/speech';
+import { useStoryteller } from '@/reading/useStoryteller';
 import { countBookRead, countWordsMet } from '@/reading/vocab';
 import { canSave, getWordBank, meetSavedWords, toggleSavedWord } from '@/reading/wordBank';
 import { spokenWord } from '@/reading/words';
@@ -52,6 +46,8 @@ import { Choices } from '@/ui/Choices';
 import { GlowHeading } from '@/ui/GlowHeading';
 import { Page } from '@/ui/Page';
 import { PageTitle } from '@/ui/PageTitle';
+import { ReadToMe } from '@/ui/ReadToMe';
+import { tapSize } from '@/ui/tapSize';
 import { schoolGrades, wordStretches } from '@/words/grades';
 
 import { BookHero } from './BookHero';
@@ -93,9 +89,6 @@ import { PageWords, WordCard } from './WordHelp';
  * earns a sticker and a turn at the galaxy claw machine.
  */
 export function BookReader({ book }: { readonly book: Book }) {
-  const ctrl = useController();
-  // While the cover shows, so the first page doesn't wait for the list of recordings.
-  useEffect(() => prepareNarration(() => ctrl.fetch(getRecordings)), [ctrl]);
   const modes = useSuspense(getModeSettings);
   // A book keeps the time of day it opened in, even if Auto turns to Night halfway.
   const { mode } = useTimeOfDay();
@@ -268,6 +261,7 @@ function BookFlow({
   }
 
   const name = hero.name.trim();
+  useStoryteller(night ? 'night' : 'day', name);
 
   if (place.at === 'cover' && asleep) {
     return <StoriesAsleep name={name} count={tonight.finished} />;
@@ -499,7 +493,7 @@ function BookFlow({
       >
         {shown.map((step, at) => (
           <Pager.Page key={at} value={String(at)} style={styles.fill}>
-            <Page>{renderStep(step, at)}</Page>
+            <Page pictureFirst={step.kind === 'page'}>{renderStep(step, at)}</Page>
           </Pager.Page>
         ))}
       </Pager.Root>
@@ -574,7 +568,7 @@ function BookFlow({
         />
       ) : null}
       <Narrator
-        voice={night ? 'night' : 'day'}
+        time={night ? 'night' : 'day'}
         name={name}
         page={steps.slice(0, current).filter((step) => step.kind === 'page').length}
         pages={pages.length}
@@ -601,12 +595,12 @@ function BookFlow({
 }
 
 /**
- * Reads the page aloud whenever the page changes, in the voice for the time
- * of day and how far into the book it is.
+ * Reads the page aloud whenever the page changes, settling as the time of day
+ * and how far into the book it is call for.
  * Once it has finished, and after the settling pause, `onRead` runs.
  */
 function Narrator({
-  voice,
+  time,
   name,
   page,
   pages,
@@ -626,8 +620,8 @@ function Narrator({
   readonly onRead: () => void;
 }) {
   const read = useEffectEvent(onRead);
-  // Before the reading below, so its words come in the right voice.
-  useEffect(() => narrateAs({ voice, name, page, pages }), [voice, name, page, pages]);
+  // Before the reading below, so its words come as they should at this time of day.
+  useEffect(() => narrateAs({ time, name, page, pages }), [time, name, page, pages]);
   useEffect(() => {
     if (text === undefined) return;
     let live = true;
@@ -733,6 +727,8 @@ function Cover({
     listen: true,
   });
 
+  const blurb = withName(story.blurb, hero.name.trim() || copy.yourChild);
+
   /** Opens the book once the name is checked, if a kind name is left. */
   function whenNamed(open: (heroName: string) => void) {
     const checked = kindWords.finish();
@@ -753,9 +749,17 @@ function Cover({
           playful={!night}
         />
 
-        <Text role="body" tone="secondary">
-          {withName(story.blurb, hero.name.trim() || copy.yourChild)}
-        </Text>
+        <Inline gap="3" align="center" wrap="nowrap">
+          <Text role="body" tone="secondary" style={styles.blurb}>
+            {blurb}
+          </Text>
+          <ReadToMe
+            size="small"
+            text={`${story.title}. ${blurb}`}
+            language={book.language}
+            label={copy.readItToMe}
+          />
+        </Inline>
 
         {changing ? (
           <>
@@ -800,7 +804,13 @@ function Cover({
             <Text role="body" style={styles.starring}>
               {copy.starring(hero.name.trim(), hero.grade)}
             </Text>
-            <Button variant="ghost" tone="neutral" size="sm" onPress={() => setChanging(true)}>
+            <Button
+              variant="ghost"
+              tone="neutral"
+              size="sm"
+              style={tapSize.least}
+              onPress={() => setChanging(true)}
+            >
               {copy.change}
             </Button>
           </Inline>
@@ -912,6 +922,12 @@ function RestOrContinue({
         <Heading level="2" size="sm" style={styles.ask}>
           {copy.journey(name)}
         </Heading>
+        <ReadToMe
+          size="small"
+          text={`${copy.journey(name)} ${copy.keepGoing}. ${copy.saveMyPlace}.`}
+          language={book.language}
+          label={copy.readItToMe}
+        />
         <Stack gap="3" align="stretch" style={styles.answers}>
           <Button tone="accent" variant="soft" size="lg" onPress={onKeepGoing}>
             {copy.keepGoing}
@@ -957,6 +973,12 @@ function Ending({
         <Text role="bodySm" tone="secondary" style={styles.center}>
           {note}
         </Text>
+        <ReadToMe
+          size="small"
+          text={`${title} ${note}`}
+          language={book.language}
+          label={copy.readItToMe}
+        />
         {children}
         <Inline gap="3" wrap="wrap" justify="center">
           {onAgain ? (
@@ -977,6 +999,7 @@ function Ending({
 
 const styles = StyleSheet.create({
   fill: { flex: 1 },
+  blurb: { flex: 1 },
   // Plain lettering, not the display face: a child just learning to read reads this.
   ask: { fontSize: 24, lineHeight: 32, textAlign: 'center' },
   shrink: { flexShrink: 1 },

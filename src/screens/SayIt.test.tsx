@@ -20,7 +20,10 @@ jest.mock('expo-router', () => ({
     }, [effect]),
 }));
 
-jest.mock('@/reading/speech', () => ({ say: () => {}, hush: () => {} }));
+jest.mock('@/reading/speech', () => ({
+  say: () => {},
+  hush: () => {},
+}));
 
 let mockDownloaded: (ready: boolean) => void;
 const mockCancel = jest.fn();

@@ -7,6 +7,8 @@ import Animated from 'react-native-reanimated';
 import { infoPages } from '@/info/pages';
 import { brand } from '@/theme/palette';
 
+import { tapSize } from './tapSize';
+
 const panelWidth = 264;
 
 /** Fingers "enter" too, just before their tap, so only a mouse opens and closes by passing over. */
@@ -88,7 +90,7 @@ export function SideMenu() {
                   tone="neutral"
                   size="sm"
                   accessibilityLabel="Close the menu"
-                  style={styles.close}
+                  style={[tapSize.least, styles.close]}
                   tabIndex={open ? 0 : -1}
                   onPress={close}
                 >

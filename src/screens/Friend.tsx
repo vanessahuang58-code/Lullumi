@@ -11,6 +11,7 @@ import { StoryCard } from '@/stories/StoryCard';
 import { Glass } from '@/ui/Glass';
 import { GlowHeading } from '@/ui/GlowHeading';
 import { SkyPage } from '@/ui/Page';
+import { ReadToMe } from '@/ui/ReadToMe';
 import { useHydrated } from '@/ui/useHydrated';
 
 /** One friend's own page (`?id=`): who they are, a fact in their words, and their books. */
@@ -77,7 +78,7 @@ function AboutFriend({ friend }: { readonly friend: CrewFriend }) {
         <Stack gap="5">
           {friend.hello ? (
             // The heading already says hi.
-            <Text role="body">{friend.hello.replace(/^Hi, [^!]*! /, '')}</Text>
+            <Spoken text={friend.hello.replace(/^Hi, [^!]*! /, '')} />
           ) : null}
 
           <Inline gap="2" wrap="wrap" justify="center">
@@ -95,7 +96,7 @@ function AboutFriend({ friend }: { readonly friend: CrewFriend }) {
           </Inline>
 
           <Card padding="4" radius="lg" style={styles.bubble}>
-            <Text role="body">{friend.fact}</Text>
+            <Spoken text={friend.fact} />
           </Card>
 
           <Stack gap="3">
@@ -147,16 +148,29 @@ function Fact({ title, text }: { readonly title: string; readonly text: string }
   return (
     <Card padding="4" radius="lg">
       <Stack gap="1">
-        <Heading level="3" size="sm">
+        <Heading level="2" size="sm">
           {title}
         </Heading>
-        <Text role="body">{text}</Text>
+        <Spoken text={text} title={title} />
       </Stack>
     </Card>
   );
 }
 
+/** Words with a speaker beside them, which says `title` first. */
+function Spoken({ text, title }: { readonly text: string; readonly title?: string }) {
+  return (
+    <Inline gap="3" align="center" wrap="nowrap">
+      <Text role="body" style={styles.words}>
+        {text}
+      </Text>
+      <ReadToMe size="small" text={title === undefined ? text : `${title}. ${text}`} />
+    </Inline>
+  );
+}
+
 const styles = StyleSheet.create({
+  words: { flex: 1 },
   bar: { paddingVertical: 8, paddingHorizontal: 12 },
   shrink: { flexShrink: 1 },
   stage: {

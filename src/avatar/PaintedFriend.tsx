@@ -1,4 +1,4 @@
-import { Image } from 'expo-image';
+import { Image } from '@/ui/Image';
 import { StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 
 import { paintedPets } from './art';

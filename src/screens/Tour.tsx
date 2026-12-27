@@ -1,6 +1,6 @@
 import { useSuspense } from '@data-client/react';
 import { Button, Card, Heading, Inline, Stack, Text } from '@reactive/silk-native';
-import { Image } from 'expo-image';
+import { Image } from '@/ui/Image';
 import { Stack as Screen, useRouter } from 'expo-router';
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
@@ -13,6 +13,9 @@ import { storybook } from '@/theme/palette';
 import { coversFor, guideAt, guideLine, guides, tourSteps, type Guide } from '@/tour/steps';
 import { Loaded } from '@/ui/Loaded';
 import { Page } from '@/ui/Page';
+import { useStoryteller } from '@/reading/useStoryteller';
+import { ReadToMe } from '@/ui/ReadToMe';
+import { tapSize } from '@/ui/tapSize';
 
 /**
  * The library tour, after the child makes their character: Lumi by day or
@@ -38,8 +41,10 @@ function Walk() {
   const step = tourSteps[stepIndex]!;
   const last = stepIndex === tourSteps.length - 1;
   const night = guide === 'luna';
+  useStoryteller(night ? 'night' : 'day', name);
   const open = () => router.replace('/library');
   const covers = coversFor(step);
+  const line = guideLine(step, name, guide);
 
   return (
     <Page>
@@ -48,7 +53,7 @@ function Walk() {
           <Text role="caption" tone="secondary">
             Tour · {stepIndex + 1} of {tourSteps.length}
           </Text>
-          <Button variant="ghost" tone="neutral" size="sm" onPress={open}>
+          <Button variant="ghost" tone="neutral" size="sm" style={tapSize.least} onPress={open}>
             Skip tour
           </Button>
         </Inline>
@@ -66,8 +71,9 @@ function Walk() {
               {step.title}
             </Heading>
             <Text role="body" style={styles.bubbleText}>
-              {guideLine(step, name, guide)}
+              {line}
             </Text>
+            <ReadToMe size="small" text={`${step.title}. ${line}`} />
           </View>
         </View>
 

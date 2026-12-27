@@ -2,6 +2,8 @@ import { DataProvider } from '@data-client/react';
 import { beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { act, fireEvent, render, screen } from '@testing-library/react';
 
+import * as Speech from 'expo-speech';
+
 import { meanings } from '@/reading/meanings';
 import { loadSaved, save } from '@/storage/device';
 import { ThemeRoot } from '@/theme/ThemeRoot';
@@ -17,6 +19,8 @@ jest.mock('expo-router', () => ({
   // The page title needs the app's navigator, which this test leaves out.
   Stack: { Screen: () => null },
   useLocalSearchParams: () => ({ game: 'meaning-match' }),
+  useFocusEffect: (effect: () => () => void) =>
+    jest.requireActual<typeof import('react')>('react').useEffect(effect, [effect]),
 }));
 
 function renderPlay() {
@@ -52,6 +56,7 @@ describe('Meaning Match', () => {
   beforeEach(() => {
     localStorage.clear();
     jest.useFakeTimers();
+    jest.mocked(Speech.speak).mockClear();
     save('arcade', { grade: 5, stars: 2 });
   });
 
@@ -79,6 +84,21 @@ describe('Meaning Match', () => {
       act(() => jest.advanceTimersByTime(2000));
     }
     expect(await screen.findByText('You won 4 stars!')).toBeTruthy();
+  });
+
+  it('talks only when the child taps a speaker', async () => {
+    renderPlay();
+    const { meaning } = await currentWord();
+    expect(Speech.speak).not.toHaveBeenCalled();
+    fireEvent.click(
+      screen.getByRole('button', { name: 'Read it to me: What does this word mean? Pick one!' }),
+    );
+    expect(Speech.speak).toHaveBeenLastCalledWith(
+      'What does this word mean? Pick one!',
+      expect.anything(),
+    );
+    fireEvent.click(screen.getByRole('button', { name: `Read it to me: ${meaning}` }));
+    expect(Speech.speak).toHaveBeenLastCalledWith(meaning, expect.anything());
   });
 
   it('ignores taps during the cheer', async () => {

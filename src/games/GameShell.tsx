@@ -1,10 +1,12 @@
 import { Button, Card, Heading, Inline, Stack, Text } from '@reactive/silk-native';
 import { Link } from 'expo-router';
-import type { ReactNode } from 'react';
+import { type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 
+import { hush } from '@/reading/speech';
 import { brand } from '@/theme/palette';
 import { PageTitle } from '@/ui/PageTitle';
+import { useInFront } from '@/ui/useInFront';
 
 import type { GameInfo } from './games';
 import { GlowFrame } from './GlowFrame';
@@ -32,6 +34,8 @@ export function GameShell({
   readonly feedback?: RoundFeedback | undefined;
   readonly children: ReactNode;
 }) {
+  // Whatever the child asked to hear stops once they leave the game.
+  useInFront(hush);
   const done = of > 0 && at >= of;
   const says = done ? 'You did it! Look at all your stars!' : (feedback?.text ?? game.host.ask);
   return (

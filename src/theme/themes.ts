@@ -20,6 +20,8 @@ function lullumiTheme(colorScheme: ColorScheme): Theme {
       radius: { sm: 10, md: 24, lg: 26 },
       typography: {
         body: { size: 17 },
+        // The smallest words: still easy to read on a phone.
+        caption: { size: 14 },
         heading: { family: 'serif', size: 26, weight: 400 },
         headingLg: { family: 'serif', size: 42, lineHeight: 1.2, weight: 400 },
         headingXl: { family: 'serif', size: 48, lineHeight: 1.25, weight: 400 },
