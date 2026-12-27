@@ -8,6 +8,7 @@ import {
   changeStickers,
   savedBook,
   earnedBy,
+  pageStars,
   StickerBook,
   type Reading,
 } from '@/stickers/stickers';
@@ -290,11 +291,20 @@ export const pickGoal = new Endpoint(
   { schema: Goals, name: 'pickGoal', sideEffect: true },
 );
 
-/** Stars to try the shop with. Only the test site offers them (EXPO_PUBLIC_PREVIEW). */
+/** Every star so far: one for each full sticker page, and those from goals. */
+export const starsEarned = (
+  { stickers }: Pick<StickerBook, 'stickers'>,
+  { stars }: Pick<Goals, 'stars'>,
+) => pageStars(stickers) + stars;
+
+/** Stars to try the shop with. Only the test site gives them. */
 export const pretendStars = new Endpoint(
   async (more: number) => {
     const goals = savedGoals();
-    return saveGoals({ ...goals, stars: goals.stars + more });
+    return saveGoals({
+      ...goals,
+      stars: goals.stars + (process.env.EXPO_PUBLIC_PREVIEW ? more : 0),
+    });
   },
   { schema: Goals, name: 'pretendStars', sideEffect: true },
 );

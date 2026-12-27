@@ -3,9 +3,9 @@ import { Endpoint, Entity } from '@data-client/endpoint';
 import { wearOutfit, type LookValues } from '@/avatar/look';
 import { accessories, accessoriesFor, kidLayers, type Kid } from '@/avatar/options';
 import { shopHair, shopOutfits } from '@/avatar/shopItems';
-import { savedGoals } from '@/goals/goals';
-import { wearPrize } from '@/prizes/prizes';
-import { pageStars, savedBook } from '@/stickers/stickers';
+import { savedGoals, starsEarned } from '@/goals/goals';
+import { prizeKey, wearPrize } from '@/prizes/prizes';
+import { savedBook } from '@/stickers/stickers';
 import { loadSaved, save } from '@/storage/device';
 
 /** Something the Lumi shop sells for the child's character. */
@@ -15,9 +15,6 @@ export interface ShopItem {
   /** In stars, which only come from reading and goals: never from money. */
   readonly price: number;
 }
-
-/** How a bought thing is saved: "accessory:Galaxy cap", as a prize is. */
-export const itemKey = ({ kind, name }: Pick<ShopItem, 'kind' | 'name'>) => `${kind}:${name}`;
 
 const byPrice = (a: ShopItem, b: ShopItem) => a.price - b.price;
 
@@ -54,7 +51,7 @@ export function wearItem(look: LookValues, { kind, name }: ShopItem): LookValues
 export function ownOutfits(kid: Kid, own: readonly string[]): readonly number[] {
   const all = kidLayers[kid].outfits.map((outfit, i) => ({ ...outfit, i }));
   return [
-    ...all.filter(({ name, price }) => price && own.includes(itemKey({ kind: 'outfit', name }))),
+    ...all.filter(({ name, price }) => price && own.includes(prizeKey({ kind: 'outfit', name }))),
     ...all.filter(({ price }) => !price),
   ].map(({ i }) => i);
 }
@@ -62,7 +59,7 @@ export function ownOutfits(kid: Kid, own: readonly string[]): readonly number[] 
 /** What the child got from the shop, with the stars each cost then. Nothing bought is ever lost. */
 export class Shop extends Entity {
   readonly id = 'shop';
-  /** Stars paid for each thing, by `itemKey`. */
+  /** Stars paid for each thing, by `prizeKey`. */
   readonly bought: Readonly<Record<string, number>> = {};
 
   static override key = 'Shop';
@@ -83,7 +80,7 @@ export const spent = (bought: Shop['bought']) =>
 
 /** The shop after buying something, or as it was when it is owned already or costs too much. */
 export function buy(bought: Shop['bought'], item: ShopItem, earned: number): Shop['bought'] {
-  const key = itemKey(item);
+  const key = prizeKey(item);
   return key in bought || item.price > earned - spent(bought)
     ? bought
     : { ...bought, [key]: item.price };
@@ -103,7 +100,7 @@ export const getShop = new Endpoint(async () => ({ id: 'shop', ...savedShop() })
 export const buyItem = new Endpoint(
   async (item: ShopItem) => {
     // Everything is read and saved in one go, so two quick taps never pay twice.
-    const earned = pageStars(savedBook().stickers) + savedGoals().stars;
+    const earned = starsEarned(savedBook(), savedGoals());
     const bought = buy(savedShop().bought, item, earned);
     save(savedName, { bought });
     return { id: 'shop', bought };

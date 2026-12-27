@@ -6,23 +6,18 @@ import { StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import daySoft from '@/assets/stickers/day-soft.webp';
 import dayTallSoft from '@/assets/stickers/day-tall-soft.webp';
-import {
-  goalInfo,
-  goalNow,
-  goalTabs,
-  nextGoal,
-  type GoalNow,
-  type GoalTab,
-} from '@/goals/goalInfo';
+import { goalInfo, goalNow, goalTabs, nextGoal, type GoalNow } from '@/goals/goalInfo';
 import { checkGoals, getGoals, pickGoal, weekOf, type GoalId } from '@/goals/goals';
 import { useClock, useTimeOfDay } from '@/modes/useMode';
 import { MysteryPrize } from '@/prizes/MysteryPrize';
 import { stickerArt } from '@/stickers/art';
+import { LumiHello } from '@/stickers/LumiHello';
 import { StarJar } from '@/stickers/StarJar';
 import { brand, playful, schemeSurfaces, reward } from '@/theme/palette';
 import { themes } from '@/theme/themes';
 import { Image } from '@/ui/Image';
 import { SkyPage } from '@/ui/Page';
+import { PillTabs } from '@/ui/PillTabs';
 import { ReadToMe } from '@/ui/ReadToMe';
 import { SparkLink } from '@/ui/SparkLink';
 import { paintedTitle } from '@/ui/paintedTitle';
@@ -61,7 +56,8 @@ function GoalsPage() {
     ids.some((goal) => !goalNow(goals, goal, week).done),
   );
   const [chosen, setTab] = useState<number>();
-  const tab = goalTabs[chosen ?? Math.max(0, start)]!;
+  const shown = chosen ?? Math.max(0, start);
+  const tab = goalTabs[shown]!;
   const list = tab.goals.map((goal) => goalNow(goals, goal, week));
   const picked = nextGoal(list, goals.picked);
   const tall = window.height > window.width;
@@ -83,29 +79,19 @@ function GoalsPage() {
               </Text>
               <StarJar />
             </View>
-            <Hello tab={tab} />
+            <LumiHello hello={tab.hello} line={tab.line} />
             {/* Bedtime stays calm: presents wait for the day. */}
             {mode === 'night' ? null : (
               <Suspense fallback={null}>
                 <Presents />
               </Suspense>
             )}
-            <View style={styles.tabs} role="tablist" aria-label="Kinds of goals">
-              {goalTabs.map((each, i) => {
-                const on = each === tab;
-                return (
-                  <Pressable
-                    key={each.name}
-                    accessibilityRole="tab"
-                    {...a11yState({ selected: on })}
-                    onPress={() => setTab(i)}
-                    style={[styles.tab, on && styles.tabOn]}
-                  >
-                    <Text style={[styles.tabText, on && styles.light]}>{each.name}</Text>
-                  </Pressable>
-                );
-              })}
-            </View>
+            <PillTabs
+              label="Kinds of goals"
+              names={goalTabs.map(({ name }) => name)}
+              picked={shown}
+              onPick={setTab}
+            />
             <View style={styles.goals}>
               {list.map((now) => (
                 <GoalCard
@@ -130,26 +116,6 @@ function GoalsPage() {
         </SkyPage>
       </View>
     </SilkProvider>
-  );
-}
-
-function Hello({ tab }: { readonly tab: GoalTab }) {
-  return (
-    <View style={styles.hello}>
-      <Image
-        source={stickerArt.lumi[0]}
-        style={styles.lumi}
-        contentFit="contain"
-        accessibilityLabel="Lumi the fox"
-      />
-      <View style={styles.bubble}>
-        <View style={styles.words}>
-          <Text style={styles.name}>{tab.hello}</Text>
-          <Text style={styles.small}>{tab.line}</Text>
-        </View>
-        <ReadToMe size="small" text={`${tab.hello} ${tab.line}`} label="Read this out loud" />
-      </View>
-    </View>
   );
 }
 
@@ -230,19 +196,6 @@ const styles = StyleSheet.create({
   page: { flex: 1, backgroundColor: reward.haze },
   column: { width: '100%', maxWidth: 680, alignSelf: 'center', gap: 16 },
   head: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12 },
-  light: { color: reward.light },
-  hello: { flexDirection: 'row', alignItems: 'center', gap: 4 },
-  lumi: { width: 108, height: 108, marginLeft: -10 },
-  bubble: {
-    flex: 1,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 10,
-    padding: 14,
-    paddingLeft: 18,
-    borderRadius: 24,
-    backgroundColor: reward.light,
-  },
   words: { flex: 1, gap: 4 },
   name: {
     fontFamily: playful,
@@ -251,29 +204,6 @@ const styles = StyleSheet.create({
     color: schemeSurfaces.light.textPrimary,
   },
   small: { fontSize: 15, lineHeight: 20, color: schemeSurfaces.light.textPrimary, flexShrink: 1 },
-  tabs: {
-    flexDirection: 'row',
-    gap: 6,
-    padding: 5,
-    borderRadius: 30,
-    backgroundColor: reward.lightPanel,
-  },
-  tab: {
-    flex: 1,
-    minHeight: 48,
-    borderRadius: 24,
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingHorizontal: 4,
-  },
-  tabOn: { backgroundColor: reward.picked },
-  tabText: {
-    fontFamily: playful,
-    fontSize: 17,
-    lineHeight: 20,
-    textAlign: 'center',
-    color: schemeSurfaces.light.textPrimary,
-  },
   goals: { gap: 20, marginVertical: 6 },
   // The soft light keeps a card in front of the painting.
   card: {

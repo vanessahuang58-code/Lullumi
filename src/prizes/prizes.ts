@@ -31,8 +31,9 @@ export interface Prize {
   readonly theme?: PrizeTheme | undefined;
 }
 
-/** How a prize is saved: "accessory:Witch hat". */
-export const prizeKey = ({ kind, name }: Prize) => `${kind}:${name}`;
+/** How something won, or bought in the Lumi shop, is saved: "accessory:Witch hat". */
+export const prizeKey = ({ kind, name }: { readonly kind: string; readonly name: string }) =>
+  `${kind}:${name}`;
 
 const allPrizes: readonly Prize[] = [
   ...accessories.flatMap((a): Prize[] =>

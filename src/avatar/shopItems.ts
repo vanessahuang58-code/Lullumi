@@ -1,8 +1,7 @@
 /**
  * What the Lumi shop sells for stars: new colours of things already painted, made by
  * scripts/avatar/prize-colors.py. None of them is ever free or a prize, so a star is
- * always worth saving. Vanessa's prices (12-26): 5 stars for another colour, then
- * "10 stars all the way up to 200 for some items".
+ * always worth saving. Just another colour costs 5 stars, the rest 10 to 200.
  */
 interface Recolor {
   /** Its colour in the script's recipes. */

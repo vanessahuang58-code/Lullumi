@@ -14,7 +14,7 @@ import { glowHair } from '@/avatar/glowArt';
 import { pieceFor } from '@/avatar/pieces';
 import { fillBoxes, ownAccessories, ownHairColors, prizeKey } from '@/prizes/prizes';
 
-import { buy, itemKey, itemsFor, ownOutfits, Shop, shopItems, spent, wearItem } from './shop';
+import { buy, itemsFor, ownOutfits, Shop, shopItems, spent, wearItem } from './shop';
 
 const cheap = shopItems[0]!;
 const dream = shopItems.at(-1)!;
@@ -23,7 +23,7 @@ describe('the shop', () => {
   it('costs from 5 to 200 stars, each thing under its own name', () => {
     expect(cheap.price).toBe(5);
     expect(dream.price).toBe(200);
-    expect(new Set(shopItems.map(itemKey)).size).toBe(shopItems.length);
+    expect(new Set(shopItems.map(prizeKey)).size).toBe(shopItems.length);
   });
 
   it('has a picture of every accessory for each kid', () => {
@@ -63,7 +63,7 @@ describe('buying', () => {
     expect(spent(bought)).toBe(5);
     expect(buy(bought, shopItems[1]!, 7)).toBe(bought);
     expect(buy({}, dream, 199)).toEqual({});
-    expect(buy({}, dream, 200)).toEqual({ [itemKey(dream)]: 200 });
+    expect(buy({}, dream, 200)).toEqual({ [prizeKey(dream)]: 200 });
   });
 
   it('never charges twice for the same thing', () => {
@@ -91,7 +91,7 @@ describe('what the builder offers', () => {
   });
 
   it('never puts a shop thing in a mystery box', () => {
-    const inShop = new Set(shopItems.map(itemKey));
+    const inShop = new Set(shopItems.map(prizeKey));
     const won: string[] = [];
     for (;;) {
       const [prize] = fillBoxes('books', { themes: [], won }, startingLook('girl'));

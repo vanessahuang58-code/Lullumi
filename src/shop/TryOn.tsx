@@ -45,9 +45,11 @@ export function TryOn({
   const soundsOff = useSoundsOff();
   const stars = useStars();
   const [asking, setAsking] = useState(false);
-  const [got, setGot] = useState(false);
+  const [agreed, setAgreed] = useState(false);
   const [worn, setWorn] = useState(false);
 
+  // The shop has the last word on whether there were stars enough.
+  const got = agreed && owned;
   const wearing = wearItem(look, item);
   // A hat would hide the hair it is about.
   const shown =
@@ -98,7 +100,7 @@ export function TryOn({
                 </View>
                 <ReadToMe size="small" text={`${title}. ${line}`} label="Read this out loud" />
               </Inline>
-              {!owned && !got && missing > 0 ? (
+              {!owned && missing > 0 ? (
                 <View style={styles.saving}>
                   <View style={styles.bar}>
                     <View style={[styles.barFill, { width: `${(stars / item.price) * 100}%` }]} />
@@ -108,7 +110,7 @@ export function TryOn({
                 </View>
               ) : null}
               <Inline gap="3" justify="center" wrap="wrap">
-                {owned || got ? (
+                {owned ? (
                   look.made ? (
                     <SparkButton
                       disabled={worn}
@@ -127,7 +129,7 @@ export function TryOn({
                 ) : asking ? (
                   <SparkButton
                     onPress={() => {
-                      setGot(true);
+                      setAgreed(true);
                       if (music && !soundsOff) playClip(heavenly);
                       void ctrl.fetch(buyItem, item);
                     }}
@@ -139,9 +141,9 @@ export function TryOn({
                 )}
                 <SparkButton
                   soft
-                  onPress={() => (asking && !got && missing <= 0 ? setAsking(false) : onClose())}
+                  onPress={() => (asking && !owned && missing <= 0 ? setAsking(false) : onClose())}
                 >
-                  {asking && !got ? 'Not now' : 'Back to the shop'}
+                  {asking && !owned && missing <= 0 ? 'Not now' : 'Back to the shop'}
                 </SparkButton>
               </Inline>
             </Stack>

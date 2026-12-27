@@ -1,5 +1,5 @@
 import { useController, useSuspense } from '@data-client/react';
-import { a11yState, Pressable, SilkProvider, Text } from '@reactive/silk-native';
+import { Pressable, SilkProvider, Text } from '@reactive/silk-native';
 import { Stack as Screen } from 'expo-router';
 import { Suspense, useState } from 'react';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
@@ -10,17 +10,18 @@ import { accessoryChoice, closeUp, kidOption } from '@/avatar/closeUp';
 import { getAvatarLook, type LookValues } from '@/avatar/look';
 import { accessories } from '@/avatar/options';
 import { pretendStars } from '@/goals/goals';
-import { itemKey, itemsFor, wearItem, type ShopItem } from '@/shop/shop';
+import { prizeKey } from '@/prizes/prizes';
+import { itemsFor, wearItem, type ShopItem } from '@/shop/shop';
 import { TryOn } from '@/shop/TryOn';
 import { useOwn } from '@/shop/useOwn';
+import { LumiHello } from '@/stickers/LumiHello';
 import { StarJar } from '@/stickers/StarJar';
-import { stickerArt } from '@/stickers/art';
 import { playful, reward, schemeSurfaces, storybook } from '@/theme/palette';
 import { themes } from '@/theme/themes';
 import { Image } from '@/ui/Image';
 import { SkyPage } from '@/ui/Page';
 import { paintedTitle } from '@/ui/paintedTitle';
-import { ReadToMe } from '@/ui/ReadToMe';
+import { PillTabs } from '@/ui/PillTabs';
 import { SparkButton, SparkLink } from '@/ui/SparkLink';
 import { StarIcon } from '@/ui/StarIcon';
 import { useHydrated } from '@/ui/useHydrated';
@@ -66,9 +67,9 @@ function ShopPage() {
   const window = useWindowDimensions();
   const look = useSuspense(getAvatarLook);
   const own = useOwn();
-  const [shelf, setShelf] = useState<(typeof shelves)[number]>(shelves[0]);
+  const [shelf, setShelf] = useState(0);
   const [trying, setTrying] = useState<ShopItem>();
-  const items = itemsFor(look).filter(shelf.has);
+  const items = itemsFor(look).filter(shelves[shelf]!.has);
   const tall = window.height > window.width;
   const columns = window.width >= 860 ? 4 : window.width >= 600 ? 3 : 2;
 
@@ -89,45 +90,21 @@ function ShopPage() {
               </Text>
               <StarJar />
             </View>
-            <View style={styles.hello}>
-              <Image
-                source={stickerArt.lumi[0]}
-                style={styles.lumi}
-                contentFit="contain"
-                accessibilityLabel="Lumi the fox"
-              />
-              <View style={styles.bubble}>
-                <View style={styles.words}>
-                  <Text style={styles.name}>{hello}</Text>
-                  <Text style={styles.small}>{line}</Text>
-                </View>
-                <ReadToMe size="small" text={`${hello} ${line}`} label="Read this out loud" />
-              </View>
-            </View>
-            <View style={styles.tabs} role="tablist" aria-label="Shelves">
-              {shelves.map((each) => {
-                const on = each === shelf;
-                return (
-                  <Pressable
-                    key={each.name}
-                    accessibilityRole="tab"
-                    {...a11yState({ selected: on })}
-                    onPress={() => setShelf(each)}
-                    style={[styles.tab, on && styles.tabOn]}
-                  >
-                    <Text style={[styles.tabText, on && styles.light]}>{each.name}</Text>
-                  </Pressable>
-                );
-              })}
-            </View>
+            <LumiHello hello={hello} line={line} />
+            <PillTabs
+              label="Shelves"
+              names={shelves.map(({ name }) => name)}
+              picked={shelf}
+              onPick={setShelf}
+            />
             <View style={styles.items}>
               {items.map((item) => (
                 <ItemCard
-                  key={itemKey(item)}
+                  key={prizeKey(item)}
                   width={`${100 / columns}%`}
                   item={item}
                   look={look}
-                  owned={own.includes(itemKey(item))}
+                  owned={own.includes(prizeKey(item))}
                   onTry={() => setTrying(item)}
                 />
               ))}
@@ -147,9 +124,9 @@ function ShopPage() {
         </SkyPage>
         {trying ? (
           <TryOn
-            key={itemKey(trying)}
+            key={prizeKey(trying)}
             item={trying}
-            owned={own.includes(itemKey(trying))}
+            owned={own.includes(prizeKey(trying))}
             onClose={() => setTrying(undefined)}
           />
         ) : null}
@@ -214,50 +191,6 @@ const styles = StyleSheet.create({
   page: { flex: 1, backgroundColor: reward.haze },
   column: { width: '100%', maxWidth: 820, alignSelf: 'center', gap: 16 },
   head: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12 },
-  light: { color: reward.light },
-  hello: { flexDirection: 'row', alignItems: 'center', gap: 4 },
-  lumi: { width: 108, height: 108, marginLeft: -10 },
-  bubble: {
-    flex: 1,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 10,
-    padding: 14,
-    paddingLeft: 18,
-    borderRadius: 24,
-    backgroundColor: reward.light,
-  },
-  words: { flex: 1, gap: 4 },
-  name: {
-    fontFamily: playful,
-    fontSize: 19,
-    lineHeight: 23,
-    color: schemeSurfaces.light.textPrimary,
-  },
-  small: { fontSize: 15, lineHeight: 20, color: schemeSurfaces.light.textPrimary, flexShrink: 1 },
-  tabs: {
-    flexDirection: 'row',
-    gap: 6,
-    padding: 5,
-    borderRadius: 30,
-    backgroundColor: reward.lightPanel,
-  },
-  tab: {
-    flex: 1,
-    minHeight: 48,
-    borderRadius: 24,
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingHorizontal: 4,
-  },
-  tabOn: { backgroundColor: reward.picked },
-  tabText: {
-    fontFamily: playful,
-    fontSize: 17,
-    lineHeight: 20,
-    textAlign: 'center',
-    color: schemeSurfaces.light.textPrimary,
-  },
   items: { flexDirection: 'row', flexWrap: 'wrap', margin: -8 },
   place: { padding: 8 },
   card: {
