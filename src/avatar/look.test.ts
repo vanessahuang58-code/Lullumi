@@ -1,6 +1,6 @@
 import { describe, expect, it } from '@jest/globals';
 
-import { heldThing, topHolding } from './holding';
+import { heldThing, strapOver, topHolding } from './holding';
 import { kidSheets } from './kid-sheets';
 import {
   AvatarLook,
@@ -332,6 +332,14 @@ describe('painted accessories', () => {
         const { sheet, frame, back }: Accessory = accessories[a]!;
         if (sheet === 'held') expect(bags[frame]).toBeDefined();
         if (sheet === 'hand') expect(heldThing(kid, frame)).toBeDefined();
+        if (sheet === 'strap') {
+          expect(pieceFor(frame, kid)).toBeDefined();
+          for (const outfit of kidLayers[kid].outfits.keys()) {
+            const { source, box } = strapOver(kid, outfit);
+            expect(source).toBeDefined();
+            expect(box).toHaveLength(4);
+          }
+        }
         if (sheet !== 'piece') continue;
         for (const name of back ? [frame, back] : [frame])
           expect(pieceFor(name, kid)).toBeDefined();

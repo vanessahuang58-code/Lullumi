@@ -338,13 +338,14 @@ export type Place = 'head' | 'face' | 'ears' | 'neck' | 'bag' | 'toy';
  * Accessories. `worn` ones are drawn around the kid's own head, `held` ones are
  * painted bags hanging from the hand, `piece` ones are paintings cut to fit each
  * kid (pieces.ts), `hand` ones are painted in the kid's own closed hand
+ * (holding.ts), `strap` ones hang behind the kid from a strap laid over each top
  * (holding.ts), `hair` ones are magic in the hairstyle itself, with their own
  * layers for each, and `toy` is the family's own (src/toy/).
  */
 export interface Accessory {
   readonly name: string;
   readonly place: Place;
-  readonly sheet: 'worn' | 'held' | 'hair' | 'piece' | 'hand' | 'toy';
+  readonly sheet: 'worn' | 'held' | 'hair' | 'piece' | 'hand' | 'strap' | 'toy';
   /** Its name in the worn sheet, among the pieces, the bags or the things in a hand. */
   readonly frame: string;
   /** The only kid it is made for. */
@@ -456,6 +457,7 @@ export const accessories = [
     back: 'backpackBehind',
     only: 'boy',
   },
+  { name: 'Guitar', place: 'bag', sheet: 'strap', frame: 'guitar' },
   { name: 'Ice cream', place: 'bag', sheet: 'hand', frame: 'cone' },
   { name: 'Ice pop', place: 'bag', sheet: 'hand', frame: 'pop' },
   { name: 'Star sword', place: 'bag', sheet: 'hand', frame: 'starSword', only: 'girl' },
