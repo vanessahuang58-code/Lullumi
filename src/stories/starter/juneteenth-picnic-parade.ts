@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'It’s Juneteenth! There’s a parade and a big picnic.',
-  'Juneteenth is a happy day to celebrate freedom.',
-  'Jada pulls a wagon with a flag and a big red cake.',
-  'But the wagon wheel goes squeak, squeak, squeak!',
-  'SQUEAK! The dogs howl, and the birds fly away!',
-  'Grandpa is about to tell the Juneteenth story. Shh!',
-  '“My squeaky wagon will spoil it,” says Jada.',
-  '{name} sees a dish of butter on the picnic table.',
-  'They rub butter on the wheel. No more squeak!',
-  'Everyone listens quietly to Grandpa’s story.',
+  'It’s Juneteenth, a special day in June! There’s a parade in the street and a big picnic in the park.',
+  'Long ago, some people were not free. That was very wrong. On this day, the last of them in Texas heard the news: they were free! So we celebrate.',
+  'Jada is in the parade. She pulls a wagon with a flag and a big red cake in it.',
+  'But the wheel on her wagon makes a noise when it turns. Squeak, squeak, squeak!',
+  'SQUEAK! It is so loud that the dogs howl and the birds fly away!',
+  'Now they are at the park. Grandpa is going to tell the story of Juneteenth. Everyone sits down to listen. Shh!',
+  'Jada has to pull her cake over to the picnic. “But my wagon will squeak,” she says. “Nobody will hear the story!”',
+  '{name} looks around. There is some soft butter on the picnic table. Butter is slippery!',
+  'They rub butter on the wheel. Now it is slippery, so it turns without a sound. No more squeak!',
+  'It is nice and quiet. Everyone can hear Grandpa’s story about how their family became free.',
   'Then they eat watermelon and red cake. Yum!',
-  'Lumi licks the buttery wheel. Squeak? No, slurp!',
+  'Lumi sniffs the wheel. Butter! Lumi licks it all off. Slurp! Uh-oh. Now the wheel will squeak again!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

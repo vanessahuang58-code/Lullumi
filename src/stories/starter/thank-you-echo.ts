@@ -16,28 +16,28 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name} goes on a hike to Echo Canyon.',
-  'Lumi grumbles, “Too hot!”',
-  'The canyon shouts back, “TOO HOT!”',
-  'Everyone grumbles. The echoes get louder!',
-  'The grumbles rumble around the canyon!',
-  'Little rocks start to roll down!',
-  '{name} says, “Shh! It copies what we say.”',
-  '“Thank you, sun!” says {name}.',
-  'Thank-you echoes make flowers bloom!',
-  'The echo says, “You’re welcome!”',
+  '{name}, Lumi and Dream go for a long walk to Echo Canyon. It has tall red walls made of rock.',
+  'It’s a hot day. “Too hot!” grumbles Lumi. “My paws hurt!”',
+  '“TOO HOT! MY PAWS HURT!” says a giant voice. Who said that? It’s an echo! The sound hits the rock walls and bounces back.',
+  '“I’m thirsty!” grumbles Dream. “I’M THIRSTY!” says the echo. Every time they grumble, the echo gets louder!',
+  'Soon the grumbles are bouncing all around them. Rumble, rumble, rumble!',
+  'The grumbles are so loud that the canyon shakes! Little rocks start to roll down the walls!',
+  '“Shh!” says {name}. “The echo says what we say. If we grumble, it grumbles too. Let’s say something nice!”',
+  '“Thank you, sun!” calls {name}. “Thank you, sun!” sings the echo. This time it sounds soft and happy, and the rocks stop rolling.',
+  'They all call out more thank-yous. It’s like magic! Every time the echo says thank you, a flower opens on the rocks!',
+  '“Thank you, echo!” calls Lumi. This time, the echo doesn’t copy. It says, “YOU’RE WELCOME!”',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
 const step3: PageTexts = [
   '{name}, Lumi the fox and Dream the bunny go on a long hike to Echo Canyon, where the red rocks are tall.',
   'It’s a hot day. “Too hot!” grumbles Lumi. “My paws hurt!”',
-  'From the canyon walls comes a giant voice: “TOO HOT! MY PAWS HURT!” It’s the echo!',
+  'From the canyon walls comes a giant voice: “TOO HOT! MY PAWS HURT!” It’s the echo! The sound hits the rock walls and bounces right back.',
   '“I’m thirsty!” grumbles Dream. “I’M THIRSTY!” booms the echo. Every grumble comes back louder.',
   'Soon grumbles are bouncing all around the canyon, getting bigger and bigger. Rumble, rumble!',
-  'The canyon starts to shake. Little rocks wobble and roll down the walls. Clatter, clatter!',
+  'The grumbles are so loud that the canyon starts to shake. Little rocks wobble and roll down the walls. Clatter, clatter!',
   '{name} puts a finger to {name}’s lips. “Shh! The echo copies everything we say. Let’s say something nice.”',
-  '“Thank you, sun, for being warm!” calls {name}. “THANK YOU, SUN!” sings the echo, gently.',
+  '“Thank you, sun, for being warm!” calls {name}. “THANK YOU, SUN!” sings the echo, gently. And the rocks stop rolling.',
   'Everyone calls out thank-yous. With each one, a flower blooms on the red rocks, until the canyon is full of color!',
   '“Thank you, echo!” calls Lumi. And the echo answers, all by itself: “YOU’RE WELCOME!”',
 ];

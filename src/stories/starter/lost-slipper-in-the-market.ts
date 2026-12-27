@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Amina takes {name} to the market in Morocco.',
-  'Grandma buys Amina pointy yellow slippers.',
-  'They see spices, lamps and carpets. Hello!',
-  'Bump! A donkey cart! A slipper pops off!',
-  'It lands in the spices. Achoo! Cinnamon!',
-  'Now it’s gone! Everyone helps look.',
-  'Amina has just one slipper. Oh dear.',
-  '{name} sees a cat with an orange nose.',
-  'Kittens are sleeping in the slipper!',
-  'The kittens get a soft basket instead.',
-  'Grandma pours mint tea from up high!',
-  'Lumi tries it too. Splash! On Lumi’s nose!',
+  'Amina lives in a country called Morocco. Today she takes {name} and Lumi to a big, busy market.',
+  'Grandma buys Amina a pair of new slippers. They are yellow, and the toes are pointy!',
+  'They walk past piles of spices, shiny lamps and soft carpets. Everyone says hello!',
+  'Bump! A donkey pulls a cart past them. Amina wobbles, and one slipper pops off her foot!',
+  'The slipper lands in a big pile of cinnamon. Poof! Orange dust flies up. “Achoo!” says the spice man.',
+  'When the dust is gone, the slipper is gone too! Where did it go? Everyone helps look.',
+  'Amina looks at her bare foot. “My new slipper!” she says. She is sad.',
+  'Then {name} sees a cat. Her nose is orange! It has cinnamon on it. Did she take the slipper?',
+  'They follow the cat’s orange paw prints. There is the slipper! Three baby kittens are asleep inside it.',
+  'The mother cat just wanted a soft bed for her kittens. The spice man gives them a soft basket. Now Amina gets her slipper back!',
+  'Then they all have mint tea. Grandma holds the pot up high when she pours. That makes bubbles on the tea!',
+  'Lumi tries to pour from up high too. Splash! The tea lands on Lumi’s nose!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

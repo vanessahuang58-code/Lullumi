@@ -16,16 +16,16 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name} gets a big ice cream at the fair.',
-  'A bee buzzes. SPLAT! It falls down!',
-  '{name} feels very, very sad.',
-  'Lumi sits close and gives a hug.',
-  'Then lots of tiny ants march up!',
-  'The ants build an ice cream castle!',
-  'The ant queen says, “Thank you, {name}!”',
-  '{name} giggles a little.',
-  'Lumi shares an ice cream with {name}.',
-  'Lumi’s scoop lands on Dream’s head!',
+  '{name} gets a big ice cream at the fair. It is the biggest one ever! Yum!',
+  '{name} takes one lick. Then a bee buzzes by, and {name} jumps. SPLAT! The ice cream falls on the ground!',
+  '{name} cries. It was such a good ice cream, and now it’s gone. {name} feels very, very sad.',
+  'Lumi doesn’t say, “Don’t be sad.” Lumi just sits close and gives {name} a long hug.',
+  'Then they hear tiny voices. “Hooray! Ice cream!” Lots and lots of little ants march up!',
+  'The ants are so happy. They use the ice cream to build a castle! It has a slide made of chocolate.',
+  'The ant queen climbs up on {name}’s shoe. “Thank you, {name}! This is the best present ever!”',
+  '{name} giggles. The sad feeling is still there, but now it is small. There is a happy feeling next to it.',
+  'Lumi has an ice cream too. “Do you want to share mine?” One lick for {name}. One lick for Lumi.',
+  'Then Lumi trips. Oops! The ice cream flies up and lands on Dream’s head, like a little hat!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
