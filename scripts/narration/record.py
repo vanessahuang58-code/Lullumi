@@ -8,27 +8,35 @@ Usage:
   node scripts/narration/lines.mjs lines.json
   python3 scripts/narration/record.py lines <lines.json> <out dir> [shard/of]
   python3 scripts/narration/record.py names <names.json> <out dir> [shard/of]
+  python3 scripts/narration/record.py sounds <lines.json>
   python3 scripts/narration/record.py pack <lines.json> <names.json> <out dir>
 Shards (0/4, 1/4 ...) share the work between processes. `pack` writes what the app reads:
 <out dir>/heart/*.mp3, <out dir>/heart/names/<n>.json and <out dir>/manifest.json.
+
+How a word sounds can depend on its sentence ("monsters live inside", "a live dinosaur"), and the
+recognizer can't hear a mistake there, since both are spelled the same. sounds.json holds those
+words, by their part in the sentence and by phrase, and the words the voice always gets wrong.
+`sounds` prints every such word with its sentences: read them before recording new text.
 
 Every recording is checked by a speech recognizer; what it hears differently, after other
 tries, is listed in <out dir>/work/check-<shard>.txt for a person to look at.
 
 NARRATION_MODELS (default /tmp/voicetest) holds kokoro.onnx and voices.bin (kokoro-onnx GitHub
 release model-files-v1.0) and pk/, the recognizer (sherpa-onnx GitHub release asr-models,
-sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8). Python: kokoro-onnx, sherpa-onnx, soundfile.
+sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8). Python 3.12: kokoro-onnx, sherpa-onnx, soundfile,
+spacy and its model en_core_web_lg (spacy-models GitHub release).
 
 A sentence with the child's name is said whole with a stand-in name, then the stand-in is cut
 out. The stand-ins start and end on a stopped breath, so the cuts fall in silence. Each name is
 cut the same way out of a sentence, and once more as a sentence's last word. Names are saved
 many to a file, so the file a page asks for never tells the site the child's name.
 """
-import base64, difflib, hashlib, itertools, json, os, re, subprocess, sys, unicodedata
+import base64, collections, difflib, hashlib, itertools, json, os, re, subprocess, sys, unicodedata
 
 import numpy as np
 import sherpa_onnx
 import soundfile as sf
+import spacy
 from kokoro_onnx import Kokoro
 
 SR = 24000
@@ -42,9 +50,11 @@ STAND_INS = ('Pat', 'Kate', 'Kit')
 # How many names share a file, in the order of the list, most common first.
 NAMES_PER_FILE = 50
 
-# Words the voice gets wrong, spelled the way it should say them.
-SOUNDS_LIKE = {'zz+': 'zizz', 'diya': 'deeya', 'rangoli': 'rungohlee', 'glimmerwood': 'glimmer wood',
-               'belly-slides': 'belly slides', 'mochi': 'moh chee'}
+SOUNDS = json.load(open(f'{os.path.dirname(os.path.abspath(__file__))}/sounds.json'))
+# A word that always sounds the same may have an s after it; the others are listed with theirs.
+LISTED = re.compile(rf"""\b(?:(?:{'|'.join(SOUNDS['words'])})(?=(?:'?s)?\b)
+                       |(?:{'|'.join(SOUNDS['by_grammar'])})(?=(?:'s)?\b)
+                       |(?-i:{'|'.join(SOUNDS['names'])})(?=(?:'s)?\b))""", re.I | re.X)
 # Sentences to say before and after a short line, with the words next to it.
 AROUND = (('Here we go.', 'go', 'Then we went home.', 'then'),
           ('This is the book.', 'book', 'After that, we played.', 'after'))
@@ -58,18 +68,83 @@ def loaded(what, load):
     return _loaded[what]
 
 
-def speak(text, speed=SPEED):
-    """The words in Heart's voice, at the narration's loudness."""
-    kokoro = loaded('kokoro', lambda: Kokoro(f'{MODELS}/kokoro.onnx', f'{MODELS}/voices.bin'))
+def voice():
+    return loaded('kokoro', lambda: Kokoro(f'{MODELS}/kokoro.onnx', f'{MODELS}/voices.bin'))
+
+
+def chosen_sounds(text):
+    """The words of the text that are in sounds.json, as (match, sound) pairs in order."""
+    grammar = loaded('grammar', lambda: spacy.load('en_core_web_lg'))
+    tags = {word.idx: word.tag_ for word in grammar(text)}
+    by_phrase = {}
+    for phrase, sound in SOUNDS['by_phrase'].items():
+        for found in re.finditer(re.sub('<(.+)>', r'\\b(?P<word>\1)\\b', phrase), text, re.I):
+            by_phrase[found.start('word')] = sound
+    chosen = []
+    for word in LISTED.finditer(text):
+        sounds = SOUNDS['by_grammar'].get(word[0].lower())
+        if word.start() in by_phrase:
+            sound = by_phrase[word.start()]
+        elif sounds:
+            tag = tags.get(word.start(), '')
+            # The longest part of speech that fits: VBD before V, and "" for any other.
+            sound = sounds[max((part for part in sounds if tag.startswith(part)), key=len)]
+        elif word[0] in SOUNDS['names']:
+            sound = SOUNDS['names'][word[0]]
+        else:
+            sound = next(sound for spelled, sound in SOUNDS['words'].items()
+                         if re.fullmatch(spelled, word[0], re.I))
+        chosen.append((word, sound))
+    return chosen
+
+
+def phonemes(text):
+    """How the voice should say the text, in the symbols it reads."""
+    chosen = chosen_sounds(text)
+    say = lambda words: voice().tokenizer.phonemize(words, 'en-us')
+    usual = say(text)
+    if not chosen:
+        return usual
+    # A made-up word holds the place of each, so that the words around it sound as they should.
+    # It starts with a vowel, and ends without voice, where the word it stands for does.
+    for word, sound in reversed(chosen):
+        start = 'oz' if re.match('[ˈˌ]?[aeiouæɑɐəɛɪɔʊʌᵻ]', sound) else 'z'
+        text = f'{text[:word.start()]}{start}or{"p" if sound[-1] in "ptkfθ" else "b"}{text[word.end():]}'
+    parts = re.split('[ˈˌ]?(?:ˈoʊ)?zˈ?ˌ?ɔːɹ[pb]', say(text))
+    if len(parts) != len(chosen) + 1:
+        raise ValueError(f'Lost a word of sounds.json in: {say(text)}')
+    fixed = parts[0] + ''.join(sound + after for (_, sound), after in zip(chosen, parts[1:]))
+    # The usual way has the better rhythm, where the sounds are the same.
+    without_stress = str.maketrans('', '', 'ˈˌ')
+    return usual if usual.translate(without_stress) == fixed.translate(without_stress) else fixed
+
+
+def spoken_text(text):
+    """The text as the voice should read it."""
     # Shouted words in capitals would be spelled out.
     text = re.sub(r'\b[A-Z]{2,}\b', lambda m: m[0].capitalize(), text)
-    for word, sound in SOUNDS_LIKE.items():
-        text = re.sub(rf'\b{word}(?=s?\b)', sound, text, flags=re.I)
-    text = text.translate(str.maketrans('’“”', '\'""'))
-    sound, _ = kokoro.create(text, voice=kokoro.get_voice_style('af_heart'), speed=speed, trim=True)
+    return text.translate(str.maketrans('’“”', '\'""'))
+
+
+def speak(text, speed=SPEED):
+    """The words in Heart's voice, at the narration's loudness."""
+    sound, _ = voice().create(phonemes(spoken_text(text)), voice=voice().get_voice_style('af_heart'),
+                              speed=speed, trim=True, is_phonemes=True)
     voiced = sound[np.abs(sound) > 1e-4]
     gain = 10 ** (RMS_DB / 20) / np.sqrt(np.mean(voiced**2))
     return np.clip(sound * gain, -0.97, 0.97)
+
+
+def show_sounds(sentences):
+    """Prints the words of sounds.json in these sentences, with the sound each one gets."""
+    said = collections.defaultdict(list)
+    for sentence in sentences:
+        text = spoken_text(sentence.replace(NAME, STAND_INS[0]))
+        for word, sound in chosen_sounds(text):
+            around = text[max(0, word.start() - 40):word.start()] + f'[{word[0]}]' + text[word.end():word.end() + 40]
+            said[word[0].lower(), sound].append(around)
+    for (word, sound), places in sorted(said.items()):
+        print(f'{word} {sound}', *dict.fromkeys(places), sep='\n  ')
 
 
 def hear(sound):
@@ -361,6 +436,8 @@ def main():
     what, *args = sys.argv[1:]
     if what == 'pack':
         return pack(json.load(open(args[0])), json.load(open(args[1])), args[2])
+    if what == 'sounds':
+        return show_sounds(json.load(open(args[0])))
     items, out = json.load(open(args[0])), args[1]
     shard, of = map(int, (args[2] if len(args) > 2 else '0/1').split('/'))
     os.makedirs(f'{out}/work/names', exist_ok=True)
