@@ -51,7 +51,8 @@ right over her nose. And we snuggle in, tight.
 And everyone’s warm, in the soft of the night.`,
   `“Goodnight, stars,” she whispers. And if you should yawn,
 a big one, a slow one, before it is dawn,
-there might be one more, that will light up for you.
+just look at the sky. There’ll be one that is new,
+a small, sleepy star, and it’s lit up by you.
 
-Goodnight, {name}. There it is, new.`,
+Goodnight, {name}.`,
 ] satisfies PageTexts;

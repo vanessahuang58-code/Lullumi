@@ -1,8 +1,8 @@
 import type { PageTexts } from '../starter/types';
 
 export default [
-  `It’s bedtime. There’s cocoa, all warm, in the mug
-that’s got a small chip like a moon. It is snug
+  `It’s bedtime. There’s cocoa, all warm, in a mug
+that’s got a small chip like a moon. It sits snug
 up there on the sill. And our Luna’s small nose
 goes sniff, very hopeful. (It’s chocolate, she knows.)
 
@@ -52,7 +52,7 @@ a soft, glowing ball, in the last of the light.`,
   `The cocoa is done now, and so is the day.
 Five little marshmallows, dreaming away
 in seas that are warm. And you’re nearly there, too.
-Goodnight, and goodnight, and goodnight to all you.
+Goodnight to them all, and a goodnight to you.
 
 Goodnight, {name}.`,
 ] satisfies PageTexts;

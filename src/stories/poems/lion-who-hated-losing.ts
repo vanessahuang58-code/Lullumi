@@ -47,10 +47,10 @@ You wobble! You giggle! You tumble! You’re passed
 by everyone! Everyone! Yes. You came last.
 
 Oh, {name}! Oh, Leo!`,
-  `And Leo is laughing! He can’t get his breath!
-“We lost!” Leo says, and he’s laughing, all left
-and right. “And that’s the most fun that there’s been!”
-He shook every paw. “Good game!” to all the team.`,
+  `And Leo is laughing, too hard to stand up!
+“We lost! And I don’t even mind there’s no cup!
+That’s the most fun there’s been!” And he shook every paw.
+“Good game! And good game!” And he shook a few more.`,
   `And everyone’s ribbon is pinned on. And his,
 you’ll never guess, Leo’s own, what his one is:
 BEST GOOD SPORT, it says there. And, oh, he’s so proud,

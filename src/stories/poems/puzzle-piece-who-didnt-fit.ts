@@ -7,8 +7,8 @@ A farm! With a barn, that is red, and a pig,
 a pond, that has ducks on, and sky that is big.
 
 Find a corner, {name}!`,
-  `By bedtime, it’s nearly all done. There’s just one
-small piece, that is wiggly. The rest is all done.
+  `By bedtime, the farm’s nearly finished. What’s this?
+One small, wiggly piece. Is there something we’d miss?
 “Oh, where do I go?” said a voice, on the tip
 of table. So tiny. And his name was Pip.`,
   `He tried, first, the sky. And he wiggled in, so.

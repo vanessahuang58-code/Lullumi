@@ -8,17 +8,17 @@ is sitting on top of it, clearing his throat.
 
 “I’m Pondly. Good morning, {name}.”`,
   `“A castle?” said Lumi. “Can I wish for that?”
-“Oh, no,” Pondly said, with a touch of his hat.
-“It’s tiny ones, here. Drop a pebble in, so,
-and wish for a small thing. They’re best, as you’ll know.”`,
+“Oh, no,” Pondly said, and he tipped his small hat.
+“This well’s only little. So drop a stone in,
+and wish for a small thing. And then we’ll begin.”`,
   `Dream went the first. “There’s a button that’s gone.
 It came off my vest, and I’d like it back on.”
 Plink! went the pebble. A glint in the green,
 right there by her foot! It’s the one it had been!`,
-  `And Lumi was next. “I wish lunch that I had
-was cut into triangles.” That’s not so bad.
-Plink! In his pocket, the sandwich, all square,
-was triangles, now. And there’s one each to share.`,
+  `“And me!” Lumi said. “I would like, if I may,
+my lunch cut in triangles only, today.”
+Plink! In the lunch box, the sandwich, once square,
+was two perfect triangles, ready to share.`,
   `And you wished: “A ladybug, down out of air,
 to land on my finger, and sit with me there.”
 Plink! And it’s red, and it’s tiny. It’s come!

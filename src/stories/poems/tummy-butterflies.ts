@@ -8,9 +8,9 @@ you’re dancing. And all of the families come, too.
 
 Break a leg, {name}!`,
   `Behind the big curtain, there’s flutter, flit, flit.
-“My tummy feels funny. It’s fluttering. It
-is butterflies in there,” you whispered. “Oh, yes,”
-said Lumi. “That’s nerves. It’s a word for it. Yes.”`,
+“My tummy feels funny,” you whisper, “a bit
+like butterflies.” Lumi says, “That’s what they call
+the nerves. And they come to the big and the small.”`,
   `You warmed up your voice for the show, with a “La…”
 and out flew a yellow one! Out, and so far!
 And then came a blue one! And orange, that dots

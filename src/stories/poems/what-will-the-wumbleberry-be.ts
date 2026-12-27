@@ -31,8 +31,8 @@ What will the wumbleberry, wumbleberry be?`,
 and lean to the sun, every one of them all.
 “Why?” So then Nana says, “Leaves make their food
 from sunlight. They’re reaching. It’s doing them good.”`,
-  `On Saturday, six. And it’s hours, all six,
-of nothing, not even one wiggle, or clicks.
+  `On Saturday, six. And it’s six hours long
+of nothing at all. Not a pop, or a song.
 You want so to peek in a bud. Just a bit.
 It’s hard, when there’s nothing to do but to sit.
 
@@ -51,10 +51,10 @@ a lemon for Mr. Ruiz. No pumpkin!) A plum,
 a cherry, for twins. And, for Lumi, now, come:
 
 blueberries!`,
-  `And there, at the top, it’s a stripy one. Who
+  `And there, at the top, is a stripy one. Who
 is that for? It’s wumbleberry. It’s for you!
-It tastes of strawberries, and birthdays. And in
-the middle: a seed. (And, yes, Nana’s a tin.)
+It tastes of sweet strawberries, birthdays, and in
+the middle’s a seed, to keep safe in the tin.
 
 It’s yours, {name}.`,
 ] satisfies PageTexts;

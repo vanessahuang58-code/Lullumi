@@ -8,7 +8,7 @@ and she looks a bit sad, as she says to herself:`,
   `“I’ve shone every night of the month,” with a sigh.
 “There’s star dust all over me, up in the sky.
 I need to have my bath. But the lake is so far,
-and I am so tired, from shining this far.”`,
+and I am as tired as an old, sleepy star.”`,
   `So out we go, tiptoe, in slippers, and see:
 there’s Lumi, and Dream, and there’s you, that makes three.
 And Lumi’s tail’s glowing, a lantern, held low,

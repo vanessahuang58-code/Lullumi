@@ -9,12 +9,12 @@ She’s got them for breakfast, for bathtime, for schools.
 She tells them to {name}.`,
   `Then somebody blinks. It’s the baker! She’s small,
 a unicorn, painted. “I’m Marzipan! All
-of you, aprons! The fairy queen’s party’s at four!”
+get aprons! The fairy queen’s party’s at four!”
 And Esme’s mouth fell, very near to the floor.`,
   `She bakes a pink cake, with three layers, that lean.
 And sprinkles. “Just one more.” The most ever seen.
 “And one more,” and shake, “and just one more,” and shake.
-You can’t stop a Marzipan trimming a cake.`,
+You can’t stop our Marzipan trimming a cake.`,
   `The sprinkles start fluttering. Hundreds! Like wings!
 It lifts off its plate, with its layers and things,
 and wobbles, and there, through the window, it’s flown!
@@ -38,12 +38,12 @@ It’s tired. It wants somewhere to land, and it’s small.
 
 Is that right, {name}?`,
   `So hold out the whisk, very round, very still,
-a nest, for a cake. And hush, Esme. She will.
+a nest, for a cake. And hush, Esme. It will!
 And down it comes, fluttering, down, and then plop!
 It lands. And it’s snug. And it’s come to a stop.`,
   `You carry it home, very slow, and with care.
 And Marzipan’s hiding both eyes. “Is she there?
-And is she cross? Is she? I know it. She’s cross.”
+And is the queen cross? Oh, I know it. She’s cross.”
 And under her hooves, she gives sprinkles a toss.`,
   `“A cake,” says Queen Primrose, “a cake that can FLY!
 Three hundred years old, my dear, nearly, am I.

@@ -27,28 +27,28 @@ The clock goes “tick-hee-tock,” and gives a small shrug.`,
 The chairs start to wobble. The doorbell’s awake,
 and chuckles! The house, from the top to the ground,
 is giggling. There isn’t one serious sound.`,
-  `“Help!” laughed the mirror. “Hee hee! I can’t stop!
-Ha ha! Someone, please!” And the books start to drop
-from up on the shelves, for the whole house is, oh,
-all shaking with laughter, from high up to low.`,
-  `And you saw one thing. It was small, and right there,
-behind the gold frame. It is feathers! That’s where
+  `But you see a thing. It is small, and right there,
+behind the gold frame. It’s some feathers! That’s where
 a duster got stuck. When it wobbles, they do
-a tickle, and tickle. You’d laugh at it, too.
+a tickle, and tickle. You’d laugh at it, too.`,
+  `“It’s ticklish! It can’t help its laughing, you see!”
+You reached round behind it, as soft as could be,
+and pulled out the duster. It came, bit by bit,
+with fluff for your nose, and a big sneeze in it.
 
 Good spotting, {name}!`,
-  `“It isn’t its fault! It’s being tickled, you see!”
-You reached round behind it, as soft as could be,
-and pulled at the duster. It came, bit by bit,
-with fluff on your nose, and a sneeze, out of it.`,
+  `The laughing slowed down to a giggle. And then
+a chuckle. And one happy sigh, at the end.
+The whole house was still. There was only, below,
+one hic from the teapot, the last one to go.`,
   `The laugh got more slow. It’s a giggle. And then
 a chuckle. And one happy sigh, at the end.
 The whole house was still. And there’s only, below,
 one hic from the teapot. It’s last one to go.`,
-  `“Oh, thank you,” it said, and it wiped, from its glass,
-one tear. And it showed us, at long, at the last,
-the three of us, just as we are, in a row,
-all smiling the smiles that we really do show.`,
+  `But Dream, when she looks in the mirror, sees ears
+as long as two ladders. That’s how she appears.
+And do you know what Dream has thought of it? This:
+“They’re wonderful ears.” And she blows them a kiss.`,
   `But when it’s just Dream there, she looks, and there’s ears
 as long as two ladders. It’s how she appears.
 And do you know what Dream has thought of it? This:

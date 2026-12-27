@@ -21,8 +21,8 @@ Ready, {name}?`,
 “Is there, in your bag, something? Even just one?”
 And Maple holds on to it, tight. For it’s true
 that those are all Maple’s things. What would you do?`,
-  `Maple looks at the shoe. Maple looks at the bag.
-And back at the sandal, that’s all in a flag.
+  `Maple looks at the shoe. Maple looks at the bag,
+then back at the sandal, its strap in a sag.
 And out comes the string. “Oh, I thank you!” It’s tied.
 And clink. It’s a little bit lighter, inside.`,
   `Then drip, and then drip. Maple waits. Not for long.

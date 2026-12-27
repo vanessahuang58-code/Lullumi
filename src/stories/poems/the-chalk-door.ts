@@ -11,12 +11,12 @@ What will you draw, {name}?`,
 The knob has a curl on. (Your drawings all do.)
 And then, just to see, very lightly, you knock.
 Knock, knock. And it’s open, without any lock.`,
-  `Inside, it’s all quiet. There’s hills, soft and gray,
+  `Inside, it’s all quiet: just hills, soft and gray,
 a sky that is empty, as if it would say,
 “I’m waiting.” For here, any line that you make
 is real, and it’s waiting, and starts to awake.`,
-  `And up goes the thing that you drew, and you, too,
-so high that the hills are all dust down below you.
+  `It lifts you right up, and then up, higher still,
+till you’re over the top of the dustiest hill.
 The clouds feel like flour. The wind smells of when
 the sidewalk’s been rained on, and sun’s come again.`,
   `A river of scribbles is running down there.

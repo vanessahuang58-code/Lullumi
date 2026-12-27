@@ -7,10 +7,10 @@ a run, from the attic, that goes down, and then
 right into the kitchen! So, ready? Again
 
 and again, {name}, as engineers do.`,
-  `They build it, and test it, and fix it, and so
-repeat it. Test one! Straight on down, it will go.
-Too steep! It shoots out! And the cat (he collects
-round things) trots away with it. No one objects.`,
+  `You build it, and test it, and fix it, and so
+begin it again. So, test one! Off we go!
+Too steep! It shoots out! And the cat, who collects
+round things, trots away with it. No one objects.`,
   `Test two. It’s a ramp that is flat, very near.
 Too slow! And it rolls, and it stops, just right here,
 in the hall. For a slope needs a tilt, just enough

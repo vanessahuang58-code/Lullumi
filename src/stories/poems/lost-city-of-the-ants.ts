@@ -23,12 +23,10 @@ on water, on tiptoe, along by our side.`,
 that each blade’s a tree. And a drop starts to fall,
 a dewdrop, from up there, and SPLASH! goes the thing,
 a giant balloon, full of water, from spring.`,
-  `And tiptoe, and tiptoe. Be careful. Don’t cough.
-A beetle, a bus of one, sleeping it off.
-He’s snoring. It’s zzzz. And shh, and then shh.
-There’s nobody breathes, till we’ve gone, with a whoosh
-
-of a sigh.`,
+  `And tiptoe, and tiptoe, and don’t even cough.
+A beetle, as big as a bus, sleeps it off.
+It’s zzzz, and it’s zzzz. We go by, very slow,
+and nobody breathes till there’s no more to go.`,
   `And there is the oak, very old, and its roots.
 A tunnel goes down there, too dark for our boots.
 But Lumi’s got just what we needed: a glow,

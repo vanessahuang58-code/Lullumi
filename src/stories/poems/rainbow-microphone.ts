@@ -21,14 +21,14 @@ song’s lost, and I can’t find it. Come if you’re free.
 Fine, thank you, Ottilie. Princess, that’s me.”`,
   `So up the cloud stairs, that go boing as you climb,
 to Cloudcastle’s door, and you’re there just in time.
-A goose with an umbrella (indoors!) let you in.
-“One can’t be too careful,” said Butler Goose, prim.`,
+A goose with umbrella (indoors!) let you in.
+“One can’t be too careful,” said Goose, with a grin.`,
   `“How are you?” you asked. She said, “Fine, thank you. Fine.”
-She stubbed her poor toe. “Fine, thank you. I’m fine.”
+She stubbed her poor toe on a chair. “Ow! I’m fine.”
 Her crown tumbled off, and it rolled down the hall.
 “Fine, thank you.” It didn’t sound fine, not at all.`,
-  `She sang, “I’m fine, fine.” And out came gray rain,
-a drip, and a drip, and a drip once again.
+  `She sang, “I’m fine, fine.” And the rain came down gray,
+a drip, and a drip, and it wouldn’t go away.
 The whole parade’s waiting. And everyone, FREEZE!
 There isn’t a color in one thing she sees.`,
   `“How do you REALLY feel?” That’s what you asked.
@@ -49,8 +49,8 @@ a bridge, like a road, and as wide, in the air!`,
 with ponies, and drums, and balloons that they’d made,
 and Goose, with umbrella up, under the sun.
 “Just in case,” he says, solemnly, last in the run.`,
-  `“So how are you now?” And she said, “I’m, let’s see…
-I’m happy. I’m tired. And I’m hungry for tea.”
+  `“So how are you now?” And she said, “Let me see…
+I’m happy. I’m tired. And I’m ready for tea.”
 And then you went hic! in the microphone. Plop!
 One small bubble, green, floated out of the top.
 

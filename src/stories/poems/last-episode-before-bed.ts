@@ -15,26 +15,26 @@ like always, when happy. She’ll catch it. Or fail.`,
 Run through the ferns! Swing on vines! What a race!
 Jump over the river! And Luna’s gone round
 till dizzy! The slipper! The end! It’s been found!`,
-  `Wow. That was GOOD. Can we please, please, have one
-more? Only one more? It can be a small one!
-Say yes, nice and loudly! Did you say it? Yes?
-I’m sure that you did. Well, I’m certain. I guess.`,
+  `Wow. That was GOOD. Can we please have one more?
+Just one little episode after? Before
+you answer me, say it out loud. Was that yes?
+I’m sure it was yes. Well, I’m making a guess.`,
   `Episode two is the Very Slow Boat.
-Down a wide river, you, and she, float.
+Down a wide river, you two gently float.
 A frog on a pad gives a wave, very slow.
 Lap… goes the water… and lap… as you go.`,
   `Ooh. That was drifty. One more? But turn down
 the sound of me. Whisper it. Don’t wake the town.
 “One more.” I’m not sleepy. Not I. Not at all.
 Yaaawn. That was only… a yawn that was small.`,
-  `Episode three. It is called: Luna Yawns.
-She opens her mouth, very wide. And it’s gone
-all through her. Yaaawn. And she closes. The end.
-That’s it. But she acted it well, our good friend.`,
-  `I’m not sleepy. No. If you happened to ask.
-Now show me your yawn. It’s an actor’s hard task.
-Your biggest. Your widest. …Oh, no. That is me.
-I’m doing one, too. Yaaawn. They’re catching, you see.`,
+  `Episode three. It’s the one: Luna Yawns.
+She does it on pillows, on rugs, and on lawns,
+a big one. Then closes her mouth. That’s the end.
+She acted it perfectly, Luna, our friend.`,
+  `I’m not sleepy. No. Not a bit. If you ask.
+Now show me your yawn. It’s an actor’s big task.
+Your biggest. Your widest. …Oh, no. Now it’s me.
+I’m doing one, too. Yaawn. They’re catching, you see.`,
   `Okay. It’s the last one. It’s best of them all.
 So first, dim the lights. They’re two switches, quite small.
 Just rub both your eyes, very slowly. That’s it.

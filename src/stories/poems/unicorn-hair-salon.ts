@@ -4,7 +4,7 @@ export default [
   `At the Spring Fair, there’s a tent, with a stripe,
 with ribbons, and curlers of every type,
 and glitter in jars, where the unicorns wait.
-It’s Nova’s and your salon. Open at eight!
+It’s your hair salon, and it’s Nova’s. It’s eight!
 
 Good morning, {name}!`,
   `In trots a Duchess, with pearls, and her nose
@@ -32,8 +32,8 @@ like noodles. It’s magic hair. So that’s a no.
 We roll it, like yarn is, all up in a ball.
 It’s big as a house! And it rolls down the hall!`,
   `But who’s hopping by? It’s the bunnies, with flowers,
-for Gala tonight. You look at them, then ours,
-the long, long, long mane, and you’re starting to grin.
+for Gala tonight. There are bunches like towers!
+You look at the mane, and you’re starting to grin.
 “I’ve got it!” you tell them. “Now, everyone, in!”
 
 Quick, {name}!`,
@@ -42,9 +42,9 @@ with roses, and daisies, till it’s such a wonder,
 and over, and under, with ribbons all through,
 and twenty small bunnies, all braiding it, too.`,
   `As long as a train! And it’s flowers, all down.
-The bunnies all hold it, like it was her gown,
-a queen’s, when she’s married, that trails on behind.
-And off goes the Duchess, with Gala in mind.`,
+The bunnies all hold it, like it was a gown
+a queen wears on days when the wedding bells chime.
+And off goes the Duchess, and right, right on time.`,
   `She sweeps in. They gasp. And she’s holding her head
 as high as it goes. “It’s the fanciest,” they said,
 “that EVER was done!” And the Duchess, she beams.
@@ -52,7 +52,7 @@ as high as it goes. “It’s the fanciest,” they said,
   `Now everyone wants one. The line’s out the door.
 A Fluffington Braid! And then five, and then more.
 The bottle’s got something that’s written there, new:
-NOT SHAMPOO! REALLY! Now that’s good to know, too.
+NOT SHAMPOO! REALLY! And now we know, too.
 
 Well braided, {name}!`,
 ] satisfies PageTexts;

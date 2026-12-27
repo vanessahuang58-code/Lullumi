@@ -41,8 +41,8 @@ And Querk said, “I’m sorry,” so softly, “my friend.”`,
 “A good robot doesn’t ask why, everywhere.
 I think that I’m broken,” it said, very dim.
 One tear, made of oil, ran right down, to its rim.`,
-  `“You’re not!” you told Querk. “And it’s asking us why
-that’s how we all learn. And there’s scientists who try
+  `“You’re not!” you told Querk. “When we ask and ask why,
+that’s how we all learn. Every scientist will try
 to ask it all day. Even Dad does, to me.
 He even says sorry to tables, you see!”
 

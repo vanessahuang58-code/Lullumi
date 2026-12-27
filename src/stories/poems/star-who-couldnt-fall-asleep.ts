@@ -26,7 +26,7 @@ to find a pair as small as this.
   `A story, then: how, every night,
 the moon, with quiet silver light,
 rocks all the sea to sleep, so slow.
-And Twinkle’s blinks are getting slow.`,
+And Twinkle’s light is sinking low.`,
   `“And now we breathe,” says Lumi. “In,
 as if you smell a flower. Begin.
 And out, as if you blow, so slow,

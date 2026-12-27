@@ -53,13 +53,13 @@ all safe and all sound, right there, next to you.
 
 How that tail glowed, {name}!`,
   `Then everyone helped, and it took them, in all,
-one minute. The cups are five. Banner’s hung small
-and low, on a branch, and you hung it up there.
-And Luna counts everyone twice, just with care.`,
+one minute: five cups, and one cake, not too tall,
+and you hung the banner up, pretty, and low.
+And Luna counts everyone twice, just to know.`,
   `And Lumi has noticed a thing: every time
 a friend comes to help, there’s a bit of a shine
-that’s brighter, and brighter, in tail’s fluffy tip,
-as “warmer” and “warmer” as games where you skip.`,
+that brightens the tip of that big, bushy tail,
+like “warmer” and “warmer,” a glow on a trail.`,
   `They ate in the sunshine, and laughed, and they lay,
 with one bushy tail for a blanket, that day,
 the way foxes do. And, now, truly, you see,

@@ -51,7 +51,7 @@ And whoosh, on the tummy, and next one is… who?
 It’s {name}! Wheee!`,
   `We all try a binky. And Homer’s goes wide.
 And Pip’s is a wobble, with bounce to the side.
-And Lumi’s? It’s lovely. And up, for its sake,
+And Lumi’s goes high, and comes down, for a break,
 and SPLAT! It has landed right there, in the cake.`,
   `Then Dream takes a breath, and she takes a run, too,
 and does the best binky a bunny can do,

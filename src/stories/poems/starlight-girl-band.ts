@@ -11,20 +11,20 @@ There’s Nova, and Dream, and {name}!`,
 and you’re going to sing. And our chorus is, please:
 “We are the Starlight Band! We shine where we stand!”
 Our shirts are all plain, though. We need them more grand.`,
-  `“One, two, and READY!” There’s no drums. There’s lots
-of others we’ll use. There’s three big flowerpots!
+  `“One, two, and READY!” No drums? There are lots
+of things we can bang on. Here’s three flowerpots!
 Bang, bang, and BANG! So now, stomp with your feet!
 Stomp, stomp, along with Dream’s flowerpot beat!`,
   `And Nova plays notes. But they come out as “Mrow!”
-and “Mrrrow!” and then “Mew-mew!” It’s each note a meow!
+and “Mrow!” and then “Mew-mew!” Each note’s a meow!
 Her ears have gone flat. “That is NOT,” Nova said,
-“my song!” And she glared at it, down on the bed.`,
+“my song!” And she glared at it, shaking her head.`,
   `You peek underneath. And a switch, very small,
-says CAT. It was Nova, her tail, after all!
+says CAT. It was Nova’s own tail, after all!
 It swishes when happy. You flip it to STAR.
-Plink, plink, and plinkety! There! Now we are
+Plink, plink, and plinkety! What a band we are!
 
-a band! Thank you, {name}!`,
+Thank you, {name}!`,
   `It’s Saturday night, and the stage is so wide.
 The crowd’s got its glow sticks, as far as the slide.
 And Dream’s paws are shaking. “We’ll dance first!” you say.
@@ -47,8 +47,8 @@ Sing it, {name}!`,
 they hold them, till everywhere stars have begun,
 a whole park of stars, on the grass, all around!
 So spin, and then shine, to the flowerpot sound!`,
-  `And bzzzt! They’re back on, the big lights. And we blink.
-“Turn them back off!” And the crowd shouts in sync.
+  `And bzzt! They’re back on, the big lights. And we blink.
+“Turn them back off!” shouts the crowd, quick as wink.
 So off go the lights, and we sing it once more,
 and glow, just the same as we glowed there before.`,
   `And right at the end, there’s a bump, from a tail.

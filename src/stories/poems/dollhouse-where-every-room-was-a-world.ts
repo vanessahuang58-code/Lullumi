@@ -7,16 +7,16 @@ her own bed, when she was as little as you.
 “Now, where are my glasses?” says Nana. “Where to?”
 
 Have you seen them, {name}?`,
-  `“Let’s make up we’re tiny.” “Yes, righto,” says she.
-“One, two, and then three, shrink!” And look now, and see
+  `“Let’s make-believe small!” “Yes, all right, love,” says she.
+“One, two, and then three, shrink!” And look now, and see:
 the rug’s gone enormous! You stand by the door,
 that’s red, and as tall as you are, on the floor.`,
   `An eye, at the window! It’s Nana’s. “Hello!
 A teapot, is that, in the hall there, below?”
 It’s not. It’s a lift that is shaped like a cat,
 with whiskers, that purrs. And you go up in that.`,
-  `Purr-rr, to the kitchen! There’s Crumpkin, the chef.
-(Raccoon.) And there’s cupcakes, on right and on left,
+  `Purr-rr, to the kitchen! There’s Crumpkin, the chef,
+a raccoon, icing cupcakes, on right and on left,
 as big as an armchair. “Each room that you see
 is one whole wide world. Try the lemon,” says he.`,
   `The bathroom’s a sea, just as blue as can be,
@@ -35,17 +35,17 @@ The rest of the house is so bright, and so gold.`,
 says Nana, and squints. “But I can’t see. It’s you
 who’ll need to be eyes for me, love, in the dark,
 without my old glasses.” So where’s there a spark?`,
-  `You think of the night room. You ask, very nice,
-“Could one of you come? We need help.” And, all quite
-polite, down there hops, from the rest, just the one,
-the littlest star. And the going’s begun.
+  `You think of the night room, its stars, and you say,
+“Please, could one of you help us?” And, not far away,
+the littlest star gives a hop, and comes down.
+And off goes the lift, with its purr, and its crown.
 
 Good asking, {name}.`,
   `Purr-rr, going up, and then up. And it climbs
 right into the lamp, and it wiggles, three times,
 to get itself comfy. And look at it shine!
 The attic’s all golden, and warm, and all fine.`,
-  `There’s letters up there, on the wall, wobbly, big.
+  `Some letters are up on the wall, wobbly, big.
 “What do they say, love? They look like a twig.
 I can’t make them out.” “Oh, but Nana, look here:
 your glasses are up on your head, by your ear!”`,

@@ -5,8 +5,8 @@ export default [
 there’s one thing to say.” And then Lumi leaned in.
 “What is it?” “I’m not going to eat that.” “Eat what?”
 “Whatever it is,” Gumdrop said. “I will not.”`,
-  `“But it’s Lantern Meadow, and party day! See,
-we all bring some food, and we share it, all we!”
+  `“But it’s Lantern Meadow’s big party! You see,
+we bring food to share it, for you and for me!”
 “I’ve brought leaves,” said Gumdrop. “Just leaves?” “Yes. The best.
 They’re eucalyptus. They’re not like the rest.”`,
   `“Hello there! What’s in there?” And look who came by!
@@ -38,7 +38,7 @@ Why is it just leaves that are what’s good for you?”
 
 Good asking, {name}.`,
   `“Koalas eat leaves. We have tummies, you see,
-that’s made for just that, from the eucalypt tree.
+that are made for just that, from the eucalypt tree.
 And most other food makes them hurt.” They looked. “Oh.”
 And everyone said it, together: “Ohhh. So…”`,
   `“I’m sorry I asked, and I asked,” said our Dream.

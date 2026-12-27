@@ -23,10 +23,8 @@ Now who’s got such small feet? The socks wouldn’t say.`,
 Plum jam. It’s been licked till it shines like a plate.
 So somebody little, who’s got a sweet tooth,
 has been here. And that’s number two. That’s the truth.`,
-  `And then there’s a sound, like a tiny kazoo:
-“Zee,” and then “zee,” and then “zee-zee-zoo!”
-It’s close. And you turn, and it’s close as before.
-Wherever you go to, it’s just as close more.`,
+  `It’s close. And you turn, and it’s close, as before.
+You walk, and it’s walking. You hear it once more.`,
   `“The Snorkelope’s nose is a trumpet! That’s who!”
 The Snorkelope looks at you, sad through and through.
 “Hoom,” says the Snorkelope. “Hoom,” low and slow.

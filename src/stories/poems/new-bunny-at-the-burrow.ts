@@ -36,8 +36,8 @@ a game from her meadow. It’s easy, because
 you find a good leaf, and then down to the stream,
 and there goes your leaf boat, as quick as a dream!`,
   `And everyone wants one! They race, and they spin,
-and bump down the stream, and there’s nobody’s in
-that isn’t all cheering. And splash! And then whoosh!
+and bump down the stream, and there’s no one won’t win,
+for everyone’s cheering. And splash! And then whoosh!
 And off goes the next one, with one tiny push!`,
   `They taught her how carrot-pull goes, heave and ho.
 She taught them her words. And there’s two that they know:

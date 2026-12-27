@@ -2,12 +2,12 @@ import type { PageTexts } from '../starter/types';
 
 export default [
   `Princess Poppy’s not much for a crown or a gown.
-She’d much rather bake, in the castle, down
-in her kitchen, with sprinkles. And who are her two
+She much prefers baking. She’s always deep down
+in the castle’s big kitchen. And who are her two
 best helpers, in aprons? There’s Dream, and there’s you!
 
 That’s Baker {name}!`,
-  `The Queen’s birthday’s next. And the fluffiest cake
+  `Tomorrow’s the Queen’s birthday. The fluffiest cake
 in all of the world is what Poppy will make.
 The Star Yeast says ONE PINCH. “If one’s good, then more
 is better!” A spoonful, right up from the drawer!`,
@@ -35,11 +35,11 @@ You have to be here for the Queen’s special day!”`,
 It’s full of Star bubbles! That’s why it can go!
 We just need to let out some air, with a poke!”
 
-Good thinking, {name}! And away went the folk`,
-  `right up all the stairs, to the tower’s tip-top,
-with straws by the bundle. And lean out. Don’t drop!
-Pfffft! There’s a hole. And then pfffft! There’s one more.
-And pfffft! And it’s sinking, much less than before.`,
+Good thinking, {name}! And as soon as you spoke,`,
+  `we ran up the stairs, to the tower’s tip-top,
+with straws by the bundle. Lean out now. Don’t drop!
+Pfft! There’s a hole. And then pfft! There’s one more.
+And pfft! And it’s sinking, down closer to shore.`,
   `And softly, and slowly, it comes, down, and down,
 as gentle as feathers, right back to the town,
 and flump! In the garden. And, look, if you will:
@@ -47,7 +47,7 @@ there’s not one crumb missing. The cat’s on it, still.`,
   `The party! There’s cake for the whole of the land,
 and all of their pets, too, a slice in each hand.
 The Queen laughed so much that she cried. “It’s the best
-of all of my birthdays!” So she was impressed.`,
+of all of my birthdays!” And so said each guest.`,
   `And now there’s a sign on the bakery wall:
 STAR YEAST. ONE PINCH ONLY. REALLY. That’s all.
 And Poppy now follows the recipe. Yes.

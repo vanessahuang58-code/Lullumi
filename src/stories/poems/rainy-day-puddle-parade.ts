@@ -23,10 +23,10 @@ go BOOM-SPLOSH! And we dance a jig.`,
 Hedgehog’s twirling. Look at him go!
 Here’s the mail, and joining, too.
 Splash, splash, splash, the whole street through!`,
-  `STOP! The Big Puddle’s ahead,
-wide as the road that lies ahead,
-deep as a bath! The frogs can swim.
-But Hedgehog can’t. It’s not for him.`,
+  `STOP! Big Puddle! Straight ahead!
+Wide as roads, and deep as bed!
+Frogs can swim it, splash and skim.
+Hedgehog can’t. It’s not for him.`,
   `Dream’s umbrella, upside down,
 is bobbing there, and doesn’t drown.
 Somebody saw it, and somebody shouts:

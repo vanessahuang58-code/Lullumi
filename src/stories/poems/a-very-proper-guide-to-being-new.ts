@@ -54,7 +54,7 @@ you don’t always need to go looking. I turned,
 and made my own call. And you do that. And then
 you wait to be found by a friend. Then again.`,
   `Chapter Eight: Things that I had got wrong. So, here goes.
-Bowing: not needed. Ice: only when snows.
+Bowing: not needed. And ice: when it snows.
 And waiting? You also may ask them. I did.
 “May I play tag, please?” “Yes!” said every last kid.`,
   `And I was first “it.” Now, we penguins, on land,

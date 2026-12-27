@@ -1,10 +1,10 @@
 import type { PageTexts } from '../starter/types';
 
 export default [
-  `It’s Nova’s birthday. And here, very neat,
-is paper, as cream as the top of a sheet,
+  `It’s Nova’s big birthday. And here, very neat,
+is paper, as white as a freshly washed sheet,
 a bottle of ink, that is blue as the night,
-one hand, drawing cake, and so careful, and right.
+and one hand that’s drawing a cake, and just right.
 
 It’s {name}’s hand.`,
   `The table’s leg wobbles. Its paper’s slipped out.
@@ -17,8 +17,8 @@ Oops.`,
 “It’s ruined,” you whisper. The ink’s running, still.
 “I wanted it perfect. And now it’s a mess.”
 And sometimes, it feels just like that. Yes. Oh, yes.`,
-  `But wait. Look at that blot the way that you’d lie
-in grass, on your back, and you’d look at the sky.
+  `But wait. Look again, in the way that you’d lie
+in grass, on your back, looking up at the sky.
 It’s round, and it’s soft, with a feathery thing
 at one of its edges, just like… it’s a wing.`,
   `So, slowly, you pick up the pen, and once more
@@ -31,9 +31,9 @@ Look what you’ve made, {name}.`,
 It shakes out its feathers. It stretches. How nice,
 one wing, that is blue, and then stretches the other,
 and up off the page, one soft beat and another.`,
-  `It lands by a ring, that a juice cup had left,
-all sticky, last night. And it hoots, very deft
-and soft, once. The ring starts to glow, silver, soon,
+  `It lands by a ring, that a juice cup had made,
+all sticky, last night. And it hoots, unafraid,
+one time. And the ring starts to glow, silver, soon,
 and pale, and as round as can be. It’s a moon!`,
   `The small folded paper, the one that began
 the whole of it, opens, and folds up again.
@@ -47,8 +47,8 @@ all purple. The scribble was waiting for you.`,
 wakes up: that burnt toast is a cave, in the gloom,
 a sock is a dragon, that sleeps on the floor,
 spilled rice is a sky full of stars. And there’s more.`,
-  `Then back flies the owl. It’s got under its moon,
-that’s drawn like the juice ring, and settles down soon,
+  `Then back flies the owl, to sit under its moon,
+the one from the juice ring, and settles down soon,
 and tucks in its wings. And it gives you one slow,
 long wink. It is staying. It wants you to know.`,
   `At four, Nova opens it. Whiskers all shake.

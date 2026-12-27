@@ -17,8 +17,8 @@ They’re Mr. and Mrs. Crumb. “Come in,” they said.
 “For while the town’s dreaming, we bake all its bread.”`,
   `And Mrs. Crumb’s sifting the flour, round and round.
 It falls on the table, and makes not a sound,
-as soft and as white as the snow, on a night
-that’s quiet, and still, with the lamps burning light.`,
+as soft and as white as the snow in the night,
+when everything’s quiet, and still, and all right.`,
   `You roll up your sleeves, and you push, and you fold.
 The dough’s like a pillow, as warm as you’d hold.
 Squish it, and fold it, and turn it. And then
@@ -27,8 +27,8 @@ squish it, and fold it, and turn it again.`,
 a checked cloth for blanket, right up to its chin.
 “Shh,” he says softly. “For don’t you both know?
 It’s just while it’s sleeping that bread starts to grow.”`,
-  `Then into the oven the loaves go, by one,
-on one wooden paddle, till all of it’s done.
+  `Then into the oven the loaves go to bake,
+on one wooden paddle, as brown as a cake.
 The fire in there crackles, all orange, and deep,
 a song that could sing any baker to sleep.`,
   `And soon it all smells of warm honey, and bread,

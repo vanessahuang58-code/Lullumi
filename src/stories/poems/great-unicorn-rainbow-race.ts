@@ -14,16 +14,16 @@ Hello, {name}!`,
   `They ran up the hills, and they jumped over logs,
 in sunshine, and wind, and the mistiest fogs.
 And then came the Cloud Hops, the hardest by far:
-ten clouds on a river, as bouncy as springs are.`,
+ten clouds on a river. How springy they are!`,
   `Boing! Willow fell off. And then plop! in the grass.
-She got up again. And again let it pass.
+She got up again, and she had one more pass.
 She tried, and she tried, till, by Friday, she’d do
-all ten without falling. And that’s nothing new,
+all ten without falling. And look what she knew,
 
-that’s practice, {name}.`,
+from practice, {name}!`,
   `And Comet trots by, with a toss of her mane.
-“I don’t need to practice. It’s all quite the same.
-I’m already fastest there is,” Comet said,
+“I don’t need to practice. I’m fast as a train.
+I’ll win it, I know it,” is what Comet said,
 and laughed, and then off to her stable she sped.`,
   `It’s race day! The meadow is full. Ready? Set?
 GO! And there’s Comet, as fast as they get,
@@ -47,11 +47,11 @@ And Willow is first, by the tip of her nose!
 And up in the meadow the loudest cheer rose.`,
   `“Great race!” Willow panted. “You’re quick as can be.”
 And Comet smiled, truly. “I’m sorry,” said she.
-“I teased you. You practiced. You stopped for me, too.
-Now teach me the Cloud Hops. I want to like you.”`,
+“I teased you. You stopped, though, to help me. So kind!
+Now teach me the Cloud Hops, if you wouldn’t mind.”`,
   `So now they both practice, each morning at eight,
 and nobody teases, and nobody’s late.
-They cheer for each other. And who’s got the clock?
+They cheer for each other. And who holds the clock?
 Ready, set, go! And it’s tick, and it’s tock.
 
 It’s {name}!`,

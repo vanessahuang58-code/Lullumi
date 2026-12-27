@@ -2,7 +2,7 @@ import type { PageTexts } from '../starter/types';
 
 export default [
   `By Star Meadow’s edge, there’s a girl, and she’s got
-a loaf, and a hat, and a coat. It’s not a lot.
+a loaf, and a hat, and a coat. (Not a lot.)
 A scarf, with some stripes. And a heart that is kind.
 We’re walking with Elsie, with Lumi behind,
 
@@ -27,16 +27,16 @@ beside a kind door, that was warm with a light.`,
 “And are you not sad? There was nothing to keep.”
 “No,” Elsie told us. “For now they’re all warm.
 And that makes me happy, right through any storm.”`,
-  `We sat in the meadow, as close as could be,
-and looked at the stars, there, as far as you’d see.
-They twinkled more brightly than ever they had,
-as if they’d been watching, and all of them glad.
+  `And then they came falling. As soft as the snow,
+and slow, and by one, and by one, to below.
+Tink! in the grass. And then tink! And they lie
+as coins, made of silver, that fell from the sky!
 
 Cozy, {name}?`,
-  `And then they came falling. As soft as the snow,
-and slow, and by one, and by one, down they go.
-Tink! in the grass. And then tink! And they lie
-as coins, made of silver, that fell from the sky!`,
+  `And then came a cloak, made of starlight, all through,
+that floated down, softly, and wrapped her up, too.
+It shimmered. And there’s not a coat ever sold
+that’s warmer than that one, whatever the cold.`,
   `And then came a cloak, made of starlight, all through,
 that floated down, softly, and wrapped her up, too.
 It shimmered. And there’s not a coat ever sold
@@ -45,10 +45,12 @@ that’s warmer than that one, or better with cold.`,
 “Now I can buy bread! And some hats made of wool!
 And coats! For all those who have none!” And her eyes
 were shining as bright as the stars in the skies.`,
-  `Next day, round the village, from door on to door,
-we gave away bread, coats, and hats, and then more.
-The old man helped, too, and the boy, and the girl.
-The puppy came wagging its tail in a whirl.`,
+  `And now every night, when she’s out in her cloak,
+the stars twinkle more, like they’re sharing a joke.
+It’s only for Elsie. They know what she’d do.
+Goodnight, Elsie dear. There’s a star up there, too,
+
+for you, {name}. Goodnight.`,
   `And now every night, there’s the cloak that she’s got.
 The stars, right above, twinkle more. Quite a lot.
 It’s only for Elsie. They know what she’d do.

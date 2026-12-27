@@ -1,20 +1,20 @@
 import type { PageTexts } from '../starter/types';
 
 export default [
-  `Here is the kitchen, all warm. In the dark
-blue window, one star has come out, like a spark.
-Here is the pan. And here’s butter, that goes
-to a gold little puddle. For supper: it’s those!
+  `The kitchen is warm, and the window is blue.
+One star has come out, and it’s looking at you.
+The butter has melted, all gold, in the pan.
+It’s pancakes for supper! So, flip, if you can.
 
-(It’s pancakes, {name}.)`,
-  `Here is Dimple, the sleepiest one,
-with one little dip in the middle. It’s fun:
-each time Dimple yawns, there’s a puff, and it’s round,
-and wobbly, just like a balloon off the ground.`,
-  `Now up goes the spatula. Flip! At the same
-moment, the biggest of all the yawns came.
+Are you ready, {name}?`,
+  `And here’s little Dimple, the sleepiest one,
+with one tiny dip in the middle. It’s fun:
+each time Dimple yawns, there’s a puff, big and round,
+as light as a bubble that floats off the ground.`,
+  `Now up goes the spatula. Flip! But just then
+came Dimple’s big yawn, worth a hundred and ten.
 Puff! Out the window, and over the town,
-and up to the moon! And not one bit came down.
+and up to the moon! And it didn’t come down.
 
 Oh, {name}! What a flip!`,
   `As light as a feather, on moon dust, it lands.
@@ -30,7 +30,7 @@ And here comes our Luna, who counts, every night,
 with the tip of her nose: “One, two, three, four…” It’s so:
 “…and seven… and… where was I now? I don’t know.”`,
   `Goodnight to you, Luna, who always forgets,
-right after the seven, and starts it all fresh.
+right after the seven, and never once frets.
 “It’s much the best way to count stars,” Luna said.
 “They last so much longer, before I’m in bed.”`,
   `And then the moon hums, very low, very kind:
@@ -44,13 +44,13 @@ who doesn’t look up, or make any remark.`,
   `And in at a window that’s been left ajar,
 where you’re tucked in warmly, below your own star.
 And there’s a small plate, by your pillow, all clean,
-as if you had known just where Dimple had been.
+as if you had known where our Dimple had been.
 
 Did you know, {name}?`,
   `And onto the plate, in a curl, soft and small,
-goes Dimple, a pillow. And no, not at all
-for eating. For breakfast-in-dreams, that is who
-is there on the plate, and is right beside you.`,
+goes Dimple, to sleep there. And no, not at all
+for eating! This pancake’s a dream-breakfast friend,
+who’ll stay there beside you until the night’s end.`,
   `One last little yawn. And there isn’t a puff.
 Goodnight, moon. And, Luna, you’ve counted enough.
 Goodnight to the kitchen, the butter, the pan.

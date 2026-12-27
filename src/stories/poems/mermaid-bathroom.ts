@@ -40,9 +40,9 @@ It’s why he was wonky. You figured it right.`,
   `And Dimity hugs it, and sings, high and sweet,
 a thank-you. The jellyfish glow, by your feet,
 all pink, and then golden, and silver, and slow,
-and one, and then one, like a lamp turned down low.`,
-  `And then goes the plug. And it’s glug, and it’s glug.
-The sea’s going home now, right under the plug,
+then go out, like lamps that have all been turned low.`,
+  `And out comes the plug. And it’s glug, and it’s glug.
+The sea’s going home now. It gives a last tug,
 and down to the ocean, that’s big. In the swirl,
 the last thing that waves is a hand, with a pearl.`,
   `A towel, like a sail, wrapped around you, all warm.

@@ -45,8 +45,8 @@ and off, back to home, and our own bit of ground.`,
 right through the same window, as small as a pin,
 and bump! On the rug. And a puff, white and slow,
 of cloud, floating upward, goes off, and we know.`,
-  `And Mum says, “The rug’s wet. And why, up on roof,
-is that, there, your slipper?” She’s standing, with proof.
+  `And Mum says, “The rug’s wet. And look, over there:
+your slipper is up on the roof, in the air!”
 You look at your dad. And he looks back at you.
 You smile. It’s a hard thing to tell people, too.`,
   `“Next time,” says your dad, with the lemon one, drips

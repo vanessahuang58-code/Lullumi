@@ -20,7 +20,7 @@ and then he went quiet. He’s trying to think.`,
 I know how to go up. I know how to fly.
 But landing’s just… gone. And I cannot think why.”`,
   `“The book!” So then Lumi reads, upside… well, down.
-“Page one: how to go up.” And Nova’s got a frown.
+“Page one: how to go up.” And Nova gives a frown.
 “Page two: how to go up, but faster.” “And where
 is down?” There’s not one page on down, anywhere.`,
   `He lands on a cloud. And poof! Right the way through,
@@ -30,7 +30,7 @@ her tail, that was wet, with a click of her tongue.`,
   `He tries a giraffe. “No, I thank you!” It ducks.
 A skyscraper. Pointy! And that is bad luck.
 A lighthouse. Too wobbly. And off, and around,
-and none of them’s anything like to the ground.`,
+and nothing’s as good as some soft, level ground.`,
   `“That’s soft!” It’s a trampoline. BOING! And up high,
 and higher than ever, right back to the sky!
 “Do that one again!” shouts a boy, down below.

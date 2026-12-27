@@ -4,7 +4,7 @@ export default [
   `Bath’s all done, and teeth are, too.
 On are your pajamas, blue,
 with the bears. “One game,” says Mum,
-““statues. Then the sleep will come.”
+“statues. Then the sleep will come.”
 
 Ready, {name}?`,
   `Mum has wound the music box.

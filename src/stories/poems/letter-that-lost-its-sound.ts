@@ -18,7 +18,7 @@ to have someone come up and just call you “us.”`,
 and goes in a circle, and buzzes, and stares.
 Without any B in it, nobody cares.`,
   `“My bed is an ED!” B is starting to cry.
-““Banana’s ANANA! Oh, why, M? Oh, why?”
+“Banana’s ANANA! Oh, why, M? Oh, why?”
 And M takes a bite. “Mmm. It’s still very good.
 It tastes like banana, the way that it should.”`,
   `“I know it, that sound! Put your lips closed up tight.

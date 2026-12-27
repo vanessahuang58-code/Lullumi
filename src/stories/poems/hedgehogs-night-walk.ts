@@ -20,9 +20,9 @@ It’s quiet, and patient. It’s not hop and hop.
 A moth, very pale, like a petal, floats by,
 and lands on the lavender, under the sky.`,
   `Shh. Now look up. There’s a bat, and it’s quick,
-a scribble that’s drawn on the dark, in one flick,
-and catching small bugs that you can’t even see.
-“Ooh,” Prickle says, at a slug by the tree.`,
+a scribble that’s drawn on the dark, in one flick.
+It’s catching small bugs that are too small to see.
+“Ooh,” Prickle says, to a slug by the tree.`,
   `With all of these snacks, it’s a very slow walk,
 and now it’s so dark that we don’t even talk.
 Hoo-hoo! It’s an owl! And then Prickle’s a ball,

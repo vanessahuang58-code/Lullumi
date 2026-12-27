@@ -29,14 +29,14 @@ right under the moon. “This is real. It was made
 with love,” said Kaguya. “It never will fade.
 
 I like it the best of all, {name}.”`,
-  `But each night, she sat, at the window, on high,
-and looked at the moon there, and sighed a long sigh,
-so quiet. And Lumi went, laid down his head
-upon her two feet. For something was sad, in her head.`,
+  `But each night, she sat, at the window, up high,
+and looked at the moon there, and sighed a long sigh.
+And Lumi lay down there, a warm, sleepy head
+upon both her feet. “Why so sad?” Lumi said.`,
   `One night, there were tears. “It’s the moon,” she said, low.
-“It’s where I come from. And I’m going to go.
-They lent me a while, and at full moon, they’ll come,
-my family there is, and will carry me home.”`,
+“It’s where I come from. And it’s time I must go.
+They lent me a while. When the moon’s full, they’ll come,
+my family there, and they’ll carry me home.”`,
   `The moon was all round, on the night that it came,
 a cloud, floating down, with a glow like a flame,
 and people upon it, in robes made of light,
@@ -44,7 +44,7 @@ and flutes, playing silver, and soft, in the night.`,
   `She hugged all of us, one by one. And she gave
 to Taro and Yuki a jar, that they’d save,
 of moonlight. “It’s for when you miss me,” she said.
-“I love you. I always will,” bowing her head.`,
+“I love you. I always will.” She bowed her head.`,
   `She stepped on the cloud. And then up, and then up,
 she waved, till as small as a drop in a cup,
 till she’s just a spark, very tiny, and bright,

@@ -38,8 +38,8 @@ bloop… and then bloop… and it’s all you can hear.
 
 It’s {name}.`,
   `And Wavey can hear it, though far, far away.
-“One bubble that’s last,” is what whispers will say,
-“the biggest.” And then, one long breath, from down low,
+“One last bubble now,” we hear Wavey’s voice say,
+“the biggest.” Then one long, deep breath, from down low,
 and out comes the slowest of bubbles to blow.`,
   `And up it goes, up, through the dark, and then out,
 right over the sand, and the gate, and about,

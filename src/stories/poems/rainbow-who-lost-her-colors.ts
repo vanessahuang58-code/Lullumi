@@ -26,9 +26,9 @@ The green’s in the frog pond. “Ribbit?” came a cry
 from one frog, who’s now just a little less green
 than he was before. (It’s the palest he’s been.)`,
   `The blue’s in the bluebells, all cool, in the wood.
-And Dream stops to sniff at a bush, for it’s good:
-it’s lavender. Sniiiff. She goes deep, with her nose.
-And back with our buckets, on carefullest toes.`,
+And Dream stops to sniff at a bush that smells good:
+it’s lavender. Oh, what a sniff, with her nose!
+Then back with our buckets, on carefullest toes.`,
   `And up a tall ladder. We paint them, by one:
 swish, and it’s red. And then orange is done.
 Swish, and it’s yellow. And green. And then blue.
@@ -44,9 +44,9 @@ It’s purple! It’s purple! And that’s what we’ve got!
 
 Who was it who giggled? {name}!`,
   `The lavender did it! You dab, very light,
-with only one brush, and you’ve got it all right,
+the tip of a brush on her nose, and it’s right,
 and paint the last stripe. It’s a swish, and it’s through!
-There’s red, orange, yellow, green, purple, and blue!`,
+Red, orange, and yellow, green, blue, purple too!`,
   `She shines the whole sky across, lovely and wide.
 “Oh, thank you!” she beams at us. “Now, come and slide!”
 And whee! We go sliding, right down to the ground,

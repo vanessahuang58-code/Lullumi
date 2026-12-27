@@ -7,9 +7,9 @@ We hadn’t once seen it. It creaks, opens wide,
 and three of us tiptoe, to look, right inside.
 
 After you, {name}.`,
-  `It’s flowers! They’re glass ones, in every bed:
-glass tulips, glass daisies, a rose with glass head.
-A mole looks them over, quite gentle, and old.
+  `All flowers! They’re glass ones, in bed after bed:
+glass tulips, glass daisies, a rose, ruby red.
+A mole looks them over, so gentle, and old.
 He’s called Grandpa Fern, and his glasses are gold.`,
   `“They sparkled in sun, and they sang in the breeze,”
 he sighs, and he polishes both, if you please.
@@ -19,9 +19,9 @@ I don’t know the reason. I’ve looked all around.”`,
 Drip, and then drip, on as much as we’d reach.
 But glass doesn’t drink it. It just left behind
 some small, cloudy spots, of the watery kind.`,
-  `We polished each petal, with cloths that were soft.
-Rub, and then rub, from the floor to aloft.
-They’re clean. But they’re gray. And they still wouldn’t shine.
+  `We polished each petal with cloths that were soft.
+Rub, and then rub, from the floor to the loft.
+They’re clean, but they’re gray, and they still wouldn’t shine.
 We rubbed them, and rubbed them, all down every line.`,
   `And Lumi sang songs to them, ever so sweet,
 and Dream hummed along, keeping time with her feet.
@@ -41,17 +41,17 @@ its very own place to go up, by the wall.`,
 all golden, and warm, on the red and the blue,
 and filling the whole of the greenhouse with light,
 from corner to corner, and left side to right.`,
-  `They sparkle! They sparkle! There’s rainbows thrown wide,
-on wall, and on floor, and on each other’s side,
-and one on the tip of the end of your nose,
-that wiggles, whichever way somebody goes.`,
+  `They sparkle! They sparkle! And rainbows fly wide,
+on walls, and on floors, and on everyone’s side,
+and one has arrived on the tip of your nose,
+and wiggles, whichever way somebody goes.`,
   `And then came a breeze, through the door, soft and light,
 and all of them swayed, to the left and the right,
 and chimed, like a hundred small bells, all a-ring.
 Ting, and ting-ting, and then ting-a-ling-ling.`,
-  `And there, in the corner, a bud, made of glass,
-is opening slowly, as sun comes to pass.
-“And this one,” the mole said, with smile very wide,
+  `And there, in the corner, one small glassy bud
+is opening slowly in sunshine’s warm flood.
+“And this one,” the mole said, his smile very wide,
 “I’ll name for the one who saw ivy outside.
 
 I’ll call it {name}.”`,

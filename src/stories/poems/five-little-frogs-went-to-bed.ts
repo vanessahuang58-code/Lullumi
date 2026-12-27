@@ -2,9 +2,9 @@ import type { PageTexts } from '../starter/types';
 
 export default [
   `Five little frogs on a lily-pad bed,
-where Hushwater reeds nod, tall, overhead.
+where Hushwater reeds nod up high overhead.
 The log is all mossy. The evening’s begun.
-You sit there and listen, till each day is done.
+You sit there and listen. The daytime is done.
 
 Listen, {name}.`,
   `One little frog gives a yawn, very wide.
@@ -15,8 +15,8 @@ Plip! goes the water. And now there are four.`,
 his toes like small stars, with a soft evening glow.
 “I’m sleepy,” he says, and he slides away, free.
 Plop! says the water. And now there are three.`,
-  `One little frog counts the stars. It’s begun:
-one, two, and three… and she’s lost every one.
+  `One little frog tries to count every star:
+one, two, and three… and she’s lost where they are.
 “I’m sleepy,” she says, and goes down through the blue.
 Ploop! says the water. And now there are two.`,
   `One little frog hums the three notes he knows,
@@ -24,9 +24,9 @@ hm-hm-hmmm, over and over it goes.
 “I’m sleepy,” he says, for his humming is done.
 Bloop! says the water. And now there is one.`,
   `One little frog, and the smallest of all,
-as small as a button, collects what is small
-and shiny: a bead, and a cap, and a star
-made out of paper. And there they all are.`,
+as small as a button, likes things that are small
+and shiny: a bead, and a bottle cap, too,
+a star made of paper. She’s kept quite a few.`,
   `“It’s too dark down there,” she says, holding on tight.
 “I think I’ll just stay up here, all through the night.”
 The pond is so still, and the reeds are so tall,

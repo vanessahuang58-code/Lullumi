@@ -18,29 +18,29 @@ and walk a bit faster, with all of our might.`,
   `He follows. We turn round. He hides, by a tree,
 and then by a rock. And then, what do we see?
 He hides by a flower, as thin as a nail.
-It doesn’t hide wolf, and it can’t hide his tail.`,
+It doesn’t hide wolves, and it can’t hide his tail.`,
   `And there at the river, Red’s scarf flutters down.
 The wolf trots right over, all paws on the ground,
 and picks it up gently, between his big teeth.
 Gulp! And we run, with the leaves underneath.`,
   `We run to the cottage. The door’s open wide.
 There’s someone in Grandma’s bed, tucked up inside,
-the blanket up high, and the nightcap, with frill.
-And everyone stands there, uncertain, and still.`,
+a frilly white nightcap, a blanket pulled high.
+We stand by the door, and we’re all very shy.`,
   `“Oh, Grandma, what big ears you’ve got there!” “It’s, dear,”
-a deep voice says, “all of the better to hear.”
+a deep voice says, “so I can hear you from here.”
 “What big eyes!” “They’re better to see with, beneath.”
 “And, Grandma, my goodness, what very BIG TEETH!”`,
   `“They’re better… to SMILE with!” The blanket falls down.
 He’s got such a grin on, that big, goofy clown.
 “I’m Wilder! I’m keeping her bed warm. This cap
 I borrowed. My ears get so cold when I nap.”`,
-  `And in from the garden, with herbs, Grandma came.
-“You’ve met him, then! Wilder! Oh, I’m glad you came.
+  `Then in from the garden, with herbs in a bunch,
+came Grandma. “You’ve met him, then! Stay, dears, for lunch!
 He’s chopped all my firewood, he’s made me my soup,
 each day of this week, when I’d only a droop.”`,
   `And Wilder holds something. “You dropped this. I tried
-to give it to you. But all run off and hide.”
+to give it to you. But you all ran to hide.”
 And Red’s cheeks are red as her cape. “I was scared.
 I’m sorry. You’re kind. And you helped. And you cared.”`,
   `So then we have tea, and there’s soup, and there’s cake,

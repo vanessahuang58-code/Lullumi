@@ -1,10 +1,10 @@
 import type { PageTexts } from '../starter/types';
 
 export default [
-  `A bright, breezy day, on the top of the hill,
-a kite, that is red, and it will not keep still,
-a long ribbon tail, and there’s three of us, too:
-there’s Lumi, there’s Dream, and the third one is you.
+  `A bright, breezy day on the top of the hill,
+a kite, shiny red, that will never keep still,
+with ribbons behind it, all yellow and blue,
+and Lumi, and Dream, and the third one is you.
 
 Hold tight, {name}!`,
   `But something’s gone odd. There’s no whistle at all
@@ -30,7 +30,7 @@ is one long, sad whoooosh. It’s a sigh, not a shout.`,
   `“The wind isn’t naughty,” said somebody, there.
 “It’s trying to whistle! It’s only got air.
 It hasn’t a whistle. So that’s why it’s been
-collecting up everyone else’s it’s seen.”
+collecting up every last whistle it’s seen.”
 
 That was {name}.`,
   `You pick a grass blade, very long, very flat,

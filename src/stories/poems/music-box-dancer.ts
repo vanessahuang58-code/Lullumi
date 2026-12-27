@@ -2,7 +2,7 @@ import type { PageTexts } from '../starter/types';
 
 export default [
   `Each night, when it’s bedtime, you lift up the lid,
-and there is the dancer, that’s down in there, hid,
+and there is the dancer, who waits, softly hid,
 in silver, and tiny. She twirls, round and round,
 to one tinkly tune, with its sweet little sound.
 

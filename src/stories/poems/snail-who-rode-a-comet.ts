@@ -1,8 +1,8 @@
 import type { PageTexts } from '../starter/types';
 
 export default [
-  `Shelby’s a snail, and she lives under green,
-a lettuce, and looks hard at all that she’s seen.
+  `Shelby’s a snail, in a lettuce patch, who
+will look at each thing till she’s looked it right through.
 She looked at one pebble all Tuesday. “But I
 want to see EVERYTHING, even the sky.”`,
   `Then fizz! came a comet, so low that the gate
@@ -28,8 +28,8 @@ from nose to the tail of it, looking at all,
 each ice speck. “Oh, hurry!” But there, in her track,
 a long silver line stretched the whole of the way back.`,
   `“Now, watch me go FAST!” it cried, faster, and… fwump!
-Right into a cloud, with the softest of bump,
-nebula-pink, and as thick as a quilt.
+Right into a cloud, with a soft little bump,
+as pink as a petal, as thick as a quilt.
 And there it was stuck, on a bit of a tilt.`,
   `There’s pink on the left of us, pink on the right,
 and pink up, and pink down, no star left in sight.
