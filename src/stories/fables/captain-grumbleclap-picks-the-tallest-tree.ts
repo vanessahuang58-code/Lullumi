@@ -28,7 +28,7 @@ const step2: PageTexts = [
   'A snow hare named Frisk hops along in a line. “The POINTIEST!” he says. And he picks out a pine.',
   '“But what can they DO?” {name} asks them once more. “Nothing!” they say. “It’s just looks that they’re for!”',
   'Hazelwyn the owl picks a tree, short and fat. They laugh. “It’s so lumpy! Why did you pick THAT?”',
-  '“It’s useful! It helps us! There’s oil for the light. It makes all the lanterns glow brightly at night!” “Pah!” says the thunder. “GRAND trees are the best! A grand one looks fancy, much more than the rest!”',
+  '“It’s useful! Its olives have oil for the light. It makes all the lanterns glow brightly at night!” “Pah!” says the thunder. “GRAND trees are the best! A grand one looks fancy, much more than the rest!”',
   'That night, every lantern runs out. Oh no! The woods are so dark! There’s no light and no glow!',
   '{name} and Hazelwyn pick olives and squeeze. Oil comes out! Now the lanterns glow all through the trees!',
   'There’s bread now, and olives for all. What a treat! Achoo-BOOM! says the thunder. “They’re so good to eat!”',
