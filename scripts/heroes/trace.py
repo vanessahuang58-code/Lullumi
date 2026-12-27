@@ -4,7 +4,6 @@ from pathlib import Path
 
 ROOT = str(Path(__file__).parents[2])
 import cv2, numpy as np, sys
-from grid import g
 
 ID, o = sys.argv[1:3]
 t = []

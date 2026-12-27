@@ -687,6 +687,12 @@ describe('Reader', () => {
       expect(await screen.findByText(/Starring Arya/)).toBeTruthy();
       expect(screen.queryByText('Step 2 of 2')).toBeNull();
     });
+
+    it('asks who the hero is when a kept hero has no name', async () => {
+      save('hero-look', { hair: 'braids' });
+      renderReader('dinosaur-who-ate-the-homework');
+      expect(await screen.findByPlaceholderText("Child's name")).toBeTruthy();
+    });
   });
 
   it('saves a tapped word to the word stars, where it shows with a star', async () => {

@@ -1,8 +1,7 @@
-import { Heading, Inline, Stack, useReducedMotion } from '@reactive/silk-native';
+import { Heading, Inline, Pressable, Stack, useReducedMotion } from '@reactive/silk-native';
 import { Link, type Href } from 'expo-router';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import {
-  Pressable,
   ScrollView,
   StyleSheet,
   View,

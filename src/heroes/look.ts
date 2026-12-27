@@ -2,7 +2,7 @@ import { Endpoint, Entity } from '@data-client/endpoint';
 
 import { isSignedIn } from '@/account/session';
 import { loadSaved, save } from '@/storage/device';
-import { hairColors, skinTones } from '@/tryStory/tryHero';
+import { skinTones } from '@/tryStory/tryHero';
 
 /** The hairstyles a child can wear in a book that stars them, by the names of their drawings. */
 export const heroHair = [
@@ -52,7 +52,7 @@ export class HeroLook extends Entity {
     return {
       id: 'hero',
       ...(heroHair.includes(input.hair!) && { hair: input.hair }),
-      ...(place(input.hairColor, hairColors.length) && { hairColor: input.hairColor }),
+      ...(place(input.hairColor, heroHairColors.length) && { hairColor: input.hairColor }),
       ...(place(input.skin, skinTones.length) && { skin: input.skin }),
       ...(typeof input.glasses === 'boolean' && { glasses: input.glasses }),
       ...(place(input.outfit, 2) && { outfit: input.outfit }),
