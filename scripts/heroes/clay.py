@@ -54,7 +54,7 @@ def round_(d, r):
 
 def sheet(me, side, z):
     """A hair.Sheet that models in clay, for a toon.Hair."""
-    W = me.B.CLAY
+    W = getattr(me.B, "CLAY", 20)
 
     class Sheet(hair.Sheet):
         def __init__(s):

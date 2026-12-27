@@ -71,6 +71,8 @@ Most of our books have a dark line around everything. For those, `toon.py` does 
 - `EYES` says where brows, lashes and mouth may be, so crumbs of hair beside the face are not kept.
 - `CLAY` is how thick a lock of modeling clay is, and `BALL` how big a clay curl is. `clay.py` then sculpts all seven hairstyles and the glasses, lit from the same side as the page.
 - `FAR` is for a bald head that is much bigger than the face: the new skin goes on from the nearest cheek, and under the ear. `EYED` traces the eyes, so their whites and lids keep their colors, and `ARMSAT = {page: arms}` gives a page glasses of its own, such as short arms on a head seen from the front (`robot.py`).
+- `CLOTH` is how big a printed flower on cotton hair is, and `YOYO` how big a gathered cotton circle is. `cloth.py` then sews all seven hairstyles from flower print, with stitches along the edge (`quilt.py`). `DRESSED` says that clothes of the hair's color are never hair, and `BROWV` how dark a brow is.
+- A painted child who wears glasses loses them before anything else (`unspectacled` in `quilt.py`). Inside the face, blur the skin over the frames; give LaMa only what is outside it, with the whole face masked, or it draws the frames again from their ends.
 - `WORN` keeps the clothes out of the cleared background, `SEEN` and `FEATHER` blend new skin softly into the old, and `FRAMES` sets how thick the glasses are.
 
 ## What went wrong before

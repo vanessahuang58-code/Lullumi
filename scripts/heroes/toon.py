@@ -13,6 +13,7 @@ from scipy import ndimage as ni
 from scipy.interpolate import RBFInterpolator
 import hair
 import clay
+import cloth
 import yarn
 from hair import col, spline
 from skin import recolor, TONES
@@ -120,10 +121,13 @@ def bald(B, p):
         # the brow alone, without a curl in a corner of its box
         only = np.zeros(sh, bool)
         for q in B.KEEP.get(p, []):
-            lab, _ = ni.label((v < 135) & P([q]))
+            lab, _ = ni.label((v < getattr(B, "BROWV", 135)) & P([q]))
             only |= lab == np.bincount(lab[lab > 0]).argmax()
         brows &= ni.binary_dilation(only, iterations=2)
     dark = B.dark(h, s, v) & C(B.HULL) & ~brows
+    if hasattr(B, "DRESSED"):
+        # clothes of the same color as the hair
+        dark &= ~P(B.BODY[p])
     if hasattr(B, "AROUND"):
         # no dark room beyond the hair
         dark &= P(B.AROUND[p])
@@ -246,7 +250,12 @@ def bald(B, p):
         ]
         if neat:
             # nor over the brows
-            m *= 1 - soft(ni.binary_dilation(brows & (v < 135) & ~H), 0.7)[..., None]
+            m *= (
+                1
+                - soft(ni.binary_dilation(brows & (v < getattr(B, "BROWV", 135)) & ~H), 0.7)[
+                    ..., None
+                ]
+            )
         out = out * (1 - m) + skin * m
     else:
         out = over(fresh, skin, 1.0)
@@ -561,6 +570,8 @@ class Hair:
             hair.Sheet = yarn.sheet(me, SIDE, Z)
         elif hasattr(me.B, "CLAY"):
             hair.Sheet = clay.sheet(me, SIDE, Z)
+        elif hasattr(me.B, "CLOTH"):
+            hair.Sheet = cloth.sheet(me, SIDE, Z)
         hair.INK = me.B.INK
         try:
             back, front = {**hair.STYLES, "puffs": self.puffs, "long": self.long}[style]()
@@ -595,7 +606,7 @@ class Hair:
                     s.c.drawPath(pt, pen)
 
     def band(self, s, x, y, turn, w, h):
-        if hasattr(self.B, "CLAY"):
+        if hasattr(self.B, "CLAY") or hasattr(self.B, "CLOTH"):
             return s.band(x, y, turn, w, h)
         s.c.save()
         s.c.translate(float(x), float(y))
@@ -692,9 +703,9 @@ class Hair:
     def glasses(self, p=None):
         """The glasses, or those of a page whose head needs other arms."""
         wide = getattr(self.B, "FRAMES", self.B.WIDTH)
+        arms = getattr(self.B, "ARMSAT", {}).get(p, self.B.ARMS)
         if hasattr(self.B, "CLAY"):
             s = clay.sheet(self, SIDE, Z)()
-            arms = getattr(self.B, "ARMSAT", {}).get(p, self.B.ARMS)
             return clay.glasses(s, self.B.LENSES, arms, wide)
         sf = skia.Surface(SIDE * Z, SIDE * Z)
         c = sf.getCanvas()
@@ -708,7 +719,7 @@ class Hair:
             k.setStrokeCap(skia.Paint.kRound_Cap)
             return k
 
-        lens, arms = self.B.LENSES, self.B.ARMS
+        lens = self.B.LENSES
         for q, w in (("1c2450", wide * 2.1), ("3f5fa8", wide * 1.15)):
             for arm in arms:
                 pt = skia.Path()
