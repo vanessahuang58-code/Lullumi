@@ -40,7 +40,7 @@ const step2: PageTexts = [
   '“Then let’s make a rule,” says {name}. “Don’t take things that are not yours.” I like that rule! “It’s for you, too,” says {name}. Oh. So I give back the dog’s ball.',
   'We open our eyes, and our real town is back. The cars stop at the red light. “A law is a rule for everybody in a town or a country,” says {name}.',
   'Long, long ago, people kept laws in their heads. But people forget things! So they wrote the laws down. They had no paper, so they pressed the words into wet clay.',
-  'A king named Hammurabi put his laws on a tall black stone. It was taller than a grown-up! He put it where people could see it, so everybody could know the laws.',
+  'A king named Hammurabi put his laws on a smooth black stone. It was taller than a grown-up! He put it where people could see it, so everybody could know the laws.',
   'Some old laws were not fair. Once, there were laws that kept some children out of some schools, just because of their skin color. People stood up and said, “This is wrong!” The laws were changed.',
   'Who makes the laws now? In many countries, grown-ups vote. That means they pick people to make the laws for them. Those people talk and talk, and then they vote, too.',
   'We walk home and look for laws. Click! A seat belt keeps a baby safe. A car stops, so we can cross. The baker washes his hands, so the bread is clean. Laws are all around us!',
