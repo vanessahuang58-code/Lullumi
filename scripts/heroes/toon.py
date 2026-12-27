@@ -138,7 +138,7 @@ def bald(B, p):
     room |= P(getattr(B, "HIDE", {}).get(p, []))
     c = f"{B.O}bg{p}-{zlib.crc32(room.tobytes())}.png"
     if not os.path.exists(c):
-        cv2.imwrite(c, small(a, room))
+        cv2.imwrite(c, small(a, room, getattr(B, "AFAR", {}).get(p, 0.4)))
     bg = cv2.imread(c).astype(np.float32)
     if hasattr(B, "scene"):
         # a background simple enough to make again from what is around it
@@ -273,6 +273,9 @@ def skinmask(B, p, b):
     where = P(face(B, p)) | P(B.REACH.get(p, []))
     where |= cv2.imread(f"{B.O}S{p}.png", 0) > 90
     where |= P([tuple(q) for q in put(B.EARS[0], getattr(B, "EARAT", {}).get(p, B.AT[p]))])
+    if hasattr(B, "limbs"):
+        # face, arms and legs, found by the ink around them
+        where = B.limbs(p, b) | P(B.REACH.get(p, []))
     never = P(B.NOTSKIN.get(p, []))
     m = B.tan(h, s, v) & where & ~(never & (B.tongue(h, s, v) if hasattr(B, "tongue") else True))
     m = ni.binary_opening(m)
@@ -324,7 +327,7 @@ def toned(B, p, b, t):
         # a tone as it looks in this book's light
         rgb = [int(tone[i : i + 2], 16) * q for i, q in zip((0, 2, 4), B.LIGHTING)]
         tone = "".join(f"{round(q):02x}" for q in rgb)
-    return recolor(b, m.astype(np.float32) / 255, tone, base), m
+    return recolor(b, m.astype(np.float32) / 255, tone, base, getattr(B, "WARM", 0)), m
 
 
 def pieces(B, p, b, m, keep):
@@ -332,6 +335,9 @@ def pieces(B, p, b, m, keep):
     sh = b.shape[:2]
     near = poly(B.NEAR.get(p, []), sh)
     head = ni.binary_fill_holes(poly(face(B, p), sh) | (cv2.imread(f"{B.O}S{p}.png", 0) > 90))
+    if hasattr(B, "limbs"):
+        # no farther than the ink around the face
+        head &= ni.binary_dilation(ni.binary_fill_holes(B.limbs(p, b)), iterations=4)
     room = cv2.imread(f"{B.O}room{p}.png")
     body = poly(B.BODY[p], sh)
     if hasattr(B, "cloth"):
@@ -412,9 +418,10 @@ class Hair:
             getattr(self.B, "ASIDE", 0) * (q[:, 0] > 590) * np.clip((q[:, 1] - 440) / 90, 0, 1)
         )
         # and beside the jaw, no lower than the book wants
-        for side, y in ((q[:, 0] < 420), 590), ((q[:, 0] > 590), 540):
+        lows = np.broadcast_to(getattr(self.B, "LOW", 1), 2)
+        for side, y, k in ((q[:, 0] < 420), 590, lows[0]), ((q[:, 0] > 590), 540, lows[1]):
             low = side & (q[:, 1] > y)
-            q[low, 1] = y + (q[low, 1] - y) * getattr(self.B, "LOW", 1)
+            q[low, 1] = y + (q[low, 1] - y) * k
         return q
 
     def draw(self, style):

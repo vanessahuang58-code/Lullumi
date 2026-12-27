@@ -12,6 +12,7 @@ const drawn = (file: Promise<unknown>) => file as Drawn;
 export const heroBooks: ReadonlyMap<string, () => Drawn> = new Map([
   ['bubblegum-bubble-ride', () => drawn(import('./bubblegum-bubble-ride.json'))],
   ['butterflys-big-change', () => drawn(import('./butterflys-big-change.json'))],
+  ['captain-whiskers', () => drawn(import('./captain-whiskers.json'))],
   ['collected-clouds', () => drawn(import('./collected-clouds.json'))],
   ['day-the-colors-got-mixed-up', () => drawn(import('./day-the-colors-got-mixed-up.json'))],
   ['dinosaur-who-ate-the-homework', () => drawn(import('./dinosaur-who-ate-the-homework.json'))],

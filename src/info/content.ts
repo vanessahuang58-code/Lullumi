@@ -131,6 +131,7 @@ export const starringBooks: readonly string[] = [
   'sock-monster-who-wanted-a-pair',
   'hush-goes-the-wheat',
   'easter-egg-mystery',
+  'captain-whiskers',
   'great-galaxy-bubble',
   'dinosaur-who-ate-the-homework',
   'collected-clouds',
