@@ -11,6 +11,7 @@ import { getAvatarLook, saveAvatarLook } from '@/avatar/look';
 import { accessories, type Kid } from '@/avatar/options';
 import { pieceFor } from '@/avatar/pieces';
 import type { PrizeTheme } from '@/avatar/prizeItems';
+import { useSoundsOff } from '@/crew/sounds';
 import { playClip } from '@/games/sounds';
 import type { Language } from '@/language/language';
 import { getModeSettings } from '@/modes/settings';
@@ -124,6 +125,7 @@ function Boxes({
   const saved = useSuspense(getPrizes);
   const look = useSuspense(getAvatarLook);
   const { music } = useSuspense(getModeSettings);
+  const soundsOff = useSoundsOff();
   // Filled once, so the boxes hold the same prizes until one is picked.
   const [{ reason, prizes }] = useState(() => ({
     reason: given,
@@ -225,7 +227,7 @@ function Boxes({
               accessibilityLabel={words.box(i + 1)}
               onPress={() => {
                 setWon(prize);
-                if (music) playClip(heavenly);
+                if (music && !soundsOff) playClip(heavenly);
                 onOpen();
                 void ctrl.fetch(winPrize, prize);
               }}

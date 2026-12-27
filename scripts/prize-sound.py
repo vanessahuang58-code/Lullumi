@@ -22,7 +22,7 @@ OUT = os.path.join(os.path.dirname(__file__), '..', 'assets', 'sounds', 'prize.m
 AH = ((820, 90, 1.0), (1200, 110, 0.5), (2850, 170, 0.1), (3900, 220, 0.045))
 
 # Each version: the notes in Hz with how loud each is, seconds held, and how much sparkle.
-C4, E4, G4, C5, D5, E5, G5, C6 = 261.63, 329.63, 392.0, 523.25, 587.33, 659.26, 783.99, 1046.5
+C4, G4, C5, E5, G5, C6 = 261.63, 392.0, 523.25, 659.26, 783.99, 1046.5
 VERSIONS = {
     'soft-choir': (((C4, 0.6), (G4, 0.8), (C5, 1.0), (E5, 0.9), (G5, 0.5)), 2.3, 0.0),
     'choir-with-sparkle': (((C4, 0.6), (G4, 0.8), (C5, 1.0), (E5, 0.9), (G5, 0.5)), 2.3, 0.09),
@@ -62,7 +62,7 @@ def breath(length, rng):
     return np.fft.irfft(spectrum * ring(np.fft.rfftfreq(length, 1 / RATE)), length)
 
 
-def sparkle(length, rng):
+def sparkle(length):
     """A few high, tiny bells that rise as the box opens."""
     out = np.zeros(length)
     for i, freq in enumerate((1046.5, 1318.5, 1568.0, 2093.0, 2637.0)):
@@ -99,7 +99,7 @@ def make(notes, seconds, bells):
         shape = np.convolve(np.abs(choir), np.ones(2000) / 2000, 'same')
         air = breath(len(choir), rng)
         choir += 0.05 * shape * air / np.sqrt(np.mean(air**2))
-        choir += bells * 6 * sparkle(len(choir), rng)
+        choir += bells * 6 * sparkle(len(choir))
         sides.append(hall(choir, rng))
     sound = np.stack(sides, axis=1)
     fade = np.linspace(1, 0, int(0.8 * RATE)) ** 2
