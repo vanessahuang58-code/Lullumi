@@ -120,7 +120,6 @@ export type ReaderSettingsValues = Pick<
   | 'readAloudWhat'
   | 'passLevel'
   | 'readAloudAtBedtime'
-  | 'sameHelp'
   | 'echoSize'
   | 'echoWait'
   | 'echoAsked'
@@ -134,13 +133,11 @@ export function asksReadingHelp({ sameHelp }: Pick<ReaderSettings, 'sameHelp'>):
   return sameHelp < sameHelpToSettle;
 }
 
-/** What to save when a grown-up changes the reading help: until it settles, the count starts over. */
-export function newHelp(
-  saved: Pick<ReaderSettings, 'sameHelp'>,
-  changes: Partial<ReaderSettingsValues>,
-): Partial<ReaderSettingsValues> {
-  return asksReadingHelp(saved) ? { ...changes, sameHelp: 0 } : changes;
-}
+/** The choices in the reading help box. */
+export type ReadingHelpValues = Omit<ReaderSettingsValues, keyof ChildSettings>;
+
+/** With the count that only `saveReadingHelp` and `countBookStarted` write. */
+type SavedSettings = ReaderSettingsValues & Pick<ReaderSettings, 'sameHelp'>;
 
 /** The child's part of the settings, which setup asks for. */
 export type ChildSettings = Pick<ReaderSettings, 'name' | 'grade' | 'words'>;
@@ -148,18 +145,37 @@ export type ChildSettings = Pick<ReaderSettings, 'name' | 'grade' | 'words'>;
 const settingsName = 'reader-settings';
 
 export const getReaderSettings = new Endpoint(
-  async () => ({ id: 'reader' as const, ...loadSaved<ReaderSettingsValues>(settingsName) }),
+  async () => ({ id: 'reader' as const, ...loadSaved<SavedSettings>(settingsName) }),
   { schema: ReaderSettings, name: 'getReaderSettings' },
 );
 
+/** Saves the changes to what is saved now, and keeps the rest. */
+function changeSaved(change: (sameHelp: number) => Partial<SavedSettings>) {
+  const saved = loadSaved<Partial<SavedSettings>>(settingsName);
+  const values = { ...saved, ...change(saved?.sameHelp ?? 0) };
+  save(settingsName, values);
+  return { id: 'reader', ...values };
+}
+
 /** Saves the settings given and keeps the rest, so setup and each page change only their own. */
 export const saveReaderSettings = new Endpoint(
-  async (changes: Partial<ReaderSettingsValues>) => {
-    const values = { ...loadSaved<Partial<ReaderSettingsValues>>(settingsName), ...changes };
-    save(settingsName, values);
-    return { id: 'reader', ...values };
-  },
+  async (changes: Partial<ReaderSettingsValues>) => changeSaved(() => changes),
   { schema: ReaderSettings, name: 'saveReaderSettings', sideEffect: true },
+);
+
+/** Saves changes to the reading help. Until it has settled, the count of books starts over. */
+export const saveReadingHelp = new Endpoint(
+  async (changes: Partial<ReadingHelpValues>) =>
+    changeSaved((sameHelp) =>
+      asksReadingHelp({ sameHelp }) ? { ...changes, sameHelp: 0 } : changes,
+    ),
+  { schema: ReaderSettings, name: 'saveReadingHelp', sideEffect: true },
+);
+
+/** Counts a book started from a cover that showed the reading help box. */
+export const countBookStarted = new Endpoint(
+  async () => changeSaved((sameHelp) => ({ sameHelp: sameHelp + 1 })),
+  { schema: ReaderSettings, name: 'countBookStarted', sideEffect: true },
 );
 
 /**

@@ -1,38 +1,29 @@
 import { useController } from '@data-client/react';
-import { Button, Inline, Input, Stack, Text } from '@reactive/silk-native';
-import { useRef, useState } from 'react';
+import { Button, Inline, Stack, Text } from '@reactive/silk-native';
+import { useState } from 'react';
 
-import { AccountProblem, changePassword, passwordMinLength, somethingWentWrong } from './session';
+import { PasswordField } from './PasswordField';
+import { changePassword, passwordMinLength } from './session';
+import { useAccountSubmit } from './useAccountSubmit';
 
 /** A new password for the signed-in parent, who types the one they have now first. */
 export function ChangePassword({ onClose }: { readonly onClose: () => void }) {
   const ctrl = useController();
   const [current, setCurrent] = useState('');
   const [password, setPassword] = useState('');
-  const [problem, setProblem] = useState('');
-  const [busy, setBusy] = useState(false);
+  const { send, busy, problem, setProblem } = useAccountSubmit();
   const [changed, setChanged] = useState(false);
-  const running = useRef(false);
 
-  async function submit() {
-    if (running.current) return;
+  function submit() {
     if (current === '') return setProblem('Please type the password you have now.');
     if (password.length < passwordMinLength)
       return setProblem(
         `Please make a new password with at least ${passwordMinLength} characters.`,
       );
-    running.current = true;
-    setBusy(true);
-    setProblem('');
-    try {
+    void send(async () => {
       await ctrl.fetch(changePassword, { current, password });
       setChanged(true);
-    } catch (error) {
-      setProblem(error instanceof AccountProblem ? error.message : somethingWentWrong);
-    } finally {
-      running.current = false;
-      setBusy(false);
-    }
+    });
   }
 
   if (changed) {
@@ -50,38 +41,25 @@ export function ChangePassword({ onClose }: { readonly onClose: () => void }) {
 
   return (
     <Stack gap="3">
-      <Text role="label" nativeID="current-password">
-        The password you have now
-      </Text>
-      <Input
-        size="lg"
+      <PasswordField
+        id="current-password"
+        label="The password you have now"
         value={current}
-        onChangeText={(text) => {
+        onChange={(text) => {
           setCurrent(text);
           setProblem('');
         }}
-        accessibilityLabelledBy="current-password"
-        secureTextEntry
-        autoCapitalize="none"
-        autoCorrect={false}
-        autoComplete="current-password"
       />
-      <Text role="label" nativeID="new-password">
-        {`New password (${passwordMinLength} or more characters)`}
-      </Text>
-      <Input
-        size="lg"
+      <PasswordField
+        isNew
+        id="new-password"
+        label={`New password (${passwordMinLength} or more characters)`}
         value={password}
-        onChangeText={(text) => {
+        onChange={(text) => {
           setPassword(text);
           setProblem('');
         }}
-        onSubmitEditing={submit}
-        accessibilityLabelledBy="new-password"
-        secureTextEntry
-        autoCapitalize="none"
-        autoCorrect={false}
-        autoComplete="new-password"
+        onSubmit={submit}
       />
       {problem ? (
         <Text role="body" testID="password-problem" aria-live="polite">

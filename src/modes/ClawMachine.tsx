@@ -5,7 +5,7 @@ import { StyleSheet, View, type LayoutChangeEvent } from 'react-native';
 import Animated, { useAnimatedStyle, useSharedValue, withSpring } from 'react-native-reanimated';
 
 import { findFriend } from '@/crew/friends';
-import { shuffle } from '@/games/rounds';
+import { shuffle } from '@/games/shuffle';
 import { stickerArt, stickerFriends, type StickerFriend } from '@/stickers/art';
 import { chooseFriend } from '@/stickers/stickers';
 import { brand, modeColors } from '@/theme/palette';

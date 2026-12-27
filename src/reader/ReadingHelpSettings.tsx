@@ -10,7 +10,7 @@ import {
   readAloudWhat,
   type ReadAloudOften,
   type ReadAloudWhat,
-  type ReaderSettingsValues,
+  type ReadingHelpValues,
 } from './settings';
 
 const oftenText: Readonly<Record<ReadAloudOften, string>> = {
@@ -45,8 +45,8 @@ export function ReadingHelpSettings({
   onChange,
   onCover = false,
 }: {
-  readonly settings: ReaderSettingsValues;
-  readonly onChange: (changes: Partial<ReaderSettingsValues>) => void;
+  readonly settings: ReadingHelpValues;
+  readonly onChange: (changes: Partial<ReadingHelpValues>) => void;
   /** On a book's cover, where the box goes away once the choices settle. */
   readonly onCover?: boolean;
 }) {
