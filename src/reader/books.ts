@@ -1,8 +1,10 @@
 import { Endpoint } from '@data-client/endpoint';
 
+import type { Language } from '@/language/language';
 import { coverArt } from '@/stories/coverArt';
 import { library } from '@/stories/library';
 import type { StarterStory } from '@/stories/starter/types';
+import { inLanguage, translationOf } from '@/stories/translations';
 
 import { paintedPages } from './paintedPages';
 
@@ -50,6 +52,7 @@ const libraryById = new Map(library.map((entry) => [entry.id, entry]));
 export class BookLoadError extends Error {
   constructor(
     readonly book: string,
+    readonly language: Language,
     options: ErrorOptions,
   ) {
     super(`Couldn't load the book ${book}`, options);
@@ -57,27 +60,30 @@ export class BookLoadError extends Error {
 }
 
 /**
- * Loads a book's words when it is opened, so the shelf downloads none of them.
- * A story read before its pages are painted shows its drawn cover on every
- * page, which drifts and twinkles like a painting. `null` for an unknown id.
+ * Loads a book's words when it is opened, so the shelf downloads none of them, in `language` when
+ * the book is translated into it and in English otherwise. A story read before its pages are
+ * painted shows its drawn cover on every page, which drifts and twinkles like a painting. `null`
+ * for an unknown id.
  */
-export async function loadBook(id: string): Promise<Book | null> {
+export async function loadBook(id: string, language: Language = 'en'): Promise<Book | null> {
   const entry = libraryById.get(id);
   if (!entry) return null;
-  const story = await entry.load().then(
-    (file) => file.default,
-    (cause: unknown) => {
-      throw new BookLoadError(id, { cause });
-    },
-  );
+  const translation = translationOf(id, language);
+  const [english, words] = await Promise.all([
+    entry.load(),
+    translation?.().then((file) => file.default),
+  ]).catch((cause: unknown) => {
+    throw new BookLoadError(id, language, { cause });
+  });
+  const story = words ? inLanguage(english.default, words) : english.default;
   const painted = paintedPages.get(id);
   if (painted) return { story, pictures: painted };
   const cover = drawnCover(id);
   return { story, pictures: story.scenes.map(() => cover) };
 }
 
-/** One book, ready to read; a book's words never change while the app runs. */
-export const getBook = new Endpoint(({ book }: { book: string }) => loadBook(book), {
-  name: 'getBook',
-  dataExpiryLength: Infinity,
-});
+/** One book, ready to read in a language; a book's words never change while the app runs. */
+export const getBook = new Endpoint(
+  ({ book, language }: { book: string; language: Language }) => loadBook(book, language),
+  { name: 'getBook', dataExpiryLength: Infinity },
+);
