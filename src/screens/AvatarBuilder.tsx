@@ -56,6 +56,7 @@ import { FoldingChoices } from '@/avatar/FoldingChoices';
 import { OptionGrid } from '@/avatar/OptionGrid';
 import { OptionRow, type Option } from '@/avatar/OptionRow';
 import { type Cheer, Stage } from '@/avatar/Stage';
+import { Tada } from '@/avatar/Tada';
 import {
   accessoryOption,
   colorOption,
@@ -69,7 +70,11 @@ import {
   wordOption,
 } from '@/avatar/swatches';
 import { Zoom } from '@/avatar/zoom';
+import tada from '@/assets/sounds/tada.mp3';
+import { useSoundsOff } from '@/crew/sounds';
+import { playClip } from '@/games/sounds';
 import { MusicButton, MusicCorner } from '@/modes/MusicButton';
+import { useTimeOfDay } from '@/modes/useMode';
 import { storybook } from '@/theme/palette';
 import { Loaded } from '@/ui/Loaded';
 import { ReadToMe } from '@/ui/ReadToMe';
@@ -117,7 +122,7 @@ const pageOf = (tab: KidTab): 0 | 1 => ((pageTabs[0] as readonly KidTab[]).inclu
  * galaxy fills it, the kid stands in a gold frame, and the choices sit on
  * glass beside or below. Tap part of the kid or a tab and the camera glides
  * there; every pick changes the kid at once with a little hop, and is saved.
- * The last page's button opens the home page.
+ * The last page's button celebrates the finished character, then opens the home page.
  */
 export function AvatarBuilder() {
   return (
@@ -235,7 +240,12 @@ function Builder({
 }) {
   const ctrl = useController();
   const router = useRouter();
-  const first = useLocalSearchParams<{ first?: string }>().first === '1';
+  const asked = useLocalSearchParams<{ first?: string; tada?: string }>();
+  const first = asked.first === '1';
+  /** The finished character is taking a bow. */
+  const done = asked.tada === '1';
+  const music = useTimeOfDay().settings?.music ?? true;
+  const soundsOff = useSoundsOff();
   const [look, setLook] = useState<LookValues>(start);
   const [before, setBefore] = useState<readonly LookValues[]>([]);
   const [cheer, setCheer] = useState<Cheer>();
@@ -283,8 +293,8 @@ function Builder({
 
   const [save, saving, failed] = useSubmit(async () => {
     await ctrl.fetch(saveAvatarLook, look);
-    // On the first visit, the library tour comes next.
-    router.replace(first ? '/tour' : '/');
+    if (music && !soundsOff) playClip(tada);
+    router.setParams({ tada: '1' });
   });
 
   const onFriend = page === lastPage;
@@ -436,6 +446,21 @@ function Builder({
     </View>
   );
 
+  if (done) {
+    return (
+      <Tada
+        look={look}
+        onBack={() => router.setParams({ tada: undefined })}
+        next={
+          <MainButton
+            label="Let’s Go!"
+            // On the first visit, the library tour comes next.
+            onPress={() => router.replace(first ? '/tour' : '/')}
+          />
+        }
+      />
+    );
+  }
   if (wide) {
     const w = Math.min(width, 1320);
     const panelWidth = Math.min(560, w * 0.46);

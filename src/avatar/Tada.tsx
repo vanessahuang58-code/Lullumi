@@ -1,0 +1,161 @@
+import { Pressable, Text, useReducedMotion } from '@reactive/silk-native';
+import { type ReactNode, useState } from 'react';
+import { StyleSheet, View } from 'react-native';
+import Animated, { css } from 'react-native-reanimated';
+
+import { storybook } from '@/theme/palette';
+import { glow as lit } from '@/ui/GlowHeading';
+import { ReadToMe } from '@/ui/ReadToMe';
+
+import { Confetti } from './Confetti';
+import type { LookValues } from './look';
+import { Stage } from './Stage';
+
+/** What the speaker button says: everything on the screen. */
+const allWords = 'Ta-da! Awesome! Yay! Wow! You did it!';
+
+/** The cheers around the kid: where their middles are, as shares of the stage, and their tilt and color. */
+const cheers = {
+  narrow: [
+    { word: 'Awesome!', x: 0.27, y: 0.07, turn: -9, size: 38, color: storybook.gold },
+    { word: 'Yay!', x: 0.79, y: 0.08, turn: 9, size: 46, color: '#ffb0cf' },
+    { word: 'Wow!', x: 0.13, y: 0.52, turn: -8, size: 32, color: '#a5e3ff' },
+    { word: 'You\ndid it!', x: 0.86, y: 0.6, turn: 8, size: 30, color: '#b5f0d3' },
+  ],
+  wide: [
+    { word: 'Awesome!', x: 0.2, y: 0.2, turn: -9, size: 72, color: storybook.gold },
+    { word: 'Yay!', x: 0.79, y: 0.18, turn: 9, size: 84, color: '#ffb0cf' },
+    { word: 'Wow!', x: 0.17, y: 0.58, turn: 7, size: 64, color: '#a5e3ff' },
+    { word: 'You did it!', x: 0.81, y: 0.6, turn: -7, size: 60, color: '#b5f0d3' },
+  ],
+} as const;
+
+const popIn = css.keyframes({
+  '0%': { opacity: 0, transform: [{ scale: 0.2 }] },
+  '60%': { opacity: 1, transform: [{ scale: 1.18 }] },
+  '80%': { transform: [{ scale: 0.95 }] },
+  '100%': { opacity: 1, transform: [{ scale: 1 }] },
+});
+const bob = css.keyframes({
+  '0%': { transform: [{ translateY: 0 }] },
+  '50%': { transform: [{ translateY: -7 }] },
+  '100%': { transform: [{ translateY: 0 }] },
+});
+
+/**
+ * The finished character's big moment: ta-da! The kid stands on their moonstone
+ * with one arm up and their friend beside them, while confetti flies and cheers
+ * pop up around them. `next` is the button that goes on.
+ */
+export function Tada({
+  look,
+  next,
+  onBack,
+}: {
+  readonly look: LookValues;
+  readonly next: ReactNode;
+  readonly onBack: () => void;
+}) {
+  const still = useReducedMotion();
+  const [room, setRoom] = useState({ w: 0, h: 0 });
+  const [stage, setStage] = useState({ w: 0, h: 0 });
+  const wide = stage.w > 700;
+  // The big words shrink to fit a tablet, or a phone on its side.
+  const fit = wide ? Math.max(0.55, Math.min(1, stage.w / 1100, stage.h / 560)) : 1;
+  return (
+    <View
+      style={styles.fill}
+      onLayout={({ nativeEvent: { layout } }) => setRoom({ w: layout.width, h: layout.height })}
+    >
+      {room.w > 0 ? <Confetti {...room} still={still} layer="behind" /> : null}
+      <View style={styles.top}>
+        <Text role="headingXl" aria-level={1} style={[styles.tada, lit, !still && moving.pop]}>
+          Ta-da!
+        </Text>
+        <ReadToMe size="small" text={allWords} />
+      </View>
+      <View
+        style={styles.stage}
+        onLayout={({ nativeEvent: { layout } }) => setStage({ w: layout.width, h: layout.height })}
+      >
+        {stage.w > 0 ? (
+          <>
+            <Stage look={look} {...stage} cheering />
+            {cheers[wide ? 'wide' : 'narrow'].map(({ word, x, y, turn, color, ...cheer }, i) => {
+              const size = cheer.size * fit;
+              return (
+                <Animated.View
+                  key={word}
+                  pointerEvents="none"
+                  style={[
+                    styles.cheer,
+                    { left: x * stage.w - cheerWidth / 2, top: Math.max(2, y * stage.h - size) },
+                    !still && [moving.bob, { animationDelay: `${i * -0.8}s` }],
+                  ]}
+                >
+                  <Animated.View
+                    style={!still && [moving.pop, { animationDelay: `${0.45 + i * 0.22}s` }]}
+                  >
+                    <Text
+                      role="heading"
+                      style={[
+                        styles.cheerText,
+                        lit,
+                        { color, fontSize: size, lineHeight: size * 1.1 },
+                        { transform: [{ rotate: `${turn}deg` }] },
+                      ]}
+                    >
+                      {word}
+                    </Text>
+                  </Animated.View>
+                </Animated.View>
+              );
+            })}
+          </>
+        ) : null}
+      </View>
+      <View style={styles.next}>
+        {next}
+        <Pressable accessibilityRole="button" onPress={onBack} style={styles.back}>
+          <Text style={styles.backText}>Change something</Text>
+        </Pressable>
+      </View>
+      {room.w > 0 ? <Confetti {...room} still={still} layer="front" /> : null}
+    </View>
+  );
+}
+
+const cheerWidth = 420;
+
+const moving = css.create({
+  pop: {
+    animationName: popIn,
+    animationDuration: '0.55s',
+    animationTimingFunction: 'ease-out',
+    animationFillMode: 'both',
+  },
+  bob: {
+    animationName: bob,
+    animationDuration: '3.2s',
+    animationIterationCount: 'infinite',
+    animationTimingFunction: 'ease-in-out',
+  },
+});
+
+const styles = StyleSheet.create({
+  fill: { flex: 1, overflow: 'hidden' },
+  top: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 14,
+    paddingTop: 10,
+  },
+  tada: { color: storybook.onGlass, fontSize: 58, lineHeight: 68 },
+  stage: { flex: 1, minHeight: 160 },
+  cheer: { position: 'absolute', width: cheerWidth, alignItems: 'center' },
+  cheerText: { textAlign: 'center' },
+  next: { alignItems: 'center', gap: 2, paddingBottom: 14 },
+  back: { minHeight: 44, justifyContent: 'center', paddingHorizontal: 16 },
+  backText: { color: storybook.onGlassQuiet, textDecorationLine: 'underline' },
+});

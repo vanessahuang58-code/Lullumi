@@ -14,6 +14,7 @@ import {
   smileSheet,
   wornSheet,
 } from './art';
+import { freeHand, topCheering } from './cheer';
 import { Crop } from './Crop';
 import { heldThing, strapOver, topHolding } from './holding';
 import { kidSheets } from './kid-sheets';
@@ -135,6 +136,9 @@ function Frame({
   );
 }
 
+/** How the kid stands: as painted, or cheering with one arm up and the head tipped to it. */
+export type Pose = 'stand' | 'cheer';
+
 /** Which of the kid's layers to draw: all of them, or just the head or the clothes for a preview. */
 export type Parts = 'all' | 'head' | 'clothes';
 
@@ -149,10 +153,12 @@ export function Hero({
   look,
   still,
   parts = 'all',
+  pose = 'stand',
 }: {
   readonly look: LookValues;
   readonly still: boolean;
   readonly parts?: Parts;
+  readonly pose?: Pose;
 }) {
   const kid = look.kid;
   const { w, h } = kidSize[kid];
@@ -169,6 +175,8 @@ export function Hero({
   const head = parts !== 'clothes';
   const clothes = parts !== 'head';
   const face = faces[kid][look.faceShape]!;
+  const cheering = pose === 'cheer';
+  const headAt = { by: face.up, tipped: cheering ? neck[kid] : undefined };
   const hand = clothes ? worn.find((a) => a.sheet === 'hand') : undefined;
   const thing = hand && heldThing(kid, hand.frame);
 
@@ -186,7 +194,7 @@ export function Hero({
           },
         ]}
       >
-        <Raised by={face.up}>
+        <Raised {...headAt}>
           {magic ? <MagicLayer look={look} magic={magic} layer="behind" still={still} /> : null}
           {painted.map((a) =>
             a.back && a.place === 'head' ? (
@@ -200,7 +208,7 @@ export function Hero({
           ) : null,
         )}
         {strap ? <PieceOn look={look} name={strap.frame} /> : null}
-        <Raised by={face.up}>
+        <Raised {...headAt}>
           {head ? <HairBehind look={headLook} hat={hat} magic={magic} /> : null}
         </Raised>
         {clothes ? (
@@ -209,13 +217,14 @@ export function Hero({
             bag={worn.find((a) => a.sheet === 'held')}
             hand={hand}
             strap={strap !== undefined}
+            cheering={cheering}
           />
         ) : null}
         {painted.map((a) =>
           a.place === 'head' ? null : <PieceOn key={a.name} look={look} name={a.frame} />,
         )}
         {fits.map((a) => (a.under ? <OnNeck key={a.name} kid={kid} name={a.frame} /> : null))}
-        <Raised by={face.up}>
+        <Raised {...headAt}>
           {head ? (
             <Head look={headLook} hat={hat} magic={magic} still={still} earring={earring} />
           ) : null}
@@ -234,11 +243,35 @@ export function Hero({
   );
 }
 
-/** Moves the head and all it wears up off the shoulders, for a face with a longer chin. */
-function Raised({ by, children }: { readonly by: number; readonly children: ReactNode }) {
-  if (by === 0) return children;
+/** Where each kid's head turns, at the top of the neck. */
+const neck: Readonly<Record<Kid, readonly [number, number]>> = {
+  girl: [205, 192],
+  boy: [170, 245],
+};
+
+/** Moves the head and all it wears up off the shoulders, for a face with a longer chin, and tips it. */
+function Raised({
+  by,
+  tipped,
+  children,
+}: {
+  readonly by: number;
+  /** Where the head turns, if it tips to one side. */
+  readonly tipped: readonly [number, number] | undefined;
+  readonly children: ReactNode;
+}) {
+  if (by === 0 && !tipped) return children;
   return (
-    <View pointerEvents="none" style={{ position: 'absolute', left: 0, top: -by }}>
+    <View
+      pointerEvents="none"
+      style={[
+        { position: 'absolute', left: 0, top: -by },
+        tipped && {
+          transformOrigin: `${tipped[0]}px ${tipped[1]}px`,
+          transform: [{ rotate: '-4deg' }],
+        },
+      ]}
+    >
       {children}
     </View>
   );
@@ -422,12 +455,15 @@ function Clothes({
   bag,
   hand,
   strap,
+  cheering,
 }: {
   readonly look: LookValues;
   readonly bag: Accessory | undefined;
   readonly hand: Accessory | undefined;
   /** Whether a guitar's strap lies over the top. */
   readonly strap: boolean;
+  /** Whether one arm is up in the air. */
+  readonly cheering: boolean;
 }) {
   const {
     outfits,
@@ -447,15 +483,25 @@ function Clothes({
   const tucked = !bare && boots && bottom?.slim;
   const legs = { source: sheets.legs, box: legBox, count: legFrame.count };
   const thing = hand && heldThing(look.kid, hand.frame);
-  const garment = thing
-    ? topHolding(look.kid, look.outfit)
-    : { ...sheets.tops[look.outfit]!, box: outfit.box };
-  const top = { source: garment.sheet, box: garment.box, count: topFrame.count };
+  const cheer = cheering ? topCheering(look.kid, look.outfit) : undefined;
+  const garment = cheer
+    ? cheer.body
+    : thing
+      ? topHolding(look.kid, look.outfit)
+      : { ...sheets.tops[look.outfit]!, box: outfit.box };
   const topColor = garmentColor(look, 'top', look.topColor);
   const bottomColor = garmentColor(look, 'bottom', look.bottomColor);
   // Slim trousers go on down into the boots, where a bare leg would show.
   const shoes = outfit.shod ? null : (
     <Shoes look={look} skin={tucked ? bottomColor : skin} under={!bare && !tucked} />
+  );
+  const arm = thing ? (
+    <InHand {...thing} skin={skin} layer="under" />
+  ) : cheering ? (
+    <FreeHand kid={look.kid} skin={skin} />
+  ) : null;
+  const topOf = (sheet: TopSheet) => (
+    <Top sheet={sheet} skin={skin} pick={outfit.own ? 0 : look.top} color={topColor} />
   );
   return (
     <>
@@ -477,25 +523,63 @@ function Clothes({
         />
       ) : null}
       {tucked ? shoes : null}
-      {thing ? <InHand {...thing} skin={skin} layer="under" /> : null}
-      <Frame {...top} index={topFrame.skin} tint={skin} />
-      <Cloth
-        sheet={garment}
-        box={garment.box}
-        frames={topFrame}
-        garment="top"
-        pick={outfit.own ? 0 : look.top}
-        color={topColor}
-      />
-      {thing && outfit.wrist ? (
-        <PastCuff {...outfit.wrist}>
-          <InHand {...thing} skin={skin} layer="under" />
-        </PastCuff>
-      ) : null}
+      {cheer ? topOf(cheer.arm) : null}
+      {arm}
+      {topOf(garment)}
+      {arm && outfit.wrist ? <PastCuff {...outfit.wrist}>{arm}</PastCuff> : null}
       {bag ? (
-        <Bag name={bag.frame} kid={look.kid} grip={outfit.pocket ? gripPocket : grip} />
+        <Bag
+          name={bag.frame}
+          kid={look.kid}
+          grip={outfit.pocket && !cheering ? gripPocket : grip}
+        />
       ) : null}
       {strap ? <Frame {...strapOver(look.kid, look.outfit)} index={0} count={1} /> : null}
+    </>
+  );
+}
+
+/** A top's sheet, and its patterns unless it keeps its own colors. */
+interface TopSheet {
+  readonly sheet: number;
+  readonly pattern?: number;
+  readonly box: readonly [number, number, number, number];
+}
+
+/** A top, or a part of one: the skin that shows, then the cloth over it. */
+function Top({
+  sheet,
+  skin,
+  pick,
+  color,
+}: {
+  readonly sheet: TopSheet;
+  readonly skin: string;
+  readonly pick: number;
+  readonly color: string;
+}) {
+  const { box } = sheet;
+  return (
+    <>
+      <Frame
+        source={sheet.sheet}
+        box={box}
+        count={topFrame.count}
+        index={topFrame.skin}
+        tint={skin}
+      />
+      <Cloth sheet={sheet} box={box} frames={topFrame} garment="top" pick={pick} color={color} />
+    </>
+  );
+}
+
+/** An open hand on an arm that hangs free. */
+function FreeHand({ kid, skin }: { readonly kid: Kid; readonly skin: string }) {
+  const sheet = { ...freeHand(kid), count: 2 };
+  return (
+    <>
+      <Frame {...sheet} index={0} tint={skin} />
+      <Frame {...sheet} index={1} />
     </>
   );
 }
@@ -569,7 +653,7 @@ function Cloth({
   pick,
   color,
 }: {
-  readonly sheet: { readonly sheet: number; readonly pattern: number };
+  readonly sheet: { readonly sheet: number; readonly pattern?: number };
   readonly box: readonly [number, number, number, number];
   readonly frames: { readonly shape: number; readonly shade: number; readonly count: number };
   /** Skips to a later copy of the frames, out of `copies`. */
@@ -583,7 +667,9 @@ function Cloth({
   return (
     <>
       <Frame {...cloth} index={offset + frames.shape} tint={color} />
-      <Pattern source={pattern} box={box} garment={garment} pick={pick} color={color} />
+      {pattern === undefined ? null : (
+        <Pattern source={pattern} box={box} garment={garment} pick={pick} color={color} />
+      )}
       <Frame {...cloth} index={offset + frames.shade} />
     </>
   );
