@@ -72,7 +72,7 @@ export function Tada({
     >
       {room.w > 0 ? <Confetti {...room} still={still} layer="behind" /> : null}
       <View style={styles.top}>
-        <Animated.View style={!still && moving.pop}>
+        <Animated.View style={[styles.rising, !still && moving.pop]}>
           <Text role="headingXl" aria-level={1} style={[styles.tada, lit]}>
             Ta-da!
           </Text>
@@ -156,6 +156,8 @@ const styles = StyleSheet.create({
     gap: 14,
     paddingTop: 10,
   },
+  // It pops up from its foot, off the kid below.
+  rising: { transformOrigin: '50% 100%' },
   tada: { color: storybook.onGlass, fontSize: 58, lineHeight: 68 },
   stage: { flex: 1, minHeight: 160 },
   cheer: { position: 'absolute', width: cheerWidth, alignItems: 'center' },
