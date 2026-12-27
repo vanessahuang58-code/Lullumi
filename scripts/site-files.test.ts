@@ -2,13 +2,17 @@ import { describe, expect, it } from '@jest/globals';
 
 import { bundles, md5, splitShared, splitVoice } from './site-files';
 
+type Files = { name: string; body: Buffer }[];
+
+const asFiles = (build: Record<string, string>): Files =>
+  Object.entries(build).map(([name, body]) => ({ name, body: Buffer.from(body) }));
+const asText = (files: Files) =>
+  Object.fromEntries(files.map(({ name, body }) => [name, body.toString()]));
+
 /** Splits a build given as names and contents, and gives the contents back as text. */
 function split(build: Record<string, string>, base = '/pr-7') {
-  const files = Object.entries(build).map(([name, body]) => ({ name, body: Buffer.from(body) }));
-  const { own, shared } = splitShared(files, base);
-  const read = (list: { name: string; body: Buffer }[]) =>
-    Object.fromEntries(list.map(({ name, body }) => [name, body.toString()]));
-  return { own: read(own), shared: read(shared) };
+  const { own, shared } = splitShared(asFiles(build), base);
+  return { own: asText(own), shared: asText(shared) };
 }
 
 describe('splitShared', () => {
@@ -53,17 +57,14 @@ describe('splitShared', () => {
 });
 
 describe('splitVoice', () => {
-  const split = (build: Record<string, string>) => {
-    const files = Object.entries(build).map(([name, body]) => ({ name, body: Buffer.from(body) }));
-    const { own, voice } = splitVoice(files);
-    const read = (list: { name: string; body: Buffer }[]) =>
-      Object.fromEntries(list.map(({ name, body }) => [name, body.toString()]));
-    return { own: read(own), voice: read(voice) };
+  const splitText = (build: Record<string, string>) => {
+    const { own, voice } = splitVoice(asFiles(build));
+    return { own: asText(own), voice: asText(voice) };
   };
   const newer = md5('newer');
 
   it('takes out the recordings a list names, and names them by their contents', () => {
-    const { own, voice } = split({
+    const { own, voice } = splitText({
       'narration/lines/0.json': `{"Hi!": ["00174091eca8", 0.02, "{name}", "${newer}"]}`,
       'narration/lines/1.json': '{"Hi again!": ["00174091eca8", "00212abfe210"]}',
       'narration/heart/00174091eca8.mp3': 'hi',
@@ -82,7 +83,7 @@ describe('splitVoice', () => {
       'narration/heart/bbbbbbbbbbbb.mp3': 'unlisted',
       'narration/heart/names/0.json': '"bbbbbbbbbbbb"',
     };
-    expect(split(build)).toEqual({ own: build, voice: {} });
+    expect(splitText(build)).toEqual({ own: build, voice: {} });
   });
 });
 

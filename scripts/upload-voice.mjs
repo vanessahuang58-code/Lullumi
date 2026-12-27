@@ -3,7 +3,8 @@
 // them is published. Runs in GitHub Actions only (scripts/publisher.mjs).
 // The recordings come from the "narration-work" prerelease, where
 // .github/workflows/narration.yml leaves them, and are named after their MD5.
-// The older ones are in public/narration/heart; scripts/publish-site.mjs points the site at these copies.
+// The older ones are in public/narration/heart, which publishing leaves out of
+// the site (scripts/publish-site.mjs).
 // Stored ones are never changed or removed, so sites published earlier keep working.
 import { Buffer } from 'node:buffer';
 import { execFileSync } from 'node:child_process';
@@ -11,28 +12,21 @@ import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSy
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-import { listAll, sendFiles } from './publisher.mjs';
+import { filesIn, listAll, sendFiles } from './publisher.mjs';
 import { md5, splitVoice } from './site-files.js';
 
-const lists = join(import.meta.dirname, '../public/narration/lines');
+const narration = filesIn(join(import.meta.dirname, '../public')).filter(({ name }) =>
+  name.startsWith('narration/'),
+);
+const { own, voice: older } = splitVoice(narration);
+// The lists in `own` name every recording by its MD5.
 const wanted = new Set(
-  readdirSync(lists)
-    .flatMap((file) => Object.values(JSON.parse(readFileSync(join(lists, file), 'utf8'))))
+  own
+    .filter(({ name }) => name.startsWith('narration/lines/'))
+    .flatMap(({ body }) => Object.values(JSON.parse(body.toString())))
     .flat()
     .filter((piece) => /^[0-9a-f]{32}$/.test(piece)),
 );
-
-const { voice: older } = splitVoice(
-  ['lines', 'heart'].flatMap((folder) =>
-    readdirSync(join(lists, '..', folder), { withFileTypes: true })
-      .filter((entry) => entry.isFile())
-      .map(({ name }) => ({
-        name: `narration/${folder}/${name}`,
-        body: readFileSync(join(lists, '..', folder, name)),
-      })),
-  ),
-);
-for (const { name } of older) wanted.add(name.slice(0, 32));
 
 // Listing the stored recordings takes a request for every thousand. So a run that
 // has stored a set leaves a note, named after the set, and later runs look for that first.
@@ -91,6 +85,8 @@ if (missing.size > 0) {
 if (missing.size > 0) {
   throw new Error(`No recording to send for ${missing.size}, such as ${[...missing][0]}`);
 }
-// The publisher takes shared files from pull requests only.
-if (!noted && process.env.GITHUB_EVENT_NAME === 'pull_request') await sendFiles('shared', [note]);
+// The publisher takes shared files from pull requests only. The site can go on without the note.
+if (!noted && process.env.GITHUB_EVENT_NAME === 'pull_request') {
+  await sendFiles('shared', [note]).catch((error) => console.log(`No note left: ${error.message}`));
+}
 console.log(`${before} new recordings stored, ${wanted.size - before} already there`);

@@ -5,10 +5,7 @@
 //   is taken down.
 // Runs in GitHub Actions only (scripts/publisher.mjs). The publisher takes the
 // live site from a push to main alone, and a preview from its own pull request.
-import { readdirSync, readFileSync } from 'node:fs';
-import { join, relative } from 'node:path';
-
-import { call, listAll, sendFiles } from './publisher.mjs';
+import { call, filesIn, listAll, sendFiles } from './publisher.mjs';
 import { md5, splitShared, splitVoice } from './site-files.js';
 
 const [where, folder] = process.argv.slice(2);
@@ -17,12 +14,7 @@ if (!folder) {
   await call(where, { method: 'DELETE' });
   console.log(`${where}: taken down`);
 } else {
-  const built = readdirSync(folder, { recursive: true, withFileTypes: true })
-    .filter((entry) => entry.isFile() && !entry.name.startsWith('.'))
-    .map((entry) => {
-      const file = join(entry.parentPath, entry.name);
-      return { name: relative(folder, file), body: readFileSync(file) };
-    });
+  const built = filesIn(folder);
   if (!built.some(({ name }) => name === 'index.html')) throw new Error(`No site in ${folder}`);
 
   // scripts/upload-voice.mjs has stored the recordings.
