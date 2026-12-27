@@ -31,6 +31,7 @@ import {
 import { sourcesOf } from '@/facts/sourcesOf';
 import { useGrownUpQuestion } from '@/family/useGrownUpQuestion';
 import { ReadingHelpSettings } from '@/reader/ReadingHelpSettings';
+import { RepeatAfterMeSettings } from '@/reader/RepeatAfterMe';
 import {
   getReaderSettings,
   nameMaxLength,
@@ -56,7 +57,7 @@ const confirmMs = 4000;
 
 /**
  * Settings, for grown-ups: the parent's account, the child's name, grade and
- * character, reading help, the books' language, Day and Night, how many new
+ * character, reading help, Repeat after me, the books' language, Day and Night, how many new
  * stories a day, and safety notes from the story maker, behind a quick question a young child can't
  * answer.
  */
@@ -78,6 +79,7 @@ export function GrownUps() {
                 <YourAccount />
                 <YourChild />
                 <ReadingHelp />
+                <RepeatAfterMe />
                 <BookLanguage />
                 <DayAndNight />
                 <StoriesPerDay />
@@ -314,6 +316,22 @@ function ReadingHelp() {
       settings={settings}
       onChange={(changes) => void ctrl.fetch(saveReaderSettings, changes)}
     />
+  );
+}
+
+function RepeatAfterMe() {
+  const ctrl = useController();
+  const settings = useSuspense(getReaderSettings);
+  return (
+    <Stack gap="3">
+      <GlowHeading level="2" size="md">
+        Repeat after me
+      </GlowHeading>
+      <RepeatAfterMeSettings
+        settings={settings}
+        onChange={(changes) => void ctrl.fetch(saveReaderSettings, changes)}
+      />
+    </Stack>
   );
 }
 

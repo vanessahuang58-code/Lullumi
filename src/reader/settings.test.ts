@@ -57,6 +57,14 @@ describe('ReaderSettings', () => {
     });
   });
 
+  it('keeps how to repeat after the storyteller, and drops answers it does not know', () => {
+    const echo = { echoSize: 'one', echoWait: 'longer', echoAsked: true } as const;
+    expect(ReaderSettings.process(echo)).toEqual({ id: 'reader', name: '', ...echo });
+    expect(ReaderSettings.process({ echoSize: 'all', echoWait: 9, echoAsked: 1 } as never)).toEqual(
+      { id: 'reader', name: '' },
+    );
+  });
+
   it('drops easier or harder words a grade has no version for', () => {
     expect(ReaderSettings.process({ grade: 'pre', words: 'easier' })).toEqual({
       id: 'reader',

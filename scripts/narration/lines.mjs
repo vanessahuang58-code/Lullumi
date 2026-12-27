@@ -3,8 +3,17 @@
 //   node scripts/narration/lines.mjs <out.json> scripts/narration/{app,game}-lines.json
 // The lists after the first hold what the app's other speakers say, as `say` gets it.
 import { readFileSync, writeFileSync } from 'node:fs';
+import { registerHooks } from 'node:module';
 
 import { sentences } from '../../src/reading/recorded.ts';
+
+// The app's files import each other without `.ts`.
+registerHooks({
+  resolve(name, context, next) {
+    return next(/^\.{1,2}\/[^.]+$/.test(name) ? `${name}.ts` : name, context);
+  },
+});
+const { echoBits, echoSizes } = await import('../../src/reading/echo.ts');
 
 /** The books the storyteller has recorded. */
 const books = [
@@ -20,7 +29,11 @@ const books = [
   'night-the-stars-fell-down',
   'collected-clouds',
   'mermaid-who-lost-her-voice',
+  'fox-cub-who-followed-the-moon',
 ];
+
+/** The books recorded in little bits too, for "Repeat after me". */
+const echoBooks = ['fox-cub-who-followed-the-moon'];
 
 const [out, ...more] = process.argv.slice(2);
 const lines = [];
@@ -32,6 +45,15 @@ for (const id of books) {
     for (const pages of Object.values(levels)) lines.push(...pages);
   for (const { ask, options } of story.choices ?? [])
     lines.push(ask, ...options.map((option) => option.line));
+  if (!echoBooks.includes(id)) continue;
+  const said = Object.values(story.text).flatMap((levels) => Object.values(levels).flat());
+  // An answer's line is repeated with the page it opens.
+  said.push(...(story.choices ?? []).flatMap(({ options }) => options.map(({ line }) => line)));
+  for (const text of said)
+    for (const size of echoSizes)
+      // A stand-in for the name, as the app cuts a page once the name is in it.
+      for (const bit of echoBits(text.replaceAll('{name}', 'NAME'), size))
+        lines.push(bit.say.replace('NAME', '{name}'));
 }
 for (const file of more) lines.push(...JSON.parse(readFileSync(file, 'utf8')));
 const all = [...new Set(lines.flatMap(sentences))];

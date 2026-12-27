@@ -8,7 +8,8 @@ import { wordToRead } from '@/theme/palette';
 /**
  * A page's words, big enough to read together. With word help on, each word
  * is a button: a tap says it and opens its word card. `glowing` lights the
- * words heard so far while the child reads aloud.
+ * words heard so far while the child reads aloud, or the words being repeated;
+ * `turn` says it is the child's turn to say them.
  */
 export function PageWords({
   text,
@@ -16,6 +17,7 @@ export function PageWords({
   markNewWords,
   saved,
   glowing,
+  turn = false,
   secondary = false,
 }: {
   readonly text: string;
@@ -26,11 +28,13 @@ export function PageWords({
   readonly saved?: ReadonlySet<string> | undefined;
   /** One flag per word, true for the words heard so far. */
   readonly glowing?: readonly boolean[] | undefined;
+  readonly turn?: boolean;
   /** For the line an answer added: read softer, in italics. */
   readonly secondary?: boolean;
 }) {
   const { semantic } = useTheme().theme;
-  const accent = semantic.color.tones.accent;
+  const { accent, success } = semantic.color.tones;
+  const light = turn ? success : accent;
   return (
     <Text
       role="body"
@@ -44,7 +48,7 @@ export function PageWords({
         const style = [
           dotted && [styles.dotted, { textDecorationColor: accent.border }],
           star && { color: accent.text, fontWeight: '700' as const },
-          lit && { backgroundColor: accent.subtle, color: accent.text },
+          lit && { backgroundColor: light.subtle, color: light.text },
         ];
         const mark = star ? <Words style={styles.star}>⭐</Words> : null;
         const space = at > 0 ? ' ' : '';

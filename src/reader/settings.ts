@@ -1,5 +1,6 @@
 import { Endpoint, Entity } from '@data-client/endpoint';
 
+import { echoSizes, echoWaits, type EchoSize, type EchoWait } from '@/reading/echo';
 import { passLevels, type PassLevel } from '@/reading/match';
 import { gradeForVersion, stretchAvailable } from '@/stories/starter/reading';
 import {
@@ -50,6 +51,11 @@ export class ReaderSettings extends Entity {
   readonly readAloudAtBedtime: boolean = false;
   /** How many books in a row a grown-up opened with the same reading help on the cover. */
   readonly sameHelp: number = 0;
+  /** "Repeat after me": how much is read at a time, and how long the child has to say it. */
+  readonly echoSize: EchoSize = 'few';
+  readonly echoWait: EchoWait = 'normal';
+  /** Whether those two were asked already: they are asked once, then kept for every book. */
+  readonly echoAsked: boolean = false;
 
   static override key = 'ReaderSettings';
 
@@ -80,6 +86,9 @@ export class ReaderSettings extends Entity {
         readAloudAtBedtime: input.readAloudAtBedtime,
       }),
       ...(Number.isInteger(input.sameHelp) && { sameHelp: input.sameHelp }),
+      ...(echoSizes.includes(input.echoSize!) && { echoSize: input.echoSize }),
+      ...(echoWaits.includes(input.echoWait!) && { echoWait: input.echoWait }),
+      ...(typeof input.echoAsked === 'boolean' && { echoAsked: input.echoAsked }),
     };
   }
 }
@@ -112,6 +121,9 @@ export type ReaderSettingsValues = Pick<
   | 'passLevel'
   | 'readAloudAtBedtime'
   | 'sameHelp'
+  | 'echoSize'
+  | 'echoWait'
+  | 'echoAsked'
 >;
 
 /** The choices in the reading help box. */
