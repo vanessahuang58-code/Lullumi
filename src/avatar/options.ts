@@ -127,6 +127,8 @@ export const skinTones: readonly Named[] = [
   ['Mahogany', '#5A3624'],
   ['Espresso', '#4E2E1E'],
 ];
+/** 0 light, 1 medium, 2 deep: brows, nose, blush and mouth are painted once for each, so they show. */
+export const skinDepth = (skin: number) => (skin < 9 ? 0 : skin < 13 ? 1 : 2);
 export const hairColors: readonly Named[] = [
   ['Black', '#1E1716'],
   ['Dark brown', '#3A231F'],
@@ -182,7 +184,7 @@ export const eyeColors: readonly Named[] = [
 export const smiles = ['Sweet', 'Happy', 'Big grin', 'Cheeky', 'Surprised', 'Shy'] as const;
 
 /** Face shapes, in the order of each kid's `faces` in ./art. */
-export const faceShapes = ['Round', 'Wide cheeks', 'Slim', 'Angular', 'Soft oval'] as const;
+export const faceShapes = ['Round', 'Wide cheeks', 'Slim', 'Angular', 'Round cheeks'] as const;
 
 /** How tall the kid stands: its name and its size on the stage. */
 export const heights = [
@@ -240,6 +242,7 @@ export const shoePatterns = [
   'Moons',
   'Gingham',
   'Flowers',
+  'Checkerboard',
 ] as const;
 
 /** The patterns each garment comes in. */
@@ -266,6 +269,7 @@ const tileOrder = [
   'Clouds',
   'Flowers',
   'Sparkles',
+  'Checkerboard',
 ];
 /** Where a pattern's swatch sits in the pattern tile sheet. */
 export const patternTile = (name: string) => tileOrder.indexOf(name);

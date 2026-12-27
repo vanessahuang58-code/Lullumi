@@ -279,7 +279,7 @@ export const outfitArt: Readonly<Record<string, readonly number[]>> = {
 /** The drawn pets sheet: 280 × 300 frames. */
 export const drawnPetFrames = { w: 280, h: 300, count: 4 } as const;
 /** The pattern tile sheet: 64 × 64 tiles. */
-export const patternTiles = { size: 64, count: 15 } as const;
+export const patternTiles = { size: 64, count: 16 } as const;
 /** Each dress-up friend's layer sheets, by part (see scripts/avatar/pets.py). */
 export const petLayerSheets: Readonly<Record<PetId, { body: number; head?: number }>> = {
   fox: { body: foxLayers },
