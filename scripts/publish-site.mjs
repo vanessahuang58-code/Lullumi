@@ -5,11 +5,11 @@
 //   is taken down.
 // Runs in GitHub Actions only (scripts/publisher.mjs). The publisher takes the
 // live site from a push to main alone, and a preview from its own pull request.
-import { createHash } from 'node:crypto';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 
-import { call, listAll, sendAll } from './publisher.mjs';
+import { call, listAll, sendFiles } from './publisher.mjs';
+import { md5, splitShared } from './site-files.js';
 
 const [where, folder] = process.argv.slice(2);
 
@@ -17,28 +17,35 @@ if (!folder) {
   await call(where, { method: 'DELETE' });
   console.log(`${where}: taken down`);
 } else {
-  const files = readdirSync(folder, { recursive: true, withFileTypes: true })
+  const built = readdirSync(folder, { recursive: true, withFileTypes: true })
     .filter((entry) => entry.isFile() && !entry.name.startsWith('.'))
     .map((entry) => {
       const file = join(entry.parentPath, entry.name);
       return { name: relative(folder, file), body: readFileSync(file) };
     });
-  if (!files.some(({ name }) => name === 'index.html')) throw new Error(`No site in ${folder}`);
+  if (!built.some(({ name }) => name === 'index.html')) throw new Error(`No site in ${folder}`);
+
+  let files = built;
+  // A preview's files that other previews have too are kept once for all of them.
+  if (where !== 'site') {
+    const { own, shared } = splitShared(built, where.slice('previews'.length));
+    const kept = new Set(await listAll('shared'));
+    const missing = shared.filter(({ name }) => !kept.has(name));
+    await sendFiles('shared', missing);
+    console.log(`shared: ${shared.length} files, ${missing.length} sent`);
+    files = own;
+  }
 
   // The stored MD5 is the bucket's ETag, which is one for files sent in one piece.
   const stored = new Map(await listAll(where));
-  const changed = files.filter(
-    ({ name, body }) => stored.get(name) !== createHash('md5').update(body).digest('hex'),
-  );
-  const send = ({ name, body }) =>
-    call(`${where}/${name.split('/').map(encodeURIComponent).join('/')}`, { method: 'PUT', body });
+  const changed = files.filter(({ name, body }) => stored.get(name) !== md5(body));
   // Pages go last, so none is live before the scripts and pictures it names.
   const isPage = ({ name }) => name.endsWith('.html');
-  await sendAll(
+  await sendFiles(
+    where,
     changed.filter((file) => !isPage(file)),
-    send,
   );
-  await sendAll(changed.filter(isPage), send);
+  await sendFiles(where, changed.filter(isPage));
 
   const names = new Set(files.map(({ name }) => name));
   const old = [...stored.keys()].filter((name) => !names.has(name));
