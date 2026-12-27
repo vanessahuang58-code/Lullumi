@@ -10,8 +10,9 @@ import { accountsReady, getAccount } from './session';
 export const startWithoutAccount = '/try';
 
 /**
- * Shows `children` only to a signed-in grown-up while accounts are open; a
- * signed-out visitor goes to sign-up and comes back to `next` after. With
+ * Shows `children` only to a signed-in grown-up who gave their OK, while accounts
+ * are open; anyone else goes to sign-up, which asks for what is missing, and
+ * comes back to `next` after. With
  * accounts off, everyone sees `children`.
  */
 export function RequireAccount({
@@ -32,6 +33,7 @@ export function RequireAccount({
 
 function SignedInOnly({ next, children }: { readonly next: string; readonly children: ReactNode }) {
   const account = useSuspense(getAccount);
-  if (!account.signedIn) return <Redirect href={{ pathname: '/signup', params: { next } }} />;
+  if (!account.signedIn || !account.consented)
+    return <Redirect href={{ pathname: '/signup', params: { next } }} />;
   return children;
 }

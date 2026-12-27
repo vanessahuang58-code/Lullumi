@@ -26,7 +26,15 @@ export function AccountBar() {
 
 function SignedInOr() {
   const account = useSuspense(getAccount);
-  return account.signedIn ? <MyBubble account={account} /> : <SignUpLinks />;
+  if (!account.signedIn) return <SignUpLinks />;
+  if (account.consented) return <MyBubble account={account} />;
+  return (
+    <LightsUp light="white">
+      <SparkLink silver snug href="/signup">
+        Finish signing up
+      </SparkLink>
+    </LightsUp>
+  );
 }
 
 function SignUpLinks() {
