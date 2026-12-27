@@ -1,0 +1,14 @@
+{
+"An owl has a star.": ["a33f1c2163e6"],
+"And it’s a sandwich.": ["d62494c69ca8"],
+"Go in through your nose, now, as slow as can be, and out, long and curvy.”": ["11877d92ed62"],
+"Lucky gently pats its big nose.": ["3f50e6efc82b"],
+"She needs her space.": ["ffcd4d5cc886"],
+"So now things are normal.": ["ada6a807c9ca"],
+"The King gives a snort, and then everyone laughs, the frog and the old and the young.": ["99b3bc9545ae"],
+"parrot": ["88170bfa982e"],
+"{name} holds Grandpa’s hands.": ["{name}", 0.02, "99a35fec8ff3"],
+"“Don't worry, we'll find your voice,” says {name}.": ["652fd3be81bc", 0.02, "{name}."],
+"“No more brushing!”": ["22930bc7c18a"],
+"": []
+}

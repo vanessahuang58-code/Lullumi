@@ -1,0 +1,19 @@
+{
+"A cloud needs lots of skies.”": ["9a53fdf17a9e"],
+"A turtle!": ["65a2250a6e44"],
+"A yummy food made from milk.": ["baab90719d13"],
+"For everyone, too.": ["16c7d9f55add"],
+"Hero {name} grabs a giant spoon, just in case.": ["675dce0d357b", 0.02, "{name}", 0.02, "82eb072b1bb6"],
+"In a bunch!”": ["a905c5eb7df5"],
+"It’s only a light.": ["d348ff1b1869"],
+"Next to.": ["ec0f5db1c577"],
+"Oops, says Dream.": ["a24df4e052d2"],
+"SQUIRREL!": ["86413273c18d"],
+"She pours a little oil into Deepa and straightens her cotton wick with careful fingers.": ["543d5534a065"],
+"That says “cookie”.": ["5bd8105c9ced"],
+"The pictures all stare, all stare.": ["903f15063f73"],
+"What should {name} give Wobble to snuggle tonight: a soft blanket, or a teddy bear?": ["0bda506fba94", 0.02, "{name}", 0.02, "de5fd40eb237"],
+"“Blessmeblessmeblessme!” says {name}, very fast.": ["4d7b54675289", 0.02, "{name}", 0.15, "3dcc2cb23131"],
+"“I borrowed it because I needed a nightlight.”": ["652d7fe6367d"],
+"": []
+}

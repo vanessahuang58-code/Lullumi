@@ -24,14 +24,15 @@ export function ReadToMe({
   readonly language?: Language;
   readonly label?: string;
 }) {
-  useRecordings();
+  const words = spoken(text);
+  useRecordings(language === undefined || language === 'en' ? words : '');
   return (
     <Button
       tone="accent"
       size="lg"
       style={[size === 'big' ? styles.big : styles.small, buttonGlow.bright]}
       accessibilityLabel={label}
-      onPress={() => say(spoken(text), { language })}
+      onPress={() => say(words, { language })}
     >
       <Text role="headingLg" style={size === 'small' && styles.smallIcon} accessible={false}>
         🔊

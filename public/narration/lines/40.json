@@ -1,0 +1,14 @@
+{
+"A round fruit, and its color.": ["ba604be3705f"],
+"All right.": ["7088e9332414"],
+"Here, one for you.”": ["9e46f9728aa4"],
+"Some more.": ["13f2f6dbd9a3"],
+"That says “gray”.": ["f00898469ebd"],
+"The wind is wild.": ["8949530d97e1"],
+"To scatter little bits.": ["b97e77ae9316"],
+"{name} spots two eyes peeking out of the rocks.": ["{name}", 0.02, "b304d65522ef"],
+"“In the land where Dream’s family comes from, dragons bring rain and good luck.": ["2b9bdb822379"],
+"“Wow, a real live dinosaur!”": ["a4aeee61a7c2"],
+"“Your name is Noodle,” says {name}.": ["68acfe2417cf", 0.02, "{name}."],
+"": []
+}

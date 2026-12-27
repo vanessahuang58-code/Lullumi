@@ -1,0 +1,18 @@
+{
+"A tie in a string or rope.": ["e9d1765778b8"],
+"And Lumi thinks.": ["cef8fed4dbc8"],
+"And giggle!": ["730fe41c8441"],
+"And she smiled.": ["008f5af488db"],
+"Glasses!": ["acc117ad4c6b"],
+"I saw your golden friend go that way.”": ["100f7673c92d"],
+"It’s too low.": ["ea0e81662730"],
+"I’ve hundreds of hooks, and each hook is so small.": ["da6675d786c1"],
+"Now it’s a sprinkle, a drizzle, a glow.": ["ebd7a6e44836"],
+"The mushrooms shine.": ["ba568feae064"],
+"The storm cloud brightens, rains gently on the thirsty fields, and a giant rainbow arches across the sky.": ["2c014b91d5a6"],
+"{name} pulls out a chair and pats it.": ["{name}", 0.02, "09a657dcbf82"],
+"“I want to be a pink flamingo!”": ["c13e68841d90"],
+"“I’m coming, Mabel!” calls {name}.": ["4a5513b82216", 0.02, "{name}."],
+"“We’ve got a spare wheel, Nova.": ["6af9d8393c7c"],
+"": []
+}

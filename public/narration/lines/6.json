@@ -1,0 +1,13 @@
+{
+"An icicle hangs by the door of the cave, and it catches the moon, and it glows.": ["1b920a2d7266"],
+"Goodbye, palace.": ["4a024ceb436d"],
+"It sounds just right.": ["f94414dae7fc"],
+"Ready, {name}?": ["1051a5f8d365", 0.15, "{name}."],
+"The bow is a pillow.": ["b64e4e08e4b1"],
+"The funny one.": ["cdf0fa7c7764"],
+"The whole cave shakes, too!": ["a8250fac4187"],
+"To look closely.": ["2f583512fcd9"],
+"We’re jewelweed!": ["49999fb0a6b6"],
+"“I'm truly sorry,” says {name}, and understands at last.": ["798683e6bcdc", 0.02, "{name}", 0.15, "702a1d43e6bc"],
+"": []
+}

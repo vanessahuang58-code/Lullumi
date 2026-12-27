@@ -1,0 +1,9 @@
+{
+"Catch it, {name}!": ["6d5e5ce1a216", 0.15, "{name}."],
+"Then the hat, up on its head, opens eyes.": ["c23ba40bbb5b"],
+"There’s quiet, then a cough.": ["9ce0c1d84c7c"],
+"You are growing.": ["e0bf480feddb"],
+"{name} will paint the fence today.": ["{name}", 0.02, "159932ea0f54"],
+"“Can we come?”": ["b270a55b30c8"],
+"": []
+}

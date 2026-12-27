@@ -1,0 +1,11 @@
+{
+"A water bird that says quack.": ["30ee6f2f50d0"],
+"She never gives up.": ["a5fede5e9fef"],
+"The Cloud Collector.": ["330f562d0295"],
+"They climb and climb.": ["f130e9534e78"],
+"They’re down on their knees.": ["3bc30f24106e"],
+"What should {name} shout to test the echo: “Hello!” or a silly “Banana!”?": ["b9347621862b", 0.02, "{name}", 0.02, "a4596fd2feed"],
+"When {name} explains, everyone laughs so hard that the swing wobbles.": ["{name}", 0.02, "97329759ea45"],
+"Wobble, wobble, made it!": ["c804566f36e7"],
+"": []
+}

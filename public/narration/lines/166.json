@@ -1,0 +1,12 @@
+{
+"BOO!": ["6e873daa7cb3"],
+"Deepa shines proudly at the very center of the rangoli.": ["e6d95ca604dd"],
+"It’s ready, set, GO!": ["f46bc6d4437b"],
+"The cat stares.": ["c89542f09ab9"],
+"{name} comes in.": ["{name}", 0.02, "56475d2a1a19"],
+"“BANANA!” booms the echo.": ["a195db32cd2f"],
+"“Come with us!” says {name}.": ["8ab0f4390db3", 0.02, "{name}."],
+"“Without it, the Glimmerwood can't glow.”": ["b675f4048823"],
+"“You’re not defective, Beep.": ["3a628fa8b58e"],
+"": []
+}

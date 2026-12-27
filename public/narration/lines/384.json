@@ -1,0 +1,15 @@
+{
+"And a stretch, and then slowly comes down the pond, and the socks, and the rest of the town, like feathers, like snow, with a plip and a plop.": ["82a0f79dcb6c"],
+"At the very top, the dewdrop shimmers on a petal, just out of reach for {name} and Sir Dot.": ["7b158fa2e7a8", 0.02, "{name}", 0.02, "18a5e98e1efc"],
+"Listen: it starts “moon”.": ["582f3abb775d"],
+"Not a sound.": ["aac62e311e7d"],
+"What should {name} give Ellie now: a party hat, or a birthday song?": ["7b488894dd99", 0.02, "{name}", 0.02, "0b4e7e71c403"],
+"What’s that sound?": ["75af66629f6f"],
+"{name} has a very unusual hobby: collecting clouds in little glass jars!": ["{name}", 0.02, "e977eeda3dce"],
+"{name} sees a trail of silver dust on the ground.": ["{name}", 0.02, "27ad039154bd"],
+"{name} shrinks as tiny as a ladybug!": ["{name}", 0.02, "9cc49d1494e9"],
+"“Only in daytime, then?”": ["708e08e367ca"],
+"“So it’s you!” says {name}.": ["94711678a3a4", 0.02, "{name}."],
+"“Thank you, {name},” it twinkles.": ["a410221ee868", 0.15, "{name}", 0.15, "9e3b470da381"],
+"": []
+}

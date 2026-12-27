@@ -1,0 +1,16 @@
+{
+"A drawing, painting or photo.": ["7203c2e7a772"],
+"A tiny star in the garden.": ["a1515d2cedc7"],
+"A turn, and a click.": ["6d44cea86016"],
+"Comfy clothes you wear to bed.": ["aa7f313a429e"],
+"His beard is full of stardust, and he's holding a cracked golden lantern.": ["956a266c3cdf"],
+"Mabel smiles a huge, sleepy smile that seems to stretch across half the sky.": ["19e918e9815a"],
+"Now somebody, think.": ["dc0b3fed9cc0"],
+"Red lanterns hang everywhere.": ["a0e39e8aaf51"],
+"That’s a dinosaur, {name}.": ["a248c4f912e1", 0.15, "{name}."],
+"The sky is full of swirly blue clouds.": ["0d12e0a30249"],
+"The waves come crashing on the bow, the biggest ever yet.": ["6c4c3f4db41e"],
+"What should {name} shout to help everyone push together: “One, two, three, PUSH!” or “Team power!”?": ["96cab50fc41d", 0.02, "{name}", 0.02, "fe025b7a8ccb"],
+"garlic": ["41e4f73f466a"],
+"": []
+}

@@ -1,0 +1,13 @@
+{
+"(Eighteen more plops.)": ["7701e9ba0489"],
+"A long, thin strip of pretty cloth.": ["3ac80aaddd8a"],
+"All of them?": ["aba079a4ca27"],
+"Click, as if someone had turned out the light.": ["22f0b318986a"],
+"Happy birthday, {name}!": ["7991aafccd7d", 0.15, "{name}."],
+"How may I help?”": ["b92bb37b3d1f"],
+"It’s under there.": ["5942e6920ae7"],
+"That’s a tent rope.": ["50ded785aa55"],
+"“I think something else,” says {name}, smiling.": ["60f7c900ba01", 0.02, "{name}", 0.15, "dcdc03977f0e"],
+"“Off you pop!”": ["e21f5db68f33"],
+"": []
+}

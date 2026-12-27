@@ -1,0 +1,13 @@
+{
+"And now it’s inside.": ["bdcba60f9414"],
+"It smiles.": ["97a06f417bbb"],
+"Nobody seems to know.": ["3f1606d21d47"],
+"One, two, three, it’s Test Day!": ["e151771fb556"],
+"One’s not here.”": ["e1f95d4c2be5"],
+"To hold from above so it dangles.": ["50927c68a428"],
+"To take hold of quickly.": ["4b6139bb432a"],
+"{name} hugs him tight and reaches the off button on his back.": ["{name}", 0.02, "51de4fe37ceb"],
+"“I'm sorry,” says {name}, and opens every jar.": ["45106a8f4c78", 0.02, "{name}", 0.15, "079c7f6253ff"],
+"“Please may I have a bun?”": ["9dc02368c15f"],
+"": []
+}

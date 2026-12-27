@@ -1,0 +1,16 @@
+{
+"A dandelion seed!": ["64249375f5b9"],
+"Goodnight, everyone!": ["33846d0ca0ab"],
+"Now nobody can sleep.”": ["44cb07eb1117"],
+"Rain pours, thunder booms, and everyone runs for their umbrellas.": ["ef4796e8b888"],
+"She curled, tail on nose, as the best fox cubs do.": ["1b2df92a3341"],
+"The first note is hiding inside a bluebell, ringing gently: ding.": ["285c79b07557"],
+"Up goes the water, and down again, slow.": ["8588d97778ef"],
+"Up the winding clock tower stairs they climb, past huge brass gears that tick like a giant's heartbeat.": ["b0939b6d7be2"],
+"What Rascal is like.": ["aa8b0323cc00"],
+"Which farm animal should {name} bounce with: the cow, or the goat?": ["b353dea9c9a1", 0.02, "{name}", 0.02, "3bd91474fc06"],
+"Who should {name} ask for help finding the sea: a crab, or a seagull?": ["e7477098893d", 0.02, "{name}", 0.02, "ff35cd81b7c2"],
+"“Hello, hello.”": ["9badca997633"],
+"“I can help!": ["02848d9a3906"],
+"": []
+}

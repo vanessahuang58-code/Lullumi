@@ -1,0 +1,22 @@
+{
+"A parrotfish has lunch on algae, green and grand.": ["e427fefa75f7"],
+"And look, there’s more out back.": ["7a9c5e17d8e6"],
+"And out of Bolt’s tum a hundred balloons go pop!": ["97e183cc8b85"],
+"At sunrise, the queen hands {name} the red button.": ["1424122b2f17", 0.02, "{name}", 0.02, "f737cf488be4"],
+"Breathe in.": ["5fe29c72d650"],
+"Cloud’s going left.": ["9897e3879a7b"],
+"Everything’s fuzz.": ["5a69ac164ee7"],
+"For weeks and for weeks!": ["2db61c9d3a6b"],
+"It's the only light in the entire dark street, and everyone turns to look.": ["885802a2e35b"],
+"She has silver curls, twinkly eyes and a snail-shaped teapot.": ["5e20db88cd50"],
+"That’s nice.": ["402aaf0e5d91"],
+"The bunnies hop home, cheering.": ["0ef4ec7c3e17"],
+"The dragonflies light up a path, gold and thin, like wee little lanterns, to show the way in.": ["d468713e3eb5"],
+"To spin around.": ["acfc07c0dec9"],
+"Where can it be?": ["250d6f32ccc2"],
+"{name} looks down and gasps.": ["{name}", 0.02, "64d0f4c95201"],
+"{name} taps the giant's nose.": ["{name}", 0.02, "a8bb06a9b03d"],
+"{name} yawns and nestles against Nani, watching the little flames dance.": ["{name}", 0.02, "c03706d75872"],
+"“You’re big, and you’re shaggy.": ["266eefcc88aa"],
+"": []
+}

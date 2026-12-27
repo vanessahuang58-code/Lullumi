@@ -1,0 +1,13 @@
+{
+"And clatter goes one rock, and clatter goes two.": ["be9b2966c88e"],
+"Beep clips a leash onto the trash bag and walks it down the sidewalk like a puppy.": ["7fcd9455a458"],
+"It’s all right, {name}.": ["96e40250cde4", 0.15, "{name}."],
+"The Sandwich as Tall as a Tower.": ["5c04b60847ae"],
+"Those shelves are full of them.": ["13890ab9c1eb"],
+"Up again.": ["88d3914997ce"],
+"What should {name} say back to the cat: “Please wait,” or a big meow?": ["1dc4568587f6", 0.02, "{name}", 0.02, "3dc14f9a944a"],
+"determined": ["d977faeaf5f3"],
+"{name} closes both eyes and makes a secret wish.": ["{name}", 0.02, "8d9928938b24"],
+"“Atchoo.”": ["51a8b683c3ea"],
+"": []
+}

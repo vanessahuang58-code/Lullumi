@@ -1,0 +1,17 @@
+{
+"A giant garden snail is slowly munching the royal flower palace, one petal at a time!": ["4a6c84e379a4"],
+"And click!": ["308c946d4b51"],
+"Drip, the jelly.": ["0a0fbfdde7c9"],
+"I’m hot.": ["93f32246e3a4"],
+"Row, row.": ["a2eb1781fa25"],
+"Suddenly, the classroom goes dim.": ["c650a530bdec"],
+"The light-bringer and signaler at night.": ["ca1a112b329a"],
+"The side of a room or building.": ["0777442be141"],
+"Then down there floats, on tippy toes, a fairy, curly-horned.": ["7bb607fbdd16"],
+"Three little noses are pressed to the pane.": ["2fa4c0a64209"],
+"With a zip and a zoom, Zip’s shiny fast boat goes ahead with a vroom.": ["2cb44d099404"],
+"{name} laughs so hard that the swing wobbles.": ["{name}", 0.02, "a581fb2b6498"],
+"“It’s looking for something,” said {name}.": ["5dbf64586cbd", 0.02, "{name}."],
+"“They still fit!” laughs Grandpa.": ["6a5793484982"],
+"": []
+}

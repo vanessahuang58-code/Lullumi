@@ -1,0 +1,14 @@
+{
+"And {name} laughs and laughs.": ["{name}", 0.02, "cdfd045e748a"],
+"But three cows, a pig and a goat like their seat.": ["77b21f25fa61"],
+"Don’t be late!”": ["28e9fcf5ff8a"],
+"It says, “If found, return me, please.”": ["a56a40bde71f"],
+"Let’s go!”": ["f50b202d8a2f"],
+"Strings tied together with holes, for catching.": ["7a41370f0cdb"],
+"The pretty coral turns gray and droopy.": ["11dbfc8513c8"],
+"They look under leaves.": ["2a2f9c8a79cb"],
+"{name} could, a little.": ["{name}", 0.02, "01a26c0da956"],
+"“Someone carried the crystal this way,” {name} reasons, kneeling for a closer look.": ["86c3f9ff1d48", 0.02, "{name}", 0.02, "d9c0af7ced36"],
+"“Wait!” hollers Lumi.": ["3546e762193c"],
+"": []
+}

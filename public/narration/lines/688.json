@@ -1,0 +1,16 @@
+{
+"A small mountain.": ["0f2028dfd7dd"],
+"And Wren has a seed, and she gives it.": ["21de9a823d27"],
+"Candy sweetens all the air.": ["df3e2c6e280f"],
+"Hang up the ribbons, and polish the spoons!": ["f9560d6f063f"],
+"I could, too.”": ["007b48001567"],
+"In.": ["0940294f571a"],
+"Plants that grow in the sea.": ["72ee85bca6e8"],
+"That says “astronaut”.": ["0202002290f1"],
+"There’s no way to lose.”": ["4052124fac75"],
+"With a deep breath, {name} stands on tiptoe and taps the giant's big round nose.": ["e8806a6360c8", 0.15, "{name}", 0.02, "f340b2f04d9c"],
+"rice": ["c9178c445860"],
+"{name} takes Bramble’s paw and pulls.": ["{name}", 0.02, "8b19a1b67484"],
+"{name} wakes up grumpy, and {name}’s hair is grumpy too.": ["{name}", 0.02, "5dbb697487c5", 0.02, "{name}’s", 0.02, "34228e6c3911"],
+"": []
+}

@@ -1,0 +1,18 @@
+{
+"Gold on the ground!": ["fbe7325103d2"],
+"I’m red.": ["3b6d4c2f58a3"],
+"Now, just think about that.": ["232014a11670"],
+"Slow goes the boat, and they look, and look, at shapes in the dark above.": ["d5f29a08fb94"],
+"The Little Lamp That Lost Its Light.": ["38a631ea22b6"],
+"The sky’s gone blue from floor to floor.": ["fc2882bba816"],
+"There’s a planet, so small and so round, going round, going round, going round, going round!": ["a6adca472875"],
+"They do, but see, just half a brain, so carefully.": ["4244abe4709a"],
+"What should {name} save from Gobbles: Dream’s carrot, or Grandpa’s slippers?": ["a2d81a8cdacb", 0.02, "{name}", 0.02, "b56787455ee1"],
+"{name} and the cloud fairy lie on the soft grass, pointing at clouds drifting by.": ["{name}", 0.02, "cb5dfa68edc9"],
+"{name} produces a pair of fluffy red earmuffs.": ["{name}", 0.02, "a8bc4a437560"],
+"“Let’s breathe slowly together,” {name} says.": ["ad934fc93392", 0.02, "{name}", 0.02, "1963b669e759"],
+"“Please clean the kitchen,” says {name}.": ["30e50876ab40", 0.02, "{name}."],
+"“Well, my toes were like ice.": ["595872507d55"],
+"“Why did I cross the road?": ["7178bf095def"],
+"": []
+}

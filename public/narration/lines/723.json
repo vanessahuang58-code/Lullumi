@@ -1,0 +1,11 @@
+{
+"And then came the dark, just as dark as it is.": ["818f705073cf"],
+"Did you see it, {name}?": ["2eb422d7d597", 0.15, "{name}."],
+"I’m sorry that I took it, sir.": ["6df0aa12e6b1"],
+"One little Moonmoth rests on the windowsill and hums the last line, very, very softly, just for {name}.": ["aab98a512172", 0.02, "{name}."],
+"The dragon dances in the parade!": ["2ff9d8a083d1"],
+"What should {name} do now: paddle hard like Lumi wants, or put the paddle down and look around?": ["531a91da14e9", 0.02, "{name}", 0.02, "e3c2a410a013"],
+"“We’ll stay close by,” whispers {name}.": ["3a0e6214a296", 0.02, "{name}."],
+"“What is it, Cake?” asks {name}.": ["f0cb3f573544", 0.02, "{name}."],
+"": []
+}

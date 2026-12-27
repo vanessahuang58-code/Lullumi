@@ -1,0 +1,12 @@
+{
+"(The sock was in there.) Nova hears all that you’re thinking inside.": ["abc344518191"],
+"As {name} heads home through the puddles, the crooked chimney whistles a cheerful goodbye tune.": ["342b6ae99b9b", 0.02, "{name}", 0.02, "c9b82bbb1928"],
+"Oh.”": ["370f4439daf3"],
+"She’s so tired.": ["1fb864341c63"],
+"What a sight!”": ["bc28606be5b6"],
+"What can it be?”": ["ab0555e05eb3"],
+"Woof! at the window.": ["88dda8dde8cd"],
+"“I was squished in that jar for so long,” it sniffles.": ["72b7beacb75f"],
+"“I'm so sorry,” says {name}, and opens every jar.": ["64bde16f3900", 0.02, "{name}", 0.15, "e7ce7c7eacc4"],
+"": []
+}

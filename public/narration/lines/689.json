@@ -1,0 +1,17 @@
+{
+"But then something else happens…": ["8740c1e13d32"],
+"But what can you do with a pancake?": ["36bdf0a668a9"],
+"He points.": ["addb01a3a3f9"],
+"It swallowed a sock, and it swallowed a block.": ["13044d498e46"],
+"I’m FINE!": ["7a9a39abe864"],
+"Not it!”": ["b88191a41ce2"],
+"The trail leads into a maze of giant sleepy trees with snoring faces in their bark.": ["574d9a3cd7a5"],
+"They can’t find it anywhere.": ["a3c241518d65"],
+"To put something over the top.": ["c9cb14d91619"],
+"Wise Owl adjusts a pair of round spectacles and points a feathery wing at an empty silver nest high in the tallest tree.": ["544674547b1f"],
+"Your ideas are different, and they make people happy,” says {name}.": ["e1b18492a62e", 0.02, "{name}."],
+"{name} spots Grandma waving far below… then notices where the wind is taking them.": ["{name}", 0.02, "a26728c5da4d"],
+"“And that one looks just like you!”": ["9c96efd7de80"],
+"“I know.": ["cb3834dc8fa8"],
+"": []
+}

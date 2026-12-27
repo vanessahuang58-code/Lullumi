@@ -1,0 +1,19 @@
+{
+"And the clouds go.": ["5e802d1de3c2"],
+"Hero {name} practices a super-high jump, boing, right over the clubhouse roof.": ["62b778585fbc", 0.02, "{name}", 0.05, "d23fcc87300b"],
+"It’s ticklish, but nobody can move!": ["bfbe94eb855f"],
+"Look!": ["e1e338cf7902"],
+"One small giggle.": ["37f4ece932bb"],
+"So a pat.": ["d80f9ba58a05"],
+"Squeezes through the tiniest gaps and always lands on her feet.": ["36fd350bf4ec"],
+"That cloud, up above, that’s your own grumpy.": ["a3683c226984"],
+"That says “excited”.": ["4dc5a143259a"],
+"The special day each year you were born on.": ["47a405afe187"],
+"To walk in step, like a band.": ["79f5d3c96eaa"],
+"What else could she do?": ["fafc6416e546"],
+"Whoosh, right through!": ["d305ef75596f"],
+"pie": ["81a20b506caa"],
+"“Pirates, ahoy!": ["2f544e72ec8f"],
+"“You can keep singing it,” says {name}, “but may we borrow it?”": ["d3d3dfb9f46e", 0.02, "{name}", 0.28, "5a3b24dafc43"],
+"": []
+}

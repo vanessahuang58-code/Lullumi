@@ -1,0 +1,17 @@
+{
+"A grandma is sweeping her doorstep with a long broom.": ["d38a780c5ab3"],
+"Aye, aye, Captain {name}!": ["fe2fa9b1fdac", 0.02, "{name}."],
+"It’s Pancake Mountain!": ["88610d8dea7b"],
+"Leap like a dancer, and spin in a swirl!": ["10f45d2cf684"],
+"No one’s alone.": ["82d6c28eff1d"],
+"Over it goes!": ["44f3aeea6599"],
+"Quick, one, two, three!": ["a727af6cb0d9"],
+"The canyon is shaking.": ["7b8ab0e4e84b"],
+"They stretch, and they yawn, and work, and then work.": ["db3a4f5cbdba"],
+"Well, there’s something here to know.": ["b423d788728b"],
+"When the street is sparkling, {name} spots her there and picks her up gently.": ["49b13a1abdad", 0.15, "{name}", 0.02, "fbe9706b2e5d"],
+"When {name} reaches in to retrieve it, golden sparkles swirl all around.": ["47291e11b3cf", 0.02, "{name}", 0.02, "b462872a6d4c"],
+"{name} feels scared, but takes a deep breath and taps the giant's nose.": ["{name}", 0.02, "6c91e69a7171"],
+"“I don't like jars!”": ["c22605d1d69c"],
+"": []
+}

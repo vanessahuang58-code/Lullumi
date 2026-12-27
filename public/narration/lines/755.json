@@ -1,0 +1,13 @@
+{
+"A magic stick.": ["635bb0756ee3"],
+"And he’s having a day.": ["1010776260e9"],
+"And in the morning, there they are!": ["d5f2d1d429ff"],
+"Grandpa has coins, more than two hands can hold.": ["069670ee0c96"],
+"He’s wearing a crown.": ["f37f2e4b7940"],
+"If the moon’s still up, it’s keeping it nicely hid.": ["3a04a4b3dcef"],
+"There goes the best ball of the night.": ["55ebff79baf9"],
+"They reach for the star, and the planet goes wobble.": ["c59c2032358f"],
+"Well danced, {name}.": ["2139da1e815a", 0.15, "{name}."],
+"{name} sees it first.": ["{name}", 0.02, "0a56f5cac96d"],
+"": []
+}

@@ -1,0 +1,19 @@
+{
+"And everyone is sliding by.": ["4da84b2d9162"],
+"Bernadette the banana is perfectly yellow and terrified of brown spots, so she hides in the fridge.": ["f9e52282a0dd"],
+"Carry it softly.": ["936c411d38ed"],
+"It came from the oven all golden and round, the best-smelling bread in the whole of the town.": ["3a88549a1cb1"],
+"It's Mama Dinosaur, who has been searching the whole town for her baby!": ["132acb3d29b8"],
+"That says “moon”.": ["97f72c23fe77"],
+"The Lantern That Wouldn’t Let Go.": ["f7074cbb3008"],
+"The Moonmoths hum.": ["e7858f22df5f"],
+"The Mustache That Ran Away.": ["1bbdcf1ed024"],
+"Up it goes, in the breeze, in the blue.": ["b0bb8f5364c3"],
+"What should {name} try to spot next: the octopus’s eyes, or its curly arms?": ["ac956b16d741", 0.02, "{name}", 0.02, "2256be93c70b"],
+"You got it!": ["b6a09e150133"],
+"You’re required!": ["3df8707ce42b"],
+"{name} climbs into a little rowboat on the beach.": ["{name}", 0.02, "b84376cd06df"],
+"{name} tells a funny joke, and Frankie laughs so hard he hiccups a spark right into it!": ["{name}", 0.02, "8b646db485d7"],
+"{name}, Lumi and Dream did it all.": ["{name}", 0.15, "fc20f517fca5"],
+"": []
+}

@@ -1,0 +1,14 @@
+{
+"A swan tucks its head underneath its wing.": ["ad0e8de32b6a"],
+"Big round cave.": ["a9d8f9c4b9d2"],
+"Glass that shows your own reflection.": ["6865391779aa"],
+"I’d like just one rose.”": ["2a60ef5d8bfd"],
+"Now {name} is no bigger than a ladybug, standing in a secret kingdom that nobody has ever noticed before, full of mushroom houses with round windows, a soft moss road, and butterflies who flutter down to say hello.": ["54bb914d7490", 0.02, "{name}", 0.02, "93867cf534f7"],
+"That’s {name}, remembering.": ["bcbd45229da6", 0.02, "{name}", 0.15, "e19096471527"],
+"The golden dragon dances in the parade, with Lucky on its head.": ["2790b2b513c3"],
+"They catch it gently in their wings, and now all five notes are together again.": ["c8a08051e3a8"],
+"{name} takes a breath, stands on tiptoe and taps the giant's nose.": ["{name}", 0.02, "fce65e3b0e90"],
+"“Isn’t!”": ["5550dc1a7601"],
+"“I’m best.": ["cf53c0ec0988"],
+"": []
+}

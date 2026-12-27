@@ -1,0 +1,17 @@
+{
+"A low, long, shaky sound, like thunder or a hungry tummy.": ["80c7797ee413"],
+"A person, but we may not know who.": ["f2390821c85b"],
+"And Luna stands up, tall and strong.": ["999075a13da8"],
+"I can’t hold much longer.”": ["ed4a130b011b"],
+"Listen: it starts “sun”.": ["a758df0e5893"],
+"On Saturday?”": ["daa8ff945323"],
+"One call for hawks makes the whole village hop, one for coyotes, and one more for you.": ["27251c45a255"],
+"One night, {name} gazes out the window at the town's giant clock tower, its cream face painted with curly black numbers.": ["06ad4a4b2133", 0.15, "{name}", 0.02, "a3b9cfd6fd23"],
+"One star’s at the window.": ["ab8df3b92ad9"],
+"That says “pink”.": ["6cbb82b2b56f"],
+"“Ahoy, Kite Island!” shouts {name}.": ["15c5ac9c1ea0", 0.02, "{name}."],
+"“Go!”": ["ff31eb0c3f01"],
+"“I caaaan’t!” he calls, already far away.": ["e1172b25c12a"],
+"“Welcome, little ones.”": ["ccb66634a280"],
+"": []
+}

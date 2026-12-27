@@ -1,0 +1,15 @@
+{
+"Beep!": ["594939a02f94"],
+"But he needs us.": ["61d2d6710c46"],
+"But when everyone gathers in the town square, the giant golden dragon isn't there!": ["22bfb69a007a"],
+"It doesn’t last long.": ["475b58fd10ed"],
+"Look once, {name}.": ["c81b9c0bab4d", 0.15, "{name}."],
+"Six owls tilt their heads.": ["97e80490a275"],
+"That bag is heavy!": ["17d42b512000"],
+"That’s three, {name}!": ["a3ee56885555", 0.15, "{name}."],
+"Winnie’s spells go wrong!": ["ac27dfbdaa32"],
+"{name} dives under the sea inside a shimmering bubble and meets Coral, a mermaid who sings every day.": ["{name}", 0.02, "7c44c612346c"],
+"“It’s as plain as can be!": ["b61adef5ede1"],
+"“We fireflies talk by blinking!": ["982030e3f479"],
+"": []
+}

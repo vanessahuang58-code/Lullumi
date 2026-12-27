@@ -1,0 +1,19 @@
+{
+"A powerful gust of wind rushes down the street.": ["37776a3bb003"],
+"And now there’s no spinning, just breathing, just night, just one sleepy yawn and a star for a light.": ["c3fa67babbd4"],
+"And what do you need, {name}?": ["a3460c079c92", 0.15, "{name}."],
+"Last is the giggle, but Boo-Boo is far too frightened to laugh.": ["93fca96d6a67"],
+"Pancakes for neighbors!": ["2efb87673209"],
+"She grabs it, she runs, with no thank-you at all, and he’s left alone in the night.": ["713a75e334a6"],
+"She licks both her ears.": ["461708480152"],
+"That’s six sides to each room, wall to wall.": ["67c9116229aa"],
+"The sound of a laugh.": ["dc9efb3d9a61"],
+"There she is!": ["a5e6de606e81"],
+"{name} tries not to giggle.": ["{name}", 0.02, "43a078351add"],
+"“Follow me, {name}.”": ["df77a3e24f32", 0.15, "{name}."],
+"“I think your family is searching for you,” {name} says gently.": ["e23be2b00616", 0.02, "{name}", 0.02, "ff3b3a431abb"],
+"“Sid needs to sleep!”": ["dd423d25e055"],
+"“You can keep singing it,” says {name} kindly, “but may we borrow it, just for tonight?”": ["f5b63d358436", 0.02, "{name}", 0.02, "0b4a0e1a4876"],
+"“Yum!” it says, and munches that instead of the palace.": ["debe75df5f8e"],
+"": []
+}

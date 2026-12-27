@@ -1,0 +1,17 @@
+{
+"A brave ladybug knight and a nervous caterpillar come too.": ["385f89a6ddf8"],
+"A huge, grand home for a king or queen.": ["f11dad42e69f"],
+"Away!": ["df456ccb18ca"],
+"Catch the star that says my word.": ["bc48f105438a"],
+"For grown-ups: True facts: coral is made of tiny animals, about a quarter of sea creatures live on reefs, octopuses have three hearts and parrotfish make sand.": ["b75d354e534f"],
+"From one side to the other.": ["d3497164736f"],
+"Half past, now.": ["3860f4172bd5"],
+"It’s staying in shade, or it’s going to dry up!”": ["19bffb8d7c42"],
+"She has little curly horns and rosy cheeks, and she's pulling a woven wicker basket.": ["f5588cd6a10b"],
+"That says “satellite”.": ["4efb1985eddf"],
+"Well called, {name}!": ["7469891cab79", 0.15, "{name}."],
+"{name} is as tiny as a ladybug!": ["{name}", 0.02, "9f17c624208a"],
+"“Did you see that?” says {name}.": ["d6b8e71859d3", 0.02, "{name}."],
+"“Stay up there, Lumi!” calls {name}.": ["c1669a0361df", 0.02, "{name}."],
+"": []
+}

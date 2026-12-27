@@ -1,0 +1,13 @@
+{
+"Blow, and it’s bigger than all of you is, one great big bubble of gum!": ["bfeb387b910d"],
+"Her songs make the coral gardens grow.": ["c9edd2fbb976"],
+"It’s mine.": ["c431e3194e17"],
+"Nova has both of her ears covered.": ["c7061b01a6e3"],
+"One by one, {name} unscrews every jar.": ["0f4443be1892", 0.15, "{name}", 0.02, "6663a3dfc699"],
+"Swish goes a tail, and the tower goes, too.": ["736b6a4ff1b2"],
+"That says “brown”.": ["3761294d02b5"],
+"The baker opens wide.": ["63bb29d5ce7e"],
+"{name} bites a lip, trying desperately not to giggle.": ["{name}", 0.02, "da751f694839"],
+"{name}’s favorite shiny red button falls into a big flowerpot.": ["{name}’s", 0.02, "3cf07c9e2275"],
+"": []
+}

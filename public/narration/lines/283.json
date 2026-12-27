@@ -1,0 +1,13 @@
+{
+"A bug with long, see-through wings.": ["022e914dff1f"],
+"A giant is scary.": ["37079508658f"],
+"In the sand, what is that?": ["37afbc40403a"],
+"It was new.": ["6d0b31a6e535"],
+"One slice for you, and you, and you, the whole wide town, the pilot, too.": ["17de2f90d58c"],
+"Open the box.": ["e2f36d473915"],
+"That’s how you feel.": ["1258bf815b2d"],
+"The very last star is in a cave in the hills.": ["cb66794e267e"],
+"What should {name} do for sad Bolt: pat its teapot hat, or polish its dim lights?": ["43513e60ad79", 0.02, "{name}", 0.02, "13495b39d61c"],
+"What should {name} do on the starry river: trail a hand in the starlight, or count the starfish?": ["ebabbcadce34", 0.02, "{name}", 0.02, "4ca2d159c0de"],
+"": []
+}

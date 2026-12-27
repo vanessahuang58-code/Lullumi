@@ -1,0 +1,18 @@
+{
+"And there’s Gus on the back, hanging on, his cape flying out, and one boot nearly gone!": ["174b02eba6e2"],
+"In the direction of.": ["d6c2dc19103c"],
+"It beeps.": ["f254591c52dc"],
+"It’s round and it’s shiny.": ["60c6309acfd8"],
+"Now, the dragon turns round…": ["6ac05d718796"],
+"Potatoes!": ["95195371c1d4"],
+"See it rise!": ["3776f6886c40"],
+"She closes her eyes.": ["636c3cf67f34"],
+"Straight in the air goes the dragon.": ["7524843290fb"],
+"Velcro!": ["1c2572832ff2"],
+"Water flying up when something drops in.": ["37217b9cbb18"],
+"What a morning, {name}.": ["9dcecfdae716", 0.15, "{name}."],
+"{name} gives a hug.": ["{name}", 0.02, "24be92c7dc4a"],
+"{name} munches a tunnel all the way to Dream.": ["{name}", 0.02, "2b8aaa6ef468"],
+"“Beep, can I have a hug?”": ["86f768fc84e7"],
+"": []
+}

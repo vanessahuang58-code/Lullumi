@@ -1,0 +1,17 @@
+{
+"Back in bed, one little star stays on the windowsill.": ["99a3d4ff1831"],
+"Building the wildest things two friends can think.": ["f56afb517b27"],
+"By the fifth star, the hiccups float away like little bubbles.": ["cebd7a8e51ba"],
+"Energy, fun and fast thinking when plans go wrong.": ["f5d5862b857a"],
+"Every diya and every lantern flickers and dies at once.": ["e4080428556f"],
+"Hush, hum, Captain Cozy.": ["45df1370e3d7"],
+"Is it cheese?": ["d7d43c1db8e7"],
+"It’s a win!": ["89353c380aa0"],
+"It’s water, gone up in the air, from the sun.": ["b947edd0a1cf"],
+"On the ground.": ["61dc5c4af77f"],
+"Part of \"hocus pocus\", words a magician says.": ["c6518ece31aa"],
+"Something’s inside it.": ["aeb437f7f21a"],
+"{name} yawns with them.": ["{name}", 0.02, "edbf2bcdd4ed"],
+"“Wheeee!” yells {name}.": ["c5ab68aa0685", 0.02, "{name}."],
+"": []
+}

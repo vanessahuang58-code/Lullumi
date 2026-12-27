@@ -1,0 +1,17 @@
+{
+"A brush you paint with.": ["2f8b65d1c70e"],
+"And her ears are all pink, and they’re hot.": ["8cc57956f7e8"],
+"And he’s nearly undone…": ["d6e24b9d97ce"],
+"Are we there yet, then?": ["497fec2488eb"],
+"At first, it seems like the coolest thing ever.": ["aa2691111dbd"],
+"Good for you, {name}.": ["6e8743b189bd", 0.15, "{name}."],
+"Tap, tap, goes the ceiling.": ["7123a1aaafbd"],
+"The ducks put on sunglasses, two ducks by two.": ["aad3be4e1c68"],
+"The giant opens one drowsy eye and smiles a slow, kind smile.": ["ee0a9478df86"],
+"The judges award Pablo a shiny medal for Most Fabulous Bird, and even the flamingos cheer.": ["19f6cc8ffe9f"],
+"What Merlin is like.": ["e3d70b737d74"],
+"What should {name} add to the memory box: a picture of Pip and Lumi, or a pressed flower from the meadow?": ["a5ac03014215", 0.02, "{name}", 0.02, "7a2548e3bd71"],
+"Which way should {name} follow Drizzle: down the river, or into the ground to a tree root?": ["23ce8852933a", 0.02, "{name}", 0.02, "d181968ac8d5"],
+"“Don’t worry, Twink,” says {name}.": ["1337be7bfa82", 0.02, "{name}."],
+"": []
+}

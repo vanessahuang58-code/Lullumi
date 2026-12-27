@@ -1,0 +1,14 @@
+{
+"A soft little moth that glows like the moon.": ["5b9ee7f4edd8"],
+"Climb it and see!": ["39910fe4d384"],
+"It’s blowing in at every ear and blowing hats right out.": ["f5d6ba7ea7eb"],
+"It’s under those blankets!": ["a1790c20f913"],
+"PSHHH! says a whale, and up it comes, a fountain, white with foam.": ["f9c25ddf88ea"],
+"She gives it all back, every one, takes the right tooth, and the mix-up is done.": ["6931ec1ef36a"],
+"That’s one more!": ["b6600b1d0fa1"],
+"The burrs pop off, and Lumi looks very fluffy.": ["2d7722526b75"],
+"{name} nibbles a tiny twinkly cake.": ["{name}", 0.02, "3c4e14b827aa"],
+"“Hello, Bertie,” says {name}.": ["6d659aec208a", 0.02, "{name}."],
+"“My lantern broke,” he sighs.": ["a7035b1e8e1a"],
+"": []
+}

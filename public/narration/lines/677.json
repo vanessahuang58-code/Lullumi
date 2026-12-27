@@ -1,0 +1,14 @@
+{
+"A small piece.": ["85c94a0e09ec"],
+"And Winnie’s spells go upside down.": ["04dee677c6de"],
+"And down the others swirl, the red, the gold, the green, the striped, with every tail a-twirl.": ["cdb1b22e0928"],
+"Look over the wall.": ["c7e044ddb413"],
+"Orange wings come down to sit just where a mustache used to fit.": ["a765abce0109"],
+"Save my place.": ["64c658cd1f03"],
+"Swirling blue clouds roll across the sky like waves on a slow sea.": ["efb8661496a4"],
+"{name} saves the cat a crumb.": ["{name}", 0.02, "12ed980fd147"],
+"“Not mine,” says {name}.": ["031725c67ec8", 0.02, "{name}."],
+"“These will help.": ["4bfcd5c6af30"],
+"“We’ll all of us help.": ["4fe9440e029f"],
+"": []
+}

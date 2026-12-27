@@ -1,0 +1,19 @@
+{
+"A slow, slimy animal with a shell on its back.": ["54eef2ef21df"],
+"A tug.": ["a075cd0cdb84"],
+"But first, they sat.": ["8131c3fa39e6"],
+"Grandpa has earmuffs, all fuzzy and old.": ["f7fc4a576bf7"],
+"It whirls the snow about.": ["f989e7ffdff6"],
+"It’s a sensible pool.": ["9fa84f9aa9cd"],
+"It’s bigger now.": ["fab68ab49c6e"],
+"Munch, munch!": ["169d741471f7"],
+"No, it isn’t.": ["4090e4d4e2e9"],
+"Out come music notes!": ["94819f949688"],
+"Row, row, {name}.": ["880fa030fd6e", 0.15, "{name}."],
+"To let others have some too.": ["9a757353ce67"],
+"Waking a sleeping giant feels terrifying!": ["7eae0d122881"],
+"What does {name} say: the fridge or the cookie jar?": ["7f4c61192a6d", 0.02, "{name}", 0.02, "eb3445c9a59c"],
+"{name} grows big again and waves down at the tiny kingdom in the flowerpot.": ["{name}", 0.04, "98908bd4e3d6"],
+"“That cloud’s a bunny,” someone said.": ["713c05e438ed"],
+"": []
+}

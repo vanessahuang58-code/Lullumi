@@ -1,0 +1,16 @@
+{
+"And off!": ["f051aa1c7a80"],
+"Berries are gray, bananas are blue.": ["917aee498263"],
+"Come in.": ["3fd683b53956"],
+"Easy, Just right, Tricky?": ["005c33416afe"],
+"For grown-ups: Sometimes someone isn’t being difficult; they just need a little kindness to feel comfortable.": ["7e3c14de6890"],
+"Her cat’s a teapot once again, with polka dots and loops.": ["614484fb5994"],
+"It flutters in the breeze.": ["0c1a6344a259"],
+"It's Mama Dinosaur, who has been searching everywhere!": ["1d9a0f35ef5c"],
+"Look, {name}!": ["e6764d3357d6", 0.15, "{name}."],
+"No, sir!”": ["b9c549de5eda"],
+"The octopus plays eight little drums at once.": ["27ab3488f6d6"],
+"Then small?": ["20fa4e2a2708"],
+"{name} stirred in walnuts, bumpy and brown.": ["{name}", 0.02, "f79474a01b3e"],
+"": []
+}

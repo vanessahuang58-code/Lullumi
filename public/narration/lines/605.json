@@ -1,0 +1,17 @@
+{
+"And another big blow.": ["9a449c0b1bb2"],
+"Goodbye, up.": ["3bbf57144e1d"],
+"Hmmm, hmmm.": ["e63637afc5d3"],
+"It’s a super, big sneeze.”": ["bb6817fbad70"],
+"Now it’s heading for the duck pond!": ["6bc3bc08743f"],
+"One, two, three, four…": ["71396be5b916"],
+"The sound a clock makes.": ["6d43096456a0"],
+"What Cheddar is like.": ["0fb1b322642e"],
+"What should {name} ride down the popcorn hill: a tray, or a big saucepan lid?": ["098736b3e98c", 0.02, "{name}", 0.02, "f193ebe639d9"],
+"Whoosh! comes the wind down the village.": ["9874fe4022ca"],
+"You two!": ["91ac474772e8"],
+"You’re a caterpillar!": ["863a7dded2d7"],
+"{name} asks a crab.": ["{name}", 0.02, "25988a2434db"],
+"“Mine is a sesame!”": ["f339577ab413"],
+"": []
+}

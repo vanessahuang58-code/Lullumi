@@ -1,0 +1,9 @@
+{
+"He’s shy.": ["c013aae8a175"],
+"How should {name} chase Gobbles down the street: on a scooter, or running super fast?": ["23db0be3e2d7", 0.02, "{name}", 0.02, "fe1ee342296d"],
+"Lines.": ["32bb32c19d4c"],
+"WHOOSH!": ["29584f45d92c"],
+"You know the next part, for you saw it.": ["88e84ed2a3b1"],
+"{name} gets into a little rowboat.": ["{name}", 0.05, "bea06f28f994"],
+"": []
+}

@@ -1,0 +1,10 @@
+{
+"Curled like a cat in a cave made of stone, here’s a green dragon, asleep, all alone.": ["803087a79648"],
+"He belly-slides across the ice, dives into the lagoon, and swims, twirls and leaps like a dancer!": ["89014a0aef1e"],
+"The moon’s like a boat that has pushed from the shore.": ["08d38f8623d5"],
+"{name} crosses the wobbly rope bridge, holding on tight.": ["{name}", 0.02, "ca17c4e7b59f"],
+"“Here we go again,” says {name}.": ["fef489784c92", 0.02, "{name}."],
+"“Strawberry!": ["f22a9aa7a3f6"],
+"“Thank you, dear echo!” calls Lumi.": ["231c6a8f38b1"],
+"": []
+}

@@ -1,0 +1,17 @@
+{
+"A meal outside, often on a blanket.": ["7c8973c764f2"],
+"Across the bridge, little floating islands drift between the clouds, each with tiny houses and glowing windows.": ["bd1662cec916"],
+"And the shell doesn’t speak.": ["8512f464ada3"],
+"Goodnight, sea.": ["e1c2c38d3723"],
+"He pumps them out slowly.": ["f7057d6d0158"],
+"Hero {name} practices a super-speedy zoom, so fast that Lumi’s whiskers flap.": ["733ddc0203ec", 0.02, "{name}", 0.05, "9469bb76c2ac"],
+"It isn’t escaping.": ["72b91c2cdf95"],
+"It’s a robot, and Bolt is the name.": ["7a6d974fef6a"],
+"It’s dark, but it is dry.": ["707b7772292b"],
+"Sir Dot, a brave ladybug knight with a thimble helmet, and Wiggles, a very nervous caterpillar, step forward.": ["fa1d015c7fa7"],
+"That says “otter”.": ["acb4e148fa5b"],
+"The driver blinks twice.": ["9c8d43d4f465"],
+"The train whistled as it rolled away.": ["a3cdcddab2aa"],
+"{name} waggles in a figure eight.": ["{name}", 0.02, "0895038ba30b"],
+"": []
+}

@@ -1,0 +1,14 @@
+{
+"A raised place where people perform.": ["0c30269e98e7"],
+"And Lumi blows.": ["c59c43a636a8"],
+"Beep clips a leash onto the trash bag and proudly walks it down the street, like a puppy.": ["d61b392d402e"],
+"Grand!": ["4075d2ec26c2"],
+"The baby dinosaur hugs Mama's leg.": ["627fe33de02b"],
+"The drums are ready and the crowd is waiting, but the dragon is gone.": ["72cede055c99"],
+"They find Octopus in a cave.": ["32f650c3cc9c"],
+"Word Catch.": ["6bc59519fefe"],
+"beaver": ["2193423bc38f"],
+"{name} carries a jar of fireflies that blink hello, hello, hello.": ["{name}", 0.02, "7fb6d6abe0a1"],
+"“We saw it all,” says {name}.": ["5571596e3bc3", 0.02, "{name}."],
+"": []
+}

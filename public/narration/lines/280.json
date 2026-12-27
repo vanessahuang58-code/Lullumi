@@ -1,0 +1,18 @@
+{
+"An animal like a big, fast rabbit.": ["bd968c7dc7ac"],
+"Even the goldfish, who hadn’t said much, blew a gray bubble.": ["ac0048a5def8"],
+"Every night a sky whale hums the seaside town to sleep, but tonight her lullaby keeps going HIC!": ["951d40161c03"],
+"I spin and I spin and I spin through the air.": ["b1474e9c3df3"],
+"It’s a party for {name}!": ["825276ffc5d9", 0.02, "{name}."],
+"I’m a mouse, and I’m SURE the moon is a giant cheese.": ["d1e10680fa77"],
+"Low is the lamp.": ["4b506df6fbfb"],
+"Quiet, and quiet, and not anything.": ["a9016638886d"],
+"Ten sleepy toes on the kitchen floor cold, two slices ready, a toaster that’s old.": ["44345cbaa648"],
+"The dinosaur hops on the school bus!": ["3a016c0b9af4"],
+"Then she’s flown, one leap, one star, without a climb.": ["eba51852f6b6"],
+"What whistle should {name} make up for a dolphin name: a long one, or a twirly one?": ["9eec75b41100", 0.02, "{name}", 0.02, "ff315dfedbb9"],
+"Wobble, wobble!": ["a4e71ebadef7"],
+"constellation": ["fdc020b9cee0"],
+"“My toes were cold, but you asked so kindly!”": ["c58089f28fcd"],
+"": []
+}

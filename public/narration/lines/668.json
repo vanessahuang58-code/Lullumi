@@ -1,0 +1,12 @@
+{
+"I don’t know the way back home.”": ["48855edfffb9"],
+"Not wet.": ["5a38d6009d0e"],
+"Now for fun, look at it wiggle!": ["406f1e2ef750"],
+"Together they put the crystal back.": ["0f09ab36ab62"],
+"Where can it be?”": ["9037e77d5501"],
+"You find an almost-blank treasure map in a bottle.": ["3996dd2ce1b6"],
+"hedgehog": ["472de362f664"],
+"{name} feels a little scared, then takes a deep breath and taps the giant's nose.": ["{name}", 0.02, "acf3a0e77ff3"],
+"“Are you okay down there?” whispers {name}.": ["f57f746bd2b1", 0.02, "{name}."],
+"": []
+}

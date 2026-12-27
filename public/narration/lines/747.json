@@ -1,0 +1,15 @@
+{
+"Boo-Boo giggles, and the lantern bursts into a warm orange glow!": ["cdb5ed515bc8"],
+"Bramble’s toes feel toasty now.": ["574fbe0f30a0"],
+"Full of curls, like springs.": ["313d5e3540f8"],
+"It’s glowing.": ["42fa65f1fa0d"],
+"Merry Christmas, {name}.": ["168eaa224156", 0.15, "{name}."],
+"Over the teapot, there’s one small rainbow!": ["52fd7c080d63"],
+"The walls are round.": ["d0bfddf7736b"],
+"There!”": ["dd54e4e40946"],
+"{name} opens a big cardboard box.": ["{name}", 0.06, "63f4bb63034a"],
+"{name} sits in the very last car and waves at everything they pass.": ["{name}", 0.02, "b40d574893e5"],
+"“There’s a track through Whispering Woods, and it winds round the back.": ["37d2c4e7fad0"],
+"“We’ll help,” says {name}.": ["1e44b7119719", 0.02, "{name}."],
+"": []
+}

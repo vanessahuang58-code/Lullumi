@@ -1,0 +1,15 @@
+{
+"A quick, surprised breath.": ["53daacbd3557"],
+"Floating islands drift past.": ["11f8e0865f2e"],
+"Off it hops and off it goes, out from under Grandpa’s nose.": ["081dff5df3ba"],
+"Stretch.": ["bb824f01f145"],
+"The crabs scratch their heads.": ["c8849ca54ffd"],
+"There it is!”": ["82ef61ab7acc"],
+"Whoa.": ["1f8beb4de0f9"],
+"{name} catches a slice.": ["{name}", 0.02, "431ce9abda14"],
+"{name} waits.": ["{name}", 0.02, "5abf30ba7184"],
+"“Do you know?”": ["7ca831b080fa"],
+"“Open wide, cone!” shouts Hero {name}.": ["988153eb9999", 0.02, "{name}."],
+"“That one looks like a bunny!”": ["3c9cd8187691"],
+"": []
+}

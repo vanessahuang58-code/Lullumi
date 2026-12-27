@@ -1,0 +1,22 @@
+{
+"A rock.": ["10a1a929107d"],
+"A whirr, and a glow, and a pop!": ["461a607c7761"],
+"At night, they sail across a puddle on a leaf boat.": ["d08bda043eb0"],
+"Goodnight, toast.": ["322add97fa98"],
+"It didn’t work.": ["d0d89844d68d"],
+"Just then, a round, smiling cloud fairy drifts down from above.": ["d61d0e77f135"],
+"Not a big wild one.": ["f388d17bd234"],
+"Pumpkins grin on every stair.": ["cf0d2033eeae"],
+"Snatch!": ["72962bd998ca"],
+"Take care, now, and don’t let it fall.": ["e48c4f80ee01"],
+"The footprints go right up a tree, the biggest in the wood.": ["4f2458da74e6"],
+"They’re crossing.": ["fc03a104d554"],
+"What Stretch is like.": ["c482ba16f227"],
+"night": ["0e81c11d9f06"],
+"sun": ["5bc8229ac503"],
+"{name}’s favorite button falls into a flowerpot.": ["{name}’s", 0.02, "cd4090366492"],
+"“Hmm,” says {name}.": ["08ccbcd98137", 0.02, "{name}."],
+"“Now it won't be so loud.”": ["efcc8f81dd01"],
+"“Stop that cake!” cries the big-mustached guard.": ["a081c5b7f599"],
+"": []
+}

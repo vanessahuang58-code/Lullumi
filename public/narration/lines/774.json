@@ -1,0 +1,17 @@
+{
+"Creak!": ["91d48680213f"],
+"Everyone in town whispers that it’s haunted, so nobody ever dares to knock.": ["d078037e7a50"],
+"How should {name} peek behind the washing machine: tiptoe in quietly, or knock and say hello?": ["02f25df5fc3f", 0.02, "{name}", 0.04, "ad748d9b52b6"],
+"Lumi, and then Dream, a very small lick, round it goes, round it goes.": ["d072e93ca801"],
+"Nobody ever plays with me.”": ["973c4169eed5"],
+"Oh, it will not.": ["a322a7b758ff"],
+"One night, {name} gazes out the window at the town's giant clock tower and the swirly blue sky.": ["6ea47a6b647f", 0.15, "{name}", 0.02, "c1d2922aaa6c"],
+"That night, Coral sings her song, and the coral gardens glow pink, gold and blue, brighter than ever.": ["5e6bc2c6631f"],
+"That’s what it said.": ["ccec0c09a6f9"],
+"The fox is Lumi.": ["ba8f92ca58cf"],
+"This is the mud, and it’s up to the knee.": ["a2367ba2fb35"],
+"What does this word mean?": ["dc011f463a03"],
+"When {name} explains that it's actually a star, everyone laughs so hard that the swing wobbles.": ["{name}", 0.02, "518076d810b4"],
+"{name} has a very unusual hobby: collecting clouds in glass jars!": ["{name}", 0.02, "ffbc92774649"],
+"": []
+}

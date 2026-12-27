@@ -1,0 +1,17 @@
+{
+"A very small town.": ["0b2088886d7e"],
+"Beep flips one pancake, then another, and another, until the pancake tower is taller than the house and swaying in the breeze.": ["abd38058c80e"],
+"Boom! goes the drum, and the dragon swoops by, gold in the lantern light’s glow!": ["dfb92242a128"],
+"He grins.": ["4319a2771138"],
+"Listen, though.": ["c4f49e0b32d0"],
+"Marigolds over the doorway, paper lamps starting to sway, petals and swirls in bright powder: Diwali is nearly today.": ["f46c4e1b6633"],
+"Munch, munch, munch!": ["9ce17f0ece27"],
+"Rain pours, thunder booms, and people run for umbrellas.": ["6122f9599bc1"],
+"The boats bob about.": ["168eb595b943"],
+"The sky is bright.": ["fe5eceecc868"],
+"They’re building.": ["2436b5b4258e"],
+"{name} flips the turbo switch.": ["{name}", 0.02, "bbbee99086d4"],
+"{name} looks once.": ["{name}", 0.02, "5c237aece2d1"],
+"{name} tiptoes past so softly that not one tree wakes up.": ["{name}", 0.02, "b6b28b2c0343"],
+"": []
+}

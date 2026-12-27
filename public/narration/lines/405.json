@@ -1,0 +1,11 @@
+{
+"A small sharp point, like on a hedgehog.": ["ec3ae0843a14"],
+"All the jars yawn, side by side.": ["f060b0b9fc0b"],
+"Bright patterns made on the floor for a festival.": ["8793424a0239"],
+"You can smell the pickles for miles, {name}.": ["874511c6d397", 0.15, "{name}."],
+"You had it all along.”": ["729ecc641541"],
+"“Let's follow the sparkles!”": ["3fc6226359ab"],
+"“Pardon,” beeps Gobbles to {name}.": ["ba25196c18e6", 0.02, "{name}."],
+"“She traveled far.": ["c3d0230506df"],
+"": []
+}

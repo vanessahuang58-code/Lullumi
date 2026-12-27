@@ -1,0 +1,12 @@
+{
+"Come, I’ll show you around!": ["db04df6aebd8"],
+"It’s huge in here!": ["987dfd1f4518"],
+"Now, whose feet leave that clue?": ["2d018158cca0"],
+"Shhh… happy birthday, {name}… shhh.": ["86dea4c49496", 0.15, "{name}.", 0.02, "d0be1012b3ee"],
+"The clouds fly free.": ["f4d1f299ebad"],
+"{name} gives Old Owl a quiet wave.": ["{name}", 0.02, "6816bcd9ae8f"],
+"“Bored,” says a voice, lying flat on the rug.": ["5a58165ba1aa"],
+"“Do not overfill.”": ["7e2f1055acd0"],
+"“Don't worry, {name},” she says kindly.": ["7f7e4325fa10", 0.15, "{name}", 0.15, "52adfbdac2ae"],
+"": []
+}

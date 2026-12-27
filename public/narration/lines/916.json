@@ -1,0 +1,12 @@
+{
+"Come over here, and let’s make us a plan.”": ["d4d80ad4433d"],
+"One is a hedgehog’s bed, the other a frog’s boat, and only a kind swap will get them back.": ["6fad9afcf8a1"],
+"The Sea Witch who lives there isn't scary at all.": ["bad410e5a99d"],
+"Tickle attack!": ["4bf85555d79e"],
+"What Mochi is like.": ["7dd9a64d75c6"],
+"{name} sings a silly song about puddles, and the storm cloud almost smiles.": ["{name}", 0.02, "b6e204caf6c9"],
+"“If I hurt my leg, a brand-new one grows back.": ["d0d634ba2cd3"],
+"“Let’s use big palm leaves!” says {name}, and everyone gathers armfuls.": ["d89ef769a92a", 0.02, "{name}", 0.15, "21de5c2db5bc"],
+"“We brought your kite home!” shouts {name}.": ["181cd87a15c1", 0.02, "{name}."],
+"": []
+}

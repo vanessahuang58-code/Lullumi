@@ -1,0 +1,16 @@
+{
+"A flag!": ["d4b6f96deeea"],
+"But tonight her song goes, “Hmmm, hmmm, HIC!”": ["d5f6a70df4a1"],
+"I let them.": ["bbca509bb483"],
+"It's Mama Dinosaur, looking for her baby!": ["490d0fea6010"],
+"Owl bonks right into a branch.": ["c804d7f98fad"],
+"So here’s the silliest one.": ["81637975c8e5"],
+"Sun and then sky, cloud and then rain again.": ["9679b9c610ce"],
+"The Sea Witch isn't scary at all.": ["7e3a932700a1"],
+"There’s a bear up there, and he winks, as the night wind blows.": ["e7e176d54c1a"],
+"Tomato, lettuce, ham and jam, a pancake sitting on the ham, an egg, more cheese, a bit of beet.": ["3bd00c5cc783"],
+"Up go the chickens (they’re rubber), and capes practice their jokes on some oranges and grapes.": ["a2368bcf318c"],
+"{name} wiggles like a dolphin, swimming slowly under the blanket.": ["{name}", 0.02, "cee6546d4dc4"],
+"“They’re in the wrong places!” says {name}.": ["d646186dfb43", 0.02, "{name}."],
+"": []
+}

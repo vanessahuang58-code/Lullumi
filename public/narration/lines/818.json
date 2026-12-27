@@ -1,0 +1,17 @@
+{
+"A cake like a castle is ready to eat, and here comes the birthday girl, big happy feet.": ["3e41ea6dbb06"],
+"A small, quick bang, like a bubble bursting.": ["fc858ecd0ec6"],
+"A squishy sea animal with long tentacles.": ["699c59218077"],
+"How should {name} hum along with the Moon’s lullaby: a soft “la la la”, or a sleepy “mmm mmm”?": ["d9746bab8781", 0.02, "{name}", 0.02, "84be8d49f796"],
+"It grows.": ["5fff13e43764"],
+"Next, it chews the backpack strap and nibbles Dad's newspaper.": ["c76dd6408e31"],
+"Then the room goes dim.": ["daf486d63020"],
+"They’re dragon eggs, all warm and clean!”": ["17d28b1bddc6"],
+"To make clothes from yarn with needles.": ["23916a45a0bd"],
+"Up you go.”": ["0d4e11d3e536"],
+"What keeps us on the ground, so we don’t float away.": ["22e40609125e"],
+"{name} flaps both arms, flap, flap, and a pigeon flaps along beside {name}.": ["{name}", 0.02, "f70fedc11e1e", 0.02, "{name}."],
+"{name} leans in for a quiet hug.": ["{name}", 0.02, "be4d1efe0c35"],
+"“They say it’s eight!”": ["e0b1e2c21a8f"],
+"": []
+}

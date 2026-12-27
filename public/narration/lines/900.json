@@ -1,0 +1,14 @@
+{
+"And it’s fixed!": ["5c5c989bea04"],
+"But they don’t talk at all.": ["8e7c1f3b4635"],
+"Hooray for {name}!": ["c80f8af55c9e", 0.02, "{name}."],
+"I’m not… quite…”": ["bc6608581355"],
+"So I kept the sea here.": ["fe6b65771de1"],
+"The kite is quick.": ["d5078572eb3d"],
+"The wind has scattered the Moonmoths’ lullaby across the forest, and nobody can sleep.": ["434aaab9697d"],
+"Wiggles is trembling from head to tail, but takes a deep breath, stretches out longer than ever before, and snatches the glowing dewdrop!": ["a2fe73fbde98"],
+"{name} had found just the thing.": ["{name}", 0.02, "a48a7968daf0"],
+"“A night-light!": ["59d0b77fdceb"],
+"“It’s for you,” says {name}, too.": ["fdb53763efc0", 0.02, "{name}", 0.15, "459d58444e03"],
+"": []
+}

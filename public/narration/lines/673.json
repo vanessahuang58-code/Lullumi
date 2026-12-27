@@ -1,0 +1,13 @@
+{
+"And another.": ["eb9b2ed73a40"],
+"Dream and all!": ["b6ed9f61deec"],
+"It says, “You were brave,” and it glows all the night.": ["376b18d83b31"],
+"Outside, the owls are wide awake, the frogs are fidgeting on their lily pads, and even the river is restless.": ["5036a88452fe"],
+"The sound of a hiccup.": ["ab83b89f6185"],
+"There’s land, and all above, a hundred kites, all flown.": ["49fcc29cc873"],
+"Three turtles are yawning on top of a log.": ["e10d77e00ccf"],
+"{name} and Coral swim through the seaweed forest.": ["{name}", 0.02, "efe50204ab4f"],
+"{name} holds her paw.": ["{name}", 0.02, "48374e5e648d"],
+"“We can’t stop!” shouts {name}.": ["5c4e2a4a6cdd", 0.02, "{name}."],
+"": []
+}

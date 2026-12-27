@@ -1,0 +1,18 @@
+{
+"A slipper, silver-bright!": ["a515438cbb2b"],
+"Cats don’t meow to each other.": ["93d7cca2efce"],
+"How should {name} help scared little Sparky feel calm: hum a quiet song, or blow soft bubbles?": ["efcce3fe6b80", 0.02, "{name}", 0.02, "a6a74643200d"],
+"Now, which one of you?”": ["90487a0e7271"],
+"That says “cherries”.": ["8e85b1711367"],
+"The drums are ready, but the dragon is gone.": ["305490b05371"],
+"The last soft note will not turn up, and morning’s coming soon.": ["1480ea37c5f6"],
+"There’s gold on the towers, and gold on the beds, and gold in the windows.": ["301e2220e232"],
+"Up goes the bubble, and up, up some more, leaving the pigeons below.": ["ec64651f7baf"],
+"confused": ["1a0da945a190"],
+"{name} hums along very softly, “Mmm mmm, mmm mmm.”": ["{name}", 0.02, "16bb748c7fb0"],
+"{name} teaches her a big banana breath and a sweet secret about spots.": ["{name}", 0.02, "090951dc4fb5"],
+"“Magic,” he says.": ["2c0288bc9496"],
+"“My toes were terribly cold, but you asked so politely!”": ["ea1da0c418bc"],
+"“We must find the Golden Dewdrop before sunrise!”": ["daea6464bad8"],
+"": []
+}

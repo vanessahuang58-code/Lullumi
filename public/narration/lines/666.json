@@ -1,0 +1,14 @@
+{
+"A sudden \"achoo!\" from your nose.": ["9b2bb8a09b77"],
+"From blob to blob, hop, and hop, and slip, and SPLAT!": ["9fef15c3efc4"],
+"It ate all my toast, and the cereal, too.": ["363f0a10c906"],
+"I’m sorry I fought.”": ["d2fe75858082"],
+"Ready, Lumi?": ["9548e0a530fa"],
+"The softest note in our lullaby is a yawn!”": ["25daa10ac072"],
+"The undo spell must be found before midnight!": ["9aa921d0347b"],
+"Well, a bit of it’s not.": ["821a5c97b3c9"],
+"Where should {name} sit on the train: up front by the whistle, or in the very last car?": ["2d39fb1a527b", 0.02, "{name}", 0.02, "3b1ebfaf976b"],
+"Your turn, {name}.": ["040bcd7d3d4e", 0.15, "{name}."],
+"“Hold your breath!” calls the lighthouse keeper from far below, waving his lantern in wide circles.": ["f6bcbb5a4622"],
+"": []
+}

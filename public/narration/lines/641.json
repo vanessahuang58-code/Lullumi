@@ -1,0 +1,17 @@
+{
+"A food baked from flour.": ["a9f54c873a73"],
+"But wait.": ["78a66e7a62c7"],
+"It eats the toast and cereal!": ["0c0d2c37f3d2"],
+"It won’t lie down.": ["9669dd493606"],
+"Like this: Will you be our friend?” asks {name}.": ["9379b01de8cd", 0.02, "{name}."],
+"Luna will hold it, both paws, tight and square.": ["4bb9e4495e80"],
+"Oh, trouble.": ["9b22c2d87c62"],
+"The listener and detective in mystery stories.": ["ba48e6054748"],
+"The oars go dip, the oars go creak, up to a great big whale-sized cheek.": ["385c58c759f4"],
+"{name} finds her and picks her up gently.": ["{name}", 0.02, "a0bbfaf22bbf"],
+"{name} loves to visit.": ["{name}", 0.02, "6e1542b70bb5"],
+"“Help is coming!”": ["1c08ef83d338"],
+"“Pip’s thinking: I’m tired.": ["72300b5bb68d"],
+"“Tingly.”": ["42df74917420"],
+"": []
+}

@@ -1,0 +1,19 @@
+{
+"A crooked house on Pumpkin Street.": ["a7d137493ce6"],
+"A round ball of air inside soap or water.": ["a81e517a69bc"],
+"Here is a dragon.": ["6c0514a9075d"],
+"Its crooked chimney whistles tunes.": ["2730883e75db"],
+"It’s cheers!": ["731ac431bad2"],
+"Nobody will drift.": ["743112c52388"],
+"That says “curious”.": ["1830ec16f9ff"],
+"That was {name}, being kind.": ["57348015703d", 0.02, "{name}", 0.15, "2aae4d38c15c"],
+"There’s Count Wiggly, who only drinks strawberry juice, and Mummy Mimi, who keeps getting tangled in her bandages.": ["3ad63d713fa2"],
+"Three seagulls sneak up behind her.": ["915e02d292a1"],
+"Up, up they sail through the bright blue sky, past clouds as big as castles, with the elephant cloud trumpeting happily alongside.": ["1d6b939be223"],
+"Very tiny.": ["9c144188157f"],
+"What of my knee, the one I bumped?": ["dc0088e54669"],
+"You did it!": ["87f073efd95f"],
+"{name} lies in the grass with the cloud fairy, watching the clouds float by.": ["{name}", 0.02, "58f6b2d4bc60"],
+"“I get it,” says Lumi.": ["568e21da7223"],
+"": []
+}

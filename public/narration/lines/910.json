@@ -1,0 +1,9 @@
+{
+"A baby owl has number three and hoots it, “Hoo, hoo, hoo!”": ["09f6523ed1a6"],
+"A giant snail is munching on the flower palace.": ["807106e6debc"],
+"How should {name} help with the traffic jam: wave a big stop sign, or blow a whistle?": ["a32acff2b3a4", 0.02, "{name}", 0.02, "46ddf2888e7c"],
+"Rumble.": ["237b701a50a6"],
+"Something you bang to make a beat.": ["792d4532cc56"],
+"{name} waves a stop sign.": ["{name}", 0.02, "3cd020f4ab99"],
+"": []
+}

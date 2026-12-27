@@ -1,0 +1,14 @@
+{
+"And all of the small ones curl up tight and sleep till the spring, as they should.": ["fda726c0770d"],
+"He snores in his blanket.": ["c3e7b7aa1ea0"],
+"It sends a sign: be heavy, arms.": ["55688669b381"],
+"Oh no!": ["46510055e878"],
+"Rain pours on the town.": ["38f69aaac5d1"],
+"Splat, splat!": ["6b509fe9e93c"],
+"They all glow, except one little lamp named Deepa.": ["9fc0ba1e6c45"],
+"coconut": ["7e85c1395048"],
+"{name} tucks a little oak leaf into the note, from the tree where it all happened.": ["{name}", 0.04, "adcf380b7e37"],
+"“I forgot to look,” he tells {name}.": ["694821f56740", 0.02, "{name}."],
+"“Oh,” says {name}.": ["feb14e36e265", 0.02, "{name}."],
+"": []
+}

@@ -1,0 +1,12 @@
+{
+"Happy Diwali!": ["b523b6c70a5e"],
+"It’s laughing makes it grow.": ["42bda60f4273"],
+"It’s your hill, with the sky all around.": ["2ad44bccf3da"],
+"Plan C!": ["820c26476604"],
+"So it can come out that way.": ["f49a1f2b7fa0"],
+"When the whole street is sparkling, {name} spots her there, all alone, and picks her up very gently.": ["a388514732a6", 0.15, "{name}", 0.02, "73b8516e76c8"],
+"Who carries the bag?": ["948ef37b2581"],
+"You’re right.": ["fb7c45225211"],
+"{name} watches tiny ants splash in the mint pool.": ["{name}", 0.02, "139393d4ca71"],
+"": []
+}

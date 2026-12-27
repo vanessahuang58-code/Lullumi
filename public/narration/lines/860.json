@@ -1,0 +1,12 @@
+{
+"A whoosh.": ["8a7406e53de4"],
+"And nothing fits you.": ["a01a4c690f92"],
+"How should {name} carry the notes they find: in a little glass jar, or in cupped hands?": ["1c53ea04a6cb", 0.02, "{name}", 0.02, "9abba0d4447e"],
+"It's a baby dragon, hugging the Moon Crystal!": ["31e842a51c75"],
+"It’s hanging on under its leafy green bridge.": ["d997171b49ed"],
+"It’s swell!": ["28d3d4253eae"],
+"I’m Beep!”": ["d11b9009e063"],
+"{name} and Teddy climb a staircase of pillows, one squishy step at a time.": ["{name}", 0.02, "f2fac93bf66b"],
+"{name} said that.": ["{name}", 0.02, "b0c5d66953b4"],
+"": []
+}

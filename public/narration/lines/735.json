@@ -1,0 +1,15 @@
+{
+"A joke, and a tickle.": ["0e4ee0aacbe7"],
+"And more ants.": ["93a4ae4ce72d"],
+"One morning, {name} stretches up on tiptoe for the rainbow jar and accidentally bumps the shelf.": ["2cebbf526bad", 0.15, "{name}", 0.02, "05fa3d24033a"],
+"Out of the window, it’s black.": ["106ed2077266"],
+"Shelly the sea turtle gives {name}, Lumi and Dream a ride to the coral reef, where clownfish hide in stingy anemones, octopuses change color and parrotfish… poop sand!": ["4639c321b693", 0.02, "{name}", 0.26, "a71567714e59"],
+"The recipe card said, “It isn’t that hard.": ["2f2dcd505ef9"],
+"They catch it gently, and all five notes are together again.": ["7803f835d587"],
+"Three little bunnies huddle together.": ["2c61b142c1d6"],
+"What Bramble is like.": ["7ea490eeb918"],
+"{name} offers.": ["{name}", 0.02, "a825cc08eee9"],
+"{name} sips a tiny cup of cocoa, with a pinky finger up, like a royal.": ["{name}", 0.02, "a9eb559252a8"],
+"“Please come to my house.”": ["d4b6aed65e8d"],
+"": []
+}

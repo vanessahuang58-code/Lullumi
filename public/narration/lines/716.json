@@ -1,0 +1,11 @@
+{
+"And it’s pop, and it’s pop!": ["7af94e803816"],
+"Buttons and yarn, and some glue, and some thread.": ["82aa338df3ba"],
+"How should {name} and the friends celebrate saving Pip: a parade dance, or a giant group hug?": ["c0862c6bc7b3", 0.02, "{name}", 0.02, "f4ef3eec5597"],
+"It’s crowded near Mama.": ["00205c661e2a"],
+"It’s spots, with curly parts.": ["52a3b4a60417"],
+"{name} gives him warm socks instead.": ["{name}", 0.02, "bc4b4a33ef20"],
+"“Let’s make a bright, soft, squishy pillow from moss off the hill.”": ["b7c010b79676"],
+"“You’ve found me.": ["dc370b197216"],
+"": []
+}

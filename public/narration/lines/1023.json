@@ -1,0 +1,9 @@
+{
+"An old, sleepy seal on a rock hums a song, all low notes and slow notes.": ["5f28f83c5e06"],
+"It likes you.": ["d3c9575385bd"],
+"The lighthouse keeper calls, “Hold tight!": ["53ad9f6ca97e"],
+"You’ll scare it half to death!": ["4f51d9a92698"],
+"{name} hums along very softly as the Moonmoths begin.": ["{name}", 0.02, "6f07d5655258"],
+"“Hello down there!” calls {name}.": ["fe8b9e48998a", 0.02, "{name}."],
+"": []
+}

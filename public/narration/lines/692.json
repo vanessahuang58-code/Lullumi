@@ -1,0 +1,13 @@
+{
+"ACHOO!": ["8c55449ccd4e"],
+"An old man, in the snow, has lost his mittens.": ["c83504ed330f"],
+"So he knows.": ["e088a98be45c"],
+"The front door creaks open, and in walks {name}, trick-or-treating with a big candy bag and dripping rain boots.": ["a3e9fa177f88", 0.02, "{name}", 0.3, "e1c406ade308"],
+"The middle of the night: twelve o’clock.": ["e3c335ea8065"],
+"What should {name} spread on the toast raining in the square: strawberry jam, or honey?": ["8329724954bd", 0.02, "{name}", 0.02, "c1e992ae2bf9"],
+"With each street it rolled down, it grew.": ["8d60eeac7caa"],
+"{name} counts clouds: one, two, three… then notices where the wind is taking them.": ["{name}", 0.02, "43e8b848c7c7"],
+"“Lumi…": ["898d5b1c499d"],
+"“Oh no, what a mess!”": ["fa47f5f7b469"],
+"": []
+}

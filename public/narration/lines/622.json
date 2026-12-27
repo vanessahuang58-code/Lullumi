@@ -1,0 +1,15 @@
+{
+"And now it’s in your cup, {name}.": ["32c9476e2c2a", 0.15, "{name}."],
+"Choo.": ["640a42b4306e"],
+"He takes {name}’s hand.": ["a75604bac661", 0.02, "{name}’s", 0.02, "dc82e5aa1b93"],
+"Her worrying makes her prepared, and friends’ kind words help her uncurl, one brave step at a time.": ["b71e7820eb0c"],
+"Open wide.": ["80c9f9c0a374"],
+"That isn’t so!": ["01fb62ce2ec5"],
+"The Banana Who Was Scared of Spots.": ["f53a734b77b8"],
+"The Grumpy Morning Hair.": ["78e7d6ef751f"],
+"The river is shining with ribbons of light.": ["2e3a923fc6c5"],
+"They’re a great place to start!": ["1719ad1463c2"],
+"{name} holds very, very still.": ["{name}", 0.02, "d5ad1f9049e3"],
+"“Hello,” it mumbles.": ["87c53c105509"],
+"": []
+}

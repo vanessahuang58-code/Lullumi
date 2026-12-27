@@ -1,0 +1,18 @@
+{
+"A puff and a wobble, one step, and then two, and down comes the hedgehog.": ["1a8bfaff78d0"],
+"Another word for mom.": ["3134b0beb2bf"],
+"Don’t!": ["5b23b59ae5de"],
+"He’ll do it again, when he’s grown a few bits.": ["6b25d66c5e64"],
+"I tickled, I popped, and I joked, and I squished.": ["b6f315db6ba4"],
+"Now Mabel hums, so soft, so deep, and one by one they fall asleep.": ["32cffea920b8"],
+"Off to the zoo.": ["affbe231b23c"],
+"Should {name} try the waggle dance too, or count how many times the bee wiggles?": ["1a247b386011", 0.02, "{name}", 0.02, "b717b6949302"],
+"The dark comes in, a soft, slow swoop.": ["270aaa7a26be"],
+"To tell how or why.": ["3b86c9d56d67"],
+"{name} draws Lumi and Pip holding paws in the treehouse.": ["{name}", 0.02, "eb13b4dff8d4"],
+"{name} gives Bolt’s teapot hat a gentle pat.": ["{name}", 0.02, "1d6d2d8aec91"],
+"{name} holds Boo-Boo’s hand.": ["{name}", 0.02, "261c92a4af4a"],
+"“Happy birthday, Ellie!” sings {name}.": ["884a7729bad6", 0.02, "{name}."],
+"“Oh.": ["dfe0b1626d01"],
+"": []
+}

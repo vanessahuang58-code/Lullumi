@@ -1,0 +1,14 @@
+{
+"Abra, abra… whoops.": ["a7caa8340a3a"],
+"And Luna’s all set.": ["ca1ddd8861c6"],
+"But the King counts his plates.": ["04e63c33be8f"],
+"It’s there, by the wall!": ["55491a7c493c"],
+"Right next to.": ["4baab769002c"],
+"The baby dinosaur rushes out and hugs Mama's leg.": ["fb4df5e5261b"],
+"Up the mast!": ["fe21b29d7013"],
+"Which boring thing should {name} think about very hard: a sock, or a puddle of grey porridge?": ["998eacd92f2a", 0.02, "{name}", 0.02, "e63da8e78a0f"],
+"{name} counts stars out of the window.": ["{name}", 0.02, "86ad499c0bbf"],
+"“Crab, you coming?”": ["d741dfe3f9c7"],
+"“Your ideas are different, and they make people happy,” says {name}.": ["01db41a611ae", 0.02, "{name}."],
+"": []
+}

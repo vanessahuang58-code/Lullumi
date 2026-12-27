@@ -1,0 +1,19 @@
+{
+"A big, round, orange vegetable.": ["3862b7ce986e"],
+"A storm blows out their magic pumpkin lantern.": ["df19d7bcd707"],
+"Back a step, back a step, don’t make a sound.": ["e9d0aa93101e"],
+"He’s safe, he’s down, licking faces on the grass.": ["989fa939dcd6"],
+"Hic! goes a dragon, a baby.": ["cc415c78766c"],
+"I promise!”": ["544571cc833a"],
+"It glows, and it’s laid a path through the dark, that’s all pink and star-made.": ["891258ea1934"],
+"It is red.": ["603595e0cd88"],
+"It’s small.": ["1e93f085c6c6"],
+"Not one person.": ["4b84fb233986"],
+"That says “penguin”.": ["0fd8cc240da0"],
+"Then another, until the cave is full of floating notes!": ["424ea1eae47d"],
+"“My lantern broke!” he says.": ["78955c0c23ba"],
+"“Pardon, please!”": ["475d0ba24079"],
+"“There goes the moon,” says {name}.": ["87530b71bd54", 0.02, "{name}."],
+"“We’ll ask him,” says {name}.": ["57ad75ca9aeb", 0.02, "{name}."],
+"": []
+}

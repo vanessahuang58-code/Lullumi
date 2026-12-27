@@ -1,0 +1,17 @@
+{
+"A word that means \"this tastes so good!\"": ["1a2e05ae9d76"],
+"And the roses, in rows.": ["7a7cb7ea52d6"],
+"But what if I need it, once more?”": ["ec228891afed"],
+"Everyone says it’s haunted!": ["4033a250810a"],
+"Glug, glug, and then glug!": ["d2d0769313d5"],
+"Luna.": ["87332b756ba1"],
+"Mabel has the hiccups!": ["5c03e1828d65"],
+"She feels old and forgotten, until somebody new needs her glow.": ["41e64236accc"],
+"Shhh, {name}.": ["c6b544c2f4de", 0.15, "{name}."],
+"The side opposite right, or still there.": ["574c538fe26c"],
+"They climb up, up, up the fuzzy stalk.": ["873aee7e8149"],
+"Very pretty.": ["99c42520266f"],
+"You are our hero!” she squeaks.": ["2c20207b1051"],
+"{name} holds Deepa close.": ["{name}", 0.02, "2286936fc53d"],
+"": []
+}

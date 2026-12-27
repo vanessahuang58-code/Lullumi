@@ -1,0 +1,13 @@
+{
+"Back home, {name} snuggles into bed under a warm, soft blanket.": ["a24a2cddb3e1", 0.15, "{name}", 0.02, "b073f110c8e0"],
+"Bad idea!": ["c1efffa7e8e6"],
+"How should {name} get the burrs off Lumi: pick them off one by one, or use a comb?": ["53a1fc0d8b17", 0.02, "{name}", 0.02, "781d82ccc5b4"],
+"Lumi’s tail wags.": ["74823f76f7df"],
+"Pick, pick, “Ouch!”": ["de97c9dfe026"],
+"Plink!": ["590f266c775f"],
+"She gathers petals, soft and wide, and tucks each one of you inside.": ["6b5f3efe0e03"],
+"That’s {name}’s plan.": ["b2c447bfea9a", 0.02, "{name}’s", 0.02, "f794449922af"],
+"The son of a king or queen.": ["109f18690bf0"],
+"“I might need them,” Bramble tells {name}.": ["0c4d67d51294", 0.02, "{name}."],
+"": []
+}

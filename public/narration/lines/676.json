@@ -1,0 +1,15 @@
+{
+"A colored stick of wax for drawing.": ["b76a4d97e22e"],
+"Bye-bye.": ["902d81350ed0"],
+"It fits, {name}!": ["aca1457f7870", 0.15, "{name}."],
+"Owl hoots.": ["9a35348798d0"],
+"Say It!": ["a3db5523d36a"],
+"The crab points a claw: that way!": ["b8cdb415bb5c"],
+"Tiny arms and great big toes, into mailboxes it goes.": ["4159206921ae"],
+"To not leave.": ["f3763c1477fc"],
+"Very, very small.": ["1f35bda72389"],
+"{name} gives him a pair of warm, woolly socks instead.": ["{name}", 0.02, "0757f16bc7f4"],
+"{name} gives the dragon soft red earmuffs.": ["{name}", 0.05, "463e91676a2e"],
+"{name} tells the silliest joke anyone has ever heard, and Frankie laughs so hard that he hiccups an enormous spark straight into the lantern!": ["{name}", 0.02, "e9d010024180"],
+"": []
+}

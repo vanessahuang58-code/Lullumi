@@ -1,0 +1,17 @@
+{
+"A road in a town with houses on it.": ["ea8ec7912ecc"],
+"A trail of fluff leads behind the washing machine to Fuzzwick, a shy monster made of odd socks who only wants a friend.": ["22106eb67284"],
+"Help!": ["eae4866d834e"],
+"It’s like a race.": ["84516c710a6e"],
+"It’s so close!": ["21f40dc5defa"],
+"Learns to listen, and his friendliness makes the new kid (Pip) feel at home.": ["d1529cb7ba1f"],
+"Not one of us.": ["3b124d0f3a6a"],
+"She hums a deep, soft song, “Hmmm, hmmm,” that rolls over the rooftops like a warm blanket, and one by one, every window goes dark as the town falls asleep.": ["620aa057c837"],
+"The laugh is last.": ["e57102ae2349"],
+"The sofa, the lamp, the cushions and even the cat start floating and spinning around the living room!": ["1756829e0001"],
+"There’s room on my back.”": ["dce79055a575"],
+"“Of course!” says the giant.": ["6fd279bc656c"],
+"“Oh no,” says {name}.": ["7a71331a0276", 0.02, "{name}."],
+"“Your name is Wiggles,” says {name}.": ["d4ea865b63e9", 0.02, "{name}."],
+"": []
+}

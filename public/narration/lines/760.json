@@ -1,0 +1,15 @@
+{
+"A seat that goes back and forth, or to move like that.": ["57a0b45b0d42"],
+"A tiny dinosaur eats it!": ["d676c96154c6"],
+"And a hic!": ["aa0a625864b1"],
+"His eyes blaze bright orange!": ["b7c6d00b5c5e"],
+"Hot, your cheeks.": ["69bc5ffa4be0"],
+"How do we judge that at all?”": ["f0a9777e89a0"],
+"How should {name} bounce around inside the bubble: do a big somersault, or float like a starfish?": ["f1f3eb0a1c43", 0.02, "{name}", 0.02, "1aac7fd048cd"],
+"SNOOOORE!": ["7c1bd7d06b90"],
+"Someone or something very, very big.": ["f3062cc2c51d"],
+"That says “honey”.": ["34f4c30ec698"],
+"The door creaks open, and in walks {name}, trick-or-treating with a big candy bag.": ["23db97d319f5", 0.02, "{name}", 0.19, "7673feb55563"],
+"The noodle wave purred, loud and clear.": ["42e87c0c663f"],
+"": []
+}

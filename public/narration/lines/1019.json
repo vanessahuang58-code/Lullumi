@@ -1,0 +1,16 @@
+{
+"Dragon gets a little glowing mushroom as a nightlight and falls asleep.": ["db4d1022335d"],
+"Dragon takes a brave breath.": ["1eb6d66a15a0"],
+"Dragon takes a deep breath, and together they carry the crystal back.": ["6f6dc75e7960"],
+"How should {name} bounce on the runaway castle: big star jumps, or bottom bounces?": ["1c6d881e950b", 0.02, "{name}", 0.02, "9c4b9bd388f2"],
+"It would not sleep.": ["843cc81053fd"],
+"I’m ruined!”": ["2a97d14d9a0d"],
+"Look again.”": ["ee047658f500"],
+"Ribbit, {name}!": ["6ef45464fc78", 0.15, "{name}."],
+"That says “apple”.": ["5edbfd853807"],
+"That was {name}, very gently.": ["cc38a7567f57", 0.02, "{name}", 0.15, "1ed54de3ec7d"],
+"{name} scoops up the tiny teacups and wraps them in a napkin.": ["{name}", 0.02, "13b8f72f3b8e"],
+"{name} tiptoes between them so softly that not a single tree stirs.": ["{name}", 0.02, "b7f3aab6aca6"],
+"“Mine!": ["b52effaabfe8"],
+"": []
+}

@@ -1,0 +1,23 @@
+{
+"A feather from the treehouse floor.": ["ea0ca827d3d2"],
+"And Dream goes, alone, hop, very softly, on star-dust and stone.": ["306623d66839"],
+"And I’m hard to miss!": ["bf575124669a"],
+"Back home, {name} snuggles into bed under a warm blanket.": ["c1fd80dbdfa3", 0.15, "{name}", 0.02, "a29e6dc8f2eb"],
+"He twirls one end.": ["bbe1feab5e79"],
+"Hold on, {name}.": ["4e44dd9242f4", 0.15, "{name}."],
+"On tiptoe, tiptoe, out they go to where the bluebells swing, and one blue bell is all aglow.": ["17e9deae05b0"],
+"Sleep tight.": ["b04f133e796a"],
+"Stars are tangled in a curly tree like shiny fruit.": ["5bdbe5e9a238"],
+"The fox, the bunny.": ["e37c7c98cf87"],
+"The moon watched over her.": ["e95d53c53157"],
+"The teacher’s got her mittens on, and slides along the street.": ["6ad239bfa839"],
+"Witchy Winnie’s spells never work right!": ["617f8af5bf09"],
+"With a broom!": ["32c4477c7bea"],
+"Yaaawn.": ["05c768d526a5"],
+"{name} is shrinking!": ["{name}", 0.02, "b1a7fb167c67"],
+"“I thought it was an egg,” the owl hoots.": ["34e0ad9e750c"],
+"“I told you!” she says.": ["55034ded47ba"],
+"“It won’t stop!” shouts Dream.": ["6c79f333a8a1"],
+"“You’re quick, and you’re brave, and you’re clever, and strong.": ["0ec6f340f6c2"],
+"": []
+}

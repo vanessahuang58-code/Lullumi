@@ -1,0 +1,20 @@
+{
+"At the top, the dewdrop is too far to reach.": ["815e1401d672"],
+"By yourself.": ["979bf78c5901"],
+"For grown-ups: Big problems feel smaller when everyone helps.": ["580cc0293d6e"],
+"I hid it in socks in the laundry-day cart, and tiptoed right past them, without any sound.": ["bc329315240f"],
+"It feels cool and smooth in Lumi’s paws, like a round, polished pebble made entirely of music.": ["ba54f4cbc0f0"],
+"Now there are three in a wiggly line, floating, and none of them help.": ["8efc60ddfb57"],
+"Oh, Papa!": ["4c35591868b2"],
+"Ooh…": ["a5530c7ba3eb"],
+"Stars are tangled in a curly tree, and {name} picks them gently, one by one, into a basket.": ["60f049125ff7", 0.02, "{name}", 0.04, "13d95460355c"],
+"That’s condensation.": ["6735404c1d27"],
+"There’s cheese for mice, and cheese for rats, and cheese for me and you, and look who’s got a hat today!": ["bb509d41ef0d"],
+"Three round owls are sitting on a moon swing.": ["8ad6797e34e2"],
+"Valley of tops, and they hum, and they spin, whirlety-whirl, whirlety-whirl.": ["7e5ccfafc0cd"],
+"Your feet are cold!": ["678fcc871749"],
+"{name} leads a parade dance down the street, and the whole town joins in.": ["{name}", 0.02, "14475b386f38"],
+"{name}'s heart pounds.": ["{name}’s", 0.02, "0c40f2e58ca2"],
+"“Let’s put on a show!” says {name}.": ["ee7450bae144", 0.02, "{name}."],
+"": []
+}

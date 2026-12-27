@@ -1,0 +1,16 @@
+{
+"And it’s honey!": ["861f6c961e7a"],
+"Back home, {name} snuggles into bed.": ["f30824fa5eb7", 0.15, "{name}", 0.02, "2931b310fd19"],
+"For grown-ups: Going slowly lets you notice the beautiful things around you, and the friends who need a hand.": ["e9e9c18eecb9"],
+"Indeed!": ["24a539d7679b"],
+"Opal.": ["fdbdc8180ee4"],
+"That one looks like a bunny!": ["f2cfeb644bf1"],
+"The big golden parade dragon is gone!": ["687e7ac57e4d"],
+"The fish, the seahorses and the crabs gather around, worried.": ["bee03812f56d"],
+"The whole village goes dark, and the children hold their families close.": ["ae93f820e690"],
+"What should {name} say to the turtle: “Good morning!” or “What a cozy shell!”?": ["fcd3fdeb855a", 0.02, "{name}", 0.02, "f74fa09c127b"],
+"orange": ["30c8729d4a78"],
+"“Go and fly!”": ["6cf93ea2964c"],
+"“Let's follow it and find the crystal!”": ["6ae222c9b452"],
+"": []
+}

@@ -1,0 +1,15 @@
+{
+"A wild animal like a small dog, with a bushy tail.": ["b3164b485c8f"],
+"And everything round it was still.": ["0f2ebc344d95"],
+"He wobbles to the left.": ["4f9aa92bd257"],
+"Heave!": ["ed662909c60d"],
+"It’s popcorn all right!": ["023d71d35559"],
+"None.": ["970991bb4f33"],
+"That’s Whisper Power.": ["385808c08424"],
+"The starlight feels cool and tickly, like bubbles.": ["801ef0e46dc4"],
+"Tuck it down.": ["9b466220d0e4"],
+"What should {name} guess Munch will become: a dragon, or something else?": ["167cee745801", 0.02, "{name}", 0.02, "0fcaad22bf1a"],
+"{name} and Teddy hold on to the paper moth, which flutters softly upward.": ["{name}", 0.02, "d858c352866e"],
+"{name} tells the silliest joke ever, and Frankie laughs so hard he hiccups a crackling spark right into the lantern!": ["{name}", 0.02, "c8630e30dd84"],
+"": []
+}

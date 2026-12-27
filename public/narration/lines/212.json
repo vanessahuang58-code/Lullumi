@@ -1,0 +1,18 @@
+{
+"A sea animal with long arms.": ["9a0f2f191380"],
+"Her paws hurt.": ["256add489283"],
+"In the middle of two things.": ["145368f3b283"],
+"Into the mash went the tooth, with a plop.": ["5de8c8e32f3d"],
+"Not a sign.": ["4ec6217fdc63"],
+"She’s green.": ["d5062f2a0c9e"],
+"The tall acacia grove": ["a867ad93aeee"],
+"They glow inside like fireflies.": ["8a161f2cf3fe"],
+"They tip.": ["dc39ac5d928c"],
+"Wave, {name}!": ["9cb481022202", 0.15, "{name}."],
+"When Beep switches back on, his antenna droops all the way down.": ["31964bfa18ce"],
+"Whooo!": ["45dc3e7b7b88"],
+"{name} makes room.": ["{name}", 0.02, "8cb12f9bf2bb"],
+"{name} waves.": ["{name}", 0.02, "bd15e0241ee5"],
+"“I didn’t add that.": ["b86b24e12c27"],
+"": []
+}

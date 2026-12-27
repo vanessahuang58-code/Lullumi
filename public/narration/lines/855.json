@@ -1,0 +1,12 @@
+{
+"A stick of wax with a little flame on top.": ["f0a6c8bae137"],
+"Anybody there?”": ["7eb77529dcab"],
+"Breathe out, a whisper, soft and far.": ["1184f8a41b92"],
+"He still had his tea.": ["0ee7b2d81e03"],
+"It’s me.”": ["197d831572f6"],
+"Stretchy, bouncy stuff.": ["ac18805ff7c4"],
+"What should {name} say to the tired little planet: “Hello, little planet,” or “Don’t worry, we’re here to help”?": ["33799ec9e237", 0.02, "{name}", 0.02, "9da295dfb40b"],
+"{name} gives the biggest yawn of all.": ["{name}", 0.02, "7da9c81e8331"],
+"“I don’t like loud noises.”": ["6d3cf49deee3"],
+"": []
+}

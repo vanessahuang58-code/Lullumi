@@ -1,0 +1,13 @@
+{
+"Are you there?” all along the dark road.": ["4305a34ac14c"],
+"He gives back every single sock, the old ones and the new.": ["cbbcf8ad60ce"],
+"I saw your golden friend rushing toward the pond.”": ["0f67922e9b41"],
+"Just then, a shadow swoops over the shop.": ["1a1a8f994bce"],
+"The Great Galaxy Bubble.": ["cd38bf262437"],
+"To move your head up and down to say yes.": ["365377f89e4f"],
+"Two tins, a spring, and a teapot lid, and wheels, and a light that’s blue.": ["ea3994c06c79"],
+"What should {name} take into the dark garden: a flashlight or a jar of fireflies?": ["aba93e28dfeb", 0.02, "{name}", 0.02, "d1c7c07d6aed"],
+"“Hmm.": ["ce394598b7c3"],
+"“Slow down, Sid!” shouts {name}.": ["fa8b10d7a7ba", 0.02, "{name}."],
+"": []
+}

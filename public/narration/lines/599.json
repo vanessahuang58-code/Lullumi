@@ -1,0 +1,17 @@
+{
+"Everyone is looking for it.": ["6e17b9c2f3ca"],
+"He cuddles it near.": ["15ff005efb06"],
+"Now they have four glowing notes.": ["7fcdd6672748"],
+"Now, what’s that light, in a long, thin stripe, right there upon Bramble’s nose?": ["6b85c5f242cc"],
+"She strains and wishes, but her wick stays dark.": ["008ad9b12a22"],
+"Spring!": ["f0d1a2b9c955"],
+"That says “blue”.": ["804e87c831ea"],
+"Then, all at once, the lights go out.": ["108595795b83"],
+"Up again!": ["1a270be57f8e"],
+"What should {name} say about the shell’s song: “It sounds like a lullaby,” or “It sounds like a giant breathing”?": ["f88c6580a32b", 0.02, "{name}", 0.02, "fb7a717eeee6"],
+"Which one means go?": ["be8029f61eff"],
+"{name} lifts it, too.": ["{name}", 0.02, "db796e6532a0"],
+"{name} thinks very hard about one plain sock.": ["{name}", 0.02, "bb0880be449a"],
+"“Eagles can see four times farther than people.": ["c20909fa4b58"],
+"": []
+}

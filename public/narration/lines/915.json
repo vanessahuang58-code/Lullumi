@@ -1,0 +1,14 @@
+{
+"A brave ladybug knight and a nervous caterpillar join {name}.": ["257b05af30bf", 0.02, "{name}."],
+"A long, slow breath out.": ["682acebdf2d4"],
+"No more.": ["b1e30add3531"],
+"They all lift the lid together.": ["ec99a0d79cd6"],
+"Three little bunnies huddle in the dark.": ["413fa43c7a5d"],
+"We were never meant to sit on a shelf.”": ["fdae727490b2"],
+"What should {name} add to the note: a drawing of the stars, or a pressed leaf from the oak tree?": ["565fc5c35e9c", 0.02, "{name}", 0.02, "2948ec5cd867"],
+"Who might it be?": ["5bfb8d836bb3"],
+"Wiggles waves back proudly.": ["9c7f8735745a"],
+"{name} works it out.": ["{name}", 0.02, "f1148f98a9c0"],
+"“Hmmm, hmmm,” sings Mabel to {name}.": ["befe79313456", 0.02, "{name}."],
+"": []
+}

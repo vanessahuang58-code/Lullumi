@@ -1,0 +1,15 @@
+{
+"It’s leaning.": ["ca17f1732432"],
+"Making a crunching sound when you bite.": ["08ae68c66b1e"],
+"Ooooo, and on she goes.": ["2387c3a402cd"],
+"So off come the blankets, and in with a zoom comes one happy vacuum, across the bare room.": ["d96d99f0b804"],
+"They meet rumbles with ears, and with big, soft feet.": ["fb7cee429829"],
+"What you say when you feel bad about something.": ["e4c6959ca2ef"],
+"shark": ["96c7757dbcb5"],
+"{name} tucks a cozy blanket under one arm, just in case.": ["{name}", 0.02, "de31ea7d5d46"],
+"{name} wraps the blanket around them both and points to the sky.": ["{name}", 0.02, "f922b5ad3df3"],
+"“BEEP!": ["fcc9d8533f50"],
+"“I think your family is looking for you,” {name} says.": ["7a57b8e8b945", 0.02, "{name}", 0.02, "424b2efe4e6d"],
+"“Whatever is that?” all the grown-ups call out.": ["5f56e98ffe61"],
+"": []
+}

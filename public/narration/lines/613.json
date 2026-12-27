@@ -1,0 +1,15 @@
+{
+"And Bramble shares that cup with {name}.": ["41a7fa1428e2", 0.02, "{name}."],
+"Follow me!": ["358de5089e2f"],
+"Mabel laughs and laughs.": ["6477660173ca"],
+"Sparky.": ["99b14f254e2d"],
+"Take my paw.”": ["a2e93dcab28c"],
+"That sounds really important.": ["914c5258d4c8"],
+"Up on a leaf is a frog, holding tightly, green as a bean.": ["67828bc38dd4"],
+"What should {name} whisper to the little star: “Sleep tight,” or “Shine bright”?": ["592ddb4aa4c7", 0.02, "{name}", 0.02, "5062af125adc"],
+"pizza": ["2feae7153b8f"],
+"shy": ["955c59e54380"],
+"{name}, Lumi the fox and Dream the bunny tiptoe out and follow the Moonmoths into the soft, glowing forest, listening hard.": ["{name}", 0.15, "f586580d83e1"],
+"“Please help us,” says the tiny flower queen.": ["cef05880ea6f"],
+"": []
+}

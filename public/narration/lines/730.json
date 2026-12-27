@@ -1,0 +1,14 @@
+{
+"Happy birthday, Grandpa!": ["a617e677a7fa"],
+"He eats up his eggshell, too!": ["45426af02be5"],
+"How should {name} go up to the clouds: riding the paper moth, or climbing pillow stairs?": ["bbf8ba713e77", 0.02, "{name}", 0.02, "98530a32dae5"],
+"In blinks a glowing, golden cup.": ["af1be473c3ca"],
+"It floats up a path of moonbeams.": ["1a9faf124589"],
+"Look at him, closely.": ["016b78f3675c"],
+"Shall we do it again?": ["da77cb7b1438"],
+"That says “raccoon”.": ["3a2599b8a59f"],
+"What does it want?": ["f4a6592f4ef7"],
+"{name} heard.": ["{name}", 0.02, "90e470b25691"],
+"“Oh, Gobbles,” says {name}.": ["328d189566dd", 0.02, "{name}."],
+"": []
+}

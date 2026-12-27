@@ -1,0 +1,12 @@
+{
+"A flicker.": ["4b280e598f2f"],
+"It says, “Home: Kite Island.”": ["f5238cd68536"],
+"Lanterns glow and gentle fireworks bloom overhead.": ["dba700e7f3ba"],
+"Look left for a wave.": ["819b65568192"],
+"The start of the day.": ["92b5816a598d"],
+"Uh-oh.": ["765be0107349"],
+"What’s inside?": ["a5b90b9799c1"],
+"{name} catches an armful of balloons.": ["{name}", 0.02, "605c7290d831"],
+"“Help us, {name}!” cries the tiny queen.": ["fd2ece9674ec", 0.15, "{name}.", 0.02, "6d8f1e92da32"],
+"": []
+}

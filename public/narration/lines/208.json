@@ -1,0 +1,14 @@
+{
+"Beep opens his metal arms.": ["8909b348ff4e"],
+"Bright, colorful bursts of light in the night sky.": ["3f3b7e00dbb4"],
+"He says, “Please do!": ["0412a8318a18"],
+"How should {name} try to stay awake for the tooth fairy: count stars, or hum a song?": ["23cc54e63b1f", 0.02, "{name}", 0.02, "c910064c1a60"],
+"Now let her lantern, too.”": ["81df9b424306"],
+"Now the ball is stuck on too.": ["16dedd76bb8c"],
+"She just simply knew.": ["0af9a3c31442"],
+"The Star Queen sweeps in.": ["5910748ac1c7"],
+"The stars hang still, the lamps burn low.": ["8a3c420b550f"],
+"They need the Golden Dewdrop.": ["b0ba2daca13a"],
+"{name} sings a soft lullaby.": ["{name}", 0.02, "550302e269c0"],
+"": []
+}

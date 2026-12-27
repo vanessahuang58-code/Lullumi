@@ -1,0 +1,17 @@
+{
+"A giant animal that lived long, long ago.": ["a837636f16e7"],
+"A tiny, bright ringing sound.": ["6d4d9d697e5f"],
+"And there, where it always goes, twinkle.": ["dded3c9c1bb3"],
+"But one morning, Coral opens her mouth and no song comes out!": ["0622bae68d33"],
+"I made it a much bigger sad.”": ["14181d3289d9"],
+"I slipped, and I fell so far.": ["46b61186177c"],
+"It’s right on the tick: plop!": ["4a9eed83966d"],
+"The Star Keeper fixes the lantern, and all the stars float home.": ["3adf93c12102"],
+"The last light’s gone.": ["818fcdc13ee2"],
+"The school bus pulls up.": ["5510d967bd38"],
+"What is that?": ["82679ff19fe3"],
+"Whee!": ["ad80b61e7bff"],
+"{name} and Lucky, a little jade-green baby dragon, help a family fold dumplings for the big reunion dinner, pinching the edges into neat little pleats.": ["{name}", 0.02, "456e0db5268f"],
+"“Catch those pants!” calls {name}.": ["2bd9e38af5b7", 0.02, "{name}."],
+"": []
+}

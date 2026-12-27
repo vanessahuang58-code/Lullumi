@@ -1,0 +1,14 @@
+{
+"A ribbon tied in loops, or to bend forward to say thank you.": ["e6ada1492a21"],
+"And the winner is… who?": ["9575991b9df2"],
+"At the park, {name} discovers giant three-toed footprints in the sandpit, each one as big as a bathtub.": ["f864ce78ae5c", 0.15, "{name}", 0.02, "aac02077c64f"],
+"It’s gray.": ["a8d5aff09119"],
+"Light to spare.": ["dfec28c0149e"],
+"Owl gives Dragon a little glowing mushroom to keep as a nightlight.": ["717afc91bdc5"],
+"That was the whole bottle.": ["e3922f49af0c"],
+"The Snoozles live there.": ["c4e5b7a4b149"],
+"{name} blows a bubble with Grandma’s Super Stretch Bubblegum.": ["{name}", 0.02, "02831835cfb8"],
+"{name} snatches Dream’s carrot just in time.": ["{name}", 0.02, "a36785046815"],
+"“Now sleep well.”": ["8cd148480012"],
+"": []
+}

@@ -1,0 +1,12 @@
+{
+"A happy shout when something good happens.": ["a1aceb418c04"],
+"But the next thing in the toaster is waffles!": ["2b0121d46577"],
+"For grown-ups: When things get wild, slowing down to look closely at the little details can solve the biggest problem.": ["7392871cbf86"],
+"How should {name} try to tame the grumpy hair: a big floppy hat, or lots of hair clips?": ["9f1a7486391e", 0.02, "{name}", 0.02, "7df4fe7b8b33"],
+"The moon finds its path and beams.": ["0dcf43e86cb2"],
+"They’re the best kind of pair.": ["df0289cc1bd7"],
+"{name} and Nani make a pretty rangoli with colorful powder.": ["{name}", 0.02, "4df1a51574ec"],
+"“I'm so sorry,” says {name}, and opens every single jar.": ["039d1f5d7f0d", 0.02, "{name}", 0.15, "d4fab4391cb7"],
+"“It didn’t want them to be sad,” whispers Jingle.": ["568104e40104"],
+"": []
+}

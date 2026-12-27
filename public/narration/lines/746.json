@@ -1,0 +1,17 @@
+{
+"A small, bushy-tailed animal that climbs trees.": ["745f3f207c2a"],
+"And they’re clean, and they’re fine!”": ["ebb35289b3ae"],
+"And what comes out now?": ["91578b5b0880"],
+"But the last one, the softest of all, is still missing.": ["9f7892a421a5"],
+"How grand!": ["774e6d44103b"],
+"Hush, hum, {name}.": ["db3558cb1c0f", 0.15, "{name}."],
+"Pillows on pillows.": ["af9548efa33b"],
+"Something you hear.": ["74d2fa24b693"],
+"That says “white”.": ["4114b5ca8983"],
+"The Star Keeper climbs down a ladder made of moonbeams, holding a cracked golden lantern.": ["88828659774a"],
+"Why do we have to go to sleep?": ["43b4ed3ab814"],
+"“A thief!” the captain cries, and gives his whiskers all a twirl.": ["9b6376be16ba"],
+"“Hello!” says {name}, waving.": ["bc34da7fc4f1", 0.02, "{name}", 0.15, "6532f4d8d571"],
+"“The Moon Crystal is missing!": ["229c8611e2a7"],
+"": []
+}

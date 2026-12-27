@@ -1,0 +1,13 @@
+{
+"A loud, deep sound, like a lion.": ["45b90233eb31"],
+"Dream grabs a tail with a yelp.": ["9cc11d1edf42"],
+"She peeked out.": ["8f23b04036b2"],
+"The other penguins blink.": ["bd6ba0e500f9"],
+"When a storm makes it too heavy, you help Bramble decide what to keep.": ["c9974c48de6b"],
+"Which would you be, {name}?": ["8fe5c4779197", 0.15, "{name}."],
+"{name} pedals Grandpa’s tricycle.": ["{name}", 0.02, "7a931ab4f6e8"],
+"“Every lamp has a spark inside,” she says.": ["fc0b06b88906"],
+"“Just like the otters,” whispers {name}.": ["69280e89af07", 0.02, "{name}."],
+"“You have amazing ideas,” says {name}.": ["e002697995b3", 0.02, "{name}."],
+"": []
+}

@@ -1,0 +1,17 @@
+{
+"A little \"hic!\" your body makes by itself.": ["d60dd3e263f8"],
+"A soft, cuddly toy bear.": ["d4cf3d15a2b2"],
+"Down, and then BOING, and then down, and then… boing.": ["3aba636071fa"],
+"He leaps, and he lands in the frosting, and hard.": ["55d31736b7e3"],
+"It is ready.": ["cb5f526c2bbd"],
+"Learns that great leaders listen.": ["be867f1246dc"],
+"More toast.": ["dbbb594f54e5"],
+"Now you can breathe while you’re down here, with fishes, one, two, three.": ["c48f8ded5d69"],
+"One, two, three, it’s Hero School!": ["9c755f7ec7cd"],
+"Really?": ["bac59bf371d8"],
+"Three little bunnies huddle together in the dark.": ["a34ad77b61e2"],
+"What should {name} have at the tea party: a tiny pink cake, or a tiny cup of cocoa?": ["ac3bf28cf27a", 0.02, "{name}", 0.02, "ce771c09845e"],
+"fish": ["68733a311b01"],
+"“It has no top slice!” says {name}.": ["68712e7fc71a", 0.02, "{name}."],
+"": []
+}

@@ -1,16 +1,20 @@
+import { readdirSync, readFileSync } from 'node:fs';
+
 import { describe, expect, it } from '@jest/globals';
 
-import { clipsFor, nightStep, sentences, type NarrationManifest } from './recorded';
+import { lineFile, nightStep, partsFor, sentences, type Pieces, type Recorded } from './recorded';
 
-const manifest: NarrationManifest = {
-  sentences: {
+const linesOf = (lines: Readonly<Record<string, Pieces>>) => new Map(Object.entries(lines));
+
+const recorded: Recorded = {
+  lines: linesOf({
     'Mabel has the hiccups!': ['a1'],
     '“Hold your breath!”': ['b1'],
     'Lucky nods.': ['b2'],
     'With {name}, Mabel laughs.': ['f1', '{name}', 0.15, 'f2'],
     'The boat floats up to {name}.': ['c1', 0.2, '{name}.'],
     'Above {name}’s town, the stars jiggle.': ['d1', 0.02, '{name}’s', 0.02, 'd2'],
-  },
+  }),
   names: ['Emma', 'Noah', 'Ava'],
   namesPerFile: 2,
 };
@@ -26,10 +30,10 @@ describe('sentences', () => {
     ]);
   });
 
-  it('reads on over the line breaks of a poem', () => {
-    expect(sentences('Above the town\na whale swims by.\n\nHic!')).toEqual([
-      'Above the town a whale swims by.',
-      'Hic!',
+  it('takes the line breaks of a poem as spaces', () => {
+    expect(sentences('The moon is low,\nthe owls are slow.\n\nHush.')).toEqual([
+      'The moon is low, the owls are slow.',
+      'Hush.',
     ]);
   });
 
@@ -42,43 +46,63 @@ describe('sentences', () => {
   });
 });
 
-/** The recordings in order: each one's file, and which one of a file of names. */
-const pathsFor = (...args: Parameters<typeof clipsFor>) =>
-  clipsFor(...args)?.map(({ file, key }) => (key === undefined ? file : `${file} ${key}`));
+describe('lineFile', () => {
+  it('finds every recorded sentence in the file record.py put it in', () => {
+    const folder = 'public/narration/lines';
+    const files = readdirSync(folder);
+    expect(files.length).toBeGreaterThan(0);
+    for (const file of files) {
+      const lines = JSON.parse(readFileSync(`${folder}/${file}`, 'utf8')) as object;
+      const sentences = Object.keys(lines).filter((sentence) => sentence !== '');
+      expect(sentences.filter((sentence) => lineFile(sentence) !== `lines/${file}`)).toEqual([]);
+    }
+  });
+});
 
-describe('clipsFor', () => {
+/** The recordings, for words that have them all, with no part left to the device. */
+const clipsFor = (...args: Parameters<typeof partsFor>) => {
+  const [part, ...more] = partsFor(...args);
+  if (part?.clips === undefined || more.length > 0) throw new Error('Not all recorded');
+  return part.clips;
+};
+
+/** The recordings in order: each one's file, and which one of a file of names. */
+const pathsFor = (...args: Parameters<typeof partsFor>) =>
+  clipsFor(...args).map(({ file, key }) => (key === undefined ? file : `${file} ${key}`));
+
+describe('partsFor', () => {
   it('plays each recorded sentence in order', () => {
     expect(
-      pathsFor(manifest, 'Mabel has the hiccups! “Hold your breath!” Lucky nods.', ''),
+      pathsFor(recorded, 'Mabel has the hiccups! “Hold your breath!” Lucky nods.', ''),
     ).toEqual(['a1.mp3', 'b1.mp3', 'b2.mp3']);
   });
 
   it('puts the recorded name in: plain, possessive or as the last word', () => {
     expect(
       pathsFor(
-        manifest,
+        recorded,
         'The boat floats up to Emma. Above Emma’s town, the stars jiggle.',
         'Emma',
       ),
-    ).toEqual(['c1.mp3', 'names/0.json emma-end', 'd1.mp3', 'names/0.json emma-s', 'd2.mp3']);
+    ).toEqual(['c1.mp3', 'names/0-end.json emma-end', 'd1.mp3', 'names/0-s.json emma-s', 'd2.mp3']);
   });
 
   it('asks for a file of many names, never one that tells the child’s name', () => {
     expect(
-      clipsFor(manifest, 'The boat floats up to Ava.', 'Ava')?.map((clip) => clip.file),
-    ).toEqual(['c1.mp3', 'names/1.json']);
+      clipsFor(recorded, 'The boat floats up to Ava.', 'Ava').map((clip) => clip.file),
+    ).toEqual(['c1.mp3', 'names/1-end.json']);
   });
 
   it('finds a name typed in another case', () => {
-    expect(pathsFor(manifest, 'The boat floats up to noah.', 'noah')).toEqual([
+    expect(pathsFor(recorded, 'The boat floats up to noah.', 'noah')).toEqual([
       'c1.mp3',
-      'names/0.json noah-end',
+      'names/0-end.json noah-end',
     ]);
   });
 
   it('leaves words that only contain the name alone, and matches accented names', () => {
-    const more: NarrationManifest = {
-      sentences: { 'Also, {name} waved.': ['e1', '{name}', 'e2'] },
+    const more: Recorded = {
+      lines: linesOf({ 'Also, {name} waved.': ['e1', '{name}', 'e2'] }),
       names: ['Al', 'Zoe'],
       namesPerFile: 2,
     };
@@ -96,19 +120,39 @@ describe('clipsFor', () => {
 
   it('pauses between sentences, and where a recorded sentence does', () => {
     const text = 'Mabel has the hiccups! With Emma, Mabel laughs. The boat floats up to Emma.';
-    expect(clipsFor(manifest, text, 'Emma')?.map((clip) => clip.pause)).toEqual([
+    expect(clipsFor(recorded, text, 'Emma').map((clip) => clip.pause)).toEqual([
       0, 0.55, 0, 0.15, 0.55, 0.2,
     ]);
   });
 
-  it('gives nothing for a word every object has', () => {
-    expect(clipsFor(manifest, 'constructor', '')).toBeUndefined();
+  it('finds a name typed in small letters', () => {
+    const text = 'Lucky nods. With emma, Mabel laughs. The boat floats up to emma.';
+    expect(pathsFor(recorded, text, 'emma')).toHaveLength(6);
+    const starts: Recorded = {
+      ...recorded,
+      lines: linesOf({ 'Lucky nods.': ['b2'], '{name} laughs.': ['{name}', 'g1'] }),
+    };
+    expect(pathsFor(starts, 'Lucky nods. emma laughs.', 'emma')).toEqual([
+      'b2.mp3',
+      'names/0.json emma',
+      'g1.mp3',
+    ]);
   });
 
-  it('gives nothing when a name or a sentence was not recorded', () => {
-    expect(pathsFor(manifest, 'The boat floats up to Zephyrine.', 'Zephyrine')).toBeUndefined();
-    expect(pathsFor(manifest, 'Mabel has the hiccups! Something new.', '')).toBeUndefined();
-    expect(pathsFor(manifest, '', '')).toBeUndefined();
+  it('leaves only the sentences with a name that was not recorded to the device', () => {
+    const text =
+      'Lucky nods. With Zephyrine, Mabel laughs. The boat floats up to Zephyrine. Lucky nods.';
+    expect(partsFor(recorded, text, 'Zephyrine')).toEqual([
+      { words: 'Lucky nods.', clips: [{ file: 'b2.mp3', pause: 0 }] },
+      { words: 'With Zephyrine, Mabel laughs. The boat floats up to Zephyrine.' },
+      { words: 'Lucky nods.', clips: [{ file: 'b2.mp3', pause: 0.55 }] },
+    ]);
+  });
+
+  it('leaves it all to the device when another sentence was not recorded', () => {
+    const text = 'Mabel has the hiccups! Something new.';
+    expect(partsFor(recorded, text, '')).toEqual([{ words: text }]);
+    expect(partsFor(recorded, '', '')).toEqual([{ words: '' }]);
   });
 });
 

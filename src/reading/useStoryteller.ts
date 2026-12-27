@@ -1,22 +1,31 @@
-import { useController } from '@data-client/react';
-import { useEffect } from 'react';
+import { useEffect, useLayoutEffect } from 'react';
 
 import type { TimeOfDay } from '@/modes/time';
 
-import { getRecordings, narrateAs, prepareNarration } from './recordedVoice';
+import { narrateAs, prepareName, prepareNarration } from './recordedVoice';
 
-/** Gets the list of recordings ready, so words on this screen can be said by the storyteller. */
-export function useRecordings(): void {
-  const ctrl = useController();
-  useEffect(() => prepareNarration(() => ctrl.fetch(getRecordings)), [ctrl]);
+/**
+ * Gets ready to say `text` with the storyteller, so a tap plays it at once. Text
+ * `asWritten` still has `{name}` where the child's name goes (see `prepareNarration`).
+ */
+export function useRecordings(text: string, asWritten = false): void {
+  useEffect(() => void prepareNarration(text, asWritten), [text, asWritten]);
 }
 
-/** The same, for a screen that says the child's name or reads as night does. */
+/** How long a name stays the same before it counts as typed. */
+const typedMs = 1_000;
+
+/** Has everything on this screen said with the child's name, and as the time of day calls for. */
 export function useStoryteller(time: TimeOfDay, name: string): void {
-  useRecordings();
-  useEffect(() => {
+  // Before a page inside this screen says which one it is, in an effect of its own.
+  useLayoutEffect(() => {
     narrateAs({ time, name, page: 0, pages: 1 });
-    // The next screen starts plain: by day, with no name.
-    return () => narrateAs({ time: 'day', name: '', page: 0, pages: 1 });
+    return () => narrateAs();
   }, [time, name]);
+  useEffect(() => {
+    if (name === '') return;
+    // A name still being typed can be another one on the way: Al, Alex, Alexa.
+    const typed = setTimeout(() => void prepareName(), typedMs);
+    return () => clearTimeout(typed);
+  }, [name]);
 }

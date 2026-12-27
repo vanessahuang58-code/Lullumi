@@ -1,0 +1,17 @@
+{
+"But the dinosaur is still hungry.": ["762a9b844507"],
+"Cool, and then cooler, and up to the knee.": ["1c7c9797252d"],
+"It floats up a path of moonbeams, all the way to Mabel.": ["1d532ca6f1b2"],
+"More than one child.": ["007f20e28080"],
+"Row, {name}!": ["7260ded35d0c", 0.15, "{name}."],
+"Someone in the story is called Winnie.": ["6c946bac2e89"],
+"The house goes darker, too.": ["f6271af7eb7d"],
+"The name of a kind girl in a very old fairy tale.": ["38eb7aa7f415"],
+"The rock, the umbrella, the skate, in there tight, and all of it carried from morning to night.": ["597e5e216752"],
+"The whale squeezes back.": ["d5b1cf98ae0f"],
+"The wheat bends down.": ["7c0779495786"],
+"They tighten the bolts, and they screw on the plates.": ["b230bc04e803"],
+"“Even better,” says {name}.": ["c54d216983c8", 0.02, "{name}."],
+"“The spell was so strong, only one thing could break it.": ["71e5f37f7ace"],
+"": []
+}

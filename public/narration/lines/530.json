@@ -1,0 +1,13 @@
+{
+"A cave, and it’s black.": ["8f2c8fd426ca"],
+"A pot for making and pouring tea.": ["a72b746fbecd"],
+"A trail of silver dust sparkles on the ground, winding between the trees.": ["d09c5e98e03a"],
+"But look at the fair!": ["11114ef6089c"],
+"One owl is sitting proudly on a star.": ["696a550e8473"],
+"The balloon puffs up a teeny bit!": ["8a8590b2ce55"],
+"Why?": ["b1edbe3d6622"],
+"Wiggles breathes in.": ["70be3687d8ba"],
+"“Ahh,” sighs Bo.": ["648dfcd42427"],
+"“Don't worry, we'll find your voice,” {name} promises, squeezing Coral's hand.": ["65470f27201d", 0.02, "{name}", 0.03, "4672c6bd87d7"],
+"": []
+}

@@ -1,0 +1,19 @@
+{
+"A leafy green vegetable.": ["1d97b6b98cd8"],
+"All over town, people sit up in bed, wondering what on earth that noise could be.": ["966bbd55e9e5"],
+"Bunny.": ["97803bd276ee"],
+"Hear my sound, then pop its letter!": ["395d413bc677"],
+"It’s known it all the day.”": ["3771688052d1"],
+"Keep wiggling, {name}.": ["582ee7a17896", 0.15, "{name}."],
+"Nobody else.": ["af08ad00493f"],
+"Only stop, for a bit, and look up, now.": ["c0d0feef55f8"],
+"Precipitation!": ["11f87dd2e957"],
+"That is all.": ["8930a3286007"],
+"That’s what comes of drinking the ocean that way.": ["d1081d11d544"],
+"The bunnies can't find home.": ["d428f4f49f26"],
+"The garden’s dark.": ["da8663e9cb7c"],
+"There’s nothing as lovely.": ["c3b0d337629b"],
+"{name} pulls on a warm sweater, tiptoes down to the beach and climbs into a little wooden rowboat.": ["{name}", 0.06, "7101ff4a367e"],
+"“He wants to!": ["05d67b793716"],
+"": []
+}

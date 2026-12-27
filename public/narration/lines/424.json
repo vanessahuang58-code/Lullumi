@@ -1,0 +1,23 @@
+{
+"All the town is right behind, one, two, cha-cha-cha!": ["0caebae07ff3"],
+"Back home, {name}'s jars are full of flowers instead.": ["f8eaa6ef9a43", 0.15, "{name}’s", 0.02, "679886c6a3a9"],
+"But a giant garden snail is munching the royal flower palace, one petal at a time!": ["6833f494dc1a"],
+"Each Snoozle goes “Ahhh” in its little night hat.": ["1716198edd08"],
+"Floating islands!": ["49681c83406f"],
+"Hip, hip, hooray!": ["d6dd57bbe152"],
+"It loves the music!": ["261c4be43c4a"],
+"She has silver curls, twinkly eyes and a teapot shaped like a snail.": ["a5e0b33dd635"],
+"She looks in the mirror.": ["31706a65c480"],
+"Shiny and yellow, like gold.": ["cfcfd8b8de09"],
+"Soup for {name}.": ["914135ffa766", 0.02, "{name}."],
+"Thankful.": ["37476f0481ac"],
+"This rock’s for a sit-down, whenever I sit.": ["0d1c2edd9564"],
+"We all fell out of the sky!”": ["9d81b31cf577"],
+"Yes, there is.": ["7f5ce49b96f0"],
+"cheese": ["86ea5c4ead90"],
+"{name} pours Bo a cup of hot cocoa.": ["{name}", 0.02, "c00765471f3c"],
+"{name} spins down on a saucepan lid.": ["{name}", 0.02, "59cdc4896b96"],
+"“Hic!": ["2d1d11e46562"],
+"“It sounds like a lullaby,” whispers {name}.": ["e6689416704f", 0.02, "{name}."],
+"": []
+}

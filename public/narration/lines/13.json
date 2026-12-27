@@ -1,0 +1,18 @@
+{
+"AH-CHOO!": ["c553282e22d8"],
+"It gobbles the toast and slurps the cereal.": ["72284f9669fd"],
+"It’s as big as a house now, up here!": ["a4ae11dd1e39"],
+"La, la, la!": ["efa5910ebd03"],
+"Owl gives Dragon a glowing mushroom to keep as a nightlight.": ["4335fb1c1b7c"],
+"See?": ["426dbecb73b4"],
+"So Wren hums the tune, soft and slow.": ["08c33c90fc4b"],
+"Teamwork adventure: Friends work together.": ["d90028229603"],
+"Up, up.": ["ddbe334c2162"],
+"jump": ["b239b829c9aa"],
+"{name} hugs the pillow like a koala hugging a tree.": ["{name}", 0.02, "a32bac5e1230"],
+"{name} pulls on a warm sweater and climbs into a little rowboat on the beach.": ["{name}", 0.06, "bbaa80d91444"],
+"“Chew it up well, now, and don’t blow too hard.”": ["b7993e408ac9"],
+"“It’s kind,” they whisper.": ["fce71482b81f"],
+"“There’s one old loop, there!": ["5785a9e72333"],
+"": []
+}

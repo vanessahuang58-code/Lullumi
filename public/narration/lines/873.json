@@ -1,0 +1,12 @@
+{
+"A Day on the Coral Reef.": ["3e309160be6c"],
+"A short, high sound, like a little machine makes.": ["a4302dae30a3"],
+"An acorn from a windy day.": ["b606d4b69efb"],
+"But whirr!": ["00a4650e81bf"],
+"Not far, not near!": ["76fb9af1d2c0"],
+"Wave from the wall.": ["7a55f907d1f0"],
+"Who knows?) It sighed, and moved on.": ["6264d7b2ba07"],
+"{name} and the cloud fairy lie on the soft grass, pointing out shapes in the drifting clouds.": ["{name}", 0.02, "83c255557b1e"],
+"“Hello, Mabel,” {name} whispers, and Mabel whispers back, “Hello…": ["74089019e219", 0.02, "{name}", 0.02, "a848186ba98d"],
+"": []
+}

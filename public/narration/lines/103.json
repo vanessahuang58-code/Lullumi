@@ -1,0 +1,19 @@
+{
+"At the very end of the trail is a mossy little cave tucked into a hill.": ["52bfb5bd0e79"],
+"Everyone in town whispers that it’s haunted, so nobody has ever dared to knock.": ["0ae15f8cce4f"],
+"How should {name} follow the golden dust into the sky: slide up a moonbeam, or float up in a soap bubble?": ["b003a120dff6", 0.02, "{name}", 0.02, "1bdfe2fa6dfb"],
+"It’s big as a barrel.": ["4a3d62eb1325"],
+"It’s still in there.": ["a4522c01c074"],
+"I’ll be number one!”": ["a0a25ebb7a80"],
+"Off tumble all of them.": ["35c58233fd57"],
+"One after another, the diyas bloom with golden light, like tiny suns perched along the steps and windowsills.": ["603cdd7ddea0"],
+"That’s his little nose.": ["d2c0b5f373ea"],
+"The earth under your feet.": ["d0c703dddece"],
+"Then it sniffs the dog's fluffy tail with great curiosity.": ["e9fd0313728b"],
+"There’s a hose.": ["8d6898190f7d"],
+"{name} gives Twink a gentle hug.": ["{name}", 0.02, "555984f60887"],
+"{name} turns the umbrella upside down.": ["{name}", 0.03, "bca762626c54"],
+"“Hush,” says the water, and “hush,” and then “hush.”": ["8b890ae08f21"],
+"“We’ll come, too!” says {name}.": ["bcf5ab2613da", 0.02, "{name}."],
+"": []
+}

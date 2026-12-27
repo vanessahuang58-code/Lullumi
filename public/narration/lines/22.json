@@ -1,0 +1,14 @@
+{
+"A big, gentle giant is snoring there.": ["7b999db55f99"],
+"A warm drink made from leaves.": ["59cab7b267f3"],
+"Back home, {name} snuggles into bed under a cozy quilt.": ["9f9df22f746d", 0.15, "{name}", 0.02, "04b8172afc73"],
+"For grown-ups: Changing is not being ruined; sometimes it means you are getting sweeter.": ["a5043b05e041"],
+"Her songs help the coral gardens grow.": ["b2c7660f8049"],
+"Tap any cover to open a book.": ["61f19298feb1"],
+"The jar says {name}.": ["540d3850b18a", 0.02, "{name}."],
+"We'll fix this together.”": ["13e2df3fda80"],
+"You can’t wait.": ["786477a7e711"],
+"{name} pulls out a pair of fluffy red earmuffs.": ["{name}", 0.04, "9b710692ce14"],
+"{name} tiptoes closer, quiet as a sock on a soft carpet.": ["{name}", 0.02, "3a2c49df11c5"],
+"": []
+}

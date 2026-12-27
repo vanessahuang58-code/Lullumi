@@ -1,0 +1,13 @@
+{
+"And the fountain in town?": ["fbc13524dddc"],
+"Do NOT!”": ["d650dedc9070"],
+"How should {name} help Bramble hurry to the cave: push the big backpack from behind, or hold Bramble’s paw and pull?": ["38c71e455f13", 0.02, "{name}", 0.02, "f31c3ceab642"],
+"It doesn’t know.": ["3d9d9b140b24"],
+"I’m not sick.": ["00bf9626e361"],
+"Stamp goes her foot.": ["4eb08f7c0f91"],
+"There’s Frankie, who is shy and hiccups sparks from his ears, and Boo-Boo, a fluffy ghost who is afraid of the dark.": ["5e74abaa8e00"],
+"What’s the rule?": ["30e154774892"],
+"{name} zooms after it on a scooter, whooshing round the corners.": ["{name}", 0.02, "3afd87a2da29"],
+"“We’ll find them,” says {name}.": ["81ee74b1c302", 0.02, "{name}."],
+"": []
+}

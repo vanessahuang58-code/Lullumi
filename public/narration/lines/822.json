@@ -1,0 +1,14 @@
+{
+"A tall flower, or a lily pad on a pond.": ["2ddce1cf466d"],
+"Every kite on the island turns to look.": ["4e594ced79a5"],
+"Families share sweets, and Deepa shines in the middle of the rangoli.": ["76f402f1f352"],
+"Feathers, beak, and coming quick!": ["f7a37af17201"],
+"It takes them ten to lift just one of them, a stripy thing, a dragon of a gift.": ["c4fa2af3f73b"],
+"Now that is everyone yawning.": ["51c0a9922d24"],
+"Very thin.": ["3fbacde7709e"],
+"{name} pulls on a warm sweater, tiptoes down to the beach and climbs into a little wooden rowboat that smells of salt and seaweed.": ["{name}", 0.06, "484658597a00"],
+"“Hmph!”": ["2eff511a8c26"],
+"“My whiskers are about as wide as I am.": ["046e49562089"],
+"“Think, {name}, think!”": ["f1ed549bede0", 0.15, "{name}", 0.15, "058a350c0b7e"],
+"": []
+}

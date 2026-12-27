@@ -1,0 +1,11 @@
+{
+"A tangerine.": ["d4f19217c5d0"],
+"A tiny golden flame springs to life.": ["9ed1687ca328"],
+"So pull them to, till the room is all cozy and deep.": ["3c3638ab0e1a"],
+"Something.": ["695f01ed98ad"],
+"That says “dolphin”.": ["1a0c81ffccb9"],
+"What should Hero {name} grab first: a big umbrella, or a giant spoon?": ["0cd758a39a20", 0.02, "{name}", 0.02, "fe7d231ebea4"],
+"spaceship": ["449f8068b60e"],
+"{name} swims beside a stripy fish.": ["{name}", 0.02, "b59f553d2923"],
+"": []
+}

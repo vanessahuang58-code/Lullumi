@@ -1,0 +1,12 @@
+{
+"A little cold, or really great.": ["02840630e966"],
+"Goodbye!": ["2414705c7078"],
+"Nova.": ["e911cec68815"],
+"Run, doggy!": ["16af8f933f5d"],
+"Snails aren’t for swimming!": ["052259d3509f"],
+"They are.) “Oh, there you are,” said {name}.": ["72aa146a4214", 0.02, "{name}."],
+"To walk quietly on your toes.": ["3d21d9341307"],
+"{name} closes both eyes and makes a gentle wish for warm moon toes.": ["{name}", 0.02, "cdf095d44fe0"],
+"{name} sings “Happy Birthday,” and Ellie trumpets along.": ["{name}", 0.02, "cf6f07c31ae1"],
+"": []
+}

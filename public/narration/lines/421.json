@@ -1,0 +1,14 @@
+{
+"A soft, silvery light spills out of the doorway, and someone inside is sniffling.": ["f6efe06af630"],
+"He dusts a rock for them to sit.": ["31cdddf714c3"],
+"Listen!": ["a7d30692fbd8"],
+"Shouting won’t help, but kindness might.": ["9c727489ac5b"],
+"Splash in a pool made of mint!": ["038ed985e060"],
+"Stay back a bit, now.": ["e66e4b0e2bfc"],
+"That says “bread”.": ["2d3011798b3b"],
+"The Pointy Pine Forest is straight up ahead, with pins for its needles.": ["3256c08ec45b"],
+"What should {name} shout to speedy Sid: “Slow down!” or “Hooray, you won!”?": ["5e3c4edde2de", 0.02, "{name}", 0.02, "b51ece223273"],
+"excited": ["16cebfd5835e"],
+"{name} spots a trail of silver dust on the ground.": ["{name}", 0.02, "59102b7ca828"],
+"": []
+}

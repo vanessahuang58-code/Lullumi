@@ -1,0 +1,15 @@
+{
+"A paw can hold on, too.": ["fe8aa32c7356"],
+"At the park, {name} finds giant footprints in the sandpit.": ["594ace1b806a", 0.15, "{name}", 0.02, "44f536457cbf"],
+"Covered in stripes.": ["6adb1fabcf8e"],
+"Don’t tell them at all.": ["314d30310292"],
+"It eats the backpack and Dad's paper.": ["147a5697d15d"],
+"It yawns and smiles.": ["14041f8334e3"],
+"It’s very still.": ["ee36f68ed37c"],
+"She hums him the tune, and they grin.": ["0c0b57e1a69c"],
+"Squirrel!”": ["6e1d865b19b8"],
+"The highest part of something.": ["de8293a210b3"],
+"What would help {name} most right now: a quiet hug, or holding a soft paw?": ["26b7f10d0aa8", 0.02, "{name}", 0.02, "85dcc2d9d4a9"],
+"{name} wraps the blanket around them both and points up.": ["{name}", 0.02, "6abfd464e21a"],
+"": []
+}

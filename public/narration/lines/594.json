@@ -1,0 +1,17 @@
+{
+"A short sound, like a little horn.": ["dbf445772d0c"],
+"Guess which one Lumi picked.": ["4129d52ce483"],
+"I live in a bowl with two apples, a pear.": ["26392012331c"],
+"It leans some more.": ["ffb42a355ae5"],
+"It’s done.": ["f6a924a834c9"],
+"Now Nova’s eyes go thin and green.": ["f7f6dd4371af"],
+"Pink is the garden, and gold, and then blue.": ["ed833ab77af0"],
+"Right there!": ["6c4445c3f480"],
+"That was quite nice.": ["ad4a91484e9b"],
+"The Toaster That Launched Breakfast.": ["1c993daf395c"],
+"potato": ["ae75e4e03665"],
+"{name} peeks.": ["{name}", 0.02, "e7d8ad2dcfcf"],
+"{name} puts the paddle down and looks.": ["{name}", 0.03, "33ee7fb465c2"],
+"“A dragon, I bet.”": ["9adde8644ab7"],
+"": []
+}

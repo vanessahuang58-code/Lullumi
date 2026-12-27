@@ -1,0 +1,13 @@
+{
+"A small, cozy house.": ["b1bd66660015"],
+"Dream tells the one with the pair of giraffes.": ["80a7b4cf1bd2"],
+"Nani smiles in the darkness, as calm as a still pond.": ["72be98383e4b"],
+"Something you ride down snowy hills.": ["087c9beefc64"],
+"The octopus plays eight little drums at once, and everyone cheers.": ["997780bb8f3b"],
+"The soft light from the moon.": ["27f339c3bcda"],
+"Up leaps Luna!": ["bed24c2cab4b"],
+"{name} holds very still.": ["{name}", 0.02, "bd53a8bd74e5"],
+"{name} laughs the most.": ["{name}", 0.02, "53c630b88512"],
+"{name} presses the button.": ["{name}", 0.02, "fc309702e950"],
+"": []
+}

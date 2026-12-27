@@ -18,6 +18,7 @@ import { brand } from '@/theme/palette';
 import { buttonGlow } from '@/ui/buttonGlow';
 import { frameRadius, frameRatio, StarFrame } from '@/ui/StarFrame';
 import { useHydrated } from '@/ui/useHydrated';
+import { fluid } from '@/ui/wide';
 
 /** How long each picture stays before the next slides in. */
 const slideMs = 5000;
@@ -198,7 +199,7 @@ const styles = StyleSheet.create({
     backgroundImage: brand.silver,
   },
   arrowInk: { color: brand.night, fontSize: 32, lineHeight: 36, fontWeight: 700 },
-  frame: { width: '100%', maxWidth: 620, alignSelf: 'center' },
+  frame: { width: '100%', maxWidth: fluid(620, 39, 740), alignSelf: 'center' },
   // The tallest picture's shape, so the labels along the bottoms are never cut off. The
   // others are near square, so filling the frame trims a sliver at the sides.
   art: { width: '100%', aspectRatio: frameRatio, borderRadius: frameRadius },

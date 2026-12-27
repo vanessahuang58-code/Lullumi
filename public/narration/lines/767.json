@@ -1,0 +1,16 @@
+{
+"How should {name} help Pudding feel brave: hold Pudding’s big claw, or sit close and hum a song?": ["c46d5485d38e", 0.02, "{name}", 0.02, "ed79156d3d0c"],
+"It’s brown!": ["6d10ecdb28f0"],
+"Let’s play!": ["b365d8dfed38"],
+"Maybe.": ["4484d63cf3c7"],
+"Now which pot is which?": ["636a69128b8e"],
+"That’s {name}, who notices things.": ["60aa14023b67", 0.02, "{name}", 0.15, "c0b59c05041d"],
+"The Day of the Ice Cream Meteor.": ["aa9f554144b4"],
+"The octopus is so surprised and happy that he laughs a big, bubbly laugh.": ["133bb382d40e"],
+"Their bark has big snoring faces.": ["61352e7a4ef0"],
+"Then out, now, with me, as if you blew one small feather.”": ["a58da82393db"],
+"purple": ["6132632414a0"],
+"{name} draws the chrysalis every day.": ["{name}", 0.02, "d04763c01b16"],
+"“Want me to hold it?” asks {name}.": ["fd082b08bde6", 0.02, "{name}."],
+"": []
+}

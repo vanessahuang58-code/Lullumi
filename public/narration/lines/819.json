@@ -1,0 +1,14 @@
+{
+"A long, pointed blade.": ["351790e7e184"],
+"A monster with a needle!": ["1978c7d5ac2d"],
+"And then tuck it with care in the chest.": ["9ba632e12ebe"],
+"And then, soft and bright: THANK YOU, BIG SUN.": ["d6e0816d6935"],
+"Boo-Boo pictures the night in fuzzy slippers and a nightcap, and bursts into giggles.": ["595aa41c00e2"],
+"It seems to be nowhere at all.": ["781a8fd2f2a9"],
+"It’s landed, all flat, on top of poor Luna.": ["fce70208c327"],
+"Soft, warm hair from sheep, used to make clothes.": ["5eb0015a0382"],
+"Things in a line, or to move a boat with oars.": ["e3242a60c9cb"],
+"What should {name} save from the rain first: the cakes, or the tiny teacups?": ["4cef55dd0913", 0.02, "{name}", 0.02, "2b04b46917d5"],
+"{name} trails a hand in the river.": ["{name}", 0.02, "93241ccc6ff3"],
+"": []
+}

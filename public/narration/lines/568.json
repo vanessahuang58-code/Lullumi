@@ -1,0 +1,19 @@
+{
+"A huge, gentle face is peering in through the window, blinking slowly.": ["3ac743494fb1"],
+"A tiny frog jumped over the puddle.": ["5d8630d2bc63"],
+"And now sing!": ["b62007f21360"],
+"And why, then?": ["936cb0d733c9"],
+"And your bridge.": ["b9d780a02ced"],
+"But all four are great.": ["1bd71e5c5980"],
+"Every diya and lantern flickers and goes out.": ["b3740e7c7800"],
+"It’s not really goodbye, goodbye.": ["4524efa8bbe8"],
+"Not wanting to do something.": ["e268706cedee"],
+"One slice of toast, on the moon, in the night.": ["2dd9a2ddcdfb"],
+"The people hurry by.": ["48d6e5b0edc1"],
+"They snore and yawn, so {name} tiptoes very quietly.": ["8ff3752187a7", 0.02, "{name}", 0.02, "2a6f8bf26188"],
+"They sweep all the glitter in jar after jar, and hang them in trees, and each jar is a star.": ["20a5ed882a7d"],
+"Two!": ["25f5cf034722"],
+"{name} gives each shell a gentle pat.": ["{name}", 0.02, "14310b532012"],
+"{name} straps on wide snowshoes.": ["{name}", 0.02, "008bd19649c3"],
+"": []
+}

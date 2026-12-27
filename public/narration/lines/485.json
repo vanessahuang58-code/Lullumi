@@ -1,0 +1,17 @@
+{
+"A baby dragon has the crystal!": ["8ea08d071ea8"],
+"Count Wiggly drinks strawberry juice.": ["8db61a66c24c"],
+"Everyone in town whispers that it’s haunted, so nobody ever knocks.": ["e791eeabcacd"],
+"Granny Mole counts them out by the bowl.": ["5beac3f67181"],
+"It’s deep!": ["e84f6fc4defc"],
+"One little star stays.": ["e39a2ce68348"],
+"So, puzzles till midnight.": ["04b9539dd44a"],
+"That’s them all.": ["d62769b16627"],
+"The name of a sparkly, magic forest.": ["b193fc8eaa0f"],
+"The third note is in an owl’s nest.": ["8c82fbb3e1c3"],
+"The whole village is dark under the stars, and the children hold their families close.": ["54cba0e564b1"],
+"They’re happy.": ["c1923c52932d"],
+"“Humpity-hump!” cheers {name}.": ["ea8269c362ec", 0.02, "{name}."],
+"“Sleep tight, little star,” whispers {name}.": ["5e5e656860ff", 0.02, "{name}."],
+"": []
+}

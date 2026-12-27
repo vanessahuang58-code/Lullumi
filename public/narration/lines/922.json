@@ -1,0 +1,20 @@
+{
+"A light, ringing sound, like little bells.": ["488452d9763a"],
+"Dragon curls up beside it and gives a big, sleepy yawn.": ["92b439426bab"],
+"I hear something small.”": ["b253d46d8990"],
+"It goes that way.": ["e4d1b2cca951"],
+"Not at you.": ["e4478d68bd43"],
+"Open wide, and… nothing.": ["47bd0a98b29a"],
+"Sweets, and the sparklers are singing.": ["0fe7d7869c20"],
+"The golden dragon dances and swirls down the street, with Lucky riding on its head and {name} marching alongside.": ["48ca106d6da1", 0.02, "{name}", 0.02, "ac0dda81e7d0"],
+"The homework disappears in one bite!": ["13a09c4d0198"],
+"The kind Sea Witch pours seaweed tea and looks into her crystal ball.": ["61c254f5559c"],
+"The pear hasn’t said.": ["d430fc763ad8"],
+"The sail comes down.": ["8c986df8a240"],
+"They pass it along, and they fan it, and fan, till all of the water has gone that they can.": ["e653d53c0cc2"],
+"To push in snugly, like a blanket.": ["588b8d172d81"],
+"Where are you?": ["ec912719c7d5"],
+"gray": ["d359323947a1"],
+"{name} shares a blanket.": ["{name}", 0.02, "19504e584229"],
+"": []
+}

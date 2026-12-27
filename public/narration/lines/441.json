@@ -1,0 +1,13 @@
+{
+"A hand holds on to Boo-Boo’s hand, there in the crooked hall.": ["5c0258313838"],
+"A moonbeam road floats up from land.": ["491446d5bd62"],
+"Going a long way down.": ["518babbfbf22"],
+"Happy to share and give.": ["9e899b492e6e"],
+"Here’s a hand.": ["a2885081bbb3"],
+"How should {name} thank the turtles: a goodbye wave, or a gentle pat on their shells?": ["e2fa82bd406b", 0.02, "{name}", 0.06, "56f5bbf3c9c5"],
+"I’m the best of them, second to none.": ["dfa5d94766c3"],
+"To shake from side to side.": ["360f85786a1d"],
+"Today is Gran’s birthday.": ["dc7984e61d80"],
+"{name} hums a little song.": ["{name}", 0.02, "a3df12e398dc"],
+"": []
+}

@@ -1,0 +1,16 @@
+{
+"A mustache!": ["e3d2e780aafa"],
+"Beep flips pancake after pancake until the tower is taller than the house and wobbling in the wind!": ["b407be6aad2c"],
+"Goodnight, Ember.": ["268b799eef9e"],
+"Low is the lamp, and low is the light, low is the hill, and it’s bedtime tonight.": ["930cba766794"],
+"Pictures and stories your mind makes while you sleep.": ["86b14a083cb2"],
+"Spin, spin, spin.": ["d029f9c15f57"],
+"Tea Party in the Moon Garden.": ["065c5d8f52f8"],
+"Teaches everyone to “ask first”, and when she chooses to cuddle, it means the world.": ["ae6c4fa929f2"],
+"The octopus peeks out.": ["645924af8ac7"],
+"Write it down, one for all.": ["cc57cdac1606"],
+"{name} counts to three.": ["{name}", 0.02, "724a31c37f56"],
+"“Magnificent,” whispers Grandpa to {name}.": ["9b6790bcc2e4", 0.02, "{name}."],
+"“To the Pond.”": ["a2cb15914053"],
+"": []
+}

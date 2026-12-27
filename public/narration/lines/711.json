@@ -1,0 +1,19 @@
+{
+"A golden ring worn on a king’s or queen’s head.": ["aef12fe80075"],
+"A hut, small and round, and a lady, quite old, and warm socks, and soup by the fire.": ["45c2199d2edd"],
+"Crocodile opens up wide as a door.": ["04d4eb2f4ae3"],
+"Even the smallest, most nervous heroes can do the biggest things!": ["a925bfa57390"],
+"It’s in the pond.": ["6122e80fa9d1"],
+"It’s only {name}.": ["9850b26edd38", 0.02, "{name}."],
+"I’ll try.”": ["4d4dda37a443"],
+"Oh, {name}.": ["a3d5d0732de4", 0.15, "{name}."],
+"Old Owl blinks slowly.": ["5983e6f7ffea"],
+"So, Lumi’s first joke, silliest thing that a fox ever spoke.": ["508770178433"],
+"Someone in the story is called Goldie.": ["1dfd16834e85"],
+"Someone who bakes bread and cakes.": ["585caa5b0cd2"],
+"The Grumpy Storm in Dream’s Teacup.": ["60af7a30a8ce"],
+"The place where you live.": ["997c470af76e"],
+"{name} and Lucky find shiny gold scales on the ground.": ["{name}", 0.02, "af3402aac24f"],
+"“Or at least, so I’m told.”": ["f1b71a7661db"],
+"": []
+}

@@ -1,0 +1,13 @@
+{
+"And Beauty looks close at the rose, and its hue.": ["e407b2e0d861"],
+"And then there’s a…": ["b2d8ccc50b2f"],
+"For a moment, everything is quiet.": ["b9f31075299b"],
+"He wriggles.": ["afa8998e89d7"],
+"Lumi’s own tail gives a tickle to Lumi’s own nose.": ["82884b5e4921"],
+"That says “rice”.": ["7aa8d1753d7a"],
+"There’s a snail, enormous, slow.": ["644be038c926"],
+"What color is yours, {name}?": ["44081cedbc4d", 0.15, "{name}."],
+"“Every dolphin has a special whistle that’s their name.": ["d56f634bd92d"],
+"“Please take out the trash,” says {name}, very slowly and clearly.": ["c7b6ab3eefd6", 0.02, "{name}", 0.15, "7880b7895826"],
+"": []
+}

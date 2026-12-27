@@ -1,0 +1,19 @@
+{
+"A busy squirrel is digging there!": ["f65a63ea93dd"],
+"A giant garden snail is slowly munching the royal flower palace, one petal at a time, and a whole tower is already gone!": ["43b9851b8652"],
+"A tall plant with a trunk, branches and leaves.": ["a90a79fcc606"],
+"Don't let anyone see!": ["91a5e57da567"],
+"Everyone laughs.": ["8c57b578adf2"],
+"Gran has a tin at the summer fair.": ["65fe6e6c13ba"],
+"It eats the backpack.": ["c5e8402942c5"],
+"It rocks, and it rocks, so slow, one side, then the other, then one side again, the way that the cradles go.": ["539bde9f1f1d"],
+"Luna the star pup whispers some sleepy secrets: you grow while you sleep, your brain tidies up the day, and dolphins sleep with half their brain!": ["ebea8fe184d1"],
+"The last note is a yawn!”": ["d0bc846a1273"],
+"The monsters hide!": ["01298a82ae93"],
+"blanket": ["1c4024787e01"],
+"hop": ["41ce4954cb71"],
+"“Black and white, black and white, every single day.": ["dede049da4c5"],
+"“It’s okay, Ember,” whispers {name}.": ["c6bff32607d1", 0.02, "{name}."],
+"“This way,” says {name}.": ["4bf01bbc49bd", 0.02, "{name}."],
+"": []
+}

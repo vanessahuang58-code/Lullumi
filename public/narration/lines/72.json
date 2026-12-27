@@ -1,0 +1,15 @@
+{
+"A path of moonbeams stretches from the waves up into the sky, and the boat glides up and up along it, all the way to Mabel.": ["9fb4f97cc68f"],
+"How should {name} tell Kamal to go faster: “Giddy-up!” or a big camel cheer, “Humpity-hump!”?": ["02ad2d0f9f33", 0.02, "{name}", 0.02, "c6e4f6387586"],
+"I glowed a little more.": ["3efbac221c92"],
+"I was all of me spots.": ["9008ccb807a5"],
+"Look.": ["098c8ed3d9cd"],
+"One slipper for {name}.": ["f1f19e83438b", 0.02, "{name}."],
+"That night, Coral sings, and the coral gardens glow pink, gold and blue, brighter than ever.": ["3dfbd125a366"],
+"The whole village is plunged into darkness beneath the stars, and the children cling to their families, waiting.": ["b25987a4afbf"],
+"What is this?": ["d0bcb6987e4b"],
+"“Hello, Beep!” says {name}.": ["8695f74f2968", 0.02, "{name}."],
+"“Keep water clean, and reefs stay strong.": ["00d5e0d4e80d"],
+"“See you in spring,” whispers {name}.": ["9e227cc1e99e", 0.02, "{name}."],
+"": []
+}

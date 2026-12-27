@@ -1,0 +1,12 @@
+{
+"It has a bag!": ["7411d36ec7bb"],
+"Lumi said, and hopped inside.": ["da294f34b079"],
+"Munch, munch, munch.": ["73a983319a44"],
+"Puff, puff!": ["9347976582a2"],
+"Thank you, bees, says {name}.": ["8ae366ad3581", 0.02, "{name}."],
+"They put the crystal back.": ["91d52fcab3f0"],
+"{name} rocks the crib gently.": ["{name}", 0.02, "cdda9b1641f5"],
+"“And I’m not on my own.”": ["b9905ce7245f"],
+"“Everybody.": ["4b101cdbfb55"],
+"": []
+}

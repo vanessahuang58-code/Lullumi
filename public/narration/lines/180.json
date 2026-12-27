@@ -1,0 +1,20 @@
+{
+"Balloons!": ["03dcdfebe01a"],
+"Beep clips a leash on the trash bag and takes it for a walk down the street, like a puppy!": ["eb590af48616"],
+"Dark, with the stars all aglow.": ["70eaf8bce56e"],
+"He spots a drink.": ["5899f1d74e9c"],
+"It’s big, but it’s only the sky.": ["af9b276a2573"],
+"It’s {name}!": ["3d66617f9ab1", 0.02, "{name}."],
+"Quick, then, now, Kamal!": ["46f416b5b661"],
+"She has silver curls and twinkly eyes.": ["8257d7e06228"],
+"Super Gus!": ["5c1dc6be6cd9"],
+"The judges give Pablo a shiny medal for Most Fabulous Bird.": ["8e002ba49abf"],
+"The side or end of something.": ["07fbc2d0fd72"],
+"Then the island rumbles, the sandwiches bounce, and the whole island starts zooming out to sea, with you on it!": ["b4f70319fe30"],
+"What should sleepy {name} do while the fairy flutters about: stay snuggled up, or peek with one eye?": ["3f11fcce5594", 0.02, "{name}", 0.02, "db8356e85c64"],
+"You’re bigger.": ["12c26ae96b17"],
+"“Hello!” says {name}, waving with a friendly smile.": ["5d72a44d76dc", 0.02, "{name}", 0.15, "18af9591d541"],
+"“Oh, no, you don’t!”": ["9af37d10e25a"],
+"“Poor him.”": ["4c1fc187805b"],
+"": []
+}

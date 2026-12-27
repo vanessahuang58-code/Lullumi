@@ -1,0 +1,15 @@
+{
+"Everyone at the fair waves up, amazed.": ["424beea7003a"],
+"Listen: it starts “fish”.": ["c10d5050534b"],
+"Not here anymore.": ["b58b35249f24"],
+"The other half stays up, to keep them swimming, breathing, in the deep.": ["b15e4ca43839"],
+"Two ears came up, and then two eyes.": ["f4b8b40fcdfa"],
+"You can hear, if you listen, one bird on the hill.": ["239e3bc97f1c"],
+"{name} starts counting droplets: one, two, three… millions!": ["{name}", 0.02, "b0bf1e8ad25f"],
+"“Carrots!”": ["025a7235f0b2"],
+"“Let’s follow them,” says {name}.": ["19bec5166252", 0.02, "{name}."],
+"“My lantern broke!": ["16aa166e9bdb"],
+"“Thank you, big sun, for the warm and the light!”": ["16695c202848"],
+"“You’ll not find me here, spots!": ["da380b2a99fd"],
+"": []
+}

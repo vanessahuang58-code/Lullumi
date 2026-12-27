@@ -1,0 +1,15 @@
+{
+"And tickle!": ["887b2078e329"],
+"Brave, brave Wiggles.": ["83883faf42a7"],
+"Echoes are no help, though.": ["862ebac832d1"],
+"How should {name} show Lumi how important Lumi is: a big high five, or a homemade “Lumi Rocks” badge?": ["e03d65c28743", 0.02, "{name}", 0.02, "c5e460194475"],
+"Octopus has hiccups.": ["f425d214a2ea"],
+"The giant opens one sleepy eye and smiles.": ["be95f6ebba28"],
+"The junkyard workshop by the creek": ["cd1bc62bef78"],
+"watermelon": ["a4808ce47996"],
+"{name} blows out every candle with one big whoosh.": ["{name}", 0.04, "c75c1dc1ca16"],
+"{name} is laughing already.": ["{name}", 0.02, "c646ac7cfe52"],
+"{name} tucks a soft pillow under Bramble’s big head.": ["{name}", 0.04, "ca3cfae284d0"],
+"“Oh no,” hoots Wise Owl.": ["83867069a936"],
+"": []
+}

@@ -1,0 +1,15 @@
+{
+"A castle of silver, a cradle, a rose.": ["e537316b4b32"],
+"A human!” squeal the monsters, and they dive behind the sofa in one wobbly, tangled heap.": ["3f38bbae26fe"],
+"A purple dragon, round and very small, is hugging it against the mossy wall.": ["52dd98b1b15f"],
+"Grandpa’s runs and runs and runs.": ["3f762bdf0cf5"],
+"He’s so shy, he hiccups sparks, hic, hic.": ["dd90b1b3bc09"],
+"Hm-hm, hm-hm, hmmm.": ["be5a6e54a06f"],
+"Hold on to that crown, {name}!": ["bd9cd93249f8", 0.15, "{name}."],
+"I’ll see her this time.": ["bd1cd0c22976"],
+"People scramble for umbrellas, and a very indignant, very soggy cat takes shelter under a bench.": ["d9196625b811"],
+"That was that.": ["1543fcca7ee5"],
+"{name} explains that it's a star, and everyone laughs so hard that the swing wobbles.": ["{name}", 0.02, "df11633ee70d"],
+"{name} plays a jumpy song, and the jelly does its very best bounces.": ["{name}", 0.04, "86514b4dbcad"],
+"": []
+}

@@ -1,0 +1,13 @@
+{
+"And pop!": ["3d249c7896db"],
+"And she knows who it’s for.": ["3501e5cb1bd7"],
+"Clumsy and embarrassed about being so big.": ["54637625db73"],
+"The curtain’s a towel.": ["1456bc10b1a6"],
+"The pancakes are steaming.": ["e54e30fa813c"],
+"Then a laugh from head to foot!": ["45899716b060"],
+"Whirr, whirr!": ["2f4a5113a709"],
+"{name} giggles till the swing wobbles.": ["{name}", 0.02, "cfef1c687d2a"],
+"{name}’s favorite shiny red button slips out of a pocket and tumbles into a big terracotta flowerpot.": ["{name}’s", 0.02, "647092b11bfd"],
+"“Beep, can I have a hug?” asks {name}.": ["b5dff54a2ea0", 0.02, "{name}."],
+"": []
+}

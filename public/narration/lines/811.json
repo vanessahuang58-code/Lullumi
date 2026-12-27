@@ -1,0 +1,8 @@
+{
+"And Tobin hums something.": ["a9458d91a47a"],
+"Appears for a moment, then poof!": ["445b8a738831"],
+"At show-and-tell, the class cheers for the tiny dinosaur, who takes a bow and eats a crayon.": ["21d4ff498862"],
+"That’s how you’ll know them tomorrow, {name}.": ["fdfcb2adc4db", 0.15, "{name}."],
+"{name} tries very, very hard not to giggle.": ["{name}", 0.02, "7272d41f56b3"],
+"": []
+}

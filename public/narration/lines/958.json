@@ -1,0 +1,10 @@
+{
+"Ah…": ["abb284663702"],
+"Bloop!": ["5a431b2c86ff"],
+"But fixing Dream’s sadness is trickier than it looks.": ["9ab8461e5f9c"],
+"How should {name} go up the stairs: tiptoeing very slowly, or calling out, “Hello up there?”": ["b3cc9fc0c11a", 0.02, "{name}", 0.02, "eb154f21b5fd"],
+"I ride in a bird, and it’s quite a good trick.": ["75f352dab296"],
+"What should {name} stir into the banana bread: chocolate chips or crunchy walnuts?": ["7be03eac8d78", 0.02, "{name}", 0.02, "1b6ef66b3d38"],
+"{name} waves goodnight, and the owls wave their soft wings back.": ["{name}", 0.02, "a2ce3b8d7e16"],
+"": []
+}

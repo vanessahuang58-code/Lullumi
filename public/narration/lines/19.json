@@ -1,0 +1,13 @@
+{
+"Ahhh… a yawn!": ["adf13363fddb"],
+"And Pip’s all alone.": ["364b66b030da"],
+"It’s quick.": ["3c0186f636cc"],
+"Look at it!": ["8a3bbf12253a"],
+"Pat, pat, and pat on its nose.": ["bff2dddf1d20"],
+"The little clouds swirl out and waltz away into the sky!": ["f894364212d9"],
+"Then a gust of wind blows out every light.": ["47e8dc7720c3"],
+"telescope": ["53fb861ab5e8"],
+"“Ahhh,” sighs the moon.": ["3ddee84b58c6"],
+"“Thank you, {name}.": ["46b4cb2a0f0c", 0.15, "{name}."],
+"": []
+}

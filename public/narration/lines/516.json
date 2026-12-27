@@ -1,0 +1,16 @@
+{
+"An old crooked house in the woods whispers your name every evening.": ["af169f5ed331"],
+"He came to a castle.": ["559ead70269d"],
+"Hold tight, {name}!": ["d94a6db54b76", 0.15, "{name}."],
+"It will take two weeks yet.": ["b49c06850000"],
+"One by one, {name} opens every jar.": ["879450ac91c0", 0.15, "{name}", 0.02, "f0f46b2ed43d"],
+"One snore, then a few.": ["14242633421f"],
+"Ribbit!": ["4d34b5e829be"],
+"Sweet white grains.": ["943868dfcdd9"],
+"Then {name} sees something big coming.": ["044450f74b3e", 0.02, "{name}", 0.02, "af6470557463"],
+"Two little lamps, like the sun.": ["bf47d4183958"],
+"{name} takes a steadying breath, gathers some courage, and peeks carefully around the edge.": ["{name}", 0.02, "fa6bf162d10a"],
+"“I get everything wrong.": ["ea9dcfaafdea"],
+"“I’m the fastest,” brags young Zip, goggles gleaming in the sun.": ["1c160c47effe"],
+"": []
+}

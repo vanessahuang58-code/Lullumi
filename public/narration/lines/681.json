@@ -1,0 +1,22 @@
+{
+"A powerful gust of wind sweeps down the street.": ["76bfd1ffcb43"],
+"Are you home?”": ["9e7eea6ece2c"],
+"BOING!": ["7bb93797ac77"],
+"Brrrr-rrr-rrr.": ["8a5acae9dd04"],
+"He’s in it in a zip.": ["200c1785d061"],
+"Nothing but sand, and then sand, and then sand hills.": ["1ff18ca7b2fd"],
+"One crumb is left.": ["27dc04cda4cb"],
+"Some are friendly!": ["69f5815a64a6"],
+"The golden dragon dances and swirls down the street, with Lucky riding proudly on its head and {name} marching alongside.": ["bb5648fca973", 0.02, "{name}", 0.02, "3fd22e3974a2"],
+"The ice cream van song.": ["354361cee0c4"],
+"There you are, {name}.": ["4ad251e5a240", 0.15, "{name}."],
+"To push on something.": ["5244cdaa7440"],
+"What should {name} and the friends sing as they walk through the woods: a stompy marching song, or a soft twinkle song?": ["fd224f25749e", 0.02, "{name}", 0.02, "c1cb69f05c0b"],
+"rainbow": ["3bc6294809d8"],
+"{name} gives it fluffy red earmuffs.": ["{name}", 0.02, "5c05ca08b27e"],
+"“Goodnight, house.”": ["9a1a268f5d53"],
+"“I’m Wobble.": ["61fc76b156c6"],
+"“Just sit with me,” Dream says.": ["bea125839428"],
+"“You sneaky snatcher, you!": ["4f9d2f9eb97d"],
+"": []
+}

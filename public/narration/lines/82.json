@@ -1,0 +1,17 @@
+{
+"And then, let go.": ["944df13753f4"],
+"Feeling unhappy.": ["74ca7e23434f"],
+"In the nook, in the leaves, one small box.": ["250ba285b543"],
+"It’s very dark.": ["2e5958565248"],
+"Mummy Mimi gets all tangled up.": ["1f33e09c9756"],
+"Next door, a dog gives a leap and a snap.": ["8bf25711211c"],
+"One for him, please, and then home for a nap.": ["1fd586178376"],
+"People scramble for umbrellas, and a very soggy cat takes shelter under a bench.": ["da8558ceffb8"],
+"That says “cheese”.": ["6d2aeb848a0f"],
+"Three seagulls shout, “BOO!”": ["7d7c488ef97a"],
+"Up goes the cake!": ["07f27add7a6f"],
+"{name} shakes Mr. Button’s straw hand.": ["{name}", 0.02, "0109ea8f69c0"],
+"“Don’t be scared,” says {name}.": ["ef6248bb0ab8", 0.02, "{name}."],
+"“It’s like a lamp!”": ["40638711ed1b"],
+"": []
+}

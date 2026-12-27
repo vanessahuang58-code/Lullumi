@@ -1,0 +1,13 @@
+{
+"A little cave.": ["ade4eb8a48a7"],
+"And that is how helping should go.": ["befa688efbd9"],
+"Fluffy ones and rainbow ones!": ["7af3ae3b9817"],
+"It hopped out the window with style, tied socks in a knot (quite a pile), gave the mailbox a squeeze, and, in case he should freeze, wrapped the gnome in a scarf, with a smile.": ["b81a6f121248"],
+"I’m quite the best yet.": ["e5260ad546e3"],
+"Past the punch, a tango dip, one, two, cha-cha… oops.": ["94b58bc3fc78"],
+"The house was so lonely, I called you by name, by name.": ["4148a38e18ff"],
+"{name} gets in a little boat.": ["{name}", 0.02, "901eeef50dba"],
+"“Hooray, you won!” shouts {name}.": ["8f6a30f29188", 0.02, "{name}."],
+"“I don’t want to be a flamingo anymore.": ["840d309ab4c6"],
+"": []
+}

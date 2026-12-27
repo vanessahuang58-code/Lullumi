@@ -1,0 +1,13 @@
+{
+"But no one had once ever said I was sweet.": ["077f8583c34a"],
+"But take it,” he smiles, “since you asked me so nice.”": ["5072ab99b405"],
+"It’s blue.": ["78a92116fe22"],
+"It’s stuck.": ["2c8cf9b2678e"],
+"One fell.": ["01eb20561c2c"],
+"Without her song, the magical coral gardens begin to fade to gray and droop.": ["da92d914a6dc"],
+"{name} carries the notes in a little glass jar.": ["{name}", 0.02, "2bd6352685ea"],
+"{name} helps make a flamingo costume.": ["{name}", 0.02, "2551e250e8af"],
+"{name} sits up front and gets to pull the whistle.": ["{name}", 0.02, "cc10b9cddfea"],
+"“Goodnight, {name},” whispers Dragon.": ["ec116f477ec9", 0.15, "{name}", 0.15, "1e0c5d31d380"],
+"": []
+}

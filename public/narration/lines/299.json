@@ -1,0 +1,16 @@
+{
+"A very short time.": ["083216ebdf9f"],
+"And the lights flicker on, down the street.": ["6a8efe494c2f"],
+"Hop!": ["bb9e16ff66fd"],
+"Listen: it starts “ship”.": ["5f351fc852b6"],
+"Monkeys all cheer, and they throw their bananas, up, with the yellowest spins.": ["30b0c9dbba70"],
+"Round and round and round.": ["87b58cb2af83"],
+"SHLUUURP! goes a nozzle.": ["05950e72513f"],
+"Something you remember.": ["12df77b11dc4"],
+"That was {name}’s hand.": ["c2b127d3d8bb", 0.02, "{name}’s", 0.02, "c3ef5c53309d"],
+"Then you’ll know.": ["b9e71229667f"],
+"What should {name} wave to the airplane pilot: a sandwich napkin, or a big friendly hello?": ["935fb7731899", 0.02, "{name}", 0.02, "89975765b067"],
+"{name} gently pats Mabel’s big, smooth nose.": ["{name}", 0.02, "c42ebf5e642c"],
+"“We’ll find a way,” says {name}.": ["89eb4da9cf75", 0.02, "{name}."],
+"": []
+}

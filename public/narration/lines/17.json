@@ -1,0 +1,20 @@
+{
+"At the top, pick Bedtime for sleepy stories, or Daytime for big adventures.": ["1b58e8ea9e42"],
+"Below, the town looks like a toy village.": ["195b32bb21a4"],
+"Grumble, grumble.": ["da7c2ea333ae"],
+"He writes it on page one of his book.": ["836620cb899a"],
+"Hoo.": ["c478044d1143"],
+"How should {name} help the shy Beast feel welcome: give him a big friendly wave, or save him a seat at the table?": ["6a7f98399353", 0.02, "{name}", 0.02, "a1d75726742d"],
+"Hush.": ["3e8d814dbfce"],
+"It stops, like a ball at the foot of a hill.": ["de782e1a12e6"],
+"It’s the quietest, happiest thing ever heard.": ["34ab3787da4b"],
+"Now it’s a dragon!": ["c8c4e8de1fb1"],
+"Slow and steady.": ["7f940e745820"],
+"The Night Light Who Felt Forgotten.": ["4f150792f2ea"],
+"There’s a medal.": ["73b13d36fc4a"],
+"This is the bunny who’s waving a paw.": ["65e1bb93a541"],
+"What a big smile!": ["ebb24c248192"],
+"Wide awake.": ["a1881d98e3a1"],
+"“Come back every Halloween, {name}!” they cheer, and the crooked chimney whistles a happy goodbye tune.": ["87045d36060d", 0.15, "{name}.", 0.42, "702d7480679f"],
+"": []
+}

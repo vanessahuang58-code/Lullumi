@@ -1,0 +1,16 @@
+{
+"And Dream can’t see much, for her ears, they go flop right over her eyes.": ["31c0a02afafa"],
+"Good morning, {name}.": ["be3b3138ea4d", 0.15, "{name}."],
+"On goes music.": ["c796580afd33"],
+"One little light blinks on.": ["5fff304a0114"],
+"Sharing can fix more than punishing.": ["0f9f8535e1c1"],
+"The giant smiles and says yes!": ["99fff2d1aac9"],
+"The walls are soft.": ["877d8bdcc3a0"],
+"They tell him it all, of the den, and the whole big library, too.": ["7f5e138362ee"],
+"Up, up and away!": ["51b350b4d45e"],
+"Woof!": ["cf394f944d4b"],
+"{name} floats home through the moonlit water.": ["{name}", 0.02, "101b16d176bf"],
+"{name} loves to visit in pajamas, wrapped in a favorite blanket, simply to watch the light swirl and shimmer through the branches.": ["{name}", 0.02, "750d449f9dcd"],
+"“I’ll help you,” says {name}.": ["abb29b274689", 0.02, "{name}."],
+"": []
+}

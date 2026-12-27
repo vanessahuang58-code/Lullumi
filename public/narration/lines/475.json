@@ -1,0 +1,13 @@
+{
+"A place where people buy and sell things.": ["1220aa447f0e"],
+"First, Pablo puts on bright pink socks.": ["abe092aa250f"],
+"Hmm, hmm, hmm… zzz.": ["7e94027713d7"],
+"Quiet.": ["e363e5f9772a"],
+"Someone in the story is called Pablo.": ["86d7166ca8b1"],
+"The blanket fills with air.": ["aae7a52bdc61"],
+"The crabs do a dance, side to side.": ["386b894503e9"],
+"{name} whistles a twirly up-and-down whistle.": ["{name}", 0.02, "dbc91f901f78"],
+"“Clouds are meant to float and travel and water the world, not sit on a shelf.”": ["331d22ddf1af"],
+"“There’s a music box in the pocket!” says {name}.": ["9e405c81f5d3", 0.02, "{name}."],
+"": []
+}

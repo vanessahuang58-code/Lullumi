@@ -1,0 +1,15 @@
+{
+"A tall flower with a big yellow face.": ["edc739ae7571"],
+"Bolt rolls over slowly.": ["b79eeb5257fb"],
+"Down to the washer that rumbles and hums.": ["702cae21a2d5"],
+"Even {name}.": ["4394681a2fd3", 0.02, "{name}."],
+"It slurped and it gobbled.": ["3cff9d866401"],
+"Now, why is she dancing?": ["dc08d0ab4ce1"],
+"Tonight they come to {name}’s window, worried.": ["e9221b146e20", 0.02, "{name}’s", 0.02, "7d8aa10c17db"],
+"{name} asks the band to play quietly.": ["{name}", 0.02, "00feebebf102"],
+"{name} gently takes Boo-Boo’s little hand and whispers, “The dark is just the night wearing its pajamas.”": ["{name}", 0.02, "1e91a75305f3"],
+"{name} wraps a cozy scarf around Tobin’s neck.": ["{name}", 0.02, "cc17cdf1c21b"],
+"“I’m sorry!": ["55ecbff2c2fe"],
+"“We need the Golden Dewdrop!”": ["7710ad0adda1"],
+"": []
+}

@@ -1,0 +1,16 @@
+{
+"A path that goes over water or a road.": ["27eb40b8e79b"],
+"And the map has a next in its lap.": ["175ecdfd5769"],
+"Dream says, “Oh.": ["7230fd236862"],
+"Good luck, {name}!": ["59fb3818a01e", 0.15, "{name}."],
+"It’s dark, and it’s so deep.”": ["5c13259d0490"],
+"Lunch is done.": ["ae3c2b9547c3"],
+"My pink balloon.”": ["b608ac539f60"],
+"The day is done, all done.": ["a5d51e131867"],
+"The golden dragon dances and swirls down the street, its whiskers flowing, with Lucky riding proudly on its head and {name} marching alongside.": ["7201860c38c4", 0.02, "{name}", 0.02, "6cf1bbac2e63"],
+"The homework disappears in one crunchy bite.": ["6b11e233aaa9"],
+"Up, up they fly, past big fluffy clouds, to the top of the tallest mountain.": ["e0e67d154257"],
+"With a clink, there is a coin.": ["d0f91f2593da"],
+"“Bored,” says the bunny.": ["50b98b4707c2"],
+"": []
+}

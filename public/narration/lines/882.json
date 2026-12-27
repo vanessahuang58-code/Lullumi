@@ -1,0 +1,11 @@
+{
+"Any person at all.": ["73b42ac5d610"],
+"Back in bed, {name} snuggles under a cozy quilt.": ["da2248ac0bcb", 0.15, "{name}", 0.02, "0b0ab42121f9"],
+"He squeezes it tight.": ["1ab56756b086"],
+"So sing him soft.": ["ec3863415827"],
+"Thank you!”": ["5eb8cf060ae4"],
+"carrot": ["36d576f77ac9"],
+"“What a cozy shell!” says {name}.": ["a12ecbdb5d20", 0.02, "{name}."],
+"“You don’t see much of that!”": ["40c4baa83176"],
+"": []
+}

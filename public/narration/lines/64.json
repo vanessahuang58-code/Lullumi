@@ -1,0 +1,18 @@
+{
+"A fish leaps from the foam, its mouth is open wide!": ["aaee4e84b1f1"],
+"A human!” the monsters squeal, and they all hide behind the sofa.": ["bd1a9d86a905"],
+"A place with lots and lots of trees.": ["0c6b8a21a572"],
+"All the sea creatures gather around, worried.": ["e32a533c7f57"],
+"Don’t hide.”": ["a6a338dc2b3f"],
+"He flies up Mimi’s bandage-string, and oh, but it is fun!": ["84a7a218085f"],
+"He is amazing!": ["362fad6c899d"],
+"Hello, {name}.": ["4456f246a9ad", 0.15, "{name}."],
+"In come three cows and a pig, for the day.": ["c3921dfb5169"],
+"One jar’s still shut.": ["64e6cdb118c5"],
+"Pop, {name}!": ["b12f47c0b9ad", 0.15, "{name}."],
+"To be up on your feet.": ["53ea5bfcda5a"],
+"Up go Rosie and {name}.": ["e23793c8405d", 0.02, "{name}."],
+"{name} peeks with one eye and sees a faint sparkle in the doorway.": ["{name}", 0.05, "4e15781e9a3d"],
+"{name} tells the teacher the whole true story, then draws brand-new homework: a picture of the happy dinosaur family.": ["{name}", 0.02, "4333d7d5267c"],
+"": []
+}

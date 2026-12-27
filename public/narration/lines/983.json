@@ -1,0 +1,17 @@
+{
+"(UH-OH.)": ["d3dace644208"],
+"A jar falls.": ["e318a9689388"],
+"Ah… ah…": ["babd01367aaf"],
+"And nearer, and nearer, you hear the train come.": ["c4be7f2892ca"],
+"Clever {name}.": ["0aa57fc03509", 0.02, "{name}."],
+"He opens a door, and it creaks.": ["5783342b338c"],
+"How should {name} rescue Dream from the popcorn: dig her out, or eat a tunnel to her?": ["65c7838af3f5", 0.02, "{name}", 0.02, "38ddd0c49d16"],
+"Now {name} lies in the grass and watches the clouds float by.": ["d4123e19d345", 0.02, "{name}", 0.02, "7667c9d83336"],
+"One morning, {name} stretches up for the rainbow jar and accidentally bumps the shelf.": ["ab9ee4ef73ee", 0.15, "{name}", 0.02, "975ffce96756"],
+"Pablo puts on pink socks.": ["ed8cd9ced06d"],
+"That’s why there’s a dragon dance at New Year!”": ["94d6a501291d"],
+"With a spatula!": ["cab312d20212"],
+"unicorn": ["1824ccbe17ad"],
+"“And I’m ready for sleep.”": ["5ac50a2bd556"],
+"": []
+}

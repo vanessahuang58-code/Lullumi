@@ -1,0 +1,13 @@
+{
+"Back home, {name} snuggles beneath a cozy patchwork quilt.": ["75dec40e84cf", 0.15, "{name}", 0.02, "c97cf9e9462c"],
+"Close the lid there.": ["df0230fdb1b1"],
+"Hello.": ["402ba811d6e8"],
+"Not one here!": ["e5194d34234d"],
+"Suddenly, stars start falling, one after another, like sparkling raindrops!": ["8fce770a6888"],
+"The lowest part.": ["04be10f82d71"],
+"The silliest monsters in the world live in the crooked house on Pumpkin Street.": ["153b6f5175df"],
+"“Hello, Sparky,” says {name}.": ["82f2ee2aca39", 0.02, "{name}."],
+"“No, no.": ["c46681b881c7"],
+"“Uh-oh,” whispers Dream.": ["a7b11b2203b9"],
+"": []
+}

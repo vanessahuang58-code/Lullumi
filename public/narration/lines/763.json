@@ -1,0 +1,16 @@
+{
+"A tiny, tinkly sound, like a bell.": ["19e560484c28"],
+"Frankie laughs so hard that he hiccups an enormous, crackling spark straight into the lantern!": ["fddec5829940"],
+"It’s an egg, {name}.": ["8f8e3605c5a7", 0.15, "{name}."],
+"Letters wiggle around when she reads, so reading takes her longer.": ["d012486da67d"],
+"Someone who helps.": ["32ec22790ffb"],
+"The last star is hidden in a cave in the hills.": ["9ec015cba49a"],
+"The stars yawn, too, all in a sleepy row.": ["3df21b073b83"],
+"There’s a blanket here, a corner to tuck you in.": ["64808a1b52cb"],
+"We need our own sun.": ["93eba175a453"],
+"What would you wish for, {name}?": ["3fa880474d0c", 0.15, "{name}."],
+"boat": ["56f98591d574"],
+"“Hold on, Dream!” shouts {name}.": ["0023a5901ba8", 0.02, "{name}."],
+"“If we follow the sparkles, they'll lead us right to it.”": ["a2c2dfa4b622"],
+"": []
+}

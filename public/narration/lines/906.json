@@ -1,0 +1,9 @@
+{
+"A pot to grow a plant in.": ["7255fab35169"],
+"How should {name} chase the runaway mustache: with a butterfly net, or a big floppy hat?": ["be7a99d40f5b", 0.02, "{name}", 0.02, "2b60b5033b6f"],
+"In Pablo’s igloo, {name} helps build a flamingo costume with pink paper feathers, a cardboard neck and two wobbly stilts.": ["22bd919a53b9", 0.15, "{name}", 0.02, "895bfcff7a2a"],
+"Shiny and gray, like silver.": ["ed3fb127f237"],
+"{name} blows a quiet whisper-puff.": ["{name}", 0.02, "e826e8f8351f"],
+"{name} gives Dream a big high five.": ["{name}", 0.02, "524162cb5b59"],
+"": []
+}

@@ -1,0 +1,19 @@
+{
+"A hint that helps solve a mystery.": ["1d88b1c1feaa"],
+"Accidents he can’t control, and he’s embarrassed.": ["fdfd6e5a4689"],
+"But the spoon gets stuck.": ["1585090a938b"],
+"Dragon curls up and yawns.": ["e615e8a9b745"],
+"Hero {name} pops open a big umbrella, just in time.": ["ea932a8a1230", 0.02, "{name}", 0.04, "4f830c612dfa"],
+"He’s hungry.": ["43d848da66d0"],
+"Hic.": ["f68c88513bed"],
+"Knows how to make faraway people feel close: “We’re looking at the same moon right now.”": ["1d6d11efcb76"],
+"Out the door!": ["f61e3834ec63"],
+"She has little curly horns, rosy cheeks, and a woven wicker basket that bobs behind her like a balloon.": ["03b685f0ffd5"],
+"That says “scared”.": ["711a8d2a767c"],
+"The fairy keeps fluttering.": ["848090e8b0a6"],
+"To say you will truly do something.": ["06679675a436"],
+"You're never really alone.”": ["dc9d618ea902"],
+"{name} and Lucky follow the trail through the busy market, past piles of oranges, red envelopes and paper lanterns.": ["{name}", 0.02, "0d854a879dee"],
+"{name} tells the teacher what happened and draws new homework: the dinosaur family!": ["{name}", 0.03, "0d0be861d9ef"],
+"": []
+}

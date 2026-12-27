@@ -1,0 +1,19 @@
+{
+"A tablecloth’s shaking.": ["e657f621b584"],
+"At the very top, the clock's great hands stretch outward and become a bridge into the sky.": ["51e262a8d238"],
+"Drizzle, a cheeky drop of water, takes {name}, Lumi and Dream on the longest trip in the world: up into the clouds, down as rain and snow, along a river to the sea, and round again.": ["ff7c15c4245d", 0.02, "{name}", 0.15, "128bbbfc0236"],
+"I can spot a ladybug from the top of a tree, and read a book from across the meadow!”": ["743ed2d9aae8"],
+"I hold it with a special wrist bone that works like an extra thumb.”": ["0f3b81e530b5"],
+"It waves goodnight to {name}.": ["01c51c18b0bc", 0.02, "{name}."],
+"New foods and places feel scary.": ["f74d278e621e"],
+"Now {name} is as tiny as a ladybug, standing in a secret kingdom full of mushroom houses, a soft moss road, and butterflies who wave hello.": ["f7f82f1a2a0f", 0.02, "{name}", 0.02, "49a7cc7f6662"],
+"The cake jumps the hedge, with its candles all lit.": ["169d3b92cb67"],
+"There’s sand, and then sand, and then sand.": ["e09c76ffa51c"],
+"Wiggles is terrified, but takes a deep breath, stretches out longer than ever before, and grabs the glowing dewdrop!": ["705116026309"],
+"You untangle it, and WHOOSH, a gust lifts the kite, and you, high into the sky and far out over the sea!": ["31e76f2c1184"],
+"dog": ["578be26855dc"],
+"{name} reads about a dancing pig, and the Beast gets up and does a twirl.": ["{name}", 0.02, "3aef5c012ed8"],
+"“Penguins are so boring,” Pablo sighs, staring at a poster.": ["6927b5198d14"],
+"“Shine bright, little star,” whispers {name}.": ["ccd416346238", 0.02, "{name}."],
+"": []
+}

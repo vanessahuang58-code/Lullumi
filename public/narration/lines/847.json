@@ -1,0 +1,13 @@
+{
+"And then plop!": ["cae3ca856a7f"],
+"And there’s Witchy Winnie, whose spells always go wrong.": ["9b183a2ce02f"],
+"Best rain that’s fallen in all of their lives!": ["71db88d6a181"],
+"Bristles on a handle for hair or paint.": ["8c65ed66d7bd"],
+"The golden dragon dances and swirls down the street, with Lucky on its head and {name} marching alongside.": ["00174091eca8", 0.02, "{name}", 0.02, "22f1b89c864b"],
+"There’s glitter on cake, and there’s glitter on bird.": ["ffeff4aff945"],
+"They’re new!”": ["a866ca530667"],
+"You’re helped, and it’s, oh, a glimmer, a shimmer, a shine, and then GLOW!": ["f273ac693373"],
+"{name} carries the notes in cupped hands.": ["{name}", 0.02, "1aa595291c0f"],
+"{name} sits on a big spatula like a sled.": ["{name}", 0.02, "c6b0ebce343f"],
+"": []
+}
