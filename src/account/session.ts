@@ -199,7 +199,12 @@ export const backFromGooglePage = '/signed-in';
 const pendingConsentName = 'account.pendingConsent';
 
 /** How long that OK still counts, so an old tick never lands on a different account. */
-const pendingConsentLife = 60 * 60 * 1000;
+const pendingConsentLife = 15 * 60 * 1000;
+
+/** Forgets an OK waiting for a Google sign-in that didn't happen. */
+export function dropPendingConsent(): void {
+  forget(pendingConsentName);
+}
 
 export interface GoogleValues {
   /** The page to go on to once signed in. */
@@ -220,7 +225,9 @@ export async function startGoogle({
   here = globalThis.location.href,
 }: GoogleValues): Promise<void> {
   if (!googleReady) throw new AccountProblem('Google sign-in isn’t open yet.');
+  // Only this trip to Google carries an OK: one from an earlier trip never does.
   if (consentedAt) save(pendingConsentName, consentedAt);
+  else forget(pendingConsentName);
   // A sibling of the sign-up and login pages, so previews under /pr-N/ come back to themselves.
   const back = new URL(backFromGooglePage.slice(1), here);
   back.searchParams.set('next', next);

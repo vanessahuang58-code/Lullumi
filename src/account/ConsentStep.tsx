@@ -1,6 +1,6 @@
 import { useController } from '@data-client/react';
 import { Button, Inline, Stack, Text } from '@reactive/silk-native';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { StyleSheet } from 'react-native';
 
 import { ParentOk, PromiseList } from '@/family/PromiseList';
@@ -23,7 +23,16 @@ export function ConsentStep({
   const [ticked, setTicked] = useState(false);
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState('');
+  const [askingToRemove, setAskingToRemove] = useState(false);
   const running = useRef(false);
+  // A parent who leaves while this runs stays where they went.
+  const mounted = useRef(true);
+  useEffect(() => {
+    mounted.current = true;
+    return () => {
+      mounted.current = false;
+    };
+  }, []);
 
   async function run(work: () => Promise<unknown>, then: () => void) {
     if (running.current) return;
@@ -32,7 +41,7 @@ export function ConsentStep({
     setProblem('');
     try {
       await work();
-      then();
+      if (mounted.current) then();
     } catch (error) {
       setProblem(error instanceof AccountProblem ? error.message : somethingWentWrong);
     } finally {
@@ -67,20 +76,48 @@ export function ConsentStep({
           ⚠️ {problem}
         </Text>
       ) : null}
-      <Inline gap="3" justify="end" wrap="wrap">
-        <Button
-          variant="ghost"
-          tone="neutral"
-          size="lg"
-          disabled={busy}
-          onPress={() => void run(() => ctrl.fetch(deleteAccount), onDeleted)}
-        >
-          No thanks, remove my account
-        </Button>
-        <Button tone="accent" size="lg" disabled={busy} onPress={finish}>
-          Finish
-        </Button>
-      </Inline>
+      {askingToRemove ? (
+        <Stack gap="3">
+          <Text role="body">
+            Remove the account you just made? Your email goes away, and you can still use Lullumi
+            without an account.
+          </Text>
+          <Inline gap="3" justify="end" wrap="wrap">
+            <Button
+              variant="soft"
+              tone="neutral"
+              size="lg"
+              disabled={busy}
+              onPress={() => setAskingToRemove(false)}
+            >
+              Go back
+            </Button>
+            <Button
+              tone="accent"
+              size="lg"
+              disabled={busy}
+              onPress={() => void run(() => ctrl.fetch(deleteAccount), onDeleted)}
+            >
+              Yes, remove it
+            </Button>
+          </Inline>
+        </Stack>
+      ) : (
+        <Inline gap="3" justify="end" wrap="wrap">
+          <Button
+            variant="ghost"
+            tone="neutral"
+            size="lg"
+            disabled={busy}
+            onPress={() => setAskingToRemove(true)}
+          >
+            No thanks, remove my account
+          </Button>
+          <Button tone="accent" size="lg" disabled={busy} onPress={finish}>
+            Finish
+          </Button>
+        </Inline>
+      )}
     </Stack>
   );
 }

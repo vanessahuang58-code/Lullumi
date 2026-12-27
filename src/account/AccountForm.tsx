@@ -58,6 +58,18 @@ export function AccountForm({
   }, []);
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState('');
+  // Coming back from Google with the browser's Back button brings the page back
+  // as it was when it left, with the buttons still busy.
+  useEffect(() => {
+    if (Platform.OS !== 'web') return;
+    const restored = (event: PageTransitionEvent) => {
+      if (!event.persisted) return;
+      running.current = false;
+      setBusy(false);
+    };
+    globalThis.addEventListener('pageshow', restored);
+    return () => globalThis.removeEventListener('pageshow', restored);
+  }, []);
 
   const signingUp = mode === 'signup';
   const consented = consentedAt !== '';

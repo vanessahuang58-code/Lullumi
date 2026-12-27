@@ -6,7 +6,13 @@ import { StyleSheet } from 'react-native';
 
 import { ConsentStep } from '@/account/ConsentStep';
 import { nextPage } from '@/account/nextPage';
-import { AccountProblem, finishGoogle, somethingWentWrong } from '@/account/session';
+import {
+  AccountProblem,
+  dropPendingConsent,
+  finishGoogle,
+  getAccount,
+  somethingWentWrong,
+} from '@/account/session';
 import { Loaded } from '@/ui/Loaded';
 import { Page } from '@/ui/Page';
 import { Waiting } from '@/ui/Waiting';
@@ -40,22 +46,46 @@ function Finish() {
   const next = nextPage(params.next);
   const code = typeof params.code === 'string' ? params.code : '';
   const cancelled = typeof params.error === 'string';
-  const [step, setStep] = useState<Step>(code && !cancelled ? 'working' : 'problem');
+  const [step, setStep] = useState<Step>(cancelled ? 'problem' : 'working');
   const [problem, setProblem] = useState(
     cancelled ? 'Google sign-in was stopped before it finished.' : '',
   );
   // The one-time code works once, so it is never sent twice.
   const started = useRef(false);
+  // A parent who leaves while this runs stays where they went.
+  const mounted = useRef(true);
+  useEffect(() => {
+    mounted.current = true;
+    return () => {
+      mounted.current = false;
+    };
+  }, []);
 
   useEffect(() => {
-    if (started.current || !code || cancelled) return;
+    if (started.current) return;
     started.current = true;
-    ctrl.fetch(finishGoogle, { code }).then(
+    if (cancelled) {
+      // The OK ticked before leaving belongs to that trip only.
+      dropPendingConsent();
+      return;
+    }
+    // Without a code (a reload, once the code is used) the saved login says where to go.
+    const finished = code ? ctrl.fetch(finishGoogle, { code }) : ctrl.fetch(getAccount);
+    finished.then(
       (account) => {
-        if (account.consented) router.replace(next as never);
-        else setStep('consent');
+        if (!mounted.current) return;
+        if (!account.signedIn) {
+          setStep('problem');
+        } else if (account.consented) {
+          router.replace(next as never);
+        } else {
+          // The code is used up, so a reload doesn't try it again.
+          if (code) router.setParams({ code: undefined });
+          setStep('consent');
+        }
       },
       (error: unknown) => {
+        if (!mounted.current) return;
         setProblem(error instanceof AccountProblem ? error.message : somethingWentWrong);
         setStep('problem');
       },

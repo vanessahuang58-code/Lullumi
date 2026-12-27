@@ -6,6 +6,7 @@ import { save } from '@/storage/device';
 import {
   AccountProblem,
   deleteAccount,
+  dropPendingConsent,
   finishGoogle,
   getAccount,
   giveConsent,
@@ -218,6 +219,24 @@ describe('Google sign-in', () => {
     await finishGoogle({ code: 'first' });
     mockAuth.updateUser.mockClear();
     await expect(finishGoogle({ code: 'second' })).resolves.toMatchObject({ consented: false });
+    expect(mockAuth.updateUser).not.toHaveBeenCalled();
+  });
+
+  it('never carries an OK from an earlier trip to Google', async () => {
+    mockAuth.signInWithOAuth.mockResolvedValue({ data: {}, error: null });
+    await startGoogle({ next: '/', consentedAt: new Date().toISOString(), here });
+    await startGoogle({ next: '/', here });
+    mockAuth.exchangeCodeForSession.mockResolvedValue({ data: { user }, error: null });
+    await expect(finishGoogle({ code: 'abc' })).resolves.toMatchObject({ consented: false });
+    expect(mockAuth.updateUser).not.toHaveBeenCalled();
+  });
+
+  it('forgets the OK when the trip to Google is stopped', async () => {
+    mockAuth.signInWithOAuth.mockResolvedValue({ data: {}, error: null });
+    await startGoogle({ next: '/', consentedAt: new Date().toISOString(), here });
+    dropPendingConsent();
+    mockAuth.exchangeCodeForSession.mockResolvedValue({ data: { user }, error: null });
+    await expect(finishGoogle({ code: 'abc' })).resolves.toMatchObject({ consented: false });
     expect(mockAuth.updateUser).not.toHaveBeenCalled();
   });
 

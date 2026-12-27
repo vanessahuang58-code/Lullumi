@@ -107,6 +107,15 @@ function YourAccount() {
             </Button>
           </Inline>
         ) : null}
+        {account.signedIn && !account.consented ? (
+          <Inline>
+            <Link href={{ pathname: '/signup', params: { next: '/grown-ups' } }} asChild>
+              <Button tone="accent" size="sm">
+                Finish signing up
+              </Button>
+            </Link>
+          </Inline>
+        ) : null}
         {account.signedIn && !askingToDelete ? (
           <Inline>
             <Button
