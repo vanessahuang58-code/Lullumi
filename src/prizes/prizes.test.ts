@@ -78,7 +78,8 @@ describe('prizes', () => {
     expect(new Set(accessories.map((a) => a.name)).size).toBe(accessories.length);
     expect(new Set(hairColors.map(([name]) => name)).size).toBe(hairColors.length);
     for (const { of, only, sheet, frame, back } of accessories) {
-      if (!of) continue;
+      // Fire hair has a picture for each hairstyle instead (shop.test.ts).
+      if (!of || sheet === 'hair') continue;
       if (sheet === 'held') {
         expect(bagFor(frame)).toBeDefined();
         continue;

@@ -1,7 +1,7 @@
 import { Text } from '@reactive/silk-native';
 import { StyleSheet, View } from 'react-native';
 
-import { brand, playful, schemeSurfaces } from '@/theme/palette';
+import { brand, playful, schemeSurfaces, reward } from '@/theme/palette';
 import { StarIcon } from '@/ui/StarIcon';
 
 import { useStars } from './useStars';
@@ -32,7 +32,7 @@ const styles = StyleSheet.create({
     paddingLeft: 10,
     paddingRight: 16,
     borderRadius: 22,
-    backgroundColor: '#ffffff',
+    backgroundColor: reward.light,
     boxShadow: `0 2px 10px ${brand.nightShadow}`,
   },
   count: { fontFamily: playful, fontSize: 20, color: schemeSurfaces.light.textPrimary },

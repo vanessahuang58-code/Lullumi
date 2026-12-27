@@ -99,6 +99,12 @@ describe('finishing a book', () => {
 });
 
 describe('isAnimalBook', () => {
+  it('knows more than one of an animal, and not words that only look like it', () => {
+    expect(isAnimalBook({ title: 'The Three Wolves' })).toBe(true);
+    expect(isAnimalBook({ title: 'Two Foxes' })).toBe(true);
+    expect(isAnimalBook({ title: 'First-Rate Kites', blurb: 'It rates ten.' })).toBe(false);
+  });
+
   it('finds plenty of animal books, and leaves plenty out', () => {
     const animals = allStories.filter(isAnimalBook).length;
     expect(animals).toBeGreaterThan(100);

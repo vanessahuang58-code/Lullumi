@@ -6,6 +6,7 @@ import { getWordBank, WordBank } from '@/reading/wordBank';
 import {
   addReading,
   changeStickers,
+  savedBook,
   earnedBy,
   StickerBook,
   type Reading,
@@ -213,7 +214,7 @@ export function settle(
 
 /** Animals children meet in our books, as whole words. */
 const animalWords =
-  /\b(animal|ant|bat|bear|bee|beetle|bird|bunny|butterfly|calf|camel|cat|caterpillar|chameleon|cheetah|chick|chicken|cow|crab|cricket|crocodile|crow|cub|deer|dog|dolphin|donkey|dragonfly|duck|duckling|eagle|elephant|firefly|fish|fox|frog|giraffe|goat|goose|grasshopper|hamster|hare|hedgehog|hen|heron|hippo|horse|jellyfish|kangaroo|kitten|koala|ladybug|lamb|lion|lizard|llama|mole|monkey|moose|moth|mouse|narwhal|octopus|otter|owl|ox|panda|parrot|peacock|pelican|penguin|pig|piglet|pigeon|pony|porcupine|puppy|rabbit|raccoon|rat|raven|reindeer|rhino|rooster|seal|shark|sheep|sloth|snail|snake|sparrow|spider|squid|squirrel|stork|swan|tiger|toad|tortoise|turtle|walrus|whale|wolf|worm|yak|zebra)(e?s)?\b/i;
+  /\b(calves|geese|mice|oxen|wolves|(fish|fox|jellyfish|octopus|ox|walrus)(es)?|(animal|ant|bat|bear|bee|beetle|bird|bunny|butterfly|calf|camel|cat|caterpillar|chameleon|cheetah|chick|chicken|cow|crab|cricket|crocodile|crow|cub|deer|dog|dolphin|donkey|dragonfly|duck|duckling|eagle|elephant|firefly|frog|giraffe|goat|goose|grasshopper|hamster|hare|hedgehog|hen|heron|hippo|horse|kangaroo|kitten|koala|ladybug|lamb|lion|lizard|llama|mole|monkey|moose|moth|mouse|narwhal|otter|owl|panda|parrot|peacock|pelican|penguin|pig|piglet|pigeon|pony|porcupine|puppy|rabbit|raccoon|rat|raven|reindeer|rhino|rooster|seal|shark|sheep|sloth|snail|snake|sparrow|spider|squid|squirrel|stork|swan|tiger|toad|tortoise|turtle|whale|wolf|worm|yak|zebra)s?)\b/i;
 
 /** Whether a book's title or blurb is about an animal. */
 export const isAnimalBook = ({ title, blurb = '' }: { title: string; blurb?: string }) =>
@@ -223,7 +224,7 @@ const storyById = new Map(allStories.map((story) => [story.id, story]));
 
 const savedName = 'goals';
 
-function savedGoals(): GoalValues {
+export function savedGoals(): GoalValues {
   const {
     news: _,
     id: __,
@@ -289,6 +290,15 @@ export const pickGoal = new Endpoint(
   { schema: Goals, name: 'pickGoal', sideEffect: true },
 );
 
+/** Stars to try the shop with. Only the test site offers them (EXPO_PUBLIC_PREVIEW). */
+export const pretendStars = new Endpoint(
+  async (more: number) => {
+    const goals = savedGoals();
+    return saveGoals({ ...goals, stars: goals.stars + more });
+  },
+  { schema: Goals, name: 'pretendStars', sideEffect: true },
+);
+
 /**
  * Counts a book read to its end toward everything reading earns: stickers,
  * mystery prizes and goals. A book heard over and over earns again once the
@@ -296,7 +306,7 @@ export const pickGoal = new Endpoint(
  */
 export const finishReading = new Endpoint(
   async (reading: Reading) => {
-    const { reads } = changeStickers((now) => now);
+    const { reads } = savedBook();
     const earned = earnedBy(reading, reads);
     const stickers = changeStickers((now) => addReading(now, reading));
     if (earned === 'tryAloud') return { stickers, ...(await pay((goals) => goals)) };

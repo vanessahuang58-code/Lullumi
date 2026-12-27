@@ -98,6 +98,12 @@ export const lavender = {
 
 /** Stickers, stars and goals: gold for what is won, violet for what is picked. */
 export const reward = {
+  /** Cards and words that stand out from a softened painting, and the soft light round them. */
+  light: '#ffffff',
+  lightPanel: 'rgba(255, 255, 255, 0.94)',
+  cardGlow: '0 0 10px 2px rgba(255, 255, 255, 0.72), 0 0 28px 6px rgba(255, 255, 255, 0.44)',
+  pickedGlow: '0 0 12px 3px #ffffff, 0 0 36px 10px rgba(255, 255, 255, 0.66)',
+  meterTrack: 'rgba(255, 255, 255, 0.28)',
   star: '#ffc23d',
   wonPaper: '#fff3cf',
   wonGlow: 'rgba(255, 224, 143, 0.8)',
@@ -109,6 +115,9 @@ export const reward = {
   titleEdge: '#3b3a8d',
   /** Behind the cheer for a star. */
   cheer: 'rgba(42, 32, 104, 0.92)',
+  /** The golden light behind something just won. */
+  prizeLight:
+    'radial-gradient(circle at 50% 46%, #fff3c4 0%, #ffd97a 30%, rgba(246, 176, 74, 0.6) 55%, rgba(246, 176, 74, 0) 82%)',
   /** What shows before the softened painting loads. */
   haze: '#b9a5d8',
 } as const;

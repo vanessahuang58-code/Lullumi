@@ -1,5 +1,6 @@
+import { Pressable } from '@reactive/silk-native';
 import { useEffect, useRef, useState } from 'react';
-import { Pressable, StyleSheet, type PressableProps } from 'react-native';
+import { StyleSheet, type PressableProps } from 'react-native';
 import { GestureDetector, usePanGesture } from 'react-native-gesture-handler';
 import Animated, {
   useAnimatedStyle,
@@ -158,9 +159,6 @@ const styles = StyleSheet.create({
     left: 0,
     cursor: 'pointer',
     userSelect: 'none',
-    // The soft light that lifts it off the painting.
-    backgroundImage:
-      'radial-gradient(closest-side, rgba(255,255,255,0.69) 45%, rgba(255,255,255,0) 100%)',
   },
   front: { zIndex: 5 },
   // A mouse would otherwise drag the picture itself, as browsers do, instead of the sticker.

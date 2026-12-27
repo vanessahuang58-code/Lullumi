@@ -1,0 +1,211 @@
+import { useController, useSuspense } from '@data-client/react';
+import { Dialog, Inline, SilkProvider, Stack, Text, useReducedMotion } from '@reactive/silk-native';
+import { useState } from 'react';
+import { ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
+import Animated, { css } from 'react-native-reanimated';
+
+import heavenly from '@/assets/sounds/prize.mp3';
+import { closeUp } from '@/avatar/closeUp';
+import { KidWindow } from '@/avatar/Hero';
+import { getAvatarLook, saveAvatarLook, type LookValues } from '@/avatar/look';
+import { accessories } from '@/avatar/options';
+import { useSoundsOff } from '@/crew/sounds';
+import { playClip } from '@/games/sounds';
+import { getModeSettings } from '@/modes/settings';
+import { useStars } from '@/stickers/useStars';
+import { playful, reward, schemeSurfaces, storybook } from '@/theme/palette';
+import { themes } from '@/theme/themes';
+import { ReadToMe } from '@/ui/ReadToMe';
+import { SparkButton, SparkLink } from '@/ui/SparkLink';
+import { StarIcon } from '@/ui/StarIcon';
+
+import { buyItem, wearItem, type ShopItem } from './shop';
+
+const starWords = (n: number) => `${n} ${n === 1 ? 'star' : 'stars'}`;
+
+/**
+ * Something from the shop on the child's own character, to look at for as long as
+ * they like. Getting it takes a second tap that says what it costs, so no star is
+ * spent by accident.
+ */
+export function TryOn({
+  item,
+  owned,
+  onClose,
+}: {
+  readonly item: ShopItem;
+  readonly owned: boolean;
+  readonly onClose: () => void;
+}) {
+  const ctrl = useController();
+  const window = useWindowDimensions();
+  const still = useReducedMotion();
+  const look = useSuspense(getAvatarLook);
+  const { music } = useSuspense(getModeSettings);
+  const soundsOff = useSoundsOff();
+  const stars = useStars();
+  const [asking, setAsking] = useState(false);
+  const [got, setGot] = useState(false);
+  const [worn, setWorn] = useState(false);
+
+  const wearing = wearItem(look, item);
+  // A hat would hide the hair it is about.
+  const shown =
+    item.kind === 'hair'
+      ? { ...wearing, accessories: wearing.accessories.filter((a) => !accessories[a]?.hat) }
+      : wearing;
+  const missing = item.price - stars;
+  const [title, line] = got
+    ? ['It’s yours!', `You got the ${item.name}. Find it any time where you make your character.`]
+    : owned
+      ? [item.name, 'This one is already yours.']
+      : missing > 0
+        ? [item.name, `${starWords(missing)} to go. Books and goals give you stars!`]
+        : asking
+          ? [
+              `Trade ${starWords(item.price)}?`,
+              `You get the ${item.name}, and have ${starWords(-missing)} left.`,
+            ]
+          : [item.name, `It costs ${starWords(item.price)}.`];
+  const size = Math.min(300, window.width - 88, window.height * 0.42);
+
+  return (
+    <SilkProvider theme={themes.light}>
+      <Dialog.Root open onOpenChange={(open) => !open && onClose()}>
+        <Dialog.Content
+          style={{ width: Math.min(window.width - 24, 460), maxHeight: window.height - 24 }}
+        >
+          {/* The margin keeps the glow round buttons from being cut off. */}
+          <ScrollView style={styles.scroll} contentContainerStyle={styles.inside}>
+            <Stack gap="4" align="center">
+              <View style={[styles.mirror, got && styles.gotIt]}>
+                {got ? (
+                  <Animated.View aria-hidden style={[styles.light, !still && moving.shine]} />
+                ) : null}
+                <KidWindow
+                  look={shown}
+                  parts="all"
+                  view={viewOf(shown, item)}
+                  size={{ w: size, h: size }}
+                />
+              </View>
+              <Inline gap="3" align="center" justify="center" wrap="nowrap">
+                <View style={styles.words} aria-live="polite">
+                  <Dialog.Title size="lg" style={styles.title}>
+                    {title}
+                  </Dialog.Title>
+                  <Text style={styles.line}>{line}</Text>
+                </View>
+                <ReadToMe size="small" text={`${title}. ${line}`} label="Read this out loud" />
+              </Inline>
+              {!owned && !got && missing > 0 ? (
+                <View style={styles.saving}>
+                  <View style={styles.bar}>
+                    <View style={[styles.barFill, { width: `${(stars / item.price) * 100}%` }]} />
+                  </View>
+                  <StarIcon size={28} />
+                  <Text style={styles.count} accessible={false}>{`${stars} / ${item.price}`}</Text>
+                </View>
+              ) : null}
+              <Inline gap="3" justify="center" wrap="wrap">
+                {owned || got ? (
+                  look.made ? (
+                    <SparkButton
+                      disabled={worn}
+                      onPress={() => {
+                        setWorn(true);
+                        void ctrl.fetch(saveAvatarLook, wearing);
+                      }}
+                    >
+                      {worn ? 'You are wearing it!' : 'Wear it now'}
+                    </SparkButton>
+                  ) : (
+                    <SparkLink href="/avatar">Make my character</SparkLink>
+                  )
+                ) : missing > 0 ? (
+                  <SparkLink href="/library">📖 Find a book</SparkLink>
+                ) : asking ? (
+                  <SparkButton
+                    onPress={() => {
+                      setGot(true);
+                      if (music && !soundsOff) playClip(heavenly);
+                      void ctrl.fetch(buyItem, item);
+                    }}
+                  >
+                    Yes, get it!
+                  </SparkButton>
+                ) : (
+                  <SparkButton onPress={() => setAsking(true)}>Get it</SparkButton>
+                )}
+                <SparkButton
+                  soft
+                  onPress={() => (asking && !got && missing <= 0 ? setAsking(false) : onClose())}
+                >
+                  {asking && !got ? 'Not now' : 'Back to the shop'}
+                </SparkButton>
+              </Inline>
+            </Stack>
+          </ScrollView>
+        </Dialog.Content>
+      </Dialog.Root>
+    </SilkProvider>
+  );
+}
+
+/** Where to look on the character to see it: by the face, the hand or the whole outfit. */
+function viewOf({ kid, accessories: worn }: LookValues, { kind, name }: ShopItem) {
+  if (kind === 'outfit') return closeUp.whole[kid];
+  if (accessories.some((a) => a.name === name && a.place === 'bag')) return closeUp.bag[kid];
+  const high = worn.some((a) => accessories[a]?.tall || accessories[a]?.sheet === 'hair');
+  return closeUp[high ? 'head' : 'low'][kid];
+}
+
+/** The light behind it swells and settles as slowly as a breath: never a flash. */
+const shining = css.keyframes({
+  '0%': { opacity: 0.7 },
+  '50%': { opacity: 1 },
+  '100%': { opacity: 0.7 },
+});
+const moving = css.create({
+  shine: {
+    animationName: shining,
+    animationDuration: '4.8s',
+    animationIterationCount: 'infinite',
+    animationTimingFunction: 'ease-in-out',
+  },
+});
+
+const styles = StyleSheet.create({
+  scroll: { margin: -20 },
+  inside: { padding: 20 },
+  mirror: {
+    borderRadius: 28,
+    overflow: 'hidden',
+    borderWidth: 3,
+    borderColor: reward.slot,
+    backgroundColor: storybook.sky,
+  },
+  gotIt: {
+    borderColor: storybook.gold,
+    boxShadow: `0 0 18px ${storybook.goldGlow}, 0 0 56px 10px ${storybook.goldGlow}`,
+  },
+  light: { ...StyleSheet.absoluteFill, backgroundImage: reward.prizeLight },
+  words: { flexShrink: 1, gap: 4 },
+  title: { textAlign: 'center', fontFamily: playful, fontSize: 27, lineHeight: 32 },
+  line: {
+    textAlign: 'center',
+    fontSize: 17,
+    lineHeight: 23,
+    color: schemeSurfaces.light.textPrimary,
+  },
+  saving: { flexDirection: 'row', alignItems: 'center', gap: 8, width: '100%', maxWidth: 340 },
+  bar: {
+    flex: 1,
+    height: 16,
+    borderRadius: 8,
+    overflow: 'hidden',
+    backgroundColor: reward.track,
+  },
+  barFill: { height: '100%', borderRadius: 8, backgroundColor: reward.star },
+  count: { fontFamily: playful, fontSize: 17, color: schemeSurfaces.light.textPrimary },
+});

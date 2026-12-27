@@ -3,13 +3,16 @@ import bothHandbagBlue from '@/assets/avatar/prizes/both-handbag-blue.webp';
 import bothHandbagPink from '@/assets/avatar/prizes/both-handbag-pink.webp';
 import bothHandbagRed from '@/assets/avatar/prizes/both-handbag-red.webp';
 import bothPurseBlue from '@/assets/avatar/prizes/both-purse-blue.webp';
+import bothPurseLavender from '@/assets/avatar/prizes/both-purse-lavender.webp';
 import bothPurseMint from '@/assets/avatar/prizes/both-purse-mint.webp';
 import bothPursePink from '@/assets/avatar/prizes/both-purse-pink.webp';
+import boyAntlersSnowy from '@/assets/avatar/prizes/boy-antlers-snowy.webp';
 import boyBackpackBehindGreen from '@/assets/avatar/prizes/boy-backpackBehind-green.webp';
 import boyBackpackBehindRed from '@/assets/avatar/prizes/boy-backpackBehind-red.webp';
 import boyBackpackGreen from '@/assets/avatar/prizes/boy-backpack-green.webp';
 import boyBackpackRed from '@/assets/avatar/prizes/boy-backpack-red.webp';
 import boyBeanieBlack from '@/assets/avatar/prizes/boy-beanie-black.webp';
+import boyBeanieGalaxy from '@/assets/avatar/prizes/boy-beanie-galaxy.webp';
 import boyBeanieMint from '@/assets/avatar/prizes/boy-beanie-mint.webp';
 import boyBeaniePumpkin from '@/assets/avatar/prizes/boy-beanie-pumpkin.webp';
 import boyBeanieRed from '@/assets/avatar/prizes/boy-beanie-red.webp';
@@ -20,15 +23,22 @@ import boyBowBlack from '@/assets/avatar/prizes/boy-bow-black.webp';
 import boyBowBlue from '@/assets/avatar/prizes/boy-bow-blue.webp';
 import boyBowMint from '@/assets/avatar/prizes/boy-bow-mint.webp';
 import boyBowPurple from '@/assets/avatar/prizes/boy-bow-purple.webp';
+import boyBowRainbow from '@/assets/avatar/prizes/boy-bow-rainbow.webp';
 import boyBowRed from '@/assets/avatar/prizes/boy-bow-red.webp';
+import boyBowYellow from '@/assets/avatar/prizes/boy-bow-yellow.webp';
 import boyBowtieGreen from '@/assets/avatar/prizes/boy-bowtie-green.webp';
 import boyBowtiePurple from '@/assets/avatar/prizes/boy-bowtie-purple.webp';
 import boyBowtieRed from '@/assets/avatar/prizes/boy-bowtie-red.webp';
+import boyBowtieTeal from '@/assets/avatar/prizes/boy-bowtie-teal.webp';
 import boyBunnyChocolate from '@/assets/avatar/prizes/boy-bunny-chocolate.webp';
 import boyBunnyGrey from '@/assets/avatar/prizes/boy-bunny-grey.webp';
+import boyBunnyRainbow from '@/assets/avatar/prizes/boy-bunny-rainbow.webp';
 import boyButterflyGolden from '@/assets/avatar/prizes/boy-butterfly-golden.webp';
+import boyButterflyGreen from '@/assets/avatar/prizes/boy-butterfly-green.webp';
 import boyButterflyPink from '@/assets/avatar/prizes/boy-butterfly-pink.webp';
+import boyCapGalaxy from '@/assets/avatar/prizes/boy-cap-galaxy.webp';
 import boyCapGreen from '@/assets/avatar/prizes/boy-cap-green.webp';
+import boyCapOrange from '@/assets/avatar/prizes/boy-cap-orange.webp';
 import boyCapPink from '@/assets/avatar/prizes/boy-cap-pink.webp';
 import boyCapPurple from '@/assets/avatar/prizes/boy-cap-purple.webp';
 import boyCapRed from '@/assets/avatar/prizes/boy-cap-red.webp';
@@ -39,7 +49,11 @@ import boyFoxEarsMidnight from '@/assets/avatar/prizes/boy-foxEars-midnight.webp
 import boyFoxEarsSnow from '@/assets/avatar/prizes/boy-foxEars-snow.webp';
 import boyGoldChainRoseGold from '@/assets/avatar/prizes/boy-goldChain-rose-gold.webp';
 import boyGoldChainSilver from '@/assets/avatar/prizes/boy-goldChain-silver.webp';
+import boyGuitarCherry from '@/assets/avatar/prizes/boy-guitar-cherry.webp';
+import boyGuitarGalaxy from '@/assets/avatar/prizes/boy-guitar-galaxy.webp';
 import boyHeadphonesBlack from '@/assets/avatar/prizes/boy-headphones-black.webp';
+import boyHeadphonesOrange from '@/assets/avatar/prizes/boy-headphones-orange.webp';
+import boyHeadphonesRainbow from '@/assets/avatar/prizes/boy-headphones-rainbow.webp';
 import boyHeadphonesRed from '@/assets/avatar/prizes/boy-headphones-red.webp';
 import boyHeadphonesTeal from '@/assets/avatar/prizes/boy-headphones-teal.webp';
 import boyHeartBlue from '@/assets/avatar/prizes/boy-heart-blue.webp';
@@ -59,14 +73,20 @@ import boyMidnightBehindPurple from '@/assets/avatar/prizes/boy-midnightBehind-p
 import boyMidnightBehindRed from '@/assets/avatar/prizes/boy-midnightBehind-red.webp';
 import boyMidnightPurple from '@/assets/avatar/prizes/boy-midnight-purple.webp';
 import boyMidnightRed from '@/assets/avatar/prizes/boy-midnight-red.webp';
+import boyRoseCrownBlue from '@/assets/avatar/prizes/boy-roseCrown-blue.webp';
+import boyRosebandBlue from '@/assets/avatar/prizes/boy-roseband-blue.webp';
 import boyRoyalRoseGold from '@/assets/avatar/prizes/boy-royal-rose-gold.webp';
 import boyRoyalSilver from '@/assets/avatar/prizes/boy-royal-silver.webp';
 import boyScarfBehindBlack from '@/assets/avatar/prizes/boy-scarfBehind-black.webp';
 import boyScarfBehindBlue from '@/assets/avatar/prizes/boy-scarfBehind-blue.webp';
+import boyScarfBehindGalaxy from '@/assets/avatar/prizes/boy-scarfBehind-galaxy.webp';
 import boyScarfBehindPirateRed from '@/assets/avatar/prizes/boy-scarfBehind-pirate-red.webp';
+import boyScarfBehindSunset from '@/assets/avatar/prizes/boy-scarfBehind-sunset.webp';
 import boyScarfBlack from '@/assets/avatar/prizes/boy-scarf-black.webp';
 import boyScarfBlue from '@/assets/avatar/prizes/boy-scarf-blue.webp';
+import boyScarfGalaxy from '@/assets/avatar/prizes/boy-scarf-galaxy.webp';
 import boyScarfPirateRed from '@/assets/avatar/prizes/boy-scarf-pirate-red.webp';
+import boyScarfSunset from '@/assets/avatar/prizes/boy-scarf-sunset.webp';
 import boyStarBlue from '@/assets/avatar/prizes/boy-star-blue.webp';
 import boyStarNecklaceBlue from '@/assets/avatar/prizes/boy-starNecklace-blue.webp';
 import boyStarNecklaceSilver from '@/assets/avatar/prizes/boy-starNecklace-silver.webp';
@@ -83,7 +103,9 @@ import boyVelvetPurple from '@/assets/avatar/prizes/boy-velvet-purple.webp';
 import boyVelvetRed from '@/assets/avatar/prizes/boy-velvet-red.webp';
 import boyWitchBlack from '@/assets/avatar/prizes/boy-witch-black.webp';
 import boyWitchPurple from '@/assets/avatar/prizes/boy-witch-purple.webp';
+import girlAntlersSnowy from '@/assets/avatar/prizes/girl-antlers-snowy.webp';
 import girlBeanieBlack from '@/assets/avatar/prizes/girl-beanie-black.webp';
+import girlBeanieGalaxy from '@/assets/avatar/prizes/girl-beanie-galaxy.webp';
 import girlBeanieMint from '@/assets/avatar/prizes/girl-beanie-mint.webp';
 import girlBeaniePumpkin from '@/assets/avatar/prizes/girl-beanie-pumpkin.webp';
 import girlBeanieRed from '@/assets/avatar/prizes/girl-beanie-red.webp';
@@ -94,15 +116,22 @@ import girlBowBlack from '@/assets/avatar/prizes/girl-bow-black.webp';
 import girlBowBlue from '@/assets/avatar/prizes/girl-bow-blue.webp';
 import girlBowMint from '@/assets/avatar/prizes/girl-bow-mint.webp';
 import girlBowPurple from '@/assets/avatar/prizes/girl-bow-purple.webp';
+import girlBowRainbow from '@/assets/avatar/prizes/girl-bow-rainbow.webp';
 import girlBowRed from '@/assets/avatar/prizes/girl-bow-red.webp';
+import girlBowYellow from '@/assets/avatar/prizes/girl-bow-yellow.webp';
 import girlBowtieGreen from '@/assets/avatar/prizes/girl-bowtie-green.webp';
 import girlBowtiePurple from '@/assets/avatar/prizes/girl-bowtie-purple.webp';
 import girlBowtieRed from '@/assets/avatar/prizes/girl-bowtie-red.webp';
+import girlBowtieTeal from '@/assets/avatar/prizes/girl-bowtie-teal.webp';
 import girlBunnyChocolate from '@/assets/avatar/prizes/girl-bunny-chocolate.webp';
 import girlBunnyGrey from '@/assets/avatar/prizes/girl-bunny-grey.webp';
+import girlBunnyRainbow from '@/assets/avatar/prizes/girl-bunny-rainbow.webp';
 import girlButterflyGolden from '@/assets/avatar/prizes/girl-butterfly-golden.webp';
+import girlButterflyGreen from '@/assets/avatar/prizes/girl-butterfly-green.webp';
 import girlButterflyPink from '@/assets/avatar/prizes/girl-butterfly-pink.webp';
+import girlCapGalaxy from '@/assets/avatar/prizes/girl-cap-galaxy.webp';
 import girlCapGreen from '@/assets/avatar/prizes/girl-cap-green.webp';
+import girlCapOrange from '@/assets/avatar/prizes/girl-cap-orange.webp';
 import girlCapPink from '@/assets/avatar/prizes/girl-cap-pink.webp';
 import girlCapPurple from '@/assets/avatar/prizes/girl-cap-purple.webp';
 import girlCapRed from '@/assets/avatar/prizes/girl-cap-red.webp';
@@ -113,7 +142,11 @@ import girlFoxEarsMidnight from '@/assets/avatar/prizes/girl-foxEars-midnight.we
 import girlFoxEarsSnow from '@/assets/avatar/prizes/girl-foxEars-snow.webp';
 import girlGoldChainRoseGold from '@/assets/avatar/prizes/girl-goldChain-rose-gold.webp';
 import girlGoldChainSilver from '@/assets/avatar/prizes/girl-goldChain-silver.webp';
+import girlGuitarCherry from '@/assets/avatar/prizes/girl-guitar-cherry.webp';
+import girlGuitarGalaxy from '@/assets/avatar/prizes/girl-guitar-galaxy.webp';
 import girlHeadphonesBlack from '@/assets/avatar/prizes/girl-headphones-black.webp';
+import girlHeadphonesOrange from '@/assets/avatar/prizes/girl-headphones-orange.webp';
+import girlHeadphonesRainbow from '@/assets/avatar/prizes/girl-headphones-rainbow.webp';
 import girlHeadphonesRed from '@/assets/avatar/prizes/girl-headphones-red.webp';
 import girlHeadphonesTeal from '@/assets/avatar/prizes/girl-headphones-teal.webp';
 import girlHeartBlue from '@/assets/avatar/prizes/girl-heart-blue.webp';
@@ -133,14 +166,20 @@ import girlMidnightBehindPurple from '@/assets/avatar/prizes/girl-midnightBehind
 import girlMidnightBehindRed from '@/assets/avatar/prizes/girl-midnightBehind-red.webp';
 import girlMidnightPurple from '@/assets/avatar/prizes/girl-midnight-purple.webp';
 import girlMidnightRed from '@/assets/avatar/prizes/girl-midnight-red.webp';
+import girlRoseCrownBlue from '@/assets/avatar/prizes/girl-roseCrown-blue.webp';
+import girlRosebandBlue from '@/assets/avatar/prizes/girl-roseband-blue.webp';
 import girlRoyalRoseGold from '@/assets/avatar/prizes/girl-royal-rose-gold.webp';
 import girlRoyalSilver from '@/assets/avatar/prizes/girl-royal-silver.webp';
 import girlScarfBehindBlack from '@/assets/avatar/prizes/girl-scarfBehind-black.webp';
 import girlScarfBehindBlue from '@/assets/avatar/prizes/girl-scarfBehind-blue.webp';
+import girlScarfBehindGalaxy from '@/assets/avatar/prizes/girl-scarfBehind-galaxy.webp';
 import girlScarfBehindPirateRed from '@/assets/avatar/prizes/girl-scarfBehind-pirate-red.webp';
+import girlScarfBehindSunset from '@/assets/avatar/prizes/girl-scarfBehind-sunset.webp';
 import girlScarfBlack from '@/assets/avatar/prizes/girl-scarf-black.webp';
 import girlScarfBlue from '@/assets/avatar/prizes/girl-scarf-blue.webp';
+import girlScarfGalaxy from '@/assets/avatar/prizes/girl-scarf-galaxy.webp';
 import girlScarfPirateRed from '@/assets/avatar/prizes/girl-scarf-pirate-red.webp';
+import girlScarfSunset from '@/assets/avatar/prizes/girl-scarf-sunset.webp';
 import girlStarBlue from '@/assets/avatar/prizes/girl-star-blue.webp';
 import girlStarNecklaceBlue from '@/assets/avatar/prizes/girl-starNecklace-blue.webp';
 import girlStarNecklaceSilver from '@/assets/avatar/prizes/girl-starNecklace-silver.webp';
@@ -166,21 +205,29 @@ export const prizeArt: Readonly<Record<string, Readonly<Partial<Record<Kid, numb
   'cap:Green': { girl: girlCapGreen, boy: boyCapGreen },
   'cap:Purple': { girl: girlCapPurple, boy: boyCapPurple },
   'cap:Pink': { girl: girlCapPink, boy: boyCapPink },
+  'cap:Orange': { girl: girlCapOrange, boy: boyCapOrange },
+  'cap:Galaxy': { girl: girlCapGalaxy, boy: boyCapGalaxy },
   'beanie:Red': { girl: girlBeanieRed, boy: boyBeanieRed },
   'beanie:Sky blue': { girl: girlBeanieSkyBlue, boy: boyBeanieSkyBlue },
   'beanie:Mint': { girl: girlBeanieMint, boy: boyBeanieMint },
   'beanie:Black': { girl: girlBeanieBlack, boy: boyBeanieBlack },
   'beanie:Pumpkin': { girl: girlBeaniePumpkin, boy: boyBeaniePumpkin },
+  'beanie:Galaxy': { girl: girlBeanieGalaxy, boy: boyBeanieGalaxy },
   'headphones:Teal': { girl: girlHeadphonesTeal, boy: boyHeadphonesTeal },
   'headphones:Red': { girl: girlHeadphonesRed, boy: boyHeadphonesRed },
   'headphones:Black': { girl: girlHeadphonesBlack, boy: boyHeadphonesBlack },
+  'headphones:Orange': { girl: girlHeadphonesOrange, boy: boyHeadphonesOrange },
+  'headphones:Rainbow': { girl: girlHeadphonesRainbow, boy: boyHeadphonesRainbow },
   'bow:Blue': { girl: girlBowBlue, boy: boyBowBlue },
   'bow:Purple': { girl: girlBowPurple, boy: boyBowPurple },
   'bow:Red': { girl: girlBowRed, boy: boyBowRed },
   'bow:Mint': { girl: girlBowMint, boy: boyBowMint },
   'bow:Black': { girl: girlBowBlack, boy: boyBowBlack },
+  'bow:Yellow': { girl: girlBowYellow, boy: boyBowYellow },
+  'bow:Rainbow': { girl: girlBowRainbow, boy: boyBowRainbow },
   'butterfly:Golden': { girl: girlButterflyGolden, boy: boyButterflyGolden },
   'butterfly:Pink': { girl: girlButterflyPink, boy: boyButterflyPink },
+  'butterfly:Green': { girl: girlButterflyGreen, boy: boyButterflyGreen },
   'heart:Pink': { girl: girlHeartPink, boy: boyHeartPink },
   'heart:Purple': { girl: girlHeartPurple, boy: boyHeartPurple },
   'heart:Blue': { girl: girlHeartBlue, boy: boyHeartBlue },
@@ -202,6 +249,10 @@ export const prizeArt: Readonly<Record<string, Readonly<Partial<Record<Kid, numb
   'scarfBehind:Blue': { girl: girlScarfBehindBlue, boy: boyScarfBehindBlue },
   'scarf:Black': { girl: girlScarfBlack, boy: boyScarfBlack },
   'scarfBehind:Black': { girl: girlScarfBehindBlack, boy: boyScarfBehindBlack },
+  'scarf:Sunset': { girl: girlScarfSunset, boy: boyScarfSunset },
+  'scarfBehind:Sunset': { girl: girlScarfBehindSunset, boy: boyScarfBehindSunset },
+  'scarf:Galaxy': { girl: girlScarfGalaxy, boy: boyScarfGalaxy },
+  'scarfBehind:Galaxy': { girl: girlScarfBehindGalaxy, boy: boyScarfBehindGalaxy },
   'velvet:Red': { girl: girlVelvetRed, boy: boyVelvetRed },
   'velvet:Blue': { girl: girlVelvetBlue, boy: boyVelvetBlue },
   'velvet:Purple': { girl: girlVelvetPurple, boy: boyVelvetPurple },
@@ -210,6 +261,7 @@ export const prizeArt: Readonly<Record<string, Readonly<Partial<Record<Kid, numb
   'knot:Lavender': { girl: girlKnotLavender, boy: boyKnotLavender },
   'bunny:Grey': { girl: girlBunnyGrey, boy: boyBunnyGrey },
   'bunny:Chocolate': { girl: girlBunnyChocolate, boy: boyBunnyChocolate },
+  'bunny:Rainbow': { girl: girlBunnyRainbow, boy: boyBunnyRainbow },
   'kitty:Black': { girl: girlKittyBlack, boy: boyKittyBlack },
   'kitty:White': { girl: girlKittyWhite, boy: boyKittyWhite },
   'kitty:Ginger': { girl: girlKittyGinger, boy: boyKittyGinger },
@@ -220,6 +272,7 @@ export const prizeArt: Readonly<Record<string, Readonly<Partial<Record<Kid, numb
   'bowtie:Red': { girl: girlBowtieRed, boy: boyBowtieRed },
   'bowtie:Green': { girl: girlBowtieGreen, boy: boyBowtieGreen },
   'bowtie:Purple': { girl: girlBowtiePurple, boy: boyBowtiePurple },
+  'bowtie:Teal': { girl: girlBowtieTeal, boy: boyBowtieTeal },
   'goldChain:Silver': { girl: girlGoldChainSilver, boy: boyGoldChainSilver },
   'goldChain:Rose gold': { girl: girlGoldChainRoseGold, boy: boyGoldChainRoseGold },
   'starNecklace:Silver': { girl: girlStarNecklaceSilver, boy: boyStarNecklaceSilver },
@@ -235,6 +288,7 @@ export const prizeArt: Readonly<Record<string, Readonly<Partial<Record<Kid, numb
   'purse:Pink': { girl: bothPursePink, boy: bothPursePink },
   'purse:Mint': { girl: bothPurseMint, boy: bothPurseMint },
   'purse:Blue': { girl: bothPurseBlue, boy: bothPurseBlue },
+  'purse:Lavender': { girl: bothPurseLavender, boy: bothPurseLavender },
   'backpack:Red': { boy: boyBackpackRed },
   'backpackBehind:Red': { boy: boyBackpackBehindRed },
   'backpack:Green': { boy: boyBackpackGreen },
@@ -246,6 +300,11 @@ export const prizeArt: Readonly<Record<string, Readonly<Partial<Record<Kid, numb
   'witch:Black': { girl: girlWitchBlack, boy: boyWitchBlack },
   'midnightBehind:Black': { girl: girlMidnightBehindBlack, boy: boyMidnightBehindBlack },
   'witch:Purple': { girl: girlWitchPurple, boy: boyWitchPurple },
+  'roseband:Blue': { girl: girlRosebandBlue, boy: boyRosebandBlue },
+  'roseCrown:Blue': { girl: girlRoseCrownBlue, boy: boyRoseCrownBlue },
+  'antlers:Snowy': { girl: girlAntlersSnowy, boy: boyAntlersSnowy },
+  'guitar:Cherry': { girl: girlGuitarCherry, boy: boyGuitarCherry },
+  'guitar:Galaxy': { girl: girlGuitarGalaxy, boy: boyGuitarGalaxy },
 };
 
 /** Where the witch's hat sits on each kid. */

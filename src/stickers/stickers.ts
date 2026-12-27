@@ -113,7 +113,7 @@ export const pageStars = (stickers: readonly Sticker[]) =>
 
 const savedName = 'stickers';
 
-function savedBook(): BookValues {
+export function savedBook(): BookValues {
   const { stickers, reads } = StickerBook.process({
     ...loadSaved<Partial<StickerBook>>(savedName),
   });
@@ -144,15 +144,14 @@ export const placeSticker = new Endpoint(
   { schema: StickerBook, name: 'placeSticker', sideEffect: true },
 );
 
-/** The claw machine's catch: the friend on the first sticker still waiting for its place. */
+/** The claw machine's catch: the friend on the sticker just won, unless it is already on its page. */
 export const chooseFriend = new Endpoint(
   async (friend: StickerFriend) =>
-    changeStickers((now) => {
-      const next = now.stickers.findIndex(({ at }) => !at);
-      return {
-        ...now,
-        stickers: now.stickers.map((sticker, i) => (i === next ? { ...sticker, friend } : sticker)),
-      };
-    }),
+    changeStickers((now) => ({
+      ...now,
+      stickers: now.stickers.map((sticker, i) =>
+        i === now.stickers.length - 1 && !sticker.at ? { ...sticker, friend } : sticker,
+      ),
+    })),
   { schema: StickerBook, name: 'chooseFriend', sideEffect: true },
 );

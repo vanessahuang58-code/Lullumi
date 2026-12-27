@@ -6,6 +6,7 @@ import { StyleSheet, View } from 'react-native';
 import Animated, { css } from 'react-native-reanimated';
 
 import heavenly from '@/assets/sounds/prize.mp3';
+import { closeUp } from '@/avatar/closeUp';
 import { KidWindow } from '@/avatar/Hero';
 import { getAvatarLook, saveAvatarLook } from '@/avatar/look';
 import { accessories, type Kid } from '@/avatar/options';
@@ -15,7 +16,7 @@ import { useSoundsOff } from '@/crew/sounds';
 import { playClip } from '@/games/sounds';
 import type { Language } from '@/language/language';
 import { getModeSettings } from '@/modes/settings';
-import { brand, storybook } from '@/theme/palette';
+import { brand, reward, storybook } from '@/theme/palette';
 import { Image } from '@/ui/Image';
 import { ReadToMe } from '@/ui/ReadToMe';
 
@@ -255,15 +256,10 @@ function Boxes({
 
 const revealSize = 230;
 
-/** Where to look on each kid to see a prize, as [x, y, width]: bags hang low, the rest is by the face. */
-const views = {
-  head: { girl: [-14, -110, 372], boy: [-22, -96, 372] },
-  bag: { girl: [30, 170, 330], boy: [-10, 210, 390] },
-} as const;
-
-function revealView(kid: Kid, { name }: Prize): readonly [number, number, number] {
+/** Where to look on each kid to see a prize: bags hang low, the rest is by the face. */
+function revealView(kid: Kid, { name }: Prize) {
   const bag = accessories.some((a) => a.name === name && a.place === 'bag');
-  return views[bag ? 'bag' : 'head'][kid];
+  return closeUp[bag ? 'bag' : 'head'][kid];
 }
 
 const bows = ['bow:Blue', 'bow:Red', 'bow:Purple'] as const;
@@ -362,8 +358,7 @@ const styles = StyleSheet.create({
   },
   light: {
     ...StyleSheet.absoluteFill,
-    backgroundImage:
-      'radial-gradient(circle at 50% 46%, #fff3c4 0%, #ffd97a 30%, rgba(246, 176, 74, 0.6) 55%, rgba(246, 176, 74, 0) 82%)',
+    backgroundImage: reward.prizeLight,
   },
 });
 const moving = css.create({
