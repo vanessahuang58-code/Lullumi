@@ -44,10 +44,18 @@ export function rememberedEmail(): string {
   return remembersLogin() ? (loadSaved<string>(emailName) ?? '') : '';
 }
 
+/** Where this tab puts a new login: 'device' keeps it, 'tab' ends it with the tab. */
+const placeName = 'account.place';
+
+/** Chooses, for this tab only, where the login about to be made is kept. */
+function placeNextLogin(on: boolean): void {
+  forNow.save(placeName, on ? 'device' : 'tab');
+}
+
 /**
- * Sets whether this device remembers the parent before a login is written,
- * so the login lands in the right place. Only the email is remembered: the
- * password is left to the browser's or phone's own password saver.
+ * After a login works, keeps the parent's choice as the tick box's default
+ * and, when they want it, their email for next time. The password is left to
+ * the browser's or phone's own password saver.
  */
 function remember(on: boolean, email: string): void {
   save(rememberName, on);
@@ -62,21 +70,20 @@ function accounts(): SupabaseClient {
   client ??= createClient(supabaseUrl, supabasePublishableKey, {
     auth: {
       // A remembered login stays on this device with the rest of Lullumi's
-      // saves; any other lasts until the browser tab closes.
+      // saves; any other lasts until the browser tab closes. A login that is
+      // already kept stays where it is, so another tab's choice never moves it.
       storage: {
         getItem: (key) => forNow.load(key) ?? loadSaved<string>(key) ?? null,
         setItem: (key, value) => {
-          if (remembersLogin()) {
-            save(key, value);
-            forNow.forget(key);
-          } else {
-            forNow.save(key, value);
-            forget(key);
-          }
+          const forThisTab =
+            forNow.load(key) !== null ||
+            (loadSaved<string>(key) === undefined && forNow.load(placeName) === 'tab');
+          if (forThisTab) forNow.save(key, value);
+          else save(key, value);
         },
         removeItem: (key) => {
-          forNow.forget(key);
-          forget(key);
+          if (forNow.load(key) !== null) forNow.forget(key);
+          else forget(key);
         },
       },
       persistSession: true,
@@ -159,7 +166,7 @@ export const signUp = new Endpoint(
     consentedAt = new Date().toISOString(),
     rememberMe = true,
   }: SignUpValues) => {
-    remember(rememberMe, email);
+    placeNextLogin(rememberMe);
     const { data, error } = await accounts().auth.signUp({
       email: email.trim(),
       password,
@@ -174,6 +181,7 @@ export const signUp = new Endpoint(
     // With email confirmation on, the account waits for the parent's click.
     if (!data.session)
       throw new AccountProblem('Check your email and tap the link we sent, then log in here.');
+    remember(rememberMe, email);
     return fromUser(data.user);
   },
   { schema: Account, name: 'signUp', sideEffect: true },
@@ -188,12 +196,13 @@ export interface LogInValues {
 
 export const logIn = new Endpoint(
   async ({ email, password, rememberMe = true }: LogInValues) => {
-    remember(rememberMe, email);
+    placeNextLogin(rememberMe);
     const { data, error } = await accounts().auth.signInWithPassword({
       email: email.trim(),
       password,
     });
     if (error) throw explain(error);
+    remember(rememberMe, email);
     return fromUser(data.user);
   },
   { schema: Account, name: 'logIn', sideEffect: true },

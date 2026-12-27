@@ -212,6 +212,7 @@ describe('remember me', () => {
     mockAuth.signInWithPassword.mockResolvedValue(ok);
     await logIn({ email: 'parent@example.com', password: 'moonbeam' });
     storage().setItem(loginKey, 'old token');
+    storage().removeItem(loginKey);
     await logIn({ email: 'parent@example.com', password: 'moonbeam', rememberMe: false });
     storage().setItem(loginKey, 'token');
     expect(savedFor(localStorage)).toBe(0);
@@ -219,6 +220,34 @@ describe('remember me', () => {
     expect(storage().getItem(loginKey)).toBe('token');
     expect(remembersLogin()).toBe(false);
     expect(rememberedEmail()).toBe('');
+  });
+
+  it('keeps a tab’s login where it is when another tab chooses differently', async () => {
+    mockAuth.signInWithPassword.mockResolvedValue(ok);
+    await logIn({ email: 'parent@example.com', password: 'moonbeam', rememberMe: false });
+    storage().setItem(loginKey, 'token');
+    // Another tab ticks the box and logs in: the shared choice flips.
+    localStorage.setItem(
+      Object.keys(localStorage).find((k) => k.endsWith('account.remember'))!,
+      'true',
+    );
+    storage().setItem(loginKey, 'refreshed token');
+    expect(savedFor(localStorage)).toBe(0);
+    expect(storage().getItem(loginKey)).toBe('refreshed token');
+  });
+
+  it('changes nothing when the login fails', async () => {
+    mockAuth.signInWithPassword.mockResolvedValue(ok);
+    await logIn({ email: 'parent@example.com', password: 'moonbeam' });
+    mockAuth.signInWithPassword.mockResolvedValue({
+      data: { user: null, session: null },
+      error: { message: 'Invalid login credentials', code: 'invalid_credentials' },
+    });
+    await expect(
+      logIn({ email: 'typo@example.com', password: 'nope', rememberMe: false }),
+    ).rejects.toBeInstanceOf(AccountProblem);
+    expect(remembersLogin()).toBe(true);
+    expect(rememberedEmail()).toBe('parent@example.com');
   });
 
   it('applies to sign-up too', async () => {
@@ -229,7 +258,7 @@ describe('remember me', () => {
     expect(rememberedEmail()).toBe('parent@example.com');
   });
 
-  it('removes a login from both places', async () => {
+  it('removes a login from where it is kept', async () => {
     mockAuth.signInWithPassword.mockResolvedValue(ok);
     await logIn({ email: 'parent@example.com', password: 'moonbeam' });
     storage().setItem(loginKey, 'token');
