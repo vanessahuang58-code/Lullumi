@@ -130,7 +130,7 @@ def slug(name):
 
 def main():
     out.mkdir(parents=True, exist_ok=True)
-    art, jobs = {}, []
+    art, alone, jobs = {}, {}, []
     for frame, recipe in recipes.items():
         # The witch's hat is the Midnight hat with a new point.
         base = "midnight" if frame == "witch" else frame
@@ -146,19 +146,27 @@ def main():
                     file = f"{kid}-{piece}-{slug(name)}.webp"
                     jobs.append((source, kid, recipe, color, out / file))
                     art.setdefault(f"{piece}:{name}", {})[kid] = file
+            # Its picture off the child, where it has one of its own (alone.py).
+            if (source := pieces / f"alone-{base}.webp").exists():
+                file = f"alone-{base}-{slug(name)}.webp"
+                jobs.append((source, "alone", recipe, color, out / file))
+                alone[f"{frame}:{name}"] = file
     with ProcessPoolExecutor() as pool:
         list(pool.map(paint, jobs))
     imports, entries = [], []
+
+    def imported(file):
+        words = file[:-5].split("-")
+        variable = words[0] + "".join(w[0].upper() + w[1:] for w in words[1:])
+        imports.append(f"import {variable} from '@/assets/avatar/prizes/{file}';")
+        return variable
+
     for key, files in art.items():
-        named = {}
-        for kid, file in files.items():
-            words = file[:-5].split("-")
-            variable = words[0] + "".join(w[0].upper() + w[1:] for w in words[1:])
-            imports.append(f"import {variable} from '@/assets/avatar/prizes/{file}';")
-            named[kid] = variable
+        named = {kid: imported(file) for kid, file in files.items()}
         if "both" in named:
             named = {"girl": named["both"], "boy": named["both"]}
         entries.append(f"  '{key}': {{ {', '.join(f'{k}: {v}' for k, v in named.items())} }},")
+    alones = [f"  '{key}': {imported(file)},\n" for key, file in alone.items()]
     fits = json.loads((root / "src/avatar/pieces.json").read_text())["midnight"]
     boxes = []
     for kid, (x, y, w, h) in fits.items():
@@ -173,6 +181,10 @@ def main():
         + "export const prizeArt: Readonly<Record<string, Readonly<Partial<Record<Kid, number>>>>> = {\n"
         + "\n".join(entries)
         + "\n};\n\n"
+        + "/** The ones with a picture of their own for showing off the child. */\n"
+        + "export const alonePrizeArt: Readonly<Record<string, number>> = {\n"
+        + "".join(alones)
+        + "};\n\n"
         + "/** Where the witch's hat sits on each kid. */\n"
         + "export const witchFit: Readonly<Record<Kid, readonly [number, number, number, number]>> = {\n"
         + "".join(boxes)

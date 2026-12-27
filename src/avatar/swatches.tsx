@@ -36,6 +36,7 @@ import {
 } from './options';
 import { markingInk } from './PetLayers';
 import { bagFor, pieceFor } from './pieces';
+import { alonePrizeArt } from './prizeArt';
 import type { Option } from './OptionRow';
 
 type Size = { readonly w: number; readonly h: number };
@@ -123,6 +124,33 @@ export function accessoryOption(accessory: Accessory, kid: Kid, skin: string): O
     label: accessory.name,
     render: (size) => <AccessoryPicture accessory={accessory} kid={kid} skin={skin} size={size} />,
   };
+}
+
+/** An accessory by itself, large: its own picture when the way it is worn leaves some out. */
+export function AccessoryAlone({
+  accessory,
+  kid,
+  skin,
+  size,
+}: {
+  readonly accessory: Accessory;
+  readonly kid: Kid;
+  /** The colour of a hand holding it. */
+  readonly skin: string;
+  readonly size: Size;
+}) {
+  const own = alonePrizeArt[accessory.frame];
+  if (!own) return <AccessoryPicture accessory={accessory} kid={kid} skin={skin} size={size} />;
+  return (
+    <View style={styles.middle}>
+      <Image
+        source={own}
+        style={{ width: size.w * 0.82, height: size.h * 0.8 }}
+        contentFit="contain"
+        accessible={false}
+      />
+    </View>
+  );
 }
 
 function AccessoryPicture({

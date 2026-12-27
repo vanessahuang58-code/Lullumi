@@ -7,10 +7,11 @@ import Animated, { css } from 'react-native-reanimated';
 
 import heavenly from '@/assets/sounds/prize.mp3';
 import { KidWindow } from '@/avatar/Hero';
-import { getAvatarLook, saveAvatarLook } from '@/avatar/look';
-import { accessories, type Kid } from '@/avatar/options';
+import { getAvatarLook, saveAvatarLook, type LookValues } from '@/avatar/look';
+import { accessories, skinTones, type Kid } from '@/avatar/options';
 import { pieceFor } from '@/avatar/pieces';
 import type { PrizeTheme } from '@/avatar/prizeItems';
+import { AccessoryAlone } from '@/avatar/swatches';
 import { useSoundsOff } from '@/crew/sounds';
 import { playClip } from '@/games/sounds';
 import type { Language } from '@/language/language';
@@ -137,7 +138,6 @@ function Boxes({
   if (prizes.length === 0) return otherwise;
 
   if (won) {
-    const wearing = wearPrize(look, won);
     return (
       <Stack gap="4" align="center" style={styles.full}>
         <Inline gap="3" align="center" justify="center" wrap="nowrap">
@@ -153,12 +153,7 @@ function Boxes({
         </Inline>
         <Animated.View style={[styles.reveal, !still && moving.popIn]}>
           <Animated.View aria-hidden style={[styles.light, !still && moving.shine]} />
-          <KidWindow
-            look={wearing}
-            parts="all"
-            view={revealView(look.kid, won)}
-            size={{ w: revealSize, h: revealSize }}
-          />
+          <PrizePicture prize={won} look={look} />
         </Animated.View>
         <Inline gap="3" justify="center" wrap="wrap">
           {!look.made ? (
@@ -175,7 +170,7 @@ function Boxes({
               disabled={worn}
               onPress={() => {
                 setWorn(true);
-                void ctrl.fetch(saveAvatarLook, wearing);
+                void ctrl.fetch(saveAvatarLook, wearPrize(look, won));
               }}
             >
               {worn ? words.wearing : words.wear}
@@ -242,19 +237,35 @@ function Boxes({
   );
 }
 
-const revealSize = 230;
+const revealSize = { w: 230, h: 230 } as const;
 
-/** Where to look on each kid to see a prize, as [x, y, width]: bags hang low, an outfit shows whole, the rest is by the face. */
+/** Where to look on each kid to see a prize, as [x, y, width]: hair by the face, an outfit whole. */
 const views = {
-  head: { girl: [-14, -110, 372], boy: [-22, -96, 372] },
-  bag: { girl: [30, 170, 330], boy: [-10, 210, 390] },
+  hair: { girl: [-14, -110, 372], boy: [-22, -96, 372] },
   outfit: { girl: [-94, -16, 594], boy: [-190, -14, 750] },
-} as const;
+} as const satisfies Record<string, Readonly<Record<Kid, readonly [number, number, number]>>>;
 
-function revealView(kid: Kid, { kind, name }: Prize): readonly [number, number, number] {
-  if (kind === 'outfit') return views.outfit[kid];
-  const bag = accessories.some((a) => a.name === name && a.place === 'bag');
-  return views[bag ? 'bag' : 'head'][kid];
+/** What was won: an accessory by itself (Vanessa, 12-27), hair or an outfit on the child's character. */
+function PrizePicture({ prize, look }: { readonly prize: Prize; readonly look: LookValues }) {
+  if (prize.kind === 'accessory')
+    return (
+      <View style={styles.picture}>
+        <AccessoryAlone
+          accessory={accessories.find((a) => a.name === prize.name)!}
+          kid={look.kid}
+          skin={skinTones[look.skin]![1]}
+          size={revealSize}
+        />
+      </View>
+    );
+  return (
+    <KidWindow
+      look={wearPrize(look, prize)}
+      parts="all"
+      view={views[prize.kind][look.kid]}
+      size={revealSize}
+    />
+  );
 }
 
 const bows = ['bow:Blue', 'bow:Red', 'bow:Purple'] as const;
@@ -306,6 +317,7 @@ const shining = css.keyframes({
 });
 
 const styles = StyleSheet.create({
+  picture: { width: revealSize.w, height: revealSize.h },
   full: { width: '100%' },
   center: { textAlign: 'center' },
   shrink: { flexShrink: 1 },
