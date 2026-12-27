@@ -1,3 +1,4 @@
+import { heroPageSide, type HeroLayer } from '@/heroes/heroArt';
 import type { Picture } from '@/reader/books';
 import { pageSide, type Scene } from '@/reader/starring';
 import { drawStickers, stickerSources } from '@/reader/stickerCanvas';
@@ -104,6 +105,24 @@ export async function pictureWithChild(scene: Scene, look: StickerLook): Promise
   const page = canvas.getContext('2d')!;
   page.drawImage(sheets.get(scene.page)!, 0, 0, pageSide, pageSide);
   drawStickers(page, scene, look, sheets);
+  return canvas.toDataURL('image/jpeg', 0.92);
+}
+
+/** A page with the visitor's own child in it, as one picture for the printer: `HeroLayers` drawn on a canvas. */
+export async function pictureOfLayers(layers: readonly HeroLayer[]): Promise<string> {
+  const images = await Promise.all(layers.map((layer) => loadImage(layer.source)));
+  const canvas = document.createElement('canvas');
+  canvas.width = heroPageSide;
+  canvas.height = heroPageSide;
+  const page = canvas.getContext('2d')!;
+  page.scale(heroPageSide, heroPageSide);
+  layers.forEach(({ x, y, width, height, turn }, i) => {
+    page.save();
+    page.translate(x + width / 2, y + height / 2);
+    page.rotate((turn * Math.PI) / 180);
+    page.drawImage(images[i]!, -width / 2, -height / 2, width, height);
+    page.restore();
+  });
   return canvas.toDataURL('image/jpeg', 0.92);
 }
 

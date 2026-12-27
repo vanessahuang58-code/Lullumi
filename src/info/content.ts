@@ -135,6 +135,24 @@ export const world = {
   },
 } as const;
 
+/**
+ * Books whose pictures show the hero a visitor makes, in the front page's order.
+ * The first has its own page to make the hero on.
+ */
+export const starringBooks: readonly string[] = [
+  'sock-monster-who-wanted-a-pair',
+  'great-galaxy-bubble',
+  'dinosaur-who-ate-the-homework',
+  'collected-clouds',
+  'forest-that-forgot-to-glow',
+  'bubblegum-bubble-ride',
+  'dragon-who-only-blew-bubbles',
+  'hero-school-test-day',
+  'butterflys-big-change',
+  'day-the-colors-got-mixed-up',
+  'journey-of-a-raindrop',
+];
+
 /** Books that show what Lullumi's stories are like, by their ids in the library. */
 export const exampleBooks: readonly string[] = [
   'night-the-stars-fell-down',

@@ -1,4 +1,6 @@
 import { Pressable, usePagerIsActive, useReducedMotion } from '@reactive/silk-native';
+import { useHeroLayers } from '@/heroes/HeroCast';
+import { HeroLayers } from '@/heroes/HeroLayers';
 import { Image } from '@/ui/Image';
 import { useEffect, useRef, useState } from 'react';
 import { StyleSheet, View, type GestureResponderEvent } from 'react-native';
@@ -136,6 +138,7 @@ export function MovingPicture({
   const pace = night ? 1.5 : 1;
   const clock = clockFaces.get(picture);
   const scene = scenes.get(picture);
+  const layers = useHeroLayers()(picture);
   const [bursts, setBursts] = useState<readonly Burst[]>([]);
   /** Taps that wiggled the picture so far. */
   const [wiggled, setWiggled] = useState(0);
@@ -184,12 +187,16 @@ export function MovingPicture({
           !still && { animationDuration: `${20 * pace}s` },
         ]}
       >
-        <Image
-          source={picture}
-          style={StyleSheet.absoluteFill}
-          contentFit="cover"
-          accessible={false}
-        />
+        {layers ? (
+          <HeroLayers layers={layers} />
+        ) : (
+          <Image
+            source={picture}
+            style={StyleSheet.absoluteFill}
+            contentFit="cover"
+            accessible={false}
+          />
+        )}
         {clock === undefined ? null : (
           <TickingClock picture={picture} face={clock} still={still} pace={pace} />
         )}

@@ -18,6 +18,7 @@ export const pages = [
   'shop',
   'read?book=night-bakery',
   'read?book=sock-monster-who-wanted-a-pair',
+  'read?book=dinosaur-who-ate-the-homework',
   'make',
   'make?type=true',
   'try',
