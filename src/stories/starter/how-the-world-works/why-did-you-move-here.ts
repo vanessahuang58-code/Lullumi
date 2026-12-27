@@ -135,7 +135,7 @@ export default {
   voice: 'curious-why',
   touches: ['ask-why', 'big-little-moments'],
   blurb:
-    'A new girl sits on a box beside a moving truck. {name} and Dream the bunny go door to door to fill a welcome basket, and every neighbor has a different reason for having moved.',
+    'A new girl sits on a box beside a moving truck. Together, {name} and Dream the bunny go door to door to fill a welcome basket, and every neighbor has a different story to tell about how they came to live there.',
   lesson:
     'True facts: people move to new countries for work, school, family, food or safety; what the words migration, immigrant and refugee mean; and how one friendly hello helps.',
   artStyle:

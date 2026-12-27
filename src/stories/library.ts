@@ -5071,7 +5071,7 @@ export const library: readonly LibraryEntry[] = [
     mood: 'daytime',
     genre: 'howWorldWorks',
     blurb:
-      'A new girl sits on a box beside a moving truck. {name} and Dream the bunny go door to door to fill a welcome basket, and every neighbor has a different reason for having moved.',
+      'A new girl sits on a box beside a moving truck. Together, {name} and Dream the bunny go door to door to fill a welcome basket, and every neighbor has a different story to tell about how they came to live there.',
     pages: 16,
     load: () => import('./starter/how-the-world-works/why-did-you-move-here'),
   },
