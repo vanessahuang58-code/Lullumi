@@ -5,6 +5,8 @@ export const pages = [
   'avatar',
   'avatar?kid=girl',
   'avatar?kid=boy',
+  'avatar?kid=girl&tada=1',
+  'avatar?kid=boy&tada=1',
   'tour',
   'library',
   'crew',
