@@ -2,7 +2,7 @@
 "I blink my light in secret patterns to send messages in the night.": ["dc1ec951c886"],
 "To tap on a door so someone opens it.": ["1d16f626bdd1"],
 "What Homer is like.": ["8b36498c42ea"],
-"When {name} reaches in to grab it, sparkles swirl around.": ["{name}", 0.02, "d3ae7d220230"],
+"When {name} reaches in to grab it, sparkles swirl around.": ["70495973c6f1", 0.02, "{name}", 0.02, "e5b7e9942ede"],
 "adventure": ["af49c2e75975"],
 "“Hold your breath!” calls the lighthouse keeper.": ["3a2f294cb551"],
 "": []

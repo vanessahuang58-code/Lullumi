@@ -3,6 +3,7 @@
  * recording of a name can be found from the way a grown-up says it. Sounds are
  * written as ARPAbet without stress: Mia is M IY AH.
  */
+import { editDistance } from '@/reading/match';
 
 /** Where each vowel is made in the mouth: from high to low, and from front to back. */
 const vowels: Readonly<Record<string, readonly [low: number, back: number]>> = {
@@ -69,18 +70,8 @@ export function soundDistance(a: readonly string[], b: readonly string[]): numbe
 }
 
 /** How far apart two names are spelled, from 0 for the same to 1. */
-function spellingDistance(a: string, b: string): number {
-  let row = Array.from({ length: b.length + 1 }, (_, j) => j);
-  for (let i = 1; i <= a.length; i++) {
-    const next = [i];
-    for (let j = 1; j <= b.length; j++) {
-      const same = a[i - 1] === b[j - 1];
-      next.push(Math.min(row[j - 1]! + (same ? 0 : 1), row[j]! + 1, next[j - 1]! + 1));
-    }
-    row = next;
-  }
-  return row.at(-1)! / Math.max(a.length, b.length, 1);
-}
+const spellingDistance = (a: string, b: string) =>
+  editDistance(a, b) / Math.max(a.length, b.length, 1);
 
 /** How much a name's spelling counts beside the way it was said. */
 const spellingWeight = 0.45;
@@ -108,7 +99,8 @@ export function closestNames(
   for (const { name, sounds } of found) {
     if (seen.has(sounds)) continue;
     seen.add(sounds);
-    if (best.push(name) === count) break;
+    best.push(name);
+    if (best.length === count) break;
   }
   return best;
 }

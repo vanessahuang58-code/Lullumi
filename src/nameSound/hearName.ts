@@ -127,6 +127,7 @@ export async function namesLike(
   { runtime, model, recorded }: Listening,
   count: number,
 ): Promise<string[]> {
+  if (recording.size === 0) return [];
   const context = new OfflineAudioContext(1, 1, listenerRate);
   // Decoding also turns it into the listener's rate.
   const audio = await context.decodeAudioData(await recording.arrayBuffer());

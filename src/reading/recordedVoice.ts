@@ -123,12 +123,11 @@ export function partsOf(text: string): readonly Part[] {
   return partsFor({ lines, ...names }, text, narration.name, narration.nameSound);
 }
 
-/** Says a recorded name on its own, plainly; false if there is no recording of it. */
-export function sayName(name: string): boolean {
+/** Says a recorded name on its own, plainly, or runs `onError` if there is no recording of it. */
+export function sayName(name: string, onError: () => void): void {
   const file = nameFile(names, name, `${nameSlot}.`);
-  if (file === undefined) return false;
-  playClips([{ file, key: `${nameSlug(name)}-end`, pause: 0 }], {});
-  return true;
+  if (file === undefined) onError();
+  else playClips([{ file, key: `${nameSlug(name)}-end`, pause: 0 }], { onError });
 }
 
 /**

@@ -1,6 +1,6 @@
 import { useController } from '@data-client/react';
 import { Button, Card, Inline, Input, Stack, Text } from '@reactive/silk-native';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 import { useGrownUpQuestion } from '@/family/useGrownUpQuestion';
 import { nameSlot, nameSlug } from '@/reading/recorded';
@@ -24,20 +24,38 @@ const offers = 6;
  * they keep is used in every story. Their voice stays on this device and is
  * let go right after. `onChange` gets the kept sound.
  */
-export function NameSoundBox({ name, value, onChange, grownUpHere = false }: NameSoundBoxProps) {
-  const ctrl = useController();
+export function NameSoundBox({ name, ...props }: NameSoundBoxProps) {
   const typed = name.trim();
+  if (typed === '' || !canHearNames()) return null;
+  // Another name starts over, so what was heard for one is never kept for the other.
+  return <OneName key={typed} typed={typed} {...props} />;
+}
+
+function OneName({
+  typed,
+  value,
+  onChange,
+  grownUpHere = false,
+}: Omit<NameSoundBoxProps, 'name'> & { readonly typed: string }) {
+  const ctrl = useController();
   const kept = value?.name === typed ? value.sound : undefined;
   // Nothing to read here but the name.
   useRecordings(nameSlot, true);
   const [step, setStep] = useState<Step>({ at: 'asleep' });
   const [problem, setProblem] = useState<string>();
   const recording = useRef<AbortController>(undefined);
-  if (typed === '' || !canHearNames()) return null;
+  const gone = useRef(false);
+  useEffect(() => {
+    gone.current = false;
+    return () => {
+      gone.current = true;
+      recording.current?.abort();
+    };
+  }, []);
 
   const hear = (sound: string) => {
     hush();
-    if (!sayName(sound)) say(`${typed}.`);
+    sayName(sound, () => say(`${typed}.`));
   };
 
   async function listen() {
@@ -50,8 +68,10 @@ export function NameSoundBox({ name, value, onChange, grownUpHere = false }: Nam
       const listener = ctrl.fetch(getNameListener);
       listener.catch(() => undefined);
       const said = await recordName(recording.current.signal, () => setStep({ at: 'listening' }));
+      if (gone.current) return;
       setStep({ at: 'thinking' });
       const sounds = await namesLike(said, nameSlug(typed), await listener, offers);
+      if (gone.current) return;
       if (sounds.length === 0) {
         setProblem('We didn’t hear a name. Try again, a little closer.');
         setStep({ at: 'ready' });
@@ -63,7 +83,7 @@ export function NameSoundBox({ name, value, onChange, grownUpHere = false }: Nam
       setProblem(
         error instanceof NoMicrophone
           ? 'The microphone is off for this site. Turn it on in your browser, then try again.'
-          : 'That didn’t work. Check the internet, then try again.',
+          : 'That didn’t work. Try again, and if it keeps happening, check the internet.',
       );
       setStep({ at: 'ready' });
     }
@@ -87,7 +107,7 @@ export function NameSoundBox({ name, value, onChange, grownUpHere = false }: Nam
             </Inline>
             {kept === undefined ? null : (
               <Text role="bodySm" tone="secondary">
-                ✓ Saved the way you say it.
+                ✓ Said the way you taught us.
               </Text>
             )}
           </>

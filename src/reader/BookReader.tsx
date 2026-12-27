@@ -70,6 +70,7 @@ import {
   type ReaderSettingsValues,
   nameMaxLength,
   nameSoundOf,
+  type NameSound,
 } from './settings';
 import {
   bookSteps,
@@ -276,6 +277,11 @@ function BookFlow({
         book={book}
         hero={hero}
         onHeroChange={(more) => setChanges((earlier) => ({ ...earlier, ...more }))}
+        onNameSound={(nameSound) => {
+          setChanges((earlier) => ({ ...earlier, nameSound }));
+          // Kept at once, as the box says so, even if no book is opened after.
+          void ctrl.fetch(saveReaderSettings, { nameSound });
+        }}
         known={settings.name !== ''}
         resumeAt={resumeAt}
         night={night}
@@ -718,6 +724,7 @@ function Cover({
   book,
   hero,
   onHeroChange,
+  onNameSound,
   known,
   resumeAt,
   night,
@@ -728,6 +735,7 @@ function Cover({
   readonly book: Book;
   readonly hero: ReaderSettingsValues;
   readonly onHeroChange: (changes: Partial<ReaderSettingsValues>) => void;
+  readonly onNameSound: (nameSound: NameSound | null) => void;
   /** Setup or an earlier book already saved the child's name, so the cover doesn't ask again. */
   readonly known: boolean;
   /** The step a bookmark saved, or 0 for none. */
@@ -796,11 +804,7 @@ function Cover({
               tuckedAwayText={copy.tuckedAway}
             />
             {(book.language ?? 'en') === 'en' ? (
-              <NameSoundBox
-                name={hero.name}
-                value={hero.nameSound}
-                onChange={(nameSound) => onHeroChange({ nameSound })}
-              />
+              <NameSoundBox name={hero.name} value={hero.nameSound} onChange={onNameSound} />
             ) : null}
 
             <Choices
