@@ -114,7 +114,7 @@ export function ShelfRow({
         snapToInterval={bookWidth + gap}
         decelerationRate="fast"
         style={snap.row}
-        contentContainerStyle={[styles.row, { gap }]}
+        contentContainerStyle={[!coversOnly && styles.row, { gap }]}
         accessibilityLabel={`${name}, ${storyCount(books.length)}`}
         onLayout={(event) => setRoom(event.nativeEvent.layout.width)}
         onScroll={(event) => setOffset(event.nativeEvent.contentOffset.x)}
@@ -163,6 +163,7 @@ const styles = StyleSheet.create({
   name: { flexShrink: 1 },
   controls: { marginLeft: 'auto' },
   row: { paddingBottom: 4 },
-  cover: { margin: 2, borderRadius: 14, boxShadow: `0 0 0 1.5px ${brand.glassEdge}` },
-  picture: { width: '100%', aspectRatio: 3 / 4, borderRadius: 14 },
+  // The edge is inside, so the row ends where its covers do.
+  cover: { borderRadius: 14, borderWidth: 1.5, borderColor: brand.glassEdge, overflow: 'hidden' },
+  picture: { width: '100%', aspectRatio: 3 / 4 },
 });
