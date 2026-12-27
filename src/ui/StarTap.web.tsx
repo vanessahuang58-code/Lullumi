@@ -38,6 +38,7 @@ export function StarTap({ text }: StarTapProps) {
         <p className="star-tap-words">
           <b className="star-tap-ask">Tap all the stars!</b>
           <b className="star-tap-cheer">You caught them all!</b>
+          {/* `Waiting` already says it to screen readers. */}
           <span aria-hidden>{text}</span>
         </p>
         {stars.map(([left, top], n) => (

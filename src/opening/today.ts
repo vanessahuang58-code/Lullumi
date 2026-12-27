@@ -11,9 +11,12 @@ export const rememberPlayed = () => save(name, new Date().toDateString());
 
 /**
  * The opening's first moment is in every visitor's page. This hides it before anything shows for
- * someone who has seen it today, where waiting for the app would flash it.
+ * someone who has seen it today or asks for less motion,
+ * where waiting for the app would flash it.
  */
 export const hidePlayedToday = {
-  css: '.opening-played [data-testid="opening"]{display:none}',
+  css:
+    '.opening-played [data-testid="opening"]{display:none}' +
+    '@media (prefers-reduced-motion:reduce){[data-testid="opening"]{display:none}}',
   script: `try{if(localStorage.getItem(${JSON.stringify(storageKey(name))})===JSON.stringify(new Date().toDateString()))document.documentElement.classList.add('opening-played')}catch{}`,
 };
