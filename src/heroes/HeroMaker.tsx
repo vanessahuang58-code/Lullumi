@@ -44,7 +44,7 @@ export function HeroMaker({
   const art = book.cast!;
   return (
     <BandPage>
-      <Band ground="sky">
+      <Band ground="sky" underBar>
         <Stack gap="2">
           <Text role="label" tone="secondary">
             Step 1 of 2

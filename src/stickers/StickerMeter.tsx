@@ -3,21 +3,24 @@ import { Pressable } from '@reactive/silk-native';
 import { Link } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
 
+import { useSignedIn } from '@/account/useSignedIn';
 import { brand, reward } from '@/theme/palette';
 import { StarIcon } from '@/ui/StarIcon';
 import { useHydrated } from '@/ui/useHydrated';
+import { fluid } from '@/ui/wide';
 
 import { getStickers, pageStars, stickersPerPage } from './stickers';
 
 /**
  * The little meter at the top of a page: it fills with each sticker until ten
- * make a star, and opens the child's sticker page.
+ * make a star, and opens the child's sticker page. Only for a family with an account.
  */
 export function StickerMeter() {
   const hydrated = useHydrated();
   const args = hydrated ? ([] as const) : ([null] as const);
   useFetch(getStickers, ...args);
   const stickers = useCache(getStickers, ...args)?.stickers ?? [];
+  if (!useSignedIn()) return null;
   // It stays full until the tenth sticker is put on its page and wins the star.
   const count = Math.min(stickersPerPage, stickers.length - pageStars(stickers) * stickersPerPage);
   return (
@@ -51,7 +54,8 @@ const styles = StyleSheet.create({
     backgroundColor: brand.noteGlass,
   },
   track: {
-    width: 84,
+    // Short on a phone, where the child's name needs the room.
+    width: fluid(28, 7, 96),
     height: 14,
     borderRadius: 7,
     overflow: 'hidden',
