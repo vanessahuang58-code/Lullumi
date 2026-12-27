@@ -150,6 +150,14 @@ function AccountBar() {
 function SignedInOr() {
   const account = useSuspense(getAccount);
   if (!account.signedIn) return <SignUpLinks />;
+  if (!account.consented)
+    return (
+      <Link href="/signup" asChild>
+        <Button tone="accent" variant="soft" size="sm">
+          Finish signing up
+        </Button>
+      </Link>
+    );
   return (
     <Link href="/grown-ups" asChild>
       <Button variant="ghost" tone="neutral" size="sm">
