@@ -31,7 +31,7 @@ const step2: PageTexts = [
   'Goodnight, counting. Mrs. Nod falls asleep, so {name} counts the sheep. “…eleven, twelve… thirteen?” That’s one too many!',
   'Goodnight, counting again. Thirteen again! Nobody gets cocoa until it’s right. The tall sheep feels hot in his suit.',
   'Goodnight, bath. The fluffiest sheep has to take one. That’s the tall one! Splosh! Wolves don’t like baths.',
-  'Goodnight, wet suit. {name} looks at his feet. He has two socks on! Sheep don’t wear socks!',
+  'Goodnight, wet suit. {name} looks at the tall sheep’s feet. Two socks! Sheep don’t wear socks!',
   '“I’m not a sheep. I’m a wolf,” whispers Howlsby. “I just wanted cocoa and a warm bed.”',
   'Goodnight, sorry. “I’m sorry I tricked you,” says Howlsby. “You could have just asked us!” say the sheep.',
   'Goodnight, cocoa. {name} counts again. There are twelve sheep and one wolf. That’s right! They all get cocoa.',

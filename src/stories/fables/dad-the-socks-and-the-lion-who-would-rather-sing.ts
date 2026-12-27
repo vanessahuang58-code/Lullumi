@@ -28,7 +28,7 @@ const step2: PageTexts = [
   'The lion sniffs them both. “You smell like socks,” he says. “I’ll remember that.” And he walks away.',
   'But where did the sheep go? Oh no! They’re in someone’s garden! They’re eating all the lettuce! Crunch, crunch!',
   'It’s the moose’s garden, and she’s mad. “Your sheep ate my lettuce! Here’s the rule. You have to stand here and hear the Big Roar!”',
-  'Dad has to stand in the middle. All the animals come to watch. {name} holds his hand tight. “I’ll stay with you, Dad.”',
+  'Dad has to stand in the middle. All the animals come to watch. {name} holds Dad’s hand tight. “I’ll stay with you, Dad.”',
   'Who does the Big Roar? Here he comes! He opens his mouth… and it’s the lion they helped!',
   'The lion sniffs them. “I know you! You smell like socks!” He doesn’t roar. He purrs! “They helped me, so I won’t roar at them.”',
   'The moose smiles. “You were kind to him,” she says. “And now he’s kind to you. You can go home.”',

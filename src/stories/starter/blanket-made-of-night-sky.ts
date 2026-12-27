@@ -92,7 +92,7 @@ export default {
     '4-5': {
       simple: [
         '{name} has an old, soft blanket. But there is a hole in it, and {name}’s toes stick out. Brr! They are cold.',
-        '“Granny Moon can fix it,” says Lumi. She lives up in the sky. The moonbeams make a ladder, and they climb up.',
+        'Granny Moon lives up in the sky. “She can fix it,” says Lumi. The moonbeams make a ladder, and they climb up.',
         'Granny Moon is knitting. “I can fix your blanket,” she says. “But I need three soft threads.”',
         'First, they go to a little cloud. It’s asleep. They gently pull off one soft, fluffy thread.',
         'Next, they go to a kind old star. It takes some of its light and spins it into a warm, gold thread.',
@@ -104,7 +104,7 @@ export default {
       ],
       harder: [
         '{name} loves an old, soft blanket. But tonight there’s a hole in the corner, and {name}’s toes are cold.',
-        '“Let’s ask Granny Moon,” says Lumi. She lives in the sky. So the friends climb up a long ladder made of moonbeams.',
+        'Granny Moon lives in the sky. “Let’s ask her,” says Lumi. So the friends climb up a long ladder made of moonbeams.',
         'Granny Moon sits knitting in her rocking chair. “I can mend it,” she says. “But I need three soft threads. Can you find them for me?”',
         'First, a wisp of sleepy cloud. A little napping cloud lets them pull out one soft, fluffy thread.',
         'Next, a ribbon of starlight. A kind old star spins them a thread of warm, golden light.',

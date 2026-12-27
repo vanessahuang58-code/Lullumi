@@ -33,7 +33,7 @@ const step2: PageTexts = [
   'Gruffton thinks they’re so fancy! He lets them sleep by the warm stove. His own goats have to sleep by the cold door.',
   'In the morning, he gives the fancy goats ALL the biscuits! His own goats don’t get any. That’s the biggest rule! Oh no!',
   '“Get me a pillow, darling! Get me a mirror!” say the fancy goats. Gruffton runs and runs for them.',
-  '{name} sees his old goats by the door. They’re shaking. “They’re cold,” says {name}. “They’re fine,” says Gruffton.',
+  '{name} sees the old goats by the door. They’re shaking. “They’re cold,” says {name}. “They’re fine,” says Gruffton.',
   'Then the snow stops. The sun comes out. The fancy goats run away! “But I gave you everything!” says Gruffton.',
   '“Why are you going?” asks {name}. “He forgot his old friends for us,” they say. “One day, he’ll forget us too.”',
   'Gruffton looks at his old goats. They turn their backs on him. Now he feels so bad.',

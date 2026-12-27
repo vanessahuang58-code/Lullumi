@@ -27,7 +27,7 @@ const step2: PageTexts = [
   '“A raven won’t jingle!” a goose says. “Oh, no!” They laugh. He feels sad, that poor little crow.',
   '{name} sits beside him. “Crows are great, you know!” Crow, crow, be a crow! Not a raven, no, no, no!',
   '“I can’t find my key!” Granny cries. “Raven, please!” But Raven knows weather. She doesn’t find keys.',
-  '{name} looks at his bottle caps, shiny and round. “You FIND shiny things, Cuthbert! That’s what you found!”',
+  '{name} looks at Cuthbert’s bottle caps, shiny and round. “You FIND shiny things, Cuthbert! That’s what you found!”',
   'Off comes the hat! Now he flies like a crow! Swoop! There’s the key, shining bright down below!',
   '“I do the weather. You find things!” Now they know. Crow, crow, be a crow! Not a raven, no, no, no!',
 ];

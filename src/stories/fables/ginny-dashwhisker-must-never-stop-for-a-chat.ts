@@ -36,7 +36,7 @@ const step2: PageTexts = [
   '“Rule five!” shouts {name}. Oh, right! Ginny runs away fast. Phew!',
   'The next day, there’s a nice bench. Wait! The bench has teeth! It’s Mortlake! Ginny runs right by.',
   'The next day, there’s a sign that says, “A prize for the best dog! Just stand still!” But Ginny doesn’t stand still.',
-  'Mortlake sits down. He’s sad. RUMBLE! That’s his tummy. {name} looks in his basket. It’s empty! He doesn’t have any food.',
+  'Mortlake sits down. He’s sad. RUMBLE! That’s his tummy. {name} looks in Mortlake’s basket. It’s empty! He doesn’t have any food.',
   '“You don’t have to play tricks,” says {name}. “You can just ask her!” Mortlake never thought of that.',
   'The next day, there are no tricks. “Please may I have a jam tart?” asks Mortlake.',
   'Ginny doesn’t stop. But she throws him a jam tart as she runs by! Chomp! Mortlake smiles a big smile.',

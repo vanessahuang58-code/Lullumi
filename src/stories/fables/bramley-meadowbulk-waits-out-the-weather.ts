@@ -29,7 +29,7 @@ const step2: PageTexts = [
   'Bonk! Now the goat bumps Bramley’s knee. Bramley is much bigger! He could push the goat away. But he doesn’t.',
   '“The storm is a big problem,” says Bramley. “The goat is just a little problem. It can wait.”',
   'BOOM! The goat sweeps faster and faster. Sweep, sweep, sweep! But the floor is already clean.',
-  '{name} sees that his broom is shaking. “Are you scared of the storm too?” asks {name}. “NO,” says the goat.',
+  '{name} sees that the goat’s broom is shaking. “Are you scared of the storm too?” asks {name}. “NO,” says the goat.',
   'BOOM! The goat jumps right into Bramley’s lap! He WAS scared!',
   'Bramley sings his song. “Big feeling! Breathe in. Breathe out.” The goat sings it too. Now he stops shaking.',
   'The storm goes away. Look, a rainbow! “Now,” says Bramley. “Why did you poke me?”',

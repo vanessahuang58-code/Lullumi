@@ -20,7 +20,7 @@ const step1: PageTexts = [
 const step2: PageTexts = [
   'Montgomery is a big walrus. He used to do tricks in a circus. Now he’s old, and he just wants to be quiet and drink tea.',
   'BANG! CLATTER! {name} moves in next door. It’s very loud. Montgomery sighs.',
-  '{name} sees an old circus picture in his window. “Can you do a trick?” asks {name}. “No,” says Montgomery. But he hums a circus song. Oom-pah-pah!',
+  '{name} sees an old circus picture in Montgomery’s window. “Can you do a trick?” asks {name}. “No,” says Montgomery. But he hums a circus song. Oom-pah-pah!',
   'The next day, {name}’s ball goes over the fence. “Okay,” says Montgomery. “I’ll do one trick.” The ball spins on his nose! HONK!',
   '“Can you juggle?” asks {name}. “Okay. Just three.” He throws them up and catches them, round and round!',
   '“Can you ride a bike?” asks {name}. “No, no, no,” says Montgomery. But then he does it! Wobble, wobble, HONK!',

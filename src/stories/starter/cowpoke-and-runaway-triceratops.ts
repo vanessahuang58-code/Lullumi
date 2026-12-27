@@ -23,7 +23,7 @@ const step2: PageTexts = [
   '{name} is a cowpoke. {name} will go and find her! Lumi comes too, and so does Tumbleweed. He’s a dinosaur who runs very fast.',
   'They see little footprints with three toes. Those are Trix’s feet! They follow them. But the dust tickles Tumbleweed’s nose. ACHOO!',
   'They ride into a big, deep canyon. Every sound here bounces off the walls and comes back! ACHOO-choo-choo!',
-  'Lumi looks far away with a spyglass. There’s Trix! She’s on the other side of the water. All the sounds scared her.',
+  'Lumi looks far away with a spyglass. There’s Trix, on the other side of the water! All the sounds scared her.',
   '“Do we need a rope?” asks Tumbleweed. “No,” says {name}. “We don’t tie up our friends. Let’s sing her favorite song. Then she’ll come to us!”',
   '{name} plays the song, slow and soft. Tumbleweed has to sneeze again. But he holds it in, so he won’t scare her!',
   'Trix hears her song! She wants to come. But the water is too wide. So Tumbleweed rolls big stones into it.',

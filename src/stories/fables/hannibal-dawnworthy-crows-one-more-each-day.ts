@@ -35,7 +35,7 @@ const step2: PageTexts = [
   'Slinksby knocks on the tree. Knock, knock, knock! He doesn’t know who’s in there.',
   'Out jumps Ruffkin! “WOOF! Good morning! After you!” He’s SO big!',
   'Slinksby runs away so fast that he loses his slipper. “He tried to trick me,” says Hannibal. “So I tricked him!”',
-  '{name} finds a note in his sack. “I need a rooster to wake me up.” Oh! He just wanted to get up on time!',
+  '{name} finds a note in the fox’s sack. “I need a rooster to wake me up.” Oh! He just wanted to get up on time!',
   'At the market, Hannibal crows seven times, and he wins! The fox comes back. “Will you please wake me up?” he asks nicely.',
   'On Monday, Hannibal crows once by the fox’s house. Slinksby jumps right out of bed! He holds the door for them. “After you!”',
 ];

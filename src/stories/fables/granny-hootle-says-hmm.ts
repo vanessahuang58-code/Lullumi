@@ -32,7 +32,7 @@ const step2: PageTexts = [
   'Two birds try to pull him off. Plop! Plop! Now they’re stuck too!',
   '“Owl, help! Quick!” they say. “Hmm… hoo,” says Owl. “Not quick.” “NOT QUICK?” says Swoopsy.',
   'Swoopsy wiggles fast. “Now it’s worse!” “If you pull fast, it sticks more,” says Owl.',
-  '{name} sees a snail on the vine. He goes so slowly that he doesn’t get stuck! “Look! We have to go slow!”',
+  '{name} sees a snail on the vine. It goes so slowly that it doesn’t get stuck! “Look! We have to go slow!”',
   'So Owl pulls off one feather at a time. Slowly, slowly… Swoopsy is free! Then she helps the other birds.',
   '“You told us when it was tiny,” says Swoopsy. “I should have listened.” “Hoo,” says Owl. “Yes.”',
   'They all pull up the big, sticky vine. Then Swoopsy sees a tiny new one. He doesn’t say later. “NOW!” Pop! He pulls it up.',

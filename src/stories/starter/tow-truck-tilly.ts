@@ -21,7 +21,7 @@ const step2: PageTexts = [
   'Tilly is a little tow truck. She has a strong hook, and she pulls cars that are stuck. She always says, “No problem!”',
   'Bertram the bus is on his way to the fair on the hill. But he broke down! “No problem!” says Tilly. She hooks him on.',
   'Wellington the tractor has a flat tire. “Can you pull me too?” he asks. “No problem!” says Tilly.',
-  'Clink! Spoke the bike lost his chain. “Can you pull me too?” “No problem!” says Tilly.',
+  'Clink! Here’s a bike called Spoke. His chain fell off. “Can you pull me too?” “No problem!” says Tilly.',
   '“My wheels are tired,” says Whizzy the scooter. “Can you pull me too?” “No problem!”',
   'Then a mother duck and her babies climb on. “We’re not broken,” she says. “We just want a ride.” “…No problem!”',
   'Tilly pulls them all up the big hill. It’s a very long line! “Pull, Tilly, pull!” shouts {name}.',
