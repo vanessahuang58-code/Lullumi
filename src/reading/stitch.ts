@@ -103,7 +103,7 @@ async function bytesOf(
   signal: AbortSignal,
 ): Promise<ArrayBuffer> {
   if (key === undefined) {
-    const response = await fetch(`${folder}${file}`, { signal });
+    const response = await fetch(file.startsWith('https:') ? file : folder + file, { signal });
     if (!response.ok) throw new Error(`No recording ${file}`);
     return response.arrayBuffer();
   }

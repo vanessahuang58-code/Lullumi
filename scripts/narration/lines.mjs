@@ -2,12 +2,15 @@
 // splits them, as a JSON list for record.py:
 //   node scripts/narration/lines.mjs <out.json> scripts/narration/{app,game}-lines.json
 // The lists after the first hold what the app's other speakers say, as `say` gets it.
-import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { globSync, readFileSync, writeFileSync } from 'node:fs';
+import { basename } from 'node:path';
 
 import { sentences } from '../../src/reading/recorded.ts';
 
-/** The books whose story the storyteller has recorded. */
-const books = [
+const root = `${import.meta.dirname}/../..`;
+
+/** The books the storyteller has recorded: the Start here ones, and all with painted pages. */
+const books = new Set([
   'haunted-house-pumpkin-street',
   'whale-with-the-hiccups',
   'forest-that-forgot-to-glow',
@@ -21,31 +24,35 @@ const books = [
   'collected-clouds',
   'mermaid-who-lost-her-voice',
   'moonmoths-lost-lullaby',
-];
+  ...Object.keys(JSON.parse(readFileSync(`${root}/src/reader/paintedPages.json`, 'utf8'))),
+]);
+
+const storyOf = async (id) => {
+  const [file] = globSync(`src/stories/{starter,starter/*,fables}/${id}.ts`, { cwd: root });
+  if (!file) throw new Error(`No book found named ${id}`);
+  return (await import(`${root}/${file}`)).default;
+};
 
 const [out, ...more] = process.argv.slice(2);
 const lines = [];
-for (const id of books) {
-  const { default: story } = await import(`../../src/stories/starter/${id}.ts`);
-  // The cover's speaker, and the ending's.
+/** What a book says besides its pages: the cover's speaker, the ending's, and the choices. */
+const addAround = (story) => {
   lines.push(`${story.title}. ${story.blurb}`, `For grown-ups: ${story.lesson}`);
+  for (const { ask, options } of story.choices ?? [])
+    lines.push(ask, ...options.map((option) => option.line));
+};
+for (const id of books) {
+  const story = await storyOf(id);
+  addAround(story);
   for (const levels of Object.values(story.text))
     for (const pages of Object.values(levels)) lines.push(...pages);
-  for (const { ask, options } of story.choices ?? [])
-    lines.push(ask, ...options.map((option) => option.line));
 }
-// Every poem, with the cover, questions and ending of its book.
-const stories = new URL('../../src/stories/', import.meta.url);
-const folders = ['starter', 'starter/friends', 'starter/true-stories', 'fables'];
-for (const file of readdirSync(new URL('poems/', stories))) {
-  if (!/^[a-z0-9-]+\.ts$/.test(file) || file === 'index.ts') continue;
-  const { default: poem } = await import(new URL(`poems/${file}`, stories));
-  const home = folders.find((folder) => existsSync(new URL(`${folder}/${file}`, stories)));
-  if (!home) throw new Error(`No book found for the poem ${file}`);
-  const { default: story } = await import(new URL(`${home}/${file}`, stories));
-  lines.push(`${story.title}. ${story.blurb}`, `For grown-ups: ${story.lesson}`, ...poem);
-  for (const { ask, options } of story.choices ?? [])
-    lines.push(ask, ...options.map((option) => option.line));
+// Every poem, also of a book whose pictures are not in the app yet.
+for (const file of globSync('src/stories/poems/*.ts', { cwd: root })) {
+  if (/index|test/.test(file)) continue;
+  const { default: poem } = await import(`${root}/${file}`);
+  addAround(await storyOf(basename(file, '.ts')));
+  lines.push(...poem);
 }
 for (const file of more) lines.push(...JSON.parse(readFileSync(file, 'utf8')));
 const all = [...new Set(lines.flatMap(sentences))];
