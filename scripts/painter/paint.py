@@ -9,7 +9,7 @@ import time
 from pathlib import Path
 
 from page_prompt import build, read_recipe
-from painter import Painter
+from painter import Painter, save_whole
 from PIL import Image
 
 
@@ -55,7 +55,7 @@ def main() -> None:
 
     for seed, path in paths.items():
         began = time.monotonic()
-        painter.paint(prompt.text, seed=seed, **options).save(path)
+        save_whole(painter.paint(prompt.text, seed=seed, **options), path)
         print(f'{path}  {time.monotonic() - began:.0f} s')
 
 
