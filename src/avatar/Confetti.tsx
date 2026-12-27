@@ -2,30 +2,33 @@ import { useMemo } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Animated, { css } from 'react-native-reanimated';
 
+import { seededRandom } from '@/storyMaker/random';
 import { brand } from '@/theme/palette';
 
 const colors = [brand.honey, brand.peach, '#ff8fb8', '#8fd6ff', '#b7a4ff', '#9be8c4', '#fff6e3'];
 const count = 72;
 
-/** The same "random" numbers every time, from 0 to 1, so every party looks right. */
-const chance = (i: number, n: number) => {
-  const wave = Math.sin(i * 127.1 + n * 311.7) * 43758.5453;
-  return wave - Math.floor(wave);
-};
+/** The same party every time, so it always looks right. */
+const random = seededRandom(7);
+
+/** How far from the middle, as a share of the width, paper falls clear of the one it is for. */
+const clearOfMiddle = 0.27;
+/** How many times the light rain comes round before the room settles. */
+const rains = 4;
 
 /** One paper: its color, shape and size, and where it drifts across the room, as shares of the width. */
 const papers = Array.from({ length: count }, (_, i) => ({
   color: colors[i % colors.length]!,
   round: i % 4 === 0,
-  size: 8 + chance(i, 1) * 7,
-  across: chance(i, 2),
-  up: chance(i, 3),
-  sway: (chance(i, 4) - 0.5) * 0.1,
-  turn: (chance(i, 5) - 0.5) * 900,
-  /** Every third one keeps raining after the burst. */
-  rains: i % 3 === 0,
-  seconds: 3.4 + chance(i, 6) * 2.4,
-  late: chance(i, 7),
+  size: 8 + random.next() * 7,
+  across: random.next(),
+  up: random.next(),
+  sway: (random.next() - 0.5) * 0.1,
+  turn: (random.next() - 0.5) * 900,
+  /** Every third one rains on after the burst. */
+  staying: i % 3 === 0,
+  seconds: 3.4 + random.next() * 2.4,
+  late: random.next(),
 }));
 
 /**
@@ -47,16 +50,15 @@ export function Confetti({
 }) {
   const pieces = useMemo(
     () =>
-      papers.flatMap((paper, i) =>
-        Math.abs(paper.across - 0.5) > 0.27 === (layer === 'front')
-          ? [{ ...paper, i, ...flights(paper, w, h) }]
-          : [],
-      ),
+      papers.flatMap((paper, i) => {
+        const side = Math.abs(paper.across - 0.5) > clearOfMiddle;
+        return (layer === 'front') === side ? [{ ...paper, i, ...flights(paper, w, h) }] : [];
+      }),
     [w, h, layer],
   );
   return (
     <View pointerEvents="none" aria-hidden style={[StyleSheet.absoluteFill, styles.room]}>
-      {pieces.map(({ i, color, round, size, across, up, seconds, late, rains, burst, rain }) => {
+      {pieces.map(({ i, color, round, size, across, up, seconds, late, staying, burst, rain }) => {
         const shape = {
           width: size,
           height: round ? size : size * 1.7,
@@ -84,12 +86,12 @@ export function Confetti({
               styles.paper,
               shape,
               {
-                animationName: rains ? [burst, rain] : burst,
-                animationDuration: rains
+                animationName: staying ? [burst, rain] : burst,
+                animationDuration: staying
                   ? [`${seconds}s`, `${seconds + 3}s`]
                   : (`${seconds}s` as const),
-                animationDelay: rains ? ['0.15s', `${seconds + late * 5}s`] : '0.15s',
-                animationIterationCount: rains ? [1, 'infinite'] : 1,
+                animationDelay: staying ? ['0.15s', `${seconds + late * 5}s`] : '0.15s',
+                animationIterationCount: staying ? [1, rains] : 1,
                 animationTimingFunction: 'linear',
                 animationFillMode: 'both',
               },

@@ -11,8 +11,11 @@ import { Confetti } from './Confetti';
 import type { LookValues } from './look';
 import { Stage } from './Stage';
 
-/** What the speaker button says: everything on the screen. */
+/** What the speaker button says: everything on the screen. Its recording is listed in scripts/narration/app-lines.json. */
 const allWords = 'Ta-da! Awesome! Yay! Wow! You did it!';
+
+/** Room for the longest cheer, centered on its spot. */
+const cheerWidth = 420;
 
 /** The cheers around the kid: where their middles are, as shares of the stage, and their tilt and color. */
 const cheers = {
@@ -32,8 +35,8 @@ const cheers = {
 
 const popIn = css.keyframes({
   '0%': { opacity: 0, transform: [{ scale: 0.2 }] },
-  '60%': { opacity: 1, transform: [{ scale: 1.18 }] },
-  '80%': { transform: [{ scale: 0.95 }] },
+  '60%': { opacity: 1, transform: [{ scale: 1.1 }] },
+  '80%': { transform: [{ scale: 0.97 }] },
   '100%': { opacity: 1, transform: [{ scale: 1 }] },
 });
 const bob = css.keyframes({
@@ -69,9 +72,11 @@ export function Tada({
     >
       {room.w > 0 ? <Confetti {...room} still={still} layer="behind" /> : null}
       <View style={styles.top}>
-        <Text role="headingXl" aria-level={1} style={[styles.tada, lit, !still && moving.pop]}>
-          Ta-da!
-        </Text>
+        <Animated.View style={!still && moving.pop}>
+          <Text role="headingXl" aria-level={1} style={[styles.tada, lit]}>
+            Ta-da!
+          </Text>
+        </Animated.View>
         <ReadToMe size="small" text={allWords} />
       </View>
       <View
@@ -87,6 +92,8 @@ export function Tada({
                 <Animated.View
                   key={word}
                   pointerEvents="none"
+                  // The speaker button says them all.
+                  aria-hidden
                   style={[
                     styles.cheer,
                     { left: x * stage.w - cheerWidth / 2, top: Math.max(2, y * stage.h - size) },
@@ -124,8 +131,6 @@ export function Tada({
     </View>
   );
 }
-
-const cheerWidth = 420;
 
 const moving = css.create({
   pop: {

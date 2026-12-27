@@ -173,12 +173,9 @@ export function Stage({
 
   useEffect(() => {
     if (!cheering || still) return;
-    const first = setTimeout(play, 900);
-    const more = setInterval(play, 3600);
-    return () => {
-      clearTimeout(first);
-      clearInterval(more);
-    };
+    // A few tricks, then calm. `play` only sets state, so any render's will do.
+    const tricks = [0.9, 4.5, 8.1, 11.7, 15.3].map((s) => setTimeout(play, s * 1000));
+    return () => tricks.forEach(clearTimeout);
   }, [cheering, still]);
 
   // The boy stands wider, so his friend is smaller and further left, clear of his shoe.
@@ -325,7 +322,7 @@ const rejoicing = {
   animationName: joy,
   animationDuration: '4.2s',
   animationDelay: '1.6s',
-  animationIterationCount: 'infinite',
+  animationIterationCount: 4,
   animationTimingFunction: 'ease-in-out',
 } as const;
 
