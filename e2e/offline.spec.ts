@@ -15,16 +15,33 @@ test('without internet, any page is the star game, until the internet is back', 
   await context.setOffline(true);
   await page.goto('./arcade');
   await expect(page.getByText('Catch all the stars!')).toBeVisible();
-  // A star is out of reach while it hides: a tap in the middle of a cloud catches nothing.
+  // A star is out of reach while it hides behind its cloud, and can be caught once it peeks out.
+  const starsAt = (seconds: number) =>
+    page.evaluate((ms) => {
+      for (const star of document.querySelectorAll('.star-tap-peek, .star-tap-zoom')) {
+        for (const move of star.getAnimations()) {
+          move.pause();
+          move.currentTime = ms;
+        }
+      }
+    }, seconds * 1000);
+  const caught = page.getByRole('checkbox', { checked: true });
   const cloud = (await page.locator('.star-tap-cloud').first().boundingBox())!;
-  await page.mouse.click(cloud.x + cloud.width / 2, cloud.y + cloud.height * 0.6);
-  await expect(page.getByRole('checkbox', { checked: true })).toHaveCount(0);
+  await starsAt(0);
+  await page.mouse.click(cloud.x + cloud.width / 2, cloud.y + cloud.height / 2);
+  await expect(caught).toHaveCount(0);
+  await starsAt(3);
+  const star = (await page.getByRole('checkbox').first().boundingBox())!;
+  await page.mouse.click(star.x + star.width / 2, star.y + star.height / 2);
+  await expect(caught).toHaveCount(1);
+
   const picture = page.locator('.star-tap-kid img').first();
   expect(await picture.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
-  for (const star of await page.getByRole('checkbox').all()) await star.dispatchEvent('click');
+  const rest = page.getByRole('checkbox', { checked: false });
+  while ((await rest.count()) > 0) await rest.first().dispatchEvent('click');
   await expect(page.getByText('You caught them all!')).toBeVisible();
   await page.getByRole('button', { name: 'Again!' }).click();
-  await expect(page.getByRole('checkbox', { checked: true })).toHaveCount(0);
+  await expect(caught).toHaveCount(0);
 
   await context.setOffline(false);
   await expect(page.getByRole('heading', { name: /Star Arcade/ })).toBeVisible();

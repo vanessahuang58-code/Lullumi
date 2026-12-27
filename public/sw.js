@@ -17,13 +17,13 @@ async function keep() {
     .replace(/<script\b[^>]*\bsrc=[^>]*><\/script>/g, '')
     .replace('</body>', `<script>addEventListener('online',()=>location.reload())</script></body>`);
   const cache = await caches.open(name);
-  await cache.put(page, new Response(still, { headers: { 'content-type': 'text/html' } }));
 
   const pictures = new Set(
     [...html.matchAll(/<img[^>]+src="([^"]+)"/g)].map(([, src]) => new URL(src, page).href),
   );
-  // One by one: the game still works when a picture doesn't come.
+  // The game still works when a picture doesn't come.
   await Promise.allSettled([...pictures].map((picture) => cache.add(picture)));
+  await cache.put(page, new Response(still, { headers: { 'content-type': 'text/html' } }));
   for (const { url } of await cache.keys()) {
     if (url !== page && !pictures.has(url)) await cache.delete(url);
   }
@@ -34,6 +34,8 @@ self.addEventListener('install', (event) => {
   event.waitUntil(keep());
 });
 self.addEventListener('activate', (event) => event.waitUntil(self.clients.claim()));
+
+const kept = async (address) => (await caches.open(name)).match(address);
 
 /** Set once the newest version of the game is kept, each time the browser wakes this file. */
 let fresh;
@@ -48,12 +50,12 @@ self.addEventListener('fetch', (event) => {
           event.waitUntil(fresh);
           return response;
         },
-        async () => (await caches.match(page)) ?? Response.error(),
+        async () => (await kept(page)) ?? Response.error(),
       ),
     );
   } else if (request.destination === 'image') {
     event.respondWith(
-      fetch(request).catch(async () => (await caches.match(request.url)) ?? Response.error()),
+      fetch(request).catch(async () => (await kept(request.url)) ?? Response.error()),
     );
   }
 });
