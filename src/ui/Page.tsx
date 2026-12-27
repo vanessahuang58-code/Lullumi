@@ -1,8 +1,9 @@
-import { Surface } from '@reactive/silk-native';
+import { Surface, useTheme } from '@reactive/silk-native';
 import type { ReactNode } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
 import { MusicCorner } from '@/modes/MusicButton';
+import { brand } from '@/theme/palette';
 
 import { SideMenu } from './SideMenu';
 
@@ -27,13 +28,21 @@ export function Page({
 
 /**
  * A scrolling screen on the slowly changing sky, with the side menu at its
- * edge. Text belongs on `Glass`: the sky behind it can be dark or light.
+ * edge. Text belongs on `Glass`: the sky behind it can be dark or light. A veil
+ * quiets the sky, so the eye goes to what there is to read or do.
  */
 export function SkyPage({ children }: { readonly children: ReactNode }) {
+  const { colorScheme } = useTheme().theme;
   return (
-    <BandPage>
-      <Column>{children}</Column>
-    </BandPage>
+    <>
+      <View
+        pointerEvents="none"
+        style={[StyleSheet.absoluteFill, { backgroundColor: brand.skyVeil[colorScheme] }]}
+      />
+      <BandPage>
+        <Column>{children}</Column>
+      </BandPage>
+    </>
   );
 }
 
