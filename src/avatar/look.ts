@@ -440,10 +440,14 @@ const oldOutfits: Readonly<Record<Kid, Readonly<Record<string, string>>>> = {
     'Button jacket': 'Suit jacket',
   },
 };
+/** Bottoms no longer offered, and the closest one now. */
+const oldBottoms: Readonly<Record<Kid, Readonly<Record<string, string>>>> = {
+  girl: {},
+  boy: { 'Skinny jeans': 'Straight jeans' },
+};
 const oldShoes: Readonly<Record<Kid, Readonly<Record<string, string>>>> = {
   girl: {
     Classic: 'Star sneakers',
-    'Canvas sneakers': 'Star sneakers',
     Trainers: 'Chunky sneakers',
     'Black strap shoes': 'Bow flats',
     'Cream strap shoes': 'Bow flats',
@@ -453,7 +457,6 @@ const oldShoes: Readonly<Record<Kid, Readonly<Record<string, string>>>> = {
     Classic: 'White sneakers',
     Trainers: 'Running shoes',
     'Dress shoes': 'Loafers',
-    'Slip-ons': 'Loafers',
     'Fluffy boots': 'Adventure boots',
     'Space boots': 'Adventure boots',
   },
@@ -533,6 +536,7 @@ export function lookFromSaved(stored: SavedLook | null | undefined): Partial<Loo
     own(
       'pants',
       kidLayers[kid].bottoms.map((b) => b.name),
+      oldBottoms[kid],
     );
     own(
       'shoeStyle',
