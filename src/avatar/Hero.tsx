@@ -15,7 +15,7 @@ import {
   wornSheet,
 } from './art';
 import { Crop } from './Crop';
-import { heldThing, topHolding } from './holding';
+import { heldThing, strapOver, topHolding } from './holding';
 import { kidSheets } from './kid-sheets';
 import type { LookValues } from './look';
 import { bags, pieceFor } from './pieces';
@@ -148,6 +148,7 @@ export function Hero({
   const worn: readonly Accessory[] =
     parts === 'all' ? look.accessories.flatMap((a) => accessories[a] ?? []) : [];
   const painted = worn.filter((a) => a.sheet === 'piece');
+  const strap = worn.find((a) => a.sheet === 'strap');
   const bald = kidLayers[kid].hair[look.hairStyle] === 'Bald';
   const fits = worn.filter((a) => a.sheet === 'worn' && a.place !== 'ears');
   const earring = worn.find((a) => a.place === 'ears');
@@ -177,12 +178,14 @@ export function Hero({
             <PieceOn key={a.name} look={look} name={a.back} drifts={a.vapor && !still} />
           ) : null,
         )}
+        {strap ? <PieceOn look={look} name={strap.frame} /> : null}
         {head ? <HairBehind look={headLook} hat={hat} magic={magic} /> : null}
         {clothes ? (
           <Clothes
             look={look}
             bag={worn.find((a) => a.sheet === 'held')}
             hand={worn.find((a) => a.sheet === 'hand')}
+            strap={strap !== undefined}
           />
         ) : null}
         {painted.map((a) =>
@@ -377,10 +380,13 @@ function Clothes({
   look,
   bag,
   hand,
+  strap,
 }: {
   readonly look: LookValues;
   readonly bag: Accessory | undefined;
   readonly hand: Accessory | undefined;
+  /** Whether a guitar's strap lies over the top. */
+  readonly strap: boolean;
 }) {
   const {
     outfits,
@@ -441,6 +447,7 @@ function Clothes({
       {bag ? (
         <Bag name={bag.frame} kid={look.kid} grip={outfit.pocket ? gripPocket : grip} />
       ) : null}
+      {strap ? <Frame {...strapOver(look.kid, look.outfit)} index={0} count={1} /> : null}
       {thing ? <InHand {...thing} skin={skin} layer="over" /> : null}
     </>
   );
