@@ -13,13 +13,15 @@ jest.mock('expo-router', () => ({
 
 describe('Privacy', () => {
   it('shows every section and how to reach us', () => {
-    render(
+    const { container } = render(
       <ThemeRoot>
         <Privacy />
       </ThemeRoot>,
     );
     for (const section of policy) expect(screen.getByText(section.title)).toBeTruthy();
-    expect(screen.getAllByText(new RegExp(privacyEmail)).length).toBeGreaterThan(0);
+    // Readers see the address whole, though the page keeps its "@" apart.
+    expect(container.textContent).toContain(`Questions: ${privacyEmail}`);
+    expect(container.innerHTML).not.toContain(privacyEmail);
   });
 
   it('has no blanks left to fill in', () => {

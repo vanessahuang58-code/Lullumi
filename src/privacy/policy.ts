@@ -1,5 +1,3 @@
-import { voicePromise } from '@/family/promise';
-
 /** The date shown on the privacy page. Change it whenever the policy's words change. */
 export const policyUpdated = 'December 27, 2026';
 
@@ -15,19 +13,21 @@ export type PolicySection = {
 };
 
 /**
- * Lullumi's public privacy policy, describing only what the app does today.
- * Draft wording that a children's-privacy lawyer reviews before launch; the
- * longer draft, with future features, lives in the project's legal doc.
+ * Lullumi's public privacy policy. It describes only what the app does today:
+ * change it in the same pull request as any feature that changes what is
+ * collected or where it goes. Draft wording that a children's-privacy lawyer
+ * reviews before launch; the longer draft, with future features, lives in the
+ * project's legal doc.
  */
 export const policy: readonly PolicySection[] = [
   {
     title: 'The short version',
     points: [
-      'A grown-up makes the account and agrees to our promise before a child uses the parts that need one.',
-      'Your child’s name, birth month and year, character and stories stay on your device. They are not sent to us.',
-      voicePromise.short,
+      'Accounts are for grown-ups. Before making one, a grown-up reads what we keep and confirms they are the child’s parent or guardian.',
+      'What your child does in Lullumi, like their name, reading level and the stories they make, stays in the browser on your device. It is not sent to us.',
+      'We never keep or send anyone’s voice.',
       'No ads, no selling, no tracking. We never use your family’s information to train AI.',
-      'You can delete your account and your child’s details at any time.',
+      'You can delete your account at any time.',
     ],
   },
   {
@@ -36,38 +36,39 @@ export const policy: readonly PolicySection[] = [
       'Your email address, to make your account and let you log in.',
       'Your password, stored scrambled by our account service so nobody can read it, not even us.',
       'Your OK: the time you agreed to our promise and which version of it you agreed to.',
-      'If you sign in with Google, Google tells us your email address, your name and the web address of your profile picture. Our account service keeps them with your account. We use only the email to run your account.',
+      'Basic technical details our account service records when you sign up or log in, such as your internet address, browser type and the time, to keep accounts secure.',
+      'If you sign in with Google, where that is offered, Google tells us your email address, your name and the web address of your profile picture. Our account service keeps them with your account. We use only the email to run your account.',
     ],
   },
   {
     title: 'What stays on your device',
     text: [
-      'These are saved in your browser or app on the device you use, and are not sent to us: your child’s first name or nickname, birth month and year (never the day), the character they build, the stories they read and make, their stars and prizes, safety notes from the story maker, and your settings. If you tick “Remember me”, your email is saved there too so it is filled in next time, and you stay logged in.',
-      'Removing Lullumi or clearing its data on the device deletes these for good. They don’t move to another device yet, even when you log in.',
+      'These are saved in the browser on the device you use, and are not sent to us: the child’s name or nickname you type, their school grade and how hard the words should be, where they stopped in each book, the stories they make and the notes the story maker keeps so new stories feel fresh, how many new stories a day are allowed, safety notes from the story maker, and the language for books. If you tick “Remember me”, your email and your login are saved there too, so you stay logged in and your email is filled in next time.',
+      'Clearing Lullumi’s data in your browser deletes these for good. They don’t move to another device, even when you log in.',
     ],
   },
   {
     title: 'Voices and the microphone',
     text: [
-      `${voicePromise.short} ${voicePromise.more}`,
-      'The microphone turns on only when someone taps its button. Every feature also works with a tap instead, and you can block the microphone at any time in your browser’s or phone’s settings.',
+      'Lullumi doesn’t use the microphone today. If we add features that listen, such as reading aloud, the sound will be turned into words on your device and thrown away. We will never keep or send anyone’s voice, and we will update this page before any such feature starts.',
     ],
   },
   {
     title: 'Stories and the story maker',
     text: [
-      'Stories, including the ones a child makes from their own idea, are put together inside the app on your device. Today no AI service receives your child’s ideas. If we ever add one, we will update this policy and tell you first.',
+      'Stories, including the ones a child makes from their own idea, are put together inside the app on your device. No AI service receives your child’s ideas. If we ever add one, we will update this policy and tell you first.',
     ],
   },
   {
     title: 'Who helps us run Lullumi',
     text: [
-      'We never sell or rent anyone’s information. Only these services handle it, and only to run Lullumi:',
+      'We never sell or rent anyone’s information. These services handle it, only to run Lullumi:',
     ],
     points: [
-      'Supabase keeps grown-up accounts (email, scrambled password, your OK).',
-      'Cloudflare hosts our website and pictures and forwards email sent to our lullumi.app addresses. Like any web host, it sees basic technical details such as your internet address and browser type when pages load.',
-      'Google, only if you choose “Continue with Google” to sign in.',
+      'Supabase keeps grown-up accounts: email, scrambled password, your OK and the sign-in details above.',
+      'Cloudflare hosts our website and pictures. Like any web host, it sees basic technical details such as your internet address and browser type when pages load.',
+      'Google (Gmail) holds the emails you send to our lullumi.app addresses, which are forwarded to our inbox there.',
+      'Google sign-in, only if you choose to sign in with Google.',
     ],
   },
   {
@@ -83,20 +84,20 @@ export const policy: readonly PolicySection[] = [
     title: 'Your choices',
     points: [
       'Delete your account in the grown-ups area: log in, open For grown-ups, and choose “Delete my account”. This removes your account and your OK from our account service.',
-      'Clear Lullumi’s data on your device to remove your child’s details.',
-      `Or email ${privacyEmail} and we will help. We check that you are the parent before acting.`,
+      'Clear Lullumi’s data in your browser to remove what is kept on your device.',
+      `Or email ${privacyEmail} and we will help. We may ask you to confirm the request from the email on your account.`,
     ],
   },
   {
     title: 'Children’s privacy',
     text: [
-      'Lullumi is made for children ages 2 to 8 and is set up by their grown-ups. We follow the US Children’s Online Privacy Protection Act (COPPA): before a parent’s account is made, they read what we keep and tick to confirm they are the child’s parent or guardian and agree. A parent can take back that OK at any time by deleting the account.',
+      'Lullumi is made for children ages 2 to 8 and is set up by their grown-ups. We built it with the US Children’s Online Privacy Protection Act (COPPA) in mind: before a grown-up account is made, the grown-up reads what we keep and ticks to confirm they are the child’s parent or guardian and agree. A parent can take back that OK at any time by deleting the account.',
     ],
   },
   {
     title: 'How long we keep things',
     text: [
-      'We keep your account while it is open. When you delete it, your account and OK are removed from our account service right away. What stays on your device is under your control and is removed when you clear it.',
+      'We keep your account while it is open. When you delete it, your account and OK are removed from our account service right away. Our account service’s security logs may keep a record of past sign-ins for a short time after that. What stays on your device is under your control and is removed when you clear it.',
     ],
   },
   {

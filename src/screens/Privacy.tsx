@@ -1,5 +1,7 @@
 import { Button, Heading, Inline, Stack, Text } from '@reactive/silk-native';
 import { Link, Stack as Screen } from 'expo-router';
+import { Fragment } from 'react';
+import { Text as PlainText } from 'react-native';
 
 import { policy, policyUpdated, privacyEmail } from '@/privacy/policy';
 import { Page } from '@/ui/Page';
@@ -21,7 +23,7 @@ export function Privacy() {
           </Heading>
         </Inline>
         <Text role="bodySm" tone="secondary">
-          Last updated {policyUpdated} · Questions: {privacyEmail}
+          Last updated {policyUpdated} · Questions: {withEmail(privacyEmail)}
         </Text>
         {policy.map((section) => (
           <Stack gap="2" key={section.title}>
@@ -30,18 +32,38 @@ export function Privacy() {
             </Heading>
             {section.text?.map((paragraph) => (
               <Text role="body" key={paragraph}>
-                {paragraph}
+                {withEmail(paragraph)}
               </Text>
             ))}
             {section.points?.map((point) => (
               <Text role="body" key={point}>
                 {'•  '}
-                {point}
+                {withEmail(point)}
               </Text>
             ))}
           </Stack>
         ))}
       </Stack>
     </Page>
+  );
+}
+
+/**
+ * Splits text at each "@" into its own piece, so our host doesn't rewrite the
+ * email address in the served page (it hides addresses it finds behind a
+ * script, which breaks reading the page without one). Readers see it whole.
+ */
+function withEmail(text: string) {
+  const [first, ...rest] = text.split('@');
+  return (
+    <>
+      {first}
+      {rest.map((after, i) => (
+        <Fragment key={i}>
+          <PlainText>@</PlainText>
+          {after}
+        </Fragment>
+      ))}
+    </>
   );
 }
