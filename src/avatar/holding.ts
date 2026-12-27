@@ -18,6 +18,16 @@ import girlHoldOveralls from '@/assets/avatar/kids/girl/top-overalls-hold.webp';
 import girlHoldLongOveralls from '@/assets/avatar/kids/girl/top-long-overalls-hold.webp';
 import girlHoldKarateUniform from '@/assets/avatar/kids/girl/top-karate-uniform-hold.webp';
 import girlHoldPirateOutfit from '@/assets/avatar/kids/girl/top-pirate-outfit-hold.webp';
+import girlHoldPinkPrincessGown from '@/assets/avatar/kids/girl/top-pink-princess-gown-hold.webp';
+import girlHoldPinkPrincessGownPattern from '@/assets/avatar/kids/girl/top-pink-princess-gown-hold-pattern.webp';
+import girlHoldGoldenBallGown from '@/assets/avatar/kids/girl/top-golden-ball-gown-hold.webp';
+import girlHoldGoldenBallGownPattern from '@/assets/avatar/kids/girl/top-golden-ball-gown-hold-pattern.webp';
+import girlHoldStarryBallGown from '@/assets/avatar/kids/girl/top-starry-ball-gown-hold.webp';
+import girlHoldStarryBallGownPattern from '@/assets/avatar/kids/girl/top-starry-ball-gown-hold-pattern.webp';
+import girlHoldOceanGown from '@/assets/avatar/kids/girl/top-ocean-gown-hold.webp';
+import girlHoldOceanGownPattern from '@/assets/avatar/kids/girl/top-ocean-gown-hold-pattern.webp';
+import girlHoldMoonHero from '@/assets/avatar/kids/girl/top-moon-hero-hold.webp';
+import girlHoldMoonHeroPattern from '@/assets/avatar/kids/girl/top-moon-hero-hold-pattern.webp';
 import girlHeldCone from '@/assets/avatar/kids/girl/held-cone.webp';
 import girlHeldPop from '@/assets/avatar/kids/girl/held-pop.webp';
 import girlHeldStarSword from '@/assets/avatar/kids/girl/held-starSword.webp';
@@ -41,6 +51,11 @@ import girlStrapOveralls from '@/assets/avatar/kids/girl/strap-overalls.webp';
 import girlStrapLongOveralls from '@/assets/avatar/kids/girl/strap-long-overalls.webp';
 import girlStrapKarateUniform from '@/assets/avatar/kids/girl/strap-karate-uniform.webp';
 import girlStrapPirateOutfit from '@/assets/avatar/kids/girl/strap-pirate-outfit.webp';
+import girlStrapPinkPrincessGown from '@/assets/avatar/kids/girl/strap-pink-princess-gown.webp';
+import girlStrapGoldenBallGown from '@/assets/avatar/kids/girl/strap-golden-ball-gown.webp';
+import girlStrapStarryBallGown from '@/assets/avatar/kids/girl/strap-starry-ball-gown.webp';
+import girlStrapOceanGown from '@/assets/avatar/kids/girl/strap-ocean-gown.webp';
+import girlStrapMoonHero from '@/assets/avatar/kids/girl/strap-moon-hero.webp';
 import boyHoldZipHoodie from '@/assets/avatar/kids/boy/top-zip-hoodie-hold.webp';
 import boyHoldZipHoodiePattern from '@/assets/avatar/kids/boy/top-zip-hoodie-hold-pattern.webp';
 import boyHoldStarJacket from '@/assets/avatar/kids/boy/top-star-jacket-hold.webp';
@@ -77,7 +92,17 @@ import boyHoldWolfPoloLook from '@/assets/avatar/kids/boy/top-wolf-polo-look-hol
 import boyHoldWolfPoloLookPattern from '@/assets/avatar/kids/boy/top-wolf-polo-look-hold-pattern.webp';
 import boyHoldKarateUniform from '@/assets/avatar/kids/boy/top-karate-uniform-hold.webp';
 import boyHoldPirateOutfit from '@/assets/avatar/kids/boy/top-pirate-outfit-hold.webp';
+import boyHoldWindbreaker from '@/assets/avatar/kids/boy/top-windbreaker-hold.webp';
+import boyHoldWindbreakerPattern from '@/assets/avatar/kids/boy/top-windbreaker-hold-pattern.webp';
+import boyHoldPufferVest from '@/assets/avatar/kids/boy/top-puffer-vest-hold.webp';
+import boyHoldPufferVestPattern from '@/assets/avatar/kids/boy/top-puffer-vest-hold-pattern.webp';
+import boyHoldOrangeTracksuit from '@/assets/avatar/kids/boy/top-orange-tracksuit-hold.webp';
+import boyHoldOrangeTracksuitPattern from '@/assets/avatar/kids/boy/top-orange-tracksuit-hold-pattern.webp';
 import boyHoldBasketballSet from '@/assets/avatar/kids/boy/top-basketball-set-hold.webp';
+import boyHoldStarHero from '@/assets/avatar/kids/boy/top-star-hero-hold.webp';
+import boyHoldStarHeroPattern from '@/assets/avatar/kids/boy/top-star-hero-hold-pattern.webp';
+import boyHoldWizardStudent from '@/assets/avatar/kids/boy/top-wizard-student-hold.webp';
+import boyHoldWizardStudentPattern from '@/assets/avatar/kids/boy/top-wizard-student-hold-pattern.webp';
 import boyHeldBriefcase from '@/assets/avatar/kids/boy/held-briefcase.webp';
 import boyHeldCone from '@/assets/avatar/kids/boy/held-cone.webp';
 import boyHeldPirateSword from '@/assets/avatar/kids/boy/held-pirateSword.webp';
@@ -101,7 +126,12 @@ import boyStrapTurtleneck from '@/assets/avatar/kids/boy/strap-turtleneck.webp';
 import boyStrapWolfPoloLook from '@/assets/avatar/kids/boy/strap-wolf-polo-look.webp';
 import boyStrapKarateUniform from '@/assets/avatar/kids/boy/strap-karate-uniform.webp';
 import boyStrapPirateOutfit from '@/assets/avatar/kids/boy/strap-pirate-outfit.webp';
+import boyStrapWindbreaker from '@/assets/avatar/kids/boy/strap-windbreaker.webp';
+import boyStrapPufferVest from '@/assets/avatar/kids/boy/strap-puffer-vest.webp';
+import boyStrapOrangeTracksuit from '@/assets/avatar/kids/boy/strap-orange-tracksuit.webp';
 import boyStrapBasketballSet from '@/assets/avatar/kids/boy/strap-basketball-set.webp';
+import boyStrapStarHero from '@/assets/avatar/kids/boy/strap-star-hero.webp';
+import boyStrapWizardStudent from '@/assets/avatar/kids/boy/strap-wizard-student.webp';
 
 import holdingJson from './holding.json';
 import { kidSheets } from './kid-sheets';
@@ -135,6 +165,11 @@ const tops: Readonly<
     { sheet: girlHoldLongOveralls },
     { sheet: girlHoldKarateUniform },
     { sheet: girlHoldPirateOutfit },
+    { sheet: girlHoldPinkPrincessGown, pattern: girlHoldPinkPrincessGownPattern },
+    { sheet: girlHoldGoldenBallGown, pattern: girlHoldGoldenBallGownPattern },
+    { sheet: girlHoldStarryBallGown, pattern: girlHoldStarryBallGownPattern },
+    { sheet: girlHoldOceanGown, pattern: girlHoldOceanGownPattern },
+    { sheet: girlHoldMoonHero, pattern: girlHoldMoonHeroPattern },
   ],
   boy: [
     { sheet: boyHoldZipHoodie, pattern: boyHoldZipHoodiePattern },
@@ -156,7 +191,12 @@ const tops: Readonly<
     { sheet: boyHoldWolfPoloLook, pattern: boyHoldWolfPoloLookPattern },
     { sheet: boyHoldKarateUniform },
     { sheet: boyHoldPirateOutfit },
+    { sheet: boyHoldWindbreaker, pattern: boyHoldWindbreakerPattern },
+    { sheet: boyHoldPufferVest, pattern: boyHoldPufferVestPattern },
+    { sheet: boyHoldOrangeTracksuit, pattern: boyHoldOrangeTracksuitPattern },
     { sheet: boyHoldBasketballSet },
+    { sheet: boyHoldStarHero, pattern: boyHoldStarHeroPattern },
+    { sheet: boyHoldWizardStudent, pattern: boyHoldWizardStudentPattern },
   ],
 };
 
@@ -194,6 +234,11 @@ const straps: Readonly<Record<Kid, readonly number[]>> = {
     girlStrapLongOveralls,
     girlStrapKarateUniform,
     girlStrapPirateOutfit,
+    girlStrapPinkPrincessGown,
+    girlStrapGoldenBallGown,
+    girlStrapStarryBallGown,
+    girlStrapOceanGown,
+    girlStrapMoonHero,
   ],
   boy: [
     boyStrapZipHoodie,
@@ -215,7 +260,12 @@ const straps: Readonly<Record<Kid, readonly number[]>> = {
     boyStrapWolfPoloLook,
     boyStrapKarateUniform,
     boyStrapPirateOutfit,
+    boyStrapWindbreaker,
+    boyStrapPufferVest,
+    boyStrapOrangeTracksuit,
     boyStrapBasketballSet,
+    boyStrapStarHero,
+    boyStrapWizardStudent,
   ],
 };
 
