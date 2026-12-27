@@ -49,7 +49,7 @@ Most of our books have a dark line around everything. For those, `toon.py` does 
 - `python -m toon colors [pages]` makes the hairless pages, `python -m looks colors page,style,color,tone,glasses …` shows nine looks in `o.jpg`, and `python -m export colors` writes the pieces.
 - `looks_flat.py` is the same preview for flat books such as the butterfly one.
 - Heads must look right or straight ahead. When they look left, `mirror.py` turns the whole book around, as in `dragon.py`, or only the pages named. Not for a page with writing on it or with moving details in `src/reader/moving/`.
-- A book can also say: `INKED` when brown lines are drawn on the skin, `tongue` for what in a `NOTSKIN` mouth is not skin, `EARAT` when ears sit differently on each page, `ENDS` for where the skull line ends on a page, `MORE` for hair the search misses, `WIPE` for leftovers on the face, `CLEAR` for background to fill in again, and `TOUCH` for a spot to paint with a color taken nearby.
+- A book can also say: `HEADS` for the outline of a face that is turned more than the others, `pale` for paper white that never belongs to a hand or ear, `INKED` when brown lines are drawn on the skin, `tongue` for what in a `NOTSKIN` mouth is not skin, `EARAT` when ears sit differently on each page, `ENDS` for where the skull line ends on a page, `MORE` for hair the search misses, `WIPE` for leftovers on the face, `CLEAR` for background to fill in again, and `TOUCH` for a spot to paint with a color taken nearby.
 - On a strongly colored background, `sky` says which colors are never the child, or a fringe of it stays around ears and hands.
 
 ## What went wrong before

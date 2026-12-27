@@ -35,6 +35,13 @@ export const heroBooks: ReadonlyMap<string, () => Promise<{ readonly default: He
         }>,
     ],
     [
+      'hero-school-test-day',
+      () =>
+        import('./hero-school-test-day.json') as unknown as Promise<{
+          default: HeroDrawings;
+        }>,
+    ],
+    [
       'journey-of-a-raindrop',
       () =>
         import('./journey-of-a-raindrop.json') as unknown as Promise<{

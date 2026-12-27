@@ -45,6 +45,12 @@ def fit(p, q):
     return tuple(np.linalg.lstsq(np.array(A, float), np.array(y, float), rcond=None)[0])
 
 
+def face(B, p):
+    """The outline of the face on a page."""
+    own = getattr(B, "HEADS", {}).get(p)
+    return own or [tuple(q) for q in put(B.HEAD, B.AT[p])]
+
+
 def soft(m, s=0.8):
     return cv2.GaussianBlur(np.float32(m), (0, 0), s)
 
@@ -90,14 +96,14 @@ def bald(B, p):
     H = np.isin(lab, np.where(big > 12)[0])
     H |= P(getattr(B, "MORE", {}).get(p, []))
     H = ni.binary_fill_holes(ni.binary_closing(np.pad(H, 20), iterations=2)[20:-20, 20:-20])
-    line = B.line(h, s, v) & ~H & ni.binary_dilation(C(B.HEAD), iterations=3)
+    line = B.line(h, s, v) & ~H & ni.binary_dilation(P(face(B, p)), iterations=3)
     grow = lambda n: ni.binary_dilation(H, iterations=n)
     ends = getattr(B, "ENDS", {}).get(p, [])
     skull = spline([tuple(q) for q in put(B.SKULL[: len(B.SKULL) - len(ends)], at)] + ends)
     S = P([tuple(q) for q in skull] + [tuple(q) for q in put(B.UNDER, at)])
     friends = P(B.NEAR.get(p, []))
     room = (grow(9) | ni.binary_dilation(S, iterations=6)) | (
-        ni.binary_dilation(P(B.BODY[p]) | C(B.HEAD) | friends, iterations=6)
+        ni.binary_dilation(P(B.BODY[p]) | P(face(B, p)) | friends, iterations=6)
     )
     clear = P(getattr(B, "CLEAR", {}).get(p, []))
     room |= clear
@@ -108,6 +114,7 @@ def bald(B, p):
     cv2.imwrite(f"{B.O}room{p}.png", bg.astype(np.uint8))
     ear = getattr(B, "EARAT", {}).get(p, at)
     ears = P([tuple(v) for v in put(B.EARS[0], ear)]) | C(B.EARS[1])
+    clear &= ~(ears & ~H)
     ears = ears & (B.tan(h, s, v) | line) if not hasattr(B, "EARLINES") else ears
     keep = ears | P(B.HANDS.get(p, []))
     for q, _ in B.TOUCH.get(p, []):
@@ -117,7 +124,9 @@ def bald(B, p):
     keep &= cv2.absdiff(a, bg.astype(np.uint8)).max(-1) > 18
     if hasattr(B, "sky"):
         keep = ni.binary_opening(keep & ~B.sky(p, h, s, v))
-    inside = ni.binary_dilation(C(B.HEAD) | P(B.BODY[p]) | friends, iterations=3)
+    if hasattr(B, "pale"):
+        keep &= ~B.pale(h, s, v)
+    inside = ni.binary_dilation(P(face(B, p)) | P(B.BODY[p]) | friends, iterations=3)
     out = over(clear & ~keep, bg, 2)
     out = over((grow(4) | grow(9) & ~inside) & ~line & ~keep, bg)
     # skin: what shows of the face, spread upward
@@ -126,7 +135,7 @@ def bald(B, p):
     x, y = put(B.BASE_AT, at).astype(int)
     r = int(14 * k)
     base = np.median(f[y - r : y + r, x - r : x + r].reshape(-1, 3), 0)
-    seen = tan & ~grow(int(14 * k)) & C(B.HEAD) & (np.abs(f - base).max(-1) < 16)
+    seen = tan & ~grow(int(14 * k)) & P(face(B, p)) & (np.abs(f - base).max(-1) < 16)
     g = soft(seen, 14 * k)
     skin = np.dstack([soft(f[..., i] * seen, 14 * k) for i in range(3)])
     skin = (skin + 0.05 * base) / (g + 0.05)[..., None]
@@ -175,15 +184,16 @@ def skinmask(B, p, b):
     sh = b.shape[:2]
     P = lambda q: poly(q, sh)
     h, s, v = hsv(b)
-    where = P([tuple(q) for q in put(B.HEAD, B.AT[p])]) | P(B.REACH.get(p, []))
+    where = P(face(B, p)) | P(B.REACH.get(p, []))
     where |= cv2.imread(f"{B.O}S{p}.png", 0) > 90
+    where |= P([tuple(q) for q in put(B.EARS[0], getattr(B, "EARAT", {}).get(p, B.AT[p]))])
     never = P(B.NOTSKIN.get(p, []))
     m = B.tan(h, s, v) & where & ~(never & (B.tongue(h, s, v) if hasattr(B, "tongue") else True))
     m = ni.binary_opening(m)
     lab, _ = ni.label(m)
     z = np.bincount(lab.ravel())
     z[0] = 0
-    m = soft(ni.binary_closing(z[lab] > 40))
+    m = soft(ni.binary_closing(z[lab] > min(40, 40 * np.hypot(*B.AT[p][:2]) ** 2)))
     cv2.imwrite(f"{B.O}deep{p}.png", (m * 255).astype(np.uint8))
     if getattr(B, "INKED", False):
         # brown lines on brown skin stay as they are, or fair skin turns them into dashes; on
@@ -208,15 +218,15 @@ def pieces(B, p, b, m, keep):
     """Who the hair behind falls behind, what stands before it, and ears and hands."""
     sh = b.shape[:2]
     near = poly(B.NEAR.get(p, []), sh)
-    head = ni.binary_fill_holes(
-        poly([tuple(q) for q in put(B.HEAD, B.AT[p])], sh) | (cv2.imread(f"{B.O}S{p}.png", 0) > 90)
-    )
+    head = ni.binary_fill_holes(poly(face(B, p), sh) | (cv2.imread(f"{B.O}S{p}.png", 0) > 90))
     room = cv2.imread(f"{B.O}room{p}.png")
     kid = (head | poly(B.BODY[p], sh)) & (cv2.absdiff(b, room).max(-1) > 14)
     whole = ni.binary_erosion(ni.binary_fill_holes(ni.binary_closing(kid, iterations=2)))
     if hasattr(B, "sky"):
         sky = ni.binary_dilation(B.sky(p, *hsv(b)))
         whole = ni.binary_opening(ni.binary_fill_holes(whole & ~sky))
+    if hasattr(B, "pale"):
+        whole &= ~(poly(B.HANDS.get(p, []), sh) & B.pale(*hsv(b)))
     hero = whole | keep | near | (m > 0.5)
     for name, q in ("hero", hero), ("near", near), ("hand", keep & ~near):
         cv2.imwrite(f"{B.O}{name}{p}.png", (soft(q) * 255).astype(np.uint8))
