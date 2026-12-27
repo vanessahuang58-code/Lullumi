@@ -121,7 +121,7 @@ export const reward = {
   cheer: 'rgba(42, 32, 104, 0.92)',
   /** The golden light behind something just won. */
   prizeLight:
-    'radial-gradient(circle at 50% 46%, #fff3c4 0%, #ffd97a 30%, rgba(246, 176, 74, 0.6) 55%, rgba(246, 176, 74, 0) 82%)',
+    'radial-gradient(circle at 50% 46%, #ffeeb0 0%, #f7c862 20%, rgba(224, 150, 58, 0.72) 44%, rgba(190, 116, 52, 0.32) 66%, rgba(160, 90, 60, 0) 88%)',
   /** What shows before the softened painting loads. */
   haze: '#b9a5d8',
 } as const;

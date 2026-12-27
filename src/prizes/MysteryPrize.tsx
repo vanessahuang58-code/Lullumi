@@ -20,6 +20,7 @@ import { getModeSettings } from '@/modes/settings';
 import { brand, reward, storybook } from '@/theme/palette';
 import { Image } from '@/ui/Image';
 import { ReadToMe } from '@/ui/ReadToMe';
+import { Stars } from '@/ui/Twinkle';
 
 import {
   boxCount,
@@ -160,6 +161,7 @@ function Boxes({
         </Inline>
         <Animated.View style={[styles.reveal, !still && moving.popIn]}>
           <Animated.View aria-hidden style={[styles.light, !still && moving.shine]} />
+          <Stars places={sparkles} still={still} />
           <PrizePicture prize={won} look={look} />
         </Animated.View>
         <Inline gap="3" justify="center" wrap="wrap">
@@ -248,6 +250,18 @@ function Boxes({
     </Stack>
   );
 }
+
+/** Small lights around a prize, which slowly come and go behind it. */
+const sparkles = [
+  { left: 11, top: 58, size: 20 },
+  { left: 45, top: 22, size: 16 },
+  { left: 90, top: 46, size: 15 },
+  { left: 57, top: 40, size: 11 },
+  { left: 85, top: 83, size: 22 },
+  { left: 22, top: 88, size: 13 },
+  { left: 40, top: 52, size: 9 },
+  { left: 10, top: 14, size: 12 },
+] as const;
 
 const revealSize = { w: 230, h: 230 } as const;
 

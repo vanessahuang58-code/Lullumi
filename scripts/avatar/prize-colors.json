@@ -228,7 +228,7 @@
   },
   "purse": {
     "of": "Little purse",
-    "hues": [250, 340],
+    "hues": [215, 350],
     "colors": {
       "Pink": "#F58FBE",
       "Mint": "#8FD8B8",

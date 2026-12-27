@@ -19,7 +19,7 @@ from pathlib import Path
 os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")  # One picture per process is faster.
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageFilter
 from witch_hat import shape
 
 root = Path(__file__).resolve().parents[2]
@@ -182,9 +182,78 @@ def dye(image, recipe, color):
     return Image.fromarray((painted * 255 + 0.5).astype("uint8"), "RGBA")
 
 
+# How each material takes the light when a prize is shown large: how round it looks, how
+# bright it shines and how much the glow warms it from below. Cloth and fur are the rest.
+cloth = (0.55, 0.12, 0.5)
+materials = {
+    **dict.fromkeys(["crown", "royal", "tiara", "star", "heart", "starNecklace"], (1, 1, 0.8)),
+    **dict.fromkeys(["handbag", "headphones", "butterfly"], (0.8, 0.5, 0.55)),
+    "purse": (0.6, 0.15, 0.4),
+    **dict.fromkeys(["bow", "bowtie", "velvet", "topHat", "knot"], (0.65, 0.28, 0.5)),
+}
+
+
+def polish(image, material):
+    """Light from the top left, night-violet shadows and a warm edge, over the painting."""
+    depth, shine, warmth = material
+    # The light spreads a little past the edge while it is worked out.
+    room = 40
+    big = Image.new("RGBA", (image.width + 2 * room, image.height + 2 * room))
+    big.paste(image, (room, room))
+    pixels = np.asarray(big).astype(float) / 255
+    rgb, alpha = pixels[..., :3], pixels[..., 3]
+    solid = Image.fromarray((alpha * 255).astype("uint8"))
+
+    def soft(picture, reach):
+        return np.asarray(picture.filter(ImageFilter.GaussianBlur(reach))).astype(float) / 255
+
+    # A blurred cut-out slopes like a rounded thing: which way it slopes catches the light.
+    lit = np.zeros_like(alpha)
+    for reach, part in ((5, 0.3), (12, 0.35), (28, 0.35)):
+        down, across = np.gradient(soft(solid, reach) * reach)
+        lit += part * (across * 0.6 + down * 0.8) * 2.5
+    light = rgb @ (0.3, 0.59, 0.11)
+    # Ink stays ink, and a soft shadow stays a shadow.
+    ink = 0.28 if shine == 1 else 0.1
+    fill = smooth(light, ink, ink + 0.22) * smooth(alpha, 0.6, 0.95)
+    violet, cream, gold = np.array([(74, 48, 130), (255, 248, 226), (255, 190, 92)]) / 255
+    shade = (np.clip(-lit, 0, 0.8) * depth * fill)[..., None]
+    rgb = rgb * (1 - shade) + rgb * (violet * 0.75 + 0.1) * shade
+    raised = (np.clip(lit, 0, 0.7) * depth * 0.55 * fill)[..., None]
+    rgb = 1 - (1 - rgb) * (1 - cream * raised)
+    # The painting's own light places shine out.
+    own = Image.fromarray((np.clip(light, 0, 1) * alpha * 255).astype("uint8"))
+    around = soft(own, 22) / np.maximum(soft(solid, 22), 0.05)
+    gleam = smooth(light - around, 0.04, 0.26) * smooth(lit, -0.25, 0.25) * shine * fill
+    rgb = 1 - (1 - rgb) * (1 - cream * gleam[..., None] * 0.75)
+    if shine == 1:
+        # Metal mirrors what is round it: a dark band, then a bright one next to it.
+        down, across = np.gradient(soft(solid, 7) * 7 + soft(own, 4) * 5)
+        turned = (across * 0.6 + down * 0.8) * 2.5
+
+        def band(middle, wide):
+            return np.exp(-(((turned - middle) / wide) ** 2)) * fill
+
+        rgb = rgb * (1 - (1 - violet * 0.9) * (band(-0.3, 0.16) * 0.55)[..., None])
+        rgb = 1 - (1 - rgb) * (1 - cream * (band(0.42, 0.2) * 0.8)[..., None])
+    # The gold glow behind it comes round the lower right edge.
+    edge = np.clip(1 - soft(solid, 7), 0, 0.5) * 2 * np.clip(-lit * 3, 0, 1) * fill * warmth
+    rgb = 1 - (1 - rgb) * (1 - gold * edge[..., None] * 0.8)
+    done = np.concatenate([np.clip(rgb, 0, 1), alpha[..., None]], -1)
+    whole = Image.fromarray((done * 255 + 0.5).astype("uint8"), "RGBA")
+    return whole.crop((room, room, room + image.width, room + image.height))
+
+
 def paint(job):
     source, kid, recipe, color, file = job
     image = Image.open(source).convert("RGBA")
+    if source.name == file.name:  # alone.py painted it in this colour already.
+        image.save(file, quality=90, method=6)
+        return
+    if kid == "alone":
+        material = materials.get(file.name.split("-")[1], cloth)
+        polish(dye(image, recipe, color), material).save(file, quality=88, method=6)
+        return
     if "-witch-" in file.name:
         image, _ = shape(kid, image)
     (dye_held if recipe.get("held") else dye)(image, recipe, color).save(file, quality=88, method=4)
@@ -308,8 +377,9 @@ def main():
                     jobs.append((source, kid, recipe, color, out / file))
                     art.setdefault(f"{piece}:{name}", {})[kid] = file
             # Its picture off the child, where it has one of its own (alone.py).
-            if (source := pieces / f"alone-{base}.webp").exists():
-                file = f"alone-{base}-{slug(name)}.webp"
+            if (source := pieces / f"alone-{frame}.webp").exists():
+                file = f"alone-{frame}-{slug(name)}.webp"
+                source = pieces / file if (pieces / file).exists() else source
                 jobs.append((source, "alone", recipe, color, out / file))
                 alone[f"{frame}:{name}"] = file
     with ProcessPoolExecutor() as pool:
