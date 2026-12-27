@@ -378,6 +378,12 @@ describe('painted accessories', () => {
       }
   });
 
+  it('have a picture for each kid in every colour the shop sells', () => {
+    for (const { frame } of accessories.filter((a) => a.from === 'shop' && a.sheet === 'piece'))
+      for (const kid of kids)
+        expect([frame, kid, pieceFor(frame, kid)?.source]).toEqual([frame, kid, expect.anything()]);
+  });
+
   it('hang the star necklace its own way on every top, with its light on the star', () => {
     for (const kid of kids) {
       const { under = [], glint = [] } = pieceFor('shiningStar:Gold', kid)!;
