@@ -58,4 +58,14 @@ export default {
     ],
     props: ['coins'],
   },
+  'gus-the-germ-goes-on-vacation': {
+    sky: 'dawn',
+    ground: 'hills',
+    subjects: [
+      S('germ', 350, 520, 1.15),
+      S('suitcase', 510, 670, 0.55),
+      kid(120, 610, 0.65, { pose: 'up', mouth: 'smile' }),
+    ],
+    props: ['bubbles'],
+  },
 };

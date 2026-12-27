@@ -5126,6 +5126,16 @@ export const library: readonly LibraryEntry[] = [
     load: () => import('./starter/how-the-world-works/how-to-buy-a-cheese'),
   },
   {
+    id: 'gus-the-germ-goes-on-vacation',
+    title: 'Gus the Germ Goes on Vacation',
+    mood: 'daytime',
+    genre: 'howWorldWorks',
+    blurb:
+      'Gus the cold germ is on vacation in a lovely warm nose, and he writes home every day. But {name} rests, drinks soup and washes with soap, so it’s turning into the worst trip ever. A funny book for a sick day.',
+    pages: 16,
+    load: () => import('./starter/how-the-world-works/gus-the-germ-goes-on-vacation'),
+  },
+  {
     id: 'how-lumis-tail-learned-to-glow',
     title: 'How Lumi’s Tail Learned to Glow',
     mood: 'bedtime',

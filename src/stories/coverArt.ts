@@ -224,6 +224,7 @@ import coverGrufftonFurzebottomMustNeverGiveAwayTheBiscuits from '@/assets/cover
 import coverGrumpySnowman from '@/assets/covers/grumpy-snowman.webp';
 import coverGulliverDroolsworthMustNeverCrossTheBridgeAtNoon from '@/assets/covers/gulliver-droolsworth-must-never-cross-the-bridge-at-noon.webp';
 import coverGumdropWillNotEatThat from '@/assets/covers/gumdrop-will-not-eat-that.webp';
+import coverGusTheGermGoesOnVacation from '@/assets/covers/gus-the-germ-goes-on-vacation.webp';
 import coverHaircutThatGrewAGarden from '@/assets/covers/haircut-that-grew-a-garden.webp';
 import coverHalloranMewsleyPurrsAtTheWrongMoment from '@/assets/covers/halloran-mewsley-purrs-at-the-wrong-moment.webp';
 import coverHannibalDawnworthyCrowsOneMoreEachDay from '@/assets/covers/hannibal-dawnworthy-crows-one-more-each-day.webp';
@@ -945,6 +946,7 @@ export const coverArt: Readonly<Record<string, number>> = {
   'gulliver-droolsworth-must-never-cross-the-bridge-at-noon':
     coverGulliverDroolsworthMustNeverCrossTheBridgeAtNoon,
   'gumdrop-will-not-eat-that': coverGumdropWillNotEatThat,
+  'gus-the-germ-goes-on-vacation': coverGusTheGermGoesOnVacation,
   'haircut-that-grew-a-garden': coverHaircutThatGrewAGarden,
   'halloran-mewsley-purrs-at-the-wrong-moment': coverHalloranMewsleyPurrsAtTheWrongMoment,
   'hannibal-dawnworthy-crows-one-more-each-day': coverHannibalDawnworthyCrowsOneMoreEachDay,
