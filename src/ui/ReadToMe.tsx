@@ -16,6 +16,7 @@ export function ReadToMe({
   size = 'big',
   language,
   label = `Read it to me: ${text}`,
+  disabled = false,
 }: {
   readonly text: string;
   /** Big beside a prompt; small beside each answer choice. */
@@ -23,6 +24,8 @@ export function ReadToMe({
   /** The language of `text`; English when left out. */
   readonly language?: Language;
   readonly label?: string;
+  /** Rests, such as while a microphone listens and would hear it. */
+  readonly disabled?: boolean;
 }) {
   useRecordings();
   return (
@@ -31,6 +34,7 @@ export function ReadToMe({
       size="lg"
       style={[size === 'big' ? styles.big : styles.small, buttonGlow.bright]}
       accessibilityLabel={label}
+      disabled={disabled}
       onPress={() => say(spoken(text), { language })}
     >
       <Text role="headingLg" style={size === 'small' && styles.smallIcon} accessible={false}>

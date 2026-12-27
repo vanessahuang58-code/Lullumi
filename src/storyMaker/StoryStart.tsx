@@ -68,7 +68,7 @@ export function IdeaBox({
   return (
     <Stack gap="2">
       <Inline gap="3" align="center" wrap="nowrap">
-        {spoken ? <ReadToMe size="small" text={ask} /> : null}
+        {spoken ? <ReadToMe size="small" text={ask} disabled={listening} /> : null}
         <Text role="label" nativeID={label} style={styles.shrink}>
           {ask}
         </Text>
