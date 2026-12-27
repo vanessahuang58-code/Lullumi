@@ -5066,6 +5066,26 @@ export const library: readonly LibraryEntry[] = [
     load: () => import('./starter/opal-and-the-grey-day'),
   },
   {
+    id: 'goat-on-trial',
+    title: 'The Goat Who Was Put on Trial',
+    mood: 'daytime',
+    genre: 'funny',
+    blurb:
+      'The mayor’s speech has vanished, and the whole town blames Gertrude the goat. {name} speaks up for her in a barnyard trial, with clues to follow, experiments to try and a mystery that readers can solve. A longer book, 28 pages.',
+    pages: 28,
+    load: () => import('./starter/goat-on-trial'),
+  },
+  {
+    id: 'lighthouse-at-farthing-point-1',
+    title: 'The Lighthouse at Farthing Point: The Tallest Light in the World',
+    mood: 'daytime',
+    genre: 'adventure',
+    blurb:
+      'Book 1 of a longer adventure. When fog rolls in, the old lighthouse’s beam turns into a bridge, and {name}, Marnie and Lumi walk across it to ancient Egypt, where the biggest lighthouse in the world has gone dark. Two chapters, 29 pages.',
+    pages: 29,
+    load: () => import('./starter/lighthouse-at-farthing-point-1'),
+  },
+  {
     id: 'how-lumis-tail-learned-to-glow',
     title: 'How Lumi’s Tail Learned to Glow',
     mood: 'bedtime',

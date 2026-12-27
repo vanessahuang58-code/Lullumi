@@ -205,6 +205,7 @@ import coverGlitterHairConcert from '@/assets/covers/glitter-hair-concert.webp';
 import coverGlowCrayonAtMidnight from '@/assets/covers/glow-crayon-at-midnight.webp';
 import coverGlowThatStretches from '@/assets/covers/glow-that-stretches.webp';
 import coverGoatIsFineReally from '@/assets/covers/goat-is-fine-really.webp';
+import coverGoatOnTrial from '@/assets/covers/goat-on-trial.webp';
 import coverGoatWhoAteTheFlowerCarpet from '@/assets/covers/goat-who-ate-the-flower-carpet.webp';
 import coverGoatWhoAteTheMayorsHat from '@/assets/covers/goat-who-ate-the-mayors-hat.webp';
 import coverGobbleworthTheSockGoatWantsOneMoreNibble from '@/assets/covers/gobbleworth-the-sock-goat-wants-one-more-nibble.webp';
@@ -349,6 +350,7 @@ import coverLemuelCrumbsbyIsJustLooking from '@/assets/covers/lemuel-crumbsby-is
 import coverLeonidasSunsoakStaysCool from '@/assets/covers/leonidas-sunsoak-stays-cool.webp';
 import coverLetterThatLostItsSound from '@/assets/covers/letter-that-lost-its-sound.webp';
 import coverLifeguardSeals from '@/assets/covers/lifeguard-seals.webp';
+import coverLighthouseAtFarthingPoint1 from '@/assets/covers/lighthouse-at-farthing-point-1.webp';
 import coverLighthouseThatHummed from '@/assets/covers/lighthouse-that-hummed.webp';
 import coverLionAndMouse from '@/assets/covers/lion-and-mouse.webp';
 import coverLionWhoHatedLosing from '@/assets/covers/lion-who-hated-losing.webp';
@@ -964,6 +966,7 @@ export const coverArt: Readonly<Record<string, number>> = {
   'glow-crayon-at-midnight': coverGlowCrayonAtMidnight,
   'glow-that-stretches': coverGlowThatStretches,
   'goat-is-fine-really': coverGoatIsFineReally,
+  'goat-on-trial': coverGoatOnTrial,
   'goat-who-ate-the-flower-carpet': coverGoatWhoAteTheFlowerCarpet,
   'goat-who-ate-the-mayors-hat': coverGoatWhoAteTheMayorsHat,
   'gobbleworth-the-sock-goat-wants-one-more-nibble': coverGobbleworthTheSockGoatWantsOneMoreNibble,
@@ -1115,6 +1118,7 @@ export const coverArt: Readonly<Record<string, number>> = {
   'leonidas-sunsoak-stays-cool': coverLeonidasSunsoakStaysCool,
   'letter-that-lost-its-sound': coverLetterThatLostItsSound,
   'lifeguard-seals': coverLifeguardSeals,
+  'lighthouse-at-farthing-point-1': coverLighthouseAtFarthingPoint1,
   'lighthouse-that-hummed': coverLighthouseThatHummed,
   'lion-and-mouse': coverLionAndMouse,
   'lion-who-hated-losing': coverLionWhoHatedLosing,
