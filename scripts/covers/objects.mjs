@@ -733,6 +733,77 @@ ${[-140, -60, 30, 140].map((x) => `<circle cx="${x}" cy="70" r="24" fill="${p.ba
   suitcase: (p, o) =>
     `<g filter="url(#ink)"><path d="M-30,-70 V-90 H30 V-70" fill="none" ${ink(7)}/><rect x="-100" y="-70" width="200" height="140" rx="16" fill="${p.fill(o.color ?? '#c8743e')}" ${ink(4)}/><path d="M-60,-70 V70 M60,-70 V70" stroke="#8a4a2a" stroke-width="10"/><path d="M-110,0 C-60,40 60,-40 110,0" stroke="#ff7aa8" stroke-width="10" fill="none"/></g>`,
 
+  dumpling: (p, o) =>
+    `<g filter="url(#ink)"><path d="M-128,60 C-150,-20 -80,-92 -20,-100 C-10,-116 10,-116 20,-100 C80,-92 150,-20 128,60 C116,112 -116,112 -128,60Z" fill="${p.ball('#fff4e2')}" ${ink(4)}/>${[-72, -48, -24, 0, 24, 48, 72].map((x) => `<path d="M${x * 0.22},-100 Q${x * 0.9},-84 ${x * 1.2},${-36 - Math.abs(x) * 0.1}" fill="none" ${ink(3)} opacity="0.55"/>`).join('')}${happy(p, 14, { size: 1.3, mouth: o.mouth ?? 'smile' })}</g>`,
+
+  onion: (p, o) =>
+    `<g filter="url(#ink)"><path d="M-14,-120 C-30,-170 -20,-200 -34,-226 M0,-124 V-240 M14,-120 C30,-170 20,-200 38,-222" fill="none" stroke="#7aa850" stroke-width="13" stroke-linecap="round"/><path d="M0,-150 C30,-96 130,-80 130,20 C130,100 60,132 0,132 C-60,132 -130,100 -130,20 C-130,-80 -30,-96 0,-150Z" fill="${p.ball(o.color ?? '#d9a0d8')}" ${ink(4)}/><path d="M0,-140 C-60,-70 -96,40 -52,124 M0,-140 C60,-70 96,40 52,124" fill="none" ${ink(2.5)} opacity="0.45"/>${[64, 96].map((y) => `<circle cx="0" cy="${y}" r="8" fill="#ffd36a" ${ink(2.5)}/>`).join('')}${happy(p, 0, { size: 1.3, mouth: o.mouth ?? 'smile' })}</g>`,
+
+  toast: (p, o) =>
+    `<g filter="url(#ink)">${o.cape ? `<path d="M-70,-60 C-150,0 -190,110 -170,170 L170,170 C190,110 150,0 70,-60Z" fill="${p.fill('#e0403a')}" ${ink(4)}/>` : ''}<path d="M-96,-50 C-140,-120 -70,-150 0,-140 C70,-150 140,-120 96,-50 V110 Q96,126 80,126 H-80 Q-96,126 -96,110Z" fill="${p.fill('#c8843a')}" ${ink(4)}/><path d="M-78,-54 C-110,-104 -60,-128 0,-120 C60,-128 110,-104 78,-54 V108 H-78Z" fill="${p.fill('#f4cf8a')}"/><rect x="-36" y="-104" width="72" height="48" rx="10" fill="${p.fill('#ffe45a')}" ${ink(3)} transform="rotate(-8)"/>${happy(p, -4, { size: 1.3, mouth: o.mouth ?? 'open' })}${o.cape ? `<path d="M0,24 C-20,14 -44,20 -50,4 C-46,34 -14,40 0,28 C14,40 46,34 50,4 C44,20 20,14 0,24Z" fill="${INK}"/>` : ''}</g>`,
+
+  milkCarton: (p, o) =>
+    `<g filter="url(#ink)"><path d="M-84,-80 L-56,-170 H56 L84,-80Z" fill="${p.fill('#8ac4ff')}" ${ink(4)}/><rect x="-60" y="-206" width="120" height="38" rx="6" fill="${p.fill('#eaf4ff')}" ${ink(4)}/><rect x="-84" y="-80" width="168" height="220" rx="8" fill="${p.fill('#ffffff')}" ${ink(4)}/><path d="M-82,70 q21,-22 41,0 q21,22 41,0 q21,-22 41,0 q21,22 41,0 V138 H-82Z" fill="#8ac4ff"/>${happy(p, -20, { size: 1.3, mouth: o.mouth ?? 'open' })}</g>`,
+
+  greenBean: (p, o) =>
+    `<g filter="url(#ink)"><path d="M-40,-200 C-60,-120 -64,60 -20,170 C-4,200 26,196 32,166 C44,60 56,-110 24,-196 C10,-222 -30,-222 -40,-200Z" fill="${p.ball('#6ab84a')}" ${ink(4)}/><path d="M4,186 C10,226 48,222 40,196" fill="none" stroke="#4a8a3a" stroke-width="10" stroke-linecap="round"/>${[-10, 60, 124].map((y) => `<path d="M-34,${y} q32,16 64,0" fill="none" ${ink(2.5)} opacity="0.4"/>`).join('')}<path d="M-40,-140 l28,8 M30,-146 l-26,6" ${ink(5)}/>${happy(p, -112, { size: 0.95, mouth: o.mouth ?? 'smile' })}</g>`,
+
+  popcornSeed: (p, o) =>
+    `<g filter="url(#ink)"><path d="M0,-120 C60,-110 116,-30 104,50 C94,116 40,130 0,130 C-40,130 -94,116 -104,50 C-116,-30 -60,-110 0,-120Z" fill="${p.ball('#ffc02a')}" ${ink(4)}/><path d="M-26,-100 Q0,-74 26,-100" fill="none" stroke="#fff3c8" stroke-width="12" stroke-linecap="round"/><path d="M-100,20 q-44,-20 -52,-64 M100,20 q44,-20 52,-64" fill="none" ${ink(9)}/>${happy(p, 0, { size: 1.4, mouth: o.mouth ?? 'open' })}</g>`,
+
+  poppedCorn: (p, o) =>
+    `<g filter="url(#ink)">${[
+      [-70, 10, 62],
+      [70, 14, 60],
+      [-36, -58, 60],
+      [44, -56, 58],
+      [0, 58, 70],
+      [0, 0, 74],
+    ]
+      .map(
+        ([x, y, r]) =>
+          `<circle cx="${x}" cy="${y}" r="${r}" fill="${p.ball('#fffaf0')}" ${ink(3.5)}/>`,
+      )
+      .join(
+        '',
+      )}<circle r="70" fill="${p.ball('#fffaf0')}"/>${happy(p, -4, { size: 1.2, mouth: o.mouth ?? 'smile' })}</g>`,
+
+  broccoli: (p, o) =>
+    `<g filter="url(#ink)"><path d="M-44,0 L-36,130 Q0,146 36,130 L44,0Z" fill="${p.fill('#a8d878')}" ${ink(4)}/>${[
+      [-80, -40, 54],
+      [80, -40, 54],
+      [-44, -92, 58],
+      [44, -92, 58],
+      [0, -40, 66],
+    ]
+      .map(
+        ([x, y, r]) =>
+          `<circle cx="${x}" cy="${y}" r="${r}" fill="${p.ball('#4a9a4a')}" ${ink(3.5)}/>`,
+      )
+      .join('')}${happy(p, 50, { mouth: o.mouth ?? 'smile' })}</g>`,
+
+  burger: (p, o) =>
+    `<g filter="url(#ink)"><path d="M-120,60 H120 Q120,110 80,110 H-80 Q-120,110 -120,60Z" fill="${p.fill('#e0a050')}" ${ink(4)}/><rect x="-128" y="28" width="256" height="40" rx="20" fill="${p.fill('#7a4a30')}" ${ink(4)}/><path d="M-130,20 q22,26 44,0 q22,26 44,0 q22,26 44,0 q22,26 44,0 q22,26 44,0 q18,20 40,0 L110,4 H-110Z" fill="${p.fill('#7ac85a')}" ${ink(3)}/><path d="M-120,10 C-124,-110 124,-110 120,10Z" fill="${p.ball('#e8a850')}" ${ink(4)}/>${[
+      [-60, -52],
+      [-20, -70],
+      [26, -68],
+      [66, -46],
+    ]
+      .map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="8" ry="5" fill="#fff3d0"/>`)
+      .join('')}${happy(p, -26, { mouth: o.mouth ?? 'open' })}</g>`,
+
+  lollipop: (p, o) =>
+    `<g filter="url(#ink)"><rect x="-8" y="70" width="16" height="130" rx="8" fill="#fffaf0" ${ink(3)}/><circle r="92" fill="${p.ball('#ff7ab0')}" ${ink(4)}/><path d="M0,0 C20,-34 60,-10 50,30 C40,70 -40,76 -62,24 C-84,-36 -20,-86 34,-70" fill="none" stroke="#fff3f8" stroke-width="12" stroke-linecap="round" opacity="0.7"/>${happy(p, -6, { size: 1.1, mouth: o.mouth ?? 'open' })}</g>`,
+
+  pingPongBall: (p, o) =>
+    `<g filter="url(#ink)"><circle r="84" fill="${p.ball('#ffffff')}" ${ink(4)}/>${happy(p, -4, { size: 1.2, mouth: o.mouth ?? 'smile' })}</g>`,
+
+  plainEgg: (p, o) =>
+    `<g filter="url(#ink)"><ellipse rx="78" ry="104" fill="${p.ball(o.color ?? '#f0d2a8')}" ${ink(4)}/>${o.glasses ? `<circle cx="-24" cy="0" r="22" fill="none" ${ink(4)}/><circle cx="24" cy="0" r="22" fill="none" ${ink(4)}/>` : ''}${happy(p, 0, { mouth: o.mouth ?? 'none', cheeks: '#e8b890' })}</g>`,
+
+  lunchCart: (p, o) =>
+    `<g filter="url(#ink)"><path d="M-170,-40 H170 L150,70 H-150Z" fill="${p.fill('#c89058')}" ${ink(4)}/><path d="M-160,-6 H160" stroke="#fff3d0" stroke-width="12" opacity="0.8"/>${[-100, 100].map((x) => `<circle cx="${x}" cy="80" r="42" fill="${p.ball('#5a7ad8')}" ${ink(4)}/><circle cx="${x}" cy="80" r="14" fill="#ffd36a" ${ink(2.5)}/>`).join('')}</g>`,
+
   bottle: (p, o) =>
     `<g filter="url(#ink)"><path d="M-20,-120 V-80 C-60,-60 -60,-20 -60,20 V110 H60 V20 C60,-20 60,-60 20,-80 V-120Z" fill="${p.fill(o.color ?? '#8ae0c8', { from: 0.5 })}" fill-opacity="0.85" ${ink(4)}/><rect x="-26" y="-140" width="52" height="24" rx="6" fill="${p.fill('#e8443a')}" ${ink(3)}/><path d="M-36,0 C-40,40 -40,70 -36,96" stroke="#fff" stroke-width="10" opacity="0.6" fill="none"/></g>`,
 };

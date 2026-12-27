@@ -3136,6 +3136,106 @@ export const library: readonly LibraryEntry[] = [
     load: () => import('./starter/brave-little-pea'),
   },
   {
+    id: 'perfectly-normal-egg',
+    title: 'Gary Is a Perfectly Normal Egg',
+    mood: 'daytime',
+    genre: 'funny',
+    blurb:
+      'Twelve eggs live in a blue box, and one of them is very round, very light and goes boing. Gary says he is a perfectly normal egg. The day he admits he isn’t is the day he saves everybody.',
+    pages: 16,
+    load: () => import('./starter/perfectly-normal-egg'),
+  },
+  {
+    id: 'i-am-about-to-pop',
+    title: 'I Am About to Pop!',
+    mood: 'daytime',
+    genre: 'funny',
+    blurb:
+      'Big Boom, the world’s most confident popcorn seed, tells {name} to cover both ears, because it is about to POP. Any second now. Any second. Then all the others pop first.',
+    pages: 16,
+    load: () => import('./starter/i-am-about-to-pop'),
+  },
+  {
+    id: 'best-by-friday',
+    title: 'Best by Friday',
+    mood: 'daytime',
+    genre: 'funny',
+    blurb:
+      'Margo the milk carton reads “BEST BY FRIDAY” on her own top and thinks she has four days to become the best at something. Mustard, who has been in the fridge for years, tries to explain.',
+    pages: 16,
+    load: () => import('./starter/best-by-friday'),
+  },
+  {
+    id: 'we-are-not-babies',
+    title: 'We Are Not Babies!',
+    mood: 'daytime',
+    genre: 'funny',
+    blurb:
+      '{name} opens a bag of baby carrots and says “Aww.” Big mistake. They have jobs, ties and a parsley mustache. They also really, really need a nap.',
+    pages: 16,
+    load: () => import('./starter/we-are-not-babies'),
+  },
+  {
+    id: 'great-toastini',
+    title: 'The Great Toastini (Always Lands Butter Side Down)',
+    mood: 'daytime',
+    genre: 'funny',
+    blurb:
+      'Toastini, a slice of toast in a red cape, promises to be the first toast ever to land butter side up. {name} runs the show, and everyone guesses before each splat.',
+    pages: 16,
+    load: () => import('./starter/great-toastini'),
+  },
+  {
+    id: 'everyone-cries-when-olga-walks-in',
+    title: 'Everyone Cries When Olga Walks In',
+    mood: 'daytime',
+    genre: 'feelings',
+    blurb:
+      'Olga the onion loves hugs, but every time she opens her coat, the whole town bursts into tears. She thinks they’re happy tears. Then Big Potato comes to her door, because he can’t cry at all.',
+    pages: 16,
+    load: () => import('./starter/everyone-cries-when-olga-walks-in'),
+  },
+  {
+    id: 'more-cake-please-love-your-tooth',
+    title: 'More Cake, Please! Love, Your Tooth',
+    mood: 'daytime',
+    genre: 'funny',
+    blurb:
+      'Harriet the hippo gets a letter from her own tooth, and all he wants is cake, toffee and candy. Then Monty gets a little hole, and nine hundred Sugar Bugs move in.',
+    pages: 16,
+    load: () => import('./starter/more-cake-please-love-your-tooth'),
+  },
+  {
+    id: 'race-that-ran-on-lunch',
+    title: 'The Race That Ran on Lunch',
+    mood: 'daytime',
+    genre: 'funny',
+    blurb:
+      '{name} builds a race car that runs on food. Candy goes zoom and then flop. Burgers and fries smell great and slip. Broccoli goes forever but bans giggling. It takes a whole team to get up Pepper Hill.',
+    pages: 16,
+    load: () => import('./starter/race-that-ran-on-lunch'),
+  },
+  {
+    id: 'i-dont-like-kids',
+    title: 'I Don’t Like Kids (I’ve Never Tried One)',
+    mood: 'daytime',
+    genre: 'funny',
+    blurb:
+      'Gus is a picky green bean. He likes butter, his blue bowl and nothing new. Then a kid named {name} is put down right in front of him, and they both say “Yuck!” at the very same time.',
+    pages: 16,
+    load: () => import('./starter/i-dont-like-kids'),
+  },
+  {
+    id: 'dumpling-who-got-bored',
+    title: 'The Dumpling Who Ran Away From Grandma’s',
+    mood: 'daytime',
+    genre: 'adventure',
+    blurb:
+      'Tuck the dumpling is tired of counting spoons in Grandma Lin’s warm kitchen, so he rolls out into the snow to find some fun. The world is big and cold, and everyone he meets thinks he’s a snack.',
+    pages: 16,
+    load: () => import('./starter/dumpling-who-got-bored'),
+  },
+  {
     id: 'muffin-who-bragged',
     title: 'The Muffin Who Bragged',
     mood: 'daytime',
