@@ -25,7 +25,7 @@ const step2: PageTexts = [
   '“I’m too big for everything,” says Nine. “I’m even too big to hide.” Nine is very sad.',
   '“When I feel like that, I take a big breath,” says {name}. “Then I count. Count with me!” One, two, three, four, five, six, seven, eight, nine, ten!',
   'One gives Nine a hug. Then {name} sees something! “Nine and One go together! Nine plus One makes TEN!”',
-  'So Nine holds the top of the sign. One holds the bottom. Now the sign stands up straight! Hooray!',
+  'So Nine holds the top of the banner. One holds the bottom. Now the banner stands up straight! Hooray!',
   'The other numbers want to make ten too! Eight and Two! Seven and Three! Six and Four! Five and Five!',
   'But Zero is sad. “I’m nothing,” says Zero. “Nobody needs me.” “We do need you!” says {name}. “You can’t write ten without a zero!”',
   'Now all the numbers march in a line. Zero, one, two, three, and on up to nine! Each one has its own place.',

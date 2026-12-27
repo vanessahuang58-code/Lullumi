@@ -18,7 +18,7 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Hi! I’m Jelly. I’m a jellyfish. I live in the sea, and I can glow!',
+  'Hi! I’m Jelly. I’m a jellyfish. I live on a reef in the sea. That’s a place where lots of sea animals live. And I can glow!',
   'But I have a secret. When people say “wow” to my friends, I wish they would say it to me. I feel jealous. And I turn green!',
   'One day, {name} comes down to visit us. All my friends want to show {name} what they can do.',
   'Zuzu the dolphin does three flips. “Wow!” says {name}. I turn a little bit green.',
@@ -34,7 +34,7 @@ const step2: PageTexts = [
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
 const step3: PageTexts = [
-  'Hello. I’m Jelly. I’m a jellyfish, so I have no bones and no brain. True fact. But I can glow.',
+  'Hello. I’m Jelly, and I live on a reef in the sea. I’m a jellyfish, so I have no bones and no brain. True fact. But I can glow.',
   'Here’s my secret. When a friend gets a “wow,” I go green. Jealous green. Wobbly green. Not my best color.',
   'One day, {name} comes down to visit our reef. Everyone starts showing off at once. Ugh.',
   'Zuzu the dolphin does three flips in a row. “Wow!” says {name}. And I turn a little bit green.',

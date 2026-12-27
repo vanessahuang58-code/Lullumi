@@ -21,7 +21,7 @@ const step2: PageTexts = [
   'So {name} helps her paint big spots on top of her stripes. Dot, dot, dot!',
   'Then she sees a giraffe. “I want to be tall too!” So she stands on two tall sticks. Wobble, wobble!',
   'Then she sees an elephant. “I want a trunk too!” So she puts a garden hose on her nose. Toot!',
-  'Now Zuri doesn’t look like Zuri at all. Nobody knows who she is!',
+  'Now Zuri doesn’t look like Zuri at all. All the animals stare at her. Nobody knows who she is!',
   'It’s time to go home. “Where’s Zuri?” asks her mama. She can’t find her!',
   '“Your mama knows you by your stripes!” says {name}. So they wash off the spots in the river.',
   'Mama sees her stripes. “There you are!” she says. She gives Zuri a big hug.',

@@ -23,7 +23,7 @@ const step2: PageTexts = [
   '“I’m the cat,” says {name}. “I have just one trick. I climb up the pear tree!”',
   '“Now we need some dogs,” says Grandma. “Woof!” Then they hear a real woof! Seven muddy puppies run in from next door!',
   '“Quick, Grandma! Do a trick!” “Wait,” says Grandma. She looks in her book. “Trick one… no. Trick two… no.”',
-  '{name} climbs up the pear tree. Zip! The puppies can’t get up there. “Climb up, Grandma!” “Wait! I’m on trick three!”',
+  '{name} climbs up the pear tree, into the treehouse. Zip! The puppies can’t get up there. “Climb up, Grandma!” “Wait! I’m on trick three!”',
   'Grandma tries to lie still like a log. But seven puppies lick her face! Now she’s laughing.',
   '{name} sees the book in the grass. It’s open to the last page. “Grandma! Trick one hundred! Whistle, and say SIT!”',
   'Grandma whistles. “SIT!” And all seven puppies sit down! “Why didn’t you do that one first?” asks {name}.',

@@ -22,7 +22,7 @@ const step2: PageTexts = [
   'Grandma can’t find her glasses. So {name} reads the first clue on the list. “It’s round. It’s red. It grows on trees.” What is it?',
   'Apples! They get some apples. But when they come back, there are bananas in their cart! They didn’t put them there. Who did?',
   'Here’s the next clue. “It’s long and orange. It grows in the ground.” Carrots! But look! Now there are even MORE bananas!',
-  '{name} looks at the cart. There’s a sticky handprint on it! It’s tiny, and it’s very low down.',
+  '{name} looks at the cart. There’s a sticky handprint on it! It’s tiny, and it’s very low down. Somebody is sneaking in bananas!',
   'Then they hear a squeak behind the cereal boxes. Blink, blink! They see little red lights! What can it be?',
   '“It’s that man with the bananas!” says Grandma. But no. He works here. He’s just putting bananas on the shelf.',
   'Then {name} sees it! A tiny hand puts more bananas in the cart. And the red lights are on somebody’s shoes!',

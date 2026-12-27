@@ -19,7 +19,7 @@ const step1: PageTexts = [
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
   '{name} and Lumi visit Darya. It’s spring, and it’s Nowruz! That’s the Persian New Year.',
-  'Darya puts seven special things on a table for good luck. In her language, all seven names start with S. One of them is an apple.',
+  'Darya puts seven special things on a table for good luck. In her language, all seven names start with S. One of them is an apple. There’s a purple flower too. Darya tells {name} what it’s called.',
   'Crunch! Oh no! Lumi ate the lucky apple!',
   '“Now there are only six!” says Darya. “We need seven!”',
   'They look for one more apple. There are no apples in the house. And the shops are closed!',

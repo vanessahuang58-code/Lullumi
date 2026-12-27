@@ -18,7 +18,7 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Here’s a team that helps people! There’s Captain Blodwen. She’s a very long snake. There’s Scoopwell the bird. And there’s {name}!',
+  'Here’s a rescue squad! They help people. There’s Captain Blodwen. She’s a very long snake. There’s Scoopwell the bird. And there’s {name}!',
   'The Captain looks at her map three times. Way in the back is her tail, Tagalong. It has a bell. Jingle, jingle! It wants to go!',
   '“Help!” A little hedgehog named Prickwick is stuck in a deep well! “Let ME go first!” says Tagalong. “I want to lead!”',
   '“Fine,” says the Captain. So now the snake goes backwards, with the tail in front. Off they go!',

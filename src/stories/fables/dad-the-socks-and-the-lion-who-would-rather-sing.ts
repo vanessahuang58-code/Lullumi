@@ -23,7 +23,7 @@ const step2: PageTexts = [
   'It’s bedtime. “I’m not sleepy, Dad,” says {name}. “Then let’s play a game,” says Dad. “We can be shepherds. That’s who takes care of sheep.”',
   'They use socks for the sheep. Then the rug turns into grass! The socks turn into real sheep! The game is real now!',
   'ROAR! Here comes a big lion! He’s hopping on three legs. “GO AWAY!” he roars. He’s very grumpy.',
-  '“Dad, wait,” says {name}. “Look at his foot. There’s a big, pointy thorn in it! That’s why he’s so mad. It hurts!”',
+  '“Dad, wait,” says {name}. “Look at his paw. There’s a big, pointy thorn in it! That’s why he’s so mad. It hurts!”',
   '“Hold still,” says Dad. One, two… POP! Dad pulls out the thorn. “Oh!” says the lion. “It doesn’t hurt anymore!”',
   'The lion sniffs them both. “You smell like socks,” he says. “I’ll remember that.” And he walks away.',
   'But where did the sheep go? Oh no! They’re in someone’s garden! They’re eating all the lettuce! Crunch, crunch!',

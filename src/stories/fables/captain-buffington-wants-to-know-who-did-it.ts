@@ -25,7 +25,7 @@ const step1: PageTexts = [
 const step2: PageTexts = [
   'This is Captain Buffington. He’s a walrus. He rubs his twelve shiny buttons all day long. {name} helps him on his boat.',
   'They sail out on the sea. The water is very calm. But then a tiny cloud goes HIC! It has the hiccups!',
-  'HIC! A big wind comes out! It tips the boat over. SPLOOSH! {name} and the Captain land on the beach.',
+  'HIC! A big wind comes out! It tips the boat over. SPLOOSH! {name} and the Captain land on the beach. A starfish lands on the Captain’s head!',
   'The Captain is wet, and he’s mad. “Sea, who tipped my boat?” he shouts. “Was it YOU?”',
   '“Not me! Not me!” says the Sea. “I was flat and calm. Go and ask the Crab.”',
   '“Crab, was it YOU?” “Not me! Not me! Something blew on my flag! Go and ask the Gulls.”',
@@ -46,7 +46,7 @@ const step2: PageTexts = [
 const step3: PageTexts = [
   'Captain Buffington is a walrus with twelve brass buttons. All day he polishes them, rub, rub, rub. {name} is the deckhand.',
   'Out on Pebblemoon Bay, the sea is calm as soup. The Captain polishes. He does not look up. A tiny cloud puffs. HIC!',
-  'HIC! A gust hits the sail. The Tidy Tub tips over. SPLOOSH! The waves roll {name} and the Captain onto the sand.',
+  'HIC! A gust hits the sail. The Tidy Tub tips over. SPLOOSH! The waves roll {name} and the Captain onto the sand. A starfish lands on his cap.',
   'The Captain shakes a soggy flipper. “Sea, Sea, who tipped my boat? You looked so friendly! Was it YOU?”',
   'A huge, sleepy face rises in the waves. “Not me! Not me!” yawns the Sea. “I was flat as a pancake. Ask the Crab.”',
   '“Crab, Crab, who tipped my boat? Was it YOU?” Mrs Pinchbeck clicks. “Not me! Not me! My flag flapped. Ask the Gulls.”',

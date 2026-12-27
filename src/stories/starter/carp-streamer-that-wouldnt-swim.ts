@@ -19,7 +19,7 @@ const step1: PageTexts = [
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
   'It’s Children’s Day in Japan! {name} and Lumi are at Haruto’s house. Big kites that look like fish hang from a tall pole.',
-  'Haruto made his own little fish kite. It’s blue. When the wind fills it up, it looks like it’s swimming!',
+  'Haruto made his own little carp. A carp is a kind of fish. This one is blue. When the wind fills it up, it looks like it’s swimming!',
   'But today there is no wind. The fish kites just hang down.',
   'They blow air into the little fish’s mouth. Puff, puff! It fills up a little. Then it goes flat. Flop!',
   'Lumi waves a fluffy tail to make some wind. Flop! The fish falls on Lumi’s head!',

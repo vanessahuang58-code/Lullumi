@@ -106,8 +106,8 @@ export default {
     },
     '4-5': {
       simple: [
-        'Prickles is a little porcupine. He has sharp spikes all over his back. What he wants most of all is a hug.',
-        'Bear tries to hug him. “OUCH!” Rabbit tries too. “OUCH!” The spikes are too sharp!',
+        'Prickles is a little porcupine. He has sharp spikes called quills all over his back. He really, really wants a hug.',
+        'Bear tries to hug him. “OUCH!” Rabbit tries too. “OUCH!” The quills are too sharp!',
         '{name}, Lumi and Dream find Prickles all alone. He is sad. “Nobody can hug me,” he says.',
         'Lumi ties soft pillows all over him. But now he’s so round that he rolls down the hill! Bonk!',
         'Dream tries to brush the spikes down flat. Boing! They pop right back up.',

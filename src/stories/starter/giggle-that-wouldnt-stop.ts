@@ -22,7 +22,7 @@ const step2: PageTexts = [
   '{name} tries to keep the giggles in. But that makes even more pop out! Boing, boing!',
   'The giggles bounce off the books. If one bumps you, you giggle too!',
   'Now Lumi giggles. Dream giggles. All the kids giggle!',
-  'Even the books giggle! The whole library shakes!',
+  'Even the books giggle! The letters jump off the pages and dance! The whole library shakes!',
   '“The giggles grow when you hold them in,” says Mrs. Owl. “Let’s go outside and let them out!”',
   'In the garden, everyone laughs as loud as they can. Ha ha ha! Then the giggles are all gone.',
   'They go back in for the story. It’s quiet now. Then Mrs. Owl giggles! “Hoot-hee!”',

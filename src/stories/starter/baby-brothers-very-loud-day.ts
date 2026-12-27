@@ -19,7 +19,7 @@ const step1: PageTexts = [
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
   'WAAAH! Baby Arlo cries at breakfast. It’s so loud! When {name} doesn’t like something, {name} hums a little song. Hmm-hmm.',
-  'WAAAH! Arlo cries at the store. Everybody looks at them. Mum has to hold Arlo the whole time. Hmm-hmm, hums {name}.',
+  'WAAAH! Arlo cries at the shop. Everybody looks at them. Mum has to hold Arlo the whole time. Hmm-hmm, hums {name}.',
   'WAAAH! Arlo cries at nap time. “Look at my tower, Mum!” says {name}. “Not now,” says Mum. “Shh.”',
   'Nobody has time for {name} today. {name} feels sad, and hides in the closet with the coats. Hmm-hmm.',
   'Mum finds {name}. “Squeeze my hand, and tell me how you feel,” she says. {name} squeezes. “I feel left out.”',

@@ -29,7 +29,7 @@ const step2: PageTexts = [
   'Here’s the donkey with some grapes. He goes in after the hedgehog and the goat. He doesn’t come out!',
   'Here are the twins with their horns. They go in after the donkey, the hedgehog and the goat. They don’t come out!',
   'Here’s the pig with a pillow. She goes in after the twins, the donkey, the hedgehog and the goat. Nobody comes out!',
-  'Now {name} and Binny come with a card. But {name} stops. There are lots of footprints in the mud. Look at them!',
+  'Now {name} and Binny come with a get-well card. But {name} stops. There are lots of footprints in the mud. Look at them!',
   '“All the footprints go in,” says Binny. “None of them come out!” That’s strange! So they don’t go in.',
   '{name} peeks into the cave. Everyone is safe! But they’re so busy. “Do just one more thing for me,” Hector tells them. “Then one more.”',
   'There are too many animals in the cave! Creak… CRASH! They all fall out and roll down the hill in a big heap!',

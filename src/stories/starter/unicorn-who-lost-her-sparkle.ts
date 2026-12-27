@@ -25,7 +25,7 @@ const step2: PageTexts = [
   '{name} looks at Twinkle. Now there’s one tiny sparkle on her horn! Hmm!',
   'Then they see a snail on its back. It can’t get up! Twinkle helps it turn over. And now there’s a sparkle on her tail!',
   '“I know!” says {name}. “You helped the bird, and you got a sparkle. You helped the snail, and you got one more. Your sparkle comes back when you are kind!”',
-  'So Twinkle does kind things all day. She shares her apples. She helps Dream. Each time, she gets more sparkles!',
+  'So Twinkle does kind things all day. She shares her apples. She helps Dream carry lanterns for the parade. Each time, she gets more sparkles!',
   'When night comes, Twinkle sparkles from her ears to her tail!',
   'The parade starts. Twinkle goes first, and she lights up the path for everyone.',
   '“I know why my sparkle went away,” says Twinkle. “Yesterday I was grumpy, and I didn’t share.”',

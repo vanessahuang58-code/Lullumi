@@ -26,7 +26,7 @@ const step2: PageTexts = [
   '“Dear Mrs Woolhouse, I’m Hartley the deer. Can I borrow some oats for my big race?”',
   '“Dear Hartley, That’s a lot of oats. What if you don’t bring them back? Who will promise for you? From Mrs Woolhouse.”',
   '“Dear Mrs Woolhouse, Mr Sweetpaw the wolf will! If I don’t bring them back, he will. From Hartley.”',
-  '“Dear Mrs Woolhouse, Yes, I promise! I almost always do what I say. From Mr Sweetpaw.” Almost always? Hmm.',
+  '“Dear Mrs Woolhouse, Yes, I promise! I almost always do what I say. From Mr Sweetpaw.” The letter is very curly. But almost always? Hmm.',
   '{name} looks in the big book. Hartley took a kite, a teapot and an umbrella. He didn’t bring them back! Sweetpaw still has a ladder!',
   '{name} goes to talk to Sweetpaw. But there’s a note on his door. “I’m out. I’ll be back… some day.”',
   '{name} goes to talk to Hartley. There’s a note on his tree too. “I’m out running! I’ll be back Tuesday. Maybe.”',

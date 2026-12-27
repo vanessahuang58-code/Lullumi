@@ -18,7 +18,7 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'On Higgle Hill, by a gate painted blue, Keeper {name} takes care of a zoo! And all the animals here are very silly.',
+  'On Higgle Hill, by a gate painted blue, there’s a zoo! Keeper {name} wears a big hat and takes care of the animals. They’re all very silly!',
   'There’s a Flumph who goes boing, and a Snorkelope who snorts. There’s a Bopple in a box, and a Tizz who counts her toes!',
   'The Tizz counts the animals too. “One, two, three, four, five!” But there should be six! The tiny Zibble is gone! Zibble, Zibble, where can you be?',
   '{name} finds a teeny sock on the path! Then two! Then three! The Zibble wears teeny socks!',

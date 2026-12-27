@@ -23,7 +23,7 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Look up, {name}! That’s Bellows. He’s the North Wind. He counts every time he blows. “Puff one! Puff two!”',
+  'Look up, {name}! That big grey cloud is Bellows. He’s the North Wind. He counts every time he blows. “Puff one! Puff two!”',
   '“I’m the strongest!” says Bellows to the Sun. “Let’s have a contest!” The Sun is sleepy. “All right, dear,” she says.',
   'Down below, {name} is walking home with Granny Pennywort. She’s a mole. She loves her warm cloak so much that she gave it a name. It’s called Billowcape!',
   'There’s a big oak tree on the hill. “I never bend!” he says. Down by the water, there are some tall, thin plants called reeds. They bend all the time.',
@@ -44,7 +44,7 @@ const step2: PageTexts = [
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
 const step3: PageTexts = [
-  'Look up, {name}, high over Thrumpet Hill. There’s Bellows Blusterby, the North Wind, counting his own puffs out loud.',
+  'Look up, {name}, high over Thrumpet Hill. There’s Bellows Blusterby, the North Wind, a big grey cloud, counting his own puffs out loud.',
   '“Puff forty-two! I’m the strongest,” he booms. “Let’s have a contest!” The Sun shuffles up late in her slippers. “Alright, dear.”',
   'Below, {name} is walking Granny Pennywort the mole home with a basket of turnip pasties. Her patchwork cloak is called Billowcape.',
   'On the hill stands Mister Oakhurst Upright, the oak. “Bending is for spaghetti!” Down by the stream, the reeds bow to a snail.',
