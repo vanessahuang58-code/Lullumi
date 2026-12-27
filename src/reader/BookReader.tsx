@@ -251,6 +251,8 @@ function BookFlow({
     picks[choice] = option;
     setProgress({ ...progress, picks });
     setPlace({ at: 'step', step: at + 1 });
+    // A book being repeated goes on that way past the question.
+    setEcho((now) => (now?.step === at ? { ...now, step: at + 1 } : now));
   }
 
   function keepGoing(at: number) {
@@ -512,7 +514,12 @@ function BookFlow({
           text={currentText}
           settings={{ ...hero, name }}
           phase={echoPhase}
-          onPhase={(phase) => setEcho(phase && { step: current, phase })}
+          onPhase={(phase) =>
+            // The page left behind stops only its own repeating, not the next page's.
+            setEcho((now) =>
+              phase ? { step: current, phase } : now?.step === current ? undefined : now,
+            )
+          }
           onSettings={(picked) => void ctrl.fetch(saveReaderSettings, picked)}
           onSaid={() => {
             readIt(true);
