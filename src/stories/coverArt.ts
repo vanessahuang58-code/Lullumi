@@ -156,7 +156,6 @@ import coverEverythingAboutIgnatzGrumblejaw from '@/assets/covers/everything-abo
 import coverEverythingAboutMoonMoles from '@/assets/covers/everything-about-moon-moles.webp';
 import coverEverythingTurnedOrange from '@/assets/covers/everything-turned-orange.webp';
 import coverExcavatorFieldTrip from '@/assets/covers/excavator-field-trip.webp';
-import coverFairOfTinyWishes from '@/assets/covers/fair-of-tiny-wishes.webp';
 import coverFandangoFloofingtonSaysFloofIsOut from '@/assets/covers/fandango-floofington-says-floof-is-out.webp';
 import coverFarmerBigglesbyShutsTheGateOnALion from '@/assets/covers/farmer-bigglesby-shuts-the-gate-on-a-lion.webp';
 import coverFarmerGubbinsWillDoItFirstThingTomorrow from '@/assets/covers/farmer-gubbins-will-do-it-first-thing-tomorrow.webp';
@@ -321,7 +320,6 @@ import coverJethroPocklingtonHasNeverOpenedHisUmbrella from '@/assets/covers/jet
 import coverJingleDressDance from '@/assets/covers/jingle-dress-dance.webp';
 import coverJollofRiceParty from '@/assets/covers/jollof-rice-party.webp';
 import coverJudgeHootworthDoesNotLookUp from '@/assets/covers/judge-hootworth-does-not-look-up.webp';
-import coverJuneteenthPicnicParade from '@/assets/covers/juneteenth-picnic-parade.webp';
 import coverJungleDrumMystery from '@/assets/covers/jungle-drum-mystery.webp';
 import coverJustOneMoreMinuteLuna from '@/assets/covers/just-one-more-minute-luna.webp';
 import coverKaguyaTheMoonPrincess from '@/assets/covers/kaguya-the-moon-princess.webp';
@@ -373,7 +371,6 @@ import coverLostBabyPenguin from '@/assets/covers/lost-baby-penguin.webp';
 import coverLostCityOfTheAnts from '@/assets/covers/lost-city-of-the-ants.webp';
 import coverLostLeafBoat from '@/assets/covers/lost-leaf-boat.webp';
 import coverLostSlipperInTheMarket from '@/assets/covers/lost-slipper-in-the-market.webp';
-import coverLottiAndTheWigglyLetters from '@/assets/covers/lotti-and-the-wiggly-letters.webp';
 import coverLouBreezebySaysNoBigDeal from '@/assets/covers/lou-breezeby-says-no-big-deal.webp';
 import coverLudlowBagsworthNeedsAPillow from '@/assets/covers/ludlow-bagsworth-needs-a-pillow.webp';
 import coverLudovicaThumpwhistleBlowsTheWhistleOnEverybody from '@/assets/covers/ludovica-thumpwhistle-blows-the-whistle-on-everybody.webp';
@@ -527,7 +524,6 @@ import coverPomPomExploresTheKitchen from '@/assets/covers/pom-pom-explores-the-
 import coverPorcupineWhoWantedAHug from '@/assets/covers/porcupine-who-wanted-a-hug.webp';
 import coverPostcardsFromARunawayKite from '@/assets/covers/postcards-from-a-runaway-kite.webp';
 import coverPotThatBubbledOver from '@/assets/covers/pot-that-bubbled-over.webp';
-import coverPotatoWhoWantedToBeSpecial from '@/assets/covers/potato-who-wanted-to-be-special.webp';
 import coverPottyPartyParade from '@/assets/covers/potty-party-parade.webp';
 import coverPretzelSnaffletonMustNeverHaveABell from '@/assets/covers/pretzel-snaffleton-must-never-have-a-bell.webp';
 import coverPretzelTiedInKnots from '@/assets/covers/pretzel-tied-in-knots.webp';
@@ -703,7 +699,6 @@ import coverToothFairysFirstNight from '@/assets/covers/tooth-fairys-first-night
 import coverTortoiseAndHare from '@/assets/covers/tortoise-and-hare.webp';
 import coverTowTruckTilly from '@/assets/covers/tow-truck-tilly.webp';
 import coverToysWentOnStrike from '@/assets/covers/toys-went-on-strike.webp';
-import coverTreehouseThatVisitedTheDinosaurs from '@/assets/covers/treehouse-that-visited-the-dinosaurs.webp';
 import coverTryItTib from '@/assets/covers/try-it-tib.webp';
 import coverTummyButterflies from '@/assets/covers/tummy-butterflies.webp';
 import coverTurnMeUpsideDownSaidOzzieFlittermouse from '@/assets/covers/turn-me-upside-down-said-ozzie-flittermouse.webp';
@@ -944,7 +939,6 @@ export const coverArt: Readonly<Record<string, number>> = {
   'everything-about-moon-moles': coverEverythingAboutMoonMoles,
   'everything-turned-orange': coverEverythingTurnedOrange,
   'excavator-field-trip': coverExcavatorFieldTrip,
-  'fair-of-tiny-wishes': coverFairOfTinyWishes,
   'fandango-floofington-says-floof-is-out': coverFandangoFloofingtonSaysFloofIsOut,
   'farmer-bigglesby-shuts-the-gate-on-a-lion': coverFarmerBigglesbyShutsTheGateOnALion,
   'farmer-gubbins-will-do-it-first-thing-tomorrow': coverFarmerGubbinsWillDoItFirstThingTomorrow,
@@ -1119,7 +1113,6 @@ export const coverArt: Readonly<Record<string, number>> = {
   'jingle-dress-dance': coverJingleDressDance,
   'jollof-rice-party': coverJollofRiceParty,
   'judge-hootworth-does-not-look-up': coverJudgeHootworthDoesNotLookUp,
-  'juneteenth-picnic-parade': coverJuneteenthPicnicParade,
   'jungle-drum-mystery': coverJungleDrumMystery,
   'just-one-more-minute-luna': coverJustOneMoreMinuteLuna,
   'kaguya-the-moon-princess': coverKaguyaTheMoonPrincess,
@@ -1171,7 +1164,6 @@ export const coverArt: Readonly<Record<string, number>> = {
   'lost-city-of-the-ants': coverLostCityOfTheAnts,
   'lost-leaf-boat': coverLostLeafBoat,
   'lost-slipper-in-the-market': coverLostSlipperInTheMarket,
-  'lotti-and-the-wiggly-letters': coverLottiAndTheWigglyLetters,
   'lou-breezeby-says-no-big-deal': coverLouBreezebySaysNoBigDeal,
   'ludlow-bagsworth-needs-a-pillow': coverLudlowBagsworthNeedsAPillow,
   'ludovica-thumpwhistle-blows-the-whistle-on-everybody':
@@ -1331,7 +1323,6 @@ export const coverArt: Readonly<Record<string, number>> = {
   'porcupine-who-wanted-a-hug': coverPorcupineWhoWantedAHug,
   'postcards-from-a-runaway-kite': coverPostcardsFromARunawayKite,
   'pot-that-bubbled-over': coverPotThatBubbledOver,
-  'potato-who-wanted-to-be-special': coverPotatoWhoWantedToBeSpecial,
   'potty-party-parade': coverPottyPartyParade,
   'pretzel-snaffleton-must-never-have-a-bell': coverPretzelSnaffletonMustNeverHaveABell,
   'pretzel-tied-in-knots': coverPretzelTiedInKnots,
@@ -1511,7 +1502,6 @@ export const coverArt: Readonly<Record<string, number>> = {
   'tortoise-and-hare': coverTortoiseAndHare,
   'tow-truck-tilly': coverTowTruckTilly,
   'toys-went-on-strike': coverToysWentOnStrike,
-  'treehouse-that-visited-the-dinosaurs': coverTreehouseThatVisitedTheDinosaurs,
   'try-it-tib': coverTryItTib,
   'tummy-butterflies': coverTummyButterflies,
   'turn-me-upside-down-said-ozzie-flittermouse': coverTurnMeUpsideDownSaidOzzieFlittermouse,
