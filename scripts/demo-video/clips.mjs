@@ -54,6 +54,7 @@ export const clips = {
   home: {
     scene: 'home',
     path: '',
+    saved: { avatar: girl },
     // Until the picture show has just changed its picture, so that it holds still.
     before: (page) => page.waitForTimeout(1500),
     act: async ({ until }) => until(99),
@@ -96,7 +97,7 @@ export const clips = {
       await tryAll(page, extra, ['Fire hair', 'Fire hair']);
       await tab(page, 'Outfit').click();
       await page.getByRole('button', { name: /^Outfit sets/ }).click();
-      await tryAll(page, option, ['Pirate outfit']);
+      await tryAll(page, option, ['Pink princess gown', 'Pirate outfit']);
       await page.getByRole('button', { name: /^Tops/ }).click();
       await tryAll(page, option, ['Moon hoodie', 'Cable knit sweater', 'Star blouse']);
     },
@@ -105,11 +106,13 @@ export const clips = {
       await tap(option(page, 'Cable knit sweater'));
       await until(1.4);
       await tap(option(page, 'Moon hoodie'));
-      await until(2.4);
+      await until(2.3);
       await tap(page.getByRole('button', { name: /^Outfit sets/ }), 0.25);
       await show(option(page, 'Pirate outfit'));
       await tap(option(page, 'Pirate outfit'), 0.25);
-      await until(4.6);
+      await until(4.4);
+      await tap(option(page, 'Pink princess gown'), 0.3);
+      await until(5.6);
       await tap(tab(page, 'Magic'), 0.3);
       await tap(extra(page, 'Fire hair'), 0.3);
     },
@@ -128,7 +131,7 @@ export const clips = {
       await surprise(0.05, 0.65, 1.25);
       await until(1.8);
       await tap(button(page, '★ Next ★'), 0.3);
-      await surprise(2.4, 3.05, 3.7);
+      await surprise(2.4, 3.2);
     },
   },
   friend: {
@@ -256,6 +259,7 @@ export const clips = {
   games: {
     scene: 'games',
     path: 'play?game=picture-match',
+    saved: { avatar: girl },
     async before(page) {
       await button(page, 'Animals').click();
     },
@@ -269,6 +273,7 @@ export const clips = {
   library: {
     scene: 'library',
     path: 'library',
+    saved: { avatar: girl },
     async before(page) {
       await option(page, '☀️ Daytime').or(button(page, '☀️ Daytime')).first().click();
       await page.waitForTimeout(1500);

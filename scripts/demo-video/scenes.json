@@ -20,7 +20,10 @@
   },
   {
     "scene": "outfits",
-    "lines": ["Then dress them up!", "Cozy hoodies, pirate outfits, even magic hair."],
+    "lines": [
+      "Then dress them up!",
+      "Cozy hoodies, pirate outfits, princess gowns, even magic hair."
+    ],
     "camera": [[0, 640, 350, 1.04]]
   },
   {
@@ -81,16 +84,11 @@
   },
   {
     "scene": "games",
-    "lines": ["And word games make learning fun."],
-    "camera": [[0, 640, 340, 1.1]]
+    "lines": ["And word games make learning fun."]
   },
   {
     "scene": "library",
-    "lines": ["Calm stories for bedtime.", "Big adventures for the day."],
-    "camera": [
-      [0, 640, 360, 1.0],
-      [4.4, 640, 380, 1.06]
-    ]
+    "lines": ["Calm stories for bedtime.", "Big adventures for the day."]
   },
   {
     "scene": "end",
