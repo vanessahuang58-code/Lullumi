@@ -119,6 +119,9 @@ def dye(image, recipe, color):
 def paint(job):
     source, kid, recipe, color, file = job
     image = Image.open(source).convert("RGBA")
+    if source.name == file.name:  # alone.py painted it in this colour already.
+        image.save(file, quality=90, method=6)
+        return
     if "-witch-" in file.name:
         image, _ = shape(kid, image)
     dye(image, recipe, color).save(file, quality=88, method=4)
@@ -149,6 +152,7 @@ def main():
             # Its picture off the child, where it has one of its own (alone.py).
             if (source := pieces / f"alone-{base}.webp").exists():
                 file = f"alone-{base}-{slug(name)}.webp"
+                source = pieces / file if (pieces / file).exists() else source
                 jobs.append((source, "alone", recipe, color, out / file))
                 alone[f"{frame}:{name}"] = file
     with ProcessPoolExecutor() as pool:
