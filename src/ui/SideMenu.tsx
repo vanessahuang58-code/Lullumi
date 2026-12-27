@@ -7,7 +7,9 @@ import Animated from 'react-native-reanimated';
 import { infoPages } from '@/info/pages';
 import { brand } from '@/theme/palette';
 
+import { buttonGlow } from './buttonGlow';
 import { tapSize } from './tapSize';
+import { fluid } from './wide';
 
 const panelWidth = 264;
 
@@ -98,23 +100,62 @@ export function SideMenu() {
                 </Button>
               </View>
               {infoPages.map(({ href, icon, title }) => (
-                <Link key={href} href={href} asChild>
-                  <Button
-                    variant={href === here ? 'soft' : 'ghost'}
-                    tone={href === here ? 'accent' : 'neutral'}
-                    size="lg"
-                    tabIndex={open ? 0 : -1}
-                    onPress={close}
-                    style={styles.tab}
-                  >
-                    {`${icon}  ${title}`}
-                  </Button>
-                </Link>
+                <MenuLine
+                  key={href}
+                  href={href}
+                  here={href === here}
+                  reachable={open}
+                  onPress={close}
+                >
+                  {`${icon}  ${title}`}
+                </MenuLine>
               ))}
             </Stack>
           </Surface>
         </Animated.View>
       </View>
+    </View>
+  );
+}
+
+/** One page's name in a box that glows under a mouse, a finger or keyboard focus. */
+function MenuLine({
+  href,
+  here,
+  reachable,
+  onPress,
+  children,
+}: {
+  readonly href: (typeof infoPages)[number]['href'];
+  readonly here: boolean;
+  /** Whether keyboards can get to it. */
+  readonly reachable: boolean;
+  readonly onPress: () => void;
+  readonly children: string;
+}) {
+  const [touched, setTouched] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const lit = touched || focused;
+  return (
+    <View
+      onPointerEnter={() => setTouched(true)}
+      onPointerLeave={() => setTouched(false)}
+      style={[styles.line, lit && styles.lit]}
+    >
+      <Link href={href} asChild>
+        <Button
+          variant={here ? 'soft' : 'ghost'}
+          tone={here ? 'accent' : 'neutral'}
+          size="lg"
+          tabIndex={reachable ? 0 : -1}
+          onPress={onPress}
+          onFocus={() => setFocused(true)}
+          onBlur={() => setFocused(false)}
+          style={styles.tab}
+        >
+          {children}
+        </Button>
+      </Link>
     </View>
   );
 }
@@ -125,17 +166,23 @@ const styles = StyleSheet.create({
   // As wide as the page's own margin, so it never covers the page's words.
   edge: { position: 'absolute', left: 0, top: 0, bottom: 0, width: 16, justifyContent: 'center' },
   handle: {
-    width: 22,
-    height: 88,
-    gap: 8,
+    // Slim on a phone, where the page's words are close.
+    width: fluid(24, 2.6, 46),
+    height: fluid(104, 9, 160),
+    gap: fluid(9, 0.8, 14),
     alignItems: 'center',
     justifyContent: 'center',
     borderTopRightRadius: 14,
     borderBottomRightRadius: 14,
-    backgroundColor: brand.violet,
-    boxShadow: `0 0 0 1px ${brand.glassEdge}, 0 0 20px ${brand.violetGlow}`,
+    backgroundImage: brand.spark,
+    ...StyleSheet.flatten(buttonGlow.bright),
   },
-  dot: { width: 5, height: 5, borderRadius: 3, backgroundColor: brand.moonlight },
+  dot: {
+    width: fluid(6, 0.6, 10),
+    aspectRatio: 1,
+    borderRadius: 5,
+    backgroundColor: brand.moonlight,
+  },
   panel: { position: 'absolute', left: 0, top: 0, bottom: 0, width: panelWidth },
   surface: {
     flex: 1,
@@ -146,5 +193,12 @@ const styles = StyleSheet.create({
     boxShadow: `0 0 48px ${brand.violetGlow}`,
   },
   close: { alignSelf: 'flex-end' },
-  tab: { justifyContent: 'flex-start' },
+  line: { borderRadius: 999 },
+  // Violet, where the buttons' white glow is lost on the pale panel.
+  lit: {
+    backgroundColor: brand.violetGlow,
+    boxShadow: `0 0 0 2px ${brand.violet}, 0 0 24px 6px ${brand.violetGlow}`,
+  },
+  // Fills the box that glows.
+  tab: { width: '100%', justifyContent: 'flex-start' },
 });

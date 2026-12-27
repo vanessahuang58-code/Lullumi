@@ -6,15 +6,19 @@ import { brand } from '@/theme/palette';
 import { themes } from '@/theme/themes';
 
 import { VineColumn } from './VineColumn';
+import { fluid } from './wide';
 
 /** Each band's ground, and the scheme whose words read well on it at any hour. */
 const grounds = {
   sky: { scheme: 'dark', color: brand.bandSky },
-  violet: { scheme: 'dark', color: brand.bandViolet },
+  violet: { scheme: 'dark', color: brand.bandViolet, image: brand.bandVioletGlow },
   navy: { scheme: 'dark', color: brand.night },
   cream: { scheme: 'light', color: brand.bandCream },
   day: { scheme: 'light', color: brand.bandDay },
-} as const;
+} as const satisfies Record<
+  string,
+  { readonly scheme: 'light' | 'dark'; readonly color: string; readonly image?: string }
+>;
 
 /**
  * One calm section of the front page, from edge to edge, its content in a
@@ -31,10 +35,11 @@ export function Band({
   readonly vines?: boolean;
   readonly children: ReactNode;
 }) {
-  const { scheme, color } = grounds[ground];
+  const { scheme, color, image }: (typeof grounds)[typeof ground] & { image?: string } =
+    grounds[ground];
   return (
     <SilkProvider theme={themes[scheme]}>
-      <View style={[styles.band, { backgroundColor: color }]}>
+      <View style={[styles.band, { backgroundColor: color, backgroundImage: image }]}>
         {vines ? (
           <>
             <VineColumn side="left" />
@@ -49,6 +54,12 @@ export function Band({
 
 const styles = StyleSheet.create({
   // Clips the outer half of the vines at the screen's edge.
-  band: { alignItems: 'center', paddingHorizontal: 28, paddingVertical: 56, overflow: 'hidden' },
-  column: { width: '100%', maxWidth: 1080, gap: 28 },
+  band: {
+    flexGrow: 1,
+    alignItems: 'center',
+    paddingHorizontal: 28,
+    paddingVertical: 56,
+    overflow: 'hidden',
+  },
+  column: { width: '100%', maxWidth: fluid(1080, 88, 1560), gap: 28 },
 });

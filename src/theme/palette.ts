@@ -41,6 +41,7 @@ export const brand = {
   /** The front page's bands: a veil over the sky, evening violet, paper and morning blue. */
   bandSky: 'rgba(27, 23, 72, 0.72)',
   bandViolet: '#3b2a86',
+  bandVioletGlow: 'linear-gradient(180deg, #2a2070, #3b2a86 40%, #4a3298)',
   bandCream: '#fff4dc',
   bandDay: '#8fc7f7',
   /** Quiets the sky behind a page with something to read or do. */
