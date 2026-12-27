@@ -150,7 +150,8 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    gap: 14,
+    // Room for the title to pop a little bigger without touching the speaker button.
+    gap: 22,
     paddingTop: 10,
   },
   tada: { color: storybook.onGlass, fontSize: 58, lineHeight: 68 },
