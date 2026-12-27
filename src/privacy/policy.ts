@@ -23,7 +23,7 @@ export const policy: readonly PolicySection[] = [
   {
     title: 'The short version',
     points: [
-      'Accounts are for grown-ups. Before making one, a grown-up reads what we keep and confirms they are the child’s parent or guardian.',
+      'Accounts are for grown-ups. A grown-up reads what we keep and confirms they are the child’s parent or guardian. If an account is first made with Google, we ask for that OK right after, and an account without it can be deleted at any time.',
       'What your child does in Lullumi, like their name, reading level and the stories they make, stays in the browser on your device. It is not sent to us.',
       'We never keep or send anyone’s voice.',
       'No ads, no selling, no tracking. We never use your family’s information to train AI.',
@@ -37,7 +37,7 @@ export const policy: readonly PolicySection[] = [
       'Your password, stored scrambled by our account service so nobody can read it, not even us.',
       'Your OK: the time you agreed to our promise and which version of it you agreed to.',
       'Basic technical details our account service records when you sign up or log in, such as your internet address, browser type and the time, to keep accounts secure.',
-      'If you sign in with Google, where that is offered, Google tells us your email address, your name and the web address of your profile picture. Our account service keeps them with your account. We use only the email to run your account.',
+      'If you sign in with Google, where that is offered, Google tells us your email address, your name, the web address of your profile picture and your Google account number. Our account service keeps them with your account. We use only the email to run your account.',
     ],
   },
   {
@@ -66,7 +66,7 @@ export const policy: readonly PolicySection[] = [
     ],
     points: [
       'Supabase keeps grown-up accounts: email, scrambled password, your OK and the sign-in details above.',
-      'Cloudflare hosts our website and pictures. Like any web host, it sees basic technical details such as your internet address and browser type when pages load.',
+      'Cloudflare hosts our website and pictures, and passes on emails sent to our lullumi.app addresses. Like any web host, it sees basic technical details such as your internet address and browser type when pages load.',
       'Google (Gmail) holds the emails you send to our lullumi.app addresses, which are forwarded to our inbox there.',
       'Google sign-in, only if you choose to sign in with Google.',
     ],
@@ -91,13 +91,13 @@ export const policy: readonly PolicySection[] = [
   {
     title: 'Children’s privacy',
     text: [
-      'Lullumi is made for children ages 2 to 8 and is set up by their grown-ups. We built it with the US Children’s Online Privacy Protection Act (COPPA) in mind: before a grown-up account is made, the grown-up reads what we keep and ticks to confirm they are the child’s parent or guardian and agree. A parent can take back that OK at any time by deleting the account.',
+      'Lullumi is made for children ages 2 to 8 and is set up by their grown-ups. We built it with the US Children’s Online Privacy Protection Act (COPPA) in mind: a grown-up reads what we keep and ticks to confirm they are the child’s parent or guardian and agree. With email sign-up this happens before the account is made; with Google, right after the first sign-in. A parent can take back that OK at any time by deleting the account.',
     ],
   },
   {
     title: 'How long we keep things',
     text: [
-      'We keep your account while it is open. When you delete it, your account and OK are removed from our account service right away. Our account service’s security logs may keep a record of past sign-ins for a short time after that. What stays on your device is under your control and is removed when you clear it.',
+      'We keep your account while it is open. When you delete it, your account and OK are removed from our account service right away. Our account service’s security logs may still hold a record of past sign-ins, which can include your email and internet address. Email us and we will erase it. What stays on your device is under your control and is removed when you clear it.',
     ],
   },
   {
