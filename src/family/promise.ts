@@ -1,7 +1,4 @@
-/**
- * The version of Lullumi's privacy promise a grown-up agrees to on the consent
- * step. Raise it when the promise changes, so families are asked again.
- */
+/** The privacy promise's version; a parent's OK names the version they agreed to. */
 export const promiseVersion = '2026-12-27';
 
 /**
