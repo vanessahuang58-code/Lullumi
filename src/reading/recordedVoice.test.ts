@@ -242,9 +242,11 @@ describe('prepareNarration', () => {
 });
 
 describe('prepareName', () => {
-  it('gets the file the name shares with others', async () => {
+  it('gets the files the name shares with others', async () => {
     await prepareName();
-    expect(asked()).toEqual(['/narration/heart/names/0.json']);
+    expect(asked()).toEqual(
+      ['0', '0-s', '0-end'].map((file) => `/narration/heart/names/${file}.json`),
+    );
   });
 });
 

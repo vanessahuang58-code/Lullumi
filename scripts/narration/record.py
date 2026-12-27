@@ -13,7 +13,7 @@ Usage:
   python3 scripts/narration/record.py keep public/narration <lines.json>...
 Shards (0/4, 1/4 ...) share the work between processes. `pack` adds what is recorded so far, of
 the sentences in the lists and of all names, to what the app has: heart/*.mp3, the names'
-heart/names/<n>.json, and the lists of them, lines/<n>.json and names.json. Run it as often as
+heart/names/<n>.json, <n>-s.json and <n>-end.json, and the lists of them, lines/<n>.json and names.json. Run it as often as
 there is more; a sentence recorded again takes the place of the old one. `keep` drops every
 sentence that is in none of the lists, which must then hold all the app says.
 
@@ -491,9 +491,11 @@ def pack_names(out, app):
         if slug not in at:
             at[slug] = len(names)
             names.append(slug)
-        files[at[slug] // NAMES_PER_FILE].update(json.load(open(recorded)))
-    for number, clips in files.items():
-        shared = f'{app}/heart/names/{number}.json'
+        # Each way to say the name has a file of its own, as a page seldom needs them all.
+        for key, mp3 in json.load(open(recorded)).items():
+            files[f'{at[slug] // NAMES_PER_FILE}{key[len(slug):]}'][key] = mp3
+    for shared, clips in files.items():
+        shared = f'{app}/heart/names/{shared}.json'
         before = json.load(open(shared)) if os.path.exists(shared) else {}
         json.dump({**before, **clips}, open(shared, 'w'), indent=0)
     with open(path, 'w') as file:

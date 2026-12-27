@@ -107,11 +107,18 @@ export function slottedSentences(text: string, name: string): string[] {
   return sentences(name === '' ? text : withNameSlot(text, name));
 }
 
-/** The file with the child's name and others, or undefined for a name that was not recorded. */
-export function nameFile({ names, namesPerFile }: RecordedNames, name: string): string | undefined {
+/** The slots that say the name, the most common first. */
+export const nameSlots = Object.keys(slotKeys);
+
+/** The file with the child's name, and others, as said in `slot`; undefined if it was not recorded. */
+export function nameFile(
+  { names, namesPerFile }: RecordedNames,
+  name: string,
+  slot: string,
+): string | undefined {
   const slug = nameSlug(name);
   const at = names.findIndex((known) => nameSlug(known) === slug);
-  return at === -1 ? undefined : `names/${Math.floor(at / namesPerFile)}.json`;
+  return at === -1 ? undefined : `names/${Math.floor(at / namesPerFile)}${slotKeys[slot]}.json`;
 }
 
 /** Words to say without a change of voice. */
@@ -127,15 +134,14 @@ export interface Part {
  * not recorded, the device says it all, so voices don't take turns on a page.
  */
 export function partsFor(recorded: Recorded, text: string, name: string): readonly Part[] {
-  const namesFile = nameFile(recorded, name);
+  const nameKnown = nameFile(recorded, name, nameSlot) !== undefined;
   const parts: { words: string; clips?: Clip[] }[] = [];
   for (const sentence of slottedSentences(text, name)) {
     const printed = sentence.replaceAll(nameSlot, () => name);
     // The words as printed come first: a name can also be a word or friend in the story.
     const pieces = recorded.lines.get(printed) ?? recorded.lines.get(sentence);
     if (pieces === undefined) return [{ words: text }];
-    const unknownName =
-      namesFile === undefined && pieces.some((piece) => slotKeys[piece] !== undefined);
+    const unknownName = !nameKnown && pieces.some((piece) => slotKeys[piece] !== undefined);
     let part = parts.at(-1);
     if (part !== undefined && (part.clips === undefined) === unknownName) {
       part.words += ` ${printed}`;
@@ -151,9 +157,12 @@ export function partsFor(recorded: Recorded, text: string, name: string): readon
         continue;
       }
       const slot = slotKeys[piece];
-      if (slot === undefined || namesFile === undefined) {
-        part.clips.push({ file: `${piece}.mp3`, pause });
-      } else part.clips.push({ file: namesFile, key: nameSlug(name) + slot, pause });
+      const file = slot === undefined ? undefined : nameFile(recorded, name, piece);
+      part.clips.push(
+        file === undefined
+          ? { file: `${piece}.mp3`, pause }
+          : { file, key: `${nameSlug(name)}${slot}`, pause },
+      );
       pause = 0;
     }
   }

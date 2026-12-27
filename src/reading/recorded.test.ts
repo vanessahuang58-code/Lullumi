@@ -84,19 +84,19 @@ describe('partsFor', () => {
         'The boat floats up to Emma. Above Emma’s town, the stars jiggle.',
         'Emma',
       ),
-    ).toEqual(['c1.mp3', 'names/0.json emma-end', 'd1.mp3', 'names/0.json emma-s', 'd2.mp3']);
+    ).toEqual(['c1.mp3', 'names/0-end.json emma-end', 'd1.mp3', 'names/0-s.json emma-s', 'd2.mp3']);
   });
 
   it('asks for a file of many names, never one that tells the child’s name', () => {
     expect(
       clipsFor(recorded, 'The boat floats up to Ava.', 'Ava').map((clip) => clip.file),
-    ).toEqual(['c1.mp3', 'names/1.json']);
+    ).toEqual(['c1.mp3', 'names/1-end.json']);
   });
 
   it('finds a name typed in another case', () => {
     expect(pathsFor(recorded, 'The boat floats up to noah.', 'noah')).toEqual([
       'c1.mp3',
-      'names/0.json noah-end',
+      'names/0-end.json noah-end',
     ]);
   });
 

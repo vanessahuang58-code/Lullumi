@@ -8,6 +8,7 @@ import {
   lineFile,
   nameFile,
   nameSlot,
+  nameSlots,
   nightStep,
   partsFor,
   slottedSentences,
@@ -102,12 +103,16 @@ export function prepareNarration(text: string, asWritten = false): Promise<void>
   return waiting.length === 0 ? undefined : Promise.all(waiting).then(() => undefined);
 }
 
-/** Fetches the recordings of the child's name, by far the biggest file, before a page needs it. */
+/** Fetches the recordings of the child's name, by far the biggest files, before a page needs them. */
 export async function prepareName(): Promise<void> {
   if (!hasRecordings || typeof fetch !== 'function') return;
   if (!fetched.has(namesFile)) await fetchList(namesFile, keepNames);
-  const file = nameFile(names, narration.name);
-  if (file !== undefined) await namesIn(`${folder}heart/${file}`).catch(() => undefined);
+  const { name } = narration;
+  // One at a time, so the most common one is there first.
+  for (const slot of nameSlots) {
+    const file = nameFile(names, name, slot);
+    if (file !== undefined) await namesIn(`${folder}heart/${file}`).catch(() => undefined);
+  }
 }
 
 /** What says `text`, in order: recordings where there are any, else words for the device. */
