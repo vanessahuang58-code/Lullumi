@@ -151,10 +151,24 @@ describe('say with recordings', () => {
     expect(onDone.mock.calls).toEqual([['said']]);
   });
 
-  it('uses the device for a name that was not recorded', () => {
+  it('uses the device for only the sentence with a name that was not recorded', async () => {
     narrateAs({ time: 'day', name: 'Zephyrine', page: 0, pages: 20 });
-    say('Hello, Zephyrine.');
-    expect(speak).toHaveBeenCalledTimes(1);
+    const onDone = jest.fn();
+    say('Hello, Zephyrine. The end.', { onDone });
+    expect(speak.mock.calls.map(([words]) => words)).toEqual(['Hello, Zephyrine.']);
+    (speak.mock.lastCall?.[1] as { onDone: () => void }).onDone();
+    await started('heart/b1.mp3');
+    expect(onDone).not.toHaveBeenCalled();
+    end();
+    expect(onDone.mock.calls).toEqual([['said']]);
+  });
+
+  it('says no more once hushed during the device’s part', () => {
+    narrateAs({ time: 'day', name: 'Zephyrine', page: 0, pages: 20 });
+    say('Hello, Zephyrine. The end.');
+    hush();
+    (speak.mock.lastCall?.[1] as { onDone: () => void }).onDone();
+    expect(mockRecordingOf).not.toHaveBeenCalled();
   });
 });
 

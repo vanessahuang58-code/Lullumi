@@ -2,13 +2,7 @@ import * as Speech from 'expo-speech';
 
 import type { Language } from '@/language/language';
 
-import {
-  clipsPlaying,
-  playClips,
-  recordingsFor,
-  recordingsPending,
-  stopClips,
-} from './recordedVoice';
+import { clipsPlaying, partsOf, playClips, recordingsPending, stopClips } from './recordedVoice';
 import { tokens } from './words';
 
 export { narrateAs } from './recordedVoice';
@@ -33,28 +27,34 @@ export function say(
   const deviceOnly = slow || language !== 'en';
   const ends = onDone && endOnce(onDone, sayingMs(text, slow, language));
   const speak = (voice?: string) => {
-    // Other words, or a hush, came while the recordings were still on their way.
-    if (turn !== sayings) return;
-    const withDevice = (voice?: string) =>
-      Speech.speak(text, {
-        language: voiceCodes[language],
-        voice,
-        rate: slow ? 0.5 : 0.85,
-        pitch: 1.05,
-        onDone: ends?.onDone,
-        onError: ends?.onError,
-        onStopped: ends?.onStopped,
-      });
-    const clips = deviceOnly ? undefined : recordingsFor(text);
-    if (clips === undefined) withDevice(voice);
-    else {
-      // A recording that can't be fetched or played leaves the words to the device.
-      playClips(clips, {
-        onDone: ends?.onDone,
-        onError: () => withDevice(),
-        onTalking: ends?.stillTalking,
-      });
-    }
+    const parts = deviceOnly ? [text] : partsOf(text);
+    const sayFrom = (at: number) => {
+      // Other words, or a hush, came while the recordings loaded or the last part was said.
+      if (turn !== sayings) return;
+      const part = parts[at];
+      if (part === undefined) return ends?.onDone();
+      const next = () => sayFrom(at + 1);
+      const withDevice = (words: string, then = next) =>
+        Speech.speak(words, {
+          language: voiceCodes[language],
+          voice,
+          rate: slow ? 0.5 : 0.85,
+          pitch: 1.05,
+          onDone: then,
+          onError: then,
+          onStopped: ends?.onStopped,
+        });
+      if (typeof part === 'string') withDevice(part);
+      else {
+        playClips(part, {
+          onDone: next,
+          // Recordings that can't be fetched or played leave the words to the device.
+          onError: () => withDevice(text, () => ends?.onDone()),
+          onTalking: ends?.stillTalking,
+        });
+      }
+    };
+    sayFrom(0);
   };
   if (language !== 'en') {
     const known = deviceVoices.get(language);

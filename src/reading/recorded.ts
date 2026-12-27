@@ -77,27 +77,36 @@ function withNameSlot(text: string, name: string): string {
   return text.replace(new RegExp(`(^|[^\\p{L}])${escaped}(?!\\p{L})`, 'gu'), `$1${nameSlot}`);
 }
 
+/** Recordings to play as one, or words that need the device's voice. */
+export type Part = readonly Clip[] | string;
+
 /**
- * The recordings that say `text`, in order, or undefined if any sentence of
- * it was not recorded, or it uses a name that was not.
+ * What says `text`, in order: its recordings, with the device's voice for only
+ * the sentences that say a name with no recording. If any other sentence was
+ * not recorded, the device says it all, so voices don't take turns on a page.
  */
-export function clipsFor(
-  manifest: NarrationManifest,
-  text: string,
-  name: string,
-): readonly Clip[] | undefined {
+export function partsFor(manifest: NarrationManifest, text: string, name: string): readonly Part[] {
   const slug = nameSlug(name);
   const nameAt = manifest.names.findIndex((known) => nameSlug(known) === slug);
-  const clips: Clip[] = [];
+  const parts: (Clip[] | string)[] = [];
   // Not a plain lookup, which would find "constructor" and the like in any object.
   const piecesOf = (sentence: string) =>
     Object.hasOwn(manifest.sentences, sentence) ? manifest.sentences[sentence] : undefined;
   // Split with the slot in place, so a name typed in small letters still starts a sentence.
   for (const sentence of sentences(name === '' ? text : withNameSlot(text, name))) {
+    const printed = sentence.replaceAll(nameSlot, () => name);
     // The words as printed come first: a name can also be a word or friend in the story.
-    const pieces = piecesOf(sentence.replaceAll(nameSlot, () => name)) ?? piecesOf(sentence);
-    if (pieces === undefined) return undefined;
-    let pause = clips.length > 0 ? sentencePause : 0;
+    const pieces = piecesOf(printed) ?? piecesOf(sentence);
+    if (pieces === undefined) return [text];
+    const last = parts.at(-1);
+    if (nameAt === -1 && pieces.some((piece) => Object.hasOwn(slotKeys, piece))) {
+      if (typeof last === 'string') parts[parts.length - 1] = `${last} ${printed}`;
+      else parts.push(printed);
+      continue;
+    }
+    const clips = Array.isArray(last) ? last : [];
+    if (clips !== last) parts.push(clips);
+    let pause = parts.length > 1 || clips.length > 0 ? sentencePause : 0;
     for (const piece of pieces) {
       if (typeof piece === 'number') {
         pause = piece;
@@ -106,14 +115,13 @@ export function clipsFor(
       const slot = slotKeys[piece];
       if (slot === undefined) clips.push({ file: `${piece}.mp3`, pause });
       else {
-        if (nameAt === -1) return undefined;
         const file = `names/${Math.floor(nameAt / manifest.namesPerFile)}.json`;
         clips.push({ file, key: slug + slot, pause });
       }
       pause = 0;
     }
   }
-  return clips.length > 0 ? clips : undefined;
+  return parts.length > 0 ? parts : [text];
 }
 
 /**

@@ -4,7 +4,7 @@ import { Platform } from 'react-native';
 
 import type { TimeOfDay } from '@/modes/time';
 
-import { clipsFor, nightStep, type Clip, type NarrationManifest } from './recorded';
+import { nightStep, partsFor, type Clip, type NarrationManifest, type Part } from './recorded';
 import { recordingOf } from './stitch';
 
 /** Who is being read to and how: the time of day, the child's name and the page. */
@@ -79,9 +79,9 @@ export function recordingsPending(): Promise<void> | undefined {
   return loading;
 }
 
-/** The recordings that say `text`, if all of it was recorded. */
-export function recordingsFor(text: string): readonly Clip[] | undefined {
-  return recordings && clipsFor(recordings.manifest, text, narration.name);
+/** What says `text`, in order: recordings where there are any, else words for the device. */
+export function partsOf(text: string): readonly Part[] {
+  return recordings ? partsFor(recordings.manifest, text, narration.name) : [text];
 }
 
 /**

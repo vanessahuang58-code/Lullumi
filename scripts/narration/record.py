@@ -170,12 +170,17 @@ def hear(sound):
 
 # The recognizer's spelling of words that sound the same.
 SPELLINGS = {'cosy': 'cozy', 'nanny': 'nani', 'grey': 'gray', 'pyjamas': 'pajamas', 'colour': 'color',
-             'coloured': 'colored', 'colourful': 'colorful', 'mamma': 'mama', 'mammas': 'mamas'}
+             'coloured': 'colored', 'colourful': 'colorful', 'mamma': 'mama', 'mammas': 'mamas',
+             'neighbour': 'neighbor', 'neighbours': 'neighbors', 'hiccupping': 'hiccuping',
+             'who': 'woo', 'whoo': 'woo', 'hick': 'hic', 'hmm': 'hm', 'hum': 'hm', 'hem': 'hm',
+             'shh': 'sh', 'ahh': 'ah', 'knight': 'night'}
 
 
 def plain(text):
     """The words alone, to compare what was heard with what was written."""
-    words = re.sub(r"[^a-z0-9 ]", '', re.sub(r'[-–—…]', ' ', text.lower())).split()
+    words = re.sub(r"[^a-z0-9 ]", '', re.sub(r'[-–—…]', ' ', text.lower()))
+    # Stretched words are heard short: ahhhh as "ah".
+    words = re.sub(r'(.)\1{2,}', r'\1', words).split()
     return [SPELLINGS.get(word, word) for word in words]
 
 
