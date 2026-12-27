@@ -21,7 +21,7 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Goodnight, hill. Goodnight, twelve sheep. {name} holds the light for Mrs. Nod. She takes care of the sheep.',
+  'Goodnight, hill. Goodnight, twelve sheep. {name} holds the lantern for Mrs. Nod. She takes care of the sheep.',
   'Goodnight, Howlsby the wolf. He’s on a cold rock, and he can’t sleep. He smells hot cocoa down the hill. Mmm!',
   'Goodnight, fluffy white suit. Howlsby puts it on so he looks like a sheep! Zzzip! Now he can go and get cocoa.',
   'Goodnight, thirteen sheep. One is very tall. One has socks on. “Baa,” he says, in a very low voice.',

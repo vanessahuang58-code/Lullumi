@@ -24,7 +24,7 @@ const step2: PageTexts = [
   '“My drawing is gone!” cries Thandi.',
   'Lumi jumps up to look. Splash! Lumi knocks over the red paint!',
   'Thandi tries to draw it again. But she can’t remember it, and the lines come out wobbly.',
-  '“The party is tomorrow!” she says. She is sad.',
+  '“The party is tomorrow!” she says. She is sad. Her cousins come to help. They want to remember the drawing too.',
   '{name} looks at Thandi’s bracelet. It’s made of beads. It has the very same shapes on it!',
   'So they look at the bracelet and paint what they see. It works! They paint yellow, blue and red.',
   'Grandma paints black lines around all the shapes. It’s beautiful!',

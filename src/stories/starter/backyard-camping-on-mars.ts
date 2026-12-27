@@ -25,7 +25,7 @@ const step2: PageTexts = [
   'It’s an alien! No, wait. It’s Dougal the dog! He has a bucket on his head.',
   '{name} looks up to find the two little moons of Mars. But Dad’s light is too bright! Nobody can see! “Dad! Turn it off!”',
   'Then they hear a big rumble. It’s real thunder! Drip, drop. It starts to rain. There’s a storm on Mars!',
-  'Everyone runs into the house. They’re all wet. “Is our trip to Mars over?” asks {name}.',
+  'Everyone runs into the house. They’re all wet. “Is our mission to Mars over?” asks {name}. A mission is a big trip with a job to do.',
   '“No!” says {name}. “We can make Mars in here!” They put blankets over the couch. Now they have a new tent!',
   'Then Dad turns on all fourteen flashlights. He points them up. Now there are fourteen stars on the ceiling! Ooooh!',
   'They eat crackers and pretend it’s space food. Crunch! The thunder goes rumble. But it’s cozy in the tent.',

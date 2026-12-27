@@ -20,7 +20,7 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Beep, beep! “Someone in the meadow needs help with music!” It’s a job for the music squad. {name} is the captain!',
+  'Beep, beep! “Someone in Whistlewind Meadow needs help with music!” It’s a job for the music squad. {name} is the captain!',
   'Who’s on the squad? Tappity taps the beat. Squibble has big ears to listen. Mabsy fixes things. “No note too small!” they shout.',
   'Gordon the donkey found a gold harp in the grass. He wants to play it. He hits it with his foot. CLONK!',
   '“Is it broken?” asks Gordon. “No,” says Squibble the bat. “But it’s hard to play with big donkey feet.”',

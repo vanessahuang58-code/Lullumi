@@ -28,7 +28,7 @@ const step2: PageTexts = [
   'He won’t look at all. He just grabs. He won’t stop! “DIBS! That’s a grey egg with frills on the top!”',
   'He bites it up quick. But that isn’t an egg! SNAP! It bites HIM! And he hops on one leg.',
   'It’s got him! His tongue’s stuck! “Dibth! Ow!” Dabney cries. He spins till he’s tied in a knot. What a size!',
-  'The shell starts to hum when they’re quiet and still. So {name} hums too, on the sand by the hill.',
+  'The shell starts to hum when they’re calm and they’re still. So {name} hums too, on the sand by the hill.',
   'It opens! “I’m not any egg, can’t you see? I’m an OYSTER!” she says. “You should look before me!”',
   'His tongue is so sore, and he has no eggs yet. His basket is empty. He’s sad and he’s wet.',
   'A pearl’s in the shell, and it’s shiny and white. “DIB…” Then he stops. “No, it’s yours. That’s not right.”',

@@ -34,7 +34,7 @@ const step2: PageTexts = [
   'They stay down low, like the reeds. The wind goes right over their heads! Soon Bellows is too tired to blow. “Phew!” The cloak is still on.',
   'Now it’s the Sun’s turn. She doesn’t push. She doesn’t shout. She just shines, and it gets warm.',
   '“Ooh, now I’m too hot,” says Granny. So she takes off her cloak! The Sun wins! Granny puts it on the grass, and they have a picnic.',
-  'Bellows is sad. “You don’t have to be loud to be strong,” says the Sun. “You can be strong and gentle.”',
+  'Bellows is sulking. He’s sad. “You don’t have to be loud to be strong,” says the Sun. “You can be strong and gentle.”',
   'Now Bellows feels better. “Thank you,” he says. Then they hear a voice. “Um… can somebody help me?” It’s the oak tree! He’s still on the ground.',
   '“You have to bend a little, like the reeds,” says {name}. So the oak tree bends. Bellows gives him a push, and up he comes!',
   'Now the Sun goes down. Granny goes home and hangs up Billowcape.',

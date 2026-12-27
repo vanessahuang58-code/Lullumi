@@ -18,7 +18,7 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Tweeeet! Grandma Bev blows her whistle. She loves games! “{name}, can you make a boat that holds twenty pennies?”',
+  'Tweeeet! Grandma Bev blows her whistle. She loves games! “{name}, here’s a challenge! Can you make a boat that holds twenty pennies?”',
   'They each get one piece of shiny foil to make a boat. The sink is full of water. Ready, set, go!',
   '{name} squishes the foil into a tight little ball. Plop! It goes right to the bottom.',
   '“Big ships are made of metal,” says {name}. “They’re very heavy. But they float! Why?”',

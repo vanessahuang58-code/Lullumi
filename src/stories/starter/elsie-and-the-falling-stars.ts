@@ -24,7 +24,7 @@ const step2: PageTexts = [
   'They meet a girl who has no coat. She is shivering. So Elsie gives her her own coat.',
   'They see a puppy out in the snow. It’s so cold! So Elsie wraps it up in her scarf.',
   'Now Elsie has nothing left. “Are you sad?” asks {name}. “No,” says Elsie. “I’m happy, because now they are warm.”',
-  'They sit down on the grass and look up. The stars are so bright tonight! It’s like they are looking at Elsie.',
+  'They sit down in the cold meadow and look up. The stars are so bright tonight! It’s like they are looking at Elsie.',
   'Then the stars fall down, one by one, soft as snow. Tink, tink! When they land, they turn into silver coins! It’s a present for Elsie, because she was so kind.',
   'Then a coat made of starlight floats down and wraps around Elsie. Now she’s warm too!',
   'Elsie picks up all the silver coins. “Now I can buy things for everyone who needs them!”',

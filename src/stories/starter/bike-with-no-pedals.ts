@@ -25,7 +25,7 @@ const step2: PageTexts = [
   '{name} tries again. Custard wobbles this way. Custard wobbles that way. “Hold on!” says Grandpa.',
   'Run, run, run, lift your feet! Wheee! Custard rolls! CRUNCH! They roll right into a pile of leaves!',
   '{name} pops up, all covered in leaves. “I’m a leaf monster!” Grandpa laughs so hard that his cap falls off!',
-  '“You did it!” says Grandpa. “Your feet were up! You rolled for as long as it takes to say ‘one elephant’!”',
+  '“You did it!” says Grandpa. “Your feet were up! You were gliding, for as long as it takes to say ‘one elephant’!”',
   '“Here’s a secret,” says Grandpa. “Don’t look at your feet. Look at the place where you want to go.”',
   'Run, run, run, lift! One elephant, two elephants, three elephants, four elephants, FIVE elephants! {name}’s feet are still up!',
   '{name} rolls all the way down the path! Grandpa runs behind. Whoops! There goes his cap again!',

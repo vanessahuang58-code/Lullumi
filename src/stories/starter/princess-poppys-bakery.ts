@@ -19,7 +19,7 @@ const step1: PageTexts = [
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
   'Princess Poppy loves to bake! She has a bakery in her castle. {name} and Dream help her.',
-  'Tomorrow is the Queen’s birthday, so they make a cake. Poppy has a jar of magic Star Yeast. It makes cakes puff up. The jar says to use just ONE PINCH. But Poppy puts in a big spoonful!',
+  'Tomorrow is the Queen’s birthday, so they mix up some cake batter. Poppy has a jar of magic Star Yeast. It makes cakes puff up. The jar says to use just ONE PINCH. But Poppy puts in a big spoonful!',
   'Poppy bakes a little muffin with it first. It puffs up as big as a pumpkin! {name} pokes it with a straw. Pfft! The air comes out, and it gets small again.',
   'Then the oven door pops open. The cake is growing and growing! It fills the whole kitchen!',
   'It grows out of the window. It grows taller than the castle! The Queen’s cat is sitting on top of it. “Meow!”',

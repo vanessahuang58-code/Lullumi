@@ -32,7 +32,7 @@ const step2: PageTexts = [
   'They flip and they flap on the boat, to and fro. “Oh, NOW you can dance!” says the Captain. “Just so!”',
   '“That isn’t a dance,” {name} says. “Can’t you see? They need to have water! Their home is the sea!”',
   'Plip, plop! Back they go. They swim off with a swish. “I’m sorry,” the Captain says to every fish.',
-  '“When DO you all dance?” asks {name}. “When it’s night. When the Moon Bell goes bong. Then the time is just right.”',
+  '“When DO you all dance?” asks {name}. “At dusk, before night. When the Moon Bell goes bong. Then the time is just right.”',
   'So Fergus must wait. But he hates to sit still! He fixes his boots, and he waits there until…',
   'The sun has gone down. Now the water glows. Then BOMMM goes the Moon Bell. And up come the fish, ten by ten!',
   'The fish want to dance now! They come to the top! What a flip! What a flop! What a wibble! What a hop!',

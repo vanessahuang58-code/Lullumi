@@ -18,11 +18,11 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name} and Grandma Opal go to a big show. Everyone gets a sparkly comb! It’s called the Glitter Hair Concert. Why? You’ll see!',
+  '{name} and Grandma Opal go to a big show. A lion and a sheep come too. Everyone gets a sparkly comb! It’s called the Glitter Hair Concert.',
   'Coco Curl is a poodle who sings. Her songs are magic! They make hair grow! She sings, and her hair goes POOF!',
   'Coco sings the first song. The lion’s hair gets bigger and bigger! Grow, hair, grow!',
   'Coco sings the next song, but louder. Now the lion’s hair AND the sheep’s wool grow and grow!',
-  'The next song is even louder. Now Grandma’s hair grows too! Her bun is as tall as a lamp! “Lovely!” says Grandma.',
+  'The next song is even louder. Now Grandma’s hair grows too! Her bun is as tall as a lamp!',
   'The next song is the LOUDEST of all! Now the lion, the sheep, Grandma AND {name} all have giant hair!',
   'Everybody dances. Swish! Swoosh! Oh no! All that hair gets twisted into one big knot! They’re all stuck together! FREEZE!',
   '“Play it louder!” says the lion. That makes the hair grow MORE! Then the music stops, and so does the hair. Now {name} knows what to do!',

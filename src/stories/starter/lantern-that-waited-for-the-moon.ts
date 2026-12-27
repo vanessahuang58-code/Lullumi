@@ -19,7 +19,7 @@ const step1: PageTexts = [
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
   'It’s a special time called Ramadan. Every night, Grandma Amina puts a little lantern in her window. Its name is Noor.',
-  'The family doesn’t eat all day. When the sun goes down, they eat together. {name}, Lumi and Dream come too.',
+  'The family doesn’t eat all day. When the sun goes down, they eat dates and soup together. Dates are sweet fruit. {name}, Lumi and Dream come too.',
   'Noor glows every night. She is waiting for the new moon. When it comes, a happy day called Eid begins!',
   'Tonight, everyone goes out to look for the new moon.',
   'But there are clouds all over the sky. “What if we can’t see it?” asks Noor.',

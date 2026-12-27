@@ -94,7 +94,7 @@ export default {
         'Something falls out of the sky! It’s a tiny bag from a shooting star. It’s full of seeds, and they glow.',
         'There’s a note in it. “Please plant us. The sky has a hole.” They look up. One part of the sky is all dark. The stars are missing!',
         '“These are star seeds,” says Old Mole. “New stars will grow from them! They need moonlight and a little humming.”',
-        'Lumi digs little holes. {name} puts in the seeds, and Dream pats the dirt on top.',
+        'Lumi digs little holes. {name} puts in the seeds, and Dream pats the soil on top.',
         '{name} holds a watering can up to the moon, and it fills up with moonlight. {name} pours it on the seeds.',
         'Then they all hum softly. Mmm-mmm-mmm. Tiny silver plants pop up, and they glow!',
         'They grow and grow. Now there is a little tree with silver leaves. It has buds on it, too.',

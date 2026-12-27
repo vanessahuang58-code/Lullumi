@@ -28,7 +28,7 @@ const step2: PageTexts = [
   'Cordelia is a camel with long, long legs. She wants to spin like Pompadoodle. Wobble, wobble! It’s not so easy.',
   'Dunmore looks at the farmer’s lap. He wants to jump on it too! But he’s a big donkey. “Uh-oh,” says Granny.',
   'Dunmore runs and JUMPS! CREAK! The chair falls over. SPLASH! The farmer gets milk all over him!',
-  'Now Cordelia spins and spins. Her long legs get all mixed up. Oh no! She’s all tied up in the party lights!',
+  'Now Cordelia spins and spins. Her long legs get all mixed up. Oh no! She’s all tangled in the party lights!',
   'Dunmore and Cordelia feel bad. They sit in the corner. “It’s hard to be just like someone else,” says Granny.',
   '“Where’s Pompadoodle?” shouts the farmer. She ran after a moth! Now she’s out in the dark all alone!',
   '“Who can see far away?” asks {name}. Cordelia can! She’s so tall. She stretches up. “There she is! By the water!”',

@@ -94,7 +94,7 @@ export default {
         '{name} blows a bubble. Boing! It bounces off Lumi’s nose, but it doesn’t pop! What a strong bubble!',
         'The bubble gets bigger and bigger, as big as a room! {name}, Lumi and Dream climb inside, and it floats up.',
         'They float over the town. The houses look tiny! The baker waves, and some geese honk hello.',
-        'They float over the mountains. A big gold eagle flies next to them. It winks!',
+        'They float over the mountains. A big golden eagle flies next to them. It winks!',
         'They float over the sea. Whales blow water up into the air. The sun shines on it and makes little rainbows!',
         'They float into a soft, cool cloud. When they come out, the sun is going down.',
         '“How will we get home?” asks Dream. Lumi looks left, and the bubble goes left! It goes wherever they look!',

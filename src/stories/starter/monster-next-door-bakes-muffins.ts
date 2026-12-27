@@ -21,7 +21,7 @@ const step2: PageTexts = [
   'THUD! THUD! Someone new moves into the house next door. He’s big and green and furry. He’s a monster!',
   'All the neighbors are scared. They close their curtains. They shut their doors. Everyone hides!',
   'But {name} isn’t scared. {name} looks over the fence and says, “Hello!” Then the monster hides! He’s shy.',
-  'The next morning, there’s a yummy smell in the air. Sniff, sniff. It’s coming from the monster’s house!',
+  'The next morning, there’s a yummy smell floating in the air. Sniff, sniff. It’s coming from the monster’s house!',
   'Knock, knock. The door opens just a little. One big eye looks out. “Hello,” whispers the monster. His name is Mungo.',
   'ACHOO! Mungo sneezes. He always sneezes when he’s nervous. There’s flour all over his nose, and now it’s all over {name} too!',
   '{name} looks inside. There are muffins everywhere! They’re on the table. They’re on the stairs. There’s even one on Mungo’s head!',

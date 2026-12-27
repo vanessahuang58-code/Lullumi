@@ -24,7 +24,7 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '“FIRST!” shouts the Hare, and he zooms on by. “I’m always the first one! Hi, {name}! Bye!”',
+  '“FIRST!” shouts Dashwood the Hare, zooming by. “I’m always the first one! Hi, {name}! Bye!”',
   'Old Tortoise walks slowly. He has a small light. “Goodnight, little daisy. Goodnight. Sleep tight.”',
   '“Race me!” says Hare. “To the top of the hill!” “All right,” says Old Tortoise, so calm and so still.',
   'There’s Fox by the grapes. He can’t reach them up there. “They’re sour!” he says. “And I don’t even care!”',

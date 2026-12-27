@@ -24,7 +24,7 @@ const step2: PageTexts = [
   'Ding! The toast pops up. It says BLORP on it!',
   'The teapot whistles, “BLORRRP!” The letters on the fridge spell BLORP too!',
   'Please bring my word back, {name}! A book needs all its words. I’m like a sandwich with no middle!',
-  'I know what to do! Pull a long line of words off my page. Now twist it into a net. You can catch BLORP with it!',
+  'I know what to do! Pull a sentence off my page. That’s a line of words. Now twist it into a net. You can catch BLORP with it!',
   'Swish! You missed! BLORP jumps into the bath. The rubber duck says, “Blorp.”',
   'You got it! Oh no. BLORP is small, and it slips out of the holes. And look! It’s hard to see now. It’s going away!',
   'Now I know! A word stays when someone reads it. So read it on my last page, {name}. But softly this time. Blorp.',

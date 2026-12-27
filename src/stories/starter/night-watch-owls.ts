@@ -24,7 +24,7 @@ const step2: PageTexts = [
   '“Go slowly, Pim,” whispers Orla. They all sit still and wait. Soon the hedgehog uncurls. He hears his mama, and he runs home to her.',
   'Next, they see a little light in a window. Blink, blink. It’s a child’s night light. It keeps going off and on.',
   'Pim flies there slowly this time. The plug is loose, so {name} pushes it in. Now the light stays on. “All is well. Hoo.”',
-  'Next, they see a little dream outside a window. Dreams go to sleeping children at night. But this one is shaking. Something scared it!',
+  'Next, they see a little dream outside a window. Dreams go to sleeping children at night. But this one is shivering. Something scared it!',
   'Orla looks in the window. There’s a big, dark shape in the room! But it’s only a coat on a hook.',
   '“Look, it’s just a coat,” says {name}. Now the dream isn’t scared. It floats back to the sleeping girl.',
   'The sky turns pink. It’s almost morning. The owls’ job is done.',

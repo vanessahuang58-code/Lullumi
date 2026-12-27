@@ -27,7 +27,7 @@ const step2: PageTexts = [
   'The tiny pieces get hot, and they melt. They get pulled into soft thread. You can make a warm jacket out of it!',
   'Next, they see a big pile of old food and leaves. There are banana peels and apple cores in it!',
   'Worms live in the pile. They eat and eat and eat! The pile gets so warm that steam comes out of it.',
-  'After a few months, all the old food is gone. Now it’s dark, soft dirt. It helps new plants grow!',
+  'After a few months, all the old food is gone. Now it’s dark, soft soil. That’s dirt. It helps new plants grow!',
   'Now {name} is home and knows what to do! Cans go in the blue bin. Peels go in the green bin. The rest goes in the trash.',
   'Honk-honk, hiss! Hilda comes back the next week. Hector waves. Now he keeps his keys on a string, so he won’t lose them!',
 ];

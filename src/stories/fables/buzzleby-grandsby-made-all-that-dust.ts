@@ -27,7 +27,7 @@ const step2: PageTexts = [
   'On Monday, a fly sits down on the wheel. His name is Buzzleby. He loves to tell big news! “FLY JOINS TRIP!”',
   'The wagon rolls, and dust puffs up from the road. “I made all that dust!” says the fly. He gives himself a medal.',
   'On Tuesday, there’s more dust. “I DID IT AGAIN!” he says. Now he has two medals.',
-  'On Wednesday, there’s a big hill. Morwenna works so hard to pull the wagon! The fly just sits. He gives himself medal three.',
+  'On Wednesday, there’s a steep hill of sand, a dune. Morwenna pulls so hard! The fly just sits. He gives himself medal three.',
   'That night, Morwenna is grumpy. “He gets medals,” she says. “And all he does is sit!”',
   'On Thursday, Skitterby comes by. He’s a little jumping mouse. “That fly is so loud!” he says. “Do you want me to chase him away?”',
   '“No,” says Morwenna. “He’s already full of food. A new fly might be hungry. Then it would eat MY food!” Medal four!',

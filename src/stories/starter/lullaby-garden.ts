@@ -26,7 +26,7 @@ const step2: PageTexts = [
   'Dream finds a note in the grass. It goes chirp, chirp.',
   'The flowers try to sing. But one note is still missing.',
   '{name} listens, and then hums very softly. Hmmm. That’s the missing note!',
-  'Now the flowers can sing the whole song.',
+  'Now the flowers can sing the whole lullaby.',
   'The owl goes to sleep. The crickets go to sleep.',
   'Lumi and Dream curl up. They are so sleepy.',
   'The song floats to {name}’s window. Goodnight, {name}.',

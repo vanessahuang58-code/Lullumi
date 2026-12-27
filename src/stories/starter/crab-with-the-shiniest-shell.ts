@@ -20,7 +20,7 @@ const step1: PageTexts = [
 const step2: PageTexts = [
   'Cora is a crab. She lives on the beach by the sea. Her shell is the shiniest one of all!',
   'She rubs it every day to make it shine. “Shine, shine, all mine!” she says.',
-  'Three little crabs come to look. They want to see their faces in her shell. But Cora runs away. She doesn’t want them to touch it!',
+  'Three little hermit crabs come to look. They want to see their faces in her shell. But Cora runs away. She doesn’t want them to touch it!',
   '{name} comes to the beach with a red bucket. {name} sits very still and watches the crabs. The smallest one is Lolly.',
   'The sky gets dark. The wind starts to blow. A storm is coming! But Cora keeps rubbing her shell. She doesn’t see it.',
   'The wind blows the little crabs around! They roll and roll. They’re so small, and they have no place to hide!',

@@ -24,7 +24,7 @@ const step2: PageTexts = [
   'Today there’s a party. There are so many jobs to do! Ollie says yes to them all.',
   'His arms go too fast. The cake burns. The paint spills. Oops!',
   'Then all his arms get tangled up. Ollie is tied in a big knot! “Help!”',
-  '{name}, Lumi and Dream swim over. They untie him, one arm at a time.',
+  '{name}, Lumi and Dream swim over. They untangle him, one arm at a time.',
   '“You don’t have to do it all alone,” says {name}. “You can ask for help.”',
   'Ollie takes a slow breath. “I’ll do just one job,” he says. “I’ll bake the cake.”',
   'So Ollie asks his friends to help. Crab, Seahorse and Fish do the other jobs.',

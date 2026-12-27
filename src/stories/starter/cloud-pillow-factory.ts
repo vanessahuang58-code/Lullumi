@@ -26,7 +26,7 @@ const step2: PageTexts = [
   '“Oh no,” says a lamb. “We put yawns in the pillows to make them sleepy. But our jar of yawns is empty!”',
   '{name} knows what to do. {name} yawns a big, big yawn. Yaaawn!',
   'Then everyone yawns. The yawns go into the jar, soft and glowing.',
-  'Now they can make a pillow! The Moonmoths sew a cover for it.',
+  'Now they can make a pillow! The Moonmoths stitch a pillowcase to go over it.',
   'The cloud takes them home, slowly, slowly.',
   '{name} lies down on the new pillow. It’s made of a cloud!',
   'It’s so soft and so sleepy. Goodnight, {name}.',

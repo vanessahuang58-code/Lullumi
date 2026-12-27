@@ -47,7 +47,7 @@ const step3: PageTexts = [
   '“Rule One,” says the Captain, “your lunch must be checked.” He gobbles it all. “Yes, crumbs. As expected.”',
   '“March in a row! No cooing! No hops!” The rules keep on coming. The rulebook never stops. Coo, coo, what can we do?',
   'Grandpa strokes his ladybirds, one, two and three. “A small bother you know beats a big one,” says he.',
-  'But {name} looks up at the kite in the blue. Her ribbons are tangled. She can’t land. It’s true! A kite spreads her tail out to slow down and land, but hers is tied up like a tight rubber band.',
+  'But {name} looks up at the kite in the blue. Her ribbons are tangled. She can’t land. It’s true! A kite spreads her tail out to slow down and land, but hers is all knotted, a tight ribbon band.',
   '{name} piles up cushions. Bump! Down she comes. “I’m Ribbonella. I just wanted crumbs!”',
   'The Captain gets a new job: DUCKLING CROSSING. TWEET! He loves telling ducklings to wait on the street.',
   'Now everyone picnics, Ribbonella as well. “Don’t call a big bother for a small one,” says Grandpa. “Talk first, and all’s well.”',

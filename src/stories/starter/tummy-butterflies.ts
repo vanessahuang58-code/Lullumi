@@ -18,7 +18,7 @@ const step1: PageTexts = [
 const step2: PageTexts = [
   'Today is the big show! {name} is going to dance. Lumi and Dream will dance too.',
   '{name} is nervous. {name}’s tummy feels funny, like there are butterflies in it! Flutter, flutter!',
-  '{name} opens wide to sing. Out fly real butterflies!',
+  'It’s time to sing a warm-up song. {name} opens wide to sing. Out fly real butterflies!',
   'Now there are butterflies all over! They land on the teacher’s glasses!',
   'Lumi tries to catch them in a hat. But more and more come out!',
   'The butterflies pick Dream up by the ears! Up she floats! “Help!”',

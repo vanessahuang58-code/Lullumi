@@ -25,7 +25,7 @@ const step2: PageTexts = [
   'Here’s another clue. The wagon squeaks, and Flit wakes up a little. “It’s not my morning yet,” she says.',
   'Here’s the last clue. Farmer Petunia tells them, “Flit always wakes up when the sun goes down.”',
   '“Now I know!” says {name}. “Flit isn’t sick! Bats sleep in the day, and they wake up at night. Our night is her morning!”',
-  '“So let’s play when the sun goes down,” says {name}. “Then we will all be awake!”',
+  '“So let’s play at sunset, when the sun goes down,” says {name}. “Then we will all be awake!”',
   'The sun goes down. The sky is pink. Flit wakes up! She stretches her wings and flies out of the barn.',
   'How does Flit fly in the dark? She squeaks! The sound bounces off the trees and comes back to her ears. So she knows where the trees are!',
   'The detectives did it! Now the three friends play every day when the sun goes down.',

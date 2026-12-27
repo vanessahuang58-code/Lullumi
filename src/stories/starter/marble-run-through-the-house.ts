@@ -19,14 +19,14 @@ const step1: PageTexts = [
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
   '{name} and Lumi have a marble. That’s a little glass ball. They want it to roll all the way from the attic to the kitchen!',
-  'First, they let it roll straight down. That’s too fast! The marble flies away. And Banjo the cat takes it! He loves round things.',
-  'Next, they make the path almost flat. That’s too slow! The marble rolls a little. Then it stops.',
-  'They try again. This path is too bumpy! The marble hops out and hits a glass. Ting! What a pretty sound!',
+  'Test one! They let it roll straight down. That’s too fast! The marble flies away. And Banjo the cat takes it! He loves round things.',
+  'Test two! They make the path almost flat. That’s too slow! The marble rolls a little. Then it stops.',
+  'Test three! This path is too bumpy! The marble hops out and hits a glass. Ting! What a pretty sound!',
   '“The marble keeps falling out,” says {name}. “Let’s make it roll in tubes, like a slide!” They push the end of each tube into the next one.',
   'They use tubes and books and a ruler. The path gets longer and longer! It goes all the way down the hall.',
   'Now the marble has to go down the stairs. They cut a pool noodle in half. The marble can roll down the middle of it!',
   'But the kitchen door is shut! {name} sees the little door for the cat. They hold it open, so the marble can go in.',
-  'Banjo wants the marble again! So {name} gives him a ping-pong ball to play with. Now they’re ready. Go, marble, go!',
+  'Banjo wants the marble again! So {name} gives him a ping-pong ball to play with. Now it’s time for the last test. Go, marble, go!',
   'It goes down the tubes! It goes down the stairs! It goes through the cat’s little door!',
   'And then, DING! It hits the dinner bell in the kitchen! It rolled all the way!',
   'That bell means it’s time to eat. Dinner! Now they use the marble to ring the bell every night. And Banjo waits for it by his little door.',

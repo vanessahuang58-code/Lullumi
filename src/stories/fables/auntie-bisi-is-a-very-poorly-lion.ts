@@ -22,7 +22,7 @@ const step1: PageTexts = [
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
   '“Can we play one game before bed?” asks {name}. “One game,” says Auntie Bisi. She makes her hair big, like a lion’s mane!',
-  'Auntie Bisi goes under the table. It’s her lion cave! “Cough, cough! The Lion is POORLY!” Poorly means sick. “Please visit me!” Benji goes first.',
+  'Auntie Bisi goes under the table. It’s her lion cave! “Cough, cough! The Lion is POORLY!” Poorly means sick. “Please visit me!” {name}’s little brother Benji goes first.',
   'Little Benji takes his teddy bear to see the Lion. GOBBLE, GOBBLE! Benji comes out. But Teddy doesn’t come out!',
   'Next, Benji takes in his toy duck. “Mmm, yummy!” says the Lion. Benji comes out. But Duck doesn’t come out!',
   'Benji takes in more toys. Giraffe goes in. Dino goes in. Bunny and the train go in. None of them come out!',

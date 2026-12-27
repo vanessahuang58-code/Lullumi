@@ -17,7 +17,7 @@ const step1: PageTexts = [
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
   '{name} paints a picture of a cat. Oh no! Blue paint spills all over it. “It’s ruined!” says {name}.',
-  '“I know where to go,” says Lumi. “The Mistake Museum!” It’s a place that shows mistakes that turned into good things.',
+  '“I know where to go,” says Lumi. “The Mistake Museum!” It’s a place with exhibits. Those are things to look at. They’re all mistakes that turned into good things!',
   'A snail shows them around. “Look! Someone made this cake too flat by mistake. It was the very first pancake!”',
   'Here is a picture of Dream’s first hop. She hopped right into a muddy puddle!',
   'Here is a picture of Lumi when Lumi was little. Lumi’s tail is tied in a knot!',

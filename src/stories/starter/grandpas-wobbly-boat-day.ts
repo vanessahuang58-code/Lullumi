@@ -24,10 +24,10 @@ const step2: PageTexts = [
   'One oar is long, and one oar is short. So the boat just goes round and round!',
   'Glug, glug! What’s that? There’s a little hole in the boat. Water is coming in!',
   'Grandpa has a teacup in his pocket. {name} uses it to scoop the water out. Scoop, tip! Scoop, tip!',
-  'Then a duck flies down. She sits in the boat like it’s her nest. She wants to stay!',
+  'Then a duck flies down. She sits in the boat like it’s her nest. She wants to stay! They call her Mrs. Featherby.',
   'Now they’re stuck in the middle of the pond. “Maybe this boat isn’t perfectly fine,” says Grandpa. He’s a little sad.',
   '“What else is in your pockets?” asks {name}. They look. A cork! {name} pushes it into the hole. It fits! No more water comes in!',
-  'Grandpa has some oats in his pocket too. He gives them to the duck. “You never know what you will need!” he says.',
+  'Grandpa has some oats in his pocket too. He gives them to Mrs. Featherby. “You never know what you will need!” he says.',
   'The boat still can’t go anywhere. So they have a picnic, right there in the middle of the pond!',
   '“This is a perfectly fine boat,” says Grandpa. “This is a perfectly fine day,” says {name}. “Quack!” says the duck.',
 ];

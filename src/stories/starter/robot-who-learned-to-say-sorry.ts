@@ -19,7 +19,7 @@ const step1: PageTexts = [
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
   'Tinker is a robot who cleans up. He comes to {name}’s house. Beep boop! “I will help!”',
-  'But Tinker goes too fast. CRASH! He knocks over the tall tower that Nova the cat made.',
+  'But Tinker goes too fast. CRASH! He knocks over the tall block tower that Nova the cat made. Blocks go everywhere!',
   'Nova is sad. But Tinker doesn’t say sorry. “It’s not my fault,” he says. “The tower was in my way.”',
   'Then Tinker rolls over Lumi’s tail. “Ouch!” But he doesn’t say sorry. “The tail was on the floor,” he says.',
   'Then he spills Dream’s juice. Splash! “The juice was too wet,” he says. Now everyone is mad at him.',
