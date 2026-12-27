@@ -5,6 +5,7 @@ import { StyleSheet, Text as Words } from 'react-native';
 import { brand, playful } from '@/theme/palette';
 
 import { buttonGlow } from './buttonGlow';
+import { fluid } from './wide';
 
 /** A glowing link in the playful lettering: the front page's main button, or `soft` beside it. */
 export function SparkLink({
@@ -45,7 +46,7 @@ export function SparkButton({
   );
 }
 
-const words = { fontFamily: playful, fontSize: 19, fontWeight: 600 } as const;
+const words = { fontFamily: playful, fontSize: fluid(19, 1.35, 25), fontWeight: 600 } as const;
 
 const styles = StyleSheet.create({
   // One plain style: a list of them gets lost on its way through the link.

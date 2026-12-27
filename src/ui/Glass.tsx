@@ -19,15 +19,18 @@ const stars = [
 
 /**
  * A pane over the sky, with a thin silver line and a few twinkling stars round
- * it and a vine climbing each side. The sky goes from very dark to very light,
- * so the pane lets only a hint of it through: text stays easy to read at any
- * hour. Not blurred, which would redraw the pane each time the sky changes.
+ * it and, unless `vines` is off, a vine climbing each side. The sky goes from
+ * very dark to very light, so the pane lets only a hint of it through: text
+ * stays easy to read at any hour. Not blurred, which would redraw the pane each
+ * time the sky changes.
  */
 export function Glass({
   children,
+  vines = true,
   style,
 }: {
   readonly children: ReactNode;
+  readonly vines?: boolean;
   readonly style?: StyleProp<ViewStyle>;
 }) {
   const still = useReducedMotion();
@@ -35,8 +38,12 @@ export function Glass({
     <View style={[styles.pane, style]}>
       <View pointerEvents="none" style={[StyleSheet.absoluteFill, styles.line]} />
       <Surface elevation="flat" radius="none" pointerEvents="none" style={styles.tint} />
-      <VineColumn side="left" />
-      <VineColumn side="right" />
+      {vines ? (
+        <>
+          <VineColumn side="left" />
+          <VineColumn side="right" />
+        </>
+      ) : null}
       <Stars places={stars} still={still} />
       {children}
     </View>
