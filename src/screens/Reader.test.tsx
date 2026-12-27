@@ -383,16 +383,41 @@ describe('Reader', () => {
     expect(Speech.stop).toHaveBeenCalledTimes(1);
   });
 
-  it('stops reading a page aloud by day when the page turns', async () => {
+  it('reads on by day, page after page and the question, until it is tapped off', async () => {
+    renderReader('collected-clouds');
+    await openAs('Arya');
+    next();
+    expect(Speech.speak).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole('button', { name: 'Back a page' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Read this page to me' }));
+    const first = lastSaid();
+    // By day the next page never waits for the voice.
+    next();
+    expect(Speech.speak).toHaveBeenCalledTimes(2);
+    expect(lastSaid()).not.toBe(first);
+    next();
+    expect(lastSaid()).toMatch(/\?$/);
+    fireEvent.click(screen.getByRole('radio', { name: /An umbrella/ }));
+    fireEvent.click(screen.getByRole('button', { name: 'Stop reading' }));
+    jest.mocked(Speech.speak).mockClear();
+    next();
+    expect(Speech.speak).not.toHaveBeenCalled();
+  });
+
+  it('reads a page again by day, and leaves it when a tapped word cuts in', async () => {
+    jest.useFakeTimers();
     renderReader('collected-clouds');
     await openAs('Arya');
     fireEvent.click(screen.getByRole('button', { name: 'Read this page to me' }));
-    expect(Speech.speak).toHaveBeenCalledTimes(1);
-    jest.mocked(Speech.stop).mockClear();
-    next();
-    expect(Speech.stop).toHaveBeenCalledTimes(1);
-    next();
-    expect(Speech.stop).toHaveBeenCalledTimes(1);
+    const page = lastSaid();
+    hearPage();
+    fireEvent.click(screen.getByRole('button', { name: 'Read this page to me' }));
+    expect(Speech.speak).toHaveBeenCalledTimes(2);
+    expect(lastSaid()).toBe(page);
+    fireEvent.click(screen.getAllByRole('button', { name: /^Hear the word / })[0]!);
+    act(() => jest.advanceTimersByTime(10_000));
+    expect(Speech.speak).toHaveBeenCalledTimes(3);
+    expect(screen.getByRole('button', { name: 'Read this page to me' })).toBeTruthy();
   });
 
   // Turns many pages, each a run of tappable words, so it needs longer than the default on CI.
