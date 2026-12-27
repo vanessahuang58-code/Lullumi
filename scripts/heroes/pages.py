@@ -28,6 +28,8 @@ def page(bk, p, hair, color, skin, outfit, specs):
         A, B, X, Y = head or (1, 0, 0, 0)
         M = np.float32([[A, B, A * b[0] + B * b[1] + X], [-B, A, A * b[1] - B * b[0] + Y]])
         w = cv2.warpAffine(k, M, a.shape[1::-1], flags=cv2.INTER_LINEAR)
+        if head and P.get("mirrored"):
+            w = w[:, ::-1]
         a = a * (1 - w[..., 3:] / 255) + w[..., :3]
 
     lay(f"skin-{n}-{skin}", P["skin"])

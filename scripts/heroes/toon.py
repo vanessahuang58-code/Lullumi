@@ -130,6 +130,9 @@ def bald(B, p):
         # clothes are never background
         clear &= ~(ni.binary_dilation(P(B.BODY[p])) & ni.binary_opening(B.cloth(h, s, v)))
     ears = ears & (B.tan(h, s, v) | line) if not hasattr(B, "EARLINES") else ears
+    if hasattr(B, "SOLID"):
+        # no wisps of the field around a small ear
+        ears = ni.binary_opening(ears, iterations=2)
     keep = ears | P(B.HANDS.get(p, []))
     for q, _ in B.TOUCH.get(p, []):
         keep &= ~P(q)
@@ -246,7 +249,8 @@ def skinmask(B, p, b):
     m = B.tan(h, s, v) & where & ~(never & (B.tongue(h, s, v) if hasattr(B, "tongue") else True))
     m = ni.binary_opening(m)
     # limbs traced so well that all in them but the clothes is skin
-    m |= P(getattr(B, "SOLID", {}).get(p, [])) & ~(hasattr(B, "cloth") and B.cloth(h, s, v))
+    if hasattr(B, "SOLID"):
+        m |= P(B.SOLID.get(p, [])) & ~B.cloth(h, s, v)
     lab, _ = ni.label(m)
     z = np.bincount(lab.ravel())
     z[0] = 0
@@ -297,7 +301,8 @@ def pieces(B, p, b, m, keep):
         )
         kid = head & (cv2.absdiff(b, room).max(-1) > 30) | body
     else:
-        kid = (head | body) & (cv2.absdiff(b, room).max(-1) > 14)
+        other = cv2.absdiff(b, room).max(-1)
+        kid = head & (other > (40 if getattr(B, "FIRM", False) else 14)) | body & (other > 14)
     whole = ni.binary_erosion(ni.binary_fill_holes(ni.binary_closing(kid, iterations=2)))
     if hasattr(B, "sky"):
         sky = ni.binary_dilation(B.sky(p, *hsv(b)))
@@ -354,6 +359,14 @@ class Hair:
     def one(self, q):
         return self.warp([q])[0]
 
+    def aside(self, q):
+        """Curls beside the far eye, moved off it on a head that is turned more than the dinosaur book's."""
+        q = np.array(q, float)
+        q[:, 0] += (
+            getattr(self.B, "ASIDE", 0) * (q[:, 0] > 590) * np.clip((q[:, 1] - 440) / 90, 0, 1)
+        )
+        return q
+
     def draw(self, style):
         me = self
         plain = hair.path
@@ -394,8 +407,8 @@ class Hair:
 
             def curly(s, ring, fillpoly, r0, r1, top, bot, front=()):
                 k = me.k
-                ring = me.warp(ring)
-                p = plain(me.warp(fillpoly))
+                ring = me.warp(me.aside(ring))
+                p = plain(me.warp(me.aside(fillpoly)))
                 cs = []
                 d = np.r_[0, np.cumsum(np.linalg.norm(np.diff(ring, axis=0), axis=1))]
                 x = 0
@@ -403,7 +416,7 @@ class Hair:
                     r = s.r.uniform(r0, r1) * k
                     cs.append((*[np.interp(x, d, ring[:, i]) for i in (0, 1)], r))
                     x += r * 1.35
-                front = [(*me.one(q[:2]), q[2] * k) for q in front]
+                front = [(*me.one(me.aside([q[:2]])[0]), q[2] * k) for q in front]
                 for x, y, r in [*cs, *front]:
                     c = skia.Path()
                     c.addCircle(float(x), float(y), float(r))
