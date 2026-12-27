@@ -1,6 +1,6 @@
 # The website's demo video
 
-These scripts make the 75-second video that shows families what they can do in Lullumi. It is
+These scripts make the short video that shows families what they can do in Lullumi. It is
 filmed in the real app, so make it again when the app's look changes.
 
 ```sh
