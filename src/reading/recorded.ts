@@ -81,10 +81,11 @@ const sentenceBreak = '\u0000';
  * Splits words into sentences the way the recordings were made: after
  * . ! ? or …, with an optional closing quote. A small letter after it means
  * the sentence goes on (“Boo!” cries Owl), and so does a title like Mr.
+ * A poem's line breaks count as spaces.
  */
 export function sentences(text: string): string[] {
   return text
-    .replace(/\b(?:Mrs?|Dr)\.\s+|([.!?…][”’"]?)\s+(?![a-z\s])/g, (found, end?: string) =>
+    .replace(/\b(?:Mrs?|Ms|Dr)\.\s+|([.!?…][”’"]?)\s+(?![a-z\s])/g, (found, end?: string) =>
       end === undefined ? found : `${end}${sentenceBreak}`,
     )
     .split(sentenceBreak)
