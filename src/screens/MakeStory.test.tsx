@@ -2,6 +2,7 @@ import { DataProvider } from '@data-client/react';
 import { beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 
+import { voicePromise } from '@/family/promise';
 import type { Hearing, ListenHandlers } from '@/reading/listen';
 import { forget, loadSaved, save } from '@/storage/device';
 import { dayOf } from '@/storyMaker/dailyLimit';
@@ -249,6 +250,19 @@ describe('MakeStory out loud', () => {
     expect(notes()).toEqual([expect.objectContaining({ kind: 'worry', said: 'my dad hits me' })]);
   });
 
+  it('promises beside the button that the voice is never kept', async () => {
+    await talk();
+    expect(screen.getByTestId('voice-promise').textContent).toBe(voicePromise.beside);
+    await tapMic();
+    expect(screen.getByTestId('voice-promise').textContent).toBe(voicePromise.beside);
+  });
+
+  it('says whose microphone it is, and promises nothing for it, where the keyboard listens', async () => {
+    mockMightHear = false;
+    await talk();
+    expect(screen.getByTestId('voice-promise').textContent).toBe(voicePromise.keyboard);
+  });
+
   it('opens the keyboard, with its own microphone, where the device can’t listen', async () => {
     mockMightHear = false;
     const box = await talk();
@@ -273,6 +287,7 @@ describe('MakeStory out loud', () => {
     await tapMic();
     await act(async () => mockEar!.onEnd(true));
     expect(screen.getByTestId('keyboard-mic')).toBeTruthy();
+    expect(screen.getByTestId('voice-promise').textContent).toBe(voicePromise.keyboard);
   });
 
   it('listens once its listener is downloaded', async () => {

@@ -37,7 +37,7 @@ const groups: readonly Group[] = ['all', ...places];
  */
 export function Crew() {
   return (
-    <SkyPage>
+    <SkyPage wide>
       <Screen.Screen options={{ title: 'Meet our companions' }} />
       <Stack gap="4">
         <Glass style={styles.bar}>

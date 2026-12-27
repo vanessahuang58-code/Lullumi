@@ -5,6 +5,7 @@ assets/brand/sky/, the same mist and stars in three sets of colors:
   night.webp, sunrise.webp
   day.webp, day-tall.webp   with the castles and beanstalk that cloud-kingdom.mjs draws;
                             the tall one is for phones
+  day-soft.webp             the day, smaller and a bit blurry, for behind words
 src/ui/Sky.tsx fades from one to the next. Everything is soft light with no drawn lines,
 so the pictures on top stand out. Never edit these by hand.
 """
@@ -14,7 +15,7 @@ import tempfile
 from pathlib import Path
 
 import numpy as np
-from PIL import Image, ImageOps
+from PIL import Image, ImageFilter, ImageOps
 
 SKY = Path(__file__).resolve().parent.parent / "assets/brand/sky"
 WIDTH, HEIGHT = 2400, 1350
@@ -131,4 +132,7 @@ with tempfile.TemporaryDirectory() as folder:
     for name in ("day", "day-tall"):
         kingdom = Image.open(Path(folder) / f"{name}.png")
         air = ImageOps.fit(day, kingdom.size, Image.LANCZOS).convert("RGBA")
-        save(name, Image.alpha_composite(air, kingdom).convert("RGB"))
+        whole = Image.alpha_composite(air, kingdom).convert("RGB")
+        save(name, whole)
+        if name == "day":
+            save("day-soft", whole.filter(ImageFilter.GaussianBlur(5)).resize((960, 540), Image.LANCZOS))

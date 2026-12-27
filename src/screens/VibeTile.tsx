@@ -10,6 +10,7 @@ import { moods, type Mood } from '@/stories/catalog';
 import { brand, playful } from '@/theme/palette';
 import { BouncyHeading } from '@/ui/BouncyHeading';
 import { Stars } from '@/ui/Twinkle';
+import { fluid, useWide } from '@/ui/wide';
 
 /** The little stars round the sleepy moon, as percentages of its box. */
 const stars = [
@@ -30,6 +31,7 @@ export function VibeTile({
   readonly onPick: () => void;
 }) {
   const still = useReducedMotion();
+  const wide = useWide();
   const look = looks[kind];
   return (
     <Animated.View style={[styles.tile, selected && !still && motion.bounce]}>
@@ -43,7 +45,7 @@ export function VibeTile({
         style={[styles.card, look.card, selected && styles.picked]}
       >
         {/* One picture in layers: the cloud passes over the sun. */}
-        <View style={styles.art} accessible={false} aria-hidden role="img">
+        <View style={[styles.art, wide && styles.bigArt]} accessible={false} aria-hidden role="img">
           <Animated.View style={[styles.face, !still && motion.rock]}>
             <Image source={look.face} alt="" style={StyleSheet.absoluteFill} />
           </Animated.View>
@@ -77,17 +79,18 @@ const styles = StyleSheet.create({
   // Round the outside, so picking never moves the words.
   picked: { boxShadow: `0 0 0 3px ${brand.violet}, 0 0 20px ${brand.lightLineGlow}` },
   art: { width: 108, height: 88, alignItems: 'center' },
+  bigArt: { transform: [{ scale: 1.5 }], marginVertical: 26 },
   face: { width: 88, height: 88 },
   cloud: { position: 'absolute', left: 58, top: 54, width: 58, height: 34 },
   name: { justifyContent: 'center', marginTop: 8, marginBottom: 6 },
   // Round and bouncy, for the two words children look for first.
   letter: {
     fontFamily: playful,
-    fontSize: 23,
-    lineHeight: 28,
+    fontSize: fluid(23, 1.9, 34),
+    lineHeight: fluid(28, 2.3, 42),
     fontWeight: 600,
   },
-  feel: { textAlign: 'center' },
+  feel: { textAlign: 'center', fontSize: fluid(14, 1.05, 19), lineHeight: fluid(20, 1.5, 27) },
 });
 
 const looks = {
