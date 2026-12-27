@@ -21,6 +21,7 @@ import { tellAGrownUp, TuckedAway } from '@/safety/KindNotes';
 import { brand, lavender, schemeSurfaces } from '@/theme/palette';
 import { LibraryButton } from '@/ui/LibraryButton';
 import { NoticeCard } from '@/ui/Notice';
+import { SparkButton } from '@/ui/SparkLink';
 import { ReadToMe } from '@/ui/ReadToMe';
 
 import { storyKindInfo, storyKinds } from './types';
@@ -140,20 +141,18 @@ export function KindPicker({
 export function MakeRow({ starter }: { readonly starter?: StoryStarter }) {
   const making = starter?.making ?? false;
   const byDay = useByDay();
+  const words = making ? '🪄 Mixing…' : '🪄 Make my story';
+  const press = { disabled: !starter || making, onPress: starter?.make };
   return (
     <>
       <Inline gap="3" align="center" wrap="wrap">
-        <Button
-          tone="accent"
-          size="lg"
-          disabled={!starter || making}
-          onPress={starter?.make}
-          style={byDay && styles.make}
-        >
-          <Words style={byDay && styles.makeWords}>
-            {making ? '🪄 Mixing…' : '🪄 Make my story'}
-          </Words>
-        </Button>
+        {byDay ? (
+          <Button tone="accent" size="lg" {...press} style={styles.make}>
+            <Words style={styles.makeWords}>{words}</Words>
+          </Button>
+        ) : (
+          <SparkButton {...press}>{words}</SparkButton>
+        )}
         {making ? <Spinner size="sm" /> : starter ? <StoriesLeft starter={starter} /> : null}
       </Inline>
       {starter?.failed ? (
