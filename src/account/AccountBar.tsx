@@ -2,6 +2,7 @@ import { useSuspense } from '@data-client/react';
 import { Button, Inline } from '@reactive/silk-native';
 import { Link } from 'expo-router';
 import { Suspense } from 'react';
+import { StyleSheet } from 'react-native';
 
 import { LightsUp } from '@/ui/LightsUp';
 import { SparkLink } from '@/ui/SparkLink';
@@ -17,7 +18,7 @@ export function AccountBar() {
   const hydrated = useHydrated();
   if (!accountsReady) return null;
   return (
-    <Inline gap="4" justify="end" align="center" wrap="wrap">
+    <Inline gap="4" justify="end" align="center" wrap="wrap" style={styles.bar}>
       {/* Who is signed in is only read once the page runs. */}
       {hydrated ? (
         <Suspense fallback={<SignUpLinks />}>
@@ -66,3 +67,6 @@ function SignUpLinks() {
     </>
   );
 }
+
+// Clear of the corner's own buttons.
+const styles = StyleSheet.create({ bar: { marginTop: 14 } });
