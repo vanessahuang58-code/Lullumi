@@ -95,5 +95,5 @@ const styles = StyleSheet.create({
   belowCorner: { paddingTop: 60 },
   column: { width: '100%', maxWidth: 760 },
   roomy: { maxWidth: fluid(760, 50, 940) },
-  wide: { maxWidth: fluid(760, 66, 1240) },
+  wide: { maxWidth: fluid(760, 88, 1560) },
 });
