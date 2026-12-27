@@ -8,7 +8,9 @@ import daySoft from '@/assets/stickers/day-soft.webp';
 import dayTallSoft from '@/assets/stickers/day-tall-soft.webp';
 import { accessoryChoice, closeUp, kidOption } from '@/avatar/closeUp';
 import { getAvatarLook, type LookValues } from '@/avatar/look';
-import { accessories } from '@/avatar/options';
+import { accessories, skinTones } from '@/avatar/options';
+import { alonePrizeArt } from '@/avatar/prizeArt';
+import { AccessoryAlone } from '@/avatar/swatches';
 import { pretendStars } from '@/goals/goals';
 import { prizeKey, wearPrize } from '@/prizes/prizes';
 import { itemsFor, type ShopItem } from '@/shop/shop';
@@ -186,7 +188,7 @@ function ItemCard({
         onPress={onTry}
         style={({ pressed }) => [styles.card, owned && styles.cardOwned, pressed && styles.pressed]}
       >
-        <View style={styles.picture}>{pictureOf(item, look).render(pictureSize)}</View>
+        <View style={styles.picture}>{pictureOf(item, look)}</View>
         <Text style={styles.itemName}>{name}</Text>
         {owned ? (
           <Text style={styles.price}>Yours ✓</Text>
@@ -206,14 +208,27 @@ const pictureSize = { w: 132, h: 118 };
 /** The thing on its own, or on the child's own character when that shows it best. */
 function pictureOf(item: ShopItem, look: LookValues) {
   const { kind, name } = item;
-  if (kind === 'accessory')
-    return accessoryChoice(
-      look,
-      accessories.findIndex((a) => a.name === name),
+  if (kind === 'accessory') {
+    const a = accessories.findIndex((one) => one.name === name);
+    const accessory = accessories[a]!;
+    // Its own large picture is crisper than the piece the character wears.
+    return alonePrizeArt[accessory.frame] ? (
+      <AccessoryAlone
+        accessory={accessory}
+        kid={look.kid}
+        skin={skinTones[look.skin]![1]}
+        size={pictureSize}
+      />
+    ) : (
+      accessoryChoice(look, a).render(pictureSize)
     );
-  return kind === 'hair'
-    ? kidOption(name, wearPrize(look, item), 'head', closeUp.hair[look.kid])
-    : kidOption(name, wearPrize(look, item), 'clothes', closeUp.set[look.kid]);
+  }
+  const worn = wearPrize(look, item);
+  const choice =
+    kind === 'hair'
+      ? kidOption(name, worn, 'head', closeUp.hair[look.kid])
+      : kidOption(name, worn, 'clothes', closeUp.set[look.kid]);
+  return choice.render(pictureSize);
 }
 
 const styles = StyleSheet.create({
