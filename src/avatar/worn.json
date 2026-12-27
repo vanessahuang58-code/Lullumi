@@ -1,26 +1,12 @@
 {
   "worn": {
     "frame": [-2.25, -1, 4.2, 2.95],
-    "names": [
-      "shades",
-      "glasses",
-      "heartShades",
-      "scarf",
-      "starEarring",
-      "hoop",
-      "stud",
-      "blackShades",
-      "aviators",
-      "wrapShades"
-    ],
+    "names": ["shades", "glasses", "heartShades", "scarf", "blackShades", "aviators", "wrapShades"],
     "inked": [
       [-1.27, -0.49, 2.19, 0.97],
       [-1.27, -0.49, 2.19, 0.97],
       [-1.27, -0.51, 2.24, 1.05],
       [-0.99, 0.66, 1.07, 1.24],
-      [-0.1, -0.02, 0.22, 0.4],
-      [-0.19, -0.04, 0.38, 0.38],
-      [0.01, -0.01, 0.11, 0.11],
       [-1.27, -0.52, 2.26, 1],
       [-1.27, -0.45, 2.22, 0.97],
       [-1.27, -0.56, 2.28, 1.04]
