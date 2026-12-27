@@ -36,6 +36,8 @@ import girlTopZipHoodie from '@/assets/avatar/kids/girl/top-zip-hoodie.webp';
 import girlTopZipHoodiePattern from '@/assets/avatar/kids/girl/top-zip-hoodie-pattern.webp';
 import girlTopDenimJacket from '@/assets/avatar/kids/girl/top-denim-jacket.webp';
 import girlTopDenimJacketPattern from '@/assets/avatar/kids/girl/top-denim-jacket-pattern.webp';
+import girlTopLeatherJacket from '@/assets/avatar/kids/girl/top-leather-jacket.webp';
+import girlTopLeatherJacketPattern from '@/assets/avatar/kids/girl/top-leather-jacket-pattern.webp';
 import girlTopStarDress from '@/assets/avatar/kids/girl/top-star-dress.webp';
 import girlTopStarDressPattern from '@/assets/avatar/kids/girl/top-star-dress-pattern.webp';
 import girlTopRuffleDress from '@/assets/avatar/kids/girl/top-ruffle-dress.webp';
@@ -62,6 +64,8 @@ import girlBottomCargoPants from '@/assets/avatar/kids/girl/bottom-cargo-pants.w
 import girlBottomCargoPantsPattern from '@/assets/avatar/kids/girl/bottom-cargo-pants-pattern.webp';
 import girlBottomLeggings from '@/assets/avatar/kids/girl/bottom-leggings.webp';
 import girlBottomLeggingsPattern from '@/assets/avatar/kids/girl/bottom-leggings-pattern.webp';
+import girlBottomSkinnyJeans from '@/assets/avatar/kids/girl/bottom-skinny-jeans.webp';
+import girlBottomSkinnyJeansPattern from '@/assets/avatar/kids/girl/bottom-skinny-jeans-pattern.webp';
 import girlBottomRuffleSkirt from '@/assets/avatar/kids/girl/bottom-ruffle-skirt.webp';
 import girlBottomRuffleSkirtPattern from '@/assets/avatar/kids/girl/bottom-ruffle-skirt-pattern.webp';
 import girlBottomTwirlSkirt from '@/assets/avatar/kids/girl/bottom-twirl-skirt.webp';
@@ -117,6 +121,12 @@ import boyTopQuarterZipSweater from '@/assets/avatar/kids/boy/top-quarter-zip-sw
 import boyTopQuarterZipSweaterPattern from '@/assets/avatar/kids/boy/top-quarter-zip-sweater-pattern.webp';
 import boyTopSuitJacket from '@/assets/avatar/kids/boy/top-suit-jacket.webp';
 import boyTopSuitJacketPattern from '@/assets/avatar/kids/boy/top-suit-jacket-pattern.webp';
+import boyTopLeatherJacket from '@/assets/avatar/kids/boy/top-leather-jacket.webp';
+import boyTopLeatherJacketPattern from '@/assets/avatar/kids/boy/top-leather-jacket-pattern.webp';
+import boyTopTropicalShirt from '@/assets/avatar/kids/boy/top-tropical-shirt.webp';
+import boyTopTropicalShirtPattern from '@/assets/avatar/kids/boy/top-tropical-shirt-pattern.webp';
+import boyTopStripedPolo from '@/assets/avatar/kids/boy/top-striped-polo.webp';
+import boyTopStripedPoloPattern from '@/assets/avatar/kids/boy/top-striped-polo-pattern.webp';
 import boyTopWolfPoloLook from '@/assets/avatar/kids/boy/top-wolf-polo-look.webp';
 import boyTopWolfPoloLookPattern from '@/assets/avatar/kids/boy/top-wolf-polo-look-pattern.webp';
 import boyTopKarateUniform from '@/assets/avatar/kids/boy/top-karate-uniform.webp';
@@ -139,6 +149,12 @@ import boyBottomCuffedJeans from '@/assets/avatar/kids/boy/bottom-cuffed-jeans.w
 import boyBottomCuffedJeansPattern from '@/assets/avatar/kids/boy/bottom-cuffed-jeans-pattern.webp';
 import boyBottomStraightJeans from '@/assets/avatar/kids/boy/bottom-straight-jeans.webp';
 import boyBottomStraightJeansPattern from '@/assets/avatar/kids/boy/bottom-straight-jeans-pattern.webp';
+import boyBottomSkinnyJeans from '@/assets/avatar/kids/boy/bottom-skinny-jeans.webp';
+import boyBottomSkinnyJeansPattern from '@/assets/avatar/kids/boy/bottom-skinny-jeans-pattern.webp';
+import boyBottomPleatedShorts from '@/assets/avatar/kids/boy/bottom-pleated-shorts.webp';
+import boyBottomPleatedShortsPattern from '@/assets/avatar/kids/boy/bottom-pleated-shorts-pattern.webp';
+import boyBottomLinenPants from '@/assets/avatar/kids/boy/bottom-linen-pants.webp';
+import boyBottomLinenPantsPattern from '@/assets/avatar/kids/boy/bottom-linen-pants-pattern.webp';
 import boyBottomJoggers from '@/assets/avatar/kids/boy/bottom-joggers.webp';
 import boyBottomJoggersPattern from '@/assets/avatar/kids/boy/bottom-joggers-pattern.webp';
 import boyBottomShorts from '@/assets/avatar/kids/boy/bottom-shorts.webp';
@@ -506,6 +522,7 @@ export const kidSheets: Readonly<Record<Kid, KidSheets>> = {
       { sheet: girlTopBomberJacket, pattern: girlTopBomberJacketPattern },
       { sheet: girlTopZipHoodie, pattern: girlTopZipHoodiePattern },
       { sheet: girlTopDenimJacket, pattern: girlTopDenimJacketPattern },
+      { sheet: girlTopLeatherJacket, pattern: girlTopLeatherJacketPattern },
       { sheet: girlTopStarDress, pattern: girlTopStarDressPattern },
       { sheet: girlTopRuffleDress, pattern: girlTopRuffleDressPattern },
       { sheet: girlTopCollarDress, pattern: girlTopCollarDressPattern },
@@ -521,6 +538,7 @@ export const kidSheets: Readonly<Record<Kid, KidSheets>> = {
       { sheet: girlBottomCuffedJeans, pattern: girlBottomCuffedJeansPattern },
       { sheet: girlBottomCargoPants, pattern: girlBottomCargoPantsPattern },
       { sheet: girlBottomLeggings, pattern: girlBottomLeggingsPattern },
+      { sheet: girlBottomSkinnyJeans, pattern: girlBottomSkinnyJeansPattern },
       { sheet: girlBottomRuffleSkirt, pattern: girlBottomRuffleSkirtPattern },
       { sheet: girlBottomTwirlSkirt, pattern: girlBottomTwirlSkirtPattern },
       { sheet: girlBottomButtonSkirt, pattern: girlBottomButtonSkirtPattern },
@@ -718,6 +736,9 @@ export const kidSheets: Readonly<Record<Kid, KidSheets>> = {
       { sheet: boyTopSportyTee, pattern: boyTopSportyTeePattern },
       { sheet: boyTopQuarterZipSweater, pattern: boyTopQuarterZipSweaterPattern },
       { sheet: boyTopSuitJacket, pattern: boyTopSuitJacketPattern },
+      { sheet: boyTopLeatherJacket, pattern: boyTopLeatherJacketPattern },
+      { sheet: boyTopTropicalShirt, pattern: boyTopTropicalShirtPattern },
+      { sheet: boyTopStripedPolo, pattern: boyTopStripedPoloPattern },
       { sheet: boyTopWolfPoloLook, pattern: boyTopWolfPoloLookPattern },
       { sheet: boyTopKarateUniform, pattern: boyTopKarateUniformPattern },
       { sheet: boyTopPirateOutfit, pattern: boyTopPirateOutfitPattern },
@@ -731,6 +752,9 @@ export const kidSheets: Readonly<Record<Kid, KidSheets>> = {
       { sheet: boyBottomSuitPants, pattern: boyBottomSuitPantsPattern },
       { sheet: boyBottomCuffedJeans, pattern: boyBottomCuffedJeansPattern },
       { sheet: boyBottomStraightJeans, pattern: boyBottomStraightJeansPattern },
+      { sheet: boyBottomSkinnyJeans, pattern: boyBottomSkinnyJeansPattern },
+      { sheet: boyBottomPleatedShorts, pattern: boyBottomPleatedShortsPattern },
+      { sheet: boyBottomLinenPants, pattern: boyBottomLinenPantsPattern },
       { sheet: boyBottomJoggers, pattern: boyBottomJoggersPattern },
       { sheet: boyBottomShorts, pattern: boyBottomShortsPattern },
       { sheet: boyBottomSportShorts, pattern: boyBottomSportShortsPattern },

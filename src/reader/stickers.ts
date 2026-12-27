@@ -41,6 +41,10 @@ import hairTwists from '@/assets/starring/stickers/hair-twists.webp';
 import hairTwoBraids from '@/assets/starring/stickers/hair-two-braids.webp';
 import hairUpSpikes from '@/assets/starring/stickers/hair-up-spikes.webp';
 import wornAntlers from '@/assets/starring/stickers/worn-antlers.webp';
+import wornAviators from '@/assets/starring/stickers/worn-aviators.webp';
+import wornBlackShades from '@/assets/starring/stickers/worn-black-shades.webp';
+import wornStud from '@/assets/starring/stickers/worn-stud.webp';
+import wornWrapShades from '@/assets/starring/stickers/worn-wrap-shades.webp';
 import wornBeanie from '@/assets/starring/stickers/worn-beanie.webp';
 import wornBear from '@/assets/starring/stickers/worn-bear.webp';
 import wornBlossoms from '@/assets/starring/stickers/worn-blossoms.webp';
@@ -183,8 +187,12 @@ const worn: Partial<Readonly<Record<AccessoryName, number>>> = {
   Glasses: wornGlasses,
   'Heart sunglasses': wornHeartShades,
   'Round sunglasses': wornShades,
+  'Black sunglasses': wornBlackShades,
+  'Gold aviators': wornAviators,
+  'Wrap sunglasses': wornWrapShades,
   'Star earrings': wornStarEarrings,
   'Hoop earrings': wornHoops,
+  'Stud earring': wornStud,
 };
 
 /** The saved character's hair and worn things, as sticker drawings. */

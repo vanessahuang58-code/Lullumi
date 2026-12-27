@@ -1206,6 +1206,11 @@ export function stickers() {
     'Z';
   const dot = (x, y, r) =>
     `M${x - r},${y}A${r},${r} 0 1 0 ${x + r},${y}A${r},${r} 0 1 0 ${x - r},${y}Z`;
+  // Squared lenses, and teardrops that lean `out` from the nose.
+  const square = (x, y, w, h) =>
+    `M${x - w},${y - h * 0.8}Q${x},${y - h} ${x + w},${y - h * 0.8}Q${x + w},${y + h} ${x},${y + h}Q${x - w},${y + h} ${x - w},${y - h * 0.8}Z`;
+  const drop = (x, y, out) =>
+    `M${x - 40 * out},${y - 36}Q${x + 6 * out},${y - 46} ${x + 48 * out},${y - 34}Q${x + 54 * out},${y + 46} ${x + 10 * out},${y + 48}Q${x - 40 * out},${y + 42} ${x - 40 * out},${y - 36}Z`;
   const heart = (x, y, r) =>
     `M${x},${y + r}C${x - r * 1.7},${y - r * 0.1} ${x - r * 0.9},${y - r * 1.3} ${x},${y - r * 0.45}C${x + r * 0.9},${y - r * 1.3} ${x + r * 1.7},${y - r * 0.1} ${x},${y + r}Z`;
   const flower = (x, y, r, f) => [
@@ -1571,6 +1576,33 @@ export function stickers() {
       rim: '#3d3560',
       discs: [dot(408, 437, 46), dot(545, 435, 46)],
     },
+    blackShades: {
+      glass: 'rgba(52,44,52,.95)',
+      rim: '#c9cad4',
+      arm: '#2b2632',
+      discs: [square(408, 440, 48, 44), square(545, 438, 46, 44)],
+      brows: [
+        'M352,410Q406,384 464,404L460,424Q406,406 358,430Z',
+        'M494,404Q546,382 600,406L595,428Q546,406 498,424Z',
+      ],
+      browColor: '#2b2632',
+    },
+    aviators: {
+      glass: 'rgba(42,64,112,.94)',
+      rim: '#d99a35',
+      discs: [drop(408, 440, -1), drop(545, 438, 1)],
+      bars: ['M446,400Q477,390 508,400'],
+    },
+    wrapShades: {
+      glass: 'rgba(56,120,184,.94)',
+      rim: '#2b2632',
+      discs: [
+        'M354,408Q410,388 476,404Q544,386 600,406Q606,452 584,476Q548,492 508,476Q496,446 476,444Q458,446 446,476Q408,494 366,476Q348,448 354,408Z',
+      ],
+      brows: ['M348,404Q410,376 476,396Q544,374 606,402L602,422Q544,398 476,416Q410,398 354,426Z'],
+      browColor: '#2b2632',
+    },
+    stud: { shapes: [[dot(296, 494, 11), '#dff1ff']] },
     starEarrings: {
       shapes: [
         [star(296, 498, 24), '#fbd66f'],
@@ -1637,9 +1669,14 @@ export function stickers() {
         c.fill(p);
         c.stroke(p);
       }
-      each(['M452,428Q476,414 501,427', 'M363,430L312,424', 'M590,429L606,427'], (p) =>
-        c.stroke(p),
-      );
+      // One wide lens needs no bridge.
+      const bridge = t.discs.length > 1 ? ['M452,428Q476,414 501,427'] : [];
+      c.strokeStyle = t.arm ?? t.rim;
+      each(['M363,430L312,424', 'M590,429L606,427'], (p) => c.stroke(p));
+      c.strokeStyle = t.rim;
+      each([...bridge, ...(t.bars ?? [])], (p) => c.stroke(p));
+      c.fillStyle = t.browColor;
+      each(t.brows ?? [], (p) => c.fill(p));
       c.strokeStyle = '#fff';
       c.globalAlpha = 0.7;
       c.lineWidth = 6;
