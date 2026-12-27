@@ -55,3 +55,43 @@ export function forget(name: string): void {
     // Storage can be switched off (private browsing); the copy in memory is gone above.
   }
 }
+
+/**
+ * Saves that last only until the browser tab closes, such as a login a parent
+ * asked us not to remember on a shared computer. Without a browser they last
+ * until the app closes.
+ */
+export const forNow = {
+  load(name: string): string | null {
+    const key = storageKey(name);
+    try {
+      const kept = globalThis.sessionStorage?.getItem(key);
+      if (kept != null) return kept;
+    } catch {
+      // Storage can be switched off (private browsing).
+    }
+    return forNowMemory.get(key) ?? null;
+  },
+  save(name: string, value: string): void {
+    const key = storageKey(name);
+    forNowMemory.set(key, value);
+    try {
+      if (!globalThis.sessionStorage) return;
+      globalThis.sessionStorage.setItem(key, value);
+      forNowMemory.delete(key);
+    } catch {
+      // Kept in memory above.
+    }
+  },
+  forget(name: string): void {
+    const key = storageKey(name);
+    forNowMemory.delete(key);
+    try {
+      globalThis.sessionStorage?.removeItem(key);
+    } catch {
+      // Gone from memory above.
+    }
+  },
+};
+
+const forNowMemory = new Map<string, string>();
