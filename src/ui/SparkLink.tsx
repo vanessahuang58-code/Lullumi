@@ -7,10 +7,14 @@ import { brand, playful } from '@/theme/palette';
 import { buttonGlow } from './buttonGlow';
 import { fluid } from './wide';
 
-/** The page's main button, unless it is `soft`, to go beside that one, or `silver`, to sign up. */
+/**
+ * The page's main button, unless it is `soft`, to go beside that one, or `silver`, to sign up.
+ * `snug` is small on a phone, for a row with other buttons.
+ */
 interface Look {
   readonly soft?: boolean;
   readonly silver?: boolean;
+  readonly snug?: boolean;
 }
 
 /** A glowing link in the playful lettering. */
@@ -35,6 +39,7 @@ export function SparkLink({
 export function SparkButton({
   soft = false,
   silver = false,
+  snug = false,
   children,
   ...rest
 }: Omit<ButtonProps, 'children' | 'style' | 'tone' | 'variant' | 'size'> &
@@ -47,9 +52,18 @@ export function SparkButton({
       tone="accent"
       variant={soft ? 'soft' : 'solid'}
       size="lg"
-      style={silver ? styles.silver : soft ? buttonGlow.bright : styles.spark}
+      // One plain style: a list of them gets lost on its way through the link.
+      style={{
+        ...(silver ? styles.silver : soft ? styles.soft : styles.spark),
+        ...(snug && styles.snug),
+      }}
     >
-      <Words style={silver ? styles.darkWords : soft ? styles.words : styles.lightWords}>
+      <Words
+        style={[
+          silver ? styles.darkWords : soft ? styles.words : styles.lightWords,
+          snug && styles.snugWords,
+        ]}
+      >
         {children}
       </Words>
     </Button>
@@ -59,9 +73,11 @@ export function SparkButton({
 const words = { fontFamily: playful, fontSize: fluid(19, 1.35, 25), fontWeight: 600 } as const;
 
 const styles = StyleSheet.create({
-  // One plain style: a list of them gets lost on its way through the link.
+  soft: { ...StyleSheet.flatten(buttonGlow.bright) },
   spark: { ...StyleSheet.flatten(buttonGlow.bright), backgroundImage: brand.spark },
   silver: { ...StyleSheet.flatten(buttonGlow.bright), backgroundImage: brand.silver },
+  snug: { minHeight: 44, height: fluid(44, 3.6, 56), paddingHorizontal: fluid(10, 1.8, 28) },
+  snugWords: { fontSize: fluid(15, 1.35, 24) },
   words,
   darkWords: { ...words, color: brand.night },
   // Light in dark mode too, where a button's own words are dark.
