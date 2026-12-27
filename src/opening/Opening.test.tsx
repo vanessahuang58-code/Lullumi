@@ -6,14 +6,13 @@ import { Opening } from './Opening';
 let mockPath = '/';
 let mockStill = false;
 jest.mock('expo-router', () => ({ usePathname: () => mockPath }));
-// Jest has no list of the pictures' addresses.
-jest.mock('./FirstPicture', () => ({ FirstPicture: () => null }));
 jest.mock('@reactive/silk-native', () => ({ useReducedMotion: () => mockStill }));
 
 const wait = (ms: number) => act(async () => void jest.advanceTimersByTime(ms));
 
 describe('Opening', () => {
   beforeEach(() => {
+    localStorage.clear();
     jest.useFakeTimers();
     mockPath = '/';
     mockStill = false;
@@ -37,6 +36,18 @@ describe('Opening', () => {
     fireEvent.click(screen.getByLabelText('Skip the opening'));
     await wait(500);
     expect(screen.queryByTestId('opening')).toBeNull();
+  });
+
+  it('plays again only the next day', async () => {
+    const { unmount } = render(<Opening />);
+    fireEvent.click(screen.getByLabelText('Skip the opening'));
+    unmount();
+    const again = render(<Opening />);
+    expect(screen.queryByTestId('opening')).toBeNull();
+    again.unmount();
+    await wait(24 * 60 * 60 * 1000);
+    render(<Opening />);
+    expect(screen.queryByTestId('opening')).not.toBeNull();
   });
 
   it('leaves right away for people who ask for less motion', async () => {

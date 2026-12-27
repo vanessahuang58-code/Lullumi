@@ -1,6 +1,7 @@
 import { ScrollViewStyleReset, useServerDocumentContext } from 'expo-router/html';
 import type { PropsWithChildren } from 'react';
 
+import { hidePlayedToday } from '@/opening/today';
 import { cursorCss } from '@/theme/cursor';
 import { webTheme } from '@/theme/web';
 
@@ -54,6 +55,8 @@ export default function Root({ children }: PropsWithChildren) {
         <style
           dangerouslySetInnerHTML={{ __html: webTheme.css + fontCss + pageCss + cursorCss(base) }}
         />
+        <style dangerouslySetInnerHTML={{ __html: hidePlayedToday.css }} />
+        <script dangerouslySetInnerHTML={{ __html: hidePlayedToday.script }} />
         {headNodes}
       </head>
       <body {...bodyAttributes}>

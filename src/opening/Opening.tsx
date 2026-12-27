@@ -39,6 +39,7 @@ import {
   type movesOf,
 } from './moves';
 import { kidSize, landings, starSize, times, word, type Pose } from './story';
+import { playedToday, rememberPlayed } from './today';
 import { pieces } from './writing';
 
 const poses: Record<Pose, number> = { smiling, laughing, striding, leaping, flying };
@@ -64,7 +65,8 @@ const after: Record<Exclude<Phase, 'gone'>, readonly [ms: number, next: Phase]> 
  * What plays when Lullumi opens on its front page: a kid astronaut and a star run along
  * "Lullumi" in clouds and jet off the "i"; in the galaxy the star writes the name in gold, and
  * the two meet again as its dot. The first moment is in the page itself, so it shows while the
- * app loads. A tap ends it, and it doesn't play for people who ask for less motion.
+ * app loads. It plays once a day. A tap ends it, and it doesn't play for people who ask for less
+ * motion.
  */
 export function Opening() {
   const path = usePathname();
@@ -74,12 +76,14 @@ export function Opening() {
   const still = useReducedMotion();
   const [loaded, setLoaded] = useState(0);
   const shows = phase === 'waiting' || phase === 'playing';
+  if (phase === 'waiting' && hydrated && playedToday()) setPhase('gone');
   // Someone who goes to another page meanwhile, with the Back button say, wants that page.
-  if (shows && (path !== '/' || (hydrated && still))) setPhase('leaving');
+  else if (shows && (path !== '/' || (hydrated && still))) setPhase('leaving');
   else if (phase === 'waiting' && hydrated && loaded >= awaited) setPhase('playing');
 
   useEffect(() => {
     if (phase === 'gone') return;
+    if (phase !== 'waiting') rememberPlayed();
     const [ms, next] = after[phase];
     const timer = setTimeout(() => setPhase(next), ms);
     return () => clearTimeout(timer);

@@ -1,7 +1,9 @@
 import { Spinner, Surface, Text } from '@reactive/silk-native';
 import { StyleSheet } from 'react-native';
 
-/** A spinner with a short line, while a page gets ready. */
+import { StarTap } from './StarTap';
+
+/** A spinner with a short line, while a page gets ready, and a game when that takes a while. */
 export function Waiting({ text }: { readonly text: string }) {
   return (
     // On its own surface: it can fill the screen, where the sky would make its words hard to read.
@@ -11,6 +13,7 @@ export function Waiting({ text }: { readonly text: string }) {
       <Text role="bodySm" tone="secondary">
         {text}
       </Text>
+      <StarTap text={text} />
     </Surface>
   );
 }
