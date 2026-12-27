@@ -23,7 +23,7 @@ const step2: PageTexts = [
   'Jada is in the parade. She pulls a wagon with a flag and a big red cake in it.',
   'But the wheel on her wagon makes a noise when it turns. Squeak, squeak, squeak!',
   'SQUEAK! It is so loud that the dogs howl and the birds fly away!',
-  'Now they are at the park. Grandpa sits down. He is going to tell everyone the story of Juneteenth. Shh!',
+  'Now they are at the park. Everyone sits down. Grandpa stands up to tell the story of Juneteenth. Shh!',
   'Jada still has to pull her cake across the park. “But my wagon will squeak,” she says. “Nobody will hear the story!”',
   '{name} looks around. There is some soft butter on the picnic table. Butter is slippery!',
   'They rub butter on the wheel. Now it is slippery, so it turns without a sound. No more squeak!',

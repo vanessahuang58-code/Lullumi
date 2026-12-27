@@ -20,7 +20,7 @@ const step1: PageTexts = [
 const step2: PageTexts = [
   '{name} has a book full of stickers. One sticker is an egg. “Dad! The egg just moved!” “Stickers don’t move,” says Dad.',
   'Crack! The egg opens! A tiny green critter comes out. It has a little plant on its head. “I’ll call it Sprig,” says {name}.',
-  '“What does Sprig eat?” asks Dad. “Crayons!” says little Bitsy. Sprig tries one. Achoo! Green scribbles come out! No, Sprig doesn’t eat crayons.',
+  '“What does Sprig eat?” asks Dad. “Crayons!” says Bitsy, {name}’s little sister. Sprig tries one. Achoo! Green scribbles come out! No, Sprig doesn’t eat crayons.',
   'Then Sprig walks to the sunny window and starts to glow! “It eats sunshine!” says {name}. “It’s just like a plant,” says Dad.',
   '{name} makes a list to take care of Sprig. Sun in the morning. Water at lunch. Then a nap.',
   '{name}’s friends come by. “Let’s go to the park!” But Sprig needs sunshine now. What can {name} do?',
@@ -36,7 +36,7 @@ const step2: PageTexts = [
 const step3: PageTexts = [
   'It’s a rainy Saturday. {name} is looking at the sticker book: a rocket, a strawberry, a shiny unicorn, and one egg. “Dad! The egg just wiggled!”',
   'Crack! Out pops a tiny green critter the size of a jelly bean, with a sprout on its head. “I’ll call it Sprig,” says {name}.',
-  'Dad whispers like a nature show: “What does the wild sticker critter eat?” “Crayons!” says little Bitsy. Sprig sneezes green scribbles on the wall.',
+  'Dad whispers like a nature show: “What does the wild sticker critter eat?” “Crayons!” says Bitsy, {name}’s little sister. Sprig sneezes green scribbles on the wall.',
   'Sprig toddles over to a stripe of sunshine on the windowsill and starts to glow. “It eats sunshine!” says {name}. “Like a plant,” says Dad.',
   'So {name} makes a chart for the fridge: sunshine in the morning, one spoon of water at lunch, a nap in a matchbox bed.',
   'The next day, friends knock. “Come to the park!” But it’s Sprig’s sunshine time, and clouds are coming. “Dad, can you do it?”',
@@ -52,7 +52,7 @@ const step3: PageTexts = [
 const step4: PageTexts = [
   'It’s a rainy Saturday. {name} is flipping through the sticker book: a rocket, a strawberry, a shiny unicorn, and one plain speckled egg. The egg wiggles. “Dad! DAD! My sticker just moved!”',
   '“Stickers don’t move, love,” says Dad, peering over. Crack! Out pops a tiny green critter the size of a jelly bean, with a little sprout on its head. “I’ll call it Sprig,” says {name}.',
-  'Dad always talks like a nature show when something is exciting. “Here we see the rare sticker critter,” he whispers. “But what does it eat?” “Crayons!” says little Bitsy. Sprig sneezes green scribbles on the wall.',
+  'Dad always talks like a nature show when something is exciting. “Here we see the rare sticker critter,” he whispers. “But what does it eat?” “Crayons!” says Bitsy, {name}’s little sister. Sprig sneezes green scribbles on the wall.',
   'Then Sprig toddles over to a stripe of sunshine on the windowsill and starts to glow, like a night-light. “It eats sunshine!” says {name}. “Like a plant,” says Dad. “Plants use sunlight to make food.”',
   'So {name} makes a care chart for the fridge. Sunshine in the morning. One teaspoon of water at lunch. A nap in a matchbox bed with a sock for a blanket. Bitsy draws a heart on it.',
   'The next day, friends knock on the door. “Come to the park!” But it’s Sprig’s sunshine time, and grey clouds are rolling over the house. “Dad, can you do Sprig’s sunshine?”',
@@ -68,7 +68,7 @@ const step4: PageTexts = [
 const step5: PageTexts = [
   'It’s a rainy Saturday. {name} is flipping through the sticker book on the rug: a rocket, a strawberry, a shiny unicorn, and one plain speckled egg in the corner. The egg wiggles. “Dad! DAD! My sticker just moved!”',
   '“Stickers don’t move, love,” says Dad, peering over his tea. Crack! Out pops a tiny green critter the size of a jelly bean, with a little curly sprout on its head. “I’ll call it Sprig,” says {name}.',
-  'Dad always talks like a nature show when something is exciting. “Here we see the rare sticker critter,” he whispers. “But what does it eat?” “Crayons!” says little Bitsy. Sprig nibbles one and sneezes green scribbles all over the wall.',
+  'Dad always talks like a nature show when something is exciting. “Here we see the rare sticker critter,” he whispers. “But what does it eat?” “Crayons!” says Bitsy, {name}’s little sister. Sprig nibbles one and sneezes green scribbles all over the wall.',
   'Then Sprig toddles over to a stripe of sunshine on the windowsill and starts to glow, soft as a night-light. “It eats sunshine!” says {name}. “Like a plant,” says Dad. “Plants use sunlight to make their own food.”',
   'So {name} makes a care chart for the fridge. Sunshine in the morning. One teaspoon of water at lunch. A nap in a matchbox bed with a sock for a blanket. Bitsy draws a wobbly heart at the bottom.',
   'The next day, friends knock on the door. “Come to the park!” But it’s Sprig’s sunshine time, and grey clouds are rolling over the house. “Dad, can you just do Sprig’s sunshine today?”',

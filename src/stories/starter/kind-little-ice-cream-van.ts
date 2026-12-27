@@ -20,7 +20,7 @@ const step1: PageTexts = [
 const step2: PageTexts = [
   'Ding-a-ling! Here comes Dinga, the little ice-cream truck! {name} rides along and rings the bell.',
   'It’s a hot day. “Moo!” says Dorothy the cow. “Vanilla, please.” Ding-a-ling!',
-  'Dinga stops for everyone who is hot. “Oink!” say the pigs. “Pink ice cream, please!” Ding-a-ling!',
+  'Dinga stops for everyone who is hot. “Oink!” say the three piglets. “Pink ice cream, please!” Ding-a-ling!',
   '“Putt-putt!” says Bertha the old tractor. “I’m hot too! One cone, please!”',
   'HONK! A big, shiny truck zooms by. “Move over! You’re too slow!”',
   'The big truck kicks up dust all over them. Dinga is sad. Ding.',

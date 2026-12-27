@@ -23,7 +23,7 @@ const step2: PageTexts = [
   'Clap, clap! Stomp, stomp! Here’s Florentine the fox. She loves to sing. {name} sings with her!',
   'Florentine shuts her eyes when she sings. She stands up on her toes. La-la-LAAA! Bump! She walks into a pole.',
   'She climbs up on a wall. Now that’s her stage! Who’s singing on the wall? Say it with me. FLORENTINE!',
-  'A bush grows by the wall. His name is Brierly. He’s grumpy, and he’s full of sharp prickles. “You’re too loud,” he says.',
+  'A bush grows by the wall. His name is Brierly. He’s grumpy, and he’s full of sharp prickles. “Too loud,” he says. Now for verse two!',
   'She sings louder! She goes up on her toes. She shuts her eyes. Wobble, wobble! There’s a pond on the other side of the wall!',
   'Uh-oh! Everybody FREEZE! Florentine wobbles this way. She wobbles that way. She’s going to fall in the pond!',
   'She slips! She can’t see, because her eyes are shut. She grabs the first thing she can. It’s Brierly! OUCH, OUCH, OUCH!',

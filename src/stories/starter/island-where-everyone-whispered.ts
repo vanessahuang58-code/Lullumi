@@ -18,7 +18,7 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name} and Lumi are on the island of Bali with Wayan. One day each year, everyone here is quiet all day. That day is today!',
+  '{name} and Lumi are on the island of Bali with Wayan. One day each year, everyone here is quiet all day. It’s called the Day of Silence. That day is today!',
   'No cars drive. No lights go on. Everyone stays home and whispers.',
   'Shh. It’s so quiet. Then… HIC! Lumi has the hiccups!',
   'Lumi puts two paws over that noisy mouth. Hic! A little lizard on the wall calls back: “To-kek!”',

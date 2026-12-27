@@ -27,8 +27,8 @@ const step2: PageTexts = [
   '“That’s okay,” says Nana. She gives {name} a hug. “It happens to everyone. That’s how we learn.”',
   'They wipe up the puddle. {name} puts on dry pants. Then they sing the song again. “Go, go, go! Know, know, know!”',
   'At snack time, {name}’s tummy feels funny again. This time, {name} remembers the song! {name} runs to tell Nana.',
-  '{name} sits and waits. Then… tinkle, tinkle! {name} did it! It’s in the potty! Hooray!',
-  'Let’s have a Potty Party Parade! Teddy is in front. But he goes the wrong way! He walks into the closet. Bonk!',
+  '{name} sits and waits. Then… tinkle, tinkle! {name} did it! It’s in the potty! Hooray! It’s time for a parade!',
+  'Here comes the Potty Party Parade! Teddy is in front. But he goes the wrong way! He walks into the closet. Bonk!',
   'So now {name} is in front! They all go to the bathroom. {name} pushes the handle. Flush! Bye-bye!',
 ];
 

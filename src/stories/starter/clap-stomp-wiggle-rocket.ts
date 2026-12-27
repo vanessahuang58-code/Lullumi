@@ -18,7 +18,7 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'This is {name}’s rocket. It goes when you dance! Nova the cat comes along too. “Cats don’t wiggle,” says Nova.',
+  'This is {name}’s rocket. It goes when you dance! Today they have a mission, a big job in space. Nova the cat comes along too. “Cats don’t wiggle,” says Nova.',
   'First, the rocket needs fuel. To fill it up, you have to CLAP! Clap with {name}! Clap, clap, clap!',
   'Now we have to start it. To start the rocket, STOMP! Stomp with {name}! Stomp, stomp, stomp! Rumble!',
   'Now count down with {name}! Ten, nine, eight, seven, six, five, four, three, two, one… BLAST OFF!',

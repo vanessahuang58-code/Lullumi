@@ -25,7 +25,7 @@ const step2: PageTexts = [
   '“It was a squirrel!” says Nova. Nova always guesses too fast. “Let’s look some more,” says {name}.',
   'Here’s the third clue. There are tiny footprints by the window. They look like bird feet. So it’s not a squirrel. It’s a bird!',
   'Here’s the last clue. It’s a feather! It looks black. But in the sun, it shines blue and purple. “That’s a crow feather!” says Nova.',
-  'Crows are very smart birds. They like shiny things. And sometimes a crow gives a little present to someone who is nice to it!',
+  'Crows are smart birds, and they like shiny things. Sometimes a crow even gives people little presents! So the detectives plan a stakeout. They’ll hide and watch!',
   'Now it’s snack time. {name} and Nova hide and wait to see who comes. Shh! Don’t move!',
   'Hop, hop! A crow comes in the window. It takes one cookie. Then it puts a shiny button in the lunchbox! Caw!',
   '“It isn’t stealing! It’s trading!” says {name}. “It gives us a button for each cookie. Let’s give it peanuts. They’re better for crows.”',

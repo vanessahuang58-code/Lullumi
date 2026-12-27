@@ -20,7 +20,7 @@ const step1: PageTexts = [
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
   'I’m Fitzwilliam, and I’m a very smart fox. I write all my good ideas in a little book.',
-  'Tonight we need a new Lantern Keeper. That’s who lights the lamps at bedtime. The Keeper gets a hat. I want it!',
+  'Tonight we choose a new Lantern Keeper. That’s who lights the lamps at bedtime. The Keeper gets a hat. I want it!',
   'Here comes Spoolsby the monkey. He wants to be the Keeper too. He dances all the time! Wiggle, wiggle!',
   'I give a long speech. Yawn! Then Spoolsby dances, and they all clap. So Spoolsby is the new Keeper. Hmph!',
   'I’m mad, so I think of a trick. I hang up a net. I put a shiny gold pear in it. Spoolsby will want that!',
