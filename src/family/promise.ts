@@ -1,10 +1,3 @@
-<<<<<<< HEAD
-/**
- * The version of Lullumi's privacy promise a grown-up agrees to on the consent
- * step. Raise it when the promise changes, so families are asked again.
- */
-export const promiseVersion = '2026-12-26';
-=======
 /** The privacy promise's version; a parent's OK names the version they agreed to. */
 export const promiseVersion = '2026-12-27';
 
@@ -20,4 +13,3 @@ export const voicePromise = {
   beside: 'Your voice stays on this device: it becomes words, then the sound is thrown away.',
   keyboard: 'This uses your keyboard’s microphone, which belongs to Apple or Google.',
 } as const;
->>>>>>> 2ed1eb82f (Promise families that Lullumi never keeps or sends a voice)
