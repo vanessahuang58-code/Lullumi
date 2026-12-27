@@ -82,6 +82,22 @@ export function TryOn({
   // What has not landed yet still counts as the child's.
   const mine = paying ? stars + left : stars;
 
+  // One tap is enough, so it rests while the stars fly.
+  const yes = (
+    <View style={agreed && styles.resting}>
+      <SparkButton
+        disabled={agreed}
+        onPress={() => {
+          setAgreed(true);
+          if (music && !soundsOff) playClip(kaching);
+          void ctrl.fetch(buyItem, item);
+        }}
+      >
+        Yes, get it!
+      </SparkButton>
+    </View>
+  );
+
   return (
     <SilkProvider theme={themes.light}>
       <Dialog.Root open onOpenChange={(open) => !open && onClose()}>
@@ -144,7 +160,7 @@ export function TryOn({
               ) : null}
               <Inline gap="3" justify="center" wrap="wrap">
                 {paying ? (
-                  <SparkButton disabled>Yes, get it!</SparkButton>
+                  yes
                 ) : owned ? (
                   look.made ? (
                     <SparkButton
@@ -162,15 +178,7 @@ export function TryOn({
                 ) : missing > 0 ? (
                   <SparkLink href="/library">📖 Find a book</SparkLink>
                 ) : asking ? (
-                  <SparkButton
-                    onPress={() => {
-                      setAgreed(true);
-                      if (music && !soundsOff) playClip(kaching);
-                      void ctrl.fetch(buyItem, item);
-                    }}
-                  >
-                    Yes, get it!
-                  </SparkButton>
+                  yes
                 ) : (
                   <SparkButton onPress={() => setAsking(true)}>Get it</SparkButton>
                 )}
@@ -237,6 +245,7 @@ const styles = StyleSheet.create({
     boxShadow: `0 0 18px ${storybook.goldGlow}, 0 0 56px 10px ${storybook.goldGlow}`,
   },
   light: { ...StyleSheet.absoluteFill, backgroundImage: reward.prizeLight },
+  resting: { opacity: 0.45 },
   words: { flexShrink: 1, gap: 4 },
   title: { textAlign: 'center', fontFamily: playful, fontSize: 27, lineHeight: 32 },
   line: {

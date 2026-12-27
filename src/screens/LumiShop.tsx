@@ -1,7 +1,7 @@
 import { useController, useSuspense } from '@data-client/react';
 import { Pressable, SilkProvider, Text } from '@reactive/silk-native';
-import { Stack as Screen, useFocusEffect } from 'expo-router';
-import { Suspense, useCallback, useEffect, useRef, useState } from 'react';
+import { Stack as Screen } from 'expo-router';
+import { Suspense, useState } from 'react';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import daySoft from '@/assets/stickers/day-soft.webp';
@@ -25,6 +25,7 @@ import { PillTabs } from '@/ui/PillTabs';
 import { SparkButton, SparkLink } from '@/ui/SparkLink';
 import { StarIcon } from '@/ui/StarIcon';
 import { useHydrated } from '@/ui/useHydrated';
+import { useInFront } from '@/ui/useInFront';
 import { Waiting } from '@/ui/Waiting';
 
 /** The Lumi shop: things for the child's character, traded for the stars reading gives. */
@@ -91,7 +92,7 @@ function ShopPage() {
               <Text role="headingLg" style={paintedTitle} accessibilityRole="header" aria-level={1}>
                 Lumi shop
               </Text>
-              {/* Trying something on brings the count to the front. */}
+              {/* Trying something on shows a count of its own, in front. */}
               <View style={trying && styles.away}>
                 <StarJar />
               </View>
@@ -106,7 +107,8 @@ function ShopPage() {
             {items.length === 0 ? (
               <View style={styles.empty}>
                 <Text style={styles.itemName}>
-                  You have everything from this shelf! It is all in your closet.
+                  You have everything from this shelf that fits your character! It is all in your
+                  closet.
                 </Text>
               </View>
             ) : null}
@@ -157,12 +159,8 @@ function ShopPage() {
  */
 function useOwnedBefore(own: readonly string[]): readonly string[] {
   const [had, setHad] = useState(own);
-  const now = useRef(own);
-  useEffect(() => {
-    now.current = own;
-  });
-  // Going on to another page can keep this one waiting behind it.
-  useFocusEffect(useCallback(() => () => setHad(now.current), []));
+  // Another page can open over this one and leave it waiting underneath.
+  useInFront(() => setHad(own));
   return had;
 }
 
