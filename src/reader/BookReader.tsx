@@ -24,6 +24,7 @@ import {
   type Sticker,
 } from '@/modes/treasure';
 import { useClock, useTimeOfDay } from '@/modes/useMode';
+import { NameSoundBox } from '@/nameSound/NameSoundBox';
 import { canPrint } from '@/print/printBook';
 import { PrintSetup } from '@/print/PrintSetup';
 import type { Narration } from '@/reading/recordedVoice';
@@ -68,6 +69,7 @@ import {
   saveReaderSettings,
   type ReaderSettingsValues,
   nameMaxLength,
+  nameSoundOf,
 } from './settings';
 import {
   bookSteps,
@@ -261,7 +263,8 @@ function BookFlow({
   }
 
   const name = hero.name.trim();
-  useStoryteller(night ? 'night' : 'day', name);
+  const nameSound = nameSoundOf(hero);
+  useStoryteller(night ? 'night' : 'day', name, nameSound);
 
   if (place.at === 'cover' && asleep) {
     return <StoriesAsleep name={name} count={tonight.finished} />;
@@ -570,6 +573,7 @@ function BookFlow({
       <Narrator
         time={night ? 'night' : 'day'}
         name={name}
+        nameSound={nameSound}
         page={steps.slice(0, current).filter((step) => step.kind === 'page').length}
         pages={pages.length}
         text={narration}
@@ -602,6 +606,7 @@ function BookFlow({
 function Narrator({
   time,
   name,
+  nameSound,
   page,
   pages,
   text,
@@ -621,7 +626,10 @@ function Narrator({
 }) {
   const read = useEffectEvent(onRead);
   // Before the reading below, so its words come as they should at this time of day.
-  useEffect(() => narrateAs({ time, name, page, pages }), [time, name, page, pages]);
+  useEffect(
+    () => narrateAs({ time, name, nameSound, page, pages }),
+    [time, name, nameSound, page, pages],
+  );
   useEffect(() => {
     if (text === undefined) return;
     let live = true;
@@ -772,6 +780,13 @@ function Cover({
               worryText={copy.tellAGrownUp}
               tuckedAwayText={copy.tuckedAway}
             />
+            {(book.language ?? 'en') === 'en' ? (
+              <NameSoundBox
+                name={hero.name}
+                value={hero.nameSound}
+                onChange={(nameSound) => onHeroChange({ nameSound })}
+              />
+            ) : null}
 
             <Choices
               label={copy.schoolGrade}

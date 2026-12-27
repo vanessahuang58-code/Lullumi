@@ -30,11 +30,33 @@ export function pageWaits(often: ReadAloudOften, page: number): boolean {
 export const readAloudWhat = ['word', 'page'] as const;
 export type ReadAloudWhat = (typeof readAloudWhat)[number];
 
+/** How a grown-up wants a name said: like the recorded name `sound`. It counts only for that name. */
+export interface NameSound {
+  readonly name: string;
+  readonly sound: string;
+}
+
+const isNameSound = (value: unknown): value is NameSound =>
+  typeof value === 'object' &&
+  value !== null &&
+  typeof (value as NameSound).name === 'string' &&
+  /^[a-z]+$/.test((value as NameSound).sound);
+
+/** The recorded name to say for the child's, if a grown-up picked one for the name as it is now. */
+export function nameSoundOf({
+  name,
+  nameSound,
+}: Pick<ReaderSettings, 'name' | 'nameSound'>): string | undefined {
+  return nameSound?.name === name.trim() ? nameSound.sound : undefined;
+}
+
 /** Who the hero is, how the words read, and the grown-up's reading help: set once, used by every book. */
 export class ReaderSettings extends Entity {
   readonly id = 'reader';
   /** The child's name, which the story uses wherever it says `{name}`. */
   readonly name: string = '';
+  /** The recorded name that sounds like the child's, where a grown-up picked how to say it. */
+  readonly nameSound: NameSound | null = null;
   /** The child's school grade, which picks how hard a book's words are. */
   readonly grade: SchoolGrade = defaultGrade;
   /** Easier or harder words than the child's grade, or just right. */
@@ -67,6 +89,7 @@ export class ReaderSettings extends Entity {
       // A name saved before the name box kept blocked words out.
       name:
         typeof input.name === 'string' ? removeBlocked(input.name, { name: true }).text.trim() : '',
+      ...(isNameSound(input.nameSound) && { nameSound: input.nameSound }),
       ...(grade && { grade }),
       ...(keepWords && { words }),
       ...(typeof input.wordHelp === 'boolean' && { wordHelp: input.wordHelp }),
@@ -100,6 +123,7 @@ function gradeSavedBefore({ age, level }: SavedBefore): SchoolGrade | undefined 
 export type ReaderSettingsValues = Pick<
   ReaderSettings,
   | 'name'
+  | 'nameSound'
   | 'grade'
   | 'words'
   | 'wordHelp'
@@ -111,7 +135,7 @@ export type ReaderSettingsValues = Pick<
 >;
 
 /** The child's part of the settings, which setup asks for. */
-export type ChildSettings = Pick<ReaderSettings, 'name' | 'grade' | 'words'>;
+export type ChildSettings = Pick<ReaderSettings, 'name' | 'nameSound' | 'grade' | 'words'>;
 
 const settingsName = 'reader-settings';
 

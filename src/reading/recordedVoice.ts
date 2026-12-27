@@ -4,13 +4,22 @@ import { Platform } from 'react-native';
 
 import type { TimeOfDay } from '@/modes/time';
 
-import { nightStep, partsFor, type Clip, type NarrationManifest, type Part } from './recorded';
+import {
+  nameClip,
+  nightStep,
+  partsFor,
+  type Clip,
+  type NarrationManifest,
+  type Part,
+} from './recorded';
 import { recordingOf } from './stitch';
 
 /** Who is being read to and how: the time of day, the child's name and the page. */
 export interface Narration {
   readonly time: TimeOfDay;
   readonly name: string;
+  /** The recorded name to say for it, where a grown-up picked how it sounds. */
+  readonly nameSound?: string;
   /** The page showing and how many there are, so night's voice settles as the book goes on. */
   readonly page: number;
   readonly pages: number;
@@ -81,7 +90,16 @@ export function recordingsPending(): Promise<void> | undefined {
 
 /** What says `text`, in order; without a list of recordings, the device says it all. */
 export function partsOf(text: string): readonly Part[] {
-  return recordings ? partsFor(recordings.manifest, text, narration.name) : [{ words: text }];
+  return recordings
+    ? partsFor(recordings.manifest, text, narration.name, narration.nameSound)
+    : [{ words: text }];
+}
+
+/** Says a recorded name on its own, plainly; false if there is no recording of it. */
+export function sayName(slug: string): boolean {
+  const clip = recordings && nameClip(recordings.manifest, slug);
+  if (clip) playClips([clip], {});
+  return clip !== undefined;
 }
 
 /**

@@ -77,6 +77,20 @@ function withNameSlot(text: string, name: string): string {
   return text.replace(new RegExp(`(^|[^\\p{L}])${escaped}(?!\\p{L})`, 'gu'), `$1${nameSlot}`);
 }
 
+/** Where a name is among the recorded ones; -1 for one that was not recorded. */
+const nameIndex = (manifest: NarrationManifest, slug: string) =>
+  manifest.names.findIndex((known) => nameSlug(known) === slug);
+
+const namesFile = (manifest: NarrationManifest, nameAt: number) =>
+  `names/${Math.floor(nameAt / manifest.namesPerFile)}.json`;
+
+/** The recording of a name said on its own, if there is one. */
+export function nameClip(manifest: NarrationManifest, slug: string): Clip | undefined {
+  const nameAt = nameIndex(manifest, slug);
+  if (nameAt === -1) return undefined;
+  return { file: namesFile(manifest, nameAt), key: `${slug}-end`, pause: 0 };
+}
+
 /** Words to say without a change of voice. */
 export interface Part {
   readonly words: string;
@@ -88,10 +102,15 @@ export interface Part {
  * What says `text`, in order: its recordings, with the device's voice for only
  * the sentences that say a name with no recording. If any other sentence was
  * not recorded, the device says it all, so voices don't take turns on a page.
+ * `slug` is the recorded name to say for `name`, where a grown-up picked another.
  */
-export function partsFor(manifest: NarrationManifest, text: string, name: string): readonly Part[] {
-  const slug = nameSlug(name);
-  const nameAt = manifest.names.findIndex((known) => nameSlug(known) === slug);
+export function partsFor(
+  manifest: NarrationManifest,
+  text: string,
+  name: string,
+  slug = nameSlug(name),
+): readonly Part[] {
+  const nameAt = nameIndex(manifest, slug);
   const parts: { words: string; clips?: Clip[] }[] = [];
   // Not a plain lookup, which would find "constructor" and the like in any object.
   const piecesOf = (sentence: string) =>
@@ -120,8 +139,7 @@ export function partsFor(manifest: NarrationManifest, text: string, name: string
       const slot = slotKeys[piece];
       if (slot === undefined) part.clips.push({ file: `${piece}.mp3`, pause });
       else {
-        const file = `names/${Math.floor(nameAt / manifest.namesPerFile)}.json`;
-        part.clips.push({ file, key: slug + slot, pause });
+        part.clips.push({ file: namesFile(manifest, nameAt), key: slug + slot, pause });
       }
       pause = 0;
     }

@@ -12,11 +12,11 @@ export function useRecordings(): void {
 }
 
 /** The same, for a screen that says the child's name or reads as night does. */
-export function useStoryteller(time: TimeOfDay, name: string): void {
+export function useStoryteller(time: TimeOfDay, name: string, nameSound?: string): void {
   useRecordings();
   // Before a page inside this screen says which one it is, in an effect of its own.
   useLayoutEffect(() => {
-    narrateAs({ time, name, page: 0, pages: 1 });
+    narrateAs({ time, name, nameSound, page: 0, pages: 1 });
     return () => narrateAs();
-  }, [time, name]);
+  }, [time, name, nameSound]);
 }
