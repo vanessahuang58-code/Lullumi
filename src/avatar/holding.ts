@@ -109,9 +109,11 @@ import boyHoldWizardStudentPattern from '@/assets/avatar/kids/boy/top-wizard-stu
 import boyHeldBoba from '@/assets/avatar/kids/boy/held-boba.webp';
 import boyHeldWand from '@/assets/avatar/kids/boy/held-wand.webp';
 import boyHeldBriefcase from '@/assets/avatar/kids/boy/held-briefcase.webp';
-import boyHeldJuiceBox from '@/assets/avatar/kids/boy/held-juiceBox.webp';
 import boyHeldCone from '@/assets/avatar/kids/boy/held-cone.webp';
+import boyHeldHandbag from '@/assets/avatar/kids/boy/held-handbag.webp';
+import boyHeldJuiceBox from '@/assets/avatar/kids/boy/held-juiceBox.webp';
 import boyHeldPirateSword from '@/assets/avatar/kids/boy/held-pirateSword.webp';
+import boyHeldPurse from '@/assets/avatar/kids/boy/held-purse.webp';
 import boyHeldPop from '@/assets/avatar/kids/boy/held-pop.webp';
 import boyStrapZipHoodie from '@/assets/avatar/kids/boy/strap-zip-hoodie.webp';
 import boyStrapStarJacket from '@/assets/avatar/kids/boy/strap-star-jacket.webp';
@@ -220,6 +222,8 @@ const held: Readonly<Record<Kid, Readonly<Record<string, number>>>> = {
   boy: {
     boba: boyHeldBoba,
     wand: boyHeldWand,
+    handbag: boyHeldHandbag,
+    purse: boyHeldPurse,
     briefcase: boyHeldBriefcase,
     cone: boyHeldCone,
     juiceBox: boyHeldJuiceBox,

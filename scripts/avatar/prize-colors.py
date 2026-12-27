@@ -317,7 +317,7 @@ def glow_art(pool):
                         for hair in layers[kid]["hair"]
                     ]
                     art[key][kid] = [
-                        add(f, light, color, 6) if f.exists() else "undefined" for f in styles
+                        add(f, light, color, 7) if f.exists() else "undefined" for f in styles
                     ]
     crown = {
         color: (

@@ -89,9 +89,27 @@ const blinks = {
 };
 
 /** What each frame of a sheet holds, top to bottom. White shapes are tinted to a picked colour. */
-const headFrame = { hairBehind: 0, shadeBehind: 1, skin: 2, hair: 3, shade: 4, count: 5 } as const;
-/** Behind the kid twice, to fade between; a glow on the hair behind and in front; over it twice. */
-const magicFrame = { behind: [0, 1], hairBehind: 2, hair: 3, over: [4, 5], count: 6 } as const;
+const headFrame = {
+  hairBehind: 0,
+  shadeBehind: 1,
+  skin: 2,
+  hair: 3,
+  shade: 4,
+  // The lock on the far side, behind the cheek so the whole face shows.
+  farHair: 5,
+  farShade: 6,
+  count: 7,
+} as const;
+const neonFrame = { behind: 0, front: 1, far: 2, count: 3 } as const;
+/** Behind the kid twice, to fade between; a glow on the hair behind and in front; over it twice; on the far lock. */
+const magicFrame = {
+  behind: [0, 1],
+  hairBehind: 2,
+  hair: 3,
+  over: [4, 5],
+  farHair: 6,
+  count: 7,
+} as const;
 /** The jaw, over the head's skin and under the hair. */
 const jawFrame = { skin: 0, ink: 1, count: 2 } as const;
 /** Eyes, then the blush and the marks (brows and nose) once per depth of skin. */
@@ -179,7 +197,10 @@ export function Hero({
   const face = faces[kid][look.faceShape]!;
   const cheering = pose === 'cheer';
   const headAt = { by: face.up, tipped: cheering ? neck[kid] : undefined };
-  const hand = clothes ? worn.find((a) => a.sheet === 'hand') : undefined;
+  // Some things and bags are painted in the hand that closes around them.
+  const hand = clothes
+    ? worn.find((a) => (a.sheet === 'hand' || a.sheet === 'held') && heldThing(kid, a.frame))
+    : undefined;
   const thing = hand && heldThing(kid, hand.frame);
 
   return (
@@ -216,7 +237,7 @@ export function Hero({
         {clothes ? (
           <Clothes
             look={look}
-            bag={worn.find((a) => a.sheet === 'held')}
+            bag={worn.find((a) => a.sheet === 'held' && a !== hand)}
             hand={hand}
             strap={strap !== undefined}
             cheering={cheering}
@@ -298,7 +319,7 @@ function Neon({
 }: {
   readonly look: LookValues;
   readonly hat: boolean;
-  readonly layer: 'behind' | 'front';
+  readonly layer: 'behind' | 'front' | 'far';
 }) {
   const neon = neonHair[hairColors[look.hairColor]![0]];
   if (!neon) return null;
@@ -311,7 +332,7 @@ function Neon({
   const source = strands[look.hairStyle];
   if (source === undefined) return null;
   const box = kidLayers[look.kid].heads[look.hairStyle]!;
-  return <Frame source={source} box={box} index={layer === 'behind' ? 0 : 1} count={2} />;
+  return <Frame source={source} box={box} index={neonFrame[layer]} count={neonFrame.count} />;
 }
 
 /** The fire or electricity cut to the shape of the hairstyle. */
@@ -402,6 +423,10 @@ function Head({
   const underHair = hairOverLobe[kidLayers[look.kid].hair[look.hairStyle]!];
   return (
     <>
+      <Frame {...sheet} index={headFrame.farHair} tint={hair} />
+      {magic ? <Frame {...magicSheet(look, magic)} index={magicFrame.farHair} /> : null}
+      <Frame {...sheet} index={headFrame.farShade} />
+      <Neon look={look} hat={hat} layer="far" />
       <Frame {...sheet} index={headFrame.skin} tint={skin} />
       <Frame {...jaw} index={jawFrame.skin} tint={skin} />
       <Frame {...jaw} index={jawFrame.ink} />
@@ -474,14 +499,7 @@ function Clothes({
   /** Whether one arm is up in the air. */
   readonly cheering: boolean;
 }) {
-  const {
-    outfits,
-    bottoms,
-    shoeStyles,
-    legs: legBox,
-    grip,
-    gripPocket = grip,
-  } = kidLayers[look.kid];
+  const { outfits, bottoms, shoeStyles, legs: legBox, grip } = kidLayers[look.kid];
   const sheets = kidSheets[look.kid];
   const skin = skinTones[look.skin]![1];
   const outfit = outfits[look.outfit]!;
@@ -536,13 +554,7 @@ function Clothes({
       {arm}
       {topOf(garment)}
       {arm && outfit.wrist ? <PastCuff {...outfit.wrist}>{arm}</PastCuff> : null}
-      {bag ? (
-        <Bag
-          name={bag.frame}
-          kid={look.kid}
-          grip={outfit.pocket && !cheering ? gripPocket : grip}
-        />
-      ) : null}
+      {bag ? <Bag name={bag.frame} kid={look.kid} grip={grip} /> : null}
       {strap ? <Frame {...strapOver(look.kid, look.outfit)} index={0} count={1} /> : null}
     </>
   );

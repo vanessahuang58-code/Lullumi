@@ -125,7 +125,7 @@ export interface Piece {
   readonly box: Box;
   /**
    * Outfits and hairstyles it is worn another way with, by name: a hood over it,
-   * or a band stretched over an Afro. Each has its own frame, in this order, after
+   * a necklace inside a collar, or a band stretched over an Afro. Each has its own frame, in this order, after
    * the plain one.
    */
   readonly under?: readonly string[];
@@ -198,7 +198,8 @@ const sources = {
 } as const satisfies Readonly<Record<string, Readonly<Partial<Record<Kid, number>>>>>;
 
 interface Fit extends Readonly<Partial<Record<Kid, Box>>> {
-  readonly under?: readonly string[];
+  /** The same for both kids, or a list each when it is fitted to every top. */
+  readonly under?: readonly string[] | Readonly<Partial<Record<Kid, readonly string[]>>>;
   readonly lift?: Readonly<Partial<Record<Kid, Readonly<Record<string, number>>>>>;
   readonly by?: Readonly<Partial<Record<Kid, Readonly<Record<string, Box>>>>>;
 }
@@ -226,7 +227,10 @@ export function pieceFor(name: string, kid: Kid): Piece | undefined {
     lift,
     by,
   } = (fits as unknown as Readonly<Record<string, Fit>>)[plain(name)] ?? {};
-  return source && box ? { source, box, under, lift: lift?.[kid], by: by?.[kid] } : undefined;
+  const own = Array.isArray(under)
+    ? under
+    : (under as Partial<Record<Kid, readonly string[]>>)?.[kid];
+  return source && box ? { source, box, under: own, lift: lift?.[kid], by: by?.[kid] } : undefined;
 }
 
 /** Painted bags held by the handle, measured in half-fists from the middle of the fist. */
