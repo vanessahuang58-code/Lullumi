@@ -36,7 +36,7 @@ export default {
     ground: 'sea',
     subjects: [
       kid(270, 560, 0.85, { mouth: 'open' }),
-      kid(530, 560, 0.85, { flip: true }),
+      kid(530, 560, 0.85, { mouth: 'open' }),
       S('lantern', 400, 640, 0.5),
     ],
     props: ['stars'],
