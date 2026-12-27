@@ -23,6 +23,8 @@ const option = (page, name) => page.getByRole('radio', { name, exact: true });
 const extra = (page, name) => page.getByRole('checkbox', { name, exact: true });
 const tab = (page, name) => page.getByRole('tab', { name, exact: true });
 const button = (page, name) => page.getByRole('button', { name, exact: true });
+/** The library's Bedtime or Daytime filter. */
+const timeOfDay = (page, name) => option(page, name).or(button(page, name)).first();
 
 /** Presses every one of these, so that their pictures are loaded, then the last one stays. */
 async function tryAll(page, find, names) {
@@ -275,16 +277,16 @@ export const clips = {
     path: 'library',
     saved: { avatar: girl },
     async before(page) {
-      await option(page, '☀️ Daytime').or(button(page, '☀️ Daytime')).first().click();
+      await timeOfDay(page, '☀️ Daytime').click();
       await page.waitForTimeout(1500);
-      await option(page, '🌙 Bedtime').or(button(page, '🌙 Bedtime')).first().click();
+      await timeOfDay(page, '🌙 Bedtime').click();
       await page.mouse.move(640, 400);
       await page.mouse.wheel(0, 150);
       await page.waitForTimeout(500);
     },
     async act({ page, tap, until }) {
       await until(1.7);
-      await tap(option(page, '☀️ Daytime').or(button(page, '☀️ Daytime')), 0.45);
+      await tap(timeOfDay(page, '☀️ Daytime'), 0.45);
     },
   },
 };

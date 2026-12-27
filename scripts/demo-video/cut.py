@@ -4,7 +4,7 @@ Usage: python3 scripts/demo-video/cut.py <work dir> <out.mp4> [scene ...]
 With scenes named, only those are drawn, as <work dir>/part-NN.mp4, to look at.
 Needs what voice.py and film.mjs left in the work dir. Also writes <out>.jpg, the picture to show
 before the video plays, and <out>.vtt, the words for a video player's own captions.
-Python: opencv-python-headless, pillow, soundfile. Also ffmpeg.
+Python: numpy, opencv-python-headless, pillow, soundfile. Also ffmpeg and Node.
 """
 import json, subprocess, sys
 from concurrent.futures import ProcessPoolExecutor
@@ -243,23 +243,29 @@ def goodbye(at):
     return frame.astype(np.uint8)
 
 
+def said_at(scene):
+    """When each line of a scene starts and ends, in seconds from the scene's start."""
+    start = QUIET['before']
+    for length in voice[scene['scene']]:
+        yield start, start + length
+        start += length + QUIET['between']
+
+
 def draw(number, at):
     """One finished frame of a scene, before it melts into the next."""
     scene = scenes[number]
     if scene['scene'] == 'end':
         return goodbye(at)
     frame = phones(scene, at) if 'phones' in scene else wide(scene, at)
-    t, start = at / FPS, QUIET['before']
-    for i, line in enumerate(scene['lines']):
-        length = voice[scene['scene']][i]
+    t = at / FPS
+    for i, (line, (start, end)) in enumerate(zip(scene['lines'], said_at(scene), strict=True)):
         last = i == len(scene['lines']) - 1
-        end = 99 if last else start + length + QUIET['between'] / 2
+        end = 99 if last else end + QUIET['between'] / 2
         shown = ease((t - start + 0.2) / 0.2) * ease((end - t) / 0.12)
         if shown > 0:
             top, bottom, color, see = caption(line, len(scene.get('phones', [])) == 1)
             see = see * shown
             frame[top:bottom] = frame[top:bottom] * (1 - see) + color * see
-        start += length + QUIET['between']
     return frame
 
 
@@ -299,15 +305,13 @@ def sound(total):
     captions, start = ['WEBVTT', ''], 0.0
     clock = lambda t: f'{int(t // 60):02d}:{t % 60:06.3f}'
     for number, scene in enumerate(scenes):
-        t = start + QUIET['before']
-        for i, line in enumerate(scene['lines']):
+        for i, (line, (begins, ends)) in enumerate(zip(scene['lines'], said_at(scene), strict=True)):
             wav = work / 'voice' / f"{scene['scene']}-{i}.wav"
             said = subprocess.check_output(['ffmpeg', '-v', 'error', '-i', wav, '-f', 'f32le', '-ac', '1', '-ar', str(RATE), '-'])
             said = np.frombuffer(said, np.float32)
-            at = int(t * RATE)
+            at = int((start + begins) * RATE)
             mix[at:at + len(said)] += said
-            captions += [f'{clock(t)} --> {clock(t + voice[scene["scene"]][i])}', line, '']
-            t += voice[scene['scene']][i] + QUIET['between']
+            captions += [f'{clock(start + begins)} --> {clock(start + ends)}', line, '']
         start += frames_of(number) / FPS
     out.with_suffix('.vtt').write_text('\n'.join(captions))
     sf.write(work / 'words.wav', mix[:int(total * RATE)], RATE)
@@ -316,6 +320,8 @@ def sound(total):
 if __name__ == '__main__':
     total = sum(frames_of(n) for n in range(len(scenes))) / FPS
     wanted = [n for n, s in enumerate(scenes) if not only or s['scene'] in only]
+    if len(wanted) < len(set(only)):
+        sys.exit(f"No such scene. They are: {', '.join(s['scene'] for s in scenes)}")
     with ProcessPoolExecutor(4) as pool:
         parts = list(pool.map(render, wanted))
     if only:

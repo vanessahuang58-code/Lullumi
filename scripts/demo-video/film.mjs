@@ -14,6 +14,7 @@ import { join } from 'node:path';
 import { chromium } from '@playwright/test';
 
 import { supabaseUrl } from '../../src/account/config.ts';
+import { promiseVersion } from '../../src/family/promise.ts';
 import { storageKey } from '../../src/storage/key.ts';
 import { clips } from './clips.mjs';
 import { fps, sceneLength } from './timing.mjs';
@@ -35,7 +36,7 @@ const family = {
     birthYear: 2021,
     goals: ['fun'],
     consentedAt: '2026-12-26T20:00:00.000Z',
-    consentVersion: '2026-12-26',
+    consentVersion: promiseVersion,
     done: true,
   },
   'reader-settings': { name: 'Mia', grade: '1', sameHelp: 2 },
@@ -261,6 +262,8 @@ async function filmIn(context, name, clip, size) {
   writeFileSync(join(work, 'frames', `${name}.json`), JSON.stringify(track));
 }
 
+const unknown = only.filter((name) => !(name in clips));
+if (unknown.length > 0) throw new Error(`No such clip: ${unknown.join(', ')}`);
 const waiting = Object.entries(clips).filter(([name]) => only.length === 0 || only.includes(name));
 mkdirSync(join(work, 'frames'), { recursive: true });
 let failed = false;
