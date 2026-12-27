@@ -1,0 +1,22 @@
+{
+"Ahh, that’s better.": ["ceec1b979454a2a33584e947614d5a0e"],
+"At the edge of the woods, in a wooden cabin with one small round window, lived a child named {name}.": ["dff7880301126e846ff41a3b7a191f0a", 0.02, "{name}."],
+"Grandma claps her hands.": ["1b0cabfe665911f85648d55a9e47c1e4"],
+"His cheeks puff out.": ["7a7989feffd2168662cfd212b4340447"],
+"Inside is the whole sea, tiny!": ["5f382004c7761f59f824cbe0d52b9240"],
+"It’s a giant dinosaur footprint!": ["1cae2783a3bdce95a2ac32e3e789fdc5"],
+"It’s a normal Saturday morning.": ["63451340f8e3991b24d55615347aedc8"],
+"Now I can’t stop hiccuping, and every time I try to cough it out, it just won’t budge!”": ["63066c7ea90d89cd623085a02c2f595a"],
+"Pebble sits on a rock and sighs a tiny, sad bubble.": ["44be772d02a238b1b96224dad132360f"],
+"The second sound a clock makes: tick, tock.": ["efb70b312c0d"],
+"Then it sighs a disappointed little sigh and moves on.": ["e09e21df8442090c2ebee613365dc8e4"],
+"Then they hear a big, deep, rumbly sound.": ["e02456dc8cf2b8bed83b9da64c90de13"],
+"Things to throw away.": ["a0d08b992006"],
+"kept": ["d4fd9334df06"],
+"Tobin hums the same silly tune while he waters, always a little bit wrong at the end.": ["af53b5eb539f62052751c64c0593570b"],
+"Zip the otter’s gleaming silver boat shoots ahead like an arrow, scattering sparkles.": ["40fc0832eebbbdfa39ab74575be7bf01"],
+"{name} listens very carefully through the magic earmuffs, hoping for something wise.": ["{name}", 0.02, "cabc5d9d6c4474d402c9e6f836adebe2"],
+"{name} slides down the buttery side too, while syrup pours over the edge like a sticky waterfall.": ["{name}", 0.02, "64f8dd90edf1cc3bfe76447cbea6124d"],
+"“I must have fallen asleep for a hundred years.": ["65d67560e41f8ab69e3103b9e7ec1cc8"],
+"": []
+}

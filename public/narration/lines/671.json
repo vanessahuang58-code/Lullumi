@@ -1,0 +1,19 @@
+{
+"And everyone laughs.": ["15135f877d27790f75bc2a81de0e7c8a"],
+"Everybody cheers for the superheroes, even the chocolate-covered ducks, who quack very loudly.": ["b5b2f021bd8d35e9e8d1a308dea92476"],
+"Everyone dances!": ["683f856f098a1b2c6002327aa7bd9832"],
+"Everyone gathers by the lanterns.": ["5320ec01b8229516989a2f501bed1856"],
+"Fern’s wings droop, and she looks like she might cry.": ["13bf4c85acde2f702155f298383bf3f4"],
+"He spots Lumi’s bottle of Zoom-Zoom Lemonade and takes a tiny sip.": ["7cbff1b350374e06dd9c83fe8988a09f"],
+"Now nobody will drift away, not tonight.": ["bf4a934834226a62ad1831f44fa44414"],
+"Once again, the star shines atop the tallest tree, and Santa's sleigh soars into the night with a jingle of bells.": ["4affe3df49c46c0c1d944d335d6e5c5d"],
+"Outside, the snow falls softly.": ["adeb19996ed79b695769314f80a0ece6"],
+"Rain pours, thunder booms, and lightning zigzags across the sky.": ["49fc81f3f2b9"],
+"Then it winks, very slowly, as if it knows a secret!": ["d8bcb33121eda4172db949d5d018fbcb"],
+"Then she stops, and looks back at {name}.": ["337660409184b615ef935e874bdbf43d", 0.02, "{name}."],
+"To have clothes on.": ["9cab7953a076"],
+"one careful paw": ["09026ff3689a"],
+"{name} sings a little song, and the teacups clink along in time.": ["{name}", 0.02, "d6655e321222ee38b9aba17f60911f1a"],
+"“I’m sorry I laughed.”": ["e1810f31226886895e523ab854a176a3"],
+"": []
+}

@@ -1,0 +1,23 @@
+{
+"A chick in the snow!": ["40498cf0fe29d5be58da85523484e427"],
+"A dog leaps and catches one!": ["ea16c4aefdcacc8618371e711dc74d4d"],
+"A tiny star lands in the garden next to {name}'s slippers.": ["de29d93888b7", 0.02, "{name}’s", 0.02, "e90be1e823ca"],
+"Behind a tall plum-blossom tree, they find the giant golden dragon curled up beside a quiet pond, covering its ears with its claws and squeezing its eyes shut.": ["f007520acd79"],
+"Crumble!": ["e2a67dab03a1f9a274bbd39168898a1e"],
+"Everybody slips and slides down the sparkly streets, and Grandpa Badger skates past on his tummy.": ["49bb4a7174c1be03ca5e48a21e5c9e85"],
+"He salutes with one stiff flipper, and off he goes.": ["b88720959a11669e039a9dfb690a6f07"],
+"Nell glows for the mice’s dinner.": ["87365e453d47a236ea5d14a20ca33bc8"],
+"Next, he paints his feathers with pink berry juice.": ["1f46f7c271f8"],
+"One night, a grumpy old comet crashes into a mountain and breaks into a million frosty specks.": ["755754a027294236aa85c6a7286b4850"],
+"The bottle said fizzy powder grows and grows while it’s warm!”": ["8bab9c07cea3bc059b8126115693308c"],
+"The sea whispers, “Hush, hush, hush,” against the raft.": ["3ea833cbd47833caa3fa99512d814944"],
+"Then {name} remembers the magic book of floating words, tucked safely in a pocket.": ["55e9c856b6614910c46c9df28d9e47fa", 0.02, "{name}", 0.02, "b33895cedd44983413a6191d779c72bd"],
+"To give off light.": ["c6407e22018b"],
+"Very slowly and carefully, the way real fossil hunters do, they uncover a long, curved neck bone.": ["04de6a83b9ed36f4eaed98449d2c9fe5"],
+"Where should {name} help everyone wait safely: behind a big boulder, or behind a big tree?": ["86d072bca5afc2f6ef694f800e69d0fa", 0.02, "{name}", 0.02, "8f09a1f486a90d316aeb8180d7dc2910"],
+"Winnie catches a moonbeam!": ["063daf0e96ed"],
+"surprised": ["f987f7a0190f"],
+"{name} looks, looks.": ["{name}", 0.02, "00425afc2d335cc254c2ab8851d34d1f"],
+"“Oh!” he squeaks, ducking behind a duck sock as if that might hide him.": ["e8e5d8866d55fb46dbd1df6c89c07d08"],
+"": []
+}

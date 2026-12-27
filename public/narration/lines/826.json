@@ -1,0 +1,20 @@
+{
+"A soft pillow for a chair.": ["4ca7982238a9"],
+"Even the mail carrier has a go.": ["b2e51c0f2eccb49c717d0bc38dfa3dc9"],
+"Everyone laughs with him, and he laughs loudest of all.": ["4c0de50fe906a151a9edfb604fc595af"],
+"How should {name} help her feel safe: sit very still and wait, or hum a soft song?": ["18b81272ab6d5cd486c9a38fb86bc702", 0.02, "{name}", 0.02, "be9d7e65581242913c9cf723d5d39af4"],
+"It sways toward the town square, where the market is.": ["9132e3a9c0f7b3fae7881d1be331fe87"],
+"Made by twisting threads over and under.": ["69432897d79c"],
+"One day, she will prick her finger and fall asleep!”": ["3fde264d2440c99c9bc122de1fb0306d"],
+"Out puffs the gray cloud, and it grows bigger and bigger!": ["c897d2411b0c"],
+"The Soup That Made Everyone a Year Older.": ["579d40406f317bbd8c63ffcf8373b565"],
+"The hot, sunny time of the year.": ["f5c82e5b955c"],
+"The island is moving!": ["05f0c7414b420c2eab0ec33073adfbec"],
+"Then look again,” says the mole.": ["0371ff433806c9011f8b7f928bf67193"],
+"Then the socks.": ["9d31bd142fd712895efae9336b88bb3b"],
+"What should {name} wear to the Moonflower Ballet: a sparkly tutu, or a crown of daisies?": ["331121c4d05fdbb6ac9448facaf85c9d", 0.02, "{name}", 0.02, "dab0001f3ce537de9f314f85065236b9"],
+"{name} pulls.": ["{name}", 0.03, "860650b626c0b50ed27fdc76a49c6a32"],
+"{name} puts the map in the chest.": ["{name}", 0.02, "d991a6d638d85bc0f874eec7a79b7075"],
+"“We went so fast!” say the others.": ["e54ff71941f0a2d0dc7d5f9d76b0728c"],
+"": []
+}

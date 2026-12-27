@@ -1,0 +1,21 @@
+{
+"A human!” squeal the monsters, and they dive behind the sofa in one wobbly, tangled heap.": ["3f38bbae26fe"],
+"Another bubble.": ["1ef6e73abd2706f6d42a8bca9933c171"],
+"For grown-ups: Leaving someone out can hurt a lot; a sorry and a seat at the table can fix what anger broke.": ["71c577abbeb3b7459130aa8ed837b249"],
+"From now on, everyone in Star City remembers to recycle, every single week.": ["fe60f250db714979fec7f9c1d8aa8ab0"],
+"In the middle stands Mr. Button, a kind old scarecrow with a patched hat.": ["963f80e0020bda7b3f199cc59408b2ba"],
+"Its wheel falls off!": ["69a2b9f6f56e9d28b88020a346c10147"],
+"It’s Granny Kite.": ["363856af488560f7da30c73031f39492"],
+"Now the whole room glows like stars.": ["149900f449a322bb5248766f2c3cdddf"],
+"People scramble for umbrellas, and a very indignant, very soggy cat takes shelter under a bench.": ["d9196625b811"],
+"The crew of nervous little mice builds a ship from an old soap box, with a red hanky for a sail.": ["328dfafce97eb530173a09ef1aa2c593"],
+"Then a giant green blow-up dinosaur pulls free from a front yard.": ["295d2171c2ddb89444602b86d4f2ca49"],
+"ZZZ!": ["e5f6044da8df8d7c5114db95be60cbff"],
+"{name} explains that it's a star, and everyone laughs so hard that the swing wobbles.": ["{name}", 0.02, "df11633ee70d"],
+"{name} picks up the lemonade bottle and reads the tiny writing on the label: “Extra fizzy.": ["{name}", 0.04, "44dee67ef057d81a59246be540ef0e04"],
+"{name} plays a jumpy song, and the jelly does its very best bounces.": ["{name}", 0.02, "3df84e776abda4a1187d44f14d4c7a1f"],
+"“A storm took my little one,” she says in a voice like rustling paper.": ["fff31156f1445713c28570ce22787e87"],
+"“It’s not naughty, it’s asleep,” says {name}.": ["81d94b59f09f08cc2ea664043c52f91d", 0.02, "{name}."],
+"“That way.”": ["af5c443d285b2776baba7a461ad7af34"],
+"": []
+}

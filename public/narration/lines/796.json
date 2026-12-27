@@ -1,0 +1,22 @@
+{
+"A meadow!": ["a7aafe58aca96544591b0d1bf6ff8843"],
+"Bump!": ["c57d89ee0041"],
+"But Marigold frowns.": ["fdf09b04f3fa6b4dbde81b6ba6a72cba"],
+"Caterpillars do this a few times as they grow, which is called molting.": ["7bd4f5d534d543dcd604e3805cf8cd51"],
+"Dream the bunny punches the tickets, click, click, and off they chug, right through the bedroom door into a land of toys.": ["54b70d5058203107bcbdc001e581aff7"],
+"Furniture with a flat top to put things on.": ["f40c354ba131"],
+"Hop in, {name}!”": ["a2f35dbb7a03", 0.15, "{name}."],
+"It sinks down, down, down into the deep, dark moon pond and disappears.": ["5e69b87ad334ec53932a8aa18d124eb8"],
+"It’s a cloud, shaped like a slipper.": ["a8362784fcae8fe8fc9fab44697ba774"],
+"Next obstacle: climb the tall ladder and rescue a toy kitten from the top.": ["b59196f137b1a2adfff57a4239cbba9a"],
+"On a tiny cloud sits a tiny star, sniffling.": ["c61921806dae8bc46c685965b8988a1e"],
+"Pink paint!": ["ac63a6d9e1c3"],
+"Suddenly, the stars begin to fall, one after another, tumbling down like sparkling raindrops!": ["bebe7a32d331"],
+"That one little candle is keeping the whole cupcake growing!": ["c953aab16391ecf4f4f0f82374ec662c"],
+"They push, they squeeze, they wiggle.": ["70ddfd0f551151eb96a7d61d9af18fa6"],
+"{name} finds a slipper.": ["{name}", 0.02, "813671c24190d56861b09176322f9c8f"],
+"{name} pats Mabel’s big blue nose.": ["{name}", 0.02, "108647f4ee8f"],
+"“Has anybody actually met him?”": ["219e25c9aec06c572dfdd31ed14ec49f"],
+"“Hmm,” says Munch thoughtfully.": ["cdfb4274e45a2c1351ed4a814bc6b9b0"],
+"": []
+}

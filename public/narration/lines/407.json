@@ -1,0 +1,17 @@
+{
+"A rubber ring on a wheel, or to get tired.": ["5a40db7346d5"],
+"And a tiny mouse arrives holding one single sprinkle above her head, looking tremendously proud of it.": ["3c20753c3d786a05761b1a6b3ac89f0e"],
+"At school, the class cheers for show-and-tell.": ["fde3e0bd1162"],
+"Baking day, {name}!": ["3afddb33102ab19b5ee66b652b0574ae", 0.15, "{name}."],
+"But helping is more important.”": ["c7c9e6109a618bb8fd8f4d9f6fc91d46"],
+"But something even more amazing is going to happen.": ["bd38308fac859e19f5ea319fb94cb0dd"],
+"First, Lumi tells the silliest joke in the galaxy.": ["0b9f6872ee867af7fecbd338c414d024"],
+"I just wanted the sea to stay close, so I wouldn’t be lonely.”": ["2fe0daa874f707acd88a270ed6b7b36c"],
+"Lumi is quiet for a long time.": ["0ce593ce5ebf260010113607a89bf69a"],
+"One night a big toad hops in.": ["32fb6409b825caea35519871fff0ce0b"],
+"Out comes a rock: “to sit on.”": ["bae62805945b0e64700e3af722a3e21b"],
+"Socks keep disappearing from {name}’s house: a striped one, a spotty one, one with a duck.": ["40db75bf6343fab633bddae4884a9a93", 0.02, "{name}’s", 0.02, "1d61f31bfc106bb03fb54dd119995a6a"],
+"The star shines on the tree again, and Santa's sleigh flies away.": ["6777f80c8844411c4bb6b7e3e22561cc"],
+"With a wink of magic, {name} shrinks to mouse size and meets Captain Whiskers, the bravest mouse in the house.": ["e8ccc239dab8f60842a9127074d0c9e4", 0.15, "{name}", 0.02, "ae75cc8b51e88e0bf36f4ddce9806725"],
+"": []
+}

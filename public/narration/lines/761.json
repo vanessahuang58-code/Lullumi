@@ -1,0 +1,23 @@
+{
+"A tiny gray cloud is floating right above Lumi the fox’s head, like a little hat made of weather.": ["e0e539ca1980cc4226aa649a30d97267"],
+"A tiny thing that grows into a plant.": ["04bee769221c"],
+"A woven container for carrying things.": ["8ac9d63ddc49"],
+"And {name} notices that the oasis always stays exactly inside its small, round shadow.": ["bf313e5f4b5fc1ed8d0dbf4e500cef14", 0.02, "{name}", 0.02, "119f8801cdd36d0e96cecc3737fb51d4"],
+"Bowls!": ["cdb739b937605b36865ff932ec37b807"],
+"Cold rocks.": ["c9493c6c026312755d6d7ede929effd6"],
+"Dream hops close, very gently.": ["32e2d9e7caf1b06ad5504f4497840911"],
+"Dream tries, and the storm shrinks!": ["5aec9e3bdf8ba61a7e8d239ea669e0a5"],
+"It chases Lumi’s fluffy tail!": ["02e12ee9ef73414119cb12f365efb91f"],
+"It fits perfectly on the very end of the tail.": ["4b477ed12d446485c137af7a05166e03"],
+"It’s bouncing toward the duck pond.": ["2b774b8d9248023124a79e90de51d20c"],
+"Now the pot isn’t empty.": ["51d6cf338e4974d7895882e04426c5d7"],
+"One night, Papa gets lost in a starry fog.": ["077f1166da6c1320c794736e009514a7"],
+"Roll, roll.": ["b151cabd24e7625c82fd50b71951a800"],
+"The next day, Nell is wrapped in tissue paper, tucked into a shoebox and carried up the creaky stairs to the attic.": ["ff4157650dc7fed9c41cc0aea49b93ed"],
+"The toast flies straight out of the open window, over the roof, over the chimney and right out of sight!": ["7566b8f008218129d8839f1a5a330479"],
+"There’s no tail bone anywhere.": ["ede476ec76068ac3490790047174a27c"],
+"{name} finds a trail of fluffy lint.": ["{name}", 0.02, "cba838fda864a3c4dd317f0363e66f0c"],
+"“Can I hold it?” asks {name}.": ["c804d626d7579d54ade9c1f23796ab14", 0.02, "{name}."],
+"“Just as I thought.": ["428fcb7a253a838e1724f7314684e626"],
+"": []
+}

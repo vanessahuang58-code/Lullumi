@@ -1,0 +1,22 @@
+{
+"A shiny gray color, like a spoon.": ["ba4e17498d57"],
+"An old crooked house in the woods whispers, “{name}…": ["76cfb66fb786d2060a8c454a3935d47f", 0.02, "{name}."],
+"And with every street it travels, the spaghetti grows bigger.": ["db766c6dd4d8e446c6cb96d3b324535c"],
+"Before long there are fireflies on the ceiling, fireflies on the curtains, fireflies in the slippers and one perched on the tip of Wobble’s nose, making him go cross-eyed.": ["95fa73e50439e9e9da48b99b39d6a9e9"],
+"But the very tip of the tail is missing.": ["42b0e133aaac155b10bceadbebed6625"],
+"Droopy eyes.": ["d947cc9891d77205570393fd0ae56222"],
+"Grandma gives {name} some super stretchy gum.": ["79788bcc9b68d4adcb1e796c6784bf72", 0.02, "{name}", 0.02, "aad61804f24df49c40c98ccf461b273d"],
+"His babies are hungry.": ["8ad180e8178d6a00deba22cbf3951d6a"],
+"In the morning, the socks are ready.": ["d244f1523b50ce0d283ad0bb219892c6"],
+"It looks around and yawns an enormous, gray, rumbly yawn.": ["1f03dfe8b6ad6d59c9927fd1b387ce8c"],
+"It’s the gray crayon.": ["71e85e9f63974397b40f8ec343faf3d0"],
+"Let go… float.": ["ce21ca1269ebe0755a3fe1a02d45ea70"],
+"So they climb down and fix Turbotron’s wheel together, twist, twist, click.": ["7f228ce0f3ef8eb437e9f5920aad486e"],
+"The Moon Train’s brakes are broken, and it’s racing faster and faster toward Star Bridge, which is closed for repairs!": ["7fb208d0d7fe23dbcac70521291c38fa"],
+"What Tiny is like.": ["454af014dda4"],
+"gate": ["b7a19e26976e"],
+"through the tall, wet grass,": ["d00e4dfbb5a2"],
+"{name} climbs the creaky stairs, opens the dusty shoebox and carries Nell carefully down to Pip’s room.": ["{name}", 0.02, "0d7a3df935cacbeed225aa664976d357"],
+"{name} finds something pointy and shiny poking out of the dirt.": ["{name}", 0.02, "2046192d954feb0b8dad9353f9d335a0"],
+"": []
+}

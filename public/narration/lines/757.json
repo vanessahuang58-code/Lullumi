@@ -1,0 +1,22 @@
+{
+"A squirrel is hiding something behind its back.": ["3c8443e95ad40c9d27067d3cfad72b7e"],
+"Again!”": ["048e64938576ff7ce840df42ac9b93d9"],
+"Back in the bedroom, the train is small again, sitting on the floor as if nothing happened.": ["5300bb6e86e4ab93771ac689d488229c"],
+"Bananas are blue.": ["56d292687c39ffbda1087bc299f9ec5b"],
+"Chompy munches it all up.": ["35c9bce0a87cda86e746acd487a95262"],
+"In the candy cane forest, some little bunnies are hungry.": ["d6a457c3339cb6a2faf763e4b2409261"],
+"Plop!": ["5c195b5b11a6b949e8bffbaeefa000f3"],
+"Search the shelves, and please, shhh, don’t rattle the jars.": ["bb74f4daa1021c7d806104b26f875951"],
+"She gives them oranges for good luck.": ["e3cf4087a54a"],
+"The dark is just the sky tucking us in.”": ["8c8380ba90ef"],
+"The ice roses have no smell.": ["2d04d4635057e1145465c69eb625f82a"],
+"The pants stop!": ["e3644cdde84ff43772da6230d64f0d60"],
+"The second slipper is drifting across the pond, and a frog is perched in it like a proud ship’s captain surveying the seas.": ["8a700901bc93004564b60a63f569269e"],
+"Well, almost normally.": ["97857f842fc6c59dce94af7567129107"],
+"You weren’t too small.": ["b4164018c8ea8757bc4a19bc3cfb7ff4"],
+"{name}’s lip wobbles, and big, hot tears roll down.": ["{name}’s", 0.02, "38238a0707671ca902597f604fe269bc"],
+"“Basil!” says {name}, holding up a pot.": ["cc25d52e620037777b0d0cc4e8216e6f", 0.02, "{name}", 0.15, "1eb1894cf8f634d5e30392d57b3093f6"],
+"“Hello?” calls {name}.": ["03c6d4d1558e5b896022771f17a686b7", 0.02, "{name}."],
+"“You were super before,” says {name}.": ["7985c044def8f5ff02bf6eda9c9a8c52", 0.02, "{name}."],
+"": []
+}

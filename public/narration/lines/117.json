@@ -1,0 +1,23 @@
+{
+"At the top, the dewdrop is too far to reach.": ["815e1401d672"],
+"But then the tunnel ends at a big wall of tangled roots.": ["5ba12073938525596f1df0dedf0f46d8"],
+"By yourself.": ["979bf78c5901"],
+"Crackle!": ["17a5d990efb308343f63c7e235aa0207"],
+"Far away across the dunes, something is shimmering: tall, feathery palm trees and a cool, sparkling blue pond.": ["8a1e5847dff160dd8076406767fa58c3"],
+"For grown-ups: Big problems feel smaller when everyone helps.": ["a772bfcf87e27fd7cb4a221d2e72108a"],
+"Goodnight, Jack.": ["eae62582b31c9e8a08f1abc6e405eda4"],
+"It feels cool and smooth in Lumi’s paws, like a round, polished pebble made entirely of music.": ["ba54f4cbc0f0"],
+"Stars are tangled in a curly tree, and {name} picks them gently, one by one, into a basket.": ["60f049125ff7", 0.02, "{name}", 0.04, "13d95460355c"],
+"The lantern glows bright and warm, just as it used to.": ["2cb472734a3607edcf000a10b5f23d61"],
+"They drift over the zoo.": ["92331aa1131669d716599ac9344b438a"],
+"They follow the treasure sign.": ["aef693bf86df7baf8cf5b8f671ebbe16"],
+"Three round owls are sitting on a moon swing.": ["8ad6797e34e2"],
+"Toast rains down on the town square, and people run out with butter knives.": ["30efd840e9f16069fe259a98ed15a231"],
+"You’re welcome!": ["5f8b9d7a92ae00c68ed1d6ddbf176467"],
+"{name} follows a trail of fluff to the washer.": ["{name}", 0.02, "da6d835d75f2cff899fd722ad80566a0"],
+"{name} gives two round tummies a gentle rub.": ["{name}", 0.02, "6cb1fdc78a6faad700be85a265c10919"],
+"{name} leads a parade dance down the street, and the whole town joins in.": ["{name}", 0.02, "a035844f82de75133daa255cb5f33f3d"],
+"{name}'s heart pounds.": ["{name}’s", 0.02, "0c40f2e58ca2"],
+"“Goodnight, puppies,” whispers {name}.": ["2d0dab4cc0ae19a1a6cffd1d9fec8c1d", 0.02, "{name}."],
+"": []
+}

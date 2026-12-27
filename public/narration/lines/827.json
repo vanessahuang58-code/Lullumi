@@ -1,0 +1,17 @@
+{
+"A grumpy cloud gathers overhead.": ["46f715d98e2acdebac64c7083a224612"],
+"A little paper moth flutters at the window.": ["95f49135c982168c7befff409a309aad"],
+"And the echo answers, all by itself: “YOU’RE WELCOME!”": ["93e14923e135ea52ac9cf75c1592ad4e"],
+"As {name} heads home through the puddles, the crooked chimney whistles a cheerful goodbye tune.": ["342b6ae99b9b", 0.02, "{name}", 0.02, "c9b82bbb1928"],
+"If the magic isn’t undone by midnight, it will stay forever!": ["86977ed07a1dbe58a29356cbd24887e5"],
+"Jack lives in a tiny cottage with his mum and an old cow called Milky White, who doesn’t give milk anymore, not even a drop.": ["e0fbf83ef39bb1d0d62b14b9d5cbd5a8"],
+"No spot could ever find me back here, behind the strawberry yogurt and the leftover peas.": ["34ff47fb8403c449affaf352ac2e58d9"],
+"One mole.”": ["2103e9db24507665418798d43678bef0"],
+"The magic Christmas Star on top of the tallest tree has disappeared!": ["19caa0f047a6be9c32ead16463f3ef8f"],
+"They’re all explorers!": ["80058184d06f61b050ca0e953171a18e"],
+"{name} and Lumi follow.": ["{name}", 0.02, "0ac988b43bb4142776d49e3308b27279"],
+"{name} stops to help a little kid catch hers.": ["{name}", 0.02, "54289c23fa9fcb60da32159e1b62011f"],
+"“I was squished in that jar for so long,” it sniffles.": ["72b7beacb75f"],
+"“I'm so sorry,” says {name}, and opens every jar.": ["64bde16f3900", 0.02, "{name}", 0.15, "e7ce7c7eacc4"],
+"": []
+}

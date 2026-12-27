@@ -1,0 +1,23 @@
+{
+"A tiny star lands in the garden, right by {name}'s feet.": ["912d6eef424f", 0.02, "{name}’s", 0.02, "d5c510b47d95"],
+"I saw your golden friend hurry toward the pond.”": ["d77a9f5d2c9e"],
+"Lumi the fox and Dream the bunny bounce first.": ["f5631fefba8d3e993bdedff4f1b357e0"],
+"One night, while Thumbelina is sleeping, a big toad hops through the window.": ["0dc6413fb847a707b490621272e94ec5"],
+"One, two, three, lift!": ["b808d89c58dcec0d9e6e2fdc37eccac3"],
+"She hums a deep, soft song, “Hmmm, hmmm,” that rolls over the rooftops like a warm blanket being shaken out, and one by one, every window goes dark as the whole town settles down to sleep.": ["49ffdefb2273"],
+"Slowly.": ["dc5270d7d219e25d8630fe82cd86ab19"],
+"Super Gus the bear is the most famous hero in Star City.": ["797d28ac48aeb81565fa0f357b4c898c"],
+"The apples think I’ve gone completely bananas, which is rude but technically true.": ["f7e891d07c2ad25e8a80609a80351410"],
+"The dog zooms out of the room like a furry rocket.": ["cf16bde4cc29"],
+"The lantern needs a spark.": ["4c69a94bd1c2"],
+"Then {name} spots something on the ice cream van: a giant plastic cone on the roof.": ["748849df8dbf2cfc3f57e0a1894f4038", 0.02, "{name}", 0.02, "d35fabd13da75e38c5dc06ee1c21e325"],
+"There is only one onion left in the cupboard.": ["877dfa42349a220927978f67ce0f544e"],
+"They float gently back down.": ["9f437c836d8f5c1f812d3e329172d0dd"],
+"They make a ladder of ribbons, one ribbon at a time.": ["873d4b380236281724b902cffb5b0d61"],
+"When {name} reaches in to grab it, golden sparkles swirl all around.": ["e1fe543e4eaa", 0.02, "{name}", 0.05, "755dd3f59dd1"],
+"Wobble, wobble… a Mess Monster!": ["b7deed17655e649a3db5b4db3a0e15b2"],
+"tomato": ["0129ce5a4413"],
+"{name} looks closely.": ["{name}", 0.02, "2bb84bc58f89374856afe63d15fe880d"],
+"“I don’t think he’s scary,” says {name} slowly.": ["6f542098aeb76c4238b83b4465a4235d", 0.02, "{name}", 0.02, "8bcb75d331a45c983bcc104c95b268ec"],
+"": []
+}

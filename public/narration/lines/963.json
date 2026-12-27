@@ -1,0 +1,21 @@
+{
+"A soft wind blows across the field.": ["ff6a60f4ea64a26df70c647f4c42bfca"],
+"A squeaky sound, like an old door.": ["3b7ddf547ca1"],
+"Down the river!": ["4e263e2ffa871c3c9b5d45c63ec3bc9a"],
+"In Snoozeville, the Moon hums a lullaby, and everyone falls asleep.": ["7f83125fdd9019ac43c6907e340dd719"],
+"Its light is dim and flickery.": ["572d92508467d0dd92b9ab378a3dc86c"],
+"Listen: it starts “igloo”.": ["b2621721240d"],
+"Lumi liked to do everything alone.": ["fc5a0b81b4f600d2f7b00caec29e5dbb"],
+"Lumi puts in a fresh candle.": ["29b415a0999cba41cb643f5819bf133f"],
+"Luna the wolf pup tries to hold him back.": ["4e01fa5ac17b7e7eff5aff116fec455d"],
+"Munch lands on Dream’s nose.": ["4984dcf97f0723a31f24532e86fdd1f2"],
+"Nothing works!": ["81f63923a83b04065dd18c90ed2d49a6"],
+"Nova fixes a robot.": ["31ffc08a256be265e9c21b7c9c22b2ec"],
+"Practice, practice, {name}!": ["cfda16321d81fde98ae9391a42e6decf", 0.15, "{name}."],
+"That’s funny!": ["481f6b7e6b8d5af1ed22148b8a7913fa"],
+"The oasis stops!": ["e1abcf2bbcf36a4b8551c3d7abd34a22"],
+"Up, up they sail through the bright blue sky, past giant fluffy clouds, with the elephant cloud trumpeting happily beside them.": ["ab79a3a7a0dd"],
+"{name} looks very closely at the toaster’s dial.": ["{name}", 0.02, "1340478b43a99ee89eb8532b77ee4aa2"],
+"“I thought it was an egg!”": ["08a67ecb7353"],
+"": []
+}

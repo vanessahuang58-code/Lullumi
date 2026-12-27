@@ -1,0 +1,20 @@
+{
+"A bus drives in a circle.": ["a744f2e29cbeccadc35fc59b66207d12"],
+"At the reef’s cleaning station, a big grouper opens its mouth wide, and tiny striped shrimp hop inside to pick its teeth clean.": ["c31bc77ab0a32c1e3378b6c382f6a7b5"],
+"But one morning, Mother Moonwick finds the ribbon ladder under the bed.": ["96cdb97035ea76dceba0d3b7ef0ffb5c"],
+"Deepa glows!": ["696763ff0ae2"],
+"Everyone stares at her tusk.": ["81935db63434"],
+"Friends bring lights.": ["eb456fb0994849e6aed4889b1efd75f7"],
+"If {name} and Lumi the fox pass all three tests, they get their very first real capes, with their names stitched in gold.": ["27aec65dd24b020e344b655c13708f34", 0.02, "{name}", 0.02, "2d446b8ab96315cebfc8bd1ae993ce42"],
+"It’s true, look it up!”": ["668e60ac0dd3"],
+"Popcorn sled!": ["a52a863dde71ef998d407eafbeedf843"],
+"That says “star”.": ["68251c6fce30"],
+"The yawn floats out, stretches, and wiggles home where it belongs.": ["ff527154ddce348a5475367c910dab8c"],
+"Then {name} spots something at the very bottom of the clock: a tiny door, no bigger than a cookie.": ["5437555759e035e1761082ae6a8110b3", 0.02, "{name}", 0.02, "687cbe808e222df5c8345b492891497f"],
+"To feel uneasy about what might happen.": ["d7e62ae470d7"],
+"{name} and Nova build a robot called Bolt, from a toaster and roller skates.": ["{name}", 0.02, "0d47837aa25a205c1aa57a593d7ce35a"],
+"“I don’t need anybody,” he brags.": ["9544dac07ba67a7b43a768f8362dcac3"],
+"“I'm sorry.": ["03f22435bbd8"],
+"“Let’s do it all together!”": ["f7a2a59aacc879b8b9e8050e7c29ac13"],
+"": []
+}

@@ -1,0 +1,23 @@
+{
+"Best friends with everyone in the sea.": ["4fc1ff96930d"],
+"But then three tiny baby rats peek out from a matchbox bed, their tummies rumbling loudly in the silence.": ["4ee805b4a5a24c23cee2dd6622017dec"],
+"Bzzz!": ["48b3257c8c3e723f3952e0294f841467"],
+"He’s a long way in front.": ["5b5f842668fd0d7a01b5997b8b6e8085"],
+"His new doormat says COME IN.": ["6ccb02bd21abe20729ede200f9858a14"],
+"It sways slowly toward the town square, where all the market stalls are.": ["51e01c6feacd3c07e7339580bbf72735"],
+"Max looks closely.": ["e4e3ee3165c2842f3df11683243024ae"],
+"One day, {name} and Lumi the fox float by in a balloon.": ["ef44456fa9048ea6c5b065bd35e3b942", 0.15, "{name}", 0.02, "c74a8fc8d9f4e304b3b2b27dc906fa5b"],
+"One of them politely offers them a fish from its big, stretchy beak, as a welcome gift.": ["f2c6d81b27dfaf070bd055db9ef96282"],
+"One penguin stops.": ["3d98f022d1941ca46c3623d304744e20"],
+"Please, someone must come and keep me company.”": ["38dab39448a3900073e42895a91bdc1c"],
+"Silly lights!": ["76f5af69c15fa234ad7922e42f16b2bb"],
+"Soon it is as big as a bus, rolling down the street!": ["4f2152e8248b7fefd67d4092b28b7b04"],
+"The Giant has never had guests before.": ["076b372eedac2ca5264c2f3ff6c10dbc"],
+"The stars lean in to listen.": ["35ec7c82f81d1f586ef4a1c7619c1c1f"],
+"Then Dream says how she feels.": ["61e66e171c3db9332daacc58cac47d3e"],
+"They find Octopus in a rocky cave.": ["0c45c3964f68"],
+"What should {name} and Rapunzel do first: braid her long glowing hair, or play hide-and-seek in the tower?": ["d16b070ef6b2a69cc62e95a9187d47df", 0.02, "{name}", 0.02, "f7673ef8e27af22ad87d1dee373881e4"],
+"{name} sticks a seagull feather on top, like a flag.": ["{name}", 0.02, "74680312b2a59bee23d76c510a168fe3"],
+"“See how flat it is?”": ["60e90e0c0ff9b9fd47008670873b568c"],
+"": []
+}

@@ -1,0 +1,23 @@
+{
+"A little \"hic!\" your body makes by itself.": ["d60dd3e263f8"],
+"A soft, cuddly toy bear.": ["d4cf3d15a2b2"],
+"Deep in the woods stands an old crooked house.": ["dc5947cc4a556f1cf4cec7b31a229a0a"],
+"Dream’s long ears pop straight up like two exclamation marks.": ["5352250e5d44cdd94280a6d60814ba8b"],
+"Grandpa’s legs kick and twirl and jiggle and wiggle.": ["7611bb05d772caf0dfa2cf56a61db517"],
+"He feels a little bit better.": ["b21d3c0814fce9d02646c9a5800f0c33"],
+"In the morning, Grandpa’s coat won’t close, Dream’s backpack spills everywhere, and Grandpa’s trousers fall right down at breakfast!": ["c4d0f77c7938e9a8333650609f9ee8a8"],
+"Learns that great leaders listen.": ["be867f1246dc"],
+"More toast.": ["833324437736dfb151591fa189da3b9d"],
+"Saturn’s rings droop like old string, and Mars looks pale and tired.": ["cdb5165e5bdd93e158230f1e287c52bd"],
+"Soon the tunnel splits three ways, with old wooden signposts.": ["455de17ea339c2502d6bd286bb852f43"],
+"The music starts, and the jelly starts to wobble, all by itself!": ["6298c4240a3e1b9134a982eca6fdde29"],
+"The second slipper is drifting across the pond, and a frog is sitting in it like a captain in a boat.": ["b356def5b02117fa1f47879ae03c1703"],
+"Then they hear a big, deep, rumbly sound coming from the front of the island, rising and falling, rising and falling, very slowly.": ["fb99e43bf867c353b31023aaa4520805"],
+"Three little bunnies huddle together in the dark.": ["a34ad77b61e2"],
+"What should {name} have at the tea party: a tiny pink cake, or a tiny cup of cocoa?": ["492e2a2fca4c8e70a5bb548ec27a18ff", 0.02, "{name}", 0.02, "36e76ae7ba4b497b161ca57d0f890fef"],
+"You’re important too.”": ["2338f77d9575a40a9f250e847e118151"],
+"fish": ["68733a311b01"],
+"{name} sees his big mustache twitch.": ["{name}", 0.02, "609c7f6bcf053fee7fe0fff2611e2164"],
+"“Ten-year-olds wash the dishes!”": ["f0e9a29a236d54ed401a271673795aa0"],
+"": []
+}

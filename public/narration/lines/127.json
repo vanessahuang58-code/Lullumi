@@ -1,0 +1,23 @@
+{
+"A dead end.": ["aa144cd763aa69f8b8a8a103eea4b2e9"],
+"At supper time, there’s a knock at the door.": ["c7ec0a71375ce33f29d6e45caa89f787"],
+"Bolt is a bit wobbly.": ["49f2fc00f6eab40458b64afa7e71ed79"],
+"But how can they possibly reach the moon, so impossibly far away?": ["a00bf3fc8e46279c1ded6cb677986090"],
+"Dream the bunny blows a dandelion.": ["48a95203f8dea293e38c56605692e031"],
+"For grown-ups: Getting to know someone can melt a fear, and big and small friends can help each other.": ["b324c73237b7e6c10bfe2ba330af8933"],
+"Lumi carries the bag and reads the map.": ["67f9d1f1f75b3d5ea8f397faa5a1ce62"],
+"Lumi the fox has a superpower called Super-Glow.": ["a1b315a37d52fdadb7e4ccd967b84842"],
+"Outside, the owls are wide awake, and the frogs are fidgeting restlessly on their lily pads.": ["e4f8189389d7"],
+"Pip sniffles, but still cries.": ["5f32cda326d9617b65337c8d4a07cbd7"],
+"The first snow is falling and every animal is tucked in for winter, except Bramble the bear, who tosses and turns all night.": ["2c779033d7bb46f85634139fe9d56f0a"],
+"Then it draws their path.": ["d0088375c6cdd6ee8ef88322262e29ec"],
+"They heard about the family and came to help, just as {name} and Jingle helped them.": ["196727877f83ee6c142503872d2f5f64", 0.02, "{name}", 0.02, "b3cf3b0432d9b08f6174ab0fa3b5afeb"],
+"They’ve decided that bouncing is the very best thing in the world!": ["aabea89551c98e718e5ca071ae734332"],
+"When they visit the next flower, some pollen rubs off, and that helps the plant make seeds and fruit.": ["35c41edce9e051001861196cf2a8386a"],
+"penguin": ["215ceca54ffb"],
+"{name}, Lumi and Dream run to the beach with buckets and spades.": ["{name}", 0.15, "ee7109942f4acf3212964d2314badb41"],
+"“It isn’t a mustache at all!” laughs {name}.": ["647101ecc1456de19cd149daa72bb4fb", 0.02, "{name}."],
+"“It’s the coziest bed I’ve ever had,” the hedgehog mumbles, without opening a single eye.": ["1cebea4a9b8bbf286d6942a460974c1b"],
+"“Upside down sounds like ‘arrived’ in Chinese,” she says.": ["3132f4a173a62f37489b2c87d958ba00"],
+"": []
+}

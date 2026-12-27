@@ -1,0 +1,18 @@
+{
+"A deep, round container for cooking or plants.": ["1dec58d770a6"],
+"But {name} points outside.": ["fb6a95be0a36", 0.02, "{name}", 0.03, "2c5cbbbcb10f"],
+"First, Mother Moonwick has to pack.": ["badf3bf1361d1e960b80ec8e17a78c1e"],
+"Luna holds out a broom.": ["412a5832e2ceee1d722afbae2d8d77b9"],
+"Next is the garden square.": ["b411c3a64181c786d3e7676a6ab3d89b"],
+"One dream is about pancakes.": ["09741fd0b78f5bcce1ee0df4c35f2712"],
+"Out comes a caterpillar called Munch!": ["74c52272dec6db17272876235169088a"],
+"Sid zooms round and round the whole town, his shell spinning like a wheel, eyes wobbling.": ["9217f255a7e465095a1d8a17b4805047"],
+"Slowly they follow the glowing path out.": ["fabdfac3ab7f9a2ca16ee1be0c6b3573"],
+"So {name} pats the mossy shell gently and sings, “Wake up, sleepy turtle, wake up.”": ["a68a6a7e2efb5910cfeca87aefbdf201", 0.02, "{name}", 0.02, "9a5390e7024623f99956f56c5279419a"],
+"The waves roll all the way back up the beach, sparkling.": ["60b94bbf411861b10344dd963be18b7a"],
+"They push the gate open.": ["9ee5c07d9bdf14604ef15332eab5c6b6"],
+"{name} and the friends float home on a soft cloud.": ["{name}", 0.02, "afddb1edb1ce7a884fb0126633e6d5b9"],
+"{name}, Lumi and Dream find a map in a bottle.": ["{name}", 0.15, "0a56d64922e47d3e1cf8e8905babfa65"],
+"{name}, Lumi the fox, Dream the bunny, Nova the cat and Luna the wolf pup spread out a blanket and open the sandwiches.": ["{name}", 0.15, "31e4e509a5311697dc310c3ed3b63022"],
+"": []
+}

@@ -1,0 +1,20 @@
+{
+"A little bug that glows in the dark.": ["39459ebe6539"],
+"At bedtime, Marigold reads the frog a story, just like she promised.": ["23587c004c3828a6520101c16ea36a4e"],
+"Creak, creak.": ["a532d8c47031d3a30fe0d608ff27a922"],
+"His long beard is sprinkled with stardust, and he's holding a cracked golden lantern.": ["dc5b4e527bb0"],
+"How should {name} send the slippers up: with a gentle wish or a tiny tug?": ["5988070137f6a3c9c9609df3cf34beea", 0.02, "{name}", 0.02, "3b94193dff8c1b5041e755122b2b059c"],
+"How should {name} steer the button boat: with a sewing-pin paddle, or by blowing on the sail?": ["86f91e181f8c6f072fdec4c32a2d9255", 0.02, "{name}", 0.02, "397d6241b8981c8c8e0fa968a124a49f"],
+"It falls down!": ["bffda958f9a5dacca9352ca57ac3839f"],
+"It’s a rainy Saturday.": ["20de904e8a35b68d187843766cd0a60f"],
+"Soon the Mess Monster is as big as a bus, rolling down the street and scooping up bikes, rubbish bins and a garden gnome.": ["8280d5aab8ca9d2f08cc243d8f74896e"],
+"The mayor’s mustache is rainbow-striped!": ["63f27976a8607ff2b74d04597f016e75"],
+"They try again, holding their plates up high.": ["d2c8d955a30b9439aabf0c7addac666e"],
+"Toss!": ["cc72b1e7571c84c8d6a56cd9f0bb5d11"],
+"We’re the slowest boat in the world!”": ["572a84465c84d5ca99293c6c8993c894"],
+"{name} opens wide, stretches both arms and tries again and again, but not even the smallest yawn appears.": ["{name}", 0.03, "011ef9cd372bf09aa39e35e34b9faffb"],
+"“Bye, crab!”": ["8c15848d3c391e52af05e95740f5af7e"],
+"“Hello, whale!” they shout, and the whale waves a flipper.": ["7f642846561b979c12b5a62f2bb48812"],
+"“Your cherry is missing!”": ["15a84d6595c0a19febe67250522df716"],
+"": []
+}

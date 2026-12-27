@@ -1,0 +1,17 @@
+{
+"At the sea, a pod of dolphins leaps and whistles.": ["343b4d28a55307482ea5ce37127abd5e"],
+"Boo-Boo giggles, and the lantern bursts into a warm orange glow!": ["cdb5ed515bc8"],
+"Bramble’s toes feel toasty now.": ["04c11213fdd533a4db2eb504ff1f9e12"],
+"But in the cave, Bramble the bear tosses and turns.": ["c0b85879c64e8aa9e32ef65ee7b0093d"],
+"Coconuts float across the sea!": ["d4314ba682edd2aac721473a0f25fa03"],
+"Dream adds bouncy sprinkles.": ["c26a998bde21f263bb7fef6988283887"],
+"Full of curls, like springs.": ["313d5e3540f8"],
+"If the train goes round it, it will slow right down, all by itself!”": ["cb80c4febb2e9443d2d349dc03c7d156"],
+"Moss gallops over hills made of snowy clouds.": ["efb6cca7bda8a12fcc74c10206bded13"],
+"Soon the whole house is gray and droopy.": ["c343ce4e0775552cc62d00f029938dd8"],
+"Zip floats slowly with the friends.": ["0b35b97c144cba97b946f2fa09c161c5"],
+"{name} opens a big cardboard box.": ["{name}", 0.06, "63f4bb63034a"],
+"{name} sits in the very last car and waves at everything they pass.": ["{name}", 0.02, "8583c36e9698fab15e0c448e6b9b6763"],
+"“We’ll help,” says {name}.": ["69fb797777f48a1ce3dc327620afe45f", 0.02, "{name}."],
+"": []
+}

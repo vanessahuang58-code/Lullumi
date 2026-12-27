@@ -1,0 +1,22 @@
+{
+"Coral sings, the coral glows every color, and Octopus plays eight drums.": ["b492c1c3843a"],
+"She stopped, puffing, and spun around.": ["542cb7e25116"],
+"Cross-eyes, tongue out, ears flat!": ["3d4521915a88792742a1c643be01bac5"],
+"Every evening, as {name}, Lumi the fox and Dream the bunny pass by on their way home, it whispers their names: “{name}…": ["d7bf85ba3ba6c706a7f3da79cb55f0ce", 0.02, "{name}", 0.15, "53ba63e2bbffbf28eab895f12b4eb67c", 0.02, "{name}."],
+"Everyone holds the blanket tight at the bottom.": ["bb166da0d4dbd6df03809013e8aa52dd"],
+"Everyone makes a very serious face.": ["ab0235228a0eb3d8826af487c675f693"],
+"He snuggles in and smiles.": ["488ac7a9f6be92c94b31dd362f7d9edc"],
+"He takes a big breath, squeezes his eyes shut and puffs.": ["89d2901e5a215cc4de46ad98e402b89f"],
+"Lumi climbs the big oak tree to reach the best branch, holding on with just one paw.": ["66a5db68763ac9698b475b9882ceaca6"],
+"Marbles roll and clack all around them.": ["cbe6e7e767b59bc82dbde1d60699f42a"],
+"Nell is a little night light shaped like a moon.": ["e70c7ba39fd84102e7aa6378ce60f409"],
+"She stopped, puffing, and spun around.": ["8e28597a3be274d9eb9e37acbc4f4b7d"],
+"The Penguin Who Wanted to Be a Flamingo.": ["e195e3a484be"],
+"The hedgehog yawns and points.": ["d6f7157c34ce986fb9492519cdea4e72"],
+"The judges give {name} a prize for Never Giving Up.": ["adc82ff41cd5de0ae262d4743975d5dc", 0.02, "{name}", 0.05, "3e522ef7dca739236c8d5471a34c1200"],
+"Their socks never match, but {name} and Fuzzwick do!": ["d3483f6916c68d555c2f1278c2156662", 0.02, "{name}", 0.02, "2d70214d9cc785a3968d701634917baf"],
+"{name} and Fuzzwick are a pair.": ["{name}", 0.02, "232c241212fc9f282c713cb5cd4ff4e8"],
+"“Missing Pip means Pip matters,” says {name}.": ["d37ab13d8a28c2d49b8070bcf7804299", 0.02, "{name}."],
+"“Why do we have to sleep?” asks {name}.": ["aa11e5de99c0019ebddb6c9f8f8b3492", 0.02, "{name}."],
+"": []
+}

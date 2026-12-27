@@ -1,0 +1,23 @@
+{
+"A sock!": ["937ee31087b84d437128666da7969c1d"],
+"At the fair, Grandma gives {name} a piece of her old-fashioned Super Stretch Bubblegum.": ["29125d3c9e9a7e53ef56b8774a9a4110", 0.02, "{name}", 0.02, "b8225abf65a51158be5dfd67d5d56fd1"],
+"Chasing a bouncing dinosaur won’t work, so {name} takes a calm breath and holds out a lollipop instead.": ["0528943a0ecbc06cbe85145277656b22", 0.02, "{name}", 0.03, "7b1d712a2e02874235f2417d271a47a9"],
+"Grandpa’s pants!": ["db3cfb6e4bdcbd70e929e0349fcd9cfa"],
+"In a magic mirror, she sees the star-roses drooping.": ["15b742b739d982e257fde17728ae2181"],
+"It’s wet!": ["ef612580520115e3beb1f273ba41d7a3"],
+"Now Bolt asks everyone, “What do you need?”": ["92fc3aecc8f95386efabfecc60558c4e"],
+"Share the cheese!": ["9ee904df9f6690255825d170e30c2bf8"],
+"So {name} gives him a fuzzy sock instead.": ["fa4ccbb1e9768df1ffddbef158a1baed", 0.02, "{name}", 0.02, "f6a18b06c00cb8af996a583649ef26ac"],
+"Someone who takes things that aren’t theirs.": ["f273969a49b6"],
+"Something is tapping upstairs.": ["4199f279079846a5e55ac7f813b66f0e"],
+"The Giant Cupcake That Ate the Town.": ["3d3e1e3ea0a34902cb248a487be51e48"],
+"The Pants That Wouldn’t Stop Dancing.": ["ae106129b0a046b8c6e0154585ce8ed2"],
+"The dotted line leads into the Whispering Woods, where the trees almost touch the clouds.": ["888521c268ef55b20eff72873a0133ce"],
+"The island rumbles.": ["987bf505e532996a0b589c34617b513a"],
+"The librarian is an old owl called Mrs. Hush.": ["f7e258c8327a8c8c6c9af7cbe99a1877"],
+"The owls close their eyes, and the frogs grow quiet.": ["b9b163353040"],
+"{name} takes it out of a pocket and holds it up to the gap, turning it this way and that.": ["{name}", 0.02, "cba0339185ca9f2573935dfae780ca27"],
+"{name} ties Rex’s soft blanket on like a cape.": ["{name}", 0.02, "d353405bc562d70dda5c9e51c409c5d3"],
+"“All these things are just lost!": ["946a5e406c5b20dc56f77af020f590b0"],
+"": []
+}

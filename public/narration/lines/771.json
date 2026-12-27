@@ -1,0 +1,23 @@
+{
+"A little cold, or really great.": ["02840630e966"],
+"And he feels sadder and smaller every day.": ["d42843ff9abd5f80672930a731402dc9"],
+"Goodbye!": ["bebc99b04258780a813c9c9b1e4ccb60"],
+"If nobody fixes this soon, the whole town will drift off into the sky forever!": ["fcd8e1725d6d3d221edf99b4f61f1b31"],
+"Just springs, and a lost sock.": ["dbc6b246624eeaa0b15dc7b0c917cbb1"],
+"Nova.": ["e911cec68815"],
+"Now it’s drifting toward the Pointy Pine Forest, with its sharp treetops.": ["5cce49e9e7313f734b18b47eee2dc793"],
+"Run, doggy!": ["16af8f933f5d"],
+"The little cloud is grumpy too.": ["ba3cef1e568fddca468856a774c8064e"],
+"The oasis is hiding from the hot sun!": ["7e3dd0a6c9e8504846a5f1c1da44c888"],
+"The wheat whispers, “Hush, hush.”": ["28c5157d57ca1d78c9ce35f6b5e4a58a"],
+"They try to get out.": ["65fac2ef8a4ea720e16e3b9f5edf7ff1"],
+"To walk quietly on your toes.": ["3d21d9341307"],
+"Too fast, Zip!": ["7458f52da73c5a36ec0fa5345a60b4fb"],
+"Wobble!": ["eab0c9493bb758b5c281a8c2404eab74"],
+"{name} closes both eyes and makes a gentle wish for warm moon toes.": ["{name}", 0.02, "db1679c376637e6efeca56e7e65ea1bc"],
+"{name} rides Kamal the camel to the oasis.": ["{name}", 0.02, "be70cef365c99400a19caf1c2f759e04"],
+"{name} sings “Happy Birthday,” and Ellie trumpets along.": ["{name}", 0.02, "c1c411e2d9679981eb90cbc20fa2674f"],
+"“This is going to be the biggest sneeze ever!”": ["91f41cc48c81b2c30cafcf30bf3575a5"],
+"“Very fresh,” says {name}, through chattering teeth.": ["968ed5b17cc22e251e31a17bca5b66fa", 0.02, "{name}", 0.15, "e53aadf1d4f5ac57338313ea04a82b5f"],
+"": []
+}

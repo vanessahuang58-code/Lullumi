@@ -1,0 +1,22 @@
+{
+"A tiny star lands in the garden, right next to {name}'s slippers.": ["35775100759a", 0.02, "{name}’s", 0.02, "533ec245536d"],
+"Big hands don’t fit.": ["cec808391c6c48299945d0e0060ddf78"],
+"Caterpillar reaches up and gets the golden dewdrop!": ["f934d064f1b6"],
+"Dragon curls up beside it, smiling.": ["032623ffd753"],
+"Dream the bunny is at {name}’s window, holding something soft and folded in her paws.": ["e94663c8dcb048778b4a1050e793e25b", 0.02, "{name}’s", 0.02, "07422af49ca434cccadd3cf9d489ec76"],
+"It tangles the goose mail carrier’s bicycle into a noodle nest.": ["abf10dbbbbcd7f9c2511078cbbb6bdb9"],
+"It’s Lunar New Year at Mei’s house in China, and Lumi has just sneezed flour over everything.": ["051a517d350f176eb9cd8a3a0f2e7fec"],
+"Lumi suggests kindly.": ["4f930ceb22fbe9298d48a930932b895f"],
+"Mabel puffs up like a big balloon.": ["cad8809fb152"],
+"Sprinkle!": ["72fd06c00aaf0bd6acb67429a7bf1fa8"],
+"The town sleeps, and {name} rows home to bed.": ["47e1ec03b2cf", 0.02, "{name}", 0.02, "5a00ab035b36"],
+"Then the rain comes, and {name} remembers what happened to Grandpa Ember.": ["a281b723587bf213cfac74bb8fe38f94", 0.02, "{name}", 0.02, "41c47b294afe46f4e2cd3fec3d13dfb3"],
+"They poop sand!": ["34a92ba1480df0b8d2ade2a67cbd3119"],
+"Together they say the rhyme.": ["b995fda45801d1b5d7cf69a3a25d1010"],
+"{name} does a big somersault, round and round, boing!": ["{name}", 0.02, "c8617b0defda88900f4cd8f84c15a7d8"],
+"{name} finds tiny chocolate footprints.": ["{name}", 0.02, "9b9e435216c0f2b0d2ae0a8f8d152f33"],
+"“Clouds are meant to float and travel, not sit on a shelf.”": ["acd2498ca842"],
+"“Goodbye, {name}.”": ["bb0102ad6307b147c617b3ca67e6aa82", 0.15, "{name}."],
+"“Oh my,” says Grandpa, peering over his glasses.": ["f8af0cf74c9491cd1dafcd6a57697da3"],
+"": []
+}

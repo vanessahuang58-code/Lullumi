@@ -1,0 +1,20 @@
+{
+"Creak!": ["bfbd4812b95185560903fd6fb3549ccb"],
+"Everyone giggles, even the squirrel.": ["5720fecb315feaeb2a1d626b1918672f"],
+"Everyone in town whispers that it’s haunted, so nobody ever dares to knock.": ["d078037e7a50"],
+"How should {name} peek behind the washing machine: tiptoe in quietly, or knock and say hello?": ["3438776c222f4c169094903d8b14461f", 0.02, "{name}", 0.05, "e3a9a4f81fae7c144543bc6e722f8d0f"],
+"In all his years, he has never scared anybody, not even a sparrow.": ["a832a4592c1f6e974ffc81c213e9741c"],
+"Lumi tells them about warm wing hugs, cups of cocoa and counting stars.": ["f7306cc788bd665d64166a752783c239"],
+"Nobody ever plays with me.”": ["973c4169eed5"],
+"One night, {name} gazes out the window at the town's giant clock tower and the swirly blue sky.": ["6ea47a6b647f", 0.15, "{name}", 0.02, "c1d2922aaa6c"],
+"That night, Coral sings her song, and the coral gardens glow pink, gold and blue, brighter than ever.": ["5e6bc2c6631f"],
+"The Moonmoths fly ahead in a long, glowing line, like a string of lanterns, showing them the way all the way up to the moon.": ["d846a7904b27b7e8606e3e15e493aa19"],
+"The clock goes again.": ["c4956c6452276b221c38767cde67b8c7"],
+"Then the glow flickers and goes out.": ["accfdcfd344992038c9949092965f294"],
+"They float over the sleepy town.": ["02638a9a55d5ee398de2bf34874e08fa"],
+"What does this word mean?": ["dc011f463a03"],
+"When {name} explains that it's actually a star, everyone laughs so hard that the swing wobbles.": ["17b8b4d5c620", 0.02, "{name}", 0.02, "4bcf0754371d"],
+"{name} has a very unusual hobby: collecting clouds in glass jars!": ["{name}", 0.02, "ffbc92774649"],
+"{name} peeks inside.": ["{name}", 0.02, "e02a1f3e23ea8a2be158287f551273bf"],
+"": []
+}

@@ -1,0 +1,19 @@
+{
+"Fuzzwick gives back all the socks, in pairs.": ["d2886dc23ef0e49b5e25a823dd1a9d80"],
+"He clomps forward on his stilts, and suddenly, a powerful gust of wind sweeps across the stage.": ["774d3b822c87"],
+"It doesn’t say Light or Dark.": ["b45a0306e35e622cb2dc5cb95ea0f6bf"],
+"Luna frowns.": ["cbbadfd97d7dd4f187873276ac4d2e64"],
+"Now it’s raining on the whole garden, the flowers are bending, and the cat runs inside.": ["29fe591b85a15645c1a93b9c4c550fea"],
+"Outside, the snow keeps falling, softly covering the trees and the rocks and the path.": ["384d55e5e9ee3419e11f7a341ca1e67e"],
+"The dinosaur waves goodbye from its yard, and {name} walks home under the moon with a full candy bucket.": ["6057ab01c7f91165523476b8fcafd993", 0.02, "{name}", 0.02, "d74011cb844e50a99ddffd1d5de5f766"],
+"The lantern glows bright and warm again.": ["2c8512029a3084543a1ee640f1ec739c"],
+"The spaghetti hops out of the pot and slithers out the window.": ["b33b74a13a540a992da5724bde71f54d"],
+"Then it draws their path across.": ["4d08b9468fbc0224256cb4a65faab34a"],
+"Then they walk home.": ["54650b0ac476357737e3e9c4e2271c5e"],
+"Tries one tiny new thing at a time, and sometimes lends his blanket to a friend who needs it more.": ["134ecdac3cae"],
+"“Go away, cloud!” says Lumi, and dashes across the meadow as fast as four paws can go.": ["465e96519d49d346787f4505127a5977"],
+"“Oh no,” whispers Lumi.": ["cc44b831241505f7179305a2d58a0b29"],
+"“Stop chasing,” says {name}.": ["9aed85e46e4ddf7f72df4c0b98f14238", 0.02, "{name}."],
+"“We know!” call the turtles.": ["358c22bc0b0988b2dbadcd4becd3ce1b"],
+"": []
+}

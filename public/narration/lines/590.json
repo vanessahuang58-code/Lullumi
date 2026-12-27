@@ -1,0 +1,17 @@
+{
+"A little red beetle with black spots.": ["891e67a57c75"],
+"And more!": ["eff50c1cec4541c9ebef4dfc686182fb"],
+"At the end of Pumpkin Street stands a crooked old house with squeaky doors.": ["6aa8f1a61b7f"],
+"HIC!": ["e4c744c6367d"],
+"High above the town, what should {name} do: hold the string extra tight, or wave to the ducks?": ["c8ccc1563ca70f0af34ca5a540529e13", 0.02, "{name}", 0.02, "1ae02197860d5c5002344264a2387abc"],
+"It gets bigger and grayer, and it rumbles: grumble, grumble.": ["af079a6bb79528d4de4fbf7fb434e0c9"],
+"Jam!": ["126dae6ba92c8860783087bce7e8ad70"],
+"Lumi peers under the bed, holding that glowing tail out like a flashlight.": ["aebc5df9977ca784342235d6aca45e60"],
+"Sees for miles and spots tiny things from up in the clouds.": ["ff42f9db0fd0"],
+"Then {name} gives the magic brush one big swish through the air!": ["03cd06cba05d1c352266f49a0993bde7", 0.02, "{name}", 0.12, "cf57f57022dd1f24d49221c989c21c59"],
+"Tobin hums.": ["c93243ff05179b328f3ea09471ee8044"],
+"Which sleepy animal should {name} pretend to be: a gently swimming dolphin, or a tree-hugging koala?": ["dd0cea931f79006c1ad2ab86b6f8bcab", 0.02, "{name}", 0.02, "5cdde25c75ad7de4a3d12e17d886671e"],
+"Woolly sheep made of soft white fluff are fast asleep in a field of green velvet, under a little felt tree, snoring very, very quietly, so as not to wake each other.": ["f5abab9dfd7463cb52806defad5203a5"],
+"“I’m stuck!”": ["a709b05febc7bcbb08ce547901f1b52a"],
+"": []
+}

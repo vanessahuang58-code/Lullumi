@@ -1,0 +1,21 @@
+{
+"A green ribbon swirls up first, just for {name}.": ["eb6990e445c5169ebeab71c180413531", 0.02, "{name}."],
+"At bedtime, {name}’s bed begins to rock.": ["02858827c5cc31b4a40dfd0c86477cd4", 0.15, "{name}’s", 0.02, "b06fe2f23d39c710f2b639917ee127e1"],
+"Behind a tall plum-blossom tree, they discover the giant golden dragon curled up beside a quiet pond, claws pressed over its ears and eyes squeezed shut.": ["6c532b7c8b5c"],
+"Bramble’s eyes go droopy, droopy.": ["aae875070397cc2f8d999ce6b0726654"],
+"From then on, the family draws picture instructions so Beep can understand, and every weekend they build wild, wonderful inventions together, like a machine that makes pancakes and bubbles at the same time.": ["9fdff4f89a88"],
+"Gentle, a bit shy, and quietly funny.": ["0e22b3fb6ace"],
+"He tips over into a snowbank, feet in the air.": ["914ec1aa44dd"],
+"Inside, Bramble begins to snore a slow, rumbly snore, like a far-off train rolling through a quiet night.": ["b0de59ac1827769d84143ffc94e01cf8"],
+"Into the sea!": ["4a78d30c5485365f624f04bb526e8e0d"],
+"Lumi zooms straight into a washing line and comes out wearing six socks and a pair of spotty pants.": ["e77f7c2cb8e2c182bad923cd4a6322b3"],
+"Nova grumbles.": ["c3148fa4c1e739964e2584b9d7d5aa38"],
+"One little star stays on the windowsill as a nightlight.": ["43cf14ac76dd"],
+"The comfort friend who reaches the highest branches.": ["8a46973dc1a2"],
+"They float over the rooftops, low and slow.": ["e94131c6c1212a0cf12961055c996845"],
+"{name} stands up carefully in the rocking boat, reaches up very, very gently, and places the little star right back where it belongs.": ["{name}", 0.02, "ef46c0e0b92eae6bf3aee3e4b97c320f"],
+"{name} swims beside a puffer fish.": ["{name}", 0.02, "79fd07a367a311f16da43907336aa134"],
+"“I can’t stop!": ["3c536616af93573f8701abcefa5a2273"],
+"“I hide under beds because that’s where the dark lives, and I keep an eye on it so it can’t sneak up on me.”": ["61cc121d70e0beceda39315072efac79"],
+"": []
+}

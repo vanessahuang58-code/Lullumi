@@ -1,0 +1,17 @@
+{
+"A place with many houses and shops.": ["2087610ab601"],
+"And there, all curled up, is the whole sea, tiny!": ["b592c0699a3bc1ece72bfe7823178146"],
+"And there, right where the red X is, sits an old wooden treasure chest with a big brass lock.": ["460012c7ccf43734f720cdaf3abd893b"],
+"Bolt tries Plan C: the Joke Machine!": ["35102ccf4628508763313634b3a0df05"],
+"But the flowers aren’t growing.": ["f6603f6ff17a"],
+"Every snore makes the cave walls rumble like distant thunder, and the star is tucked snugly between his enormous toes.": ["645f64c739a2"],
+"Fast boats only see splashes.”": ["21dbf1019c3ff682f507b53e5c2d7883"],
+"Hero {name}, Lumi the fox, Dream the bunny, Nova the cat and Luna the wolf pup are off duty, having a picnic in the park with their capes folded up.": ["28d4b261ea696a1699daf9f0311c7154", 0.02, "{name}", 0.2, "68753a9ff4b3d4e199e4d318ad8a9e70"],
+"It’s bedtime, but something is wrong: {name} can’t yawn.": ["d7406c732ea32620fedd69f9b39eb33d", 0.02, "{name}", 0.02, "7d5bea624d022418f4c1f23714402ed5"],
+"Then Pebble gets the hiccups.": ["0d2845408595c01912e6e309f69a8ce5"],
+"Then they chug slowly up Puzzle Mountain, which is made entirely of giant jigsaw pieces.": ["d3066f089e3dc05be4d01215073f27e0"],
+"“Dinosaurs are supposed to be big and brave.": ["66fcc1b57624ea2fb170295cac621c69"],
+"“Don't worry, we'll find your voice,” {name} promises.": ["62cd29d40b98", 0.02, "{name}", 0.02, "bb0f9cfe481c"],
+"“The house is lonely,” Whisp explains.": ["74056783b131c89bcda9484c241566d4"],
+"": []
+}

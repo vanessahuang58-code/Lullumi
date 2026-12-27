@@ -1,9 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { waitFor } from '@testing-library/react';
 
-import { getRecordings, prepareNarration, recordingsPending } from './recordedVoice';
+import { prepareName, prepareNarration } from './recordedVoice';
 import { hush, isSpeaking, narrateAs, say } from './speech';
-import type { Clip } from './recorded';
+import { lineFile, type Clip } from './recorded';
 
 jest.mock('expo-speech', () => ({
   speak: jest.fn(),
@@ -22,6 +22,7 @@ const mockRecordingOf =
     ) => Promise<unknown>
   >();
 jest.mock('./stitch', () => ({
+  ...jest.requireActual<typeof import('./stitch')>('./stitch'),
   recordingOf: (...args: Parameters<typeof mockRecordingOf>) => mockRecordingOf(...args),
 }));
 const recorded = async (clips: readonly Clip[], folder: string) =>
@@ -29,11 +30,24 @@ const recorded = async (clips: readonly Clip[], folder: string) =>
 
 const { speak } = jest.requireMock<{ speak: jest.Mock }>('expo-speech');
 
-const manifest = {
-  sentences: { 'Hello, {name}.': ['a1', 0.1, '{name}', 'a2'], 'The end.': ['b1'] },
-  names: ['Emma'],
-  namesPerFile: 50,
+const lines: Readonly<Record<string, readonly (string | number)[]>> = {
+  'Hello, {name}.': ['a1', 0.1, '{name}', 'a2'],
+  'The end.': ['b1'],
+  'The rose nods.': ['c1'],
+  'Rose nods.': ['c2'],
+  'Fast asleep.': ['d1'],
+  'Wide awake.': ['e1'],
 };
+
+/** What the site answers for each file asked for. */
+const site = jest.fn(async (path: string): Promise<unknown> => {
+  if (path.endsWith('names.json')) return { names: ['Emma', 'Rose'], namesPerFile: 50 };
+  return Object.fromEntries(
+    Object.entries(lines).filter(([sentence]) => path.endsWith(`/${lineFile(sentence)}`)),
+  );
+});
+const siteAnswers = site.getMockImplementation()!;
+const asked = () => site.mock.calls.map(([path]) => path);
 
 /** The audio element the storyteller made, with what it was asked to play. */
 let element: HTMLAudioElement | undefined;
@@ -53,9 +67,10 @@ beforeEach(async () => {
   mockRecordingOf.mockReset().mockImplementation(recorded);
   URL.createObjectURL = (recording) => recording as unknown as string;
   URL.revokeObjectURL = () => {};
-  globalThis.fetch = jest.fn(async () => ({
+  site.mockReset().mockImplementation(siteAnswers);
+  globalThis.fetch = jest.fn(async (path: string) => ({
     ok: true,
-    json: async () => manifest,
+    json: () => site(path),
   })) as unknown as typeof fetch;
   globalThis.Audio = function () {
     element = document.createElement('audio');
@@ -66,9 +81,9 @@ beforeEach(async () => {
     };
     return element;
   } as unknown as typeof Audio;
-  prepareNarration(getRecordings);
-  await waitFor(() => expect(recordingsPending()).toBeUndefined());
   narrateAs({ time: 'day', name: 'Emma', page: 0, pages: 20 });
+  await prepareNarration('Hello, {name}. The end.');
+  await prepareNarration('zebra');
 });
 
 afterEach(() => {
@@ -151,28 +166,104 @@ describe('say with recordings', () => {
     expect(onDone.mock.calls).toEqual([['said']]);
   });
 
-  it('uses the device for a name that was not recorded', () => {
+  it('uses the device for only the sentence with a name that was not recorded', async () => {
     narrateAs({ time: 'day', name: 'Zephyrine', page: 0, pages: 20 });
-    say('Hello, Zephyrine.');
+    const onDone = jest.fn();
+    say('Hello, Zephyrine. The end.', { onDone });
+    expect(speak.mock.calls.map(([words]) => words)).toEqual(['Hello, Zephyrine.']);
+    (speak.mock.lastCall?.[1] as { onDone: () => void }).onDone();
+    await started('heart/b1.mp3');
+    expect(onDone).not.toHaveBeenCalled();
+    end();
+    expect(onDone.mock.calls).toEqual([['said']]);
+  });
+
+  it('leaves only a part whose recordings can’t load to the device', async () => {
+    narrateAs({ time: 'day', name: 'Zephyrine', page: 0, pages: 20 });
+    mockRecordingOf.mockRejectedValueOnce(new Error('offline'));
+    say('Hello, Zephyrine. The end.');
+    (speak.mock.lastCall?.[1] as { onDone: () => void }).onDone();
+    await waitFor(() => expect(speak).toHaveBeenCalledTimes(2));
+    expect(speak.mock.lastCall?.[0]).toBe('The end.');
+  });
+
+  it('says no more once hushed during the device’s part', () => {
+    narrateAs({ time: 'day', name: 'Zephyrine', page: 0, pages: 20 });
+    say('Hello, Zephyrine. The end.');
+    hush();
+    (speak.mock.lastCall?.[1] as { onDone: () => void }).onDone();
+    expect(mockRecordingOf).not.toHaveBeenCalled();
+  });
+});
+
+describe('prepareNarration', () => {
+  it('fetches only the lists with the words, once, and never says the name', async () => {
+    await prepareNarration('Hello, Emma. The rose nods.');
+    expect(asked()).toEqual([`/narration/${lineFile('The rose nods.')}`]);
+    expect(prepareNarration('The rose nods.')).toBeUndefined();
+    expect(asked()).toHaveLength(1);
+  });
+
+  it('finds a name that is a word of the story, from the words as written', async () => {
+    narrateAs({ time: 'day', name: 'Rose', page: 0, pages: 20 });
+    await prepareNarration('Rose nods.\nHello, {name}.', true);
+    say('Rose nods.');
+    await started('heart/c2.mp3');
+    expect(asked()).not.toContain(`/narration/${lineFile('Hello, Rose.')}`);
+  });
+
+  it('stays quiet while the list is slow, then plays the recording', async () => {
+    let arrive = () => {};
+    site.mockImplementation(async (path) => {
+      await new Promise<void>((resolve) => (arrive = resolve));
+      return siteAnswers(path);
+    });
+    const onDone = jest.fn();
+    jest.useFakeTimers();
+    say('Fast asleep.', { onDone });
+    await jest.advanceTimersByTimeAsync(14_000);
+    expect(speak).not.toHaveBeenCalled();
+    expect(onDone).not.toHaveBeenCalled();
+    jest.useRealTimers();
+    arrive();
+    await started('heart/d1.mp3');
+    expect(speak).not.toHaveBeenCalled();
+  });
+
+  it('leaves the words to the device after a failure, and tries again next time', async () => {
+    site.mockRejectedValue(new Error('offline'));
+    say('Wide awake.');
+    await waitFor(() => expect(speak).toHaveBeenCalledTimes(1));
+    site.mockImplementation(siteAnswers);
+    say('Wide awake.');
+    await started('heart/e1.mp3');
     expect(speak).toHaveBeenCalledTimes(1);
   });
 });
 
-describe('getRecordings', () => {
+describe('prepareName', () => {
+  it('gets the files the name shares with others', async () => {
+    await prepareName();
+    expect(asked()).toEqual(
+      ['0', '0-s', '0-end'].map((file) => `/narration/heart/names/${file}.json`),
+    );
+  });
+});
+
+describe('a preview', () => {
   afterEach(() => {
     jest.dontMock('expo-constants');
   });
 
-  it('plays a preview’s own recordings, from its own folder', async () => {
-    const fetched = jest.fn(async () => ({ ok: true, json: async () => manifest }));
+  it('plays its own recordings, from its own folder', async () => {
     await jest.isolateModulesAsync(async () => {
       jest.doMock('expo-constants', () => ({
         __esModule: true,
         default: { expoConfig: { experiments: { baseUrl: '/pr-1' } } },
       }));
       const preview = jest.requireActual<typeof import('./recordedVoice')>('./recordedVoice');
-      globalThis.fetch = fetched as unknown as typeof fetch;
-      expect((await preview.getRecordings()).folder).toBe('/pr-1/narration/');
+      await preview.prepareNarration('The end.');
+      expect(asked()).toEqual([`/pr-1/narration/${lineFile('The end.')}`]);
     });
   });
 });

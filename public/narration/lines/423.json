@@ -1,0 +1,23 @@
+{
+"Deepa feels embarrassed and hides behind a flowerpot.": ["1795388a07ef"],
+"It bounces down the street like an enormous balloon, flailing its tiny arms and bonking into every mailbox it passes.": ["72baf884f33e0f654ffc1db466f315bd"],
+"It’s a giant turtle!": ["da533fa0307f7a51df98dd811ddc2e8d"],
+"Lumi takes a sip.": ["b639690bad71906daedfc352b0a3544f"],
+"Max climbs down.": ["311afb84a5bb1d0cbab66a5237716ed9"],
+"Nobody can sleep.": ["77846e99135f1e1180ee4316249994b4"],
+"Out wiggles Munch, a caterpillar who eats and eats and hopes to become a dragon.": ["258c3cca7ae44976bc1d0d26c26c26aa"],
+"Pick one!": ["b7ee88ff72ac"],
+"Rain pours down on the whole town.": ["a991e6af73c8"],
+"Something to carry things in.": ["a13e16b69fdd"],
+"That night, the tiny cloud curls up beside Lumi like a fluffy pillow, no rain at all.": ["2349cb0eda82f58eee059cbde131fc12"],
+"That says “sloth”.": ["a3bc9d8af015"],
+"The egg thief!”": ["39a638c1a06f528010807390a0c3399d"],
+"The other bananas went into the batter.": ["82da66d7bc465832cffa7b92091ddc29"],
+"The water rushes past on both sides, and the beach where they started gets smaller and smaller and smaller behind them.": ["eae0be952b71bfe868c2203f54b17921"],
+"Tiny chocolate footprints, a suspicious squirrel and a giant treehouse lead to a very surprising answer.": ["7f4bd689a0fe5789936270fd363e42b1"],
+"We need one more plate!": ["93d8e5def6c1a3b1afbb31524e7942b4"],
+"{name} cups both hands around Deepa to keep the wind away.": ["{name}", 0.02, "5b2b59e11d1b"],
+"{name} opens wide and tries and tries, but nothing comes out.": ["{name}", 0.02, "ac97d16b84ad02177420fe55b5af0398"],
+"“Let's share,” says {name}.": ["0a84e68d0a996dca095657283c079a9e", 0.02, "{name}."],
+"": []
+}

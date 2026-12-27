@@ -1,0 +1,19 @@
+{
+"Dream’s ears keep flipping over her face!": ["ab592a036e527a78d5e3129a3371aa43"],
+"First test: catch the runaway balloons.": ["597f4eecfd12ef645ac9822863ccadaa"],
+"It gets so big!": ["d2516409ee3c96d398415fd46b55d028"],
+"It sounds just right.": ["f94414dae7fc"],
+"Lumi’s tail shines brighter than ever.": ["922a86f49ea8c5e111d567e6d496f687"],
+"Off they go again, side by side, faster and faster, around the last bend!": ["3e3104c18868e046ffa263c9b0b78fb8"],
+"Ready, {name}?": ["1051a5f8d365", 0.15, "{name}."],
+"Super Gus the bear is a famous hero.": ["d1b6bf5bd00f912a5ec475b586f679cf"],
+"The funny one.": ["cdf0fa7c7764"],
+"Then it wobbles out of the door and rolls down the street.": ["02de56ec3f2d3f65d98976b2bca81411"],
+"To look closely.": ["2f583512fcd9"],
+"{name} stays calm and holds out a lollipop.": ["{name}", 0.02, "7f2430027d0ce22251b9e361d2abf26f"],
+"“Being scared is okay,” says {name}.": ["507d17b0c540c0b7e010906ef91596e2", 0.02, "{name}."],
+"“I'm truly sorry,” says {name}, and understands at last.": ["798683e6bcdc", 0.02, "{name}", 0.16, "702a1d43e6bc"],
+"“Never!” says Bramble.": ["ec67aa297a1a9d9c34beb420661ea3de"],
+"“Your yawn is lost,” says Teddy.": ["82ab403535730204e1ce633f20698eec"],
+"": []
+}

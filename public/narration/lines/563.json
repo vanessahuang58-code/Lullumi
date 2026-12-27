@@ -1,0 +1,20 @@
+{
+"But when they reach the spot marked with an X on the map, the oasis is gone!": ["a4105e8e1bd380723a83be910bff6ea0"],
+"Every color jumps back to its place.": ["0da07b82aecd6aff481fa3e324dda9eb"],
+"I am Beep, your helper.": ["8bfd2c8c2771"],
+"Let’s find a cave before the rain arrives!”": ["b1dc81518e9d6fd9b50dc7417d941e9d"],
+"Nova sings.": ["d633b510ca30a84b15bcfc4b9aff5333"],
+"Now there’s even more flour!": ["23bd2b0b1ccfedb1bd9d78a40b767b01"],
+"PLIP!": ["03297b85247a9d45c25a193e4b9ff1a1"],
+"The Great Rescue Race.": ["479aab0dbde492be462c8fcdd181f03c"],
+"The elves are wrapping presents, the reindeer are practicing their flying, and {name} is helping a little elf named Jingle tie bows.": ["1f9c742a60b7cd8210701ec41ad6e542", 0.02, "{name}", 0.05, "9e6fbbbef46974c42cdbcd9db491b20e"],
+"The ice cream meteor lands perfectly in the giant cone, wobbles, and stays put.": ["9f8b6c33f349bec5a4085d9e1a08b135"],
+"The storm cloud is out!": ["68496a495dc1"],
+"Then he wriggles out of his skin one last time, and underneath is a smooth, green case called a chrysalis, dotted with tiny shiny gold spots, like a little jade lantern.": ["29e95eb8656ad9c6ef059b09c145ddb0"],
+"To be in the right place, or owned by someone.": ["c51b8a06a664"],
+"What should {name} do: shout “Look out, everybody!” or sneak a taste of the frosting?": ["f2b5df989bb73c9e1d5f48b239028e2e", 0.02, "{name}", 0.02, "4db2b630783471be466a869710ec46dd"],
+"enormous": ["5d3054332605"],
+"“All together!": ["af217e3f6f280e13fc413ac2d3ddfae9"],
+"“Animals sleep too, in funny ways,” says Luna.": ["f588a740a3c0663cdd9d9b946e0f9c17"],
+"": []
+}

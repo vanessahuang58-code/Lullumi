@@ -1,0 +1,23 @@
+{
+"A soft, round, chewy rice treat, and a name too.": ["b017d603784f"],
+"An animal that lives and swims in water.": ["7673df9e4538"],
+"And the island goes faster and faster across the waves!": ["4607138639b997cbb37dc88775ba37ba"],
+"At sunset, {name}, Lumi the fox and Dream the bunny float on a little wooden raft in a quiet bay, where tall green kelp sways beneath the water like a secret underwater forest, and the warm air smells of salt and seaweed.": ["b3048c9e6d0025b080d5f8046f577f84", 0.15, "{name}", 0.41, "a5a4feb13289a9b3f98ee01172e9b503"],
+"Behind the machine sits a small, soft monster made entirely of mismatched socks, with two shiny button eyes and a sock perched on his head like a hat.": ["4aa8831780018da90746ff941fefdc16"],
+"He puffs harder.": ["acc676043cd82859fe20fd4be300148a"],
+"I can hear it!": ["aff29e08a402"],
+"Inside, something amazing is happening.": ["bcdcae7eff577efa341312a71f702849"],
+"No, it's just a pile of acorns!": ["45f1f0772e544f8e6fc5217489a5bd9b"],
+"She shakes her head, sips her tea and goes back to her work.": ["c577d6f08134d0e679583bb0220a30ba"],
+"The dark isn't empty.": ["e21ce3032f37"],
+"The eagle swoops and grabs the supper!": ["f385772871131efe5611e3394d7f48c6"],
+"The fishing boats are sitting on the sand, tipped over sideways, and the crabs are scratching their heads with their claws.": ["3851489230da850731007331a0d7cb27"],
+"Then Lumi remembers the oil can in the bag.": ["f1b31b32d87bad7fd980fa6b537cb9be"],
+"milk": ["dcbb11c1820c"],
+"{name} tickles it.": ["{name}", 0.02, "064296650be9df0e4367a73a23602700"],
+"{name}, Lumi the fox and Dream the bunny go on a long hike to Echo Canyon, where the red rocks are as tall as castles and the river sparkles like a silver ribbon far below.": ["{name}", 0.15, "7fadde3dd14ac3616879a77f629e671a"],
+"{name}, Lumi the fox, Dream the bunny, Nova the cat and Luna the wolf pup spread out a checked blanket on the silvery dust and open the sandwiches.": ["{name}", 0.15, "34416b095f9e15deed5bba1415f3320c"],
+"“Sid needs to fall asleep!”": ["4b227fb6fe03c5a3faa40a9af1bc9576"],
+"“What do we do now?” asks Lumi.": ["b3daa00a01b1fab6e57c3bba8f4a733e"],
+"": []
+}

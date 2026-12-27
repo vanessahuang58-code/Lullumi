@@ -1,0 +1,22 @@
+{
+"A cat sits down on another cat.": ["9b249720a166ddeb9c01bc402df6880a"],
+"Aurora Woods": ["c8d4830670a5"],
+"Grandpa finds a whole pile of coins under his pillow, a thank-you for lending his teeth.": ["e2c7025fb42f0b8fdc32ecce58b3e885"],
+"It gets bigger and bigger until WHOOSH!": ["52326e0006b911f52c78505965483ecd"],
+"It’s the only planet we know of where things live: plants, animals and people, all together.": ["b2b1ed476f201c78869a7750a7f6a843"],
+"I’m hungry.": ["530018a20cae4f4f674cb7df8c4db845"],
+"Lumi gives a big smile, and Dream gives a warm hug.": ["f891a6b8ded05678606e6f733f136839"],
+"Red lanterns hang over every street, and red paper decorations cover the doors.": ["5c2681390e75"],
+"That says “galaxy”.": ["443a7d49233c"],
+"That says “worried”.": ["cf1e69ac3cea"],
+"The turtle blinks slowly and opens its eyes.": ["d66a2e70fa9c7d74b5929cc5f48b327a"],
+"Then a fat, fuzzy bee buzzes right past {name}’s nose.": ["c909365cc5efcc435c7c437f82b5c883", 0.02, "{name}’s", 0.02, "1e17711c1d24c2652ae81fb069eb82f6"],
+"Then everybody helps to build a big, round door at the bottom of the tower, with a jingly bell, a little round window and a welcome mat that says COME IN.": ["d2c5418ec50b83c87c9fb23d1452cdcc"],
+"We fell out of the sky!”": ["4ddebaa23b6f"],
+"We need our own space and sunshine to grow.": ["395238f0ffc4591841d0b45c92069466"],
+"We're not mad at you.”": ["1b0a1e5c535f"],
+"When Beep wakes up, his antenna droops.": ["3ba9e75ed90e"],
+"Wren runs to him and gives him the biggest, warmest hug in the whole world.": ["b7553d343ede36bc54e8a1b8618849d4"],
+"{name} is a witch!": ["{name}", 0.02, "0325a30731b028a272ac4ecf77d9714f"],
+"": []
+}

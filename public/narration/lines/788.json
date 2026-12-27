@@ -1,0 +1,23 @@
+{
+"Bolt’s lights go dim, one by one, until only a tiny blue one is left.": ["0abb03d726519b4cb8e29a450c2aa7f6"],
+"But Gobbles is still hungry!": ["2f410837db24a33b7e00c4608fd92f33"],
+"Dragon takes a deep, brave breath and nods.": ["9e33c4f136fa"],
+"Every time {name} feels grumpy, the hair grows bigger and wilder, like a giant fuzzy bush!": ["d8d35a5a8a72e1225a4794519d5f18fd", 0.02, "{name}", 0.02, "1c561cd411f0beba7c7ed0eced43bde6"],
+"Gulp!": ["5278267d60e0e9704c143c4958f12259"],
+"Likes being in charge, and can be bossy about taking turns leading.": ["94df1f63244f"],
+"Luna tries to stop it.": ["813b337fa5fcb7aa750733e73bb521e8"],
+"Next they fly into a big white cloud.": ["8441ff325d7fca2a3b983e4348b2bc3c"],
+"Shhh… whisper.": ["b018ac2c48ac0788308881037358a3c5"],
+"The paper moth carries {name} and Teddy home to bed.": ["f42940210ee540c372547266bdcd6ebc", 0.02, "{name}", 0.02, "1b6607a18404190f2faea1a8276a5912"],
+"The trees whisper, “This way!”": ["580303ec60ec0143efc88ec3b523fe28"],
+"Then {name}, looking very carefully, spots something tiny.": ["371b01a5c28ad58f6470187d430bf66f", 0.02, "{name}", 0.15, "f247660f1d7dd81f6d3f0f103d0037de"],
+"Together they carry the crystal back through the snoring trees and place it gently in its nest.": ["55c543cd640b"],
+"Twinkle, twinkle!": ["95721420cbda9675d4409a7cf40fb705"],
+"Winning isn’t much fun without my friend.": ["a84198de45f5a36d8273a35c69a5dcac"],
+"{name} climbs the clock tower.": ["{name}", 0.02, "6b2ae6a847be"],
+"{name} looks around the cave very carefully and notices something.": ["{name}", 0.02, "cf27ca3c33a0663e27c64d4eefd714fc"],
+"“Flies” underwater and belly-slides across the ice super fast.": ["7b2ef76fb788"],
+"“One full tummy.": ["f4ed07d0b6c766f36d7a3177873aaefa"],
+"“There’s something there,” he squeaks.": ["4230afb75e945dbd9d6e8bd167ce1790"],
+"": []
+}

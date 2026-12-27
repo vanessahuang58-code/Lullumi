@@ -1,0 +1,21 @@
+{
+"A frosty speck lands in Tobin’s eye.": ["b2236d9ff8a1675b1025509f817819f6"],
+"A huge, gentle face is peering in the window.": ["41933ed091f7"],
+"A perfect stack lands on it.": ["8d0f5e208d3b04624a51b3f6b8928ecd"],
+"A small man with an enormous curly mustache stands guard.": ["440c36c0ab7bb29231999de605aa2c0e"],
+"And that’s okay.": ["c0b75ba80f578b47938cee4dd2527934"],
+"Get warm.”": ["a8506687637c7790ea2cad651c8a957c"],
+"It has a red X and says, “Start walking.”": ["4b95412fb49691499ed25618d732af46"],
+"It rolls right out of the bedroom door, picking up more mess as it goes: a pile of laundry, three cereal boxes, a hairbrush, a rubber duck and the dog’s favorite squeaky ball, still squeaking.": ["d2838e112d246af0111ff824e0e87a35"],
+"It’s fine at NIGHT!”": ["a906e78c6d611e1b727e9dd7b62abbf9"],
+"Now Beep is the family’s fun inventor!": ["14df7b92e520"],
+"Straight out of the open window and into the street!": ["2d88be690789861f6a88298f1f4c4806"],
+"They argue and argue, and then they stop talking to each other altogether.": ["f9cd58e526d35648cd059a2b4bbc1077"],
+"To cover something all around.": ["2fd2e31f340b"],
+"grass": ["4d2a04337c3a"],
+"{name} grows tall again and waves down at the tiny kingdom in the flowerpot.": ["{name}", 0.04, "a168569ff1e9"],
+"{name} opens a big box.": ["{name}", 0.02, "2de349c1c18f"],
+"“Hello, friends!” says {name}.": ["ea97254a563144991b91820da24ce563", 0.02, "{name}."],
+"“Without its sparkle,” he says, “I can't find my way around the world tonight.”": ["71665335e95ca927bd5c5dd57f1a0d26"],
+"": []
+}

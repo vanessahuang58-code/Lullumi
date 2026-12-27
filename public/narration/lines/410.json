@@ -1,0 +1,23 @@
+{
+"And the moon": ["d303dbc368ba"],
+"But how can they get all the way up to the moon?": ["fe8051f097e967ad5b514391494ce395"],
+"Captain Cozy does one enormous yawn, and soon all of Snoozeville is fast asleep.": ["7b165e0171f2c75d494306f3ae632569"],
+"Hat sandwich!": ["2b92204deab33edee4dfe560e624f73a"],
+"Heroes are sliding on puddles of strawberry, the mayor’s hat is full of mint chip, a dog is wearing a waffle like a hat, and the meteor is getting bigger and bigger in the sky.": ["3f78f5ea5ae6a786974578369218cbf1"],
+"In the pocket, {name} finds a note with a silly rhyme.": ["ad1cd6baeb8b1cf80ea2aae8607c8b00", 0.15, "{name}", 0.02, "7f07217421fdbad209a5591e5ee6cbf2"],
+"Inside the clock, {name} hears snoring.": ["521ebc1efaac4d837c14583f78f6cc97", 0.15, "{name}", 0.02, "82de75b881b125e30bb6b1a6861e48c7"],
+"Let’s make puppets!": ["5b878ea60c0facbccf1faadefe4761ca"],
+"Lumi’s glowing tail.”": ["09d88bca2eef2b285c2f2b96a0857be1"],
+"Now everyone who passes can stop, pick it up, hold it to their ear and listen to its swooshing song.": ["9d6483b236cac1880060bc57ee406362"],
+"Snow falls.": ["3e915aebba4fccbeaa9f2f8444a25c64"],
+"The Giggle Festival!": ["b4889859758ec81c96a683b82ce173ed"],
+"The octopus covers his face with four arms, embarrassed.": ["be8965b36286"],
+"Then lights bob over the hill.": ["292ba7f4dbab3e6dd841e694d85d4e1c"],
+"Then the cat floats up, still fast asleep and snoring.": ["e21d1c5a0e2a66e54ff46fa2ce72e2d0"],
+"Thistle sings.": ["758a6c75d4749ee74bd7ad64135010b0"],
+"Whoosh, whoosh, whoosh!": ["201f568b1625c7f2aaa4517d2389cd44"],
+"peculiar": ["c82b67c06dc4"],
+"{name} sees it always stays under a cloud.": ["{name}", 0.02, "8d4d86b99dc368668cd1d05b8d24ae96"],
+"“Just in case!”": ["425f693707716c21c87c4a1926299962"],
+"": []
+}

@@ -1,0 +1,23 @@
+{
+"Ahhh… a yawn!": ["adf13363fddb"],
+"Bolt tries Plan B: the Balloon Blast!": ["437274eff5ffe23be028ea78f237d5ab"],
+"Everybody bumped into everybody else, and said “Sorry,” and then bumped into somebody else.": ["dbe4c7e032c2998eaa41d1d66183d0d9"],
+"High in the Cloud Mountains lives Pebble, a little purple dragon.": ["8d76f4c0171e991065854d6b8cd06108"],
+"In the garden, {name}, Lumi the fox and Dream the bunny find a tiny egg, no bigger than a pinhead, under a milkweed leaf.": ["9462f5b8110dfcece552ddade36f64fa", 0.15, "{name}", 0.15, "8de826c4f7448fe4ac0665a8179a416d"],
+"It snags a runaway kite, a pair of spotty underpants from a washing line and the golden weather vane from the church roof.": ["5919ec1d593f0a0788f0ad82625aadac"],
+"Lumi the fox can suddenly run so fast that Lumi gets places before leaving.": ["461f18ca78548a4c5a1d8335c68905aa"],
+"No more laughs.": ["a7b6a3c193185f9e306617bf7dcc7680"],
+"Only Teddy looks exactly the same as before.": ["733e2b49e1831e43a9ad38d86cc4467e"],
+"Pebble takes the deepest breath of his life.": ["51d0f462ef93d9a697e354044656b5f9"],
+"Soon he has stripes of yellow, black and white.": ["aeacf4eb1ff02fe5a902229edeefafca"],
+"The little clouds swirl out and waltz away into the sky!": ["f894364212d9"],
+"Then a gust of wind blows out every light.": ["47e8dc7720c3"],
+"Then, with a big SPLASH, they dive into the warm sea.": ["f668e49dbff5a5d1cd43293a99d55da1"],
+"They plant a real daisy in a flowerpot for Rapunzel’s window.": ["94535ec3b8f0aee74354ba90d9f0f15d"],
+"telescope": ["53fb861ab5e8"],
+"{name} is playing with the little wooden toy train on the bedroom floor.": ["{name}", 0.02, "a65508798477711e13c2bef5c83d4f59"],
+"“Look!” says {name}.": ["b67f2ce6550d061dd9481d58d2cd5438", 0.02, "{name}."],
+"“No brushing!” it growls.": ["fd3269379a3793425be9ecff69610c83"],
+"“Thank you, {name}.": ["f344ef5651f4a02dac1974d4b5def182", 0.15, "{name}."],
+"": []
+}

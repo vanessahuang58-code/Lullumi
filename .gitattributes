@@ -1,0 +1,2 @@
+# Two branches can add sentences side by side: a merge keeps both (see record.py).
+public/narration/lines/*.json merge=union

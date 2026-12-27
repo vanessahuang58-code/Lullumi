@@ -1,0 +1,23 @@
+{
+"A thick, sweet, sticky liquid.": ["087f3ceedfa3"],
+"Ellie sniffs it.": ["ddfb4dcf6c2c9926604d535755249185"],
+"Everyone waves out of the comet.": ["5b5ced31bae76b65c7bc2630e2de9231"],
+"He slides on his belly, dives, and swims like a dancer!": ["bf1730a44e6c"],
+"Her ears drooped.": ["a9519a7786a4"],
+"Her ears drooped.": ["8aa8a8c159ccb1c8fc77b05f3d3ca4b2"],
+"On a crescent-moon swing sit three round owls with big golden eyes.": ["f4d5b8efe6d6"],
+"One morning, Dream the bunny bounces into town waving a poster.": ["4a7e6093ab3a47d21210e2b949a84faf"],
+"One night, shooting stars go boom, boom!": ["d51a628ba4bc5aed89e47598e82a20bf"],
+"Signposts point every which way.": ["ec4fecdcaa6a9b29a22067c004b7e7cd"],
+"Soon it’s taller than the house!": ["b768d6cccae5c89a0dfe98ff7b5eb14b"],
+"The star-roses are drooping, the windows are dark, and the Beast is sitting all alone, looking lonelier than ever.": ["978211cbc41c06592fc31c19116347db"],
+"The storm shrinks!": ["a41972832529fe062cf10533eceb2680"],
+"Then a big face peeks in the window.": ["e86517a691c8"],
+"in": ["ca2759165ea8"],
+"There’s no way through at all.": ["822c1d7ed834a0a5a66ddaf35eb945d9"],
+"You wake up strong!”": ["01057b21669d5a7e35cd4d3b7ba05ef8"],
+"{name} hums a slow song, and the eagle stops flapping.": ["{name}", 0.02, "3756b8929661cc80b08430baf1585e3a"],
+"“Go and visit,” says the Beast.": ["f2d86b659f421eba8b1805274434f3c0"],
+"“Oh no,” {name} whispers.": ["bbd3c4dd2403", 0.02, "{name}", 0.02, "28bb0b67fa5f"],
+"": []
+}

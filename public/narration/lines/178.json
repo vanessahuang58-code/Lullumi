@@ -1,0 +1,18 @@
+{
+"A baby owl shares the third note.": ["3abe91588836"],
+"A trail of silver dust is glittering on the ground, winding away between the dark trees.": ["0065498d6797"],
+"Dream’s long ears catch a note from a tree.": ["5fcd845e4ad3"],
+"Every diya and every lantern flickers and dies.": ["1a6eefd086b7"],
+"Every hiccup makes the stars jiggle like jelly and the fishing boats bob in the harbor.": ["45f7c99462d2"],
+"He is scared of the dark.": ["887a865a1702d7ed320f4d56905f5d1d"],
+"He looks at his reflection in the kitchen window.": ["bd9b4c32fbf15f8ac03dff92cf58e00a"],
+"It’s the little frog, dripping all over the doormat.": ["68d7356e4bc6792bacbaa5426f1c8e52"],
+"One afternoon, {name} and Dream the bunny notice something odd.": ["0d7afefd3069e68c6216438ba510961e", 0.15, "{name}", 0.04, "cfe55c1006b3f156d0162977bac204cd"],
+"She just turned her cat into a polka-dot teapot!": ["8cff135146ff"],
+"So they gather soft green moss and make him a pillow.": ["1fcea3139964def8ba1b0a9f88f8f36a"],
+"What kind of story?": ["6888f36e241b"],
+"{name} looks very closely at the toaster’s little dial, ignoring all the chaos.": ["{name}", 0.02, "06dae9d7d4d3b7077753022458150542"],
+"“But we can eat it!": ["4c511b6c628bd0efe19b84186016a76e"],
+"“Look.": ["2f9b8ec5a95c"],
+"": []
+}

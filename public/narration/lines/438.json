@@ -1,0 +1,20 @@
+{
+"As big as a garden shed!": ["db4554f8d3c905edbc0c2b812e96d566"],
+"Beep beep!": ["6a8b22fa65c0"],
+"But {name} stops to help a little kid who is crying for her lost pink balloon.": ["8d80f30268f9f792b154c7b2f6bca446", 0.02, "{name}", 0.02, "b3064ee8dff713b241ae8fc4c28ddb87"],
+"Dream brings a present: a strange sparkly flower called a Tickleblossom.": ["1342469187b2c768524bdcf08c5f1a1d"],
+"So foggy!": ["2a8bd835dd42f96e85954ae875092e1d"],
+"Super Gus flies after it and grabs the last carriage.": ["5f15b0a3346e4195e7c4c35e1e7550e2"],
+"That night, Grandpa sets up his telescope in the garden.": ["3006d4c74898ed461507bad6ea34ae3a"],
+"The ants get to work.": ["b1dd3c8102aee7e42909bca7f82caf85"],
+"The eggs are gone!": ["c0a2c08202fd43b296e36cadf19f8cb8"],
+"The sea is inside!": ["8b65cee25e0746afc651c24e23c8f11f"],
+"The whole town floats up high!": ["330e387e6904418494860b429cad68de"],
+"Then Dream finds a sparkly old bottle at the back of the cupboard.": ["471ad72dd5470ada2b992a568d9157c2"],
+"Tug, tug, tug!": ["fd12e2535d9533ede1a06dcf83549227"],
+"Yaaawn!”": ["9949f1e4f60d570107fec4df59a53f69"],
+"{name} blows a bubble.": ["{name}", 0.03, "172031ff0f21df70cc083ae4e558e9be"],
+"“Fly up, Rex!”": ["36f501cb23ef1e0e7ef99daf9acdecc3"],
+"“The snooze button made it sleepy!”": ["34071aee5531fbb6d112f68fc8edafc2"],
+"": []
+}

@@ -1,0 +1,20 @@
+{
+"Clumsy and embarrassed about being so big.": ["54637625db73"],
+"sure": ["2724fd61c328"],
+"For grown-ups: Nobody is too small to make a big difference, and everyone has something special to give.": ["e40f433bf023fa4f8046c8bb6f4bc1fb"],
+"Swim, swim!": ["e2b4e4e6531e676990d009c9a3495661"],
+"The starry river carries them, slowly, slowly.": ["1f9f03a22355e0e02ae949ce9f1131c8"],
+"Then a bee buzzes past.": ["05753e274295500e29c4a51f185b21c9"],
+"Then the Star Queen sweeps into the room.": ["006b3dfd3cd2c160338f8cfeb5b71bb4"],
+"Then {name} presses the big ON button.": ["932b9acbb8524f78d6e8fffd6fa3687b", 0.02, "{name}", 0.02, "35826fa002306c291963b2af34220c6f"],
+"Whirr, whirr!": ["9ccf7ed34c3f468e43fe244300698a11"],
+"Wren gives Tobin a big hug.": ["3c951c5a9b0044d2f0d74e43c4a2ebc3"],
+"{name}’s favorite shiny red button slips out of a pocket and tumbles into a big terracotta flowerpot.": ["{name}’s", 0.02, "647092b11bfd"],
+"“Beep, can I have a hug?” asks {name}.": ["b5dff54a2ea0", 0.02, "{name}."],
+"“Hop on,” says Moss.": ["03ced44ef74ddf0e749a8d80a513dee3"],
+"“If it falls in,” cries Lumi, “it will melt into goo!”": ["c01cbb70220f11225e609233d35c207e"],
+"“Let’s sneak up,” whispers {name}.": ["e2d7b7340c1c4be757f9e6cb53989559", 0.02, "{name}."],
+"“Missing someone isn’t a bad thing.": ["e86edd47b9c5b972135b4a08db471a68"],
+"“You’re my best feature!”": ["103c1b488c441550c93796de0b9cd444"],
+"": []
+}

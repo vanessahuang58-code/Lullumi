@@ -1,0 +1,20 @@
+{
+"A baby owl has the third note.": ["91080fa47d55"],
+"And everyone laughs and laughs.": ["770b3eb860c7601a4b528f4cffd16124"],
+"Big breath in…": ["e9631f61299ceeb0754bd1bbc46ca369"],
+"Last game: a baby space whale is stuck in a tangled net!": ["19ecf1a478f4b3e377af2c9040929001"],
+"Luna tries to push it away but slips on a sprinkle.": ["2860ad3e78f28b91713ef7acd417b307"],
+"Now Grandpa’s hat is a sandwich!": ["305ec5c9937bdabb7a42a03915cae68f"],
+"One night, Luna leans a little too far.": ["76686195f1ef37f7978db5776fdb1a04"],
+"Professor Grumbleton!": ["497aac6c75521f9a97387d0195a550e3"],
+"Proud and confident, reads his plans aloud from his Big Book of Plans like spells.": ["5688e48e0237"],
+"Rapunzel has a flowerpot that has always been empty.": ["2a9c8995e4acc1e7bda11152e2244d59"],
+"Snow plops off a branch onto Dream!": ["02464b98199df56b2bc7e89c2356958d"],
+"That says “taco”.": ["dbe9f44a8a2e"],
+"What should {name} practice extra hard: climbing the tall ladder, or walking the wobbly beam?": ["4b086d47573bb1ce6c7ccb9d0fe9717d", 0.02, "{name}", 0.02, "633c17a0c45d68b60254728a2c3019cb"],
+"{name} ties the boat to the palm tree.": ["{name}", 0.02, "11281746699727103e8b27c92909e9b8"],
+"“Did you see that?": ["9d1ed8974b034289b57a95bbc65ae6a4"],
+"“I know who can help,” says {name}.": ["9b2cada25242bc50da85491946adca60", 0.02, "{name}."],
+"“Now I’ll finally be fabulous!” says Pablo.": ["d4804a535914"],
+"": []
+}

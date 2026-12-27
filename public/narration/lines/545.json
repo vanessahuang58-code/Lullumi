@@ -1,0 +1,19 @@
+{
+"And the books march back to the shelf in a line, one, two, one, two.": ["9ac49a4f279e2a2973ab65eabe126efb"],
+"Best friends!": ["922c7f61bc9de7e5eeb3125b05801a5c"],
+"I live in {name}’s fruit bowl with two apples and a very quiet pear.": ["db1258b26c513c975a710ea67b31c3a6", 0.02, "{name}’s", 0.02, "61795867a80bd87616db34974ad22c25"],
+"Into the cave.": ["e3f1055e49f772ca9bc4f99a7ab6526e"],
+"It slows trains down!”": ["52ac4b869bb1cdf2977de18df62350dd"],
+"Just then, the old man and the snow bunnies come over the hill with lanterns and candles.": ["c830471acb212d8eb89fa6a721e45c8c"],
+"Now the blob fills the whole living room, squishy and gray and warm, like a giant pillow.": ["f14365a4fd67ee18f40de9876f61c43d"],
+"Pebble is a little purple dragon.": ["1a1cd60f8eeea62ea7e7e91510bff764"],
+"The badgers bring strawberries.": ["a6e1de624e6897a89d41bbcce7029893"],
+"The moon finds its path at last and beams with relief.": ["3ff079a93288"],
+"Thumbelina, {name} and Lumi climb onto the swallow’s soft back and hold on tight to its feathers.": ["6bcdd9da2c39ffb64e0ae0cac65f96d6", 0.15, "{name}", 0.02, "888b5d3d1d6207faf4e17a72cd8c2b2c"],
+"Tonight, just at bedtime, {name} touches the blue sea square with one finger.": ["37b9d11b8048b24206239f774b60f831", 0.15, "{name}", 0.05, "d019174384bb377452467f304f5a955d"],
+"What should {name} bring up the mountain: a cozy blanket, or a cup of warm milk?": ["d41c255bca5ae60ed8a3a1390176154c", 0.02, "{name}", 0.02, "790fce6eed1977e4f43af433f90dee4b"],
+"{name}, out walking with a small lantern, found Lumi in a snowdrift, cold and wet and shivering.": ["{name}", 0.15, "40eed80c70eb180f80576d70e992cdc4"],
+"“A storm is coming!” says Dream.": ["6ac6d6c5c40095f3f5a0d105f82c5c18"],
+"“It’s going home!”": ["28eacd6cdf8529ab9ad2d55938103a8e"],
+"": []
+}

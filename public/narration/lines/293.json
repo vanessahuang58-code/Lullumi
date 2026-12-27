@@ -1,0 +1,23 @@
+{
+"A big, warm pancake lands right on Luna’s head.": ["da1853e6d98cc99f34e0f62950843c93"],
+"All across the sky, the shapes grow still.": ["d4fd4345572e8416ffbc9c44fbb197d0"],
+"An owl has a star.": ["a33f1c2163e6"],
+"Crunch, parrotfish!": ["421035bc9036a1c728af1c0c3cba0ad5"],
+"Lucky gently pats its big nose.": ["3f50e6efc82b"],
+"Magic book.": ["047c11964fcb640ac53943beef5bf69e"],
+"Pudding breathes in and in…": ["092708e4d4e7fdf9361f7063ea63bcaf"],
+"She needs her space.": ["ffcd4d5cc886"],
+"The cupboard is empty.": ["833f6229a875506090c33c9090dec458"],
+"The fire truck goes zooming past, and it’s pink with yellow polka dots.": ["fc5329e371a84a8f2bbf921f40c37ce9"],
+"They plant a star-rose seed in the ice.": ["886845b6cbb7bab57c438c1b2c3d5c87"],
+"Wren is sad.": ["296b91c3ce14e65a180f47430e76eff7"],
+"parrot": ["88170bfa982e"],
+"{name} guides a lily pad over to him, and the frog hops aboard his new ship.": ["{name}", 0.02, "47b303e16f30102e15abc716c74ea016"],
+"{name} holds Grandpa’s hands.": ["{name}", 0.02, "739630341f963c1224da97dc94c450e7"],
+"“Are we nearly at the treasure?”": ["a1d43dbf144e2914e894f5f22d6d2379"],
+"“Don't worry, we'll find your voice,” says {name}.": ["652fd3be81bc", 0.02, "{name}."],
+"“It tastes of nothing!” says Lumi.": ["fb0fb90d8487e8f403ceac518c9863b6"],
+"“We’ve looked,” says {name}.": ["2dd40f2a4fd04d6fff21784f1efcf536", 0.02, "{name}."],
+"“You matter,” says {name}.": ["785fe44983f62ea395d08fc22cad32b0", 0.02, "{name}."],
+"": []
+}

@@ -1,0 +1,16 @@
+{
+"Oasis stops!": ["5ecafaab9c84f3f6533d93e1219ff588"],
+"On the roof of the ice cream van is a giant plastic cone, the shop’s sign.": ["b544c6c1625638aa1d90fd6a8f8c7731"],
+"She just curls up and cries even harder.": ["d41edb4988eeab2ac37d65d62beea46f"],
+"The spaghetti jumps out the window!": ["1aaf08bdc1709ba5cb4921aa53c42a71"],
+"They float softly back to the garden.": ["c9830aa316a7855012c0a1fb7a8427fa"],
+"Through the window, they see the missing star!": ["9732bd3c2e140ec47a6ab8d0e36d3cb8"],
+"Very slowly and carefully, they uncover a long, curved neck bone.": ["9fd106ed1586466b9e944d2c80de9eb1"],
+"You're the most important guest!”": ["1d1101f45a60"],
+"{name} gives it a tiny tickle.": ["{name}", 0.02, "84056b7ab261373a99e6307ecea94458"],
+"{name} sings the croakiest song ever, and the frog says it’s the best he’s ever heard.": ["{name}", 0.02, "d46e248df83b8da10e603f4125300155"],
+"{name} takes a breath, then peeks carefully around the edge.": ["{name}", 0.02, "8a78ee68124b"],
+"“Stop!” says Dream.": ["e2ecf92b089908f41ee1e80c09e76a90"],
+"“Too small,” they say.": ["40c35af551ca8a899a7733bade1a7338"],
+"": []
+}

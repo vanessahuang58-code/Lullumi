@@ -1,0 +1,21 @@
+{
+"A little rain cloud!": ["2cf48a99265dee83158f2286af792ef9"],
+"A striped gate blocks the track, next to a big, quiet box.": ["ed7d9e10ef19a79a2db135c444f25c1d"],
+"All winter long, the friends keep the swallow warm and bring it seeds and drops of water.": ["37a29360f7f25d7fa591c6aea50149f8"],
+"Dream builds a tall, tall tower of sugar cubes.": ["258da3cb81fcf6e699ec4e0b383d90bf"],
+"Dream tries a whole bag of bagels.": ["43f575ec6a94c397670cb11970d420fa"],
+"He needs a friend!” he croaks.": ["0ca8c2a534f6ee1fd39ca05c1b483dac"],
+"I’m scared of it!”": ["dad91a48f806b36128eb96b7cef5a4f9"],
+"One evening, just before bedtime, {name} looks out of the window and gasps.": ["b0b8db98c9901460b5b13b04ad9b8448", 0.15, "{name}", 0.02, "dcbded403078a34671fb65a48bb9a4b1"],
+"Santa strokes his snowy beard, looking very worried.": ["343f0f77a23eb61881bcc775c74b15c2"],
+"The Bear Who Couldn’t Hibernate.": ["4f04ef95b5350ceb752913d14d60bdd8"],
+"Then a smiling cloud fairy floats down with a basket.": ["577678746836"],
+"They walk.": ["cfabbe29a2f19c7e78666f93de080245"],
+"Up, up they sail, past giant fluffy clouds, with the elephant cloud floating beside them.": ["10fdc05d65e5"],
+"Where the snowy beach meets a warm turquoise lagoon, {name} meets Pablo, a chubby little penguin with remarkably expressive eyebrows.": ["cc95ee6de0e6", 0.15, "{name}", 0.02, "76e93ead5d73"],
+"{name} tiptoes out.": ["{name}", 0.02, "14e453c5e1ffed1b56a6281940e4d0f8"],
+"“I want to be big!”": ["16da35428cdf8ddc2c6e10e8395ec917"],
+"“Super pollen!” says Nova.": ["63fa273913ffd1c945cff034e54a9fc9"],
+"“The fish gets clean teeth, and the shrimp get a free snack!”": ["fba41a6ed89d283d37c5bd867ae4635f"],
+"": []
+}

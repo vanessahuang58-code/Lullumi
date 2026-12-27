@@ -1,0 +1,22 @@
+{
+"A shiny one pops out.": ["891c2bcd458dbe19ed882df939a826f5"],
+"A tiny storm cloud pops out of her teacup!": ["201e6618a1bb31e31b29138505d3a13c"],
+"Beep happily opens his metal arms.": ["6cbac8c28b63"],
+"Grandpa Ember lets Pebble hold the first lantern.": ["92c613db8c08d50c3e21529042375e07"],
+"It’s {name}’s birthday party, and there’s a big red-and-yellow bouncy castle in the garden, with towers, turrets and little flags fluttering on top!": ["b55e9396815e47e77fa599319916fd14", 0.02, "{name}’s", 0.02, "9af9253db768cc19accd82b70f9d5137"],
+"She gives everything back and takes the real tooth.": ["1b0f10966f19c713159080527d00a622"],
+"She pours warm milk with honey into little acorn cups, slowly and carefully, so not a single drop is spilled.": ["c156dcb7724a768cf663a59aae454040"],
+"So they sail along slowly, gazing up at all the shapes in the stars: a swan, a teapot, a great big spoon.": ["a4aaede21b628f3a45c786381c9e6e80"],
+"So {name} puts it in a pocket.": ["b3f55c38063a55ed8b99072003861ad4", 0.02, "{name}", 0.02, "c4afbd4e7b5e5402a3282ec72baab655"],
+"That says “lightning”.": ["f50e36a15a39"],
+"The lantern glows!": ["34bf4f367980"],
+"The planet giggles and giggles… and spins even faster!": ["75eab8694813dac7e209ce674e73a2f2"],
+"The sailors on deck wave their hats and cheer as the kite zooms by above the masts.": ["62bd276e43497d130af77bbffc2f35d5"],
+"They float closer.": ["22357aa38473d1d2baa8daa9b5a7d1e8"],
+"{name}, Lumi the fox and Dream the bunny snuggle down under their warm patchwork blankets.": ["{name}", 0.2, "e1a164abb2cf80364e05c4d071a736ae"],
+"“I'm scared of the dark,” Dragon confesses in a tiny whisper.": ["e78b4e14b51d"],
+"“That’s eight planets!” says {name}.": ["c95f943a7f96e0762b6b69e33df221ff", 0.02, "{name}."],
+"“That’s so much better.": ["7897c381d0a28b1a487bd30219c25004"],
+"“We’ll go first and tell them you’re nice.”": ["218f64818f3523afda1aa235cd96268d"],
+"": []
+}

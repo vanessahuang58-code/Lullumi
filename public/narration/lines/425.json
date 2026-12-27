@@ -1,0 +1,20 @@
+{
+"A daisy for the window!": ["4b63f833cc53f4a4fa4c63902d753248"],
+"A warm chocolate drink.": ["dc8b70a9157d"],
+"At the cleaning station, tiny shrimp clean a big fish’s teeth.": ["2b45876f441400f24e5caddfa31f85a3"],
+"Cute!": ["6a72726403bba13000da2a8d17b39634"],
+"First, the children kneel and bow all the way down to Grandma and Grandpa.": ["87ec6997af860f408b855c04c1a5571b"],
+"For grown-ups: Look at the bigger picture.": ["c0293ec4d6cf91c7a4c0b93a8b86d141"],
+"Funny and cozy.": ["6d9a74416639"],
+"He snuggles right in, and {name} takes the slipper.": ["54de57f489a6d09075c7b6db1e566b08", 0.02, "{name}", 0.02, "58cd2dd40d67d1d00a1f5237a0283b41"],
+"In the big, empty blue sky, there is just one little white cloud, drifting along.": ["001ec9d5ecc546a24a59676f8aa19b6a"],
+"LA LA LAAA!": ["f7b1ba5cff1fa479c73198d4d198b97d"],
+"Nell glows, just a little, and they cheer tiny cheers.": ["d296f3290757a854f71a22bc1544af88"],
+"She has just turned her cat into a polka-dot teapot, and it is not amused.": ["5f04f06c17e6"],
+"{name} hugs him and reaches the off button on his back.": ["{name}", 0.02, "14aea31eefd5"],
+"{name} hums a soft little song, and the sleepy yawn begins to stir.": ["{name}", 0.02, "b01ddce9e7bae87a227a3ab0ba6ee63d"],
+"{name} signs {name} at the bottom and adds it to the chest.": ["{name}", 0.02, "ca3c600a2abf4951461f7d792074c05a", 0.02, "{name}", 0.02, "884a933b87e3cbb1c46f6fdd5b3215a9"],
+"“Clean the kitchen,” says {name}.": ["51ddf489f108", 0.02, "{name}."],
+"“I’m sooo tired,” it whispers.": ["e6f57eafb122275d6c0541f5b3fbf97c"],
+"": []
+}

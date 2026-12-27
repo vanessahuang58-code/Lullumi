@@ -1,0 +1,16 @@
+{
+"A": ["43f34787d795"],
+"At the top is a cloud castle.": ["f039293ad58924e006c4f628e97c3ae2"],
+"Goodnight, star.": ["8dd7cb1f5cf038471f3197a109faabf3"],
+"Hold on tight!": ["19abb5e94599b1c7ea437b208471a752"],
+"How should {name} and the friends celebrate saving Pip: a parade dance, or a giant group hug?": ["2f96c6aa4e8ba64c52bb52005ddf715f", 0.02, "{name}", 0.02, "df3e197892372c6e18ee632a956735b2"],
+"Inside the box is an old map showing lots more secret tunnels, and a note in curly writing: “To the next explorer: well done.": ["aea69587c7c554a7b365cc3c36d04071"],
+"It bounces off the plate, across the table and out the window!": ["8a135d7249c0bb2aab5446f7add70d18"],
+"It takes ten people to carry each one, like a long, stripy dragon in a parade.": ["02442287b6713e13af2a531eb1fe77b5"],
+"Shh…": ["bfbe5cb91e0e1d93978e082e1a5c0960"],
+"Soon there’s a huge pile.": ["8cdfdbdebc9f747c3d8de34f20cd36e5"],
+"The Queen gives {name} a tiny golden crown.": ["5f39cbe4891fad09224cad36f7a59efe", 0.02, "{name}", 0.02, "cc5cd6e49fa94d8d0f5593319ddfeb00"],
+"{name} gives him warm socks instead.": ["{name}", 0.02, "bc4b4a33ef20"],
+"“It can’t find me in here,” Lumi whispers.": ["067ffac82de6bb861ab39683c5c3b835"],
+"": []
+}

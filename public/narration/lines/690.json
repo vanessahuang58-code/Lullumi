@@ -1,0 +1,23 @@
+{
+"A baby sea otter pops up beside the raft, whiskers dripping and eyes shining.": ["8cd3f5d6f8890556c2034f8ae6fde6e9"],
+"A real rose!": ["acd9c138e09310aaf27d51e8237512c8"],
+"Blue bananas!": ["527b7e3989da9ad64f7519c2aa95dd51"],
+"Bolt’s lights go dim, one by one.": ["40c4ee1a6f001d88ddd42694e8e6a97c"],
+"It’s dangerous!”": ["1b73bb2fe37be919b664f4af5379e572"],
+"Now Max is stuck up there, wobbling and shaking.": ["e9b86e01384bb8d9c251c5f788e463a7"],
+"On a wild, windy day at the beach, {name}, Lumi the fox and Dream the bunny find a big blue kite with a long tail of bows, all tangled up in seaweed.": ["d93db2179c6b7d238414ab719b9ef660", 0.15, "{name}", 0.38, "3afc3354412911ab8b784158baeb8ecd"],
+"On the way home, Rex takes out his flashlight.": ["3d36185676121642dc6271a1ee4cf3bb"],
+"One day, {name} and Lumi the fox find the briar castle.": ["810bf2c04dbe8fc544190ee129dbd04c", 0.15, "{name}", 0.02, "96860c21db687b4e4c280f4448c82316"],
+"That night, Coral sings, and the coral gardens glow pink, gold and blue.": ["0fe59b73658f"],
+"The baker can’t sleep because he keeps thinking about tomorrow’s muffins.": ["240938b8e75214d084e3c72afbd2583b"],
+"The walls are made of beeswax rooms called cells, and every single one has six sides, a shape called a hexagon.": ["d7a9bebb573a09f4316ce35044cbb450"],
+"Then a giant popcorn wave rises up and rolls through town, crunching and rustling, heading straight for the cinema on Main Street!": ["f7d7de578f2898bce4d515dc38c447aa"],
+"Then they sail over a tall ship with white sails.": ["2cbc7b6423c9af1e093c668f48e36376"],
+"This one is a present.”": ["317ca828dfbeec4b7edc817fab81e030"],
+"{name} puts bread in the toaster.": ["{name}", 0.02, "380563355089b0ec6d333c9f6dd68ecc"],
+"“He’s just uncomfortable.”": ["b51e78200705279d046047d9b644f0a2"],
+"“Three cracks in that wall.": ["225772184c2b412761d670d97eb605db"],
+"“We’re losing!": ["d6a9fbf712859a5251bd275388d710c1"],
+"“Your accent is terrible,” she says.": ["6889a6e15960b47473276abaa84f9bbb"],
+"": []
+}

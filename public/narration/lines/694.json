@@ -1,0 +1,16 @@
+{
+"Everyone calls out thank-yous.": ["4a1071a5bd7da62141f483de8a4f2ca0"],
+"Gus gives Lumi a shiny cape.": ["8f25e52a9b39e115e50b6f747511489e"],
+"Lumi leans in for a closer sniff, and Lumi’s tail gets stuck fast!": ["aea0157e776b2d32fa7e0f7fa296c807"],
+"Mercury is the smallest planet.": ["d5429860784b64d4505b3480cce0e750"],
+"Mr. Button hums a quiet, creaky tune, the oldest lullaby in the whole countryside.": ["ffb8a0ef98ceb432cab9a54eb06b0aaf"],
+"Professor Bumble the bee shrinks {name}, Lumi and Dream to bee size for a tour of her hive.": ["156f5f7393af445485363544ff1af9ee", 0.02, "{name}", 0.15, "820dabd6a0113b017d428b2019a4c030"],
+"She stamps her foot.": ["6f2856397cf9844fd64118ab1bf06ee3"],
+"Up, up they sail through the bright blue sky, past clouds as big as castles, with the elephant cloud trumpeting alongside.": ["589de5189287"],
+"{name} looks at the drawing.": ["{name}", 0.02, "ecd5285f32efc3793e6da8cb2c5ebf53"],
+"“Come and visit us!” says {name}.": ["660461adcfa8f541479e2eabb30db943", 0.02, "{name}."],
+"“I’m Wobble,” the dinosaur explains, peeking out a little further.": ["87740d6d9b6c875a43ed99c8f0ec699f"],
+"“Penguins are so boring,” Pablo sighs, gazing at a poster of a flamingo.": ["28bdceda77a9"],
+"“Six sides fit together with no gaps at all,” says the professor proudly.": ["c4f7e9a911423fc26fa27b5b14c11f21"],
+"": []
+}

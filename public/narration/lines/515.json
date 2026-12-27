@@ -1,0 +1,20 @@
+{
+"And it looks like somebody has taken a bite!": ["d0dc8372f3c0b0354e6f4b94c93f3481"],
+"Beep and squeak, the best of friends.": ["45d56b4384f6d5fb03cb5d09b972e822"],
+"Bolt tries Plan A: the Tickle Attack!": ["368472f4d02811c6ec9f54d63c53a34e"],
+"But she forgets where some of them are, because there are so many.": ["8236032cc36ba55765fd0878475b26d3"],
+"Dot, Dash & Dusk.": ["6f64dcac337f"],
+"Every square has a little stitched picture on it: a sea, a farm, a snowy hill, a garden, and lots and lots more besides.": ["43815c62307f9f3320887deb11fa2540"],
+"Grandpa naps, {name}.": ["774376481a0b3ce0c4c74dd74629e5e5", 0.15, "{name}."],
+"He says, “Hoo, hoo.”": ["2febea0448d33103f56510b429ef20c7"],
+"He’s covered in jelly.": ["f38306fad21eff58f87f25ad4f1bb702"],
+"How should {name} try to catch the next breakfast: with a big plate, or a butterfly net?": ["1eeadecd4b6fb89da594cde15bc191f3", 0.02, "{name}", 0.02, "d47268d02402f481354bf9eee3d4fe86"],
+"Lumi takes the lantern to the swings, to the pond, to the picnic and even to bath time.": ["a55e94358ee701b4f92a5408ad4a056e"],
+"Nova shouts where to hold it.": ["564d7b4a57c4de35bfe82a27c800c710"],
+"Now Max is stuck up there, shaking.": ["0746c3b011da46db597281b7eb24f849"],
+"Sniff.": ["632c090b16ba62a9f5e0e96ffba37c21"],
+"So Lumi tells them about warm wing hugs, mugs of cocoa with marshmallows and counting stars on the hill until Lumi and Grandmother Owl both fell asleep.": ["725a716c1deebba947f994eab2ee7d12"],
+"Warm now!": ["a30de4673fe2f3fd87007bbc53e34982"],
+"{name} collects clouds in jars!": ["{name}", 0.02, "319eb6162213"],
+"": []
+}

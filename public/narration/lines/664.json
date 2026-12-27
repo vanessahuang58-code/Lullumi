@@ -1,0 +1,19 @@
+{
+"A shiny yellow metal.": ["694120be902b"],
+"A very soft, smooth cloth.": ["5ed5d62826dc"],
+"Beep puts the trash on a leash and walks it like a puppy!": ["e20244cfef5e"],
+"But only one sock from each pair!": ["157d446ea90348eca8908ad936f122bc"],
+"But tonight they flutter to {name}’s window instead, looking very worried.": ["53fbc454ed8e", 0.02, "{name}’s", 0.02, "5caa2b1b2bb5"],
+"Dream shares a crunchy carrot.": ["0d5ed69c381ae30768d290af1858cf08"],
+"He’s just very shy, because everyone always runs away from him.": ["609c2dc4caa6a0cb92a69abc3560e5c0"],
+"It zips under the nozzle and dives into the fold of Lumi’s cape.": ["e10857470afe68a73926052944da433a"],
+"Nobody told me that in the cold, a banana’s skin turns brown even faster.": ["98483f5644ab126a2911d5318a62a173"],
+"Sparky lands safe and snug.": ["e892d696bbab82698c11a22956614226"],
+"They hurry home through the tunnels and put the flowerpot carefully back.": ["d70ba0ac83574f0a3d14ebdbd363a5ec"],
+"To hold on tight.": ["871f43e10a59"],
+"What should {name} play for the jelly: a jumpy, bouncy song, or a twirly, swirly waltz?": ["c3d754d5ca4292def82b56636bb826d7", 0.02, "{name}", 0.02, "545333a9703fb7674006d71c38529a49"],
+"“I nearly took one of your eggs,” he says.": ["73c37ecdd201646192a615cfefd7a5a9"],
+"“Wait!” calls Lumi.": ["502a68e3e98a49689002b26317ec9c02"],
+"“You’re not bad, Beep.": ["fb724ce92f83"],
+"": []
+}

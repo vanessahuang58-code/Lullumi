@@ -1,0 +1,20 @@
+{
+"A giant bubble covers the whole festival like a glass dome.": ["6fa555588021cc2dc316d2473813ff73"],
+"A ladder goes down to a tunnel.": ["95aba0e9569d428503a9710d96d1b4b3"],
+"A park bench.": ["e691d90c084bc89a5f4dfefaa8edefa2"],
+"All of it.": ["039d9c931b7b"],
+"An arm of a tree.": ["e4c1c20e8d09"],
+"Close enough!": ["11654fb26e14986aa9c6d8d2d1c96645"],
+"Dream’s long ears pop straight up like two very surprised exclamation marks.": ["bb94759f530a32bfd3bb57f284f0c022"],
+"Everyone runs with her!": ["b7ab27f9e2e7b04baa412dfb76836030"],
+"On the table, the loose flour has stuck all over the soft, squishy ball of spare dumpling dough.": ["ebffdc625a0a6c785416ee2e6cfc69ba"],
+"So Beauty, {name} and Lumi go to live at the castle for a while.": ["8d51e200730d8faef6bee64a97047b74", 0.15, "{name}", 0.05, "7384c3b440d2d240c94ae48549875ab7"],
+"The geese bring whipped cream.": ["90225dd6a6851bdd6dcbe7645fbce886"],
+"The noodles wiggle!": ["6529ac9ccf327c2fc12f5c90bc2bd747"],
+"The storm rolls away over the mountains, and a rainbow arches across the whole sky.": ["ad46078456e88c14c620437940b79202"],
+"They find a rat with the cheese.": ["443448783671d5b873df2f42ab3f5bee"],
+"{name} says, “You don’t have to take friends.": ["{name}", 0.02, "f299a4f718f67631d2aaf7ad0a6ba120"],
+"“I can’t sleep,” Bramble sighs.": ["f22693fe482f4c2a2f8ddf5eea4ff15a"],
+"“The ground is warm,” says Lumi.": ["b2ec2d7baa96d04ffd064a8305f03cc4"],
+"": []
+}

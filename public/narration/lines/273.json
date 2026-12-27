@@ -1,0 +1,19 @@
+{
+"A frog!": ["fdf1ae1665679418e95c30a868eef46b"],
+"A real dog stares, confused.": ["b214450827ae"],
+"And Lumi remembers something useful, something nobody else knows.": ["3c4c6d716bf98bda203d4b99da7fca62"],
+"Dream’s ears droop.": ["b79d2802c7242677339b893752380bf0"],
+"Every squirt adds a new layer: tomato, lettuce, ham, jam, more cheese!": ["43232a974cc327eee0c2bde5387f2064"],
+"Fix it.": ["cb5e17495764fe5905fba8c2c8128e56"],
+"Fuzzwick gives back the socks.": ["c653519afc92a399d233a531ae6b0b89"],
+"Gobbles wakes up.": ["f46be12cd540793545c6d029d222f9d4"],
+"It sings a long, low, sleepy song as it goes, so deep that the boat hums along.": ["ec229e0e9187e84ba62f02f62367fc34"],
+"It’s very high up.": ["3fa2dc31d4d5ca1465cf82d27e4c6350"],
+"Off they go!": ["dfb042b45b85850b1927d45623b0ecb3"],
+"So: the fridge.": ["bdc7b6332442ab8cce0a56861ece6c50"],
+"The Friendly Yeti of Frosty Peak.": ["ed2c575f71ecfb80a0c1832964779e3c"],
+"Then, without any warning at all, the stars begin to fall, one after another, tumbling down like sparkling raindrops!": ["980c83d376b2"],
+"{name} catches the mustache just in time, cups it gently in both hands and looks very closely.": ["{name}", 0.02, "bfaa998ec42e3fdbeaeb493f51e0e882"],
+"{name} looks under a big tree.": ["{name}", 0.02, "5c0d0cc2265203fbf754ee0c95efb7d6"],
+"": []
+}
