@@ -5071,7 +5071,7 @@ export const library: readonly LibraryEntry[] = [
     mood: 'daytime',
     genre: 'magic',
     blurb:
-      'Two sisters knit clouds into snow with the magic in their hands. Rilla’s magic is wild, Odile’s is neat, and when they stop sharing it, {name} has to find out what makes snow warm.',
+      'Two old sisters knit clouds into snow with the magic in their hands. Rilla’s magic is wild, Odile’s is neat, and when they stop sharing it, {name} has to find out what makes snow warm.',
     pages: 16,
     load: () => import('./starter/sisters-who-knitted-the-snow'),
   },
