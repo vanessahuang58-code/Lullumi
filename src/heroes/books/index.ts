@@ -14,6 +14,13 @@ export const heroBooks: ReadonlyMap<string, () => Promise<{ readonly default: He
         }>,
     ],
     [
+      'day-the-colors-got-mixed-up',
+      () =>
+        import('./day-the-colors-got-mixed-up.json') as unknown as Promise<{
+          default: HeroDrawings;
+        }>,
+    ],
+    [
       'dinosaur-who-ate-the-homework',
       () =>
         import('./dinosaur-who-ate-the-homework.json') as unknown as Promise<{

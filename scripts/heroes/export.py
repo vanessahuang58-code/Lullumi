@@ -1,6 +1,6 @@
-"""Writes a flat book's hero pictures and where they go: export.py butterfly"""
+"""Writes a book's hero pictures and where they go: export.py butterfly (flat books) or colors (toon)."""
 
-import importlib, sys, os, json, hashlib, shutil, cv2, numpy as np, flat
+import importlib, sys, os, json, hashlib, shutil, cv2, numpy as np, flat, toon
 from multiprocessing import Pool
 from export_dino import crop, box, cut, soft, recolor, TONES, R
 
@@ -10,7 +10,26 @@ D = f"{R}/assets/heroes/{ID}"
 O = B.O
 AT = B.AT
 BACK = ("bob", "long")
-Z = flat.Z
+STYLES = ("puffs", "curls", "short", "bob", "long", "big", "braids")
+TOON = hasattr(B, "FIT")
+Z = toon.Z if TOON else flat.Z
+DOWN = B.DOWN if TOON else 0
+COLORS = ("black", "dark", "light", "red", "blonde")
+# where things stand before the hair, on the head's own page
+PAD = np.array([(480, 150), (1080, 150), (1080, 860), (480, 860)], float)
+
+
+_drawn = {}
+
+
+def drawn(st):
+    """A style in every color: color -> (behind, in front)."""
+    if not TOON:
+        return {c: flat.STYLES[st](c) for c in COLORS}
+    if st not in _drawn:
+        both = toon.Hair(B).draw(st)
+        _drawn[st] = {c: toon.tinted(B, both, st, c) for c in COLORS}
+    return _drawn[st]
 
 
 def save(name, im, q=86):
@@ -18,32 +37,21 @@ def save(name, im, q=86):
 
 
 def sheet(s):
-    ims = {
-        c: (flat.glasses()[1] if s == "glasses" else flat.STYLES[s](c)[1])
-        for c in (["black"] if s == "glasses" else flat.PAL)
-    }
+    if s == "glasses":
+        ims = {"black": toon.Hair(B).glasses() if TOON else flat.glasses()[1]}
+    else:
+        ims = {c: im[1] for c, im in drawn(s).items()}
     x0, y0, x1, y1 = crop(ims["black"][..., 3], 4)
     x0 -= x0 % 2
     y0 -= y0 % 2
     x1 -= (x1 - x0) % 2
     y1 -= (y1 - y0) % 2
-    b = [x0 // Z, y0 // Z, (x1 - x0) // Z, (y1 - y0) // Z]
+    b = [x0 // Z, y0 // Z - DOWN, (x1 - x0) // Z, (y1 - y0) // Z]
     for c, im in ims.items():
         t = im[y0:y1, x0:x1].astype(np.float32)
         k = cv2.resize(t, (b[2], b[3]), interpolation=cv2.INTER_AREA)
         save(f"hair-{s}-{c}" if s != "glasses" else "glasses", k, 90)
     return s, [int(v) for v in b]
-
-
-def warp(l, at, sh):
-    k = l.astype(np.float32)
-    k[..., :3] *= k[..., 3:] / 255
-    return cv2.warpAffine(
-        cv2.GaussianBlur(k, (0, 0), 0.7),
-        np.float32([[at[0] / Z, at[1] / Z, at[2]], [-at[1] / Z, at[0] / Z, at[3]]]),
-        sh[::-1],
-        flags=cv2.INTER_AREA,
-    )
 
 
 def page(p):
@@ -55,7 +63,7 @@ def page(p):
     m = cv2.imread(O + f"skin{p}.png", 0)
     pg = {"head": [round(float(v), 4) for v in AT[p]]}
     save(f"page-{p:02d}", a, 88)
-    x, y = np.int32(B.put(np.array(B.BASE_AT, float), AT[p]))
+    x, y = np.int32(toon.put(B.BASE_AT, AT[p]))
     base = np.median(a[y - 8 : y + 8, x - 8 : x + 8].reshape(-1, 3), 0)
     b = crop(m)
     pg["skin"] = box(b)
@@ -65,11 +73,7 @@ def page(p):
     q = np.zeros(sh, np.uint8)
     cv2.fillPoly(
         q,
-        [
-            np.int32(
-                B.put(np.array([(480, 150), (1080, 150), (1080, 860), (480, 860)], float), AT[p])
-            )
-        ],
+        [np.int32(toon.put(PAD, AT[p]))],
         1,
     )
     n = n * q
@@ -89,7 +93,7 @@ def page(p):
     h = cv2.imread(O + f"hero{p}.png", 0).astype(np.float32) / 255
     pg["back"] = {}
     for st in BACK:
-        ws = {c: warp(flat.STYLES[st](c)[0], AT[p], sh) for c in flat.PAL}
+        ws = {c: toon.layer(im[0], AT[p], sh, DOWN) for c, im in drawn(st).items()}
         b = crop(ws["black"][..., 3] * (1 - h))
         pg["back"][st] = [box(b)]
         for c, w in ws.items():
@@ -110,7 +114,7 @@ if __name__ == "__main__":
     os.makedirs(D)
     P = range(1, B.COUNT + 1)
     with Pool(4) as e:
-        got = e.map(job, [*P, *flat.STYLES, "glasses"], chunksize=1)
+        got = e.map(job, [*P, *STYLES, "glasses"], chunksize=1)
     n = len(P)
     sheets = dict(got[n:])
     F = f"{R}/src/heroes/books/{ID}.json"

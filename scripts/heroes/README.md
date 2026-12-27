@@ -40,6 +40,16 @@ Run everything from a work folder outside the repository. LaMa needs a torch old
 6. **Export.** `python export.py butterfly` writes the pieces and the JSON. Run Prettier on the JSON, add the book to `src/heroes/books/index.ts`, and run `yarn jest src/heroes`.
 7. **Look.** `closeup.py <story id> "('big',0,5,0,1)" page,x,y,size …` shows the finished layers. Check every page in the darkest skin with black hair, the fairest skin with blonde hair, no hair, and glasses. Then `walk.mjs` reads the whole book in the built site.
 
+## Outlined cartoon books
+
+Most of our books have a dark line around everything. For those, `toon.py` does steps 4 to 6, and a book is only a file of traced points, like `colors.py`: copy that one.
+
+- `MARK` places page heads, `SKULL` is the line of the bald head from the left ear round to the right, and `EARS`, `EARTOPS` and `JAW` give back what the hair hid.
+- `FIT` lists where the dinosaur book's head points (`DINO` in `toon.py`) are on this head. All seven hairstyles bend to it.
+- `python -m toon colors [pages]` makes the hairless pages, `python -m looks colors page,style,color,tone,glasses …` shows nine looks in `o.jpg`, and `python -m export colors` writes the pieces.
+- `looks_flat.py` is the same preview for flat books such as the butterfly one.
+- On a strongly colored background, `sky` says which colors are never the child, or a fringe of it stays around ears and hands.
+
 ## What went wrong before
 
 - Fill the background with the whole child and the friends beside them masked, at 0.4 size, then put the friends back from the original. Masking the hair alone leaves ghosts of it.

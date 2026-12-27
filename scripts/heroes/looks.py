@@ -13,11 +13,7 @@ _made = {}
 
 def drawn(B, st, c):
     if (st, c) not in _made:
-        im = B.H.draw(st)
-        import hair
-
-        hair.COLORS = {**hair.COLORS, **getattr(B, "COLORS", {})}
-        _made[st, c] = [None if i is None else hair.tint(i, c, st in toon.CURLY) for i in im]
+        _made[st, c] = toon.tinted(B, B.H.draw(st), st, c)
     return _made[st, c]
 
 

@@ -2,6 +2,7 @@
 
 import numpy as np
 from pathlib import Path
+from scipy.ndimage import binary_dilation, binary_opening
 from toon import fit
 
 ROOT = str(Path(__file__).parents[2])
@@ -9,7 +10,7 @@ ID = "day-the-colors-got-mixed-up"
 B = f"{ROOT}/assets/books/{ID}/page-%02d.webp"
 O = "colors/"
 COUNT, PAGES = 10, [1, 3, 6, 7, 8, 9]
-VIEWS = {"face": [8, 330, 90, 520], "whole": [6, 30, 500, 520]}
+VIEWS = {"face": [8, 330, 90, 520], "whole": [9, 240, 150, 620]}
 # eyes, nose, ear lobe, top of the right ear, top of the left ear, top of the hair
 MARK = {
     1: [(475, 423), (582, 410), (550, 444), (380, 503), (620, 400), (376, 440), (492, 240)],
@@ -41,6 +42,9 @@ EARTOPS = [
     [(353, 462), (357, 449), (367, 441), (380, 440), (391, 446), (399, 456)],
     [(616, 408), (620, 402), (627, 401), (633, 408)],
 ]
+_jaw = [[(407, 492), (418, 503), (434, 516), (452, 526), (474, 534)]]
+# where the hair hid the line of the jaw
+JAW = {1: _jaw, 6: _jaw, 9: _jaw, 8: [[(407, 492), (414, 500), (422, 507)]]}
 KEEP = {
     7: [
         [(436, 463), (450, 452), (483, 446), (490, 452), (478, 466), (440, 470)],
@@ -291,7 +295,13 @@ HANDS = {
         ],
     ],
 }
-TOUCH = {}
+TOUCH = {
+    3: [([(277, 663), (292, 663), (304, 661), (309, 665), (304, 666), (277, 665)], (269, 661))],
+    8: [
+        ([(424, 466), (431, 466), (439, 481), (437, 482)], (415, 478)),
+        ([(434, 398), (437, 397), (442, 409), (439, 410)], (450, 410)),
+    ],
+}
 
 
 def dark(h, s, v):
@@ -345,3 +355,12 @@ BAND = "f08ca4", "8a2f4a"
 FOREHEAD = np.array(
     [(340, 240), (640, 240), (630, 335), (560, 330), (480, 342), (400, 372), (340, 380)], float
 )
+
+
+def sky(p, h, s, v):
+    """What shows between the fingers and round the ears on the orange and purple page, with the
+    paler rim it has beside a line."""
+    if p != 3:
+        return np.zeros(h.shape, bool)
+    m = (s > 176) & (v > 150) | (h > 120) & (h < 165) & (v > 90)
+    return binary_dilation(binary_opening(m), iterations=6, mask=v > 165)

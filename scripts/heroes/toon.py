@@ -105,9 +105,13 @@ def bald(B, p):
     ears = C(B.EARS[0]) | C(B.EARS[1])
     ears = ears & (B.tan(h, s, v) | line) if not hasattr(B, "EARLINES") else ears
     keep = ears | P(B.HANDS.get(p, []))
+    for q, _ in B.TOUCH.get(p, []):
+        keep &= ~P(q)
     out = a.astype(np.float32)
     over = lambda m, x, b=0.7: out * (1 - soft(m, b)[..., None]) + x * soft(m, b)[..., None]
     keep &= cv2.absdiff(a, bg.astype(np.uint8)).max(-1) > 18
+    if hasattr(B, "sky"):
+        keep = ni.binary_opening(keep & ~B.sky(p, h, s, v))
     inside = ni.binary_dilation(C(B.HEAD) | P(B.BODY[p]) | friends, iterations=3)
     out = over((grow(4) | grow(9) & ~inside) & ~line & ~keep, bg)
     # skin: what shows of the face, spread upward
@@ -147,7 +151,7 @@ def bald(B, p):
     out = over(ni.binary_erosion(keep), a) if keep.any() else out
     ink[:] = 0
     sf = skia.Surface(ink, colorType=skia.kBGRA_8888_ColorType)
-    for q in B.EARTOPS:
+    for q in B.EARTOPS + B.JAW.get(p, []):
         sk = skia.Path()
         q = spline([tuple(v) for v in put(np.array(q, float), at)])
         sk.addPoly([skia.Point(float(x), float(y)) for x, y in q], False)
@@ -183,9 +187,11 @@ def pieces(B, p, b, m, keep):
     )
     room = cv2.imread(f"{B.O}room{p}.png")
     kid = (head | poly(B.BODY[p], sh)) & (cv2.absdiff(b, room).max(-1) > 14)
-    hero = (
-        ni.binary_erosion(ni.binary_fill_holes(ni.binary_closing(kid, iterations=2))) | keep | near
-    )
+    whole = ni.binary_erosion(ni.binary_fill_holes(ni.binary_closing(kid, iterations=2)))
+    if hasattr(B, "sky"):
+        sky = ni.binary_dilation(B.sky(p, *hsv(b)))
+        whole = ni.binary_opening(ni.binary_fill_holes(whole & ~sky))
+    hero = whole | keep | near | (m > 0.5)
     for name, q in ("hero", hero), ("near", near), ("hand", keep & ~near):
         cv2.imwrite(f"{B.O}{name}{p}.png", (soft(q) * 255).astype(np.uint8))
 
@@ -459,15 +465,10 @@ class Hair:
 CURLY = "puffs", "curls", "big"
 
 
-def hair_layers(B):
-    """Every style and color: (style, color) -> (behind, in front)."""
-    H = Hair(B)
+def tinted(B, both, st, c):
+    """A style's two drawings, behind and in front, in one hair color."""
     hair.COLORS = {**hair.COLORS, **getattr(B, "COLORS", {})}
-    for st in ("puffs", "curls", "short", "bob", "long", "big", "braids"):
-        b, f = H.draw(st)
-        for c in ("black", "dark", "light", "red", "blonde"):
-            t = lambda i: None if i is None else hair.tint(i, c, st in CURLY)
-            yield (st, c), (t(b), t(f))
+    return [None if i is None else hair.tint(i, c, st in CURLY) for i in both]
 
 
 def layer(im, at, sh, down=0):
