@@ -24,4 +24,5 @@ export const heroBooks: ReadonlyMap<string, () => Drawn> = new Map([
   ['hero-school-test-day', () => drawn(import('./hero-school-test-day.json'))],
   ['hush-goes-the-wheat', () => drawn(import('./hush-goes-the-wheat.json'))],
   ['journey-of-a-raindrop', () => drawn(import('./journey-of-a-raindrop.json'))],
+  ['mermaid-who-lost-her-voice', () => drawn(import('./mermaid-who-lost-her-voice.json'))],
 ]);

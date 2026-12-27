@@ -265,6 +265,9 @@ def bald(B, p):
         sf.getCanvas().drawPath(sk, pen)
     al = ink[..., 3:].astype(np.float32) / 255
     out = out * (1 - al) + np.float32([int(B.LINE[i : i + 2], 16) for i in (4, 2, 0)]) * al
+    if getattr(B, "RINGED", False):
+        # the line over the ear goes along in front of the hair
+        keep = keep | (al[..., 0] > 0.5) | patch
     for q, (x, y) in B.TOUCH.get(p, []):
         out = over(P(q), np.median(out[y - 2 : y + 3, x - 2 : x + 3].reshape(-1, 3), 0))
     ink[:] = 0
@@ -426,9 +429,20 @@ class Hair:
             c = np.array([440.0, 520.0])
             far = np.linalg.norm(xy - c, axis=-1)
             fade = np.clip(1.6 - far / 420, 0.25, 1)[:, None]
-            return put(xy, at) + bend(xy) * fade
+            return self.inside(put(xy, at) + bend(xy) * fade)
 
         self.warp = warp
+
+    def inside(self, q):
+        """Hair in a round helmet, pressed along the glass where it is too long."""
+        if not hasattr(self.B, "GLASS"):
+            return q
+        x, y, r = self.B.GLASS
+        d = np.linalg.norm(q - (x, y), axis=-1)
+        near = r * 0.7
+        held = near + (r - near) * np.tanh(np.maximum(d - near, 0) / (r - near))
+        k = np.where(d > near, held / np.maximum(d, 1), 1)
+        return (q - (x, y)) * k[..., None] + (x, y)
 
     def one(self, q):
         return self.warp([q])[0]
@@ -473,6 +487,9 @@ class Hair:
                 PEN.rim(s, p, w * me.k, a * me.B.RIM)
 
             def ink(s, p, w=4.4):
+                if style == "braids" and w < 4.2:
+                    # finer lines in thin braids, or no hair shows between them
+                    w *= getattr(me.B, "PLAIT", 1)
                 PEN.ink(s, p, me.B.WIDTH * w / 4.4)
 
             def strands(
@@ -482,7 +499,8 @@ class Hair:
 
             def tie(s, m, w):
                 x, y = me.one(m)
-                me.band(s, x, y, 0, w * 0.42 * me.k, 9 * me.k)
+                thin = 0.6 if hasattr(me.B, "PLAIT") else 1
+                me.band(s, x, y, 0, w * 0.42 * me.k * thin, 9 * me.k)
 
             def curly(s, ring, fillpoly, r0, r1, top, bot, front=()):
                 k = me.k
