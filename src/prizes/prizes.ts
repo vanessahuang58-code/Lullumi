@@ -162,7 +162,7 @@ export function ownAccessories(kid: Kid, own: readonly string[]): readonly numbe
   const locked = all.filter((a) =>
     own.includes(prizeKey({ kind: 'accessory', name: accessories[a]!.name })),
   );
-  return [...locked, ...all.filter((a) => !accessories[a]!.of)];
+  return [...locked, ...all.filter((a) => !accessories[a]!.of && !accessories[a]!.price)];
 }
 
 /** The hair colours the builder offers, in the same order: the child's own, then the free ones. */

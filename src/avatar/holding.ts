@@ -28,6 +28,8 @@ import girlHoldOceanGown from '@/assets/avatar/kids/girl/top-ocean-gown-hold.web
 import girlHoldOceanGownPattern from '@/assets/avatar/kids/girl/top-ocean-gown-hold-pattern.webp';
 import girlHoldMoonHero from '@/assets/avatar/kids/girl/top-moon-hero-hold.webp';
 import girlHoldMoonHeroPattern from '@/assets/avatar/kids/girl/top-moon-hero-hold-pattern.webp';
+import girlHeldBoba from '@/assets/avatar/kids/girl/held-boba.webp';
+import girlHeldJuiceBox from '@/assets/avatar/kids/girl/held-juiceBox.webp';
 import girlHeldCone from '@/assets/avatar/kids/girl/held-cone.webp';
 import girlHeldPop from '@/assets/avatar/kids/girl/held-pop.webp';
 import girlHeldStarSword from '@/assets/avatar/kids/girl/held-starSword.webp';
@@ -104,6 +106,8 @@ import boyHoldStarHeroPattern from '@/assets/avatar/kids/boy/top-star-hero-hold-
 import boyHoldWizardStudent from '@/assets/avatar/kids/boy/top-wizard-student-hold.webp';
 import boyHoldWizardStudentPattern from '@/assets/avatar/kids/boy/top-wizard-student-hold-pattern.webp';
 import boyHeldBriefcase from '@/assets/avatar/kids/boy/held-briefcase.webp';
+import boyHeldBoba from '@/assets/avatar/kids/boy/held-boba.webp';
+import boyHeldJuiceBox from '@/assets/avatar/kids/boy/held-juiceBox.webp';
 import boyHeldCone from '@/assets/avatar/kids/boy/held-cone.webp';
 import boyHeldPirateSword from '@/assets/avatar/kids/boy/held-pirateSword.webp';
 import boyHeldPop from '@/assets/avatar/kids/boy/held-pop.webp';
@@ -136,6 +140,7 @@ import boyStrapWizardStudent from '@/assets/avatar/kids/boy/strap-wizard-student
 import holdingJson from './holding.json';
 import { kidSheets } from './kid-sheets';
 import { type Box, type Kid, kidLayers, paintedOutfit } from './options';
+import { prizeArt } from './prizeArt';
 
 /**
  * Every top again without its open hand, and hands out of their pockets, in the
@@ -202,10 +207,18 @@ const tops: Readonly<
 
 /** Things in a closed hand: the hand and arm that go under the sleeve, then those over it with the thing. */
 const held: Readonly<Record<Kid, Readonly<Record<string, number>>>> = {
-  girl: { cone: girlHeldCone, pop: girlHeldPop, starSword: girlHeldStarSword },
+  girl: {
+    boba: girlHeldBoba,
+    cone: girlHeldCone,
+    juiceBox: girlHeldJuiceBox,
+    pop: girlHeldPop,
+    starSword: girlHeldStarSword,
+  },
   boy: {
+    boba: boyHeldBoba,
     briefcase: boyHeldBriefcase,
     cone: boyHeldCone,
+    juiceBox: boyHeldJuiceBox,
     pirateSword: boyHeldPirateSword,
     pop: boyHeldPop,
   },
@@ -290,9 +303,9 @@ export function strapOver(kid: Kid, outfit: number) {
   return { source: straps[kid][art]!, box: boxes.straps[kid][name]! };
 }
 
-/** A held thing's sheet, and where it sits on the kid. */
-export function heldThing(kid: Kid, name: string) {
-  const source = held[kid][name];
-  const box = boxes.held[kid][name];
+/** A held thing's sheet, and where it sits on the kid. Another colour of it ("boba:Taro") sits the same way. */
+export function heldThing(kid: Kid, frame: string) {
+  const source = held[kid][frame] ?? prizeArt[frame]?.[kid];
+  const box = boxes.held[kid][frame.split(':')[0]!];
   return source && box ? { source, box } : undefined;
 }

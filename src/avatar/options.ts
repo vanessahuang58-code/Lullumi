@@ -2,7 +2,7 @@ import kidLayersJson from './kid-layers.json';
 import petLayersJson from './pet-layers.json';
 import petThings from './pet-things.json';
 import { prizeHair, recolors, witchHats, type PrizeTheme } from './prizeItems';
-import { shopAccessories, shopHair, shopOutfits, shopSets } from './shopItems';
+import { shopAccessories, shopDrinks, shopHair, shopOutfits, shopSets } from './shopItems';
 
 /** The two kids a child can be. Each has its own hairstyles and outfits. */
 export type Kid = 'girl' | 'boy';
@@ -629,6 +629,13 @@ export const accessories: readonly Accessory[] = [
   ...Object.entries(shopAccessories).flatMap(([of, colors]) =>
     colors.map((sold) => recolored(of as keyof typeof shopAccessories, sold)),
   ),
+  ...shopDrinks.map(({ name, thing, color, price }): Accessory => ({
+    name,
+    place: 'bag',
+    sheet: 'hand',
+    frame: color ? `${thing}:${color}` : thing,
+    price,
+  })),
 ];
 
 /** Magic that runs through the hair, whatever its style and colour. */

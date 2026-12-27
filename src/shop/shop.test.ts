@@ -9,7 +9,7 @@ import {
   kidLayers,
   kids,
 } from '@/avatar/options';
-import { strapOver, topHolding } from '@/avatar/holding';
+import { heldThing, strapOver, topHolding } from '@/avatar/holding';
 import { glowHair } from '@/avatar/glowArt';
 import { pieceFor } from '@/avatar/pieces';
 import {
@@ -37,7 +37,8 @@ describe('the shop', () => {
     for (const kid of kids)
       for (const { price, sheet, frame, back } of accessories) {
         if (!price || sheet === 'held') continue;
-        if (sheet === 'hair')
+        if (sheet === 'hand') expect(heldThing(kid, frame)).toBeDefined();
+        else if (sheet === 'hair')
           expect(glowHair[frame]![kid]).toHaveLength(kidLayers[kid].hair.length);
         else for (const f of back ? [frame, back] : [frame]) expect(pieceFor(f, kid)).toBeDefined();
       }
@@ -95,6 +96,9 @@ describe('what the builder offers', () => {
     const cap = accessories.findIndex((a) => a.name === 'Galaxy cap');
     expect(ownAccessories('girl', [])).not.toContain(cap);
     expect(ownAccessories('girl', ['accessory:Galaxy cap'])[0]).toBe(cap);
+    const boba = accessories.findIndex((a) => a.name === 'Strawberry boba tea');
+    expect(ownAccessories('boy', [])).not.toContain(boba);
+    expect(ownAccessories('boy', ['accessory:Strawberry boba tea'])[0]).toBe(boba);
     const pink = hairColors.findIndex(([name]) => name === 'Neon pink');
     expect(ownHairColors([])).toHaveLength(freeHairColors);
     expect(ownHairColors(['hair:Neon pink'])[0]).toBe(pink);

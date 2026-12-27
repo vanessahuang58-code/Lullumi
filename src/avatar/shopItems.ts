@@ -48,6 +48,24 @@ export const shopAccessories = {
   ],
 } as const satisfies Readonly<Record<string, readonly Recolor[]>>;
 
+/** Drinks for the hand, painted for the shop. Those with a `color` are other flavours of the first of each. */
+export const shopDrinks: readonly {
+  readonly name: string;
+  /** What it is among the things in a hand. */
+  readonly thing: 'boba' | 'juiceBox';
+  readonly color?: string;
+  readonly price: number;
+}[] = [
+  { name: 'Orange juice box', thing: 'juiceBox', price: 10 },
+  { name: 'Apple juice box', thing: 'juiceBox', color: 'Apple', price: 10 },
+  { name: 'Blueberry juice box', thing: 'juiceBox', color: 'Blueberry', price: 10 },
+  { name: 'Strawberry boba tea', thing: 'boba', price: 15 },
+  { name: 'Taro boba tea', thing: 'boba', color: 'Taro', price: 15 },
+  { name: 'Matcha boba tea', thing: 'boba', color: 'Matcha', price: 15 },
+  { name: 'Brown sugar boba tea', thing: 'boba', color: 'Brown sugar', price: 15 },
+  { name: 'Galaxy boba tea', thing: 'boba', color: 'Galaxy', price: 40 },
+];
+
 /** Hair colours with glowing strands. They come last in `hairColors`. */
 export const shopHair: readonly (Recolor & {
   /** The hair under the strands. */
