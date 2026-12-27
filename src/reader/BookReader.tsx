@@ -343,6 +343,7 @@ function BookFlow({
   function turnTo(target: number) {
     if (target > current && hearing) return;
     if (target > current && waitsForReading(current)) {
+      setEcho(undefined);
       setTurning(true);
       return;
     }
@@ -392,7 +393,7 @@ function BookFlow({
   const currentStep = shown[current];
   const currentText = currentStep?.kind === 'page' ? pageWords(currentStep.page) : undefined;
   // Repeat after me is playful, so it is by day only; turning the page ends it.
-  const echoPhase = echo?.step === current ? echo.phase : undefined;
+  const echoPhase = !night && echo?.step === current ? echo.phase : undefined;
   const echoing = echoPhase !== undefined && echoPhase.at !== 'ask';
 
   // Night's last page, heard in the dark: the screen fades and the voice reads on.

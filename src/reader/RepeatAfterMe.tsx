@@ -59,8 +59,8 @@ const check = 'Did you say it out loud?';
  * Repeat after me: the storyteller reads a little bit of the page, then the
  * child says it back, until the page is done. How much at a time and how long
  * the child has are asked the first time only, and kept for every book. It
- * shows only where the little bits were recorded, so the voice never changes
- * halfway through a page.
+ * shows only in books whose little bits were recorded. As everywhere, a bit with
+ * a name nobody recorded is said in the device's voice.
  */
 export function RepeatAfterMe({
   text,
@@ -86,7 +86,6 @@ export function RepeatAfterMe({
   // Never talks once the book is closed or another page is over it.
   useInFront(() => onPhase(undefined));
 
-  // A page with a name nobody recorded still counts: only the bits with the name differ.
   const recorded =
     recordings !== undefined &&
     bits.some(({ say: words }) => clipsFor(recordings.manifest, words, name) !== undefined);

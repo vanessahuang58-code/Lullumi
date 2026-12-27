@@ -37,6 +37,12 @@ describe('echoBits', () => {
     ]);
   });
 
+  it('cuts at the same places whatever the name is', () => {
+    const cuts = (name: string) =>
+      echoBits(`At the garden wall little ${name} waved to the moon.`, 'few').map((bit) => bit.to);
+    expect(cuts('Will')).toEqual(cuts('Mia'));
+  });
+
   it('covers a long sentence with no commas, a few words at a time', () => {
     const text = 'At the bottom of a garden someone in pajamas was sitting on the back step.';
     const bits = echoBits(text, 'few');
