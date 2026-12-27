@@ -60,6 +60,7 @@ import coverBusyTapperlyIsNotRestingYet from '@/assets/covers/busy-tapperly-is-n
 import coverButThePotIsStillEmptySaidMrsCrankshaw from '@/assets/covers/but-the-pot-is-still-empty-said-mrs-crankshaw.webp';
 import coverBuzzlebyGrandsbyMadeAllThatDust from '@/assets/covers/buzzleby-grandsby-made-all-that-dust.webp';
 import coverCaptainBranchleysAntlersHoldEverything from '@/assets/covers/captain-branchleys-antlers-hold-everything.webp';
+import coverCaptainBubbleWrap from '@/assets/covers/captain-bubble-wrap.webp';
 import coverCaptainBuffingtonWantsToKnowWhoDidIt from '@/assets/covers/captain-buffington-wants-to-know-who-did-it.webp';
 import coverCaptainClampworthChecksYourLunch from '@/assets/covers/captain-clampworth-checks-your-lunch.webp';
 import coverCaptainGrumbleclapPicksTheTallestTree from '@/assets/covers/captain-grumbleclap-picks-the-tallest-tree.webp';
@@ -609,6 +610,7 @@ import coverRoadThatWentEveryWay from '@/assets/covers/road-that-went-every-way.
 import coverRobotDogWhoCouldntFetch from '@/assets/covers/robot-dog-who-couldnt-fetch.webp';
 import coverRobotWhoAskedWhy from '@/assets/covers/robot-who-asked-why.webp';
 import coverRobotWhoLearnedToSaySorry from '@/assets/covers/robot-who-learned-to-say-sorry.webp';
+import coverRobotWhoWantedToDance from '@/assets/covers/robot-who-wanted-to-dance.webp';
 import coverRoccoFibbletonLeaptTwelveBarrels from '@/assets/covers/rocco-fibbleton-leapt-twelve-barrels.webp';
 import coverRocketThatForgotHowToLand from '@/assets/covers/rocket-that-forgot-how-to-land.webp';
 import coverRolloSnitchpocketWhatsInYourPocket from '@/assets/covers/rollo-snitchpocket-whats-in-your-pocket.webp';
@@ -890,6 +892,7 @@ export const coverArt: Readonly<Record<string, number>> = {
   'but-the-pot-is-still-empty-said-mrs-crankshaw': coverButThePotIsStillEmptySaidMrsCrankshaw,
   'buzzleby-grandsby-made-all-that-dust': coverBuzzlebyGrandsbyMadeAllThatDust,
   'captain-branchleys-antlers-hold-everything': coverCaptainBranchleysAntlersHoldEverything,
+  'captain-bubble-wrap': coverCaptainBubbleWrap,
   'captain-buffington-wants-to-know-who-did-it': coverCaptainBuffingtonWantsToKnowWhoDidIt,
   'captain-clampworth-checks-your-lunch': coverCaptainClampworthChecksYourLunch,
   'captain-grumbleclap-picks-the-tallest-tree': coverCaptainGrumbleclapPicksTheTallestTree,
@@ -1457,6 +1460,7 @@ export const coverArt: Readonly<Record<string, number>> = {
   'robot-dog-who-couldnt-fetch': coverRobotDogWhoCouldntFetch,
   'robot-who-asked-why': coverRobotWhoAskedWhy,
   'robot-who-learned-to-say-sorry': coverRobotWhoLearnedToSaySorry,
+  'robot-who-wanted-to-dance': coverRobotWhoWantedToDance,
   'rocco-fibbleton-leapt-twelve-barrels': coverRoccoFibbletonLeaptTwelveBarrels,
   'rocket-that-forgot-how-to-land': coverRocketThatForgotHowToLand,
   'rollo-snitchpocket-whats-in-your-pocket': coverRolloSnitchpocketWhatsInYourPocket,
