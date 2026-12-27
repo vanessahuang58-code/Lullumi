@@ -13,7 +13,7 @@ const step1: PageTexts = [
   '“He is not a king,” says {name}. Zib laughs!',
   'The light is red. The cars stop. Clap, clap!',
   '“Hello, sir!” says Voola. She says it to the dog!',
-  'A gift for the king! It is their ship’s key!',
+  'A gift, a blue key! It floats up! Ooh!',
   'VROOM! Slurp! Oh no! The key is gone!',
   'No key? Then the ship can’t go home!',
   '“He is not a king. I am sorry.”',
