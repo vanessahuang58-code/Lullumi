@@ -1,0 +1,8 @@
+{
+"He wobbles left.": ["a1e658eb813b"],
+"Inside, a gentle giant is snoring beneath a patchwork blanket as big as a field.": ["bff30bf5d44d"],
+"Red lanterns hang over every street, and red decorations cover the doors.": ["f2310e5e4c23"],
+"She peers into her crystal ball and gasps.": ["2c852de77237"],
+"{name} takes a breath and peeks around the edge.": ["{name}", 0.02, "90f60aecba1a"],
+"": []
+}

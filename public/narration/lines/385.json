@@ -1,0 +1,8 @@
+{
+"How should {name} say hello to Mabel: with a big wave, or a tiny whisper?": ["e68694f8fefc", 0.02, "{name}", 0.02, "0a3456f40306"],
+"Listen: it starts “thumb”.": ["d853d01edc55"],
+"“For good fortune!": ["8d53b945f3fb"],
+"“I'll help!” says {name}.": ["0d8fbaffa31b", 0.02, "{name}."],
+"“Your ideas are different, and that’s wonderful,” says {name}.": ["6eda348fc6a8", 0.02, "{name}."],
+"": []
+}

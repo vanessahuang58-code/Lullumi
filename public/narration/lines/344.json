@@ -1,0 +1,11 @@
+{
+"A little cloud of air or smoke.": ["dd9a5bf57e8e"],
+"At the end of the trail is a little cave.": ["4e8399bb3410"],
+"At the very end of Pumpkin Street stands a crooked old house that leans a little to the left, as if it’s listening to something.": ["7d73d67ec255"],
+"Happy New Year, {name}!": ["664ee9587b23", 0.15, "{name}."],
+"I like being me!”": ["652e534f8e49"],
+"Now all five are found.": ["b53911ee4a67"],
+"net": ["5d64cd52cdf5"],
+"{name} offers, and Coral nods eagerly.": ["{name}", 0.02, "8c0dc87e8e57"],
+"": []
+}

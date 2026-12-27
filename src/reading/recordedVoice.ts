@@ -46,6 +46,8 @@ const folder = `${Constants.expoConfig?.experiments?.baseUrl ?? ''}/narration/`;
  * in the store, because `say` runs outside React and needs it at once, in a tap.
  */
 const lines = new Map<string, Pieces>();
+/** The list of names, small beside the recordings of them. */
+const namesFile = 'names.json';
 let names: RecordedNames = { names: [], namesPerFile: 1 };
 
 /** How long a file may take before it counts as failed, and the device reads. */
@@ -86,16 +88,18 @@ let listening = false;
 
 /**
  * Readies the player for the first tap, and fetches what tells how `text` was
- * recorded. The text may have `{name}` for the child: then a sentence that has
- * the child's name as a word of the story is found too. Returns the promise of
- * what is still on its way, or undefined if there is nothing to wait for.
+ * recorded. Text `asWritten` still has `{name}` where the child's name goes, so
+ * a sentence with the same name as a word of the story can be fetched without
+ * telling the site that it is the child's. Returns the promise of what is still
+ * on its way, or undefined if there is nothing to wait for.
  */
-export function prepareNarration(text: string): Promise<void> | undefined {
+export function prepareNarration(text: string, asWritten = false): Promise<void> | undefined {
   if (!hasRecordings || typeof fetch !== 'function') return undefined;
   if (!listening) document.addEventListener('click', unlock, { capture: true, once: true });
   listening = true;
 
   const needed = slottedSentences(text, narration.name);
+  if (asWritten) needed.push(...slottedSentences(text, ''));
   const waiting = [...new Set(needed.map(lineFile))]
     .filter((file) => !fetched.has(file))
     .map((file) => fetchOnce(file, keepLines));
@@ -111,8 +115,6 @@ export function prepareNarration(text: string): Promise<void> | undefined {
   }
   return waiting.length === 0 ? undefined : Promise.all(waiting).then(() => undefined);
 }
-
-const namesFile = 'names.json';
 
 /** Has the browser keep the file with the child's name, the biggest one, before a page needs it. */
 function warmName(): void {

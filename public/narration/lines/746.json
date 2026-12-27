@@ -1,0 +1,10 @@
+{
+"A small, bushy-tailed animal that climbs trees.": ["745f3f207c2a"],
+"But the last one, the softest of all, is still missing.": ["9f7892a421a5"],
+"Something you hear.": ["74d2fa24b693"],
+"That says “white”.": ["4114b5ca8983"],
+"The Star Keeper climbs down a ladder made of moonbeams, holding a cracked golden lantern.": ["88828659774a"],
+"“Hello!” says {name}, waving.": ["bc34da7fc4f1", 0.02, "{name}", 0.15, "6532f4d8d571"],
+"“The Moon Crystal is missing!": ["229c8611e2a7"],
+"": []
+}

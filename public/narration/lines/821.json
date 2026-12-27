@@ -1,0 +1,8 @@
+{
+"The Little Lamp That Lost Its Light.": ["38a631ea22b6"],
+"{name} and the cloud fairy lie on the soft grass, pointing at clouds drifting by.": ["{name}", 0.02, "cb5dfa68edc9"],
+"{name} produces a pair of fluffy red earmuffs.": ["{name}", 0.02, "a8bc4a437560"],
+"“Let’s breathe slowly together,” {name} says.": ["ad934fc93392", 0.02, "{name}", 0.02, "1963b669e759"],
+"“Please clean the kitchen,” says {name}.": ["30e50876ab40", 0.02, "{name}."],
+"": []
+}

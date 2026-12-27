@@ -1,0 +1,11 @@
+{
+"A light, ringing sound, like little bells.": ["488452d9763a"],
+"Dragon curls up beside it and gives a big, sleepy yawn.": ["92b439426bab"],
+"The golden dragon dances and swirls down the street, with Lucky riding on its head and {name} marching alongside.": ["48ca106d6da1", 0.02, "{name}", 0.02, "ac0dda81e7d0"],
+"The homework disappears in one bite!": ["13a09c4d0198"],
+"The kind Sea Witch pours seaweed tea and looks into her crystal ball.": ["61c254f5559c"],
+"To push in snugly, like a blanket.": ["588b8d172d81"],
+"gray": ["d359323947a1"],
+"{name} shares a blanket.": ["{name}", 0.02, "19504e584229"],
+"": []
+}

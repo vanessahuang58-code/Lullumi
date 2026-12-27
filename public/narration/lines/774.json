@@ -1,0 +1,10 @@
+{
+"Everyone in town whispers that it’s haunted, so nobody ever dares to knock.": ["d078037e7a50"],
+"Nobody ever plays with me.”": ["973c4169eed5"],
+"One night, {name} gazes out the window at the town's giant clock tower and the swirly blue sky.": ["6ea47a6b647f", 0.15, "{name}", 0.02, "c1d2922aaa6c"],
+"That night, Coral sings her song, and the coral gardens glow pink, gold and blue, brighter than ever.": ["5e6bc2c6631f"],
+"What does this word mean?": ["dc011f463a03"],
+"When {name} explains that it's actually a star, everyone laughs so hard that the swing wobbles.": ["{name}", 0.02, "518076d810b4"],
+"{name} has a very unusual hobby: collecting clouds in glass jars!": ["{name}", 0.02, "ffbc92774649"],
+"": []
+}

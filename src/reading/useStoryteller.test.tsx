@@ -5,7 +5,6 @@ import { useEffect } from 'react';
 import { narrateAs } from './recordedVoice';
 import { useStoryteller } from './useStoryteller';
 
-jest.mock('@data-client/react', () => ({ useController: () => ({}) }));
 jest.mock('./recordedVoice', () => ({ narrateAs: jest.fn(), prepareNarration: jest.fn() }));
 
 afterEach(() => {

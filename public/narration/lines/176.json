@@ -1,0 +1,9 @@
+{
+"A powerful gust of wind rushes down the street.": ["37776a3bb003"],
+"Last is the giggle, but Boo-Boo is far too frightened to laugh.": ["93fca96d6a67"],
+"The sound of a laugh.": ["dc9efb3d9a61"],
+"“I think your family is searching for you,” {name} says gently.": ["e23be2b00616", 0.02, "{name}", 0.02, "ff3b3a431abb"],
+"“You can keep singing it,” says {name} kindly, “but may we borrow it, just for tonight?”": ["f5b63d358436", 0.02, "{name}", 0.02, "0b4a0e1a4876"],
+"“Yum!” it says, and munches that instead of the palace.": ["debe75df5f8e"],
+"": []
+}

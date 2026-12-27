@@ -5,11 +5,11 @@ import type { TimeOfDay } from '@/modes/time';
 import { narrateAs, prepareNarration } from './recordedVoice';
 
 /**
- * Gets ready to say `text` with the storyteller, so a tap plays it at once. It
- * may have `{name}` for the child's name.
+ * Gets ready to say `text` with the storyteller, so a tap plays it at once. Text
+ * `asWritten` still has `{name}` where the child's name goes (see `prepareNarration`).
  */
-export function useRecordings(text: string): void {
-  useEffect(() => void prepareNarration(text), [text]);
+export function useRecordings(text: string, asWritten = false): void {
+  useEffect(() => void prepareNarration(text, asWritten), [text, asWritten]);
 }
 
 /** Has everything on this screen said with the child's name, and as the time of day calls for. */

@@ -1,0 +1,9 @@
+{
+"A long thin mark, or people standing one behind another.": ["51725e1803b2"],
+"That says “pizza”.": ["6cd4f18948b0"],
+"That says “sleepy”.": ["e2fde1fec980"],
+"The whole earth and everyone on it.": ["1421bf736791"],
+"You are not in trouble.": ["8387e6e1869c"],
+"“I'm sorry,” says {name}.": ["81a5a457ed5c", 0.02, "{name}."],
+"": []
+}
