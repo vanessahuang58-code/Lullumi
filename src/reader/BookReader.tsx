@@ -530,7 +530,8 @@ function BookFlow({
       </Pager.Root>
       {!night && english && currentText !== undefined ? (
         <RepeatAfterMe
-          key={current}
+          // Not the read-aloud turn's key: twins with one key leave a stray button behind.
+          key={`repeat-${current}`}
           text={currentText}
           settings={hero}
           phase={echoPhase}
