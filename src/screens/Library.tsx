@@ -1,6 +1,7 @@
 import { a11yState, Button, Inline, Stack, Text } from '@reactive/silk-native';
 import { Link, Stack as Screen, useLocalSearchParams, useRouter } from 'expo-router';
 import { Suspense } from 'react';
+import { StyleSheet, Text as Words } from 'react-native';
 
 import { useTimeOfDay } from '@/modes/useMode';
 import {
@@ -16,11 +17,13 @@ import {
 import { MadeShelf } from '@/stories/MadeShelf';
 import { ShelfRow, storyCount } from '@/stories/ShelfRow';
 import { StoryCard } from '@/stories/StoryCard';
+import { brand } from '@/theme/palette';
 import { Glass } from '@/ui/Glass';
 import { SkyPage } from '@/ui/Page';
 import { PageTitle } from '@/ui/PageTitle';
 import { tapSize } from '@/ui/tapSize';
 import { useHydrated } from '@/ui/useHydrated';
+import { useWide } from '@/ui/wide';
 
 type Shelf = Mood | 'all';
 
@@ -37,6 +40,7 @@ export function Library() {
   const router = useRouter();
   const params = useLocalSearchParams<{ mood?: string }>();
   const hydrated = useHydrated();
+  const wide = useWide();
   const { mode } = useTimeOfDay();
   // At night the shelf opens on bedtime stories; any other shelf is a tap away.
   const fallback: Shelf = mode === 'night' ? 'bedtime' : 'all';
@@ -47,17 +51,17 @@ export function Library() {
   return (
     <SkyPage wide>
       <Screen.Screen options={{ title: 'My story library' }} />
-      <Glass>
+      <Glass daytime={shelf === 'daytime'}>
         <Stack gap="5">
           <PageTitle>My story library</PageTitle>
           <Inline gap="2" wrap="wrap">
             <Link href="/words" asChild>
-              <Button tone="accent" variant="soft" style={tapSize.least}>
+              <Button tone="accent" variant="soft" size={wide ? 'lg' : 'md'} style={tapSize.least}>
                 ⭐ My word stars
               </Button>
             </Link>
             <Link href="/arcade" asChild>
-              <Button tone="accent" variant="soft" style={tapSize.least}>
+              <Button tone="accent" variant="soft" size={wide ? 'lg' : 'md'} style={tapSize.least}>
                 🕹️ Star Arcade
               </Button>
             </Link>
@@ -76,13 +80,13 @@ export function Library() {
                   key={value}
                   tone="accent"
                   variant={selected ? 'solid' : 'soft'}
-                  size="sm"
-                  style={tapSize.least}
+                  size={wide ? 'lg' : 'sm'}
+                  style={[tapSize.least, selected && styles.picked]}
                   accessibilityRole="radio"
                   {...a11yState({ checked: selected })}
                   onPress={() => router.setParams({ mood: value === fallback ? undefined : value })}
                 >
-                  {label}
+                  {selected ? <Words style={styles.pickedWords}>{label}</Words> : label}
                 </Button>
               );
             })}
@@ -95,7 +99,7 @@ export function Library() {
             </Suspense>
           ) : null}
 
-          <Text role="bodySm" tone="secondary">
+          <Text role={wide ? 'body' : 'bodySm'} tone="secondary">
             {storyCount(shown.length)}
           </Text>
 
@@ -115,3 +119,9 @@ export function Library() {
     </SkyPage>
   );
 }
+
+const styles = StyleSheet.create({
+  picked: { backgroundImage: brand.spark },
+  // Light in dark mode too, where a button's own words are dark.
+  pickedWords: { color: brand.moonlight, fontWeight: 700 },
+});

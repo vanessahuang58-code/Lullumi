@@ -6,7 +6,7 @@ import { exampleBooks } from '@/info/content';
 import { stories } from '@/stories/catalog';
 import { brand } from '@/theme/palette';
 import { Image } from '@/ui/Image';
-import { useWide } from '@/ui/wide';
+import { fluid, useWide } from '@/ui/wide';
 
 const books = stories.filter((story) => exampleBooks.includes(story.id)).slice(0, 5);
 
@@ -15,7 +15,9 @@ export function HomeCovers() {
   if (!useWide()) return null;
   return (
     <View style={styles.shelf}>
-      <Text role="label">Stories to start with</Text>
+      <Text role="label" style={styles.name}>
+        Stories to start with
+      </Text>
       <View style={styles.row}>
         {books.map(({ id, title, cover }) => (
           <Link key={id} href={{ pathname: '/read', params: { book: id } }} asChild>
@@ -35,7 +37,8 @@ export function HomeCovers() {
 
 const styles = StyleSheet.create({
   shelf: { gap: 12, marginTop: 10 },
-  row: { flexDirection: 'row', gap: 14 },
+  name: { fontSize: fluid(18, 1.4, 25), lineHeight: fluid(25, 1.9, 34), fontWeight: 700 },
+  row: { flexDirection: 'row', gap: 14, width: '90%' },
   book: {
     flex: 1,
     borderRadius: 14,
