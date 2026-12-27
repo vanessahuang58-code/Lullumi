@@ -13,9 +13,10 @@ Usage:
   python3 scripts/narration/record.py keep public/narration <lines.json>...
 Shards (0/4, 1/4 ...) share the work between processes. `pack` adds what is recorded so far, of
 the sentences in the lists and of all names, to what the app has: heart/*.mp3, the names'
-heart/names/<n>.json, <n>-s.json and <n>-end.json, and the lists of them, lines/<n>.json and names.json. Run it as often as
-there is more; a sentence recorded again takes the place of the old one. `keep` drops every
-sentence that is in none of the lists, which must then hold all the app says.
+heart/names/<n>.json, <n>-s.json and <n>-end.json, and the lists of them, lines/<n>.json and
+names.json. Run it as often as there is more; a sentence recorded again takes the place of the
+old one. `keep` drops every sentence that is in none of the lists, which must then hold all the
+app says.
 
 How a word sounds can depend on its sentence ("monsters live inside", "a live dinosaur"), and the
 recognizer can't hear a mistake there, since both are spelled the same. sounds.json holds those
@@ -434,7 +435,7 @@ def line_file(sentence):
 def packed_lines(app):
     """Every sentence the app's list has, with its pieces."""
     return {sentence: pieces for path in glob.glob(f'{app}/lines/*.json')
-            for sentence, pieces in json.load(open(path)).items()}
+            for sentence, pieces in json.load(open(path)).items() if sentence}
 
 
 def write_lines(lines, app):
@@ -463,7 +464,6 @@ def write_lines(lines, app):
 def pack(out, app, sentences):
     """Adds what was recorded so far, of these sentences and all names, to what the app has."""
     lines = packed_lines(app)
-    lines.pop('', None)
     added = 0
     os.makedirs(f'{app}/heart/names', exist_ok=True)
     for sentence in sentences:
