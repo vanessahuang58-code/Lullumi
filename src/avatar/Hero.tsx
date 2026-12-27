@@ -17,6 +17,7 @@ import {
 import { Crop } from './Crop';
 import { glowHair } from './glowArt';
 import { heldThing, strapOver, topHolding } from './holding';
+import { ShopPiece } from './ShopPiece';
 import { kidSheets } from './kid-sheets';
 import type { LookValues } from './look';
 import { bagFor, pieceFor } from './pieces';
@@ -244,7 +245,11 @@ export function Hero({
           ) : null}
           {bald && painted.some((a) => a.clip) ? <PieceOn look={look} name="slim" /> : null}
           {painted.map((a) =>
-            a.place === 'head' ? <PieceOn key={a.name} look={look} name={a.frame} /> : null,
+            a.place === 'head'
+              ? [a.frame, ...(a.parts ?? [])].map((name) => (
+                  <PieceOn key={name} look={look} name={name} still={still} />
+                ))
+              : null,
           )}
           {fits.map((a) =>
             a.under ? null : <OnFace key={a.name} kid={kid} face={face} name={a.frame} />,
@@ -675,9 +680,12 @@ function PieceOn({
   look,
   name,
   drifts = false,
+  still = true,
 }: {
   readonly look: LookValues;
   readonly name: string;
+  /** Whether the parts of it that can move rest. */
+  readonly still?: boolean;
   /** Whether it floats away from the head like vapor, over and over. */
   readonly drifts?: boolean;
 }) {
@@ -692,6 +700,9 @@ function PieceOn({
     under.indexOf(layers.outfits[paintedOutfit(look.kid, look.outfit)]!.name),
     under.indexOf(hair),
   );
+  if (piece.turn !== undefined) {
+    return <ShopPiece piece={piece} name={name} up={up} still={still} />;
+  }
   const art = { source, index: own + 1, count: under.length + 1 };
   if (!drifts) return <Frame {...art} box={[x, y - up, w, h]} />;
   return (['0s', '-3.5s'] as const).map((delay) => (
@@ -862,11 +873,14 @@ export function KidWindow({
   parts,
   view: [x, y, w],
   size,
+  still = true,
 }: {
   readonly look: LookValues;
   readonly parts: Parts;
   readonly view: readonly [x: number, y: number, w: number];
   readonly size: { readonly w: number; readonly h: number };
+  /** Whether the kid holds still, as in a small picture. */
+  readonly still?: boolean;
 }) {
   const scale = size.w / w;
   return (
@@ -887,7 +901,7 @@ export function KidWindow({
         }}
       >
         <Zoom value={scale}>
-          <Hero look={look} parts={parts} still />
+          <Hero look={look} parts={parts} still={still} />
         </Zoom>
       </View>
     </View>

@@ -21,7 +21,7 @@ import {
   wearPrize,
 } from '@/prizes/prizes';
 
-import { buy, itemsFor, Shop, shopItems, spent } from './shop';
+import { buy, byDesign, itemsFor, priceNow, Shop, type ShopItem, shopItems, spent } from './shop';
 import { flight, flyingStars, leftToPay } from './spending';
 
 const cheap = shopItems[0]!;
@@ -36,12 +36,14 @@ describe('the shop', () => {
 
   it('has a picture of every accessory for each kid', () => {
     for (const kid of kids)
-      for (const { price, sheet, frame, back } of accessories) {
+      for (const { price, sheet, frame, back, parts = [] } of accessories) {
         if (!price || sheet === 'held') continue;
         if (sheet === 'hand') expect(heldThing(kid, frame)).toBeDefined();
         else if (sheet === 'hair')
           expect(glowHair[frame]![kid]).toHaveLength(kidLayers[kid].hair.length);
-        else for (const f of back ? [frame, back] : [frame]) expect(pieceFor(f, kid)).toBeDefined();
+        else
+          for (const f of [frame, ...(back ? [back] : []), ...parts])
+            expect(pieceFor(f, kid)?.source).toBeDefined();
       }
   });
 
@@ -85,6 +87,23 @@ describe('buying', () => {
   it('never charges twice for the same thing', () => {
     const bought = buy({}, cheap, 50);
     expect(buy(bought, cheap, 50)).toBe(bought);
+  });
+
+  it('sells another colour of something theirs for 5 stars', () => {
+    const colors = byDesign(shopItems).find(([first]) => first!.design === 'hot dog hat')!;
+    const [first, second] = colors as [ShopItem, ShopItem];
+    expect(priceNow(second, {})).toBe(second.price);
+    const bought = buy({}, first, first.price + 5);
+    expect(priceNow(second, bought)).toBe(5);
+    expect(priceNow(first, bought)).toBe(first.price);
+    expect(spent(buy(bought, second, first.price + 5))).toBe(first.price + 5);
+  });
+
+  it('stands all colours of a design together, and all else alone', () => {
+    const stands = byDesign(shopItems);
+    expect(stands.flat()).toHaveLength(shopItems.length);
+    for (const colors of stands)
+      expect(new Set(colors.map(({ design, name }) => design ?? name)).size).toBe(1);
   });
 
   it('keeps only what makes sense from the device', () => {

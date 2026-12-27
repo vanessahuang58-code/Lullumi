@@ -13,7 +13,7 @@ import { alonePrizeArt } from '@/avatar/prizeArt';
 import { AccessoryAlone } from '@/avatar/swatches';
 import { pretendStars } from '@/goals/goals';
 import { prizeKey, wearPrize } from '@/prizes/prizes';
-import { itemsFor, type ShopItem } from '@/shop/shop';
+import { byDesign, getShop, itemsFor, priceNow, type ShopItem } from '@/shop/shop';
 import { TryOn } from '@/shop/TryOn';
 import { useOwn } from '@/shop/useOwn';
 import { LumiHello } from '@/stickers/LumiHello';
@@ -70,12 +70,15 @@ function ShopPage() {
   const window = useWindowDimensions();
   const look = useSuspense(getAvatarLook);
   const own = useOwn();
+  const { bought } = useSuspense(getShop);
   const [shelf, setShelf] = useState(0);
   const [trying, setTrying] = useState<ShopItem>();
   const had = useOwnedBefore(own);
   const items = itemsFor(look).filter(
     (item) => shelves[shelf]!.has(item) && !had.includes(prizeKey(item)),
   );
+  const stands = byDesign(items);
+  const stand = trying && stands.find((colors) => colors.includes(trying));
   const tall = window.height > window.width;
   const columns = window.width >= 860 ? 4 : window.width >= 600 ? 3 : 2;
 
@@ -115,16 +118,22 @@ function ShopPage() {
               </View>
             ) : null}
             <View style={styles.items}>
-              {items.map((item) => (
-                <ItemCard
-                  key={prizeKey(item)}
-                  width={`${100 / columns}%`}
-                  item={item}
-                  look={look}
-                  owned={own.includes(prizeKey(item))}
-                  onTry={() => setTrying(item)}
-                />
-              ))}
+              {stands.map((colors) => {
+                // One they just got shows as theirs.
+                const item = colors.find((one) => own.includes(prizeKey(one))) ?? colors[0]!;
+                return (
+                  <ItemCard
+                    key={item.design ?? prizeKey(item)}
+                    width={`${100 / columns}%`}
+                    item={item}
+                    price={priceNow(item, bought)}
+                    colors={colors.length}
+                    look={look}
+                    owned={own.includes(prizeKey(item))}
+                    onTry={() => setTrying(item)}
+                  />
+                );
+              })}
             </View>
             <View style={styles.links}>
               <SparkLink href="/library">📖 Find a book</SparkLink>
@@ -144,9 +153,9 @@ function ShopPage() {
         </SkyPage>
         {trying ? (
           <TryOn
-            key={prizeKey(trying)}
             item={trying}
-            owned={own.includes(prizeKey(trying))}
+            colors={stand ?? [trying]}
+            onPick={setTrying}
             onClose={() => setTrying(undefined)}
           />
         ) : null}
@@ -168,28 +177,37 @@ function useOwnedBefore(own: readonly string[]): readonly string[] {
 
 function ItemCard({
   item,
+  price,
+  colors,
   look,
   owned,
   width,
   onTry,
 }: {
   readonly item: ShopItem;
+  readonly price: number;
+  /** How many colours it comes in. */
+  readonly colors: number;
   readonly look: LookValues;
   readonly owned: boolean;
   readonly width: `${number}%`;
   readonly onTry: () => void;
 }) {
-  const { name, price } = item;
+  const name = item.design ? capital(item.design) : item.name;
+  const choice = colors > 1 ? `, ${colors} colors` : '';
   return (
     <View style={[styles.place, { width }]}>
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel={owned ? `${name}, yours` : `${name}, ${price} stars`}
+        accessibilityLabel={`${name}${choice}, ${owned ? 'yours' : `${price} stars`}`}
         onPress={onTry}
         style={({ pressed }) => [styles.card, owned && styles.cardOwned, pressed && styles.pressed]}
       >
         <View style={styles.picture}>{pictureOf(item, look)}</View>
-        <Text style={styles.itemName}>{name}</Text>
+        <View>
+          <Text style={styles.itemName}>{name}</Text>
+          {colors > 1 ? <Text style={styles.colors}>{`${colors} colors`}</Text> : null}
+        </View>
         {owned ? (
           <Text style={styles.price}>Yours ✓</Text>
         ) : (
@@ -202,6 +220,8 @@ function ItemCard({
     </View>
   );
 }
+
+const capital = (words: string) => words[0]!.toUpperCase() + words.slice(1);
 
 const pictureSize = { w: 132, h: 118 };
 
@@ -266,6 +286,13 @@ const styles = StyleSheet.create({
     lineHeight: 21,
     textAlign: 'center',
     color: schemeSurfaces.light.textPrimary,
+  },
+  colors: {
+    fontFamily: playful,
+    fontSize: 14,
+    lineHeight: 18,
+    textAlign: 'center',
+    color: schemeSurfaces.light.textSecondary,
   },
   priceRow: { flexDirection: 'row', alignItems: 'center', gap: 5, marginTop: 'auto' },
   price: {

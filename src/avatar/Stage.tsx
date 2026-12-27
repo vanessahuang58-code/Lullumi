@@ -19,6 +19,7 @@ import {
   kidNames,
   type Accessory,
 } from './options';
+import { pieceFor } from './pieces';
 import { Sparkles } from './Sparkles';
 import { Zoom } from './zoom';
 
@@ -113,7 +114,7 @@ export function Stage({
     friendOnly || focus === 'shoes'
       ? 0
       : worn.some((a) => a.tall)
-        ? 60
+        ? Math.max(60, ...worn.map((a) => 10 - (pieceFor(a.frame, look.kid)?.box[1] ?? 0)))
         : focus === 'body'
           ? Math.max(0, hairTop)
           : 0,
