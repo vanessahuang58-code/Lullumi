@@ -29,6 +29,7 @@ import girlHoldOceanGownPattern from '@/assets/avatar/kids/girl/top-ocean-gown-h
 import girlHoldMoonHero from '@/assets/avatar/kids/girl/top-moon-hero-hold.webp';
 import girlHoldMoonHeroPattern from '@/assets/avatar/kids/girl/top-moon-hero-hold-pattern.webp';
 import girlHeldBoba from '@/assets/avatar/kids/girl/held-boba.webp';
+import girlHeldWand from '@/assets/avatar/kids/girl/held-wand.webp';
 import girlHeldCone from '@/assets/avatar/kids/girl/held-cone.webp';
 import girlHeldJuiceBox from '@/assets/avatar/kids/girl/held-juiceBox.webp';
 import girlHeldPop from '@/assets/avatar/kids/girl/held-pop.webp';
@@ -106,6 +107,7 @@ import boyHoldStarHeroPattern from '@/assets/avatar/kids/boy/top-star-hero-hold-
 import boyHoldWizardStudent from '@/assets/avatar/kids/boy/top-wizard-student-hold.webp';
 import boyHoldWizardStudentPattern from '@/assets/avatar/kids/boy/top-wizard-student-hold-pattern.webp';
 import boyHeldBoba from '@/assets/avatar/kids/boy/held-boba.webp';
+import boyHeldWand from '@/assets/avatar/kids/boy/held-wand.webp';
 import boyHeldBriefcase from '@/assets/avatar/kids/boy/held-briefcase.webp';
 import boyHeldCone from '@/assets/avatar/kids/boy/held-cone.webp';
 import boyHeldJuiceBox from '@/assets/avatar/kids/boy/held-juiceBox.webp';
@@ -208,6 +210,7 @@ const tops: Readonly<
 const held: Readonly<Record<Kid, Readonly<Record<string, number>>>> = {
   girl: {
     boba: girlHeldBoba,
+    wand: girlHeldWand,
     cone: girlHeldCone,
     juiceBox: girlHeldJuiceBox,
     pop: girlHeldPop,
@@ -215,6 +218,7 @@ const held: Readonly<Record<Kid, Readonly<Record<string, number>>>> = {
   },
   boy: {
     boba: boyHeldBoba,
+    wand: boyHeldWand,
     briefcase: boyHeldBriefcase,
     cone: boyHeldCone,
     juiceBox: boyHeldJuiceBox,
