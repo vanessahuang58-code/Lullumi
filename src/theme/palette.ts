@@ -95,6 +95,12 @@ export const lavender = {
 
 /** Stickers, stars and goals: gold for what is won, violet for what is picked. */
 export const reward = {
+  /** Cards and words that stand out from a softened painting, and the soft light round them. */
+  light: '#ffffff',
+  lightPanel: 'rgba(255, 255, 255, 0.94)',
+  cardGlow: '0 0 10px 2px rgba(255, 255, 255, 0.72), 0 0 28px 6px rgba(255, 255, 255, 0.44)',
+  pickedGlow: '0 0 12px 3px #ffffff, 0 0 36px 10px rgba(255, 255, 255, 0.66)',
+  meterTrack: 'rgba(255, 255, 255, 0.28)',
   star: '#ffc23d',
   wonPaper: '#fff3cf',
   wonGlow: 'rgba(255, 224, 143, 0.8)',

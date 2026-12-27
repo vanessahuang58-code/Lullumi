@@ -132,3 +132,12 @@ export function goalNow(now: GoalValues, goal: GoalId, week: string): GoalNow {
   const at = Math.min(of, now.big[goal] ?? 0);
   return { goal, title: goalInfo[goal].title(of), at, of, done, gives: 'present' };
 }
+
+/** The goal to go for: the one the child picked while it is still open, else the first open one. */
+export function nextGoal(
+  list: readonly GoalNow[],
+  picked: GoalId | undefined,
+): GoalNow | undefined {
+  const open = list.filter(({ done }) => !done);
+  return open.find(({ goal }) => goal === picked) ?? open[0];
+}

@@ -1,6 +1,15 @@
 import { describe, expect, it } from '@jest/globals';
 
-import { addReading, earnedBy, pageStars, StickerBook, type Reading } from './stickers';
+import { save } from '@/storage/device';
+
+import {
+  addReading,
+  chooseFriend,
+  earnedBy,
+  pageStars,
+  StickerBook,
+  type Reading,
+} from './stickers';
 
 const listened: Reading = { story: 'a', pages: 8, aloudPages: 0, canHear: true };
 const aloud: Reading = { ...listened, aloudPages: 2 };
@@ -49,5 +58,17 @@ describe('StickerBook', () => {
       stickers: [{ friend: 'luna', gold: false, at: { x: 93, y: 10 } }],
       reads: {},
     });
+  });
+});
+
+describe('the claw machine', () => {
+  it('picks who is on the newest sticker, and leaves older and placed ones alone', async () => {
+    const at = { x: 50, y: 50 };
+    const old = { friend: 'pip', gold: false } as const;
+    save('stickers', { stickers: [old, old], reads: {} });
+    const { stickers } = await chooseFriend.fetch('luna');
+    expect(stickers.map(({ friend }) => friend)).toEqual(['pip', 'luna']);
+    save('stickers', { stickers: [{ ...old, at }], reads: {} });
+    expect((await chooseFriend.fetch('luna')).stickers[0]!.friend).toBe('pip');
   });
 });

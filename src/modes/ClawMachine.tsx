@@ -5,6 +5,7 @@ import { StyleSheet, View, type LayoutChangeEvent } from 'react-native';
 import Animated, { useAnimatedStyle, useSharedValue, withSpring } from 'react-native-reanimated';
 
 import { findFriend } from '@/crew/friends';
+import { shuffle } from '@/games/rounds';
 import { stickerArt, stickerFriends, type StickerFriend } from '@/stickers/art';
 import { chooseFriend } from '@/stickers/stickers';
 import { brand, modeColors } from '@/theme/palette';
@@ -45,7 +46,7 @@ type Phase =
 export function ClawMachine({ words }: { readonly words: ClawWords }) {
   const ctrl = useController();
   const reduced = useReducedMotion();
-  const [prizes] = useState(() => someFriends(capsuleCount));
+  const [prizes] = useState(() => shuffle(stickerFriends).slice(0, capsuleCount));
   const [phase, setPhase] = useState<Phase>({ at: 'ready' });
   const [width, setWidth] = useState(0);
   const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
@@ -152,14 +153,6 @@ export function ClawMachine({ words }: { readonly words: ClawWords }) {
 
 const wonText = (friend: StickerFriend, words: ClawWords) =>
   words.won(findFriend(friend)?.name ?? '');
-
-/** A different friend for each capsule. */
-function someFriends(count: number): readonly StickerFriend[] {
-  const left = [...stickerFriends];
-  return Array.from({ length: count }, () =>
-    left.splice(Math.floor(Math.random() * left.length), 1),
-  ).flat();
-}
 
 const styles = StyleSheet.create({
   full: { width: '100%' },

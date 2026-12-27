@@ -572,20 +572,16 @@ describe('Reader', () => {
     expect(lastSaid()).toBe(page);
   });
 
-  /** Reads the short book through by day, `each` page first. */
-  async function readThrough(each: () => Promise<void> | void = () => {}) {
+  /** Reads the short book through by day. */
+  async function readThrough() {
     await openAs('Arya');
-    const page = async () => {
-      await each();
-      next();
-    };
-    await page();
-    await page();
+    next();
+    next();
     fireEvent.click(screen.getByRole('radio', { name: /An umbrella/ }));
-    for (let i = 0; i < 4; i++) await page();
+    for (let i = 0; i < 4; i++) next();
     fireEvent.click(screen.getAllByRole('radio')[0]!);
-    await page();
-    await page();
+    next();
+    next();
     expect(await screen.findByText('Adventure complete, Arya!')).toBeTruthy();
   }
 

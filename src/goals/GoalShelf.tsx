@@ -4,10 +4,11 @@ import { useEffect } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { useClock, useTimeOfDay } from '@/modes/useMode';
+import { ReadToMe } from '@/ui/ReadToMe';
 import { SparkLink } from '@/ui/SparkLink';
 import { useHydrated } from '@/ui/useHydrated';
 
-import { goalNow, goalTabs } from './goalInfo';
+import { goalNow, goalTabs, nextGoal } from './goalInfo';
 import { checkGoals, getGoals, weekOf } from './goals';
 
 /** The child's next goal on the home page by day, and the way to the others. */
@@ -22,10 +23,11 @@ export function GoalShelf() {
   // Gives what was reached since the last look, so its present shows on this page.
   useEffect(() => void ctrl.fetch(checkGoals), [ctrl]);
   if (mode === 'night' || !goals) return null;
-  const open = goalTabs
-    .flatMap((tab) => tab.goals.map((goal) => goalNow(goals, goal, week)))
-    .filter(({ done }) => !done);
-  const next = open.find(({ goal }) => goal === goals.picked) ?? open[0];
+  const next = nextGoal(
+    goalTabs.flatMap((tab) => tab.goals.map((goal) => goalNow(goals, goal, week))),
+    goals.picked,
+  );
+  const line = next ? `${next.title}: ${next.at} of ${next.of}` : 'You reached them all for now!';
   return (
     <Card padding="4" radius="lg">
       <Inline justify="between" align="center" gap="3" wrap="wrap">
@@ -33,13 +35,14 @@ export function GoalShelf() {
           <Heading level="2" size="sm">
             🎯 My goals
           </Heading>
-          <Text role="body">
-            {next ? `${next.title}: ${next.at} of ${next.of}` : 'You reached them all for now!'}
-          </Text>
+          <Text role="body">{line}</Text>
         </View>
-        <SparkLink soft href="/goals">
-          See my goals
-        </SparkLink>
+        <Inline gap="3" align="center" wrap="nowrap">
+          <ReadToMe size="small" text={`My goals. ${line}`} label="Read my goal out loud" />
+          <SparkLink soft href="/goals">
+            See my goals
+          </SparkLink>
+        </Inline>
       </Inline>
     </Card>
   );

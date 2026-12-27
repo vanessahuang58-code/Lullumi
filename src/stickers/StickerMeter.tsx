@@ -55,7 +55,7 @@ const styles = StyleSheet.create({
     height: 14,
     borderRadius: 7,
     overflow: 'hidden',
-    backgroundColor: 'rgba(255, 255, 255, 0.28)',
+    backgroundColor: reward.meterTrack,
   },
   fill: { height: '100%', borderRadius: 7, backgroundColor: reward.star },
 });

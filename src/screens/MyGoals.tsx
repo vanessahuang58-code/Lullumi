@@ -6,7 +6,14 @@ import { StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import daySoft from '@/assets/stickers/day-soft.webp';
 import dayTallSoft from '@/assets/stickers/day-tall-soft.webp';
-import { goalInfo, goalNow, goalTabs, type GoalNow, type GoalTab } from '@/goals/goalInfo';
+import {
+  goalInfo,
+  goalNow,
+  goalTabs,
+  nextGoal,
+  type GoalNow,
+  type GoalTab,
+} from '@/goals/goalInfo';
 import { checkGoals, getGoals, pickGoal, weekOf, type GoalId } from '@/goals/goals';
 import { useClock, useTimeOfDay } from '@/modes/useMode';
 import { MysteryPrize } from '@/prizes/MysteryPrize';
@@ -56,8 +63,7 @@ function GoalsPage() {
   const [chosen, setTab] = useState<number>();
   const tab = goalTabs[chosen ?? Math.max(0, start)]!;
   const list = tab.goals.map((goal) => goalNow(goals, goal, week));
-  const open = list.filter(({ done }) => !done);
-  const picked = open.find(({ goal }) => goal === goals.picked) ?? open[0];
+  const picked = nextGoal(list, goals.picked);
   const tall = window.height > window.width;
 
   return (
@@ -221,7 +227,7 @@ const styles = StyleSheet.create({
   page: { flex: 1, backgroundColor: reward.haze },
   column: { width: '100%', maxWidth: 680, alignSelf: 'center', gap: 16 },
   head: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12 },
-  light: { color: '#ffffff' },
+  light: { color: reward.light },
   hello: { flexDirection: 'row', alignItems: 'center', gap: 4 },
   lumi: { width: 108, height: 108, marginLeft: -10 },
   bubble: {
@@ -232,7 +238,7 @@ const styles = StyleSheet.create({
     padding: 14,
     paddingLeft: 18,
     borderRadius: 24,
-    backgroundColor: '#ffffff',
+    backgroundColor: reward.light,
   },
   words: { flex: 1, gap: 4 },
   name: {
@@ -247,7 +253,7 @@ const styles = StyleSheet.create({
     gap: 6,
     padding: 5,
     borderRadius: 30,
-    backgroundColor: 'rgba(255, 255, 255, 0.94)',
+    backgroundColor: reward.lightPanel,
   },
   tab: {
     flex: 1,
@@ -270,15 +276,15 @@ const styles = StyleSheet.create({
   card: {
     borderRadius: 26,
     borderWidth: 4,
-    borderColor: '#ffffff',
-    backgroundColor: '#ffffff',
-    boxShadow: '0 0 10px 2px rgba(255,255,255,0.72), 0 0 28px 6px rgba(255,255,255,0.44)',
+    borderColor: reward.light,
+    backgroundColor: reward.light,
+    boxShadow: reward.cardGlow,
   },
   present: { padding: 16 },
   goal: { flexDirection: 'row', alignItems: 'center', paddingRight: 12 },
   goalOn: {
     borderColor: reward.picked,
-    boxShadow: '0 0 12px 3px #ffffff, 0 0 36px 10px rgba(255,255,255,0.66)',
+    boxShadow: reward.pickedGlow,
   },
   goalDone: {
     backgroundColor: reward.wonPaper,
