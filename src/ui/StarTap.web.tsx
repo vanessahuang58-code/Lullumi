@@ -53,6 +53,7 @@ export function StarTap({ text, now }: StarTapProps) {
         {clouds.map(({ left, top, wait }, n) => (
           <span key={n} className="star-tap-cloud" style={{ left: `${left}%`, top: `${top}%` }}>
             <Star n={n} className="star-tap-peek" wait={wait} />
+            {/* In front, so a hidden star can't be caught through it. */}
             <Art source={puff} />
           </span>
         ))}
@@ -123,17 +124,16 @@ const css = `
 .star-tap-now{animation-delay:0s}
 .star-tap img{pointer-events:none}
 .star-tap-sky{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.star-tap-words{position:absolute;top:4%;left:16px;right:16px;font-size:17px;line-height:1.35}
+.star-tap-words{pointer-events:none;position:absolute;top:4%;left:16px;right:16px;font-size:17px;line-height:1.35}
 .star-tap-words b{font-size:clamp(24px,6vmin,36px)}
 .star-tap-words>span{display:block;opacity:.9}
-.star-tap-words{pointer-events:none}
 .star-tap .star-tap-count{display:flex;justify-content:center;align-items:center;gap:4px;margin-top:4px;font-size:24px}
 .star-tap-count img{width:34px;height:34px}
 .star-tap-kid{counter-reset:caught}
 .star-tap input:checked{counter-increment:caught}
 .star-tap-count::after{content:counter(caught) " / ${total}"}
 .star-tap-cloud{position:absolute;width:clamp(96px,36vmin,200px);width:clamp(96px,36cqmin,200px);aspect-ratio:300/220;translate:-50% -50%}
-.star-tap-cloud>img{position:absolute;inset:0;width:100%;height:100%}
+.star-tap .star-tap-cloud>img{position:absolute;inset:0;width:100%;height:100%;pointer-events:auto}
 .star-tap-star{position:absolute;left:18%;bottom:12%;width:64%;aspect-ratio:1}
 .star-tap-peek{animation:star-tap-peek 4.6s ease-in-out infinite both}
 .star-tap-zoom{position:absolute;left:0;width:100%;height:0;pointer-events:none;animation:star-tap-zoom 7s linear infinite both}
@@ -163,5 +163,5 @@ ${all} .star-tap-cheer{display:revert;animation:star-tap-cheer .6s ease-out}
 @keyframes star-tap-pop{40%{transform:scale(1.25);opacity:1}to{transform:scale(0);opacity:0}}
 @keyframes star-tap-spark{from{transform:scale(.4);opacity:1}to{transform:scale(1.9) rotate(60deg);opacity:0}}
 @keyframes star-tap-cheer{0%{transform:scale(.6)}45%{transform:scale(1.12) translateY(-10%)}100%{transform:none}}
-@media (prefers-reduced-motion:reduce){.star-tap *{animation:none!important}.star-tap-peek{transform:translateY(-68%)}.star-tap-zoom:nth-of-type(2n){transform:translateX(18%)}.star-tap-star input:checked~img{opacity:0}}
+@media (prefers-reduced-motion:reduce){.star-tap *{animation:none!important}.star-tap-peek{transform:translateY(-68%)}.star-tap-back{transform:translateX(18%)}.star-tap-star input:checked~img{opacity:0}}
 `;

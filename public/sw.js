@@ -2,24 +2,31 @@
 // internet, as src/app/offline.tsx builds it. It leaves everything else to the browser, so it can
 // never show an old copy of the app.
 
-const name = 'offline';
-const page = new URL('offline', self.registration.scope).href;
+const { scope } = self.registration;
+// Previews share one address, so each keeps its own.
+const name = `lullumi:offline:${scope}`;
+const page = new URL('offline', scope).href;
 
-/** Keeps the game and its pictures on the device. */
+/** Keeps the game and its pictures on the device, and lets go of an older version's. */
 async function keep() {
   const response = await fetch(page);
   if (!response.ok) throw new Error(`The offline page answered ${response.status}`);
   const html = await response.text();
-  const pictures = [...html.matchAll(/<img[^>]+src="([^"]+)"/g)].map(
-    ([, src]) => new URL(src, page).href,
-  );
-  const cache = await caches.open(name);
-  await cache.addAll([...new Set(pictures)]);
   // The game needs none of the app's scripts, and they aren't here without internet.
   const still = html
     .replace(/<script\b[^>]*\bsrc=[^>]*><\/script>/g, '')
     .replace('</body>', `<script>addEventListener('online',()=>location.reload())</script></body>`);
+  const cache = await caches.open(name);
   await cache.put(page, new Response(still, { headers: { 'content-type': 'text/html' } }));
+
+  const pictures = new Set(
+    [...html.matchAll(/<img[^>]+src="([^"]+)"/g)].map(([, src]) => new URL(src, page).href),
+  );
+  // One by one: the game still works when a picture doesn't come.
+  await Promise.allSettled([...pictures].map((picture) => cache.add(picture)));
+  for (const { url } of await cache.keys()) {
+    if (url !== page && !pictures.has(url)) await cache.delete(url);
+  }
 }
 
 self.addEventListener('install', (event) => {
@@ -28,7 +35,7 @@ self.addEventListener('install', (event) => {
 });
 self.addEventListener('activate', (event) => event.waitUntil(self.clients.claim()));
 
-/** Once each time the browser wakes this file: the newest version of the game is kept. */
+/** Set once the newest version of the game is kept, each time the browser wakes this file. */
 let fresh;
 
 self.addEventListener('fetch', (event) => {
@@ -37,7 +44,7 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(
       fetch(request).then(
         (response) => {
-          fresh ??= keep().catch(() => {});
+          fresh ??= keep().catch(() => (fresh = undefined));
           event.waitUntil(fresh);
           return response;
         },

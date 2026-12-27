@@ -15,6 +15,10 @@ test('without internet, any page is the star game, until the internet is back', 
   await context.setOffline(true);
   await page.goto('./arcade');
   await expect(page.getByText('Catch all the stars!')).toBeVisible();
+  // A star is out of reach while it hides: a tap in the middle of a cloud catches nothing.
+  const cloud = (await page.locator('.star-tap-cloud').first().boundingBox())!;
+  await page.mouse.click(cloud.x + cloud.width / 2, cloud.y + cloud.height * 0.6);
+  await expect(page.getByRole('checkbox', { checked: true })).toHaveCount(0);
   const picture = page.locator('.star-tap-kid img').first();
   expect(await picture.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
   for (const star of await page.getByRole('checkbox').all()) await star.dispatchEvent('click');
