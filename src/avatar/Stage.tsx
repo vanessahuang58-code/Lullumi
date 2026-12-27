@@ -41,14 +41,14 @@ const hop = () =>
   });
 const hops = [hop(), hop()] as const;
 
-/** The big moment: the kid springs up from the stone, leaning back into the raised arm. */
+/** The big moment: the kid springs up from the stone. */
 const springUp = css.keyframes({
-  '0%': { opacity: 0, transform: [{ rotate: '-3deg' }, { translateY: 60 }, { scale: 0.4 }] },
-  '45%': { opacity: 1, transform: [{ rotate: '-3deg' }, { translateY: -46 }, { scale: 1.03 }] },
+  '0%': { opacity: 0, transform: [{ translateY: 60 }, { scale: 0.4 }] },
+  '45%': { opacity: 1, transform: [{ translateY: -46 }, { scale: 1.03 }] },
   '75%': {
-    transform: [{ rotate: '-3deg' }, { translateY: 0 }, { scaleX: 1.04 }, { scaleY: 0.95 }],
+    transform: [{ translateY: 0 }, { scaleX: 1.04 }, { scaleY: 0.95 }],
   },
-  '100%': { opacity: 1, transform: [{ rotate: '-3deg' }, { translateY: 0 }, { scale: 1 }] },
+  '100%': { opacity: 1, transform: [{ translateY: 0 }, { scale: 1 }] },
 });
 /** Then a hop of joy every few seconds. */
 const joy = css.keyframes({
@@ -252,7 +252,7 @@ export function Stage({
                 <Animated.View
                   style={[
                     { transformOrigin: '50% 100%' },
-                    cheering && (still ? styles.leaning : springing),
+                    cheering && !still && springing,
                     !still &&
                       cheer && {
                         animationName: hops[cheer.count % 2],
@@ -265,7 +265,7 @@ export function Stage({
                     style={[{ transformOrigin: '50% 100%' }, cheering && !still && rejoicing]}
                   >
                     <Zoom value={view.scale * place.scale}>
-                      <Hero look={look} still={still} pose={cheering ? 'cheer' : 'stand'} />
+                      <Hero look={look} still={still} />
                     </Zoom>
                   </Animated.View>
                 </Animated.View>
@@ -330,7 +330,6 @@ const [px, py, pw, ph] = pedestalPlace;
 const styles = StyleSheet.create({
   scene: { position: 'absolute', overflow: 'hidden' },
   open: { overflow: 'visible' },
-  leaning: { transform: [{ rotate: '-3deg' }] },
   glow: { position: 'absolute', left: -190, top: -90, width: 810, height: 810 },
   pedestal: { position: 'absolute', left: px, top: py, width: pw, height: ph },
   friend: { position: 'absolute', left: 0, top: 0, width: 420, height: 660 },
