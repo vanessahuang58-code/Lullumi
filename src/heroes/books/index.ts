@@ -12,6 +12,7 @@ const drawn = (file: Promise<unknown>) => file as Drawn;
 export const heroBooks: ReadonlyMap<string, () => Drawn> = new Map([
   ['bubblegum-bubble-ride', () => drawn(import('./bubblegum-bubble-ride.json'))],
   ['butterflys-big-change', () => drawn(import('./butterflys-big-change.json'))],
+  ['captain-whiskers', () => drawn(import('./captain-whiskers.json'))],
   ['collected-clouds', () => drawn(import('./collected-clouds.json'))],
   ['day-the-colors-got-mixed-up', () => drawn(import('./day-the-colors-got-mixed-up.json'))],
   ['dinosaur-who-ate-the-homework', () => drawn(import('./dinosaur-who-ate-the-homework.json'))],
@@ -19,7 +20,9 @@ export const heroBooks: ReadonlyMap<string, () => Drawn> = new Map([
   ['easter-egg-mystery', () => drawn(import('./easter-egg-mystery.json'))],
   ['forest-that-forgot-to-glow', () => drawn(import('./forest-that-forgot-to-glow.json'))],
   ['great-galaxy-bubble', () => drawn(import('./great-galaxy-bubble.json'))],
+  ['haunted-house-pumpkin-street', () => drawn(import('./haunted-house-pumpkin-street.json'))],
   ['hero-school-test-day', () => drawn(import('./hero-school-test-day.json'))],
   ['hush-goes-the-wheat', () => drawn(import('./hush-goes-the-wheat.json'))],
   ['journey-of-a-raindrop', () => drawn(import('./journey-of-a-raindrop.json'))],
+  ['mermaid-who-lost-her-voice', () => drawn(import('./mermaid-who-lost-her-voice.json'))],
 ]);

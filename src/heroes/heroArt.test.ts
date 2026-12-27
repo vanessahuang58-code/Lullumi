@@ -85,6 +85,12 @@ describe('HeroArt', () => {
     expect(art.layers(1, look)).toHaveLength(1);
   });
 
+  it('shows looks on the cover, or on a page with the child if the cover has none', () => {
+    const later = { ...drawings, views: { ...drawings.views, whole: [2, 0, 0, 1200] } };
+    expect(art.showPage).toBe(0);
+    expect(new HeroArt('moon', { ...later, pages: [{}, page] }).showPage).toBe(1);
+  });
+
   it('leaves out hair and glasses the child doesn’t wear', () => {
     expect(art.layers(0, { ...look, hair: 'none', glasses: false })).toHaveLength(3);
   });
@@ -93,6 +99,13 @@ describe('HeroArt', () => {
     // A quarter turn to the left about the corner, then down by a page.
     const worn = art.layers(0, look)[3]!;
     expect(worn).toMatchObject({ x: 0, y: 0.5, width: 0.5, height: 0.5, turn: -90 });
+  });
+
+  it('places glasses on eyes that have their own place', () => {
+    const front = new HeroArt('moon', { ...drawings, pages: [{ ...page, eyes: [1, 0, 60, 0] }] });
+    const [, , , glasses, hair] = front.layers(0, look);
+    expect(glasses).toMatchObject({ x: 0.05, y: 0, width: 0.5 });
+    expect(hair).toMatchObject({ x: 0, y: 0.5, turn: -90 });
   });
 
   it('mirrors only what is worn on a head that looks left', () => {

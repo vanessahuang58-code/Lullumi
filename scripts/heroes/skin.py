@@ -168,7 +168,7 @@ def skinmask(p, a):
     return cv2.GaussianBlur(f.astype(np.float32), (0, 0), 0.9)
 
 
-def recolor(a, m, tone, base):
+def recolor(a, m, tone, base, warm=0):
     L = cv2.cvtColor(a.astype(np.float32) / 255, cv2.COLOR_BGR2LAB)
     t = np.float32([[[int(tone[i : i + 2], 16) / 255 for i in (4, 2, 0)]]])
     T = cv2.cvtColor(t, cv2.COLOR_BGR2LAB)[0, 0]
@@ -176,6 +176,11 @@ def recolor(a, m, tone, base):
     d = L - B
     k = np.interp(T[0], [35, B[0], 90], [0.85, 1, 0.72]).astype(np.float32)
     N = T + d * [k, 0.85, 0.7 if T[0] > B[0] else 0.9]
+    if warm and T[0] > B[0]:
+        # brown shade would turn gray on fair skin: there it is rosier than the light
+        low = np.clip(-d[..., 0], 0, 14)
+        N[..., 1] = np.maximum(N[..., 1], T[1]) + low * warm * 0.7
+        N[..., 2] = np.maximum(N[..., 2], T[2]) + low * warm
     o = cv2.cvtColor(
         (L + (N.astype(np.float32) - L) * m[..., None]).astype(np.float32), cv2.COLOR_LAB2BGR
     )

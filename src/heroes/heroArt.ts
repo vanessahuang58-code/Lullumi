@@ -14,6 +14,8 @@ interface HeroPage {
    * takes (u, v) to (a·u + b·v + x, a·v − b·u + y).
    */
   readonly head: readonly number[];
+  /** The same for glasses, where a head seen from the front needs its own place for them. */
+  readonly eyes?: readonly number[];
   /** On a page whose child looks left, `head` is its place in a mirror. */
   readonly mirrored?: boolean;
   readonly skin: Box;
@@ -97,11 +99,18 @@ export class HeroArt {
       ...(second ? [this.piece(`outfit-${nn}`, place.outfit)] : []),
       ...(second && place.bare ? [this.piece(`bare-${nn}-${look.skin}`, place.bare)] : []),
       ...(back ? [this.piece(`back-${nn}-${backAt}-${look.hair}-${color}`, back[backAt]!)] : []),
-      ...(look.glasses ? [this.worn('glasses', glasses, place)] : []),
+      ...(look.glasses
+        ? [this.worn('glasses', glasses, { ...place, head: place.eyes ?? place.head })]
+        : []),
       ...(front ? [this.worn(`hair-${look.hair}-${color}`, front, place)] : []),
       ...(place.near ? [this.piece(`near-${nn}`, place.near)] : []),
       ...(place.hand ? [this.piece(`hand-${nn}-${look.skin}`, place.hand)] : []),
     ];
+  }
+
+  /** The page (from 0) to watch the look change on: the cover, or in a book whose cover has no child, a page with a big one. */
+  get showPage(): number {
+    return this.drawings.pages[0]!.head ? 0 : this.view('whole').page;
   }
 
   /** A close view: the page it is on (from 0), and its square as shares of the page's side. */

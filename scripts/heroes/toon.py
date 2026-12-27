@@ -114,7 +114,18 @@ def bald(B, p):
     C = lambda q: poly([tuple(v) for v in put(q, at)], sh)
     h, s, v = hsv(a)
     # her hair: the dark pieces that reach the top of the head
-    dark = B.dark(h, s, v) & C(B.HULL) & ~P(B.KEEP.get(p, []))
+    brows = P(B.KEEP.get(p, []))
+    if getattr(B, "NEAT", False):
+        # the brow alone, without a curl in a corner of its box
+        only = np.zeros(sh, bool)
+        for q in B.KEEP.get(p, []):
+            lab, _ = ni.label((v < 135) & P([q]))
+            only |= lab == np.bincount(lab[lab > 0]).argmax()
+        brows &= ni.binary_dilation(only, iterations=2)
+    dark = B.dark(h, s, v) & C(B.HULL) & ~brows
+    if hasattr(B, "AROUND"):
+        # no dark room beyond the hair
+        dark &= P(B.AROUND[p])
     lab, _ = ni.label(ni.binary_opening(dark))
     top = ni.binary_erosion(C(B.SKULL), iterations=3) & C(B.TOP)
     seeds = top | P(B.HAIR.get(p, []))
@@ -127,7 +138,8 @@ def bald(B, p):
     grow = lambda n: ni.binary_dilation(H, iterations=n)
     ends = getattr(B, "ENDS", {}).get(p, [])
     skull = spline([tuple(q) for q in put(B.SKULL[: len(B.SKULL) - len(ends)], at)] + ends)
-    S = P([tuple(q) for q in skull] + [tuple(q) for q in put(B.UNDER, at)])
+    under = getattr(B, "UNDERS", {}).get(p) or [tuple(q) for q in put(B.UNDER, at)]
+    S = P([tuple(q) for q in skull] + under)
     friends = P(B.NEAR.get(p, []))
     room = (grow(9) | ni.binary_dilation(S, iterations=6)) | (
         ni.binary_dilation(P(B.BODY[p]) | P(face(B, p)) | friends, iterations=6)
@@ -138,7 +150,7 @@ def bald(B, p):
     room |= P(getattr(B, "HIDE", {}).get(p, []))
     c = f"{B.O}bg{p}-{zlib.crc32(room.tobytes())}.png"
     if not os.path.exists(c):
-        cv2.imwrite(c, small(a, room))
+        cv2.imwrite(c, small(a, room, getattr(B, "AFAR", {}).get(p, 0.4)))
     bg = cv2.imread(c).astype(np.float32)
     if hasattr(B, "scene"):
         # a background simple enough to make again from what is around it
@@ -147,7 +159,6 @@ def bald(B, p):
     cv2.imwrite(f"{B.O}room{p}.png", bg.astype(np.uint8))
     ear = getattr(B, "EARAT", {}).get(p, at)
     ears = P([tuple(v) for v in put(B.EARS[0], ear)]) | C(B.EARS[1])
-    brows = P(B.KEEP.get(p, []))
     clear &= ~(ears & ~H | friends | brows)
     if getattr(B, "WORN", False):
         # clothes are never background
@@ -218,11 +229,15 @@ def bald(B, p):
     fresh = near & ~(lashes & (v > B.INKV))
     if hasattr(B, "FEATHER"):
         # the new skin runs softly into the old, but not over the edge of the head
-        head = S | P(face(B, p)) | patch
+        neat = getattr(B, "NEAT", False)
+        head = S | P(face(B, p)) & ~(neat & H) | patch
         m = (soft(fresh, B.FEATHER * k) / np.maximum(soft(head, B.FEATHER * k), 0.05)).clip(0, 1)
         m = np.maximum(m * soft(head, 1.0), soft(patch & fresh, 1.0) * getattr(B, "PATCH", 1))[
             ..., None
         ]
+        if neat:
+            # nor over the brows
+            m *= 1 - soft(ni.binary_dilation(brows & (v < 135) & ~H), 0.7)[..., None]
         out = out * (1 - m) + skin * m
     else:
         out = over(fresh, skin, 1.0)
@@ -230,7 +245,8 @@ def bald(B, p):
     ink = np.zeros((*sh, 4), np.uint8)
     sf = skia.Surface(ink, colorType=skia.kBGRA_8888_ColorType)
     pen = skia.Paint(AntiAlias=True, Color=col(B.LINE), Style=skia.Paint.kStroke_Style)
-    pen.setStrokeWidth(B.WIDTH * k)
+    # a thin line is soft in the painting, so no thinner than the book's own
+    pen.setStrokeWidth(max(B.WIDTH * k, getattr(B, "THIN", 0)))
     pen.setStrokeCap(skia.Paint.kRound_Cap)
     sk = skia.Path()
     sk.addPoly([skia.Point(float(x), float(y)) for x, y in skull], False)
@@ -249,6 +265,9 @@ def bald(B, p):
         sf.getCanvas().drawPath(sk, pen)
     al = ink[..., 3:].astype(np.float32) / 255
     out = out * (1 - al) + np.float32([int(B.LINE[i : i + 2], 16) for i in (4, 2, 0)]) * al
+    if getattr(B, "RINGED", False):
+        # the line over the ear goes along in front of the hair
+        keep = keep | (al[..., 0] > 0.5) | patch
     for q, (x, y) in B.TOUCH.get(p, []):
         out = over(P(q), np.median(out[y - 2 : y + 3, x - 2 : x + 3].reshape(-1, 3), 0))
     ink[:] = 0
@@ -273,6 +292,9 @@ def skinmask(B, p, b):
     where = P(face(B, p)) | P(B.REACH.get(p, []))
     where |= cv2.imread(f"{B.O}S{p}.png", 0) > 90
     where |= P([tuple(q) for q in put(B.EARS[0], getattr(B, "EARAT", {}).get(p, B.AT[p]))])
+    if hasattr(B, "limbs"):
+        # face, arms and legs, found by the ink around them
+        where = B.limbs(p, b) | P(B.REACH.get(p, []))
     never = P(B.NOTSKIN.get(p, []))
     m = B.tan(h, s, v) & where & ~(never & (B.tongue(h, s, v) if hasattr(B, "tongue") else True))
     m = ni.binary_opening(m)
@@ -298,6 +320,12 @@ def skinmask(B, p, b):
         # darker skin they darken with it (deep)
         n = int(9 * np.hypot(*B.AT[p][:2])) * 2 + 1
         rise = cv2.medianBlur(b.max(-1), n).astype(float) - b.max(-1)
+        if hasattr(B, "THREAD"):
+            # only what is thin: a shadow under the chin or on an arm is skin
+            n = max(3, int(B.THREAD * np.hypot(*B.AT[p][:2])) // 2 * 2 + 1)
+            e = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (n, n))
+            thin = cv2.morphologyEx(b.max(-1), cv2.MORPH_BLACKHAT, e).astype(float)
+            rise = np.minimum(rise, thin)
         rise[P(getattr(B, "PLAIN", {}).get(p, []))] = 0
         if hasattr(B, "LINED"):
             # only the one real line in each place, not the fibers around it
@@ -324,7 +352,7 @@ def toned(B, p, b, t):
         # a tone as it looks in this book's light
         rgb = [int(tone[i : i + 2], 16) * q for i, q in zip((0, 2, 4), B.LIGHTING)]
         tone = "".join(f"{round(q):02x}" for q in rgb)
-    return recolor(b, m.astype(np.float32) / 255, tone, base), m
+    return recolor(b, m.astype(np.float32) / 255, tone, base, getattr(B, "WARM", 0)), m
 
 
 def pieces(B, p, b, m, keep):
@@ -332,6 +360,9 @@ def pieces(B, p, b, m, keep):
     sh = b.shape[:2]
     near = poly(B.NEAR.get(p, []), sh)
     head = ni.binary_fill_holes(poly(face(B, p), sh) | (cv2.imread(f"{B.O}S{p}.png", 0) > 90))
+    if hasattr(B, "limbs"):
+        # no farther than the ink around the face
+        head &= ni.binary_dilation(ni.binary_fill_holes(B.limbs(p, b)), iterations=4)
     room = cv2.imread(f"{B.O}room{p}.png")
     body = poly(B.BODY[p], sh)
     if hasattr(B, "cloth"):
@@ -398,9 +429,20 @@ class Hair:
             c = np.array([440.0, 520.0])
             far = np.linalg.norm(xy - c, axis=-1)
             fade = np.clip(1.6 - far / 420, 0.25, 1)[:, None]
-            return put(xy, at) + bend(xy) * fade
+            return self.inside(put(xy, at) + bend(xy) * fade)
 
         self.warp = warp
+
+    def inside(self, q):
+        """Hair in a round helmet, pressed along the glass where it is too long."""
+        if not hasattr(self.B, "GLASS"):
+            return q
+        x, y, r = self.B.GLASS
+        d = np.linalg.norm(q - (x, y), axis=-1)
+        near = r * 0.7
+        held = near + (r - near) * np.tanh(np.maximum(d - near, 0) / (r - near))
+        k = np.where(d > near, held / np.maximum(d, 1), 1)
+        return (q - (x, y)) * k[..., None] + (x, y)
 
     def one(self, q):
         return self.warp([q])[0]
@@ -412,9 +454,10 @@ class Hair:
             getattr(self.B, "ASIDE", 0) * (q[:, 0] > 590) * np.clip((q[:, 1] - 440) / 90, 0, 1)
         )
         # and beside the jaw, no lower than the book wants
-        for side, y in ((q[:, 0] < 420), 590), ((q[:, 0] > 590), 540):
+        lows = np.broadcast_to(getattr(self.B, "LOW", 1), 2)
+        for side, y, k in ((q[:, 0] < 420), 590, lows[0]), ((q[:, 0] > 590), 540, lows[1]):
             low = side & (q[:, 1] > y)
-            q[low, 1] = y + (q[low, 1] - y) * getattr(self.B, "LOW", 1)
+            q[low, 1] = y + (q[low, 1] - y) * k
         return q
 
     def draw(self, style):
@@ -444,6 +487,9 @@ class Hair:
                 PEN.rim(s, p, w * me.k, a * me.B.RIM)
 
             def ink(s, p, w=4.4):
+                if style == "braids" and w < 4.2:
+                    # finer lines in thin braids, or no hair shows between them
+                    w *= getattr(me.B, "PLAIT", 1)
                 PEN.ink(s, p, me.B.WIDTH * w / 4.4)
 
             def strands(
@@ -453,7 +499,8 @@ class Hair:
 
             def tie(s, m, w):
                 x, y = me.one(m)
-                me.band(s, x, y, 0, w * 0.42 * me.k, 9 * me.k)
+                thin = 0.6 if hasattr(me.B, "PLAIT") else 1
+                me.band(s, x, y, 0, w * 0.42 * me.k * thin, 9 * me.k)
 
             def curly(s, ring, fillpoly, r0, r1, top, bot, front=()):
                 k = me.k
