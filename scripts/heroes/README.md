@@ -54,6 +54,17 @@ Most of our books have a dark line around everything. For those, `toon.py` does 
 - The child in the galaxy book wears a hearing aid, which not every visitor does. `plain_ears` in `galaxy.py` draws a plain ear over it before anything else.
 - On a strongly colored background, `sky` says which colors are never the child, or a fringe of it stays around ears and hands.
 
+## Books that look like real toys
+
+`hush.py` is a stuffed-toy book without ink lines. It still goes through `toon.py`, with these settings:
+
+- `YARN` is how thick a thread is on this head. `yarn.py` then draws all seven hairstyles as woolen yarn.
+- `GRAIN` gives new skin the fuzz of felt, and `LIGHTING` tints the six tones like the light in the book.
+- `SOLID` traces arms and legs exactly. Color alone can't find them in front of ground of nearly the same color.
+- `HIDE` masks the rest of the child while the background is filled. Without it the colors of the clothes spill into it.
+- `EYES` says where brows, lashes and mouth may be, so crumbs of hair beside the face are not kept.
+- `WORN` keeps the clothes out of the cleared background, `SEEN` and `FEATHER` blend new skin softly into the old, and `FRAMES` sets how thick the glasses are.
+
 ## What went wrong before
 
 - Fill the background with the whole child and the friends beside them masked, at 0.4 size, then put the friends back from the original. Masking the hair alone leaves ghosts of it.

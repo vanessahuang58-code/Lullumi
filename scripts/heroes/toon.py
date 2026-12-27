@@ -12,6 +12,7 @@ import skia
 from scipy import ndimage as ni
 from scipy.interpolate import RBFInterpolator
 import hair
+import yarn
 from hair import col, spline
 from skin import recolor, TONES
 
@@ -57,6 +58,13 @@ def soft(m, s=0.8):
 
 def hsv(a):
     return [c.astype(int) for c in cv2.split(cv2.cvtColor(a, cv2.COLOR_BGR2HSV))]
+
+
+def felt(sh, deep, k, seed):
+    """The fuzz of felt or plush, as light and dark over a page."""
+    r = np.random.RandomState(seed).randn(2, *sh).astype(np.float32)
+    a, b = cv2.GaussianBlur(r[0], (0, 0), 0.8), cv2.GaussianBlur(r[1], (0, 0), max(0.9, 2.2 * k))
+    return (a / a.std() * 0.7 + b / b.std() * 0.7) * deep
 
 
 def small(a, m, f=0.4):
@@ -107,6 +115,8 @@ def bald(B, p):
     )
     clear = P(getattr(B, "CLEAR", {}).get(p, []))
     room |= clear | ni.binary_dilation(P(B.HANDS.get(p, [])), iterations=6)
+    # the rest of the child, whose colors would spill into the background
+    room |= P(getattr(B, "HIDE", {}).get(p, []))
     c = f"{B.O}bg{p}-{zlib.crc32(room.tobytes())}.png"
     if not os.path.exists(c):
         cv2.imwrite(c, small(a, room))
@@ -116,6 +126,9 @@ def bald(B, p):
     ears = P([tuple(v) for v in put(B.EARS[0], ear)]) | C(B.EARS[1])
     brows = P(B.KEEP.get(p, []))
     clear &= ~(ears & ~H | friends | brows)
+    if getattr(B, "WORN", False):
+        # clothes are never background
+        clear &= ~(ni.binary_dilation(P(B.BODY[p])) & ni.binary_opening(B.cloth(h, s, v)))
     ears = ears & (B.tan(h, s, v) | line) if not hasattr(B, "EARLINES") else ears
     keep = ears | P(B.HANDS.get(p, []))
     for q, _ in B.TOUCH.get(p, []):
@@ -129,6 +142,8 @@ def bald(B, p):
         keep = ni.binary_opening(keep & ~B.sky(p, h, s, v))
     if hasattr(B, "pale"):
         keep &= ~B.pale(h, s, v)
+    if getattr(B, "WORN", False):
+        keep |= P(B.HANDS.get(p, []))
     inside = ni.binary_dilation(P(face(B, p)) | P(B.BODY[p]) | friends, iterations=3)
     # soft toward the room, but never into the face
     far = soft(clear & ~keep, 2) * (1 - soft(P(face(B, p)) & B.tan(h, s, v) & ~grow(1)))
@@ -144,18 +159,23 @@ def bald(B, p):
     x, y = put(B.BASE_AT, at).astype(int)
     r = int(14 * k)
     base = np.median(f[y - r : y + r, x - r : x + r].reshape(-1, 3), 0)
-    seen = tan & ~grow(int(14 * k)) & P(face(B, p)) & (np.abs(f - base).max(-1) < 16)
+    away, like = getattr(B, "SEEN", (14, 16))
+    seen = tan & ~grow(int(away * k)) & P(face(B, p)) & (np.abs(f - base).max(-1) < like)
     g = soft(seen, 14 * k)
     skin = np.dstack([soft(f[..., i] * seen, 14 * k) for i in range(3)])
     skin = (skin + 0.05 * base) / (g + 0.05)[..., None]
     d = ni.distance_transform_edt(S)
     e = np.exp(-((d / (26 * k)) ** 1.5))[..., None]
     skin = skin * (1 - e * np.array(getattr(B, "EDGE", (0.10, 0.075, 0.03))))
+    if hasattr(B, "GRAIN"):
+        skin = skin + felt(sh, B.GRAIN, k, p)[..., None]
     # brows too pale to stand out: all that is in their outlines stays
     pale = brows & getattr(B, "BROWS", False)
     lashes = ~H & ~tan & ~grow(3) | brows
     wipe = P(getattr(B, "WIPE", {}).get(p, []))
     lashes &= ~(C(B.FOREHEAD) | wipe | clear) | brows
+    if hasattr(B, "EYES"):
+        lashes &= C(B.EYES) | brows
     # brows and lids: dark pieces of their own, not crumbs of hair
     part, _ = ni.label(lashes & (v < B.INKV))
     size = np.bincount(part.ravel())
@@ -164,7 +184,17 @@ def bald(B, p):
     near = S & (grow(int(B.SHADE * k)) | C(B.FOREHEAD) | wipe) & ~keep | patch
     lashes &= ~patch
     brow = np.clip((B.INKV - v) / 60.0, 0, 1) * (lashes & (~grow(1) | pale & ~H))
-    out = over(near & ~(lashes & (v > B.INKV)), skin, 1.0)
+    fresh = near & ~(lashes & (v > B.INKV))
+    if hasattr(B, "FEATHER"):
+        # the new skin runs softly into the old, but not over the edge of the head
+        head = S | P(face(B, p)) | patch
+        m = (soft(fresh, B.FEATHER * k) / np.maximum(soft(head, B.FEATHER * k), 0.05)).clip(0, 1)
+        m = np.maximum(m * soft(head, 1.0), soft(patch & fresh, 1.0) * getattr(B, "PATCH", 1))[
+            ..., None
+        ]
+        out = out * (1 - m) + skin * m
+    else:
+        out = over(fresh, skin, 1.0)
     # the line around the head, under ears and hands
     ink = np.zeros((*sh, 4), np.uint8)
     sf = skia.Surface(ink, colorType=skia.kBGRA_8888_ColorType)
@@ -215,6 +245,8 @@ def skinmask(B, p, b):
     never = P(B.NOTSKIN.get(p, []))
     m = B.tan(h, s, v) & where & ~(never & (B.tongue(h, s, v) if hasattr(B, "tongue") else True))
     m = ni.binary_opening(m)
+    # limbs traced so well that all in them but the clothes is skin
+    m |= P(getattr(B, "SOLID", {}).get(p, [])) & ~(hasattr(B, "cloth") and B.cloth(h, s, v))
     lab, _ = ni.label(m)
     z = np.bincount(lab.ravel())
     z[0] = 0
@@ -237,7 +269,12 @@ def toned(B, p, b, t):
     dark = sum(int(TONES[t][i : i + 2], 16) for i in (0, 2, 4)) < base.sum() + 20
     f = f"{B.O}{'deep' if dark else 'skin'}{p}.png"
     m = cv2.imread(f if os.path.exists(f) else f"{B.O}skin{p}.png", 0)
-    return recolor(b, m.astype(np.float32) / 255, TONES[t], base), m
+    tone = TONES[t]
+    if hasattr(B, "LIGHTING"):
+        # a tone as it looks in this book's light
+        rgb = [int(tone[i : i + 2], 16) * q for i, q in zip((0, 2, 4), B.LIGHTING)]
+        tone = "".join(f"{round(q):02x}" for q in rgb)
+    return recolor(b, m.astype(np.float32) / 255, tone, base), m
 
 
 def pieces(B, p, b, m, keep):
@@ -389,7 +426,7 @@ class Hair:
 
         old = hair.path, hair.Sheet, hair.INK
         hair.path = lambda xy, close=True: plain(me.warp(xy), close)
-        hair.Sheet = Sheet
+        hair.Sheet = yarn.sheet(me, SIDE, Z) if hasattr(me.B, "YARN") else Sheet
         hair.INK = me.B.INK
         try:
             back, front = {**hair.STYLES, "puffs": self.puffs, "long": self.long}[style]()
@@ -519,6 +556,7 @@ class Hair:
     def glasses(self):
         sf = skia.Surface(SIDE * Z, SIDE * Z)
         c = sf.getCanvas()
+        wide = getattr(self.B, "FRAMES", self.B.WIDTH)
         c.clear(0)
         c.scale(Z, Z)
         c.translate(0, self.B.DOWN)
@@ -530,7 +568,7 @@ class Hair:
             return k
 
         lens, arms = self.B.LENSES, self.B.ARMS
-        for q, w in (("1c2450", self.B.WIDTH * 2.1), ("3f5fa8", self.B.WIDTH * 1.15)):
+        for q, w in (("1c2450", wide * 2.1), ("3f5fa8", wide * 1.15)):
             for arm in arms:
                 pt = skia.Path()
                 pt.addPoly([skia.Point(float(x), float(y)) for x, y in spline(arm)], False)
@@ -540,7 +578,7 @@ class Hair:
         for x, y, rx, ry in lens:
             box = skia.Rect.MakeLTRB(x - rx, y - ry, x + rx, y + ry)
             c.drawOval(box, skia.Paint(AntiAlias=True, Color=skia.Color(255, 255, 255, 24)))
-            c.drawArc(box.makeInset(1, 1), 195, 60, False, pen("a9c1f2", self.B.WIDTH * 0.45))
+            c.drawArc(box.makeInset(1, 1), 195, 60, False, pen("a9c1f2", wide * 0.45))
         return sf.toarray(colorType=skia.kBGRA_8888_ColorType).copy()
 
 
