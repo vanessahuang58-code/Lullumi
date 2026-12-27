@@ -108,7 +108,7 @@ async function film(browser, name, clip) {
 
 async function filmIn(context, name, clip, size) {
   const saved = Object.entries({ ...family, ...clip.saved }).map(([n, v]) => [
-    storageKey(n, preview),
+    storageKey(n, preview ?? ''),
     v,
   ]);
   await context.addInitScript(setTheStage, { saved, seed: clip.seed ?? 7 });

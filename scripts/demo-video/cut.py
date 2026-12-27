@@ -278,6 +278,7 @@ def encoder(path):
 def render(number):
     cv2.setNumThreads(1)
     path = work / f'part-{number:02d}.mp4'
+    # A scene drawn alone fades in from black: the one before it may not have been filmed.
     before = draw(number - 1, frames_of(number - 1) - 1).astype(np.float32) if number and not only else None
     pipe = encoder(path)
     for at in range(frames_of(number)):

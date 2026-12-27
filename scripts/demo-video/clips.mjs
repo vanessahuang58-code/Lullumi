@@ -261,7 +261,8 @@ export const clips = {
     },
     async act({ page, tap, until }) {
       await until(0.5);
-      // The first picture is a pig, as long as the luck stays the same.
+      const picture = await page.getByLabel('Which word is this?').textContent();
+      if (picture !== '🐷') throw new Error(`the first picture is now ${picture}: tap its word`);
       await tap(button(page, 'pig'), 0.6);
     },
   },
