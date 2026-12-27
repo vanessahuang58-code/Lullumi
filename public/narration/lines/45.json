@@ -1,5 +1,6 @@
 {
 "A cat purred along to it, keeping the beat.": ["8b2fe1c407be765f8c8ca9ceee69c864"],
+"A scared kind of brave, which is the best kind.": ["7c4105fd07a4be7334d3cb22de69de0d"],
 "A tiny green dragon, no bigger than a teacup, pops right out of the page in a puff of paper dust and flaps its little leathery wings.": ["5680270ad5a42f99f4e080de0b1c0460"],
 "And flowers!": ["9f2c67c631279079895dc04040ed239b"],
 "And it’s only enough to know that it’s Hum.": ["690523c753ac9bc0c863a943b4191a40"],
@@ -48,6 +49,7 @@
 "They all cheer.": ["14c147e9eac635b25582f7063f4d9cd9"],
 "They lift the ivy onto a trellis.": ["527af42b84183bae0601cc136cfe1068"],
 "Toast rain!": ["1184e9be69f4d8082239ffff44e6c5d3"],
+"Toffee goes to old Mrs. Abernathy, who knits tiny sweaters.": ["7952341db6e11fd6dbcb0cbe25e58444"],
 "True fact: some penguins give pebbles as gifts, to show they care about someone.": ["fe5a5d93f9780095f84bf32ac531a400"],
 "We walk to the lookout.": ["877e36751dc334cc4e89915c0b79189c"],
 "What should {name} tell Kip about school: “There’s a sandpit!” or “There’s a story mat!”?": ["ba9ecf5499907a24aa0442d6012dddc8", 0.02, "{name}", 0.02, "e33a678878769a4c1cb1457e2a30f9d5"],
@@ -76,6 +78,7 @@
 "“Here,” says the Queen, “is a crown.": ["1683aa76afb066c09fd510c35ed15cc0"],
 "“Let’s do it!” says {name}.": ["44c29eb9aa132032252e3f8d8ea5c53a", 0.02, "{name}."],
 "“Perhaps the stars are falling down?”": ["72902864bde34c98cd931af3bb82634d"],
+"“Rule number one,” says Esme, who loves rules more than anything in the world.": ["38ea8886d7754515d53e58918b5f68b2"],
 "“The ivy just wanted to climb,” says {name}.": ["b231016bdde19133fd93c99258719460", 0.02, "{name}."],
 "“Who is helping us?” asks Nell.": ["143a146759882760d860d47e1d494def"],
 "": []

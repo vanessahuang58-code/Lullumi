@@ -80,6 +80,7 @@
 "{name} walks over and looks very closely at the net, the way a detective looks at a clue.": ["{name}", 0.02, "e3ef95e9758cbe6045d5689ec3b76069"],
 "{name}, Lumi the fox and Dream the bunny try singing and rocking and patting and making their very funniest faces.": ["{name}", 0.29, "4665e1ad66ab50655ff9707b3c52bf33"],
 "“A kept promise was the only thing in the whole world that could break it!”": ["a23ef7f94296e663d317c95e745b4636"],
+"“And here’s a trick,” says {name}.": ["cc5eb4454d01a37b9d53318eeee212c0", 0.02, "{name}."],
 "“But I can’t dig a whole field,” says Vashti.": ["60e01a4cd9b02518e484703a6fa1fb8f"],
 "“Correct,” says Barnaby the bear.": ["8d5e88a515b8f62a5ccf5a343e5ec4c1"],
 "“Happy Freedom Day!” they all say together, and the bus driver honks the horn.": ["fa53f0a68d1e7e6c43649107ea743157"],

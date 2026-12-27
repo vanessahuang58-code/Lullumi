@@ -14,7 +14,7 @@
 "Beep cheerfully opens his metal arms.": ["eeec0e6daadc"],
 "But on the way home, a thick, white fog rolls in, soft and grey like a blanket.": ["b2afa6d55f71fff5afb1c551710fef2a"],
 "Dark, dark.": ["9b9b253f0d10a98e26cfcea6fe4e7f0c"],
-"Darya shows {name} the special table.": ["a329df004e8c17def4a841c5b4489b04", 0.02, "{name}", 0.02, "2ed5359dfc0cbacfb43b4b4f6d27085a"],
+"Darya shows {name} the special table.": ["fd6cc05b7790bf04c4ebd8c9ed150470", 0.02, "{name}", 0.02, "8858d7467d1d5638c91d893f1d15cfae"],
 "Deep in the woods they find a cottage with a round door and a chimney shaped like a crescent moon.": ["70e44601c2e3114fd7a04592302f5f98"],
 "Every night, the magic forest glows with pink flowers and sparkly mushrooms.": ["25ec40c7aaa4"],
 "Everybody looks at each other and shouts, “Get the bowls!”": ["a62c83f187f0c344518fe40f8d1b172d"],
@@ -97,6 +97,7 @@
 "“Rex!": ["3a19d0709b6712bf370c91e7cad48668"],
 "“That,” he says, sniffling, “was the very best tiny wish anyone has made in a hundred years.”": ["abcda888b3bdb9272eda016e6d7087fe"],
 "“They love snacks and windows!": ["5678d7dc64ac1e8cf59c61dee9da965c"],
+"“Umbrellas up, all together!” calls Elif.": ["4f322a28757fb62297cc1cf071c33de9"],
 "“When I feel cross,” says {name}, “I do a lion breath.": ["f4de3f87bb5d0923949562916ccef935", 0.02, "{name}", 0.3, "37769d77988e4ab7def6081e440a6520"],
 "“You cried like a squeaky door.”": ["43628ce361fb08bbef30b7ca1dd130a7"],
 "": []

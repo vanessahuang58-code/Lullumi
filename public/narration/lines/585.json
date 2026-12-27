@@ -90,6 +90,7 @@
 "{name} buys a little bag of orange candy, sweet and fizzy.": ["{name}", 0.02, "af585ca8c7651cf91b505fcbadf34486"],
 "{name} drops a crayon.": ["{name}", 0.02, "706a40f7c4981bc529d585b45bd27f1c"],
 "{name} fills a pocket with soft moss, so the notes will have a cozy place to rest.": ["{name}", 0.02, "0f0a36ba9412bbd06a94bf6c5484a0ce"],
+"{name} gives the first piece to Chang’e.": ["{name}", 0.02, "7e73dd4ba90aca6276eabac03fbfe3d4"],
 "{name} opens wide, stretches both arms and tries again and again, but not even the smallest yawn appears.": ["{name}", 0.03, "011ef9cd372bf09aa39e35e34b9faffb"],
 "{name} packs a sunflower seed.": ["{name}", 0.03, "140bbacca0de1c8e80e9c0e2d47bb2d6"],
 "“Bye, crab!”": ["8c15848d3c391e52af05e95740f5af7e"],

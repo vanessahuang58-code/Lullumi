@@ -152,3 +152,17 @@ export const saveFamilyProfile = new Endpoint(
   },
   { schema: FamilyProfile, name: 'saveFamilyProfile', sideEffect: true },
 );
+
+/** Keeps the grown-up's OK as soon as they give it, before the rest of setup is answered. */
+export const saveConsent = new Endpoint(
+  async ({ consentedAt, consentVersion }: Pick<FamilyValues, 'consentedAt' | 'consentVersion'>) => {
+    const profile = {
+      ...loadSaved<Partial<FamilyProfile>>(profileName),
+      consentedAt,
+      consentVersion,
+    };
+    save(profileName, profile);
+    return { id: 'family', ...profile };
+  },
+  { schema: FamilyProfile, name: 'saveConsent', sideEffect: true },
+);

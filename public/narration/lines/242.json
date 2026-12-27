@@ -84,6 +84,7 @@
 "though": ["d29999733d087e17b841e2b13cdd0a64"],
 "wickstraw": ["8885db620c1954e33281c08f88972eeb"],
 "{name} peeks right inside the owl’s round mouth.": ["{name}", 0.05, "695022f6488b55828e288fcccdbcb2df"],
+"{name} went to find Mrs. Hazelpenny.": ["{name}", 0.07, "b03360118d1a5003bde21cc1d320b42c"],
 "“Brown spots are sugar spots,” said {name}.": ["101189cb3cde29928a08940e5d4a1942", 0.02, "{name}."],
 "“Did anyone touch the clock?” she asks, raising one eyebrow.": ["e371dcf39ba5726b9205da01d36ca452"],
 "“Dot?” guesses {name}.": ["3948689f90bffe6e7ab77cf12dd57db7", 0.02, "{name}."],

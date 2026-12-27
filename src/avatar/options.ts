@@ -1,6 +1,5 @@
 import kidLayersJson from './kid-layers.json';
 import petLayersJson from './pet-layers.json';
-import petThings from './pet-things.json';
 
 /** The two kids a child can be. Each has its own hairstyles and outfits. */
 export type Kid = 'girl' | 'boy';
@@ -32,8 +31,6 @@ export interface Outfit {
   readonly shod?: boolean;
   /** Where a child gets it, when it isn't free from the start. The builder leaves it out until then. */
   readonly from?: 'shop' | 'prize';
-  /** Whether its hands rest in the pockets. */
-  readonly pocket?: boolean;
   /** With a cape or a wide skirt behind the arm: where the bare arm comes out, and the slope of the cuff. */
   readonly wrist?: { readonly x: number; readonly y: number; readonly slope: number };
 }
@@ -78,8 +75,6 @@ export interface KidLayers {
   }[];
   /** Where a bag hangs, and half the width of the fist that holds it. */
   readonly grip: readonly [number, number];
-  /** The same with that hand in a pocket: the bag hangs from the wrist. */
-  readonly gripPocket?: readonly [number, number];
   readonly gripSize: number;
 }
 export const kidLayers = kidLayersJson as unknown as Readonly<Record<Kid, KidLayers>>;
@@ -352,7 +347,7 @@ export type Place = 'head' | 'face' | 'ears' | 'neck' | 'bag';
 
 /**
  * Accessories. `worn` ones are drawn around the kid's own head, `held` ones are
- * painted bags hanging from the hand, `piece` ones are paintings cut to fit each
+ * painted bags hanging from the hand (or painted in it, holding.ts), `piece` ones are paintings cut to fit each
  * kid (pieces.ts), `hand` ones are painted in the kid's own closed hand
  * (holding.ts), `strap` ones hang behind the kid from a strap laid over each top
  * (holding.ts), and `hair` ones are magic in the hairstyle itself, with their own
@@ -598,28 +593,14 @@ export function companionLabel(c: Companion): string {
   return c.kind === 'moths' ? c.name : `${c.name} the ${c.kind}`;
 }
 
-/** How a friend's painting is cut for dress-up: its size, fur, eyes and where things are worn. */
+/** What a friend's painted layers hold (scripts/avatar/pets.py). */
 export interface PetLayers {
-  readonly w: number;
-  readonly h: number;
-  readonly parts: readonly ('body' | 'head')[];
-  /** The fur's own colour, for markings on unpainted fur. */
-  readonly fur: string;
-  /** This friend's own markings, in sheet order after the fixed frames. */
+  /** This friend's own markings, in the order of their frames. */
   readonly markings: readonly string[];
-  /** Each eye as [centre x, centre y, half width, half height]. */
-  readonly eyes: readonly (readonly number[])[];
-  /** False for a friend whose eyes are shut (Barnaby): no eye colour to change. */
-  readonly eyeColor: boolean;
-  /** The middle of the top of the head and its width, and the turn in degrees. */
-  readonly head: readonly [number, number, number, number];
-  /** The middle of the neck and its width, and the turn in degrees. */
-  readonly neck: readonly [number, number, number, number];
+  /** The colour its own eyes glow in. */
+  readonly eye: string;
 }
-export const petLayers: Readonly<Record<PetId, PetLayers>> = petLayersJson as never;
-
-/** The fixed frames at the top of every layer sheet, before the markings. */
-export const petFrame = { fur: 0, shade: 1, iris: 2, shine: 3, lashes: 4, markings: 5 } as const;
+export const petLayers: Readonly<Record<PetId, PetLayers>> = petLayersJson;
 
 /** Girl or boy, just for the builder: girls get eyelashes. In books each friend keeps their own. */
 export const petSexes = ['Girl', 'Boy'] as const;
@@ -640,115 +621,15 @@ export const petFurColors: readonly Named[] = [
   ['Charcoal', '#4A4646'],
 ];
 
-/** Eye colours real animals have, softly blended. The first keeps the painting's own eyes. */
+/** Eye colours real animals have, as in scripts/avatar/pets.py. The first keeps the painting's own eyes. */
 export const petEyeColors: readonly Named[] = [
   ['Natural', ''],
-  ['Brown', '#7A4E2A'],
-  ['Hazel', '#8C7A3E'],
-  ['Amber', '#C08A2E'],
-  ['Green', '#5E8A4E'],
-  ['Grey blue', '#6E8496'],
+  ['Brown', '#8A5426'],
+  ['Hazel', '#A08A3C'],
+  ['Amber', '#DB962C'],
+  ['Green', '#5FA04C'],
+  ['Grey blue', '#6F9BB8'],
 ];
-
-/** Every thing a friend can wear on its head and its body, in the order of their sheets. */
-export const petHeadThings: readonly string[] = petThings.head;
-export const petBodyThings: readonly string[] = petThings.body;
-
-/** Each friend's own wardrobe: seven head things and seven body things that suit it. */
-const wardrobes: Readonly<Record<PetId, { head: readonly string[]; body: readonly string[] }>> = {
-  fox: {
-    head: ['Goggles', 'Wizard hat', 'Crown', 'Headphones', 'Beret', 'Bow', 'Flower crown'],
-    body: ['Star cape', 'Bandana', 'Scarf', 'Bow tie', 'Party dress', 'Flower lei', 'Bell collar'],
-  },
-  cat: {
-    head: ['Bow', 'Crown', 'Beret', 'Headphones', 'Flower crown', 'Wizard hat', 'Party hat'],
-    body: [
-      'Bell collar',
-      'Ruffle collar',
-      'Bow tie',
-      'Party dress',
-      'Star cape',
-      'Scarf',
-      'Bandana',
-    ],
-  },
-  bunny: {
-    head: ['Flower crown', 'Bow', 'Beret', 'Crown', 'Sleepy cap', 'Party hat', 'Headphones'],
-    body: [
-      'Scarf',
-      'Flower lei',
-      'Party dress',
-      'Ruffle collar',
-      'Bow tie',
-      'Star cape',
-      'Bandana',
-    ],
-  },
-  wolf: {
-    head: ['Wizard hat', 'Beanie', 'Goggles', 'Crown', 'Headphones', 'Flower crown', 'Bow'],
-    body: [
-      'Star cape',
-      'Scarf',
-      'Bandana',
-      'Bow tie',
-      'Bell collar',
-      'Ruffle collar',
-      'Party dress',
-    ],
-  },
-  bear: {
-    head: ['Crown', 'Party hat', 'Beanie', 'Flower crown', 'Headphones', 'Bow', 'Beret'],
-    body: ['Scarf', 'Bow tie', 'Bandana', 'Star cape', 'Flower lei', 'Bell collar', 'Party dress'],
-  },
-  mouse: {
-    head: ['Party hat', 'Goggles', 'Crown', 'Beret', 'Headphones', 'Bow', 'Wizard hat'],
-    body: [
-      'Bow tie',
-      'Bandana',
-      'Star cape',
-      'Scarf',
-      'Bell collar',
-      'Ruffle collar',
-      'Party dress',
-    ],
-  },
-  firefly: {
-    head: ['Flower crown', 'Bow', 'Party hat', 'Crown', 'Headphones', 'Wizard hat', 'Beret'],
-    body: [
-      'Flower lei',
-      'Bow tie',
-      'Ruffle collar',
-      'Star cape',
-      'Scarf',
-      'Party dress',
-      'Bell collar',
-    ],
-  },
-  hedgehog: {
-    head: ['Beanie', 'Flower crown', 'Bow', 'Beret', 'Sleepy cap', 'Goggles', 'Crown'],
-    body: [
-      'Scarf',
-      'Bandana',
-      'Bow tie',
-      'Flower lei',
-      'Bell collar',
-      'Ruffle collar',
-      'Party dress',
-    ],
-  },
-  panda: {
-    head: ['Flower crown', 'Bow', 'Sleepy cap', 'Beret', 'Crown', 'Party hat', 'Headphones'],
-    body: [
-      'Bell collar',
-      'Bow tie',
-      'Flower lei',
-      'Ruffle collar',
-      'Star cape',
-      'Party dress',
-      'Bandana',
-    ],
-  },
-};
 
 /**
  * Whole outfits painted on a friend, in the order of `outfitArt`. Vanessa found
@@ -773,25 +654,11 @@ export function cutOf(companion: number): CutPet | undefined {
   return art && 'cut' in art ? art.cut : undefined;
 }
 
-/**
- * A friend's head things or body things, None first. Painted friends wear
- * outfits instead: their head list is the outfits and their body list is empty.
- */
+/** A friend's outfits, None first. Nothing is worn on the body apart from them. */
 export function thingsFor(companion: number, kind: 'head' | 'body'): readonly string[] {
   const cut = cutOf(companion);
-  if (cut) return ['None', ...(kind === 'head' ? (petOutfits[cut] ?? []) : [])];
-  const pet = companions[companion]?.pet;
-  return ['None', ...(pet ? wardrobes[pet][kind] : [])];
+  return ['None', ...(cut && kind === 'head' ? (petOutfits[cut] ?? []) : [])];
 }
-
-/** Body things that hang behind the friend, and how much bigger than the neck each is drawn. */
-export const petBehind: ReadonlySet<string> = new Set(petThings.behind);
-export const petThingScale: Readonly<Record<string, number>> = {
-  Bow: 0.8,
-  Crown: 0.85,
-  'Star cape': 1.1,
-  'Party dress': 1.15,
-};
 
 /** A friend's markings, None first. */
 export function markingsFor(companion: number): readonly string[] {

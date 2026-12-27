@@ -89,7 +89,7 @@
 "stepping-stones": ["da7a388e6c1628d203b80feb996e59d8"],
 "sunflower-seed": ["57260e6c0ea30e9086fa77d322ca89f3"],
 "surface": ["4445d83d86e263a442a7930934e9b26d"],
-"ta-ta-taaa": ["151eedb7010db930c1f126916adfe076"],
+"ta-ta-taaa": ["0bdce99a3eb214e67ef1688b6613a1c5"],
 "twin-sun": ["9a2befd1c2a652011c2748769b3d849f"],
 "{name} has an idea: “Come and play at the picnic!": ["{name}", 0.02, "ac94248a1bf9f673d80562166f1ae8ce"],
 "{name} pulls out fluffy red earmuffs.": ["{name}", 0.04, "d51710f0308d"],
@@ -109,6 +109,7 @@
 "“There are just too many tiny things in the whole fair to ever find it.”": ["ba52de3546b9da39f7b629473372ce05"],
 "“This garden is lonely,” she says.": ["dcc64d91af5fc77bb372555b0551dbfb"],
 "“We wanted to tell you.”": ["4e242cdfe789ade12e696ee631fa22aa"],
+"“When the lightning flashes, count slowly until you hear the boom.": ["e4fba0ef11bea9fce901de56175a637a"],
 "“Woof,” Lumi says, at the door.": ["22f4758f224cbde6bf50f18edeca0411"],
 "": []
 }

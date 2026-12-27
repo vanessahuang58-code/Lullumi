@@ -1,4 +1,4 @@
-import { describe, expect, it } from '@jest/globals';
+import { afterEach, describe, expect, it } from '@jest/globals';
 
 import {
   FamilyProfile,
@@ -6,10 +6,15 @@ import {
   agreedToPromise,
   birthYears,
   likelyGrade,
+  getFamilyProfile,
   needsSetup,
+  saveConsent,
+  saveFamilyProfile,
   withConsent,
   type FamilyValues,
 } from './profile';
+import { forget } from '@/storage/device';
+
 import { promiseVersion } from './promise';
 
 describe('birthYears', () => {
@@ -149,5 +154,30 @@ describe('consent to the privacy promise', () => {
     expect(
       FamilyProfile.process({ consentedAt: '2026-12-19T20:00:00.000Z', consentVersion: '' }),
     ).toMatchObject({ consentedAt: '', consentVersion: '' });
+  });
+});
+
+describe('saveConsent', () => {
+  const ok = { consentedAt: '2026-12-27T00:00:00.000Z', consentVersion: promiseVersion };
+  afterEach(() => forget('family'));
+
+  it('keeps the OK while setup is still unfinished', async () => {
+    await saveConsent(ok);
+    const saved = FamilyProfile.fromJS({ ...(await getFamilyProfile()), id: 'family' });
+    expect(agreedToPromise(saved)).toBe(true);
+    expect(needsSetup(saved)).toBe(true);
+  });
+
+  it('leaves a finished family’s answers as they were', async () => {
+    const family = {
+      birthMonth: 3,
+      birthYear: 2021,
+      goals: [],
+      consentedAt: '',
+      consentVersion: '',
+    };
+    await saveFamilyProfile(family);
+    await saveConsent(ok);
+    expect(await getFamilyProfile()).toMatchObject({ ...family, ...ok, done: true });
   });
 });

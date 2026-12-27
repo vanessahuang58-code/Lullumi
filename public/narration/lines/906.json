@@ -46,6 +46,7 @@
 "The giant cupcake stops.": ["08a1c0165fdd9ab8291d68f271c7811f"],
 "The light is off, the house has gone quiet, and {name} is drifting toward sleep when a tiny, wobbly sound rises from under the bed: “Brrrr-rrr-rrr.”": ["2d13b12ff5dec90e2b0c1a1c1a79a2d9", 0.02, "{name}", 0.03, "525fc461d42824772c1736c48d722aad"],
 "The snail does not even wake up.": ["d3848824745c0fdc0a922efed162d89c"],
+"The whole den shakes, and the cups rattle on the shelf.": ["d9a518b1cc4eec893f183d0e31a47eaf"],
 "Then {name} grins.": ["e8aa88e3294fd3a5499ee049a93989f6", 0.02, "{name}", 0.02, "440863c8a5b5100ff30eac371426647b"],
 "There, in a tail, in the fluff, tucked in tight, one silver cone, like a bit of the light.": ["b48ac944d63375ac836e42c3f72f9829"],
 "They breathed together.": ["08699db17b781663ca33cc6865853134"],

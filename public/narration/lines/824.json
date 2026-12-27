@@ -63,7 +63,7 @@
 "making": ["5296c61892be28fdd97406e70e082dcf"],
 "mee-mee-pop": ["af712c6f7dff38d071fcb75b60e37c00"],
 "opposite": ["6f8e05a8a9d4c42a21031e7647e50cd9"],
-"persimmons": ["5300b16870f32d2921d61b6efac402e8"],
+"persimmons": ["c25a3b9a8829e0536c3b2ff0878aed85"],
 "seeping": ["197996cebdce99d0791e088da78a9c2f"],
 "{name} adds a soft ring of white jasmine.": ["{name}", 0.02, "011bd2f3a5bb1b4ab4010e7a54ffe68d"],
 "{name} glances down and gasps.": ["{name}", 0.02, "0957b4e14902"],
@@ -79,5 +79,6 @@
 "“I’m not here for snacks,” says Weezie softly.": ["f079ff6e15d21b2c8b4a87e2c372b76d"],
 "“Spring came too soon.”": ["015f6137564c4a020c13ff53fc138a62"],
 "“That’s the best tiny wish ever!” says Pondly.": ["a0d81a2215fe350d0aa0ef7531d17330"],
+"“You eat my nuts,” creaks Mrs. Grumbleknot, “and you sit in my shade when it’s hot, and shelter under my leaves when it rains.": ["90da545055ad6798552643e567ba734e"],
 "": []
 }

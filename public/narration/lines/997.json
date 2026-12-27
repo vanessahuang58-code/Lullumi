@@ -21,7 +21,7 @@
 "He feels so tired.": ["6c2709a9d6234adb6318e95484cb0e65"],
 "He likes a long tunnel.": ["423a621ce597a33f60d791744fd20b1c"],
 "Hic, Lumi!": ["2fc68b188b92c5b7ec16d84239fd6044"],
-"How should {name} cheer Haruto up: fold a paper helmet, or tell a fishy joke?": ["306c9b266520e2c5d2d4ccc7118e09c4", 0.02, "{name}", 0.02, "4f86c8ac43d1b2584a449535bb5b4ab2"],
+"How should {name} cheer Haruto up: fold a paper helmet, or tell a fishy joke?": ["f392935c806a009061e2d0c375a5c02a", 0.02, "{name}", 0.02, "f894fe9255e775aca5cdb21672f42eab"],
 "How should {name} start talking to Osgood: sit quietly, or offer a pebble?": ["e846a7c183b9c6fb8728a13bf8eb8fc4", 0.02, "{name}", 0.02, "274f895ebb2264d087a28a74db31177a"],
 "How should {name} start the music again: as soft as a whisper, or as slow as a snail?": ["501b3f8454d45ab29943868bcf5ec897", 0.02, "{name}", 0.02, "6c102d3d75f5647167c7ec3bd6fd8342"],
 "I was slightly dismayed.": ["88bf61ce9dee7070a1d197f3cc83f121"],
@@ -95,6 +95,7 @@
 "“Three, two, one!”": ["315cbf2133f417999b17e40c8ac3b844"],
 "“We’ll dance first!” you say.": ["62a3633648ea1f758fcce73f3fde7dc9"],
 "“We’ll tell the truth, all of it, and the dancing part most of all.”": ["b8c53b3f1a6f9e26ccdfa86b947e66eb"],
+"“When the sun warms air, it rises,” says Mrs. Adeyemi, “and cooler air rushes in to fill the space.": ["88ce53f8c69ecb1a524c5f83e7cabd28"],
 "“Without the stars, the moon can't find its way.”": ["b0542681e24e"],
 "“Yes,” says {name}, “but kindly.”": ["ab1222c53fc90d2954691e80bffd7889", 0.02, "{name}", 0.15, "50fed077abd001202aed908421cfbb94"],
 "": []

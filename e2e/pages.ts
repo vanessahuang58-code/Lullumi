@@ -31,5 +31,7 @@ export const pages = [
   'play?game=sentence-builder',
   'play?game=meaning-match',
   'play?game=say-it',
+  'signed-in',
+  'privacy',
   '+not-found',
 ] as const;

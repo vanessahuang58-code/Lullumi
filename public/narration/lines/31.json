@@ -86,6 +86,7 @@
 "{name} wraps the blanket around them both.": ["{name}", 0.02, "06e37f0092a0"],
 "“Cheese,” says Grandma.": ["ed79727ac51a8b0354c9a380c2a4c702"],
 "“Next time,” says your dad, with the lemon one, drips all over the floor, and a grin on his lips, “I’ll bring two umbrellas.”": ["c81fa11ad6b2da61559f25867caca684"],
+"“That means the storm is moving far away,” says {name}.": ["90bc9ade302d070170389fdd83b37196", 0.02, "{name}."],
 "“Those holes were gas bubbles, and trapped,” says Kai.": ["fef43dca0d90e40a0c397f97a4c71927"],
 "“You never know.": ["fd6836f720426d01c6b4a7357c3cd542"],
 "“Young and old play on the same team.”": ["7e314dc3d841d876843d757752ec4680"],

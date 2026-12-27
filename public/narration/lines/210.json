@@ -84,7 +84,7 @@
 "{name} sees little cousin toss the sticks.": ["{name}", 0.02, "d95e01e1780a1783d20a6d3794d2b69b"],
 "{name} ties on a sky-blue scarf.": ["{name}", 0.02, "5d2001164abed8da87bb75ad2c25e1b8"],
 "{name}’s cheeks feel hot, and {name} feels very small.": ["{name}’s", 0.02, "27dee412b9615ca856fa7bede05dbaec", 0.02, "{name}", 0.02, "a1079bce38b481211b972b5f8e5062c6"],
-"“Beautiful!” says Kavya.": ["b932312a93e0c57e9c2f006791c9fdf2"],
+"“Beautiful!” says Kavya.": ["504a2c3c5a8f83ceab1a29aced9beef2"],
 "“Beautiful!” says Nainai.": ["cf7aba23ff8ee87fb28b36e82a3bfb11"],
 "“Beaver, did you take my hat?”": ["641e2cfe70af9ebfd53148fd40287f53"],
 "“I won’t tell,” says {name}.": ["70f662983ab1b264a9403a3ea6a8bf54", 0.02, "{name}."],

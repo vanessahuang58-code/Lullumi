@@ -56,6 +56,7 @@
 "{name} brings a wobbly tower of whipped cream, taller than Lumi.": ["{name}", 0.05, "7bf21ca18174a3d6b17a44577e46b513"],
 "{name} spots it.": ["{name}", 0.02, "81277f67cb2484001299e8edb892e4f8"],
 "{name} tucks Jin into a coat pocket, snug as a nap.": ["{name}", 0.02, "092a2827ef1d2ca4533308d876f6453a"],
+"“Eid Mubarak,” whispers {name}, looking up at the thin silver moon.": ["13eec07b1c11b9e6a7ffd8affecb4f3c", 0.02, "{name}", 0.3, "f5856978066c350eb6bf931574915e23"],
 "“I can’t possibly sleep,” she whispers mournfully.": ["83872cdf36d29f97e035ec5d91b1daea"],
 "“It fell when I was reaching for the moonlight,” she says.": ["62fab97a5379a9a1e65af3ffde65718d"],
 "“Just for a moment, to see how gorgeous it is up close?”": ["e1554e3ca1d43db3dc258c4615b3a0b6"],

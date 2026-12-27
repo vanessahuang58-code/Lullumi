@@ -10,6 +10,7 @@
 "But WHY?” squeaks Pippa.": ["1467db13e85cc1176edb8ef0be0bf564"],
 "But the flour just floats back down.": ["eb98359a55398b7b0677519ee0941c8e"],
 "Cluck.": ["ea966aba9182f4647a2b636192645edd"],
+"Esme sits up, blinking.": ["b62e74cf7ad41a0e84722a4071e09373"],
 "Even the brook begins to flow slower and softer, as if it’s nearly asleep too.": ["8cb09b668a618ba3d32ebdcb2be16585"],
 "Every night I jump and jump, so that children can fall asleep.": ["f689e8820998c310b655260a31857a43"],
 "Everyone eats together.": ["7ddd66fbd656b7d3fca4f5fd2d03f8d5"],
@@ -27,6 +28,7 @@
 "One by one, {name} unscrews every jar.": ["0f4443be1892", 0.15, "{name}", 0.02, "6663a3dfc699"],
 "Out in the yard, little cousin Ha-eun, who is only three, is tossing the four wooden yut sticks onto a blanket, and Grandpa is cheering for her!": ["8ec97b0328a20252b138b915e9783c73"],
 "Pebble gulps a big gulp.": ["6333928374f2824b746fe1a80bd606e9"],
+"Shake it?": ["4a88c75f0cc77a96db5c6bcaf3ec55ee"],
 "She measures everything.": ["ae547cf401a681be2814cd99f44a29e6"],
 "So down the ribbon ladder they all go, slowly and together, one step at a time.": ["85b8427d7fe129e7db9fb24538bac685"],
 "Sprocket sniffs and finds him!": ["a5261c4283186910d2d6be638553f483"],
@@ -81,7 +83,7 @@
 "“Now that is a story I know very well.”": ["ce4593a02573b981dea2e1bb52e4dbc9"],
 "“Then summer can come here!”": ["66b6f90af6755d57937fa666eb0c3e50"],
 "“This one is just for Lumi,” she says, “so the haft-sin stays safe.”": ["d93c35d4ebff97b9e3d2743e229ce565"],
-"“We’re here with you, Gigi.”": ["053c2f63a0a436a1cd5faa67b39178ea"],
+"“We’re here with you, Gigi.”": ["e8d6e4c6c88a25f45bba3352e608d7ba"],
 "“Where’s our sunflower?” asks {name}, looking worried.": ["c0bc9e6c02c4ba185b647c2aaaa8fa35", 0.02, "{name}", 0.15, "fcfe722b9acc763ce8c31f83980a31f7"],
 "": []
 }

@@ -90,6 +90,7 @@
 "{name} hums the tune, very softly.": ["{name}", 0.02, "b6985988a568e4addb6d5fca4b5a268d"],
 "{name} paints little spring flowers on an egg.": ["{name}", 0.04, "fd27934815fd34450f92186ecb63da9b"],
 "“A spiderweb!”": ["7d532139d29efd80f313ae53cac54c14"],
+"“Eid Mubarak, my dear,” she says.": ["987e4a4149e0b422f1e27408796fe756"],
 "“It sorts out everything you learned and saw, like putting toys back in the right boxes.": ["723f5e1cf7ee0bb4da597f20c2b2517a"],
 "“Kindness always comes back around,” says {name}, smiling the biggest smile.": ["fd22191d790e644d98d7ad249b5d4f62", 0.02, "{name}", 0.15, "353f6b964837478c80ab4833c35924b3"],
 "“Midnight still comes.”": ["2260ffecf49e648e1d4b4bd034d0f466"],

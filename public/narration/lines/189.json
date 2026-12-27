@@ -26,6 +26,7 @@
 "Her whisper is LOUD!": ["e32b96fab02f3d83895109041dbd7ad8"],
 "Here is the dancer, in pink petal skirt, who turns on one toe, very light and alert, her arms in a circle, around and around, and round, by the mirror, without any sound.": ["5c0b9355ba3f0deb97dc8e17e515d19b"],
 "How should {name} send the wish: whisper it to the star, or blow it like a dandelion?": ["8779bc7ec55e26458de989bc5df451c2", 0.02, "{name}", 0.02, "66e92e1ece74de781a335e64ab1bb57f"],
+"I count everyone, because I always count everyone: Lumi, one.": ["389dff786f9b80b695f6aecc44c05ba3"],
 "If you want to be left alone, grow prickles.": ["34dd139f6f504a20bee1803e1cdda44d"],
 "It will be easy, says Tibbet.": ["1ed4f28893917c446b3ee67d93f26fd1"],
 "Just then, a round, smiling cloud fairy floats down.": ["10e09a313e7c"],
@@ -53,6 +54,7 @@
 "Weezie straightens her tea-towel cape and zooms into the Half-Moon Bakery.": ["e8c209fb05a729207f50c2b85b65160b"],
 "Whale songs travel a long way underwater.": ["6301f5f8f7b5564217a367d6fb1afdc4"],
 "What should {name} wear to the Snowflake Ball: a snowflake crown, or a frosty silver cape?": ["82ef9d08d56e4c61d2eee78590301b5d", 0.02, "{name}", 0.02, "8de1dd9ae9d19670f0e719b1d63216d1"],
+"When they first came in, Darya had told them its name: sonbol, a hyacinth!": ["dc12ccb54241262e8fc0c8e20d9d71df"],
 "Wishes!": ["13886078999303e917a03511827ad993"],
 "blazed": ["b3f72224cf3ea3ee1b07985bbb1d3274"],
 "brambleton’s": ["e04f09a9fa58d4011f10805c6221dfc3"],
@@ -73,7 +75,7 @@
 "“Goodnight, glowing forest.”": ["d5095fc40fab"],
 "“I am so tired.”": ["9df110fb59387e9eb7101626b086d277"],
 "“I might need them!”": ["e124222f05eff2d9dc882e3ffeeee431"],
-"“Salam!” say the shops, and “Salam!” we reply.": ["b91555f99fd04253d6bdef7cf1df0445"],
+"“Salam!” say the shops, and “Salam!” we reply.": ["2e56413b6a782814caf5f218e1132bd7"],
 "“The Queen’s party is tomorrow!”": ["958704652159b25789c665940ad1cfd7"],
 "": []
 }

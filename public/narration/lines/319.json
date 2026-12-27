@@ -10,6 +10,7 @@
 "Can fall asleep anywhere: standing up, upside down, mid-snack.": ["7b97806dc259"],
 "Day one, and she guesses the names that she knew: “It’s Bob?": ["acb142e000190c8ec1b9a933ebb61edc"],
 "Ellie called out.": ["553a9dce67b2c5b90c445ed491063d23"],
+"Esme picks frosting out of her hair.": ["e75f0d351f82611480e6dba8b23886b3"],
 "Every drop has gone out!": ["3379cd5b200b5fd3c614d8a5061ab323"],
 "Every square feels warm and full of good dreams.": ["5f603d3cc2de96e74f0e89e3adb31b75"],
 "For up there, don’t you know, from one side to other, right over the sky, the Moon Giant’s napping.": ["02872fe758a50fc72c3cab8e612cd229"],
@@ -20,6 +21,7 @@
 "How should {name} cheer Prickles up first: share a snack, or tell a funny joke?": ["f33c15a9bb398106d2f1947ccdcf8ddf", 0.02, "{name}", 0.02, "b040b1b5be056a66338461ace60176ad"],
 "It’s cozy.": ["e99caad875d57533d8ea7632f655d312"],
 "Just the right strength for each other.": ["837ab0f3158a2ddfbe6c624dd12298e6"],
+"Kalu snuggles on Sujan’s lap, far from the noise.": ["4c80c0e40165e12a744ba69317c9662c"],
 "Kneel at the edge, now.": ["b37681c9b725eac93d8b2f983579025b"],
 "Lumi likes to keep things.": ["b31123c6d51540e66745b87e23e928c9"],
 "Mister Dig hands {name} a small brass lantern.": ["34aa25f7b8780fb8a87a8ec323c49e8e", 0.02, "{name}", 0.02, "b7171b2d61f3c450f71e2be1661e223b"],
@@ -76,7 +78,7 @@
 "“Is that all?”": ["c68bb4f7bdbcd032d7f8a7330ccb3c3e"],
 "“It’s too loud!": ["b6a22314f3a0ade92bd9b7d8494168ca"],
 "“Once a year, the magpies may make a bridge.”": ["a927f45cc7bdc925d1689beffa47917a"],
-"“Stuck, and forever,” says Chidi, sat low.": ["3a0d74535c8dd661afee9e4b6ebad862"],
+"“Stuck, and forever,” says Chidi, sat low.": ["08757f0e94d2d1755f93d0b413f55bf3"],
 "“Tonight, everyone on Earth eats mooncakes together.": ["32ec073c88620feb504b3e80ed2d6e48"],
 "": []
 }

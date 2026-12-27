@@ -62,6 +62,7 @@
 "Too slow!” says Thorvald.": ["459e5f9db709b68100854a2e226e70eb"],
 "Too soft!": ["5d34741bd5fa6791164caffe8c03a31b"],
 "We’ve made a rain barrel, a bucket, that’s all, that’s catching the drips, where the raindrops will fall.": ["2b6d1dbd25296e74acf9bf7f9b736baa"],
+"Who should {name} give things back to first: Mrs. Dewlap the hare, or the hedgehog twins?": ["12e57dfeb1df7ac6580a4cc77354bcdd", 0.02, "{name}", 0.05, "9e9a8579aecc91c624189929644ecb00"],
 "With every thank-you, a flower blooms on the red rocks, pink and yellow and blue, until the whole canyon is full of color.": ["e7f0ca5eaf1cbabb65a9cb968fc107af"],
 "Yes.": ["eb7f65d3a5fbeaae54923bb2a72afd84"],
 "burbujitas": ["95bcfe0d302d04e91c997bdcad0f1e9e"],

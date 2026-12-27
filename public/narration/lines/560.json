@@ -74,6 +74,7 @@
 "{name} and Lucky the baby dragon make dumplings.": ["{name}", 0.02, "b2ae1fd8c114"],
 "{name} explores the dusty old attic.": ["{name}", 0.02, "a6387000b994bc5e6140630ba70a1617"],
 "“And, Grandma, my goodness, what very BIG TEETH!”": ["d20d41c578e3d33265c507616f45c9e4"],
+"“Brave is being scared together,” says {name}.": ["6566a4f86dbf3dba96c75522151c0b2f", 0.02, "{name}."],
 "“Can we have a turn?” asks {name}.": ["b6339b6815ec68c0822c57d3ea1b9c09", 0.02, "{name}."],
 "“Come in.": ["c01a4bf8a0f494399cb6f6adeed9ae82"],
 "“In far-off Zabbadoo, I jumped best!": ["963f9dbc1d545f6bd29f051d67631759"],

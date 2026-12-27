@@ -86,6 +86,7 @@
 "wadeworth": ["583aa0f8e30f0f21584b4863ce78db8d"],
 "we'll": ["3d869e1ea4e059373e1e73eb0dab2073"],
 "wrenna’s": ["5993d60a7ac6d4d8e64df496f8319781"],
+"{name} found Mrs. Hazelpenny the squirrel.": ["{name}", 0.02, "9e37285374dad1da73a1abeccd3e4de8"],
 "{name} looks down.": ["{name}", 0.02, "64d1110d39436429bb3816126f3da93f"],
 "{name}, Lumi and Dream hang balloons and set out a giant cake.": ["{name}", 0.15, "bdf6f79a6c6d710b89716746fa392910"],
 "“Blankie go round-round!”": ["da56c842949ea7302991cf8ec7fec382"],

@@ -298,6 +298,11 @@
         "box": [124.0, 444.0, 204.0, 124.0]
       },
       {
+        "name": "Canvas sneakers",
+        "color": "#3A3F5C",
+        "box": [124.0, 444.0, 204.0, 124.0]
+      },
+      {
         "name": "Lace-up boots",
         "color": "#7A4A35",
         "boots": true,
@@ -521,7 +526,6 @@
         "color": "#35323D",
         "bottom": "Slacks",
         "shoes": "White sneakers",
-        "pocket": true,
         "box": [68.0, 218.0, 218.0, 246.0]
       },
       {
@@ -529,7 +533,6 @@
         "color": "#35323D",
         "bottom": "Cargo pants",
         "shoes": "White sneakers",
-        "pocket": true,
         "box": [68.0, 218.0, 218.0, 248.0]
       },
       {
@@ -537,7 +540,6 @@
         "color": "#F7F4EC",
         "bottom": "Pleated pants",
         "shoes": "White sneakers",
-        "pocket": true,
         "box": [74.0, 218.0, 202.0, 248.0]
       },
       {
@@ -545,7 +547,6 @@
         "color": "#6F93BF",
         "bottom": "Shorts",
         "shoes": "High-tops",
-        "pocket": true,
         "box": [68.0, 218.0, 214.0, 248.0]
       },
       {
@@ -553,7 +554,6 @@
         "color": "#8C2F3A",
         "bottom": "Joggers",
         "shoes": "High-tops",
-        "pocket": true,
         "bottomColor": "#4A4A55",
         "box": [68.0, 218.0, 218.0, 246.0]
       },
@@ -562,7 +562,6 @@
         "color": "#B5483F",
         "bottom": "Straight jeans",
         "shoes": "Adventure boots",
-        "pocket": true,
         "box": [68.0, 218.0, 216.0, 252.0]
       },
       {
@@ -570,7 +569,6 @@
         "color": "#4F6D9E",
         "bottom": "Cuffed jeans",
         "shoes": "White sneakers",
-        "pocket": true,
         "box": [68.0, 218.0, 218.0, 246.0]
       },
       {
@@ -578,7 +576,6 @@
         "color": "#5DA39A",
         "bottom": "Sport shorts",
         "shoes": "Running shoes",
-        "pocket": true,
         "box": [72.0, 218.0, 204.0, 246.0]
       },
       {
@@ -586,7 +583,6 @@
         "color": "#A9C6E2",
         "bottom": "Chinos",
         "shoes": "Loafers",
-        "pocket": true,
         "box": [68.0, 218.0, 218.0, 246.0]
       },
       {
@@ -594,15 +590,13 @@
         "color": "#3D4566",
         "bottom": "Suit pants",
         "shoes": "Loafers",
-        "pocket": true,
         "box": [68.0, 218.0, 214.0, 250.0]
       },
       {
         "name": "Leather jacket",
         "color": "#34303B",
-        "bottom": "Skinny jeans",
+        "bottom": "Straight jeans",
         "shoes": "High-tops",
-        "pocket": true,
         "box": [66.0, 218.0, 218.0, 246.0]
       },
       {
@@ -611,7 +605,6 @@
         "bottom": "Linen pants",
         "shoes": "Loafers",
         "own": true,
-        "pocket": true,
         "box": [66.0, 218.0, 214.0, 242.0]
       },
       {
@@ -619,7 +612,6 @@
         "color": "#B5483F",
         "bottom": "Pleated shorts",
         "shoes": "White sneakers",
-        "pocket": true,
         "box": [70.0, 218.0, 210.0, 242.0]
       },
       {
@@ -627,7 +619,6 @@
         "color": "#5F7288",
         "bottom": "Suit pants",
         "shoes": "Loafers",
-        "pocket": true,
         "bottomColor": "#5F7288",
         "box": [68.0, 218.0, 214.0, 248.0]
       },
@@ -636,7 +627,6 @@
         "color": "#B3262E",
         "bottom": "Slacks",
         "shoes": "Adventure boots",
-        "pocket": true,
         "box": [68.0, 218.0, 216.0, 248.0]
       },
       {
@@ -644,7 +634,6 @@
         "color": "#2B2832",
         "bottom": "Checked trousers",
         "shoes": "Loafers",
-        "pocket": true,
         "box": [68.0, 218.0, 214.0, 248.0]
       },
       {
@@ -654,7 +643,6 @@
         "shoes": "Loafers",
         "set": true,
         "own": true,
-        "pocket": true,
         "box": [74.0, 218.0, 202.0, 248.0]
       },
       {
@@ -681,7 +669,6 @@
         "bottom": "Striped joggers",
         "shoes": "Chunky sneakers",
         "own": true,
-        "pocket": true,
         "box": [46.0, 212.0, 260.0, 296.0]
       },
       {
@@ -690,7 +677,6 @@
         "bottom": "Long shorts",
         "shoes": "High-tops",
         "own": true,
-        "pocket": true,
         "box": [46.0, 216.0, 260.0, 298.0]
       },
       {
@@ -700,7 +686,6 @@
         "shoes": "White sneakers",
         "set": true,
         "own": true,
-        "pocket": true,
         "shoeColor": "#6FA6D6",
         "box": [46.0, 212.0, 260.0, 448.0]
       },
@@ -768,6 +753,16 @@
         "name": "White sneakers",
         "color": "#F7F3E8",
         "box": [66.0, 576.0, 292.0, 152.0]
+      },
+      {
+        "name": "Slip-ons",
+        "color": "#2F2C36",
+        "box": [68.0, 576.0, 292.0, 150.0]
+      },
+      {
+        "name": "Canvas sneakers",
+        "color": "#3A3F5C",
+        "box": [68.0, 576.0, 292.0, 150.0]
       },
       {
         "name": "High-tops",
@@ -892,12 +887,6 @@
         "box": [88.0, 372.0, 202.0, 286.0]
       },
       {
-        "name": "Skinny jeans",
-        "color": "#6E8FBF",
-        "slim": true,
-        "box": [94.0, 374.0, 188.0, 286.0]
-      },
-      {
         "name": "Pleated shorts",
         "color": "#F7F3E8",
         "bare": true,
@@ -967,7 +956,6 @@
         "box": [94.0, 364.0, 184.0, 188.0]
       }
     ],
-    "grip": [72, 457],
-    "gripPocket": [125, 420]
+    "grip": [72, 457]
   }
 }
