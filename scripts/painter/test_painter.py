@@ -209,9 +209,10 @@ class TweakTest(unittest.TestCase):
         lighter = Image.fromarray(np.array(self.clean) + 30)
         self.assert_fixed(tweak(self.page, self.spot, lighter))
 
-    def test_refuses_a_clean_part_outside_the_page(self):
-        with self.assertRaises(ValueError):
-            tweak(self.page, self.spot, self.page, move=(-80, 0))
+    def test_refuses_a_clean_part_outside_the_page_or_over_the_spot(self):
+        for move, reason in (((-80, 0), 'outside'), ((-10, 0), 'overlaps')):
+            with self.subTest(reason), self.assertRaisesRegex(ValueError, reason):
+                tweak(self.page, self.spot, self.page, move=move)
 
 
 if __name__ == '__main__':

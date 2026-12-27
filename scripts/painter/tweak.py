@@ -35,6 +35,10 @@ def tweak(page: Image.Image, spot: list[Point], source: Image.Image, move: Point
     x, y = left + move[0], top + move[1]
     if x < 0 or y < 0 or x + width > page.width or y + height > page.height:
         raise ValueError('The clean part lies partly outside the page: choose another --move.')
+    if source is page:
+        clean_part = np.roll(mask, (move[1], move[0]), axis=(0, 1))
+        if (mask & clean_part).any():
+            raise ValueError('The clean part overlaps the spot: use a longer --move.')
     patch = target.copy()
     patch[top : top + height, left : left + width] = np.array(source.convert('RGB'))[
         y : y + height, x : x + width

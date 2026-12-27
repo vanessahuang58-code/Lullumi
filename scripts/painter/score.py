@@ -3,7 +3,7 @@
 python score.py --out scores/before
 python score.py --lora crayon.safetensors --trigger --out scores/after
 
-A page is clean when every check in test-pages.json holds. The score is clean first tries out of ten.
+It paints each page twice, and a person judges the pictures by the checks in test-pages.json.
 """
 
 import argparse

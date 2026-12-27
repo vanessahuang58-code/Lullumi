@@ -58,7 +58,7 @@ style recipe as fits, and the command names the style lines it left out.
 ## Fix one small mistake
 
 `tweak.py` covers a stray star, tail or button with a clean part of the same page, or with the good
-version of that spot from another try, and blends it into the colors around it. It uses no AI, takes a
+version of that spot from another try, and blends it into the colors around it. It uses no AI (only OpenCV, which comes with mflux), takes a
 second and leaves the rest of the page untouched. Look at the result: next to a dark outline the blend
 can leave a smudge. If it shows, or if the mistake is in a hand or a face, repaint the page.
 
@@ -69,9 +69,12 @@ python tweak.py seed-1.png --spot 400,500 520,500 460,620 --take-from seed-3.png
 
 ## Score out of ten
 
-`score.py` paints the ten pages in `test-pages.json`, always with the same words and seeds. A page is
-clean when every one of its checks holds, and the score is how many come out clean on the first try.
-Count tweaked pages separately. None of the ten scenes is in the teaching pictures.
+`score.py` paints the ten pages in `test-pages.json`, always with the same words, twice each (seeds 1
+and 2). A person then judges the 20 pictures: one is clean when its page's `checks` and all the
+`everyPage` checks hold. Half the number of clean pictures is the score out of ten. Count tweaked
+pictures separately. None of the ten scenes is in the teaching pictures. Finished pictures are
+skipped, so use a new `--out` folder for every change. `--say-must-not` adds "No ..." lines, to measure
+whether they bring in the very things they name.
 
 ```sh
 python score.py --out scores/before
