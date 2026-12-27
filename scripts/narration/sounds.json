@@ -1,10 +1,9 @@
 {
   "words": {
     "zz+": "zˈɪz",
-    "sh+": "ʃː",
-    "mmm+": "mː",
-    "br+": "bɹː",
-    "gr+": "ɡɹː",
+    "sh+": "ʃʃʃ",
+    "br+": "bɹˈɜː",
+    "gr+": "ɡɹˈɜː",
     "achoo": "ɐtʃˈuː",
     "croissant": "kɹəsˈɑːnt",
     "drowsy": "dɹˈaʊzi",
@@ -57,53 +56,167 @@
     "nian": "njˈɛn",
     "kuai": "kwˈaɪ",
     "nainai": "nˈaɪnaɪ",
-    "pshh": "pʃː",
-    "grrrumble": "ɡɹˈʌmbəl",
-    "rrrip": "ɹˈɪp",
-    "bzzz": "bzː",
-    "sssslurp": "slˈɜːp",
-    "pffft": "pfːt",
     "hmph": "hˈʌmf",
     "mmf": "mˈʌmf",
     "fwoomp": "fwˈuːmp",
     "fwoosh": "fwˈuːʃ",
     "boingety": "bˈɔɪŋəɾi",
-    "olleh": "ˈɑːlɛ"
+    "olleh": "ˈɑːlɛ",
+    "psh+": "pʃʃʃ",
+    "bzz+": "bˈʌzː",
+    "grr+umble": "ɡɹˈʌmbəl",
+    "rr+ip": "ɹˈɪp",
+    "ss+lurp": "slˈɜːp",
+    "ss+": "sssss",
+    "rr+": "ɹˈɜː",
+    "mm+": "ˈmm",
+    "purrr+": "pˈɜː",
+    "roaa+r": "ɹˈɔːɹ",
+    "shluu+rp": "ʃlˈɜːp",
+    "caa+n": "kˈæn",
+    "thaa+nks": "θˈæŋks",
+    "yaa+wn": "jˈɔːn",
+    "laa+": "lˈɑː",
+    "aa+h+": "ˈɑː",
+    "ahh+": "ˈɑː",
+    "oo+h": "ˈuː",
+    "ooo+": "ˈuː",
+    "creee+ak": "kɹˈiːk",
+    "snooo+re": "snˈɔːɹ",
+    "whee+": "wˈiː",
+    "whooo+sh": "wˈuːʃ",
+    "phooo+": "fˈuː",
+    "chooo+": "tʃˈuː",
+    "eee+k": "ˈiːk",
+    "pff+t?": "pfff",
+    "hm+": "hˈəmm",
+    "thginddoog": "ɡˈɪnduːɡ"
   },
   "by_grammar": {
-    "live": { "": "lˈɪv", "JJ": "lˈaɪv" },
-    "lives": { "": "lˈaɪvz", "V": "lˈɪvz" },
-    "close": { "": "klˈoʊs", "V": "klˈoʊz" },
-    "bow": { "": "bˈoʊ", "V": "bˈaʊ" },
-    "bows": { "": "bˈoʊz", "V": "bˈaʊz" },
-    "read": { "": "ɹˈiːd", "VBD": "ɹˈɛd", "VBN": "ɹˈɛd" },
-    "wind": { "": "wˈɪnd", "V": "wˈaɪnd" },
-    "winds": { "": "wˈɪndz", "V": "wˈaɪndz" },
-    "wound": { "": "wˈuːnd", "V": "wˈaʊnd" },
-    "tear": { "": "tˈɪɹ", "V": "tˈɛɹ" },
-    "tears": { "": "tˈɪɹz", "V": "tˈɛɹz" },
-    "use": { "": "jˈuːz", "NN": "jˈuːs" },
-    "uses": { "": "jˈuːzᵻz", "NN": "jˈuːsᵻz" },
-    "excuse": { "": "ɛkskjˈuːz", "NN": "ɛkskjˈuːs" },
-    "excuses": { "": "ɛkskjˈuːzᵻz", "NN": "ɛkskjˈuːsᵻz" },
-    "house": { "": "hˈaʊs", "V": "hˈaʊz" },
-    "sow": { "": "sˈoʊ", "NN": "sˈaʊ" },
-    "dove": { "": "dˈʌv", "VBD": "dˈoʊv" },
-    "present": { "": "pɹˈɛzənt", "V": "pɹᵻzˈɛnt" },
-    "presents": { "": "pɹˈɛzənts", "V": "pɹᵻzˈɛnts" },
-    "object": { "": "ˈɑːbdʒɛkt", "V": "əbdʒˈɛkt" },
-    "record": { "": "ɹˈɛkɚd", "V": "ɹᵻkˈɔːɹd" },
-    "records": { "": "ɹˈɛkɚdz", "V": "ɹᵻkˈɔːɹdz" },
-    "desert": { "": "dˈɛzɚt", "V": "dᵻzˈɜːt" },
-    "content": { "": "kəntˈɛnt", "NN": "kˈɑːntɛnt" },
-    "separate": { "": "sˈɛpɹət", "V": "sˈɛpɚɹˌeɪt" },
-    "construct": { "": "kənstɹˈʌkt" }
+    "live": {
+      "": "lˈɪv",
+      "JJ": "lˈaɪv"
+    },
+    "lives": {
+      "": "lˈaɪvz",
+      "V": "lˈɪvz"
+    },
+    "close": {
+      "": "klˈoʊs",
+      "V": "klˈoʊz"
+    },
+    "bow": {
+      "": "bˈoʊ",
+      "V": "bˈaʊ"
+    },
+    "bows": {
+      "": "bˈoʊz",
+      "V": "bˈaʊz"
+    },
+    "read": {
+      "": "ɹˈiːd",
+      "VBD": "ɹˈɛd",
+      "VBN": "ɹˈɛd"
+    },
+    "wind": {
+      "": "wˈɪnd",
+      "V": "wˈaɪnd"
+    },
+    "winds": {
+      "": "wˈɪndz",
+      "V": "wˈaɪndz"
+    },
+    "wound": {
+      "": "wˈuːnd",
+      "V": "wˈaʊnd"
+    },
+    "tear": {
+      "": "tˈɪɹ",
+      "V": "tˈɛɹ"
+    },
+    "tears": {
+      "": "tˈɪɹz",
+      "V": "tˈɛɹz"
+    },
+    "use": {
+      "": "jˈuːz",
+      "NN": "jˈuːs"
+    },
+    "uses": {
+      "": "jˈuːzᵻz",
+      "NN": "jˈuːsᵻz"
+    },
+    "excuse": {
+      "": "ɛkskjˈuːz",
+      "NN": "ɛkskjˈuːs"
+    },
+    "excuses": {
+      "": "ɛkskjˈuːzᵻz",
+      "NN": "ɛkskjˈuːsᵻz"
+    },
+    "house": {
+      "": "hˈaʊs",
+      "V": "hˈaʊz"
+    },
+    "sow": {
+      "": "sˈoʊ",
+      "NN": "sˈaʊ"
+    },
+    "dove": {
+      "": "dˈʌv",
+      "VBD": "dˈoʊv"
+    },
+    "present": {
+      "": "pɹˈɛzənt",
+      "V": "pɹᵻzˈɛnt"
+    },
+    "presents": {
+      "": "pɹˈɛzənts",
+      "V": "pɹᵻzˈɛnts"
+    },
+    "object": {
+      "": "ˈɑːbdʒɛkt",
+      "V": "əbdʒˈɛkt"
+    },
+    "record": {
+      "": "ɹˈɛkɚd",
+      "V": "ɹᵻkˈɔːɹd"
+    },
+    "records": {
+      "": "ɹˈɛkɚdz",
+      "V": "ɹᵻkˈɔːɹdz"
+    },
+    "desert": {
+      "": "dˈɛzɚt",
+      "V": "dᵻzˈɜːt"
+    },
+    "content": {
+      "": "kəntˈɛnt",
+      "NN": "kˈɑːntɛnt"
+    },
+    "separate": {
+      "": "sˈɛpɹət",
+      "V": "sˈɛpɚɹˌeɪt"
+    },
+    "construct": {
+      "": "kənstɹˈʌkt"
+    }
   },
   "by_phrase": {
     "(take|takes|took|taking) (a|an|his|her|their)( \\w+)* <bow>": "bˈaʊ",
     "(polite|elegant) <bow>": "bˈaʊ",
     "(can|could) .* and <read>": "ɹˈiːd",
-    "<wind>-down": "wˈaɪnd"
+    "<wind>-down": "wˈaɪnd",
+    "crashing on the <bow>": "bˈaʊ",
+    "is the <bow> of a boat": "bˈaʊ",
+    "do for a <bow>": "bˈaʊ",
+    "<bows> and wishes": "bˈaʊz",
+    "<winds>(?= down|( \\w+)* to a cloud)": "wˈaɪndz",
+    "<wound> in six": "wˈaʊnd",
+    "<read> it out loud\\.": "ɹˈɛd",
+    "and <read> me a story": "ɹˈiːd",
+    "the <bow> is a pillow": "bˈaʊ",
+    "(^|\\. )\\W*<bow>(?=[.…])": "bˈaʊ"
   },
   "names": {
     "Olivia": "əlˈɪviə",

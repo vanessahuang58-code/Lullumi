@@ -41,7 +41,7 @@ from kokoro_onnx import Kokoro
 
 SR = 24000
 MODELS = os.environ.get('NARRATION_MODELS', '/tmp/voicetest')
-SPEED = 0.88
+SPEED = 0.84
 RMS_DB = -20.0
 # Quieter than this counts as silence. Same as `silent` in src/reading/stitch.ts.
 SILENT = 0.008
@@ -121,6 +121,7 @@ def phonemes(text):
 
 def spoken_text(text):
     """The text as the voice should read it."""
+    text = re.sub(r'\bI’M\b', 'I’m', text)
     # Shouted words in capitals would be spelled out.
     text = re.sub(r'\b[A-Z]{2,}\b', lambda m: m[0].capitalize(), text)
     return text.translate(str.maketrans('’“”', '\'""'))
@@ -209,7 +210,7 @@ def best(text):
     """The words said so that the recognizer hears exactly them, or else as usual, and what it heard."""
     first = None
     for around in AROUND if len(plain(text)) <= 4 else (None,):
-        for speed in (SPEED, 0.84, 0.92, 0.8):
+        for speed in (SPEED, 0.88, 0.8, 0.92):
             if around:
                 said = say_short(text, speed, around)
                 if said is None:
