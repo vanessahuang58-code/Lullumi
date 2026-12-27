@@ -151,7 +151,12 @@ export function useMusicPaused(paused: boolean): void {
   useEffect(() => {
     if (!player || !paused) return;
     player.pause();
-    return () => player.play();
+    return () => {
+      const page = globalThis.document;
+      if (!page?.hidden) player.play();
+      // Listening ended in a hidden tab: stay quiet until the family is back.
+      else page.addEventListener('visibilitychange', () => player.play(), { once: true });
+    };
   }, [player, paused]);
 }
 
