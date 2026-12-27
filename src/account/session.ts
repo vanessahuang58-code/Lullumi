@@ -2,7 +2,7 @@ import { Endpoint, Entity } from '@data-client/endpoint';
 import { createClient, type SupabaseClient, type User } from '@supabase/supabase-js';
 
 import { promiseVersion } from '@/family/promise';
-import { forget, loadSaved, save } from '@/storage/device';
+import { forget, forNow, loadSaved, save } from '@/storage/device';
 
 import { appleSignInOn, googleSignInOn, supabasePublishableKey, supabaseUrl } from './config';
 
@@ -47,17 +47,74 @@ function fromUser(user: User | null | undefined) {
     : signedOut;
 }
 
+const rememberName = 'account.remember';
+const emailName = 'account.email';
+
+/**
+ * Whether this device keeps the parent logged in. On by default; a parent on
+ * a shared computer turns it off, and the login then ends when the browser
+ * tab closes.
+ */
+export function remembersLogin(): boolean {
+  return loadSaved<boolean>(rememberName) ?? true;
+}
+
+/** The email last used to log in on this device, when the parent asked us to remember it. */
+export function rememberedEmail(): string {
+  return remembersLogin() ? (loadSaved<string>(emailName) ?? '') : '';
+}
+
+/**
+ * Where the login this tab is making right now goes: 'device' keeps it,
+ * 'tab' ends it with the tab. Unset outside a log in or sign-up.
+ */
+let newLoginPlace: 'device' | 'tab' | undefined;
+
+/** Makes a login in this tab, kept where the parent chose, whatever other tabs chose. */
+async function placingLogin<T>(on: boolean, make: () => Promise<T>): Promise<T> {
+  newLoginPlace = on ? 'device' : 'tab';
+  try {
+    return await make();
+  } finally {
+    newLoginPlace = undefined;
+  }
+}
+
+/**
+ * After a login works, keeps the parent's choice as the tick box's default
+ * and, when they want it, their email for next time. The password is left to
+ * the browser's or phone's own password saver.
+ */
+function remember(on: boolean, email: string): void {
+  save(rememberName, on);
+  if (on) save(emailName, email.trim());
+  else forget(emailName);
+}
+
 let client: SupabaseClient | undefined;
 
 /** The account service, made the first time it is needed (never while pre-rendering). */
 function accounts(): SupabaseClient {
   client ??= createClient(supabaseUrl, supabasePublishableKey, {
     auth: {
-      // The login stays on this device with the rest of Lullumi's saves.
+      // A remembered login stays on this device with the rest of Lullumi's
+      // saves; any other lasts until the browser tab closes. A new login goes
+      // where this tab's parent chose; after that it stays where it is kept,
+      // so another tab's choice never moves it.
       storage: {
-        getItem: (key) => loadSaved<string>(key) ?? null,
-        setItem: (key, value) => save(key, value),
-        removeItem: (key) => forget(key),
+        getItem: (key) => forNow.load(key) ?? loadSaved<string>(key) ?? null,
+        setItem: (key, value) => {
+          const forThisTab = newLoginPlace ? newLoginPlace === 'tab' : forNow.load(key) !== null;
+          if (forThisTab) forNow.save(key, value);
+          else {
+            save(key, value);
+            forNow.forget(key);
+          }
+        },
+        removeItem: (key) => {
+          if (forNow.load(key) !== null) forNow.forget(key);
+          else forget(key);
+        },
       },
       persistSession: true,
       autoRefreshToken: true,
@@ -123,6 +180,8 @@ export interface SignUpValues {
   readonly password: string;
   /** When the parent gave their OK to the privacy promise (ISO time); now if left out. */
   readonly consentedAt?: string;
+  /** Keep the parent logged in on this device and fill in their email next time (default on). */
+  readonly rememberMe?: boolean;
 }
 
 const alreadyHasAccount = 'That email already has an account. Try logging in instead.';
@@ -133,14 +192,21 @@ const alreadyHasAccount = 'That email already has an account. Try logging in ins
  * keeps that consent record (time and version), as kids'-privacy law asks.
  */
 export const signUp = new Endpoint(
-  async ({ email, password, consentedAt = new Date().toISOString() }: SignUpValues) => {
-    const { data, error } = await accounts().auth.signUp({
-      email: email.trim(),
-      password,
-      options: {
-        data: { consentedAt, consentVersion: promiseVersion },
-      },
-    });
+  async ({
+    email,
+    password,
+    consentedAt = new Date().toISOString(),
+    rememberMe = true,
+  }: SignUpValues) => {
+    const { data, error } = await placingLogin(rememberMe, () =>
+      accounts().auth.signUp({
+        email: email.trim(),
+        password,
+        options: {
+          data: { consentedAt, consentVersion: promiseVersion },
+        },
+      }),
+    );
     if (error) throw explain(error);
     // With email confirmation on, the service hides that an email is taken:
     // it answers with a user that has no sign-in identities.
@@ -148,6 +214,7 @@ export const signUp = new Endpoint(
     // With email confirmation on, the account waits for the parent's click.
     if (!data.session)
       throw new AccountProblem('Check your email and tap the link we sent, then log in here.');
+    remember(rememberMe, email);
     return fromUser(data.user);
   },
   { schema: Account, name: 'signUp', sideEffect: true },
@@ -156,15 +223,17 @@ export const signUp = new Endpoint(
 export interface LogInValues {
   readonly email: string;
   readonly password: string;
+  /** Keep the parent logged in on this device and fill in their email next time (default on). */
+  readonly rememberMe?: boolean;
 }
 
 export const logIn = new Endpoint(
-  async ({ email, password }: LogInValues) => {
-    const { data, error } = await accounts().auth.signInWithPassword({
-      email: email.trim(),
-      password,
-    });
+  async ({ email, password, rememberMe = true }: LogInValues) => {
+    const { data, error } = await placingLogin(rememberMe, () =>
+      accounts().auth.signInWithPassword({ email: email.trim(), password }),
+    );
     if (error) throw explain(error);
+    remember(rememberMe, email);
     return fromUser(data.user);
   },
   { schema: Account, name: 'logIn', sideEffect: true },
@@ -192,6 +261,7 @@ export const deleteAccount = new Endpoint(
     if (!accountsReady) throw new AccountProblem('Accounts aren’t open yet.');
     const { error } = await accounts().rpc('delete_my_account');
     if (error) throw explain(error);
+    forget(emailName);
     const { error: signOutError } = await accounts().auth.signOut({ scope: 'local' });
     if (signOutError && (await isSignedIn()))
       throw new AccountProblem('Your account is deleted. Please reload the page to finish.');
@@ -223,7 +293,12 @@ export interface GoogleValues {
   readonly consentedAt?: string;
   /** The page the parent is on: sign-up or login. */
   readonly here?: string;
+  /** Keep the parent logged in on this device once they're back (default on). */
+  readonly rememberMe?: boolean;
 }
+
+/** This tab's Remember me choice, kept while the parent is away at Google or Apple. */
+const tripPlaceName = 'account.tripPlace';
 
 /**
  * Sends the parent to Google (or Apple) to sign in or sign up, then back to
@@ -234,12 +309,14 @@ export async function startGoogle({
   next,
   consentedAt,
   here = globalThis.location.href,
+  rememberMe = true,
 }: GoogleValues): Promise<void> {
   if (!(company === 'apple' ? appleReady : googleReady))
     throw new AccountProblem(`${companyNames[company]} sign-in isn’t open yet.`);
   // Only this trip to Google carries an OK: one from an earlier trip never does.
   if (consentedAt) save(pendingConsentName, consentedAt);
   else forget(pendingConsentName);
+  forNow.save(tripPlaceName, rememberMe ? 'device' : 'tab');
   // A sibling of the sign-up and login pages, so previews under /pr-N/ come back to themselves.
   const back = new URL(backFromGooglePage.slice(1), here);
   back.searchParams.set('next', next);
@@ -269,10 +346,15 @@ function takePendingConsent(): string | undefined {
  */
 export const finishGoogle = new Endpoint(
   async ({ code }: { readonly code: string }) => {
-    const { data, error } = await accounts().auth.exchangeCodeForSession(code);
+    const rememberMe = forNow.load(tripPlaceName) !== 'tab';
+    forNow.forget(tripPlaceName);
+    const { data, error } = await placingLogin(rememberMe, () =>
+      accounts().auth.exchangeCodeForSession(code),
+    );
     const consentedAt = takePendingConsent();
     if (error || !data.user)
       throw new AccountProblem('That sign-in didn’t finish. Please try again.');
+    remember(rememberMe, data.user.email ?? '');
     let user = data.user;
     if (consentedAt && !fromUser(user).consented) {
       const saved = await accounts().auth.updateUser({
