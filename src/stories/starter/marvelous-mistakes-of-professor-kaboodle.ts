@@ -305,7 +305,7 @@ export default {
     },
     {
       afterPage: 25,
-      ask: 'Now it’s time to try again. Who should press the switch this time?',
+      ask: 'Now it’s time to try again. Who should {name} ask to press the switch?',
       options: [
         {
           icon: '👨‍🔬',
