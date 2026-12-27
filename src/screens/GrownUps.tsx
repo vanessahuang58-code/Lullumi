@@ -34,8 +34,8 @@ import { ReadingHelpSettings } from '@/reader/ReadingHelpSettings';
 import {
   getReaderSettings,
   nameMaxLength,
-  newHelp,
   saveReaderSettings,
+  saveReadingHelp,
   type ChildSettings,
 } from '@/reader/settings';
 import { stretchAvailable, stretchFor } from '@/stories/starter/reading';
@@ -146,8 +146,7 @@ function SignedIn({ email }: { readonly email: string }) {
   const [signOut, signingOut, signOutFailed] = useSubmit(async () => {
     await ctrl.fetch(logOut);
   });
-  const [askingToDelete, setAskingToDelete] = useState(false);
-  const [changingPassword, setChangingPassword] = useState(false);
+  const [doing, setDoing] = useState<'delete' | 'password'>();
   const [remove, removing, removeFailed] = useSubmit(async () => {
     await ctrl.fetch(deleteAccount);
   });
@@ -162,7 +161,7 @@ function SignedIn({ email }: { readonly email: string }) {
           Log out
         </Button>
       </Inline>
-      {askingToDelete ? (
+      {doing === 'delete' ? (
         <Stack gap="2">
           <Text role="body">
             Delete your account for good? Your email and your OK go away and can’t be brought back.
@@ -174,7 +173,7 @@ function SignedIn({ email }: { readonly email: string }) {
               tone="neutral"
               size="sm"
               disabled={busy}
-              onPress={() => setAskingToDelete(false)}
+              onPress={() => setDoing(undefined)}
             >
               Keep my account
             </Button>
@@ -183,8 +182,8 @@ function SignedIn({ email }: { readonly email: string }) {
             </Button>
           </Inline>
         </Stack>
-      ) : changingPassword ? (
-        <ChangePassword onClose={() => setChangingPassword(false)} />
+      ) : doing === 'password' ? (
+        <ChangePassword onClose={() => setDoing(undefined)} />
       ) : (
         <Inline gap="3" wrap="wrap">
           <Button
@@ -192,7 +191,7 @@ function SignedIn({ email }: { readonly email: string }) {
             tone="neutral"
             size="sm"
             disabled={busy}
-            onPress={() => setChangingPassword(true)}
+            onPress={() => setDoing('password')}
           >
             Change my password
           </Button>
@@ -201,7 +200,7 @@ function SignedIn({ email }: { readonly email: string }) {
             tone="neutral"
             size="sm"
             disabled={busy}
-            onPress={() => setAskingToDelete(true)}
+            onPress={() => setDoing('delete')}
           >
             Delete my account
           </Button>
@@ -323,7 +322,7 @@ function ReadingHelp() {
   return (
     <ReadingHelpSettings
       settings={settings}
-      onChange={(changes) => void ctrl.fetch(saveReaderSettings, newHelp(settings, changes))}
+      onChange={(changes) => void ctrl.fetch(saveReadingHelp, changes)}
     />
   );
 }

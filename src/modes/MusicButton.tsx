@@ -36,7 +36,7 @@ export function MusicButton() {
   );
 }
 
-/** The gear that opens the grown-ups' settings, which a young child can't get past the question of. */
+/** Opens Settings, which starts with a question for grown-ups. */
 function SettingsButton() {
   return (
     <Link href="/grown-ups" asChild>

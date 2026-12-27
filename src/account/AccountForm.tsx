@@ -4,7 +4,9 @@ import { useEffect, useRef, useState } from 'react';
 
 import { ParentOk } from '@/family/PromiseList';
 
-import { AccountProblem, logIn, passwordMinLength, signUp, somethingWentWrong } from './session';
+import { PasswordField } from './PasswordField';
+import { logIn, passwordMinLength, signUp } from './session';
+import { useAccountSubmit } from './useAccountSubmit';
 
 export type AccountMode = 'signup' | 'login';
 
@@ -28,7 +30,6 @@ export function AccountForm({
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [ticked, setTicked] = useState(false);
-  const running = useRef(false);
   // A parent who leaves while the form is still sending stays where they went.
   const mounted = useRef(true);
   useEffect(() => {
@@ -37,8 +38,7 @@ export function AccountForm({
       mounted.current = false;
     };
   }, []);
-  const [busy, setBusy] = useState(false);
-  const [problem, setProblem] = useState('');
+  const { send, busy, problem, setProblem } = useAccountSubmit();
 
   const signingUp = mode === 'signup';
   const consented = consentedAt !== '';
@@ -53,26 +53,17 @@ export function AccountForm({
           ? 'Please tick the box to say you’re the parent or guardian and agree.'
           : '';
 
-  async function submit() {
-    if (running.current) return;
+  function submit() {
     if (missing) {
       setProblem(missing);
       return;
     }
-    running.current = true;
-    setBusy(true);
-    setProblem('');
-    try {
+    void send(async () => {
       if (signingUp)
         await ctrl.fetch(signUp, { email, password, consentedAt: consentedAt || undefined });
       else await ctrl.fetch(logIn, { email, password });
       if (mounted.current) onDone();
-    } catch (error) {
-      setProblem(error instanceof AccountProblem ? error.message : somethingWentWrong);
-    } finally {
-      running.current = false;
-      setBusy(false);
-    }
+    });
   }
 
   return (
@@ -97,26 +88,17 @@ export function AccountForm({
           autoComplete="email"
         />
       </Stack>
-      <Stack gap="2">
-        <Text role="label" nativeID="account-password">
-          {signingUp ? `Make a password (${passwordMinLength} or more characters)` : 'Password'}
-        </Text>
-        <Input
-          size="lg"
-          value={password}
-          onChangeText={(text) => {
-            setPassword(text);
-            setProblem('');
-          }}
-          onSubmitEditing={submit}
-          placeholder="Password"
-          accessibilityLabelledBy="account-password"
-          secureTextEntry
-          autoCapitalize="none"
-          autoCorrect={false}
-          autoComplete={signingUp ? 'new-password' : 'current-password'}
-        />
-      </Stack>
+      <PasswordField
+        isNew={signingUp}
+        id="account-password"
+        label={signingUp ? `Make a password (${passwordMinLength} or more characters)` : 'Password'}
+        value={password}
+        onChange={(text) => {
+          setPassword(text);
+          setProblem('');
+        }}
+        onSubmit={submit}
+      />
       {signingUp && !consented ? <ParentOk checked={ticked} onChange={setTicked} /> : null}
       {problem ? (
         <Text role="body" testID="account-problem" aria-live="polite">

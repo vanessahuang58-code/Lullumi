@@ -1,5 +1,5 @@
 import { useFocusEffect } from 'expo-router';
-import { useCallback, useEffect, useRef, useState, type RefObject } from 'react';
+import { useCallback, useEffect, useRef, type RefObject } from 'react';
 
 /**
  * Whether the page this is on is the one showing. `onLeave` runs as it is
@@ -22,16 +22,4 @@ export function useInFront(onLeave: () => void): RefObject<boolean> {
     }, []),
   );
   return inFront;
-}
-
-/** Whether the page this is on is the one showing, for what a page draws or reads aloud. */
-export function useShowing(): boolean {
-  const [showing, setShowing] = useState(true);
-  useFocusEffect(
-    useCallback(() => {
-      setShowing(true);
-      return () => setShowing(false);
-    }, []),
-  );
-  return showing;
 }

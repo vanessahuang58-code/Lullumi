@@ -1,6 +1,6 @@
 import { useController, useSuspense } from '@data-client/react';
 import { Button, Card, Heading, Inline, Pager, Stack, Surface, Text } from '@reactive/silk-native';
-import { Link } from 'expo-router';
+import { Link, useIsFocused } from 'expo-router';
 import { Suspense, useEffect, useEffectEvent, useRef, useState, type ReactNode } from 'react';
 import { StyleSheet } from 'react-native';
 
@@ -49,7 +49,6 @@ import { Page } from '@/ui/Page';
 import { PageTitle } from '@/ui/PageTitle';
 import { ReadToMe } from '@/ui/ReadToMe';
 import { tapSize } from '@/ui/tapSize';
-import { useShowing } from '@/ui/useInFront';
 import { schoolGrades, wordStretches } from '@/words/grades';
 
 import { BookHero } from './BookHero';
@@ -64,13 +63,15 @@ import { ReadingHelpSettings } from './ReadingHelpSettings';
 import { Question } from './Question';
 import {
   asksReadingHelp,
+  countBookStarted,
   getBookmark,
   getReaderSettings,
-  newHelp,
   pageWaits,
   saveBookmark,
   saveReaderSettings,
+  saveReadingHelp,
   type ReaderSettingsValues,
+  type ReadingHelpValues,
   nameMaxLength,
 } from './settings';
 import {
@@ -195,7 +196,7 @@ function BookFlow({
   /** Stops the page being read with 🔊 by day; turning or closing the page does too. */
   const stopPage = useRef<(() => void) | undefined>(undefined);
   // Settings can open over a page: its voice stops too, and at night starts the page over after.
-  const showing = useShowing();
+  const showing = useIsFocused();
   useEffect(() => () => stopPage.current?.(), [place, showing]);
 
   const questions = night ? nightQuestions[modes.nightInteraction] : Infinity;
@@ -211,15 +212,15 @@ function BookFlow({
   const restAt = steps.findIndex((step) => step.kind === 'rest');
 
   /** Saves what the cover changed, with the name box's text once any blocked words are out. */
-  function keepHero(heroName: string, more?: Partial<ReaderSettingsValues>) {
-    const named = { ...changes, name: heroName.trim(), ...more };
+  function keepHero(heroName: string) {
+    const named = { ...changes, name: heroName.trim() };
     setChanges(named);
     void ctrl.fetch(saveReaderSettings, named).then(() => setChanges({}));
   }
 
   function open(heroName: string, from: number, picks: readonly number[]) {
-    const starting = askHelp && from === 0;
-    keepHero(heroName, starting ? { sameHelp: settings.sameHelp + 1 } : undefined);
+    keepHero(heroName);
+    if (askHelp && from === 0) void ctrl.fetch(countBookStarted);
     setProgress({
       picks: withStoryPicks(story, questions, picks),
       keptGoing: restAt >= 0 && from > restAt,
@@ -293,7 +294,7 @@ function BookFlow({
         known={settings.name !== ''}
         askHelp={askHelp}
         // Saved at once, so Settings opened from here shows the same.
-        onHelpChange={(help) => void ctrl.fetch(saveReaderSettings, newHelp(settings, help))}
+        onHelpChange={(help) => void ctrl.fetch(saveReadingHelp, help)}
         resumeAt={resumeAt}
         night={night}
         onOpen={(heroName) => open(heroName, 0, [])}
@@ -808,7 +809,7 @@ function Cover({
   readonly known: boolean;
   /** Whether the reading help box shows. */
   readonly askHelp: boolean;
-  readonly onHelpChange: (changes: Partial<ReaderSettingsValues>) => void;
+  readonly onHelpChange: (changes: Partial<ReadingHelpValues>) => void;
   /** The step a bookmark saved, or 0 for none. */
   readonly resumeAt: number;
   readonly night: boolean;
