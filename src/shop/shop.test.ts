@@ -38,8 +38,8 @@ describe('the shop', () => {
 
   it('has a picture of every accessory for each kid', () => {
     for (const kid of kids)
-      for (const { price, sheet, frame, back, parts = [] } of accessories) {
-        if (!price || sheet === 'held') continue;
+      for (const { price, sheet, frame, back, only, parts = [] } of accessories) {
+        if (!price || sheet === 'held' || (only ?? kid) !== kid) continue;
         if (sheet === 'hand') expect(heldThing(kid, frame)).toBeDefined();
         else if (sheet === 'hair')
           expect(glowHair[frame]![kid]).toHaveLength(kidLayers[kid].hair.length);

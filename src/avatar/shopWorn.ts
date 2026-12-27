@@ -9,6 +9,11 @@ import aloneBoaPink from '@/assets/avatar/shop-worn/alone-boa-pink.webp';
 import aloneBoaPurple from '@/assets/avatar/shop-worn/alone-boa-purple.webp';
 import aloneBoaWhite from '@/assets/avatar/shop-worn/alone-boa-white.webp';
 import aloneBoaYellow from '@/assets/avatar/shop-worn/alone-boa-yellow.webp';
+import aloneBonnetEmeraldGreen from '@/assets/avatar/shop-worn/alone-bonnet-emerald-green.webp';
+import aloneBonnetMoonAndStars from '@/assets/avatar/shop-worn/alone-bonnet-moon-and-stars.webp';
+import aloneBonnetRosePink from '@/assets/avatar/shop-worn/alone-bonnet-rose-pink.webp';
+import aloneBonnetRoyalPurple from '@/assets/avatar/shop-worn/alone-bonnet-royal-purple.webp';
+import aloneBonnetRubyRed from '@/assets/avatar/shop-worn/alone-bonnet-ruby-red.webp';
 import aloneCapeBubblegumPink from '@/assets/avatar/shop-worn/alone-cape-bubblegum-pink.webp';
 import aloneCapeEmeraldGreen from '@/assets/avatar/shop-worn/alone-cape-emerald-green.webp';
 import aloneCapeOceanBlue from '@/assets/avatar/shop-worn/alone-cape-ocean-blue.webp';
@@ -29,6 +34,11 @@ import aloneDiamondscarfGreen from '@/assets/avatar/shop-worn/alone-diamondscarf
 import aloneDiamondscarfPink from '@/assets/avatar/shop-worn/alone-diamondscarf-pink.webp';
 import aloneDiamondscarfPurple from '@/assets/avatar/shop-worn/alone-diamondscarf-purple.webp';
 import aloneDiamondscarfRed from '@/assets/avatar/shop-worn/alone-diamondscarf-red.webp';
+import aloneDuragEmeraldGreen from '@/assets/avatar/shop-worn/alone-durag-emerald-green.webp';
+import aloneDuragMoonAndStars from '@/assets/avatar/shop-worn/alone-durag-moon-and-stars.webp';
+import aloneDuragNightBlack from '@/assets/avatar/shop-worn/alone-durag-night-black.webp';
+import aloneDuragRoyalBlue from '@/assets/avatar/shop-worn/alone-durag-royal-blue.webp';
+import aloneDuragRubyRed from '@/assets/avatar/shop-worn/alone-durag-ruby-red.webp';
 import aloneLassoRainbow from '@/assets/avatar/shop-worn/alone-lasso-rainbow.webp';
 import aloneLassoRodeoRed from '@/assets/avatar/shop-worn/alone-lasso-rodeo-red.webp';
 import aloneLassoRosePink from '@/assets/avatar/shop-worn/alone-lasso-rose-pink.webp';
@@ -104,6 +114,21 @@ import boyDiamondscarfGreen from '@/assets/avatar/shop-worn/boy-diamondscarf-gre
 import boyDiamondscarfPink from '@/assets/avatar/shop-worn/boy-diamondscarf-pink.webp';
 import boyDiamondscarfPurple from '@/assets/avatar/shop-worn/boy-diamondscarf-purple.webp';
 import boyDiamondscarfRed from '@/assets/avatar/shop-worn/boy-diamondscarf-red.webp';
+import boyDragonflyAmethystPurple from '@/assets/avatar/shop-worn/boy-dragonfly-amethyst-purple.webp';
+import boyDragonflyEmeraldGreen from '@/assets/avatar/shop-worn/boy-dragonfly-emerald-green.webp';
+import boyDragonflyRosePink from '@/assets/avatar/shop-worn/boy-dragonfly-rose-pink.webp';
+import boyDragonflySapphireBlue from '@/assets/avatar/shop-worn/boy-dragonfly-sapphire-blue.webp';
+import boyDragonflySunsetAmber from '@/assets/avatar/shop-worn/boy-dragonfly-sunset-amber.webp';
+import boyDuragEmeraldGreen from '@/assets/avatar/shop-worn/boy-durag-emerald-green.webp';
+import boyDuragMoonAndStars from '@/assets/avatar/shop-worn/boy-durag-moon-and-stars.webp';
+import boyDuragNightBlack from '@/assets/avatar/shop-worn/boy-durag-night-black.webp';
+import boyDuragRoyalBlue from '@/assets/avatar/shop-worn/boy-durag-royal-blue.webp';
+import boyDuragRubyRed from '@/assets/avatar/shop-worn/boy-durag-ruby-red.webp';
+import boyDuragbehindEmeraldGreen from '@/assets/avatar/shop-worn/boy-duragbehind-emerald-green.webp';
+import boyDuragbehindMoonAndStars from '@/assets/avatar/shop-worn/boy-duragbehind-moon-and-stars.webp';
+import boyDuragbehindNightBlack from '@/assets/avatar/shop-worn/boy-duragbehind-night-black.webp';
+import boyDuragbehindRoyalBlue from '@/assets/avatar/shop-worn/boy-duragbehind-royal-blue.webp';
+import boyDuragbehindRubyRed from '@/assets/avatar/shop-worn/boy-duragbehind-ruby-red.webp';
 import boyGemBlue from '@/assets/avatar/shop-worn/boy-gem-blue.webp';
 import boyGemGreen from '@/assets/avatar/shop-worn/boy-gem-green.webp';
 import boyGemPink from '@/assets/avatar/shop-worn/boy-gem-pink.webp';
@@ -139,6 +164,10 @@ import boySodacanOceanTeal from '@/assets/avatar/shop-worn/boy-sodacan-ocean-tea
 import boySodacanOrange from '@/assets/avatar/shop-worn/boy-sodacan-orange.webp';
 import boySodacanSilver from '@/assets/avatar/shop-worn/boy-sodacan-silver.webp';
 import boySodacanTieDye from '@/assets/avatar/shop-worn/boy-sodacan-tie-dye.webp';
+import boySwagBlueIce from '@/assets/avatar/shop-worn/boy-swag-blue-ice.webp';
+import boySwagGold from '@/assets/avatar/shop-worn/boy-swag-gold.webp';
+import boySwagPinkIce from '@/assets/avatar/shop-worn/boy-swag-pink-ice.webp';
+import boySwagSilverIce from '@/assets/avatar/shop-worn/boy-swag-silver-ice.webp';
 import boyUmbrellaCottonCandyPink from '@/assets/avatar/shop-worn/boy-umbrella-cotton-candy-pink.webp';
 import boyUmbrellaLavender from '@/assets/avatar/shop-worn/boy-umbrella-lavender.webp';
 import boyUmbrellaMintGreen from '@/assets/avatar/shop-worn/boy-umbrella-mint-green.webp';
@@ -174,6 +203,16 @@ import girlBoaPink from '@/assets/avatar/shop-worn/girl-boa-pink.webp';
 import girlBoaPurple from '@/assets/avatar/shop-worn/girl-boa-purple.webp';
 import girlBoaWhite from '@/assets/avatar/shop-worn/girl-boa-white.webp';
 import girlBoaYellow from '@/assets/avatar/shop-worn/girl-boa-yellow.webp';
+import girlBonnetEmeraldGreen from '@/assets/avatar/shop-worn/girl-bonnet-emerald-green.webp';
+import girlBonnetMoonAndStars from '@/assets/avatar/shop-worn/girl-bonnet-moon-and-stars.webp';
+import girlBonnetRosePink from '@/assets/avatar/shop-worn/girl-bonnet-rose-pink.webp';
+import girlBonnetRoyalPurple from '@/assets/avatar/shop-worn/girl-bonnet-royal-purple.webp';
+import girlBonnetRubyRed from '@/assets/avatar/shop-worn/girl-bonnet-ruby-red.webp';
+import girlBonnetbehindEmeraldGreen from '@/assets/avatar/shop-worn/girl-bonnetbehind-emerald-green.webp';
+import girlBonnetbehindMoonAndStars from '@/assets/avatar/shop-worn/girl-bonnetbehind-moon-and-stars.webp';
+import girlBonnetbehindRosePink from '@/assets/avatar/shop-worn/girl-bonnetbehind-rose-pink.webp';
+import girlBonnetbehindRoyalPurple from '@/assets/avatar/shop-worn/girl-bonnetbehind-royal-purple.webp';
+import girlBonnetbehindRubyRed from '@/assets/avatar/shop-worn/girl-bonnetbehind-ruby-red.webp';
 import girlCapeBubblegumPink from '@/assets/avatar/shop-worn/girl-cape-bubblegum-pink.webp';
 import girlCapeEmeraldGreen from '@/assets/avatar/shop-worn/girl-cape-emerald-green.webp';
 import girlCapeOceanBlue from '@/assets/avatar/shop-worn/girl-cape-ocean-blue.webp';
@@ -199,6 +238,11 @@ import girlDiamondscarfGreen from '@/assets/avatar/shop-worn/girl-diamondscarf-g
 import girlDiamondscarfPink from '@/assets/avatar/shop-worn/girl-diamondscarf-pink.webp';
 import girlDiamondscarfPurple from '@/assets/avatar/shop-worn/girl-diamondscarf-purple.webp';
 import girlDiamondscarfRed from '@/assets/avatar/shop-worn/girl-diamondscarf-red.webp';
+import girlDragonflyAmethystPurple from '@/assets/avatar/shop-worn/girl-dragonfly-amethyst-purple.webp';
+import girlDragonflyEmeraldGreen from '@/assets/avatar/shop-worn/girl-dragonfly-emerald-green.webp';
+import girlDragonflyRosePink from '@/assets/avatar/shop-worn/girl-dragonfly-rose-pink.webp';
+import girlDragonflySapphireBlue from '@/assets/avatar/shop-worn/girl-dragonfly-sapphire-blue.webp';
+import girlDragonflySunsetAmber from '@/assets/avatar/shop-worn/girl-dragonfly-sunset-amber.webp';
 import girlGemBlue from '@/assets/avatar/shop-worn/girl-gem-blue.webp';
 import girlGemGreen from '@/assets/avatar/shop-worn/girl-gem-green.webp';
 import girlGemPink from '@/assets/avatar/shop-worn/girl-gem-pink.webp';
@@ -239,6 +283,10 @@ import girlSodacanOceanTeal from '@/assets/avatar/shop-worn/girl-sodacan-ocean-t
 import girlSodacanOrange from '@/assets/avatar/shop-worn/girl-sodacan-orange.webp';
 import girlSodacanSilver from '@/assets/avatar/shop-worn/girl-sodacan-silver.webp';
 import girlSodacanTieDye from '@/assets/avatar/shop-worn/girl-sodacan-tie-dye.webp';
+import girlSwagBlueIce from '@/assets/avatar/shop-worn/girl-swag-blue-ice.webp';
+import girlSwagGold from '@/assets/avatar/shop-worn/girl-swag-gold.webp';
+import girlSwagPinkIce from '@/assets/avatar/shop-worn/girl-swag-pink-ice.webp';
+import girlSwagSilverIce from '@/assets/avatar/shop-worn/girl-swag-silver-ice.webp';
 import girlUmbrellaCottonCandyPink from '@/assets/avatar/shop-worn/girl-umbrella-cotton-candy-pink.webp';
 import girlUmbrellaLavender from '@/assets/avatar/shop-worn/girl-umbrella-lavender.webp';
 import girlUmbrellaMintGreen from '@/assets/avatar/shop-worn/girl-umbrella-mint-green.webp';
@@ -390,6 +438,38 @@ export const shopWorn: Readonly<Record<string, Readonly<Partial<Record<Kid, numb
   'controller:Clear purple': { girl: girlControllerClearPurple, boy: boyControllerClearPurple },
   'controller:Clear orange': { girl: girlControllerClearOrange, boy: boyControllerClearOrange },
   'controller:Clear blue': { girl: girlControllerClearBlue, boy: boyControllerClearBlue },
+  'swag:Silver ice': { girl: girlSwagSilverIce, boy: boySwagSilverIce },
+  'swag:Gold': { girl: girlSwagGold, boy: boySwagGold },
+  'swag:Pink ice': { girl: girlSwagPinkIce, boy: boySwagPinkIce },
+  'swag:Blue ice': { girl: girlSwagBlueIce, boy: boySwagBlueIce },
+  'dragonfly:Sapphire blue': { girl: girlDragonflySapphireBlue, boy: boyDragonflySapphireBlue },
+  'dragonfly:Rose pink': { girl: girlDragonflyRosePink, boy: boyDragonflyRosePink },
+  'dragonfly:Emerald green': { girl: girlDragonflyEmeraldGreen, boy: boyDragonflyEmeraldGreen },
+  'dragonfly:Amethyst purple': {
+    girl: girlDragonflyAmethystPurple,
+    boy: boyDragonflyAmethystPurple,
+  },
+  'dragonfly:Sunset amber': { girl: girlDragonflySunsetAmber, boy: boyDragonflySunsetAmber },
+  'bonnet:Royal purple': { girl: girlBonnetRoyalPurple },
+  'bonnet:Rose pink': { girl: girlBonnetRosePink },
+  'bonnet:Emerald green': { girl: girlBonnetEmeraldGreen },
+  'bonnet:Ruby red': { girl: girlBonnetRubyRed },
+  'bonnet:Moon and stars': { girl: girlBonnetMoonAndStars },
+  'bonnetBehind:Royal purple': { girl: girlBonnetbehindRoyalPurple },
+  'bonnetBehind:Rose pink': { girl: girlBonnetbehindRosePink },
+  'bonnetBehind:Emerald green': { girl: girlBonnetbehindEmeraldGreen },
+  'bonnetBehind:Ruby red': { girl: girlBonnetbehindRubyRed },
+  'bonnetBehind:Moon and stars': { girl: girlBonnetbehindMoonAndStars },
+  'durag:Royal blue': { boy: boyDuragRoyalBlue },
+  'durag:Night black': { boy: boyDuragNightBlack },
+  'durag:Emerald green': { boy: boyDuragEmeraldGreen },
+  'durag:Ruby red': { boy: boyDuragRubyRed },
+  'durag:Moon and stars': { boy: boyDuragMoonAndStars },
+  'duragBehind:Royal blue': { boy: boyDuragbehindRoyalBlue },
+  'duragBehind:Night black': { boy: boyDuragbehindNightBlack },
+  'duragBehind:Emerald green': { boy: boyDuragbehindEmeraldGreen },
+  'duragBehind:Ruby red': { boy: boyDuragbehindRubyRed },
+  'duragBehind:Moon and stars': { boy: boyDuragbehindMoonAndStars },
 };
 
 /** The same by themselves, for those whose picture as worn leaves some out. */
@@ -454,4 +534,14 @@ export const shopWornAlone: Readonly<Record<string, number>> = {
   'controller:Clear purple': aloneControllerClearPurple,
   'controller:Clear orange': aloneControllerClearOrange,
   'controller:Clear blue': aloneControllerClearBlue,
+  'bonnet:Royal purple': aloneBonnetRoyalPurple,
+  'bonnet:Rose pink': aloneBonnetRosePink,
+  'bonnet:Emerald green': aloneBonnetEmeraldGreen,
+  'bonnet:Ruby red': aloneBonnetRubyRed,
+  'bonnet:Moon and stars': aloneBonnetMoonAndStars,
+  'durag:Royal blue': aloneDuragRoyalBlue,
+  'durag:Night black': aloneDuragNightBlack,
+  'durag:Emerald green': aloneDuragEmeraldGreen,
+  'durag:Ruby red': aloneDuragRubyRed,
+  'durag:Moon and stars': aloneDuragMoonAndStars,
 };

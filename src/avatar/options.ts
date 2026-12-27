@@ -166,9 +166,10 @@ const sidesUnderHat: Readonly<Partial<Record<Kid, Readonly<Record<string, string
   },
 };
 
-/** The hairstyle to draw for one tucked under a hat. */
-export function styleUnderHat(kid: Kid, hairStyle: number): number {
+/** The hairstyle to draw for one tucked under a hat, or under a wrap with all the hair inside. */
+export function styleUnderHat(kid: Kid, hairStyle: number, allHair = false): number {
   const { hair } = kidLayers[kid];
+  if (allHair) return hair.indexOf('Bald');
   const other = sidesUnderHat[kid]?.[hair[hairStyle]!];
   return other === undefined ? hairStyle : hair.indexOf(other);
 }
@@ -469,6 +470,8 @@ export interface Accessory {
   readonly clip?: true;
   /** Whether hair tucks under it. */
   readonly hat?: true;
+  /** Whether it is wrapped so close that all the hair is inside. */
+  readonly allHair?: true;
   /** Whether it stands so high that the stage needs room above it. */
   readonly tall?: true;
   /** A prize or something from the shop: the free accessory it is another colour of. The builder shows it once it is the child's. */
@@ -709,7 +712,7 @@ export const accessories: readonly Accessory[] = [
       design: name,
       sheet: held ? 'hand' : 'piece',
       frame: `${frame}:${color}`,
-      ...(design.place === 'head' || (held && back) ? { tall: true } : {}),
+      ...((design.place === 'head' && !design.allHair) || (held && back) ? { tall: true } : {}),
       ...(design.hat || back ? { back: `${frame}Behind:${color}` } : {}),
       ...(overHair ? { over: `${frame}Over:${color}` } : {}),
       ...(parts.length ? { parts: parts.map((part) => `${part}:${color}`) } : {}),

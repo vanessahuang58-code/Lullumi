@@ -197,7 +197,8 @@ export function Hero({
   const earring = worn.find((a) => a.place === 'ears' && a.sheet === 'worn');
   const magic = parts === 'all' ? hairMagic(look.accessories) : undefined;
   const hat = worn.some((a) => a.hat);
-  const headLook = hat ? { ...look, hairStyle: styleUnderHat(kid, look.hairStyle) } : look;
+  const allHair = worn.some((a) => a.allHair);
+  const headLook = hat ? { ...look, hairStyle: styleUnderHat(kid, look.hairStyle, allHair) } : look;
   const head = parts !== 'clothes';
   const clothes = parts !== 'head';
   const face = faces[kid][look.faceShape]!;
@@ -259,7 +260,7 @@ export function Hero({
           {head ? (
             <Head look={headLook} hat={hat} magic={magic} still={still} earring={earring} />
           ) : null}
-          {onBack?.over && !hairInFront.has(kidLayers[kid].hair[look.hairStyle]!) ? (
+          {onBack?.over && !hairInFront.has(kidLayers[kid].hair[headLook.hairStyle]!) ? (
             <PieceOn look={look} name={onBack.over} />
           ) : null}
           {/* Over the hair and under a hat, whose flaps may cover the ears. */}

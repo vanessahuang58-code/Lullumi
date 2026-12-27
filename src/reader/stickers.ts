@@ -91,6 +91,16 @@ import wornTopHat from '@/assets/starring/stickers/worn-top-hat.webp';
 import wornUnicorn from '@/assets/starring/stickers/worn-unicorn.webp';
 import wornVelvet from '@/assets/starring/stickers/worn-velvet.webp';
 import wornWreath from '@/assets/starring/stickers/worn-wreath.webp';
+import bonnetEmeraldGreen from '@/assets/starring/shop-worn/bonnet-emerald-green.webp';
+import bonnetMoonAndStars from '@/assets/starring/shop-worn/bonnet-moon-and-stars.webp';
+import bonnetRosePink from '@/assets/starring/shop-worn/bonnet-rose-pink.webp';
+import bonnetRoyalPurple from '@/assets/starring/shop-worn/bonnet-royal-purple.webp';
+import bonnetRubyRed from '@/assets/starring/shop-worn/bonnet-ruby-red.webp';
+import duragEmeraldGreen from '@/assets/starring/shop-worn/durag-emerald-green.webp';
+import duragMoonAndStars from '@/assets/starring/shop-worn/durag-moon-and-stars.webp';
+import duragNightBlack from '@/assets/starring/shop-worn/durag-night-black.webp';
+import duragRoyalBlue from '@/assets/starring/shop-worn/durag-royal-blue.webp';
+import duragRubyRed from '@/assets/starring/shop-worn/durag-ruby-red.webp';
 import type { LookValues } from '@/avatar/look';
 import { accessories, kidLayers } from '@/avatar/options';
 
@@ -224,6 +234,16 @@ const worn: Readonly<Record<string, number | undefined>> = {
   'Purple gem earrings': wornGemPurple,
   'Yellow gem earrings': wornGemYellow,
   'Stud earring': wornStud,
+  'Royal purple satin bonnet': bonnetRoyalPurple,
+  'Rose pink satin bonnet': bonnetRosePink,
+  'Emerald green satin bonnet': bonnetEmeraldGreen,
+  'Ruby red satin bonnet': bonnetRubyRed,
+  'Moon and stars satin bonnet': bonnetMoonAndStars,
+  'Royal blue satin durag': duragRoyalBlue,
+  'Night black satin durag': duragNightBlack,
+  'Emerald green satin durag': duragEmeraldGreen,
+  'Ruby red satin durag': duragRubyRed,
+  'Moon and stars satin durag': duragMoonAndStars,
 };
 
 /** The saved character's hair and worn things, as sticker drawings. */
@@ -236,7 +256,9 @@ export function stickerParts(look: LookValues) {
       (a.place === 'ears') === ears ? (shopStickers[a.frame] ?? worn[a.of ?? a.name] ?? []) : [],
     );
   return {
-    hair: (hat ? underHat[style] : undefined) ?? hair[style] ?? null,
+    hair: on.some((a) => a.allHair)
+      ? null
+      : ((hat ? underHat[style] : undefined) ?? hair[style] ?? null),
     /** Under the hair at the sides of the face. */
     ears: drawn(true),
     /** Over the hair. */
