@@ -17,7 +17,7 @@ const skies = { bedtime: night, daytime: day } as const;
 /** Lullumi's world by night and by day, each with a few books ready to open. */
 export function World() {
   return (
-    <InfoPage title="Step into our world">
+    <InfoPage title="Step into our world" wide>
       <Text role="body">{world.intro}</Text>
       {moodList.map((mood) => (
         <Stack key={mood} gap="3">

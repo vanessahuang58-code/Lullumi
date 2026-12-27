@@ -1,5 +1,6 @@
 import { describe, expect, it } from '@jest/globals';
 
+import { heldThing, strapOver, topHolding } from './holding';
 import { kidSheets } from './kid-sheets';
 import {
   AvatarLook,
@@ -11,21 +12,24 @@ import {
   switchCompanion,
   toggleAccessory,
   wearOnePerPlace,
+  wearOutfit,
+  type LookValues,
 } from './look';
 import { fitted } from './art';
 import {
   type Accessory,
   accessories,
   accessoriesFor,
+  bottomWith,
   clothPatterns,
   companions,
   kidLayers,
   kids,
   markingsFor,
-  shoesFor,
+  styleUnderHat,
   thingsFor,
 } from './options';
-import { pieces } from './pieces';
+import { bags, pieceFor } from './pieces';
 
 const named = (name: string) => accessories.findIndex((a) => a.name === name);
 const outfitOf = (kid: 'girl' | 'boy', name: string) =>
@@ -116,8 +120,51 @@ describe('kid layers', () => {
     for (const kid of kids) {
       expect(kidSheets[kid].hair).toHaveLength(kidLayers[kid].hair.length);
       expect(kidSheets[kid].hairUnderHat).toHaveLength(kidLayers[kid].hair.length);
-      expect(kidSheets[kid].outfits).toHaveLength(kidLayers[kid].outfits.length);
+      expect(kidSheets[kid].tops).toHaveLength(kidLayers[kid].outfits.length);
+      expect(kidSheets[kid].bottoms).toHaveLength(kidLayers[kid].bottoms.length);
     }
+  });
+});
+
+describe('hair under a hat', () => {
+  it('shows sides from another style where a style has none', () => {
+    const { hair } = kidLayers.boy;
+    expect(hair[styleUnderHat('boy', hair.indexOf('Afro'))]).toBe('Curly top');
+    expect(hair[styleUnderHat('boy', hair.indexOf('Messy'))]).toBe('Messy');
+    for (const kid of kids)
+      for (const style of kidLayers[kid].hair.keys())
+        expect(kidLayers[kid].hair[styleUnderHat(kid, style)]).toBeDefined();
+  });
+});
+
+describe('accessories saved under an old name', () => {
+  it('come back as what they are now', () => {
+    const { accessories: worn } = lookFromSaved({
+      kid: 'girl',
+      outfit: kidLayers.girl.outfits[0]!.name,
+      accessories: ['Pink flowers'],
+    });
+    expect(worn).toEqual([named('Hibiscus')]);
+  });
+});
+
+describe('outfits', () => {
+  it('bring a matching bottom, unless the child picked their own', () => {
+    const wear = (look: LookValues, name: string) => wearOutfit(look, outfitOf('girl', name));
+    const bottom = (look: LookValues) => kidLayers.girl.bottoms[look.pants]!.name;
+    const knit = wear(startingLook('girl'), 'Cable knit sweater');
+    expect(knit.pants).toBe(bottomWith('girl', knit.outfit));
+    const shorts = kidLayers.girl.bottoms.findIndex((b) => b.name === 'Shorts');
+    expect(bottom(wear({ ...knit, pants: shorts }, 'Moon hoodie'))).toBe('Shorts');
+  });
+
+  it('come from the closest one when saved before tops and bottoms came apart', () => {
+    const outfit = (kid: 'girl' | 'boy', name: string) =>
+      kidLayers[kid].outfits[lookFromSaved({ kid, outfit: name }).outfit!]!.name;
+    for (const name of ['Cozy knit and jeans', 'Jacket and cargo pants', 'Yoga set'])
+      expect(outfit('girl', name)).toBeDefined();
+    expect(outfit('girl', 'Moon hoodie and jeans')).toBe('Moon hoodie');
+    expect(outfit('boy', 'Plaid suit')).toBe('Suit jacket');
   });
 });
 
@@ -153,9 +200,9 @@ describe('saved looks', () => {
       ...startingLook('boy', 7),
       skin: 3,
       hairStyle: kidLayers.boy.hair.indexOf('Buzz cut'),
-      outfit: outfitOf('boy', 'Pocket hoodie'),
+      outfit: outfitOf('boy', 'Star jacket'),
       topColor: 5,
-      shoeStyle: 3,
+      shoeStyle: 0,
       shoes: 2,
       smile: 2,
       height: 0,
@@ -165,7 +212,7 @@ describe('saved looks', () => {
     expect(saved).toMatchObject({
       kid: 'boy',
       hairStyle: 'Buzz cut',
-      outfit: 'Pocket hoodie',
+      outfit: 'Star jacket',
       accessories: ['Princess crown', 'Hoop earrings'],
     });
     expect(lookFromSaved(saved)).toEqual(look);
@@ -183,7 +230,7 @@ describe('saved looks', () => {
       kid: 'boy',
       skin: 5,
       hairStyle: kidLayers.boy.hair.indexOf('Fluffy curtains'),
-      outfit: kidLayers.boy.outfits.findIndex((o) => o.name === 'Patch jacket'),
+      outfit: kidLayers.boy.outfits.findIndex((o) => o.name === 'Varsity jacket'),
       accessories: [named('Star cap')],
     });
   });
@@ -251,7 +298,26 @@ describe('saved looks', () => {
   });
 });
 
-describe('accessories made for one kid', () => {
+describe('a closed hand', () => {
+  it('has every top to go with it', () => {
+    for (const kid of kids)
+      for (const outfit of kidLayers[kid].outfits.keys())
+        expect(topHolding(kid, outfit)).toMatchObject({
+          sheet: expect.anything(),
+          pattern: expect.anything(),
+          box: expect.any(Array),
+        });
+  });
+
+  it('holds one thing at a time', () => {
+    const accessories = [named('Little purse'), named('Ice cream')];
+    expect(AvatarLook.process({ kid: 'girl', accessories }).accessories).toEqual([
+      named('Ice cream'),
+    ]);
+  });
+});
+
+describe('painted accessories', () => {
   it('stay off the other, and keep their place free', () => {
     const purse = named('Little purse');
     const worn = (kid: 'girl' | 'boy') =>
@@ -264,34 +330,53 @@ describe('accessories made for one kid', () => {
     for (const kid of kids)
       for (const a of accessoriesFor(kid)) {
         const { sheet, frame, back }: Accessory = accessories[a]!;
+        if (sheet === 'held') expect(bags[frame]).toBeDefined();
+        if (sheet === 'hand') expect(heldThing(kid, frame)).toBeDefined();
+        if (sheet === 'strap') {
+          expect(pieceFor(frame, kid)).toBeDefined();
+          for (const outfit of kidLayers[kid].outfits.keys()) {
+            const { source, box } = strapOver(kid, outfit);
+            expect(source).toBeDefined();
+            expect(box).toHaveLength(4);
+          }
+        }
         if (sheet !== 'piece') continue;
         for (const name of back ? [frame, back] : [frame])
-          expect(pieces[String(name)]?.[kid]).toBeDefined();
+          expect(pieceFor(name, kid)).toBeDefined();
       }
   });
 
-  it('name real outfits as going over them', () => {
-    for (const piece of Object.values(pieces))
-      for (const kid of kids)
-        for (const name of piece[kid]?.under ?? [])
-          expect(outfitOf(kid, name)).toBeGreaterThanOrEqual(0);
+  it('name real outfits and hairstyles they are worn another way with, and real hairstyles as lifting them', () => {
+    const worn = kids.flatMap((k) => [
+      ...kidLayers[k].outfits.map((o) => o.name),
+      ...kidLayers[k].hair,
+    ]);
+    for (const { frame } of accessories)
+      for (const kid of kids) {
+        const { under = [], lift = {} } = pieceFor(frame, kid) ?? {};
+        // Both kids' sheets have the same frames, so a name may be the other kid's.
+        for (const name of under) expect(worn).toContain(name);
+        for (const name of Object.keys(lift)) expect(kidLayers[kid].hair).toContain(name);
+      }
+  });
+
+  it('put a clip on a soft band when there is no hair to hold it', () => {
+    for (const kid of kids) {
+      expect(pieceFor('slim', kid)).toBeDefined();
+      expect(kidLayers[kid].hair).toContain('Bald');
+    }
   });
 });
 
 describe('shoes', () => {
-  it("offer the boy's first pair only with the trousers it was painted under", () => {
-    expect(shoesFor('boy', outfitOf('boy', 'Zip hoodie'))).toContain(0);
-    expect(shoesFor('boy', outfitOf('boy', 'Gym set'))).not.toContain(0);
-  });
-
   it('come with each outfit, and stay when another pair was picked', () => {
     const { shoeStyles } = kidLayers.girl;
     const own = (outfit: string) =>
       shoeStyles[AvatarLook.process(lookFromSaved({ kid: 'girl', outfit })).shoeStyle!]!.name;
-    expect(own('Yoga set')).toBe('Trainers');
-    expect(own('Overalls')).toBe('Classic');
-    const saved = { kid: 'girl', outfit: 'Yoga set', shoeStyle: 'Rain boots' };
-    expect(shoeStyles[lookFromSaved(saved).shoeStyle!]!.name).toBe('Rain boots');
+    expect(own('Star blouse')).toBe('Star sneakers');
+    expect(own('Pirate outfit')).toBe('Lace-up boots');
+    const saved = { kid: 'girl', outfit: 'Star blouse', shoeStyle: 'Lace-up boots' };
+    expect(shoeStyles[lookFromSaved(saved).shoeStyle!]!.name).toBe('Lace-up boots');
   });
 
   it('have a sheet for each style, and every outfit names one of them', () => {

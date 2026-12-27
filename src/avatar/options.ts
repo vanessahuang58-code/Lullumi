@@ -7,29 +7,46 @@ export type Kid = 'girl' | 'boy';
 export const kids: readonly Kid[] = ['girl', 'boy'];
 export const kidNames: Readonly<Record<Kid, string>> = { girl: 'Girl', boy: 'Boy' };
 
-type Box = readonly [x: number, y: number, w: number, h: number];
+export type Box = readonly [x: number, y: number, w: number, h: number];
 
-/** An outfit: the colours it was painted in, and where its sheets sit. */
+/** A top, or a whole outfit set that can't be taken apart: its colour and where its sheet sits. */
 export interface Outfit {
   readonly name: string;
-  readonly top: string;
-  readonly bottom: string;
+  readonly color: string;
   readonly box: Box;
-  /** The shoes it was painted with. Only outfits that bring their own bare legs name them. */
-  readonly shoes?: string;
-  /** Whether its trousers fall over the shoes. */
-  readonly over?: boolean;
-  /** Whether it leaves the legs bare; else only the ankles show under it. */
+  /** The bottom it goes with: a set's own, or the match a top is put on with. A dress has none. */
+  readonly bottom: string | null;
+  /** The colour its bottom has with it, when that differs from the bottom's own. */
+  readonly bottomColor?: string;
+  /** The shoes it is put on with. */
+  readonly shoes: string;
+  /** A set: it is worn whole. */
+  readonly set?: boolean;
+  /** A set that always keeps its own colours, like a costume. */
+  readonly own?: boolean;
+  /** A dress that leaves the legs bare. */
   readonly bare?: boolean;
-  readonly hands: Box;
-  /** Where its hand holds a bag. */
-  readonly grip: readonly [number, number];
+  /** Whether its hands rest in the pockets. */
+  readonly pocket?: boolean;
+}
+
+/** Trousers, shorts or a skirt. */
+export interface Bottom {
+  readonly name: string;
+  readonly color: string;
+  readonly box: Box;
+  /** Part of a set, so it is never offered alone. */
+  readonly set?: boolean;
+  /** Whether it leaves the legs bare. */
+  readonly bare?: boolean;
+  /** Whether it is so slim that tall boots go over it. */
+  readonly slim?: boolean;
 }
 
 /**
- * Each kid's painted layers: every hairstyle and outfit is cut to fit the same
- * body, so any of them can be swapped in. Boxes say where a sheet's frames sit
- * on the kid; the sheets themselves are in kid-sheets.ts.
+ * Each kid's painted layers: every hairstyle, top, bottom and pair of shoes is
+ * cut to fit the same body, so any of them can be swapped in. Boxes say where a
+ * sheet's frames sit on the kid; the sheets themselves are in kid-sheets.ts.
  */
 export interface KidLayers {
   readonly hair: readonly string[];
@@ -39,22 +56,45 @@ export interface KidLayers {
   readonly fire: readonly Box[];
   readonly electric: readonly Box[];
   readonly outfits: readonly Outfit[];
+  readonly bottoms: readonly Bottom[];
   readonly face: Box;
-  readonly body: Box;
-  /** Bare legs, for the outfits that come without the painted body. */
+  /** Bare legs, for skirts and shorts; the shoes bring the ankle. */
   readonly legs: Box;
   /** The shoes this kid can wear with any outfit, and the colour each was painted in. */
   readonly shoeStyles: readonly {
     readonly name: string;
     readonly color: string;
     readonly box: Box;
-    /** Whether narrow trousers tuck into them. */
+    /** Whether they are so tall that trousers fall over them, or slim ones tuck in. */
     readonly boots?: boolean;
   }[];
-  /** Half the width of the fist that holds a bag. */
+  /** Where a bag hangs, and half the width of the fist that holds it. */
+  readonly grip: readonly [number, number];
+  /** The same with that hand in a pocket: the bag hangs from the wrist. */
+  readonly gripPocket?: readonly [number, number];
   readonly gripSize: number;
 }
 export const kidLayers = kidLayersJson as unknown as Readonly<Record<Kid, KidLayers>>;
+
+/**
+ * Hairstyles whose sides are shaved or all on top: under a hat the kid would look
+ * bald, so the hair of the closest style with sides shows instead.
+ */
+const sidesUnderHat: Readonly<Partial<Record<Kid, Readonly<Record<string, string>>>>> = {
+  boy: {
+    'Side part': 'Slick back',
+    'Spiky top': 'Slick back',
+    'Short coils': 'Curly top',
+    Afro: 'Curly top',
+  },
+};
+
+/** The hairstyle to draw for one tucked under a hat. */
+export function styleUnderHat(kid: Kid, hairStyle: number): number {
+  const { hair } = kidLayers[kid];
+  const other = sidesUnderHat[kid]?.[hair[hairStyle]!];
+  return other === undefined ? hairStyle : hair.indexOf(other);
+}
 
 export type Garment = 'top' | 'bottom' | 'shoes';
 
@@ -96,23 +136,38 @@ export const hairColors: readonly Named[] = [
   ['Lavender', '#A88FD6'],
   ['Pink', '#E39AB8'],
   ['Teal', '#4E9A9A'],
+  ['Neon blue', '#222454'],
 ];
+/** The dark hair colour with glowing strands of its own (`neon` in kid-sheets.ts), and how it shows as a swatch. */
+export const neonHair = { name: 'Neon blue', swatch: '#2F6BFF' } as const;
 export const eyeColors: readonly Named[] = [
   ['Dark brown', '#3E2418'],
   ['Brown', '#5A3426'],
-  ['Hazel', '#8A6A3A'],
-  ['Amber', '#B07A2A'],
-  ['Gold', '#C9962E'],
-  ['Green', '#3F8A6A'],
-  ['Emerald', '#2E7A4E'],
-  ['Teal', '#2F8A8A'],
-  ['Blue', '#4F7FC0'],
-  ['Sky blue', '#6FA8DC'],
+  ['Hazel', '#8F6B33'],
+  ['Amber', '#C9781E'],
+  ['Honey', '#D9A766'],
+  ['Gold', '#F2C531'],
+  ['Dark green', '#1F5A3A'],
+  ['Green', '#4E9A5A'],
+  ['Lime', '#A6DB3C'],
+  ['Mint', '#B5EBCB'],
+  ['Teal', '#1F8F8F'],
+  ['Aqua', '#7FE0DC'],
   ['Navy', '#2E3F7A'],
-  ['Grey', '#7A7F88'],
-  ['Violet', '#8A5AA8'],
-  ['Lilac', '#A98ACB'],
-  ['Rose', '#B5677F'],
+  ['Blue', '#3F78D0'],
+  ['Sky blue', '#9CD3F7'],
+  ['Ice blue', '#D8F0FC'],
+  ['Silver', '#DFE3EA'],
+  ['Grey', '#A3A9B4'],
+  ['Violet', '#7A45B0'],
+  ['Lilac', '#BFA0E6'],
+  ['Lavender', '#E6DAFA'],
+  ['Rose', '#C85A7C'],
+  ['Pink', '#F59DBB'],
+  ['Blush', '#FBD9E2'],
+  ['Peach', '#FBC59A'],
+  ['Copper', '#A8482A'],
+  ['Midnight', '#1B1722'],
 ];
 
 /** Smiles, in the order of their frames in the smile sheet. */
@@ -219,36 +274,52 @@ function isDark(hex: string): boolean {
   return r * 0.3 + g * 0.59 + b * 0.11 < 150;
 }
 
-/** A garment's colour: the picked one, or the colour the worn outfit or shoes were painted in. */
-export function garmentColor(
-  look: { readonly kid: Kid; readonly outfit: number; readonly shoeStyle: number },
-  garment: Garment,
-  color: number,
-): string {
-  const picked = clothColors[color]?.[1];
+/** What a look wears: enough of it to know the clothes. */
+interface Clothed {
+  readonly kid: Kid;
+  readonly outfit: number;
+  readonly pants: number;
+  readonly shoeStyle: number;
+}
+
+/** The bottom a top is put on with, or a set's own, as an index into `bottoms`; -1 for a dress. */
+export function bottomWith(kid: Kid, outfit: number): number {
+  const { outfits, bottoms } = kidLayers[kid];
+  const own = outfits[outfit]?.bottom;
+  return own ? bottoms.findIndex((b) => b.name === own) : -1;
+}
+
+/** The bottom worn: a set's own, or the picked one. None under a dress. */
+export function bottomOf(look: Clothed): number {
+  return kidLayers[look.kid].outfits[look.outfit]?.set
+    ? bottomWith(look.kid, look.outfit)
+    : look.pants;
+}
+
+/** The bottoms that can go with any top, as indexes into `bottoms`. */
+export function looseBottoms(kid: Kid): number[] {
+  return kidLayers[kid].bottoms.flatMap((b, i) => (b.set ? [] : [i]));
+}
+
+/** A garment's colour: the picked one, or the one the worn clothes were painted in. */
+export function garmentColor(look: Clothed, garment: Garment, color: number): string {
+  const { outfits, bottoms, shoeStyles } = kidLayers[look.kid];
+  const outfit = outfits[look.outfit] ?? outfits[0]!;
+  const picked = garment !== 'shoes' && outfit.own ? undefined : clothColors[color]?.[1];
   if (picked) return picked;
-  const { outfits, shoeStyles } = kidLayers[look.kid];
-  return garment === 'shoes'
-    ? (shoeStyles[look.shoeStyle] ?? shoeStyles[0]!).color
-    : (outfits[look.outfit] ?? outfits[0]!)[garment];
+  if (garment === 'shoes') return (shoeStyles[look.shoeStyle] ?? shoeStyles[0]!).color;
+  if (garment === 'top') return outfit.color;
+  const bottom = bottoms[bottomOf(look)];
+  return (bottom?.name === outfit.bottom && outfit.bottomColor) || bottom?.color || outfit.color;
 }
 
-/**
- * The shoes that go with an outfit, as indexes into `shoeStyles`. The boy's
- * classic pair was painted under wide trouser hems, so it needs them over it.
- */
-export function shoesFor(kid: Kid, outfit: number): number[] {
-  const { outfits, shoeStyles } = kidLayers[kid];
-  const worn = outfits[outfit];
-  const all = shoeStyles.map((_, i) => i);
-  return kid === 'boy' && worn?.shoes && !worn.over ? all.slice(1) : all;
-}
-
-/** The shoes an outfit is put on with: its own, or the classic pair, first in the list. */
+/** The shoes an outfit is put on with, as an index into `shoeStyles`. */
 export function shoesWith(kid: Kid, outfit: number): number {
   const { outfits, shoeStyles } = kidLayers[kid];
-  const own = outfits[outfit]?.shoes;
-  return own ? shoeStyles.findIndex((s) => s.name === own) : 0;
+  return Math.max(
+    0,
+    shoeStyles.findIndex((s) => s.name === outfits[outfit]?.shoes),
+  );
 }
 
 /**
@@ -258,66 +329,120 @@ export function shoesWith(kid: Kid, outfit: number): number {
 export type Place = 'head' | 'face' | 'ears' | 'neck' | 'bag';
 
 /**
- * Accessories. `worn` ones are drawn around the kid's own head, front and
- * sometimes back, and the bag around the hand that holds it; `hair` ones are
- * magic in the hairstyle itself, with their own layers for each; `piece` ones
- * are pictures cut to fit each kid (pieces.ts); `painted` and
- * `drawn` ones are single pictures from the painted and the extras sheet.
+ * Accessories. `worn` ones are drawn around the kid's own head, `held` ones are
+ * painted bags hanging from the hand, `piece` ones are paintings cut to fit each
+ * kid (pieces.ts), `hand` ones are painted in the kid's own closed hand
+ * (holding.ts), `strap` ones hang behind the kid from a strap laid over each top
+ * (holding.ts), and `hair` ones are magic in the hairstyle itself, with their own
+ * layers for each.
  */
 export interface Accessory {
   readonly name: string;
   readonly place: Place;
-  readonly sheet: 'worn' | 'held' | 'hair' | 'piece' | 'painted' | 'drawn';
-  /** The frame's name in a worn sheet, or its number in the others. */
-  readonly frame: string | number;
+  readonly sheet: 'worn' | 'held' | 'hair' | 'piece' | 'hand' | 'strap';
+  /** Its name in the worn sheet, among the pieces, the bags or the things in a hand. */
+  readonly frame: string;
   /** The only kid it is made for. */
   readonly only?: Kid;
-  /** The frame behind the head, or a piece's picture behind the whole kid. */
+  /** The part of it behind the whole kid. */
   readonly back?: string;
+  /** Whether that part stands apart from the front: then only the kid shows it, not its picture in the picker. */
+  readonly apart?: true;
+  /** Whether the part behind drifts outward and fades, like vapor. */
+  readonly vapor?: true;
   /** Whether it goes over the clothes and under the chin. */
   readonly under?: true;
+  /** Whether it holds on to hair, so a kid with none wears it on a soft band. */
+  readonly clip?: true;
   /** Whether hair tucks under it. */
   readonly hat?: true;
   /** Whether it stands so high that the stage needs room above it. */
   readonly tall?: true;
+  /** Whether it hangs so low that the friend moves aside for it. */
+  readonly low?: true;
 }
 export const accessories = [
   { name: 'Fire hair', place: 'head', sheet: 'hair', frame: 'fire' },
   { name: 'Electric hair', place: 'head', sheet: 'hair', frame: 'electric' },
-  { name: 'Star cap', place: 'head', sheet: 'worn', frame: 'cap', hat: true },
-  { name: 'Star beanie', place: 'head', sheet: 'worn', frame: 'beanie', hat: true, tall: true },
-  { name: 'Princess crown', place: 'head', sheet: 'worn', frame: 'crown', tall: true },
-  { name: 'Sparkly tiara', place: 'head', sheet: 'worn', frame: 'tiara' },
-  { name: 'Flower crown', place: 'head', sheet: 'worn', frame: 'wreath' },
-  { name: 'Bunny ears', place: 'head', sheet: 'worn', frame: 'bunny', tall: true },
-  { name: 'Kitty ears', place: 'head', sheet: 'worn', frame: 'kitty' },
+  {
+    name: 'Energy crown',
+    place: 'head',
+    sheet: 'piece',
+    frame: 'energy',
+    back: 'energyBehind',
+    vapor: true,
+    tall: true,
+  },
+  { name: 'Star cap', place: 'head', sheet: 'piece', frame: 'cap', hat: true },
+  { name: 'Star beanie', place: 'head', sheet: 'piece', frame: 'beanie', hat: true, tall: true },
+  {
+    name: 'Head scarf',
+    place: 'head',
+    sheet: 'piece',
+    frame: 'scarf',
+    back: 'scarfBehind',
+    apart: true,
+    hat: true,
+  },
+  { name: 'Princess crown', place: 'head', sheet: 'piece', frame: 'crown', tall: true },
+  { name: 'Royal crown', place: 'head', sheet: 'piece', frame: 'royal', tall: true },
+  { name: 'Sparkly tiara', place: 'head', sheet: 'piece', frame: 'tiara' },
+  { name: 'Flower crown', place: 'head', sheet: 'piece', frame: 'wreath' },
+  { name: 'Rose crown', place: 'head', sheet: 'piece', frame: 'roseCrown' },
+  { name: 'Gold head chain', place: 'head', sheet: 'piece', frame: 'headChain' },
+  { name: 'Bunny ears', place: 'head', sheet: 'piece', frame: 'bunny', tall: true },
+  { name: 'Kitty ears', place: 'head', sheet: 'piece', frame: 'kitty' },
+  { name: 'Bear ears', place: 'head', sheet: 'piece', frame: 'bearEars', tall: true },
+  { name: 'Fox ears', place: 'head', sheet: 'piece', frame: 'foxEars', tall: true },
+  { name: 'Fawn antlers', place: 'head', sheet: 'piece', frame: 'antlers', tall: true },
+  { name: 'Unicorn horn', place: 'head', sheet: 'piece', frame: 'unicorn', tall: true },
   {
     name: 'Headphones',
     place: 'head',
-    sheet: 'worn',
+    sheet: 'piece',
     frame: 'headphones',
-    back: 'headphonesBack',
+    back: 'headphonesBehind',
+    apart: true,
   },
-  { name: 'Straw hat', place: 'head', sheet: 'worn', frame: 'straw', hat: true },
-  { name: 'Sun hat', place: 'head', sheet: 'worn', frame: 'sun', hat: true },
-  { name: 'Midnight hat', place: 'head', sheet: 'worn', frame: 'midnight', hat: true },
-  { name: 'Top hat', place: 'head', sheet: 'worn', frame: 'topHat', hat: true, tall: true },
-  { name: 'Rose headband', place: 'head', sheet: 'worn', frame: 'roseband' },
-  { name: 'Pink flowers', place: 'head', sheet: 'worn', frame: 'blossoms' },
-  { name: 'Star clip', place: 'head', sheet: 'painted', frame: 0 },
-  { name: 'Bow', place: 'head', sheet: 'painted', frame: 1 },
-  { name: 'Heart clip', place: 'head', sheet: 'drawn', frame: 2 },
-  { name: 'Butterfly clip', place: 'head', sheet: 'drawn', frame: 3 },
+  {
+    name: 'Straw hat',
+    place: 'head',
+    sheet: 'piece',
+    frame: 'straw',
+    back: 'strawBehind',
+    hat: true,
+  },
+  { name: 'Sun hat', place: 'head', sheet: 'piece', frame: 'sun', back: 'sunBehind', hat: true },
+  {
+    name: 'Midnight hat',
+    place: 'head',
+    sheet: 'piece',
+    frame: 'midnight',
+    back: 'midnightBehind',
+    hat: true,
+  },
+  { name: 'Top hat', place: 'head', sheet: 'piece', frame: 'topHat', hat: true, tall: true },
+  { name: 'Rose headband', place: 'head', sheet: 'piece', frame: 'roseband' },
+  { name: 'White headband', place: 'head', sheet: 'piece', frame: 'knot' },
+  { name: 'Black velvet bow', place: 'head', sheet: 'piece', frame: 'velvet', tall: true },
+  { name: 'Hibiscus', place: 'head', sheet: 'piece', frame: 'hibiscus', clip: true },
+  { name: 'Star clip', place: 'head', sheet: 'piece', frame: 'star', clip: true },
+  { name: 'Bow', place: 'head', sheet: 'piece', frame: 'bow', clip: true },
+  { name: 'Heart clip', place: 'head', sheet: 'piece', frame: 'heart', clip: true },
+  { name: 'Butterfly clip', place: 'head', sheet: 'piece', frame: 'butterfly', clip: true },
   { name: 'Glasses', place: 'face', sheet: 'worn', frame: 'glasses' },
   { name: 'Heart sunglasses', place: 'face', sheet: 'worn', frame: 'heartShades' },
   { name: 'Round sunglasses', place: 'face', sheet: 'worn', frame: 'shades' },
   { name: 'Star earrings', place: 'ears', sheet: 'worn', frame: 'starEarring' },
   { name: 'Hoop earrings', place: 'ears', sheet: 'worn', frame: 'hoop' },
   { name: 'Diamond chain', place: 'neck', sheet: 'piece', frame: 'chain', only: 'boy' },
-  { name: 'Star necklace', place: 'neck', sheet: 'drawn', frame: 5 },
-  { name: 'Bow tie', place: 'neck', sheet: 'drawn', frame: 6 },
+  { name: 'Gold chain', place: 'neck', sheet: 'piece', frame: 'goldChain' },
+  { name: 'Iced-out chain', place: 'neck', sheet: 'piece', frame: 'iced' },
+  { name: 'Star necklace', place: 'neck', sheet: 'piece', frame: 'starNecklace' },
+  { name: 'Bow tie', place: 'neck', sheet: 'piece', frame: 'bowtie' },
   { name: 'Cozy scarf', place: 'neck', sheet: 'worn', frame: 'scarf', under: true },
-  { name: 'Little purse', place: 'bag', sheet: 'held', frame: 'bag' },
+  { name: 'Black handbag', place: 'bag', sheet: 'held', frame: 'handbag', low: true },
+  { name: 'Little purse', place: 'bag', sheet: 'held', frame: 'purse', low: true },
   {
     name: 'Backpack',
     place: 'bag',
@@ -325,6 +450,19 @@ export const accessories = [
     frame: 'backpack',
     back: 'backpackBehind',
     only: 'boy',
+  },
+  { name: 'Guitar', place: 'bag', sheet: 'strap', frame: 'guitar' },
+  { name: 'Ice cream', place: 'bag', sheet: 'hand', frame: 'cone' },
+  { name: 'Ice pop', place: 'bag', sheet: 'hand', frame: 'pop' },
+  { name: 'Star sword', place: 'bag', sheet: 'hand', frame: 'starSword', only: 'girl' },
+  { name: 'Pirate sword', place: 'bag', sheet: 'hand', frame: 'pirateSword', only: 'boy' },
+  {
+    name: 'Briefcase',
+    place: 'bag',
+    sheet: 'hand',
+    frame: 'briefcase',
+    only: 'boy',
+    low: true,
   },
 ] as const satisfies readonly Accessory[];
 export type AccessoryName = (typeof accessories)[number]['name'];
@@ -547,7 +685,13 @@ const wardrobes: Readonly<Record<PetId, { head: readonly string[]; body: readonl
 export const petOutfits: Readonly<Partial<Record<CutPet, readonly string[]>>> = {
   lumi: ['Cozy beanie', 'Little wizard', 'Flower crown'],
   luna: ['Cozy beanie', 'Moon cape', 'Flower crown'],
-  lulu: ['Cozy beanie', 'Flower crown'],
+  lulu: ['Cozy beanie', 'Flower crown', 'Acorn explorer'],
+  dream: ['Cozy beanie', 'Little princess', 'Flower crown'],
+  nova: ['Cozy beanie', 'Little wizard', 'Flower crown'],
+  barnaby: ['Sleepy nightcap', 'Little king', 'Flower crown'],
+  cheddar: ['Cozy beanie', 'Little king', 'Flower crown'],
+  mochi: ['Cozy beanie', 'Little wizard', 'Flower crown'],
+  bramble: ['Cozy beanie', 'Little crown', 'Flower crown'],
 };
 
 /** The painted friend a companion is, if any. */

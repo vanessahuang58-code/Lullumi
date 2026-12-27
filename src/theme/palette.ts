@@ -41,10 +41,15 @@ export const brand = {
   /** The front page's bands: a veil over the sky, evening violet, paper and morning blue. */
   bandSky: 'rgba(27, 23, 72, 0.72)',
   bandViolet: '#3b2a86',
+  bandVioletGlow: 'linear-gradient(180deg, #2a2070, #3b2a86 40%, #4a3298)',
   bandCream: '#fff4dc',
   bandDay: '#8fc7f7',
+  /** Quiets the sky behind a page with something to read or do. */
+  skyVeil: { light: 'rgba(108, 92, 231, 0.35)', dark: 'rgba(20, 18, 53, 0.55)' },
   /** The wide violet light round titles, buttons and the side menu. */
   violetGlow: 'rgba(108, 92, 231, 0.45)',
+  /** The music button's dark glass. */
+  noteGlass: 'rgba(52, 42, 116, 0.86)',
   /** The shade a glass pane casts on the sky. */
   nightShadow: 'rgba(27, 23, 72, 0.4)',
 } as const;
@@ -81,6 +86,14 @@ export const schemeSurfaces = {
     textSecondary: '#bdb5dc',
     borderSubtle: '#322d68',
   },
+} as const;
+
+/** The story maker's boxes and button by day: the lightest lavender, soft on the cream paper. */
+export const lavender = {
+  mist: '#f5f1ff',
+  /** The box that is picked. */
+  picked: '#e4dbff',
+  edge: '#d5caf5',
 } as const;
 
 /** Day and Night mode's own colors: the claw machine, stickers, lights-off and the warm filter. */

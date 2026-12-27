@@ -5,17 +5,12 @@ import { StyleSheet, View } from 'react-native';
 import { storybook } from '@/theme/palette';
 
 import {
-  accessorySheet,
   cutPets,
   cutPetSize,
-  drawnAccessoryFrames,
-  drawnAccessorySheet,
   drawnPetFrames,
   drawnPetSheet,
   fitted,
-  heldSheet,
   moth,
-  paintedAccessoryFrames,
   paintedPets,
   patternSheet,
   patternTiles,
@@ -25,6 +20,8 @@ import {
   wornSheet,
 } from './art';
 import { Crop } from './Crop';
+import { InHand } from './Hero';
+import { heldThing } from './holding';
 import {
   type Accessory,
   type Kid,
@@ -38,7 +35,7 @@ import {
   type PetId,
 } from './options';
 import { markingInk } from './PetLayers';
-import { pieces } from './pieces';
+import { bags, pieceFor } from './pieces';
 import type { Option } from './OptionRow';
 
 type Size = { readonly w: number; readonly h: number };
@@ -121,79 +118,94 @@ export function patternOption(label: string, color: string): Option {
 }
 
 /** An accessory on its own, fitted into the cell with a little room around it. Hair magic is shown on the kid. */
-export function accessoryOption(accessory: Accessory, kid: Kid): Option {
+export function accessoryOption(accessory: Accessory, kid: Kid, skin: string): Option {
   return {
     label: accessory.name,
-    render: (size) => <AccessoryPicture accessory={accessory} kid={kid} size={size} />,
+    render: (size) => <AccessoryPicture accessory={accessory} kid={kid} skin={skin} size={size} />,
   };
 }
 
 function AccessoryPicture({
-  accessory: { sheet, frame, back },
+  accessory: { sheet, frame, back, apart },
   kid,
+  skin,
   size: { w, h },
 }: {
   readonly accessory: Accessory;
   readonly kid: Kid;
+  /** The colour of a hand holding it. */
+  readonly skin: string;
   readonly size: Size;
 }) {
-  if (sheet === 'worn' || sheet === 'held') {
-    const { frame: box, names, inked } = fitted[sheet];
-    const frames = [back, frame]
-      .flatMap((name) => names.indexOf(String(name)))
-      .filter((i) => i >= 0);
-    // The front of a piece with a back sits on the near side: show all of both.
-    const shown = frames.map((i) => inked[i]!);
-    const left = Math.min(...shown.map((b) => b[0]));
-    const top = Math.min(...shown.map((b) => b[1]));
-    const across = Math.max(...shown.map((b) => b[0] + b[2])) - left;
-    const down = Math.max(...shown.map((b) => b[1] + b[3])) - top;
+  if (sheet === 'worn') {
+    const { frame: box, names, inked } = fitted.worn;
+    const i = names.indexOf(frame);
+    const [left, top, across, down] = inked[i]!;
     const s = Math.min((w * 0.82) / across, (h * 0.8) / down);
     return (
       <View style={{ width: w, height: h }}>
-        {frames.map((i) => (
-          <Crop
-            key={i}
-            source={sheet === 'worn' ? wornSheet : heldSheet}
-            sheet={[box[2] * s, box[3] * names.length * s]}
-            from={[(left - box[0]) * s, (i * box[3] + top - box[1]) * s]}
-            at={[(w - across * s) / 2, (h - down * s) / 2]}
-            size={[across * s, down * s]}
-          />
-        ))}
-      </View>
-    );
-  }
-  if (sheet === 'piece') {
-    const piece = pieces[String(frame)]?.[kid];
-    if (!piece) return null;
-    const { source, box } = piece;
-    const s = Math.min((w * 0.82) / box[2], (h * 0.8) / box[3]);
-    return (
-      <View style={styles.middle}>
-        <Image
-          source={source}
-          style={{ width: box[2] * s, height: box[3] * s }}
-          accessible={false}
+        <Crop
+          source={wornSheet}
+          sheet={[box[2] * s, box[3] * names.length * s]}
+          from={[(left - box[0]) * s, (i * box[3] + top - box[1]) * s]}
+          at={[(w - across * s) / 2, (h - down * s) / 2]}
+          size={[across * s, down * s]}
         />
       </View>
     );
   }
-  const frames = sheet === 'painted' ? paintedAccessoryFrames : drawnAccessoryFrames;
-  const count =
-    sheet === 'painted' ? paintedAccessoryFrames.boxes.length : drawnAccessoryFrames.count;
-  const [bw, bh] =
-    sheet === 'painted' ? paintedAccessoryFrames.boxes[Number(frame)]! : [frames.w, frames.h];
-  const s = Math.min((w * 0.78) / bw, (h * 0.76) / bh);
+  if (sheet === 'hand') {
+    const thing = heldThing(kid, frame);
+    if (!thing) return null;
+    const [, , across, down] = thing.box;
+    const s = Math.min((w * 0.82) / across, (h * 0.86) / down);
+    return (
+      <View style={styles.middle}>
+        <View style={{ width: across * s, height: down * s }}>
+          <InHand
+            source={thing.source}
+            box={[0, 0, across * s, down * s]}
+            skin={skin}
+            layer="over"
+          />
+        </View>
+      </View>
+    );
+  }
+  const parts =
+    sheet === 'held'
+      ? [bags[frame]]
+      : [back === undefined || apart ? undefined : pieceFor(back, kid), pieceFor(frame, kid)];
+  const shown = parts.flatMap((part) => part ?? []);
+  const left = Math.min(...shown.map(({ box }) => box[0]));
+  const top = Math.min(...shown.map(({ box }) => box[1]));
+  const across = Math.max(...shown.map(({ box }) => box[0] + box[2])) - left;
+  const down = Math.max(...shown.map(({ box }) => box[1] + box[3])) - top;
+  const s = Math.min((w * 0.82) / across, (h * 0.8) / down);
   return (
-    <View style={{ width: w, height: h }}>
-      <Crop
-        source={sheet === 'painted' ? accessorySheet : drawnAccessorySheet}
-        sheet={[frames.w * s, frames.h * count * s]}
-        from={[0, Number(frame) * frames.h * s]}
-        at={[(w - bw * s) / 2, (h - bh * s) / 2]}
-        size={[bw * s, bh * s]}
-      />
+    <View style={styles.middle}>
+      <View style={{ width: across * s, height: down * s }}>
+        {shown.map(({ source, box, under = [] }) => (
+          <View
+            key={source}
+            style={{
+              position: 'absolute',
+              left: (box[0] - left) * s,
+              top: (box[1] - top) * s,
+              width: box[2] * s,
+              height: box[3] * s,
+              overflow: 'hidden',
+            }}
+          >
+            <Image
+              source={source}
+              // The plain frame is the first.
+              style={{ width: box[2] * s, height: box[3] * s * (under.length + 1) }}
+              accessible={false}
+            />
+          </View>
+        ))}
+      </View>
     </View>
   );
 }
@@ -261,24 +273,45 @@ export function wordOption(label: string): Option {
   };
 }
 
-/** Nothing worn or no markings: an empty cell with a soft cross. */
+/** Nothing worn or no markings: the "not this" ring, with its word under it. */
 export function noneOption(label = 'None'): Option {
   return {
     label,
-    render: ({ w, h }) => (
-      <View style={{ width: w, height: h, alignItems: 'center', justifyContent: 'center' }}>
-        <View
-          style={{
-            width: h * 0.5,
-            height: h * 0.5,
-            borderRadius: h,
-            borderWidth: 2.5,
-            borderColor: storybook.accent,
-            opacity: 0.55,
-          }}
-        />
-      </View>
-    ),
+    render: ({ w, h }) => {
+      const ring = h * 0.42;
+      return (
+        <View style={{ width: w, height: h, alignItems: 'center', justifyContent: 'center' }}>
+          <View
+            style={{
+              width: ring,
+              height: ring,
+              borderRadius: ring,
+              borderWidth: 3.5,
+              borderColor: storybook.ink,
+              alignItems: 'center',
+              justifyContent: 'center',
+            }}
+          >
+            <View
+              style={{
+                width: ring - 5,
+                height: 3.5,
+                backgroundColor: storybook.ink,
+                transform: [{ rotate: '-45deg' }],
+              }}
+            />
+          </View>
+          {h > 60 ? (
+            <Text
+              role="label"
+              style={{ color: storybook.ink, fontSize: 15, fontWeight: '700', marginTop: 5 }}
+            >
+              {label}
+            </Text>
+          ) : null}
+        </View>
+      );
+    },
   };
 }
 

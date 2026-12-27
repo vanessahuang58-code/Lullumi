@@ -8,18 +8,20 @@ import {
   Spinner,
   Stack,
   Text,
+  useTheme,
 } from '@reactive/silk-native';
 import { Link } from 'expo-router';
 import { useId } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, Text as Words, View } from 'react-native';
 
 import { AccountPerks } from '@/account/AccountPerks';
 import { accounts } from '@/account/accounts';
 import { SignUpButton } from '@/account/SignUpButton';
 import { tellAGrownUp, TuckedAway } from '@/safety/KindNotes';
-import { brand } from '@/theme/palette';
+import { brand, lavender, schemeSurfaces } from '@/theme/palette';
 import { LibraryButton } from '@/ui/LibraryButton';
 import { NoticeCard } from '@/ui/Notice';
+import { SparkButton } from '@/ui/SparkLink';
 import { ReadToMe } from '@/ui/ReadToMe';
 
 import { storyKindInfo, storyKinds } from './types';
@@ -48,6 +50,7 @@ export function IdeaBox({
 }) {
   // Its own on each screen: the home page stays behind the story maker's.
   const label = useId();
+  const byDay = useByDay();
   return (
     <Stack gap="2">
       <Inline gap="3" align="center" wrap="nowrap">
@@ -66,10 +69,16 @@ export function IdeaBox({
         autoComplete="off"
         maxLength={200}
         multiline
+        style={byDay && styles.mist}
       />
       {starter?.tuckedAway ? <TuckedAway /> : null}
     </Stack>
   );
+}
+
+/** By day the maker is lavender; the night colors are the theme's own. */
+function useByDay(): boolean {
+  return useTheme().theme.colorScheme === 'light';
 }
 
 /** The kinds of story to pick from; picking the same one again lets it go. */
@@ -81,6 +90,7 @@ export function KindPicker({
   readonly spoken?: boolean;
   readonly starter: Pick<StoryStarter, 'kind' | 'pickKind'>;
 }) {
+  const byDay = useByDay();
   return (
     <Stack gap="2">
       <Inline gap="3" align="center" wrap="nowrap">
@@ -100,7 +110,12 @@ export function KindPicker({
               interactive="true"
               padding="3"
               radius="lg"
-              style={[styles.kind, selected && styles.selected]}
+              style={[
+                styles.kind,
+                byDay && styles.mist,
+                selected && styles.selected,
+                byDay && selected && styles.pickedByDay,
+              ]}
               accessibilityRole="radio"
               {...a11yState({ checked: selected })}
               onPress={() => pickKind(selected ? undefined : k)}
@@ -140,12 +155,19 @@ export function MakeRow({
   readonly ready?: boolean;
 }) {
   const making = starter?.making ?? false;
+  const byDay = useByDay();
+  const words = making ? '🪄 Mixing…' : `🪄 ${label}`;
+  const press = { disabled: !starter || making || !ready, onPress: make };
   return (
     <>
       <Inline gap="3" align="center" wrap="wrap">
-        <Button tone="accent" size="lg" disabled={!starter || making || !ready} onPress={make}>
-          {making ? '🪄 Mixing…' : `🪄 ${label}`}
-        </Button>
+        {byDay ? (
+          <Button tone="accent" size="lg" {...press} style={styles.make}>
+            <Words style={styles.makeWords}>{words}</Words>
+          </Button>
+        ) : (
+          <SparkButton {...press}>{words}</SparkButton>
+        )}
         {making ? <Spinner size="sm" /> : starter ? <StoriesLeft starter={starter} /> : null}
       </Inline>
       {starter?.failed ? (
@@ -232,6 +254,10 @@ const styles = StyleSheet.create({
   kinds: { flexDirection: 'row', flexWrap: 'wrap', gap: 12 },
   kind: { flexGrow: 1, flexShrink: 1, flexBasis: 260 },
   selected: { borderWidth: 2, borderColor: brand.violet },
+  mist: { backgroundColor: lavender.mist, borderColor: lavender.edge },
+  pickedByDay: { backgroundColor: lavender.picked },
+  make: { backgroundColor: lavender.mist, borderWidth: 1.5, borderColor: brand.violet },
+  makeWords: { color: schemeSurfaces.light.textPrimary },
   icon: { fontSize: 32, lineHeight: 40 },
   shrink: { flexShrink: 1 },
 });

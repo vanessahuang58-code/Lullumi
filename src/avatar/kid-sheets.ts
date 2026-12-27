@@ -1,4 +1,248 @@
 /** Each kid's painted layer sheets, in the order of the names in kid-layers.json. */
+import girlLegs from '@/assets/avatar/kids/girl/legs.webp';
+import girlShoesStarSneakers from '@/assets/avatar/kids/girl/shoes-star-sneakers.webp';
+import girlShoesStarSneakersPattern from '@/assets/avatar/kids/girl/shoes-star-sneakers-pattern.webp';
+import girlShoesLaceUpBoots from '@/assets/avatar/kids/girl/shoes-lace-up-boots.webp';
+import girlShoesLaceUpBootsPattern from '@/assets/avatar/kids/girl/shoes-lace-up-boots-pattern.webp';
+import girlShoesChunkySneakers from '@/assets/avatar/kids/girl/shoes-chunky-sneakers.webp';
+import girlShoesChunkySneakersPattern from '@/assets/avatar/kids/girl/shoes-chunky-sneakers-pattern.webp';
+import girlShoesBowFlats from '@/assets/avatar/kids/girl/shoes-bow-flats.webp';
+import girlShoesBowFlatsPattern from '@/assets/avatar/kids/girl/shoes-bow-flats-pattern.webp';
+import girlShoesFluffyBoots from '@/assets/avatar/kids/girl/shoes-fluffy-boots.webp';
+import girlShoesFluffyBootsPattern from '@/assets/avatar/kids/girl/shoes-fluffy-boots-pattern.webp';
+import girlShoesRainBoots from '@/assets/avatar/kids/girl/shoes-rain-boots.webp';
+import girlShoesRainBootsPattern from '@/assets/avatar/kids/girl/shoes-rain-boots-pattern.webp';
+import girlShoesSpaceBoots from '@/assets/avatar/kids/girl/shoes-space-boots.webp';
+import girlShoesSpaceBootsPattern from '@/assets/avatar/kids/girl/shoes-space-boots-pattern.webp';
+import girlTopStarBlouse from '@/assets/avatar/kids/girl/top-star-blouse.webp';
+import girlTopStarBlousePattern from '@/assets/avatar/kids/girl/top-star-blouse-pattern.webp';
+import girlTopMoonHoodie from '@/assets/avatar/kids/girl/top-moon-hoodie.webp';
+import girlTopMoonHoodiePattern from '@/assets/avatar/kids/girl/top-moon-hoodie-pattern.webp';
+import girlTopCableKnitSweater from '@/assets/avatar/kids/girl/top-cable-knit-sweater.webp';
+import girlTopCableKnitSweaterPattern from '@/assets/avatar/kids/girl/top-cable-knit-sweater-pattern.webp';
+import girlTopFlutterTop from '@/assets/avatar/kids/girl/top-flutter-top.webp';
+import girlTopFlutterTopPattern from '@/assets/avatar/kids/girl/top-flutter-top-pattern.webp';
+import girlTopStarTee from '@/assets/avatar/kids/girl/top-star-tee.webp';
+import girlTopStarTeePattern from '@/assets/avatar/kids/girl/top-star-tee-pattern.webp';
+import girlTopSoftLongSleeve from '@/assets/avatar/kids/girl/top-soft-long-sleeve.webp';
+import girlTopSoftLongSleevePattern from '@/assets/avatar/kids/girl/top-soft-long-sleeve-pattern.webp';
+import girlTopStarSweater from '@/assets/avatar/kids/girl/top-star-sweater.webp';
+import girlTopStarSweaterPattern from '@/assets/avatar/kids/girl/top-star-sweater-pattern.webp';
+import girlTopChunkyCardigan from '@/assets/avatar/kids/girl/top-chunky-cardigan.webp';
+import girlTopChunkyCardiganPattern from '@/assets/avatar/kids/girl/top-chunky-cardigan-pattern.webp';
+import girlTopBomberJacket from '@/assets/avatar/kids/girl/top-bomber-jacket.webp';
+import girlTopBomberJacketPattern from '@/assets/avatar/kids/girl/top-bomber-jacket-pattern.webp';
+import girlTopZipHoodie from '@/assets/avatar/kids/girl/top-zip-hoodie.webp';
+import girlTopZipHoodiePattern from '@/assets/avatar/kids/girl/top-zip-hoodie-pattern.webp';
+import girlTopDenimJacket from '@/assets/avatar/kids/girl/top-denim-jacket.webp';
+import girlTopDenimJacketPattern from '@/assets/avatar/kids/girl/top-denim-jacket-pattern.webp';
+import girlTopStarDress from '@/assets/avatar/kids/girl/top-star-dress.webp';
+import girlTopStarDressPattern from '@/assets/avatar/kids/girl/top-star-dress-pattern.webp';
+import girlTopRuffleDress from '@/assets/avatar/kids/girl/top-ruffle-dress.webp';
+import girlTopRuffleDressPattern from '@/assets/avatar/kids/girl/top-ruffle-dress-pattern.webp';
+import girlTopCollarDress from '@/assets/avatar/kids/girl/top-collar-dress.webp';
+import girlTopCollarDressPattern from '@/assets/avatar/kids/girl/top-collar-dress-pattern.webp';
+import girlTopPinafore from '@/assets/avatar/kids/girl/top-pinafore.webp';
+import girlTopPinaforePattern from '@/assets/avatar/kids/girl/top-pinafore-pattern.webp';
+import girlTopOveralls from '@/assets/avatar/kids/girl/top-overalls.webp';
+import girlTopOverallsPattern from '@/assets/avatar/kids/girl/top-overalls-pattern.webp';
+import girlTopLongOveralls from '@/assets/avatar/kids/girl/top-long-overalls.webp';
+import girlTopLongOverallsPattern from '@/assets/avatar/kids/girl/top-long-overalls-pattern.webp';
+import girlTopKarateUniform from '@/assets/avatar/kids/girl/top-karate-uniform.webp';
+import girlTopKarateUniformPattern from '@/assets/avatar/kids/girl/top-karate-uniform-pattern.webp';
+import girlTopPirateOutfit from '@/assets/avatar/kids/girl/top-pirate-outfit.webp';
+import girlTopPirateOutfitPattern from '@/assets/avatar/kids/girl/top-pirate-outfit-pattern.webp';
+import girlBottomWideJeans from '@/assets/avatar/kids/girl/bottom-wide-jeans.webp';
+import girlBottomWideJeansPattern from '@/assets/avatar/kids/girl/bottom-wide-jeans-pattern.webp';
+import girlBottomJoggers from '@/assets/avatar/kids/girl/bottom-joggers.webp';
+import girlBottomJoggersPattern from '@/assets/avatar/kids/girl/bottom-joggers-pattern.webp';
+import girlBottomCuffedJeans from '@/assets/avatar/kids/girl/bottom-cuffed-jeans.webp';
+import girlBottomCuffedJeansPattern from '@/assets/avatar/kids/girl/bottom-cuffed-jeans-pattern.webp';
+import girlBottomCargoPants from '@/assets/avatar/kids/girl/bottom-cargo-pants.webp';
+import girlBottomCargoPantsPattern from '@/assets/avatar/kids/girl/bottom-cargo-pants-pattern.webp';
+import girlBottomLeggings from '@/assets/avatar/kids/girl/bottom-leggings.webp';
+import girlBottomLeggingsPattern from '@/assets/avatar/kids/girl/bottom-leggings-pattern.webp';
+import girlBottomRuffleSkirt from '@/assets/avatar/kids/girl/bottom-ruffle-skirt.webp';
+import girlBottomRuffleSkirtPattern from '@/assets/avatar/kids/girl/bottom-ruffle-skirt-pattern.webp';
+import girlBottomTwirlSkirt from '@/assets/avatar/kids/girl/bottom-twirl-skirt.webp';
+import girlBottomTwirlSkirtPattern from '@/assets/avatar/kids/girl/bottom-twirl-skirt-pattern.webp';
+import girlBottomButtonSkirt from '@/assets/avatar/kids/girl/bottom-button-skirt.webp';
+import girlBottomButtonSkirtPattern from '@/assets/avatar/kids/girl/bottom-button-skirt-pattern.webp';
+import girlBottomPleatedSkirt from '@/assets/avatar/kids/girl/bottom-pleated-skirt.webp';
+import girlBottomPleatedSkirtPattern from '@/assets/avatar/kids/girl/bottom-pleated-skirt-pattern.webp';
+import girlBottomPomPomSkirt from '@/assets/avatar/kids/girl/bottom-pom-pom-skirt.webp';
+import girlBottomPomPomSkirtPattern from '@/assets/avatar/kids/girl/bottom-pom-pom-skirt-pattern.webp';
+import girlBottomCorduroyPants from '@/assets/avatar/kids/girl/bottom-corduroy-pants.webp';
+import girlBottomCorduroyPantsPattern from '@/assets/avatar/kids/girl/bottom-corduroy-pants-pattern.webp';
+import girlBottomShorts from '@/assets/avatar/kids/girl/bottom-shorts.webp';
+import girlBottomShortsPattern from '@/assets/avatar/kids/girl/bottom-shorts-pattern.webp';
+import girlBottomShortOveralls from '@/assets/avatar/kids/girl/bottom-short-overalls.webp';
+import girlBottomShortOverallsPattern from '@/assets/avatar/kids/girl/bottom-short-overalls-pattern.webp';
+import girlBottomLongOveralls from '@/assets/avatar/kids/girl/bottom-long-overalls.webp';
+import girlBottomLongOverallsPattern from '@/assets/avatar/kids/girl/bottom-long-overalls-pattern.webp';
+import girlBottomKaratePants from '@/assets/avatar/kids/girl/bottom-karate-pants.webp';
+import girlBottomKaratePantsPattern from '@/assets/avatar/kids/girl/bottom-karate-pants-pattern.webp';
+import girlBottomPirateSkirt from '@/assets/avatar/kids/girl/bottom-pirate-skirt.webp';
+import girlBottomPirateSkirtPattern from '@/assets/avatar/kids/girl/bottom-pirate-skirt-pattern.webp';
+import boyLegs from '@/assets/avatar/kids/boy/legs.webp';
+import boyShoesWhiteSneakers from '@/assets/avatar/kids/boy/shoes-white-sneakers.webp';
+import boyShoesWhiteSneakersPattern from '@/assets/avatar/kids/boy/shoes-white-sneakers-pattern.webp';
+import boyShoesHighTops from '@/assets/avatar/kids/boy/shoes-high-tops.webp';
+import boyShoesHighTopsPattern from '@/assets/avatar/kids/boy/shoes-high-tops-pattern.webp';
+import boyShoesRunningShoes from '@/assets/avatar/kids/boy/shoes-running-shoes.webp';
+import boyShoesRunningShoesPattern from '@/assets/avatar/kids/boy/shoes-running-shoes-pattern.webp';
+import boyShoesLoafers from '@/assets/avatar/kids/boy/shoes-loafers.webp';
+import boyShoesLoafersPattern from '@/assets/avatar/kids/boy/shoes-loafers-pattern.webp';
+import boyShoesAdventureBoots from '@/assets/avatar/kids/boy/shoes-adventure-boots.webp';
+import boyShoesAdventureBootsPattern from '@/assets/avatar/kids/boy/shoes-adventure-boots-pattern.webp';
+import boyShoesRainBoots from '@/assets/avatar/kids/boy/shoes-rain-boots.webp';
+import boyShoesRainBootsPattern from '@/assets/avatar/kids/boy/shoes-rain-boots-pattern.webp';
+import boyTopZipHoodie from '@/assets/avatar/kids/boy/top-zip-hoodie.webp';
+import boyTopZipHoodiePattern from '@/assets/avatar/kids/boy/top-zip-hoodie-pattern.webp';
+import boyTopStarJacket from '@/assets/avatar/kids/boy/top-star-jacket.webp';
+import boyTopStarJacketPattern from '@/assets/avatar/kids/boy/top-star-jacket-pattern.webp';
+import boyTopPoloShirt from '@/assets/avatar/kids/boy/top-polo-shirt.webp';
+import boyTopPoloShirtPattern from '@/assets/avatar/kids/boy/top-polo-shirt-pattern.webp';
+import boyTopFleeceDenimJacket from '@/assets/avatar/kids/boy/top-fleece-denim-jacket.webp';
+import boyTopFleeceDenimJacketPattern from '@/assets/avatar/kids/boy/top-fleece-denim-jacket-pattern.webp';
+import boyTopVarsityJacket from '@/assets/avatar/kids/boy/top-varsity-jacket.webp';
+import boyTopVarsityJacketPattern from '@/assets/avatar/kids/boy/top-varsity-jacket-pattern.webp';
+import boyTopFlannelShirt from '@/assets/avatar/kids/boy/top-flannel-shirt.webp';
+import boyTopFlannelShirtPattern from '@/assets/avatar/kids/boy/top-flannel-shirt-pattern.webp';
+import boyTopStarSweatshirt from '@/assets/avatar/kids/boy/top-star-sweatshirt.webp';
+import boyTopStarSweatshirtPattern from '@/assets/avatar/kids/boy/top-star-sweatshirt-pattern.webp';
+import boyTopSportyTee from '@/assets/avatar/kids/boy/top-sporty-tee.webp';
+import boyTopSportyTeePattern from '@/assets/avatar/kids/boy/top-sporty-tee-pattern.webp';
+import boyTopQuarterZipSweater from '@/assets/avatar/kids/boy/top-quarter-zip-sweater.webp';
+import boyTopQuarterZipSweaterPattern from '@/assets/avatar/kids/boy/top-quarter-zip-sweater-pattern.webp';
+import boyTopSuitJacket from '@/assets/avatar/kids/boy/top-suit-jacket.webp';
+import boyTopSuitJacketPattern from '@/assets/avatar/kids/boy/top-suit-jacket-pattern.webp';
+import boyTopWolfPoloLook from '@/assets/avatar/kids/boy/top-wolf-polo-look.webp';
+import boyTopWolfPoloLookPattern from '@/assets/avatar/kids/boy/top-wolf-polo-look-pattern.webp';
+import boyTopKarateUniform from '@/assets/avatar/kids/boy/top-karate-uniform.webp';
+import boyTopKarateUniformPattern from '@/assets/avatar/kids/boy/top-karate-uniform-pattern.webp';
+import boyTopPirateOutfit from '@/assets/avatar/kids/boy/top-pirate-outfit.webp';
+import boyTopPirateOutfitPattern from '@/assets/avatar/kids/boy/top-pirate-outfit-pattern.webp';
+import boyTopBasketballSet from '@/assets/avatar/kids/boy/top-basketball-set.webp';
+import boyTopBasketballSetPattern from '@/assets/avatar/kids/boy/top-basketball-set-pattern.webp';
+import boyBottomSlacks from '@/assets/avatar/kids/boy/bottom-slacks.webp';
+import boyBottomSlacksPattern from '@/assets/avatar/kids/boy/bottom-slacks-pattern.webp';
+import boyBottomCargoPants from '@/assets/avatar/kids/boy/bottom-cargo-pants.webp';
+import boyBottomCargoPantsPattern from '@/assets/avatar/kids/boy/bottom-cargo-pants-pattern.webp';
+import boyBottomPleatedPants from '@/assets/avatar/kids/boy/bottom-pleated-pants.webp';
+import boyBottomPleatedPantsPattern from '@/assets/avatar/kids/boy/bottom-pleated-pants-pattern.webp';
+import boyBottomChinos from '@/assets/avatar/kids/boy/bottom-chinos.webp';
+import boyBottomChinosPattern from '@/assets/avatar/kids/boy/bottom-chinos-pattern.webp';
+import boyBottomSuitPants from '@/assets/avatar/kids/boy/bottom-suit-pants.webp';
+import boyBottomSuitPantsPattern from '@/assets/avatar/kids/boy/bottom-suit-pants-pattern.webp';
+import boyBottomCuffedJeans from '@/assets/avatar/kids/boy/bottom-cuffed-jeans.webp';
+import boyBottomCuffedJeansPattern from '@/assets/avatar/kids/boy/bottom-cuffed-jeans-pattern.webp';
+import boyBottomStraightJeans from '@/assets/avatar/kids/boy/bottom-straight-jeans.webp';
+import boyBottomStraightJeansPattern from '@/assets/avatar/kids/boy/bottom-straight-jeans-pattern.webp';
+import boyBottomJoggers from '@/assets/avatar/kids/boy/bottom-joggers.webp';
+import boyBottomJoggersPattern from '@/assets/avatar/kids/boy/bottom-joggers-pattern.webp';
+import boyBottomShorts from '@/assets/avatar/kids/boy/bottom-shorts.webp';
+import boyBottomShortsPattern from '@/assets/avatar/kids/boy/bottom-shorts-pattern.webp';
+import boyBottomSportShorts from '@/assets/avatar/kids/boy/bottom-sport-shorts.webp';
+import boyBottomSportShortsPattern from '@/assets/avatar/kids/boy/bottom-sport-shorts-pattern.webp';
+import boyBottomRolledChinos from '@/assets/avatar/kids/boy/bottom-rolled-chinos.webp';
+import boyBottomRolledChinosPattern from '@/assets/avatar/kids/boy/bottom-rolled-chinos-pattern.webp';
+import boyBottomKaratePants from '@/assets/avatar/kids/boy/bottom-karate-pants.webp';
+import boyBottomKaratePantsPattern from '@/assets/avatar/kids/boy/bottom-karate-pants-pattern.webp';
+import boyBottomPiratePants from '@/assets/avatar/kids/boy/bottom-pirate-pants.webp';
+import boyBottomPiratePantsPattern from '@/assets/avatar/kids/boy/bottom-pirate-pants-pattern.webp';
+import boyBottomBasketballShorts from '@/assets/avatar/kids/boy/bottom-basketball-shorts.webp';
+import boyBottomBasketballShortsPattern from '@/assets/avatar/kids/boy/bottom-basketball-shorts-pattern.webp';
+import girlNeonLongWaves from '@/assets/avatar/kids/girl/neon-long-waves.webp';
+import girlNeonLongWavesHat from '@/assets/avatar/kids/girl/neon-long-waves-hat.webp';
+import girlNeonHighPonytail from '@/assets/avatar/kids/girl/neon-high-ponytail.webp';
+import girlNeonHighPonytailHat from '@/assets/avatar/kids/girl/neon-high-ponytail-hat.webp';
+import girlNeonTwoBraids from '@/assets/avatar/kids/girl/neon-two-braids.webp';
+import girlNeonTwoBraidsHat from '@/assets/avatar/kids/girl/neon-two-braids-hat.webp';
+import girlNeonSpaceBuns from '@/assets/avatar/kids/girl/neon-space-buns.webp';
+import girlNeonSpaceBunsHat from '@/assets/avatar/kids/girl/neon-space-buns-hat.webp';
+import girlNeonShortBob from '@/assets/avatar/kids/girl/neon-short-bob.webp';
+import girlNeonShortBobHat from '@/assets/avatar/kids/girl/neon-short-bob-hat.webp';
+import girlNeonLittlePigtails from '@/assets/avatar/kids/girl/neon-little-pigtails.webp';
+import girlNeonLittlePigtailsHat from '@/assets/avatar/kids/girl/neon-little-pigtails-hat.webp';
+import girlNeonHalfUpPonytail from '@/assets/avatar/kids/girl/neon-half-up-ponytail.webp';
+import girlNeonHalfUpPonytailHat from '@/assets/avatar/kids/girl/neon-half-up-ponytail-hat.webp';
+import girlNeonCurlyPigtails from '@/assets/avatar/kids/girl/neon-curly-pigtails.webp';
+import girlNeonCurlyPigtailsHat from '@/assets/avatar/kids/girl/neon-curly-pigtails-hat.webp';
+import girlNeonLowBun from '@/assets/avatar/kids/girl/neon-low-bun.webp';
+import girlNeonLowBunHat from '@/assets/avatar/kids/girl/neon-low-bun-hat.webp';
+import girlNeonShaggyWaves from '@/assets/avatar/kids/girl/neon-shaggy-waves.webp';
+import girlNeonShaggyWavesHat from '@/assets/avatar/kids/girl/neon-shaggy-waves-hat.webp';
+import girlNeonLowPonytail from '@/assets/avatar/kids/girl/neon-low-ponytail.webp';
+import girlNeonLowPonytailHat from '@/assets/avatar/kids/girl/neon-low-ponytail-hat.webp';
+import girlNeonSpiralCurls from '@/assets/avatar/kids/girl/neon-spiral-curls.webp';
+import girlNeonSpiralCurlsHat from '@/assets/avatar/kids/girl/neon-spiral-curls-hat.webp';
+import girlNeonCurlyPuffs from '@/assets/avatar/kids/girl/neon-curly-puffs.webp';
+import girlNeonCurlyPuffsHat from '@/assets/avatar/kids/girl/neon-curly-puffs-hat.webp';
+import girlNeonAfro from '@/assets/avatar/kids/girl/neon-afro.webp';
+import girlNeonAfroHat from '@/assets/avatar/kids/girl/neon-afro-hat.webp';
+import girlNeonBoxBraids from '@/assets/avatar/kids/girl/neon-box-braids.webp';
+import girlNeonBoxBraidsHat from '@/assets/avatar/kids/girl/neon-box-braids-hat.webp';
+import girlNeonLocs from '@/assets/avatar/kids/girl/neon-locs.webp';
+import girlNeonLocsHat from '@/assets/avatar/kids/girl/neon-locs-hat.webp';
+import girlNeonBraidedPonytail from '@/assets/avatar/kids/girl/neon-braided-ponytail.webp';
+import girlNeonBraidedPonytailHat from '@/assets/avatar/kids/girl/neon-braided-ponytail-hat.webp';
+import girlNeonLongStraight from '@/assets/avatar/kids/girl/neon-long-straight.webp';
+import girlNeonLongStraightHat from '@/assets/avatar/kids/girl/neon-long-straight-hat.webp';
+import girlNeonSideBraid from '@/assets/avatar/kids/girl/neon-side-braid.webp';
+import girlNeonSideBraidHat from '@/assets/avatar/kids/girl/neon-side-braid-hat.webp';
+import girlNeonMessyTopBun from '@/assets/avatar/kids/girl/neon-messy-top-bun.webp';
+import girlNeonMessyTopBunHat from '@/assets/avatar/kids/girl/neon-messy-top-bun-hat.webp';
+import girlNeonRoseBuns from '@/assets/avatar/kids/girl/neon-rose-buns.webp';
+import girlNeonRoseBunsHat from '@/assets/avatar/kids/girl/neon-rose-buns-hat.webp';
+import girlNeonBraidedCrown from '@/assets/avatar/kids/girl/neon-braided-crown.webp';
+import girlNeonBraidedCrownHat from '@/assets/avatar/kids/girl/neon-braided-crown-hat.webp';
+import girlNeonGlamourWaves from '@/assets/avatar/kids/girl/neon-glamour-waves.webp';
+import girlNeonGlamourWavesHat from '@/assets/avatar/kids/girl/neon-glamour-waves-hat.webp';
+import boyNeonMessy from '@/assets/avatar/kids/boy/neon-messy.webp';
+import boyNeonMessyHat from '@/assets/avatar/kids/boy/neon-messy-hat.webp';
+import boyNeonLongCurtains from '@/assets/avatar/kids/boy/neon-long-curtains.webp';
+import boyNeonLongCurtainsHat from '@/assets/avatar/kids/boy/neon-long-curtains-hat.webp';
+import boyNeonSideSweep from '@/assets/avatar/kids/boy/neon-side-sweep.webp';
+import boyNeonSideSweepHat from '@/assets/avatar/kids/boy/neon-side-sweep-hat.webp';
+import boyNeonSlickBack from '@/assets/avatar/kids/boy/neon-slick-back.webp';
+import boyNeonSlickBackHat from '@/assets/avatar/kids/boy/neon-slick-back-hat.webp';
+import boyNeonSpiky from '@/assets/avatar/kids/boy/neon-spiky.webp';
+import boyNeonSpikyHat from '@/assets/avatar/kids/boy/neon-spiky-hat.webp';
+import boyNeonSpikyTop from '@/assets/avatar/kids/boy/neon-spiky-top.webp';
+import boyNeonBowlCut from '@/assets/avatar/kids/boy/neon-bowl-cut.webp';
+import boyNeonBowlCutHat from '@/assets/avatar/kids/boy/neon-bowl-cut-hat.webp';
+import boyNeonLowPonytail from '@/assets/avatar/kids/boy/neon-low-ponytail.webp';
+import boyNeonLowPonytailHat from '@/assets/avatar/kids/boy/neon-low-ponytail-hat.webp';
+import boyNeonMessyHalfUp from '@/assets/avatar/kids/boy/neon-messy-half-up.webp';
+import boyNeonMessyHalfUpHat from '@/assets/avatar/kids/boy/neon-messy-half-up-hat.webp';
+import boyNeonSidePart from '@/assets/avatar/kids/boy/neon-side-part.webp';
+import boyNeonFluffyCurtains from '@/assets/avatar/kids/boy/neon-fluffy-curtains.webp';
+import boyNeonFluffyCurtainsHat from '@/assets/avatar/kids/boy/neon-fluffy-curtains-hat.webp';
+import boyNeonBigSpikes from '@/assets/avatar/kids/boy/neon-big-spikes.webp';
+import boyNeonBigSpikesHat from '@/assets/avatar/kids/boy/neon-big-spikes-hat.webp';
+import boyNeonCurlyTop from '@/assets/avatar/kids/boy/neon-curly-top.webp';
+import boyNeonCurlyTopHat from '@/assets/avatar/kids/boy/neon-curly-top-hat.webp';
+import boyNeonShortCoils from '@/assets/avatar/kids/boy/neon-short-coils.webp';
+import boyNeonAfro from '@/assets/avatar/kids/boy/neon-afro.webp';
+import boyNeonCornrows from '@/assets/avatar/kids/boy/neon-cornrows.webp';
+import boyNeonCornrowsHat from '@/assets/avatar/kids/boy/neon-cornrows-hat.webp';
+import boyNeonDreadPonytail from '@/assets/avatar/kids/boy/neon-dread-ponytail.webp';
+import boyNeonDreadPonytailHat from '@/assets/avatar/kids/boy/neon-dread-ponytail-hat.webp';
+import boyNeonTwoCornrowBraids from '@/assets/avatar/kids/boy/neon-two-cornrow-braids.webp';
+import boyNeonTwoCornrowBraidsHat from '@/assets/avatar/kids/boy/neon-two-cornrow-braids-hat.webp';
+import boyNeonTwists from '@/assets/avatar/kids/boy/neon-twists.webp';
+import boyNeonTwistsHat from '@/assets/avatar/kids/boy/neon-twists-hat.webp';
+import boyNeonCurlyMohawk from '@/assets/avatar/kids/boy/neon-curly-mohawk.webp';
+import boyNeonCurlyMohawkHat from '@/assets/avatar/kids/boy/neon-curly-mohawk-hat.webp';
+import boyNeonBraidedBun from '@/assets/avatar/kids/boy/neon-braided-bun.webp';
+import boyNeonBraidedBunHat from '@/assets/avatar/kids/boy/neon-braided-bun-hat.webp';
+import boyNeonLongLocs from '@/assets/avatar/kids/boy/neon-long-locs.webp';
+import boyNeonLongLocsHat from '@/assets/avatar/kids/boy/neon-long-locs-hat.webp';
+import boyNeonBuzzCut from '@/assets/avatar/kids/boy/neon-buzz-cut.webp';
+import boyNeonBuzzCutHat from '@/assets/avatar/kids/boy/neon-buzz-cut-hat.webp';
+import girlJaw from '@/assets/avatar/kids/girl/jaw.webp';
+import boyJaw from '@/assets/avatar/kids/boy/jaw.webp';
 import girlFireLongWaves from '@/assets/avatar/kids/girl/fire-long-waves.webp';
 import girlFireBald from '@/assets/avatar/kids/girl/fire-bald.webp';
 import girlFireHighPonytail from '@/assets/avatar/kids/girl/fire-high-ponytail.webp';
@@ -156,7 +400,6 @@ import boyHairSlickBackHat from '@/assets/avatar/kids/boy/hair-slick-back-hat.we
 import boyHairSpiky from '@/assets/avatar/kids/boy/hair-spiky.webp';
 import boyHairSpikyHat from '@/assets/avatar/kids/boy/hair-spiky-hat.webp';
 import boyHairSpikyTop from '@/assets/avatar/kids/boy/hair-spiky-top.webp';
-import boyHairSpikyTopHat from '@/assets/avatar/kids/boy/hair-spiky-top-hat.webp';
 import boyHairBowlCut from '@/assets/avatar/kids/boy/hair-bowl-cut.webp';
 import boyHairBowlCutHat from '@/assets/avatar/kids/boy/hair-bowl-cut-hat.webp';
 import boyHairLowPonytail from '@/assets/avatar/kids/boy/hair-low-ponytail.webp';
@@ -164,7 +407,6 @@ import boyHairLowPonytailHat from '@/assets/avatar/kids/boy/hair-low-ponytail-ha
 import boyHairMessyHalfUp from '@/assets/avatar/kids/boy/hair-messy-half-up.webp';
 import boyHairMessyHalfUpHat from '@/assets/avatar/kids/boy/hair-messy-half-up-hat.webp';
 import boyHairSidePart from '@/assets/avatar/kids/boy/hair-side-part.webp';
-import boyHairSidePartHat from '@/assets/avatar/kids/boy/hair-side-part-hat.webp';
 import boyHairFluffyCurtains from '@/assets/avatar/kids/boy/hair-fluffy-curtains.webp';
 import boyHairFluffyCurtainsHat from '@/assets/avatar/kids/boy/hair-fluffy-curtains-hat.webp';
 import boyHairBigSpikes from '@/assets/avatar/kids/boy/hair-big-spikes.webp';
@@ -172,9 +414,7 @@ import boyHairBigSpikesHat from '@/assets/avatar/kids/boy/hair-big-spikes-hat.we
 import boyHairCurlyTop from '@/assets/avatar/kids/boy/hair-curly-top.webp';
 import boyHairCurlyTopHat from '@/assets/avatar/kids/boy/hair-curly-top-hat.webp';
 import boyHairShortCoils from '@/assets/avatar/kids/boy/hair-short-coils.webp';
-import boyHairShortCoilsHat from '@/assets/avatar/kids/boy/hair-short-coils-hat.webp';
 import boyHairAfro from '@/assets/avatar/kids/boy/hair-afro.webp';
-import boyHairAfroHat from '@/assets/avatar/kids/boy/hair-afro-hat.webp';
 import boyHairCornrows from '@/assets/avatar/kids/boy/hair-cornrows.webp';
 import boyHairCornrowsHat from '@/assets/avatar/kids/boy/hair-cornrows-hat.webp';
 import boyHairDreadPonytail from '@/assets/avatar/kids/boy/hair-dread-ponytail.webp';
@@ -191,221 +431,87 @@ import boyHairLongLocs from '@/assets/avatar/kids/boy/hair-long-locs.webp';
 import boyHairLongLocsHat from '@/assets/avatar/kids/boy/hair-long-locs-hat.webp';
 import boyHairBuzzCut from '@/assets/avatar/kids/boy/hair-buzz-cut.webp';
 import boyHairBuzzCutHat from '@/assets/avatar/kids/boy/hair-buzz-cut-hat.webp';
-import girlLegs from '@/assets/avatar/kids/girl/legs.webp';
-import girlShoes from '@/assets/avatar/kids/girl/shoes.webp';
-import girlShoesPattern from '@/assets/avatar/kids/girl/shoes-pattern.webp';
-import girlShoesStarSneakers from '@/assets/avatar/kids/girl/shoes-star-sneakers.webp';
-import girlShoesStarSneakersPattern from '@/assets/avatar/kids/girl/shoes-star-sneakers-pattern.webp';
-import girlShoesChunkySneakers from '@/assets/avatar/kids/girl/shoes-chunky-sneakers.webp';
-import girlShoesChunkySneakersPattern from '@/assets/avatar/kids/girl/shoes-chunky-sneakers-pattern.webp';
-import girlShoesCanvasSneakers from '@/assets/avatar/kids/girl/shoes-canvas-sneakers.webp';
-import girlShoesCanvasSneakersPattern from '@/assets/avatar/kids/girl/shoes-canvas-sneakers-pattern.webp';
-import girlShoesTrainers from '@/assets/avatar/kids/girl/shoes-trainers.webp';
-import girlShoesTrainersPattern from '@/assets/avatar/kids/girl/shoes-trainers-pattern.webp';
-import girlShoesSlipOns from '@/assets/avatar/kids/girl/shoes-slip-ons.webp';
-import girlShoesSlipOnsPattern from '@/assets/avatar/kids/girl/shoes-slip-ons-pattern.webp';
-import girlShoesBlackStrapShoes from '@/assets/avatar/kids/girl/shoes-black-strap-shoes.webp';
-import girlShoesBlackStrapShoesPattern from '@/assets/avatar/kids/girl/shoes-black-strap-shoes-pattern.webp';
-import girlShoesCreamStrapShoes from '@/assets/avatar/kids/girl/shoes-cream-strap-shoes.webp';
-import girlShoesCreamStrapShoesPattern from '@/assets/avatar/kids/girl/shoes-cream-strap-shoes-pattern.webp';
-import girlShoesBowBoots from '@/assets/avatar/kids/girl/shoes-bow-boots.webp';
-import girlShoesBowBootsPattern from '@/assets/avatar/kids/girl/shoes-bow-boots-pattern.webp';
-import girlShoesFluffyBoots from '@/assets/avatar/kids/girl/shoes-fluffy-boots.webp';
-import girlShoesFluffyBootsPattern from '@/assets/avatar/kids/girl/shoes-fluffy-boots-pattern.webp';
-import girlShoesRainBoots from '@/assets/avatar/kids/girl/shoes-rain-boots.webp';
-import girlShoesRainBootsPattern from '@/assets/avatar/kids/girl/shoes-rain-boots-pattern.webp';
-import girlShoesSpaceBoots from '@/assets/avatar/kids/girl/shoes-space-boots.webp';
-import girlShoesSpaceBootsPattern from '@/assets/avatar/kids/girl/shoes-space-boots-pattern.webp';
-import girlOutfitStarBlouse from '@/assets/avatar/kids/girl/outfit-star-blouse.webp';
-import girlOutfitStarBlouseTop from '@/assets/avatar/kids/girl/outfit-star-blouse-top.webp';
-import girlOutfitStarBlouseBottom from '@/assets/avatar/kids/girl/outfit-star-blouse-bottom.webp';
-import girlOutfitStarBlouseHands from '@/assets/avatar/kids/girl/hands-star-blouse.webp';
-import girlOutfitCozyKnitAndJeans from '@/assets/avatar/kids/girl/outfit-cozy-knit-and-jeans.webp';
-import girlOutfitCozyKnitAndJeansTop from '@/assets/avatar/kids/girl/outfit-cozy-knit-and-jeans-top.webp';
-import girlOutfitCozyKnitAndJeansBottom from '@/assets/avatar/kids/girl/outfit-cozy-knit-and-jeans-bottom.webp';
-import girlOutfitCozyKnitAndJeansHands from '@/assets/avatar/kids/girl/hands-cozy-knit-and-jeans.webp';
-import girlOutfitMoonHoodieAndJeans from '@/assets/avatar/kids/girl/outfit-moon-hoodie-and-jeans.webp';
-import girlOutfitMoonHoodieAndJeansTop from '@/assets/avatar/kids/girl/outfit-moon-hoodie-and-jeans-top.webp';
-import girlOutfitMoonHoodieAndJeansBottom from '@/assets/avatar/kids/girl/outfit-moon-hoodie-and-jeans-bottom.webp';
-import girlOutfitMoonHoodieAndJeansHands from '@/assets/avatar/kids/girl/hands-moon-hoodie-and-jeans.webp';
-import girlOutfitYogaSet from '@/assets/avatar/kids/girl/outfit-yoga-set.webp';
-import girlOutfitYogaSetTop from '@/assets/avatar/kids/girl/outfit-yoga-set-top.webp';
-import girlOutfitYogaSetBottom from '@/assets/avatar/kids/girl/outfit-yoga-set-bottom.webp';
-import girlOutfitYogaSetHands from '@/assets/avatar/kids/girl/hands-yoga-set.webp';
-import girlOutfitWrapYogaSet from '@/assets/avatar/kids/girl/outfit-wrap-yoga-set.webp';
-import girlOutfitWrapYogaSetTop from '@/assets/avatar/kids/girl/outfit-wrap-yoga-set-top.webp';
-import girlOutfitWrapYogaSetBottom from '@/assets/avatar/kids/girl/outfit-wrap-yoga-set-bottom.webp';
-import girlOutfitWrapYogaSetHands from '@/assets/avatar/kids/girl/hands-wrap-yoga-set.webp';
-import girlOutfitTeeAndDenimSkirt from '@/assets/avatar/kids/girl/outfit-tee-and-denim-skirt.webp';
-import girlOutfitTeeAndDenimSkirtTop from '@/assets/avatar/kids/girl/outfit-tee-and-denim-skirt-top.webp';
-import girlOutfitTeeAndDenimSkirtBottom from '@/assets/avatar/kids/girl/outfit-tee-and-denim-skirt-bottom.webp';
-import girlOutfitTeeAndDenimSkirtHands from '@/assets/avatar/kids/girl/hands-tee-and-denim-skirt.webp';
-import girlOutfitCollarDress from '@/assets/avatar/kids/girl/outfit-collar-dress.webp';
-import girlOutfitCollarDressTop from '@/assets/avatar/kids/girl/outfit-collar-dress-top.webp';
-import girlOutfitCollarDressBottom from '@/assets/avatar/kids/girl/outfit-collar-dress-bottom.webp';
-import girlOutfitCollarDressHands from '@/assets/avatar/kids/girl/hands-collar-dress.webp';
-import girlOutfitRuffleDress from '@/assets/avatar/kids/girl/outfit-ruffle-dress.webp';
-import girlOutfitRuffleDressTop from '@/assets/avatar/kids/girl/outfit-ruffle-dress-top.webp';
-import girlOutfitRuffleDressBottom from '@/assets/avatar/kids/girl/outfit-ruffle-dress-bottom.webp';
-import girlOutfitRuffleDressHands from '@/assets/avatar/kids/girl/hands-ruffle-dress.webp';
-import girlOutfitPomPomKnitSet from '@/assets/avatar/kids/girl/outfit-pom-pom-knit-set.webp';
-import girlOutfitPomPomKnitSetTop from '@/assets/avatar/kids/girl/outfit-pom-pom-knit-set-top.webp';
-import girlOutfitPomPomKnitSetBottom from '@/assets/avatar/kids/girl/outfit-pom-pom-knit-set-bottom.webp';
-import girlOutfitPomPomKnitSetHands from '@/assets/avatar/kids/girl/hands-pom-pom-knit-set.webp';
-import girlOutfitKarateUniform from '@/assets/avatar/kids/girl/outfit-karate-uniform.webp';
-import girlOutfitKarateUniformTop from '@/assets/avatar/kids/girl/outfit-karate-uniform-top.webp';
-import girlOutfitKarateUniformBottom from '@/assets/avatar/kids/girl/outfit-karate-uniform-bottom.webp';
-import girlOutfitKarateUniformHands from '@/assets/avatar/kids/girl/hands-karate-uniform.webp';
-import girlOutfitStarDress from '@/assets/avatar/kids/girl/outfit-star-dress.webp';
-import girlOutfitStarDressTop from '@/assets/avatar/kids/girl/outfit-star-dress-top.webp';
-import girlOutfitStarDressBottom from '@/assets/avatar/kids/girl/outfit-star-dress-bottom.webp';
-import girlOutfitStarDressHands from '@/assets/avatar/kids/girl/hands-star-dress.webp';
-import girlOutfitStarSweater from '@/assets/avatar/kids/girl/outfit-star-sweater.webp';
-import girlOutfitStarSweaterTop from '@/assets/avatar/kids/girl/outfit-star-sweater-top.webp';
-import girlOutfitStarSweaterBottom from '@/assets/avatar/kids/girl/outfit-star-sweater-bottom.webp';
-import girlOutfitStarSweaterHands from '@/assets/avatar/kids/girl/hands-star-sweater.webp';
-import girlOutfitStarJacket from '@/assets/avatar/kids/girl/outfit-star-jacket.webp';
-import girlOutfitStarJacketTop from '@/assets/avatar/kids/girl/outfit-star-jacket-top.webp';
-import girlOutfitStarJacketBottom from '@/assets/avatar/kids/girl/outfit-star-jacket-bottom.webp';
-import girlOutfitStarJacketHands from '@/assets/avatar/kids/girl/hands-star-jacket.webp';
-import girlOutfitOveralls from '@/assets/avatar/kids/girl/outfit-overalls.webp';
-import girlOutfitOverallsTop from '@/assets/avatar/kids/girl/outfit-overalls-top.webp';
-import girlOutfitOverallsBottom from '@/assets/avatar/kids/girl/outfit-overalls-bottom.webp';
-import girlOutfitOverallsHands from '@/assets/avatar/kids/girl/hands-overalls.webp';
-import girlOutfitLayeredTee from '@/assets/avatar/kids/girl/outfit-layered-tee.webp';
-import girlOutfitLayeredTeeTop from '@/assets/avatar/kids/girl/outfit-layered-tee-top.webp';
-import girlOutfitLayeredTeeBottom from '@/assets/avatar/kids/girl/outfit-layered-tee-bottom.webp';
-import girlOutfitLayeredTeeHands from '@/assets/avatar/kids/girl/hands-layered-tee.webp';
-import girlOutfitZipHoodie from '@/assets/avatar/kids/girl/outfit-zip-hoodie.webp';
-import girlOutfitZipHoodieTop from '@/assets/avatar/kids/girl/outfit-zip-hoodie-top.webp';
-import girlOutfitZipHoodieBottom from '@/assets/avatar/kids/girl/outfit-zip-hoodie-bottom.webp';
-import girlOutfitZipHoodieHands from '@/assets/avatar/kids/girl/hands-zip-hoodie.webp';
-import girlOutfitPinafore from '@/assets/avatar/kids/girl/outfit-pinafore.webp';
-import girlOutfitPinaforeTop from '@/assets/avatar/kids/girl/outfit-pinafore-top.webp';
-import girlOutfitPinaforeBottom from '@/assets/avatar/kids/girl/outfit-pinafore-bottom.webp';
-import girlOutfitPinaforeHands from '@/assets/avatar/kids/girl/hands-pinafore.webp';
-import girlOutfitStarSweaterAndJeans from '@/assets/avatar/kids/girl/outfit-star-sweater-and-jeans.webp';
-import girlOutfitStarSweaterAndJeansTop from '@/assets/avatar/kids/girl/outfit-star-sweater-and-jeans-top.webp';
-import girlOutfitStarSweaterAndJeansBottom from '@/assets/avatar/kids/girl/outfit-star-sweater-and-jeans-bottom.webp';
-import girlOutfitStarSweaterAndJeansHands from '@/assets/avatar/kids/girl/hands-star-sweater-and-jeans.webp';
-import girlOutfitHoodieAndJoggers from '@/assets/avatar/kids/girl/outfit-hoodie-and-joggers.webp';
-import girlOutfitHoodieAndJoggersTop from '@/assets/avatar/kids/girl/outfit-hoodie-and-joggers-top.webp';
-import girlOutfitHoodieAndJoggersBottom from '@/assets/avatar/kids/girl/outfit-hoodie-and-joggers-bottom.webp';
-import girlOutfitHoodieAndJoggersHands from '@/assets/avatar/kids/girl/hands-hoodie-and-joggers.webp';
-import girlOutfitBlouseAndWidePants from '@/assets/avatar/kids/girl/outfit-blouse-and-wide-pants.webp';
-import girlOutfitBlouseAndWidePantsTop from '@/assets/avatar/kids/girl/outfit-blouse-and-wide-pants-top.webp';
-import girlOutfitBlouseAndWidePantsBottom from '@/assets/avatar/kids/girl/outfit-blouse-and-wide-pants-bottom.webp';
-import girlOutfitBlouseAndWidePantsHands from '@/assets/avatar/kids/girl/hands-blouse-and-wide-pants.webp';
-import girlOutfitJacketAndCargoPants from '@/assets/avatar/kids/girl/outfit-jacket-and-cargo-pants.webp';
-import girlOutfitJacketAndCargoPantsTop from '@/assets/avatar/kids/girl/outfit-jacket-and-cargo-pants-top.webp';
-import girlOutfitJacketAndCargoPantsBottom from '@/assets/avatar/kids/girl/outfit-jacket-and-cargo-pants-bottom.webp';
-import girlOutfitJacketAndCargoPantsHands from '@/assets/avatar/kids/girl/hands-jacket-and-cargo-pants.webp';
-import girlOutfitLongOveralls from '@/assets/avatar/kids/girl/outfit-long-overalls.webp';
-import girlOutfitLongOverallsTop from '@/assets/avatar/kids/girl/outfit-long-overalls-top.webp';
-import girlOutfitLongOverallsBottom from '@/assets/avatar/kids/girl/outfit-long-overalls-bottom.webp';
-import girlOutfitLongOverallsHands from '@/assets/avatar/kids/girl/hands-long-overalls.webp';
-import boyLegs from '@/assets/avatar/kids/boy/legs.webp';
-import boyShoes from '@/assets/avatar/kids/boy/shoes.webp';
-import boyShoesPattern from '@/assets/avatar/kids/boy/shoes-pattern.webp';
-import boyShoesTrainers from '@/assets/avatar/kids/boy/shoes-trainers.webp';
-import boyShoesTrainersPattern from '@/assets/avatar/kids/boy/shoes-trainers-pattern.webp';
-import boyShoesHighTops from '@/assets/avatar/kids/boy/shoes-high-tops.webp';
-import boyShoesHighTopsPattern from '@/assets/avatar/kids/boy/shoes-high-tops-pattern.webp';
-import boyShoesWhiteSneakers from '@/assets/avatar/kids/boy/shoes-white-sneakers.webp';
-import boyShoesWhiteSneakersPattern from '@/assets/avatar/kids/boy/shoes-white-sneakers-pattern.webp';
-import boyShoesDressShoes from '@/assets/avatar/kids/boy/shoes-dress-shoes.webp';
-import boyShoesDressShoesPattern from '@/assets/avatar/kids/boy/shoes-dress-shoes-pattern.webp';
-import boyShoesSlipOns from '@/assets/avatar/kids/boy/shoes-slip-ons.webp';
-import boyShoesSlipOnsPattern from '@/assets/avatar/kids/boy/shoes-slip-ons-pattern.webp';
-import boyShoesFluffyBoots from '@/assets/avatar/kids/boy/shoes-fluffy-boots.webp';
-import boyShoesFluffyBootsPattern from '@/assets/avatar/kids/boy/shoes-fluffy-boots-pattern.webp';
-import boyShoesRainBoots from '@/assets/avatar/kids/boy/shoes-rain-boots.webp';
-import boyShoesRainBootsPattern from '@/assets/avatar/kids/boy/shoes-rain-boots-pattern.webp';
-import boyShoesSpaceBoots from '@/assets/avatar/kids/boy/shoes-space-boots.webp';
-import boyShoesSpaceBootsPattern from '@/assets/avatar/kids/boy/shoes-space-boots-pattern.webp';
-import boyOutfitStarHoodie from '@/assets/avatar/kids/boy/outfit-star-hoodie.webp';
-import boyOutfitStarHoodieTop from '@/assets/avatar/kids/boy/outfit-star-hoodie-top.webp';
-import boyOutfitStarHoodieBottom from '@/assets/avatar/kids/boy/outfit-star-hoodie-bottom.webp';
-import boyOutfitStarHoodieHands from '@/assets/avatar/kids/boy/hands-star-hoodie.webp';
-import boyOutfitGymSet from '@/assets/avatar/kids/boy/outfit-gym-set.webp';
-import boyOutfitGymSetTop from '@/assets/avatar/kids/boy/outfit-gym-set-top.webp';
-import boyOutfitGymSetBottom from '@/assets/avatar/kids/boy/outfit-gym-set-bottom.webp';
-import boyOutfitGymSetHands from '@/assets/avatar/kids/boy/hands-gym-set.webp';
-import boyOutfitBasketballSet from '@/assets/avatar/kids/boy/outfit-basketball-set.webp';
-import boyOutfitBasketballSetTop from '@/assets/avatar/kids/boy/outfit-basketball-set-top.webp';
-import boyOutfitBasketballSetBottom from '@/assets/avatar/kids/boy/outfit-basketball-set-bottom.webp';
-import boyOutfitBasketballSetHands from '@/assets/avatar/kids/boy/hands-basketball-set.webp';
-import boyOutfitFluffyDenimJacket from '@/assets/avatar/kids/boy/outfit-fluffy-denim-jacket.webp';
-import boyOutfitFluffyDenimJacketTop from '@/assets/avatar/kids/boy/outfit-fluffy-denim-jacket-top.webp';
-import boyOutfitFluffyDenimJacketBottom from '@/assets/avatar/kids/boy/outfit-fluffy-denim-jacket-bottom.webp';
-import boyOutfitFluffyDenimJacketHands from '@/assets/avatar/kids/boy/hands-fluffy-denim-jacket.webp';
-import boyOutfitPlaidSuit from '@/assets/avatar/kids/boy/outfit-plaid-suit.webp';
-import boyOutfitPlaidSuitTop from '@/assets/avatar/kids/boy/outfit-plaid-suit-top.webp';
-import boyOutfitPlaidSuitBottom from '@/assets/avatar/kids/boy/outfit-plaid-suit-bottom.webp';
-import boyOutfitPlaidSuitHands from '@/assets/avatar/kids/boy/hands-plaid-suit.webp';
-import boyOutfitGridShirtAndJeans from '@/assets/avatar/kids/boy/outfit-grid-shirt-and-jeans.webp';
-import boyOutfitGridShirtAndJeansTop from '@/assets/avatar/kids/boy/outfit-grid-shirt-and-jeans-top.webp';
-import boyOutfitGridShirtAndJeansBottom from '@/assets/avatar/kids/boy/outfit-grid-shirt-and-jeans-bottom.webp';
-import boyOutfitGridShirtAndJeansHands from '@/assets/avatar/kids/boy/hands-grid-shirt-and-jeans.webp';
-import boyOutfitKarateGi from '@/assets/avatar/kids/boy/outfit-karate-gi.webp';
-import boyOutfitKarateGiTop from '@/assets/avatar/kids/boy/outfit-karate-gi-top.webp';
-import boyOutfitKarateGiBottom from '@/assets/avatar/kids/boy/outfit-karate-gi-bottom.webp';
-import boyOutfitKarateGiHands from '@/assets/avatar/kids/boy/hands-karate-gi.webp';
-import boyOutfitPatchJacket from '@/assets/avatar/kids/boy/outfit-patch-jacket.webp';
-import boyOutfitPatchJacketTop from '@/assets/avatar/kids/boy/outfit-patch-jacket-top.webp';
-import boyOutfitPatchJacketBottom from '@/assets/avatar/kids/boy/outfit-patch-jacket-bottom.webp';
-import boyOutfitPatchJacketHands from '@/assets/avatar/kids/boy/hands-patch-jacket.webp';
-import boyOutfitPocketHoodie from '@/assets/avatar/kids/boy/outfit-pocket-hoodie.webp';
-import boyOutfitPocketHoodieTop from '@/assets/avatar/kids/boy/outfit-pocket-hoodie-top.webp';
-import boyOutfitPocketHoodieBottom from '@/assets/avatar/kids/boy/outfit-pocket-hoodie-bottom.webp';
-import boyOutfitPocketHoodieHands from '@/assets/avatar/kids/boy/hands-pocket-hoodie.webp';
-import boyOutfitOpenJacket from '@/assets/avatar/kids/boy/outfit-open-jacket.webp';
-import boyOutfitOpenJacketTop from '@/assets/avatar/kids/boy/outfit-open-jacket-top.webp';
-import boyOutfitOpenJacketBottom from '@/assets/avatar/kids/boy/outfit-open-jacket-bottom.webp';
-import boyOutfitOpenJacketHands from '@/assets/avatar/kids/boy/hands-open-jacket.webp';
-import boyOutfitStarSweater from '@/assets/avatar/kids/boy/outfit-star-sweater.webp';
-import boyOutfitStarSweaterTop from '@/assets/avatar/kids/boy/outfit-star-sweater-top.webp';
-import boyOutfitStarSweaterBottom from '@/assets/avatar/kids/boy/outfit-star-sweater-bottom.webp';
-import boyOutfitStarSweaterHands from '@/assets/avatar/kids/boy/hands-star-sweater.webp';
-import boyOutfitZipHoodie from '@/assets/avatar/kids/boy/outfit-zip-hoodie.webp';
-import boyOutfitZipHoodieTop from '@/assets/avatar/kids/boy/outfit-zip-hoodie-top.webp';
-import boyOutfitZipHoodieBottom from '@/assets/avatar/kids/boy/outfit-zip-hoodie-bottom.webp';
-import boyOutfitZipHoodieHands from '@/assets/avatar/kids/boy/hands-zip-hoodie.webp';
-import boyOutfitButtonJacket from '@/assets/avatar/kids/boy/outfit-button-jacket.webp';
-import boyOutfitButtonJacketTop from '@/assets/avatar/kids/boy/outfit-button-jacket-top.webp';
-import boyOutfitButtonJacketBottom from '@/assets/avatar/kids/boy/outfit-button-jacket-bottom.webp';
-import boyOutfitButtonJacketHands from '@/assets/avatar/kids/boy/hands-button-jacket.webp';
-import boyBody from '@/assets/avatar/kids/boy/body.webp';
 import boyFace from '@/assets/avatar/kids/boy/face.webp';
-import girlBody from '@/assets/avatar/kids/girl/body.webp';
 import girlFace from '@/assets/avatar/kids/girl/face.webp';
 
 import type { Kid } from './options';
 
+/** A garment's shape and shade, and its patterns. */
+interface GarmentSheets {
+  readonly sheet: number;
+  readonly pattern: number;
+}
 export interface KidSheets {
   readonly face: number;
-  readonly body: number;
-  /** Bare legs, under the outfits that come without shoes. */
+  readonly jaw: number;
+  /** Bare legs, under skirts and shorts. */
   readonly legs: number;
-  readonly shoes: readonly { readonly sheet: number; readonly pattern: number }[];
+  readonly shoes: readonly GarmentSheets[];
+  readonly tops: readonly GarmentSheets[];
+  readonly bottoms: readonly GarmentSheets[];
   /** Fire and electricity for each hairstyle, on layers of its own shape. */
   readonly fire: readonly number[];
   readonly electric: readonly number[];
   readonly hair: readonly number[];
-  /** The same hairstyles, cut to tuck under a hat. */
+  /** The same hairstyles, cut to tuck under a hat; one that leaves nothing in sight borrows another's (see `styleUnderHat`). */
   readonly hairUnderHat: readonly number[];
-  readonly outfits: readonly {
-    readonly sheet: number;
-    readonly top: number;
-    readonly bottom: number;
-    /** The outfit's own hand, and then the same hand holding a bag. */
-    readonly hands: number;
-  }[];
+  /** Neon blue strands over each hairstyle, and over it under a hat: the hair behind, then in front. A bald head has none. */
+  readonly neon: readonly (number | undefined)[];
+  readonly neonUnderHat: readonly (number | undefined)[];
 }
 export const kidSheets: Readonly<Record<Kid, KidSheets>> = {
   girl: {
     face: girlFace,
-    body: girlBody,
+    legs: girlLegs,
+    shoes: [
+      { sheet: girlShoesStarSneakers, pattern: girlShoesStarSneakersPattern },
+      { sheet: girlShoesLaceUpBoots, pattern: girlShoesLaceUpBootsPattern },
+      { sheet: girlShoesChunkySneakers, pattern: girlShoesChunkySneakersPattern },
+      { sheet: girlShoesBowFlats, pattern: girlShoesBowFlatsPattern },
+      { sheet: girlShoesFluffyBoots, pattern: girlShoesFluffyBootsPattern },
+      { sheet: girlShoesRainBoots, pattern: girlShoesRainBootsPattern },
+      { sheet: girlShoesSpaceBoots, pattern: girlShoesSpaceBootsPattern },
+    ],
+    tops: [
+      { sheet: girlTopStarBlouse, pattern: girlTopStarBlousePattern },
+      { sheet: girlTopMoonHoodie, pattern: girlTopMoonHoodiePattern },
+      { sheet: girlTopCableKnitSweater, pattern: girlTopCableKnitSweaterPattern },
+      { sheet: girlTopFlutterTop, pattern: girlTopFlutterTopPattern },
+      { sheet: girlTopStarTee, pattern: girlTopStarTeePattern },
+      { sheet: girlTopSoftLongSleeve, pattern: girlTopSoftLongSleevePattern },
+      { sheet: girlTopStarSweater, pattern: girlTopStarSweaterPattern },
+      { sheet: girlTopChunkyCardigan, pattern: girlTopChunkyCardiganPattern },
+      { sheet: girlTopBomberJacket, pattern: girlTopBomberJacketPattern },
+      { sheet: girlTopZipHoodie, pattern: girlTopZipHoodiePattern },
+      { sheet: girlTopDenimJacket, pattern: girlTopDenimJacketPattern },
+      { sheet: girlTopStarDress, pattern: girlTopStarDressPattern },
+      { sheet: girlTopRuffleDress, pattern: girlTopRuffleDressPattern },
+      { sheet: girlTopCollarDress, pattern: girlTopCollarDressPattern },
+      { sheet: girlTopPinafore, pattern: girlTopPinaforePattern },
+      { sheet: girlTopOveralls, pattern: girlTopOverallsPattern },
+      { sheet: girlTopLongOveralls, pattern: girlTopLongOverallsPattern },
+      { sheet: girlTopKarateUniform, pattern: girlTopKarateUniformPattern },
+      { sheet: girlTopPirateOutfit, pattern: girlTopPirateOutfitPattern },
+    ],
+    bottoms: [
+      { sheet: girlBottomWideJeans, pattern: girlBottomWideJeansPattern },
+      { sheet: girlBottomJoggers, pattern: girlBottomJoggersPattern },
+      { sheet: girlBottomCuffedJeans, pattern: girlBottomCuffedJeansPattern },
+      { sheet: girlBottomCargoPants, pattern: girlBottomCargoPantsPattern },
+      { sheet: girlBottomLeggings, pattern: girlBottomLeggingsPattern },
+      { sheet: girlBottomRuffleSkirt, pattern: girlBottomRuffleSkirtPattern },
+      { sheet: girlBottomTwirlSkirt, pattern: girlBottomTwirlSkirtPattern },
+      { sheet: girlBottomButtonSkirt, pattern: girlBottomButtonSkirtPattern },
+      { sheet: girlBottomPleatedSkirt, pattern: girlBottomPleatedSkirtPattern },
+      { sheet: girlBottomPomPomSkirt, pattern: girlBottomPomPomSkirtPattern },
+      { sheet: girlBottomCorduroyPants, pattern: girlBottomCorduroyPantsPattern },
+      { sheet: girlBottomShorts, pattern: girlBottomShortsPattern },
+      { sheet: girlBottomShortOveralls, pattern: girlBottomShortOverallsPattern },
+      { sheet: girlBottomLongOveralls, pattern: girlBottomLongOverallsPattern },
+      { sheet: girlBottomKaratePants, pattern: girlBottomKaratePantsPattern },
+      { sheet: girlBottomPirateSkirt, pattern: girlBottomPirateSkirtPattern },
+    ],
+    jaw: girlJaw,
     fire: [
       girlFireLongWaves,
       girlFireBald,
@@ -458,21 +564,6 @@ export const kidSheets: Readonly<Record<Kid, KidSheets>> = {
       girlElectricBraidedCrown,
       girlElectricGlamourWaves,
     ],
-    legs: girlLegs,
-    shoes: [
-      { sheet: girlShoes, pattern: girlShoesPattern },
-      { sheet: girlShoesStarSneakers, pattern: girlShoesStarSneakersPattern },
-      { sheet: girlShoesChunkySneakers, pattern: girlShoesChunkySneakersPattern },
-      { sheet: girlShoesCanvasSneakers, pattern: girlShoesCanvasSneakersPattern },
-      { sheet: girlShoesTrainers, pattern: girlShoesTrainersPattern },
-      { sheet: girlShoesSlipOns, pattern: girlShoesSlipOnsPattern },
-      { sheet: girlShoesBlackStrapShoes, pattern: girlShoesBlackStrapShoesPattern },
-      { sheet: girlShoesCreamStrapShoes, pattern: girlShoesCreamStrapShoesPattern },
-      { sheet: girlShoesBowBoots, pattern: girlShoesBowBootsPattern },
-      { sheet: girlShoesFluffyBoots, pattern: girlShoesFluffyBootsPattern },
-      { sheet: girlShoesRainBoots, pattern: girlShoesRainBootsPattern },
-      { sheet: girlShoesSpaceBoots, pattern: girlShoesSpaceBootsPattern },
-    ],
     hair: [
       girlHairLongWaves,
       girlHairBald,
@@ -498,6 +589,58 @@ export const kidSheets: Readonly<Record<Kid, KidSheets>> = {
       girlHairRoseBuns,
       girlHairBraidedCrown,
       girlHairGlamourWaves,
+    ],
+    neon: [
+      girlNeonLongWaves,
+      undefined,
+      girlNeonHighPonytail,
+      girlNeonTwoBraids,
+      girlNeonSpaceBuns,
+      girlNeonShortBob,
+      girlNeonLittlePigtails,
+      girlNeonHalfUpPonytail,
+      girlNeonCurlyPigtails,
+      girlNeonLowBun,
+      girlNeonShaggyWaves,
+      girlNeonLowPonytail,
+      girlNeonSpiralCurls,
+      girlNeonCurlyPuffs,
+      girlNeonAfro,
+      girlNeonBoxBraids,
+      girlNeonLocs,
+      girlNeonBraidedPonytail,
+      girlNeonLongStraight,
+      girlNeonSideBraid,
+      girlNeonMessyTopBun,
+      girlNeonRoseBuns,
+      girlNeonBraidedCrown,
+      girlNeonGlamourWaves,
+    ],
+    neonUnderHat: [
+      girlNeonLongWavesHat,
+      undefined,
+      girlNeonHighPonytailHat,
+      girlNeonTwoBraidsHat,
+      girlNeonSpaceBunsHat,
+      girlNeonShortBobHat,
+      girlNeonLittlePigtailsHat,
+      girlNeonHalfUpPonytailHat,
+      girlNeonCurlyPigtailsHat,
+      girlNeonLowBunHat,
+      girlNeonShaggyWavesHat,
+      girlNeonLowPonytailHat,
+      girlNeonSpiralCurlsHat,
+      girlNeonCurlyPuffsHat,
+      girlNeonAfroHat,
+      girlNeonBoxBraidsHat,
+      girlNeonLocsHat,
+      girlNeonBraidedPonytailHat,
+      girlNeonLongStraightHat,
+      girlNeonSideBraidHat,
+      girlNeonMessyTopBunHat,
+      girlNeonRoseBunsHat,
+      girlNeonBraidedCrownHat,
+      girlNeonGlamourWavesHat,
     ],
     hairUnderHat: [
       girlHairLongWavesHat,
@@ -525,144 +668,51 @@ export const kidSheets: Readonly<Record<Kid, KidSheets>> = {
       girlHairBraidedCrownHat,
       girlHairGlamourWavesHat,
     ],
-    outfits: [
-      {
-        sheet: girlOutfitStarBlouse,
-        top: girlOutfitStarBlouseTop,
-        bottom: girlOutfitStarBlouseBottom,
-        hands: girlOutfitStarBlouseHands,
-      },
-      {
-        sheet: girlOutfitCozyKnitAndJeans,
-        top: girlOutfitCozyKnitAndJeansTop,
-        bottom: girlOutfitCozyKnitAndJeansBottom,
-        hands: girlOutfitCozyKnitAndJeansHands,
-      },
-      {
-        sheet: girlOutfitMoonHoodieAndJeans,
-        top: girlOutfitMoonHoodieAndJeansTop,
-        bottom: girlOutfitMoonHoodieAndJeansBottom,
-        hands: girlOutfitMoonHoodieAndJeansHands,
-      },
-      {
-        sheet: girlOutfitYogaSet,
-        top: girlOutfitYogaSetTop,
-        bottom: girlOutfitYogaSetBottom,
-        hands: girlOutfitYogaSetHands,
-      },
-      {
-        sheet: girlOutfitWrapYogaSet,
-        top: girlOutfitWrapYogaSetTop,
-        bottom: girlOutfitWrapYogaSetBottom,
-        hands: girlOutfitWrapYogaSetHands,
-      },
-      {
-        sheet: girlOutfitTeeAndDenimSkirt,
-        top: girlOutfitTeeAndDenimSkirtTop,
-        bottom: girlOutfitTeeAndDenimSkirtBottom,
-        hands: girlOutfitTeeAndDenimSkirtHands,
-      },
-      {
-        sheet: girlOutfitCollarDress,
-        top: girlOutfitCollarDressTop,
-        bottom: girlOutfitCollarDressBottom,
-        hands: girlOutfitCollarDressHands,
-      },
-      {
-        sheet: girlOutfitRuffleDress,
-        top: girlOutfitRuffleDressTop,
-        bottom: girlOutfitRuffleDressBottom,
-        hands: girlOutfitRuffleDressHands,
-      },
-      {
-        sheet: girlOutfitPomPomKnitSet,
-        top: girlOutfitPomPomKnitSetTop,
-        bottom: girlOutfitPomPomKnitSetBottom,
-        hands: girlOutfitPomPomKnitSetHands,
-      },
-      {
-        sheet: girlOutfitKarateUniform,
-        top: girlOutfitKarateUniformTop,
-        bottom: girlOutfitKarateUniformBottom,
-        hands: girlOutfitKarateUniformHands,
-      },
-      {
-        sheet: girlOutfitStarDress,
-        top: girlOutfitStarDressTop,
-        bottom: girlOutfitStarDressBottom,
-        hands: girlOutfitStarDressHands,
-      },
-      {
-        sheet: girlOutfitStarSweater,
-        top: girlOutfitStarSweaterTop,
-        bottom: girlOutfitStarSweaterBottom,
-        hands: girlOutfitStarSweaterHands,
-      },
-      {
-        sheet: girlOutfitStarJacket,
-        top: girlOutfitStarJacketTop,
-        bottom: girlOutfitStarJacketBottom,
-        hands: girlOutfitStarJacketHands,
-      },
-      {
-        sheet: girlOutfitOveralls,
-        top: girlOutfitOverallsTop,
-        bottom: girlOutfitOverallsBottom,
-        hands: girlOutfitOverallsHands,
-      },
-      {
-        sheet: girlOutfitLayeredTee,
-        top: girlOutfitLayeredTeeTop,
-        bottom: girlOutfitLayeredTeeBottom,
-        hands: girlOutfitLayeredTeeHands,
-      },
-      {
-        sheet: girlOutfitZipHoodie,
-        top: girlOutfitZipHoodieTop,
-        bottom: girlOutfitZipHoodieBottom,
-        hands: girlOutfitZipHoodieHands,
-      },
-      {
-        sheet: girlOutfitPinafore,
-        top: girlOutfitPinaforeTop,
-        bottom: girlOutfitPinaforeBottom,
-        hands: girlOutfitPinaforeHands,
-      },
-      {
-        sheet: girlOutfitStarSweaterAndJeans,
-        top: girlOutfitStarSweaterAndJeansTop,
-        bottom: girlOutfitStarSweaterAndJeansBottom,
-        hands: girlOutfitStarSweaterAndJeansHands,
-      },
-      {
-        sheet: girlOutfitHoodieAndJoggers,
-        top: girlOutfitHoodieAndJoggersTop,
-        bottom: girlOutfitHoodieAndJoggersBottom,
-        hands: girlOutfitHoodieAndJoggersHands,
-      },
-      {
-        sheet: girlOutfitBlouseAndWidePants,
-        top: girlOutfitBlouseAndWidePantsTop,
-        bottom: girlOutfitBlouseAndWidePantsBottom,
-        hands: girlOutfitBlouseAndWidePantsHands,
-      },
-      {
-        sheet: girlOutfitJacketAndCargoPants,
-        top: girlOutfitJacketAndCargoPantsTop,
-        bottom: girlOutfitJacketAndCargoPantsBottom,
-        hands: girlOutfitJacketAndCargoPantsHands,
-      },
-      {
-        sheet: girlOutfitLongOveralls,
-        top: girlOutfitLongOverallsTop,
-        bottom: girlOutfitLongOverallsBottom,
-        hands: girlOutfitLongOverallsHands,
-      },
-    ],
   },
   boy: {
     face: boyFace,
-    body: boyBody,
+    legs: boyLegs,
+    shoes: [
+      { sheet: boyShoesWhiteSneakers, pattern: boyShoesWhiteSneakersPattern },
+      { sheet: boyShoesHighTops, pattern: boyShoesHighTopsPattern },
+      { sheet: boyShoesRunningShoes, pattern: boyShoesRunningShoesPattern },
+      { sheet: boyShoesLoafers, pattern: boyShoesLoafersPattern },
+      { sheet: boyShoesAdventureBoots, pattern: boyShoesAdventureBootsPattern },
+      { sheet: boyShoesRainBoots, pattern: boyShoesRainBootsPattern },
+    ],
+    tops: [
+      { sheet: boyTopZipHoodie, pattern: boyTopZipHoodiePattern },
+      { sheet: boyTopStarJacket, pattern: boyTopStarJacketPattern },
+      { sheet: boyTopPoloShirt, pattern: boyTopPoloShirtPattern },
+      { sheet: boyTopFleeceDenimJacket, pattern: boyTopFleeceDenimJacketPattern },
+      { sheet: boyTopVarsityJacket, pattern: boyTopVarsityJacketPattern },
+      { sheet: boyTopFlannelShirt, pattern: boyTopFlannelShirtPattern },
+      { sheet: boyTopStarSweatshirt, pattern: boyTopStarSweatshirtPattern },
+      { sheet: boyTopSportyTee, pattern: boyTopSportyTeePattern },
+      { sheet: boyTopQuarterZipSweater, pattern: boyTopQuarterZipSweaterPattern },
+      { sheet: boyTopSuitJacket, pattern: boyTopSuitJacketPattern },
+      { sheet: boyTopWolfPoloLook, pattern: boyTopWolfPoloLookPattern },
+      { sheet: boyTopKarateUniform, pattern: boyTopKarateUniformPattern },
+      { sheet: boyTopPirateOutfit, pattern: boyTopPirateOutfitPattern },
+      { sheet: boyTopBasketballSet, pattern: boyTopBasketballSetPattern },
+    ],
+    bottoms: [
+      { sheet: boyBottomSlacks, pattern: boyBottomSlacksPattern },
+      { sheet: boyBottomCargoPants, pattern: boyBottomCargoPantsPattern },
+      { sheet: boyBottomPleatedPants, pattern: boyBottomPleatedPantsPattern },
+      { sheet: boyBottomChinos, pattern: boyBottomChinosPattern },
+      { sheet: boyBottomSuitPants, pattern: boyBottomSuitPantsPattern },
+      { sheet: boyBottomCuffedJeans, pattern: boyBottomCuffedJeansPattern },
+      { sheet: boyBottomStraightJeans, pattern: boyBottomStraightJeansPattern },
+      { sheet: boyBottomJoggers, pattern: boyBottomJoggersPattern },
+      { sheet: boyBottomShorts, pattern: boyBottomShortsPattern },
+      { sheet: boyBottomSportShorts, pattern: boyBottomSportShortsPattern },
+      { sheet: boyBottomRolledChinos, pattern: boyBottomRolledChinosPattern },
+      { sheet: boyBottomKaratePants, pattern: boyBottomKaratePantsPattern },
+      { sheet: boyBottomPiratePants, pattern: boyBottomPiratePantsPattern },
+      { sheet: boyBottomBasketballShorts, pattern: boyBottomBasketballShortsPattern },
+    ],
+    jaw: boyJaw,
     fire: [
       boyFireMessy,
       boyFireBald,
@@ -715,18 +765,6 @@ export const kidSheets: Readonly<Record<Kid, KidSheets>> = {
       boyElectricLongLocs,
       boyElectricBuzzCut,
     ],
-    legs: boyLegs,
-    shoes: [
-      { sheet: boyShoes, pattern: boyShoesPattern },
-      { sheet: boyShoesTrainers, pattern: boyShoesTrainersPattern },
-      { sheet: boyShoesHighTops, pattern: boyShoesHighTopsPattern },
-      { sheet: boyShoesWhiteSneakers, pattern: boyShoesWhiteSneakersPattern },
-      { sheet: boyShoesDressShoes, pattern: boyShoesDressShoesPattern },
-      { sheet: boyShoesSlipOns, pattern: boyShoesSlipOnsPattern },
-      { sheet: boyShoesFluffyBoots, pattern: boyShoesFluffyBootsPattern },
-      { sheet: boyShoesRainBoots, pattern: boyShoesRainBootsPattern },
-      { sheet: boyShoesSpaceBoots, pattern: boyShoesSpaceBootsPattern },
-    ],
     hair: [
       boyHairMessy,
       boyHairBald,
@@ -753,6 +791,58 @@ export const kidSheets: Readonly<Record<Kid, KidSheets>> = {
       boyHairLongLocs,
       boyHairBuzzCut,
     ],
+    neon: [
+      boyNeonMessy,
+      undefined,
+      boyNeonLongCurtains,
+      boyNeonSideSweep,
+      boyNeonSlickBack,
+      boyNeonSpiky,
+      boyNeonSpikyTop,
+      boyNeonBowlCut,
+      boyNeonLowPonytail,
+      boyNeonMessyHalfUp,
+      boyNeonSidePart,
+      boyNeonFluffyCurtains,
+      boyNeonBigSpikes,
+      boyNeonCurlyTop,
+      boyNeonShortCoils,
+      boyNeonAfro,
+      boyNeonCornrows,
+      boyNeonDreadPonytail,
+      boyNeonTwoCornrowBraids,
+      boyNeonTwists,
+      boyNeonCurlyMohawk,
+      boyNeonBraidedBun,
+      boyNeonLongLocs,
+      boyNeonBuzzCut,
+    ],
+    neonUnderHat: [
+      boyNeonMessyHat,
+      undefined,
+      boyNeonLongCurtainsHat,
+      boyNeonSideSweepHat,
+      boyNeonSlickBackHat,
+      boyNeonSpikyHat,
+      boyNeonSlickBackHat,
+      boyNeonBowlCutHat,
+      boyNeonLowPonytailHat,
+      boyNeonMessyHalfUpHat,
+      boyNeonSlickBackHat,
+      boyNeonFluffyCurtainsHat,
+      boyNeonBigSpikesHat,
+      boyNeonCurlyTopHat,
+      boyNeonCurlyTopHat,
+      boyNeonCurlyTopHat,
+      boyNeonCornrowsHat,
+      boyNeonDreadPonytailHat,
+      boyNeonTwoCornrowBraidsHat,
+      boyNeonTwistsHat,
+      boyNeonCurlyMohawkHat,
+      boyNeonBraidedBunHat,
+      boyNeonLongLocsHat,
+      boyNeonBuzzCutHat,
+    ],
     hairUnderHat: [
       boyHairMessyHat,
       boyHairBaldHat,
@@ -760,16 +850,16 @@ export const kidSheets: Readonly<Record<Kid, KidSheets>> = {
       boyHairSideSweepHat,
       boyHairSlickBackHat,
       boyHairSpikyHat,
-      boyHairSpikyTopHat,
+      boyHairSlickBackHat,
       boyHairBowlCutHat,
       boyHairLowPonytailHat,
       boyHairMessyHalfUpHat,
-      boyHairSidePartHat,
+      boyHairSlickBackHat,
       boyHairFluffyCurtainsHat,
       boyHairBigSpikesHat,
       boyHairCurlyTopHat,
-      boyHairShortCoilsHat,
-      boyHairAfroHat,
+      boyHairCurlyTopHat,
+      boyHairCurlyTopHat,
       boyHairCornrowsHat,
       boyHairDreadPonytailHat,
       boyHairTwoCornrowBraidsHat,
@@ -778,86 +868,6 @@ export const kidSheets: Readonly<Record<Kid, KidSheets>> = {
       boyHairBraidedBunHat,
       boyHairLongLocsHat,
       boyHairBuzzCutHat,
-    ],
-    outfits: [
-      {
-        sheet: boyOutfitStarHoodie,
-        top: boyOutfitStarHoodieTop,
-        bottom: boyOutfitStarHoodieBottom,
-        hands: boyOutfitStarHoodieHands,
-      },
-      {
-        sheet: boyOutfitGymSet,
-        top: boyOutfitGymSetTop,
-        bottom: boyOutfitGymSetBottom,
-        hands: boyOutfitGymSetHands,
-      },
-      {
-        sheet: boyOutfitBasketballSet,
-        top: boyOutfitBasketballSetTop,
-        bottom: boyOutfitBasketballSetBottom,
-        hands: boyOutfitBasketballSetHands,
-      },
-      {
-        sheet: boyOutfitFluffyDenimJacket,
-        top: boyOutfitFluffyDenimJacketTop,
-        bottom: boyOutfitFluffyDenimJacketBottom,
-        hands: boyOutfitFluffyDenimJacketHands,
-      },
-      {
-        sheet: boyOutfitPlaidSuit,
-        top: boyOutfitPlaidSuitTop,
-        bottom: boyOutfitPlaidSuitBottom,
-        hands: boyOutfitPlaidSuitHands,
-      },
-      {
-        sheet: boyOutfitGridShirtAndJeans,
-        top: boyOutfitGridShirtAndJeansTop,
-        bottom: boyOutfitGridShirtAndJeansBottom,
-        hands: boyOutfitGridShirtAndJeansHands,
-      },
-      {
-        sheet: boyOutfitKarateGi,
-        top: boyOutfitKarateGiTop,
-        bottom: boyOutfitKarateGiBottom,
-        hands: boyOutfitKarateGiHands,
-      },
-      {
-        sheet: boyOutfitPatchJacket,
-        top: boyOutfitPatchJacketTop,
-        bottom: boyOutfitPatchJacketBottom,
-        hands: boyOutfitPatchJacketHands,
-      },
-      {
-        sheet: boyOutfitPocketHoodie,
-        top: boyOutfitPocketHoodieTop,
-        bottom: boyOutfitPocketHoodieBottom,
-        hands: boyOutfitPocketHoodieHands,
-      },
-      {
-        sheet: boyOutfitOpenJacket,
-        top: boyOutfitOpenJacketTop,
-        bottom: boyOutfitOpenJacketBottom,
-        hands: boyOutfitOpenJacketHands,
-      },
-      {
-        sheet: boyOutfitStarSweater,
-        top: boyOutfitStarSweaterTop,
-        bottom: boyOutfitStarSweaterBottom,
-        hands: boyOutfitStarSweaterHands,
-      },
-      {
-        sheet: boyOutfitZipHoodie,
-        top: boyOutfitZipHoodieTop,
-        bottom: boyOutfitZipHoodieBottom,
-        hands: boyOutfitZipHoodieHands,
-      },
-      {
-        sheet: boyOutfitButtonJacket,
-        top: boyOutfitButtonJacketTop,
-        bottom: boyOutfitButtonJacketBottom,
-        hands: boyOutfitButtonJacketHands,
-      },
     ],
   },
 };
