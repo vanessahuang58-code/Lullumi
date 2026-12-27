@@ -14,14 +14,17 @@ import { Twinkle } from './Twinkle';
 import { useHydrated } from './useHydrated';
 import { useWorldMood } from './worldMood';
 
-/** Seconds each sky stays before it starts to change (twice that at the ends, where it turns back). */
+/** Seconds the galaxy and the day stay, half before and half after the change turns back. */
 const holdSeconds = 60;
 
-/** Seconds one sky takes to turn into the next: too slow to see happening. */
-const fadeSeconds = 270;
+/** Seconds one sky takes to turn into the next, so galaxy to sunrise to day takes a minute. */
+const fadeSeconds = 30;
 
-/** Seconds from galaxy to day: three holds with a fade between each. */
-const dawnSeconds = 3 * holdSeconds + 2 * fadeSeconds;
+/** How often a second the colors move: each step is under half a percent, too small to see. */
+const stepsASecond = 8;
+
+/** Seconds from the middle of one hold to the middle of the other. */
+const dawnSeconds = holdSeconds + 2 * fadeSeconds;
 
 const at = (seconds: number) => `${(seconds / dawnSeconds) * 100}%` as const;
 
@@ -164,12 +167,11 @@ const dawn = css.create({
     animationDuration: `${dawnSeconds}s`,
     animationIterationCount: 'infinite',
     animationDirection: 'alternate',
-    // Each fade moves one tiny step a second, under half a percent: too small to see, and
-    // the screen redraws once a second instead of sixty times.
-    animationTimingFunction: steps(fadeSeconds),
+    // In tiny steps, so the screen redraws 8 times a second instead of 60.
+    animationTimingFunction: steps(fadeSeconds * stepsASecond),
   },
   // As if the way from galaxy to day had just ended.
   fromDay: { animationDelay: `-${dawnSeconds}s` },
-  sunrise: { animationName: comesUp(holdSeconds) },
-  day: { animationName: comesUp(2 * holdSeconds + fadeSeconds) },
+  sunrise: { animationName: comesUp(holdSeconds / 2) },
+  day: { animationName: comesUp(holdSeconds / 2 + fadeSeconds) },
 });

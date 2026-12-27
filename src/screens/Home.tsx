@@ -14,8 +14,8 @@ import { useModeChoice } from '@/modes/useModeChoice';
 import { StickerShelf } from '@/modes/StickerShelf';
 import { getReaderSettings } from '@/reader/settings';
 import { getSafetyLog, needsGrownUp } from '@/safety/safetyNotes';
-import { BookPeek } from '@/stories/Bookshelf';
 import { moodList, moods, stories, type Mood } from '@/stories/catalog';
+import { ShelfRow } from '@/stories/ShelfRow';
 import { Band } from '@/ui/Band';
 import { BouncyHeading } from '@/ui/BouncyHeading';
 import { glow, GlowHeading } from '@/ui/GlowHeading';
@@ -33,7 +33,7 @@ import { HomeWelcome } from './HomeWelcome';
 import { VibeTile } from './VibeTile';
 
 /** At most this many books show on the home page; "See all" opens the rest. */
-const shelfPeek = 8;
+const shelfPeek = 12;
 
 /**
  * The front page, for a family's first visit and every one after: what Lullumi
@@ -164,19 +164,25 @@ function VibePicker({ onPick }: { readonly onPick?: (mood: Mood) => void }) {
       </Stack>
 
       {mood && (
-        <Stack gap="3">
-          <Inline justify="between" align="center">
+        <ShelfRow
+          name={moods[mood].vibe}
+          title={
             <GlowHeading level="2" size="md">
               {moods[mood].icon} {moods[mood].vibe}
             </GlowHeading>
+          }
+          beside={
             <Link href={{ pathname: '/library', params: { mood } }} asChild>
-              <Button variant="ghost" tone="accent" size="sm">
+              <Button variant="ghost" tone="accent" size="sm" style={styles.seeAll}>
                 See all
               </Button>
             </Link>
-          </Inline>
-          <BookPeek stories={stories.filter((s) => s.mood === mood).slice(0, shelfPeek)} />
-        </Stack>
+          }
+          books={stories
+            .filter((story) => story.mood === mood)
+            .slice(0, shelfPeek)
+            .map((story) => ({ story }))}
+        />
       )}
     </Stack>
   );
@@ -260,5 +266,6 @@ const styles = StyleSheet.create({
     lineHeight: fluid(27, 2, 37),
     maxWidth: fluid(440, 34, 620),
   },
+  seeAll: { alignSelf: 'center' },
   center: { textAlign: 'center' },
 });

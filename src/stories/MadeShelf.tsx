@@ -5,7 +5,6 @@ import { pictureOf } from '@/storyMaker/pictures';
 
 import { shelfBlurb, type Mood, type Story } from './catalog';
 import { ShelfRow } from './ShelfRow';
-import { StoryCard } from './StoryCard';
 
 /** The stories this family made, newest first, or only those of one mood; no row until there is one. */
 export function MadeShelf({ mood }: { readonly mood?: Mood }) {
@@ -13,15 +12,13 @@ export function MadeShelf({ mood }: { readonly mood?: Mood }) {
   const shown = mood ? made.filter(({ story }) => story.mood === mood) : made;
   if (shown.length === 0) return null;
   return (
-    <ShelfRow name="✨ Stories You Made" count={shown.length}>
-      {shown.map((one) => (
-        <StoryCard
-          key={one.id}
-          story={onShelf(one)}
-          href={{ pathname: '/make', params: { story: one.id } }}
-        />
-      ))}
-    </ShelfRow>
+    <ShelfRow
+      name="✨ Stories You Made"
+      books={shown.map((one) => ({
+        story: onShelf(one),
+        href: { pathname: '/make', params: { story: one.id } },
+      }))}
+    />
   );
 }
 
