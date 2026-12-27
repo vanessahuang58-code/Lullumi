@@ -1,0 +1,48 @@
+# Books that star the visitor's child
+
+Each of these books can show any child: 7 hairstyles or none, 5 hair colors, 6 skin tones, and glasses, all in the book's own style. Nothing is painted while the family waits. The site lays finished pieces over a hairless copy of each page.
+
+## The pieces
+
+`src/heroes/heroArt.ts` stacks them, back to front:
+
+| Piece                         | What it is                                                                     |
+| ----------------------------- | ------------------------------------------------------------------------------ |
+| `page-NN`                     | The page with the child's hair taken off and the background filled in          |
+| `skin-NN-T`                   | The child's skin in tone T                                                     |
+| `outfit-NN`, `bare-NN-T`      | A second outfit, only in a book that has two                                   |
+| `back-NN-O-style-color`       | Hair behind the shoulders, cut around the child                                |
+| `glasses`, `hair-style-color` | Drawn once on one head, then moved to each page's head by `head: [a, b, x, y]` |
+| `near-NN`                     | Things that stand in front of the hair, such as a friend's ears                |
+| `hand-NN-T`                   | Ears and raised hands, which hair never covers                                 |
+
+The pictures are in `assets/heroes/<story id>/`, and `src/heroes/books/<story id>.json` says where each one goes. A page without the child has only `page-NN`. The pull request preview uploads new pieces.
+
+## Setting up
+
+```sh
+python3 -m venv v && v/bin/pip install "torch<2.16" opencv-python-headless scipy skia-python
+curl -LO https://github.com/Sanster/models/releases/download/add_big_lama/big-lama.pt
+export LAMA=$PWD/big-lama.pt PYTHONPATH=<repo>/scripts/heroes OMP_NUM_THREADS=1
+```
+
+Run everything from a work folder outside the repository. LaMa needs a torch older than 2.16, which still has `jit.load`, and at most three runs at a time.
+
+## Making a book
+
+`butterfly.py` is the example to copy.
+
+1. **Trace.** `trace.py <story id> out.jpg page,x,y,size …` enlarges parts of a page under a grid to read points from. Tracing beats guessing outlines from color.
+2. **Match the heads.** `MARK` holds the same few face points on every page. `AT` is worked out from them.
+3. **Describe each page.** `BODY` and `NEAR` say what stands in front of the hair, `FACE` and `BROW` what to keep, `REACH` and `NOTSKIN` where skin can and can't be, and `HANDS` which hands stay in front.
+4. **Make the pages.** `python butterfly.py [pages]` writes the hairless pages and masks. `looks.py page,style,color,tone,glasses …` tries hair on them.
+5. **Draw the hair.** `flat.py` draws it in this book's flat style, and `hair.py` in the dinosaur book's outlined style.
+6. **Export.** `python export.py butterfly` writes the pieces and the JSON. Run Prettier on the JSON, add the book to `src/heroes/books/index.ts`, and run `yarn jest src/heroes`.
+7. **Look.** `closeup.py <story id> "('big',0,5,0,1)" page,x,y,size …` shows the finished layers. Check every page in the darkest skin with black hair, the fairest skin with blonde hair, no hair, and glasses. Then `walk.mjs` reads the whole book in the built site.
+
+## What went wrong before
+
+- Fill the background with the whole child and the friends beside them masked, at 0.4 size, then put the friends back from the original. Masking the hair alone leaves ghosts of it.
+- A mask with holes at the eyes or mouth lets hair behind the head show through them.
+- Brown shoes, orange fur and wooden handles pass for skin. `REACH` and `NOTSKIN` keep them out.
+- The dinosaur book was made first, with its own scripts: `dino.py`, `skin.py`, `hair.py`, `body.py`, `shorts.py` and `export_dino.py`. The butterfly book shares `skin.py` and parts of `dino.py` and `export_dino.py`.

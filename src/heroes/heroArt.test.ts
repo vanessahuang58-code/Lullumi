@@ -60,9 +60,10 @@ describe('HeroArt', () => {
     views: { face: [1, 0, 0, 600], whole: [1, 0, 0, 1200] },
     glasses: box,
     hair: { long: box },
-    pages: [{ head: [0, 1, 0, heroPageSide], skin: box, near: box, back: { long: [box] } }],
+    pages: [{ head: [0, 1, 0, heroPageSide], skin: box, near: box, back: { long: [box] } }, {}],
     pieces: {
       'page-01': 'p',
+      'page-02': 'q',
       'skin-01-0': 's',
       'back-01-0-long-blonde': 'b',
       glasses: 'g',
@@ -76,6 +77,10 @@ describe('HeroArt', () => {
       .layers(0, look)
       .map(({ source }) => /page-00\.(\w+)\.webp$/.exec(source)![1]);
     expect(prints).toEqual(['p', 's', 'b', 'g', 'h', 'n']);
+  });
+
+  it('shows a page without the child as it is', () => {
+    expect(art.layers(1, look)).toHaveLength(1);
   });
 
   it('leaves out hair and glasses the child doesn’t wear', () => {

@@ -7,6 +7,13 @@ import type { HeroDrawings } from '../heroArt';
 export const heroBooks: ReadonlyMap<string, () => Promise<{ readonly default: HeroDrawings }>> =
   new Map([
     [
+      'butterflys-big-change',
+      () =>
+        import('./butterflys-big-change.json') as unknown as Promise<{
+          default: HeroDrawings;
+        }>,
+    ],
+    [
       'dinosaur-who-ate-the-homework',
       () =>
         import('./dinosaur-who-ate-the-homework.json') as unknown as Promise<{

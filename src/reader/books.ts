@@ -141,7 +141,8 @@ export async function loadBook(id: string, language: Language = 'en'): Promise<B
   const painted = paintedPages.get(id);
   if (painted && drawings) {
     const cast = new HeroArt(id, drawings);
-    return { ...read, pictures: painted, moving, cast, hero: 'cast' };
+    // The drawn answers hold another child, so the cards show each answer's emoji instead.
+    return { ...read, answers: undefined, pictures: painted, moving, cast, hero: 'cast' };
   }
   if (painted) return { ...read, pictures: painted, moving };
   const cover = drawnCover(id);

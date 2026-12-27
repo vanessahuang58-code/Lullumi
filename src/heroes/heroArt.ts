@@ -26,7 +26,7 @@ interface HeroPage {
   readonly back: Readonly<Partial<Record<HeroHair, readonly Box[]>>>;
 }
 
-/** A book's pieces, as scripts/heroes/export.py writes them. */
+/** A book's pieces, as the scripts in scripts/heroes/ write them. */
 export interface HeroDrawings {
   /** Close views of the child: the page (from 1), then the square on it, [x, y, side]. */
   readonly views: Readonly<Record<HeroView, readonly number[]>>;
@@ -34,7 +34,8 @@ export interface HeroDrawings {
   readonly outfits?: readonly string[];
   readonly glasses: Box;
   readonly hair: Readonly<Partial<Record<HeroHair, Box>>>;
-  readonly pages: readonly HeroPage[];
+  /** Every page, with nothing for one the child isn't on. */
+  readonly pages: readonly (HeroPage | { readonly head?: undefined })[];
   /** Each piece's fingerprint, by its name in assets/heroes/<story id>/. */
   readonly pieces: Readonly<Record<string, string>>;
 }
@@ -78,6 +79,8 @@ export class HeroArt {
     const { pages, hair, glasses } = this.drawings;
     const place = pages[page]!;
     const nn = String(page + 1).padStart(2, '0');
+    const whole = this.piece(`page-${nn}`, [0, 0, heroPageSide, heroPageSide]);
+    if (!place.head) return [whole];
     const color = heroHairColors[look.hairColor]!;
     const second = look.outfit === 1 && place.outfit !== undefined;
 
@@ -85,7 +88,7 @@ export class HeroArt {
     const backAt = second && back?.[1] ? 1 : 0;
     const front = hair[look.hair];
     return [
-      this.piece(`page-${nn}`, [0, 0, heroPageSide, heroPageSide]),
+      whole,
       this.piece(`skin-${nn}-${look.skin}`, place.skin),
       ...(second ? [this.piece(`outfit-${nn}`, place.outfit)] : []),
       ...(second && place.bare ? [this.piece(`bare-${nn}-${look.skin}`, place.bare)] : []),

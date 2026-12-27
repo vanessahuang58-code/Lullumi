@@ -1,0 +1,131 @@
+"""Writes a flat book's hero pictures and where they go: export.py butterfly"""
+
+import importlib, sys, os, json, hashlib, shutil, cv2, numpy as np, flat
+from multiprocessing import Pool
+from export_dino import crop, box, cut, soft, recolor, TONES, R
+
+B = importlib.import_module(sys.argv[1])
+ID = B.ID
+D = f"{R}/assets/heroes/{ID}"
+O = B.O
+AT = B.AT
+BACK = ("bob", "long")
+Z = flat.Z
+
+
+def save(name, im, q=86):
+    cv2.imwrite(f"{D}/{name}.webp", im.clip(0, 255).astype(np.uint8), [cv2.IMWRITE_WEBP_QUALITY, q])
+
+
+def sheet(s):
+    ims = {
+        c: (flat.glasses()[1] if s == "glasses" else flat.STYLES[s](c)[1])
+        for c in (["black"] if s == "glasses" else flat.PAL)
+    }
+    x0, y0, x1, y1 = crop(ims["black"][..., 3], 4)
+    x0 -= x0 % 2
+    y0 -= y0 % 2
+    x1 -= (x1 - x0) % 2
+    y1 -= (y1 - y0) % 2
+    b = [x0 // Z, y0 // Z, (x1 - x0) // Z, (y1 - y0) // Z]
+    for c, im in ims.items():
+        t = im[y0:y1, x0:x1].astype(np.float32)
+        k = cv2.resize(t, (b[2], b[3]), interpolation=cv2.INTER_AREA)
+        save(f"hair-{s}-{c}" if s != "glasses" else "glasses", k, 90)
+    return s, [int(v) for v in b]
+
+
+def warp(l, at, sh):
+    k = l.astype(np.float32)
+    k[..., :3] *= k[..., 3:] / 255
+    return cv2.warpAffine(
+        cv2.GaussianBlur(k, (0, 0), 0.7),
+        np.float32([[at[0] / Z, at[1] / Z, at[2]], [-at[1] / Z, at[0] / Z, at[3]]]),
+        sh[::-1],
+        flags=cv2.INTER_AREA,
+    )
+
+
+def page(p):
+    if p not in AT:
+        save(f"page-{p:02d}", cv2.imread(B.B % p), 90)
+        return {}
+    a = cv2.imread(O + f"bald{p}.png")
+    sh = a.shape[:2]
+    m = cv2.imread(O + f"skin{p}.png", 0)
+    pg = {"head": [round(float(v), 4) for v in AT[p]]}
+    save(f"page-{p:02d}", a, 88)
+    x, y = np.int32(B.put(np.array(B.BASE_AT, float), AT[p]))
+    base = np.median(a[y - 8 : y + 8, x - 8 : x + 8].reshape(-1, 3), 0)
+    b = crop(m)
+    pg["skin"] = box(b)
+    for i, t in enumerate(TONES):
+        save(f"skin-{p:02d}-{i}", cut(recolor(a, m.astype(np.float32) / 255, t, base), soft(m), b))
+    n = cv2.imread(O + f"near{p}.png", 0)
+    q = np.zeros(sh, np.uint8)
+    cv2.fillPoly(
+        q,
+        [
+            np.int32(
+                B.put(np.array([(480, 150), (1080, 150), (1080, 860), (480, 860)], float), AT[p])
+            )
+        ],
+        1,
+    )
+    n = n * q
+    if n.max() > 0:
+        b = crop(n)
+        pg["near"] = box(b)
+        save(f"near-{p:02d}", cut(a, n, b))
+    q = cv2.imread(O + f"hand{p}.png", 0)
+    if q.max() > 0:
+        b = crop(q)
+        pg["hand"] = box(b)
+        for i, t in enumerate(TONES):
+            save(
+                f"hand-{p:02d}-{i}",
+                cut(recolor(a, m.astype(np.float32) / 255, t, base), q.astype(np.float32), b),
+            )
+    h = cv2.imread(O + f"hero{p}.png", 0).astype(np.float32) / 255
+    pg["back"] = {}
+    for st in BACK:
+        ws = {c: warp(flat.STYLES[st](c)[0], AT[p], sh) for c in flat.PAL}
+        b = crop(ws["black"][..., 3] * (1 - h))
+        pg["back"][st] = [box(b)]
+        for c, w in ws.items():
+            save(
+                f"back-{p:02d}-0-{st}-{c}",
+                cut(w[..., :3] / np.maximum(w[..., 3:] / 255, 1e-3), w[..., 3] * (1 - h), b),
+            )
+    return pg
+
+
+def job(j):
+    cv2.setNumThreads(1)
+    return page(j) if isinstance(j, int) else sheet(j)
+
+
+if __name__ == "__main__":
+    shutil.rmtree(D, ignore_errors=True)
+    os.makedirs(D)
+    P = range(1, B.COUNT + 1)
+    with Pool(4) as e:
+        got = e.map(job, [*P, *flat.STYLES, "glasses"], chunksize=1)
+    n = len(P)
+    sheets = dict(got[n:])
+    F = f"{R}/src/heroes/books/{ID}.json"
+    pieces = {
+        f[:-5]: hashlib.sha256(open(f"{D}/{f}", "rb").read()).hexdigest()[:10]
+        for f in sorted(os.listdir(D))
+    }
+    json.dump(
+        {
+            "views": B.VIEWS,
+            "glasses": sheets.pop("glasses"),
+            "hair": sheets,
+            "pages": got[:n],
+            "pieces": pieces,
+        },
+        open(F, "w"),
+    )
+    print(len(pieces), sum(os.path.getsize(f"{D}/{f}") for f in os.listdir(D)) / 1e6, "MB")
