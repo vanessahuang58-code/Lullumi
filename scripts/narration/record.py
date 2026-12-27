@@ -24,7 +24,7 @@ out. The stand-ins start and end on a stopped breath, so the cuts fall in silenc
 cut the same way out of a sentence, and once more as a sentence's last word. Names are saved
 many to a file, so the file a page asks for never tells the site the child's name.
 """
-import base64, hashlib, json, os, re, subprocess, sys, unicodedata
+import base64, difflib, hashlib, itertools, json, os, re, subprocess, sys, unicodedata
 
 import numpy as np
 import sherpa_onnx
@@ -93,7 +93,8 @@ def hear(sound):
 
 
 # The recognizer's spelling of words that sound the same.
-SPELLINGS = {'cosy': 'cozy', 'nanny': 'nani', 'grey': 'gray'}
+SPELLINGS = {'cosy': 'cozy', 'nanny': 'nani', 'grey': 'gray', 'pyjamas': 'pajamas', 'colour': 'color',
+             'coloured': 'colored', 'colourful': 'colorful', 'mamma': 'mama', 'mammas': 'mamas'}
 
 
 def plain(text):
@@ -169,14 +170,17 @@ def edges(sound):
     return (loud[0], loud[-1] + 1) if loud.size else (0, 0)
 
 
-def cut_out(sound, heard, at):
-    """Where the stand-in heard at `at` starts and ends, as sample numbers."""
+def cut_out(sound, heard, at, which):
+    """Where the stand-in heard at `at` starts and ends, as sample numbers.
+
+    `which` of the silences near its start to take: -1 is the last, 0 the first.
+    """
     begins = heard[at][1]
     if at == 0:
         start = 0
     else:
         # The silence of its first letter, or the pause before it.
-        start = hushes(sound, max(begins - 0.16, heard[at - 1][1] + 0.06), begins + 0.18)[-1][0]
+        start = hushes(sound, max(begins - 0.16, heard[at - 1][1] + 0.06), begins + 0.18)[which][0]
     if at + 1 == len(heard):
         return start, len(sound)
     # Past the click its last letter can end with.
@@ -195,32 +199,56 @@ def sentence_pieces(sentence):
         sound, heard, right = best(sentence)
         return [sound], right, heard
     slots = re.findall(r"\{name\}([’']s)?(?=([.!?…]*))", sentence)
-    for stand_in in STAND_INS:
-        sound, heard, right = best(sentence.replace(NAME, stand_in))
+    texts = re.split(r"\{name\}(?:[’']s)?", sentence)
+    best_cut = None
+    said = {}
+    # As written first. Where the stand-in runs into the next word ("Pat is"), a comma after it,
+    # then also before it, makes a pause to cut in.
+    for (before, after), which, stand_in in itertools.product(
+            (('', ''), ('', ','), (',', ',')), (-1, 0), STAND_INS):
+        spoken = re.sub(r'(?<=\w)(?= \{name\})', before, sentence)
+        spoken = re.sub(r'\{name\}(?= )', NAME + after, spoken).replace(NAME, stand_in)
+        if spoken not in said:
+            said[spoken] = best(spoken)
+        sound, heard, right = said[spoken]
         found = [i for i, (word, _) in enumerate(heard)
                  if ''.join(plain(word)) in (stand_in.lower(), stand_in.lower() + 's')]
-        if right and len(found) == len(slots):
+        if len(found) != len(slots):
+            continue
+        parts, slot_names, at = [], [], 0
+        for i, (possessive, stop) in zip(found, slots):
+            start, end = cut_out(sound, heard, i, which)
+            parts += [sound[at:start], sound[start:end]]
+            # The last word of a sentence falls in tone, so a name there has its own recording.
+            slot_names.append(NAME + ('’s' if possessive else '.' if stop else ''))
+            at = end
+        parts.append(sound[at:])
+        left, match = left_over(parts[::2], ' '.join(texts))
+        if best_cut is None or match > best_cut[0]:
+            best_cut = match, parts, slot_names, right and match == 1, left, bool(after)
+        if right and match == 1:
             break
-    if len(found) != len(slots):
+    if best_cut is None:
         return None, False, heard
-    parts, slot_names, at = [], [], 0
-    for i, (possessive, stop) in zip(found, slots):
-        start, end = cut_out(sound, heard, i)
-        parts += [sound[at:start], sound[start:end]]
-        # The last word of a sentence falls in tone, so a name there has its own recording.
-        slot_names.append(NAME + ('’s' if possessive else '.' if stop else ''))
-        at = end
-    parts.append(sound[at:])
-    texts = re.split(r"\{name\}(?:[’']s)?", sentence)
+    _, parts, slot_names, right, left, paused = best_cut
     pieces = []
     for i, part in enumerate(parts):
         if i % 2 == 0 and edges(part)[1] - edges(part)[0] < SR * 0.04:
             continue
         if pieces:
             comma = texts[(i - 1) // 2].endswith(', ') if i % 2 else texts[i // 2].startswith(',')
-            pieces.append(gap(parts[i - 1], part, comma))
+            pause = gap(parts[i - 1], part, comma)
+            pieces.append(min(pause, 0.05) if paused and not comma else pause)
         pieces.append(slot_names[i // 2] if i % 2 else part)
-    return pieces, right, heard
+    return pieces, right, left
+
+
+def left_over(parts, text):
+    """What is heard once the stand-in is out, and how much of it is the sentence's own words, up to 1."""
+    pause = np.zeros(SR // 4, np.float32)
+    heard = hear(np.concatenate([sound for part in parts for sound in (trimmed(part), pause)]))
+    words = ''.join(plain(' '.join(word for word, _ in heard)))
+    return heard, difflib.SequenceMatcher(None, words, ''.join(plain(text)), False).ratio()
 
 
 def trimmed(sound):
@@ -270,31 +298,35 @@ def record_lines(sentences, out, log):
 
 
 def record_names(names, out, log):
-    """Each name mid-sentence, with ’s, and as the last word."""
+    """Each name mid-sentence, with ’s, and as the last word.
+
+    It starts a sentence, so that the pause before it keeps its first sound whole.
+    """
     for name in names:
         slug = name_slug(name)
         path = f'{out}/work/names/{slug}.json'
         if os.path.exists(path):
             continue
         clips = {}
-        for suffix, said in (('', f'Today, {name} took the train.'),
-                             ('-s', f'Today, {name}’s train came too.'),
-                             ('-end', f'This is for you, {name}.')):
-            sound = speak(said)
+        for suffix, said, next_word in (('', f'{name} took the train.', 'took'),
+                                        ('-s', f'{name}’s train came too.', 'train'),
+                                        ('-end', f'{name}.', None)):
+            sound = speak(f'Look at that. {said}')
             heard = hear(sound)
-            # Names can be spelled many ways, so the words around the name place it.
-            before = next((i for i, (w, _) in enumerate(heard)
-                           if plain(w) in (['today'], ['you'])), None)
-            after = next((i for i, (w, _) in enumerate(heard) if plain(w) in (['took'], ['train'])), None)
-            if before is None or before + 1 >= len(heard) or (after is None and suffix != '-end'):
+            words = [''.join(plain(w)) for w, _ in heard]
+            that = words.index('that') if 'that' in words else None
+            if that is None or that + 1 == len(words) or (next_word and next_word not in words[that:]):
                 log(f'{name}{suffix}\t{" ".join(w for w, _ in heard)}')
-                sound, start, end = speak(name + ('’s' if suffix == '-s' else '') + '.'), 0, None
+                sound = speak(name + ('’s' if suffix == '-s' else '') + '.')
+                start, end = 0, len(sound)
             else:
-                begins = heard[before + 1][1]
-                # From the pause before it, as its first letter can be a soft one.
-                start = hushes(sound, begins - 0.2, begins + 0.1)[-1][0] + SR // 50
-                # The silence of the T after it, before its click.
-                end = hushes(sound, heard[after][1] - 0.2, heard[after][1] - 0.03)[-1][0] if after else None
+                pauses = hushes(sound, heard[that][1] + 0.15, heard[that + 1][1] + 0.1)
+                start = max(pauses, key=lambda pause: pause[1] - pause[0])[1] - SR // 50
+                end = len(sound)
+                if next_word:
+                    # The silence of the T after it, before its click.
+                    begins = heard[words.index(next_word)][1]
+                    end = hushes(sound, begins - 0.2, begins - 0.03)[-1][0]
             mp3 = f'{out}/work/names/{slug}{suffix}.mp3'
             write_mp3(sound[max(0, start):end], mp3)
             clips[slug + suffix] = base64.b64encode(open(mp3, 'rb').read()).decode()
