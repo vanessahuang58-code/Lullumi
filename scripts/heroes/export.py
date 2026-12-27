@@ -1,6 +1,6 @@
 """Writes a book's hero pictures and where they go: export.py butterfly (flat books) or colors (toon)."""
 
-import importlib, sys, os, json, hashlib, shutil, cv2, numpy as np, flat, toon
+import importlib, sys, os, json, shutil, cv2, numpy as np, deepen, flat, toon
 from functools import partial
 from multiprocessing import Pool
 from export_dino import crop, box, cut, soft, TONES, R
@@ -146,11 +146,9 @@ if __name__ == "__main__":
     sheets = dict(got[n:])
     for p, name in own.items():
         got[p - 1]["glasses"] = sheets.pop(name)
+    deepen.book(ID, got[:n])
     F = f"{R}/src/heroes/books/{ID}.json"
-    pieces = {
-        f[:-5]: hashlib.sha256(open(f"{D}/{f}", "rb").read()).hexdigest()[:10]
-        for f in sorted(os.listdir(D))
-    }
+    pieces = deepen.prints(ID)
     json.dump(
         {
             "views": B.VIEWS,
