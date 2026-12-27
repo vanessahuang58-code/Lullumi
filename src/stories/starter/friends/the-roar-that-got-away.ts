@@ -27,7 +27,7 @@ const step1: PageTexts = [
 const step2: PageTexts = [
   'This is Rory the lion. He has a very BIG roar. Sometimes it gets out when he doesn’t want it to.',
   'Most days, the roar sleeps inside him, like a cat. Rory is a gentle lion. He likes flowers and naps.',
-  'But if something surprises Rory, the roar wakes up! Today there is a big picnic. {name} is there too.',
+  'But if something surprises Rory, the roar wakes up! Today there is a big picnic. {name} is there, and so is Maple the red panda.',
   'A bee lands on Rory’s nose. Rory jumps! ROOOAAR! Out comes the roar, and it gets away!',
   'The roar is so big that it bounces across the grass all by itself, like a ball! It knocks off hats. It scares the birds, and they fly up.',
   '“Come back!” calls Rory. But the roar rolls down the hill and falls in the pond. Sploosh!',
@@ -35,7 +35,7 @@ const step2: PageTexts = [
   'Mochi the panda sits next to him. “When my feelings get big, I do belly breaths,” she says. “Breathe in, like you smell a flower. Breathe out, like you blow out a candle.”',
   'Rory breathes in and out, very slowly. {name} does it too. Far away, the roar stops bouncing. It listens.',
   'Rory feels calm now, so his roar feels calm too. It comes back up the hill, small and quiet, and curls up in his fur.',
-  'The sun goes down, and it’s time to go home. But where is Maple the red panda? Maple is lost in the tall, tall grass!',
+  'The sun goes down, and it’s time to go home. But where is Maple? Maple is lost in the tall, tall grass!',
   '“Maple!” everyone calls. But they aren’t loud enough. Maple can’t hear them. Then {name} looks at Rory. “Rory! Use your roar!”',
   'Rory takes a big belly breath. ROOOAAR! This time, the roar goes just where he wants it to go. It goes over the grass and over the hill.',
   'Far away, Maple hears it. “That’s Rory!” Maple walks and walks to where the sound is, all the way back to the picnic.',

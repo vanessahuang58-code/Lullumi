@@ -25,7 +25,7 @@ const step2: PageTexts = [
   '“Yutu!” says Dream, and hugs a white rabbit. Crinkle! It isn’t Yutu. It’s a lantern made of paper!',
   'Lumi sees a rabbit go by and runs after it. It isn’t Yutu. It’s a lantern on wheels!',
   'The moon goes higher in the sky. Yutu has to go home soon. Where is he?',
-  'On the moon, Yutu pounds with a stick all day. Pom, pom, pom! {name} listens. Pom, pom, pom! That must be him!',
+  'At home on the moon, Yutu pounds with a big stick. Pom, pom, pom! Now {name} hears it at the fair. Pom, pom, pom! That must be him!',
   'They follow the sound. There’s Yutu! He is using his stick to help the baker mash the filling for mooncakes.',
   'They all share a mooncake. It is a sweet, round cake. Inside is a yellow egg yolk that looks like a little moon!',
   'Now it’s time to go. Yutu hugs Dream. Then he hops up the moonbeam, all the way home. Bye-bye!',

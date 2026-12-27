@@ -43,9 +43,9 @@ const step2: PageTexts = [
   'Now {name} knows why Bo took the socks. His feet are cold! But the socks are too small, so he sews them together.',
   'They bring Bo down to the village and tell everyone. So all the people knit giant socks, big enough for a yeti.',
   'The new socks are so big that it takes ten people to carry one! “Who is it for?” asks Bo. “It’s for you!”',
-  'Now Bo’s feet are warm. He doesn’t need the little socks, so he gives back every one.',
+  'Now Bo’s feet are warm. He doesn’t need the little socks, so he gives them back.',
   '“I’m sorry I took them,” says Bo. {name} shows him how to knock on a door and ask nicely. Knock, knock!',
-  'Bo didn’t find quite every sock. One is still up on the roof of a house, flapping in the wind!',
+  'But Bo missed one sock! It’s still up on the roof of a house, flapping in the wind!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
