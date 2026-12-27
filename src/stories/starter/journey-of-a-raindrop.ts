@@ -16,30 +16,30 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name} meets Drizzle, a little drop of water.',
-  'The sun warms the puddle. Drizzle floats up!',
-  'Drizzle is invisible now. Up, up!',
-  'High up, it’s cold. Drizzle becomes a cloud!',
-  'Drops bump and join. Too heavy! Rain!',
-  'On the mountain, Drizzle falls as snow!',
-  'The snow melts and runs down the river.',
-  'The river goes to the big, salty sea.',
-  'Water is very old. Dinosaurs drank it!',
-  'Drizzle lands on Lumi’s nose. Plip!',
+  '{name} sees a puddle after the rain. In it is Drizzle, a little drop of water. “Come on a trip with me!” says Drizzle.',
+  'The sun makes the puddle warm. When water gets warm, it can float up into the air. Up goes Drizzle! {name} floats up too, in a magic bubble.',
+  'Now Drizzle is so tiny that no one can see him. But he is still there, in the air. Up, up, up!',
+  'High in the sky, it’s cold. Drizzle turns back into a tiny drop. Lots and lots of tiny drops stick together. They make a cloud!',
+  'The drops in the cloud bump into each other and get bigger. Now they are too heavy to stay up. Down they fall! It’s rain!',
+  'At the top of the mountain, it is very cold. Drizzle freezes and turns into a snowflake!',
+  'Then spring comes, and it gets warm. The snow melts and turns back into water. Drizzle runs down the mountain into a river.',
+  'The river runs and runs, all the way to the big, salty sea. Splash!',
+  'The sun warms the sea, and up goes Drizzle again! Water goes around and around. It is very, very old. Dinosaurs drank it too!',
+  'Drizzle is back in a cloud. Then he falls down as rain. Plip! He lands right on Lumi’s nose. “Hello again!”',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
 const step3: PageTexts = [
   'After the rain, {name}, Lumi the fox and Dream the bunny find a puddle. In it lives Drizzle, a cheeky little water drop. “Come on a trip with me!”',
   'The sun shines on the puddle. Drizzle gets warm, and warmer, and floats up into the air! {name} floats along in a magic bubble.',
-  'Now Drizzle is water vapor. It’s so tiny that it’s invisible! That’s called evaporation. Up, up, up!',
+  'Now Drizzle is water vapor. It’s so tiny that it’s invisible! That’s called evaporation. Up, up, up! Drizzle is still there. You just can’t see him.',
   'High in the sky, it’s cold. Drizzle cools down and turns back into a tiny droplet. Millions of droplets together make a cloud!',
   'The droplets bump and join together, getting bigger. When they get too heavy, they fall. Pitter-patter, it’s rain!',
   'Over the mountains, it’s freezing. Drizzle turns into a snowflake with six pointy arms and floats down. So pretty!',
   'In spring, the snow melts. Drizzle trickles into a stream, then a river, splashing past frogs and fish.',
   'The river flows all the way to the sea. Most of the water on Earth is in the salty oceans!',
   'Then the sun warms the sea, and Drizzle rises again. Round and round! Water is so old that dinosaurs drank it too!',
-  'At last, Drizzle rains back down on the garden and lands right on Lumi’s nose. PLIP! “See you next time around!”',
+  'At last, Drizzle rains back down on the garden and lands right on Lumi’s nose. PLIP! “See you next time around!” The trip starts all over again.',
 ];
 
 /** Ages 4-5 challenging, ages 6-7 harder and ages 8-9 simple. */

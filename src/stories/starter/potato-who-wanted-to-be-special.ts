@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'In Peru, there’s a happy day just for potatoes!',
-  'There are red, yellow, purple and spotty potatoes.',
-  'Killa brings Papita, a plain brown, lumpy potato.',
-  'She gives Papita a flower hat. It slides off!',
-  'Papita rolls off the table and down the hill!',
-  'Splash! Papita lands in a puddle, all muddy.',
-  '“Papita isn’t special,” says Killa sadly.',
-  '{name} sees a scrape on Papita. It’s purple underneath!',
-  'Papita is a rare purple potato inside!',
-  'The judge gives Papita a ribbon. Hooray!',
-  'Grandma says, “Let’s plant Papita to grow more.”',
-  'Lumi digs to help and sprays dirt everywhere!',
+  '{name} and Lumi are in Peru, high up in the mountains. Today is a happy day just for potatoes! There is a fair with a prize.',
+  'Look at all the potatoes! They are red, yellow and purple. Some have spots!',
+  'This is Killa. She has a potato named Papita. Papita is small, brown and lumpy.',
+  '“Let’s make Papita look special,” says Killa. She gives Papita a little flower hat. It slides right off!',
+  'Next, Killa rubs Papita with a cloth to make it shine. Oops! Papita slips. It rolls off the table and bounces down the hill!',
+  'Splash! Papita lands in a puddle. Now it’s all muddy! And the judge is coming to pick the best potato.',
+  '“Papita isn’t special,” says Killa sadly. “It’s just brown and muddy.”',
+  '{name} looks closely at Papita. It got a scrape when it rolled down the hill. Under the brown skin, it is bright purple!',
+  '“Papita is brown on the outside and purple on the inside!” says Grandma. “That kind of potato is very hard to find!”',
+  'The judge gives Papita a ribbon for the biggest surprise. Hooray!',
+  '“You were special all along,” says Killa. Grandma says, “Let’s plant Papita in the ground. Then more purple potatoes will grow!”',
+  'Lumi helps dig a hole. Lumi digs so fast that dirt flies all over everyone!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
@@ -42,9 +42,9 @@ const step3: PageTexts = [
   'Splash! Papita lands in a puddle at the bottom, all muddy. And the judges are coming!',
   '“Papita isn’t special at all,” says Killa sadly. “Just plain and muddy.”',
   'Then {name} notices something small. Where Papita bumped a stone, a tiny scrape shows bright purple underneath!',
-  'Grandma looks closely and smiles. “Papita is a rare old purple potato. Brown outside, purple inside!”',
+  'Grandma looks closely and smiles. “Papita is a rare old purple potato. Brown outside, purple inside! They’re very hard to find.”',
   'Everyone crowds around. The judge gives Papita a ribbon for the Most Surprising Potato. Hooray!',
-  '“You were special all along,” Killa whispers. Grandma says, “Let’s plant Papita, and grow lots more.”',
+  '“You were special all along,” Killa whispers. Grandma says, “Let’s plant Papita, and grow lots more purple potatoes.”',
   'So Lumi helps dig a hole, very fast, and sprays dirt all over Grandma, Killa and {name}. Everyone laughs!',
 ];
 

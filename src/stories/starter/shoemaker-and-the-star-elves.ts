@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Tobin the shoemaker and his wife Nell have a little shoe shop. {name} and Lumi help sweep the floor.',
-  'Tobin has leather for just one pair of shoes. He cuts it out and leaves it on the bench. Goodnight!',
-  'In the morning, there is a pair of beautiful shoes on the bench, with sparkly stitches! Who made them?',
-  'A lady buys the shoes. Now Tobin has leather for two pairs. Next morning, two new pairs!',
-  'Then four pairs, then eight! Boots and slippers and dancing shoes. The shop is busy and happy.',
-  '“Who is helping us?” asks Nell. “Let’s hide and watch tonight,” says {name}.',
-  'At midnight, two tiny elves slide down a moonbeam. They have bare feet and no coats. Stitch, stitch!',
-  'The next day, Nell sews two tiny coats. Tobin makes two pairs of tiny shoes. {name} and Lumi help.',
-  'That night, they put the gifts on the bench and hide again.',
-  'The elves find the gifts and put them on. They clap and dance and sing!',
-  'Then they dance up the moonbeam into the stars, waving goodbye.',
-  'Every year on that night, tiny stardust footprints appear on the bench. Goodnight!',
+  'Tobin makes shoes. He and his wife Nell have a little shoe shop. {name} and Lumi help sweep the floor.',
+  'Tobin doesn’t have much money. He has just enough leather to make one more pair of shoes. He cuts out the leather and leaves it on the table. He will sew it in the morning. Goodnight!',
+  'But in the morning, the shoes are all done! They are beautiful, and the stitches sparkle. Who made them?',
+  'A lady buys the shoes. Now Tobin has money to get leather for two pairs. He cuts it out and goes to bed. In the morning, two pairs of shoes are done!',
+  'The next day there are four pairs, and then eight! There are boots, slippers and dancing shoes. Lots of people come to buy them. Tobin and Nell are so happy!',
+  '“Who is helping us?” asks Nell. {name} has an idea. “Let’s hide tonight and watch!”',
+  'In the middle of the night, two tiny elves slide down a moonbeam. They sit down and sew the shoes. Stitch, stitch! But they have no shoes of their own, and no coats. They look cold!',
+  '“They helped us. Now let’s help them!” says Nell. The next day, she sews two tiny coats. Tobin makes two pairs of tiny shoes. {name} and Lumi help.',
+  'That night, they put the tiny coats and shoes on the table. Then they all hide again.',
+  'The elves come and find the presents. They put on the coats and shoes. They fit! The elves clap and dance and sing!',
+  'Then they dance back up the moonbeam to the stars. They wave goodbye.',
+  'Every year, on that same night, there are tiny sparkly footprints on the table. The elves came back to dance! Goodnight!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

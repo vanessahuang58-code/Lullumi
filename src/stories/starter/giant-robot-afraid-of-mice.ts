@@ -20,15 +20,15 @@ const step1: PageTexts = [
 const step2: PageTexts = [
   'Mega-Max is a giant robot. He builds bridges and lifts boats.',
   'But Max is scared of mice. Squeak! EEK! He jumps onto the clock tower.',
-  'Nibbles the mouse waves at Max. EEEK! Max climbs a tall building.',
-  'Now Max is stuck up high. The bridge isn’t finished!',
-  '{name} and Lumi talk to Nibbles. “Our mouse village is flooding!”',
-  '{name} climbs up. Max whispers, “I’m scared I might squash them.”',
+  'One day, a mouse named Nibbles waves up at Max. “Excuse me!” he squeaks. EEEK! Max climbs to the top of a tall building.',
+  'Now Max is up high, and he is too scared to come down. But he has work to do! The new bridge isn’t finished!',
+  '{name} and Lumi ask Nibbles what he wants. “I need Max’s help!” he says. “The rain is filling our mouse village with water!”',
+  '{name} climbs up to Max. “Why are you scared of mice?” Max whispers, “They are so tiny, and I am so big. I might step on one!”',
   '{name} says, “Let’s meet slowly. Nibbles can sit in my hand.”',
   'Max looks closely. Nibbles has a tiny bow tie. “Oh! He’s cute!”',
-  'Max gently lifts the whole mouse village and carries it to dry land.',
-  'Then Max’s arm creaks and gets stuck! A tiny gear is jammed.',
-  'Nibbles crawls inside and fixes it. Click! “Thank you, Nibbles!”',
+  'Now Max isn’t scared, so he can help. He gently lifts the whole mouse village out of the water and carries it to dry land.',
+  'Creak! Now Max’s arm is stuck! There is a tiny wheel inside that won’t turn. Max’s fingers are too big to reach it.',
+  'But Nibbles is small! He crawls inside Max’s arm and turns the wheel. Click! It’s fixed! “Thank you, Nibbles!”',
   'Now Nibbles rides on Max’s shoulder everywhere. Best friends!',
 ];
 

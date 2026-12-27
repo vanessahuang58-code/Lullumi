@@ -25,22 +25,22 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Rory the lion has a roar. A BIG one. It doesn’t always stay put.',
-  'Most days it sleeps in his chest. Rory is gentle. He likes daisies.',
-  'Today is the Grassland Picnic. {name} is there too!',
-  'A bee lands on Rory’s nose. Rory jumps. ROOOAAR! The roar gets away!',
-  'It bounces across the grass. Hats fly off. Birds fly up.',
-  '“Come back!” calls Rory. The roar splashes into the pond. Sploosh!',
-  'Rory’s ears droop. “Everyone thinks I’m scary. But I’m not, inside.”',
-  'Mochi the panda says, “When feelings get big, I do belly breaths.”',
-  'Rory breathes in and out. {name} does too. Far away, the roar listens.',
-  'Slowly, the roar comes back and curls up in Rory’s mane.',
-  'At sunset, Maple the red panda is lost in the tall grass!',
-  'Everyone calls, but their voices are too small. “Rory, your roar!”',
-  'Rory takes a breath and sends his roar over the hill.',
-  'Far away, Maple hears it. Maple follows the sound home.',
-  '“Thank you, Rory! Your roar brings friends home.” Rory smiles.',
-  'The roar curls up and purrs. See you tomorrow, {name}.',
+  'This is Rory the lion. He has a very BIG roar. Sometimes it gets out when he doesn’t want it to.',
+  'Most days, the roar sleeps inside him, like a cat. Rory is a gentle lion. He likes flowers and naps.',
+  'But if something surprises Rory, the roar wakes up! Today there is a big picnic. {name} is there too.',
+  'A bee lands on Rory’s nose. Rory jumps! ROOOAAR! Out comes the roar, and it gets away!',
+  'The roar is so big that it bounces across the grass all by itself, like a ball! It knocks off hats. It scares the birds, and they fly up.',
+  '“Come back!” calls Rory. But the roar rolls down the hill and falls in the pond. Sploosh!',
+  'Rory is sad. “Everyone thinks I’m scary,” he says. “But it’s just my roar that’s scary. I’m not scary inside.”',
+  'Mochi the panda sits next to him. “When my feelings get big, I do belly breaths,” she says. “Breathe in, like you smell a flower. Breathe out, like you blow out a candle.”',
+  'Rory breathes in and out, very slowly. {name} does it too. Far away, the roar stops bouncing. It listens.',
+  'Rory feels calm now, so his roar feels calm too. It comes back up the hill, small and quiet, and curls up in his fur.',
+  'The sun goes down, and it’s time to go home. But where is Maple the red panda? Maple is lost in the tall, tall grass!',
+  '“Maple!” everyone calls. But they aren’t loud enough. Maple can’t hear them. Then {name} looks at Rory. “Rory! Use your roar!”',
+  'Rory takes a big belly breath. ROOOAAR! This time, the roar goes just where he wants it to go. It goes over the grass and over the hill.',
+  'Far away, Maple hears it. “That’s Rory!” Maple walks and walks to where the sound is, all the way back to the picnic.',
+  '“Thank you, Rory!” says Maple. “Your roar isn’t scary. It helped me find my way back!” Rory smiles a big smile.',
+  'That night, the roar curls up inside Rory and goes to sleep. See you tomorrow, {name}.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

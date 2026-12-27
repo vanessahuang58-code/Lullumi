@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Tonight the moon is big and round!',
-  '“The moon rabbit is my cousin!” says Dream.',
-  'Down a moonbeam hops Cousin Yutu!',
-  'At the fair, there are rabbit lanterns everywhere!',
-  'Dream hugs a rabbit. It’s a paper lantern!',
-  'Lumi chases a rabbit. It’s a lantern on wheels!',
-  'The moon goes higher. Where is Yutu?',
-  '{name} hears a sound. Pom, pom, pom!',
-  'There’s Yutu, helping the mooncake baker!',
-  'They share a mooncake. It has a moon inside!',
-  'Yutu hops home up the moonbeam. Bye-bye!',
-  'Next night, the moon has a tiny bite gone!',
+  'Tonight is a special night, the Moon Festival. The moon is big and round and very bright!',
+  '“A rabbit lives on the moon,” says Dream. “His name is Yutu, and he is my cousin! He is coming to visit tonight.”',
+  'A moonbeam shines down to the town, like a slide made of light. Down hops Cousin Yutu! He hops off into the fair.',
+  'The friends go to the fair to find him. But there are lanterns shaped like rabbits everywhere!',
+  '“Yutu!” says Dream, and hugs a white rabbit. Crinkle! It isn’t Yutu. It’s a lantern made of paper!',
+  'Lumi sees a rabbit go by and runs after it. It isn’t Yutu. It’s a lantern on wheels!',
+  'The moon goes higher in the sky. Yutu has to go home soon. Where is he?',
+  'On the moon, Yutu pounds with a stick all day. Pom, pom, pom! {name} listens. Pom, pom, pom! That must be him!',
+  'They follow the sound. There’s Yutu! He is using his stick to help the baker mash the filling for mooncakes.',
+  'They all share a mooncake. It is a sweet, round cake. Inside is a yellow egg yolk that looks like a little moon!',
+  'Now it’s time to go. Yutu hugs Dream. Then he hops up the moonbeam, all the way home. Bye-bye!',
+  'The next night, a tiny bit of the moon is gone. Did Yutu take a bite? Dream thinks so!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

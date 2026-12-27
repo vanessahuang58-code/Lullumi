@@ -18,33 +18,33 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'It’s Lunar New Year at Mei’s house!',
-  'Nainai shows {name} how to fold dumplings.',
-  'Lumi sniffs the flour. ACHOO! Puff!',
-  'Flour lands on everything. It’s all white!',
-  '“No sweeping today!” says Nainai. “It’s lucky!”',
-  'Lumi shakes. Now there’s even more flour!',
-  'Knock, knock! The family is coming!',
-  'The flour sticks to the dumpling dough!',
-  'Everyone rolls dough balls. The floor is clean!',
-  '“Xin nian kuai le!” Happy New Year!',
-  'Lumi finds the lucky coin in a dumpling.',
-  'Achoo! Just a tiny puff this time.',
+  'It’s Lunar New Year, the start of a new year! {name} and Lumi are at Mei’s house. There are red lanterns everywhere, because red means good luck.',
+  'Mei’s grandma is called Nainai. She shows {name} how to put yummy food inside dough and fold it up. That’s a dumpling!',
+  'Lumi sniffs the big bag of flour. It tickles! ACHOO! A white cloud of flour puffs up.',
+  'The flour comes down on everything. It’s on the lanterns, the cat and Grandpa! It’s all white!',
+  'Mei gets a broom. “No sweeping today!” says Nainai. “If we sweep on New Year’s Day, we sweep out our good luck too!”',
+  'Lumi shakes to get clean. Oh no! The flour flies off Lumi and lands all over the floor!',
+  'Knock, knock! The family is here for the party! And the house is still a mess. How can they clean it with no broom?',
+  '{name} looks at the table. The flour is sticking to the soft dumpling dough! That gives {name} an idea.',
+  'Everyone takes a ball of dough and rolls it on the floor. The flour sticks to the dough. Roll, roll, roll! Now the floor is clean!',
+  'They open the door. “Xin nian kuai le!” everyone says. That means “Happy New Year!”',
+  'They eat fresh dumplings from the pot. One dumpling has a coin hidden inside. Lumi finds it! That means good luck all year.',
+  'Lumi sniffs the flour bag again. Achoo! It’s just a tiny puff this time. Everyone laughs!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
 const step3: PageTexts = [
   'It’s Lunar New Year! Mei’s home is full of red lanterns and red paper, because red means good luck.',
   'Mei’s grandma, Nainai, shows {name} how to fold dumplings so they look like little gold purses.',
-  'Lumi sniffs the big bag of flour. Sniff, sniff… ACHOO! A great white cloud puffs up.',
-  'Flour lands on the lanterns, the cat and Grandpa’s glasses. Everything is white!',
+  'Lumi sniffs the big bag of flour. Sniff, sniff… ACHOO! A great white cloud puffs up. What a mess!',
+  'Flour lands on the lanterns, the cat and Grandpa’s glasses. Everything is white! It looks like it snowed inside!',
   'Mei grabs a broom. “Not today!” says Nainai. “If we sweep on New Year’s Day, we sweep away the good luck!”',
   'Lumi shakes off the flour, and it flies everywhere. Now there are floury footprints all over the house!',
-  'Knock, knock! Bang, bang! Drums boom outside. The aunties and uncles are coming!',
-  'Then {name} notices something. The flour on the table sticks to the soft dumpling dough!',
-  'Everyone rolls big balls of dough over the floor like a game. Roll, roll, roll. No broom needed!',
+  'Knock, knock! Bang, bang! Drums boom outside. The aunties and uncles are coming! How can they clean up without a broom?',
+  'Then {name} notices something. The flour on the table sticks to the soft dumpling dough! That gives {name} an idea.',
+  'Everyone rolls big balls of dough over the floor like a game. Roll, roll, roll. The flour sticks to the dough, and soon the floor is clean. No broom needed!',
   'The door opens. “Xin nian kuai le!” everyone says. That means “Happy New Year!” The children get red envelopes.',
-  'They eat the dumplings together. One has a coin hidden inside, and Lumi finds it! That means a lucky year.',
+  'They cook a fresh pot of dumplings. They eat the dumplings together. One has a coin hidden inside, and Lumi finds it! That means a lucky year.',
   'Then Lumi sniffs the flour bag again. Achoo! Just a tiny puff this time. Everyone laughs. Happy New Year, {name}!',
 ];
 

@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'By Star Lake, Mama Duck’s eggs hatch. Crack, crack! Five fluffy yellow ducklings!',
-  'Then the biggest egg cracks. Out comes a big gray duckling. {name} and Lumi say, “Hello, Twig!”',
-  'The other ducklings stare. “You don’t look like us. You honk instead of quack!”',
-  'Twig trips on his big feet. He is too big for the reeds. He feels like he doesn’t fit.',
-  'One morning, Twig sets off to find where he belongs. {name} and Lumi go with him.',
-  'A hen asks, “Can you lay eggs?” A cat asks, “Can you purr?” No. “Then you don’t belong here.”',
-  'Winter comes. The pond freezes. A kind old woman lets them sit by her warm fire.',
-  'Spring comes! Twig’s wings feel strong. Up he flies, all the way to Star Lake!',
-  'On the lake glide beautiful white swans, glowing softly. “They won’t want me,” says Twig.',
-  'Twig looks down at the water. He sees a beautiful white swan. It is him!',
-  'The swans say, “Welcome!” The ducklings swim over. “We’re sorry. You are wonderful!”',
-  'Now Twig glides on Star Lake and visits his duck family every day. Goodnight, Twig.',
+  'Mama Duck has a nest by Star Lake. Her eggs hatch. Crack, crack! Out come five fluffy yellow ducklings! But there is one more egg, and it’s very big.',
+  'Crack! The big egg opens. Out comes a big gray baby bird! He doesn’t look like the others. “Hello, Twig!” say {name} and Lumi.',
+  'The ducklings stare at him. “You don’t look like us,” they say. “We say quack. You say honk!” Twig feels sad.',
+  'Twig trips on his big feet. He is too big to swim in the tall grass with the ducklings. Mama Duck loves him, but Twig feels like he doesn’t fit in.',
+  'One morning, Twig goes to look for a place where he fits in. {name} and Lumi don’t want him to go alone, so they go with him.',
+  'They come to a farm. “Can you lay eggs?” asks a hen. No. “Can you purr?” asks a cat. No. “Then this isn’t the place for you,” they say.',
+  'Then winter comes, and it’s very cold. A kind old woman lets them come in. They sit by her warm fire all winter long.',
+  'At last, it’s spring! Twig has grown a lot. His wings are big and strong now. Up he flies, all the way back to Star Lake!',
+  'There are beautiful white birds on the lake. They are swans, and they glow like stars. Twig is shy. “They won’t want me,” he says.',
+  'Then Twig looks down at the water and sees himself. He isn’t gray now. He is a beautiful white swan! He was a baby swan all along!',
+  '“Welcome!” say the swans. “You are one of us!” Then the ducklings swim over. “We’re sorry we were mean,” they say. “We think you’re wonderful.”',
+  'Now Twig swims on the lake with the swans. And every day, he goes to see Mama Duck and the ducklings too. Goodnight, Twig.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
