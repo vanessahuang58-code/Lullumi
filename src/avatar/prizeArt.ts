@@ -1,4 +1,32 @@
 // Made by scripts/avatar/prize-colors.py. Do not edit by hand.
+import aloneBackpackGreen from '@/assets/avatar/prizes/alone-backpack-green.webp';
+import aloneBackpackRed from '@/assets/avatar/prizes/alone-backpack-red.webp';
+import aloneBowBlack from '@/assets/avatar/prizes/alone-bow-black.webp';
+import aloneBowBlue from '@/assets/avatar/prizes/alone-bow-blue.webp';
+import aloneBowMint from '@/assets/avatar/prizes/alone-bow-mint.webp';
+import aloneBowPurple from '@/assets/avatar/prizes/alone-bow-purple.webp';
+import aloneBowRed from '@/assets/avatar/prizes/alone-bow-red.webp';
+import aloneBowtieGreen from '@/assets/avatar/prizes/alone-bowtie-green.webp';
+import aloneBowtiePurple from '@/assets/avatar/prizes/alone-bowtie-purple.webp';
+import aloneBowtieRed from '@/assets/avatar/prizes/alone-bowtie-red.webp';
+import aloneButterflyGolden from '@/assets/avatar/prizes/alone-butterfly-golden.webp';
+import aloneButterflyPink from '@/assets/avatar/prizes/alone-butterfly-pink.webp';
+import aloneGoldChainRoseGold from '@/assets/avatar/prizes/alone-goldChain-rose-gold.webp';
+import aloneGoldChainSilver from '@/assets/avatar/prizes/alone-goldChain-silver.webp';
+import aloneHeadphonesBlack from '@/assets/avatar/prizes/alone-headphones-black.webp';
+import aloneHeadphonesRed from '@/assets/avatar/prizes/alone-headphones-red.webp';
+import aloneHeadphonesTeal from '@/assets/avatar/prizes/alone-headphones-teal.webp';
+import aloneHeartBlue from '@/assets/avatar/prizes/alone-heart-blue.webp';
+import aloneHeartPink from '@/assets/avatar/prizes/alone-heart-pink.webp';
+import aloneHeartPurple from '@/assets/avatar/prizes/alone-heart-purple.webp';
+import aloneHibiscusBlue from '@/assets/avatar/prizes/alone-hibiscus-blue.webp';
+import aloneHibiscusPurple from '@/assets/avatar/prizes/alone-hibiscus-purple.webp';
+import aloneHibiscusYellow from '@/assets/avatar/prizes/alone-hibiscus-yellow.webp';
+import aloneStarBlue from '@/assets/avatar/prizes/alone-star-blue.webp';
+import aloneStarNecklaceBlue from '@/assets/avatar/prizes/alone-starNecklace-blue.webp';
+import aloneStarNecklaceSilver from '@/assets/avatar/prizes/alone-starNecklace-silver.webp';
+import aloneStarPink from '@/assets/avatar/prizes/alone-star-pink.webp';
+import aloneStarSilver from '@/assets/avatar/prizes/alone-star-silver.webp';
 import bothHandbagBlue from '@/assets/avatar/prizes/both-handbag-blue.webp';
 import bothHandbagPink from '@/assets/avatar/prizes/both-handbag-pink.webp';
 import bothHandbagRed from '@/assets/avatar/prizes/both-handbag-red.webp';
@@ -323,6 +351,38 @@ export const prizeArt: Readonly<Record<string, Readonly<Partial<Record<Kid, numb
   'boba:Galaxy': { girl: girlBobaGalaxy, boy: boyBobaGalaxy },
   'juiceBox:Apple': { girl: girlJuiceBoxApple, boy: boyJuiceBoxApple },
   'juiceBox:Blueberry': { girl: girlJuiceBoxBlueberry, boy: boyJuiceBoxBlueberry },
+};
+
+/** The ones with a picture of their own for showing off the child. */
+export const alonePrizeArt: Readonly<Record<string, number>> = {
+  'headphones:Teal': aloneHeadphonesTeal,
+  'headphones:Red': aloneHeadphonesRed,
+  'headphones:Black': aloneHeadphonesBlack,
+  'bow:Blue': aloneBowBlue,
+  'bow:Purple': aloneBowPurple,
+  'bow:Red': aloneBowRed,
+  'bow:Mint': aloneBowMint,
+  'bow:Black': aloneBowBlack,
+  'butterfly:Golden': aloneButterflyGolden,
+  'butterfly:Pink': aloneButterflyPink,
+  'heart:Pink': aloneHeartPink,
+  'heart:Purple': aloneHeartPurple,
+  'heart:Blue': aloneHeartBlue,
+  'hibiscus:Blue': aloneHibiscusBlue,
+  'hibiscus:Purple': aloneHibiscusPurple,
+  'hibiscus:Yellow': aloneHibiscusYellow,
+  'bowtie:Red': aloneBowtieRed,
+  'bowtie:Green': aloneBowtieGreen,
+  'bowtie:Purple': aloneBowtiePurple,
+  'goldChain:Silver': aloneGoldChainSilver,
+  'goldChain:Rose gold': aloneGoldChainRoseGold,
+  'starNecklace:Silver': aloneStarNecklaceSilver,
+  'starNecklace:Blue': aloneStarNecklaceBlue,
+  'star:Silver': aloneStarSilver,
+  'star:Blue': aloneStarBlue,
+  'star:Pink': aloneStarPink,
+  'backpack:Red': aloneBackpackRed,
+  'backpack:Green': aloneBackpackGreen,
 };
 
 /** Where the witch's hat sits on each kid. */
