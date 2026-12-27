@@ -114,12 +114,14 @@ export const world = {
   bedtime: {
     title: 'The galaxy at night',
     text: 'Quiet stars, soft light and gentle stories that end with goodnight.',
-    picture: 'A soft violet galaxy full of glowing stars.',
+    picture:
+      'A girl and a wolf pup in glass helmets float through a violet galaxy, reaching for a star.',
   },
   daytime: {
     title: 'The castle in the clouds',
     text: 'Morning comes, the castle wakes up, and big adventures begin.',
-    picture: 'A castle above pink and gold clouds in the morning.',
+    picture:
+      'A boy climbs a beanstalk above the clouds and Lumi the fox leaps toward him, with a castle and a rainbow behind them.',
   },
 } as const;
 
