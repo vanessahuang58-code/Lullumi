@@ -3,23 +3,23 @@ import { Image } from '@/ui/Image';
 import { Link, type Href } from 'expo-router';
 import { StyleSheet } from 'react-native';
 
-import { useWide } from '@/ui/wide';
-
 import { moodLabel, type Story } from './catalog';
 
 /**
  * A book on the shelf: its cover, title, what happens and what kind of story
- * it is, in bigger words on a laptop. A tap opens it, at `href` when it isn't one
+ * it is. A tap opens it, at `href` when it isn't one
  * of the library's books. Its parent sets the width; the cover fills it.
  */
 export function StoryCard({
   story,
   href = { pathname: '/read', params: { book: story.id } },
+  big = false,
 }: {
   readonly story: Story;
   readonly href?: Href;
+  /** For a wide book: bigger words, and the whole title however long. */
+  readonly big?: boolean;
 }) {
-  const wide = useWide();
   return (
     <Link href={href} asChild>
       <Pressable accessibilityRole="link" accessibilityLabel={`Open ${story.title}`}>
@@ -29,23 +29,29 @@ export function StoryCard({
             style={styles.cover}
             accessibilityLabel={`Cover of ${story.title}`}
           />
-          <Text role="label" numberOfLines={wide ? undefined : 2} style={wide && styles.bigTitle}>
+          <Text role="label" numberOfLines={big ? undefined : 2} style={big && styles.bigTitle}>
             {story.title}
           </Text>
           {story.blurb ? (
-            <Text role={wide ? 'body' : 'caption'} tone="secondary">
+            <Text role={big ? 'body' : 'caption'} tone="secondary">
               {story.blurb}
             </Text>
           ) : null}
-          <Inline gap="2" wrap="wrap">
+          {/* One under the other in a narrow book, where "10 pages" wouldn't fit beside the kind. */}
+          <Inline
+            gap="2"
+            wrap="nowrap"
+            align={big ? 'center' : 'start'}
+            style={!big && styles.stacked}
+          >
             <Badge
               tone={story.mood === 'bedtime' ? 'accent' : 'neutral'}
               variant="soft"
-              size={wide ? 'md' : 'sm'}
+              size={big ? 'md' : 'sm'}
             >
               {moodLabel(story.mood)}
             </Badge>
-            <Text role={wide ? 'body' : 'caption'} tone="secondary">
+            <Text role={big ? 'body' : 'caption'} tone="secondary">
               {story.pages} pages
             </Text>
           </Inline>
@@ -57,5 +63,6 @@ export function StoryCard({
 
 const styles = StyleSheet.create({
   cover: { width: '100%', aspectRatio: 3 / 4, borderRadius: 18 },
+  stacked: { flexDirection: 'column' },
   bigTitle: { fontSize: 20, lineHeight: 26, fontWeight: 700 },
 });
