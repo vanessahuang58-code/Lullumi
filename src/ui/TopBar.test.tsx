@@ -30,8 +30,6 @@ const meter = '0 of 10 stickers until your next star. Open my stickers';
 const links = () =>
   screen.getAllByRole('link').map((link) => link.getAttribute('aria-label') ?? link.textContent);
 
-const meter = '0 of 10 stickers until your next star. Open my stickers';
-
 describe('TopBar', () => {
   afterEach(() => {
     mockSession = null;
