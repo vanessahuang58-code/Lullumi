@@ -2,8 +2,9 @@ import { DataProvider, useController } from '@data-client/react';
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import * as Speech from 'expo-speech';
-import { useEffect, useEffectEvent } from 'react';
+import { useEffect, useEffectEvent, type ComponentProps } from 'react';
 
+import dinosaur from '@/heroes/books/dinosaur-who-ate-the-homework.json';
 import { nightOf, type ModeSettingsValues } from '@/modes/settings';
 import type { PrintSteps } from '@/print/printedBook';
 import { saveReaderSettings, type ReaderSettingsValues } from '@/reader/settings';
@@ -39,6 +40,28 @@ jest.mock('expo-router', () => ({
 
 jest.mock('@/stories/library');
 jest.mock('@/reader/moving');
+jest.mock('@/heroes/books');
+
+// Gone as soon as it closes: jsdom never ends the fade that would take it away.
+jest.mock('@/heroes/KeepHeroDialog', () => {
+  const { KeepHeroDialog } =
+    jest.requireActual<typeof import('@/heroes/KeepHeroDialog')>('@/heroes/KeepHeroDialog');
+  return {
+    KeepHeroDialog: (props: ComponentProps<typeof KeepHeroDialog>) =>
+      props.open ? <KeepHeroDialog {...props} /> : null,
+  };
+});
+
+/** Who is signed in; nobody unless a test says so. */
+let mockSession: object | null = null;
+jest.mock('@supabase/supabase-js', () => ({
+  createClient: () => ({
+    auth: {
+      getSession: async () => ({ data: { session: mockSession } }),
+      onAuthStateChange: () => ({ data: { subscription: { unsubscribe: () => {} } } }),
+    },
+  }),
+}));
 
 jest.mock('@/print/printBook', () => ({
   canPrint: true,
@@ -151,6 +174,7 @@ describe('Reader', () => {
     // This visit's saves outlive the browser's storage, so start each test afresh.
     for (const name of ['reader-settings', 'treasure', 'tonight']) save(name, {});
     setMode({ choice: 'day' });
+    mockSession = null;
     jest.mocked(Speech.speak).mockClear();
     jest.mocked(Speech.stop).mockClear();
   });
@@ -589,6 +613,58 @@ describe('Reader', () => {
       }),
     ).toBeTruthy();
   }, 15_000);
+
+  describe('in a book that stars the child', () => {
+    const makeHero = async () => {
+      fireEvent.change(await screen.findByPlaceholderText("Child's name"), {
+        target: { value: 'Arya' },
+      });
+      fireEvent.click(screen.getByRole('radio', { name: 'Braids' }));
+      fireEvent.click(screen.getByRole('button', { name: 'Next: how to read it' }));
+    };
+
+    /** How many pictures of a drawing show, by its name. */
+    const drawings = (name: keyof typeof dinosaur.pieces) =>
+      document.querySelectorAll(`img[src*="${dinosaur.pieces[name]}"]`).length;
+
+    it('makes the hero first, then offers every reading choice, then shows them in the pictures', async () => {
+      renderReader('dinosaur-who-ate-the-homework');
+      await makeHero();
+      expect(await screen.findByText(/Starring Arya/)).toBeTruthy();
+      expect(screen.getByText('School grade')).toBeTruthy();
+      expect(screen.getByRole('radio', { name: /Harder/ })).toBeTruthy();
+      fireEvent.click(screen.getByRole('button', { name: /Reading help/ }));
+      expect(screen.queryByRole('button', { name: /Reading help/ })).toBeNull();
+      fireEvent.click(screen.getByRole('button', { name: /Open the book/ }));
+      expect(drawings('hair-braids-dark')).toBeGreaterThan(0);
+    });
+
+    it('invites a grown-up without an account to keep the hero, and takes no for an answer', async () => {
+      renderReader('dinosaur-who-ate-the-homework');
+      await makeHero();
+      fireEvent.click(await screen.findByRole('button', { name: /Open the book/ }));
+      for (let page = 0; page < 8; page++) next();
+      expect(await screen.findByText('Adventure complete, Arya!')).toBeTruthy();
+      expect(screen.queryByText('Keep Arya, the hero')).toBeNull();
+      expect(
+        await screen.findByText('Keep Arya, the hero', undefined, { timeout: 5000 }),
+      ).toBeTruthy();
+      fireEvent.click(screen.getByRole('button', { name: 'Maybe later' }));
+      await waitFor(() => expect(screen.queryByText('Keep Arya, the hero')).toBeNull());
+    }, 15_000);
+
+    it('goes straight to the cover for a family that keeps its hero', async () => {
+      mockSession = { user: { email: 'parent@example.com' } };
+      renderReader('dinosaur-who-ate-the-homework');
+      await makeHero();
+      expect(await screen.findByText(/Starring Arya/)).toBeTruthy();
+      await waitFor(() => expect(loadSaved('hero-look')).toMatchObject({ hair: 'braids' }));
+      cleanup();
+      renderReader('dinosaur-who-ate-the-homework');
+      expect(await screen.findByText(/Starring Arya/)).toBeTruthy();
+      expect(screen.queryByText('Step 2 of 2')).toBeNull();
+    });
+  });
 
   it('saves a tapped word to the word stars, where it shows with a star', async () => {
     renderReader('collected-clouds');

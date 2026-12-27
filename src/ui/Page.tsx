@@ -12,15 +12,20 @@ import { fluid } from './wide';
 export function Page({
   children,
   pictureFirst = false,
+  wide = false,
 }: {
   readonly children: ReactNode;
   /** Opens with a picture, which may run under the music button. */
   readonly pictureFirst?: boolean;
+  /** Uses more of a big screen, for a picture beside its choices. */
+  readonly wide?: boolean;
 }) {
   return (
     <Surface elevation="flat" radius="none" style={styles.page}>
       <ScrollView>
-        <Column underCorner={pictureFirst}>{children}</Column>
+        <Column underCorner={pictureFirst} style={wide && styles.beside}>
+          {children}
+        </Column>
         <MusicCorner />
       </ScrollView>
     </Surface>
@@ -92,5 +97,6 @@ const styles = StyleSheet.create({
   belowCorner: { paddingTop: 60 },
   column: { width: '100%', maxWidth: 760 },
   roomy: { maxWidth: fluid(760, 50, 940) },
+  beside: { maxWidth: 1080 },
   wide: { maxWidth: fluid(760, 88, 1560) },
 });

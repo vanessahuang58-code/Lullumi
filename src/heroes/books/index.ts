@@ -1,0 +1,16 @@
+import type { HeroDrawings } from '../heroArt';
+
+/**
+ * Where each piece goes in the books that star the visitor's child, by story
+ * id; scripts/heroes/README.md says how a book gets one. Loaded with the book.
+ */
+export const heroBooks: ReadonlyMap<string, () => Promise<{ readonly default: HeroDrawings }>> =
+  new Map([
+    [
+      'dinosaur-who-ate-the-homework',
+      () =>
+        import('./dinosaur-who-ate-the-homework.json') as unknown as Promise<{
+          default: HeroDrawings;
+        }>,
+    ],
+  ]);

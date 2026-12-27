@@ -4,6 +4,13 @@ import { Link } from 'expo-router';
 import { Suspense, useEffect, useEffectEvent, useRef, useState, type ReactNode } from 'react';
 import { StyleSheet } from 'react-native';
 
+import { isTrying } from '@/account/accounts';
+import { useSignedIn } from '@/account/useSignedIn';
+import { HeroCast } from '@/heroes/HeroCast';
+import { HeroMaker } from '@/heroes/HeroMaker';
+import { KeepHeroDialog } from '@/heroes/KeepHeroDialog';
+import { getHeroLook, saveHeroLook, type HeroLookValues } from '@/heroes/look';
+import { TwoSides } from '@/heroes/TwoSides';
 import type { Language } from '@/language/language';
 import { ClawMachine } from '@/modes/ClawMachine';
 import { LightsOff } from '@/modes/LightsOff';
@@ -95,7 +102,23 @@ export function BookReader({ book }: { readonly book: Book }) {
   const [night] = useState(mode === 'night');
   // The nightly limit goes by the grown-up's choice alone: no tap on the home page lifts it.
   const [limited] = useState(() => timeOfDay(modes.choice, new Date()) === 'night');
-  return <BookFlow book={book} night={night} limited={limited} modes={modes} />;
+  /** The visitor's own child, in a book that stars them. */
+  const kept = useSuspense(getHeroLook);
+  const [look, setLook] = useState<HeroLookValues>(kept);
+  return (
+    <HeroCast book={book} look={look}>
+      <BookFlow
+        book={book}
+        night={night}
+        limited={limited}
+        modes={modes}
+        look={look}
+        onLook={setLook}
+        // A family that keeps its hero goes straight to the cover.
+        startAt={book.cast && !kept.kept ? 'hero' : 'cover'}
+      />
+    </HeroCast>
+  );
 }
 
 /** Questions a child answers at night, by how much the grown-up wants them to do. */
@@ -119,11 +142,16 @@ const heardPauseMs = 5000;
 const quietCheckMs = 1000;
 const quietChecks = 30;
 
+/** How long the ending stands on its own before the grown-up is asked anything. */
+const inviteAfterMs = 2500;
+
 /**
- * Which screen shows: the cover, a step of the book, goodnight after a
- * bookmark, or getting the book ready to print.
+ * Which screen shows: making the hero (in a book that stars the child), the
+ * cover, a step of the book, goodnight after a bookmark, or getting the book
+ * ready to print.
  */
 type Place =
+  | { readonly at: 'hero' }
   | { readonly at: 'cover' }
   | { readonly at: 'step'; readonly step: number }
   | { readonly at: 'saved' }
@@ -134,12 +162,18 @@ function BookFlow({
   night,
   limited,
   modes,
+  look,
+  onLook,
+  startAt,
 }: {
   readonly book: Book;
   readonly night: boolean;
   /** Whether the grown-up's stories per night hold, and this book counts toward them. */
   readonly limited: boolean;
   readonly modes: ModeSettings;
+  readonly look: HeroLookValues;
+  readonly onLook: (look: HeroLookValues) => void;
+  readonly startAt: 'hero' | 'cover';
 }) {
   const glow = night ? buttonGlow.dim : buttonGlow.bright;
   const { story } = book;
@@ -159,7 +193,7 @@ function BookFlow({
    */
   const [changes, setChanges] = useState<Partial<ReaderSettingsValues>>({});
   const hero = { ...settings, ...changes };
-  const [place, setPlace] = useState<Place>({ at: 'cover' });
+  const [place, setPlace] = useState<Place>({ at: startAt });
   const [progress, setProgress] = useState<Progress>({ picks: [], keptGoing: false });
   /** Steps whose page the child has read aloud (or skipped), so they turn freely now. */
   const [readSteps, setReadSteps] = useState<ReadonlySet<number>>(() => new Set());
@@ -173,6 +207,16 @@ function BookFlow({
   const [fresh, setFresh] = useState<Sticker | undefined>(undefined);
   /** Whether this reading reached the end and was counted. */
   const [finished, setFinished] = useState(false);
+  /** Whether the grown-up sees what a free account adds, a moment after a book that stars their child. */
+  const [invited, setInvited] = useState(false);
+  // Not known yet counts as signed in: better no offer than one to a family that has an account.
+  const trying = isTrying(useSignedIn() ?? true);
+  const invite = finished && trying && book.cast !== undefined;
+  useEffect(() => {
+    if (!invite) return;
+    const timer = setTimeout(() => setInvited(true), inviteAfterMs);
+    return () => clearTimeout(timer);
+  }, [invite]);
   /** Steps whose page already counted toward the child's word stars this reading. */
   const [metSteps, setMetSteps] = useState<ReadonlySet<number>>(() => new Set());
   /** Night: steps whose page the narrator has finished reading, pause included. */
@@ -263,8 +307,26 @@ function BookFlow({
   const name = hero.name.trim();
   useStoryteller(night ? 'night' : 'day', name);
 
-  if (place.at === 'cover' && asleep) {
+  if ((place.at === 'cover' || place.at === 'hero') && asleep) {
     return <StoriesAsleep name={name} count={tonight.finished} />;
+  }
+
+  if (place.at === 'hero') {
+    return (
+      <HeroMaker
+        book={book}
+        name={hero.name}
+        look={look}
+        night={night}
+        onName={(heroName) => setChanges((earlier) => ({ ...earlier, name: heroName }))}
+        onLook={onLook}
+        onDone={(heroName) => {
+          keepHero(heroName);
+          void ctrl.fetch(saveHeroLook, look);
+          setPlace({ at: 'cover' });
+        }}
+      />
+    );
   }
 
   if (place.at === 'cover') {
@@ -276,6 +338,8 @@ function BookFlow({
         known={settings.name !== ''}
         resumeAt={resumeAt}
         night={night}
+        afterHero={startAt === 'hero'}
+        onChangeHero={book.cast && (() => setPlace({ at: 'hero' }))}
         onOpen={(heroName) => open(heroName, 0, [])}
         onResume={(heroName) => open(heroName, resumeAt, bookmark.picks)}
         onPrint={(heroName) => {
@@ -478,6 +542,13 @@ function BookFlow({
                 <Stickers stickers={treasure.stickers} fresh={fresh} />
               </>
             )}
+            <KeepHeroDialog
+              book={book}
+              name={name}
+              look={look}
+              open={invited}
+              onClose={() => setInvited(false)}
+            />
           </Ending>
         );
     }
@@ -698,6 +769,8 @@ function Cover({
   known,
   resumeAt,
   night,
+  afterHero,
+  onChangeHero,
   onOpen,
   onResume,
   onPrint,
@@ -710,6 +783,10 @@ function Cover({
   /** The step a bookmark saved, or 0 for none. */
   readonly resumeAt: number;
   readonly night: boolean;
+  /** Whether making the hero came first, as step 1 of 2. */
+  readonly afterHero: boolean;
+  /** Goes back to making the hero, the step before this one in a book that stars the child. */
+  readonly onChangeHero?: (() => void) | undefined;
   /** With the hero's name, checked for blocked words. */
   readonly onOpen: (heroName: string) => void;
   readonly onResume: (heroName: string) => void;
@@ -719,6 +796,8 @@ function Cover({
   const { story } = book;
   const copy = readerWords[book.language ?? 'en'];
   const [changing, setChanging] = useState(!known);
+  /** Whether the reading help is open, in a book that keeps it folded away. */
+  const [helping, setHelping] = useState(false);
   const ready = hero.name.trim().length > 0;
   const kindWords = useKindWords({
     text: hero.name,
@@ -734,33 +813,134 @@ function Cover({
     const checked = kindWords.finish();
     if (!checked.worried && checked.text.trim()) open(checked.text);
   }
+  const title = (
+    <PageTitle back="/library" backLabel={copy.backToShelf} replace dim={night}>
+      {story.title}
+    </PageTitle>
+  );
+  const painting = (
+    <MovingPicture
+      picture={book.pictures[0]!}
+      details={book.moving?.get(1)}
+      label={copy.coverOf(story.title)}
+      night={night}
+      playful={!night}
+    />
+  );
+  const about = (
+    <Inline gap="3" align="center" wrap="nowrap">
+      <Text role="body" tone="secondary" style={styles.blurb}>
+        {blurb}
+      </Text>
+      <ReadToMe
+        size="small"
+        text={`${story.title}. ${blurb}`}
+        language={book.language}
+        label={copy.readItToMe}
+      />
+    </Inline>
+  );
+  const reading = (
+    <>
+      <Choices
+        label={copy.schoolGrade}
+        options={schoolGrades.map((grade) => ({ value: grade, text: copy.grades[grade] }))}
+        value={hero.grade}
+        onChange={(grade) => onHeroChange({ grade, words: stretchFor(grade, hero.words) })}
+      />
+      <Choices
+        label={copy.words}
+        options={wordStretches.map((words) => ({
+          value: words,
+          text: copy.stretches[words],
+          disabled: !stretchAvailable(hero.grade, words),
+        }))}
+        value={hero.words}
+        onChange={(words) => onHeroChange({ words })}
+      />
+    </>
+  );
+  // Reading help knows English words only.
+  const help =
+    (book.language ?? 'en') === 'en' ? (
+      <ReadingHelpSettings settings={hero} onChange={onHeroChange} />
+    ) : null;
+  const buttons = (
+    <Inline gap="3" wrap="wrap">
+      {resumeAt > 0 ? (
+        <Button tone="accent" size="lg" disabled={!ready} onPress={() => whenNamed(onResume)}>
+          {copy.keepReading}
+        </Button>
+      ) : null}
+      <Button
+        tone="accent"
+        variant={resumeAt > 0 ? 'soft' : 'solid'}
+        size="lg"
+        disabled={!ready}
+        onPress={() => whenNamed(onOpen)}
+      >
+        {resumeAt > 0 ? copy.startOver : copy.openTheBook}
+      </Button>
+      <Button
+        tone="accent"
+        variant="soft"
+        size="lg"
+        disabled={!ready || !canPrint}
+        onPress={() => whenNamed(onPrint)}
+      >
+        {copy.print}
+      </Button>
+    </Inline>
+  );
+
+  // The hero is made by now, so this page holds only how the book reads.
+  if (onChangeHero) {
+    return (
+      <Page wide>
+        <Stack gap="5">
+          {afterHero ? (
+            <Text role="label" tone="secondary">
+              Step 2 of 2
+            </Text>
+          ) : null}
+          {title}
+          <TwoSides picture={painting}>
+            <Inline gap="3" align="center" wrap="wrap">
+              <Text role="body" style={styles.starring}>
+                {copy.starring(hero.name.trim(), hero.grade)}
+              </Text>
+              <Button variant="outline" tone="neutral" size="md" onPress={onChangeHero}>
+                Change my hero
+              </Button>
+            </Inline>
+            {about}
+            {reading}
+            {helping ? (
+              help
+            ) : help ? (
+              <Button
+                variant="outline"
+                tone="neutral"
+                size="lg"
+                style={styles.start}
+                onPress={() => setHelping(true)}
+              >
+                👆 Reading help
+              </Button>
+            ) : null}
+            {buttons}
+          </TwoSides>
+        </Stack>
+      </Page>
+    );
+  }
+
   return (
     <Page>
       <Stack gap="5">
-        <PageTitle back="/library" backLabel={copy.backToShelf} replace dim={night}>
-          {story.title}
-        </PageTitle>
-
-        <MovingPicture
-          picture={book.pictures[0]!}
-          details={book.moving?.get(1)}
-          label={copy.coverOf(story.title)}
-          night={night}
-          playful={!night}
-        />
-
-        <Inline gap="3" align="center" wrap="nowrap">
-          <Text role="body" tone="secondary" style={styles.blurb}>
-            {blurb}
-          </Text>
-          <ReadToMe
-            size="small"
-            text={`${story.title}. ${blurb}`}
-            language={book.language}
-            label={copy.readItToMe}
-          />
-        </Inline>
-
+        {title}
+        {painting}
+        {about}
         {changing ? (
           <>
             <NameBox
@@ -772,31 +952,7 @@ function Cover({
               worryText={copy.tellAGrownUp}
               tuckedAwayText={copy.tuckedAway}
             />
-
-            <Choices
-              label={copy.schoolGrade}
-              options={schoolGrades.map((grade) => ({
-                value: grade,
-                text: copy.grades[grade],
-              }))}
-              value={hero.grade}
-              onChange={(grade) =>
-                onHeroChange({
-                  grade,
-                  words: stretchFor(grade, hero.words),
-                })
-              }
-            />
-            <Choices
-              label={copy.words}
-              options={wordStretches.map((words) => ({
-                value: words,
-                text: copy.stretches[words],
-                disabled: !stretchAvailable(hero.grade, words),
-              }))}
-              value={hero.words}
-              onChange={(words) => onHeroChange({ words })}
-            />
+            {reading}
           </>
         ) : (
           <Inline gap="3" align="center" wrap="wrap">
@@ -815,37 +971,8 @@ function Cover({
             </Button>
           </Inline>
         )}
-
-        {/* Reading help knows English words only. */}
-        {(book.language ?? 'en') === 'en' ? (
-          <ReadingHelpSettings settings={hero} onChange={onHeroChange} />
-        ) : null}
-
-        <Inline gap="3" wrap="wrap">
-          {resumeAt > 0 ? (
-            <Button tone="accent" size="lg" disabled={!ready} onPress={() => whenNamed(onResume)}>
-              {copy.keepReading}
-            </Button>
-          ) : null}
-          <Button
-            tone="accent"
-            variant={resumeAt > 0 ? 'soft' : 'solid'}
-            size="lg"
-            disabled={!ready}
-            onPress={() => whenNamed(onOpen)}
-          >
-            {resumeAt > 0 ? copy.startOver : copy.openTheBook}
-          </Button>
-          <Button
-            tone="accent"
-            variant="soft"
-            size="lg"
-            disabled={!ready || !canPrint}
-            onPress={() => whenNamed(onPrint)}
-          >
-            {copy.print}
-          </Button>
-        </Inline>
+        {help}
+        {buttons}
       </Stack>
     </Page>
   );
@@ -1000,6 +1127,7 @@ function Ending({
 const styles = StyleSheet.create({
   fill: { flex: 1 },
   blurb: { flex: 1 },
+  start: { alignSelf: 'flex-start' },
   // Plain lettering, not the display face: a child just learning to read reads this.
   ask: { fontSize: 24, lineHeight: 32, textAlign: 'center' },
   shrink: { flexShrink: 1 },
