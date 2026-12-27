@@ -55,6 +55,26 @@ reaches the painter:
 klein reads 512 tokens and drops the rest without a word. The plan goes first, then as much of the
 style recipe as fits, and the command names the style lines it left out.
 
+## Paint over a rough layout
+
+This is the way to get a page right on the first try. In the crayon test, 14 of 20 pictures were clean
+with a layout, against 6 of 20 with words alone, and there were no second suns and no scribbled
+writing. The wording changed too, and the characters were painted first, so the layout may not deserve
+all the credit.
+
+1. Paint each character alone on plain white, from words, in a crayon line close to the page's style.
+2. Cut the characters out and paste them where they belong, at their true sizes. Simple things (a bed,
+   a sail, pumpkins) can be flat shapes in the right colors.
+3. Give the layout as the only reference picture, not as `--start`, with short words: redraw the layout,
+   keep each thing once and in its place, what happens on the page, and the exact counts.
+
+Check the layout before you paint: klein copies its mistakes. All 6 misses were three scenes that went
+wrong on both tries, and each mistake was already in the layout (an owl that looked like a chick, three
+braids, a hand in the wrong place). Leave lists of colors out of the look, since they recolor things
+the layout already got right. Cut-outs take about 5 minutes a scene on the Mac and each painting about 7.
+
+`REDRAW` in `score.py` and `lookOverLayout` in `teaching-pictures.json` hold the tested words.
+
 ## Fix one small mistake
 
 `tweak.py` covers a stray star, tail or button with a clean part of the same page, or with the good
@@ -79,9 +99,14 @@ whether they bring in the very things they name.
 ```sh
 python score.py --out scores/before
 python score.py --lora crayon.safetensors --trigger --out scores/after
+python score.py --layouts layouts/ --out scores/layouts
 ```
 
 ## Teach a style
+
+This teaches a look, not counts or positions, so try a layout first. The settings ran for 10 steps on a
+Mac with an M4 chip (20 seconds a step, 12.7 GB of memory, so about 6 hours in all). The full run
+hasn't been done.
 
 Put the picked pictures and their captions in a folder named `pictures` beside a copy of
 `training.json`, then run `mflux-train --config training.json`. The settings are for a Mac with 24 GB:

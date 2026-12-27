@@ -2,7 +2,8 @@
   "styles": {
     "crayon": {
       "trigger": "LULCRAYON",
-      "look": "Children's picture-book page in wax crayon on rough white paper. Dense, waxy strokes layered in several bright colors, following the shape of each thing. White paper speckles show through everywhere, most of all in the sky and water. Soft, slightly wobbly dark crayon outlines. Rich, joyful, saturated color: turquoise, coral, golden orange, violet and leaf green. Broad, simple crayon strokes of background color run unbroken into all four corners."
+      "look": "Wax crayon drawing on rough white paper, filling the whole page to every edge. Dense, waxy strokes layered in several bright colors, following the shape of each thing. White paper speckles show through everywhere, most of all in the sky and water. Soft, slightly wobbly dark crayon outlines. Rich, joyful, saturated color: turquoise, coral, golden orange, violet and leaf green. Broad, simple crayon strokes fill the background.",
+      "lookOverLayout": "Keep the colors of the layout. Wax crayon drawing on rough white paper, filling the whole page to every edge. Dense, waxy strokes following the shape of each thing, white paper speckles everywhere, soft, slightly wobbly dark crayon outlines, rich saturated color. No writing, no letters, no signature."
     },
     "cut-paper": {
       "trigger": "LULPAPER",
