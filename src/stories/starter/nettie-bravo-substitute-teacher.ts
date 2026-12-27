@@ -21,7 +21,7 @@ const step1: PageTexts = [
   'He reads my note. “Thank you for telling me.”',
   'We fix the books. Press, press, press! Good as new.',
   'New words go in my jar. Plop, plop!',
-  '“A conductor is coming!” What is that? Is it ME?',
+  '“We will meet a conductor!” What is that? Is it ME?',
 ];
 
 /** Ages 2-3 harder and ages 4-5 simple. */
@@ -212,9 +212,9 @@ export default {
           line: '“Let’s whisper,” said {name}. “As if it’s a secret. People can’t stand missing a secret.”',
         },
         {
-          icon: '💡',
-          label: 'Turn off the lights',
-          line: '“Let’s turn off the lights,” said {name}, “and then whisper. People always listen in the dark.”',
+          icon: '🎲',
+          label: 'Whisper a game',
+          line: '“Let’s whisper a game,” said {name}. “People can’t stand being left out of a game.”',
         },
       ],
     },

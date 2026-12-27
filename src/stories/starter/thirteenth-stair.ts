@@ -13,7 +13,7 @@ const step1: PageTexts = [
   'In the day, twelve stairs again. How funny!',
   'Somebody cleaned it all up! So neat! But who?',
   'The cat naps on the stairs. Purr, purr, purr.',
-  '{name} tells Aunt Ottie. “I will help you,” she says.',
+  '{name} tells Aunt Ottie. “I will help you,” says Aunt Ottie.',
   'Rub, rub! There are words here. What do they say?',
   'Rain, rain! Aunt Ottie sits by the door. All cozy.',
   'Boom! The lights go out. It is so dark!',
@@ -215,7 +215,7 @@ export default {
     'There are twelve stairs in Aunt Ottie’s house in the daytime. At night, there are thirteen, and something is climbing them, one more each night. A longer, shivery book with a warm ending, 30 pages.',
   lesson: 'A thing is only frightening until you know what it needs.',
   artStyle:
-    'Moody ink-and-watercolor pictures with deep blue shadows, fine cross-hatched lines and one warm gold light in every scene. The old house is tall, thin and crooked, with worn wooden stairs, a brass banister and dozens of clocks. Spooky and beautiful, never gory: the fear is in the shadows and shapes, and it melts into gold at the end. Aunt Ottie is tiny, with hair like dandelion fluff, small hearing aids and three cardigans. Marrow is a fat gray cat. Hob is round and knee-high, the gray of old wood, with worn broom hair, four-fingered hands and huge candle-gold eyes, and he folds up to look exactly like a wooden stair.',
+    'Moody ink-and-watercolor pictures with deep blue shadows, fine cross-hatched lines and one warm gold light in every scene. The old house is tall, thin and crooked, with worn wooden stairs, a brass banister and dozens of clocks. Spooky and beautiful, never bloody or cruel: the fear is in the shadows and shapes, and it melts into gold at the end. Aunt Ottie is tiny, with hair like dandelion fluff, small hearing aids and three cardigans. Marrow is a fat gray cat. Hob is round and knee-high, the gray of old wood, with worn broom hair, four-fingered hands and huge candle-gold eyes, and he folds up to look exactly like a wooden stair.',
   scenes: [
     "A tall, thin, crooked stone house alone on a winter moor at dusk, one yellow window at the very top, bare trees bending; the child small on the path with a suitcase, a taxi's red lights leaving behind.",
     'A dim hall crowded with old clocks of every size, all stopped at different times; cheerful tiny Aunt Ottie in three cardigans with fluffy white hair and small hearing aids, arms open; a fat gray cat, Marrow, on a chair; shadows pooled at the foot of a steep staircase.',
