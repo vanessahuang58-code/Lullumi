@@ -103,7 +103,7 @@ function MakeForm({ isTrue }: { readonly isTrue: boolean }) {
 
   if (starter.stop) {
     return (
-      <SkyPage>
+      <SkyPage wide>
         <Screen.Screen options={{ title: 'Make a story' }} />
         <StoryStopCard stop={starter.stop} starter={starter} level="1" />
       </SkyPage>
@@ -111,7 +111,7 @@ function MakeForm({ isTrue }: { readonly isTrue: boolean }) {
   }
 
   return (
-    <SkyPage>
+    <SkyPage wide>
       <Screen.Screen options={{ title: 'Make a story' }} />
       <Glass>
         <Stack gap="5">

@@ -45,7 +45,7 @@ export function Library() {
   const shown = shelf === 'all' ? stories : stories.filter((s) => s.mood === shelf);
 
   return (
-    <SkyPage>
+    <SkyPage wide>
       <Screen.Screen options={{ title: 'My story library' }} />
       <Glass>
         <Stack gap="5">
