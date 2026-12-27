@@ -1,9 +1,21 @@
 {
+"A crab holds on.": ["e4be2d16e4b6ca1d5da4959193f9dfc0"],
+"And no straws!”": ["7e7298d17e663239892327b90f807968"],
 "At the top, the dewdrop glows on a petal, too far for {name} or Sir Dot to reach.": ["edc8f33c6472", 0.02, "{name}", 0.05, "e676fc5b5cae"],
 "Jade Moon Garden": ["92c2c053c2b2"],
 "Joins stars into pictures in the sky to show everyone the way home.": ["e2105098c58d"],
+"Munch’s body is changing completely, taking itself apart and rebuilding into something brand new.": ["763b9490911ba67ff2091d385f6a2064"],
+"Nainai shows {name} how to fold dumplings.": ["ac65b6f309156dcafd5754a917eacb2c", 0.02, "{name}", 0.02, "e0ead3aa16b860adb1786f7612a870d6"],
+"Nova listens to Pip.": ["488bff7f89ed103e37984fdf9b6f271b"],
+"One single noodle decided it liked the basil so much that it now lives in the pot on the windowsill, and every evening it waves goodnight to {name}.": ["f5d047d6804a63339726b93d83c40458", 0.02, "{name}."],
 "The bunnies hop home, and every creature in the Glimmerwood cheers.": ["8e9a40936803"],
+"They take it home and give it the biggest cabbage leaf in the garden.": ["76b346e1a08eb4a7ec9b2778b863c857"],
+"Warm milk tea.": ["7d58574cdd985fb59022282ef5749ad3"],
 "Without her song, the coral gardens turn gray and droopy, and all the fish look worried.": ["5337191eb4b9"],
 "happy": ["5d0adad7770b"],
+"{name} looks very closely at the toaster’s little dial.": ["{name}", 0.02, "b8c343e43c268e8457b46c08b71f418b"],
+"{name} pulls up the blanket.": ["{name}", 0.03, "e60f6485134aa3631b8a51a2e3da9cca"],
+"“If you scare someone who is asleep, they jump.": ["784a4bbc95570c23dc77e63950f3255e"],
+"“That’s what’s tickling you!” says {name}, gently plucking the petal off.": ["baad0bb20385ecac8cf693e69fcc9a84", 0.02, "{name}", 0.15, "48061534c05ace69902d96747306072a"],
 "": []
 }

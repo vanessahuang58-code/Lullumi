@@ -1,9 +1,23 @@
 {
 "A friendly way to say hello.": ["4a9483e8887d"],
 "A tree’s thick stem, or an elephant’s long nose.": ["e94b9f732a2e"],
+"All aboard!": ["4a4f7cb9dcbcc6579d3e92044c2edca4"],
+"All the big dragons blow fire, but Pebble only blows bubbles, and tonight he must light the first lantern!": ["0d94fef52697391d26b14ce31532c233"],
+"At Ellie the elephant’s birthday party, one sniff of a sparkly flower starts a storm of glitter sneezes, and the biggest sneeze ever is on its way.": ["58fb321c301398e3fa9da97eee645dd1"],
 "Close to the ground.": ["d77e237aeeaf"],
 "Count Wiggly flies up with Mimi’s bandage, and Winnie catches a moonbeam with her mirror.": ["8a29222f2665"],
+"Even though they're in a terrible hurry, they stop to help an old man search for his lost mittens.": ["4ade4d1a4263ff594836a1813d41f2a8"],
+"Every night, Luna says, “Goodnight, star.”": ["9e4e40ecbed3879e23ac7460e10f9f4b"],
 "Everyone giggles.": ["182c68fea5d3"],
+"Everyone is chilly!": ["c161ebdea205389c26544c31b6b2500a"],
+"Gobbles zooms out of the front door, slurping up leaves, a flowerpot, a garden gnome and the welcome mat.": ["5133385897f38ff4fc0a48cebd28f988"],
+"In summer, she can lay about two thousand eggs a day!": ["a4c3ce11a92b1a93e28d088481d4f6b3"],
+"It bounces down the street like a huge balloon, waving its tiny arms.": ["66279ebdc9a2cc2de238a83a343b9e51"],
+"It waited so long to be found that it fell asleep all by itself.": ["3a81cd4e95f4faf20b11c06ac4cc2c3c"],
+"I’ve got it!” says Lumi, again and again, even when {name}, Nova, Dream and Luna offer to help.": ["42c508bea8dd79f45b93c9d774655e5a", 0.02, "{name}", 0.15, "0a4d7605bfae70b6b9177caa0fe6ac1f"],
+"Nobody knows.": ["3c653ca6b147637a89ae48c455c31972"],
 "Strawberry juice and pumpkin cookies.": ["53274004a2fa"],
+"The kettle pours itself, cookies float over, and the paintings lean in to listen.": ["43919c0cf10e3a978fc9eae4193a1c03"],
+"{name}, Lumi the fox and Dream the bunny hang up paper lanterns, the band tunes up its trumpets and the cake has eighty candles on it, which is an awful lot of candles to blow out.": ["{name}", 0.2, "3fe6f44e63b97faef12390f8268d2c1a"],
 "": []
 }

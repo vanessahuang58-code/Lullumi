@@ -1,7 +1,18 @@
 {
+"At Gran’s party, everyone cheered for the cake.": ["8d0c230f4a369a6f4fb4c53c38ad9568"],
+"At the summer fair, among the music and the bright tents, {name} picks the biggest ice cream in the whole world: a scoop of strawberry, a scoop of chocolate, a scoop of mint and a mountain of rainbow sprinkles on top.": ["8e68d400fc44b6eb5e14303857a0d9f1", 0.15, "{name}", 0.06, "a975d533fc99c3ab3d9a42bca31e4f75"],
+"Ellie sniffs a sparkly flower.": ["d6ebd96fa8c79965ae00f29ed7972b27"],
 "Every night, at exactly the same time, the Moonmoths fly over the valley, humming the soft lullaby that helps everyone fall asleep: the owls, the frogs, the field mice and the children.": ["35c87570ab26"],
+"Far away, in a garden: {name}, blowing the moon a kiss.": ["e9bfcafd2c3cd7eec3169113b5e6211e", 0.02, "{name}", 0.15, "b21cd5c3263d55fbdf1dc57b9625c449"],
+"Gobbles eats all the crumbs under the table.": ["363689b2a3c2119e05a2e83a96d649bc"],
 "Just then, a round, smiling cloud fairy floats down.": ["10e09a313e7c"],
+"Perfect!": ["999883bc11387340e2d56008e5f083a6"],
+"Saltier than a whole bag of crisps!”": ["44ff5a3292c1355c5b5d4b983b1967a8"],
+"Soon there’s an enormous pile in the middle of the square, taller than the fountain.": ["ce2e14d3029166465b2a95e3ae24ff27"],
+"The friends hang balloons.": ["9159016ad0dd9e5d261b6ef87f62de50"],
+"Whale songs travel a long way underwater.": ["6301f5f8f7b5564217a367d6fb1afdc4"],
 "{name}, Lumi and Dream follow them into the glowing forest.": ["{name}", 0.15, "d6517b997855"],
 "“Goodnight, glowing forest.”": ["d5095fc40fab"],
+"“I might need them!”": ["e124222f05eff2d9dc882e3ffeeee431"],
 "": []
 }

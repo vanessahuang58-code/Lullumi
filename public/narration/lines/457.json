@@ -1,5 +1,22 @@
 {
+"A cat slides by on her tummy, looking very surprised.": ["16267e476cda589eac3531da3a997e86"],
 "A soft shoe to wear inside.": ["92d762124ccd"],
+"After a rainy morning, {name}, Lumi the fox and Dream the bunny find a shiny puddle.": ["30402af5a1f688b6fe3c358a68a3fcd0", 0.15, "{name}", 0.4, "e46f15afd535bf20f5b13d04cf60a1e6"],
+"And the moon was still right there.": ["7166be4f2df1ffc6669e573858692d46"],
+"Breathe out like you’re blowing a feather far, far away.”": ["a6bce55b48a2845f66940c00e34daa2d"],
+"Captain Cozy does one enormous yawn, and the yawn spreads all over town, from house to house and bed to bed.": ["7a4cf0de2621ec6ce5d7d2550d7de19b"],
 "Goodnight, little dragon.": ["adb8c649f45a"],
+"He builds bridges and lifts boats.": ["f089620c07a0a050bda3701d9eed90ea"],
+"He naps in the sun with his paws behind his head and laughs at them.": ["e496833e00f5bd63aaa621af4416555c"],
+"In he goes.": ["b776cdf1f4870a1bc7c11bfbcfe82bee"],
+"Otters have always done it, for as long as there have been otters.”": ["8c39897d10e157e16a78122465052d2a"],
+"The Beast feeds the moon birds every morning.": ["444838aa59f5ab335050a8ddd53fc0e7"],
+"Then they giggle.": ["0767d1917f87260b506b426caa74355c"],
+"Then {name} notices something small.": ["e61c51246c4365f351db244f3d26aac5", 0.02, "{name}", 0.02, "d1af99ad802270986c886d62f63f5b0c"],
+"To the pond!": ["342945092da4efd9fefe2b984a3ca27d"],
+"{name} brings a ladder from the shed.": ["{name}", 0.07, "5952f19ce3397fe5d259fc0fccd0a449"],
+"{name} tiptoes out in pajamas, holding a soft blanket.": ["{name}", 0.02, "82020008afdaadda88ddd46ef6510599"],
+"{name} turns the blob into a pirate ship!": ["{name}", 0.05, "e1175f91a91951846fa6d4463ec93d35"],
+"“It sorts everything you learned and saw, like putting toys back in the right boxes.": ["34d8d22bf395b0a896984f0ad4c8d9fe"],
 "": []
 }

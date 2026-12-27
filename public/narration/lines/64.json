@@ -1,9 +1,22 @@
 {
+"A curtain.": ["a88b1af9337c293d5bac2609056a6b80"],
 "A human!” the monsters squeal, and they all hide behind the sofa.": ["bd1a9d86a905"],
 "A place with lots and lots of trees.": ["0c6b8a21a572"],
 "All the sea creatures gather around, worried.": ["e32a533c7f57"],
+"Back in the bedroom, the train is small again.": ["cdcfac6cb0be1fc51c5569bc5438cbf1"],
+"Everyone has to build a robot from things they find at home.": ["3643282a35f928876da81d2777ebf70a"],
+"Grandpa skids past on one foot, arms waving like windmills.": ["a73c95c883d075b20a239568085754a7"],
 "He is amazing!": ["362fad6c899d"],
+"Hello, {name}.": ["2839a7ced85bd37410a2e694b86518e0", 0.15, "{name}."],
+"Inside, a small yawn is curled up, fast asleep.": ["491173850dcafa5fe80455e1a5486302"],
+"On the other side, the toys are waiting and waving.": ["de1bc8ab565a7448f3eda89ebebc3f5e"],
+"The baby dragons blink, then giggle.": ["2db215a0683d57fcfdf4e5fcdeb1c894"],
+"The heroes try everything.": ["0b4a01ea72a858164d8ddc60530b3e9f"],
+"The mail carrier spins like a top!": ["e6b16ab0313a8c010613f7897c6214de"],
+"Then the pants wriggle off Grandpa, who has shorts on underneath, and dance away down the street by themselves!": ["c70b563542958eb6f48aa7ec263b15fc"],
 "To be up on your feet.": ["53ea5bfcda5a"],
+"When anyone in Star City is lost in the dark, Lumi’s tail lights up like a golden lantern and shows them the way safely home, step by step.": ["22413045d3eff4d86b938f66ed9e3dcb"],
+"{name} peeks with one eye and sees a faint sparkle in the doorway.": ["{name}", 0.05, "cfe42e995c3a0d63fdc59ef3ad50d1be"],
 "{name} tells the teacher the whole true story, then draws brand-new homework: a picture of the happy dinosaur family.": ["{name}", 0.03, "4333d7d5267c"],
 "": []
 }

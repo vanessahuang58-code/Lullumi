@@ -1,3 +1,21 @@
 {
+"A sock up high!": ["d179650db4bd9d980d73d2aa7540c1d5"],
+"And {name} learns something important: when things go wrong, don’t give up.": ["8d4965ae15907bb205bd18470ec8f724", 0.02, "{name}", 0.02, "e6ae4e0a9da6694588551ccdb02e6789"],
+"Below them, a whale spouts.": ["51bf4ccea51a49fa495ebeeab5b53055"],
+"But the cows won’t get out.": ["7f68b3c6adfeae31ce93000a5654a3fd"],
+"Lumi stands tall.": ["f2ccfc400bb855fd869cc965167716d6"],
+"On a mossy log, three sleepy turtles yawn three enormous, unhurried yawns.": ["1e3a8a6aab0b0b9e80904467cc8487c2"],
+"On a wild, windy day at the beach, {name}, Lumi the fox and Dream the bunny find a big blue kite with a long tail of colorful bows, all tangled up in a heap of seaweed.": ["b151b03daea8d30b7fe969d2b0a32ba1", 0.15, "{name}", 0.15, "a2e5ddc8c025d325edc032a9a5436742"],
+"One more dance!": ["9c982ff3fecd85cafc42c87eecbd2262"],
+"So {name} reaches in and very gently tickles Gravity’s tiny toes.": ["d2102f50b195e44a8773403a7379071c", 0.02, "{name}", 0.02, "7b49ef9e3fa6a2c4258667a7124d03ac"],
+"The bubble zooms higher, leaving the grumbling pigeons behind.": ["4a0334fcb4051d2a533b8feafb81afb7"],
+"There’s a wobbly old rope bridge, swaying in the wind, and a row of slippery stepping stones.": ["01f9f042d26fe95c130f2879bf874bf6"],
+"Toast, {name}?": ["05272ee2e49e0a0a7a1dcef7d8704475", 0.15, "{name}."],
+"With every thank-you, a flower blooms on the red rocks, pink and yellow and blue, until the whole canyon is bursting with color.": ["fc0c48de548da57b31d108b3c4760c29"],
+"Wobble.": ["335a3e0bab3c1bb57962043688d3862b"],
+"{name} sees the paint pots are in the wrong order.": ["{name}", 0.02, "83543ac376c70f1159e07f2da1b27fa7"],
+"{name} turns it back.": ["{name}", 0.02, "6f440a290a5fcebf69bda6395bb5868f"],
+"“I was playing tag with the comets, and I hid under here and got stuck.”": ["5a9e7f073b8f7567adf7174976be5644"],
+"“Nobody ever visits me,” he says.": ["34e6bfc7fd6f42b0619b20966f552b6d"],
 "": []
 }

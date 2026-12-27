@@ -1,6 +1,22 @@
 {
+"A flock of pigeons tries to peck the bubble.": ["dda0b17890f3f511d1f49eccf1f4e340"],
+"A great comet whale glides past them, long and glowing, with a sparkly tail that trails behind like a ribbon.": ["fc26a3d559bd3f1b43f8d7c3ce5e8df9"],
+"And the moon comes too.": ["26e09c8232085421940f79436d8141a7"],
+"But just as they get close, whoosh!": ["f8a780e91340a5bdba32761d5c58fd4a"],
+"But when the lights go out, Pip is scared of the dark and cries and cries.": ["6fc150611f9e0e6a3621ec534e846d1b"],
 "Follow the gold scales!": ["4e5befac1695"],
+"He shivers in his sleep and wriggles, trying to get comfortable.": ["7d2835633aea26f63ed3afb3e5753265"],
+"In two seconds, he’s a long, long way in front, waving back at everyone over his shoulder.": ["b243becd2436a5eb273c442c3142a82b"],
+"It won’t budge, not even a little bit.": ["29ba6e554e0571a67e1ffca6ea4ea84f"],
+"Knit, knit, knit.": ["359719573c55a7c23cbc721d0a063e73"],
+"Smoke ring stars.": ["7fca6251a68e9a84dd9a117a73634029"],
+"The Christmas Star That Went Missing.": ["5d0c75c55ec3821e5a56230d364cdfa6"],
+"The egg thief!” cries Rosie.": ["82b31d79815735f9883454a6356ffda9"],
 "The storm cloud sits there, sad.": ["af08b5ec76d9"],
+"Then {name}’s pointy hat opens its eyes and talks!": ["6e31cd58894008c24f8366e66f6239c7", 0.02, "{name}’s", 0.02, "65160a83ef1232832ed7dadeb966f991"],
+"There, between a lost sock and a dusty book, sits a little dinosaur in star pajamas, hugging a toy and shaking from his nose to his tail.": ["5633fd03eac7face5676d0e1ca21c936"],
 "Tomorrow is the Ocean Festival, and Coral will sing the big song!": ["977079ec386b"],
+"{name} pulls a scarf up high.": ["{name}", 0.03, "1fc7bb8b8cc39cee7205302d6a8e33df"],
+"“I couldn’t have finished without you.": ["19d2063189654d59118d300b2a64a31f"],
 "": []
 }

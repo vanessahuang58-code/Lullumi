@@ -1,7 +1,20 @@
 {
+"A snowy wind blows.": ["f0ca3590ce89f63bd218e64dfc7e034a"],
+"And when I hiccup, I can’t sing my lullaby for anyone.”": ["b51ae5756f930898267a47e5eaf9b0f4"],
+"BLOOOP!": ["aba52f36d61e5e8ca68f9b1286eb3b02"],
+"Hello, moon!": ["ea5bbfa4abdd369f4f8e4a1efa5edbc9"],
+"I’m ten now!” says Min-jun.": ["0f2ba3860ffed8c81644ad77392b166f"],
+"Lumi wraps a warm, woolly scarf around Ember’s scaly neck, twice.": ["4ff2f068f1bebe508c9323a772ddbc7d"],
+"Mine is just very, very far away.": ["02c81ddd1a8025d64e08688b7b61303b"],
 "Misty Bamboo Mountains": ["717416297b04"],
+"Nova looks in her telescope.": ["e4175d32ecf1ace0e279cf8df6b89f41"],
+"One blows the tent into a tree.": ["0c259d070e55a11c24732540aea7a99f"],
+"Puff, puff, PUFF!": ["654719b4a79c4a4fc58a1add177bfe96"],
+"Pump off!": ["f1f6eb1d44ba1efa63af0ee7dbfa99e7"],
+"The friends quickly join hands in a circle.": ["e7f96fbdf4c86cd024e00d8e9e8b54b1"],
 "The kingdom is in trouble.": ["41db8259d102"],
 "imagination": ["2d324fd78cec"],
+"{name} sees it.": ["{name}", 0.02, "11d7baa78cd43fc07b50395bfd873f8d"],
 "“Your family must be looking for you!”": ["e27ac5ae9ed8"],
 "": []
 }

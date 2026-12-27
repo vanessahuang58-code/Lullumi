@@ -1,9 +1,20 @@
 {
 "A bag you carry on your back.": ["a0682dce895f"],
+"All fixed!": ["b8640464bd0a77a91cf40d444419b550"],
+"Behind it is a little monster made of socks!": ["46a079763675ffc112888352611ce6a7"],
+"Bramble’s eyes go droopy and heavy.": ["2f4a29c76c22af13afdf4e558a7557e6"],
+"In I went.": ["2df17288f5165bbf68a5c7d84ef57361"],
+"It’s soft and tickly.": ["d9e95d7210a67e170e38d00ba5943847"],
 "Lucky gently pats its enormous nose.": ["c2d7a4bb04ec"],
+"Not ours.": ["583267168fce0e87ea9676def0088790"],
+"Running and hiding only make it bigger, so you and Dream find out what is really wrong.": ["bd4b9692fac0ab0321cc96c7cc64cf19"],
 "So Pablo tries everything.": ["ba4cdce5b90a"],
 "The Star Keeper mends the lantern, and every star floats back up.": ["3ffa1cf0d973"],
+"The bed boat sails up onto the Milky Way, a wide river of soft, shining starlight.": ["2f1c4e0dc1d88c8b2a7b35dc0d6de5bf"],
 "atmosphere": ["749e1c01a004"],
+"{name} grows big and plants flowers for bees.": ["{name}", 0.02, "ae073fee84729c87cb2be73f76e5b4ba"],
+"{name} reaches out and holds Lumi’s warm paw, and Lumi holds Dream’s soft one, so the three of them make a little chain.": ["{name}", 0.02, "a54bb52f83a93d713cb2a6cca75e8da5"],
+"“A clue!” says Rosie.": ["f8074e26934354e64f1c5cf22f77e5cd"],
 "“The Moon Crystal is missing!”": ["c29c42929f8d"],
 "": []
 }

@@ -1,8 +1,20 @@
 {
+"Chasing a bouncing dinosaur would be hopeless, so {name} takes a calm, steady breath and holds out a lollipop instead.": ["052c109c43a624ba2f5c7c8d93339602", 0.02, "{name}", 0.03, "9ce8908112bc933c5548924021768ce3"],
 "Even the smallest heroes can do the biggest things!": ["7a076eba0101"],
+"Find out their story, and you might find a friend who needs help.": ["dd877eda194c678fbb7960706a6cc600"],
+"Just ahead, the bridge of building blocks that leads to the Toybox Kingdom has a big gap in the middle!": ["64270d52ebbe1571757cc78e66662bb5"],
 "Light bursts across the forest in waves of pink and blue, and every animal cheers.": ["b29df7aef753"],
 "Light ripples across the whole forest in waves of pink and blue, brighter than ever before.": ["2aafa0a24e69"],
+"Lumi zooms off and comes back in a flash with a trampoline.": ["db30ba4e34bad114908a2877082acd7f"],
+"Luna hums too.": ["29a8123ceb53309f9345a7fd5cc24ec8"],
+"Now the whole room glows.": ["90db0c04252fe941a56b5f9ea04f671a"],
+"So Lumi tells them about warm wing hugs, mugs of cocoa and counting stars on the hill.": ["82ab6641b3526b6f3e792bfbd556b441"],
+"The Moonmoths fly ahead in a long, glowing line, like a string of party lanterns, showing them the way all the way up to the moon.": ["5b131bff4e166e6601c6f18bf39a95ca"],
+"The first stars are peeking out.": ["3373999d72dd3b8713de56b0825da7ba"],
 "The whole forest glows again, and the animals cheer.": ["7c0623d343ac"],
+"Then {name}’s pancake gently lifts off the plate… wobbles in the air… and floats away like a fluffy little cloud.": ["294351b1e3d3772df109962e2e79a1bf", 0.02, "{name}’s", 0.02, "a2c09d72392f3983e5c77f62d883a582"],
+"{name} does a little happy dance, and the crowd claps along.": ["{name}", 0.02, "d0edf61a9c759db913b1089a0037a711"],
+"“I’m Pudding,” says the dragon.": ["03287268015bb9e8ff8ce8d47bc2ae2f"],
 "“Yum!” it says, and munches that instead.": ["404ba1f5fa08"],
 "": []
 }

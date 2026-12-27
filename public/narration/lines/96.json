@@ -1,7 +1,21 @@
 {
 "A happy, relaxed sound.": ["12aaddb923f0"],
+"Bramble slumps down with an enormous sigh.": ["90f42767c2b60790bfd4ab76d5e09de1"],
+"In about two weeks, Munch is thousands of times heavier than he was when he hatched.": ["b860300cf6e9584affc7ef093e49118a"],
+"In spring, the snow melts.": ["c39bec6457897e7874ac2c8354348877"],
+"Lumi was clever, Lumi was brave, and Lumi liked to do absolutely everything all alone, thank you very much.": ["fea5e86fa691293ed7ac417a94a935d4"],
+"Luna leaps up to push it away, but slips on a sprinkle and lands on her tail.": ["262663bbfc5ee151913bda860eab6c09"],
+"Munch hangs upside down from a twig, curled like the letter J.": ["842c9a0206813fce8cfbc4d5c02ea200"],
+"Rex looks back down at the night sky, at the twinkling stars and the glowing Moonmoths waving goodbye.": ["f0b9a8b8ba741acedca3ede4e718dfb4"],
+"Six snowy owls hear it and push the gate open.": ["fbe19f7654eef52f464c9b705b7e57bf"],
+"The hair won’t let the brush in.": ["20a48d03bce5a958a54a6aac7bd33698"],
 "The little clouds swirl free!": ["9804073a7c68"],
+"This is the worst hike ever!”": ["fd9991ea79f5629d2b5d990ad8693979"],
+"Up they go, and the kite train flies {name}, Lumi and Dream all the way home across the sea, glowing pink and gold at sunset.": ["516f01e19c3fd005f4c027cf6d5d88b2", 0.02, "{name}", 0.41, "7478908cca8d744004d87ae082e66825"],
 "Winnie holds up her mirror and catches a moonbeam!": ["94029d75c291"],
+"{name} and Lumi sprinkle star dust and shrink as tiny as acorns.": ["{name}", 0.02, "65bb6ab1e0ab49b4955286beb04ab987"],
 "{name} tells a joke.": ["{name}", 0.02, "cd4df05e9860"],
+"“Again!": ["da7a14985658d04d3982ee252536cf65"],
+"“Animals talk with sounds and wiggles and rumbles and lights,” says {name}, amazed.": ["254f8b24b9b9a902cef335f7481be8c6", 0.02, "{name}", 0.27, "9478476b8826b50e0685c6b0dd71b07c"],
 "": []
 }

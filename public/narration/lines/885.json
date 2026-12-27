@@ -1,9 +1,23 @@
 {
 "A door in a fence.": ["6da5fe4b49c9"],
 "A little house up in a tree.": ["7e60972ced11"],
+"Back at the hive, a bee does a wiggly dance.": ["46e02497c4a0ed557ef64adeedf2f74f"],
+"Balloon blast!": ["9e32be4a86e50339bf1167e21fba1951"],
+"Hundreds of kites are flying over it.": ["014f1a443431f65fb4c27a8065df8c3d"],
+"Sometimes you just need to be sad for a bit.": ["39e6ebc34dec5f82aadd99da4ea988bf"],
+"Swim, swim, kick, kick.": ["314678fbd02d462458ed9949f3acd0b9"],
+"The next one blows the ice cream van down the street.": ["4d2726aa88ed9ae3e33b80f972733c13"],
 "The poor octopus hides his face behind four of his eight arms, mortified.": ["84f759a098ce"],
+"The shell is lonely.": ["53b5850a5bd2450f78e044f9fa054dcb"],
 "To make someone feel afraid.": ["d802c99ece95"],
+"Up, up…": ["535e5305f3913513bc14ddba86a7a594"],
 "Washing in a tub of water.": ["bf12e4ec5382"],
 "Where is the big dragon?": ["5174480ea84b"],
+"{name} stays calm, thinks hard, and finds the answer.": ["{name}", 0.02, "c37f80241557ffd466d8d6d3edd7ecbc"],
+"“A big bubble!” says {name}.": ["832e64a8b685ba71de6deed9497c5820", 0.02, "{name}."],
+"“I’m just old and forgotten.”": ["064b63da992ca2b90143e8ae6905691f"],
+"“No!” shouts {name}.": ["9b42106b89c88c5d58a279c635ebc26d", 0.02, "{name}."],
+"“Ready, steady, BLOCKS!” calls {name}, and the race begins.": ["e305215de0a5a2be7fe25fce14130dad", 0.02, "{name}", 0.15, "4112b6e5ef960eca69e9c3e9e9b9c5c9"],
+"“We can catch it!”": ["7cc7f722b7fc7e48d7533b4a14d55174"],
 "": []
 }

@@ -1,6 +1,19 @@
 {
+"A small grumpy cloud gathers overhead.": ["39c087fb631f999ffc0ca9cd5f7829b5"],
+"Dream sits next to Lumi.": ["a843c1422eab1d9da5f30d4e0c91d508"],
 "Everyone sleeps.": ["2470503c990f"],
+"In the snow are giant footprints, leading up the mountain.": ["a8377ffaec308ed0b0215109048d58b2"],
+"It helps a tiny bit.": ["727a4f4f180befdb11d208e065732092"],
+"Lumi the fox hides behind a bush.": ["5b8bf3e2d63e134cbd139869bcc43419"],
+"People talk with smiles and hugs too!": ["549539b11965a846476912a3f605325d"],
+"Then the dragonflies rise together and light a winding path through the reeds, glowing like a string of tiny lanterns.": ["502134aa5331ec4f5db2a96200e0c5c1"],
 "loving": ["f92dc450307e"],
+"{name} leans out and offers the squirrel a nut from a party bag.": ["{name}", 0.02, "f5150c8da1d36052dc23c006eb8576db"],
+"{name} takes the biggest breath ever and blows.": ["{name}", 0.02, "ee4945c3bb04dd3000800dfc0aadb343"],
 "“Come to the party!” says {name}.": ["35fd9e3cea9d", 0.02, "{name}."],
+"“I’m Mister Dig,” he says.": ["6b763a2fbd0977b7712aee1c1f6d5b62"],
+"“I’m making one pancake,” says Dream.": ["d4f3dc939701645aad14753fecac83b8"],
+"“We’re here to help.”": ["b65c6e3e44f751c48df744fcc3eca860"],
+"“Will you tell us about Grandmother Owl?” asks {name}.": ["683aaa136adf7cb2fda548e12e96e420", 0.02, "{name}."],
 "": []
 }

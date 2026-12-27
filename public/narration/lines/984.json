@@ -1,8 +1,22 @@
 {
+"A little monster made of socks!": ["a8bcc0b63cf3b8e15fb865ee9477d862"],
+"At the summit, a long, glittering ice slide winds down the far side.": ["8f3219c2fa61a32d057eaf4599c0ec68"],
 "But Dream stretches up her long ears, and the note drifts down and settles between them.": ["03bae7c46f6d"],
+"Colors burst back into the room.": ["ff3074141fda2a34ea967feb575e6913"],
 "Funny and a little bit goofy.": ["b0ed70a5c2d2"],
+"Hero {name}, Lumi and Dream fly up to his cloud tower.": ["7935621730cf04b3ea81ea4ca4a13567", 0.02, "{name}", 0.23, "3ce288b20d7a8b950a86d9379620b1c6"],
+"He’s called Fuzzwick.": ["7abf56cb94ee74c0e4f35e397caaffd1"],
+"It’s as tall as a tower now, and it smells of pickles for miles.": ["9c909630aa22cae2b69d2144df02d595"],
 "Mabel hums the softest lullaby she has ever hummed, so gentle that even the waves seem to tiptoe.": ["ffefed5c73b5"],
+"One press of the clock tower’s snooze button and pancakes, cats, ponds and a whole bakery float into the sky.": ["32d5c4e60cfe44c6a4079a223d731d69"],
+"Quick, they hide inside a giant teacup.": ["2b3dc69e170aaf1bd622eca6da1a25db"],
 "The kind Sea Witch says, “Octopus has your pearl!”": ["22ee7ea80ea3"],
+"The new bridge is only half built, and the boats are waiting.": ["9df80f78087515ef7a5f732032944dcb"],
+"The swallow opens one eye and listens.": ["e3f26a95f8446b34be33d106abe4ee3c"],
+"They test it, crash it, fix it and test it again.": ["41f268d61b975744321cc8a87eac66ec"],
 "Totally, for sure.": ["03ce9c5fb5c7"],
+"{name} sits in the front row in a crown of daisies.": ["{name}", 0.02, "7a5b2723d2fbeb01bff353ce8a1a28fe"],
+"“NOPE!” says everyone at once.": ["58fb32628058c08e89d1f4ce4553c257"],
+"“Uh-oh,” whispers Teddy from the pillow.": ["5afae60c19288b7ab7b90221a44b3d28"],
 "": []
 }

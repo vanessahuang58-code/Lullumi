@@ -1,7 +1,21 @@
 {
+"A baby whale is stuck!": ["1a8f06f0927024fa6d8161838115409d"],
+"And there’s Earth, our home, with blue oceans, green forests and swirling white clouds.": ["379f8918c47617ca825bab608f8b1dc9"],
+"But the very tip of Lumi’s tail stays bright blue, and Lumi decides it looks rather fashionable.": ["ad03ee732db25729a1d0db6d8960262d"],
+"Fern hears the tune.": ["af570218207af1b412d18d97dc6a2ee0"],
+"It is the biggest sneeze the galaxy has ever heard!": ["21150f14c50abb47191d472acbe3e950"],
+"It’s like wrapping up in a cozy blanket that is tied safely in place and won’t float off.": ["bf236dc69d39e89bb0fab6a0c68e6236"],
+"No milk!” it grumbles, spraying crumbs everywhere.": ["8d984f52c02ef9a26660b9663cd22e53"],
 "Strings tied together with holes, for catching.": ["7a41370f0cdb"],
+"The family is coming!": ["6afb36327c7e10034c5e14ee7ba451d8"],
+"The noodles stop.": ["2cc19f4ea8961c402f448b7013b9a9d6"],
 "The pretty coral turns gray and droopy.": ["11dbfc8513c8"],
+"The shell goes quiet, thinking.": ["ba8a49c687b1b2ae0c850f254fd7a23c"],
 "They look under leaves.": ["2a2f9c8a79cb"],
+"Zoom, hold, listen, hop!": ["933e4220ec16aa79f77a51d360e2a37f"],
+"“Don’t worry,” it says.": ["4941d34e4ffb2516553dcc387440fd7f"],
+"“I went too fast!”": ["cab234c351a2833488a58ef16723d68b"],
 "“Someone carried the crystal this way,” {name} reasons, kneeling for a closer look.": ["86c3f9ff1d48", 0.02, "{name}", 0.02, "d9c0af7ced36"],
+"“What do we do?” asks Lumi.": ["344c9cc7b97e85e3759d4e60a2eecdaf"],
 "": []
 }

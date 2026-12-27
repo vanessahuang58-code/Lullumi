@@ -1,8 +1,21 @@
 {
+"A big wave splashes over the picnic.": ["890fd2b2a5b5f52ef862fe7a47efd365"],
 "A thing that shows what time it is.": ["fd2c8d443feb"],
+"Ellie sniffs a flower.": ["580540bde10c0bc20a0b26f33f3d1454"],
+"Goodnight, quilt.": ["97aa93a36e3cae086f19971926b4b835"],
+"He shivers in his sleep and wriggles.": ["ca19e96d0780f5a6a31c3a90f022124e"],
+"It takes the shell and hurries off sideways, very pleased with itself.": ["ee3f40480f6b8d7bf4d2ffbf563988ef"],
+"Next, Gobbles spots Lumi’s big fluffy tail and chases it around and around the room, faster and faster.": ["9a43a93303332765f35235ab8db20481"],
+"Nobody ever listens to me.": ["57ad59551b27c4a628dac077f6c60cb1"],
 "Soft and easy to squeeze.": ["212866f76d86"],
+"The gold cheese is gone!": ["a8bcff7abba421e469bc4e4c31c3a603"],
 "Then another, and another, until the whole cave is filled with tiny drifting notes, like a song that can't find its way home!": ["fc869b3b9e99"],
+"There is ink on his nose.": ["fef9f72319ece64ad1cbabf4162d7481"],
+"Tobin and Wren always save her the best seat.": ["6f8d997025bf0f51cfe12050e68661a4"],
+"Zip’s shiny fast boat is stuck tight in a tangle of tall reeds.": ["7273cea46fea13c4884550e138141351"],
 "{name} scoops the dinosaur into the laundry basket, piles socks on top, and tiptoes past the grown-ups, trying to look casual.": ["{name}", 0.02, "1c97fd4a0ca8"],
+"{name} waves goodbye to the Sun.": ["{name}", 0.02, "048485b86d68cc3d9d8c050ca98886c4"],
 "{name} yawns and snuggles against Nani, watching the little flames dance.": ["{name}", 0.02, "269f2dc4c1f9"],
+"“Don’t look at me!”": ["fec5422320236b977d44b4bbbc671793"],
 "": []
 }

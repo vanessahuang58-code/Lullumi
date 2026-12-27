@@ -1,7 +1,21 @@
 {
+"And she zooms back up to the stars.": ["4a12aede5064f65b457693b08f9a6ef4"],
 "And there’s Witchy Winnie, whose spells always go wrong.": ["9b183a2ce02f"],
 "Bristles on a handle for hair or paint.": ["8c65ed66d7bd"],
+"He keeps one on, and that’s perfectly okay.": ["8ab338f494dd1a0b41952f78bf3fe14f"],
+"Now everything is flying: crumpets, muffins, a whole loaf!": ["fa1957b98c27a8693e3a42597b2ef503"],
+"Rain splashes all over the cakes.": ["6809c89126e264e0b4f79331c45bfd95"],
+"Saying goodbye is the hardest thing in the world.": ["f26df7d3331dd2d83a97fbfab99a2736"],
+"Socks drift out of open windows.": ["69402e22c571231f3b38d9fdd4df4cc2"],
+"Something on a rock blinks.": ["04edc9c431d7f02982d66f568b1f5284"],
+"The balloon grows very, very, very, astonishingly big.": ["20ef23bcdcf2301399b6ea22d86f8c95"],
 "The golden dragon dances and swirls down the street, with Lucky on its head and {name} marching alongside.": ["00174091eca8", 0.02, "{name}", 0.02, "22f1b89c864b"],
+"The tapping gets louder and louder.": ["1ad2ee9b43e8e73e0d1ce2b96e125fdc"],
+"They fizz and sparkle as they sink in.": ["06f83314859ec4877f14dc6648d9cf5e"],
+"Water turning into vapor like this is called evaporation.": ["00e523406c3cea938fe267eafcb120b5"],
 "{name} carries the notes in cupped hands.": ["{name}", 0.02, "1aa595291c0f"],
+"{name} is playing with the toy train.": ["{name}", 0.02, "4dcd37fe90fd209cc836f23182411f3c"],
+"{name} sits on a big spatula like a sled.": ["{name}", 0.02, "786b33419998c66bc42a106941215fa3"],
+"“Be clever!”": ["271b6403d84ba34b5137ef84b4800c06"],
 "": []
 }

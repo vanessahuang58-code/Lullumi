@@ -1,7 +1,23 @@
 {
+"All three scoops land on the dusty ground.": ["d457976bee71f2fb5d3281544a5909f8"],
+"And far, far away is Neptune, deep blue and the windiest planet of all, with winds faster than any on Earth.": ["0eb3a984b69f56d7d0d9a4740140bc06"],
+"And the balloon starts to shrink, slowly, gently, softly, like a long, sleepy sigh.": ["d7a04e60f470764acb473ad1fef408aa"],
+"And they all share the biggest, warmest team hug in Star City, with Twink twinkling happily in the middle.": ["daa7c863fa82d9f24bb8dd3d5ff84820"],
 "Coral can't talk, so {name} speaks for her, very gently.": ["d80fb1df7d64", 0.02, "{name}", 0.02, "6084af7ba247"],
+"Crumbs lead to the basement.": ["af5c052951dcd65137c8311d75262e59"],
+"It bounces right over the school roof.": ["459b959a6aae99e3a3a2f4f6ea1870e4"],
 "Lumi scoops it up very carefully.": ["ca9bf43e8907"],
+"One night, {name} sees a shooting star zip across the sky and quickly makes a wish.": ["a636a470f8a3520fed6439a1f844e812", 0.15, "{name}", 0.02, "700190cf862b9bb5856af4ad331a7357"],
+"She gives Grisela a velvety hug.": ["587fb5164e799a7d4b10736b73f25e06"],
+"The hair pushes it right off.": ["dbc2842f4a3bb856be34e957075e0bd1"],
+"The little cloud gives a gentle, tinkly sprinkle, and a rainbow appears right over the teapot.": ["7a0fd00a6b5d05479ec7aa35c8d9d398"],
+"The mole next door says, “Stay down here with me forever!”": ["91e46a958a41a468468f6e9345a48fe6"],
 "The parade begins!": ["b3e35c1b6782"],
+"The star twinkles a tiny, happy twinkle.": ["de9a5154473197e7a6c426cdf0f02dd4"],
 "To fall down loosely.": ["c02ea18d6b0d"],
+"{name} pulls and Lumi pushes.": ["{name}", 0.04, "9b6b00e031d7ebd1fad9471430aa2964"],
+"{name}, Lumi and Dream pack a sled and set off up the mountain to find out.": ["{name}", 0.15, "832e202d76b495296cafe69b9e9c50d0"],
+"{name}, Lumi the fox, Dream the bunny and all the party guests pile in.": ["{name}", 0.15, "28393d5b56f5cc13a839bcc7d4719a6f"],
+"“Magic listening earmuffs,” he says with a wink.": ["82bb16fbb84109b4103c69fbaf38b3c9"],
 "": []
 }

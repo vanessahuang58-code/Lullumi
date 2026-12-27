@@ -1,6 +1,23 @@
 {
+"Drizzle turns into a snowflake with six pointy arms and floats down.": ["f095a80938714ab0eee94206d4230096"],
+"Every night, Grisela circles the hill.": ["131d1b511e63d8c6bffe3e693da60b15"],
+"Everyone bursts out laughing.": ["4c545859ebfbbd4f6b1f731fe071fa48"],
+"In the fridge, it was cold and dark and quiet.": ["caad8d7692ce819ca5e4cfa0b27ed2c9"],
+"It bubbles and sizzles.": ["0879e006c2103fcdd5ae791c3d549c64"],
+"Lumi zooms off and comes back in a flash with a big trampoline.": ["f28e147d9b904ad389608bd76be5d01d"],
 "Pop, pop, pop.": ["6b76413636e0"],
+"Shake, shake, shake!": ["241ad1bac9380d733cdd9fde73f0c75a"],
+"That’s not fair.”": ["ac4033c5a5ad80474384f0b86b44d871"],
+"The Professor’s eyes water.": ["334e1ea0d0727b784a8cf62d2dad3523"],
 "The octopus peeks out with one enormous eye.": ["566e0c3b561c"],
+"The starry river carries them gently, slowly, slowly, rocking from side to side like a cradle.": ["a1041c4dab52ffccace31aca811a5228"],
 "They climb the fuzzy stalk.": ["173849d438ea"],
+"They throw their own seeds!": ["5a0fb1ef5084db25efc1c6518eb0138d"],
+"To everyone’s surprise, it ripples, just like real water in a pond!": ["65c10eb66b72cf7f2dc2d5533f85fe3d"],
+"{name} looks at the drawing slowly.": ["{name}", 0.02, "819ace8f52afb696271fa7b345268bf4"],
+"{name} thinks they are great.": ["{name}", 0.03, "e79ed8b7f8a32dcccf32d4781a86a728"],
+"“One step at a time.": ["f8cc0eb833953da0e3a730c7e39e934b"],
+"“Smell the flower,” and they breathe in slowly.": ["f35c79ec28c8226c21763bf3ce010c24"],
+"“We’re so sorry,” they say.": ["8000bda2eee5ff51b4ac451bbf126c6d"],
 "": []
 }

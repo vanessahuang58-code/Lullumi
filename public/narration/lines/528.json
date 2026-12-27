@@ -1,4 +1,18 @@
 {
+"AH-CHOOOOO!": ["6457d862f86acf5fc6b5218614209829"],
+"Bramble’s backpack soaks up water like a sponge and gets heavier and heavier.": ["dbe6d764d784c175cd918f6adc89aaf0"],
+"Everybody looks at each other, grins and shouts, “Get the bowls!”": ["f1816e5783d8d3f1cb34fb063073d2c4"],
+"For grown-ups: A grumpy morning doesn’t have to mean a grumpy day; a laugh can turn things around.": ["16d631377b3bb58fc95ed1190964c628"],
+"For grown-ups: Small things we pick up along the way can turn out to be exactly what we need.": ["4c0c4e98380f977111ff4d900a2740c2"],
+"Hum, hum, hum!": ["44480024f8b90bdb8c5e1a6bd4013710"],
+"So they take turns.": ["565d17e72cb437bd0db3e37ce4b5a9dc"],
+"Spin, spin!": ["4a16138ab21a2d101cd64764d3276d1d"],
+"Squirt, squirt!": ["8ae31e03fe01e1c34ba9166ff3454f30"],
+"They heard about the family and came to help, just as {name} and Jingle had helped them.": ["cd5224b286db1871ed8f8d430002a2b4", 0.02, "{name}", 0.04, "7bb5c27f9a5ef49f1a075e8c0c1e8387"],
+"To make honey, bees put the nectar in cells and fan their wings to dry it out.": ["7a28b82747f6256adb7ea83000e855fb"],
 "taco": ["76a549e2d6be"],
+"“Is that a… sandwich?”": ["a7b4487d62a0f58bb4c5249347e341d4"],
+"“No,” says {name}.": ["60517fd4854c0aecff00376adfa17063", 0.02, "{name}."],
+"“That’s what’s tickling you!” says {name}, and very gently plucks the petal away.": ["9925b58b617bbcaccd9465dcc3f7869e", 0.02, "{name}", 0.2, "b14d1c8bc4fbc7e4bd7d0000e51f52e9"],
 "": []
 }

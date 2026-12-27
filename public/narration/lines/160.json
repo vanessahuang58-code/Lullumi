@@ -1,6 +1,18 @@
 {
+"A runaway train!": ["be3a8d46461cafbd1ee766756ee4d8a3"],
 "Big again!": ["fcabd9f89337"],
+"But inside, the walls are covered in glowing crystals, pink and blue and green, like a rainbow hiding deep underground.": ["3ac787cf1e03473483f8512be9bdb772"],
+"Dream is buried up to her ears!": ["a45cc509688d37e48ecb3e0ae32a2b74"],
+"For grown-ups: Keep your promises, and be kind to everyone, even when they are different from you.": ["d2ecb2ef489ac038dec04ac0fd874d44"],
+"For grown-ups: True facts: sleep helps you grow, remember and heal; most dreams come in dream sleep; dolphins sleep half a brain at a time; kids need more sleep than grown-ups.": ["b3db459b1fac4ad74c75368cfe94ef03"],
+"How should {name} cross the river: over the wobbly rope bridge, or hop across the stepping stones?": ["cd2f3daeea1aebf053ac40e52c61ae27", 0.02, "{name}", 0.02, "c4fa5790caafead37fbe2ee92627417d"],
+"I'm sorry.”": ["5cb6d941051c643fed4534da8ab93a8d"],
 "Out puffs the gray cloud, growing bigger and bigger and BIGGER, until it squeezes right out the window.": ["4aacb2367228"],
+"Sand… poop?": ["e384b70a3d89cd408f1ff12e7b609cf9"],
+"So {name} starts a dance party right there in the square.": ["4537c899ecdd8c45fccc40ada7164af5", 0.02, "{name}", 0.02, "1376beb0226601d778459c7672353b3c"],
+"The Professor tries so hard not to laugh.": ["237776d7d1ca05a6eb708eb08b002cfc"],
 "To go behind someone.": ["116119989708"],
+"When a cell of honey is ready, the bees seal it with a little lid of fresh wax to keep it safe for winter.": ["0ab2644b0118b6382c25f6c47849d6c9"],
+"“I can’t sleep,” she whispers.": ["f49cfb3ae9c5e7e50ca9353ca9d6e571"],
 "": []
 }

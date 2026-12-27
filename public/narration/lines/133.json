@@ -1,5 +1,18 @@
 {
+"A line of ants comes marching up, then a hundred ants, then a thousand ants, all carrying teeny tiny spoons.": ["da969cd20a2eb6e5743ae93bb3b6b3e3"],
 "A name, and also to bounce gently up and down.": ["85da01aaea7b"],
+"But no stars ever shine down there.": ["50aadbaaf4f4c2eb51a00c299292c55a"],
+"But when the cameras come, they only ever take pictures of Gus.": ["62ef7aff8cb169d61c6d4342deb247a6"],
+"It isn’t greedy at all.": ["df145ce71ca25d6a804850df37eac255"],
+"Lumi hides in a log.": ["4cd02375ef83321c71e90cf4c8f7eb24"],
+"On a tiny comet that sails slowly through the stars, there stands a very tall tower.": ["0d86477ab9e113bb92e9696e915dc788"],
+"Parrotfish crunch coral.": ["c2285f67f0e0b89070d4831656f8bec8"],
 "Shy and giggly.": ["2ccdd433ac2b"],
+"The friends eat pancakes by the loud clock.": ["680b2f56359300650c6997e2c7f9baf5"],
+"Warm scarf.": ["cd419ca34f5ffff4205765a06fe8b6d5"],
+"Whisper: “Goodnight, puppies.”": ["8af7aac1492f94f9a1892594beb92272"],
+"“Lost yawn?": ["1eccacc8f2a72bc5f0ab0dac9b8e1566"],
+"“Shoo!": ["5b1342dc6c5f3bf7c6d4e7a5f6d49014"],
+"“That’s okay,” says {name} kindly.": ["eea37524dd74740534bdaf9eece55ed4", 0.02, "{name}", 0.02, "0dd62191b717702456f8866794c85fd8"],
 "": []
 }

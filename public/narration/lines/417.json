@@ -1,8 +1,23 @@
 {
+"Bagel hats!": ["f884fa1d0639364d83070a8825b51247"],
+"Bolt rolls over slowly and carefully, wheels squeaking softly.": ["f6ad35127c897a8435b4d2dd5ae50258"],
+"Gravity giggles, yawns an enormous yawn for such a small creature, and opens one sleepy eye.": ["d23a277eb9f5c669364b745778757073"],
 "Hi friend!": ["5ea1f79e4be4"],
+"It almost looks like it’s laughing.": ["82f78c6f370a397b6b2de3e3e7b720a9"],
+"Kids sled down hills of popcorn!": ["7a2a65c246283b9a3fd138c21da3551c"],
+"Lumi feels sad and relieved at the very same time, as though a heavy backpack has been lifted away, and both feelings are perfectly okay.": ["7a99c1300d14eba86890bd6decb6d80d"],
 "Lumi kneels down and scoops it up very carefully.": ["3ffbb3bb8b37"],
+"Lumi remembers the map.": ["af11161eb4ffcda3a6565cdd6b905416"],
+"Now it fits through the door!": ["4129f4592713ff3cb14a5d3bc09a0e33"],
+"The Beast is grumbly.": ["b8a2f4a0025b8e95b584cc6032d8ec4c"],
+"The balloon floats over the rooftops of the town.": ["2863d9e471131d3b6684340de70cb002"],
+"The sea square ripples.": ["3fbc04d402890bf9ef14de2f335bcda7"],
 "There's a little cave.": ["9da61853c6ef"],
+"Up, up they fly, holding hands.": ["499715dae01dcd0bf7bd790a024470af"],
+"Zip’s shiny fast boat is stuck tight in a tangle of tall, whispering reeds.": ["4fd405faf24293bbaf44a1e11e6ee791"],
 "{name} holds Boo-Boo’s hand and whispers, “The dark is just the night in pajamas.”": ["{name}", 0.02, "53af472b070e"],
+"{name} sets up a digging spot by a big rock, with a great view of the whole cliff.": ["{name}", 0.02, "ca441c2c4ca848b5167e84699a8f9f82"],
 "“The whole town is waiting to welcome you.”": ["6d7ea55772ac"],
+"“What was that?”": ["a68bcb920ca9e9c19fe7e7090e943e31"],
 "": []
 }

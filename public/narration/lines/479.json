@@ -1,8 +1,22 @@
 {
 "(Wait until she meets Opal the unicorn!)": ["86cc4088c383"],
+"Bramble’s backpack soaks up water like a giant sponge and gets heavier and heavier.": ["0b1da486c97e9ec4562d02687ce6b96f"],
 "Every problem looks smaller from up high.”": ["41559156ae32"],
+"Far away, the farmhouse lights go out, one by one.": ["256672b0765294501758659a57737329"],
+"First they make a warm cup of honey milk, with a sprinkle of cinnamon on top, and carry it carefully into the cave.": ["02d00d69798a03a56852a03563e4062e"],
 "Having good manners.": ["7edb8cc99778"],
+"He does, and he gives a big yawn.": ["d53f44466e1d1260b5642999ebd7764a"],
 "I am a bad robot.”": ["e9631e757afc"],
+"In the Moonflower Garden, the fairies dance the Moonflower Ballet every full moon, to help the moonflowers open.": ["a25a1545badeb5079c03c70a8a5a0578"],
+"Lumi the fox’s eyes go as wide as saucers, and Dream’s ears stand straight up.": ["87420cce23f6a38ed847f0b2c56d1d94"],
+"Lumi’s tail glows softly.": ["d7bdc62ae09efcaafef2b5e531c39335"],
+"Night, {name}!": ["142183d5bfcad289df3899498d5ef729", 0.15, "{name}."],
+"One by one, the stars begin to yawn.": ["abfa7440deb70da05239b9ed14476436"],
 "One night, {name} gazes out the window at the town's giant clock tower, with its cream face and curly black numbers.": ["ed5f76ad482a", 0.15, "{name}", 0.02, "cce2b98e94c9"],
+"So they build a blanket den around him.": ["e864167e30f681da7b1963ec34b01d8a"],
+"The whole town has a giant picnic.": ["b4cb5f01fa212c06d5954be7d748041a"],
+"Then Lumi says, “My best friend Pip moved far away, over the mountains.": ["b91682de4d066e0e114abf6ac1cc65fe"],
+"They curl their tails around the stalks and tuck into round nests woven from grass, no bigger than an apple.": ["286f55b8dbbd95513d63f7259ec87db9"],
+"{name} and Grandma build Bolt, a little robot who wants to fix every sad feeling.": ["{name}", 0.02, "cd594257d9770ece43c0c6cf3a19c50f"],
 "": []
 }

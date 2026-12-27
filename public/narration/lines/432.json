@@ -1,9 +1,21 @@
 {
+"A star swan tucks in its head.": ["64168d21663338519e2ece87b56d5bea"],
 "At the park, {name} finds giant footprints in the sandpit.": ["594ace1b806a", 0.15, "{name}", 0.02, "44f536457cbf"],
+"Back at the beach, they untie the little red boat.": ["244ee09303008c81359ce4e3d0f25259"],
 "Covered in stripes.": ["6adb1fabcf8e"],
+"Earth is our home.": ["46e416bcdf416394bb6b1980ed800ef1"],
+"Inside, candles flicker along the hallway, and dust sparkles in their light like tiny stars.": ["bc1e1331eaf70b0a56e13fcd76e8ff9c"],
 "It eats the backpack and Dad's paper.": ["147a5697d15d"],
 "It yawns and smiles.": ["14041f8334e3"],
+"Mr. Button hums a quiet tune.": ["eb0ca73956c4711311628dbc8bab69fa"],
+"Squirrel!”": ["3b412b42036ec59daf3b6e0f311fdece"],
 "The highest part of something.": ["de8293a210b3"],
+"The spaghetti hops out the window.": ["302ddcf3d058d07d6b653a763af2d9f2"],
+"Then the dragon goes “hic!” once more.": ["18d01d89eee2ebea78a4bc224e361cbe"],
+"Then {name}’s pancake floats off the plate!": ["879519c17f2b26df3fe79fe9340154b6", 0.02, "{name}’s", 0.02, "3a6c525ac0d1be05e6ab578c17bca594"],
+"What would help {name} most right now: a quiet hug, or holding a soft paw?": ["803e0f461a654f13f3900716d38d3271", 0.02, "{name}", 0.02, "abdccb67fd57b32c73189cc32ac7cdad"],
 "{name} wraps the blanket around them both and points up.": ["{name}", 0.02, "6abfd464e21a"],
+"“And I don’t know the way home.”": ["582e5b46ebd7456b35aab0358eb355c4"],
+"“Goodbye,” she whispers.": ["5a28f23cc530356955f969e9a7f0fdba"],
 "": []
 }

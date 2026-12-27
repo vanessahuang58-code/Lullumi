@@ -1,7 +1,23 @@
 {
+"At dinner, Grandma offers more soup.": ["1b90e04fc385b7e8fb50f2e52a87a1a2"],
+"But whenever anyone watches her, her wings start to wobble like jelly, and she trips right over a rose petal.": ["b2f36af17cb98e06a575972dd6108a12"],
+"Happy Easter, everyone!": ["faaf7cf78751b066f958b762806b33da"],
+"He took the socks because he’s cold!": ["0bedfe8635b8f2ce5f67f43e6aaed6b3"],
+"He understood.": ["4173d29cefc43e0bb0b73bffd77d5377"],
+"Let’s play!” says Lumi.": ["f31beced3a285801caa6013cc376a5c8"],
 "My tail glows brighter when we get close to something important.": ["3f2f92914164"],
 "People scramble for umbrellas.": ["7b85b93c742b"],
 "Plip!": ["58af53410768"],
+"Professor Pebble looks at it for a very long time.": ["40effc2e8269bba83fb7221bf333de90"],
+"Teddy has never been excited about anything, not even birthdays.": ["24eaae07174a9ffe71239a7a1e926858"],
+"The storm shrinks and makes a rainbow!": ["3763c5324ba103c66bcb1d45c7c5cd53"],
+"Then Prince Aldo, who loves stars, calls out, “Rapunzel, let down your hair!”": ["b8d466f712aedc4e6c9cffb678f526f6"],
+"Thunder rumbles, and rain splashes on the cakes!": ["16a1d13a59a7044d46dd5d4197af0c39"],
 "To turn into.": ["7785f4da6d49"],
+"Turbo stomps.": ["785692a85425abb3a2bb182778a6fa73"],
+"Twist!": ["fd3624d5fc24da079aa820c9f62f7441"],
+"{name} listens closely.": ["{name}", 0.02, "3c55a2615d1ca0074465950415acec15"],
+"{name} snuggles into bed.": ["{name}", 0.02, "de46e2dea7e1f9f844e5a5bdf0fe9962"],
+"“Next time, a tiny pancake,” says Dream.": ["392d748f428658d18efdb359bcae122a"],
 "": []
 }

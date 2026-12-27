@@ -1,5 +1,18 @@
 {
+"After supper, the frog teaches everyone to hop and sing croaky songs.": ["6d6f3548219bcd2d85039f6fb0212a4c"],
+"Ants!": ["07bc1d23472101d26d291b495bffdb64"],
+"Down, down they float, past the church spire, over the rooftops and chimney pots, and land right back in the garden, with the table, the presents and the cake still absolutely perfect.": ["332c79a0c6d98c9f84036a8e44a9872c"],
+"How should {name} go up to the clouds: riding the paper moth, or climbing pillow stairs?": ["5a3dacbb3146aa31430aee047a27050b", 0.02, "{name}", 0.02, "2efa1c2e4f7361717a608638fad99f86"],
+"I do.) AAAH!": ["3504b9c36eefd4c8bcec476e1d51a1f7"],
 "It floats up a path of moonbeams.": ["1a9faf124589"],
+"It’s a woolly caterpillar that took a nap on Grandpa!”": ["43323ccaafd371e1e8b785dfeb030323"],
+"Slowly it begins to glow.": ["e0fd7695665f1ef7d1fb0a51a319a2d0"],
+"So they build a big shady roof over a sandy dip.": ["75fd47b5084fbfaad5de23af87678f70"],
 "That says “raccoon”.": ["3a2599b8a59f"],
+"The librarian is Mrs. Hush, a very old owl with round glasses balanced on the tip of her beak.": ["53ff04732abc1c41a32db782ebef71d8"],
+"“I can fetch your ball,” he says politely.": ["1a8c6a1e8ace32aa12de8fdcd8daf810"],
+"“It’s like a puppy that can smell its dinner,” says {name}.": ["cfed47b9ea100c629be2ad52937de151", 0.02, "{name}."],
+"“Magnificent!” he says, looking in the window.": ["cf59226c88833217eee14e2765ca3c7d"],
+"“No one has visited for a hundred years.": ["f3291ee87771d8fc8068f82be8697ce1"],
 "": []
 }

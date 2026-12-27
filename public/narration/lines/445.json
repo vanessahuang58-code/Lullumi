@@ -1,5 +1,23 @@
 {
 "A big bird with a long neck that honks.": ["c753d950871e"],
+"Bramble’s backpack soaks up the water like a giant sponge and gets heavier, and heavier, and heavier.": ["c74c51a8469a7d8e871e51408509e02d"],
+"He builds bridges, lifts boats and is very gentle with everyone.": ["4fbaa5758a3e684600561e2177c32e3e"],
+"He can’t hold on much longer.": ["5a7adee151001fd2dac59e768e5f5e44"],
+"Moo!": ["8093e49040c2a171d627bca96a8325ed"],
+"Next, a chubby little baby dragon bounds after the runaway cake, licking its lips and puffing tiny smoke rings.": ["b9e50a6c97dfadf6f0bca2c18f94f9ec"],
+"Not even Dream.": ["9b1348e579ebe7d92dda95215d847180"],
+"Screech!": ["641942d7a3ad25109a7a834deb877e8a"],
+"Shelly, a green sea turtle, swims up.": ["ecbc95fe5c6d14f142731db0bafb7d08"],
+"Then they looked at me, spots and all, and said, “Ooooh.”": ["2bf256b141072804d801702d25fbbac9"],
+"Then {name} spots something on the windowsill: a faint trail of golden dust, twinkling softly, drifting out of the window and leading up, up into the sky.": ["1bbc4b1428c351cd42cd7b8456776dc3", 0.02, "{name}", 0.02, "1aed2455f6c6145400e773eab4ccbc35"],
+"Too heavy!": ["7ba93c80f63321ce3d786ad614ae0a06"],
+"When they fall, they spin round and round like little helicopters, which slows them down so the wind has time to carry them farther away.": ["203475470191a9b777d964375ed39bb7"],
 "volcano": ["0d33d26a3c8c"],
+"{name} and Lumi want their first capes!": ["{name}", 0.02, "b645af93a6fb22797c80bb45418014eb"],
+"{name} rows a boat to a tiny island.": ["{name}", 0.02, "44923fd3f0892be79c1a4014973c3b07"],
+"“Let’s look again,” says {name}.": ["562276d717d0717281fccc8125d0d1bc", 0.02, "{name}."],
+"“There’s nothing to do.”": ["ec559b82fd44d8fdfcba5460abca994f"],
+"“They just take.”": ["2d36ce84a3b97fcf0dda7b7f2d7e7817"],
+"“Your feet are just cold, and no socks in the world are big enough!”": ["1abb5b855e5633634b1ad49a61c78355"],
 "": []
 }

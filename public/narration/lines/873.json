@@ -1,6 +1,20 @@
 {
+"A Day on the Coral Reef.": ["30d82b3fbd9d6ecbfff5b19678709c1d"],
+"A pickle!": ["e9acc8d51ca5d3acb312ea5e935deb4b"],
 "A short, high sound, like a little machine makes.": ["a4302dae30a3"],
+"A sock monster!": ["fe5e1042ec04b21becc4c796c7ae9cbb"],
+"And he walks off all by himself, with his ears drooping.": ["1ee60f626543bd7026922d002aeabb4b"],
+"Back home, {name} snuggles into bed and sees a little star twinkling outside, as if to say thank you.": ["862e6d5f7fb20e313d0f8d3e0bd10581", 0.15, "{name}", 0.02, "d70bb5bdcb4615b78a57bc7e9517c497"],
+"But whirr!": ["1664c3bbac67712b90f20828e8a1ecf9"],
+"Every single egg is gone!": ["87c92ec19fcf2e8352eab8c0bcf3019d"],
+"In it lives Drizzle, a cheeky little drop of water with a big grin and a lot of stories.": ["3e1eeeb3c9ca7e49a5596377fc732e77"],
+"Kids sled down hills of popcorn on trays, whooping and crunching.": ["394fe6d5325bbf2176dc0046f095d762"],
+"Thanks ever so much for the ride!”": ["9ea5b85fc046548fbcf6a3d8e8816571"],
+"The shell gives a happy sigh and tips over.": ["76c236384fd1b5997fb94d1489f5946a"],
 "{name} and the cloud fairy lie on the soft grass, pointing out shapes in the drifting clouds.": ["{name}", 0.02, "83c255557b1e"],
+"{name} finds him a lily pad to sail on.": ["{name}", 0.02, "f1d31d1318e9eae4d75f6ab3b6dda7de"],
+"{name} reads a silly rhyme from the pocket.": ["{name}", 0.02, "b35ed3276e343b9582009be2aa0ecc52"],
 "“Hello, Mabel,” {name} whispers, and Mabel whispers back, “Hello…": ["74089019e219", 0.02, "{name}", 0.02, "a848186ba98d"],
+"“I’m sorry I was mean.”": ["854af6b865ef600a142d8b8fe36c75b5"],
 "": []
 }

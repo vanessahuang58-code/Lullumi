@@ -1,6 +1,16 @@
 {
+"A little gray cloud rains on Lumi.": ["7db5b3f7f87dbf7b4917cf9ee44cf898"],
 "A trail of silver dust is glittering on the ground, winding away between the shadowy trees like a tiny river of stars.": ["e6cc7d85c50a"],
+"At the bus stop, the hair is so big it won’t fit through the bus door.": ["38f1c23263becb1f4380064244aff154"],
+"Do not worry!": ["4bb705d8b6b1d6faf0f51c264213eb56"],
+"It does a loop, wiggles its tail, and flies home again, just to say hello.": ["172bf2dca4e4e1374ed5847d5f25f3dc"],
+"It still splashes everybody when they least expect it.": ["731e2f5363bc481dc4aff6c354b55638"],
 "Lumi kneels at the water’s edge and scoops it up very carefully.": ["d2c0bc1c5493"],
+"One little one is completely dark.": ["913f8f276185ff2dfc9b6fee88d0b2a1"],
+"Plan B: a balloon blast!": ["9891270d95386d13722bf6845b0cfdd8"],
+"Soon the whole house is bright and noisy and full of fun again, even with the rain outside.": ["a546d7189b0f4282c61a3db81e855625"],
+"{name} hears a tiny sound under the stove.": ["{name}", 0.02, "2df05777bb448976fe371d2432fff904"],
 "“Our long twirly tails spin when we fly, so bats get mixed up and can’t catch us!”": ["4f6d6dc894c4"],
+"“You’re not a sock thief at all,” says {name} kindly.": ["a318880b6eecac2f1c0c8f5691502460", 0.02, "{name}", 0.02, "1a432d139bb6553d69a5c37463393505"],
 "": []
 }

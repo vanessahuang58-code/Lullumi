@@ -1,6 +1,13 @@
 {
 "Beep the helper robot gets everything wrong: he washes the whole fridge and builds a pancake tower taller than the house.": ["4e629a1a6503"],
 "Can fall asleep anywhere: standing up, upside down, mid-snack.": ["7b97806dc259"],
+"Every square feels warm and full of good dreams.": ["5f603d3cc2de96e74f0e89e3adb31b75"],
 "Goodnight, sleepy sea.": ["f870d656550e"],
+"He doesn’t need to be anyone else at all.": ["e7e40c28021099c695a9f7a4e4ef4516"],
+"Mister Dig hands {name} a small brass lantern.": ["34aa25f7b8780fb8a87a8ec323c49e8e", 0.02, "{name}", 0.02, "b7171b2d61f3c450f71e2be1661e223b"],
+"The first snow of winter is falling, soft and white and quiet as feathers.": ["107491a8caca3c049f29a96a97c391d7"],
+"Turbo’s jet boots sputter and stop.": ["f97a80a7574df3198886645e738dd658"],
+"{name} looks very closely at the roots, one by one.": ["{name}", 0.02, "979b1fb0e9aa8f79057bbc38ae15213a"],
+"“I can do it myself,” said Lumi.": ["dd37abd86bdb8030b888c160d203df34"],
 "": []
 }

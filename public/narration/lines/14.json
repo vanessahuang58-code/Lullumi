@@ -1,5 +1,15 @@
 {
 "A sudden blast of wind.": ["4bf0dea0e23f"],
+"After a long while, the Beast sits down.": ["5998c4679a77e8a5fb73be4ca590e248"],
+"He wins in one second, but he can’t stop, and his sparkly slime trail has the whole town slipping and sliding!": ["3a5faa48c3e729804e55da0bd9892501"],
+"Her trunk wiggles.": ["b8e616066d97d712b587c16e79836266"],
 "Homer.": ["b3d5dc4aaa7f"],
+"It’s Seollal, the Lunar New Year in Korea!": ["6629e3bcf0e24039b15be4689c3fd0eb"],
+"Mother Moonwick looks around and smiles.": ["18ce87d0580c0a720347eef30462963f"],
+"Slowly, slowly, both boats follow the glowing path back to open water.": ["e9c30cd35fcd7e4a15d019eed6633750"],
+"Test day!": ["379c063523d51a60dd170d80ea548df6"],
+"The water changes from gold to pink to a deep, soft blue, as the sun slips quietly below the edge of the sea and the first cool breeze arrives.": ["ee36b1e5c440345062019344b6af8cc9"],
+"They are wide open again.": ["79f79b98fcf4fa9d091401588a46d94d"],
+"What should {name} tell the baker: “Sorry about the buns!” or “Don’t eat that decoration!”?": ["4b7ed2a8ee561262e6c6cfd6aba65513", 0.02, "{name}", 0.02, "26924f60a757588798fa27b07abafad3"],
 "": []
 }

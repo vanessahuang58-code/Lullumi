@@ -1,9 +1,21 @@
 {
 "A seat that goes back and forth, or to move like that.": ["57a0b45b0d42"],
 "A tiny dinosaur eats it!": ["d676c96154c6"],
+"At bedtime, {name} puts the tiny tooth under the pillow, in a little matchbox, and tries very, very hard to stay awake to see the tooth fairy.": ["c081f8931e8ba6f561e88a95c9fd39cf", 0.15, "{name}", 0.03, "adb1786853941145d85b553b9deb6cb6"],
+"Dream gets so cross that she can’t even speak at first.": ["010c42b27c04b6a2f5d4f7c8db9b2a82"],
+"Dream sprinkles on Grandpa’s Extra-Bouncy Sprinkles by mistake.": ["a839254fa5bbb60ebd7e82edecd6c651"],
 "His eyes blaze bright orange!": ["b7c6d00b5c5e"],
+"How should {name} bounce around inside the bubble: do a big somersault, or float like a starfish?": ["0175e1030ee3ce4e58658142aa41ca5c", 0.02, "{name}", 0.02, "a6cc732c2c7148a56197cbcf2d2fa507"],
+"Paws together.": ["dd9b565b01a1943fe39813796178331f"],
+"SNOOOORE!": ["e043a763dcaf5e936f45116d1a3fdc79"],
+"She holds Mama’s paw tight, and her worried face goes smooth and calm.": ["7ef49a948f4b864060b6670b05ecb559"],
+"Snails and ponds are definitely not a good mix, especially speedy snails!": ["90499fde364e3d49c919b1be20747c8a"],
 "Someone or something very, very big.": ["f3062cc2c51d"],
 "That says “honey”.": ["34f4c30ec698"],
 "The door creaks open, and in walks {name}, trick-or-treating with a big candy bag.": ["23db97d319f5", 0.02, "{name}", 0.16, "7673feb55563"],
+"Then the Fairy Queen places a crown of moonflowers on Fern’s head, and everyone cheers and claps their paws and wings.": ["8025ae4a015a2112794f385c11398648"],
+"Through the roof!": ["765f9088473cbaf4ad31aa65c73c16cd"],
+"“I’m going to bake the most amazing cupcake in the whole world,” she announces, and {name}, Lumi the fox and Luna the wolf pup roll up their sleeves to help.": ["51133534d15444bb16045a8089e5c519", 0.02, "{name}", 0.15, "d1a5d0465f603c707739e0a0ae250292"],
+"“Together.”": ["1d394b202912458f02e1db5a291654ca"],
 "": []
 }

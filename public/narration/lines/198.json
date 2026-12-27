@@ -1,8 +1,17 @@
 {
+"Around the next bend, a small voice drifts across the dark water.": ["1cf644c7781c42dd069a154959de43a2"],
+"But it’s just the friendly Moonmoths!": ["eb278d86dc7f8826453712a0389f47c4"],
 "For one wonderful minute, it seems like the most amazing thing that has ever happened.": ["46975db461d0"],
+"Its thick, swirly clouds trap the heat like a giant blanket.": ["1c7d048e632c29e8acd4fd0d9996cdf4"],
+"It’s the waggle dance!": ["af241d34178ab7f0a4b97418d44d9353"],
+"She blows on the soup, and then on the salad.": ["b09f209b9bb33488a4cec640d00224af"],
+"Soft snow.": ["6ac83b33f21bde40622d5836b7a358a8"],
+"That night, fireflies blink their lights over the garden.": ["a3244c6f39423ab0ab40ba7c5ae4b067"],
 "The drums are ready, the crowd is buzzing, and the dragon is nowhere to be found.": ["7191b849bf46"],
 "To be still and relax.": ["d0056f225bb1"],
+"{name} drapes a soft blanket over Wobble.": ["{name}", 0.02, "52999572c85cfc01c37f03c6d2940e30"],
 "“Come back every Halloween, {name}!” they cheer from the doorway.": ["876ae6c448be", 0.15, "{name}.", 0.34, "3a273251c3c0"],
 "“I've been keeping this egg warm all night!” it hoots.": ["44e039ba584b"],
+"“I’m sorry I took the giggles.": ["e96e149ad9928d540278678f573f8cb9"],
 "": []
 }

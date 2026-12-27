@@ -1,5 +1,15 @@
 {
+"A little ant band plays a tiny trumpet.": ["8019fcd0cffdf05a53bca0750796271f"],
+"But the slippery spaghetti slides through the holes of every single one.": ["045d1df9b688c97cd6cef35a2c0f22a8"],
 "Dragon and {name} put the crystal back.": ["659c486bc59b", 0.02, "{name}", 0.05, "c07906776443"],
+"Flicker.": ["25fa0d27e79e59ab0b0c5fd570e7ad9a"],
+"High up, it’s cold.": ["62563393157a09c01b3646af3db0d314"],
+"Out comes a cloud of glitter!": ["5805233b50b43872d0ac773a29f23a12"],
+"The giant cupcake stops, right at the very edge of the fountain.": ["be877cc31e4abcabfc83fab0e507799f"],
+"The pond glitters so brightly that the ducks have to put on little sunglasses.": ["6f0c5c5527f4824f159705759c5f26aa"],
+"The squirrel wakes up, grabs it and hops off to eat it.": ["8b30f19457de40eda195445f6273be95"],
 "They follow them through the busy market.": ["445d6bc20d6a"],
+"Your eyes get heavy.": ["cea86535e1179bf1298faedaed46089e"],
+"{name} climbs up, quick and sure, and saves the kitten.": ["{name}", 0.02, "66e632b806cbdf7d1723c14b7483a2e4"],
 "": []
 }

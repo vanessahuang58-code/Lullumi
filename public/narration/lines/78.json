@@ -1,7 +1,18 @@
 {
+"A long crack zigzags right across the glass, and the little flame inside shivers and very nearly goes out.": ["8fbd5b80be230f2933b94b4a8d3e5bba"],
 "A moving bump of water, or a hand saying hi or bye.": ["eee0c313bcf9"],
 "All gone!": ["8673b2d25978"],
+"But none of them belong to {name}.": ["19b6c71db43e42300f502aee508e0441", 0.02, "{name}."],
+"Every costume in town comes alive!": ["32622d7d38829e7e27e0ce1822f98e3a"],
+"Flick, flick goes her star.": ["b3feccc237dab87f15895fa8c582bf8a"],
+"For grown-ups: Someone behaving strangely might just be lost; listening closely helps you find out why.": ["fad6a88b1b7a286af7dafa5bd053dbe0"],
+"Glimmer.": ["e5bf46fc8ae6bedfb338d48a89837626"],
+"HONK!": ["bd9dc4a4c55067f5d0e98a1527449a9f"],
 "That says “cloud”.": ["6a2155c90e23"],
+"The dinosaur is complete at last!": ["c48f6bf79dbf938d3a10507dc74eb34d"],
 "To touch lightly so someone giggles.": ["fa530da8e532"],
+"{name} shares the candy canes.": ["{name}", 0.02, "9bf176ba616d983572614d9b21f83eca"],
+"“I’m Fuzzwick.”": ["84dd2c676688431ad79bcf99d2a8e6e5"],
+"“Oh!”": ["bfd80ee0fce9c090a20ca4e62a4246a7"],
 "": []
 }

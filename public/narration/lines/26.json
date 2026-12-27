@@ -1,6 +1,19 @@
 {
 "At first, it seems like the most amazing thing that has ever happened.": ["ca17962f5aa8"],
+"Beside it sleeps a pup made of starlight.": ["c9e0e31d409e80941085a944fa53032d"],
+"Big cake!": ["5a1643a59e0fa65557f26918e112da4d"],
+"Fizzle!": ["b37d5ca55eb5b02ef9c54300983e6811"],
+"Grandpa skids past on one foot, arms waving.": ["bc34d436d25a2663a55d762456ae4b25"],
+"It is bedtime, but {name} can’t yawn.": ["8fe10ff61cd34fd827ef931cc7c92b73", 0.02, "{name}", 0.02, "4b0384984963862a801e2f97f0b39793"],
+"Lumi peeks with that glowing tail.": ["c2671d6e0084e6437b86250334e7e273"],
+"On the way, a busy squirrel scurries past!": ["a1aac40f378abf43a94cbf34d1076df6"],
+"Out of the cave, there’s an enormous hill.": ["410d3c0e0c7f9454013289eb3408a781"],
+"Slurp, slurp, slurp!": ["b0c17b1136943c3ccea57955f3aa2bcf"],
+"That took all afternoon.": ["d4a56d61326b98607062d86d7c70ea46"],
 "The queen gives back the button, and {name} grows big again.": ["6cdbf66b8100", 0.02, "{name}", 0.02, "bd3c51a01986"],
+"Which way is the moon?": ["1533134b12222d140ed2371e2ed568d4"],
 "{name} floats up, up, up.": ["{name}", 0.02, "8541f123eb63"],
+"“No, muscles!”": ["d6ac4907b0aa65536fd4258241907b6e"],
+"“Only when it’s hot!” shouts the frog.": ["b036f449e6daf26a8ad14242a986b836"],
 "": []
 }

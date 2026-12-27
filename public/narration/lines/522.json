@@ -1,4 +1,20 @@
 {
+"At bedtime, {name} snuggles under the blanket and asks, “Why do we have to sleep, anyway?”": ["97221259084df7f06a0f0bd0c27eb67c", 0.15, "{name}", 0.02, "da8bb9a33fe6d878a655c42fdf6a0dc2"],
+"Inside sleeps a huge space dragon.": ["99bc5f648e83e1083e4e7a2afdf15e46"],
+"Kamal slides down on his tummy.": ["de063e597c9c8def3a556169f992a1ab"],
+"No sparks.": ["43d82f8f383c17d92ab809556ce89983"],
+"Now it’s dark and cozy.": ["3eec2dfd05bcad516f62a521407c4d00"],
+"So together, they mend the lantern.": ["8de42312dcf0bbd026f027ee981f4bcb"],
+"Three fluffy baby chicks hop along behind them, peeping with excitement.": ["4c229dab0829bb32d02efc0ca8ae6d1e"],
+"Years later, on her birthday, Briar Rose finds an old spinning wheel in a dusty tower.": ["db6aa0faa584bb569611b848b3439085"],
+"{name} gives the dinosaur a lollipop and reads its tag.": ["{name}", 0.02, "883378a8251ee6993a5e08790f4e92bb"],
+"“Bolt,” says {name} gently, “before you fix things, try asking what somebody needs.": ["57c172c0ac9f3fdbcc8351d52d34f251", 0.02, "{name}", 0.02, "daf69ffd609571590e7ebb07cb5d2307"],
+"“Hi, I’m Splash!”": ["aec7de76535624cc800cfd4f06fc37a7"],
 "“I want to help!”": ["8873a16c4d40"],
+"“Mmm, strawberry,” she says.": ["0de44c01a4fc32ccc8117ea79fe4bdc0"],
+"“Thank you, {name}.”": ["dbee18f515dfef7967774ae0d2c2f313", 0.15, "{name}."],
+"“Things you need, things you love, and the rest.”": ["a2afc3d6568eca19c7599f8a97e2e35d"],
+"“Too hot!” grumbles Lumi.": ["48e56698c4f99561708e7be71cb95274"],
+"“Yes, yes, I promise!” says Marigold quickly, not really thinking about it.": ["d471b6fbe559a72fef5609110e13ae17"],
 "": []
 }

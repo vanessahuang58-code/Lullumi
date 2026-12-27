@@ -1,5 +1,16 @@
 {
+"At bedtime, just as the lights go out, {name}’s bed begins to rock gently, like a boat on calm water.": ["763f93786254878ed50fba6d9ef9ee7d", 0.15, "{name}’s", 0.02, "91ff7924d98cd6c1cfe4502238bb87b5"],
+"Bigger!": ["871d6bbda2990c99ba0b223afd59f57c"],
+"Hide!": ["b0c62b2b990362fb0f7c67c547bf3130"],
+"I looked like a giraffe.": ["7cc0840c92ad9fdc290da436ada4804d"],
+"The clock is very, very, very loud.": ["fc41cce898d692a450467a6c0e06164c"],
+"The friends climb out, big again.": ["ec93e6faddcb4d50488ed7bae61b224b"],
+"The little gray crayon puts down his suitcase.": ["99be2257dad2e2709b4450f85fb3e077"],
 "To pick up with a spoon or hand.": ["efcdada891c3"],
+"Too small.": ["794895f954b8e42e30dd952c4c4c6536"],
+"You’re not only a frog.": ["f2c34582fca7f8df3a44c7b9fd788e3c"],
 "sunrise": ["df8b9f441cfd"],
+"{name} remembers practice and goes slow and steady, arms out wide, wobble, wobble, all the way across, without falling once.": ["{name}", 0.02, "4ba0d7473c829d68fe9a26838c5f70f1"],
+"{name} smiles gently.": ["{name}", 0.02, "efe17c242cf01f66da0bcd40233896b4"],
 "": []
 }

@@ -1,5 +1,20 @@
 {
+"By a very slow snail.": ["92bb71773d57a1eedc81f719b06cb88c"],
 "Doing something even when you feel scared.": ["9437c36c56fb"],
+"Duck Lake.": ["e6752ff574b00f47898adaa3c0d04eec"],
+"Each kind of firefly has its own blinking pattern, like a secret flashing code, so they can find their friends in the dark.": ["d609f438a1e8b16017f14deda296c546"],
+"His big snore turns into a soft purr, like a lullaby.": ["ac5fac88f8c134c08d035a377f0ed009"],
+"It slips away.": ["95cece066683faf10749d691b3bd5fe4"],
+"Now I count my spots in the spoon.": ["2827fb2ef173067fdafc735dae876ae1"],
+"So Tansy tiptoed backward, very slowly, very sneakily, one careful paw at a time, all the way to the edge of the stream.": ["003eec70decb2cbca37ef3f4544c22b6"],
+"Then it wiggles off his lip and runs away!": ["729fb3f7ee53b4bc7125fc3285b3bc99"],
 "Wears only his nightcap.": ["9be1559701fe"],
+"{name} and Dream sit close by.": ["{name}", 0.02, "6027d9e8dedf94071053ddee0c9b1dab"],
+"{name} falls off the balance beam and gets back on.": ["{name}", 0.02, "be7248ff5540a87997376649237d6253"],
+"{name} says, “Let’s ask everyone to eat it!”": ["{name}", 0.02, "d3a367fcfb9709622e9c9be5a5d8f52e"],
+"{name} squeezes through sideways.": ["{name}", 0.02, "931470554768903bcbdcc4beea665534"],
+"“A kite, stuck in the plum tree.": ["68b39e60845cf924610fa4b4943e67d5"],
+"“TEN CRACKS!”": ["1652ce361e336d20d42dad0f7fd0124f"],
+"“Us three, together,” says {name}.": ["324dfba8f5954d0f58cac3997c1e23e5", 0.02, "{name}."],
 "": []
 }

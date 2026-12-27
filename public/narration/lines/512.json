@@ -1,5 +1,23 @@
 {
+"A big hug.": ["73d5541879725fdd9dc06426d1a07de2"],
+"A kindness always finds its way home.": ["ee18907706da1dfe75059c5fe75f167f"],
 "A long stick.": ["ed8be4b8f9bd"],
+"At home, {name} closes the bedroom curtains, nice and snug, so the room is dark and cozy too.": ["8e062c5767813e0ea29e1d0f0263a21e", 0.15, "{name}", 0.02, "9c9b13bab5f355ee62ab7e3b7c6222e0"],
+"But Zip smiles and says, “You know what?": ["2ec55eac916bc17af9848047ee947a6a"],
 "But the kingdom is in trouble.": ["57b25bc3efa5"],
+"Dream punches the tickets.": ["efc5bbb782a066bb5f87d245e4bf261d"],
+"Frosty specks swirl all around.": ["407c0f233a5fb220f07187aa04226ff4"],
+"Lumi saved the day!”": ["3495e685bfa87f0d48d59496e4bd090b"],
+"Out wiggles a teeny caterpillar.": ["289d7295bfda53fb8a4b2d45e3a03644"],
+"The briars bend away.": ["3b56188b22ff67336f66bf16fcd287d6"],
+"The leaves rustle, “This way… this way…”": ["1152d42a0546fde5caa3e8b8e015bf6c"],
+"Then {name} lifts the magic brush and gives it one big swish through the air!": ["e56bc2002fc9924f3c082f9db634d7fb", 0.02, "{name}", 0.02, "35bb2309f2963d537c84fc42ccc0948c"],
+"Tired paws.": ["3054278a428e0d3a35d1cf750a388ff5"],
+"What sound should {name} make for the dinosaur: a giant ROAR, or a tiny squeak?": ["a8ebc668292784d1e434a2aee7d1410f", 0.02, "{name}", 0.02, "8805bf445a33ad2a6144ad305a38a646"],
+"{name} blows as hard as a dragon.": ["{name}", 0.05, "bc1c0afb79562d1c0d7393b27f811546"],
+"{name} sits in the front row in a sparkly tutu.": ["{name}", 0.02, "a63b40d36b32a031139842039788ead5"],
+"{name} yawns an enormous yawn.": ["{name}", 0.02, "2f21dfdebcf29accbbe93fae460ae556"],
+"“I’m Whisp.”": ["c68b6a2ad1b874b0a14eb2af4870c15d"],
+"“What if we share?” says {name}.": ["39933c7ea7d42d91b20c366da429bf23", 0.02, "{name}."],
 "": []
 }

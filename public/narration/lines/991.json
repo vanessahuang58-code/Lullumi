@@ -1,4 +1,21 @@
 {
+"All three scoops land on the ground.": ["655b11feaa5e07fe5c2e0d0a53e7b3fc"],
+"And Lumi remembers something useful.": ["ccea6be05cd5e65f9dfcbe633cc07950"],
+"Grandpa’s legs kick and twirl and jiggle.": ["c7a767678b1460c8b77ee37c581b9d80"],
+"Hats, leaves, newspapers, umbrellas and one very surprised pigeon go whirling round and round.": ["244264b9030f8584140d47b47bb69bc9"],
+"It takes ten people to carry one!": ["9d9621bf87f065b93bbba48f2e18aa15"],
+"It ties the laundry into knots, lassos the mailbox, and wraps the garden gnome in a long, saucy noodle scarf.": ["06944395e357737b563864cc225e4661"],
 "Mabel holds her breath.": ["33648c233b18"],
+"Max climbs a tall building.": ["84315509b0e4221049562086de60d524"],
+"Nova folds her arms and grumbles.": ["f61be703602280ce136ae8523ee3e6e3"],
+"On purpose.”": ["54252837adaafcafdb7523f2fd69f98a"],
+"The lantern floats away, glowing on the dark water.": ["98e76f822e3c56efb228d5c20e159ba0"],
+"The silver boat bobs free.": ["9ffeca3fb2da8594ee3aa2aeabf9d70d"],
+"They love bouncing!": ["a4ee54ac274e39989e1061bee75cc8ca"],
+"Too big.": ["38342980b525de9e83688b8ae972ed6c"],
+"What is it?": ["be39cef01586238a7556e32e517314ca"],
+"“I just want someone to sit with me for a bit.”": ["4fa61a3844f2f68afe7c52cb76872026"],
+"“It will be OK,” Hero {name} tells the baby whale.": ["830d9ecc14d81e2a81364a839d782763", 0.02, "{name}", 0.05, "979a1238d98b785d6453d3c1e5ec1fed"],
+"“The biggest dinosaur ever is buried here,” says Professor Pebble.": ["3c253f6e2ceb1886ff2dfbfa0924394b"],
 "": []
 }

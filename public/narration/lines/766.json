@@ -1,7 +1,21 @@
 {
 "At the park, {name} discovers giant three-toed footprints pressed into the sandpit, each one as big as a bathtub.": ["fe23accb6af7", 0.15, "{name}", 0.02, "2cc91b3420c7"],
+"Beauty hugs him tight.": ["033b47500725ffe0889d81e2654ce3e4"],
+"Down, down they float, gently, missing the cactus roof by a whisker, and land on a trampoline in the park.": ["d83cb97d362a7e278cb856871d808c30"],
+"Fern worries, hugging her knees on a toadstool.": ["31aa7095b8149db5b48311225b4cb373"],
+"Grandpa Badger’s beard stays sparkly!": ["98b59cc9b1b7bbacfcfee9d6441859bc"],
+"Munch hangs upside down and makes a hard green case called a chrysalis, with tiny gold dots.": ["f191665041e8ed7cc6a269ab39d79c0f"],
 "Night lookouts and message carriers.": ["48cc52afb751"],
+"On the back of the map is a list of names.": ["2aac91359bfe5a9d4ac824432f3fdd69"],
+"Soon grumbles are bouncing all around the canyon, from wall to wall, growing bigger and grumpier with every bounce.": ["1a670bbe3d7e2a839f96c8ae70fcb0f4"],
+"Stop that at once!”": ["1f3bc1c2a3c384dc31f0bd8e3a0ee77a"],
 "The costume flies away!": ["8ff2eaa21866"],
+"The friends chase it.": ["5cfd6d2cf3ca89e6ca5096928e7172d0"],
+"The moon tucks herself under a fluffy cloud.": ["f6fd044b6d6eaddde7b33f73a044296a"],
+"Woolly sheep.": ["428f608136807aa573a205b3734d2d97"],
+"{name} stays snuggled up, snug as a bug.": ["{name}", 0.02, "3911a68d8ca06417a4a1b9bd4ce63250"],
+"{name}, Lumi the fox and Dream the bunny press the big button.": ["{name}", 0.21, "3c6efffa8ebdccade286f60d23b5c5bf"],
+"“It’s so far away that it can look at all of us at once, every fox and every kid and every cow.": ["97e075ea9b6d52ee1bc1b9cdda073ca6"],
 "“My lantern broke, and the stars spilled out.": ["22d199dcb1fe"],
 "": []
 }

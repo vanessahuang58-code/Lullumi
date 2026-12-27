@@ -1,6 +1,21 @@
 {
+"A little star!": ["4ba94ed67869af03a66480913720e209"],
 "A ribbon tied in loops, or to bend forward to say thank you.": ["e6ada1492a21"],
 "At the park, {name} discovers giant three-toed footprints in the sandpit, each one as big as a bathtub.": ["f864ce78ae5c", 0.15, "{name}", 0.02, "aac02077c64f"],
+"Captain Whiskers thinks very hard, then lowers his sword and smiles.": ["e04b1784117f8388eb6d29928e6f6abe"],
+"Dream’s ears droop sleepily over her eyes.": ["341910ab807cf2f7b6efb6ee8d4fa41f"],
+"GRRR!": ["27b65fac934cf945922569681f194159"],
+"Like this.”": ["c5e8bd6a4e30a8734dcf0753bacb9f19"],
+"Nova leaps!": ["27de6d0c32eb02fa48c7031bca1a543c"],
+"One sniff of its pollen gives you a super sneeze!”": ["1efc65eb4ff39cd9e522c6714aae54e7"],
 "Owl gives Dragon a little glowing mushroom to keep as a nightlight.": ["717afc91bdc5"],
+"Soon there are fireflies on the ceiling, fireflies on the curtains, fireflies in the slippers and one sitting right on the end of Wobble’s nose, making him go completely cross-eyed.": ["a69e79ada7680c62707730ba6832fdeb"],
+"That’s all he has been saying, all day, every day.": ["9449d3ff4d6e5035f90cdde1c814275f"],
+"The Queen smiles.": ["336430c8b0cbc069af7793b2f6dc5e83"],
+"The houses glow with jack-o'-lanterns, porch lights shine orange, and the air smells like caramel apples.": ["57b41ea5154b63724a8fada18af96999"],
+"There are tiny cakes that twinkle like stars.": ["5c19217d5a69bbf6a3901a58296694e2"],
+"{name} blows a bubble with Grandma’s Super Stretch Bubblegum.": ["{name}", 0.02, "5c9531d64b545582bcdedd62d19ed247"],
+"{name} snatches Dream’s carrot just in time.": ["{name}", 0.02, "9569f7822d5f17b697efc1ba89577930"],
+"“That’s a chicken,” says the baker, nodding seriously.": ["32190972346fe00a90247d4ae47fa454"],
 "": []
 }

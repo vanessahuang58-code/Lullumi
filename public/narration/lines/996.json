@@ -1,7 +1,20 @@
 {
+"A little yellow airplane flies right around it in a loop-the-loop, and the pilot leans out and takes a big bite on the way past.": ["23ae24cff5430ea8e6de11f09406ba0b"],
 "A real dog stares at it, extremely confused.": ["c8ed7c4ab57c"],
+"Colors burst back.": ["4f5fa200289b5805643ee03d384f4e43"],
 "Every night, Mabel the sky whale hums the town to sleep.": ["db061326c168"],
+"In the name of the king!” bellows the royal guard with the magnificent mustache.": ["a3c4a85e830bf0cbfa628ac2625db634"],
 "Let’s make a new one!": ["92d570d90a29"],
+"One block is too big.": ["4ac3f4b290be985cf3dc1a1a0585dda8"],
+"The Pancake Mountain is leaning toward the village.": ["2720f0fb34950ddbdefb40829364af25"],
+"The briars burst into pink roses, and everyone in the castle wakes up with a giant yawn.": ["ade971d493c9ec86f5837c8f5a6c3a50"],
+"The street is white, like popcorn snow!": ["2613e63100e6e3fe269808b776c6cb80"],
 "The whole village is plunged into darkness beneath the stars, and the children cling to their families, waiting to see what will happen.": ["0fb3369ac130"],
+"{name} and Grandma build a little robot called Bolt.": ["{name}", 0.02, "d45cb06d6a2c5de25efdad4f24c732aa"],
+"{name} picks up the shell very gently and holds it to one ear.": ["{name}", 0.03, "64e567cb2e8d2bf327ace8c880a0493f"],
+"“A giant meteor!": ["1bbe8c4546b57147248de85f6efa139c"],
+"“I couldn’t have saved the whale without you.": ["8e41122f3fc6c352e9b831b866397f54"],
+"“Look again,” says {name}.": ["329066846060d8977265316cd3dd9b8e", 0.02, "{name}."],
+"“Stop that vacuum!” everyone shouts, running after it.": ["eec8d99e69046755e307dc315eb90c99"],
 "": []
 }

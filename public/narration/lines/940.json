@@ -1,4 +1,20 @@
 {
+"A prince!": ["b0bda0eadfeaeb76800067c48faf4fc2"],
+"And on Sundays, {name} turns Wonky’s head back around on purpose, just for fun.": ["2b43e5036fc6aec5dda2d318e446802d", 0.15, "{name}", 0.02, "e81e22faf3edf52745c5cde55db94dbf"],
+"I’ll shout!”": ["224250faf4cc0f209dd3eefe7f753cd3"],
+"Now Gizmo and {name} build a new robot together.": ["c6432b0726d1ecdad25cae94de8182f7", 0.02, "{name}", 0.2, "462b9679e9a1c967bba608843c563ae7"],
+"Now, before every ballet, Fern hums her grandma’s lullaby, and everyone in the garden hums with her.": ["cdc4c42f81bec9d1c4564e7ae5f256f3"],
+"So cozy.": ["7c29b62025365faa9705309f5a59e43f"],
+"The balloon drifts over the rooftops of the town.": ["c65c46266da1e663c2e2e951e4f974b0"],
+"The cloud goes left.": ["83a57c20f9150330ed8ed5693cd038bf"],
+"The moon!": ["33a7eabe269830c905ac0669013d9b38"],
+"The next morning, Turbo is the first one at practice.": ["60cb13dcaaa82afeb719a2982fc3912f"],
+"The rocks stop wobbling at once.": ["b9832ccc127daa6c431f911957c6c2c1"],
+"Then everyone builds a brand-new sugar tower together, even taller than before.": ["097660ce21e5585af19b66f587de5bf9"],
+"Up above, her star twinkles, bright and steady.": ["2eeaea0bcfbcda94f5258e09c1259f3e"],
+"Wibble, wobble, wibble, wobble, faster and faster, until the whole table shakes!": ["b5b846430f0a2e31e959d9d4268b635a"],
 "{name} dives deep under the sea inside a shimmering bubble and meets Coral, a mermaid with a sea-green tail who sings every single day.": ["{name}", 0.02, "86a4f5e56b95"],
+"{name} thinks for a moment, smiles and shares a happy thing too.": ["{name}", 0.02, "fc62b81cc53cc1856e4c517aed97dea7"],
+"“The real test was teamwork.”": ["85e33d885598184c1678f7cf9e6d840f"],
 "": []
 }

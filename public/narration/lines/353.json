@@ -1,9 +1,21 @@
 {
+"A tiny gray cloud follows Lumi the fox.": ["9e159ea6bd1b2b3dab971d8c7c2d18ed"],
+"In… out… no more hic!": ["367c38849fe7e1017305b8465a55249f"],
+"It is hard to play catch with one paw.": ["d2e88b8c184d3306a0e4047024f7bd7b"],
 "Moving with little twisty wobbles.": ["462695547b5d"],
 "Soon the whole refrigerator is sitting in the sink, and soap bubbles are floating everywhere!": ["80421d22850f"],
 "Sounds put together to make songs.": ["9a0960917324"],
 "That says “corn”.": ["4f03c6870bd2"],
 "The Baby Dragon and the Lunar New Year Parade.": ["fbcc52acb80f"],
+"The bed boat sails up and up and up, onto the Milky Way, a wide, slow river of shining starlight that winds all the way across the night sky, from one side to the other.": ["974650368a7f7529d9bbcdeae3f8b5f3"],
 "The maker and fixer.": ["de3c27c75a9f"],
+"The storm grows.": ["aa834ff5c961a033863ef08341930c60"],
+"The tag says “Do not overfill,” but Lumi puffs and puffs anyway!": ["e1c7ea9704ef3c020c087f66accaf44d"],
+"While planting flowers in the garden one morning, {name} lifts up a big, old, mossy flowerpot.": ["76f7e16797ea2beca190e79bd0625eb0", 0.15, "{name}", 0.02, "f87ebbd31482d3c7164b7176cc5fd28a"],
+"ZZZZZZ.": ["87b4cb7b9e0d99f55fec4e79fc4c1d3f"],
+"{name} brings a basket of strawberries, plump and shiny red.": ["{name}", 0.05, "b8f586aa4641770ebc0f5b42ba9d1a6d"],
+"“I promise!”": ["cf1756646f045a993057d4d61a3d7052"],
+"“I’m the only dragon in the whole mountain who can’t make fire.": ["b9e21440de5a1b380d92d1fcd3763b7f"],
+"“We did it together!”": ["43dc92fa88137c16d00a2b149831c7a0"],
 "": []
 }

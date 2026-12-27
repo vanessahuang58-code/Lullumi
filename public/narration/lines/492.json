@@ -1,7 +1,20 @@
 {
 "A quick, surprised breath.": ["53daacbd3557"],
+"Drums boom outside.": ["3f614bad651d65ab8ac6e6042b78bbbc"],
+"Every hiccup puffs a little burst of heat up into the pot above.": ["547530503a254fac460f7a1e7a60bc45"],
 "Floating islands drift past.": ["11f8e0865f2e"],
+"Into a little carved wooden box go the shiny acorn Pip once gave Lumi, a drawing of Pip’s magnificent fluffy tail, and a striped feather from their old treehouse.": ["577e8a8bb5237d2633acd9b670b464af"],
+"It turns red, then sandy, then spotty to match the rocks.": ["8dc97db878c1de0df84237a9cae7be54"],
+"Lights on!": ["b87fbedc98a6130cdaa212c8ddb5a6e7"],
+"Lucky for you, this one is printed on the dinosaur’s tag!”": ["743be287bcef26582b659b2c3b9822f7"],
 "Stretch.": ["bb824f01f145"],
+"The Beast always says please, and almost never slurps.": ["e9db76a6a84eda2157a0f8bd1c0b2f86"],
+"They grow glowing star-roses in window boxes, and {name} and Lumi come to help.": ["b170956922247032773b3d184d51e113", 0.02, "{name}", 0.09, "57ddaced3f2399b1db007bd15d402b30"],
+"Thumbelina sleeps in a walnut-shell bed, and she sings them songs.": ["d3df56babaa677a7b47000f0c75477d4"],
+"“It’s gold,” says Lumi.": ["5b6d50ea357e39c34a35e414517d2dcd"],
+"“Open wide, cone!” shouts Hero {name}.": ["3df373b911b63f4c3eff82dbfa58654f", 0.02, "{name}."],
 "“That one looks like a bunny!”": ["3c9cd8187691"],
+"“This is a job for a superhero!”": ["5f52147b83e0d271568b8ea9c3647fbb"],
+"“Yes, yes, I promise!” says Marigold quickly, not really thinking.": ["be3029fda1b27d4773561444ab3a50a7"],
 "": []
 }

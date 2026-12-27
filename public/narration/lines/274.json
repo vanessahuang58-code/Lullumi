@@ -1,8 +1,21 @@
 {
+"Back through the open window they float, as quiet as a feather.": ["d344f1f150b7f420c8d0e7212710a4ec"],
+"Behind the machine sits a small, soft monster stitched entirely from mismatched socks, with two shiny button eyes and a sock perched on his head like a floppy hat.": ["ac7f864249a158f2502cfb5711fc87cc"],
+"It even sits on the plate of chocolate cookies, and now they taste gray too, like cardboard!": ["5408cba5bdc60f2611a111a965db63de"],
 "Making a crunching sound when you bite.": ["08ae68c66b1e"],
+"Slow, slow, slow.": ["592c92cfb16d22ac9a6bb5cb5d4cf9b4"],
+"The moths yawn.": ["599f877a059fcd5aa35ffb44c6915074"],
+"The mustache hops onto the mayor’s lip just as she’s making a speech.": ["893497e6e5c72a8bfb800ebd883f8279"],
+"The town goes to sleep.": ["2b948efe792c1b2818a6a60fdd79f90f"],
+"The whole sky has gone dark, as if someone has switched off the night!": ["8eddc1d5008dcb8a9b8902f292974b36"],
+"Then they hear tiny cheers.": ["88a648c253e562fe3837e2acb46839bf"],
 "What you say when you feel bad about something.": ["e4c6959ca2ef"],
 "shark": ["96c7757dbcb5"],
+"{name} tucks a cozy blanket under one arm, just in case.": ["{name}", 0.05, "b72a282793a7f7be213a6fd31a233434"],
 "{name} wraps the blanket around them both and points to the sky.": ["{name}", 0.02, "f922b5ad3df3"],
+"“BEEP!": ["a13953d6df6d463277149c7649b9a5c2"],
+"“But we need to travel away from our parent plant, to find our own space and sunshine to grow.": ["514fd27b11db647d88f86dc5f4f3f57f"],
 "“I think your family is looking for you,” {name} says.": ["7a57b8e8b945", 0.02, "{name}", 0.02, "424b2efe4e6d"],
+"“I think your yawn got lost,” whispers Teddy.": ["b9bdc99dfc26c43e7ae9d7a736538d17"],
 "": []
 }

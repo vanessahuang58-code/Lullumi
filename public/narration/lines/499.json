@@ -1,7 +1,20 @@
 {
+"A big head!": ["6b169a107b74b77d24de755738870d0a"],
+"Captain Whiskers thinks hard, then lowers his sword and smiles.": ["2f4507ba70cc60e02182dc7fe94daaa1"],
+"Click.": ["13a388940635d5079e8caf28684b573b"],
+"Cover the bones!": ["5d0ed9fe8687307161ef577a732351d8"],
+"For grown-ups: Look closely before you decide what something is; it might be a surprise!": ["b445d19e84cc626d504199b4cbc53c1b"],
+"In the park, kids bounce on it like a trampoline.": ["af9423d6cc2ad283426fe804dc6eedb7"],
+"It looks quiet and gentle, like a big soft blanket pulled over the whole world.": ["3d5f80845697702e06d2817525ca1113"],
+"Lumi’s tail shines like the sun!": ["bbf68ef83e08a42534426ef76db49ba9"],
 "Mummy Mimi gets tangled in her bandages.": ["2044c7ddce9f"],
+"Next comes the candy cane forest, where every tree is striped red and white and smells like peppermint.": ["e5981eeb05cad0dd96b78d7c72decc41"],
 "She has hiccups!": ["24743ec80225"],
+"So now nobody gets to laugh at all!”": ["f93d39aa335ecc5564e7e2a379d4ddb6"],
 "We all fell out of the sky, and now we don't know how to get back up!”": ["e396afafa054"],
+"“Don’t shout!” says {name}.": ["74f9a72d5298fbc9f207568174efbc46", 0.02, "{name}."],
+"“I miss my friend Pip,” says Lumi.": ["17da0ba2bd5f5e8cada34c838f888414"],
 "“My toes were cold, but you asked so nicely!”": ["f54a12cb7d97"],
+"“Without its sparkle,” he explains, “I'll never find my way around the world tonight.”": ["ebe5db5686737a443fbbf41d5342982f"],
 "": []
 }

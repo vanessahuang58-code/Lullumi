@@ -1,8 +1,16 @@
 {
+"A baby dragon chases the cake, licking its lips.": ["eb22f6711140d439c0a6b90f6a14f153"],
+"Far, far away, past the moon and past the clouds, there is a little star.": ["130ca0121004bb92cc22d2017bb2fe63"],
 "Glass that shows your own reflection.": ["6865391779aa"],
+"Home!”": ["9ae23fdeb73a91a5cfd245a094b191bd"],
 "Now {name} is no bigger than a ladybug, standing in a secret kingdom that nobody has ever noticed before, full of mushroom houses with round windows, a soft moss road, and butterflies who flutter down to say hello.": ["54bb914d7490", 0.02, "{name}", 0.02, "93867cf534f7"],
 "The golden dragon dances in the parade, with Lucky on its head.": ["2790b2b513c3"],
+"Then out of Lumi’s cape pops the tiny giggle!": ["2d24bb15ea8c1501fa556c69e1efc9f8"],
+"Then she flutters down the hall to Grandpa’s room and spots his false teeth, soaking in a glass by the bed.": ["919c11435646c86c9afc8d1f5bb485e6"],
 "They catch it gently in their wings, and now all five notes are together again.": ["c8a08051e3a8"],
+"{name} holds it up to the gap.": ["{name}", 0.02, "1d9545f68c95f7da7beb08855c9118a9"],
 "{name} takes a breath, stands on tiptoe and taps the giant's nose.": ["{name}", 0.02, "fce65e3b0e90"],
+"{name} visits every single day, just as promised.": ["{name}", 0.02, "756454292b5701d48ccef5f9db9e3c96"],
+"“We only looked once,” says {name}.": ["07c66e2bd99eedf617f6c25f5c8b559a", 0.02, "{name}."],
 "": []
 }

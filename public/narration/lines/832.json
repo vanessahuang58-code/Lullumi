@@ -1,4 +1,14 @@
 {
+"Birds build nests in the lettuce.": ["e6cc20fe5f56987379f9703f157d8812"],
+"His big, rattling snore turns into a soft, gentle purr that rolls down the mountain like a lullaby.": ["690699b679210e574d61c48402edc4e4"],
 "His whole costume flies into the sky!": ["951f6fe958e6"],
+"How should {name} tell Dream that help is coming: shout “Hold on!”, or wave a big red flag?": ["946bc9657578aae3b314239cb49426f9", 0.02, "{name}", 0.02, "8c6c0d60f6c9e163ea43ced66330b829"],
+"It glows and shows the way!": ["f15a929199bc22709ce3edba02740915"],
+"The Star Bear gives a big, slow, starry yawn, stretches out its starry paws, and curls up in a ball to sleep, right there in the sky.": ["227b376d19d5a9d1cb5457bde313b2ac"],
+"The mayor gives {name} a shiny medal that says SUPER SNEEZER, and everyone gives {name} a tissue, just in case.": ["217e9f63f43641cde117e1d68d0d9b3b", 0.02, "{name}", 0.02, "e140378ac161572e07930b135b8bafae", 0.02, "{name}", 0.02, "f2e01c9ef1b0bf0bfd4a6bc8c91a41d3"],
+"The other slipper is in the pond.": ["e9611538516968195f94eb4c77033571"],
+"Then {name} does something nobody else thought of.": ["2ed15fd914cde09dfb889592313b73f1", 0.02, "{name}", 0.15, "4591924ea7ccf15068b17ee55b14f8a3"],
+"This one is on the dinosaur’s tag!”": ["61a9dd54385da9a679b61949c3aca6a2"],
+"“Yum, yum, yum!”": ["04cafa004e6b836448e9c2b60f62cab3"],
 "": []
 }

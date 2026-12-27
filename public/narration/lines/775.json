@@ -1,3 +1,15 @@
 {
+"Fuzzwick gives back all the socks, folded into pairs.": ["4b748b4820bbbd0126965337f90454bc"],
+"Hero {name}, Lumi and Dream zoom up into the sky, all the way to a tall tower on a gloomy grey cloud.": ["2b22c219bbc67981d883b8aa44afc214", 0.02, "{name}", 0.28, "3a600f0cc9a5f6570e77c337ea219974"],
+"I can’t stop hiccuping,” she says sadly.": ["dc8d81232b2e7be03754d2d7b4fc9bd9"],
+"The grumbles rumble around the canyon!": ["2f6130a30747ea86fe501f53d5aa6b72"],
+"The monkeys cheer, swing from their ropes and throw bananas.": ["8482fe0263741e819c4f7bc85f1cca98"],
+"Then onto a dog.": ["c78a1900640f818c5b2053854389ca8d"],
+"They hide in a teacup.": ["78c5f405f82ef6927da4b34cd325243a"],
+"Tug, tug, tug.": ["0201ec9698ee691ca53f637eb6293717"],
+"{name} squeezes her hand.": ["{name}", 0.02, "629febd704eac86dc382a436b39c5207"],
+"“Eagles do not say thank you,” she sniffs, and up she flies into the dark blue sky.": ["45c779975c3257bd8d6db57b2d141fd3"],
+"“It’s okay to feel sad,” says {name}.": ["dd45c7bbc8736f27fa1e55107b19c5a2", 0.02, "{name}."],
+"“This island is warm,” says Lumi.": ["904e2a1d736c1465fc695886af01ba79"],
 "": []
 }

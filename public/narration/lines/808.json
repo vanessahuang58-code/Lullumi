@@ -1,4 +1,14 @@
 {
 "A path of moonbeams lifts it up and up, all the way to Mabel.": ["561c1daa166c"],
+"Bolt’s lights flash red.": ["33371f08b62ef939247ee3052c3ee9b8"],
+"Captain Teacup gets a tiny medal, and {name} gets a tiny hug.": ["456898138d9b935e130b5f1ee512f3ca", 0.02, "{name}", 0.02, "ebd7af8756d3a879be2dcfa98c719222"],
+"Dream is dizzy.": ["86aa3736480cf909de4a1923fb50820e"],
+"First, Lumi tells the silliest joke in the whole galaxy.": ["824ef30c30598628d9008fe291e437ea"],
+"Lumi hides inside a log.": ["67ae44ed3dae06dce5a58e7300baca58"],
+"Lumi the fox yawns.": ["a2728d0138c561eabb0cd2d34f3fbac8"],
+"Next they tiptoe into the garden square.": ["a17533b01d2318397e48264cd4c4b8fe"],
+"So all the guests whisper, very softly, “Happy birthday, {name}.”": ["142a6c53c47a8cdb248b8c190b746759", 0.15, "{name}."],
+"The moon finds her.": ["5698fd2b48fe0071777d76afa911a4de"],
+"{name} holds that nose very tight.": ["{name}", 0.02, "97e00a4820f24ad84094403455b5fcc5"],
 "": []
 }

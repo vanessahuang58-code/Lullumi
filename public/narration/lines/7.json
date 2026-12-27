@@ -1,8 +1,23 @@
 {
 "A black and white bird that swims but can’t fly.": ["52f2459aca58"],
+"A giant blow-up dinosaur jumps out of a yard and bounces down the street.": ["cf22d57bc6b65bdc454c00ff9601b048"],
 "An object, anything at all.": ["21bb8ce2f6f4"],
+"But I need to see the world.”": ["bf4f1022621cb8867d5e8ea0c35177af"],
+"Dreams come when your eyes wiggle.": ["602addb4de2848b247017baa2f0cbf1c"],
+"Fizz, fizz, fizz!": ["dd31e60ed2f6cc0fb1d16a018465f325"],
+"Gobbles zooms out of the front door and down the path, slurping up leaves, a flowerpot, a garden gnome and the welcome mat.": ["10cc5b58507f5789ad1a4b070029196d"],
+"Goodnight, Mr. Button.": ["2aab5df9c05e76ee3eca4e4bb6af5122"],
+"H-hello,” it whispers, blushing pale pink.": ["b1eb04e8353036ab43dcbfb400173889"],
+"It looks like a pirate ship!”": ["9ddc40613dad819306bf791392c58639"],
+"It looks quiet and gentle, like a big soft blanket.": ["51bfc449b4336c4ac2588432127c8f81"],
 "I’m a curious fox, and I’m always the first to say “Let’s go!”": ["17838cfd33ce"],
+"Nova peeks through her pocket telescope and drops her sandwich, jam side down.": ["1cb2e6f001301e7362a95049a5f4e930"],
+"The Cloud That Followed Lumi.": ["e224ce2bd40436852cf7e2fbcde856f7"],
+"The hero phone rings.": ["ad21197a366f733d33754d1837de5a90"],
 "cat": ["0282c9e1ebc7"],
 "sad": ["d1ee7b7e3926"],
+"{name} pulls them off.": ["{name}", 0.03, "97b34fe83a342db1ab7204f061ac8dfa"],
+"“It’s so far away that it can look at all of us at once, every fox and every kid and every sleeping cow.": ["e6e6b2e3bb13d31d626c5ccdf8bfa668"],
+"“This is going to be the biggest sneeze in the history of sneezes!”": ["ff7fc52153d0ea60a15626a7a76ec544"],
 "": []
 }

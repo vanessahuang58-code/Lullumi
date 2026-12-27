@@ -1,5 +1,18 @@
 {
 "Bedtime or daytime.": ["553ed4fe5275"],
+"Bolt’s lights go dim.": ["6bad02977be550c9f87501c6c93dba82"],
+"Cold and shivering, the friends knock on a field mouse’s door in the stubble field.": ["9bb9855127306e82318da3ca1117a574"],
+"Mama otter floats over slowly, smiling.": ["1393494ab9e91bd90d8893538b7301fb"],
+"Nothing at all.”": ["9f5cadbce9aa58cb54d2d347af0eeca6"],
+"Now Pebble is the Official Umbrella Dragon of the Cloud Mountains.": ["9b5d61004399c0e99f6556be857e1649"],
+"Now the house is happy!": ["43d0c38955034adac7d8e2c3d8a203bd"],
+"Sing!": ["bed67566629dd041407df63a4ba69667"],
+"The yeti seems very friendly.": ["50bd870d96b19abf200f41dfa8d66245"],
+"There is a cake with candles, and all of {name}’s friends are here.": ["f409b988c1330b459c8ff9e71cce8134", 0.02, "{name}’s", 0.02, "4eed8767306604de4f26c4bf6aebada1"],
+"Water falling from the sky is called precipitation.": ["6dde40b4b8d4acabf94e8f007ee9e8d2"],
 "pretzel": ["62727f379676"],
+"{name} blows gently on the sail.": ["{name}", 0.05, "a2aacbada8d39c113fb36b088b5ad31a"],
+"“I love you.": ["b550e0b92cc33616928fb5ca5af4a39c"],
+"“Strength will win.”": ["55d6d53f98ef8212e963569dc154b3b5"],
 "": []
 }

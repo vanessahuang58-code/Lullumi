@@ -1,6 +1,21 @@
 {
+"A giant bubble covers the whole festival.": ["a401e029b26c4777bf6045f0dde854c4"],
+"But nobody hears her.": ["0a7d74b97949e8a2d840ee3900059815"],
+"For grown-ups: When someone keeps getting things wrong, there may be a simple reason; helping them find it fixes everything.": ["e09796b77e60c4208622802699b66b93"],
+"It’s spaghetti night.": ["78e2e0c05d562146b9fac03cfe3ead69"],
+"Luna lifts a ladder way up high and wins!": ["33adf7d6407a88045cb779fc0c609c47"],
 "Oh no, hiccups!": ["5ca0df75b013"],
 "On stage, the flamingos pose and the peacock shows off its tail.": ["70436751c23a"],
+"Saturn is so light that it could float in a giant bathtub!": ["8d83c1ee8821d93877c0b12c525c22c1"],
+"Soon popcorn fills the kitchen, up to the cupboards and up to the ceiling.": ["e3dee79871d71ef347fd330eedbcc31c"],
+"Sparky, the school’s baby dragon, has climbed right to the top of the flagpole, and now he’s stuck, crying little puffs of worried grey smoke into the sky.": ["fcf48071ed0d3991b03d2265c9fcff36"],
 "What Maple is like.": ["3a1b64a21f08"],
+"What should {name} hope the next squirt adds: a chocolate layer, or a crunchy crisps layer?": ["9bfbe9829a0be5d862a91c3387540df3", 0.02, "{name}", 0.02, "8fa9bce8e6a9dcde696126addd3d14fd"],
+"Wren and Tobin are best friends.": ["ff60f5c2cdf5e78b0808e3f1a94bb640"],
+"{name} holds up a big plate, ready.": ["{name}", 0.02, "4d0311bb1b96ef48156c17def406f206"],
+"{name} sees a tiny candle on top, still warm.": ["{name}", 0.02, "a57f54c2b5078c8ce5e27a4eabc48cce"],
+"“I’ve been stitching sock friends, but they can’t talk or play tag.": ["75a6f6ba2a62dfc7cb4ea9d8cccf20eb"],
+"“My Super-Glow is gone!”": ["b9f06b153ad329d8d7b22ba84e8b6a54"],
+"“Now, Dream!” shouts {name}.": ["e40d655c2babb6ecc2d351e38f36ac05", 0.02, "{name}."],
 "": []
 }

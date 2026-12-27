@@ -1,7 +1,21 @@
 {
+"At sunset, they wrap every bone in a soft blanket, as if they’re putting it to bed.": ["00db78fedc702dd40c3e01e90aa81209"],
 "Covered in snow.": ["698ca8864575"],
+"Help a friend.": ["8c18684a107d051f03f9ac9854d13299"],
+"In the forest, a squirrel is hiding something behind his back and looking very suspicious.": ["445dcc6b07a545c808ccc52b40a8829a"],
+"Luna the wolf pup is super strong.": ["92b35253291dc9ef5cd6a5ddb5e68b8d"],
 "Nobody ever wants to play with me.”": ["8b554cde7a06"],
+"Not today!” says Nainai, holding up her floury hands.": ["c144dd0f7e072b8f40e9d79219d604d9"],
+"Out flies another piece of toast.": ["a5379dbabf8b9a5406775c33132508b8"],
+"Rex, {name} and Lumi push together.": ["4841b1c8b80872c9ae506d42120ea888", 0.15, "{name}", 0.02, "8bbe0955aa4260ca83f483ccf58d293c"],
+"The ducks quack in alarm and flap out of the way, feathers flying.": ["f5b56b4878fdf6acf439dc7f139582ed"],
+"The pots spun around in the sneeze.": ["423db6a722ebac4ff41c9aa06b014006"],
+"Then the bottle of mustard goes squirt, one last time, right onto Grandpa’s hat.": ["7d657665692f0d0cb1f80a6f261f2ab4"],
+"They heard about the family and came to help!": ["8e67b1a508e0e501f36032e36c136c71"],
+"Today is Ellie the elephant’s birthday party in the sunny meadow, and everyone is invited.": ["f1ba949981509b714b8fafc93803d67d"],
+"{name} and Fuzzwick wear socks that don’t match at all, on purpose: one with stars, one with stripes, occasionally one with a duck.": ["{name}", 0.02, "e13992a02465dfb71c663bd08e6e8e69"],
 "{name} peeks around the edge.": ["{name}", 0.04, "3e3bf13542a4"],
+"{name} snuggles into bed with cozy toes too.": ["{name}", 0.02, "42279e6bb8d3e371d2fd48954db8b68d"],
 "“Please don’t be scared of me.": ["95350e8b5bee"],
 "": []
 }

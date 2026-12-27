@@ -1,8 +1,18 @@
 {
+"A squirrel!": ["5582520f26b1f5a353291ef32e4f508b"],
 "A tall flower, or a lily pad on a pond.": ["2ddce1cf466d"],
+"Every kite on the island turns to look.": ["66186c80f79090623c82849423176a3a"],
 "Families share sweets, and Deepa shines in the middle of the rangoli.": ["76f402f1f352"],
+"It’s a big, lumpy Mess Monster made of toys and socks, with two odd buttons for eyes and a jump rope for a tail.": ["bab7b1a4f79dfedaf15df7f5affdcf78"],
+"Out comes his very own giggle!": ["b158bcdf4c33e6a5b3d0c1a39897e431"],
+"She is frightened, and she is very, very far from home.": ["9cc405ae4eec4624650ac3f804bb2489"],
+"So everyone rolls big balls of dough across the floor, like a game.": ["50061a244fa66b1bd24057d1e14ebbde"],
+"Then Teddy points to the top shelf.": ["b246d92c289673915a362b24b6e77e8b"],
+"There’s a tiny music box in the back pocket, still playing!": ["83f5671d1950fa1c0c3d0d590b0cbdb3"],
 "Very thin.": ["3fbacde7709e"],
+"{name} counts the bowls on both hands.": ["{name}", 0.02, "79c9e3be84b6bd8033aa9ff21476966a"],
 "{name} pulls on a warm sweater, tiptoes down to the beach and climbs into a little wooden rowboat that smells of salt and seaweed.": ["{name}", 0.06, "484658597a00"],
+"“Hmph!”": ["a0d242303f4e2935d82f82f1b4b19236"],
 "“My whiskers are about as wide as I am.": ["046e49562089"],
 "": []
 }

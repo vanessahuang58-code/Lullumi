@@ -1,10 +1,23 @@
 {
 "A bug with big, colorful wings.": ["2a49a8872145"],
 "A color made of red and blue mixed.": ["c5f4fe9a974b"],
+"Dream tries to dig through the floor, but just slides around.": ["74b95fa80d55c2add2d132c40fc493d5"],
 "His long beard is sprinkled with stardust, and he cradles a cracked golden lantern.": ["d975ab1e6f0b"],
+"Instead, {name} runs after him.": ["1e8a49f9ca284e7b6cfb39488af1cd97", 0.15, "{name}", 0.02, "dcbf12d0b00c555acb60eae7286aac9f"],
+"Moth guests.": ["d65585bd555370a2d189ea761317995a"],
 "Nobody stays cold for long.”": ["5ce95b42ed6a"],
 "Not tight.": ["6116ba242e2c"],
+"Now there are thirteen plates, and everyone is friends.": ["4a6effe966139d0815ca023f10f4e259"],
+"On the dog!": ["a79c96aca82153cae92ca75d768d7714"],
+"On the way, they stop at a little snow hut.": ["c4f63b1c022be84b57c548c0e8afa9b2"],
 "Something special and yummy.": ["ff4b524722b3"],
 "The nervous caterpillar is scared, but stretches up and grabs the glowing dewdrop!": ["7fdc9f600a40"],
+"The owl yawns.": ["99074b5942d80579d99b2a419eec627b"],
+"They climb up and find themselves inside the hollow trunk of the old oak tree in the park, with light streaming in through a knothole.": ["9f62000b069b0e0cb9adf34eea27334f"],
+"This one is green, wobbly and made of jelly.": ["d1b75685b28a3b7dd32c7325218fab4b"],
+"{name} hands her the glasses.": ["{name}", 0.02, "51c1a4301c0e51e1cc9e9f1d9eca618f"],
+"“Hello, little light,” whispers {name}.": ["6fdaae5423fa0c095064c78af0f60b2f", 0.02, "{name}."],
+"“I helped you when you were stuck,” says Rowena, “and you helped me right back.”": ["9ee1dca37dde780df206fa7c9be9380e"],
+"“Most dreams happen when your eyes wiggle under your eyelids.": ["a1c43f42d7e35ddea1f97d61e8083530"],
 "": []
 }

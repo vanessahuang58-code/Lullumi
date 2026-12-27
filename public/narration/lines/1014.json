@@ -1,7 +1,18 @@
 {
+"And Dream the bunny is already fast asleep, her long ears flopped over her eyes like a sleep mask.": ["f63d2d318037da7453a9537b8504276e"],
+"Ember sighs a long, happy sigh and rolls onto his side, cuddling the moss pillow.": ["a294410adeec9a697697e142df50536c"],
+"For grown-ups: Patience and careful looking pay off, and sometimes what you need is right under your nose.": ["16ff41f262bbc4e3ea253af3d6ce3387"],
+"How should {name} start climbing the starstalk: hop up like a frog, or swing up like a monkey?": ["d09027a2c5c989e97b38bf49b45079d8", 0.02, "{name}", 0.02, "0a84337e76afc907a846955f6962873f"],
 "I think your house is wonderful!": ["f6f260bc7dee"],
+"Now there are thirteen plates and lots of new friends.": ["b077cd6fc62c9eaec0eca0b0aafd509d"],
+"She looked back.": ["67934cd8bfba31a098de5015b4233a2a"],
+"The friends chase after it with forks, a ladle and the biggest colander in town.": ["8f16ca2cd50c5b35408b9eb47ae06e60"],
+"The moon is up.": ["4fd0ee9f49d7475a89649657ce1c00ab"],
 "The whole house goes dark, and Boo-Boo starts to shiver.": ["4dbd4030e19a"],
 "To smell with little breaths.": ["9d74dc79c6f4"],
 "What Nova is like.": ["2646bfa69264"],
+"{name} goes to sleep.": ["{name}", 0.02, "5b580331eb0f975789da8de9c244be40"],
+"{name} yawns a big yawn.": ["{name}", 0.02, "b98d2a5206fbea729f829ffdd9c2b9ef"],
+"“Stop that cake!”": ["2116ddd26465df55fe08d42c658fd379"],
 "": []
 }

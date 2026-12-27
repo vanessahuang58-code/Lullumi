@@ -1,8 +1,23 @@
 {
+"Deep in the ocean, a humpback whale sings a long, beautiful song.": ["0400bbeda63a426b6b4f46cfc7b8c6a8"],
+"Everyone scrambles up the palm tree as quick as squirrels and holds on tight.": ["6d1134e48e2eb0796e805ebd2c9a3ea8"],
+"Fairy Thistle sings a wake-up song.": ["828d6fbf97a8756cdba878411e7f4f61"],
+"For grown-ups: Notice what makes a problem bigger, and you’ll often find what makes it smaller.": ["90c587d79ed71a5e11c5dc0da75ddcfe"],
+"He takes off the lid.": ["35f960d3d17c4f831be842ac349ab5cf"],
+"It’s a dinosaur tooth, as big as a banana!": ["63640ad25c14c02732935c646f1bcd1c"],
+"Lumi sits close and gives a hug.": ["f398319a89b6afb7bc71501b8030d14b"],
 "New and clean.": ["5c5e52ecec7e"],
 "Now {name} is as tiny as a ladybug, standing in a secret kingdom with mushroom houses, a moss road and butterflies who say hello.": ["34f85ef3d4b4", 0.02, "{name}", 0.03, "e14d0dbaf725"],
+"Spin… spin… stop.": ["03324cffe6b14f9bac155dd5a04cae68"],
+"THREE!”": ["4dc7a076f271ad3387db41793df83816"],
+"Tansy trots home.": ["3997677db7005ea84abea98ca33e8133"],
 "That says “pie”.": ["e160b3ef7b91"],
 "The Sea Witch can help.": ["3a9b6e37cb3d"],
+"The moon goes to sleep.": ["33f3018bfab63fff3ad13bf9d8ee4a8f"],
+"Then {name} looks at Lumi’s stick.": ["2e104ce8b99575aa33f6fd52f4475c42", 0.02, "{name}", 0.02, "3b2a8826a801a946e16b0edc1c893959"],
+"Then {name} stops and looks up, shading both eyes.": ["c6cd9cc295ae48a20c1a790d2f15aede", 0.02, "{name}", 0.02, "54ef94092642df1e6de3a3926597dd7c"],
 "{name}'s heart thumps.": ["{name}’s", 0.02, "c8e4cf6c2df4"],
+"“Seeds can’t walk,” Bertie explains.": ["69791df28ad8028bba108fcd55eaacd5"],
+"“This will be the biggest sneeze ever!” says Lumi.": ["38c3a9b0b8416c7ae3403541040b07ca"],
 "": []
 }

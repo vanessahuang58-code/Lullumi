@@ -1,11 +1,23 @@
 {
+"A hedgehog in a slipper!": ["97aaf1abe3ba8f7adeaa80bda64fd08d"],
+"A very sad, very chilly giraffe.": ["953749ee67cd4b1757fa8b600a298351"],
+"And one by one, the moonflowers open wide, glowing silver-white in the moonlight.": ["d953859182e57ea45b7c25eb88d17c24"],
+"And one little green frog clings to a palm leaf for dear life, eyes wide.": ["6371c292872b36638a848db9dfd22e2c"],
 "Back in bed, one little star stays on the windowsill as a nightlight.": ["01e419b691c2"],
 "Doesn’t like surprise hugs or being picked up.": ["3a70d29b6bb8"],
+"Dream drags over a bedsheet to use as a giant tissue.": ["2572ee336aefaf11d429c9fa2cda804a"],
+"Dream grabs the string and floats up too, her long ears flapping like flags in the wind.": ["e465f6398573d41075430ad70def620e"],
+"In flies Twinkle, the tooth fairy.": ["6eb615031fd09757369ae5c598ea2b27"],
+"Inside a dark cave, the walls glow with pink, blue and green crystals.": ["3c556019cee764e91e09b669fa3983de"],
 "My blanket feels as soft as a cloud.": ["144a8ddda851"],
 "Shaking from side to side.": ["3c4d7c6e4da2"],
+"Teddy points to the top shelf.": ["67759e0b4df173eafb0fb463dcdd8a68"],
 "That says “owl”.": ["3ce61ff95022"],
+"The cloud gets small.": ["590630b9c65b7c0436ab1079efa0655b"],
 "The flowers seem to be growing taller and taller, until they tower overhead like a forest!": ["abefc15d2cb4"],
 "The part of the day after lunch.": ["b70d9a8c5eaa"],
+"{name} meets Captain Whiskers, the bravest mouse.": ["{name}", 0.02, "0567eb4818a9827ebc16e2aa95cb42ae"],
 "{name} walks in, trick-or-treating.": ["{name}", 0.02, "73a9888b5426"],
+"“If it lands, the town will be a big milkshake!” says Nova.": ["6561540c0601e41b3d5585a77554bd2c"],
 "": []
 }

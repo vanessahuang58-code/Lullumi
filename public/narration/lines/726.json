@@ -1,9 +1,22 @@
 {
+"A baby dragon!": ["56b60506e20f318b4fc21671a5a37e17"],
+"And the little crab still lives in the sandcastle on top, and refuses to move out.": ["b404666954758b129bf3dad3de6227b7"],
+"At last, there is only one crumb left.": ["9cbe046dcbe8e3c918fe8febb644fe90"],
 "But inside live the silliest monsters in the entire world.": ["0553ad926648"],
+"Dream tucks a blanket of dry, crispy leaves around his little clawed toes.": ["7cd002aa1617c9f05f73c7d4ea8a0618"],
+"He spots Lumi’s bottle of Zoom-Zoom Lemonade on the grass and takes one tiny sip.": ["04a7c23f3b09accf727568302fb03291"],
 "Hmmm.": ["4d1dada20200"],
+"I’m much too shy to talk out loud, so I whisper instead.”": ["d49c7a47534a0513a655e52751c1d980"],
+"Lumi finds one last balloon at the very bottom of the bag.": ["9f743aaab0f2340be26c6965d1f5b36e"],
 "One by one, {name} opens every single jar.": ["a00099e0f7dc", 0.15, "{name}", 0.03, "11ad74259556"],
+"Popcorn pours out of the windows, out of the cat flap and down the front steps, like a big, fluffy, buttery river.": ["7f575e7b20a390dc40bb18f8f245c92c"],
+"The Giant’s ear twitches.": ["e6f716d87d81c5b415202694ab17a9b4"],
+"The big heroes lift Captain Teacup up onto their shoulders and carry him around the square.": ["55b7c5b5eb99e6e0521a37d934d2d491"],
+"The cloud follows and gets bigger and bigger.": ["2c910592955959913c948c5ae44dc3b4"],
 "The dinosaur hops on and sits down.": ["5561dafc6fbc"],
 "The golden dragon puts on the earmuffs and follows them back to the square.": ["ad0c9b0f8116"],
+"{name} says, “Everyone, bring your bottles, cans and boxes!”": ["{name}", 0.02, "1ee794f2d13f4be3885811cdadaeeaa7"],
 "{name} tells the silliest joke ever, and Frankie laughs so hard that he hiccups a big, crackling spark right into the lantern!": ["{name}", 0.02, "08440a1a12d4"],
+"“Ooh,” says Sid.": ["64c48119bbda36b5013e608d4bdf1551"],
 "": []
 }

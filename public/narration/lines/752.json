@@ -1,7 +1,23 @@
 {
+"A sticky jellybean is stuck in the smallest gear!": ["678f37602e1402c8f50b45c556197aa4"],
+"After lunch, Lumi sniffs the flour bag one more time.": ["42a2e6fc3d2c38ab9c32f5a04501b181"],
 "An animal’s foot.": ["312b1813b281"],
+"And whenever anyone sings “Happy Birthday,” Ellie’s enormous ears glitter, just a little, as if they can’t help it.": ["691b59ee3065a901a770de54a1d9242b"],
+"At a toadstool table sits Mrs. Prickles the hedgehog.": ["0904752107572402de6a980da2f0285a"],
+"But the switch is old and rusty, and it won’t budge.": ["8bc160bf939f1019c76398a035b365f7"],
+"Hero {name}, Lumi the fox, Dream the bunny, Nova the cat and Luna the wolf pup are off duty, having a picnic in the park with their capes folded up neatly beside the lemonade.": ["697d4b9ed26bfb059faecd348ba83a89", 0.02, "{name}", 0.21, "90e733e80ef852d9b5f8c3c019d9df8c"],
+"I don’t need a night light anymore!”": ["dce14f3758f3cd603460f6d71a3e9b36"],
+"It could cover the entire town!”": ["d818591f2b0959b3f23ecb48402d26c0"],
+"It’s Spaghetti Night!": ["ff895086bcdba449bc768b0860e70eaf"],
 "Mabel laughs so hard that her tail flaps and the clouds swirl.": ["7d4b89943307"],
+"She shows {name} and Lumi how to pinch and fold each one so it looks like a little gold purse from long ago, which means a happy, plentiful year ahead.": ["a7565bd287541a8d00dd54e3f1b89f93", 0.02, "{name}", 0.02, "04661f5998e170f49af07b92162b43e8"],
+"So they do, even in the rain.": ["336e4f7cee64edcbf21966a9f7f8720d"],
+"The bright light disappears.": ["5ed72404cbd9e8daa723accfedb93910"],
+"The bubble glows pink and orange and gold, like a giant lantern itself.": ["91680e01ced4bdaadad96a1e5379ca64"],
 "The time to go to bed.": ["bf8094d31f7e"],
+"They tell jokes.": ["fc9154c48807578864f11bff98ca3ad1"],
+"{name} and Nova build a wobbly toast-popping robot for the Big Robot Race on the moon, and in the middle of the race, {name} has to choose between winning and helping.": ["{name}", 0.04, "b9745f4c88079e5dcd0382bcb1d34e2f", 0.15, "{name}", 0.02, "e0e2f31cbbdbb42bc43d633865390ef3"],
 "{name} zips up a sunny yellow raincoat, ready for anything.": ["{name}", 0.02, "72b6d2f5a3db"],
+"“Wren!": ["2b539b4b44699930f4b189dd396e711d"],
 "": []
 }

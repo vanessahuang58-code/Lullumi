@@ -1,6 +1,16 @@
 {
 "A place outside where flowers and plants grow.": ["e24e66bcba38"],
+"After that, every night, Grisela circles the hill.": ["7935a026a62eed8778b0c1167e706e16"],
+"Bramble sits down with a big sigh.": ["bbe8e1340b2e4da6391b0e7352c5fd14"],
+"Gizmo is trying to fix it, but his paws are shaking and he looks like he might cry.": ["dce1d4afa7da0f570ee2bb452bfa08a6"],
+"His cheeks go red…": ["c92626ff2edd1390ee60ee07de22f100"],
+"Nobody had told me that in the cold, a banana’s skin turns brown even faster.": ["601351e1215edd9ccee5673d263dba18"],
+"One blows the party tent right up into an oak tree.": ["046b1f3cec4d9931347d32023a982b47"],
+"Peck, peck, peck!": ["9b98787804c0822d087f6f74984afee0"],
 "The Star Keeper climbs down a moonbeam.": ["9add9ea11a08"],
 "The whole house plunges into darkness, and poor Boo-Boo trembles like a bowl of jelly.": ["b1e2099a5ae1"],
+"What snack should {name} share with Captain Teacup: one crumb of cookie, or a single blueberry?": ["0740c1f5900e09efe4b7ab35906ab26e", 0.02, "{name}", 0.02, "40a01c6875848d92f698d5e847735d07"],
+"{name} takes the biggest breath in the whole world and blows.": ["{name}", 0.02, "6711906d7ef4d732ed7fb9dfa6959392"],
+"{name}, out with a lantern, found Lumi in a snowdrift, cold and wet and shivering.": ["{name}", 0.15, "3f021ad66fab5dbae5c7cfa0f82af664"],
 "": []
 }

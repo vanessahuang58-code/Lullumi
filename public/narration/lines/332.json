@@ -1,4 +1,19 @@
 {
+"And whenever anyone sings “Happy Birthday,” Ellie’s ears glitter, just a little.": ["e6e31063cf4887c48266a9835a618541"],
+"For grown-ups: True facts: dolphins have name whistles, elephants hear rumbles through their feet, prairie dogs have different warning calls and cats meow mostly to people.": ["cad09d8f068aa6aaef8740deb4b4a409"],
+"In the town square, the cake stops.": ["4ceb8eca9fed1ad06aca681d796ae188"],
+"Lumi the fox leans in close to sniff the paint, which smells of strawberries and rain.": ["343bbfe041ec215add153d599759b1f7"],
+"Nothing.": ["c0ab447619e540f5aab0b060d58a5cea"],
+"So he asks twelve star fairies to the party, and leaves one fairy out.": ["7ff3f7a20d96dfd5656856afaa352e90"],
+"The swallow sings goodnight.": ["4e652c7661234430ee3c38abf9f45300"],
+"They eat dumplings around the big table.": ["de4ef34be2abf24d8c1892f28e3a9d18"],
+"They sail across the gentle stitched sea in a little boat made from a big wooden button, with a lacy handkerchief for a sail, and the stitched waves rock them slowly up and down.": ["a033b0b73fd60b4beeede5f3a8e019d2"],
+"You don’t need to take a friend,” {name} says gently.": ["0b53016b77c68c4c902f579b122b1c10", 0.02, "{name}", 0.02, "6e913459b658a15ddfa339313106bc38"],
+"You only got one balloon,” laughs Zip, and a few kids giggle along with him.": ["8e27c21151512b9a4db6f0708af3325b"],
 "{name} has clouds in jars!": ["{name}", 0.02, "933ae6d703d6"],
+"“Everybody, please whisper!”": ["957c6ea1003386e4780fa146346a0da1"],
+"“I love you, Mother Moonwick, and I always will.": ["dbdd41b55f2501a3496c097cfa9b503c"],
+"“Three,” whispers Rex.": ["22def82ed306433517afd4fd4afb6e0f"],
+"“Who is it for?” asks Bo.": ["d1adb8242b73c5f8d30689b4bf562eb6"],
 "": []
 }

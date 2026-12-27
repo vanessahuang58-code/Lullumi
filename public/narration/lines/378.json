@@ -1,9 +1,22 @@
 {
+"At the top, on the X, is a treasure chest!": ["e0a5cbf748ec7e202e2a49d5adc860da"],
 "Beep flips pancake after pancake, faster and faster, until the tower is taller than the house and swaying in the breeze.": ["a733a31528ca"],
+"Chompy munches it all up, crunch, munch, crunch, and his tummy screen turns green and shows a big smile.": ["9b1bba4552156788250020160c6f3ac0"],
+"Dessert first!": ["b5c7e5aaf44a0647e63a5c1d674ea45f"],
 "He clomps forward on his stilts, and suddenly a powerful gust of wind sweeps across the stage.": ["d96f1b3261a3"],
+"It’s lovely.”": ["6be586b4a8b46ce7d152e1a426cda073"],
 "Light bursts across the whole forest.": ["ab4a69695f2d"],
 "Lit up by the moon.": ["1e56a6acf491"],
+"On a rainy Saturday, {name} sighs, “I’m bored.”": ["bceb42ce8ed63b1dfe35e26a793f480e", 0.15, "{name}", 0.02, "e2a1c4a864f6b52d670de0f76852b8fe"],
+"Out!": ["64b4387c1da15e934990335694c1474f"],
+"Rowena the mole grows glowing turnips on Glowbury Hill.": ["b6f58fa75ec31052dccecc4743f45142"],
 "The golden dragon puts on the earmuffs and slowly walks back to the square.": ["8b26545a2684"],
+"The happy cake marches back to the party and takes a bow.": ["157732ff77b5f12bd98413be2824735b"],
+"The kite shakes itself dry.": ["41641dbc48dff5b1c2a51e5a5774d774"],
+"There’s a dream inside each one.": ["36f88e58ae6dcf12cd4d4f6bed2bbf85"],
 "raccoon": ["cb9615aa97c7"],
+"{name} looks very closely at the roots, one by one, the way a real explorer would.": ["{name}", 0.02, "bad87d076ba282a1abd8e9268b750cb2"],
+"“Before New Year we clean the whole house.": ["d538fd3dd7ca0118569730de091edbc8"],
+"“Detectives, let's follow them.”": ["ced8b336d230f689f653649c60f228ef"],
 "": []
 }

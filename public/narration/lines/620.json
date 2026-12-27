@@ -1,6 +1,17 @@
 {
+"And the hat slowly starts to grow a sandwich!": ["99b2917d04d4960daa749be774731c1d"],
 "But tonight, the lights go out!": ["aa46a5b952c7"],
+"Her lullaby keeps breaking into little pieces, and nobody in Snoozeville can fall asleep, not even the sleepy owls.": ["fc54342b95dcf51e66cd146e378a2cac"],
+"Hi, sleepy hedgehog!": ["4cc9a51233f54b2549cdf6caf461705b"],
+"It bursts open and flings its seeds into her ears!": ["8a749fa3de0ec0f784f1478b95a4802a"],
+"Luna practices lifting.": ["aa74a85f73ae1c2a30fc0a5a9c96c16d"],
+"Saturn’s rings!": ["eb46372d128147dccd1d7575d001057d"],
+"The Beast laughs a big, rumbly laugh.": ["c5037777789b82c9ebec55b53e10a5fe"],
+"The colossal noodle wave stops in its tracks… droops… and lets out a long, contented purr.": ["cff45a4c451df11d92acaab2a54862c7"],
+"The wind lifts them up high!": ["02eea81042df944ea17eb2f7845c2c54"],
 "What Hypa is like.": ["c0655ca771a4"],
 "Yummy lettuce grows.": ["2401eeecc693"],
+"“A monster!” squeaks Rex.": ["d23eeeb0b16573340ab112d9947c2631"],
+"“TEAM POWER!” shouts {name}.": ["e3d393fbf0ccac3cfa8f260a9c377e51", 0.02, "{name}."],
 "": []
 }
