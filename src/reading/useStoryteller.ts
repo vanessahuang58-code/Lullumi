@@ -1,19 +1,19 @@
-import { useController } from '@data-client/react';
 import { useEffect, useLayoutEffect } from 'react';
 
 import type { TimeOfDay } from '@/modes/time';
 
-import { getRecordings, narrateAs, prepareNarration } from './recordedVoice';
+import { narrateAs, prepareNarration } from './recordedVoice';
 
-/** Gets the list of recordings ready, so words on this screen can be said by the storyteller. */
-export function useRecordings(): void {
-  const ctrl = useController();
-  useEffect(() => prepareNarration(() => ctrl.fetch(getRecordings)), [ctrl]);
+/**
+ * Gets ready to say `text` with the storyteller, so a tap plays it at once. It
+ * may have `{name}` for the child's name.
+ */
+export function useRecordings(text: string): void {
+  useEffect(() => void prepareNarration(text), [text]);
 }
 
-/** The same, for a screen that says the child's name or reads as night does. */
+/** Has everything on this screen said with the child's name, and as the time of day calls for. */
 export function useStoryteller(time: TimeOfDay, name: string): void {
-  useRecordings();
   // Before a page inside this screen says which one it is, in an effect of its own.
   useLayoutEffect(() => {
     narrateAs({ time, name, page: 0, pages: 1 });

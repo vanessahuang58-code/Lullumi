@@ -6,18 +6,39 @@
  * child's name recorded on its own, so any book page, any answer line and
  * any common name can be put together from them. Words with no recording
  * fall back to the device's voice.
+ *
+ * The list of recorded sentences is split into many small files by a hash of
+ * the sentence, so a page fetches only the few that hold its own sentences.
  */
 
-/** What the manifest knows: how to put each sentence together, and the recorded names. */
-export interface NarrationManifest {
-  /**
-   * A sentence with `{name}` for the child, to its pieces in order: clip ids, name slots
-   * (`{name}`, `{name}’s`, or `{name}.` as a sentence's last word), and pauses in seconds.
-   */
-  readonly sentences: Readonly<Record<string, readonly (string | number)[]>>;
+/**
+ * How to put a sentence together: clip ids, name slots (`{name}`, `{name}’s`,
+ * or `{name}.` as a sentence's last word), and pauses in seconds.
+ */
+export type Pieces = readonly (string | number)[];
+
+/** The recorded names. */
+export interface RecordedNames {
   readonly names: readonly string[];
   /** How many names share a file, in the order of `names`. */
   readonly namesPerFile: number;
+}
+
+/** What is known to be recorded: the sentences, with `{name}` for the child, and the names. */
+export interface Recorded extends RecordedNames {
+  readonly lines: ReadonlyMap<string, Pieces>;
+}
+
+/** How many files the list of sentences is split into; record.py's LINE_FILES. */
+const lineFiles = 1024;
+
+/** Which file of the list holds a sentence: its FNV-1a hash, as record.py's line_file. */
+export function lineFile(sentence: string): string {
+  let hash = 2_166_136_261;
+  for (let at = 0; at < sentence.length; at++) {
+    hash = Math.imul(hash ^ sentence.charCodeAt(at), 16_777_619) >>> 0;
+  }
+  return `lines/${hash % lineFiles}.json`;
 }
 
 /** One recording to play. */
@@ -33,7 +54,7 @@ export interface Clip {
   readonly pause: number;
 }
 
-const nameSlot = '{name}';
+export const nameSlot = '{name}';
 
 /** Each name slot, to what its recording's key ends with. */
 const slotKeys: Readonly<Record<string, string>> = {
@@ -59,7 +80,7 @@ export function sentences(text: string): string[] {
       end === undefined ? found : `${end}${sentenceBreak}`,
     )
     .split(sentenceBreak)
-    .map((sentence) => sentence.trim())
+    .map((sentence) => sentence.replace(/\s+/g, ' ').trim())
     .filter((sentence) => sentence !== '');
 }
 
@@ -77,6 +98,25 @@ function withNameSlot(text: string, name: string): string {
   return text.replace(new RegExp(`(^|[^\\p{L}])${escaped}(?!\\p{L})`, 'gu'), `$1${nameSlot}`);
 }
 
+/**
+ * The sentences of `text` with `{name}` for the child's name. What is fetched is
+ * picked by these, so it never tells the site what the child is called.
+ */
+export function slottedSentences(text: string, name: string): string[] {
+  // Split with the slot in place, so a name typed in small letters still starts a sentence.
+  return sentences(name === '' ? text : withNameSlot(text, name));
+}
+
+/** The file with the child's name and others, or undefined for a name that was not recorded. */
+export function nameFile(
+  { names, namesPerFile }: RecordedNames,
+  name: string,
+): string | undefined {
+  const slug = nameSlug(name);
+  const at = names.findIndex((known) => nameSlug(known) === slug);
+  return at === -1 ? undefined : `names/${Math.floor(at / namesPerFile)}.json`;
+}
+
 /** Recordings to play as one, or words that need the device's voice. */
 export type Part = readonly Clip[] | string;
 
@@ -85,21 +125,16 @@ export type Part = readonly Clip[] | string;
  * the sentences that say a name with no recording. If any other sentence was
  * not recorded, the device says it all, so voices don't take turns on a page.
  */
-export function partsFor(manifest: NarrationManifest, text: string, name: string): readonly Part[] {
-  const slug = nameSlug(name);
-  const nameAt = manifest.names.findIndex((known) => nameSlug(known) === slug);
+export function partsFor(recorded: Recorded, text: string, name: string): readonly Part[] {
+  const namesFile = nameFile(recorded, name);
   const parts: (Clip[] | string)[] = [];
-  // Not a plain lookup, which would find "constructor" and the like in any object.
-  const piecesOf = (sentence: string) =>
-    Object.hasOwn(manifest.sentences, sentence) ? manifest.sentences[sentence] : undefined;
-  // Split with the slot in place, so a name typed in small letters still starts a sentence.
-  for (const sentence of sentences(name === '' ? text : withNameSlot(text, name))) {
+  for (const sentence of slottedSentences(text, name)) {
     const printed = sentence.replaceAll(nameSlot, () => name);
     // The words as printed come first: a name can also be a word or friend in the story.
-    const pieces = piecesOf(printed) ?? piecesOf(sentence);
+    const pieces = recorded.lines.get(printed) ?? recorded.lines.get(sentence);
     if (pieces === undefined) return [text];
     const last = parts.at(-1);
-    if (nameAt === -1 && pieces.some((piece) => Object.hasOwn(slotKeys, piece))) {
+    if (namesFile === undefined && pieces.some((piece) => slotKeys[piece] !== undefined)) {
       if (typeof last === 'string') parts[parts.length - 1] = `${last} ${printed}`;
       else parts.push(printed);
       continue;
@@ -113,11 +148,9 @@ export function partsFor(manifest: NarrationManifest, text: string, name: string
         continue;
       }
       const slot = slotKeys[piece];
-      if (slot === undefined) clips.push({ file: `${piece}.mp3`, pause });
-      else {
-        const file = `names/${Math.floor(nameAt / manifest.namesPerFile)}.json`;
-        clips.push({ file, key: slug + slot, pause });
-      }
+      if (slot === undefined || namesFile === undefined) {
+        clips.push({ file: `${piece}.mp3`, pause });
+      } else clips.push({ file: namesFile, key: nameSlug(name) + slot, pause });
       pause = 0;
     }
   }

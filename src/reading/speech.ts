@@ -2,7 +2,7 @@ import * as Speech from 'expo-speech';
 
 import type { Language } from '@/language/language';
 
-import { clipsPlaying, partsOf, playClips, recordingsPending, stopClips } from './recordedVoice';
+import { clipsPlaying, fetchMs, partsOf, playClips, prepareNarration, stopClips } from './recordedVoice';
 import { tokens } from './words';
 
 export { narrateAs } from './recordedVoice';
@@ -25,7 +25,8 @@ export function say(
     if (turn === sayings) hush();
   };
   const deviceOnly = slow || language !== 'en';
-  const ends = onDone && endOnce(onDone, sayingMs(text, slow, language));
+  const pending = deviceOnly ? undefined : prepareNarration(text);
+  const ends = onDone && endOnce(onDone, sayingMs(text, slow, language), pending && fetchMs);
   const speak = (voice?: string) => {
     const parts = deviceOnly ? [text] : partsOf(text);
     const sayFrom = (at: number) => {
@@ -68,9 +69,14 @@ export function say(
     }
     return stop;
   }
-  const pending = deviceOnly ? undefined : recordingsPending();
   if (pending === undefined) speak();
-  else void pending.then(() => speak());
+  else {
+    void pending.then(() => {
+      if (turn !== sayings) return;
+      ends?.stillTalking();
+      speak();
+    });
+  }
   return stop;
 }
 
@@ -131,9 +137,9 @@ let cutCurrent: (() => void) | undefined;
  * Words that `hush` or other words stop end as cut. A voice that fails counts
  * as having said the words, so nothing waits on it; one that never reports
  * (some browsers drop the events) counts as having said them once they had
- * time to be said.
+ * time to be said, after the `waitMs` they may take to start.
  */
-function endOnce(onDone: (how: SayEnd) => void, longestMs: number) {
+function endOnce(onDone: (how: SayEnd) => void, longestMs: number, waitMs = 0) {
   let ended = false;
   const end = (how: SayEnd) => {
     if (ended) return;
@@ -144,8 +150,8 @@ function endOnce(onDone: (how: SayEnd) => void, longestMs: number) {
   };
   const cut = () => end('cut');
   cutCurrent = cut;
-  const silentAfter = () => setTimeout(() => end('said'), longestMs);
-  let silent = silentAfter();
+  const silentAfter = (ms: number) => setTimeout(() => end('said'), ms);
+  let silent = silentAfter(waitMs + longestMs);
   return {
     onDone: () => end('said'),
     onError: () => end('said'),
@@ -154,7 +160,7 @@ function endOnce(onDone: (how: SayEnd) => void, longestMs: number) {
     stillTalking: () => {
       if (ended) return;
       clearTimeout(silent);
-      silent = silentAfter();
+      silent = silentAfter(longestMs);
     },
   };
 }
