@@ -111,6 +111,7 @@ export function BookReader({ book }: { readonly book: Book }) {
   /** The visitor's own child, in a book that stars them. */
   const kept = useSuspense(getHeroLook);
   const [look, setLook] = useState<HeroLookValues>(kept);
+  const { name } = useSuspense(getReaderSettings);
   return (
     <HeroCast book={book} look={look}>
       <BookFlow
@@ -120,8 +121,8 @@ export function BookReader({ book }: { readonly book: Book }) {
         modes={modes}
         look={look}
         onLook={setLook}
-        // A family that keeps its hero goes straight to the cover.
-        startAt={book.cast && !kept.kept ? 'hero' : 'cover'}
+        // A family that keeps its hero, name and all, goes straight to the cover.
+        startAt={book.cast && !(kept.kept && name !== '') ? 'hero' : 'cover'}
       />
     </HeroCast>
   );

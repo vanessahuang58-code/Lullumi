@@ -1,79 +1,23 @@
 import type { HeroDrawings } from '../heroArt';
 
+type Drawn = Promise<{ readonly default: HeroDrawings }>;
+
+/** TypeScript reads each JSON file's own shape, such as lists of any length for boxes of four. */
+const drawn = (file: Promise<unknown>) => file as Drawn;
+
 /**
  * Where each piece goes in the books that star the visitor's child, by story
  * id; scripts/heroes/README.md says how a book gets one. Loaded with the book.
  */
-export const heroBooks: ReadonlyMap<string, () => Promise<{ readonly default: HeroDrawings }>> =
-  new Map([
-    [
-      'bubblegum-bubble-ride',
-      () =>
-        import('./bubblegum-bubble-ride.json') as unknown as Promise<{
-          default: HeroDrawings;
-        }>,
-    ],
-    [
-      'butterflys-big-change',
-      () =>
-        import('./butterflys-big-change.json') as unknown as Promise<{
-          default: HeroDrawings;
-        }>,
-    ],
-    [
-      'collected-clouds',
-      () =>
-        import('./collected-clouds.json') as unknown as Promise<{
-          default: HeroDrawings;
-        }>,
-    ],
-    [
-      'day-the-colors-got-mixed-up',
-      () =>
-        import('./day-the-colors-got-mixed-up.json') as unknown as Promise<{
-          default: HeroDrawings;
-        }>,
-    ],
-    [
-      'dinosaur-who-ate-the-homework',
-      () =>
-        import('./dinosaur-who-ate-the-homework.json') as unknown as Promise<{
-          default: HeroDrawings;
-        }>,
-    ],
-    [
-      'dragon-who-only-blew-bubbles',
-      () =>
-        import('./dragon-who-only-blew-bubbles.json') as unknown as Promise<{
-          default: HeroDrawings;
-        }>,
-    ],
-    [
-      'forest-that-forgot-to-glow',
-      () =>
-        import('./forest-that-forgot-to-glow.json') as unknown as Promise<{
-          default: HeroDrawings;
-        }>,
-    ],
-    [
-      'great-galaxy-bubble',
-      () =>
-        import('./great-galaxy-bubble.json') as unknown as Promise<{
-          default: HeroDrawings;
-        }>,
-    ],
-    [
-      'hero-school-test-day',
-      () =>
-        import('./hero-school-test-day.json') as unknown as Promise<{
-          default: HeroDrawings;
-        }>,
-    ],
-    [
-      'journey-of-a-raindrop',
-      () =>
-        import('./journey-of-a-raindrop.json') as unknown as Promise<{
-          default: HeroDrawings;
-        }>,
-    ],
-  ]);
+export const heroBooks: ReadonlyMap<string, () => Drawn> = new Map([
+  ['bubblegum-bubble-ride', () => drawn(import('./bubblegum-bubble-ride.json'))],
+  ['butterflys-big-change', () => drawn(import('./butterflys-big-change.json'))],
+  ['collected-clouds', () => drawn(import('./collected-clouds.json'))],
+  ['day-the-colors-got-mixed-up', () => drawn(import('./day-the-colors-got-mixed-up.json'))],
+  ['dinosaur-who-ate-the-homework', () => drawn(import('./dinosaur-who-ate-the-homework.json'))],
+  ['dragon-who-only-blew-bubbles', () => drawn(import('./dragon-who-only-blew-bubbles.json'))],
+  ['forest-that-forgot-to-glow', () => drawn(import('./forest-that-forgot-to-glow.json'))],
+  ['great-galaxy-bubble', () => drawn(import('./great-galaxy-bubble.json'))],
+  ['hero-school-test-day', () => drawn(import('./hero-school-test-day.json'))],
+  ['journey-of-a-raindrop', () => drawn(import('./journey-of-a-raindrop.json'))],
+]);

@@ -116,10 +116,11 @@ export async function pictureOfLayers(layers: readonly HeroLayer[]): Promise<str
   canvas.height = heroPageSide;
   const page = canvas.getContext('2d')!;
   page.scale(heroPageSide, heroPageSide);
-  layers.forEach(({ x, y, width, height, turn }, i) => {
+  layers.forEach(({ x, y, width, height, turn, mirrored }, i) => {
     page.save();
     page.translate(x + width / 2, y + height / 2);
     page.rotate((turn * Math.PI) / 180);
+    if (mirrored) page.scale(-1, 1);
     page.drawImage(images[i]!, -width / 2, -height / 2, width, height);
     page.restore();
   });
