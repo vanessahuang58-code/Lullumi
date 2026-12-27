@@ -2,6 +2,7 @@ import { Button, Dialog, Inline, Spinner, Stack, Text } from '@reactive/silk-nat
 import { useEffect, useRef, useState } from 'react';
 import { StyleSheet } from 'react-native';
 
+import { voicePromise } from '@/family/promise';
 import {
   hearingSupport,
   listen,
@@ -219,6 +220,11 @@ export function ReadAloudTurn({
                   ⭐ We read it!
                 </Button>
               )}
+              {canListen ? (
+                <Text role="caption" tone="secondary" style={styles.center}>
+                  {voicePromise.beside}
+                </Text>
+              ) : null}
             </>
           )}
           {phase.at === 'passed' || phase.at === 'listening' ? null : (

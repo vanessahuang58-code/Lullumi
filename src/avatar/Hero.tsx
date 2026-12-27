@@ -158,6 +158,8 @@ export function Hero({
   const head = parts !== 'clothes';
   const clothes = parts !== 'head';
   const face = faces[kid][look.faceShape]!;
+  const hand = clothes ? worn.find((a) => a.sheet === 'hand') : undefined;
+  const thing = hand && heldThing(kid, hand.frame);
 
   return (
     <View style={{ width: w, height: h }}>
@@ -194,7 +196,7 @@ export function Hero({
           <Clothes
             look={look}
             bag={worn.find((a) => a.sheet === 'held')}
-            hand={worn.find((a) => a.sheet === 'hand')}
+            hand={hand}
             strap={strap !== undefined}
           />
         ) : null}
@@ -214,6 +216,8 @@ export function Hero({
             a.under ? null : <OnFace key={a.name} kid={kid} face={face} name={a.frame} />,
           )}
         </Raised>
+        {/* In front of long hair too, so braids never hide what the kid holds. */}
+        {thing ? <InHand {...thing} skin={skinTones[look.skin]![1]} layer="over" /> : null}
       </Animated.View>
     </View>
   );
@@ -437,7 +441,9 @@ function Clothes({
   const topColor = garmentColor(look, 'top', look.topColor);
   const bottomColor = garmentColor(look, 'bottom', look.bottomColor);
   // Slim trousers go on down into the boots, where a bare leg would show.
-  const shoes = <Shoes look={look} skin={tucked ? bottomColor : skin} under={!bare && !tucked} />;
+  const shoes = outfit.shod ? null : (
+    <Shoes look={look} skin={tucked ? bottomColor : skin} under={!bare && !tucked} />
+  );
   return (
     <>
       {bare ? (
@@ -468,12 +474,52 @@ function Clothes({
         pick={outfit.own ? 0 : look.top}
         color={topColor}
       />
+      {thing && outfit.wrist ? (
+        <PastCuff {...outfit.wrist}>
+          <InHand {...thing} skin={skin} layer="under" />
+        </PastCuff>
+      ) : null}
       {bag ? (
         <Bag name={bag.frame} kid={look.kid} grip={outfit.pocket ? gripPocket : grip} />
       ) : null}
       {strap ? <Frame {...strapOver(look.kid, look.outfit)} index={0} count={1} /> : null}
-      {thing ? <InHand {...thing} skin={skin} layer="over" /> : null}
     </>
+  );
+}
+
+/** Shows only what is below a line across the wrist, so an arm goes in front of a cape or skirt and still comes out of its sleeve. */
+function PastCuff({
+  x,
+  y,
+  slope,
+  children,
+}: {
+  readonly x: number;
+  readonly y: number;
+  /** In degrees. */
+  readonly slope: number;
+  readonly children: ReactNode;
+}) {
+  const reach = 200;
+  const place = { position: 'absolute', width: 2 * reach, height: 2 * reach } as const;
+  return (
+    <View
+      pointerEvents="none"
+      style={[
+        place,
+        { left: x - reach, top: y, overflow: 'hidden' },
+        { transformOrigin: '50% 0%', transform: [{ rotate: `${slope}deg` }] },
+      ]}
+    >
+      <View
+        style={[
+          place,
+          { left: 0, top: 0, transformOrigin: '50% 0%', transform: [{ rotate: `${-slope}deg` }] },
+        ]}
+      >
+        <View style={{ position: 'absolute', left: reach - x, top: -y }}>{children}</View>
+      </View>
+    </View>
   );
 }
 

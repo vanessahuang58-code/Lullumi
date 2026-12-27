@@ -1,11 +1,13 @@
 import { Surface, useTheme } from '@reactive/silk-native';
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { ScrollView, StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 
 import { MusicCorner } from '@/modes/MusicButton';
 import { brand } from '@/theme/palette';
 
 import { SideMenu } from './SideMenu';
+import { TopBar } from './TopBar';
+import { topBarHeight } from './topBarHeight';
 import { fluid } from './wide';
 
 /** A scrolling screen on the theme's surface, its content in one centered column. */
@@ -53,20 +55,32 @@ export function SkyPage({
         style={[StyleSheet.absoluteFill, { backgroundColor: brand.skyVeil[colorScheme] }]}
       />
       <BandPage>
-        <Column style={wide ? styles.wide : styles.roomy}>{children}</Column>
+        <Column underBar style={wide ? styles.wide : styles.roomy}>
+          {children}
+        </Column>
       </BandPage>
     </>
   );
 }
 
-/** The same sky and menu with no side margins, for a page made of full-width `Band`s. */
+/**
+ * The same sky and menu with no side margins, for a page made of full-width
+ * `Band`s. The first one starts `underBar`: the top row stays while they scroll.
+ */
 export function BandPage({ children }: { readonly children: ReactNode }) {
+  const [scrolled, setScrolled] = useState(false);
   return (
     <View style={styles.page}>
-      <ScrollView contentContainerStyle={styles.whole}>
-        {children}
-        <MusicCorner />
-      </ScrollView>
+      <View style={styles.page}>
+        <TopBar scrolled={scrolled} />
+        <ScrollView
+          contentContainerStyle={styles.whole}
+          onScroll={(event) => setScrolled(event.nativeEvent.contentOffset.y > 8)}
+          scrollEventThrottle={50}
+        >
+          {children}
+        </ScrollView>
+      </View>
       <SideMenu />
     </View>
   );
@@ -75,14 +89,16 @@ export function BandPage({ children }: { readonly children: ReactNode }) {
 function Column({
   children,
   underCorner = false,
+  underBar = false,
   style,
 }: {
   readonly children: ReactNode;
   readonly underCorner?: boolean;
+  readonly underBar?: boolean;
   readonly style?: StyleProp<ViewStyle>;
 }) {
   return (
-    <View style={[styles.margins, !underCorner && styles.belowCorner]}>
+    <View style={[styles.margins, !underCorner && styles.belowCorner, underBar && styles.belowBar]}>
       <View style={[styles.column, style]}>{children}</View>
     </View>
   );
@@ -95,6 +111,7 @@ const styles = StyleSheet.create({
   margins: { alignItems: 'center', padding: 16, paddingBottom: 40 },
   // Clears the music button.
   belowCorner: { paddingTop: 60 },
+  belowBar: { paddingTop: topBarHeight },
   column: { width: '100%', maxWidth: 760 },
   roomy: { maxWidth: fluid(760, 50, 940) },
   beside: { maxWidth: 1080 },
