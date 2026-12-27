@@ -28,7 +28,9 @@ import girlHoldOceanGown from '@/assets/avatar/kids/girl/top-ocean-gown-hold.web
 import girlHoldOceanGownPattern from '@/assets/avatar/kids/girl/top-ocean-gown-hold-pattern.webp';
 import girlHoldMoonHero from '@/assets/avatar/kids/girl/top-moon-hero-hold.webp';
 import girlHoldMoonHeroPattern from '@/assets/avatar/kids/girl/top-moon-hero-hold-pattern.webp';
+import girlHeldBoba from '@/assets/avatar/kids/girl/held-boba.webp';
 import girlHeldCone from '@/assets/avatar/kids/girl/held-cone.webp';
+import girlHeldJuiceBox from '@/assets/avatar/kids/girl/held-juiceBox.webp';
 import girlHeldPop from '@/assets/avatar/kids/girl/held-pop.webp';
 import girlHeldStarSword from '@/assets/avatar/kids/girl/held-starSword.webp';
 import girlStrapStarBlouse from '@/assets/avatar/kids/girl/strap-star-blouse.webp';
@@ -103,8 +105,10 @@ import boyHoldStarHero from '@/assets/avatar/kids/boy/top-star-hero-hold.webp';
 import boyHoldStarHeroPattern from '@/assets/avatar/kids/boy/top-star-hero-hold-pattern.webp';
 import boyHoldWizardStudent from '@/assets/avatar/kids/boy/top-wizard-student-hold.webp';
 import boyHoldWizardStudentPattern from '@/assets/avatar/kids/boy/top-wizard-student-hold-pattern.webp';
+import boyHeldBoba from '@/assets/avatar/kids/boy/held-boba.webp';
 import boyHeldBriefcase from '@/assets/avatar/kids/boy/held-briefcase.webp';
 import boyHeldCone from '@/assets/avatar/kids/boy/held-cone.webp';
+import boyHeldJuiceBox from '@/assets/avatar/kids/boy/held-juiceBox.webp';
 import boyHeldPirateSword from '@/assets/avatar/kids/boy/held-pirateSword.webp';
 import boyHeldPop from '@/assets/avatar/kids/boy/held-pop.webp';
 import boyStrapZipHoodie from '@/assets/avatar/kids/boy/strap-zip-hoodie.webp';
@@ -202,10 +206,18 @@ const tops: Readonly<
 
 /** Things in a closed hand: the hand and arm that go under the sleeve, then those over it with the thing. */
 const held: Readonly<Record<Kid, Readonly<Record<string, number>>>> = {
-  girl: { cone: girlHeldCone, pop: girlHeldPop, starSword: girlHeldStarSword },
+  girl: {
+    boba: girlHeldBoba,
+    cone: girlHeldCone,
+    juiceBox: girlHeldJuiceBox,
+    pop: girlHeldPop,
+    starSword: girlHeldStarSword,
+  },
   boy: {
+    boba: boyHeldBoba,
     briefcase: boyHeldBriefcase,
     cone: boyHeldCone,
+    juiceBox: boyHeldJuiceBox,
     pirateSword: boyHeldPirateSword,
     pop: boyHeldPop,
   },

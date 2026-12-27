@@ -39,6 +39,8 @@ export interface Outfit {
   /** Sold in the Lumi shop: the painted outfit it is another colour of, and its price in stars. */
   readonly like?: string;
   readonly price?: number;
+  /** With a cape or a wide skirt behind the arm: where the bare arm comes out, and the slope of the cuff. */
+  readonly wrist?: { readonly x: number; readonly y: number; readonly slope: number };
 }
 
 /** Trousers, shorts or a skirt. */
