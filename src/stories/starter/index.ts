@@ -192,6 +192,7 @@ import howToBuildATrapForABirthdayWish from './how-to-build-a-trap-for-a-birthda
 import howToCatchAFallingStar from './how-to-catch-a-falling-star';
 import howToCatchASnowSprite from './how-to-catch-a-snow-sprite';
 import howToThrowAPorcupineParty from './how-to-throw-a-porcupine-party';
+import { worldBooks } from './how-the-world-works';
 import hugMachine from './hug-machine';
 import hungryRumbleInTheWood from './hungry-rumble-in-the-wood';
 import hurryUpMoonbeam from './hurry-up-moonbeam';
@@ -1029,6 +1030,7 @@ export const starterStories: readonly StarterStory[] = [
   braveLittleSamosa,
   sparkysGreatBigTale,
   opalAndTheGreyDay,
+  ...worldBooks,
   ...friendsBooks,
   cinderella,
   ...fableStories,

@@ -165,6 +165,12 @@ ${[-140, -60, 30, 140].map((x) => `<circle cx="${x}" cy="70" r="24" fill="${p.ba
   car: (p, o) =>
     `<g filter="url(#ink)"><path d="M-160,40 C-160,-10 -120,-20 -80,-24 L-40,-80 H60 L100,-24 C140,-20 170,0 170,40 Z" fill="${p.fill(o.color ?? '#e05a5a')}" ${ink(4)}/><path d="M-30,-66 H50 L80,-26 H-60Z" fill="#bfe3ff" ${ink(3)}/>${[-100, 110].map((x) => `<circle cx="${x}" cy="44" r="${o.big ? 54 : 32}" fill="${p.ball('#3a3266')}" ${ink(4)}/><circle cx="${x}" cy="44" r="${o.big ? 18 : 12}" fill="#c8c8d8"/>`).join('')}${o.face ? happy(p, 0, { size: 0.7, x: 120, gap: 14, mouth: 'smile' }) : ''}</g>`,
 
+  iceCreamVan: (p) =>
+    `<g filter="url(#ink)"><path d="M-170,60 V-90 Q-170,-110 -150,-110 H90 L150,-40 Q174,-34 174,0 V60Z" fill="${p.fill('#fffaf0')}" ${ink(4)}/><path d="M84,-92 L132,-38 H84Z" fill="#bfe3ff" ${ink(3)}/><rect x="-130" y="-70" width="130" height="66" rx="8" fill="#ffd9e4" ${ink(3)}/><path d="M-142,-74 H12 L22,-46 H-152Z" fill="#ff9ec0" ${ink(3)}/><path d="M-20,-110 C10,-116 50,-112 74,-104 C78,-70 70,-40 66,-6 C64,10 52,8 50,-8 L46,-30 L40,30 C38,44 24,42 22,28 L18,-20 L8,4 C2,14 -8,8 -8,-4 C-8,-40 -20,-70 -20,-110Z" fill="#8a4fd0" ${ink(3)}/>${[-100, 100].map((x) => `<circle cx="${x}" cy="62" r="32" fill="${p.ball('#3a3266')}" ${ink(4)}/><circle cx="${x}" cy="62" r="12" fill="#c8c8d8"/>`).join('')}<g transform="translate(-90,-180) scale(0.55)">${objects.icecream(p, {})}</g></g>`,
+
+  passport: (p) =>
+    `<g filter="url(#ink)"><rect x="-84" y="-130" width="176" height="250" rx="14" fill="#fff6e3" ${ink(4)}/><rect x="-96" y="-130" width="176" height="250" rx="14" fill="${p.fill('#7ba4ee')}" ${ink(4)}/><g transform="translate(-8,-72)"><path d="${starPath(34)}" fill="#ffd76a" ${ink(3)}/></g><path d="M-60,84 H44 M-40,102 H24" stroke="#ffd76a" stroke-width="7" stroke-linecap="round"/>${face(p, { y: 10, x: -8, gap: 26, size: 1.1 })}</g>`,
+
   digger: (
     p,
     o,
