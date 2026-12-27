@@ -4,7 +4,7 @@ import { Image } from 'expo-image';
 import { useEffect, useRef, useState } from 'react';
 import { Platform, Pressable, StyleSheet, View } from 'react-native';
 
-import googleG from '@/assets/brand/google-g.svg';
+import googleG from '@/assets/account/google-g.svg';
 import { ParentOk } from '@/family/PromiseList';
 
 import {
