@@ -13,6 +13,7 @@ import { timeForMood } from '@/modes/useMode';
 import { useModeChoice } from '@/modes/useModeChoice';
 import { GoalShelf } from '@/goals/GoalShelf';
 import { PrizeShelf } from '@/prizes/PrizeShelf';
+import { KeepReading } from '@/reader/KeepReading';
 import { getReaderSettings } from '@/reader/settings';
 import { getSafetyLog, needsGrownUp } from '@/safety/safetyNotes';
 import { moodList, moods, stories, type Mood } from '@/stories/catalog';
@@ -47,6 +48,8 @@ export function Home() {
     <BandPage>
       <Band ground="sky" vines>
         <AccountBar />
+        {/* A phone shows it first; a laptop keeps the covers level with the picture show. */}
+        {wide ? null : <KeepReading />}
         <View style={[styles.hero, wide && styles.level]}>
           <View style={[styles.half, styles.pitch, wide && styles.clearOfControls]}>
             <Greeting />
@@ -76,6 +79,7 @@ export function Home() {
 
       <Band ground="violet">
         <View style={styles.stories}>
+          {wide ? <KeepReading /> : null}
           <TimeOfDay />
           <PrizeShelf />
           <GoalShelf />

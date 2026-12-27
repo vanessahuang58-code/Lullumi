@@ -15,6 +15,7 @@ import {
 } from '@/stories/catalog';
 import { MadeShelf } from '@/stories/MadeShelf';
 import { ShelfRow, storyCount } from '@/stories/ShelfRow';
+import { KeepReading } from '@/reader/KeepReading';
 import { ChoiceChips } from '@/ui/ChoiceChips';
 import { Glass } from '@/ui/Glass';
 import { SkyPage } from '@/ui/Page';
@@ -52,6 +53,7 @@ export function Library() {
       <Glass daytime={shelf === 'daytime'}>
         <Stack gap="5">
           <PageTitle>My story library</PageTitle>
+          <KeepReading />
           <Inline gap="2" wrap="wrap">
             <Link href="/words" asChild>
               <Button tone="accent" variant="soft" size={wide ? 'lg' : 'md'} style={tapSize.least}>

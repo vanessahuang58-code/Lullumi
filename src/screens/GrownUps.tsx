@@ -30,7 +30,8 @@ import {
   type SafetyPlace,
 } from '@/safety/safetyNotes';
 import { sourcesOf } from '@/facts/sourcesOf';
-import { useGrownUpQuestion } from '@/family/useGrownUpQuestion';
+import { HomeScreenTip } from '@/family/HomeScreenTip';
+import { GrownUpQuestion } from '@/family/GrownUpQuestion';
 import { ReadingHelpSettings } from '@/reader/ReadingHelpSettings';
 import { RepeatAfterMeSettings } from '@/reader/RepeatAfterMe';
 import {
@@ -79,6 +80,7 @@ export function GrownUps() {
             <Suspense fallback={<Waiting text={opening} />}>
               <Stack gap="6">
                 <YourAccount />
+                <HomeScreenTip />
                 <YourChild />
                 <ReadingHelp />
                 <RepeatAfterMe />
@@ -95,38 +97,6 @@ export function GrownUps() {
         </Stack>
       </Glass>
     </SkyPage>
-  );
-}
-
-function GrownUpQuestion({ onPass }: { readonly onPass: () => void }) {
-  const { question, answer, setAnswer, wrong, check } = useGrownUpQuestion(onPass);
-
-  return (
-    <Stack gap="3">
-      <Text role="label" nativeID="grown-up-question">
-        Grown-ups only: what is {question}?
-      </Text>
-      <Inline gap="3" align="center" wrap="wrap">
-        <Input
-          size="lg"
-          value={answer}
-          onChangeText={setAnswer}
-          onSubmitEditing={check}
-          inputMode="numeric"
-          accessibilityLabelledBy="grown-up-question"
-          autoComplete="off"
-          maxLength={3}
-        />
-        <Button tone="accent" size="lg" disabled={!answer.trim()} onPress={check}>
-          Open
-        </Button>
-      </Inline>
-      {wrong ? (
-        <Text role="bodySm" tone="secondary" testID="wrong-answer">
-          Not quite. Here is a new one.
-        </Text>
-      ) : null}
-    </Stack>
   );
 }
 

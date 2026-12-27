@@ -60,11 +60,13 @@ import { schoolGrades, wordStretches } from '@/words/grades';
 
 import { BookHero } from './BookHero';
 import type { Book, Picture } from './books';
+import { FinishFirst } from './FinishFirst';
 import { HowItFelt } from './HowItFelt';
 import { readerWords } from './readerWords';
 import { keepUnscrolled } from './keepUnscrolled';
 import type { MovingDetails } from './moving/types';
 import { MovingPicture } from './MovingPicture';
+import { useOpenBook } from './openBook';
 import { ReadAloudTurn } from './ReadAloudTurn';
 import { ReadingHelpSettings } from './ReadingHelpSettings';
 import { echoGlow, RepeatAfterMe, type EchoGlow, type EchoPhase } from './RepeatAfterMe';
@@ -75,7 +77,7 @@ import {
   getBookmark,
   getReaderSettings,
   pageWaits,
-  saveBookmark,
+  savePlace,
   saveReaderSettings,
   saveReadingHelp,
   type ReaderSettingsValues,
@@ -84,7 +86,6 @@ import {
 } from './settings';
 import {
   bookSteps,
-  pagesBeforeRest,
   pickedLine,
   reachableSteps,
   withStoryPicks,
@@ -101,7 +102,14 @@ import { PageWords, WordCard } from './WordHelp';
  * playful: pictures wiggle, Lumi cheers good reading, and a finished story
  * earns a sticker and a turn at the galaxy claw machine.
  */
-export function BookReader({ book }: { readonly book: Book }) {
+export function BookReader({
+  book,
+  resume = false,
+}: {
+  readonly book: Book;
+  /** Opens at the saved place, past the cover, when there is one. */
+  readonly resume?: boolean;
+}) {
   const modes = useSuspense(getModeSettings);
   // A book keeps the time of day it opened in, even if Auto turns to Night halfway.
   const { mode } = useTimeOfDay();
@@ -123,6 +131,7 @@ export function BookReader({ book }: { readonly book: Book }) {
         onLook={setLook}
         // A family that keeps its hero, name and all, goes straight to the cover.
         startAt={book.cast && !(kept.kept && name !== '') ? 'hero' : 'cover'}
+        resume={resume && name !== ''}
       />
     </HeroCast>
   );
@@ -173,6 +182,7 @@ function BookFlow({
   look,
   onLook,
   startAt,
+  resume,
 }: {
   readonly book: Book;
   readonly night: boolean;
@@ -182,6 +192,7 @@ function BookFlow({
   readonly look: HeroLookValues;
   readonly onLook: (look: HeroLookValues) => void;
   readonly startAt: 'hero' | 'cover';
+  readonly resume: boolean;
 }) {
   const glow = night ? buttonGlow.dim : buttonGlow.bright;
   const { story } = book;
@@ -208,12 +219,28 @@ function BookFlow({
   const hero = { ...settings, ...changes };
   // Reading help knows English words only.
   const askHelp = language === 'en' && asksReadingHelp(settings);
-  const [place, setPlace] = useState<Place>({ at: startAt });
-  const [progress, setProgress] = useState<Progress>({ picks: [], keptGoing: false });
+
+  const questions = night ? nightQuestions[modes.nightInteraction] : Infinity;
+  const steps = bookSteps(story, { rest: night, questions });
+  const restAt = steps.findIndex((step) => step.kind === 'rest');
+  const asleep = limited && tonight.finished >= modes.storiesPerNight;
+  // Day and Night lay a book out in different steps, so a place is a page.
+  const savedAt = steps.findIndex((step) => step.kind === 'page' && step.page === bookmark.page);
+  const resumeAt = bookmark.page > 0 && savedAt > 0 ? savedAt : 0;
+  const progressAt = (step: number, picks: readonly number[]): Progress => ({
+    picks: withStoryPicks(story, questions, picks),
+    keptGoing: restAt >= 0 && step > restAt,
+  });
+  const [place, setPlace] = useState<Place>(() =>
+    resume && resumeAt > 0 && !asleep ? { at: 'step', step: resumeAt } : { at: startAt },
+  );
+  const [progress, setProgress] = useState<Progress>(() => progressAt(resumeAt, bookmark.picks));
   /** Steps whose page the child has read aloud (or skipped), so they turn freely now. */
   const [readSteps, setReadSteps] = useState<ReadonlySet<number>>(() => new Set());
   /** Whether the child's read-aloud turn for the page showing is open. */
   const [turning, setTurning] = useState(false);
+  /** By day, the step whose page the child took over reading, so the narrator leaves it to them. */
+  const [childsTurn, setChildsTurn] = useState<number>();
   /** The step being repeated after the storyteller, and how far it is. */
   const [echo, setEcho] = useState<{ readonly step: number; readonly phase: EchoPhase }>();
   /** The word whose card is open: its plain form, and as printed for the voice. */
@@ -247,17 +274,24 @@ function BookFlow({
   const showing = useIsFocused();
   useEffect(() => () => stopPage.current?.(), [place, showing]);
 
-  const questions = night ? nightQuestions[modes.nightInteraction] : Infinity;
-  const steps = bookSteps(story, { rest: night, questions });
-  const asleep = limited && tonight.finished >= modes.storiesPerNight;
-  // A bookmark is only ever saved at the rest moment, and Day and Night lay a
-  // book out in different steps, so it reopens on the first page after the rest
-  // (the saved step only says that there is a bookmark).
-  const afterRest = steps.findIndex(
-    (step) => step.kind === 'page' && step.page === pagesBeforeRest,
-  );
-  const resumeAt = bookmark.step > 0 && afterRest > 0 ? afterRest : 0;
-  const restAt = steps.findIndex((step) => step.kind === 'rest');
+  // The book left partway waits to be finished; one finished before, or being tried, always opens.
+  const openBook = useOpenBook();
+  const optional = !!reads[story.id] || (trying && book.cast !== undefined);
+  const waiting = modes.finishFirst && !optional && !openBook?.optional ? openBook : undefined;
+
+  /** Shows a step, and keeps it as the place to come back to until the book is finished. */
+  function moveTo(step: number, picks = progress.picks) {
+    setPlace({ at: 'step', step });
+    if (!earned && steps[step]?.kind !== 'end') keepPlace(step, picks);
+  }
+
+  /** Saves the page at a step, or the one just before a question or rest. */
+  function keepPlace(step: number, picks: readonly number[]) {
+    const last = steps.slice(0, step + 1).findLast((each) => each.kind === 'page');
+    // The first page is no place to go back to, and turning back to it keeps the last one.
+    if (!last?.page) return;
+    void ctrl.fetch(savePlace, { id: story.id, page: last.page, picks, optional });
+  }
 
   /** Saves what the cover changed, with the name box's text once any blocked words are out. */
   function keepHero(heroName: string) {
@@ -269,22 +303,22 @@ function BookFlow({
   function open(heroName: string, from: number, picks: readonly number[]) {
     keepHero(heroName);
     if (askHelp && from === 0) void ctrl.fetch(countBookStarted);
-    setProgress({
-      picks: withStoryPicks(story, questions, picks),
-      keptGoing: restAt >= 0 && from > restAt,
-    });
+    const start = progressAt(from, picks);
+    setProgress(start);
     setReadSteps(new Set());
     setLightsOn(false);
     aloudSteps.current = new Set();
     setEarned(undefined);
     setMetSteps(new Set());
     setHeardSteps(new Set());
+    setChildsTurn(undefined);
     setPlace({ at: 'step', step: from });
+    keepPlace(from, start.picks);
   }
 
   /** Shows a step; reaching the end finishes the book. */
   function goTo(step: number) {
-    setPlace({ at: 'step', step });
+    moveTo(step);
     if (steps[step]?.kind === 'end') finishBook();
   }
 
@@ -293,10 +327,8 @@ function BookFlow({
    * once per reading, toward tonight's stories, stickers, mystery prizes and goals.
    */
   function finishBook() {
-    if (bookmark.step !== 0) {
-      void ctrl.fetch(saveBookmark, { id: story.id, step: 0, picks: [] });
-    }
     if (earned) return;
+    void ctrl.fetch(savePlace, { id: story.id, page: 0, picks: [], optional });
     const reading = {
       story: story.id,
       pages: steps.filter((step) => step.kind === 'page').length,
@@ -313,18 +345,18 @@ function BookFlow({
     const picks = [...progress.picks];
     picks[choice] = option;
     setProgress({ ...progress, picks });
-    setPlace({ at: 'step', step: at + 1 });
+    moveTo(at + 1, picks);
     // A book being repeated goes on that way past the question.
     setEcho((now) => (now?.step === at ? { ...now, step: at + 1 } : now));
   }
 
   function keepGoing(at: number) {
     setProgress({ ...progress, keptGoing: true });
-    setPlace({ at: 'step', step: at + 1 });
+    moveTo(at + 1);
   }
 
   function bookmarkForTomorrow(at: number) {
-    void ctrl.fetch(saveBookmark, { id: story.id, step: at + 1, picks: progress.picks });
+    keepPlace(at + 1, progress.picks);
     setPlace({ at: 'saved' });
   }
 
@@ -333,6 +365,10 @@ function BookFlow({
 
   if ((place.at === 'cover' || place.at === 'hero') && asleep) {
     return <StoriesAsleep name={name} count={tonight.finished} />;
+  }
+
+  if ((place.at === 'cover' || place.at === 'hero') && waiting && waiting.id !== story.id) {
+    return <FinishFirst book={waiting} language={language} />;
   }
 
   if (place.at === 'hero') {
@@ -511,9 +547,13 @@ function BookFlow({
   const lightsOffHere = night && modes.lightsOff && !lightsOn;
   const inTheDark = lightsOffHere && (current === lastPageAt || (current > lastPageAt && !!earned));
   // At night the narrator reads every page aloud, except the one heard in the dark.
-  const narration = night && !inTheDark ? currentText : undefined;
-  // ...and the next page waits until it has.
-  const hearing = narration !== undefined && next !== undefined && !heardSteps.has(current);
+  // By day too, unless a grown-up turned that off or the page is the child's to read.
+  const readsByDay =
+    modes.readByDay && echoPhase === undefined && childsTurn !== current && !locked;
+  const narration = (night ? !inTheDark : readsByDay) ? currentText : undefined;
+  // At night the next page waits until it has.
+  const hearing =
+    night && narration !== undefined && next !== undefined && !heardSteps.has(current);
 
   /** The words of a page as read aloud: an answer's line, then the page's own words. */
   function pageWords(page: number): string {
@@ -560,6 +600,7 @@ function BookFlow({
             picture={book.pictures[moment.afterPage - 1]!}
             night={night}
             language={language}
+            readsItself={!night && modes.readByDay}
           />
         );
       }
@@ -670,12 +711,13 @@ function BookFlow({
           text={currentText}
           settings={{ ...hero, name }}
           phase={echoPhase}
-          onPhase={(phase) =>
+          onPhase={(phase) => {
+            if (phase) setChildsTurn(current);
             // The page left behind stops only its own repeating, not the next page's.
             setEcho((now) =>
               phase ? { step: current, phase } : now?.step === current ? undefined : now,
-            )
-          }
+            );
+          }}
           onSettings={(picked) => void ctrl.fetch(saveReaderSettings, picked)}
           onSaid={() => {
             readIt(true);
@@ -716,7 +758,7 @@ function BookFlow({
           onPress={() => {
             if (currentText === undefined) return;
             // At night the narrator starts over, so the page still waits for it.
-            if (narration !== undefined) setReplay(replay + 1);
+            if (night && narration !== undefined) setReplay(replay + 1);
             else stopPage.current = say(currentText, { language });
           }}
         >
@@ -731,6 +773,7 @@ function BookFlow({
             disabled={!english || currentStep?.kind !== 'page' || readSteps.has(current)}
             onPress={() => {
               stopPage.current?.();
+              setChildsTurn(current);
               setTurning(true);
             }}
           >
@@ -780,7 +823,7 @@ function BookFlow({
         language={language}
         at={current}
         replay={replay}
-        onRead={() => heard(current)}
+        onRead={() => night && heard(current)}
       />
       {inTheDark && lastPage?.kind === 'page' ? (
         <LightsOff
@@ -835,8 +878,10 @@ function Narrator({
         language,
         onDone: (how) => {
           if (!live) return;
-          if (how === 'cut') resumeWhenQuiet(1);
-          else pause = setTimeout(() => live && read(), heardPauseMs);
+          if (how === 'cut') {
+            // By day nothing waits for the page, so a tapped word or 🔊 just takes over.
+            if (time === 'night') resumeWhenQuiet(1);
+          } else pause = setTimeout(() => live && read(), heardPauseMs);
         },
       });
     // A tapped word cut in: read the page again once the voice is quiet, or
@@ -857,7 +902,7 @@ function Narrator({
       clearTimeout(pause);
       hush();
     };
-  }, [text, language, at, replay]);
+  }, [text, language, at, replay, time]);
   return null;
 }
 
@@ -1049,6 +1094,7 @@ function Cover({
                 Change my hero
               </Button>
             </Inline>
+            {buttons}
             {about}
             {reading}
             {helping ? (
@@ -1064,7 +1110,6 @@ function Cover({
                 👆 Reading help
               </Button>
             ) : null}
-            {buttons}
           </TwoSides>
         </Stack>
       </Page>
@@ -1076,20 +1121,16 @@ function Cover({
       <Stack gap="5">
         {title}
         {painting}
-        {about}
         {changing ? (
-          <>
-            <NameBox
-              label={copy.whoIsTheHero}
-              name={hero.name}
-              kindWords={kindWords}
-              placeholder={copy.childsName}
-              maxLength={nameMaxLength}
-              worryText={copy.tellAGrownUp}
-              tuckedAwayText={copy.tuckedAway}
-            />
-            {reading}
-          </>
+          <NameBox
+            label={copy.whoIsTheHero}
+            name={hero.name}
+            kindWords={kindWords}
+            placeholder={copy.childsName}
+            maxLength={nameMaxLength}
+            worryText={copy.tellAGrownUp}
+            tuckedAwayText={copy.tuckedAway}
+          />
         ) : (
           <Inline gap="3" align="center" wrap="wrap">
             <BookHero hero={book.hero} show="face" size={72} />
@@ -1107,8 +1148,10 @@ function Cover({
             </Button>
           </Inline>
         )}
-        {help}
         {buttons}
+        {about}
+        {changing ? reading : null}
+        {help}
       </Stack>
     </Page>
   );

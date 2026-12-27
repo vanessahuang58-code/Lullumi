@@ -24,6 +24,10 @@ export interface ReaderWords {
   readonly stretches: Readonly<Record<WordStretch, string>>;
   readonly keepReading: string;
   readonly startOver: string;
+  /** Another book waits to be finished before this one opens. */
+  readonly finishFirst: string;
+  readonly waitsAt: (title: string, page: number) => string;
+  readonly letThemSwap: string;
   readonly openTheBook: string;
   readonly pageOf: (page: number, pages: number) => string;
   readonly backAPage: string;
@@ -89,6 +93,9 @@ const en: ReaderWords = {
   stretches: wordStretchLabels,
   keepReading: '🔖 Keep reading',
   startOver: '↺ Start over',
+  finishFirst: 'Let’s finish this one first!',
+  waitsAt: (title, page) => `${title} saved your spot on page ${page}. What happens next?`,
+  letThemSwap: 'Not the right book? A grown-up can swap it',
   openTheBook: '📖 Open the book',
   pageOf: (page, pages) => `Page ${page} of ${pages}`,
   backAPage: 'Back a page',
@@ -156,6 +163,9 @@ const es: ReaderWords = {
   stretches: { easier: '🐢 Más fácil', right: '⭐ Justo a su nivel', harder: '🚀 Más difícil' },
   keepReading: '🔖 Seguir leyendo',
   startOver: '↺ Empezar de nuevo',
+  finishFirst: '¡Primero terminemos este!',
+  waitsAt: (title, page) => `${title} te guardó el lugar en la página ${page}. ¿Qué pasará ahora?`,
+  letThemSwap: '¿No es el libro ideal? Un adulto puede cambiarlo',
   openTheBook: '📖 Abrir el libro',
   pageOf: (page, pages) => `Página ${page} de ${pages}`,
   backAPage: 'Página anterior',
@@ -247,6 +257,9 @@ const zh: ReaderWords = {
   stretches: { easier: '🐢 简单一点', right: '⭐ 刚刚好', harder: '🚀 难一点' },
   keepReading: '🔖 接着读',
   startOver: '↺ 从头开始',
+  finishFirst: '我们先把这本读完吧！',
+  waitsAt: (title, page) => `《${title}》帮你留好了位置，在第${page}页。接下来会发生什么呢？`,
+  letThemSwap: '这本不合适？请大人帮你换一本',
   openTheBook: '📖 打开书',
   pageOf: (page, pages) => `第${page}页，共${pages}页`,
   backAPage: '上一页',

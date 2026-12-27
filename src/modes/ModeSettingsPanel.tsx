@@ -87,6 +87,18 @@ export function ModeSettingsPanel() {
       <Card padding="4" radius="lg">
         <Stack gap="4">
           <SettingSwitch
+            label="🔊 Read daytime books aloud"
+            about="The storyteller reads each page as it opens. Bedtime books always do. Turn it off to read together yourselves; the speaker button still reads a page."
+            checked={settings.readByDay}
+            onChange={(readByDay) => update({ readByDay })}
+          />
+          <SettingSwitch
+            label="🔖 Finish one book first"
+            about="A child who leaves a book partway finishes it before opening another new one. Books they finished before always open, and you can let them swap."
+            checked={settings.finishFirst}
+            onChange={(finishFirst) => update({ finishFirst })}
+          />
+          <SettingSwitch
             label="🎵 Background music"
             about="Bouncy beats by day and floaty ones at night, with softer tunes inside stories."
             checked={settings.music}

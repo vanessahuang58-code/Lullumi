@@ -1,0 +1,68 @@
+import { Pressable, Stack, Text } from '@reactive/silk-native';
+import { Link } from 'expo-router';
+import { Suspense } from 'react';
+import { StyleSheet, View } from 'react-native';
+
+import { brand } from '@/theme/palette';
+import { GlowHeading } from '@/ui/GlowHeading';
+import { Image } from '@/ui/Image';
+import { useHydrated } from '@/ui/useHydrated';
+
+import { useOpenBook } from './openBook';
+
+/** The book the child is partway through, a tap away from its page; nothing when there is none. */
+export function KeepReading() {
+  // What is saved is only known once the page is running.
+  if (!useHydrated()) return null;
+  return (
+    <Suspense fallback={null}>
+      <LeftOff />
+    </Suspense>
+  );
+}
+
+function LeftOff() {
+  const book = useOpenBook();
+  if (!book) return null;
+  return (
+    <Link href={book.href} asChild>
+      <Pressable
+        style={styles.card}
+        accessibilityRole="link"
+        accessibilityLabel={`Keep reading ${book.title}, page ${book.page} of ${book.pages}`}
+      >
+        <Image source={book.cover} style={styles.cover} accessible={false} alt="" />
+        <View style={styles.words}>
+          <Stack gap="1">
+            <GlowHeading level="2" size="md" style={styles.light}>
+              🔖 Keep reading
+            </GlowHeading>
+            <Text role="label" style={styles.light}>
+              {book.title}
+            </Text>
+            <Text role="bodySm" style={styles.light}>
+              {`Page ${book.page} of ${book.pages}`}
+            </Text>
+          </Stack>
+        </View>
+      </Pressable>
+    </Link>
+  );
+}
+
+const styles = StyleSheet.create({
+  card: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 18,
+    padding: 14,
+    maxWidth: 480,
+    borderRadius: 22,
+    borderWidth: 1.5,
+    borderColor: brand.glassEdge,
+    backgroundColor: brand.night,
+  },
+  cover: { width: 96, aspectRatio: 3 / 4, borderRadius: 14 },
+  words: { flex: 1 },
+  light: { color: brand.moonlight },
+});

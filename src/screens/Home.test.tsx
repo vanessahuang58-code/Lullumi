@@ -1,6 +1,6 @@
 import { DataProvider } from '@data-client/react';
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
-import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 
 import { accounts } from '@/account/accounts';
 import { forget, loadSaved, save } from '@/storage/device';
@@ -59,6 +59,19 @@ describe('Home', () => {
     expect(
       screen.getByRole('heading', { level: 1, name: /where your child is the hero/ }),
     ).toBeTruthy();
+  });
+
+  it('leads back to the book left partway, and shows nothing when there is none', async () => {
+    await renderHome();
+    expect(screen.queryByRole('link', { name: /^Keep reading/ })).toBeNull();
+    cleanup();
+    save('open-book', { book: 'night-bakery', optional: false });
+    save('bookmark:night-bakery', { id: 'night-bakery', page: 3, picks: [] });
+    await renderHome();
+    const link = await screen.findByRole('link', { name: /^Keep reading .*, page 4 of / });
+    expect(link.getAttribute('href')).toBe('/read?book=night-bakery&resume=1');
+    forget('open-book');
+    forget('bookmark:night-bakery');
   });
 
   it('offers two vibes and shows stories only once one is picked', async () => {

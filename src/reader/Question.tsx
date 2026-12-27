@@ -7,7 +7,7 @@ import {
   useReducedMotion,
 } from '@reactive/silk-native';
 import { Image } from '@/ui/Image';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useEffectEvent, useRef, useState } from 'react';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import Animated, { css } from 'react-native-reanimated';
 
@@ -44,6 +44,7 @@ export function Question({
   hero,
   night,
   language,
+  readsItself = false,
 }: {
   readonly ask: string;
   readonly answers: readonly Answer[];
@@ -58,10 +59,12 @@ export function Question({
   readonly night: boolean;
   /** The language of the words, for the voice that reads them. */
   readonly language: Language;
+  /** The question is read aloud as it opens, with no tap. */
+  readonly readsItself?: boolean;
 }) {
   const copy = readerWords[language];
   const shown = usePagerIsActive();
-  const reader = useReadAloud(ask, answers, { language, shown });
+  const reader = useReadAloud(ask, answers, { language, shown, readsItself });
   // Pages out of sight in a pager stay still, like their pictures.
   const still = useReducedMotion() || !shown;
   const { height } = useWindowDimensions();
@@ -123,15 +126,20 @@ type Part = 'ask' | number;
 function useReadAloud(
   ask: string,
   answers: readonly Answer[],
-  { language, shown }: { readonly language: Language; readonly shown: boolean },
+  {
+    language,
+    shown,
+    readsItself,
+  }: {
+    readonly language: Language;
+    readonly shown: boolean;
+    readonly readsItself: boolean;
+  },
 ) {
   const [part, setPart] = useState<Part | undefined>(undefined);
   // Whether this page's reading is on, so a page never stops a voice it didn't start.
   const reading = useRef(false);
 
-  useEffect(() => {
-    if (!shown) stopReading(reading);
-  }, [shown]);
   useEffect(() => () => stopReading(reading), []);
 
   const lines: readonly { readonly part: Part; readonly text: string }[] = [
@@ -153,6 +161,11 @@ function useReadAloud(
     });
   };
   const stop = () => stopReading(reading);
+  const begin = useEffectEvent(() => sayFrom(0));
+  useEffect(() => {
+    if (!shown) stopReading(reading);
+    else if (readsItself) begin();
+  }, [shown, readsItself]);
 
   return { part, stop, toggle: () => (part === undefined ? sayFrom(0) : stop()) };
 }

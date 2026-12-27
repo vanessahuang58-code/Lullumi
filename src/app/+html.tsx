@@ -50,6 +50,9 @@ export default function Root({ children }: PropsWithChildren) {
           as="font"
           crossOrigin=""
         />
+        {/* Added to a home screen, Lullumi opens as an app and keeps its saves apart from the browser's. */}
+        <link rel="manifest" href={`${base}/manifest.json`} />
+        <link rel="apple-touch-icon" href={`${base}/icons/apple-touch-icon.png`} />
         <ScrollViewStyleReset />
         <style
           dangerouslySetInnerHTML={{ __html: webTheme.css + fontCss + pageCss + cursorCss(base) }}

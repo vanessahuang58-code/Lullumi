@@ -1,26 +1,32 @@
 import { describe, expect, it } from '@jest/globals';
 
 import { Bookmark, pageWaits, ReaderSettings } from './settings';
+import { pagesBeforeRest } from './steps';
 
 describe('Bookmark', () => {
   it('keeps a saved place, reading unanswered questions as not yet', () => {
-    expect(Bookmark.process({ id: 'b', step: 9, picks: [1, null as never] })).toEqual({
+    expect(Bookmark.process({ id: 'b', page: 9, picks: [1, null as never] })).toEqual({
       id: 'b',
-      step: 9,
+      page: 9,
       picks: [1, -1],
     });
   });
 
+  it('reads the step an older version saved as the page after the rest moment', () => {
+    const old = { id: 'b', step: 11, picks: [0] };
+    expect(Bookmark.process(old)).toEqual({ id: 'b', page: pagesBeforeRest, picks: [0] });
+  });
+
   it.each([
-    { step: '9' },
-    { step: -1, picks: [] },
-    { step: 9, picks: 'x' },
-    { step: 9, picks: ['a'] },
+    { page: '9' },
+    { page: -1, picks: [] },
+    { page: 9, picks: 'x' },
+    { page: 9, picks: ['a'] },
     {},
   ])('starts from the cover when the saved place is unreadable (%j)', (saved) => {
     expect(Bookmark.process({ id: 'b', ...saved } as never)).toEqual({
       id: 'b',
-      step: 0,
+      page: 0,
       picks: [],
     });
   });

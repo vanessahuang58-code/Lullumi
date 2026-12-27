@@ -31,7 +31,7 @@ const gettingReady = 'Getting the story mixer ready…';
  * book. `?story=` opens a book made earlier.
  */
 export function MakeStory() {
-  const params = useLocalSearchParams<{ story?: string; type?: string }>();
+  const params = useLocalSearchParams<{ story?: string; type?: string; resume?: string }>();
   const hydrated = useHydrated();
   // The address and saved stories are only known once the page is running.
   if (!hydrated) return <Waiting text={gettingReady} />;
@@ -39,7 +39,7 @@ export function MakeStory() {
     return (
       <ErrorBoundary key={params.story} fallbackComponent={StoryGone}>
         <Suspense fallback={<Waiting text="Opening your story…" />}>
-          <MadeReader id={params.story} />
+          <MadeReader id={params.story} resume={params.resume !== undefined} />
         </Suspense>
       </ErrorBoundary>
     );
@@ -51,7 +51,7 @@ export function MakeStory() {
   );
 }
 
-function MadeReader({ id }: { readonly id: string }) {
+function MadeReader({ id, resume }: { readonly id: string; readonly resume: boolean }) {
   const made = useSuspense(getMadeStory, { id });
   // Each page shows the child and Lumi in the story's kind of place, which
   // drifts and twinkles like the shelf's unpainted books, until the picture
@@ -61,7 +61,7 @@ function MadeReader({ id }: { readonly id: string }) {
   return (
     <>
       <Screen.Screen options={{ title: made.story.title }} />
-      <BookReader key={made.id} book={book} />
+      <BookReader key={made.id} book={book} resume={resume} />
     </>
   );
 }

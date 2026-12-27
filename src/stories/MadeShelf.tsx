@@ -22,7 +22,8 @@ export function MadeShelf({ mood }: { readonly mood?: Mood }) {
   );
 }
 
-function onShelf(made: MadeStory): Story {
+/** A made story as the shelves show books. */
+export function onShelf(made: MadeStory): Story {
   const { title, mood, scenes, blurb } = made.story;
   return {
     id: made.id,

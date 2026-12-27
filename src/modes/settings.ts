@@ -34,6 +34,11 @@ export class ModeSettings extends Entity {
   /** Offer the Night Shift helper when switching to Night. */
   readonly askNightShift: boolean = true;
 
+  /** By day the narrator reads each page as it opens; at night it always does. */
+  readonly readByDay: boolean = true;
+  /** One book at a time: a child finishes the book they left before opening another. */
+  readonly finishFirst: boolean = true;
+
   static override key = 'ModeSettings';
 
   /** Drops saved values this version of the app doesn't know. */
@@ -52,6 +57,8 @@ export class ModeSettings extends Entity {
       ...(typeof input.lightsOff === 'boolean' && { lightsOff: input.lightsOff }),
       ...(typeof input.warmLight === 'boolean' && { warmLight: input.warmLight }),
       ...(typeof input.askNightShift === 'boolean' && { askNightShift: input.askNightShift }),
+      ...(typeof input.readByDay === 'boolean' && { readByDay: input.readByDay }),
+      ...(typeof input.finishFirst === 'boolean' && { finishFirst: input.finishFirst }),
     };
   }
 }
@@ -65,6 +72,8 @@ export type ModeSettingsValues = Pick<
   | 'lightsOff'
   | 'warmLight'
   | 'askNightShift'
+  | 'readByDay'
+  | 'finishFirst'
 >;
 
 const modesName = 'mode-settings';
