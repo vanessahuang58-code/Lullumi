@@ -1,7 +1,8 @@
-import { beforeEach, describe, expect, it, jest } from '@jest/globals';
+import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { useState } from 'react';
 
+import type { Hearing, ListenHandlers } from '@/reading/listen';
 import type { SayOptions } from '@/reading/speech';
 import { ThemeRoot } from '@/theme/ThemeRoot';
 
@@ -15,6 +16,18 @@ const mockRecorded = jest.fn<(texts: readonly string[]) => boolean>();
 jest.mock('@/reading/useStoryteller', () => ({
   useRecordings: () => undefined,
   useRecorded: (texts: readonly string[]) => mockRecorded(texts),
+}));
+const mockSupport = jest.fn<() => Promise<Hearing>>();
+const mockPrepare = jest.fn<() => Promise<boolean>>();
+const mockListen = jest.fn<(handlers: ListenHandlers) => void>();
+const mockCancel = jest.fn();
+jest.mock('@/reading/listen', () => ({
+  hearingSupport: () => mockSupport(),
+  prepareHearing: () => mockPrepare(),
+  listen: (handlers: ListenHandlers) => {
+    mockListen(handlers);
+    return { stop: () => undefined, cancel: mockCancel };
+  },
 }));
 jest.mock('expo-router', () => ({ useFocusEffect: () => undefined }));
 
@@ -66,7 +79,12 @@ describe('RepeatAfterMe', () => {
     jest.spyOn(HTMLMediaElement.prototype, 'play').mockResolvedValue(undefined);
     mockSay.mockReset().mockReturnValue(() => undefined);
     onSaid.mockReset();
+    mockSupport.mockReset().mockResolvedValue('unavailable');
+    mockPrepare.mockReset();
+    mockListen.mockReset();
+    mockCancel.mockReset();
   });
+  afterEach(() => void jest.useRealTimers());
 
   it('is not offered on a page whose bits were not recorded', async () => {
     await open(true, false);
@@ -107,5 +125,82 @@ describe('RepeatAfterMe', () => {
     await press(/Repeat after me/);
     await finishWords('cut');
     expect(screen.getByRole('button', { name: /Repeat after me/ })).toBeTruthy();
+  });
+
+  const ears = () => mockListen.mock.calls.at(-1)![0];
+  const hear = async (words: string) => act(async () => ears().onHeard(words));
+  const wait = async (ms: number) => act(async () => jest.advanceTimersByTime(ms));
+
+  it('goes on as soon as the child is heard, and needs no tap at the end', async () => {
+    mockSupport.mockResolvedValue('ready');
+    await open(true);
+    await press(/Repeat after me/);
+    expect(mockListen).not.toHaveBeenCalled();
+    await finishWords();
+    await act(async () => ears().onStart!());
+    await hear('tansy runs down the lane');
+    expect(mockCancel).toHaveBeenCalled();
+    expect(lastWords()).toBe('Peek!');
+    await finishWords();
+    await hear('peek');
+    expect(onSaid).toHaveBeenCalledTimes(1);
+  });
+
+  it('counts any real try, once the child is quiet', async () => {
+    mockSupport.mockResolvedValue('ready');
+    await open(true);
+    await press(/Repeat after me/);
+    jest.useFakeTimers();
+    await finishWords();
+    await act(async () => ears().onStart!());
+    await hear('tansy wuns');
+    await wait(1000);
+    expect(screen.getByRole('status').textContent).toBe('0-5 turn');
+    await wait(1500);
+    expect(lastWords()).toBe('Peek!');
+  });
+
+  it('waits for the answer about the microphone, and goes by time without it', async () => {
+    mockSupport.mockResolvedValue('ready');
+    await open(true);
+    await press(/Repeat after me/);
+    jest.useFakeTimers();
+    await finishWords();
+    await wait(60_000);
+    expect(screen.getByRole('status').textContent).toBe('0-5 turn');
+    await act(async () => ears().onEnd(true));
+    await wait(10_000);
+    expect(lastWords()).toBe('Peek!');
+    await finishWords();
+    expect(mockListen).toHaveBeenCalledTimes(1);
+    await wait(10_000);
+    expect(screen.getByRole('button', { name: /We said it/ })).toBeTruthy();
+    expect(onSaid).not.toHaveBeenCalled();
+  });
+
+  it('tells parents about the microphone only where it is used', async () => {
+    await open(false);
+    await press(/Repeat after me/);
+    expect(screen.queryByText(/Your voice stays on this device/)).toBeNull();
+    await press(/Let’s read/);
+    expect(mockPrepare).not.toHaveBeenCalled();
+  });
+
+  it('gets the listener ready at the tap, without holding the child up', async () => {
+    mockSupport.mockResolvedValue('needs-download');
+    let ready = (_: boolean) => {};
+    mockPrepare.mockReturnValue(new Promise((resolve) => (ready = resolve)));
+    await open(false);
+    await press(/Repeat after me/);
+    expect(screen.getByText(/Your voice stays on this device/)).toBeTruthy();
+    await press(/Let’s read/);
+    await finishWords();
+    await finishWords();
+    expect(screen.getByRole('status').textContent).toBe('0-5 turn');
+    await act(async () => ready(true));
+    expect(mockListen).not.toHaveBeenCalled();
+    await press(/I said it/);
+    await finishWords();
+    expect(mockListen).toHaveBeenCalledTimes(1);
   });
 });

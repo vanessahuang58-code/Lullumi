@@ -1,7 +1,8 @@
 import { Button, Dialog, Inline, Progress, Stack, Text } from '@reactive/silk-native';
-import { useEffect, useEffectEvent, useState } from 'react';
+import { useEffect, useEffectEvent, useRef, useState } from 'react';
 import { StyleSheet } from 'react-native';
 
+import { voicePromise } from '@/family/promise';
 import {
   echoBits,
   echoSizes,
@@ -11,8 +12,17 @@ import {
   type EchoSize,
   type EchoWait,
 } from '@/reading/echo';
+import {
+  hearingSupport,
+  listen,
+  prepareHearing,
+  type Hearing,
+  type Listener,
+} from '@/reading/listen';
+import { heardWords, passes } from '@/reading/match';
 import { say } from '@/reading/speech';
 import { useRecorded } from '@/reading/useStoryteller';
+import { tokens } from '@/reading/words';
 import { buttonGlow } from '@/ui/buttonGlow';
 import { Choices } from '@/ui/Choices';
 import { ReadToMe } from '@/ui/ReadToMe';
@@ -53,11 +63,17 @@ const question =
   'Should I read a few words at a time, or one word? And how much time do you need to answer?';
 const check = 'Did you say it out loud?';
 
+/** How long the child must be quiet, in milliseconds, before a bit counts as said to its end. */
+const quietMs = 2000;
+/** The listener writes words down a moment after they are said, so a turn it hears lasts longer. */
+const listenerLagMs = 1500;
+
 /**
  * Repeat after me: the storyteller reads a little bit of the page, then the
  * child says it back, until the page is done. How much at a time and how long
- * the child has are asked the first time only, and kept for every book. It
- * shows only in books whose little bits were recorded. As everywhere, a bit with
+ * the child has are asked the first time only, and kept for every book. Where
+ * the device can hear on its own, Lullumi listens and any real try goes on;
+ * elsewhere a turn ends by itself or at a tap. It shows only in books whose little bits were recorded. As everywhere, a bit with
  * a name nobody recorded is said in the device's voice.
  */
 export function RepeatAfterMe({
@@ -83,6 +99,20 @@ export function RepeatAfterMe({
   // Never talks once the book is closed or another page is over it.
   useInFront(() => onPhase(undefined));
 
+  const [hearing, setHearing] = useState<Hearing>();
+  const repeating = phase !== undefined;
+  // Asked only once a page is repeated: a page just read has no use for the microphone.
+  useEffect(() => {
+    if (!repeating) return;
+    let live = true;
+    void hearingSupport().then((support) => live && setHearing(support));
+    return () => {
+      live = false;
+    };
+  }, [repeating]);
+  /** The bits the child was heard saying. */
+  const tried = useRef(new Set<number>());
+
   const recorded = useRecorded(bits.map(({ say: words }) => words));
   const leave = useEffectEvent(() => phase && onPhase(undefined));
   useEffect(() => {
@@ -90,8 +120,24 @@ export function RepeatAfterMe({
   }, [recorded]);
   if (!recorded) return null;
 
-  const goOn = (bit: number) =>
-    onPhase(bit + 1 < bits.length ? { at: 'listen', bit: bit + 1 } : { at: 'check' });
+  /** Reads from the page's first bit, or says what to do first. */
+  const begin = (at: 'intro' | 'listen') => {
+    tried.current.clear();
+    onPhase(at === 'intro' ? { at } : { at, bit: 0 });
+  };
+  /** Gets the listener ready; browsers only allow the download at a tap. Turns go by time until then. */
+  const wakeEars = async () => {
+    if ((hearing ?? (await hearingSupport())) === 'needs-download') {
+      setHearing((await prepareHearing()) ? 'ready' : 'unavailable');
+    }
+  };
+  const goOn = (bit: number, heard: boolean) => {
+    if (heard) tried.current.add(bit);
+    if (bit + 1 < bits.length) onPhase({ at: 'listen', bit: bit + 1 });
+    // Heard saying most of the page: no need to ask.
+    else if (tried.current.size * 2 >= bits.length) onSaid();
+    else onPhase({ at: 'check' });
+  };
 
   if (phase === undefined || phase.at === 'ask') {
     return (
@@ -100,7 +146,11 @@ export function RepeatAfterMe({
           tone="accent"
           size="lg"
           style={buttonGlow.bright}
-          onPress={() => onPhase(echoAsked ? { at: 'listen', bit: 0 } : { at: 'ask' })}
+          onPress={() => {
+            if (!echoAsked) return onPhase({ at: 'ask' });
+            void wakeEars();
+            begin('listen');
+          }}
         >
           🗣️ Repeat after me
         </Button>
@@ -118,9 +168,11 @@ export function RepeatAfterMe({
         {phase === undefined ? null : (
           <HowToRepeat
             settings={settings}
+            listens={hearing === 'ready' || hearing === 'needs-download'}
             onStart={(picked) => {
               onSettings(picked);
-              onPhase({ at: 'intro' });
+              void wakeEars();
+              begin('intro');
             }}
             onClose={() => onPhase(undefined)}
           />
@@ -147,7 +199,7 @@ export function RepeatAfterMe({
           variant="soft"
           size="lg"
           accessibilityLabel="Again"
-          onPress={() => onPhase({ at: 'listen', bit: 0 })}
+          onPress={() => begin('listen')}
         >
           ↺
         </Button>
@@ -172,8 +224,11 @@ export function RepeatAfterMe({
       <Inline gap="3" align="center" justify="center" style={styles.row}>
         <ChildsTurn
           key={phase.bit}
+          words={bits[phase.bit]!.say}
           ms={echoTurnMs(bits[phase.bit]!, echoWait)}
-          onDone={() => goOn(phase.bit)}
+          listens={hearing === 'ready'}
+          onDeaf={() => setHearing('unavailable')}
+          onDone={(heard) => goOn(phase.bit, heard)}
         />
         {stop}
       </Inline>
@@ -217,28 +272,87 @@ function Reading({
   return <Text role="label">👂 Listen…</Text>;
 }
 
-/** The child's turn to say it: a bar fills, and it goes on by itself or at a tap. */
-function ChildsTurn({ ms, onDone }: { readonly ms: number; readonly onDone: () => void }) {
+/**
+ * The child's turn to say it. A bar fills, and it goes on by itself or at a
+ * tap; while Lullumi listens, also as soon as the child has said it.
+ */
+function ChildsTurn({
+  words,
+  ms,
+  listens,
+  onDeaf,
+  onDone,
+}: {
+  readonly words: string;
+  readonly ms: number;
+  /** Whether Lullumi can hear the child; otherwise the turn goes by time alone. */
+  readonly listens: boolean;
+  /** Listening failed, such as when the microphone was not allowed. */
+  readonly onDeaf: () => void;
+  /** The turn is over, and whether the child was heard trying. */
+  readonly onDone: (heard: boolean) => void;
+}) {
+  // Kept from the turn's start, so a download that ends midway doesn't restart it.
+  const [ears, setEars] = useState<'off' | 'opening' | 'open'>(listens ? 'opening' : 'off');
+  const [limit] = useState(listens ? ms + listenerLagMs : ms);
   const [gone, setGone] = useState(0);
+  /** When the child was last heard trying. */
+  const heardAt = useRef<number>(undefined);
+  const listener = useRef<Listener>(undefined);
   const done = useEffectEvent(onDone);
+
+  const open = useEffectEvent(() => {
+    if (ears === 'off') return;
+    const expected = tokens(words)
+      .map(({ word }) => word)
+      .filter(Boolean);
+    listener.current = listen({
+      onStart: () => setEars('open'),
+      onHeard: (said) => {
+        const flags = heardWords(expected, said);
+        if (!passes('try', flags, said)) return;
+        heardAt.current = Date.now();
+        if (!flags.every(Boolean)) return;
+        listener.current?.cancel();
+        onDone(true);
+      },
+      onEnd: (failed) => {
+        listener.current = undefined;
+        setEars('off');
+        if (failed) onDeaf();
+      },
+    });
+  });
   useEffect(() => {
+    open();
+    return () => listener.current?.cancel();
+  }, []);
+
+  // The bar waits while the browser asks a grown-up about the microphone.
+  const waiting = ears === 'opening';
+  useEffect(() => {
+    if (waiting) return;
     const started = Date.now();
     const timer = setInterval(() => {
-      const passed = Date.now() - started;
-      setGone(Math.min(1, passed / ms));
-      if (passed < ms) return;
+      const now = Date.now();
+      const passed = now - started;
+      setGone(Math.min(1, passed / limit));
+      // A child still saying it is not cut off, but talk in the room can't hold the page forever.
+      const talking = heardAt.current !== undefined && passed < 2 * limit;
+      if (talking ? now - heardAt.current! < quietMs : passed < limit) return;
       clearInterval(timer);
-      done();
+      done(heardAt.current !== undefined);
     }, 100);
     return () => clearInterval(timer);
-  }, [ms]);
+  }, [waiting, limit]);
+
   return (
     <>
       <Stack gap="1" style={styles.turn}>
-        <Text role="label">🗣️ Your turn!</Text>
+        <Text role="label">{ears === 'open' ? '🎤 Your turn!' : '🗣️ Your turn!'}</Text>
         <Progress value={gone * 100} accessibilityLabel="Time to say it" />
       </Stack>
-      <Button tone="accent" size="lg" onPress={onDone}>
+      <Button tone="accent" size="lg" onPress={() => onDone(heardAt.current !== undefined)}>
         ✓ I said it!
       </Button>
     </>
@@ -250,10 +364,13 @@ type HowToRepeatValues = Pick<ReaderSettingsValues, 'echoSize' | 'echoWait' | 'e
 /** Asked before the first time, and from ⚙️ later: how much to read at a time, and how long to wait. */
 function HowToRepeat({
   settings,
+  listens,
   onStart,
   onClose,
 }: {
   readonly settings: HowToRepeatValues;
+  /** Whether the microphone will be used, so parents are told what it does. */
+  readonly listens: boolean;
   readonly onStart: (picked: HowToRepeatValues) => void;
   readonly onClose: () => void;
 }) {
@@ -274,6 +391,11 @@ function HowToRepeat({
             settings={picked}
             onChange={(changes) => setPicked({ ...picked, ...changes })}
           />
+          {listens ? (
+            <Text role="bodySm" tone="secondary">
+              {`🎤 ${voicePromise.beside}`}
+            </Text>
+          ) : null}
           <Button tone="accent" size="lg" onPress={() => onStart(picked)}>
             Let’s read!
           </Button>

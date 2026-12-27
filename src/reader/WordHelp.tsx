@@ -5,6 +5,12 @@ import { say } from '@/reading/speech';
 import { isNewWord, noteFor, soundParts, tokens } from '@/reading/words';
 import { wordToRead } from '@/theme/palette';
 
+/** On the web only; the iPhone app's pages don't follow the words yet. */
+function bringIntoView(word: unknown) {
+  if (typeof HTMLElement === 'undefined' || !(word instanceof HTMLElement)) return;
+  word.scrollIntoView?.({ block: 'center', inline: 'nearest', behavior: 'smooth' });
+}
+
 /**
  * A page's words, big enough to read together. With word help on, each word
  * is a button: a tap says it and opens its word card. `glowing` lights the
@@ -18,6 +24,7 @@ export function PageWords({
   saved,
   glowing,
   turn = false,
+  follow = false,
   secondary = false,
 }: {
   readonly text: string;
@@ -29,6 +36,8 @@ export function PageWords({
   /** One flag per word, true for the words heard so far. */
   readonly glowing?: readonly boolean[] | undefined;
   readonly turn?: boolean;
+  /** Scrolls the page so the glowing words can be seen, as on a laptop where the picture fills it. */
+  readonly follow?: boolean;
   /** For the line an answer added: read softer, in italics. */
   readonly secondary?: boolean;
 }) {
@@ -57,6 +66,7 @@ export function PageWords({
           <Words key={at}>
             {space}
             <Words
+              ref={follow && lit && glowing[at - 1] !== true ? bringIntoView : undefined}
               style={style}
               {...(press && {
                 accessibilityRole: 'button' as const,

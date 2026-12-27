@@ -968,6 +968,7 @@ function BookPage({
           saved={saved}
           glowing={glowing(line, 0)}
           turn={glow?.turn}
+          follow
           secondary
         />
       )}
@@ -978,6 +979,7 @@ function BookPage({
         saved={saved}
         glowing={glowing(text, inLine)}
         turn={glow?.turn}
+        follow
       />
     </Stack>
   );
