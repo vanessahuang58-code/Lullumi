@@ -12,9 +12,9 @@ import {
 import { strapOver, topHolding } from '@/avatar/holding';
 import { glowHair } from '@/avatar/glowArt';
 import { pieceFor } from '@/avatar/pieces';
-import { fillBoxes, ownAccessories, ownHairColors, prizeKey } from '@/prizes/prizes';
+import { fillBoxes, ownAccessories, ownHairColors, ownOutfits, prizeKey } from '@/prizes/prizes';
 
-import { buy, itemsFor, ownOutfits, Shop, shopItems, spent, wearItem } from './shop';
+import { buy, itemsFor, Shop, shopItems, spent, wearItem } from './shop';
 
 const cheap = shopItems[0]!;
 const dream = shopItems.at(-1)!;

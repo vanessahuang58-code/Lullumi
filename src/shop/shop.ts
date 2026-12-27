@@ -1,7 +1,7 @@
 import { Endpoint, Entity } from '@data-client/endpoint';
 
 import { wearOutfit, type LookValues } from '@/avatar/look';
-import { accessories, accessoriesFor, freeOutfits, kidLayers, type Kid } from '@/avatar/options';
+import { accessories, accessoriesFor, kidLayers, type Kid } from '@/avatar/options';
 import { shopHair, shopOutfits } from '@/avatar/shopItems';
 import { savedGoals, starsEarned } from '@/goals/goals';
 import { prizeKey, wearPrize } from '@/prizes/prizes';
@@ -45,15 +45,6 @@ export function wearItem(look: LookValues, { kind, name }: ShopItem): LookValues
   if (kind !== 'outfit') return wearPrize(look, { kind, name });
   const outfit = kidLayers[look.kid].outfits.findIndex((o) => o.name === name);
   return outfit === look.outfit ? look : wearOutfit(look, outfit);
-}
-
-/** The outfits the builder offers a kid: those from the shop that are the child's, then the free ones. */
-export function ownOutfits(kid: Kid, own: readonly string[]): readonly number[] {
-  const free = freeOutfits(kid);
-  const earned = kidLayers[kid].outfits.flatMap(({ name }, i) =>
-    !free.includes(i) && own.includes(prizeKey({ kind: 'outfit', name })) ? [i] : [],
-  );
-  return [...earned, ...free];
 }
 
 /** What the child got from the shop, with the stars each cost then. Nothing bought is ever lost. */
