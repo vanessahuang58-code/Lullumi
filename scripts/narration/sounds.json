@@ -232,7 +232,18 @@
     "<read> it out loud\\.": "ɹˈɛd",
     "and <read> me a story": "ɹˈiːd",
     "the <bow> is a pillow": "bˈaʊ",
-    "(^|\\. )\\W*<bow>(?=[.…])": "bˈaʊ"
+    "(^|\\. )\\W*<bow>(?=[.…])": "bˈaʊ",
+    "(gave|gives|give|giving) (a|an|his|her|their)( \\w+,?)* <bow>": "bˈaʊ",
+    "(hello to \\w+: with a|tongue with a|with a little|splashy|one) <bow>": "bˈaʊ",
+    "(one|small) <bows>": "bˈaʊz",
+    "thank you, and <bows>": "bˈaʊz",
+    "[Ww]ell <wound>": "wˈaʊnd",
+    "roots <wind>": "wˈaɪnd",
+    "book you['’]d <read>": "ɹˈɛd",
+    "[Ss]he <read>, soft": "ɹˈɛd",
+    "Magnificent <lives>": "lˈɪvz",
+    "start to the <close>": "klˈoʊz",
+    "soft, <content>,": "kəntˈɛnt"
   },
   "names": {
     "Olivia": "əlˈɪviə",

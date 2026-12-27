@@ -116,6 +116,22 @@ export function slottedSentences(text: string, name: string): string[] {
   return sentences(name === '' ? text : withNameSlot(text, name));
 }
 
+/**
+ * How a word said on its own was recorded, as when a child taps "Jars": in small
+ * letters, and the child's name as at the end of a sentence. Undefined for more words.
+ */
+function loneWord(sentence: string): string | undefined {
+  if (sentence.includes(' ')) return undefined;
+  if (sentence === nameSlot) return `${nameSlot}.`;
+  return sentence.toLowerCase().replaceAll("'", '’');
+}
+
+/** What a sentence's recording may be listed under, best first. */
+export function listedAs(sentence: string): readonly string[] {
+  const word = loneWord(sentence);
+  return word === undefined || word === sentence ? [sentence] : [sentence, word];
+}
+
 /** The slots that say the name, the most common first. */
 export const nameSlots = Object.keys(slotKeys);
 
@@ -154,7 +170,14 @@ export function partsFor(
   for (const sentence of slottedSentences(text, name)) {
     const printed = sentence.replaceAll(nameSlot, () => name);
     // The words as printed come first: a name can also be a word or friend in the story.
-    const pieces = recorded.lines.get(printed) ?? recorded.lines.get(sentence);
+    // A name alone is said as at a sentence's end, never as inside one.
+    const pieces = [printed, ...listedAs(sentence)]
+      .map(
+        (listed) =>
+          recorded.lines.get(listed) ??
+          (listed !== nameSlot && nameSlots.includes(listed) ? [listed] : undefined),
+      )
+      .find((found) => found !== undefined);
     if (pieces === undefined) return [{ words: text }];
     const unknownName = !nameKnown && pieces.some((piece) => slotKeys[piece] !== undefined);
     let part = parts.at(-1);
