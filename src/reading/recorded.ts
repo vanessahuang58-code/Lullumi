@@ -169,11 +169,12 @@ export function partsFor(
   for (const sentence of slottedSentences(text, name)) {
     const printed = sentence.replaceAll(nameSlot, () => name);
     // The words as printed come first: a name can also be a word or friend in the story.
+    // A name alone is said as at a sentence's end, never as inside one.
     const pieces = [printed, ...listedAs(sentence)]
       .map(
         (listed) =>
           recorded.lines.get(listed) ??
-          (listed !== nameSlot && listed in slotKeys ? [listed] : undefined),
+          (listed !== nameSlot && nameSlots.includes(listed) ? [listed] : undefined),
       )
       .find((found) => found !== undefined);
     if (pieces === undefined) return [{ words: text }];

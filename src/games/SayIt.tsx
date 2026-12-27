@@ -131,7 +131,7 @@ export function SayIt({ game, grade }: { readonly game: GameInfo; readonly grade
             variant="soft"
             size="lg"
             disabled={quiet}
-            accessibilityLabel={`Sound out ${word}`}
+            accessibilityLabel={`Say ${word} slowly`}
             onPress={() => say(word, { slow: true })}
           >
             🐢

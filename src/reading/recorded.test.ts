@@ -68,10 +68,10 @@ describe('a word said on its own', () => {
   });
 
   it('leaves words with no recording to the device', () => {
-    // Every file of the list ends with an empty entry.
+    // Each file of the list ends with an empty entry, which is no recording.
     const none: Recorded = { ...recorded, lines: linesOf({ '': [] }) };
     expect(partsFor(none, 'Jars break.', '')).toEqual([{ words: 'Jars break.' }]);
-    expect(partsFor(none, 'Jars', '')).toEqual([{ words: 'Jars' }]);
+    expect(partsFor(none, 'Constructor', '')).toEqual([{ words: 'Constructor' }]);
   });
 
   it('looks in the files that hold it', () => {

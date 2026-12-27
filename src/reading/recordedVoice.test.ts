@@ -37,6 +37,7 @@ const lines: Readonly<Record<string, readonly (string | number)[]>> = {
   'Rose nods.': ['c2'],
   'Fast asleep.': ['d1'],
   'Wide awake.': ['e1'],
+  jars: ['f1'],
 };
 
 /** What the site answers for each file asked for. */
@@ -106,6 +107,16 @@ describe('say with recordings', () => {
     expect(onDone.mock.calls).toEqual([['said']]);
     expect(speak).not.toHaveBeenCalled();
     expect(await isSpeaking()).toBe(false);
+  });
+
+  it('says a tapped word, and says it more slowly when asked', async () => {
+    say('Jars');
+    await started('heart/f1.mp3');
+    expect(element?.playbackRate).toBe(1);
+    say('Jars', { slow: true });
+    await waitFor(() => expect(played.length).toBeGreaterThan(1));
+    await waitFor(() => expect(element?.playbackRate).toBeLessThan(1));
+    expect(speak).not.toHaveBeenCalled();
   });
 
   it('reads slower and softer at night, near the end of the book', async () => {

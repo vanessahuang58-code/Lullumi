@@ -17,8 +17,9 @@ export { narrateAs } from './recordedVoice';
 /**
  * Says words out loud: with Lullumi's recorded storyteller when the words
  * were recorded (see `recorded.ts`), else with the device's own voice. Both
- * are free, and nothing leaves the device. `slow` stretches each sound, for
- * sounding a word out. The recordings are in English, so words in another `language` use the device's voice for it.
+ * are free, and nothing leaves the device. `slow` says them more slowly,
+ * for a word a child is learning. The recordings are in English, so words in
+ * another `language` use the device's voice for it.
  * Returns how to stop these words, which leaves any said after them alone.
  */
 export function say(
