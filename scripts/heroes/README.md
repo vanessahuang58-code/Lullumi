@@ -49,13 +49,28 @@ Most of our books have a dark line around everything. For those, `toon.py` does 
 - `python -m toon colors [pages]` makes the hairless pages, `python -m looks colors page,style,color,tone,glasses …` shows nine looks in `o.jpg`, and `python -m export colors` writes the pieces.
 - `looks_flat.py` is the same preview for flat books such as the butterfly one.
 - Heads must look right or straight ahead. When they look left, `mirror.py` turns the whole book around, as in `dragon.py`, or only the pages named. A page with writing on it, or in a book with moving details in `src/reader/moving/`, must be shown the right way round: name it in `MIRRORED`, as in `clouds.py`, and `export.py` turns it back.
-- A book can also say: `HEADS` for the outline of a face that is turned more than the others, `pale` for paper white that never belongs to a hand or ear, `PLAIN` for skin with shadows but no lines, such as a neck, `INKED` when brown lines are drawn on the skin, `tongue` for what in a `NOTSKIN` mouth is not skin, `EARAT` when ears sit differently on each page, `ENDS` for where the skull line ends on a page, `MORE` for hair the search misses, `WIPE` for leftovers on the face, `CLEAR` for background to fill in again, `SKIN` for hair or background that should be skin, `TOUCH` for a spot to paint with a color taken nearby, `LINES` for ink lines to draw last, `BROWS` when brows are so pale that everything inside their `KEEP` outlines must stay, `cloth` for the color of the clothes, so a loosely traced `BODY` moves to their real edge, `RIMS` for parts of them that `cloth` misses, and `FIRM` when a traced `BODY` keeps its edge beside the hair.
+- When what is behind the head is simple, `scene` makes it again, sheet by sheet: `egg.py` lays felt hills over a felt sky, each with the page's own colors and fibers and a line of stitches. LaMa only blurs such a background. It also takes away the soft shadow the old hair left around itself.
+- `egg.py` turns a dress into shorts (`CUT`): a notch between the legs and the flares beside them become ground again. `STAINS` covers spots where LaMa ran the color of the clothes into the ground.
+- For fuzzy skin, `WEAVE` gives the new skin the fibers of the face below it, `rind` finds skin in deep shade around the jaw, neck and hands, `LINED` says which brown lines on an `INKED` face to keep, `FAREAR` traces an ear that hair may cover, and `LOW` ends curls higher beside the jaw.
+- A book can also say: `HEADS` for the outline of a face that is turned more than the others, `pale` for paper white that never belongs to a hand or ear, `PLAIN` for skin with shadows but no lines, such as a neck, `INKED` when brown lines are drawn on the skin, `tongue` for what in a `NOTSKIN` mouth is not skin, `EARAT` when ears sit differently on each page, `ENDS` for where the skull line ends on a page, `MORE` for hair the search misses, `WIPE` for leftovers on the face, `CLEAR` for background to fill in again, `SKIN` for hair or background that should be skin, `TOUCH` for a spot to paint with a color taken nearby, `LINES` for ink lines to draw last, `BROWS` when brows are so pale that everything inside their `KEEP` outlines must stay, `cloth` for the color of the clothes, so a loosely traced `BODY` moves to their real edge, `RIMS` for parts of them that `cloth` misses, `FIRM` when a traced `BODY` keeps its edge beside the hair, and `ASIDE` for how far to move curls outward beside the far eye when a head is turned more than most.
 - A page that shows the child from behind can borrow the child from another page: `restaged` in `forest.py` does that.
 - The child in the galaxy book wears a hearing aid, which not every visitor does. `plain_ears` in `galaxy.py` draws a plain ear over it before anything else.
 - On a strongly colored background, `sky` says which colors are never the child, or a fringe of it stays around ears and hands.
 
+## Books that look like real toys
+
+`hush.py` is a stuffed-toy book without ink lines. It still goes through `toon.py`, with these settings:
+
+- `YARN` is how thick a thread is on this head. `yarn.py` then draws all seven hairstyles as woolen yarn.
+- `GRAIN` gives new skin the fuzz of felt, and `LIGHTING` tints the six tones like the light in the book.
+- `SOLID` traces arms and legs exactly. Color alone can't find them in front of ground of nearly the same color.
+- `HIDE` masks the rest of the child while the background is filled. Without it the colors of the clothes spill into it.
+- `EYES` says where brows, lashes and mouth may be, so crumbs of hair beside the face are not kept.
+- `WORN` keeps the clothes out of the cleared background, `SEEN` and `FEATHER` blend new skin softly into the old, and `FRAMES` sets how thick the glasses are.
+
 ## What went wrong before
 
+- Hair is drawn once, so a style that fits one head can hang loose on a head that is turned more. Big curls must end where the far cheek is widest. `rows.py` shows styles on every page of a book, large enough to see this: look at all of them after any change to the hair.
 - Fill the background with the whole child and the friends beside them masked, at 0.4 size, then put the friends back from the original. Masking the hair alone leaves ghosts of it.
 - A mask with holes at the eyes or mouth lets hair behind the head show through them.
 - Brown shoes, orange fur and wooden handles pass for skin. `REACH` and `NOTSKIN` keep them out.

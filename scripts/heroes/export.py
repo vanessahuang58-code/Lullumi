@@ -17,6 +17,7 @@ Z = toon.Z if TOON else flat.Z
 DOWN = B.DOWN if TOON else 0
 COLORS = ("black", "dark", "light", "red", "blonde")
 # where things stand before the hair, on the head's own page
+# Where the hair of the flat book can reach; the other books trace only what stands before it.
 PAD = np.array([(480, 150), (1080, 150), (1080, 860), (480, 860)], float)
 
 
@@ -88,13 +89,10 @@ def _page(p, save):
         k, mask = toon.toned(B, p, a, i)
         save(f"skin-{p:02d}-{i}", cut(k, soft(mask), b))
     n = cv2.imread(O + f"near{p}.png", 0)
-    q = np.zeros(sh, np.uint8)
-    cv2.fillPoly(
-        q,
-        [np.int32(toon.put(PAD, AT[p]))],
-        1,
-    )
-    n = n * q
+    if not TOON:
+        q = np.zeros(sh, np.uint8)
+        cv2.fillPoly(q, [np.int32(toon.put(PAD, AT[p]))], 1)
+        n = n * q
     if n.max() > 0:
         b = crop(n)
         pg["near"] = box(b)

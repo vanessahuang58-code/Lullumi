@@ -16,8 +16,10 @@ export const heroBooks: ReadonlyMap<string, () => Drawn> = new Map([
   ['day-the-colors-got-mixed-up', () => drawn(import('./day-the-colors-got-mixed-up.json'))],
   ['dinosaur-who-ate-the-homework', () => drawn(import('./dinosaur-who-ate-the-homework.json'))],
   ['dragon-who-only-blew-bubbles', () => drawn(import('./dragon-who-only-blew-bubbles.json'))],
+  ['easter-egg-mystery', () => drawn(import('./easter-egg-mystery.json'))],
   ['forest-that-forgot-to-glow', () => drawn(import('./forest-that-forgot-to-glow.json'))],
   ['great-galaxy-bubble', () => drawn(import('./great-galaxy-bubble.json'))],
   ['hero-school-test-day', () => drawn(import('./hero-school-test-day.json'))],
+  ['hush-goes-the-wheat', () => drawn(import('./hush-goes-the-wheat.json'))],
   ['journey-of-a-raindrop', () => drawn(import('./journey-of-a-raindrop.json'))],
 ]);

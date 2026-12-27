@@ -141,6 +141,8 @@ export const world = {
  */
 export const starringBooks: readonly string[] = [
   'sock-monster-who-wanted-a-pair',
+  'hush-goes-the-wheat',
+  'easter-egg-mystery',
   'great-galaxy-bubble',
   'dinosaur-who-ate-the-homework',
   'collected-clouds',
