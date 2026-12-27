@@ -162,8 +162,8 @@ def faults(args):
                 found.append(('open waist', (0, round(rows['waist'] - 14 + y / SCALE), 0, 0), 1))
                 break
 
-    # The neck stands up out of the collar, solid all the way to the chin.
-    neck = np.abs(c.rgb[row(rows['chin'] - 4) : row(rows['chin'] + 4)] - SKIN).sum(2) < 90
+    # The neck stands up out of the collar, solid all the way to the chin. A turtleneck covers its foot.
+    neck = np.abs(c.rgb[row(rows['chin'] - 14) : row(rows['chin'] + 4)] - SKIN).sum(2) < 90
     if neck.sum(1).max() < 14 * SCALE:
         found.append(('no neck under the chin', (0, rows['chin'], 0, 0), int(neck.sum(1).max())))
 
