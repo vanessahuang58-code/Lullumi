@@ -40,8 +40,10 @@ def save(name, im, q=86, flip=False):
 
 
 def sheet(s):
-    if s == "glasses":
-        ims = {"black": toon.Hair(B).glasses() if TOON else flat.glasses()[1]}
+    glasses = s.startswith("glasses")
+    if glasses:
+        p = int(s[8:]) if s != "glasses" else None
+        ims = {"black": toon.Hair(B).glasses(p) if TOON else flat.glasses()[1]}
     else:
         ims = {c: im[1] for c, im in drawn(s).items()}
     x0, y0, x1, y1 = crop(ims["black"][..., 3], 4)
@@ -53,7 +55,7 @@ def sheet(s):
     for c, im in ims.items():
         t = im[y0:y1, x0:x1].astype(np.float32)
         k = cv2.resize(t, (b[2], b[3]), interpolation=cv2.INTER_AREA)
-        save(f"hair-{s}-{c}" if s != "glasses" else "glasses", k, 90)
+        save(s if glasses else f"hair-{s}-{c}", k, 90)
     return s, [int(v) for v in b]
 
 
@@ -65,7 +67,7 @@ def page(p):
     if flip:
         for b in [
             *(pg[k] for k in ("skin", "near", "hand") if k in pg),
-            *sum(pg["back"].values(), []),
+            *sum(pg.get("back", {}).values(), []),
         ]:
             b[0] = W - b[0] - b[2]
         pg["mirrored"] = True
@@ -73,6 +75,14 @@ def page(p):
 
 
 def _page(p, save):
+    if p in getattr(B, "PLACES", {}):
+        a = cv2.imread(O + f"bald{p}.png")
+        save(f"page-{p:02d}", a, 88)
+        b = crop(cv2.imread(O + f"skin{p}.png", 0))
+        for i in range(len(TONES)):
+            k, m = toon.toned(B, p, a, i)
+            save(f"skin-{p:02d}-{i}", cut(k, soft(m), b))
+        return {"skin": box(b)}
     if p not in AT:
         save(f"page-{p:02d}", cv2.imread(B.B % p), 90)
         return {}
@@ -128,10 +138,14 @@ if __name__ == "__main__":
     shutil.rmtree(D, ignore_errors=True)
     os.makedirs(D)
     P = range(1, B.COUNT + 1)
+    # a page whose glasses have arms of their own
+    own = {p: f"glasses-{p:02d}" for p in getattr(B, "ARMSAT", {})}
     with Pool(4) as e:
-        got = e.map(job, [*P, *STYLES, "glasses"], chunksize=1)
+        got = e.map(job, [*P, *STYLES, "glasses", *own.values()], chunksize=1)
     n = len(P)
     sheets = dict(got[n:])
+    for p, name in own.items():
+        got[p - 1]["glasses"] = sheets.pop(name)
     F = f"{R}/src/heroes/books/{ID}.json"
     pieces = {
         f[:-5]: hashlib.sha256(open(f"{D}/{f}", "rb").read()).hexdigest()[:10]

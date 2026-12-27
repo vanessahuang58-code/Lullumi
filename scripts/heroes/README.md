@@ -38,7 +38,7 @@ Run everything from a work folder outside the repository. LaMa needs a torch old
 4. **Make the pages.** `python butterfly.py [pages]` writes the hairless pages and masks. `looks.py page,style,color,tone,glasses …` tries hair on them.
 5. **Draw the hair.** `flat.py` draws it in this book's flat style, and `hair.py` in the dinosaur book's outlined style.
 6. **Export.** `python export.py butterfly` writes the pieces and the JSON. Run Prettier on the JSON, add the book to `src/heroes/books/index.ts` and to `starringBooks` in `src/info/content.ts`, and run `yarn jest src/heroes`.
-7. **Look.** `closeup.py <story id> "('big',0,5,0,1)" page,x,y,size …` shows the finished layers. Check every page in the darkest skin with black hair, the fairest skin with blonde hair, no hair, and glasses. Then `walk.mjs` reads the whole book in the built site.
+7. **Look.** `closeup.py <story id> "('big',0,5,0,1)" page,x,y,size …` shows the finished layers. Check every page in the darkest skin with black hair, the fairest skin with blonde hair, no hair, and glasses. Then `walk.mjs` reads the whole book in the built site. It sets the clock to noon, because at night a book waits for its narrator.
 
 ## Outlined cartoon books
 
@@ -69,6 +69,14 @@ Most of our books have a dark line around everything. For those, `toon.py` does 
 - `SOLID` traces arms and legs exactly. Color alone can't find them in front of ground of nearly the same color.
 - `HIDE` masks the rest of the child while the background is filled. Without it the colors of the clothes spill into it.
 - `EYES` says where brows, lashes and mouth may be, so crumbs of hair beside the face are not kept.
+- `CLAY` is how thick a lock of modeling clay is, and `BALL` how big a clay curl is. `clay.py` then sculpts all seven hairstyles and the glasses, lit from the same side as the page.
+- `FAR` is for a bald head that is much bigger than the face: the new skin goes on from the nearest cheek, and under the ear. `EYED` traces the eyes, so their whites and lids keep their colors, and `ARMSAT = {page: arms}` gives a page glasses of its own, such as short arms on a head seen from the front (`robot.py`).
+- `CLOTH` is how big a printed flower on cotton hair is, and `YOYO` how big a gathered cotton circle is. `cloth.py` then sews all seven hairstyles from flower print, with stitches along the edge (`quilt.py`). `DRESSED` says that clothes of the hair's color are never hair, and `BROWV` how dark a brow is.
+- `CRAYON` is how thick a wax crayon stroke is. `crayon.py` then scribbles all seven hairstyles, and `scribble` puts light strokes on new skin (`jelly.py`). `LOOPS` lets the search find thin curls that stick out of the old hair, `INKS` leaves only the grain beside real ink unpainted, and `LEAST` is the least width of skin to repaint where the hair was.
+- `SCRATCH` is the width of one scratch on this head. `scratch.py` then scratches all seven hairstyles out of a dark shape, line by line, like glowing scratch art (`sleep.py`).
+- `PLACES` names the pages that show only an arm or a leg, each with a point of plain skin. They get the child's skin and nothing else. `rind` finds light on the edge of skin that is too pale for `tan`, and `RIMS` keeps a neck in front of long hair.
+- In crayon books the ink has gaps. `limbs` in `jelly.py` then keeps to traced outlines, or the skin color runs into the room. A neck in deep shade is lightened first (`lit`), or it stays brown under a fair face.
+- A painted child who wears glasses loses them before anything else (`unspectacled` in `quilt.py`). Inside the face, blur the skin over the frames; give LaMa only what is outside it, with the whole face masked, or it draws the frames again from their ends.
 - `WORN` keeps the clothes out of the cleared background, `SEEN` and `FEATHER` blend new skin softly into the old, and `FRAMES` sets how thick the glasses are.
 
 ## What went wrong before

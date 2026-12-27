@@ -20,9 +20,16 @@ export const heroBooks: ReadonlyMap<string, () => Drawn> = new Map([
   ['easter-egg-mystery', () => drawn(import('./easter-egg-mystery.json'))],
   ['forest-that-forgot-to-glow', () => drawn(import('./forest-that-forgot-to-glow.json'))],
   ['great-galaxy-bubble', () => drawn(import('./great-galaxy-bubble.json'))],
+  ['great-jelly-wobble', () => drawn(import('./great-jelly-wobble.json'))],
   ['haunted-house-pumpkin-street', () => drawn(import('./haunted-house-pumpkin-street.json'))],
   ['hero-school-test-day', () => drawn(import('./hero-school-test-day.json'))],
   ['hush-goes-the-wheat', () => drawn(import('./hush-goes-the-wheat.json'))],
   ['journey-of-a-raindrop', () => drawn(import('./journey-of-a-raindrop.json'))],
   ['mermaid-who-lost-her-voice', () => drawn(import('./mermaid-who-lost-her-voice.json'))],
+  ['moonmoths-lost-lullaby', () => drawn(import('./moonmoths-lost-lullaby.json'))],
+  [
+    'robot-who-couldnt-follow-instructions',
+    () => drawn(import('./robot-who-couldnt-follow-instructions.json')),
+  ],
+  ['why-do-we-sleep', () => drawn(import('./why-do-we-sleep.json'))],
 ]);

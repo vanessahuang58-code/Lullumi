@@ -16,6 +16,8 @@ interface HeroPage {
   readonly head: readonly number[];
   /** The same for glasses, where a head seen from the front needs its own place for them. */
   readonly eyes?: readonly number[];
+  /** This page's own glasses, where the usual ones would reach past the ear. */
+  readonly glasses?: Box;
   /** On a page whose child looks left, `head` is its place in a mirror. */
   readonly mirrored?: boolean;
   readonly skin: Box;
@@ -30,6 +32,12 @@ interface HeroPage {
   readonly back: Readonly<Partial<Record<HeroHair, readonly Box[]>>>;
 }
 
+/** A page that shows only an arm or a leg of the child, or nothing of the child at all. */
+interface HeadlessPage {
+  readonly head?: undefined;
+  readonly skin?: Box;
+}
+
 /** A book's pieces, as the scripts in scripts/heroes/ write them. */
 export interface HeroDrawings {
   /** Close views of the child: the page (from 1), then the square on it, [x, y, side]. */
@@ -38,8 +46,7 @@ export interface HeroDrawings {
   readonly outfits?: readonly string[];
   readonly glasses: Box;
   readonly hair: Readonly<Partial<Record<HeroHair, Box>>>;
-  /** Every page, with nothing for one the child isn't on. */
-  readonly pages: readonly (HeroPage | { readonly head?: undefined })[];
+  readonly pages: readonly (HeroPage | HeadlessPage)[];
   /** Each piece's fingerprint, by its name in assets/heroes/<story id>/. */
   readonly pieces: Readonly<Record<string, string>>;
 }
@@ -86,7 +93,9 @@ export class HeroArt {
     const place = pages[page]!;
     const nn = String(page + 1).padStart(2, '0');
     const whole = this.piece(`page-${nn}`, [0, 0, heroPageSide, heroPageSide]);
-    if (!place.head) return [whole];
+    if (!place.head) {
+      return place.skin ? [whole, this.piece(`skin-${nn}-${look.skin}`, place.skin)] : [whole];
+    }
     const color = heroHairColors[look.hairColor]!;
     const second = look.outfit === 1 && place.outfit !== undefined;
 
@@ -100,7 +109,12 @@ export class HeroArt {
       ...(second && place.bare ? [this.piece(`bare-${nn}-${look.skin}`, place.bare)] : []),
       ...(back ? [this.piece(`back-${nn}-${backAt}-${look.hair}-${color}`, back[backAt]!)] : []),
       ...(look.glasses
-        ? [this.worn('glasses', glasses, { ...place, head: place.eyes ?? place.head })]
+        ? [
+            this.worn(place.glasses ? `glasses-${nn}` : 'glasses', place.glasses ?? glasses, {
+              ...place,
+              head: place.eyes ?? place.head,
+            }),
+          ]
         : []),
       ...(front ? [this.worn(`hair-${look.hair}-${color}`, front, place)] : []),
       ...(place.near ? [this.piece(`near-${nn}`, place.near)] : []),
