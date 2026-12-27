@@ -265,14 +265,17 @@ function Raised({ by, children }: { readonly by: number; readonly children: Reac
   );
 }
 
+/** The hair's own colour under flames, so no line of brown or black shows at an edge of the fire. */
+const emberHair = '#F28C2E';
+
 /** The hairstyle's sheet, with the hair tucked in if a hat is over it. */
-function headSheet(look: LookValues, hat: boolean) {
+function headSheet(look: LookValues, hat: boolean, magic: HairMagic | undefined) {
   const sheets = kidSheets[look.kid];
   return {
     source: (hat ? sheets.hairUnderHat : sheets.hair)[look.hairStyle]!,
     box: kidLayers[look.kid].heads[look.hairStyle]!,
     count: headFrame.count,
-    hair: hairColors[look.hairColor]![1],
+    hair: magic === 'fire' ? emberHair : hairColors[look.hairColor]![1],
   };
 }
 
@@ -346,7 +349,7 @@ function HairBehind({
   readonly hat: boolean;
   readonly magic: HairMagic | undefined;
 }) {
-  const { hair, ...sheet } = headSheet(look, hat);
+  const { hair, ...sheet } = headSheet(look, hat, magic);
   return (
     <>
       <Frame {...sheet} index={headFrame.hairBehind} tint={hair} />
@@ -370,7 +373,7 @@ function Head({
   readonly still: boolean;
   readonly earring: Accessory | undefined;
 }) {
-  const { hair, ...sheet } = headSheet(look, hat);
+  const { hair, ...sheet } = headSheet(look, hat, magic);
   const skin = skinTones[look.skin]![1];
   const face = faces[look.kid][look.faceShape]!;
   const { box } = face;
