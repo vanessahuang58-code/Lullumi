@@ -127,6 +127,12 @@ import boyTopTropicalShirt from '@/assets/avatar/kids/boy/top-tropical-shirt.web
 import boyTopTropicalShirtPattern from '@/assets/avatar/kids/boy/top-tropical-shirt-pattern.webp';
 import boyTopStripedPolo from '@/assets/avatar/kids/boy/top-striped-polo.webp';
 import boyTopStripedPoloPattern from '@/assets/avatar/kids/boy/top-striped-polo-pattern.webp';
+import boyTopSlateSuitJacket from '@/assets/avatar/kids/boy/top-slate-suit-jacket.webp';
+import boyTopSlateSuitJacketPattern from '@/assets/avatar/kids/boy/top-slate-suit-jacket-pattern.webp';
+import boyTopCableSweater from '@/assets/avatar/kids/boy/top-cable-sweater.webp';
+import boyTopCableSweaterPattern from '@/assets/avatar/kids/boy/top-cable-sweater-pattern.webp';
+import boyTopTurtleneck from '@/assets/avatar/kids/boy/top-turtleneck.webp';
+import boyTopTurtleneckPattern from '@/assets/avatar/kids/boy/top-turtleneck-pattern.webp';
 import boyTopWolfPoloLook from '@/assets/avatar/kids/boy/top-wolf-polo-look.webp';
 import boyTopWolfPoloLookPattern from '@/assets/avatar/kids/boy/top-wolf-polo-look-pattern.webp';
 import boyTopKarateUniform from '@/assets/avatar/kids/boy/top-karate-uniform.webp';
@@ -155,6 +161,8 @@ import boyBottomPleatedShorts from '@/assets/avatar/kids/boy/bottom-pleated-shor
 import boyBottomPleatedShortsPattern from '@/assets/avatar/kids/boy/bottom-pleated-shorts-pattern.webp';
 import boyBottomLinenPants from '@/assets/avatar/kids/boy/bottom-linen-pants.webp';
 import boyBottomLinenPantsPattern from '@/assets/avatar/kids/boy/bottom-linen-pants-pattern.webp';
+import boyBottomCheckedTrousers from '@/assets/avatar/kids/boy/bottom-checked-trousers.webp';
+import boyBottomCheckedTrousersPattern from '@/assets/avatar/kids/boy/bottom-checked-trousers-pattern.webp';
 import boyBottomJoggers from '@/assets/avatar/kids/boy/bottom-joggers.webp';
 import boyBottomJoggersPattern from '@/assets/avatar/kids/boy/bottom-joggers-pattern.webp';
 import boyBottomShorts from '@/assets/avatar/kids/boy/bottom-shorts.webp';
@@ -739,6 +747,9 @@ export const kidSheets: Readonly<Record<Kid, KidSheets>> = {
       { sheet: boyTopLeatherJacket, pattern: boyTopLeatherJacketPattern },
       { sheet: boyTopTropicalShirt, pattern: boyTopTropicalShirtPattern },
       { sheet: boyTopStripedPolo, pattern: boyTopStripedPoloPattern },
+      { sheet: boyTopSlateSuitJacket, pattern: boyTopSlateSuitJacketPattern },
+      { sheet: boyTopCableSweater, pattern: boyTopCableSweaterPattern },
+      { sheet: boyTopTurtleneck, pattern: boyTopTurtleneckPattern },
       { sheet: boyTopWolfPoloLook, pattern: boyTopWolfPoloLookPattern },
       { sheet: boyTopKarateUniform, pattern: boyTopKarateUniformPattern },
       { sheet: boyTopPirateOutfit, pattern: boyTopPirateOutfitPattern },
@@ -755,6 +766,7 @@ export const kidSheets: Readonly<Record<Kid, KidSheets>> = {
       { sheet: boyBottomSkinnyJeans, pattern: boyBottomSkinnyJeansPattern },
       { sheet: boyBottomPleatedShorts, pattern: boyBottomPleatedShortsPattern },
       { sheet: boyBottomLinenPants, pattern: boyBottomLinenPantsPattern },
+      { sheet: boyBottomCheckedTrousers, pattern: boyBottomCheckedTrousersPattern },
       { sheet: boyBottomJoggers, pattern: boyBottomJoggersPattern },
       { sheet: boyBottomShorts, pattern: boyBottomShortsPattern },
       { sheet: boyBottomSportShorts, pattern: boyBottomSportShortsPattern },

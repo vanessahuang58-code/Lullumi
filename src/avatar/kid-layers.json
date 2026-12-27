@@ -544,6 +544,31 @@
         "box": [70.0, 218.0, 210.0, 242.0]
       },
       {
+        "name": "Slate suit jacket",
+        "color": "#5F7288",
+        "bottom": "Suit pants",
+        "shoes": "Loafers",
+        "pocket": true,
+        "bottomColor": "#5F7288",
+        "box": [68.0, 218.0, 214.0, 248.0]
+      },
+      {
+        "name": "Cable sweater",
+        "color": "#B3262E",
+        "bottom": "Slacks",
+        "shoes": "Adventure boots",
+        "pocket": true,
+        "box": [68.0, 218.0, 216.0, 248.0]
+      },
+      {
+        "name": "Turtleneck",
+        "color": "#2B2832",
+        "bottom": "Checked trousers",
+        "shoes": "Loafers",
+        "pocket": true,
+        "box": [68.0, 218.0, 214.0, 248.0]
+      },
+      {
         "name": "Wolf polo look",
         "color": "#2B3557",
         "bottom": "Rolled chinos",
@@ -746,6 +771,11 @@
         "name": "Linen pants",
         "color": "#F5F1E8",
         "box": [90.0, 372.0, 198.0, 286.0]
+      },
+      {
+        "name": "Checked trousers",
+        "color": "#8E8E98",
+        "box": [88.0, 374.0, 202.0, 286.0]
       },
       {
         "name": "Joggers",
