@@ -35,6 +35,8 @@ export interface Outfit {
   readonly from?: 'shop' | 'prize';
   /** Whether its hands rest in the pockets. */
   readonly pocket?: boolean;
+  /** With a cape or a wide skirt behind the arm: where the bare arm comes out, and the slope of the cuff. */
+  readonly wrist?: { readonly x: number; readonly y: number; readonly slope: number };
 }
 
 /** Trousers, shorts or a skirt. */
@@ -184,7 +186,7 @@ export const eyeColors: readonly Named[] = [
 export const smiles = ['Sweet', 'Happy', 'Big grin', 'Cheeky', 'Surprised', 'Shy'] as const;
 
 /** Face shapes, in the order of each kid's `faces` in ./art. */
-export const faceShapes = ['Round', 'Wide cheeks', 'Slim', 'Angular', 'Soft oval'] as const;
+export const faceShapes = ['Round', 'Wide cheeks', 'Slim', 'Angular'] as const;
 
 /** How tall the kid stands: its name and its size on the stage. */
 export const heights = [

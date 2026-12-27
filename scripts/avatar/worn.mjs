@@ -174,14 +174,11 @@ const pieces = {
       )
       .join('')}
     <path d="M-.145 .14 C-.15 .2 -.12 .26 -.06 .285" fill="none" stroke="#FFF1C0" stroke-width=".016" stroke-linecap="round"/>`,
-  // One small stone in four silver claws, flat on the lobe.
+  // One small round stone inside the lobe, inked and shaded flat like the ear.
   stud: `
-    <ellipse cx=".012" cy=".045" rx=".085" ry=".08" fill="#4A2418" opacity=".3" filter="url(#soft)"/>
-    <circle cx="0" cy=".03" r=".082" fill="#C9CEDB" stroke="#4B4A5E" stroke-width=".018"/>
-    <path d="M-.056 .03 L-.03 -.022 L.03 -.022 L.056 .03 L.03 .082 L-.03 .082Z" fill="#EAF6FF"/>
-    <path d="M-.056 .03 L-.03 -.022 L-.012 .03Z M.03 .082 L-.03 .082 L0 .045Z" fill="#A9CBEA"/>
-    <path d="M.056 .03 L.03 -.022 L.012 .03Z" fill="#D3C8F2"/>
-    <path d="M-.028 -.038 L-.018 -.012 L.008 -.002 L-.018 .008 L-.028 .034 L-.038 .008 L-.064 -.002 L-.038 -.012Z" fill="#fff"/>`,
+    <circle cx=".06" cy=".05" r=".046" fill="#EEF3FF" stroke="#2B1A24" stroke-width=".018"/>
+    <path d="M.02 .062 A.041 .041 0 0 0 .1 .062 A.052 .052 0 0 1 .02 .062Z" fill="#B3BFE6"/>
+    <circle cx=".045" cy=".036" r=".012" fill="#fff"/>`,
   blackShades: browline(),
   aviators: aviators(),
   wrapShades: wrap(),
