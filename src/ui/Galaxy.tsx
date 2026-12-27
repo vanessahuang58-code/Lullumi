@@ -97,8 +97,8 @@ const styles = StyleSheet.create({
   },
   friends: {
     position: 'absolute',
-    height: '94%',
-    top: '3%',
+    height: '74%',
+    top: '13%',
     aspectRatio: scene.width / scene.height,
     alignSelf: 'center',
   },

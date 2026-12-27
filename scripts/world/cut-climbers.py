@@ -137,10 +137,10 @@ day = (
     / 255
 )
 K = 1.25
-k = 0.8 * K
-t = np.radians(3.0)
+k = 0.7 * K
+t = np.radians(4.5)
 P = np.array([195, 225.0])
-Q = np.array([194, 336.0]) * K
+Q = np.array([196, 338.0]) * K
 Rm = k * np.array([[np.cos(t), np.sin(t)], [-np.sin(t), np.cos(t)]])
 
 
@@ -179,8 +179,8 @@ marks = smooth(src[..., 0] - src[..., 2], 0.45, 0.65) * poly(
     [(955, 440), (1025, 395), (1045, 465), (1025, 490), (955, 490)]
 )
 ml = np.maximum(ml, marks)
-k2 = 0.8 * K
-lr, la = put(lc * ml[..., None], ml, k2 * np.eye(2), np.array([1008, 418.0]), np.array([905, 672.0]) * K)
+k2 = 0.7 * K
+lr, la = put(lc * ml[..., None], ml, k2 * np.eye(2), np.array([1008, 418.0]), np.array([927, 695.0]) * K)
 lu = (lr / np.maximum(la, 1e-3)[..., None]).clip(0, 1) * 0.96 + light * 0.04
 lumi = np.dstack([lu, la]).clip(0, 1)
 
