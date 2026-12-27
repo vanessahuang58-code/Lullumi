@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'In Brazil, in June, there’s a big party with little flags.',
-  'Everyone wears straw hats. Lucas’s hat is much too big!',
-  'The music starts. Time for the big square dance!',
-  '“Swing!” Lucas’s hat falls over his eyes. Bump!',
-  'Lucas turns the wrong way. Everyone follows him!',
-  'Round and round! Everyone ends up in a big tangle.',
-  '“I spoiled the dance,” says Lucas.',
-  '{name} sees two strings tucked inside the hat.',
-  'They tie the strings under his chin. The hat stays on!',
-  'They dance again. Swing, turn, clap! Perfect!',
-  'Then everyone eats corn cake by the big fire.',
-  'Lumi dances in a tiny hat. “Look, a fox!”',
+  '{name} and Lumi are in Brazil. It is June, and there’s a big party! There are little flags, a big fire and yummy food made from corn.',
+  'Everyone wears a straw hat for the dance. Lucas wears his grandpa’s hat. It’s much too big for him!',
+  'The music starts. A man calls out what to do, and everyone does it. It’s time to dance!',
+  '“Swing!” calls the man. Lucas swings, and the big hat falls down over his eyes. He can’t see! Bump!',
+  '“Turn!” calls the man. Lucas still can’t see, so he turns the wrong way. He is first in line, so everyone follows him!',
+  'Round and round they go. Now everyone is in a big tangle!',
+  '“I spoiled the dance,” says Lucas. He is sad.',
+  '{name} looks inside the big hat. There are two strings in there! What are they for?',
+  'The strings are there to hold the hat on! They tie them under Lucas’s chin. Now the hat can’t fall down.',
+  'They try the dance again. Swing, turn, clap! Now Lucas can see, and he goes the right way. It’s perfect!',
+  'After the dance, they sit by the big fire and eat corn cake. Yum!',
+  'Then Lumi comes out to dance in a tiny straw hat. “Look, a fox!” they all call. Everyone laughs and claps!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

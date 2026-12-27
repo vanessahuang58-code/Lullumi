@@ -18,34 +18,34 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name} lies on the grass. “Why is the sky blue?”',
-  'Five tiny bots pop out. Ludo can’t stop bouncing. “Bots, GO!”',
-  'Rivet zooms toward the sun. “What color are you?”',
-  'Pim rides a beam of sunlight all the way down.',
-  'Ludo bounces right off the air! Boing! Now that’s useful!',
-  'Sunlight hits the air, and blue bounces everywhere!',
-  'Dabble shows it: sunlight has every color inside.',
-  '“Bot report!” says Tock. “Air bounces blue the most!”',
-  '{name} has one more. “Why is the sunset orange?”',
-  'At sunset, light goes a long way through air.',
-  'Blue bounces away. Orange and red get through!',
-  'Four bots sleep in {name}’s pocket. Ludo boings, then snores.',
+  '{name} lies on the grass and looks up. “Why is the sky blue?”',
+  'Click! The toy box opens. Five tiny robots zip out! They are called bots, and they love to answer questions. One bot, Ludo, can’t stop bouncing. “Bots, GO!”',
+  'Rivet is a rocket bot. He flies up to ask the sun. He stays far away, because the sun is very hot! “Sun, what color is your light?”',
+  'Pim jumps on a beam of sunlight. It’s like a slide! Pim rides it all the way down from the sun. Wheee!',
+  'Ludo jumps up into the air and bounces around. Boing! The air is full of tiny bits, too small to see. Ludo is bouncing off them!',
+  'Light bounces off those tiny bits too! And blue light bounces the most. It bounces all over the sky!',
+  'But where does the blue come from? Dabble holds up a special piece of glass. Sunlight goes in, and a rainbow comes out! Sunlight has every color inside it.',
+  '“Here’s the answer!” says Tock. “Sunlight has all the colors in it. The air bounces the blue all around. So when you look up, you see blue everywhere!”',
+  '{name} has one more question. “Then why is the sky orange when the sun goes down?”',
+  '“When the sun is low, its light has a long way to go,” says Tock. “It goes through a lot more air to get to you.”',
+  '“On the way, the blue light bounces off and gets lost. The orange and red light keep on going. So that’s what you see!”',
+  'Now it’s bedtime. Five tired bots curl up in {name}’s pocket. Four go to sleep. Ludo goes boing, boing… and then Ludo sleeps too.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
 const step3: PageTexts = [
-  '{name} lies on the warm grass and looks up, up, up. “Why is the sky blue?”',
-  'Click! The toy box flips open. Five tiny bots zip out in a row, except Ludo, who can’t stop bouncing. “Bots, GO!”',
-  'Rivet the rocket bot zooms toward the sun, staying very far away. “Sun, what color is your light?”',
-  'Pim jumps onto a beam of sunlight and rides it all the way down to Earth. Wheee!',
-  'All that bouncing pays off! Ludo dives into the air and bounces off tiny bits too small to see. Boing! Boing!',
-  'When sunlight hits those tiny bits, the blue light bounces off in every direction, much more than red.',
-  'Dabble holds up a glass prism. Out comes a stripe of colors! Sunlight looks white, but every color is mixed inside.',
-  '“Bot report!” beeps Tock. “Sunlight has all the colors. Air bounces the blue all over. So blue comes from everywhere!”',
-  '{name} thinks. “Then why is the sunset orange?” Tock spins around. “New question received!”',
-  'In the evening, the sun is low. Its light has to travel sideways through lots and lots of air.',
-  'On that long trip, the blue bounces away. Orange and red make it all the way to {name}’s eyes.',
-  'Five tired bots curl up in {name}’s pocket. Four power down. Ludo goes boing… boing… b-o-i-n-g… and snores.',
+  '{name} lies on the warm grass and looks up, up, up. The sky is so big and so blue! “Why is the sky blue?”',
+  'Click! The toy box flips open. Out zip five tiny robots called bots, who love to answer questions. One of them, Ludo, can’t stop bouncing. “Bots, GO!”',
+  'Rivet the rocket bot zooms toward the sun. He stays far away, because the sun is very hot. “Sun, what color is your light?”',
+  'Pim jumps onto a beam of sunlight and rides it all the way down to Earth, like a giant slide. Wheee!',
+  'All that bouncing pays off! Air is full of tiny bits, too small to see. Ludo dives in and bounces off them. Boing! Boing!',
+  'Sunlight bounces off those tiny bits too! And blue light bounces much more than red. It bounces off in every direction, all over the sky.',
+  'But where does the blue come from? Dabble holds up a glass prism. Sunlight goes in, and a stripe of colors comes out! Sunlight looks white, but every color is mixed inside.',
+  '“Bot report!” beeps Tock. “Sunlight has all the colors. Air bounces the blue all over. So when you look up, you see blue everywhere!”',
+  '{name} thinks. “Then why does the sky turn orange when the sun goes down?” Tock spins around. “New question received!”',
+  '“In the evening, the sun is low,” says Tock. “Its light has to travel through lots and lots of air to reach you.”',
+  '“On that long trip, the blue bounces away and gets lost. The orange and red keep going, all the way to {name}’s eyes!”',
+  'Five tired bots curl up in {name}’s pocket. Four power down. Ludo goes boing… boing… b-o-i-n-g… and snores. Goodnight, bots!',
 ];
 
 /** Ages 4-5 challenging, ages 6-7 harder and ages 8-9 simple. */

@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Super Gus the bear is a famous hero. Lumi is his helper.',
-  'Lumi carries the bag and reads the map. Nobody notices.',
-  '{name} says, “Lumi, you are important too.”',
-  'Oh no! The Moon Train can’t stop, and the bridge is closed!',
-  'Gus grabs the train and pulls. But it’s too heavy!',
-  'Lumi remembers the map. “There’s a loop track! It slows trains down!”',
-  'Lumi and {name} run to the switch. But it is rusty and stuck.',
-  'Lumi grabs the oil can from the bag. Squirt, squirt!',
-  'Clunk! The switch moves. The train zooms onto the loop!',
-  'Round and round, slower and slower. The train stops. Phew!',
-  'Gus says, “Lumi saved the day!” Everyone cheers.',
-  'Gus gives Lumi a cape. “No more helper. We’re partners!”',
+  'Super Gus the bear is a famous hero. He is big and strong, and he can fly. Lumi the fox is his helper.',
+  'Lumi carries the heavy bag and reads the map. But everyone just looks at Gus. Nobody sees how hard Lumi works.',
+  'That makes Lumi feel sad. {name} sees it. “Lumi, you do so much,” says {name}. “You are important too.”',
+  'Oh no! The Moon Train is going too fast, and it can’t stop! The bridge up ahead is closed. The train could fall!',
+  'Super Gus grabs the back of the train. He pulls and pulls. But the train is too heavy, even for him!',
+  'Lumi thinks about the map. “There’s another track that goes round in a big loop!” says Lumi. “The train can go around and around until it slows down!”',
+  'To send the train that way, they have to pull a big switch by the track. Lumi and {name} run to it. But the switch is old and rusty, and it’s stuck!',
+  'What can they do? Lumi looks in the heavy bag. There is a can of oil! Oil makes rusty things move. Squirt, squirt!',
+  'Clunk! Now the switch moves. The train zooms onto the big loop, away from the bridge!',
+  'Round and round it goes, slower and slower. Then it stops. Phew! Everyone on the train is safe!',
+  '“I couldn’t stop the train,” says Gus. “Lumi did it! Lumi saved the day!” Everyone cheers for Lumi.',
+  'Gus gives Lumi a shiny cape. “You aren’t just my helper now. We are a team!” And now Gus helps carry the bag.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
@@ -40,8 +40,8 @@ const step3: PageTexts = [
   'Then the alarm rings! The Moon Train’s brakes are broken, and it’s racing toward Star Bridge, which is closed for repairs!',
   'Super Gus flies after it and grabs the last carriage. He pulls and pulls. Huff, puff! But the train is too heavy, even for him.',
   'Lumi thinks hard about the map. “There’s a loop-the-loop track before the bridge! If the train goes round it, it will slow down!”',
-  'Lumi and {name} race to the switch box. But the switch is old and rusty, and it won’t budge.',
-  '{name} pulls and Lumi pushes. Still stuck! Then Lumi remembers the oil can in the bag. Squirt, squirt, squirt!',
+  'To send the train that way, somebody has to pull the big switch. Lumi and {name} race to it. But the switch is old and rusty, and it won’t budge.',
+  '{name} pulls and Lumi pushes. Still stuck! Then Lumi remembers the oil can in the bag. Oil makes rusty things move! Squirt, squirt, squirt!',
   'CLUNK! The switch moves just in time. The Moon Train zooms off the main track and onto the loop.',
   'Round and round and round it goes, slower and slower, until it stops with a sigh. Everyone on board is dizzy, but safe!',
   'Super Gus lands, puffing. “I couldn’t have done that,” he says. “Lumi saved the day!” And the cameras flash at Lumi.',

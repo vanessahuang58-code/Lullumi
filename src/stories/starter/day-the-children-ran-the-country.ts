@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'It’s Children’s Day in Turkey! Kids are in charge!',
-  'Elif is the mayor of the town, just for today!',
-  'Her first rule: “Everyone carries an umbrella!”',
-  'Everyone does, even the baker! Lumi adds a nap rule.',
-  'Children from all over the world come to dance.',
-  'Then big gray clouds roll in.',
-  'Rain! The dance show can’t go on!',
-  '{name} sees all the umbrellas in the crowd.',
-  '“Umbrellas up!” They make a rainbow roof!',
-  'Everyone dances under the umbrellas!',
-  'The sun comes out. A real rainbow!',
-  'Nap rule! The real mayor falls asleep!',
+  'It’s Children’s Day in Turkey! For this one day, kids are in charge instead of grown-ups.',
+  'Elif is the mayor of the town, just for today! She gets to make the rules. {name} and Lumi help her.',
+  'Elif makes her first rule. “Today, everyone must carry an umbrella, because umbrellas are pretty!”',
+  'It isn’t raining, but everyone does it. Even the baker has an umbrella! Lumi makes a rule too: nap time after lunch.',
+  'Children from all over the world come to the town. They are going to put on a big dance show outside.',
+  'Everyone is ready for the show. Then big gray clouds roll in. Oh no!',
+  'Pitter, patter. Rain! The dancers will get all wet. “We can’t do the show now,” says Elif sadly.',
+  '{name} looks at the crowd. Everyone still has an umbrella, because of Elif’s rule!',
+  '“Umbrellas up!” They all hold their umbrellas close together, over the stage. It’s a rainbow roof! Now the rain can’t get in.',
+  'The dancers stay dry! They dance and dance under the umbrellas. Then everyone dances with them.',
+  'The rain stops, and the sun comes out. Look up! There is a real rainbow in the sky!',
+  'Now it’s time for Lumi’s nap rule. Look who is asleep on a bench. It’s the real mayor!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

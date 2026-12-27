@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'A kind woman plants a moon tulip. It opens. Inside is a girl as small as a thumb: Thumbelina!',
-  '{name} and Lumi sprinkle star dust and shrink as tiny as acorns. Now they can play with Thumbelina!',
-  'One night a big toad hops in. He carries her bed away to his pond. “Stay with my son!”',
-  'Thumbelina floats away on a lily pad, down the river, far from home. {name} and Lumi follow.',
-  'Winter comes. Snow falls. A field mouse opens her door. “Come in, little ones! Get warm.”',
-  'The mole next door says, “Stay down here with me forever!” But there are no stars down there.',
-  'In the tunnel lies a swallow with a cold, hurt wing. “Poor bird,” says Thumbelina.',
-  'All winter they keep the swallow warm. By spring, the swallow is strong again!',
-  '“Come with me to where the star flowers grow,” says the swallow. Thumbelina says a kind goodbye.',
-  'Up they fly, on the swallow’s back, over the clouds and into the stars!',
-  'In the star flower garden live tiny flower people. They give Thumbelina shining wings!',
-  'Now Thumbelina flies home to visit every night. The swallow sings goodnight.',
+  'A kind woman plants a magic flower. When it opens up, there is a tiny girl inside! She is as small as a thumb, so her name is Thumbelina.',
+  '{name} and Lumi want to play with her. They sprinkle magic star dust on themselves. It makes them shrink until they are tiny too!',
+  'One night, a big toad hops in the window while Thumbelina is asleep. He picks up her tiny bed and takes her to his pond! “You can stay here with my son!” he says.',
+  'Thumbelina doesn’t want to stay. She is on a lily pad. Some kind fish bite the stem, so it floats away down the river. {name} and Lumi follow her.',
+  'Now they are far from home, and winter comes. It’s snowing, and they are so cold! They knock on a little door. It’s a field mouse. “Come in, little ones! Get warm!”',
+  'A mole lives next door, deep under the ground. “Stay down here with me forever,” he says. But it’s always dark down there. Thumbelina would miss the stars.',
+  'In the mole’s tunnel, Thumbelina finds a bird called a swallow. He is cold, and his wing is hurt. “Poor bird,” she says. She puts a blanket of hay on him.',
+  'They take care of the swallow all winter long. They keep him warm and bring him food. When spring comes, his wing is all better!',
+  '“You helped me. Now I will help you,” says the swallow. “I know a garden full of star flowers. Come with me!” Thumbelina hugs the mouse and says goodbye.',
+  'They climb up on the swallow’s back. Up, up, up they fly, over the clouds and into the stars!',
+  'In the garden, there are lots of tiny people, just like Thumbelina! They live in the flowers. They give her a pair of shiny wings.',
+  'Now Thumbelina can fly! Every night, she flies home to see the kind woman, and the swallow sings to them. Goodnight, Thumbelina.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

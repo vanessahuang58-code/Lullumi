@@ -26,22 +26,22 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'The name is Nova. I am a cat. I am also a detective.',
-  'The night was quiet. Too quiet. The lanterns of Lantern Town were missing!',
-  'Every detective needs a helper. Mine is {name}.',
-  'I push a thimble off a ledge. Clink! Cats do that.',
-  'Clue one: drips of candle wax on the roof.',
-  'Clue two: tiny giggles, high up in the dark.',
-  'I was a lost kitten here once. Cold and small.',
-  'The lanterns showed me the way home. I never forgot.',
-  'Clink! My thimble rolls into the old clock tower. It sounds hollow!',
-  'I squeeze through a tiny gap. If my whiskers fit, I fit!',
-  'Inside: all the lanterns. And Dot and Dash, the Moonmoths!',
-  '“Our sister Dusk is lost,” they cry. “We made a big light for her!”',
-  '{name} has an idea: hang the lanterns in the tower window.',
-  'The light shines out. Dusk flutters home!',
-  'Then we give every lantern back.',
-  'Case closed. Goodnight, Lantern Town. Goodnight, {name}.',
+  'My name is Nova. I am a cat. I am also a detective. That means I solve mysteries.',
+  'One night, it was too quiet and too dark. The lanterns that light up our town were gone! Somebody took them. But who?',
+  'Every detective needs a helper. My helper is {name}. {name} is very good at seeing things.',
+  'First, I push a tiny metal cup off the roof. Clink, clink! It rolls away. Why did I do that? I am a cat. Cats do that.',
+  'Then we find a clue. There are drips of candle wax on the roof. Somebody carried the lanterns this way!',
+  'Here is another clue. Tee-hee! We hear tiny giggles, high up in the dark. Who is that?',
+  'I know this roof well. When I was a kitten, I got lost up here. I was cold and scared.',
+  'Then the lanterns came on, one by one. I followed the lights all the way home. So I love those lanterns. I have to find them!',
+  'Clink! Far away, my little cup rolls into the old clock tower. It makes a big echo. So the tower must be empty inside. It’s a good place to hide things!',
+  'There is a tiny hole in the wall. I put my whiskers in first. If my whiskers fit, then I fit. They fit! In I go.',
+  'All the lanterns are here! And so are two little moths. They are Dot and Dash, the Moonmoths. They took the lanterns!',
+  '“We’re sorry!” they cry. “Our sister Dusk is lost in the dark. We wanted to make a big, bright light, so she can find us.”',
+  '{name} has an idea. “Put all the lanterns in the window, up high. Then Dusk can see them from far away!”',
+  'So we do. The light shines out across the sky. And here comes a tired little moth. It’s Dusk! She followed the light home.',
+  'In the morning, we put all the lanterns back where they go. The Moonmoths help.',
+  'The mystery is solved. The town is bright again. Goodnight, Lantern Town. Goodnight, {name}.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
