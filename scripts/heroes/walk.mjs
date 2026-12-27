@@ -23,10 +23,9 @@ try {
   const pick = (n) => p.getByRole('radio', { name: n, exact: true }).click();
   await pick(hair);
   if (hair !== 'No hair') await pick(color);
-  const start = hair === 'No hair' ? 8 : 13;
   await p
     .getByRole('radio')
-    .nth(start + +skin)
+    .nth(13 + +skin)
     .click();
   if (g === '1') await p.getByText('Wears glasses').click();
   await shot();
