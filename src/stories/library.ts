@@ -5071,7 +5071,7 @@ export const library: readonly LibraryEntry[] = [
     mood: 'daytime',
     genre: 'funny',
     blurb:
-      'The mayor’s speech has vanished, and the whole town blames Gertrude the goat. {name} speaks up for her in a barnyard trial, with clues to follow, experiments to try and a mystery that readers can solve. A longer book, 28 pages.',
+      'The mayor’s speech has vanished, and the whole town blames Gertrude the goat. In a barnyard trial, {name} speaks up for her, with clues to follow, experiments to try and a mystery that readers can solve. A longer book, 28 pages.',
     pages: 28,
     load: () => import('./starter/goat-on-trial'),
   },
@@ -5084,6 +5084,36 @@ export const library: readonly LibraryEntry[] = [
       'Book 1 of a longer adventure. When fog rolls in, the old lighthouse’s beam turns into a bridge, and {name}, Marnie and Lumi walk across it to ancient Egypt, where the biggest lighthouse in the world has gone dark. Two chapters, 29 pages.',
     pages: 29,
     load: () => import('./starter/lighthouse-at-farthing-point-1'),
+  },
+  {
+    id: 'bell-under-the-lake-1',
+    title: 'The Bell Under the Lake: The Lamp in the Water',
+    mood: 'daytime',
+    genre: 'magic',
+    blurb:
+      'Book 1 of a big magical adventure. In the lake’s reflection there’s a village where somebody has just lit a lamp, and {name} falls through the water to find a stolen bell and the end of Gran’s song. Two chapters, 30 pages, with extra-rich versions for 4th and 5th grade.',
+    pages: 30,
+    load: () => import('./starter/bell-under-the-lake-1'),
+  },
+  {
+    id: 'mummy-who-lost-his-name',
+    title: 'The Mummy Who Lost His Name',
+    mood: 'daytime',
+    genre: 'mysteries',
+    blurb:
+      'At a museum sleepover, a very polite mummy wakes up and can’t remember who he is. By sunrise, {name} and Omar have to read the clues in real Egyptian picture writing and give him back his name. A longer book, 28 pages.',
+    pages: 28,
+    load: () => import('./starter/mummy-who-lost-his-name'),
+  },
+  {
+    id: 'aliens-who-came-for-the-weekend',
+    title: 'The Aliens Who Came for the Weekend',
+    mood: 'daytime',
+    genre: 'funny',
+    blurb:
+      'A family of very polite aliens turns up for a vacation with a guidebook that gets Earth all wrong. They bow to the vacuum cleaner, and then it eats the key to their spaceship. Can {name} put things right before Sunday’s sunset? A longer book, 26 pages.',
+    pages: 26,
+    load: () => import('./starter/aliens-who-came-for-the-weekend'),
   },
   {
     id: 'how-lumis-tail-learned-to-glow',

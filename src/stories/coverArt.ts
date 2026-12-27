@@ -4,6 +4,7 @@ import coverAdmiralGustwhistleCannotHearSmallThings from '@/assets/covers/admira
 import coverAlastairButtonbrightPopsAnotherButton from '@/assets/covers/alastair-buttonbright-pops-another-button.webp';
 import coverAlbertineHumplebySeesSomethingEnormous from '@/assets/covers/albertine-humpleby-sees-something-enormous.webp';
 import coverAlfonsoScratchwellWouldRatherHaveBreakfast from '@/assets/covers/alfonso-scratchwell-would-rather-have-breakfast.webp';
+import coverAliensWhoCameForTheWeekend from '@/assets/covers/aliens-who-came-for-the-weekend.webp';
 import coverAllTheThingsYourHandsWillDo from '@/assets/covers/all-the-things-your-hands-will-do.webp';
 import coverArabellaWarblebyMustNeverSingAtLunchtime from '@/assets/covers/arabella-warbleby-must-never-sing-at-lunchtime.webp';
 import coverAreYouSureYoureAMonster from '@/assets/covers/are-you-sure-youre-a-monster.webp';
@@ -30,6 +31,7 @@ import coverBartrumHushmaneMustNeverHearARooster from '@/assets/covers/bartrum-h
 import coverBeachDayThatKeptBlowingAway from '@/assets/covers/beach-day-that-kept-blowing-away.webp';
 import coverBeanInTheKingsCake from '@/assets/covers/bean-in-the-kings-cake.webp';
 import coverBearWhoWouldntShareTheSwing from '@/assets/covers/bear-who-wouldnt-share-the-swing.webp';
+import coverBellUnderTheLake1 from '@/assets/covers/bell-under-the-lake-1.webp';
 import coverBellamyRoarwellAndTheVeryLastDeckchair from '@/assets/covers/bellamy-roarwell-and-the-very-last-deckchair.webp';
 import coverBellowsBlusterbyCountsHisPuffs from '@/assets/covers/bellows-blusterby-counts-his-puffs.webp';
 import coverBeneditoStaysCoolAsAPuddle from '@/assets/covers/benedito-stays-cool-as-a-puddle.webp';
@@ -429,6 +431,7 @@ import coverMuffinWhoBragged from '@/assets/covers/muffin-who-bragged.webp';
 import coverMumAlfieAndTheLionInANapkin from '@/assets/covers/mum-alfie-and-the-lion-in-a-napkin.webp';
 import coverMumTheMoonCartAndTheFlyWhoWasDriving from '@/assets/covers/mum-the-moon-cart-and-the-fly-who-was-driving.webp';
 import coverMumblesIsHoldingHisBiscuit from '@/assets/covers/mumbles-is-holding-his-biscuit.webp';
+import coverMummyWhoLostHisName from '@/assets/covers/mummy-who-lost-his-name.webp';
 import coverMungoClodburyThanksEverybodyButTheMoth from '@/assets/covers/mungo-clodbury-thanks-everybody-but-the-moth.webp';
 import coverMurgatroydSnoozewortBlamesHisLuck from '@/assets/covers/murgatroyd-snoozewort-blames-his-luck.webp';
 import coverMusicBoxDancer from '@/assets/covers/music-box-dancer.webp';
@@ -760,6 +763,7 @@ export const coverArt: Readonly<Record<string, number>> = {
   'albertine-humpleby-sees-something-enormous': coverAlbertineHumplebySeesSomethingEnormous,
   'alfonso-scratchwell-would-rather-have-breakfast':
     coverAlfonsoScratchwellWouldRatherHaveBreakfast,
+  'aliens-who-came-for-the-weekend': coverAliensWhoCameForTheWeekend,
   'all-the-things-your-hands-will-do': coverAllTheThingsYourHandsWillDo,
   'arabella-warbleby-must-never-sing-at-lunchtime': coverArabellaWarblebyMustNeverSingAtLunchtime,
   'are-you-sure-youre-a-monster': coverAreYouSureYoureAMonster,
@@ -786,6 +790,7 @@ export const coverArt: Readonly<Record<string, number>> = {
   'beach-day-that-kept-blowing-away': coverBeachDayThatKeptBlowingAway,
   'bean-in-the-kings-cake': coverBeanInTheKingsCake,
   'bear-who-wouldnt-share-the-swing': coverBearWhoWouldntShareTheSwing,
+  'bell-under-the-lake-1': coverBellUnderTheLake1,
   'bellamy-roarwell-and-the-very-last-deckchair': coverBellamyRoarwellAndTheVeryLastDeckchair,
   'bellows-blusterby-counts-his-puffs': coverBellowsBlusterbyCountsHisPuffs,
   'benedito-stays-cool-as-a-puddle': coverBeneditoStaysCoolAsAPuddle,
@@ -1200,6 +1205,7 @@ export const coverArt: Readonly<Record<string, number>> = {
   'mum-alfie-and-the-lion-in-a-napkin': coverMumAlfieAndTheLionInANapkin,
   'mum-the-moon-cart-and-the-fly-who-was-driving': coverMumTheMoonCartAndTheFlyWhoWasDriving,
   'mumbles-is-holding-his-biscuit': coverMumblesIsHoldingHisBiscuit,
+  'mummy-who-lost-his-name': coverMummyWhoLostHisName,
   'mungo-clodbury-thanks-everybody-but-the-moth': coverMungoClodburyThanksEverybodyButTheMoth,
   'murgatroyd-snoozewort-blames-his-luck': coverMurgatroydSnoozewortBlamesHisLuck,
   'music-box-dancer': coverMusicBoxDancer,

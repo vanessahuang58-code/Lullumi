@@ -8,6 +8,7 @@ import {
   ghost,
   kids,
   mermaid,
+  mummy,
   octopus,
   robot,
   snail,
@@ -46,7 +47,19 @@ function groundShadow(s) {
   return `<ellipse cx="${s.x}" cy="${f(s.y + drop * scale)}" rx="${f(90 * scale)}" ry="${f(16 * scale)}" fill="${INK}" opacity="0.18" filter="url(#shadow)"/>`;
 }
 
-const special = { whale, fish, octopus, robot, snowman, mermaid, butterfly, snail, snake, ghost };
+const special = {
+  whale,
+  fish,
+  octopus,
+  robot,
+  snowman,
+  mermaid,
+  butterfly,
+  snail,
+  snake,
+  ghost,
+  mummy,
+};
 
 /** Draws one subject: an animal preset, a special character, an object, or the child. */
 function subject(p, rand, s, look) {

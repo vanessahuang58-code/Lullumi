@@ -200,7 +200,7 @@ export default {
   voice: 'case-file',
   touches: ['grumpy-heart', 'shout-along', 'small-outsmarts-big'],
   blurb:
-    'The mayor’s speech has vanished, and the whole town blames Gertrude the goat. {name} speaks up for her in a barnyard trial, with clues to follow, experiments to try and a mystery that readers can solve. A longer book, 28 pages.',
+    'The mayor’s speech has vanished, and the whole town blames Gertrude the goat. In a barnyard trial, {name} speaks up for her, with clues to follow, experiments to try and a mystery that readers can solve. A longer book, 28 pages.',
   lesson:
     'Feeling sure isn’t the same as knowing. Before you blame someone, ask, “How do we know?”',
   artStyle:

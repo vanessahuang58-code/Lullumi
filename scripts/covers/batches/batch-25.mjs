@@ -21,4 +21,36 @@ export default {
     ],
     props: ['stars'],
   },
+  'bell-under-the-lake-1': {
+    sky: 'under',
+    ground: 'sea',
+    subjects: [
+      S('house', 400, 500, 1),
+      S('lantern', 250, 600, 0.6),
+      kid(140, 600, 0.6, { mouth: 'open' }),
+    ],
+    props: ['stars'],
+  },
+  'mummy-who-lost-his-name': {
+    sky: 'deepnight',
+    ground: 'room',
+    subjects: [
+      S('mummy', 400, 500, 1.1),
+      S('cat', 530, 690, 0.3),
+      kid(170, 580, 0.65, { mouth: 'open' }),
+    ],
+    props: ['stars'],
+  },
+  'aliens-who-came-for-the-weekend': {
+    sky: 'dusk',
+    ground: 'garden',
+    subjects: [
+      S('ufo', 400, 250, 0.9),
+      S('alien', 330, 590, 0.6),
+      S('alien', 480, 620, 0.42),
+      S('vacuum', 215, 610, 0.5),
+      kid(105, 605, 0.55, { mouth: 'open' }),
+    ],
+    props: ['stars'],
+  },
 };

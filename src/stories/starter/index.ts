@@ -64,6 +64,9 @@ import chompyTheRecyclingRobot from './chompy-the-recycling-robot';
 import christmasStar from './christmas-star';
 import goatOnTrial from './goat-on-trial';
 import lighthouseAtFarthingPoint1 from './lighthouse-at-farthing-point-1';
+import bellUnderTheLake1 from './bell-under-the-lake-1';
+import mummyWhoLostHisName from './mummy-who-lost-his-name';
+import aliensWhoCameForTheWeekend from './aliens-who-came-for-the-weekend';
 import cinderella from './cinderella';
 import clapStompWiggleRocket from './clap-stomp-wiggle-rocket';
 import clockThatRanBackwards from './clock-that-ran-backwards';
@@ -1033,6 +1036,9 @@ export const starterStories: readonly StarterStory[] = [
   opalAndTheGreyDay,
   goatOnTrial,
   lighthouseAtFarthingPoint1,
+  bellUnderTheLake1,
+  mummyWhoLostHisName,
+  aliensWhoCameForTheWeekend,
   ...friendsBooks,
   cinderella,
   ...fableStories,
