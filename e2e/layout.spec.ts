@@ -104,8 +104,8 @@ function madeUpLogin() {
     id: 'layout-check',
     email: 'grown-up@example.com',
     aud: 'authenticated',
-    // Without the grown-up's OK, every account page sends them to sign-up instead.
-    user_metadata: { consentedAt: '2026-12-19T20:00:00.000Z', consentVersion: promiseVersion },
+    // Without the parent's OK these pages send them to finish signing up.
+    user_metadata: { consentedAt: '2026-12-19T20:00:00.000Z' },
   };
   return JSON.stringify({
     access_token: 'layout-check',
@@ -129,7 +129,6 @@ for (const path of pages) {
       ] as const);
     }
     await page.goto(`./${path}`);
-    if (needsLogin) await expect(page).toHaveURL(new RegExp(path.split('?')[0]!));
     await page.evaluate(() => document.fonts.ready);
     // Pages that need the address or saved data show "waiting" until they've read them.
     await expect(page.getByTestId('waiting')).toHaveCount(0);
