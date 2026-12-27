@@ -2,27 +2,23 @@ import { Endpoint } from '@data-client/endpoint';
 import Constants from 'expo-constants';
 import { Platform } from 'react-native';
 
-import {
-  clipsFor,
-  nightStep,
-  type Clip,
-  type NarrationManifest,
-  type NarrationVoice,
-} from './recorded';
+import type { TimeOfDay } from '@/modes/time';
+
+import { clipsFor, nightStep, type Clip, type NarrationManifest } from './recorded';
 import { recordingOf } from './stitch';
 
-/** Who is being read to and how: the voice, the child's name and the page. */
+/** Who is being read to and how: the time of day, the child's name and the page. */
 export interface Narration {
-  readonly voice: NarrationVoice;
+  readonly time: TimeOfDay;
   readonly name: string;
   /** The page showing and how many there are, so night's voice settles as the book goes on. */
   readonly page: number;
   readonly pages: number;
 }
 
-let narration: Narration = { voice: 'day', name: '', page: 0, pages: 1 };
+let narration: Narration = { time: 'day', name: '', page: 0, pages: 1 };
 
-/** Tells the storyteller the voice, the child's name and the page; the reader calls it. */
+/** Tells the storyteller the time of day, the child's name and the page; the reader calls it. */
 export function narrateAs(next: Narration): void {
   narration = next;
 }
@@ -80,7 +76,7 @@ export function recordingsPending(): Promise<void> | undefined {
   return loading;
 }
 
-/** The recordings that say `text` in the current voice, if all of it was recorded. */
+/** The recordings that say `text`, if all of it was recorded. */
 export function recordingsFor(text: string): readonly Clip[] | undefined {
   return recordings && clipsFor(recordings.manifest, text, narration.name);
 }
@@ -116,7 +112,7 @@ export function clipsPlaying(): boolean {
 const loadMs = 8_000;
 
 /**
- * Plays clips as one recording, in the voice for the time of day. `onDone`
+ * Plays clips as one recording, settling down at night. `onDone`
  * runs at the end; `onError` if they can't load or play. Neither runs if
  * `stopClips` stops them first. `onTalking` runs often while they play.
  */
@@ -134,8 +130,8 @@ export function playClips(
 ): void {
   stopClips();
   if (!recordings) return onError?.();
-  const { voice, page, pages } = narration;
-  const { rate, volume } = voice === 'night' ? nightStep(page, pages) : { rate: 1, volume: 1 };
+  const { time, page, pages } = narration;
+  const { rate, volume } = time === 'night' ? nightStep(page, pages) : { rate: 1, volume: 1 };
   const player = audio();
   const loading = new AbortController();
   const slow = setTimeout(() => loading.abort(), loadMs);
@@ -159,7 +155,7 @@ export function playClips(
   };
   stopCurrent = stop;
 
-  recordingOf(clips, `${recordings.folder}${voice}/`, volume, loading.signal)
+  recordingOf(clips, `${recordings.folder}heart/`, volume, loading.signal)
     .then((recording) => {
       if (stopCurrent !== stop) return;
       clearTimeout(slow);

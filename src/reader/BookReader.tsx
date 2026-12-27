@@ -30,14 +30,8 @@ import { getAvatarLook } from '@/avatar/look';
 import { MysteryPrize } from '@/prizes/MysteryPrize';
 import { countBookForPrizes, getPrizes, prizesLeft } from '@/prizes/prizes';
 import type { Narration } from '@/reading/recordedVoice';
-import {
-  getRecordings,
-  hush,
-  isSpeaking,
-  narrateAs,
-  prepareNarration,
-  say,
-} from '@/reading/speech';
+import { hush, isSpeaking, narrateAs, say } from '@/reading/speech';
+import { useStoryteller } from '@/reading/useStoryteller';
 import { countBookRead, countWordsMet } from '@/reading/vocab';
 import { canSave, getWordBank, meetSavedWords, toggleSavedWord } from '@/reading/wordBank';
 import { spokenWord } from '@/reading/words';
@@ -98,9 +92,6 @@ import { PageWords, WordCard } from './WordHelp';
  * earns a sticker and a turn at the galaxy claw machine.
  */
 export function BookReader({ book }: { readonly book: Book }) {
-  const ctrl = useController();
-  // While the cover shows, so the first page doesn't wait for the list of recordings.
-  useEffect(() => prepareNarration(() => ctrl.fetch(getRecordings)), [ctrl]);
   const modes = useSuspense(getModeSettings);
   // A book keeps the time of day it opened in, even if Auto turns to Night halfway.
   const { mode } = useTimeOfDay();
@@ -278,6 +269,7 @@ function BookFlow({
   }
 
   const name = hero.name.trim();
+  useStoryteller(night ? 'night' : 'day', name);
 
   if (place.at === 'cover' && asleep) {
     return <StoriesAsleep name={name} count={tonight.finished} />;
@@ -531,7 +523,7 @@ function BookFlow({
       >
         {shown.map((step, at) => (
           <Pager.Page key={at} value={String(at)} style={styles.fill}>
-            <Page>{renderStep(step, at)}</Page>
+            <Page pictureFirst={step.kind === 'page'}>{renderStep(step, at)}</Page>
           </Pager.Page>
         ))}
       </Pager.Root>
@@ -606,7 +598,7 @@ function BookFlow({
         />
       ) : null}
       <Narrator
-        voice={night ? 'night' : 'day'}
+        time={night ? 'night' : 'day'}
         name={name}
         page={steps.slice(0, current).filter((step) => step.kind === 'page').length}
         pages={pages.length}
@@ -633,12 +625,12 @@ function BookFlow({
 }
 
 /**
- * Reads the page aloud whenever the page changes, in the voice for the time
- * of day and how far into the book it is.
+ * Reads the page aloud whenever the page changes, settling as the time of day
+ * and how far into the book it is call for.
  * Once it has finished, and after the settling pause, `onRead` runs.
  */
 function Narrator({
-  voice,
+  time,
   name,
   page,
   pages,
@@ -658,8 +650,8 @@ function Narrator({
   readonly onRead: () => void;
 }) {
   const read = useEffectEvent(onRead);
-  // Before the reading below, so its words come in the right voice.
-  useEffect(() => narrateAs({ voice, name, page, pages }), [voice, name, page, pages]);
+  // Before the reading below, so its words come as they should at this time of day.
+  useEffect(() => narrateAs({ time, name, page, pages }), [time, name, page, pages]);
   useEffect(() => {
     if (text === undefined) return;
     let live = true;

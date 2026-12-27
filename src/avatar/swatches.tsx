@@ -20,6 +20,8 @@ import {
   wornSheet,
 } from './art';
 import { Crop } from './Crop';
+import { InHand } from './Hero';
+import { heldThing } from './holding';
 import {
   type Accessory,
   type Kid,
@@ -116,20 +118,23 @@ export function patternOption(label: string, color: string): Option {
 }
 
 /** An accessory on its own, fitted into the cell with a little room around it. Hair magic is shown on the kid. */
-export function accessoryOption(accessory: Accessory, kid: Kid): Option {
+export function accessoryOption(accessory: Accessory, kid: Kid, skin: string): Option {
   return {
     label: accessory.name,
-    render: (size) => <AccessoryPicture accessory={accessory} kid={kid} size={size} />,
+    render: (size) => <AccessoryPicture accessory={accessory} kid={kid} skin={skin} size={size} />,
   };
 }
 
 function AccessoryPicture({
   accessory: { sheet, frame, back, apart },
   kid,
+  skin,
   size: { w, h },
 }: {
   readonly accessory: Accessory;
   readonly kid: Kid;
+  /** The colour of a hand holding it. */
+  readonly skin: string;
   readonly size: Size;
 }) {
   if (sheet === 'worn') {
@@ -149,6 +154,24 @@ function AccessoryPicture({
       </View>
     );
   }
+  if (sheet === 'hand') {
+    const thing = heldThing(kid, frame);
+    if (!thing) return null;
+    const [, , across, down] = thing.box;
+    const s = Math.min((w * 0.82) / across, (h * 0.86) / down);
+    return (
+      <View style={styles.middle}>
+        <View style={{ width: across * s, height: down * s }}>
+          <InHand
+            source={thing.source}
+            box={[0, 0, across * s, down * s]}
+            skin={skin}
+            layer="over"
+          />
+        </View>
+      </View>
+    );
+  }
   const parts =
     sheet === 'held'
       ? [bagFor(frame)]
@@ -162,19 +185,25 @@ function AccessoryPicture({
   return (
     <View style={styles.middle}>
       <View style={{ width: across * s, height: down * s }}>
-        {shown.map(({ source, box }) => (
-          <Image
+        {shown.map(({ source, box, under = [] }) => (
+          <View
             key={source}
-            source={source}
             style={{
               position: 'absolute',
               left: (box[0] - left) * s,
               top: (box[1] - top) * s,
               width: box[2] * s,
               height: box[3] * s,
+              overflow: 'hidden',
             }}
-            accessible={false}
-          />
+          >
+            <Image
+              source={source}
+              // The plain frame is the first.
+              style={{ width: box[2] * s, height: box[3] * s * (under.length + 1) }}
+              accessible={false}
+            />
+          </View>
         ))}
       </View>
     </View>

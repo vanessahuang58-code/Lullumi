@@ -23,9 +23,6 @@ jest.mock('expo-router', () => ({
 jest.mock('@/reading/speech', () => ({
   say: () => {},
   hush: () => {},
-  narrateAs: () => {},
-  prepareNarration: () => {},
-  getRecordings: {},
 }));
 
 let mockDownloaded: (ready: boolean) => void;

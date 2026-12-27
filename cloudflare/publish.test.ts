@@ -3,6 +3,7 @@ import { createHash, generateKeyPairSync, sign, type KeyObject } from 'node:cryp
 
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
 
+import { bundles } from '../scripts/site-files';
 import publisher from './publish';
 
 const github = generateKeyPairSync('rsa', { modulusLength: 2048 });
@@ -37,7 +38,7 @@ async function send(token: string, name = page, body: Buffer = picture): Promise
   return (await publisher.fetch(request, { PICTURES: { put } })).status;
 }
 
-type File = { key: string; etag: string };
+type File = { key: string; etag: string; uploaded?: number };
 /** A bucket in memory. */
 function bucket(...keys: string[]) {
   const files = new Map<string, File>(keys.map((key) => [key, { key, etag: `md5 of ${key}` }]));
@@ -47,8 +48,11 @@ function bucket(...keys: string[]) {
       objects: [...files.values()].filter(({ key }) => key.startsWith(prefix)),
       truncated: false,
     }),
-    put: async (key: string, _: unknown, options: object) =>
-      void files.set(key, { key, etag: 'new', ...options }),
+    put: async (key: string, body: ArrayBuffer | Uint8Array, options: { md5?: string }) => {
+      const etag = createHash('md5').update(new Uint8Array(body)).digest('hex');
+      if (options.md5 && options.md5 !== etag) throw new Error('The MD5 does not match');
+      files.set(key, { key, etag, ...options });
+    },
     delete: async (names: string[]) => names.forEach((name) => files.delete(name)),
   };
 }
@@ -56,10 +60,17 @@ function bucket(...keys: string[]) {
 const main = { event_name: 'push', ref: 'refs/heads/main' };
 const pull = { event_name: 'pull_request', ref: 'refs/pull/7/merge' };
 
-function ask(run: object, method: string, path: string, env: object, body?: string) {
+function ask(run: object, method: string, path: string, env: object, body?: BodyInit) {
   const headers = { authorization: `Bearer ${pass(run)}` };
   const request = new Request(`https://publish.lullumi.app/${path}`, { method, headers, body });
   return publisher.fetch(request, env);
+}
+
+const md5 = (text: string) => createHash('md5').update(text).digest('hex');
+/** One bundle of files, given as names and contents. */
+function bundle(files: Record<string, string>) {
+  const list = Object.entries(files).map(([name, text]) => ({ name, body: Buffer.from(text) }));
+  return new Uint8Array(bundles(list)[0]!);
 }
 
 describe('publish', () => {
@@ -153,5 +164,47 @@ describe('publish', () => {
     const merged = { ...pull, ref: 'refs/heads/parent' };
     expect((await ask(merged, 'DELETE', 'previews/pr-7', { PREVIEWS })).status).toBe(200);
     expect([...PREVIEWS.files.keys()]).toEqual(['pr-70/index.html']);
+  });
+
+  it('stores the files of a bundle, each with its own contents and kind', async () => {
+    const PREVIEWS = bucket();
+    const sent = bundle({ 'a/é.json': 'a\nb', 'empty.js': '', 'index.html': 'page' });
+    expect((await ask(pull, 'PUT', 'previews/pr-7', { PREVIEWS }, sent)).status).toBe(200);
+    expect([...PREVIEWS.files.values()]).toMatchObject([
+      { key: 'pr-7/a/é.json', etag: md5('a\nb') },
+      { key: 'pr-7/empty.js', etag: md5('') },
+      { key: 'pr-7/index.html', etag: md5('page'), httpMetadata: { cacheControl: 'no-cache' } },
+    ]);
+    expect((await ask(pull, 'PUT', 'previews/pr-70', { PREVIEWS }, sent)).status).toBe(403);
+    await expect(
+      ask(pull, 'PUT', 'previews/pr-7', { PREVIEWS }, sent.slice(0, -1)),
+    ).rejects.toThrow('index.html is cut short');
+  });
+
+  it('lets pull requests share files whose names are their fingerprints', async () => {
+    const PREVIEWS = bucket('pr-7/index.html');
+    const fox = `${md5('fox')}.png`;
+    const put = (run: object, files: Record<string, string>) =>
+      ask(run, 'PUT', 'shared', { PREVIEWS }, bundle(files));
+    expect((await put(main, { [fox]: 'fox' })).status).toBe(403);
+    expect((await put(pull, { [fox]: 'fox', '../pr-7/index.html': 'x' })).status).toBe(400);
+    await expect(put(pull, { [fox]: 'wolf' })).rejects.toThrow('MD5');
+    expect([...PREVIEWS.files.keys()]).toEqual(['pr-7/index.html']);
+    expect((await put(pull, { [fox]: 'fox' })).status).toBe(200);
+    expect(PREVIEWS.files.get(`shared/${fox}`)).toMatchObject({
+      httpMetadata: {
+        contentType: 'image/png',
+        cacheControl: expect.stringContaining('immutable'),
+      },
+    });
+  });
+
+  it('leaves shared files that will soon be deleted off the list, so they are sent again', async () => {
+    const PREVIEWS = bucket('shared/new.png', 'shared/old.png');
+    const days = (count: number) => Date.now() - count * 24 * 60 * 60 * 1000;
+    PREVIEWS.files.get('shared/new.png')!.uploaded = days(29);
+    PREVIEWS.files.get('shared/old.png')!.uploaded = days(31);
+    const listed = await ask(pull, 'GET', 'shared', { PREVIEWS });
+    expect(await listed.json()).toEqual({ keys: ['new.png'] });
   });
 });
