@@ -60,8 +60,8 @@ const confirmMs = 4000;
 /**
  * Settings, for grown-ups: the parent's account, the child's name, grade and
  * character, reading help, Repeat after me, the books' language, Day and Night, how many new
- * stories a day, and safety notes from the story maker, behind a quick question a young child can't
- * answer.
+ * stories a day, safety notes from the story maker, and where true facts come from, behind a quick
+ * question a young child can't answer.
  */
 export function GrownUps() {
   const hydrated = useHydrated();
@@ -85,8 +85,8 @@ export function GrownUps() {
                 <BookLanguage />
                 <DayAndNight />
                 <StoriesPerDay />
-                <FactSources />
                 <SafetyNotes />
+                <FactSources />
               </Stack>
             </Suspense>
           ) : (
@@ -443,9 +443,9 @@ function BookLanguage() {
 const aboutFacts =
   'We read every fact in a true book on one of these pages before it went into Lullumi, and wrote it in our own words. The app looks nothing up online, and nothing your child types leaves this device.';
 
-/** The pages behind the true books' facts, by topic. */
+/** Where the true books' facts come from, folded shut because the list is long. */
 function FactSources() {
-  const topics = useSuspense(getTopics);
+  const [open, setOpen] = useState(false);
   return (
     <Stack gap="3">
       <Tooltip.Root>
@@ -456,6 +456,30 @@ function FactSources() {
         </Tooltip.Trigger>
         <Tooltip.Content>{aboutFacts}</Tooltip.Content>
       </Tooltip.Root>
+      <Inline>
+        <Button
+          variant="soft"
+          tone="neutral"
+          onPress={() => setOpen(!open)}
+          {...a11yState({ expanded: open })}
+        >
+          {open ? 'Hide the sources' : 'Show the sources'}
+        </Button>
+      </Inline>
+      {open ? (
+        <Suspense fallback={<Waiting text="Finding the sources…" />}>
+          <SourceList />
+        </Suspense>
+      ) : null}
+    </Stack>
+  );
+}
+
+/** The pages behind the true books' facts, by topic. */
+function SourceList() {
+  const topics = useSuspense(getTopics);
+  return (
+    <Stack gap="3">
       {topics.map((topic) => (
         <Stack key={topic.id} gap="1">
           <Text role="label">
