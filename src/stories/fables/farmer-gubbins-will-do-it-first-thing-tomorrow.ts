@@ -24,7 +24,7 @@ const step1: PageTexts = [
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
   '{name} is staying on a farm. Mama Lark is a bird. She has a nest in the tall wheat, with four little chicks.',
-  'On Monday, Farmer Gubbins looks at the wheat. “It’s ready to cut!” he says. “My neighbours will do it tomorrow!” Then he takes a nap.',
+  'On Monday, Farmer Gubbins the pig looks at the wheat. “It’s ready to cut!” he says. “My neighbours will do it tomorrow!” Then he takes a nap.',
   '“If they cut the wheat, we’ll lose our nest!” cry the chicks. “We have to move!” “Not yet,” says Mama. “Go to sleep.”',
   'On Tuesday, the neighbours don’t come. “Then my cousins will cut it!” says the farmer. “Tomorrow!”',
   '{name} makes a line on the barn for every day. “Not yet,” Mama tells the chicks. “He’s still waiting for someone else.”',

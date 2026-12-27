@@ -21,7 +21,7 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'It’s time for the Cheese Roll, a big race! {name} holds the bell. “Are you ready, Cornelius?” asks Dashkin. “Ready,” says the old dog.',
+  'It’s the Cheese Roll, a big race! {name} holds the bell. “Are you ready, Cornelius?” asks Dashkin the ferret. “Ready,” says the old dog.',
   'A big round cheese rolls down the hill. Cornelius has to catch it before it falls in the pond. He does it every year!',
   'The cheese rolls! “GO!” shouts Dashkin. “I’m going…” says Cornelius. But he’s so slow! His knees are old.',
   'Cornelius stops to talk to a snail. “Did I ever tell you about the time…” “CORNELIUS!” shouts Dashkin. “Run!”',

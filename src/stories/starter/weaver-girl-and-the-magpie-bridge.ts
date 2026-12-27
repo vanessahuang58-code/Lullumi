@@ -20,7 +20,7 @@ const step1: PageTexts = [
 const step2: PageTexts = [
   'Mei lives high up above the clouds. She makes the sky, like you make a blanket! She makes pink mornings, gold nights and fluffy clouds. {name} and Lumi come to visit her.',
   'But Mei is lonely. She works all day long and never plays. So one day, she slides down a rainbow to the grass below. {name} and Lumi slide down too!',
-  'They meet a boy named Lang. He takes care of the cows. He shows Mei how to whistle with a piece of grass. Mei laughs!',
+  'They meet a boy named Lang and his wise old ox. Lang takes care of the cows. He shows Mei how to whistle with a piece of grass. Mei laughs!',
   'Every day, Mei comes back to play. She and Lang pick flowers and watch fireflies. Now they are best friends!',
   'But now nobody is making the sky. There are no pink mornings. There are no fluffy clouds. The sky turns gray.',
   'The Sky Queen is mad. “Mei has to work!” She draws a line across the sky, and it turns into a big river of stars. Now Mei is on one side, and Lang is on the other.',

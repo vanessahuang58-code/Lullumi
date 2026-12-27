@@ -25,7 +25,7 @@ const step2: PageTexts = [
   'Gilroy is a tall bird called a stork. He tells everyone about his trips. He sews a patch on his coat for every trip.',
   '“Gilroy, Gilroy, where have you been?” “To the moon! I jumped over a big hole!” He sews on a new patch.',
   '“Then show us here,” says Ethelinda the toad. “Jump over this puddle!” But Gilroy won’t do it. Hmm.',
-  '“Gilroy, Gilroy, where have you been?” asks Quigley the mailman. “I took a ride on a shooting star!” He sews on a new patch.',
+  '“Gilroy, Gilroy, where have you been?” asks Quigley. He’s a little vole who brings the mail. “I took a ride on a shooting star!” Gilroy sews on a new patch.',
   '“Then show us here! Ride down the hill!” But Gilroy won’t do it. Hmm. His coat is getting heavy.',
   '“Gilroy, Gilroy, where have you been?” asks {name}. “I swam in a sea full of stars!” He sews on more patches.',
   '“I don’t need to look at your little pond,” says Gilroy. He looks up at the stars, and he walks backwards. Uh-oh!',

@@ -19,7 +19,7 @@ const step1: PageTexts = [
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
   'Bloop-bloop! The alarm rings in the Puffer. The Puffer is a submarine that looks like a fish. Someone in the sea needs help!',
-  'This is the crew. There’s {name}. There’s Doc Marisol, who helps animals that are hurt. And there’s Shelby the crab. “Crew, let’s start our mission!”',
+  'This is the crew. There’s {name}. There’s Doc Marisol the manatee, who helps animals that are hurt. And there’s Shelby the crab. “Crew, let’s start our mission!”',
   'First, a sea turtle is stuck in an old net. He can’t swim!',
   'Turtles need to go up to breathe air, so the crew has to be fast. Doc cuts the net. The turtle swims up and takes a big breath!',
   'Next, they meet a tiny orange clownfish. His name is Tango. He swam too far, and now he’s lost.',

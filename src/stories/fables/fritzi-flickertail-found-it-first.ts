@@ -23,7 +23,7 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name} is walking home with two friends. Fritzi is very fast. Rasmus is very slow. “Hurry up, Rasmus!” “…I’m looking at a star.”',
+  '{name} is walking home with two friends. Fritzi is a lemur, and she’s very fast. Rasmus is an okapi, and he’s very slow. “Hurry up, Rasmus!” “…I’m looking at a star.”',
   'Fritzi runs ahead. She finds something shiny! It’s a silver pick. “Look what I found!” she says.',
   '“…We found a pick?” asks Rasmus. “No,” says Fritzi. “I found it. It’s mine.”',
   'The pick is so heavy! Fritzi wobbles. “Can I help?” asks Rasmus. “No! It’s mine. I’ll carry it myself.”',

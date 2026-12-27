@@ -19,7 +19,7 @@ const step1: PageTexts = [
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
   '{name} makes a race track for toy cars. It goes all around the bedroom! It has a big loop. It has a jump made from a slipper.',
-  'Here are the five cars! There’s Rita, Bumper, Marvin, Ladder Lou and little Lugnut. They always say, “Wheels together! Nobody left behind!”',
+  'Here are the five cars! Rita is a race car. Bumper is a monster truck. Marvin is a digger. Ladder Lou is a fire truck. And Lugnut is little. They always say, “Wheels together! Nobody left behind!”',
   'Lumi tells everyone when to start. Count with Lumi! Three, two, one, GO!',
   'They go up and around the loop! They’re upside down! Lugnut is the smallest car. He wants to be the fastest.',
   'Now they jump over the slipper. But Lugnut goes too fast! Wheee! He flies off the track and lands in the laundry basket!',

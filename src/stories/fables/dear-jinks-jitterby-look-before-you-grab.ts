@@ -24,7 +24,7 @@ const step2: PageTexts = [
   '“Dear {name}, I need ten crickets to be the singers in my show, and I need them tonight! Please help me find them. Hurry! From Jinks.”',
   '“Dear Jinks, I’m a cricket! I can sing in your show. But please be gentle when you pick me up. Love, Trilly.”',
   'Here’s a list from Jinks. “I have five crickets! I have a pinecone and a stick too. Oops! I grab so fast that I don’t look!”',
-  '“Dear Jinks, You grabbed my SLIPPER! It isn’t a cricket! Now my foot is cold. Please look first. From Granny Mabwell.”',
+  '“Dear Jinks, You grabbed my SLIPPER! It isn’t a cricket! Now my foot is cold. Please look first. From Granny Mabwell the gerbil.”',
   '“Dear {name}, Now I have nine crickets! I just need one more. I’ll grab the next thing I see! From Jinks.”',
   '“Dear Jinks, I saw your sign for PRICKETS. Well, I’m very prickly! I’ll wait for you by the cactus. From Mrs Quillpinch.”',
   '“{name}! There’s a big one by the cactus! It must be a cricket. I’m going to grab it really fast! From Jinks.”',

@@ -23,7 +23,7 @@ const step1: PageTexts = [
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
   'This is Fitz. He’s a fox, and he hates washing up! So he has just flat plates, not a bowl or a cup.',
-  'Gale comes for soup. But she has a long beak! It taps on the plate, and it’s flat. She can’t eat!',
+  'Gale the crane comes for soup, but her beak is so long! It taps on the flat plate. This dish is all wrong!',
   '“Too flat! Too tall! I can’t eat it at all!” So Fitz eats HER soup, and he burps by the wall.',
   'The next night, Gale cooks. Her jars are so tall! Her beak can go in. Fitz can’t reach it at all!',
   '“Too flat! Too tall! I can’t eat it at all!” He walks home, so hungry, along the old wall.',

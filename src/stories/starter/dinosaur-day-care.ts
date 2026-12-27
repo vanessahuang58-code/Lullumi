@@ -19,7 +19,7 @@ const step1: PageTexts = [
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
   '{name} helps at a day care for baby dinosaurs! Mrs. Fernsby is in charge. She has a very long neck, and she likes everything to be neat.',
-  'Here come the babies! Stomp, stomp! That’s Nibs. Thud, thud! That’s Tuff and Tully. Flap, flap! That’s little Skree.',
+  'Here come the babies! Stomp, stomp! That’s Nibs, a T-Rex. Thud, thud! Tuff and Tully have horns. Flap, flap! Little Skree.',
   'It’s snack time. There are lots of leaves to eat. But they all want the same big one! “Mine!” “MINE!”',
   'Baby Nibs has new teeth, so Nibs bites everything! CHOMP! Nibs bites the blocks. CHOMP! Nibs bites the nap bell. CHOMP! Nibs bites Mrs. Fernsby’s tail!',
   'It’s nap time. Mrs. Fernsby rings the bell. But Nibs bit it, so now it just goes clonk! Nobody hears it. They all keep jumping. Boing, boing!',

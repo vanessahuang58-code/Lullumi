@@ -19,7 +19,7 @@ const step1: PageTexts = [
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
   'I’m Ebenezer. I’m a camel, and I’m very grumpy. {name} is riding on my back.',
-  'Mrs. Rattlescale puts lots of lamps on me. They’re so heavy! When I grumble, I move a bead to count it. Clack!',
+  'Mrs. Rattlescale the pangolin puts lamps on me. So heavy! When I grumble, I move a bead to count it. Clack!',
   'We have to take the lamps to the market. “Do you want to go up the hill or down the hill, dear?” asks Mrs. Rattlescale.',
   'I don’t want hills at all! I want a nice flat road! Hmph! Clack, clack, clack.',
   'But the wind blew sand all over the flat road. So up we go. I grumble at every step.',

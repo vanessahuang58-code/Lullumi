@@ -20,8 +20,8 @@ const step1: PageTexts = [
 const step2: PageTexts = [
   'It’s night. The town is asleep. But the Night Watch Owls wake up! Their job is to help everyone sleep well.',
   '{name} puts on owl pajamas and goes with them. They are Orla, Pim and Wick. They whisper, “Hush and help!”',
-  'First, they see a baby hedgehog who is lost. Pim flies to him much too fast! The hedgehog is scared. He curls up into a ball.',
-  '“Go slowly, Pim,” whispers Orla. They all sit still and wait. Soon the hedgehog uncurls. He hears his mama, and he runs home to her.',
+  'First, they see a baby hedgehog who is lost. Pim flies to her much too fast! The hedgehog is scared. She curls up into a ball.',
+  '“Go slowly, Pim,” whispers Orla. They all sit still and wait. Soon the hedgehog uncurls. She hears her mama, and she runs home.',
   'Next, they see a little light in a window. Blink, blink. It’s a child’s night light. It keeps going off and on.',
   'Pim flies there slowly this time. The plug is loose, so {name} pushes it in. Now the light stays on. “All is well. Hoo.”',
   'Next, they see a little dream outside a window. Dreams go to sleeping children at night. But this one is shivering. Something scared it!',
