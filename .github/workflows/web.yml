@@ -1,6 +1,6 @@
 # Publishes the web app to Cloudflare: main as the website, and each open pull
-# request at https://preview.lullumi.app/pr-<N>/. main also goes to GitHub Pages
-# (the gh-pages branch), the site's address until https://lullumi.app is on.
+# request at https://preview.lullumi.app/pr-<N>/. GitHub Pages (the gh-pages
+# branch), the site's old address, sends visitors to the new one.
 name: Web
 
 on:
@@ -46,16 +46,11 @@ jobs:
       # The site loads painted pages from there, so they go first.
       - run: node scripts/upload-pages.mjs
       - run: yarn export:web
-        env:
-          EXPO_BASE_URL: /${{ github.event.repository.name }}
-      - run: cp dist/+not-found.html dist/404.html && touch dist/.nojekyll
-      - run: scripts/publish-pages.sh dist .
+      - run: node scripts/publish-site.mjs site dist
+      - run: cp github-pages/404.html github-pages/index.html && touch github-pages/.nojekyll
+      - run: scripts/publish-pages.sh github-pages .
         env:
           GITHUB_TOKEN: ${{ github.token }}
-      - run: yarn export:web
-        env:
-          EXPO_BASE_URL: ''
-      - run: node scripts/publish-site.mjs site dist
 
   preview:
     name: PR preview

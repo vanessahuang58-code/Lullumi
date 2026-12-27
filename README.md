@@ -5,7 +5,7 @@ Personalized, animated storybook adventures where your child is the hero.
 Lullumi is an AI-powered interactive storytelling app for children ages 2–8. See
 [GOALS.md](GOALS.md) for what it does and who it is for.
 
-- **Web app:** https://vanessahuang58-code.github.io/Lullumi/ (updated on every change to `main`)
+- **Web app:** https://lullumi.app (updated on every change to `main`)
 - **iPhone app:** built on Expo's build service (EAS) on every change to `main`, once the
   `EXPO_TOKEN` secret is set.
 
@@ -20,11 +20,11 @@ yarn web        # open the app in a browser
 yarn ios        # open it in the iOS simulator (macOS with Xcode)
 ```
 
-To build and serve the site the way GitHub Pages does:
+To build and serve the site the way it is published:
 
 ```sh
-EXPO_BASE_URL=/Lullumi yarn export:web
-EXPO_BASE_URL=/Lullumi node scripts/serve.mjs   # http://localhost:4173/Lullumi/
+yarn export:web
+node scripts/serve.mjs   # http://localhost:4173/
 ```
 
 ## Checks

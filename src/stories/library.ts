@@ -872,7 +872,7 @@ export const library: readonly LibraryEntry[] = [
     genre: 'sleepy',
     blurb:
       'At bedtime your bed creaks, your blanket rises like a sail, and you float out of the window onto the Milky Way, a river of starlight, where a tiny lost star needs help getting home.',
-    pages: 12,
+    pages: 18,
     load: () => import('./starter/dream-boat-on-the-milky-way'),
   },
   {
@@ -952,7 +952,7 @@ export const library: readonly LibraryEntry[] = [
     genre: 'magic',
     blurb:
       'Every night a tiny dancer twirls in your music box, but tonight there’s no music. Then the dancer blinks, steps out onto the shelf and asks for help: her little gold key is lost.',
-    pages: 12,
+    pages: 16,
     load: () => import('./starter/music-box-dancer'),
   },
   {
@@ -962,7 +962,7 @@ export const library: readonly LibraryEntry[] = [
     genre: 'adventure',
     blurb:
       'On a wild, windy day you find a big blue kite tangled in seaweed. You untangle it, and WHOOSH, a gust lifts the kite, and you, high into the sky and far out over the sea!',
-    pages: 12,
+    pages: 20,
     load: () => import('./starter/kite-that-pulled-us-across-the-sea'),
   },
   {
@@ -982,7 +982,7 @@ export const library: readonly LibraryEntry[] = [
     genre: 'adventure',
     blurb:
       'Socks keep vanishing from the washing lines, and giant footprints lead up Frosty Peak. Everyone whispers about the yeti. So you, Lumi and Dream pack a sled and climb up to find out the truth.',
-    pages: 12,
+    pages: 20,
     load: () => import('./starter/friendly-yeti-of-frosty-peak'),
   },
   {
@@ -992,7 +992,7 @@ export const library: readonly LibraryEntry[] = [
     genre: 'adventure',
     blurb:
       'You ride Kamal the camel across the hot desert to the oasis for a drink, but it isn’t there! Then you spot it far away, shimmering. You ride closer, and WHOOSH, the whole oasis slides away!',
-    pages: 12,
+    pages: 18,
     load: () => import('./starter/camel-and-the-moving-oasis'),
   },
   {
@@ -1002,7 +1002,7 @@ export const library: readonly LibraryEntry[] = [
     genre: 'adventure',
     blurb:
       'Under an old flowerpot in the garden, you find a tiny wooden door. Below it is a tunnel lit by glowing roots, with signposts, an underground stream, a mole train and a sign that says “To the Treasure.”',
-    pages: 12,
+    pages: 20,
     load: () => import('./starter/secret-tunnel-under-the-garden'),
   },
   {
@@ -1012,7 +1012,7 @@ export const library: readonly LibraryEntry[] = [
     genre: 'adventure',
     blurb:
       'Toot toot! Your little wooden train grows big enough to ride, and Lumi in a driver’s hat calls, “All aboard!” Next stops: Crayon Station, Rubber Duck Lake, Puzzle Mountain and the Toybox Kingdom.',
-    pages: 12,
+    pages: 20,
     load: () => import('./starter/toy-train-to-toybox-kingdom'),
   },
   {
@@ -1022,7 +1022,7 @@ export const library: readonly LibraryEntry[] = [
     genre: 'adventure',
     blurb:
       'At Dino Cliffs, Professor Pebble the tortoise says the biggest dinosaur ever found is buried somewhere close. Grab a brush and a spade: there are teeth, footprints and giant bones to dig up!',
-    pages: 12,
+    pages: 18,
     load: () => import('./starter/great-dinosaur-fossil-hunt'),
   },
   {
@@ -1032,7 +1032,7 @@ export const library: readonly LibraryEntry[] = [
     genre: 'adventure',
     blurb:
       'You row out to a tiny island with one palm tree for a picnic. Then the island rumbles, the sandwiches bounce, and the whole island starts zooming out to sea, with you on it!',
-    pages: 12,
+    pages: 18,
     load: () => import('./starter/island-that-was-a-turtle'),
   },
   {
@@ -1682,7 +1682,7 @@ export const library: readonly LibraryEntry[] = [
     genre: 'fairytales',
     blurb:
       'A frosty speck makes Tobin grumpy and the lonely Star Queen whisks him away, so {name}, Lumi and Tobin’s best friend Wren ride a starlight reindeer to bring him home.',
-    pages: 12,
+    pages: 20,
     load: () => import('./starter/star-queen-and-the-frozen-garden'),
   },
   {
@@ -1692,7 +1692,7 @@ export const library: readonly LibraryEntry[] = [
     genre: 'fairytales',
     blurb:
       'Rapunzel lives at the top of a doorless tower on a comet, and {name} and Lumi help her build a ribbon ladder and a brave plan to see the world.',
-    pages: 12,
+    pages: 18,
     load: () => import('./starter/rapunzel-and-the-comet-tower'),
   },
   {
@@ -1712,7 +1712,7 @@ export const library: readonly LibraryEntry[] = [
     genre: 'fairytales',
     blurb:
       'A big, grumbly Beast lives alone on a moon with his star-roses, until Beauty, {name} and Lumi discover the shy, gentle friend hiding under all that fur.',
-    pages: 12,
+    pages: 20,
     load: () => import('./starter/beauty-and-the-moon-beast'),
   },
   {
@@ -1722,7 +1722,7 @@ export const library: readonly LibraryEntry[] = [
     genre: 'fairytales',
     blurb:
       'Five magic beans grow a stalk all the way to the stars, and {name}, Jack and Lumi find a lonely giant at the top who needs friends more than anyone needs his gold.',
-    pages: 12,
+    pages: 20,
     load: () => import('./starter/jack-and-the-starstalk'),
   },
   {
@@ -1752,7 +1752,7 @@ export const library: readonly LibraryEntry[] = [
     genre: 'heroes',
     blurb:
       'Professor Grumbleton’s giant vacuum sucks every giggle out of Star City, so Hero {name}, Lumi and Dream fly to his cloud tower to win them back the silliest way possible.',
-    pages: 12,
+    pages: 18,
     load: () => import('./starter/villain-who-stole-the-giggles'),
   },
   {
@@ -1842,7 +1842,7 @@ export const library: readonly LibraryEntry[] = [
     genre: 'heroes',
     blurb:
       'Rocket Rex can lift a bus, but he’s scared of the dark, and tonight the Moon Lamp has gone out. {name} and Lumi fly up with him and find out the dark is full of friends.',
-    pages: 12,
+    pages: 16,
     load: () => import('./starter/superhero-afraid-of-the-dark'),
   },
   {
@@ -1882,7 +1882,7 @@ export const library: readonly LibraryEntry[] = [
     genre: 'robots',
     blurb:
       'Clank the factory robot hears music for the first time and wants to dance, but every move ends in a CLUNK, until {name} helps Clank find moves nobody else could do.',
-    pages: 12,
+    pages: 16,
     load: () => import('./starter/robot-who-wanted-to-dance'),
   },
   {
@@ -1942,7 +1942,7 @@ export const library: readonly LibraryEntry[] = [
     genre: 'robots',
     blurb:
       'Zoomer the friendly rocket flies {name}, Lumi and Nova to the moon, then bonks his nose on an asteroid and forgets how to land. A cloud? A giraffe? Not quite!',
-    pages: 12,
+    pages: 16,
     load: () => import('./starter/rocket-that-forgot-how-to-land'),
   },
   {
@@ -1962,7 +1962,7 @@ export const library: readonly LibraryEntry[] = [
     genre: 'funny',
     blurb:
       'Gumbo the little dinosaur drinks a whole bottle of Rainbow Fizz at the fair, and every burp makes a rainbow. Then the biggest burp of all is coming, and {name} has an idea.',
-    pages: 12,
+    pages: 16,
     load: () => import('./starter/dinosaur-who-burped-rainbows'),
   },
   {
@@ -1982,7 +1982,7 @@ export const library: readonly LibraryEntry[] = [
     genre: 'funny',
     blurb:
       'Bea wants to be a pirate captain, but every time she tries a growly ARRR, out comes AWWW, AHHH or ARF! Then a big ship gets stuck, and {name} remembers who answered her ARF.',
-    pages: 12,
+    pages: 16,
     load: () => import('./starter/pirate-who-couldnt-say-arrr'),
   },
   {
@@ -1992,7 +1992,7 @@ export const library: readonly LibraryEntry[] = [
     genre: 'funny',
     blurb:
       'Kiko the little red panda loves ninja school, but his sandals squeak, his nose sneezes and pots go CLANG. At Grandmaster Bao’s surprise party, {name} finds the perfect job for the loudest ninja.',
-    pages: 12,
+    pages: 16,
     load: () => import('./starter/ninja-who-was-too-loud'),
   },
   {
@@ -2002,7 +2002,7 @@ export const library: readonly LibraryEntry[] = [
     genre: 'funny',
     blurb:
       'Zib the little alien smells {name}’s pizza from space and lands in the backyard. He eats the box, wears a slice as a hat, then beams up every pizza on the street! Which button sends them back?',
-    pages: 12,
+    pages: 18,
     load: () => import('./starter/alien-who-came-for-pizza'),
   },
   {
@@ -2062,7 +2062,7 @@ export const library: readonly LibraryEntry[] = [
     genre: 'fairytales',
     blurb:
       'Every morning, twelve princesses have holes in their dancing shoes. {name} and Lumi follow them down a secret stair, through silver, gold and glass forests, to a ballroom of stars.',
-    pages: 12,
+    pages: 20,
     load: () => import('./starter/twelve-princesses-who-danced-with-the-stars'),
   },
   {
@@ -2192,7 +2192,7 @@ export const library: readonly LibraryEntry[] = [
     genre: 'sparkle',
     blurb:
       'Coral the mermaid invites {name}, Dream and Nova to a sleepover under the sea, with glitter nails, sponge pillow fights and jellyfish nightlights. Then a giant SNORE shakes the shell house!',
-    pages: 12,
+    pages: 16,
     load: () => import('./starter/mermaid-sleepover'),
   },
   {
@@ -2212,7 +2212,7 @@ export const library: readonly LibraryEntry[] = [
     genre: 'sparkle',
     blurb:
       'Princess Lily’s perfect tea party gets a surprise guest: Cinder the little dragon, who slurps, sneezes smoke and eats a teacup! Then the tea goes cold, and {name} remembers the toasty crumpets.',
-    pages: 12,
+    pages: 18,
     load: () => import('./starter/royal-tea-party-and-the-dragon'),
   },
   {
