@@ -268,6 +268,8 @@ function viewOf({ kid, accessories: worn }: LookValues, { kind, name }: ShopItem
     const out = Math.max(0, x + 12 - (heldThing(kid, thing.frame)?.box[0] ?? x + 12));
     return [x - out, y, w + 2 * out] as const;
   }
+  if (thing?.place === 'neck') return closeUp.neck[kid];
+  if (thing?.place === 'ears') return closeUp.face[kid];
   const high = worn.some((a) => accessories[a]?.tall || accessories[a]?.sheet === 'hair');
   return closeUp[high ? 'head' : 'low'][kid];
 }

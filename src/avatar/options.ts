@@ -664,7 +664,7 @@ export const accessories: readonly Accessory[] = [
       place,
       sheet: 'piece',
       frame: `${frame}:${color}`,
-      tall: true,
+      ...(place === 'head' ? { tall: true } : {}),
       price,
       ...(hat ? { hat, back: `${frame}Behind:${color}` } : {}),
       ...(clip ? { clip } : {}),

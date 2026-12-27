@@ -117,6 +117,8 @@ import type { Kid } from './options';
 import piecesJson from './pieces.json';
 import { shopArt } from './shopArt';
 import shopPiecesJson from './shop-pieces.json';
+import { shopWorn } from './shopWorn';
+import shopWornJson from './shop-worn.json';
 import { prizeArt, witchFit } from './prizeArt';
 
 type Box = readonly [x: number, y: number, w: number, h: number];
@@ -135,6 +137,8 @@ export interface Piece {
   readonly lift?: Readonly<Record<string, number>>;
   /** Where it sits instead on each hairstyle, when its size follows the hair. */
   readonly by?: Readonly<Record<string, Box>>;
+  /** Where a light shines on it in each frame, as shares of its width and height. */
+  readonly glint?: readonly (readonly [number, number])[];
   /** How far it is turned about its middle, in degrees. */
   readonly turn?: number;
 }
@@ -206,9 +210,10 @@ interface Fit extends Readonly<Partial<Record<Kid, Box>>> {
   readonly under?: readonly string[] | Readonly<Partial<Record<Kid, readonly string[]>>>;
   readonly lift?: Readonly<Partial<Record<Kid, Readonly<Record<string, number>>>>>;
   readonly by?: Readonly<Partial<Record<Kid, Readonly<Record<string, Box>>>>>;
+  readonly glint?: Readonly<Partial<Record<Kid, Piece['glint']>>>;
 }
 const { bags: bagBoxes, ...freeFits } = piecesJson;
-const fits = { ...freeFits, witch: witchFit };
+const fits = { ...freeFits, ...shopWornJson, witch: witchFit };
 
 /** The free piece a prize or the shop recolours: "beanie" for "beanie:Red". */
 const plain = (name: string) => name.split(':')[0]!;
@@ -241,6 +246,7 @@ export function pieceFor(name: string, kid: Kid): Piece | undefined {
   if (name in shopArt) return shopPieceFor(name, kid);
   const source =
     glowPieces[name] ??
+    shopWorn[name]?.[kid] ??
     (
       (name.includes(':') ? prizeArt : sources) as Readonly<
         Record<string, Readonly<Partial<Record<Kid, number>>>>
@@ -251,11 +257,14 @@ export function pieceFor(name: string, kid: Kid): Piece | undefined {
     under,
     lift,
     by,
+    glint,
   } = (fits as unknown as Readonly<Record<string, Fit>>)[plain(name)] ?? {};
   const own = Array.isArray(under)
     ? under
     : (under as Partial<Record<Kid, readonly string[]>>)?.[kid];
-  return source && box ? { source, box, under: own, lift: lift?.[kid], by: by?.[kid] } : undefined;
+  return source && box
+    ? { source, box, under: own, lift: lift?.[kid], by: by?.[kid], glint: glint?.[kid] }
+    : undefined;
 }
 
 /** Painted bags held by the handle, measured in half-fists from the middle of the fist. */

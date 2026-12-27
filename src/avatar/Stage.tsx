@@ -114,7 +114,12 @@ export function Stage({
     friendOnly || focus === 'shoes'
       ? 0
       : worn.some((a) => a.tall)
-        ? Math.max(60, ...worn.map((a) => 10 - (pieceFor(a.frame, look.kid)?.box[1] ?? 0)))
+        ? Math.max(
+            60,
+            ...worn.flatMap(({ frame, parts = [] }) =>
+              [frame, ...parts].map((name) => 10 - (pieceFor(name, look.kid)?.box[1] ?? 0)),
+            ),
+          )
         : focus === 'body'
           ? Math.max(0, hairTop)
           : 0,

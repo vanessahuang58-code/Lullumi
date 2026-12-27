@@ -67,12 +67,15 @@ export const shopHeld: readonly {
   { name: 'Star wand', thing: 'wand', price: 25 },
 ];
 
-/** An accessory painted for the shop, in a few colours. Its pictures come from scripts/avatar/shop-pieces.py. */
+/**
+ * An accessory painted for the shop, in a few colours. Those for the head come from
+ * scripts/avatar/shop-pieces.py, the rest are painted on each kid (shopWorn.ts).
+ */
 export interface ShopDesign {
   /** What it is, after its colour: "Pink beret". */
   readonly name: string;
   readonly frame: string;
-  readonly place: 'head';
+  readonly place: 'head' | 'neck' | 'ears';
   /** What the first one costs. Another colour of something the child has costs `anotherColor`. */
   readonly price: number;
   /** Whether hair tucks under it. */
@@ -245,6 +248,48 @@ export const shopDesigns: readonly ShopDesign[] = [
     ...hat,
     price: 40,
     colors: ['Purple', 'Red', 'Pink', 'Green'],
+  },
+  {
+    name: 'gem earrings',
+    frame: 'gem',
+    place: 'ears',
+    price: 15,
+    colors: ['Pink', 'Blue', 'Green', 'Purple', 'Yellow'],
+  },
+  {
+    name: 'bell bow tie',
+    frame: 'bellBow',
+    place: 'neck',
+    price: 15,
+    colors: ['Red', 'Green', 'Blue', 'Purple', 'Pink'],
+  },
+  {
+    name: 'diamond scarf',
+    frame: 'diamondScarf',
+    place: 'neck',
+    price: 20,
+    colors: ['Red', 'Blue', 'Green', 'Purple', 'Pink'],
+  },
+  {
+    name: 'charm collar',
+    frame: 'charmCollar',
+    place: 'neck',
+    price: 20,
+    colors: ['Pink', 'Purple', 'Blue', 'Red', 'Black'],
+  },
+  {
+    name: 'feather boa',
+    frame: 'boa',
+    place: 'neck',
+    price: 30,
+    colors: ['Pink', 'Purple', 'Blue', 'White', 'Yellow'],
+  },
+  {
+    name: 'shining star necklace',
+    frame: 'shiningStar',
+    place: 'neck',
+    price: 35,
+    colors: ['Gold', 'Silver', 'Pink', 'Blue'],
   },
 ];
 

@@ -29,6 +29,7 @@ import {
 import { PaintedFriend, type PetLook } from './PetLayers';
 import { bagFor, pieceFor } from './pieces';
 import { alonePrizeArt } from './prizeArt';
+import { shopWornAlone } from './shopWorn';
 import type { Option } from './OptionRow';
 
 type Size = { readonly w: number; readonly h: number };
@@ -133,10 +134,15 @@ export function AccessoryAlone({
 }) {
   const own = alonePrizeArt[accessory.frame];
   if (!own) return <AccessoryPicture accessory={accessory} kid={kid} skin={skin} size={size} />;
+  return <Alone source={own} size={size} />;
+}
+
+/** A picture of the whole thing by itself, fitted into the cell. */
+function Alone({ source, size }: { readonly source: number; readonly size: Size }) {
   return (
     <View style={styles.middle}>
       <Image
-        source={own}
+        source={source}
         style={{ width: size.w * 0.82, height: size.h * 0.8 }}
         contentFit="contain"
         accessible={false}
@@ -157,6 +163,8 @@ function AccessoryPicture({
   readonly skin: string;
   readonly size: Size;
 }) {
+  const alone = shopWornAlone[frame];
+  if (alone) return <Alone source={alone} size={{ w, h }} />;
   if (sheet === 'worn') {
     const { frame: box, names, inked } = fitted.worn;
     const i = names.indexOf(frame);
