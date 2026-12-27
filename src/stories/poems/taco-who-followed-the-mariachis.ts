@@ -27,7 +27,7 @@ CRUNCH. Oh, Tito. We all can tell.`,
   `“I crunch when I’m happy. I crunch when I’m not.
 I crunch when I’m nervous. I crunch quite a lot.
 Bands don’t want crunches.” He sits, and he’s sad.
-CRUNCH. “And that’s one more I didn’t mean. Bad.”`,
+CRUNCH. “There it goes. I don’t mean to be bad.”`,
   `But somebody listened, and somebody knew:
 Boom, goes the big guitar. Crunch, you do, too!
 BOOM-crunch! And BOOM-crunch! It’s right on the beat!

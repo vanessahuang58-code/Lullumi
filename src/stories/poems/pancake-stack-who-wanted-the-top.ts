@@ -52,7 +52,7 @@ Everyone’s holding up somebody there.`,
   `“Order up!” Pumpkin. “Um… where do I go?”
 “ON TOP!” shout the others. (They’re friends, now, you know.)
 Friends are for stacking. We don’t eat a friend.
-“Just coffee,” the man says, his hat round the bend.
+“Just coffee,” the man says. And that is the end.
 
 Good morning, {name}!`,
 ] satisfies PageTexts;

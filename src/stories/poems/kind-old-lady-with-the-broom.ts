@@ -6,8 +6,8 @@ somebody’s out, at a very late hour.
 La Befana is coming, with sweets in a sack,
 for stockings in front, and for stockings in back.`,
   `She’s old, and she’s kind, and her shawl has a patch.
-She flies on a broom, and she’s no trouble. That’s
-because, so they say, when she’s ready to go,
+She flies on a broom that nobody can catch.
+And people all say, when she’s ready to go,
 she sweeps up the floor for you. Swish. Just so.
 
 Sleep soon, {name}.`,

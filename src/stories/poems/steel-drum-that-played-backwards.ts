@@ -18,7 +18,7 @@ Good luck!`,
   `Tap goes the drumstick.
 But what’s wrong with that?
 Ting, pong, ping, it goes,
-all shoe and then hat.`,
+all tail and no cat!`,
   `Backwards, it’s going!
 So back go the feet!
 Wiggle and wiggle and

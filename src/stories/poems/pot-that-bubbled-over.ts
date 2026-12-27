@@ -12,7 +12,7 @@ and have a party of their own. Yum.
 
 Dot, dot, {name}.`,
   `A brand-new pot on a brand-new fire,
-and sugarcane as tall as a wire.
+with sugarcane stalks standing taller and higher.
 In goes the rice, and the milk goes in,
 and sweet brown sugar. Don’t dip your chin!`,
   `“Watch,” says Paati, “and tell us, do,

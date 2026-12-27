@@ -26,11 +26,11 @@ But no yellow slipper. Now, who’d like to guess?
   `One foot in yellow, and one foot in none.
 “It’s new,” says Amina. “I’ve only got one.”
 Grandma has arms, and they’re just the right size
-for one sort of foot, and for two sorts of eyes.`,
+for holding a girl who has tears in her eyes.`,
   `Pat, pat, goes somebody. Thin, and all gray,
 nose dusted orange, and trotting away.
-And after her, look, on the stones, all in spots:
-small orange paws. There are lots, and there’s lots!
+And after her, look, on the stones, there are spots:
+small orange paw prints, a long line of dots!
 
 {name} points.`,
   `Follow them, follow them, round by the wall,

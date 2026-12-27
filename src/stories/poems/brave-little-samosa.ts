@@ -30,7 +30,7 @@ The wind whistled through, to the side.`,
   `But who’s by the door, who had scooted so far
 she felt it before all the rest?
 “I’m sorry,” she whispers. “It comes from the sea.
-It’s there that it blows from the best.”`,
+The sea side is where it blows best.”`,
   `A bottom that’s flat, so it sits very still.
 A point, so the wind slides around,
 like water in front of a boat. That’s her shape!

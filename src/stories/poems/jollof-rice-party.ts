@@ -38,7 +38,7 @@ One’s in Uncle Yaw’s big hat.
 (He’s asleep.) And there’s the cat,
 dancing! Did you ever see that?`,
   `“Stop,” says Bisi. “Who’s the best?”
-Music stops. And so does rest.
+Music stops. The dancers rest.
 Every grain and every eye
 turns to Judge… and that is why
 

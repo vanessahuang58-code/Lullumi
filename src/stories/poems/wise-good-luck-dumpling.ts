@@ -10,7 +10,7 @@ Listen, {name}.`,
   `She folds them like gold, every dumpling, and small,
 and counts them out loud, and she counts one and all.
 And into just one goes a coin, for the luck.
-Who finds it is lucky, the whole of it. Yup.`,
+Who finds it has luck till the next year comes up.`,
   `“…a hundred. A hundred and ONE?” And she stops.
 For that one has eyes, and they open. They pop!
 “Hmmmm,” says the dumpling, so slow, you lean in.

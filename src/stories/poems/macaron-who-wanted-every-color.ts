@@ -30,7 +30,7 @@ A green stripe! (The pigeon sat, too. And it’s wet.)`,
   `Red stripes on the awning, and cups on a tray.
 A wobble. A splash. And it’s cocoa today!
 A brown stripe, and chocolate! She smells very nice.
-Roll, Mimi, roll! And a lick would be twice.`,
+Roll, Mimi, roll! Now you’re cocoa and spice.`,
   `A man by the Seine has a brush, and some sky.
 Dab! goes the brush, just as Mimi goes by.
 A blue one! And that makes it five. And it’s late.
@@ -42,7 +42,7 @@ I couldn’t choose one of them. What do I do?”`,
   `Down by her, close, in the last of the sun:
 “You’ve got every street that you rolled on. Each one.
 You’re not in between, and you’re not a mistake.
-You’re a rainbow, a rainbow, a rainbow! In cake!”
+You’re a rainbow, a rainbow, for goodness’ own sake!”
 
 You’re right, {name}.`,
   `And right on the hour, all the lights, up and down,

@@ -27,7 +27,7 @@ It looks like a map, or the back of a cat.`,
   `“I’ll never,” says Masha, “I’ll never make more.”
 There’s flour from her nose to her toes to the floor.`,
   `But what’s by the stove, on a fork, on a dish?
-Half a potato! It’s not there for fish.
+Half a potato, that shines like a fish.
 
 What’s it for? asks {name}.`,
   `“Oh!” says Babushka. “I never did say!”
