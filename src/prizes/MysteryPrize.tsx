@@ -244,13 +244,15 @@ function Boxes({
 
 const revealSize = 230;
 
-/** Where to look on each kid to see a prize, as [x, y, width]: bags hang low, the rest is by the face. */
+/** Where to look on each kid to see a prize, as [x, y, width]: bags hang low, an outfit shows whole, the rest is by the face. */
 const views = {
   head: { girl: [-14, -110, 372], boy: [-22, -96, 372] },
   bag: { girl: [30, 170, 330], boy: [-10, 210, 390] },
+  outfit: { girl: [-94, -16, 594], boy: [-190, -14, 750] },
 } as const;
 
-function revealView(kid: Kid, { name }: Prize): readonly [number, number, number] {
+function revealView(kid: Kid, { kind, name }: Prize): readonly [number, number, number] {
+  if (kind === 'outfit') return views.outfit[kid];
   const bag = accessories.some((a) => a.name === name && a.place === 'bag');
   return views[bag ? 'bag' : 'head'][kid];
 }

@@ -68,7 +68,7 @@ import {
 } from '@/avatar/swatches';
 import { Zoom } from '@/avatar/zoom';
 import { MusicButton, MusicCorner } from '@/modes/MusicButton';
-import { getPrizes, ownAccessories, ownHairColors } from '@/prizes/prizes';
+import { getPrizes, ownAccessories, ownHairColors, ownOutfits } from '@/prizes/prizes';
 import { storybook } from '@/theme/palette';
 import { Loaded } from '@/ui/Loaded';
 import { ReadToMe } from '@/ui/ReadToMe';
@@ -666,8 +666,7 @@ function KidChoices({
         />
       );
     case 'Outfit': {
-      // One won or bought stays among the choices while it is on.
-      const all = layers.outfits.flatMap(({ from }, i) => (from && i !== look.outfit ? [] : [i]));
+      const all = ownOutfits(kid, won);
       const sets = all.filter((i) => layers.outfits[i]!.set);
       const tops = all.filter((i) => !layers.outfits[i]!.set);
       const loose = looseBottoms(kid);

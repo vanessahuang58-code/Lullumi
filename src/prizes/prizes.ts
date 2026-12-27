@@ -1,16 +1,17 @@
 import { Endpoint, Entity } from '@data-client/endpoint';
 
 import type { LookValues } from '@/avatar/look';
-import { toggleAccessory } from '@/avatar/look';
+import { toggleAccessory, wearOutfit } from '@/avatar/look';
 import {
   accessories,
   accessoriesFor,
   freeHairColors,
+  freeOutfits,
   hairColors,
   kidLayers,
   type Kid,
 } from '@/avatar/options';
-import { prizeHair, prizeThemes, type PrizeTheme } from '@/avatar/prizeItems';
+import { prizeHair, prizeOutfits, prizeThemes, type PrizeTheme } from '@/avatar/prizeItems';
 import { loadSaved, save } from '@/storage/device';
 
 import { themeOf } from './themes';
@@ -24,9 +25,9 @@ export const boxCount = 3;
 /** Why a mystery prize was given: a book's theme, or enough books of any kind. */
 export type Reason = PrizeTheme | 'books';
 
-/** Something won for the child's character: a recoloured accessory or a hair colour, by name. */
+/** Something won for the child's character: a recoloured accessory, a hair colour or an outfit, by name. */
 export interface Prize {
-  readonly kind: 'accessory' | 'hair';
+  readonly kind: 'accessory' | 'hair' | 'outfit';
   readonly name: string;
   readonly theme?: PrizeTheme | undefined;
 }
@@ -39,6 +40,7 @@ const allPrizes: readonly Prize[] = [
     a.of ? [{ kind: 'accessory', name: a.name, theme: a.theme }] : [],
   ),
   ...prizeHair.map(({ name, theme }): Prize => ({ kind: 'hair', name, theme })),
+  ...prizeOutfits.map(({ name, theme }): Prize => ({ kind: 'outfit', name, theme })),
 ];
 
 /**
@@ -92,10 +94,15 @@ export function afterBook(now: PrizeValues, story: string): PrizeValues {
   };
 }
 
+/** An outfit's index among the kid's own, or -1 when it was only painted for the other kid. */
+const outfitNamed = (kid: Kid, name: string) =>
+  kidLayers[kid].outfits.findIndex((o) => o.name === name);
+
 /** Whether a prize can be worn by this child's character as it is now. */
 function fits(prize: Prize, look: LookValues): boolean {
   // A child with no hair is never handed a hair colour.
   if (prize.kind === 'hair') return kidLayers[look.kid].hair[look.hairStyle] !== 'Bald';
+  if (prize.kind === 'outfit') return outfitNamed(look.kid, prize.name) >= 0;
   return accessoriesFor(look.kid).some((a) => accessories[a]!.name === prize.name);
 }
 
@@ -133,6 +140,7 @@ export function fillBoxes(
 /** The look with a prize put on. */
 export function wearPrize(look: LookValues, { kind, name }: Prize): LookValues {
   if (kind === 'hair') return { ...look, hairColor: hairColors.findIndex(([n]) => n === name) };
+  if (kind === 'outfit') return wearOutfit(look, outfitNamed(look.kid, name));
   const index = accessories.findIndex((a) => a.name === name);
   if (look.accessories.includes(index)) return look;
   return { ...look, accessories: toggleAccessory(look.accessories, index) };
@@ -154,6 +162,15 @@ export function ownHairColors(won: readonly string[]): readonly number[] {
     ...all.filter((i) => won.includes(prizeKey({ kind: 'hair', name: hairColors[i]![0] }))),
     ...all.slice(0, freeHairColors),
   ];
+}
+
+/** The outfits the builder offers a kid, in the same order: won, then free. */
+export function ownOutfits(kid: Kid, won: readonly string[]): readonly number[] {
+  const { outfits } = kidLayers[kid];
+  const mine = outfits.flatMap(({ from, name }, i) =>
+    from && won.includes(prizeKey({ kind: 'outfit', name })) ? [i] : [],
+  );
+  return [...mine, ...freeOutfits(kid)];
 }
 
 const savedName = 'prizes';

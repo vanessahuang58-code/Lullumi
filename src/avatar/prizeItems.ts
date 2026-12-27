@@ -166,3 +166,8 @@ export const prizeHair: readonly {
   { name: 'Sky blue', color: '#6DB9F2' },
   { name: 'Cherry red', color: '#D8343F' },
 ];
+
+/** Outfits that are prizes, by their name in kid-layers.json, where each is marked `from: 'prize'`. */
+export const prizeOutfits: readonly { readonly name: string; readonly theme?: PrizeTheme }[] = [
+  { name: 'Ocean gown', theme: 'sea' },
+];
