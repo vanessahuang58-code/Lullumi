@@ -75,7 +75,7 @@ def positive(text: str) -> str:
     text = NEGATIVE_ASIDE.sub('', text)
     clauses = [clause.strip() for clause in re.split(r'(?<=[.;])\s+', text)]
     kept = [NEGATIVE_TAIL.sub('', clause) for clause in clauses if not NEGATIVE.match(clause)]
-    return ' '.join(clause for clause in kept if clause).strip()
+    return ' '.join(clause for clause in kept if clause).strip(' ,;')
 
 
 def _joined(item: dict, name: str, *details: str) -> str:
@@ -84,7 +84,7 @@ def _joined(item: dict, name: str, *details: str) -> str:
 
 
 def _sentence(text: str) -> str:
-    text = text.strip().rstrip(',;')
+    text = text.strip()
     text = text[0].upper() + text[1:]
     return text if text[-1] in '.!?' else f'{text}.'
 

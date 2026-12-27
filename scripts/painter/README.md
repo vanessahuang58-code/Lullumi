@@ -47,8 +47,9 @@ python paint.py --plan plan.json --style 14 --start out/seed-3.png --out finer/
 }
 ```
 
-Only `scene` is required, with `who` for each character and `what` for each object. `--style` is an art style's number in
-`data/art-styles/styles.json`. `mustNot` is for checking the picture and never reaches the painter:
+Only `scene` is required, with `who` for each character and `what` for each object. `--style` is an
+art style's number in `data/art-styles/styles.json`. `mustNot` is for checking the picture and never
+reaches the painter:
 [FLUX.2 has no negative prompts](https://help.bfl.ai/articles/7734566352-does-flux-2-support-negative-prompting).
 
 klein reads 512 tokens and drops the rest without a word. The plan goes first, then as much of the
