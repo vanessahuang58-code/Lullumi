@@ -273,16 +273,20 @@ function Raised({ by, children }: { readonly by: number; readonly children: Reac
 }
 
 /** The hair's own colour under flames, so no line of brown or black shows at an edge of the fire. */
-const emberHair = '#F28C2E';
+const emberHair: Readonly<Record<string, string>> = {
+  fire: '#F28C2E',
+  'fire:Blue': '#2E8FE0',
+  'fire:Rainbow': '#8FBF7A',
+};
 
 /** The hairstyle's sheet, with the hair tucked in if a hat is over it. */
-function headSheet(look: LookValues, hat: boolean, magic: HairMagic | undefined) {
+function headSheet(look: LookValues, hat: boolean, magic: WornMagic | undefined) {
   const sheets = kidSheets[look.kid];
   return {
     source: (hat ? sheets.hairUnderHat : sheets.hair)[look.hairStyle]!,
     box: kidLayers[look.kid].heads[look.hairStyle]!,
     count: headFrame.count,
-    hair: magic === 'fire' ? emberHair : hairColors[look.hairColor]![1],
+    hair: (magic && emberHair[magic.frame]) ?? hairColors[look.hairColor]![1],
   };
 }
 
