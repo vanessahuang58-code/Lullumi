@@ -46,6 +46,15 @@ describe('Opening', () => {
     expect(screen.queryByTestId('opening')).toBeNull();
   });
 
+  it('makes way for another page', async () => {
+    const { rerender } = render(<Opening />);
+    await wait(5000);
+    mockPath = '/library';
+    rerender(<Opening />);
+    await wait(500);
+    expect(screen.queryByTestId('opening')).toBeNull();
+  });
+
   it('only plays when the app opens on the front page', () => {
     mockPath = '/library';
     const { rerender } = render(<Opening />);

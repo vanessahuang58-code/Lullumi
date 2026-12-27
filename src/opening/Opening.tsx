@@ -1,8 +1,8 @@
 import { useReducedMotion } from '@reactive/silk-native';
 import { usePathname } from 'expo-router';
 import { useEffect, useState, type ReactNode } from 'react';
-import { Pressable, StyleSheet, Text, View, type ViewStyle } from 'react-native';
-import Animated, { css } from 'react-native-reanimated';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
+import Animated from 'react-native-reanimated';
 
 import arm from '@/assets/brand/opening/arm.webp';
 import cloudBank from '@/assets/brand/opening/cloud-bank.webp';
@@ -21,32 +21,44 @@ import starFriend from '@/assets/brand/opening/star.webp';
 import starWord from '@/assets/brand/opening/star-word.webp';
 import striding from '@/assets/brand/opening/striding.webp';
 import trail from '@/assets/brand/opening/trail.webp';
+import { brand, sans } from '@/theme/palette';
 import { Image } from '@/ui/Image';
 import { useHydrated } from '@/ui/useHydrated';
 
 import { FirstPicture } from './FirstPicture';
 import {
-  kid,
-  kidSize,
-  landings,
-  pose,
-  star,
-  starScale,
-  starSize,
-  times,
-  word,
-  type Place,
-  type Pose,
-} from './story';
+  armAt,
+  fadeOut,
+  kidMoves,
+  moves,
+  percent,
+  pieceAt,
+  poseShows,
+  raised,
+  starMoves,
+  type movesOf,
+} from './moves';
+import { kidSize, landings, starSize, times, word, type Pose } from './story';
 import { pieces } from './writing';
 
 const poses: Record<Pose, number> = { smiling, laughing, striding, leaping, flying };
+const poseNames = Object.keys(poses) as Pose[];
+const poseMoves = Object.fromEntries(poseNames.map((name) => [name, poseShows(name)])) as Record<
+  Pose,
+  ReturnType<typeof poseShows>
+>;
 
 /** The longest the opening waits for its pictures before it starts anyway, in milliseconds. */
 const patience = 4000;
-const fadeOut = 450;
 
 type Phase = 'waiting' | 'playing' | 'leaving' | 'gone';
+
+/** How long each phase lasts at most, in milliseconds, and what follows it. */
+const after: Record<Exclude<Phase, 'gone'>, readonly [ms: number, next: Phase]> = {
+  waiting: [patience, 'playing'],
+  playing: [times.end * 1000, 'leaving'],
+  leaving: [fadeOut, 'gone'],
+};
 
 /**
  * What plays when Lullumi opens on its front page: a kid astronaut and a star run along
@@ -61,19 +73,15 @@ export function Opening() {
   const hydrated = useHydrated();
   const still = useReducedMotion();
   const [loaded, setLoaded] = useState(0);
-  if (phase === 'waiting' && hydrated && still) setPhase('leaving');
-  if (phase === 'waiting' && hydrated && loaded >= awaited) setPhase('playing');
+  const shows = phase === 'waiting' || phase === 'playing';
+  // Someone who goes to another page meanwhile, with the Back button say, wants that page.
+  if (shows && (path !== '/' || (hydrated && still))) setPhase('leaving');
+  else if (phase === 'waiting' && hydrated && loaded >= awaited) setPhase('playing');
 
   useEffect(() => {
-    const next = (
-      {
-        waiting: [patience, 'playing'],
-        playing: [times.end * 1000, 'leaving'],
-        leaving: [fadeOut, 'gone'],
-      } as const
-    )[phase as Exclude<Phase, 'gone'>];
-    if (!next) return;
-    const timer = setTimeout(() => setPhase(next[1]), next[0]);
+    if (phase === 'gone') return;
+    const [ms, next] = after[phase];
+    const timer = setTimeout(() => setPhase(next), ms);
     return () => clearTimeout(timer);
   }, [phase]);
 
@@ -88,10 +96,12 @@ export function Opening() {
         accessibilityRole="button"
         accessibilityLabel="Skip the opening"
         style={StyleSheet.absoluteFill}
+        // A tap can't be heard before the app has loaded.
+        disabled={!hydrated}
         onPress={() => setPhase('leaving')}
       >
         <Scene going={phase !== 'waiting' && !still} later={hydrated && !still} onLoad={onLoad} />
-        <Text style={styles.skip}>Skip</Text>
+        {hydrated && <Text style={styles.skip}>Skip</Text>}
       </Pressable>
     </Animated.View>
   );
@@ -108,7 +118,7 @@ function Scene({
   readonly onLoad: () => void;
 }) {
   const when = (move: object) => going && move;
-  const kidIn = later ? (Object.keys(poses) as Pose[]) : (['smiling'] as const);
+  const kidIn = later ? poseNames : (['smiling'] as const);
   return (
     <View style={StyleSheet.absoluteFill} pointerEvents="none" aria-hidden>
       {later && (
@@ -224,8 +234,12 @@ function Scene({
 
 const firstPictures = [day, cloudBank, cloudWord, smiling, arm, starFriend];
 
-/** How many pictures report in: the first ones, the night, the words, "Hi!" and four poses. */
-const awaited = firstPictures.length + 1 + pieces.length + 3 + 4;
+/** How many pictures report in: the first ones and every other one with an `onLoad`. */
+const awaited =
+  firstPictures.length +
+  pieces.length +
+  [night, goldWord, starWord, hi].length +
+  poseNames.filter((name) => name !== 'smiling').length;
 
 /** The sizes of the sparks that follow the star. */
 const tail = [120, 96, 76, 58, 42];
@@ -259,8 +273,6 @@ function Stage({ children }: { readonly children: ReactNode }) {
     </View>
   );
 }
-
-const percent = (part: number): `${number}%` => `${Math.round(part * 1e5) / 1e3}%`;
 
 /** A box in the word's own units. */
 const box = (left: number, top: number, width: number, height: number) =>
@@ -329,130 +341,8 @@ function Actor({
   );
 }
 
-// --- The moves, worked out once from the story -------------------------------------------------
-
-type Look = Pick<ViewStyle, 'opacity' | 'transform'>;
-
-/** Plays `look` from the first second to the last. */
-function throughout(look: (t: number) => Look, aSecond = 30) {
-  const frames = Math.round(times.end * aSecond);
-  const keyframes: Record<`${number}%`, Look> = {};
-  for (let i = 0; i <= frames; i++) {
-    keyframes[percent(i / frames)] = look((i / frames) * times.end);
-  }
-  return {
-    animationName: css.keyframes(keyframes),
-    animationDuration: `${times.end}s`,
-    animationTimingFunction: 'linear',
-    animationFillMode: 'both',
-  } as const;
-}
-
-/** Shows at once, or not at all, as `shows` says. */
-function onlyWhile(shows: (t: number) => boolean) {
-  return { ...throughout((t) => ({ opacity: shows(t) ? 1 : 0 }), 60) };
-}
-
-function movesOf(who: (t: number) => Place) {
-  const place = (t: number): Look => {
-    const { x, y } = who(t);
-    return {
-      transform: [
-        { translateX: percent(x / word.width) },
-        { translateY: percent(y / word.height) },
-      ],
-    };
-  };
-  return {
-    start: place(0),
-    sky: throughout((t) => ({ transform: [{ translateY: percent(who(t).sky ?? 0) }] })),
-    place: throughout(place, 60),
-    turn: throughout((t) => {
-      const { turn = 0, wide = 1, tall = 1 } = who(t);
-      return {
-        transform: [{ rotate: `${turn.toFixed(1)}deg` }, { scaleX: wide }, { scaleY: tall }],
-      };
-    }, 60),
-  };
-}
-
-const kidMoves = movesOf(kid);
-const starMoves = movesOf(star);
-
-const poseMoves = Object.fromEntries(
-  (Object.keys(poses) as Pose[]).map((name) => [name, onlyWhile((t) => pose(t) === name)]),
-) as Record<Pose, ReturnType<typeof onlyWhile>>;
-
-/** When a piece of the gold word is written: as the star passes. */
-const pieceAt = (n: number) => times.writes + (n / pieces.length) * (times.written - times.writes);
-
-const once = (name: Record<`${number}%`, Look>, seconds: number, from = 0) =>
-  ({
-    animationName: css.keyframes(name),
-    animationDuration: `${seconds}s`,
-    animationDelay: `${from}s`,
-    animationTimingFunction: 'ease-in-out',
-    animationFillMode: 'both',
-  }) as const;
-
-const raised = -108;
-const armAt = (degrees: number): Look => ({
-  transform: [{ rotate: `${degrees.toFixed(1)}deg` }, { scale: 1.25 }],
-});
-
-const moves = {
-  leaving: once({ '0%': { opacity: 1 }, '100%': { opacity: 0 } }, fadeOut / 1000),
-  dayFades: once({ '0%': { opacity: 1 }, '100%': { opacity: 0 } }, 0.9, times.night),
-  cloudsSink: once(
-    {
-      '0%': { opacity: 1, transform: [{ translateY: '0%' }] },
-      '70%': { opacity: 1, transform: [{ translateY: '55%' }] },
-      '100%': { opacity: 0, transform: [{ translateY: '100%' }] },
-    },
-    0.95,
-    times.night - 0.05,
-  ),
-  puffs: once(
-    {
-      '0%': { opacity: 0, transform: [{ scale: 0.3 }] },
-      '20%': { opacity: 0.95, transform: [{ scale: 0.7 }] },
-      '100%': { opacity: 0, transform: [{ scale: 1.25 }] },
-    },
-    0.55,
-  ),
-  written: once({ '0%': { opacity: 0 }, '100%': { opacity: 1 } }, 0.09),
-  whole: once({ '0%': { opacity: 0 }, '100%': { opacity: 1 } }, 0.3, times.written + 0.1),
-  shimmers: throughout((t) => {
-    const lit = Math.min(1, Math.max(0, (t - times.written) / 0.4));
-    return { opacity: lit * (0.62 + 0.38 * Math.sin((t - times.written) * 5)) };
-  }, 12),
-  saysHi: once(
-    {
-      '0%': { opacity: 0, transform: [{ scale: 0.3 }] },
-      '60%': { opacity: 1, transform: [{ scale: 1.12 }] },
-      '100%': { opacity: 1, transform: [{ scale: 1 }] },
-    },
-    0.4,
-    times.waves,
-  ),
-  tail: throughout((t) => ({
-    opacity: t > times.starReturns && t < times.written + 0.25 ? 0.9 : 0,
-  })),
-  starSize: throughout((t) => ({ transform: [{ scale: starScale(t) }] })),
-  starJets: onlyWhile((t) => t > times.starLeaves && t < times.starLeaves + 0.7),
-  kidJets: onlyWhile(
-    (t) =>
-      (t > times.kidLeaves && t < times.kidLeaves + 0.8) ||
-      (t > times.kidReturns && t < times.together - 0.05),
-  ),
-  // The arm belongs to the pictures that face us; the others have their own two.
-  armShows: onlyWhile((t) => ['smiling', 'laughing'].includes(pose(t))),
-  waves: throughout((t) =>
-    armAt(t > times.waves ? raised + Math.sin((t - times.waves) * 15) * 20 : raised),
-  ),
-};
-
 const styles = StyleSheet.create({
+  // The middle of the day picture, for the moment before it's there.
   opening: { backgroundColor: '#b3b0ef', overflow: 'hidden', zIndex: 10 },
   screen: {
     position: 'absolute',
@@ -485,9 +375,10 @@ const styles = StyleSheet.create({
     paddingHorizontal: 18,
     borderRadius: 20,
     overflow: 'hidden',
-    backgroundColor: 'rgba(30, 20, 80, 0.35)',
-    color: '#ffffff',
-    fontFamily: 'Nunito',
+    // The night, thin enough to stay quiet and dark enough to read on the clouds.
+    backgroundColor: `${brand.night}b3`,
+    color: brand.moonlight,
+    fontFamily: sans,
     fontWeight: '700',
     fontSize: 16,
   },
