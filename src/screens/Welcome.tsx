@@ -19,6 +19,7 @@ import { startWithoutAccount } from '@/account/RequireAccount';
 import { accountsReady, getAccount } from '@/account/session';
 import { PaintedFriend } from '@/avatar/PaintedFriend';
 import { ParentOk, PromiseList } from '@/family/PromiseList';
+import { WhyBirthday } from '@/family/WhyBirthday';
 import {
   agreedToPromise,
   birthYears,
@@ -445,16 +446,7 @@ function AboutChild({
         />
       </Stack>
       <Stack gap="2">
-        <Tooltip.Root>
-          <Tooltip.Trigger>
-            <Text role="label">Birthday ⓘ</Text>
-          </Tooltip.Trigger>
-          <Tooltip.Content>
-            <Text role="bodySm">
-              Just the month and year, so stories fit their age. We never ask for the day.
-            </Text>
-          </Tooltip.Content>
-        </Tooltip.Root>
+        <Text role="label">Birthday</Text>
         <ChoiceChips
           label="Birth month"
           options={months.map((m, i) => ({ value: i + 1, text: m }))}
@@ -467,6 +459,7 @@ function AboutChild({
           value={family.birthYear}
           onChange={(birthYear) => setBirthday({ birthMonth: family.birthMonth, birthYear })}
         />
+        <WhyBirthday />
       </Stack>
       {born ? (
         <Stack gap="2">
