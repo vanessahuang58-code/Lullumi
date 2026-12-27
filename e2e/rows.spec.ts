@@ -6,7 +6,12 @@ const widths = [320, 390, 600, 768, 1024, 1100, 1199, 1280, 1571, 1920, 2560];
 test('front page books stay in one row of whole books at every width', async ({ page }, info) => {
   test.skip(info.project.name !== 'tablet', 'sets its own window sizes');
   await page.goto('./');
-  await page.getByRole('radio', { name: /Time for bed/ }).click();
+  const bed = page.getByRole('radio', { name: /Time for bed/ });
+  // A tap before the pre-rendered page's scripts run does nothing.
+  await expect(async () => {
+    await bed.click();
+    await expect(bed).toBeChecked({ timeout: 500 });
+  }).toPass();
   const row = page.getByLabel(/^Time for bed, \d+ stories$/);
   for (const width of widths) {
     await page.setViewportSize({ width, height: 900 });
