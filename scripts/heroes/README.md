@@ -37,7 +37,7 @@ Run everything from a work folder outside the repository. LaMa needs a torch old
 3. **Describe each page.** `BODY` and `NEAR` say what stands in front of the hair, `FACE` and `BROW` what to keep, `REACH` and `NOTSKIN` where skin can and can't be, and `HANDS` which hands stay in front.
 4. **Make the pages.** `python butterfly.py [pages]` writes the hairless pages and masks. `looks.py page,style,color,tone,glasses …` tries hair on them.
 5. **Draw the hair.** `flat.py` draws it in this book's flat style, and `hair.py` in the dinosaur book's outlined style.
-6. **Export.** `python export.py butterfly` writes the pieces and the JSON. Run Prettier on the JSON, add the book to `src/heroes/books/index.ts`, and run `yarn jest src/heroes`.
+6. **Export.** `python export.py butterfly` writes the pieces and the JSON. Run Prettier on the JSON, add the book to `src/heroes/books/index.ts` and to `starringBooks` in `src/info/content.ts`, and run `yarn jest src/heroes`.
 7. **Look.** `closeup.py <story id> "('big',0,5,0,1)" page,x,y,size …` shows the finished layers. Check every page in the darkest skin with black hair, the fairest skin with blonde hair, no hair, and glasses. Then `walk.mjs` reads the whole book in the built site.
 
 ## Outlined cartoon books
