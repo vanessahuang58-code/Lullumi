@@ -37,7 +37,7 @@ const step3: PageTexts = [
   'In Wibbleton Woods lives Fandango the fox, with a tail like a bonfire, a cloud and a box of fluff!',
   'Fandango starts crazes, a new one each week: spoon earrings, back-hopping! And all the foxes copy, cheek to cheek.',
   'One night he naps in the Mothling Meadow. The mothlings flit in. Munch-a-crunch! Floof for lunch! What a din!',
-  'In the morning his tail is a noodle! A string! “Oh, flibbertigoodle! It’ll grow back, but slow as a snail on a swing!” His tail is as skinny and bare as can be, and it’s much too embarrassing for foxes to see. His tail is as skinny and bare as can be, and it’s much too embarrassing for foxes to see.',
+  'In the morning his tail is a noodle! A string! “Oh, flibbertigoodle! It’ll grow back, but slow as a snail on a swing!” His tail is as skinny and bare as can be, and it’s much too embarrassing for foxes to see.',
   'He bounces to the fair. “Snip it! Zip it! Floof is OUT! Noodle tails are what it’s all about!”',
   'The foxes all gasp. Then they line up in rows, with scissors, from Ziggle and Zuff to the Flobs and the Flows.',
   'But {name} spots three mothlings on the noodle, with orange floof on their whiskers. They burp a small burp. Hmm!',
