@@ -1,9 +1,18 @@
 {
-"Glitter falls on whiskers, paws and chin.": ["979633007161"],
-"It went with one touch.": ["9821d5fefa30"],
-"It’s thick.": ["8d4e45efc02f"],
-"So all’s where it was.": ["17771d649a66"],
-"They’re both sitting with you.": ["06c936bc5e1e"],
+"And one by one, the moonflowers open wide, glowing silver-white in the moonlight, filling the air with a sweet smell.": ["d87741a01eb37439197ef0c8c6722a55"],
+"And see, the button snowmen.": ["cca326863348d1cd15716175f49d8a3a"],
+"And the moon came too, all the way.": ["07c2ee0ac8ab0859f44002c51711c695"],
+"Dream the bunny dives in to look for the hairbrush and gets completely, hopelessly lost in there!": ["2c4a4e65315bdd4cc21f307304dc8b70"],
+"Even the cat watches.": ["dc321c92db09c894567555608b430121"],
+"Glitter falls on whiskers, paws and chin.": ["cde013c5bade90d457582d928b3928e1"],
+"It went with one touch.": ["157d0227dae1ae9c0c8c84623f80c430"],
+"It’s thick.": ["f1a47c08e2bfa7923193f5320f66dda8"],
+"Lumi gives a big, toothy smile, and Dream gives {name} a warm hug.": ["1c3345c449b60401f9937657247776bc", 0.02, "{name}", 0.02, "cda557e03a599f76f434d1540d65995d"],
+"So all’s where it was.": ["bed26ef180724f197af77511105319b5"],
+"Supper will be late again.": ["f39eb5420365e63689a3209865780c59"],
+"They’re both sitting with you.": ["6a70210a28f4b722a693a4e1d36d428d"],
+"Tonight is the Lantern Festival, when the dragons light a hundred paper lanterns all over the mountain.": ["4a323f80df2ac01ed048b3176e1c7c33"],
+"{name} and Pebble practice deep breaths.": ["{name}", 0.02, "afd53acb0dbe01c7ca1e13f4cf246fe5"],
 "{name} rows a boat up a path of moonbeams.": ["{name}", 0.02, "1a7a159ee2d0"],
 "": []
 }

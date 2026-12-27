@@ -1,9 +1,20 @@
 {
+"And that is enough.": ["fd7278c01169f69155ebc8b8b3c386df"],
+"At the reef’s cleaning station, a big grouper opens its mouth wide, and tiny striped cleaner shrimp hop right inside to pick its teeth clean.": ["815b07a20fd5ba9764b866456779495d"],
+"Every costume in town springs to life!": ["0af6cdde651751027913cdda33f385c9"],
 "His busy brain spots the sparkly clue everyone missed.": ["1484be740acc"],
-"Hm-hm, hm-hm… hm?": ["6a6468371a6e"],
-"Next time, a teeny one.": ["0d271a2236fd"],
+"Hm-hm, hm-hm… hm?": ["b8a9217bf457bba3e0567b3be4e0dd14"],
+"It boasts rope ladders, round windows, a twisting slide and a little pastel flag fluttering at the very top.": ["eb67f122ec62e1c7388d0da58bca69c9"],
+"It’s a baby dragon, warm, pink and hiccuping!": ["b2bdd599cdcf9eb9c739ea7799ea2314"],
+"Lumi heard a wiggle in the snow.": ["55b635b5c6482c203b07288511d68ff6"],
+"Lumi tries to help by giving a big shake.": ["e6e2bbe047b673b1ae61c7770306935b"],
+"Next time, a teeny one.": ["37f16a1471c1f953edabc201809640d8"],
+"Now it’s drifting toward the Pointy Pine Forest.": ["4a854840bb3eb29f1ac27aae2eb4eeb6"],
 "Silly Beep!": ["16d8ff5ca6c5"],
-"{name} walked by the fence.": ["{name}", 0.02, "7fad1d7cf002"],
+"Soft cotton snowflakes drift down all around them without a single sound, and little snowmen with button eyes smile at them.": ["d4d4e9c9f359c1636bff07d4e828a369"],
+"{name} spots a loose puzzle piece lying by the track and tucks it safely into a pocket.": ["{name}", 0.02, "912331064e2596c400ec62fe28daaec8"],
+"{name} walked by the fence.": ["{name}", 0.02, "5e732f92af7188a81c2f2eb019602a6a"],
+"{name}, Lumi and Dream float up too!": ["{name}", 0.15, "e82ae38a12af2e8ff27b985ae3fbc3f9"],
 "“Please don't be mad,” Dragon squeaks.": ["3b43def07279"],
 "": []
 }

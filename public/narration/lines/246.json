@@ -1,9 +1,17 @@
 {
-"He’s shy.": ["c013aae8a175"],
-"How should {name} chase Gobbles down the street: on a scooter, or running super fast?": ["23db0be3e2d7", 0.02, "{name}", 0.02, "fe1ee342296d"],
-"Lines.": ["32bb32c19d4c"],
-"WHOOSH!": ["29584f45d92c"],
-"You know the next part, for you saw it.": ["88e84ed2a3b1"],
+"Behind the machine sits a small, soft monster made entirely of mismatched socks.": ["2280bcd460d1cd218cf3d8588f014bb6"],
+"Big footprints!": ["a8545e71d81686aff22809ccd7922185"],
+"Everyone in the class holds the blanket tight at the bottom of the pole, like a big trampoline.": ["5ae91957f5090747f2b10de933f57b9a"],
+"Gravity is asleep in the clock!": ["8b1bf84c1291f87c65e19dbf18a82976"],
+"He’s shy.": ["8dd65a829e8aeaf8473e01070e3d9ac6"],
+"How should {name} chase Gobbles down the street: on a scooter, or running super fast?": ["e2d15cc130ba1b227189a3008dee10f7", 0.02, "{name}", 0.02, "639e6c534693abb5f17e0f69ddb76c8a"],
+"In the afternoon, everyone flies kites on the hill.": ["f74cbd32bc90f71b70c51f30bf5f933c"],
+"Lines.": ["982b6ca653ef3d8837cacb3625e44aa6"],
+"The Goodnight Quilt.": ["43ac698f7da2b539bd4fec2c1424a3f4"],
+"Un-sweep!": ["1b270b2fa4e85b3c988b181f4a1fdd0e"],
+"WHOOSH!": ["9f7fa43f9031fdcee038d7ec36df2bae"],
+"You know the next part, for you saw it.": ["9abe8416418d419e6f9eed8773863c48"],
 "{name} gets into a little rowboat.": ["{name}", 0.05, "bea06f28f994"],
+"“Wonderful!": ["753b94fe6c1a51c816fb190398630839"],
 "": []
 }

@@ -1,9 +1,19 @@
 {
-"And now, let it begin: streamers!": ["db48be09b386"],
-"And who’s at the top, with a cup, and so round, so round?": ["7e5db5a84fd6"],
-"His whiskers are shaking.": ["24960d6e8b7c"],
-"It splashes your knees.": ["2ce76f26624c"],
+"And Thistle looks up.": ["c1e5dff84424eacc211b9007e90cd566"],
+"And now, let it begin: streamers!": ["5635db5c47ddc622351d0d8c7b9b7771"],
+"And who’s at the top, with a cup, and so round, so round?": ["2152e1432f4e30b934d35e1905dd9d38"],
+"Goodnight, Glowbury Hill.": ["48c81d4474ff6edc538507ddac727da8"],
+"Her name is Briar Rose, and the whole kingdom cheers and starts planning the biggest party the moon has ever seen.": ["23ad2f43f717431f945e6560098cf239"],
+"His whiskers are shaking.": ["2b0b364810d5834e9209feb71a9732f0"],
+"It splashes your knees.": ["61b92c06615e47d3ed67c1f1dcb5eed1"],
+"Let’s play!” says Lumi, too loudly.": ["9a8d8be4cc88c6c1ef57922e335dfb7a"],
+"Lights go out.": ["baa9da81c3cb5d2d9d959383e902bc9f"],
 "Many bits of cloth sewn together.": ["b629badf02c9"],
+"Sleep tidies your brain, like a toy box.": ["009499ec28a61a65ac4cb596b4b20931"],
+"Then she flutters down the hall to Grandpa’s room and spots his false teeth, soaking in a glass of water by the bed.": ["223c9f00b1ac5b1d6382f84d2a2740ac"],
+"Turbo bangs on it.": ["25b3dc64a06e4f913819cc3bbe843d9c"],
+"{name} realizes the cake isn't running away at all.": ["{name}", 0.02, "1cc4a65f831dd86bcb896e9bc74b5e63"],
 "“I'll help you collect them!” says {name}, grabbing a woven basket.": ["5ff0e37a1219", 0.02, "{name}", 0.15, "1c9de0c8bada"],
+"“That’s why you wake up feeling stronger and brighter after a good night’s sleep.”": ["c06216f2cff0f7484c520503259e2838"],
 "": []
 }

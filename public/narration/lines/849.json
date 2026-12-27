@@ -1,10 +1,20 @@
 {
-"And Turbotron’s off, in a puff and a zoom, with silvery moon dust, like smoke, for a plume!": ["b8891c7fb984"],
+"A tiny star sits all alone, sniffling.": ["f46d289dc973e13a2972ac55f824afa8"],
+"And Turbotron’s off, in a puff and a zoom, with silvery moon dust, like smoke, for a plume!": ["57293bab33fc293e89420b89fe82a49c"],
+"And it spins backwards, so the Sun rises in the west!": ["720dac50b7261a7ae8816d0d4e0aa148"],
+"And pop, pop, and POP!": ["032ba9f8bc730c4bb35cb197714b13c6"],
 "But the softest note is still missing.": ["7720818348c9"],
+"Carrot planet?": ["72496b886e8604fc2641f579b2272842"],
 "For grown-ups: Friendship and kindness can be stronger than magic.": ["d6f8dc34b98d"],
-"Good joke, {name}!": ["9ce534a3db42", 0.15, "{name}."],
+"Good joke, {name}!": ["673ddee3962888c7d0a945b8d08bc44a", 0.15, "{name}."],
+"Lumi the fox smiles, and Dream the bunny gives a hug.": ["3490a48e311c7ec7fddea31e36debebf"],
+"She lands in soft silver grass.": ["25bdec357843773ef078ec6ce2760487"],
 "The sound of something appearing or vanishing by magic.": ["4c13d85ced87"],
 "The yellow school bus pulls up to the curb.": ["2d221728acbc"],
+"Then they find a leg bone as long as a canoe.": ["1619da9851df938e14035f66ffa387c5"],
+"Tickle, tickle.": ["f869cc9a151f4b049b45c8149de17d90"],
 "Wiggles is scared, but stretches out long and grabs the glowing dewdrop!": ["8d9cd56b6f64"],
+"{name} tried everything.": ["{name}", 0.02, "4ec9946520fb60061aedbf82f9432efa"],
+"“Want to meet the planets?”": ["a7ed6f14bf902995f4ac2c4b32efe42b"],
 "": []
 }

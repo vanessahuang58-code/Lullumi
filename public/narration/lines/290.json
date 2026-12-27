@@ -1,7 +1,20 @@
 {
-"Right on someone’s head.": ["0af1f9cf89d3"],
-"Then blow, soft and slow.": ["92305736adfb"],
+"A baby space whale is tangled in an old net, crying, “Help!": ["34a7c5c00430f886fafa264c1f8a75a7"],
+"A long line of wind-up penguins waddles over the track.": ["a2af2395d31dd665b7407d0f6f739832"],
+"Be quiet.": ["8b901132edf45bea7d1745258b0860cd"],
+"Bedtime, {name}.": ["f031cdbb7f5e5c3cfd9636d65e242ded", 0.15, "{name}."],
+"GRRRUMBLE!": ["0abb7060eb5043ea39826d368306b582"],
+"If the magic isn’t reversed by midnight, the whole town will stay this way permanently!": ["28a0b0bcbcab389ecfe5d5d7b986f51e"],
+"In the candy cane forest, some snow bunnies are shivering and hungry.": ["edd04ebd422ee07f5b78c03a66068ea1"],
+"It feels like the end of everything.": ["c343cd7489c6795fc46ee4956325d4ec"],
+"Just then, the Moonmoths flutter in, carrying a tiny needle and a spool of silver thread.": ["44c8703d98eac51ad6acdc54eca09b99"],
+"One huge bubble floats up, with Grandpa Ember inside it!": ["ce96e11759710c91c525a1e2d0344232"],
+"Right on someone’s head.": ["c8c27763d10e6adbb0f13dfdbc2882cd"],
+"So they walk far, far out across the wet, rippled sand, past shells and starfish and puzzled seagulls standing on one leg, looking everywhere for the missing sea.": ["93c23a117fe1545050a0059dd8a506de"],
+"Then blow, soft and slow.": ["ad6a86a3bf0b83c2dcec352a86c461da"],
+"Three baby chicks and a sleepy hedgehog come along.": ["963ddac8697898fe63c5f5ea66294a9c"],
 "{name} picks them, one by one, and puts them in a basket.": ["{name}", 0.04, "7b263ff6cdbe"],
+"{name} tucks it under a corner of the blanket.": ["{name}", 0.02, "0ac153a746bb69b07f81d0645e24a405"],
 "“I think your family is looking for you!”": ["65ddc8da23f0"],
 "": []
 }
