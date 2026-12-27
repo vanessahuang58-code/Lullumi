@@ -22,6 +22,7 @@ const mockRecordingOf =
     ) => Promise<unknown>
   >();
 jest.mock('./stitch', () => ({
+  ...jest.requireActual<typeof import('./stitch')>('./stitch'),
   recordingOf: (...args: Parameters<typeof mockRecordingOf>) => mockRecordingOf(...args),
 }));
 const recorded = async (clips: readonly Clip[], folder: string) =>
