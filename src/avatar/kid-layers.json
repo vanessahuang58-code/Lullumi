@@ -196,6 +196,7 @@
       },
       {
         "name": "Golden ball gown",
+        "wrist": { "x": 157, "y": 298, "slope": 0 },
         "color": "#F3CF7E",
         "bottom": null,
         "shoes": "Bow flats",
@@ -206,6 +207,7 @@
       },
       {
         "name": "Starry ball gown",
+        "wrist": { "x": 157, "y": 298, "slope": 0 },
         "color": "#A9CDE8",
         "bottom": null,
         "shoes": "Bow flats",
@@ -216,6 +218,7 @@
       },
       {
         "name": "Ocean gown",
+        "wrist": { "x": 157, "y": 298, "slope": 0 },
         "color": "#4E9FA6",
         "bottom": null,
         "shoes": "Bow flats",
@@ -228,6 +231,7 @@
       },
       {
         "name": "Moon hero",
+        "wrist": { "x": 148, "y": 324, "slope": 25 },
         "color": "#9A78B8",
         "bottom": null,
         "shoes": "Bow flats",
