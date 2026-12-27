@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Platform } from 'react-native';
 
 import { artStyle } from '@/artStyles/catalog';
@@ -24,22 +24,40 @@ function painterAddress(): string | undefined {
     : undefined;
 }
 
+/** Words that start with a capital letter, in any alphabet. */
+const capitalised = /[\p{Lu}][\p{L}\p{M}'’]*/gu;
+const startsSentence = (text: string, at: number) =>
+  at === 0 || /[.!?]\s*["“]?$/.test(text.slice(0, at));
+
+/**
+ * The names a family typed in their idea: words from it that the story writes
+ * with a capital letter somewhere other than the start of a sentence.
+ */
+export function typedNames(scenes: readonly string[], heard: readonly string[]): Set<string> {
+  const typed = new Set(heard.map((word) => word.toLowerCase()));
+  const names = new Set<string>();
+  for (const scene of scenes) {
+    for (const found of scene.matchAll(capitalised)) {
+      const word = found[0].toLowerCase();
+      if (typed.has(word) && !startsSentence(scene, found.index ?? 0)) names.add(word);
+    }
+  }
+  return names;
+}
+
 /**
  * A page's scene with nothing about the child in it: their name becomes "a child",
- * and any name the family typed in their idea (a capitalised word from it) becomes
- * "their friend".
+ * and the names the family typed (see typedNames) become "their friend".
  */
-export function sceneForPainter(scene: string, heard: readonly string[]): string {
-  const typed = new Set(heard.map((word) => word.toLowerCase()));
-  const startsSentence = (text: string, at: number) =>
-    at === 0 || /[.!?]\s*["“]?$/.test(text.slice(0, at));
+export function sceneForPainter(scene: string, names: ReadonlySet<string>): string {
   const named = scene
     .replace(/\{name\}/g, (_, at: number, text: string) =>
       startsSentence(text, at) ? 'A child' : 'a child',
     )
-    .replace(/\b[A-Z][a-z'’]+\b/g, (word, at: number, text: string) =>
-      !startsSentence(text, at) && typed.has(word.toLowerCase()) ? 'their friend' : word,
-    );
+    .replace(capitalised, (word, at: number, text: string) => {
+      if (!names.has(word.toLowerCase())) return word;
+      return startsSentence(text, at) ? 'Their friend' : 'their friend';
+    });
   // The painter doesn't know our friends: say what each one is.
   const kinds = Object.entries(mascotKinds)
     .filter(([friend]) => new RegExp(`\\b${friend}\\b`).test(named))
@@ -100,11 +118,12 @@ export function useLivePictures(
     const address = painterAddress();
     if (!address) return;
     let stopped = false;
+    const names = typedNames(made.story.scenes, made.heard);
     void (async () => {
       const found = [...painted];
       for (let page = 0; page < pages && !stopped; page++) {
         if (found[page]) continue;
-        const scene = sceneForPainter(made.story.scenes[page]!, made.heard);
+        const scene = sceneForPainter(made.story.scenes[page]!, names);
         const answer = await paintPage(address, scene, styleOf(made));
         if (stopped) return;
         if ('url' in answer) {
@@ -124,5 +143,5 @@ export function useLivePictures(
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [made.id]);
 
-  return painted.map((url) => url ?? fallback);
+  return useMemo(() => painted.map((url) => url ?? fallback), [painted, fallback]);
 }

@@ -1,20 +1,25 @@
 import { expect, it } from '@jest/globals';
 
-import { paintPage, sceneForPainter } from './livePictures';
+import { paintPage, sceneForPainter, typedNames } from './livePictures';
 
 it("takes the child's name and typed names out of a scene", () => {
-  expect(sceneForPainter('{name} and Zara the dragon fly over the sea.', ['dragon', 'zara'])).toBe(
-    'A child and their friend the dragon fly over the sea.',
-  );
-  expect(sceneForPainter('Then Lumi hugs {name}.', [])).toBe(
+  const scenes = ['{name} and Zara the dragon fly.', 'Zara smiles at Zoë.', 'Then Zoë waves.'];
+  const names = typedNames(scenes, ['dragon', 'zara', 'zoë']);
+  expect(names).toEqual(new Set(['zara', 'zoë']));
+  expect(scenes.map((scene) => sceneForPainter(scene, names))).toEqual([
+    'A child and their friend the dragon fly.',
+    'Their friend smiles at their friend.',
+    'Then their friend waves.',
+  ]);
+  expect(sceneForPainter('Then Lumi hugs {name}.', names)).toBe(
     'Then Lumi hugs a child. Lumi is a little fox.',
   );
 });
 
-it('keeps a typed word that starts a sentence, which is not a name', () => {
-  expect(sceneForPainter('Pancakes fall from the sky.', ['pancakes'])).toBe(
-    'Pancakes fall from the sky.',
-  );
+it('keeps a typed word that only starts sentences, which is not a name', () => {
+  const scenes = ['Pancakes fall from the sky.', 'Everyone loves pancakes.'];
+  const names = typedNames(scenes, ['pancakes']);
+  expect(sceneForPainter(scenes[0]!, names)).toBe('Pancakes fall from the sky.');
 });
 
 const reply = (status: number, body: unknown) =>
