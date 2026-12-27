@@ -1,4 +1,20 @@
 {
+"A burr says, “I’m Bertie, a seed!”": ["24bcbbcbd0af152b559da6e76c5337ac"],
+"Even though they're in a hurry, they stop to help an old man find his lost mittens.": ["4e5c8cf4c1613159d4e4a772c5338c63"],
+"For grown-ups: Big problems can have tiny causes, so look closely and stay calm.": ["cb23feb6bd60e2465e3590c3da1ae986"],
+"Lumi puffs up a big, big balloon.": ["db1da23a5d1c06c2ff779b3232a985fc"],
+"Now Wonky sweeps the floor, stacks the cups and makes a perfect jam sandwich.": ["5a988c4cd50508c562edadf7cc0187a4"],
+"Papa comes home and tells them everything.": ["f3bedad8e851b24b480017ea36d3d23b"],
+"Scrape, scrape.": ["eaee9fa9d4ced0057200efd62e794d9f"],
+"Soon there’s a sock dragon, a sock queen and a very silly sock potato named Steve.": ["3ce6052a9ef5df116ede4e952a4732fc"],
+"The friends try everything.": ["942a4015e44f268c14f343ff73e8e79f"],
+"The kite goes down to look.": ["56eca6cf148d3785437873efa68a4ce9"],
+"The sea pours out, growing bigger and bigger and bigger as it flows gently back across the sand.": ["e297eb2a8a947c275ab44ef060a75b07"],
+"What should {name} give Rex for courage: a pocket-sized star light, or a cozy blanket cape?": ["9e689605f19592e04b39152ff62be2b7", 0.02, "{name}", 0.02, "39cd04d4432de0f70129fa1f67eca658"],
 "tree": ["a28793b7770d"],
+"{name} knocks on the washing machine.": ["{name}", 0.02, "9539d4eb83675665502a32e6e4b58a10"],
+"{name} picks up the lemonade bottle and reads the tiny writing on the back of the label: “Extra fizzy.": ["{name}", 0.04, "0fa56e40be804fe7b3c86647b072c4ed"],
+"“Thank you!": ["358747206c718812067e0a884252672c"],
+"“Wet nothing.”": ["38d60991f7fc5fbf201eb9cab4289fed"],
 "": []
 }

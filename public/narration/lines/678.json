@@ -1,6 +1,17 @@
 {
+"A yawn that size is catching.": ["1ce17b4f9974957ac6a0d91911c654a9"],
+"And rises.": ["10445b6f687b3f7082e5d9034b5cc7b5"],
 "Back home, {name} snuggles into bed under a warm, soft blanket.": ["a24a2cddb3e1", 0.15, "{name}", 0.02, "b073f110c8e0"],
+"Bad idea!": ["569d7fe5245ca20d19c28033a730a2b4"],
+"Beneath the rosebush lies the first silver slipper, soft as a cloud.": ["84dcf0555b6df974dcc4e657e06de882"],
+"Even the moon is dull.": ["d1b18e3dcdb634546ef7dd0b89647e44"],
+"How should {name} get the burrs off Lumi: pick them off one by one, or use a comb?": ["2eae7f5c721d4b5c82603d664284011e", 0.02, "{name}", 0.02, "67fed40d9717702b89bccb2409a28935"],
+"I wailed.": ["3c7a34b72ff3ebe119bf690fc9bbfb7c"],
+"It’s Spaghetti Night at Lumi’s den.": ["223cf81a2baf9aa84ba0173eb21d5da0"],
+"Lumi’s tail wags.": ["cc72a11fb0cd9ddf8c88ced0974165d8"],
+"Pick, pick, “Ouch!”": ["d8602dd3e89378619653bd1528e28883"],
 "Plink!": ["590f266c775f"],
+"So {name} creeps up very, very quietly, on tiptoes, and says, “BOO!”": ["038dcd548017692b58df270119b3221d", 0.02, "{name}", 0.02, "3764519d7c83bfb8ca32903f4f0d03be"],
 "The son of a king or queen.": ["109f18690bf0"],
 "and": ["b691ab11a585"],
 "": []

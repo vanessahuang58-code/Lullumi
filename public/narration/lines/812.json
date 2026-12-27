@@ -1,11 +1,22 @@
 {
 "A big storm blows out the magic pumpkin lantern.": ["1838a2283812"],
+"A giant vacuum cleaner on a blimp flies over the town.": ["cfcfcb366a4554f873253933ac317657"],
 "A human!” squeal the monsters, and they all dive behind the sofa.": ["cb015311acb9"],
+"But now the cloud is huge, and it is drizzling on everyone.": ["6513798573821f0010bc83bcf04d37df"],
 "Inside, a round little purple dragon with tiny wings and a curly tail is hugging the Moon Crystal as tight as a teddy bear.": ["e40a5ea67d62"],
 "It gives the forest its glow.”": ["651d54c902c5"],
+"It knocks the lampshade sideways, tickles the ceiling and tangles itself in the curtains.": ["860e1c7f371b1e3b5c1d91798b261ca4"],
+"It scurries into the bakery, climbs up onto a tall birthday cake in the window and sits right on the very top, like a fuzzy ginger decoration.": ["e67ebd51be9cf8831a1b9f8f2ef06299"],
+"Nobody can move at all!": ["7de9bb5843b5ca23f91e00ccc3a00ec9"],
 "On a crescent-moon swing perch three round owls with enormous golden eyes.": ["ecf074a2e684"],
+"The balloon gets very, very, very big.": ["8903a334bc0affffe1f0600db720b48d"],
+"The mole driver waves a cheerful paw.": ["332be8b225770a172e3e25771be747f7"],
 "To press something away from you.": ["c98200ea0a17"],
 "Together, {name} and Nani make a rangoli by the door, a beautiful pattern of flowers and swirls in bright colored powder.": ["7f0407728cd6", 0.15, "{name}", 0.05, "5fccf1e31ace"],
 "that": ["e03edf305c17"],
+"Wren hums Tobin’s tune.": ["69dc634d6244c1a41088443eb4c3fb87"],
+"{name} looks very closely at the top of the cake.": ["{name}", 0.02, "a207fb627a7d090bfc1ca63898f3d623"],
+"“I’m sorry.”": ["22cb6f82f2a91129b9359bd0a74970d3"],
+"“Think of all the cake!”": ["969fb72ebbafaae9ef89aaf31693a31c"],
 "": []
 }

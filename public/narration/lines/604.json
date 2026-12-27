@@ -1,7 +1,21 @@
 {
 "Air that moves and blows.": ["43a006f1e596"],
+"At a sunny beach with clear turquoise water, {name}, Lumi the fox and Dream the bunny pull on magic bubble helmets that let them breathe underwater.": ["4ce53283f0095f0f6362dfd6fdd16b80", 0.15, "{name}", 0.33, "d256ec1ba2a00f9c0ffcfb7bf7d516aa"],
+"Back home in bed, Rex switches off two of his night-lights.": ["c18c6cc1752eb53487d32844b082839e"],
+"But the cloud follows and grows bigger and bigger.": ["becae7009540dcf9e3535ae991d6b764"],
+"Captain Teacup tiptoes past it.": ["8377c420741f64a2520fd426092d5321"],
+"Everything it touches gets stuck to its frosting: flowerpots, a park bench, a red mailbox, a startled pigeon (who flies off again, covered in sprinkles) and Lumi’s favorite hat.": ["98b130faaebad719af1eb3d175294dec"],
+"It still splashes everybody.": ["2102bc9026f77aab8a8ebf56d1b097d8"],
+"I’m scared I might squash one by mistake, and I’d never, ever forgive myself.”": ["c65ae6749117440f55854faf62739eb0"],
+"Not high enough.": ["1af97f745b8cebcf516f52e9083b0f6b"],
+"Now the oasis stays put.": ["5166cf62377a8d779889e2f44c89735a"],
 "Tap the speaker to hear it, then try again.": ["786198d410c2"],
 "The big clock hands stretch out to make a bridge into the sky.": ["8c435792268b"],
 "whether it was following her.": ["f5272bc00211"],
+"Then {name}’s nose starts to tickle.": ["7a0194fb93a5f04006c3d43b7f776d14", 0.02, "{name}’s", 0.02, "ad6ff1802131a61db5bd18c1c0425f70"],
+"Ting!": ["0f65474f6f0bb53be13af5cd18ef6733"],
+"{name} and Lumi find a little daisy that wants a new home.": ["{name}", 0.02, "a7ddddc48e7ec368a040fe1c9eb743da"],
+"{name} peeks as a tree slurps up a sip through its roots, then follows the river.": ["{name}", 0.04, "c3cdd197e1c9f26532ef488a4c636525"],
+"“We’ll come too,” says {name}.": ["ec286ee6d2ab80cf4c623403a971ae27", 0.02, "{name}."],
 "": []
 }

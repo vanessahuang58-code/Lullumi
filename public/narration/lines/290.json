@@ -1,6 +1,17 @@
 {
 "she didn’t mind one little bit.": ["d320b38f3b33"],
+"A baby space whale is tangled in an old net, crying, “Help!": ["34a7c5c00430f886fafa264c1f8a75a7"],
+"A long line of wind-up penguins waddles over the track.": ["a2af2395d31dd665b7407d0f6f739832"],
+"Bedtime, {name}.": ["f031cdbb7f5e5c3cfd9636d65e242ded", 0.15, "{name}."],
+"If the magic isn’t reversed by midnight, the whole town will stay this way permanently!": ["28a0b0bcbcab389ecfe5d5d7b986f51e"],
+"In the candy cane forest, some snow bunnies are shivering and hungry.": ["edd04ebd422ee07f5b78c03a66068ea1"],
+"It feels like the end of everything.": ["c343cd7489c6795fc46ee4956325d4ec"],
+"Just then, the Moonmoths flutter in, carrying a tiny needle and a spool of silver thread.": ["44c8703d98eac51ad6acdc54eca09b99"],
+"One huge bubble floats up, with Grandpa Ember inside it!": ["ce96e11759710c91c525a1e2d0344232"],
+"So they walk far, far out across the wet, rippled sand, past shells and starfish and puzzled seagulls standing on one leg, looking everywhere for the missing sea.": ["93c23a117fe1545050a0059dd8a506de"],
+"Three baby chicks and a sleepy hedgehog come along.": ["963ddac8697898fe63c5f5ea66294a9c"],
 "{name} picks them, one by one, and puts them in a basket.": ["{name}", 0.04, "7b263ff6cdbe"],
+"{name} tucks it under a corner of the blanket.": ["{name}", 0.02, "0ac153a746bb69b07f81d0645e24a405"],
 "“I think your family is looking for you!”": ["65ddc8da23f0"],
 "": []
 }

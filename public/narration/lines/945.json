@@ -1,8 +1,21 @@
 {
+"A pancake mountain!": ["2a98826e1510387d25bdd8bbae440960"],
+"An octopus changes color to hide!": ["fa8fc9454ddf95b347355ce478d1ae4e"],
+"Every time they visit, they bring one long ribbon, and Rapunzel ties them together, knot by careful knot, into a rainbow ribbon ladder that grows a little longer every day.": ["69af3154534724cc080bc2f9f8be28c7"],
+"He picks the highest apples, carries everyone’s shopping, and gives the best piggyback rides in the whole world.": ["dccc42982831b024413db3017a972fad"],
+"The fireflies twirl into shapes: a moon, a fish, and then a dinosaur with a very long tail.": ["cd057017da661b9f8deab3cc73d8a981"],
 "The giant opens one eye and smiles.": ["29f6e18771dc"],
+"The grumpy cloud floats away, and a cool breeze blows.": ["47e0c4cb2f333ace54fa77602a89453f"],
+"The old wall gives a tiny wobble.": ["73d4cfeb09b48a580e72ff507bc53b9e"],
+"The train has to wiggle between the tops.": ["aca06e950eeebfabe0149aa9bad3aa9d"],
+"Then, just as they reach the top step, it stops.": ["b8868dcd5af27a8b327599c6a125dbbc"],
+"They bounce off the soft, sparkly walls, boing, boing, boing, and the bubble lifts off the moon and floats out into the galaxy, past twinkling stars.": ["8f59ab7cfcf085e79e8ad7e6be069f4c"],
+"Trip!": ["c5fcfd9c3786281c3da6e06cf217066a"],
 "Up, up they sail, past giant fluffy clouds, with the elephant cloud trumpeting beside them.": ["d47d63cd24da"],
 "map": ["bc1dcf605ffb"],
 "pineapple": ["7e82e49dbc5f"],
 "{name} is visiting Nani's village, where everyone is decorating.": ["{name}", 0.02, "05d311dd4a37"],
+"{name} looks up and notices something.": ["{name}", 0.02, "33ff8ff2550e71e727fa63ee852929cb"],
+"“If that meteor lands, it will turn the whole of Star City into one enormous, sticky milkshake!”": ["adf71dfbe465735b73e4bf092f3a131e"],
 "": []
 }

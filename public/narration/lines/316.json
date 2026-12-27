@@ -1,5 +1,15 @@
 {
 "A big box, or the front of your body.": ["52def817e300"],
+"A dinosaur under the bed!": ["82b6da8dc0d54144d96dd5e4149a80be"],
+"Every evening, as {name}, Lumi the fox and Dream the bunny pass by on their way home, it whispers their names into the twilight: “{name}…": ["855c6d7392126e98c59a511ea95efc64", 0.02, "{name}", 0.15, "3b7dfa2593f1be4806a1f36d2d1ea4cc", 0.02, "{name}."],
+"It stops trembling, just a little.": ["323c7c1b3c7dd6297b5c454476e7b736"],
+"So Nova studies the net and finds the one knot that holds it all together, and Luna lifts it very, very gently.": ["6c32bf9a774780a4e6e3085cfa13cef2"],
+"Teddy comes, too.": ["33f6a0f5f48b3ec7cc431d2268ff77b8"],
 "That says “potato”.": ["f9bc068a49ec"],
+"The Little Planet That Couldn’t Sleep.": ["c6dfa68e7d33d88caa5049e26df80a62"],
+"The toaster stops hopping, gives a tired little puff of crumbs and pops out one perfect, golden slice of toast, landing gently on a plate.": ["13383e6941cf5b47ba37cf0ff1107cff"],
+"{name} and Grandma build a robot called Bolt.": ["{name}", 0.02, "6851c8edca26c5138caaba425b17f9b1"],
+"{name} and Lumi talk to Nibbles.": ["{name}", 0.02, "5741159aa5cd0296807825df3a2ba64e"],
+"“Lost yawns go up to the clouds!”": ["842d1b7c3bb930bd8beaf5cb84b9b7a6"],
 "": []
 }

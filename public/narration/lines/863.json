@@ -1,4 +1,20 @@
 {
+"A big poster goes up in Star City: THE RESCUE RACE, ONE WEEK FROM TODAY!": ["634bbc115f1f4d268ecfa706a9f1ec09"],
 "A tiny dinosaur jumps out of the toy box.": ["f5d8a4b0eab3"],
+"Dream touches a seed pod on a jewelweed plant.": ["02954f8a720233efeca0aa1ae2ab171f"],
+"Even the King joins in.": ["d0d6050f3489e173a75d5f40ba274e8e"],
+"Hello, little light.": ["51d45319f4d3f7188efc085d2ae485e2"],
+"One little gray crayon sits all alone.": ["572b2ea51acefe73f761a3dded3096a0"],
+"One night, right at bedtime, the big Moon Lamp that lights up Star City flickers, fizzles and goes out with a sad little pop.": ["4d3f363861e5b019f7e98375457b57f5"],
+"Rain soaks the backpack.": ["3e5dbd3aa7f5e79d096dd0b427ae4f36"],
+"Rowena the mole can’t walk past anything stuck, not even a very grumpy eagle who insists she is just resting in a net.": ["18f087c71c8dfcb39a5aefd0ab068338"],
+"Slosh!": ["9725425af8f60b9b690395ba7f8f3167"],
+"The Galaxy Hero Games are coming!": ["f7de0c0c7908c717285c193001a2ef43"],
+"The cloud shrinks.": ["84968d48c09fba19361b5eabeaf8bfcf"],
+"Then it reaches the top of Hill Street.": ["a6bdc3d106d40ebb396f1f26c7d58554"],
+"Together they recite the rhyme.": ["4406db6387ff8f9482d6df8dca494a6f"],
+"Under all the slurping and whirring, Gobbles is beeping a sad little beep: “Home?": ["65d3f2ec62843b1c2b8b1e433391aa9d"],
+"When {name} gets too big for a night light, Nell the little moon light is packed away in the attic.": ["257d6f65de9827c0e0a71836bbae52e9", 0.02, "{name}", 0.02, "ea17fd7e5a88e55afe154ada9a43dbf8"],
+"{name} and Lumi find a sparkly flower in the park.": ["{name}", 0.02, "e00543859403a9e182173a670ddc65ff"],
 "": []
 }

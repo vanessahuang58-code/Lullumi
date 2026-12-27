@@ -1,6 +1,16 @@
 {
 "A real dog watches the procession, tilts its head, and looks profoundly confused.": ["48c1b9255bd2"],
+"And Marigold always keeps her promises.": ["150e72a9be06824c51635406751f2d9c"],
+"Frosting flies, flowerpots topple, and the cupcakes hop along behind like ducklings.": ["8babd14f0ac07b5871dc25faa8361fa4"],
+"Her name is Luna.": ["6229c9867fe8c3b89faae18a1f87dc03"],
+"If we do, we might sweep all of our good luck right out the door!”": ["e0bf2e790bb8acac2b6bb0e6f204b8c4"],
 "It has decided it wants to go to school too!": ["fb8bd02d0099"],
+"It’s the biggest sneeze the desert has ever heard, and when the dust settles, Dream is orange.": ["2db93bff7bfa694b5fd7e8a37d798a5e"],
+"Oh no.": ["d0d1241adb60526f5e9e9a540c668f6f"],
+"The giant dinosaur bends down to sniff it, and there’s the tag: “Hocus pocus, wiggle and spin, put the magic back within!”": ["d3027107932c0f829ab9c48d4496dae8"],
+"The reef is bursting with color: pink fans, purple branches, yellow bumpy mounds and green domes that look like giant brains.": ["870946c1a581ea25943585f56667527f"],
+"The waves below look like a wrinkled blue blanket.": ["1cf80f8460fcc71374756ac8a31c5322"],
 "“May we borrow it?” asks {name}.": ["405c2d7cc770", 0.02, "{name}."],
+"“We’re asking,” says {name}, and holds out a hand.": ["30e130ecd501ca1a11409f4c77baced1", 0.02, "{name}", 0.15, "9c9fd9dac0a456b2303a0158dc29d84f"],
 "": []
 }

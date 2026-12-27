@@ -1,7 +1,16 @@
 {
+"A mole in little glasses says hello.": ["73bdab0edb3d8914d5b240c23c60e01d"],
+"Colors!": ["37fd7af219f48b48807b0dbf8c7e1db0"],
 "Let's follow it!”": ["4c877fa6b1bb"],
+"One sunny morning, {name} and Lumi the fox are playing in the park when they spot a sparkly flower that glows like a tiny comet.": ["2658ff676dba5005b4ed609a2e1221ca", 0.15, "{name}", 0.02, "55b2c37b4911dee5e9950e944fe5420d"],
+"SQUIRREL!”": ["c3220dbbc2a42a8b48ffff5f9fbcbbfb"],
 "The Dinosaur Who Ate the Homework.": ["0d96966b3c3f"],
 "The big dragon is hiding.": ["7934d2632682"],
 "on": ["9d85784c5025"],
+"The cake zooms down the slide.": ["561af5128aed5b18aa7ce7174beef121"],
+"The crickets begin to sing their evening song in the hedgerows.": ["93d2159d365869b59bdd9c98504e271f"],
+"{name} brings a ribbon as blue as the sky, and Rapunzel ties it on with a big bow.": ["{name}", 0.08, "7c9b435bf82578a0f56ed1e7a2e72ed2"],
+"{name} flips the vacuum’s switch from IN to OUT.": ["{name}", 0.02, "d982830fd094eea2a93446f08dcd417f"],
+"“This looks like a job for superheroes.": ["c39beb797d2bc97d0b1341371f08be91"],
 "": []
 }

@@ -1,5 +1,18 @@
 {
 "A bug with long, see-through wings.": ["022e914dff1f"],
+"At the top of the stairs floats a tiny ghost, as round and soft as a dumpling, holding a chipped teacup with both little hands.": ["2b35ee4d9019a57e70ccd20f48d9cfdf"],
+"Creak, creak, creak.": ["cc3033e7fbdc3f3e30c33154ea494dcd"],
+"Crunch, crunch, munch!": ["dc3f651d4259606c684a19c193023e2a"],
+"Her star twinkles, as if to say, “I’m always here.”": ["af209d2b1223b7c3214e7b42f52d57d1"],
+"Kindness, it seems, travels in circles.": ["6304fc368afb22e1f75c07bb1a8e9dab"],
+"Luna laughs.": ["eca35e928108e898ed032be20b4c9a61"],
+"So I whispered your names, and tapped, to ask you to come in.”": ["2d0d2bca7c97126995fe8d8cdb600938"],
+"The little cloud floats off on its way, and the oasis slides in under the cool shade with a long, happy sigh, and stays.": ["273e683fea0e5c31f9ecd6b5adc07a3f"],
+"The pancake grows over the stove, across the kitchen and out the window.": ["e65867a750205722bb99c223f204490a"],
+"The stitched sea is calm and still.": ["487a30794d91ba42a13631f6a8e1729f"],
 "The very last star is in a cave in the hills.": ["cb66794e267e"],
+"What should {name} do for sad Bolt: pat its teapot hat, or polish its dim lights?": ["786c883d109b5226053efcfb2eb2474e", 0.02, "{name}", 0.02, "1f807f76cf27052cc170f6123faf94b6"],
+"What should {name} do on the starry river: trail a hand in the starlight, or count the starfish?": ["ab7cc5d2d807a833777f017c5e29e2ac", 0.02, "{name}", 0.02, "513462b2808c7d6d1af1a7414982b1e0"],
+"“Come into our boat,” says {name}.": ["e3fa88b42f95d059889268a3ef4be649", 0.02, "{name}."],
 "": []
 }

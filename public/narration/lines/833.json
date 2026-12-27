@@ -1,5 +1,23 @@
 {
 "He belly-slides across the ice, dives into the lagoon, and swims, twirls and leaps like a dancer!": ["89014a0aef1e"],
 "Tansy walks across the meadow.": ["4626147ed494"],
+"It starts to roll faster, and faster, and faster, wobbling and bouncing over the bumpy cobblestones, with the mailbox spinning round and round, heading straight toward the old village fountain in the middle of the square!": ["0fb04a133ed269627de6dd19d6b42d01"],
+"Lumi scrambles all the way to the top for a look, slips on a big lump of melting butter and whooooosh, slides all the way down to the bottom.": ["5a335c6e41118ece6fcbfa21d42eb369"],
+"Now she visits every winter.": ["62a50e397f27f8986397ab9e09ab1287"],
+"One evening, {name} looks out of the window and gasps.": ["8558aba67e4a43d0bd81a69cc3762707", 0.15, "{name}", 0.02, "d2a4ec6a0064ddedd4202466deb9d715"],
+"Tansy walks across the meadow.": ["6c244fe39f8a109bce7fdce586ba45e4"],
+"The chick found her mama.": ["189137d41d98b4cfe7ab6e58e72be486"],
+"The cupcake stops.": ["6b9d3e9051c78eaac20e5a6189625ce7"],
+"The mole driver in a striped cap waves a cheerful paw.": ["d1eb77efa76ee753d71c65c1b99cfd2e"],
+"Then Chompy does one last little burp, and out pops a rainbow of bottle caps that rains down over everyone.": ["39db70dc44d7d19484265ca8e02c0d5f"],
+"Then a row of ribs, like the keys of a giant’s xylophone.": ["7aa06cd888bc70677bd016223480fde2"],
+"There’s a bouncy castle!": ["bbf5bbf3e94fa99597adc3c4a37db6a8"],
+"They sail up on the wind like a hundred tiny paratroopers and can travel a very long way before they land!": ["4688eea422df2d348d451be3e782b045"],
+"Up he jumps!": ["4837fdc9432e2523521979ba7889922a"],
+"{name} crosses the wobbly rope bridge, holding on tight.": ["{name}", 0.02, "4e197b40c5f5d3ab8d4baf79c88bff64"],
+"“No one has visited for a hundred years, and an empty house gets very quiet and very sad.": ["da45cb518a66c35f8f8d138a2c6a896c"],
+"“Now where’s that tooth?” she mutters.": ["919616c5cf47aba4d4b2a3a5715a6efb"],
+"“Thank you, {name},” she whispers.": ["3c336d76280ec787f9a6e259ab65156b", 0.15, "{name}", 0.15, "b2208ddbc547483df7d94fa7bdad2f0e"],
+"“That’s tingly.": ["968517e15e2ac312456ba92a9b2c90a2"],
 "": []
 }

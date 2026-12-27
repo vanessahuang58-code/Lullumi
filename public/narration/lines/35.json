@@ -1,4 +1,20 @@
 {
+"A whole flock of ducks flies alongside them, honking a cheerful hello.": ["8bf0838634a1877dd77fa1ff09f283d8"],
+"At the top of Lookout Hill, right on the red X, sits an old wooden treasure chest.": ["620b54cc2e8c8e6431fae599157a3cd4"],
+"But deep in the cave on the hillside, Bramble the big brown bear tosses and turns, this way and that way, rumpling up the bed of leaves.": ["61e5ca1e93b276321bf62beb6ec51596"],
+"Fern flies to {name}.": ["a418c8e427be84ddb3ef65a959858642", 0.02, "{name}."],
+"Goodnight, little cloud.": ["2e7b91b71cc0760fad37bdca905fb21c"],
+"It takes ages, and they giggle the whole time.": ["885bd0903613749bdf78bcf46719482b"],
+"Lumi leans in, just a little.": ["c83fa24c987ef96bab84a49959fb23ac"],
+"Lumi’s glowing tail.": ["b12589d99856622014634ae8bee070c9"],
+"Max climbs to the top of the tallest building.": ["2491e6d35fd06ce8c202d60e80b88686"],
 "Now they need a giggle.": ["1b8b374f01cd"],
+"The Big Robot Race is coming!": ["f458c90efaea0f29111384ac2155e1fd"],
+"The dark looks gentle and friendly now.": ["a7cc45559bad19210ecab30bd1c492a4"],
+"The pancakes float away!": ["d5d4ac71a42af81dc4ab5d69bfc31185"],
+"Then they hear the tiniest cheering, from somewhere down near their feet.": ["cdfbc8cb25535f139a2bb3d4b4fd6c87"],
+"Then {name}’s pancake lifts gently off the plate… wobbles uncertainly in the air… and floats away like a small, fluffy, syrup-scented cloud.": ["1a060aa2935f1ef44d69749d2ee0a4e4", 0.02, "{name}’s", 0.02, "a8d0bf85a20b357564c55684ed238dd3"],
+"“Go away, cloud!” says Lumi, and runs across the meadow.": ["09de388568e7514d225fbe1d5b2c3e97"],
+"“Scarves up!” calls {name}.": ["72124ea665a1744ada5aa9f45d32d0f7", 0.02, "{name}."],
 "": []
 }

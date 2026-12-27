@@ -1,4 +1,19 @@
 {
+"A grumpy comet breaks.": ["571812ae7d3026b84c02578bf953e047"],
+"Breathe out like you’re blowing a feather far, far away across the sky.”": ["75050abe913d9c0f09f6b463ed2a42a9"],
 "Everything seems perfectly normal, apart from the green tail wagging cheerfully out of the socks.": ["bbd58eeecca2"],
+"It looks like a stripy dragon.": ["b8e938979e3702a25c0e4268240ade33"],
+"Old paintings in golden frames line every wall.": ["795073a5713688b3ec5b6c8ba6549731"],
+"Running alongside, puffing hard, {name} spots something tiny poking out of the frosting: one little birthday candle, still glowing warm from the hot oven.": ["6da20092b4e01b1cdb5fe7a194e0c5fd", 0.15, "{name}", 0.02, "a612f2ce4a3ad0f6e61969d844199dc5"],
+"She takes Grandpa’s false teeth too!": ["3d4818bde63edde24ad419d697aba102"],
+"The balloon grows!": ["596834a5cb3065af8d881977727b5e8a"],
+"The wheat bends and sways and whispers, “Hush… hush… hush.”": ["129794490d628f9c64c77066e436651e"],
+"Then the lid begins to move.": ["2f79e8e23886404ad56bd53baf0e32d1"],
+"Which book should {name} read with the Beast next: a funny one about a dancing pig, or one about the stars?": ["0a78f73a6a074e4f9d1340964cdfb931", 0.02, "{name}", 0.02, "a8be1e9a264d8600c595bfc890b4e50a"],
+"{name} runs super fast after Gobbles, arms pumping.": ["{name}", 0.02, "a6e6e2dd1f44b0591532a58c5f487027"],
+"“It’s full of friends I just couldn’t see.”": ["75adcad7eafbf47c99015d7e825ccc86"],
+"“My children were so hungry,” the rat says quietly, looking at his feet, “and we had nothing at all to eat.": ["ef468e4fab46c13d190282d545c23e17"],
+"“Oh, no, you don’t,” he says.": ["d8812e7628640d252397ba99fc850e75"],
+"“Where’s the treasure?”": ["9b7cc8d354f473f5250d943e3129c50d"],
 "": []
 }

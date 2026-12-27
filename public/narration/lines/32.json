@@ -1,8 +1,23 @@
 {
 "A sound people make when they are not sure.": ["5f8acde9ad05"],
 "Every diya and lantern goes out.": ["cee6e970ffba"],
+"Everyone scrambles up the palm tree and holds on tight.": ["d71d0abf1f301f0293c06468c3548077"],
+"Everyone shares a big pot of soup.": ["77db967c48a2b1cc92035ce0d0819200"],
+"It’s Lunar New Year at Mei’s house!": ["00e1ec234c4944109f8ea7ce88a25017"],
+"Lumi tells them about Grandmother Owl: warm hugs, cocoa and counting stars.": ["728959e74211f2756dbac1cc254c46e5"],
+"Squirt, squirt, squirt!": ["e2e59c0ceef06b3c66e32b21d0c5d703"],
+"Taller!": ["53063fc2f1d1fd3f5c26311bc317b9f8"],
+"That little candle is keeping the whole cupcake growing!": ["e3fd6d702bc76515528ad6ffc3db093c"],
+"The first game: rescue a kitten stuck at the top of the tallest tower.": ["690dbcfc7526ade2f65fcb1e9701c46c"],
+"Their footsteps echo: pat, pat, pat.": ["ddc4280d8e3cc3b43a8bf6f2218643b5"],
+"Then it follows the friends home, hops back into the pot, and dinner is the most delicious spaghetti ever.": ["22ae7009877f6683238c3d23cda4662b"],
 "Wise Owl adjusts round spectacles and points to an empty silver nest at the top of the tallest tree.": ["857999696b8a"],
 "right beside {name}.": ["f771925b3407", 0.02, "{name}."],
+"Woolly sheep sleep in the farm square.": ["7a16474a186698aab0045e1415a90b91"],
 "{name} giggles.": ["{name}", 0.02, "9a9f2ef92185"],
+"“And it’s salty!”": ["7ef315c0fb57738b1ef36a5bbfc202df"],
+"“Let’s invite everyone to eat it!”": ["9af2b1675e0ceff4f158c17003c9682e"],
+"“Not fair!” he says, and walks away.": ["fc23d41ced767291860937967a7606e0"],
+"“She used to hum it to me.”": ["51f5cd98c994495b107b39c623e0fbd7"],
 "": []
 }

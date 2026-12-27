@@ -45,6 +45,9 @@ jobs:
       - run: yarn install --immutable
       # The site loads painted pages from there, so they go first.
       - run: node scripts/upload-pages.mjs
+      - run: node scripts/upload-voice.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
       - run: yarn export:web
       - run: node scripts/publish-site.mjs site dist
       - run: cp github-pages/404.html github-pages/index.html && touch github-pages/.nojekyll
@@ -81,6 +84,10 @@ jobs:
       # The preview loads painted pages from there, so they go first.
       - run: node scripts/upload-pages.mjs
         if: github.event.action != 'closed'
+      - run: node scripts/upload-voice.mjs
+        if: github.event.action != 'closed'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
       - run: yarn export:web
         if: github.event.action != 'closed'
         env:

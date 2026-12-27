@@ -1,8 +1,23 @@
 {
 "A water bird that says quack.": ["30ee6f2f50d0"],
+"High in the sky, the Star Bear gives a sleepy wink, its little nose shining brighter than ever.": ["05f7c82b2b0b699d725349729296f071"],
+"It’s a cloud.": ["99fae99a06379218948980aa1301e7e5"],
+"Now everyone could see.": ["b9e6df1c5984d1ac13e7dbda16be4df4"],
+"On a sunny afternoon, Grandpa falls asleep in the garden.": ["f0c47607fb071385509de06fb6063f54"],
+"One bone is missing!": ["c54dcda309e7d7defcb7d45fe65dce8e"],
+"Prickly Lumi, {name}!": ["68c8cb204472e209e6fe41c29fafe22c", 0.15, "{name}."],
 "She never gives up.": ["a5fede5e9fef"],
 "The Cloud Collector.": ["330f562d0295"],
+"The hair grabs the brush and throws it out of the window!": ["bb4f0c3ca265549d0ddf07a72df6e4b4"],
+"The three friends tiptoe out of the cave, leaving a trail of little footprints in the fresh snow behind them.": ["12daba6eff5b19f75f904ec748edef0d"],
+"Then Lumi spots another shooting star.": ["109bd7e2575299ca9b7f1e21d1022a52"],
+"They are tiny now, as small as thimbles.": ["1a148e651cd21638af3cc52f073c12dc"],
 "They climb and climb.": ["f130e9534e78"],
+"They heard about the family and came to help, just as {name} and Jingle had helped them earlier.": ["8194b37f6ecdefaca4b8feec45816440", 0.02, "{name}", 0.02, "d1bff94cbacc87b0c944d27523b441a7"],
+"What should {name} shout to test the echo: “Hello!” or a silly “Banana!”?": ["0849b21826bded3d8a3508cc8fa48ee5", 0.02, "{name}", 0.02, "e3fbd362a8987d0af0c0b95496c5b5dd"],
 "When {name} explains, everyone laughs so hard that the swing wobbles.": ["c3f66bd3052d", 0.02, "{name}", 0.02, "b705904cab22"],
+"Wobble, wobble, made it!": ["6d38c5302aa42a181bda140b3886b370"],
+"“We’ve come to stitch the new square,” they say softly.": ["f331d8cf5f8240f10420bbf2fe7099b6"],
+"“Your feet are just cold!”": ["1de40159dcfa64df874fc1233d69d069"],
 "": []
 }

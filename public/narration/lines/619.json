@@ -1,8 +1,19 @@
 {
 "At the park, there are big footprints.": ["ef3dde4dd568"],
+"Bigger and bigger!": ["94850e1d42a5e9ac3d4e270e0a87fa0d"],
 "But in the town square, the giant golden dragon isn't there!": ["827c244fdc5a"],
 "tiny": ["cd46cceaaab0"],
+"In the garden, {name}, Lumi the fox and Dream the bunny peek under a milkweed leaf with a magnifying glass.": ["ed007da7c5964bdfbb037b5d8dec2266", 0.15, "{name}", 0.4, "881536242118d41bedd6a7c74e9d99da"],
+"Now it’s taller than the house!": ["53f39574cc86b5fcc718705e2394c23f"],
+"Sit down!”": ["3f8f74be8aeab53ba1601d171ba1bfc1"],
+"The Moon hums her lullaby again, soft and low.": ["51c41a028e05ef1e342229d002b03631"],
+"The baby whale visits every Sunday for a splash.": ["4d79446baa40f557237b0616265b14ba"],
+"{name} gives the robot two puffy oven mitts for hands.": ["{name}", 0.02, "c832463bd8e0ac2d44d4ab08d50b07ec"],
+"{name} has seen that shape before!": ["{name}", 0.02, "3e0e08f3f91a6caa5f213fec85ed6901"],
 "{name} opens a big cardboard box covered in “This Way Up” arrows.": ["{name}", 0.04, "0d473e727e43"],
+"“All this rain is flooding our little mouse village down by the river!”": ["0ae38c13defda3bfbe430075e55225b3"],
+"“Bleh!": ["1809e450a6579408bf5a94b70053365b"],
+"“Goodnight, little puppies,” whispers Captain Cozy.": ["3e69ef93b283542b480492b2c751d89c"],
 "“Um, please make breakfast,” {name} tries.": ["3c5cf4840b0c", 0.02, "{name}", 0.02, "aec29cecd170"],
 "": []
 }

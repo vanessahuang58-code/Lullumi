@@ -1,7 +1,22 @@
 {
+"A star snail slides by.": ["76afb881b4ffc39a87b47ed0400e6b78"],
+"A stuck boat.": ["3657c0ad3e47358c1324a19f17468af3"],
 "A winter holiday with trees, lights and presents.": ["1c3fda6a2dbf"],
+"Cold toast with absolutely nothing on it.”": ["aa397b8b903a290f2b47196cc5df6624"],
+"Dream says, “I’m cross because my tower fell.”": ["ce12d3383ad74a083f6e742c7f4c5d67"],
 "He wobbles right.": ["8ff9cc16bb59"],
+"It sounds exactly like somebody enormous snoring!": ["c9ec174bad77db60638f881460c0191d"],
+"It’s the Town Color Festival, and {name} has been chosen to paint the big fence in the square.": ["4faaeaf89b17de3624ac7c82814f5b74", 0.02, "{name}", 0.02, "b85ed63c0347ff3870c7875455f09e31"],
+"Lumi carries the bag.": ["7b8073fc14d50d745af45ca75ad5adcf"],
+"Mr. Button the scarecrow waves hello.": ["49f677423c1a8fb834bd489a2a0dbe68"],
 "Suddenly, stars start falling from the sky like sparkling raindrops!": ["1568b92abe1f"],
+"That very night, she draws a star path for a lost little moth, and the moth flutters all the way home.": ["c8c5981db12f1ac473b44d55f44bdf92"],
+"The big clock stops!": ["38985a3ab9e60138a4bb96b6655b3090"],
+"The whole field moves in long golden waves, rolling slowly from one side to the other, like a calm sea at dusk, shimmering in the last of the light.": ["976a872e94d8f4c71941f85d04f83287"],
+"Tobin does not read it.": ["3bc5c7c78e1cdf74caf610327f5c8940"],
+"{name} tiptoes out in pajamas, with a blanket.": ["{name}", 0.02, "669b83583c30a472e14263d73a202fb2"],
+"{name} watches tiny ants zoom down the chocolate slide.": ["{name}", 0.02, "7135a0b26789004899cc23bba507fdd5"],
 "“Excuse me, Mr. Giant.": ["31000175767f"],
+"“Ooh, pretty!” says Lumi, and hops right inside before anyone can say a word.": ["e3b39735fbff129de847264f0b0c0bf0"],
 "": []
 }

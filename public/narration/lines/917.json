@@ -1,6 +1,19 @@
 {
+"A little airplane flies around it, and the pilot waves.": ["6a1428cdabe33210bcd42ba279b89a98"],
 "A thin piece of thread or rope.": ["7266a4c8e134"],
 "Before {name} can grab it, the little dinosaur scrambles aboard, claims a window seat, and beams at everyone as if it has ridden the bus all its life.": ["aa7e994a7864", 0.02, "{name}", 0.02, "7a47df683f3d"],
 "Tansy the fox cub always thinks she is being followed.": ["31c287dfd2cd"],
+"Gobbles zooms back, rolls onto it and goes, “Click!": ["d2ca763a182aa0ae1f9fe4a61a4f014c"],
+"Grandpa Ember, the oldest dragon of all, smiles.": ["814893af9b1537c6e0a7dd4f9ec8e55b"],
+"It rolls over the crayons, and they turn gray.": ["9eb1b2969c360120a4853e8af646de1a"],
+"It’s {name}’s birthday party in the sunny garden!": ["f2fd24eb7cde973c2d0d09dc32dd09c0", 0.02, "{name}’s", 0.02, "25285cc1248a1131f6fbbb9b1fffddbc"],
+"Lumi the fox is his sidekick, and {name} is the brand-new junior hero.": ["e5fc30ae5b8ec58eb931c0724d7cc082", 0.02, "{name}", 0.02, "087fe269a45f918b11c9bc5bfd851bda"],
+"Overnight, the Easter Bunny hid thousands of colorful eggs for all the woodland animals to discover.": ["246bdc0929e3d9968f5019a32dc09f6e"],
+"Tansy the fox cub always thinks she is being followed.": ["38907afdced98d62c87602ad843c4589"],
+"You earned it.”": ["f7951b22f7b8819f03244a4e2eecf310"],
+"{name} gives the Beast a big, friendly wave.": ["{name}", 0.02, "9cbb9e51934913c67b57e0d9e451d804"],
+"{name} waves a giant fan.": ["{name}", 0.02, "e3df0d3ea45da9cc10244b8c13fb2ade"],
+"“It’s true!” says Bertie.": ["98d6d8d7de1d8f8850ac6372a572ffa3"],
+"“Somebody wanted friends,” says {name}.": ["c54088c2477a81f4b083d9075972dc4d", 0.02, "{name}."],
 "": []
 }

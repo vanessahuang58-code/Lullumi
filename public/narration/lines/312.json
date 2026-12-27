@@ -1,8 +1,23 @@
 {
 "A big wind blows out every light in the village.": ["ba1805beed7a"],
+"A frosty speck!": ["3aca2091e89980ab600497c96cf99ab1"],
+"Bolt is wobbly, and when Bolt gets excited, pop!": ["ae36fccb444b0c402eba8c1175f4889f"],
+"Hee!": ["309f0000006e80aa873bf0829281fb11"],
+"Its heart is still beating!": ["b864a1023c9712c4d708c183f98b2480"],
 "Listen: it starts “octopus”.": ["dd8cfe5622ff"],
+"Mega-Max is a giant robot, as tall as ten houses stacked on top of each other.": ["9352b7a7b6c28ff00c4b46c526b7c25d"],
+"Mother Moonwick smiles.": ["48eb443a346f8a8277edbfa285ed5515"],
+"One blows the party tent into an oak tree.": ["9541547fb81ec7774940ea22989789f8"],
+"She catches Pip, and they bounce safely down onto the trampoline.": ["45f11e745152a4be1a9ed2cd2e3e636c"],
+"Stars.": ["6bf95eee5fec01ff7b21a1602761b910"],
 "The octopus is so astonished and delighted that he lets out a big, bubbly laugh, his arms wiggling in every direction.": ["cf355d9d8b39"],
 "The octopus plays eight drums at once, and everyone cheers.": ["49ec3f9d0d30"],
+"The rain puts out every single flame.": ["509a8095efdd62045b6d9a5e2fc4e91e"],
 "The village glows again.": ["65db99bb7052"],
+"Then the house giggles too: its shutters flap like clapping hands, its floorboards creak with laughter, and every window glows warm and gold.": ["29ee9953d7d18218ff20778286ac3474"],
+"They whoosh down through the Marble Tunnel.": ["795ea4ac74f65f6431fea58cc222cbc5"],
+"{name} hops onto a moonbeam, and it carries everyone up like an escalator.": ["{name}", 0.02, "fe1138e97cb76a9ab046a618303b8673"],
+"{name} makes a big pink jelly.": ["{name}", 0.02, "3273c2f6d2446916fd45c342ac8c3b0a"],
+"“I’m lost,” it whispers when it sees them.": ["8508d5e8f63ae85fcf732436ad55c6c3"],
 "": []
 }

@@ -1,7 +1,16 @@
 {
+"Everyone sings and claps and dances, and the giant jelly dances happily along.": ["2add030caded0ea4c6d9b5d682df5411"],
+"Goodnight, little mice.": ["f28e014cf3b7d8b1b8ffe00c84bc933e"],
 "On Halloween night, a thunderstorm rumbles over Pumpkin Street.": ["d1a8b28e5347"],
 "On the team.": ["61abd2a916e2"],
 "One, two, three stars.": ["d60bf191be2d"],
+"So they gather armfuls of soft, springy moss from the hillside and make him the squishiest pillow in the whole world.": ["a9d3a66f6ee05df5b9c1c637489a4f4f"],
+"The whole crowd goes quiet to listen.": ["5bab67b273d7a4f8797d7addae0284d9"],
+"{name} wiggles a carrot.": ["{name}", 0.02, "da9e497c6834324f5d917a09df6f025e"],
 "“Goodnight, {name},” Dragon whispers.": ["b83907739f1e", 0.15, "{name}", 0.15, "960d02b219aa"],
+"“Its tentacles sting other fish,” says Shelly, “but clownfish have a special slimy coat that keeps them safe.": ["b71a15cab6e98709cbb24be3009f1fcd"],
+"“It’s big.": ["5512de27573951bc95619745c725f0a6"],
+"“The paints got mixed up, so the colors went to all the wrong places!”": ["3b458b5d6528ee909b9f0468a6eb03d7"],
+"“Well done, {name}.": ["188d804bfdafe19772e0b798b5d50b92", 0.15, "{name}."],
 "": []
 }

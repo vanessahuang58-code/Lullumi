@@ -1,9 +1,17 @@
 {
 "A huge, gentle face is peering in through the window, blinking slowly.": ["3ac743494fb1"],
 "A tiny frog jumped over the puddle.": ["5d8630d2bc63"],
+"Captain Cozy, Dream and the Moon breathe together, nice and slow.": ["8e2f067b94c6645c3882a6e062641ba4"],
 "Every diya and lantern flickers and goes out.": ["b3740e7c7800"],
+"He’s actually… cute!”": ["310cdde8547c66bff4fd9410a5ad5a53"],
+"Hiding.": ["589da06a90dee2635e636c9911ca2e2c"],
+"I’ve seen that shape before!”": ["c53434d5d09a581f0b98d02c48e72f5a"],
 "Not wanting to do something.": ["e268706cedee"],
+"Now it’s heading down the street toward the bakery, brushes spinning, eyes flashing.": ["e6a3f5161b43964ce525a9d23ad4a470"],
+"The chocolate footprints lead up to a giant treehouse in an old oak tree.": ["84e994b32f479916cbf6650f594cf884"],
 "They snore and yawn, so {name} tiptoes very quietly.": ["8ff3752187a7", 0.02, "{name}", 0.02, "2a6f8bf26188"],
 "warm": ["d4eb570a080b"],
+"{name} gives each shell a gentle pat.": ["{name}", 0.02, "54716a7751210016f484f7b69f0e6164"],
+"{name} straps on wide snowshoes.": ["{name}", 0.02, "df222a06a1722b454b8830525ccd5a31"],
 "": []
 }

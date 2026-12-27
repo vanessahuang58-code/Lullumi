@@ -1,4 +1,17 @@
 {
+"A great comet whale glides slowly past them, long and glowing, with a sparkly tail that trails behind it like a ribbon of light.": ["c6d4f9ad4671c5d21d0d991c02eecc88"],
+"A tiny mouse brings one single sprinkle and looks very proud.": ["c0f4306ec818ebb73f9da108fe1df8af"],
+"Alive!": ["29a8d07e35560544b9bc8264e59d5679"],
+"He is very, very loud!": ["c1b05a010405637612556d5a7c57dbd0"],
+"High in the Cloud Mountains lives Pebble, a little purple dragon with wiggly wings and a curly tail.": ["11a768f8a78dbbbf6cd47484275b3c39"],
+"She saves a cookie for the Beast.": ["17f5386dbae9182f7bc33bbc459ac4c2"],
+"The clown juggles custard pies, but nobody laughs.": ["96a7071c473d587bcd7b68a8dff412ef"],
+"The frog swims happy laps.": ["d2a94453fe3c4fe411b9f84642b5e2f2"],
+"The giggles fly home, and the whole town laughs again.": ["fffad25f20f29b4cba2963ebd57c490a"],
+"The label says “Never-Ending.”": ["4d8da383ebcd3cfbc3c465e0893f0942"],
+"{name} pulls the blanket off.": ["{name}", 0.05, "22c3f54be76f3c55c14669e7a11f1491"],
+"{name}, Lumi and Dream row a little boat out to a tiny island with one palm tree.": ["{name}", 0.15, "2066ce125ff6e59e8db9cc2124b4522d"],
 "“I'm sorry,” says {name}, opening every jar.": ["107c2d82355f", 0.02, "{name}", 0.15, "bf810b5d035f"],
+"“Lost yawns always drift to the same place,” it whispers in a crinkly voice.": ["2cc1dc575ddff281c22de33ec8a53283"],
 "": []
 }

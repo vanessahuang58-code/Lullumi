@@ -1,4 +1,21 @@
 {
+"A small man with an enormous curly mustache stands guard with his arms folded.": ["9df47d52911dc22c0395bbd3bddb1bb8"],
+"Bolt has blinky lights, squeaky wheels for feet and one great big wish: to help everyone, all the time, as fast as possible.": ["f75c8c9f5995c4f809fb2c9d4a882812"],
+"But I don’t think anybody has ever said hello to him.”": ["2412f53fc7c14d3193ad92baf375c896"],
+"Cross!": ["033eea5a9855f664d0d64ef7c7db7553"],
+"It isn't running away.": ["5b43e1197b28915d4c7a6dd58e599ff0"],
+"Kamal slides down one dune on his tummy, and they all tumble off.": ["605c98ac56243eb9a86b15ca2809ff8f"],
+"Round and round and round it goes, slower and slower and slower, until it stops with a long, tired sigh.": ["6d82d82d4cc764414c703d17f696aaad"],
+"She is frightened, and she is very far from home.": ["c2aec3e30ea8db9bae2f0fa508fe3795"],
+"Slippy, sticky, oh no!": ["2cdf13c08f737daf02ed20520e357342"],
 "The hiccups float away!": ["bdfddbf3ccfa"],
+"The waves rock them, slow and gentle.": ["3a47ab4577fa00c99a968bc6e9dde4e8"],
+"Together they glue on buttons, yarn hair and felt crowns.": ["5b0770d5da64d87c67c11ea2ba9120e9"],
+"Together, the friends tug Bramble into a little cave.": ["2263a1d7bd3447a173f3c2bb7980299f"],
+"Tomorrow, {name} will unfold the map and follow it to a brand-new adventure!": ["dd89be47d563dd630a4cf31e31ef184f", 0.15, "{name}", 0.02, "e20886a70fd0925ad1c99c6da3f57e8c"],
+"{name} finds a flat, shiny star and polishes it.": ["{name}", 0.02, "2cd3bf02bf5b2fd931d62e68ca43ec47"],
+"{name} writes a new tag for the kite.": ["{name}", 0.02, "1184eabf1fc7a7c6041b785ee15696e1"],
+"“He wants to laugh too!": ["e21d8e8b1cee2f8e88387745b5d3f295"],
+"“I can't find my way without it,” says Santa.": ["d99487dcf4015ad4fa1a7755ad306180"],
 "": []
 }

@@ -1,9 +1,20 @@
 {
 "A bird with big round eyes that is awake at night.": ["cc820264c3c0"],
+"At the bottom, Rapunzel sniffs her very first real flower and sneezes with joy.": ["f526e45f402efe9c23705c4cdb6a981c"],
 "Ding, correct!": ["d6a228971269"],
+"Grisela keeps watch, and the hill goes quiet.": ["831fdb7ec01af4e47f0e4f40f4e3600c"],
+"How can {name} help Lumi in the rain: hold a big leaf over Lumi like an umbrella, or just sit close beside Lumi?": ["ef603a07ba21e1dd1f9b6135bd49778c", 0.02, "{name}", 0.02, "bfffe8f206fb2aa44909b1277ecf3fa7"],
+"In the garden, Dream the bunny is crying.": ["27d4b7f61baf388263db49733d573e56"],
+"In the middle of the hive is the queen bee, longer and bigger than the others.": ["d476294843db80e630b188743d3867b5"],
+"Nova narrows her eyes.": ["a7983d8f4bc7182a18f846e57014739f"],
+"Now they play by the moon pond every day.": ["f5278364c3118794848a4239cc979345"],
 "Out puffs the gray cloud, growing bigger and bigger until it squeezes right out the window!": ["cb13611d0ba3"],
 "Rare magic for the impossible moments.": ["92fce1b77e94"],
+"The dragon opens one enormous eye and sees the visitors.": ["7fcc2fd253212d29403de06039f11054"],
 "The homework disappears in a single bite.": ["f3c50a907a59"],
+"Then a tiny moth gets lost.": ["9cefcf3a97c1c272d935d0e24f33ab39"],
 "garden": ["3b6cc3f7d383"],
+"{name} finds tiny chocolate footprints in the grass.": ["{name}", 0.02, "002ef8baab5f47313d902b1dcc5f52b5"],
+"“Nobody ever visits me.": ["0f1abb6e5193ae288fa7771d5856d02b"],
 "": []
 }

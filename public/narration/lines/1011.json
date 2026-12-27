@@ -1,8 +1,17 @@
 {
+"A tiny wave.": ["f51051d1f04d613cadffb3d40a356bd6"],
+"All the costumes in town come alive!": ["dc8a869365d23f89fdd45d654187a2fc"],
+"But the cloud follows and grows bigger.": ["ae5beaf70e30d7927c7b8d17beb9965f"],
 "But tonight, every single light goes out at once!": ["cb1327561e52"],
+"It throws the brush out of the window, steals the cereal and grows bigger with every grumble.": ["abe044b353b571af94624da730f1aa3f"],
+"It’s bedtime, but something is very wrong: {name} can’t yawn.": ["c339a6fccb02d558190400babfcf0da5", 0.02, "{name}", 0.02, "5286c6eb18b038fecf90ed332aee9c18"],
+"Luna wags her glowing tail and hums too.": ["d8e9cb71b65e825e1008e7a13eb34447"],
 "Open a book.": ["88430b3ad27a"],
 "The drummers start very softly, just for the dragon.": ["f9d57d275422"],
+"Wind-up penguins!": ["dc74dc0102ffba1077572e75192b50c2"],
 "Without it, the forest can't glow.”": ["725a1b0b6dab"],
+"Your body makes a growing helper, mostly when you’re in deep sleep.”": ["82fcbd2d87f9f82617e39670f7981d39"],
 "planet": ["e480d66b1c0f"],
+"{name} says, “It’s copying you!”": ["{name}", 0.02, "c9b0afc1ba4c91dd3190d6abef7909d2"],
 "": []
 }

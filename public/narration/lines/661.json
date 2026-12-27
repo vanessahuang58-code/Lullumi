@@ -1,8 +1,22 @@
 {
+"A plane!": ["965d128b6134d2368270bb712d93f08f"],
+"Beauty comes to keep the Beast company.": ["c279139e03910bf511235911f6feabb5"],
+"Beauty looks at the star-rose.": ["132633e6689ace3945da27196344c45b"],
+"Dream makes a small patch of shade with one ear.": ["e9679c8b27d718e7defdc99bd7a2d90c"],
+"Hmph!": ["85486f5e49f2318bbdebe9ba58fae3d1"],
+"In a little cottage under the stars, a kind woman wishes with all her heart for a child of her own, and plants a moon tulip.": ["373c736ccfc3fa5d15ff6933dd448236"],
 "Listen: it starts “umbrella”.": ["9a5d23ab834d"],
 "Look at all your stars!": ["e4b5c9401540"],
+"Out floats the yawn, and {name} gives a giant yawn.": ["90a80d3101bd986c9f53507bd08d1637", 0.02, "{name}", 0.02, "0002063839c3bc662c3987640310b862"],
 "The monsters throw a party with strawberry juice and pumpkin cookies, and Winnie’s cat is a cat again.": ["890ec1c448a9"],
+"The notes drift down over Snoozeville like tiny feathers, landing on every roof and every pillow.": ["9ae26dde838d5751f652302b609823dc"],
+"Then they spot a tiny cloud drifting along on the river, all by itself.": ["117094d4f7dba4df5445b5ae983f3597"],
 "Words that tell what happened.": ["e6ad2345b4e0"],
 "{name} and the cloud fairy lie on the grass, pointing at clouds drifting by.": ["{name}", 0.02, "64b8f5706d4b"],
+"{name} grabs the plate of cakes and tucks it under the table.": ["{name}", 0.02, "4bf713f0155519d15d6d143eb8af50af"],
+"{name} remembers Grandpa, dry inside the bubble.": ["{name}", 0.02, "d5b19c4c094527dbd5aad84dacd52c83"],
+"“I just want someone to sit with me,” says Dream.": ["bd2db027b661a09b6aa6c83ee93be4ca"],
+"“Missing someone means they really matter,” says {name}.": ["4174452146cb34a648e347a85f72762b", 0.02, "{name}."],
+"“Two,” says Lumi.": ["5e05fece70cfe56970f6293bfd865e0d"],
 "": []
 }

@@ -1,6 +1,22 @@
 {
 "Come, I’ll show you around!": ["db04df6aebd8"],
+"Gently!": ["2e9a6fad9cf3b56b0bf7384d7896512d"],
+"Grisela keeps watch, and the hill grows quiet and still.": ["72b6970dfb806ab16c0ff2c7310d4657"],
+"He turns around and walks into the wall.": ["062b1c31b96f43f83c22209c8102bb37"],
+"It’s round and shiny, with blinking eyes, and it’s called Gobbles.": ["c6809661ea2178f644ff9728ec1ca7e2"],
+"Last night, the Easter Bunny hid thousands of colorful eggs.": ["e7e997f7d9230de605f907e7d336935d"],
+"Lumi holds the trunk.": ["bcb23b7ffadab8de74d147acff326532"],
+"On a wild, windy day at the beach, with the waves crashing and the seagulls tumbling about in the air, {name}, Lumi the fox and Dream the bunny find a big blue kite with a long tail of colorful bows, all tangled up in a heap of seaweed.": ["652e995e5a8fe61e6480eaf69ca5570b", 0.15, "{name}", 0.29, "75286b9a31ef1927287b920a0e98f031"],
 "The clouds fly free.": ["f4d1f299ebad"],
+"The garden is one big puddle.": ["0d6b42d7088a70be696112cdb77fa725"],
+"Then the dragonflies rise into the air and light up a winding path through the reeds, like a string of tiny lanterns.": ["b6801830992777c0545f9ec1635f21fc"],
+"Yawn… yawn.": ["c9d2ae8cc7f4a4c2f63bd39957ab5227"],
+"{name} gives Old Owl a quiet wave.": ["{name}", 0.02, "48fdc25a2086e06c7143fbbb38b2c2d9"],
+"{name} gives Pebble a big hug.": ["{name}", 0.02, "91241c9a111fe33e4e20392c9d7b88b3"],
+"{name} lights a lantern, and the three friends put on their slippers and tiptoe up the winding path toward the mountain.": ["{name}", 0.02, "527925dea40e447fad1a67929c3d928b"],
+"{name}, Lumi the fox and Dream the bunny tiptoe past.": ["{name}", 0.15, "d284c292a947281e48a7751f95a70e26"],
+"“Blow out the candle,” and they all breathe out slowly, slowly.": ["ab2f4d5323ec1f802a69cc4126cca47d"],
 "“Don't worry, {name},” she says kindly.": ["7f7e4325fa10", 0.15, "{name}", 0.15, "52adfbdac2ae"],
+"“I helped you, and you helped me back.”": ["4871527e52c3b4b52ed5bbd09e093d06"],
 "": []
 }

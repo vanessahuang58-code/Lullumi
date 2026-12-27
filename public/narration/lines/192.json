@@ -1,4 +1,20 @@
 {
+"(True fact: sea otters really do hold paws while they sleep.)": ["dda7c5ac4907055f2ba8262a652393c1"],
+"And just like that, the hiccups stop.": ["01a18add6e029f1e6f7e42a4521f0c33"],
+"Everyone cheers, and the museum names it the {name}-o-saurus!": ["ee1dd026c72af1dce2a11f7cf3fba7b8", 0.02, "{name}", 0.03, "b2653a39abd0b5d6bc8806235e86cd98"],
+"Everyone gets a cape, and Zip and {name} are now best friends.": ["5953635c0f7e593fd858396a5bef1caf", 0.02, "{name}", 0.02, "aa21a26372dfc210bb0c5b6c44b7b9c3"],
+"Frosting splatters everywhere, flowerpots topple like dominoes, and the party cupcakes hop along behind in a wobbly line, like ducklings chasing their mother.": ["009adfbc94a44a8f1d95aacc4527bc95"],
+"Goodnight, Pebble.": ["94a3759bd90953031425cbcc406a501a"],
+"It lifts the lid right off and spills over the top of the pot like a fluffy white volcano!": ["c6f3923eeacaecc7aac97519729b3af5"],
+"It’s still wearing its bow, which everyone agrees makes it look rather fancy.": ["f99746d698cc01d65eed47cb642e1799"],
+"Luna sniffs… uh-oh!": ["b03a6a7814d9922bdb12770578b28fa3"],
+"Next comes the candy cane forest, where every tree smells like peppermint.": ["05ffb1f560a52bc6f5d9024e71831881"],
+"Our powers work best together.": ["f1fcd419f13345406b1410080641d2f5"],
+"Poof!": ["dbf2309dc2e08764997a0f80c7019185"],
 "Something with wheels for carrying things.": ["3c86e4fa6264"],
+"The cake isn't running away at all.": ["b7d0fd2079c1b105581cf7b2f595f17a"],
+"{name} grabs Grandpa’s slippers just in time.": ["{name}", 0.02, "8281160876cc3ae658187b91c8a0a61d"],
+"{name} walks up the hill with a lantern.": ["{name}", 0.02, "dabe7d7072cdc981726a225aa34f752c"],
+"“For the next adventurer,” says Lumi.": ["12558ba8b3fe354d82ca2b5d22ea8b74"],
 "": []
 }

@@ -1,7 +1,22 @@
 {
+"A chase past the castle guard, through the park and into the town square.": ["05c75e56297c5c2363b9a08bd755ff78"],
+"A picture slips off the wall.": ["f27d3fc8fb7a6290b4157cc457fb967b"],
 "A super-long, swirly tooth.”": ["aa8323f7ea41"],
 "A thing, but we may not know which one.": ["0aa04bfc16ec"],
+"And do homework!”": ["88e815347b807dc7338881221fd8fd20"],
+"And they walk home, happy and tired.": ["ccf5afd2956a7db14fe6d9433948026d"],
 "But Boo-Boo is too scared to giggle.": ["3d0e434076a7"],
 "to the shed,": ["51991275ee76"],
+"But Pebble blows bubbles!": ["1ab6029df1cf83c04f8091dd17feb813"],
+"Dream says, “Just sit with me.”": ["39c3fb6935368f8b90f5081c4073b868"],
+"He ties a star-rose on the one for Papa.": ["698403b8577f6bb8394dded20699ca71"],
+"Here it comes…": ["2216b22ec43d40d45f1d53efb02751e4"],
+"Sing, sing.": ["bee7ef28030acc0f9e81bcf8b3b6d9bb"],
+"The blanket rises up like a sail, and out the window they go.": ["b91ca00ce2e562d34673e0096301e0e6"],
+"The rocks go back on the hillside.": ["6ba82589347e82ca69cba7cecb7eb821"],
+"The turtle smiles a slow, proud smile.": ["b932c5897d787f1a28604d0994a07ab3"],
+"“Koax, koax!”": ["f2ac5210bfb7856cef0fb88cfc9f1427"],
+"“We’ll get you home.”": ["1529b4385aa38b91ad8ac60bde7ce412"],
+"“Your bubbles are amazing!” says {name}.": ["e6b68ac9441bc35a0326030d33bbb950", 0.02, "{name}."],
 "": []
 }

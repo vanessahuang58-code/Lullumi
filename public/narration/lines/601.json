@@ -1,8 +1,19 @@
 {
 "Before chasing the storm cloud, does {name} grab a raincoat or an umbrella?": ["3e72d4ceddb1", 0.02, "{name}", 0.02, "b71c2494f743"],
+"Big-Yawn Power!": ["e6633b302c33d7f24f8293d809a3fcb2"],
+"His tummy rumbles.": ["5758d37fc0e479dac95555645ef6277c"],
+"One drop left.": ["ae95dc0858a022c5e2d0779dc8576471"],
 "That says “rainbow”.": ["3023c32d8531"],
+"The cake leaps over a hedge, and {name} leaps right after it, party crown wobbling wildly.": ["2df78e403d5c74f70e1be6a08736281e", 0.02, "{name}", 0.02, "0d7a632ae4f775ebbda6777fee521c2a"],
+"The castle bounces away, with everyone inside!": ["a2a075e490b8106a9e4a50b0627cb5d2"],
+"The fireflies swirl through the air, forming shapes: a moon, a fish, a teacup, a wobbly bicycle and finally a dinosaur with an extremely long tail.": ["52eef2e619e0cd145897fa124441f37a"],
+"Then Dream, then {name}, out through the star.": ["6a92cac0fc4a1caec6bfcd79252dd653", 0.02, "{name}", 0.15, "1707d68d6db761db327227f187aa0508"],
+"Up goes the long neck, out goes the long tail.": ["d19169db2b639b5046edf67810d8cdc2"],
 "We're not mad.”": ["a0a07a1cd789"],
 "What Barnaby is like.": ["86c724b3aa26"],
+"What should {name} use for the robot’s hands: a whisk and a spoon, or two oven mitts?": ["ee60007de8e008fcbd302273033f185f", 0.02, "{name}", 0.02, "4c20861fabd94567ac4611e9bc392e2b"],
+"{name} tickles Gravity.": ["{name}", 0.02, "bf276cb353088fba8ec16c7b5888bcd0"],
 "“I thought it was a gumdrop,” he confesses.": ["c9f6d182cebd"],
+"“Princess Marigold, you promised!”": ["ddc29b6af99744e22cda2627c691a375"],
 "": []
 }

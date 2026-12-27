@@ -1,7 +1,23 @@
 {
+"Click, goes a lamp.": ["2ed21601331cf9593be39a52b699427f"],
+"Dream’s long ears keep flipping over her face, so she can’t see a thing and keeps apologizing to the pigeons she bumps into.": ["b0c05422119a7ca6b26a8e0ecc871a70"],
+"Each one has a smile made of pebbles.": ["187346198982867ecf1a6475f3c9deae"],
 "Going by something, or a time before now.": ["b07c836bf1ff"],
+"Goodnight, planet.": ["e144bb0a408944a28a5276e221f2c1e5"],
+"It is much, much too short.": ["395a0b60b2abcfb7dac4f32fe19b2d30"],
+"Lumi looks at the lantern, then at {name}, and thinks about that for a long, long time.": ["5266fcbc3cdc88acb291e9aaab571189", 0.02, "{name}", 0.15, "290f1198f6034ccc89ad19f2960493a3"],
+"Nova folds her arms and grumbles under her breath.": ["45c615a76cb37fc0be08c8f74eee1b02"],
+"One night, {name} stands up very tall and says, “I’m a big kid now.": ["00097c67eb83a0e754f6302527a4918e", 0.15, "{name}", 0.02, "67da30eaf09289add3dde76c220cbfd7"],
+"Rowena and {name} chase the eagle all the way down the hill, puffing and shouting.": ["c31a81d6e90d8368c5a527fbf211a072", 0.02, "{name}", 0.11, "73afb0094c8d0574b1c1bf6c87632073"],
+"So they say hello.": ["5910f30deefb954f9d89314150d9d4c0"],
+"The Moonmoths glow and show them the way to the moon.": ["a71fd3bdc350f8c3ce92c230a405872b"],
 "The flowers seem to be growing taller and taller, until they tower overhead like trees!": ["eb6b9b518211"],
+"The ice cream meteor lands perfectly in the giant cone, wobbles once, twice, three times, and stays put.": ["9e65cd0e4863f8d1723fe8fb8fcd07b3"],
+"The river lifts the boat, higher and higher.": ["dec588f6da32c3635e18dd9b168d3df7"],
 "The trees are sleeping.": ["1bf71b3362e3"],
+"With each one, a flower blooms on the red rocks, until the canyon is full of color!": ["cbbd520c7631cc3808c5617e05346255"],
+"{name} puts a pink seashell on the tallest tower.": ["{name}", 0.04, "3157144c81ba0c8b9169aee123f235a6"],
+"{name} sees it loves music!": ["{name}", 0.02, "a61ab19ee37229d3b0ede964181d2ad7"],
 "{name} waves both arms, and Mabel waves a giant fin back.": ["{name}", 0.02, "efb2eeb22d65"],
 "": []
 }

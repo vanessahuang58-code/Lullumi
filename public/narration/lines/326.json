@@ -1,10 +1,22 @@
 {
+"A hug.": ["2d8dd854bee6c093d7c9236bd9eef4c1"],
 "A ladybug knight and a caterpillar want to help.": ["3e3ba579a455"],
 "A real dog tilts its head, extremely confused.": ["c62404ee267f"],
 "And": ["9a8ee920c197"],
+"And the balloon grows bigger still.": ["55a301f999c5602b7683c480652b044a"],
+"At last, the little star is home.": ["5a2f2c7b146144e5485391ec5fc2aa48"],
+"Even the ducks in the park stop quacking and look very serious indeed.": ["992365060662617311704e560a6f5c1f"],
+"Everyone bounces together in a happy, noisy, muddy heap.": ["4c46187d94abe66b966e4a11bae357c1"],
 "Happy and cheerful.": ["ed0edb60cbc2"],
+"One morning, {name} and Lumi the fox find him sitting all alone on a windowsill, swinging his tiny legs and sighing.": ["fc62542282a153e1f159e96b2cb4041c", 0.15, "{name}", 0.02, "1769b61403f74187f9b17bcaa8370eb7"],
+"Out flies the star!": ["bf8a5d4bc5f92db1dc724b8fd93487ec"],
 "Ready for sleep.": ["3274316beab3"],
 "narrowing": ["f865ce8ff54e"],
+"The Pancake Mountain is leaning, and not toward the empty meadow.": ["b1a4967491867ff467917e6e966656f1"],
+"The last thing {name} sees is a small crayon on a tall ladder, coloring in the moon.": ["37b6c056dcd00fab5240d7b39435dd10", 0.02, "{name}", 0.02, "e6a2798d595eeccccd1fce6cfe0d7344"],
+"The roses bloom, and the castle glows!": ["d3dd0bc9224a0262a6631f5f36fcba71"],
+"Then they build a sandcastle with towers and a moat.": ["81f9469bee69d4b9d0d244cd6fb26daf"],
+"{name} wishes for crisps.": ["{name}", 0.02, "745f6bb63df0a1135b8f6137a2ffaeae"],
 "“I'll help you!” says {name}, holding a little basket.": ["8f3f8dc7eb6e", 0.02, "{name}", 0.15, "2f452d5a72b3"],
 "": []
 }

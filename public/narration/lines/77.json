@@ -1,7 +1,21 @@
 {
+"And in the fresh snow are giant footprints, each one as big as a sledge, leading all the way up the mountain into the clouds.": ["df4a2eb06cce8076f61f5a3ffb25265b"],
 "Boo-Boo imagines the night in fuzzy slippers and giggles, and the lantern bursts into a warm orange glow!": ["45af2723ac18"],
+"Dream gets stuck.": ["7870db78bd73fa90b4e3ad5914173a27"],
+"Dream listens to the ground.": ["0d0511d8f75b652cf6712ecfcf8a2caf"],
+"Grisela grumbles at every knot.": ["dafd1b57bf6a555f43464dcd23e72ac6"],
 "In and out, slow and soft.": ["d05eef2e8ba2"],
+"It rains only on Lumi, and nowhere else in the whole bright meadow.": ["41580fbea6cdbe523d73230bf4487d7b"],
+"It turns around and around.": ["c295b10e10e0fbe7e247620701ebf6c3"],
+"Merry Christmas!": ["d1d6d6a5984c54dc79c337e36762694e"],
+"She pours warm milk with honey into acorn cups.": ["0251960a33c3ac209d2f1ef8b8770316"],
+"Soon it glows, as warm as a cup of milk.": ["3289bd43b7349ca7cfa686e0eef94ae2"],
+"The audience whispers.": ["0d7b8f4bf11d374c07f862da3003f528"],
+"The elves are wrapping presents, the reindeer are practicing, and {name} is helping a little elf named Jingle tie red bows.": ["fc42fbeed69e6b4c6858b2f022ccf726", 0.02, "{name}", 0.04, "282a3675d6135c36b274801b67a57a9a"],
+"Together, the friends tug and pull and heave Bramble into a little cave under a mossy ledge.": ["9ea60c5913b853026794440e5b89f5a4"],
 "Winnie lifts her mirror and catches a moonbeam!": ["d26e48d52d6d"],
 "{name} and Coral swim through the seaweed forest, where glowing jellyfish light the way.": ["{name}", 0.02, "465eb23eaf9b"],
+"{name} sits close and hums a soft song.": ["{name}", 0.02, "c5a349830feaeda2150c482a1a14a125"],
+"“Please sit down!”": ["509245d5ff71dc7816326ef88125b673"],
 "": []
 }

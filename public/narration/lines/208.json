@@ -1,5 +1,21 @@
 {
+"At the Star Nest, Twink’s family cheers.": ["942069074dc548cca0003bc91622e9d3"],
 "Beep opens his metal arms.": ["8909b348ff4e"],
 "Bright, colorful bursts of light in the night sky.": ["3f3b7e00dbb4"],
+"Dream listens for singing.": ["d5245c126ac1841e6f6ab5a9ca892e1d"],
+"Everyone hides under the table, and the napkins blow into the trees.": ["a8d663fb56ccf232cdb718423c64ea6f"],
+"How should {name} try to stay awake for the tooth fairy: count stars, or hum a song?": ["f74860a1400fcabf72c0639da847e91c", 0.02, "{name}", 0.02, "88b57054d0344c1232bc450a62e330e2"],
+"Its light is dim and flickery, like a sleepy firefly.": ["eefe8b306051452e7103667b14b8c0f3"],
+"Now the ball is stuck on too.": ["6ef8ab5b090205a9ceecfb7020c6c144"],
+"The children bow low to Grandma and Grandpa and wish them lots of luck.": ["c972d432ac75eb5ca2ede7d7a0836592"],
+"The next sneeze blows the ice cream van down the street!": ["07973e8c1ac9e5d80fd049c037a9d141"],
+"The pond glitters so brightly that the ducks have to wear sunglasses.": ["31da96450f5bb6c1c63bd679d5cf91d5"],
+"The worker bees feed the babies.": ["89eb846307f68566596845d71f6fe474"],
+"They have a picnic on the sand and build a sandcastle.": ["d21ceba621651829cce62a918ebddb83"],
+"{name} and Lumi fly up with him and find out the dark is full of friends.": ["{name}", 0.02, "551cdaee96044d31fc9f061aaea40959"],
+"{name} doesn’t give up.": ["{name}", 0.02, "19b0805cb545047fc203a8cd69c5d4af"],
+"{name} sings a soft lullaby.": ["{name}", 0.02, "2326a305a2a50593ed0c73864b3f9693"],
+"{name} takes one single, delicious lick.": ["{name}", 0.02, "dd3889fc87e37fc402c26155581afe4f"],
+"{name}, Lumi the fox and Dream the bunny row a little red boat out across the calm, blue sea to a tiny round island, with soft green moss and just one tall palm tree.": ["{name}", 0.25, "f6bd133ce39a49ecd4a44ae2ecd96638"],
 "": []
 }

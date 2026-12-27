@@ -1,9 +1,21 @@
 {
+"A glow!": ["61bda20a6bea47cea8b0124f97fabe1b"],
+"Every costume spell comes with an undo rhyme, and as luck would have it, this one is printed on the dinosaur’s tag!”": ["71bf55a3a02d8c26cdfab183f9ec5d05"],
+"Everyone hunts for eggs, and the baby dragons, wearing bunny ears, find the most of all.": ["1aab163a16f0f56f4e7a97a8fdeca77c"],
 "Her songs are what help the coral gardens grow and glow.": ["6831be8c060e"],
+"It is hard work.": ["f0ade627dc133888a2dbe5c93d0cc407"],
 "I’m a cool cat from the rooftops of Lantern Town.": ["bb463916979b"],
+"Luna carries the heavy bikes.": ["c7e651e50c0695d7165ad2120f8ac829"],
+"Mo!": ["4e4eeaa9bc744ce8a970b5c767bd6958"],
+"Saturn has the most beautiful rings in the solar system, made of billions of pieces of ice and rock.": ["943f3f3b3910dac95c6dca41327e1fa4"],
 "The snail wasn’t mean at all, just very hungry!": ["0f393b9f5654"],
+"Then {name} spots a tiny door, no bigger than a cookie.": ["adeeab08252a6561f78506c36299ea1f", 0.02, "{name}", 0.02, "c48c6547c4dce801a5704c4de16f1ded"],
 "What trees are made of.": ["89826ec8c9f3"],
+"Wren sniffs a rose, but it smells of nothing.": ["0597c09d6b454402b975989dbe8d6f9c"],
 "flamingo": ["d03f061c2906"],
 "you": ["e9b91b9effa4"],
+"{name} opens the jar very gently.": ["{name}", 0.03, "aa1486321910636e6f4d1ed98f660a9c"],
+"“Nobody comes to visit.”": ["7c021166b390557d61ea11fe223da9c5"],
+"“Water!” they shout, and now the whole camel train is chasing the oasis too!": ["6ee51eb13d591fdb104002f7983b214a"],
 "": []
 }

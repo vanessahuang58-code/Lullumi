@@ -1,5 +1,20 @@
 {
+"A night-light!": ["241939adb99190b6fb390cc2e9416307"],
+"A squirrel is hiding something.": ["50645d743b8c0a4852e551c872da8e16"],
+"At last they reach the Star Nest, and Twink’s family cheers and twinkles and spins with joy.": ["0e3f80cbdded7690112d88c50210cbd3"],
 "Happy Diwali!": ["b523b6c70a5e"],
+"Kindness comes back.": ["52c6e674d0fcf8364f3d0550e44447bb"],
+"Lumi has a superpower: a tail that glows to light the way.": ["12bef2e9ea6e4076a5bfd15d9ceb6580"],
+"More tomorrow!": ["f147b91baa5bcbe1e3fb589f4b406dbb"],
+"On the beach, {name}, Lumi and Dream find a map in a bottle.": ["5d3198ebe382f5a4f74f7874f20111de", 0.15, "{name}", 0.15, "bda517909a12bfd9470a71b23db4b150"],
+"Then Lumi remembers something in the hero bag: the little oil can.": ["a3532b8e3cb176a059790d4c558b1742"],
+"Tonight, the three friends climb the mossy steps.": ["e887ad180fc4585441fcd199512aa9d2"],
 "When the whole street is sparkling, {name} spots her there, all alone, and picks her up very gently.": ["a388514732a6", 0.15, "{name}", 0.02, "73b8516e76c8"],
+"When they visit the next flower, some pollen rubs off, and that helps the plant make fruit.": ["5b3e5928452e2020cef87fc38455182b"],
+"{name} notices his huge bare feet.": ["{name}", 0.02, "2f5251c613e9a320f00d6dfc46040fb9"],
+"{name} watches tiny ants splash in the mint pool.": ["{name}", 0.02, "63c3ec5bf9dd2d19b95ca4b0270b376a"],
+"“Follow me!”": ["dd1671c65eabfbca4879fb43401daba0"],
+"“The other boats zoomed straight past me,” says Zip, ears drooping.": ["3d431fa007ffb024b3b7acaa41a12dc7"],
+"“While you sleep, your brain is busy tidying up the whole day,” says Luna.": ["8a5cb487f70099b127fa61600c95f791"],
 "": []
 }

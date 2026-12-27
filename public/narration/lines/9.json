@@ -1,5 +1,22 @@
 {
+"And together, you’re amazing.”": ["9cbe557cf9b2423d0a770ee4a8efb065"],
+"And when I hiccup, I can’t sing.”": ["540dc4dc417fb01b10a8711f776b4732"],
+"For grown-ups: Listening to someone who feels left out can change everything, for them and for everyone.": ["95885b687facd04a5fabebdd5cdbfebc"],
+"Gus gives Lumi a cape.": ["eac1c3ad00dc1679a4fcf1d923d9f2b2"],
+"How should Captain {name} float over Snoozeville: on a soft, fluffy cloud, or on the back of a sleepy owl?": ["cd835c58f606d0aedd58196c378c2296", 0.02, "{name}", 0.02, "2031e8906082a784137ab9cb4b7df7f8"],
+"In the big, empty blue sky, there is just one little white cloud.": ["a603e85ceae6c897673d6072ecb403dc"],
+"It has its own frowny face!": ["a849db29a24c379793e404f8740a5caa"],
+"It ties up the laundry and lassos the mailbox.": ["b7a2934f56b3989426728879fa8d2195"],
+"On the way, they wake a sleepy hedgehog in a striped nightcap.": ["ff2325dd193aa93db74a8303112fbbd8"],
 "That says “mango”.": ["58d062b0de3a"],
 "That says “tomato”.": ["a227e6ad1baa"],
+"The echo copies everything we say,” {name} whispers.": ["7dde56381fdbab07c3fa7612906cb661", 0.02, "{name}", 0.02, "0785a4c2d529d534fd6c32eb8f188da4"],
+"The mice shriek and fling themselves onto the deck.": ["fe11ff58777f217271f8d6bca87d03b5"],
+"The puzzle piece fits!": ["70ac455e4784373da442a4c434217678"],
+"The spaghetti leaps out of the pot and slithers out the open window.": ["298461d90bcfb253cf0bf9bc9e510fcd"],
+"Zip runs alone and goes splat!": ["f98fb3330d8c22337750a1eb9fe0e3f2"],
+"“A kite, stuck high in the plum tree.": ["3e5e550ab9347cde6493d385a70798b2"],
+"“A storm is coming!” says Dream, ears twitching.": ["53cd7dfb2af25bb22b76e60996223bcc"],
+"“Hoo, hoo,” he says, which in owl means, “Good evening, my friends.": ["b3ff870dd3397f41c82302992c24ea0e"],
 "": []
 }

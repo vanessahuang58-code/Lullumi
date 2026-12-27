@@ -1,4 +1,18 @@
 {
+"BLOOP!": ["a243ab873f4371d5803a1bae749b4bee"],
+"Bloop!": ["b8d9d230197b070a4e752ecb1e3357fc"],
+"But fireflies, it turns out, do not like jars one bit.": ["cc582795617c5bba02473533ca0bf356"],
+"But fixing Dream’s sadness is trickier than it looks.": ["9d64f3e8e6e9f23bd0617888043898b4"],
+"Forty-seven!": ["8ed1bb13751cfc1e460f0d618c926abe"],
+"Glow-worms light up the ceiling like tiny stars, and they hop across on slippery stepping stones.": ["980191db1be802af895969e6adf380ee"],
+"How should {name} go up the stairs: tiptoeing very slowly, or calling out, “Hello up there?”": ["5e5eb0fafc9aef0356941b5e7994ef6f", 0.02, "{name}", 0.02, "12f892e6fa17df313cd059fe58bae732"],
+"Lumi was clever and brave, and liked to do everything all alone.": ["61af32b73a2d8a654989d080c0cd64e8"],
+"Out we climb.": ["dd46782c11ffdbefbc6615f20fd21321"],
+"Plink, plink, plink!": ["79cef2768712dc8f7edd4d3cc17fdca0"],
+"Star City is getting ready for the Giggle Festival, the silliest day of the whole year.": ["bc8c7e3decd4d3b7c7a29e913acd3415"],
+"Then Nova sits very still and sings the softest lullaby.": ["f12373a7db046f7cef41f99a91feb17a"],
+"There’s sand in their ears and sand between their toes!": ["31603aa28d59363bdef7d98e613112a8"],
+"What should {name} stir into the banana bread: chocolate chips or crunchy walnuts?": ["f20cde1bdb9347a9add1264d8cca6c41", 0.02, "{name}", 0.02, "d6472db8d92bc2bef66961d421d170f6"],
 "{name} waves goodnight, and the owls wave their soft wings back.": ["{name}", 0.02, "a2ce3b8d7e16"],
 "": []
 }

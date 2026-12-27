@@ -1,4 +1,12 @@
 {
+"A teapot with no lid: “for tea, obviously.”": ["c1a39dbd7aff728b29f9de27927ea640"],
 "A toy you move with your hand or strings.": ["a2d43cb5e697"],
+"Crumble… rumble… into a heap.": ["56928d1b17b7f1efb36cfc64700f88b5"],
+"For grown-ups: It’s okay to feel scared; being brave means trying anyway, and slow breaths and good friends help.": ["60f50c1011aa65b5edcd7b535b7b773c"],
+"Luna stands tall and makes a step with her strong paws.": ["1cf3f59166a2daaefb65c7729b461063"],
+"The water rushes past on both sides, making little waves, and the beach where they started gets smaller and smaller and smaller behind them, until it’s just a thin line.": ["6ecc633c1ae1cd890f535b33972ce617"],
+"You came for me!”": ["7b241ff6a32fb7562cb0f5ce27f8a09d"],
+"“Rocket Rex!": ["5549de3abb3f72679432286064d3b8b1"],
+"“We know!” shouts {name}.": ["fb2cd5359ec82973d1538b6e931b0c15", 0.02, "{name}."],
 "": []
 }

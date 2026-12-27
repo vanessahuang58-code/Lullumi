@@ -1,8 +1,22 @@
 {
+"And there, tucked in a cozy corner, is a little wooden treasure box with a star carved on the lid!": ["1f51b01d4bd61e5ba63517a6f5f30824"],
+"Dream the bunny is at {name}’s window, holding a soft blanket cape.": ["f576fc1dbf16f233dfd23160b1749960", 0.02, "{name}’s", 0.02, "e710af0a5b538eb054fff77f270bf063"],
+"Dream wiggles the little star free.": ["38d4b7d1190b795c14ac668a96524ae7"],
 "Every hiccup makes the stars jiggle like jelly and the fishing boats bob in the harbor, and all over town, people sit up in bed, wondering what on earth that noise could be.": ["219a7b19c4b6"],
+"Half asleep dolphin!": ["76cb97a56cfe83424dccf9c84102820f"],
+"If it falls, it will squish the town!": ["24f20ce1aebea529f0a84ce25ac57963"],
+"In the big blue sky, there is just one little cloud.": ["b0e77b6ec749b6e967b61c3293df5980"],
+"I’m not doing this!” he shouts.": ["9fe094f242997e6cb7063866d39bf233"],
 "Last, the giggle.": ["d30254c631a9"],
+"Luna stretches, but can’t reach.": ["ffdd87ee9092a8e5652a468f987ee39b"],
+"Now Zip uses his super speed to help others, not just to win.": ["20bf0b940d26b51a041a2e9bb40e6721"],
+"Paint, {name}!": ["05a82a88f7966bf3368588221a747995", 0.15, "{name}."],
+"The direction she waggles and how long she waggles for tell the other bees which way to fly and how far to go for the best flowers.": ["d9512803e5c654cebe8812eedcda02fd"],
+"The hat talks!": ["12f76459ea79b974dd28ae0e7db5a0ce"],
 "Up on the roof, Count Wiggly flies high with Mimi’s bandage.": ["bc8271b47642"],
 "You just think differently, and your ideas make people happy,” says {name}.": ["7733d018c4dd", 0.02, "{name}."],
+"{name} wants to try.": ["{name}", 0.02, "54544be0a5029190dbe73525a8d1958b"],
 "“Let’s breathe slowly together.": ["bf0e6f2a212f"],
+"“Thank you, friends!”": ["d5d761ec4c300cfb198248f301fdc4f7"],
 "": []
 }

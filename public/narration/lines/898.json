@@ -1,6 +1,22 @@
 {
+"Grandpa comes out wearing his old dancing pants from a dusty trunk in the attic.": ["397247b473599daed29e7e3c09f50eb0"],
+"He isn’t in tune at all.": ["8221d5d1da2529ecfbb65e5e46fe0f62"],
+"Just as the clock tower strikes midnight, everything returns to normal.": ["9111b9aa5c45464aea21d21526fdc3b7"],
+"Last, the puzzle door.": ["a49b6a160d31fd36a6791792382e8bfd"],
 "People scramble for umbrellas, and a very soggy cat hides under a bench.": ["ca19cb0818a4"],
 "blowing the moon a kiss.": ["3ed8d0189d3e"],
+"She’s needed again, and she glows brighter than she has in years.": ["73d03ad3baa532c4d50fd95b1d314a8e"],
+"Swoop!": ["ad00d0dbc69e2b2dd67a444da576edd2"],
+"The King says, “A promise is a promise.”": ["267bd4b7c17fa3ee7db53d2e15cfccf4"],
+"The Princess and the Moon-Pond Frog.": ["d887e9e78b4795f10f531fbb24eec427"],
+"The bag is light, and friends carry the picnic.": ["0da543e60249ae494c22fe5f543625e3"],
+"The sea whispers, “Hush, hush, hush,” against the sides of the raft.": ["27f04eb677656e569f543116256dbc12"],
+"The streetlights go out.": ["43ae307c36345038332aacd3f9daa3ca"],
+"They smell soup!": ["9b4291ec59213f1b22d204f8f2f5ec17"],
+"To cheer everybody up, Lumi draws the dinosaur in the sand with the stick: the long neck, the big tummy, the tail.": ["6700777902afff60787cbb21235fee31"],
+"{name} and friends float along beside Drizzle in a magic soap bubble, holding hands and laughing.": ["{name}", 0.02, "6f579baca3c12b38471b4c57d05e5ef8"],
+"{name} gives the squirrel a nut.": ["{name}", 0.02, "3de7774c4985acd4fd626e863fbb52b9"],
+"{name} slides too.": ["{name}", 0.02, "35f9beece8f162dbf1dfb61ea7cbca0c"],
 "“That's so cool!” says {name}.": ["7712b2be915d", 0.02, "{name}."],
 "": []
 }

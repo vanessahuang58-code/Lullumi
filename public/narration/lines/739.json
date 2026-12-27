@@ -1,8 +1,21 @@
 {
+"A little frog pops up.": ["e1d8b1ab360a1f060341667eb772fb13"],
+"Dino Cliffs!": ["3bf6abf73387fb137783a1e8717ac330"],
+"Dream the bunny holds {name}’s hand.": ["32aadf8e4b0a9d23f94dcd43fca027a4", 0.02, "{name}’s", 0.02, "6978055a7a9836a5e882b946834af059"],
+"Everybody looks at their feet.": ["6cf9f4e5498294aae5f05cea29189b55"],
+"Glowing dragonflies!": ["883cc71cdf4e5ec6c317e1d493aa4118"],
+"Lumi shares a sunny nap.": ["0955bcfd9ffa5ba36c5b157f7ce060e5"],
 "Not quite!": ["ef258807981b"],
+"Now the cave is dark and quiet and wonderfully cozy.": ["0a05d39dbb67a2ab6628bfd9e0e6f63e"],
 "Pablo hugs {name} tight.": ["a7d27a90148d", 0.02, "{name}", 0.02, "c5c27add2cab"],
 "Pablo hugs {name}.": ["82bcd94085c2", 0.02, "{name}."],
 "The other penguins blink and stare.": ["624ee8949cfe"],
+"The whole crowd cheers, Lumi jumps up and down, and Coach Luna does a long, happy howl.": ["ed093075a817dde3da647c8d427aef5f"],
+"This part is called condensation!": ["31032d3e729789a8b233734995d0f2b3"],
+"Wiggle!": ["c13187484e617ca98c63f6095632137d"],
 "sleepy": ["7d1564a778ab"],
+"{name} and Luna the star pup come to watch her practice.": ["{name}", 0.02, "033195fdef987fa401371902d8a495cb"],
+"{name} lies down flat at the very edge of the cloud and peeks underneath.": ["{name}", 0.02, "9f95d2256ecab97846c4bae0d65b9628"],
+"“See you in spring, Bramble,” whispers {name}.": ["7eb6bef57b21c3c9d9a60e459fd650d4", 0.02, "{name}."],
 "": []
 }

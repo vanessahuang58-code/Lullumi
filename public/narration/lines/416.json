@@ -1,8 +1,21 @@
 {
 "A human!” squeal the monsters, and they dive behind the sofa in a wobbly pile.": ["6e8c5d1b6232"],
 "A tiny golden flame bursts to life.": ["00f6714c71a3"],
+"After the ballet, Fern flies straight to {name}.": ["5cc15e434f27f7efd2d6997d9dd510cb", 0.02, "{name}."],
 "And there’s Witchy Winnie, whose spells never turn out right.": ["7061a63d7fe1"],
+"Chompy munches it all up, crunch, munch, crunch, and his tummy screen shows a big smile.": ["8dae6d5ba6de6ce7ca50a6cf0f731bd7"],
 "Endlessly curious.": ["d7d93f283588"],
+"Everyone cheers, the baby dragon receives a party hat, and {name} makes a wish and blows out every single candle!": ["733b65cb7ed8f9e3f5ee498f34e48c7a", 0.02, "{name}", 0.02, "f798e73ab82250a8869b895c6cd9e9dc"],
+"He’s just the right size!”": ["32d8c91dce4b47a5d04779effb36ff51"],
+"In the end, Mother Moonwick takes just one bandage.": ["09dbe39f4f1db41ba4b12ba8f86d1548"],
+"In the grass are tiny chocolate footprints, each with three little toes!": ["9d0833fb2b5ce77dfa9a9c013133e964"],
+"Luna hiccups, which makes everyone giggle harder still.": ["c1b3b1fd282bb1a6ae642e2d3bbb7463"],
+"Playing catch with only one paw is nearly impossible, and Lumi keeps missing the ball.": ["79294e4eb31cc44340cdc354b364e6eb"],
+"Professor Pebble the tortoise looks very slowly.": ["410a95374aa7f3338742cf90d13ecca0"],
+"The badgers carry baskets of strawberries.": ["5f897d036d954ba61c3eb0efd0e3f835"],
 "The second note is in the stream, bobbing along on a ripple: plink.": ["4774fdf989ea"],
+"Then, PLOP!": ["69b6bcfd2a297643e4610be597d79a2f"],
+"Today is Ellie the elephant’s birthday party in the sunny meadow.": ["addc1e6e384a80ce83cec4881a3ff517"],
+"“Go left, past the big gear!” calls {name}.": ["e8c909509635328dc4242fa592194252", 0.02, "{name}."],
 "": []
 }

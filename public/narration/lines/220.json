@@ -1,12 +1,20 @@
 {
+"A hippo yawn smells like grass.": ["6d44f3624f102879037623d4b448e160"],
 "Coral the mermaid wakes up without her voice the day before the Ocean Festival.": ["0dc56e789032"],
 "Every night, a big blue whale named Mabel swims through the sky above {name}’s town, humming everyone to sleep.": ["6f3e78ca4f4b", 0.02, "{name}’s", 0.02, "1a8a7d4f22b3"],
 "Happy Diwali, {name}.": ["2e342b21ba1d", 0.15, "{name}."],
+"She gives everything back and takes the real tooth at last.": ["136946319ef7f14b35f2c37414ecc94c"],
 "She misses her old home and feels odd being a bird who can’t fly.": ["4b74ff8f064f"],
+"The grown-ups give the children red envelopes for good luck.": ["cd98de39c447c30d4591764f62f7db5e"],
 "The soft part of your face under your eye.": ["1e89421b6f2e"],
+"Then they see its silly face and laugh until their whiskers wiggle.": ["1d6b58e1643016a913d6b14335dd2ec6"],
+"They eat soup and tell him all about the Beast, the library and the blanket den.": ["9fd8b757b891db80c1628671268d51ff"],
 "To come first.": ["e237e14a2173"],
+"What bedtime gift should {name} give Thumbelina: a dandelion-fluff pillow, or a tiny star nightlight?": ["487c19c282159d665dc22769f60834f1", 0.02, "{name}", 0.02, "d8ec29c9d5405c66dd5ea2eb65b1b700"],
 "red": ["bc97e05fd60f"],
 "{name} and Lucky make dumplings.": ["{name}", 0.02, "e6a3cb944c33"],
 "“I'm lonely.”": ["b85e4fc62328"],
+"“Stop, pancake!”": ["039971c3be09079b93677fd3449361ab"],
+"“This one does,” says {name}.": ["a15340a63e260f4a7b3f51eadec2b493", 0.02, "{name}."],
 "": []
 }

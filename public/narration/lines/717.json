@@ -1,8 +1,21 @@
 {
+"After the ballet, Fern flies straight to {name} and gives a big fairy hug.": ["3ebcb2ba409a9f9497abc50096364af4", 0.02, "{name}", 0.02, "1ba4f69925aeffaec7a4dd22988da794"],
+"Around the bend: “Help!”": ["b634875256fe428b0911c6b80656c68d"],
+"Dream’s eyes go round and round.": ["034ca315e688e32d868314811515bf5b"],
+"Everybody, hold on!": ["aad0eaed69f901e1608806ee8f03752f"],
+"Night, night.": ["b6044677c3204294138184dcc8673021"],
+"Prepare to face justice!”": ["08676360f2d86683e15a5cc498989715"],
+"So everyone makes their most serious face.": ["2b8f970bd2da7c5d3ae9313ab118a09a"],
+"That’s called condensation!": ["d66e492131a23473fb9135fd4fd506a9"],
 "The loud rumble after lightning.": ["27df6dfcc9e6"],
 "Tonight, at the edge of the woods, Tansy looked up.": ["83fa31a9a84b"],
+"The map draws it!": ["e957ce2bb1ee732faa68b25d2acff721"],
+"They write a note: “Thank you for the stars.": ["9423b929dc245713f6a6293c4f62922b"],
+"Tonight, at the edge of the woods, Tansy looked up.": ["b5468fe7121a6823f3566b63f6d01271"],
 "Without her song, the magical coral gardens begin to fade to gray and droop like flowers that have forgotten the sun.": ["89d93d68a283"],
 "under": ["7209c0e86276"],
 "{name} scoops the dinosaur into the laundry basket, piles socks on top, and tiptoes past the grown-ups.": ["{name}", 0.02, "5a99b5908ad9"],
+"{name} sees a tiny pink petal stuck on Ellie’s trunk.": ["{name}", 0.02, "73c3ba9f91e60030ad3e2d8101aff25b"],
+"“We don’t know how to park it!” shouts {name}.": ["7379723d209c325f51345b1cb6821ca3", 0.02, "{name}."],
 "": []
 }

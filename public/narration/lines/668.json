@@ -1,7 +1,23 @@
 {
+"A tiny gray cloud is floating right above Lumi the fox’s head.": ["5f40f5d1f10d7c0d7421d371713cd3e3"],
+"And the little crab still lives in the sandcastle on top.": ["f8fb0312836d0e252e3ae0e037562b8e"],
+"He pushes and pushes, but it’s much too heavy for him.": ["1896a168968d6f60662a067d96031ac9"],
 "Not wet.": ["5a38d6009d0e"],
+"Suddenly, the grass is purple, the sky is orange and the clouds are bright green!": ["0e86b13a12c30e3888cfef48c9934283"],
+"The puppies curl up, the babies snuggle down, the lamps click off one by one, and everyone drifts slowly off to sleep.": ["fce08bafdf5a98aa42d8e1a77dd4fbca"],
+"The syrup floats.": ["f7bb44de0e5a36b67a2cc6570cb75366"],
+"They find a cave.": ["bc7bbc7f62a759e9335053eb29553599"],
 "Together they put the crystal back.": ["0f09ab36ab62"],
+"Wonky the Backwards Robot.": ["fde67ceae722ce7210c5e0d0d712de90"],
+"You find an almost-blank treasure map in a bottle.": ["59abd245c07b40ea50508a2adfbd5b88"],
+"Your robot is amazing.”": ["d7b5c4b159942db35a57389c123943d7"],
+"Zip turns to {name}.": ["40e0fea8ff4bd17191e0e43f20e89f42", 0.02, "{name}."],
 "hedgehog": ["472de362f664"],
 "{name} feels a little scared, then takes a deep breath and taps the giant's nose.": ["{name}", 0.02, "acf3a0e77ff3"],
+"{name} says, “You need a plate of your own.": ["{name}", 0.02, "909f02578f676f90481b17db7d6898fa"],
+"{name} smiles kindly.": ["{name}", 0.02, "8e297cbf6bcf2e441b6e8ef91f2a045c"],
+"“Are you okay down there?” whispers {name}.": ["cc5cde0298dcb74382b79d501c2c3830", 0.02, "{name}."],
+"“Bye, Papa!": ["f683c8efc2bb4801ad2ae8071e0f2698"],
+"“Just one rose, please,” she says, “and you, home safe.”": ["1e04283b9876afa96f14b938e772a3d8"],
 "": []
 }

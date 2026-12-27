@@ -27,6 +27,9 @@ need a check on a device.
 - **Painted pages** (`assets/books/`) aren't in the site's own files: publishing stores new ones on
   Cloudflare (`scripts/upload-pages.mjs`) and the app loads them from `https://pictures.lullumi.app`.
   Add or change them as `scripts/painted-pages.mjs` says.
+- **The storyteller's recordings** come from `.github/workflows/narration.yml`. `record.py pack`
+  (`scripts/narration/`) adds their sentences to `public/narration/`, and publishing stores the
+  sound on Cloudflare (`scripts/upload-voice.mjs`).
 - **iOS**: every push to `main` builds on EAS once the `EXPO_TOKEN` secret exists.
 - **Router**: `asyncRoutes` off, typed routes and the React Compiler on. Navigation runs in
   transitions, set in `src/navigation.ts`, which `index.ts` imports before the router loads.

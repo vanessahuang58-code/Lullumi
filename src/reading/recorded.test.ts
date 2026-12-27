@@ -149,6 +149,14 @@ describe('partsFor', () => {
     ]);
   });
 
+  it('gets a recording named after its contents from where those are stored', () => {
+    const id = '0123456789abcdef0123456789abcdef';
+    const stored = { ...recorded, lines: linesOf({ 'Lucky nods.': [id] }) };
+    expect(pathsFor(stored, 'Lucky nods.', '')).toEqual([
+      `https://pictures.lullumi.app/voice/${id}.mp3`,
+    ]);
+  });
+
   it('says a name the way a grown-up picked, whatever its spelling', () => {
     expect(pathsFor(recorded, 'With Eyva, Mabel laughs.', 'Eyva', 'ava')).toEqual([
       'f1.mp3',
