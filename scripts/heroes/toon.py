@@ -127,7 +127,9 @@ def bald(B, p):
     if hasattr(B, "pale"):
         keep &= ~B.pale(h, s, v)
     inside = ni.binary_dilation(P(face(B, p)) | P(B.BODY[p]) | friends, iterations=3)
-    out = over(clear & ~keep, bg, 2)
+    # soft toward the room, but never into the face
+    far = soft(clear & ~keep, 2) * (1 - soft(P(face(B, p)) & B.tan(h, s, v) & ~grow(1)))
+    out = out * (1 - far[..., None]) + bg * far[..., None]
     out = over((grow(4) | grow(9) & ~inside) & ~line & ~keep, bg)
     # skin: what shows of the face, spread upward
     f = a.astype(np.float64)
@@ -144,7 +146,7 @@ def bald(B, p):
     skin = skin * (1 - e * np.array(getattr(B, "EDGE", (0.10, 0.075, 0.03))))
     lashes = ~H & ~tan & ~grow(3) | P(B.KEEP.get(p, []))
     wipe = P(getattr(B, "WIPE", {}).get(p, []))
-    lashes &= ~(C(B.FOREHEAD) | wipe) | P(B.KEEP.get(p, []))
+    lashes &= ~(C(B.FOREHEAD) | wipe | clear) | P(B.KEEP.get(p, []))
     # brows and lids: dark pieces of their own, not crumbs of hair
     part, _ = ni.label(lashes & (v < B.INKV))
     size = np.bincount(part.ravel())
@@ -200,6 +202,7 @@ def skinmask(B, p, b):
         # darker skin they darken with it (deep)
         n = int(9 * np.hypot(*B.AT[p][:2])) * 2 + 1
         rise = cv2.medianBlur(b.max(-1), n).astype(float) - b.max(-1)
+        rise[P(getattr(B, "PLAIN", {}).get(p, []))] = 0
         m = m * (1 - np.clip((rise - 8) / 14, 0, 1))
     return np.float32(m)
 
