@@ -81,38 +81,43 @@ export const promises = [
   },
 ] as const;
 
-/** Why the founder started Lullumi, a paragraph at a time. */
-export const ourStory = [
-  'I started Lullumi because I saw kids watching more TV and spending less time learning and thinking for themselves. I wanted to build a fun world where games, stories and learning live together, and where children grow up around beautiful art.',
-  'Paper books can feel like a thing of the past. We want to bring that magic back.',
-  'Most of all, I love the idea of children creating their own stories, living out their dreams, and learning along the way.',
-] as const;
-
-export const mission = {
-  promise: 'We help every child fall in love with reading, by making them the hero of the story.',
-  beliefs: [
-    {
-      icon: '🦊',
-      title: 'Every child is the hero',
-      text: 'Children lean in when the story is about them. Their name and their ideas belong on the page.',
-    },
-    {
-      icon: '🌙',
-      title: 'Calm comes first',
-      text: 'Relaxing first, fun second, with learning woven in. Our stories have clear endings, and nothing pushes a child to keep going.',
-    },
-    {
-      icon: '📚',
-      title: 'Reading grows with them',
-      text: 'Words fit the grade your child is in, and stretch as they do.',
-    },
-    {
-      icon: '💛',
-      title: 'Families read together',
-      text: 'The best part of a story is sharing it. Lullumi is made for grown-ups and children side by side.',
-    },
+/** Why the founder started Lullumi, a paragraph at a time, and the two lines it ends on. */
+export const ourStory = {
+  paragraphs: [
+    'It started with my son.',
+    'He loves seeing himself in stories.',
+    'All around us, I saw kids spending more time watching TV and less time wondering, learning and thinking for themselves. I wanted to give my son, and every child, something better.',
+    'So I started Lullumi, a world where children step inside the story. They become the hero, choose what happens next, and learn as they play, surrounded by beautiful art.',
+    'I also want to bring back the magic of paper books, the kind you can hold in your hands.',
+    'And my favorite part? Children can create stories of their own and live out their dreams on every page.',
   ],
+  belief: 'Every child deserves to be the hero of their own story.',
+  tagline: 'Lullumi. Screen time you can feel good about.',
 } as const;
+
+/** What Lullumi stands for. */
+export const beliefs = [
+  {
+    icon: '🦊',
+    title: 'Every child is the hero',
+    text: 'Children lean in when the story is about them. Their name and their ideas belong on the page.',
+  },
+  {
+    icon: '🌙',
+    title: 'Calm comes first',
+    text: 'Relaxing first, fun second, with learning woven in. Our stories have clear endings, and nothing pushes a child to keep going.',
+  },
+  {
+    icon: '📚',
+    title: 'Reading grows with them',
+    text: 'Words fit the grade your child is in, and stretch as they do.',
+  },
+  {
+    icon: '💛',
+    title: 'Families read together',
+    text: 'The best part of a story is sharing it. Lullumi is made for grown-ups and children side by side.',
+  },
+] as const;
 
 /** The page about Lullumi's world, by night and by day. */
 export const world = {

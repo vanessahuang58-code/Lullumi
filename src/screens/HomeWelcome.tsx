@@ -8,7 +8,8 @@ import choose from '@/assets/brand/home/welcome/choose.webp';
 import friends from '@/assets/brand/home/welcome/friends.webp';
 import hero from '@/assets/brand/home/welcome/hero.webp';
 import readingInTheLeaves from '@/assets/brand/home/welcome/reading-in-the-leaves.webp';
-import { firstQuestions, howItWorks, ourStory, promises } from '@/info/content';
+import { firstQuestions, howItWorks, promises } from '@/info/content';
+import { FounderStory } from '@/info/FounderStory';
 import { stories } from '@/stories/catalog';
 import { brand } from '@/theme/palette';
 import { Band } from '@/ui/Band';
@@ -80,11 +81,7 @@ export function HomeWelcome() {
       </Section>
 
       <Section ground="cream" title="Our story">
-        {ourStory.map((paragraph) => (
-          <Text key={paragraph} role="body" style={styles.paragraph}>
-            {paragraph}
-          </Text>
-        ))}
+        <FounderStory />
       </Section>
 
       <Section ground="violet" title="Parents ask">
@@ -219,8 +216,6 @@ const styles = StyleSheet.create({
   friends: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 28 },
   friendsArt: { flexGrow: 1, flexShrink: 1, flexBasis: 280, aspectRatio: 1.57, borderRadius: 24 },
   friendsWords: { flexGrow: 1, flexShrink: 1, flexBasis: 280, gap: 8 },
-  // Short enough lines to read easily on a wide screen.
-  paragraph: { maxWidth: 720 },
   promise: { flexGrow: 1, flexShrink: 1, flexBasis: 360 },
   question: { borderBottomWidth: 1, borderColor: brand.violetGlow, paddingBottom: 12 },
   ask: { flexDirection: 'row', alignItems: 'center', minHeight: 48, gap: 12 },
