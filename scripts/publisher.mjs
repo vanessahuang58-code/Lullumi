@@ -4,6 +4,8 @@
 // publisher checks, so there is no key to keep.
 import { setTimeout as sleep } from 'node:timers/promises';
 
+import { bundles } from './site-files.js';
+
 const publisher = 'https://publish.lullumi.app';
 
 let pass;
@@ -59,6 +61,11 @@ export async function listAll(path) {
     cursor = part.cursor;
   } while (cursor);
   return all;
+}
+
+/** Sends files (`{ name, body }`) many at a time, because each request counts toward a daily limit. */
+export async function sendFiles(path, files) {
+  await sendAll(bundles(files), (body) => call(path, { method: 'PUT', body }));
 }
 
 /** Runs `send` for every item, a few at a time. */
