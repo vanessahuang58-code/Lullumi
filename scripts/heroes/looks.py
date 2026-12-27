@@ -6,7 +6,6 @@ import sys
 import cv2
 import numpy as np
 import toon
-from skin import recolor, TONES
 
 _made = {}
 
@@ -20,13 +19,10 @@ def drawn(B, st, c):
 def look(B, p, st, c, t, g):
     O, at = B.O, B.AT[p]
     b = cv2.imread(f"{O}bald{p}.png")
-    m, near, hand, hero = [
-        cv2.imread(f"{O}{n}{p}.png", 0).astype(np.float32) / 255
-        for n in ("skin", "near", "hand", "hero")
+    near, hand, hero = [
+        cv2.imread(f"{O}{n}{p}.png", 0).astype(np.float32) / 255 for n in ("near", "hand", "hero")
     ]
-    x, y = toon.put(B.BASE_AT, at).astype(int)
-    base = np.median(b[y - 8 : y + 8, x - 8 : x + 8].reshape(-1, 3), 0)
-    kid = o = recolor(b, m, TONES[t], base)
+    kid = o = toon.toned(B, p, b, t)[0]
     back, front = drawn(B, st, c) if st != "none" else (None, None)
     lay = lambda o, w, a=1.0: o * (1 - w[..., 3:] / 255 * a) + w[..., :3] * a
     if back is not None:

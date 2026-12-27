@@ -2,7 +2,7 @@
 
 import importlib, sys, os, json, hashlib, shutil, cv2, numpy as np, flat, toon
 from multiprocessing import Pool
-from export_dino import crop, box, cut, soft, recolor, TONES, R
+from export_dino import crop, box, cut, soft, TONES, R
 
 B = importlib.import_module(sys.argv[1])
 ID = B.ID
@@ -63,12 +63,13 @@ def page(p):
     m = cv2.imread(O + f"skin{p}.png", 0)
     pg = {"head": [round(float(v), 4) for v in AT[p]]}
     save(f"page-{p:02d}", a, 88)
-    x, y = np.int32(toon.put(B.BASE_AT, AT[p]))
-    base = np.median(a[y - 8 : y + 8, x - 8 : x + 8].reshape(-1, 3), 0)
+    deep = cv2.imread(O + f"deep{p}.png", 0)
+    m = m if deep is None else np.maximum(m, deep)
     b = crop(m)
     pg["skin"] = box(b)
-    for i, t in enumerate(TONES):
-        save(f"skin-{p:02d}-{i}", cut(recolor(a, m.astype(np.float32) / 255, t, base), soft(m), b))
+    for i in range(len(TONES)):
+        k, mask = toon.toned(B, p, a, i)
+        save(f"skin-{p:02d}-{i}", cut(k, soft(mask), b))
     n = cv2.imread(O + f"near{p}.png", 0)
     q = np.zeros(sh, np.uint8)
     cv2.fillPoly(
@@ -85,11 +86,8 @@ def page(p):
     if q.max() > 0:
         b = crop(q)
         pg["hand"] = box(b)
-        for i, t in enumerate(TONES):
-            save(
-                f"hand-{p:02d}-{i}",
-                cut(recolor(a, m.astype(np.float32) / 255, t, base), q.astype(np.float32), b),
-            )
+        for i in range(len(TONES)):
+            save(f"hand-{p:02d}-{i}", cut(toon.toned(B, p, a, i)[0], q.astype(np.float32), b))
     h = cv2.imread(O + f"hero{p}.png", 0).astype(np.float32) / 255
     pg["back"] = {}
     for st in BACK:

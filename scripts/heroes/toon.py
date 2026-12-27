@@ -88,10 +88,12 @@ def bald(B, p):
     big = np.bincount(lab[seeds & (lab > 0)], minlength=lab.max() + 1)
     big[0] = 0
     H = np.isin(lab, np.where(big > 12)[0])
+    H |= P(getattr(B, "MORE", {}).get(p, []))
     H = ni.binary_fill_holes(ni.binary_closing(np.pad(H, 20), iterations=2)[20:-20, 20:-20])
     line = B.line(h, s, v) & ~H & ni.binary_dilation(C(B.HEAD), iterations=3)
     grow = lambda n: ni.binary_dilation(H, iterations=n)
-    skull = spline([tuple(q) for q in put(B.SKULL, at)])
+    ends = getattr(B, "ENDS", {}).get(p, [])
+    skull = spline([tuple(q) for q in put(B.SKULL[: len(B.SKULL) - len(ends)], at)] + ends)
     S = P([tuple(q) for q in skull] + [tuple(q) for q in put(B.UNDER, at)])
     friends = P(B.NEAR.get(p, []))
     room = (grow(9) | ni.binary_dilation(S, iterations=6)) | (
@@ -128,12 +130,14 @@ def bald(B, p):
     e = np.exp(-((d / (26 * k)) ** 1.5))[..., None]
     skin = skin * (1 - e * np.array(getattr(B, "EDGE", (0.10, 0.075, 0.03))))
     lashes = ~H & ~tan & ~grow(3) | P(B.KEEP.get(p, []))
+    wipe = P(getattr(B, "WIPE", {}).get(p, []))
+    lashes &= ~(C(B.FOREHEAD) | wipe) | P(B.KEEP.get(p, []))
     # brows and lids: dark pieces of their own, not crumbs of hair
     part, _ = ni.label(lashes & (v < B.INKV))
     size = np.bincount(part.ravel())
     size[0] = 0
     lashes &= ni.binary_dilation(size[part] > 90 * k * k, iterations=2)
-    near = S & (grow(int(B.SHADE * k)) | C(B.FOREHEAD)) & ~keep
+    near = S & (grow(int(B.SHADE * k)) | C(B.FOREHEAD) | wipe) & ~keep
     brow = np.clip((B.INKV - v) / 60.0, 0, 1) * (lashes & ~grow(1))
     out = over(near & ~(lashes & (v > B.INKV)), skin, 1.0)
     # the line around the head, under ears and hands
@@ -174,8 +178,25 @@ def skinmask(B, p, b):
     lab, _ = ni.label(m)
     z = np.bincount(lab.ravel())
     z[0] = 0
-    m = ni.binary_closing(z[lab] > 40)
-    return soft(m)
+    m = soft(ni.binary_closing(z[lab] > 40))
+    cv2.imwrite(f"{B.O}deep{p}.png", (m * 255).astype(np.uint8))
+    if getattr(B, "INKED", False):
+        # brown lines on brown skin stay as they are, or fair skin turns them into dashes; on
+        # darker skin they darken with it (deep)
+        n = int(9 * np.hypot(*B.AT[p][:2])) * 2 + 1
+        rise = cv2.medianBlur(b.max(-1), n).astype(float) - b.max(-1)
+        m = m * (1 - np.clip((rise - 8) / 14, 0, 1))
+    return np.float32(m)
+
+
+def toned(B, p, b, t):
+    """The page with the child's skin in a tone, and the mask it used."""
+    x, y = put(B.BASE_AT, B.AT[p]).astype(int)
+    base = np.median(b[y - 8 : y + 8, x - 8 : x + 8].reshape(-1, 3), 0)
+    dark = sum(int(TONES[t][i : i + 2], 16) for i in (0, 2, 4)) < base.sum() + 20
+    f = f"{B.O}{'deep' if dark else 'skin'}{p}.png"
+    m = cv2.imread(f if os.path.exists(f) else f"{B.O}skin{p}.png", 0)
+    return recolor(b, m.astype(np.float32) / 255, TONES[t], base), m
 
 
 def pieces(B, p, b, m, keep):
