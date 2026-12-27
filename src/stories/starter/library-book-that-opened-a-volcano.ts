@@ -38,7 +38,7 @@ const step3: PageTexts = [
   'It’s a magic book! Warm wind blows out. {name} and Lumi step through onto a black, rocky island in Hawaii. “Aloha!” says Ranger Kai.',
   '“Why is the ground black?” asks {name}. “It’s old lava,” says Kai. “Melted rock that came up and cooled down hard.”',
   'Lumi likes to keep things. Lumi picks up a rock full of holes. It’s so light! “Bubbles made those holes,” says Kai. “They were in the hot lava.”',
-  'Some lava rock is smooth and twisty, like rope. Some is rough and crunchy, like burnt toast. {name} tries both. Ouch!',
+  'Some lava rock is smooth and twisty, like rope. Some is rough and crunchy, like burnt toast. {name} touches both. Ouch! The rough one is pointy.',
   '“Why are plants growing on rock?” Kai points at ferns. “Volcano ash makes the soil rich.” A goose honks hello.',
   '“Where did this island come from?” asks {name}. “Volcanoes made it,” says Kai, “layer by layer, out of the sea.” The lava piled up higher and higher until it was an island.',
   'Rumble! The ground shakes. Lumi hides behind {name}. Kai stops joking. “That’s a small earthquake. Let’s walk to the lookout.”',

@@ -19,7 +19,7 @@ const step1: PageTexts = [
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
   '{name} and Nova the cat open a hair salon for unicorns. A salon is a place where you get your hair done. They have brushes, ribbons and glitter!',
-  'In comes a very fancy unicorn. Her name is the Duchess. “I’m going to a big party tonight,” she says. “I want the fanciest hair EVER!”',
+  'In comes a very fancy unicorn. Her name is the Duchess, and she has a long, pretty mane. That’s what a unicorn’s hair is called. “I’m going to a big party tonight,” she says. “I want the fanciest hair EVER!”',
   'First, {name} washes her hair. {name} picks up a pink bottle. Squirt! Scrub, scrub! But wait. This isn’t shampoo. The bottle says it makes hair GROW!',
   'Whoosh! The Duchess’s hair starts to grow. It goes down to her feet. It goes across the floor. It goes right out the door!',
   'It won’t stop growing! Birds make a nest in it. A squirrel uses it for a slide. Whee!',
@@ -34,16 +34,16 @@ const step2: PageTexts = [
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
 const step3: PageTexts = [
-  'At the Spring Fair, {name} and Nova the cat open a hair salon for unicorns, with brushes, ribbons, bows and a big jar of glitter.',
-  'In trots Duchess Fluffington, the fanciest unicorn in the land. “Darlings, tonight is the Spring Gala. I want the fanciest hairdo EVER!”',
+  'At the Spring Fair, {name} and Nova the cat open a hair salon for unicorns, with brushes, ribbons, bows and a very big jar of glitter.',
+  'In trots Duchess Fluffington, the fanciest unicorn in the land, tossing her long, pretty mane. “Darlings, tonight is the Spring Gala, a very grand party. I want the fanciest hairdo EVER!”',
   '{name} grabs a pink bottle. Squirt, scrub, rinse! But wait. In tiny letters, the bottle says GROW-TONIC. It isn’t shampoo at all! It makes hair grow!',
   'WHOOSH! The Duchess’s mane begins to grow. Down to her hooves. Across the floor. Out the door and down the path!',
   'It keeps on growing. Birds build a nest in it. A squirrel uses it as a slide. It wraps around the tea cart and the maypole!',
   '“The Gala starts in ten minutes!” cries the Duchess. “I can’t go like THIS! I look like a haystack!”',
-  'Nova tries the scissors, but they bend like noodles on magic hair. They try rolling it up like yarn, but the ball gets as big as a house!',
+  'Nova tries to cut the mane, but it’s magic hair, and the scissors bend like noodles. They try rolling it up like yarn, but the ball gets as big as a house!',
   'Then {name} spots the bunny family hopping by with baskets of flowers for the Gala. And {name} has an idea. “I’ve got it!”',
   '{name}, Nova and all the bunnies braid the long, long mane together, over and under, weaving in daisies, roses and ribbons all the way along.',
-  'The finished braid is as long as a train! Twenty bunnies hold it up behind the Duchess, like the train of a royal gown. She could never carry it alone.',
+  'The finished braid is as long as a train! It’s much too heavy for the Duchess to carry alone. So twenty bunnies walk behind her and hold it up.',
   'The Duchess sweeps into the Spring Gala. Everyone gasps. “The fanciest hairdo EVER!” The Duchess beams. “Thank you, darlings!”',
   'Now everyone wants a Fluffington Braid, and the salon is the busiest in the land. And the Grow-Tonic has a big new label: NOT SHAMPOO!',
 ];

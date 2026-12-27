@@ -20,15 +20,15 @@ const step1: PageTexts = [
 const step2: PageTexts = [
   'Oh, hello! I’m Wally the walrus. I love this book! It’s so much fun.',
   'But I found out something bad. Books have a last page! When we get there, the fun will be over. So please don’t turn the page!',
-  'Oh no, you turned it! Quick! I’ll build a wall out of boxes, so you can’t get past. The boxes are full of fish. Munch, munch. I eat when I’m worried.',
-  'CRASH! My wall fell down. I ate all the fish, so the boxes were too light. Now please don’t shout “TURN THE PAGE!” Oh. You shouted it!',
+  'Oh no, you turned it! Quick! I’ll build a wall out of crates, so you can’t get past. Crates are big wooden boxes. Mine are full of fish. Munch, munch. I eat when I’m worried.',
+  'CRASH! My wall fell down. I ate all the fish, so the crates were too light. Now please don’t shout “TURN THE PAGE!” Oh. You shouted it!',
   'I have a new idea! I have a jar of sticky jam. I’ll put it on all the pages and stick them shut. Glop, glop! Now you can’t turn the page. Ha!',
   'Shhhlup! The pages came apart! How are you so strong? Oh dear, oh dear.',
   'Now I’m hiding. I’m down here in the corner, behind the page number. You can’t see me. Slurp! That wasn’t me eating the jam.',
   'Look, I made a sign. It says NO TURNING. That means you, {name}!',
   'Wait. What’s that? There’s a string coming out of the very last page! What could it be?',
   'It’s a balloon! Why is there a balloon at the end of the book? Maybe the last page isn’t so bad. Okay, {name}, you can turn it. But go slowly!',
-  'SURPRISE! It’s a party, just for me! All my friends are here. And look, a new box of fish! I was so worried, but the last page is the best part!',
+  'SURPRISE! It’s a party, just for me! All my friends are here. And look, a new crate of fish! I was so worried, but the last page is the best part!',
   'That was the best last page ever! And I know what to do now. When a book ends, you can read it again! Can we, {name}?',
 ];
 
@@ -37,7 +37,7 @@ const step3: PageTexts = [
   'Oh, hello! I’m Wally the walrus. I have whiskers, two tusks and one very good book. This one! I love it.',
   'But I just found out something terrible. Books have a LAST PAGE. Then the fun is over. So please don’t turn the page.',
   'You turned it! Oh my whiskers. Quick! I’ll build a great big wall of fish crates, so you can’t get past. Munch, munch. I snack when I’m nervous.',
-  'CRASH! I may have eaten all the sardines, and empty crates are very wobbly. Now listen. Do NOT shout “TURN THE PAGE!” …Oh. You shouted it.',
+  'CRASH! I may have eaten all the sardines out of my wall, and empty crates are very wobbly. Now listen. Do NOT shout “TURN THE PAGE!” …Oh. You shouted it.',
   'Fine. I have a jar of sticky kelp jam. Glop, glop, glop. I’ll glue all the pages shut. Now this book can never, ever open again.',
   'Shhhlup! The pages came unstuck. How are you so strong? Oh dear, oh dear, oh dear.',
   'New plan. I’m hiding behind the page number, down in the corner. You can’t see me at all. Not even my tusks. Slurp. That wasn’t me licking kelp jam off my flippers.',

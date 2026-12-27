@@ -27,7 +27,7 @@ const step2: PageTexts = [
   'Jada has to pull her cake over to the picnic. “But my wagon will squeak,” she says. “Nobody will hear the story!”',
   '{name} looks around. There is some soft butter on the picnic table. Butter is slippery!',
   'They rub butter on the wheel. Now it is slippery, so it turns without a sound. No more squeak!',
-  'It is nice and quiet. Everyone can hear Grandpa’s story about how our families became free.',
+  'It is nice and quiet. Everyone can hear Grandpa’s story about how their family became free.',
   'Then they eat watermelon and red cake. Yum!',
   'Lumi sniffs the wheel. Butter! Lumi licks it all off. Slurp! Uh-oh. Now the wheel will squeak again!',
 ];

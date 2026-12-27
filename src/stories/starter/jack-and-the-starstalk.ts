@@ -37,7 +37,7 @@ const step2: PageTexts = [
   'It’s the Giant! But he isn’t scary. He looks sad. His golden harp won’t play music anymore.',
   'Jack sees some golden eggs. “Let’s take one!” he whispers. “No,” says {name}. “Those aren’t ours.”',
   'So they climb out of the cup and say hello. “Nobody ever comes to visit me,” says the Giant. “They only come to take my things.”',
-  'The Giant is so happy! He gives them a cookie as big as a wheel! He pours them tea too. Their cup is a tiny thimble.',
+  'The Giant is so happy! He gives them a cookie as big as a wheel! He gives them tea in a tiny thimble.',
   '{name} looks at the harp. One string is broken! That’s why it won’t sing. They tie on a new string, and the harp sings again!',
   'The Giant sings, too. He is very, very loud!',
   'The Giant laughs a big, booming laugh. “You fixed my harp, and you didn’t take my eggs! Thank you, friends!”',

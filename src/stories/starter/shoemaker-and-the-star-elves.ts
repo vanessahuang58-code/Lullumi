@@ -19,17 +19,17 @@ const step1: PageTexts = [
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
   'Tobin makes shoes. He and his wife Nell have a little shoe shop. {name} and Lumi help sweep the floor.',
-  'Tobin doesn’t have much money. He has just enough leather to make one more pair of shoes. He cuts out the leather and leaves it on the table. He will sew it in the morning. Goodnight!',
+  'Tobin doesn’t have much money. He has just enough leather to make one more pair of shoes. He cuts out the leather and leaves it on his workbench. That’s the table where he works. He will sew it in the morning. Goodnight!',
   'But in the morning, the shoes are all done! They are beautiful, and the stitches sparkle. Who made them?',
   'A lady buys the shoes. Now Tobin has money to get leather for two pairs. He cuts it out and goes to bed. In the morning, two pairs of shoes are done!',
   'The next day there are four pairs, and then eight! There are boots, slippers and dancing shoes. Lots of people come to buy them. Tobin and Nell are so happy!',
   '“Who is helping us?” asks Nell. {name} has an idea. “Let’s hide tonight and watch!”',
   'In the middle of the night, two tiny elves slide down a moonbeam. They sit down and sew the shoes. Stitch, stitch! But they have no shoes of their own, and no coats. They look cold!',
   '“They helped us. Now let’s help them!” says Nell. The next day, she sews two tiny coats. Tobin makes two pairs of tiny shoes. {name} and Lumi help.',
-  'That night, they put the tiny coats and shoes on the table. Then they all hide again.',
+  'That night, they put the tiny coats and shoes on the workbench. Then they all hide again.',
   'The elves come and find the presents. They put on the coats and shoes. They fit! The elves clap and dance and sing!',
   'Then they dance back up the moonbeam to the stars. They wave goodbye.',
-  'Every year, on that same night, there are tiny sparkly footprints on the table. The elves came back to dance! Goodnight!',
+  'Every year, on that same night, there are tiny sparkly footprints on the workbench. The elves came back to dance! Goodnight!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

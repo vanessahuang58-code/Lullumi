@@ -164,7 +164,7 @@ export default {
   choices: [
     {
       afterPage: 5,
-      ask: 'How should {name} try to catch the runaway spaghetti: with a giant fork, or with the biggest colander in town?',
+      ask: 'How should {name} try to catch the runaway spaghetti: with a giant fork, or with a colander, the big bowl with holes?',
       options: [
         {
           icon: '🍴',
