@@ -174,14 +174,11 @@ const pieces = {
       )
       .join('')}
     <path d="M-.145 .14 C-.15 .2 -.12 .26 -.06 .285" fill="none" stroke="#FFF1C0" stroke-width=".016" stroke-linecap="round"/>`,
-  // One small stone in four silver claws, flat on the lobe.
+  // One small round stone inside the lobe, inked and shaded flat like the ear.
   stud: `
-    <ellipse cx=".012" cy=".045" rx=".085" ry=".08" fill="#4A2418" opacity=".3" filter="url(#soft)"/>
-    <circle cx="0" cy=".03" r=".082" fill="#C9CEDB" stroke="#4B4A5E" stroke-width=".018"/>
-    <path d="M-.056 .03 L-.03 -.022 L.03 -.022 L.056 .03 L.03 .082 L-.03 .082Z" fill="#EAF6FF"/>
-    <path d="M-.056 .03 L-.03 -.022 L-.012 .03Z M.03 .082 L-.03 .082 L0 .045Z" fill="#A9CBEA"/>
-    <path d="M.056 .03 L.03 -.022 L.012 .03Z" fill="#D3C8F2"/>
-    <path d="M-.028 -.038 L-.018 -.012 L.008 -.002 L-.018 .008 L-.028 .034 L-.038 .008 L-.064 -.002 L-.038 -.012Z" fill="#fff"/>`,
+    <circle cx=".06" cy=".05" r=".046" fill="#EEF3FF" stroke="#2B1A24" stroke-width=".018"/>
+    <path d="M.02 .062 A.041 .041 0 0 0 .1 .062 A.052 .052 0 0 1 .02 .062Z" fill="#B3BFE6"/>
+    <circle cx=".045" cy=".036" r=".012" fill="#fff"/>`,
   blackShades: browline(),
   aviators: aviators(),
   wrapShades: wrap(),
@@ -225,38 +222,59 @@ function inkedBox(pixels, w, h, index, box, unit) {
   );
 }
 
-const lip = '#7A2026';
-const curve = (d, sw = 0.045) =>
-  `<path d="${d}" fill="none" stroke="${lip}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"/>`;
-/** An open mouth: dark inside, a tongue, and teeth if it shows them. */
-const open = (d, id, tongue, teeth = '') => `
-  <clipPath id="${id}"><path d="${d}"/></clipPath>
-  <path d="${d}" fill="#6B1B25"/>
-  <g clip-path="url(#${id})"><ellipse cx="${tongue[0]}" cy="${tongue[1]}" rx="${tongue[2]}" ry="${tongue[3]}" fill="#EE7D7F"/>${teeth}</g>
-  ${curve(`${d}`, 0.034)}`;
+/** Mouth colors for light, medium and deep skin: the line, the inside, and a rosy lip that shows on darker skin. */
+const mouths = [
+  { lip: '#7A2026', inside: '#6B1B25' },
+  { lip: '#3A0C10', inside: '#4A0F18', rosy: '#B4513F' },
+  { lip: '#120404', inside: '#2E070E', rosy: '#A94A42' },
+];
 /** The smiles, around the middle of the mouth, turned with the head like the hats. */
-const smiles = {
-  Sweet: curve('M-.17 -.03 C-.1 .08 .1 .08 .17 -.03'),
-  Happy: open(
-    'M-.2 -.05 C-.08 -.01 .08 -.01 .2 -.05 C.17 .16 -.15 .17 -.2 -.05Z',
-    'happy',
-    [0.01, 0.13, 0.11, 0.07],
-  ),
-  'Big grin': open(
-    'M-.27 -.09 C-.1 -.03 .1 -.03 .27 -.09 C.25 .22 -.21 .23 -.27 -.09Z',
-    'grin',
-    [0.01, 0.19, 0.14, 0.09],
-    '<path d="M-.27 -.1 C-.1 -.04 .1 -.04 .27 -.1 L.24 0 C.1 .05 -.1 .05 -.24 0Z" fill="#FFFAF0"/>',
-  ),
-  Cheeky: `${curve('M-.19 -.01 C-.1 .06 .09 .07 .2 -.06')}
+const smilesIn = ({ lip, inside, rosy }, depth) => {
+  const under = (d, sw, dy = 0) =>
+    rosy
+      ? `<path transform="translate(0 ${dy})" d="${d}" fill="none" stroke="${rosy}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"/>`
+      : '';
+  const curve = (d, sw = 0.045) =>
+    `${under(d, 0.06, 0.036)}<path d="${d}" fill="none" stroke="${lip}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  /** An open mouth: dark inside, a tongue, and teeth if it shows them. */
+  const open = (d, id, tongue, teeth = '') => `
+  <clipPath id="${id}${depth}"><path d="${d}"/></clipPath>
+  ${under(d, 0.1)}
+  <path d="${d}" fill="${inside}"/>
+  <g clip-path="url(#${id}${depth})"><ellipse cx="${tongue[0]}" cy="${tongue[1]}" rx="${tongue[2]}" ry="${tongue[3]}" fill="#EE7D7F"/>${teeth}</g>
+  <path d="${d}" fill="none" stroke="${lip}" stroke-width=".034" stroke-linejoin="round"/>`;
+  return {
+    Sweet: curve('M-.17 -.03 C-.1 .08 .1 .08 .17 -.03'),
+    Happy: open(
+      'M-.2 -.05 C-.08 -.01 .08 -.01 .2 -.05 C.17 .16 -.15 .17 -.2 -.05Z',
+      'happy',
+      [0.01, 0.13, 0.11, 0.07],
+    ),
+    'Big grin': open(
+      'M-.27 -.09 C-.1 -.03 .1 -.03 .27 -.09 C.25 .22 -.21 .23 -.27 -.09Z',
+      'grin',
+      [0.01, 0.19, 0.14, 0.09],
+      '<path d="M-.27 -.1 C-.1 -.04 .1 -.04 .27 -.1 L.24 0 C.1 .05 -.1 .05 -.24 0Z" fill="#FFFAF0"/>',
+    ),
+    Cheeky: `${curve('M-.19 -.01 C-.1 .06 .09 .07 .2 -.06')}
     <path d="M.02 .04 C.02 .19 .15 .17 .14 .01Z" fill="#EE7D7F" stroke="${lip}" stroke-width=".03" stroke-linejoin="round"/>`,
-  Surprised: open(
-    'M0 -.1 C.09 -.1 .11 .01 .1 .05 C.08 .15 -.08 .15 -.1 .05 C-.11 .01 -.09 -.1 0 -.1Z',
-    'surprised',
-    [0, 0.12, 0.07, 0.05],
-  ),
-  Shy: curve('M-.12 0 C-.08 .05 -.03 .05 0 .005 C.03 .05 .08 .05 .12 0'),
+    Surprised: open(
+      'M0 -.1 C.09 -.1 .11 .01 .1 .05 C.08 .15 -.08 .15 -.1 .05 C-.11 .01 -.09 -.1 0 -.1Z',
+      'surprised',
+      [0, 0.12, 0.07, 0.05],
+    ),
+    Shy: curve('M-.12 0 C-.08 .05 -.03 .05 0 .005 C.03 .05 .08 .05 .12 0'),
+  };
 };
+const depths = ['light', 'medium', 'deep'];
+const smiles = Object.fromEntries(
+  mouths.flatMap((colors, i) =>
+    Object.entries(smilesIn(colors, i)).map(([name, art]) => [
+      i ? `${name}, ${depths[i]} skin` : name,
+      art,
+    ]),
+  ),
+);
 
 const sheets = {
   worn: writeSheet('worn', pieces, { left: 2.25, right: 1.95, up: 1, down: 1.95 }, 144),

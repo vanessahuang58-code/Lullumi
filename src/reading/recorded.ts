@@ -85,7 +85,7 @@ const sentenceBreak = '\u0000';
  */
 export function sentences(text: string): string[] {
   return text
-    .replace(/\b(?:Mrs?|Dr)\.\s+|([.!?…][”’"]?)\s+(?![a-z\s])/g, (found, end?: string) =>
+    .replace(/\b(?:Mrs?|Ms|Dr)\.\s+|([.!?…][”’"]?)\s+(?![a-z\s])/g, (found, end?: string) =>
       end === undefined ? found : `${end}${sentenceBreak}`,
     )
     .split(sentenceBreak)

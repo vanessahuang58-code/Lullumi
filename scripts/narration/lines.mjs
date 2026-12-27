@@ -5,6 +5,7 @@
 import { globSync, readFileSync, writeFileSync } from 'node:fs';
 import { basename } from 'node:path';
 
+import { answerAsked } from '../../src/reader/answerAsked.ts';
 import { sentences } from '../../src/reading/recorded.ts';
 
 const root = `${import.meta.dirname}/../..`;
@@ -39,7 +40,10 @@ const lines = [];
 const addCoverAndChoices = (story) => {
   lines.push(`${story.title}. ${story.blurb}`, `For grown-ups: ${story.lesson}`);
   for (const { ask, options } of story.choices ?? [])
-    lines.push(ask, ...options.map((option) => option.line));
+    lines.push(
+      ask,
+      ...options.flatMap(({ label, line }, index) => [answerAsked(label, index), line]),
+    );
 };
 for (const id of books) {
   const story = await storyOf(id);

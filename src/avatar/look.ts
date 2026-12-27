@@ -445,7 +445,6 @@ const oldShoes: Readonly<Record<Kid, Readonly<Record<string, string>>>> = {
     Classic: 'Star sneakers',
     'Canvas sneakers': 'Star sneakers',
     Trainers: 'Chunky sneakers',
-    'Slip-ons': 'Star sneakers',
     'Black strap shoes': 'Bow flats',
     'Cream strap shoes': 'Bow flats',
     'Bow boots': 'Fluffy boots',
