@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { waitFor } from '@testing-library/react';
 
-import { prepareNarration } from './recordedVoice';
+import { prepareName, prepareNarration } from './recordedVoice';
 import { hush, isSpeaking, narrateAs, say } from './speech';
 import { lineFile, type Clip } from './recorded';
 
@@ -237,6 +237,13 @@ describe('prepareNarration', () => {
     say('Wide awake.');
     await started('heart/e1.mp3');
     expect(speak).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('prepareName', () => {
+  it('gets the file the name shares with others', async () => {
+    await prepareName();
+    expect(asked()).toEqual(['/narration/heart/names/0.json']);
   });
 });
 

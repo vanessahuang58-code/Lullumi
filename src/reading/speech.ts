@@ -4,7 +4,7 @@ import type { Language } from '@/language/language';
 
 import {
   clipsPlaying,
-  fetchMs,
+  loadMs,
   partsOf,
   playClips,
   prepareNarration,
@@ -33,7 +33,8 @@ export function say(
   };
   const deviceOnly = slow || language !== 'en';
   const pending = deviceOnly ? undefined : prepareNarration(text);
-  const ends = onDone && endOnce(onDone, sayingMs(text, slow, language), pending && fetchMs);
+  const ends = onDone && endOnce(onDone, sayingMs(text, slow, language));
+  if (pending) ends?.wait(loadMs);
   const speak = (voice?: string) => {
     const parts = deviceOnly ? [{ words: text }] : partsOf(text);
     const sayFrom = (at: number) => {
@@ -54,11 +55,12 @@ export function say(
         });
       if (part.clips === undefined) withDevice();
       else {
+        ends?.wait(loadMs);
         playClips(part.clips, {
           onDone: next,
           // Recordings that can't be fetched or played leave these words to the device.
           onError: withDevice,
-          onTalking: ends?.stillTalking,
+          onTalking: () => ends?.wait(),
         });
       }
     };
@@ -80,7 +82,7 @@ export function say(
   else {
     void pending.then(() => {
       if (turn !== sayings) return;
-      ends?.stillTalking();
+      ends?.wait();
       speak();
     });
   }
@@ -144,9 +146,9 @@ let cutCurrent: (() => void) | undefined;
  * Words that `hush` or other words stop end as cut. A voice that fails counts
  * as having said the words, so nothing waits on it; one that never reports
  * (some browsers drop the events) counts as having said them once they had
- * time to be said, after the `waitMs` they may take to start.
+ * time to be said.
  */
-function endOnce(onDone: (how: SayEnd) => void, longestMs: number, waitMs = 0) {
+function endOnce(onDone: (how: SayEnd) => void, longestMs: number) {
   let ended = false;
   const end = (how: SayEnd) => {
     if (ended) return;
@@ -157,17 +159,19 @@ function endOnce(onDone: (how: SayEnd) => void, longestMs: number, waitMs = 0) {
   };
   const cut = () => end('cut');
   cutCurrent = cut;
-  const silentAfter = (ms: number) => setTimeout(() => end('said'), ms);
-  let silent = silentAfter(waitMs + longestMs);
+  let silent = setTimeout(() => end('said'), longestMs);
   return {
     onDone: () => end('said'),
     onError: () => end('said'),
     onStopped: cut,
-    /** Starts the wait over: a recording that plays on shows the voice is not silent. */
-    stillTalking: () => {
+    /**
+     * Starts the wait for a silent voice over, `more` longer while words load: a
+     * recording that plays on shows the voice is not silent.
+     */
+    wait: (more = 0) => {
       if (ended) return;
       clearTimeout(silent);
-      silent = silentAfter(longestMs);
+      silent = setTimeout(() => end('said'), longestMs + more);
     },
   };
 }

@@ -3,6 +3,7 @@ import { Platform } from 'react-native';
 
 import type { TimeOfDay } from '@/modes/time';
 
+import { fetchOnce } from './fetchOnce';
 import {
   lineFile,
   nameFile,
@@ -15,7 +16,7 @@ import {
   type Pieces,
   type RecordedNames,
 } from './recorded';
-import { recordingOf } from './stitch';
+import { namesIn, recordingOf } from './stitch';
 
 /** Who is being read to and how: the time of day, the child's name and the page. */
 export interface Narration {
@@ -50,38 +51,30 @@ const lines = new Map<string, Pieces>();
 const namesFile = 'names.json';
 let names: RecordedNames = { names: [], namesPerFile: 1 };
 
-/** How long a file may take before it counts as failed, and the device reads. */
-export const fetchMs = 15_000;
+/** How long a list, or then a page's recordings, may take to load before the device reads. */
+export const loadMs = 15_000;
 
-/** Files that arrived, and those on their way. */
+/** The files that arrived. */
 const fetched = new Set<string>();
-const fetching = new Map<string, Promise<void>>();
 
-/** Fetches a file once and hands it to `keep`. One that fails is fetched again when next asked for. */
-function fetchOnce(file: string, keep: (content: unknown) => void): Promise<void> {
-  const current = fetching.get(file);
-  if (current !== undefined) return current;
-  const slow = new AbortController();
-  const timer = setTimeout(() => slow.abort(), fetchMs);
-  const loading = fetch(folder + file, { signal: slow.signal })
-    .then(async (response) => {
-      if (!response.ok) return;
-      keep(await response.json());
-      fetched.add(file);
-    })
-    .catch(() => undefined)
-    .finally(() => {
-      clearTimeout(timer);
-      fetching.delete(file);
-    });
-  fetching.set(file, loading);
-  return loading;
+/** Fetches a file unless it is here already, and hands it to `keep`. A failure leaves it for later. */
+async function fetchList(file: string, keep: (content: unknown) => void): Promise<void> {
+  try {
+    keep(await fetchOnce(folder + file, loadMs));
+    fetched.add(file);
+  } catch {
+    // The device reads these words, and the next page or tap tries again.
+  }
 }
 
 const keepLines = (content: unknown) => {
   for (const [sentence, pieces] of Object.entries(content as Readonly<Record<string, Pieces>>)) {
     lines.set(sentence, pieces);
   }
+};
+
+const keepNames = (content: unknown) => {
+  names = content as RecordedNames;
 };
 
 let listening = false;
@@ -102,26 +95,19 @@ export function prepareNarration(text: string, asWritten = false): Promise<void>
   if (asWritten) needed.push(...slottedSentences(text, ''));
   const waiting = [...new Set(needed.map(lineFile))]
     .filter((file) => !fetched.has(file))
-    .map((file) => fetchOnce(file, keepLines));
-  if (needed.some((sentence) => sentence.includes(nameSlot))) {
-    if (!fetched.has(namesFile)) {
-      waiting.push(
-        fetchOnce(namesFile, (content) => {
-          names = content as RecordedNames;
-          warmName();
-        }),
-      );
-    } else warmName();
+    .map((file) => fetchList(file, keepLines));
+  if (!fetched.has(namesFile) && needed.some((sentence) => sentence.includes(nameSlot))) {
+    waiting.push(fetchList(namesFile, keepNames));
   }
   return waiting.length === 0 ? undefined : Promise.all(waiting).then(() => undefined);
 }
 
-/** Has the browser keep the file with the child's name, the biggest one, before a page needs it. */
-function warmName(): void {
+/** Fetches the recordings of the child's name, by far the biggest file, before a page needs it. */
+export async function prepareName(): Promise<void> {
+  if (!hasRecordings || typeof fetch !== 'function') return;
+  if (!fetched.has(namesFile)) await fetchList(namesFile, keepNames);
   const file = nameFile(names, narration.name);
-  if (file !== undefined && !fetched.has(`heart/${file}`)) {
-    void fetchOnce(`heart/${file}`, () => undefined);
-  }
+  if (file !== undefined) await namesIn(`${folder}heart/${file}`).catch(() => undefined);
 }
 
 /** What says `text`, in order: recordings where there are any, else words for the device. */
@@ -156,9 +142,6 @@ export function clipsPlaying(): boolean {
   return stopCurrent !== undefined;
 }
 
-/** How long the recordings may take to load before the device reads instead. */
-const loadMs = 8_000;
-
 /**
  * Plays clips as one recording, settling down at night. `onDone`
  * runs at the end; `onError` if they can't load or play. Neither runs if
@@ -181,7 +164,7 @@ export function playClips(
   const { rate, volume } = time === 'night' ? nightStep(page, pages) : { rate: 1, volume: 1 };
   const player = audio();
   const loading = new AbortController();
-  const slow = setTimeout(() => loading.abort(), loadMs);
+  const slow = setTimeout(() => finish(onError), loadMs);
   let url: string | undefined;
 
   const stop = () => {
