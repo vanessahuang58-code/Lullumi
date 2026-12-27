@@ -72,13 +72,11 @@ export function RepeatAfterMe({
 }: {
   /** The page's words. */
   readonly text: string;
-  readonly settings: Pick<ReaderSettingsValues, 'name' | 'echoSize' | 'echoWait' | 'echoAsked'>;
+  readonly settings: HowToRepeatValues & Pick<ReaderSettingsValues, 'name'>;
   /** Left out while the page is not being repeated. */
   readonly phase: EchoPhase | undefined;
   readonly onPhase: (phase: EchoPhase | undefined) => void;
-  readonly onSettings: (
-    changes: Pick<ReaderSettingsValues, 'echoSize' | 'echoWait' | 'echoAsked'>,
-  ) => void;
+  readonly onSettings: (picked: HowToRepeatValues) => void;
   /** The child said the whole page out loud. */
   readonly onSaid: () => void;
 }) {
@@ -123,7 +121,7 @@ export function RepeatAfterMe({
           <HowToRepeat
             settings={settings}
             onStart={(picked) => {
-              onSettings({ ...picked, echoAsked: true });
+              onSettings(picked);
               onPhase({ at: 'intro' });
             }}
             onClose={() => onPhase(undefined)}
@@ -249,18 +247,23 @@ function ChildsTurn({ ms, onDone }: { readonly ms: number; readonly onDone: () =
   );
 }
 
+type HowToRepeatValues = Pick<ReaderSettingsValues, 'echoSize' | 'echoWait' | 'echoAsked'>;
+
 /** Asked before the first time, and from ⚙️ later: how much to read at a time, and how long to wait. */
 function HowToRepeat({
   settings,
   onStart,
   onClose,
 }: {
-  readonly settings: Pick<ReaderSettingsValues, 'echoSize' | 'echoWait'>;
-  readonly onStart: (picked: Pick<ReaderSettingsValues, 'echoSize' | 'echoWait'>) => void;
+  readonly settings: HowToRepeatValues;
+  readonly onStart: (picked: HowToRepeatValues) => void;
   readonly onClose: () => void;
 }) {
-  const [echoSize, setSize] = useState(settings.echoSize);
-  const [echoWait, setWait] = useState(settings.echoWait);
+  const [picked, setPicked] = useState<HowToRepeatValues>({
+    echoSize: settings.echoSize,
+    echoWait: settings.echoWait,
+    echoAsked: true,
+  });
   return (
     <Dialog.Root open onOpenChange={(open) => !open && onClose()}>
       <Dialog.Content placement="bottom">
@@ -269,27 +272,42 @@ function HowToRepeat({
             <Dialog.Title size="lg">How should we read?</Dialog.Title>
             <ReadToMe size="small" text={question} label="Read the question to me" />
           </Inline>
-          <Choices
-            label="She reads"
-            options={echoSizes.map((value) => ({ value, text: sizeText[value] }))}
-            value={echoSize}
-            onChange={setSize}
+          <RepeatAfterMeSettings
+            settings={picked}
+            onChange={(changes) => setPicked({ ...picked, ...changes })}
           />
-          <Choices
-            label="Time to answer"
-            options={echoWaits.map((value) => ({
-              value,
-              text: waitText[value],
-            }))}
-            value={echoWait}
-            onChange={setWait}
-          />
-          <Button tone="accent" size="lg" onPress={() => onStart({ echoSize, echoWait })}>
+          <Button tone="accent" size="lg" onPress={() => onStart(picked)}>
             Let’s read!
           </Button>
         </Stack>
       </Dialog.Content>
     </Dialog.Root>
+  );
+}
+
+/** The two choices of "Repeat after me". Picking one answers the question a book would ask. */
+export function RepeatAfterMeSettings({
+  settings,
+  onChange,
+}: {
+  readonly settings: HowToRepeatValues;
+  readonly onChange: (changes: Partial<HowToRepeatValues>) => void;
+}) {
+  return (
+    <>
+      <Choices
+        label="She reads"
+        options={echoSizes.map((value) => ({ value, text: sizeText[value] }))}
+        value={settings.echoSize}
+        onChange={(echoSize) => onChange({ echoSize, echoAsked: true })}
+      />
+      <Choices
+        label="Time to answer"
+        options={echoWaits.map((value) => ({ value, text: waitText[value] }))}
+        value={settings.echoWait}
+        onChange={(echoWait) => onChange({ echoWait, echoAsked: true })}
+      />
+    </>
   );
 }
 
