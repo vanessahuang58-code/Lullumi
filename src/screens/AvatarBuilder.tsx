@@ -638,7 +638,7 @@ function KidChoices({
         />
       );
     case 'Outfit': {
-      const all = ownOutfits(kid, own);
+      const all = ownOutfits(kid, own, look.outfit);
       const sets = all.filter((i) => layers.outfits[i]!.set);
       const tops = all.filter((i) => !layers.outfits[i]!.set);
       const loose = looseBottoms(kid);

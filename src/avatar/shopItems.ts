@@ -1,6 +1,6 @@
 /**
- * What the Lumi shop sells for stars: new colours of things already painted, made by
- * scripts/avatar/prize-colors.py. None of them is ever free or a prize, so a star is
+ * What the Lumi shop sells for stars: costumes painted for it, and new colours of other
+ * things, made by scripts/avatar/prize-colors.py. None of them is ever free or a prize, so a star is
  * always worth saving. Just another colour costs 5 stars, the rest 10 to 200.
  */
 interface Recolor {
@@ -48,6 +48,24 @@ export const shopAccessories = {
   ],
 } as const satisfies Readonly<Record<string, readonly Recolor[]>>;
 
+/** Drinks for the hand, painted for the shop. Those with a `color` are other flavours of the first of each. */
+export const shopDrinks: readonly {
+  readonly name: string;
+  /** What it is among the things in a hand. */
+  readonly thing: 'boba' | 'juiceBox';
+  readonly color?: string;
+  readonly price: number;
+}[] = [
+  { name: 'Orange juice box', thing: 'juiceBox', price: 10 },
+  { name: 'Apple juice box', thing: 'juiceBox', color: 'Apple', price: 10 },
+  { name: 'Blueberry juice box', thing: 'juiceBox', color: 'Blueberry', price: 10 },
+  { name: 'Strawberry boba tea', thing: 'boba', price: 15 },
+  { name: 'Taro boba tea', thing: 'boba', color: 'Taro', price: 15 },
+  { name: 'Matcha boba tea', thing: 'boba', color: 'Matcha', price: 15 },
+  { name: 'Brown sugar boba tea', thing: 'boba', color: 'Brown sugar', price: 15 },
+  { name: 'Galaxy boba tea', thing: 'boba', color: 'Galaxy', price: 40 },
+];
+
 /** Hair colours with glowing strands. They come last in `hairColors`. */
 export const shopHair: readonly (Recolor & {
   /** The hair under the strands. */
@@ -58,6 +76,13 @@ export const shopHair: readonly (Recolor & {
   { name: 'Neon pink', color: 'Pink', hair: '#4A1440', swatch: '#FF5DB1', price: 35 },
   { name: 'Neon gold', color: 'Gold', hair: '#4A2C14', swatch: '#FFC93C', price: 40 },
 ];
+
+/** The prices of the costumes painted for the shop. In kid-layers.json they are `from` the shop. */
+export const shopSets: Readonly<Record<string, number>> = {
+  'Moon hero': 80,
+  'Star hero': 80,
+  'Wizard student': 100,
+};
 
 /** Outfits in other colours, for either kid. They come last in a kid's `outfits`. */
 export const shopOutfits: readonly {

@@ -2,7 +2,7 @@ import kidLayersJson from './kid-layers.json';
 import petLayersJson from './pet-layers.json';
 import petThings from './pet-things.json';
 import { prizeHair, recolors, witchHats, type PrizeTheme } from './prizeItems';
-import { shopAccessories, shopHair, shopOutfits } from './shopItems';
+import { shopAccessories, shopDrinks, shopHair, shopOutfits, shopSets } from './shopItems';
 
 /** The two kids a child can be. Each has its own hairstyles and outfits. */
 export type Kid = 'girl' | 'boy';
@@ -36,8 +36,9 @@ export interface Outfit {
   readonly from?: 'shop' | 'prize';
   /** Whether its hands rest in the pockets. */
   readonly pocket?: boolean;
-  /** Sold in the Lumi shop: the painted outfit it is another colour of, and its price in stars. */
+  /** The painted outfit it is another colour of. */
   readonly like?: string;
+  /** What it costs in the Lumi shop, in stars. */
   readonly price?: number;
   /** With a cape or a wide skirt behind the arm: where the bare arm comes out, and the slope of the cuff. */
   readonly wrist?: { readonly x: number; readonly y: number; readonly slope: number };
@@ -94,10 +95,13 @@ export const kidLayers = Object.fromEntries(
       {
         ...layers,
         outfits: [
-          ...layers.outfits,
+          ...layers.outfits.map((painted) => {
+            const price = shopSets[painted.name];
+            return price ? { ...painted, price } : painted;
+          }),
           ...shopOutfits.flatMap((sold) => {
             const painted = layers.outfits.find(({ name }) => name === sold.like);
-            return painted ? [{ ...painted, ...sold }] : [];
+            return painted ? [{ ...painted, ...sold, from: 'shop' }] : [];
           }),
         ],
       },
@@ -627,6 +631,13 @@ export const accessories: readonly Accessory[] = [
   ...Object.entries(shopAccessories).flatMap(([of, colors]) =>
     colors.map((sold) => recolored(of as keyof typeof shopAccessories, sold)),
   ),
+  ...shopDrinks.map(({ name, thing, color, price }): Accessory => ({
+    name,
+    place: 'bag',
+    sheet: 'hand',
+    frame: color ? `${thing}:${color}` : thing,
+    price,
+  })),
 ];
 
 /** Magic that runs through the hair, whatever its style and colour. */

@@ -13,7 +13,7 @@ import { fluid } from './wide';
 /**
  * The row that stays at the top right while the page moves under it: for a
  * visitor, music and the way to an account; for a family with one, its
- * stars, settings, music and the child's bubble. `scrolled` puts a dark strip
+ * sticker meter, settings, music and the child's bubble. `scrolled` puts a dark strip
  * behind it, so what passes under never mixes with its buttons.
  */
 export function TopBar({ scrolled }: { readonly scrolled: boolean }) {

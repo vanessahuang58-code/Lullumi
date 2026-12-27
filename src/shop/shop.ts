@@ -1,10 +1,10 @@
 import { Endpoint, Entity } from '@data-client/endpoint';
 
-import { wearOutfit, type LookValues } from '@/avatar/look';
+import type { LookValues } from '@/avatar/look';
 import { accessories, accessoriesFor, kidLayers } from '@/avatar/options';
-import { shopHair, shopOutfits } from '@/avatar/shopItems';
+import { shopHair, shopOutfits, shopSets } from '@/avatar/shopItems';
 import { savedGoals, starsEarned } from '@/goals/goals';
-import { prizeKey, wearPrize } from '@/prizes/prizes';
+import { prizeKey } from '@/prizes/prizes';
 import { savedBook } from '@/stickers/stickers';
 import { loadSaved, save } from '@/storage/device';
 
@@ -24,6 +24,7 @@ export const shopItems: readonly ShopItem[] = [
     price ? [{ kind: 'accessory', name, price }] : [],
   ),
   ...shopHair.map(({ name, price }): ShopItem => ({ kind: 'hair', name, price })),
+  ...Object.entries(shopSets).map(([name, price]): ShopItem => ({ kind: 'outfit', name, price })),
   ...shopOutfits.map(({ name, price }): ShopItem => ({ kind: 'outfit', name, price })),
 ].sort(byPrice);
 
@@ -38,13 +39,6 @@ export function itemsFor(look: LookValues): readonly ShopItem[] {
         ? hair[look.hairStyle] !== 'Bald'
         : outfits.some((outfit) => outfit.name === name),
   );
-}
-
-/** The look with something from the shop put on. */
-export function wearItem(look: LookValues, { kind, name }: ShopItem): LookValues {
-  if (kind !== 'outfit') return wearPrize(look, { kind, name });
-  const outfit = kidLayers[look.kid].outfits.findIndex((o) => o.name === name);
-  return outfit === look.outfit ? look : wearOutfit(look, outfit);
 }
 
 /** What the child got from the shop, with the stars each cost then. Nothing bought is ever lost. */

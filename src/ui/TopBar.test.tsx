@@ -26,6 +26,7 @@ async function renderBar() {
   await act(async () => {});
 }
 
+const meter = '0 of 10 stickers until your next star. Open my stickers';
 const links = () =>
   screen.getAllByRole('link').map((link) => link.getAttribute('aria-label') ?? link.textContent);
 
@@ -43,7 +44,7 @@ describe('TopBar', () => {
     expect(screen.getByRole('switch', { name: 'Music' })).toBeTruthy();
   });
 
-  it('shows a family with an account its stars, settings and its child’s first name', async () => {
+  it('shows a family with an account its sticker meter, settings and child’s first name', async () => {
     mockSession = { user: { email: 'sam.lee@example.com' } };
     save('reader-settings', { name: 'Mia Rose' });
     await renderBar();

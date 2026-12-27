@@ -24,6 +24,7 @@ from witch_hat import shape
 
 root = Path(__file__).resolve().parents[2]
 pieces = root / "assets/avatar/pieces"
+kids = root / "assets/avatar/kids"
 out = root / "assets/avatar/prizes"
 recipes = json.loads((Path(__file__).parent / "prize-colors.json").read_text())
 
@@ -84,6 +85,8 @@ def cover(rgb, recipe):
         into = (hue - start) % 360
         edge = np.minimum(into, span - into)
         part = np.where(into <= span, smooth(edge, 0, 12), 0)
+        if recipe.get("held"):  # A drink: its clear cup, dark pearls and ink stay as painted.
+            return part * smooth(value, 0.45, 0.65) * smooth(saturation, 0.05, 0.2)
         # Near-grey and near-black pixels have no real hue: ink and shadow go with the cloth.
         # `inkOnly` keeps pale grey as painted, for a garment beside another colour.
         grey = 1 - smooth(saturation * value, 0.03, 0.09)
@@ -138,6 +141,19 @@ def stars(shape):
     return np.clip(light, 0, 1)
 
 
+def dye_held(sheet, recipe, color):
+    """A thing in a hand: only the last of its four frames shows it, with the hand's shade."""
+    height = sheet.height // 4
+    skin, thing = (
+        sheet.crop((0, i * height, sheet.width, (i + 1) * height)) for i in (2, 3)
+    )
+    dyed = dye(thing, recipe, color)
+    dyed.paste(thing, (0, 0), skin.getchannel("A"))
+    sheet = sheet.copy()
+    sheet.paste(dyed, (0, 3 * height))
+    return sheet
+
+
 def dye(image, recipe, color):
     pixels = np.asarray(image).astype(float) / 255
     rgb, alpha = pixels[..., :3], pixels[..., 3]
@@ -171,7 +187,7 @@ def paint(job):
     image = Image.open(source).convert("RGBA")
     if "-witch-" in file.name:
         image, _ = shape(kid, image)
-    dye(image, recipe, color).save(file, quality=88, method=4)
+    (dye_held if recipe.get("held") else dye)(image, recipe, color).save(file, quality=88, method=4)
 
 
 # Each new light: hues in degrees, from its brightest part to its darkest, how much
@@ -279,11 +295,14 @@ def main():
         for name, color in recipe["colors"].items():
             for piece in [frame, *([recipe["with"]] if "with" in recipe else [])]:
                 painted = base if piece == frame else piece
-                sources = {
-                    kid: pieces / f"{kid}-{painted}.webp"
-                    for kid in ("girl", "boy")
-                    if (pieces / f"{kid}-{painted}.webp").exists()
-                } or {"both": pieces / f"{piece}.webp"}
+                if recipe.get("held"):
+                    sources = {kid: kids / kid / f"held-{frame}.webp" for kid in ("girl", "boy")}
+                else:
+                    sources = {
+                        kid: pieces / f"{kid}-{painted}.webp"
+                        for kid in ("girl", "boy")
+                        if (pieces / f"{kid}-{painted}.webp").exists()
+                    } or {"both": pieces / f"{piece}.webp"}
                 for kid, source in sources.items():
                     file = f"{kid}-{piece}-{slug(name)}.webp"
                     jobs.append((source, kid, recipe, color, out / file))

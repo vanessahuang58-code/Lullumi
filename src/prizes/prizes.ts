@@ -144,7 +144,10 @@ export function fillBoxes(
 /** The look with a prize put on. */
 export function wearPrize(look: LookValues, { kind, name }: Prize): LookValues {
   if (kind === 'hair') return { ...look, hairColor: hairColors.findIndex(([n]) => n === name) };
-  if (kind === 'outfit') return wearOutfit(look, outfitNamed(look.kid, name));
+  if (kind === 'outfit') {
+    const outfit = outfitNamed(look.kid, name);
+    return outfit === look.outfit ? look : wearOutfit(look, outfit);
+  }
   const index = accessories.findIndex((a) => a.name === name);
   if (look.accessories.includes(index)) return look;
   return { ...look, accessories: toggleAccessory(look.accessories, index) };
@@ -159,7 +162,7 @@ export function ownAccessories(kid: Kid, own: readonly string[]): readonly numbe
   const locked = all.filter((a) =>
     own.includes(prizeKey({ kind: 'accessory', name: accessories[a]!.name })),
   );
-  return [...locked, ...all.filter((a) => !accessories[a]!.of)];
+  return [...locked, ...all.filter((a) => !accessories[a]!.of && !accessories[a]!.price)];
 }
 
 /** The hair colours the builder offers, in the same order: the child's own, then the free ones. */
@@ -171,13 +174,16 @@ export function ownHairColors(own: readonly string[]): readonly number[] {
   ];
 }
 
-/** The outfits the builder offers a kid, in the same order: the child's own, then free. */
-export function ownOutfits(kid: Kid, own: readonly string[]): readonly number[] {
-  const free = freeOutfits(kid);
-  const mine = kidLayers[kid].outfits.flatMap(({ name }, i) =>
-    !free.includes(i) && own.includes(prizeKey({ kind: 'outfit', name })) ? [i] : [],
+/**
+ * The outfits the builder offers a kid, in the same order: the child's own, then free.
+ * One `worn` already always stays among them.
+ */
+export function ownOutfits(kid: Kid, own: readonly string[], worn?: number): readonly number[] {
+  const { outfits } = kidLayers[kid];
+  const mine = outfits.flatMap(({ from, name }, i) =>
+    from && (i === worn || own.includes(prizeKey({ kind: 'outfit', name }))) ? [i] : [],
   );
-  return [...mine, ...free];
+  return [...mine, ...freeOutfits(kid)];
 }
 
 const savedName = 'prizes';

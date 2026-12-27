@@ -12,6 +12,7 @@ import { accessories } from '@/avatar/options';
 import { useSoundsOff } from '@/crew/sounds';
 import { playClip } from '@/games/sounds';
 import { getModeSettings } from '@/modes/settings';
+import { wearPrize } from '@/prizes/prizes';
 import { useStars } from '@/stickers/useStars';
 import { playful, reward, schemeSurfaces, storybook } from '@/theme/palette';
 import { themes } from '@/theme/themes';
@@ -19,7 +20,7 @@ import { ReadToMe } from '@/ui/ReadToMe';
 import { SparkButton, SparkLink } from '@/ui/SparkLink';
 import { StarIcon } from '@/ui/StarIcon';
 
-import { buyItem, wearItem, type ShopItem } from './shop';
+import { buyItem, type ShopItem } from './shop';
 
 const starWords = (n: number) => `${n} ${n === 1 ? 'star' : 'stars'}`;
 
@@ -50,7 +51,7 @@ export function TryOn({
 
   // The shop has the last word on whether there were stars enough.
   const got = agreed && owned;
-  const wearing = wearItem(look, item);
+  const wearing = wearPrize(look, item);
   // A hat would hide the hair it is about.
   const shown =
     item.kind === 'hair'
@@ -58,7 +59,7 @@ export function TryOn({
       : wearing;
   const missing = item.price - stars;
   const [title, line] = got
-    ? ['It’s yours!', `You got the ${item.name}. Find it any time where you make your character.`]
+    ? ['It’s yours!', `${item.name}: find it any time where you make your character.`]
     : owned
       ? [item.name, 'This one is already yours.']
       : missing > 0
@@ -66,7 +67,7 @@ export function TryOn({
         : asking
           ? [
               `Trade ${starWords(item.price)}?`,
-              `You get the ${item.name}, and have ${starWords(-missing)} left.`,
+              `${item.name}. You will have ${starWords(-missing)} left.`,
             ]
           : [item.name, `It costs ${starWords(item.price)}.`];
   const size = Math.min(300, window.width - 88, window.height * 0.42);

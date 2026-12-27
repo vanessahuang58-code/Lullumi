@@ -19,6 +19,10 @@ import boyBeanieRed from '@/assets/avatar/prizes/boy-beanie-red.webp';
 import boyBeanieSkyBlue from '@/assets/avatar/prizes/boy-beanie-sky-blue.webp';
 import boyBearEarsPanda from '@/assets/avatar/prizes/boy-bearEars-panda.webp';
 import boyBearEarsPolar from '@/assets/avatar/prizes/boy-bearEars-polar.webp';
+import boyBobaBrownSugar from '@/assets/avatar/prizes/boy-boba-brown-sugar.webp';
+import boyBobaGalaxy from '@/assets/avatar/prizes/boy-boba-galaxy.webp';
+import boyBobaMatcha from '@/assets/avatar/prizes/boy-boba-matcha.webp';
+import boyBobaTaro from '@/assets/avatar/prizes/boy-boba-taro.webp';
 import boyBowBlack from '@/assets/avatar/prizes/boy-bow-black.webp';
 import boyBowBlue from '@/assets/avatar/prizes/boy-bow-blue.webp';
 import boyBowMint from '@/assets/avatar/prizes/boy-bow-mint.webp';
@@ -62,6 +66,8 @@ import boyHeartPurple from '@/assets/avatar/prizes/boy-heart-purple.webp';
 import boyHibiscusBlue from '@/assets/avatar/prizes/boy-hibiscus-blue.webp';
 import boyHibiscusPurple from '@/assets/avatar/prizes/boy-hibiscus-purple.webp';
 import boyHibiscusYellow from '@/assets/avatar/prizes/boy-hibiscus-yellow.webp';
+import boyJuiceBoxApple from '@/assets/avatar/prizes/boy-juiceBox-apple.webp';
+import boyJuiceBoxBlueberry from '@/assets/avatar/prizes/boy-juiceBox-blueberry.webp';
 import boyKittyBlack from '@/assets/avatar/prizes/boy-kitty-black.webp';
 import boyKittyGinger from '@/assets/avatar/prizes/boy-kitty-ginger.webp';
 import boyKittyWhite from '@/assets/avatar/prizes/boy-kitty-white.webp';
@@ -112,6 +118,10 @@ import girlBeanieRed from '@/assets/avatar/prizes/girl-beanie-red.webp';
 import girlBeanieSkyBlue from '@/assets/avatar/prizes/girl-beanie-sky-blue.webp';
 import girlBearEarsPanda from '@/assets/avatar/prizes/girl-bearEars-panda.webp';
 import girlBearEarsPolar from '@/assets/avatar/prizes/girl-bearEars-polar.webp';
+import girlBobaBrownSugar from '@/assets/avatar/prizes/girl-boba-brown-sugar.webp';
+import girlBobaGalaxy from '@/assets/avatar/prizes/girl-boba-galaxy.webp';
+import girlBobaMatcha from '@/assets/avatar/prizes/girl-boba-matcha.webp';
+import girlBobaTaro from '@/assets/avatar/prizes/girl-boba-taro.webp';
 import girlBowBlack from '@/assets/avatar/prizes/girl-bow-black.webp';
 import girlBowBlue from '@/assets/avatar/prizes/girl-bow-blue.webp';
 import girlBowMint from '@/assets/avatar/prizes/girl-bow-mint.webp';
@@ -155,6 +165,8 @@ import girlHeartPurple from '@/assets/avatar/prizes/girl-heart-purple.webp';
 import girlHibiscusBlue from '@/assets/avatar/prizes/girl-hibiscus-blue.webp';
 import girlHibiscusPurple from '@/assets/avatar/prizes/girl-hibiscus-purple.webp';
 import girlHibiscusYellow from '@/assets/avatar/prizes/girl-hibiscus-yellow.webp';
+import girlJuiceBoxApple from '@/assets/avatar/prizes/girl-juiceBox-apple.webp';
+import girlJuiceBoxBlueberry from '@/assets/avatar/prizes/girl-juiceBox-blueberry.webp';
 import girlKittyBlack from '@/assets/avatar/prizes/girl-kitty-black.webp';
 import girlKittyGinger from '@/assets/avatar/prizes/girl-kitty-ginger.webp';
 import girlKittyWhite from '@/assets/avatar/prizes/girl-kitty-white.webp';
@@ -305,6 +317,12 @@ export const prizeArt: Readonly<Record<string, Readonly<Partial<Record<Kid, numb
   'antlers:Snowy': { girl: girlAntlersSnowy, boy: boyAntlersSnowy },
   'guitar:Cherry': { girl: girlGuitarCherry, boy: boyGuitarCherry },
   'guitar:Galaxy': { girl: girlGuitarGalaxy, boy: boyGuitarGalaxy },
+  'boba:Taro': { girl: girlBobaTaro, boy: boyBobaTaro },
+  'boba:Matcha': { girl: girlBobaMatcha, boy: boyBobaMatcha },
+  'boba:Brown sugar': { girl: girlBobaBrownSugar, boy: boyBobaBrownSugar },
+  'boba:Galaxy': { girl: girlBobaGalaxy, boy: boyBobaGalaxy },
+  'juiceBox:Apple': { girl: girlJuiceBoxApple, boy: boyJuiceBoxApple },
+  'juiceBox:Blueberry': { girl: girlJuiceBoxBlueberry, boy: boyJuiceBoxBlueberry },
 };
 
 /** Where the witch's hat sits on each kid. */

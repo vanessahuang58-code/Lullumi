@@ -107,8 +107,8 @@ import boyHoldWizardStudent from '@/assets/avatar/kids/boy/top-wizard-student-ho
 import boyHoldWizardStudentPattern from '@/assets/avatar/kids/boy/top-wizard-student-hold-pattern.webp';
 import boyHeldBoba from '@/assets/avatar/kids/boy/held-boba.webp';
 import boyHeldBriefcase from '@/assets/avatar/kids/boy/held-briefcase.webp';
-import boyHeldCone from '@/assets/avatar/kids/boy/held-cone.webp';
 import boyHeldJuiceBox from '@/assets/avatar/kids/boy/held-juiceBox.webp';
+import boyHeldCone from '@/assets/avatar/kids/boy/held-cone.webp';
 import boyHeldPirateSword from '@/assets/avatar/kids/boy/held-pirateSword.webp';
 import boyHeldPop from '@/assets/avatar/kids/boy/held-pop.webp';
 import boyStrapZipHoodie from '@/assets/avatar/kids/boy/strap-zip-hoodie.webp';
@@ -140,6 +140,7 @@ import boyStrapWizardStudent from '@/assets/avatar/kids/boy/strap-wizard-student
 import holdingJson from './holding.json';
 import { kidSheets } from './kid-sheets';
 import { type Box, type Kid, kidLayers, paintedOutfit } from './options';
+import { prizeArt } from './prizeArt';
 
 /**
  * Every top again without its open hand, and hands out of their pockets, in the
@@ -302,9 +303,9 @@ export function strapOver(kid: Kid, outfit: number) {
   return { source: straps[kid][art]!, box: boxes.straps[kid][name]! };
 }
 
-/** A held thing's sheet, and where it sits on the kid. */
-export function heldThing(kid: Kid, name: string) {
-  const source = held[kid][name];
-  const box = boxes.held[kid][name];
+/** A held thing's sheet, and where it sits on the kid. Another colour of it ("boba:Taro") sits the same way. */
+export function heldThing(kid: Kid, frame: string) {
+  const source = held[kid][frame] ?? prizeArt[frame]?.[kid];
+  const box = boxes.held[kid][frame.split(':')[0]!];
   return source && box ? { source, box } : undefined;
 }
