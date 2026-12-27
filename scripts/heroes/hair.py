@@ -283,6 +283,16 @@ class Sheet:
         s.ink(p, 4.6)
         return cs
 
+    def tie(s, m, w):
+        """A hair band at the end of a braid."""
+        k = skia.Paint(AntiAlias=True, Color=col("f08ca4"))
+        r = skia.Rect.MakeXYWH(m[0] - w * 0.4, m[1] - 9, w * 0.8, 17)
+        s.c.drawRoundRect(r, 8, 8, k)
+        k.setStyle(skia.Paint.kStroke_Style)
+        k.setStrokeWidth(3.4)
+        k.setColor(col("8a2f4a"))
+        s.c.drawRoundRect(r, 8, 8, k)
+
     def done(s):
         a = s.s.toarray(colorType=skia.kBGRA_8888_ColorType)
         return a.copy()
@@ -651,13 +661,7 @@ def braids():
                 s.stroke(g[1], 2.4, INK, 0.6)
                 s.ink(p, 3.8)
         m = at(k0)
-        k = skia.Paint(AntiAlias=True, Color=col("f08ca4"))
-        r = skia.Rect.MakeXYWH(m[0] - w * 0.4, m[1] - 9, w * 0.8, 17)
-        s.c.drawRoundRect(r, 8, 8, k)
-        k.setStyle(skia.Paint.kStroke_Style)
-        k.setStrokeWidth(3.4)
-        k.setColor(col("8a2f4a"))
-        s.c.drawRoundRect(r, 8, 8, k)
+        s.tie(m, w)
 
     braid([(238, 560), (212, 640), (206, 740), (214, 850)], 60, 6)
     braid([(646, 520), (668, 600), (674, 690), (666, 790)], 56, 6)
