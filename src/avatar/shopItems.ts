@@ -1,3 +1,5 @@
+import type { Kid } from './options';
+
 /**
  * What the Lumi shop sells for stars: costumes painted for it, and new colours of other
  * things, made by scripts/avatar/prize-colors.py. None of them is ever free or a prize, so a star is
@@ -93,7 +95,7 @@ export interface ShopDesign {
   /** Whether it is wrapped so close that all the hair is inside. */
   readonly allHair?: true;
   /** The only kid it is painted for. */
-  readonly only?: 'girl' | 'boy';
+  readonly only?: Kid;
   /** Whether it holds on to hair, so a kid with none wears it on a soft band. */
   readonly clip?: true;
   /** Parts that move by themselves, in front of it. */

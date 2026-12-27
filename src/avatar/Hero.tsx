@@ -223,7 +223,7 @@ export function Hero({
         ]}
       >
         <Raised by={face.up}>
-          {magic ? <MagicLayer look={look} magic={magic} layer="behind" still={still} /> : null}
+          {magic ? <MagicLayer look={headLook} magic={magic} layer="behind" still={still} /> : null}
           {painted.map((a) =>
             a.back && a.place === 'head' ? (
               <PieceOn key={a.name} look={look} name={a.back} drifts={a.vapor && !still} />
