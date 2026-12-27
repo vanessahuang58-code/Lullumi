@@ -10,7 +10,7 @@ import argparse
 import json
 from pathlib import Path
 
-from painter import Painter
+from painter import Painter, save_whole
 
 
 def main() -> None:
@@ -34,11 +34,9 @@ def main() -> None:
             painting = painter.paint(
                 f'{scene}. {style["look"]}', seed=seed, size=(args.size, args.size)
             )
-            unfinished = path.with_suffix('.part.png')
-            painting.save(unfinished)
             # The caption names what is in the picture and leaves the look to the trigger word.
             path.with_suffix('.txt').write_text(f'{style["trigger"]}. {scene}.')
-            unfinished.rename(path)
+            save_whole(painting, path)
             print(path, flush=True)
 
 
