@@ -2,6 +2,8 @@
 import girlLegs from '@/assets/avatar/kids/girl/legs.webp';
 import girlShoesStarSneakers from '@/assets/avatar/kids/girl/shoes-star-sneakers.webp';
 import girlShoesStarSneakersPattern from '@/assets/avatar/kids/girl/shoes-star-sneakers-pattern.webp';
+import girlShoesSlipOns from '@/assets/avatar/kids/girl/shoes-slip-ons.webp';
+import girlShoesSlipOnsPattern from '@/assets/avatar/kids/girl/shoes-slip-ons-pattern.webp';
 import girlShoesLaceUpBoots from '@/assets/avatar/kids/girl/shoes-lace-up-boots.webp';
 import girlShoesLaceUpBootsPattern from '@/assets/avatar/kids/girl/shoes-lace-up-boots-pattern.webp';
 import girlShoesChunkySneakers from '@/assets/avatar/kids/girl/shoes-chunky-sneakers.webp';
@@ -537,6 +539,7 @@ export const kidSheets: Readonly<Record<Kid, KidSheets>> = {
     legs: girlLegs,
     shoes: [
       { sheet: girlShoesStarSneakers, pattern: girlShoesStarSneakersPattern },
+      { sheet: girlShoesSlipOns, pattern: girlShoesSlipOnsPattern },
       { sheet: girlShoesLaceUpBoots, pattern: girlShoesLaceUpBootsPattern },
       { sheet: girlShoesChunkySneakers, pattern: girlShoesChunkySneakersPattern },
       { sheet: girlShoesBowFlats, pattern: girlShoesBowFlatsPattern },
