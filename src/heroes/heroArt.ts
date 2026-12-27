@@ -16,6 +16,8 @@ interface HeroPage {
   readonly head: readonly number[];
   /** The same for glasses, where a head seen from the front needs its own place for them. */
   readonly eyes?: readonly number[];
+  /** This page's own glasses, where the usual ones would reach past the ear. */
+  readonly glasses?: Box;
   /** On a page whose child looks left, `head` is its place in a mirror. */
   readonly mirrored?: boolean;
   readonly skin: Box;
@@ -100,7 +102,12 @@ export class HeroArt {
       ...(second && place.bare ? [this.piece(`bare-${nn}-${look.skin}`, place.bare)] : []),
       ...(back ? [this.piece(`back-${nn}-${backAt}-${look.hair}-${color}`, back[backAt]!)] : []),
       ...(look.glasses
-        ? [this.worn('glasses', glasses, { ...place, head: place.eyes ?? place.head })]
+        ? [
+            this.worn(place.glasses ? `glasses-${nn}` : 'glasses', place.glasses ?? glasses, {
+              ...place,
+              head: place.eyes ?? place.head,
+            }),
+          ]
         : []),
       ...(front ? [this.worn(`hair-${look.hair}-${color}`, front, place)] : []),
       ...(place.near ? [this.piece(`near-${nn}`, place.near)] : []),

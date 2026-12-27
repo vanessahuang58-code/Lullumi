@@ -12,6 +12,7 @@ import skia
 from scipy import ndimage as ni
 from scipy.interpolate import RBFInterpolator
 import hair
+import clay
 import yarn
 from hair import col, spline
 from skin import recolor, TONES
@@ -203,7 +204,13 @@ def bald(B, p):
     seen = tan & ~grow(int(away * k)) & P(face(B, p)) & (np.abs(f - base).max(-1) < like)
     g = soft(seen, 14 * k)
     skin = np.dstack([soft(f[..., i] * seen, 14 * k) for i in range(3)])
-    skin = (skin + 0.05 * base) / (g + 0.05)[..., None]
+    if hasattr(B, "FAR"):
+        # the back of the head goes on from the nearest cheek, not from the middle of the face
+        w = soft(seen, 45 * k) + 1e-4
+        wide = np.dstack([soft(f[..., i] * seen, 45 * k) for i in range(3)]) + 1e-4 * base
+        skin = (skin + 0.05 * wide / w[..., None]) / (g + 0.05)[..., None]
+    else:
+        skin = (skin + 0.05 * base) / (g + 0.05)[..., None]
     d = ni.distance_transform_edt(S)
     e = np.exp(-((d / (26 * k)) ** 1.5))[..., None]
     skin = skin * (1 - e * np.array(getattr(B, "EDGE", (0.10, 0.075, 0.03))))
@@ -223,7 +230,9 @@ def bald(B, p):
     size = np.bincount(part.ravel())
     size[0] = 0
     lashes &= ni.binary_dilation(size[part] > 90 * k * k, iterations=2) | pale
-    near = S & (grow(int(B.SHADE * k)) | C(B.FOREHEAD) | wipe) & ~keep | patch
+    near = S & (grow(int(B.SHADE * k)) | C(B.FOREHEAD) | wipe) | patch
+    # with FAR the skin goes on under an ear, whose soft edge then shows no wall
+    near &= ~keep | hasattr(B, "FAR")
     lashes &= ~patch
     brow = np.clip((B.INKV - v) / 60.0, 0, 1) * (lashes & (~grow(1) | pale & ~H))
     fresh = near & ~(lashes & (v > B.INKV))
@@ -297,6 +306,13 @@ def skinmask(B, p, b):
         where = B.limbs(p, b) | P(B.REACH.get(p, []))
     never = P(B.NOTSKIN.get(p, []))
     m = B.tan(h, s, v) & where & ~(never & (B.tongue(h, s, v) if hasattr(B, "tongue") else True))
+    if hasattr(B, "EYED"):
+        hands = P(B.HANDS.get(p, []))
+        m &= ~(P(B.EYED[p]) & ~hands & B.glint(h, s, v))
+        for q in B.KEEP[p]:
+            # a brow is darker or grayer than the skin around it
+            q = P([q]) & ~hands
+            m &= ~(q & ((v < 0.76 * np.percentile(v[q], 92)) | (s < 100)))
     m = ni.binary_opening(m)
     if hasattr(B, "rind"):
         # skin so deep in shade that its color says little, around the face, neck and hands
@@ -313,6 +329,10 @@ def skinmask(B, p, b):
     lab, _ = ni.label(m)
     z = np.bincount(lab.ravel())
     z[0] = 0
+    if hasattr(B, "FAR"):
+        # no rim of the wall, which would light up around fair skin
+        z[~np.isin(np.arange(len(z)), lab[ni.binary_erosion(where, iterations=3)])] = 0
+        lab[~ni.binary_erosion(where)] = 0
     m = soft(ni.binary_closing(z[lab] > min(40, 40 * np.hypot(*B.AT[p][:2]) ** 2)))
     cv2.imwrite(f"{B.O}deep{p}.png", (m * 255).astype(np.uint8))
     if getattr(B, "INKED", False):
@@ -536,7 +556,11 @@ class Hair:
 
         old = hair.path, hair.Sheet, hair.INK
         hair.path = lambda xy, close=True: plain(me.warp(xy), close)
-        hair.Sheet = yarn.sheet(me, SIDE, Z) if hasattr(me.B, "YARN") else Sheet
+        hair.Sheet = Sheet
+        if hasattr(me.B, "YARN"):
+            hair.Sheet = yarn.sheet(me, SIDE, Z)
+        elif hasattr(me.B, "CLAY"):
+            hair.Sheet = clay.sheet(me, SIDE, Z)
         hair.INK = me.B.INK
         try:
             back, front = {**hair.STYLES, "puffs": self.puffs, "long": self.long}[style]()
@@ -571,6 +595,8 @@ class Hair:
                     s.c.drawPath(pt, pen)
 
     def band(self, s, x, y, turn, w, h):
+        if hasattr(self.B, "CLAY"):
+            return s.band(x, y, turn, w, h)
         s.c.save()
         s.c.translate(float(x), float(y))
         s.c.rotate(turn)
@@ -663,10 +689,15 @@ class Hair:
             self.band(s, x, y, turn, 30 * self.k, 11 * self.k)
         return None, s.done()
 
-    def glasses(self):
+    def glasses(self, p=None):
+        """The glasses, or those of a page whose head needs other arms."""
+        wide = getattr(self.B, "FRAMES", self.B.WIDTH)
+        if hasattr(self.B, "CLAY"):
+            s = clay.sheet(self, SIDE, Z)()
+            arms = getattr(self.B, "ARMSAT", {}).get(p, self.B.ARMS)
+            return clay.glasses(s, self.B.LENSES, arms, wide)
         sf = skia.Surface(SIDE * Z, SIDE * Z)
         c = sf.getCanvas()
-        wide = getattr(self.B, "FRAMES", self.B.WIDTH)
         c.clear(0)
         c.scale(Z, Z)
         c.translate(0, self.B.DOWN)

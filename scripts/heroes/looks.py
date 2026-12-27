@@ -28,7 +28,7 @@ def look(B, p, st, c, t, g):
     if back is not None:
         o = lay(o, toon.layer(back, at, b.shape[:2], B.DOWN), 1 - hero[..., None])
     eyes = getattr(B, "EYESAT", {}).get(p, at)
-    for i, to in [(B.H.glasses() if g else None, eyes), (front, at)]:
+    for i, to in [(B.H.glasses(p) if g else None, eyes), (front, at)]:
         if i is not None:
             o = lay(o, toon.layer(i, to, b.shape[:2], B.DOWN))
     o = o * (1 - near[..., None]) + b * near[..., None]

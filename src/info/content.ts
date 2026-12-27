@@ -134,6 +134,7 @@ export const starringBooks: readonly string[] = [
   'captain-whiskers',
   'haunted-house-pumpkin-street',
   'mermaid-who-lost-her-voice',
+  'robot-who-couldnt-follow-instructions',
   'great-galaxy-bubble',
   'dinosaur-who-ate-the-homework',
   'collected-clouds',

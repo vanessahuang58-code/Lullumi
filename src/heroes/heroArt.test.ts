@@ -108,6 +108,15 @@ describe('HeroArt', () => {
     expect(hair).toMatchObject({ x: 0, y: 0.5, turn: -90 });
   });
 
+  it('shows a page’s own glasses where it has them', () => {
+    const own = [0, 0, 60, heroPageSide];
+    const pieces = { ...drawings.pieces, 'glasses-01': 'o' };
+    const front = new HeroArt('moon', { ...drawings, pieces, pages: [{ ...page, glasses: own }] });
+    const glasses = front.layers(0, look)[3]!;
+    expect(glasses.source).toContain('.o.webp');
+    expect(glasses.height).toBe(1);
+  });
+
   it('mirrors only what is worn on a head that looks left', () => {
     const left = new HeroArt('moon', { ...drawings, pages: [{ ...page, mirrored: true }] });
     const [, skin, , worn] = left.layers(0, look);

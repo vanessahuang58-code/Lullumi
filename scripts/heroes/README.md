@@ -69,6 +69,8 @@ Most of our books have a dark line around everything. For those, `toon.py` does 
 - `SOLID` traces arms and legs exactly. Color alone can't find them in front of ground of nearly the same color.
 - `HIDE` masks the rest of the child while the background is filled. Without it the colors of the clothes spill into it.
 - `EYES` says where brows, lashes and mouth may be, so crumbs of hair beside the face are not kept.
+- `CLAY` is how thick a lock of modeling clay is, and `BALL` how big a clay curl is. `clay.py` then sculpts all seven hairstyles and the glasses, lit from the same side as the page.
+- `FAR` is for a bald head that is much bigger than the face: the new skin goes on from the nearest cheek, and under the ear. `EYED` traces the eyes, so their whites and lids keep their colors, and `ARMSAT = {page: arms}` gives a page glasses of its own, such as short arms on a head seen from the front (`robot.py`).
 - `WORN` keeps the clothes out of the cleared background, `SEEN` and `FEATHER` blend new skin softly into the old, and `FRAMES` sets how thick the glasses are.
 
 ## What went wrong before
