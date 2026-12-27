@@ -21,5 +21,14 @@ module.exports = defineConfig([
       ],
     },
   },
-  { ignores: ['dist/*', 'vendor/*', '.expo/*', 'test-results/*', 'playwright-report/*'] },
+  {
+    ignores: [
+      'dist/*',
+      'vendor/*',
+      '.expo/*',
+      'test-results/*',
+      'playwright-report/*',
+      'public/name-listener/*',
+    ],
+  },
 ]);
