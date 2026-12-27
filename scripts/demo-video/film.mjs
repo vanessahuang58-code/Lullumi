@@ -13,6 +13,8 @@ import { join } from 'node:path';
 
 import { chromium } from '@playwright/test';
 
+import { supabaseUrl } from '../../src/account/config.ts';
+import { storageKey } from '../../src/storage/key.ts';
 import { clips } from './clips.mjs';
 import { fps, sceneLength } from './timing.mjs';
 
@@ -20,7 +22,7 @@ const [work, ...only] = process.argv.slice(2);
 const appUrl = new URL(process.env.APP_URL ?? 'https://lullumi.app/');
 const voice = JSON.parse(readFileSync(join(work, 'voice.json'), 'utf8'));
 const preview = /^\/pr-(\d+)\//.exec(appUrl.pathname)?.[1];
-const key = (name) => (preview ? `lullumi:pr-${preview}:${name}` : `lullumi:${name}`);
+const loginKey = `sb-${new URL(supabaseUrl).hostname.split('.')[0]}-auth-token`;
 const screens = { wide: { width: 1280, height: 720 }, phone: { width: 390, height: 780 } };
 /** Pages filmed at a time: each keeps about one processor busy. */
 const atOnce = 4;
@@ -37,7 +39,7 @@ const family = {
     done: true,
   },
   'reader-settings': { name: 'Mia', grade: '1', sameHelp: 2 },
-  'sb-xqhlijcfpzomfqufpfos-auth-token': JSON.stringify({
+  [loginKey]: JSON.stringify({
     access_token: 'demo-video',
     refresh_token: 'demo-video',
     token_type: 'bearer',
@@ -89,6 +91,7 @@ function setTheStage({ saved, seed }) {
     };
 }
 
+/** Films one clip in a browser window of its own. */
 async function film(browser, name, clip) {
   const size = screens[clip.screen ?? 'wide'];
   const context = await browser.newContext({
@@ -96,7 +99,18 @@ async function film(browser, name, clip) {
     deviceScaleFactor: 2,
     timezoneId: 'America/Los_Angeles',
   });
-  const saved = Object.entries({ ...family, ...clip.saved }).map(([n, v]) => [key(n), v]);
+  try {
+    await filmIn(context, name, clip, size);
+  } finally {
+    await context.close();
+  }
+}
+
+async function filmIn(context, name, clip, size) {
+  const saved = Object.entries({ ...family, ...clip.saved }).map(([n, v]) => [
+    storageKey(n, preview),
+    v,
+  ]);
   await context.addInitScript(setTheStage, { saved, seed: clip.seed ?? 7 });
   const page = await context.newPage();
   page.setDefaultTimeout(8000);
@@ -245,7 +259,6 @@ async function film(browser, name, clip) {
   await clip.act(actor);
   await until(length / fps);
   writeFileSync(join(work, 'frames', `${name}.json`), JSON.stringify(track));
-  await context.close();
 }
 
 const waiting = Object.entries(clips).filter(([name]) => only.length === 0 || only.includes(name));

@@ -19,7 +19,7 @@ python3 scripts/demo-video/cut.py /tmp/demo /tmp/demo/lullumi-demo.mp4
    before it plays (`.jpg`) and its captions as a file (`.vtt`). To check one scene, name it at the
    end: `cut.py /tmp/demo /tmp/demo/lullumi-demo.mp4 hair`.
 
-The top of each script lists what must be installed.
+The top of each script says what must be installed.
 
 ## Changing it
 
@@ -28,6 +28,8 @@ The top of each script lists what must be installed.
 - **What happens on screen:** `clips.mjs`. Buttons are found by the names a screen reader says, so
   filming stops with an error when a button was renamed, is out of sight or is covered.
 - **Pauses:** `timing.mjs`.
+
+The scripts need the builder, starring books, prizes and stickers to be on the site they film.
 
 Watch the whole video after each change: a prize, a made-up story or a book page can come out
 different when the app changes.

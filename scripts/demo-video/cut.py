@@ -59,7 +59,7 @@ def rounded(w, h, radius):
     return np.asarray(big.resize((w, h), Image.LANCZOS), np.float32)[..., None] / 255
 
 
-@lru_cache
+@lru_cache(maxsize=8)
 def ground(boxes, radius):
     """The night sky with a soft glow and a thin light line around each window."""
     picture = sky().copy()
@@ -178,16 +178,15 @@ def wide(scene, at):
 def phones(scene, at):
     """One phone beside its words, or several in a row above them."""
     clips = scene['phones']
+    h, top = (984, 48) if len(clips) == 1 else (860, 64)
+    w = h // 2
     if len(clips) == 1:
-        h, top, xs = 984, 48, [1210]
+        xs = [1210]
     else:
-        h, top = 860, 64
         gap = 52
-        w = h // 2
         # Each rises into place a moment after the one before.
         start = (W - len(clips) * w - (len(clips) - 1) * gap) // 2
         xs = [start + i * (w + gap) for i in range(len(clips))]
-    w = h // 2
     boxes = []
     for i, x in enumerate(xs):
         late = 0 if len(clips) == 1 else (1 - ease((at / FPS - i * 0.28) / 0.55)) * H
@@ -279,7 +278,7 @@ def encoder(path):
 def render(number):
     cv2.setNumThreads(1)
     path = work / f'part-{number:02d}.mp4'
-    before = draw(number - 1, frames_of(number - 1) - 1).astype(np.float32) if number else None
+    before = draw(number - 1, frames_of(number - 1) - 1).astype(np.float32) if number and not only else None
     pipe = encoder(path)
     for at in range(frames_of(number)):
         frame = draw(number, at)
@@ -333,5 +332,6 @@ if __name__ == '__main__':
          '[say]aformat=channel_layouts=stereo[say2];[say2][low]amix=inputs=2:normalize=0[a]',
          '-map', '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '128k', '-t', str(total),
          '-movflags', '+faststart', out])
-    Image.fromarray(draw(1, 100)).save(out.with_suffix('.jpg'), quality=88)
+    hair = next(n for n, s in enumerate(scenes) if s['scene'] == 'hair')
+    Image.fromarray(draw(hair, 100)).save(out.with_suffix('.jpg'), quality=88)
     print(f'{out}: {total:.1f} s, {out.stat().st_size / 1e6:.1f} MB')

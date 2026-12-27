@@ -92,6 +92,7 @@ export const clips = {
       await button(page, '★ Next ★').click();
       await page.waitForTimeout(600);
       await tab(page, 'Magic').click();
+      // On, to load it, and off again.
       await tryAll(page, extra, ['Fire hair', 'Fire hair']);
       await tab(page, 'Outfit').click();
       await page.getByRole('button', { name: /^Outfit sets/ }).click();
@@ -259,17 +260,9 @@ export const clips = {
       await button(page, 'Animals').click();
     },
     async act({ page, tap, until }) {
-      const words = {
-        '🐱': 'cat',
-        '🐶': 'dog',
-        '🐷': 'pig',
-        '🐮': 'cow',
-        '🦊': 'fox',
-        '🦉': 'owl',
-      };
       await until(0.5);
-      const picture = await page.getByLabel('Which word is this?').textContent();
-      await tap(button(page, words[picture]), 0.6);
+      // The first picture is a pig, as long as the luck stays the same.
+      await tap(button(page, 'pig'), 0.6);
     },
   },
   library: {
