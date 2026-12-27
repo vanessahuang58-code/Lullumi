@@ -40,6 +40,7 @@ const isNameSound = (value: unknown): value is NameSound =>
   typeof value === 'object' &&
   value !== null &&
   typeof (value as NameSound).name === 'string' &&
+  typeof (value as NameSound).sound === 'string' &&
   /^[a-z]+$/.test((value as NameSound).sound);
 
 /** The recorded name to say for the child's, if a grown-up picked one for the name as it is now. */

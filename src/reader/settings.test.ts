@@ -1,6 +1,6 @@
 import { describe, expect, it } from '@jest/globals';
 
-import { Bookmark, pageWaits, ReaderSettings } from './settings';
+import { Bookmark, nameSoundOf, pageWaits, ReaderSettings } from './settings';
 
 describe('Bookmark', () => {
   it('keeps a saved place, reading unanswered questions as not yet', () => {
@@ -24,6 +24,24 @@ describe('Bookmark', () => {
       picks: [],
     });
   });
+});
+
+describe('how to say the name', () => {
+  const nameSound = { name: 'Lia', sound: 'leah' };
+
+  it('is kept for the name it was picked for, and no other', () => {
+    expect(ReaderSettings.process({ name: 'Lia', nameSound }).nameSound).toEqual(nameSound);
+    expect(nameSoundOf({ name: ' Lia ', nameSound })).toBe('leah');
+    expect(nameSoundOf({ name: 'Liam', nameSound })).toBeUndefined();
+    expect(nameSoundOf({ name: 'Lia', nameSound: null })).toBeUndefined();
+  });
+
+  it.each(['leah', { name: 'Lia' }, { name: 'Lia', sound: '../x' }, null])(
+    'drops a saved value that is not one (%j)',
+    (saved) => {
+      expect(ReaderSettings.process({ nameSound: saved } as never)).not.toHaveProperty('nameSound');
+    },
+  );
 });
 
 describe('ReaderSettings', () => {

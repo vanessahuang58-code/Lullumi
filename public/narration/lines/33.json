@@ -4,6 +4,6 @@
 "To find something new.": ["fbe1b6521230"],
 "What should the story be about?": ["1e3e68117ee9"],
 "“Goodnight, {name}.": ["b548d07e38e7", 0.15, "{name}."],
-"“I'm so sorry,” says {name}, and realizes something important.": ["5e5cfcbd1b5a", 0.02, "{name}", 0.15, "9083611aab83"],
+"“I'm so sorry,” says {name}, and realizes something important.": ["5e5cfcbd1b5a", 0.02, "{name}", 0.2, "9083611aab83"],
 "": []
 }

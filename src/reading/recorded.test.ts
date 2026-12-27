@@ -149,6 +149,14 @@ describe('partsFor', () => {
     ]);
   });
 
+  it('says a name the way a grown-up picked, whatever its spelling', () => {
+    expect(pathsFor(recorded, 'With Eyva, Mabel laughs.', 'Eyva', 'ava')).toEqual([
+      'f1.mp3',
+      'names/1.json ava',
+      'f2.mp3',
+    ]);
+  });
+
   it('leaves it all to the device when another sentence was not recorded', () => {
     const text = 'Mabel has the hiccups! Something new.';
     expect(partsFor(recorded, text, '')).toEqual([{ words: text }]);
