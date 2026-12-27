@@ -3,6 +3,7 @@
 "It says it all: “Hocus pocus, giggle, grin, let the costume fun begin!”": ["73aa35c98e1e"],
 "One wire!": ["89ae3c963185"],
 "The sky is all swirly, the clock tower is tall, and one little star starts to wobble, then fall.": ["25e96459293f"],
+"Dragon and {name} put the crystal back.": ["659c486bc59b", 0.02, "{name}", 0.05, "c07906776443"],
 "They follow them through the busy market.": ["445d6bc20d6a"],
 "“Yum,” says the snail.": ["e3106e9de8b6"],
 "": []

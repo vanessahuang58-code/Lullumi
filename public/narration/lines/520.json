@@ -4,6 +4,7 @@
 "All the little lamps glow, but Deepa can't.": ["42bd110c6500"],
 "And is it asleep?": ["a63fc76cfad3"],
 "As the sun rises, the grateful queen hands {name} the red button.": ["04dec8915ef6", 0.02, "{name}", 0.02, "fd1cb997ed3f"],
+"As the sun rises, the grateful queen hands {name} the red button.": ["04dec8915ef6", 0.02, "{name}", 0.03, "fd1cb997ed3f"],
 "Every night, Mabel the big sky whale hums a soft song, and {name}’s whole town falls asleep.": ["3d5406076b82", 0.02, "{name}’s", 0.02, "72f9d65d3df1"],
 "HA, HA!": ["4086c70bcb9a"],
 "I’ve been a great beauty.": ["58e2cbd920e8"],

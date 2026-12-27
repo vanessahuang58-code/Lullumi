@@ -8,6 +8,7 @@ import {
   lineFile,
   nameFile,
   nameSlot,
+  nameSlug,
   nameSlots,
   nightStep,
   partsFor,
@@ -23,6 +24,8 @@ import { namesIn, recordingOf } from './stitch';
 export interface Narration {
   readonly time: TimeOfDay;
   readonly name: string;
+  /** The recorded name to say for it, where a grown-up picked how it sounds. */
+  readonly nameSound?: string;
   /** The page showing and how many there are, so night's voice settles as the book goes on. */
   readonly page: number;
   readonly pages: number;
@@ -107,7 +110,7 @@ export function prepareNarration(text: string, asWritten = false): Promise<void>
 export async function prepareName(): Promise<void> {
   if (!hasRecordings || typeof fetch !== 'function') return;
   if (!fetched.has(namesFile)) await fetchList(namesFile, keepNames);
-  const { name } = narration;
+  const name = narration.nameSound ?? narration.name;
   // One at a time, so the most common one is there first.
   for (const slot of nameSlots) {
     const file = nameFile(names, name, slot);
@@ -117,7 +120,14 @@ export async function prepareName(): Promise<void> {
 
 /** What says `text`, in order: recordings where there are any, else words for the device. */
 export function partsOf(text: string): readonly Part[] {
-  return partsFor({ lines, ...names }, text, narration.name);
+  return partsFor({ lines, ...names }, text, narration.name, narration.nameSound);
+}
+
+/** Says a recorded name on its own, plainly, or runs `onError` if there is no recording of it. */
+export function sayName(name: string, onError: () => void): void {
+  const file = nameFile(names, name, `${nameSlot}.`);
+  if (file === undefined) onError();
+  else playClips([{ file, key: `${nameSlug(name)}-end`, pause: 0 }], { onError });
 }
 
 /**

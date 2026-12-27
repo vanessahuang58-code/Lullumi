@@ -24,6 +24,7 @@ import {
   type Sticker,
 } from '@/modes/treasure';
 import { useClock, useTimeOfDay } from '@/modes/useMode';
+import { NameSoundBox } from '@/nameSound/NameSoundBox';
 import { canPrint } from '@/print/printBook';
 import { PrintSetup } from '@/print/PrintSetup';
 import type { Narration } from '@/reading/recordedVoice';
@@ -70,6 +71,8 @@ import {
   type ReaderSettingsValues,
   type Telling,
   nameMaxLength,
+  nameSoundOf,
+  type NameSound,
 } from './settings';
 import {
   bookSteps,
@@ -265,7 +268,8 @@ function BookFlow({
   }
 
   const name = hero.name.trim();
-  useStoryteller(night ? 'night' : 'day', name);
+  const nameSound = nameSoundOf(hero);
+  useStoryteller(night ? 'night' : 'day', name, nameSound);
 
   if (place.at === 'cover' && asleep) {
     return <StoriesAsleep name={name} count={tonight.finished} />;
@@ -277,6 +281,11 @@ function BookFlow({
         book={book}
         hero={hero}
         onHeroChange={(more) => setChanges((earlier) => ({ ...earlier, ...more }))}
+        onNameSound={(nameSound) => {
+          setChanges((earlier) => ({ ...earlier, nameSound }));
+          // Kept at once, as the box says so, even if no book is opened after.
+          void ctrl.fetch(saveReaderSettings, { nameSound });
+        }}
         known={settings.name !== ''}
         resumeAt={resumeAt}
         night={night}
@@ -584,6 +593,7 @@ function BookFlow({
       <Narrator
         time={night ? 'night' : 'day'}
         name={name}
+        nameSound={nameSound}
         page={steps.slice(0, current).filter((step) => step.kind === 'page').length}
         pages={pages.length}
         text={narration}
@@ -617,6 +627,7 @@ function BookFlow({
 function Narrator({
   time,
   name,
+  nameSound,
   page,
   pages,
   text,
@@ -639,7 +650,10 @@ function Narrator({
 }) {
   const read = useEffectEvent(onRead);
   // Before the reading below, so its words come as they should at this time of day.
-  useEffect(() => narrateAs({ time, name, page, pages }), [time, name, page, pages]);
+  useEffect(
+    () => narrateAs({ time, name, nameSound, page, pages }),
+    [time, name, nameSound, page, pages],
+  );
   useRecordings(soon, true);
   useEffect(() => {
     if (text === undefined) return;
@@ -723,6 +737,7 @@ function Cover({
   book,
   hero,
   onHeroChange,
+  onNameSound,
   known,
   resumeAt,
   night,
@@ -733,6 +748,7 @@ function Cover({
   readonly book: Book;
   readonly hero: ReaderSettingsValues;
   readonly onHeroChange: (changes: Partial<ReaderSettingsValues>) => void;
+  readonly onNameSound: (nameSound: NameSound | null) => void;
   /** Setup or an earlier book already saved the child's name, so the cover doesn't ask again. */
   readonly known: boolean;
   /** The step a bookmark saved, or 0 for none. */
@@ -801,6 +817,9 @@ function Cover({
               worryText={copy.tellAGrownUp}
               tuckedAwayText={copy.tuckedAway}
             />
+            {(book.language ?? 'en') === 'en' ? (
+              <NameSoundBox name={hero.name} value={hero.nameSound} onChange={onNameSound} />
+            ) : null}
 
             <Choices
               label={copy.schoolGrade}

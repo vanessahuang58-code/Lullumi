@@ -12,6 +12,7 @@
 "What Homer is like.": ["8b36498c42ea"],
 "What luck!": ["075780cd207b"],
 "When {name} reaches in to grab it, sparkles swirl around.": ["{name}", 0.02, "d3ae7d220230"],
+"When {name} reaches in to grab it, sparkles swirl around.": ["70495973c6f1", 0.02, "{name}", 0.02, "e5b7e9942ede"],
 "adventure": ["af49c2e75975"],
 "“Everyone carries a spark, dear.": ["c38e94395cec"],
 "“Hold your breath!” calls the lighthouse keeper.": ["3a2f294cb551"],

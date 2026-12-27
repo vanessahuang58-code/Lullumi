@@ -10,7 +10,7 @@
 "She hums a deep, soft song, “Hmmm, hmmm,” that rolls over the rooftops like a warm blanket being shaken out, and one by one, every window goes dark as the whole town settles down to sleep.": ["49ffdefb2273"],
 "The dog zooms out of the room like a furry rocket.": ["cf16bde4cc29"],
 "The lantern needs a spark.": ["4c69a94bd1c2"],
-"When {name} reaches in to grab it, golden sparkles swirl all around.": ["e1fe543e4eaa", 0.02, "{name}", 0.02, "755dd3f59dd1"],
+"When {name} reaches in to grab it, golden sparkles swirl all around.": ["e1fe543e4eaa", 0.02, "{name}", 0.05, "755dd3f59dd1"],
 "tomato": ["0129ce5a4413"],
 "": []
 }

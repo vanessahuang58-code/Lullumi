@@ -11,7 +11,7 @@
 "The fox is Lumi.": ["ba8f92ca58cf"],
 "This is the mud, and it’s up to the knee.": ["a2367ba2fb35"],
 "What does this word mean?": ["dc011f463a03"],
-"When {name} explains that it's actually a star, everyone laughs so hard that the swing wobbles.": ["{name}", 0.02, "518076d810b4"],
+"When {name} explains that it's actually a star, everyone laughs so hard that the swing wobbles.": ["17b8b4d5c620", 0.02, "{name}", 0.02, "4bcf0754371d"],
 "{name} has a very unusual hobby: collecting clouds in glass jars!": ["{name}", 0.02, "ffbc92774649"],
 "": []
 }

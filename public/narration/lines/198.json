@@ -9,6 +9,7 @@
 "To be still and relax.": ["d0056f225bb1"],
 "{name} drapes a soft blanket over Wobble.": ["{name}", 0.02, "df56e52f9d9e"],
 "“Come back every Halloween, {name}!” they cheer from the doorway.": ["876ae6c448be", 0.15, "{name}.", 0.32, "3a273251c3c0"],
+"“Come back every Halloween, {name}!” they cheer from the doorway.": ["876ae6c448be", 0.15, "{name}.", 0.34, "3a273251c3c0"],
 "“I've been keeping this egg warm all night!” it hoots.": ["44e039ba584b"],
 "": []
 }

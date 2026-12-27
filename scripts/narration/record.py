@@ -423,6 +423,23 @@ def record_names(names, out, log):
         json.dump(clips, open(path, 'w'))
 
 
+# How the name listener (src/nameSound/) writes each sound of the voice, longest first.
+ARPABET = {
+    'dʒ': 'JH', 'tʃ': 'CH', 'ɜːɹ': 'ER', 'ɜː': 'ER', 'ɚ': 'ER', 'aɪ': 'AY', 'aʊ': 'AW', 'eɪ': 'EY',
+    'oʊ': 'OW', 'ɔɪ': 'OY', 'iə': 'IY AH', 'i': 'IY', 'u': 'UW', 'ɑ': 'AA', 'ɔ': 'AO', 'o': 'OW',
+    'ᵻ': 'IH', 'ɪ': 'IH', 'ʊ': 'UH', 'ɛ': 'EH', 'e': 'EY', 'æ': 'AE', 'ʌ': 'AH', 'ə': 'AH', 'ɐ': 'AH',
+    'a': 'AA', 'b': 'B', 'd': 'D', 'ð': 'DH', 'f': 'F', 'ɡ': 'G', 'h': 'HH', 'j': 'Y', 'k': 'K',
+    'l': 'L', 'm': 'M', 'n': 'N', 'ŋ': 'NG', 'p': 'P', 'ɹ': 'R', 'r': 'R', 's': 'S', 'ʃ': 'SH',
+    't': 'T', 'ɾ': 'T', 'θ': 'TH', 'v': 'V', 'w': 'W', 'x': 'K', 'z': 'Z', 'ʒ': 'ZH',
+}
+
+
+def name_sounds(name):
+    """The name's speech sounds as the name listener hears them: Mia is M IY AH."""
+    said = re.sub('[ˈˌ]', '', phonemes(f'{name}.'))
+    return ' '.join(ARPABET[sound] for sound in re.findall('|'.join(ARPABET), said))
+
+
 def line_file(sentence):
     """Which file of the list holds a sentence, as lineFile in recorded.ts."""
     value = 2166136261
@@ -502,6 +519,13 @@ def pack_names(out, app):
         json.dump({'names': names, 'namesPerFile': NAMES_PER_FILE}, file, ensure_ascii=False,
                   separators=(',', ':'))
         file.write('\n')
+    # What the name listener looks a name up by, in the list's order.
+    with open(f'{app}/name-sounds.json', 'w') as file:
+        # Two spellings can share a slug (Zoe, Zoë); the first is the one with a recording.
+        first = {}
+        for name in names:
+            first.setdefault(name_slug(name), name_sounds(name))
+        json.dump(first, file, separators=(',', ':'))
     print(len(names), 'names')
 
 

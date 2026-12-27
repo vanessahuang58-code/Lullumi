@@ -9,7 +9,7 @@
 "There goes the bakery, bread shelf and all!": ["2158687dc606"],
 "There’s all kinds of sads, Bolt, and each one is its own.”": ["610fa1466968"],
 "Yum!": ["71dcaf489707"],
-"{name} picks them, one, two, three!": ["{name}", 0.02, "2a14ebcd665e"],
+"{name} picks them, one, two, three!": ["{name}", 0.05, "2a14ebcd665e"],
 "“We must get it before sunrise!”": ["c56c9e6808b5"],
 "“Wow, a real dinosaur!” says {name}.": ["e447be532d3a", 0.02, "{name}."],
 "": []

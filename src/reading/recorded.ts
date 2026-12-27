@@ -133,9 +133,15 @@ export interface Part {
  * What says `text`, in order: its recordings, with the device's voice for only
  * the sentences that say a name with no recording. If any other sentence was
  * not recorded, the device says it all, so voices don't take turns on a page.
+ * `said` is the recorded name to say for `name`, where a grown-up picked another.
  */
-export function partsFor(recorded: Recorded, text: string, name: string): readonly Part[] {
-  const nameKnown = nameFile(recorded, name, nameSlot) !== undefined;
+export function partsFor(
+  recorded: Recorded,
+  text: string,
+  name: string,
+  said = name,
+): readonly Part[] {
+  const nameKnown = nameFile(recorded, said, nameSlot) !== undefined;
   const parts: { words: string; clips?: Clip[] }[] = [];
   for (const sentence of slottedSentences(text, name)) {
     const printed = sentence.replaceAll(nameSlot, () => name);
@@ -158,11 +164,11 @@ export function partsFor(recorded: Recorded, text: string, name: string): readon
         continue;
       }
       const slot = slotKeys[piece];
-      const file = slot === undefined ? undefined : nameFile(recorded, name, piece);
+      const file = slot === undefined ? undefined : nameFile(recorded, said, piece);
       part.clips.push(
         file === undefined
           ? { file: `${piece}.mp3`, pause }
-          : { file, key: `${nameSlug(name)}${slot}`, pause },
+          : { file, key: `${nameSlug(said)}${slot}`, pause },
       );
       pause = 0;
     }

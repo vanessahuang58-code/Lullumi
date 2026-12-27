@@ -14,5 +14,6 @@
 "Up go Rosie and {name}.": ["e23793c8405d", 0.02, "{name}."],
 "{name} peeks with one eye and sees a faint sparkle in the doorway.": ["{name}", 0.05, "4e15781e9a3d"],
 "{name} tells the teacher the whole true story, then draws brand-new homework: a picture of the happy dinosaur family.": ["{name}", 0.02, "4333d7d5267c"],
+"{name} tells the teacher the whole true story, then draws brand-new homework: a picture of the happy dinosaur family.": ["{name}", 0.03, "4333d7d5267c"],
 "": []
 }

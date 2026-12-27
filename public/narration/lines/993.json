@@ -9,5 +9,6 @@
 "When {name} reaches in to retrieve it, golden sparkles swirl all around like pollen in sunlight.": ["d88c3685b7e2", 0.02, "{name}", 0.02, "cf8988ab68c1"],
 "When {name} reaches in, whoosh!": ["{name}", 0.02, "54ef60bac57d"],
 "“We’re sorry we said ‘beast.’” “You knock,” they tell him.": ["45543ccd46ba"],
+"When {name} reaches in, whoosh!": ["fd4b1e6ee745", 0.02, "{name}", 0.05, "e8dc9b7b0bb3"],
 "": []
 }

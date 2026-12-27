@@ -2,6 +2,7 @@
 "A tiny, very hungry dinosaur eats the homework, then the breakfast, then the backpack.": ["0264357bfbe7"],
 "And my paws hurt!": ["a72f26556453"],
 "At the top, the dewdrop is too far for {name} or Sir Dot to reach.": ["da6b47db1a9b", 0.02, "{name}", 0.02, "2e492fe595fa"],
+"At the top, the dewdrop is too far for {name} or Sir Dot to reach.": ["da6b47db1a9b", 0.02, "{name}", 0.22, "2e492fe595fa"],
 "Frankie laughs.": ["3d9ba00b277a"],
 "How big or small something is.": ["be59580db4a5"],
 "One big swish, {name}!": ["6204fea4240f", 0.15, "{name}."],

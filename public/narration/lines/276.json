@@ -7,5 +7,6 @@
 "What should {name} shout to test the echo: “Hello!” or a silly “Banana!”?": ["b9347621862b", 0.02, "{name}", 0.02, "a4596fd2feed"],
 "When {name} explains, everyone laughs so hard that the swing wobbles.": ["{name}", 0.02, "97329759ea45"],
 "Wobble, wobble, made it!": ["c804566f36e7"],
+"When {name} explains, everyone laughs so hard that the swing wobbles.": ["c3f66bd3052d", 0.02, "{name}", 0.02, "b705904cab22"],
 "": []
 }

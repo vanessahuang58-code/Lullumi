@@ -3,6 +3,7 @@
 "The pan’s nice and hot.": ["e93de7946656"],
 "When {name} reaches in to grab it, sparkles swirl all around.": ["{name}", 0.02, "3ce93d143b48"],
 "Whizz!": ["36ca801a6747"],
+"When {name} reaches in to grab it, sparkles swirl all around.": ["0e7532eefd7f", 0.02, "{name}", 0.02, "6411dd544f8c"],
 "“Beep boop!": ["115003504a56"],
 "": []
 }
