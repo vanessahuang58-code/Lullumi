@@ -125,18 +125,20 @@ export const world = {
 
 /**
  * Books whose pictures show the hero a visitor makes, in the front page's order.
- * The first has its own page to make the hero on.
+ * The first has its own page to make the hero on. The boldest looks come next, each unlike
+ * the one before it.
  */
 export const starringBooks: readonly string[] = [
   'sock-monster-who-wanted-a-pair',
   'hush-goes-the-wheat',
-  'easter-egg-mystery',
-  'captain-whiskers',
-  'haunted-house-pumpkin-street',
   'mermaid-who-lost-her-voice',
+  'easter-egg-mystery',
+  'why-do-we-sleep',
   'robot-who-couldnt-follow-instructions',
-  'moonmoths-lost-lullaby',
   'great-jelly-wobble',
+  'haunted-house-pumpkin-street',
+  'moonmoths-lost-lullaby',
+  'captain-whiskers',
   'great-galaxy-bubble',
   'dinosaur-who-ate-the-homework',
   'collected-clouds',

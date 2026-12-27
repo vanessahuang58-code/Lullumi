@@ -17,8 +17,11 @@ def drawn(B, st, c):
 
 
 def look(B, p, st, c, t, g):
-    O, at = B.O, B.AT[p]
+    O = B.O
     b = cv2.imread(f"{O}bald{p}.png")
+    if p in getattr(B, "PLACES", {}):
+        return toon.toned(B, p, b, t)[0].clip(0, 255).astype(np.uint8)
+    at = B.AT[p]
     near, hand, hero = [
         cv2.imread(f"{O}{n}{p}.png", 0).astype(np.float32) / 255 for n in ("near", "hand", "hero")
     ]

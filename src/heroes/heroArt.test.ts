@@ -85,6 +85,15 @@ describe('HeroArt', () => {
     expect(art.layers(1, look)).toHaveLength(1);
   });
 
+  it('gives an arm or a leg alone on a page the child’s skin', () => {
+    const pieces = { ...drawings.pieces, 'skin-02-3': 'leg' };
+    const knee = new HeroArt('moon', { ...drawings, pieces, pages: [page, { skin: box }] });
+    expect(knee.layers(1, { ...look, skin: 3 }).map(({ source }) => source)).toEqual([
+      expect.stringContaining('.q.webp'),
+      expect.stringContaining('.leg.webp'),
+    ]);
+  });
+
   it('shows looks on the cover, or on a page with the child if the cover has none', () => {
     const later = { ...drawings, views: { ...drawings.views, whole: [2, 0, 0, 1200] } };
     expect(art.showPage).toBe(0);

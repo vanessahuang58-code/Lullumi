@@ -31,4 +31,5 @@ export const heroBooks: ReadonlyMap<string, () => Drawn> = new Map([
     'robot-who-couldnt-follow-instructions',
     () => drawn(import('./robot-who-couldnt-follow-instructions.json')),
   ],
+  ['why-do-we-sleep', () => drawn(import('./why-do-we-sleep.json'))],
 ]);

@@ -67,7 +67,7 @@ def page(p):
     if flip:
         for b in [
             *(pg[k] for k in ("skin", "near", "hand") if k in pg),
-            *sum(pg["back"].values(), []),
+            *sum(pg.get("back", {}).values(), []),
         ]:
             b[0] = W - b[0] - b[2]
         pg["mirrored"] = True
@@ -75,6 +75,14 @@ def page(p):
 
 
 def _page(p, save):
+    if p in getattr(B, "PLACES", {}):
+        a = cv2.imread(O + f"bald{p}.png")
+        save(f"page-{p:02d}", a, 88)
+        b = crop(cv2.imread(O + f"skin{p}.png", 0))
+        for i in range(len(TONES)):
+            k, m = toon.toned(B, p, a, i)
+            save(f"skin-{p:02d}-{i}", cut(k, soft(m), b))
+        return {"skin": box(b)}
     if p not in AT:
         save(f"page-{p:02d}", cv2.imread(B.B % p), 90)
         return {}

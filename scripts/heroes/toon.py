@@ -15,6 +15,7 @@ import hair
 import clay
 import cloth
 import crayon
+import scratch
 import yarn
 from hair import col, spline
 from skin import recolor, TONES
@@ -377,7 +378,8 @@ def skinmask(B, p, b):
 
 def toned(B, p, b, t):
     """The page with the child's skin in a tone, and the mask it used."""
-    x, y = put(B.BASE_AT, B.AT[p]).astype(int)
+    places = getattr(B, "PLACES", {})
+    x, y = places[p] if p in places else put(B.BASE_AT, B.AT[p]).astype(int)
     base = np.median(b[y - 8 : y + 8, x - 8 : x + 8].reshape(-1, 3), 0)
     dark = sum(int(TONES[t][i : i + 2], 16) for i in (0, 2, 4)) < base.sum() + 20
     f = f"{B.O}{'deep' if dark else 'skin'}{p}.png"
@@ -432,9 +434,24 @@ def pieces(B, p, b, m, keep):
         cv2.imwrite(f"{B.O}{name}{p}.png", (soft(q) * 255).astype(np.uint8))
 
 
+def limb(B, p):
+    """A page with an arm or a leg of the child, but no head: only its skin changes."""
+    a = cv2.imread(B.B % p)
+    cv2.imwrite(f"{B.O}bald{p}.png", a)
+    m = B.limbs(p, a) & B.tan(*hsv(a))
+    if hasattr(B, "rind"):
+        # and the light along its edge
+        m |= poly(B.NECK[p], a.shape[:2]) & B.rind(*hsv(a))
+    m = soft(m)
+    cv2.imwrite(f"{B.O}skin{p}.png", (m * 255).astype(np.uint8))
+
+
 def make(B, pages):
     os.makedirs(B.O, exist_ok=True)
     for p in pages:
+        if p in getattr(B, "PLACES", {}):
+            limb(B, p)
+            continue
         o, S, keep, _ = bald(B, p)
         cv2.imwrite(f"{B.O}bald{p}.png", o)
         cv2.imwrite(f"{B.O}S{p}.png", S.astype(np.uint8) * 255)
@@ -581,6 +598,8 @@ class Hair:
             hair.Sheet = cloth.sheet(me, SIDE, Z)
         elif hasattr(me.B, "CRAYON"):
             hair.Sheet = crayon.sheet(me, Sheet, Z)
+        elif hasattr(me.B, "SCRATCH"):
+            hair.Sheet = scratch.sheet(me, Sheet, Z)
         hair.INK = me.B.INK
         try:
             back, front = {**hair.STYLES, "puffs": self.puffs, "long": self.long}[style]()
