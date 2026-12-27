@@ -65,8 +65,11 @@ export function splitShared(files, base) {
   };
 }
 
-/** Packs files into bundles as cloudflare/publish.js reads them: a line of JSON, then the contents. */
-export function bundles(files, maxFiles = 100, maxBytes = 5_000_000) {
+/**
+ * Packs files into bundles as cloudflare/publish.js reads them: a line of JSON, then the contents.
+ * More files in one would take the publisher longer than the free plan lets it work on a request.
+ */
+export function bundles(files, maxFiles = 50, maxBytes = 5_000_000) {
   const groups = [];
   // The first file starts the first group.
   let bytes = Infinity;

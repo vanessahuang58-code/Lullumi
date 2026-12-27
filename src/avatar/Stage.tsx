@@ -160,7 +160,9 @@ export function Stage({
         !friendOnly &&
           look.kid === 'boy' && {
             transformOrigin: `${friendSpot.x}px ${friendSpot.y}px`,
-            transform: [{ translateX: behind ? -48 : -42 }, { scale: 0.72 }],
+            transform: behind
+              ? [{ translateX: -56 }, { scale: 0.64 }]
+              : [{ translateX: -42 }, { scale: 0.72 }],
           },
         friendOnly && {
           transformOrigin: `${friendSpot.x}px ${friendSpot.y}px`,

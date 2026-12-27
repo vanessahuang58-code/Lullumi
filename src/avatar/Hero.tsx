@@ -78,9 +78,20 @@ const blinkFor = (h: number) =>
     '70.2%': { height: 0 },
     '100%': { height: 0 },
   });
-const blinks: Readonly<Record<Kid, ReturnType<typeof blinkFor>>> = {
-  girl: blinkFor(kidLayers.girl.face[3]),
-  boy: blinkFor(kidLayers.boy.face[3]),
+/** Each eye's lid, as [x, y, w, h] on the face. One window over both would shut the higher eye first. */
+const eyelids = {
+  girl: [
+    [0, 35, 82, 61],
+    [82, 18, 66, 59],
+  ],
+  boy: [
+    [0, 31, 86, 61],
+    [86, 19, 70, 58],
+  ],
+} as const satisfies Readonly<Record<Kid, unknown>>;
+const blinks = {
+  girl: eyelids.girl.map(([, , , h]) => blinkFor(h)),
+  boy: eyelids.boy.map(([, , , h]) => blinkFor(h)),
 };
 
 /** What each frame of a sheet holds, top to bottom. White shapes are tinted to a picked colour. */
@@ -319,7 +330,6 @@ function Head({
     box: jawBox[look.kid],
     count: jawFrame.count,
   };
-  const lidBox = [0, 0, box[2], box[3]] as const;
   const underHair = hairOverLobe[kidLayers[look.kid].hair[look.hairStyle]!];
   return (
     <>
@@ -347,27 +357,30 @@ function Head({
         at={mouth[look.kid]}
         scale={1}
       />
-      {still ? null : (
-        <Animated.View
-          pointerEvents="none"
-          style={{
-            position: 'absolute',
-            left: box[0],
-            top: box[1],
-            width: box[2],
-            height: 0,
-            overflow: 'hidden',
-            animationName: blinks[look.kid],
-            animationDuration: '7.4s',
-            animationDelay: '1.2s',
-            animationIterationCount: 'infinite',
-            animationTimingFunction: 'ease-in-out',
-          }}
-        >
-          <Frame {...paint} box={lidBox} index={faceFrame.lids} tint={skin} />
-          <Frame {...paint} box={lidBox} index={faceFrame.lashes} />
-        </Animated.View>
-      )}
+      {still
+        ? null
+        : eyelids[look.kid].map(([x, y, w], eye) => (
+            <Animated.View
+              key={x}
+              pointerEvents="none"
+              style={{
+                position: 'absolute',
+                left: box[0] + x,
+                top: box[1] + y,
+                width: w,
+                height: 0,
+                overflow: 'hidden',
+                animationName: blinks[look.kid][eye],
+                animationDuration: '7.4s',
+                animationDelay: '1.2s',
+                animationIterationCount: 'infinite',
+                animationTimingFunction: 'ease-in-out',
+              }}
+            >
+              <Frame {...paint} box={[-x, -y, box[2], box[3]]} index={faceFrame.lids} tint={skin} />
+              <Frame {...paint} box={[-x, -y, box[2], box[3]]} index={faceFrame.lashes} />
+            </Animated.View>
+          ))}
     </>
   );
 }
