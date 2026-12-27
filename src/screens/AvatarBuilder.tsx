@@ -639,7 +639,7 @@ function KidChoices({
         />
       );
     case 'Outfit': {
-      const all = ownOutfits(kid, own);
+      const all = ownOutfits(kid, own, look.outfit);
       const sets = all.filter((i) => layers.outfits[i]!.set);
       const tops = all.filter((i) => !layers.outfits[i]!.set);
       const loose = looseBottoms(kid);
@@ -736,6 +736,13 @@ function KidChoices({
       );
     }
     case 'Shoes': {
+      const outfit = layers.outfits[look.outfit]!;
+      if (outfit.shod)
+        return (
+          <Text role="body" style={styles.ownColors}>
+            {`The ${outfit.name.toLowerCase()} set comes with its own shoes.`}
+          </Text>
+        );
       return (
         <>
           <Choices

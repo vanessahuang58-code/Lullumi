@@ -58,7 +58,7 @@ export function TryOn({
       : wearing;
   const missing = item.price - stars;
   const [title, line] = got
-    ? ['It’s yours!', `You got the ${item.name}. Find it any time where you make your character.`]
+    ? ['It’s yours!', `${item.name}: find it any time where you make your character.`]
     : owned
       ? [item.name, 'This one is already yours.']
       : missing > 0
@@ -66,7 +66,7 @@ export function TryOn({
         : asking
           ? [
               `Trade ${starWords(item.price)}?`,
-              `You get the ${item.name}, and have ${starWords(-missing)} left.`,
+              `${item.name}. You will have ${starWords(-missing)} left.`,
             ]
           : [item.name, `It costs ${starWords(item.price)}.`];
   const size = Math.min(300, window.width - 88, window.height * 0.42);

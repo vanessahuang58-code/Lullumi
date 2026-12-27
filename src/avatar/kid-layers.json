@@ -108,6 +108,13 @@
         "box": [114.0, 162.0, 186.0, 206.0]
       },
       {
+        "name": "Leather jacket",
+        "color": "#34303B",
+        "bottom": "Skinny jeans",
+        "shoes": "Lace-up boots",
+        "box": [108.0, 160.0, 184.0, 208.0]
+      },
+      {
         "name": "Star dress",
         "color": "#4B4F8F",
         "bottom": null,
@@ -176,6 +183,59 @@
         "set": true,
         "own": true,
         "box": [116.0, 162.0, 184.0, 270.0]
+      },
+      {
+        "name": "Pink princess gown",
+        "color": "#F0B9BC",
+        "bottom": null,
+        "shoes": "Bow flats",
+        "set": true,
+        "own": true,
+        "bare": true,
+        "box": [86.0, 162.0, 238.0, 340.0]
+      },
+      {
+        "name": "Golden ball gown",
+        "color": "#F3CF7E",
+        "bottom": null,
+        "shoes": "Bow flats",
+        "set": true,
+        "own": true,
+        "bare": true,
+        "box": [84.0, 162.0, 244.0, 340.0]
+      },
+      {
+        "name": "Starry ball gown",
+        "color": "#A9CDE8",
+        "bottom": null,
+        "shoes": "Bow flats",
+        "set": true,
+        "own": true,
+        "bare": true,
+        "box": [78.0, 162.0, 258.0, 350.0]
+      },
+      {
+        "name": "Ocean gown",
+        "color": "#4E9FA6",
+        "bottom": null,
+        "shoes": "Bow flats",
+        "set": true,
+        "own": true,
+        "bare": true,
+        "shoeColor": "#3E8E8C",
+        "from": "prize",
+        "box": [56.0, 162.0, 272.0, 344.0]
+      },
+      {
+        "name": "Moon hero",
+        "color": "#9A78B8",
+        "bottom": null,
+        "shoes": "Bow flats",
+        "set": true,
+        "own": true,
+        "shod": true,
+        "from": "shop",
+        "box": [68.0, 162.0, 254.0, 402.0]
       }
     ],
     "face": [144.0, 70.0, 148.0, 116.0],
@@ -304,7 +364,7 @@
       {
         "name": "Wide jeans",
         "color": "#5E7FB0",
-        "box": [130.0, 256.0, 154.0, 250.0]
+        "box": [130.0, 254.0, 154.0, 252.0]
       },
       {
         "name": "Joggers",
@@ -326,6 +386,12 @@
         "color": "#4A4458",
         "slim": true,
         "box": [144.0, 250.0, 128.0, 252.0]
+      },
+      {
+        "name": "Skinny jeans",
+        "color": "#6E8FBF",
+        "slim": true,
+        "box": [136.0, 260.0, 134.0, 246.0]
       },
       {
         "name": "Ruffle skirt",
@@ -507,6 +573,56 @@
         "box": [68.0, 218.0, 214.0, 250.0]
       },
       {
+        "name": "Leather jacket",
+        "color": "#34303B",
+        "bottom": "Skinny jeans",
+        "shoes": "High-tops",
+        "pocket": true,
+        "box": [66.0, 218.0, 218.0, 246.0]
+      },
+      {
+        "name": "Tropical shirt",
+        "color": "#232C4A",
+        "bottom": "Linen pants",
+        "shoes": "Loafers",
+        "own": true,
+        "pocket": true,
+        "box": [66.0, 218.0, 214.0, 242.0]
+      },
+      {
+        "name": "Striped polo",
+        "color": "#B5483F",
+        "bottom": "Pleated shorts",
+        "shoes": "White sneakers",
+        "pocket": true,
+        "box": [70.0, 218.0, 210.0, 242.0]
+      },
+      {
+        "name": "Slate suit jacket",
+        "color": "#5F7288",
+        "bottom": "Suit pants",
+        "shoes": "Loafers",
+        "pocket": true,
+        "bottomColor": "#5F7288",
+        "box": [68.0, 218.0, 214.0, 248.0]
+      },
+      {
+        "name": "Cable sweater",
+        "color": "#B3262E",
+        "bottom": "Slacks",
+        "shoes": "Adventure boots",
+        "pocket": true,
+        "box": [68.0, 218.0, 216.0, 248.0]
+      },
+      {
+        "name": "Turtleneck",
+        "color": "#2B2832",
+        "bottom": "Checked trousers",
+        "shoes": "Loafers",
+        "pocket": true,
+        "box": [68.0, 218.0, 214.0, 248.0]
+      },
+      {
         "name": "Wolf polo look",
         "color": "#2B3557",
         "bottom": "Rolled chinos",
@@ -535,12 +651,63 @@
         "box": [52.0, 218.0, 260.0, 292.0]
       },
       {
+        "name": "Windbreaker",
+        "color": "#4F9190",
+        "bottom": "Striped joggers",
+        "shoes": "Chunky sneakers",
+        "own": true,
+        "pocket": true,
+        "box": [46.0, 212.0, 260.0, 296.0]
+      },
+      {
+        "name": "Puffer vest",
+        "color": "#EE9A4B",
+        "bottom": "Long shorts",
+        "shoes": "High-tops",
+        "own": true,
+        "pocket": true,
+        "box": [46.0, 216.0, 260.0, 298.0]
+      },
+      {
+        "name": "Orange tracksuit",
+        "color": "#F0923F",
+        "bottom": null,
+        "shoes": "White sneakers",
+        "set": true,
+        "own": true,
+        "pocket": true,
+        "shoeColor": "#6FA6D6",
+        "box": [46.0, 212.0, 260.0, 448.0]
+      },
+      {
         "name": "Basketball set",
         "color": "#D9534A",
         "bottom": "Basketball shorts",
         "shoes": "White sneakers",
         "set": true,
         "box": [44.0, 218.0, 270.0, 282.0]
+      },
+      {
+        "name": "Star hero",
+        "color": "#33507E",
+        "bottom": null,
+        "shoes": "White sneakers",
+        "set": true,
+        "own": true,
+        "shod": true,
+        "from": "shop",
+        "box": [6.0, 232.0, 342.0, 490.0]
+      },
+      {
+        "name": "Wizard student",
+        "color": "#3A383E",
+        "bottom": null,
+        "shoes": "Loafers",
+        "set": true,
+        "own": true,
+        "shod": true,
+        "from": "shop",
+        "box": [32.0, 218.0, 316.0, 504.0]
       }
     ],
     "face": [111.0, 128.0, 156.0, 114.0],
@@ -597,6 +764,11 @@
         "color": "#A9713F",
         "boots": true,
         "box": [66.0, 576.0, 292.0, 152.0]
+      },
+      {
+        "name": "Chunky sneakers",
+        "color": "#EFE3CE",
+        "box": [76.0, 576.0, 268.0, 146.0]
       },
       {
         "name": "Rain boots",
@@ -695,6 +867,28 @@
         "box": [88.0, 372.0, 202.0, 286.0]
       },
       {
+        "name": "Skinny jeans",
+        "color": "#6E8FBF",
+        "slim": true,
+        "box": [94.0, 374.0, 188.0, 286.0]
+      },
+      {
+        "name": "Pleated shorts",
+        "color": "#F7F3E8",
+        "bare": true,
+        "box": [96.0, 370.0, 184.0, 200.0]
+      },
+      {
+        "name": "Linen pants",
+        "color": "#F5F1E8",
+        "box": [90.0, 372.0, 198.0, 286.0]
+      },
+      {
+        "name": "Checked trousers",
+        "color": "#8E8E98",
+        "box": [88.0, 374.0, 202.0, 286.0]
+      },
+      {
         "name": "Joggers",
         "color": "#4A4A55",
         "box": [88.0, 368.0, 200.0, 292.0]
@@ -710,6 +904,17 @@
         "color": "#33363F",
         "bare": true,
         "box": [96.0, 372.0, 184.0, 190.0]
+      },
+      {
+        "name": "Striped joggers",
+        "color": "#3B3B42",
+        "box": [88.0, 412.0, 202.0, 248.0]
+      },
+      {
+        "name": "Long shorts",
+        "color": "#35343A",
+        "bare": true,
+        "box": [86.0, 414.0, 206.0, 208.0]
       },
       {
         "name": "Rolled chinos",

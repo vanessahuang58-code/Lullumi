@@ -2,7 +2,7 @@ import { Endpoint, Entity } from '@data-client/endpoint';
 
 import { wearOutfit, type LookValues } from '@/avatar/look';
 import { accessories, accessoriesFor, kidLayers, type Kid } from '@/avatar/options';
-import { shopHair, shopOutfits } from '@/avatar/shopItems';
+import { shopHair, shopOutfits, shopSets } from '@/avatar/shopItems';
 import { savedGoals, starsEarned } from '@/goals/goals';
 import { prizeKey, wearPrize } from '@/prizes/prizes';
 import { savedBook } from '@/stickers/stickers';
@@ -24,6 +24,7 @@ export const shopItems: readonly ShopItem[] = [
     price ? [{ kind: 'accessory', name, price }] : [],
   ),
   ...shopHair.map(({ name, price }): ShopItem => ({ kind: 'hair', name, price })),
+  ...Object.entries(shopSets).map(([name, price]): ShopItem => ({ kind: 'outfit', name, price })),
   ...shopOutfits.map(({ name, price }): ShopItem => ({ kind: 'outfit', name, price })),
 ].sort(byPrice);
 
@@ -47,12 +48,18 @@ export function wearItem(look: LookValues, { kind, name }: ShopItem): LookValues
   return outfit === look.outfit ? look : wearOutfit(look, outfit);
 }
 
-/** The outfits the builder offers a kid: those from the shop that are the child's, then the free ones. */
-export function ownOutfits(kid: Kid, own: readonly string[]): readonly number[] {
+/**
+ * The outfits the builder offers a kid: those bought or won, then the free ones.
+ * One worn already always stays among them.
+ */
+export function ownOutfits(kid: Kid, own: readonly string[], worn?: number): readonly number[] {
   const all = kidLayers[kid].outfits.map((outfit, i) => ({ ...outfit, i }));
   return [
-    ...all.filter(({ name, price }) => price && own.includes(prizeKey({ kind: 'outfit', name }))),
-    ...all.filter(({ price }) => !price),
+    ...all.filter(
+      ({ name, from, i }) =>
+        from && (i === worn || own.includes(prizeKey({ kind: 'outfit', name }))),
+    ),
+    ...all.filter(({ from }) => !from),
   ].map(({ i }) => i);
 }
 

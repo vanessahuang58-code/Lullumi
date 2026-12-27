@@ -1,6 +1,6 @@
 /**
- * What the Lumi shop sells for stars: new colours of things already painted, made by
- * scripts/avatar/prize-colors.py. None of them is ever free or a prize, so a star is
+ * What the Lumi shop sells for stars: costumes painted for it, and new colours of other
+ * things, made by scripts/avatar/prize-colors.py. None of them is ever free or a prize, so a star is
  * always worth saving. Just another colour costs 5 stars, the rest 10 to 200.
  */
 interface Recolor {
@@ -58,6 +58,13 @@ export const shopHair: readonly (Recolor & {
   { name: 'Neon pink', color: 'Pink', hair: '#4A1440', swatch: '#FF5DB1', price: 35 },
   { name: 'Neon gold', color: 'Gold', hair: '#4A2C14', swatch: '#FFC93C', price: 40 },
 ];
+
+/** The prices of the costumes painted for the shop. In kid-layers.json they are `from` the shop. */
+export const shopSets: Readonly<Record<string, number>> = {
+  'Moon hero': 80,
+  'Star hero': 80,
+  'Wizard student': 100,
+};
 
 /** Outfits in other colours, for either kid. They come last in a kid's `outfits`. */
 export const shopOutfits: readonly {

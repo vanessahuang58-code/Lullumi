@@ -36,6 +36,12 @@ describe('the shop', () => {
       }
   });
 
+  it('has a price for every outfit from the shop, and only for those', () => {
+    for (const kid of kids)
+      for (const { from, price } of kidLayers[kid].outfits)
+        expect(Boolean(price)).toBe(from === 'shop');
+  });
+
   it('puts everything on the child, and the look is still there after saving', () => {
     for (const kid of kids) {
       const look = startingLook(kid);
@@ -49,7 +55,8 @@ describe('the shop', () => {
 
   it('draws a shop outfit from the painted one, also with full hands', () => {
     for (const kid of kids)
-      for (let i = freeOutfits(kid); i < kidLayers[kid].outfits.length; i++) {
+      for (const [i, { from }] of kidLayers[kid].outfits.entries()) {
+        if (from !== 'shop') continue;
         expect(topHolding(kid, i).sheet).toBeDefined();
         expect(strapOver(kid, i).box).toBeDefined();
         expect(wearOutfit(startingLook(kid), i).outfit).toBe(i);
@@ -85,8 +92,11 @@ describe('what the builder offers', () => {
     expect(ownHairColors([])).toHaveLength(freeHairColors);
     expect(ownHairColors(['hair:Neon pink'])[0]).toBe(pink);
     for (const kid of kids) {
-      expect(ownOutfits(kid, [])).toHaveLength(freeOutfits(kid));
-      expect(ownOutfits(kid, ['outfit:Sea captain outfit'])).toHaveLength(freeOutfits(kid) + 1);
+      const free = freeOutfits(kid);
+      expect(ownOutfits(kid, [])).toEqual(free);
+      expect(ownOutfits(kid, ['outfit:Sea captain outfit'])).toHaveLength(free.length + 1);
+      const costume = kidLayers[kid].outfits.findIndex(({ name }) => name.endsWith('hero'));
+      expect(ownOutfits(kid, [], costume)).toEqual([costume, ...free]);
     }
   });
 

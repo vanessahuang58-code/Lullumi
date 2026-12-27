@@ -2,7 +2,7 @@ import kidLayersJson from './kid-layers.json';
 import petLayersJson from './pet-layers.json';
 import petThings from './pet-things.json';
 import { prizeHair, recolors, witchHats, type PrizeTheme } from './prizeItems';
-import { shopAccessories, shopHair, shopOutfits } from './shopItems';
+import { shopAccessories, shopHair, shopOutfits, shopSets } from './shopItems';
 
 /** The two kids a child can be. Each has its own hairstyles and outfits. */
 export type Kid = 'girl' | 'boy';
@@ -22,16 +22,23 @@ export interface Outfit {
   readonly bottomColor?: string;
   /** The shoes it is put on with. */
   readonly shoes: string;
+  /** The colour those shoes have with it, when that differs from the shoes' own. */
+  readonly shoeColor?: string;
   /** A set: it is worn whole. */
   readonly set?: boolean;
   /** A set that always keeps its own colours, like a costume. */
   readonly own?: boolean;
   /** A dress that leaves the legs bare. */
   readonly bare?: boolean;
+  /** A costume painted down to its own boots, so no legs or other shoes show. */
+  readonly shod?: boolean;
+  /** Where a child gets it, when it isn't free from the start. The builder leaves it out until then. */
+  readonly from?: 'shop' | 'prize';
   /** Whether its hands rest in the pockets. */
   readonly pocket?: boolean;
-  /** Sold in the Lumi shop: the painted outfit it is another colour of, and its price in stars. */
+  /** The painted outfit it is another colour of. */
   readonly like?: string;
+  /** What it costs in the Lumi shop, in stars. */
   readonly price?: number;
 }
 
@@ -86,10 +93,13 @@ export const kidLayers = Object.fromEntries(
       {
         ...layers,
         outfits: [
-          ...layers.outfits,
+          ...layers.outfits.map((painted) => {
+            const price = shopSets[painted.name];
+            return price ? { ...painted, price } : painted;
+          }),
           ...shopOutfits.flatMap((sold) => {
             const painted = layers.outfits.find(({ name }) => name === sold.like);
-            return painted ? [{ ...painted, ...sold }] : [];
+            return painted ? [{ ...painted, ...sold, from: 'shop' }] : [];
           }),
         ],
       },
@@ -103,9 +113,6 @@ export function paintedOutfit(kid: Kid, outfit: number): number {
   const like = outfits[outfit]?.like;
   return like ? outfits.findIndex(({ name }) => name === like) : outfit;
 }
-
-/** The outfits every child has from the start: all before the shop's. */
-export const freeOutfits = (kid: Kid) => kidLayers[kid].outfits.filter((o) => !o.price).length;
 
 /**
  * Hairstyles whose sides are shaved or all on top: under a hat the kid would look
@@ -216,11 +223,8 @@ export const eyeColors: readonly Named[] = [
 /** Smiles, in the order of their frames in the smile sheet. */
 export const smiles = ['Sweet', 'Happy', 'Big grin', 'Cheeky', 'Surprised', 'Shy'] as const;
 
-/**
- * Face shapes, after the chart Vanessa sent (12-26). The first is the kids as they
- * were painted. Each kid has a jaw sheet for every one, in this order.
- */
-export const faceShapes = ['Round', 'Square', 'Oblong', 'Oval', 'Diamond', 'Heart'] as const;
+/** Face shapes, in the order of each kid's `faces` in ./art. */
+export const faceShapes = ['Round', 'Wide cheeks', 'Slim', 'Angular', 'Soft oval'] as const;
 
 /** How tall the kid stands: its name and its size on the stage. */
 export const heights = [
@@ -356,11 +360,18 @@ export function garmentColor(look: Clothed, garment: Garment, color: number): st
   const outfit = outfits[look.outfit] ?? outfits[0]!;
   const picked = garment !== 'shoes' && outfit.own ? undefined : clothColors[color]?.[1];
   if (picked) return picked;
-  if (garment === 'shoes') return (shoeStyles[look.shoeStyle] ?? shoeStyles[0]!).color;
+  if (garment === 'shoes') {
+    const shoes = shoeStyles[look.shoeStyle] ?? shoeStyles[0]!;
+    return (shoes.name === outfit.shoes && outfit.shoeColor) || shoes.color;
+  }
   if (garment === 'top') return outfit.color;
   const bottom = bottoms[bottomOf(look)];
   return (bottom?.name === outfit.bottom && outfit.bottomColor) || bottom?.color || outfit.color;
 }
+
+/** The outfits every child has from the start, as indexes into `outfits`. */
+export const freeOutfits = (kid: Kid): readonly number[] =>
+  kidLayers[kid].outfits.flatMap(({ from }, i) => (from ? [] : [i]));
 
 /** The shoes an outfit is put on with, as an index into `shoeStyles`. */
 export function shoesWith(kid: Kid, outfit: number): number {
@@ -477,6 +488,53 @@ const freeAccessories = [
     hat: true,
   },
   { name: 'Top hat', place: 'head', sheet: 'piece', frame: 'topHat', hat: true, tall: true },
+  {
+    name: 'Black beanie',
+    place: 'head',
+    sheet: 'piece',
+    frame: 'blackBeanie',
+    hat: true,
+    tall: true,
+  },
+  { name: 'Dinosaur hat', place: 'head', sheet: 'piece', frame: 'dino', hat: true, tall: true },
+  {
+    name: 'Backwards cap',
+    place: 'head',
+    sheet: 'piece',
+    frame: 'backCap',
+    back: 'backCapBehind',
+    hat: true,
+    tall: true,
+  },
+  {
+    name: 'Explorer hat',
+    place: 'head',
+    sheet: 'piece',
+    frame: 'explorer',
+    back: 'explorerBehind',
+    hat: true,
+    tall: true,
+  },
+  {
+    name: 'Cowboy hat',
+    place: 'head',
+    sheet: 'piece',
+    frame: 'cowboy',
+    back: 'cowboyBehind',
+    hat: true,
+    tall: true,
+  },
+  { name: 'Pirate hat', place: 'head', sheet: 'piece', frame: 'pirate', hat: true, tall: true },
+  {
+    name: 'Red head scarf',
+    place: 'head',
+    sheet: 'piece',
+    frame: 'redScarf',
+    hat: true,
+    tall: true,
+  },
+  { name: 'Sweatband', place: 'head', sheet: 'piece', frame: 'sweatband' },
+  { name: 'Star bandana', place: 'head', sheet: 'piece', frame: 'bandana' },
   { name: 'Rose headband', place: 'head', sheet: 'piece', frame: 'roseband' },
   { name: 'White headband', place: 'head', sheet: 'piece', frame: 'knot' },
   { name: 'Black velvet bow', place: 'head', sheet: 'piece', frame: 'velvet', tall: true },
@@ -488,8 +546,12 @@ const freeAccessories = [
   { name: 'Glasses', place: 'face', sheet: 'worn', frame: 'glasses' },
   { name: 'Heart sunglasses', place: 'face', sheet: 'worn', frame: 'heartShades' },
   { name: 'Round sunglasses', place: 'face', sheet: 'worn', frame: 'shades' },
+  { name: 'Black sunglasses', place: 'face', sheet: 'worn', frame: 'blackShades' },
+  { name: 'Gold aviators', place: 'face', sheet: 'worn', frame: 'aviators' },
+  { name: 'Wrap sunglasses', place: 'face', sheet: 'worn', frame: 'wrapShades' },
   { name: 'Star earrings', place: 'ears', sheet: 'worn', frame: 'starEarring' },
   { name: 'Hoop earrings', place: 'ears', sheet: 'worn', frame: 'hoop' },
+  { name: 'Stud earring', place: 'ears', sheet: 'worn', frame: 'stud', only: 'boy' },
   { name: 'Diamond chain', place: 'neck', sheet: 'piece', frame: 'chain', only: 'boy' },
   { name: 'Gold chain', place: 'neck', sheet: 'piece', frame: 'goldChain' },
   { name: 'Iced-out chain', place: 'neck', sheet: 'piece', frame: 'iced' },
