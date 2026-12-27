@@ -294,19 +294,15 @@ import boyNeonBuzzCutHat from '@/assets/avatar/kids/boy/neon-buzz-cut-hat.webp';
 import girlFaceWideCheeks from '@/assets/avatar/kids/girl/face-wide-cheeks.webp';
 import girlFaceSlim from '@/assets/avatar/kids/girl/face-slim.webp';
 import girlFaceAngular from '@/assets/avatar/kids/girl/face-angular.webp';
-import girlFaceSoftOval from '@/assets/avatar/kids/girl/face-soft-oval.webp';
 import girlJawWideCheeks from '@/assets/avatar/kids/girl/jaw-wide-cheeks.webp';
 import girlJawSlim from '@/assets/avatar/kids/girl/jaw-slim.webp';
 import girlJawAngular from '@/assets/avatar/kids/girl/jaw-angular.webp';
-import girlJawSoftOval from '@/assets/avatar/kids/girl/jaw-soft-oval.webp';
 import boyFaceWideCheeks from '@/assets/avatar/kids/boy/face-wide-cheeks.webp';
 import boyFaceSlim from '@/assets/avatar/kids/boy/face-slim.webp';
 import boyFaceAngular from '@/assets/avatar/kids/boy/face-angular.webp';
-import boyFaceSoftOval from '@/assets/avatar/kids/boy/face-soft-oval.webp';
 import boyJawWideCheeks from '@/assets/avatar/kids/boy/jaw-wide-cheeks.webp';
 import boyJawSlim from '@/assets/avatar/kids/boy/jaw-slim.webp';
 import boyJawAngular from '@/assets/avatar/kids/boy/jaw-angular.webp';
-import boyJawSoftOval from '@/assets/avatar/kids/boy/jaw-soft-oval.webp';
 import girlJaw from '@/assets/avatar/kids/girl/jaw.webp';
 import boyJaw from '@/assets/avatar/kids/boy/jaw.webp';
 import girlFireLongWaves from '@/assets/avatar/kids/girl/fire-long-waves.webp';
@@ -532,7 +528,6 @@ export const kidSheets: Readonly<Record<Kid, KidSheets>> = {
       { face: girlFaceWideCheeks, jaw: girlJawWideCheeks },
       { face: girlFaceSlim, jaw: girlJawSlim },
       { face: girlFaceAngular, jaw: girlJawAngular },
-      { face: girlFaceSoftOval, jaw: girlJawSoftOval },
     ],
     legs: girlLegs,
     shoes: [
@@ -753,7 +748,6 @@ export const kidSheets: Readonly<Record<Kid, KidSheets>> = {
       { face: boyFaceWideCheeks, jaw: boyJawWideCheeks },
       { face: boyFaceSlim, jaw: boyJawSlim },
       { face: boyFaceAngular, jaw: boyJawAngular },
-      { face: boyFaceSoftOval, jaw: boyJawSoftOval },
     ],
     legs: boyLegs,
     shoes: [
