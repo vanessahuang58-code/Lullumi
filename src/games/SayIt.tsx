@@ -10,7 +10,6 @@ import {
   type Listener,
 } from '@/reading/listen';
 import { hush, say } from '@/reading/speech';
-import { soundParts } from '@/reading/words';
 import { wordToRead } from '@/theme/palette';
 import { useInFront } from '@/ui/useInFront';
 
@@ -133,7 +132,7 @@ export function SayIt({ game, grade }: { readonly game: GameInfo; readonly grade
             size="lg"
             disabled={quiet}
             accessibilityLabel={`Sound out ${word}`}
-            onPress={() => say(soundParts(word).join(' … '), { slow: true })}
+            onPress={() => say(word, { slow: true })}
           >
             🐢
           </Button>

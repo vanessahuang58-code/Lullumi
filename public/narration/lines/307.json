@@ -11,6 +11,15 @@
 "This one is written on the dinosaur’s tag!”": ["b92ab2877353ec2c4fd58dfad674afe0"],
 "Wait!": ["c0161aad8a5d8a40289a420d4d793a86"],
 "What should {name} use for the shady roof: big palm leaves, or Kamal’s colorful blankets?": ["8edcbf32f57a775503631c8fac16e4b6", 0.02, "{name}", 0.02, "774835ce2897e9ebfc7fb0dae70f256e"],
+"absolutamente": ["3714361684d9cd04e8a50620f161b7ec"],
+"chorus": ["2c9d3dda599e3cb3a86fa0cc7322e73f"],
+"clasps": ["393be10e73457811f4abef65119e6887"],
+"hive": ["72c59d7a560c75ecc29ad51ca7da41d2"],
+"paint": ["bf308f9075c15740e7a72507121b99cd"],
+"plants": ["e1aede168d662e80e22a9d217c486c9b"],
+"pole": ["5f8aa9e5ec92b05e8e284ffcf3409dd5"],
+"racing": ["0c8026940790b3b045a94aceab4db709"],
+"spades": ["61f22a4210a1d222c3e2b33b27776a63"],
 "“Put it under the apple tree!” says {name}.": ["a77a6ed22eabfd64dc3011e528e859fd", 0.02, "{name}."],
 "": []
 }

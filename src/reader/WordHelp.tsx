@@ -121,7 +121,7 @@ export function WordCard({
               tone="accent"
               variant="soft"
               size="lg"
-              onPress={() => say(parts.join(', '), { slow: true })}
+              onPress={() => say(spoken, { slow: true })}
             >
               🐢 Say it slowly
             </Button>

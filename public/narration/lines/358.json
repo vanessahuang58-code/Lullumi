@@ -16,5 +16,17 @@
 "The block bridge to the Toybox Kingdom has a gap in it!": ["ed98c65d222471c9332d5bd5983eee5b"],
 "They snore.": ["70f77c823d33"],
 "What should {name} give Bramble to snuggle: a soft pillow, or a pair of big woolly socks?": ["2e2a98096bee503393ce2f59c4b156f4", 0.02, "{name}", 0.02, "57bdd5f28413371b5efb9ea7f11e8dae"],
+"blotchy": ["b0a2f1b55791aeb5454d1132c3179dd3"],
+"cases": ["9cb663fa890e908b58dd50705b7dd9ea"],
+"cocina": ["9f536f5fe36f289439a475fa106f5b1c"],
+"earned": ["540542e6f1ef9a9e16253219be14be9d"],
+"este": ["54ba8e4d3492bd10c77a61ed9edfa4a7"],
+"foxes": ["4d0402b2ea1cb834dcbe5b0c30c3c60b"],
+"mejillas": ["47db8b88e63c8feee62c2430e104c64d"],
+"moon-swimmers": ["d00fa1ae958fd894760be21e202e5e56"],
+"otros": ["cbfc97b417af8659789d69b17b454b8f"],
+"pom-pom": ["0ecf9dd5f85af9ddb3c4be172dfa806c"],
+"poured": ["83030f1b4f5a5fdc9c25680d459cb56b"],
+"sweaty": ["0f4d25042a0e9a27ccafc4d2593150fb"],
 "": []
 }
