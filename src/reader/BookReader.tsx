@@ -809,7 +809,7 @@ function Cover({
                 text: copy.stretches[words],
                 disabled: !stretchAvailable(hero.grade, words) || asPoem,
               }))}
-              value={hero.words}
+              value={asPoem ? 'right' : hero.words}
               onChange={(words) => onHeroChange({ words })}
             />
           </>

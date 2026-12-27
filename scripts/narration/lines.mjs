@@ -40,6 +40,7 @@ for (const file of readdirSync(new URL('poems/', stories))) {
   if (!/^[a-z0-9-]+\.ts$/.test(file) || file === 'index.ts') continue;
   const { default: poem } = await import(new URL(`poems/${file}`, stories));
   const home = folders.find((folder) => existsSync(new URL(`${folder}/${file}`, stories)));
+  if (!home) throw new Error(`No book found for the poem ${file}`);
   const { default: story } = await import(new URL(`${home}/${file}`, stories));
   lines.push(`${story.title}. ${story.blurb}`, `For grown-ups: ${story.lesson}`, ...poem);
   for (const { ask, options } of story.choices ?? [])
