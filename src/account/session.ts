@@ -44,12 +44,20 @@ export function rememberedEmail(): string {
   return remembersLogin() ? (loadSaved<string>(emailName) ?? '') : '';
 }
 
-/** Where this tab puts a new login: 'device' keeps it, 'tab' ends it with the tab. */
-const placeName = 'account.place';
+/**
+ * Where the login this tab is making right now goes: 'device' keeps it,
+ * 'tab' ends it with the tab. Unset outside a log in or sign-up.
+ */
+let newLoginPlace: 'device' | 'tab' | undefined;
 
-/** Chooses, for this tab only, where the login about to be made is kept. */
-function placeNextLogin(on: boolean): void {
-  forNow.save(placeName, on ? 'device' : 'tab');
+/** Makes a login in this tab, kept where the parent chose, whatever other tabs chose. */
+async function placingLogin<T>(on: boolean, make: () => Promise<T>): Promise<T> {
+  newLoginPlace = on ? 'device' : 'tab';
+  try {
+    return await make();
+  } finally {
+    newLoginPlace = undefined;
+  }
 }
 
 /**
@@ -70,16 +78,18 @@ function accounts(): SupabaseClient {
   client ??= createClient(supabaseUrl, supabasePublishableKey, {
     auth: {
       // A remembered login stays on this device with the rest of Lullumi's
-      // saves; any other lasts until the browser tab closes. A login that is
-      // already kept stays where it is, so another tab's choice never moves it.
+      // saves; any other lasts until the browser tab closes. A new login goes
+      // where this tab's parent chose; after that it stays where it is kept,
+      // so another tab's choice never moves it.
       storage: {
         getItem: (key) => forNow.load(key) ?? loadSaved<string>(key) ?? null,
         setItem: (key, value) => {
-          const forThisTab =
-            forNow.load(key) !== null ||
-            (loadSaved<string>(key) === undefined && forNow.load(placeName) === 'tab');
+          const forThisTab = newLoginPlace ? newLoginPlace === 'tab' : forNow.load(key) !== null;
           if (forThisTab) forNow.save(key, value);
-          else save(key, value);
+          else {
+            save(key, value);
+            forNow.forget(key);
+          }
         },
         removeItem: (key) => {
           if (forNow.load(key) !== null) forNow.forget(key);
@@ -166,14 +176,15 @@ export const signUp = new Endpoint(
     consentedAt = new Date().toISOString(),
     rememberMe = true,
   }: SignUpValues) => {
-    placeNextLogin(rememberMe);
-    const { data, error } = await accounts().auth.signUp({
-      email: email.trim(),
-      password,
-      options: {
-        data: { consentedAt, consentVersion: promiseVersion },
-      },
-    });
+    const { data, error } = await placingLogin(rememberMe, () =>
+      accounts().auth.signUp({
+        email: email.trim(),
+        password,
+        options: {
+          data: { consentedAt, consentVersion: promiseVersion },
+        },
+      }),
+    );
     if (error) throw explain(error);
     // With email confirmation on, the service hides that an email is taken:
     // it answers with a user that has no sign-in identities.
@@ -196,11 +207,9 @@ export interface LogInValues {
 
 export const logIn = new Endpoint(
   async ({ email, password, rememberMe = true }: LogInValues) => {
-    placeNextLogin(rememberMe);
-    const { data, error } = await accounts().auth.signInWithPassword({
-      email: email.trim(),
-      password,
-    });
+    const { data, error } = await placingLogin(rememberMe, () =>
+      accounts().auth.signInWithPassword({ email: email.trim(), password }),
+    );
     if (error) throw explain(error);
     remember(rememberMe, email);
     return fromUser(data.user);

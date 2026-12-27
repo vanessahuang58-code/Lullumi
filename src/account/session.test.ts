@@ -189,6 +189,14 @@ describe('remember me', () => {
   };
   const savedFor = (store: Storage) =>
     Object.keys(store).filter((key) => key.endsWith(loginKey)).length;
+  /** Logs in the way the account service does: the login is written during the call. */
+  const logInWriting = async (token: string, rememberMe?: boolean) => {
+    mockAuth.signInWithPassword.mockImplementation(async () => {
+      storage().setItem(loginKey, token);
+      return ok;
+    });
+    await logIn({ email: 'parent@example.com', password: 'moonbeam', rememberMe });
+  };
 
   it('is on until a parent turns it off, and fills in the email next time', async () => {
     expect(remembersLogin()).toBe(true);
@@ -200,21 +208,16 @@ describe('remember me', () => {
   });
 
   it('keeps a remembered login after the tab closes', async () => {
-    mockAuth.signInWithPassword.mockResolvedValue(ok);
-    await logIn({ email: 'parent@example.com', password: 'moonbeam', rememberMe: true });
-    storage().setItem(loginKey, 'token');
+    await logInWriting('token', true);
     expect(savedFor(localStorage)).toBe(1);
     expect(savedFor(sessionStorage)).toBe(0);
     expect(storage().getItem(loginKey)).toBe('token');
   });
 
   it('keeps any other login only until the tab closes, and forgets the email', async () => {
-    mockAuth.signInWithPassword.mockResolvedValue(ok);
-    await logIn({ email: 'parent@example.com', password: 'moonbeam' });
-    storage().setItem(loginKey, 'old token');
+    await logInWriting('old token');
     storage().removeItem(loginKey);
-    await logIn({ email: 'parent@example.com', password: 'moonbeam', rememberMe: false });
-    storage().setItem(loginKey, 'token');
+    await logInWriting('token', false);
     expect(savedFor(localStorage)).toBe(0);
     expect(savedFor(sessionStorage)).toBe(1);
     expect(storage().getItem(loginKey)).toBe('token');
@@ -223,9 +226,7 @@ describe('remember me', () => {
   });
 
   it('keeps a tab’s login where it is when another tab chooses differently', async () => {
-    mockAuth.signInWithPassword.mockResolvedValue(ok);
-    await logIn({ email: 'parent@example.com', password: 'moonbeam', rememberMe: false });
-    storage().setItem(loginKey, 'token');
+    await logInWriting('token', false);
     // Another tab ticks the box and logs in: the shared choice flips.
     localStorage.setItem(
       Object.keys(localStorage).find((k) => k.endsWith('account.remember'))!,
@@ -234,6 +235,15 @@ describe('remember me', () => {
     storage().setItem(loginKey, 'refreshed token');
     expect(savedFor(localStorage)).toBe(0);
     expect(storage().getItem(loginKey)).toBe('refreshed token');
+  });
+
+  it('keeps a new unticked login for the tab even when another tab’s login is remembered', async () => {
+    // A stale login page: another tab logged in ticked since this page opened.
+    localStorage.setItem(`lullumi:${loginKey}`, 'their token');
+    await logInWriting('my token', false);
+    expect(localStorage.getItem(`lullumi:${loginKey}`)).toBe('their token');
+    expect(storage().getItem(loginKey)).toBe('my token');
+    expect(savedFor(sessionStorage)).toBe(1);
   });
 
   it('changes nothing when the login fails', async () => {
@@ -259,9 +269,7 @@ describe('remember me', () => {
   });
 
   it('removes a login from where it is kept', async () => {
-    mockAuth.signInWithPassword.mockResolvedValue(ok);
-    await logIn({ email: 'parent@example.com', password: 'moonbeam' });
-    storage().setItem(loginKey, 'token');
+    await logInWriting('token');
     storage().removeItem(loginKey);
     expect(storage().getItem(loginKey)).toBeNull();
   });
