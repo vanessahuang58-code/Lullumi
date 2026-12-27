@@ -89,6 +89,8 @@ function explain(error: { message: string; code?: string }): AccountProblem {
     return new AccountProblem(
       `Please pick a longer password, at least ${passwordMinLength} characters.`,
     );
+  if (code === 'same_password')
+    return new AccountProblem('That is the password you have now. Please pick a new one.');
   if (code === 'email_address_invalid' || code === 'validation_failed')
     return new AccountProblem('Please check the email address.');
   if (code === 'over_request_rate_limit' || code === 'over_email_send_rate_limit')
@@ -146,6 +148,32 @@ export const logIn = new Endpoint(
     return fromUser(data.user);
   },
   { schema: Account, name: 'logIn', sideEffect: true },
+);
+
+export interface ChangePasswordValues {
+  /** The password they have now, so a phone left open can't change it. */
+  readonly current: string;
+  readonly password: string;
+}
+
+/** Gives the signed-in parent's account a new password, once they show they know the old one. */
+export const changePassword = new Endpoint(
+  async ({ current, password }: ChangePasswordValues) => {
+    const { data } = await accounts().auth.getSession();
+    const email = data.session?.user.email;
+    if (!email) throw new AccountProblem('Please log in again first.');
+    const { error: notThem } = await accounts().auth.signInWithPassword({
+      email,
+      password: current,
+    });
+    if (notThem?.code === 'invalid_credentials')
+      throw new AccountProblem('That isn’t the password you have now. Please try again.');
+    if (notThem) throw explain(notThem);
+    const { data: updated, error } = await accounts().auth.updateUser({ password });
+    if (error) throw explain(error);
+    return fromUser(updated.user);
+  },
+  { schema: Account, name: 'changePassword', sideEffect: true },
 );
 
 export const logOut = new Endpoint(
