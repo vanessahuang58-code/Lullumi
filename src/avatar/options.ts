@@ -34,6 +34,8 @@ export interface Outfit {
   readonly from?: 'shop' | 'prize';
   /** Whether its hands rest in the pockets. */
   readonly pocket?: boolean;
+  /** With a cape or a wide skirt behind the arm: where the bare arm comes out, and the slope of the cuff. */
+  readonly wrist?: { readonly x: number; readonly y: number; readonly slope: number };
 }
 
 /** Trousers, shorts or a skirt. */
