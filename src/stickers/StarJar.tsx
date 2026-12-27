@@ -8,7 +8,11 @@ import { useStars } from './useStars';
 
 /** How many stars the child has. */
 export function StarJar() {
-  const stars = useStars();
+  return <StarCount stars={useStars()} />;
+}
+
+/** A number of stars, as the child's own count shows it. */
+export function StarCount({ stars }: { readonly stars: number }) {
   return (
     <View
       style={styles.jar}

@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 import Animated, { css } from 'react-native-reanimated';
 
-import heavenly from '@/assets/sounds/prize.mp3';
+import kaching from '@/assets/sounds/kaching.mp3';
 import { closeUp } from '@/avatar/closeUp';
 import { KidWindow } from '@/avatar/Hero';
 import { heldThing } from '@/avatar/holding';
@@ -14,6 +14,7 @@ import { useSoundsOff } from '@/crew/sounds';
 import { playClip } from '@/games/sounds';
 import { getModeSettings } from '@/modes/settings';
 import { wearPrize } from '@/prizes/prizes';
+import { StarCount } from '@/stickers/StarJar';
 import { useStars } from '@/stickers/useStars';
 import { playful, reward, schemeSurfaces, storybook } from '@/theme/palette';
 import { themes } from '@/theme/themes';
@@ -22,13 +23,15 @@ import { SparkButton, SparkLink } from '@/ui/SparkLink';
 import { StarIcon } from '@/ui/StarIcon';
 
 import { buyItem, type ShopItem } from './shop';
+import { useSpending } from './spending';
+import { StarStream } from './StarStream';
 
 const starWords = (n: number) => `${n} ${n === 1 ? 'star' : 'stars'}`;
 
 /**
  * Something from the shop on the child's own character, to look at for as long as
  * they like. Getting it takes a second tap that says what it costs, so no star is
- * spent by accident.
+ * spent by accident. Then the stars fly from the child's count to the price.
  */
 export function TryOn({
   item,
@@ -51,7 +54,9 @@ export function TryOn({
   const [worn, setWorn] = useState(false);
 
   // The shop has the last word on whether there were stars enough.
-  const got = agreed && owned;
+  const { left, done: got } = useSpending(item.price, agreed && owned);
+  const paying = agreed && owned && !got;
+  const [countWidth, setCountWidth] = useState(0);
   const wearing = wearPrize(look, item);
   // A hat would hide the hair it is about.
   const shown =
@@ -59,19 +64,39 @@ export function TryOn({
       ? { ...wearing, accessories: wearing.accessories.filter((a) => !accessories[a]?.hat) }
       : wearing;
   const missing = item.price - stars;
-  const [title, line] = got
-    ? ['It’s yours!', `${item.name}: find it any time where you make your character.`]
-    : owned
-      ? [item.name, 'This one is already yours.']
-      : missing > 0
-        ? [item.name, `${starWords(missing)} to go. Books and goals give you stars!`]
-        : asking
-          ? [
-              `Trade ${starWords(item.price)}?`,
-              `${item.name}. You will have ${starWords(-missing)} left.`,
-            ]
-          : [item.name, `It costs ${starWords(item.price)}.`];
-  const size = Math.min(300, window.width - 88, window.height * 0.42);
+  const [title, line] = paying
+    ? ['Thank you!', 'Here come your stars.']
+    : got
+      ? ['It’s yours!', `${item.name} is in your closet now, where you make your character.`]
+      : owned
+        ? [item.name, 'This one is already yours.']
+        : missing > 0
+          ? [item.name, `${starWords(missing)} to go. Books and goals give you stars!`]
+          : asking
+            ? [
+                `Trade ${starWords(item.price)}?`,
+                `${item.name}. You will have ${starWords(-missing)} left.`,
+              ]
+            : [item.name, `It costs ${starWords(item.price)}.`];
+  const size = Math.min(300, window.width - 88, window.height * 0.4);
+  // What has not landed yet still counts as the child's.
+  const mine = paying ? stars + left : stars;
+
+  // One tap is enough, so it rests while the stars fly.
+  const yes = (
+    <View style={agreed && styles.resting}>
+      <SparkButton
+        disabled={agreed}
+        onPress={() => {
+          setAgreed(true);
+          if (music && !soundsOff) playClip(kaching);
+          void ctrl.fetch(buyItem, item);
+        }}
+      >
+        Yes, get it!
+      </SparkButton>
+    </View>
+  );
 
   return (
     <SilkProvider theme={themes.light}>
@@ -82,16 +107,38 @@ export function TryOn({
           {/* The margin keeps the glow round buttons from being cut off. */}
           <ScrollView style={styles.scroll} contentContainerStyle={styles.inside}>
             <Stack gap="4" align="center">
-              <View style={[styles.mirror, got && styles.gotIt]}>
-                {got ? (
-                  <Animated.View aria-hidden style={[styles.light, !still && moving.shine]} />
+              <View>
+                <View
+                  style={styles.mine}
+                  onLayout={(event) => setCountWidth(event.nativeEvent.layout.width)}
+                >
+                  <StarCount stars={mine} />
+                </View>
+                <View style={[styles.mirror, got && styles.gotIt]}>
+                  {got ? (
+                    <Animated.View aria-hidden style={[styles.light, !still && moving.shine]} />
+                  ) : null}
+                  <KidWindow
+                    look={shown}
+                    parts="all"
+                    view={viewOf(shown, item)}
+                    size={{ w: size, h: size }}
+                  />
+                </View>
+                {!owned || paying ? (
+                  <View style={styles.priceRow}>
+                    <View style={paying && styles.priceFills}>
+                      <StarCount stars={left} />
+                    </View>
+                  </View>
                 ) : null}
-                <KidWindow
-                  look={shown}
-                  parts="all"
-                  view={viewOf(shown, item)}
-                  size={{ w: size, h: size }}
-                />
+                {paying && !still ? (
+                  <StarStream
+                    price={item.price}
+                    from={[size - countWidth + 29, 22]}
+                    to={[size / 2, size + 50]}
+                  />
+                ) : null}
               </View>
               <Inline gap="3" align="center" justify="center" wrap="nowrap">
                 <View style={styles.words} aria-live="polite">
@@ -112,7 +159,9 @@ export function TryOn({
                 </View>
               ) : null}
               <Inline gap="3" justify="center" wrap="wrap">
-                {owned ? (
+                {paying ? (
+                  yes
+                ) : owned ? (
                   look.made ? (
                     <SparkButton
                       disabled={worn}
@@ -129,15 +178,7 @@ export function TryOn({
                 ) : missing > 0 ? (
                   <SparkLink href="/library">📖 Find a book</SparkLink>
                 ) : asking ? (
-                  <SparkButton
-                    onPress={() => {
-                      setAgreed(true);
-                      if (music && !soundsOff) playClip(heavenly);
-                      void ctrl.fetch(buyItem, item);
-                    }}
-                  >
-                    Yes, get it!
-                  </SparkButton>
+                  yes
                 ) : (
                   <SparkButton onPress={() => setAsking(true)}>Get it</SparkButton>
                 )}
@@ -188,6 +229,10 @@ const moving = css.create({
 const styles = StyleSheet.create({
   scroll: { margin: -20 },
   inside: { padding: 20 },
+  // Always in sight here, also when the page's own count is scrolled away.
+  mine: { alignSelf: 'flex-end', marginBottom: 8 },
+  priceRow: { alignItems: 'center', marginTop: -28 },
+  priceFills: { transform: [{ scale: 1.25 }] },
   mirror: {
     borderRadius: 28,
     overflow: 'hidden',
@@ -200,6 +245,7 @@ const styles = StyleSheet.create({
     boxShadow: `0 0 18px ${storybook.goldGlow}, 0 0 56px 10px ${storybook.goldGlow}`,
   },
   light: { ...StyleSheet.absoluteFill, backgroundImage: reward.prizeLight },
+  resting: { opacity: 0.45 },
   words: { flexShrink: 1, gap: 4 },
   title: { textAlign: 'center', fontFamily: playful, fontSize: 27, lineHeight: 32 },
   line: {

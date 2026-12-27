@@ -22,6 +22,7 @@ import {
 } from '@/prizes/prizes';
 
 import { buy, itemsFor, Shop, shopItems, spent } from './shop';
+import { flight, flyingStars, leftToPay } from './spending';
 
 const cheap = shopItems[0]!;
 const dream = shopItems.at(-1)!;
@@ -88,6 +89,20 @@ describe('buying', () => {
 
   it('keeps only what makes sense from the device', () => {
     expect(Shop.process({ bought: { a: 5, b: -3, c: 'x' as never } }).bought).toEqual({ a: 5 });
+  });
+});
+
+describe('stars flying to a price', () => {
+  it('counts down to zero, a step with each star that lands', () => {
+    for (const { price } of shopItems) {
+      const landing = (star: number) => flight.time + flight.gap * star;
+      const last = flyingStars(price) - 1;
+      expect(leftToPay(price, 0)).toBe(price);
+      expect(leftToPay(price, landing(0))).toBeLessThan(price);
+      expect(leftToPay(price, landing(last) - 1)).toBeGreaterThan(0);
+      expect(leftToPay(price, landing(last))).toBe(0);
+    }
+    expect(leftToPay(5, flight.time + flight.gap)).toBe(3);
   });
 });
 

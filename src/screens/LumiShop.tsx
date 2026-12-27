@@ -25,6 +25,7 @@ import { PillTabs } from '@/ui/PillTabs';
 import { SparkButton, SparkLink } from '@/ui/SparkLink';
 import { StarIcon } from '@/ui/StarIcon';
 import { useHydrated } from '@/ui/useHydrated';
+import { useInFront } from '@/ui/useInFront';
 import { Waiting } from '@/ui/Waiting';
 
 /** The Lumi shop: things for the child's character, traded for the stars reading gives. */
@@ -69,7 +70,10 @@ function ShopPage() {
   const own = useOwn();
   const [shelf, setShelf] = useState(0);
   const [trying, setTrying] = useState<ShopItem>();
-  const items = itemsFor(look).filter(shelves[shelf]!.has);
+  const had = useOwnedBefore(own);
+  const items = itemsFor(look).filter(
+    (item) => shelves[shelf]!.has(item) && !had.includes(prizeKey(item)),
+  );
   const tall = window.height > window.width;
   const columns = window.width >= 860 ? 4 : window.width >= 600 ? 3 : 2;
 
@@ -88,7 +92,10 @@ function ShopPage() {
               <Text role="headingLg" style={paintedTitle} accessibilityRole="header" aria-level={1}>
                 Lumi shop
               </Text>
-              <StarJar />
+              {/* Trying something on shows a count of its own, in front. */}
+              <View style={trying && styles.away}>
+                <StarJar />
+              </View>
             </View>
             <LumiHello hello={hello} line={line} />
             <PillTabs
@@ -97,6 +104,14 @@ function ShopPage() {
               picked={shelf}
               onPick={setShelf}
             />
+            {items.length === 0 ? (
+              <View style={styles.empty}>
+                <Text style={styles.itemName}>
+                  You have everything from this shelf that fits your character! It is all in your
+                  closet.
+                </Text>
+              </View>
+            ) : null}
             <View style={styles.items}>
               {items.map((item) => (
                 <ItemCard
@@ -111,6 +126,9 @@ function ShopPage() {
             </View>
             <View style={styles.links}>
               <SparkLink href="/library">📖 Find a book</SparkLink>
+              <SparkLink soft href="/avatar">
+                👕 My closet
+              </SparkLink>
               <SparkLink soft href="/goals">
                 🎯 My goals
               </SparkLink>
@@ -133,6 +151,17 @@ function ShopPage() {
       </View>
     </SilkProvider>
   );
+}
+
+/**
+ * What the child had when they came in. Something they get now stays on its shelf,
+ * marked as theirs, until they leave the shop; then only their closet has it.
+ */
+function useOwnedBefore(own: readonly string[]): readonly string[] {
+  const [had, setHad] = useState(own);
+  // Another page can open over this one and leave it waiting underneath.
+  useInFront(() => setHad(own));
+  return had;
 }
 
 function ItemCard({
@@ -191,6 +220,8 @@ const styles = StyleSheet.create({
   page: { flex: 1, backgroundColor: reward.haze },
   column: { width: '100%', maxWidth: 820, alignSelf: 'center', gap: 16 },
   head: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12 },
+  away: { opacity: 0 },
+  empty: { padding: 24, borderRadius: 26, backgroundColor: reward.light },
   items: { flexDirection: 'row', flexWrap: 'wrap', margin: -8 },
   place: { padding: 8 },
   card: {
