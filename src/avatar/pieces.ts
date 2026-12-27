@@ -1,3 +1,27 @@
+import boyBlackBeanie from '@/assets/avatar/pieces/boy-blackBeanie.webp';
+import boyDino from '@/assets/avatar/pieces/boy-dino.webp';
+import boyBackCap from '@/assets/avatar/pieces/boy-backCap.webp';
+import boyBackCapBehind from '@/assets/avatar/pieces/boy-backCapBehind.webp';
+import boySweatband from '@/assets/avatar/pieces/boy-sweatband.webp';
+import boyBandana from '@/assets/avatar/pieces/boy-bandana.webp';
+import boyExplorer from '@/assets/avatar/pieces/boy-explorer.webp';
+import boyExplorerBehind from '@/assets/avatar/pieces/boy-explorerBehind.webp';
+import boyCowboy from '@/assets/avatar/pieces/boy-cowboy.webp';
+import boyCowboyBehind from '@/assets/avatar/pieces/boy-cowboyBehind.webp';
+import boyPirate from '@/assets/avatar/pieces/boy-pirate.webp';
+import boyRedScarf from '@/assets/avatar/pieces/boy-redScarf.webp';
+import girlBlackBeanie from '@/assets/avatar/pieces/girl-blackBeanie.webp';
+import girlDino from '@/assets/avatar/pieces/girl-dino.webp';
+import girlBackCap from '@/assets/avatar/pieces/girl-backCap.webp';
+import girlBackCapBehind from '@/assets/avatar/pieces/girl-backCapBehind.webp';
+import girlSweatband from '@/assets/avatar/pieces/girl-sweatband.webp';
+import girlBandana from '@/assets/avatar/pieces/girl-bandana.webp';
+import girlExplorer from '@/assets/avatar/pieces/girl-explorer.webp';
+import girlExplorerBehind from '@/assets/avatar/pieces/girl-explorerBehind.webp';
+import girlCowboy from '@/assets/avatar/pieces/girl-cowboy.webp';
+import girlCowboyBehind from '@/assets/avatar/pieces/girl-cowboyBehind.webp';
+import girlPirate from '@/assets/avatar/pieces/girl-pirate.webp';
+import girlRedScarf from '@/assets/avatar/pieces/girl-redScarf.webp';
 import boyAntlers from '@/assets/avatar/pieces/boy-antlers.webp';
 import boyBackpack from '@/assets/avatar/pieces/boy-backpack.webp';
 import boyBackpackBehind from '@/assets/avatar/pieces/boy-backpackBehind.webp';
@@ -40,6 +64,8 @@ import boyTopHat from '@/assets/avatar/pieces/boy-topHat.webp';
 import boyUnicorn from '@/assets/avatar/pieces/boy-unicorn.webp';
 import boyVelvet from '@/assets/avatar/pieces/boy-velvet.webp';
 import boyWreath from '@/assets/avatar/pieces/boy-wreath.webp';
+import boyWizardHat from '@/assets/avatar/pieces/boy-wizardHat.webp';
+import boyWizardHatBehind from '@/assets/avatar/pieces/boy-wizardHatBehind.webp';
 import energy from '@/assets/avatar/pieces/energy.webp';
 import energyStar from '@/assets/avatar/pieces/energyStar.webp';
 import girlAntlers from '@/assets/avatar/pieces/girl-antlers.webp';
@@ -81,6 +107,8 @@ import girlTopHat from '@/assets/avatar/pieces/girl-topHat.webp';
 import girlUnicorn from '@/assets/avatar/pieces/girl-unicorn.webp';
 import girlVelvet from '@/assets/avatar/pieces/girl-velvet.webp';
 import girlWreath from '@/assets/avatar/pieces/girl-wreath.webp';
+import girlWizardHat from '@/assets/avatar/pieces/girl-wizardHat.webp';
+import girlWizardHatBehind from '@/assets/avatar/pieces/girl-wizardHatBehind.webp';
 import handbag from '@/assets/avatar/pieces/handbag.webp';
 import purse from '@/assets/avatar/pieces/purse.webp';
 
@@ -132,6 +160,20 @@ const sources = {
   iced: { girl: girlIced, boy: boyIced },
   kitty: { girl: girlKitty, boy: boyKitty },
   knot: { girl: girlKnot, boy: boyKnot },
+  blackBeanie: { girl: girlBlackBeanie, boy: boyBlackBeanie },
+  dino: { girl: girlDino, boy: boyDino },
+  backCap: { girl: girlBackCap, boy: boyBackCap },
+  backCapBehind: { girl: girlBackCapBehind, boy: boyBackCapBehind },
+  sweatband: { girl: girlSweatband, boy: boySweatband },
+  bandana: { girl: girlBandana, boy: boyBandana },
+  explorer: { girl: girlExplorer, boy: boyExplorer },
+  explorerBehind: { girl: girlExplorerBehind, boy: boyExplorerBehind },
+  wizardHat: { girl: girlWizardHat, boy: boyWizardHat },
+  wizardHatBehind: { girl: girlWizardHatBehind, boy: boyWizardHatBehind },
+  cowboy: { girl: girlCowboy, boy: boyCowboy },
+  cowboyBehind: { girl: girlCowboyBehind, boy: boyCowboyBehind },
+  pirate: { girl: girlPirate, boy: boyPirate },
+  redScarf: { girl: girlRedScarf, boy: boyRedScarf },
   midnight: { girl: girlMidnight, boy: boyMidnight },
   midnightBehind: { girl: girlMidnightBehind, boy: boyMidnightBehind },
   roseband: { girl: girlRoseband, boy: boyRoseband },

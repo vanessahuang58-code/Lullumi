@@ -30,6 +30,7 @@ import {
   companions,
   cutOf,
   eyeColors,
+  faceShapes,
   freckles,
   garmentColor,
   bottomOf,
@@ -494,6 +495,7 @@ const closeUp = {
   shoeTile: { girl: [116, 396, 214], boy: [52, 486, 310] },
   freckles: { girl: [176, 98, 108], boy: [122, 150, 132] },
   eyes: { girl: [150, 88, 146], boy: [116, 140, 146] },
+  face: { girl: [92, 46, 214], boy: [58, 92, 224] },
   smile: { girl: [172, 116, 112], boy: [138, 172, 122] },
 } as const satisfies Record<string, Readonly<Record<Kid, readonly [number, number, number]>>>;
 
@@ -648,11 +650,21 @@ function KidChoices({
               onPick: pick('eyes', 'eye'),
               shape: 0.6,
             },
+            {
+              title: 'Face Shape',
+              options: faceShapes.map((name, faceShape) =>
+                kidOption(name, { ...look, faceShape }, 'head', closeUp.face[kid]),
+              ),
+              picked: look.faceShape,
+              onPick: pick('eyes', 'faceShape'),
+              shape: 0.86,
+            },
           ]}
         />
       );
     case 'Outfit': {
-      const all = layers.outfits.map((_, i) => i);
+      // One won or bought stays among the choices while it is on.
+      const all = layers.outfits.flatMap(({ from }, i) => (from && i !== look.outfit ? [] : [i]));
       const sets = all.filter((i) => layers.outfits[i]!.set);
       const tops = all.filter((i) => !layers.outfits[i]!.set);
       const loose = looseBottoms(kid);
@@ -749,6 +761,13 @@ function KidChoices({
       );
     }
     case 'Shoes': {
+      const outfit = layers.outfits[look.outfit]!;
+      if (outfit.shod)
+        return (
+          <Text role="body" style={styles.ownColors}>
+            {`The ${outfit.name.toLowerCase()} set comes with its own shoes.`}
+          </Text>
+        );
       return (
         <>
           <Choices
