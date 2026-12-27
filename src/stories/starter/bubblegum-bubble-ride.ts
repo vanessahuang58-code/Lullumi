@@ -16,16 +16,16 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Grandma gives {name} some super stretchy gum.',
-  '{name} blows a bubble. It gets so big!',
-  'The bubble lifts {name} into the sky!',
-  'Lumi holds {name}’s feet. Dream holds Lumi’s tail!',
-  'They float over the zoo. A giraffe licks it!',
-  'Pigeons try to peck the bubble. Shoo!',
-  'Oh no! They float toward a prickly roof!',
-  '{name} pinches the end and lets air out slowly.',
-  'They land on a trampoline. Boing!',
-  'Grandma blows an even bigger bubble. Bye!',
+  'Grandma gives {name} some super stretchy bubblegum. “Don’t blow too hard!” she says.',
+  '{name} chews the gum and blows a bubble. It gets bigger and bigger. Now it is bigger than {name}!',
+  'Whoosh! The wind blows. The big bubble floats up like a balloon, and it lifts {name} into the sky!',
+  'Lumi grabs {name}’s feet. Dream grabs Lumi’s tail. But the bubble lifts them up too! Now they are all flying.',
+  'They float over the zoo. A tall giraffe thinks the bubble is candy. She gives it a big lick. Slurp!',
+  'Some birds want to peck the bubble. Oh no, it could pop! {name} blows harder, and they float up, away from the birds.',
+  'Oh no! The wind pushes them to a shop with a roof full of prickly cactuses! The prickles could pop the bubble!',
+  '{name} has an idea. {name} lets a little air out of the bubble. Pffft! Now it gets smaller and starts to sink.',
+  'Down, down they float, slowly. They land on a trampoline in the park. Boing! Everyone is safe.',
+  'Then Grandma blows her own bubble. It is even bigger! Up she goes. Bye, Grandma!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
@@ -33,10 +33,10 @@ const step3: PageTexts = [
   'At the fair, Grandma gives {name} a piece of her old-fashioned Super Stretch Bubblegum. “Don’t blow too hard,” she says.',
   '{name} chews and blows. The bubble gets bigger than a ball, bigger than a beach ball, bigger than {name}!',
   'Then a breeze comes, and WHOOSH! The giant pink bubble lifts {name} right up into the sky!',
-  'Lumi the fox grabs {name}’s feet, and Dream the bunny grabs Lumi’s tail. Now they’re all flying!',
+  'Lumi the fox grabs {name}’s feet, and Dream the bunny grabs Lumi’s tail. Now they’re all flying! The bubble is strong enough to carry them all.',
   'They float over the zoo. A tall giraffe stretches up and licks the bubble. Slurp! “Strawberry!” she says.',
   'A flock of pigeons tries to peck the bubble. Peck, peck! {name} blows harder, and the bubble zooms higher.',
-  'Then the wind pushes them toward the cactus shop, which has a roof covered in prickly cactuses!',
+  'Then the wind pushes them toward the cactus shop, which has a roof covered in prickly cactuses! One prickle could pop it!',
   '{name} remembers how balloons work. {name} pinches the end of the bubble and lets the air out slowly. Pfffft!',
   'Down, down they float, gently, and land on a trampoline in the park. BOING! Everyone is safe!',
   'Then Grandma blows her own bubble, even bigger, and floats away over the fair, still knitting!',

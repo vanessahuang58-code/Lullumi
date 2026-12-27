@@ -132,6 +132,6 @@ describe('Reader', () => {
     cleanup();
     renderReader('night-the-stars-fell-down');
     fireEvent.click(await screen.findByRole('button', { name: /Keep reading/ }));
-    expect(await screen.findByText(/The giant smiles/)).toBeTruthy();
+    expect(await screen.findByText(/It was keeping my toes warm/)).toBeTruthy();
   });
 });

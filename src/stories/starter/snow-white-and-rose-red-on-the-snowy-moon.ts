@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'On a snowy moon live two sisters, Snow White and Rose Red. {name} and Lumi visit for the winter.',
-  'One night, knock, knock! A big bear is at the door. “May I warm up by your fire?”',
-  'All winter the bear comes to play. He is gentle, like a giant teddy bear.',
-  'In spring, the bear waves goodbye. “I must find my lost starlight stone.”',
-  'In the woods, a grumpy little man has his beard stuck in a log. Snip! They free him. “My beard!”',
-  'The next day his beard is stuck in his fishing line. Snip! “My beard again!” No thank you.',
-  'The next day, the wind lifts him like a kite! They pull him down. “My coat!” he grumbles.',
-  'The little man sits on a rock and cries. “Nobody ever helped me before. And I did something bad.”',
-  'He pulls out a glowing stone. “I took this from a prince. A spell made him a bear.”',
-  'The bear comes through the trees. The little man gives back the stone. Flash! A prince!',
-  'The prince forgives the little man. Everyone has a big feast together.',
-  'Now the prince visits every winter. The white and red roses bloom side by side. Goodnight, {name}.',
+  'On a snowy moon, there is a little house. Two sisters live there, Snow White and Rose Red. {name} and Lumi come to stay for the winter.',
+  'One cold night, knock, knock! There is a big bear at the door. He is covered in snow. “Please, may I come in and get warm?”',
+  'The bear is nice and gentle. He comes back every night, all winter long. They play on the rug, and he is like a giant teddy bear.',
+  'Then spring comes, and the bear has to go. “Somebody took my magic stone,” he says. “It glows like a star. I have to find it.” They wave goodbye.',
+  'One day, they see a grumpy little man in the woods. His long beard is stuck in a log! Rose Red cuts off the end to get him out. Snip! “My beard!” he shouts. He doesn’t say thank you.',
+  'The next day, his beard is stuck in his fishing line. A big fish is pulling him in! Snip! They help him again. “My beard again!” he shouts. He still doesn’t say thank you.',
+  'The next day, a big wind picks up the little man like a kite! They grab his boots and pull him down. “You messed up my coat!” he says.',
+  'Then the little man sits on a rock and starts to cry. “Nobody was ever nice to me before,” he says. “You helped me three times. And I did something bad.”',
+  'He pulls out a glowing stone. It’s the bear’s stone! “I took it from a prince,” he says. “Without his stone, a magic spell turned him into a bear.”',
+  'Just then, the bear comes out of the trees. “I’m sorry,” says the little man, and he gives back the stone. Flash! The bear turns into a prince!',
+  '“I forgive you,” the prince tells the little man. Then they all have a big dinner together. The little man smiles for the very first time.',
+  'Now the prince comes to visit every winter. White roses and red roses grow next to the little house. Goodnight, {name}.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
