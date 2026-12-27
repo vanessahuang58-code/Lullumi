@@ -2,9 +2,9 @@
 
     python3 scripts/avatar/alone.py RealESRGAN_x4plus_anime_6B.pth
 
-Most accessories look right alone just as they are worn. These don't: the head or the
-back hides part of the headphones and the backpack, the small clips blur when large, and
-the worn chain is too plain, so it is painted anew here in each metal.
+The pieces worn on the child, whole and crisp enough to show large. The head or the back
+hides part of the headphones and the backpack, so those are made whole here, and the worn
+chain is too plain, so it is painted anew in each metal.
 Needs pillow, numpy, scipy, torch and spandrel. The model is a release file of
 github.com/xinntao/Real-ESRGAN (v0.2.2.4). Writes assets/avatar/pieces/alone-*.webp;
 run prize-colors.py next, for the prizes' colours.
@@ -20,11 +20,14 @@ from PIL import Image
 from scipy import ndimage
 from scipy.spatial import cKDTree
 from spandrel import ModelLoader
+from witch_hat import shape
 
 root = Path(__file__).resolve().parents[2]
 pieces = root / "assets/avatar/pieces"
 fits = json.loads((root / "src/avatar/pieces.json").read_text())
-small = ["star", "heart", "bowtie", "butterfly", "bow", "hibiscus", "starNecklace"]
+plain = ["star", "heart", "bowtie", "butterfly", "bow", "hibiscus", "starNecklace", "cap"]
+plain += ["beanie", "crown", "royal", "tiara", "topHat", "velvet", "knot", "bunny", "kitty"]
+plain += ["bearEars", "foxEars", "scarf"]
 # These were cut with a rough dark rim, taken in by this many pixels of the grown picture.
 rims = {"star": 5, "heart": 9, "bowtie": 7, "bow": 6, "butterfly": 5, "hibiscus": 5}
 longest = 560
@@ -43,6 +46,33 @@ def fold(image, x):
     whole.paste(left, (0, 0))
     whole.paste(left.transpose(Image.Transpose.FLIP_LEFT_RIGHT), (x, 0))
     return whole
+
+
+def backed(name, behind, front=None, box=None):
+    """A piece with the part of it that goes behind the head."""
+    front, box = front or piece("girl", name), box or fits[name]["girl"]
+    back, place = piece("girl", behind), fits[behind]["girl"]
+    left, top = min(box[0], place[0]), min(box[1], place[1])
+    right = max(box[0] + box[2], place[0] + place[2])
+    bottom = max(box[1] + box[3], place[1] + place[3])
+    scale = front.width / box[2]
+    whole = Image.new("RGBA", (round((right - left) * scale), round((bottom - top) * scale)))
+    for image, (x, y, w, h) in ((back, place), (front, box)):
+        layer = Image.new("RGBA", whole.size)
+        layer.paste(
+            image.resize((round(w * scale), round(h * scale)), Image.Resampling.LANCZOS),
+            (round((x - left) * scale), round((y - top) * scale)),
+        )
+        whole.alpha_composite(layer)
+    return whole
+
+
+def witch():
+    x, y, w, h = fits["midnight"]["girl"]
+    hat = piece("girl", "midnight")
+    pointed, added = shape("girl", hat)
+    added *= h / hat.height
+    return backed("midnight", "midnightBehind", pointed, (x, y - added, w, h + added))
 
 
 def headphones():
@@ -172,8 +202,13 @@ def trim(image, rim):
 def main():
     model = ModelLoader().load_from_file(sys.argv[1]).eval()
     made = {"headphones": headphones(), "backpack": backpack()}
-    made |= {name: piece("girl", name) for name in small}
+    made |= {name: backed(name, f"{name}Behind") for name in ("straw", "midnight")}
+    made["witch"] = witch()
+    made |= {name: Image.open(pieces / f"{name}.webp").convert("RGBA") for name in ("handbag", "purse")}
+    made |= {name: piece("girl", name) for name in plain}
     for name, image in made.items():
+        if max(image.size) > longest:
+            image.thumbnail((longest, longest), Image.Resampling.LANCZOS)
         image = grow(model, image)
         if name in rims:
             image = trim(image, rims[name])

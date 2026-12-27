@@ -1,6 +1,13 @@
 // Made by scripts/avatar/prize-colors.py. Do not edit by hand.
 import aloneBackpackGreen from '@/assets/avatar/prizes/alone-backpack-green.webp';
 import aloneBackpackRed from '@/assets/avatar/prizes/alone-backpack-red.webp';
+import aloneBeanieBlack from '@/assets/avatar/prizes/alone-beanie-black.webp';
+import aloneBeanieMint from '@/assets/avatar/prizes/alone-beanie-mint.webp';
+import aloneBeaniePumpkin from '@/assets/avatar/prizes/alone-beanie-pumpkin.webp';
+import aloneBeanieRed from '@/assets/avatar/prizes/alone-beanie-red.webp';
+import aloneBeanieSkyBlue from '@/assets/avatar/prizes/alone-beanie-sky-blue.webp';
+import aloneBearEarsPanda from '@/assets/avatar/prizes/alone-bearEars-panda.webp';
+import aloneBearEarsPolar from '@/assets/avatar/prizes/alone-bearEars-polar.webp';
 import aloneBowBlack from '@/assets/avatar/prizes/alone-bow-black.webp';
 import aloneBowBlue from '@/assets/avatar/prizes/alone-bow-blue.webp';
 import aloneBowMint from '@/assets/avatar/prizes/alone-bow-mint.webp';
@@ -9,10 +16,24 @@ import aloneBowRed from '@/assets/avatar/prizes/alone-bow-red.webp';
 import aloneBowtieGreen from '@/assets/avatar/prizes/alone-bowtie-green.webp';
 import aloneBowtiePurple from '@/assets/avatar/prizes/alone-bowtie-purple.webp';
 import aloneBowtieRed from '@/assets/avatar/prizes/alone-bowtie-red.webp';
+import aloneBunnyChocolate from '@/assets/avatar/prizes/alone-bunny-chocolate.webp';
+import aloneBunnyGrey from '@/assets/avatar/prizes/alone-bunny-grey.webp';
 import aloneButterflyGolden from '@/assets/avatar/prizes/alone-butterfly-golden.webp';
 import aloneButterflyPink from '@/assets/avatar/prizes/alone-butterfly-pink.webp';
+import aloneCapGreen from '@/assets/avatar/prizes/alone-cap-green.webp';
+import aloneCapPink from '@/assets/avatar/prizes/alone-cap-pink.webp';
+import aloneCapPurple from '@/assets/avatar/prizes/alone-cap-purple.webp';
+import aloneCapRed from '@/assets/avatar/prizes/alone-cap-red.webp';
+import aloneCrownBlue from '@/assets/avatar/prizes/alone-crown-blue.webp';
+import aloneCrownMint from '@/assets/avatar/prizes/alone-crown-mint.webp';
+import aloneCrownPurple from '@/assets/avatar/prizes/alone-crown-purple.webp';
+import aloneFoxEarsMidnight from '@/assets/avatar/prizes/alone-foxEars-midnight.webp';
+import aloneFoxEarsSnow from '@/assets/avatar/prizes/alone-foxEars-snow.webp';
 import aloneGoldChainRoseGold from '@/assets/avatar/prizes/alone-goldChain-rose-gold.webp';
 import aloneGoldChainSilver from '@/assets/avatar/prizes/alone-goldChain-silver.webp';
+import aloneHandbagBlue from '@/assets/avatar/prizes/alone-handbag-blue.webp';
+import aloneHandbagPink from '@/assets/avatar/prizes/alone-handbag-pink.webp';
+import aloneHandbagRed from '@/assets/avatar/prizes/alone-handbag-red.webp';
 import aloneHeadphonesBlack from '@/assets/avatar/prizes/alone-headphones-black.webp';
 import aloneHeadphonesRed from '@/assets/avatar/prizes/alone-headphones-red.webp';
 import aloneHeadphonesTeal from '@/assets/avatar/prizes/alone-headphones-teal.webp';
@@ -22,11 +43,38 @@ import aloneHeartPurple from '@/assets/avatar/prizes/alone-heart-purple.webp';
 import aloneHibiscusBlue from '@/assets/avatar/prizes/alone-hibiscus-blue.webp';
 import aloneHibiscusPurple from '@/assets/avatar/prizes/alone-hibiscus-purple.webp';
 import aloneHibiscusYellow from '@/assets/avatar/prizes/alone-hibiscus-yellow.webp';
+import aloneKittyBlack from '@/assets/avatar/prizes/alone-kitty-black.webp';
+import aloneKittyGinger from '@/assets/avatar/prizes/alone-kitty-ginger.webp';
+import aloneKittyWhite from '@/assets/avatar/prizes/alone-kitty-white.webp';
+import aloneKnotBlue from '@/assets/avatar/prizes/alone-knot-blue.webp';
+import aloneKnotLavender from '@/assets/avatar/prizes/alone-knot-lavender.webp';
+import aloneKnotPink from '@/assets/avatar/prizes/alone-knot-pink.webp';
+import aloneMidnightPurple from '@/assets/avatar/prizes/alone-midnight-purple.webp';
+import aloneMidnightRed from '@/assets/avatar/prizes/alone-midnight-red.webp';
+import alonePurseBlue from '@/assets/avatar/prizes/alone-purse-blue.webp';
+import alonePurseMint from '@/assets/avatar/prizes/alone-purse-mint.webp';
+import alonePursePink from '@/assets/avatar/prizes/alone-purse-pink.webp';
+import aloneRoyalRoseGold from '@/assets/avatar/prizes/alone-royal-rose-gold.webp';
+import aloneRoyalSilver from '@/assets/avatar/prizes/alone-royal-silver.webp';
+import aloneScarfBlack from '@/assets/avatar/prizes/alone-scarf-black.webp';
+import aloneScarfBlue from '@/assets/avatar/prizes/alone-scarf-blue.webp';
+import aloneScarfPirateRed from '@/assets/avatar/prizes/alone-scarf-pirate-red.webp';
 import aloneStarBlue from '@/assets/avatar/prizes/alone-star-blue.webp';
 import aloneStarNecklaceBlue from '@/assets/avatar/prizes/alone-starNecklace-blue.webp';
 import aloneStarNecklaceSilver from '@/assets/avatar/prizes/alone-starNecklace-silver.webp';
 import aloneStarPink from '@/assets/avatar/prizes/alone-star-pink.webp';
 import aloneStarSilver from '@/assets/avatar/prizes/alone-star-silver.webp';
+import aloneStrawNavy from '@/assets/avatar/prizes/alone-straw-navy.webp';
+import aloneStrawRed from '@/assets/avatar/prizes/alone-straw-red.webp';
+import aloneTiaraGold from '@/assets/avatar/prizes/alone-tiara-gold.webp';
+import aloneTiaraIceBlue from '@/assets/avatar/prizes/alone-tiara-ice-blue.webp';
+import aloneTopHatGreen from '@/assets/avatar/prizes/alone-topHat-green.webp';
+import aloneTopHatRed from '@/assets/avatar/prizes/alone-topHat-red.webp';
+import aloneVelvetBlue from '@/assets/avatar/prizes/alone-velvet-blue.webp';
+import aloneVelvetPurple from '@/assets/avatar/prizes/alone-velvet-purple.webp';
+import aloneVelvetRed from '@/assets/avatar/prizes/alone-velvet-red.webp';
+import aloneWitchBlack from '@/assets/avatar/prizes/alone-witch-black.webp';
+import aloneWitchPurple from '@/assets/avatar/prizes/alone-witch-purple.webp';
 import bothHandbagBlue from '@/assets/avatar/prizes/both-handbag-blue.webp';
 import bothHandbagPink from '@/assets/avatar/prizes/both-handbag-pink.webp';
 import bothHandbagRed from '@/assets/avatar/prizes/both-handbag-red.webp';
@@ -278,6 +326,15 @@ export const prizeArt: Readonly<Record<string, Readonly<Partial<Record<Kid, numb
 
 /** The ones with a picture of their own for showing off the child. */
 export const alonePrizeArt: Readonly<Record<string, number>> = {
+  'cap:Red': aloneCapRed,
+  'cap:Green': aloneCapGreen,
+  'cap:Purple': aloneCapPurple,
+  'cap:Pink': aloneCapPink,
+  'beanie:Red': aloneBeanieRed,
+  'beanie:Sky blue': aloneBeanieSkyBlue,
+  'beanie:Mint': aloneBeanieMint,
+  'beanie:Black': aloneBeanieBlack,
+  'beanie:Pumpkin': aloneBeaniePumpkin,
   'headphones:Teal': aloneHeadphonesTeal,
   'headphones:Red': aloneHeadphonesRed,
   'headphones:Black': aloneHeadphonesBlack,
@@ -294,6 +351,33 @@ export const alonePrizeArt: Readonly<Record<string, number>> = {
   'hibiscus:Blue': aloneHibiscusBlue,
   'hibiscus:Purple': aloneHibiscusPurple,
   'hibiscus:Yellow': aloneHibiscusYellow,
+  'crown:Blue': aloneCrownBlue,
+  'crown:Mint': aloneCrownMint,
+  'crown:Purple': aloneCrownPurple,
+  'royal:Silver': aloneRoyalSilver,
+  'royal:Rose gold': aloneRoyalRoseGold,
+  'tiara:Gold': aloneTiaraGold,
+  'tiara:Ice blue': aloneTiaraIceBlue,
+  'topHat:Red': aloneTopHatRed,
+  'topHat:Green': aloneTopHatGreen,
+  'scarf:Pirate red': aloneScarfPirateRed,
+  'scarf:Blue': aloneScarfBlue,
+  'scarf:Black': aloneScarfBlack,
+  'velvet:Red': aloneVelvetRed,
+  'velvet:Blue': aloneVelvetBlue,
+  'velvet:Purple': aloneVelvetPurple,
+  'knot:Pink': aloneKnotPink,
+  'knot:Blue': aloneKnotBlue,
+  'knot:Lavender': aloneKnotLavender,
+  'bunny:Grey': aloneBunnyGrey,
+  'bunny:Chocolate': aloneBunnyChocolate,
+  'kitty:Black': aloneKittyBlack,
+  'kitty:White': aloneKittyWhite,
+  'kitty:Ginger': aloneKittyGinger,
+  'bearEars:Panda': aloneBearEarsPanda,
+  'bearEars:Polar': aloneBearEarsPolar,
+  'foxEars:Snow': aloneFoxEarsSnow,
+  'foxEars:Midnight': aloneFoxEarsMidnight,
   'bowtie:Red': aloneBowtieRed,
   'bowtie:Green': aloneBowtieGreen,
   'bowtie:Purple': aloneBowtiePurple,
@@ -304,8 +388,20 @@ export const alonePrizeArt: Readonly<Record<string, number>> = {
   'star:Silver': aloneStarSilver,
   'star:Blue': aloneStarBlue,
   'star:Pink': aloneStarPink,
+  'straw:Red': aloneStrawRed,
+  'straw:Navy': aloneStrawNavy,
+  'handbag:Red': aloneHandbagRed,
+  'handbag:Blue': aloneHandbagBlue,
+  'handbag:Pink': aloneHandbagPink,
+  'purse:Pink': alonePursePink,
+  'purse:Mint': alonePurseMint,
+  'purse:Blue': alonePurseBlue,
   'backpack:Red': aloneBackpackRed,
   'backpack:Green': aloneBackpackGreen,
+  'midnight:Purple': aloneMidnightPurple,
+  'midnight:Red': aloneMidnightRed,
+  'witch:Black': aloneWitchBlack,
+  'witch:Purple': aloneWitchPurple,
 };
 
 /** Where the witch's hat sits on each kid. */
