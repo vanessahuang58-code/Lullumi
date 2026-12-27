@@ -63,4 +63,14 @@ export default {
     ],
     props: ['stars'],
   },
+  'marvelous-mistakes-of-professor-kaboodle': {
+    sky: 'dusk',
+    ground: 'room',
+    subjects: [
+      S('inventor', 370, 470, 1.15),
+      S('cat', 520, 690, 0.42),
+      kid(135, 600, 0.62, { mouth: 'open' }),
+    ],
+    props: ['stars'],
+  },
 };

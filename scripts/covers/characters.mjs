@@ -1125,3 +1125,22 @@ export function mummy(p, { color = '#f1e4c8' } = {}) {
 <ellipse cx="0" cy="-70" rx="74" ry="72" fill="${p.ball(color)}" ${ink(4)}/>${strip('M-58,-114 Q0,-92 60,-112')}${strip('M-50,-22 Q0,-10 52,-24')}${strip('M-30,-134 Q10,-122 40,-130')}
 <path d="M-66,-88 Q0,-104 66,-88 L68,-56 Q0,-42 -68,-56Z" fill="${dark(color, 0.18)}" opacity="0.6"/>${face(p, { y: -72, gap: 26, mouth: 'smile' })}</g>`;
 }
+
+/** A kindly inventor in goggles and a lab coat, his hair standing out with static. */
+export function inventor(p, { coat = '#3f9c97', skin = '#d9a47c', hair = '#d5d3dc' } = {}) {
+  const strands = Array.from({ length: 25 }, (_, i) => {
+    const angle = Math.PI * (1.1 + (i / 24) * 0.8) + (i % 2 ? 0.02 : -0.02);
+    const reach = i % 2 ? 150 : 134;
+    const [cos, sin] = [Math.cos(angle), Math.sin(angle)];
+    return `M${(cos * 56).toFixed(1)},${(-66 + sin * 56).toFixed(1)} L${(cos * reach).toFixed(1)},${(-66 + sin * reach).toFixed(1)}`;
+  }).join(' ');
+  const goggle = (x) =>
+    `<circle cx="${x}" cy="-126" r="21" fill="#cfeef2" stroke="#8a5a34" stroke-width="8"/>`;
+  return `<g filter="url(#ink)"><path d="${strands}" fill="none" stroke="${dark(hair, 0.35)}" stroke-width="11" stroke-linecap="round"/><path d="${strands}" fill="none" stroke="${hair}" stroke-width="6" stroke-linecap="round"/>
+<path d="M-24,120 L-24,150 M24,120 L24,150" stroke="#4b4a63" stroke-width="28" stroke-linecap="round"/>
+<path d="M-50,18 L-104,-20" stroke="${dark(coat, 0.1)}" stroke-width="30" stroke-linecap="round"/><path d="M50,18 L104,-20" stroke="${dark(coat, 0.1)}" stroke-width="30" stroke-linecap="round"/>
+<circle cx="-112" cy="-28" r="15" fill="${skin}" ${ink(3)}/><circle cx="112" cy="-28" r="15" fill="${skin}" ${ink(3)}/>
+<path d="M-54,-8 C-60,50 -68,90 -72,128 L72,128 C68,90 60,50 54,-8Z" fill="${p.fill(coat)}" ${ink(4)}/><path d="M0,14 L0,126" ${ink(3)}/>
+<path d="M0,8 L-24,-4 L-24,20Z M0,8 L24,-4 L24,20Z" fill="#f2b84b" ${ink(3)}/>
+<circle cx="0" cy="-66" r="68" fill="${p.ball(skin)}" ${ink(4)}/><path d="M-66,-118 Q0,-138 66,-118" fill="none" stroke="#8a5a34" stroke-width="9"/>${goggle(-26)}${goggle(26)}${face(p, { y: -58, gap: 26, mouth: 'open' })}</g>`;
+}

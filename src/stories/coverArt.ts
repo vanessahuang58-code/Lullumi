@@ -395,6 +395,7 @@ import coverMarbleWhoNeededATilt from '@/assets/covers/marble-who-needed-a-tilt.
 import coverMarisolHasOnlyOne from '@/assets/covers/marisol-has-only-one.webp';
 import coverMarjorieFernwhistleIsWatchingTheWrongWay from '@/assets/covers/marjorie-fernwhistle-is-watching-the-wrong-way.webp';
 import coverMarshmallowsInTheCocoaSea from '@/assets/covers/marshmallows-in-the-cocoa-sea.webp';
+import coverMarvelousMistakesOfProfessorKaboodle from '@/assets/covers/marvelous-mistakes-of-professor-kaboodle.webp';
 import coverMarzipanSwishwhiskerIsALadyNow from '@/assets/covers/marzipan-swishwhisker-is-a-lady-now.webp';
 import coverMavisTinpocketWearsEverybodysFeathers from '@/assets/covers/mavis-tinpocket-wears-everybodys-feathers.webp';
 import coverMayorGloomwaterComplainsAboutTheSun from '@/assets/covers/mayor-gloomwater-complains-about-the-sun.webp';
@@ -1170,6 +1171,7 @@ export const coverArt: Readonly<Record<string, number>> = {
   'marisol-has-only-one': coverMarisolHasOnlyOne,
   'marjorie-fernwhistle-is-watching-the-wrong-way': coverMarjorieFernwhistleIsWatchingTheWrongWay,
   'marshmallows-in-the-cocoa-sea': coverMarshmallowsInTheCocoaSea,
+  'marvelous-mistakes-of-professor-kaboodle': coverMarvelousMistakesOfProfessorKaboodle,
   'marzipan-swishwhisker-is-a-lady-now': coverMarzipanSwishwhiskerIsALadyNow,
   'mavis-tinpocket-wears-everybodys-feathers': coverMavisTinpocketWearsEverybodysFeathers,
   'mayor-gloomwater-complains-about-the-sun': coverMayorGloomwaterComplainsAboutTheSun,

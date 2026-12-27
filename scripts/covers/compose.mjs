@@ -6,6 +6,7 @@ import {
   child,
   fish,
   ghost,
+  inventor,
   kids,
   mermaid,
   mummy,
@@ -58,6 +59,7 @@ const special = {
   snail,
   snake,
   ghost,
+  inventor,
   mummy,
 };
 

@@ -5126,6 +5126,16 @@ export const library: readonly LibraryEntry[] = [
     load: () => import('./starter/lighthouse-at-farthing-point-2'),
   },
   {
+    id: 'marvelous-mistakes-of-professor-kaboodle',
+    title: 'The Marvelous Mistakes of Professor Kaboodle',
+    mood: 'daytime',
+    genre: 'funny',
+    blurb:
+      'Everything that Professor Kaboodle invents goes wrong, with a BANG. Then a rug, a cat and one amazing zap give {name} an idea big enough to clean the sky. A longer book full of real science, 30 pages.',
+    pages: 30,
+    load: () => import('./starter/marvelous-mistakes-of-professor-kaboodle'),
+  },
+  {
     id: 'how-lumis-tail-learned-to-glow',
     title: 'How Lumi’s Tail Learned to Glow',
     mood: 'bedtime',
