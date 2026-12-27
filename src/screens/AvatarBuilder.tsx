@@ -666,7 +666,8 @@ function KidChoices({
         />
       );
     case 'Outfit': {
-      const all = layers.outfits.map((_, i) => i);
+      // One won or bought stays among the choices while it is on.
+      const all = layers.outfits.flatMap(({ from }, i) => (from && i !== look.outfit ? [] : [i]));
       const sets = all.filter((i) => layers.outfits[i]!.set);
       const tops = all.filter((i) => !layers.outfits[i]!.set);
       const loose = looseBottoms(kid);
@@ -763,6 +764,13 @@ function KidChoices({
       );
     }
     case 'Shoes': {
+      const outfit = layers.outfits[look.outfit]!;
+      if (outfit.shod)
+        return (
+          <Text role="body" style={styles.ownColors}>
+            {`The ${outfit.name.toLowerCase()} set comes with its own shoes.`}
+          </Text>
+        );
       return (
         <>
           <Choices

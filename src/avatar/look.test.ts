@@ -192,6 +192,14 @@ describe('surprise', () => {
         expect(AvatarLook.process(outfit)).toMatchObject(outfit);
       }
   });
+
+  it('never gives away a shop or prize outfit', () => {
+    for (const kid of kids)
+      kidLayers[kid].outfits.forEach((_, outfit) => {
+        const got = surprise({ ...startingLook(kid), outfit }, 'outfit', () => 0.999).outfit;
+        expect(kidLayers[kid].outfits[got]!.from).toBeUndefined();
+      });
+  });
 });
 
 describe('saved looks', () => {
