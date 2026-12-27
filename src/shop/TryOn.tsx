@@ -7,6 +7,7 @@ import Animated, { css } from 'react-native-reanimated';
 import heavenly from '@/assets/sounds/prize.mp3';
 import { closeUp } from '@/avatar/closeUp';
 import { KidWindow } from '@/avatar/Hero';
+import { heldThing } from '@/avatar/holding';
 import { getAvatarLook, saveAvatarLook, type LookValues } from '@/avatar/look';
 import { accessories } from '@/avatar/options';
 import { useSoundsOff } from '@/crew/sounds';
@@ -158,7 +159,13 @@ export function TryOn({
 /** Where to look on the character to see it: by the face, the hand or the whole outfit. */
 function viewOf({ kid, accessories: worn }: LookValues, { kind, name }: ShopItem) {
   if (kind === 'outfit') return closeUp.whole[kid];
-  if (accessories.some((a) => a.name === name && a.place === 'bag')) return closeUp.bag[kid];
+  const thing = accessories.find((a) => a.name === name);
+  if (thing?.place === 'bag') {
+    const [x, y, w] = closeUp.bag[kid];
+    // A long thing in the hand reaches out to the side.
+    const out = Math.max(0, x + 12 - (heldThing(kid, thing.frame)?.box[0] ?? x + 12));
+    return [x - out, y, w + 2 * out] as const;
+  }
   const high = worn.some((a) => accessories[a]?.tall || accessories[a]?.sheet === 'hair');
   return closeUp[high ? 'head' : 'low'][kid];
 }
