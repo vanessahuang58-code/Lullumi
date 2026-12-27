@@ -1,7 +1,7 @@
 """Writes one book's hero pictures to assets/heroes/<id>/ and where they go to src/heroes/books/<id>.json."""
 
 from pathlib import Path
-import cv2, numpy as np, os, json, hashlib, shutil
+import cv2, numpy as np, deepen, os, json, shutil
 from multiprocessing import Pool
 from dino import AT, put
 from skin import recolor, TONES
@@ -181,10 +181,8 @@ if __name__ == "__main__":
     sheets = dict(got[n:])
     F = f"{R}/src/heroes/books/{ID}.json"
     os.makedirs(os.path.dirname(F), exist_ok=True)
-    pieces = {
-        f[:-5]: hashlib.sha256(open(f"{D}/{f}", "rb").read()).hexdigest()[:10]
-        for f in sorted(os.listdir(D))
-    }
+    deepen.book(ID, got[:n])
+    pieces = deepen.prints(ID)
     json.dump(
         {
             "views": VIEWS,
