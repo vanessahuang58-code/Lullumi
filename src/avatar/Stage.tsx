@@ -116,8 +116,8 @@ export function Stage({
       : worn.some((a) => a.tall)
         ? Math.max(
             60,
-            ...worn.flatMap(({ frame, parts = [] }) =>
-              [frame, ...parts].map((name) => 10 - (pieceFor(name, look.kid)?.box[1] ?? 0)),
+            ...worn.flatMap(({ frame, back = frame, parts = [] }) =>
+              [frame, back, ...parts].map((name) => 10 - (pieceFor(name, look.kid)?.box[1] ?? 0)),
             ),
           )
         : focus === 'body'

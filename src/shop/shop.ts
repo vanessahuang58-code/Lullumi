@@ -10,7 +10,7 @@ import { loadSaved, save } from '@/storage/device';
 
 /** Something the Lumi shop sells for the child's character. */
 export interface ShopItem {
-  readonly kind: 'accessory' | 'hair' | 'outfit';
+  readonly kind: 'accessory' | 'hair' | 'outfit' | 'shoes';
   readonly name: string;
   /** In stars, which only come from reading and goals: never from money. */
   readonly price: number;
@@ -28,18 +28,22 @@ export const shopItems: readonly ShopItem[] = [
   ...shopHair.map(({ name, price }): ShopItem => ({ kind: 'hair', name, price })),
   ...Object.entries(shopSets).map(([name, price]): ShopItem => ({ kind: 'outfit', name, price })),
   ...shopOutfits.map(({ name, price }): ShopItem => ({ kind: 'outfit', name, price })),
+  // Both kids have the same ones.
+  ...kidLayers.girl.shoeStyles.flatMap(({ name, sold }): ShopItem[] =>
+    sold ? [{ kind: 'shoes', name, price: sold.price, design: sold.design }] : [],
+  ),
 ].sort(byPrice);
 
 /** What this child's character can wear: a child with no hair is never offered a hair colour. */
 export function itemsFor(look: LookValues): readonly ShopItem[] {
-  const { hair, outfits } = kidLayers[look.kid];
+  const { hair, outfits, shoeStyles } = kidLayers[look.kid];
   const worn = accessoriesFor(look.kid).map((a) => accessories[a]!.name);
   return shopItems.filter(({ kind, name }) =>
     kind === 'accessory'
       ? worn.includes(name)
       : kind === 'hair'
         ? hair[look.hairStyle] !== 'Bald'
-        : outfits.some((outfit) => outfit.name === name),
+        : (kind === 'shoes' ? shoeStyles : outfits).some((one) => one.name === name),
   );
 }
 

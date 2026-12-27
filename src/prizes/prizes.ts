@@ -7,6 +7,7 @@ import {
   accessoriesFor,
   freeHairColors,
   freeOutfits,
+  freeShoes,
   hairColors,
   kidLayers,
   type Kid,
@@ -25,9 +26,9 @@ export const boxCount = 3;
 /** Why a mystery prize was given: a book's theme, enough books of any kind, or a goal reached. */
 export type Reason = PrizeTheme | 'books' | 'goal';
 
-/** Something won for the child's character: a recoloured accessory, a hair colour or an outfit, by name. */
+/** Something for the child's character, won or from the shop (only there are shoes), by name. */
 export interface Prize {
-  readonly kind: 'accessory' | 'hair' | 'outfit';
+  readonly kind: 'accessory' | 'hair' | 'outfit' | 'shoes';
   readonly name: string;
   readonly theme?: PrizeTheme | undefined;
 }
@@ -148,6 +149,12 @@ export function wearPrize(look: LookValues, { kind, name }: Prize): LookValues {
     const outfit = outfitNamed(look.kid, name);
     return outfit === look.outfit ? look : wearOutfit(look, outfit);
   }
+  if (kind === 'shoes') {
+    const { outfits, shoeStyles } = kidLayers[look.kid];
+    // A costume with its own boots would hide them.
+    const clothes = outfits[look.outfit]!.shod ? wearOutfit(look, 0) : look;
+    return { ...clothes, shoeStyle: shoeStyles.findIndex((s) => s.name === name) };
+  }
   const index = accessories.findIndex((a) => a.name === name);
   if (look.accessories.includes(index)) return look;
   return { ...look, accessories: toggleAccessory(look.accessories, index) };
@@ -184,6 +191,14 @@ export function ownOutfits(kid: Kid, own: readonly string[], worn?: number): rea
     from && (i === worn || own.includes(prizeKey({ kind: 'outfit', name }))) ? [i] : [],
   );
   return [...mine, ...freeOutfits(kid)];
+}
+
+/** The shoes the builder offers a kid, in the same order. A pair `worn` already always stays among them. */
+export function ownShoes(kid: Kid, own: readonly string[], worn: number): readonly number[] {
+  const mine = kidLayers[kid].shoeStyles.flatMap(({ sold, name }, i) =>
+    sold && (i === worn || own.includes(prizeKey({ kind: 'shoes', name }))) ? [i] : [],
+  );
+  return [...mine, ...freeShoes(kid)];
 }
 
 const savedName = 'prizes';

@@ -126,15 +126,14 @@ export const reward = {
   haze: '#b9a5d8',
 } as const;
 
-/** The papers that fly from the shop's party hat. */
-export const shopConfetti = [
-  '#ff8fb8',
-  '#ffc93c',
-  '#67a9f0',
-  '#8fd8b8',
-  '#a98ae8',
-  '#ff9d5c',
-] as const;
+/** The papers around the shop's party hat, by its colour: shades of the hat, white and a little gold. */
+export const shopConfetti: Readonly<Record<string, readonly string[]>> = {
+  Pink: ['#ff8fb8', '#ff5d9e', '#ffc2da', '#ffffff', '#ffc93c'],
+  Blue: ['#67a9f0', '#3b82e0', '#b5dbff', '#ffffff', '#ffc93c'],
+  Purple: ['#a98ae8', '#7f57d6', '#d9c8ff', '#ffffff', '#ff8fb8'],
+  Gold: ['#ffc93c', '#f0a51f', '#ffe9a3', '#ffffff', '#ff9d5c'],
+  Rainbow: ['#ff8fb8', '#ffc93c', '#67a9f0', '#8fd8b8', '#a98ae8', '#ff9d5c'],
+};
 
 /** Day and Night mode's own colors: the claw machine, stickers, lights-off and the warm filter. */
 export const modeColors = {

@@ -18,6 +18,7 @@ import { Crop } from './Crop';
 import { glowHair } from './glowArt';
 import { heldThing, strapOver, topHolding } from './holding';
 import { PieceLights, ShopPiece } from './ShopPiece';
+import { shopShoeArt } from './shopShoes';
 import { kidSheets } from './kid-sheets';
 import type { LookValues } from './look';
 import { bagFor, pieceFor } from './pieces';
@@ -156,6 +157,15 @@ function Frame({
   );
 }
 
+/** Hairstyles that leave the shoulder bare or lie in front of it, so nothing on the back shows over them. */
+const hairInFront: ReadonlySet<string> = new Set([
+  'Two braids',
+  'Side braid',
+  'Low ponytail',
+  'Box braids',
+  'Bald',
+]);
+
 /** Which of the kid's layers to draw: all of them, or just the head or the clothes for a preview. */
 export type Parts = 'all' | 'head' | 'clothes';
 
@@ -180,6 +190,7 @@ export function Hero({
   const worn: readonly Accessory[] =
     parts === 'all' ? look.accessories.flatMap((a) => accessories[a] ?? []) : [];
   const painted = worn.filter((a) => a.sheet === 'piece');
+  const onBack = painted.find((a) => a.place === 'back');
   const strap = worn.find((a) => a.sheet === 'strap');
   const bald = kidLayers[kid].hair[look.hairStyle] === 'Bald';
   const fits = worn.filter((a) => a.sheet === 'worn' && a.place !== 'ears');
@@ -218,15 +229,17 @@ export function Hero({
             ) : null,
           )}
         </Raised>
-        {painted.map((a) =>
-          a.back && a.place !== 'head' ? (
-            <PieceOn key={a.name} look={look} name={a.back} drifts={a.vapor && !still} />
-          ) : null,
-        )}
+        {worn.map((a) => {
+          const back = a.behind ? a.frame : a.over ? undefined : a.back;
+          return back && a.place !== 'head' ? (
+            <PieceOn key={a.name} look={look} name={back} />
+          ) : null;
+        })}
         {strap ? <PieceOn look={look} name={strap.frame} /> : null}
         <Raised by={face.up}>
           {head ? <HairBehind look={headLook} hat={hat} magic={magic} /> : null}
         </Raised>
+        {onBack?.over && onBack.back ? <PieceOn look={look} name={onBack.back} /> : null}
         {clothes ? (
           <Clothes
             look={look}
@@ -235,15 +248,19 @@ export function Hero({
             strap={strap !== undefined}
           />
         ) : null}
+        {onBack && !onBack.behind ? <PieceOn look={look} name={onBack.frame} /> : null}
         {painted.map((a) =>
-          a.place === 'head' || a.place === 'ears' ? null : (
+          a.place === 'neck' || a.place === 'bag' ? (
             <PieceOn key={a.name} look={look} name={a.frame} still={still} />
-          ),
+          ) : null,
         )}
         {fits.map((a) => (a.under ? <OnNeck key={a.name} kid={kid} name={a.frame} /> : null))}
         <Raised by={face.up}>
           {head ? (
             <Head look={headLook} hat={hat} magic={magic} still={still} earring={earring} />
+          ) : null}
+          {onBack?.over && !hairInFront.has(kidLayers[kid].hair[look.hairStyle]!) ? (
+            <PieceOn look={look} name={onBack.over} />
           ) : null}
           {/* Over the hair and under a hat, whose flaps may cover the ears. */}
           {painted.map((a) =>
@@ -483,7 +500,7 @@ function Clothes({
   const worn = bottomOf(look);
   const bottom = bottoms[worn];
   const bare = bottom ? bottom.bare : outfit.bare;
-  const { boots } = shoeStyles[look.shoeStyle]!;
+  const { boots, sold } = shoeStyles[look.shoeStyle]!;
   const tucked = !bare && boots && bottom?.slim;
   const legs = { source: sheets.legs, box: legBox, count: legFrame.count };
   const thing = hand && heldThing(look.kid, hand.frame);
@@ -494,9 +511,21 @@ function Clothes({
   const topColor = garmentColor(look, 'top', look.topColor);
   const bottomColor = garmentColor(look, 'bottom', look.bottomColor);
   // Slim trousers go on down into the boots, where a bare leg would show.
-  const shoes = outfit.shod ? null : (
+  const shoes = outfit.shod ? null : sold ? (
+    <SoldShoes look={look} skin={skin} fit={tucked ? 'tucked' : bare ? 'whole' : 'under'} />
+  ) : (
     <Shoes look={look} skin={tucked ? bottomColor : skin} under={!bare && !tucked} />
   );
+  const trousers = bottom ? (
+    <Cloth
+      sheet={sheets.bottoms[worn]!}
+      box={bottom.box}
+      frames={bottomFrame}
+      garment="bottom"
+      pick={outfit.own ? 0 : look.bottom}
+      color={bottomColor}
+    />
+  ) : null;
   return (
     <>
       {bare ? (
@@ -506,16 +535,21 @@ function Clothes({
         </>
       ) : null}
       {tucked ? null : shoes}
-      {bottom ? (
-        <Cloth
-          sheet={sheets.bottoms[worn]!}
-          box={bottom.box}
-          frames={bottomFrame}
-          garment="bottom"
-          pick={outfit.own ? 0 : look.bottom}
-          color={bottomColor}
-        />
-      ) : null}
+      {tucked && sold?.mouth ? (
+        // They end inside, or they would show beside a boot that is narrower than their hem.
+        <View
+          style={{
+            position: 'absolute',
+            width: kidSize[look.kid].w,
+            height: sold.mouth,
+            overflow: 'hidden',
+          }}
+        >
+          {trousers}
+        </View>
+      ) : (
+        trousers
+      )}
       {tucked ? shoes : null}
       {thing ? <InHand {...thing} skin={skin} layer="under" /> : null}
       <Frame {...top} index={topFrame.skin} tint={skin} />
@@ -660,6 +694,32 @@ function Shoes({
         pick={under && boots ? 0 : look.shoes}
         color={garmentColor(look, 'shoes', look.shoeColor)}
       />
+    </>
+  );
+}
+
+/**
+ * Shoes from the Lumi shop, in their own colours, with the leg going into them.
+ * Boots have both cut to stay under a hem, and one more for trousers tucked in.
+ */
+function SoldShoes({
+  look,
+  skin,
+  fit,
+}: {
+  readonly look: LookValues;
+  readonly skin: string;
+  readonly fit: 'whole' | 'under' | 'tucked';
+}) {
+  const { box, boots, sold } = kidLayers[look.kid].shoeStyles[look.shoeStyle]!;
+  const source = shopShoeArt[sold!.art]![look.kid];
+  const sheet = { source, box, count: boots ? (sold!.mouth ? 5 : 4) : 2 };
+  if (fit === 'tucked') return <Frame {...sheet} index={4} />;
+  const first = boots && fit === 'under' ? 2 : 0;
+  return (
+    <>
+      <Frame {...sheet} index={first} tint={skin} />
+      <Frame {...sheet} index={first + 1} />
     </>
   );
 }
