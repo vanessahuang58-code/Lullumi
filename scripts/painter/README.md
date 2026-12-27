@@ -83,7 +83,7 @@ second and leaves the rest of the page untouched. Look at the result: next to a 
 can leave a smudge. If it shows, or if the mistake is in a hand or a face, repaint the page.
 
 ```sh
-python tweak.py page.png --spot 180,600 310,600 310,780 180,780 --move -130 0 --out fixed.png
+python tweak.py page.png --spot 180,600 310,600 310,780 180,780 --move -140 0 --out fixed.png
 python tweak.py seed-1.png --spot 400,500 520,500 460,620 --take-from seed-3.png --out fixed.png
 ```
 
@@ -104,9 +104,9 @@ python score.py --layouts layouts/ --out scores/layouts
 
 ## Teach a style
 
-This teaches a look, not counts or positions, so try a layout first. The settings ran for 10 steps on a
-Mac with an M4 chip (20 seconds a step, 12.7 GB of memory, so about 6 hours in all). The full run
-hasn't been done.
+This teaches a look, not counts or positions, so try a layout first. Only 10 steps have been run so far,
+on a Mac with an M4 chip: 20 seconds a step and 12.7 GB of memory. All 1,080 steps would take about 6
+hours.
 
 Put the picked pictures and their captions in a folder named `pictures` beside a copy of
 `training.json`, then run `mflux-train --config training.json`. The settings are for a Mac with 24 GB:

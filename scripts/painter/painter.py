@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import math
 from itertools import pairwise
+from pathlib import Path
 
 import mlx.core as mx
 from mflux.models.common.config.model_config import ModelConfig
@@ -130,6 +131,13 @@ class Painter:
             guidance=None,
         )
         return direction[:, : latents.shape[1]]
+
+
+def save_whole(picture: Image.Image, path: Path) -> None:
+    """Saves under `path` only once the file is complete, so a stop never leaves half a picture."""
+    unfinished = path.with_suffix('.part.png')
+    picture.save(unfinished)
+    unfinished.rename(path)
 
 
 def schedule(steps: int, tokens: int, strength: float) -> list[float]:

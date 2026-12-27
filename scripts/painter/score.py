@@ -4,7 +4,7 @@ python score.py --out scores/before
 python score.py --lora crayon.safetensors --trigger --out scores/after
 python score.py --layouts layouts/ --out scores/layouts
 
-It paints each page twice, and a person judges the pictures by the checks in test-pages.json.
+It paints each page twice unless --seeds says otherwise, and a person judges the pictures by the checks in test-pages.json.
 """
 
 import argparse
@@ -12,7 +12,7 @@ import json
 import time
 from pathlib import Path
 
-from painter import Painter
+from painter import Painter, save_whole
 from PIL import Image
 
 HERE = Path(__file__).parent
@@ -55,21 +55,19 @@ def main() -> None:
             path = args.out / f'page-{number:02}-seed-{seed}.png'
             if path.exists():
                 continue
-            parts = [f'{page["scene"]}.', look]
-            if layouts:
-                parts.insert(0, REDRAW.format(style=args.style))
-            if args.trigger:
-                parts.insert(0, f'{style["trigger"]}.')
-            if args.say_must_not:
-                parts.insert(-1, ' '.join(f'No {thing}.' for thing in page['mustNot']))
+            parts = [
+                f'{style["trigger"]}.' if args.trigger else '',
+                REDRAW.format(style=args.style) if layouts else '',
+                f'{page["scene"]}.',
+                *(f'No {thing}.' for thing in page['mustNot'] if args.say_must_not),
+                look,
+            ]
             began = time.monotonic()
             references = [Image.open(layouts[number])] if layouts else None
             painting = painter.paint(
-                ' '.join(parts), seed=seed, size=(1024, 1024), references=references
+                ' '.join(filter(None, parts)), seed=seed, size=(1024, 1024), references=references
             )
-            unfinished = path.with_suffix('.part.png')
-            painting.save(unfinished)
-            unfinished.rename(path)
+            save_whole(painting, path)
             print(f'{path}  {time.monotonic() - began:.0f} s', flush=True)
 
 

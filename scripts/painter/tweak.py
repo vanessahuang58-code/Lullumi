@@ -1,7 +1,7 @@
 """Fixes one small mistake on a painted page without repainting it, and without AI.
 
 Cover an extra star, tail or button with a clean part of the same page, 130 pixels to its left:
-python tweak.py page.png --spot 180,600 310,600 310,780 180,780 --move -130 0 --out fixed.png
+python tweak.py page.png --spot 180,600 310,600 310,780 180,780 --move -140 0 --out fixed.png
 
 Or bring the good version of the spot over from another try of the same page:
 python tweak.py seed-1.png --spot ... --take-from seed-3.png --out fixed.png
