@@ -9,6 +9,10 @@ import { Image } from '@/ui/Image';
 import { useHydrated } from '@/ui/useHydrated';
 
 import { useOpenBook } from './openBook';
+import { readerWords } from './readerWords';
+
+// The home page and library are in English, like the titles on them.
+const copy = readerWords.en;
 
 /** The book the child is partway through, a tap away from its page; nothing when there is none. */
 export function KeepReading() {
@@ -35,13 +39,13 @@ function LeftOff() {
         <View style={styles.words}>
           <Stack gap="1">
             <GlowHeading level="2" size="md" style={styles.light}>
-              🔖 Keep reading
+              {copy.keepReading}
             </GlowHeading>
             <Text role="label" style={styles.light}>
               {book.title}
             </Text>
             <Text role="bodySm" style={styles.light}>
-              {`Page ${book.page} of ${book.pages}`}
+              {copy.pageOf(book.page, book.pages)}
             </Text>
           </Stack>
         </View>

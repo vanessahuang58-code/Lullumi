@@ -1,6 +1,6 @@
 import { describe, expect, it } from '@jest/globals';
 
-import { Bookmark, pageWaits, ReaderSettings } from './settings';
+import { Bookmark, getOpenBook, pageWaits, ReaderSettings, savePlace } from './settings';
 import { pagesBeforeRest } from './steps';
 
 describe('Bookmark', () => {
@@ -29,6 +29,22 @@ describe('Bookmark', () => {
       page: 0,
       picks: [],
     });
+  });
+});
+
+describe('savePlace', () => {
+  const left = { picks: [], optional: false };
+  const waiting = async () => (await getOpenBook()).book;
+
+  it('keeps a book waiting until that book is finished', async () => {
+    await savePlace({ ...left, id: 'a', page: 3 });
+    expect(await waiting()).toBe('a');
+    // Neither a reread nor finishing another book takes its place.
+    await savePlace({ ...left, id: 'b', page: 2, optional: true });
+    await savePlace({ ...left, id: 'b', page: 0, optional: true });
+    expect(await waiting()).toBe('a');
+    await savePlace({ ...left, id: 'a', page: 0 });
+    expect(await waiting()).toBe('');
   });
 });
 

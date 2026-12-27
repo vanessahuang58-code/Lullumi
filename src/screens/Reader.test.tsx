@@ -479,9 +479,11 @@ describe('Reader', () => {
       renderReader('night-bakery');
       expect(await screen.findByText('Let’s finish this one first!')).toBeTruthy();
       expect(screen.queryByRole('button', { name: /Open the book/ })).toBeNull();
-      expect(screen.getByRole('link', { name: /Keep reading/ }).getAttribute('href')).toBe(
+      const back = screen.getAllByRole('link', { name: /Keep reading/ });
+      expect(back.map((link) => link.getAttribute('href'))).toEqual([
         '/read?book=night-the-stars-fell-down&resume=1',
-      );
+        '/read?book=night-the-stars-fell-down&resume=1',
+      ]);
       fireEvent.click(screen.getByRole('button', { name: /A grown-up can swap it/ }));
       const [, a, b] = screen.getByText(/^Grown-ups only/).textContent!.match(/(\d+) × (\d+)/)!;
       fireEvent.change(screen.getByRole('textbox'), {

@@ -194,7 +194,7 @@ export class Bookmark extends Entity {
   static override key = 'Bookmark';
 
   /** Drops a saved place this version of the app can't read, so the book starts from its cover. */
-  static override process(input: Partial<Bookmark> & StepSavedBefore): Partial<Bookmark> {
+  static override process(input: Partial<Bookmark> & LegacyBookmark): Partial<Bookmark> {
     // Older versions saved a step, and only ever at the rest moment.
     const page = input.page ?? (Number(input.step) > 0 ? pagesBeforeRest : 0);
     const picks = input.picks;
@@ -209,7 +209,7 @@ export class Bookmark extends Entity {
   }
 }
 
-interface StepSavedBefore {
+interface LegacyBookmark {
   readonly step?: unknown;
 }
 

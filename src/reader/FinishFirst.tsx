@@ -1,5 +1,5 @@
 import { useController } from '@data-client/react';
-import { Button, Inline, Stack, Text } from '@reactive/silk-native';
+import { Button, Inline, Pressable, Stack, Text } from '@reactive/silk-native';
 import { Link } from 'expo-router';
 import { useState } from 'react';
 import { StyleSheet } from 'react-native';
@@ -42,7 +42,9 @@ export function FinishFirst({
             {copy.finishFirst}
           </GlowHeading>
           <Link href={book.href} replace asChild>
-            <Image source={book.cover} style={styles.cover} accessible={false} alt="" />
+            <Pressable accessibilityRole="link" accessibilityLabel={copy.keepReading}>
+              <Image source={book.cover} style={styles.cover} accessible={false} alt="" />
+            </Pressable>
           </Link>
           <Inline gap="3" align="center" justify="center" wrap="nowrap">
             <Text role="body" style={[styles.center, styles.shrink]}>
