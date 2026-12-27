@@ -83,7 +83,7 @@ export function Opening() {
 
   useEffect(() => {
     if (phase === 'gone') return;
-    if (phase !== 'waiting') rememberPlayed();
+    if (phase === 'playing') rememberPlayed();
     const [ms, next] = after[phase];
     const timer = setTimeout(() => setPhase(next), ms);
     return () => clearTimeout(timer);
@@ -102,7 +102,10 @@ export function Opening() {
         style={StyleSheet.absoluteFill}
         // A tap can't be heard before the app has loaded.
         disabled={!hydrated}
-        onPress={() => setPhase('leaving')}
+        onPress={() => {
+          rememberPlayed();
+          setPhase('leaving');
+        }}
       >
         <Scene going={phase !== 'waiting' && !still} later={hydrated && !still} onLoad={onLoad} />
         {hydrated && <Text style={styles.skip}>Skip</Text>}

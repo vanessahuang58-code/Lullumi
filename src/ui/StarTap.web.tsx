@@ -38,7 +38,7 @@ export function StarTap({ text }: StarTapProps) {
         <p className="star-tap-words">
           <b className="star-tap-ask">Tap all the stars!</b>
           <b className="star-tap-cheer">You caught them all!</b>
-          <span>{text}</span>
+          <span aria-hidden>{text}</span>
         </p>
         {stars.map(([left, top], n) => (
           <span
@@ -104,5 +104,5 @@ const css = `
 @keyframes star-tap-pop{40%{transform:scale(1.25);opacity:1}to{transform:scale(0);opacity:0}}
 @keyframes star-tap-spark{from{transform:scale(.4);opacity:1}to{transform:scale(1.9) rotate(60deg);opacity:0}}
 @keyframes star-tap-cheer{0%{transform:scale(.6)}45%{transform:scale(1.12) translateY(-10%)}100%{transform:none}}
-@media (prefers-reduced-motion:reduce){.star-tap-star,.star-tap-kid,.star-tap .star-tap-cheer{animation:none!important}}
+@media (prefers-reduced-motion:reduce){.star-tap-star,.star-tap-kid,.star-tap .star-tap-cheer,.star-tap-star input:checked~img{animation:none!important}.star-tap-star input:checked~img{opacity:0}}
 `;
