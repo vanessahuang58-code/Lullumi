@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Rule One: a pet cloud needs a name. This is Puff.',
-  'Rule Two: clouds love sweet things. Lemonade! Ice cream!',
-  'Rule Three: NEVER feed a cloud a pickle. Never!',
-  'A cloud rains whatever it eats last. Sweet in, sweet rain.',
-  '{name} and Puff go on a picnic. Puff sniffs everything.',
-  'Puff sniffs the pickle jar. Bloop! A pickle goes in. Uh-oh.',
-  'Pickle rain! Pickles on Mr. Abernathy’s hat!',
-  'Pickles on the hat, the blanket, the pond, the slide!',
-  'Mr. Abernathy tastes one. Crunch. “Hmm. Not bad.”',
-  '{name} says, “Let’s have a pickle party!” Everyone joins in.',
-  'Then {name} gives Puff a big cup of lemonade. Slurp!',
-  'Lemonade rain! Rule Four: always have a party ready.',
+  '{name} has a pet. It’s a little cloud named Puff! There are some rules for a pet cloud. Rule One: give it a name.',
+  'Rule Two: give it sweet things. Clouds love lemonade and ice cream!',
+  'Rule Three: NEVER give a cloud a pickle. Never!',
+  'Why? What a cloud eats comes back down as rain! If it drinks lemonade, it rains lemonade. If it eats a pickle… uh-oh.',
+  '{name} and Puff go on a picnic. Puff likes to sniff things. Puff sniffs all the food.',
+  'Puff sniffs the pickle jar. Bloop! A pickle goes in! Puff turns green. Uh-oh!',
+  'Now it’s raining pickles! One lands on a man’s hat. It’s Mr. Abernathy. He’s always grumpy about the rain.',
+  'There are pickles on the blanket. There are pickles in the pond. There are pickles on the slide!',
+  'Mr. Abernathy eats the one on his hat. Crunch. “Hmm. That’s good!” he says. He isn’t grumpy now!',
+  '“Let’s have a pickle party!” says {name}. Everyone plays pickle games. What fun!',
+  'Then {name} gives Puff a big cup of lemonade. Slurp! Puff isn’t green now.',
+  'And it rains lemonade! Everyone opens their mouths to drink it. Yum!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

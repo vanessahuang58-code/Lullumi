@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'The family is camping in the garden. But tonight, the garden is Mars!',
-  'Dad brings his head torch, three maps and fourteen torches. “Just in case!”',
-  'The hose is the fuel line. “5, 4, 3, 2, 1… blast off!” shouts {name}.',
-  'Mars is red because its dust is rusty. {name} collects rock samples.',
-  'An alien appears! It’s Dougal the dog, with a bucket on his head.',
-  '{name} looks for Mars’s two little moons. Dad’s head torch is SO bright!',
-  'Then real thunder rumbles. Raindrops splash. A storm on Mars!',
-  'Everyone runs inside, dripping. “Is the mission over?” asks {name}.',
-  '“Never!” says {name}. Blankets over the couch make a new Mars base.',
-  'Dad’s fourteen torches shine on the ceiling, like stars. Ooooh!',
-  'The thunder is Mars rumbling. Space food is crackers. Crunch!',
-  '“Best Mars mission ever,” says {name}. “Over and out.”',
+  '{name}’s family is camping in the backyard. “Let’s pretend it’s Mars!” says {name}. Mars is a planet far away in space.',
+  'Dad brings three maps and fourteen flashlights. That’s a lot! “Just in case we need them!” says Dad.',
+  'The tent is their rocket ship. “Five, four, three, two, one… blast off!” shouts {name}.',
+  'They land in the sandbox. Now it’s Mars! “Mars is red because it has rusty dust,” says {name}. {name} puts some rocks in a jar.',
+  'It’s an alien! No, wait. It’s Dougal the dog! He has a bucket on his head.',
+  '{name} looks up to find the two little moons of Mars. But Dad’s light is too bright! Nobody can see! “Dad! Turn it off!”',
+  'Then they hear a big rumble. It’s real thunder! Drip, drop. It starts to rain. There’s a storm on Mars!',
+  'Everyone runs into the house. They’re all wet. “Is our trip to Mars over?” asks {name}.',
+  '“No!” says {name}. “We can make Mars in here!” They put blankets over the couch. Now they have a new tent!',
+  'Then Dad turns on all fourteen flashlights. He points them up. Now there are fourteen stars on the ceiling! Ooooh!',
+  'They eat crackers and pretend it’s space food. Crunch! The thunder goes rumble. But it’s cozy in the tent.',
+  '“This was the best trip to Mars ever,” says {name}. And Dougal falls asleep with the bucket still on his head.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

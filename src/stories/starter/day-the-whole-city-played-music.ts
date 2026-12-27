@@ -18,17 +18,17 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'In France, on the longest day of summer, the whole city plays music!',
-  'There are drums, trumpets, guitars and singers on every street.',
-  'Chloé’s little band plays a song on the corner.',
-  'But nobody can hear them. The other bands are too loud!',
-  'Every band plays a different song, louder and louder!',
-  'It’s a big, noisy jumble of music.',
-  '“Nobody can hear our song,” says Chloé.',
-  '{name} hears the church bells go ding, dang, dong.',
-  'That’s in a song everyone knows! Chloé starts to sing it.',
-  'One by one, every band joins in the same song!',
-  'The whole street sings together. Beautiful!',
+  '{name} and Lumi visit Chloé in France. It’s the longest day of summer, and today the whole city plays music!',
+  'There are bands on every street. They play drums and trumpets and guitars. Anyone can play!',
+  'Chloé has a little band with her friends. They play a song by the bakery.',
+  'But nobody can hear them. The other bands are much too loud!',
+  'Each band plays its own song. They all want to be the loudest! Lumi covers both ears.',
+  'Now it’s just noise. Nobody can hear any song at all!',
+  '“Nobody can hear us,” says Chloé. She stops playing.',
+  'Then {name} hears the bells at the church. Ding, dang, dong!',
+  '“Ding, dang, dong” is part of a song that everyone in France knows! Chloé starts to sing it.',
+  'One band hears her and plays it too. Then the next band does. Soon every band plays the same song!',
+  'Now it isn’t noise. The whole street sings together. It’s beautiful!',
   'Lumi sings too. Ding, dang, AWOO!',
 ];
 

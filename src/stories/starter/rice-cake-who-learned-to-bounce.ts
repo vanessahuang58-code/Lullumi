@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'At Halmoni’s house, {name}’s family makes half-moon rice cakes together.',
-  'Out of the steamer pops a tiny shy rice cake. “Hic!” It’s Songi.',
-  'Tonight there’s a circle dance under the moon. “I’m too shy,” says Songi.',
-  'Dream the bunny sings, “Little by little, a bounce and a wiggle.”',
-  'Songi tries. “Hic!” The hiccup makes a tiny bounce. “That counts!”',
-  'The full moon rises, big and round. Everyone wears bright clothes.',
-  'Everyone holds hands in a big circle. Songi freezes. Too shy again.',
-  '{name} sings softly, “Little by little, a bounce and a wiggle.”',
-  'Songi joins the circle. A little bounce. A little wiggle!',
-  'The circle spins faster. Bounce! Wiggle! Songi bounces highest!',
-  '“Look!” says Dream. “A rabbit on the moon, making rice cakes!”',
-  'Songi snuggles in the basket. “Hic. Next year, I’ll go first.”',
+  '{name} is at Halmoni’s house in Korea. Halmoni means Grandma. Tomorrow is a big holiday, so the family is making little rice cakes. They look like half a moon.',
+  'The rice cakes cook in hot steam. Out pops a very small one. This is Songi. Songi is shy. And when Songi feels shy, out come the hiccups. “Hic!”',
+  '“Tonight we’ll all dance under the moon!” say the other rice cakes. But Songi hides. “I can’t. I’m too shy. Hic!”',
+  '{name} has a friend here too. It’s Dream the bunny. “I get shy too,” says Dream. “So I sing this song. Little by little, a bounce and a wiggle.”',
+  'Songi tries to bounce. Nothing. Then, “Hic!” The hiccup makes Songi jump, just a tiny bit! “That was a bounce!” says {name}.',
+  'Now it’s night. The moon comes up, and it’s so big and round! Everyone puts on bright, pretty clothes.',
+  'They all hold hands and make a big circle. It’s time to dance! But Songi stops. The shy feeling is back.',
+  '{name} bends down and sings to Songi softly. “Little by little, a bounce and a wiggle.” Songi takes a big breath. “Hic!”',
+  'Songi goes into the circle. A little bounce. A little wiggle. Nobody laughs. They all cheer!',
+  'The dance goes faster and faster! Hic! Bounce! Hic! Bounce! The hiccups help Songi jump so high! Songi bounces higher than everyone!',
+  '“Look at the moon!” says Dream. “Do you see a rabbit up there? In Korea, people say it’s making rice cakes!”',
+  'Now Songi is sleepy. Songi snuggles up in the basket with the other rice cakes. “Hic. Next year, I’ll go first.”',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

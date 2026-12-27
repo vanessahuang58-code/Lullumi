@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Bright painted boats float on the canals. {name} peeks into the water.',
-  'Lottie the axolotl always smiles. “Why?” asks {name}. Her mouth curves up!',
-  'Beto the frog tells jokes all day. Florence the snail is always late.',
-  'Bump! A boat pole pushes Lottie’s hiding log away. Lottie smiles anyway.',
-  'Beto tells a joke. Everyone swims off. But Lottie’s gills curl up.',
-  '{name} asks, “Lottie, how do you feel, really?” “Sad,” says Lottie.',
-  'Axolotls can grow back a leg. But not a hiding log.',
-  '{name} says, “Keep your smile. Add true words: I’m smiling AND sad.”',
-  'Lottie tells her friends. Beto starts a joke, then stops. “I’m sorry.”',
-  'Lottie swims up and gulps air. Axolotls have lungs too!',
-  'Everyone finds a new hiding spot under a floating garden. Cozy!',
-  '“Smiling AND happy,” says Lottie. Florence arrives. “What did I miss?”',
+  '{name} is on a painted boat in Mexico. {name} looks down into the green water.',
+  'There’s Lottie! She’s an axolotl. That’s an animal that lives in the water. Her mouth curves up, so she always looks like she’s smiling.',
+  'Lottie has two friends. Beto the frog tells jokes all day. Florence the snail is always late.',
+  'Bump! A boat pushes Lottie’s log away. She loves to hide in that log! But Lottie still looks like she’s smiling.',
+  'So nobody knows that she’s sad. Beto tells a joke, and then her friends swim away.',
+  '“Lottie, how do you really feel?” asks {name}. “I’m sad,” says Lottie. “My log is gone. But my face always smiles, so nobody asks me.”',
+  'An axolotl can do something amazing. If it loses a leg, it can grow a new one! “But I can’t grow a new log,” says Lottie.',
+  '“Your face can keep smiling,” says {name}. “Just use words too. You can say, ‘I’m smiling AND I’m sad.’”',
+  'So Lottie tells her friends how she feels. Beto stops his joke. “Oh, Lottie. I’m sorry. We’ll help you!”',
+  'First, Lottie swims up to get some air. Gulp! An axolotl can breathe in the water and out of the water!',
+  'Then they all look for a new place to hide. They find one under a garden that floats on the water. It’s cozy!',
+  '“Now I’m smiling AND I’m happy!” says Lottie. Then Florence the snail gets there. She’s late, as always! “What did I miss?”',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
@@ -39,13 +39,13 @@ const step3: PageTexts = [
   'Lottie’s friends are Beto the frog, who tells jokes all day, and Florence the water snail, who is always, always late.',
   'Bump! A boat pole pushes Lottie’s favorite hiding log far away down the canal. Lottie watches it go. And Lottie smiles.',
   'Beto gets nervous and tells a joke. Everyone laughs, and they swim off. Nobody notices Lottie’s frilly gills, curled up tight.',
-  '“Why are her gills on the outside?” {name} wonders. Those frills take in air from the water. And today, they look sad.',
-  '{name} asks gently, “Lottie, how do you feel, really?” “My face always smiles,” says Lottie, “so nobody asks. I’m sad. My log is gone.”',
+  '“Lottie, how do you feel, really?” asks {name} gently. “My face always smiles,” says Lottie, “so nobody asks. I’m sad. My log is gone.”',
   'Axolotls can grow back a leg, a tail, even part of a heart! “But I can’t grow back a hiding log,” says Lottie.',
-  '{name} has an idea. “Your smile can stay. Just add true words. Say, I’m smiling AND I’m sad.” Lottie tries it.',
-  'Lottie tells her friends. Beto starts a joke, then stops. “Oh, Lottie. I’m sorry. Let’s help.” Then Lottie swims up and gulps air. Axolotls have lungs too!',
-  'Together they find a new hiding spot in the roots under a floating garden. “I’m smiling AND happy,” says Lottie. Florence arrives. “What did I miss?”',
-  'Then {name} has one more why. “Why does Lottie look like a baby forever?” Axolotls keep their frilly gills all their lives. “Ask me tomorrow,” says Lottie.',
+  '{name} has an idea. “Your smile can stay. Just add true words. Say, I’m smiling AND I’m sad.” Lottie tries it. It feels good to say.',
+  'Lottie tells her friends how she really feels. Beto starts a joke, then stops. “Oh, Lottie. I’m sorry we didn’t notice. Let’s help you find a new log.”',
+  'First, Lottie swims up to the top and gulps some air. Those frilly gills take in air from the water, but axolotls have lungs too!',
+  'Together they search the canal. In the roots under a floating garden, they find a new hiding spot. It’s dark and cozy, just like the old log.',
+  '“I’m smiling AND I’m happy,” says Lottie. Just then, Florence the snail finally arrives, late as always. “What did I miss?” she asks.',
 ];
 
 /** Ages 4-5 challenging, ages 6-7 harder and ages 8-9 simple. */

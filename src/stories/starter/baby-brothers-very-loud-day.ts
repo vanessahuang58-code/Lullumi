@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'WAAAH! Baby Arlo cries at breakfast. {name} hums a little hum.',
-  'WAAAH! He cries at the shop. Everybody looks. Hmm-hmm, hums {name}.',
-  'WAAAH! He cries at nap time. “Look at my tower!” “Shh, not now.”',
-  '{name} feels left out, and hides in the coat cupboard, humming.',
-  'Mum finds {name}. “Squeeze my hand and say it.” “I feel left out.”',
-  '“Thank you for telling me,” says Mum. “Will you help me with Arlo?”',
-  'Try number two: a song. Arlo hiccups. Hic! Then WAAAH!',
-  'Try number three: old Longneck the giraffe. Arlo just chews his ear.',
-  '{name} flops down and starts to hum. Arlo goes very still.',
-  '{name} hums and pulls a face and wiggles Longneck. Heh-heh-HEH!',
-  'Arlo’s first laugh! Dad runs in. “Did I miss it?” “Again!”',
-  'At bedtime, Arlo holds {name}’s finger. Hmm-hmm. Night-night, Arlo.',
+  'WAAAH! Baby Arlo cries at breakfast. It’s so loud! When {name} doesn’t like something, {name} hums a little song. Hmm-hmm.',
+  'WAAAH! Arlo cries at the store. Everybody looks at them. Mum has to hold Arlo the whole time. Hmm-hmm, hums {name}.',
+  'WAAAH! Arlo cries at nap time. “Look at my tower, Mum!” says {name}. “Not now,” says Mum. “Shh.”',
+  'Nobody has time for {name} today. {name} feels sad, and hides in the closet with the coats. Hmm-hmm.',
+  'Mum finds {name}. “Squeeze my hand, and tell me how you feel,” she says. {name} squeezes. “I feel left out.”',
+  '“Thank you for telling me,” says Mum. She gives {name} a big hug. “Will you help me? Let’s find out what Arlo wants.”',
+  'Next, {name} sings a song. Arlo stops crying to listen! Hic! But then… WAAAH!',
+  'Next, {name} gives him a soft toy giraffe. Arlo chews on its ear. But he’s still not happy.',
+  '{name} is tired and sits down on the rug. {name} starts to hum. Hmm-hmm. And Arlo stops crying! He listens.',
+  '“He loves your hum!” says Mum. So {name} hums some more and makes a funny face. And Arlo laughs! Heh-heh-HEH!',
+  'It’s the first time that Arlo ever laughed! Dad runs in. “Did I miss it? Do it again!”',
+  'At bedtime, Arlo holds on to {name}’s finger. {name} hums to him softly. Hmm-hmm. Goodnight, Arlo.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

@@ -18,17 +18,17 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'At sunset, everyone leaves the playground. {name} waves goodbye.',
-  '“One last whoosh!” says the slide. A red mitten flies off!',
-  'The mitten lands on a swing. Swish, swish. It can’t stop!',
-  'Slower, slower. The swing stops. Shh, goodnight, sleep tight.',
-  'The sandbox smooths its sandy blanket. Shh, goodnight, sleep tight.',
-  'The seesaw can’t decide. Up? Down? Up? Down?',
-  '{name} holds it level. Ahh. Shh, goodnight, sleep tight.',
-  'The roundabout turns slower, slower. Creak… stop.',
-  'The water fountain gives one last drip. Plip.',
-  'The lamp post clicks on to watch over the mitten.',
-  'At home, {name} does one last whoosh, right into bed.',
+  'The sun is going down. Everyone goes home from the playground. {name} stops to wave goodnight. The playground can talk!',
+  '“One more whoosh!” says the slide. Whoosh! Someone left a red mitten on it, and the mitten flies off!',
+  'The mitten lands on a swing. Swish, swish. The swing goes back and forth. It can’t stop!',
+  '{name} holds the swing. Slower, slower. Now it stops, and {name} takes the mitten. Shh, goodnight, sleep tight.',
+  'The sandbox makes its sand nice and flat, like a blanket. Shh, goodnight, sleep tight.',
+  'The seesaw goes up and down. Up? Down? It doesn’t know which way to sleep!',
+  '{name} holds it so both sides are the same. Ahh. Now it can rest. Shh, goodnight, sleep tight.',
+  'The merry-go-round goes slower and slower. Creak… stop. Shh, goodnight, sleep tight.',
+  'One last drop of water falls from the fountain. Plip. But where can the red mitten sleep?',
+  '{name} leaves the mitten by the gate. The lamp turns on. It will watch the mitten all night.',
+  '{name} goes home. There’s time for one more whoosh, right into bed!',
   'Shh, goodnight, sleep tight, playground. Goodnight, {name}.',
 ];
 

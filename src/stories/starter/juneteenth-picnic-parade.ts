@@ -19,12 +19,12 @@ const step1: PageTexts = [
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
   'It’s Juneteenth, a special day in June! There’s a parade in the street and a big picnic in the park.',
-  'Long ago, some people were not free. That was very wrong. On this day, the last of them in Texas heard the news: they were free! So we celebrate.',
+  'Long ago, some Black people were not free. That was very wrong. On this day, the last of those people, in Texas, heard the news: they were free! So we celebrate.',
   'Jada is in the parade. She pulls a wagon with a flag and a big red cake in it.',
   'But the wheel on her wagon makes a noise when it turns. Squeak, squeak, squeak!',
   'SQUEAK! It is so loud that the dogs howl and the birds fly away!',
-  'Now they are at the park. Grandpa is going to tell the story of Juneteenth. Everyone sits down to listen. Shh!',
-  'Jada has to pull her cake over to the picnic. “But my wagon will squeak,” she says. “Nobody will hear the story!”',
+  'Now they are at the park. Grandpa sits down. He is going to tell everyone the story of Juneteenth. Shh!',
+  'Jada still has to pull her cake across the park. “But my wagon will squeak,” she says. “Nobody will hear the story!”',
   '{name} looks around. There is some soft butter on the picnic table. Butter is slippery!',
   'They rub butter on the wheel. Now it is slippery, so it turns without a sound. No more squeak!',
   'It is nice and quiet. Everyone can hear Grandpa’s story about how their family became free.',

@@ -22,22 +22,22 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name}, Hannibal the rooster and Ruffkin the dog set off. Monday: one crow!',
-  'At night, Hannibal sleeps up high. Ruffkin sleeps in the hollow.',
-  'Tuesday: two crows! Far away, Slinksby the fox wakes up.',
-  'Wednesday: three crows! {name} spots one fox slipper print.',
-  'Thursday: four crows! Ruffkin holds every gate. “After you!”',
-  'Friday: five crows! A stripy dressing gown hides behind a haystack.',
-  'Saturday: six crows! One more night in an oak tree.',
-  'Sunday: SEVEN crows! And there is Slinksby at the tree.',
-  '“Lovely crowing! Come down for a hug,” says Slinksby. Hmm.',
-  '“Knock first,” says Hannibal. “The doorman will let you in.”',
-  'Slinksby knocks. Knock, knock, knock! Three knocks.',
-  'Out bounds Ruffkin! “WOOF! Good morning! After you!”',
-  'Slinksby runs off, very embarrassed. “Tricked!” says Hannibal.',
-  '{name} finds a note in the sack: “Alarm clock: one rooster.”',
-  'Hannibal crows seven times and wins! Slinksby asks, “Please crow for me?”',
-  'Monday: one crow at Slinksby’s den. Up he gets! “After you!”',
+  '{name} is walking to the market with two friends. Hannibal is a rooster. Ruffkin is a big dog. It’s Monday. Hannibal crows once!',
+  'At night, Hannibal sleeps up in a tree. Ruffkin sleeps in the hole at the bottom. He’s like a guard at a door.',
+  'On Tuesday, Hannibal crows two times! Far away, Slinksby the fox wakes up. “I need that rooster!” he says.',
+  'On Wednesday, Hannibal crows three times! {name} sees a print in the mud. It’s from a fox’s slipper. He’s coming after them!',
+  'On Thursday, Hannibal crows four times! Ruffkin holds the gate open for everyone. “After you!” he says. He’s so polite.',
+  'On Friday, Hannibal crows five times! Someone in a robe is hiding behind the hay. It’s the fox!',
+  'On Saturday, Hannibal crows six times! That night, he sleeps up in a tree. Ruffkin sleeps in the hole.',
+  'On Sunday, Hannibal crows SEVEN times! The fox is standing right under the tree. He smiles at Hannibal.',
+  '“You crow so well!” says Slinksby. “Come down here, and I’ll give you a hug.” But he has a sack behind his back!',
+  'Hannibal sees the sack. So he plays a trick! “My friend is at the door,” he says. “Just knock, and he’ll let you in.”',
+  'Slinksby knocks on the tree. Knock, knock, knock! He doesn’t know who’s in there.',
+  'Out jumps Ruffkin! “WOOF! Good morning! After you!” He’s SO big!',
+  'Slinksby runs away so fast that he loses his slipper. “He tried to trick me,” says Hannibal. “So I tricked him!”',
+  '{name} finds a note in his sack. “I need a rooster to wake me up.” Oh! He just wanted to get up on time!',
+  'At the market, Hannibal crows seven times, and he wins! The fox comes back. “Will you please wake me up?” he asks nicely.',
+  'On Monday, Hannibal crows once by the fox’s house. Slinksby jumps right out of bed! He holds the door for them. “After you!”',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

@@ -21,21 +21,21 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Kwesi is babysitting {name}. The grapes are for tomorrow’s picnic.',
-  'Kwesi puts on a sock. “Maa! I’m Gobbleworth. I eat everything!”',
-  '“Let’s play Goat and Vine,” says Kwesi. The duvet is clover.',
-  'Gobbleworth skips the clover and nibbles the vine. “Oi!” says Tendrella.',
-  '“Those bits grow grapes!” says {name}. “Just one more!”',
-  'The night-light glows. Now the hill and goat are real!',
-  '“Eat my shoots now, and there’ll be no grapes later.”',
-  '“Later is ages away!” Nibble, nibble. {name} hides one shoot.',
-  'Now it’s autumn. “Grapes, please!” says Gobbleworth. There are none.',
-  '“Oh,” says Gobbleworth. His beard droops. “I ate my grapes early.”',
-  '{name} lifts the big leaf. There’s one bunch of grapes!',
-  'They share them. “Clover first, next time,” says Gobbleworth.',
-  'Back in bed, {name} says, “Let’s save the picnic grapes.”',
-  'Into the fridge they go, with a note: “NOT FOR GOATS.”',
-  '“Goodnight, {name}.” “Just one more hug?” “Just one more.”',
+  'Kwesi lives next door. Tonight he’s taking care of {name}. There are grapes for {name}’s school picnic tomorrow.',
+  '“Can I have one more grape?” asks {name}. Kwesi puts a sock on his hand. “Maa! I’m Gobbleworth the goat. I eat everything!”',
+  '“Let’s play a game,” says Kwesi. The green blanket is a hill. A long green belt is a grape vine. Her name is Tendrella.',
+  'Gobbleworth doesn’t want the grass. He nibbles on the vine! “Hey!” says Tendrella.',
+  '“Don’t eat that!” says {name}. “Those little bits will grow into grapes!” “Just one more bite,” says Gobbleworth.',
+  'Then the night-light glows very bright. Now it’s all real! There’s a real hill, and a real vine, and a real goat!',
+  '“If you eat my little bits now,” says Tendrella, “there won’t be any grapes for you later.”',
+  '“Later is so far away!” says Gobbleworth. Nibble, nibble, nibble! {name} hides one little bit under a leaf.',
+  'Now it’s fall. It’s time for grapes! “Grapes, please!” says Gobbleworth. But there aren’t any.',
+  '“You ate them when they were little,” says Tendrella. “Oh,” says Gobbleworth. He’s sad. “I ate them too soon.”',
+  '{name} lifts up the leaf. Look! The bit that {name} hid grew into a bunch of grapes!',
+  'They all share the grapes. “Next time, I’ll eat grass,” says Gobbleworth, “and I’ll wait for the grapes.”',
+  'Now they’re back in the bedroom. “If I eat the picnic grapes now,” says {name}, “I won’t have any tomorrow.”',
+  'They put the grapes away. {name} writes a note. “FOR TOMORROW. NOT FOR GOATS!”',
+  '“Goodnight, {name}.” “Just one more hug?” “Just one more,” says Kwesi. You can have lots of those!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

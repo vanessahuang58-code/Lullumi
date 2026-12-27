@@ -18,33 +18,33 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Honk-honk, hiss! “Where does the garbage go?” asks {name}.',
-  'Squish! Hector pats his pockets. “Where are my house keys?”',
-  'Stop one: the sorting place. Cans and paper ride belts.',
-  'CLANK! Magda the magnet pulls out cans… and Hector’s keys!',
-  'Paper and boxes get squashed into big square bundles.',
-  'Stop two: bottles get washed and chopped into flakes.',
-  'The flakes melt into thread. Thread makes cozy fleece!',
-  'Stop three: the compost hill. Peels, cores and leaves!',
-  'Worms munch and munch. The pile gets warm!',
-  'Months later, it’s dark, crumbly soil for gardens.',
-  'At home, {name} sorts: blue bin, green bin, trash.',
-  'Honk-honk, hiss! Hector waves. His keys jingle on a string.',
+  'Honk-honk, hiss! Here comes Hilda, the garbage truck! “Where does all the garbage go?” asks {name}. “Come with me, and I’ll show you!” says Hilda.',
+  'Hector drives the truck. He looks in his pockets. “Where are my house keys?” he says. He can’t find them!',
+  'First, they go to a place where everything gets sorted. The cans, the paper and the bottles ride on long moving belts.',
+  'There’s a giant magnet here. Metal sticks to it! CLANK! It picks up all the cans. And look! It has Hector’s keys too!',
+  'The paper goes a different way. A machine squishes it into big blocks. It will be made into new boxes!',
+  'Next, they see what happens to the plastic bottles. They get washed. Then they get cut into tiny pieces.',
+  'The tiny pieces get hot, and they melt. They get pulled into soft thread. You can make a warm jacket out of it!',
+  'Next, they see a big pile of old food and leaves. There are banana peels and apple cores in it!',
+  'Worms live in the pile. They eat and eat and eat! The pile gets so warm that steam comes out of it.',
+  'After a few months, all the old food is gone. Now it’s dark, soft dirt. It helps new plants grow!',
+  'Now {name} is home and knows what to do! Cans go in the blue bin. Peels go in the green bin. The rest goes in the trash.',
+  'Honk-honk, hiss! Hilda comes back the next week. Hector waves. Now he keeps his keys on a string, so he won’t lose them!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
 const step3: PageTexts = [
   'Thursday morning. HONK-HONK, HISS! Hilda the garbage truck stops outside. “Where does the garbage go?” asks {name}. Hilda winks. “Follow me!”',
   '{name} rides up front with Hector the driver. Squish goes the packer. Hector pats every pocket. “Now where are my house keys?”',
-  'STOP ONE: the sorting place. Cans, paper and bottles tumble onto moving belts, like a rattly river.',
+  'STOP ONE: the sorting place. Cans, paper and bottles tumble onto moving belts, like a rattly river. Everything has to go with its own kind.',
   'CLANK! Magda the magnet crane swings over. Her giant magnet pulls out the steel cans, and dangling from it… Hector’s keys! “So THAT’s where they went!”',
-  'Paper and cardboard roll the other way. A machine squashes them into big square bales, ready to become new boxes.',
-  'STOP TWO: the recycling plant. Plastic bottles get washed, then chopped into tiny flakes, like crunchy confetti.',
-  'The flakes melt and stretch into soft thread. “My fleece jacket used to be bottles!” says Hector. Wow!',
-  'STOP THREE: the compost hill. Muddle the turner digs through banana peels, apple cores and crunchy leaves.',
+  'Paper and cardboard roll the other way. A machine squashes them into big square bundles called bales, ready to be turned into new boxes.',
+  'STOP TWO: the recycling plant, where old things become new things. Plastic bottles get washed, then chopped into tiny flakes, like crunchy confetti.',
+  'The flakes melt, and a machine stretches them into soft thread, for making clothes. “My fleece jacket used to be bottles!” says Hector. Wow!',
+  'STOP THREE: the compost hill, a giant pile of old food and leaves. Muddle the turner digs through banana peels, apple cores and crunchy leaves.',
   'Worms and teeny tiny living things munch and munch. The pile gets so warm it steams in the cold air!',
-  'A few months later, the peels are gone. In their place: dark, crumbly soil, ready to help gardens grow.',
-  'Back home, {name} sorts like a pro. Cans and bottles: blue bin. Peels: green bin. The rest: trash.',
+  'A few months later, all the peels are gone. In their place is dark, crumbly soil, full of good food for growing plants.',
+  'Back home, {name} sorts like a pro. Cans and bottles go in the blue bin. Peels go in the green bin. The rest is trash.',
   'Next Thursday, HONK-HONK, HISS! Hilda honks extra loud for {name}. Hector waves, and his keys jingle on a string round his neck.',
 ];
 

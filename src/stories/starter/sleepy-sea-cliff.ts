@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Here is the cliff. Here is the sea. Here is {name}.',
-  'Goodnight, kittiwakes, tucked on your ledges in a row.',
-  'Goodnight, gannets, gliding home, white as clean sheets.',
-  'Goodnight, seals. Grandad names them all: Big Norman, Dot, Sir… zzz.',
-  'Goodnight, little crab, sideways into your crack.',
-  'But out on the water, a little red boat. And the lighthouse is dark.',
-  '“Grandad,” whispers {name}. “The light!” Grandad blinks. “…Penelope,” he says.',
-  'Up the round stairs they climb. {name} turns the lamp on. Click.',
-  'Blink… blink… The little boat sees and turns for home.',
-  'Goodnight, little boat, tied safe in the harbor.',
+  '{name} and Grandad sit on a high cliff by the sea. The sun is going down. It’s time to say goodnight to everything.',
+  'Goodnight, little birds. You sit side by side on the rocks, all in a row.',
+  'Goodnight, big white birds. You’re flying home to your nests.',
+  'Goodnight, seals. Grandad knows all their names. “That’s Big Norman. That’s Dot. That’s Sir…” Zzz. Grandad fell asleep!',
+  'Goodnight, little crab. You walk sideways into your hole in the rock.',
+  'But look! There’s a little red boat still out on the water. It’s dark now. The boat needs the lighthouse to find its way. But the light is off!',
+  '“Grandad,” whispers {name}. “The light!” Grandad wakes up. It’s his job to turn it on! “Oh my! We have to hurry!”',
+  'They climb up the round stairs to the top of the lighthouse. {name} turns on the big lamp. Click.',
+  'Blink… blink… The light shines out over the sea. Now the little boat can see! It turns to come home.',
+  'Goodnight, little boat. You’re home now, and you’re safe.',
   'Goodnight, waves. Hush… hush. Goodnight, light. Blink… blink.',
-  'Goodnight, cliff. Goodnight, sea. Goodnight, {name}. Sleep tight.',
+  'Goodnight, cliff. Goodnight, sea. Goodnight, Grandad. Goodnight, {name}. Sleep tight.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

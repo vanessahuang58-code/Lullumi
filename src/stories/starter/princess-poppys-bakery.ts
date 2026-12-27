@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Princess Poppy loves baking more than ball gowns. {name} and Dream help in her castle bakery.',
-  'Tomorrow is the Queen’s birthday. Poppy adds Star Yeast. The jar says ONE PINCH. Poppy adds a big spoonful!',
-  'Poppy bakes a test muffin. It puffs up as big as a pumpkin! {name} pokes it with a straw. Pfft! It shrinks.',
-  'Then the oven door pops open. The cake is growing! It fills the whole kitchen!',
-  'It squeezes out the window, past the towers. The royal cat is riding on top! “Meow!”',
-  'The cake is so light and fluffy that it floats up into the sky like a pink cloud!',
-  'It drifts toward the sea. “Come back, cake!” The party is tomorrow!',
-  '{name} remembers the muffin. “It’s full of bubbles! Let’s let the air out!”',
-  '{name} and Dream climb the tower and poke the cake with straws. Pfft! Pfft! Pfft!',
-  'The cake sinks slowly down and lands in the royal garden. Flump!',
+  'Princess Poppy loves to bake! She has a bakery in her castle. {name} and Dream help her.',
+  'Tomorrow is the Queen’s birthday, so they make a cake. Poppy has a jar of magic Star Yeast. It makes cakes puff up. The jar says to use just ONE PINCH. But Poppy puts in a big spoonful!',
+  'Poppy bakes a little muffin with it first. It puffs up as big as a pumpkin! {name} pokes it with a straw. Pfft! The air comes out, and it gets small again.',
+  'Then the oven door pops open. The cake is growing and growing! It fills the whole kitchen!',
+  'It grows out of the window. It grows taller than the castle! The Queen’s cat is sitting on top of it. “Meow!”',
+  'The cake is so full of air that it floats! Up it goes into the sky, like a big pink cloud!',
+  'It floats away over the sea. “Come back, cake!” says Poppy. “The party is tomorrow!”',
+  '{name} thinks of the muffin. “The cake is full of air! Let’s let the air out!”',
+  'So {name} and Dream run up to the top of the castle. They poke the cake with straws. Pfft! Pfft! Pfft!',
+  'The air comes out, and the cake comes down slowly. Flump! It lands in the garden.',
   'At the party, there is enough cake for the whole kingdom! The Queen laughs. “Best birthday ever!”',
-  'Now the bakery has a sign: STAR YEAST. ONE PINCH ONLY. REALLY!',
+  'Now there’s a big sign in the bakery. It says: STAR YEAST. JUST ONE PINCH. REALLY!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Uncle Ferdy says everything in a pirate voice. “Bath time, matey!”',
-  '“Let’s pretend the bath is the sea,” says {name}. And it is!',
-  'The duck is Captain Plunket. The bubbles are wobbly jellyfish.',
-  'A tiny mermaid pops up. “I’ve lost my pearl!”',
-  '{name} finds a round shiny thing. Pop! Just a bubble.',
-  '“Five more minutes,” says Uncle Ferdy. He keeps saying that.',
-  'Captain Plunket keeps tipping over, always to one side.',
-  '{name} turns the duck over. The pearl is stuck underneath!',
-  'The mermaid sings a thank-you song. The jellyfish glow.',
-  'Pull the plug. Glug, glug. The sea goes home.',
-  'A warm towel, like a sail. Pajamas with little boats.',
-  '“Arr, sleep tight,” says Uncle Ferdy. Then softly, “Goodnight, {name}.”',
+  'Uncle Ferdy takes care of {name} tonight. He loves to talk like a pirate. “Arr! It’s bath time, matey!”',
+  '“Let’s pretend the bath is the sea,” says {name}. Splash! It’s magic! The bath turns into a real little sea, with waves!',
+  'The rubber duck gets a tiny hat. Now he’s Captain Plunket! And the bubbles turn into soft little jellyfish.',
+  'A tiny mermaid comes up out of the water. She’s as small as a toothbrush! “I lost my pearl!” she says. “It’s round and white and shiny.”',
+  '{name} sees something round and shiny! Is it the pearl? Pop! No. It was just a bubble.',
+  '“Five more minutes, and then you get out,” says Uncle Ferdy. {name} has to find the pearl soon!',
+  'Captain Plunket keeps falling over. Bonk! He always falls to the same side. Why?',
+  '{name} picks up the duck and looks under him. There’s a little hole. And the pearl is stuck in it! That’s why he fell over!',
+  'The mermaid is so happy! She sings a song to say thank you. All the jellyfish glow.',
+  'Now bath time is over. Uncle Ferdy lets the water out. Glug, glug. Bye-bye, mermaid. Bye-bye, sea.',
+  '{name} gets a big, warm towel. Then {name} puts on pajamas with little boats on them.',
+  '“Arr, sleep tight, matey,” says Uncle Ferdy. Then he uses his own soft voice. “Goodnight, {name}.”',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

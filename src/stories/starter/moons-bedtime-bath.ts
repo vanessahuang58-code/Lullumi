@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name} looks out at the moon.',
-  'The moon is dusty and tired.',
-  'The friends tiptoe out in pajamas.',
-  'They fill a bath on the hill.',
-  'Dream blows soft glowing bubbles.',
-  'The moon floats down into the bath.',
-  'They wash her with a cloud sponge.',
-  'The moon hums a sleepy song.',
-  'The moths bring a misty towel.',
-  'The clean moon floats back up.',
-  'She shines on {name}’s bed.',
-  'Goodnight, moon. Goodnight, {name}.',
+  'It’s bedtime. {name} looks out at the moon. It isn’t very bright.',
+  '“I’m dusty and tired,” says the moon. “I need a bath.”',
+  '{name}, Lumi and Dream tiptoe out in their pajamas to help.',
+  'They find a bath on the hill. They fill it with water.',
+  'Dream blows soft bubbles. They glow like little lights.',
+  'The moon floats down, very slowly. She sits in the warm bath.',
+  'They wash her with a soft sponge. The dust comes off and turns into tiny stars.',
+  'The moon hums a sleepy song. Hmm, hmm.',
+  'The Moonmoths bring her a soft towel. Pat, pat. Now she’s dry.',
+  'The moon is clean and bright. She floats back up to the sky.',
+  'She lights the way home. She shines on {name}’s bed.',
+  'Goodnight, moon. Goodnight, {name}. Sleep tight.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

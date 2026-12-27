@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Grandma Bev blows her whistle. “Boat challenge, {name}!”',
-  'One sheet of foil. A sink of water. Twenty pennies.',
-  '{name} squashes the foil into a ball. Plop! It sinks.',
-  '“Why do big metal ships float?” wonders {name}.',
-  '{name} folds the foil flat, with walls. It floats!',
-  'A wide boat pushes lots of water away. Water pushes back!',
-  'Count the pennies in: one, two, three… ten!',
-  'Eleven… fifteen. Tilt! {name} spreads the pennies flat.',
-  'Sixteen… twenty! Still floating! Tweeeet!',
-  'Grandma’s pennies are all in one corner. Tip! Glug.',
-  'Lumi hops in for a ride. SPLOOSH! Who sank the boat?',
-  'Grandma does the dishes. “Rematch tomorrow!”',
+  'Tweeeet! Grandma Bev blows her whistle. She loves games! “{name}, can you make a boat that holds twenty pennies?”',
+  'They each get one piece of shiny foil to make a boat. The sink is full of water. Ready, set, go!',
+  '{name} squishes the foil into a tight little ball. Plop! It goes right to the bottom.',
+  '“Big ships are made of metal,” says {name}. “They’re very heavy. But they float! Why?”',
+  '“They’re wide, and they have sides!” So {name} makes the foil flat, and bends the sides up. Now it floats!',
+  'Here’s why. A wide boat pushes a lot of water out of the way. And the water pushes back! That holds the boat up.',
+  'Now they put in the pennies. Count with {name}! One, two, three, four, five, six, seven, eight, nine, ten!',
+  'Eleven, twelve, thirteen, fourteen, fifteen… Uh-oh! The boat is tipping! All the pennies are on one side. So {name} spreads them out.',
+  'Sixteen, seventeen, eighteen, nineteen… TWENTY! It’s still floating! Tweeeet! {name} did it!',
+  'What about Grandma’s boat? She put all her pennies in one corner. Tip! Glug, glug. Down it goes!',
+  'Then Lumi wants a ride too! Lumi hops in the boat. SPLOOSH! Lumi is much too big for it!',
+  'Grandma lost, so she has to do the dishes. “Let’s play again tomorrow!” she says.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

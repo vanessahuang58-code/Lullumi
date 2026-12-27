@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'At Nana’s party, Auntie Efua says, “My jollof is the best!”',
-  '“Ha!” says Auntie Bisi. “Mine is!” Mum sighs. “Here we go again.”',
-  '{name} grabs a spoon. “Welcome to the Great Jollof Show! I’m the judge!”',
-  'Auntie Efua taps her spoon on her pot. Tap, tap, tap. For luck.',
-  '{name} lifts a lid. Tiny voices! The rice is talking!',
-  '“We don’t want a contest,” sing the grains. “We want a PARTY!”',
-  'Tap, tap, tap! The rice jumps out of both pots to dance!',
-  'Rice on the plates! Rice in Uncle Yaw’s hat! Everyone dances!',
-  '“But who wins?” ask the aunties. Everyone looks at {name}.',
-  '{name} looks closely. The dancing rice is all mixed up!',
-  '“The winner is BOTH!” says {name}. The aunties hug.',
-  '“My dancing is best!” “Ha!” Mum sighs. “Here we go again.”',
+  'It’s Nana’s birthday party in Ghana! Auntie Efua made a big pot of jollof. That’s yummy red rice. “My jollof is the best!” she says.',
+  '“Ha!” says Auntie Bisi. She made a pot of jollof too. “MINE is the best!” Mum sighs. “Here we go again. They always do this.”',
+  '{name} picks up a big spoon and talks into it. “Welcome to the Great Jollof Show!” says {name}. “I’m the judge! I’ll pick the best one!”',
+  'Auntie Efua taps her spoon on her pot. Tap, tap, tap! She does it for good luck. Which pot will {name} try first?',
+  '{name} takes the lid off. There are tiny voices inside! “Is that the judge?” The rice can talk!',
+  '“We don’t want to see who’s best,” says the rice. “We don’t want to fight. We want to have a PARTY!”',
+  'Auntie Efua taps her spoon again. Tap, tap, tap! Now all the rice jumps out of the two pots and starts to dance!',
+  'The rice dances on the plates. It dances on the table. It even dances in Uncle Yaw’s hat! Everybody dances too!',
+  '“But wait,” say the aunties. “Who won? Whose jollof is the best?” The music stops. They all look at {name}.',
+  '{name} looks at the rice. It all danced together, so now it’s all mixed up! Nobody can tell which rice came from which pot!',
+  '“The winner is BOTH of you!” says {name}. “It’s best when it’s all together!” The aunties laugh, and they hug.',
+  '“But MY dancing is the best,” says Auntie Efua. “Ha!” says Auntie Bisi. Mum sighs. “Here we go again!”',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

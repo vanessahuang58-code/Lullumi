@@ -19,19 +19,19 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'A huge letter lands on {name}’s windowsill. “BYE, SMALL JACKDAWS!”',
-  'Old Haddow writes back. “Suit yourself. Your perch is still here.”',
-  '“DEAR RAVENS, I am big and glossy. May I join you?”',
-  'Madam Sablewick replies. “Rules: no chatter. Stand on one leg.”',
-  '“DEAR JACKDAWS, raven life is GRAND!” Tiny words squash in below.',
-  '“Dear Fenimore, you chattered, you chacked, and you fell off.”',
-  '“You are a fine jackdaw. That is the trouble. Go home.”',
-  '“DEAR JACKDAWS, I AM COMING HOME!” More tiny words below.',
-  'The jackdaws are cross. “You said we were too small.”',
-  'At bedtime, {name} looks at the tiny words under the lamp.',
-  '{name} reads them out. “I miss you. I am sorry.”',
-  'Fenimore writes small this time. “Sorry. You are my flock.”',
-  '“Come home,” writes Haddow. “Goodnight, Fenimore. Goodnight, {name}.”',
+  '{name} reads letters for the jackdaws. They’re black birds. Here’s one in very big letters! “BYE, SMALL JACKDAWS! I’M LEAVING!”',
+  'It’s from Fenimore, the biggest jackdaw. He thinks he’s too big for them. Old Haddow writes back. “Okay. We’ll keep your spot.”',
+  'Fenimore writes to the ravens. They’re even bigger birds. “DEAR RAVENS, I’M BIG TOO! CAN I LIVE WITH YOU?”',
+  '“You can try,” the ravens write. “But here are our rules. Don’t talk at night. Stand on one leg.”',
+  '“DEAR JACKDAWS, IT’S GREAT HERE!” writes Fenimore. But there are some tiny words at the bottom. What do they say?',
+  'The ravens write to Fenimore. “You talked all night. You made noise at dinner. And you fell off when you stood on one leg.”',
+  '“You’re a very good jackdaw,” they write. “But you’re not a raven. Please go home.”',
+  '“DEAR JACKDAWS, I’M COMING HOME!” writes Fenimore. There are more tiny words at the bottom.',
+  'The jackdaws are mad at him. “You said we were too small for you,” they write. “Go and live with someone big.”',
+  'It’s bedtime. {name} takes the letters and holds them under the lamp. Now the tiny words are easy to see!',
+  '{name} reads them to the jackdaws. “I miss you. I miss home. I’m sorry.” He was too shy to write it big!',
+  '{name} helps Fenimore write a new letter. This time, he isn’t showing off. “I’m sorry. You’re my family. Love, Fenimore.”',
+  '“Come home, Fenimore,” writes Old Haddow. “We kept your spot warm.” Goodnight, {name}.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

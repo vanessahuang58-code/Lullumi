@@ -21,21 +21,21 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '“I know this desert!” says Ferdie the camel. JINGLE! They are lost.',
-  'An ostrich is sweeping sand. “I am Truth. Call me Verity.”',
-  '“Why are you all alone?” asks {name}. “Nobody wants me.”',
-  '“In town, everybody fibs now. There is no room for me.”',
-  '“I never fib!” says Ferdie. JINGLE! “Hardly ever.” JINGLE!',
-  '“I once jumped over a palm tree!” JINGLE! “Jump here, then.”',
-  '“My knees are sandy.” “Jump.” “The suns are hot.” “Jump.”',
-  'Ferdie jumps. BONK! “I never jumped a palm tree.” POP!',
-  '“A flower!” says {name}. “It pops when Ferdie tells the truth!”',
-  '“We are lost.” POP! “I fear beetles.” POP! A flower path!',
-  'In town, the baker shouts, “Fresh buns!” They go clunk.',
-  'Ferdie tells his truth. The mayor says, “This is a wig.” POP!',
-  'The baker says, “Old buns.” POP! Flowers fill the square.',
-  '“When you tell the truth,” says Verity, “I come back.”',
-  '“I am the best jumper!” JINGLE! “The only camel.” POP! Ha!',
+  '{name} and Ferdie the camel are in the desert. “I know the way!” says Ferdie. JINGLE! His bells ring when he tells a fib. They’re lost!',
+  'They see a big bird sweeping the sand. She’s an ostrich. “My name is Verity,” she says. “I’m the Truth.”',
+  '“Why are you out here all alone?” asks {name}. “Nobody in town wants me anymore,” says Verity.',
+  '“They all tell fibs there. The baker says his old buns are new. The mayor says his wig is real hair.”',
+  '“I never tell fibs!” says Ferdie. JINGLE! “Well, almost never.” JINGLE! His ears turn pink.',
+  '“One time, I jumped over a tall palm tree!” says Ferdie. JINGLE! “Here’s a palm tree,” says Verity. “Show us.”',
+  'Uh-oh! Ferdie can’t really do it. “My knees hurt,” he says. “Jump,” says Verity. “I just ate lunch!” “Jump.”',
+  'Ferdie runs and jumps. BONK! He hits the tree. “Okay,” he says. “I never jumped over a tree.” It’s the truth! POP!',
+  '“Look, a flower!” says {name}. “It popped up when Ferdie told the truth!” So the truth makes flowers grow!',
+  '“We’re lost,” says Ferdie. POP! “I’m scared of bugs.” POP! There’s a flower for every true thing. They make a path to town!',
+  'Verity comes to town with them. “I have new buns!” shouts the baker. But they’re as hard as rocks. He’s still telling fibs!',
+  'Ferdie goes first. “I never jumped over a palm tree!” he tells them all. POP! Now the mayor is brave too. “This is a wig!” POP!',
+  '“My buns are old,” says the baker. POP! Everyone tells the truth now. There are flowers all over town!',
+  '“When you tell fibs, I go away,” says Verity. “When you tell the truth, I come back.” So she stays!',
+  '“I’m the best jumper in town!” says Ferdie. JINGLE! They all look at him. “I’m the only camel in town.” POP! Everyone laughs.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

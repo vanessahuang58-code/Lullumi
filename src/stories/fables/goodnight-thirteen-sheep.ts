@@ -21,21 +21,21 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Goodnight, Pillow Hill. Goodnight, twelve sheep. {name} holds the lantern.',
-  'Goodnight, Howlsby the wolf, on a cold rock. He cannot sleep.',
-  'Goodnight, woolly suit with a zip. Zzzip. Howlsby has a plan.',
-  'Goodnight, thirteen sheep. One is very tall. One wears socks.',
-  'Goodnight, supper. Supper is grass. “Mmm,” says the tall sheep. (Yuck.)',
-  'Goodnight, brush. One hundred brushes for every sheep. Ouch, ouch.',
-  'Goodnight, bell. The tall sheep tiptoes to the cocoa. Ting!',
-  'Mrs. Nod counts to seven and snores. {name} counts on. “Thirteen?”',
-  'Goodnight, counting again. Thirteen again. No cocoa until it is twelve.',
-  'Goodnight, bath for the woolliest sheep. Splosh! Wolves do not like baths.',
-  'Goodnight, soggy suit. {name} sees two odd socks. Sheep do not wear socks.',
-  '“I am a wolf,” whispers Howlsby. “I only wanted cocoa. And a warm bed.”',
-  'Goodnight, sorry. “You could have just asked,” say the sheep.',
-  'Goodnight, cocoa. Goodnight, twelve sheep and one wolf. That is right.',
-  'Goodnight, odd socks. Goodnight, wolf. Goodnight, {name}. Shhh.',
+  'Goodnight, hill. Goodnight, twelve sheep. {name} holds the light for Mrs. Nod. She takes care of the sheep.',
+  'Goodnight, Howlsby the wolf. He’s on a cold rock, and he can’t sleep. He smells hot cocoa down the hill. Mmm!',
+  'Goodnight, fluffy white suit. Howlsby puts it on so he looks like a sheep! Zzzip! Now he can go and get cocoa.',
+  'Goodnight, thirteen sheep. One is very tall. One has socks on. “Baa,” he says, in a very low voice.',
+  'Goodnight, dinner. Sheep eat grass. “Mmm,” says the tall sheep. But he doesn’t like it. Yuck!',
+  'Goodnight, brush. All the sheep get their fluff brushed one hundred times. “Ouch! Ouch! Baa!” says the tall sheep.',
+  'Goodnight, little bell. All the sheep wear one. The tall sheep walks to the cocoa on his toes. Ting! Everyone looks at him!',
+  'Goodnight, counting. Mrs. Nod falls asleep, so {name} counts the sheep. “…eleven, twelve… thirteen?” That’s one too many!',
+  'Goodnight, counting again. Thirteen again! Nobody gets cocoa until it’s right. The tall sheep feels hot in his suit.',
+  'Goodnight, bath. The fluffiest sheep has to take one. That’s the tall one! Splosh! Wolves don’t like baths.',
+  'Goodnight, wet suit. {name} looks at his feet. He has two socks on! Sheep don’t wear socks!',
+  '“I’m not a sheep. I’m a wolf,” whispers Howlsby. “I just wanted cocoa and a warm bed.”',
+  'Goodnight, sorry. “I’m sorry I tricked you,” says Howlsby. “You could have just asked us!” say the sheep.',
+  'Goodnight, cocoa. {name} counts again. There are twelve sheep and one wolf. That’s right! They all get cocoa.',
+  'Goodnight, socks. Goodnight, wolf. He has a warm bed now. Goodnight, {name}. Shhh.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

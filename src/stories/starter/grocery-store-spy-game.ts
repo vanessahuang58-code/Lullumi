@@ -18,32 +18,32 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '“Agent {name},” whispers Grandma at the shop. “Today, we are spies.”',
-  'Grandma can’t find her glasses, so {name} reads the clues. Round, red, grows on trees?',
-  'Apples! But back at the cart, there’s a bunch of bananas. Who put that there?',
-  'Clue two: long, orange, grows underground. Carrots! And now two bananas!',
-  'Agent {name} spots a tiny sticky handprint on the cart. Very low down.',
-  'Then a squeak, and a blink of red lights behind the cereal boxes.',
-  '“The banana man!” says Grandma. But he’s only stacking bananas.',
-  'A third bunch of bananas appears. A tiny hand. Light-up dinosaur shoes!',
-  'It’s a little boy called Ezra. “Where’s my daddy?” His chin wobbles.',
-  '“When you’re lost, find a shop helper,” says {name}. Off they go.',
-  'Ezra’s dad runs up in a red raincoat, just like Grandma’s!',
-  '“Case closed,” says Grandma. And her glasses? On her head the whole time.',
+  '{name} and Grandma are at the food store. “Let’s play a game,” whispers Grandma. “We are spies! Our list is a secret.”',
+  'Grandma can’t find her glasses. So {name} reads the first clue on the list. “It’s round. It’s red. It grows on trees.” What is it?',
+  'Apples! They get some apples. But when they come back, there are bananas in their cart! They didn’t put them there. Who did?',
+  'Here’s the next clue. “It’s long and orange. It grows in the ground.” Carrots! But look! Now there are even MORE bananas!',
+  '{name} looks at the cart. There’s a sticky handprint on it! It’s tiny, and it’s very low down.',
+  'Then they hear a squeak behind the cereal boxes. Blink, blink! They see little red lights! What can it be?',
+  '“It’s that man with the bananas!” says Grandma. But no. He works here. He’s just putting bananas on the shelf.',
+  'Then {name} sees it! A tiny hand puts more bananas in the cart. And the red lights are on somebody’s shoes!',
+  'It’s a little boy. His name is Ezra. “I’m helping my daddy,” he says. Then he looks up. “You’re not my daddy!” He starts to cry.',
+  'Ezra is lost! “When you’re lost, find someone who works at the store,” says {name}. “They will help you.” So they all go together.',
+  'Here comes Ezra’s dad! He has a red raincoat, just like Grandma’s. So Ezra mixed them up! That’s why he put bananas in their cart.',
+  '“We did it!” says Grandma. “Now, where are my glasses?” {name} laughs. They were on her head the whole time!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
 const step3: PageTexts = [
   'At the shop, Grandma bends down and whispers, “Agent {name}, today we are not shopping. We are spies. My code name is Agent Gooseberry.”',
   'Grandma can’t find her glasses, so Agent {name} reads the secret list. Clue one: round, red, grows on trees. Hmm.',
-  'Apples, of course! But back at the cart there’s something new: a bunch of bananas. “We didn’t pick those,” whispers Grandma.',
+  'Apples, of course! But back at the cart there’s something new: a bunch of bananas. “We didn’t pick those,” whispers Grandma. The spies look left. The spies look right. Nobody.',
   'Clue two: long, orange, grows underground. Carrots! {name} drops them in the cart. Now there are TWO bunches of bananas!',
   'Agent {name} looks very closely. On the cart handle is a sticky handprint. A tiny one. Very low down.',
   'Then from behind the cereal boxes comes a squeak, and a little blink-blink of red lights. Then it’s gone.',
-  '“Aha!” says Agent Gooseberry, pointing at a man in an apron. “The banana man!” But he’s only stacking bananas.',
-  'Then {name} sees it happen. A third bunch of bananas, a tiny hand, and two blinking shoes with dinosaurs on them!',
+  '“Aha!” says Agent Gooseberry, pointing at a man in an apron. “The banana man!” But he’s only stacking bananas. He points to his name badge. He works here.',
+  'Then {name} sees it happen. A third bunch of bananas, a tiny hand, and two blinking shoes with dinosaurs on them! Somebody is putting them in the wrong cart!',
   'It’s a little boy called Ezra. “I’m helping Daddy,” he says. Then he looks up at Grandma, and his chin wobbles.',
-  'Ezra followed Grandma’s red raincoat by mistake. He’s lost! “When you’re lost, find a shop helper,” says {name} kindly.',
+  'Ezra followed Grandma’s red raincoat by mistake, and filled up her cart instead of his daddy’s. He’s lost! “When you’re lost, find a shop helper,” says {name} kindly.',
   'The shop helper calls on the speaker. A man runs up in a red raincoat, just like Grandma’s, holding bananas. “Ezra!”',
   '“Case closed,” says Agent Gooseberry, and puts her hands on her head. “And look! Here are my glasses. All along!”',
 ];

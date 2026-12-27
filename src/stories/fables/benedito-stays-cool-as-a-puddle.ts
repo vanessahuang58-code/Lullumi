@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name}, Benedito and Bluffington walk to the Tidelight Fair.',
-  'A plank wobbles. Splash! “Cool as a puddle,” sings Benedito.',
-  'Rain pours down. Benedito sings, “Cool as a puddle!”',
-  'A gull grabs the bun basket! Bluffington flies up a tree.',
-  'Benedito does not run. He holds the basket, calm.',
-  '{name} sees string tangled round the gull’s foot.',
-  'Benedito gently unwinds it. The gull is free! “Sorry!”',
-  'Benedito gives him a bun. Off he flies, happy.',
-  'Bluffington lands. “Where is he? Let me at him!”',
-  '“Brave words are easy now,” says Benedito. “I needed you then.”',
-  'The basket rolls! This time Bluffington stays and catches it.',
-  'Lanterns glow. Everyone sings, “Cool as a puddle!”',
+  '{name} is going to a fair with two friends. Benedito is always calm. Bluffington is a bird who is always loud.',
+  'The bridge wobbles. Splash! Benedito’s feet get wet. But he isn’t mad. “Cool as a puddle,” he sings.',
+  'Now it rains and rains. Bluffington hides under a leaf. But Benedito just sings, “Cool as a puddle!”',
+  'Swoop! A seagull grabs their basket of buns! “RUN!” shouts Bluffington. He flies up a tree and hides.',
+  'Benedito doesn’t run. He sits down and holds on to the basket. He’s very calm.',
+  '{name} looks at the bird. There’s string all around his foot! So he can’t catch any fish. He must be hungry!',
+  '“Hold still, friend,” says Benedito. He takes off the string, very gently. Now the bird is free! “I’m sorry,” he says.',
+  'Benedito gives him a bun. The bird is so happy! Then he flies away.',
+  'Now Bluffington comes down from the tree. “Where is he?” he shouts. “I’m not scared of him! Let me at him!”',
+  '“It’s easy to be brave now,” says Benedito. “He’s gone! I needed you when he was here.”',
+  'Uh-oh! The basket rolls to the water! This time, Bluffington doesn’t fly away. He stays, and he catches it!',
+  'They get to the fair, and the lights glow. The seagull comes too! They all sing, “Cool as a puddle!”',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
@@ -39,7 +39,7 @@ const step3: PageTexts = [
   'Rain pours down. Bluffington hides under a leaf. Benedito sings, “Cool as a puddle, no need to muddle.”',
   'Then a gull swoops down and grabs the bun basket! “RUN!” squawks Bluffington, and flaps up a tree.',
   'Benedito doesn’t run. He sits down and holds the other side of the basket, calm as can be.',
-  '{name} looks closely. The gull’s foot is tangled in fishing string, round and round. He can’t fish!',
+  '{name} looks closely. The gull’s foot is tangled in fishing string, round and round. So he can’t fish for his dinner. That’s why he grabbed the buns!',
   '“Hold still, friend,” says Benedito, and gently unwinds the string. The gull is free. “Sorry,” he sniffs.',
   'Benedito gives Snatchley the gull a mango bun anyway. Off he flies. “Cool as a puddle,” sings Benedito.',
   'THUMP! Bluffington lands, crest fluffed up. “Where is he? Let me at him! I’d have chased him away!”',

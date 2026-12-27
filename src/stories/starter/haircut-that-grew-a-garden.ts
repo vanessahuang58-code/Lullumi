@@ -18,24 +18,24 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name} goes for a haircut.',
-  'Oops! Wrong shampoo!',
-  'A sprout pops out of {name}’s hair!',
-  'Then a daisy and a tulip!',
-  'Now {name}’s hair is a garden!',
-  'Bees buzz. A bird makes a nest!',
-  'It’s too tall for the door!',
-  'Snip! It grows back even more!',
-  'Now there’s a little apple tree!',
-  '{name} sees roots looking for soil.',
-  'The plants hop down into the empty lot.',
-  'One daisy still grows on {name}!',
+  '{name} goes to get a haircut. Lumi and Dream come too.',
+  'Oops! Madame Curl uses the wrong bottle. It isn’t shampoo. It’s food that makes plants grow!',
+  'Pop! A little green plant grows out of {name}’s hair!',
+  'Pop! Now there’s a daisy. Pop! Now there’s a tulip!',
+  'They walk home. Now {name}’s hair is a whole garden!',
+  'Bees buzz around the flowers. A bird makes a nest on top!',
+  'The garden is so tall that {name} can’t get in the door!',
+  'Grandma cuts it. Snip! But it grows back even bigger!',
+  'Now a little apple tree is growing on {name}’s head!',
+  '{name} sees tiny roots wiggling. Roots need dirt. “They want a real home!”',
+  'So {name} bends down. The plants hop off and dig into the ground.',
+  'Now the town has a garden! And one little daisy still grows on {name}.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
 const step3: PageTexts = [
   '{name} goes to Madame Curl the poodle for a haircut. Lumi and Dream come too.',
-  'Madame Curl grabs the wrong bottle: Super-Grow Plant Food! Squirt!',
+  'Madame Curl grabs the wrong bottle. It isn’t shampoo. It’s Super-Grow Plant Food! Squirt!',
   '{name}’s head tingles. Pop! A tiny green sprout pokes out!',
   'Pop! A daisy. Pop! A tulip. Pop! A wiggly pea plant!',
   'On the walk home, {name}’s hair is a whole flower garden!',

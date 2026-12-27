@@ -21,21 +21,21 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '“Ready, Cornelius?” asks Dashkin. “Ready,” says the old hound. {name} holds the bell.',
-  '“Catch the Moon Cheese before the pond!” “I always do.”',
-  'The cheese rolls! “GO!” “Going…” says Cornelius, very slowly.',
-  '“Did I ever tell you, snail…” “CORNELIUS! Run!”',
-  'Chomp! His wobbly tooth slips. Thlop! The cheese rolls away.',
-  '“What kind of Catcher drops the cheese?” “…An old one.”',
-  '{name} asks, “Dashkin, who caught the cheese every year before?”',
-  '“My heart is young, Dashkin. My knees are old. Remember me.”',
-  'Dashkin puts the stopwatch away. “I’m sorry, Cornelius.”',
-  '“Where did the cheese go?” “Did I ever tell you…?” “YES! Tell me!”',
-  'Bump on the stone, round the well… cheese in the cabbages!',
-  'Dashkin pushes. Cornelius steers. {name} lights the way.',
-  '“You are our Chief Cheese Knower,” says Dashkin.',
-  'By the fire, Dashkin says, “Tell me a story. Slowly.”',
-  '“Goodnight, old friend.” “Goodnight, young Dashkin.” Goodnight, {name}.',
+  'It’s time for the big cheese race! {name} holds the bell. “Are you ready, Cornelius?” asks Dashkin. “Ready,” says the old dog.',
+  'A big round cheese rolls down the hill. Cornelius has to catch it before it falls in the pond. He does it every year!',
+  'The cheese rolls! “GO!” shouts Dashkin. “I’m going…” says Cornelius. But he’s so slow! His knees are old.',
+  'Cornelius stops to talk to a snail. “Did I ever tell you about the time…” “CORNELIUS!” shouts Dashkin. “Run!”',
+  'Chomp! Cornelius bites the cheese to stop it. But his old tooth is loose. It slips, and the cheese rolls away!',
+  '“You dropped it!” says Dashkin. “What kind of cheese catcher does that?” Cornelius is sad. “An old one,” he says.',
+  '“Dashkin,” says {name}, “who caught the cheese last year? And who caught it every year before that?” “Cornelius did,” says Dashkin.',
+  '“I still want to run fast,” says Cornelius. “But my knees are old now. Please remember all the good things I did.”',
+  '“You caught it for fifty years,” says Dashkin. “And I got mad about one time. I’m sorry, Cornelius.”',
+  '“But where did the cheese go?” asks Dashkin. “I know a story about that,” says Cornelius. “One year, it rolled past the well…” “Yes! Tell me!”',
+  'They go the same way as in his story. Past the well, and into the garden. There it is! The cheese is in the cabbages!',
+  'Dashkin pushes the cheese up the hill. Cornelius shows her the way. {name} holds the light. Nobody has to hurry.',
+  'Everybody cheers! “You’re not our cheese catcher now,” says Dashkin. “You’re our Chief Cheese Knower! You know everything about it!”',
+  'They sit by the warm fire. “Tell me a story,” says Dashkin. “A slow one.” So Cornelius does.',
+  '“Goodnight, old friend,” says Dashkin. “Goodnight, young Dashkin,” says Cornelius. Goodnight, {name}.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

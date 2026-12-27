@@ -21,21 +21,21 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Here is the Nodding Elm. Here is {name}, come to watch.',
-  'Here are the birds. Who will be the Night Keeper?',
-  'Here is Aurelio the peacock. Fwip! “Choose me. Look!”',
-  'Every bird says, “Ooh.” Aurelio for Night Keeper!',
-  'Here is Zita the magpie. “One question, please.”',
-  '“If the Night Wind shakes a nest, what will you do?”',
-  '“I will… look lovely?” says Aurelio. Hush.',
-  'Aurelio knows his tail eyes’ names, but no birds’ names.',
-  '{name} sees a bit of bark move from nest to nest.',
-  'Here is Clodagh the nightjar. She whispers every bird’s name.',
-  '“I tuck the nest with moss. I hum. I churr.”',
-  'Every bird chooses Clodagh. Aurelio votes first.',
-  'Aurelio learns every bird’s name, one by one.',
-  'Goodnight, wrens. Goodnight, duck. Goodnight, Zita. Goodnight, Aurelio.',
-  'Goodnight, {name}. Goodnight, Custard Moon. Shh.',
+  'It’s night. {name} is by a big old tree. Lots of birds live in it.',
+  'The birds have to pick a Night Keeper. That’s who takes care of them all while they sleep.',
+  'Here’s Aurelio the peacock. Fwip! He opens his big, shiny tail. “Pick me! Look at my tail!” he says.',
+  '“Ooh!” say the birds. “He’s so pretty! Let’s pick Aurelio!”',
+  'Here’s Zita. She’s a smart bird who asks a lot of questions. “Wait,” she says. “Can I ask Aurelio something?”',
+  '“What will you do if the wind shakes a nest?” asks Zita. Aurelio thinks. “I’ll… show them my tail?”',
+  '“What will you do if a baby bird has a bad dream?” asks Zita. “I’ll… look pretty?” says Aurelio. Now it’s very quiet.',
+  'Aurelio has spots on his tail, and he gave each one a name. But he doesn’t know the name of even one bird.',
+  'Then {name} sees something. It looks like a bit of the tree, but it’s moving! It goes to every nest.',
+  'It’s a little brown bird named Clodagh! She looks just like the tree. She whispers goodnight to every bird. She knows all their names.',
+  '“If it’s windy, I put moss around the nest,” says Clodagh. “If a baby has a bad dream, I hum a song.” She does it every night!',
+  'All the birds pick Clodagh! Aurelio picks her too. “She really takes care of us,” he says.',
+  'Then Aurelio goes to all the nests. “What’s your name?” he asks each bird. He wants to know them all.',
+  'Clodagh flies around the tree. Goodnight, little birds. Goodnight, Zita. Goodnight, Aurelio.',
+  'Goodnight, {name}. Goodnight, moon. All the birds are safe. Shh.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

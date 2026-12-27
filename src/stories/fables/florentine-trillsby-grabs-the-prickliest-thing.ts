@@ -20,20 +20,20 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Clap, clap! Stomp, stomp! {name} sings with Florentine the fox.',
-  'Florentine sings with her eyes shut, on tiptoe. La-la-LAAA! Bump!',
-  'She hops up on the wall. Who’s singing? FLORENTINE!',
-  'By the wall grows Brierly, a grumpy, prickly bramble. “Hmph. Too loud.”',
-  'Louder! Tiptoe! Eyes shut! Wobble, wobble on the wall!',
-  'Everybody FREEZE! Florentine wobbles over the duck pond…',
-  'She slips and grabs Brierly with her eyes shut. OUCH!',
-  '“You prickled me!” “I’m a bramble. You grabbed me.”',
-  '{name} asks, “Were your eyes open when you grabbed?” “…No.”',
-  '{name} takes out the prickles. One, two, three. Gently!',
-  '“You caught me. Sorry, Brierly. Next time I’ll look before I grab.”',
-  '“Nobody dances with a bramble,” says Brierly. {name} fetches gloves!',
-  'Florentine puts on big gloves. They dance! Wiggle, stomp, twirl!',
-  'Eyes open now! Who’s singing? FLORENTINE and BRIERLY!',
+  'Clap, clap! Stomp, stomp! Here’s Florentine the fox. She loves to sing. {name} sings with her!',
+  'Florentine shuts her eyes when she sings. She stands up on her toes. La-la-LAAA! Bump! She walks into a pole.',
+  'She climbs up on a wall. Now that’s her stage! Who’s singing on the wall? Say it with me. FLORENTINE!',
+  'A bush grows by the wall. His name is Brierly. He’s grumpy, and he’s full of sharp prickles. “You’re too loud,” he says.',
+  'She sings louder! She goes up on her toes. She shuts her eyes. Wobble, wobble! There’s a pond on the other side of the wall!',
+  'Uh-oh! Everybody FREEZE! Florentine wobbles this way. She wobbles that way. She’s going to fall in the pond!',
+  'She slips! She can’t see, because her eyes are shut. She grabs the first thing she can. It’s Brierly! OUCH, OUCH, OUCH!',
+  '“You hurt me!” says Florentine. “I’m a bush with prickles,” says Brierly. “You grabbed ME.”',
+  '“Were your eyes open when you grabbed him?” asks {name}. Florentine thinks. “No,” she says.',
+  '{name} pulls out the prickles, very gently. One, two, three. All better!',
+  'Florentine looks at the pond. “I didn’t fall in, because you were there. Thank you, Brierly. I’m sorry I was mad.”',
+  '“Nobody ever dances with me,” says Brierly. “I’m too prickly.” {name} has an idea. Big, thick gloves!',
+  'Florentine puts on the gloves. Now she can hold his hand, and it doesn’t hurt! They dance! Wiggle, stomp, twirl!',
+  'One more song, with eyes OPEN! Who’s singing by the wall? FLORENTINE and BRIERLY! Clap, clap!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

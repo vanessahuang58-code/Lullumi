@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'In Hawaii, May 1 is Lei Day! Everyone wears flowers.',
-  'A lei is a ring of flowers you give with love.',
-  'Leilani makes a lei of sweet white flowers for Tūtū.',
-  'She runs to give it. But flowers drop off, one by one!',
-  'The wind blows them. A bird takes one. Oh no!',
-  'Soon there are only three flowers left on the string!',
-  '“My lei is ruined,” says Leilani.',
-  '{name} sees there’s no knot at the end of the string.',
-  'They tie a knot and pick up the flowers along the path.',
-  'Leilani gives the lei to Tūtū. “Aloha!”',
-  'Tūtū hugs her, and they dance hula together.',
-  'Lumi wears a flower behind one ear!',
+  '{name} and Lumi visit Leilani in Hawaii. It’s Lei Day! Everyone wears flowers.',
+  'A lei is a ring of flowers that you wear around your neck. You give it to someone you love.',
+  'Leilani makes one for her grandma, Tūtū. She puts white flowers on a long string, one by one.',
+  'Then she runs to give it to Tūtū. But the flowers fall off the string behind her! Plop, plop, plop!',
+  'The wind blows the flowers away. A bird takes one. A little boy takes one too!',
+  'Leilani gets to Tūtū. Oh no! There are only three flowers left on the string!',
+  '“My lei is ruined,” says Leilani. She is sad.',
+  '{name} looks at the string. There’s no knot at the end! That’s why the flowers slid off!',
+  'So they tie a big knot. Then they walk back and pick up all the flowers.',
+  'Now the lei is full of flowers again. Leilani puts it on Tūtū. “Aloha!” That means “I love you.”',
+  'Tūtū gives her a big hug. Then they dance together.',
+  'And the little boy gives his flower to Lumi. Lumi wears it all day!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

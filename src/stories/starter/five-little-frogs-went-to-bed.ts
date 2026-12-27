@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Five little frogs on a lily-pad bed, and {name} sits close by.',
-  'One gives a yawn, then down she goes. Plip! Now there are four.',
-  'One gives a stretch, then down he goes. Plop! Now there are three.',
-  'One counts the stars, then down she goes. Ploop! Now there are two.',
-  'One hums a tune, then down he goes. Bloop! Now there is one.',
-  'One little frog is left. She collects shiny things: a bottle cap, a bead.',
-  '“It’s too dark down there,” whispers the littlest frog. “I’ll stay up here.”',
-  '{name} looks into the water and sees the round, bright moon!',
-  'The littlest frog peeks. The shiniest thing she’s ever seen! She wants it.',
-  'Plink! The littlest frog slips down too. Now there are none.',
-  'Then the moon sings the last song, soft and low, just for {name}.',
-  '“No little frogs on the lily-pad bed. Goodnight, {name}. Sleep tight.”',
+  'It’s bedtime at the pond. Five little frogs sit on a big green leaf. {name} sits close by, in pajamas.',
+  'One little frog yawns. She slips into the water to go to sleep. Plip! Now there are four.',
+  'One little frog stretches. He slips into the water to go to sleep. Plop! Now there are three.',
+  'One little frog counts the stars. She slips into the water to go to sleep. Ploop! Now there are two.',
+  'One little frog hums a song. He slips into the water to go to sleep. Bloop! Now there is one.',
+  'There’s only one little frog now. She’s the smallest one of all. She loves shiny things. She has a shiny bead and a paper star.',
+  '“It’s too dark down there,” she whispers. She’s scared to go in the water. “I’ll stay up here.”',
+  '{name} looks down at the pond. The big, bright moon is shining in the water! It isn’t so dark now.',
+  '“Look, little frog,” says {name}. She looks down. Ooh! It’s the shiniest thing she has ever seen! She wants to go to it.',
+  'So she slips into the water, right by the moon. Plink! Now there are no little frogs. They’re all in bed.',
+  'Everything is quiet and still. Then the moon sings one last song, just for {name}.',
+  '“All the little frogs have gone to bed. Now it’s your turn, sleepy head. Goodnight, {name}. Sleep tight.”',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

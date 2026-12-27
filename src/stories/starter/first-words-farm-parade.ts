@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'It’s the First Words Farm Parade! HONK! goes Lucille the goose. Too early!',
-  'Here comes the cow. Can you say “cow”? Cow! The cow says moo!',
-  'Here come two ducks. Say “duck”! Quack, quack! HONK! goes Lucille.',
-  'Here come three sheep. Say “sheep”! Baa… HONK! The sheep say “Bahonk?”',
-  'Here come four piglets. But now everyone is mixed up! Moo? Quack? Oink?',
-  '{name} has an idea. “Lucille, you do the big HONK at the start!”',
-  'Ready, set… HONK! A tricky word: “tractor.” Clap it! Trac-tor!',
-  'HONK! “Sunflower.” Clap it! Sun-flow-er! Three claps!',
-  'HONK! “Wheelbarrow.” Wheel-bar-row! The piglet tries: “Wheel-bar-OINK!”',
-  'Let’s count the parade! One cow, two ducks, three sheep, four piglets!',
-  'Who leads the parade? HONK! It’s {name}! Clap {name}’s name!',
-  'Round the farm goes the parade, with {name} in front. HONK! Right on time.',
+  'There’s a parade at the farm today! The animals will walk by, and we will say their names. HONK! says Lucille the goose. “Not yet, Lucille!”',
+  'Here comes the cow! Can you say “cow”? Cow! What does a cow say? Moo!',
+  'Here come two ducks! Can you say “duck”? Duck! Quack, quack! HONK! says Lucille. “Not yet, Lucille!”',
+  'Here come three sheep! Can you say “sheep”? Sheep! Baa… HONK! Now the sheep are mixed up. “Bahonk?” they say.',
+  'Here come four pigs! But all that honking mixed everyone up! The cow says quack. The ducks say baa. The pigs say moo!',
+  'Lucille just wants a turn too. So {name} has an idea. “Lucille, you can honk before every new word!”',
+  'HONK! Good job, Lucille! Here’s a big word. “Tractor.” Clap it with {name}! Trac-tor! That’s two claps.',
+  'HONK! Here’s a bigger word. “Sunflower.” Clap it with {name}! Sun-flow-er! That’s three claps.',
+  'HONK! Here’s one more. “Wheelbarrow.” Clap it! Wheel-bar-row! A little pig tries to say it. “Wheel-bar-OINK!”',
+  'Now let’s count them all! One cow, two ducks, three sheep and four pigs! And one goose!',
+  'Who will be at the front of the parade? HONK! Lucille picks {name}! Now let’s clap {name}’s name!',
+  'All around the farm they go, with {name} in front. HONK! says Lucille. This time, she’s right on time!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name} flies a kite on the windy hill.',
-  'The kettle and birds can’t whistle!',
-  'The wind whooshes by with a jar.',
-  'The jar is full of whistles!',
-  'Hats and washing fly everywhere.',
-  'The wind huffs, but just goes whoosh.',
-  'The wind has no whistle of its own.',
-  '{name} makes a whistle from grass.',
-  'The wind blows on it. Wheeee!',
-  'The happy wind opens the jar.',
-  'The birds and trains whistle again.',
-  'But now the kettle tweets like a bird!',
+  'It’s a windy day. {name}, Lumi and Dream fly a kite on the hill.',
+  'But something is wrong. The birds can’t sing, and the kettle can’t whistle!',
+  'Whoosh! The wind flies by. It has a big jar.',
+  'All the whistles are in the jar! The wind took them! The friends run after the wind.',
+  'The wind blows very hard. Hats fly off!',
+  'Then the wind stops. It puffs and puffs. But it just goes “whoosh.”',
+  '“The wind wants to whistle, but it can’t!” says {name}. “That’s why it took our whistles.”',
+  '{name} picks some grass, holds it tight, and blows on it. Wheee! It’s a whistle!',
+  'Then the wind blows on the grass. WHEEEE! The wind can whistle!',
+  'Now the wind is happy. It opens the jar and lets all the whistles go home.',
+  'The birds sing. The train goes toot-toot!',
+  'But some whistles went to the wrong home. Now the kettle tweets like a bird!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

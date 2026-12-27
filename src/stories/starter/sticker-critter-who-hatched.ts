@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '“Dad! DAD! My egg sticker just wiggled!” “Stickers don’t wiggle, love.”',
-  'Crack! Out pops a tiny green critter. “I’ll call it Sprig,” says {name}.',
-  '“What does it eat?” “Crayons!” says Bitsy. Sprig sneezes green scribbles.',
-  'Sprig toddles to the sunny window and glows. “It eats sunshine!”',
-  '{name} makes a chart: sun in the morning, water at lunch, nap after.',
-  'Then friends call. “Park time!” But it’s Sprig’s sunshine time.',
-  '{name} takes Sprig along and finds the sunniest bench. Ahh.',
-  'Sprig glows and curls up in a leaf. “Shh,” whispers Dad.',
-  'The leaf opens. Sprig has leaf wings now! Flutter, flutter!',
-  'Sprig does a loop-de-loop and lands on {name}’s nose.',
-  'At bedtime, Sprig flies back into the book and turns into a sticker.',
-  'Dad turns the page. Another egg sticker. It wiggles. “Oh no.”',
+  '{name} has a book full of stickers. One sticker is an egg. “Dad! The egg just moved!” “Stickers don’t move,” says Dad.',
+  'Crack! The egg opens! A tiny green critter comes out. It has a little plant on its head. “I’ll call it Sprig,” says {name}.',
+  '“What does Sprig eat?” asks Dad. “Crayons!” says little Bitsy. Sprig tries one. Achoo! Green scribbles come out! No, Sprig doesn’t eat crayons.',
+  'Then Sprig walks to the sunny window and starts to glow! “It eats sunshine!” says {name}. “It’s just like a plant,” says Dad.',
+  '{name} makes a list to take care of Sprig. Sun in the morning. Water at lunch. Then a nap.',
+  '{name}’s friends come by. “Let’s go to the park!” But Sprig needs sunshine now. What can {name} do?',
+  '{name} takes Sprig to the park too! They find a bench with lots of sun. Ahh. Sprig loves it.',
+  'Sprig glows and glows. Then Sprig curls up inside a leaf. “Is Sprig okay?” asks Bitsy. “Shh,” says Dad. “Wait and see.”',
+  'The leaf opens. Look! Sprig grew wings, just like a butterfly! Flutter, flutter!',
+  'Sprig flies up, over and all around. Then Sprig lands right on {name}’s nose. That tickles!',
+  'At bedtime, Sprig flies back into the sticker book. Now Sprig is a sticker again, with a big smile. Goodnight, Sprig.',
+  'Dad turns the page. There’s another egg sticker. It moves! “Oh no,” says Dad.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

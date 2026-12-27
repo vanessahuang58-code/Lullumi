@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'This is Pebble. Pebble is heavy. This is Pinecone. Pinecone is light.',
-  'They go fishing at Mudge Pond. {name} will bring sandwiches.',
-  'Pebble leans over the water. Plop. Pebble sinks. “Wet,” says Pebble.',
-  'Pinecone leans over. Plop. Pinecone floats. “Also wet,” says Pinecone.',
-  'They pull up the line. It is a boot. Not a fish.',
-  'They scoop up a cloud. Then it is just water.',
-  'They catch a frog. “Excuse me,” says Frog. They put Frog back.',
-  '“We are not good at fishing,” says Pinecone. “No,” says Pebble.',
-  'Here comes {name} with sandwiches. {name} has an idea.',
-  '{name} ties Pebble low and Pinecone high. A crust goes on the end.',
-  'A fish nibbles the crust! Pinecone bobs. “We saw a fish!”',
-  'They eat sandwiches on the dock. Not good at fishing. Good at friends.',
+  'Pebble is a little stone. Pebble is heavy. Pinecone is a pinecone, and very light. They’re best friends.',
+  'Today they go to the pond to catch a fish. {name} will come later with some sandwiches.',
+  'Pebble leans over to look for fish. Plop! Pebble falls in. Pebble is heavy, so Pebble goes down to the bottom. “It’s wet,” says Pebble.',
+  'Pinecone looks for Pebble. Plop! Pinecone falls in too. But Pinecone is light, so Pinecone floats on top. “It’s wet here too,” says Pinecone.',
+  'They get out. They put the fishing line in the water. Something is on it! They pull and pull. It’s not a fish. It’s a boot!',
+  'Pinecone sees a cloud in the water. Pinecone scoops it up in a bucket. But it was only a reflection! Now it’s just a bucket of water.',
+  'They pull up the line again. It’s a frog! “Please put me back,” says Frog. So they put Frog back. “Thank you.”',
+  'They sit down. “We are not good at fishing,” says Pinecone. “No,” says Pebble.',
+  'Here comes {name} with the sandwiches! {name} looks at the two wet friends. Pebble goes down. Pinecone floats. That gives {name} an idea!',
+  '{name} ties them both to the line. Heavy Pebble pulls it down to where the fish are. Light Pinecone stays on top. They put some bread on the end.',
+  'A little fish comes to eat the bread! It pulls on the line, and Pinecone bobs up and down. “Look! A fish!” says Pebble.',
+  'They let the fish swim away. Then they eat their sandwiches. They are not good at fishing. But they are very good at being friends.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
@@ -37,15 +37,15 @@ const step3: PageTexts = [
   'This is Pebble. Pebble is round and heavy. This is Pinecone. Pinecone is pointy and light, and always in a hurry. They are best friends.',
   'They walk to Mudge Pond to go fishing. Pebble carries the rod. Pinecone carries the bucket. {name} will come later, with sandwiches.',
   'Pebble leans over the dock to look for fish. Plop. Pebble sinks to the bottom. “How is it down there?” “Wet.”',
-  'Pinecone hurries over to look for Pebble. Too fast. Plop. Pinecone floats on top. “How is it up there?” “Also wet.” “Okay.”',
+  'Pinecone hurries over to look for Pebble. Too fast. Plop. Pinecone floats on top. “How is it up there?” “Also wet.” “Okay.” Pinecones are very light, you see.',
   'Pebble climbs out. They cast the line. Something is on it! They pull and pull. It is a boot. “Not a fish.” “No.”',
-  'Pinecone sees a cloud in the water. Pinecone scoops it into the bucket. Then the bucket is just water. “Where did it go?”',
+  'Pinecone sees a cloud in the water. Pinecone scoops it into the bucket. Then the bucket is just water. “Where did it go?” It was only the sky, looking at itself in the pond.',
   'The line jiggles. It is a frog. “Good afternoon,” says Frog. “Would you kindly put me back?” They do. “Thank you.”',
   'They sit on the dock. One boot. One cloud, sort of. One frog, returned. “We are not good at fishing.” “No.”',
   '{name} arrives with sandwiches. {name} looks at Pebble, who sinks. {name} looks at Pinecone, who floats. {name} has an idea.',
-  '{name} ties Pebble near the end of the line to go down, and Pinecone higher up to bob. No hook. Just a crust.',
+  '{name} ties Pebble near the end of the line, to go down. Pinecone goes higher up, to bob on top. No hook. Just a crust. Now the line can reach the fish.',
   'Down in the green water, a little fish nibbles the crust. Pinecone bobs. Bob, bob. “Look,” says Pebble. “A fish.”',
-  'They eat sandwiches on the dock. The boot gets one too. They are not good at fishing. They are very good at this.',
+  'They eat sandwiches on the dock. The boot gets one too. They are not good at fishing. They are very good at this. “Very good at being friends,” says Pinecone.',
 ];
 
 /** Ages 4-5 challenging, ages 6-7 harder and ages 8-9 simple. */

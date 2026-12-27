@@ -22,22 +22,22 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Clap, clap, {name}! Farmer Bigglesby measures EVERYTHING.',
-  'A big, sneezy lion wanders in. “Just a drink, please.”',
-  '“The biggest thing ever!” SLAM! The farmer shuts the gate.',
-  'Stomp, stomp! Hay tickles. AH-CHOO! The pigs fly. Splash!',
-  'When I say “Lion,” you say “ROAR!” Lion! ROAR!',
-  'Mrs. Bigglesby asks, “Why shut IN what you run FROM?”',
-  'Buzz, buzz! Here’s Fizzwick the gnat. “I’m the Champ!”',
-  'Fizzwick lands on the lion’s nose. Everybody… FREEZE!',
-  'Tickle, tickle… AH-CHOO! The lion spins and swats.',
-  '“You win,” sighs the lion. “I WON!” buzzes Fizzwick.',
-  'Zoom! Fizzwick flies into a spider web. Stuck!',
-  '{name} asks Madame Tangleby nicely. Snip! Fizzwick is free.',
-  'The farmer opens the gate at last. Creeeak.',
-  'Mrs. Bigglesby gives the lion a hanky. “Thank you. I suppose.”',
-  'Fizzwick scratches the lion’s itchy ear. Ahh!',
-  'Wave bye, {name}! Far away… AH-CHOO!',
+  'Clap, clap, {name}! We’re on a farm. Farmer Bigglesby loves big things. He writes them all down in a book.',
+  'Here comes a very big lion! His name is Grizwald, and he has a cold. “I just want a drink,” he says.',
+  '“You’re the biggest thing EVER!” says the farmer. He wants to keep him. SLAM! He shuts the gate!',
+  'Now the lion can’t get out. Hay tickles his nose. AH-CHOO! He blows the pigs right into the pond! Splash!',
+  'The hens hide. The cows hide. When I say “Lion,” you say “ROAR!” Ready? Lion! ROAR!',
+  'Mrs. Bigglesby comes out. “Why did you shut the lion IN here with us?” she asks. “We’re all scared of him!”',
+  'Buzz, buzz! Here’s Fizzwick. He’s a tiny bug. “I’m not scared of you, lion!” he says. “I’m the Champ!”',
+  'Fizzwick sits right on the lion’s nose! Everybody… FREEZE! Don’t move at all!',
+  'It tickles! Ah… ah… AH-CHOO! The lion tries to hit the bug. But he hits his own nose! Ow!',
+  '“Okay, you win,” says the lion. “I WON! I WON!” buzzes Fizzwick. He flies round and round.',
+  'But he doesn’t look where he’s going. Zoom! He flies into a spider web. Now he’s stuck!',
+  '“Please let him go,” {name} asks the spider. Snip, snip! Fizzwick is free. “Thank you!” he says.',
+  'The lion looks sad. “Does he even want to be here?” asks {name}. “Oh,” says the farmer. He opens the gate. Creeeak!',
+  'Mrs. Bigglesby gives the lion some water. She gives him a hanky for his nose too. “Thank you,” he says.',
+  'The lion has an itch by his ear, and he can’t reach it. But Fizzwick can! Scratch, scratch. “Ahhh!”',
+  'The lion goes home. Wave bye, {name}! From far away, they hear… AH-CHOO!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

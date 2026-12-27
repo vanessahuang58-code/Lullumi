@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'On Gull Hill, the wind tugs. Snap! {name}’s red kite flies away!',
-  'A postcard! “Greetings from the Great Wall! It goes on for miles!”',
-  '“A giraffe licked me! Giraffe tongues are dark purple!”',
-  '“Pink dolphins live in this river. Really! Which way is home?”',
-  '“Antarctica! Penguin dads keep their eggs warm on their feet!”',
-  '“PS I miss you. The wind keeps blowing me the wrong way.”',
-  'The kite is bad at directions! So {name} makes a map.',
-  '{name} draws the way home and writes: TURN RIGHT!',
-  'From the top of Gull Hill, {name} lets the wind take it.',
-  'Every day, {name} and Lumi watch the sky.',
-  'Then, a red speck! The kite comes home!',
-  'Its tail is covered in stamps from all over the world!',
+  '{name} and Lumi fly a red kite on a hill. The wind pulls hard. Snap! The string breaks, and the kite flies away!',
+  'Then a card comes in the mail. It’s from the kite! “Hello from China! I can see a wall that goes on and on for miles! Love, Kite.”',
+  'The next card says: “Hello from Africa! A giraffe licked me. Its tongue is purple!”',
+  'The next card says: “There are pink dolphins in this river. Really! Which way is home?”',
+  'The next card says: “It’s so cold here! I see penguins. The dads keep the eggs warm on their feet!”',
+  '“I miss you. I want to come home. But the wind keeps blowing me the wrong way.”',
+  '“The kite is lost,” says {name}. “It needs a map!” {name} gets a card and a pencil.',
+  '{name} draws the way home. Then {name} writes in big letters: TURN RIGHT!',
+  'How do you mail a card to a kite? {name} goes up the hill and holds it up. Whoosh! The wind takes it!',
+  'Every day, {name} and Lumi look up at the sky. They wait and wait.',
+  'Then they see a tiny red spot. It gets bigger and bigger. The kite is home!',
+  'Its tail is full of stamps from all the places it went!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

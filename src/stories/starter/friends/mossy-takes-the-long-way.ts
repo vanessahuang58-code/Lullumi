@@ -25,22 +25,22 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Mossy the turtle is very old. Some turtles live a hundred years!',
-  'Mossy does everything slowly. Gerald the snail lives on his mossy shell.',
-  'Tonight the Moon Lily opens. “Hurry, over the hill!” {name} stays with Mossy.',
-  'Mossy takes the long way, around the reeds. And Mossy kept going.',
-  'A tired ladybug climbs on his shell for a ride. And Mossy kept going.',
-  'Over the hill, Pebble zooms ahead, chases a fish and forgets the way.',
-  'A baby frog is lost. “Follow… me,” says Mossy. And Mossy kept going.',
-  'Liberty lands at the wrong pond. Storm counts the stars and loses count.',
-  'Mossy stops to listen to a nightingale’s song. Then Mossy kept going.',
-  'Fog rolls over the hill. The friends can’t see the way!',
-  'Mossy hums his slow, low song. Mmm-mmm-mmm.',
-  'In the fog, the friends hear it. “That’s Mossy!”',
-  'Out of the fog they come, one by one. And Mossy kept going.',
-  'They reach the pond just as the moon rises. “Right… on… time.”',
-  'The Moon Lily opens, petal by petal. Nobody can hurry a flower.',
-  '“The long way is the way you don’t get lost.” Goodnight, {name}.',
+  'This is Mossy the turtle. He’s very, very old. Some turtles live for a hundred years!',
+  'Mossy does everything slowly. He walks slowly. He talks slowly. Soft green moss grows on his shell, and Gerald the snail lives there!',
+  'Tonight, a special flower will open at the pond. It only opens when the moon comes up! “Let’s run over the hill!” say the friends. “It’s faster!” But {name} stays with Mossy.',
+  'Mossy doesn’t go over the hill. He goes the long way, around the water. Step… step… step. And Mossy kept going.',
+  'They see a ladybug. She’s too tired to fly. So Mossy gives her a ride on his shell. And Mossy kept going.',
+  'The other friends are on the hill. Pebble the otter runs fast. But then he sees a fish and chases it. Now he doesn’t know which way to go!',
+  'Mossy finds a baby frog who is lost. “Come… with… me,” says Mossy. The frog hops along behind him. And Mossy kept going.',
+  'Liberty the eagle flies ahead, but she goes to the wrong pond! Storm the wolf pup stops to count the stars. They are not at the flower yet!',
+  'A bird is singing a pretty song. Mossy stops to listen to all of it. Then Mossy kept going.',
+  'Uh-oh. Thick fog comes over the hill. The friends can’t see anything! They don’t know where the pond is.',
+  'Down below, Mossy hums a slow, low song as he walks. Mmm-mmm-mmm.',
+  'The friends can’t see. But they can hear! “That’s Mossy!” they say. They walk to the sound of his song.',
+  'They come out of the fog, one by one. Now they all walk in a line behind Mossy. And Mossy kept going.',
+  'They get to the pond. And look! The moon is just coming up. “Right… on… time,” says Mossy.',
+  'Now the flower opens, very slowly. It’s white, and it glows. You can’t make a flower hurry!',
+  '“How did you know the way?” asks {name}. “I go this way every time,” says Mossy. “If you take the long way, you don’t get lost.” Goodnight, {name}.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

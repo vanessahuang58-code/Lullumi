@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'It’s Raksha Bandhan, a day for brothers and sisters!',
-  'Aanya made a sparkly bracelet for her brother.',
-  'She has sweets on a plate too. Yum!',
-  'Oops! The bracelet slips and rolls away!',
+  '{name} and Lumi visit Aanya in India. Today is a special day for brothers and sisters.',
+  'Sisters give their brothers a bracelet on this day. It means “I love you.” Aanya made one for her big brother, Arjun. It has a shiny gold bead.',
+  'She has a plate of round orange sweets for him too. Yum!',
+  'Aanya holds out the bracelet. Oops! She drops it, and it rolls away!',
   'It rolls outside. A little monkey grabs it!',
-  'The monkey hops up the tree. Lumi chases!',
-  '“My bracelet!” Aanya cries.',
-  '{name} sees the monkey looking at the sweets.',
-  'One sweet for the monkey! It drops the bracelet!',
-  'Aanya ties it on Arjun’s wrist. Love you!',
-  '“I’ll always look after you,” says Arjun.',
-  'Aanya ties a tiny one on Lumi too!',
+  'The monkey puts it on its head like a crown! Then it hops up a tree. Lumi goes after it!',
+  '“My bracelet!” cries Aanya. The monkey won’t give it back.',
+  '{name} looks at the monkey. It keeps looking at the plate of sweets!',
+  'So {name} gives it one sweet. The monkey comes down. It drops the bracelet and takes the sweet!',
+  'Now Aanya can tie the bracelet on Arjun’s arm. She gives him a sweet too.',
+  '“I’ll always look after you,” says Arjun. He gives her a big hug.',
+  'Then Aanya ties a tiny bracelet on Lumi. “You’re family too!”',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

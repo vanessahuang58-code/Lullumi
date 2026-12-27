@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Gaspard the wolf measures himself with chalk. “Wolf-sized. Again.”',
-  'At sunset, his shadow is HUGE. “I’m ENORMOUS!”',
-  'Team Tall Order, roll call! Lioness, giraffe, mole, and {name}!',
-  '“I don’t need a rescue team! I’m bigger than a lion!”',
-  'The lioness’s shadow covers his. Eek! Into Gulp Gully. Squelch!',
-  '“HELP!” “Tall order? No problem!”',
-  'Spadeley digs steps. Quenby reaches down. But it’s dark and slippy.',
-  '{name} moves the torch. Big shadow! Little shadow!',
-  'Gaspard climbs into the Hug Net. Heave, heave, POP! A muddy wolf!',
-  '“I thought I was huge,” says Gaspard. “Shadows fib.”',
-  'At noon, his shadow is tiny. “I shrank!” {name} points at the sun.',
-  '“Wolf-sized. Just right.” Tall order? No problem!',
+  'Gaspard is a wolf. He wants to be big! He uses chalk to see how tall he is. “I’m still as big as a wolf,” he says.',
+  'The sun goes down. Now his shadow is very, very long! “Look how big I am!” he shouts. “I’m HUGE!”',
+  'Here’s a team that helps people. There’s a lion, a giraffe and a mole. {name} is on the team too, with a big flashlight!',
+  '“I’ll never need your help,” says Gaspard. “I’m bigger than a lion!”',
+  'The lion stands behind him. Her shadow is even bigger! Eek! Gaspard jumps back. He falls into Gulp Gully, a muddy hole!',
+  'Now he’s stuck in the mud. “HELP!” he shouts. “We’ll get you out!” says the team. “No problem!”',
+  'The mole digs little steps. The giraffe reaches down with her long neck. But it’s dark, and the steps are slippery.',
+  '{name} moves the flashlight. Gaspard’s shadow gets big! Then it gets small! “The light makes it change,” says {name}. “But you stay the same.”',
+  'Gaspard climbs into a net. They all pull. Heave, heave… POP! Out comes one very muddy wolf!',
+  '“I thought I was so big that I didn’t need anyone,” says Gaspard. “But I did need you. Thank you!”',
+  'The next day at noon, his shadow is tiny. “Did I get small?” {name} points up at the sun. Oh! Gaspard laughs.',
+  '“I’m as big as a wolf,” he says. “That’s just right.” Now he’s on the team too! “No problem!”',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

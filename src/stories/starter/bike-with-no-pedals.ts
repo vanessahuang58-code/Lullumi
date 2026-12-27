@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Grandpa brings {name} a little blue bike. But it has no pedals!',
-  '“Grandpa,” says {name}, “that’s not a bike. It’s a chair with wheels.”',
-  '“It’s not a chair,” says Grandpa. “It’s a racehorse called Custard.”',
-  'At the park, {name} runs and runs. But Custard won’t go.',
-  'Custard wobbles left. Custard wobbles right. “Hold on!” says Grandpa.',
-  'Run, run, lift your feet! Wheee… CRUNCH! Into the leaves!',
-  'Up pops {name}. “I’m a leaf monster!” Grandpa laughs. Off falls his cap!',
-  '“Your feet were up! You glided! One elephant long!”',
-  '“Look where you want to go,” says Grandpa, “not at your feet.”',
-  'Run, run, lift! One elephant, two elephants… five elephants!',
-  '{name} glides down the whole path. Grandpa’s cap flies off again!',
-  'The ice-cream man finds the cap. Inside it? A cone for {name}!',
+  'Grandpa gives {name} a little blue bike. But there’s no place to push with your feet! It has no pedals!',
+  '“Grandpa,” says {name}, “how does it go? This isn’t a bike. It’s a chair with wheels!”',
+  '“It’s not a chair,” says Grandpa. “It’s a race horse! Her name is Custard. You run with your feet, and then you lift them up.” They go to the park.',
+  'At the park, {name} runs and runs. But {name}’s feet come right back down. Thud. Custard won’t go.',
+  '{name} tries again. Custard wobbles this way. Custard wobbles that way. “Hold on!” says Grandpa.',
+  'Run, run, run, lift your feet! Wheee! Custard rolls! CRUNCH! They roll right into a pile of leaves!',
+  '{name} pops up, all covered in leaves. “I’m a leaf monster!” Grandpa laughs so hard that his cap falls off!',
+  '“You did it!” says Grandpa. “Your feet were up! You rolled for as long as it takes to say ‘one elephant’!”',
+  '“Here’s a secret,” says Grandpa. “Don’t look at your feet. Look at the place where you want to go.”',
+  'Run, run, run, lift! One elephant, two elephants, three elephants, four elephants, FIVE elephants! {name}’s feet are still up!',
+  '{name} rolls all the way down the path! Grandpa runs behind. Whoops! There goes his cap again!',
+  'The ice-cream man finds Grandpa’s cap. He puts something in it. It’s an ice-cream cone for {name}!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

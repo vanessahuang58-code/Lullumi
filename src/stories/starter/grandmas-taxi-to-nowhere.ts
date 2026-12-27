@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name} turns a big box into a taxi. A paper plate is the wheel.',
-  '“Taxi!” calls Grandma, with her huge handbag. “To the jungle, please!”',
-  'Brrrm! But Sergeant the cat is lying in the road. Traffic jam!',
-  'The jungle! Grandma pulls out an umbrella. Then the rain comes. Perfect!',
-  '“To the North Pole!” Grandma pulls out sunglasses. The snow is so bright!',
-  '“To the moon!” Up the stairs! Boing, boing! Grandma finds a torch.',
-  'Tick, tick goes the meter. Grandma pays with buttons from her bag.',
-  'Then Grandma yawns. “Driver, I know where I want to go now.”',
-  '“Home, please.” {name} blinks. “Home? Home isn’t exciting!”',
-  '{name} drives home slowly. The kettle is whistling. Toast smells good.',
-  'Grandma sinks into her chair. “The best place is anywhere you are.”',
-  'From her bag: a biscuit for the driver. Sergeant curls up in the taxi.',
+  '{name} has a big box. It’s a taxi now! A paper plate is the steering wheel.',
+  '“Taxi!” says Grandma. She has a very big bag. She gets in the box. “Take me to the jungle, please!”',
+  'Brrrm! They go down the hall. But Sergeant the cat is in the way! They have to wait. Then they go around him.',
+  'Now they’re in the jungle! It’s really just the house plants. Grandma takes an umbrella out of her bag. Then it starts to rain. How did she know?',
+  '“Now to the North Pole!” The snow is very bright there. Grandma takes sunglasses out of her bag. She has just the right thing!',
+  '“Now to the moon!” They go up the stairs. Boing, boing! It’s dark up there. Grandma takes out a flashlight. She has just the right thing again!',
+  '“That’s three buttons, please,” says {name}. In this taxi, you pay with buttons. Of course, Grandma has some in her bag!',
+  'Then Grandma yawns. “Driver, I know where I want to go now.” Where will it be?',
+  '“I want to go home, please,” says Grandma. “Home?” says {name}. “But home isn’t exciting!”',
+  '{name} drives home slowly. The kettle is whistling. The toast smells so good.',
+  'Grandma sits down in her big, soft chair. “Home is the best place of all,” she says. “Because you’re in it.”',
+  'Grandma looks in her bag one more time. She has a cookie for the taxi driver! And Sergeant the cat takes a nap in the taxi.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

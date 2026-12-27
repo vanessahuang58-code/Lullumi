@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'When the town falls asleep, the Night Watch Owls wake up.',
-  '{name} puts on owl pajamas and joins them. “Hush and help!”',
-  'Pim zips ahead, too fast. A baby hedgehog curls up, scared!',
-  '“Slowly, Pim.” Everyone waits, quiet. The hedgehog uncurls and trots home.',
-  'Blink, blink. A night-light is flickering in a little window.',
-  'Pim flies slowly now. {name} pushes the plug in snug. Glow.',
-  'Outside a window floats a little dream, shivering and scared.',
-  'Orla peeks inside. The scary shape is just a coat on a hook!',
-  'The little dream floats back to the sleeping girl’s pillow.',
-  'Now the sky turns pink. The night watch is over.',
-  'The owls tuck into their tree. Pim is the slowest of all.',
-  'And {name} tucks into bed. “All is well. Goodnight. Hoo.”',
+  'It’s night. The town is asleep. But the Night Watch Owls wake up! Their job is to help everyone sleep well.',
+  '{name} puts on owl pajamas and goes with them. They are Orla, Pim and Wick. They whisper, “Hush and help!”',
+  'First, they see a baby hedgehog who is lost. Pim flies to him much too fast! The hedgehog is scared. He curls up into a ball.',
+  '“Go slowly, Pim,” whispers Orla. They all sit still and wait. Soon the hedgehog uncurls. He hears his mama, and he runs home to her.',
+  'Next, they see a little light in a window. Blink, blink. It’s a child’s night light. It keeps going off and on.',
+  'Pim flies there slowly this time. The plug is loose, so {name} pushes it in. Now the light stays on. “All is well. Hoo.”',
+  'Next, they see a little dream outside a window. Dreams go to sleeping children at night. But this one is shaking. Something scared it!',
+  'Orla looks in the window. There’s a big, dark shape in the room! But it’s only a coat on a hook.',
+  '“Look, it’s just a coat,” says {name}. Now the dream isn’t scared. It floats back to the sleeping girl.',
+  'The sky turns pink. It’s almost morning. The owls’ job is done.',
+  'The owls fly home to their tree. Pim goes the slowest of all. Pim learned to be slow and quiet.',
+  '{name} goes home to bed too. “All is well,” whisper the owls. “Goodnight. Hoo.”',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

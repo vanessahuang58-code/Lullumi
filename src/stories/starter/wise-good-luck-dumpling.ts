@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Tonight is New Year’s Eve, {name}. Laolao’s doors wear red paper.',
-  'Laolao folds dumplings like gold and hides one lucky coin.',
-  'The coin dumpling opens its eyes. “Hmmmm,” says Jin. “Hello.” Whoa!',
-  '“Hmmmm. Let the string go loose.” The kite floats free. Whoa!',
-  '“Hmmmm. Grumpy people want to be asked.” Jiujiu smiles. Whoa!',
-  'Everyone sits at the big round table. Jin sits on a saucer.',
-  'Lingling hides. She doesn’t like the bang of fireworks.',
-  'Bunny ears on, count the colors! BANG! Red, gold! Whoa!',
-  '“Hmmmm,” says Jin. “Give the luck to whoever needs it most.”',
-  'Everyone passes the coin on, round and round the table.',
-  '“Luck grows when you share it,” says Jin. {name} says, “Whoa!”',
-  'Jin sleeps in a teacup under the moon. Goodnight, little Jin.',
+  'It’s New Year’s Eve in China. {name} and Dream the bunny are at Laolao’s house. Laolao means Grandma. There’s red paper on all the doors.',
+  'Laolao makes dumplings. They’re little bags of dough with food inside. She hides a shiny coin in one of them. Whoever finds it will have good luck!',
+  'Then one dumpling opens its eyes! It’s the one with the coin inside. “Hmmm,” it says. “Hello. My name is Jin.” Whoa! It can talk!',
+  'Cousin Hao’s kite is stuck in a tree. He pulls very hard, but it won’t come out. “Hmmm,” says Jin. “Don’t pull.” Hao lets go a little. The wind blows the kite free! Whoa!',
+  'Uncle Jiujiu is grumpy. “Hmmm,” says Jin. “Maybe he wants someone to ask him to play.” So {name} asks him. And Jiujiu smiles! Whoa!',
+  'Now it’s time for a big dinner. The whole family sits at a round table. Jin sits on a little plate, next to {name}.',
+  'But little Lingling is hiding under the table. There will be fireworks soon, and she’s scared of the loud bangs.',
+  '“Hmmm,” says Jin. “Put your hands over your ears, like bunny ears. Then look for the colors.” BANG! “Red! Gold!” says Lingling. She’s not scared now! Whoa!',
+  'Now, who should get the lucky coin? “Hmmm,” says Jin. “Give it to the one who needs it most.” Everyone thinks.',
+  '“Hao needs it for his kite,” says Lingling. “Lingling needs it, because she was brave,” says Jiujiu. They pass the coin around and around the table.',
+  'The coin goes to everybody! “Hmmm,” says Jin. “When you share good luck, it gets bigger.” “Whoa!” says {name}.',
+  'It’s late now. Jin falls asleep in a teacup by the window. The moon is shining. Goodnight, little Jin.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

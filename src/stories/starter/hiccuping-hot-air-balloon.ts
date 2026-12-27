@@ -18,32 +18,32 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name} rides a hot-air balloon!',
-  'It floats up over the fair and the tiny Ferris wheel.',
-  'They fly through a fizzy pink cloud.',
-  'HIC! The balloon hiccups up!',
-  'HIC! It jumps sideways!',
-  'It bumps into some geese. Honk!',
-  'It bonks a big bell. DONG!',
-  'They try to stop the hiccups.',
-  'Oh no! The clock tower!',
-  '{name} sees a tickly feather!',
-  '{name} pulls it out. No more hiccups!',
-  'Now Lumi has the hiccups! Hic!',
+  '{name}, Lumi and Dream go for a ride in a hot-air balloon. Her name is Bessie.',
+  'Captain Puff the badger makes the balloon go up. Now the people down there look tiny!',
+  'Bessie floats into a pink cloud. It’s fizzy, like soda pop! Gulp! She drinks some.',
+  'HIC! The fizz gives Bessie the hiccups! She jumps up high!',
+  'HIC! She jumps to the side! HIC! She jumps back! Everyone holds on tight.',
+  'HIC! She bumps into some geese. Honk, honk! Feathers fly all around!',
+  'HIC! She bumps into a big bell. DONG!',
+  'How do you stop hiccups? Lumi tries to scare them away. “BOO!” HIC! That didn’t work!',
+  'Oh no! Bessie is hiccuping right at the tall clock tower!',
+  'Then {name} sees a goose feather stuck to Bessie. It’s tickling her! That’s why she can’t stop!',
+  '{name} pulls out the feather. Hic… Then it’s quiet. The hiccups are gone!',
+  'They land softly on the grass. But now Lumi has the hiccups! Hic!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
 const step3: PageTexts = [
   'At the fair, {name}, Lumi and Dream ride a stripy hot-air balloon called Bessie.',
   'Captain Puff the badger lights the burner. Whoosh! Up they float, over the fair and its tiny Ferris wheel.',
-  'Then they float through a pink cloud that smells like fizzy soda. Gulp!',
-  'HIC! The balloon jumps up high. “Oh dear,” says Captain Puff. “Hiccups!”',
+  'Then they float through a pink cloud that’s as fizzy as soda. Gulp! Bessie swallows a big mouthful of bubbles!',
+  'HIC! The fizz gives Bessie the hiccups! She jumps up high. “Oh dear,” says Captain Puff. “Hold on!”',
   'HIC! Sideways! HIC! Backwards! Everyone holds on tight.',
   'HIC! They bump into a flock of geese. Honk, honk! Feathers everywhere!',
   'HIC! They bonk the church bell. DONG! The whole town looks up.',
-  'They try to cure the hiccups. “BOO!” shouts Lumi. HIC! It’s even louder!',
+  'They try to cure the hiccups. “BOO!” shouts Lumi, to scare them away. HIC! Now they’re even louder!',
   'HIC! HIC! Now they’re bouncing toward the tall clock tower!',
-  '{name} notices a goose feather stuck in the balloon, tickling it!',
+  '{name} notices a goose feather stuck in the balloon. It’s tickling Bessie! That’s why the hiccups won’t stop!',
   '{name} pulls the feather out. One tiny “hic”… and then quiet. Phew!',
   'They float down softly. But now, whenever Lumi laughs, Lumi hiccups. Hic!',
 ];

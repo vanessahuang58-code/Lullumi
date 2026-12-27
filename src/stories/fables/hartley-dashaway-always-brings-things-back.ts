@@ -22,22 +22,22 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'The Lending Shed sign says: “Borrow it. Bring it back!” Jingle!',
-  '“Dear Mrs Woolhouse, may I borrow oats? In a dash, Hartley.”',
-  '“Dear Hartley, who will promise for you? Carefully yours, Mrs W.”',
-  '“Dear Mrs W, Mr Sweetpaw the wolf will promise! In a dash.”',
-  '“Dear Madam, I promise, absolutely! Your friend (nearly always), Sweetpaw.”',
-  '{name} opens the big book. Kite, teapot, umbrella: never brought back!',
-  'Sweetpaw’s door has a note: “OUT. Back soon-ish.”',
-  'Hartley’s tree has a note: “Gone running! Back Tuesday, maybe.”',
-  '“Two promises I can’t catch don’t make one good one. No oats.”',
-  '“HUMPH! I ALWAYS bring things back!” Jingle, jingle. What IS that?',
-  '{name} writes back: “Dear Hartley, look UP.”',
-  '“Oh dear. I found seven of your things. On my head.”',
-  'Hartley walks them all back. Sweetpaw brings back the ladder!',
-  '“Now that’s a promise I can see. Here’s a small bag.”',
-  'Hartley wins the race, then runs the bag straight back!',
-  '“Dear {name}, thank you for looking up. Carefully yours.”',
+  '{name} helps at a shed. You can borrow things here, but you have to bring them back! Everything has a little bell on it. Jingle!',
+  '“Dear Mrs Woolhouse, I’m Hartley the deer. Can I borrow some oats for my big race?”',
+  '“Dear Hartley, That’s a lot of oats. What if you don’t bring them back? Who will promise for you? From Mrs Woolhouse.”',
+  '“Dear Mrs Woolhouse, Mr Sweetpaw the wolf will! If I don’t bring them back, he will. From Hartley.”',
+  '“Dear Mrs Woolhouse, Yes, I promise! I almost always do what I say. From Mr Sweetpaw.” Almost always? Hmm.',
+  '{name} looks in the big book. Hartley took a kite, a teapot and an umbrella. He didn’t bring them back! Sweetpaw still has a ladder!',
+  '{name} goes to talk to Sweetpaw. But there’s a note on his door. “I’m out. I’ll be back… some day.”',
+  '{name} goes to talk to Hartley. There’s a note on his tree too. “I’m out running! I’ll be back Tuesday. Maybe.”',
+  '“Dear Hartley, I can’t find you, and I can’t find Sweetpaw. So those aren’t good promises. No oats. From Mrs Woolhouse.”',
+  '“HUMPH! I ALWAYS bring things back!” writes Hartley. “And why do I jingle when I walk?”',
+  '{name} knows why! “Dear Hartley, Look UP. Love, {name}.”',
+  '“Oh dear! I looked up. Your kite, your teapot and your umbrella are stuck on my antlers! I didn’t know! From Hartley.”',
+  'Hartley walks back to the shed with everything. Then Sweetpaw brings back the ladder too! “I’m sorry,” he says.',
+  '“Dear Hartley, Now I can see you keep your promise. Here’s a small bag of oats. Please bring back the bag!”',
+  'It’s time for the race! Hartley runs so fast that he wins! Then he runs right to the shed with the bag.',
+  '“Dear {name}, Everything is back now. You helped him look up. Thank you! From Mrs Woolhouse.”',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

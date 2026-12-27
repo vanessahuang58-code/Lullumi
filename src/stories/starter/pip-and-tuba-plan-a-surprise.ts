@@ -18,23 +18,23 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '“TUBA! It’s Lumi’s birthday! Let’s plan a SURPRISE!” “…Okay.”',
-  '“A surprise is SECRET! We must WHISPER!” “…Pippa. That was loud.”',
-  '“Hide, Tuba!” Tuba hides behind the sofa. One ear sticks out.',
-  '“…I am a lamp,” says Tuba, and puts a ribbon in a pocket.',
-  '“BALLOONS!” Thirty balloons! Tuba sits down. POP! “…Sorry.”',
-  '“And a DRUM! And a CAKE! And a BANNER!” It all piles up.',
-  '“Lumi is coming!” says {name}. “I heard shouting,” says Lumi.',
-  'CRASH! Cushions, balloons and the banner fall. On Tuba.',
-  '“SURPRISE! …Oh no! We forgot to wrap the present!”',
-  'Tuba empties every pocket. Ribbons! String! “…I keep things.”',
-  'Lumi helps wrap the present. Best surprise ever!',
-  '“Happy birthday,” whispers Pippa. “HAPPY BIRTHDAY!” shouts Tuba.',
+  'Pippa is small and very loud. Tuba is big and very quiet. “TUBA! It’s Lumi’s birthday! Let’s plan a SURPRISE!” “…Okay,” says Tuba.',
+  '“A surprise is a SECRET! So we have to WHISPER!” shouts Pippa. “…Pippa,” says Tuba. “That was very loud.”',
+  '“First, we HIDE!” Tuba hides behind the sofa. But Tuba is too big. One ear sticks out!',
+  '“Then pretend to be a lamp!” “…I am a lamp,” says Tuba. Tuba sees a ribbon and puts it in a pocket.',
+  '“Next, BALLOONS!” Pippa blows up lots of balloons. Tuba sits down on them. POP! “…Sorry.”',
+  '“We need a DRUM! And a CAKE! And lots of pillows!” Pippa piles it all up, higher and higher.',
+  '“Lumi is coming!” calls {name}. “I heard someone shout SURPRISE,” says Lumi. Pippa was so loud that Lumi heard it all!',
+  'CRASH! The big pile falls down. The pillows and the balloons all land on Tuba!',
+  '“SURPRISE!” shouts Pippa. Then Pippa sees the present. “Oh no! We forgot to WRAP it!”',
+  'Tuba looks in every pocket. There’s the ribbon! There’s some string, too! “…I keep things,” says Tuba.',
+  '“Can I help?” asks Lumi. So they all wrap the present together. “This is the best surprise ever!” says Lumi.',
+  '“Happy birthday, Lumi,” whispers Pippa. That was so quiet! Then Tuba shouts, “HAPPY BIRTHDAY!” That was so loud!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
 const step3: PageTexts = [
-  '“TUBA! Tomorrow is Lumi’s birthday! Let’s plan a SURPRISE! And {name} can be our lookout!” “…A surprise,” says Tuba. “Okay.”',
+  'Pippa is small and LOUD. Tuba is big and quiet. “TUBA! Tomorrow is Lumi’s birthday! Let’s plan a SURPRISE! And {name} can be our lookout!” “…Okay,” says Tuba.',
   '“Surprises are SECRET. So we must WHISPER!” shouts Pippa. Tuba blinks, slowly. “…Pippa. That was not a whisper.”',
   '“PLAN ONE: HIDE!” Pippa hides in a teacup. Tuba hides behind the sofa. The sofa hides one of Tuba’s ears.',
   '“PLAN TWO: be a lamp!” “…I am a lamp,” says Tuba. “Lamps don’t have tails!” Tuba finds a ribbon and pockets it.',

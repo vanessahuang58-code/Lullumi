@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Ollie the octopus says yes to everything.',
-  'He carries shells, tidies, and bakes.',
-  'He paints, juggles, and waves at once!',
-  'He says yes to all the party jobs.',
-  'The cake burns. The paint spills. Oops!',
-  'Ollie ties himself in a big knot!',
-  '{name} untangles him, one arm at a time.',
-  '“You can ask for help,” says {name}.',
-  'Ollie breathes slowly and picks one job.',
-  'Crab, Seahorse and Fish help with the other jobs.',
-  'The party is wonderful!',
-  'Ollie rests. One thing at a time is best.',
+  'Ollie is an octopus. He has eight arms! When someone asks for help, Ollie always says yes.',
+  'So he carries shells, cleans up and bakes cakes, all at the same time!',
+  'He paints with one arm. He juggles with two. He waves with one more!',
+  'Today there’s a party. There are so many jobs to do! Ollie says yes to them all.',
+  'His arms go too fast. The cake burns. The paint spills. Oops!',
+  'Then all his arms get tangled up. Ollie is tied in a big knot! “Help!”',
+  '{name}, Lumi and Dream swim over. They untie him, one arm at a time.',
+  '“You don’t have to do it all alone,” says {name}. “You can ask for help.”',
+  'Ollie takes a slow breath. “I’ll do just one job,” he says. “I’ll bake the cake.”',
+  'So Ollie asks his friends to help. Crab, Seahorse and Fish do the other jobs.',
+  'The party is wonderful! Everyone helped a little bit.',
+  'Now Ollie rests in a cozy shell. “One thing at a time is best,” he says.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

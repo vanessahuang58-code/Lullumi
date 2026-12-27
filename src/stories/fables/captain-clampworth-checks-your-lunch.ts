@@ -20,26 +20,26 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Up on the roof, the pigeons share a picnic with {name}.',
-  'SWOOP! A kite grabs a bap. “Coo, coo, what can we do?”',
-  'Every day, SWOOP! Mrs Puffbreast bangs her walnut. “Meeting!”',
-  'Grandpa keeps his three sleepy ladybirds. “New ones tickle more.”',
-  'Nobody listens. “Let’s get a hawk to guard us!” they cheer.',
-  'TWEET! goes Captain Clampworth’s whistle. The kite flaps away. Hooray!',
-  '“Rule One: I check the lunch.” Gobble! He eats it all.',
-  '“March! No cooing!” Coo, coo, what can we do?',
-  'Grandpa sighs. “A big bother. Bigger than the kite.”',
-  '{name} spots the kite. Her ribbons are tangled. She can’t land!',
-  '{name} piles up cushions. Bump! The kite lands at last!',
-  'Captain Clampworth gets a new job: whistling for ducklings. TWEET!',
-  'Now everyone shares the picnic, even Ribbonella the kite.',
-  '“Coo, coo, we know what to do!” sings {name}.',
+  'High on a roof, in the bright morning light, {name} and the pigeons are having a bite.',
+  'SWOOP! Here’s a kite. That’s a big bird that flew down and took all their bread. “Coo, coo, what can we do?”',
+  'She comes every day! She takes all their bread! “We have to do something!” one pigeon said.',
+  'Old Grandpa has ladybugs, three on his head. “They tickle. But new ones might tickle more,” he said.',
+  'But no one will listen. “We’ll get us a hawk! He’ll scare off that kite!” And that’s all of their talk.',
+  'TWEET! Here’s the hawk, with a whistle to blow. He scares off the kite. “Hooray!” they say. “Go!”',
+  '“Rule One!” says the hawk. “I must check all your lunch.” And he eats every bit of it. Munch, munch, munch, munch!',
+  '“Now march in a row! And no cooing!” he said. That isn’t much fun! Coo, coo, what’s ahead?',
+  '“The kite was a small thing,” sighs Grandpa. “It’s true. But now we have one that is bigger! Coo, coo!”',
+  'Then {name} looks up at the kite in the sky. Her ribbons are tangled! She can’t land! That’s why!',
+  '{name} makes a soft pile. Now the kite can come down! Bump! “I just wanted some crumbs,” she says with a frown.',
+  'The hawk has a new job, out there on the street, stopping the cars for the ducklings. TWEET, TWEET!',
+  'Now everyone shares. There’s enough bread for all, for the kite and the pigeons, the big and the small.',
+  '“Just talk to them first! Coo, coo, now it’s true!” sings {name}. “Coo, coo, we know what to do!”',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
 const step3: PageTexts = [
   'Up on the chimneys of Starbottle Street, the pigeons and {name} sit down for a treat.',
-  'SWOOP! comes a kite with her ribbons a-flap, and “Sorry! Can’t stop!” She snatches a bap. Coo, coo, what can we do?',
+  'SWOOP! comes a kite, a big bird, with her ribbons a-flap, and “Sorry! Can’t stop!” She snatches a bap. Coo, coo, what can we do?',
   'Bang! goes the walnut. “A meeting!” says Puffkin. “That kite comes EVERY day. Enough is enough!” Coo, coo, what can we do?',
   'Three ladybirds snooze on old Grandpa’s white head. “Don’t brush them,” he says, “or new hungry ones come instead.”',
   'But nobody listens. “A hawk is the thing! Captain Clampworth will guard us!” they cheer and they sing.',

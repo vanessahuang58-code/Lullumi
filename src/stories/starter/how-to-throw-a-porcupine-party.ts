@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'How to throw a party for a porcupine. This is Bristle!',
-  'Step 1: Balloons. Bristle gets excited. Her quills puff up. POP!',
-  'Pop! Pop! Pop-pop-pop! Step 1 did not go well.',
-  'Step 2: Hugs. Otis the beaver hugs Bristle. OUCH!',
-  'Step 3: Cake. Bristle leans in. The cake sticks to her quills!',
-  'Step 4: Streamers. They tangle in her quills. Oh dear.',
-  'Bristle sits down. “Maybe porcupines can’t have parties.”',
-  '{name} picks up a crayon. “Let’s write new steps. Together!”',
-  'New Step 1: a marshmallow on every quill. Squish!',
-  'New Step 2: pillow hugs. Otis hugs as long as he likes.',
-  'New Step 3: a cactus cake, and bubbles to pop on purpose!',
-  'That’s how you throw a porcupine party. The {name} way!',
+  'This is Bristle. She’s a porcupine. She has sharp spikes called quills. Let’s give her a birthday party! This book tells you how.',
+  'Step 1: Balloons. Bristle is so happy that her quills stand up. They’re sharp! POP!',
+  'Pop! Pop! Pop-pop-pop! Now there are no more balloons. Oh dear. Let’s try Step 2.',
+  'Step 2: Hugs. Otis the beaver gives Bristle a big hug. But her quills poke him. OUCH!',
+  'Step 3: Cake. Bristle leans in to blow out the candle. The cake gets stuck on her quills like a hat!',
+  'Step 4: Paper ribbons. They get all tangled up in her quills. What a mess!',
+  'Bristle sits down. She is sad. “Maybe porcupines can’t have parties,” she says.',
+  '“These steps are not good for porcupines,” says {name}. “Let’s make up new ones! Together!”',
+  'New Step 1: Put a soft marshmallow on every quill. Squish! Now they can’t poke anyone!',
+  'New Step 2: Hug with a pillow in the middle. Now Otis can hug her for a long time!',
+  'New Step 3: Have a cake that looks spiky, just like Bristle. And blow bubbles! Bubbles are fun to pop!',
+  'That’s how to have a party for a porcupine. {name} and Bristle did it their own way!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

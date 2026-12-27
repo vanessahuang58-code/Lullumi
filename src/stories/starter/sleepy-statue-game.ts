@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Teeth brushed, pajamas on. “One game, then bed,” says Mum.',
-  'Mum winds the music box. Plink, plonk! {name} dances.',
-  'The music stops. “Freeze like a sleepy cat!” Mum yawns. Pudge yawns.',
-  'Plink… plonk. Stop! “A round, quiet moon!” Mum yawns again.',
-  'Slower music. Stop! “A leaf, falling down, down onto the bed.”',
-  'Slower still. “A snail, tucked into its shell.” {name} hides under the quilt.',
-  'The music box is winding down. Plink… … plonk… …',
-  '“Last statue,” whispers Mum. “A sleeping bear, in a cosy den.”',
-  '{name} curls up. The quilt is the den. {name} yawns a big bear yawn.',
-  'The music stops. Mum waits. {name} doesn’t move at all.',
-  '“You win,” whispers Mum. The bear isn’t pretending anymore.',
-  'Pudge curls up on the bed. Mum tiptoes out. Goodnight, {name}.',
+  '{name} is in pajamas, and it’s almost time for bed. “One last game,” says Mum. “Dance when the music plays. When it stops, freeze like a statue!”',
+  'Mum has a little music box. She turns the key. Plink, plonk! {name} dances.',
+  'The music stops. “Freeze like a sleepy cat!” says Mum. {name} curls up. Mum yawns. Pudge the cat yawns too.',
+  'Plink… plonk. The music stops. “Freeze like the moon!” says Mum. “Be round and still.” Mum yawns again.',
+  'Now the music is slower. It stops. “Freeze like a leaf,” says Mum. “Fall down, down, down onto the bed.”',
+  'The music is even slower. It stops. “Freeze like a snail,” says Mum. “Hide in your shell.” So {name} hides under the blanket.',
+  'The music box is almost done. It plays very, very slowly. Plink… … plonk… …',
+  '“This is the last one,” whispers Mum. “Freeze like a bear, asleep in its warm cave.”',
+  '{name} curls up like a bear. The blanket is the cave. {name} yawns a big, big yawn.',
+  'The music stops. {name} doesn’t move. {name} doesn’t wiggle. Not even a toe!',
+  '“You win,” whispers Mum. But {name} doesn’t hear her. This bear is really asleep!',
+  'Pudge the cat curls up on the bed. Mum tiptoes out. Goodnight, {name}.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

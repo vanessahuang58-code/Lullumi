@@ -20,20 +20,20 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Larks on call! {name} joins the lark rescue team.',
-  'Captain Maudie flies off. “Listen for the farmer!”',
-  'Farmer Yolanda the yak rings the neighbours. Brrring!',
-  'Code Yellow! The chicks pack up the nest!',
-  'Captain Maudie says, “Stand down. Nothing happens yet.”',
-  'Now Yolanda rings her cousins. The cord tangles her horns!',
-  'Code Orange! Captain Maudie says, “Stand down.”',
-  'Yolanda rings the Harvest Helpers, then falls asleep.',
-  '{name} follows the cord. It’s tied to a sunflower!',
-  'Yolanda laughs. “I’ll cut the wheat MYSELF!”',
-  'Captain Maudie says, “NOW we move! Code Gold!”',
-  'Everyone carries something. No nest too small!',
-  'Yolanda cuts the wheat herself. Clatter, clatter!',
-  'The larks live in the scarecrow’s hat now. Ring!',
+  'Some little birds called larks live in the wheat. They have a helping team! Today, {name} is on the team too.',
+  'Captain Maudie is the mom. She goes to get food. “Listen to the farmer,” she says. “Tell me when she’ll cut the wheat.”',
+  'Yolanda the farmer is a big, hairy yak. She calls on the phone. Brrring! “I’ll ask my neighbours to cut the wheat!”',
+  'Oh no! Their nest is in the wheat! The chicks start to pack up everything. Quick, quick!',
+  '“Stop,” says Captain Maudie. “She’s waiting for her neighbours. So nothing will happen yet.”',
+  'The neighbours don’t come. So Yolanda calls her cousins. The phone cord gets stuck on her horns!',
+  'The chicks start to pack again. “Stop,” says Captain Maudie. “Her cousins are busy. Nothing will happen yet.”',
+  'The cousins don’t come. So Yolanda calls some helpers. She waits and waits. Then she falls asleep.',
+  '{name} looks at the phone. Where does the cord go? It’s just tied to a flower! Nobody can hear her!',
+  '{name} shows Yolanda the flower. She laughs and laughs. “So that’s why nobody came! I’ll cut the wheat MYSELF!”',
+  '“She’ll do it herself?” says Captain Maudie. “Then it will really happen. NOW we have to move!”',
+  'The chicks carry the twigs. {name} carries the nest. They take it to a safe place.',
+  'The next day, Yolanda cuts all the wheat by herself. Clatter, clatter! She’s done by lunch.',
+  'Now the larks live in the scarecrow’s hat. Brrring! The phone really rings! “Hello! Do you need help?”',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

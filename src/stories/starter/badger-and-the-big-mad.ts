@@ -16,16 +16,16 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name} and Bix the badger build a tall tower.',
-  'Bump! The tower falls down. Bix is so mad!',
-  'Bix’s fur puffs up, fluffy and round!',
-  'Bix stomps. He puffs up even bigger!',
-  'Bix is like a ball. Boing, boing!',
-  'Now Bix is as big as a house!',
-  'Bix bounces into a tree and gets stuck!',
-  '{name} says, “Breathe slowly, like me.”',
-  'The air comes out slowly. Pfffft!',
-  'The last puff zooms Bix around. Wheee!',
+  '{name}, Lumi and Bix the badger build a very tall tower out of blocks.',
+  'Bump! Dream hops by and knocks it over by mistake. CRASH! Bix gets so mad!',
+  'Grrr! When Bix gets mad, he puffs up with air. His fur gets big and round!',
+  'Bix stomps his feet and huffs. Each huff fills him with more air. He gets bigger!',
+  'Now Bix is as round as a ball. When he stomps, he bounces! Boing, boing!',
+  'He is still mad. So he puffs up as big as a house!',
+  'BOING! Bix bounces into a big tree and gets stuck. “Help!”',
+  '“You puff up when you breathe fast,” says {name}. “Breathe slowly, like me. In… and out.”',
+  'Bix breathes out slowly. Pfffft! The air comes out. Bix gets smaller and smaller, and floats down.',
+  'But the last bit of air comes out fast! Bix zooms around like a balloon. Wheee!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
@@ -33,7 +33,7 @@ const step3: PageTexts = [
   '{name}, Lumi the fox and Bix the badger build the tallest block tower in the park.',
   'Then Dream the bunny hops past and bumps it. CRASH! Bix gets very, very mad.',
   '“GRRR!” Bix’s fur puffs up, round and fluffy, like a dandelion clock.',
-  'Bix stomps his feet and huffs. With every huff, he puffs up bigger and bigger!',
+  'Bix stomps his feet and huffs. Every huff fills him with more air, and he puffs up bigger and bigger!',
   'Now Bix is as round as a ball. When he stomps, he bounces. Boing! Boing!',
   'He gets so mad that he puffs up as big as a house and bounces right across the park!',
   'BOING! Bix bounces into the biggest oak tree and gets stuck in the branches. “Grr… help!”',

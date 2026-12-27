@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Four busy beavers build a dam all day. Chomp, chomp, pat!',
-  'At night, they’re a band! Slap goes the tail. Twang go the sticks.',
-  'The pond wakes up. Frogs, ducks and Mrs. Heron shout, “TOO LOUD!”',
-  'The next night, they try again. “TOO LOUD!” shouts the pond.',
-  '{name} finds the beavers looking sad. Chip nibbles his guitar smaller.',
-  'That night, {name} hides in the reeds and listens. Ribbit, ribbit!',
-  'The frogs croak on the beat! “They want to play too!” says {name}.',
-  'Frogs go ribbit. Ducks go quack. “TOO LOUD?” “No! TOO GOOD!”',
-  'The beavers make {name} a tambourine. Shake, shake, jingle!',
-  'Chip’s tiny chewed guitar plays the last high note. Ping!',
-  'Mrs. Heron dances on one leg. She doesn’t even wobble.',
-  '“Acceptable,” says Mrs. Heron. That means she loves it!',
+  'These are four busy beavers. They work all day. They bite the wood and make a dam in the pond. Chomp, chomp, pat, pat!',
+  'At night, they’re a band! Timber slaps his flat tail like a drum. Two of them play guitars made of sticks. Nibs, the littlest one, sings!',
+  'They play and play. SLAP! TWANG! But everyone in the pond is asleep! They all wake up. The frogs and the ducks shout, “TOO LOUD!”',
+  'The next night, the beavers try to be quiet. But they get too excited. SLAP! “TOO LOUD!” shouts the pond.',
+  'In the morning, {name} sees that the beavers are sad. Chip is worried. When he’s worried, he chews! He chews his guitar until it’s tiny.',
+  'That night, {name} hides by the pond and listens. The band plays very softly. What does {name} hear? Ribbit, ribbit!',
+  'The frogs are singing along! The ducks are too! “They’re not mad,” says {name}. “They want to play with you!”',
+  'So the beavers ask everyone to be in the band. Ribbit! Quack! SLAP! “Is it too loud?” “No! It’s TOO GOOD!”',
+  'The beavers make something for {name} to play too. It’s a tambourine! You shake it, and it goes jingle, jingle!',
+  'At the end of the song, Chip plays his tiny guitar. Ping! It’s a tiny, high, pretty sound. It’s just right!',
+  'Mrs. Heron is a tall bird. She’s always grumpy. But now she dances on one leg all night!',
+  '“It was okay,” says Mrs. Heron. When Mrs. Heron says that, it means she loves it!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

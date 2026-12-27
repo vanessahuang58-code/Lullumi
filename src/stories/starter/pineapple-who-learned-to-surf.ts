@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'On a beach in Hawaii, Kalo the pineapple naps on a towel.',
-  'Auntie Makana teaches surfing. {name} and Lumi join in!',
-  'Kalo pops up on the sand… and tips over. “Hang loose, try again.”',
-  'A wave splashes Kalo right off the board. “Hang loose, try again.”',
-  'Kalo stands up too fast. Wipeout! “Hang loose, try again.”',
-  'A sea turtle swims by. Kalo waves from far away. No touching.',
-  'The wind spins Kalo’s leafy top like a sail! “Hang loose, try again.”',
-  '{name} notices Auntie Makana always looks at the beach, not her feet.',
-  'A wave comes. Kalo pops up slowly and looks at the beach.',
-  'Kalo rides the wave all the way to the sand! Hooray!',
-  'Auntie Makana gives Kalo a flower necklace. Shave ice for everyone!',
-  'Lumi wipes out. Kalo smiles. “Hang loose, try again.” Aloha!',
+  '{name} and Lumi are on a beach in Hawaii. They meet Kalo. Kalo is a pineapple! Kalo loves to nap on a towel.',
+  'Auntie Makana teaches people to surf. When you surf, you stand on a board and ride on a wave! {name}, Lumi and Kalo want to learn.',
+  'First, they try it on the sand. Kalo stands up on the board… and falls over. Plop! Kalo isn’t mad. “Hang loose, try again.” That means take it easy!',
+  'Now they go in the water. Splash! A wave knocks Kalo off the board. Kalo isn’t mad. “Hang loose, try again.”',
+  'Kalo tries to stand up. But that was too fast! Splash! Kalo falls in. “Hang loose, try again.”',
+  'A big sea turtle swims by! We don’t touch sea turtles. We give them lots of room. So Kalo waves from far away.',
+  'Now the wind blows. It pushes the big leaves on Kalo’s head, and Kalo spins around and around! “Hang loose, try again.”',
+  '{name} watches Auntie Makana surf. She never looks down at her feet. She looks at the beach. She looks where she wants to go! But Kalo always looks down.',
+  'Here comes a little wave! Kalo stands up slowly. This time, Kalo looks at the beach and not down.',
+  'It works! Kalo rides the wave all the way to the sand! {name} rides one too. Hooray!',
+  'Auntie Makana gives Kalo a necklace made of flowers. It’s called a lei. Then everyone eats cold, sweet shaved ice.',
+  'Splash! Now Lumi falls off the board. And what does Kalo say? “Hang loose, try again.” Aloha! That means hello, goodbye and love.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

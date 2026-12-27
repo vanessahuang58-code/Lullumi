@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name} comes to help Mrs. Fernsby, who likes things very, very neat.',
-  'Here come the babies! Stomp! Stomp! Flap, flap! Thud!',
-  'Snack time! Everyone wants the one big leaf. Mine! MINE!',
-  'Baby Nibs chomps the blocks. CHOMP! The nap bell. CHOMP! Her tail!',
-  'The chewed nap bell goes clonk. Nobody naps! Boing, boing, boing!',
-  'Then everybody climbs up Mrs. Fernsby’s long neck. Up, up!',
-  'The pile wobbles. Wobble, wobble… THUMP! Mrs. Fernsby sighs.',
-  'Achoo! goes Mrs. Fernsby. Achoo! Achoo! Achoo! go the babies.',
-  '“They copy!” says {name}. “Copy me! Stomp, stomp! Wiggle!”',
-  'Now slower. Sway… stretch… yaaawn… and FLOP.',
-  'Zzz-rawr-zzz. Even Nibs, with a block in his mouth.',
-  'The mats are all crooked. Mrs. Fernsby doesn’t mind one bit. Zzz.',
+  '{name} helps at a day care for baby dinosaurs! Mrs. Fernsby is in charge. She has a very long neck, and she likes everything to be neat.',
+  'Here come the babies! Stomp, stomp! That’s Nibs. Thud, thud! That’s Tuff and Tully. Flap, flap! That’s little Skree.',
+  'It’s snack time. There are lots of leaves to eat. But they all want the same big one! “Mine!” “MINE!”',
+  'Baby Nibs has new teeth, so Nibs bites everything! CHOMP! Nibs bites the blocks. CHOMP! Nibs bites the nap bell. CHOMP! Nibs bites Mrs. Fernsby’s tail!',
+  'It’s nap time. Mrs. Fernsby rings the bell. But Nibs bit it, so now it just goes clonk! Nobody hears it. They all keep jumping. Boing, boing!',
+  'Then the babies climb up on Mrs. Fernsby! They sit on top of each other. Up, up, up!',
+  'Wobble, wobble… THUMP! They all fall down on the soft mats. Mrs. Fernsby sighs. How will they ever nap?',
+  'Then Mrs. Fernsby sneezes. Achoo! And all the babies sneeze too! Achoo! Achoo! Achoo! {name} sees that.',
+  '“They do what we do!” says {name}. “Okay, everyone. Do what I do! Stomp, stomp! Wiggle, wiggle!” And they all do it!',
+  'Now {name} goes slower and slower. Stretch… yaaawn… and FLOP. {name} lies down. All the babies lie down too!',
+  'It worked! Zzz. The babies are all asleep. Nibs still has a block in his mouth!',
+  'The mats are a big mess. But Mrs. Fernsby doesn’t mind. She fell asleep too! Zzz.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
@@ -37,7 +37,7 @@ const step3: PageTexts = [
   'Ding-dong! {name} comes to help at Fern Hollow Dinosaur Day Care. Mrs. Fernsby, the very tall long-neck, likes her ferns in straight rows. “Hello, helper.”',
   'Here come the babies! Stomp, stomp! That’s Nibs, the baby T-Rex. Thud, thud! Tuff and Tully, the triceratops twins. Flap, flap! Little Skree.',
   'Snack time! There are lots of leaves, but everyone wants the SAME big leaf. Tug! Pull! “Mine!” “MINE!”',
-  'Nibs has new teeth, and new teeth love to chomp. CHOMP, the blocks! CHOMP, the nap bell! CHOMP, Mrs. Fernsby’s tail! “Ow-ish,” she says.',
+  'Baby Nibs has new teeth, and new teeth make Nibs want to bite everything! CHOMP! There goes a block. CHOMP! There goes the nap bell. CHOMP! Mrs. Fernsby’s tail!',
   'Nap time! Mrs. Fernsby rings the nap bell. Clonk. (Nibs chewed it.) Nobody hears it. Nobody naps. Boing, boing, boing!',
   'Then Tuff climbs on Mrs. Fernsby. Tully climbs on Tuff. Nibs climbs on Tully. Skree sits on top. Up, up, up!',
   'The pile wobbles. Wobble… wobble… THUMP! Everyone lands on the mats in a heap. Mrs. Fernsby sighs a long, long sigh.',

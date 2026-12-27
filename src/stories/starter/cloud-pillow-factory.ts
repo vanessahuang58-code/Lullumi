@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name}’s pillow is flat as a pancake.',
-  'A little cloud floats to the window.',
-  'The friends float up past the roofs.',
-  'They find the Cloud Pillow Factory.',
-  'Cloud lambs fluff the soft clouds.',
-  'But the jar of yawns is empty.',
-  '{name} has an idea. Everyone yawns!',
-  'The jar fills with glowing yawns.',
-  'The Moonmoths stitch a new pillowcase.',
-  'The cloud carries them slowly home.',
-  '{name} lies down on the new pillow.',
-  'So soft and sleepy. Goodnight, {name}.',
+  'It’s bedtime. But {name}’s pillow is as flat as a pancake.',
+  'Tap, tap. A little cloud is at the window. “Climb on!” it says.',
+  '{name}, Lumi and Dream ride on the cloud. Up, up they go.',
+  'They come to a place in the sky where pillows are made.',
+  'Little lambs jump on the clouds. That makes the clouds soft. Boing, boing.',
+  '“Oh no,” says a lamb. “We put yawns in the pillows to make them sleepy. But our jar of yawns is empty!”',
+  '{name} knows what to do. {name} yawns a big, big yawn. Yaaawn!',
+  'Then everyone yawns. The yawns go into the jar, soft and glowing.',
+  'Now they can make a pillow! The Moonmoths sew a cover for it.',
+  'The cloud takes them home, slowly, slowly.',
+  '{name} lies down on the new pillow. It’s made of a cloud!',
+  'It’s so soft and so sleepy. Goodnight, {name}.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
@@ -39,7 +39,7 @@ const step3: PageTexts = [
   '{name}, Lumi and Dream climb on. The cloud floats gently up past the roofs.',
   'High in the sky is the Cloud Pillow Factory, with chimneys puffing little clouds.',
   'Inside, fluffy cloud lambs bounce on clouds to make them soft. Boing, boing.',
-  '“Oh no,” says the oldest lamb. “Our jar of yawns is empty. Pillows need yawns!”',
+  '“Oh no,” says the oldest lamb. “We put yawns in the pillows to make them sleepy. But our jar of yawns is empty!”',
   '{name} has an idea. {name} opens wide and gives the biggest, sleepiest yawn.',
   'Lumi yawns. Dream yawns. The lambs yawn. The jar fills with soft, glowing yawns.',
   'The lambs stuff a new pillow. The Moonmoths stitch a cover out of moonlight.',

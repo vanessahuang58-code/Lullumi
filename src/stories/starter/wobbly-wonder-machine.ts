@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name} has a plan: a pancake-making breakfast machine!',
-  'A bike wheel, a whisk, a spring and lots of tape.',
-  'Tape it, twist it, turn the crank! Clank, whirr, whizz!',
-  'BOING! The spring flings the pancakes up. Splat on the ceiling!',
-  'Everyone comes down and laughs. {name} feels small and sad.',
-  'Great-Aunt Ida smiles. “A flop is a first try!”',
-  '“Wobble, wobble, try again!” {name} tightens the bolts. Crank!',
-  'Hungry Lumi jumps for a ceiling pancake. It drops… onto a plate!',
-  '“That’s it!” shouts {name}. “The pancakes SHOULD fly up… onto plates!”',
-  'One lands on Lumi’s head! “Wobble, wobble, try again!”',
-  'FLING! It’s raining pancakes, one on every plate. Hooray!',
-  '“A flop is a first try,” says {name}. “And then… WOW!”',
+  'It’s morning, and everyone is still asleep. {name} has a plan. “I’ll make a machine that makes pancakes!”',
+  '{name} and Lumi find some things to use. They get a bike wheel, a big spoon, a spring and lots of tape.',
+  'They tape it all together. Then {name} turns the handle. Clank, whirr, whizz!',
+  'BOING! The spring is too bouncy! The pancakes fly up. Splat! They stick to the ceiling!',
+  'The family comes down. They all laugh. {name} feels small and sad.',
+  'But Great-Aunt Ida doesn’t laugh. “It didn’t work the first time,” she says. “That’s okay! That’s how you learn. Try again!”',
+  '“Wobble, wobble, try again!” {name} fixes the machine and turns the handle. BOING! Now the pancakes fly out the window!',
+  'Lumi is hungry. Lumi jumps up to get a pancake off the ceiling. It falls down and lands on a plate!',
+  '“That’s it!” shouts {name}. “It’s okay if the pancakes fly! We just need plates to catch them!”',
+  'They put plates all around. BOING! One pancake lands on Lumi’s head! “Wobble, wobble, try again!”',
+  '{name} moves it just a little. BOING! It’s raining pancakes! One lands on every plate! Hooray!',
+  '“It didn’t work the first time,” says {name}. “And then… WOW!”',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

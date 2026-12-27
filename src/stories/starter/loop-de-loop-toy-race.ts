@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name} builds a race track all the way around the bedroom.',
-  'Roll call! Five toy cars. “Wheels together! Nobody left behind!”',
-  'Lumi calls the race. 3, 2, 1, GO!',
-  'Round the loop-de-loop! Little Lugnut wants to go fastest.',
-  'Over the slipper jump. Too fast! Lugnut lands in the laundry basket!',
-  '“Car down!” The team stops. Lugnut is stuck on a sock mountain.',
-  '“How far is it?” Marvin the digger counts. “Seven books!”',
-  '{name} builds a bridge. Ladder Lou stretches out a ladder.',
-  'Lugnut rolls across, slow and careful. One, two, three… safe!',
-  'Back on the track! Up Bookshelf Mountain and down the blanket hills!',
-  'All five cars cross the finish line together. Everyone wins!',
-  'Now the basket is part of the track. Sock Splash! Again!',
+  '{name} makes a race track for toy cars. It goes all around the bedroom! It has a big loop. It has a jump made from a slipper.',
+  'Here are the five cars! There’s Rita, Bumper, Marvin, Ladder Lou and little Lugnut. They always say, “Wheels together! Nobody left behind!”',
+  'Lumi tells everyone when to start. Count with Lumi! Three, two, one, GO!',
+  'They go up and around the loop! They’re upside down! Lugnut is the smallest car. He wants to be the fastest.',
+  'Now they jump over the slipper. But Lugnut goes too fast! Wheee! He flies off the track and lands in the laundry basket!',
+  '“Stop! We lost a car!” says Lumi. All the cars stop. Lugnut is stuck on a big pile of socks.',
+  '“We need a bridge to get him,” says {name}. “How long does it have to be?” Marvin loves to count. “Seven books long!”',
+  '{name} puts the books in a line. It’s a bridge! Ladder Lou puts out his ladder on the side, so nobody will fall.',
+  'Lugnut rolls over the bridge, very slowly. One, two, three… He’s safe! “Nobody left behind!”',
+  'Now they can race again! They go up the bookshelf. They go down the hills in the blanket. Vroom, vroom!',
+  'All five cars get to the end together. “Everyone wins!” shouts Lumi.',
+  'Lugnut had fun in the socks. So now the basket is part of the track! Plop! “Again!” says Lugnut.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

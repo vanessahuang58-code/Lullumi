@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'It’s parade day! Hildy the hippo needs a hat. Her worried ears wiggle.',
-  '{name} and Hildy go to the hat shop. Hats, hats, hats!',
-  'This one bonks the door. Too tall! This one? Too small!',
-  'This one has a beehive on top. Buzz! Too full of bees!',
-  'This one flops on her eyes. This one has a fish in it!',
-  '“I’ll wear them ALL!” The fussy heron stacks them perfectly straight.',
-  'Boom, boom! Down Puddle Street goes the hat tower. Sway, sway!',
-  'Wind! The tower wobbles. {name} sees the crowd squint in the sun.',
-  '“Let the breeze take them!” says {name}. Wiggle go Hildy’s worried ears!',
-  'Up fly the hats! Plop on the mayor! Plop on a baby!',
-  'Now the whole parade wears hats! “Hooray for Hildy!”',
-  'Hildy keeps the tiniest hat, with one daisy. Just right.',
+  'Today there’s a parade! Hildy the hippo wants to wear a hat in it. But which one? When Hildy worries, her little ears wiggle.',
+  '{name} and Hildy go to the hat shop. The shop man is a tall bird. There are hats, hats, hats!',
+  'Hildy tries one on. Bonk! It hits the door. Too tall! She tries the next one. It sits on her nose. Too small!',
+  'The next hat has a beehive on it. Buzz, buzz! It’s too full of bees!',
+  'The next one flops over her eyes. The next one has a fish in it!',
+  '“I can’t pick one,” says Hildy. “So I’ll wear them ALL!” The bird puts all the hats on her head, one on top of the other. Up, up, up!',
+  'Boom, boom! The parade starts. Hildy walks down the street with her tall pile of hats. It goes this way and that way!',
+  'Whoosh! The wind blows, and the hats start to wobble! Then {name} looks at the people. The sun is in their eyes, and they have no hats!',
+  '“Let the hats go!” says {name}. “The wind will take them to the people!” Hildy’s worried ears wiggle and wiggle. They push the hats up!',
+  'The hats fly off! Plop! One lands on the mayor. Plop! One lands on a baby!',
+  'Now everyone has a hat, and the sun isn’t in their eyes. “Hooray for Hildy!”',
+  'Hildy keeps the tiniest hat. It has one little flower on it. It’s just right.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Today the whole island of Bali is quiet.',
-  'No cars, no lights. Everyone whispers.',
-  'Then… HIC! Lumi has the hiccups!',
-  'Hic! A gecko answers: “To-kek!”',
-  'Hic! To-kek! Hic! The rooster wakes up!',
-  'Lumi holds a big breath. HIC!',
-  'A guard walks by. Shh, Lumi!',
-  '{name} sees Lumi watch a slow butterfly.',
-  'They watch slow clouds. The hiccups stop!',
-  '“That’s what this day is for,” says Wayan.',
-  'At night, the sky is full of stars!',
-  '“To-kek?” “…hic.” Goodnight, {name}!',
+  '{name} and Lumi are on the island of Bali with Wayan. One day each year, everyone here is quiet all day. That day is today!',
+  'No cars drive. No lights go on. Everyone stays home and whispers.',
+  'Shh. It’s so quiet. Then… HIC! Lumi has the hiccups!',
+  'Lumi puts two paws over that noisy mouth. Hic! A little lizard on the wall calls back: “To-kek!”',
+  'Hic! To-kek! Hic! To-kek! They wake up the cat. They wake up the rooster!',
+  'Lumi takes a big breath and holds it, to stop the hiccups. But then… HIC! That’s the biggest one yet!',
+  'A guard walks by to make sure everyone is quiet. Shh, Lumi!',
+  'Then a butterfly floats by, very slowly. Lumi watches it. And there are no hiccups! {name} sees it.',
+  '“You have to be calm,” whispers {name}. So they all lie down and watch the clouds go by, very slowly. The hiccups stop!',
+  '“That’s what this day is for,” whispers Wayan. “We rest, and we are still.”',
+  'At night, there are no lights on the island. So they can see more stars than ever!',
+  'They fall asleep. The lizard says, “To-kek?” And Lumi says, very softly, “…hic.” Goodnight, {name}!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Bath time! {name} runs the water. Pom-Pom finds a bottle. Squeeze?',
-  'Pom-Pom loves to squeeze. Squeeze! Squeeze! SQUEEEEZE! The whole bottle!',
-  'Bubbles in the tub. Bubbles up to the tap. Bubbles on the duck.',
-  'Bubbles on the floor. Bubbles out the door. More and more!',
-  'Bubbles down the hall. Bubbles down the stairs. Bubbles on the chairs!',
-  'Bubbles in the kitchen, bubbles on the cat. The house is a cloud!',
-  'Wheee! {name} and Pom-Pom slide down the bubbly hall.',
-  'A bubble as big as a beach ball! Pom-Pom rides it up, up.',
-  'Bump! Pom-Pom’s fuzzy fur pops it. Pop! Pom-Pom pops them all!',
-  'Pop, pop… pop. Slower now. The bubbles are getting fewer.',
-  'One last bubble, on Pom-Pom’s tuft. Pop. All quiet. All clean.',
-  'Warm towel, warm bed. One sleepy squeeze. Goodnight, Pom-Pom.',
+  'It’s bath time! {name} turns on the water. Pom-Pom, the little fuzzy ball, finds a bottle of bubble bath. What does it do?',
+  'You squeeze it! Pom-Pom loves to squeeze things. Squeeze! Squeeze! SQUEEEEZE! Oh no! That’s the whole bottle!',
+  'Now there are bubbles in the tub. There are bubbles on the rubber duck. There are so many bubbles!',
+  'There are bubbles in the tub and bubbles on the floor. Then they go out the door! More and more and more!',
+  'There are bubbles down the hall. There are bubbles down the stairs. There are bubbles on the chairs!',
+  'There are bubbles in the kitchen and bubbles on the cat! The whole house looks like a big white cloud!',
+  'The floor is so slippery! Wheee! {name} and Pom-Pom slide all the way down the hall.',
+  'Here comes a bubble as big as a beach ball! Boing! Pom-Pom hops on it and rides up, up, up!',
+  'Pop! Pom-Pom’s fuzzy fur pops the bubble! That gives {name} an idea. Pom-Pom can pop them ALL! Pop, pop, pop!',
+  'Pop, pop… pop. Soon there are just a few bubbles left. And Pom-Pom is getting sleepy.',
+  'There’s one last bubble, right on Pom-Pom’s head. Pop. Now the house is quiet. Everyone is clean.',
+  '{name} and Pom-Pom get warm and dry. They get in bed. Pom-Pom gives {name}’s hand one more little squeeze. Goodnight.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

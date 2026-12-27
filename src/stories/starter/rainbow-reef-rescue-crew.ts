@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Bloop-bloop! The alarm rings on the Puffer, a fish-shaped submarine.',
-  'Crewmate {name}, Doc Marisol and Shelby the crab dive down. “Crew, go!”',
-  'Mission one! A sea turtle named Leatherby is stuck in an old net.',
-  'Turtles breathe air, so hurry! Doc snips the net. Up he swims!',
-  'Mission two! A tiny clownfish named Tango is lost, far from home.',
-  'Clownfish live in wiggly anemones. Which one is Tango’s home?',
-  '{name} sees Tango’s family waving from a purple anemone. Home!',
-  'Mission three! Ola the octopus has grown too big for her shell.',
-  'Shelby the crab shows his shell collection. Too small, too small!',
-  '{name} spots half a coconut shell on the sand. Perfect!',
-  'Ola squeezes in, cozy and snug. She carries the other half as a door!',
-  '“Mission complete, crew!” And Shelby keeps wearing his teacup.',
+  'Bloop-bloop! The alarm rings in the Puffer. The Puffer is a submarine that looks like a fish. Someone in the sea needs help!',
+  'This is the crew. There’s {name}. There’s Doc Marisol, who helps animals that are hurt. And there’s Shelby the crab. “Crew, go!”',
+  'First, a sea turtle is stuck in an old net. He can’t swim!',
+  'Turtles need to go up to breathe air, so the crew has to be fast. Doc cuts the net. The turtle swims up and takes a big breath!',
+  'Next, they meet a tiny orange clownfish. His name is Tango. He swam too far, and now he’s lost.',
+  'Clownfish live in sea anemones. They look like flowers with wiggly arms. But there are so many of them! Which one is Tango’s home?',
+  '{name} looks and looks. There! Tango’s family is waving from a purple one! Tango is home!',
+  'Next, they help Ola the octopus. She lives in a shell. But she grew, and now she’s too big for it!',
+  'Shelby the crab has lots of shells. Ola tries them on. This one is too small. That one is too small too!',
+  'Then {name} sees something round on the sand. It’s half of a coconut shell! It’s nice and big!',
+  'Ola has no bones, so she can squeeze right in. It’s just right! She uses the other half for a door.',
+  '“We did it, crew!” Everyone is safe. And Shelby the crab? He wears a teacup for a shell. He likes it best!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

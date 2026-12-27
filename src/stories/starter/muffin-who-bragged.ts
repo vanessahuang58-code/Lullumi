@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Ta-da! I am the best muffin in the whole bakery.',
-  'Most blueberries. Tallest top. I fluff it all day.',
-  'At night, the treats play games. I win. Ta-da!',
-  '“Nice twirl, Cinnamon Bun. Mine is better.”',
-  'One night, nobody asks me to play.',
-  'I say, “Ta-da!” Nobody claps. It is very quiet.',
-  'I lean to see. My tall top wobbles. Tumble! Pop!',
-  'In the morning, {name} finds me on the floor.',
-  'The plain rolls call, “Your top is over here!”',
-  '{name} puts my top back on. It is crooked.',
-  'That night I say, “Ta-da, Cinnamon Bun! Nice twirl!”',
-  'Being kind tastes better than being best.',
+  'Ta-da! I am a muffin. I’m the best one in the whole bakery! I tell everyone.',
+  'I have the most blueberries. I have the tallest top. I look at it in the glass all day.',
+  'At night, the bakery is closed, and we all play games. I always win. Ta-da!',
+  '“Nice dance, Cinnamon Bun,” I say. “But mine is better.” That wasn’t very nice.',
+  'Then one night, they all play a game. But nobody asks me to play.',
+  '“Ta-da!” I say. Nobody claps. I’m all alone. It’s so quiet.',
+  'I lean out to see their game. But my tall top is too heavy. Wobble. Tumble! I fall on the floor. Pop! My top comes off!',
+  'In the morning, {name} comes in to buy bread. {name} finds me on the floor. But where is my top?',
+  '“It’s over here!” call the plain rolls. I was never nice to them. But they help me anyway!',
+  '{name} puts my top back on. Now it’s crooked. I’m not the tallest now. But I have friends.',
+  'That night, we play a game, and Cinnamon Bun wins. “Ta-da, Cinnamon Bun!” I say. “Nice dance!”',
+  'It’s good to be the best. But it’s better to be kind.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'New case! Mr. Waverly at the lighthouse calls: “The night sea is glowing!”',
-  'Detectives {name} and Nova climb into the little round submarine. Down they go.',
-  'Clue number one: tiny blue-green lights in the water, everywhere.',
-  '“Fallen stars!” says Nova. But every star is still up in the sky.',
-  'Clue number two: the lights swim! Some sea animals make their own light.',
-  'Clue number three: a sparkly trail, going down, down, down.',
-  'Nova hates getting wet, so she polishes the window. Squeak, squeak!',
-  'Through the shiny window, {name} sees a little squid. Blink, blink… blink, blink.',
-  '“A pattern!” says {name}. “She’s sending a message!” But to who?',
-  '{name} blinks the sub’s light back. Then glowing friends come from everywhere!',
-  'The squid was lost, calling her friends. Now they swim together, glowing slow.',
-  'Case closed. Back home, Nova dries off with her towel. She’s not wet. Goodnight.',
+  '{name} and Nova the cat are detectives. They find out why things happen. Tonight, a man calls them. “Come fast! The sea is glowing!”',
+  'They get in their little submarine. It’s a boat that goes under the water. Nova doesn’t like to get wet, so she brings a towel.',
+  'They look for clues. Here’s the first one. There are tiny blue lights all over the water!',
+  '“I know!” says Nova. “The stars fell in the sea!” {name} looks up. No, the stars are all still in the sky.',
+  'Here’s another clue. The lights are swimming! They’re animals! Some sea animals can make their own light.',
+  'Here’s one more clue. A line of light goes down, down, down into the dark water. They follow it.',
+  'Nova can’t swim, but she can clean! She rubs the window with her towel. Squeak, squeak! Now they can see very well.',
+  '{name} looks out the clean window. There’s a little squid! Her light goes on and off. Blink, blink… blink, blink.',
+  '“She does it the same way each time!” says {name}. “She’s trying to say something!” But who is she talking to?',
+  '{name} blinks the submarine’s light too. Blink, blink! Now it’s a very big message. And glowing squid come from all around!',
+  'The little squid was lost! She was calling her friends. Now they swim together and glow.',
+  'The detectives did it! They go home. Nova dries off with her towel. But she isn’t even wet! Goodnight.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

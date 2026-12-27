@@ -16,16 +16,16 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name} visits Hattie the hippo at the pond.',
-  'Zara the flamingo dances. Everyone claps!',
-  'Hattie feels jealous. A green frog hops on her head!',
-  'More jealous thoughts. More frogs!',
-  'The frogs croak, “Not fair! Not fair!”',
-  'Now there is a tall frog tower on Hattie!',
-  'The tower wobbles. SPLASH!',
-  '{name} says, “Tell Zara how you feel.”',
-  'Zara wants to learn Hattie’s bubbles!',
-  'One little frog stays to sing!',
+  '{name}, Lumi and Dream go to a party at the pond. Hattie the hippo is there.',
+  'Zara the flamingo dances on one leg. Everyone claps for her!',
+  'Hattie feels jealous. “Nobody claps for me,” she thinks. Plop! A green frog hops onto her head!',
+  '“Zara is so pretty,” she thinks. Plop! Each jealous thought brings one more frog!',
+  '“Not fair! Not fair!” say the frogs. They’re so loud!',
+  'The frogs sit on top of each other. Now there’s a tall tower of frogs on Hattie’s head!',
+  'The tower wobbles. It tips over. SPLASH! The frogs all fall into the pond!',
+  '“The frogs come when you hide how you feel,” says {name}. “Try to tell Zara.”',
+  '“I felt jealous,” says Hattie. “I wish I could dance like you.” Zara smiles. “I wish I could blow bubbles like you!”',
+  'So they teach each other! The frogs go away. But one little frog stays to sing.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

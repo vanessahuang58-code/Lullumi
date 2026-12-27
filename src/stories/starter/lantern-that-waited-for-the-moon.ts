@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Grandma Amina hangs a lantern named Noor.',
-  '{name} shares dates and soup at sunset.',
-  'Noor glows softly every Ramadan night.',
-  'Tonight, everyone looks for the new moon.',
-  'But clouds cover the whole sky.',
-  'They carry Noor up the hill to look.',
-  'They wait quietly in the cool breeze.',
-  'Slowly, slowly, the clouds drift apart.',
-  'A thin silver moon! Eid Mubarak!',
-  'Noor glows brighter than ever before.',
-  'Grandma gives {name} cookies to share.',
-  'Noor glows by the moon. Goodnight, {name}.',
+  'It’s a special time called Ramadan. Every night, Grandma Amina puts a little lantern in her window. Its name is Noor.',
+  'The family doesn’t eat all day. When the sun goes down, they eat together. {name}, Lumi and Dream come too.',
+  'Noor glows every night. She is waiting for the new moon. When it comes, a happy day called Eid begins!',
+  'Tonight, everyone goes out to look for the new moon.',
+  'But there are clouds all over the sky. “What if we can’t see it?” asks Noor.',
+  '“Let’s go up the hill,” says {name}. {name} carries Noor.',
+  'It’s quiet on the hill. They sit and wait.',
+  'The wind blows softly. Slowly, slowly, the clouds move away.',
+  'There it is! A thin silver moon! Everyone says, “Eid Mubarak!” That means, “Have a happy Eid!”',
+  'Noor is so happy. She glows brighter than ever!',
+  'Grandma gives {name} some cookies to share with friends for Eid.',
+  'Noor glows in the window by the new moon. Goodnight, {name}.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Dez the bull makes a birthday bouquet. {name} holds the ribbon.',
-  'A daisy flops. Dez is cross! He stamps and counts to four.',
-  'RUMBLE! Rain! {name} and Dez run up the mountain.',
-  'A little cave! Three goats inside. BONK! That’s goat for hello.',
-  'The goats nibble his flowers. Dez stamps and counts to four.',
-  'They climb on him. “A mountain!” Dez stamps and counts again.',
-  '“I’m not staying for you,” says Dez. “I’m staying for the storm.”',
-  'BOOM! The goats squeal and hide under Dez’s tummy.',
-  '{name} says, “Teach them your song!” Stamp! One, two, three, four!',
-  '“Sorry we teased you on a bad day,” say the goats.',
-  'The rain stops. The goats find mountain flowers for a new bouquet.',
-  'Auntie Moo loves it! Happy birthday! Everybody stamps and sings.',
+  'Dez is a big bull. It’s Auntie Moo’s birthday, so he’s picking flowers for her. {name} holds the ribbon.',
+  'One flower flops over. Dez gets mad! But he knows what to do. He stamps his foot and counts. “One, two, three, four.”',
+  'RUMBLE! It starts to rain. {name} and Dez run up the mountain to find a dry place.',
+  'They find a little cave. Three little goats live in it. BONK, BONK, BONK! They bump their heads on Dez. That’s how goats say hello!',
+  'The goats start to eat Auntie Moo’s flowers! Dez gets mad. He stamps his foot and counts. “One, two, three, four.”',
+  'The goats climb all over him. “You’re a mountain!” they say. They pull his tail! Dez stamps and counts one more time.',
+  '“Why don’t you just leave?” asks a goat. “It’s raining so hard,” says Dez. “I have to stay until it stops.”',
+  'BOOM! That’s thunder! The goats jump and hide under Dez’s tummy. They’re shaking. They were scared of the storm all along!',
+  '“Dez, teach them your trick!” says {name}. They all stamp their feet. “One, two, three, four!” Now they’re not so scared.',
+  '“We’re sorry we were mean,” say the goats. “You were wet and sad, and we made it worse.” “Thank you,” says Dez.',
+  'The rain stops. The goats know where to find more flowers! They pick new ones for Auntie Moo. They only eat a few.',
+  'Auntie Moo loves her flowers! One goat eats her birthday card. Dez stamps, counts to four, and laughs. Happy birthday!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

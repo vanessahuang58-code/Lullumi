@@ -22,22 +22,22 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '“Granny, let’s be judges at the Barn Dance!” says {name}.',
-  'Pompadoodle the poodle twirls and hops in a lap. TEN!',
-  '“Hic-HAW!” “Granny, why is Dunmore hiccuping?” “He’s jealous.”',
-  'Cordelia the camel is copying the twirl. “Five, six, seven…”',
-  'Dunmore wants a lap too. “Uh-oh,” says Granny Uppleby.',
-  'Dunmore jumps into Farmer Tibbs’s lap. CREAK! SPLASH!',
-  'Cordelia spins and spins, and gets tangled in the lights!',
-  'Dunmore and Cordelia sit in the corner. Granny sits with them.',
-  '“Where’s Pompadoodle?” She ran into the dark meadow!',
-  '“Who can see far?” asks {name}. Cordelia stretches up tall.',
-  'Dunmore splashes into the stream and carries Pompadoodle out.',
-  'Cordelia leads them home with her long, steady steps.',
-  'Everyone cheers. Farmer Tibbs gives Dunmore a big hug.',
-  '{name} makes new scores. Carrying: ten! Seeing far: ten!',
-  '“Granny, what’s my ten?” “Being you, {name}. Ten.”',
-  'Hic. One tiny hiccup. Goodnight, barn. Goodnight, {name}.',
+  '{name} is at a farm with Granny. All the animals are having a dance! “Granny, let’s give them points!” says {name}.',
+  'First comes Pompadoodle, a tiny dog. She spins and spins. Then she jumps on the farmer’s lap. He hugs her! {name} gives her a TEN!',
+  '“Hic-HAW!” That’s Dunmore the donkey. “Granny, why does he have the hiccups?” “He’s jealous,” says Granny. “He wants a hug too.”',
+  'Cordelia is a camel with long, long legs. She wants to spin like Pompadoodle. Wobble, wobble! It’s not so easy.',
+  'Dunmore looks at the farmer’s lap. He wants to jump on it too! But he’s a big donkey. “Uh-oh,” says Granny.',
+  'Dunmore runs and JUMPS! CREAK! The chair falls over. SPLASH! The farmer gets milk all over him!',
+  'Now Cordelia spins and spins. Her long legs get all mixed up. Oh no! She’s all tied up in the party lights!',
+  'Dunmore and Cordelia feel bad. They sit in the corner. “It’s hard to be just like someone else,” says Granny.',
+  '“Where’s Pompadoodle?” shouts the farmer. She ran after a moth! Now she’s out in the dark all alone!',
+  '“Who can see far away?” asks {name}. Cordelia can! She’s so tall. She stretches up. “There she is! By the water!”',
+  'Pompadoodle is stuck on a rock in the water. Her legs are too short to get back. But Dunmore is big and strong! He carries her out.',
+  'It’s so dark. But Cordelia has long legs, and she never trips. She shows them all the way home.',
+  'Everybody claps! The farmer gives Dunmore a big hug. He’s standing up this time! “Good job, Dunmore!”',
+  '{name} gives out new points. Dunmore gets a TEN for carrying. Cordelia gets a TEN for seeing far away!',
+  '“Granny, what do I get a ten for?” asks {name}. “For being you,” says Granny.',
+  'The lights go out in the barn. Hic! Dunmore has one last tiny hiccup. Goodnight, barn. Goodnight, {name}.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

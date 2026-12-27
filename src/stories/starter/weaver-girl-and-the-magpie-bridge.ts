@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'High above the clouds, Mei weaves the sky: pink sunrises, gold sunsets, fluffy clouds. {name} and Lumi visit her.',
-  'But Mei is lonely. She only weaves. One day she slides down a rainbow to the meadow below.',
-  'In the meadow they meet Lang, a cowherd boy, and his wise old ox. Lang makes whistles from grass. Mei laughs!',
-  'Every day, Mei comes back to play. They pick flowers and watch fireflies. Best friends!',
-  'But up in the sky, the loom is quiet. No new sunsets. No new clouds. The sky turns gray.',
-  'The Sky Queen frowns. She draws a river of stars across the sky, with Mei on one side and Lang on the other.',
-  'Mei weaves again, but her sunsets are sad. Lang plays his whistle by the river. They can’t cross.',
-  '{name} goes to the Sky Queen. “Can Mei weave every day, and visit her friend once a year?”',
-  '“How will she cross?” asks the Queen. {name} whistles. Hundreds of magpies fly up, wing to wing!',
-  'They make a bridge! The Queen smiles. “Once a year, the magpies may make a bridge.”',
-  'Now Mei weaves the prettiest sunsets ever. And once a year, Mei and Lang meet on the magpie bridge.',
-  'Look up on a summer night. Two bright stars, one on each side of the river. Goodnight, {name}.',
+  'Mei lives high up above the clouds. She makes the sky, like you make a blanket! She makes pink mornings, gold nights and fluffy clouds. {name} and Lumi come to visit her.',
+  'But Mei is lonely. She works all day long and never plays. So one day, she slides down a rainbow to the grass below. {name} and Lumi slide down too!',
+  'They meet a boy named Lang. He takes care of the cows. He shows Mei how to whistle with a piece of grass. Mei laughs!',
+  'Every day, Mei comes back to play. She and Lang pick flowers and watch fireflies. Now they are best friends!',
+  'But now nobody is making the sky. There are no pink mornings. There are no fluffy clouds. The sky turns gray.',
+  'The Sky Queen is mad. “Mei has to work!” She draws a line across the sky, and it turns into a big river of stars. Now Mei is on one side, and Lang is on the other.',
+  'Mei makes the sky again, but she is sad. Lang sits by the river and plays his whistle. They can see each other, but they can’t get across.',
+  '{name} goes to see the Sky Queen. “Mei can make the sky every day,” says {name}. “But can she please see her friend one time each year?”',
+  '“How will she get across the river?” asks the Queen. {name} whistles. Hundreds of birds fly up! They are magpies. They fly side by side, close together.',
+  'The birds make a bridge! Now Mei can walk across on their backs. The Queen smiles. “Yes. Once a year, the birds can make a bridge.”',
+  'Now Mei is happy, so she makes the prettiest skies ever. And once a year, Mei and Lang meet on the bridge of birds.',
+  'Look up on a summer night. You can see two bright stars, far apart. They are Mei and Lang! Goodnight, {name}.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

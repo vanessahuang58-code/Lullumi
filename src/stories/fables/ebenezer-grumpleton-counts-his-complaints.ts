@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'I am Ebenezer, a grumpy camel. {name} rides on my hump.',
-  'Mrs. Rattlescale loads me with lanterns. Heavy! I count a grumble.',
-  'She asks, “Up the hill or down the hill, dear?”',
-  'Up or down? Where is the nice flat road? Hmph!',
-  'Up we go. I grumble every step. Clack, clack.',
-  'At the top, the sky is full of stars. Ooh.',
-  'Down we slide. Wheee! That was NOT a laugh.',
-  'We sell the lanterns. My load gets lighter and lighter.',
-  '“Up or down home, dear?” I start to grumble. Then…',
-  '{name} says, “Let’s count stars!” So I do.',
-  'Grumbles: forty-one. Stars: too many to count!',
-  'I kneel in the sand. Goodnight, {name}. Goodnight, stars.',
+  'I’m Ebenezer. I’m a camel, and I’m very grumpy. {name} is riding on my back.',
+  'Mrs. Rattlescale puts lots of lamps on me. They’re so heavy! When I grumble, I move a bead to count it. Clack!',
+  'We have to take the lamps to the market. “Do you want to go up the hill or down the hill, dear?” asks Mrs. Rattlescale.',
+  'I don’t want hills at all! I want a nice flat road! Hmph! Clack, clack, clack.',
+  'But the wind blew sand all over the flat road. So up we go. I grumble at every step.',
+  'We get to the top. Wow! The sky is full of stars. “Ooh,” says {name}. I almost say it too.',
+  'Then we slide down the other side. Wheee! Ha ha! No, no. That was NOT a laugh. I was just coughing.',
+  'We’re at the market. People buy the lamps, one by one. Now my back isn’t so heavy.',
+  '“Now let’s go home,” says Mrs. Rattlescale. “Up the hill or down the hill, dear?” I get ready to grumble. But then…',
+  '“Ebenezer, let’s count something nicer,” says {name}. “Let’s count the stars!” Hmph. Okay. One bead. Two beads.',
+  'I had forty-one grumbles today. But there are so many more stars! I don’t have enough beads to count them all!',
+  'I sit down in the soft sand. {name} leans on me. Goodnight, {name}. Goodnight, stars. There are more of you!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
@@ -37,7 +37,7 @@ const step3: PageTexts = [
   'I am Ebenezer Grumpleton, a camel. I have one hump, and it is full of grumbles. {name} is riding on it.',
   'Mrs. Rattlescale the pangolin loads me with forty-two moon-lanterns. Clink! I slide one bead on my grumble-counter. Clack.',
   'Mrs. Rattlescale asks everyone which they would prefer. “Ebenezer, dear, would you rather go up the hill or down the hill?”',
-  '“Up or down?” I say. “Has someone rolled up the nice flat road and put it away?” Clack, clack, clack.',
+  '“Up or down?” I say. “I do not like hills. Has someone rolled up the nice flat road and put it away?” Clack, clack, clack.',
   'The wind has moved the dunes, so the flat road is gone. Up we go. I grumble at every step. Clack.',
   'At the top, I stop. The whole sky is full of stars. “Ooh,” says {name}. I do not say ooh. Nearly.',
   'Down the other side we slide. Wheee! The lanterns jingle. A laugh comes out of me. It was a cough.',

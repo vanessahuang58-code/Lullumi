@@ -22,22 +22,22 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '“Loop-de-loop!” says Swoopsy the finch. “Hoo,” says Owl. “Hi, {name}.”',
-  'Owl sees a tiny sprout. “Hmm… hmm… hoo. Look, Swoopsy.”',
-  '“It’s gluevine. It grows sticky—” “Tell me later!” says Swoopsy.',
-  'The birds laugh. “Owl worries about everything!” “Pull it up now.”',
-  'Owl makes a sign. The birds sit on it. “Nice perch!”',
-  'Summer. Shiny berries! “Ooh!” says Swoopsy. “Don’t—” says Owl. Too late.',
-  'At bedtime, Swoopsy lands upside down on the vine. “Uh-oh. Stuck!”',
-  'Two birds pull Swoopsy. Plop! Plop! Now they are stuck too!',
-  '“Owl, help! Quick!” “Hmm… hmm… hoo. Not quick.” “NOT QUICK?”',
-  'Swoopsy wiggles fast. “It’s worse!” “Sticky things don’t like fast.”',
-  '{name} sees a snail slide slowly over the vine. Not stuck!',
-  'Slowly, slowly, Owl peels one feather at a time. Free!',
-  '“You told us when it was tiny,” says Swoopsy. “Hoo. I did.”',
-  'Everyone pulls out the big vine. Swoopsy sees a new sprout. “Now!”',
-  'Swoopsy sits still. “Tell me everything. I’m listening.” “Hoo. Moon’s up.”',
-  '“Goodnight,” says Owl, fast for once. “Wow!” says Swoopsy. Shh, {name}.',
+  '“Look at me! Loop-de-loop!” says Swoopsy. He’s a little bird, and he’s very fast. Owl is very slow. “Hoo,” she says. “Hi, {name}.”',
+  'They all live in a big old tree. Owl sees something small by the roots. “Hmm… hoo. Look, Swoopsy. It’s a tiny plant.”',
+  '“It’s gluevine,” says Owl. “When it gets big, it gets very st—” “Tell me later!” says Swoopsy. And off he goes!',
+  '“Pull it up while it’s small,” Owl tells the birds. They laugh. “You worry too much, Owl!” they say.',
+  'So Owl makes a sign. It says PULL UP THE VINE. But the birds just sit on it. “What a nice place to sit!”',
+  'Now it’s summer. The vine is big! It has shiny berries. “Ooh!” says Swoopsy. “Don’t…” says Owl. But he’s gone again.',
+  'It’s bedtime. Swoopsy lands on the vine. Squelch! It’s as sticky as glue! “Uh-oh. Owl? I’m stuck!”',
+  'Two birds try to pull him off. Plop! Plop! Now they’re stuck too!',
+  '“Owl, help! Quick!” they say. “Hmm… hoo,” says Owl. “Not quick.” “NOT QUICK?” says Swoopsy.',
+  'Swoopsy wiggles fast. “Now it’s worse!” “If you pull fast, it sticks more,” says Owl.',
+  '{name} sees a snail on the vine. He goes so slowly that he doesn’t get stuck! “Look! We have to go slow!”',
+  'So Owl pulls off one feather at a time. Slowly, slowly… Swoopsy is free! Then she helps the other birds.',
+  '“You told us when it was tiny,” says Swoopsy. “I should have listened.” “Hoo,” says Owl. “Yes.”',
+  'They all pull up the big, sticky vine. Then Swoopsy sees a tiny new one. He doesn’t say later. “NOW!” Pop! He pulls it up.',
+  'Swoopsy sits still next to Owl. “Tell me something,” he says. “I’m listening.” “Hoo,” says Owl. “The moon is up.”',
+  '“Goodnight,” says Owl. She says it fast this time! “Wow!” says Swoopsy. Goodnight, {name}.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

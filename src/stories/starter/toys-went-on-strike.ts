@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name} wakes up. The toy box is shut. Signs say: ON STRIKE!',
-  'TEDDY IS ON STRIKE. TOO MANY TEA PARTIES. (PLEASE. THANK YOU.)',
-  'BLOCKS WANT TO BE A ROCKET, NOT A WALL! Signed, all twenty blocks.',
-  'BALL IS TIRED OF THE DOG. TOO MUCH DROOL! Boing, boing!',
-  'TRAIN IS TIRED OF CIRCLES. (SORRY THIS SIGN IS LATE.)',
-  'The toys march round the rug. “On strike! On strike!” Rafferty joins in.',
-  '{name} reads every sign and writes a NEW PLAY PLAN.',
-  'The blocks build a rocket. Captain Teddy flies it. No tea!',
-  'The train track goes out the door, down the hall, to the kitchen!',
-  'Ball rests on a soft cushion. No bounce, so no dog!',
-  'The toys sign a thank-you note with paw prints and block prints.',
-  'Next morning, one tiny sign: TEA SET IS LONELY.',
+  '{name} wakes up. The toy box is shut! A sign says: ON STRIKE! That means the toys won’t play until something changes.',
+  'Teddy has a sign. TOO MANY TEA PARTIES! NO MORE TEA, PLEASE. Teddy always says please.',
+  'The blocks have a sign. WE’RE ALWAYS A WALL. WE WANT TO BE A ROCKET!',
+  'Ball has a sign. THE DOG CHEWS ON ME. I’M ALL WET! NO MORE DOG!',
+  'Train has a sign. I GO ROUND AND ROUND ALL DAY. I WANT TO GO SOMEWHERE NEW!',
+  'The toys march around the rug. “On strike! On strike!” Rafferty the dog marches too.',
+  '{name} reads all the signs. Now {name} knows what the toys want. So {name} writes a new plan!',
+  'First, the blocks get to be a rocket! Teddy gets to fly it. There’s no tea in space!',
+  'Next, {name} makes a long, long track. Now Train can go out the door and all the way to the kitchen!',
+  'Next, Ball gets to rest on a soft pillow. Rafferty gets a chew toy to chew instead.',
+  'The toys are happy now! They write {name} a note. “THANK YOU!”',
+  'The next day, there’s one tiny sign. TEA SET IS LONELY. “Oh, okay,” says Teddy. “Just one tea party.”',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

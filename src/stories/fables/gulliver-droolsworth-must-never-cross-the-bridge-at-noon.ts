@@ -20,20 +20,20 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Here is everything you need to know about Gulliver the bloodhound, {name}.',
-  'Rule One: Gulliver LOVES his Saturday bone from Mrs Crustwell’s bakery.',
-  'Rule Two: Gulliver must have the BIGGEST. He measures everything!',
-  'Rule Three: NEVER cross the bridge at noon. The Other Dog lives there.',
-  'Measuring makes Gulliver late. Bong! Noon! He takes the bridge.',
-  'In the river is the Other Dog, with a bone. It looks bigger!',
-  'Gulliver barks, “Give me that one!” PLOP! His bone falls in.',
-  'No bone. No Other Dog. Gulliver howls. Aroooooo!',
-  'Two otters pull a heavy net. “Maybe BOTH bones are in there!”',
-  'Heave! Stones, stones and a teapot. “Heavy isn’t always good,” laugh the otters.',
-  '{name} sniffs something gravy-ish. It’s Gulliver’s own bone, soggy but safe!',
-  '“There was no bigger bone,” says Gulliver. “That dog was ME!”',
-  'Gulliver measures his bone into three fair pieces, to share.',
-  'New rule: Gulliver waves at the Other Dog. His bone is just right.',
+  '{name}, here are the rules about Gulliver. He’s a big dog with long ears, and he lives next door to you.',
+  'Rule one! Gulliver LOVES his bone. He gets one from the bakery every Saturday.',
+  'Rule two! Gulliver always wants the BIGGEST one. He even measures {name}’s sandwich to see if it’s bigger than his!',
+  'Rule three! Gulliver must NEVER walk over the bridge at noon. That’s when the Other Dog comes!',
+  'It’s Saturday. Gulliver measures all the bones, and it takes a long time. Bong! It’s noon! He’s late, so he takes the bridge.',
+  'Gulliver looks down at the water. There’s the Other Dog! He has a bone too. It looks bigger!',
+  '“Give me that one!” barks Gulliver. He opens his mouth to bark, and… PLOP! His own bone falls in the water!',
+  'Now he has no bone. The Other Dog is gone too. Poor Gulliver! Aroooooo!',
+  'Two otters are pulling a net out of the water. It’s so heavy! “Maybe BOTH bones are in there!” says Gulliver.',
+  'They all pull. Heave! What’s in the net? Rocks, rocks and a teapot. “Big and heavy isn’t always good,” say the otters.',
+  'Sniff, sniff! {name} smells something in the rocks. It’s Gulliver’s own bone! It’s wet and muddy, but it’s okay!',
+  '“I looked in the water, and I saw a dog,” says Gulliver. “But that was ME! It was just my own bone!”',
+  'Gulliver breaks his bone into three parts. There’s one for him and one for each otter. He wants to share.',
+  'Now there’s a new rule! At noon, Gulliver walks over the bridge and waves. The Other Dog waves back. It’s him!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

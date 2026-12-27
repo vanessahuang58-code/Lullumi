@@ -22,22 +22,22 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Clank the robot works in a box factory. Lift, stack, beep, boop.',
-  'One day, music comes in the window. Clank’s foot taps. Tap, tap!',
-  'At lunch, Clank hums. Clank even dances with a broom. Swish, swish!',
-  'Clank tries to dance. CLUNK! The other robots say, “Robots don’t dance.”',
-  'That night, {name} and Lumi find Clank trying to twirl in the park.',
-  '{name} helps. Lumi shows a wiggle. Nova shows a sway. Clank falls over.',
-  'Two bolts fell off Clank! Lumi’s tail lights the way. Found them!',
-  '“My moves are too stiff,” says Clank sadly.',
+  'Clank is a robot. Clank works in a factory where they make boxes. Lift, stack, beep, boop.',
+  'One day, music comes in the window. Clank’s foot starts to tap all by itself. Tap, tap!',
+  'At lunch, Clank hums the song. Clank even dances with a broom! Swish, swish!',
+  'Clank tries to spin. CLUNK! Clank falls down. The other robots say, “Robots don’t dance.”',
+  'That night, {name} and Lumi walk in the park. They see Clank, trying to dance all alone.',
+  '“We’ll help you!” says {name}. Lumi shows a wiggle. Nova the cat shows a sway. But Clank falls over.',
+  'Oh no! Two bolts fell off Clank! It’s dark, but Lumi’s tail glows. They find the bolts and put them back.',
+  '“I can’t move like you,” says Clank. “I’m too stiff.” Clank is sad.',
   '{name} says, “Don’t dance like us. Dance like you!”',
-  '{name} listens to Clank’s chest. Click-whirr, click-whirr! “That’s a beat!”',
-  'Clank tries. Zip-zap arms! Beep-boop head! It looks amazing!',
-  'At the Moon Disco, Clank is nervous. {name} dances right beside Clank.',
-  'Soon everyone copies Clank’s moves. Even the factory robots dance!',
-  'Clank wins the Most Original trophy. Hooray!',
-  'The boss robot comes up. “Could you teach me to dance?” he asks. “Yes!”',
-  'Now every Friday is dance day at the factory. Beep-boop boogie!',
+  '{name} listens to Clank’s chest. Click-whirr, click-whirr! “That’s a beat! There’s music inside you!”',
+  'So Clank dances like a robot. Zip-zap arms! Beep-boop head! It looks amazing! “Let’s go to the Moon Disco!” says {name}.',
+  'Now it’s time for a big dance contest on stage. Clank is too nervous to move! So {name} gets up and dances right beside Clank.',
+  'Soon everyone dances like Clank. Even the robots from the factory dance!',
+  'Clank wins a prize, because nobody ever danced like that before. Hooray!',
+  'Clank’s boss is a big robot. “I always wanted to dance,” he says. “Could you teach me?” “Beep-boop! Yes!” says Clank.',
+  'Now every Friday, all the robots dance at the factory. Beep-boop boogie!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

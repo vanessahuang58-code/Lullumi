@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name} wakes up on a sunny day.',
-  'Lumi makes a wish. POP! Upside down!',
-  'The pancakes stick to the ceiling!',
-  'Outside, trees hang from the sky!',
-  'Everyone says goodbye for hello!',
-  'The slide goes up, not down!',
-  'Hats float down into the sky!',
-  'Oh no! Dream is floating away!',
-  '{name} sees the wish flower is upside down!',
-  'They turn it over and wish again.',
-  'Whoosh! The world flips back!',
-  'But the cat still sleeps on the ceiling!',
+  '{name} wakes up. It’s a sunny day.',
+  'Lumi blows on a fluffy flower and makes a wish. POP! The world turns upside down! They’re standing on the ceiling!',
+  'It’s time to eat. But the pancakes fall up! They stick up high!',
+  'Outside, the trees hang down from the sky!',
+  'Everything is backwards. People say “goodbye” when they mean hello!',
+  'At the park, the slide goes up, not down! Wheee!',
+  'Then hats and balloons fall down into the sky!',
+  'Oh no! Dream lets go, and she floats away too! {name} grabs her!',
+  '{name} looks at Lumi’s flower. Lumi held it upside down to make the wish. That’s why the world is upside down!',
+  'So they turn the flower the right way up. They blow on it and wish again.',
+  'Whoosh! The world turns back the right way!',
+  'But look! The cat is still asleep on the ceiling!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
@@ -42,7 +42,7 @@ const step3: PageTexts = [
   'At the park, the slide goes UP and the swings swing into the sky. Wheee!',
   'Then hats, balloons and Grandpa’s newspaper start floating down into the sky!',
   'Dream lets go of a lamppost and floats away! {name} grabs her ears just in time!',
-  '{name} looks at the dandelion in Lumi’s paw. It was upside down when Lumi wished!',
+  '{name} looks at the dandelion in Lumi’s paw. Lumi held it upside down to make the wish. That’s why the world flipped!',
   'So they turn the dandelion the right way up and all blow the last seeds together.',
   'Whoosh! The world flips back, and everyone lands softly on the grass.',
   'Everything is normal again. Except the cat, who still naps on the ceiling!',

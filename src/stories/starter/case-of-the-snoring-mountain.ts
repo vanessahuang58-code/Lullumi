@@ -18,34 +18,34 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Grumbleback Mountain is snoring. Rumble, snore… WHOOSH!',
-  'Detective {name} and Inspector Otto the marmot take the case. Otto packs snacks.',
-  '“A sleeping giant!” whispers Otto. “Tiptoe, everybody.”',
-  'Clue number one: white steam puffs out of the cracks.',
-  'Clue number two: the ground is warm. Why? Hot rock underneath!',
-  'Clue three: bubbly, bright pools. Pee-yew! Otto sniffs his egg sandwich. Not guilty!',
-  'Clue number four: a round hole, slowly filling with water.',
-  '{name} looks at every clue. Water, heat, a hole… “Stand back!”',
-  'WHOOSH! Hot water shoots up to the sky. A geyser!',
-  'Case closed! No giant. Just a mountain blowing off steam.',
-  'At last, a picnic! Otto eats sandwich after sandwich. WHOOSH!',
-  'Then: rumble, snore… It’s Inspector Otto, full and fast asleep!',
+  'Listen! It sounds like the mountain is snoring! Rumble, snore… WHOOSH! But mountains don’t sleep. So what’s making that sound?',
+  '{name} and Otto are detectives. They will find out. Otto is a furry little marmot. He brings eleven egg sandwiches!',
+  '“I think it’s a sleeping giant,” whispers Otto. “Walk very quietly, so he won’t wake up.” Then they look for clues.',
+  'Here’s the first clue. White steam comes out of cracks in the ground. It looks like the steam from hot soup.',
+  'Here’s another clue. The ground is warm! That’s because there’s very hot rock deep down under it.',
+  'Here’s another clue. Hot water bubbles in little pools. Pee-yew! It smells like old eggs! Is it Otto’s sandwich? No. It’s the water!',
+  'Here’s the last clue. There’s a round hole in the ground. It’s filling up with water. Gurgle, gurgle.',
+  '{name} thinks about all the clues. Hot rock. Water. A hole. “It’s not a giant!” says {name}. “Get back!”',
+  'WHOOSH! Hot water shoots up out of the hole, high into the sky! It’s called a geyser!',
+  'They did it! There’s no giant. The hot rock makes the water so hot that it shoots up. That’s the sound they heard!',
+  'Now it’s time for a picnic. Otto eats one sandwich. Then he eats another. And another! WHOOSH! goes the geyser.',
+  'Then they hear it again. Rumble, snore… Is it the mountain? No! It’s Otto! He ate too much, and he fell asleep!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
 const step3: PageTexts = [
   'Grumbleback Mountain is snoring. Rumble, rumble, snore… WHOOSH! The whole valley can hear it.',
   'Detective {name} and Inspector Otto the marmot take the case. “Wheep!” Otto packs the kit: a notebook, a pencil and eleven egg sandwiches.',
-  '“I know what it is,” whispers Otto. “A sleeping giant! Everybody tiptoe.” Detectives write down every guess.',
-  'Clue number one: white steam puffs out of cracks in the ground, like breath on a cold morning.',
+  '“I know what it is,” whispers Otto. “A sleeping giant! Everybody tiptoe.” Detectives write down every guess, and then they look for clues.',
+  'Clue number one: white steam puffs out of cracks in the ground, like breath on a cold morning. Something down there must be hot.',
   'Clue number two: the ground is warm under their feet. Why? Deep down, the rock is very, very hot.',
   'Clue number three: orange and blue pools, bubbling and smelling like old eggs. Pee-yew! Otto sniffs his sandwiches. Not guilty.',
-  'Clue number four: a round hole in the rock, full of water. Gurgle. It’s filling up. Gurgle, gurgle.',
+  'Clue number four: a round hole in the rock, full of water. Gurgle. It’s filling up. Gurgle, gurgle. The water is starting to boil!',
   '{name} looks at every clue together. Water. Hot rock. A hole. “That’s no giant,” says {name}. “Stand back!”',
   'WHOOSH! A tower of hot water and steam shoots up, higher than the trees. It’s a geyser!',
-  'Case closed! Otto crosses out SLEEPING GIANT and writes GEYSER in big letters. “Wheep!”',
-  'At last, a picnic on the wooden path! Otto eats sandwich after sandwich, counting between bites. Rumble… WHOOSH!',
-  'On the way home: rumble, snore. A new case? No. It’s Otto, full of sandwiches, fast asleep in the basket.',
+  'Case closed! There’s no giant. Hot rock heats the water until it shoots out. Otto crosses out SLEEPING GIANT and writes GEYSER in big letters.',
+  'At last, a picnic on the wooden path! Otto eats sandwich after sandwich, waiting for the geyser and counting between bites. Rumble… WHOOSH!',
+  'On the way home: rumble, snore. Is it a new case? No. It’s only Otto, full of eleven sandwiches, fast asleep in the basket.',
 ];
 
 /** Ages 4-5 challenging, ages 6-7 harder and ages 8-9 simple. */

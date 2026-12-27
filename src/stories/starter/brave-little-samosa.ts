@@ -18,34 +18,34 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Diwali in Mumbai! {name} and Aaji make a rangoli.',
-  'On the plate: round Gol and Mol, swirly Jalebi Ji, pointy Tikoni.',
-  'Tikoni feels too pointy. “Sorry, sorry,” she says, and scoots away.',
-  '{name} sets nine clay lamps on the balcony. Nine flames.',
-  'Then the sea wind blows. Puff, puff, puff! The lamps go dark.',
-  'Jalebi Ji blocks the wind with her swirls. Oh dear. Swirls have holes.',
-  'Tikoni, by the door, whispers, “Sorry! The wind comes from the sea.”',
-  '{name} sees it: a triangle sits steady, and wind slides past a point.',
-  '“Touch each corner,” says {name}. “Crisp. Warm. Brave.”',
-  'Tikoni stands by each lamp. Aaji lights it. One by one, they glow.',
-  'Fireworks bloom over the sea, and neighbors come up to share sweets.',
-  'Nobody eats a friend. Small can be brave, {name}.',
+  'It’s Diwali in India! Diwali is a holiday full of lights. {name} is with Aaji. That’s Grandma. They make a picture on the floor out of colored powder.',
+  'There’s a plate full of treats. Look! They can talk! Gol and Mol are round. Jalebi Ji is all swirls. Tikoni is a samosa. That’s a little pie with three pointy corners.',
+  'Tikoni doesn’t like her corners. They poke her friends. “Sorry, sorry,” she says. She moves far away from everyone, by the door.',
+  '{name} puts nine little lamps outside. Each one has a tiny flame. They look so pretty in the dark!',
+  'Then the wind blows in from the sea. Puff, puff, puff! It blows out all the lamps. Now it’s dark.',
+  '“I can stop the wind!” says Jalebi Ji. She stands in front of a lamp. But she’s made of swirls, and swirls have holes. The wind goes right through her!',
+  'Tikoni is by the door, so she feels the wind first. “Sorry,” she whispers. “But I know where the wind comes from. It comes from the sea.”',
+  '{name} looks at Tikoni. She’s flat on the bottom, so she won’t fall over. She’s pointy on top, so the wind will go around her. She can stop the wind!',
+  '“Me?” asks Tikoni. She’s scared. “Touch your three corners,” says {name}. “Say, ‘I’m crisp. I’m warm. I’m brave.’”',
+  'Tikoni stands in front of a lamp, and Aaji lights it. The wind can’t blow it out! They do it again and again. Now all nine lamps glow!',
+  'Boom! There are fireworks over the sea! The neighbors come and bring sweets to share.',
+  'Now Tikoni sits with all her friends. Nobody eats her, because you never eat a friend! She’s small and pointy, and she’s very brave.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
 const step3: PageTexts = [
-  'Diwali night in Mumbai. The sea breathes in and out, and {name} helps Aaji make a rangoli by the door.',
-  'On Aaji’s brass plate sit round Gol and Mol, swirly Jalebi Ji, and one small samosa, Tikoni.',
+  'It’s Diwali night in Mumbai, India, the festival of lights. The sea breathes in and out. {name} helps Aaji, Grandma, make a rangoli by the door: a picture in colored powder.',
+  'On Aaji’s brass plate sit the Diwali treats: round Gol and Mol, and swirly Jalebi Ji. Beside them is Tikoni, a small samosa with three pointy corners.',
   'Tikoni feels too pointy and too plain. Each time a corner pokes someone, she whispers, “Sorry, sorry,” and scoots farther away.',
-  '{name} sets nine clay diyas along the rail. Each holds oil, a cotton wick and one small flame.',
-  'Then the wind rolls in from the sea. Puff, puff, puff! The flames go out, and Gol and Mol roll under a chair.',
-  '“Leave this to me,” sighs Jalebi Ji, spreading her grand swirls. But swirls are mostly holes. The wind whistles through.',
+  '{name} sets nine little clay lamps along the balcony rail. They’re called diyas. Each one holds oil, a cotton wick and one small flame.',
+  'Then the wind rolls in from the sea. Puff, puff, puff! All nine flames go out, and Gol and Mol roll under a chair.',
+  '“Leave this to me,” sighs Jalebi Ji. She stands in front of a lamp and spreads her grand swirls. But swirls are mostly holes, and the wind whistles right through.',
   'Tikoni, who has scooted all the way to the door, feels it first. “Sorry,” she says, “but the wind comes from the sea.”',
-  '{name} looks at Tikoni: a flat bottom that sits steady, a pointy top. Wind slides around a point, like water round a boat.',
-  'Tikoni trembles, so {name} kneels close. “Touch each corner,” {name} says. “One for crisp. One for warm. One for brave.”',
+  '{name} looks at Tikoni. She has a flat bottom, so she sits steady. She has a pointy top, so the wind slides around her, like water round a boat.',
+  '“You can stop the wind,” says {name}. Tikoni trembles. “Touch each corner,” {name} says softly. “One for crisp. One for warm. One for brave.”',
   'Tikoni stands in front of each diya, point to the sea. Aaji relights it, and {name} counts. One flame, then two, then nine.',
   'Fireworks bloom over the sea. Neighbors bring sweets, and Mr. Fernandes lights one tiny sparkler. “Enough excitement,” he says.',
-  'Nobody eats Tikoni; you never eat a friend. Jalebi Ji makes room on the plate. Small and pointy can be brave, {name}.',
+  'Nobody eats Tikoni; you never eat a friend. Jalebi Ji makes room for her on the plate. Being small and pointy can be brave too, {name}.',
 ];
 
 /** Ages 4-5 challenging, ages 6-7 harder and ages 8-9 simple. */

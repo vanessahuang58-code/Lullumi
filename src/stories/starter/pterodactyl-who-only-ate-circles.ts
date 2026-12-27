@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'This is Pepper. Pepper is a pterodactyl. Pepper only eats circles.',
-  'One pizza. Two pancakes. Three oranges. Four doughnuts!',
-  'Squares? No, thank you. And at noon, her tummy rumbles.',
-  'So in Pebbleton, everyone hides round things. Even watches!',
-  'Only the tower clock is left. Dong! Noon! Rumble!',
-  'Swoop! Snap! Pepper flies off with the clock.',
-  'No clocks, no watches. Everybody is late!',
-  '{name} climbs up Gull Hill with a lunchbox.',
-  'A triangle sandwich! Pepper sniffs. Crunch! “Pointy! Yum!”',
-  'Then squares. Then stars. Pepper eats every shape!',
-  'Pepper flies the clock back to the tower. Dong!',
-  'Now everyone is on time. Even Pepper’s tummy.',
+  'This is Pepper. She is a flying dinosaur. And she only eats things that are round, like a circle.',
+  'She eats pizza. She eats pancakes. She eats oranges and doughnuts. They’re all round!',
+  'Does she eat squares? No, thank you! And every day at noon, she gets hungry. Rumble!',
+  'She will eat ANYTHING round! So everyone in town hides their round things. They hide balls and plates and even watches!',
+  'But they can’t hide the big round clock on the tower. Dong! It’s noon! Rumble!',
+  'Swoop! Snap! Pepper grabs the clock and flies away with it!',
+  'Now there’s no clock in town. Nobody knows what time it is. Everyone is late!',
+  '{name} has to get the clock back. So {name} climbs up the hill to see Pepper. {name} has a lunchbox.',
+  'In it is a sandwich, cut into triangles. Pepper sniffs one. It isn’t round. But she’s so hungry! Crunch! “It’s pointy! Yum!”',
+  'Then she tries squares. Then she tries stars. Now Pepper eats every shape!',
+  'She is full now, so she doesn’t need the clock. She flies it back to the tower. Dong!',
+  'Now everyone is on time. And so is Pepper’s tummy. It’s noon! Rumble!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

@@ -19,19 +19,19 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'I am Fitzwilliam the fox. I write down clever ideas.',
-  'Tonight the wood picks a Lantern Keeper. I want the hat.',
-  'Then comes Spoolsby the monkey. Spoolsby cannot stop dancing. Wiggle, wiggle!',
-  'I give a clever speech. Yawn. Spoolsby dances. Hooray! Spoolsby wins. Hmph.',
-  'I write a sneaky idea: a golden pear in a net.',
-  'Spoolsby grabs it without looking. BOING! Upside down in the net!',
-  '“Ha!” I say. “A Keeper should look first!” Then I notice something.',
-  'It’s getting dark. No lanterns. A little rabbit can’t find bed.',
-  '{name} asks me, “Who will light the lanterns now?” Oh. Oh dear.',
-  '{name} tugs the bow. Down floats Spoolsby. The pear? A pine cone!',
-  '“I’ll look first,” says Spoolsby. “I won’t trick,” I say. “Sorry.”',
-  'I look. Spoolsby dances up trees. Lanterns glow: one, two, three.',
-  'The wood is quiet now. Goodnight, Spoolsby. Goodnight, {name}. Goodnight.',
+  'I’m Fitzwilliam, and I’m a very smart fox. I write all my good ideas in a little book.',
+  'Tonight we need a new Lantern Keeper. That’s who lights the lamps at bedtime. The Keeper gets a hat. I want it!',
+  'Here comes Spoolsby the monkey. He wants to be the Keeper too. He dances all the time! Wiggle, wiggle!',
+  'I give a long speech. Yawn! Then Spoolsby dances, and they all clap. So Spoolsby is the new Keeper. Hmph!',
+  'I’m mad, so I think of a trick. I hang up a net. I put a shiny gold pear in it. Spoolsby will want that!',
+  'Spoolsby sees the pear. He doesn’t stop to look. He grabs it! BOING! Now he’s stuck in the net, upside down.',
+  '“Ha!” I say. “You should look before you grab!” I’m happy with my trick. But then I see something.',
+  'It’s getting dark. Nobody lit the lamps! A little rabbit is lost. She can’t find her bed.',
+  '“Who will light the lamps now?” asks {name}. Oh. Oh dear. I look in my book. I don’t have an idea for that.',
+  '{name} pulls on the bow, and the net opens. Down comes Spoolsby! And the gold pear? Just a painted pinecone!',
+  '“Next time, I’ll look first,” says Spoolsby. “And I won’t play mean tricks,” I say. “I’m sorry.”',
+  'Now we do the job together. I look out for him. Spoolsby dances up the trees and lights the lamps. One, two, three!',
+  'The rabbit finds her bed. The lamps glow softly. Goodnight, Spoolsby. Goodnight, {name}.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

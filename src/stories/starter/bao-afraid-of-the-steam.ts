@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'In a Hong Kong teahouse, carts roll by, stacked with little bamboo baskets.',
-  'In the smallest basket, Bobo the bun hides. “I’m not here,” she whispers.',
-  'The steam is coming. Bobo shakes, and her lid goes tik, tik, tik.',
-  '{name} hears the tiny rattle, and lifts the lid just a crack.',
-  '“Steam looks big,” says {name}, “but it is only warm air.”',
-  'THUMP! Auntie Wing stamps a card. The steam hisses. Bobo hides again.',
-  '{name} holds the lid. “Breathe with me. In, like smelling tea…”',
-  '“…and out, like cooling it.” The steam wraps Bobo like a blanket.',
-  'Puff! Bobo rises, round and white, and her top opens in a smile.',
-  'Grandpa taps two fingers to say thank you. Bobo taps too.',
-  'Now Bobo rides on top of the cart, waving to every table.',
-  'If a worry comes, {name}, you can do it too: peek, breathe, rise.',
+  '{name} is in a teahouse in Hong Kong. People come here to drink tea and eat. Carts go by with little baskets of food on them.',
+  'In the smallest basket is a little white bun. Her name is Bobo. When she’s scared, she hides under the lid. “I’m not here,” she whispers.',
+  'It’s time to cook the buns in hot steam. Steam is like a warm cloud. Bobo is so scared that she shakes! Her lid goes tik, tik, tik.',
+  '{name} hears the little sound. {name} lifts up the lid, just a tiny bit. There’s Bobo!',
+  '“The steam is so big,” says Bobo. “It looks big,” says {name}. “But it’s just warm air. It’s like your own breath on a cold day.”',
+  'THUMP! The lady with the cart makes a loud sound. Hiss! Here comes the steam! Bobo hides under the lid again.',
+  '{name} holds the lid open so Bobo can see. “Breathe with me,” says {name}. “Breathe in, like you smell something good…”',
+  '“…and breathe out, like you blow on hot tea.” In… and out. Now the steam feels nice. It’s like a warm blanket! Bobo isn’t scared.',
+  'Puff! The steam makes Bobo grow! She gets big and round and soft. The top of her opens up, and it looks just like a smile.',
+  'When someone gives Grandpa tea, he taps the table with two fingers. That’s how you say thank you here. Bobo does it too. Tap, tap!',
+  'The lady puts Bobo on the very top of the cart. Bobo doesn’t hide now. She waves to everyone!',
+  'You can do it too, {name}. If you get scared, take a little look. Breathe in. Breathe out. You’ll feel big and brave, just like Bobo.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

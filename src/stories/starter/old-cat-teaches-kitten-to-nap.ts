@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Mags is an old cat. Mags is very good at naps.',
-  'Quimby is a kitten. Quimby has never napped. Not once.',
-  '“I will teach you,” says Mags. “Slowly.” {name} gets ready to watch.',
-  'Step one: find the sun spot. Quimby zooms around the room.',
-  'Step two: turn around three times. Quimby turns fifty times. Flop.',
-  'Step three: tuck in your paws. Quimby tucks them into a slipper.',
-  'Step four: close your eyes. Quimby closes one. It pops open.',
-  'Step five: breathe slowly. Quimby breathes like a little train.',
-  'Mags says nothing. Mags is asleep. There is no step six.',
-  '{name} whispers, “Step six: copy Mags.” {name} lies down too.',
-  'Quimby curls up next to Mags. Slow breaths. Purr.',
-  'Quimby is asleep. Mags is asleep. {name} is nearly asleep. Goodnight.',
+  'Mags is an old cat. She’s very, very good at taking naps.',
+  'Quimby is a kitten. He runs around all day. He has never taken a nap. Not once!',
+  '“I will teach you how to nap,” says Mags. “We will go slowly.” {name} wants to watch.',
+  '“Step one,” says Mags. “Find a warm spot in the sun.” Mags sits in the sun. Quimby runs around the room!',
+  '“Step two. Turn around three times.” Mags turns three times. Quimby turns fifty times! He gets dizzy and falls over.',
+  '“Step three. Tuck in your paws.” Mags puts her paws under her. Quimby puts his paws in a slipper!',
+  '“Step four. Close your eyes.” Mags closes her eyes. Quimby closes one eye. Pop! It opens again!',
+  '“Step five. Breathe slowly.” Mags breathes in and out. Quimby breathes fast, like a little train!',
+  'Quimby waits for step six. But Mags doesn’t say anything. She fell asleep!',
+  'So {name} helps. “Step six,” whispers {name}. “Do what Mags does.” {name} lies down in the sun and breathes slowly.',
+  'Quimby looks at them. Then he curls up next to Mags. He breathes slowly now. Purr, purr.',
+  'Quimby is asleep. Mags is asleep. And {name} is almost asleep. Goodnight.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

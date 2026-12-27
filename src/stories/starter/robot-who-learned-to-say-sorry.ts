@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Tinker the tidy-up robot comes to {name}’s house. Beep boop! “I will help!”',
-  'Tinker zooms too fast. CRASH! He knocks over Nova’s tall block tower.',
-  'Nova’s lip wobbles. “Error,” says Tinker. “Not my fault. Tower was in the way.”',
-  'Then Tinker rolls over Lumi’s tail. “Ouch!” “Error. Tail was on the floor.”',
-  'Then he spills Dream’s juice. “Error. Juice was too wet.” Everyone frowns.',
-  'Nobody wants to play with Tinker. His lights turn blue. Beep… boop…',
-  '{name} sits next to him. “When you bump someone, you say sorry.” “Word not found,” says Tinker.',
-  '{name} shows him. “Say what you did. Say sorry. Then help fix it.”',
-  'Tinker rolls to Nova. “I knocked down your tower. I am sorry. Can I help?”',
-  'He fluffs Lumi’s tail with his brush. He mops up and pours Dream new juice.',
-  'Everyone builds the tallest tower ever, together. Tinker holds the top block!',
-  'Now Tinker’s favorite word is sorry. His next favorite is thank you!',
+  'Tinker is a robot who cleans up. He comes to {name}’s house. Beep boop! “I will help!”',
+  'But Tinker goes too fast. CRASH! He knocks over the tall tower that Nova the cat made.',
+  'Nova is sad. But Tinker doesn’t say sorry. “It’s not my fault,” he says. “The tower was in my way.”',
+  'Then Tinker rolls over Lumi’s tail. “Ouch!” But he doesn’t say sorry. “The tail was on the floor,” he says.',
+  'Then he spills Dream’s juice. Splash! “The juice was too wet,” he says. Now everyone is mad at him.',
+  'Nobody wants to play with Tinker. He sits all alone. His lights turn blue, because he is sad. Beep… boop…',
+  '{name} sits next to him. “When you bump someone, you say sorry,” says {name}. “Sorry? I don’t know that word,” says Tinker.',
+  'So {name} teaches him. “Say what you did. Then say sorry. Then help fix it.”',
+  'Tinker rolls to Nova. “I knocked down your tower. I am sorry. Can I help you fix it?” Nova smiles.',
+  'He says sorry to Lumi and brushes Lumi’s tail. He says sorry to Dream and gets her new juice.',
+  'Then they all build a tower together. It’s the tallest one ever! Tinker puts on the top block.',
+  'Now Tinker loves to say sorry. He loves to say thank you, too! It makes his lights glow like a rainbow.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

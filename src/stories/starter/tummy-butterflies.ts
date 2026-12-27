@@ -16,16 +16,16 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Today is the big show for {name}!',
-  '{name}’s tummy feels fluttery.',
-  '{name} opens wide. Butterflies fly out!',
-  'Butterflies land on everyone’s heads!',
-  'Lumi tries to catch them in a hat.',
-  'The butterflies lift Dream up high!',
-  'The curtain opens! Oh no!',
-  '{name} takes a slow, slow breath.',
-  'The butterflies dance with {name}!',
-  'Even the teacher has a butterfly!',
+  'Today is the big show! {name} is going to dance. Lumi and Dream will dance too.',
+  '{name} is nervous. {name}’s tummy feels funny, like there are butterflies in it! Flutter, flutter!',
+  '{name} opens wide to sing. Out fly real butterflies!',
+  'Now there are butterflies all over! They land on the teacher’s glasses!',
+  'Lumi tries to catch them in a hat. But more and more come out!',
+  'The butterflies pick Dream up by the ears! Up she floats! “Help!”',
+  'Then the music starts, and the curtain opens. Everyone is looking! The butterflies flap very fast!',
+  '{name}’s heart is going very fast too. So {name} takes a slow breath. In… and out. The butterflies slow down!',
+  'Now the butterflies float softly around {name}. {name} dances, and they dance too!',
+  'Everyone claps! Then a butterfly flies out of the teacher’s hat. The teacher was nervous too!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'In Thandi’s village, houses are painted with patterns!',
-  'Thandi draws her own pattern on the wall in chalk.',
-  'In the night, rain washes the chalk away!',
-  '“My plan is gone!” cries Thandi.',
-  'Lumi knocks over the red paint. Splash!',
-  'Thandi tries again. The lines are all wobbly.',
-  '“The party is tomorrow!” says Thandi sadly.',
-  '{name} sees the pattern on Thandi’s bead bracelet!',
-  'They paint the bracelet pattern. It works!',
-  'Gogo adds black lines. It’s beautiful!',
-  'Everyone comes to the party. Yum!',
-  'Lumi’s red paw prints become part of the art!',
+  '{name} and Lumi visit Thandi in South Africa. In her village, people paint bright shapes all over their houses!',
+  'Tomorrow there’s a party, and Thandi will paint a wall. She draws her shapes on it in chalk, so she’ll know where to paint.',
+  'But in the night, it rains. Drip, drip, drip. The rain washes the chalk away!',
+  '“My drawing is gone!” cries Thandi.',
+  'Lumi jumps up to look. Splash! Lumi knocks over the red paint!',
+  'Thandi tries to draw it again. But she can’t remember it, and the lines come out wobbly.',
+  '“The party is tomorrow!” she says. She is sad.',
+  '{name} looks at Thandi’s bracelet. It’s made of beads. It has the very same shapes on it!',
+  'So they look at the bracelet and paint what they see. It works! They paint yellow, blue and red.',
+  'Grandma paints black lines around all the shapes. It’s beautiful!',
+  'Now it’s time for the party. Everyone comes to sing and eat.',
+  'Look! Lumi stepped in the red paint and left paw prints on the wall. Grandma paints black lines around them too. Now they’re art!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

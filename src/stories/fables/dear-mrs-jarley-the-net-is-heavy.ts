@@ -20,20 +20,20 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'A sign on the harbour wall: “Sea-plum day! We sail at dawn!”',
-  '“Dear Mrs Jarley, the net is HEAVY!!! Get 100 jars!” Captain',
-  '“Dear Captain, jars ready! Shall I get a band?” P. Jarley',
-  '“Dear Captain, do sea-plums go squish or clunk? Love, {name}”',
-  '“Dear {name}, CLUNK!!! Clunk means BIG plums! Get the band!”',
-  'A postcard from Old Tubbs: “We have not looked yet. T.”',
-  'A poster: “PLUM PARTY TONIGHT! Band! Bunting! Jam for all!”',
-  '“Dear Mrs Jarley, the net is full of stones. One plum. Sad.”',
-  '“Dear Captain, the gull ate your corner. The band is playing!”',
-  'Tubbs writes: “Glad days and sad days take turns. T.”',
-  '“Dear Captain, the stones are flat. Great for skimming! Love, {name}”',
-  '“Dear all, coming home with stones and one plum. Shh. Captain”',
-  'New poster: “STONE-SKIMMING PARTY! One plum, thin slices. Toast!”',
-  '“Dear Tubbs, you were right. Next time, I will look first.”',
+  'There’s a sign by the sea. “Come and get sea-plums today! They grow under the water. The boat goes out soon! From the Captain.”',
+  '“Dear Mrs Jarley, The net is so HEAVY! It must be full of plums! Get 100 jars for the jam! From the Captain.”',
+  '“Dear Captain, I have the jars! Shall we have a party with a band? From Mrs Jarley.”',
+  '“Dear Captain, Do plums go squish, or do they go clunk? Your net goes clunk. Love, {name}.”',
+  '“Dear {name}, CLUNK! That means they’re BIG plums! Yes, get the band! From the Captain.”',
+  'Old Tubbs is on the boat too. He writes a card. “We have not looked in the net yet.” Uh-oh.',
+  'Now there’s a big sign. “PLUM PARTY TONIGHT! A band! Jam for everyone!”',
+  '“Dear Mrs Jarley, We looked in the net. It’s full of stones! There’s just one plum. I’m so sad. No party. From the Captain.”',
+  '“Dear Captain, A bird ate part of your letter! We didn’t know. The band is playing now!”',
+  '“Dear Captain, Some days are happy, and some days are sad. They take turns. From Tubbs.”',
+  '“Dear Captain, These stones are flat! You can throw them, and they skip on the water! Bring them home! Love, {name}.”',
+  '“Dear everyone, We’re coming home. We have lots of stones and one plum. From the Captain.” She isn’t shouting now.',
+  'There’s a new sign! “STONE PARTY TONIGHT! Come and skip stones! We’ll cut the plum very, very thin and share it.”',
+  '“Dear Tubbs, You were right. It was a sad day, and then it was a happy night! Next time, I’ll look in the net first.”',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

@@ -20,20 +20,20 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Beep, beep! The alarm rings. “Help! A rescue in the meadow!”',
-  'Roll call! Captain {name}, Tappity, Squibble and Mabsy. No note too small!',
-  'Gordon the donkey found a golden lyre. He plucks it. CLONK!',
-  '“It’s not broken,” says Squibble the bat. “Hooves are tricky.”',
-  'Mabsy makes hoof mittens. Gordon tries. TWANG! It boops his nose.',
-  'Tappity taps the beat. Tock, tock. Then… plinnng! One good note!',
-  '“I’m a star!” Gordon practises in his barn. It sounds amazing!',
-  'But out in the meadow, it sounds clonky. The rabbits cover their ears.',
-  '“The barn walls made an echo,” says Squibble. “No note too small!”',
-  '{name} spots tiny letters on the lyre. “Professor Chirrington!”',
-  'A little cricket hops up. “My lyre! Would you like lessons?”',
-  'Every morning, Gordon practises outside. Plink, plunk, plink. Better!',
-  'A week later, Gordon plays a real tune. Everybody claps!',
-  'Back at base: “Mission done! No note too small!” Hooray, {name}!',
+  'Beep, beep! “Someone in the meadow needs help with music!” It’s a job for the music squad. {name} is the captain!',
+  'Who’s on the squad? Tappity taps the beat. Squibble has big ears to listen. Mabsy fixes things. “No note too small!” they shout.',
+  'Gordon the donkey found a gold harp in the grass. He wants to play it. He hits it with his foot. CLONK!',
+  '“Is it broken?” asks Gordon. “No,” says Squibble the bat. “But it’s hard to play with big donkey feet.”',
+  'Mabsy makes him mittens with little hooks, to pull the strings. TWANG! A string hits him on the nose!',
+  'Tappity taps a slow beat to help him. Tock, tock, tock. Gordon tries again. Plinnng! That’s one good note!',
+  '“I’m a star!” says Gordon. He goes home and plays in his barn all night. It sounds so good in there!',
+  'The next day, he plays outside for everyone. CLONK! It doesn’t sound good at all. The rabbits cover their ears. Gordon is sad.',
+  '“I know why,” says Squibble. “In your barn, the sound hits the walls and comes back. That’s an echo! It makes you sound better.”',
+  '{name} sees a tiny name on the harp. It says Professor Chirrington! Who’s that?',
+  'It’s a little cricket! “That’s my harp!” he says. Gordon gives it back. “Do you want me to teach you?” asks the cricket.',
+  'Now Gordon plays outside every morning. Plink, plunk, plink. He gets a little bit better every day.',
+  'A week goes by. Gordon plays a real song! Nobody covers their ears. They all clap for him!',
+  'The squad did it! “No note too small!” they shout. Good job, {name}!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

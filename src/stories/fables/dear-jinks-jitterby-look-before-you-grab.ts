@@ -20,20 +20,20 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Jinks’s sign says: PRICKETS WANTED! Big Rock, tonight! Love, Jinks.',
-  '“Dear {name}, please help me find singers! Quick, quick! Jinks.”',
-  '“Dear Jinks, I can chirp! Please be gentle. Love, Trilly the cricket.”',
-  'Jinks’s list: “Five singers! One pinecone. One twig. Grab, grab!”',
-  '“Dear Jinks, that was my SLIPPER. Look first! Granny Mabwell.”',
-  '“Dear {name}, nine singers! One more! Grab anything that chirps! Jinks.”',
-  '“Dear Jinks, I saw your sign. I am VERY prickly. Mrs Quillpinch.”',
-  '“{name}! A big singer by the cactus! I’ll grab it QUICK! Jinks.”',
-  '“STOP, Jinks! Look first! That curly tail is not a cricket! {name}.”',
-  '“Grab me, and you’d drop your singers. Look before you grab! Mrs Q.”',
-  '“Dear Mrs Quillpinch, I am sorry. I will go slowly now. Jinks.”',
-  '“I cannot chirp. But I can tap my claws. Tap-tap-tap! Mrs Q.”',
-  'The concert! Nine crickets chirp, Mrs Q taps, and {name} holds the lantern.',
-  '“Dear {name}, everyone is asleep. Thank you. Goodnight… slowly. Jinks.”',
+  '{name} sees a sign. “I NEED CRICKETS! They sing chirp, chirp! Come to my show tonight! Love, Jinks.” But Jinks was in a hurry and wrote PRICKETS!',
+  '“Dear {name}, I need ten crickets for my show, and I need them tonight! Please help me find them. Hurry! From Jinks.”',
+  '“Dear Jinks, I’m a cricket! I can sing in your show. But please be gentle when you pick me up. Love, Trilly.”',
+  'Here’s a list from Jinks. “I have five crickets! I have a pinecone and a stick too. Oops! I grab so fast that I don’t look!”',
+  '“Dear Jinks, You grabbed my SLIPPER! It isn’t a cricket! Now my foot is cold. Please look first. From Granny Mabwell.”',
+  '“Dear {name}, Now I have nine crickets! I just need one more. I’ll grab the next thing I see! From Jinks.”',
+  '“Dear Jinks, I saw your sign for PRICKETS. Well, I’m very prickly! I’ll wait for you by the cactus. From Mrs Quillpinch.”',
+  '“{name}! There’s a big one by the cactus! It must be a cricket. I’m going to grab it really fast! From Jinks.”',
+  '“STOP, Jinks! Look first! It has claws and a curly tail. That’s not a cricket! That’s a SCORPION! From {name}.”',
+  '“Thank you, {name}. If you grab me, Jinks, I might sting you by mistake. Ouch! Always look before you grab. From Mrs Quillpinch.”',
+  '“Dear Mrs Quillpinch, I’m sorry. I was going too fast. I’ll slow down and look first now. From Jinks.”',
+  '“Dear Jinks, That’s okay. I can’t chirp like a cricket. But I can tap my claws. Tap, tap, tap! Do you need a drummer?”',
+  'It’s time for the show! The nine crickets sing. Mrs Quillpinch taps her claws. {name} holds the light. Chirp, chirp, tap, tap!',
+  '“Dear {name}, Everyone is asleep now. Thank you for your help. I’m writing this very… slowly. Goodnight. Love, Jinks.”',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

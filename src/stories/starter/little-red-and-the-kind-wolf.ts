@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Little Red wears a red cape. Grandma has a cold. Red, {name} and Lumi pack her a basket.',
-  '“Stay on the path,” says Mother. Off they go into the Starwood, where the trees glow blue.',
-  'Rustle, rustle! Two big yellow eyes peek out. A big gray wolf! Red squeaks.',
-  'The wolf follows them. He hides behind a tree. He hides behind a rock. He hides behind a tiny flower!',
-  'At the river, Red drops her scarf. The wolf picks it up in his big teeth. Gulp!',
-  'They hurry to Grandma’s house. Someone is in Grandma’s bed, wearing Grandma’s nightcap…',
-  '“Grandma, what big ears you have!” “All the better to hear you!” “What big TEETH you have!”',
-  '“All the better to SMILE with!” It’s the wolf, with a big goofy grin. “Hi! I’m Wilder!”',
-  'Grandma comes in from the garden. “You met Wilder! He helped me all week while I was sick.”',
-  'Wilder gives Red her scarf. “Everyone runs from me.” “I’m sorry,” says Red. “I judged your teeth.”',
-  'They all have a tea party. Soup, honey cake and tea. Wilder laughs the loudest!',
-  'Now Wilder walks Red and {name} home through the Starwood every evening. Goodnight!',
+  'This girl is called Little Red, because she always wears a red cape. Her grandma is sick. So Red, {name} and Lumi pack a basket of food for her.',
+  '“Stay on the path,” says Red’s mother. Off they go into the woods. The trees here glow blue, like little lights.',
+  'Rustle, rustle! Two big yellow eyes look out at them. It’s a big gray wolf! Red is scared. They walk faster.',
+  'The wolf follows them. When they look back, he hides behind a tree. Then he hides behind a tiny flower! They can still see him.',
+  'Red drops her scarf by the river. The wolf picks it up in his big teeth. Gulp!',
+  'They hurry to Grandma’s house. Someone is in Grandma’s bed, wearing Grandma’s hat. Is it Grandma?',
+  '“Grandma, what big ears you have!” says Red. “They help me hear you!” says a deep voice. “And what big TEETH you have!”',
+  '“They help me SMILE!” It’s the wolf! He has a big, silly grin. “Hi! I’m Wilder!”',
+  'Then Grandma comes in from the garden. “You met Wilder! He helped me all week while I was sick.”',
+  'Wilder gives Red her scarf. “I just wanted to give it back,” he says. “But everyone runs from me.” “I’m sorry,” says Red. “I saw your big teeth, and I was scared. But you’re kind!”',
+  'They all eat soup and honey cake together. Grandma feels better. Wilder laughs the loudest!',
+  'Now Wilder walks them home through the woods every night, and nobody runs away. Goodnight!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

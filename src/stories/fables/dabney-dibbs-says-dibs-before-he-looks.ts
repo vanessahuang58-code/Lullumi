@@ -20,20 +20,20 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Dabney Dibbs is a very, very long dog. {name} carries the basket.',
-  'His rule: “DIBS, DIBS, I saw it first! Gulp it quick!”',
-  '“DIBS!” A round white egg? No! A beach ball. BOING!',
-  '“DIBS!” A round grey egg? No! A pebble. Ptooey!',
-  '“DIBS!” A snail says, “I live here!” “Look first,” says {name}.',
-  'Dabney is hungry and grumpy. “DIBS! A frilly grey egg!”',
-  'Dabney snaps it up. The frilly egg snaps back. SNAP!',
-  'It holds his tongue! “Dibth! Ow!” He spins and ties a knot.',
-  'The shell hums when it is calm. {name} hums too.',
-  'The shell opens. “I am an OYSTER, not an egg! Look first!”',
-  'Dabney’s tongue is sore. His basket is empty. Oh.',
-  'Inside the oyster is a pearl. “DIB…” Dabney stops and looks.',
-  'The oyster points to a gold egg. Dabney looks, sniffs, taps. Real!',
-  'New rule: “LOOK, LOOK, then gulp!” His tail end wags yes.',
+  'It’s Egg Hunt Day down at the beach by the sea. Dabney’s a dog who’s as long as can be!',
+  '“DIBS” means it’s mine. He says, “DIBS! I was first! I’ll gulp it down quick, or I think I will burst!”',
+  '“DIBS!” It’s a round thing! He bites it. Oh no! It’s only a beach ball. BOING! Watch it go!',
+  '“DIBS!” It’s a grey thing! He bites it. It’s hard! It’s only a stone that was there in the yard.',
+  '“DIBS!” It’s a shell. But a snail says, “That’s ME!” “Look first,” says {name}. “Then you’ll know what you see!”',
+  'He won’t look at all. He just grabs. He won’t stop! “DIBS! That’s a grey egg with frills on the top!”',
+  'He bites it up quick. But that isn’t an egg! SNAP! It bites HIM! And he hops on one leg.',
+  'It’s got him! His tongue’s stuck! “Dibth! Ow!” Dabney cries. He spins till he’s tied in a knot. What a size!',
+  'The shell starts to hum when they’re quiet and still. So {name} hums too, on the sand by the hill.',
+  'It opens! “I’m not any egg, can’t you see? I’m an OYSTER!” she says. “You should look before me!”',
+  'His tongue is so sore, and he has no eggs yet. His basket is empty. He’s sad and he’s wet.',
+  'A pearl’s in the shell, and it’s shiny and white. “DIB…” Then he stops. “No, it’s yours. That’s not right.”',
+  'She shows him a rock. This time, Dabney looks first. It’s a real golden egg! He’s so glad he could burst!',
+  '“I’ll LOOK, and then gulp!” That’s his new rule today. And his tail, way back there, wags to say, “Hooray!”',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

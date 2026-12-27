@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Grandpa pulls his old rowing boat out of the shed.',
-  '“Is it okay?” asks {name}. “Perfectly fine!” says Grandpa.',
-  'They push off onto the pond. Wibble, wobble, wibble.',
-  'One oar is shorter. The boat goes round and round!',
-  'Then water bubbles up through a little hole. Glug!',
-  '{name} scoops out the water with Grandpa’s teacup.',
-  'A duck flies down and sits in the boat. She stays!',
-  'They are stuck in the middle. “Not perfectly fine,” sighs Grandpa.',
-  '{name} looks in Grandpa’s pockets. A cork! Plug the leak!',
-  'Grandpa has oats for the duck, too. You never know!',
-  'So they have a picnic, right in the middle of the pond.',
-  '“A perfectly fine boat,” says Grandpa. “A perfectly fine day,” says {name}.',
+  'Grandpa has an old boat. Today he takes it out of the shed. He wants to go on the pond with {name}.',
+  '“Is the boat okay?” asks {name}. “It’s perfectly fine!” says Grandpa. His vest has lots and lots of pockets. They’re full of things.',
+  'They go out on the pond. Wibble, wobble! The boat is very wobbly. “It’s perfectly fine!” says Grandpa.',
+  'One oar is long, and one oar is short. So the boat just goes round and round!',
+  'Glug, glug! What’s that? There’s a little hole in the boat. Water is coming in!',
+  'Grandpa has a teacup in his pocket. {name} uses it to scoop the water out. Scoop, tip! Scoop, tip!',
+  'Then a duck flies down. She sits in the boat like it’s her nest. She wants to stay!',
+  'Now they’re stuck in the middle of the pond. “Maybe this boat isn’t perfectly fine,” says Grandpa. He’s a little sad.',
+  '“What else is in your pockets?” asks {name}. They look. A cork! {name} pushes it into the hole. It fits! No more water comes in!',
+  'Grandpa has some oats in his pocket too. He gives them to the duck. “You never know what you will need!” he says.',
+  'The boat still can’t go anywhere. So they have a picnic, right there in the middle of the pond!',
+  '“This is a perfectly fine boat,” says Grandpa. “This is a perfectly fine day,” says {name}. “Quack!” says the duck.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

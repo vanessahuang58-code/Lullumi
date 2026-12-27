@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Grandma Miriam lights the Hanukkah candles.',
-  'Latkes sizzle. Doughnuts wait. Yum!',
-  '{name} holds the little wooden dreidel.',
-  '{name} spins it. It doesn’t stop!',
-  'It spins off the table and away!',
-  'It spins past the latkes. They flip!',
-  'It spins round everyone. So dizzy!',
-  'When Grandma hums, it slows down.',
-  'Everyone sings the dreidel song softly.',
-  'It lands on gimel! {name} shares the gelt.',
-  'They eat latkes by the glowing candles.',
-  'Hum, and it still wobbles! Happy Hanukkah!',
+  'It’s Hanukkah! Grandma Miriam lights the candles. They glow.',
+  'She makes potato pancakes called latkes. There are jelly doughnuts, too!',
+  'Now it’s time for a game. {name} holds a little wooden top. It’s called a dreidel.',
+  '{name} spins it. Round and round it goes. But it doesn’t stop!',
+  'It spins off the table and across the floor! The cat runs after it.',
+  'It spins into the kitchen and bumps the pan. Flip! The latkes jump onto the plates!',
+  'It spins round and round everyone. Now they are all dizzy!',
+  'Grandma hums a song. The dreidel slows down! {name} sees it.',
+  '“It wants to hear its song!” says {name}. So everyone sings the dreidel song, slowly and softly.',
+  'The dreidel stops! {name} wins all the chocolate coins, and shares them with everyone.',
+  'They eat latkes and watch the candles glow.',
+  'Now when someone hums, the dreidel wiggles a little. Happy Hanukkah!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
@@ -43,7 +43,7 @@ const step3: PageTexts = [
   'It spins round and round everyone, faster and faster. Dream’s ears go whirly. So dizzy!',
   'Then {name} notices something. When Grandma hums the dreidel song, it slows down a little.',
   '“It wants a song!” says {name}. Everyone sings the dreidel song together, slowly and softly.',
-  'The dreidel slows, wobbles and lands on gimel. That means take all! {name} shares the coins with everyone.',
+  'The dreidel slows, wobbles and stops on the letter gimel. That means “take all!” {name} shares the chocolate coins with everyone.',
   'They eat latkes with applesauce and watch the candles glow in the window.',
   'Now, whenever anyone hums, the dreidel gives a little wobble. Happy Hanukkah, {name}!',
 ];

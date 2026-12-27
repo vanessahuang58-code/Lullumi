@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '“Grandma, let’s play foxes and cats!” “Bags I the fox!”',
-  '“How many tricks has a fox got?” “A hundred! Look!”',
-  '“Cats have one trick,” says {name}. “Climb the pear tree.”',
-  '“Now pretend hounds. Woof!” Then real woofs. Seven puppies!',
-  '“Quick, Grandma! Which trick?” “Hang on. Trick one… trick two…”',
-  '{name} climbs the pear tree. Zip! “Grandma, climb!” “Trick three!”',
-  'Grandma lies still like a log. Seven puppies lick her face!',
-  '{name} spots the notebook. “Grandma! Trick one hundred: WHISTLE!”',
-  'Grandma whistles. Seven puppies sit. “Why didn’t you do that first?”',
-  'Mrs Adebayo from next door takes the puppies home.',
-  '“One good trick beats a hundred in a notebook,” says Grandma.',
-  'Next time, Grandma just whistles. Sit! “I’m a cat-fox now.”',
+  '“Grandma, let’s play foxes and cats!” says {name}. “I’ll be the fox!” says Grandma. She puts on a duster for a tail.',
+  '“A fox has a hundred tricks to get away from dogs,” says Grandma. “I wrote them all in this book!”',
+  '“I’m the cat,” says {name}. “I have just one trick. I climb up the pear tree!”',
+  '“Now we need some dogs,” says Grandma. “Woof!” Then they hear a real woof! Seven muddy puppies run in from next door!',
+  '“Quick, Grandma! Do a trick!” “Wait,” says Grandma. She looks in her book. “Trick one… no. Trick two… no.”',
+  '{name} climbs up the pear tree. Zip! The puppies can’t get up there. “Climb up, Grandma!” “Wait! I’m on trick three!”',
+  'Grandma tries to lie still like a log. But seven puppies lick her face! Now she’s laughing.',
+  '{name} sees the book in the grass. It’s open to the last page. “Grandma! Trick one hundred! Whistle, and say SIT!”',
+  'Grandma whistles. “SIT!” And all seven puppies sit down! “Why didn’t you do that one first?” asks {name}.',
+  'Mrs Adebayo comes from next door. “I’m so sorry! Come home, puppies!” Bye-bye, puppies!',
+  '“I had a hundred tricks,” says Grandma. “I took too long to pick one! You had one good trick, and you used it.”',
+  'The next week, the puppies come back. Grandma doesn’t look in her book. She just whistles. Sit! “Now I’m a fox AND a cat!”',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

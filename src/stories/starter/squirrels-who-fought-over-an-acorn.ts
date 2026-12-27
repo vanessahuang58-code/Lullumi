@@ -16,16 +16,16 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name} sees two squirrels find a golden acorn.',
-  'Nutmeg says, “Mine!” Hazel says, “Mine!”',
-  'They pull and pull. POP! It flies away!',
-  'The acorn rolls down the hill!',
-  'It splashes into the stream and floats away!',
-  'It lands in a garden. They dig and dig!',
-  'They are so busy fighting, they get muddy!',
-  '{name} sees the acorn has a tiny sprout!',
-  'They plant it together and share it.',
-  'Years later, it’s a huge tree for both!',
+  '{name}, Lumi and Dream see two squirrels in the woods. They are Nutmeg and Hazel. They find a shiny gold acorn!',
+  '“Mine! I saw it first!” says Nutmeg. “Mine! I touched it first!” says Hazel.',
+  'They both pull on it. They pull and pull. POP! The acorn flies away!',
+  'It lands on a hill and rolls down, faster and faster. They run after it!',
+  'SPLASH! It falls in the stream and floats away like a little boat.',
+  'The water takes it to a garden, and it sinks into the mud. The squirrels dig and dig!',
+  'Now they are muddy all over. And they’re still fighting! “Mine!” “No, mine!”',
+  '{name} looks at the acorn. A tiny green plant is growing out of it!',
+  '“It can grow into a big tree!” says {name}. “Then there will be acorns for both of you.” So they plant it together.',
+  'Years go by. Now it’s a giant tree! One acorn falls. “You have it!” “No, you have it!”',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

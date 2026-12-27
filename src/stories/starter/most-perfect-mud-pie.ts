@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '“The Mud and Crumbs Bakery is open!” shouts {name}.',
-  '“I’ll make you the most perfect mud pie,” says {name}.',
-  'First try. Too wet! It slops over the side like soup.',
-  'Second try. More dirt! But Wilbur pats it. Crack, crack!',
-  '{name} gets SO mad. Stomp! “It’s NOT perfect! It’s RUINED!”',
-  'Dad takes off his monocle. “Big feeling. Want to walk it off?”',
-  'They walk around the garden. Ten steps. Dad picks up acorn caps.',
-  'By step ten, the big mad feeling is smaller. Much smaller.',
-  'From far away, the cracks look like a pie crust pattern!',
-  '{name} pops Dad’s acorn caps into the cracks. Wilbur pats them in.',
-  'Monocle back on. Dad gasps. “It’s not perfect. It’s MAGNIFICENT!”',
-  'Wilbur pats Dad’s head. {name} laughs. Best bakery ever!',
+  '{name} plays bakery in the garden. “My bakery is open!” says {name}. Dad comes to buy a pie. Wilbur, the littlest one, comes too.',
+  '“I’ll make you a perfect pie out of mud,” says {name}. “It will be so smooth and round!”',
+  '{name} puts in too much water. The pie is so wet that it runs over the side. “It’s mud soup,” says Dad.',
+  'So {name} puts in more dirt. Now the pie stands up! But Wilbur pats it hard. Pat, pat! It cracks!',
+  '{name} is SO mad. Stomp, stomp! “Wilbur! You ruined it! Now it’s NOT perfect!”',
+  '“You are very mad,” says Dad. “That’s okay. Do you want to take a walk with me?”',
+  'They walk around the garden. They take ten slow steps. Dad picks up little nuts and puts them in his pocket.',
+  '{name} breathes in and out. The mad feeling gets smaller. Now it’s very small.',
+  '{name} looks at the pie from far away. The cracks look like the lines on a real pie!',
+  '“Dad, can I have your nuts?” {name} puts them on the pie, and Wilbur pats them in. Now he’s helping!',
+  '“Wow!” says Dad. “It’s not perfect. It’s even better!”',
+  'Then Wilbur pats Dad on the head. Pat, pat! {name} laughs. It’s the best bakery ever!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

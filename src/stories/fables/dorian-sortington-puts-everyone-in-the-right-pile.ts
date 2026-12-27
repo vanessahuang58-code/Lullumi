@@ -20,26 +20,26 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Mallow the lamb lives with Willa the goat. Ding-a-ling!',
-  'Mallow climbs roofs like a goat! {name} waves hello.',
-  'Dorian the sheepdog sorts everything into piles. KA-CHUNK! SOCKS.',
-  '“Wrong pile!” Mallow sings, “Mixed-up me, breathe and count to three.”',
-  'KA-CHUNK! A SHEEP label. Mallow nibbles it right up.',
-  'Kind Mrs Woolhaven is minding four little lambs at once.',
-  'Mallow climbs the gate and the trough. Plop! “Mixed-up me…”',
-  '{name} spots Willa on the hill, ringing and worried.',
-  '“That’s my mum! She cuddles me when it thunders.”',
-  '“Who looks after you is your mum. Not who looks like you.”',
-  '{name} asks Dorian, “Who looked after you?” “A hen,” Dorian mumbles.',
-  'Dorian sings too: “Mixed-up me, breathe and count to three.”',
-  'Mallow gets a big, beardy hug. Dorian’s new label says FAMILY.',
-  'Dorian brings daisies to his hen mum. {name} sings, “Cuddled, cosy, lucky me!”',
+  'Mallow is a little lamb. She lives with Willa. Willa is a goat with a bell. Ding-a-ling!',
+  'Willa takes care of Mallow. She teaches her to climb on roofs, just like a goat! {name} waves at them.',
+  'Dorian is a sheepdog. He puts everything in the right pile. KA-CHUNK! He sticks a label on it.',
+  'Dorian sees Mallow with a goat. “You’re in the wrong pile!” he says. Mallow feels mixed up. “Mixed-up me, breathe and count to three,” she sings.',
+  'KA-CHUNK! Dorian sticks a label on her. It says SHEEP. Mallow eats the label! But Dorian takes her to the sheep.',
+  'Mrs Woolhaven is a nice sheep with four little lambs. “Hello, dear,” she says. “Don’t you live with Willa?”',
+  'Mallow tries to be like the other sheep. But she likes to climb! Up on the gate she goes. Plop! She falls. “Mixed-up me…”',
+  '{name} sees Willa on the hill. Willa is ringing her bell and looking for Mallow.',
+  '“That’s my mum!” says Mallow. “But she’s a GOAT!” says Dorian. “She hugs me when there’s thunder,” says Mallow.',
+  '“Your mum is the one who takes care of you,” says Mallow. “She doesn’t have to look like you.”',
+  '“Dorian, who took care of YOU?” asks {name}. Dorian looks down at his feet. “A hen did,” he says. He’s a dog, and his mum is a hen!',
+  'Now Dorian feels mixed up too. So they sing it together. “Mixed-up me, breathe and count to three.”',
+  'Mallow runs to Willa and gets a big hug. Dorian makes a new label for them. It says FAMILY.',
+  'Dorian picks some flowers for his hen mum. {name} hears Mallow sing a new song. “Cuddled, cosy, lucky me!”',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
 const step3: PageTexts = [
   'On Skippertop Farm, a little lamb named Mallow lives with Willa, a goat with a tinkly bell and a crumby beard.',
-  'Willa taught Mallow to climb roofs and nibble paper. {name} waves. Mallow and Willa wave back, upside down.',
+  'Willa has looked after Mallow since Mallow was tiny. She taught her to climb roofs and nibble paper. {name} waves. Mallow and Willa wave back, upside down.',
   'Dorian the sheepdog sorts everything into piles. KA-CHUNK! goes his label-maker. APPLES. SOCKS. Then he spots Mallow.',
   '“Wrong pile!” says Dorian. “Your mother is in the sheep field.” Mallow sings: “Mixed-up, muddled, wibbly me, breathe in slow and count to three.”',
   'KA-CHUNK! Dorian sticks SHEEP on Mallow and takes her to the sheep. Mallow eats the label.',

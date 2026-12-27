@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Fandango the fox has the floofiest tail. Floof, floof!',
-  'Every fox copies his crazes. Spoon earrings! Backwards hops!',
-  'He naps in Mothling Meadow. Munch-a-crunch, all night!',
-  'Morning! His floofy tail is a skinny noodle. Oh no!',
-  '“Snip it! Zip it! Floof is OUT!” shouts Fandango.',
-  'All the foxes line up with scissors. Snickety-snip?',
-  '{name} spots tiny moths with orange floof on their whiskers.',
-  '“Would you say snip it if you still had floof?”',
-  '“No,” says Fandango. “I didn’t want to be the only noodle.”',
-  '“Keep your floof!” But the mothlings are still hungry!',
-  'Munch-a-crunch! Happy mothlings leave the tails alone.',
-  'A tiny floof sprouts! “Being YOU is IN!” he sings.',
+  'This is Fandango. He’s a fox with a tail that’s so big and so fluffy, it’s nearly a whale!',
+  'The other foxes copy all that he does. If he hops backwards, they hop too! Just because!',
+  'One night, he’s asleep. Some small moths come to munch. They nibble his fluff! They eat it for lunch!',
+  'He wakes up and looks. All his fluff isn’t there! His tail’s like a noodle! It’s skinny and bare!',
+  '“I won’t be the only one!” That’s what he thinks. “Cut off your fluff! Fluff is OUT!” And he winks.',
+  'The foxes believe him. They get in a line. They all have their scissors. “This new style is fine!”',
+  'But {name} sees three moths, and they’re starting to burp. There’s orange fluff on them! Slurp, slurp, slurp, slurp!',
+  '“If you had your fluff,” Granny asks him, “would you still say we should cut ours? Now, tell us what’s true.”',
+  '“No,” says Fandango. “The moths ate it all. I felt so alone, and I felt very small.”',
+  'The foxes all put down their scissors. “Oh, phew!” But the moths are still hungry. Now what will they do?',
+  'They get an old wool thing to eat. Munch, munch, munch! Now no one’s tail has to be anyone’s lunch.',
+  'A bit of new fluff starts to grow on his tail. “Just be YOU!” he sings. And they sing it as well!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

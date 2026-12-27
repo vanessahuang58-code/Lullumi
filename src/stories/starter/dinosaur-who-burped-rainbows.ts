@@ -22,22 +22,22 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name}, Lumi, Dream and Gumbo the little dinosaur go to the fair. But the big slide is closed!',
-  'Gumbo is thirsty. He buys a bottle of Rainbow Fizz. “Extra fizzy!” says the sign.',
-  'His tummy rumbles. BUUURP! Out pops a little rainbow. Everyone stares.',
-  'Gumbo holds his breath. Dream pats his back. It doesn’t help at all!',
+  '{name}, Lumi, Dream and Gumbo the little dinosaur go to the fair. They want to go on the big slide. But it’s broken, so it’s closed!',
+  'Gumbo is thirsty. He gets a drink called Rainbow Fizz. It’s full of fizzy bubbles!',
+  'The bubbles make his tummy rumble. BUUURP! A little rainbow comes out of his mouth! Everyone stares.',
+  '“Hold your breath!” says {name}. Gumbo tries it. Dream pats his back. It doesn’t help at all!',
   'BURP! Another rainbow lands on Dream’s ears. Now they are striped!',
-  'BURP! A rainbow lands over the duck pond. The ducks walk across it!',
-  'One duck won’t come down. It likes the red part best. Quack!',
+  'BURP! This rainbow lands over the duck pond, like a bridge. The ducks walk across it!',
+  'One duck won’t come down. It likes to sit on the red part. The red part is warm! Quack!',
   'Lumi climbs on a little rainbow. Whee! It is slippery, like a slide!',
-  'Rainbows everywhere! On the carousel, on the cotton candy, on the mayor’s hat!',
-  'Gumbo hides behind a tent. “I spoiled the fair,” he says sadly.',
-  'Gumbo’s tummy makes the BIGGEST rumble yet. “This one will be huge!”',
-  '{name} remembers Lumi sliding. “Gumbo! Point it at the hill!”',
+  'BURP! BURP! Now there are rainbows all over the fair. There’s one on the mayor’s hat!',
+  'Gumbo hides behind a tent. “I spoiled the fair,” he says sadly. “Nobody is mad,” says {name}. “Look!” Everyone is smiling.',
+  'Then Gumbo’s tummy makes the BIGGEST rumble yet. “Uh-oh. This one will be huge!”',
+  '{name} remembers how Lumi went down the little rainbow, like a slide. “Gumbo! Go up the hill and burp down at the pond!”',
   'BUUUUURP! A giant rainbow goes from the top of the hill to the pond!',
-  'It is a rainbow slide! Everyone slides down. Whee! Splash!',
+  'Now the fair has a big slide again. It’s a rainbow slide! Everyone slides down. Whee! Splash!',
   'The sun goes down. The rainbow slide glows! “I made that,” says Gumbo.',
-  'Now Gumbo says “Excuse me!” after every burp. Even the rainbow ones.',
+  'Now Gumbo says “Excuse me!” when he burps. Even when it’s a rainbow!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

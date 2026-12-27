@@ -21,21 +21,21 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name} and Bramley the bull name clouds on the hill.',
-  'RUMBLE! Bramley shakes. “Big feeling! Breathe in, breathe out.”',
-  'CRACK! Rain! They run into a cave. “NO BULLS,” says a sign.',
-  'A tidy goat glares at them. “OUT! You’re muddy!”',
-  'Poke, poke goes his broom. Bramley breathes in, breathes out.',
-  'Bonk! The goat butts Bramley’s knee. Bramley just waits.',
-  '“The storm is a big trouble,” says Bramley. “He’s a small one.”',
-  'BOOM! The goat sweeps faster and faster. Sweep-sweep-sweep!',
-  '{name} sees the broom shaking. “Are you scared too?”',
-  'BOOM! The goat jumps right onto Bramley’s lap!',
-  'Bramley sings his song. Breathe in, breathe out. The goat sings too.',
-  'The storm goes. A rainbow! “Now, about those pokes,” says Bramley.',
-  '“Sorry,” says the goat. “I poke when I’m scared.”',
-  'He paints a new sign: “BULLS WELCOME IN STORMS!”',
-  'The goat sweeps puddles. Bramley and {name} sing. Still me!',
+  'Bramley is a big, kind bull. {name} and Bramley lie on a hill and look up at the clouds.',
+  'RUMBLE! A storm is coming! Bramley shakes. He sings a song to feel calm. “Big feeling! Breathe in. Breathe out.”',
+  'CRACK! Now it’s raining! They run into a cave. There’s a sign that says NO BULLS. Uh-oh!',
+  'A goat lives in this cave, and it’s very clean. “OUT!” he says. “You’re a bull, and you’re all muddy!”',
+  'The goat pokes Bramley with his broom. Poke, poke! Bramley gets mad. But he breathes in, and he breathes out.',
+  'Bonk! Now the goat bumps Bramley’s knee. Bramley is much bigger! He could push the goat away. But he doesn’t.',
+  '“The storm is a big problem,” says Bramley. “The goat is just a little problem. It can wait.”',
+  'BOOM! The goat sweeps faster and faster. Sweep, sweep, sweep! But the floor is already clean.',
+  '{name} sees that his broom is shaking. “Are you scared of the storm too?” asks {name}. “NO,” says the goat.',
+  'BOOM! The goat jumps right into Bramley’s lap! He WAS scared!',
+  'Bramley sings his song. “Big feeling! Breathe in. Breathe out.” The goat sings it too. Now he stops shaking.',
+  'The storm goes away. Look, a rainbow! “Now,” says Bramley. “Why did you poke me?”',
+  '“I’m sorry,” says the goat. “When I’m scared, I poke.” Bramley isn’t mad. He gets scared too.',
+  'The goat makes a new sign for his cave. It says BULLS CAN COME IN WHEN IT STORMS!',
+  'The goat sweeps up the puddles. {name} and Bramley sing. The big feeling is gone, and they’re all friends.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

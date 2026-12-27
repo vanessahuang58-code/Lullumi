@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Strange whistles come from Kittiwake Bay. Wheee-oo-ip! Again and again.',
-  'Captain Juno the pelican and Detective {name} take the case.',
-  '“A secret code!” says Juno. “From a secret submarine!”',
-  'Clue one: the whistle is always the same. Up, swoop, down, up.',
-  'Clue two: Pfoosh! A fin, and a puff of air. A dolphin!',
-  'Clue three: it’s a baby dolphin, all alone in the rocky cove.',
-  '“Each dolphin has its own whistle,” says {name}. “It’s calling for Mum!”',
-  'Out in the bay, Mum is looking. But the boats are too loud!',
-  'Juno pulls a bell out of her beak. Ding-ding! Engines off!',
-  'Wheee-oo-ip! Mum hears! She whistles back and zooms to the cove.',
-  'Mum and baby, nose to nose. Case closed!',
-  'SPLASH! A dolphin thank-you! Out of Juno’s beak falls… a crab?',
+  'There’s a funny sound by the sea. Wheee-oo-ip! Then again. Wheee-oo-ip! What is it?',
+  '{name} is a detective. Captain Juno is a pelican. That’s a bird with a very big beak. She keeps lots of things in it! They will find out.',
+  '“I think it’s a secret code,” says Juno. “Somebody is sending a message!” They look for clues.',
+  'Here’s the first clue. The sound is the same every time. It goes up, then down, then up.',
+  'Here’s another clue. Pfoosh! Something comes up out of the water. It has a fin. It’s a dolphin! Dolphins can whistle!',
+  'Here’s one more clue. It’s only a baby. And it’s all alone.',
+  '“Each dolphin has its own whistle,” says {name}. “It’s just like a name. This baby is calling its mum! It’s saying, ‘Here I am!’”',
+  'The mum is out in the sea. She’s looking for her baby. But the boats are so loud that she can’t hear the whistle!',
+  'Juno has a bell in her beak! Ding-ding! “Please turn off your boats!” All the boats stop. Now it’s quiet.',
+  'Wheee-oo-ip! Now the mum can hear it! She whistles back and swims to her baby as fast as she can.',
+  'The mum and the baby touch noses. They’re together again! The detectives did it!',
+  'The dolphins jump up high to say thank you. SPLASH! Juno’s beak fills with water. And out comes a very surprised crab!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

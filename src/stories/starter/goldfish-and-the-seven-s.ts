@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'It’s spring! It’s Nowruz, the Persian New Year!',
-  'Darya’s table has seven special things for luck.',
-  'Crunch! Lumi has eaten the lucky apple!',
-  '“Now there are only six!” says Darya.',
-  'There are no more apples. The shops are closed!',
-  'A sock? A spoon? “No!” laughs Grandma.',
-  'The New Year starts in five minutes!',
-  '{name} sees the purple flower on the table.',
-  'The flower is special too! Now there are seven!',
-  '“Nowruz mobarak!” Happy New Year! Hugs!',
-  'They eat sweets and visit Great-Grandpa.',
-  'Grandma gives Lumi an apple, just for Lumi!',
+  '{name} and Lumi visit Darya. It’s spring, and it’s Nowruz! That’s the Persian New Year.',
+  'Darya puts seven special things on a table for good luck. In her language, all seven names start with S. One of them is an apple.',
+  'Crunch! Oh no! Lumi ate the lucky apple!',
+  '“Now there are only six!” says Darya. “We need seven!”',
+  'They look for one more apple. There are no apples in the house. And the shops are closed!',
+  'Lumi brings a sock. {name} brings a spoon. “No!” laughs Grandma. “It has to start with S in our language!”',
+  'Tick, tock! The New Year starts in five minutes! What can they do?',
+  '{name} looks at the table. There’s a purple flower on it. Darya said its name before. It’s called sonbol!',
+  '“Sonbol starts with S!” says Darya. The flower can be number seven! Now they have all seven!',
+  'Ding! It’s the New Year! “Nowruz mobarak!” they say. That means “Happy New Year!” Everyone hugs.',
+  'They eat sweets. Then they go to visit Great-Grandpa.',
+  'Grandma has an apple in her bag. “This one is just for Lumi,” she says. Crunch!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

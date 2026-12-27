@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Dear {name}, there is treasure in the orchard! Love, Grandpa',
-  'Treasure? I am resting my eyes. Wake me. Lumbert',
-  'PLAN: 1. Dig. 2. Wake Lumbert. 3. Snacks. Hortense',
-  'DEAR {name}! I FOUND A SPADE! Crash! Sorry, duck. Dibble',
-  'Hello from the Rings! The ice cream floats! Love, Grandpa',
-  'Dig report: a spoon, a welly, a worm. No treasure.',
-  'Shh. I dug today. I like digging! Lumbert',
-  'Look! The dug trees have the most blossom! Love, {name}',
-  'WE DUG EVERYTHING! NO TREASURE! I am all mud. Dibble',
-  'Coming home soon! How are my trees? Love, Grandpa',
-  'WOBBLEBERRIES FOR SALE! Huge! Juicy! SO many! Hortense',
-  'I’m home! The digging was the treasure. Love, Grandpa',
+  '“Dear {name}, I’m on a trip in space! There’s a treasure under my fruit trees. But I forget where! Love, Grandpa.”',
+  '“Dear {name}, That’s nice. But I’m taking a nap. Wake me up when you find it. From Lumbert.”',
+  '“Here’s my plan. One, dig. Two, wake up Lumbert. Three, eat snacks. From Hortense.”',
+  '“DEAR {name}! I FOUND A SHOVEL! NOW WE CAN DIG! From Dibble.”',
+  '“Hello from space! My ice cream floats up here! Did you find the treasure yet? Love, Grandpa.”',
+  '“We dug and dug by the trees. We found a spoon, a boot and a worm. No treasure yet. From Hortense.”',
+  '“Dear {name}, Shh! I didn’t nap today. I dug! And I like it! From Lumbert.”',
+  '“Dear diggers, Look at the trees! The ones we dug around have the most flowers! Love, {name}.”',
+  '“WE DUG EVERYWHERE! THERE’S NO TREASURE! I’M ALL MUDDY! From Dibble.”',
+  '“Dear {name}, I’m coming home soon. How are my fruit trees? Love, Grandpa.”',
+  '“Come and buy our fruit! It’s big, and there’s so much of it! From Hortense.”',
+  '“I’m home! You dug up the dirt, and that helped my trees grow. So all this fruit is the treasure! Love, Grandpa.”',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
