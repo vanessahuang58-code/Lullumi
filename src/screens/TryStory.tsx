@@ -87,7 +87,7 @@ export function TryStory() {
       <Screen.Screen options={{ title: 'Try your own story' }} />
       {/* A new page for each place, so it opens at its top. */}
       <BandPage key={place}>
-        <Band ground="sky">
+        <Band ground="sky" underBar>
           {place === 'make' ? (
             <Maker
               hero={hero}

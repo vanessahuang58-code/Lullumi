@@ -52,6 +52,8 @@ export const brand = {
   violetGlow: 'rgba(108, 92, 231, 0.45)',
   /** The music button's dark glass. */
   noteGlass: 'rgba(52, 42, 116, 0.86)',
+  /** Behind the row that stays at the top of a page. */
+  barGlass: 'rgba(27, 23, 72, 0.98)',
   /** The shade a glass pane casts on the sky. */
   nightShadow: 'rgba(27, 23, 72, 0.4)',
 } as const;

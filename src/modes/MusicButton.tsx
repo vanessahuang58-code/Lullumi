@@ -1,9 +1,9 @@
 import { useController } from '@data-client/react';
 import { a11yState, Pressable, Text } from '@reactive/silk-native';
 import { Link } from 'expo-router';
-import type { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 
+import { useSignedIn } from '@/account/useSignedIn';
 import { brand } from '@/theme/palette';
 
 import { saveModeSettings } from './settings';
@@ -36,8 +36,13 @@ export function MusicButton() {
   );
 }
 
-/** Opens Settings, which starts with a question for grown-ups. */
-function SettingsButton() {
+/**
+ * Opens Settings, which starts with a question for grown-ups. Only for a
+ * family with an account, to keep a visitor's first look simple: they find
+ * Settings at the foot of the front page.
+ */
+export function SettingsButton() {
+  if (!useSignedIn()) return null;
   return (
     <Link href="/grown-ups" asChild>
       <Pressable accessibilityRole="link" accessibilityLabel="Settings" style={styles.button}>
@@ -49,11 +54,10 @@ function SettingsButton() {
   );
 }
 
-/** Settings and music in a page's top right corner. Goes after the content, so the page's own controls come first. `children` go beside them. */
-export function MusicCorner({ children }: { readonly children?: ReactNode }) {
+/** Settings and music in a page's top right corner. Goes after the content, so the page's own controls come first. */
+export function MusicCorner() {
   return (
     <View style={styles.corner}>
-      {children}
       <SettingsButton />
       <MusicButton />
     </View>

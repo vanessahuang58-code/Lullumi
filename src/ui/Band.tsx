@@ -6,6 +6,7 @@ import { brand } from '@/theme/palette';
 import { themes } from '@/theme/themes';
 
 import { VineColumn } from './VineColumn';
+import { topBarHeight } from './topBarHeight';
 import { fluid } from './wide';
 
 /** Each band's ground, and the scheme whose words read well on it at any hour. */
@@ -28,18 +29,27 @@ const grounds = {
 export function Band({
   ground,
   vines = false,
+  underBar = false,
   children,
 }: {
   readonly ground: keyof typeof grounds;
   /** Vines climbing the page's two edges. */
   readonly vines?: boolean;
+  /** The page's first band, which starts below the row that stays at the top. */
+  readonly underBar?: boolean;
   readonly children: ReactNode;
 }) {
   const { scheme, color, image }: (typeof grounds)[typeof ground] & { image?: string } =
     grounds[ground];
   return (
     <SilkProvider theme={themes[scheme]}>
-      <View style={[styles.band, { backgroundColor: color, backgroundImage: image }]}>
+      <View
+        style={[
+          styles.band,
+          underBar && styles.belowBar,
+          { backgroundColor: color, backgroundImage: image },
+        ]}
+      >
         {vines ? (
           <>
             <VineColumn side="left" />
@@ -62,5 +72,6 @@ const styles = StyleSheet.create({
     paddingVertical: 56,
     overflow: 'hidden',
   },
+  belowBar: { paddingTop: topBarHeight },
   column: { width: '100%', maxWidth: fluid(1080, 88, 1560), gap: 28 },
 });
