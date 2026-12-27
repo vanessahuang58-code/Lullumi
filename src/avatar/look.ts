@@ -282,7 +282,8 @@ export function surprise(
     };
   // Mostly plain cloth, so a pattern is a treat.
   const pattern = (count: number) => (random() < 0.35 ? any(count) : 0);
-  const outfit = other(freeOutfits(look.kid), look.outfit);
+  const free = freeOutfits(look.kid);
+  const outfit = free[other(free.length, free.indexOf(look.outfit))]!;
   const loose = looseBottoms(look.kid);
   return {
     ...look,

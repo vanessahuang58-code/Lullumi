@@ -23,7 +23,6 @@ import {
   bottomWith,
   clothPatterns,
   companions,
-  freeOutfits,
   kidLayers,
   kids,
   markingsFor,
@@ -121,7 +120,9 @@ describe('kid layers', () => {
     for (const kid of kids) {
       expect(kidSheets[kid].hair).toHaveLength(kidLayers[kid].hair.length);
       expect(kidSheets[kid].hairUnderHat).toHaveLength(kidLayers[kid].hair.length);
-      expect(kidSheets[kid].tops).toHaveLength(freeOutfits(kid));
+      expect(kidSheets[kid].tops).toHaveLength(
+        kidLayers[kid].outfits.filter(({ like }) => !like).length,
+      );
       expect(kidSheets[kid].bottoms).toHaveLength(kidLayers[kid].bottoms.length);
     }
   });
@@ -192,6 +193,14 @@ describe('surprise', () => {
         expect(outfit.accessories).toEqual(look.accessories);
         expect(AvatarLook.process(outfit)).toMatchObject(outfit);
       }
+  });
+
+  it('never gives away a shop or prize outfit', () => {
+    for (const kid of kids)
+      kidLayers[kid].outfits.forEach((_, outfit) => {
+        const got = surprise({ ...startingLook(kid), outfit }, 'outfit', () => 0.999).outfit;
+        expect(kidLayers[kid].outfits[got]!.from).toBeUndefined();
+      });
   });
 });
 

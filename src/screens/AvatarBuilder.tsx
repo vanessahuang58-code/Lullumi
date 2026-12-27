@@ -736,6 +736,13 @@ function KidChoices({
       );
     }
     case 'Shoes': {
+      const outfit = layers.outfits[look.outfit]!;
+      if (outfit.shod)
+        return (
+          <Text role="body" style={styles.ownColors}>
+            {`The ${outfit.name.toLowerCase()} set comes with its own shoes.`}
+          </Text>
+        );
       return (
         <>
           <Choices

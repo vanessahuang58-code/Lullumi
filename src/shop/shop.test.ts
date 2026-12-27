@@ -49,7 +49,8 @@ describe('the shop', () => {
 
   it('draws a shop outfit from the painted one, also with full hands', () => {
     for (const kid of kids)
-      for (let i = freeOutfits(kid); i < kidLayers[kid].outfits.length; i++) {
+      for (let i = 0; i < kidLayers[kid].outfits.length; i++) {
+        if (freeOutfits(kid).includes(i)) continue;
         expect(topHolding(kid, i).sheet).toBeDefined();
         expect(strapOver(kid, i).box).toBeDefined();
         expect(wearOutfit(startingLook(kid), i).outfit).toBe(i);
@@ -85,8 +86,10 @@ describe('what the builder offers', () => {
     expect(ownHairColors([])).toHaveLength(freeHairColors);
     expect(ownHairColors(['hair:Neon pink'])[0]).toBe(pink);
     for (const kid of kids) {
-      expect(ownOutfits(kid, [])).toHaveLength(freeOutfits(kid));
-      expect(ownOutfits(kid, ['outfit:Sea captain outfit'])).toHaveLength(freeOutfits(kid) + 1);
+      expect(ownOutfits(kid, [])).toEqual(freeOutfits(kid));
+      expect(ownOutfits(kid, ['outfit:Sea captain outfit'])).toHaveLength(
+        freeOutfits(kid).length + 1,
+      );
     }
   });
 
