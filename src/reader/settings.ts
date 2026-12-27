@@ -1,5 +1,6 @@
 import { Endpoint, Entity } from '@data-client/endpoint';
 
+import { echoSizes, echoWaits, type EchoSize, type EchoWait } from '@/reading/echo';
 import { passLevels, type PassLevel } from '@/reading/match';
 import { gradeForVersion, stretchAvailable } from '@/stories/starter/reading';
 import {
@@ -48,6 +49,11 @@ export class ReaderSettings extends Entity {
   readonly passLevel: PassLevel = 'try';
   /** Read-aloud turns in bedtime books too; off keeps Night mode calm. */
   readonly readAloudAtBedtime: boolean = false;
+  /** "Repeat after me": how much is read at a time, and how long the child has to say it. */
+  readonly echoSize: EchoSize = 'few';
+  readonly echoWait: EchoWait = 'normal';
+  /** Whether those two were asked already: they are asked once, then kept for every book. */
+  readonly echoAsked: boolean = false;
 
   static override key = 'ReaderSettings';
 
@@ -77,6 +83,9 @@ export class ReaderSettings extends Entity {
       ...(typeof input.readAloudAtBedtime === 'boolean' && {
         readAloudAtBedtime: input.readAloudAtBedtime,
       }),
+      ...(echoSizes.includes(input.echoSize!) && { echoSize: input.echoSize }),
+      ...(echoWaits.includes(input.echoWait!) && { echoWait: input.echoWait }),
+      ...(typeof input.echoAsked === 'boolean' && { echoAsked: input.echoAsked }),
     };
   }
 }
@@ -108,6 +117,9 @@ export type ReaderSettingsValues = Pick<
   | 'readAloudWhat'
   | 'passLevel'
   | 'readAloudAtBedtime'
+  | 'echoSize'
+  | 'echoWait'
+  | 'echoAsked'
 >;
 
 /** The child's part of the settings, which setup asks for. */
