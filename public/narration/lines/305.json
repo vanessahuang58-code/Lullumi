@@ -1,0 +1,8 @@
+{
+"It smiles.": ["97a06f417bbb"],
+"To hold from above so it dangles.": ["50927c68a428"],
+"To take hold of quickly.": ["4b6139bb432a"],
+"{name} hugs him tight and reaches the off button on his back.": ["{name}", 0.02, "51de4fe37ceb"],
+"“I'm sorry,” says {name}, and opens every jar.": ["45106a8f4c78", 0.02, "{name}", 0.15, "079c7f6253ff"],
+"": []
+}

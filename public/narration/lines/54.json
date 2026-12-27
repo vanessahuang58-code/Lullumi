@@ -1,0 +1,8 @@
+{
+"The stars jiggle and the whole town wakes up.": ["9f4cb0b6ae23"],
+"To go away.": ["176c0af1a066"],
+"mystery": ["1294d1f5a1b4"],
+"{name} hides the dinosaur in a laundry basket.": ["{name}", 0.02, "ac9009f22c7d"],
+"“Goodnight, {name},” it twinkles.": ["22b3f0c28faf", 0.15, "{name}", 0.15, "be4d7b8d9d0e"],
+"": []
+}

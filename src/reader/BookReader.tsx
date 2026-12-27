@@ -29,7 +29,7 @@ import { canPrint } from '@/print/printBook';
 import { PrintSetup } from '@/print/PrintSetup';
 import type { Narration } from '@/reading/recordedVoice';
 import { hush, isSpeaking, narrateAs, say } from '@/reading/speech';
-import { useStoryteller } from '@/reading/useStoryteller';
+import { useRecordings, useStoryteller } from '@/reading/useStoryteller';
 import { countBookRead, countWordsMet } from '@/reading/vocab';
 import { canSave, getWordBank, meetSavedWords, toggleSavedWord } from '@/reading/wordBank';
 import { spokenWord } from '@/reading/words';
@@ -400,6 +400,16 @@ function BookFlow({
   // ...and the next page waits until it has.
   const hearing = narration !== undefined && next !== undefined && !heardSteps.has(current);
 
+  // The page showing and the one after it, with `{name}` still in place.
+  const soon = shown
+    .slice(current, current + 2)
+    .map((step) => {
+      if (step.kind !== 'page') return '';
+      const line = pickedLine(story, step.page, progress.picks) ?? '';
+      return `${line} ${story.text[version.age][version.level][step.page]!}`;
+    })
+    .join('\n');
+
   /** The words of a page as read aloud: an answer's line, then the page's own words. */
   function pageWords(page: number): string {
     const line = pickedLine(story, page, progress.picks);
@@ -577,6 +587,7 @@ function BookFlow({
         page={steps.slice(0, current).filter((step) => step.kind === 'page').length}
         pages={pages.length}
         text={narration}
+        soon={english ? soon : ''}
         language={language}
         at={current}
         replay={replay}
@@ -610,6 +621,7 @@ function Narrator({
   page,
   pages,
   text,
+  soon,
   language,
   at,
   replay,
@@ -617,6 +629,8 @@ function Narrator({
 }: Narration & {
   /** The words to read; nothing is read while this is left out. */
   readonly text: string | undefined;
+  /** The words it may be asked for soon, as written, so its voice can start at once. */
+  readonly soon: string;
   readonly language: Language;
   /** Which step is showing, so the same words on a new page are read again. */
   readonly at: number;
@@ -630,6 +644,7 @@ function Narrator({
     () => narrateAs({ time, name, nameSound, page, pages }),
     [time, name, nameSound, page, pages],
   );
+  useRecordings(soon, true);
   useEffect(() => {
     if (text === undefined) return;
     let live = true;

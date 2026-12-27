@@ -3,7 +3,7 @@ import { Button, Card, Inline, Input, Stack, Text } from '@reactive/silk-native'
 import { useRef, useState } from 'react';
 
 import { useGrownUpQuestion } from '@/family/useGrownUpQuestion';
-import { nameSlug } from '@/reading/recorded';
+import { nameSlot, nameSlug } from '@/reading/recorded';
 import { sayName } from '@/reading/recordedVoice';
 import { hush, say } from '@/reading/speech';
 import { useRecordings } from '@/reading/useStoryteller';
@@ -28,7 +28,8 @@ export function NameSoundBox({ name, value, onChange, grownUpHere = false }: Nam
   const ctrl = useController();
   const typed = name.trim();
   const kept = value?.name === typed ? value.sound : undefined;
-  useRecordings();
+  // Nothing to read here but the name.
+  useRecordings(nameSlot, true);
   const [step, setStep] = useState<Step>({ at: 'asleep' });
   const [problem, setProblem] = useState<string>();
   const recording = useRef<AbortController>(undefined);

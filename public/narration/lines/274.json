@@ -1,0 +1,8 @@
+{
+"Making a crunching sound when you bite.": ["08ae68c66b1e"],
+"What you say when you feel bad about something.": ["e4c6959ca2ef"],
+"shark": ["96c7757dbcb5"],
+"{name} wraps the blanket around them both and points to the sky.": ["{name}", 0.02, "f922b5ad3df3"],
+"“I think your family is looking for you,” {name} says.": ["7a57b8e8b945", 0.02, "{name}", 0.02, "424b2efe4e6d"],
+"": []
+}

@@ -9,9 +9,14 @@ Usage:
   python3 scripts/narration/record.py lines <lines.json> <out dir> [shard/of]
   python3 scripts/narration/record.py names <names.json> <out dir> [shard/of]
   python3 scripts/narration/record.py sounds <lines.json>
-  python3 scripts/narration/record.py pack <lines.json> <names.json> <out dir>
-Shards (0/4, 1/4 ...) share the work between processes. `pack` writes what the app reads:
-<out dir>/heart/*.mp3, <out dir>/heart/names/<n>.json and <out dir>/manifest.json.
+  python3 scripts/narration/record.py pack <out dir> public/narration <lines.json>...
+  python3 scripts/narration/record.py keep public/narration <lines.json>...
+Shards (0/4, 1/4 ...) share the work between processes. `pack` adds what is recorded so far, of
+the sentences in the lists and of all names, to what the app has: heart/*.mp3, the names'
+heart/names/<n>.json, <n>-s.json and <n>-end.json, and the lists of them, lines/<n>.json and
+names.json. Run it as often as there is more; a sentence recorded again takes the place of the
+old one. `keep` drops every sentence that is in none of the lists, which must then hold all the
+app says.
 
 How a word sounds can depend on its sentence ("monsters live inside", "a live dinosaur"), and the
 recognizer can't hear a mistake there, since both are spelled the same. sounds.json holds those
@@ -31,7 +36,7 @@ out. The stand-ins start and end on a stopped breath, so the cuts fall in silenc
 cut the same way out of a sentence, and once more as a sentence's last word. Names are saved
 many to a file, so the file a page asks for never tells the site the child's name.
 """
-import base64, collections, difflib, hashlib, itertools, json, os, re, subprocess, sys, unicodedata
+import base64, collections, difflib, glob, hashlib, itertools, json, os, re, shutil, subprocess, sys, unicodedata
 
 import numpy as np
 import sherpa_onnx
@@ -49,6 +54,8 @@ NAME = '{name}'
 STAND_INS = ('Pat', 'Kate', 'Kit')
 # How many names share a file, in the order of the list, most common first.
 NAMES_PER_FILE = 50
+# How many files the list of sentences is split into, as lineFiles in recorded.ts.
+LINE_FILES = 1024
 
 SOUNDS = json.load(open(f'{os.path.dirname(os.path.abspath(__file__))}/sounds.json'))
 # A word that always sounds the same may have an s after it; the others are listed with theirs.
@@ -57,7 +64,8 @@ LISTED = re.compile(rf"""\b(?:(?:{'|'.join(SOUNDS['words'])})(?=(?:'?s)?\b)
                        |(?-i:{'|'.join(SOUNDS['names'])})(?=(?:'s)?\b))""", re.I | re.X)
 # Sentences to say before and after a short line, with the words next to it.
 AROUND = (('Here we go.', 'go', 'Then we went home.', 'then'),
-          ('This is the book.', 'book', 'After that, we played.', 'after'))
+          ('This is the book.', 'book', 'After that, we played.', 'after'),
+          ('The story goes on.', 'on', 'Now turn the page.', 'now'))
 
 _loaded = {}
 
@@ -432,38 +440,102 @@ def name_sounds(name):
     return ' '.join(ARPABET[sound] for sound in re.findall('|'.join(ARPABET), said))
 
 
-def pack(sentences, names, out):
-    """Writes the manifest and the names' files from what was recorded so far."""
-    recorded = {}
+def line_file(sentence):
+    """Which file of the list holds a sentence, as lineFile in recorded.ts."""
+    value = 2166136261
+    units = sentence.encode('utf-16-le')
+    for at in range(0, len(units), 2):
+        value = (value ^ int.from_bytes(units[at:at + 2], 'little')) * 16777619 % 2 ** 32
+    return f'lines/{value % LINE_FILES}.json'
+
+
+def packed_lines(app):
+    """Every sentence the app's list has, with its pieces."""
+    return {sentence: pieces for path in glob.glob(f'{app}/lines/*.json')
+            for sentence, pieces in json.load(open(path)).items() if sentence}
+
+
+def write_lines(lines, app):
+    """Writes the app's list, a sentence to a line, and drops the recordings no sentence uses."""
+    files = {f'lines/{at}.json': {} for at in range(LINE_FILES)}
+    for sentence in sorted(lines):
+        files[line_file(sentence)][sentence] = lines[sentence]
+    os.makedirs(f'{app}/lines', exist_ok=True)
+    for path, some in files.items():
+        with open(f'{app}/{path}', 'w') as file:
+            file.write('{\n')
+            # The empty last entry has every other line end in a comma, so that git's union
+            # merge (see .gitattributes) can put sentences that two branches add together.
+            for sentence, pieces in some.items():
+                file.write(f'{json.dumps(sentence, ensure_ascii=False)}: {json.dumps(pieces, ensure_ascii=False)},\n')
+            file.write('"": []\n}\n')
+    used = {f'{piece}.mp3' for pieces in lines.values() for piece in pieces
+            if isinstance(piece, str) and NAME not in piece}
+    there = {os.path.basename(path) for path in glob.glob(f'{app}/heart/*.mp3')}
+    for name in there - used:
+        os.remove(f'{app}/heart/{name}')
+    print(len(lines), 'sentences;', len(there - used), 'unused recordings dropped;',
+          len(used - there), 'missing', *sorted(used - there)[:3])
+
+
+def pack(out, app, sentences):
+    """Adds what was recorded so far, of these sentences and all names, to what the app has."""
+    lines = packed_lines(app)
+    added = 0
+    os.makedirs(f'{app}/heart/names', exist_ok=True)
     for sentence in sentences:
         path = f'{out}/work/lines/{clip_id(sentence, 0)}.json'
-        if os.path.exists(path):
-            recorded[sentence] = json.load(open(path))
-    names = [n for n in names if os.path.exists(f'{out}/work/names/{name_slug(n)}.json')]
-    os.makedirs(f'{out}/heart/names', exist_ok=True)
-    seen = set()
-    for at in range(0, len(names), NAMES_PER_FILE):
-        clips = {}
-        for slug in map(name_slug, names[at:at + NAMES_PER_FILE]):
-            # Two spellings can share a slug (Zoe, Zoë); the app looks in the first one's file.
-            if slug not in seen:
-                clips.update(json.load(open(f'{out}/work/names/{slug}.json')))
-            seen.add(slug)
-        json.dump(clips, open(f'{out}/heart/names/{at // NAMES_PER_FILE}.json', 'w'), indent=0)
-    json.dump({'sentences': recorded, 'names': names, 'namesPerFile': NAMES_PER_FILE},
-              open(f'{out}/manifest.json', 'w'), ensure_ascii=False, separators=(',', ':'))
-    # Best known first, so of two that sound the same the listener offers that one.
-    sounds = {}
-    for name in names:
-        sounds.setdefault(name_slug(name), name_sounds(name))
-    json.dump(sounds, open(f'{out}/name-sounds.json', 'w'), separators=(',', ':'))
-    print(len(recorded), 'of', len(sentences), 'sentences,', len(names), 'names')
+        if not os.path.exists(path):
+            continue
+        lines[sentence] = json.load(open(path))
+        added += 1
+        for piece in lines[sentence]:
+            if isinstance(piece, str) and NAME not in piece:
+                shutil.copy(f'{out}/heart/{piece}.mp3', f'{app}/heart/{piece}.mp3')
+    print(added, 'of', len(sentences), 'sentences added')
+    write_lines(lines, app)
+    pack_names(out, app)
+
+
+def pack_names(out, app):
+    """Adds the recorded names; each keeps its place in the list, which tells its file."""
+    path = f'{app}/names.json'
+    names = json.load(open(path))['names'] if os.path.exists(path) else []
+    at = {name_slug(name): i for i, name in enumerate(names)}
+    files = collections.defaultdict(dict)
+    for recorded in sorted(glob.glob(f'{out}/work/names/*.json')):
+        slug = os.path.basename(recorded)[:-len('.json')]
+        if slug not in at:
+            at[slug] = len(names)
+            names.append(slug)
+        # Each way to say the name has a file of its own, as a page seldom needs them all.
+        for key, mp3 in json.load(open(recorded)).items():
+            files[f'{at[slug] // NAMES_PER_FILE}{key[len(slug):]}'][key] = mp3
+    for shared, clips in files.items():
+        shared = f'{app}/heart/names/{shared}.json'
+        before = json.load(open(shared)) if os.path.exists(shared) else {}
+        json.dump({**before, **clips}, open(shared, 'w'), indent=0)
+    with open(path, 'w') as file:
+        json.dump({'names': names, 'namesPerFile': NAMES_PER_FILE}, file, ensure_ascii=False,
+                  separators=(',', ':'))
+        file.write('\n')
+    # What the name listener looks a name up by, in the list's order.
+    with open(f'{app}/name-sounds.json', 'w') as file:
+        # Two spellings can share a slug (Zoe, Zoë); the first is the one with a recording.
+        first = {}
+        for name in names:
+            first.setdefault(name_slug(name), name_sounds(name))
+        json.dump(first, file, separators=(',', ':'))
+    print(len(names), 'names')
 
 
 def main():
     what, *args = sys.argv[1:]
     if what == 'pack':
-        return pack(json.load(open(args[0])), json.load(open(args[1])), args[2])
+        return pack(*args[:2], [s for path in args[2:] for s in json.load(open(path))])
+    if what == 'keep':
+        wanted = {s for path in args[1:] for s in json.load(open(path))}
+        return write_lines({s: p for s, p in packed_lines(args[0]).items() if s in wanted}, args[0])
     if what == 'sounds':
         return show_sounds(json.load(open(args[0])))
     items, out = json.load(open(args[0])), args[1]

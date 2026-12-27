@@ -1,0 +1,9 @@
+{
+"Happy Diwali, and goodnight.": ["1db6ac6ff87e"],
+"The neighbors love the pancakes!": ["c0fe0a92ca04"],
+"Yum!": ["71dcaf489707"],
+"{name} picks them, one, two, three!": ["{name}", 0.02, "2a14ebcd665e"],
+"“We must get it before sunrise!”": ["c56c9e6808b5"],
+"“Wow, a real dinosaur!” says {name}.": ["e447be532d3a", 0.02, "{name}."],
+"": []
+}

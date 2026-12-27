@@ -1,0 +1,10 @@
+{
+"A small, smooth stone.": ["14579c35b1a0"],
+"Its doors squeak, its round windows glow, and its curly chimney whistles funny little songs.": ["9ea9547d6a76"],
+"She puffs up big.": ["b506230239c4"],
+"That says “monkey”.": ["5dcb939a4732"],
+"What Dot, Dash & Dusk is like.": ["2b4bbcd47b57"],
+"“Hello, {name}.": ["91097de2222f", 0.15, "{name}."],
+"“The wind blew our lullaby away!": ["f61e4620e22e"],
+"": []
+}

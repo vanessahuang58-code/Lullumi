@@ -1,0 +1,11 @@
+{
+"A ribbon of golden light spreads down the street, up the steps and onto the rooftops!": ["7ebb02296988"],
+"A twisty knot.": ["af764d73ecce"],
+"Back home, {name} snuggles under a cozy patchwork quilt.": ["0784a57af0a0", 0.15, "{name}", 0.02, "c1949b92d0ad"],
+"The forest glows again!": ["3320d37c7cfe"],
+"Then a smiling cloud fairy with little curly horns floats down, pulling a basket.": ["6b0f44ed6caf"],
+"To cuddle up close and cozy.": ["f4883314e68e"],
+"{name} and Pablo build a flamingo costume with a long neck and stilts for the Bird Contest.": ["{name}", 0.02, "055a07200c49"],
+"{name} gives him a pair of warm socks instead.": ["{name}", 0.03, "43064d4c278f"],
+"": []
+}

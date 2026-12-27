@@ -1,0 +1,7 @@
+{
+"At the park, there are big footprints.": ["ef3dde4dd568"],
+"But in the town square, the giant golden dragon isn't there!": ["827c244fdc5a"],
+"{name} opens a big cardboard box covered in “This Way Up” arrows.": ["{name}", 0.02, "0d473e727e43"],
+"“Um, please make breakfast,” {name} tries.": ["3c5cf4840b0c", 0.02, "{name}", 0.02, "aec29cecd170"],
+"": []
+}

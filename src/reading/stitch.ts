@@ -1,3 +1,4 @@
+import { fetchOnce } from './fetchOnce';
 import type { Clip } from './recorded';
 
 /** Joins recordings into one, so nothing has to load, and leave a gap, between them. */
@@ -87,16 +88,26 @@ export async function recordingOf(
   return wav(stitch(pieces), volume);
 }
 
+/** How long a file of names may take: longer than a page waits, so a later page can say the name. */
+const namesMs = 60_000;
+
+/** The names' recordings in a shared file, each an mp3 in base64. */
+export async function namesIn(url: string): Promise<Readonly<Record<string, string>>> {
+  return (await fetchOnce(url, namesMs)) as Readonly<Record<string, string>>;
+}
+
 /** A clip's mp3: a file of its own, or one of the names in a shared file (see `Clip.key`). */
 async function bytesOf(
   { file, key }: Clip,
   folder: string,
   signal: AbortSignal,
 ): Promise<ArrayBuffer> {
-  const response = await fetch(`${folder}${file}`, { signal });
-  if (!response.ok) throw new Error(`No recording ${file}`);
-  if (key === undefined) return response.arrayBuffer();
-  const mp3 = ((await response.json()) as Readonly<Record<string, string>>)[key];
+  if (key === undefined) {
+    const response = await fetch(`${folder}${file}`, { signal });
+    if (!response.ok) throw new Error(`No recording ${file}`);
+    return response.arrayBuffer();
+  }
+  const mp3 = (await namesIn(`${folder}${file}`))[key];
   // Not the name itself, which could end up in an error report.
   if (mp3 === undefined) throw new Error(`A name is missing from ${file}`);
   return Uint8Array.from(atob(mp3), (byte) => byte.charCodeAt(0)).buffer;

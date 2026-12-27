@@ -1,0 +1,8 @@
+{
+"A grandma is sweeping her doorstep with a long broom.": ["d38a780c5ab3"],
+"When the street is sparkling, {name} spots her there and picks her up gently.": ["49b13a1abdad", 0.15, "{name}", 0.02, "fbe9706b2e5d"],
+"When {name} reaches in to retrieve it, golden sparkles swirl all around.": ["47291e11b3cf", 0.02, "{name}", 0.02, "b462872a6d4c"],
+"{name} feels scared, but takes a deep breath and taps the giant's nose.": ["{name}", 0.02, "6c91e69a7171"],
+"“I don't like jars!”": ["c22605d1d69c"],
+"": []
+}

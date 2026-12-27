@@ -1,0 +1,6 @@
+{
+"A short, high sound, like a little machine makes.": ["a4302dae30a3"],
+"{name} and the cloud fairy lie on the soft grass, pointing out shapes in the drifting clouds.": ["{name}", 0.02, "83c255557b1e"],
+"“Hello, Mabel,” {name} whispers, and Mabel whispers back, “Hello…": ["74089019e219", 0.02, "{name}", 0.02, "a848186ba98d"],
+"": []
+}

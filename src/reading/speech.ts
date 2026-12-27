@@ -2,7 +2,14 @@ import * as Speech from 'expo-speech';
 
 import type { Language } from '@/language/language';
 
-import { clipsPlaying, partsOf, playClips, recordingsPending, stopClips } from './recordedVoice';
+import {
+  clipsPlaying,
+  loadMs,
+  partsOf,
+  playClips,
+  prepareNarration,
+  stopClips,
+} from './recordedVoice';
 import { tokens } from './words';
 
 export { narrateAs } from './recordedVoice';
@@ -25,7 +32,9 @@ export function say(
     if (turn === sayings) hush();
   };
   const deviceOnly = slow || language !== 'en';
+  const pending = deviceOnly ? undefined : prepareNarration(text);
   const ends = onDone && endOnce(onDone, sayingMs(text, slow, language));
+  if (pending) ends?.wait(loadMs);
   const speak = (voice?: string) => {
     const parts = deviceOnly ? [{ words: text }] : partsOf(text);
     const sayFrom = (at: number) => {
@@ -46,11 +55,12 @@ export function say(
         });
       if (part.clips === undefined) withDevice();
       else {
+        ends?.wait(loadMs);
         playClips(part.clips, {
           onDone: next,
           // Recordings that can't be fetched or played leave these words to the device.
           onError: withDevice,
-          onTalking: ends?.stillTalking,
+          onTalking: () => ends?.wait(),
         });
       }
     };
@@ -68,9 +78,14 @@ export function say(
     }
     return stop;
   }
-  const pending = deviceOnly ? undefined : recordingsPending();
   if (pending === undefined) speak();
-  else void pending.then(() => speak());
+  else {
+    void pending.then(() => {
+      if (turn !== sayings) return;
+      ends?.wait();
+      speak();
+    });
+  }
   return stop;
 }
 
@@ -144,17 +159,19 @@ function endOnce(onDone: (how: SayEnd) => void, longestMs: number) {
   };
   const cut = () => end('cut');
   cutCurrent = cut;
-  const silentAfter = () => setTimeout(() => end('said'), longestMs);
-  let silent = silentAfter();
+  let silent = setTimeout(() => end('said'), longestMs);
   return {
     onDone: () => end('said'),
     onError: () => end('said'),
     onStopped: cut,
-    /** Starts the wait over: a recording that plays on shows the voice is not silent. */
-    stillTalking: () => {
+    /**
+     * Starts the wait for a silent voice over, `more` longer while words load: a
+     * recording that plays on shows the voice is not silent.
+     */
+    wait: (more = 0) => {
       if (ended) return;
       clearTimeout(silent);
-      silent = silentAfter();
+      silent = setTimeout(() => end('said'), longestMs + more);
     },
   };
 }

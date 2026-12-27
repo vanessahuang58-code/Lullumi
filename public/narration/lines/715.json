@@ -1,0 +1,12 @@
+{
+"A green, jumpy animal that says ribbit.": ["5db24e219744"],
+"A note floats in the stream.": ["77b9fdf75bc5"],
+"Mummy Mimi is always tangled in her bandages.": ["ca237278c2aa"],
+"One is sitting on a star.": ["e94516ec5c70"],
+"Out of a building, in the open air.": ["212fd821a6ad"],
+"The baby dinosaur runs out and hugs Mama's leg.": ["d47f7c764293"],
+"The other penguins stare, and one is so surprised it drops its fish.": ["4089462e41e4"],
+"To come into sight.": ["6e0ae6d0c59d"],
+"“I think your family is looking for you,” {name} says softly.": ["0b907ec7ff35", 0.02, "{name}", 0.02, "12cace430d24"],
+"": []
+}
