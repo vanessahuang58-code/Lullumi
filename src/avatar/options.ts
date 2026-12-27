@@ -177,12 +177,6 @@ export const eyeColors: readonly Named[] = [
 /** Smiles, in the order of their frames in the smile sheet. */
 export const smiles = ['Sweet', 'Happy', 'Big grin', 'Cheeky', 'Surprised', 'Shy'] as const;
 
-/**
- * Face shapes, after the chart Vanessa sent (12-26). The first is the kids as they
- * were painted. Each kid has a jaw sheet for every one, in this order.
- */
-export const faceShapes = ['Round', 'Square', 'Oblong', 'Oval', 'Diamond', 'Heart'] as const;
-
 /** How tall the kid stands: its name and its size on the stage. */
 export const heights = [
   ['Small', 0.9],

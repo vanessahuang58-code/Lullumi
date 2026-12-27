@@ -15,7 +15,7 @@ import { GoalShelf } from '@/goals/GoalShelf';
 import { PrizeShelf } from '@/prizes/PrizeShelf';
 import { getReaderSettings } from '@/reader/settings';
 import { getSafetyLog, needsGrownUp } from '@/safety/safetyNotes';
-import { Bookshelf } from '@/stories/Bookshelf';
+import { BookPeek } from '@/stories/Bookshelf';
 import { moodList, moods, stories, type Mood } from '@/stories/catalog';
 import { Band } from '@/ui/Band';
 import { BouncyHeading } from '@/ui/BouncyHeading';
@@ -24,8 +24,10 @@ import { LibraryButton } from '@/ui/LibraryButton';
 import { BandPage } from '@/ui/Page';
 import { SparkLink } from '@/ui/SparkLink';
 import { useHydrated } from '@/ui/useHydrated';
+import { fluid } from '@/ui/wide';
 import { useWorldMood } from '@/ui/worldMood';
 
+import { HomeCovers } from './HomeCovers';
 import { HomeSlides } from './HomeSlides';
 import { HomeStarter } from './HomeStarter';
 import { HomeWelcome } from './HomeWelcome';
@@ -44,9 +46,9 @@ export function Home() {
     <BandPage>
       <Band ground="sky" vines>
         <AccountBar />
-        <Greeting />
         <View style={styles.hero}>
           <View style={[styles.half, styles.pitch]}>
+            <Greeting />
             <Text role="heading" style={glow}>
               Lullumi
             </Text>
@@ -63,6 +65,7 @@ export function Home() {
               </SparkLink>
               <LibraryButton soft />
             </Inline>
+            <HomeCovers />
           </View>
           <View style={styles.half}>
             <HomeSlides />
@@ -173,7 +176,7 @@ function VibePicker({ onPick }: { readonly onPick?: (mood: Mood) => void }) {
               </Button>
             </Link>
           </Inline>
-          <Bookshelf stories={stories.filter((s) => s.mood === mood).slice(0, shelfPeek)} />
+          <BookPeek stories={stories.filter((s) => s.mood === mood).slice(0, shelfPeek)} />
         </Stack>
       )}
     </Stack>
@@ -245,10 +248,15 @@ const styles = StyleSheet.create({
   hero: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 36 },
   half: { flexGrow: 1, flexShrink: 1, flexBasis: 300 },
   stories: { gap: 48 },
-  pitch: { gap: 18 },
+  // From a wider start than the pictures, so the three buttons stay on one line on a laptop.
+  pitch: { flexBasis: fluid(300, 37, 444), gap: fluid(18, 1.4, 26) },
   // As large as the other bands' headings.
-  asking: { fontSize: 32, lineHeight: 42 },
-  headline: { fontSize: 46, lineHeight: 54 },
-  line: { fontSize: 18, lineHeight: 27, maxWidth: 440 },
+  asking: { fontSize: fluid(32, 2.4, 44), lineHeight: fluid(42, 3.1, 56) },
+  headline: { fontSize: fluid(46, 4.2, 76), lineHeight: fluid(54, 4.8, 86) },
+  line: {
+    fontSize: fluid(18, 1.35, 25),
+    lineHeight: fluid(27, 2, 37),
+    maxWidth: fluid(440, 34, 620),
+  },
   center: { textAlign: 'center' },
 });

@@ -111,7 +111,8 @@ function words(match: string | RegExp) {
     !Array.from(element.children).some((child) => fits(child.textContent ?? ''));
 }
 
-const next = () => fireEvent.click(screen.getByRole('button', { name: 'Next page' }));
+// By label: finding a button by role reads every element's styles, half a second on a full page.
+const next = () => fireEvent.click(screen.getByLabelText('Next page'));
 
 const { speak, isSpeakingAsync } = jest.requireMock<{
   speak: jest.Mock;

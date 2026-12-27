@@ -22,7 +22,7 @@ import { useHydrated } from '@/ui/useHydrated';
 export function Arcade() {
   const hydrated = useHydrated();
   return (
-    <SkyPage>
+    <SkyPage wide>
       <Screen.Screen options={{ title: 'Star Arcade' }} />
       <Glass>
         <Stack gap="5">

@@ -91,7 +91,7 @@ function IdeaForm() {
 
   if (starter.stop) {
     return (
-      <SkyPage>
+      <SkyPage wide>
         <Screen.Screen options={{ title: 'Make a story' }} />
         <StoryStopCard stop={starter.stop} starter={starter} level="1" />
       </SkyPage>
@@ -99,7 +99,7 @@ function IdeaForm() {
   }
 
   return (
-    <SkyPage>
+    <SkyPage wide>
       <Screen.Screen options={{ title: 'Make a story' }} />
       <Glass>
         <Stack gap="5">
