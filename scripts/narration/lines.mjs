@@ -4,6 +4,7 @@
 // The lists after the first hold what the app's other speakers say, as `say` gets it.
 import { globSync, readFileSync, writeFileSync } from 'node:fs';
 
+import { answerAsked } from '../../src/reader/answerAsked.ts';
 import { sentences } from '../../src/reading/recorded.ts';
 
 const root = `${import.meta.dirname}/../..`;
@@ -36,7 +37,10 @@ for (const id of books) {
   for (const levels of Object.values(story.text))
     for (const pages of Object.values(levels)) lines.push(...pages);
   for (const { ask, options } of story.choices ?? [])
-    lines.push(ask, ...options.map((option) => option.line));
+    lines.push(
+      ask,
+      ...options.flatMap(({ label, line }, index) => [answerAsked(label, index), line]),
+    );
 }
 for (const file of more) lines.push(...JSON.parse(readFileSync(file, 'utf8')));
 const all = [...new Set(lines.flatMap(sentences))];
