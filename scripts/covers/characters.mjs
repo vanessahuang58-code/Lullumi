@@ -237,7 +237,7 @@ const tails = {
 
 /**
  * A soft round story creature. Pick its look with ears, snout, tail, markings
- * and extras (wings, mane, horn, shell, spikes, trunk, neck, glasses, scarf...).
+ * and extras (wings, flaps, mane, horn, shell, spikes, trunk, neck, glasses, scarf...).
  */
 export function critter(p, o) {
   const c = o.color;
@@ -249,6 +249,11 @@ export function critter(p, o) {
   if (extras.has('wings'))
     back.push(
       `<g fill="${p.fill(o.wingColor ?? light(c, 0.2))}" ${ink(3.5)}><path d="M-40,20 C-120,-60 -170,0 -150,40 C-130,30 -110,40 -100,60 C-80,50 -60,60 -46,60Z"/><path d="M40,20 C120,-60 170,0 150,40 C130,30 110,40 100,60 C80,50 60,60 46,60Z"/></g>`,
+    );
+  // The furry flaps of a flying squirrel, from paws to feet.
+  if (extras.has('flaps'))
+    back.push(
+      `<path d="M-30,24 C-80,20 -120,0 -150,-20 C-140,50 -110,110 -40,130 L40,130 C110,110 140,50 150,-20 C120,0 80,20 30,24Z" fill="${p.fill(light(c, 0.35))}" ${ink(4)}/>`,
     );
   if (extras.has('bugwings'))
     back.push(

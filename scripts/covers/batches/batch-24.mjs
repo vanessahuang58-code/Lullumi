@@ -18,4 +18,14 @@ export default {
     subjects: [S('boat', 310, 520, 1.1), kid(215, 465, 0.42, { mouth: 'smile' })],
     props: ['stars'],
   },
+  'lin-floats-off-again': {
+    sky: 'day',
+    ground: 'hills',
+    subjects: [
+      S('bamboo', 130, 440, 0.9),
+      S('squirrel', 360, 330, 1, { mouth: 'open', extras: ['flaps'], rot: -10 }),
+      kid(330, 640, 0.7, { mouth: 'smile' }),
+    ],
+    props: ['petals'],
+  },
 };

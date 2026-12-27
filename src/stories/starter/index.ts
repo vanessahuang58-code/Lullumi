@@ -302,6 +302,7 @@ import nightTheStarsWentMissing from './night-the-stars-went-missing';
 import nightTrainToDreamland from './night-train-to-dreamland';
 import nightWatchOwls from './night-watch-owls';
 import nightWeListenedToTheWaves from './night-we-listened-to-the-waves';
+import linFloatsOffAgain from './lin-floats-off-again';
 import ninjaWhoWasTooLoud from './ninja-who-was-too-loud';
 import noJobTooTiny from './no-job-too-tiny';
 import nobodyFixedIt from './nobody-fixed-it';
@@ -1033,6 +1034,7 @@ export const starterStories: readonly StarterStory[] = [
   opalAndTheGreyDay,
   sistersWhoKnittedTheSnow,
   nightWeListenedToTheWaves,
+  linFloatsOffAgain,
   ...friendsBooks,
   cinderella,
   ...fableStories,

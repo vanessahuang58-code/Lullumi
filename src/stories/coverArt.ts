@@ -350,6 +350,7 @@ import coverLeonidasSunsoakStaysCool from '@/assets/covers/leonidas-sunsoak-stay
 import coverLetterThatLostItsSound from '@/assets/covers/letter-that-lost-its-sound.webp';
 import coverLifeguardSeals from '@/assets/covers/lifeguard-seals.webp';
 import coverLighthouseThatHummed from '@/assets/covers/lighthouse-that-hummed.webp';
+import coverLinFloatsOffAgain from '@/assets/covers/lin-floats-off-again.webp';
 import coverLionAndMouse from '@/assets/covers/lion-and-mouse.webp';
 import coverLionWhoHatedLosing from '@/assets/covers/lion-who-hated-losing.webp';
 import coverLittleBoatThatKeptFloatingBack from '@/assets/covers/little-boat-that-kept-floating-back.webp';
@@ -1118,6 +1119,7 @@ export const coverArt: Readonly<Record<string, number>> = {
   'letter-that-lost-its-sound': coverLetterThatLostItsSound,
   'lifeguard-seals': coverLifeguardSeals,
   'lighthouse-that-hummed': coverLighthouseThatHummed,
+  'lin-floats-off-again': coverLinFloatsOffAgain,
   'lion-and-mouse': coverLionAndMouse,
   'lion-who-hated-losing': coverLionWhoHatedLosing,
   'little-boat-that-kept-floating-back': coverLittleBoatThatKeptFloatingBack,
