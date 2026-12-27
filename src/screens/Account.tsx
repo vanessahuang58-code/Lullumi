@@ -4,6 +4,7 @@ import { Link, Stack as Screen, useLocalSearchParams, useRouter } from 'expo-rou
 import { StyleSheet } from 'react-native';
 
 import { AccountForm, type AccountMode } from '@/account/AccountForm';
+import { ConsentStep } from '@/account/ConsentStep';
 import { nextPage } from '@/account/nextPage';
 import { accountsReady, getAccount } from '@/account/session';
 import { PaintedFriend } from '@/avatar/PaintedFriend';
@@ -73,6 +74,9 @@ function AccountBody({ mode }: { readonly mode: AccountMode }) {
       </Stack>
     );
 
+  if (account.signedIn && !account.consented)
+    return <ConsentStep onDone={leave} onDeleted={() => router.replace('/')} />;
+
   if (account.signedIn)
     return (
       <Stack gap="4" align="center">
@@ -95,9 +99,14 @@ function AccountBody({ mode }: { readonly mode: AccountMode }) {
             line for more.
           </Text>
           <PromiseList />
+          <Link href="/privacy" asChild>
+            <Button variant="ghost" tone="accent" size="sm">
+              Read our full privacy policy
+            </Button>
+          </Link>
         </>
       ) : null}
-      <AccountForm mode={mode} onDone={leave} />
+      <AccountForm mode={mode} next={next} onDone={leave} />
       <Inline gap="2" justify="center" align="center" wrap="wrap">
         <Text role="bodySm" tone="secondary">
           {mode === 'signup' ? 'Already have an account?' : 'New to Lullumi?'}
