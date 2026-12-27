@@ -15,6 +15,7 @@ import {
   wornSheet,
 } from './art';
 import { Crop } from './Crop';
+import { glowHair } from './glowArt';
 import { heldThing, strapOver, topHolding } from './holding';
 import { kidSheets } from './kid-sheets';
 import type { LookValues } from './look';
@@ -29,13 +30,14 @@ import {
   hairMagic,
   kidLayers,
   neonHair,
+  paintedOutfit,
   patternInk,
   patternsFor,
   skinTones,
   styleUnderHat,
   type Garment,
-  type HairMagic,
   type Kid,
+  type WornMagic,
 } from './options';
 import { Zoom } from './zoom';
 
@@ -237,18 +239,25 @@ function Neon({
   readonly hat: boolean;
   readonly layer: 'behind' | 'front';
 }) {
+  const neon = neonHair[hairColors[look.hairColor]![0]];
+  if (!neon) return null;
   const sheets = kidSheets[look.kid];
-  const source = (hat ? sheets.neonUnderHat : sheets.neon)[look.hairStyle];
-  if (source === undefined || hairColors[look.hairColor]![0] !== neonHair.name) return null;
+  const strands = neon.color
+    ? glowHair[`${hat ? 'neonUnderHat' : 'neon'}:${neon.color}`]![look.kid]
+    : hat
+      ? sheets.neonUnderHat
+      : sheets.neon;
+  const source = strands[look.hairStyle];
+  if (source === undefined) return null;
   const box = kidLayers[look.kid].heads[look.hairStyle]!;
   return <Frame source={source} box={box} index={layer === 'behind' ? 0 : 1} count={2} />;
 }
 
 /** The fire or electricity cut to the shape of the hairstyle. */
-function magicSheet(look: LookValues, magic: HairMagic) {
+function magicSheet(look: LookValues, { kind, frame }: WornMagic) {
   return {
-    source: kidSheets[look.kid][magic][look.hairStyle]!,
-    box: kidLayers[look.kid][magic][look.hairStyle]!,
+    source: (glowHair[frame]?.[look.kid] ?? kidSheets[look.kid][kind])[look.hairStyle]!,
+    box: kidLayers[look.kid][kind][look.hairStyle]!,
     count: magicFrame.count,
   };
 }
@@ -261,7 +270,7 @@ function MagicLayer({
   still,
 }: {
   readonly look: LookValues;
-  readonly magic: HairMagic;
+  readonly magic: WornMagic;
   readonly layer: 'behind' | 'over';
   readonly still: boolean;
 }) {
@@ -295,7 +304,7 @@ function HairBehind({
 }: {
   readonly look: LookValues;
   readonly hat: boolean;
-  readonly magic: HairMagic | undefined;
+  readonly magic: WornMagic | undefined;
 }) {
   const { hair, ...sheet } = headSheet(look, hat);
   return (
@@ -317,7 +326,7 @@ function Head({
 }: {
   readonly look: LookValues;
   readonly hat: boolean;
-  readonly magic: HairMagic | undefined;
+  readonly magic: WornMagic | undefined;
   readonly still: boolean;
   readonly earring: Accessory | undefined;
 }) {
@@ -421,7 +430,7 @@ function Clothes({
   const thing = hand && heldThing(look.kid, hand.frame);
   const garment = thing
     ? topHolding(look.kid, look.outfit)
-    : { ...sheets.tops[look.outfit]!, box: outfit.box };
+    : { ...sheets.tops[paintedOutfit(look.kid, look.outfit)]!, box: outfit.box };
   const top = { source: garment.sheet, box: garment.box, count: topFrame.count };
   const topColor = garmentColor(look, 'top', look.topColor);
   const bottomColor = garmentColor(look, 'bottom', look.bottomColor);
@@ -593,7 +602,10 @@ function PieceOn({
   const [x, y, w, h] = by?.[layers.hair[look.hairStyle]!] ?? piece.box;
   const hair = layers.hair[look.hairStyle]!;
   const up = lift?.[hair] ?? 0;
-  const own = Math.max(under.indexOf(layers.outfits[look.outfit]!.name), under.indexOf(hair));
+  const own = Math.max(
+    under.indexOf(layers.outfits[paintedOutfit(look.kid, look.outfit)]!.name),
+    under.indexOf(hair),
+  );
   const art = { source, index: own + 1, count: under.length + 1 };
   if (!drifts) return <Frame {...art} box={[x, y - up, w, h]} />;
   return (['0s', '-3.5s'] as const).map((delay) => (

@@ -85,7 +85,7 @@ import boyStrapBasketballSet from '@/assets/avatar/kids/boy/strap-basketball-set
 
 import holdingJson from './holding.json';
 import { kidSheets } from './kid-sheets';
-import { type Box, type Kid, kidLayers } from './options';
+import { type Box, type Kid, kidLayers, paintedOutfit } from './options';
 
 /**
  * Every top again without its open hand, and hands out of their pockets, in the
@@ -193,15 +193,17 @@ const boxes = holdingJson as unknown as {
 
 /** The top to draw on a kid whose hand holds something. */
 export function topHolding(kid: Kid, outfit: number) {
-  const { name, box } = kidLayers[kid].outfits[outfit]!;
-  const { sheet, pattern = kidSheets[kid].tops[outfit]!.pattern } = tops[kid][outfit]!;
+  const art = paintedOutfit(kid, outfit);
+  const { name, box } = kidLayers[kid].outfits[art]!;
+  const { sheet, pattern = kidSheets[kid].tops[art]!.pattern } = tops[kid][art]!;
   return { sheet, pattern, box: boxes.tops[kid][name] ?? box };
 }
 
 /** The strap across an outfit's top. */
 export function strapOver(kid: Kid, outfit: number) {
-  const { name } = kidLayers[kid].outfits[outfit]!;
-  return { source: straps[kid][outfit]!, box: boxes.straps[kid][name]! };
+  const art = paintedOutfit(kid, outfit);
+  const { name } = kidLayers[kid].outfits[art]!;
+  return { source: straps[kid][art]!, box: boxes.straps[kid][name]! };
 }
 
 /** A held thing's sheet, and where it sits on the kid. */

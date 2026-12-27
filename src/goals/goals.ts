@@ -224,7 +224,7 @@ const storyById = new Map(allStories.map((story) => [story.id, story]));
 
 const savedName = 'goals';
 
-function savedGoals(): GoalValues {
+export function savedGoals(): GoalValues {
   const {
     news: _,
     id: __,
@@ -288,6 +288,15 @@ export const getGoals = new Endpoint(async () => ({ id: 'goals', ...savedGoals()
 export const pickGoal = new Endpoint(
   async (picked: GoalId) => saveGoals({ ...savedGoals(), picked }),
   { schema: Goals, name: 'pickGoal', sideEffect: true },
+);
+
+/** Stars to try the shop with. Only the test site offers them (EXPO_PUBLIC_PREVIEW). */
+export const pretendStars = new Endpoint(
+  async (more: number) => {
+    const goals = savedGoals();
+    return saveGoals({ ...goals, stars: goals.stars + more });
+  },
+  { schema: Goals, name: 'pretendStars', sideEffect: true },
 );
 
 /**

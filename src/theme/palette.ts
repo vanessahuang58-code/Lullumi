@@ -112,6 +112,9 @@ export const reward = {
   titleEdge: '#3b3a8d',
   /** Behind the cheer for a star. */
   cheer: 'rgba(42, 32, 104, 0.92)',
+  /** The golden light behind something just won. */
+  prizeLight:
+    'radial-gradient(circle at 50% 46%, #fff3c4 0%, #ffd97a 30%, rgba(246, 176, 74, 0.6) 55%, rgba(246, 176, 74, 0) 82%)',
   /** What shows before the softened painting loads. */
   haze: '#b9a5d8',
 } as const;

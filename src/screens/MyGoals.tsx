@@ -116,13 +116,16 @@ function GoalsPage() {
                 />
               ))}
             </View>
-            {picked ? (
-              <View style={styles.go}>
+            <View style={styles.go}>
+              {picked ? (
                 <SparkLink href={goalInfo[picked.goal].href as Href}>
                   {goalInfo[picked.goal].go}
                 </SparkLink>
-              </View>
-            ) : null}
+              ) : null}
+              <SparkLink soft href="/shop">
+                🛍️ Lumi shop
+              </SparkLink>
+            </View>
           </View>
         </SkyPage>
       </View>
@@ -312,5 +315,5 @@ const styles = StyleSheet.create({
     marginTop: 3,
   },
   barFill: { height: '100%', borderRadius: 7, backgroundColor: reward.star },
-  go: { flexDirection: 'row', justifyContent: 'center' },
+  go: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 12 },
 });

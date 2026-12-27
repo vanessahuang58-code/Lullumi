@@ -84,6 +84,7 @@ import girlWreath from '@/assets/avatar/pieces/girl-wreath.webp';
 import handbag from '@/assets/avatar/pieces/handbag.webp';
 import purse from '@/assets/avatar/pieces/purse.webp';
 
+import { glowPieces } from './glowArt';
 import type { Kid } from './options';
 import piecesJson from './pieces.json';
 import { prizeArt, witchFit } from './prizeArt';
@@ -162,7 +163,7 @@ interface Fit extends Readonly<Partial<Record<Kid, Box>>> {
 const { bags: bagBoxes, ...freeFits } = piecesJson;
 const fits = { ...freeFits, witch: witchFit };
 
-/** The free piece a prize recolours: "beanie" for "beanie:Red". */
+/** The free piece a prize or the shop recolours: "beanie" for "beanie:Red". */
 const plain = (name: string) => name.split(':')[0]!;
 
 /**
@@ -170,11 +171,13 @@ const plain = (name: string) => name.split(':')[0]!;
  * its own picture, so it sits just as the free one does.
  */
 export function pieceFor(name: string, kid: Kid): Piece | undefined {
-  const source = (
-    (name.includes(':') ? prizeArt : sources) as Readonly<
-      Record<string, Readonly<Partial<Record<Kid, number>>>>
-    >
-  )[name]?.[kid];
+  const source =
+    glowPieces[name] ??
+    (
+      (name.includes(':') ? prizeArt : sources) as Readonly<
+        Record<string, Readonly<Partial<Record<Kid, number>>>>
+      >
+    )[name]?.[kid];
   const {
     [kid]: box,
     under,

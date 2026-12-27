@@ -25,6 +25,9 @@ export function StickerBook() {
                 <SparkLink soft href="/goals">
                   🎯 My goals
                 </SparkLink>
+                <SparkLink soft href="/shop">
+                  🛍️ Lumi shop
+                </SparkLink>
                 <SparkLink href="/library">📖 Find a book</SparkLink>
               </Inline>
             }

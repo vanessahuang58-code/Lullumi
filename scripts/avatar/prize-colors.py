@@ -1,9 +1,12 @@
-"""Paints the prize accessories: the builder's own pieces in new colours (prize-colors.json).
+"""Paints the prizes and the Lumi shop's things: the builder's own pieces in new colours (prize-colors.json).
 
     python3 scripts/avatar/prize-colors.py          # needs pillow and numpy
 
 Only the cloth, fur or metal changes; gold stars, gems and the ink stay as painted.
-Writes assets/avatar/prizes/ and src/avatar/prizeArt.ts. Look at every picture after
+A colour is a hex value, "galaxy" (a starry night sky) or "rainbow". Fire hair, neon
+strands and the energy crown are light, not cloth, so `glows` gives them new hues.
+Writes assets/avatar/prizes/, assets/avatar/glows/, src/avatar/prizeArt.ts and
+src/avatar/glowArt.ts. Look at every picture after
 a change: a hue range that is a little off leaves a patch of the old colour.
 """
 
@@ -91,6 +94,50 @@ def cover(rgb, recipe):
     return part
 
 
+def noise(shape, cells, seed):
+    """Soft clouds from 0 to 1."""
+    small = np.random.default_rng(seed).random((cells, cells))
+    cloud = Image.fromarray((small * 255).astype("uint8")).resize(shape[::-1], Image.BICUBIC)
+    return np.asarray(cloud) / 255
+
+
+def ramp(at, colors):
+    """The colour at each place from 0 to 1 along a row of colours, in OKLab."""
+    stops = oklab(np.array([[int(c[i : i + 2], 16) / 255 for i in (1, 3, 5)] for c in colors]))
+    places = np.linspace(0, 1, len(colors))
+    return np.stack([np.interp(at, places, stops[:, i]) for i in range(3)], -1)
+
+
+rainbow = ("#F2788F", "#F7A15A", "#F8D35E", "#86D68C", "#67B9F0", "#9B8BEE", "#E58AD6")
+night = ("#232A6B", "#3A2F86", "#6A3FA6", "#A8519F", "#3B4AA0")
+
+
+def target_colors(color, shape):
+    if color == "rainbow":
+        x = np.broadcast_to(np.linspace(0, 1, shape[1]), shape)
+        return ramp(x, rainbow)
+    if color == "galaxy":
+        cloud = 0.65 * noise(shape, 5, 7) + 0.35 * noise(shape, 11, 8)
+        return ramp(smooth(cloud, 0.15, 0.85), night)
+    return ramp(np.zeros(shape), (color, color))
+
+
+def stars(shape):
+    """Little stars, a few of them with four points, as light from 0 to 1."""
+    y, x = np.mgrid[: shape[0], : shape[1]]
+    light = np.zeros(shape)
+    random = np.random.default_rng(3)
+    for i in range(shape[0] * shape[1] // 1100):
+        cy, cx = random.random(2) * shape
+        r = random.uniform(1, 2)
+        dy, dx = np.abs(y - cy), np.abs(x - cx)
+        spot = np.exp(-(dx**2 + dy**2) / r**2)
+        if i % 5 == 0:
+            spot = np.maximum(spot, np.clip(1.1 - np.sqrt(dx / 9) - np.sqrt(dy / 9), 0, 1) * 1.4)
+        light = np.maximum(light, spot)
+    return np.clip(light, 0, 1)
+
+
 def dye(image, recipe, color):
     pixels = np.asarray(image).astype(float) / 255
     rgb, alpha = pixels[..., :3], pixels[..., 3]
@@ -99,7 +146,7 @@ def dye(image, recipe, color):
     light = lab[..., 0]
     solid = (alpha > 0.9) & (part > 0.8)
     middle = np.median(light[solid & (light > 0.22)])
-    target = oklab(np.array([int(color[i : i + 2], 16) / 255 for i in (1, 3, 5)]))
+    target = np.moveaxis(target_colors(color, light.shape), -1, 0)
     # Shadows darken with the painting's; highlights keep their share of the way to white.
     shade = light / middle
     new_light = np.where(
@@ -112,6 +159,9 @@ def dye(image, recipe, color):
     )
     new = np.stack([new_light, target[1] * strength, target[2] * strength], -1)
     mixed = lab + (new - lab) * part[..., None]
+    if color == "galaxy":
+        shine = (stars(light.shape) * part * smooth(light, middle * 0.5, middle * 0.8))[..., None]
+        mixed = mixed + (oklab(np.array([1, 0.96, 0.82])) - mixed) * shine
     painted = np.concatenate([np.clip(srgb(mixed), 0, 1), alpha[..., None]], -1)
     return Image.fromarray((painted * 255 + 0.5).astype("uint8"), "RGBA")
 
@@ -122,6 +172,98 @@ def paint(job):
     if "-witch-" in file.name:
         image, _ = shape(kid, image)
     dye(image, recipe, color).save(file, quality=88, method=4)
+
+
+# Each new light: hues in degrees, from its brightest part to its darkest, how much
+# lighter it gets, and how much more vivid.
+glows = {
+    "fire": {"Blue": ((215, 262), 0.02, 1), "Rainbow": ("rainbow", 0.07, 1.1)},
+    "neon": {"Pink": ((350, 350), 0.12, 1), "Gold": ((88, 70), 0.24, 1)},
+    "energy": {"Violet": ((325, 295), -0.12, 2.6)},
+}
+
+
+def glow(job):
+    source, (hues, lift, vivid), file, frames = job
+    image = Image.open(source).convert("RGBA")
+    pixels = np.asarray(image).astype(float) / 255
+    lab = oklab(pixels[..., :3])
+    light = np.clip(lab[..., 0] + lift, 0, 1)
+    chroma = np.hypot(lab[..., 1], lab[..., 2])
+    if hues == "rainbow":
+        height, width = light.shape
+        x = np.linspace(0, 1, width)[None, :]
+        y = (np.arange(height) % (height / frames) / (height / frames))[:, None]
+        colors = ramp(np.clip(0.75 * x + 0.25 * y, 0, 1), rainbow)
+        hue = np.arctan2(colors[..., 2], colors[..., 1])
+    else:
+        bright, dark = hues
+        hue = np.radians(dark + (bright - dark) * smooth(light, 0.5, 0.9))
+    # Few blues and violets are as vivid as fire: easing it keeps the shading instead of clipping it.
+    chroma = np.minimum(chroma * vivid, 0.17)
+    new = srgb(np.stack([light, chroma * np.cos(hue), chroma * np.sin(hue)], -1))
+    painted = np.concatenate([np.clip(new, 0, 1), pixels[..., 3:]], -1)
+    Image.fromarray((painted * 255 + 0.5).astype("uint8"), "RGBA").save(file, quality=82, method=4)
+
+
+def glow_art(pool):
+    """New colours for fire hair, for every hairstyle, and for neon strands and the energy crown."""
+    folder = root / "assets/avatar/glows"
+    folder.mkdir(parents=True, exist_ok=True)
+    layers = json.loads((root / "src/avatar/kid-layers.json").read_text())
+    jobs, imports, art = [], [], {}
+
+    def add(source, light, color, frames=1):
+        file = f"{source.parent.name}-{source.stem}-{slug(color)}.webp"
+        jobs.append((source, glows[light][color], folder / file, frames))
+        words = file[:-5].split("-")
+        variable = words[0] + "".join(w[0].upper() + w[1:] for w in words[1:])
+        imports.append(f"import {variable} from '@/assets/avatar/glows/{file}';")
+        return variable
+
+    for light, sheets in (("fire", ("",)), ("neon", ("", "-hat"))):
+        for color in glows[light]:
+            for sheet in sheets:
+                key = f"{light}{'UnderHat' if sheet else ''}:{color}"
+                art[key] = {}
+                for kid in ("girl", "boy"):
+                    styles = [
+                        root / f"assets/avatar/kids/{kid}/{light}-{slug(hair)}{sheet}.webp"
+                        for hair in layers[kid]["hair"]
+                    ]
+                    art[key][kid] = [
+                        add(f, light, color, 6) if f.exists() else "undefined" for f in styles
+                    ]
+    crown = {
+        color: (
+            add(pieces / "energyStar.webp", "energy", color),
+            add(pieces / "energy.webp", "energy", color),
+        )
+        for color in glows["energy"]
+    }
+    list(pool.map(glow, jobs))
+    lines = [
+        f"  '{key}': {{\n"
+        + "".join(f"    {kid}: [{', '.join(names)}],\n" for kid, names in kids.items())
+        + "  },"
+        for key, kids in art.items()
+    ]
+    crowns = [
+        f"  'energy:{color}': {star},\n  'energyBehind:{color}': {behind},"
+        for color, (star, behind) in crown.items()
+    ]
+    (root / "src/avatar/glowArt.ts").write_text(
+        "// Made by scripts/avatar/prize-colors.py. Do not edit by hand.\n"
+        + "\n".join(sorted(imports))
+        + "\n\nimport type { Kid } from './options';\n\n"
+        + "/** Fire and neon in new colours: a sheet for each hairstyle, in the order of `kidLayers`. */\n"
+        + "export const glowHair: Readonly<\n  Record<string, Readonly<Record<Kid, readonly (number | undefined)[]>>>\n> = {\n"
+        + "\n".join(lines)
+        + "\n};\n\n/** The energy crown in new colours. Both kids wear the same picture. */\n"
+        + "export const glowPieces: Readonly<Record<string, number>> = {\n"
+        + "\n".join(crowns)
+        + "\n};\n"
+    )
 
 
 def slug(name):
@@ -148,6 +290,7 @@ def main():
                     art.setdefault(f"{piece}:{name}", {})[kid] = file
     with ProcessPoolExecutor() as pool:
         list(pool.map(paint, jobs))
+        glow_art(pool)
     imports, entries = [], []
     for key, files in art.items():
         named = {}

@@ -36,7 +36,7 @@ export const prizeKey = ({ kind, name }: Prize) => `${kind}:${name}`;
 
 const allPrizes: readonly Prize[] = [
   ...accessories.flatMap((a): Prize[] =>
-    a.of ? [{ kind: 'accessory', name: a.name, theme: a.theme }] : [],
+    a.of && !a.price ? [{ kind: 'accessory', name: a.name, theme: a.theme }] : [],
   ),
   ...prizeHair.map(({ name, theme }): Prize => ({ kind: 'hair', name, theme })),
 ];
@@ -44,7 +44,8 @@ const allPrizes: readonly Prize[] = [
 /**
  * The child's mystery prizes. Every book finished counts toward the next one, and
  * the first book of a theme gives a prize from that theme. Prizes only come from
- * reading: nothing here is ever sold, runs out or is lost.
+ * reading: none of them is ever sold, runs out or is lost. What the Lumi shop has is
+ * never a prize (src/shop).
  */
 export class Prizes extends Entity {
   readonly id = 'prizes';
@@ -140,20 +141,23 @@ export function wearPrize(look: LookValues, { kind, name }: Prize): LookValues {
   return { ...look, accessories: toggleAccessory(look.accessories, index) };
 }
 
-/** The accessories the builder offers a kid: the prizes this child has won, then the free ones. */
-export function ownAccessories(kid: Kid, won: readonly string[]): readonly number[] {
+/**
+ * The accessories the builder offers a kid: those the child has won or got from the
+ * shop, by `prizeKey`, then the free ones.
+ */
+export function ownAccessories(kid: Kid, own: readonly string[]): readonly number[] {
   const all = accessoriesFor(kid);
-  const prizes = all.filter((a) =>
-    won.includes(prizeKey({ kind: 'accessory', name: accessories[a]!.name })),
+  const locked = all.filter((a) =>
+    own.includes(prizeKey({ kind: 'accessory', name: accessories[a]!.name })),
   );
-  return [...prizes, ...all.filter((a) => !accessories[a]!.of)];
+  return [...locked, ...all.filter((a) => !accessories[a]!.of)];
 }
 
-/** The hair colours the builder offers, in the same order: won, then free. */
-export function ownHairColors(won: readonly string[]): readonly number[] {
+/** The hair colours the builder offers, in the same order: the child's own, then the free ones. */
+export function ownHairColors(own: readonly string[]): readonly number[] {
   const all = hairColors.map((_, i) => i);
   return [
-    ...all.filter((i) => won.includes(prizeKey({ kind: 'hair', name: hairColors[i]![0] }))),
+    ...all.filter((i) => own.includes(prizeKey({ kind: 'hair', name: hairColors[i]![0] }))),
     ...all.slice(0, freeHairColors),
   ];
 }
