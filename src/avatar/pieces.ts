@@ -12,6 +12,7 @@ import boyChain from '@/assets/avatar/pieces/boy-chain.webp';
 import boyCrown from '@/assets/avatar/pieces/boy-crown.webp';
 import boyFoxEars from '@/assets/avatar/pieces/boy-foxEars.webp';
 import boyGoldChain from '@/assets/avatar/pieces/boy-goldChain.webp';
+import boyGuitar from '@/assets/avatar/pieces/boy-guitar.webp';
 import boyHeadChain from '@/assets/avatar/pieces/boy-headChain.webp';
 import boyHeadphones from '@/assets/avatar/pieces/boy-headphones.webp';
 import boyHeadphonesBehind from '@/assets/avatar/pieces/boy-headphonesBehind.webp';
@@ -52,6 +53,7 @@ import girlCap from '@/assets/avatar/pieces/girl-cap.webp';
 import girlCrown from '@/assets/avatar/pieces/girl-crown.webp';
 import girlFoxEars from '@/assets/avatar/pieces/girl-foxEars.webp';
 import girlGoldChain from '@/assets/avatar/pieces/girl-goldChain.webp';
+import girlGuitar from '@/assets/avatar/pieces/girl-guitar.webp';
 import girlHeadChain from '@/assets/avatar/pieces/girl-headChain.webp';
 import girlHeadphones from '@/assets/avatar/pieces/girl-headphones.webp';
 import girlHeadphonesBehind from '@/assets/avatar/pieces/girl-headphonesBehind.webp';
@@ -121,6 +123,7 @@ const sources = {
   energyBehind: { girl: energy, boy: energy },
   foxEars: { girl: girlFoxEars, boy: boyFoxEars },
   goldChain: { girl: girlGoldChain, boy: boyGoldChain },
+  guitar: { girl: girlGuitar, boy: boyGuitar },
   headChain: { girl: girlHeadChain, boy: boyHeadChain },
   headphones: { girl: girlHeadphones, boy: boyHeadphones },
   headphonesBehind: { girl: girlHeadphonesBehind, boy: boyHeadphonesBehind },
