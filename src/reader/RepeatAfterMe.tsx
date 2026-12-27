@@ -65,6 +65,8 @@ const check = 'Did you say it out loud?';
 
 /** How long the child must be quiet, in milliseconds, before a bit counts as said to its end. */
 const quietMs = 2000;
+/** How often one turn starts listening again, so a listener that keeps ending can't spin. */
+const mostReopened = 3;
 /** The listener writes words down a moment after they are said, so a turn it hears lasts longer. */
 const listenerLagMs = 1500;
 
@@ -73,8 +75,9 @@ const listenerLagMs = 1500;
  * child says it back, until the page is done. How much at a time and how long
  * the child has are asked the first time only, and kept for every book. Where
  * the device can hear on its own, Lullumi listens and any real try goes on;
- * elsewhere a turn ends by itself or at a tap. It shows only in books whose little bits were recorded. As everywhere, a bit with
- * a name nobody recorded is said in the device's voice.
+ * elsewhere a turn ends by itself or at a tap. It shows only in books whose
+ * little bits were recorded. As everywhere, a bit with a name nobody recorded
+ * is said in the device's voice.
  */
 export function RepeatAfterMe({
   text,
@@ -125,7 +128,7 @@ export function RepeatAfterMe({
     tried.current.clear();
     onPhase(at === 'intro' ? { at } : { at, bit: 0 });
   };
-  /** Gets the listener ready; browsers only allow the download at a tap. Turns go by time until then. */
+  /** Gets the listener ready, at a tap as browsers require. Turns go by time until then. */
   const wakeEars = async () => {
     if ((hearing ?? (await hearingSupport())) === 'needs-download') {
       setHearing((await prepareHearing()) ? 'ready' : 'unavailable');
@@ -299,6 +302,7 @@ function ChildsTurn({
   /** When the child was last heard trying. */
   const heardAt = useRef<number>(undefined);
   const listener = useRef<Listener>(undefined);
+  const reopened = useRef(0);
   const done = useEffectEvent(onDone);
 
   const open = useEffectEvent(() => {
@@ -306,22 +310,30 @@ function ChildsTurn({
     const expected = tokens(words)
       .map(({ word }) => word)
       .filter(Boolean);
-    listener.current = listen({
-      onStart: () => setEars('open'),
-      onHeard: (said) => {
-        const flags = heardWords(expected, said);
-        if (!passes('try', flags, said)) return;
-        heardAt.current = Date.now();
-        if (!flags.every(Boolean)) return;
-        listener.current?.cancel();
-        onDone(true);
-      },
-      onEnd: (failed) => {
-        listener.current = undefined;
-        setEars('off');
-        if (failed) onDeaf();
-      },
-    });
+    const start = () => {
+      listener.current = listen({
+        onStart: () => setEars('open'),
+        onHeard: (said) => {
+          const flags = heardWords(expected, said);
+          if (!passes('try', flags, said)) return;
+          heardAt.current = Date.now();
+          if (!flags.every(Boolean)) return;
+          listener.current?.cancel();
+          done(true);
+        },
+        onEnd: (failed) => {
+          listener.current = undefined;
+          // Browsers stop listening after some quiet: a slow starter is still heard.
+          if (!failed && heardAt.current === undefined && ++reopened.current <= mostReopened) {
+            start();
+            return;
+          }
+          setEars('off');
+          if (failed) onDeaf();
+        },
+      });
+    };
+    start();
   });
   useEffect(() => {
     open();

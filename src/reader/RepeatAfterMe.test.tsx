@@ -160,6 +160,18 @@ describe('RepeatAfterMe', () => {
     expect(lastWords()).toBe('Peek!');
   });
 
+  it('listens again when the browser stops before a slow starter speaks', async () => {
+    mockSupport.mockResolvedValue('ready');
+    await open(true);
+    await press(/Repeat after me/);
+    await finishWords();
+    await act(async () => ears().onStart!());
+    await act(async () => ears().onEnd(false));
+    expect(mockListen).toHaveBeenCalledTimes(2);
+    await hear('tansy runs down the lane');
+    expect(lastWords()).toBe('Peek!');
+  });
+
   it('waits for the answer about the microphone, and goes by time without it', async () => {
     mockSupport.mockResolvedValue('ready');
     await open(true);

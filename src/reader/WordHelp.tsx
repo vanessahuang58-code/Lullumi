@@ -66,6 +66,7 @@ export function PageWords({
           <Words key={at}>
             {space}
             <Words
+              // The first glowing word gets the ref, so each new glow scrolls once.
               ref={follow && lit && glowing[at - 1] !== true ? bringIntoView : undefined}
               style={style}
               {...(press && {
