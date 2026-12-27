@@ -36,22 +36,22 @@ const storyOf = async (id) => {
 const [out, ...more] = process.argv.slice(2);
 const lines = [];
 /** What a book says besides its pages: the cover's speaker, the ending's, and the choices. */
-const addAround = (story) => {
+const addCoverAndChoices = (story) => {
   lines.push(`${story.title}. ${story.blurb}`, `For grown-ups: ${story.lesson}`);
   for (const { ask, options } of story.choices ?? [])
     lines.push(ask, ...options.map((option) => option.line));
 };
 for (const id of books) {
   const story = await storyOf(id);
-  addAround(story);
+  addCoverAndChoices(story);
   for (const levels of Object.values(story.text))
     for (const pages of Object.values(levels)) lines.push(...pages);
 }
 // Every poem, also of a book whose pictures are not in the app yet.
 for (const file of globSync('src/stories/poems/*.ts', { cwd: root })) {
-  if (/index|test/.test(file)) continue;
+  if (/(^index|\.test)\.ts$/.test(basename(file))) continue;
   const { default: poem } = await import(`${root}/${file}`);
-  addAround(await storyOf(basename(file, '.ts')));
+  addCoverAndChoices(await storyOf(basename(file, '.ts')));
   lines.push(...poem);
 }
 for (const file of more) lines.push(...JSON.parse(readFileSync(file, 'utf8')));
