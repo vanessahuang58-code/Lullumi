@@ -63,7 +63,8 @@ LISTED = re.compile(rf"""\b(?:(?:{'|'.join(SOUNDS['words'])})(?=(?:'?s)?\b)
                        |(?-i:{'|'.join(SOUNDS['names'])})(?=(?:'s)?\b))""", re.I | re.X)
 # Sentences to say before and after a short line, with the words next to it.
 AROUND = (('Here we go.', 'go', 'Then we went home.', 'then'),
-          ('This is the book.', 'book', 'After that, we played.', 'after'))
+          ('This is the book.', 'book', 'After that, we played.', 'after'),
+          ('The story goes on.', 'on', 'Now turn the page.', 'now'))
 
 _loaded = {}
 
