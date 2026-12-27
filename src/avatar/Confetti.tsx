@@ -50,10 +50,15 @@ export function Confetti({
   const pieces = useMemo(
     () =>
       papers.flatMap((paper, i) => {
+        // Paper that hangs still would hide a word for good, so it all goes behind, and less of it.
+        if (still)
+          return layer === 'behind' && i % 2 === 0
+            ? [{ ...paper, i, ...flights(paper, w, h) }]
+            : [];
         const side = Math.abs(paper.across - 0.5) > clearOfMiddle;
         return (layer === 'front') === side ? [{ ...paper, i, ...flights(paper, w, h) }] : [];
       }),
-    [w, h, layer],
+    [w, h, layer, still],
   );
   return (
     <View pointerEvents="none" aria-hidden style={[StyleSheet.absoluteFill, styles.room]}>
