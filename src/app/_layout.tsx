@@ -4,6 +4,7 @@ import { StyleSheet } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 import { ModeRoot } from '@/modes/ModeRoot';
+import { Opening } from '@/opening/Opening';
 import { ClickStars } from '@/ui/ClickStars';
 import { Sky } from '@/ui/Sky';
 import { TabTitle } from '@/ui/TabTitle';
@@ -25,6 +26,7 @@ export default function RootLayout() {
             {/* A slide would show both see-through screens side by side. */}
             <Stack screenOptions={{ headerShown: false, animation: 'fade' }} />
           </ThemeProvider>
+          <Opening />
           <ClickStars />
         </ModeRoot>
       </GestureHandlerRootView>
