@@ -128,7 +128,7 @@ export default {
   voice: 'rescue-mission',
   touches: ['silly-food', 'rescue-team', 'vehicles-with-faces'],
   blurb:
-    '{name} builds a race car that runs on food. Candy goes zoom and then flop. Burgers and fries smell great and slip. Broccoli goes forever but bans giggling. It takes a whole team to get up Pepper Hill.',
+    'A race car that runs on food! {name} builds one, and every food wants a seat. Candy goes zoom and then flop. Burgers and fries smell great and slip. Broccoli goes forever but bans giggling. It takes a whole team to get up Pepper Hill.',
   lesson: 'Some foods are for every day and some are for once in a while, and both have a place.',
   artStyle:
     'A bright, fast comic book: thick black ink lines, dots of printed color, speed streaks, slanted panels and huge hand-lettered sound words like ZOOM, SPLAT and CHUG. Fire-engine red, sky blue, sunshine yellow and grass green on clean white. The race car is a taped-up cardboard box with four mismatched wheels, a horn with sleepy eyes and a row of tiny seats in front. Each food is a little hero with its own emblem: Lolly with a swirl, Fizz with bubbles, Benny Burger with a proud bit of lettuce, the Fries as a singing group in a red box, Broccoli with a clipboard, Oats round and steady, the Beans in tool belts, and Water small and clear.',

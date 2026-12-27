@@ -12,7 +12,7 @@ const step1: PageTexts = [
   'Up, up, up! Wobble… CRASH!',
   '“WAAAH!” Ten sad carrots.',
   '“Hard day at work?” asks {name}. “Yes!”',
-  '“One more meeting. A soft one.”',
+  '“One soft meeting. I will read!”',
   '“Once upon a time…” Yawn.',
   '“Do grown-ups nap?” “Look! Dad!”',
   'Zzz. “Good night, babies.” “We are not…”',
@@ -128,7 +128,7 @@ export default {
   voice: 'mischief',
   touches: ['silly-food', 'cheeky-and-patient', 'big-little-moments'],
   blurb:
-    '{name} opens a bag of baby carrots and says “Aww.” Big mistake. They have jobs, ties and a parsley mustache. They also really, really need a nap.',
+    'When {name} opens a bag of baby carrots and says “Aww,” it is a big mistake. They have jobs, ties and a parsley mustache. They also really, really need a nap.',
   lesson: 'Everybody gets grumpy when they’re tired, and rest helps, even grown-ups.',
   artStyle:
     'A toy world made of soft things: plush, felt and corduroy with visible stitching, button eyes and fluffy stuffing, photographed like a cozy miniature film set in warm afternoon light. The ten carrots are short, plump, squeezable plush toys in orange fleece. Mr. Snap has a crooked felt tie, Ms. Nibbs a thumbnail-sized leather briefcase, Big Kev a bushy green yarn mustache. The kitchen is all fabric: a quilted counter, woolly flour clouds, bath bubbles made of clear beads and white fluff. Grandma Carrot is long and knobbly in worn velvet with a green yarn bun. Everything looks so soft that you want to pick it up.',

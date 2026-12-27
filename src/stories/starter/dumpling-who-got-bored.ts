@@ -2,7 +2,7 @@ import type { PageTexts, StarterStory } from './types';
 
 /** Ages 2-3 at the simplest level. */
 const step1: PageTexts = [
-  'Tuck is a dumpling. He helps Grandma.',
+  'Grandma makes Tuck. A kiss goes in!',
   'Same spoons. Same song. Every day.',
   'The door opens. Out goes Tuck!',
   '“Roll, roll! Away I go!”',
@@ -11,8 +11,8 @@ const step1: PageTexts = [
   '“CAW! A snack!” Roll, Tuck, roll!',
   'Raccoon grabs! Slip! Plop!',
   'A warm cave? No! It’s TEETH!',
-  'Dark. Cold. All alone. Poor Tuck.',
-  'A warm spot! Home is that way!',
+  'Dark. Cold. Windy. Poor little Tuck.',
+  'The kiss is warm! Home! That way!',
   '“Roll, roll, slow, slow, slow…”',
   '“Hmm-hmm, home!” {name} hears Tuck!',
   'Warm hands. Warm steam. Ahhh!',

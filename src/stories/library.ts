@@ -3171,7 +3171,7 @@ export const library: readonly LibraryEntry[] = [
     mood: 'daytime',
     genre: 'funny',
     blurb:
-      '{name} opens a bag of baby carrots and says “Aww.” Big mistake. They have jobs, ties and a parsley mustache. They also really, really need a nap.',
+      'When {name} opens a bag of baby carrots and says “Aww,” it is a big mistake. They have jobs, ties and a parsley mustache. They also really, really need a nap.',
     pages: 16,
     load: () => import('./starter/we-are-not-babies'),
   },
@@ -3211,7 +3211,7 @@ export const library: readonly LibraryEntry[] = [
     mood: 'daytime',
     genre: 'funny',
     blurb:
-      '{name} builds a race car that runs on food. Candy goes zoom and then flop. Burgers and fries smell great and slip. Broccoli goes forever but bans giggling. It takes a whole team to get up Pepper Hill.',
+      'A race car that runs on food! {name} builds one, and every food wants a seat. Candy goes zoom and then flop. Burgers and fries smell great and slip. Broccoli goes forever but bans giggling. It takes a whole team to get up Pepper Hill.',
     pages: 16,
     load: () => import('./starter/race-that-ran-on-lunch'),
   },
@@ -3221,7 +3221,7 @@ export const library: readonly LibraryEntry[] = [
     mood: 'daytime',
     genre: 'funny',
     blurb:
-      'Gus is a picky green bean. He likes butter, his blue bowl and nothing new. Then a kid named {name} is put down right in front of him, and they both say “Yuck!” at the very same time.',
+      'Gus is a picky green bean. He likes butter, his blue bowl and nothing new. Then {name} sits down right in front of him, and they both say “Yuck!” at the very same time.',
     pages: 16,
     load: () => import('./starter/i-dont-like-kids'),
   },

@@ -14,7 +14,7 @@ const step1: PageTexts = [
   '“It’s fun here now. That’s you!”',
   'Click! It’s {name}! “Bye, Mustard!”',
   'It’s quiet. Mustard misses Margo.',
-  'Glug, glug, glug! Pudding for all!',
+  'Glug, glug! Pudding! Look, thirsty leaves!',
   'Look! Margo has green hair!',
   '“You’re back!” Hug, hug, hug!',
   '“You’re the best too, Mustard!”',

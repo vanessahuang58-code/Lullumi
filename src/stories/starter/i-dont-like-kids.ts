@@ -128,7 +128,7 @@ export default {
   voice: 'wry-first-person',
   touches: ['silly-food', 'grumpy-heart', 'small-outsmarts-big'],
   blurb:
-    'Gus is a picky green bean. He likes butter, his blue bowl and nothing new. Then a kid named {name} is put down right in front of him, and they both say “Yuck!” at the very same time.',
+    'Gus is a picky green bean. He likes butter, his blue bowl and nothing new. Then {name} sits down right in front of him, and they both say “Yuck!” at the very same time.',
   lesson:
     'You can meet new things slowly: a look, a sniff, a touch, and “not today” is a fine answer.',
   artStyle:
