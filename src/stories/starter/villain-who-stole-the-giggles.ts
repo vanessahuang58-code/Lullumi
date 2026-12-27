@@ -29,7 +29,7 @@ const step2: PageTexts = [
   'But one tiny giggle gets away. Hee! It hides in Lumi’s cape. Nobody knows it’s there. Shh!',
   'Now nobody can laugh! A clown does a funny trick. Nobody laughs. Dream tells her best joke. Nobody laughs.',
   '{name} tickles everyone with a feather. Dream slips on a banana. But there are no giggles left, so nobody can laugh!',
-  '{name} looks up at the vacuum. There is a name on the side. It says Professor Grumbleton. He took the giggles!',
+  '{name} looks up at the vacuum. It says Professor Grumbleton on the side. He took the giggles up to his tower in the clouds!',
   '{name}, Lumi and Dream fly up to his house. It’s a tall tower on a gray cloud.',
   'They go in. There are pictures on the wall. The Professor is all alone in every one. “Oh,” says {name}. “He must be sad.”',
   'Then they see jars and jars of giggles! The lids are on tight. The giggles wiggle and try to get out.',

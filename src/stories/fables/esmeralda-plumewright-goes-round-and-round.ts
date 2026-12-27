@@ -27,7 +27,7 @@ const step2: PageTexts = [
   'Here’s Esmeralda. She’s an old horse. She walks round and round to turn a big stone. The stone makes the flour.',
   '“I used to walk in the Star Parade,” she says. “Everybody clapped for me! Now I just go round and round.”',
   'Ollery the mole works here too. He says goodnight to all the bags of flour. “Goodnight, Nora. Goodnight, Big Bernard.”',
-  'Esmeralda does a fancy step, like in the parade. The stone bumps. PUFF! Flour goes all over! Achoo!',
+  'Esmeralda does a fancy step, like in the parade. The stone bumps. PUFF! Flour goes all over! It lands on the warm bread and a mouse asleep in a sock. Achoo!',
   '“When I was in the parade, I didn’t get flour in my hair,” says Esmeralda. “That was then,” says Ollery. “This is now.”',
   '“I don’t like now,” says Esmeralda. “It’s just dusty. Can you tell me one good thing about now?”',
   '{name} looks around. There’s warm bread by the window. There’s a little mouse asleep in a sock. Goodnight, bread. Goodnight, mouse.',

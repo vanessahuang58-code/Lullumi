@@ -20,7 +20,7 @@ const step1: PageTexts = [
 const step2: PageTexts = [
   '{name} and Lumi visit Simran in India. The wheat is ready to pick, so there’s a big party! It’s called Vaisakhi.',
   'Simran’s family helps in a big kitchen. Anyone can come in and eat for free!',
-  'Grandma shows {name} how to make bread. It’s flat and round. But {name}’s bread looks like a star!',
+  'Grandma shows {name} how to make roti. That’s bread that’s flat and round. But {name}’s roti looks like a star!',
   'The next one looks like a duck. The next one looks like a dinosaur!',
   'More and more hungry people come in and sit down. They all need bread!',
   '{name} tries to make each one nice and round. But that takes too long!',

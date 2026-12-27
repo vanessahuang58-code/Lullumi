@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name} played on the beach all morning. {name} made a big castle out of sand. It had a door made of a shell!',
-  'Then a wave came in. It washed the whole castle away.',
+  '{name} played on the beach all morning. {name} made a big palace out of sand. It had a door made of a shell!',
+  'Then a wave came in. It washed the whole palace away.',
   '“I can fix it!” said Lumi. “Let’s dig!” But {name} didn’t want to fix it. Not yet.',
   'Nova the cat laughed. “It was just sand!” But {name} didn’t want to laugh. Not yet.',
   'Gully the seagull said, “Forget it! Let’s go eat!” But {name} didn’t want to forget it. Not yet.',
   'So they all went away. {name} sat alone in the sand.',
   'Then a turtle named Pell came, very slowly. Pell sat down next to {name}. Pell didn’t say anything.',
-  '{name} told Pell all about the castle. Pell listened.',
+  '{name} told Pell all about the palace. Pell listened.',
   '{name} cried a little. Pell just stayed.',
   'After a while, {name} felt better. “I think I want to build again,” said {name}.',
   'Lumi came back to help dig. Nova laughed at the funny towers. Gully brought a shell.',
-  'Nobody could fix the old castle. That was okay. It was good to be sad for a while. And it was good to have a friend sit there too.',
+  'Nobody could fix the old palace. That was okay. It was good to be sad for a while. And it was good to have a friend sit there too.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

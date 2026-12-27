@@ -18,7 +18,7 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Dez is a big bull. It’s Auntie Moo’s birthday, so he’s picking flowers for her. {name} holds the ribbon.',
+  'Dez is a big bull. It’s Auntie Moo’s birthday, so he’s making a bouquet for her. That’s a bunch of flowers. {name} holds the ribbon.',
   'One flower flops over. Dez gets mad! But he knows what to do. He stamps his foot and counts. “One, two, three, four.”',
   'RUMBLE! It starts to rain. {name} and Dez run up the mountain to find a dry place.',
   'They find a little cave. Three little goats live in it. BONK, BONK, BONK! They bump their heads on Dez. That’s how goats say hello!',

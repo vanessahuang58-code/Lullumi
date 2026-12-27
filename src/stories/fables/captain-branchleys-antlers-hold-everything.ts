@@ -19,12 +19,12 @@ const step1: PageTexts = [
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
   'Branchley is a deer. He’s the captain of a team that saves animals. He loves his big antlers. But he thinks his legs are boring.',
-  'He hangs lots of things on his antlers. There’s a horn, a soup jar and a bell. Clink, clank! Now they’re very wide!',
+  'He hangs lots of gadgets on his antlers. Gadgets are handy things. There’s a horn, a soup jar and a bell. Clink, clank! Now they’re very wide!',
   '“Help!” Yorick is stuck on a rock in the river, and a storm is coming! “Let’s go!” shouts the team.',
   'The team rides on Branchley’s back. His long legs run so fast! They jump over logs. They jump over the water. Whee!',
   'The water is deep. But his legs are so long that he can walk right in! Yorick climbs up on his back. He’s safe!',
   'They go home through the woods. CLANG! Oh no! The big antlers get stuck in the trees! Branchley can’t move!',
-  '{name} looks up. “You have too many things on your antlers!” says {name}. “They make them too wide. Let’s take them off!”',
+  '{name} looks up. “You have too many gadgets on your antlers!” says {name}. “They make them too wide. Let’s take them off!”',
   'The team takes off the horn, the soup jar and the bell. Wiggle, wiggle… POP! He’s free!',
   'His legs run all the way home, very fast. They get inside just before the storm!',
   '“I loved my antlers, but they got me stuck,” says Branchley. “I didn’t like my legs, and they saved us all!”',

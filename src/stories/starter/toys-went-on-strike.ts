@@ -25,7 +25,7 @@ const step2: PageTexts = [
   'Train has a sign. I GO ROUND AND ROUND ALL DAY. I WANT TO GO SOMEWHERE NEW!',
   'The toys march around the rug. “On strike! On strike!” Rafferty the dog marches too.',
   '{name} reads all the signs. Now {name} knows what the toys want. So {name} writes a new plan!',
-  'First, the blocks get to be a rocket! Teddy gets to fly it. There’s no tea in space!',
+  'First, the blocks get to be a rocket! Teddy gets to fly it, so now he’s Captain Teddy. There’s no tea in space!',
   'Next, {name} makes a long, long track. Now Train can go out the door and all the way to the kitchen!',
   'Next, Ball gets to rest on a soft pillow. Rafferty gets a chew toy to chew instead.',
   'The toys are happy now! They write {name} a note. “THANK YOU!”',

@@ -24,7 +24,7 @@ const step1: PageTexts = [
 const step2: PageTexts = [
   'Winslow is a mouse. He has no hair, so he wears a fluffy wig. He’s always calm. “Cool as snow,” he says.',
   'Every winter, the mice and the weasels have a snowball fight. The weasels always win. Splat!',
-  'This time, the mice pick three leaders. There’s Winslow. There’s Jitterella. There’s Pomeroy, who sings “Da-da-DAAA!”',
+  'This time, the mice pick three generals. A general is a leader. There’s Winslow. There’s Jitterella. There’s Pomeroy, who sings “Da-da-DAAA!”',
   '“Leaders should be easy to see!” says Pomeroy. So they each put a tall flag on their back.',
   '{name} comes to make snowballs for the mice. “Hurry!” says Jitterella. “We have lots of time,” says Winslow.',
   'Here we go! WHOOSH! The wind blows off Winslow’s wig. It lands right on a weasel’s nose!',

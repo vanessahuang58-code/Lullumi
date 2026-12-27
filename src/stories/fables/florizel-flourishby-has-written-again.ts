@@ -26,7 +26,7 @@ const step1: PageTexts = [
 const step2: PageTexts = [
   '{name} brings the mail. Florizel is a peacock with a big, pretty tail. He writes, “Dear Crane, You are SO grey!”',
   'The crane is a tall, quiet bird named Ingeborg. She writes back. “DEAR PEACOCK, YES. I AM GREY.”',
-  '“Dear Crane, Here’s a picture of ME. Now you can see some colours!” Oops! His tail knocks over the ink. Splat!',
+  '“Dear Crane, Here’s a painting of ME. Now you can see some colours!” Oops! His tail knocks over the ink. Splat! Now there are blots all over it.',
   '“DEAR PEACOCK, THANK YOU FOR THE PICTURE. NICE SPOTS.” Now Florizel is mad. They’re not supposed to be spots!',
   '“Dear Crane, Those aren’t spots! That’s ART! I’m having a party. Grey birds have to stand in the back.”',
   '“DEAR PEACOCK, I CAN’T COME. I’M FLYING WAY UP OVER THE CLOUDS. I’LL BE BACK ON TUESDAY.”',

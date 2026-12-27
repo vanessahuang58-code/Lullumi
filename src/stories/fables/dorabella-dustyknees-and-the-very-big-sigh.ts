@@ -24,7 +24,7 @@ const step2: PageTexts = [
   'Ozzwald the tortoise stays up at night. He keeps the town safe. “Nothing ever happens here,” he says. “Good!”',
   'But look! Something very big is coming over the sand! It’s as tall as a house. HOOOOO!',
   'Ding, ding! Ozzwald rings his bell. “MONSTER!” he shouts. Everyone runs away and hides.',
-  'The next night, it comes back. It eats one little plant. “Excuse me,” it says to a bug.',
+  'The next night, the big shape comes back. It’s so dark! It eats one little plant. “Excuse me,” it says to a bug.',
   'You listen to it, {name}. HOOOOO! It isn’t a roar. It’s a big, sad sigh! That’s the sound you make when you’re lonely.',
   'So you take your lantern and walk out on the sand. Now you can see her. She’s a very big camel with long, long eyelashes!',
   '“I’m Dorabella,” she says. “I’m so big that everyone runs away from me. It makes me sad. So I sigh.”',

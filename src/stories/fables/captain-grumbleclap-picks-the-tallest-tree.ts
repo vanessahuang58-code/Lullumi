@@ -21,18 +21,18 @@ const step1: PageTexts = [
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
   'The Sky Keepers live in the sky, five in a row. They each want a tree in the woods down below.',
-  'Captain Grumbleclap’s thunder. He’s big, and he’s loud. “The TALLEST!” Achoo-BOOM! He’s ever so proud.',
+  'Captain Grumbleclap is thunder, so big and so loud. “The TALLEST!” Achoo-BOOM! He’s ever so proud.',
   '“That tree’s very tall, and it’s very big too,” says {name}. “But what, oh what, can it DO?”',
   'The moon wants a tree with white flowers so fine. “It’s the prettiest tree,” she says. “And it’s mine!”',
   'The sun wants a tree with a shine and a glow. “It’s the shiniest tree!” he says. “Look at it, so!”',
   'A snow hare named Frisk hops along in a line. “The POINTIEST!” he says. And he picks out a pine.',
   '“But what can they DO?” {name} asks them once more. “Nothing!” they say. “It’s just looks that they’re for!”',
-  'The owl picks a tree that is old, short and fat. They laugh. “It’s so lumpy! Why did you pick THAT?”',
-  '“It grows tasty olives, and oil for the light. That oil makes the lamps glow all through the night!”',
-  'That night, every lamp has run out. Oh no! The woods are so dark! There’s no light and no glow!',
-  '{name} and the owl pick the olives and squeeze. Oil comes out! Now the lamps glow all over the trees!',
+  'Hazelwyn the owl picks a tree, short and fat. They laugh. “It’s so lumpy! Why did you pick THAT?”',
+  '“It’s useful! It helps us! There’s oil for the light. It makes all the lanterns glow brightly at night!” “Pah!” says the thunder. “GRAND trees are the best! A grand one looks fancy, much more than the rest!”',
+  'That night, every lantern runs out. Oh no! The woods are so dark! There’s no light and no glow!',
+  '{name} and Hazelwyn pick olives and squeeze. Oil comes out! Now the lanterns glow all through the trees!',
   'There’s bread now, and olives for all. What a treat! Achoo-BOOM! says the thunder. “They’re so good to eat!”',
-  '“I was wrong,” says the thunder. “I see it now too. It’s not how you look. It’s the good things you do.”',
+  '“I was wrong,” says the thunder. “I see it now too. Useful is best. It’s the good things you do.”',
   'You may be so tall, or be small, or be new. The best thing about you is what you can DO!',
 ];
 
@@ -47,7 +47,7 @@ const step3: PageTexts = [
   '{name} asks again: “Tall and grand and shiny too, but what, oh what, can a tree DO?” “Nothing! They’re for LOOKING at!”',
   'Then Hazelwyn the owl, so quiet and wise, picks the old olive. Everyone laughs. “That LUMPY one?”',
   '“It gives olives to nibble, and oil for the light, so the lanterns can glow in the woods every night.” “Pah!” booms Grumbleclap. “Useful? We want GRAND!”',
-  'That night is Lantern Night, but oh, what a fright! The lanterns run dry, and out goes the light!',
+  'That night is Lantern Night, but oh, what a fright! The lanterns run dry, and out goes the light! A lantern can’t shine without oil it can burn, and the very last drop has been used in its turn.',
   '{name} and Hazelwyn pick olives, then squish, squish, squeeze! Golden oil fills the lanterns. They glow through the trees!',
   'Bread dipped in oil, and olives to share! Grumbleclap tastes one. Achoo-BOOM! Happy thunder fills the air.',
   '“I was wrong,” rumbles Grumbleclap. “If what we do isn’t useful, being grand is just being proud.”',

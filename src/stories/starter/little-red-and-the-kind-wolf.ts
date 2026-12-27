@@ -23,7 +23,7 @@ const step2: PageTexts = [
   'Rustle, rustle! Two big yellow eyes look out at them. It’s a big gray wolf! Red is scared. They walk faster.',
   'The wolf follows them. When they look back, he hides behind a tree. Then he hides behind a tiny flower! They can still see him.',
   'Red drops her scarf by the river. The wolf picks it up in his big teeth. Gulp!',
-  'They hurry to Grandma’s house. Someone is in Grandma’s bed, wearing Grandma’s hat. Is it Grandma?',
+  'They hurry to Grandma’s house. Someone is in Grandma’s bed, wearing Grandma’s nightcap. That’s a hat for sleeping. Is it Grandma?',
   '“Grandma, what big ears you have!” says Red. “They help me hear you!” says a deep voice. “And what big TEETH you have!”',
   '“They help me SMILE!” It’s the wolf! He has a big, silly grin. “Hi! I’m Wilder!”',
   'Then Grandma comes in from the garden. “You met Wilder! He helped me all week while I was sick.”',

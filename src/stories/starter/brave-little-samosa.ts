@@ -18,7 +18,7 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'It’s Diwali in India! Diwali is a holiday full of lights. {name} is with Aaji. That’s Grandma. They make a picture on the floor out of colored powder.',
+  'It’s Diwali in India! Diwali is a holiday full of lights. {name} is with Aaji. That’s Grandma. They make a picture on the floor out of colored powder. It’s called a rangoli.',
   'There’s a plate full of treats. Look! They can talk! Gol and Mol are round. Jalebi Ji is all swirls. Tikoni is a samosa. That’s a little pie with three pointy corners.',
   'Tikoni doesn’t like her corners. They poke her friends. “Sorry, sorry,” she says. She moves far away from everyone, by the door.',
   '{name} puts nine little lamps outside. Each one has a tiny flame. They look so pretty in the dark!',

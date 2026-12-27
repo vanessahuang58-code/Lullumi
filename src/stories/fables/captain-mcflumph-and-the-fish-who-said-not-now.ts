@@ -30,7 +30,7 @@ const step2: PageTexts = [
   'Now Captain McFlumph is as mad as can be. “Then I’ll get my big net! You WILL dance for me!”',
   'SWOOSH goes the net, and it scoops with a swish. And up in the boat comes a whole lot of fish!',
   'They flip and they flap on the boat, to and fro. “Oh, NOW you can dance!” says the Captain. “Just so!”',
-  '“That isn’t a dance,” {name} says. “Can’t you see? They need to have water! They want to be free!”',
+  '“That isn’t a dance,” {name} says. “Can’t you see? They need to have water! Their home is the sea!”',
   'Plip, plop! Back they go. They swim off with a swish. “I’m sorry,” the Captain says to every fish.',
   '“When DO you all dance?” asks {name}. “When it’s night. When the Moon Bell goes bong. Then the time is just right.”',
   'So Fergus must wait. But he hates to sit still! He fixes his boots, and he waits there until…',

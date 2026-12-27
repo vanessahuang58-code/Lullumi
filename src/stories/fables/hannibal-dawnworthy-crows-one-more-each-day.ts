@@ -23,7 +23,7 @@ const step1: PageTexts = [
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
   '{name} is walking to the market with two friends. Hannibal is a rooster. Ruffkin is a big dog. It’s Monday. Hannibal crows once!',
-  'At night, Hannibal sleeps up in a tree. Ruffkin sleeps in the hole at the bottom. He’s like a guard at a door.',
+  'At night, Hannibal sleeps up in a tree. Ruffkin sleeps in the hollow. That’s the hole at the bottom. He’s like a guard at a door.',
   'On Tuesday, Hannibal crows two times! Far away, Slinksby the fox wakes up. “I need that rooster!” he says.',
   'On Wednesday, Hannibal crows three times! {name} sees a print in the mud. It’s from a fox’s slipper. He’s coming after them!',
   'On Thursday, Hannibal crows four times! Ruffkin holds the gate open for everyone. “After you!” he says. He’s so polite.',

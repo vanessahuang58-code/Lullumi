@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Sniff, sniff! There’s a fox with a very good nose. {name} walks behind him, wherever he goes.',
-  'There’s a smell in a tree, and it’s coming from in! He squeezes inside, for his tummy is thin.',
-  'There’s a squirrels’ big feast! There are buns, cake and pie! He eats, and he eats, till he’s ready to cry!',
+  'Sniff, sniff! Here’s Ferdinand, a fox with a nose that smells yummy food. {name} goes where he goes.',
+  'There’s food in a tree! There’s a hole to go in. He squeezes inside, for his tummy is thin.',
+  'It’s the squirrels’ big feast! There are buns, cake and pie! He eats, and he eats, till he’s ready to cry!',
   'Now his tummy’s so big, and it’s round, and it’s tight. He can’t get back out! He is stuck in there, tight!',
   '{name} pulls on his paw. Then {name} pushes him too. But he won’t budge at all. Now what can they do?',
   'The squirrels come home. “Oh, our food! And our door!” The fox blocks the way. They can’t go in anymore!',
   '“Just wait,” says a hedgehog. She’s old, and she’s wise. “Your tummy will go back to its own little size.”',
-  '“I’m sorry,” he says. “It was yours. I was bad. I ate every bite of the food that you had.”',
+  '“I’m sorry,” says Ferdinand. “That was so bad. I ate every bite of the food that you had.”',
   'It’s cold, so they snuggle up under his scarf. {name} hums them a song, very soft, in the dark.',
   'The moon moves along. It’s a long, quiet night. And his tummy gets smaller. It isn’t so tight.',
   'POP! He slides out! He is skinny and thin. Now the door isn’t blocked, and the squirrels go in.',
-  'No more big bites now. Turn off the light. Goodnight, little fox. And {name}, goodnight.',
+  'No more big bites now. We’ll turn off the light. Goodnight, dear Ferdinand. And {name}, goodnight.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

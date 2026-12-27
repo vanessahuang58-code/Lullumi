@@ -19,7 +19,7 @@ const step1: PageTexts = [
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
   '{name} and Lumi visit Astrid in Sweden. It’s winter. The sun goes down very early here, so it’s dark a lot.',
-  'Today is Lucia Day. It’s a day to bring light! One girl wears a white dress and a crown with lights on it.',
+  'Today is Lucia Day. It’s a day to bring light! One girl wears a white dress and a crown with lights on it. She leads a procession. That’s a long line of people.',
   'This year, that girl is Astrid! She will walk first, and the singers will walk behind her.',
   'The hall is dark. Astrid walks in. But then, blink, blink! The lights on her crown go out!',
   'Now it’s so dark that nobody can see. Bump! Oops! The singers bump into each other!',

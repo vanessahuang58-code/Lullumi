@@ -20,7 +20,7 @@ const step1: PageTexts = [
 const step2: PageTexts = [
   'The numbers are having a parade! Nine is very big and tall. BONK! Nine bumps into the arch. “Oops! Sorry, arch.”',
   'One is very small and loves to count. “One {name}! One Nine! One ME!”',
-  'Ten always holds the big parade sign. But Ten went to the beach! Who will hold it now?',
+  'Ten always holds the big parade sign. It’s called a banner. But Ten went to the beach! Who will hold it now?',
   'Nine tries to hold it. But Nine is too tall, and the sign tips over! One tries to hold it. But One is too small!',
   '“I’m too big for everything,” says Nine. “I’m even too big to hide.” Nine is very sad.',
   '“When I feel like that, I take a big breath,” says {name}. “Then I count. Count with me!” One, two, three, four, five, six, seven, eight, nine, ten!',

@@ -22,7 +22,7 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name} helps at a shed. You can borrow things here, but you have to bring them back! Everything has a little bell on it. Jingle!',
+  '{name} helps at the Lending Shed. You can borrow things here, but you have to bring them back! Everything has a little bell on it. Jingle!',
   '“Dear Mrs Woolhouse, I’m Hartley the deer. Can I borrow some oats for my big race?”',
   '“Dear Hartley, That’s a lot of oats. What if you don’t bring them back? Who will promise for you? From Mrs Woolhouse.”',
   '“Dear Mrs Woolhouse, Mr Sweetpaw the wolf will! If I don’t bring them back, he will. From Hartley.”',

@@ -29,7 +29,7 @@ const step2: PageTexts = [
   '“Give me that one!” barks Gulliver. He opens his mouth to bark, and… PLOP! His own bone falls in the water!',
   'Now he has no bone. The Other Dog is gone too. Poor Gulliver! Aroooooo!',
   'Two otters are pulling a net out of the water. It’s so heavy! “Maybe BOTH bones are in there!” says Gulliver.',
-  'They all pull. Heave! What’s in the net? Rocks, rocks and a teapot. “Big and heavy isn’t always good,” say the otters.',
+  'They all pull. Heave! What’s in the net? Stones, stones and a teapot. “Big and heavy isn’t always good,” say the otters.',
   'Sniff, sniff! {name} smells something in the rocks. It’s Gulliver’s own bone! It’s wet and muddy, but it’s okay!',
   '“I looked in the water, and I saw a dog,” says Gulliver. “But that was ME! It was just my own bone!”',
   'Gulliver breaks his bone into three parts. There’s one for him and one for each otter. He wants to share.',

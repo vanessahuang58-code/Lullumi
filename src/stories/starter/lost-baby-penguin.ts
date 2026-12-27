@@ -107,7 +107,7 @@ export default {
     '4-5': {
       simple: [
         '{name} finds a baby penguin in the snow. His name is Pip. He is lost, and he wants to go home.',
-        'Penguins live far away, where it’s very cold. So they pack scarves and snacks and sail off in a little boat.',
+        'Penguins live far away, where it’s very cold. So they pack scarves and crackers shaped like fish, and sail off in a boat.',
         'They meet a big, kind whale. Her name is Grandma Blue. “Get on my back!” she says. She gives them a ride!',
         'They come to the land of ice. Pip shows them how penguins go down a hill. They slide on their tummies! Whee!',
         'Now it’s snowing very hard. They hold hands so nobody gets lost. Lumi’s tail glows to light the way.',

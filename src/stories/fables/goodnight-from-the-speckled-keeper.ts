@@ -29,7 +29,7 @@ const step2: PageTexts = [
   '“What will you do if the wind shakes a nest?” asks Zita. Aurelio thinks. “I’ll… show them my tail?”',
   '“What will you do if a baby bird has a bad dream?” asks Zita. “I’ll… look pretty?” says Aurelio. Now it’s very quiet.',
   'Aurelio has spots on his tail, and he gave each one a name. But he doesn’t know the name of even one bird.',
-  'Then {name} sees something. It looks like a bit of the tree, but it’s moving! It goes to every nest.',
+  'Then {name} sees something. It looks like bark, the brown outside part of a tree. But it’s walking! It goes to every nest.',
   'It’s a little brown bird named Clodagh! She looks just like the tree. She whispers goodnight to every bird. She knows all their names.',
   '“If it’s windy, I put moss around the nest,” says Clodagh. “If a baby has a bad dream, I hum a song.” She does it every night!',
   'All the birds pick Clodagh! Aurelio picks her too. “She really takes care of us,” he says.',

@@ -28,7 +28,7 @@ const step2: PageTexts = [
   'The farmer thinks she’s a hen too. “Scare those crows away, Big Hen!” he says. Cassiopeia falls down on the hay. “Alas!”',
   '“Hens can fly too, you know,” says Wenlock. “A little bit. Watch me!” Flap, flap… SPLASH! She falls in the water.',
   'The crows eat all the cabbages. Now the farmer is very grumpy. He lost his hat too!',
-  '{name} sees a feather sticking out of the pyjamas. It’s wiggling! “I think your wing is all better!”',
+  '{name} sees a feather sticking out between the pyjama buttons. It’s wiggling! “I think your wing is all better!”',
   '{name} and Wenlock undo the buttons. Pop, pop, pop! Off comes the pyjama top!',
   'Cassiopeia opens her big wings. And she flies! Up, up, up! “Thank you, {name}!”',
   'The next day, she comes back with a present for {name}. It’s a snowball from the top of the mountain!',

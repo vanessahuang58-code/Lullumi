@@ -29,7 +29,7 @@ const step2: PageTexts = [
   'Farmer Tumbleby sees a stick in the snow. It has stripes on it. She picks it up.',
   'The stick opens its eyes! It’s not a stick. It’s a snake! He got so cold that he can’t move. “Poor thing!” she says.',
   'She takes him into her kitchen. She puts him by the warm stove, and she sings him a song.',
-  'Now the snake can wiggle again. “Hello, I’m Sylvester,” he says. “What a nice kitchen!” He looks at everything.',
+  'Now the snake can wiggle again. “Hello, I’m Sylvester,” he says. “What a nice kitchen!” He looks at everything. Then they all get ready to play a game called Freeze.',
   '“Let’s play Freeze!” says Farmer Tumbleby. They dance and dance, and… FREEZE! While they stand still, Sylvester takes the chair!',
   'Dance, dance… FREEZE! While they stand still, Sylvester takes all the porridge! Slurp!',
   'Dance, dance… FREEZE! {name} peeks with one eye. Now Sylvester is taking the hens’ blanket!',

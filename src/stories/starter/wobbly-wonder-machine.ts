@@ -24,7 +24,7 @@ const step2: PageTexts = [
   'BOING! The spring is too bouncy! The pancakes fly up. Splat! They stick to the ceiling!',
   'The family comes down. They all laugh. {name} feels small and sad.',
   'But Great-Aunt Ida doesn’t laugh. “It didn’t work the first time,” she says. “That’s okay! That’s how you learn. Try again!”',
-  '“Wobble, wobble, try again!” {name} fixes the machine and turns the handle. BOING! Now the pancakes fly out the window!',
+  '“Wobble, wobble, try again!” {name} fixes the machine and turns the handle. That’s the crank. It pulls the spring. BOING! Now the pancakes fly out the window!',
   'Lumi is hungry. Lumi jumps up to get a pancake off the ceiling. It falls down and lands on a plate!',
   '“That’s it!” shouts {name}. “It’s okay if the pancakes fly! We just need plates to catch them!”',
   'They put plates all around. BOING! One pancake lands on Lumi’s head! “Wobble, wobble, try again!”',

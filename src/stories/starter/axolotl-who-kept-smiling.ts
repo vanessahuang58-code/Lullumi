@@ -18,7 +18,7 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name} is on a painted boat in Mexico. {name} looks down into the green water.',
+  '{name} is on a painted boat in Mexico. The boat goes down a canal. That’s a little river that people made. {name} looks down into the green water.',
   'There’s Lottie! She’s an axolotl. That’s an animal that lives in the water. Her mouth curves up, so she always looks like she’s smiling.',
   'Lottie has two friends. Beto the frog tells jokes all day. Florence the snail is always late.',
   'Bump! A boat pushes Lottie’s log away. She loves to hide in that log! But Lottie still looks like she’s smiling.',

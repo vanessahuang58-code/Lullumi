@@ -30,7 +30,7 @@ const step2: PageTexts = [
   '“I’m so tall, I can see the ocean!” says Delphinia. “I can see your feet,” says Nettleby.',
   'Two beavers come up the hill. “We need the TALLEST tree for our party!” they say. “ME! Pick ME!” says Delphinia.',
   '“Be careful,” says Nettleby. “You might not like it.” “Hmph!” says Delphinia.',
-  'The beavers put lots of lights on her. They put on flags and frogs and a big paper star! “I look so GREAT!” she says.',
+  'The beavers put lots of lanterns on her. Lanterns are little lights. They put on flags and frogs and a big paper star! “I look so GREAT!” she says.',
   '“Ooh,” says Delphinia. “It’s so heavy.” “Are you okay up there?” asks Nettleby. “I’m FINE!” But she’s starting to lean.',
   'The frogs sing all night long. “I can’t sleep!” says Delphinia. “Do you want a berry?” asks Nettleby.',
   'Some rabbits are asleep under Nettleby. It’s nice and quiet there. “How do you like being small?” asks Delphinia. “I like it a lot,” he says.',

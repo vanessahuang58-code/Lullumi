@@ -19,7 +19,7 @@ const step1: PageTexts = [
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
   '{name} and Lumi visit Kavya in India. It’s a happy day called Pongal. People thank the sun for helping the rice grow.',
-  'Kavya makes pretty pictures on the ground by the door. She makes them with white rice flour.',
+  'Kavya makes a pretty pattern on the ground by the door. She makes it with white rice flour. It’s called a kolam.',
   'They put a new pot on the fire. They put in rice, milk and brown sugar.',
   '“Watch the pot, Kavya!” says her grandma. “Tell us when it bubbles over!” But Kavya hears it wrong. She thinks she has to STOP it from bubbling over!',
   'Bubble, bubble! The milk gets hot. Kavya blows on it. Lumi fans it with a big leaf.',

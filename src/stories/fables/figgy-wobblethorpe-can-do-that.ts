@@ -22,10 +22,10 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'This is Figgy. He’s a monkey, and he copies everything he sees! Today he’s by the sea with {name}.',
+  'This is Figgy. He’s a monkey, and he copies everything he sees! Today he’s on the pier by the sea with {name}.',
   '“Figgy, Figgy, what do you see?” “I see a crab! It walks sideways. I can do that!” Sideways, sideways… BONK! OOPS!',
-  '“Figgy, Figgy, what do you see?” “I see a big bird! It scoops up fish. I can do that!” Scoop! OOPS! Yuck, seaweed!',
-  '“Figgy, Figgy, what do you see?” “I see a flamingo! It stands on one leg. I can do that!” Wobble… OOPS! He falls down.',
+  '“Figgy, Figgy, what do you see?” “I see a pelican! That’s a big bird that scoops up fish. I can do that!” Scoop! OOPS! Yuck, seaweed!',
+  '“Figgy, Figgy, what do you see?” “I see a flamingo! It stands on one leg. I can do that!” Wobble… SPLASH! He falls in the water. OOPS!',
   '“You could ask them how to do it first,” says {name}. “No,” says Figgy. “I just copy! It’s faster.”',
   '“Figgy, Figgy, what do you see?” “I see three otters in a boat! Some stars fell in the sea. They’re catching them!”',
   'Slipsy the otter shows the others how to throw the net. “Hold it here. Twist it there. Now let go!”',

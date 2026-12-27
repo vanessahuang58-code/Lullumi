@@ -35,7 +35,7 @@ const step2: PageTexts = [
   'Then they put on a pillow. A pillow and a sponge! That’s still very light.',
   'Then they put on a fluffy rug. A rug, a pillow and a sponge! Barnstorm smiles. He thinks today will be easy!',
   'They come to the water. Barnstorm winks. Then he falls in on purpose. SPLOOSH!',
-  'Glug, glug! These things don’t melt. They soak up all the water! Now they’re SO heavy! “Oh WOE!”',
+  'Glug, glug! This load doesn’t melt. The sponge and the rug soak up all the water! Now they’re SO heavy! “Oh WOE!”',
   '“I’m sorry I tricked you,” says Barnstorm. “Next time, I’ll just tell you when it’s too heavy.” “Good idea,” says Granny.',
   'The next day, a duck sits on top of all the bags. “It’s too heavy!” says Barnstorm. TOPPLE! It all falls off, and they laugh. “Oh JOY!”',
 ];

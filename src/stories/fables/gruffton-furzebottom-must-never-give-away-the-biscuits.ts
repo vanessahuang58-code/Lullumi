@@ -24,7 +24,7 @@ const step1: PageTexts = [
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
   '{name} is visiting Gruffton. He’s grumpy, and he takes care of some goats. Here are the rules about his goats!',
-  'Rule one! Goats love to chew. Gruffton writes a note that says NO CHEWING. Chomp! A goat eats the note.',
+  'Rule one! Goats love to chew. Gruffton writes a note that says NO CHEWING. Chomp! A goat named Scrumple eats the note.',
   'Rule two! Goats love to climb. They climb on rocks. They climb on Gruffton most of all!',
   'Rule three! Every morning, Gruffton sings the Biscuit Song. Then each goat gets one biscuit.',
   'Here’s the biggest rule! NEVER give your goats’ biscuits to anybody else.',

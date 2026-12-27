@@ -31,7 +31,7 @@ const step2: PageTexts = [
   '“I do the most work!” says Wellbert. “No, I do!” says Twiddle. “No, I do!” says Joggles. “And Dollop does NOTHING!”',
   'They’re all mad at Dollop. “No more fish for you! No more sticks! No more blankets!” Granny can’t hear very well. “What? A kite?” she says.',
   'Now it’s time to eat. Dollop, Dollop, what’s for dinner? “Nothing,” says Dollop. “You didn’t give me any fish or sticks.”',
-  'Dollop has no sticks for the stove, so the fire goes out. The boat gets cold! Their tummies rumble. Brrr!',
+  'Dollop has no sticks for the stove, so the fire goes out. The boat gets cold! The otters shiver, and their tummies rumble. Brrr!',
   '{name} thinks. “Who cooks your fish? Who keeps you warm at night?” They all look at Dollop. Oh! Dollop does!',
   'Now they all bring things to Dollop. Fish! Sticks! Blankets! Dollop lights the stove and makes hot soup. Yum!',
   'But then they fight again! “I want to sleep by the stove!” “No, me!” “No, me!” “Bring me some sticks,” says Granny.',

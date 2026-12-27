@@ -19,7 +19,7 @@ const step1: PageTexts = [
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
   '{name}, Lumi and Dream go for a ride in a hot-air balloon. Her name is Bessie.',
-  'Captain Puff the badger makes the balloon go up. Now the people down there look tiny!',
+  'Captain Puff the badger makes the balloon go up. Now the people down there look tiny! They see houses and a big Ferris wheel.',
   'Bessie floats into a pink cloud. It’s fizzy, like soda pop! Gulp! She drinks some.',
   'HIC! The fizz gives Bessie the hiccups! She jumps up high!',
   'HIC! She jumps to the side! HIC! She jumps back! Everyone holds on tight.',

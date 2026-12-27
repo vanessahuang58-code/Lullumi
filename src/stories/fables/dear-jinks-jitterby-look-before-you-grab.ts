@@ -20,8 +20,8 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name} sees a sign. “I NEED CRICKETS! They sing chirp, chirp! Come to my show tonight! Love, Jinks.” But Jinks was in a hurry and wrote PRICKETS!',
-  '“Dear {name}, I need ten crickets for my show, and I need them tonight! Please help me find them. Hurry! From Jinks.”',
+  '{name} sees a sign. “I NEED PRICKETS! They sing chirp, chirp! Come to my show tonight! Love, Jinks.” Jinks meant CRICKETS, but was in a hurry and wrote it wrong!',
+  '“Dear {name}, I need ten crickets to be the singers in my show, and I need them tonight! Please help me find them. Hurry! From Jinks.”',
   '“Dear Jinks, I’m a cricket! I can sing in your show. But please be gentle when you pick me up. Love, Trilly.”',
   'Here’s a list from Jinks. “I have five crickets! I have a pinecone and a stick too. Oops! I grab so fast that I don’t look!”',
   '“Dear Jinks, You grabbed my SLIPPER! It isn’t a cricket! Now my foot is cold. Please look first. From Granny Mabwell.”',

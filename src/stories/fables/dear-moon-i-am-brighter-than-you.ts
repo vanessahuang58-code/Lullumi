@@ -35,7 +35,7 @@ const step2: PageTexts = [
   'Grandad comes in and lights Lionel again. “You don’t have to tell everyone you’re bright,” he says. “Just shine. The stars do.”',
   '“Dear Moon, I’m sorry. I was showing off. The stars are bright, and they never say so. Love, Lionel.”',
   '“Dear Lionel, Thank you. That was so nice! But I’m still cold. Do you know what I can do? Love, Moon.”',
-  '{name} has an idea! “Dear Mother Night, Can you make a nightgown out of a cloud? Clouds can stretch! Love, {name}.”',
+  '{name} has an idea! “Dear Mother Night, Can you knit a nightgown out of a cloud? Clouds can stretch! Love, {name}.”',
   '“Dear {name}, What a smart idea! I’m making it right now. Click, click go my needles! Love, Mother Night.”',
   '“It fits! When I’m thin, it’s small. When I’m round, it stretches! Now I’m warm. Love, Moon.”',
   '“{name}, please make my light small now,” says Lionel. “I don’t need to be the brightest.” He gives a soft little glow.',

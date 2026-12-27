@@ -25,7 +25,7 @@ const step2: PageTexts = [
   '“Next, BALLOONS!” Pippa blows up lots of balloons. Tuba sits down on them. POP! “…Sorry.”',
   '“We need a DRUM! And a CAKE! And lots of pillows!” Pippa piles it all up, higher and higher.',
   '“Lumi is coming!” calls {name}. “I heard someone shout SURPRISE,” says Lumi. Pippa was so loud that Lumi heard it all!',
-  'CRASH! The big pile falls down. The pillows and the balloons all land on Tuba!',
+  'CRASH! The big pile falls down. The pillows, the balloons and the birthday banner all land on Tuba!',
   '“SURPRISE!” shouts Pippa. Then Pippa sees the present. “Oh no! We forgot to WRAP it!”',
   'Tuba looks in every pocket. There’s the ribbon! There’s some string, too! “…I keep things,” says Tuba.',
   '“Can I help?” asks Lumi. So they all wrap the present together. “This is the best surprise ever!” says Lumi.',
