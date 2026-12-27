@@ -12,9 +12,16 @@ import {
 import { strapOver, topHolding } from '@/avatar/holding';
 import { glowHair } from '@/avatar/glowArt';
 import { pieceFor } from '@/avatar/pieces';
-import { fillBoxes, ownAccessories, ownHairColors, prizeKey } from '@/prizes/prizes';
+import {
+  fillBoxes,
+  ownAccessories,
+  ownHairColors,
+  ownOutfits,
+  prizeKey,
+  wearPrize,
+} from '@/prizes/prizes';
 
-import { buy, itemsFor, ownOutfits, Shop, shopItems, spent, wearItem } from './shop';
+import { buy, itemsFor, Shop, shopItems, spent } from './shop';
 
 const cheap = shopItems[0]!;
 const dream = shopItems.at(-1)!;
@@ -46,7 +53,7 @@ describe('the shop', () => {
     for (const kid of kids) {
       const look = startingLook(kid);
       for (const item of itemsFor(look)) {
-        const wearing = wearItem(look, item);
+        const wearing = wearPrize(look, item);
         expect(wearing).not.toEqual(look);
         expect(AvatarLook.process(wearing)).toMatchObject(wearing);
       }

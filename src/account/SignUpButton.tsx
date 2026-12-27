@@ -1,5 +1,8 @@
 import { Button } from '@reactive/silk-native';
-import { Link, type Href } from 'expo-router';
+import type { Href } from 'expo-router';
+
+import { LightsUp } from '@/ui/LightsUp';
+import { SparkLink } from '@/ui/SparkLink';
 
 import { accounts } from './accounts';
 import { useSignedIn } from './useSignedIn';
@@ -24,10 +27,10 @@ export function SignUpButton({
     );
   }
   return (
-    <Link href={href} onPress={onPress} asChild>
-      <Button tone="accent" size="lg">
+    <LightsUp light="white">
+      <SparkLink silver href={href} onPress={onPress}>
         Sign up free
-      </Button>
-    </Link>
+      </SparkLink>
+    </LightsUp>
   );
 }

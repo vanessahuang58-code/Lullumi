@@ -9,13 +9,15 @@ import { PageTitle } from './PageTitle';
 /** A page about Lullumi: a title with the way home, then its words on glass. */
 export function InfoPage({
   title,
+  wide,
   children,
 }: {
   readonly title: string;
+  readonly wide?: boolean;
   readonly children: ReactNode;
 }) {
   return (
-    <SkyPage>
+    <SkyPage wide={wide}>
       <Screen.Screen options={{ title }} />
       <Glass>
         <Stack gap="6">

@@ -2,6 +2,7 @@ import { Button, Heading, Inline, Spinner, Stack, Text, Tooltip } from '@reactiv
 import { useEffect, useRef, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
+import { voicePromise } from '@/family/promise';
 import {
   hearingSupport,
   listen,
@@ -157,6 +158,11 @@ export function SayIt({ game, grade }: { readonly game: GameInfo; readonly grade
             </Button>
           )}
         </Inline>
+        {hearing === 'ready' || hearing === 'needs-download' ? (
+          <Text role="caption" tone="secondary" style={styles.center}>
+            {voicePromise.beside}
+          </Text>
+        ) : null}
         {round.canSkip && mic === 'off' ? (
           <Button variant="ghost" tone="neutral" onPress={round.skip}>
             Next one →
@@ -187,3 +193,7 @@ function CantListen() {
     </Tooltip.Root>
   );
 }
+
+const styles = StyleSheet.create({
+  center: { textAlign: 'center' },
+});

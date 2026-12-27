@@ -10,8 +10,8 @@ import { accessoryChoice, closeUp, kidOption } from '@/avatar/closeUp';
 import { getAvatarLook, type LookValues } from '@/avatar/look';
 import { accessories } from '@/avatar/options';
 import { pretendStars } from '@/goals/goals';
-import { prizeKey } from '@/prizes/prizes';
-import { itemsFor, wearItem, type ShopItem } from '@/shop/shop';
+import { prizeKey, wearPrize } from '@/prizes/prizes';
+import { itemsFor, type ShopItem } from '@/shop/shop';
 import { TryOn } from '@/shop/TryOn';
 import { useOwn } from '@/shop/useOwn';
 import { LumiHello } from '@/stickers/LumiHello';
@@ -183,8 +183,8 @@ function pictureOf(item: ShopItem, look: LookValues) {
       accessories.findIndex((a) => a.name === name),
     );
   return kind === 'hair'
-    ? kidOption(name, wearItem(look, item), 'head', closeUp.hair[look.kid])
-    : kidOption(name, wearItem(look, item), 'clothes', closeUp.set[look.kid]);
+    ? kidOption(name, wearPrize(look, item), 'head', closeUp.hair[look.kid])
+    : kidOption(name, wearPrize(look, item), 'clothes', closeUp.set[look.kid]);
 }
 
 const styles = StyleSheet.create({

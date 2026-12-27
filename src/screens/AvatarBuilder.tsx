@@ -68,8 +68,7 @@ import {
 } from '@/avatar/swatches';
 import { Zoom } from '@/avatar/zoom';
 import { MusicButton, MusicCorner } from '@/modes/MusicButton';
-import { ownAccessories, ownHairColors } from '@/prizes/prizes';
-import { ownOutfits } from '@/shop/shop';
+import { ownAccessories, ownHairColors, ownOutfits } from '@/prizes/prizes';
 import { useOwn } from '@/shop/useOwn';
 import { storybook } from '@/theme/palette';
 import { Loaded } from '@/ui/Loaded';

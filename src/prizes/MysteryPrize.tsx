@@ -256,8 +256,9 @@ function Boxes({
 
 const revealSize = 230;
 
-/** Where to look on each kid to see a prize: bags hang low, the rest is by the face. */
-function revealView(kid: Kid, { name }: Prize) {
+/** Where to look on each kid to see a prize: bags hang low, an outfit shows whole, the rest is by the face. */
+function revealView(kid: Kid, { kind, name }: Prize) {
+  if (kind === 'outfit') return closeUp.whole[kid];
   const bag = accessories.some((a) => a.name === name && a.place === 'bag');
   return closeUp[bag ? 'bag' : 'head'][kid];
 }

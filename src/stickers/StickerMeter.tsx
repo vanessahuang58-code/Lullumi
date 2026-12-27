@@ -3,21 +3,24 @@ import { Pressable } from '@reactive/silk-native';
 import { Link } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
 
+import { useSignedIn } from '@/account/useSignedIn';
 import { brand, reward } from '@/theme/palette';
 import { StarIcon } from '@/ui/StarIcon';
-import { useHydrated } from '@/ui/useHydrated';
 
 import { getStickers, pageStars, stickersPerPage } from './stickers';
 
 /**
  * The little meter at the top of a page: it fills with each sticker until ten
- * make a star, and opens the child's sticker page.
+ * make a star, and opens the child's sticker page. Only for a family with an
+ * account, as a visitor's stickers have no child to belong to.
  */
 export function StickerMeter() {
-  const hydrated = useHydrated();
-  const args = hydrated ? ([] as const) : ([null] as const);
-  useFetch(getStickers, ...args);
-  const stickers = useCache(getStickers, ...args)?.stickers ?? [];
+  return useSignedIn() ? <Meter /> : null;
+}
+
+function Meter() {
+  useFetch(getStickers);
+  const stickers = useCache(getStickers)?.stickers ?? [];
   // It stays full until the tenth sticker is put on its page and wins the star.
   const count = Math.min(stickersPerPage, stickers.length - pageStars(stickers) * stickersPerPage);
   return (
@@ -41,6 +44,9 @@ const styles = StyleSheet.create({
   meter: {
     flexDirection: 'row',
     alignItems: 'center',
+    // On a phone it gives its room to the child's name before the name is cut.
+    flexShrink: 100,
+    minWidth: 87,
     gap: 6,
     height: 44,
     paddingLeft: 14,
@@ -52,6 +58,7 @@ const styles = StyleSheet.create({
   },
   track: {
     width: 84,
+    flexShrink: 1,
     height: 14,
     borderRadius: 7,
     overflow: 'hidden',
