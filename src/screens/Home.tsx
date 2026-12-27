@@ -6,7 +6,7 @@ import { Suspense, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import hero from '@/assets/brand/home/hero.webp';
-import { getFamilyProfile } from '@/family/profile';
+import { getFamilyProfile, needsSetup } from '@/family/profile';
 import { getSafetyLog, needsGrownUp } from '@/safety/safetyNotes';
 import { Bookshelf } from '@/stories/Bookshelf';
 import { moodList, moods, stories, type Mood } from '@/stories/catalog';
@@ -132,10 +132,13 @@ export function Home() {
   );
 }
 
-/** A family that hasn't set Lullumi up yet starts with the welcome steps. */
+/**
+ * A family that hasn't set Lullumi up yet, or hasn't agreed to the current
+ * privacy promise, starts with the welcome steps.
+ */
 function FirstVisit() {
   const family = useSuspense(getFamilyProfile);
-  return family.done ? null : <Redirect href="/welcome" />;
+  return needsSetup(family) ? <Redirect href="/welcome" /> : null;
 }
 
 /**
