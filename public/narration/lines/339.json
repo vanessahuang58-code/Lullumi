@@ -1,10 +1,14 @@
 {
+"(It’s how marmots whistle.) He’s ready to creep, with one book of clues, and one pencil, for two, and eleven egg sandwiches.": ["029b581e7567e0823847230dd2f4b9e0"],
 "A pine tree, so big it’s got shade like a bed.": ["48442ee9eef9353b2466904bf57c3a6b"],
 "All of them swim.": ["ded9e7e1816e739d3fb92a4123943e5b"],
 "And every Thursday afternoon, the old teapot waits by the window for {name} to come and sing.": ["1db2c6b886c8e72c988a13b28f55e856", 0.02, "{name}", 0.03, "641c015f018365af394ae606da571fa5"],
 "And everyone helps, and they make him one new, with bubbles so bouncy he goes up to two… no, three stories high!": ["32b9fb72ebc34341a502ffb3a90f5e98"],
+"And hers?": ["c7d6355d685e60ef5e68453f94426c4c"],
+"And nose against nose, they go round and around.": ["318edeb6d5cb167cbfe5eac330ced678"],
 "Baby dragons have the eggs!": ["7bed64f57cbcb3c99910cf21ba3f8422"],
 "But Cuthbert the bear only says, “Oh dear, I’m so sorry!”": ["39063a8a65ebadb202c1eb91b0e10ac3"],
+"Clickety… clack… the wheels turn, deep.": ["e387e0101e9af1c65aad2a11283af3ca"],
 "Dream lets go of a lamppost and floats away!": ["41f2b479db82b1fef4ceebafa0d67182"],
 "Easy to break, so you hold it carefully.": ["e07128a006c0"],
 "Everywhere.": ["ef65f04c3b900f6db3f75fd02082ab90"],
@@ -28,6 +32,7 @@
 "One day, Beauty feels homesick for her papa.": ["d2860f94d11234a16fe4a7d5c153b8ca"],
 "One tiny sparkle is back on Twinkle’s horn!": ["2019063fa264d4c81843c4bae2b2fc6e"],
 "Oxbert is quiet.": ["06ffe1cfd9d8870ffdfbccb155baf0de"],
+"Pinkies up, {name}!": ["f45b17054c98806a5670476f43c1449c", 0.15, "{name}."],
 "Pip looks around and sniffs.": ["aa01e4dca0d0f06f97fdcec8829df6c2"],
 "Pitter-patter, pitter-patter.": ["53b2b69bf9e6c1096612cc3e3bb32764"],
 "Rocks roll!": ["e3e55c9486a5e4182512208cb54e3a29"],
@@ -37,6 +42,7 @@
 "Someone small is crying, though.": ["2275fa76a1ae43105c56fb0fff7282f3"],
 "Something with wheels that people drive.": ["6ca83697e3ae"],
 "Soon the storm cloud covers the town like a giant gray blanket.": ["92f6579d40c8"],
+"The Owl Who Lost Her Hoot.": ["1e53b7f99a136a0123130ff9647805c1"],
 "The acorn falls into the stream and floats away like a little golden boat.": ["3ae82e42e73ecc5b7921dae3757ce00c"],
 "The cake on the table is flour, and an egg.": ["de2900c8f3706b82efd12de58dd90d45"],
 "The candle flickers and goes out.": ["6d25dc3cd39fd14a82f7e9f1f4d698ee"],
@@ -78,6 +84,7 @@
 "{name} scoops it up.": ["{name}", 0.02, "4e1a017d1055d9b202a1fd6eca7d6d2d"],
 "“Abandon the ship?”": ["2e7a5a9b5f6dfde7e4d45a136c1a2d8e"],
 "“Humming all winter long, through every storm and gale, has made it tired and scratchy.": ["191e323a0c6aa108b7fa58aff7201af2"],
+"“I thought it’s a cookie.": ["911649e858353c53c2bd00fe2b572292"],
 "“Let’s rest.”": ["d294c9c5ea568c9dd26cbcb67a2b9e64"],
 "": []
 }

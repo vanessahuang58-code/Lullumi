@@ -1,8 +1,12 @@
 {
+"(Not too loud.)": ["afae3fc7a586df590056709ad4c1e116"],
 "A big, sad, floppy flop, with one leg in the air.": ["92627533b419ce737ff9e4bd551d63e1"],
+"And Luna’s gone round till dizzy!": ["1b13b4ac6e4aa6f222729f5815f23624"],
 "And Tico, he wrote: “The sloth isn’t stuck.": ["850855cc6bf85e02c51384f49bec8d8a"],
 "And from the little nest on top, a baby bird hatches, looks around and peeps, “Good morning!”": ["65e349c2c616126f8cc46bef3c01b4af"],
+"And that’s what they’ll do.": ["f5180e6fb5d58320dea61d0ebfd61357"],
 "And they’re up from the floor!": ["3f6410f2bdf759939de423caa1c3beab"],
+"Aye aye, says {name}!": ["7f24c9706885ea07f395ce5edfaf02cf", 0.02, "{name}."],
 "Be YOU.": ["e2d18942edc8bdcde85b99193aa06b78"],
 "Bear giggles and boops back, ever so gently.": ["e9b1c662a49321bc9bf16a1373015e2b"],
 "But every time Captain Teacup tries to help, the big heroes say, “Sorry, little guy, you’re too small.": ["9b0fbfff19b0094b1598302b89f1632e"],
@@ -40,6 +44,7 @@
 "Then out over the wide blue sea, glittering in every direction.": ["e75b937c9f0dde2eaaf7aef59a632ff8"],
 "There’s also a mirror, painted eggs, candles, coins and a goldfish swimming in a round glass bowl!": ["da834c0352e329beea7c9f893b2dccc6"],
 "They are shut for the day.": ["5059792ea02ced26dfa890fbd48beb8e"],
+"They float up so high that the air is all cold there.": ["ee861c79ebdfd2f339fb21740759b272"],
 "They walk through trees with silver leaves.": ["a48861bbb86ff0198e3a489122c1953a"],
 "Up goes the gate!": ["160ff5511cf47fe7c49c70624040198d"],
 "We need your help!”": ["60ac862557d2992e2030162d323c7ac0"],
@@ -59,6 +64,7 @@
 "tube": ["b9252169040cb18ec8e9026e3f38e880"],
 "well-earned": ["c2b31612713d7ccc2713fc019358d8c6"],
 "{name} and Lumi follow, under a magic cloak.": ["{name}", 0.02, "be871d5da69b3c30fbe4208b5ff97ea5"],
+"“A giant.": ["8c753a6323f8c30df76b9484ae08c853"],
 "“Come with me,” the Star Queen says.": ["f99e1cc1e9a3705609f9fe45f08d7d04"],
 "“Goodnight, then, Yutu.”": ["91e2ebcc0d552ae3e982e1678e417b34"],
 "“Hmph,” says Barnaby, very happily, and he pulls his striped nightcap down over his eyes for just five more minutes.": ["6c6285d1f95cc54761fa82922a7401cc"],
@@ -71,6 +77,7 @@
 "“That’s a big one.": ["f2d90d72731a08bea617e0dbd5fb9b68"],
 "“The memories stayed,” Lumi whispers, smiling.": ["b00e6a1073e3f8f1b10e8dc01dce216f"],
 "“We’re stuck,” says poor Dream.": ["335de5d4385827e727205d3bc8d233cd"],
+"“What is it you’re doing?” he asks.": ["450d36648fa9d190c767821bad9780e5"],
 "“You come after me.”": ["5f15de53decba128a9e8cf94f7266606"],
 "": []
 }

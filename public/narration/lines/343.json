@@ -13,8 +13,10 @@
 "Lumi and Dream sigh too.": ["03e696596445de31dd8c95637b938c87"],
 "Lumi steps in the mud.": ["4d9f94e4618d6ff2fcad177e21e7f6cc"],
 "Monday: “Am I a fish?”": ["56744725b911bed01af0dfed366f6a87"],
+"Noor’s name means a light.": ["6cc1a71dace6cb14a1455b5316ea3dcd"],
 "Nova sings a lullaby.": ["2c4e2f381e030e984abe0985573b2cb0"],
 "On a rainy day you bake cookies with Grandma and put them in her old owl cookie jar.": ["8a7ee68d4a94153d36626b09401be593"],
+"One tear’s on the moondust, all lonely, and pale.": ["cdb8676feb16d914e9274237e8563061"],
 "Or a spot on the wall.": ["0584559853d42927da8aabae61fc4c73"],
 "Pebble is scared she will drift away in her sleep.": ["3a1bad1b56b95ce6f5b58408372686eb"],
 "Pebble sits down on a rock with a sigh.": ["825a4ef77956be7dd4c97a098b88cfd7"],
@@ -25,6 +27,7 @@
 "She likes her friends.": ["8e24e3dba054188548f701ea2e359883"],
 "Sparky, the school’s baby dragon, has climbed right to the top of the flagpole, and now he’s stuck, crying little puffs of worried grey smoke.": ["dc386a9a09006079d1bee4620155eeaf"],
 "That night, {name} can’t sleep at all.": ["4c7d1b41c062ce500f2cc4982a7ab9cc", 0.15, "{name}", 0.02, "760e5b6fa491cbe28b30c0dc1f934cbf"],
+"The comet was still.": ["b83514a9a93c6685ec0d1848d2a1dfc5"],
 "The froglets sit on his back like an island.": ["f8896aac61112d17e8141574c055fcef"],
 "The lid lifts.": ["76658752c6b56ca9db920dee31d83151"],
 "The oven is warm.": ["a273eb040f2da083aabddd8e2f65cf7e"],
@@ -66,5 +69,6 @@
 "“She’ll miss her whole surprise,” whispers Javier sadly.": ["42da95d2cf7dabf7d22c8cf1890e0d08"],
 "“That’s how I learned to look before I leap.”": ["28efb5b4fd1cc9e484713920fc8bdd3b"],
 "“Tooth fairies are a secret!”": ["98f4c5bba74e02806bb11882c7ba8abf"],
+"“You told me.": ["1b09c850993552c93a9101a126215295"],
 "": []
 }

@@ -27,6 +27,8 @@
 "Munch drinks flower nectar through a long tongue that curls up like a party blower when he’s finished.": ["ab2f4b09e955f438efe95364be337e07"],
 "Oh, bother.": ["469c8d6ef055d72672c83e899f4d363a"],
 "Pebble is drawing it.": ["d9fd996113577b8ef48bd9822fd616a5"],
+"Rawr!": ["dd004081bf429621f6bc43b73377b024"],
+"So spin, and then shine, to the flowerpot sound!": ["d0aec4119e766986695dcb44c6598831"],
 "Ten wiggly feather arms pop out and tickle Dream all over, under her chin and on her paws.": ["b884ddbfbb9a0ce1905915bb2a4bffd4"],
 "That didn’t work either.": ["09534c15f485"],
 "That means a lucky year.": ["225d4a124f763292162dcbe93bb2fcaa"],
@@ -48,6 +50,7 @@
 "Two eyes, and they’re closed.": ["966c5ef8000ebe75985675d901a977ef"],
 "Two hands held me, just like a cup.": ["eb0d7f922ae93b2dcd17903974a2ed65"],
 "We slipped.": ["341faeea79400ecfa408acb252d98abb"],
+"Who should {name} chase in the jungle: a cheeky parrot, or a speedy monkey?": ["10862962fc4c149378ae5c096661bc78", 0.02, "{name}", 0.02, "dbe3aaa0c5ad203ed176d4fca1cd0f4e"],
 "Willow and Comet.": ["3976d239866c50ffc4bdbada2cdd4895"],
 "Woolly lies down with a long, woolly sigh.": ["160c684d193032863847bff10024b437"],
 "Wow, nice!": ["c71452a614aa"],
@@ -78,8 +81,11 @@
 "{name} kneels down beside the fence.": ["{name}", 0.02, "d3e595d51cfd98559fd4faa755cda2c0"],
 "{name} looks up and sees Hazel, waving and pointing at her ears.": ["{name}", 0.02, "6fae3aa938dfa1416a2616c711a90c9e"],
 "“Fee-fi-fo-fum!”": ["5ab00482bba30b7023b1f26de522f2f3"],
+"“For now they’re all warm.": ["f6304da0a58939018f315d674b8f81c5"],
+"“Gray Fox,” says the Moon, “have you seen it, my spoon?”": ["e7b779142a88875fbb0179a344bb2a76"],
 "“I can fetch your ball, if you promise to be my friend and share your supper.”": ["e9a159d039f5203ef6775c61f38f7392"],
 "“I used to be quite the dancer, you know.”": ["e187edbf94b091a0f9fa141bf70ba7c4"],
+"“The round ones!” they said.": ["d227b6c77e84d188f72d6df558f5a0f8"],
 "“Your body is using up your tail, like a packed lunch.": ["8b7eb73c5d65f051f77a91aedfe046f0"],
 "": []
 }

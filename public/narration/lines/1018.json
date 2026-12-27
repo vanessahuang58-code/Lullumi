@@ -1,8 +1,11 @@
 {
+"A beetle!": ["e670a466e46663b5fe71392c33ea6880"],
 "A seagull circles hopefully overhead.": ["536eeca4ba7c"],
 "A sparkly meadow!": ["be67c324af4eb73c69e57f0ef5d65a02"],
 "A woodpecker drums a welcome song, rat-a-tat-tat, and a hummingbird zips past them carrying a tiny bag, delivering the morning mail.": ["7d4d0d339f7b7875b339973404423220"],
 "And Castle Sandy keeps gazing at the little fish in a rock pool.": ["3d9b0621c54c1216182ff439502eefd0"],
+"And Ellie loves playing.": ["1cd7e284db8e1361082f5dce1b21f279"],
+"And nobody speaks.": ["c1215443bf34a7b759df6f83fbb4d22d"],
 "And something was up.": ["6b3092561dd9b4727b3321a253c95c7f"],
 "And the mayor’s long, curly mustache is rainbow-striped, which she secretly quite likes.": ["614a86c80bbf9c45a32e79dbd8c7dd93"],
 "And there, wedged in the very smallest gear of all, Captain Teacup finds the problem: a big, sticky jellybean that somebody dropped, jammed in tight.": ["62f5cd3c0b232e22cc7e90fffa5282f2"],
@@ -32,6 +35,7 @@
 "Pop.": ["0783cb6581783660e62c673ed037e654"],
 "Rabbit brings carrot soup.": ["8015b9208535cac74b04b3caefd63b1b"],
 "Sami notices something tiny.": ["6f55e2f6eafdad1080a8b37f4c714bc8"],
+"She twirls, round and round, to one tinkly tune, with its sweet little sound.": ["428deebb3260ac727da6d8233e634c9e"],
 "Striped sock.": ["4598e75c20c31a74205d3d09d25eafe4"],
 "The Old Year’s knitting slows down.": ["ba5772929b4a58dad70f5b3225cd3a42"],
 "The dog floats up into the air like a party balloon, wagging its tail happily, while its owner hangs on tightly to the lead.": ["b0df1ca6b6ac2c9d99fedf6904abfc57"],
@@ -44,6 +48,7 @@
 "True fact: some penguins really do sneak pebbles from their neighbors.": ["3af85e819149d42c0cbb4c60522ebae6"],
 "Turbo zooms over it.": ["e4b5893cca6fd87407af8798059437ae"],
 "Two big round rice cakes, a snowman, in fact, one on the other one, orange on that.": ["b91c4d215194791d958709f41eaa91c8"],
+"Up, in a line, came Dot, Dash, and Dusk, all with something to chime: “That’s three of us…”": ["990ed5a0c276b0ee4a8aee3f939f8d0d"],
 "You really earned it.”": ["0b8ef8e1b9fd2f27792c2be65e3bbd7c"],
 "cock-a-one": ["86cb949eb030ac0d8bfa2efa384d87c8"],
 "descansaba": ["2fb3945c305a02d98258cc2328bf714b"],
@@ -74,5 +79,7 @@
 "“I’ll leave them out every night from now on!”": ["3951e5a593db4761729b9c57fa059f07"],
 "“She can mend anything at all, even a torn cloud or a cracked star.”": ["47150b3ace67a8e9b43616b136e663ca"],
 "“Tiny pom-pom hats!” whispers {name}.": ["57560b8c941e62224e3f7b5d500f5560", 0.02, "{name}."],
+"“You needn’t stay awake, not you,” he says, and yawns.": ["34f69ede29532ecb5eee53f3e7f9152e"],
+"“…Surprise?” the bear said.": ["eba3b6ce82d8380fba7dc8bc1e0726c4"],
 "": []
 }

@@ -1,5 +1,6 @@
 {
 "A flock of ducks flies alongside, honking hello.": ["5a3a5c1bcde8ce3d78091f8d0d14250e"],
+"And I cannot think why.”": ["982eb4e59940d92a8ac8269ad7707f8b"],
 "And boots coming nearer.": ["5bde286e79288d3d168f7c387a3a0aa6"],
 "And he always says “Excuse me!” after every single burp, even the rainbow ones.": ["eec0120db46fd58c6db0939915e2fad5"],
 "And it’s spring!": ["19bcf9535a72f61846b29541a684b51d"],
@@ -17,6 +18,7 @@
 "In the morning, the socks are finished.": ["d281f495b4358694e6eef9134e905507"],
 "Inside each jar floats a yawn: big ones, tiny ones, long ones.": ["125c6b396692819baebbaaeefbaadb87"],
 "It’s more of a star.": ["f36203c94bfef003cec9ceee6771abfc"],
+"It’s the worst there has been!": ["2ae2a651ab1d6518e21c0cc4ab8ec511"],
 "Lumi tries the lid.": ["d84116e691859901cac0e6062a6c98f2"],
 "Lupkin yelps, hugs his squeezebox and dashes off into the bracken, his boot squeaking all the way.": ["686b9afe70ffda56da9c44b86780eb12"],
 "Mouse says, “I’m thankful you made room for me.”": ["913482de34f68a8116fdb3d8a0d2b99c"],
@@ -68,6 +70,8 @@
 "“Here is your button, bright as a gem.”": ["4bf6478a2d21fe57c521a05bc729aa8d"],
 "“I made it in my own time!” says Bell.": ["e8b421b0aa40cdd97932654330943d2d"],
 "“It’s close.”": ["829bee40e534db7a778c5cb1d75a135f"],
+"“It’s here!": ["6f13b455f756eaef1ff08914902c88b2"],
+"“Sleepy Cow, sleepy Cow, what do you hear?”": ["5d14a0ed25f6e502956c7c5d467097d8"],
 "“Stripes are so boring.”": ["b98a6d4cdec4c6f25402702878d8ec60"],
 "“This way!” says {name}.": ["cbe29c3777d7190f8c3240350e466c50", 0.02, "{name}."],
 "“WATER!” they shout.": ["4ed615cb177dfe5d8501d53a0f6cf348"],

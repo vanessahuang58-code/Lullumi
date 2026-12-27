@@ -1,4 +1,5 @@
 {
+"And Maple took out, then, the marble, that’s blue, and put it, all quiet, in your hand.": ["0c8d830df4452401e39ce850f2dacd2a"],
 "And down in the garden, a leaf, coming down.": ["5fea5e3d427825ba78a5496b00ebeae8"],
 "And it slid, all its sand, to the sea.": ["161bdee97cfe764f10896cefa7cd678c"],
 "And that night the lamps are all lit in a row, each window, each step, and each door.": ["664349f0c76fc2d4f191569a4e75a393"],
@@ -9,6 +10,7 @@
 "But it’s too heavy!": ["bad76299aa4048cbaa247404ff803d3f"],
 "But oh, it does.": ["c5f7e216bafbd6eef7aae4045bbd38a4"],
 "But {name}’s terrible, sad moment turns out to be the best day ever for somebody else.": ["9763fe6cba24150b7c83b8d88e58f285", 0.02, "{name}’s", 0.02, "a37b783ca404c505c26e457fc5be221c"],
+"Chapter Three: Conversation.": ["ebb95f0ca32815afcddb0e08464eab17"],
 "Down he hops!": ["ce35c5c47143668e2bd2b73f688fbc8a"],
 "Everyone throws colors.": ["5637889019dd7438d740305c9a96fab9"],
 "Everything is stuck!": ["04a32d00889ccbca82578eff3e501aeb"],
@@ -38,6 +40,7 @@
 "Sweet spring!": ["d56b40d51d6106d4bfbe31927dfdfce2"],
 "Tap a word in a story, then tap the star.": ["6ea858039b5e"],
 "That says “earth”.": ["1ada1bc67f64"],
+"The Avocado Who Lost Her Pit.": ["2ce037ec48168cbad4374673e4654ea6"],
 "The Old Year sits down in the armchair and unrolls his long scarf across the floor.": ["7b769ac1254696af3080ab97831a01a8"],
 "The club rules are on the wall.": ["9cb5ec7c5b1d27e9015500118214a168"],
 "The hat’s sliding off, and the blueberries go like marbles, all over the counter.": ["039d806e4cb47673df796168a4ea04f0"],
@@ -93,10 +96,12 @@
 "“Arf,” says Bea.": ["4ac0f3ec3e356c0d95326871b082efa2"],
 "“Ears open, mouths closed, imaginations ready.”": ["0b14978f347858da52dbeae07d61ce5a"],
 "“Mine is just very, very far away.": ["39e6209d155b0cfd8ac6c2b5a3d162ab"],
+"“That tickles!” it giggled.": ["bb3ff3f50f4f365488f5521451bccdb9"],
 "“The Stillest Cow Contest.": ["930f08947ebc9d684e6773e98fddfac8"],
 "“Too many feet,” says Thaddeus.": ["f252117d50a631c6bf8bb118bded6cb1"],
 "“Watch that hole.": ["ab2a96b06cfe7bf190ee7a4718fc0789"],
 "“Wonderful!” cries the professor.": ["6bcbcc41b3647e334ba1c6e8f025e494"],
+"“You found me!": ["0d6a68ee88ac144acaddc3cec90e4568"],
 "“You’ll see.”": ["e7efa765b72ab29b97e8b2c9d82cc1b3"],
 "": []
 }

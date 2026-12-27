@@ -1,8 +1,10 @@
 {
 "A penguin waddles through the crowd as fast as she can.": ["88c07418d29739d6b18288278b98b7e4"],
+"A squirt from the pink bottle.": ["4728fb8a78b374482208a7e318d519c7"],
 "A trail of crumbs leads down to the basement.": ["40ca0d04fee5e69ae3b714317696324a"],
 "A word that means \"this tastes so good!\"": ["1a2e05ae9d76"],
 "An eagle flies by the mountains.": ["009693af7e373793ba5176976b706e12"],
+"And princes came calling, with gifts from afar: a dragon’s own jewel, as bright as a star, a robe that can’t burn.": ["d923ddd9906a199417c17ce5ce13b3b4"],
 "And ring!": ["4ea2f8967172491a993f397d86377382"],
 "And the roses, in rows.": ["95c6b220296d5e873444d8d89517c213"],
 "At night, there’s toast on the moon!": ["97f2a4dda027fb5979fc1de8d28bf06c"],
@@ -50,6 +52,7 @@
 "The pond sloshes from side to side.": ["d6dddd7afc62b7e3936e66d438b4211c"],
 "The side opposite right, or still there.": ["574c538fe26c"],
 "The toast jumps up so high that it sails right across the room and lands on top of the sleeping cat, like a little crunchy hat.": ["1dfc6aa2e99506691ed789bfc585e0f5"],
+"The window, the planet, the bubble, the sock, are all of them just so.": ["f005f25e4a4bfbffa2a86c1ee612bed0"],
 "The worm bride gasps.": ["890c5e4b93742fe897c4d758e351f4cd"],
 "They climb up, up, up the fuzzy stalk.": ["873aee7e8149"],
 "They write wishes on little paper stars.": ["58311ad0e3e24b8865f9a9774ee7c3b6"],
@@ -91,6 +94,7 @@
 "“Don’t press it,” says Dream.": ["97c938f888109e7fe127e69b8a523078"],
 "“Find our treasure, please!”": ["015900250a827f433689ec2b12a5d565"],
 "“I may have chewed it loose.”": ["9e1e92b99ebb3a0b3b88ef051d9354d0"],
+"“Oh, quickly!": ["8319f5624794fbafcb786c7f726e668b"],
 "“Want me to hold it for a bit?” offers {name}.": ["984a84e6c8dcc82e68e1bbfd8bfd9bd2", 0.02, "{name}."],
 "“What if we share?”": ["1a49127348a39087b33f8f80df768343"],
 "": []

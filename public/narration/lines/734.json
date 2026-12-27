@@ -3,6 +3,7 @@
 "And Dream has long ears, and she finds it down there.": ["3123f9315a9b3f5fd9577eb2a02a5545"],
 "And out, and so goodbye to sea, and sheep, and snow.": ["a83aa178117c021d936514ef20438211"],
 "And they shake hands.": ["8b5958107de4b14d4627613249ed55a8"],
+"Ask {name}!": ["b0284b16fce78ff99286ea86d376781c", 0.02, "{name}."],
 "At last, the tray is ready: pancakes, juice, toast and flowers.": ["a6f445d50796bd3ea11ec1ecd629f50d"],
 "Beyond the cave rises an enormous hill, steep and rocky.": ["8136a0bcd06e2421a605c93b11d1b2d3"],
 "Blow a giant bubble over everyone!”": ["307f42b8f5abfdd2bdcfd50ec609ac28"],
@@ -29,6 +30,7 @@
 "One, two, three, a hundred.": ["189c503c43dd85df77e23a0a4e035458"],
 "Papa picks a star-rose.": ["8e65b9aed88bd6f299efa5dcc8e44cf5"],
 "Pollen!": ["dce37b2e67c314f3d8527a5529b1b0d7"],
+"SURPRISE?” she says.": ["f400a2444dc1d232315f3bc4417bfd5f"],
 "She plays with {name} and Dream every day.": ["03199ab073b32eb15731f4d33e0f87d2", 0.02, "{name}", 0.02, "9514d4acfd7eaefcd67093e74f95ac40"],
 "Skeleton costumes dance a wobbly jig, superhero capes flap off into the sky, and the pumpkin candy buckets hop along the sidewalk all by themselves.": ["a8296c7c70c5ed2ea1fd8a1efed2efbd"],
 "Soon the cottage glows, and the happy star floats back into the sky.": ["07f7ef5cd16c52a3aee650921c1413a9"],
@@ -87,5 +89,6 @@
 "“Thank you, bubble!”": ["92cc0a0bbc0a92c2a50d02c094b03e6c"],
 "“Thank you,” says Dream.": ["1042394ef8d60a68ee32ad8ca77055a7"],
 "“What’s that, all the blue, with the sparkles on top?”": ["55a7fed8daa8e02c80a300c984e161be"],
+"“When would I, when?": ["ad110f155d61d5fd4a7caf71ab4c7432"],
 "": []
 }

@@ -1,4 +1,5 @@
 {
+"A bear, and a train, some blocks, that we put, very quiet, again back into their places.": ["8999bebcc640501e3a34d5a358e0bc1b"],
 "A hug for the mouse.": ["d7b0b0853218e18961f677ddb2848b10"],
 "A kind old hedgehog rolls a cart down the aisle, pouring warm milk and cocoa into tiny cups.": ["4fc452b7e4d0933a9bd483b151808ce5"],
 "A small one.": ["4b4a4d85cb5aea2e4f46f2531895a36f"],
@@ -6,11 +7,14 @@
 "A worm makes soft soil.": ["7eea09b7ebe5f52bdf3b53ec367f4ed9"],
 "All gone.": ["9bd3bd3dfce1e5f8a7916167dcf57a35"],
 "And if you should see, when the morning bells ring, two ears going up, well, it’s only a thing.": ["f0e58912984d0f41ce33173f87855696"],
+"And it’s please excuse the full mouth.": ["89b8c47e793e01b43c10d7a6fbe1aeef"],
 "And something flies by!": ["5ff88bedbc006365f0ab7ef94d16e828"],
 "And thick.": ["a63765c388892bde8feec78a1dda1c4d"],
 "At the park, {name} throws a ball.": ["add0dcc2191052d708884a3cad2ea445", 0.15, "{name}", 0.02, "e895b7cea638090b9278093b4c3db623"],
 "Clue number two: coconut shells everywhere.": ["c55a17d68a672314fc34076e54ef9166"],
+"Come off your tiptoes.": ["444525b2ae269ca0c1fa7d24bc3bf21c"],
 "Did Yutu go away?”": ["98b65619e8b50aaa0c02194a579eec32"],
+"Each time I do, it just goes poof.”": ["b8781edadf628d5fc210c4cafa1f6299"],
 "Everyone feels very worried.": ["6cf2f2fcb2295692945c0589c1bc8f42"],
 "Everyone hides in the party room, under tables and behind curtains.": ["df2da232be22aeb461d54ecdac27a918"],
 "Everyone is welcome!": ["ea00c7e58d8339928d54507e1ea43a4a"],
@@ -33,6 +37,8 @@
 "Please write back.": ["e29d0563a7c9df9e0d5689e6d6e2a1b1"],
 "She examines the blanket and smiles warmly.": ["3d77b1797a53118e5a53fe1a4078fac1"],
 "Silly bakery!": ["2c763640df8624615a8d8f174020bb4a"],
+"Snow White loves to read there.": ["f8e0b592e61b5701eec2943e96ba0da0"],
+"Snowballs go up… until little Mo’s tiny tunnel gives {name} a much better idea.": ["b1e036315be3f2c1e879045e61d86af0", 0.02, "{name}", 0.02, "e9ac78a7847ce22271c2a8dc458e2642"],
 "That’s enough for ten cakes!”": ["078c4b67f2921b5222674c70fccc23dd"],
 "The Kite That Pulled Us Across the Sea.": ["992ba2b36f327d3c22d38db0f4e87b90"],
 "The blue kite lands softly on the warm sand, and all the other kites swoop down in a swirl of colors to welcome it home.": ["bb7ba0ee6818fa9d9c441bf506f8564a"],
@@ -77,5 +83,6 @@
 "{name} lifts the pebble.": ["{name}", 0.02, "075265b58186c9022bd950f93266555c"],
 "“A princess can be all kinds of things,” says Lady Prim.": ["bd87377c3c1f693e9b0f782e0478c8e3"],
 "“Pebble, you’ll light us the first one that glows,” says Grandpa Ember, so big and so proud.": ["35f48b368cc6ea59d4cdd36575ce4489"],
+"“You’re not like us,” they all say.": ["21f3505b53e1fd4b0086a30e979c54c7"],
 "": []
 }
