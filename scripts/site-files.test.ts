@@ -1,6 +1,6 @@
 import { describe, expect, it } from '@jest/globals';
 
-import { bundles, md5, splitShared } from './site-files';
+import { bundles, md5, splitShared, splitVoice } from './site-files';
 
 /** Splits a build given as names and contents, and gives the contents back as text. */
 function split(build: Record<string, string>, base = '/pr-7') {
@@ -49,6 +49,40 @@ describe('splitShared', () => {
       'assets/b.png': 'x',
     });
     expect(Object.keys(shared)).toEqual([`${md5('x')}.png`]);
+  });
+});
+
+describe('splitVoice', () => {
+  const split = (build: Record<string, string>) => {
+    const files = Object.entries(build).map(([name, body]) => ({ name, body: Buffer.from(body) }));
+    const { own, voice } = splitVoice(files);
+    const read = (list: { name: string; body: Buffer }[]) =>
+      Object.fromEntries(list.map(({ name, body }) => [name, body.toString()]));
+    return { own: read(own), voice: read(voice) };
+  };
+  const newer = md5('newer');
+
+  it('takes out the recordings a list names, and names them by their contents', () => {
+    const { own, voice } = split({
+      'narration/lines/0.json': `{"Hi!": ["00174091eca8", 0.02, "{name}", "${newer}"]}`,
+      'narration/lines/1.json': '{"Hi again!": ["00174091eca8", "00212abfe210"]}',
+      'narration/heart/00174091eca8.mp3': 'hi',
+      'narration/heart/00212abfe210.mp3': 'again',
+    });
+    expect(voice).toEqual({ [`${md5('hi')}.mp3`]: 'hi', [`${md5('again')}.mp3`]: 'again' });
+    expect(own).toEqual({
+      'narration/lines/0.json': `{"Hi!": ["${md5('hi')}", 0.02, "{name}", "${newer}"]}`,
+      'narration/lines/1.json': `{"Hi again!": ["${md5('hi')}", "${md5('again')}"]}`,
+    });
+  });
+
+  it('leaves names, unlisted recordings and ids with no recording alone', () => {
+    const build = {
+      'narration/lines/0.json': '{"Hi!": ["aaaaaaaaaaaa"]}',
+      'narration/heart/bbbbbbbbbbbb.mp3': 'unlisted',
+      'narration/heart/names/0.json': '"bbbbbbbbbbbb"',
+    };
+    expect(split(build)).toEqual({ own: build, voice: {} });
   });
 });
 

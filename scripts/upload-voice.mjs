@@ -3,6 +3,7 @@
 // them is published. Runs in GitHub Actions only (scripts/publisher.mjs).
 // The recordings come from the "narration-work" prerelease, where
 // .github/workflows/narration.yml leaves them, and are named after their MD5.
+// The older ones are in public/narration/heart; scripts/publish-site.mjs points the site at these copies.
 // Stored ones are never changed or removed, so sites published earlier keep working.
 import { Buffer } from 'node:buffer';
 import { execFileSync } from 'node:child_process';
@@ -11,7 +12,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 import { listAll, sendFiles } from './publisher.mjs';
-import { md5 } from './site-files.js';
+import { md5, splitVoice } from './site-files.js';
 
 const lists = join(import.meta.dirname, '../public/narration/lines');
 const wanted = new Set(
@@ -21,9 +22,33 @@ const wanted = new Set(
     .filter((piece) => /^[0-9a-f]{32}$/.test(piece)),
 );
 
-const missing = new Set(wanted);
-if (wanted.size > 0) for (const name of await listAll('voice')) missing.delete(name.slice(0, 32));
+const { voice: older } = splitVoice(
+  ['lines', 'heart'].flatMap((folder) =>
+    readdirSync(join(lists, '..', folder), { withFileTypes: true })
+      .filter((entry) => entry.isFile())
+      .map(({ name }) => ({
+        name: `narration/${folder}/${name}`,
+        body: readFileSync(join(lists, '..', folder, name)),
+      })),
+  ),
+);
+for (const { name } of older) wanted.add(name.slice(0, 32));
+
+// Listing the stored recordings takes a request for every thousand. So a run that
+// has stored a set leaves a note, named after the set, and later runs look for that first.
+const set = Buffer.from(`All stored: ${md5([...wanted].sort().join())}`);
+const note = { name: `${md5(set)}.json`, body: set };
+const noted = await fetch(`https://preview.lullumi.app/shared/${note.name}`, { method: 'HEAD' })
+  .then((response) => response.ok)
+  .catch(() => false);
+
+const missing = new Set(noted ? [] : wanted);
+if (missing.size > 0) for (const name of await listAll('voice')) missing.delete(name.slice(0, 32));
 const before = missing.size;
+await sendFiles(
+  'voice',
+  older.filter(({ name }) => missing.delete(name.slice(0, 32))),
+);
 
 async function github(url, accept) {
   const response = await fetch(url, {
@@ -66,4 +91,6 @@ if (missing.size > 0) {
 if (missing.size > 0) {
   throw new Error(`No recording to send for ${missing.size}, such as ${[...missing][0]}`);
 }
+// The publisher takes shared files from pull requests only.
+if (!noted && process.env.GITHUB_EVENT_NAME === 'pull_request') await sendFiles('shared', [note]);
 console.log(`${before} new recordings stored, ${wanted.size - before} already there`);

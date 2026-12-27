@@ -9,7 +9,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 
 import { call, listAll, sendFiles } from './publisher.mjs';
-import { md5, splitShared } from './site-files.js';
+import { md5, splitShared, splitVoice } from './site-files.js';
 
 const [where, folder] = process.argv.slice(2);
 
@@ -25,10 +25,11 @@ if (!folder) {
     });
   if (!built.some(({ name }) => name === 'index.html')) throw new Error(`No site in ${folder}`);
 
-  let files = built;
+  // scripts/upload-voice.mjs has stored the recordings.
+  let files = splitVoice(built).own;
   // A preview's files that other previews have too are kept once for all of them.
   if (where !== 'site') {
-    const { own, shared } = splitShared(built, where.slice('previews'.length));
+    const { own, shared } = splitShared(files, where.slice('previews'.length));
     const kept = new Set(await listAll('shared'));
     const missing = shared.filter(({ name }) => !kept.has(name));
     await sendFiles('shared', missing);
