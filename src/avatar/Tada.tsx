@@ -47,7 +47,7 @@ const bob = css.keyframes({
 
 /**
  * The finished character's big moment: ta-da! The kid stands on their moonstone
- * with one arm up and their friend beside them, while confetti flies and cheers
+ * with their friend beside them, while confetti flies and cheers
  * pop up around them. `next` is the button that goes on.
  */
 export function Tada({
