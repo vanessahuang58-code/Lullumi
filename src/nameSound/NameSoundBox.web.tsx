@@ -2,6 +2,7 @@ import { useController } from '@data-client/react';
 import { Button, Card, Inline, Input, Stack, Text } from '@reactive/silk-native';
 import { useEffect, useRef, useState } from 'react';
 
+import { voicePromise } from '@/family/promise';
 import { useGrownUpQuestion } from '@/family/useGrownUpQuestion';
 import { nameSlot, nameSlug } from '@/reading/recorded';
 import { sayName } from '@/reading/recordedVoice';
@@ -119,7 +120,7 @@ function OneName({
               Grown-ups: tap the microphone and say “{typed}” once, the way your family says it.
             </Text>
             <Text role="bodySm" tone="secondary">
-              Your voice stays on this device, and we let it go right after.
+              {voicePromise.beside}
             </Text>
             <Inline gap="3" wrap="wrap">
               <Button tone="accent" size="lg" onPress={listen}>
