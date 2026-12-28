@@ -26,6 +26,7 @@ import {
   boxCount,
   fillBoxes,
   getPrizes,
+  nextToOpen,
   wearPrize,
   winPrize,
   type Prize,
@@ -87,11 +88,10 @@ export function MysteryPrize({
   /** What goes round the boxes, so nothing is drawn when none waits. */
   readonly frame?: (present: ReactNode) => ReactNode;
 }) {
-  const { waiting } = useSuspense(getPrizes);
+  const reason = nextToOpen(useSuspense(getPrizes), useSuspense(getAvatarLook));
   /** The prize being opened, kept while its box is open though it no longer waits. */
   const [opened, setOpened] = useState(0);
   const [open, setOpen] = useState(false);
-  const [reason] = waiting;
   if (!open && !reason) return otherwise;
   return frame(
     <Boxes
@@ -99,7 +99,6 @@ export function MysteryPrize({
       reason={reason ?? 'books'}
       words={words}
       language={language}
-      otherwise={otherwise}
       onOpen={() => setOpen(true)}
       onAnother={
         open && reason
@@ -117,14 +116,12 @@ function Boxes({
   reason: given,
   words,
   language,
-  otherwise,
   onOpen,
   onAnother,
 }: {
   readonly reason: Reason;
   readonly words: PrizeWords;
   readonly language: Language | undefined;
-  readonly otherwise: ReactNode;
   readonly onOpen: () => void;
   /** Goes on to the next prize waiting, if there is one. */
   readonly onAnother: (() => void) | undefined;
@@ -142,8 +139,6 @@ function Boxes({
   }));
   const [won, setWon] = useState<Prize>();
   const [worn, setWorn] = useState(false);
-  // Every prize is already won: nothing is left to put in the boxes.
-  if (prizes.length === 0) return otherwise;
 
   if (won) {
     return (

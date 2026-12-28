@@ -1,6 +1,8 @@
 import { beforeEach, describe, expect, it } from '@jest/globals';
 
-import { getPrizes } from '@/prizes/prizes';
+import { startingLook } from '@/avatar/look';
+import { prizeThemes } from '@/avatar/prizeItems';
+import { getPrizes, prizeKey, prizesLeft } from '@/prizes/prizes';
 import { getStickers } from '@/stickers/stickers';
 import { save } from '@/storage/device';
 import { allStories } from '@/stories/catalog';
@@ -9,6 +11,7 @@ import { goalNow } from './goalInfo';
 import {
   checkGoals,
   finishReading,
+  getGoals,
   Goals,
   goalsAfterBook,
   isAnimalBook,
@@ -95,6 +98,25 @@ describe('finishing a book', () => {
     expect(prizes.books).toBe(1);
     // The first book, and the first one read out loud.
     expect(prizes.waiting).toEqual(['goal', 'goal']);
+  });
+
+  it('gives one star for the tenth book when every present is won, once', async () => {
+    const look = startingLook('girl');
+    const won: string[] = [];
+    const prizes = { books: 9, themes: [...prizeThemes], waiting: [], won };
+    for (const prize of prizesLeft('goal', prizes, look)) won.push(prizeKey(prize));
+    save('avatar-look', look);
+    save('prizes', prizes);
+    // Nothing but the tenth book is left to pay for.
+    const given = { firstBook: 1 };
+    save('goals', { big: given, given });
+    const reading = { story: 'collected-clouds', pages: 7, aloudPages: 0, canHear: true };
+    await finishReading.fetch(reading);
+    const after = await getGoals.fetch();
+    expect((await getPrizes.fetch()).waiting).toEqual([]);
+    expect(after.stars).toBe(1);
+    await checkGoals.fetch();
+    expect((await getGoals.fetch()).stars).toBe(1);
   });
 });
 

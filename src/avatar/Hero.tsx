@@ -24,7 +24,9 @@ import {
   accessories,
   type Accessory,
   bottomOf,
+  type Box,
   eyeColors,
+  faceShapes,
   garmentColor,
   hairColors,
   hairMagic,
@@ -126,7 +128,9 @@ const legFrame = { skin: 0, shade: 1, count: 2 } as const;
 const shoeFrame = { skin: 0, shape: 1, shade: 2, count: 3 } as const;
 const topFrame = { skin: 0, shape: 1, shade: 2, count: 3 } as const;
 /** Each layer of a hand is its skin, then its shade with the thing it holds. */
-const handFrame = { under: 0, over: 2 } as const;
+const handFrame = { under: 0, over: 2, count: 4 } as const;
+/** A thing on the shoulder is cut to go behind the head, once for every face shape. */
+const shoulderFrame = { each: 2, count: 2 * faceShapes.length } as const;
 const bottomFrame = { shape: 0, shade: 1, count: 2 } as const;
 
 /** One frame of a layer sheet, where it sits on the kid. */
@@ -204,6 +208,7 @@ export function Hero({
     ? worn.find((a) => (a.sheet === 'hand' || a.sheet === 'held') && heldThing(kid, a.frame))
     : undefined;
   const thing = hand && heldThing(kid, hand.frame);
+  const raised = hand?.raised === true;
 
   return (
     <View style={{ width: w, height: h }}>
@@ -258,6 +263,11 @@ export function Hero({
           {onBack?.over && !hairInFront.has(kidLayers[kid].hair[headLook.hairStyle]!) ? (
             <PieceOn look={look} name={onBack.over} />
           ) : null}
+          {thing && raised ? (
+            <Raised by={-face.up}>
+              <OnShoulder {...thing} skin={skinTones[look.skin]![1]} faceShape={look.faceShape} />
+            </Raised>
+          ) : null}
           {/* Over the hair and under a hat, whose flaps may cover the ears. */}
           {painted.map((a) =>
             a.place === 'ears' ? (
@@ -277,7 +287,9 @@ export function Hero({
           )}
         </Raised>
         {/* In front of long hair too, so braids never hide what the kid holds. */}
-        {thing ? <InHand {...thing} skin={skinTones[look.skin]![1]} layer="over" /> : null}
+        {thing && !raised ? (
+          <InHand {...thing} skin={skinTones[look.skin]![1]} layer="over" />
+        ) : null}
       </Animated.View>
     </View>
   );
@@ -500,8 +512,10 @@ function Clothes({
   const tucked = !bare && boots && bottom?.slim;
   const legs = { source: sheets.legs, box: legBox, count: legFrame.count };
   const thing = hand && heldThing(look.kid, hand.frame);
+  // An arm that is up is painted with the top.
+  const fist = hand?.raised ? undefined : thing;
   const garment = thing
-    ? topHolding(look.kid, look.outfit)
+    ? topHolding(look.kid, look.outfit, hand.raised)
     : { ...sheets.tops[paintedOutfit(look.kid, look.outfit)]!, box: outfit.box };
   const top = { source: garment.sheet, box: garment.box, count: topFrame.count };
   const topColor = garmentColor(look, 'top', look.topColor);
@@ -547,7 +561,7 @@ function Clothes({
         trousers
       )}
       {tucked ? shoes : null}
-      {thing ? <InHand {...thing} skin={skin} layer="under" /> : null}
+      {fist ? <InHand {...fist} skin={skin} layer="under" /> : null}
       <Frame {...top} index={topFrame.skin} tint={skin} />
       <Cloth
         sheet={garment}
@@ -557,9 +571,9 @@ function Clothes({
         pick={outfit.own ? 0 : look.top}
         color={topColor}
       />
-      {thing && outfit.wrist ? (
+      {fist && outfit.wrist ? (
         <PastCuff {...outfit.wrist}>
-          <InHand {...thing} skin={skin} layer="under" />
+          <InHand {...fist} skin={skin} layer="under" />
         </PastCuff>
       ) : null}
       {bag ? <Bag name={bag.frame} kid={look.kid} grip={grip} /> : null}
@@ -614,10 +628,32 @@ export function InHand({
   readonly source: number;
   readonly box: readonly [number, number, number, number];
   readonly skin: string;
-  readonly layer: keyof typeof handFrame;
+  readonly layer: 'under' | 'over';
 }) {
-  const sheet = { source, box, count: 4 };
+  const sheet = { source, box, count: handFrame.count };
   const index = handFrame[layer];
+  return (
+    <>
+      <Frame {...sheet} index={index} tint={skin} />
+      <Frame {...sheet} index={index + 1} />
+    </>
+  );
+}
+
+/** A thing on the shoulder with the hand that holds it, in front of long hair but behind the face. */
+function OnShoulder({
+  source,
+  box,
+  skin,
+  faceShape,
+}: {
+  readonly source: number;
+  readonly box: Box;
+  readonly skin: string;
+  readonly faceShape: number;
+}) {
+  const sheet = { source, box, count: shoulderFrame.count };
+  const index = shoulderFrame.each * faceShape;
   return (
     <>
       <Frame {...sheet} index={index} tint={skin} />

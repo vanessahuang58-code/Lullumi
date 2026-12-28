@@ -47,9 +47,9 @@ interface SmallProgress {
   readonly doneIn: string;
 }
 
-/** A goal just reached, and what it gave. */
+/** A goal just reached, or `books`: a reading present none was left for, and what it gave. */
 export interface GoalNews {
-  readonly goal: GoalId;
+  readonly goal: GoalId | 'books';
   readonly gave: 'star' | 'present';
 }
 
@@ -164,13 +164,18 @@ interface Facts {
   readonly learned: readonly string[];
 }
 
-/** Brings the goals up to date and pays for each one reached. */
+/**
+ * Brings the goals up to date and pays for each one reached. A child who has won
+ * every present gets a star instead, also for those `waiting` that no box can fill.
+ */
 export function settle(
   before: GoalValues,
   { madeCharacter, madeStory, learned }: Facts,
   week: string,
-  /** How many presents this child can still open. */
-  presentsLeft: number,
+  /** How many presents this child has not won yet. */
+  left: number,
+  /** How many of those are earned already, and wait to be opened. */
+  waiting = 0,
 ): { readonly goals: GoalValues; readonly presents: number; readonly news: readonly GoalNews[] } {
   let now: GoalValues = {
     ...before,
@@ -195,12 +200,16 @@ export function settle(
     };
     news.push({ goal, gave: 'star' });
   }
+  const empty = Math.max(0, waiting - left);
+  if (empty > 0) {
+    now = { ...now, stars: now.stars + empty };
+    news.push({ goal: 'books', gave: 'star' });
+  }
   let presents = 0;
   for (const goal of bigGoalList) {
     const reached = bigGoals[goal].filter((n) => (now.big[goal] ?? 0) >= n).length;
     for (let given = now.given[goal] ?? 0; given < reached; given++) {
-      // A child who has won every present gets a star instead.
-      const present = presents < presentsLeft;
+      const present = waiting + presents < left;
       if (present) presents++;
       now = {
         ...now,
@@ -253,6 +262,7 @@ async function pay(change: (goals: GoalValues, week: string) => GoalValues) {
   };
   const [bank, stories] = await Promise.all([getWordBank(), getMadeStories()]);
   const prizes = changePrizes((now) => now);
+  const left = prizesLeft('goal', prizes, look).length;
   const paid = settle(
     change(savedGoals(), week),
     {
@@ -263,13 +273,17 @@ async function pay(change: (goals: GoalValues, week: string) => GoalValues) {
         .map(({ word }) => word),
     },
     week,
-    prizesLeft('goal', prizes, look).length - prizes.waiting.length,
+    left,
+    prizes.waiting.length,
   );
   return {
     goals: saveGoals(paid.goals, paid.news),
     prizes: changePrizes((before) => ({
       ...before,
-      waiting: [...before.waiting, ...Array.from({ length: paid.presents }, () => 'goal' as const)],
+      waiting: [
+        ...before.waiting.slice(0, left),
+        ...Array.from({ length: paid.presents }, () => 'goal' as const),
+      ],
     })),
   };
 }

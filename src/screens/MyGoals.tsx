@@ -6,10 +6,12 @@ import { StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import daySoft from '@/assets/stickers/day-soft.webp';
 import dayTallSoft from '@/assets/stickers/day-tall-soft.webp';
+import { getAvatarLook } from '@/avatar/look';
 import { goalInfo, goalNow, goalTabs, nextGoal, type GoalNow } from '@/goals/goalInfo';
 import { checkGoals, getGoals, pickGoal, weekOf, type GoalId } from '@/goals/goals';
 import { useClock, useTimeOfDay } from '@/modes/useMode';
 import { MysteryPrize } from '@/prizes/MysteryPrize';
+import { getPrizes, prizesLeft } from '@/prizes/prizes';
 import { stickerArt } from '@/stickers/art';
 import { LumiHello } from '@/stickers/LumiHello';
 import { StarJar } from '@/stickers/StarJar';
@@ -47,6 +49,8 @@ function GoalsPage() {
   const ctrl = useController();
   const window = useWindowDimensions();
   const goals = useSuspense(getGoals);
+  const prizes = useSuspense(getPrizes);
+  const look = useSuspense(getAvatarLook);
   const week = useClock(weekOf);
   const { mode } = useTimeOfDay();
   // Gives what was reached since the last look, such as a character just made.
@@ -58,7 +62,8 @@ function GoalsPage() {
   const [chosen, setTab] = useState<number>();
   const shown = chosen ?? Math.max(0, start);
   const tab = goalTabs[shown]!;
-  const list = tab.goals.map((goal) => goalNow(goals, goal, week));
+  const presents = prizesLeft('goal', prizes, look).length > prizes.waiting.length;
+  const list = tab.goals.map((goal) => goalNow(goals, goal, week, presents));
   const picked = nextGoal(list, goals.picked);
   const tall = window.height > window.width;
 

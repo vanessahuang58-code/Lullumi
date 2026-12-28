@@ -486,6 +486,8 @@ export interface Accessory {
   readonly theme?: PrizeTheme;
   /** Whether it hangs so low that the friend moves aside for it. */
   readonly low?: true;
+  /** Whether that arm goes up, to hold it on the shoulder. */
+  readonly raised?: true;
 }
 const freeAccessories = [
   { name: 'Fire hair', place: 'head', sheet: 'hair', frame: 'fire' },

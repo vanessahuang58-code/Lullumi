@@ -22,7 +22,7 @@
   },
   "pilot": {
     "with": ["pilotBehind"],
-    "parts": [[345, 33]],
+    "parts": ["r"],
     "colors": { "Brown": null, "Navy": ["#3A4A8C"], "Red": ["#B8433F"], "Pink": ["#EE9CBC"] }
   },
   "frog": {
@@ -230,10 +230,7 @@
   },
   "princessHat": {
     "lined": [0.21, 0.985],
-    "parts": [
-      [315, 14],
-      [250, 310]
-    ],
+    "parts": ["r", "g"],
     "inkOnly": true,
     "colors": {
       "Pink": null,
@@ -278,10 +275,7 @@
     }
   },
   "bigButterfly": {
-    "parts": [
-      [165, 222],
-      [222, 320]
-    ],
+    "parts": ["r", "g"],
     "inkOnly": true,
     "colors": {
       "Blue": null,

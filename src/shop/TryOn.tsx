@@ -277,7 +277,7 @@ function viewOf({ kid, accessories: worn }: LookValues, { kind, name }: ShopItem
   if (kind === 'shoes') return closeUp.shoeTile[kid];
   const thing = accessories.find((a) => a.name === name);
   if (thing?.place === 'bag' || thing?.place === 'back') {
-    const [x, y, w] = closeUp[thing.place === 'bag' ? 'bag' : 'low'][kid];
+    const [x, y, w] = closeUp[thing.place === 'bag' && !thing.raised ? 'bag' : 'low'][kid];
     // Whatever reaches further, like wings or an umbrella, is all in sight.
     const boxes = [
       heldThing(kid, thing.frame)?.box,
