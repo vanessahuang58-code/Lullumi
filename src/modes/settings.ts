@@ -1,8 +1,9 @@
 import { Endpoint, Entity } from '@data-client/endpoint';
 
+import { ageOn, FamilyProfile, getFamilyProfile } from '@/family/profile';
 import { loadSaved, save } from '@/storage/device';
 
-import { hoursRange, usualHours, type DayHours } from './time';
+import { hoursRange, usualHours, usualHoursAt, type DayHours } from './time';
 
 /** Day or Night, as a grown-up set it: Auto follows the clock. */
 export type ModeChoice = 'auto' | 'day' | 'night';
@@ -81,8 +82,21 @@ export type ModeSettingsValues = Pick<
 
 const modesName = 'mode-settings';
 
+/** The hours for the child's age today, or the usual ones while no birthday is known. */
+async function hoursForChild(): Promise<DayHours> {
+  const { birthMonth, birthYear } = FamilyProfile.process(await getFamilyProfile());
+  return birthMonth && birthYear
+    ? usualHoursAt(ageOn(new Date(), birthMonth, birthYear))
+    : usualHours;
+}
+
+/** The hours a grown-up never picked follow the child's age: fetch again when the birthday changes. */
 export const getModeSettings = new Endpoint(
-  async () => ({ id: 'modes', ...loadSaved<ModeSettingsValues>(modesName) }),
+  async () => ({
+    id: 'modes',
+    ...(await hoursForChild()),
+    ...loadSaved<Partial<ModeSettingsValues>>(modesName),
+  }),
   { schema: ModeSettings, name: 'getModeSettings' },
 );
 
@@ -91,7 +105,7 @@ export const saveModeSettings = new Endpoint(
   async (changes: Partial<ModeSettingsValues>) => {
     const values = { ...loadSaved<Partial<ModeSettingsValues>>(modesName), ...changes };
     save(modesName, values);
-    return { id: 'modes', ...values };
+    return { id: 'modes', ...(await hoursForChild()), ...values };
   },
   { schema: ModeSettings, name: 'saveModeSettings', sideEffect: true },
 );

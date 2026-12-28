@@ -76,7 +76,7 @@ describe('Dashboard', () => {
 
   it.each([
     ['night', 'Nighttime', 'bedtime', 'Daytime, asleep until 6 am'],
-    ['day', 'Daytime', 'daytime', 'Nighttime, asleep until 7 pm'],
+    ['day', 'Daytime', 'daytime', 'Nighttime, asleep until 6 pm'],
   ] as const)(
     'opens only the books of the time it is (%s)',
     async (choice, awake, mood, asleep) => {

@@ -9,7 +9,12 @@ export interface DayHours {
 }
 
 /** What a family starts with, until a grown-up picks their own. */
-export const usualHours: DayHours = { nightFrom: 19, dayFrom: 6 };
+export const usualHours: DayHours = { nightFrom: 18, dayFrom: 6 };
+
+/** The usual hours for a child this old: under 5, bedtime comes an hour sooner. */
+export function usualHoursAt(age: number): DayHours {
+  return age < 5 ? { ...usualHours, nightFrom: 17 } : usualHours;
+}
 
 /** How far each start can be moved: an evening and a morning, never crossing. */
 export const hoursRange = {

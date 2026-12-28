@@ -2,15 +2,22 @@ import { beforeEach, describe, expect, it } from '@jest/globals';
 
 import { save } from '@/storage/device';
 
-import { finishNightStory, getTonight, ModeSettings, nightOf } from './settings';
+import {
+  finishNightStory,
+  getModeSettings,
+  getTonight,
+  ModeSettings,
+  nightOf,
+  saveModeSettings,
+} from './settings';
 import { clockHour, timeOfDay } from './time';
 
 describe('timeOfDay', () => {
   const at = (hour: number) => new Date(2026, 11, 16, hour, 30);
 
-  it('follows the clock on Auto: Night from 7 pm until 6 am', () => {
-    expect(timeOfDay('auto', at(18))).toBe('day');
-    expect(timeOfDay('auto', at(19))).toBe('night');
+  it('follows the clock on Auto: Night from 6 pm until 6 am', () => {
+    expect(timeOfDay('auto', at(17))).toBe('day');
+    expect(timeOfDay('auto', at(18))).toBe('night');
     expect(timeOfDay('auto', at(2))).toBe('night');
     expect(timeOfDay('auto', at(6))).toBe('day');
   });
@@ -61,6 +68,39 @@ describe('tonight', () => {
     await finishNightStory.fetch({ night: '2026-12-16' });
     expect((await getTonight.fetch({ night: '2026-12-16' })).finished).toBe(1);
     expect((await getTonight.fetch({ night: '2026-12-17' })).finished).toBe(0);
+  });
+});
+
+describe('when Night starts', () => {
+  const bornYearsAgo = (years: number) => {
+    const now = new Date();
+    save('family', { birthMonth: now.getMonth() + 1, birthYear: now.getFullYear() - years });
+  };
+  beforeEach(() => {
+    save('family', {});
+    save('mode-settings', {});
+  });
+
+  it.each([
+    [3, 17],
+    [4, 17],
+    [5, 18],
+    [8, 18],
+  ])('for a child of %i it is %i o’clock', async (age, nightFrom) => {
+    bornYearsAgo(age);
+    expect(await getModeSettings.fetch()).toMatchObject({ nightFrom, dayFrom: 6 });
+  });
+
+  it('is 6 pm while no birthday is known', async () => {
+    expect(await getModeSettings.fetch()).toMatchObject({ nightFrom: 18 });
+  });
+
+  it('stays where a grown-up put it, and other settings leave it on the child’s age', async () => {
+    bornYearsAgo(4);
+    expect(await saveModeSettings.fetch({ music: false })).toMatchObject({ nightFrom: 17 });
+    await saveModeSettings.fetch({ nightFrom: 19.5 });
+    bornYearsAgo(5);
+    expect(await getModeSettings.fetch()).toMatchObject({ nightFrom: 19.5, music: false });
   });
 });
 

@@ -34,6 +34,7 @@ import {
   type FamilyValues,
   type Goal,
 } from '@/family/profile';
+import { getModeSettings } from '@/modes/settings';
 import { NameSoundBox } from '@/nameSound/NameSoundBox';
 import {
   getReaderSettings,
@@ -112,6 +113,8 @@ function Setup() {
       ctrl.fetch(saveFamilyProfile, family),
       ctrl.fetch(saveReaderSettings, { ...child, name }),
     ]);
+    // Night starts by the child's age until the grown-up picks an hour.
+    await ctrl.fetch(getModeSettings);
     setStep('handover');
   });
 
