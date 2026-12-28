@@ -1,6 +1,7 @@
 {
 "A cat in a picture winks at them!": ["e70bbfce1e81949c63a62f1460305020"],
 "A little boy picks one up and tucks it proudly in his hair!": ["1fce0834f1ffc5ef66e836229ba54033"],
+"A passport is a book that proves who you are when you go to another country.": ["5e4f22635f7df6ee4aebf31db3104c24"],
 "A play, {name}!": ["ad7eb2c191e21931f85fa2cde734bc9d", 0.15, "{name}."],
 "A sad little man.": ["c7ae7227e0563222df289278cdf375d9"],
 "A sneeze, very big.": ["d00a67222541edd35ec415df300cf185"],
@@ -15,7 +16,7 @@
 "And from Lumi’s own tail, tick, goes a pebble, as small as a snail.": ["03cdf22fc2d524905811fec5064ed5fe"],
 "And it still cannot stop.": ["f7d245b516ebd6a61b47ef50624d1754"],
 "And only drop it from very low.": ["764f243a85e506f0dc0a6407181e7fd6"],
-"And that’s not luck.”": ["84432d1acb0d5133bc98a69298e6b9cf"],
+"And that’s not luck.”": ["45adc203642eb4c5fc4be86bd0b15f13"],
 "And the next time it rains, {name} looks very closely at every raindrop.": ["28b603e9eb4fd69e6951a3bdcf868044", 0.15, "{name}", 0.02, "5a6161e507e5b1e1716dd7de7757e875"],
 "And then, at the end, there’s the arch, and there’s…": ["0fec3c47415806894b3212f9d26f48b3"],
 "And there’s one that’s whole, and it’s round, and it’s nice!": ["799dd0aa97ead2e27611859635d5ac15"],

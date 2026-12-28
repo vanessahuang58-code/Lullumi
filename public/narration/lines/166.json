@@ -1,5 +1,6 @@
 {
 "A book for girls?": ["44f6e8d685ddcaca88c7472ef04b68c2"],
+"A citizen is someone who belongs to a country.": ["b806d729313978d833520bfd5196912b"],
 "A grey, ordinary pebble.”": ["ecb424d4eb632938834ad740ffadafd3"],
 "A lion CAN hear a rooster, if his friends are with him!": ["2405e3c0b0b79cd8579eb8de2196eed7"],
 "A little green dragon tumbles out of the sky and lands, PLOMP, right on his bottom.": ["d0cba101a83aab35c5315d4b46df55e8"],
@@ -93,6 +94,7 @@
 "Mrs. Mudsworth says, “Ooh, lovely and cool.”": ["895860adaaa66f908093341d82978f03"],
 "Ms. Bellweather counts them.": ["c0f2eb75faad152c91b1f64c6eb7f5a0"],
 "Mum stares for a long moment.": ["8fa1b056428896bcb493840bc60f8b14"],
+"Mushrooms.": ["63fb9d3fd9bcaa518a93c0012a114630"],
 "My little flag flapped like mad, all of a sudden.": ["766660b20f9f8016cdb72aeb26787981"],
 "Not summer!": ["e0ce3bc19006fc488b95f60397723c61"],
 "Now Fusswell’s feelings are hurt too.": ["019b8315b380b21daaa9b6f4d5f3f60d"],
@@ -172,7 +174,7 @@
 "Wig flies!": ["2b4b1405da1c052193d38334b9f77640"],
 "Wilder walks {name} home.": ["1cd9be144df446714754b7a5d3e2fc12", 0.02, "{name}", 0.02, "4438a73e93ca8ba633685ad248d3773b"],
 "You can be Chief Shepherd, {name}.": ["21b87a2ffd062039f739f27d04088af8", 0.15, "{name}."],
-"You twist it.": ["d19170bed084c6d377d9732ebb20983c"],
+"You twist it.": ["b677ccf374188d33fc193635d6339803"],
 "Yours directionally, Elwood Chipwhistle, Signs and Arrows.”": ["ab70b5068253b8e4008c77160db745a5"],
 "ZERO!": ["a12cceda6b4f649c3ffdb893cf66a56d"],
 "[af]ternoons": ["2daf838b463b11b4b619b76620b833dd"],

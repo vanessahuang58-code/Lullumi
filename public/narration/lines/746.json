@@ -70,6 +70,7 @@
 "It is quite a lot pinker than it was this morning.": ["66390a0a0bf980cea0b8f51bf746e96c"],
 "It is very close now.": ["43f017bf2a81c75ef4fc3b4409100062"],
 "It looks black, but when {name} holds it up in the sun, it shimmers blue and purple, like oil in a puddle.": ["e1c2faedfd9777e0523811b05f115815", 0.02, "{name}", 0.02, "fa8f2f75decfb8ce38a055e202453006"],
+"It sounds like a small, faraway bear.": ["2174db84a5a76747e501c3afca261214"],
 "It takes him a while, but it is a very good point.": ["d468d70574b6612199feac3406a23d2e"],
 "It won’t stop!": ["01d74f29d36713c1a2e02d135f50b295"],
 "It’s Hanukkah, the Festival of Lights, and {name} and Lumi are visiting Noa’s family in Jerusalem, in Israel!": ["7ac0312a9605a47dda5d23bf24ead659", 0.02, "{name}", 0.05, "b5e541c1dce8aca208b33950fa110dd7"],
@@ -154,6 +155,8 @@
 "The tunnel roof falls in, right on Ruben.": ["53a96a71bbc839519172e6ce65593753"],
 "Then Aurelio folds his great tail neatly away, like a closed fan.": ["cbe1e2c4fab52205babff8cb1ca3c5c4"],
 "Then Lumi pops up, dripping, with the biggest grin anyone has ever seen.": ["cdb71e1e5c338d6270bc6898d4cbe74d"],
+"Then he wiggles his ears.": ["5b54cd12debc242788c22911e019c99a"],
+"Then she says the steps out loud.": ["cabc510b4f885af6112b541ecff8e3bf"],
 "Then snow, from all over.": ["87675e9a3cb50946f44139b83496347d"],
 "Then someone very big comes along.": ["43f125eb93c6f55aa46815f273404abb"],
 "Then there’s a fish fry on the sand.": ["a29c67e2dbb9c0a3e1a5f49d1aebcf67"],
@@ -243,6 +246,7 @@
 "{name} pulls a “why” from the jar.": ["{name}", 0.05, "df020da3016859075e08fbeb70a6449e"],
 "{name} runs, runs, runs… but down come the feet, every time.": ["{name}", 0.02, "396c8daece53ff8a77bc1cb56fefdb9b"],
 "{name} spots the problem a second too late.": ["{name}", 0.02, "0eb9cea1791412576605e3972988621d"],
+"{name} thinks the page looked rather empty.": ["{name}", 0.02, "43fe33d4a91d78f77d4180e799b42fd6"],
 "{name}, Lumi and Dream make heart cards.": ["{name}", 0.15, "152a61168840fba59ba7b940c638bea4"],
 "{name}, Lumi and Dream race to the zoo and find Twinkle just in time.": ["{name}", 0.19, "5628b6f1cabc154ce8511941a4ad0c26"],
 "“A teapot!” says {name}.": ["5d3855ffbc814053aad1f56458cf48b1", 0.02, "{name}."],
@@ -283,6 +287,7 @@
 "“The Moon Crystal is missing!": ["229c8611e2a7"],
 "“There are little ledges!": ["2a0430b2ce80c7fb8b3b9fb38ffd5b64"],
 "“Where is everything GOING?” she cries, hopping about the yard on one foot while the sheep pretend not to notice.": ["93f6f90b49746b285ff660230eeb1bff"],
+"“Whoever loses picks the snack.": ["b938b141145234e58bb189dc12c092f7"],
 "“You gave us shade.": ["4597dcb84f1bb90e2f1ce4642d385acd"],
 "": []
 }

@@ -57,7 +57,15 @@ const everyStep: readonly TourStep[] = [
     say: 'Some books are about feelings and friends, and some show you how the world works.',
     grownUps:
       'Friends and feelings, for talking about a big day, and books to learn and discover from.',
-    shelves: ['feelings', 'learn', 'cultures', 'trueWriters', 'seasons', 'mysteries'],
+    shelves: [
+      'feelings',
+      'learn',
+      'cultures',
+      'trueWriters',
+      'howWorldWorks',
+      'seasons',
+      'mysteries',
+    ],
   },
   {
     title: 'Fables',

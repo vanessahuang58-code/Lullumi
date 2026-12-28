@@ -50,7 +50,7 @@ const step3: PageTexts = [
   'They found the starfish’s rock pool and tucked it in, by a seaweed door. It wiggled and yawned.',
   'Albertine wrote a true postcard: “Today I met a bucket. It was the best.” Whelkins took out his worry list and crossed out “sea serpent.”',
   'Then a round gold light rose far away. They waited and watched. Up it climbed. It was the moon.',
-  'Back to the beach hut they strolled, singing soft: “Bob, bob, on the silver sea, sleepy waves, goodnight to me.”',
+  'Back to the beach hut they strolled, saying softly: “Bob, bob, on the silver sea, sleepy waves, goodnight to me.”',
   'Goodnight, Albertine, with your postcards. Goodnight, Whelkins, with your shorter list. Goodnight, starfish. Goodnight, {name}.',
 ];
 
@@ -68,7 +68,7 @@ const step4: PageTexts = [
   'They found the starfish’s rock pool, where the little limpets snore, and tucked it in gently, by a seaweed door. It wiggled, yawned, and dreamed until the dawn.',
   'Albertine wrote a brand-new postcard: “Dear Everyone, today I met a bucket. It was the best by far.” And Whelkins took his worry list and crossed out “serpent.”',
   'Then far away, a round light rose, all gold above the sea. “What can it be?” whispered Whelkins. This time, they waited. Up it climbed. It was the moon, saying goodnight.',
-  'Back they strolled with sandy toes to their striped beach hut by the dune, singing softly, under the moon: “Bob, bob, on the silver sea, sleepy waves, goodnight to me.”',
+  'Back they strolled with sandy toes to their striped beach hut by the dune, saying softly, under the moon: “Bob, bob, on the silver sea, sleepy waves, goodnight to me.”',
   'Goodnight, Albertine, with your postcards in a stack. Goodnight, Whelkins, with your shorter list. Goodnight, little starfish. And goodnight, {name}, sleepy as can be.',
 ];
 
@@ -86,7 +86,7 @@ const step5: PageTexts = [
   'They found the starfish’s rock pool, where the little limpets snore, and tucked it in so gently, by a wavy seaweed door. It gave a sleepy wiggle, and a tiny starfish yawn.',
   'Albertine wrote a brand-new postcard: “Dear Everyone, today I met a bucket and a star. The bucket wasn’t grand at all. It was the best by far.” And Whelkins crossed out “serpent.”',
   'Then far away, a round light rose, all gold above the sea. “What can it be?” whispered Whelkins. This time, they waited. Up it climbed, so round and bright. It was the moon, saying goodnight.',
-  'Back they strolled with sandy toes to their striped beach hut by the dune, and softly sang beneath the moon: “Bob, bob, on the silver sea, sleepy waves, goodnight to me.”',
+  'Back they strolled with sandy toes to their striped beach hut by the dune, and softly said beneath the moon: “Bob, bob, on the silver sea, sleepy waves, goodnight to me.”',
   'Goodnight, Albertine, with your postcards in a stack. Goodnight, Whelkins, with your worry list, much shorter. Goodnight, little starfish, in your pool. And goodnight, {name}, sleepy as can be.',
 ];
 
@@ -104,7 +104,7 @@ const step6: PageTexts = [
   'They found the starfish’s rock pool, where the little limpets snore, and tucked it in so gently, by a wavy seaweed door. It gave a sleepy wiggle and a tiny yawn, and curled up to dream until the dawn.',
   'Albertine wrote a brand-new postcard: “Dear Everyone, today I met a bucket and a star. The bucket wasn’t grand at all. It was the best by far.” And Whelkins crossed out “serpent” from his list.',
   'Then far away, a round light rose, all gold above the sea. “A palace?” whispered Albertine. “A monster?” whispered Whelkins. “Wait and see,” said {name}. Up it climbed, so round and bright. It was the moon, come to say goodnight.',
-  'Back they strolled, with yawns and sandy toes, to their striped beach hut by the dune, and softly, softly sang their song beneath the big round moon: “Bob, bob, on the silver sea, sleepy waves, goodnight to me.”',
+  'Back they strolled, with yawns and sandy toes, to their striped beach hut by the dune, and softly, softly said their rhyme beneath the big round moon: “Bob, bob, on the silver sea, sleepy waves, goodnight to me.”',
   'So goodnight, Albertine, with your postcards in a stack. Goodnight, Whelkins, with a worry list that’s shorter coming back. Goodnight, little starfish. Goodnight, bucket, red and free. And goodnight, {name}, as sleepy as can be.',
 ];
 

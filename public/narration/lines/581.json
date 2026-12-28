@@ -133,6 +133,7 @@
 "So everyone wins!”": ["aab85ce88fead5f4316a89387a2b2798"],
 "So off go the lights, and we sing it once more, and glow, just the same as we glowed there before.": ["1dc2377b0ea771f03ba4b4326136bf3d"],
 "So try this: chew, chew, chew, and count all the way up to zoo!": ["5898f0de35bdc4ee51d94aeb1cee5932"],
+"So {name} looks for one friend.": ["d184285bd9a7affe1b131818a27392be", 0.02, "{name}", 0.02, "413d8330fabc09bc64a4c24abcbbc3d8"],
 "Some stars are stuck in a curly tree.": ["49501db427dacbb3f5773c2eac015ad2"],
 "Squirrels have more toes.": ["a4eb5b6411f5b018e7cfe0f0f8ce992d"],
 "Stomp, stomp, CRASH!": ["ed3c826a595428d3978d23382e1015d3"],

@@ -256,6 +256,7 @@
 "“A very, very long tooth.": ["8c3932358b7d4cd2b8a0e86d94a3e4d3"],
 "“Absolutely!": ["3a68a1e6fc5954892c3109a6262da6a2"],
 "“Dear Young Jerboa, I have come about your sign for PRICKETS.": ["e2053db5160dc78ed8fd83e4601f3042"],
+"“Find one friend,” says {name}.": ["8b6452885534cb274c368648c251dd6f", 0.02, "{name}."],
 "“Five!” yawns {name}.": ["4322d863fcd63b4a2fbcf6c839352067", 0.02, "{name}."],
 "“Grey as porridge!” sniffs Sebastiano.": ["040414b43a2effe605dc392b2b2e9793"],
 "“Hello?” calls {name}, peeking inside.": ["073d7438e0bdf9dc2777c9d638dbcce9", 0.02, "{name}", 0.15, "87aaa4126338e7f2356056f5c8c69982"],

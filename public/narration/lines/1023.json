@@ -247,6 +247,7 @@
 "“CHARGE!” shouts Captain Tibby.": ["e45ae5e124be01aa75fa6078da52e5fd"],
 "“Carry HER!”": ["2787cfe126e8db082264a7e3fb61b369"],
 "“Dear Moon, I’m sorry I boasted.": ["1c5e12e82143099e77e78025caa605cc"],
+"“Do you know the way?” asks {name}.": ["9d323374489ff4652a0eee9159cf7eb4", 0.02, "{name}."],
 "“EEEK!”": ["39618f486ba6e9096b1d8dd0249352da"],
 "“Good plan,” he says.": ["78cbff309ea20e1520581102dc02436b"],
 "“Ha!” says Bisi.": ["c91f44d216d73d3528dcf949aab16467"],

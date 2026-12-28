@@ -23,10 +23,10 @@ const step1: PageTexts = [
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
   'Under the purple moon, out on the moor, {name} sees the geese, and the cranes by the shore.',
-  'Auntie Plumbly’s a goose who loves eating all night. “One more nibble,” she sings, “and then one more bite!”',
+  'Auntie Plumbly’s a goose who loves eating all night. “One more nibble,” she says, “and then one more bite!”',
   'The cranes are tall birds, and they eat only some. “That’s enough,” they all say. “We have food in our tum.”',
   '“When the cloud starts to rumble,” one crane says, “don’t stay! Fly up to the tall tree, or you’ll get wet all day!”',
-  'The geese do not listen. They eat with delight. “One more nibble!” they sing. “And then one more bite!”',
+  'The geese do not listen. They eat with delight. “One more nibble!” they say. “And then one more bite!”',
   'They fill all their pockets with plums and with pies, and a pumpkin of very big size!',
   'Then RUMBLE! Here comes a grey, grumpy cloud. The cranes fly right up when they hear it so loud.',
   'The geese try to fly. They go flap, flap, flap, PLOP! Their pockets are heavy. They can’t reach the top!',
@@ -36,7 +36,7 @@ const step2: PageTexts = [
   'And now they are light! Now they fly, one, two, three, up, up, up, up, up to the top of the tree!',
   '“One more nibble,” says Auntie, “was one bite too many. I’m glad that my pockets no longer have any!”',
   'The cloud sees the food. He stops raining. Oh my! He was grumpy because he was hungry for pie!',
-  'They share all the food with delight. “One less nibble,” they sing, “and one less bite!”',
+  'They share all the food with delight. “One less nibble,” they say, “and one less bite!”',
   'Goodnight to the geese. Goodnight to the cranes. Goodnight, happy cloud. Goodnight, {name}. No more rains!',
 ];
 

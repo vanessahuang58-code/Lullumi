@@ -60,6 +60,7 @@
 "It can grow into a big oak tree!": ["55015433250469fdff00711312813f5b"],
 "It got tired.": ["f6f78950df150d23fab3f42198b2aebe"],
 "It helps a tiny bit.": ["727a4f4f180befdb11d208e065732092"],
+"It is Picture Day at school!": ["ea1f2e872229a3441def9769f4bec228"],
 "It is also full of letters, so I’ve decided to send it to you one letter at a time, the way the story itself began.": ["443cc5e914bea302365c76bb6954467c"],
 "It is the best racket in Frostfern Hollow.": ["3276fb0c8ac9670b8ab771d1227deaab"],
 "It whispers, very quietly, “Goodnight, {name}.": ["b9319f2978437a838c623585b015621e", 0.15, "{name}."],
@@ -103,6 +104,7 @@
 "Please wake me when it’s found.": ["e462c30a254962275298abbe321799f6"],
 "Plod, plod, steady and slow!": ["ebda22f88cb722d9017640c63d70d4a2"],
 "Primula says yes to everyone.": ["acaba70710e741a385425e920cb8d179"],
+"Rascal looks at his list.": ["84189b5a953ca46f2d0ad90176ace45c"],
 "Red is scared.": ["f4031c1a54dbc3243d772a1f06ef6cfe"],
 "Rexford talks and talks and talks, about clouds, about rocks, about his pinecone.": ["44840a47bb9a42957120ce11dd30ed07"],
 "Rocco stares at the rock.": ["b668af958383d5d7d750655bf54e2ce5"],
@@ -270,6 +272,7 @@
 "“Will you even fit?” asked {name}.": ["1c3931ea009caacb117e016d03634700", 0.02, "{name}."],
 "“Will you tell us about Grandmother Owl?” asks {name}.": ["683aaa136adf7cb2fda548e12e96e420", 0.02, "{name}."],
 "“Yes!” said everyone at once.": ["05103a4b2953e60eb617bf7bf357f13b"],
+"“You can’t see me!”": ["4bd9c987a4f8bc0c1b824dce6e9b1d6d"],
 "“You practiced, and you were kind.": ["3fb7632bf109fd89f370c776718967d8"],
 "": []
 }

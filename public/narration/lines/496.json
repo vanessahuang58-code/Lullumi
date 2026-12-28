@@ -230,6 +230,7 @@
 "well[bert]": ["0baad6634ddb25153435c9c6708b6a3b"],
 "{name} drops it in.": ["{name}", 0.02, "45c8ac9d135344502eceac096ac7874d"],
 "{name} helps Prue Peckaby the hen scratch for corn.": ["{name}", 0.02, "e29fbc2981604fc036215a6f53284818"],
+"{name} is the only one who sees it.": ["{name}", 0.02, "b28c637c2971b35c57464aeeb902dbe6"],
 "{name} is the postie of Tuftwick Wood.": ["{name}", 0.02, "72d66eee8d9589b72ade9c4b833965f6"],
 "{name} jumps, and…": ["{name}", 0.02, "9cb8a5732d1c7313aeeb66caf853a9e4"],
 "{name} keeps counting stars, slower and slower, each one a little sleepier.": ["{name}", 0.02, "6ecbe35f83f7828f195e0af1e68f14f5"],

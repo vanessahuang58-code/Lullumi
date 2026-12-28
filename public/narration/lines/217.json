@@ -264,6 +264,7 @@
 "{name} hangs a long, colorful paper chain.": ["{name}", 0.02, "eed8e5b01976c17dd8bb9363c441e2ba"],
 "{name} is in a big hall.": ["{name}", 0.02, "60e2049acc77203cde54f2771f6d413f"],
 "{name} shows a trick: breathe, count to three, say “surprise!”": ["{name}", 0.02, "6faaec1418e974dff798a8ebb5ee19a7"],
+"{name} waves goodbye to her.": ["{name}", 0.02, "c158347bdead609921b624d4022a3224"],
 "{name} writes down clue one.": ["{name}", 0.02, "831ada7874c68a1ece2fd7904442b3fc"],
 "“Ah,” she says.": ["e1f476b591c67b33fe3223153a9e5eda"],
 "“Alas!": ["8302231f08a8435fb46f8089bcbb385f"],

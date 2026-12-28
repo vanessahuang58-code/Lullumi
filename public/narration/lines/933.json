@@ -67,6 +67,7 @@
 "He says it’s to keep things in.": ["7bd3b04f0b6820790ab14aad581a919c"],
 "He stomps his squeaky boot too.": ["14e5a4e892960a0ad288ce23b47b830b"],
 "He trips!": ["b90284fce50cdce88e24ab25bf6839f7"],
+"He wiggles his ears.": ["34be172b7d6b9abb203f5435254e1735"],
 "Hee.": ["0f9315d1cbc1d34d948f858eb50416bf"],
 "Her best friends {name} and Lumi the fox love them too, and they spend every evening reading under the stars together, wrapped in a big patchwork blanket.": ["772ae37fa8b920b3652fe528e41a612b", 0.02, "{name}", 0.02, "3d7a7196189567e85211173162f56cde"],
 "Her eyes are so heavy.": ["779506fd0a4e17324345795f8e025740"],
@@ -123,6 +124,7 @@
 "Pebbin counts everything, so she counts the fish: one, two, three, four…": ["a2fba0f6d392584b074e69a10c6344fa"],
 "Plod, hop, skip, all together.": ["c34c2af5d8e38abb75a4dbb5cd9ae92d"],
 "Plod, plod.": ["8ede4d79062227852b1786112cce140c"],
+"Rascal sits down with a bump.": ["39a8f92c0ee3a0853d950248e50f2aed"],
 "Right in the middle.”": ["622883c2f93e9d5f3e92ccad93cb0c88"],
 "Rudyard grumbles.": ["ef3b7866b5d1c75887da3acdb3c6a5b1"],
 "Run, run, lift!": ["aef8999f3011e9a6ebd93b48b251b903"],
@@ -148,6 +150,7 @@
 "The friends float up too, bumping into soft white clouds.": ["cb7adc80a3d3b32e4348c5adea5b79f1"],
 "The friends tiptoe through the gate.": ["57405cfeaa42b034c7ee106faad73b82"],
 "The hoot had been echoing round and round in there, all this time, waiting to be found.": ["d448c4f275d7a042f7e09ce262987919"],
+"The man in front of us has something fancy glued into his passport.": ["9a6b25e779df1dbbd98e56d1cb05793f"],
 "The next word floats out so softly that everyone whispers: GLIMMER.": ["7b790cc80e2e22334cca1161f0189aae"],
 "The owl closes its eyes.": ["1e0b6ed9ec66a0b720652003e8428d9d"],
 "The plug?": ["3ddecd4a689b939dac6805f9572dc23c"],
@@ -281,6 +284,7 @@
 "“You don’t need to be bossy to be big.”": ["83f9c5d9237ed2759d9d1e6495cbb023"],
 "“Yours is your tail.”": ["0e68e439502edddd91b73872201e531d"],
 "“You’re scared of THAT?” asks Bartrum.": ["b74092f1462011bd2eba516106d720c6"],
+"“You’re very good at it,” says Pip.": ["fb686cdbb3fb5188d2107be7e41bae4a"],
 "“{name} came to see ME.”": ["{name}", 0.02, "71a5aa2c9a97113cc2c8be37ed9f546e"],
 "": []
 }

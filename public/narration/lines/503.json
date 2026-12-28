@@ -253,6 +253,7 @@
 "“That’s calm,” says {name}, and sings the song again, softly.": ["db3abfceaeea676bd19902f96bb28c33", 0.02, "{name}", 0.15, "ce4623cf6ed54fed496ae69ffc7418e3"],
 "“The brush paints what I think of,” says {name}.": ["6e363bd6813894835786913c994915e9", 0.02, "{name}."],
 "“The ivy isn’t naughty.": ["babbd816b4fc8670141c1565d48995a6"],
+"“There are lots of things I don’t know,” says {name}.": ["a74320ad2ed53a99e50c7d0000194d7e", 0.02, "{name}."],
 "“They’re safe,” says Dobbin.": ["836c912ddec3d1d627720e182931fb52"],
 "“We need hundreds more,” says Simran, looking at the long rows of people waiting patiently.": ["403c937c5c6a6b2e0848b8da62e6160a"],
 "“We say quack.": ["e4fd8d9fc87d00fa08697c4b821291d8"],

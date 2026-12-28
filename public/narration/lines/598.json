@@ -223,6 +223,7 @@
 "war[mers]": ["5368cf54b12c024b7717c8b9ae899427"],
 "washing’s": ["376f137e5c8530c0eb36023411ead5c4"],
 "{name} floats down in a bubble to hear.": ["{name}", 0.02, "27f1ae5821a1e6c1f017248d79d5e08e"],
+"{name} glides over to the bench.": ["{name}", 0.02, "a6a67d08755f1a8533ed43f9f9af135e"],
 "{name} hangs a little lantern by the window.": ["{name}", 0.02, "14fbe483737afee079345d4fc1a202ab"],
 "{name} hums the tune too, and helps right beside her.": ["{name}", 0.02, "49d9a6086e5342a18f4cff6ec9c47b58"],
 "{name} is back in bed, warm and cozy.": ["{name}", 0.02, "7c5ed18406ca2985e18ae8cfb156bd0c"],

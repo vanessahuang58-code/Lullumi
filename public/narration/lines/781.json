@@ -1,5 +1,6 @@
 {
 "A little lantern?": ["4948fd7be2c8506eb3c706a37b867128"],
+"A passport is a book that says who you are when you visit another country.": ["8d8e73b8f15c9adc7b7570cb6125e558"],
 "A tiny flash of light.": ["213202313656"],
 "Above, the stars still shine.": ["8c93563568350ba0b53a3e760669271e"],
 "And Wynnie?": ["5f8d58a6604fff10921cc6fdb893d41e"],
@@ -133,6 +134,7 @@
 "The drivers stare up and wave.": ["7fa4d432149a5768441f90a8f0c57d78"],
 "The ducks bump into things.": ["c3c99a062029bd16847dee275d8a91f8"],
 "The goats are especially relieved.": ["f4c30f0a4a3d3163b89b557184510ea1"],
+"The line isn’t painted on the ground.": ["fcff5444027568d551fb989542244951"],
 "The little man stomps so hard, his hat falls off.": ["6543fef81676ec68e583ae09b1849959"],
 "The next day, Prue finds a bell.": ["af40c0e87e0e5aa52b18ded1c80a85b4"],
 "The pants cha-cha him across the lawn, tango him dramatically past the lemonade table and boogie him right into the birthday cake.": ["bcfd71bf61d4ca3f609f840d3d3e2c92"],
@@ -149,6 +151,7 @@
 "Then his eyes go very wide.": ["08580464561399d569827850785619d6"],
 "Then {name} remembers the puzzle piece from Puzzle Mountain.": ["7568ddafbdb883df55f98ccaddfcc21c", 0.02, "{name}", 0.02, "58125f920ee2f87f728486c33785c46d"],
 "There, in the corner, is a little round drum.": ["b579e13e0a6d02701d0b803ec4848bdf"],
+"They go round and round and round, like a doughnut!”": ["40a8c832d473eac4147059e2220cb7e5"],
 "This is not sensible at all.": ["1d448d8fae768fb6098ad1992bad1ad6"],
 "Tib is still holding a crust of his beige bread, the one called Gerald, which he always carries in his pocket in case of emergencies.": ["391d2f78fc633b651ad991ba42a03c33"],
 "Tick, tick, tick goes the meter, which is really an egg timer.": ["84108d753f201e2bcf4adf1c108a0e48"],

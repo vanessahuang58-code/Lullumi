@@ -234,6 +234,7 @@
 "{name} draws a shining sun in wax, with long wavy rays.": ["{name}", 0.02, "d6a362baf6e26049e3c47cd3e8a42f75"],
 "{name} hears crying.": ["{name}", 0.02, "535d922d2cb15ed72fa54f25b4acf04f"],
 "{name} looks through the binoculars, very closely.": ["{name}", 0.02, "c5f3403d1d32c4857a28204397a4085d"],
+"{name} puts on two skates and a helmet.": ["{name}", 0.02, "31d7975d0b53d9e8de17208b1f138f9b"],
 "{name} sets down a little radio.": ["{name}", 0.02, "7382d8180e74e8f9ce38034f78384e37"],
 "{name} splashes the frogs.": ["{name}", 0.02, "49cf38d75ff82860c9e997dcbd27380e"],
 "{name} tells Daan to jump.": ["{name}", 0.02, "11c427c7c94bcd5b29c4fb2659eaf4a0"],

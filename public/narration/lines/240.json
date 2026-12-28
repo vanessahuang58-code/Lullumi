@@ -152,6 +152,7 @@
 "The whole house lets out a long, slow sigh.": ["fa34cd0252d77b49f95b2b1866d2f9ac"],
 "Then Lumi turns around too fast, bumps a table, and a pyramid of a hundred oranges tumbles down and rolls in every direction, under benches and between statues!": ["b0caf33d08f5a6436020d233ea892c75"],
 "Then she hears squeaks.": ["656dff8e7841ea19294eb27949b1ab4e"],
+"Then {name} asks, very kindly, “Merlin?": ["7f0fd6149c6c51bbbc02b0be6ce53f92", 0.02, "{name}", 0.02, "daef3a16e2ecaf7a5049ef548b0269d7"],
 "Then {name} does one last, teeny-tiny sneeze.": ["945db5c861abbcca0a4e7ba0d1d9583c", 0.02, "{name}", 0.02, "fef1cb6188e883814726ef34908d840c"],
 "Then {name} had a very good idea: hang all the lanterns in the tower’s big round window, so the light would shine out across the whole sky at once.": ["cbd77d708bef009217f293b2ba4e6710", 0.02, "{name}", 0.02, "9c95e7e7a00a57d1150688fc3aadcaaa"],
 "They are going to put on a big dance show outside.": ["6d65de8582b43aa2874860a09305a56f"],
