@@ -340,11 +340,18 @@ describe('a closed hand', () => {
   it('has every top to go with it', () => {
     for (const kid of kids)
       for (const outfit of kidLayers[kid].outfits.keys())
-        expect(topHolding(kid, outfit)).toMatchObject({
-          sheet: expect.anything(),
-          pattern: expect.anything(),
-          box: expect.any(Array),
-        });
+        for (const raised of [false, true])
+          expect(topHolding(kid, outfit, raised)).toMatchObject({
+            sheet: expect.anything(),
+            pattern: expect.anything(),
+            box: expect.any(Array),
+          });
+  });
+
+  it('goes up to the shoulder in every top, drawn for it', () => {
+    for (const kid of kids)
+      for (const outfit of kidLayers[kid].outfits.keys())
+        expect(topHolding(kid, outfit, true).box).not.toEqual(topHolding(kid, outfit).box);
   });
 
   it('holds one thing at a time', () => {
