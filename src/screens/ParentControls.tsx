@@ -1,6 +1,5 @@
 import { useSuspense } from '@data-client/react';
 import {
-  Button,
   Card,
   Inline,
   Pressable,
@@ -103,6 +102,120 @@ function OnOff({
   );
 }
 
+const folders = [
+  {
+    icon: '🧒',
+    title: 'My child',
+    note: 'Name, character, language',
+    rows: [
+      ['Name', 'Mia'],
+      ['How to say it', 'MEE-uh'],
+      ['Character', 'Change'],
+      ['Language', 'English'],
+    ],
+  },
+  {
+    icon: '📖',
+    title: 'Reading',
+    note: 'How books look and how your child reads',
+    rows: [
+      ['How books look', 'Picture book'],
+      ['Wait before a page turns', 'Normal'],
+      ['Read out loud: how often', 'Sometimes'],
+      ['Read out loud: how much', 'The whole page'],
+      ['Read out loud: what counts', 'A good try'],
+      ['Read out loud at bedtime', 'Off'],
+      ['Repeat after me: how much', 'A few words'],
+      ['Repeat after me: time to answer', 'Normal'],
+    ],
+  },
+  {
+    icon: '🌙',
+    title: 'Day and night',
+    note: 'Music, night light, what happens at bedtime',
+    rows: [
+      ['Day or night', 'Follows the clock'],
+      ['What your child does at night', 'One choice'],
+      ['Music', 'On'],
+      ['Screen goes dark on the last page', 'On'],
+      ['Extra-warm night light', 'Off'],
+      ['Night Shift reminder', 'On'],
+    ],
+  },
+  {
+    icon: '🛡️',
+    title: 'Safety and account',
+    note: 'Safety notes, new stories a day, your login',
+    rows: [
+      ['Safety notes', 'All quiet'],
+      ['New stories each day', '3'],
+      ['Where true facts come from', 'See'],
+      ['Your account', 'See'],
+    ],
+  },
+] as const;
+
+/** Every other choice, in four folders that open one at a time. */
+function Folders({ phone, name }: { readonly phone: boolean; readonly name: string }) {
+  const [open, setOpen] = useState<string>();
+  const { accent, neutral } = useTheme().theme.semantic.color.tones;
+  const shown = folders.find((f) => f.title === open);
+  const list = shown ? (
+    <Card padding="4" radius="lg">
+      <View style={phone ? undefined : styles.columns}>
+        {shown.rows.map(([label, value]) => (
+          <View
+            key={label}
+            style={[styles.line, !phone && styles.column, { borderColor: neutral.border }]}
+          >
+            <Text role="body" style={styles.words}>
+              {label}
+            </Text>
+            <Text role="body" style={{ color: accent.text, fontWeight: '700' }}>
+              {label === 'Name' ? name : value} ›
+            </Text>
+          </View>
+        ))}
+      </View>
+    </Card>
+  ) : null;
+  return (
+    <Stack gap="3">
+      <Text role="headingSm">Everything else</Text>
+      <View style={phone ? styles.stacked : styles.tiles}>
+        {folders.map(({ icon, title, note }) => {
+          const picked = title === open;
+          return (
+            <View key={title} style={phone ? styles.stacked : styles.half}>
+              <Pressable
+                accessibilityRole="button"
+                aria-expanded={picked}
+                onPress={() => setOpen(picked ? undefined : title)}
+                style={[
+                  styles.tile,
+                  { borderColor: picked ? accent.solid : neutral.border },
+                  picked && { backgroundColor: accent.subtle },
+                ]}
+              >
+                <Text style={styles.icon}>{icon}</Text>
+                <View style={styles.words}>
+                  <Text role="headingSm">{title}</Text>
+                  <Text role="bodySm" tone="secondary">
+                    {note}
+                  </Text>
+                </View>
+                <Text role="headingSm">{picked ? '▴' : '▾'}</Text>
+              </Pressable>
+              {phone && picked ? list : null}
+            </View>
+          );
+        })}
+      </View>
+      {phone ? null : list}
+    </Stack>
+  );
+}
+
 /** What a parent sets, beside a book page that changes with it. */
 export function ParentControls() {
   const { name } = useSuspense(getReaderSettings);
@@ -186,11 +299,7 @@ export function ParentControls() {
           />
         </View>
       </View>
-      <Inline justify="center">
-        <Button variant="ghost" tone="neutral">
-          More choices
-        </Button>
-      </Inline>
+      <Folders phone={phone} name={name} />
     </Stack>
   );
 }
@@ -199,6 +308,25 @@ const styles = StyleSheet.create({
   stacked: { gap: 16 },
   beside: { flexDirection: 'row', gap: 20, alignItems: 'stretch' },
   half: { flex: 1 },
+  tiles: { flexDirection: 'row', gap: 12 },
+  tile: {
+    flexDirection: 'row',
+    flexGrow: 1,
+    alignItems: 'center',
+    gap: 10,
+    padding: 12,
+    borderWidth: 2,
+    borderRadius: 18,
+  },
+  columns: { flexDirection: 'row', flexWrap: 'wrap', columnGap: 32 },
+  column: { flexBasis: '45%', flexGrow: 1 },
+  line: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+    paddingVertical: 10,
+    borderBottomWidth: 1,
+  },
   gauges: { gap: 14 },
   page: { borderRadius: 20, padding: 14, gap: 12, backgroundColor: '#fff8e7' },
   sampleTitle: { color: '#6b4f2a', textAlign: 'center' },
