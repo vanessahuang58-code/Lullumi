@@ -170,9 +170,9 @@ export function MakeRow({ starter }: { readonly starter?: StoryStarter }) {
         )}
         {making ? <Spinner size="sm" /> : starter ? <StoriesLeft starter={starter} /> : null}
       </Inline>
-      {starter?.firstWeek ? (
-        <Text role="bodySm" tone="secondary" testID="first-week">
-          🎁 {starter.firstWeek}
+      {starter?.welcome ? (
+        <Text role="bodySm" tone="secondary" testID="welcome">
+          🎁 {starter.welcome}
         </Text>
       ) : null}
       {starter?.failed ? (

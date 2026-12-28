@@ -3,15 +3,22 @@ import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 
 import { forget, loadSaved, save } from '@/storage/device';
+import { dayOf } from '@/storyMaker/dailyLimit';
 import { ThemeRoot } from '@/theme/ThemeRoot';
 
 import { GrownUps } from './GrownUps';
 
-// A family in its first week, or after it.
-let mockPlan: { most: number; firstWeekThrough?: string };
+// A family in its first days, or after them.
+let mockPlan: { most: number; welcomeThrough?: string };
 jest.mock('@/storyMaker/plan', () => ({
   ...jest.requireActual<object>('@/storyMaker/plan'),
   storyPlan: () => mockPlan,
+}));
+
+let mockTrying = false;
+jest.mock('@/account/accounts', () => ({
+  ...jest.requireActual<object>('@/account/accounts'),
+  isTrying: () => mockTrying,
 }));
 
 jest.mock('expo-router', () => ({
@@ -37,7 +44,7 @@ function answer(value: string) {
 
 describe('GrownUps', () => {
   beforeEach(() => {
-    mockPlan = { most: 2, firstWeekThrough: 'March 4' };
+    mockPlan = { most: 2, welcomeThrough: 'March 4' };
     forget('safety-notes');
     forget('story-limit');
     forget('language');
@@ -71,6 +78,26 @@ describe('GrownUps', () => {
     await waitFor(() => expect(usual.getAttribute('aria-checked')).toBe('true'));
     // No pick, so it follows the plan when that changes.
     expect(loadSaved('story-limit')).toMatchObject({ perDay: null });
+  });
+
+  it('shows a grown-up how many new stories were made today', async () => {
+    save('story-limit', { perDay: null, day: dayOf(new Date()), made: 1 });
+    renderPage();
+    answer('36');
+    expect((await screen.findByTestId('made-today')).textContent).toBe('Made today: 1 of 2');
+  });
+
+  it('tells a family without an account about its free story', async () => {
+    mockTrying = true;
+    try {
+      mockPlan = { most: 1 };
+      renderPage();
+      answer('36');
+      expect(await screen.findByText(/The first story is free/)).toBeTruthy();
+      expect(screen.queryByTestId('made-today')).toBeNull();
+    } finally {
+      mockTrying = false;
+    }
   });
 
   it('only says how many when the plan makes one a day', async () => {

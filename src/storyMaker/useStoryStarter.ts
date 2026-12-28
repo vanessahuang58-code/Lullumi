@@ -92,9 +92,9 @@ export function useStoryStarter() {
     failed: status === 'failed',
     /** New stories left today. */
     left: storiesLeft(limit, { on, most }),
-    /** The first week's extra stories and when they end, unless a grown-up picked fewer. */
-    firstWeek:
-      plan.firstWeekThrough && perDayWithin(limit, most) === most ? planInWords(plan) : undefined,
+    /** A new account's extra stories and when they end, unless a grown-up picked fewer. */
+    welcome:
+      plan.welcomeThrough && perDayWithin(limit, most) === most ? planInWords(plan) : undefined,
     /** Whether the next story is the family's free one, before signing up. */
     free: trying,
     /** Set when a story can't be started now; `StoryStopCard` says why. */

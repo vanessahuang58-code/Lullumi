@@ -14,6 +14,7 @@ import { Link, Stack as Screen } from 'expo-router';
 import { Suspense, useEffect, useState } from 'react';
 import { StyleSheet } from 'react-native';
 
+import { isTrying } from '@/account/accounts';
 import { accountsReady, deleteAccount, getAccount, logOut, type Account } from '@/account/session';
 import { MyHero } from '@/avatar/MyHero';
 import { getLanguage, languageNames, languages, setLanguage } from '@/language/language';
@@ -36,7 +37,7 @@ import {
   type ChildSettings,
 } from '@/reader/settings';
 import { stretchAvailable, stretchFor } from '@/stories/starter/reading';
-import { getDailyLimit, perDayWithin, setPerDay, useToday } from '@/storyMaker/dailyLimit';
+import { getDailyLimit, madeOn, perDayWithin, setPerDay, useToday } from '@/storyMaker/dailyLimit';
 import { planInWords, storyPlan } from '@/storyMaker/plan';
 import { Choices } from '@/ui/Choices';
 import { Glass } from '@/ui/Glass';
@@ -327,7 +328,10 @@ const aboutPerDay =
 function StoriesPerDay() {
   const ctrl = useController();
   const limit = useSuspense(getDailyLimit);
-  const plan = storyPlan(useSuspense(getAccount), useToday());
+  const on = useToday();
+  const account = useSuspense(getAccount);
+  const plan = storyPlan(account, on);
+  const trying = isTrying(account.signedIn);
   return (
     <Stack gap="3">
       <Tooltip.Root>
@@ -338,7 +342,14 @@ function StoriesPerDay() {
         </Tooltip.Trigger>
         <Tooltip.Content>{aboutPerDay}</Tooltip.Content>
       </Tooltip.Root>
-      <Text role="body">{planInWords(plan)}</Text>
+      <Text role="body">
+        {trying ? 'The first story is free. A free account makes more.' : planInWords(plan)}
+      </Text>
+      {trying ? null : (
+        <Text role="body" testID="made-today">
+          Made today: {madeOn(limit, on)} of {perDayWithin(limit, plan.most)}
+        </Text>
+      )}
       {plan.most > 1 ? (
         <Choices
           label="Let your child make"

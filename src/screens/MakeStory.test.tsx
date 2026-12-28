@@ -11,7 +11,7 @@ import { ThemeRoot } from '@/theme/ThemeRoot';
 import { MakeStory } from './MakeStory';
 
 // So these don't change when the real plans' numbers do.
-let mockPlan: { most: number; firstWeekThrough?: string } = { most: 3 };
+let mockPlan: { most: number; welcomeThrough?: string } = { most: 3 };
 jest.mock('@/storyMaker/plan', () => ({
   ...jest.requireActual<object>('@/storyMaker/plan'),
   storyPlan: () => mockPlan,
@@ -110,16 +110,16 @@ describe('MakeStory safety', () => {
 describe('MakeStory daily limit', () => {
   const made = (n: number) => save('story-limit', { perDay: 3, day: dayOf(new Date()), made: n });
 
-  it('says when the first week’s extra stories end, unless a grown-up picked fewer', async () => {
-    mockPlan = { most: 2, firstWeekThrough: 'March 4' };
+  it('says when a new account’s extra stories end, unless a grown-up picked fewer', async () => {
+    mockPlan = { most: 2, welcomeThrough: 'March 4' };
     try {
       save('story-limit', { perDay: null, day: '', made: 0 });
       await renderForm();
-      expect(screen.getByTestId('first-week').textContent).toContain('through March 4, then');
+      expect(screen.getByTestId('welcome').textContent).toContain('through March 4, then');
       cleanup();
       save('story-limit', { perDay: 1, day: '', made: 0 });
       await renderForm();
-      expect(screen.queryByTestId('first-week')).toBeNull();
+      expect(screen.queryByTestId('welcome')).toBeNull();
     } finally {
       mockPlan = { most: 3 };
     }

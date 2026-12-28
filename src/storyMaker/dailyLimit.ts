@@ -62,7 +62,7 @@ export function dayOf(time: Date): string {
 export const today = () => dayOf(new Date());
 
 /** Stories made on the day `on`: the saved count is of one day only. */
-const madeOn = ({ day, made }: DailyLimitValues, on: string) => (day === on ? made : 0);
+export const madeOn = ({ day, made }: DailyLimitValues, on: string) => (day === on ? made : 0);
 
 /** New stories a day: the grown-up's pick, never above the `most` their plan makes. */
 export function perDayWithin({ perDay }: Pick<DailyLimit, 'perDay'>, most: number): number {
