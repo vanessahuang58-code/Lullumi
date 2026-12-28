@@ -131,12 +131,12 @@ export default {
   choices: [
     {
       afterPage: 2,
-      ask: 'What should {name} sing to the new seed: a counting song, or a humming song?',
+      ask: 'What should {name} share with the new seed: a counting rhyme, or a humming song?',
       options: [
         {
           icon: '🔢',
-          label: 'A counting song',
-          line: '{name} sings, “One, two, three, grow for me!” Then, wait.',
+          label: 'A counting rhyme',
+          line: '{name} says, “One, two, three, grow for me!” Then, wait.',
         },
         {
           icon: '🎵',
