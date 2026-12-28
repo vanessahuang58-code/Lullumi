@@ -24,6 +24,8 @@ export const pages = [
   'signup',
   'login',
   'arcade',
+  'learn',
+  'learn?book=fox-cub-who-followed-the-moon',
   'play',
   'play?game=picture-match',
   'play?game=word-catch',

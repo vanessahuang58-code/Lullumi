@@ -41,7 +41,13 @@ type Phase =
  * taps a capsule, the claw slides over, drops, and lifts it out. Every grab
  * wins a sticker, now and then a rare one. No coins, no tries to run out of.
  */
-export function ClawMachine({ words }: { readonly words: ClawWords }) {
+export function ClawMachine({
+  words,
+  onWon,
+}: {
+  readonly words: ClawWords;
+  readonly onWon?: () => void;
+}) {
   const ctrl = useController();
   const reduced = useReducedMotion();
   const [prizes] = useState(() => clawPrizes(capsuleCount));
@@ -64,6 +70,7 @@ export function ClawMachine({ words }: { readonly words: ClawWords }) {
     const win = () => {
       setPhase({ at: 'won', slot });
       void ctrl.fetch(grabPrize, { prize: prizes[slot]! });
+      onWon?.();
     };
     if (reduced) {
       win();

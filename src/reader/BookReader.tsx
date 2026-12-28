@@ -32,7 +32,7 @@ import { hush, isSpeaking, narrateAs, say } from '@/reading/speech';
 import { useRecordings, useStoryteller } from '@/reading/useStoryteller';
 import { countBookRead, countWordsMet } from '@/reading/vocab';
 import { canSave, getWordBank, meetSavedWords, toggleSavedWord } from '@/reading/wordBank';
-import { spokenWord, tokens } from '@/reading/words';
+import { spokenWord } from '@/reading/words';
 import { NameBox } from '@/safety/NameBox';
 import { useKindWords } from '@/safety/useKindWords';
 import {
@@ -60,7 +60,6 @@ import type { MovingDetails } from './moving/types';
 import { MovingPicture } from './MovingPicture';
 import { ReadAloudTurn } from './ReadAloudTurn';
 import { ReadingHelpSettings } from './ReadingHelpSettings';
-import { echoGlow, RepeatAfterMe, type EchoGlow, type EchoPhase } from './RepeatAfterMe';
 import { Question } from './Question';
 import {
   getBookmark,
@@ -169,8 +168,6 @@ function BookFlow({
   const [readSteps, setReadSteps] = useState<ReadonlySet<number>>(() => new Set());
   /** Whether the child's read-aloud turn for the page showing is open. */
   const [turning, setTurning] = useState(false);
-  /** The step being repeated after the storyteller, and how far it is. */
-  const [echo, setEcho] = useState<{ readonly step: number; readonly phase: EchoPhase }>();
   /** The word whose card is open: its plain form, and as printed for the voice. */
   const [help, setHelp] = useState({ word: '', spoken: '' });
   /** A grown-up turned the lights back on after lights-off listening. */
@@ -254,8 +251,6 @@ function BookFlow({
     picks[choice] = option;
     setProgress({ ...progress, picks });
     setPlace({ at: 'step', step: at + 1 });
-    // A book being repeated goes on that way past the question.
-    setEcho((now) => (now?.step === at ? { ...now, step: at + 1 } : now));
   }
 
   function keepGoing(at: number) {
@@ -352,7 +347,6 @@ function BookFlow({
   function turnTo(target: number) {
     if (target > current && hearing) return;
     if (target > current && waitsForReading(current)) {
-      setEcho(undefined);
       setTurning(true);
       return;
     }
@@ -402,9 +396,6 @@ function BookFlow({
   const locked = next !== undefined && waitsForReading(current);
   const currentStep = shown[current];
   const currentText = currentStep?.kind === 'page' ? pageWords(currentStep.page) : undefined;
-  // Repeat after me is playful, so it is by day only; turning the page ends it.
-  const echoPhase = !night && echo?.step === current ? echo.phase : undefined;
-  const echoing = echoPhase !== undefined;
 
   // Night's last page, heard in the dark: the screen fades and the voice reads on.
   const lastPageAt = steps.findLastIndex((step) => step.kind === 'page');
@@ -449,10 +440,7 @@ function BookFlow({
             pageLabel={copy.pageOf(step.page + 1, pages.length)}
             line={line === undefined ? undefined : withName(line, name)}
             text={pages[step.page]!}
-            onWord={hero.wordHelp && !(at === current && echoing) ? openWord : undefined}
-            glow={
-              at === current ? echoGlow(echoPhase, pageWords(step.page), hero.echoSize) : undefined
-            }
+            onWord={hero.wordHelp ? openWord : undefined}
             markNewWords={hero.markNewWords && english}
             saved={savedWords}
           />
@@ -535,29 +523,6 @@ function BookFlow({
           </Pager.Page>
         ))}
       </Pager.Root>
-      {!night && english && currentText !== undefined ? (
-        <RepeatAfterMe
-          // Not the read-aloud turn's key: twins with one key leave a stray button behind.
-          key={`repeat-${current}`}
-          text={currentText}
-          settings={hero}
-          phase={echoPhase}
-          onPhase={(phase) =>
-            // The page left behind stops only its own repeating, not the next page's.
-            setEcho((now) =>
-              phase ? { step: current, phase } : now?.step === current ? undefined : now,
-            )
-          }
-          onExplained={() => void ctrl.fetch(saveReaderSettings, { echoExplained: true })}
-          onSaid={() => {
-            readIt(true);
-            // On to the next page the same way, with no tap needed.
-            setEcho(
-              next === undefined ? undefined : { step: next, phase: { at: 'listen', bit: 0 } },
-            );
-          }}
-        />
-      ) : null}
       <Inline justify="between" align="center" style={styles.bar}>
         <Button
           variant="ghost"
@@ -941,7 +906,6 @@ function BookPage({
   line,
   text,
   onWord,
-  glow,
   markNewWords,
   saved,
 }: {
@@ -954,15 +918,9 @@ function BookPage({
   readonly text: string;
   /** Opens a tapped word's card; leave out when word help is off. */
   readonly onWord: ((word: string, printed: string) => void) | undefined;
-  /** The words being repeated, counted over the line and the page's own words. */
-  readonly glow: EchoGlow | undefined;
   readonly markNewWords: boolean;
   readonly saved: ReadonlySet<string>;
 }) {
-  const inLine = line === undefined ? 0 : tokens(line).length;
-  /** Which words glow, for a part that starts at a word of the whole. */
-  const glowing = (part: string, start: number) =>
-    glow && tokens(part).map((_, at) => at + start >= glow.from && at + start < glow.to);
   return (
     <Stack gap="4">
       <MovingPicture
@@ -979,21 +937,10 @@ function BookPage({
           onWord={onWord}
           markNewWords={markNewWords}
           saved={saved}
-          glowing={glowing(line, 0)}
-          turn={glow?.turn}
-          follow
           secondary
         />
       )}
-      <PageWords
-        text={text}
-        onWord={onWord}
-        markNewWords={markNewWords}
-        saved={saved}
-        glowing={glowing(text, inLine)}
-        turn={glow?.turn}
-        follow
-      />
+      <PageWords text={text} onWord={onWord} markNewWords={markNewWords} saved={saved} />
     </Stack>
   );
 }

@@ -13,23 +13,25 @@ export function useRecordings(text: string, asWritten = false): void {
 }
 
 /**
- * Gets ready to say each of `texts`, and tells whether the storyteller recorded
- * any of them; undefined until that is known.
+ * Gets ready to say each of `texts`, and tells which of them the storyteller
+ * recorded; undefined until that is known.
  */
-export function useRecorded(texts: readonly string[]): boolean | undefined {
-  const [recorded, setRecorded] = useState<boolean>();
+export function useRecorded(texts: readonly string[]): ReadonlySet<string> | undefined {
+  const [known, setKnown] = useState<{ all: string; recorded: ReadonlySet<string> }>();
   const all = texts.join('\n');
   useEffect(() => {
     let wanted = true;
     const each = all.split('\n');
     void Promise.all(each.map((text) => prepareNarration(text))).then(() => {
-      if (wanted) setRecorded(each.some((text) => partsOf(text).some(({ clips }) => clips)));
+      if (!wanted) return;
+      const recorded = each.filter((text) => partsOf(text).every(({ clips }) => clips));
+      setKnown({ all, recorded: new Set(recorded) });
     });
     return () => {
       wanted = false;
     };
   }, [all]);
-  return recorded;
+  return known?.all === all ? known.recorded : undefined;
 }
 
 /** How long a name stays the same before it counts as typed. */

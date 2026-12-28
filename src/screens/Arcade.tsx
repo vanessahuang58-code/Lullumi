@@ -5,6 +5,7 @@ import { Link, Stack as Screen } from 'expo-router';
 import { Suspense } from 'react';
 import { StyleSheet, View } from 'react-native';
 
+import bookCover from '@/assets/books/fox-cub-who-followed-the-moon/page-01.webp';
 import { getArcade, saveArcade } from '@/games/arcade';
 import { gradeLabel, grades, type Grade } from '@/games/content';
 import { games, type GameInfo } from '@/games/games';
@@ -73,11 +74,43 @@ function Machines() {
             ⭐ My word stars
           </Button>
         </Link>
+        <LearnCard />
         {forGrade.map((game) => (
           <Machine key={game.id} game={game} canPlay={!game.listens || canListen} />
         ))}
       </Stack>
     </Stack>
+  );
+}
+
+const learnBlurb = 'Pick a book and learn its words!';
+
+/** The way into learning with a book, bigger than the games: it holds the whole library. */
+function LearnCard() {
+  return (
+    <Inline gap="3" align="center" wrap="nowrap">
+      <View style={styles.grow}>
+        <Link href="/learn" asChild>
+          <Card
+            interactive="true"
+            padding="4"
+            radius="lg"
+            style={StyleSheet.flatten([styles.machine, styles.learn])}
+          >
+            <Inline gap="4" align="center" wrap="nowrap">
+              <Image source={bookCover} contentFit="cover" alt="" style={styles.cover} />
+              <Stack gap="1" style={styles.shrink}>
+                <Heading level="2" size="sm">
+                  📖 Learn with a book
+                </Heading>
+                <Text role="bodySm">{learnBlurb}</Text>
+              </Stack>
+            </Inline>
+          </Card>
+        </Link>
+      </View>
+      <ReadToMe size="small" text={`Learn with a book. ${learnBlurb}`} />
+    </Inline>
   );
 }
 
@@ -167,5 +200,7 @@ const styles = StyleSheet.create({
     borderColor: 'rgba(170, 190, 255, 0.85)',
     boxShadow: '0 0 12px 1px rgba(120, 150, 255, 0.4)',
   },
+  learn: { borderColor: 'rgba(255, 233, 168, 0.9)' },
+  cover: { width: 72, height: 92, borderRadius: 12 },
   words: { alignSelf: 'flex-start' },
 });

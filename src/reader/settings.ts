@@ -1,6 +1,6 @@
 import { Endpoint, Entity } from '@data-client/endpoint';
 
-import { echoSizes, echoWaits, type EchoSize, type EchoWait } from '@/reading/echo';
+import { echoWaits, type EchoWait } from '@/reading/echo';
 import { passLevels, type PassLevel } from '@/reading/match';
 import { gradeForVersion, stretchAvailable } from '@/stories/starter/reading';
 import {
@@ -72,10 +72,9 @@ export class ReaderSettings extends Entity {
   readonly passLevel: PassLevel = 'try';
   /** Read-aloud turns in bedtime books too; off keeps Night mode calm. */
   readonly readAloudAtBedtime: boolean = false;
-  /** "Repeat after me": how much is read at a time, and how long the child has to say it. */
-  readonly echoSize: EchoSize = 'few';
+  /** Learning with a book: how long the child has to say each bit back. */
   readonly echoWait: EchoWait = 'normal';
-  /** Whether the child was told what to do in "Repeat after me", which happens once. */
+  /** Whether the child was told how repeating goes, which happens once. */
   readonly echoExplained: boolean = false;
 
   static override key = 'ReaderSettings';
@@ -107,7 +106,6 @@ export class ReaderSettings extends Entity {
       ...(typeof input.readAloudAtBedtime === 'boolean' && {
         readAloudAtBedtime: input.readAloudAtBedtime,
       }),
-      ...(echoSizes.includes(input.echoSize!) && { echoSize: input.echoSize }),
       ...(echoWaits.includes(input.echoWait!) && { echoWait: input.echoWait }),
       ...(typeof input.echoExplained === 'boolean' && { echoExplained: input.echoExplained }),
     };
@@ -142,7 +140,6 @@ export type ReaderSettingsValues = Pick<
   | 'readAloudWhat'
   | 'passLevel'
   | 'readAloudAtBedtime'
-  | 'echoSize'
   | 'echoWait'
   | 'echoExplained'
 >;
