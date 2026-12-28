@@ -43,7 +43,7 @@ const step2: PageTexts = [
   'Dear Dot, on Wednesday the floor got sticky. There is wet, gooey stuff all over. People call it snot. {name}’s nose makes it to catch germs. It works! My foot is stuck. Now the nose is starting to shake.',
   'AH-CHOO! Dear Dot, what a wind! It blew my friends right out of the nose. But {name} caught that sneeze, so they can’t get to anybody else. You can use a tissue, or the inside of your arm.',
   'Dear Dot, on Thursday it got hot in here. {name}’s body is making heat, because it is fighting us. {name} feels tired and hot, and tells a grown-up. That is just the right thing to do. The grown-up will help.',
-  'Dear Dot, there are guards in here! They are too small to see, just like us. They live inside {name}’s body, and their job is to look for germs. When they find one, they gobble it up. One of them ate my hat!',
+  'Dear Dot, there are guards in here! They are too small to see, just like us. They live inside {name}’s body, and their job is to look for germs. When they find one, they gobble it up. One of them ate my bag!',
   'Dear Dot, on Friday, {name} is staying in bed. Lumi the fox is keeping {name}’s feet warm. I want {name} to jump and run and get very tired. But no! {name} sleeps, and that helps the guards work.',
   'Dear Dot, now it is raining! {name} drinks a big cup of water. Then {name} has some warm soup. All this drinking helps {name} feel better. It does not help me. The sticky stuff gets wet, and we slide around.',
   'Dear Dot, on Saturday my friends make a plan. “Let’s find a new nose!” they say. {name} wipes that runny nose, so they climb onto {name}’s hand. Next they will ride to the door, and then to somebody else.',
@@ -146,7 +146,7 @@ export default {
   lesson:
     'True facts: what germs are, how a cold spreads and how the body fights it. Tips for a sick day: rest, drink, tell a grown-up how you feel, catch sneezes in a tissue or elbow, and wash with soap for 20 seconds. Being sick is nobody’s fault.',
   artStyle:
-    'Vacation postcards made of modeling clay: soft, rounded clay figures with thumbprints, photographed like a tiny film set, each picture with a scalloped white postcard edge and a little stamp in the corner. Inside the nose everything is cozy coral, peach and rose, like a silly old seaside hotel; the child’s bedroom is calm sky blue and butter yellow. Gus is a small round lime-green clay germ with short bumpy knobs, a straw sun hat and a worried smile. The guards are big, soft, white pillow shapes with kind faces and tiny caps. Funny and cute, never gross or scary.',
+    'Vacation postcards made of modeling clay: soft, rounded clay figures with thumbprints, photographed like a tiny film set. Inside the nose everything is cozy coral, peach and rose, like a silly old seaside hotel; the child’s bedroom is calm sky blue and butter yellow. Gus is a small round lime-green clay germ with short bumpy knobs, a straw sun hat and a worried smile. The guards are big, soft, white pillow shapes with kind faces and tiny caps. Funny and cute, never gross or scary.',
   scenes: [
     'Gus, a tiny round green clay germ in a straw sun hat, closing a very small suitcase beside a giant pencil dot; a map with a big nose circled on it.',
     'A classroom seen from above: a boy sneezing, Gus flying through the air holding on to his hat, a blue crayon waiting below on the art table.',
