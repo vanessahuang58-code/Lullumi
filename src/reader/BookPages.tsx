@@ -1,14 +1,16 @@
 import { Stack } from '@reactive/silk-native';
-import { Platform, StyleSheet, View, type ViewStyle } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { tokens } from '@/reading/words';
 import type { StoryVersion } from '@/stories/starter/reading';
 import type { StarterStory } from '@/stories/starter/types';
+import { cssSize } from '@/ui/wide';
 
 import type { Picture } from './books';
 import type { MovingDetails } from './moving/types';
 import { MovingPicture } from './MovingPicture';
 import type { EchoGlow } from './RepeatAfterMe';
+import type { BookLook } from './settings';
 import { PageWords } from './WordHelp';
 
 /** Two pages with more words than this on each are too much to read at once. */
@@ -39,12 +41,14 @@ interface PageShown extends WordsOnPage {
 
 /**
  * The pages on screen: each one's painting, then its words, big enough to read
- * together. Two pages sit side by side like an open book, or with `onePicture`
- * share the first one's painting beside the words; on a phone everything is stacked.
+ * together. A picture book has the words under the painting. In the other looks
+ * two pages sit side by side like an open book, or in a chapter book share the
+ * first one's painting beside the words, as a page on its own does; on a phone
+ * everything is stacked.
  */
 export function BookPages({
   pages,
-  onePicture,
+  look,
   night,
   onWord,
   glow,
@@ -52,7 +56,7 @@ export function BookPages({
   saved,
 }: {
   readonly pages: readonly PageShown[];
-  readonly onePicture: boolean;
+  readonly look: BookLook;
   readonly night: boolean;
   /** Opens a tapped word's card; leave out when word help is off. */
   readonly onWord: ((word: string, printed: string) => void) | undefined;
@@ -73,6 +77,8 @@ export function BookPages({
     />
   ));
 
+  const beside = look === 'chapter' || (look === 'open' && pages.length === 1);
+
   let counted = 0;
   const words = pages.map(({ label, line, text }) => (
     <Stack key={label} gap="4">
@@ -92,14 +98,14 @@ export function BookPages({
             turn={glow?.turn}
             follow
             secondary={i === 0}
-            roomy={onePicture && pages.length > 1}
+            big={beside}
           />
         );
       })}
     </Stack>
   ));
 
-  if (pages.length === 1) {
+  if (look === 'picture') {
     return (
       <Stack gap="4">
         {paintings}
@@ -107,12 +113,12 @@ export function BookPages({
       </Stack>
     );
   }
-  if (onePicture) {
-    const side = [styles.chapterSide, { maxWidth: sideWidth(0) }];
+  if (beside) {
+    const half = [styles.side, styles.besideSide, { maxWidth: sideWidth() }];
     return (
-      <View style={[styles.sides, styles.chapter]}>
-        <View style={side}>{paintings[0]}</View>
-        <View style={side}>{words}</View>
+      <View style={[styles.sides, styles.beside]}>
+        <View style={half}>{paintings[0]}</View>
+        <View style={half}>{words}</View>
       </View>
     );
   }
@@ -137,13 +143,11 @@ const lineHeight = 34;
 /**
  * How wide one side of the book gets. Its square painting is as tall as it is
  * wide, so on a low window it leaves room for this many letters under it. The
- * browser works it out; the app's iPhone and iPad screens are tall enough.
+ * iPhone and iPad app's screens are tall enough.
  */
-function sideWidth(lettersBelow: number): ViewStyle['maxWidth'] {
-  if (Platform.OS !== 'web') return '100%';
+function sideWidth(lettersBelow = 0) {
   const below = Math.ceil(lettersBelow / lettersInLine) * lineHeight;
-  // The browser takes any CSS length where React Native's types want a number.
-  return `max(360px, 100vh - ${aroundPainting + below}px)` as `${number}%`;
+  return cssSize(`max(360px, 100vh - ${aroundPainting + below}px)`, '100%' as const);
 }
 
 const styles = StyleSheet.create({
@@ -156,9 +160,9 @@ const styles = StyleSheet.create({
   },
   // The words level with the middle of the painting. The painting is on the
   // right, under the music button, but first when they wrap.
-  chapter: { flexDirection: 'row-reverse', alignItems: 'center' },
+  beside: { flexDirection: 'row-reverse', alignItems: 'center' },
   // Two of these fit beside each other on a tablet, and wrap under each other on a phone.
   side: { flexGrow: 1, flexShrink: 1, flexBasis: 300, minWidth: 0, gap: 16 },
   // An upright tablet has room for the painting above the words.
-  chapterSide: { flexGrow: 1, flexShrink: 1, flexBasis: 420, minWidth: 0, gap: 16 },
+  besideSide: { flexBasis: 420 },
 });

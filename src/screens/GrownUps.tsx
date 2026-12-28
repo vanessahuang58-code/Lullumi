@@ -40,7 +40,6 @@ import {
   getReaderSettings,
   nameMaxLength,
   saveReaderSettings,
-  saveReadingHelp,
   type ChildSettings,
 } from '@/reader/settings';
 import { stretchAvailable, stretchFor } from '@/stories/starter/reading';
@@ -353,7 +352,7 @@ function ReadingHelp() {
   return (
     <ReadingHelpSettings
       settings={settings}
-      onChange={(changes) => void ctrl.fetch(saveReadingHelp, changes)}
+      onChange={(changes) => void ctrl.fetch(saveReaderSettings, changes)}
     />
   );
 }

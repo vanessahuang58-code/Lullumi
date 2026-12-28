@@ -6,8 +6,11 @@ import { InfoTip, SettingSwitch } from '@/ui/InfoTip';
 
 import { Choices } from '@/ui/Choices';
 import {
+  pageRests,
+  ReaderSettings,
   readAloudOften,
   readAloudWhat,
+  type PageRest,
   type ReadAloudOften,
   type ReadAloudWhat,
   type ReadingHelpValues,
@@ -30,11 +33,22 @@ const passText: Readonly<Record<PassLevel, string>> = {
   every: 'Every word',
 };
 
+const restText: Readonly<Record<PageRest, string>> = {
+  short: 'Short',
+  normal: 'Normal',
+  off: 'Off',
+};
+
 const aboutListening =
   'Lullumi listens only where this device can hear on its own, so your child’s voice never leaves it. Elsewhere, tap “We read it!” once your child has read. “Skip for now” is always there.';
 
-const aboutSettling =
-  'After two books with the same choices, Lullumi remembers them and this box goes away. Change them any time in Settings, the gear at the top.';
+const aboutSuggested = 'Each choice starts on ⭐ our pick. Change any of them whenever you like.';
+
+/** An option's words, marked when it is the one we suggest (the starting choice). */
+const marked = (text: string, suggested: boolean) => (suggested ? `${text} ⭐ our pick` : text);
+
+/** What each choice starts on: the app's own starting settings. */
+const suggested = new ReaderSettings();
 
 /**
  * The grown-up's reading help: word help on a tap, dotted new words, and how
@@ -43,12 +57,9 @@ const aboutSettling =
 export function ReadingHelpSettings({
   settings,
   onChange,
-  onCover = false,
 }: {
   readonly settings: ReadingHelpValues;
   readonly onChange: (changes: Partial<ReadingHelpValues>) => void;
-  /** On a book's cover, where the box goes away once the choices settle. */
-  readonly onCover?: boolean;
 }) {
   const readAloudOn = settings.readAloud !== 'off';
   return (
@@ -58,9 +69,7 @@ export function ReadingHelpSettings({
           <Heading level="2" size="sm" style={styles.shrink}>
             Reading help for grown-ups
           </Heading>
-          <InfoTip label="About reading help">
-            {onCover ? `${aboutSettling} ${aboutListening}` : aboutListening}
-          </InfoTip>
+          <InfoTip label="About reading help">{`${aboutSuggested} ${aboutListening}`}</InfoTip>
         </Inline>
         <SettingSwitch
           label="👆 Tap a word to hear it and learn it"
@@ -75,21 +84,30 @@ export function ReadingHelpSettings({
         />
         <Choices
           label="🎤 Read the page aloud before turning it"
-          options={readAloudOften.map((value) => ({ value, text: oftenText[value] }))}
+          options={readAloudOften.map((value) => ({
+            value,
+            text: marked(oftenText[value], value === suggested.readAloud),
+          }))}
           value={settings.readAloud}
           onChange={(readAloud) => onChange({ readAloud })}
         />
         {/* These only matter once read-aloud turns are on. */}
         <Choices
           label="What they read"
-          options={readAloudWhat.map((value) => ({ value, text: whatText[value] }))}
+          options={readAloudWhat.map((value) => ({
+            value,
+            text: marked(whatText[value], value === suggested.readAloudWhat),
+          }))}
           value={settings.readAloudWhat}
           disabled={!readAloudOn}
           onChange={(value) => onChange({ readAloudWhat: value })}
         />
         <Choices
           label="What counts as a pass"
-          options={passLevels.map((value) => ({ value, text: passText[value] }))}
+          options={passLevels.map((value) => ({
+            value,
+            text: marked(passText[value], value === suggested.passLevel),
+          }))}
           value={settings.passLevel}
           disabled={!readAloudOn}
           onChange={(passLevel) => onChange({ passLevel })}
@@ -99,6 +117,16 @@ export function ReadingHelpSettings({
           checked={settings.readAloudAtBedtime}
           disabled={!readAloudOn}
           onChange={(readAloudAtBedtime) => onChange({ readAloudAtBedtime })}
+        />
+        {/* At bedtime a page waits for the narrator anyway; this is the rest after it. */}
+        <Choices
+          label="🌙 Bedtime pause before the next page"
+          options={pageRests.map((value) => ({
+            value,
+            text: marked(restText[value], value === suggested.pageRest),
+          }))}
+          value={settings.pageRest}
+          onChange={(pageRest) => onChange({ pageRest })}
         />
       </Stack>
     </Card>

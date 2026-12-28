@@ -1,6 +1,13 @@
 import { describe, expect, it } from '@jest/globals';
 
-import { Bookmark, bookLookOf, nameSoundOf, pageWaits, ReaderSettings } from './settings';
+import {
+  Bookmark,
+  bookLookOf,
+  nameSoundOf,
+  pageRestMs,
+  pageWaits,
+  ReaderSettings,
+} from './settings';
 
 describe('Bookmark', () => {
   it('keeps a saved place, reading unanswered questions as not yet', () => {
@@ -138,8 +145,8 @@ describe('ReaderSettings', () => {
 });
 
 describe('pageWaits', () => {
-  it('waits on every third page for "Sometimes" and every page for "Every page"', () => {
-    expect([0, 1, 2, 3, 4].map((page) => pageWaits('some', page))).toEqual([
+  it('waits on every third page turn for "Sometimes" and every one for "Every page"', () => {
+    expect([0, 1, 2, 3, 4].map((turn) => pageWaits('some', turn))).toEqual([
       false,
       true,
       false,
@@ -148,5 +155,24 @@ describe('pageWaits', () => {
     ]);
     expect(pageWaits('every', 0)).toBe(true);
     expect(pageWaits('off', 1)).toBe(false);
+  });
+});
+
+describe('pageRestMs', () => {
+  it('rests a short page a little and a long page a little more, within bounds', () => {
+    expect(pageRestMs('normal', 5)).toBe(1000);
+    expect(pageRestMs('normal', 50)).toBe(2000);
+    expect(pageRestMs('normal', 400)).toBe(3000);
+    expect(pageRestMs('short', 50)).toBe(1000);
+    expect(pageRestMs('short', 400)).toBe(1500);
+  });
+
+  it('does not rest when the grown-up turns it off', () => {
+    expect(pageRestMs('off', 200)).toBe(0);
+  });
+
+  it('keeps a saved choice it knows and drops one it does not', () => {
+    expect(ReaderSettings.process({ pageRest: 'short' }).pageRest).toBe('short');
+    expect(ReaderSettings.process({ pageRest: 'long' as never }).pageRest).toBeUndefined();
   });
 });
