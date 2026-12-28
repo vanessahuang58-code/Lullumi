@@ -211,24 +211,14 @@ export const getReaderSettings = new Endpoint(
   { schema: ReaderSettings, name: 'getReaderSettings' },
 );
 
-/** Saves the changes to what is saved now, and keeps the rest. */
-function changeSaved(changes: Partial<ReaderSettingsValues>) {
-  const saved = loadSaved<Partial<ReaderSettingsValues>>(settingsName);
-  const values = { ...saved, ...changes };
-  save(settingsName, values);
-  return { id: 'reader', ...values };
-}
-
 /** Saves the settings given and keeps the rest, so setup and each page change only their own. */
 export const saveReaderSettings = new Endpoint(
-  async (changes: Partial<ReaderSettingsValues>) => changeSaved(changes),
+  async (changes: Partial<ReaderSettingsValues>) => {
+    const values = { ...loadSaved<Partial<ReaderSettingsValues>>(settingsName), ...changes };
+    save(settingsName, values);
+    return { id: 'reader', ...values };
+  },
   { schema: ReaderSettings, name: 'saveReaderSettings', sideEffect: true },
-);
-
-/** Saves changes to the reading help, which grown-ups set in Settings. */
-export const saveReadingHelp = new Endpoint(
-  async (changes: Partial<ReadingHelpValues>) => changeSaved(changes),
-  { schema: ReaderSettings, name: 'saveReadingHelp', sideEffect: true },
 );
 
 /**

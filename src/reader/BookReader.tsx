@@ -296,6 +296,7 @@ function BookFlow({
     setEarned(undefined);
     setMetSteps(new Set());
     setHeardSteps(new Set());
+    setResting(undefined);
     setReadingAlong(false);
     setPlace({ at: 'step', step: from });
   }
