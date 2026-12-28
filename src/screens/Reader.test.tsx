@@ -280,19 +280,18 @@ describe('Reader', () => {
   });
 
   it('keeps what a grown-up changed elsewhere while the book was on its cover', async () => {
-    save('reader-settings', { name: 'Mia', grade: '1', wordHelp: true });
+    save('reader-settings', { name: 'Mia', grade: '1' });
     renderReader('collected-clouds');
     await pastHero();
     const open = await screen.findByRole('button', { name: /Open the book/ });
     await act(async () => {
-      await saveElsewhere({ grade: '2', wordHelp: false, readAloud: 'some' });
+      await saveElsewhere({ grade: '2', readAloud: 'some' });
     });
     fireEvent.click(open);
     await screen.findByRole('button', { name: 'Next page' });
     expect(loadSaved('reader-settings')).toMatchObject({
       name: 'Mia',
       grade: '2',
-      wordHelp: false,
       readAloud: 'some',
     });
   });

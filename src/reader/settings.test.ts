@@ -1,5 +1,7 @@
 import { describe, expect, it } from '@jest/globals';
 
+import { loadSaved, save } from '@/storage/device';
+
 import {
   Bookmark,
   bookLookOf,
@@ -7,6 +9,7 @@ import {
   pageRestMs,
   pageWaits,
   ReaderSettings,
+  saveReaderSettings,
 } from './settings';
 
 describe('Bookmark', () => {
@@ -129,18 +132,32 @@ describe('ReaderSettings', () => {
       ReaderSettings.process({
         name: 'Arya',
         wordHelp: false,
+        autopilot: false,
+        wordLevel: '2',
+        feltInARow: 'many',
         readAloud: 'every',
         readAloudWhat: 'sometimes' as never,
         passLevel: 'close',
         readAloudAtBedtime: 'yes' as never,
-      }),
+      } as never),
     ).toEqual({
       id: 'reader',
       name: 'Arya',
-      wordHelp: false,
+      autopilot: false,
+      wordLevel: '2',
       readAloud: 'every',
       passLevel: 'close',
     });
+  });
+});
+
+describe('saveReaderSettings', () => {
+  it('starts the word level over for a new grade, and keeps it for anything else', async () => {
+    save('reader-settings', { name: 'Mia', grade: '1', wordLevel: '3', feltInARow: 2 });
+    await saveReaderSettings({ name: 'Mia Rose', grade: '1', words: 'right' });
+    expect(loadSaved('reader-settings')).toMatchObject({ wordLevel: '3', feltInARow: 2 });
+    await saveReaderSettings({ grade: '2' });
+    expect(loadSaved('reader-settings')).toMatchObject({ wordLevel: null, feltInARow: 0 });
   });
 });
 

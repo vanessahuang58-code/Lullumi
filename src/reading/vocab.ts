@@ -19,16 +19,16 @@ export interface MetWord {
   readonly times: number;
 }
 
-/** How a book felt to the child, asked at the end of every second book. */
+/** How a book felt to the child, asked at the end of each book. */
 export type Feel = 'easy' | 'right' | 'tricky';
 
 /** The hardest word level: long words with four or more beats. */
 export const topLevel = 8;
 
-/** Books between "How did that feel?" questions. */
+/** Books between "How was that book?" questions. */
 export const askEvery = 1;
 
-/** Practice words Lumi picks for the word stars after the first "How did that feel?". */
+/** Practice words Lumi picks for the word stars after the first "How was that book?". */
 export const starterCount = 10;
 
 export class Vocab extends Entity {
@@ -168,7 +168,7 @@ export function finishBook(vocab: VocabValues): VocabValues {
   return { ...vocab, booksRead: vocab.booksRead + 1 };
 }
 
-/** Whether the end of this book asks "How did that feel?": every second book. */
+/** Whether the end of this book asks "How was that book?". */
 export function asksHowItFelt(vocab: VocabValues): boolean {
   return vocab.booksRead - vocab.askedAt >= askEvery;
 }

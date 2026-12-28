@@ -51,8 +51,8 @@ const marked = (text: string, suggested: boolean) => (suggested ? `${text} ⭐ o
 const suggested = new ReaderSettings();
 
 /**
- * The grown-up's reading help: word help on a tap, dotted new words, and how
- * often a page waits for the child to read it aloud before the next one opens.
+ * The grown-up's reading help: how often a page waits for the child to read it
+ * aloud before the next one opens. Help with a tapped word is always on.
  */
 export function ReadingHelpSettings({
   settings,
@@ -71,17 +71,6 @@ export function ReadingHelpSettings({
           </Heading>
           <InfoTip label="About reading help">{`${aboutSuggested} ${aboutListening}`}</InfoTip>
         </Inline>
-        <SettingSwitch
-          label="👆 Tap a word to hear it and learn it"
-          checked={settings.wordHelp}
-          onChange={(wordHelp) => onChange({ wordHelp })}
-        />
-        <SettingSwitch
-          label="┈ Dotted line under new words"
-          checked={settings.markNewWords}
-          disabled={!settings.wordHelp}
-          onChange={(markNewWords) => onChange({ markNewWords })}
-        />
         <Choices
           label="🎤 Read the page aloud before turning it"
           options={readAloudOften.map((value) => ({

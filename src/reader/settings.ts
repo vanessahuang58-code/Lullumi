@@ -1,5 +1,6 @@
 import { Endpoint, Entity } from '@data-client/endpoint';
 
+import type { Feel } from '@/reading/vocab';
 import { echoSizes, echoWaits, type EchoSize, type EchoWait } from '@/reading/echo';
 import { passLevels, type PassLevel } from '@/reading/match';
 import { gradeForVersion, stretchAvailable } from '@/stories/starter/reading';
@@ -12,6 +13,8 @@ import {
 import { removeBlocked } from '@/safety/blockedWords';
 import { loadSaved, save } from '@/storage/device';
 import { schoolGrades, wordStretches, type SchoolGrade, type WordStretch } from '@/words/grades';
+
+import { grow } from './autopilot';
 
 const defaultGrade: SchoolGrade = 'K';
 
@@ -106,12 +109,14 @@ export class ReaderSettings extends Entity {
   readonly grade: SchoolGrade = defaultGrade;
   /** Easier or harder words than the child's grade, or just right. */
   readonly words: WordStretch = 'right';
+  /** The grade whose words books use, once a grown-up or Autopilot picks one; until then `grade` and `words` say. */
+  readonly wordLevel: SchoolGrade | null = null;
+  /** Autopilot: how books felt to the child slowly moves `wordLevel`. */
+  readonly autopilot: boolean = true;
+  /** Books in a row that felt easy (above 0) or tricky (below 0) at this word level. */
+  readonly feltInARow: number = 0;
   /** How books look, once a grown-up picks; until then it goes by the grade. */
   readonly bookLook: BookLook | null = null;
-  /** A tap on a word says it, sounds it out and tells what it means. */
-  readonly wordHelp: boolean = true;
-  /** A soft dotted line under words that may be new. */
-  readonly markNewWords: boolean = true;
   readonly readAloud: ReadAloudOften = 'off';
   readonly readAloudWhat: ReadAloudWhat = 'page';
   readonly passLevel: PassLevel = 'try';
@@ -146,9 +151,10 @@ export class ReaderSettings extends Entity {
       ...(isNameSound(input.nameSound) && { nameSound: input.nameSound }),
       ...(grade && { grade }),
       ...(keepWords && { words }),
+      ...(schoolGrades.includes(input.wordLevel!) && { wordLevel: input.wordLevel }),
+      ...(typeof input.autopilot === 'boolean' && { autopilot: input.autopilot }),
+      ...(Number.isInteger(input.feltInARow) && { feltInARow: input.feltInARow }),
       ...(bookLooks.includes(input.bookLook!) && { bookLook: input.bookLook }),
-      ...(typeof input.wordHelp === 'boolean' && { wordHelp: input.wordHelp }),
-      ...(typeof input.markNewWords === 'boolean' && { markNewWords: input.markNewWords }),
       ...(readAloudOften.includes(input.readAloud!) && { readAloud: input.readAloud }),
       ...(readAloudWhat.includes(input.readAloudWhat!) && { readAloudWhat: input.readAloudWhat }),
       ...(passLevels.includes(input.passLevel!) && { passLevel: input.passLevel }),
@@ -185,9 +191,10 @@ export type ReaderSettingsValues = Pick<
   | 'nameSound'
   | 'grade'
   | 'words'
+  | 'wordLevel'
+  | 'autopilot'
+  | 'feltInARow'
   | 'bookLook'
-  | 'wordHelp'
-  | 'markNewWords'
   | 'readAloud'
   | 'readAloudWhat'
   | 'passLevel'
@@ -199,7 +206,10 @@ export type ReaderSettingsValues = Pick<
 >;
 
 /** The choices in the reading help box. */
-export type ReadingHelpValues = Omit<ReaderSettingsValues, keyof ChildSettings | 'bookLook'>;
+export type ReadingHelpValues = Omit<
+  ReaderSettingsValues,
+  keyof ChildSettings | 'bookLook' | 'wordLevel' | 'autopilot' | 'feltInARow'
+>;
 
 /** The child's part of the settings, which setup asks for. */
 export type ChildSettings = Pick<ReaderSettings, 'name' | 'nameSound' | 'grade' | 'words'>;
@@ -211,15 +221,40 @@ export const getReaderSettings = new Endpoint(
   { schema: ReaderSettings, name: 'getReaderSettings' },
 );
 
-/** Saves the settings given and keeps the rest, so setup and each page change only their own. */
+/**
+ * Saves the settings given and keeps the rest, so setup and each page change
+ * only their own. A new grade, or easier or harder words, starts the word
+ * level over from there.
+ */
 export const saveReaderSettings = new Endpoint(
   async (changes: Partial<ReaderSettingsValues>) => {
-    const values = { ...loadSaved<Partial<ReaderSettingsValues>>(settingsName), ...changes };
-    save(settingsName, values);
-    return { id: 'reader', ...values };
+    const before = loadSaved<Partial<ReaderSettingsValues>>(settingsName);
+    const moved =
+      (changes.grade !== undefined && changes.grade !== before?.grade) ||
+      (changes.words !== undefined && changes.words !== (before?.words ?? 'right'));
+    return saveValues({
+      ...before,
+      ...(moved && { wordLevel: null, feltInARow: 0 }),
+      ...changes,
+    });
   },
   { schema: ReaderSettings, name: 'saveReaderSettings', sideEffect: true },
 );
+
+/** Autopilot: the child said how a book felt, which slowly moves how hard the words are. */
+export const growReader = new Endpoint(
+  async (how: Feel) => {
+    const saved = loadSaved<Partial<ReaderSettingsValues>>(settingsName);
+    const reader = { ...new ReaderSettings(), ...ReaderSettings.process({ ...saved }) };
+    return saveValues({ ...saved, ...(reader.autopilot && grow(reader, how)) });
+  },
+  { schema: ReaderSettings, name: 'growReader', sideEffect: true },
+);
+
+function saveValues(values: Partial<ReaderSettingsValues>) {
+  save(settingsName, values);
+  return { id: 'reader' as const, ...values };
+}
 
 /**
  * Where a child stopped in a book at a rest-or-continue moment, and what was

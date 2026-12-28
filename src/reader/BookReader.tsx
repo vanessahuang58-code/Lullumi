@@ -57,11 +57,12 @@ import { Page } from '@/ui/Page';
 import { PageTitle } from '@/ui/PageTitle';
 import { ReadToMe } from '@/ui/ReadToMe';
 import { tapSize } from '@/ui/tapSize';
-import { schoolGrades, wordStretches } from '@/words/grades';
+import { schoolGrades, wordStretches, type SchoolGrade } from '@/words/grades';
 
 import { BookHero } from './BookHero';
 import { BookPages, fitsInPairs, type WordsOnPage } from './BookPages';
 import type { Book } from './books';
+import { wordGradeOf } from './autopilot';
 import { HowItFelt } from './HowItFelt';
 import { readerWords } from './readerWords';
 import { keepUnscrolled } from './keepUnscrolled';
@@ -239,6 +240,8 @@ function BookFlow({
   const aloudSteps = useRef(new Set<number>());
   /** What this reading earned, once it reached the end and was counted. */
   const [earned, setEarned] = useState<Earned>();
+  /** The word level this reading ended in, kept so Autopilot moves the next book and not this one. */
+  const [endedIn, setEndedIn] = useState<SchoolGrade>();
   /** Whether the grown-up sees what a free account adds, a moment after a book that stars their child. */
   const [invited, setInvited] = useState(false);
   // Not known yet counts as signed in: better no offer than one to a family that has an account.
@@ -264,7 +267,7 @@ function BookFlow({
   const [readingAlong, setReadingAlong] = useState(false);
 
   const questions = night ? nightQuestions[modes.nightInteraction] : Infinity;
-  const version = storyVersion(hero.grade, hero.words);
+  const version = storyVersion(endedIn ?? wordGradeOf(hero), 'right');
   const bookLook = fitsInPairs(story, version) ? bookLookOf(hero) : 'picture';
   const steps = bookSteps(story, { rest: night, questions, inPairs: bookLook !== 'picture' });
   const asleep = limited && tonight.finished >= modes.storiesPerNight;
@@ -294,6 +297,7 @@ function BookFlow({
     setLightsOn(false);
     aloudSteps.current = new Set();
     setEarned(undefined);
+    setEndedIn(undefined);
     setMetSteps(new Set());
     setHeardSteps(new Set());
     setResting(undefined);
@@ -324,6 +328,7 @@ function BookFlow({
       canHear: language === 'en',
     };
     setEarned(earnedBy(reading, reads));
+    setEndedIn(wordGradeOf(hero));
     void ctrl.fetch(countBookRead);
     void ctrl.fetch(finishReading, reading);
     if (limited) void ctrl.fetch(finishNightStory, { night: nightKey });
@@ -586,11 +591,11 @@ function BookFlow({
             }))}
             look={bookLook}
             night={night}
-            onWord={hero.wordHelp && !(at === current && echoing) ? openWord : undefined}
+            onWord={!(at === current && echoing) ? openWord : undefined}
             glow={
               at === current ? echoGlow(echoPhase, pageWords(step.pages), hero.echoSize) : undefined
             }
-            markNewWords={hero.markNewWords && english}
+            markNewWords={english}
             saved={savedWords}
           />
         );

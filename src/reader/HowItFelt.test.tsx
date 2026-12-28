@@ -33,14 +33,32 @@ describe('HowItFelt', () => {
     localStorage.clear();
   });
 
-  it('asks nothing before the second book', async () => {
-    save('vocab', { ...fresh, booksRead: 1 });
+  it('asks nothing before a book is finished', async () => {
+    save('vocab', fresh);
     renderIt();
     await act(async () => {});
-    expect(screen.queryByText('How did that book feel?')).toBeNull();
+    expect(screen.queryByText('How was that book?')).toBeNull();
   });
 
-  it('after two books, the first answer moves the level and adds practice words', async () => {
+  it('grows the words after three easy books, and not with Autopilot off', async () => {
+    async function easyBook() {
+      const vocab = loadSaved<VocabValues>('vocab')!;
+      save('vocab', { ...vocab, booksRead: vocab.booksRead + 1 });
+      const { unmount } = renderIt();
+      fireEvent.click(await screen.findByRole('button', { name: 'Easy' }));
+      await act(async () => {});
+      unmount();
+    }
+    save('vocab', fresh);
+    save('reader-settings', { name: 'Mia', grade: '1' });
+    for (let book = 0; book < 3; book++) await easyBook();
+    expect(loadSaved('reader-settings')).toMatchObject({ grade: '1', wordLevel: '2' });
+    save('reader-settings', { name: 'Mia', grade: '1', autopilot: false });
+    for (let book = 0; book < 3; book++) await easyBook();
+    expect(loadSaved('reader-settings')).toEqual({ name: 'Mia', grade: '1', autopilot: false });
+  });
+
+  it('the first answer moves the level and adds practice words', async () => {
     const read = meetPage(fresh, 'The gentle rabbit hid a lantern in the garden by the meadow.');
     save('vocab', { ...read, booksRead: 2 });
     save('arcade', { grade: 2, stars: 0 });
