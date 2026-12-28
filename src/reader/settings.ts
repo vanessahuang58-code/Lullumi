@@ -50,8 +50,9 @@ const openFrom = schoolGrades.indexOf('3');
 
 /**
  * How long a page rests before the next one opens, by day from when it shows
- * and at bedtime once the narrator has read it: a short page rests a little, a long one a little more, so a child
- * can't flip through but isn't kept waiting either.
+ * and at bedtime once the narrator has read it: a short page rests a little, a
+ * long one a little more, so a child can't flip through but isn't kept waiting
+ * either.
  */
 export const pageRests = ['short', 'normal', 'off'] as const;
 export type PageRest = (typeof pageRests)[number];
