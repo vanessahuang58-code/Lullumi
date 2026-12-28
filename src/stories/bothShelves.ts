@@ -258,6 +258,7 @@ export const onBothShelves: ReadonlySet<string> = new Set([
   'rainbow-microphone',
   'rainbow-reef-rescue-crew',
   'rainbow-who-lost-her-colors',
+  'rainy-day-puddle-parade',
   'rakhi-that-rolled-away',
   'rascal-never-loses',
   'ravella-velvetstep-remembers-who-threw-what',
