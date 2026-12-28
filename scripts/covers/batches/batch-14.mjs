@@ -1,4 +1,4 @@
-import { S, kid } from '../shorthands.mjs';
+import { S, kid, luna } from '../shorthands.mjs';
 
 export default {
   'sticker-for-listening': {
