@@ -19,7 +19,7 @@ const notes: Readonly<Record<BookLook, string>> = {
 };
 
 const about =
-  'Until you pick, it goes by grade: one page up to 2nd grade, an open book from 3rd. On a phone, two pages sit one under the other. Our longest books already have a lot of words on each page, so they always show one page at a time.';
+  'It’s up to you. Until you pick, it’s our pick for your child’s grade: one page up to 2nd grade, an open book from 3rd. On a phone, two pages sit one under the other. Our longest books already have a lot of words on each page, so they always show one page at a time.';
 
 /** How books look, for a grown-up to pick: three small drawings of a book on screen. */
 export function BookLookSettings({
@@ -30,6 +30,7 @@ export function BookLookSettings({
   readonly onChange: (look: BookLook) => void;
 }) {
   const picked = bookLookOf(settings);
+  const ourPick = bookLookOf({ ...settings, bookLook: null });
   const { semantic } = useTheme().theme;
   const { accent, neutral } = semantic.color.tones;
   return (
@@ -53,7 +54,7 @@ export function BookLookSettings({
             <Pressable
               key={look}
               accessibilityRole="radio"
-              accessibilityLabel={`${names[look]}: ${notes[look]}`}
+              accessibilityLabel={`${names[look]}: ${notes[look]}${look === ourPick ? ', our pick' : ''}`}
               {...a11yState({ checked: selected })}
               onPress={() => onChange(look)}
               style={[
@@ -69,6 +70,11 @@ export function BookLookSettings({
               <Text role="bodySm" tone="secondary" style={styles.center}>
                 {notes[look]}
               </Text>
+              {look === ourPick ? (
+                <Text role="bodySm" tone="accent" style={styles.center}>
+                  ⭐ Our pick
+                </Text>
+              ) : null}
             </Pressable>
           );
         })}

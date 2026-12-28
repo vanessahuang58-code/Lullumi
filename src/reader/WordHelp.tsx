@@ -199,7 +199,7 @@ export function SoundParts({ parts }: { readonly parts: readonly string[] }) {
 const styles = StyleSheet.create({
   words: { fontSize: 22, lineHeight: 34 },
   bigWords: {
-    fontSize: cssSize('clamp(22px, min(100vw / 56, (100vh - 206px) / 24), 32px)', 22),
+    fontSize: cssSize('clamp(22px, min(100vw / 56, (100vh - 190px) / 24), 32px)', 22),
     lineHeight: cssSize('1.55', 34),
   },
   line: { fontStyle: 'italic' },

@@ -136,7 +136,7 @@ export function BookPages({
 }
 
 /** The space above and below a painting that the page's edges and the buttons take. */
-const aroundPainting = 206;
+const aroundPainting = 190;
 const lettersInLine = 36;
 const lineHeight = 34;
 

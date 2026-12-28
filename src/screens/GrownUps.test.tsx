@@ -67,7 +67,7 @@ describe('GrownUps', () => {
     save('reader-settings', { name: 'Mia', grade: '4' });
     renderPage();
     answer('36');
-    const open = await screen.findByRole('radio', { name: /^Open book/ });
+    const open = await screen.findByRole('radio', { name: /^Open book.*our pick$/ });
     expect(open.getAttribute('aria-checked')).toBe('true');
     fireEvent.click(screen.getByRole('radio', { name: /^Chapter book/ }));
     await waitFor(() => expect(open.getAttribute('aria-checked')).toBe('false'));
