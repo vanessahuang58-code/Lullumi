@@ -24,7 +24,7 @@ const step2: PageTexts = [
   'Plop! Here comes Grunwald the boar. A boar is a wild pig. He takes a mud bath in the pool! “No big deal,” sings Sundance.',
   'The next day, Grunwald comes back. Splosh! Now the water is even more muddy. “No big… deal?” sings Sundance.',
   'The next day, SPLAT! Mud lands in Sundance’s hair. Now he’s mad! “That’s IT! He has to GO!”',
-  'He runs to the farmer. “Help me chase him away!” “Yes, I’ll help you,” she says. “But first, you need a saddle.” Buckle!',
+  'Sundance runs to the farmer. “Help me chase him away!” “Yes, I’ll help you,” she says. “But first, you need a saddle.” Buckle!',
   '“And I need reins to hold on to.” Buckle! Buckle! Now she can ride him. “Um… no big deal?” says Sundance.',
   'They run to the pool. Grunwald sees the farmer, and he goes away. Sundance has the pool all to himself!',
   '“Thank you! You can take this off me now,” says Sundance. “Not yet,” she says. “I helped you. So now you work for me!”',

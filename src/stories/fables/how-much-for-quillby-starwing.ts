@@ -21,7 +21,7 @@ const step2: PageTexts = [
   'Quillby the bird brings the mail at night. He thinks that he’s such a beautiful sight!',
   'He stops to look at himself, so he’s late, late, late. {name} wants a letter, and has to wait!',
   '“Do folks on Driftwood Lane like me? I’ll stick on a mustache, and then I’ll see!”',
-  'He goes to a shop that sells wooden toys. There are animals here for the girls and the boys.',
+  'Quillby goes to a shop that sells wooden toys. There are animals here for the girls and the boys.',
   '“How much is the moose?” “He’s three acorns, dear.” “And the queen?” “She’s four. She’s the best one here.”',
   'There’s a wooden bird that looks just like him! “How much for that one? He’s so tall and slim!”',
   '“Him? Just buy those two, and he comes for free.” “He’s FREE?” says Quillby. “But that bird is ME!”',

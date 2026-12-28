@@ -33,12 +33,12 @@ const step2: PageTexts = [
   'Step four: that’s me! I’m the loudest donkey on this hill. I’ll scare them. Cover your ears!',
   '“HEE-HAAAW!” It’s so loud that the cave shakes. The wind of it blows Ramsay’s hair back!',
   'And out they come! One, two, three, four, five, six, seven goats! It worked!',
-  '“Did you see that?” asks Hortensio. “Was I scary? Was I the scariest donkey ever?”',
+  '“Did you see that?” I ask. “Was I scary? Was I the scariest donkey ever?”',
   '“Yes, very,” says Ramsay. “But I know you. You’re not scary. You cry when the sun goes down!”',
   'The goats laugh. “We weren’t scared! You make that sound every night, to call us for supper!”',
-  'Now Hortensio is sad. “Why do you want to be scary?” asks {name}. “They came out because they like you!”',
-  'Hortensio thinks about it. Then seven little goats give him a big hug. He likes that better.',
-  'They all eat supper. Ramsay is done knitting. It’s not a sock. It’s a sweater for Hortensio!',
+  'Now I’m sad. “Why do you want to be scary, Hortensio?” asks {name}. “They came out because they like you!”',
+  'I think about it. Then seven little goats give me a big hug. I like that better.',
+  'We all eat supper. Ramsay is done knitting. It’s not a sock. It’s a sweater for me!',
   'So here’s how you do it, {name}. Just call them for supper! HEE-HAW!',
 ];
 

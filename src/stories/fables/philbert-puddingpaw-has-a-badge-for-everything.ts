@@ -35,7 +35,7 @@ const step2: PageTexts = [
   '“It’s nice to be kind to a flower,” says Gussie. “But somebody needs you right now!”',
   '“But I have BADGES!” says Philbert. Then they all fall off, and they roll into the water. Plink, plink!',
   'So he helps {name} pull on the boot. POP! Out comes the hedgehog! It hugs his toe. “This is better than a badge!” he says.',
-  'Now he helps everyone. He gets the kite down for the duck. He picks up all the acorns for the squirrel.',
+  'Now Philbert helps everyone. He gets the kite down for the duck. He picks up all the acorns for the squirrel.',
   'Gussie gives him one new badge. It says “Really Kind.” He doesn’t brag this time. He just says, “Thank you.”',
   'Now they’re back home. “I’m the BEST at washing dishes!” says Grandad. “Then wash them!” laughs {name}. “Over!”',
 ];

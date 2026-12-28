@@ -36,7 +36,7 @@ const step2: PageTexts = [
   'They drop a rope down to him. {name} turns the crank, a big handle, to pull him up. Heave-ho!',
   'Up comes Clonkers! He’s full of water. “That was too deep,” he says. “Next time, I’ll look first.”',
   '“Look!” says Thurlow. “Clonkers is full of water. He can be our pond! And we can get out!”',
-  'Now the frogs live in Clonkers. Tabitha sits by him, but not too close. “Hi, Tabby!”',
+  'Now the frogs live in Clonkers. “Hi, Tabitha!” he says. She sits by him, but not too close.',
   'Wizzle looks first this time. It’s not too deep. ZIBBLE-ZOO! SPLASH! Now {name} is all wet!',
 ];
 

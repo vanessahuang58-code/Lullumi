@@ -24,7 +24,7 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Prue the hen digs for corn, and {name} helps. Scratch! She finds a button. “I can’t eat that!” says Prue. She doesn’t want it.',
+  'Prue the hen digs by a wall. {name} helps. Scratch! She finds a button. “I can’t eat that!” says Prue. She doesn’t want it.',
   'Jethro the rat lives behind the wall. He catches the button! “A treasure!” he says. He digs a hole and hides it. Now he has a button.',
   'The next day, Prue finds a bell. “I can’t eat that!” Over the wall it goes! Jethro hides it. Now he has a bell and a button.',
   'Then she finds a spoon. She can’t eat that! Over the wall! Now he has a spoon, a bell and a button.',

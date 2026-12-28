@@ -30,7 +30,7 @@ const step2: PageTexts = [
   '“Calf, can you help me?” “I’m just a baby cow!” he says. “I’m too little. Ask a grown-up!” SLURP! Here they come!',
   'She has a hundred friends, but nobody will help. Primula sits down. She’s all alone, and she’s scared. Thump-thump.',
   'Creak! A door opens. It’s grumpy Mr. Grubbage, the badger from next door! “Come in,” he says. “Quick!”',
-  'She goes in. There’s her lost scarf! He fixed it for her. He fixed her gate too! He was helping her the whole time.',
+  'Primula goes in. There’s her lost scarf! He fixed it for her. He fixed her gate too! He was helping her the whole time.',
   'Sniff, sniff! The puppies are at the door. {name} has an idea. Dogs love stinky things. And Mr. Grubbage has a very stinky slipper!',
   '{name} throws it far, far away. FETCH! All four puppies run after it. They’re gone. Phew!',
   '“You helped me when it was hard,” says Primula. “You’re a TRUE friend.” “Hmph,” says Mr. Grubbage. But he’s smiling!',

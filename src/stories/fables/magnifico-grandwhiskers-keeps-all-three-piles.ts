@@ -26,7 +26,7 @@ const step2: PageTexts = [
   '“I’ll climb up and get them. Watch me! Ow! Ow! It’s so prickly! Don’t look, {name}. Look at the sky!”',
   'THWUMP! Wanda kicks the cactus very hard. All the figs fall down! “I did that!” says Magnifico. (He didn’t.)',
   'He makes three piles. “This one is mine, because I’m the king. This one is mine too. And so is this one, because… ROAR!”',
-  '“That’s fair, {name}. Say yes!” Wanda got no figs at all. She looks so sad. “After you,” she whispers.',
+  '“That’s fair, {name}. Nod your head!” Wanda got no figs at all. She looks so sad. “After you,” she whispers.',
   '“What? Did you say NO to a king?” asks Magnifico. “La la la! I can’t hear you!”',
   '“Don’t say ‘after you’ this time,” {name} tells Wanda. So Wanda takes a big breath. “No!” she says. “I kicked the cactus!”',
   '“It’s true!” she says. “Look back at the picture, {name}. The lion didn’t get the figs down. I did!”',

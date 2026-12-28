@@ -30,7 +30,7 @@ const step2: PageTexts = [
   'Bang! Nonna hits the table with a spoon. “I can’t believe Jem, and I can’t believe Kit!”',
   '“But he really IS gone!” says Jem. “How can I tell?” says Nonna. “You tell so many fibs. {name}, please go and look.”',
   '{name} looks under Kit’s lumpy pillow. There’s a slipper. There are three cookies. And there’s Mister Mooseby!',
-  'He’s small and brown. He’s not as big as a fridge. He’s not gold, and he can’t sing! So they BOTH told fibs.',
+  'Mister Mooseby is small and brown. He’s not big. He’s not gold, and he can’t sing! They BOTH told fibs.',
   '“I took him,” says Kit. “It’s so dark here at night, and I was scared. I wanted something to hug. I’m sorry.”',
   '“And he’s not gold,” says Jem. “He’s just small. But he’s the best moose. We can share him, Kit.”',
   '“Now I believe you both!” says Nonna. “It’s easy to believe you when you tell the truth.” She writes that in her book too.',

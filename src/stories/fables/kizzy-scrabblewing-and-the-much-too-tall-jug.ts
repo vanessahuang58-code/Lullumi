@@ -23,7 +23,7 @@ const step2: PageTexts = [
   'Bertil the hippo is asleep. Zzz! Next to him is a tall jug. Kizzy looks in. There’s a little lemonade at the bottom!',
   'She puts her beak in. Peck, peck! But the jug is too tall, and her beak is too short. Hmph!',
   'She tries to push the jug over. Heave! It’s too heavy. It wobbles back. CLONK! Bertil just snores.',
-  'She puts her whole head in. Uh-oh! Now she’s stuck! She pulls and pulls. POP! There are feathers everywhere.',
+  'Kizzy puts her whole head in. Uh-oh! Now she’s stuck! She pulls and pulls. POP! There are feathers everywhere.',
   'She finds a straw to drink with. Slurrrp! But the straw is too short too. Kizzy is so mad! Stamp, stamp!',
   'Kizzy sits down hard. Her bag of shiny things tips over. Plink! A button falls into the jug.',
   '“Look!” says {name}. “The button made the lemonade go up!” Kizzy looks. Oh! Now she knows what to do.',

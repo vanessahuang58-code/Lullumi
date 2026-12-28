@@ -25,7 +25,7 @@ const step2: PageTexts = [
   'They pretend it’s a wood. A deer hops by with her eyes shut! “I run faster like this!” says Leapwell.',
   'HONK! HONK! What’s that? Some geese are singing. It’s so loud that Leapwell jumps!',
   'She runs away from them with her eyes shut. “Look where you’re going!” calls Marguerite.',
-  'BONK! Leapwell runs into a dark cave. She hits something big and soft. “OUCH! My nose!”',
+  'BONK! Leapwell runs into a dark cave. She hits something big and soft. “OUCH!” it says. “My nose!”',
   'It’s a lion! “Oh no!” says Leapwell. “I ran away from some geese, and I ran into a LION!”',
   '“I don’t like those geese,” says the lion. “They’re too loud. I came in here so I could sleep.”',
   '“Is the lion mad?” asks {name}. “No, just sleepy,” says Marguerite. “Shh,” says {name}. “Let’s be very still.”',

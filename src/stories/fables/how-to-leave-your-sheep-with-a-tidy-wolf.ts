@@ -33,7 +33,7 @@ const step2: PageTexts = [
   'They find a cave. The sheep are in there. Snip, snip! Wolfram is cutting off their wool to keep it! He did one already.',
   '“I trusted you!” says Mabbles. “But I’m a wolf,” says Wolfram. “I wanted this wool from the very first day.”',
   'Then he sees that the cart is messy. He has to stop and fix it! His head gets stuck in the ropes. Now they caught him!',
-  '“You’re so good at cleaning,” says {name}. “And the market is a mess! You could clean it. They’ll pay you!” So he does.',
+  '“You’re so good at cleaning,” says {name}. “And the market is a mess! You could clean it. They’ll pay you!” So Wolfram does.',
   'What about the sheep with no wool? It’s a hot day, and she’s nice and cool! The others want to be like her.',
   'Last step: Never leave your sheep with a wolf! Not even a very neat one.',
 ];

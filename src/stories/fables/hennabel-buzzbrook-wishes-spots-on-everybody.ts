@@ -25,7 +25,7 @@ const step2: PageTexts = [
   'Hennabel is a bee. She sells honey at the market. She puts her jars in a neat row, and {name} watches.',
   'A paw comes out from under the table. Dip, slurp! It takes some honey! BZZZ! Hennabel is mad.',
   'Here’s the paw again. Slurp! Who is it? Hennabel can’t see. BZZZ! She gets madder and madder.',
-  'She takes a jar of honey and flies up, up, up. There’s a post office in the stars. It sends wishes!',
+  'Hennabel takes a jar of honey and flies up, up, up. There’s a post office in the stars. It sends wishes!',
   'Mossgrove the moose works there. “Is that honey for me? How kind!” he says. “What do you want to send?”',
   '“I want to send a wish!” says Hennabel. “Give itchy spots to ANYONE who touches my honey!”',
   'Stamp! The wish turns into a paper plane. It flies down to the market. Then it turns around!',

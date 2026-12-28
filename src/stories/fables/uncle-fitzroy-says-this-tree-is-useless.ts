@@ -38,7 +38,7 @@ const step2: PageTexts = [
   'But Old Umbra heard what he said. So she lifts up her branches, and the shade goes away. “Am I useless?” she asks.',
   '“No!” says {name}. “You gave us shade. You kept us cool. You gave us a swing, and a hat, and balls!”',
   'Uncle feels bad. “Thank you, Old Umbra,” he says. So she gives them the shade again. Pipkin gives her a big hug!',
-  'They put a seed ball in the ground. Now a new tree can grow! Uncle gives it his umbrella for shade.',
+  'They put a seed ball in the ground. Now a new tree can grow! Uncle shades it with an umbrella.',
   'Now it’s time to go. They all wave to Old Umbra. “You’re the best tree in the world!” PBBBT!',
 ];
 

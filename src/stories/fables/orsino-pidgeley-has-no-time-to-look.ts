@@ -28,7 +28,7 @@ const step2: PageTexts = [
   '“Did you tell me to wait, {name}? You did? Well, next time, say it LOUDER!”',
   '“Ooh! There’s a big glass of lemonade! It’s real this time. I don’t need to look. Looking is slow!”',
   '“I see you, {name}. You’re waving your arms at me. What a nice wave! Bye!” Oh no! It’s just a picture too!',
-  'FLUMPH! He flies right into it, and he gets stuck! You can only see his tail. “Mmmf! Help!”',
+  'FLUMPH! Orsino flies right into it, and he gets stuck! You can only see his tail. “Mmmf! Help!”',
   '{name} pulls him out. POP! Now he’s yellow and sticky too! “Don’t say anything,” he says.',
   '“Fine! How do I look first? Can you tell me?” Say it out loud! “Look, then leap!”',
   'Here’s some more water. This time, he stops. He looks. He sniffs. “It’s just paint! I looked first! Did you see me?”',

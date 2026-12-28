@@ -23,7 +23,7 @@ const step2: PageTexts = [
   '“That’s bad!” say some goats. “Nana should ride!” “Righto!” says Nana. So they swap. Now Nana rides, and Scoot walks.',
   '“Poor Scoot!” say some ducks. “Righto!” So now they both ride. Wobble! That’s heavy for a donkey. AH-CHOO!',
   '“Poor donkey!” say some sheep. Nana thinks. “Righto! Then we’ll carry the donkey!”',
-  'Heave! Up goes Radishley, onto the cart with the bags of flour. She sits and eats a flower. They all push!',
+  'Heave! They put Radishley up on a cart. It has big bags of flour on it, to make bread. They all push!',
   'They push the cart over a bridge. Nana sneezes. AH-CHOO! The cart tips over! SPLOOSH! They all fall in the river.',
   'The flour gets wet too. Now it’s all sticky! And all the animals tell them what to do. They all say different things!',
   'Nobody asked the donkey! So {name} asks her. “Radishley, what do YOU want?” “Hee-haw! I want us all to walk!”',

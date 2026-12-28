@@ -39,7 +39,7 @@ const step2: PageTexts = [
   '{name} counts the buttons. There are six. And six things are gone! He took them all.',
   'It all comes out of the bag. There’s a tuba and a boat in there too! He took those from other people.',
   '“You left a button and took my things,” says Hobnella. “But I never said yes!” The doctor says sorry.',
-  'Now he asks first. “May I?” he says. “Morning, my clock! Morning, Doctor! Morning, {name}!”',
+  'Now the doctor asks first. “May I?” he says. “Morning, my clock! Morning, Doctor! Morning, {name}!”',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

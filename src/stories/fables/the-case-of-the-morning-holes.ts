@@ -36,7 +36,7 @@ const step2: PageTexts = [
   'The Zippet twins laugh. “Trees grow so slowly! You’ll be too old to sit in the shade!”',
   'That’s true. An oak tree grows very slowly. But it can live for hundreds of years!',
   '“Then who is the shade for?” asks {name}. “It’s for the people who come after me,” she says.',
-  'She points to a big tree. The twins sit under it every day. “My grandpa planted that one,” she says.',
+  'Gruntilda points to a big tree. The twins sit under it every day. “My grandpa planted that one,” she says.',
   'The twins are quiet. “We sit in his shade,” they say. “And we never said thank you.”',
   'So now they all help! The twins carry acorns. Clinkerby rolls the dirt flat. {name} writes the tags.',
   'Soon there are a hundred acorns in the ground. They all have names. Two of them are Zoom and Zoom Two!',

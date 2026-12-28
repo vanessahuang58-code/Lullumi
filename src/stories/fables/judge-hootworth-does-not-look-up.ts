@@ -31,7 +31,7 @@ const step2: PageTexts = [
   'The birds come home. There’s a tail in their nest! “Who’s in there?” “Not me,” says Morley.',
   'Mrs Swoopley flies down to the judge. “Someone took my nest!” “Write it on this paper,” he says. He doesn’t look up.',
   'The paper says, “Where is it?” “It’s right here! It’s on top of your head!” she says. But the judge just looks down.',
-  '“You’re fair to everyone else,” she says. “But you’re not fair to me. You don’t even look!”',
+  '“You’re fair to everyone else,” says Mrs Swoopley. “But not to me. You don’t even look!”',
   '{name} looks up. {name} points at the nest. So the judge looks up too, for the first time. “Oh!” he says.',
   '“It’s not me,” says Morley. “It IS you,” says the judge. “I was cold,” says Morley.',
   'So the judge finds a fair way. THUMP. Mrs Swoopley gets her nest. And Morley gets the judge’s warm pillow!',

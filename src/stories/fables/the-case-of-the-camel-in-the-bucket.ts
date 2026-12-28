@@ -22,7 +22,7 @@ const step1: PageTexts = [
 const step2: PageTexts = [
   'Gilly is a detective. She’s a jerboa, a tiny mouse with big ears. {name} helps her find out what’s going on!',
   'Here comes Oxley the buffalo. “Please help! My friend Zenobia has a bucket on her head!”',
-  'There she is! Zenobia is a camel. She can’t see with that bucket on. Bonk! She walks into a palm tree.',
+  'There she is! Zenobia is a camel. She can’t see with that bucket on. Bonk! She walks into a palm tree. She leaves big footprints.',
   '“Zenobia!” calls Gilly. But Zenobia can’t hear her. That’s funny. Camels hear very well!',
   'They follow her big, flat footprints up a hill of sand. It’s called the Big Dune.',
   '“I know!” says Gilly. “She turned into a buffalo! She’s hiding big horns in there!” But she’s wrong.',

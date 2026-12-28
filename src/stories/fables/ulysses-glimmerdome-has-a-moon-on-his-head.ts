@@ -28,7 +28,7 @@ const step2: PageTexts = [
   'Her little feet tickle him. “Shoo!” he says. But she stays. Then she gets the hiccups. Hic!',
   'He tries to hit her. She flies away. BOINK! He hits his own head!',
   '“Hic! You hit yourself!” says Flicket. She doesn’t talk. She says it with her little light!',
-  'Now he’s mad. He runs after her. But he slips, and he falls down! Splat!',
+  'Now Ulysses is mad. He runs after her. But he slips, and he falls down! Splat!',
   'Bonk! He bumps into the big lamp. Now it’s all dirty. It can’t shine for the boats!',
   'But you see something, {name}. Flicket keeps looking up at the sky. What does she want?',
   '“Are you lost?” you ask. Flicket nods. She needs the moon to find her home. But the clouds are in front of it.',

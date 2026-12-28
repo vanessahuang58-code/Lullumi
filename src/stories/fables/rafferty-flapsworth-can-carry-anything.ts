@@ -29,7 +29,7 @@ const step2: PageTexts = [
   '“I can carry the cake, the kettle, the cushions AND the telescope!” He’s so high now!',
   '“I can carry the cake, the kettle, the cushions, the telescope AND the tuba!” Up, up, up!',
   '“I can carry a hippo too! And the MOON!” Now he looks so tiny. “You can do it!” says Imelda. {name} isn’t so sure.',
-  'He comes down, and he puts it all in a big pile. There’s the cake, the kettle and the cushions…',
+  'Rafferty comes down, and he puts it all in a big pile. There’s the cake, the kettle and the cushions…',
   '…the telescope and the tuba! Then the hippo gets on top. That’s too much! Wobble, wobble…',
   'CRASH! It all falls into the pond. Splash! The hippo loves it.',
   '“I could still carry the moon!” says Rafferty. He floats up a little. “Really?” asks {name}.',

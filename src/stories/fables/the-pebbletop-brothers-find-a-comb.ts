@@ -22,7 +22,7 @@ const step1: PageTexts = [
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
   'Dimbleby and Pettigrew are old tortoises. They’re brothers. They have no hair! They rub their heads each night to make them shine.',
-  'It’s Monday. They find something in the sand. It’s a gold comb! “I saw it first!”',
+  'It’s Monday. They find something in the sand. It’s a gold comb! “I saw it first!” they both say.',
   '“It’s mine,” says Pettigrew. “No, it’s mine,” says Dimbleby. They talk so slowly that it takes all day!',
   'It’s Tuesday. They draw a line in the sand. But the comb is right on the line! So they still fight.',
   'It’s Wednesday. “Let’s break it in half,” says Dimbleby. “NO!” says Pettigrew. He loves that comb.',

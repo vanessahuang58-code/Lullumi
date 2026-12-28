@@ -31,7 +31,7 @@ const step2: PageTexts = [
   'Now it’s summer. {name} brings him some wood for his house. But he just takes a nap on it!',
   'Now the leaves fall, and it rains. He still has no house! The sign says HOUSE (LATER).',
   'It rains so much that the river goes up and up. Gloop-a-gloop! Zaza’s house floats away!',
-  'Here comes the snow again! Now they both have no house. Brrr-wibbleflap!',
+  'Here comes the snow again! The two friends have no house. Brrr-wibbleflap!',
   '{name} lets them sit by the warm stove. “When it’s sunny, I forget about the cold,” says Pumbleton.',
   'So {name} draws a picture of him in the snow, all cold. “Look at this, and you won’t forget!”',
   'The sun comes out again. “I don’t need a house!” he says. Then he sees the picture. “Oh! Yes, I do!”',

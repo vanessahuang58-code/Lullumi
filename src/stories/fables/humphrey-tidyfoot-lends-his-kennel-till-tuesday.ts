@@ -23,7 +23,7 @@ const step2: PageTexts = [
   '“I’m going to have puppies!” says Flossamy the dog. “Can I use your doghouse, just till Tuesday?” “Hmph. Fine,” says Humphrey. “I’ll sleep in the shed.”',
   'Six puppies come! On Tuesday, Humphrey goes back. Knock, knock! “Not yet!” says Flossamy. “Just till NEXT Tuesday!”',
   'The next week, there’s a pool in there too! Knock, knock! “Just till Tuesday!”',
-  'The next week, there’s a drum, a pool, six puppies and one mum! Bang, bang! “Just till Tuesday!”',
+  'The next week, there’s a drum, a pool, six puppies and one mum! Bang, bang! “Just till Tuesday!” says Flossamy.',
   'The next week, there’s a trampoline too! Boing! “Just till Tuesday!”',
   'The next week, there’s a bubble bath! Fluff floats out the window, and up Humphrey’s nose. HA-CHOO! “Just till Tuesday!”',
   '“May I have my house back now, please?” asks Humphrey. “NO!” say six big puppies. He sits in the rain. Poor Humphrey!',

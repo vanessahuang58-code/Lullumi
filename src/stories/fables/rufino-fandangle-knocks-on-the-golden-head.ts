@@ -34,7 +34,7 @@ const step2: PageTexts = [
   'But {name} has a plan. “Rufino wears it! And Pobble goes in there with him. She’ll fit!”',
   'She whispers the words. He says them out loud. “I am the King!” Now clap, clap goes the crowd!',
   'AH-CHOO! Pobble sneezed! Oh, what can he do? “The King has a cold!” says the fox. “So, achoo!”',
-  'Then off comes the mask, so that they can all see. “It’s Pobble who helped! She’s the smart one, not me!”',
+  'Then off comes the mask, so that they can all see. “Pobble’s the smart one,” says Rufino. “Not me!”',
   'He cleans Pobble’s boots, till they’re all nice and bright. “It’s not how you shine. It’s how you think, right?”',
 ];
 

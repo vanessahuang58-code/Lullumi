@@ -37,7 +37,7 @@ const step2: PageTexts = [
   '{name} looks at the lid. There’s a mark in the old jam. It’s the print of a tiny tail!',
   '“That’s from a beaver!” says Zelda. “It’s mine,” says Brannock. “I got lost at the fair, when I was small.”',
   '“She gave me some jam, and I sat on the lid to help her. I was sad, and then I wasn’t.”',
-  'He looks at all the things he wanted to throw away. He rings his bell again. “Ding,” he says. “IN!”',
+  'Brannock looks at all the things he wanted to throw away. He rings his bell again. “Ding,” he says. “IN!”',
   '{name} and Zelda look at the paper on the jar. On the back, it tells you how to make the jam!',
   'So they make some jam. Brannock stirs it with his tail! Zelda sniffs it. “It smells pink!”',
   'Now they give jam to anyone who’s sad. It makes them smile! “When you’re kind, people remember it,” says Zelda.',

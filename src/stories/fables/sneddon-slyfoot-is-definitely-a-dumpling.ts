@@ -25,7 +25,7 @@ const step2: PageTexts = [
   'Old Sneddon’s a weasel. He keeps the mice out. But his old knees go creak! Then the mice run about!',
   'He rolls in the flour, and curls up in a ball. He looks like a dumpling. Not a weasel at all!',
   'Here’s little Titch. He’s a mouse, and he’s sweet. He’s scared of the rooster. But that dumpling looks neat!',
-  'Three mice hop on top. “Oh, it’s squishy!” they squeak. Then plop! In his basket! They can’t even peek.',
+  'Three mice hop on top. “Oh, it’s squishy!” they squeak. Plop! Into Sneddon’s basket! They can’t even peek.',
   'Now little Titch wants to go to it too. He’s up on his toes. Oh, what will he do?',
   'Here comes old Whiskerdew. She’s a wise mouse. She knows every trick that they do in this house.',
   '“Look twice!” she tells him. “Don’t go near it! Wait! That dumpling has whiskers! It’s Sneddon! That’s bait!”',

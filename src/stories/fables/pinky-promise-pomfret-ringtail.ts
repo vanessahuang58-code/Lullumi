@@ -31,7 +31,7 @@ const step2: PageTexts = [
   'They walk through the wood, and they all sing together, “Pinky promise! Friends forever, any weather!”',
   'THUMP! Here’s a bear! She has one slipper on. “Sniff, sniff!” says the bear. “My other one’s gone!”',
   'Zoom! Up a tree Pomfret goes, all alone. He doesn’t say bye. He leaves them on their own!',
-  '“Curl up!” whispers {name}. So she curls up tight. She’s a round, prickly ball now. She’s hiding all right!',
+  '“Curl up!” whispers {name}. Nettlebee curls up tight. She’s a round, prickly ball now. She’s hiding all right!',
   'The bear sniffs the ball. “Is it food? Is it mine? Is it my slipper? OUCH!” Prickles! They’re fine.',
   'Here comes little Antsy, with ants in a line! They carry a slipper. “That’s MINE!” says the bear. “MINE!”',
   'She puts on her slipper. She’s happy today! She whispers to Nettlebee, and then goes away.',

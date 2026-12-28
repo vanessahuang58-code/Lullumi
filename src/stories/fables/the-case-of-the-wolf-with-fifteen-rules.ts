@@ -29,7 +29,7 @@ const step2: PageTexts = [
   '“Then it was her brother! Or her mother!” says Mordecai. He just makes up more and more rules.',
   '“Maybe the ducks did it,” says Wavella. But the ducks are down at the bottom too! So it wasn’t them.',
   '{name} looks at the top of the stream. Clue three! Look at Mordecai’s paws. They’re all muddy! HE put the mud in the water!',
-  'So why is he so mad at Snowdrop? “Mr Scowlby, what do you REALLY want?” {name} asks the wolf.',
+  'So why is he so mad at Snowdrop? “Mordecai, what do you REALLY want?” {name} asks the wolf.',
   'Mordecai sighs. “I want to sit in her sunny spot,” he says. “My toes are always so cold.”',
   '“You could just ask me!” says Snowdrop. “We can both sit there.” So Mordecai crosses out all of his rules.',
   'Now they all sit in the sun, and they warm up their toes. Mordecai is so happy!',

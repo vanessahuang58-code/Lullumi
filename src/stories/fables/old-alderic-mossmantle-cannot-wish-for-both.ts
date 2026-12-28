@@ -26,7 +26,7 @@ const step2: PageTexts = [
   'This is Old Alderic. He’s a big, kind moose. He never says no to anyone. {name} goes for a walk with him.',
   'This is his daughter Rhubarbara. She has a garden, and it’s too dry. “Papa, please wish for rain!” “All right,” he says.',
   'This is his daughter Clayvinia. She makes pots out of clay. They have to dry. “Papa, please wish for sun!” “All right,” he says.',
-  'Oh no! He said yes to both of them! He walks home with a watering can and a sunshade on his antlers. Wobble!',
+  'Oh no! Alderic said yes to both of them! He walks home with a watering can and a sunshade on his antlers. Wobble!',
   'It’s bedtime. This is Drizzelda. She’s a big, fluffy dog who takes care of the clouds. If you make a wish, she can hear it.',
   'Alderic wishes. “Rain, please! No, sun! No, rain!” He can’t pick. All the clouds bump into each other!',
   'Now it rains a little. Then it’s sunny a little. Drip. Shine. Drip. A tiny cloud named Puddle drips on his nose.',

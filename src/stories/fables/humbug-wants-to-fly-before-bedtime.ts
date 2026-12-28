@@ -27,7 +27,7 @@ const step2: PageTexts = [
   '“Tortoises can’t fly,” says Marisa. “But we can pretend. I’ll be an eagle. KREEE!”',
   'KREEE! It’s so good that a real eagle comes! He’s Captain Highwind. He lands on the tent. And Humbug opens his eyes! He’s real now too!',
   '“Who called me?” asks the eagle. “I did,” says Marisa. “Sorry! I was just playing.”',
-  '“Please take me up to fly!” says Humbug. “You belong on the ground,” says the eagle. But he says yes.',
+  '“Please take me up to fly!” says Humbug. “You belong on the ground,” says the eagle. Then he sighs. “Oh, all right. Just once!”',
   '“What if he falls?” asks {name}. “Good thinking,” says Marisa. “We need something soft for him to land on.”',
   'The eagle picks Humbug up. Up they go, over the tent! “Look at me!” says Humbug. “I’m UP!”',
   'They go higher and higher. The wind is cold and loud. Now his tummy feels funny.',

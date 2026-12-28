@@ -26,7 +26,7 @@ const step2: PageTexts = [
   'Inkerman lives in the middle. He’s a cat, and he makes a newspaper. But he has no news. “Nothing ever happens here!”',
   'So he makes something up! Psst, psst! He tells the eagle, “That pig is digging so much, the tree will fall down!”',
   'Psst, psst! He tells the pig, “That eagle wants to take your babies!” It’s not true at all!',
-  'Now he has some news! He puts it in his newspaper. EVERYONE IS SCARED! He waits for them to come and read it.',
+  'Now Inkerman has some news! He puts it in his newspaper. EVERYONE IS SCARED! He waits for them to come and read it.',
   'But nobody comes out. The eagle won’t go and get the mail. The pig won’t dig. They’re both too scared!',
   'It’s so quiet in the tree. Nobody hums, and nobody sings. Now even Inkerman is sad.',
   '{name} goes to see the eagle and the pig. “Why are you scared?” They tell {name}. “Who told you that?” “Inkerman did!”',
