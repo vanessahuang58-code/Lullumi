@@ -5,7 +5,7 @@ const step1: PageTexts = [
   'Bright boats. Green water.',
   'Lottie smiles. Why?',
   'Four legs. One long tail.',
-  'Joke, joke! Ha!',
+  'Beto the frog! Joke, joke!',
   'Lunch! Gulp!',
   'Bump! Hiding log gone.',
   'Bye, Beto! Bye, Florence!',

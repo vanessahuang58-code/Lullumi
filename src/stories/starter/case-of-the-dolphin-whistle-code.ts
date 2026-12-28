@@ -194,12 +194,12 @@ export default {
         {
           icon: '🚩',
           label: 'Wave a big flag',
-          line: '{name} waves a big red flag at every boat: please stop!',
+          line: '{name} waves a big red flag. A few boats stop, but the rest don’t see it!',
         },
         {
           icon: '🪧',
           label: 'Hold up a sign',
-          line: '{name} holds up a sign: QUIET, PLEASE! A BABY IS CALLING.',
+          line: '{name} holds up a sign: QUIET, PLEASE! But the far boats can’t read it.',
         },
       ],
     },
