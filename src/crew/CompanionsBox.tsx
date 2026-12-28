@@ -49,7 +49,7 @@ export function CompanionsBox() {
         </Stack>
         <ReadToMe size="small" text={`Why we have companions. ${why} ${what} ${universe}`} />
       </View>
-      <Loaded text="Finding the galaxy…">
+      <Loaded>
         <Lumiverse />
       </Loaded>
     </View>
