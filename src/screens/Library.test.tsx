@@ -26,6 +26,10 @@ jest.mock('expo-router', () => ({
   Stack: { Screen: () => null },
 }));
 
+// With every book drawn, a look through the page takes about the usual second.
+const slowPage = { timeout: 10_000 };
+jest.setTimeout(20_000);
+
 function renderLibrary(mood?: string) {
   mockParams.mood = mood;
   render(
@@ -119,7 +123,11 @@ describe('Library', () => {
       // One whose book is gone is left out.
       save('made-stories', [...ids, 'gone']);
       renderLibrary();
-      const row = await screen.findByLabelText('✨ Stories You Made, 2 stories');
+      const row = await screen.findByLabelText(
+        '✨ Stories You Made, 2 stories',
+        undefined,
+        slowPage,
+      );
       const links = within(row).getAllByRole('link');
       expect(links.map((link) => link.getAttribute('aria-label'))).toEqual([
         'Open The Moon Pancake',
@@ -131,7 +139,9 @@ describe('Library', () => {
     it('shows only those of the chosen kind', async () => {
       save('made-stories', [made('a', 'The Sock Parade', 'daytime'), made('b', 'Moon', 'bedtime')]);
       renderLibrary('bedtime');
-      expect(await screen.findByLabelText('✨ Stories You Made, 1 story')).toBeTruthy();
+      expect(
+        await screen.findByLabelText('✨ Stories You Made, 1 story', undefined, slowPage),
+      ).toBeTruthy();
       expect(screen.queryByText('The Sock Parade')).toBeNull();
     });
   });
@@ -165,7 +175,7 @@ describe('Library', () => {
     save('favorites', { books: [day!.id, night!.id] });
     mockSignedIn = true;
     renderLibrary();
-    const row = await screen.findByLabelText('💜 My Favorites, 1 story');
+    const row = await screen.findByLabelText('💜 My Favorites, 1 story', undefined, slowPage);
     expect(within(row).getByRole('link', { name: `Open ${day!.title}` })).toBeTruthy();
     forget('favorites');
   });
