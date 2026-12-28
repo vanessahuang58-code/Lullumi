@@ -4126,16 +4126,6 @@ export const library: readonly LibraryEntry[] = [
     load: () => import('./starter/when-something-new-happens'),
   },
   {
-    id: 'grown-ups-come-back',
-    title: 'Grown-Ups Come Back',
-    mood: 'daytime',
-    genre: 'feelings',
-    blurb:
-      'On {name}’s first day at nursery, a tiny song helps every time the door jingles: “Grown-ups come back.” {name} even teaches it to a new friend who misses his mum.',
-    pages: 12,
-    load: () => import('./starter/grown-ups-come-back'),
-  },
-  {
     id: 'bike-with-no-pedals',
     title: 'The Bike With No Pedals',
     mood: 'daytime',
@@ -4144,16 +4134,6 @@ export const library: readonly LibraryEntry[] = [
       'Grandpa gives {name} a bike with no pedals. It’s not a bike, it’s a racehorse called Custard! After a crunchy fall into the leaves, {name} glides so far that Grandpa, and his runaway cap, can’t keep up.',
     pages: 12,
     load: () => import('./starter/bike-with-no-pedals'),
-  },
-  {
-    id: 'wiggle-your-wings-little-moth',
-    title: 'Wiggle Your Wings, Little Moth',
-    mood: 'bedtime',
-    genre: 'sleepy',
-    blurb:
-      'A bedtime sing-along with the Moonmoths on {name}’s washing line: wiggle, stretch, tap and sway, each verse slower, until little Smidge, who can never stop wiggling, finds the slowest wiggle of all.',
-    pages: 12,
-    load: () => import('./starter/wiggle-your-wings-little-moth'),
   },
   {
     id: 'dance-off-at-the-dino-disco',

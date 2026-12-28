@@ -222,7 +222,6 @@ import coverGreatUnicornRainbowRace from '@/assets/covers/great-unicorn-rainbow-
 import coverGrimbleSnatchwhistleIsNotATooter from '@/assets/covers/grimble-snatchwhistle-is-not-a-tooter.webp';
 import coverGrisbyWrapworthIsGivingYouAPresent from '@/assets/covers/grisby-wrapworth-is-giving-you-a-present.webp';
 import coverGrizzwoldLampwickSaysLightsOut from '@/assets/covers/grizzwold-lampwick-says-lights-out.webp';
-import coverGrownUpsComeBack from '@/assets/covers/grown-ups-come-back.webp';
 import coverGrufftonFurzebottomMustNeverGiveAwayTheBiscuits from '@/assets/covers/gruffton-furzebottom-must-never-give-away-the-biscuits.webp';
 import coverGrumpySnowman from '@/assets/covers/grumpy-snowman.webp';
 import coverGulliverDroolsworthMustNeverCrossTheBridgeAtNoon from '@/assets/covers/gulliver-droolsworth-must-never-cross-the-bridge-at-noon.webp';
@@ -672,7 +671,6 @@ import coverWhereDoesTheGarbageGo from '@/assets/covers/where-does-the-garbage-g
 import coverWhoWillBellBarnabusBristlebrow from '@/assets/covers/who-will-bell-barnabus-bristlebrow.webp';
 import coverWhySellItFlorinGlibwhistle from '@/assets/covers/why-sell-it-florin-glibwhistle.webp';
 import coverWigbyPrimpsbyHasFortyBrushesAndNoOats from '@/assets/covers/wigby-primpsby-has-forty-brushes-and-no-oats.webp';
-import coverWiggleYourWingsLittleMoth from '@/assets/covers/wiggle-your-wings-little-moth.webp';
 import coverWigmoreGrandbyChompIsVeryImportant from '@/assets/covers/wigmore-grandby-chomp-is-very-important.webp';
 import coverWigsbyBiscuitheelChasedALionOops from '@/assets/covers/wigsby-biscuitheel-chased-a-lion-oops.webp';
 import coverWilberforceSlobberknotIsYourBestPalProbably from '@/assets/covers/wilberforce-slobberknot-is-your-best-pal-probably.webp';
@@ -937,7 +935,6 @@ export const coverArt: Readonly<Record<string, number>> = {
   'grimble-snatchwhistle-is-not-a-tooter': coverGrimbleSnatchwhistleIsNotATooter,
   'grisby-wrapworth-is-giving-you-a-present': coverGrisbyWrapworthIsGivingYouAPresent,
   'grizzwold-lampwick-says-lights-out': coverGrizzwoldLampwickSaysLightsOut,
-  'grown-ups-come-back': coverGrownUpsComeBack,
   'gruffton-furzebottom-must-never-give-away-the-biscuits':
     coverGrufftonFurzebottomMustNeverGiveAwayTheBiscuits,
   'grumpy-snowman': coverGrumpySnowman,
@@ -1401,7 +1398,6 @@ export const coverArt: Readonly<Record<string, number>> = {
   'who-will-bell-barnabus-bristlebrow': coverWhoWillBellBarnabusBristlebrow,
   'why-sell-it-florin-glibwhistle': coverWhySellItFlorinGlibwhistle,
   'wigby-primpsby-has-forty-brushes-and-no-oats': coverWigbyPrimpsbyHasFortyBrushesAndNoOats,
-  'wiggle-your-wings-little-moth': coverWiggleYourWingsLittleMoth,
   'wigmore-grandby-chomp-is-very-important': coverWigmoreGrandbyChompIsVeryImportant,
   'wigsby-biscuitheel-chased-a-lion-oops': coverWigsbyBiscuitheelChasedALionOops,
   'wilberforce-slobberknot-is-your-best-pal-probably':

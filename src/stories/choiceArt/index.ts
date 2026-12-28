@@ -371,7 +371,6 @@ export const choiceArt: Readonly<
   'grisela-highcrag-counts-the-cracks': () => import('./grisela-highcrag-counts-the-cracks'),
   'grizzwold-lampwick-says-lights-out': () => import('./grizzwold-lampwick-says-lights-out'),
   'grocery-store-spy-game': () => import('./grocery-store-spy-game'),
-  'grown-ups-come-back': () => import('./grown-ups-come-back'),
   'gruffton-furzebottom-must-never-give-away-the-biscuits': () =>
     import('./gruffton-furzebottom-must-never-give-away-the-biscuits'),
   'grumpy-morning-hair': () => import('./grumpy-morning-hair'),
@@ -1123,7 +1122,6 @@ export const choiceArt: Readonly<
   'why-why-wren': () => import('./why-why-wren'),
   'wigby-primpsby-has-forty-brushes-and-no-oats': () =>
     import('./wigby-primpsby-has-forty-brushes-and-no-oats'),
-  'wiggle-your-wings-little-moth': () => import('./wiggle-your-wings-little-moth'),
   'wigmore-grandby-chomp-is-very-important': () =>
     import('./wigmore-grandby-chomp-is-very-important'),
   'wigsby-biscuitheel-chased-a-lion-oops': () => import('./wigsby-biscuitheel-chased-a-lion-oops'),

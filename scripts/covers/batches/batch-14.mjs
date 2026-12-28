@@ -1,4 +1,4 @@
-import { S, kid, luna } from '../shorthands.mjs';
+import { S, kid } from '../shorthands.mjs';
 
 export default {
   'sticker-for-listening': {
@@ -37,16 +37,6 @@ export default {
     ],
     props: ['notes'],
   },
-  'grown-ups-come-back': {
-    sky: 'dawn',
-    ground: 'town',
-    backdrop: [S('house', 300, 300, 0.7, { color: '#f0b8a0' })],
-    subjects: [
-      kid(300, 500, 0.95, { pose: 'up', mouth: 'smile' }),
-      S('paintbrush', 490, 660, 0.3, { r: 20 }),
-    ],
-    props: ['hearts'],
-  },
   'bike-with-no-pedals': {
     sky: 'day',
     ground: 'meadow',
@@ -58,18 +48,6 @@ export default {
       S('leaf', 110, 640, 0.35, { r: 30 }),
     ],
     props: ['leaves'],
-  },
-  'wiggle-your-wings-little-moth': {
-    sky: 'night',
-    ground: 'garden',
-    moon: [470, 120, 46],
-    subjects: [
-      S('moth', 300, 400, 1.1, { float: true, mouth: 'smile' }),
-      S('moth', 150, 300, 0.35, { float: true, r: -15 }),
-      kid(110, 610, 0.52, { pajamas: true, pose: 'up', mouth: 'yawn' }),
-      luna(480, 630, 0.42),
-    ],
-    props: ['stardust', 'zzz'],
   },
   'dance-off-at-the-dino-disco': {
     sky: 'festival',
