@@ -24,7 +24,7 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Long, long ago, tortoises didn’t have shells. Winifred lived in a little round house on Dumpling Hill. Knock, knock! Who’s home? ME!',
+  'Long, long ago, tortoises didn’t have shells. So Winifred the tortoise lived in a little round house on Dumpling Hill. Knock, knock! Who’s home? ME!',
   'Winifred loves her home so much. {name} comes to see it. Every morning Winifred says hello to her kettle and her chair. (Wave hello!)',
   'A chrysalis named Twizzle hangs by her door. That’s where a butterfly grows! “When you come out, I’ll be here,” says Winifred.',
   'Here comes a card! The Cloud Moose is having a party, up on a tall hill named Puff Peak. Everyone can come! (Clap, clap!)',

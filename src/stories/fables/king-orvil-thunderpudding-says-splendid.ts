@@ -21,7 +21,7 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'King Orvil is a lion. He wants a picnic where big animals sit next to small ones. “SPLENDID!” He claps his paws. BOOM! They all run away!',
+  'King Orvil is a lion with clips in his hair. He wants a picnic where big and small animals sit together. “SPLENDID!” He claps. BOOM! They all run away!',
   '{name} has a team to help the King. Shivvy is a scared little hare. Clovis is a fluffy lamb. Their map shows where to sit. “Big or small, there’s room for all!”',
   'First, they need big animals. Here’s Woolfric the wolf. He’s knitting. “No picnics,” he says. “And no lambs. Hmph!”',
   'Clovis is so scared that bits of fluff fall off him. {name} picks some up. “Look, Woolfric! You can knit with this. It’s so soft!”',
@@ -30,7 +30,7 @@ const step2: PageTexts = [
   'So Clovis throws a pillow. Puff! Rumbold sniffs that. ACHOO! It’s so funny that Shivvy laughs. Now she’s not scared of him.',
   'It worked again! The King claps. “SPLENDID!” BOOM! It’s so loud! They all run away one more time. Oh no!',
   '{name} looks at Shivvy’s list. What scares her the most? It’s not the wolf or the dog. It’s the King’s loud clap!',
-  '“I’m so loud!” says the King. “Oh dear!” “Wiggle your hair,” says {name}. There are clips in it. Click-clack! That’s not loud!',
+  '“I’m so loud!” says the King. “Wiggle your hair,” says {name}. The clips in it go click-clack! That’s not loud!',
   'So the team gets everyone to come back. A tiger sits by a ladybug. “Big or small, there’s room for all!”',
   'The King is so happy that he wants to clap. But he wiggles his hair. Click-clack! This time, nobody runs away!',
   'But nobody small is next to the King. Then little Shivvy hops over. She sits right next to him!',

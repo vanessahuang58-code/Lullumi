@@ -22,7 +22,7 @@ const step2: PageTexts = [
   'It’s Monday. A plant grew all over his gate! It’s called fizzwort. He taps it with one tiny toe. FIZZ! Ow! One fizz.',
   'On Tuesday, he pokes it, just a tiny bit. FIZZ! Two fizzes! Something is growing behind the gate. But he can’t get in.',
   'On Wednesday, he tries to walk past it on his toes. FIZZ! Three fizzes! Now his whiskers stand straight up.',
-  'On Thursday, Gran says, “It fizzes if you’re scared. So don’t be scared! Grab it!” He grabs it just a tiny bit. FIZZ! Four!',
+  'On Thursday, his gran says, “It fizzes if you’re scared. So don’t be scared! Grab it!” He grabs a tiny bit. FIZZ! Four!',
   'On Friday, a donkey walks by. His name is Hubbleton. He EATS the fizzwort! Crunch! And it doesn’t fizz at all.',
   '“Why doesn’t it fizz at you?” asks {name}. “I’m bold,” says Hubbleton. “I’m not scared. I take a big bite!”',
   'On Saturday, Wimbley and {name} practise. They don’t put one toe in a puddle. They jump right in! SPLASH!',
