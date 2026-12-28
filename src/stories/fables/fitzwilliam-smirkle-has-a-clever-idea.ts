@@ -28,7 +28,7 @@ const step2: PageTexts = [
   '“Ha!” I say. “You should look before you grab!” I’m happy with my trick. But then I see something.',
   'It’s getting dark. Nobody lit the lamps! A little rabbit is lost. She can’t find her bed.',
   '“Who will light the lamps now?” asks {name}. Oh. Oh dear. I look in my book. I don’t have an idea for that.',
-  '{name} pulls on the bow, and the net opens. Down comes Spoolsby! And the gold pear? Just a painted pinecone!',
+  '{name} unties the net, and it opens. Down comes Spoolsby! And the gold pear? Just a painted pinecone!',
   '“Next time, I’ll look first,” says Spoolsby. “And I won’t play mean tricks,” I say. “I’m sorry.”',
   'Now we do the job together. I look out for him. Spoolsby dances up the trees and lights the lamps. One, two, three!',
   'The rabbit finds her bed. The lamps glow softly. Goodnight, Spoolsby. Goodnight, {name}.',

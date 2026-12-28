@@ -20,7 +20,7 @@ const step1: PageTexts = [
 const step2: PageTexts = [
   'There is a garden where the flowers sing. They sing a sleepy song every night.',
   'But tonight it’s quiet. The flowers aren’t singing.',
-  '“The wind blew our song away,” say the flowers. The notes from the song are all over the garden! The friends go to find them.',
+  '“The wind blew our song away,” say the flowers. The notes from the song are all over the garden! {name}, Lumi and Dream go to find them.',
   '{name} finds a glowing note in the water. It goes gurgle, gurgle.',
   'Lumi finds a note in the owl’s tree. It goes hoo, hoo.',
   'Dream finds a note in the grass. It goes chirp, chirp.',

@@ -21,7 +21,7 @@ const step2: PageTexts = [
   'This is Bristle. She’s a porcupine. She has sharp spikes called quills. Let’s give her a birthday party! This book tells you how.',
   'Step 1: Balloons. Bristle is so happy that her quills stand up. They’re sharp! POP!',
   'Pop! Pop! Pop-pop-pop! Now there are no more balloons. Oh dear. Let’s try Step 2.',
-  'Step 2: Hugs. Otis the beaver gives Bristle a big hug. But her quills poke him. OUCH!',
+  'Step 2: Hugs. Otis the beaver gives Bristle a big hug. But her quills poke him. OUCH! Let’s try Step 3. It’s a chocolate cake!',
   'Step 3: Cake. Bristle leans in to blow out the candle. The cake gets stuck on her quills like a hat!',
   'Step 4: Paper ribbons. They get all tangled up in her quills. What a mess!',
   'Bristle sits down. She is sad. “Maybe porcupines can’t have parties,” she says.',

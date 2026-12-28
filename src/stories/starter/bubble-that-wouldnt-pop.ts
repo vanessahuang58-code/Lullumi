@@ -104,7 +104,7 @@ export default {
       ],
       harder: [
         'On a sunny afternoon, {name} blows one perfect bubble. Boing! It bounces off Lumi’s nose and doesn’t pop! What a strong bubble!',
-        'The bubble grows as big as a room. {name}, Lumi and Dream can all climb inside!',
+        'The bubble grows as big as a room. {name}, Lumi and Dream climb inside, and it floats up into the sky!',
         'Over the town, the rooftops look like toy blocks. The baker waves, and a flock of geese honks hello. How tiny it all looks!',
         'Over the snowy mountains, a big golden eagle glides right beside the bubble and gives a friendly wink.',
         'Over the sea, a family of whales sprays water from their blowholes, making little rainbows. Whoosh!',

@@ -33,7 +33,7 @@ const step2: PageTexts = [
   '“DOTTIE! I’ll teach you! First, SPIN! Oops! You hit a tree! You don’t have to be like me, you know. From Flipwick.”',
   '“The big show is soon! I tried to spin, and I got dizzy. I tried to flip, and I fell down. Now I’m just lying here. From Dottie.”',
   '“Come to the show tonight! First, Flipwick will flip. Then Dottie will dance in three hundred feathers! From the Mayor.”',
-  '“News! It didn’t go well! The feathers all flew off. They knocked over the melons for the party. And Dottie fell down in the sand!”',
+  '“News! It didn’t go well! The feathers all flew off. Dottie bumped the party melons, and they rolled away. Then she fell down in the sand!”',
   '“Dear {name}, I’m hiding behind a dune. That’s a hill made of sand. I’m too big and too slow to dance. Please don’t look at me. Love, Dottie.”',
   '“Dear Dottie, I heard you humming back there. It was so soft that all the babies fell asleep! That’s what you’re good at! Love, {name}.”',
   '“Dottie, I can’t put anyone to sleep! I can’t even sit still! Now I’m so tired. Can you carry me home? From Flipwick.”',

@@ -27,7 +27,7 @@ const step1: PageTexts = [
 const step2: PageTexts = [
   'This is Mossy the turtle. He’s very, very old. Some turtles live for a hundred years!',
   'Mossy does everything slowly. He walks slowly. He talks slowly. Soft green moss grows on his shell, and Gerald the snail lives there!',
-  'Tonight, a special flower will open at the pond. It only opens when the moon comes up! “Let’s run over the hill!” say the friends. “It’s faster!” But {name} stays with Mossy.',
+  'Tonight, a special flower will open at the pond. It only opens when the moon comes up! “Let’s run over the hill!” say his friends. “It’s faster!” But {name} stays with Mossy.',
   'Mossy doesn’t go over the hill. He goes the long way, around the water. Step… step… step. And Mossy kept going.',
   'They see a ladybug. She’s too tired to fly. So Mossy gives her a ride on his shell. And Mossy kept going.',
   'The other friends are on the hill. Pebble the otter runs fast. But then he sees a fish and chases it. Now he doesn’t know which way to go!',
