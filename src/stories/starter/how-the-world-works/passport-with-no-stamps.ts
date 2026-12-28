@@ -24,7 +24,7 @@ const step1: PageTexts = [
   'Hello, Grandpa! We ride a train.',
   'THUNK! A stamp! My very own stamp!',
   '“Welcome home!”',
-  'Auntie Bea lives next door. She wants to belong here, too.',
+  'Auntie Bea lives next door. She wants to be a citizen here!',
   'Auntie Bea reads and learns.',
   '“I promise!” Everybody claps!',
   'A new passport! “Hello! Your stamps will come.”',
