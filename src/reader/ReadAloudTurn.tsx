@@ -1,4 +1,4 @@
-import { Button, Dialog, Heading, Inline, Spinner, Stack, Text } from '@reactive/silk-native';
+import { Button, Heading, Inline, Spinner, Stack, Text } from '@reactive/silk-native';
 import { useEffect, useRef, useState } from 'react';
 import { StyleSheet } from 'react-native';
 
@@ -16,7 +16,6 @@ import { isNameWord, isNewWord, soundParts, tokens } from '@/reading/words';
 import { wordToRead } from '@/theme/palette';
 import { useInFront } from '@/ui/useInFront';
 
-import type { ReadAloudWhat } from './settings';
 import { PageWords, SoundParts } from './WordHelp';
 
 /** Words a child practises after a read that didn't pass, at most. */
@@ -29,53 +28,33 @@ type Phase =
   | { readonly at: 'practice'; readonly words: readonly string[]; readonly word: number }
   | { readonly at: 'passed' };
 
-/**
- * The child's turn to read before the next page opens. Lullumi listens where
- * the device can hear on its own; elsewhere a grown-up taps "We read it!". A
- * real try counts, "Read it together" and "Skip for now" are always there, and
- * nothing ever scolds.
- */
-export function ReadAloudTurn({
-  onClose,
-  ...turn
-}: Omit<ReadAloudStepsProps, 'title'> & {
-  /** Put the turn away without turning the page. */
-  readonly onClose: () => void;
-}) {
-  return (
-    <Dialog.Root open onOpenChange={(open) => !open && onClose()}>
-      <Dialog.Content placement="bottom">
-        <ReadAloudSteps {...turn} title="dialog" />
-      </Dialog.Content>
-    </Dialog.Root>
-  );
-}
-
 interface ReadAloudStepsProps {
   readonly name: string;
   /** The page's words. */
   readonly text: string;
-  readonly what: ReadAloudWhat;
+  /** The page's trickiest word, or the whole page. */
+  readonly what: 'word' | 'page';
   readonly passLevel: PassLevel;
   /** Open the next page: the child read it (`true`), or skipped it. */
   readonly onPass: (read: boolean) => void;
   /** Lumi cheers a good read: Day mode's playful touch. */
   readonly cheer?: boolean;
-  /** Whether it names the dialog it is in, or is a heading on a page. */
-  readonly title: 'dialog' | 'page';
 }
 
-/** The turn itself: the words to read, the microphone, and practice of what was missed. */
+/**
+ * The child's turn to read out loud: the words, the microphone, and practice of
+ * what was missed. Lullumi listens where the device can hear on its own;
+ * elsewhere a grown-up taps "We read it!". A real try counts, "Read it
+ * together" and "Skip for now" are always there, and nothing ever scolds.
+ */
 export function ReadAloudSteps({
   name,
   text,
   what,
   passLevel,
   onPass,
-  title,
   cheer = false,
 }: ReadAloudStepsProps) {
-  const Title = title === 'dialog' ? DialogTitle : PageHeading;
   const target = what === 'word' ? trickiestWord(text, name) : text;
   const printed = tokens(target);
   // Marks alone, like "—", are not words to read.
@@ -160,7 +139,7 @@ export function ReadAloudSteps({
           <Text role="headingXl" accessible={false}>
             ⭐
           </Text>
-          <Title>{`Beautiful reading, ${name}!`}</Title>
+          <TurnTitle>{`Beautiful reading, ${name}!`}</TurnTitle>
           {cheer ? (
             <Text role="body" style={styles.center}>
               🦊 Lumi does a happy spin!
@@ -172,7 +151,6 @@ export function ReadAloudSteps({
         </>
       ) : phase.at === 'practice' ? (
         <Practice
-          title={Title}
           name={name}
           word={phase.words[phase.word]!}
           onSaidIt={() => nextPractice(phase)}
@@ -180,13 +158,13 @@ export function ReadAloudSteps({
         />
       ) : (
         <>
-          <Title>
+          <TurnTitle>
             {phase.at === 'listening'
               ? 'Lumi is listening…'
               : canListen || hearing === undefined
                 ? `Your turn, ${name}!`
                 : `Read to your grown-up, ${name}!`}
-          </Title>
+          </TurnTitle>
           {phase.at === 'ask' && phase.note ? (
             <Text role="body" tone="secondary" style={styles.center}>
               {phase.note}
@@ -265,15 +243,7 @@ export function ReadAloudSteps({
   );
 }
 
-function DialogTitle({ children }: { readonly children: string }) {
-  return (
-    <Dialog.Title size="lg" style={styles.center}>
-      {children}
-    </Dialog.Title>
-  );
-}
-
-function PageHeading({ children }: { readonly children: string }) {
+function TurnTitle({ children }: { readonly children: string }) {
   return (
     <Heading level="2" size="lg" style={styles.center}>
       {children}
@@ -283,13 +253,11 @@ function PageHeading({ children }: { readonly children: string }) {
 
 /** A missed word, sounded out together, then said by the child. */
 function Practice({
-  title: Title,
   name,
   word,
   onSaidIt,
   onAgain,
 }: {
-  readonly title: typeof DialogTitle;
   readonly name: string;
   readonly word: string;
   readonly onSaidIt: () => void;
@@ -297,7 +265,7 @@ function Practice({
 }) {
   return (
     <>
-      <Title>{`So close, ${name}! Let’s try this one together.`}</Title>
+      <TurnTitle>{`So close, ${name}! Let’s try this one together.`}</TurnTitle>
       <Text role="headingXl" style={wordToRead}>
         {word}
       </Text>

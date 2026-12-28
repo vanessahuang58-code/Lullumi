@@ -100,7 +100,6 @@ export function LearnPage({
               <ReadAloudSteps
                 {...shown}
                 what="page"
-                title="page"
                 // A game asks for most of the words; the ones missed are practiced together.
                 passLevel="close"
                 cheer

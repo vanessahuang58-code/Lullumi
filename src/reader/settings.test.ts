@@ -123,14 +123,14 @@ describe('ReaderSettings', () => {
       ReaderSettings.process({
         name: 'Arya',
         wordHelp: false,
-        readAloudWhat: 'sometimes' as never,
-        passLevel: 'close',
+        pageRest: 'sometimes' as never,
+        echoWait: 'longer',
       }),
     ).toEqual({
       id: 'reader',
       name: 'Arya',
       wordHelp: false,
-      passLevel: 'close',
+      echoWait: 'longer',
     });
   });
 });

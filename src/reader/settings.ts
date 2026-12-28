@@ -1,7 +1,6 @@
 import { Endpoint, Entity } from '@data-client/endpoint';
 
 import { echoWaits, type EchoWait } from '@/reading/echo';
-import { passLevels, type PassLevel } from '@/reading/match';
 import { gradeForVersion, stretchAvailable } from '@/stories/starter/reading';
 import {
   ageGroups,
@@ -59,10 +58,6 @@ export function pageRestMs(rest: PageRest, words: number): number {
   return Math.min(most, Math.max(least, words * perWord));
 }
 
-/** What the child reads aloud when practicing: the page's trickiest word, or the whole page. */
-export const readAloudWhat = ['word', 'page'] as const;
-export type ReadAloudWhat = (typeof readAloudWhat)[number];
-
 /** How a grown-up wants a name said: like the recorded name `sound`. It counts only for that name. */
 export interface NameSound {
   readonly name: string;
@@ -101,8 +96,6 @@ export class ReaderSettings extends Entity {
   readonly wordHelp: boolean = true;
   /** A soft dotted line under words that may be new. */
   readonly markNewWords: boolean = true;
-  readonly readAloudWhat: ReadAloudWhat = 'page';
-  readonly passLevel: PassLevel = 'try';
   /** How long a page rests before the next one opens, by day and at bedtime. */
   readonly pageRest: PageRest = 'normal';
   /** Learning with a book: how long the child has to say each bit back. */
@@ -134,8 +127,6 @@ export class ReaderSettings extends Entity {
       ...(bookLooks.includes(input.bookLook!) && { bookLook: input.bookLook }),
       ...(typeof input.wordHelp === 'boolean' && { wordHelp: input.wordHelp }),
       ...(typeof input.markNewWords === 'boolean' && { markNewWords: input.markNewWords }),
-      ...(readAloudWhat.includes(input.readAloudWhat!) && { readAloudWhat: input.readAloudWhat }),
-      ...(passLevels.includes(input.passLevel!) && { passLevel: input.passLevel }),
       ...(pageRests.includes(input.pageRest!) && { pageRest: input.pageRest }),
       ...(echoWaits.includes(input.echoWait!) && { echoWait: input.echoWait }),
       ...(typeof input.echoExplained === 'boolean' && { echoExplained: input.echoExplained }),
@@ -168,8 +159,6 @@ export type ReaderSettingsValues = Pick<
   | 'bookLook'
   | 'wordHelp'
   | 'markNewWords'
-  | 'readAloudWhat'
-  | 'passLevel'
   | 'pageRest'
   | 'echoWait'
   | 'echoExplained'
