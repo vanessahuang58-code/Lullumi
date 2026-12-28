@@ -1,230 +1,207 @@
 import { useController, useSuspense } from '@data-client/react';
-import { Pressable, SilkProvider, Text } from '@reactive/silk-native';
-import { Link, Redirect, Stack as Screen } from 'expo-router';
-import { useEffect } from 'react';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { Text, useReducedMotion } from '@reactive/silk-native';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { StyleSheet, useWindowDimensions, View } from 'react-native';
 
-import { MyBubble } from '@/account/MyBubble';
-import { accountsReady, getAccount, type Account } from '@/account/session';
-import { getStoriesRead, journey } from '@/crew/storyGalaxy';
-import { pane } from '@/dashboard/pane';
-import { dashboard } from '@/dashboard/places';
-import { PlaceTabs } from '@/dashboard/PlaceTabs';
-import { Sky } from '@/dashboard/Sky';
-import { planets, StoryMap } from '@/dashboard/StoryMap';
+import type { Account } from '@/account/session';
+import { sceneFor } from '@/dashboard/arch';
+import { ParentControls, QuickSettings } from '@/dashboard/Corners';
+import { FamilyPage } from '@/dashboard/FamilyPage';
+import { FloatingPlace, glowing, inked } from '@/dashboard/FloatingPlace';
+import { OnMyPlanet } from '@/dashboard/OnMyPlanet';
+import { dashboard, openPlaces, timePlaces, type Floating } from '@/dashboard/places';
+import { StarCount } from '@/dashboard/StarCount';
 import { checkGoals } from '@/goals/goals';
-import { MusicButton, SettingsButton } from '@/modes/MusicButton';
-import { PrizeShelf } from '@/prizes/PrizeShelf';
+import { getModeSettings } from '@/modes/settings';
+import { clockHour, type TimeOfDay } from '@/modes/time';
+import { useModeOf, useTimeOfDay } from '@/modes/useMode';
+import { Present } from '@/dashboard/Present';
+import { getReaderSettings } from '@/reader/settings';
 import { StickerMeter } from '@/stickers/StickerMeter';
-import { useStars } from '@/stickers/useStars';
 import { brand, playful, reward } from '@/theme/palette';
-import { themes } from '@/theme/themes';
-import { Loaded } from '@/ui/Loaded';
-import { ReadToMe } from '@/ui/ReadToMe';
-import { StarIcon } from '@/ui/StarIcon';
 import { useWide } from '@/ui/wide';
 
 /**
- * Where a family lands once logged in (Vanessa, 12-27): the Lumiverse turning
- * in the middle, and round it everything there is to do. The front page is for
- * people who are still finding out about Lullumi.
+ * Where a family lands once logged in (Vanessa, 12-28): the child and their
+ * companion on their own planet, and everything there is to do floating over
+ * them, as galaxies at night and as clouds by day. The front page is for people
+ * who are still finding out about Lullumi.
  */
 export function Dashboard() {
+  const { settings } = useTimeOfDay();
+  // The clock and the grown-up decide, never a kind of story picked for this visit.
+  const time = useModeOf()(settings?.choice ?? 'auto');
   return (
-    // Night at any hour: it is a window into space.
-    <SilkProvider theme={themes.dark}>
-      <Screen.Screen options={{ title: 'My Lullumi' }} />
-      <View style={styles.page}>
-        <Sky />
-        <Loaded>
-          <Family />
-        </Loaded>
-      </View>
-    </SilkProvider>
+    <FamilyPage title="My Lullumi" path={dashboard} sky={time}>
+      {(account) => <MyPlanet account={account} time={time} />}
+    </FamilyPage>
   );
 }
 
-function Family() {
-  const account = useSuspense(getAccount);
-  if (accountsReady && !account.signedIn) return <Redirect href="/" />;
-  if (accountsReady && !account.consented)
-    return <Redirect href={{ pathname: '/signup', params: { next: dashboard } }} />;
-  return <Everything account={account} />;
-}
-
-function Everything({ account }: { readonly account: Account }) {
+function MyPlanet({ account, time }: { readonly account: Account; readonly time: TimeOfDay }) {
   const ctrl = useController();
-  const wide = useWide();
   // Gives what was reached since the last look, so its present shows here.
   useEffect(() => void ctrl.fetch(checkGoals), [ctrl]);
+  const { width, height } = useWindowDimensions();
+  const scene = useMemo(() => sceneFor(width, Math.max(height, 560)), [width, height]);
+  const { nightFrom, dayFrom } = useSuspense(getModeSettings);
+  const wide = useWide();
+  const [hint, showHint] = useHint();
+  const other = time === 'night' ? 'day' : 'night';
+  const wakes = clockHour(other === 'day' ? dayFrom : nightFrom);
+  const arch: readonly Floating[] = [
+    openPlaces.library,
+    openPlaces.make,
+    timePlaces[other],
+    timePlaces[time],
+    openPlaces.games,
+    openPlaces.shop,
+    openPlaces.companions,
+  ];
   return (
-    <ScrollView contentContainerStyle={[styles.content, wide && styles.wideContent]}>
-      <View style={styles.top}>
-        <View style={styles.group}>
-          <MyBubble account={account} />
-          {wide && <StickerMeter />}
-        </View>
-        {wide && <PlaceTabs wide />}
-        <View style={styles.group}>
-          {wide && <Stars />}
-          <MusicButton />
-          <SettingsButton />
-        </View>
-        {!wide && (
-          <View style={[styles.group, styles.secondRow]}>
-            <StickerMeter />
-            <Stars />
+    <View testID="lumiverse" style={styles.scene}>
+      {time === 'day' && <Rainbow arch={scene.arch} />}
+      <OnMyPlanet scene={scene} time={time} />
+      {arch.map((place, i) => (
+        <FloatingPlace
+          key={place.title}
+          place={place}
+          time={time}
+          index={i}
+          at={scene.spots[i]!}
+          width={scene.place * (i === 3 ? 1.1 : 1)}
+          wakes={place.only === other ? wakes : undefined}
+          onAsleep={() => showHint(`${place.title} is asleep. It wakes up at ${wakes}!`)}
+        />
+      ))}
+      <Present scene={scene} />
+      <View style={styles.top} pointerEvents="box-none">
+        <Name account={account} time={time} />
+        <StarCount />
+      </View>
+      <View style={[styles.foot, !wide && styles.overCorners]} pointerEvents="box-none">
+        {hint && (
+          <View style={styles.hint} pointerEvents="none" accessibilityLiveRegion="polite">
+            <Text style={styles.hintWords}>{hint}</Text>
           </View>
         )}
+        <StickerMeter big />
       </View>
-      <PrizeShelf />
-      <View style={styles.middle}>
-        <StoryMap />
+      <View style={styles.leftCorner}>
+        <ParentControls />
       </View>
-      <View style={styles.bottom}>
-        <UpNext />
-        <Progress />
-      </View>
-      {!wide && <PlaceTabs wide={false} />}
-    </ScrollView>
-  );
-}
-
-/** The child's stars, and the way to the goals that win more. */
-function Stars() {
-  const stars = useStars();
-  return (
-    <Link href="/goals" asChild>
-      <Pressable
-        accessibilityRole="link"
-        accessibilityLabel={`${stars} ${stars === 1 ? 'star' : 'stars'}. See my goals to win more`}
-        style={styles.stars}
-      >
-        <StarIcon size={30} />
-        <Text style={styles.count}>{stars}</Text>
-        <View style={styles.plus}>
-          <Text style={styles.plusMark}>+</Text>
-        </View>
-      </Pressable>
-    </Link>
-  );
-}
-
-function UpNext() {
-  const wide = useWide();
-  const { next } = journey(useSuspense(getStoriesRead).read);
-  const title = next ? next.title : 'You read them all!';
-  const line = next ? 'Up next' : 'Pick a book from the library';
-  return (
-    <View style={[pane, styles.pill, styles.upNext, wide && styles.wideUpNext]}>
-      <ReadToMe size="small" text={next ? `${line}: ${title}` : `${title} ${line}.`} />
-      <Link href={next ? { pathname: '/read', params: { book: next.story } } : '/library'} asChild>
-        <Pressable accessibilityRole="link" style={styles.upNextWords}>
-          <View style={styles.words}>
-            <Text style={styles.small}>{line}</Text>
-            <Text style={styles.big} numberOfLines={2}>
-              {title}
-            </Text>
-          </View>
-          <Text style={styles.arrow} accessible={false}>
-            ›
-          </Text>
-        </Pressable>
-      </Link>
-    </View>
-  );
-}
-
-function Progress() {
-  const wide = useWide();
-  const { read } = useSuspense(getStoriesRead);
-  const done = planets.filter((star) => read.includes(star.story)).length;
-  return (
-    <View style={[pane, styles.pill, styles.progress, wide && styles.wideProgress]}>
-      <View style={styles.progressWords}>
-        <Text style={styles.big}>The Lumiverse</Text>
-        <Text style={styles.big}>{`${done} of ${planets.length}`}</Text>
-      </View>
-      <View style={styles.track}>
-        <View style={[styles.fill, { width: `${(done / planets.length) * 100}%` }]} />
+      <View style={styles.rightCorner}>
+        <QuickSettings />
       </View>
     </View>
   );
 }
 
-const words = { fontFamily: playful, color: brand.moonlight } as const;
+/** Words that show for a moment. */
+function useHint() {
+  const [hint, setHint] = useState<string>();
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  useEffect(() => () => clearTimeout(timer.current), []);
+  function show(words: string) {
+    clearTimeout(timer.current);
+    setHint(words);
+    timer.current = setTimeout(() => setHint(undefined), 3500);
+  }
+  return [hint, show] as const;
+}
+
+/** Whose planet it is: the child's first name, or until setup has one the email up to the @. */
+function Name({ account, time }: { readonly account: Account; readonly time: TimeOfDay }) {
+  const wide = useWide();
+  const settings = useSuspense(getReaderSettings);
+  const name = settings.name.split(/\s/)[0] || account.email.split('@')[0]!;
+  return (
+    <Text
+      role="heading"
+      numberOfLines={1}
+      style={[styles.name, wide && styles.wideName, time === 'night' ? glowing('#ffb95c') : inked]}
+    >
+      {name}
+    </Text>
+  );
+}
+
+const bands = [
+  '255,120,140',
+  '255,190,110',
+  '255,240,140',
+  '150,230,160',
+  '130,195,255',
+  '190,150,255',
+];
+
+/** The rainbow the clouds float along. */
+function Rainbow({ arch }: { readonly arch: ReturnType<typeof sceneFor>['arch'] }) {
+  const still = useReducedMotion();
+  const [inner, outer] = [84, 99];
+  const step = (outer - inner) / (bands.length + 1);
+  const stops = bands.map((c, i) => `rgba(${c}, 0.5) ${outer - step * (i + 1)}%`).reverse();
+  return (
+    <View
+      pointerEvents="none"
+      style={{
+        position: 'absolute',
+        left: arch.x - arch.across * 1.09,
+        top: arch.y - arch.up * 1.09,
+        width: arch.across * 2.18,
+        height: arch.up * 2.18,
+        opacity: still ? 0.8 : 0.85,
+        backgroundImage: `radial-gradient(closest-side, transparent ${inner}%, ${stops.join(', ')}, transparent ${outer}%)`,
+      }}
+    />
+  );
+}
 
 const styles = StyleSheet.create({
-  page: { flex: 1, overflow: 'hidden', backgroundColor: brand.night },
-  // As tall as the window, so the galaxy gets all the room the rest leaves.
-  content: { flexGrow: 1, padding: 12, gap: 12 },
-  wideContent: { padding: 20 },
+  scene: { flex: 1, minHeight: 560, overflow: 'hidden' },
   top: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    gap: 10,
-  },
-  group: { flexDirection: 'row', alignItems: 'center', gap: 10, flexShrink: 1 },
-  secondRow: { width: '100%', justifyContent: 'space-between' },
-  middle: { flexGrow: 1, minHeight: 300 },
-  bottom: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    justifyContent: 'space-between',
-    alignItems: 'stretch',
-    gap: 12,
-  },
-  pill: {
-    flexGrow: 1,
-    flexShrink: 1,
-    borderRadius: 40,
-  },
-  upNext: {
-    flexBasis: 300,
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 14,
-    padding: 12,
-  },
-  wideUpNext: { maxWidth: 520 },
-  wideProgress: { maxWidth: 360 },
-  upNextWords: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 52 },
-  words: { flex: 1 },
-  small: { ...words, fontSize: 14, lineHeight: 18, opacity: 0.85 },
-  big: { ...words, fontSize: 18, lineHeight: 23, fontWeight: 600 },
-  arrow: { ...words, fontSize: 38, lineHeight: 42, paddingRight: 10 },
-  progress: {
-    flexBasis: 260,
-    justifyContent: 'center',
+    justifyContent: 'space-between',
     gap: 10,
     paddingVertical: 14,
-    paddingHorizontal: 24,
+    paddingHorizontal: 18,
   },
-  progressWords: { flexDirection: 'row', justifyContent: 'space-between', gap: 12 },
-  track: { height: 16, borderRadius: 8, overflow: 'hidden', backgroundColor: reward.meterTrack },
-  fill: { height: '100%', borderRadius: 8, backgroundColor: reward.star },
-  stars: {
-    flexDirection: 'row',
+  name: {
+    flexShrink: 1,
+    fontFamily: playful,
+    fontWeight: 700,
+    fontSize: 40,
+    lineHeight: 50,
+    padding: 24,
+    margin: -24,
+  },
+  wideName: { fontSize: 58, lineHeight: 68 },
+  leftCorner: { position: 'absolute', left: 18, bottom: 18 },
+  rightCorner: { position: 'absolute', right: 18, bottom: 18 },
+  foot: {
+    position: 'absolute',
+    bottom: 0,
+    left: 0,
+    right: 0,
     alignItems: 'center',
-    gap: 7,
-    height: 44,
-    paddingLeft: 9,
-    paddingRight: 7,
-    borderRadius: 22,
+    gap: 10,
+    paddingBottom: 18,
+    paddingHorizontal: 16,
+  },
+  // A phone has no room between the corners' buttons.
+  overCorners: { paddingBottom: 72 },
+  hint: {
+    paddingVertical: 10,
+    paddingHorizontal: 22,
+    borderRadius: 30,
     borderWidth: 1.5,
-    borderColor: brand.silverEdge,
-    backgroundColor: brand.noteGlass,
+    borderColor: reward.star,
+    backgroundImage: brand.nightGlass,
   },
-  count: { ...words, fontSize: 21, lineHeight: 26, fontWeight: 600 },
-  plus: {
-    width: 28,
-    height: 28,
-    borderRadius: 14,
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: brand.silverGlowDim,
-  },
-  plusMark: { ...words, fontSize: 21, lineHeight: 26 },
+  hintWords: { fontFamily: playful, fontSize: 18, lineHeight: 24, color: brand.moonlight },
 });

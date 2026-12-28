@@ -1,0 +1,59 @@
+/** A point on the page, in pixels. */
+export interface Place {
+  readonly x: number;
+  readonly y: number;
+}
+
+/** Where everything on the dashboard stands, for the window's size. */
+export interface Scene {
+  readonly planet: { readonly size: number; readonly top: number };
+  /** The arch the places float along; none on a phone, where they stand in two columns. */
+  readonly arch: Place & { readonly across: number; readonly up: number };
+  readonly spots: readonly Place[];
+  /** How wide each floating place is. */
+  readonly place: number;
+  /** Where the child's feet are, and how tall the child is. */
+  readonly feet: Place;
+  readonly child: number;
+}
+
+/** A tall window's places, from the lowest on the left, over the top, to the lowest on the right. */
+const columns = [
+  [0.21, 0.545],
+  [0.2, 0.425],
+  [0.24, 0.3],
+  [0.5, 0.195],
+  [0.76, 0.3],
+  [0.8, 0.425],
+  [0.79, 0.545],
+] as const;
+
+/** The child on a planet with the places in an arch over them, the way Vanessa picked it (12-28). */
+export function sceneFor(width: number, height: number): Scene {
+  const middle = width / 2;
+  if (height > width) {
+    const place = Math.min(width * 0.44, height * 0.215);
+    return {
+      planet: { size: Math.max(width * 2.1, height * 0.8), top: height * 0.79 },
+      arch: { x: middle, y: height * 0.55, across: width * 0.37, up: height * 0.35 },
+      spots: columns.map(([x, y]) => ({ x: x * width, y: y * height })),
+      place,
+      feet: { x: middle, y: height * 0.838 },
+      child: Math.min(height * 0.3, width * 0.72),
+    };
+  }
+  const across = Math.min(width * 0.395, height * 0.92);
+  const up = height * 0.5;
+  const y = height * 0.71;
+  return {
+    planet: { size: Math.max(width * 1.35, height * 1.9), top: height * 0.8 },
+    arch: { x: middle, y, across, up },
+    spots: Array.from({ length: 7 }, (_, i) => {
+      const turn = Math.PI * (1.02 + (i / 6) * 0.96);
+      return { x: middle + Math.cos(turn) * across, y: y + Math.sin(turn) * up };
+    }),
+    place: Math.min(across * 0.47, height * 0.335),
+    feet: { x: middle, y: height * 0.86 },
+    child: height * 0.46,
+  };
+}

@@ -2,15 +2,23 @@ import { useReducedMotion } from '@reactive/silk-native';
 import { StyleSheet, useWindowDimensions } from 'react-native';
 import Animated, { css } from 'react-native-reanimated';
 
+import dayWide from '@/assets/dashboard/day-sky.webp';
+import dayTall from '@/assets/dashboard/day-sky-tall.webp';
 import wideSky from '@/assets/dashboard/map/sky.webp';
 import tallSky from '@/assets/dashboard/map/sky-tall.webp';
+import type { TimeOfDay } from '@/modes/time';
 import { useHydrated } from '@/ui/useHydrated';
 import { Layer } from '@/ui/WorldWindow';
 
 import { afloat } from './afloat';
 
-/** The galaxy behind the whole dashboard, drifting too slowly to notice at first. */
-export function Sky() {
+const skies = {
+  night: { wide: wideSky, tall: tallSky },
+  day: { wide: dayWide, tall: dayTall },
+} as const;
+
+/** The galaxy, or by day the soft blue sky, behind the whole page, drifting too slowly to notice at first. */
+export function Sky({ at }: { readonly at: TimeOfDay }) {
   const still = useReducedMotion();
   const { width, height } = useWindowDimensions();
   // The pre-rendered page can't know the window's shape, so it leaves the night color.
@@ -20,7 +28,7 @@ export function Sky() {
       pointerEvents="none"
       style={[StyleSheet.absoluteFill, !still && motion.drifting]}
     >
-      <Layer source={height > width ? tallSky : wideSky} />
+      <Layer source={skies[at][height > width ? 'tall' : 'wide']} />
     </Animated.View>
   );
 }

@@ -2,7 +2,7 @@ import { Endpoint, Entity } from '@data-client/endpoint';
 
 import { loadSaved, save } from '@/storage/device';
 
-import { nightHours } from './time';
+import { hoursRange, usualHours, type DayHours } from './time';
 
 /** Day or Night, as a grown-up set it: Auto follows the clock. */
 export type ModeChoice = 'auto' | 'day' | 'night';
@@ -22,6 +22,9 @@ export const storiesPerNightRange = { min: 1, max: 6 } as const;
 export class ModeSettings extends Entity {
   readonly id = 'modes';
   readonly choice: ModeChoice = 'auto';
+  /** When Auto turns to Night, and back to Day. */
+  readonly nightFrom: number = usualHours.nightFrom;
+  readonly dayFrom: number = usualHours.dayFrom;
   readonly nightInteraction: NightInteraction = 'little';
   /** Night stories a child can finish before the stories go to sleep. */
   readonly storiesPerNight: number = 3;
@@ -39,8 +42,15 @@ export class ModeSettings extends Entity {
   /** Drops saved values this version of the app doesn't know. */
   static override process(input: Partial<ModeSettings>): Partial<ModeSettings> {
     const perNight = input.storiesPerNight;
+    const hour = (key: keyof DayHours) => {
+      const at = input[key];
+      const { min, max } = hoursRange[key];
+      return typeof at === 'number' && at >= min && at <= max ? { [key]: at } : undefined;
+    };
     return {
       id: 'modes',
+      ...hour('nightFrom'),
+      ...hour('dayFrom'),
       ...(modeChoices.includes(input.choice!) && { choice: input.choice }),
       ...(nightInteractions.includes(input.nightInteraction!) && {
         nightInteraction: input.nightInteraction,
@@ -59,6 +69,8 @@ export class ModeSettings extends Entity {
 export type ModeSettingsValues = Pick<
   ModeSettings,
   | 'choice'
+  | 'nightFrom'
+  | 'dayFrom'
   | 'nightInteraction'
   | 'storiesPerNight'
   | 'music'
@@ -110,8 +122,8 @@ const tonightKey = 'tonight';
  * Night mode's hours do, so a whole day counts as one night when a grown-up
  * keeps Night on.
  */
-export function nightOf(now: Date): string {
-  const evening = new Date(now.getTime() - nightHours.to * 60 * 60 * 1000);
+export function nightOf(now: Date, dayFrom: number = usualHours.dayFrom): string {
+  const evening = new Date(now.getTime() - dayFrom * 60 * 60 * 1000);
   return `${evening.getFullYear()}-${evening.getMonth() + 1}-${evening.getDate()}`;
 }
 

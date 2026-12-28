@@ -15,6 +15,14 @@ describe('timeOfDay', () => {
     expect(timeOfDay('auto', at(6))).toBe('day');
   });
 
+  it('goes by the hours a grown-up set', () => {
+    const early = { nightFrom: 18.5, dayFrom: 7 };
+    expect(timeOfDay('auto', at(17), early)).toBe('day');
+    expect(timeOfDay('auto', at(18), early)).toBe('night');
+    expect(timeOfDay('auto', at(6), early)).toBe('night');
+    expect(timeOfDay('auto', at(7), early)).toBe('day');
+  });
+
   it('keeps what a grown-up picked', () => {
     expect(timeOfDay('night', at(10))).toBe('night');
     expect(timeOfDay('day', at(22))).toBe('day');
@@ -34,7 +42,13 @@ describe('nightOf', () => {
 
 describe('clockHour', () => {
   it('says hours the way people do', () => {
-    expect([0, 6, 12, 19].map(clockHour)).toEqual(['12 am', '6 am', '12 pm', '7 pm']);
+    expect([0, 6, 12, 19, 19.5].map(clockHour)).toEqual([
+      '12 am',
+      '6 am',
+      '12 pm',
+      '7 pm',
+      '7:30 pm',
+    ]);
   });
 });
 

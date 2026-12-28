@@ -292,7 +292,7 @@ function PrizePicture({ prize, look }: { readonly prize: Prize; readonly look: L
 const bows = ['bow:Blue', 'bow:Red', 'bow:Purple'] as const;
 
 /** A wrapped present with the builder's painted bow on its lid. */
-function GiftBox({ index }: { readonly index: number }) {
+export function GiftBox({ index }: { readonly index: number }) {
   const bow = pieceFor(bows[index % bows.length]!, 'girl')!;
   return (
     <View style={styles.gift} aria-hidden>

@@ -14,6 +14,18 @@ import { getPrizes, prizesLeft } from './prizes';
  * opened in the morning, so nights stay calm.
  */
 export function PrizeShelf() {
+  if (!usePrizeWaiting()) return null;
+  return (
+    <Card padding="4" radius="lg">
+      <Suspense fallback={null}>
+        <MysteryPrize />
+      </Suspense>
+    </Card>
+  );
+}
+
+/** Whether a mystery box waits to be opened, by day only. It says yes until the page is left. */
+export function usePrizeWaiting(): boolean {
   const hydrated = useHydrated();
   const { mode } = useTimeOfDay();
   const args = hydrated ? ([] as const) : ([null] as const);
@@ -27,12 +39,5 @@ export function PrizeShelf() {
   // Stays until the page is left, so the prize just opened doesn't vanish.
   const [shown, setShown] = useState(false);
   if (waits && !shown) setShown(true);
-  if (mode === 'night' || !(waits || shown)) return null;
-  return (
-    <Card padding="4" radius="lg">
-      <Suspense fallback={null}>
-        <MysteryPrize />
-      </Suspense>
-    </Card>
-  );
+  return mode !== 'night' && (waits || shown);
 }

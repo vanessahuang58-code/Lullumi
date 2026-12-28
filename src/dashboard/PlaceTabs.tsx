@@ -8,7 +8,7 @@ import { LightsUp } from '@/ui/LightsUp';
 import { fluid } from '@/ui/wide';
 
 import { pane } from './pane';
-import { dashboard, places } from './places';
+import { places, storyMap } from './places';
 
 /** Everything a child can go to, in one row: at the top on a laptop, at the bottom on a phone. */
 export function PlaceTabs({ wide }: { readonly wide: boolean }) {
@@ -19,7 +19,7 @@ export function PlaceTabs({ wide }: { readonly wide: boolean }) {
       style={[pane, styles.row, wide ? styles.wideRow : styles.phoneRow]}
     >
       {places.map(({ href, icon, title, short }) => {
-        const here = href === dashboard;
+        const here = href === storyMap;
         return (
           <LightsUp key={href} light="white" style={!wide && styles.share}>
             <Link href={href} asChild>

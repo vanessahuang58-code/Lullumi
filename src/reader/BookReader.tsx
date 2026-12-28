@@ -111,7 +111,7 @@ export function BookReader({ book }: { readonly book: Book }) {
   const { mode } = useTimeOfDay();
   const [night] = useState(mode === 'night');
   // The nightly limit goes by the grown-up's choice alone: no tap on the home page lifts it.
-  const [limited] = useState(() => timeOfDay(modes.choice, new Date()) === 'night');
+  const [limited] = useState(() => timeOfDay(modes.choice, new Date(), modes) === 'night');
   /** The visitor's own child, in a book that stars them. */
   const kept = useSuspense(getHeroLook);
   const [look, setLook] = useState<HeroLookValues>(kept);
@@ -196,7 +196,7 @@ function BookFlow({
   const bank = useSuspense(getWordBank);
   const savedWords = new Set(bank.words.map((saved) => saved.word));
   const bookmark = useSuspense(getBookmark, { book: story.id });
-  const nightKey = useClock(nightOf);
+  const nightKey = useClock((now) => nightOf(now, modes.dayFrom), `${modes.dayFrom}`);
   const tonight = useSuspense(getTonight, { night: nightKey });
   const { reads } = useSuspense(getStickers);
   const goals = useSuspense(getGoals);

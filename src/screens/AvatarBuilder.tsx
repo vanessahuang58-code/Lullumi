@@ -239,7 +239,7 @@ function Builder({
 }) {
   const ctrl = useController();
   const router = useRouter();
-  const asked = useLocalSearchParams<{ first?: string; tada?: string }>();
+  const asked = useLocalSearchParams<{ first?: string; tada?: string; friend?: string }>();
   const first = asked.first === '1';
   /** The finished character is taking a bow. */
   const done = asked.tada === '1';
@@ -250,7 +250,7 @@ function Builder({
   const [cheer, setCheer] = useState<Cheer>();
   /** The last pick couldn't be saved. */
   const [unsaved, setUnsaved] = useState(false);
-  const [page, setPage] = useState<PageNumber>(0);
+  const [page, setPage] = useState<PageNumber>(asked.friend === '1' ? lastPage : 0);
   const [tab, setTab] = useState<KidTab>('Hair');
   /** A height is picked with a close-up tab open, but shows on the whole kid. */
   const [whole, setWhole] = useState(false);
