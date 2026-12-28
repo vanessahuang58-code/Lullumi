@@ -1,5 +1,6 @@
 {
   "words": {
+    "sutton-ton": "sˌuːtoʊntˈoʊn",
     "st": "sˈeɪnt",
     "pl": "plˈʌ",
     "ms": "mˈɪz",
@@ -747,9 +748,13 @@
     },
     "construct": {
       "": "kənstɹˈʌkt"
+    },
+    "un": {
+      "": "ˈʌn"
     }
   },
   "by_phrase": {
+    "<un>, dos": "ˈuːn",
     "(take|takes|took|taking) (a|an|his|her|their)( \\w+,?)* <bow>": "bˈaʊ",
     "(starboard|over the|becomes the( curved)?) <bow>": "bˈaʊ",
     "<bow> by bow": "bˈoʊ",

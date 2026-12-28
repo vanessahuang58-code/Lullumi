@@ -12,8 +12,10 @@ on:
 permissions:
   contents: write
 
+# One run at a time, and one waiting. A merge that brings a list along starts nothing: the
+# branch the list came from has recorded it. So it mustn't take the waiting place either.
 concurrency:
-  group: narration
+  group: ${{ startsWith(github.event.head_commit.message, 'Merge') && github.run_id || 'narration' }}
 
 env:
   # Computers for this. The free plan runs 20 jobs at once, and pull requests need some.
@@ -22,6 +24,7 @@ env:
 jobs:
   record:
     name: Part ${{ matrix.part }}
+    if: ${{ !startsWith(github.event.head_commit.message, 'Merge') }}
     runs-on: ubuntu-latest
     timeout-minutes: 350
     strategy:
