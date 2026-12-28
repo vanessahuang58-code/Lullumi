@@ -64,13 +64,13 @@ const gold = '#ffd36b';
 /**
  * The Lumiverse (Vanessa, 12-27): one glass bubble planet per companion story,
  * with the story's picture inside, on a tilted swirl from the outside in toward
- * a glowing middle. Read stories glow gold with a check and light the trail;
+ * a glowing middle. Read stories glow gold with a star badge and light the line;
  * the next story is bigger, ringed, with a play button, and the child's own
  * avatar flies toward it in a clear bubble helmet with that story's friend
  * (Lumi alone for a child who hasn't made one). Stories not painted yet wait
  * dim and locked. Tapping a planet zooms into it and opens the book.
  */
-export function Lumiverse({ fill = false, bare = false }: LumiverseProps) {
+export function Lumiverse({ fill = false, bare = false, galaxy }: LumiverseProps) {
   const { read } = useSuspense(getStoriesRead);
   const router = useRouter();
   const still = useReducedMotion();
@@ -126,46 +126,84 @@ export function Lumiverse({ fill = false, bare = false }: LumiverseProps) {
             },
           ]}
         >
-          {/* The spiral, tipped back like the planets, slowly turning. */}
-          <View
-            pointerEvents="none"
-            style={{
-              position: 'absolute',
-              width: swirlSize,
-              height: swirlSize,
-              left: offsetX + across0 / 2 - swirlSize / 2,
-              top: offsetY + galaxyHeight / 2 - swirlSize / 2,
-              transform: [{ scaleY: tilt }],
-            }}
-          >
-            <Animated.View style={[StyleSheet.absoluteFill, !still && swirlMotion.turning]}>
-              <Image
-                source={swirl}
-                contentFit="contain"
-                accessible={false}
-                style={StyleSheet.absoluteFill}
-              />
-            </Animated.View>
-          </View>
-          {/* The sparkly path from one story to the next, gold where it's been read. */}
+          {galaxy ? (
+            <View
+              pointerEvents="none"
+              style={{
+                position: 'absolute',
+                width: across0 * 0.6,
+                height: galaxyHeight,
+                left: offsetX + across0 * 0.2,
+                top: offsetY,
+              }}
+            >
+              {galaxy}
+            </View>
+          ) : (
+            /* The spiral, tipped back like the planets, slowly turning. */
+            <View
+              pointerEvents="none"
+              style={{
+                position: 'absolute',
+                width: swirlSize,
+                height: swirlSize,
+                left: offsetX + across0 / 2 - swirlSize / 2,
+                top: offsetY + galaxyHeight / 2 - swirlSize / 2,
+                transform: [{ scaleY: tilt }],
+              }}
+            >
+              <Animated.View style={[StyleSheet.absoluteFill, !still && swirlMotion.turning]}>
+                <Image
+                  source={swirl}
+                  contentFit="contain"
+                  accessible={false}
+                  style={StyleSheet.absoluteFill}
+                />
+              </Animated.View>
+            </View>
+          )}
+          {/* A thin line of light from one story to the next, with a little star
+              halfway; gold where the story before it has been read. */}
           {spots.slice(1).map((spot, i) => {
             const from = at(spots[i]!);
             const to = at(spot);
             const done = read.includes(galaxyStars[i]!.story);
-            return [0.2, 0.35, 0.5, 0.65, 0.8].map((t) => (
-              <View
-                key={`${i}-${t}`}
-                pointerEvents="none"
-                style={[
-                  styles.trail,
-                  done && styles.trailLit,
-                  {
-                    left: from.left + (to.left - from.left) * t - 2,
-                    top: from.top + (to.top - from.top) * t - 2,
-                  },
-                ]}
-              />
-            ));
+            const length = Math.hypot(to.left - from.left, to.top - from.top);
+            const angle = Math.atan2(to.top - from.top, to.left - from.left);
+            const midX = (from.left + to.left) / 2;
+            const midY = (from.top + to.top) / 2;
+            const twinkle = Math.max(8, unit * 0.22);
+            return (
+              <View key={i} pointerEvents="none" style={StyleSheet.absoluteFill}>
+                <View
+                  style={[
+                    styles.line,
+                    done && styles.lineLit,
+                    {
+                      left: midX - length / 2,
+                      top: midY - 1,
+                      width: length,
+                      transform: [{ rotate: `${angle}rad` }],
+                    },
+                  ]}
+                />
+                <Text
+                  style={[
+                    styles.lineStar,
+                    done && styles.lineStarLit,
+                    {
+                      left: midX - twinkle / 2,
+                      top: midY - twinkle * 0.62,
+                      width: twinkle,
+                      fontSize: twinkle,
+                      lineHeight: twinkle * 1.2,
+                    },
+                  ]}
+                >
+                  ✦
+                </Text>
+              </View>
+            );
           })}
           {galaxyStars
             .map((star, i) => ({ star, i, spot: spots[i]! }))
@@ -260,6 +298,8 @@ interface LumiverseProps {
   readonly fill?: boolean;
   /** Leave out the progress bar and the tap hint, for a page that shows its own. */
   readonly bare?: boolean;
+  /** A turning galaxy to show in the middle in place of the painted spiral, given a box 60% as wide. */
+  readonly galaxy?: React.ReactNode;
 }
 
 /** The Lumiverse spiral, painted by scripts/crew/lumiverse-swirl.py. */
@@ -316,7 +356,8 @@ function Planet({
           accessible={false}
           style={[
             StyleSheet.absoluteFill,
-            { opacity: done || isNext ? 1 : star.ready ? 0.7 : 0.35 },
+            !(done || isNext) && styles.faded,
+            !star.ready && styles.waiting,
           ]}
         />
         <View pointerEvents="none" style={styles.glass} />
@@ -324,9 +365,13 @@ function Planet({
       {done && (
         <View
           pointerEvents="none"
-          style={[styles.badge, styles.check, { width: badge, height: badge, borderRadius: badge }]}
+          style={[
+            styles.badge,
+            styles.starBadge,
+            { width: badge, height: badge, borderRadius: badge },
+          ]}
         >
-          <Text style={[styles.badgeMark, { fontSize: badge * 0.62 }]}>✓</Text>
+          <Text style={[styles.starMark, { fontSize: badge * 0.66 }]}>★</Text>
         </View>
       )}
       {isNext && (
@@ -479,14 +524,6 @@ const styles = StyleSheet.create({
   filling: { flex: 1, maxWidth: undefined, alignSelf: 'stretch' },
   galaxyWindow: { width: '100%', overflow: 'hidden', borderRadius: 20 },
 
-  trail: {
-    position: 'absolute',
-    width: 4,
-    height: 4,
-    borderRadius: 2,
-    backgroundColor: 'rgba(235, 240, 255, 0.25)',
-  },
-  trailLit: { backgroundColor: '#ffe9b8', boxShadow: `0 0 6px 1px ${gold}` },
   sparkle: {
     position: 'absolute',
     width: 4,
@@ -537,12 +574,28 @@ const styles = StyleSheet.create({
   },
   badge: {
     position: 'absolute',
-    right: '-6%',
-    bottom: '-2%',
+    bottom: '-14%',
     alignItems: 'center',
     justifyContent: 'center',
   },
-  check: { backgroundColor: '#2a1d5c', borderWidth: 2, borderColor: gold },
+  starBadge: {
+    backgroundColor: '#f6b93b',
+    borderWidth: 2,
+    borderColor: '#fff0b8',
+    boxShadow: `0 0 10px 2px rgba(255, 200, 80, 0.8)`,
+  },
+  starMark: { color: '#fff6d8', fontWeight: '800' },
+  // Stories still ahead: grey glass over a faded picture.
+  faded: { opacity: 0.75, filter: 'grayscale(0.75) brightness(0.85)' },
+  waiting: { opacity: 0.4 },
+  line: {
+    position: 'absolute',
+    height: 2,
+    backgroundColor: 'rgba(210, 200, 255, 0.35)',
+  },
+  lineLit: { backgroundColor: '#ffe3a0', boxShadow: `0 0 6px 1px ${gold}` },
+  lineStar: { position: 'absolute', textAlign: 'center', color: 'rgba(230, 225, 255, 0.6)' },
+  lineStarLit: { color: '#fff3cf', textShadowColor: gold, textShadowRadius: 6 },
   play: {
     position: 'absolute',
     alignItems: 'center',
