@@ -24,7 +24,7 @@ const step1: PageTexts = [
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
   'Dear {name}, I had some birthday money. I spent ALL of it on a trumpet! PARP! Love, Rudy!!!',
-  'A sign on a shop: BRING US SOMETHING, AND TAKE SOMETHING ELSE! From Mrs. Ledgerly.',
+  'A sign on a shop: SWAP HERE! BRING US SOMETHING, AND TAKE SOMETHING ELSE! From Mrs. Ledgerly.',
   'Dear Rudy, here’s a big, warm coat for you. Don’t take it off until it’s really summer! Love, Great-Aunt Muffle.',
   'Hello, everyone! I’m a swallow. That’s a bird, and I come here every summer. Is it summer yet? Am I too early? Love, Zippa.',
   'Dear {name}, I saw a summer bird!!! So it must be summer!!! I don’t need my coat now!!! Rudy',

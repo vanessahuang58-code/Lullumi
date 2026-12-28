@@ -29,7 +29,7 @@ const step2: PageTexts = [
   'He eats some grass. He doesn’t look at what he’s doing. “MY STRIPES!” shouts Dinsdale the pony. He made neat stripes in that grass!',
   '“You ate my stripes! You made a mess!” says Dinsdale. “I didn’t see. I was looking at me,” says Octavian. “Hmph! I’ll get you for that!”',
   'Here comes Mr Haybarrow. He’s a raccoon with a cart. “I can help you get him,” he says. “Just put on this harness and pull my cart.”',
-  '“Yes!” says Dinsdale. “Wait,” says {name}. “What does this small print say?” “I don’t read tiny words,” says Dinsdale.',
+  '“Yes!” says Dinsdale. “Wait,” says {name}. “Look, his paper has small print!” “I don’t read tiny words,” says Dinsdale.',
   '“Go!” shouts Mr Haybarrow. Dinsdale runs after Octavian, and the cart goes bump, bump, bump. Run, Octavian!',
   '“Look at my thin legs go!” says Octavian. “They’re so FAST!” Dinsdale can’t keep up. He has to pull a cart!',
   'Then SNAG! Octavian runs under a willow tree. His antlers get stuck in the branches. He can’t get out!',

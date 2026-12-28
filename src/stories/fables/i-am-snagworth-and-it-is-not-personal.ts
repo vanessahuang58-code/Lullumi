@@ -28,7 +28,7 @@ const step2: PageTexts = [
   'We put it all in one little boat. “Just one boat?” asked {name} from the jetty. We didn’t listen.',
   'Wobble, wobble… GLUG! It was too heavy. The boat tipped over! We all got out. We were safe, but so wet.',
   'But the pennies went down in the sea. The shiny things did too. And so did my coats. They’re all gone!',
-  'Esmé’s pennies came from a squirrel. Now she can’t pay them back! So she hides all day.',
+  'Esmé borrowed the pennies from a squirrel. Now she can’t pay them back! So she hides all day.',
   'Pelham looks at the sea all day long. He’s looking for his shiny things.',
   'And I grab every coat that goes by. Snag! Is it mine? No. I just want to find my coats.',
   'Snag! Now I got {name}’s sock. “You lost your coats,” says {name}. “But look what you have now!” I have berries!',

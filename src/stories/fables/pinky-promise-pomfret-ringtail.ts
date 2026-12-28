@@ -26,7 +26,7 @@ const step2: PageTexts = [
   'They’re off to the fair! {name} has two friends. “Pinky promise, paws together! Friends forever, any weather!”',
   'Pomfret’s a raccoon. He has bows on his tail. He gets one for each promise he makes without fail.',
   'Nettlebee’s a hedgehog. She’s prickly and round. She helps every small thing in trouble she’s found.',
-  'A bug’s on its back, so she flips it right through. Then, squeak! In a puddle, there’s somebody new!',
+  'A bug’s on its back, so she flips it right through. Then, squeak! There’s an ant in a puddle, too!',
   'It’s Antsy the ant! {name} helps her get dry. “I’ll help you one day!” says the ant. “Bye-bye!”',
   'They walk through the wood, and they all sing together, “Pinky promise! Friends forever, any weather!”',
   'THUMP! Here’s a bear! She has one slipper on. “Sniff, sniff!” says the bear. “My other one’s gone!”',
