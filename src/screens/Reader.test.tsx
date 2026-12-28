@@ -126,12 +126,11 @@ async function pastHero() {
   if (next) fireEvent.click(next);
 }
 
-/** Has the child read every page aloud, on the cover of a book that keeps its reading help folded away. */
+/** Has the child read every page aloud, as a grown-up sets it in Settings. */
 async function readEveryPage() {
-  fireEvent.click(screen.getByRole('button', { name: /Reading help/ }));
-  const everyPage = screen.getByRole('radio', { name: 'Every page' });
-  fireEvent.click(everyPage);
-  await waitFor(() => expect(everyPage.getAttribute('aria-checked')).toBe('true'));
+  await act(async () => {
+    await saveElsewhere({ readAloud: 'every' });
+  });
 }
 
 async function openInSpanish(name: string) {
@@ -285,10 +284,8 @@ describe('Reader', () => {
     renderReader('collected-clouds');
     await pastHero();
     const open = await screen.findByRole('button', { name: /Open the book/ });
-    fireEvent.click(screen.getByRole('button', { name: /Reading help/ }));
-    fireEvent.click(screen.getByText('Sometimes'));
     await act(async () => {
-      await saveElsewhere({ grade: '2', wordHelp: false });
+      await saveElsewhere({ grade: '2', wordHelp: false, readAloud: 'some' });
     });
     fireEvent.click(open);
     await screen.findByRole('button', { name: 'Next page' });
@@ -577,28 +574,13 @@ describe('Reader', () => {
     expect(await screen.findByText(words(/^Bump! The shelf wobbles/))).toBeTruthy();
   });
 
-  it('stops asking about reading help after two books with the same choices, and keeps them', async () => {
-    const box = () => screen.queryByRole('button', { name: /Reading help/ });
-    /** Opens a book whose cover asks, with what `pick` changes first. */
-    async function openOne(pick?: () => Promise<void>) {
-      renderReader('collected-clouds');
-      await pastHero();
-      expect(box()).toBeTruthy();
-      await pick?.();
-      fireEvent.click(screen.getByRole('button', { name: /Open the book/ }));
-      await screen.findByRole('button', { name: 'Close the book' });
-      cleanup();
-    }
+  it('asks no reading help questions on a book’s cover', async () => {
     save('reader-settings', { name: 'Mia' });
-    await openOne();
-    // Different choices start the count again.
-    await openOne(readEveryPage);
-    await openOne();
-
     renderReader('collected-clouds');
     await pastHero();
-    expect(box()).toBeNull();
-    expect(loadSaved('reader-settings')).toMatchObject({ readAloud: 'every' });
+    await screen.findByRole('button', { name: /Open the book/ });
+    expect(screen.queryByRole('button', { name: /Reading help/ })).toBeNull();
+    expect(screen.queryByRole('radio', { name: /Every page/ })).toBeNull();
   });
 
   it('reads every page aloud at night, and asks no questions in Just listen', async () => {
@@ -754,14 +736,12 @@ describe('Reader', () => {
     const drawings = (name: keyof typeof dinosaur.pieces) =>
       document.querySelectorAll(`img[src*="${dinosaur.pieces[name]}"]`).length;
 
-    it('makes the hero first, then offers every reading choice, then shows them in the pictures', async () => {
+    it('makes the hero first, then opens the book, then shows them in the pictures', async () => {
       renderReader('dinosaur-who-ate-the-homework');
       await makeHero();
       expect(await screen.findByText(/Starring Arya/)).toBeTruthy();
-      expect(screen.getByText('School grade')).toBeTruthy();
-      expect(screen.getByRole('radio', { name: /Harder/ })).toBeTruthy();
-      fireEvent.click(screen.getByRole('button', { name: /Reading help/ }));
-      expect(screen.queryByRole('button', { name: /Reading help/ })).toBeNull();
+      // Reading choices are the grown-up's, in Settings, not on the cover.
+      expect(screen.queryByText('School grade')).toBeNull();
       fireEvent.click(screen.getByRole('button', { name: /Open the book/ }));
       expect(drawings('hair-braids-dark')).toBeGreaterThan(0);
     });

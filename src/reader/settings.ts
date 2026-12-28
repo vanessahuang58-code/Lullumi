@@ -119,8 +119,6 @@ export class ReaderSettings extends Entity {
   readonly readAloudAtBedtime: boolean = false;
   /** How long a bedtime page rests after the narrator before the next one opens. */
   readonly pageRest: PageRest = 'normal';
-  /** How many books were started since the reading help last changed; it stays once covers stop asking. */
-  readonly sameHelp: number = 0;
   /** "Repeat after me": how much is read at a time, and how long the child has to say it. */
   readonly echoSize: EchoSize = 'few';
   readonly echoWait: EchoWait = 'normal';
@@ -158,7 +156,6 @@ export class ReaderSettings extends Entity {
         readAloudAtBedtime: input.readAloudAtBedtime,
       }),
       ...(pageRests.includes(input.pageRest!) && { pageRest: input.pageRest }),
-      ...(Number.isInteger(input.sameHelp) && { sameHelp: input.sameHelp }),
       ...(echoSizes.includes(input.echoSize!) && { echoSize: input.echoSize }),
       ...(echoWaits.includes(input.echoWait!) && { echoWait: input.echoWait }),
       ...(typeof input.echoAsked === 'boolean' && { echoAsked: input.echoAsked }),
@@ -201,19 +198,8 @@ export type ReaderSettingsValues = Pick<
   | 'echoAsked'
 >;
 
-/** After this many books in a row with the same reading help, covers stop asking about it. */
-const sameHelpToSettle = 2;
-
-/** Whether covers still show the reading help box; once settled, it changes only in Settings. */
-export function asksReadingHelp({ sameHelp }: Pick<ReaderSettings, 'sameHelp'>): boolean {
-  return sameHelp < sameHelpToSettle;
-}
-
 /** The choices in the reading help box. */
 export type ReadingHelpValues = Omit<ReaderSettingsValues, keyof ChildSettings | 'bookLook'>;
-
-/** With the count that only `saveReadingHelp` and `countBookStarted` write. */
-type SavedSettings = ReaderSettingsValues & Pick<ReaderSettings, 'sameHelp'>;
 
 /** The child's part of the settings, which setup asks for. */
 export type ChildSettings = Pick<ReaderSettings, 'name' | 'nameSound' | 'grade' | 'words'>;
@@ -221,37 +207,28 @@ export type ChildSettings = Pick<ReaderSettings, 'name' | 'nameSound' | 'grade' 
 const settingsName = 'reader-settings';
 
 export const getReaderSettings = new Endpoint(
-  async () => ({ id: 'reader' as const, ...loadSaved<SavedSettings>(settingsName) }),
+  async () => ({ id: 'reader' as const, ...loadSaved<ReaderSettingsValues>(settingsName) }),
   { schema: ReaderSettings, name: 'getReaderSettings' },
 );
 
 /** Saves the changes to what is saved now, and keeps the rest. */
-function changeSaved(change: (sameHelp: number) => Partial<SavedSettings>) {
-  const saved = loadSaved<Partial<SavedSettings>>(settingsName);
-  const values = { ...saved, ...change(saved?.sameHelp ?? 0) };
+function changeSaved(changes: Partial<ReaderSettingsValues>) {
+  const saved = loadSaved<Partial<ReaderSettingsValues>>(settingsName);
+  const values = { ...saved, ...changes };
   save(settingsName, values);
   return { id: 'reader', ...values };
 }
 
 /** Saves the settings given and keeps the rest, so setup and each page change only their own. */
 export const saveReaderSettings = new Endpoint(
-  async (changes: Partial<ReaderSettingsValues>) => changeSaved(() => changes),
+  async (changes: Partial<ReaderSettingsValues>) => changeSaved(changes),
   { schema: ReaderSettings, name: 'saveReaderSettings', sideEffect: true },
 );
 
-/** Saves changes to the reading help. Until it has settled, the count of books starts over. */
+/** Saves changes to the reading help, which grown-ups set in Settings. */
 export const saveReadingHelp = new Endpoint(
-  async (changes: Partial<ReadingHelpValues>) =>
-    changeSaved((sameHelp) =>
-      asksReadingHelp({ sameHelp }) ? { ...changes, sameHelp: 0 } : changes,
-    ),
+  async (changes: Partial<ReadingHelpValues>) => changeSaved(changes),
   { schema: ReaderSettings, name: 'saveReadingHelp', sideEffect: true },
-);
-
-/** Counts a book started from a cover that showed the reading help box. */
-export const countBookStarted = new Endpoint(
-  async () => changeSaved((sameHelp) => ({ sameHelp: sameHelp + 1 })),
-  { schema: ReaderSettings, name: 'countBookStarted', sideEffect: true },
 );
 
 /**

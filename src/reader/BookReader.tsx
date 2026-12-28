@@ -67,22 +67,17 @@ import { readerWords } from './readerWords';
 import { keepUnscrolled } from './keepUnscrolled';
 import { MovingPicture } from './MovingPicture';
 import { ReadAloudTurn } from './ReadAloudTurn';
-import { ReadingHelpSettings } from './ReadingHelpSettings';
 import { echoGlow, RepeatAfterMe, type EchoPhase } from './RepeatAfterMe';
 import { Question } from './Question';
 import {
-  asksReadingHelp,
   bookLookOf,
-  countBookStarted,
   getBookmark,
   getReaderSettings,
   pageRestMs,
   pageWaits,
   saveBookmark,
   saveReaderSettings,
-  saveReadingHelp,
   type ReaderSettingsValues,
-  type ReadingHelpValues,
   nameMaxLength,
   nameSoundOf,
   type NameSound,
@@ -229,7 +224,6 @@ function BookFlow({
   const [changes, setChanges] = useState<Partial<ReaderSettingsValues>>({});
   const hero = { ...settings, ...changes };
   // Reading help knows English words only.
-  const askHelp = language === 'en' && asksReadingHelp(settings);
   const [place, setPlace] = useState<Place>({ at: startAt });
   const [progress, setProgress] = useState<Progress>({ picks: [], keptGoing: false });
   /** Steps whose page the child has read aloud (or skipped), so they turn freely now. */
@@ -293,7 +287,6 @@ function BookFlow({
 
   function open(heroName: string, from: number, picks: readonly number[]) {
     keepHero(heroName);
-    if (askHelp && from === 0) void ctrl.fetch(countBookStarted);
     setProgress({
       picks: withStoryPicks(story, questions, picks),
       keptGoing: restAt >= 0 && from > restAt,
@@ -393,9 +386,6 @@ function BookFlow({
           void ctrl.fetch(saveReaderSettings, { nameSound });
         }}
         known={settings.name !== ''}
-        askHelp={askHelp}
-        // Saved at once, so Settings opened from here shows the same.
-        onHelpChange={(help) => void ctrl.fetch(saveReadingHelp, help)}
         resumeAt={resumeAt}
         night={night}
         afterHero={startAt === 'hero'}
@@ -1007,8 +997,6 @@ function Cover({
   onHeroChange,
   onNameSound,
   known,
-  askHelp,
-  onHelpChange,
   resumeAt,
   night,
   afterHero,
@@ -1023,9 +1011,6 @@ function Cover({
   readonly onNameSound: (nameSound: NameSound | null) => void;
   /** Setup or an earlier book already saved the child's name, so the cover doesn't ask again. */
   readonly known: boolean;
-  /** Whether the reading help box shows. */
-  readonly askHelp: boolean;
-  readonly onHelpChange: (changes: Partial<ReadingHelpValues>) => void;
   /** The step a bookmark saved, or 0 for none. */
   readonly resumeAt: number;
   readonly night: boolean;
@@ -1042,8 +1027,6 @@ function Cover({
   const { story } = book;
   const copy = readerWords[book.language ?? 'en'];
   const [changing, setChanging] = useState(!known);
-  /** Whether the reading help is open, in a book that keeps it folded away. */
-  const [helping, setHelping] = useState(false);
   const ready = hero.name.trim().length > 0;
   const kindWords = useKindWords({
     text: hero.name,
@@ -1106,9 +1089,6 @@ function Cover({
       />
     </>
   );
-  const help = askHelp ? (
-    <ReadingHelpSettings onCover settings={hero} onChange={onHelpChange} />
-  ) : null;
   const buttons = (
     <Inline gap="3" wrap="wrap">
       {resumeAt > 0 ? (
@@ -1158,20 +1138,6 @@ function Cover({
               </Button>
             </Inline>
             {about}
-            {reading}
-            {helping ? (
-              help
-            ) : help ? (
-              <Button
-                variant="outline"
-                tone="neutral"
-                size="lg"
-                style={styles.start}
-                onPress={() => setHelping(true)}
-              >
-                👆 Reading help
-              </Button>
-            ) : null}
             {buttons}
           </TwoSides>
         </Stack>
@@ -1218,7 +1184,6 @@ function Cover({
             </Button>
           </Inline>
         )}
-        {help}
         {buttons}
       </Stack>
     </Page>
@@ -1326,7 +1291,6 @@ function Ending({
 const styles = StyleSheet.create({
   fill: { flex: 1 },
   blurb: { flex: 1 },
-  start: { alignSelf: 'flex-start' },
   // Plain lettering, not the display face: a child just learning to read reads this.
   ask: { fontSize: 24, lineHeight: 32, textAlign: 'center' },
   won: { fontFamily: playful, fontSize: 20, lineHeight: 26 },

@@ -94,14 +94,15 @@ describe('GrownUps', () => {
     expect(nasa!.getAttribute('href')).toMatch(/^https:\/\/.*nasa\.gov/);
   });
 
-  it('changes the reading help, and books’ covers still don’t ask about it', async () => {
-    save('reader-settings', { name: 'Mia', sameHelp: 2 });
+  it('changes the reading help, starting from our pick', async () => {
+    save('reader-settings', { name: 'Mia' });
     renderPage();
     answer('36');
-    fireEvent.click(await screen.findByRole('radio', { name: 'Every page' }));
-    await waitFor(() =>
-      expect(loadSaved('reader-settings')).toMatchObject({ readAloud: 'every', sameHelp: 2 }),
-    );
+    expect(
+      (await screen.findByRole('radio', { name: 'Off ⭐ our pick' })).getAttribute('aria-checked'),
+    ).toBe('true');
+    fireEvent.click(screen.getByRole('radio', { name: 'Every page' }));
+    await waitFor(() => expect(loadSaved('reader-settings')).toMatchObject({ readAloud: 'every' }));
   });
 
   it('shows the notes, with where to get help after a worry, and marks them seen', async () => {
