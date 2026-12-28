@@ -801,7 +801,7 @@ export const library: readonly LibraryEntry[] = [
     mood: 'bedtime',
     genre: 'sleepy',
     blurb:
-      'Every night Grandma Hoo the owl reads bedtime stories to the forest babies, but tonight she can’t find her reading glasses anywhere. You, Lumi and Dream go on a quiet, moonlit search.',
+      'Every night Grandma Hoo the owl reads bedtime stories to the forest babies, but tonight she can’t find her reading glasses anywhere. You and Lumi go on a quiet, moonlit search.',
     pages: 12,
     load: () => import('./starter/owl-who-read-bedtime-stories'),
   },
