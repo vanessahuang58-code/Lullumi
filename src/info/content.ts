@@ -1,3 +1,5 @@
+import type { Mood } from '@/stories/catalog';
+
 /** The words on the pages about Lullumi. First drafts: change them here. */
 
 /** The first things a new parent asks: these are on the front page too. */
@@ -168,14 +170,34 @@ export const starringBooks: readonly string[] = [
   'journey-of-a-raindrop',
 ];
 
-/** Books that show what Lullumi's stories are like, by their ids in the library. */
-export const exampleBooks: readonly string[] = [
-  'night-the-stars-fell-down',
-  'collected-clouds',
-  'forest-that-forgot-to-glow',
-  'moon-who-lost-her-slippers',
-  'secret-tunnel-under-the-garden',
-  'dinosaur-who-ate-the-homework',
-  'haunted-house-pumpkin-street',
-  'cloud-that-followed-lumi',
-];
+/** Each half of our world's shelf, in order: painted books that look different from their neighbors. */
+export const worldBooks: Readonly<Record<Mood, readonly string[]>> = {
+  bedtime: [
+    'forest-that-forgot-to-glow',
+    'night-the-stars-fell-down',
+    'moon-who-lost-her-slippers',
+    'cloud-that-followed-lumi',
+    'mermaid-who-lost-her-voice',
+    'ten-moons-sleeping',
+    'rapunzel-and-the-comet-tower',
+    'hazel-hears-a-tiny-something',
+    'moon-garden-tea-party',
+    'does-a-penguin-wear-pajamas',
+    'somebody-took-the-moons-spoon',
+    'slowest-boat-in-the-world',
+  ],
+  daytime: [
+    'haunted-house-pumpkin-street',
+    'dinosaur-who-ate-the-homework',
+    'collected-clouds',
+    'secret-tunnel-under-the-garden',
+    'jack-and-the-starstalk',
+    'rocket-that-forgot-how-to-land',
+    'kite-that-pulled-us-across-the-sea',
+    'quiet-fox-knows-where-the-acorn-is',
+    'who-else-fits-in-the-teacup-boat',
+    'hats-on-a-hippo',
+    'camel-and-the-moving-oasis',
+    'secret-garden-kingdom',
+  ],
+};

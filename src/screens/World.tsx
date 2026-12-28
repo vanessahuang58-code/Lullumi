@@ -1,7 +1,7 @@
 import { Button, Inline, Stack, Text } from '@reactive/silk-native';
 import { Link } from 'expo-router';
 
-import { exampleBooks, world } from '@/info/content';
+import { world, worldBooks } from '@/info/content';
 import { moodList, stories } from '@/stories/catalog';
 import { ShelfRow } from '@/stories/ShelfRow';
 import { CloudCastle } from '@/ui/CloudCastle';
@@ -9,9 +9,9 @@ import { Galaxy } from '@/ui/Galaxy';
 import { GlowHeading } from '@/ui/GlowHeading';
 import { InfoPage } from '@/ui/InfoPage';
 
-const examples = stories.filter((story) => exampleBooks.includes(story.id));
+const byId = new Map(stories.map((story) => [story.id, story]));
 
-/** Lullumi's world by night and by day, each with a few books ready to open. */
+/** Lullumi's world by night and by day, each with a shelf of books ready to open. */
 export function World() {
   return (
     <InfoPage title="Step into our world" wide>
@@ -31,14 +31,17 @@ export function World() {
           </Text>
           <ShelfRow
             name="Stories to open"
-            books={examples.filter((story) => story.mood === mood).map((story) => ({ story }))}
+            books={worldBooks[mood].flatMap((id) => {
+              const story = byId.get(id);
+              return story ? [{ story }] : [];
+            })}
           />
         </Stack>
       ))}
       <Inline justify="center">
         <Link href="/library" asChild>
           <Button tone="accent" variant="soft" size="lg">
-            📚 See every story
+            📚 See more stories
           </Button>
         </Link>
       </Inline>
