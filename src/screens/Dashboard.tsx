@@ -7,7 +7,7 @@ import type { Account } from '@/account/session';
 import { sceneFor } from '@/dashboard/arch';
 import { ParentControls, QuickSettings } from '@/dashboard/Corners';
 import { FamilyPage } from '@/dashboard/FamilyPage';
-import { FloatingPlace, glowing, inked } from '@/dashboard/FloatingPlace';
+import { FloatingPlace, lettering } from '@/dashboard/FloatingPlace';
 import { OnMyPlanet } from '@/dashboard/OnMyPlanet';
 import { dashboard, openPlaces, timePlaces, type Floating } from '@/dashboard/places';
 import { StarCount } from '@/dashboard/StarCount';
@@ -69,7 +69,7 @@ function MyPlanet({ account, time }: { readonly account: Account; readonly time:
           time={time}
           index={i}
           at={scene.spots[i]!}
-          width={scene.place * (i === 3 ? 1.1 : 1)}
+          width={scene.place * (place.only === time ? 1.12 : 1)}
           wakes={place.only === other ? wakes : undefined}
           onAsleep={() => showHint(`${place.title} is asleep. It wakes up at ${wakes}!`)}
         />
@@ -119,7 +119,7 @@ function Name({ account, time }: { readonly account: Account; readonly time: Tim
     <Text
       role="heading"
       numberOfLines={1}
-      style={[styles.name, wide && styles.wideName, time === 'night' ? glowing('#ffb95c') : inked]}
+      style={[styles.name, wide && styles.wideName, lettering(time, wide ? 58 : 34, '#ffb95c')]}
     >
       {name}
     </Text>

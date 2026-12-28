@@ -19,20 +19,20 @@ export interface Scene {
 
 /** A tall window's places, from the lowest on the left, over the top, to the lowest on the right. */
 const columns = [
-  [0.21, 0.545],
-  [0.2, 0.425],
-  [0.24, 0.3],
-  [0.5, 0.195],
-  [0.76, 0.3],
-  [0.8, 0.425],
-  [0.79, 0.545],
+  [0.21, 0.52],
+  [0.21, 0.4],
+  [0.24, 0.28],
+  [0.5, 0.165],
+  [0.76, 0.28],
+  [0.79, 0.4],
+  [0.78, 0.52],
 ] as const;
 
 /** The child on a planet with the places in an arch over them, the way Vanessa picked it (12-28). */
 export function sceneFor(width: number, height: number): Scene {
   const middle = width / 2;
   if (height > width) {
-    const place = Math.min(width * 0.44, height * 0.215);
+    const place = Math.min(width * 0.49, height * 0.24);
     return {
       planet: { size: Math.max(width * 2.1, height * 0.8), top: height * 0.79 },
       arch: { x: middle, y: height * 0.55, across: width * 0.37, up: height * 0.35 },
@@ -48,11 +48,11 @@ export function sceneFor(width: number, height: number): Scene {
   return {
     planet: { size: Math.max(width * 1.35, height * 1.9), top: height * 0.8 },
     arch: { x: middle, y, across, up },
-    spots: Array.from({ length: 7 }, (_, i) => {
-      const turn = Math.PI * (1.02 + (i / 6) * 0.96);
+    spots: Array.from({ length: columns.length }, (_, i) => {
+      const turn = Math.PI * (1.02 + (i / (columns.length - 1)) * 0.96);
       return { x: middle + Math.cos(turn) * across, y: y + Math.sin(turn) * up };
     }),
-    place: Math.min(across * 0.47, height * 0.335),
+    place: Math.min(across * 0.55, height * 0.39),
     feet: { x: middle, y: height * 0.86 },
     child: height * 0.46,
   };

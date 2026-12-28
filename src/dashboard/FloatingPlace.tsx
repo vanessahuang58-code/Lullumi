@@ -40,7 +40,10 @@ export function FloatingPlace({
   const still = useReducedMotion();
   const asleep = wakes !== undefined;
   const night = time === 'night';
-  const letters = Math.max(17, width * (width > 220 ? 0.142 : 0.13));
+  const letters = Math.max(19, width * 0.142);
+  // A phone's rows are close together.
+  const symbol = letters * (width > 220 ? 2.1 : 1.75);
+  const small = Math.max(13, letters * 0.56);
   const height = width * 0.72;
   const tilt = -14 + (index - 3) * 5;
   return (
@@ -48,6 +51,8 @@ export function FloatingPlace({
       style={[
         styles.spot,
         { width, height, left: at.x - width / 2, top: at.y - height / 2 },
+        // A higher one is in front, so no cloud covers the name above it.
+        { zIndex: 1000 - Math.round(at.y) },
         !still && across[index % across.length],
       ]}
     >
@@ -91,13 +96,13 @@ export function FloatingPlace({
             <Image
               source={place.icon[time]}
               accessible={false}
-              style={[{ width: letters * 1.45, height: letters * 1.45 }, asleep && styles.dim]}
+              style={[{ width: symbol, height: symbol }, asleep && styles.dim]}
             />
             <Text
               style={[
                 styles.name,
                 { fontSize: letters, lineHeight: letters * 1.24 },
-                night ? glowing(place.glow) : inked,
+                lettering(time, letters, place.glow),
                 asleep && styles.dim,
               ]}
             >
@@ -107,8 +112,8 @@ export function FloatingPlace({
               <Text
                 style={[
                   styles.name,
-                  { fontSize: Math.max(13, letters * 0.56), lineHeight: letters * 0.8 },
-                  night ? glowing(place.glow) : inked,
+                  { fontSize: small, lineHeight: letters * 0.8 },
+                  lettering(time, small, place.glow),
                 ]}
               >
                 {`Zzz… ${wakes}`}
@@ -121,31 +126,35 @@ export function FloatingPlace({
   );
 }
 
-/** Lit letters: a dark edge to read them by, then their own color of light. */
-export const glowing = (light: string) =>
-  Platform.select<TextStyle & { textShadow?: string }>({
+/** A crisp border round letters, drawn as copies of them in a circle. */
+const bordered = (color: string, thick: number) =>
+  Array.from({ length: 16 }, (_, i) => {
+    const turn = (i / 16) * 2 * Math.PI;
+    return `${(Math.cos(turn) * thick).toFixed(2)}px ${(Math.sin(turn) * thick).toFixed(2)}px 0 ${color}`;
+  }).join(', ');
+
+/**
+ * Letters that read over anything (Vanessa, 12-28: "a little border around
+ * these words"): white with a dark border and their own light at night, violet
+ * with a white border by day.
+ */
+export function lettering(time: TimeOfDay, size: number, light: string) {
+  const [color, edge, shine] =
+    time === 'night' ? ['#ffffff', '#1f0d5c', light] : ['#432893', '#ffffff', '#ffffff'];
+  return Platform.select<TextStyle & { textShadow?: string }>({
     web: {
-      color: '#ffffff',
-      textShadow: `0 0 3px #1a0c4a, 0 1px 6px #1a0c4a, 0 0 12px ${light}, 0 0 24px ${light}, 0 0 40px ${light}`,
+      color,
+      textShadow: `${bordered(edge, Math.max(1.8, size * 0.115))}, 0 0 14px ${shine}, 0 0 28px ${shine}`,
     },
+    // A phone app can only draw one soft shadow.
     default: {
-      color: '#ffffff',
-      textShadowColor: light,
+      color,
+      textShadowColor: edge,
       textShadowOffset: { width: 0, height: 0 },
-      textShadowRadius: 12,
+      textShadowRadius: 6,
     },
   });
-
-/** The same on a white cloud: deep violet, with white light round it. */
-export const inked = Platform.select<TextStyle & { textShadow?: string }>({
-  web: { color: '#432893', textShadow: '0 0 4px #fff, 0 0 10px #fff, 0 0 20px #fff' },
-  default: {
-    color: '#432893',
-    textShadowColor: '#ffffff',
-    textShadowOffset: { width: 0, height: 0 },
-    textShadowRadius: 10,
-  },
-});
+}
 
 const styles = StyleSheet.create({
   spot: { position: 'absolute' },
@@ -153,8 +162,8 @@ const styles = StyleSheet.create({
   button: { flex: 1, alignItems: 'center', justifyContent: 'center' },
   // Room for the light round the letters.
   words: { alignItems: 'center', width: '130%' },
-  name: { fontFamily: playful, fontWeight: 600, textAlign: 'center' },
-  dim: { opacity: 0.62 },
+  name: { fontFamily: playful, fontWeight: 700, textAlign: 'center' },
+  dim: { opacity: 0.78 },
   pale: { opacity: 0.6 },
 });
 

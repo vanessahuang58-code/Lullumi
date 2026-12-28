@@ -1,17 +1,24 @@
 import characterIcon from '@/assets/dashboard/character.svg';
 import companionsIcon from '@/assets/dashboard/companions.svg';
+import companionsLit from '@/assets/dashboard/companions-night.svg';
 import companionsInk from '@/assets/dashboard/companions-day.svg';
 import gamesIcon from '@/assets/dashboard/games.svg';
+import gamesLit from '@/assets/dashboard/games-night.svg';
 import gamesInk from '@/assets/dashboard/games-day.svg';
 import libraryIcon from '@/assets/dashboard/library.svg';
+import libraryLit from '@/assets/dashboard/library-night.svg';
 import libraryInk from '@/assets/dashboard/library-day.svg';
 import makeIcon from '@/assets/dashboard/make.svg';
+import makeLit from '@/assets/dashboard/make-night.svg';
 import makeInk from '@/assets/dashboard/make-day.svg';
-import moon from '@/assets/dashboard/moon.svg';
+import moonInk from '@/assets/dashboard/moon-day.svg';
+import moonLit from '@/assets/dashboard/moon-night.svg';
 import shopIcon from '@/assets/dashboard/shop.svg';
+import shopLit from '@/assets/dashboard/shop-night.svg';
 import shopInk from '@/assets/dashboard/shop-day.svg';
 import storiesIcon from '@/assets/dashboard/stories.svg';
-import sun from '@/assets/dashboard/sun.svg';
+import sunInk from '@/assets/dashboard/sun-day.svg';
+import sunLit from '@/assets/dashboard/sun-night.svg';
 import crewCloud from '@/assets/dashboard/clouds/crew.webp';
 import dayCloud from '@/assets/dashboard/clouds/day.webp';
 import gamesCloud from '@/assets/dashboard/clouds/games.webp';
@@ -33,6 +40,9 @@ export const dashboard = '/dashboard' as const;
 /** The companion stories as planets to fly through. */
 export const storyMap = '/stories' as const;
 
+/** The books that are this child's own. */
+export const myLibrary = '/my-library' as const;
+
 /** Where the story map's tabs lead, in order; `short` names them on a phone. */
 export const places = [
   { href: storyMap, icon: storiesIcon, title: 'Stories', short: 'Stories' },
@@ -48,6 +58,7 @@ export const places = [
 export interface Floating {
   readonly title: string;
   readonly href: React.ComponentProps<typeof import('expo-router').Link>['href'];
+  /** Its symbol, bordered to stand out: dark at night, white by day. */
   readonly icon: Readonly<Record<TimeOfDay, number>>;
   readonly shape: Readonly<Record<TimeOfDay, number>>;
   /** The light round its name at night. */
@@ -56,12 +67,12 @@ export interface Floating {
   readonly only?: TimeOfDay;
 }
 
-/** The two that take turns: the one awake now has the top of the arch. */
+/** The two that take turns, each with its own books: the one awake now has the top of the arch. */
 export const timePlaces: Readonly<Record<TimeOfDay, Floating>> = {
   night: {
     title: 'Nighttime',
     href: { pathname: '/library', params: { mood: 'bedtime' } },
-    icon: { night: moon, day: moon },
+    icon: { night: moonLit, day: moonInk },
     shape: { night: nightGalaxy, day: nightCloud },
     glow: '#5aa0ff',
     only: 'night',
@@ -69,7 +80,7 @@ export const timePlaces: Readonly<Record<TimeOfDay, Floating>> = {
   day: {
     title: 'Daytime',
     href: { pathname: '/library', params: { mood: 'daytime' } },
-    icon: { night: sun, day: sun },
+    icon: { night: sunLit, day: sunInk },
     shape: { night: dayGalaxy, day: dayCloud },
     glow: '#8d8ac0',
     only: 'day',
@@ -78,38 +89,39 @@ export const timePlaces: Readonly<Record<TimeOfDay, Floating>> = {
 
 /** The places that are always open. */
 export const openPlaces = {
+  /** The child's own books; Nighttime and Daytime hold the rest. */
   library: {
-    title: 'Library',
-    href: '/library',
-    icon: { night: libraryIcon, day: libraryInk },
+    title: 'My Library',
+    href: myLibrary,
+    icon: { night: libraryLit, day: libraryInk },
     shape: { night: libraryGalaxy, day: libraryCloud },
     glow: '#8f80ff',
   },
   make: {
     title: 'Make a Story',
     href: '/make',
-    icon: { night: makeIcon, day: makeInk },
+    icon: { night: makeLit, day: makeInk },
     shape: { night: makeGalaxy, day: makeCloud },
     glow: '#ff6cc8',
   },
   games: {
     title: 'Games',
     href: '/arcade',
-    icon: { night: gamesIcon, day: gamesInk },
+    icon: { night: gamesLit, day: gamesInk },
     shape: { night: gamesGalaxy, day: gamesCloud },
     glow: '#38e0c0',
   },
   shop: {
     title: 'Star Shop',
     href: '/shop',
-    icon: { night: shopIcon, day: shopInk },
+    icon: { night: shopLit, day: shopInk },
     shape: { night: shopGalaxy, day: shopCloud },
     glow: '#ffb52e',
   },
   companions: {
     title: 'Companions',
     href: storyMap,
-    icon: { night: companionsIcon, day: companionsInk },
+    icon: { night: companionsLit, day: companionsInk },
     shape: { night: crewGalaxy, day: crewCloud },
     glow: '#c070ff',
   },
