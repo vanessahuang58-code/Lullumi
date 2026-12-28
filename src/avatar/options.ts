@@ -39,6 +39,8 @@ export interface Outfit {
   readonly own?: boolean;
   /** A dress that leaves the legs bare. */
   readonly bare?: boolean;
+  /** A gown so wide that a guitar hangs in front of it. */
+  readonly full?: boolean;
   /** A costume painted down to its own boots, so no legs or other shoes show. */
   readonly shod?: boolean;
   /** Where a child gets it, when it isn't free from the start. The builder leaves it out until then. */
@@ -71,6 +73,8 @@ export interface ShoeStyle {
   readonly box: Box;
   /** Whether they are so tall that trousers fall over them, or slim ones tuck in. */
   readonly boots?: boolean;
+  /** Whether they come with frilly socks, which trousers fall over. */
+  readonly socks?: boolean;
   /** What only shoes from the Lumi shop have: they always keep their own colours. */
   readonly sold?: {
     /** Their name in shopShoes.ts. */
