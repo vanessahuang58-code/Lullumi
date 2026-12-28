@@ -1,14 +1,5 @@
 import { useSuspense } from '@data-client/react';
-import {
-  Card,
-  Inline,
-  Pressable,
-  Slider,
-  Stack,
-  Switch,
-  Text,
-  useTheme,
-} from '@reactive/silk-native';
+import { a11yState, Card, Pressable, Slider, Stack, Text, useTheme } from '@reactive/silk-native';
 import { Image } from 'expo-image';
 import { useState } from 'react';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
@@ -73,31 +64,57 @@ function Gauge({
   );
 }
 
-/** One thing a book can ask the child to do, on or off. */
-function OnOff({
-  icon,
-  title,
-  note,
-  on,
+const joins = [
+  {
+    id: 'repeat',
+    icon: '🔁',
+    title: 'Repeat after me',
+    note: 'We say a few words, then NAME does.',
+  },
+  { id: 'aloud', icon: '🗣️', title: 'Read out loud', note: 'NAME reads some pages out loud.' },
+  { id: 'none', icon: '🎧', title: 'None', note: 'NAME just enjoys the story.' },
+] as const;
+type Join = (typeof joins)[number]['id'];
+
+/** How the child joins in: one question, one answer. */
+function JoinIn({
+  name,
+  value,
   onChange,
 }: {
-  readonly icon: string;
-  readonly title: string;
-  readonly note: string;
-  readonly on: boolean;
-  readonly onChange: (on: boolean) => void;
+  readonly name: string;
+  readonly value: Join;
+  readonly onChange: (join: Join) => void;
 }) {
+  const { accent, neutral } = useTheme().theme.semantic.color.tones;
   return (
     <Card padding="4" radius="lg">
-      <Inline gap="3" align="center" wrap="nowrap">
-        <Text style={styles.icon}>{icon}</Text>
-        <View style={styles.words}>
-          <Text role="headingSm">{title}</Text>
-          <Text role="body">{note}</Text>
-        </View>
-        <Text role="headingSm">{on ? 'On' : 'Off'}</Text>
-        <Switch accessibilityLabel={title} checked={on} onCheckedChange={onChange} />
-      </Inline>
+      <Stack gap="3" accessibilityRole="radiogroup" accessibilityLabel="Reading practice">
+        <Text role="headingSm">How should {name} join in?</Text>
+        {joins.map(({ id, icon, title, note }) => {
+          const picked = id === value;
+          return (
+            <Pressable
+              key={id}
+              accessibilityRole="radio"
+              {...a11yState({ checked: picked })}
+              onPress={() => onChange(id)}
+              style={[
+                styles.tile,
+                { borderColor: picked ? accent.solid : neutral.border },
+                picked && { backgroundColor: accent.subtle },
+              ]}
+            >
+              <Text style={styles.icon}>{icon}</Text>
+              <View style={styles.words}>
+                <Text role="headingSm">{title}</Text>
+                <Text role="bodySm">{note.replace('NAME', name)}</Text>
+              </View>
+              <Text style={styles.check}>{picked ? '✅' : ''}</Text>
+            </Pressable>
+          );
+        })}
+      </Stack>
     </Card>
   );
 }
@@ -218,8 +235,7 @@ function Folders({ phone }: { readonly phone: boolean }) {
 /** What a parent sets, beside a book page that changes with it. */
 export function ParentControls() {
   const { name } = useSuspense(getReaderSettings);
-  const [aloud, setAloud] = useState(false);
-  const [repeat, setRepeat] = useState(true);
+  const [join, setJoin] = useState<Join>('repeat');
   const [grade, setGrade] = useState(2);
   const [books, setBooks] = useState(2);
   const phone = useWindowDimensions().width < 640;
@@ -252,14 +268,14 @@ export function ParentControls() {
               ),
             )}
           </Text>
-          {repeat ? (
+          {join === 'repeat' ? (
             <View style={[styles.badge, { backgroundColor: accent.solid }]}>
               <Text role="label" style={styles.onBadge}>
                 🔁 Repeat after me
               </Text>
             </View>
           ) : null}
-          {aloud ? (
+          {join === 'aloud' ? (
             <View style={[styles.badge, { backgroundColor: accent.solid }]}>
               <Text role="label" style={styles.onBadge}>
                 🗣️ Your turn to read!
@@ -268,20 +284,7 @@ export function ParentControls() {
           ) : null}
         </View>
         <View style={[styles.gauges, !phone && styles.half]}>
-          <OnOff
-            icon="🔁"
-            title="Repeat after me"
-            note={`We say a few words, and ${name} says them back.`}
-            on={repeat}
-            onChange={setRepeat}
-          />
-          <OnOff
-            icon="🗣️"
-            title="Read out loud"
-            note={`${name} reads some pages out loud.`}
-            on={aloud}
-            onChange={setAloud}
-          />
+          <JoinIn name={name} value={join} onChange={setJoin} />
           <Gauge
             question="How hard are the words?"
             marks={gradeMarks}
@@ -330,7 +333,7 @@ const styles = StyleSheet.create({
   page: { borderRadius: 20, padding: 14, gap: 12, backgroundColor: '#fff8e7' },
   sampleTitle: { color: '#6b4f2a', textAlign: 'center' },
   wide: { width: '100%', aspectRatio: 1.9, borderRadius: 12 },
-  tall: { width: '100%', aspectRatio: 1.15, borderRadius: 12 },
+  tall: { width: '100%', aspectRatio: 1, borderRadius: 12 },
   sound: {
     position: 'absolute',
     right: 10,
@@ -342,6 +345,7 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     backgroundColor: '#fff8e7',
   },
+  check: { width: 24, fontSize: 18 },
   icon: { fontSize: 28, lineHeight: 38 },
   words: { flex: 1, gap: 2 },
   onBadge: { color: '#ffffff' },
