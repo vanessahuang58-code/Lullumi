@@ -42,6 +42,7 @@
 "Here is his mane, thin and silver as dandelion fluff.": ["f6814d9f73e4a9d42abe421df380075e"],
 "Here is the heavy black pan, ticking as it heats.": ["2bb6a830b7a516f4b3beda36141e54ca"],
 "He’s a cat, and he makes a newspaper.": ["a7d95360c32fe49e5ee8f5259df60fbf"],
+"He’s wrinkled, and he has nineteen stamps.": ["609eba55529b44c9a119060fb6bd5cbc"],
 "Huge.": ["eb8a47f3440dd9badd3dae285f2c9c1d"],
 "I feel faint!” she says.": ["dacfa5dead01bb4e3180ad3f3fa37aa7"],
 "I live under the old windmill.": ["df29b118e8b7a6df4b1054df3cb48d89"],
@@ -224,5 +225,6 @@
 "“Want to chase that stag right off the hill?": ["5f8af65a724a43c115a5dac0bcec3fd9"],
 "“We’ll rain down again someday.": ["ea757e30848464b57ee0ca45831ec1ee"],
 "“Who would like to go first?”": ["33ceebd88a884ca411a8f177099119b9"],
+"“You were mad that you were losing,” says {name}.": ["9a4c51c476c4f7f3b325a2f2e2c9a542", 0.02, "{name}."],
 "": []
 }

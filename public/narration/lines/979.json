@@ -192,6 +192,7 @@
 "{name} sees little mushrooms like stairs!": ["{name}", 0.02, "fbc37851c9304f4afc9265822944b364"],
 "“A silver pick!": ["cc62cf53d62940da92426a253039dac8"],
 "“And how big is the Big Roar?”": ["046cde0a6e8754ee135ff04127ae3ceb"],
+"“Are you hiding from the picture?” asks {name}.": ["d2d20262c8794a5847699f7747ff2f93", 0.02, "{name}."],
 "“Big feeling.": ["fb3fc02bda7fd80f43d7c289b1cb3d94"],
 "“Brave means scared and trying anyway.”": ["64f604cd913af229a17f9c691e9ec92d"],
 "“But why do rainbows come after rain?” asks {name}.": ["e0aecb9b810f79dbb73dd7175bfc4e7c", 0.02, "{name}."],

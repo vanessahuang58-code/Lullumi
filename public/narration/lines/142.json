@@ -205,6 +205,7 @@
 "{name} calls in the loudest of ways, so loud that the birds on the hedge all turn round to look, and one of them drops its worm.": ["{name}", 0.02, "a5f76ea14ea7d8308c4e3221a07b3ab4"],
 "{name} grabs binoculars for looking far.": ["{name}", 0.02, "cb8deda9a669100cd9451cf966d4339d"],
 "{name} is the helper who passes Bosco bricks, one, two, three.": ["{name}", 0.02, "68228b8303dab018d85bcca4f0503c13"],
+"{name} isn’t cross, and {name} isn’t in a hurry.": ["{name}", 0.02, "6b7543e684d9634a70459ff0a1619bc8", 0.02, "{name}", 0.02, "fcbac7eb8c3a236891fffa7aeed59b7f"],
 "{name} listens through the magic earmuffs.": ["{name}", 0.02, "67c3d976cdb5ab985e7bf8b5d3557ac4"],
 "{name} makes a mug of hot tea with honey.": ["{name}", 0.08, "3ca76202c20113afc5c59dbeec19b4b2"],
 "{name} reaches under, finds my top and pops it back on.": ["{name}", 0.02, "46e673833f9d41dacd8eff7f5ba032ca"],

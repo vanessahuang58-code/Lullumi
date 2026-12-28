@@ -246,6 +246,7 @@
 "“I can’t see the stars,” he says honestly, “but I can smell the picnic.”": ["6df10a451d48709df0afa83cf9fc9ccd"],
 "“I thought it was a furry hill!”": ["dabcde9746c049b8cea722eab804c07a"],
 "“I was the bear’s nose!”": ["46a448b057f76bbe8c6c77c82fa21755"],
+"“Let’s practice losing,” says {name}.": ["a8d464cb150c36938a7587c6c8ec6d15", 0.02, "{name}."],
 "“Me!”": ["5f3ccb0ac6cce272ed974443b4c2785a"],
 "“My squeaky wagon will spoil it,” says Jada.": ["6e53011e9ecf7fd2139671337005b947"],
 "“Nobody ever says please to me,” says the bush.": ["47b411d995699455e22f0bcbc4a7bdcd"],

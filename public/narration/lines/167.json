@@ -219,6 +219,7 @@
 "traveling": ["41c8236fa359055eeb1f44bc0a3e0063"],
 "untan[gled]": ["a11429a281a5fc41272084c7e0fa1be1"],
 "untangle-tron": ["64cab03e3e5c39b4e5217d682d7f1b04"],
+"{name} can’t go without ME.": ["{name}", 0.02, "60e7ec3758d81acbcd432d8dfec6ba2a"],
 "{name} catches the crown.": ["{name}", 0.02, "ef7b9f0f744cd9ab103410020be9de95"],
 "{name} comes to help for the whole day at Fern Hollow Dinosaur Day Care.": ["{name}", 0.02, "06361e984cbdd8bca752504f17728822"],
 "{name} has a plan: everyone carries one true thing that they really can carry.": ["{name}", 0.02, "e6c5837d5030db7936ebc6141a4a6287"],

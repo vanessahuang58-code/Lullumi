@@ -10,6 +10,7 @@
 "Afterward, everyone goes out into the sunshine to dance bhangra to the big drum, jumping, kicking and shaking their shoulders, just like farmers celebrating the harvest.": ["86d4181741b6400456dd2757a07a7c30"],
 "And a heart hug, with two hands in a heart shape, that works even from all the way across the meadow.": ["9f5752602f5d5e6a4afd72cd863d741a"],
 "And all along my back, tiny green shoots are poking up, brand new and very bendy.": ["a3774e05a47209316da5071d894d2e8d"],
+"And that’s right.": ["82c252863dee888d07ba9a4bf47052f3"],
 "And the moon tiptoed too.": ["99cb91564a275e4ef56c6869b07d4277"],
 "And up on the hill, Pepper’s tummy goes RUMBLE.": ["4d594ebdc3caad7da869184d49395b78"],
 "At the cave door, Sir Cinderwick kneels down to Spatter and Kindle.": ["d0aea9061502c3a6b78d042f68d2f3c5"],
@@ -177,6 +178,7 @@
 "Words can swing!": ["2092ad3aa1a34fe65db86476ba07a8eb"],
 "You should stay on the ground.": ["66504e0a112b7e7367ec17279859150f"],
 "You too, buzzards.": ["fb95d422477a127307fd0281f22c517e"],
+"Your arms out.": ["965c7652c660c781a2e63a4fcf7e39e3"],
 "You’re perfect here!”": ["b6551f3a9ed86e3d6d6cc4f529dac49a"],
 "[daw]dles": ["bb8da604fa947c321a837c0bf7ebecb4"],
 "[fus]terly": ["747a55bac495ca220b80c9c1ffa51603"],
@@ -262,6 +264,7 @@
 "“They picked ME!”": ["93243d153c70c4156214944b1b65077f"],
 "“Tolly, Tolly, what will you do?” asks {name}, who can already guess.": ["0738c17b0d87fdc1a1eb266bfcfcbf63", 0.02, "{name}", 0.15, "8cbeb38ce312573fa463368ad24aecdd"],
 "“Who made you boss?” asks {name}.": ["a8196562b1375c30201e310b4a26a42d", 0.02, "{name}."],
+"“With something tiny,” says {name}.": ["4a114894cd45f961a9041c55b7f51035", 0.02, "{name}."],
 "“You’ll need a rocket.”": ["e6432a9399849f1a4a874e32cc75505c"],
 "“Zuzu,” I say, “your flips are really great.": ["f367acdbbd0e40502eb0dc3245d6833c"],
 "": []

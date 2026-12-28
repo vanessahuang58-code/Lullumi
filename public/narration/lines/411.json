@@ -45,6 +45,7 @@
 "Humbug lands right in the middle of the soft landing {name} made.": ["96d24fafa392875d98b7756a8682accd", 0.02, "{name}", 0.02, "6dbbce3817de2d8bf64a9598dae54640"],
 "I am being first.": ["e5c51bc89fe209c297eb89ed0703529c"],
 "I can’t help it.": ["d60457ea280619f70745b2597d861daf"],
+"I don’t know how deep the sea is.": ["546d71c48840684eae7535d89e9ffa3c"],
 "I float at the back and try very hard to look like I don’t care.": ["01f36906e13fcf29ac7c416f6f8ce33c"],
 "Ingleby is tiny, so he swims out through a hole.": ["b5704dfef3808729764b41da048906d5"],
 "Inside, everything is white and cool and perfectly quiet, like being wrapped up in a soft blanket.": ["efa80b7b0fb1945dc1b9a12ec670d07b"],
@@ -96,6 +97,7 @@
 "Outside the little round window, the moon slowly lifts itself over the fields, big and yellow, as if it would quite like to know who wins this time.": ["ca4431ac26f3c2a111d8b371d08383d3"],
 "Problem number three: Granny Plum is stuck in the mud at the bottom of the hill, with a cherry pie for the tea party!": ["3db3abfe5581138739ffbfbc94145efc"],
 "Put it all back.": ["394e054ec36849bc1e3b10e6cbd4a166"],
+"Rascal walks over to the big window, where Pip and Cheddar are.": ["ec3dcddc3f648ea886456067ab31bf51"],
 "Red foods are a Juneteenth tradition, and this is the best picnic of the whole year!": ["a155d793f8467b395a869c3fa4befceb"],
 "Roll it under them!”": ["e99232cc9ac8724836e4d9574f2faf51"],
 "Seven pebbles in the jar, and Morris has a new job: Night Sniffer!": ["1ae7edab5e9fe314940415159fb54bf8"],
@@ -242,6 +244,7 @@
 "“I thought if I knocked, you’d all scream.”": ["35e17865a7403c8e233bf0e2589054d3"],
 "“If everyone runs to the same side at the same moment, maybe the raindrop will roll!”": ["2b7f07efc1f53ee557b0e523a78f21bb"],
 "“Is this your pick?” she asks.": ["2d30186e69c17d31a405055fdaf5e227"],
+"“It’s a very good hat,” says Duck.": ["233034631d52c359bdbaac8e440eaa4b"],
 "“I’m Scout Ada,” says the ant, unrolling a map drawn on a dried rose petal.": ["66206c3f29c64d522065f5f60cf54699"],
 "“I’m sorry I just played.": ["9add49f16b6f2c779d410a78969b201c"],
 "“Look at the stars”?": ["2278a2cc558cb1736b54773e1071bf07"],
@@ -253,5 +256,6 @@
 "“Want to play?” asks {name}.": ["920eb2768810eaa18966b9527e835ad2", 0.02, "{name}."],
 "“We rescued the rescuer!” says Dream.": ["131a2d946b6afa5a3fd51714811cff2c"],
 "“When the sun is low, its light has a long way to go,” says Tock.": ["72dde1a1dd1e7a1f6e8fda4687d1680e"],
+"“Which rule lets somebody else win?”": ["50b9ca394c99ea0d80f6e5dffb540672"],
 "": []
 }

@@ -1,4 +1,5 @@
 {
+"A country has to let its own citizens come back.": ["d58afa713ca24a3d715efd286a2bdc4f"],
 "A firefly!": ["a4ac350a069bdab46a94d5b6ca2f5c35"],
 "A last drop slides off his tail.": ["e15b36be376dfc0ff2807c33283d4d8f"],
 "A lion would never, ever munch a prickly thistle.": ["bb3895bd2e393416b88cc918a46fa0c5"],
@@ -7,7 +8,9 @@
 "Along came {name} with Albertine the camel, and Whelkins, a tiny, hopping jerboa, walking on the sand.": ["43e97f8f5786e2026c38ae82a8a44179", 0.02, "{name}", 0.02, "f988dc3e8cdf7ea31fd156be3ef8121c"],
 "And Mum, very quietly, goes to find hers.": ["0b2c9aecc60c95878ba6a4789d1e75ce"],
 "And here comes Big Ned Whompley, a bear with honey-bun crumbs in his beard, a net and a paddle.": ["e4d373cd530a13234f5641343e710afd"],
+"And she looks straight at {name}, who taught it to her.": ["1801b5e6c03f83985b6591d449cfc5b8", 0.02, "{name}", 0.15, "ae027ab7b1ee70a302c4ce7e2d5b7495"],
 "And the royal cat is riding on top of it!": ["944b2703c7e8fd04075eee9d59efde7b"],
+"And {name} isn’t far away and small this time.": ["b8fba54ce10b80900c3a151db60d86dd", 0.02, "{name}", 0.02, "4a7ee0216e6c4d9ee3bbd9f77e7a6e1e"],
 "As the friends tiptoe past, the painted cat in the biggest picture blinks.": ["4fddfc9284ee8cbe67f107144f6f3f5c"],
 "At midnight, the Highstep Sisters arrive: three grey cranes with red caps, hopping and twirling down row seven, gobbling seeds in a perfect line.": ["797b16db01bb761d60a0b142c4a711d0"],
 "BONG goes Big Bartram the gong, being tested.": ["3c7ed61d6a0cc74e02a5ab0f76f303e0"],
@@ -256,6 +259,7 @@
 "“Well,” she says, “you never know!”": ["aec2bc55d331b0c6f1e63a190f861ba2"],
 "“Well… one night.”": ["071326fea1d7309889e94e64dbdac90a"],
 "“We’re the best of chums!": ["26279110b5723cc098a555bc2ff2b599"],
+"“What did you do?”": ["7e0e9ea344716835ca0c2e71901cdf03"],
 "“Why so far away?”": ["66eaddd8db5076c3750ad4889b8ce8d5"],
 "“Yes,” says old Angus.": ["20897c528b2f274a43d1128b142d00e1"],
 "“You may be sorry.”": ["24e2cc26d94b104fabd2a14c3cb6d39a"],
