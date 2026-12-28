@@ -9,7 +9,6 @@ import { cssSize } from '@/ui/wide';
 import type { Picture } from './books';
 import type { MovingDetails } from './moving/types';
 import { MovingPicture } from './MovingPicture';
-import type { EchoGlow } from './RepeatAfterMe';
 import type { BookLook } from './settings';
 import { PageWords } from './WordHelp';
 
@@ -51,7 +50,6 @@ export function BookPages({
   look,
   night,
   onWord,
-  glow,
   markNewWords,
   saved,
 }: {
@@ -60,8 +58,6 @@ export function BookPages({
   readonly night: boolean;
   /** Opens a tapped word's card; leave out when word help is off. */
   readonly onWord: ((word: string, printed: string) => void) | undefined;
-  /** The words being repeated, counted over all the words shown. */
-  readonly glow: EchoGlow | undefined;
   readonly markNewWords: boolean;
   readonly saved: ReadonlySet<string>;
 }) {
@@ -79,14 +75,10 @@ export function BookPages({
 
   const beside = look === 'chapter' || (look === 'open' && pages.length === 1);
 
-  let counted = 0;
   const words = pages.map(({ label, line, text }) => (
     <Stack key={label} gap="4">
       {[line, text].map((part, i) => {
         if (part === undefined) return null;
-        const start = counted;
-        const all = tokens(part);
-        counted += all.length;
         return (
           <PageWords
             key={i}
@@ -94,9 +86,6 @@ export function BookPages({
             onWord={onWord}
             markNewWords={markNewWords}
             saved={saved}
-            glowing={glow && all.map((_, at) => at + start >= glow.from && at + start < glow.to)}
-            turn={glow?.turn}
-            follow
             secondary={i === 0}
             big={beside}
           />

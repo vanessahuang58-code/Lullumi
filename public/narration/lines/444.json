@@ -147,6 +147,7 @@
 "“Here’s the secret,” says Grandpa.": ["b4c71f71c5a55b89105a31bab63cba4f"],
 "“It follows me too,” says {name}.": ["85a4b6485ec4963dbd10e9819dd87204", 0.02, "{name}."],
 "“It says he finds lost things.": ["d631ac909eea8b60d8a5d368fc4e172f"],
+"“It follows me too,” says {name}.": ["7f337f3bbf69", 0.02, "{name}."],
 "“My antlers need polishing first.”": ["69a2e3db4e4e012fc55185dfee2a92e3"],
 "“Now we can see!”": ["4c37d503c6d7ea50155a5a596b251f71"],
 "“Sorry,” she whispers, “so very sorry, but it always comes from the sea side.": ["8c495a7d1aad37741aa476af6a8538a2"],

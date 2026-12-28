@@ -144,6 +144,7 @@
 "moon-shaped": ["89e8510e707d20e3a1e112befb2c49f3"],
 "quillabeth": ["c149bc1d495f90fba87753c3f2ff8d0e"],
 "roundness": ["ef60d4fd890246eb26dfdb62ec91b4af"],
+"says {name}.": ["42624f8c0e36", 0.02, "{name}."],
 "task": ["2510b4ce881f334c08b76da169222d07"],
 "toot-too": ["c45a1693682ca9cd1a02ec4afde9ac9b"],
 "unclip": ["0fa6ef00120f5080f28598e4f4a059b2"],

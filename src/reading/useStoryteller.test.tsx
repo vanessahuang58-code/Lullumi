@@ -50,13 +50,11 @@ it('gets the name ready once it is typed, not each name on the way to it', () =>
   jest.useRealTimers();
 });
 
-it('knows whether any of the words were recorded, once their lists are here', async () => {
+it('knows which of the words were recorded, once their lists are here', async () => {
   jest
     .mocked(partsOf)
     .mockImplementation((text) => [{ words: text, clips: text === 'Peek!' ? [] : undefined }]);
-  const some = renderHook(() => useRecorded(['Hello, Zed.', 'Peek!']));
-  expect(some.result.current).toBeUndefined();
-  await waitFor(() => expect(some.result.current).toBe(true));
-  const none = renderHook(() => useRecorded(['Hello, Zed.']));
-  await waitFor(() => expect(none.result.current).toBe(false));
+  const { result } = renderHook(() => useRecorded(['Hello, Zed.', 'Peek!']));
+  expect(result.current).toBeUndefined();
+  await waitFor(() => expect(result.current).toEqual(new Set(['Peek!'])));
 });

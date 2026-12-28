@@ -1,6 +1,6 @@
 import { Endpoint, Entity } from '@data-client/endpoint';
 
-import { echoSizes, echoWaits, type EchoSize, type EchoWait } from '@/reading/echo';
+import { echoWaits, type EchoWait } from '@/reading/echo';
 import { passLevels, type PassLevel } from '@/reading/match';
 import { gradeForVersion, stretchAvailable } from '@/stories/starter/reading';
 import {
@@ -120,11 +120,10 @@ export class ReaderSettings extends Entity {
   readonly readAloudAtBedtime: boolean = false;
   /** How long a page rests before the next one opens, by day and at bedtime. */
   readonly pageRest: PageRest = 'normal';
-  /** "Repeat after me": how much is read at a time, and how long the child has to say it. */
-  readonly echoSize: EchoSize = 'few';
+  /** Learning with a book: how long the child has to say each bit back. */
   readonly echoWait: EchoWait = 'normal';
-  /** Whether those two were asked already: they are asked once, then kept for every book. */
-  readonly echoAsked: boolean = false;
+  /** Whether the child was told how repeating goes, which happens once. */
+  readonly echoExplained: boolean = false;
 
   static override key = 'ReaderSettings';
 
@@ -157,9 +156,8 @@ export class ReaderSettings extends Entity {
         readAloudAtBedtime: input.readAloudAtBedtime,
       }),
       ...(pageRests.includes(input.pageRest!) && { pageRest: input.pageRest }),
-      ...(echoSizes.includes(input.echoSize!) && { echoSize: input.echoSize }),
       ...(echoWaits.includes(input.echoWait!) && { echoWait: input.echoWait }),
-      ...(typeof input.echoAsked === 'boolean' && { echoAsked: input.echoAsked }),
+      ...(typeof input.echoExplained === 'boolean' && { echoExplained: input.echoExplained }),
     };
   }
 }
@@ -194,9 +192,8 @@ export type ReaderSettingsValues = Pick<
   | 'passLevel'
   | 'readAloudAtBedtime'
   | 'pageRest'
-  | 'echoSize'
   | 'echoWait'
-  | 'echoAsked'
+  | 'echoExplained'
 >;
 
 /** The choices in the reading help box. */

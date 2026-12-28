@@ -32,7 +32,7 @@ import { finishReading, getGoals } from '@/goals/goals';
 import { getPrizes, nextToOpen } from '@/prizes/prizes';
 import { StickerPage } from '@/stickers/StickerPage';
 import { playful } from '@/theme/palette';
-import { earnedBy, getStickers, type Earned } from '@/stickers/stickers';
+import { chooseFriend, earnedBy, getStickers, type Earned } from '@/stickers/stickers';
 import { stickerWords } from '@/stickers/words';
 import type { Narration } from '@/reading/recordedVoice';
 import { hush, isSpeaking, narrateAs, say } from '@/reading/speech';
@@ -67,7 +67,6 @@ import { readerWords } from './readerWords';
 import { keepUnscrolled } from './keepUnscrolled';
 import { MovingPicture } from './MovingPicture';
 import { ReadAloudTurn } from './ReadAloudTurn';
-import { echoGlow, RepeatAfterMe, type EchoPhase } from './RepeatAfterMe';
 import { Question } from './Question';
 import {
   bookLookOf,
@@ -233,8 +232,6 @@ function BookFlow({
   const [readSteps, setReadSteps] = useState<ReadonlySet<number>>(() => new Set());
   /** Whether the child's read-aloud turn for the page showing is open. */
   const [turning, setTurning] = useState(false);
-  /** The step being repeated after the storyteller, and how far it is. */
-  const [echo, setEcho] = useState<{ readonly step: number; readonly phase: EchoPhase }>();
   /** The word whose card is open: its plain form, and as printed for the voice. */
   const [help, setHelp] = useState({ word: '', spoken: '' });
   /** A grown-up turned the lights back on after lights-off listening. */
@@ -341,8 +338,6 @@ function BookFlow({
     picks[choice] = option;
     setProgress({ ...progress, picks });
     setPlace({ at: 'step', step: at + 1 });
-    // A book being repeated goes on that way past the question.
-    setEcho((now) => (now?.step === at ? { ...now, step: at + 1 } : now));
   }
 
   function keepGoing(at: number) {
@@ -493,7 +488,6 @@ function BookFlow({
   function turnTo(target: number) {
     if (target > current && (hearing || dayResting)) return;
     if (target > current && waitsForReading(current)) {
-      setEcho(undefined);
       setTurning(true);
       return;
     }
@@ -549,9 +543,6 @@ function BookFlow({
   const locked = next !== undefined && waitsForReading(current);
   const currentStep = shown[current];
   const currentText = currentStep?.kind === 'page' ? pageWords(currentStep.pages) : undefined;
-  // Repeat after me is playful, so it is by day only; turning the page ends it.
-  const echoPhase = !night && echo?.step === current ? echo.phase : undefined;
-  const echoing = echoPhase !== undefined && echoPhase.at !== 'ask';
 
   // Night's last page, heard in the dark: the screen fades and the voice reads on.
   const lastPageAt = steps.findLastIndex((step) => step.kind === 'page');
@@ -596,10 +587,7 @@ function BookFlow({
             }))}
             look={bookLook}
             night={night}
-            onWord={hero.wordHelp && !(at === current && echoing) ? openWord : undefined}
-            glow={
-              at === current ? echoGlow(echoPhase, pageWords(step.pages), hero.echoSize) : undefined
-            }
+            onWord={hero.wordHelp ? openWord : undefined}
             markNewWords={hero.markNewWords && english}
             saved={savedWords}
           />
@@ -701,7 +689,12 @@ function BookFlow({
                     words={copy.prize}
                     language={language}
                     otherwise={
-                      earned && earned !== 'tryAloud' ? <ClawMachine words={copy.claw} /> : null
+                      earned && earned !== 'tryAloud' ? (
+                        <ClawMachine
+                          words={copy.claw}
+                          onWon={(friend) => void ctrl.fetch(chooseFriend, friend)}
+                        />
+                      ) : null
                     }
                   />
                 </Suspense>
@@ -738,31 +731,6 @@ function BookFlow({
           </Pager.Page>
         ))}
       </Pager.Root>
-      {!night && english && currentText !== undefined ? (
-        <RepeatAfterMe
-          // Not the read-aloud turn's key: twins with one key leave a stray button behind.
-          key={`repeat-${current}`}
-          text={currentText}
-          settings={hero}
-          phase={echoPhase}
-          onPhase={(phase) => {
-            // Its voice takes over from the one reading along.
-            if (phase) setReadingAlong(false);
-            // The page left behind stops only its own repeating, not the next page's.
-            setEcho((now) =>
-              phase ? { step: current, phase } : now?.step === current ? undefined : now,
-            );
-          }}
-          onSettings={(picked) => void ctrl.fetch(saveReaderSettings, picked)}
-          onSaid={() => {
-            readIt(true);
-            // On to the next page the same way, with no tap needed.
-            setEcho(
-              next === undefined ? undefined : { step: next, phase: { at: 'listen', bit: 0 } },
-            );
-          }}
-        />
-      ) : null}
       <Inline justify="between" align="center" style={styles.bar}>
         <Button
           variant="ghost"
@@ -798,7 +766,6 @@ function BookFlow({
               setReplay(replay + 1);
               setResting(undefined);
             } else {
-              setEcho(undefined);
               setReadingAlong(!readingAlong);
             }
           }}

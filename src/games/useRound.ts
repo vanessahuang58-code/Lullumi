@@ -123,3 +123,6 @@ export function useRound<Q>(
     },
   };
 }
+
+/** A round being played. */
+export type Round<Q> = ReturnType<typeof useRound<Q>>;

@@ -117,6 +117,8 @@
 "Wobble, wobble, wobble… and the seesaw balances, level as a table!": ["32ae4ae00fe271d872098cb99aa0bec1"],
 "You only did one.": ["488b7193181cfc2b5d5b0494f0ae86b3"],
 "a corner for {name}.": ["65b75367f187", 0.02, "{name}."],
+"a corner for {name}.": ["65b75367f187", 0.02, "{name}."],
+"as fast as she can.": ["952933646dc3"],
 "autumn": ["5e79523e574abc169be41c7ea36bc03a"],
 "burying": ["4a011de9925ff0fb462397e500ba38f9"],
 "chugs": ["320ba40b09d27f27b755f8284c354921"],
