@@ -15,16 +15,16 @@ export const lookWords: readonly string[] = [...sizes, ...textures, ...colors];
 
 const isLook: ReadonlySet<string> = new Set(lookWords);
 
-/** The look words right before the word at `at`: "tiny red" in "a tiny red bus". */
+/** The look words right before the word at `at`: "tiny red" in "a tiny red bus". Three at most, so it still reads well. */
 export function lookBefore(words: readonly string[], at: number): string {
   let from = at;
   while (from > 0 && at - from < 3 && isLook.has(words[from - 1]!)) from--;
   return words.slice(from, at).join(' ');
 }
 
-/** The thing itself: "bus" for "tiny red bus". */
-export function plainThing(text: string): string {
+/** A thing without the words in `drop` that lead it: "bus" for "tiny red bus". */
+export function plainThing(text: string, drop: readonly string[] = lookWords): string {
   const words = text.split(' ');
-  const from = words.findIndex((w) => !isLook.has(w.toLowerCase()));
+  const from = words.findIndex((w) => !drop.includes(w.toLowerCase()));
   return words.slice(Math.max(0, from)).join(' ');
 }

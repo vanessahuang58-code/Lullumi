@@ -31,7 +31,7 @@ import {
   type Skeleton,
   type Twist,
 } from './skeletons';
-import { plainThing } from './looks';
+import { plainThing, sizes } from './looks';
 import { scenes, sceneSlots, sceneWhere, wayBack, type Scene, type SceneWhere } from './scenes';
 import { storyText } from './storyText';
 import {
@@ -1038,7 +1038,7 @@ function castStory({
     // In the plot where it grows and grows, its size is the plot's to tell.
     thing: named(
       choose(
-        premise.id === 'giant-thing' ? idea.things.map(plainThing) : idea.things,
+        premise.id === 'giant-thing' ? idea.things.map((t) => plainThing(t, sizes)) : idea.things,
         decks.objects,
         'thing',
       ),

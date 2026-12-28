@@ -181,7 +181,7 @@ export function fill(template: string, cast: Cast, said: Mentions, depth = 0): s
   );
   // Slots inside slots ("{goal}" holds "{food}") are capitalized with the sentence around them.
   // "a whale who loved pancakes, who had forgotten to eat" says "and who" the second time.
-  return depth === 0 ? capitalize(out.replace(/( who [^.,“”]+), who /g, '$1 and who ')) : out;
+  return depth === 0 ? capitalize(out.replace(/( who [^.,!?“”]+), who /g, '$1 and who ')) : out;
 }
 
 function slotValue(

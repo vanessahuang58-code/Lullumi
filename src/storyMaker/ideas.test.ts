@@ -205,6 +205,8 @@ describe('what a child’s idea may bring into a story', () => {
     expect(idea.rides).toEqual(['tiny red bus']);
     expect([...idea.things, ...idea.toys]).toEqual(['shiny blue kite']);
     expect(idea.foods).toEqual(['blueberry pancakes']);
-    expect(readIdea('blueberry, pancakes', dictionary).foods).toHaveLength(2);
+    const list = 'blueberry, pancakes and blueberry pancakes';
+    expect(readIdea(list, dictionary).foods).toHaveLength(3);
+    expect(readIdea('a big red apple', dictionary).foods).toEqual(['big red apple']);
   });
 });
