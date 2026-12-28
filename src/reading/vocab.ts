@@ -26,7 +26,7 @@ export type Feel = 'easy' | 'right' | 'tricky';
 export const topLevel = 8;
 
 /** Books between "How did that feel?" questions. */
-export const askEvery = 2;
+export const askEvery = 1;
 
 /** Practice words Lumi picks for the word stars after the first "How did that feel?". */
 export const starterCount = 10;

@@ -31,6 +31,7 @@ import {
   type SafetyPlace,
 } from '@/safety/safetyNotes';
 import { sourcesOf } from '@/facts/sourcesOf';
+import { ParentControls } from './ParentControls';
 import { useGrownUpQuestion } from '@/family/useGrownUpQuestion';
 import { BookLookSettings } from '@/reader/BookLookSettings';
 import { ReadingHelpSettings } from '@/reader/ReadingHelpSettings';
@@ -73,24 +74,13 @@ export function GrownUps() {
       <Screen.Screen options={{ title: 'Settings' }} />
       <Glass>
         <Stack gap="5">
-          <PageTitle replace>⚙️ Settings for grown-ups</PageTitle>
+          <PageTitle replace>Parent controls</PageTitle>
           {/* The question is random, so it waits for the page to run. */}
           {!hydrated ? (
             <Waiting text={opening} />
           ) : open ? (
             <Suspense fallback={<Waiting text={opening} />}>
-              <Stack gap="6">
-                <YourAccount />
-                <YourChild />
-                <BookLooks />
-                <ReadingHelp />
-                <RepeatAfterMe />
-                <BookLanguage />
-                <DayAndNight />
-                <StoriesPerDay />
-                <SafetyNotes />
-                <FactSources />
-              </Stack>
+              <ParentControls />
             </Suspense>
           ) : (
             <GrownUpQuestion onPass={() => setOpen(true)} />

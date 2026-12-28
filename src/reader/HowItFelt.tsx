@@ -17,7 +17,7 @@ import {
 import { getWordBank, saveWordBank } from '@/reading/wordBank';
 import { ReadToMe } from '@/ui/ReadToMe';
 
-const question = 'How did that book feel?';
+const question = 'How was that book?';
 const faces: readonly { readonly how: Feel; readonly icon: string; readonly label: string }[] = [
   { how: 'easy', icon: '😌', label: 'Easy' },
   { how: 'right', icon: '🙂', label: 'Just right' },
@@ -80,11 +80,11 @@ export function HowItFelt() {
           text={`${question} ${faces.map(({ label }) => label).join(', ')}?`}
           label={`Read it to me: ${question}`}
         />
-        <Text role="headingSm" style={styles.question}>
+        <Text role="heading" style={styles.question}>
           {question}
         </Text>
       </Inline>
-      <Inline gap="3" justify="center" wrap="wrap">
+      <Inline gap="2" justify="center" wrap="nowrap" style={styles.faces}>
         {faces.map(({ how, icon, label }) => (
           <Button
             key={how}
@@ -99,7 +99,9 @@ export function HowItFelt() {
               <Text role="headingXl" accessible={false}>
                 {icon}
               </Text>
-              <Text role="bodySm">{label}</Text>
+              <Text role="label" numberOfLines={1}>
+                {label}
+              </Text>
             </Stack>
           </Button>
         ))}
@@ -111,5 +113,15 @@ export function HowItFelt() {
 const styles = StyleSheet.create({
   center: { textAlign: 'center' },
   question: { textAlign: 'center', flexShrink: 1 },
-  face: { minWidth: 104, minHeight: 104, justifyContent: 'center' },
+  faces: { alignSelf: 'stretch' },
+  // Three in a row on a phone too.
+  face: {
+    flexGrow: 1,
+    flexShrink: 1,
+    flexBasis: 0,
+    maxWidth: 140,
+    minHeight: 112,
+    paddingHorizontal: 4,
+    justifyContent: 'center',
+  },
 });
