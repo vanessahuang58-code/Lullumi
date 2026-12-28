@@ -50,7 +50,7 @@ const step3: PageTexts = [
   'I also keep a list of everyone who annoys me. It is tied to my leg. It is quite long.',
   'Number one: the Snoozington brothers. Three drones in dressing gowns who nap on my honeycomb and say, “Ours.” I shall ask the Cloud Keeper for help!',
   'So I fly my best honey up to the Cloud Keeper. {name} comes too, to carry the spoon.',
-  'Madame Cumulina is a cloud as big as a castle. She licks the jar clean. “Yum! What do you wish for?”',
+  'The Cloud Keeper, Madame Cumulina, is a cloud as big as a castle. She licks the jar clean. “Yum! What do you wish for?”',
   '“A sting!” I say. “The biggest sting ever, so anyone who touches my honey goes OW!” She frowns a cloudy frown.',
   '“A grudge sting sticks to whoever uses it,” she says, “until…” But I am busy writing. I miss the end.',
   'Home again, with a shiny gold sting. I practise my scary face in a dewdrop. The dewdrop is not scared.',
