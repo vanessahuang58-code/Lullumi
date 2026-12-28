@@ -22,22 +22,22 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'This is Barnabas, a donkey. He gets a special supper.',
-  'This is Eudora, a goat. Eudora is not jealous.',
-  'Eudora eats the shopping list. She is still not jealous.',
-  '“Barnabas, fall in the ditch. Then you can rest.”',
-  'Barnabas thinks. Hmmmmm. Barnabas thinks more. “OK.”',
-  'It is a very good pretend. It is a real ditch. Splosh.',
-  'Barnabas’s leg hurts. {name} runs to get help.',
-  'Dr. Quillstep the stork comes. Poke. Poke. “Hmm.”',
-  'The note says: the goat’s bed. The goat’s oats.',
-  'Eudora eats the note. The doctor writes it again. Munch.',
-  'The doctor writes it on a rock. Eudora does not eat it.',
-  'Eudora pulls the cart. Up the hill. Puff, puff.',
-  '“Why the ditch?” asks {name}. “I wanted his supper. Sorry.”',
-  '“My supper?” says Barnabas. He lifts the lid. Thistles.',
-  'Eudora tries one. “Ptoo!” “Mmm,” says Barnabas. “Prickly.”',
-  'Eudora is not jealous. This time, it is true.',
+  'This is Barnabas. He’s a donkey, and he works hard all day. At night, he gets a special dinner in a blue bucket.',
+  'This is Eudora. She’s a goat. She doesn’t get a blue bucket. But she’s not jealous. No, not at all.',
+  'Eudora eats the farmer’s shopping list. Then she eats his newspaper. She’s still not jealous.',
+  '“Barnabas, you work too hard,” says Eudora. “Act like you fell in a ditch! Then you can rest.” She wants his bucket!',
+  'A ditch is a long hole by the road. Barnabas thinks. Hmmm. He thinks some more. “Okay,” he says.',
+  'Barnabas acts like he’s falling. But he really falls in! Splosh!',
+  'Ow! Now Barnabas has a sore leg. That wasn’t the plan! {name} runs to get help.',
+  'Here’s Dr. Quillstep. She’s a stork. She pokes his leg. Poke, poke. “Hmm,” she says.',
+  'She writes a note. “Barnabas needs rest. He can have the goat’s bed. He can have the goat’s food. And the goat will do his work.”',
+  'Oh no! Eudora doesn’t want to do his work! So she eats the note. The doctor writes a new one. Eudora eats that too!',
+  'So the doctor writes it on a rock. Eudora looks at the rock. She can’t eat a rock!',
+  'Now Eudora has to pull the heavy cart. Up the hill she goes. Puff, puff!',
+  '“Why did you tell him to fall in the ditch?” asks {name}. “I wanted his special dinner,” says Eudora. “I’m sorry, Barnabas.”',
+  '“You want my dinner?” says Barnabas. “You can have some!” He opens the bucket. It’s full of pointy thistles!',
+  'Eudora takes a bite. “Ptoo! Yuck!” It’s so prickly! “Mmm,” says Barnabas. “It’s my favourite.”',
+  'Now Barnabas is all better. They pull the cart together. Eudora is not jealous. And this time, it’s true.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'So, {name}, you want to catch a snow sprite. Good. Follow me.',
-  'Snow sprites are tiny and fast. They love marshmallows. A lot.',
-  'Step 1: catch snowflakes on a dark mitten. Build a little cage.',
-  'Bring it inside to show everyone. Oh. It melted. Drip.',
-  'Step 2: put a mug of cocoa on the step. Wait.',
-  'Look away for one second. All the marshmallows are gone!',
-  'Step 3: build a big snow fort with a door. Pull the string!',
-  'Step 4: dress up as a snowman. Stand very still.',
-  'The sprite sits on your nose. Achoo! She zips away.',
-  '{name} thinks. Maybe sprites can’t be caught. Maybe only invited.',
-  'In the morning, there is frost writing: “Thanks for the marshmallows.”',
-  'So here is the real way, {name}: invite her. Bring marshmallows.',
+  'So, {name}, you want to catch a snow sprite! A snow sprite is a tiny fairy made of snow. Come with me. I’ll tell you how.',
+  'Snow sprites are very small and very fast. They come when it snows. And they love marshmallows. They love them a lot!',
+  'Step 1: Make a trap. Catch snowflakes on your mitten. Then stack them up to make a little cage.',
+  'Now take your trap inside to show everyone. Oh no! It’s warm in the house, so the snow melted. Drip. We need some bait. That’s a yummy treat to make the sprite come. Let’s use hot cocoa!',
+  'Step 2: Put a cup of hot cocoa outside. Put marshmallows in it. Then hide and wait for the sprite.',
+  'Don’t look away! Oh. You looked away. The sprite came, and she ate the marshmallows! She’s too fast!',
+  'Step 3: Make a big snow fort with a door. When the sprite goes in, shut the door! But she’s so tiny that she gets out through a crack.',
+  'Step 4: Dress up like a snowman. Put a carrot on your nose. Stand very, very still. The sprite will think you’re made of snow.',
+  'It works! The sprite sits on your carrot nose! But it tickles. Ah… ah… ACHOO! She flies away.',
+  '{name} sits down to think. “Maybe you can’t catch a sprite. But maybe you can ask her to come!”',
+  'So {name} puts out a tiny cup of cocoa and one marshmallow. No traps! In the morning, there are words in the frost on the window. “Thanks for the marshmallows!”',
+  'So now you know, {name}! Don’t catch a snow sprite. Just ask her to visit. And bring marshmallows!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
@@ -37,7 +37,7 @@ const step3: PageTexts = [
   'So, {name}, you want to catch a snow sprite. Good news: this is the right book. Bad news: nobody has ever done it.',
   'First, the facts. Snow sprites are smaller than a mitten thumb. They come with the first snow. They love marshmallows. Too much.',
   'Step 1: catch snowflakes on a dark mitten, where they are easy to see. Every one has six sides. Stack them into a cage.',
-  'Now bring your trap inside to show everyone. Oh dear. It melted. It is a puddle. Step 1 is done. Badly.',
+  'Now bring your trap inside to show everyone. Oh dear. It melted. It is a puddle. Step 1 is done. Badly. Now you need bait, which is a treat to tempt her. Cocoa!',
   'Step 2: put a mug of hot cocoa on the back step. Add marshmallows. Twelve. Then hide behind the bin and wait.',
   'Look away for one second. Just one. Eleven marshmallows are gone. Tiny sticky footprints go round the rim. She left one. Rude? Polite?',
   'Step 3: build a giant snow fort with a door and a string. When she goes in, pull! She slips out through a crack.',

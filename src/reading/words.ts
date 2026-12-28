@@ -158,7 +158,7 @@ export function soundParts(word: string): readonly string[] {
   if (letters.length <= 3) return [word];
 
   // The "e" of "some" stays silent in "some-one" and "some-thing".
-  if (/^some\p{L}{2}/u.test(letters)) return ['some', ...soundParts(letters.slice(4))];
+  if (/^some(?!r)\p{L}{2}/u.test(letters)) return ['some', ...soundParts(letters.slice(4))];
 
   // Common endings sound out on their own: "fall-ing", "twin-kle".
   if (letters.endsWith('ing') && letters.length > 5) {

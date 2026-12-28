@@ -20,20 +20,20 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Oh. A reader. Go away, {name}. I have lost my keys.',
-  'I am going to nap. Do NOT turn the page.',
-  'You turned it! BOING! Now there is a mouse on my nose.',
-  'Got you! This is Pinchkin. “Let me go! I’ll help you one day!”',
-  'Ha! A mouse, help ME? Don’t say “please,” {name}. …You said it.',
-  'Fine. Go, mouse. I never need help. Not ever.',
-  'I will go and find my keys. Don’t follow me, {name}.',
-  'This is a sticky plum net. I am not stuck. I am resting.',
-  'Fine. I am stuck. Roar for help, {name}. One, two, three… ROAR!',
-  'Boing! Boing! It is Pinchkin! “Did somebody roar?”',
-  'Pinchkin’s gadget goes clunk. So Pinchkin nibbles the net. Nibble, nibble.',
-  'I am free! Jingle. Oh. My keys were in my mane.',
-  'I said a mouse can’t help. I was wr… wrong. Thank you, Pinchkin.',
-  'You can go now, {name}. …Or stay for tea. I don’t mind.',
+  'Oh. It’s you, {name}. Go away! I’m Grumbold. I’m a lion, and I lost my keys. Don’t look at my big hair.',
+  'Now I can’t get into my house. So I’ll take a nap right here. Do NOT turn the page!',
+  'You turned it! BOING! Something tiny just jumped on my nose! That’s your fault, {name}.',
+  'Got you! It’s Pinchkin the mouse. “Please let me go!” she says. “I’ll help YOU one day!”',
+  'Ha! You’re so little! How can a mouse help a lion? Don’t you say “please,” {name}. Oh. You said it.',
+  'Fine. You can go, mouse. But I don’t need any help. I’m a LION!',
+  'Now I’m going to go and look for my keys. Don’t come with me, {name}. Hey, you’re coming with me!',
+  'Oh. This is a net. It’s to catch plums, and it’s very sticky. I’m not stuck! I’m just having a rest. Upside down.',
+  'All right, I AM stuck. Help me, {name}! We have to roar, so that someone can hear us. One, two, three… ROAR!',
+  'Boing! Boing! Who’s that? It’s Pinchkin! “I heard someone roar,” she says. “I’m here to help!”',
+  'Pinchkin’s machine didn’t work! So she uses her teeth on the net. Nibble, nibble, nibble.',
+  'I’m out! Pinchkin runs up into my hair. Jingle! What’s that? Oh. My keys were in my hair all along.',
+  'I said that a mouse can’t help a lion. I was wr… I was wr… I was WRONG. Thank you, Pinchkin.',
+  'Now I can get into my house. You can go now, {name}. Or you can stay and have tea with us. I’d like that.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

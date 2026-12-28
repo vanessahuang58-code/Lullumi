@@ -81,8 +81,8 @@ def dress(kid, outfit, bottom, shoes):
     tucked = not bare and boots and bottom and bottom.get('slim')
 
     def put_shoes():
-        sheet = frames(kid, 'shoes-' + slug(shoes['name']), 6 if boots else 3)
-        at = 3 if boots and not bare and not tucked else 0
+        sheet = frames(kid, 'shoes-' + slug(shoes['name']), 6 if boots or shoes.get('socks') else 3)
+        at = 3 if len(sheet) == 6 and not bare and not tucked else 0
         c.put(sheet[at], shoes['box'], SKIN)
         c.put(sheet[at + 1], shoes['box'], rgb(shoes['color']))
         c.put(sheet[at + 2], shoes['box'])

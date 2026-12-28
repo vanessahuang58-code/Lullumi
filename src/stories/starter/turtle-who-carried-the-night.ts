@@ -18,17 +18,17 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'It is bedtime, but the sky is bright.',
-  'Old Shellby the turtle brings the night.',
-  'They find Shellby tired on the hill.',
-  'The shell is dark and full of stars.',
-  '{name} brings a little red wagon.',
-  'They pull Shellby, slowly, slowly.',
-  'Night spreads softly over the meadow.',
-  'Night spreads over the sleepy village.',
-  'Night spreads over {name}’s house too.',
-  'Shellby rests by the quiet pond.',
-  'The stars twinkle all over the sky.',
+  'It’s bedtime. But the sky is still bright. Where is the night?',
+  'Old Shellby is a turtle. Shellby brings the night, every night. But Shellby is late.',
+  'They find Shellby on the hill. “My legs are tired,” says Shellby.',
+  'Look at Shellby’s shell! It’s dark and full of stars. When Shellby walks, the night comes out of it.',
+  '{name} gets a little red wagon. Now Shellby can ride!',
+  'They pull Shellby along, slowly, slowly. And the sky gets dark behind them.',
+  'It gets dark over the meadow. The birds go to sleep.',
+  'It gets dark over the village. The lights go out, one by one.',
+  'It gets dark over {name}’s house. Here is the first star.',
+  'Shellby rests by the pond. “Slow is fine,” says Shellby.',
+  '{name} walks home. Now the sky is full of stars.',
   'Goodnight, Shellby. Goodnight, {name}.',
 ];
 

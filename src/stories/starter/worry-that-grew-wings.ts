@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name} finds a tiny grey moth. It is a worry.',
-  'Hidden away, the worry grows little grey wings.',
-  'At breakfast, it sits on the spoon. It is bigger now.',
-  'At the park, it follows {name} to the swings.',
-  'At lunch, it is as big as an umbrella!',
-  'Its grey wings make the whole day look grey.',
-  '{name} shoos it. It just flaps and grows.',
-  'Nana sits on the porch swing. {name} climbs up too.',
-  '{name} tells Nana the worry. The moth shrinks!',
-  'Nana listens. She had worries too, when she was small.',
-  'Now the moth is tiny, and soft gold.',
-  'It flutters off to the porch light. Bye-bye, worry!',
+  '{name} will go to a new school soon. In a new shoe, {name} finds a tiny grey moth. It’s a worry! “What if nobody sits with you?” it whispers.',
+  '{name} hides the worry and doesn’t tell anyone. But when you hide a worry, it grows. Now it has wings!',
+  'At breakfast, it sits on {name}’s spoon. It’s bigger now, as big as a bird!',
+  'At the park, it flies behind {name} on the swings.',
+  'At lunch, it’s as big as an umbrella! {name} can’t even eat.',
+  'Its big wings hide the sun. Now everything looks grey.',
+  '“Go away!” says {name}. But it doesn’t go. It just gets bigger!',
+  'Nana sits down on the porch swing. {name} sits next to her.',
+  '{name} tells Nana. “I’m worried that nobody will sit with me.” And look! The moth gets smaller!',
+  '“I had a worry too when I was little,” says Nana. “It was as big as a bus! Let’s make a plan.” The moth gets smaller again.',
+  'Now the moth is tiny. It isn’t grey. It’s gold!',
+  'It flies away to the porch light. Bye-bye, worry! Worries get small when you talk about them.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

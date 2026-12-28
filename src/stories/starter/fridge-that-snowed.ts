@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'It’s a very hot summer day.',
-  '{name} opens the fridge. Snow!',
-  'Snow falls all over the kitchen!',
-  'They build a snowman at the kitchen table!',
-  'Snow blows out into the street!',
-  'Everyone sleds in their swimsuits!',
-  'But the flowers are shivering.',
-  'The snow is up to the windows!',
-  '{name} sees a little cloud inside!',
-  'The cloud is lost and too hot.',
-  'They take it home to the mountain.',
-  'A snowflake waits on the butter!',
+  'It’s a very hot summer day. {name}, Lumi and Dream are so hot!',
+  '{name} opens the fridge to get a cold drink. Snow comes out!',
+  'It snows and snows, all over the kitchen!',
+  'The friends make a snowman. It sits at the kitchen table!',
+  'The snow blows out the door. Now it’s snowing on the street!',
+  'Everyone goes sledding in their swimsuits! Wheee!',
+  'But it’s too cold for the flowers. They shiver. The bees can’t fly.',
+  'The snow gets higher and higher. Now it’s up to the windows!',
+  '{name} looks in the fridge. A little cloud is sitting in there! It’s making the snow!',
+  'The cloud is lost. It lives up on the mountain, where it’s cold. But it got too hot, so it hid in the fridge!',
+  'The friends carry it all the way back home to the mountain.',
+  'The snow melts. But each day, there’s one snowflake on the butter!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

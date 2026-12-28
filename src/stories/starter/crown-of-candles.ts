@@ -18,17 +18,17 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'In Sweden, in December, the days are short and dark.',
-  'On Lucia Day, a girl wears a crown of candle lights.',
-  'This year, Astrid is Lucia! She leads the singers.',
-  'But in the dark hall, her crown lights blink out!',
-  'Everyone bumps into each other in the dark. Oops!',
-  'The hall is too dark to see the way.',
-  '“My crown is broken,” whispers Astrid.',
-  '{name} sees a tiny switch on the crown, pushed halfway.',
-  'Click! The crown glows bright again!',
-  'Astrid leads the way, and everyone sings softly.',
-  'Then they share sweet saffron buns.',
+  '{name} and Lumi visit Astrid in Sweden. It’s winter. The sun goes down very early here, so it’s dark a lot.',
+  'Today is Lucia Day. It’s a day to bring light! One girl wears a white dress and a crown with lights on it. She leads a procession. That’s a long line of people.',
+  'This year, that girl is Astrid! She will walk first, and the singers will walk behind her.',
+  'The hall is dark. Astrid walks in. But then, blink, blink! The lights on her crown go out!',
+  'Now it’s so dark that nobody can see. Bump! Oops! The singers bump into each other!',
+  'They all have to stop. They can’t see which way to go.',
+  '“My crown is broken,” whispers Astrid. She is sad.',
+  '{name} looks at the back of the crown. There’s a tiny switch. It isn’t pushed all the way on!',
+  '{name} pushes the switch. Click! The crown lights up again!',
+  'Now Astrid can lead the way. Everyone sings a soft, slow song.',
+  'Then they all eat sweet buns.',
   'Lumi falls asleep by the warm lights. Goodnight, {name}.',
 ];
 

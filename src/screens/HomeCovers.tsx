@@ -8,7 +8,7 @@ import { brand } from '@/theme/palette';
 import { Image } from '@/ui/Image';
 import { fluid, useWide } from '@/ui/wide';
 
-const books = stories.filter((story) => exampleBooks.includes(story.id)).slice(0, 5);
+const books = stories.filter((story) => exampleBooks.includes(story.id));
 
 /** A few covers to open right away, under the front page's buttons where a big screen has room. */
 export function HomeCovers() {

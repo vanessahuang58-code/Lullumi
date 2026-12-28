@@ -36,7 +36,7 @@ export function say(
   const ends = onDone && endOnce(onDone, sayingMs(text, slow, language));
   if (pending) ends?.wait(loadMs);
   const speak = (voice?: string) => {
-    // Words recorded under another name are said by the device as they are.
+    // Without a recording, the device says the words, not the name they are recorded under.
     const parts = deviceOnly
       ? [{ words: text }]
       : partsOf(recorded).map((part) => (recorded === text ? part : { ...part, words: text }));

@@ -21,21 +21,21 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name}, seven finches and Halloran the cat live on Lantern Row.',
-  'The finches catch sniffles. Halloran purrs. “Poorly birds! I’ll visit.”',
-  'Monday, seven sneezes. A doctor knocks. “Let me in!” PRRRR.',
-  '“That doctor purrs!” says {name}. “We’re very well, from in here.”',
-  'Tuesday, six sneezes. A soup nurse knocks. PRRRR. “From in here!”',
-  'Wednesday, five sneezes. A window cleaner climbs up. PRRRR. “From in here!”',
-  'Thursday, four sneezes. A big feathery bird visits. PRRR-hic! “From in here!”',
-  'Friday, three sneezes. A music box plays, then stops. PRRRR!',
-  'Saturday, two sneezes. The finches and {name} make a cat costume.',
-  'Halloran opens his door. “You’re not a cat. I see beaks!”',
-  '“Costumes don’t change who’s inside,” say the finches. “Oh,” says Halloran.',
-  'Sunday, no sneezes! Halloran comes as just himself. “May I listen?”',
-  'The finches open the window. “We’ll sing. From in here!”',
-  'They sing. Halloran purrs a happy purr. The lamppost hums.',
-  '“A-tishoo-MEOW!” Now Halloran has sniffles. The finches lower soup.',
+  '{name} lives on Lantern Row. Seven little birds live in a birdhouse. Halloran the cat lives down below.',
+  'The birds all catch a cold. Halloran wants to get in and pounce on them! He’s so happy that he purrs. PRRRR!',
+  'On Monday, there are seven sneezes. Knock, knock! “I’m a doctor. Let me in!” PRRRR.',
+  '“That doctor is purring!” says {name}. Doctors don’t purr. Cats do! “We’re fine in here!” say the birds.',
+  'On Tuesday, there are six sneezes. Knock, knock! “I’m a nurse. I have hot soup!” PRRRR. “We’re fine in here!”',
+  'On Wednesday, there are five sneezes. “I’m here to wash your windows!” PRRRR. It’s that cat again! “We’re fine in here!”',
+  'On Thursday, there are four sneezes. Here’s a big bird with lots of feathers. PRRR-hic! “We’re fine in here!”',
+  'On Friday, there are three sneezes. A music box plays, so they can’t hear the purr. Then it stops. PRRRR!',
+  'On Saturday, there are two sneezes. The birds want to teach Halloran something. {name} helps them make a cat costume!',
+  'Knock, knock! The birds go to Halloran’s door. “Hello, I’m a cat.” “No, you’re not,” says Halloran. “I see beaks!”',
+  '“That’s right,” say the birds. “We’re still birds inside. And you’re still a cat!” “Oh,” says Halloran. “You always knew it was me.”',
+  'On Sunday, there are no sneezes! Halloran comes as just a cat. “I won’t pounce,” he says. “May I hear you sing?”',
+  'The birds open their little window. “Yes, we’ll sing for you,” they say. “From in here!”',
+  'The birds sing. Halloran purrs and purrs. This time, it’s a nice, happy purr.',
+  '“A-tishoo-MEOW!” Now Halloran has a cold! The birds send him down some soup on a string.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

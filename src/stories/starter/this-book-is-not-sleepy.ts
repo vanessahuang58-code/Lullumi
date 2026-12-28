@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Hello, {name}. I am a book, and I am NOT sleepy!',
-  'I can’t stand yawns, whispers, pats or counting. Oops! Don’t tell!',
-  'Hey! Was that a yawn? Uh-oh. Yawns are catching…',
-  'Why are you whispering? I can whisper too… shh.',
-  'Are you patting my page? Stop. Okay, one more. Don’t count!',
-  'One… two… three… they float over my middle, slowly.',
-  'My pictures are going dim. My lamp is turning down.',
-  'Look. My moon just closed one eye. Just one.',
-  'One more song! La… la… laaa… hmm… la.',
-  'I am not… not even a little bit… sleee…',
-  'Mmm. {name}? Will you tuck me in? Pull up my ribbon.',
-  'Goodnight, little book. Goodnight, {name}. Shh. Sleep tight.',
+  'Hello, {name}. I am a book. I can talk! And I am NOT sleepy. Not at all!',
+  'There are some things that make me sleepy. Yawns do. Whispers do. Pats and counting do too. Oops! Don’t tell anyone!',
+  'Hey! Did you yawn? Uh-oh. When you yawn, I have to yawn too. Yaaawn.',
+  'Why are you whispering? Books are loud! Okay, I can whisper too. Shh. That’s nice.',
+  'Are you patting my page? Stop that. It feels like a warm blanket. Okay, one more pat. But please don’t count!',
+  'One… two… three… You’re counting! I can see them float by, so soft and so slow.',
+  'My pictures are getting dark. My little lamp is turning down.',
+  'Look at my moon. It just closed one eye. The other eye is still a tiny bit open.',
+  'I’ll sing a loud song! La… la… laaa… Oh. I forgot the words. Hmm… la.',
+  'I am not sleepy. I am not… not even a little bit… sleee…',
+  'Mmm. {name}? Are you still there? Will you tuck me in? Pull up my ribbon, like a blanket.',
+  'Goodnight, little book. Goodnight, {name}. Shh. Now everyone is asleep.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

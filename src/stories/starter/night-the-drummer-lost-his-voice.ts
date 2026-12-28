@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'It’s Ramadan in Cairo. Lanterns glow everywhere!',
-  'Uncle Hassan drums to wake everyone early.',
-  'But tonight, Uncle Hassan has lost his voice!',
-  '“We can call the names!” says Laila.',
-  'Grandpa sets the clock. Time for a nap.',
-  'Ring! Boom, boom! “Wake up, everyone!”',
-  'Oh no! The clock was wrong. It’s too early!',
-  '{name} sees everyone smiling in the lantern light.',
-  'Auntie brings warm honey for Uncle Hassan.',
-  'His voice comes back! Everyone sings.',
-  'Later, Uncle Hassan drums. Breakfast time!',
-  '“Wake up, Lumi!” But Lumi just snores.',
+  '{name} and Lumi visit Laila in Egypt. It’s a special month called Ramadan. Pretty lanterns glow on every street!',
+  'In Ramadan, people eat before the sun comes up. So Uncle Hassan walks down the street with a drum. He calls people’s names to wake them up.',
+  'But tonight, Uncle Hassan can’t talk. His throat is sore, and he lost his voice!',
+  '“We can call the names for you!” says Laila. They practice with the drum. Boom, boom!',
+  'They have to get up very early. So Grandpa sets the clock to wake them. Then they take a nap.',
+  'Ring! The clock rings. They run out with the drum. Boom, boom! “Wake up, everyone!”',
+  'Sleepy people look out of their windows. “It’s the middle of the night!” Oh no! The clock was wrong. It’s too early!',
+  'Are the people mad? {name} looks up at them. No! They are all smiling in the lantern light.',
+  'Auntie Samira brings Uncle Hassan a warm drink with honey. Honey is good for a sore throat.',
+  'He drinks it. Then he sings! His voice is back! Everyone sings with him.',
+  'They all nap again. Then Uncle Hassan drums and calls the names. Now it’s the right time to eat!',
+  '“Wake up, Lumi!” he calls. But Lumi just snores. Happy Ramadan, {name}!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

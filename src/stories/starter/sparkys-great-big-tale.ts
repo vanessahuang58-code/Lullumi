@@ -26,22 +26,22 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'This is {name}. These are Lumi, Dream and Nova. They fly kites. Then the sky goes sparkly!',
-  'WHOOSH! A little green dragon lands, PLOMP! “OH MY GOSH! IT’S SPARKY THE DRAGON!”',
-  '“Where have you BEEN, my pal?” asks {name}. Uh-oh. Sparky has a LOT to tell.',
-  '“A glass tower! A princess! A mermaid! A knight! A big snail with opinions!”',
-  '“…and Ah-CHOO! and WHOOSH! and SPLAT! and the goat, and then, and THEN—”',
-  '“STOP!” shout the friends. “WHAT happened?” Sparky blinks. “Wasn’t I clear?” “NO!”',
-  'Dream goes first. “Why was the princess stuck?” “A wizard sneezed. The stairs turned into a SLIDE!”',
-  '“How did she get down?” asks Lumi. “My tail was her staircase. Step, step, step!”',
-  '“And the mermaid?” asks Nova. “I flapped and FLAPPED. A big wave took her home!”',
-  '“And the knight?” asks {name}. “His helmet was stuck. I tickled his toes. BOING!”',
-  '“Were you ever scared?” asks {name}. Sparky is quiet. “Once. I was lost in the fog.”',
-  '“Then I saw a tiny glow. I flew to it. It got bigger and bigger and bigger.”',
-  'Sparky points at the friends’ lantern. “That was YOUR light. It led me home.”',
-  '“We rescued the rescuer!” says Dream. Sparky hiccups. HIC! Golden stars pop out!',
-  'Sparky has gifts. A singing shell. A fluffy feather. And a wish-star for {name}!',
-  'Sparky hugs all his friends. “Did I tell you about the goat?” “TOMORROW!” says everyone.',
+  '{name} is flying kites with Lumi, Dream and Nova. Then the sky gets very sparkly. What’s going on?',
+  'WHOOSH! A little green dragon falls out of the sky! PLOMP! “OH MY GOSH! IT’S SPARKY!” they all shout. He’s their friend!',
+  '“Sparky, where have you been?” asks {name}. Sparky was gone for a long time. He has a LOT to tell them!',
+  '“I went to a glass tower!” says Sparky. “I met a princess! And a mermaid! And a knight! And a very big snail!”',
+  '“And the wizard went ACHOO! And the wave went WHOOSH! And the goat… and then… and THEN…” Sparky talks so fast!',
+  '“STOP!” they all shout. “We don’t understand!” “Oh,” says Sparky. “You don’t?” “NO!” So they will ask him one thing at a time.',
+  'Dream asks first. “What happened to the princess?” “She was stuck in a tall tower,” says Sparky. “A wizard sneezed magic all over the stairs, and they turned into a SLIDE. So she couldn’t walk down!”',
+  '“How did you help her?” asks Lumi. “I put my long tail around the tower,” says Sparky. “She used it for stairs! Step, step, step!”',
+  '“What about the mermaid?” asks Nova. “She was stuck in a little pool,” says Sparky. “So I flapped my wings and made a big wave. It took her back to the sea!”',
+  '“What about the knight?” asks {name}. “His helmet was stuck on his head,” says Sparky. “So I tickled his toes. He laughed so hard that it popped right off! BOING!”',
+  '“Were you ever scared?” asks {name}. Sparky gets quiet. “One time,” he says. “I was lost in the fog. I couldn’t see anything.”',
+  '“Then I saw a little light, far away. I flew to it. It got bigger and bigger. And then I was here!”',
+  'Sparky points at the lantern in the tree. “It was YOUR light! Your lantern showed me the way home.”',
+  '“You helped everyone, and then we helped you!” says Dream. Sparky laughs so hard that he hiccups. HIC! Gold stars pop out!',
+  'Sparky has presents for them! There’s a shell that sings. There’s a soft feather. And there’s a star to wish on, for {name}!',
+  'Sparky gives them all a big hug. “I’m so happy to be home,” he says. “Did I tell you about the goat?” “TOMORROW!” they all say.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

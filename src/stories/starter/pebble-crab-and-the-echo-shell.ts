@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Little crab Nib finds a plum and polishes it till it shines.',
-  '{name} gives Nib a curly shell. It makes voices BIG!',
-  'Two gulls spot the shine. BOOM! “Who’s that voice?” Away!',
-  'A seal wants the plum. BOOM! “Who’s that voice?” Away!',
-  'A big lobster wants it. BOOM! “Who’s that voice?” Away!',
-  'Now everyone is hiding, and everyone is hungry.',
-  'Nib feels lonely. {name} says, “Use the shell to be kind!”',
-  'Nib booms, “COME OUT, EVERYONE! COME AND SHARE!”',
-  'Out they peep. The giant voice is tiny Nib!',
-  'Fussy Nib snips the plum into perfectly fair slices.',
-  'The lobster tries the shell. “THANK YOU, NIB!”',
-  'Nib still polishes the shell. When he sneezes, it booms!',
+  'Nib is a tiny crab. He finds a big purple plum on the beach. He rubs it until it shines. “It’s mine!” he says.',
+  '{name} is here for a picnic. {name} gives Nib a curly shell. When you talk in it, your voice sounds HUGE!',
+  'Two birds see the shiny plum. “Give us that!” Nib talks in the shell. “NO!” It goes BOOM! “Who has that big, deep voice?” The birds are scared, and they fly away!',
+  'Then a seal wants the plum. BOOM! “Who has that big, deep voice?” She hides!',
+  'Then a big lobster wants the plum. BOOM! “Who has that big, deep voice?” He hides too!',
+  'Now everyone is hiding. They’re all scared of the voice. And they’re all hungry.',
+  'Nib has his plum. But nobody will play with him now. He is lonely. “Use the shell to say something kind,” says {name}.',
+  'So Nib says in the shell, “COME OUT, EVERYONE! COME AND SHARE!”',
+  'They all come out to look. Where is the giant? There is no giant! The big voice is tiny little Nib!',
+  'Nib cuts the plum into slices. Now everyone gets some, and he has friends to eat with!',
+  'The lobster wants to try the shell. “THANK YOU, NIB!” BOOM!',
+  'So if you hear a big, deep voice at the beach, don’t be scared. It’s just Nib, calling his friends!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Meet Wimbley the guinea pig. He does everything just a tiny bit.',
-  'Monday. Fizzwort grows over his gate. Tiny tap. FIZZ! One fizz.',
-  'Tuesday. He pokes it with one claw. FIZZ! Two fizzes.',
-  'Wednesday. He tiptoes past it, just a bit. FIZZ! Three fizzes.',
-  'Thursday. Gran says, “Grab it bold!” He grabs a tiny bit. FIZZ! Four.',
-  'Friday. Hubbleton the donkey comes by. He CRUNCHES the fizzwort! No fizz.',
-  '{name} asks, “Does it only fizz at scared paws?” Hubbleton nods.',
-  'Saturday. Wimbley practises with {name}. Whole jumps. Whole bites. SPLASH!',
-  'Sunday. One, two, three… Wimbley grabs it, bold and quick. No fizz!',
-  'The gate opens. WOW! His melon has grown all week. It’s huge!',
-  'Hubbleton carries it to the fair. “Melon? No thanks. Fizzwort, please.”',
-  'Now Wimbley does things all the way. Even big hugs for {name}.',
+  '{name} is with Wimbley, a round guinea pig. He’s a bit scared, so he does everything just a tiny bit.',
+  'It’s Monday. A plant grew all over his gate! It’s called fizzwort. He taps it with one tiny toe. FIZZ! Ow! One fizz.',
+  'On Tuesday, he pokes it, just a tiny bit. FIZZ! Two fizzes! Something is growing behind the gate. But he can’t get in.',
+  'On Wednesday, he tries to walk past it on his toes. FIZZ! Three fizzes! Now his whiskers stand straight up.',
+  'On Thursday, his gran says, “It fizzes if you’re scared. So don’t be scared! Grab it!” He grabs a tiny bit. FIZZ! Four!',
+  'On Friday, a donkey walks by. His name is Hubbleton. He EATS the fizzwort! Crunch! And it doesn’t fizz at all.',
+  '“Why doesn’t it fizz at you?” asks {name}. “I’m bold,” says Hubbleton. “I’m not scared. I take a big bite!”',
+  'On Saturday, Wimbley and {name} practise. They don’t put one toe in a puddle. They jump right in! SPLASH!',
+  'On Sunday, Wimbley takes a big breath. One, two, three… He grabs the fizzwort as hard as he can. No fizz! He did it!',
+  'Now the gate opens. WOW! There’s his melon! It grew all week, and now it’s as big as a cart!',
+  'Hubbleton pulls it to the fair. Everyone eats some melon. But not Hubbleton! “No, thank you,” he says. “I’ll have fizzwort.”',
+  'Now Wimbley isn’t scared. He takes big jumps, and big bites. And he gives {name} a big hug!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

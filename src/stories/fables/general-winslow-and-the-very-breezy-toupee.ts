@@ -22,22 +22,22 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Winslow the mouse is bald and calm. “Cool as snow.”',
-  'The weasels win the snowball game. Splat! Again!',
-  'The mice pick three generals. “Da-da-DAAA!” hums Pomeroy.',
-  'Each general wears a tall flag on a pole.',
-  '{name} comes to make snowballs. “Plenty of time,” says Winslow.',
-  'The wind blows Winslow’s fluffy toupee onto a weasel!',
-  'Everyone laughs, and Winslow laughs most. “Cool as snow.”',
-  '“Da-da-DAAA!” The weasels charge. “Into the fort!”',
-  'The fort door is small. THUNK! THUNK! THUNK!',
-  'Three generals stuck! Splat! Winslow smiles. “Cool as snow.”',
-  '{name} says, “Your big flags won’t fit! Take them off!”',
-  'Pop! Pop! Pomeroy waits, then pops in too. Splash!',
-  '“Mice are good at tiny doors,” says {name}. “Let’s dig!”',
-  'Mice pop up everywhere! “Surprise!” The weasels gasp.',
-  'A draw! Everybody shares cocoa and toasts marshmallows.',
-  '{name} and Winslow sing, “Cool, cool, cool as snow.”',
+  'Winslow is a mouse. He has no hair, so he wears a fluffy wig. He’s always calm. “Cool as snow,” he says.',
+  'Every winter, the mice and the weasels have a snowball fight. The weasels always win. Splat!',
+  'This time, the mice pick three generals. A general is a leader. There’s Winslow. There’s Jitterella. There’s Pomeroy, who sings “Da-da-DAAA!”',
+  '“Leaders should be easy to see!” says Pomeroy. So they each put a tall flag on their back.',
+  '{name} comes to make snowballs for the mice. “Hurry!” says Jitterella. “We have lots of time,” says Winslow.',
+  'Here we go! WHOOSH! The wind blows off Winslow’s wig. It lands right on a weasel’s nose!',
+  'The weasels laugh and laugh. Is Winslow sad? No! He laughs too. “Cool as snow,” he says.',
+  '“Da-da-DAAA!” sings Pomeroy. Oops! Now the weasels know where they are! “Run to the fort!” says Jitterella.',
+  'The fort has one tiny door. The mice run in. But the three leaders have big flags on. THUNK! THUNK! THUNK!',
+  'They’re stuck in the door! Splat, splat! Snowballs hit them from behind. Winslow just smiles. “Cool as snow.”',
+  '“Your flags are too big for the door!” says {name}. “Take them off!” “Never!” says Pomeroy. He wants to look important.',
+  'Winslow takes off his flag. Pop! He’s in! Pop! Jitterella is in too. Then Pomeroy takes his off. Pop!',
+  '“Mice are so small,” says {name}. “You can go where weasels can’t!” So they dig a tunnel under the snow.',
+  'The mice pop up all around the weasels! “Surprise!” The weasels didn’t see them coming!',
+  'Nobody loses this time. The mice and the weasels are the same! They all drink cocoa together.',
+  '“It’s good to laugh when silly things happen,” says Winslow. {name} sings it with him. “Cool, cool, cool as snow!”',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

@@ -95,8 +95,7 @@ export function Crew() {
         ) : null}
         <Glass>
           <Text role="caption" style={styles.center}>
-            Animal sounds from Wikimedia Commons: US Fish and Wildlife Service, US National Park
-            Service, Eosin-Y, Adam Cuerden, Hü, and Benchill and Shizhao (CC BY 3.0).
+            Eagle and owl sounds: US National Park Service, from Wikimedia Commons.
           </Text>
         </Glass>
       </Stack>

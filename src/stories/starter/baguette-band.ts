@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Early in Paris, {name} helps Madame Anouk in her bakery.',
-  'Hot baguettes cool on the rack. Crackle, crackle, pop!',
-  '“Listen,” says Madame Anouk. “The bread is singing!” And it is!',
-  'Baguettes tap, a croissant toots (twice!), a jam jar shakes. A band!',
-  'Every band needs a leader. {name} lifts a skinny breadstick.',
-  'Out the door and down the hill marches the band.',
-  'At the market, everyone sings along. “Bon…” “JOUR!”',
-  'Faster! Louder! Crumbs fly everywhere, and a hat flies too!',
-  '{name} lifts the breadstick high and calls, “FREEZE!” Everyone stops.',
-  'Then {name} waves softly. The band plays soft and slow.',
-  '“Tap your toes and clap your hands, here comes the Baguette Band!”',
-  'Crumbs on every nose. Madame laughs. “What a song!”',
+  'It’s early in the morning in Paris. {name} is helping Madame Anouk in her bakery. It smells so good!',
+  'She takes the baguettes out of the oven. They’re long, crunchy loaves of bread. They’re hot, and they make little sounds as they cool down. Crackle, crackle, pop!',
+  '“Listen,” says Madame Anouk. “The bread is singing!” And today, it really is! “Bon-jour!” sing the baguettes. That means hello.',
+  'Now everything in the bakery wants to play! Two baguettes tap like drumsticks. A croissant toots like a horn. A jam jar shakes. It’s a band!',
+  'A band needs a leader to show it when to play. {name} picks up a long, thin breadstick and waves it. {name} is the leader!',
+  'The band goes out the door and marches down the hill. {name} goes first. Crumbs fall all over the street!',
+  'They come to a busy market. Everyone wants to sing too! When {name} says “Bon,” they all say “JOUR!”',
+  'The band plays faster and faster, and louder and louder! Crumbs fly everywhere. A man’s hat flies off! It’s too fast!',
+  '{name} is the leader, so {name} can stop them. {name} holds the breadstick up high. “FREEZE!” And everyone stops!',
+  'Now {name} waves the breadstick very softly. The band plays soft and slow. Little birds come to dance and eat the crumbs.',
+  '“Tap your toes and clap your hands! Here comes the Baguette Band!” Now everyone at the market sings along.',
+  'They go back to the bakery. They all have crumbs on their noses! Madame Anouk laughs. “What a good song!” she says.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
