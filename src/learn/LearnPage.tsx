@@ -6,7 +6,7 @@ import { GlowFrame } from '@/games/GlowFrame';
 import type { Picture } from '@/reader/books';
 import { MovingPicture } from '@/reader/MovingPicture';
 import type { MovingDetails } from '@/reader/moving/types';
-import { ReadAloudSteps } from '@/reader/ReadAloudTurn';
+import { ReadAloudSteps } from '@/reader/ReadAloudSteps';
 import { PageWords } from '@/reader/WordHelp';
 import { bitsToSay, echoBits, type EchoBit, type EchoWait } from '@/reading/echo';
 import { meanings } from '@/reading/meanings';
@@ -99,7 +99,6 @@ export function LearnPage({
             {level === 'read' ? (
               <ReadAloudSteps
                 {...shown}
-                what="page"
                 // A game asks for most of the words; the ones missed are practiced together.
                 passLevel="close"
                 cheer

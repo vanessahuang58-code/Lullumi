@@ -12,7 +12,7 @@ import {
 } from '@/reading/listen';
 import { heardWords, passes, type PassLevel } from '@/reading/match';
 import { hush, say } from '@/reading/speech';
-import { isNameWord, isNewWord, soundParts, tokens } from '@/reading/words';
+import { isNewWord, soundParts, tokens } from '@/reading/words';
 import { wordToRead } from '@/theme/palette';
 import { useInFront } from '@/ui/useInFront';
 
@@ -32,8 +32,6 @@ interface ReadAloudStepsProps {
   readonly name: string;
   /** The page's words. */
   readonly text: string;
-  /** The page's trickiest word, or the whole page. */
-  readonly what: 'word' | 'page';
   readonly passLevel: PassLevel;
   /** Open the next page: the child read it (`true`), or skipped it. */
   readonly onPass: (read: boolean) => void;
@@ -50,13 +48,11 @@ interface ReadAloudStepsProps {
 export function ReadAloudSteps({
   name,
   text,
-  what,
   passLevel,
   onPass,
   cheer = false,
 }: ReadAloudStepsProps) {
-  const target = what === 'word' ? trickiestWord(text, name) : text;
-  const printed = tokens(target);
+  const printed = tokens(text);
   // Marks alone, like "—", are not words to read.
   const words = printed.map((token) => token.word).filter(Boolean);
   const [hearing, setHearing] = useState<Hearing | undefined>(undefined);
@@ -170,18 +166,12 @@ export function ReadAloudSteps({
               {phase.note}
             </Text>
           ) : null}
-          {what === 'word' ? (
-            <Text role="headingXl" style={[styles.center, wordToRead]}>
-              {target}
-            </Text>
-          ) : (
-            <PageWords
-              text={target}
-              onWord={undefined}
-              markNewWords={false}
-              glowing={phase.at === 'listening' ? glowing(printed, heard) : undefined}
-            />
-          )}
+          <PageWords
+            text={text}
+            onWord={undefined}
+            markNewWords={false}
+            glowing={phase.at === 'listening' ? glowing(printed, heard) : undefined}
+          />
           {phase.at === 'readying' ? (
             <Inline gap="2" align="center">
               <Spinner size="sm" />
@@ -230,7 +220,7 @@ export function ReadAloudSteps({
             size="md"
             // Listening starts by itself after a download, and must not hear the app's voice.
             disabled={phase.at === 'readying'}
-            onPress={() => say(target)}
+            onPress={() => say(text)}
           >
             📖 Read it together
           </Button>
@@ -319,19 +309,6 @@ export function readResult(
 function glowing(printed: readonly { readonly word: string }[], heard: readonly boolean[]) {
   let next = 0;
   return printed.map((token) => (token.word ? heard[next++] === true : false));
-}
-
-/** The word on a page most worth practising: the longest new word, else the longest word. */
-export function trickiestWord(text: string, name: string): string {
-  const all = tokens(text)
-    .map((token) => token.word)
-    .filter(Boolean);
-  // A page that is only the child's name still has a word to read: the name.
-  const notName = all.filter((word) => !isNameWord(word, name));
-  const words = notName.length > 0 ? notName : all;
-  const fresh = words.filter(isNewWord);
-  const pool = fresh.length > 0 ? fresh : words;
-  return pool.reduce((best, word) => (word.length > best.length ? word : best), pool[0] ?? text);
 }
 
 const styles = StyleSheet.create({
