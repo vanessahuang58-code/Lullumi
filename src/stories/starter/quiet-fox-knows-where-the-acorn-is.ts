@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Tibbet the squirrel has lost the giant golden acorn.',
-  'This is the fox. The fox knows where it is.',
-  'Tibbet looks in the hollow log. No acorn there.',
-  'Tibbet sniffs the ground. Sniff, sniff. Only a sandwich.',
-  '“Fox, have you seen my acorn?” The fox looks down.',
-  'Every day the fox waters one spot. Drip, drip.',
-  'Tibbet hangs a sign: LOST, ONE GOLDEN ACORN. The fox nods.',
-  '{name} sees the clues: muddy paws, a can, soft dirt.',
-  '{name} looks closer. A tiny green tree is growing there!',
-  'The fox says one word. “Oak.”',
-  'Oak trees grow slowly. Tibbet will wait. Tibbet is waiting.',
-  'Tibbet, {name} and the fox wait together. The fox knows things.',
+  'This is Tibbet the squirrel. Tibbet hid a giant golden acorn in the ground. But now Tibbet can’t find it! {name} is helping look.',
+  'And this is the fox. The fox knows where the acorn is. But the fox doesn’t say so. Shh!',
+  'Tibbet looks inside a log. There is no acorn. The fox walks by with a little shovel. Hmm!',
+  'Squirrels can smell nuts under the ground. So Tibbet sniffs. Sniff, sniff! But Tibbet only finds the fox’s sandwich.',
+  '“Fox, have you seen my acorn?” asks Tibbet. The fox looks up. The fox looks down. The fox doesn’t say a thing.',
+  'Every day, the fox pours water on the same spot of dirt. Drip, drip. Why does the fox do that?',
+  'Tibbet hangs up a sign. It says: LOST, ONE GOLDEN ACORN. The fox reads it and nods.',
+  '{name} looks for clues. The fox has muddy paws. The fox has a can of water. And here is a spot of soft dirt with a little fence.',
+  '{name} looks very closely at the dirt. A tiny green plant is growing there! Next to it is the golden shell of the acorn. It cracked open!',
+  'The fox says just one word. “Oak.” An acorn is a seed! Tibbet’s acorn is growing into an oak tree. The fox was taking care of it.',
+  'A big oak tree will make lots of new acorns. But trees grow very, very slowly. So Tibbet sits down to wait.',
+  '{name} and the fox sit down to wait too. The little tree grows a tiny bit. And the fox still knows things. Shh!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
@@ -42,8 +42,8 @@ const step3: PageTexts = [
   'Days go by. Every morning the fox waters one small patch of dirt with a little blue can. The fox says nothing.',
   'Tibbet hangs up a sign. LOST: ONE GIANT GOLDEN ACORN. VERY SHINY. The fox reads the sign. The fox nods.',
   '{name} looks at the clues. Muddy fox paws. A little blue can. A patch of soft dirt with a tiny fence.',
-  '{name} kneels by the fence. Look. A small green shoot with two leaves. Next to it, a cracked golden shell.',
-  'Tibbet stares. {name} stares. Finally, for the first time in this whole book, the fox says something. “Oak.”',
+  '{name} kneels by the fence. Look. A small green shoot with two leaves. Next to it, a cracked golden shell. The acorn split open and started to grow!',
+  'Tibbet stares. {name} stares. Finally, for the first time in this whole book, the fox says something. “Oak.” The fox was looking after Tibbet’s acorn all along.',
   'An oak tree takes many, many years to grow acorns. Tibbet sits down to wait. Tibbet is very patient. (Not really.)',
   'Tibbet waits. {name} waits. The fox waits. The little oak grows a tiny bit. The fox still knows things. Shh.',
 ];

@@ -21,21 +21,21 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Roll call! Weezie the weasel is the whole team. {name} gets a badge!',
-  '“Pantry Patrol, no job too small!” Weezie zooms into the bakery.',
+  'Roll call! Weezie the weasel calls out the names on her team. But Weezie is the whole team! {name} gets a badge and joins too.',
+  '“Pantry Patrol, no job too small!” Weezie zooms into the bakery. She will save the food from the mice.',
   'Weezie chases the mice off the jam tarts. Then she eats them!',
-  'She chases mice off the cheese and buns too. Munch, munch!',
-  'Weezie squeezes into the flour sack. PFFOOF! Baker Gunnar wakes up.',
-  '“Don’t put me out! I chase the mice for you! I’m a hero!”',
-  'Gunnar sees jam on her whiskers. “You did that for you, not me.”',
-  'Gunnar opens the door. “Out you pop.” Weezie sits and sighs.',
-  'SPLASH! Tiny Smidgely the mouse falls in the rain barrel!',
-  'Real roll call! Weezie, {name}, Gunnar and the mice!',
-  'Weezie climbs down. “No! You’ll chase me!” squeaks Smidgely.',
-  '“I promise, I’m here for you.” Smidgely grabs Weezie’s tail.',
-  'Heave! Everybody pulls. Up comes Smidgely, safe and dripping!',
-  '“That was a real favour,” says Gunnar. “Thank you, Weezie!”',
-  '“Pantry Patrol, no job too small!” shout Weezie and {name}.',
+  'She chases the mice off the cheese and eats it. She chases them off the buns and eats those too. Munch, munch!',
+  'One bun is left. Weezie squeezes into a sack of flour to get it. PFFOOF! Flour goes everywhere, and Baker Gunnar the bear wakes up.',
+  '“Don’t put me out!” says Weezie. “I chase the mice away for you! I’m a hero!”',
+  'Gunnar sees the jam. “You wanted to eat my tarts yourself,” he says. “You did that for you, not for me.”',
+  'Gunnar opens the door. “Out you go.” Weezie sits on the step and sighs. She doesn’t feel like a hero now.',
+  'SPLASH! Tiny Smidgely the mouse falls into a barrel full of rain water! She needs help fast!',
+  'This is a real job for a real team! Roll call! Weezie, {name}, Gunnar and all the mice!',
+  'The mice hold a string, and Weezie climbs down it. “No! You’ll chase me!” squeaks Smidgely. She swims away.',
+  '“I won’t chase you,” says Weezie. “I promise. I’m only here to help you.” So Smidgely grabs Weezie’s tail.',
+  'Heave! Everybody pulls the string. Up comes Weezie, and up comes Smidgely, safe and dripping!',
+  '“This time you helped someone else, not just you,” says Gunnar. “That was really kind. Thank you, Weezie!”',
+  'Now they all look after the bakery together. “Pantry Patrol, no job too small!” shout Weezie and {name}.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

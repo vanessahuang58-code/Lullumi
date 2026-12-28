@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'In Mexico, it’s a day to remember loved ones.',
-  'Sofía puts out her great-grandma’s photo.',
-  'They make a path of orange flower petals.',
+  '{name} and Lumi are in Mexico with Sofía. Today is a special day. Families remember people they love who have died. There is music and good food!',
+  'Sofía’s family fills a table with photos, candles and flowers. Sofía puts up a photo of her great-grandma Rosa, who loved to dance.',
+  'Next, they make a path of orange flower petals from the gate to the table. The bright path is there to show Great-Grandma Rosa the way home.',
   'Whoosh! The wind blows the petals away!',
-  'They try again. Whoosh! Petals everywhere!',
-  'Soon it will be time to light the candles.',
-  '“Now the path is gone,” says Sofía softly.',
-  '{name} sees petals stuck on the wet stones.',
-  'They sprinkle water. The petals stay put!',
-  'The candles glow. They tell happy stories.',
-  'Sofía feels her great-grandma close in her heart.',
-  'Lumi sneezes. Achoo! But the petals stay!',
+  'They put the petals back. Whoosh! The wind blows again. Now there are petals in their hair!',
+  'Soon it will be dark, and it will be time to light the candles. But the path isn’t done!',
+  '“The path is gone,” says Sofía softly. “How will it show the way?”',
+  'Then {name} sees something. Some petals are on wet stones. The wind blows, but those petals don’t move! The water makes them stick.',
+  'So they sprinkle water on the path and put the petals down again. The wind blows, but the wet petals stay!',
+  'Now it is dark. The candles glow, and everyone tells happy stories about Great-Grandma Rosa.',
+  'Sofía feels warm inside. It feels like Great-Grandma Rosa is close, because they are all thinking about her.',
+  'Then Lumi smells the flowers. Achoo! It’s a big sneeze, but the petals stay put!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

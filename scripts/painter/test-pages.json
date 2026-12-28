@@ -1,0 +1,97 @@
+{
+  "everyPage": [
+    "the look is wax crayon on rough paper",
+    "every body has the right number of heads, arms, legs, wings, tails and fingers",
+    "nobody and nothing appears twice",
+    "no letters or writing"
+  ],
+  "pages": [
+    {
+      "scene": "One tiny cream-colored baby owl with two amber eyes sits alone in a mossy tree hollow on the right. One small brown moth rests on a thin twig on the left. A dark blue evening sky fills the space between them",
+      "mustNot": ["child", "second owl", "moon"],
+      "checks": [
+        "one owl, on the right, in a hollow",
+        "one moth, on the left, that is clearly a moth"
+      ]
+    },
+    {
+      "scene": "One big brown owl glides in from the left with both wings spread wide, carrying one small glass jar of silver light in her feet. One tiny cream-colored baby owl leans out of a tree hollow on the right and looks up at her",
+      "mustNot": ["child", "moon", "other birds"],
+      "checks": [
+        "two owls: one big and flying, one tiny in a hollow",
+        "the big owl has one head and two wings",
+        "one glowing jar, held in her feet"
+      ]
+    },
+    {
+      "scene": "One girl with light brown skin and shoulder-length dark curls sits on a wide oak branch on the left, in turquoise pajamas. One tiny cream-colored baby owl sits beside her on the right. Both sing toward the sky with open mouths",
+      "mustNot": ["other children", "big owl"],
+      "checks": [
+        "one girl, on the left, in turquoise pajamas",
+        "one owl, on the right",
+        "both mouths open"
+      ]
+    },
+    {
+      "scene": "One tiny gray mouse with round pink ears and one red bow stands on a rug on the left. One enormous lilac hippo in a red-and-white striped apron stands on the right and looks down at the mouse",
+      "mustNot": ["child", "fox"],
+      "checks": [
+        "one mouse, on the left, much smaller than the hippo",
+        "one hippo, on the right, in a striped apron",
+        "the mouse has one red bow"
+      ]
+    },
+    {
+      "scene": "One boy with tan skin and fluffy dark brown hair sits in a small wheelchair on the left, in a navy sweater. One small orange fox cub sits on the floor on the right with one bushy tail. The boy holds one yellow balloon on a string",
+      "mustNot": ["other people", "second tail"],
+      "checks": [
+        "one boy, on the left, in a wheelchair with two big wheels",
+        "one fox with one tail, on the right",
+        "one yellow balloon, in the boy's hand"
+      ]
+    },
+    {
+      "scene": "Three round pumpkins stand in a row on a wooden porch step. One black cat sleeps curled up beside them on the right under a warm porch lamp",
+      "mustNot": ["people", "moon"],
+      "checks": ["exactly three pumpkins", "one cat, asleep, on the right"]
+    },
+    {
+      "scene": "One girl with dark skin and two long braids kneels in a garden and holds one watering can with both hands. Two sunflowers stand in front of her on the right, and one snail sits on the ground on the left",
+      "mustNot": ["other children"],
+      "checks": [
+        "one girl with two braids",
+        "one watering can, held in two hands",
+        "exactly two sunflowers",
+        "one snail, on the left"
+      ]
+    },
+    {
+      "scene": "One gray wolf pup and one white rabbit sleep side by side under one patchwork blanket in a small wooden bed. One lit candle stands on a round table on the left",
+      "mustNot": ["people", "open eyes"],
+      "checks": [
+        "one wolf and one rabbit, side by side in bed",
+        "all eyes closed",
+        "one candle, on the left"
+      ]
+    },
+    {
+      "scene": "One grandfather with brown skin, a white beard and a green cardigan reads one open book aloud in an armchair. One small boy with short black hair sits on his lap and points at the page",
+      "mustNot": ["other people", "letters"],
+      "checks": [
+        "one grandfather and one boy on his lap",
+        "one open book",
+        "the boy points at the page",
+        "nobody has a third arm"
+      ]
+    },
+    {
+      "scene": "One small wooden boat with one red sail floats in the middle of a calm bay. Two otters sit in the boat, one at each end, and each otter holds one paddle",
+      "mustNot": ["people", "second boat"],
+      "checks": [
+        "one boat with one red sail",
+        "exactly two otters, one at each end",
+        "each otter holds one paddle"
+      ]
+    }
+  ]
+}

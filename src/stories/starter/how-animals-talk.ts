@@ -16,16 +16,16 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Grandpa gives {name} magic listening earmuffs.',
-  'The dog wags. “Hooray! You’re home!”',
-  'The cat meows at Grandpa. “Dinner, please!”',
-  'Prairie dogs call, “A hawk! Hide!”',
-  'Elephants rumble. They hear with their feet!',
-  'Each dolphin has its own name whistle.',
-  'A big whale sings a long, long song.',
-  'Fireflies blink to say hello.',
-  'People talk with smiles and hugs too!',
-  'The dog barks, “Squirrel! Squirrel!”',
+  'Grandpa gives {name} magic earmuffs. When {name} puts them on, animal sounds turn into words!',
+  'The dog wags his tail. It means, “Hooray! You’re home!” Dogs talk with their tails and their ears.',
+  'The cat says, “Meow!” to Grandpa. It means, “Dinner, please!” Cats meow to talk to people.',
+  'Prairie dogs are little animals that live in holes. One sees a big bird. It squeaks, “A hawk! Hide!” They all run into their holes.',
+  'Elephants make a low, low rumble. It shakes the ground. Elephants far away can feel it with their feet!',
+  'Dolphins whistle. Every dolphin has its own whistle, like a name. “Hi, I’m Splash!”',
+  'A big whale sings a long, long song. The song goes a long way under the water, so other whales can hear it.',
+  'At night, fireflies blink their lights on and off. Blink, blink! That is how they say, “Here I am!”',
+  'People talk with words. We talk with smiles and hugs too! Dream gives {name} a hug.',
+  'Back at home, the dog barks at the window. {name} listens. What is he saying? “Squirrel! Squirrel!”',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
