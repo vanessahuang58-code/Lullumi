@@ -19,8 +19,10 @@ import type { Ears } from './useEars';
  * read or said back, the end, or stopped by another voice.
  */
 export type EchoPhase =
-  | { readonly at: 'intro' | 'story' | 'check' | 'paused' }
-  | { readonly at: 'listen' | 'turn'; readonly bit: number };
+  | { readonly at: 'intro' | 'story' | 'check' }
+  | { readonly at: 'listen' | 'turn'; readonly bit: number }
+  /** Stopped, to go on from there. */
+  | { readonly at: 'paused'; readonly from: EchoPhase };
 
 const check = 'Did you say it out loud?';
 
@@ -63,9 +65,6 @@ export function RepeatAfterMe({
 }) {
   /** The bits the child was heard saying, or said they did. */
   const tried = useRef(new Set<number>());
-  // Never talks or listens once another page is over it.
-  useInFront(() => onPhase({ at: 'paused' }));
-
   const listenTo = (bit: number) => (bit < bits.length ? onPhase({ at: 'listen', bit }) : end());
   const end = () => {
     if (tried.current.size * 2 >= bits.length) onSaid();
@@ -75,7 +74,14 @@ export function RepeatAfterMe({
     tried.current.clear();
     listenTo(0);
   };
-  const pause = () => onPhase({ at: 'paused' });
+  // Keeps the place, so the child goes on from the bit they were on.
+  const pause = () => {
+    if (phase.at === 'paused') return;
+    const from = phase.at === 'turn' ? ({ at: 'listen', bit: phase.bit } as const) : phase;
+    onPhase({ at: 'paused', from });
+  };
+  // Never talks or listens once another page is over it.
+  useInFront(pause);
 
   switch (phase.at) {
     case 'intro':
@@ -145,7 +151,7 @@ export function RepeatAfterMe({
             tone="accent"
             size="lg"
             style={buttonGlow.bright}
-            onPress={() => (story === undefined ? again() : onPhase({ at: 'story' }))}
+            onPress={() => onPhase(phase.from)}
           >
             ▶ Keep going
           </Button>

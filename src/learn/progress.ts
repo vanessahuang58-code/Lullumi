@@ -55,12 +55,12 @@ function saved(): LearningValues {
 
 function keep(values: LearningValues) {
   save(savedName, values);
-  return { id: 'learning', ...values };
+  return { id: 'learning' as const, ...values };
 }
 
 const add = <T>(list: readonly T[], item: T) => (list.includes(item) ? list : [...list, item]);
 
-export const getLearning = new Endpoint(async () => ({ id: 'learning', ...saved() }), {
+export const getLearning = new Endpoint(async () => ({ id: 'learning' as const, ...saved() }), {
   schema: Learning,
   name: 'getLearning',
 });

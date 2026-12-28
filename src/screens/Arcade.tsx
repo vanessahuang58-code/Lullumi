@@ -15,6 +15,7 @@ import { Choices } from '@/ui/Choices';
 import { SkyPage } from '@/ui/Page';
 import { PageTitle } from '@/ui/PageTitle';
 import { ReadToMe } from '@/ui/ReadToMe';
+import { icyLine, storybook } from '@/theme/palette';
 import { Glass } from '@/ui/Glass';
 import { Waiting } from '@/ui/Waiting';
 import { useHydrated } from '@/ui/useHydrated';
@@ -197,10 +198,9 @@ const styles = StyleSheet.create({
   // The Lullumi line of icy blue and purple light.
   machine: {
     borderWidth: 1.5,
-    borderColor: 'rgba(170, 190, 255, 0.85)',
-    boxShadow: '0 0 12px 1px rgba(120, 150, 255, 0.4)',
+    ...icyLine,
   },
-  learn: { borderColor: 'rgba(255, 233, 168, 0.9)' },
+  learn: { borderColor: storybook.gold },
   cover: { width: 72, height: 92, borderRadius: 12 },
   words: { alignSelf: 'flex-start' },
 });

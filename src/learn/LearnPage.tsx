@@ -153,11 +153,10 @@ function Repeat({
   const recorded = useRecorded(
     hard === undefined ? echoBits(text).map((bit) => bit.say) : hard.map((word) => word.say),
   );
-  const [first] = useState<EchoPhase>(() => ({
+  const [phase, setPhase] = useState<EchoPhase>(() => ({
     at: !explained ? 'intro' : hard === undefined ? 'listen' : 'story',
     bit: 0,
   }));
-  const [phase, setPhase] = useState(first);
   // What was recorded decides where the page is cut, so nothing starts before it is known.
   if (recorded === undefined)
     return <PageWords text={text} onWord={undefined} markNewWords={false} />;
@@ -212,7 +211,7 @@ function BigWord({ word }: { readonly word: string }) {
 }
 
 /** Where a page of the quiz level is: read to the child, then its new word and what it means. */
-type Meeting = 'story' | 'word' | 'meaning' | 'met' | 'paused';
+type Meeting = 'story' | 'word' | 'meaning' | 'met';
 
 /** The page is read to the child; if it has a new word, that is told next. */
 function MeetWord({
@@ -225,9 +224,11 @@ function MeetWord({
   readonly onDone: () => void;
 }) {
   const [at, setAt] = useState<Meeting>('story');
-  const pause = () => setAt('paused');
+  // Another voice cut in; it goes on from the same step at a tap.
+  const [paused, setPaused] = useState(false);
+  const pause = () => setPaused(true);
   const meaning = fresh?.base === undefined ? '' : meanings[fresh.base]!;
-  const told = fresh !== undefined && at !== 'story' && at !== 'paused';
+  const told = fresh !== undefined && at !== 'story';
   return (
     <>
       <PageWords
@@ -247,7 +248,13 @@ function MeetWord({
           </Text>
         </Stack>
       ) : null}
-      {at === 'story' ? (
+      {paused ? (
+        <Inline justify="center">
+          <Button tone="accent" size="lg" onPress={() => setPaused(false)}>
+            ▶ Keep going
+          </Button>
+        </Inline>
+      ) : at === 'story' ? (
         <Saying
           key="story"
           words={text}
@@ -260,18 +267,11 @@ function MeetWord({
         <Saying key="meaning" words={meaning} onRead={() => setAt('met')} onCut={pause} />
       ) : (
         <Inline gap="3" justify="center" wrap="wrap">
-          {at === 'met' ? (
-            <Button tone="accent" size="lg" style={buttonGlow.bright} onPress={onDone}>
-              Got it! →
-            </Button>
-          ) : null}
-          <Button
-            tone="accent"
-            variant={at === 'met' ? 'soft' : 'solid'}
-            size="lg"
-            onPress={() => setAt(at === 'met' ? 'word' : 'story')}
-          >
-            {at === 'met' ? '🔊 Hear it again' : '▶ Keep going'}
+          <Button tone="accent" size="lg" style={buttonGlow.bright} onPress={onDone}>
+            Got it! →
+          </Button>
+          <Button tone="accent" variant="soft" size="lg" onPress={() => setAt('word')}>
+            🔊 Hear it again
           </Button>
         </Inline>
       )}

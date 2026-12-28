@@ -84,6 +84,14 @@ describe('rounds by grade', () => {
     }
   });
 
+  it('borrows everyday meanings when few words are given', () => {
+    const round = meaningRound(['garden'], seeded());
+    expect(round).toHaveLength(1);
+    const words = round[0]!.choices.map((choice) => choice.word);
+    expect(new Set(words).size).toBe(words.length);
+    expect(words.length).toBeGreaterThan(2);
+  });
+
   it('leaves words without a meaning out of Meaning Match', () => {
     const round = meaningRound([...meaningWords[4], 'zzyzx'], seeded());
     expect(round.some((q) => q.choices.some((c) => c.word === 'zzyzx'))).toBe(false);

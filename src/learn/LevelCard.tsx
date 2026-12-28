@@ -1,6 +1,7 @@
 import { Heading, Inline, Pressable, Stack, Text } from '@reactive/silk-native';
 import { StyleSheet } from 'react-native';
 
+import { icyLine } from '@/theme/palette';
 import { ReadToMe } from '@/ui/ReadToMe';
 
 import type { LearnLevel } from './levels';
@@ -67,10 +68,8 @@ const styles = StyleSheet.create({
     gap: 16,
     padding: 16,
     borderRadius: 20,
-    // The arcade cards' line of icy blue and purple light.
     borderWidth: 1.5,
-    borderColor: 'rgba(170, 190, 255, 0.85)',
-    boxShadow: '0 0 12px 1px rgba(120, 150, 255, 0.4)',
+    ...icyLine,
   },
   off: { opacity: 0.5 },
   words: { flex: 1 },

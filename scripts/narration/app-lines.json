@@ -257,5 +257,6 @@
   "You know your new words! Pick your prize.",
   "You know your new words! You already have the prize from this book.",
   "So close! Play again to win a prize.",
-  "Hooray, {name}! You finished the whole book!"
+  "Hooray, {name}! You finished the whole book!",
+  "How do you want to learn?"
 ]

@@ -10,24 +10,24 @@ import { getTreasure, storySticker } from '@/modes/treasure';
 import { buttonGlow } from '@/ui/buttonGlow';
 import { PageTitle } from '@/ui/PageTitle';
 
-import { learnLevels, type LevelId } from './levels';
+import type { LearnLevel, LevelId } from './levels';
 
 /** The end of a level: a cheer, the child's stickers, and what to try next. */
 export function LearnDone({
   book,
   name,
-  level,
+  next,
   onLevel,
   onLevels,
 }: {
   readonly book: string;
   readonly name: string;
-  readonly level: LevelId;
+  /** The level to try after this one; none after the last. */
+  readonly next: LearnLevel | undefined;
   readonly onLevel: (level: LevelId) => void;
   readonly onLevels: () => void;
 }) {
   const { stickers } = useSuspense(getTreasure);
-  const next = learnLevels[learnLevels.findIndex(({ id }) => id === level) + 1];
   return (
     <Stack gap="4">
       <PageTitle back="/learn" backLabel="Pick another book">

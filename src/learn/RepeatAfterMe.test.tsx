@@ -119,12 +119,14 @@ describe('RepeatAfterMe', () => {
     expect(glowing()).toBe('0-5 listen');
   });
 
-  it('waits for a tap after another voice cuts in', async () => {
+  it('goes on from the same bit at a tap after another voice cuts in', async () => {
     await open();
+    await finishWords();
+    await press(/I said it/);
     await finishWords('cut');
     expect(glowing()).toBe('dark');
     await press(/Keep going/);
-    expect(glowing()).toBe('0-5 listen');
+    expect(glowing()).toBe('5-6 listen');
   });
 
   it('asks whether it was said when nobody was heard and nobody tapped', async () => {
