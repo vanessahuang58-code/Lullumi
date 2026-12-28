@@ -510,6 +510,30 @@ describe('Reader', () => {
     expect(await screen.findByText(words(/It was keeping my toes warm/))).toBeTruthy();
   }, 20_000);
 
+  it('rests a bedtime page briefly after the narrator, with a filling moon, unless turned off', async () => {
+    jest.useFakeTimers();
+    setMode({ choice: 'night', nightInteraction: 'full' });
+    renderReader('night-the-stars-fell-down');
+    await openAs('Arya');
+    const nextButton = () => screen.getByLabelText(/Listen to this page|Next page/);
+    expect(nextButton().textContent).toContain('🎧');
+    finishSaying();
+    expect(nextButton().textContent).toContain('🌑');
+    act(() => jest.advanceTimersByTime(3000));
+    expect(screen.getByLabelText('Next page')).toBeTruthy();
+  });
+
+  it('opens the next bedtime page as the narrator finishes when the rest is off', async () => {
+    jest.useFakeTimers();
+    setMode({ choice: 'night', nightInteraction: 'full' });
+    save('reader-settings', { pageRest: 'off' });
+    renderReader('night-the-stars-fell-down');
+    await openAs('Arya');
+    finishSaying();
+    act(() => jest.advanceTimersByTime(0));
+    expect(screen.getByLabelText('Next page')).toBeTruthy();
+  });
+
   it('says a tapped word and shows its sound parts and meaning', async () => {
     renderReader('collected-clouds');
     await openAs('Arya');

@@ -48,6 +48,28 @@ export function bookLookOf({
 /** Books open to two pages from 3rd grade on. */
 const openFrom = schoolGrades.indexOf('3');
 
+/**
+ * How long a bedtime page rests once the narrator has read it, before the next
+ * one opens: a short page rests a little, a long one a little more, so a child
+ * can't flip through but isn't kept waiting either.
+ */
+export const pageRests = ['short', 'normal', 'off'] as const;
+export type PageRest = (typeof pageRests)[number];
+
+/** Per word, and the shortest and longest rest, for each choice. */
+const restMs: Readonly<Record<PageRest, readonly [perWord: number, least: number, most: number]>> =
+  {
+    short: [20, 500, 1500],
+    normal: [40, 1000, 3000],
+    off: [0, 0, 0],
+  };
+
+/** How long a page with this many words rests after the narrator, in milliseconds. */
+export function pageRestMs(rest: PageRest, words: number): number {
+  const [perWord, least, most] = restMs[rest];
+  return Math.min(most, Math.max(least, words * perWord));
+}
+
 /** What the child reads aloud at a read-aloud turn: the page's trickiest word, or the whole page. */
 export const readAloudWhat = ['word', 'page'] as const;
 export type ReadAloudWhat = (typeof readAloudWhat)[number];
@@ -95,6 +117,8 @@ export class ReaderSettings extends Entity {
   readonly passLevel: PassLevel = 'try';
   /** Read-aloud turns in bedtime books too; off keeps Night mode calm. */
   readonly readAloudAtBedtime: boolean = false;
+  /** How long a bedtime page rests after the narrator before the next one opens. */
+  readonly pageRest: PageRest = 'normal';
   /** How many books were started since the reading help last changed; it stays once covers stop asking. */
   readonly sameHelp: number = 0;
   /** "Repeat after me": how much is read at a time, and how long the child has to say it. */
@@ -133,6 +157,7 @@ export class ReaderSettings extends Entity {
       ...(typeof input.readAloudAtBedtime === 'boolean' && {
         readAloudAtBedtime: input.readAloudAtBedtime,
       }),
+      ...(pageRests.includes(input.pageRest!) && { pageRest: input.pageRest }),
       ...(Number.isInteger(input.sameHelp) && { sameHelp: input.sameHelp }),
       ...(echoSizes.includes(input.echoSize!) && { echoSize: input.echoSize }),
       ...(echoWaits.includes(input.echoWait!) && { echoWait: input.echoWait }),
@@ -170,6 +195,7 @@ export type ReaderSettingsValues = Pick<
   | 'readAloudWhat'
   | 'passLevel'
   | 'readAloudAtBedtime'
+  | 'pageRest'
   | 'echoSize'
   | 'echoWait'
   | 'echoAsked'

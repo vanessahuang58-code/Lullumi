@@ -6,8 +6,10 @@ import { InfoTip, SettingSwitch } from '@/ui/InfoTip';
 
 import { Choices } from '@/ui/Choices';
 import {
+  pageRests,
   readAloudOften,
   readAloudWhat,
+  type PageRest,
   type ReadAloudOften,
   type ReadAloudWhat,
   type ReadingHelpValues,
@@ -28,6 +30,12 @@ const passText: Readonly<Record<PassLevel, string>> = {
   try: 'A good try',
   close: 'Close',
   every: 'Every word',
+};
+
+const restText: Readonly<Record<PageRest, string>> = {
+  short: 'Short',
+  normal: 'Normal',
+  off: 'Off',
 };
 
 const aboutListening =
@@ -99,6 +107,13 @@ export function ReadingHelpSettings({
           checked={settings.readAloudAtBedtime}
           disabled={!readAloudOn}
           onChange={(readAloudAtBedtime) => onChange({ readAloudAtBedtime })}
+        />
+        {/* At bedtime a page waits for the narrator anyway; this is the rest after it. */}
+        <Choices
+          label="🌙 Bedtime pause before the next page"
+          options={pageRests.map((value) => ({ value, text: restText[value] }))}
+          value={settings.pageRest}
+          onChange={(pageRest) => onChange({ pageRest })}
         />
       </Stack>
     </Card>

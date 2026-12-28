@@ -76,6 +76,7 @@ import {
   countBookStarted,
   getBookmark,
   getReaderSettings,
+  pageRestMs,
   pageWaits,
   saveBookmark,
   saveReaderSettings,
@@ -140,12 +141,32 @@ const nightQuestions: Readonly<Record<ModeSettings['nightInteraction'], number>>
   full: Infinity,
 };
 
+/** The Next button's moon fills over a bedtime page's rest, so a child sees it coming. */
+const moonPhases = ['🌑', '🌒', '🌓', '🌔', '🌕'] as const;
+
 /**
- * At night a page stays until the narrator has read it and this long after,
- * so the words can settle; then the next page opens (or, in Just-listen
- * nights, turns by itself).
+ * The moon for a rest that began `since` (ms) and lasts `ms`: a new phase
+ * each fifth of the way, full at the end. Nothing while no page rests.
  */
-const heardPauseMs = 5000;
+function useRestMoon(rest: { readonly since: number; readonly ms: number } | undefined) {
+  const [now, setNow] = useState(() => Date.now());
+  useEffect(() => {
+    if (rest === undefined) return;
+    const tick = setInterval(
+      () => {
+        const time = Date.now();
+        setNow(time);
+        if (time >= rest.since + rest.ms) clearInterval(tick);
+      },
+      Math.max(100, rest.ms / moonPhases.length),
+    );
+    return () => clearInterval(tick);
+  }, [rest]);
+  if (rest === undefined) return undefined;
+  const done = rest.ms > 0 ? (now - rest.since) / rest.ms : 1;
+  const phase = Math.floor(done * moonPhases.length);
+  return moonPhases[Math.min(moonPhases.length - 1, Math.max(0, phase))];
+}
 
 /**
  * When a tapped word cuts the narrator off, it starts the page over once the
@@ -242,6 +263,9 @@ function BookFlow({
   const [metSteps, setMetSteps] = useState<ReadonlySet<number>>(() => new Set());
   /** Night: steps whose page the narrator has finished reading, pause included. */
   const [heardSteps, setHeardSteps] = useState<ReadonlySet<number>>(() => new Set());
+  /** Night: the page whose narrator finished, resting before the next one opens. */
+  const [resting, setResting] = useState<{ at: number; since: number; ms: number }>();
+  const restMoon = useRestMoon(resting);
   /** Night: times the child asked to hear the page again. */
   const [replay, setReplay] = useState(0);
 
@@ -547,6 +571,9 @@ function BookFlow({
   // At night the next page waits until it has.
   const hearing =
     night && narration !== undefined && next !== undefined && !heardSteps.has(current);
+  const restingHere = hearing && resting?.at === current;
+  const moon = restingHere ? restMoon : undefined;
+  const restMs = pageRestMs(hero.pageRest, currentText?.split(/\s+/).filter(Boolean).length ?? 0);
 
   // What is showing and what comes after it, with `{name}` still in place.
   const soon = shown
@@ -771,8 +798,10 @@ function BookFlow({
           disabled={currentText === undefined}
           onPress={() => {
             // At night the narrator starts over, so the page still waits for it.
-            if (night) setReplay(replay + 1);
-            else {
+            if (night) {
+              setReplay(replay + 1);
+              setResting(undefined);
+            } else {
               setEcho(undefined);
               setReadingAlong(!readingAlong);
             }
@@ -803,7 +832,7 @@ function BookFlow({
           onPress={() => next !== undefined && turnTo(next)}
           style={glow}
         >
-          {hearing ? '🎧' : locked ? '🔒' : '→'}
+          {hearing ? (moon ?? '🎧') : locked ? '🔒' : '→'}
         </Button>
       </Inline>
       <WordCard
@@ -838,6 +867,8 @@ function BookFlow({
         at={current}
         replay={replay}
         resumes={night}
+        rest={restMs}
+        onResting={(ms) => setResting({ at: current, since: Date.now(), ms })}
         onRead={() => heard(current)}
       />
       {inTheDark && lastPage?.kind === 'page' ? (
@@ -873,6 +904,8 @@ function Narrator({
   at,
   replay,
   resumes,
+  rest,
+  onResting,
   onRead,
 }: Narration & {
   /** The words to read; nothing is read while this is left out. */
@@ -886,9 +919,17 @@ function Narrator({
   readonly replay: number;
   /** Whether a page that a tapped word cut off is read again, or left there. */
   readonly resumes: boolean;
+  /** How long the page rests after it is read, before `onRead`. */
+  readonly rest: number;
+  /** The reading finished and the rest began; it lasts this long. */
+  readonly onResting: (ms: number) => void;
   readonly onRead: () => void;
 }) {
   const read = useEffectEvent(onRead);
+  const startRest = useEffectEvent(() => {
+    onResting(rest);
+    return rest;
+  });
   // Before the reading below, so its words come as they should at this time of day.
   useEffect(
     () => narrateAs({ time, name, nameSound, page, pages }),
@@ -905,7 +946,7 @@ function Narrator({
         onDone: (how) => {
           if (!live) return;
           if (how === 'cut' && resumes) resumeWhenQuiet(1);
-          else if (how === 'said') pause = setTimeout(() => live && read(), heardPauseMs);
+          else if (how === 'said') pause = setTimeout(() => live && read(), startRest());
         },
       });
     // A tapped word cut in: read the page again once the voice is quiet, or
