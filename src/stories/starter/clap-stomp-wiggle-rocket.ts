@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'The Boogie Bean rocket runs on dance power. “Cats don’t wiggle,” says Nova.',
-  'To fill it up, CLAP! Clap with {name}! Clap, clap, clap!',
-  'To start the engines, STOMP! Stomp, stomp, stomp! Rumble!',
-  'Count down with {name}! Ten, nine, eight… three, two, one… BLAST OFF!',
-  'To steer, WIGGLE! But Nova won’t wiggle. Loop-the-loop round the moon!',
-  'The rocket lands on Planet Polka. One, two, three, four, five Zuzus! FREEZE!',
-  'The Zuzus freeze when they’re surprised. But they don’t know how to dance.',
-  '{name} shows them. Clap, stomp, wiggle! Now… FREEZE! Now… DANCE!',
-  'Dancing fills the rocket with power. Bye-bye, Zuzus!',
-  'To fly straight, Nova sighs… and wiggles the tip of her tail.',
-  'To land, sit down slooowly. Down, down, down… bump. Home!',
-  '“I did NOT wiggle,” says Nova. But her tail is still wiggling.',
+  'This is {name}’s rocket. It goes when you dance! Today they have a mission, a big job in space. Nova the cat comes along too. “Cats don’t wiggle,” says Nova.',
+  'First, the rocket needs fuel. To fill it up, you have to CLAP! Clap with {name}! Clap, clap, clap!',
+  'Now we have to start it. To start the rocket, STOMP! Stomp with {name}! Stomp, stomp, stomp! Rumble!',
+  'Now count down with {name}! Ten, nine, eight, seven, six, five, four, three, two, one… BLAST OFF!',
+  'To make the rocket turn, WIGGLE! But Nova won’t wiggle. One wiggler isn’t enough! So the rocket goes round and round the moon!',
+  'The rocket lands on a new planet. Out come five little round Zuzus! They see {name}, and they FREEZE!',
+  'Zuzus freeze when they’re surprised. They’re very good at it. But they don’t know how to dance!',
+  'So {name} shows them. Clap! Stomp! Wiggle! Now… FREEZE! Now… DANCE! What a fun game!',
+  'All that dancing fills up the rocket. Now {name} and Nova can fly home. Bye-bye, Zuzus!',
+  'But the rocket needs two wigglers to fly straight. Nova sighs. Then she wiggles her tail, just a tiny bit. It works!',
+  'Now it’s time to land. Sit down very, very slowly. Down, down, down… bump. They’re home!',
+  '“I did NOT wiggle,” says Nova. But look at her tail! It’s still wiggling!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

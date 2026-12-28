@@ -16,16 +16,16 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name}, Lumi and Dream play catch inside.',
-  'Crash! Grandma’s teapot cracks!',
-  'Lumi says, “A purple wind did it!” Pop! A little Fib appears!',
-  'Lumi says it again. The Fib’s tail grows long!',
-  'Again! The tail goes out the door!',
-  'The tail trips the mail carrier!',
-  'The tail wraps up the whole house!',
-  '“It shrinks with the truth!” says {name}.',
-  'Lumi tells the truth. The Fib goes pop!',
-  'Grandma fixes the teapot with gold glue.',
+  'It’s a rainy day. {name}, Lumi and Dream play ball in the house. They know they shouldn’t!',
+  'Lumi throws the ball too high. CRASH! Grandma’s teapot breaks! “What was that?” calls Grandma.',
+  '“A purple wind did it!” says Lumi. That isn’t true. It’s a fib! POP! A little purple Fib with a tail pops up on the shelf!',
+  'Lumi says it again. “A purple wind did it!” Swish! The Fib’s tail grows long!',
+  'Lumi says it one more time. The tail grows so long that it goes out the door!',
+  'The Fib goes everywhere with Lumi. Its tail trips the mail carrier! Now Lumi feels bad.',
+  'The tail gets longer and longer. It goes all around the house! Nobody can open the door!',
+  '“It grows when you tell a fib,” says {name}. “Maybe it gets small when you tell the truth!”',
+  'Lumi takes a big breath. “Grandma, I broke the teapot.” The tail gets small. Then the Fib goes POP! It’s gone!',
+  'Grandma hugs Lumi. She fixes the teapot with gold glue. Now it’s even prettier!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

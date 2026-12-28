@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name} opens the sock drawer. Letters! One is full of glitter.',
-  '“Dear {name}, my other half is gone. Love, Lefty.”',
-  '“Dear {name}, I want to go outs… zzz. Love, Bedsock.”',
-  '“Dear {name}, sorry about my hole. Sorry! Love, Holey.”',
-  '“DEAR {name}!!! MORE PARTIES!!! PS: I BORROWED RIGHTY!!!”',
-  '{name} writes back: “Dear Socks, leave it to me.”',
-  'A glitter trail! Righty is stuck on a fuzzy sweater!',
-  'Holey gets a bright new patch. “Oh! It’s nice!”',
-  '{name} takes Bedsock outside. Grass! Sun! Then a nap.',
-  'A sock puppet show on the sofa! Everyone dances!',
-  '“Dear {name}, thank you! Love, all the Socks.”',
-  'Next morning, a new letter: “We have concerns. The Mittens.”',
+  '{name} opens the sock drawer. There are letters in it! The socks wrote to {name}!',
+  'The first one says: “Dear {name}, I’m Lefty. Righty is gone! We are a pair, and I miss him. Love, Lefty.”',
+  'The next one says: “Dear {name}, you only wear me in bed. I want to go outs… zzz.” Bedsock fell asleep!',
+  'The next one says: “Dear {name}, I have a hole in my toe. I’m so sorry! Love, Holey.”',
+  'The last one is full of glitter. “DEAR {name}! I WANT MORE PARTIES! AND I TOOK RIGHTY TO DANCE! LOVE, PARTY SOCK.”',
+  '{name} writes back: “Dear Socks, I will help you all. Love, {name}.”',
+  'First, {name} looks for Righty. Party Sock left glitter on the floor. {name} follows it. There’s Righty, stuck to a fuzzy sweater!',
+  'Next, {name} sews a bright patch on Holey’s hole. “Oh! It’s nice!” says Holey.',
+  'Next, {name} takes Bedsock outside. Bedsock sees grass and feels the sun! Then Bedsock takes a nap.',
+  'Last, there’s a party! {name} puts on a sock show. The socks sing and dance!',
+  'That night, there’s one more letter. “Dear {name}, thank you! Love, all the Socks.”',
+  'The next day, there’s a new letter in the drawer. “Dear {name}, we need help too. Love, the Mittens.”',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

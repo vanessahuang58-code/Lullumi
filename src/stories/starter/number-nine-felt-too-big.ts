@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'BONK! Nine hits the arch. “Oops,” says Nine. “Sorry, arch.”',
-  'One hops up. “One {name}! One Nine! One ME!”',
-  'Ten must carry the parade banner. But Ten is at the beach!',
-  'Nine tries. Too tall! One tries. Too small!',
-  '“I’m too big for everything,” sighs Nine. “Even hiding.”',
-  '{name} says, “Big breath. Count with me: one… to ten.”',
-  'One counts Nine’s spots: nine. {name} says, “Plus One is TEN!”',
-  'Nine holds the top. One holds the bottom. Hooray!',
-  'Eight and Two! Seven and Three! Six and Four! Five and Five!',
-  '“Ten has a zero in it!” {name} tells Zero.',
-  'Everyone marches in a line, zero to nine. Each has a place!',
-  'BONK! “Sorry, arch.” “That’s one bonk!” counts One.',
+  'The numbers are having a parade! Nine is very big and tall. BONK! Nine bumps into the arch. “Oops! Sorry, arch.”',
+  'One is very small and loves to count. “One {name}! One Nine! One ME!”',
+  'Ten always holds the big parade sign. It’s called a banner. But Ten went to the beach! Who will hold it now?',
+  'Nine tries to hold it. But Nine is too tall, and the sign tips over! One tries to hold it. But One is too small!',
+  '“I’m too big for everything,” says Nine. “I’m even too big to hide.” Nine is very sad.',
+  '“When I feel like that, I take a big breath,” says {name}. “Then I count. Count with me!” One, two, three, four, five, six, seven, eight, nine, ten!',
+  'One gives Nine a hug. Then {name} sees something! “Nine and One go together! Nine plus One makes TEN!”',
+  'So Nine holds the top of the banner. One holds the bottom. Now the banner stands up straight! Hooray!',
+  'The other numbers want to make ten too! Eight and Two! Seven and Three! Six and Four! Five and Five!',
+  'But Zero is sad. “I’m nothing,” says Zero. “Nobody needs me.” “We do need you!” says {name}. “You can’t write ten without a zero!”',
+  'Now all the numbers march in a line. Zero, one, two, three, and on up to nine! Each one has its own place.',
+  'BONK! Nine bumps into the arch again. “Sorry, arch!” “That’s ONE bonk!” says One. And everyone laughs.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '“Helmets on, it’s recess,” says Ms. Bellweather. “On the MOON?” asks {name}.',
-  'The rocket bus blasts off. Three, two, one... the moon!',
-  'The swings go super high. “That’s swing number twelve,” counts Ms. Bellweather.',
-  '{name} hops and hangs in the air. “I’m still up here!”',
-  'Mateo kicks the ball. Too hard, as always. Bye, ball!',
-  'Now it’s the moon-hop game. Amara and Mateo pick teams.',
-  'Tobiah isn’t picked. He draws in the dust with his boot.',
-  'Next round, {name} is captain. “I pick Tobiah first!” “Me?”',
-  'Tobiah’s boot makes the best footprints. They stay and stay.',
-  'They make a new game: hop in each other’s footprints!',
-  'The whole class plays. Even Ms. Bellweather, in big slow hops.',
-  'Back on Earth, {name} and Tobiah hop. Thump! Shorter. Still fun.',
+  '“Put your helmets on! It’s time for recess,” says Ms. Bellweather, the teacher. “On the MOON?” asks {name}. Yes!',
+  'The class gets on the rocket bus. Three, two, one… blast off! Up they go, all the way to the moon!',
+  'On the moon, everything is very light. So the swings go super high! Ms. Bellweather counts them. She counts everything.',
+  '{name} jumps. Up, up! It takes a long time to come down. “I’m still up here!” says {name}.',
+  'Mateo kicks the ball too hard. On the moon, it doesn’t come back down. It just floats away! Bye, ball!',
+  'Now they can’t play ball. So they play a hopping game. Amara and Mateo pick who is on their teams.',
+  'But nobody picks Tobiah. He feels left out. He draws a sad face in the moon dust with his boot.',
+  'Next time, {name} gets to pick. “I pick Tobiah first!” Tobiah looks up. “Me? First?”',
+  '“I’m not good at hopping,” says Tobiah. “But look at your footprints!” says {name}. They have zigzags! There’s no wind on the moon, so footprints stay and stay.',
+  'That gives them an idea for a new game! Tobiah hops. Then everyone has to hop in his footprints!',
+  'The whole class plays. Even Ms. Bellweather hops! When they look down from up high, their footprints make a big smiley face.',
+  'Now they’re back at school. {name} and Tobiah try to hop high. Thump! You can’t jump that high here. But it’s still fun!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

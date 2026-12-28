@@ -18,33 +18,33 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name} gets a hard hat. Marisol can’t find her pencil!',
-  'Question one: how does Dolores dig? Scraaape! Hello, worm!',
-  'Tubes full of oil push her arm. Her cab spins!',
-  'Question two: why does Boris the bulldozer have tracks?',
-  'Wide tracks spread him out, so he won’t sink in mud.',
-  'Question three: why doesn’t Tallulah the tall crane tip over?',
-  'Heavy blocks on her back end balance her, like a seesaw.',
-  'Beep, beep, beep! Machines beep when they back up.',
-  'Pepita the mixer spins so the concrete stays soft.',
-  '{name} presses the big green button. Glooop! Concrete pours!',
-  'Marisol spreads mortar. {name} lays the very first brick.',
-  '“A library!” says Marisol. Her pencil? Behind her ear!',
+  'Today {name} goes to see some big machines. Marisol builds things here. She gives {name} a hard hat. “Now, where’s my pencil?” she says.',
+  'This is Dolores. She’s a digger! How does she dig? She bends her long arm. Scraaape! Up comes some dirt. And a very surprised worm!',
+  'How can her arm be so strong? It has tubes full of oil. The oil pushes the arm out and back.',
+  'This is Boris. He’s a bulldozer! He pushes the dirt. But he doesn’t have round wheels. He has long, wide tracks. Why?',
+  'Boris is very heavy, and the ground is muddy. His wide tracks keep him on top of the mud, so he won’t sink!',
+  'This is Tallulah. She’s a very tall crane! She lifts heavy things way up high. Why doesn’t she fall over?',
+  'She has big, heavy blocks on her other side. It works like a seesaw. Both sides are heavy, so she stays up!',
+  'Beep, beep, beep! What’s that? Boris is backing up. The beeps tell everyone to get out of the way.',
+  'This is Pepita. She mixes concrete. It’s like thick mud that dries as hard as a rock! She keeps spinning, so it stays soft.',
+  'Now {name} gets to push the big green button! Glooop! Out comes all the gray concrete!',
+  'Marisol puts down some sticky stuff to hold the bricks. Then {name} puts down the very first brick! Tap, tap.',
+  '“This will be a new library!” says Marisol. “But where’s my pencil?” {name} laughs. It’s behind her ear!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
 const step3: PageTexts = [
   'Field trip day! Marisol the builder gives {name} a hard hat and a clipboard, then pats every pocket. “Has anyone seen my pencil?”',
   'QUESTION ONE: How does an excavator dig? Dolores bends her long arm. Scraaape! Up comes dirt and one very surprised worm.',
-  'ANSWER: Strong tubes full of oil push her arm in and out. And her cab can spin all the way around!',
-  'QUESTION TWO: Why does a bulldozer have tracks, not wheels? Boris the bulldozer pushes a dirt hill. Rumble!',
+  'ANSWER: Strong tubes full of oil push her arm in and out, like big metal muscles. And her cab can spin all the way around!',
+  'QUESTION TWO: Why does a bulldozer have long, flat tracks, not wheels? Boris the bulldozer pushes a dirt hill through the mud. Rumble!',
   'ANSWER: Wide tracks spread his heavy weight out, like snowshoes, so he doesn’t sink into the mud.',
-  'QUESTION THREE: Why doesn’t a tall crane tip over? Tallulah the tower crane lifts a bundle of steel beams.',
+  'QUESTION THREE: Why doesn’t a tall crane tip over? Tallulah the tower crane lifts a heavy bundle of steel beams, way up over the trees.',
   'ANSWER: Heavy concrete blocks on her back end balance the load, like a seesaw. Up, up, up go the beams!',
-  'BEEP, BEEP, BEEP! Boris is backing up. Machines beep in reverse, so everyone knows to step away.',
-  'QUESTION FOUR: Why does the cement mixer spin? Pepita turns and turns, so her concrete stays soft and mixed.',
+  'BEEP, BEEP, BEEP! Boris is backing up. Machines beep in reverse, because the driver can’t see behind. So everyone knows to step away.',
+  'QUESTION FOUR: Why does the cement mixer spin? Pepita turns and turns, so her concrete stays soft and mixed. If she stopped, it would get hard as rock!',
   'Now {name} gets to press the big green button, with Marisol’s hand right beside. GLOOOP! Gray concrete pours out!',
-  'Marisol spreads mortar like frosting. {name} sets the first brick down, and taps it straight. Tap, tap.',
+  'Marisol spreads mortar, the sticky paste that holds bricks together, like frosting. {name} sets the very first brick down, and taps it straight. Tap, tap.',
   '“This will be our new library!” says Marisol. “Now, where’s my pencil?” {name} points. It was behind her ear all along!',
 ];
 

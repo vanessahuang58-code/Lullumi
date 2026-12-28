@@ -20,20 +20,20 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name} brings the night letters. The dovecote sign says: Pudding! DOVES ONLY.',
-  'Dear Granny, I smell pudding. I have a plan. Love, Jasper. CHAK!',
-  'Dear {name}, I sat in white paint. Am I a dove now? Jasper',
-  'Dear new dove, welcome! You look lumpy. Come to supper. Madame Velvetcoo',
-  'Dear Granny, I’m in! I must say coo. Coo is hard. Jasper',
-  'DOVE RULES: Coo softly. No flapping. Good doves get seconds!',
-  'Seconds! Jasper is so happy he shouts… CHAK! The doves gasp.',
-  'Dear new dove, doves don’t chak. Please go home. Madame Velvetcoo',
-  'Dear white bird, we don’t know you. Our Jasper is black. Granny',
-  'Dear {name}, not a dove, not a jackdaw. Just sticky. Help! Jasper',
-  'Dear Jasper, wash in the moon pond. Then write the truth. Love, {name}',
-  'Dear Granny and Doves, it’s me under the paint. Sorry. Jasper (jackdaw)',
-  'Come home, says Granny. Visit on Thursdays, say the doves. As you!',
-  'A note on a nest: Being me is cosy. Goodnight, {name}. chak.',
+  '{name} brings letters at night. There’s a house where the doves live. The sign says, “We have pudding every night! DOVES ONLY.”',
+  '“Dear Granny, I can smell pudding! I want some! But I’m a jackdaw. That’s a black bird. So I have a plan. CHAK! Love, Jasper.”',
+  '“Dear {name}, I sat in a bucket of white paint! Doves are white, and now I am too! Do I look like a dove? Jasper.”',
+  '“Dear new dove, Welcome! You look a little lumpy. But come and eat with us! Love, Madame Velvetcoo.” She thinks he’s a dove!',
+  '“Dear Granny, It worked! The pudding is so good! But I have to say coo, like a dove. It’s hard! Love, Jasper.”',
+  'Here are the doves’ rules. “One. Say coo very softly. Two. Don’t flap. Three. Good doves get more pudding!”',
+  'More pudding! Jasper is so happy that he forgets to say coo. He says… CHAK! All the doves stop and stare at him.',
+  '“Dear new dove, Doves don’t say chak! And you’re dripping paint. You’re not a dove. Please go home. Madame Velvetcoo.”',
+  'So he goes home. But his family doesn’t know him! “Dear white bird, Who are you? Our Jasper is black. From Granny.”',
+  '“Dear {name}, The doves don’t want me. Granny doesn’t know me. I’m not anybody! I’m just sticky and cold. Please help! Jasper.”',
+  '“Dear Jasper, Wash the paint off in the pond. Then tell everyone the truth. Your friend, {name}.”',
+  '“Dear Granny and Doves, It’s me! I was under the paint. I acted like a dove so I could get pudding. I’m sorry. Love, Jasper.”',
+  '“Come home right now! Your nest is warm,” writes Granny. “You can come and visit us too,” write the doves. “Come as a jackdaw!”',
+  'There’s a note on Jasper’s nest. “It’s so much easier to be me. Goodnight, {name}. Chak.” He says it very softly.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

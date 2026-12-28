@@ -25,22 +25,22 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'A Very Proper Guide to Being New. By Pip the penguin.',
-  'Chapter One: be on time. I came forty minutes early. The door was locked.',
-  'Chapter Two: bow and say your name. I bowed so low I tipped over. {name} helped me up.',
-  'Chapter Three: talk about the weather. “Lovely ice,” I said. “It’s spring,” said Lumi.',
-  'Chapter Four: don’t look nervous. My flippers flapped. Everyone’s hats blew off.',
-  'Chapter Five: wait to be asked. I waited. Nobody asked me to play.',
-  'Waiting can take a long time. I counted eleven clouds.',
-  'Chapter Six: lunch. It was loud. Penguins find each other by their calls.',
-  'So I did my call: “Pip-pip-pirrup!” Nobody here knew it. Nobody answered.',
-  'Then, from across the room: “Pip-pip-pirrup!” It was {name}!',
-  'Then Lumi did it. Then Dream. Then everybody. Pip-pip-pirrup!',
-  'Chapter Seven: make your call, and let friends find you.',
-  'Chapter Eight: you can ask, too. “May I play tag?” I asked. “Yes!”',
-  'I was “it.” I waddled. Everyone let me catch them anyway.',
-  'Tomorrow I’ll come only twenty minutes early, with hats for everyone.',
-  'The End. Signed, Pip. P.S. Pip-pip-pirrup, {name}. That means see you tomorrow.',
+  'Hello. I’m Pip, a penguin. I just moved here, so I’m new. I wrote a book about how to be new. I like to do things the right way!',
+  'One. Be on time. I came to school very, very early. Nobody was there. The door was locked. So I waited outside.',
+  'Two. Bow and say your name. A bow is when you bend down low. I bent down so low that I fell over! {name} helped me get up.',
+  'Three. Talk about the weather. “What nice ice we have today,” I said. “There isn’t any ice,” said Lumi. “It’s spring!” Oh.',
+  'Four. Don’t look scared. But when I’m scared, my flippers flap! I flapped so hard that I made a wind. It blew off all the paper hats!',
+  'Five. Wait until someone asks you to play. So I waited. The others played tag. Nobody asked me.',
+  'I waited for a very long time. I looked up and counted the clouds. There were eleven.',
+  'Six. Lunch. It was so loud! Back home, every penguin has its own special call. If you get lost, you make your call. Then your family can find you!',
+  'So I made my call. “Pip-pip-pirrup!” But nobody here knew what it was. Nobody called back. I sat all by myself.',
+  'Then I heard it from across the room. “Pip-pip-pirrup!” Who was that? It was {name}! {name} did my call!',
+  'Then Lumi did it. Dream and Nova did it too. Soon the whole room was doing my call! Pip-pip-pirrup! I was so happy!',
+  'Seven. Here’s a new one. If you feel alone, make your call. Say hello out loud! Then your friends can find you.',
+  'Eight. You don’t have to wait to be asked. You can ask too! “Can I play tag with you?” I said. And they said, “Yes!”',
+  'It was my turn to catch everyone. Penguins can’t run fast. I went waddle, waddle. But my friends slowed down so I could catch them. That was kind!',
+  'Tomorrow, I’ll come a little bit early. And I’ll bring a paper hat for everyone!',
+  'That’s the end of my book. Pip-pip-pirrup, {name}! That means see you tomorrow!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

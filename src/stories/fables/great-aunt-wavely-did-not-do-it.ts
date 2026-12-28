@@ -21,21 +21,21 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Three river cousins wiggle down the mountain. Sing with {name}!',
-  'Clap for Trixie! Stomp for Bonnie! Wave for Big Rumbler!',
-  'Down they go, picking up pebbles, sand and a boot.',
-  'They reach the sea. They taste it. “Bleh! Salty!”',
-  '“You make us salty!” they shout. The sea says, “Then don’t come.”',
-  '“Fine!” say the rivers. Stomp, stomp, huff!',
-  'They try to stand still. Everybody FREEZE!',
-  'The rivers wobble and bulge. Uh-oh. They can’t hold it!',
-  '{name} pours river water onto a hot, flat rock.',
-  'The sun dries it up. A thin white crust is left. Salt!',
-  'Who made the sea salty? The rivers did!',
-  '“Oops!” say the rivers. “Sorry, Great-Aunt Wavely!”',
-  'The rivers let go. SPLASH! Everybody dances!',
-  'The sea sends clouds back up. Rain! Round and round!',
-  'Wiggle, wiggle, down we go! Splash, {name}!',
+  '{name} is on a mountain. Three rivers start up here. They run down, down, down. “Wiggle, wiggle, down we go!” they sing.',
+  'Clap for Trixie! She’s a tiny river. Stomp for Bonnie! She has lots of bubbles. Wave for Big Rumbler! He’s the biggest.',
+  'The rivers pick things up as they go. They pick up sand. They pick up bits of rock. They pick up a boot!',
+  'At the bottom is the sea. They call her Great-Aunt Wavely. They take a taste. “Bleh! It’s so salty!”',
+  '“We weren’t salty before!” they shout. “You made us salty!” “If you don’t like it, don’t come,” says the sea.',
+  '“Fine!” say the rivers. Stomp, stomp, huff! They try to go back up. But water can’t go up a hill!',
+  'So they try to stand still. Everybody FREEZE! Don’t move at all!',
+  'But rivers can’t stand still! More and more water comes down. They get so full! Uh-oh!',
+  '{name} wants to know where the salt comes from. So {name} gets some river water and pours it on a hot rock. Now we wait.',
+  'The sun dries up the water. Look! There’s a little bit of white stuff on the rock. {name} touches it. It’s salt!',
+  'So there was salt in the river water all along! It’s from the bits of rock. Who made the sea salty? The rivers did!',
+  '“Oops!” say the rivers. “It was us! We’re sorry, Great-Aunt Wavely.”',
+  '“That’s okay,” says the sea. “Come on in!” The rivers all let go. SPLASH! Everybody dance!',
+  'The sun lifts water up from the sea and makes clouds. The clouds rain on the mountain. Then the rivers start again!',
+  'Round and round it goes! Wiggle, wiggle, down we go! Splash, {name}!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

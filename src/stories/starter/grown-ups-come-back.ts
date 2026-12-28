@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Today is {name}’s first day at Plum Lane Nursery.',
-  '“I’ll miss you bigger than a bus,” says {name}. “Bigger than the sky!”',
-  'Bye-bye! The door jingles shut. “Grown-ups come back,” sings {name}.',
-  'Painting time. Jingle! Is it…? No, it’s the window cleaner.',
-  '{name} sings, “Grown-ups come back, grown-ups come back.”',
-  'By the coat pegs, a boy called Rafi is crying and counting pegs.',
-  '{name} sits with Rafi and teaches him the song.',
-  'Snack time. Jingle! Is it…? No, it’s the cook with soup.',
-  'Story time. Jingle! It’s Rafi’s mum! She came back!',
-  'Jingle… someone’s grandpa. Jingle… a big sister. {name} waits.',
-  'JINGLE! There, with arms open wide! {name}’s grown-up came back!',
-  '“Bigger than the sky,” they say. Grown-ups come back. They always do.',
+  'Today is {name}’s first day of school. {name} is a little scared to say goodbye.',
+  '“How much will you miss me?” asks {name}’s grown-up. “Bigger than a bus!” says {name}. “I’ll miss you bigger than the sky.”',
+  'Kiss, kiss. Bye-bye! The door closes, and its bell goes jingle. {name} sings a little song. “Grown-ups come back.”',
+  '{name} paints a big yellow bus. Then, jingle! Someone opens the door! Is it {name}’s grown-up? No. It’s the man who washes the windows.',
+  'So {name} sings the song again. It helps. “Grown-ups come back, grown-ups come back.”',
+  'A boy named Rafi is crying. “I want my mum,” he says. He misses her a lot.',
+  '{name} sits down next to him. “I know a song,” says {name}. “Grown-ups come back.” Now they both sing it.',
+  'It’s snack time. Jingle! Someone opens the door! Is it a grown-up they know? No. It’s the cook with some soup.',
+  'It’s story time. Jingle! This time it’s Rafi’s mum! She came back! Rafi runs to give her a hug.',
+  'Jingle! It’s someone’s grandpa. Jingle! It’s someone’s big sister. {name} waits and sings.',
+  'JINGLE! Look who’s at the door, with arms open wide! {name}’s grown-up came back!',
+  '“I missed you bigger than the sky,” says {name}’s grown-up. Grown-ups come back. They always do.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

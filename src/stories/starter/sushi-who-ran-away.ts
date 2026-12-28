@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Round and round, the sushi plates ride. “Welcome!” calls the chef. “Come inside!”',
-  'Niko the nigiri bows to everything. He bows to a poster of Mount Fuji.',
-  'Niko hops off! “Run, run, as fast as rice! I’m Niko, and I’m not nice!”',
-  'At the big crossing, Niko bows. Everyone bows back! {name} catches up!',
-  'Niko hides under a giant red lantern, then bows to it. Found you!',
-  'Pink petals tumble all over the park. Niko slides through them. What a lark!',
-  'Onto the bullet train! Niko holds the door. “After you!” Everyone gets on.',
-  '“I mean, I’m VERY nice!” Niko tells {name}. “I just want to see Mount Fuji!”',
-  '“Sit by the window,” says {name}. “No more running. Mountains wait.”',
-  'And there it is, in a hat of snow! Mount Fuji! Everyone says, “Ohhh!”',
-  'Back at the shop, the chef has a plan. Niko gets a tiny flag and a job!',
-  'Now Niko rides the belt all day, bowing and waving to everyone.',
+  'In a sushi shop in Japan, plates go round and round. Sushi is rice with fish on top. “Welcome!” calls the chef. “Come sit down!”',
+  'On a blue plate is a sushi named Niko. He’s so polite! He bows to everything he sees. A bow is how you say hello in Japan.',
+  'Then Niko hops off his plate and runs out the door! “Run, run, as fast as rice! You can’t catch me! I’m not nice!”',
+  '{name} and Lumi run after him! At a big, busy street, Niko stops to bow. So everyone bows back to him! Now {name} is very close.',
+  'Niko hides under a big red lantern. But he can’t help it. He has to bow to the lantern! So {name} sees him. Found you!',
+  'Off he runs again! Pink petals fall from the trees in the park. Niko slides on them. Whee! It’s so slippery, it’s like ice!',
+  'Niko jumps on a very fast train. But he’s so polite that he holds the door! “After you!” So {name}, Lumi and the chef get on too.',
+  '“Why did you run away?” asks {name}. “I want to see the big mountain!” says Niko. “It’s called Mount Fuji. I only see it on a poster.”',
+  '“Then you don’t have to run,” says {name}. “Sit and look out of the window. The train goes right past the mountain!”',
+  'And there it is! Mount Fuji is so big, with white snow on top. “Ohhh!” says Niko. He gives it his very best bow.',
+  'They all go back to the shop. “You’re good at saying hello,” says the chef. “I have a job for you!” He gives Niko a tiny flag.',
+  'Now Niko rides around the shop all day long. He bows and waves to everyone who comes in. “Hello and welcome! Isn’t this nice?”',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
@@ -38,14 +38,14 @@ const step3: PageTexts = [
   'On a blue plate rides Niko the nigiri, so nice. He bows to the soy sauce. He bows to the rice. He bows to a poster of Mount Fuji.',
   'Then Niko hops off! “Run, run, as fast as rice! I’m Niko the nigiri, and I’m not nice!” He bows to the doormat. “Sorry!”',
   'At the giant crossing, Niko bows to a boot. “Pardon me!” The boot bows back. Soon the whole crossing is bowing, and {name} and Lumi catch up!',
-  'Niko hides under a temple lantern, giant and red. But he can’t help it. He bows. “Good afternoon, lantern!” Found you!',
+  'Niko hides under a temple lantern, giant and red. But he can’t help it. He just has to bow. “Good afternoon, lantern!” And that’s how {name} spots him. Found you!',
   'Pink petals tumble all over the park. Niko slides through on his tummy. “Run, run, as fast as rice! I’m Niko, and I’m not nice!”',
   'He hops onto the bullet train, then holds the door wide. “After you, after you!” So the chef, the cat, the bento box, {name} and Lumi climb inside.',
   '“Why are you running?” asks {name}. Niko’s rice wobbles. “I’m not nice… I mean, I’m VERY nice! I just want to see Mount Fuji!”',
   '“Then you don’t have to run,” says {name}. “Just sit by the window. A mountain will wait.” The train hums past rice fields.',
   'And there it stands in a hat of snow: Mount Fuji! Niko whispers, “Ohhh,” and gives it the deepest bow of his life.',
-  'Back home, Chef Tanabe smiles. “You bow to everyone. You know every street. Meet our new tour guide, Niko-san!”',
-  'Now Niko rides the belt with a tiny flag. “Ride, ride, as slow as rice! Hello and welcome! Isn’t this nice?”',
+  'Back home, Chef Tanabe smiles. “You bow to everyone. You’re so good at saying welcome! I have a job for you. Meet our new tour guide, Niko-san!”',
+  'Now Niko rides the belt all day and waves a tiny flag at everyone who comes in. “Ride, ride, as slow as rice! Hello and welcome! Isn’t this nice?”',
 ];
 
 /** Ages 4-5 challenging, ages 6-7 harder and ages 8-9 simple. */

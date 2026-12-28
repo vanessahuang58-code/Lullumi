@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Rumble! Tumpy the little donkey is hungry. So is {name}.',
-  'Gallantine the big horse munches oats. Munch, munch. Swish, swish.',
-  '“One bite, please?” “LATER! After the Show, a whole sack!”',
-  'PFFT! goes Tumpy. The hen and goat are waiting for later too.',
-  'Tumpy does a twirl. “Later.” Tumpy sings, hee-haw! “Later.”',
-  '{name} counts. Later, later, later! Seven laters! Then {name} has a question.',
-  '“One tiny bite now, or no sack later!” says Tumpy. PFFT!',
-  'Gallantine trots off. YANK! His tail is tied to the fence!',
-  'Nibble, nibble, tug, tug… POP! Tumpy sets him free.',
-  'Now Gallantine shares. Munch for Tumpy! Bawk! Meh! Right now!',
-  'Clip-clop to the Show. His tail is a frizzy mess. Who cares?',
-  '“More oats, Tumpy?” “Now?” “NOW!” Munch, munch, PFFT, {name}!',
+  '{name} is on a farm. RUMBLE! What’s that? It’s Tumpy the little donkey’s tummy. He’s so hungry!',
+  'Gallantine is a big white horse. He has a full bag of oats. Munch, munch, munch! He brushes his pretty tail.',
+  '“Can I have one bite, please?” asks Tumpy. “LATER!” says Gallantine. “I’ll give you a whole sack after the horse show!”',
+  'PFFT! goes Tumpy. The hen wants a ride. The goat wants a ribbon. Gallantine told them “later” too!',
+  'Tumpy does a spin for him. “Later,” says Gallantine. Tumpy sings a song for him. Hee-haw! “Later,” says Gallantine.',
+  '{name} counts. Gallantine said “later” seven times! “Is one bite a lot?” asks {name}. “No,” says Gallantine. “It’s tiny.”',
+  '“You won’t give me one tiny bite now,” says Tumpy. “So I don’t think you’ll give me a big sack later!” PFFT!',
+  'Gallantine walks off. YANK! Oh no! He tied his own tail to the fence! “Help me! Not later! NOW!”',
+  'Tumpy comes to help him right away. Nibble, nibble, tug, tug… POP! He’s free!',
+  '“You didn’t say later,” says Gallantine. So he shares right now! Oats for Tumpy! A ride for the hen! A ribbon for the goat!',
+  'They all go to the show. Gallantine’s tail is a big mess. But he doesn’t care! He’s with his friends.',
+  '“Do you want more oats, Tumpy?” “Later?” asks Tumpy. “NOW!” says Gallantine. Munch, munch! {name} gets a bite too.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

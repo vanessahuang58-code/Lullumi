@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'It’s science fair day! Mr. Pumphrey has a microphone.',
-  'Priya and Ravi’s volcano goes FIZZ! Bubbles everywhere!',
-  'There’s squishy slime, and a clock that runs on potatoes!',
-  '{name}’s egg sat in vinegar. Now it’s squishy and bouncy!',
-  'Boing! “AND THE CROWD GOES WILD!” Bump! Off it bounces!',
-  '“The egg is LOOSE, folks!” shouts Mr. Pumphrey.',
-  'Boing over the slime! Boing past the potato clock!',
-  'Everyone chases. Mr. Pumphrey tells where it goes.',
-  '{name} notices: every bounce is a little lower.',
-  '“Hold your hat out low!” {name} tells the principal.',
-  'Plip! The egg lands in the hat. What a catch!',
-  'Principal Okonkwo gives {name}’s egg a blue ribbon!',
+  'It’s the science fair at school! The kids will show what they made. Mr. Pumphrey has a microphone, and he tells everyone what’s happening.',
+  'Priya and Ravi made a little volcano. They pour something in it, and… FIZZ! Bubbles come out all over!',
+  'The next kid made some green, squishy slime. Another kid made a clock that runs on potatoes! Tick-tock!',
+  '{name} put an egg in vinegar for two days. The hard shell went away! Now the egg is squishy, like a rubber ball.',
+  'Boing! The egg bounces! “WOW!” shouts Mr. Pumphrey. But his arm bumps the table. Uh-oh! The egg bounces away!',
+  '“Look out, everyone!” shouts Mr. Pumphrey. “The egg is LOOSE!”',
+  'Boing! It goes over the slime! Boing! It goes past the potato clock!',
+  'Everyone runs after it. “It’s going left!” shouts Mr. Pumphrey. “Now it’s going right!”',
+  '{name} watches the egg. Each time it bounces, it doesn’t go as high. Soon it will stop!',
+  'The principal is standing by the door. She has a very big hat. “Hold your hat down low!” says {name}.',
+  'Boing… boing… plip! The egg lands right in the hat! It didn’t break! “WHAT A CATCH!” shouts Mr. Pumphrey.',
+  'The principal gives {name} a blue ribbon. It says, “The Bounciest Science!” Hooray!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

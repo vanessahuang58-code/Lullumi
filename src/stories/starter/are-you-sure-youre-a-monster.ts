@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'STOP! Don’t turn the page! There’s a SCARY monster in here.',
-  'It’s me. I’m Tuft. The scariest monster ever. Are you scared?',
-  'Look at my TEETH! ...Yes, there are two. Stop smiling.',
-  'Look at my CLAWS! My auntie painted them pink. Still scary!',
-  'Now I will ROAR. Cover your ears. ROOOAR! ...squeak.',
-  'Are you scared now? Shake the book if you’re scared. Hmm.',
-  'Fine. I’m not talking to you. I’m sulking in this corner.',
-  '{name} has an idea. “Tuft, could you be a helper monster?”',
-  '“Bad dreams come at night. They need scaring away.” A JOB?',
-  'Tuft practices. “Shoo, bad dreams!” Squeak! The bad dreams run!',
-  'Every night, Tuft guards {name}’s bed. Pink claws. Two teeth.',
-  'Now Tuft is the scariest monster ever. To bad dreams. Goodnight!',
+  'STOP! Don’t turn the page! There’s a SCARY monster in this book!',
+  'It’s me! My name is Tuft. I’m the scariest monster in the world! Are you scared?',
+  'Look at my big, sharp TEETH! Okay, I only have two. And they’re small. Stop smiling!',
+  'Look at my CLAWS! My auntie painted my nails pink. But they’re still scary!',
+  'Now I will ROAR! It will be so loud! Cover your ears. ROOOAR! …squeak. Oh. That came out very small.',
+  'Are you scared now? If you’re scared, shake the book! …You didn’t shake it. Hmm.',
+  'Fine! I’m mad now. I’m going to sit here in the corner and not talk to you.',
+  '“Tuft,” says {name}, “you’re not very scary. But you’re brave! Do you want to be a helper monster?”',
+  '“Bad dreams come at night,” says {name}. “We need a monster to scare them away.” Tuft sits up. “A job? For ME?”',
+  'Tuft tries it. “Shoo, bad dreams!” Squeak! Bad dreams are very tiny, and they get scared. So they all run away!',
+  'Now Tuft sits by {name}’s bed every night. His roar is just a little squeak, so it doesn’t wake anyone up. It’s just right!',
+  'I’m still the scariest monster in the world! But only bad dreams are scared of me. Now go to sleep. Goodnight!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

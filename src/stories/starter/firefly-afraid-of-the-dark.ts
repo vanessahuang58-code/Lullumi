@@ -16,16 +16,16 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name} meets Flicker, a tiny firefly.',
-  'Flicker is scared of the dark.',
-  'Tonight is the Glow Parade. Flicker hides!',
-  'Flicker flies to the porch lamp.',
-  'Then she flies after a lantern.',
-  'Now Flicker is lost in the woods!',
-  '{name} and Lumi find her with a flashlight.',
-  '{name} turns the flashlight off. Click.',
-  'Look! Flicker glows in the dark!',
-  'Flicker leads the Glow Parade!',
+  '{name} is in the garden at night. {name} meets Flicker, a tiny firefly.',
+  'Flicker has a secret. She is scared of the dark!',
+  'Tonight, all the fireflies will fly in a line and glow. It’s a parade! But Flicker hides under a leaf.',
+  'When it gets dark, Flicker flies to the light by the door. She won’t let go of it.',
+  'Then a man walks by with a lantern. It’s bright! So Flicker flies after it.',
+  'The man goes in his house with the light. Now Flicker is lost in the dark woods!',
+  '{name}, Lumi and Dream look for her with a flashlight. There she is! She is shaking.',
+  '“I want to show you something,” says {name}. {name} turns the flashlight off. Click.',
+  'Something glows in the dark. It’s Flicker! “You have your own light,” says {name}. “You can see it best in the dark!”',
+  'Now Flicker isn’t scared. She goes first in the parade, and she glows and glows!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
