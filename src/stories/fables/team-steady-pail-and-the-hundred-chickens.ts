@@ -19,19 +19,19 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Roll call! Delphine the goat, Prickett the hedgehog and {name}, Lookout!',
-  'Mission: take the milk to the fair. “Then I’ll buy eggs!”',
-  '“Slosh! Use the lid!” says {name}. “Later,” says Delphine. “Chickens!”',
-  'A wobbly bridge! Prickett ties a rope. Uh-oh! Ducklings stuck in the mud!',
-  'They pull the ducklings out of the mud. “No job too small!”',
-  '“I’ll buy a balloon,” says Delphine, “and wave like THIS!”',
-  'SPLOSH! The milk spills everywhere. The pail is empty.',
-  '“My chickens!” Delphine sniffs. New mission: cheer up the Captain!',
-  '{name} peeks in the pail. There is one cup left!',
-  'At the fair, a hen swaps the milk for one egg.',
-  'Delphine carries it slowly. “I won’t count chicks yet.”',
-  'Crack! Out pops… a duckling! “Quack!” Surprise!',
-  'Roll call! Paddlet the duckling joins Team Steady Pail!',
+  'This is Team Steady Pail! Delphine the goat is the boss. Prickett the hedgehog has a wagon of tools. And {name} looks out for trouble!',
+  'They have to take a pail of milk to the fair. “I’ll sell it,” says Delphine. “Then I’ll buy some eggs!”',
+  'Slosh! The milk wobbles. “Put the lid on!” says {name}. “Later,” says Delphine. “I’ll get a hundred chickens from those eggs!”',
+  'They come to a shaky bridge. Prickett ties a rope. Quack, quack! Some little ducklings are stuck in the mud!',
+  'They pull the ducklings out. But Delphine doesn’t look. She’s still thinking. “Then I’ll sell the chickens, and I’ll buy a pony!”',
+  '“Then I’ll get a big balloon!” she says. “I’ll ride in it, and I’ll wave like THIS!” She shakes her head up and down.',
+  'SPLOSH! The pail tips over! The milk goes all over the ground. Now it’s all gone. “Oh,” she says.',
+  '“My chickens! My pony!” says Delphine. “You never had them,” says Prickett. Now they have to cheer her up!',
+  '{name} looks in the pail. There’s still one cup of milk in it! This time, they put the lid on.',
+  'Now they’re at the fair. A hen gives them one egg for the milk.',
+  'Delphine carries the egg home. She watches where she walks! “I won’t think about chickens until it hatches,” she says.',
+  'Crack! The egg opens. Out pops… a baby duck! “Quack!” It’s not a chicken at all!',
+  'They name the little duck Paddlet. Now Paddlet is on the team too! Hooray for Team Steady Pail!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

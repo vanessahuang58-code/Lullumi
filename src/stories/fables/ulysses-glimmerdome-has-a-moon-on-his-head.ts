@@ -22,22 +22,22 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Here you are, {name}, by the lighthouse at Thimble Bay.',
-  'Ulysses the walrus polishes everything. Even his shiny, bald head!',
-  'A lost firefly sees his head. “The moon!” She lands.',
-  'Tickle, tickle! “Shoo,” says Ulysses. Flicket hiccups. Hic!',
-  'He swats. BOINK! He only bonks his own head.',
-  '“Hic! You only bonked yourself!” blinks Flicket from the window.',
-  'Ulysses chases her. He slips in his polish. Splat!',
-  'Bonk! Smudge! The big lamp goes dim and grey.',
-  'But you see it, {name}. Flicket keeps looking up.',
-  '“Are you lost?” Flicket nods. Clouds hide the moon.',
-  'Ulysses droops. “Getting even only bonked me. I am sorry.”',
-  'You and Ulysses rub the lamp clean. It glows!',
-  'A little boat at sea sees the light. Toot, toot!',
-  'Ulysses swims Flicket home. You ride in his little boat.',
-  'Hundreds of fireflies land on his head. He smiles.',
-  'The moon peeks out. Goodnight, Flicket. Goodnight, {name}.',
+  'You’re by the sea, {name}. There’s a lighthouse here. Its big light helps boats find the way home.',
+  'Ulysses the walrus takes care of the light. He makes everything shine. Even his head, because it has no hair!',
+  'Flicket is a tiny firefly, and she’s lost. She sees his shiny head. She thinks it’s the moon! So she lands on it.',
+  'Her little feet tickle him. “Shoo!” he says. But she stays. Then she gets the hiccups. Hic!',
+  'He tries to hit her. She flies away. BOINK! He hits his own head!',
+  '“Hic! You hit yourself!” says Flicket. She doesn’t talk. She says it with her little light!',
+  'Now Ulysses is mad. He runs after her. But he slips, and he falls down! Splat!',
+  'Bonk! He bumps into the big lamp. Now it’s all dirty. It can’t shine for the boats!',
+  'But you see something, {name}. Flicket keeps looking up at the sky. What does she want?',
+  '“Are you lost?” you ask. Flicket nods. She needs the moon to find her home. But the clouds are in front of it.',
+  '“Oh,” says Ulysses. “I tried to hit you, and I just hit myself. I’m sorry, little one.”',
+  'You help him clean the big lamp. Rub, rub, rub! Now it shines on the sea again.',
+  'A little boat sees the light. Now it can find the way home. Toot, toot!',
+  'Then Ulysses takes Flicket home. He swims, and she sits on his head. He pulls you in his boat!',
+  'All of her friends are there. They all land on his shiny head! They tickle. But now he smiles.',
+  'The clouds go away, and there’s the moon. Goodnight, Flicket. Goodnight, {name}.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

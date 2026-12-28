@@ -20,20 +20,20 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Here are two moons. Here is {name}, with a lantern.',
-  'Here is old Leopoldo the lion, with one gold tooth.',
-  'He tries to roar. Out comes… “mew.”',
-  'Here comes Snortimer the boar. Pfffbbt! A raspberry.',
-  'Here comes Thudwick the bull. Thud, thud. Dusty slippers.',
-  'Here comes Neddabelle the donkey. HEE-HAW in his ear!',
-  '“Now I’m old, everyone teases,” Leopoldo whispers sadly.',
-  '{name} finds the lost slipper pompom. Pop, back on.',
-  '{name} asks softly, “Is it brave to tease Leopoldo?”',
-  'Leopoldo reads his Sorry List. He was sorry all along.',
-  'Here are three sorries, very soft.',
-  'Here is a grass bed. Here is a quiet song.',
-  'Leopoldo goes “mew.” This time, everyone smiles.',
-  'Goodnight, Leopoldo. Goodnight, moons. Goodnight, {name}.',
+  'The sun is going down. Two moons come up. {name} walks by with a little lantern.',
+  'This is Leopoldo. He’s a very old lion. He has one gold tooth, and he wears soft slippers.',
+  'He used to have a very loud roar. Now he takes a big breath, and out comes… “mew.”',
+  'Here comes Snortimer the pig. The lion roared at him a long time ago. So now he makes a rude sound! Pfffbbt!',
+  'Here comes Thudwick the bull. Thud, thud! He gets dust all over the lion’s slippers.',
+  'Here comes Neddabelle the donkey. She yells in the lion’s ear! HEE-HAW!',
+  '“They were scared of me when I was big,” says Leopoldo. “Now I’m old, and they’re all mean to me.”',
+  'His slipper lost its fluffy ball. {name} finds it, and puts it back on. Pop!',
+  '“He’s too tired to roar,” says {name}. “Is it nice to be mean to him?” They all look down. No, it’s not.',
+  'Leopoldo has a list. “I was mean too,” he says. “I roared at all of you. I’m so sorry.”',
+  '“My grandpa is old too,” says Snortimer. “I’m sorry.” The other two say they’re sorry too.',
+  'They want to be nice to him now. They make him a soft bed out of grass, and they sing to him.',
+  'Leopoldo tries to roar one last time. “Mew.” Nobody laughs at him. They all just smile.',
+  'Goodnight, Leopoldo. Goodnight, moons. Goodnight, {name}. Shh… mew.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

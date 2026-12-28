@@ -24,7 +24,7 @@ export { narrateAs } from './recordedVoice';
  */
 export function say(
   text: string,
-  { slow = false, language = 'en', onDone }: SayOptions = {},
+  { slow = false, language = 'en', recorded = text, onDone }: SayOptions = {},
 ): () => void {
   hush();
   const turn = ++sayings;
@@ -32,11 +32,14 @@ export function say(
     if (turn === sayings) hush();
   };
   const deviceOnly = language !== 'en';
-  const pending = deviceOnly ? undefined : prepareNarration(text);
+  const pending = deviceOnly ? undefined : prepareNarration(recorded);
   const ends = onDone && endOnce(onDone, sayingMs(text, slow, language));
   if (pending) ends?.wait(loadMs);
   const speak = (voice?: string) => {
-    const parts = deviceOnly ? [{ words: text }] : partsOf(text);
+    // Without a recording, the device says the words, not the name they are recorded under.
+    const parts = deviceOnly
+      ? [{ words: text }]
+      : partsOf(recorded).map((part) => (recorded === text ? part : { ...part, words: text }));
     const sayFrom = (at: number) => {
       // Other words, or a hush, came while the recordings loaded or the last part was said.
       if (turn !== sayings) return;
@@ -187,6 +190,8 @@ export interface SayOptions {
   readonly slow?: boolean;
   /** The language of the words; English when left out. */
   readonly language?: Language;
+  /** What the words are recorded under, if not the words themselves: see `partInWord`. */
+  readonly recorded?: string;
   /** Called once when the voice stops: always, even if the device never reports. */
   readonly onDone?: (how: SayEnd) => void;
 }

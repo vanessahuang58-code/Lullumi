@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Here is what to know about the Fleecewell sheep, {name}. They baa in tune.',
-  'Rule one: they LOVE acorns. Their grumpy shepherd, Ozias, keeps some in his coat.',
-  'Rule two: they give their wool to everyone. Even socks for snakes!',
-  'Rule three: they must NEVER go near Ozias’s coat. It smells of acorns.',
-  'One day, the acorns are up high. Ozias lays his coat down and climbs.',
-  'He shakes the branches. Acorns rain down on the coat. Munch, munch!',
-  'The sheep eat the acorns… and the pockets… and the buttons. Oh no!',
-  '“You give wool to everyone, and you eat MY coat?” says Ozias. Brrr.',
-  '{name} asks, “Did anyone ever give Ozias some wool?” The sheep go quiet.',
-  'Every sheep gives a tuft. The hens and snakes help knit. Click, click!',
-  'The new coat is lumpy. “Ridiculous,” says Ozias. He never takes it off.',
-  'New rule: say thank you to the one who looks after you. Thank you, Ozias!',
+  'Meet the Fleecewells, {name}! They’re a family of sheep. They like to sing together. Baa! They have some rules.',
+  'Rule one: They LOVE acorns. Old Ozias takes care of them. He’s a little grumpy. But he keeps acorn cookies in his coat for them.',
+  'Rule two: They give their wool to everyone. The hens get scarves. The snakes get very long socks! So everyone is warm.',
+  'Rule three: They must NEVER go near his coat! It smells like acorn cookies. They’ll want to eat it! Chomperly is the hungriest one.',
+  'One day, Ozias goes to get them some acorns. But the acorns are way up in a tree. So he puts his coat on the grass, and he climbs up.',
+  'He shakes the tree. Acorns fall down on his coat! Here come the sheep. Munch, munch! Oh no! Rule three!',
+  'They eat the acorns. They eat the cookies. Then they eat the coat too! Chomperly even eats a button. Now it’s full of holes.',
+  '“You give your wool to everyone else,” says Ozias. “But you ate MY coat! And I’m the one who feeds you.” Now he’s so cold. Brrr!',
+  '“Did you ever give Ozias any wool?” asks {name}. The sheep look at each other. Nobody did. Not even once! They feel bad.',
+  'So every sheep gives some wool. The hens knit it, and the snakes hold the string. Click, click! They’re all making him a new coat!',
+  'The new coat is lumpy. One arm is too long. “It’s so silly!” says Ozias. But he smiles, and he never takes it off.',
+  'Here’s a new rule. Say thank you to the one who takes care of you! And Chomperly, NO! Put down that button!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

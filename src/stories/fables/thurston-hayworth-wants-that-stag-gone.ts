@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Thurston the horse says hello to every clover. Hi, {name}!',
-  'Plinkety-plonk! A tap-dancing stag squishes all the clovers!',
-  '“Go AWAY!” shouts Thurston. The stag keeps on dancing.',
-  'A fluffy Grabbler says, “Let me ride you. I’ll chase him!”',
-  '“Are you sure?” asks {name}. “YES!” says Thurston.',
-  'Saddle on! Gallop, gallop! The stag runs far away.',
-  'But the Grabbler won’t get off. “Giddy-up-a-diddle! Fetch my pie!”',
-  'Errands all day. Thurston has no time for clovers.',
-  '{name} finds the stag, sad. He needs a flat floor.',
-  '“Off, please!” says Thurston. The Grabbler stomps away, grumbling.',
-  'The stag dances on a big flat rock. Plinkety-plonk!',
-  '{name} and Thurston munch clovers. Thurston is free again!',
+  'Thurston’s a horse, and he loves clovers so! He says hi to each one, and to {name}: “Hello!”',
+  'Plinkety-plonk! Here’s Prancelot now. He’s a stag who tap-dances. Look at him! Wow! He squishes the clovers! Oh, ow!',
+  '“Go away!” yells Thurston. “Go! Shoo! Go away!” The stag keeps on dancing all day.',
+  'A small, fluffy Grabbler says, “I’ll make him go! But first, let me ride on you. Yes, or no?”',
+  '“Are you sure?” asks {name}. The Grabbler looks sly. “YES!” Thurston yells. “Make that stag say bye!”',
+  'So the Grabbler gets on. Now they run, run, run! The stag runs far off. They won!',
+  'But the Grabbler won’t get off! She sits there up high. “Now go get my kite! And go get me some pie!”',
+  'Thurston works for her all day, till late in the night. No time for his clovers! This just isn’t right.',
+  '{name} finds the stag. The poor stag’s sad today. “I need somewhere flat for my dancing,” he’ll say.',
+  '“Get off me now!” says Thurston. He’s so mad. The Grabbler stomps off at last. Thurston’s so glad!',
+  '{name} finds a big rock. Plinkety-plonk! The stag can dance here! Clinkety-clonk!',
+  'Now Thurston is free, and the clovers all grow. One clover’s named {name}! He says, “Hello!”',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
@@ -42,7 +42,7 @@ const step3: PageTexts = [
   'Buckle and clip! Gallop and go! They chase the stag right out of the meadow. Hooray… oh no.',
   '“Giddy-up-a-diddle!” says the Grabbler. “Now fetch me some flapjacks, a kite and a zumbleberry pie!”',
   'Up hill and down hill, from morning to night. No time for clovers. This doesn’t feel right!',
-  '{name} finds the stag, tapping on a puddle so small. “The meadow’s the only flat floor here at all.”',
+  '{name} finds Prancelot, the stag, on a puddle so small. “The meadow’s the only flat floor here at all.”',
   '“Off, please!” says Thurston. {name} undoes every strap. The Grabbler stomps off, grumbling, “Well, flibbity-flap!”',
   '{name} finds a flat rock. A stage! Plinkety-plonk! Thurston sighs, “I gave away my meadow to get even. Silly me.”',
   'Now Thurston munches and names every clover, and one is called {name}. Free in his meadow, forever and over!',

@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'This is Magnus the lion. Magnus is not scared of anything.',
-  'It is bedtime. {name} helps brush the lion’s big mane.',
-  'RIBBIT! Magnus is not scared. His mane stands straight up.',
-  'RIBBIT! “That sounds big,” says Magnus. He is still not scared.',
-  'RIBBIT! Magnus shuts the door. Not because he is scared.',
-  'RIBBIT! Magnus is under the bed. “Looking for dust,” he says.',
-  '{name} picks up the lantern. “Let’s go and look.”',
-  'Down to the pond. RIBBIT! Magnus shuts his eyes.',
-  'On a lily pad sits a tiny frog with a big throat bubble.',
-  'The frog looks at Magnus. “I knew that,” says Magnus.',
-  'Magnus adds two words to his certificate: “after looking.”',
-  'Magnus snores. The frog jumps. “Let’s go and look,” whispers {name}.',
+  'This is Magnus the lion. He says he’s not scared of anything! He even made a sign that says so.',
+  'It’s bedtime. {name} brushes the lion’s big mane. That’s all the hair around his face.',
+  'RIBBIT! What’s that sound? “I’m not scared,” says Magnus. But all his hair is standing up!',
+  'RIBBIT! “It sounds so big,” says Magnus. “It’s bigger than a hippo! But I’m not scared.”',
+  'RIBBIT! Magnus shuts the door. He puts a chair by it, and a plant too. “I’m not scared,” he says.',
+  'RIBBIT! Now Magnus is under the bed. “I’m not scared,” he says. “I’m just looking for dust.”',
+  '{name} gets a lantern. “Let’s go to the pond and look,” says {name}. “Yes,” says Magnus. He’s still under the bed. “You go first.”',
+  'They walk to the pond in the dark. RIBBIT! It’s so close now! Magnus shuts his eyes. “I’m just resting them,” he says.',
+  '{name} holds up the lantern. It’s just a frog! She’s tiny. She sits on a leaf, and she says, “Good evening.”',
+  'How can a tiny frog be so loud? She fills up her neck with air, like a balloon! “I knew that,” says Magnus.',
+  'They go back home. Magnus writes more on his sign. Now it says, “I’m not scared… after I look.”',
+  'Now Magnus is asleep. He snores so loudly! ROAR! The frog jumps. “What was THAT?” “Let’s go and look,” says {name}. Goodnight.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

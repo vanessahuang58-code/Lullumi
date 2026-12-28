@@ -22,22 +22,22 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Hennabel the bee keeps tidy rows of honey jars, {name}.',
-  'A paw sneaks out. Dip, slurp! Hennabel buzzes, cross and hot.',
-  'Another paw! Another slurp! BZZZ! She is crosser and crosser.',
-  'She flies up the Moonbeam Steps with a jar of honey.',
-  'Postmaster Mossgrove the moose smiles. “A present for me? How kind!”',
-  '“Itchy spots on anyone who touches my honey!” says Hennabel.',
-  'Stamp! The wish zooms down like a paper plane. Loop!',
-  'It lands on Hennabel! Pop, pop, spots! She touches her honey most!',
-  '“Take it back,” says {name}. “I take it back,” says Hennabel.',
-  '“Hover on the spot,” sings the moose. “One, two, three!”',
-  'Hennabel takes a breath. “Who is under my table?” she asks.',
-  'Out comes Rinky the raccoon. “Sorry! I wanted honey for Mum’s cake.”',
-  'Cross again! Hennabel hovers. One, two, three. “You can earn some.”',
-  'Rinky washes every sticky jar until it shines. Scrub, scrub!',
-  'CRASH! The moose knocks the jars over! Hover… one, two, three.',
-  'Honey cake for everybody, {name}! One jar stays crooked. That’s fine.',
+  'Hennabel is a bee. She sells honey at the market. She puts her jars in a neat row, and {name} watches.',
+  'A paw comes out from under the table. Dip, slurp! It takes some honey! BZZZ! Hennabel is mad.',
+  'Here’s the paw again. Slurp! Who is it? Hennabel can’t see. BZZZ! She gets madder and madder.',
+  'Hennabel takes a jar of honey and flies up, up, up. There’s a post office in the stars. It sends wishes!',
+  'Mossgrove the moose works there. “Is that honey for me? How kind!” he says. “What do you want to send?”',
+  '“I want to send a wish!” says Hennabel. “Give itchy spots to ANYONE who touches my honey!”',
+  'Stamp! The wish turns into a paper plane. It flies down to the market. Then it turns around!',
+  'It lands on Hennabel! Pop, pop! Now she has itchy spots! That’s because she touches her honey more than anyone.',
+  '“Take it back!” says {name}. “I take it back,” says Hennabel. “That was a mean wish.” The spots go away.',
+  '“When I feel mad, I stop and count,” says the moose. “One, two, three. You can do it too.”',
+  'Hennabel counts. One, two, three. Now she isn’t so mad. “Who’s under my table, please?” she asks.',
+  'Out comes Rinky. He’s a little raccoon. “I’m sorry! I wanted honey for my mum’s cake. But I have no money.”',
+  'Hennabel starts to get mad again. So she counts. One, two, three. “You can help me, and I’ll give you a jar,” she says.',
+  'Raccoons love to wash things! Rinky washes all the sticky jars. Scrub, scrub! They’re so shiny.',
+  'CRASH! The moose bumps into the jars, and they fall over. Is Hennabel mad? She counts. One, two, three.',
+  'Now they all eat honey cake. {name} gets some too! One jar isn’t in the row. Hennabel leaves it like that.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
