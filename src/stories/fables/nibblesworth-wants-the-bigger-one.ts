@@ -18,12 +18,12 @@ const step1: PageTexts = [
   'Shh. So quiet.',
   'Small bowl. Yum!',
   'Pea in peace!',
-  'All sing, {name}!',
+  'All say it, {name}!',
 ];
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Dorrie is a mouse who grows peas. She sings to them. “A pea in peace is fine by me!” That means she’s happy with a little.',
+  'Dorrie is a mouse who grows peas. She talks to them. “A pea in peace is fine by me!” That means she’s happy with a little.',
   'Her friend Nibblesworth came from town. “Come and see my home!” he said. “It’s bigger and better! MORE for me!”',
   '{name} rode the moon bus to town with them. The city was so bright!',
   'They went to a big hotel. The kitchen was full of food! There were huge cheeses and a very tall cake.',
@@ -38,13 +38,13 @@ const step2: PageTexts = [
   'Dorrie gave him a pea. “It’s small,” she said. “But it’s real. Come home with me.”',
   'So they went back to her home. There was no robot, and no dog. It was so nice and quiet.',
   'Dorrie made pea soup. There was a big bowl and a small one. He picked the SMALL one! “Yum!” he said.',
-  'Now he was happy with a little too. So he sang, “A pea in peace is fine by me!”',
-  'They all sang it with {name}. And what about the cheese in the water? The fish ate it!',
+  'Now he was happy with a little too. So he said, “A pea in peace is fine by me!”',
+  'They all said it with {name}. And what about the cheese in the water? The fish ate it!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
 const step3: PageTexts = [
-  'In Peapod Dell, Dorrie the mouse named all her peas and sang: “A pea in peace is fine by me!”',
+  'In Peapod Dell, Dorrie the mouse named all her peas and said: “A pea in peace is fine by me!”',
   'Nibblesworth hopped off the moon bus in a sweet-wrapper bow tie. “Peas? Come to town! Bigger! Better! MORE for me!”',
   'They rode the moon bus over craters and hills, with {name} just behind, to Gleamford, the city of lights.',
   'At the Hotel Splendorama, where {name} was a guest, the pantry had cheeses like cushions and a nine-layer cake!',
@@ -59,13 +59,13 @@ const step3: PageTexts = [
   'Dorrie gave him Sir Pea from her pocket. “It’s small, but it’s real. Come home with us.”',
   'In Peapod Dell, there was no WHIRR and no WOOF. Just a cricket and a breeze. Nibblesworth sighed, happily.',
   'Dorrie served pea soup in a big bowl and a small bowl. Nibblesworth picked the SMALL one. “Better than cake!”',
-  'He tied his bow tie on Sir Pea and sang out loud: “A pea in peace is fine by me!”',
+  'He tied his bow tie on Sir Pea and said out loud: “A pea in peace is fine by me!”',
   '{name} and the mice all shouted it together. And the cheese in the fountain? The goldfish love it.',
 ];
 
 /** Ages 4-5 challenging, ages 6-7 harder and ages 8-9 simple. */
 const step4: PageTexts = [
-  'In Peapod Dell lived Dorrie, a mouse rather shy. She named all her peas, and she sang to the sky: “A pea in peace is fine by me!”',
+  'In Peapod Dell lived Dorrie, a mouse rather shy. She named all her peas, and she said to the sky: “A pea in peace is fine by me!”',
   'Then a moon bus brought Nibblesworth, proud as a king, in a sweet-wrapper bow tie. “Peas? Is that the whole thing? Come to town! Bigger! Better! MORE for me!”',
   'They rode the moon bus over craters and hills, with {name} just behind them, sharing the thrills, to Gleamford, the city of towers and light. Oh, what a sight!',
   'At the Hotel Splendorama, where {name} was a guest, was Nibblesworth’s pantry, the grandest and best: cheeses like cushions, and a cake nine layers high! “My, oh my!”',
@@ -80,13 +80,13 @@ const step4: PageTexts = [
   'Dorrie gave him Sir Pea. “It’s little, you see, but it’s real. Come to Peapod Dell with {name} and me!” So the moon bus bumped them home over hills all in bloom.',
   'In Peapod Dell: no WHIRR. In Peapod Dell: no WOOF. Just a cricket, a breeze and a bird on the roof. Nibblesworth listened, and let out a sigh.',
   'Dorrie served up pea soup, in a big bowl and small. Nibblesworth picked the smallest of all! He slurped. “This is better than cake!”',
-  'He took off his bow tie and tied it on Sir Pea, and he sang, nice and loud, so the whole Dell could see: “A pea in peace is fine by me!”',
+  'He took off his bow tie and tied it on Sir Pea, and he said, nice and loud, so the whole Dell could see: “A pea in peace is fine by me!”',
   'So they all shouted, {name} and both mice, loud and free: “A pea in peace is fine by me!” And the cheese in the fountain? The goldfish nibble it all day.',
 ];
 
 /** Ages 6-7 challenging and ages 8-9 harder. */
 const step5: PageTexts = [
-  'In Peapod Dell, under a lilac-pink sky, lived Dorrie Mudsock, a mouse rather shy. She named every pea, and she sang: “A pea in peace is fine by me!”',
+  'In Peapod Dell, under a lilac-pink sky, lived Dorrie Mudsock, a mouse rather shy. She named every pea, and she said: “A pea in peace is fine by me!”',
   'Then a moon bus came honking. Off hopped a mouse in a sweet-wrapper bow tie, as grand as a house. “Peas? Is that all? Come and see! Bigger! Better! MORE for me!”',
   'So they rode the moon bus over craters and hills, with {name} just behind them, sharing the thrills, to Gleamford, the city of towers and light, where the shops never close, day or night.',
   'At the Hotel Splendorama, where {name} was a guest, was Nibblesworth’s pantry, the grandest and best, with cheeses like cushions, jellies that shook, and a nine-layer cake. “Go on, have a look!”',
@@ -101,17 +101,17 @@ const step5: PageTexts = [
   'Dorrie reached in her pocket and gave him Sir Pea. “It’s little, but real, as you see. Come home with me. There’s plenty of room.” So the bus bumped them home over hills in bloom.',
   'In Peapod Dell: no WHIRR. In Peapod Dell: no WOOF. Just a cricket, a breeze and a bird on the roof. Nibblesworth listened to nothing, and let out a sigh.',
   'Dorrie served up pea soup in a big bowl and small. Nibblesworth, guess what? He picked the smallest of all! He slurped and he smiled. “This is better than cake!”',
-  'He took off his bow tie, the sweet-wrapper one, and tied it on Sir Pea like a cape, for fun. And he sang, warm as can be, “A pea in peace is fine by me!”',
+  'He took off his bow tie, the sweet-wrapper one, and tied it on Sir Pea like a cape, for fun. And he said, warm as can be, “A pea in peace is fine by me!”',
   'So they all shouted, {name} and both mice, loud and free: “A pea in peace is fine by me!” And that cheese in the fountain? The goldfish of Gleamford have nibbles all day.',
 ];
 
 /** Ages 8-9 at the most challenging level. */
 const step6: PageTexts = [
-  'In Peapod Dell, under a lilac-pink sky, lived Dorrie Mudsock, a mouse rather shy. She named every pea in her neat little row, and sang, as she watered, soft and slow: “A pea in peace is fine by me!”',
+  'In Peapod Dell, under a lilac-pink sky, lived Dorrie Mudsock, a mouse rather shy. She named every pea in her neat little row, and said, as she watered, soft and slow: “A pea in peace is fine by me!”',
   'A moon bus came honking. Off hopped a mouse in a sweet-wrapper bow tie, as grand as a house. “Have a pea?” offered Dorrie. He sniffed. “Is that all? Come to Gleamford, the city where nothing is small! Bigger! Better! MORE for me!”',
   'So they rode the moon bus over craters and hills, with {name} in the seat just behind, sharing thrills, as the city lights twinkled, tower on tower, in Gleamford, where shops never close, not for one single hour.',
   'At the Hotel Splendorama, where {name} was a guest, was Nibblesworth’s pantry, the grandest and best. There were cheeses like cushions, and jellies that shook, and a cake with nine layers. “Go on, have a look!”',
-  '“Take the BIG one!” said Nibblesworth, piling his plate. “If there’s two, take the bigger! Why ever wait?” Dorrie nibbled one crumb, very small, very neat, while he gobbled a cheese as big as his feet, and sang, “Bigger! Better! MORE for me!”',
+  '“Take the BIG one!” said Nibblesworth, piling his plate. “If there’s two, take the bigger! Why ever wait?” Dorrie nibbled one crumb, very small, very neat, while he gobbled a cheese as big as his feet, and said, “Bigger! Better! MORE for me!”',
   'Then a WHIRR and a whizz! Something shiny rolled through: the Shine-o-Tron, slurping up crumbs (and tails too)! “In the teapot!” called {name}. They dived in just in time, while it polished the floor till it shone, smelling of lime.',
   'They crept back to the cakes, but then WOOF! and a thump! In bounced Duchess Fluffdumple, a big fluffy lump. She just wanted to sniff (she sniffs everything new), but they hid in the sugar bowl, out of her view.',
   'Dorrie climbed out, all sugary, white to the tips. “The cake was delicious, but whirrs, woofs and slips? Thank you, but I’ll go home to my peas, where it’s quiet and free. A pea in peace is fine by me!”',
@@ -122,7 +122,7 @@ const step6: PageTexts = [
   'Dorrie reached in her pocket and gave him Sir Pea. “It’s little,” she said, “but it’s real, as you see. Come home to Peapod Dell. There’s plenty of room.” So the bus bumped them home over hills all in bloom.',
   'In Peapod Dell: no WHIRR. In Peapod Dell: no WOOF. Just a cricket, a breeze and a bird on the roof. Nibblesworth sat very still, with his ears up high, and he listened to nothing, and let out a happy sigh.',
   'Dorrie served up pea soup in a big bowl and small. Nibblesworth, guess what? He picked the smallest of all! He slurped and he smiled. “This is better than cake! No whirrs and no woofs, and no shivers and shakes.”',
-  'Then he took off his bow tie, the sweet-wrapper one, and he tied it on Sir Pea like a cape, just for fun. And he sang, with a tummy as warm as can be: “A pea in peace is fine by me!”',
+  'Then he took off his bow tie, the sweet-wrapper one, and he tied it on Sir Pea like a cape, just for fun. And he said, with a tummy as warm as can be: “A pea in peace is fine by me!”',
   'So they all shouted, {name} and both mice, loud and free: “A pea in peace is fine by me!” And that cheese in the fountain? It’s still there today, where the goldfish of Gleamford have nibbles all day.',
 ];
 

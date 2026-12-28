@@ -22,7 +22,7 @@ const step1: PageTexts = [
 const step2: PageTexts = [
   '{name} is on a farm. Here’s Ziggy. He’s a black bird called a jackdaw. He has a very, very long scarf!',
   'Down comes a big eagle. She picks up a giant pumpkin, and she flies away with it!',
-  '“I can do that,” says Ziggy. He sings, “No flap, no fuss!” That means it’s easy. But is it?',
+  '“I can do that,” says Ziggy. He shrugs. “No flap, no fuss!” That means it’s easy. But is it?',
   'He tries to pick up a turnip. It’s too heavy! Then he trips on his scarf. Flump! “No flap, no fuss.”',
   'He tries a cabbage. It rolls down the hill, and Ziggy rolls too! SPLASH! They land in the pond.',
   'Then he sees a fluffy cloud on the grass. “Clouds aren’t heavy!” But it’s not a cloud. It’s a ram named Clancy! He’s a big sheep.',
@@ -40,7 +40,7 @@ const step2: PageTexts = [
 const step3: PageTexts = [
   'On Two-Moon Farm, {name} meets Ziggy Slatewing, the coolest jackdaw around. His scarf is as long as a washing line.',
   'Down swoops Brigadier Maud Talonbury, the strongest eagle on the farm. She grabs a giant pumpkin and flies off with it.',
-  'Ziggy watches. “I could do that,” he says. Then he hums his little song: “No flap, no fuss. Cool as a cloud.”',
+  'Ziggy watches. “I could do that,” he says. Then he says his little rhyme: “No flap, no fuss. Cool as a cloud.”',
   'First, Ziggy tries to lift a turnip. He flaps and flaps, then trips on his own scarf. Flump. “No flap, no fuss.”',
   'Next, a cabbage. It rolls downhill, and Ziggy rolls too, right into the duck pond. SPLASH! “No flap, no fuss.”',
   'Then Ziggy spots a fluffy cloud in the grass. “Clouds are light!” But it is Clancy the ram, who has never had a haircut.',
@@ -58,7 +58,7 @@ const step3: PageTexts = [
 const step4: PageTexts = [
   'On Two-Moon Farm, {name} meets Ziggy Slatewing, the coolest jackdaw around. Ziggy never hurries. His scarf, knitted by his gran, is as long as a washing line.',
   'Down swoops Brigadier Maud Talonbury, the strongest eagle on the farm, in a stripy sweatband. She grabs the giant prize pumpkin and carries it off to bake a pie.',
-  '“Hmm,” says Ziggy. “I could do that.” {name} looks at the tiny jackdaw. “Are you sure?” Ziggy just hums his little song: “No flap, no fuss. Cool as a cloud.”',
+  '“Hmm,” says Ziggy. “I could do that.” {name} looks at the tiny jackdaw. “Are you sure?” Ziggy just says his little rhyme: “No flap, no fuss. Cool as a cloud.”',
   'First, Ziggy practises on a turnip. He grabs the leaves and flaps and flaps. The turnip stays put. Then he trips on his long scarf. Flump. “No flap, no fuss.”',
   'Next, Ziggy tries a round cabbage. It rolls downhill, and Ziggy rolls with it, right into the duck pond. SPLASH! A duck stares. “No flap, no fuss,” he burbles.',
   'Then Ziggy spots a big white cloud sitting in the field. “Clouds are light,” he says. “That’s no cloud,” says {name}. It is Clancy Woolhammer, a ram who has never had a haircut.',
@@ -76,7 +76,7 @@ const step4: PageTexts = [
 const step5: PageTexts = [
   'On Two-Moon Farm, under two round moons, {name} meets Ziggy Slatewing, the coolest jackdaw around. Ziggy never hurries. His stripy scarf, knitted by his gran, is as long as a washing line.',
   'Down swoops Brigadier Maud Talonbury, the strongest eagle on the farm, wearing a stripy sweatband and blowing a whistle. PHWEET! She grabs the giant prize pumpkin and carries it off to bake a pie.',
-  '“Hmm,” says Ziggy, watching the pumpkin float away. “I could do that.” {name} looks at the small, skinny jackdaw. “Are you sure?” Ziggy just hums his little song: “No flap, no fuss. Cool as a cloud.”',
+  '“Hmm,” says Ziggy, watching the pumpkin float away. “I could do that.” {name} looks at the small, skinny jackdaw. “Are you sure?” Ziggy just says his little rhyme: “No flap, no fuss. Cool as a cloud.”',
   'First, Ziggy practises on a small turnip. He grabs its leaves and flaps until his feathers fluff. The turnip stays exactly where it is. Then he trips over his own scarf. Flump. “No flap, no fuss.”',
   'Next, Ziggy tries a big round cabbage. It starts to roll downhill, and Ziggy rolls with it, right into the duck pond. SPLASH! Three ducks stare. “No flap, no fuss,” he burbles, wearing pondweed.',
   'Then Ziggy spots a big, fluffy cloud sitting in the long grass. “Clouds are light as air,” he says. “That’s not a cloud,” says {name}. It is Clancy Woolhammer, a very ticklish ram who has never had a haircut.',
@@ -94,7 +94,7 @@ const step5: PageTexts = [
 const step6: PageTexts = [
   'On Two-Moon Farm, under two round moons, {name} meets Ziggy Slatewing, the coolest jackdaw around. Ziggy never hurries and never frets. His stripy scarf, knitted by his gran, is as long as a washing line, and it drags.',
   'Down swoops Brigadier Maud Talonbury, the strongest eagle on the farm, wearing a stripy sweatband and blowing a whistle. PHWEET! She grabs the giant prize pumpkin in her claws and carries it off to her mountain to bake a pie.',
-  '“Hmm,” says Ziggy, watching the pumpkin float away over the hills. “I could do that, easy.” {name} looks at the small, skinny jackdaw. “Are you sure?” Ziggy just hums his little song: “No flap, no fuss. Cool as a cloud.”',
+  '“Hmm,” says Ziggy, watching the pumpkin float away over the hills. “I could do that, easy.” {name} looks at the small, skinny jackdaw. “Are you sure?” Ziggy just says his little rhyme: “No flap, no fuss. Cool as a cloud.”',
   'First, Ziggy practises on a small turnip. He grabs its leafy top and flaps until his feathers stick out like a dandelion clock. The turnip does not budge. Then he trips over his own scarf. Flump. “No flap, no fuss.”',
   'Next, Ziggy tries a big round cabbage. It starts to roll down the hill, and Ziggy rolls with it, scarf flapping, right into the duck pond. SPLASH! Three ducks stare. “No flap, no fuss,” he burbles, wearing pondweed like a wig.',
   'Then Ziggy spots a big, fluffy cloud sitting in the long grass, chewing. “Clouds are light as air,” he says. “That’s not a cloud,” says {name}. It is Clancy Woolhammer, a very ticklish ram who has never had a haircut, not once, not ever.',
@@ -117,7 +117,7 @@ export default {
   touches: ['shout-along', 'oops-to-wow'],
   source: { tale: 'The Eagle and the Jackdaw', origin: "Aesop's Fables (Townsend no. 259)" },
   blurb:
-    'An eagle lifts a giant pumpkin, so Ziggy the very cool jackdaw decides to lift something too. A turnip (no). A cabbage (SPLASH). A fluffy cloud that turns out to be a ticklish ram. No flap, no fuss, sing along with {name}!',
+    'An eagle lifts a giant pumpkin, so Ziggy the very cool jackdaw decides to lift something too. A turnip (no). A cabbage (SPLASH). A fluffy cloud that turns out to be a ticklish ram. No flap, no fuss, say it with {name}!',
   lesson: 'You don’t have to be an eagle. Be the very best you.',
   artStyle:
     'Loose, sunny ink-and-wash with soft crayon texture and lots of white paper, like a sketchbook found on a farm gate. Two-Moon Farm sits under a pale blue sky with two round daytime moons, one cream and one peach; rolling green hills, a muddy duck pond with three judgy white ducks, a vegetable patch and a stone barn. Palette: grass green, pumpkin orange, slate grey, cream and one bright pop of tomato red. Ziggy Slatewing is a small, skinny slate-grey jackdaw with pale silver-blue eyes, half-closed and relaxed, always chewing a grass stalk, wearing an enormously long red-and-cream striped scarf that trails far behind him on every page (with one red thread at the very end); at the end it is a tiny red bow tie, then a new cream scarf that is still slightly too long. Brigadier Maud Talonbury is a big, broad golden eagle in a red-and-white striped sweatband with a silver whistle on a cord. Clancy Woolhammer is a ram so fluffy he looks like a cumulus cloud with four little black legs and two curly horns poking out; after his haircut he is neat and very pleased. Effie is a cheerful shepherd girl with a crook and wellies; her twins Tumpkin and Roddle are small, round and curious. Gran is a grey jackdaw with knitting needles.',

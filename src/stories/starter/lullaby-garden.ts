@@ -10,7 +10,7 @@ const step1: PageTexts = [
   'Chirp. A note.',
   'One more note?',
   'Hmmm. {name} hums!',
-  'La, la, lullaby.',
+  'Now, the whole lullaby.',
   'Everyone sleeps.',
   'Eyes closed.',
   'Goodnight, {name}.',

@@ -47,7 +47,7 @@ const step2: PageTexts = [
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
 const step3: PageTexts = [
   'On Cinder Hill, where the coal smoke curls, lives Huxley, the sootiest bear in the world.',
-  'Across the lane, Lavinia the ermine sings her washtub tune: “Rub-a-dub, scrub-a-dub, white as the moon!”',
+  'Across the lane, Lavinia the ermine calls out her washtub tune: “Rub-a-dub, scrub-a-dub, white as the moon!”',
   'Huxley comes down with a grin ear to ear. “My house is too big! Come and live with me, dear!”',
   '“Oh, Huxley,” she says, “that would never go right. You’d blacken whatever I scrub till it’s white.”',
   'Up Cinder Hill go the baskets of white, with {name} at the front holding pegs very tight.',
@@ -69,7 +69,7 @@ const step3: PageTexts = [
 /** Ages 4-5 challenging, ages 6-7 harder and ages 8-9 simple. */
 const step4: PageTexts = [
   'On Cinder Hill, where the coal smoke curls, lives Huxley, the sootiest bear in the world. His house is big. His chairs are bare. Just one big, lonely, sooty bear.',
-  'Across the lane, Lavinia the ermine sings her washtub tune: “Rub-a-dub, scrub-a-dub, white as the moon!” Sheets by the score, and {name} hands pegs at the door.',
+  'Across the lane, Lavinia the ermine calls out her washtub tune: “Rub-a-dub, scrub-a-dub, white as the moon!” Sheets by the score, and {name} hands pegs at the door.',
   'Huxley comes down with a grin ear to ear. “My house is too big! Come and live with me, dear!” A great big hug, and a squeak: “Oh, please!” A bear-shaped smudge from nose to knees.',
   '“Oh, Huxley,” she says, “that would never go right. You’d blacken whatever I scrub till it’s white.” “Please, just one night?” He looks so blue. “Well,” says Lavinia, “one night will do.”',
   'Up Cinder Hill go the baskets of white, with {name} at the front holding pegs very tight. The walls are black, the floor is too. Lavinia gulps. “I’ll… make do.”',
@@ -91,7 +91,7 @@ const step4: PageTexts = [
 /** Ages 6-7 challenging and ages 8-9 harder. */
 const step5: PageTexts = [
   'On Cinder Hill, where the coal smoke curls, lives Huxley, the sootiest bear in the world. His house has ten rooms and a big, empty chair, and nobody in it but one lonely bear.',
-  'Across the lane, Lavinia the ermine sings her washtub tune: “Rub-a-dub, scrub-a-dub, white as the moon!” {name} hands pegs at the Moonbeam Laundry door, where Lavinia scrubs and scrubs sheets by the score.',
+  'Across the lane, Lavinia the ermine calls out her washtub tune: “Rub-a-dub, scrub-a-dub, white as the moon!” {name} hands pegs at the Moonbeam Laundry door, where Lavinia scrubs and scrubs sheets by the score.',
   'Huxley comes down with a grin ear to ear. “My house is too big! Come and live with me, dear!” He gives her a hug, a great sooty squeeze, and leaves a bear-shaped smudge from her nose to her knees.',
   '“Oh, Huxley,” she says, “that would never go right. You’d blacken whatever I scrub till it’s white.” “Please, just one night?” Huxley’s eyes look so blue, that Lavinia sighs, “Well… one night will do.”',
   'Up Cinder Hill go the baskets of white, with {name} at the front holding pegs very tight. The walls are all black, and the rugs are black too. Lavinia gulps. “Oh. Well. I’ll make do.”',
@@ -113,7 +113,7 @@ const step5: PageTexts = [
 /** Ages 8-9 at the most challenging level. */
 const step6: PageTexts = [
   'On Cinder Hill, where the coal smoke curls, lives Huxley, the sootiest bear in the world. His house has ten rooms and a big, empty chair, and nobody in it but one lonely bear. Huff-a-puff! Not enough.',
-  'Across the lane, Lavinia the ermine sings her washtub tune: “Rub-a-dub, scrub-a-dub, white as the moon!” {name} hands pegs at the Moonbeam Laundry door, where Lavinia scrubs and scrubs sheets by the score. Fold and stack. Not one speck of black.',
+  'Across the lane, Lavinia the ermine calls out her washtub tune: “Rub-a-dub, scrub-a-dub, white as the moon!” {name} hands pegs at the Moonbeam Laundry door, where Lavinia scrubs and scrubs sheets by the score. Fold and stack. Not one speck of black.',
   'Huxley comes down with a grin ear to ear. “My house is too big! Come and live with me, dear!” He gives her a hug, a great sooty squeeze, and leaves a bear-shaped smudge from her nose to her knees. Smudge number one has just begun.',
   '“Oh, Huxley,” she says, “that would never go right. You’d blacken whatever I scrub till it’s white.” “Please, just one night?” Huxley’s eyes look so blue, that Lavinia sighs, “Well… one night will do.” Pack the sheets! Pack the treats!',
   'Up Cinder Hill go the baskets of white, with {name} at the front holding pegs very tight. The walls are all black, and the rugs are black too. Lavinia gulps. “Oh. Well. I’ll make do.” Black floor, black door.',
