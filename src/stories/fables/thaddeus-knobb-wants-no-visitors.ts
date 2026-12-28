@@ -43,7 +43,7 @@ const step3: PageTexts = [
   '“Too many squirrels,” he says. He drops fat, sweet acorns. They are not for squirrels. More squirrels come. Squirrels love acorns, you see.',
   'He grows a snug, round hole. It is for storage. The owl moves in with the ukulele.',
   'So Thaddeus writes a complaint to the Moon Gardener. She is a snail. She comes at once. It takes four days. That is fast, for a snail.',
-  '“Everyone bothers me,” says Thaddeus. The Moon Gardener looks at the branch, the shade, the acorns and the hole. “Hm.” They are all very nice.',
+  '“Everyone bothers me,” says Thaddeus. The Moon Gardener looks at the branch, the shade, the acorns and the hole. “Hm,” she says. “They are all very nice.”',
   'Then {name} asks a small question. “Thaddeus, who grew the low branch?” Thaddeus does not answer. One leaf goes a bit red.',
   '“You made this bother yourself, dear,” says the Moon Gardener. “If you want to be left alone, be prickly. Be sour.”',
   'Thaddeus thinks about it all afternoon. He grows one prickle. It is small and soft. A squirrel hangs a hat on it.',

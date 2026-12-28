@@ -23,7 +23,7 @@ const step1: PageTexts = [
 const step2: PageTexts = [
   'Inspector Slowcombe finds things out. She’s a snail, so she’s very slow! {name} helps her.',
   '“A monster came to our pond!” say three little frogs. “It was so big! It went SPLOOSH!”',
-  'They look for clues. First, they find a footprint. It’s very, very big!',
+  'They look for clues. {name} has a measuring tape. First, they find a footprint. It’s very, very big!',
   'Glorbetta is the mama frog. She wants to be the biggest. So she fills up with air! “Is it THIS big?” “Bigger!” say the little frogs.',
   'Next, they find some brown hair. Then they hear a sound. CLONK, CLONK! What is it?',
   '“It’s a goat with a bell!” says the Inspector. “No, it’s bigger!” So Glorbetta fills up with more air. GULP!',

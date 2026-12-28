@@ -28,7 +28,7 @@ const step2: PageTexts = [
   'Frogs live in me, and ducks swim on me. A big gold fish lives in me too. His name is Marmaduke.',
   'The Moon looks at herself in my water, like a mirror. She tries on dresses. None of them fit her.',
   'Here comes Big Ned. He’s a bear, and he can’t sit still. He never waits for anything!',
-  'Ned wants to catch Marmaduke, to win a prize for the biggest fish. But Marmaduke sees him. Swish! He hides.',
+  'Ned wants to catch Marmaduke, and win a prize at the big fish show. But Marmaduke sees him. Swish! He hides.',
   'So Ned hits my water with a paddle. WHOMP! WHOMP! He wants to scare the fish out. Now I’m all mud!',
   'The frogs sneeze. The ducks bump into things. The Moon can’t see herself. Nobody likes it.',
   '“Stop!” they all shout. “I have to hit the water to catch a fish!” says Ned. WHOMP!',

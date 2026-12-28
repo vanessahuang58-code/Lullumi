@@ -24,7 +24,7 @@ const step1: PageTexts = [
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
   'I’m an eagle. They call me Pinch. That’s what you call someone who takes things! But I’m so good to everyone. Don’t ask the fox.',
-  'This is my nest, up in a tree. I didn’t take all these things. I just borrowed them! (I never gave them back.)',
+  'This is my nest, up in a tree. I didn’t take this teapot and these spoons. I just borrowed them! (I never gave them back.)',
   'Posy is a fox. She moved in under my tree with her babies. We promised to share and be kind. {name} saw us shake on it.',
   'It was so nice at first! Posy sent buns up to me. I told her all the best ways to do things. Aren’t I kind?',
   'One day, Posy went out. She left a pie by the window. Her babies’ blanket was hung up to dry. My own babies were hungry.',

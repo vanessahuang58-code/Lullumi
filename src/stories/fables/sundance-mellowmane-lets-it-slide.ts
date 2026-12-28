@@ -21,7 +21,7 @@ const step1: PageTexts = [
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
   '{name} meets Sundance the horse. He drinks at a clean pool. He doesn’t get mad. He sings, “Swish your tail, no big deal!”',
-  'Plop! Here comes Grunwald the boar. A boar is a wild pig. He takes a mud bath in the pool! “No big deal,” sings Sundance.',
+  'Plop! Here comes Grunwald the boar, eating a cucumber. A boar is a wild pig. He takes a mud bath in the pool! “No big deal,” sings Sundance.',
   'The next day, Grunwald comes back. Splosh! Now the water is even more muddy. “No big… deal?” sings Sundance.',
   'The next day, SPLAT! Mud lands in Sundance’s hair. Now he’s mad! “That’s IT! He has to GO!”',
   'Sundance runs to the farmer. “Help me chase him away!” “Yes, I’ll help you,” she says. “But first, you need a saddle.” Buckle!',

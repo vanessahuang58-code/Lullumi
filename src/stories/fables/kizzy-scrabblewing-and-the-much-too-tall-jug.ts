@@ -25,7 +25,7 @@ const step2: PageTexts = [
   'She tries to push the jug over. Heave! It’s too heavy. It wobbles back. CLONK! Bertil just snores.',
   'Kizzy puts her whole head in. Uh-oh! Now she’s stuck! She pulls and pulls. POP! There are feathers everywhere.',
   'She finds a straw to drink with. Slurrrp! But the straw is too short too. Kizzy is so mad! Stamp, stamp!',
-  'Kizzy sits down hard. Her bag of shiny things tips over. Plink! A button falls into the jug.',
+  'Kizzy sits down hard. Her bag of shiny beads and marbles tips over. Plink! A button falls into the jug.',
   '“Look!” says {name}. “The button made the lemonade go up!” Kizzy looks. Oh! Now she knows what to do.',
   'If she puts more things in, it will go up more! She loves her shiny things. But she’s so thirsty. Plink! Plink! In they go.',
   'Now her bag is empty. So she puts in little stones. Plink, plink, plink! {name} counts them. The lemonade goes up, up, up!',

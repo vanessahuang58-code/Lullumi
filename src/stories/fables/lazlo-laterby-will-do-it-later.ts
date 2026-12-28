@@ -33,7 +33,7 @@ const step2: PageTexts = [
   'Step 5: Wait. I take a nap. I eat a snack. Water drips from my roof. “I’ll fix it later!”',
   'But {name} sees something. Snorebert is taking his pillow up to the roof of the barn! Why?',
   'Now it’s Saturday! But first I eat. Then I take a nap. Then I eat again. Now it’s so late!',
-  'I get to the farm, and my bowl is empty! {name} points up. Snorebert is on the roof, with the supper!',
+  'I get to the farm, but the supper is gone! {name} points up. Snorebert is on the roof, and he has it!',
   '“You could have had the bone,” he says. “But you said later! And later never comes.”',
   'I sit down. My tummy is so empty. And my list is so long. I never do anything on it!',
   '“What can you do right NOW?” asks {name}. I look at the farm gate. It’s broken. I broke it!',

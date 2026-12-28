@@ -28,7 +28,7 @@ const step2: PageTexts = [
   'Step three: do what they do. They sing with their back legs! So Norbert lifts his leg. FLUMP! He falls down.',
   'Step four: eat only dew. He licks some off a leaf. But that’s not food! His tummy goes GRUMBLE.',
   'Step five: do NOT think about hay. Oh dear. Now he’s thinking about hay!',
-  'Step six: sing some more. But he’s so hungry that his song is very small. “Hee… honk?”',
+  'Step six: sing some more. But he’s so hungry that his song is very small. “Hee… honk?” {name} writes that on a clipboard.',
   'Step seven: don’t fall down. Norbert falls down. He’s too hungry to stand up!',
   'Tizzy the grasshopper hops on his nose. “Why are you only eating dew?” “You told me to!” says Norbert.',
   '“What did you tell him?” asks {name}. “We said GRASS, with dew on it!” they say. “We eat grass!”',

@@ -21,11 +21,11 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name} helps with a play. The big day is here! Rufino the fox loves what’s shiny, my dear!',
+  '{name} helps with a play. The big day is here! The fox, Rufino, shines his gold buttons, my dear!',
   'He finds a gold mask. It’s a head, big and wide. It’s shiny outside. But who’s thinking inside?',
   'And here is a toad. She is Pobble. She’s brown. He walks right on by her. He looks with a frown.',
-  'The curtain is stuck! “Mask, what do I do?” It can’t say a thing. FLUMP! It falls on him, too!',
-  'The lamp doesn’t work! “Mask, what do I do?” It can’t say a thing. BONG! He hits the lamp too!',
+  '“Mask, help! This curtain,” says Rufino, “is stuck!” Masks can’t talk. FLUMP! The curtain falls. What bad luck!',
+  '“Mask, what do I do? The lamp doesn’t glow!” Rufino hits the lamp. BONG! The mask doesn’t know.',
   'The goose is the King, but she just can’t speak! “Then this mask is the King! It’s so shiny and sleek!”',
   'But {name} hears something. It’s down by the wall. It’s Pobble! She whispers the answers to all!',
   '“Untie that big knot!” Now up the thing goes! “Turn that small handle!” And look, the lamp glows!',

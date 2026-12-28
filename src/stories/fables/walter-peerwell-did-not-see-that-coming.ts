@@ -20,7 +20,7 @@ const step1: PageTexts = [
 const step2: PageTexts = [
   'It’s night, and there’s a market under the moon. Here’s {name}, with a light to hold.',
   'Here’s Walter. He’s a pangolin, an animal with hard scales. He has a tent here. He trips on its rope!',
-  'Walter looks in a bowl of water. “I can see tomorrow in here!” he says. “Hedgehog, you’ll find a button.”',
+  'Walter looks in a bowl of water. “I can see tomorrow in here!” he says. He tells a hedgehog, “You’ll find a button.”',
   'Now he looks in the bowl for {name}. He looks for a long time. “I see… a big yawn!”',
   'A little moth flies up to him. “Walter! Your front door is open! Someone is in your bed!”',
   'Walter runs home. He trips on the rope again! Everyone goes with him, to see who’s there.',
