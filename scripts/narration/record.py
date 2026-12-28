@@ -127,9 +127,26 @@ def phonemes(text):
     return usual if usual.translate(without_stress) == fixed.translate(without_stress) else fixed
 
 
+TENS = ('', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety')
+
+
+def year_words(year):
+    """1899 as "eighteen 99", which the voice would call "one thousand eight hundred ninety-nine"."""
+    century, rest, decade = year.groups()
+    if decade:
+        rest = 'hundreds' if rest == '00' else re.sub('ys$', 'ies', f'{TENS[int(rest[0])]}s')
+    elif rest == '00':
+        rest = 'hundred'
+    elif rest[0] == '0':
+        rest = f'oh {rest[1]}'
+    return f'{century} {rest}'
+
+
 def spoken_text(text):
     """The text as the voice should read it."""
     text = re.sub(r'\bI’M\b', 'I’m', text)
+    text = re.sub(r'(?<![\d,.])(1[1-9]|20(?=[1-9]))(\d\d)(s?)\b(?!,\d)', year_words, text)
+    text = re.sub(r'\b(\d+)/(\d+)\b', r'\1 out of \2', text)
     # Shouted words in capitals would be spelled out.
     text = re.sub(r'\b[A-Z]{2,}\b', lambda m: m[0].capitalize(), text)
     # The full stop of a title would be a pause: "Mrs. … Crumb".
