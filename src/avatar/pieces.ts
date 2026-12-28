@@ -1,3 +1,7 @@
+import girlKnitScarf from '@/assets/avatar/pieces/girl-knitScarf.webp';
+import girlKnitScarfBehind from '@/assets/avatar/pieces/girl-knitScarfBehind.webp';
+import boyKnitScarf from '@/assets/avatar/pieces/boy-knitScarf.webp';
+import boyKnitScarfBehind from '@/assets/avatar/pieces/boy-knitScarfBehind.webp';
 import girlStarEarrings from '@/assets/avatar/pieces/girl-starEarrings.webp';
 import boyStarEarrings from '@/assets/avatar/pieces/boy-starEarrings.webp';
 import girlHoopEarrings from '@/assets/avatar/pieces/girl-hoopEarrings.webp';
@@ -186,6 +190,8 @@ const sources = {
   royal: { girl: girlRoyal, boy: boyRoyal },
   scarf: { girl: girlScarf, boy: boyScarf },
   scarfBehind: { girl: girlScarfBehind, boy: boyScarfBehind },
+  knitScarf: { girl: girlKnitScarf, boy: boyKnitScarf },
+  knitScarfBehind: { girl: girlKnitScarfBehind, boy: boyKnitScarfBehind },
   slim: { girl: girlSlim, boy: boySlim },
   star: { girl: girlStar, boy: boyStar },
   starEarrings: { girl: girlStarEarrings, boy: boyStarEarrings },

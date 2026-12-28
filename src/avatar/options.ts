@@ -513,6 +513,13 @@ export const accessories = [
   { name: 'Star necklace', place: 'neck', sheet: 'piece', frame: 'starNecklace' },
   { name: 'Bow tie', place: 'neck', sheet: 'piece', frame: 'bowtie' },
   { name: 'Cozy scarf', place: 'neck', sheet: 'worn', frame: 'scarf', under: true },
+  {
+    name: 'Lavender scarf',
+    place: 'neck',
+    sheet: 'piece',
+    frame: 'knitScarf',
+    back: 'knitScarfBehind',
+  },
   { name: 'Black handbag', place: 'bag', sheet: 'held', frame: 'handbag', low: true },
   { name: 'Little purse', place: 'bag', sheet: 'held', frame: 'purse', low: true },
   {
