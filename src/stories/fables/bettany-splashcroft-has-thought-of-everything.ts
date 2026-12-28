@@ -19,25 +19,25 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Hello, {name}! I’m Bettany. I build the safest nests.',
-  'Cats live on land. So I build on a sea rock!',
-  'A cat bell. A fox fence. A sign: NO BIG FEET.',
-  'You are my lookout. Any cats? Say “No cats!”',
-  'Why do you keep looking behind me? It’s just sea.',
-  'Shh! I’m counting cats. Zero cats. Why is that crab waving?',
-  'FINE. I will look. But then you say I’m right.',
-  'SPLOOSH! A wave scoops up my nest. I’m floating!',
-  'Don’t just sit there! Blow me back, {name}! Blow!',
-  'Bump. Sand. I watched the land, but trouble came from the sea.',
-  'Don’t laugh. My new list says: look all the ways.',
-  '{name} asks where kingfishers nest. In a riverbank! I forgot.',
-  'Look left. Look right. Look behind. Look up. Oh. A leaf.',
+  'Hello, {name}! I’m Bettany. I’m a bird, and I make the safest nests in the world!',
+  'Cats live on the land, and cats like to eat birds. So I made my nest out here, on a rock in the sea!',
+  'Look at all my plans! I have a bell for cats. I have a fence for foxes. They all face the land.',
+  'You can help me, {name}. Look at the land. Do you see any cats? Say, “No cats!” Good!',
+  'Why do you keep looking behind me? It’s just the sea. The sea is my friend!',
+  'Shh! I’m still counting cats. Zero cats! Hmm. Why is that crab waving at me?',
+  'FINE. I’ll look behind me. But if nothing is there, you have to say I’m right!',
+  'SPLOOSH! It’s a big wave! It picks up my nest, with me in it! Now I’m floating away!',
+  'Help me, {name}! Blow on the page! You can push me back to the beach. Blow!',
+  'Bump! I’m back on the sand. I watched the land all day. But the trouble came from the sea!',
+  'Don’t laugh! Okay, you can laugh a little. I have a new rule. LOOK ALL AROUND!',
+  '{name} asks where birds like me should live. Oh! In a hole by the river! It’s high up, and it’s dry. I forgot!',
+  'Now look left. Look right. Look behind you. Plop! A leaf falls on my head. Okay. Look up too!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
 const step3: PageTexts = [
   'Oh! Hello, {name}. I’m Bettany Splashcroft, kingfisher. I build the safest nests in the world. Please wipe your feet.',
-  'Land is full of trouble. Cats! Foxes! Badgers with big feet! So I build out here on a sea rock. Say “clever.”',
+  'Land is full of trouble. Cats! Foxes! Badgers with big feet! They all like birds for dinner. So I build out here on a sea rock. Say “clever.”',
   'My plans are on these shells. A cat bell. A fox fence. A sign: NO BIG FEET. All facing the land.',
   'You’re my lookout. Look at the land. Any cats? Say “No cats.” Any foxes? Say “No foxes.” Good.',
   'Why do you keep looking behind me? That’s just the sea. The sea is my friend. Stop it.',

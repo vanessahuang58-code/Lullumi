@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Dad packs for every weather. Out come the umbrella, towel, hat and lunch. “Perfect!”',
-  'Whoo! The wind grabs the umbrella. “Come back!” shouts Dad.',
-  'Plop! It lands on a sandcastle. Now the castle has a roof!',
-  'Flap, flap! The towel lands on a sleepy seal, like a cape.',
-  'Spin! Dad’s hat rolls away and lands on the ice cream van.',
-  'Dad’s sandwich flaps open and flies off. A gull catches it!',
-  '“Umbrella, towel, hat, sandwich. All gone,” says Dad. “Oh dear.”',
-  'At the bottom of Dad’s bag, under three spare socks, {name} finds a kite.',
-  '“Dad, the wind isn’t naughty,” says {name}. “It wants to play!”',
-  'Dad holds the string. {name} lets go. Up, up, up goes the kite!',
-  'Everybody looks up. The castle girls bring back the umbrella.',
-  'But the seal keeps the towel. “It suits him,” says Dad.',
+  '{name} and Dad go to the beach. Dad puts out an umbrella, a towel and lunch. He has a big hat on. “Now everything is perfect!”',
+  'Whoo! The wind blows hard. It takes the umbrella and rolls it down the beach! “Come back!” shouts Dad.',
+  'Plop! The umbrella lands on top of a sandcastle. “Our castle has a roof!” say the two girls who made it. They love it!',
+  'Whoo! Now the wind takes the towel. It lands on a sleepy seal! It looks like the seal is wearing a cape.',
+  'Whoo! Now the wind takes Dad’s hat. It lands on top of the ice cream truck!',
+  'Whoo! Now the wind takes Dad’s sandwich! A bird catches it and flies away.',
+  '“The umbrella, the towel, the hat and my sandwich!” says Dad. “They’re all gone! What a bad day.”',
+  '{name} looks in Dad’s big bag. Dad always brings too many things. There’s something at the bottom. It’s a kite!',
+  '“Dad, the wind isn’t being bad,” says {name}. “It just wants to play! And kites love the wind!”',
+  'Dad holds the string. {name} holds up the kite and lets go. The wind blows, and up, up, up it goes!',
+  'Everyone comes to look at the kite. The girls give back the umbrella. The ice cream man gives back the hat.',
+  'But the seal wants to keep the towel. “That’s okay,” says Dad. “It looks good on him!”',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

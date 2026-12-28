@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'It’s Children’s Day! Fish kites fly in Japan.',
-  'Haruto made a little blue fish kite.',
-  'But there’s no wind. The fish just flop.',
-  'They puff into its mouth. Puff! Flop.',
-  'Lumi waves a tail. Flop! On Lumi’s head!',
-  'Grandma brings rice cakes in leaves. Yum!',
-  '“Carp have to swim!” says Haruto sadly.',
-  '{name} runs. Whoosh! Sleeves flap in the wind!',
-  'They run with the little fish. It swims!',
-  'At the river, a hundred fish kites fly!',
-  'At home, the wind comes. All the fish swim!',
-  'Lumi climbs in a big fish. Swim, Lumi!',
+  'It’s Children’s Day in Japan! {name} and Lumi are at Haruto’s house. Big kites that look like fish hang from a tall pole.',
+  'Haruto made his own little carp. A carp is a kind of fish. This one is blue. When the wind fills it up, it looks like it’s swimming!',
+  'But today there is no wind. The fish kites just hang down.',
+  'They blow air into the little fish’s mouth. Puff, puff! It fills up a little. Then it goes flat. Flop!',
+  'Lumi waves a fluffy tail to make some wind. Flop! The fish falls on Lumi’s head!',
+  'Grandma brings sweet rice cakes. They are wrapped in leaves. Yum! But Haruto is still sad.',
+  '“A fish has to swim!” says Haruto.',
+  '{name} runs after a ball. Whoosh! {name}’s sleeves flap. When you run, you make your own wind!',
+  'So they hold up the little fish and run by the river. The air goes in, and it swims!',
+  'Other kids run with their fish kites too. Now lots of fish swim over the river!',
+  'They go home. And now the wind comes! All the fish on the pole swim in the sky.',
+  'One big fish wiggles. There’s a tail sticking out of it! Lumi is inside! Happy Children’s Day!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

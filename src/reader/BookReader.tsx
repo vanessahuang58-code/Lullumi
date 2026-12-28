@@ -21,7 +21,7 @@ import { PrintSetup } from '@/print/PrintSetup';
 import { getAvatarLook } from '@/avatar/look';
 import { MysteryPrize } from '@/prizes/MysteryPrize';
 import { finishReading, getGoals } from '@/goals/goals';
-import { getPrizes, prizesLeft } from '@/prizes/prizes';
+import { getPrizes, nextToOpen } from '@/prizes/prizes';
 import { StickerPage } from '@/stickers/StickerPage';
 import { playful } from '@/theme/palette';
 import { earnedBy, getStickers, type Earned } from '@/stickers/stickers';
@@ -158,8 +158,7 @@ function BookFlow({
   const goals = useSuspense(getGoals);
   const prizes = useSuspense(getPrizes);
   const look = useSuspense(getAvatarLook);
-  const [prizeFor] = prizes.waiting;
-  const prizeWaits = !!prizeFor && prizesLeft(prizeFor, prizes, look).length > 0;
+  const prizeWaits = nextToOpen(prizes, look) !== undefined;
   /**
    * What the cover changed and has not saved yet. Only this is saved, so a book
    * left open under the grown-ups page doesn't undo what was changed there.

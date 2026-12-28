@@ -415,7 +415,7 @@ describe('Reader', () => {
     cleanup();
     renderReader('night-the-stars-fell-down');
     fireEvent.click(await screen.findByRole('button', { name: /Keep reading/ }));
-    expect(await screen.findByText(words(/The giant smiles/))).toBeTruthy();
+    expect(await screen.findByText(words(/It was keeping my toes warm/))).toBeTruthy();
   }, 20_000);
 
   it('says a tapped word and shows its sound parts and meaning', async () => {

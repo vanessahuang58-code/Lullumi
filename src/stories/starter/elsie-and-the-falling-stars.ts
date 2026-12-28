@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Elsie has very little. Just bread, a hat, a coat, a scarf and a kind heart. {name} and Lumi walk with her.',
-  'An old man says, “I’m so hungry.” Elsie gives him her bread.',
-  'A little boy says, “My ears are so cold.” Elsie gives him her woolly hat.',
-  'A girl shivers with no coat. Elsie gives her own warm coat.',
-  'A puppy shivers in the snow. Elsie wraps it in her scarf.',
-  'Now Elsie has nothing left. “Are you sad?” asks {name}. “No,” says Elsie. “Now they are warm.”',
-  'They sit in the meadow and look up. The stars twinkle brighter than ever.',
-  'Then, one by one, the stars fall down, soft as snow. Tink, tink! They turn into silver coins!',
-  'Then a cloak of starlight floats down and wraps around Elsie. So warm!',
-  'Elsie fills her apron with coins. “Now I can help everyone who needs it!”',
-  'The next day, {name}, Lumi and Elsie give out bread and hats and coats in the village.',
-  'Now Elsie wears her starlight cloak every night. Goodnight, Elsie.',
+  'Elsie doesn’t have much. She has some bread, a hat, a coat and a scarf. But she is very kind. Tonight, {name} and Lumi walk with her.',
+  'They meet an old man. “I’m so hungry,” he says. So Elsie gives him all her bread.',
+  'They meet a little boy. “My ears are so cold,” he says. So Elsie gives him her warm hat.',
+  'They meet a girl who has no coat. She is shivering. So Elsie gives her her own coat.',
+  'They see a puppy out in the snow. It’s so cold! So Elsie wraps it up in her scarf.',
+  'Now Elsie has nothing left. “Are you sad?” asks {name}. “No,” says Elsie. “I’m happy, because now they are warm.”',
+  'They sit down in the cold meadow and look up. The stars are so bright tonight! It’s like they are looking at Elsie.',
+  'Then the stars fall down, one by one, soft as snow. Tink, tink! When they land, they turn into silver coins! It’s a present for Elsie, because she was so kind.',
+  'Then a coat made of starlight floats down and wraps around Elsie. Now she’s warm too!',
+  'Elsie picks up all the silver coins. “Now I can buy things for everyone who needs them!”',
+  'The next day, {name}, Lumi and Elsie buy bread and hats and coats. They give them to people in the village.',
+  'And Elsie wears her coat of starlight every night. Goodnight, Elsie.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
@@ -41,7 +41,7 @@ const step3: PageTexts = [
   'Then they hear a tiny whimper. A puppy is shivering in the snow. Elsie wraps it in her scarf and tucks it in a basket by a cottage door, where it will be safe.',
   'Now Elsie has nothing left but her dress, and the night is cold. “Are you sad you gave everything away?” asks {name}. “No,” says Elsie. “Now they are all warm.”',
   'They all sit down together in the Star Meadow and look up at the sky. The stars are twinkling brighter than they ever have before.',
-  'Then something wonderful happens. One by one, the stars begin to fall, soft as snowflakes. Tink, tink, tink! They land in the grass as shining silver coins!',
+  'Then something wonderful happens. One by one, the stars begin to fall, soft as snowflakes. Tink, tink, tink! They land in the grass as shining silver coins! It’s a present from the sky, because Elsie is so kind.',
   'Then a soft cloak made of starlight floats down from the sky and wraps itself around Elsie’s shoulders. It is warmer than any coat in the world.',
   'Elsie fills her apron with the silver coins. “Now I can buy bread and hats and coats for everyone who needs them!” she says.',
   'The next day, Elsie, {name} and Lumi give out bread and hats and coats all over the village. The old man, the boy and the girl help too.',

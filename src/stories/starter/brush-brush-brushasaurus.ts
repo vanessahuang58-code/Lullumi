@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'This is Rexford. He has fifty teeth. Count them! Too many to count!',
-  'Rexford loves to talk. “I’ve never brushed! I’m too busy chatting!” he says.',
-  '{name} brings a toothbrush as big as a broom and some toothpaste.',
-  'Everybody shout: “Brush, brush, brush-a-saurus!” First the tops. Scrub, scrub!',
-  '“Brush, brush, brush-a-saurus!” Now the bottoms. Scrub, scrub, scrub!',
-  '“Brush, brush, brush-a-saurus!” Now the fronts, in tiny circles. Round and round!',
-  'Now the backs. That tickles! Ah… ah… CHOO! Foam everywhere!',
-  '“Is that enough?” says Rexford. Foam flies everywhere when he talks! Not yet! Two minutes.',
-  '{name} has an idea: “Sing the song twice! You hum along!”',
-  'Then spit out the foam! SPLOOSH! A minty fountain!',
-  'Rexford smiles. Ding! Fifty shiny teeth, clean as snow.',
-  'Rexford is so proud, he brushes the trees too! Now your turn!',
+  'This is Rexford. He’s a big green dinosaur. He has fifty teeth! But they’re yellow and yucky.',
+  'Rexford loves to talk. He talks all day! “I never brush my teeth,” he says. “I’m too busy talking!”',
+  '{name} brings him a toothbrush. It’s as big as a broom! And {name} brings a lot of toothpaste.',
+  'Say it with {name}! “Brush, brush, brush-a-saurus!” First they brush the tops of his teeth. Scrub, scrub!',
+  '“Brush, brush, brush-a-saurus!” Now they brush the bottoms. Scrub, scrub! All the sticky stuff comes off.',
+  '“Brush, brush, brush-a-saurus!” Now they brush the fronts. Go in little circles. Round and round!',
+  'Now they brush way in the back. That tickles! Ah… ah… CHOO! Rexford sneezes, and toothpaste foam goes everywhere!',
+  '“Can I stop now?” asks Rexford. More foam flies out! “Not yet,” says {name}. “You have to brush for two minutes.”',
+  'That’s a long time for Rexford! So {name} has an idea. “I’ll sing the song two times. You brush until I’m done!”',
+  'They did it! Now it’s time to spit. SPLOOSH! All the foam comes out, like a big fountain!',
+  'Rexford smiles. Ding! Now all fifty teeth are clean and white and shiny!',
+  'Rexford is so happy that he wants to brush everything! He brushes the rocks. He brushes the trees! Now it’s your turn to brush!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

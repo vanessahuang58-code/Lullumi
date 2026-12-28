@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Gigi the giraffe is very, very tall.',
-  'Gigi bumps her head on branches.',
-  'In hide-and-seek, everyone finds Gigi first.',
-  'Gigi can’t fit under the tea party table.',
-  'Gigi sighs. “I wish I were small.”',
-  '{name} sits with Gigi and listens.',
-  'Mouse’s kite is stuck high in a tree!',
-  'Everyone jumps. They are too short.',
-  'Gigi stretches up and gets the kite!',
-  'Gigi gives everyone a ride up high.',
-  '{name} plans a tea party on the hill.',
-  '“Tall is just right for me,” smiles Gigi.',
+  'Gigi is a giraffe. She is very, very tall. She is taller than the trees!',
+  'Gigi bumps her head on the branches. Bonk! Ouch!',
+  'When they play hide-and-seek, everyone can see Gigi’s head. They always find her first.',
+  'Her friends have a tea party under a table. But Gigi is too big to fit. She sits all alone.',
+  'Gigi is sad. “I wish I was small, like my friends,” she says.',
+  '{name}, Lumi and Dream sit with her. “It’s okay to be sad,” says {name}.',
+  'Then Little Mouse comes. “Help! My kite is stuck at the top of the tall tree!”',
+  'Everyone jumps up to get it. But they are too short.',
+  '“Gigi, you can reach it!” says {name}. Gigi stretches her long neck and gets the kite!',
+  'Then Gigi gives everyone a ride. They can see so far from up there!',
+  '{name} has an idea. “Next time, let’s have our tea party on the hill. We’ll all fit there!”',
+  'Gigi smiles. “Maybe tall is just right for me!”',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

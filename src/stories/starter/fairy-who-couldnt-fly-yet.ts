@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Bell is a little fairy. Her friends can fly, but her wings are small and crinkly. {name} and Dream are her friends.',
-  'Today is the Petal Festival, high up in the Great Oak. All the fairies fly up. Bell can’t fly yet.',
-  'They try bouncing on a mushroom. Boing! Plop! They try riding a grasshopper. Hop, hop, round in circles!',
-  'Bell sits on a root and cries. “What’s wrong with me?” “Nothing,” says Dream, and hugs her.',
-  '“Then I’ll climb,” says Bell. Up the bark they go, step by step.',
-  'Halfway up they meet Inchy the caterpillar. “I can’t fly yet either,” says Inchy. “Not yet.”',
-  'They climb together. Bell helps Inchy over a bump. Inchy shows them a shortcut.',
-  'Near the top, they step out of the shady leaves into a warm, golden sunbeam.',
-  '{name} sees Bell’s wings opening in the warm sun. “Bell! Look at your wings!”',
-  'Bell’s wings stretch out wide and shiny blue. She flutters and lifts off, with Inchy on her back!',
-  'She lands at the festival. Everyone cheers. “I made it in my own time!” says Bell.',
-  'Later that summer, Inchy turns into a butterfly, and they fly together. Hooray!',
+  'Bell is a little fairy. Her friends can all fly. But Bell’s wings are still small and crinkly, like a brand-new leaf. {name} and Dream are her friends.',
+  'Today there’s a big party at the top of a very tall tree. All the fairies fly up to it. But Bell can’t fly yet.',
+  'They try to help her get up there. Bell bounces on a mushroom. Boing! Plop! She rides on a grasshopper. Hop, hop! It goes round in circles!',
+  'Bell sits down and cries. “Everyone can fly but me. What’s wrong with me?” “Nothing is wrong with you,” says Dream, and hugs her.',
+  'Bell thinks. “If I can’t fly, I’ll climb!” So up the tree they go, step by step.',
+  'On the way, they meet a caterpillar. His name is Inchy. “I can’t fly yet too,” says Inchy. “But one day I will!”',
+  'They all climb together. Bell helps Inchy over a big bump. Inchy shows them a short way to go.',
+  'They are almost at the top. They come out of the leaves, and the sun shines on them. It’s so warm!',
+  '{name} looks at Bell. The warm sun is making her wings open, like a flower! “Bell! Look at your wings!”',
+  'Now her wings are big and blue and smooth. She flaps them. She’s flying! Inchy rides on her back!',
+  'She lands at the party. Everyone cheers! “My wings just needed more time,” says Bell.',
+  'And Inchy? Later, he turns into a butterfly. Now he can fly too, and they fly together every day!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

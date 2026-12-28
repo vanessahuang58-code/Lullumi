@@ -4,11 +4,9 @@ import Animated, { css } from 'react-native-reanimated';
 
 import {
   type Face,
-  earLobe,
   faces,
   fitted,
   freckleDots,
-  hairOverLobe,
   headFit,
   kidSize,
   smileSheet,
@@ -197,8 +195,7 @@ export function Hero({
   const onBack = painted.find((a) => a.place === 'back');
   const strap = worn.find((a) => a.sheet === 'strap');
   const bald = kidLayers[kid].hair[look.hairStyle] === 'Bald';
-  const fits = worn.filter((a) => a.sheet === 'worn' && a.place !== 'ears');
-  const earring = worn.find((a) => a.place === 'ears' && a.sheet === 'worn');
+  const fits = worn.filter((a) => a.sheet === 'worn');
   const magic = parts === 'all' ? hairMagic(look.accessories) : undefined;
   const hat = worn.some((a) => a.hat);
   const allHair = worn.some((a) => a.allHair);
@@ -262,9 +259,7 @@ export function Hero({
         )}
         {fits.map((a) => (a.under ? <OnNeck key={a.name} kid={kid} name={a.frame} /> : null))}
         <Raised by={face.up}>
-          {head ? (
-            <Head look={headLook} hat={hat} magic={magic} still={still} earring={earring} />
-          ) : null}
+          {head ? <Head look={headLook} hat={hat} magic={magic} still={still} /> : null}
           {onBack?.over && !hairInFront.has(kidLayers[kid].hair[headLook.hairStyle]!) ? (
             <PieceOn look={look} name={onBack.over} />
           ) : null}
@@ -272,9 +267,6 @@ export function Hero({
             <Raised by={-face.up}>
               <OnShoulder {...thing} skin={skinTones[look.skin]![1]} faceShape={look.faceShape} />
             </Raised>
-          ) : null}
-          {head && earring && !lobeUnderHair(headLook) ? (
-            <Earring kid={kid} name={earring.frame} at={earLobe[kid]} />
           ) : null}
           {/* Over the hair and under a hat, whose flaps may cover the ears. */}
           {painted.map((a) =>
@@ -313,14 +305,21 @@ function Raised({ by, children }: { readonly by: number; readonly children: Reac
   );
 }
 
+/** The hair's own colour under flames, so no line of brown or black shows at an edge of the fire. */
+const emberHair: Readonly<Record<string, string>> = {
+  fire: '#F28C2E',
+  'fire:Blue': '#2E8FE0',
+  'fire:Rainbow': '#8FBF7A',
+};
+
 /** The hairstyle's sheet, with the hair tucked in if a hat is over it. */
-function headSheet(look: LookValues, hat: boolean) {
+function headSheet(look: LookValues, hat: boolean, magic: WornMagic | undefined) {
   const sheets = kidSheets[look.kid];
   return {
     source: (hat ? sheets.hairUnderHat : sheets.hair)[look.hairStyle]!,
     box: kidLayers[look.kid].heads[look.hairStyle]!,
     count: headFrame.count,
-    hair: hairColors[look.hairColor]![1],
+    hair: (magic && emberHair[magic.frame]) ?? hairColors[look.hairColor]![1],
   };
 }
 
@@ -401,7 +400,7 @@ function HairBehind({
   readonly hat: boolean;
   readonly magic: WornMagic | undefined;
 }) {
-  const { hair, ...sheet } = headSheet(look, hat);
+  const { hair, ...sheet } = headSheet(look, hat, magic);
   return (
     <>
       <Frame {...sheet} index={headFrame.hairBehind} tint={hair} />
@@ -412,25 +411,18 @@ function HairBehind({
   );
 }
 
-/** Where an earring hangs on a lobe that hair falls over, so it goes under that hair. */
-function lobeUnderHair({ kid, hairStyle }: LookValues) {
-  return hairOverLobe[kidLayers[kid].hair[hairStyle]!];
-}
-
 function Head({
   look,
   hat,
   magic,
   still,
-  earring,
 }: {
   readonly look: LookValues;
   readonly hat: boolean;
   readonly magic: WornMagic | undefined;
   readonly still: boolean;
-  readonly earring: Accessory | undefined;
 }) {
-  const { hair, ...sheet } = headSheet(look, hat);
+  const { hair, ...sheet } = headSheet(look, hat, magic);
   const skin = skinTones[look.skin]![1];
   const face = faces[look.kid][look.faceShape]!;
   const { box } = face;
@@ -438,7 +430,6 @@ function Head({
   const paint = { source: sheets.face, count: faceFrame.count };
   const depth = skinDepth(look.skin);
   const jaw = { source: sheets.jaw, box: face.jaw, count: jawFrame.count };
-  const underHair = lobeUnderHair(look);
   return (
     <>
       <Frame {...sheet} index={headFrame.farHair} tint={hair} />
@@ -485,7 +476,6 @@ function Head({
               <Frame {...paint} box={[-x, -y, box[2], box[3]]} index={faceFrame.lashes} />
             </Animated.View>
           ))}
-      {earring && underHair ? <Earring kid={look.kid} name={earring.frame} at={underHair} /> : null}
       <Frame {...sheet} index={headFrame.hair} tint={hair} />
       {magic ? <Frame {...magicSheet(look, magic)} index={magicFrame.hair} /> : null}
       <Frame {...sheet} index={headFrame.shade} />
@@ -882,29 +872,6 @@ function OnNeck({ kid, name }: { readonly kid: Kid; readonly name: string }) {
       face={faces[kid][0]!}
       at={[0, -neckUp * scale]}
       scale={scale}
-    />
-  );
-}
-
-/** An earring hanging straight down from the hole in the lobe at `at`. */
-function Earring({
-  kid,
-  name,
-  at: [x, y],
-}: {
-  readonly kid: Kid;
-  readonly name: string | number;
-  readonly at: readonly [number, number];
-}) {
-  const { frame, names } = fitted.worn;
-  const s = eyeLine(faces[kid][0]!).gap * headFit[kid].scale;
-  const [fx, fy, w, h] = [frame[0] * s, frame[1] * s, frame[2] * s, frame[3] * s];
-  return (
-    <Frame
-      source={wornSheet}
-      box={[x + fx, y + fy, w, h]}
-      index={names.indexOf(String(name))}
-      count={names.length}
     />
   );
 }

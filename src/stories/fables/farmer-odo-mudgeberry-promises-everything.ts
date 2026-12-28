@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Farmer Odo the hippo counts his calves. One, two… Moonpie is missing!',
-  '“Clip-Clop Crew, go!” Wendle sniffs, Ingrid looks, {name} reads the map.',
-  '“I’ll give my best pie to whoever finds the calf-napper!” booms Odo.',
-  'Wendle sniffs little hoofprints… and BIG paw prints. Up the hill!',
-  'Odo puffs, “I wish I could see who took Moonpie! I’d give anything!”',
-  'In a cave sits a GIANT bear. GRRRUMBLE! Moonpie is there too.',
-  '“Now I wish I hadn’t seen! I’ll give my cart of turnips to get home!”',
-  '{name} sees the bear’s paw round Moonpie. “Shh! Moonpie is asleep!”',
-  'Big Ma found Moonpie lost in the fog and kept her warm.',
-  '“Now,” rumbles Big Ma. “The pie. And the turnips.” Gulp!',
-  'Odo keeps both promises. Big Ma shares the pie with everyone.',
-  '“Think first, promise second!” Clip-clop, don’t stop, no calf too small!',
+  'Farmer Odo is a hippo. He counts his baby cows. One, two… Oh no! Moonpie is gone!',
+  'The Clip-Clop Crew will find her! Wendle the dog can sniff. Ingrid the owl can see far. {name} has the map.',
+  'Odo thinks someone took Moonpie. “If you find out who did it,” he shouts, “I’ll give you my best pie!”',
+  'Wendle sniffs the ground. He finds little cow prints. He finds BIG paw prints too! They go up Rumble Hill, to a cave.',
+  'It’s a long way up. Odo puffs and puffs. “I just want to see who took her!” he says. “I’d give anything!”',
+  'They look in the cave. GRRRUMBLE! There’s a GIANT bear in there! And Moonpie is with her!',
+  'Now Odo is scared. “I want to go home!” he shouts. “I’ll give all my turnips to get home!” “SHHH!” says the bear.',
+  '{name} looks closely. The bear is hugging Moonpie. “Shh!” says {name}. “Moonpie is asleep!”',
+  'The bear’s name is Big Ma. She didn’t take Moonpie! Moonpie got lost in the fog, and Big Ma kept her warm.',
+  '“I found her,” says Big Ma. “So I want the pie. And you said you’d give away your turnips too!” Gulp!',
+  'Odo did say it. So he gives her the pie and the turnips. Big Ma shares the pie with everybody!',
+  'Now Odo has a new rule. “Think first, and then promise!” Clip-clop, don’t stop! No calf is too small!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

@@ -18,23 +18,23 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '“Bop! It is raining!” said Bean. “Hooray!” “Oh dear,” said Bop.',
-  'They had one umbrella and a long walk to Wimble Pond.',
-  'Bop held it way up high. Bean got wet. “Forty drops,” Bop counted.',
-  'Bop held it way down low. Bop’s long neck got a crick.',
-  '“This is not working,” said Bop. “It is for me!” said Bean.',
-  'They sat on two different stones and did not talk.',
-  'Then {name} came by. “Why not take turns?” said {name}.',
-  'Bop had the first turn, and counted it exactly. Not one hop more.',
-  'Then it was Bean’s turn. Bean held it… over Bop.',
-  '“I like rain. You like dry,” said Bean, and hopped on Bop’s back.',
-  'Bean held the umbrella and splashed both feet in the rain.',
-  'At the pond, Bop counted. “Zero drops on me!” Both were right.',
+  'Bean is a little toad. Bop is a tall bird. “Bop! It is raining!” said Bean. “Hooray!” “Oh dear,” said Bop.',
+  'They wanted to walk to Wimble Pond. But they had only one umbrella.',
+  'Bop held the umbrella up high, over Bop’s head. Bop was dry. But Bean was down low, and Bean got wet!',
+  'So Bop held it down low, over Bean’s head. Now Bean was dry. But Bop had to bend way down. Ouch!',
+  '“This is not working,” said Bop. “It is working for me!” said Bean.',
+  '“You are wrong,” said Bop. “No, you are,” said Bean. They sat on two stones and did not talk.',
+  'Then {name} came by. “You could take turns,” said {name}.',
+  'Bop had the first turn. Bop was dry and happy. Bean hopped along in the rain.',
+  'Then it was Bean’s turn. Bean thought for a long time. And Bean held the umbrella up over Bop!',
+  '“I like to get wet. You like to be dry,” said Bean. “So I will hold it, and you will carry me.” Bean hopped on Bop’s back.',
+  'Bean held the umbrella over Bop. And Bean’s feet got wet in the rain. Splish, splash!',
+  'They got to the pond. “I am dry!” said Bop. “I am wet!” said Bean. They were both happy.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
 const step3: PageTexts = [
-  'Bean looked out of the window. “Bop!” said Bean. “It is raining! Hooray!” Bop looked out too. “Oh dear,” said Bop.',
+  'Bop was a tall heron, and Bean was a small toad. “Bop!” said Bean, looking out of the window. “It is raining! Hooray!” “Oh dear,” said Bop.',
   'Bop and Bean had a walk to Wimble Pond to see the new lily pads. But they had only one yellow umbrella.',
   'Bop held the umbrella way up high, where herons keep their heads. Bean got wet. “Forty-one drops on your hat,” said Bop, who counted things when worried.',
   'So Bop held it way down low, where toads keep their heads. Bean was dry. Bop’s long neck got a crick in it.',

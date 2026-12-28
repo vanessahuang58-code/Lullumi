@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Beside the rockets, the oven goes DING! What will Baker Bettina bring?',
-  'Out sits Snap, who counts down everything. “Three, two, one… blink!”',
-  '“Three, two, one… HOP! Run, run, as fast as you can! I’m the Gingerbread Spaceman!”',
-  '“Three, two, one… LADDER!” Now everyone knows just where Snap will go!',
-  '“Three! Two! One! BLAST OFF!” Up in the sky, Snap waves goodbye!',
-  'In space Snap floats, he flips, he spins. He bounces off the moon and grins!',
-  '“Three, two, one…?” Nobody answers. Snap’s arm goes crumble, crumble, crack!',
-  '{name} builds a rocket: a tray, a bowl, a spoon. Next stop, the moon!',
-  '“Three, two, one…?” whispers Snap. “BLAST OFF!” shouts {name}. Snap smiles!',
-  '{name} patches Snap with icing white. “Come home with us! Hold on tight!”',
-  'The bakery tree has no star at the top. Up climbs Snap, hop, hop, hop!',
-  'Every night Snap counts, “Three, two, one…” and everyone shouts, “SHINE!”',
+  'There’s a tiny bakery right next to a place where rockets fly. “Ten, nine, eight…” goes the oven timer. DING! What did Baker Bettina bake?',
+  'It’s a gingerbread spaceman! His name is Snap. The timer counts down, so Snap counts down too. “Three, two, one… blink!”',
+  '“Three, two, one… HOP!” Snap jumps down and runs away. “Run, run, as fast as you can! I’m the Gingerbread Spaceman!”',
+  'Everyone runs after him! But Snap always says where he’s going. “Three, two, one… LADDER!” Look! He’s climbing up a rocket!',
+  'Snap gets in the rocket. Say it with him! “Three! Two! One! BLAST OFF!” Up, up, up he goes into the sky!',
+  'Now Snap is in space. He floats and he flips and he spins. He bounces on the moon. Boing! What fun!',
+  '“Three, two, one…?” says Snap. But nobody says “BLAST OFF!” There’s nobody else on the moon. Snap is lonely. And his arm starts to crumble!',
+  'Back at home, {name} sees cookie crumbs in the sky. “Snap needs help!” {name} makes a rocket out of a tray, a bowl and a spoon.',
+  '{name} finds Snap sitting on the moon. “Three, two, one…?” he whispers. “BLAST OFF!” shouts {name}. Somebody answered! Snap smiles!',
+  '{name} fixes Snap’s arm with sticky white icing. It works just like glue! “Come home with us, Snap. Hold on tight!”',
+  'The bakery has a tree with lights on it. But it doesn’t have a star on top. Snap climbs up, hop, hop, hop! Now he’s the star!',
+  'Every night, Snap counts for everyone. “Three, two, one…” And they all shout, “SHINE!” Then the lights come on. Snap isn’t lonely now!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

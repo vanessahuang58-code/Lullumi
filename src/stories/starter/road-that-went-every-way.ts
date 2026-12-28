@@ -18,24 +18,24 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'At the end of your street, {name}, a thousand roads begin.',
-  'One sign says “Rainbow.” One says “Sea.” One just says “Probably.”',
-  'You walk up a rainbow road, warm red, cool blue.',
-  'You walk under the sea, where fish glow like little lamps.',
-  'In a forest of pencils, you pick the smallest, wobbly one.',
-  'Some roads are bumpy. You go slowly. Slow is still going.',
-  'Some roads are lonely. So you draw a wobbly bird friend.',
-  'One road goes round and round. Then it stops at a river.',
-  'With your wobbly pencil, you draw the next bit. It holds!',
-  'You can build bridges, {name}. You can find friends anywhere.',
-  'The last road leads to a lit window. Home!',
-  'And tomorrow, every road starts here again.',
+  'Look, {name}! At the end of your street, there are so many roads. You can walk on any road you like!',
+  'The signs tell you where the roads go. One says “Rainbow.” One says “Sea.” One just says “Maybe.”',
+  'First, you walk up the rainbow road. The red part is warm. The blue part is cool. You are up above the clouds!',
+  'Next, you walk under the sea. It’s dark, but the fish glow like little lamps. You are brave!',
+  'Next, you walk in a forest. But the trees are giant pencils! You pick the smallest one. It draws wobbly lines.',
+  'Some roads are bumpy. So you go slowly. It’s okay to go slowly. You still get there!',
+  'Some roads are lonely. So you draw a bird with your pencil. It comes alive and flies with you! Now you have a friend.',
+  'Then the road stops. There’s a river in the way! How will you get across?',
+  'You have your pencil! You draw a way across. The lines are wobbly, but they hold you up!',
+  'You can make your own way, {name}. And you can find friends anywhere.',
+  'The last road takes you to a house with a light on. It’s home!',
+  'And tomorrow, you can pick a new road. Goodnight, {name}.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
 const step3: PageTexts = [
   'At the end of your street, {name}, past the mailbox that leans, you find a crossroad where a thousand roads begin.',
-  'One sign points up: “Rainbow.” One points down: “Sea.” One points both ways at once and just says “Probably.”',
+  'One sign points up: “Rainbow.” One points down: “Sea.” One points both ways at once and just says “Maybe.”',
   'You walk up the rainbow road. Red is warm under your feet, and blue is cool, and you are taller than the clouds.',
   'You walk the road under the sea. Fish glow like little lamps, and a whale hums hello. You are brave in the deep.',
   'You walk into a forest of pencils, tall as trees. You pick the smallest one, a stubby pencil that draws a little wobbly.',

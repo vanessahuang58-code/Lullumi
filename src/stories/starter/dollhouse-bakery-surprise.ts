@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name} and big sister Esme play bakery. “Rule one: I’m the boss.”',
-  'The tiny unicorn baker, Marzipan, starts baking for real!',
-  'She makes a pink cake. “Just one more sprinkle.” And one more.',
-  'So many sprinkles, they flutter like wings. The cake flies away!',
-  '“Rule two: cakes stay on plates!” says Esme. Splat. Frosting hair.',
-  'At four o’clock, the fairy queen arrives. “Where is my cake?”',
-  '{name} grabs a whisk from the toy kitchen.',
-  '{name} sees the tired cake trying to land on round things.',
-  '{name} holds the whisk very still. The cake lands. Plop!',
-  'Carefully, carefully, {name} carries it to the queen.',
-  '“A cake that flies!” says the queen. “I love it!”',
-  '“Just one more sprinkle?” asks Marzipan. “NO!” says everyone.',
+  '{name} and big sister Esme play with a dollhouse. It has a tiny bakery in it. “Rule one,” says Esme. “I’m the boss.”',
+  'The bakery has a toy baker. She’s a tiny unicorn named Marzipan. Then she blinks! She’s real! “I have to bake a cake for the fairy queen!”',
+  'Marzipan makes a pink cake. She puts sprinkles on it. “Just one more sprinkle,” she says. And one more. And one more!',
+  'They’re magic sprinkles! Now there are so many that they flap like little wings. The cake flies away!',
+  '“Rule two! Cakes stay on plates!” says Esme. She jumps up to get it. But the cake flies higher! Splat! She gets frosting in her hair.',
+  'Now it’s four o’clock. Here comes the fairy queen! “Where is my cake?” she asks. They all point up.',
+  '{name} gets a toy whisk. That’s a tool for mixing. It’s big and round at the end.',
+  '{name} watches the cake. It keeps going to round things. It goes to a lamp. It goes to a ball. It’s tired! It wants to sit down!',
+  '{name} holds up the round whisk and stays very still. The cake comes down, down, down. Plop! It lands on the whisk!',
+  'Now {name} takes the cake to the queen. {name} goes very slowly, so it won’t fall.',
+  '“A cake that can fly!” says the queen. “I love it!” It’s the best cake she’s ever had!',
+  '“Can I put on just one more sprinkle?” asks Marzipan. “NO!” everyone shouts.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

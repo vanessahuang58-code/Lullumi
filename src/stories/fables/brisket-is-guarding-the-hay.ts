@@ -20,18 +20,18 @@ const step1: PageTexts = [
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
   'I am Brisket, the most important dog on the farm.',
-  'My rule: if it’s soft, I’m on it. Sorry, cat.',
-  'The ox pulls the plough. Sheep grow wool. I lie down.',
-  'Today I find the softest thing ever. Hay! Mine.',
-  'Pemberly the big ox plods in. RUMBLE. “That was thunder.”',
-  '“May I have some hay?” she asks. “Grrr. Mine!”',
-  '{name} comes in with a bucket and sees it all.',
-  '“Brisket, do you even eat hay?” asks {name}. No. Yuck.',
-  'The sheep whisper, “Brisket has no job.” Hmph.',
-  '{name} points. “The gate! The sheep!” I leap out.',
-  'Every sheep comes home. Behind me, Pemberly munches the hay.',
-  '“Thank you, Brisket!” So I DO have a job.',
-  'If it’s soft, I’m on it. Sheep are VERY soft.',
+  'I have one rule. If it’s soft, I lie on it. I lie on the cat’s bed. Sorry, cat.',
+  'Everyone here has a job. The ox pulls the plough. The sheep grow wool. My job is lying down.',
+  'Today I find the softest thing ever. It is a big pile of hay! I climb in. It’s mine.',
+  'Pemberly the big ox comes in. She worked all morning, and she is hungry. Her tummy goes RUMBLE. “That was thunder,” I say.',
+  '“May I please have some hay?” she asks. Hay is her lunch. “Grrr. No! It’s mine!”',
+  '{name} comes in with a bucket of water. {name} sees hungry Pemberly, and me on top of her lunch.',
+  '“Brisket, do you even eat hay?” asks {name}. No. Yuck. Hay tastes like a broom.',
+  'The sheep look over the door. “Brisket has no real job,” they whisper. “He just lies on things.” That makes me sad.',
+  '{name} points outside. “The gate blew open! The sheep are getting out!” I leap out of the hay to stop them.',
+  'I bring every sheep home safe. While I was gone, Pemberly got to eat the hay. Munch, munch.',
+  '“Thank you, Brisket!” says {name}. “You keep us all safe.” So I DO have a real job!',
+  'I still have my rule. If it’s soft, I lie on it. And sheep are VERY soft.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

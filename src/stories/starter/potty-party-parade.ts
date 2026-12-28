@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Big news at little {name}’s house! A brand-new potty, yellow as a duckling.',
-  'Nana sings everything. So she sings: “When you need to go, go, go, let your grown-up know, know, know!”',
-  'Teddy always goes first. He sits on a flowerpot. Pretend potty! Hooray, Teddy!',
-  'Duck sits on a sand bucket. Lumi sits on a cookie tin. Pretend!',
-  'Now it’s {name}’s turn. Sit, wait, read a book… nothing yet.',
-  'Later, building blocks, {name} forgets to listen. Uh-oh. A puddle.',
-  '“That’s okay,” sings Nana. “Accidents happen. That’s how we learn.”',
-  'Wipe, wipe, dry pants! Sing it again: “Go, go, go! Know, know, know!”',
-  '{name} feels a wiggle in the tummy, remembers the song and tells Nana!',
-  'Sit, wait… tinkle, tinkle! {name} did it! In the potty!',
-  'Potty Party Parade! Teddy leads, first as always, right into the closet. Oops!',
-  'So {name} leads instead, to the bathroom. Flush! Everyone waves bye-bye!',
+  'Little {name} has something new at home. It’s a potty! It’s as yellow as a baby duck.',
+  'Nana makes up a potty song. She sings, “When you need to go, go, go, let your grown-up know, know, know!”',
+  'Teddy goes first. He sits on a flowerpot. He’s just pretending that it’s a potty. Hooray for Teddy!',
+  'Duck sits on a bucket. Lumi sits on a cookie tin. They’re all pretending too!',
+  'Now it’s {name}’s turn on the real potty. {name} sits and waits and looks at a book. Nothing comes out yet. That’s okay!',
+  'Later, {name} is playing with blocks. {name}’s tummy feels funny. But {name} forgets to go! Uh-oh. There’s a puddle.',
+  '“That’s okay,” says Nana. She gives {name} a hug. “It happens to everyone. That’s how we learn.”',
+  'They wipe up the puddle. {name} puts on dry pants. Then they sing the song again. “Go, go, go! Know, know, know!”',
+  'At snack time, {name}’s tummy feels funny again. This time, {name} remembers the song! {name} runs to tell Nana.',
+  '{name} sits and waits. Then… tinkle, tinkle! {name} did it! It’s in the potty! Hooray! It’s time for a parade!',
+  'Here comes the Potty Party Parade! Teddy is in front. But he goes the wrong way! He walks into the closet. Bonk!',
+  'So now {name} is in front! They all go to the bathroom. {name} pushes the handle. Flush! Bye-bye!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

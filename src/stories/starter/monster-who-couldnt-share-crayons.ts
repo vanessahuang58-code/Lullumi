@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Bumpus the big blue monster has one hundred crayons. “MINE!”',
-  '“Can I borrow one?” asks {name}. “No,” says Bumpus.',
-  '“Just a little one?” “No. Not even a crumb of one.”',
-  '“…Okay,” says {name}. {name} has two stubby crayons. That’s fine.',
-  '“I am drawing the sea,” says Bumpus. “Blue. And a blue boat.”',
-  '“Now the sun. Blue.” “A blue sun?” “…All my crayons are blue.”',
-  '“My picture is missing something,” says Bumpus. He frowns.',
-  '{name} looks. A yellow sun. Orange fish. But no sea.',
-  '“Want to borrow my yellow?” asks {name}. Bumpus blinks.',
-  '“You’d share with ME? After I said no?” “Yep.”',
-  '“Then have a blue!” Together they draw one big picture.',
-  '“Same time tomorrow?” “Yes!” “I’ll bring ninety-nine. One is yours.”',
+  'Bumpus is a big blue monster. He has one hundred crayons, and he loves them all. “They’re MINE!” he says.',
+  '“Can I use one, please?” asks {name}. Bumpus thinks about it. “No,” he says.',
+  '“Can I use just a little one?” asks {name}. “No,” says Bumpus. “Not even a tiny bit of one.”',
+  '“Okay,” says {name}. {name} has two little crayons. One is yellow, and one is orange. “I’ll use these.”',
+  '“I’m drawing the sea,” says Bumpus. “It has blue water. It has a blue boat. It has blue fish!”',
+  '“Now I’ll draw the sun. It’s blue too.” “A blue sun?” asks {name}. Bumpus whispers, “All my crayons are blue.” All one hundred of them!',
+  'Bumpus looks at his picture. He isn’t happy. “It needs something,” he says. “But I don’t know what!”',
+  '{name} looks at the other picture. It has a yellow sun. It has orange fish. But it doesn’t have any blue for the sea!',
+  '“Do you want to use my yellow?” asks {name}. Then Bumpus can make a yellow sun! Bumpus is so surprised.',
+  '“You will share with ME?” asks Bumpus. “But I didn’t share with you!” “Yes,” says {name}. “I still want to share.”',
+  '“Then you can use my blue!” says Bumpus. Now they draw one big picture together. It has all the colors!',
+  '“Will you come back tomorrow?” asks Bumpus. “Yes!” says {name}. “I’ll keep ninety-nine crayons,” says Bumpus. “And one is for you!”',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
@@ -41,7 +41,7 @@ const step3: PageTexts = [
   '“Watch me,” says Bumpus. “I am drawing the sea. Blue sea. Blue boat. Blue fish. I am VERY good.”',
   '“And now the sun.” Scribble, scribble. “Blue sun.” “A blue sun?” says {name}. Bumpus whispers. “…All my crayons are blue.”',
   'Bumpus stares at his picture. “It is missing something,” he grumbles. “It is missing… it is missing… GRRR.”',
-  '{name} looks at the other picture. A big yellow sun. Little orange fish. And under them, a big, empty, white space.',
+  '{name} looks at the other picture. It has a sun and orange fish. But there isn’t any blue for the sea! So both pictures are missing something.',
   '“Mine is missing the sea,” says {name}. “Bumpus? Do you want to borrow my yellow?” Bumpus’s mouth falls open.',
   '“You would share with ME? Even after I said no? Lots of times?” “Yep,” says {name}. “…Oh,” says Bumpus.',
   '“Then you may borrow one blue. No! TEN blues!” “One is plenty,” says {name}. Together, they draw one big picture.',

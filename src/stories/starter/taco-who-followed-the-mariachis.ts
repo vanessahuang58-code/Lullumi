@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Pat, pat! Doña Chela makes fresh corn tortillas for the street fiesta.',
-  'Ta-ta-taaa! Trumpets! Tito the taco gets so excited. CRUNCH! Off he rolls!',
-  'Clap, clap! Stomp, stomp! Tito follows the band. So do {name} and Lumi!',
-  'When I say “Taco,” you say “CRUNCH!” Taco! CRUNCH! The band frowns.',
-  'The music stops. FREEZE! Everyone freezes. Tito tries, but… CRUNCH.',
-  'Tito sits by the fountain. “I’m too crunchy for a band.”',
-  'But {name} hears it. Every crunch lands right on the big guitar’s boom!',
-  '{name} shakes maracas. Tito crunches. Shake, shake, CRUNCH! A beat!',
-  'The band plays again, and Tito keeps the beat. Everyone dances!',
-  'FREEZE! Everybody stops. Then Tito crunches, and the music starts again!',
-  'Doña Chela sings along, very loud and very wobbly. Nobody minds.',
-  'Now Tito has a tiny hat and a seat on the big guitar. CRUNCH!',
+  'There’s a big street party in Mexico. Doña Chela is making tacos. Pat, pat! She pats the dough flat with her hands, and she sings.',
+  'Ta-ta-taaa! Here comes a band with trumpets! Tito the taco is so excited! When he’s excited, he goes CRUNCH! And he rolls right off the plate.',
+  'Tito wants to follow the band. {name}, Lumi and Doña Chela follow Tito. Clap, clap! Stomp, stomp!',
+  'Tito wants to play in the band too! When I say “Taco,” you say “CRUNCH!” Taco! CRUNCH! But the band doesn’t like it. He’s too crunchy!',
+  'The music stops. FREEZE! Nobody moves. Tito tries to be very quiet. But he can’t. CRUNCH!',
+  'Now Tito is sad. He sits down by the fountain. “I crunch all the time,” he says. “I’m too loud to be in a band.”',
+  'But {name} listens to him. The big guitar goes BOOM, and Tito goes CRUNCH. BOOM-crunch! BOOM-crunch! He’s right on the beat, just like a drum!',
+  '{name} shakes the maracas. Tito crunches too. Shake, shake, CRUNCH! Shake, shake, CRUNCH! It sounds so good! Clap with them!',
+  'Now the band wants to play with Tito! He crunches, and they all play along. Everyone dances! Wiggle, spin and stomp!',
+  'FREEZE! The music stops, and nobody moves. Then Tito crunches on purpose. CRUNCH! And the band starts to play again!',
+  'Doña Chela sings too. She’s very loud and a little bit silly. But nobody minds. It’s a party!',
+  'Now Tito is in the band. He has his own tiny hat, and he sits on top of the big guitar. CRUNCH!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

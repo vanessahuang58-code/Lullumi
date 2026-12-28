@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '“I love you as much as my moonberry pie,” says Nana.',
-  '“I love you as big as a whale!” says {name}.',
-  '“I love you as tall as a giraffe!” says {name}.',
-  '“As many as the sprinkles on your pie!” Nana gasps.',
-  '“All the way to the moon!” “And round it twice!”',
-  '“To every star!” says Nana. “Plus one called Doris.”',
-  '{name} thinks very hard. The clock goes tick, tock.',
-  '“I love you as long as forever,” says {name}.',
-  'Nana flops back on the pillow. “Forever? You win!”',
-  '{name} smiles a winner’s smile, then a big yawn.',
-  'Soon {name} is fast asleep, breathing slow.',
-  'Nana whispers, “Forever, and a little bit more.”',
+  '{name} is sleeping at Nana’s house. “I love you as much as my moonberry pie,” says Nana. Nana loves pie a lot!',
+  '“I love you as big as a whale!” says {name}. It’s a game! Who can say the biggest love?',
+  '“I love you as tall as a giraffe!” says {name}. “I love you as tall as a giraffe on a ladder!” says Nana.',
+  '“I love you as many as all the sprinkles on your pie!” says {name}. Wow! That’s a lot!',
+  '“I love you all the way to the moon!” says {name}. “I love you to the moon and back!” says Nana.',
+  '“I love you to all the stars!” says Nana. “And one more star that I made up. Its name is Doris.”',
+  'What is bigger than all the stars? {name} thinks very hard. The clock goes tick, tock. That’s it!',
+  '“I love you forever,” says {name}. “That means it never, ever stops.”',
+  'Nana falls back on the pillow. “Forever? Nothing is bigger than that! You win!”',
+  '{name} smiles. Then {name} yawns a big yawn.',
+  'Tick, tock. Soon {name} is fast asleep.',
+  'Nana gives {name} a kiss and whispers, “I love you forever, and a little bit more.”',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
