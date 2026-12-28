@@ -73,6 +73,8 @@ def hsv(rgb):
 
 def cover(rgb, recipe):
     """How much of each pixel takes the new colour, from 0 to 1."""
+    if "mask" in recipe:
+        return recipe["mask"]
     hue, saturation, value = hsv(rgb)
     hues = recipe["hues"]
     if hues == "all":

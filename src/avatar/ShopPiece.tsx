@@ -91,9 +91,9 @@ const lights: Readonly<
   dotBow: {
     size: 0.2,
     at: [
-      { left: '16%', top: '30%', seconds: 1.7, wait: 0 },
-      { left: '83%', top: '22%', seconds: 2.1, wait: 1.4 },
-      { left: '70%', top: '74%', seconds: 1.9, wait: 2.6 },
+      { left: '18%', top: '46%', seconds: 1.7, wait: 0 },
+      { left: '74%', top: '22%', seconds: 2.1, wait: 1.4 },
+      { left: '80%', top: '59%', seconds: 1.9, wait: 2.6 },
       { left: '33%', top: '66%', seconds: 2.3, wait: 3.5 },
     ],
   },
