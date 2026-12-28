@@ -24,7 +24,7 @@ const step2: PageTexts = [
   'On Wednesday, he tries to walk past it on his toes. FIZZ! Three fizzes! Now his whiskers stand straight up.',
   'On Thursday, Gran says, “It fizzes if you’re scared. So don’t be scared! Grab it!” He grabs it just a tiny bit. FIZZ! Four!',
   'On Friday, a donkey walks by. His name is Hubbleton. He EATS the fizzwort! Crunch! And it doesn’t fizz at all.',
-  '“Why doesn’t it fizz at you?” asks {name}. “I’m not scared of it,” says Hubbleton. “I take a big bite!”',
+  '“Why doesn’t it fizz at you?” asks {name}. “I’m bold,” says Hubbleton. “I’m not scared. I take a big bite!”',
   'On Saturday, Wimbley and {name} practise. They don’t put one toe in a puddle. They jump right in! SPLASH!',
   'On Sunday, Wimbley takes a big breath. One, two, three… He grabs the fizzwort as hard as he can. No fizz! He did it!',
   'Now the gate opens. WOW! There’s his melon! It grew all week, and now it’s as big as a cart!',

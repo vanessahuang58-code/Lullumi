@@ -25,7 +25,7 @@ const step1: PageTexts = [
 const step2: PageTexts = [
   'Dorrie is a mouse who grows peas. She sings to them. “A pea in peace is fine by me!” That means she’s happy with a little.',
   'Her friend Nibblesworth came from town. “Come and see my home!” he said. “It’s bigger and better! MORE for me!”',
-  'They rode the bus to town. {name} went with them. The city was so bright!',
+  '{name} rode the moon bus to town with them. The city was so bright!',
   'They went to a big hotel. The kitchen was full of food! There were huge cheeses and a very tall cake.',
   '“Take the BIG one!” said Nibblesworth. He got so much food! Dorrie just ate one crumb.',
   'WHIRR! What was that? A robot came to clean up! “Hide in the teapot!” called {name}. They jumped in.',

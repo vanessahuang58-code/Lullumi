@@ -27,8 +27,8 @@ const step2: PageTexts = [
   'Oh no! I fall down slowly, right across the water. SPLOSH! But my roots are still in the ground.',
   'The wind goes away. The reeds bent down, so now they just pop back up. But I’m lying on my side. Oh dear.',
   'In the morning, {name} walks across me. “You’re a bridge now!” says {name}. Baby ducks sleep on me too.',
-  '“We didn’t fall, because we let the wind go by,” say the reeds. Now I see! And look, I have tiny new branches!',
-  'The reeds sway from side to side. My new branches sway too. I try a little wiggle. The baby ducks laugh!',
+  '“We didn’t fall, because we let the wind go by,” say the reeds. Now I see! And look, I have tiny new shoots! Those are baby branches.',
+  'The reeds sway from side to side. My new shoots sway too. I try a little wiggle. The baby ducks laugh!',
   'Tonight the wind is soft. I bend a little. It’s nice! The ducks are asleep on me. Goodnight, reeds. Goodnight, {name}.',
 ];
 

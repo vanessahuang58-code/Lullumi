@@ -38,7 +38,7 @@ const step2: PageTexts = [
   'He hangs a big sheet on his antlers. It’s like a tent! The pots stay dry. Both of his girls come in too.',
   'It worked! Goodnight, rain. Goodnight, garden, with lots to drink. Goodnight, pots, all nice and dry.',
   'Goodnight, Drizzelda. Goodnight, little Puddle. You’re the last cloud to go to bed.',
-  'Now they’re home. Goodnight, watering can. Goodnight, umbrella. Goodnight, big antlers.',
+  'Now they’re home. Goodnight, watering can. Goodnight, sunshade. Goodnight, big antlers.',
   'Goodnight, Alderic. Goodnight, {name}. The rain goes pitter, patter. Shh.',
 ];
 

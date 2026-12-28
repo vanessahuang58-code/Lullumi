@@ -26,7 +26,7 @@ const step1: PageTexts = [
 const step2: PageTexts = [
   'Lanyon the llama can’t sleep. There’s a thrush in the woods. That’s a bird who sings a sweet bedtime song. He wants that bird!',
   'His shirt has a high, stiff collar. He can’t look down, only up. He makes a long pole with sticky honey on it.',
-  '“It’s to catch the bird,” he tells {name}. Mrs Coilworth the snake is asleep on the path. Shh!',
+  '“It’s to catch the bird,” he tells {name}. Mrs Coilworth the snake is asleep on the path, by a big stone. Shh!',
   'It’s Monday. He puts on one bit of honey. Clomp, clomp! He walks by and wakes up the snake. He only gets a feather. “Hmph!” says the snake.',
   'It’s Tuesday. He puts on two bits of honey. This time he gets a sock! “Hmph, hmph!” says the snake.',
   'It’s Wednesday. He puts on three bits. Now he gets a snail! “Wheee!” says the snail. It likes the ride.',

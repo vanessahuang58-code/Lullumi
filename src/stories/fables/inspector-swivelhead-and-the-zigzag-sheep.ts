@@ -38,7 +38,7 @@ const step2: PageTexts = [
   'Now Fleecy makes a fuss! “If you want my wool, get someone who knows how to cut it!”',
   '{name} has an idea. You can put bits of wool in warm water, and squish them into cloth!',
   'Squish, squish! They make a coat for Fleecy. It’s brown and white, and it’s warm!',
-  'The next year, Mrs. Skimpton pays Ewan to do it. He cuts the wool off in one big piece.',
+  'The next year, Mrs. Skimpton pays Ewan. Cutting wool is his job! He cuts it off in one big piece.',
   'She sells it for ten coins! It was good to pay someone. We did it, {name}!',
 ];
 

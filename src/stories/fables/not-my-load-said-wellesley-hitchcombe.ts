@@ -26,7 +26,7 @@ const step1: PageTexts = [
 const step2: PageTexts = [
   '{name} and Mrs Melonby walk up the hill. They go to the market. It’s quiet and still.',
   'Lobelia’s a donkey. She carries the melons. Twelve heavy, big green ones!',
-  'Wellesley’s a mule. He has pillows, so light. He has a glass bubble that has to stay right.',
+  'Wellesley’s a mule. He has pillows, so light. He watches a bubble to help him walk right.',
   'The road goes up, up. It’s so hard for her now! One melon rolls off. {name} catches it! Wow!',
   '“Could you take a melon?” she says on the road. “Not my load! Not my load! It’s not MY load!”',
   '“My bubble would tip if I did,” he says. “No!” He could take just one. But he won’t do it, though.',
@@ -35,7 +35,7 @@ const step2: PageTexts = [
   'Her legs start to wobble. She sits on the ground. PLONK! She can’t go on now. She doesn’t make a sound.',
   'So who takes the melons? Mrs Melonby knows! She puts them on Wellesley! Oh my! On they go!',
   'She puts Lobelia on top of them too! What will he do?',
-  '“ALL my load! ALL my load! All on this road!” He puffs up the hill. He can hardly go slow!',
+  '“ALL my load! ALL my load! All on this road!” He puffs up the hill. It’s so hard, and so slow!',
   '“I could have helped her with one melon,” he said. “Then I’d have just one. Now I have ALL instead!”',
   'They get to the top. It’s the market! Hooray! They sell all the pillows and melons that day.',
   'Then Mrs Melonby buys a big pot. She buys lots of turnips. That’s heavy! A lot!',

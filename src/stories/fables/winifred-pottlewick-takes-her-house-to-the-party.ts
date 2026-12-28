@@ -27,7 +27,7 @@ const step2: PageTexts = [
   'Long, long ago, tortoises didn’t have shells. Winifred lived in a little round house. Knock, knock! Who’s home? ME!',
   'She loves her home so much. Every morning she says hello to her kettle and her chair. (Wave hello!)',
   'A chrysalis named Twizzle hangs by her door. That’s where a butterfly grows! “When you come out, I’ll be here,” says Winifred.',
-  'Here comes a card! The Cloud Moose is having a party, up on a tall hill. Everyone can come! (Clap, clap!)',
+  'Here comes a card! The Cloud Moose is having a party, up on a tall hill named Puff Peak. Everyone can come! (Clap, clap!)',
   'An ant runs past. Her name is Mrs. Hurryfoot. “You’re staying home with that lump?” she says. “How dull!”',
   'Now it’s time for the party. All the animals walk up the cloud stairs. (March, march!)',
   '“Bye, kettle! Bye, chair!” says Winifred. But then the chrysalis wiggles! She said she’d be here. So she stays home.',

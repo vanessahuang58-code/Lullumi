@@ -21,7 +21,7 @@ const step2: PageTexts = [
   'Pennella the fox runs up to {name}. She’s so scared! “A LION lives in the clock tower now!” she says.',
   'RUMBLE! What was that? FWUMP! Pennella opens her umbrella very fast, and she hides behind it. She does that when she’s scared.',
   '“Did you hear him ROAR?” she asks. “I don’t think it was a roar,” says {name}. “It sounded like a tummy.”',
-  'The next day, she looks out from behind her umbrella. “Why are you here, lion?” “I’m Rumbly,” he says. “I bake little pies.” “Oh,” she says.',
+  'The next day, she looks out from behind her umbrella. “Why are you here, lion?” “I’m Rumbly,” he says. “I bake pies and plum tarts.” “Oh,” she says.',
   'RUMBLE! There it is again! She hides. “Rumbly, did you eat today?” asks {name}. “Oh no, I forgot!” he says. It WAS his tummy!',
   'Rumbly eats. Now the sound stops. Pennella looks out. “Why are your teeth so big?” “They’re for crunchy pies,” he says.',
   '“Can I tell you something?” says Rumbly. “I was scared of YOU! Your umbrella goes FWUMP!” Pennella looks at it. “Oh! I didn’t know.”',

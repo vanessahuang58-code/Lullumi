@@ -20,9 +20,9 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'It’s Monday. Millicent the crab looks at her beach. “It’s all one color!” she says. “I’m going to live in the field.” Off she goes, sideways.',
-  'That night, it’s too quiet in the field. She can’t sleep. She misses one thing. It’s the sound of the waves.',
-  'It’s Tuesday. She wants the field to look fancy. So she moves all the flowers. Now the rabbits are lost! Bump!',
+  'It’s Monday. Millicent the crab looks at her beach. “It’s all one color!” she says. “I’m going to live in the meadow.” Off she goes, sideways.',
+  'That night, it’s too quiet in the meadow. She can’t sleep. She misses one thing. It’s the sound of the waves.',
+  'It’s Tuesday. She wants the meadow to look fancy. So she moves all the flowers. Now the rabbits are lost! Bump!',
   'That night, the grass is dry, and it itches. She misses two things now. The waves, and the cool, wet sand.',
   'It’s Wednesday. She tries to walk like the other animals. But crabs walk sideways! PLOP! Into the cow’s water. “Moo?”',
   'That night, she misses three things. The waves, the sand and the smell of the sea.',

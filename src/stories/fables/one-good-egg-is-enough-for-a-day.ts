@@ -22,7 +22,7 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Floursie’s a baker who lives down the lane. She bakes pies all day. {name} is here again!',
+  'Floursie’s a baker on Toastcrumb Lane. She bakes pies all day. {name} is here again!',
   'Her hen eats one scoop, and she lays one egg each day. Peck, peck, stretch! Cluck hooray! One good egg is enough for a day!',
   'One egg makes one pancake, golden and round. {name} flips it up, and it comes back down.',
   '“Two scoops of corn, and I’ll get two eggs too! More corn makes more eggs! That’s what I’ll do!”',

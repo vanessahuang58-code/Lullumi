@@ -29,7 +29,7 @@ const step2: PageTexts = [
   '“May I have my house back now, please?” asks Humphrey. “NO!” say six big puppies. He sits in the rain. Poor Humphrey!',
   'Then the puppies’ granny comes. She brings her rocking chair! Creak, creak. The house is so full that the walls go groan…',
   'POP! The house breaks! Everything falls out. The pool, the drum, the bath, the puppies and Granny! Splosh!',
-  'Flossamy’s hair was in her eyes. {name} moves it, so she can see. “Look! Nine Tuesdays went by!” Oh no!',
+  'Flossamy’s hair was in her eyes. {name} moves it. Now Flossamy sees the calendar. “Oh no! Nine Tuesdays went by!”',
   '“I said just till Tuesday,” says Flossamy. “I should have kept my promise. I’m sorry!” So they all build a new house.',
   'Now there are two doghouses. And every Tuesday, they all have tea with {name}. They always keep that promise!',
 ];

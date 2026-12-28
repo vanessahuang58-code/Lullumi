@@ -29,7 +29,7 @@ const step2: PageTexts = [
   'Then there’s a big sale at the market. Mabbles loves a sale! She has to go. But who will watch the sheep?',
   'Step 7: Do NOT ask the wolf! Oops. “You watch them, Wolfram!” says Mabbles. And off she goes with {name}.',
   'When they get back, there are no sheep! The field is very clean. There’s a note. “I’m gone, and I won’t be back. W.”',
-  '{name} sees the sheep’s footprints. They’re all in a neat row! Only Wolfram would do that. Let’s follow them!',
+  '{name} sees the sheep’s hoofprints. They’re all in a neat row! Only Wolfram would do that. Let’s follow them!',
   'They find a cave. The sheep are in there. Snip, snip! Wolfram is cutting off their wool to keep it! He did one already.',
   '“I trusted you!” says Mabbles. “But I’m a wolf,” says Wolfram. “I wanted this wool from the very first day.”',
   'Then he sees that the cart is messy. He has to stop and fix it! His head gets stuck in the ropes. Now they caught him!',

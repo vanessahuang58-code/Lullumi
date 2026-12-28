@@ -30,7 +30,7 @@ const step2: PageTexts = [
   'It’s Thursday. Four beards! Lachlan stomps up to the heron. “Stop it! My beard won’t be special anymore!”',
   '“It’s just a beard,” says the heron. She’s kind. “It’s not what makes you special.” “Hmph!” says Lachlan.',
   'It’s Friday. Five beards! So Lachlan puts lots of bells on his. Now it’s so heavy that he falls over!',
-  'It’s Saturday. Six beards! The wind is so loud tonight. The baby goats can’t sleep.',
+  'It’s Saturday. Six beards! The wind is so loud tonight. The kids can’t sleep. Kids are baby goats!',
   'Lachlan is tired. So he combs his beard, and he counts softly. “One… two… three…” The babies close their eyes!',
   '“You helped them fall asleep!” says {name}. “Nobody else can do that. That’s what makes you special!” Lachlan smiles.',
   'It’s Sunday. Seven beards! “They do look warm,” says Lachlan. “And I still have mine.” He’s not mad now.',

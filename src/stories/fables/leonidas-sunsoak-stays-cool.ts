@@ -18,7 +18,7 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Leonidas is a lion. He works at the beach, and he keeps everyone safe. {name} makes a sandcastle.',
+  'Leonidas the lion is a lifeguard. That means he keeps everyone safe at the beach. {name} makes a sandcastle.',
   '“Easy, breezy!” sings Leonidas. He’s never mad. BZZZ! Here comes Spiff. He’s a tiny bug with a prize.',
   '“I can beat you, Lion!” says Spiff. “If I win, I get your chair!” “Cool,” says Leonidas.',
   'Bzzz! Bzzz! Spiff buzzes in his ears. But Leonidas doesn’t get mad. “Easy, breezy.”',

@@ -22,7 +22,7 @@ const step2: PageTexts = [
   'It’s play day on the moon. Ludovica the kangaroo makes sure that everyone follows the rules. {name} holds the flag.',
   'She has a big basket on her back. A rabbit steps over the line. TWEET! She blows her whistle, and she writes it down.',
   'She turns, and her big tail swings. It hits Fosdyke the rabbit’s muffin right into her basket! “My muffin is gone!” he says. “Be careful!” she says.',
-  'Fluffbun the dog and Mrs Truffleberry the pig made pies. “I was first!” “But yours aren’t cooked!”',
+  'Fluffbun the dog makes fast pies. Mrs Truffleberry the pig makes slow pies. “I’m first!” “Yours aren’t cooked!”',
   'TWEET! Ludovica writes that down too. Swish goes her tail! A pie flies into her basket. She doesn’t see it.',
   'TWEET! She turns to point at someone. Her tail hits the lemonade table. SPLOSH! It all spills!',
   '“Who did that?” she shouts. They all look at her. “Don’t look at me!” she says. “I do everything right!”',
