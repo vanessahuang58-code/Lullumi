@@ -21,21 +21,21 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '“Supper at mine, Hester?” asks Ptolemy the fox. “Yes, please!”',
-  'Ptolemy juggles his bowls. CRASH! “Hee-hee-hoo! Never mind!”',
-  'He pours soup on flat plates. “Flat?” “Flat is fun!”',
-  'Slurp! Ptolemy licks it up. Clink! Hester can’t. “Not hungry?”',
-  'Hester goes home hungry. She knits her scarf, crossly. Knit, knit.',
-  '“Supper at mine, Ptolemy?” asks Hester. “Yes, please!”',
-  'She pours stew into tall jars. “Tall?” “Tall is fun!”',
-  'Sip! Hester drinks. Ptolemy pushes his nose in. Stuck! POP!',
-  '“Not hungry?” asks Hester. “I can’t reach!” Oh. Ptolemy’s ears droop.',
-  '“That’s how you felt last night,” says Ptolemy. “I’m sorry, Hester.”',
-  'Now both are hungry. {name} has an idea. “Swap the dishes!”',
-  'Flat plate for the fox. Tall jar for the crane. Slurp! Sip!',
-  '“Next time I’ll ask what you need,” says Ptolemy. “Please do!”',
-  'Hester’s long, long scarf tucks in Ptolemy and {name}. Snug!',
-  'One last joke. “Hee-hee… hoo.” Goodnight. Zzz.',
+  '“Will you come and eat with me, Hester?” asks Ptolemy the fox. “Yes, please!” says Hester. She’s a bird with a long beak.',
+  'Ptolemy throws his bowls up in the air, and he catches them. CRASH! They all break. “Oh well! I still have plates!”',
+  'So he puts the soup on flat plates. “It’s flat,” says Hester. “Flat is fun!” he says.',
+  'Slurp! Ptolemy licks up his soup. But Hester can’t get any with her long beak. “Aren’t you hungry?” he asks.',
+  'Hester goes home. She’s so hungry! She’s mad too. She knits her long scarf very fast.',
+  'The next night, she asks, “Will you come and eat with ME, Ptolemy?” “Yes, please!” he says.',
+  'She puts the stew in tall, thin jars. “It’s tall,” says Ptolemy. “Tall is fun!” she says.',
+  'Sip! Her long beak goes right in. But Ptolemy’s nose gets stuck! He pulls and pulls. POP!',
+  '“Aren’t you hungry?” asks Hester. “I can’t get any!” he says. Then he stops. “Oh.”',
+  '“You couldn’t get any soup last night,” says Ptolemy. “I’m so sorry, Hester.”',
+  'Now they’re both hungry. {name} looks at the plate and the jar. “I know! You can swap!”',
+  'The fox gets a flat plate, and the bird gets a tall jar. Slurp! Sip! Now they can both eat!',
+  '“Next time, I’ll ask you what you need,” says Ptolemy. “And I’ll tell you,” says Hester.',
+  'It’s cold out. But Hester’s scarf is so long! It goes around all three of them. They’re so warm.',
+  '“One more joke,” says Ptolemy. “Hee-hee… hoo.” And he falls asleep. Goodnight, {name}.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

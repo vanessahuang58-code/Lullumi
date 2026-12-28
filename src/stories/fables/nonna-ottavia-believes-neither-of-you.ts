@@ -21,21 +21,21 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Sleepover at Nonna’s! “Mister Mooseby is STOLEN!” shouts cousin Jem.',
-  '“The Fox took him!” says Jem. “I never!” says cousin Kit.',
-  '“A court!” says Nonna. “I’m the judge, a wise old ape. Order!”',
-  'Jem says, “Mooseby is gigantic and golden, and he sings!”',
-  'Kit says, “I never took anything, ever, not even once!”',
-  'Nonna opens her Big Book of Fibs. Hmm. So many fibs.',
-  'Bang! “I can’t believe either of you,” says Nonna.',
-  '“But it’s TRUE this time!” “{name}, please search,” says Nonna.',
-  'Under Kit’s pillow: a slipper, the remote, biscuits… and Mooseby!',
-  'Mooseby is small and brown. He doesn’t sing. Nonna was right!',
-  '“I took him. The dark is scary here. I’m sorry,” says Kit.',
-  '“He’s not golden,” says Jem. “But he’s the best. Let’s share.”',
-  '“Now THAT I believe,” says Nonna. “True words are easy to believe.”',
-  'Before sleep, everyone tells one true thing, very quietly.',
-  '“Court is closed,” whispers Nonna. Goodnight, cousins. Goodnight, {name}.',
+  '{name} and the cousins are sleeping over at Nonna’s house. Mister Mooseby is Jem’s toy moose. “He’s GONE!” shouts Jem. “Someone took him!”',
+  'Cousin Kit has a fox tail on. “The Fox took him!” says Jem. “I did not!” says Kit. But Kit’s pillow looks so lumpy.',
+  '“Let’s find out what’s true,” says Nonna. She puts a towel on her head. “This is a court, and I’m the judge! {name} will help me.”',
+  'Jem goes first. “Mister Mooseby is as big as a fridge,” says Jem. “He’s made of gold, and he can sing!” That’s not true!',
+  'Kit goes next. “I never took anything, not even once!” That’s not true! Nonna sees her own slipper in Kit’s pillow.',
+  'A fib is when you say something that’s not true. Nonna writes down all their fibs in a book. It’s a very big book!',
+  'Bang! Nonna hits the table with a spoon. “I can’t believe Jem, and I can’t believe Kit!”',
+  '“But he really IS gone!” says Jem. “How can I tell?” says Nonna. “You tell so many fibs. {name}, please go and look.”',
+  '{name} looks under Kit’s lumpy pillow. There’s a slipper. There are three cookies. And there’s Mister Mooseby!',
+  'He’s small and brown. He’s not as big as a fridge. He’s not gold, and he can’t sing! So they BOTH told fibs.',
+  '“I took him,” says Kit. “It’s so dark here at night, and I was scared. I wanted something to hug. I’m sorry.”',
+  '“And he’s not gold,” says Jem. “He’s just small. But he’s the best moose. We can share him, Kit.”',
+  '“Now I believe you both!” says Nonna. “It’s easy to believe you when you tell the truth.” She writes that in her book too.',
+  'Before bed, they all say one true thing. “I’m scared of the dark too,” says Jem. “I took your slipper,” says Kit. “I know,” says Nonna.',
+  '“Now it’s time to sleep,” whispers Nonna. Jem and Kit hug the moose. Goodnight, cousins. Goodnight, {name}.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

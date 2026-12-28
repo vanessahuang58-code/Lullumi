@@ -21,21 +21,21 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Case file! Inspector Slowcombe the snail and {name}.',
-  '“A big monster splooshed our pond!” cry the froglets.',
-  'Clue one: a giant footprint. “Aha!” says the Inspector.',
-  'Mama Glorbetta gulps air and puffs up. “THIS big?” “Bigger!”',
-  'Clue two: brown hair. Clue three: CLONK, CLONK!',
-  '“A goat!” says the Inspector. “Bigger!” Glorbetta puffs again.',
-  'There’s the monster: a big ox with a bell. CLONK!',
-  '“Sorry,” says Oxbert the ox. “Pah! I can be that big!”',
-  'GULP! Glorbetta puffs up so big she floats!',
-  '{name} asks the ox, “Do you like being big?”',
-  '“Not always,” says Oxbert. “My yoke is heavy. I wish I were small.”',
-  'Out comes the air: “BRRRROOOAAAK!” The reeds bend!',
-  '“I’d rather be me,” says Glorbetta. “Me too,” says Oxbert.',
-  'No yoke now! Oxbert swims, with froglets on his back.',
-  '“Exactly one snail. Case closed!” says the Inspector.',
+  'Inspector Slowcombe finds things out. She’s a snail, so she’s very slow! {name} helps her.',
+  '“A monster came to our pond!” say three little frogs. “It was so big! It went SPLOOSH!”',
+  'They look for clues. First, they find a footprint. It’s very, very big!',
+  'Glorbetta is the mama frog. She wants to be the biggest. So she fills up with air! “Is it THIS big?” “Bigger!” say the little frogs.',
+  'Next, they find some brown hair. Then they hear a sound. CLONK, CLONK! What is it?',
+  '“It’s a goat with a bell!” says the Inspector. “No, it’s bigger!” So Glorbetta fills up with more air. GULP!',
+  'They look in the field. There’s the monster! It’s not a monster. It’s a big ox with a bell. CLONK!',
+  '“I’m sorry I splashed you,” says Oxbert the ox. “I can be as big as YOU!” says Glorbetta.',
+  'GULP! GULP! Glorbetta takes in so much air that she floats up like a balloon!',
+  'Now Glorbetta can’t float away. {name} asks the ox, “Do you like being so big?”',
+  '“No,” says Oxbert. “I have to pull a heavy cart all day. I can’t hop or hide. I wish I were little.”',
+  'Glorbetta thinks about that. Then she lets out all her air. “BRRRROOOAAAK!”',
+  'Now she’s little again. “I’d rather be me,” she says. “I’d rather be me too,” says Oxbert.',
+  'The work is done for the day. So Oxbert gets in the pond! The little frogs sit on his back.',
+  '“It wasn’t a monster at all,” says the Inspector. “It’s good to be your own size.” The end!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

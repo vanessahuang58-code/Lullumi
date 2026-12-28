@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Quillby the heron brings the night post. He loves himself the most!',
-  'Beak in the air, he’s late, late, late. {name} waits and waits.',
-  'He sticks on a moustache of fluffy fluff. “Nobody knows me. Clever stuff!”',
-  'Down to Bettony’s carving shop. Wooden friends from floor to top!',
-  '“The moose?” “Three acorns.” “The Moon Queen?” “Four, dear.”',
-  '“And this grand heron? Who’s the best? A hundred, more than the rest!”',
-  '“Him? Buy those two, and he comes free.” “FREE?” gasps Quillby. “ME?”',
-  '“His beak’s too high. He tips. You’ll see.” CLONK! Down goes he.',
-  'Quillby looks down. A letter for {name}! Late, late, late!',
-  '“It’s me!” “I know.” Chip, chip! Beak down low.',
-  'Quillby gives {name} the letter. “Goodnight!” Not the finest. Just right.',
-  'Beak down low, he flies away. Goodnight, {name}. Sleep till day.',
+  'Quillby the bird brings the mail at night. He thinks that he’s such a beautiful sight!',
+  'He stops to look at himself, so he’s late, late, late. {name} wants a letter, and has to wait!',
+  '“Do folks on Driftwood Lane like me? I’ll stick on a mustache, and then I’ll see!”',
+  'He goes to a shop that sells wooden toys. There are animals here for the girls and the boys.',
+  '“How much is the moose?” “He’s three acorns, dear.” “And the queen?” “She’s four. She’s the best one here.”',
+  'There’s a wooden bird that looks just like him! “How much for that one? He’s so tall and slim!”',
+  '“Him? Just buy those two, and he comes for free.” “He’s FREE?” says Quillby. “But that bird is ME!”',
+  '“His beak is up high, so he falls down. You’ll see!” CLONK! He falls over. “Oh dear, oh me!”',
+  'Quillby looks down, for he wants to see. “Oh no! {name}’s letter! It’s late because of me!”',
+  '“It’s me,” he says. “Yes, dear, I know.” She cuts the wood, and the beak is now low. It can stand!',
+  'He gives {name} the letter. “Here you are. Goodnight! I’m not the best bird. But I’ll do my job right.”',
+  'He looks where he’s going and flies away. Goodnight, {name}. Sleep tight until day.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

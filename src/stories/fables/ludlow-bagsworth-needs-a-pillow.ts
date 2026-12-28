@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Psst, {name}! I’m Ludlow the wolf. I can’t sleep!',
-  'Winsome the lamb sings all night. BAAA! And her wool is so soft…',
-  'She can be my pillow! I run after her. Oops, my belt!',
-  'The sign says: No wolves without a library card. I have no card!',
-  'Go in, {name}. Tell her it’s scary in there!',
-  'Winsome can’t whisper. BAAA! SHHHH! Her curls blow flat.',
-  'Shake the book, {name}! Shake her out! You didn’t shake.',
-  'Winsome says, “I’d rather be shushed than be your pillow!”',
-  'Yaaawn! {name} asks, “Ludlow, are you just tired?” Yes.',
-  'Madam Shushworth says, “Promise to be quiet? Then come in.”',
-  'Winsome sings very softly. La-la-la. My eyes close.',
-  'Now I snore. SNORRRK! “SHHHH!” Close the book softly, {name}.',
+  'Psst, {name}! I’m Ludlow. I’m a wolf, and I’m so tired. I haven’t slept for nine nights!',
+  'It’s all because of Winsome the lamb. She sings all night. BAAA! But her wool looks so soft…',
+  'She can be my pillow! I run after her. Oops! I trip. She runs into the library, where I can’t get her.',
+  'I can’t go in. There’s a sign on the door! It says wolves need a library card. I don’t have one. Hmph!',
+  'You go in, {name}! Tell her to come out. Tell her it’s scary in there! Madam Shushworth shushes everyone who’s loud.',
+  'Winsome wants to whisper. But she’s so loud! “BAAA!” “SHHHH!” says Madam Shushworth. It blows her hair flat. See? It’s scary!',
+  '{name}, shake this book, so the lamb falls out! You didn’t shake it, did you? Hmph!',
+  'Winsome looks out of the window. “I like it in here!” she says. “I don’t want to be your pillow!”',
+  'Yaaawn! {name} looks at me. “Ludlow, are you mean, or are you just very, very tired?” I’m just tired.',
+  'Here comes Madam Shushworth. “You can have a library card, Ludlow,” she says. “But no running after lambs! And you have to whisper.”',
+  'She shows Winsome how to sing softly. La-la-la. It’s so nice and quiet now. My eyes start to close.',
+  'Now I’m asleep at last! But I snore. SNORRRK! “SHHHH!” says Madam Shushworth. Close the book softly, {name}. Goodnight.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

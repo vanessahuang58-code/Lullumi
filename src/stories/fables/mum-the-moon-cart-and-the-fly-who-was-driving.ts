@@ -20,20 +20,20 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '“I’m not sleepy,” says {name}. Mum says, “Then let’s play Moon Cart!”',
-  'Mum blows a whistle. Pheep! A real mule called Turnip comes!',
-  'Turnip pulls the cart down the moon lane. Clip-clop, counting steps.',
-  'Bzzz! A fly lands on the cart. “Faster! I’m the captain!”',
-  'Turnip does not go faster. “Is he the boss?” asks {name}.',
-  'Downhill, Turnip goes slow, so the milk won’t spill. “FASTER!” buzzes the fly.',
-  'Mum needs her list. Pocket… a sock! A spoon! A peppermint!',
-  'Turnip knows the way. Milk for Owl, Hedgehog and the Mouse twins.',
-  'Bump! The fly falls into the cream. Splosh! “Help! Sticky!”',
-  '{name} fishes Fizzbert out with Mum’s pocket spoon. Got you!',
-  '“Thank you,” says the fly, quietly. “You can ride,” says Turnip. “Just ride.”',
-  '“I drove the cart!” says the fly. Turnip says, “Depends who tells it.”',
-  'So {name} tells it true. Turnip pulled. Mum steered. The fly rode.',
-  'Home in bed. The fly snores on the lamp. Goodnight, Turnip. Goodnight, {name}.',
+  '“I’m NOT sleepy!” says {name}. “Then let’s play Moon Cart,” says Mum. The cart is the laundry basket!',
+  '“But who will pull it?” Mum looks in her pocket. A sock. A spoon. A whistle! Pheep! Now a real mule comes to the window.',
+  'The mule’s name is Turnip. She pulls the cart down a road made of moonlight. Clip-clop. She counts each step she takes.',
+  'Bzzz! A fly sits down on the cart. “I’m Captain Fizzbert!” he says. “I’m in charge here! Go faster, mule!”',
+  'Turnip doesn’t go faster. Clip-clop. “Is he the boss?” whispers {name}. “What do you think?” says Mum.',
+  'They go down a hill. There’s milk in the cart, so Turnip goes slowly. “FASTER!” yells the fly. “I listen to Mum,” says Turnip. “Not to a fly.”',
+  'They have to take the milk to their friends. Where’s the list? Mum looks in her pocket. A candy! Another sock!',
+  'But Turnip knows the way. Milk for Owl! Milk for Hedgehog! Milk for the Mouse twins! “I did that!” says the fly. But he didn’t.',
+  'Bump! The fly is so busy yelling that he falls into the cream! Splosh! “Help! I’m all sticky!”',
+  '{name} takes the spoon from Mum’s pocket, and gets him out. Got you! “See?” says Mum. “The things in my pocket are useful!”',
+  '“Thank you,” says the fly in a small voice. “You’re not the boss just because you’re loud,” says Turnip. “But you can ride with us.”',
+  '“I drove the cart!” the fly tells everyone. Turnip shakes her head. “That’s not how I would tell it,” she says.',
+  'So {name} tells them what really happened. Turnip pulled the cart. Mum told her where to go. The fly just had a ride! They all clap.',
+  'Now they’re back home, and the cart is just a basket. {name} yawns. The fly is asleep on the lamp. Goodnight, Turnip. Goodnight, {name}.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

@@ -21,21 +21,21 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'A sign on the hill: “Moonhollow. Three bulls sleep here. No room!”',
-  '“Dear Bulls, move out. Lord Fancypaw.” “Dear Lion, no thanks!”',
-  'Lord Fancypaw writes himself a note: “Plan: split them up!”',
-  '{name} brings Duncombe a note: “Gusset says you snore!” Big swirl.',
-  'Note for Gusset: “Braxton says your poems are silly!” Big swirl.',
-  'Note for Braxton: “Duncombe says you count stars wrong!” Swirl.',
-  '“Hmph!” “Hmph!” “HMPH!” Three bulls stomp off three ways.',
-  'A new sign: “Moonhollow belongs to Lord Fancypaw now. Keep out!”',
-  '“Dear Moon, it is cold and lonely here,” write the bulls.',
-  '{name} looks at the notes. They all have the same purple swirl!',
-  '{name} writes: “It was the lion! Meet at the gate!”',
-  '“Dear friends, sorry!” The three bulls stand back to back again.',
-  'Lord Fancypaw writes, “Bother. I was lonely. Sorry.” Tiny swirl.',
-  '“Dear Lion, sleep on the rock next door. No more notes!”',
-  'Sign: “Moonhollow. Lights out.” Goodnight, bulls. Goodnight, {name}.',
+  'There’s a sign on a hill. “Three bulls sleep here: Duncombe, Gusset and Braxton. We’re best friends. There’s no more room!”',
+  'Lord Fancypaw is a lion. He writes to them. “I want to sleep there. Go away!” “No, thank you!” they write back.',
+  'So he has a sneaky plan. “They won’t go if they’re friends. I’ll make them mad at each other!”',
+  '{name} brings the mail. Here’s a note for Duncombe. “Gusset says you snore! From a friend.” It has a purple swirl.',
+  'Here’s a note for Gusset. “Braxton says your poems are silly!” It has a purple swirl too.',
+  'Here’s a note for Braxton. “Duncombe says you can’t count!” It has a swirl. But the bulls never said those things!',
+  '“Hmph!” “Hmph!” “HMPH!” Now all three bulls are mad. They go off to sleep in three different places.',
+  'So the lion gets the hill! He puts up a new sign. “This is Lord Fancypaw’s hill now. Keep out!”',
+  'The bulls are cold, and they’re sad. They write to the moon. “Dear Moon, I miss my friends.”',
+  '{name} looks at all the notes. They have the same purple swirl! That’s how the lion signs his name!',
+  '{name} writes to the bulls. “The lion wrote those notes! Your friends never said that. Come and meet at the gate!”',
+  '“I’m sorry!” say the three bulls. They’re friends again. They go back up the hill, and they stand side by side.',
+  'Now the lion has to go. He writes, “I’m sorry. I was all alone. I just wanted a place to be.” Tiny swirl.',
+  'The bulls write back. “You can sleep on the rock next to us. But no more sneaky notes!”',
+  'Here’s the last sign. “Three bulls and one lion sleep here.” Goodnight, bulls. Goodnight, {name}.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

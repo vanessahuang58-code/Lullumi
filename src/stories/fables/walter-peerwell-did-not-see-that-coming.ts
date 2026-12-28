@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Here is the Moon Market. Here is {name}, with a lantern.',
-  'Here is Walter the pangolin. He trips on his tent rope.',
-  '“Tomorrow you will find a button,” Walter tells a hedgehog.',
-  'Walter peers into the bowl for {name}. “I see a big yawn.”',
-  'A moth flutters up. “Walter! Your front door is open!”',
-  'Walter runs home. He trips on the rope again. Everyone follows.',
-  '{name} asks, “Why didn’t you see that in your bowl?”',
-  '“Nobody can really see tomorrow,” says Walter. “Not even me.”',
-  'Here is Walter’s round door, wide open. Here is his bed.',
-  'Here are five dormice, asleep in his slippers. Shh.',
-  'Walter tucks them in. Then he curls up in a ball.',
-  'Goodnight, bowl. Goodnight, dormice. Goodnight, Walter. Goodnight, {name}.',
+  'It’s night, and there’s a market under the moon. Here’s {name}, with a light to hold.',
+  'Here’s Walter. He’s a pangolin, an animal with hard scales. He has a tent here. He trips on its rope!',
+  'Walter looks in a bowl of water. “I can see tomorrow in here!” he says. “Hedgehog, you’ll find a button.”',
+  'Now he looks in the bowl for {name}. He looks for a long time. “I see… a big yawn!”',
+  'A little moth flies up to him. “Walter! Your front door is open! Someone is in your bed!”',
+  'Walter runs home. He trips on the rope again! Everyone goes with him, to see who’s there.',
+  '“You can see tomorrow,” says {name}. “So why didn’t you see THIS?”',
+  'Walter stops. “I can’t really see tomorrow,” he says. “Nobody can. I just make a guess.”',
+  'Here’s his house. The door is wide open. He forgot to shut it! He was looking up at the stars.',
+  'Who’s in his bed? It’s five tiny dormice! They’re all asleep in his slippers. Shh.',
+  'Walter isn’t mad. He puts his shawl on them, to keep them warm. Then he curls up in a ball to sleep.',
+  'Goodnight, moon. Goodnight, open door. Goodnight, dormice. Goodnight, Walter. Goodnight, {name}.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

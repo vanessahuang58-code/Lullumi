@@ -19,19 +19,19 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Yusra is babysitting. “Let’s play Tiny Rangers, {name}!”',
-  'They spot Pimbly the ant, carrying a whole cornflake!',
-  'The wind blows. Pimbly sails into the birdbath. Plip!',
-  'Mrs Fluffbreast the dove drops a leaf. Pimbly climbs on.',
-  'Pimbly floats to dry land. “Thank you, dove! I owe you!”',
-  'Next door, Mr Clatterpan stomps. “That dove eats my cherries!”',
-  'Mrs Fluffbreast waddles toward the cherry tree. Coo, coo!',
-  'Mr Clatterpan creeps up with a big net. Uh-oh!',
-  'Pimbly runs up his sock and tickles. “Hee! Hoo!”',
-  'The net flops on the wheelbarrow. The dove flies away!',
-  '{name} asks, “Why are you so grumpy?” “I never get cherries!”',
-  'The dove takes the top ones. She drops some down too!',
-  'Cherry pie for all! And Pimbly carries in… a whole cherry.',
+  'Yusra is babysitting {name}. “Let’s play Tiny Rangers!” says Yusra. “We’ll look for tiny animals, and keep them safe.”',
+  'They see an ant! His name is Pimbly. He’s carrying a whole cornflake!',
+  'The wind blows on the cornflake, like a sail on a boat. Whoosh! Plip! Pimbly flies into the birdbath.',
+  'A dove sits on the fence. She drops a leaf into the water. Now Pimbly can climb up on it!',
+  'It floats like a boat to the side. He’s safe! “Thank you, dove! I’ll help you one day.”',
+  'Mr Clatterpan lives next door. He stomps around his cherry tree. “That dove eats all my cherries!” he says.',
+  'The dove sees the red cherries. Yum! She walks along the fence to get some. Coo, coo!',
+  'Uh-oh! Mr Clatterpan has a big net. He walks up behind her. She doesn’t see him!',
+  'But Pimbly does! He runs up Mr Clatterpan’s sock, and he tickles his leg. “Hee! Hoo! Ha!” He hops on one foot.',
+  'So the net misses the dove! She flies up to the roof. “You helped me, and now I helped you!” calls Pimbly.',
+  '“Why are you so mad?” {name} asks Mr Clatterpan. “She eats all the cherries,” he says. “I never get to make a pie.”',
+  '{name} has an idea. The dove can have the ones at the top. He can have the ones down low. So they share!',
+  'Now there’s cherry pie for everyone! And here comes Pimbly. He’s carrying a whole cherry! He won’t put it down.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

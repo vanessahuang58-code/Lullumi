@@ -18,34 +18,34 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '“{name}! A LION lives in the clock tower!” says Pennella the fox.',
-  'RUMBLE! FWUMP! Pennella pops her umbrella and hides behind it.',
-  '“Did it roar?” “I think it was a tummy,” says {name}.',
-  '“Who are you, lion?” “I’m Rumbly. I bake plum tarts.”',
-  'RUMBLE! “Rumbly, did you eat breakfast?” asks {name}. “I forgot!”',
-  'Rumbly munches. “Big teeth?” asks Pennella. “For crusts,” says Rumbly.',
-  '“I was scared of YOU,” says Rumbly. “And your umbrella.”',
-  'Pennella fixes his floury mane. “Hold still!” “Steady on,” says Rumbly.',
-  'Now Pennella rides on his head. “Left, Rumbly! Left!”',
-  'The geese honk at Rumbly. Pennella shouts, “He’s my friend!”',
-  'RUMBLE! The geese gasp. Pennella laughs. “It’s just his tummy.”',
-  '“Scary things get smaller when you say hello,” says Pennella.',
+  'Pennella the fox runs up to {name}. She’s so scared! “A LION lives in the clock tower now!” she says.',
+  'RUMBLE! What was that? FWUMP! Pennella opens her umbrella very fast, and she hides behind it. She does that when she’s scared.',
+  '“Did you hear him ROAR?” she asks. “I don’t think it was a roar,” says {name}. “It sounded like a tummy.”',
+  'The next day, she looks out from behind her umbrella. “Why are you here, lion?” “I’m Rumbly,” he says. “I bake little pies.” “Oh,” she says.',
+  'RUMBLE! There it is again! She hides. “Rumbly, did you eat today?” asks {name}. “Oh no, I forgot!” he says. It WAS his tummy!',
+  'Rumbly eats. Now the sound stops. Pennella looks out. “Why are your teeth so big?” “They’re for crunchy pies,” he says.',
+  '“Can I tell you something?” says Rumbly. “I was scared of YOU! Your umbrella goes FWUMP!” Pennella looks at it. “Oh! I didn’t know.”',
+  'The next day, she’s not scared. She walks right in. “You have flour in your hair,” she says. “Hold still!” She combs it out for him.',
+  'Now she rides on his head! “Go left! Go faster!” she says. “Is she always so bossy?” asks Rumbly. “Only with friends,” says {name}.',
+  'They go to a fair. Some geese see the lion, and they honk at him. “Go away!” Pennella jumps in front of him. “Stop it! He’s my friend!”',
+  'RUMBLE! The geese are scared. But Pennella doesn’t open her umbrella now. She laughs. “It’s just his tummy! He needs a pie.”',
+  '“When you say hello to something scary,” says Pennella, “it’s not so scary anymore.” Then it starts to rain. So they share her umbrella!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
 const step3: PageTexts = [
   'Pennella the fox runs up, tail fluffed like a bottlebrush. “{name}! A LION has moved into the old clock tower!” “A big one?”',
-  'On Cobblenut Lane, there he is. RUMBLE! FWUMP! Pennella’s spotty umbrella pops open. “Eep!” She dives into a hedge.',
+  'On Cobblenut Lane, there he is. RUMBLE! FWUMP! Pennella’s spotty umbrella pops open. “Eep!” She dives into a hedge. She does that whenever she’s scared.',
   'From the hedge: “Did you hear him ROAR?” {name} frowns. “It came from lower down. Like a tummy.” “Tummies don’t thunder!”',
   'Next day, Pennella peeks through a hole in her umbrella. “Lion. Why are you here?” “I’m Rumbly. I bake plum tarts.” “…Oh.”',
-  'RUMBLE! Pennella hides behind a bin. But {name} spots a full tray and an empty plate. “Rumbly, did you eat breakfast?” “I forgot!”',
+  'RUMBLE! Pennella hides behind a bin. But {name} spots a full tray and an empty plate. “Rumbly, did you eat breakfast?” “I forgot!” So that was the rumble! It was his empty tummy.',
   'Rumbly munches. The rumbling stops. Pennella peeks out. “Big teeth?” “For crusts.” “Big claws?” “For pinching pastry edges. Neatly.”',
-  'Rumbly whispers, “Can I tell you something? I was scared of YOU. Every time, something went FWUMP!” Pennella looks at her umbrella. “Oh.”',
+  'Rumbly whispers, “Can I tell you something? I was scared of YOU. Every time, something went FWUMP!” Pennella looks at her umbrella. “Oh.” She never knew that she was scary too.',
   'Day four: Pennella marches into the bakery. “Your mane is full of flour. Hold still.” She combs it into a twirl. “Steady on!”',
   'Day five: Pennella rides on Rumbly’s head. “Left! Faster! Duck!” Rumbly sighs. “{name}, is Pennella always this bossy?” “Only with friends.”',
   'At the Thursday Fair, the goose sisters honk and flap at Rumbly. Pennella stands in front of him. “Shoo yourselves! He bakes!”',
   'RUMBLE! The geese gasp. Pennella does not pop her umbrella. She snorts. “That’s just his tummy saying hello.” {name} hands Rumbly a tart.',
-  '“{name},” says Pennella, “scary things get smaller when you say hello.” Rain begins. Rumbly holds her umbrella. It covers only his nose.',
+  '“{name},” says Pennella, “scary things get smaller when you say hello.” Rain begins. Rumbly holds her umbrella. It covers only his nose. But they share it anyway.',
 ];
 
 /** Ages 4-5 challenging, ages 6-7 harder and ages 8-9 simple. */

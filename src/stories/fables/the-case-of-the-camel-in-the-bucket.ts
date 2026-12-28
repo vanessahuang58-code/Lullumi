@@ -20,20 +20,20 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Gilly the jerboa is a detective. {name} helps. Case time!',
-  'Oxley the buffalo says, “My friend wears a bucket!”',
-  'Zenobia the camel bonks right into a palm tree. Bonk!',
-  'Gilly calls, “Zenobia!” But Zenobia does not hear a thing.',
-  'Next clue: big, flat footprints go up the Big Dune.',
-  'Gilly hops. “Aha! Zenobia turned into a buffalo!” Wrong!',
-  'Gilly’s big ears hear a hum: “Oh, for horns…”',
-  '{name} lifts the bucket. Tiny horns! And tiny ears!',
-  '“I wished for horns,” says Zenobia. “I gave anything.”',
-  'The horns are wobbly. Sand blows in her tiny ears.',
-  '{name} says, “Camels are great! Look at those eyelashes!”',
-  'Up they all go to Madam Dunesworth, the old wish tortoise.',
-  '“Just me again, please.” Pop! The ears come back!',
-  'Zenobia hears everyone cheer. Gilly shouts, “Case closed! Hooray!”',
+  'Gilly is a detective. She’s a jerboa, a tiny mouse with big ears. {name} helps her find out what’s going on!',
+  'Here comes Oxley the buffalo. “Please help! My friend Zenobia has a bucket on her head!”',
+  'There she is! Zenobia is a camel. She can’t see with that bucket on. Bonk! She walks into a palm tree.',
+  '“Zenobia!” calls Gilly. But Zenobia can’t hear her. That’s funny. Camels hear very well!',
+  'They follow her big, flat footprints up a hill of sand. It’s called the Big Dune.',
+  '“I know!” says Gilly. “She turned into a buffalo! She’s hiding big horns in there!” But she’s wrong.',
+  'Gilly hears something sad from the bucket. “Oh, I wish I had horns like Oxley’s…”',
+  '{name} lifts up the bucket. Zenobia has two tiny horns! And now her ears are tiny too!',
+  '“I wished for horns,” she says. “I said I’d give anything for them. So the wish took some of my ears!”',
+  'The horns are no good. And sand blows in her tiny ears. Now she can’t hear her friends!',
+  '“You were great before!” says {name}. “Your long eyelashes keep the sand out! And your feet don’t sink in it!”',
+  'So they all go up the Big Dune. Madam Dunesworth lives there. She’s the old tortoise who gave Zenobia her wish.',
+  '“Please, I just want to be me again,” says Zenobia. Pop! Her big ears come back!',
+  'Now she can hear all her friends cheer. And she gives the bucket back. Case closed! Hooray!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

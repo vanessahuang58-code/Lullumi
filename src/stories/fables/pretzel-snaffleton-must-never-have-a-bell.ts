@@ -21,21 +21,21 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'This is Pretzel Snaffleton, the longest dog on Comet Crescent.',
-  'Rule one: Pretzel loves socks. Stripy ones, spotty ones, all ones.',
-  'Rule two: Pretzel is sneaky. Tiptoe, tiptoe… SNAFFLE! A sock is gone!',
-  'Rule three: never, ever give a sneaky dachshund a bell.',
-  'So Mrs. Puddifoot gives him a bell. Jingle-jingle! Check your socks!',
-  'Pretzel looks at his bell. “I must be very important!”',
-  'He struts down the street. Jingle-jingle! Everyone points and stares.',
-  'He jingles at the Moon Market. Everyone packs up and runs home.',
-  '{name} spots something. At every jingle, folk hide their socks!',
-  '{name} fetches Great-Aunt Hortensia, who is knitting something long.',
-  '“That bell isn’t a prize, dear,” says Hortensia. “It’s a warning.”',
-  'Pretzel has two hundred socks and only four paws. Oh dear.',
-  'Pretzel gives every sock back, with a very sorry bow.',
-  'Now the jingle means a friend is coming. Hooray, Pretzel!',
-  'He still loves socks. But if you hear a jingle… check your socks!',
+  'This is Pretzel. He’s a very, very long dog! His front comes in first. Then his back comes in!',
+  'Rule one: Pretzel loves socks. He loves stripy ones and spotty ones. He even wears one like a scarf!',
+  'Rule two: Pretzel is sneaky. He walks on his toes, very quietly. SNAFFLE! That means he took a sock!',
+  'Now everyone’s socks are gone, and they’re mad. Rule three: never, ever give a sneaky dog a bell!',
+  'But Mrs. Puddifoot puts a bell on him. Jingle-jingle! Now they can all hear him come. “Hide your socks!”',
+  'Pretzel doesn’t know what the bell is for. “Only the best dogs get a bell,” he says. “I must be special!”',
+  'He walks down the street with his nose up. Jingle-jingle! Everyone looks at him. “They love me!” he says.',
+  'He goes to the market. Jingle-jingle! Everyone runs home. “They’re going to tell their friends about me,” says Pretzel.',
+  'But {name} sees something. When the bell rings, nobody is happy. They all hide their socks!',
+  'So {name} gets Great-Aunt Hortensia. She’s an old dog, and she’s so wise. She’s knitting something very long.',
+  '“That bell isn’t a prize, dear,” she says. “It tells them you’re coming, so they can hide their socks.” Pretzel is sad.',
+  'Pretzel looks at all his socks. He has two hundred! But he only has four paws. And now no one else has any.',
+  'So he goes to every house. Jingle-jingle! He gives all the socks back. “I’m sorry,” he says.',
+  'Now when the bell rings, they all come out to say hello! And Hortensia made him one very long sock!',
+  'Pretzel still loves socks. But now he asks first. Jingle-jingle! Do you still have your socks?',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

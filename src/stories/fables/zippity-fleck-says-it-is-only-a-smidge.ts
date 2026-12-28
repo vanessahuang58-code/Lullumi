@@ -19,19 +19,19 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'On Snorkelbump Hill lives Glumm, a giant, big and grumpy and glum.',
-  'In his beard lives Zippity Fleck, a flea in a hat, smaller than a speck.',
-  'NIP! Up jumps Glumm. “Itch-a-ma-zitch!” Splish goes the tea.',
-  'NIP! Glumm hops. Ping! His specs fly off, into his beard!',
-  'NIP! Bump! Down comes the wibble-pudding on his head. Sploo!',
-  'Knock, knock! {name} comes for tea, and spots a tiny hat.',
-  'Clink! Caught in a thimble! “Let me go! My nips are teeny!”',
-  '“Small is still ouch,” says Glumm. “Look at this mess!”',
-  'Zippity looks. Tea. Pudding. No specs. “Oh! I’m sorry.”',
-  '{name} says, “Fleas jump very high! Zippity, find the specs!”',
-  'BOING! Into the beard, round the knots. There! The specs!',
-  '“Hmph. Thank you,” says Glumm. “No more nips,” says Zippity.',
-  'Zippity bounces on a sock trampoline. No zitch! Just BOING!',
+  'Up on a hill, in a house like a boot, lives a giant named Glumm, in a big green suit.',
+  'A flea lives in his beard. He wears a tall hat. “I’m Zippity Fleck, and I’m tiny! How’s that?”',
+  'NIP! He bites Glumm. “ITCH-A-MA-ZITCH!” yells he. He jumps up so fast that he spills all his tea!',
+  'NIP! He does it again! Glumm hops all about. His glasses fall into his beard. Now he can’t see out!',
+  'NIP! Glumm bumps into things. Something falls on his head. It’s his pudding! “My beautiful pudding!” he said.',
+  'Knock, knock! It’s {name}, who’s come for some tea, and who sees a small hat in his beard. It’s a flea!',
+  'Clink! Now the flea’s in a thimble. “Let me go!” says he. “I just bit you a smidge! That’s so small! Look at me!”',
+  '“A small bite still hurts,” says Glumm. “Now, look and see. You made me spill all of my pudding and tea!”',
+  'So Zippity looks. What a mess, on the floor! “Oh dear. I’m so sorry. I won’t anymore.”',
+  '“Glumm’s glasses are lost,” says {name}. “They’re in there! You jump so high, Zippity! Look in his hair!”',
+  'BOING! He jumps in the beard, and he looks all around. Here’s a button! A biscuit! The glasses are found!',
+  'Glumm puts on his glasses. Now he can see! “Thank you,” he says. “No more nips,” says the flea.',
+  'Now Zippity jumps on a sock, not on Glumm. BOING! And they make a new pudding. Yum, yum!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'This is Marzipan. She is a cat. A spoon falls. Plink.',
-  'Mr. Doughty bakes buns. Marzipan loves him. A cup falls. Plink.',
-  'The sign says NO CATS IN THE KITCHEN. Marzipan sits. Sigh.',
-  '{name} comes for a bun. “Wish on the Wishing Star!”',
-  'The little star is very slow. “One… wish.” Ting!',
-  'Now Marzipan is a lady. Nothing about her is a cat.',
-  'Her buns are very good. She does not push the cup. Plink.',
-  'The star sends a mouse. The mouse walks in.',
-  'Marzipan is calm. Very calm. She is a lady.',
-  'POUNCE! Fwump! Flour everywhere. A cat again.',
-  '{name} asks, “Do you have mice?” “Hundreds!” says Mr. Doughty.',
-  'Now the sign says ONE CAT. {name} catches a bun.',
+  'This is Marzipan. She’s a cat at a bakery. She likes to push things off the table. Plink! Down goes a spoon.',
+  'Mr. Doughty bakes the buns. Marzipan loves him. She pushes a cup for him. Plink! “Oh. Thank you,” he says.',
+  'There’s a sign. It says NO CATS IN THE KITCHEN. So Marzipan can’t be with him. Sigh.',
+  '{name} comes to get a bun. “You can wish on a star!” says {name}. “It only works on Tuesdays.” Today is Tuesday!',
+  'They climb up to the star. Marzipan wants to go in the kitchen. “One… wish,” says the star. Ting!',
+  'Look! Now Marzipan is a lady, not a cat! So she can go in the kitchen.',
+  '“A new baker!” says Mr. Doughty. She bakes very good buns. She does NOT push the cup. Well… Plink!',
+  '“Is she still a cat inside?” thinks the star. So it sends a mouse into the kitchen to find out!',
+  'Marzipan sees the mouse. She stays calm. Very, very calm. Ladies don’t run after mice.',
+  'POUNCE! She can’t help it! Fwump! Flour goes everywhere. Now she’s a cat again.',
+  '“Do you have a lot of mice?” asks {name}. “Yes! They eat my buns every night!” says Mr. Doughty. A cat could help!',
+  'Now the sign says ONE CAT IN THE KITCHEN. That’s Marzipan! She pushes a bun. {name} catches it.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

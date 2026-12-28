@@ -20,20 +20,20 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'How to Cure Absolutely Everything. A guide by Dr. Lysander Flapsole, for {name}.',
-  'Step one: be a shoemaker. Measure everything except feet. Flip-flap!',
-  'Step two: nobody buys your floppy shoes? Move far away.',
-  'Step three: wear a tablecloth coat. Paint a big sign: DOCTOR!',
-  'Step four: mix pond water, gooseberry jam and pink fizz. Gloop!',
-  'Step five: look clever. Oops, do not measure their feet!',
-  'Mayor Puddlesworth the hippo drinks the Gloop. AH-CHOO! Still sneezy.',
-  '{name} asks, “If Gloop fixes everything, why do your boots flap?”',
-  'The mayor stirs in her sneezy pepper. “Drink it, doctor!”',
-  'Lysander looks at the cup. Gulp. There is no step for this.',
-  '“I am not a doctor. I make shoes. It is just jam!”',
-  'He gives back the money. “But I am good at measuring!”',
-  'Lysander measures the mayor’s feet. Slippers that fit at last!',
-  'New sign: SHOES, MEASURED PROPERLY. CURES NOTHING. Thank you, {name}!',
+  '“How to make sick people better!” This book is by Dr. Lysander Flapsole, for {name}. He’s a stoat, a small animal. But shh! He isn’t really a doctor.',
+  'Step one: make shoes. That was his old job. But he never measured feet, so his shoes were too big. Flip-flap!',
+  'Step two: nobody wants your shoes? Then go far away, and get a new job in a new town.',
+  'Step three: put on a tablecloth. Now it looks like a doctor’s coat! Make a big sign that says DOCTOR.',
+  'Step four: mix some water from a pond with jam and pink soda. Call it Wonder Gloop! Say that it fixes everything.',
+  'Step five: look smart. Don’t measure people’s feet! Oops! He can’t stop. He loves to measure feet.',
+  'Mayor Puddlesworth is a hippo, and she has a cold. She drinks the Gloop. “I feel better!” she says. AH-CHOO! No, she doesn’t.',
+  '{name} looks at his boots. Flip-flap! “If Gloop fixes everything, why don’t you fix your boots with it?”',
+  'The mayor thinks about that. She puts pepper in the Gloop. This pepper makes you sneeze for a week! “You drink it, Doctor!”',
+  'Lysander looks at the cup. Gulp! He knows the Gloop won’t help him. There’s no step in his book for this.',
+  '“I’m not a doctor!” he says. “I just make shoes. And it’s only jam!” “You tricked us!” says the mayor.',
+  'He gives all the money back. “I’m sorry,” he says. “What are you good at?” asks {name}. “I’m good at measuring!”',
+  'So he measures the mayor’s feet, toes and all. He makes her some warm slippers. This time, they fit!',
+  'Now his sign says SHOES THAT FIT. THEY DON’T MAKE YOU BETTER. And his own boots don’t flap! Thank you, {name}!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

@@ -21,21 +21,21 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Zeb the tiger counted his stripes. “I’m the floomiest!”',
-  'Every day at three, SPLOOSH! The jungle got soggy.',
-  '“I’ll zap it and zonk it!” roared Zeb. “But who is it?”',
-  'Zeb marched up the hill. “I’m the BIGGEST!” Zizzle-zee!',
-  'SPLOOOOSH! A huge splash! Zeb slid down the hill.',
-  '“I didn’t see who. But a BIG splash means someone BIG.”',
-  'Zeb counted his stripes. Forty-two! Whew. {name} brought a towel.',
-  'Quizzle the fox asked Zizzy to fly over and peek.',
-  'Zizzy sent a leaf first. SPLOOSH! “No, thank you!”',
-  '{name} saw melon seeds on the leaf. “It’s a garden!”',
-  'Up rose an ENORMOUS elephant! “Big splash, big sender,” said Zeb.',
-  '“Oh dear!” said Bunmi. “I’ll ring my bell first.”',
-  'Bunmi rolled down melons, bumpety-bump! The BIGGEST was for Zeb.',
-  'Zeb said, “Next time, I’ll look at the clues before I roar.”',
-  'TING-A-LING! Everyone danced in the sprinkle. Forty-three stripes!',
+  'Zeb is a tiger with forty-two stripes. He counts them every day! “I’m the floomiest!” he says. That means the best.',
+  'Every day at three, there’s a big SPLOOSH! Water comes down from the hill, and everyone gets wet.',
+  '“I’ll go and stop it!” roars Zeb. “But who’s doing it?” asks Quizzle. She’s a fox.',
+  'Zeb doesn’t know. He just walks up the hill. “I’m the BIGGEST!” he says.',
+  '“Come out!” he roars. SPLOOOOSH! A huge splash hits him! He slides back down the hill.',
+  '“Who did it?” asks Quizzle. “I didn’t see,” says Zeb. “But if the splash is BIG, then they’re BIG!”',
+  'Zeb counts his stripes. Did they wash off? No! Forty-two. Phew! {name} gives him a towel.',
+  'Zizzy is a bug who can fly. “Zizzy, please fly up and look,” says Quizzle.',
+  'But Zizzy doesn’t want to get wet. So she sends a leaf up first. SPLOOSH! “No, thank you!”',
+  '{name} looks at the wet leaf. It has seeds on it! “Someone has a garden up there! Let’s say hello.”',
+  'Up comes a HUGE elephant! Her name is Bunmi. “A big splash, and a big someone!” whispers Zeb.',
+  '“Oh dear!” she says. “I water my garden at three. I didn’t know I got you wet! Now I’ll ring a bell first.”',
+  'She gives them all a melon from her garden. Zeb gets the BIGGEST one! “Thank you!”',
+  '“Next time, I’ll look first,” says Zeb. “Then I’ll roar.”',
+  'TING-A-LING! It’s three! They all dance in the water. And look! Now Zeb has forty-three stripes. One is just melon juice!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

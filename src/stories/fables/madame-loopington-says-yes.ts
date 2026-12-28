@@ -22,22 +22,22 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name} visits Madame Loopington’s cosy snow burrow. So cosy!',
-  'A big, booming badger knocks. Loopington curls into NO.',
-  'A tiny hedgehog knocks. Aww! Loopington curls into YES.',
-  'In trots Tinka. Rat-a-tat! She drums on everything.',
-  'Tinka bounces on the air-bed. POP! Pfffft! Flat.',
-  'Tinka hugs the hot-water bottle. POP! SPLOOSH! Soggy snake!',
-  'Tinka’s prickles snag the rug. Loopington is wrapped up!',
-  'Loopington curls into a very, very long HMMMM.',
-  'She curls PLEASE GO. Tinka says, “I’m comfy. YOU go!”',
-  'Now Loopington is outside in the snow. Brrr!',
-  '{name} hears OOMPAH! from the badger’s house. Hmm!',
-  'The big badger opens his door. Fluffy slippers!',
-  'Tinka drums. Thudmore plays his tuba. Rat-a-tat OOMPAH!',
-  'Tinka’s prickles go boing on his thick fur. Comfy!',
-  'Loopington curls new letters: ASK FIRST.',
-  'Knock, knock! A porcupine! Loopington curls: HOW POINTY?',
+  '{name} goes to see Madame Loopington. She’s a long snake. She lives in a warm hole under the snow.',
+  'She never talks. She makes words with her body! KNOCK! A big, loud badger wants to come in. NO.',
+  'Tap, tap! Now a tiny hedgehog wants to come in. She looks so cute and quiet! YES.',
+  'The hedgehog is Tinka. But she’s not quiet! She drums on everything. Rat-a-tat!',
+  'And she has sharp prickles all over! She jumps on the bed. It’s full of air. POP! Pfffft! Now it’s flat.',
+  'She hugs a bag of warm water. POP! SPLOOSH! Her prickles make a hole in it. What a wet snake!',
+  'She rolls on the rug. Her prickles pull at it, and it wraps all around the snake! Oh no!',
+  'The snake makes a very, very long word. HMMMMM. This little hedgehog is a big problem!',
+  'So she makes the words PLEASE GO. “But I like it here!” says Tinka. “YOU go!”',
+  'Now the snake is out in the cold snow! And it’s her house! Brrr! Rat-a-tat goes Tinka inside.',
+  'OOMPAH! What’s that sound? It’s the big badger! “He likes loud music too,” says {name}. “And his fur is so thick!”',
+  'The door opens. “VISITORS! HOW NICE!” says the badger. He’s very loud, but he’s very kind.',
+  'So they bring Tinka to see him. She drums, and he plays his big horn. Rat-a-tat OOMPAH! They love it!',
+  'Tinka jumps on his back. Boing! Her prickles can’t hurt him, because his fur is so thick. “You can live with me!” he says.',
+  'Now the snake is back in her warm home. She has a new rule. ASK FIRST.',
+  'Knock, knock! A cute little porcupine is at the door. This time, the snake asks first. HOW POINTY ARE YOU?',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

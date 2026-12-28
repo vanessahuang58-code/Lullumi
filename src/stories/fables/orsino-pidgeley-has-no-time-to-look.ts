@@ -21,21 +21,21 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '“Hello, {name}. I’m Orsino, the post pigeon. I’m SO thirsty!”',
-  '“Don’t show me that boring old bowl. I have no time!”',
-  '“Look! A fountain on the wall! Don’t stop me!”',
-  'BONK! The fountain is only paint. Now his beak is blue.',
-  '“You said wait? Next time, say it LOUDER!”',
-  '“Look! Lemonade on a poster! This time I’m sure!”',
-  '“I see you waving, {name}. Lovely wave. Bye!”',
-  'FLUMPH! Orsino is stuck in the poster. “Mmmf. Help!”',
-  '{name} pulls, and Orsino pops out, all yellow and sticky.',
-  '“Fine. How do you look first?” Say it: “Look, then leap!”',
-  '“A pond!” Orsino stops. He looks. He sniffs. “Paint! I looked!”',
-  '{name} points at the boring bowl. It has a sign.',
-  '“I don’t read signs.” Please read it: FREE WATER. Sip!',
-  'The painted fountain had an arrow to the bowl all along!',
-  '“Look, then leap,” says Orsino. “Thank you, {name}. You were LOUD.”',
+  '“Hello, {name}! I’m Orsino. I’m a bird, and I bring the mail. I’m so fast! And I’m SO thirsty.”',
+  '“I have no time to stop. Don’t show me that old bowl over there! It’s boring.”',
+  '“Ooh! There’s lots of water on that wall! Don’t tell me to wait. I’m going in!”',
+  'BONK! It’s not real water. It’s just a picture on the wall! And the paint is still wet. Now his beak is blue.',
+  '“Did you tell me to wait, {name}? You did? Well, next time, say it LOUDER!”',
+  '“Ooh! There’s a big glass of lemonade! It’s real this time. I don’t need to look. Looking is slow!”',
+  '“I see you, {name}. You’re waving your arms at me. What a nice wave! Bye!” Oh no! It’s just a picture too!',
+  'FLUMPH! He flies right into it, and he gets stuck! You can only see his tail. “Mmmf! Help!”',
+  '{name} pulls him out. POP! Now he’s yellow and sticky too! “Don’t say anything,” he says.',
+  '“Fine! How do I look first? Can you tell me?” Say it out loud! “Look, then leap!”',
+  'Here’s some more water. This time, he stops. He looks. He sniffs. “It’s just paint! I looked first! Did you see me?”',
+  '“But I’m still SO thirsty!” {name} points at the old bowl. There’s a sign on it.',
+  '“I don’t read signs. Can you read it to me?” It says FREE WATER. He looks. It’s real! Sip, sip, sip!',
+  'The picture on the wall has an arrow on it. It pointed to the bowl all along! He never looked.',
+  '“Now I look, and then I leap!” says Orsino. “Thank you, {name}. You were very LOUD!”',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

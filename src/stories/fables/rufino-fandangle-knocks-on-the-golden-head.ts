@@ -21,21 +21,21 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Rufino the fox loves things that shine. “If it shines, it’s fine, {name}!”',
-  'A golden mask! Big gold head, so shiny and wide, who’s inside?',
-  'Pobble the toad is plain and brown. Rufino walks past with a frown.',
-  'The curtain is stuck. Pull! FLUMP! Oh, bad luck!',
-  'The lamp won’t glow. Bang! BONG! Oh no!',
-  'The goose can’t sing. “Then the mask will be King!”',
-  'Pobble whispers by the wall. {name} hears it all.',
-  '“Untie the knot!” Up it goes! “Turn the handle!” The lamp glows!',
-  'Knock, knock, knock! BONG! It’s hollow and wide. Nobody’s inside!',
-  'DING! Show time! But there’s no King. Not a thing!',
-  '{name} has a clever plan. Pobble hops in. “I can!”',
-  'Pobble whispers. Rufino roars. “I am the King!” Applause!',
-  'AH-CHOO! Pobble sneezed! “The King has a cold!” Everyone’s pleased!',
-  'Off comes the mask. There’s Pobble! Hooray! The cleverest head in the play!',
-  'Rufino polishes Pobble’s boots. “If it THINKS, it’s fine!” {name} hoots.',
+  '{name} helps with a play. The big day is here! Rufino the fox loves what’s shiny, my dear!',
+  'He finds a gold mask. It’s a head, big and wide. It’s shiny outside. But who’s thinking inside?',
+  'And here is a toad. She is Pobble. She’s brown. He walks right on by her. He looks with a frown.',
+  'The curtain is stuck! “Mask, what do I do?” It can’t say a thing. FLUMP! It falls on him, too!',
+  'The lamp doesn’t work! “Mask, what do I do?” It can’t say a thing. BONG! He hits the lamp too!',
+  'The goose is the King, but she just can’t speak! “Then this mask is the King! It’s so shiny and sleek!”',
+  'But {name} hears something. It’s down by the wall. It’s Pobble! She whispers the answers to all!',
+  '“Untie that big knot!” Now up the thing goes! “Turn that small handle!” And look, the lamp glows!',
+  '“Now knock on the mask,” {name} says. BONG! It’s wide. It’s shiny. But nobody’s thinking inside!',
+  'DING! Time for the show! But they don’t have a King! The mask is no help. It can’t say a thing!',
+  'But {name} has a plan. “Rufino wears it! And Pobble goes in there with him. She’ll fit!”',
+  'She whispers the words. He says them out loud. “I am the King!” Now clap, clap goes the crowd!',
+  'AH-CHOO! Pobble sneezed! Oh, what can he do? “The King has a cold!” says the fox. “So, achoo!”',
+  'Then off comes the mask, so that they can all see. “It’s Pobble who helped! She’s the smart one, not me!”',
+  'He cleans Pobble’s boots, till they’re all nice and bright. “It’s not how you shine. It’s how you think, right?”',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

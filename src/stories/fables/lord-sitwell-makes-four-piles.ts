@@ -20,20 +20,20 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'This is Lord Sitwell. He is a lion. He sits on things.',
-  'Cow, Goat and Sheep want the plums at the very top.',
-  '“Let’s be a team,” says Lord Sitwell. Everyone looks at {name}.',
-  'Goat climbs. Sheep catches. Cow carries. Lord Sitwell sits.',
-  'Soon there is a big, shiny heap of purple plums.',
-  'Lord Sitwell makes four piles. “This one is mine. I’m the lion.”',
-  '“This one is mine. I’m biggest. This one too. I helped.”',
-  '“Anyone may take this last one.” He sits on it.',
-  'Cow, Goat and Sheep get one small plum each.',
-  '{name} has an idea. “The one who shares chooses last.”',
-  'Next day, Lord Sitwell wants to team up. “New rule,” says Cow.',
-  'Lord Sitwell makes four piles. Very slowly. Very evenly.',
-  'Everyone chooses first. Lord Sitwell gets the last pile. Fine.',
-  'Everyone eats plums, even {name}. Lord Sitwell sits on a rock.',
+  'This is Lord Sitwell. He’s a lion. He likes to sit on things. Even your chair, {name}!',
+  'A cow, a goat and a sheep want some plums. But the plums are at the very top of the tree.',
+  '“I’ll help you,” says Lord Sitwell. “We’ll be a team!” They all look at {name}. Is that a good idea?',
+  'The goat climbs up. The sheep catches the plums. The cow carries them. Lord Sitwell just sits. “I’m helping,” he says.',
+  'Soon there’s a big pile of plums. They’re purple and shiny. Yum!',
+  'There are four of them. So Lord Sitwell makes four piles. “This pile is mine,” he says, “because I’m the lion.”',
+  '“This pile is mine too, because I’m the biggest. And this one is mine, because I helped.” But he just sat!',
+  '“Take the last pile,” he says. Then he sits on it! Nobody wants to push a lion off.',
+  'So he has all four! The cow, the sheep and Gobbet the goat get one little plum each. Not fair!',
+  '{name} has an idea. “Here’s a new rule! If you make the piles, you have to pick last.” The cow writes it on a sign.',
+  'The next day, Lord Sitwell wants to be a team again. “Yes,” says the cow. “But look at our new rule!”',
+  'So he makes four piles. He’ll get the last one. It might be too small! So he makes them all the same.',
+  'The cow picks a pile. The goat picks one. So does the sheep. Lord Sitwell gets the last pile. It’s just as big!',
+  'They all eat plums, and {name} does too. It’s fair! Lord Sitwell sits on a rock.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

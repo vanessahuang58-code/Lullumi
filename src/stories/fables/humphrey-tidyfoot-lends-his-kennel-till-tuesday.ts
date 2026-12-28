@@ -19,25 +19,25 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name} visits Humphrey the bulldog. He dusts his kennel. Dust, dust!',
-  '“Can I borrow it, just till Tuesday?” asks Flossamy. “Hmph. Fine.”',
-  'Six puppies! Tuesday comes. Knock, knock! “Just till Tuesday!”',
-  'A pool, six puppies and one shaggy mum, all in the kennel!',
-  'A drum kit, a pool, six puppies and one mum! Bang, bang!',
-  'A trampoline, a drum kit, a pool, puppies and mum! Boing!',
-  'A bubble bath too! Fluff floats out. HA-CHOO!',
-  '“May I have it back, please?” “NO!” bark six big puppies.',
-  'Then Granny comes, with her rocking chair. Creak… groan!',
-  'POP! The kennel bursts! Everything tumbles out. Splosh!',
-  '{name} asks Flossamy, “Which Tuesday?” Oh! Nine Tuesdays have gone!',
-  '“A promise is a promise. Sorry, Humphrey.” Everyone builds.',
-  'Two kennels on Comet Row now. Tea every Tuesday, with {name}!',
+  '{name} is visiting Humphrey. He’s a dog who likes things neat. He dusts his little blue doghouse. Dust, dust!',
+  '“I’m going to have puppies!” says Flossamy the dog. “Can I use your doghouse, just till Tuesday?” “Hmph. Fine,” says Humphrey. “I’ll sleep in the shed.”',
+  'Six puppies come! On Tuesday, Humphrey goes back. Knock, knock! “Not yet!” says Flossamy. “Just till NEXT Tuesday!”',
+  'The next week, there’s a pool in there too! Knock, knock! “Just till Tuesday!”',
+  'The next week, there’s a drum, a pool, six puppies and one mum! Bang, bang! “Just till Tuesday!”',
+  'The next week, there’s a trampoline too! Boing! “Just till Tuesday!”',
+  'The next week, there’s a bubble bath! Fluff floats out the window, and up Humphrey’s nose. HA-CHOO! “Just till Tuesday!”',
+  '“May I have my house back now, please?” asks Humphrey. “NO!” say six big puppies. He sits in the rain. Poor Humphrey!',
+  'Then the puppies’ granny comes. She brings her rocking chair! Creak, creak. The house is so full that the walls go groan…',
+  'POP! The house breaks! Everything falls out. The pool, the drum, the bath, the puppies and Granny! Splosh!',
+  'Flossamy’s hair was in her eyes. {name} moves it, so she can see. “Look! Nine Tuesdays went by!” Oh no!',
+  '“I said just till Tuesday,” says Flossamy. “I should have kept my promise. I’m sorry!” So they all build a new house.',
+  'Now there are two doghouses. And every Tuesday, they all have tea with {name}. They always keep that promise!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
 const step3: PageTexts = [
   'On Comet Row, {name} visits Humphrey Tidyfoot, a bulldog in a bow tie. He dusts his sky-blue kennel. Dust, dust!',
-  'Along comes Flossamy, a shaggy sheepdog. “My puppies are coming! Can I borrow your kennel, just till Tuesday?” “Hmph. Fine.”',
+  '“Till my puppies come,” says Flossamy, a shaggy dog, “may I use your kennel? Just till Tuesday?” “Hmph. Fine,” says Humphrey. “I’ll sleep in the shed.”',
   'Six puppies arrive! In the kennel: six puppies and one shaggy mum. Tuesday comes. Knock, knock! “Just till Tuesday!”',
   'In the kennel: a paddling pool, six puppies and one shaggy mum. Knock, knock! “Just till Tuesday!”',
   'In the kennel: a drum kit, a paddling pool, six puppies and one shaggy mum. BANG! Knock, knock! “Just till Tuesday!”',

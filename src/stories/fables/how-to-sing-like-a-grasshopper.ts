@@ -22,22 +22,22 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'How to sing like a grasshopper, by Norbert. Helper: {name}.',
-  'Step one: find grasshoppers. They sing, zree-zree-zree!',
-  'Step two: ask their secret. Norbert only hears “dew.”',
-  'Step three: rub your leg like them. FLUMP!',
-  'Step four: eat only dew. His tummy goes GRUMBLE.',
-  'Step five: do NOT think about hay. Oh dear.',
-  'Step six: practise. His song is small and wobbly.',
-  'Step seven: do not fall over. Norbert falls over.',
-  'Little Tizzy asks, “Why are you only eating dew?”',
-  '{name} asks again. “We eat GRASS with dew!”',
-  'Norbert eats a big pile of hay. Munch, munch!',
-  'He sings. HEE-HONK! He is a donkey, and that’s fine.',
-  'At Talent Night, the grasshoppers are too quiet.',
-  '{name} says, “The song needs a big ending!”',
-  'Zree-zree-zree… HEE-HONK! Everyone claps and cheers!',
-  'Norbert writes a new guide: How to Be a Donkey.',
+  'This is Norbert the donkey. He wants to sing like a grasshopper. {name} helps him. But he sings HEE-HONK!',
+  'Step one: find some grasshoppers. Here are three! Zree-zree-zree! They sing so softly.',
+  'Step two: ask how they do it. “We eat grass with dew on it,” they say. Dew is little drops of water. Norbert only hears “dew”!',
+  'Step three: do what they do. They sing with their back legs! So Norbert lifts his leg. FLUMP! He falls down.',
+  'Step four: eat only dew. He licks some off a leaf. But that’s not food! His tummy goes GRUMBLE.',
+  'Step five: do NOT think about hay. Oh dear. Now he’s thinking about hay!',
+  'Step six: sing some more. But he’s so hungry that his song is very small. “Hee… honk?”',
+  'Step seven: don’t fall down. Norbert falls down. He’s too hungry to stand up!',
+  'Tizzy the grasshopper hops on his nose. “Why are you only eating dew?” “You told me to!” says Norbert.',
+  '“What did you tell him?” asks {name}. “We said GRASS, with dew on it!” they say. “We eat grass!”',
+  'Oh! So Norbert eats a big pile of hay. Munch, munch! Now he feels better.',
+  'He sings again. HEE-HONK! It’s loud. He doesn’t sound like a grasshopper. He’s a donkey, and that’s okay!',
+  'That night there’s a big show. The grasshoppers sing. But they’re so quiet that nobody can hear them!',
+  '{name} has an idea. “Your song needs a big, loud ending. Norbert can do that!”',
+  'Zree-zree-zree… HEE-HONK! Now everybody can hear it. They all clap and cheer!',
+  'So Norbert has a new plan. Step one: eat your hay. Step two: be a donkey!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

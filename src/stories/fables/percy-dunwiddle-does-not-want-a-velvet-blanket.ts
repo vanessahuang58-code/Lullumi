@@ -22,22 +22,22 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'This is Percy the donkey. He carries turnips. It is fine.',
-  'This is Velveteen the royal horse. He has a velvet blanket.',
-  'Percy keeps score on the wall. Velveteen: 47. Percy: 1.',
-  '{name} brings thistles for supper. “Again,” says Percy. Yum.',
-  'Percy carries cakes for Velveteen. He eats a thistle instead.',
-  'Percy tries a curtain and a mop. He falls over. It is fine.',
-  'Toot! A parade! Velveteen puts on heavy, shiny armour.',
-  'It rains. Velveteen marches round and round. Clank. Drip.',
-  'Percy is in his warm, dry straw. He looks at his tally.',
-  'Late at night Velveteen comes back. Soggy. Shivery. Clank.',
-  '{name} takes off the armour and pulls out a pebble.',
-  '“You are lucky, Percy,” says Velveteen. “Hmph,” says Percy.',
-  'Percy adds to his score. Straw. Rain on the roof. {name}.',
-  'Percy shares a thistle. Velveteen says, “Yuck.” More for Percy.',
-  'Percy shoves over. There is room in the straw for two.',
-  'Percy does not want a velvet blanket. Goodnight, {name}.',
+  'This is Percy. He’s a donkey who works at a castle. He carries turnips up the hill. “It’s fine,” he says.',
+  'This is Velveteen. He’s the king’s horse. He has a soft, fancy blanket. Percy says he doesn’t want one. (But he does!)',
+  'Percy counts all the nice things they each have. He writes it on the wall. Velveteen has 47. Percy has just 1.',
+  '{name} takes care of Percy. For supper, {name} brings him thistles. “Thistles again,” says Percy. They’re prickly, but they taste so good!',
+  'Percy carries cakes and carrots up the hill. They’re all for Velveteen! Percy eats a thistle. “I like these more,” he says.',
+  'Percy tries to be fancy too. He puts on a curtain for a blanket. He trips on it, and he falls down. “It’s fine.”',
+  'Toot! There’s a big parade today! So Velveteen has to wear armour. That’s a metal suit. It’s shiny, but so heavy.',
+  'Then it rains. Velveteen has to walk around the castle forty times! He’s all wet.',
+  'Where’s Percy? He’s in the barn, on his dry straw. He hears the rain on the roof. It’s nice here!',
+  'Velveteen comes back very late. He’s wet and cold, and he’s limping.',
+  '{name} takes the heavy suit off him. There’s a little stone stuck in his foot. {name} gets that out too. Percy holds the towel.',
+  '“You’re so lucky, Percy,” says Velveteen. “You don’t have to walk in the rain.” Percy never thought about that. “Hmph,” he says.',
+  'Percy goes back to his wall. He has more nice things than he thought! Warm straw. Quiet nights. And {name}.',
+  'He gives Velveteen a thistle. Velveteen tries it. “Yuck!” “Then there’s more for me,” says Percy.',
+  'Velveteen’s room is big and cold. So Percy moves over. Now there’s room in the warm straw for two.',
+  'Percy doesn’t want a fancy blanket. (This time, it’s true!) Goodnight, Velveteen. Goodnight, Percy. Goodnight, {name}.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

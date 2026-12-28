@@ -22,22 +22,22 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Parade day! {name} meets Mavis, a plain grey jackdaw.',
-  'Mavis, what will you wear? A blue peacock feather! Stick!',
-  'Mavis, what will you wear? A red parrot feather! Stick!',
-  'Mavis, what will you wear? A pink flamingo feather! Stick!',
-  'Mavis is so fancy! GRUMBLE! Here comes a hungry fox.',
-  '“Pretty bird, can you twirl?” Twirl! The blue feather flies off!',
-  '“Pretty bird, can you bow?” Bow! The red feather drops off!',
-  '{name} sees the fox eyeing the cheese. “Pretty bird, sing?”',
-  '“CAAAW!” Down drops the cheese. SNAP! The fox catches it.',
-  'Off floats the pink feather. “Mine!” say the birds. Poor Mavis.',
-  '“Mavis, what can YOU do?” asks {name}. “My glasses!” cries the judge.',
-  'Mavis spots something shiny in the fountain. Splash! Found them!',
-  '“The ribbon goes to Mavis, the bird with the sharpest eyes!”',
-  'GRUMBLE. “Pretty bird, can you twirl?” “Nice try, Fox!” says Mavis.',
-  '“If you’re hungry, just ask.” So the fox asks. They share.',
-  'Mavis, what will you wear? “My own grey feathers!” {name} cheers.',
+  'There’s a feather parade today! {name} meets Mavis. She’s a small gray bird. “I’m so plain,” she says.',
+  'Mavis, what will you wear? The peacock drops a blue feather. She sticks it on with candy!',
+  'Mavis, what will you wear? The parrot drops a red feather. She sticks that on too!',
+  'Mavis, what will you wear? The flamingo drops a pink feather. Stick! Now she’s so many colors!',
+  'Mavis looks so fancy! She has some cheese in her beak. GRUMBLE! Here comes a hungry fox.',
+  '“Pretty bird, can you twirl?” asks the fox. Mavis twirls around. Whoops! The blue feather falls off!',
+  '“Pretty bird, can you bow?” Mavis bows down low. Whoops! The red feather falls off!',
+  'The fox doesn’t look at the feathers. He looks at the cheese! {name} sees that. “Pretty bird, can you sing?”',
+  'Mavis opens her beak to sing. “CAAAW!” The cheese falls out! SNAP! The fox gets it. It was a trick!',
+  'The pink feather falls off too. “That’s mine!” say the other birds. They take their feathers back. Now Mavis is plain again.',
+  '“Mavis, what are YOU good at?” asks {name}. Mavis doesn’t know. “I lost my glasses!” calls the judge.',
+  'Nobody can find them. But Mavis always sees shiny things. There they are, in the water! Splash! She gets them!',
+  '“Mavis wins the prize!” says the judge. “She has the best eyes of all!” She didn’t need fancy feathers.',
+  'GRUMBLE! “Pretty bird, can you twirl?” asks the fox. Now he wants her candy! “No!” says Mavis. “You can’t trick me again!”',
+  '“I’m sorry,” says the fox. “I’m just hungry.” “Then just ask me,” says Mavis. So he asks, and she shares.',
+  'Mavis, what will you wear? “My own gray feathers!” In the sun, they shine like silver. {name} claps for her!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

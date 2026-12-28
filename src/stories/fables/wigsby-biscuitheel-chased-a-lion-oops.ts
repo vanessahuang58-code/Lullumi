@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name} and Wigsby the tiny donkey bake a cactus cake.',
-  'Sniff, sniff! A big lion pads over the dune. Eep!',
-  'Kazooley the rooster crows. KA-ZOOO-DOOO! The lion runs!',
-  '“He ran from ME!” Hee-HAW-hup! Kick! Splat goes the cake.',
-  'Wigsby chases the lion. Clip-clop, clip-clop! {name} runs too.',
-  'Far away, it is very quiet. The lion stops. He turns.',
-  'ROOOAAAR! Wigsby’s bandana blows away. Eep!',
-  'Wigsby runs home. Thud, thud! The lion follows.',
-  'KA-ZOOO-DOOO! The lion covers his ears. Oh! It was the crow!',
-  '{name} puts oven mitts on the lion’s ears. Ahhh. Quiet.',
-  '“Sorry,” says Wigsby. “It wasn’t me.” “I was only yawning,” says the lion.',
-  'Everyone eats cake. Kazooley crows. The lion smiles. Nom, nom!',
+  'Mix, stir, plop! {name} and Wigsby make a big cake. Wigsby is a very small donkey.',
+  'Sniff, sniff! A big lion smells the cake. He comes over the dunes to see. Dunes are hills of sand. Eep! Wigsby hides!',
+  'There’s a rooster here too. His name is Kazooley. When he crows, KA-ZOOO-DOOO! It’s so loud that it hurts the lion’s ears. He runs away!',
+  'But Wigsby thinks, “He ran away from ME!” Hee-HAW! He kicks up his feet. Splat! The cake lands on Kazooley.',
+  'So Wigsby runs after the lion. Clip-clop, clip-clop! “Wait, Wigsby!” yells {name}.',
+  'Now they’re far, far away. The lion stops. He turns around. He’s SO big!',
+  'ROOOAAAR! It’s so loud that Wigsby’s red scarf blows off! Eep! Now he’s scared.',
+  'Wigsby runs home as fast as he can! Thud, thud! The lion comes after him. He has something in his paw.',
+  'KA-ZOOO-DOOO! The lion stops. He puts his paws on his ears. “Oh!” says Wigsby. “He’s scared of the crow, not of me!”',
+  'The poor lion! His ears hurt. {name} puts two oven mitts on them. Now it’s quiet. “Ahhh,” says the lion.',
+  '“You dropped this,” says the lion. It’s the scarf! “I didn’t roar at you. I was just yawning!” “I’m sorry I chased you,” says Wigsby.',
+  'Nom, nom! They all eat the cake. Kazooley crows again. But the lion has his mitts on, so he just smiles!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

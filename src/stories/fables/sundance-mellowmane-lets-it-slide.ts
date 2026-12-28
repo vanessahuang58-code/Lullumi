@@ -20,20 +20,20 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name} meets Sundance, the coolest horse. “Swish your tail, no big deal!”',
-  'Plop! Grunwald the boar takes a mud bath in the pool. “No big deal.”',
-  'Next day, more mud. Splosh! “No big… deal?” sings Sundance.',
-  'Then mud splats on Sundance’s mane. “That’s IT!” he neighs.',
-  'He runs to Farmer Buckleby. “Help!” “First, a saddle,” she says. Buckle!',
-  '“And a bridle. And reins.” Buckle! Buckle! “Um… no big deal?”',
-  'They gallop to the pool. Grunwald grumbles off into the woods.',
-  '“Unbuckle me, please!” “Not yet,” says the farmer. “Now we work!”',
-  'Sundance pulls the cart. He pulls the plough. He sighs.',
-  '“A little mud was nothing,” says Sundance. “Now I’m not free.”',
-  '{name} finds Grunwald by a dried-up mud hole. “Sorry,” he says.',
-  '{name} and Grunwald dig a new mud bath. Grunwald ploughs with his snout!',
-  'The farmer unbuckles Sundance. Buckle, buckle, buckle. Free!',
-  'Now a little splash? Swish your tail. No big deal!',
+  '{name} meets Sundance the horse. He drinks at a clean pool. He doesn’t get mad. He sings, “Swish your tail, no big deal!”',
+  'Plop! Here comes Grunwald the boar. A boar is a wild pig. He takes a mud bath in the pool! “No big deal,” sings Sundance.',
+  'The next day, Grunwald comes back. Splosh! Now the water is even more muddy. “No big… deal?” sings Sundance.',
+  'The next day, SPLAT! Mud lands in Sundance’s hair. Now he’s mad! “That’s IT! He has to GO!”',
+  'He runs to the farmer. “Help me chase him away!” “Yes, I’ll help you,” she says. “But first, you need a saddle.” Buckle!',
+  '“And I need reins to hold on to.” Buckle! Buckle! Now she can ride him. “Um… no big deal?” says Sundance.',
+  'They run to the pool. Grunwald sees the farmer, and he goes away. Sundance has the pool all to himself!',
+  '“Thank you! You can take this off me now,” says Sundance. “Not yet,” she says. “I helped you. So now you work for me!”',
+  'Now he has to pull a heavy cart. He has to pull a plough, to dig up the field. He’s so tired.',
+  '“Grunwald just made a little mud,” says Sundance. “I got so mad about it. And now I’m not free.”',
+  '{name} finds Grunwald. His mud is all dried up. “I’m sorry,” he says. “I didn’t know you drink from that pool.”',
+  'So {name} helps him make a new mud bath. Then Grunwald digs up the whole field with his nose! He loves to dig.',
+  '“Now I have a boar who loves to dig!” says the farmer. So she takes everything off Sundance. Buckle, buckle! He’s free!',
+  'Now Grunwald has his own mud bath. Sometimes a little mud lands on Sundance. He just sings, “Swish your tail, no big deal!”',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
@@ -47,7 +47,7 @@ const step3: PageTexts = [
   'They gallop to the pool. Grunwald sees the farmer and trots off into the woods, grumbling. The pool is all theirs!',
   '“Thanks!” says Sundance. “Unbuckle me now, please.” “Not yet,” says the farmer. “I helped you. Now you help me.”',
   'Sundance pulls the cart. He pulls the plough. He carries turnips. She even buckles a bow on his tail. Sigh.',
-  'Sundance looks at all his buckles. “A little mud was nothing,” he says. “Now I’ve swapped my free days for straps.”',
+  'Sundance looks at all his buckles. “A little mud was nothing,” he says. “Now I’ve swapped my free days for straps.” It was such a small thing to get so cross about!',
   '{name} finds Grunwald by a dried-up, cracked mud hole. “My spa dried up,” he sniffs. “I didn’t know that pool was for drinking.”',
   'So {name} and Grunwald dig a new mud bath below the pool. Then Grunwald ploughs the farmer’s field with his strong snout!',
   '“A boar who loves digging!” says the farmer. She unbuckles Sundance. Buckle, buckle, buckle. Sundance is free again!',

@@ -22,22 +22,22 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'I am Lord Snoutley. I don’t do things. I have people.',
-  'But Wetherby has a day off. So I go boating alone.',
-  'I don’t row. {name} gives my boat a push.',
-  'Wind fills my parasol. The boat tips. SPLOSH!',
-  'I shout for the Lake Keeper. Up comes a giant turtle!',
-  '“Carry me to shore! I’ll give you a golden statue!”',
-  '“I’ll swim beside you. But you must kick too.” Kick? Me?',
-  'I promise three geese pearls. They tug. HONK! Splosh.',
-  'I wait for the shore to come to me. It doesn’t.',
-  '{name} shouts, “Pigs can swim!” I have never tried.',
-  'I’m drifting to the Muddy End, where the frogs laugh.',
-  'So I kick one leg. Oh! I move!',
-  'Kick, kick, paddle! I am very good at this!',
-  '{name} pulls me up. “You did the swimming,” says the turtle.',
-  'I have no statue. But I share my soggy bun.',
-  'I still have people. But on Tuesdays, I swim!',
+  'I’m Lord Snoutley. I’m a very fancy pig. I don’t do things by myself. Other people do them all for me!',
+  'Wetherby does everything for me. But today he has a day off! So I’m going out in a boat all by myself.',
+  'I don’t row. That’s work! I lie back with my umbrella and my cream buns. {name} gives my boat a push.',
+  'The wind blows my umbrella. It pulls the boat over! SPLOSH! I fall in the lake, and my buns float away.',
+  'I have a rubber ring, so I don’t sink. “Help!” I shout. Up comes a giant turtle! She takes care of the lake.',
+  '“Carry me out of here!” I say. “If you do, I’ll give you a gold statue of ME!”',
+  '“I won’t carry you,” she says. “But I’ll swim next to you. You have to kick your legs.” Kick? Me? No!',
+  'I ask three geese to pull me out. HONK! They pull me up a little. But I’m too heavy. SPLOSH! Down I go.',
+  'So I just wait. Maybe the land will come to me! I wait and wait. But it doesn’t come.',
+  '“Pigs can swim!” shouts {name}. Can they? I don’t know. I’ve never tried. Someone else always does things for me!',
+  'Now the water is taking me to the muddy end of the lake. Frogs live there, and they laugh at everyone! Oh no!',
+  'So I have to try. I kick one leg. Oh! I moved! “Do it again,” says the turtle. She swims right next to me.',
+  'Kick, kick, splash! Look at me go! I can swim! I’m very, very good at it!',
+  '{name} helps me get out. “Thank you, Turtle!” I say. “I only swam next to you,” she says. “You did it by yourself!”',
+  'I don’t really have a gold statue. So I give her my last cream bun. It’s all wet, but she likes it.',
+  'People still do lots of things for me. But every Tuesday, I swim. And I do that all by myself!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

@@ -20,20 +20,20 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name} visits a tall tree with three homes in it.',
-  'Up top, Hildegard the eagle counts her babies. One! Two!',
-  'Down low, Big Bramblina the pig digs and hums. Oom-pah!',
-  'In the middle, Inkerman the cat prints news. “Nothing happens!”',
-  'Psst, psst! Inkerman tells the eagle, “The pig will dig our tree down!”',
-  'Psst, psst! He tells the pig, “The eagle wants your piglets!”',
-  'Inkerman prints big news: TREE IN TERROR! He grins.',
-  'But nobody comes out. No post, no fish, no ink!',
-  'The tree goes quiet. Too quiet. Even Inkerman is sad.',
-  '{name} asks the eagle and the pig, “Who told you?” “Inkerman!”',
-  'They meet in the middle. “Are you digging?” “No!” “Are you snatching?” “No!”',
-  'Everyone looks at Inkerman. “Psst… I made it up,” he says.',
-  'He says sorry and prints new news: SORRY! PICNIC TODAY!',
-  'One, two… eight babies! Nobody whispers now. Everybody talks.',
+  '{name} comes to see a very tall tree. Three animals live in it, and they’re all friends.',
+  'Hildegard lives at the top. She’s an eagle. She counts her babies. “One! Two!”',
+  'Bramblina lives at the bottom. She’s a sow, a mama pig. She digs in the dirt, and hums a song.',
+  'Inkerman lives in the middle. He’s a cat, and he makes a newspaper. But he has no news. “Nothing ever happens here!”',
+  'So he makes something up! Psst, psst! He tells the eagle, “That pig is digging so much, the tree will fall down!”',
+  'Psst, psst! He tells the pig, “That eagle wants to take your babies!” It’s not true at all!',
+  'Now he has some news! He puts it in his newspaper. EVERYONE IS SCARED! He waits for them to come and read it.',
+  'But nobody comes out. The eagle won’t go and get the mail. The pig won’t dig. They’re both too scared!',
+  'It’s so quiet in the tree. Nobody hums, and nobody sings. Now even Inkerman is sad.',
+  '{name} goes to see the eagle and the pig. “Why are you scared?” They tell {name}. “Who told you that?” “Inkerman did!”',
+  'So they all meet in the middle. “Are you digging our tree down?” “No! Are you taking my babies?” “No!”',
+  'They all look at Inkerman. “Psst,” he says, very quietly. “I made it all up. I just wanted some news.”',
+  '“I’m sorry,” he says. Then he makes a new newspaper. It says, I MADE IT UP. I’M SORRY. COME TO A PICNIC!',
+  'They all come. The eight babies play together. Nobody whispers now. They just talk and laugh.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

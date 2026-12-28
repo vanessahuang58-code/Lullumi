@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Rosalie, the babysitter, wishes out loud. “I wish, I wish!” {name} laughs.',
-  '“Ugh, laundry! I wish someone would whisk me away!”',
-  'Knock, knock! A heron on roller skates. “Wish Post! STAMP!”',
-  '“Whisked away? Er, I only meant: carry this basket?”',
-  'Mabli from next door wishes: “Baby Fergal, grow up quick!”',
-  'STAMP! Fergal is still a baby, with a huge beard! “Goo.”',
-  'Rosalie wishes: “Everything I touch, follow me!” STAMP!',
-  'A sock follows her. A spoon. The cat. A cushion!',
-  'The gate! The bike! The washing line! “Help!”',
-  '{name} asks, “Can wishes go back?” “Say exactly what you mean.”',
-  '{name} helps write a careful wish. STAMP! Everything goes back, tidy!',
-  '“Next time, I’ll think first,” says Rosalie. “Biscuit, {name}?”',
+  'Rosalie is the babysitter. She makes wishes all day! “I wish this sock had a friend!” {name} laughs.',
+  'She picks up all the dirty clothes. “Ugh! I wish someone would take me far away from this mess!”',
+  'Knock, knock! It’s a heron on roller skates. “I’m from the Wish Post!” he says. When he goes STAMP, a wish comes true!',
+  '“Take me away?” says Rosalie. “Oh no! I didn’t mean it! Can you just help me carry this?” So he helps her.',
+  'Mabli comes over with Baby Fergal. “I want a wish too!” she says. “I wish Fergal would grow up fast!” STAMP!',
+  'Oh no! Fergal is still a baby. But now he has a big beard! “Goo,” he says.',
+  '“My turn!” says Rosalie. “I wish everything I touch would follow me! Then I can clean up fast!” STAMP!',
+  'She touches a sock. It follows her! Then a spoon, the cat and a cushion! They make a long conga line.',
+  'They go outside. She bumps into the gate, and a bike. Now they all follow her too! “Help!”',
+  '“Can we undo a wish?” asks {name}. “Yes,” says the bird. “But you have to say just what you mean.”',
+  '{name} and Rosalie think hard. They write, “Put everything back where it goes.” STAMP! It all goes back!',
+  '“Next time, I’ll think before I wish,” says Rosalie. Fergal’s beard is gone too! “Do you want a cookie, {name}?”',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

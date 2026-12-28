@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Dear {name}, please carry my letters. Mm-hm! Love, Pelly the hamster.',
-  'Dear Pelly, cold is the best. Agree? From Ulfred the yak.',
-  'Dear Ulfred, mm-hm! Cold is the best! Love, Pelly.',
-  'Dear Pelly, warm is best! From Sunniva the gecko. Dear Sunniva, mm-hm! Warm is best!',
-  'Dear Pelly, come up for porridge. Bring {name}. From Ulfred.',
-  'Dear Gecko, Pelly blew warm, then cold. Which is he? From Ulfred.',
-  'Dear Yak, Pelly told me he hates cold! From Sunniva.',
-  'Dear Pelly, which is it, cold or warm? From BOTH of us.',
-  'Dear Pelly, what do YOU like? Empty your cheeks first. Love, {name}.',
-  'Dear both, I like cold for sledging and warm for toes. Sorry! Pelly.',
-  'Dear Pelly, thank you. Now we know the real you. Party time!',
-  'Pelly blows hooo on his paws and ffff on his cocoa. Hooray!',
+  '“Dear {name}, I live between the cold side and the hot side of our planet. Please carry my letters! Mm-hm! Love, Pelly the hamster.”',
+  '“Dear Pelly, I live on the cold side. Cold is the best! Don’t you think so? From Ulfred the yak.” A yak is a big, furry animal.',
+  '“Dear Ulfred, mm-hm! Cold is the best! I love it! Love, Pelly.” Pelly says yes to everyone. That’s how he makes them happy.',
+  '“Dear Pelly, I live on the hot side. Warm is the best! From Sunniva the gecko.” “Dear Sunniva, mm-hm! Warm is the best! Love, Pelly.” Uh-oh!',
+  '“Dear Pelly, please come and eat with me on Tuesday. {name} can come too! We’ll have hot porridge. From Ulfred.”',
+  '“Dear Sunniva, Pelly says he loves cold. But he blew on his paws to make them warm! What does he really like? From Ulfred.”',
+  '“Dear Ulfred, that’s funny! Pelly told me that he doesn’t like cold at all! Let’s look at each other’s letters. From Sunniva.”',
+  '“Dear Pelly, we read all your letters! You told us two different things. Which one do you like, cold or warm? From Ulfred and Sunniva.”',
+  '“Dear Pelly, what do YOU like? Don’t say what they want to hear. Just tell the truth! Love, {name}.”',
+  '“Dear Ulfred and Sunniva, I like both! I like cold for sledding. I like warm for my toes. I’m sorry I didn’t say so. Love, Pelly.”',
+  '“Dear Pelly, thank you for telling the truth! Now we know what you really like. Let’s have a party! From Ulfred and Sunniva.”',
+  'First they go sledding in the cold. Then they warm up their toes. Everyone likes it, and Pelly likes it the most! {name} cheers.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
@@ -37,9 +37,9 @@ const step3: PageTexts = [
   'Dear {name}, Welcome to my Post Office on the Middle Stripe of Planet Ticklemoss. Please carry my letters! Agreeably yours, Pelly the hamster.',
   'Dear Pelly, Up here on the Cold Side, cold is best. Snow is best. Warm is soggy. Agree? Coldly (nicely), Ulfred the yak.',
   'Dear Ulfred, Mm-hm! Cold is THE best! I love cold! I always say so! Agreeably yours, Pelly. P.S. Sorry about the seed.',
-  'Dear Pelly, Down on the Hot Side, warm is best. Agree? Toastily, Sunniva the gecko. Dear Sunniva, Mm-hm! Warm is THE best! Agreeably, Pelly.',
+  'Dear Pelly, Down on the Hot Side, warm is best. Agree? Toastily, Sunniva the gecko. Dear Sunniva, Mm-hm! Warm is THE best! Agreeably, Pelly. Uh-oh! Now Pelly has said yes to both of them.',
   'Dear Pelly, Come up for porridge on Tuesday. {name} can come too. Please bring nothing warm. Coldly (nicely), Ulfred.',
-  'Dear Gecko, Pelly blew on his paws to warm them. HOOO. Then on his porridge to cool it. FFFF. Same mouth! Worried, Ulfred.',
+  'Dear Gecko, Pelly told me he loves cold. But he blew on his paws to warm them. HOOO. Then he blew on his porridge to cool it. FFFF. Same mouth! What does he really like? Worried, Ulfred.',
   'Dear Yak, Funny you ask. Pelly wrote that he HATES cold. Here is his letter. Send me yours. Toastily, Sunniva.',
   'Dear Pelly, We swapped letters. Which is it, cold or warm? Signed, Ulfred (cold) and Sunniva (warm). P.S. We write to each other now.',
   'Dear Pelly, I carried all your letters. What do YOU like? Not Ulfred. Not Sunniva. You. Love, {name}. P.S. Empty your cheeks first.',

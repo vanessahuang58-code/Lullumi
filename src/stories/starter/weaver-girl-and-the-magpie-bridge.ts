@@ -18,7 +18,7 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Mei lives high up above the clouds. She makes the sky, like you make a blanket! She makes pink mornings, gold nights and fluffy clouds. {name} and Lumi come to visit her.',
+  'Mei lives high up above the clouds. She makes the sky out of shiny thread, like a big blanket! She makes pink mornings, gold nights and fluffy clouds. {name} and Lumi come to visit her.',
   'But Mei is lonely. She works all day long and never plays. So one day, she slides down a rainbow to the grass below. {name} and Lumi slide down too!',
   'They meet a boy named Lang and his wise old ox. Lang takes care of the cows. He shows Mei how to whistle with a piece of grass. Mei laughs!',
   'Every day, Mei comes back to play. She and Lang pick flowers and watch fireflies. Now they are best friends!',

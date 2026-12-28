@@ -22,22 +22,22 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Tippet the goat flops on the lighthouse with {name}. Float on!',
-  'A wolf walks by. “Ha! You look like a banana!”',
-  '“You’re only brave up there, kid,” says the wolf.',
-  'Tippet and {name} carry moon buns down. Tippet flops to rest.',
-  'A wave fills his duck ring with sand. “Float on, goat on!”',
-  'A gull grabs a moon bun. Tippet just shrugs. Float on!',
-  'Oh no! The party boat sails off without them.',
-  'The wolf is back. “Give me those moon buns, kid!”',
-  'Tippet feels small. {name} sees a sign: PULL THE ROPE.',
-  '“Please pull the rope, Mister Wolf, so we can dance?”',
-  'BWAAAMP! The wolf loves it. Tippet and {name} dance.',
-  'Seals, boats and the lighthouse keeper all hear it!',
-  'Splash! The seals soak the wolf. “Bah! Too wet!”',
-  'Tippet stands on the pier. “Sorry I teased you, Mister Wolf.”',
-  '“Now THAT is brave,” says the wolf. Moon buns for all!',
-  'The wolf honks the foghorn. Tippet and {name} dance. Float on!',
+  '{name} and Tippet the goat are up in a lighthouse. Tippet never worries. He just says, “Float on, goat on!”',
+  'A wolf walks by, far down below. He has a yellow coat on. “Ha! You look like a banana!” yells Tippet.',
+  '“You’re just brave because you’re up there, kid,” says the wolf. “I can’t get you!”',
+  'There’s a party on a boat today. Tippet and {name} have to bring the moon buns. Tippet has on his swim ring. It looks like a duck!',
+  'Tippet lies down to rest. A wave fills his swim ring with sand! He doesn’t mind. “Float on, goat on!”',
+  'A seagull takes one of the buns! Tippet doesn’t mind that either. “We have lots more. Float on!”',
+  'He rests for too long. When he gets up, the party boat is leaving! They missed it. “Oops!”',
+  'Now they’re all alone. And here comes the wolf! “You’re not up in the lighthouse now, kid. Give me those buns!”',
+  'Now Tippet is scared. But {name} sees a sign by a big horn. It says, PULL THE ROPE. IT’S VERY LOUD!',
+  '“Okay, Mister Wolf,” says Tippet. “But can we have one dance first? Pull that rope to make some music!”',
+  'The wolf pulls it. BWAAAMP! He loves it! So he pulls it again and again. Tippet and {name} dance.',
+  'It’s so loud that everyone hears it! The seals hear it. The party boat hears it too, and it turns around!',
+  'Splash! The seals get the wolf all wet. “Stop! I’m too wet!” he says.',
+  'Now he’s cold and hungry. Tippet walks right up to him. “I’m sorry I was mean to you, Mister Wolf.”',
+  '“You said that down here, right next to me,” says the wolf. “Now THAT is brave!” So they give him a bun.',
+  'Now they’re all at the party. The wolf pulls the rope. BWAAAMP! {name} and Tippet dance. Float on, goat on!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

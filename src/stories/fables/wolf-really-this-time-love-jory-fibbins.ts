@@ -22,22 +22,22 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'A note: “WOLF!!! Come quick!!!” {name} the postie delivers it.',
-  'Everyone runs up the hill. A note says: “HA HA! Joke!!!”',
-  'Next day: “WOLF!!! Really!!!” Everyone runs up. No wolf again.',
-  'A letter: “Dear Auntie, I will dress as a sheep. Love, Wolstan.”',
-  'Jory writes: “Twenty sheep. No, wait. Twenty-one???”',
-  'A sign: “HELLO. I AM A SHEEP. BAA.” A grey tail pokes out.',
-  'Jory writes: “REAL WOLF!!! Eating the oatcakes!!! PLEASE!!!”',
-  'The village writes back: “Nice try, Jory.” Nobody comes.',
-  '{name} remembers the letter from “a sheep.” Sheep can’t write!',
-  'At Top Field, {name} spots a loose thread on one sheep.',
-  'A lamb pulls the thread. The costume unravels. A wolf!',
-  'A note: “Sorry. I was hungry and cold. From Wolstan.”',
-  'A note: “Sorry I fibbed. Only true notes now. From Jory.”',
-  'A reply: “We will believe you again, bit by bit.”',
-  'A sign: “Wolstan’s Woolly Jumpers. Real wolf. Real jumpers.”',
-  'Jory’s new note: “True news. {name} is the best postie.”',
+  '“WOLF!!! Come quick!!! From Jory.” Jory takes care of the sheep. {name} takes his note to the village.',
+  'Everyone runs up the hill to help! But there’s no wolf. Just a note: “HA HA! It was a JOKE!!! From Jory.”',
+  'The next day he writes, “WOLF!!! Really!!!” They all run up again. No wolf! Now they’re mad at Jory.',
+  '{name} has another letter. “Dear Auntie, I made some clothes that look like a sheep! From Wolstan.” Hmm. Who’s Wolstan?',
+  'Jory counts his sheep. He writes, “We have twenty sheep. But I just counted twenty-one???”',
+  'One sheep has a sign on: “HELLO. I AM A SHEEP. BAA.” But it has a long, gray tail!',
+  'It eats up all the oatcakes, very fast. Jory writes, “It’s a REAL WOLF!!! Please come!!!”',
+  'The village writes back, “Nice try, Jory.” They think it’s one more joke. So nobody comes.',
+  '{name} thinks about that other letter. It said it was from a sheep. But sheep can’t write! So it really IS a wolf!',
+  'Now {name} is up on the hill too. One of the sheep has a bit of wool hanging down.',
+  'A little lamb pulls on it. The wool comes off, more and more! And there’s a wolf! “Oh,” he says. “Hello.”',
+  'He writes a note: “I’m sorry I ate the oatcakes. I was hungry and cold. From Wolstan. I’m not a sheep.”',
+  'Jory writes a note too: “I’m sorry I made up a wolf. When he was real, nobody believed me. I’ll just write true things now.”',
+  'The village writes back, “Dear Jory, if you tell the truth, we’ll believe you again. And here’s a pie!”',
+  'Now there’s a new sign: “Wolstan makes warm sweaters! He’s a real wolf. You can pay him with oatcakes.”',
+  'Jory has a new note: “This is true! We have twenty sheep, one nice wolf, and {name}, who brings the best letters!”',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

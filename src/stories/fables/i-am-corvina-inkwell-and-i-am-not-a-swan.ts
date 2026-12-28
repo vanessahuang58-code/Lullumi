@@ -22,22 +22,22 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'I am Corvina Inkwell, a raven. Hello, {name}. KRUK!',
-  'Every night I watch the swans. So white. Hmph.',
-  'The swan says, “I was born white, dear.” I don’t believe her.',
-  'I move to the lake and wash fifty times a day.',
-  'Wrinkly toes. Pondweed dinner. Still black. Brrr.',
-  'New plan! I roll in pale moon-dust. Pfff! White-ish!',
-  'I copy a dove. “Coo-roo!” The doves let me in.',
-  'Doves go to bed at sunset. Coo… coo… yawn.',
-  'A dove tells a joke. KRUK-KRUK-KRAAA! Dust puffs off!',
-  '“You’re not a dove!” say the doves. “Doves only.”',
-  'At home, my family says, “Who’s that? Ravens only.”',
-  '{name} finds me on a lamppost. “Who do you miss?”',
-  'Pitter-patter, soft rain. The dust washes off. Black again!',
-  'I sing the night watch. “KRUK! All’s well!” They know me!',
-  'Granny snuggles me in. Being me fits best.',
-  'The stars shine on my black feathers. Goodnight, {name}.',
+  'I’m Corvina. I’m a raven, a large black bird. I can copy any sound! Hello, {name}. KRUK!',
+  'Every night I look at the swans. They’re so white and pretty. I look at my black feathers. Hmph.',
+  '“How did you get so white?” I ask a swan. “I was born this way, dear,” she says. Hmph!',
+  'It must be the water! So I go to live on the lake. I wash fifty times a day.',
+  'Now I’m cold. I have to eat plants from the lake. Yuck! And I’m still black.',
+  'So I have a new plan! I roll in white dust. Pfff! Now I look white.',
+  'Doves are white. I can sound like a dove. “Coo-roo!” So they let me in!',
+  'But doves go to bed so early! And they say “coo” all day long. Coo… coo… This is boring.',
+  'Then a dove tells a funny joke. I laugh my real laugh. KRUK-KRUK! All the dust flies off me!',
+  '“You’re not a dove!” say the doves. “Only doves can live here.” So I have to go.',
+  'I fly home to my family. But I still have some dust on me. “Who’s that white bird? Only ravens live here!”',
+  'I sit on a lamppost, all alone. {name} looks up at me. “Who do you miss?” asks {name}. I miss my family.',
+  'Then it rains, soft and slow. The rain washes off the dust. I’m black again!',
+  'I sing the song that my family sings at night. “KRUK! All’s well!” They know my voice! It’s me!',
+  'My granny gives me a hug. “We missed you,” she says. I tried to be a swan and a dove. But I like being me.',
+  'The stars look so bright next to my black feathers. Goodnight, {name}. KRUK.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

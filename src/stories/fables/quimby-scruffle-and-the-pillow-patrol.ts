@@ -20,20 +20,20 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Quimby the skinny wolf knows every star. His tummy rumbles.',
-  '“Hungry wolf at the fence!” chirps the lookout budgie. Squeak!',
-  'Pillow Patrol, fluff and roll! {name} rolls out too!',
-  'Snacks! “Join us,” says Commander Bunsby. “Three dinners a day!”',
-  'Cushions, bubble baths, warm toast. Quimby’s tail wags.',
-  'Quimby tries the patrol ribbon. It tickles. ACHOO!',
-  '{name} spots a flat ring in Bunsby’s fluffy neck fur.',
-  '“My collar. At night they clip my lead on.” Squeak.',
-  '“So you never see the stars?” “What are stars?”',
-  '“No, thank you,” says Quimby. “I’d rather be free.”',
-  'New mission! Operation Starlight! Bunsby needs to see the sky.',
-  'On the hill, Quimby names the stars. Bunsby squeaks with joy.',
-  'Every Friday, snacks for Quimby. Star lessons for the patrol!',
-  'Pillow Patrol, fluff and roll… and HOWL! Goodnight, {name}!',
+  'Quimby is a wolf. He lives out in the snow, and he knows all the stars. But he’s so hungry! Rumble, goes his tummy.',
+  'Some pets live in a big, warm house. A little bird looks out. “There’s a hungry wolf at the fence!” Squeak! goes the alarm.',
+  'They’re the Pillow Patrol. They help everyone! There’s a dog, a cat and a fish named Doctor Glubbs. And {name}! They have a trolley of snacks. “Fluff and roll!”',
+  'They bring him some food. “You can live with us!” says Bunsby. He’s the dog, and he’s the boss. “You’ll eat three times a day!”',
+  'Quimby looks at the house. It has soft pillows, and baths, and warm toast. He wags his tail!',
+  'Everyone in the patrol wears a ribbon. So Quimby puts one on. It tickles his nose. ACHOO! It lands in the fish bowl.',
+  '{name} looks at Bunsby’s neck. The fur is all flat there, in a ring. How did that happen?',
+  '“That’s from my collar,” says Bunsby. “They put me on a leash at night, so I can’t go past the gate.”',
+  '“So you never go out to see the stars?” asks Quimby. “What are stars?” asks Bunsby. He has never seen any!',
+  'Quimby gives the ribbon back. “Thank you, friends,” he says. “It’s so nice here. But I want to be free.”',
+  'The fish has an idea. “Let’s help Bunsby see the stars!” So {name} asks Grandma for a very, very long leash.',
+  'That night, Bunsby can walk all the way up the hill! Quimby shows him the stars. “That one looks like a bone!” Bunsby is so happy.',
+  'Now they meet every Friday. The patrol brings food for Quimby. And Quimby teaches them about the stars!',
+  'Quimby goes home. He’s full, and he’s free. “Pillow Patrol, fluff and roll!” they call. “And HOWL!” says Quimby. Goodnight, {name}!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

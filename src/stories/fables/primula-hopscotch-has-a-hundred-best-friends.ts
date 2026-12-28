@@ -20,20 +20,20 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Hi, {name}! Primula the hare has a hundred best friends.',
-  'Primula says yes to everyone. Everyone says, “Best friends forever!”',
-  'Galumph! Here come four huge, slobbery pups. SLURP! Thump-thump!',
-  '“Horse, carry me?” “Sorry, darling. My mane! Ask the bull.”',
-  '“Bull, help me?” “Busy napping. Ask the goat.” Thump-thump.',
-  '“Goat, help me?” “My knees are rattly. Ask the ram.”',
-  '“Ram, help me?” “Dogs make my wool frizz. Ask the calf.”',
-  '“Calf, help me?” “I’m too little! Ask a grown-up.”',
-  'A hundred friends, and nobody comes. Thump-thump. Breathe slow.',
-  'Creak! Grumpy Mr. Grubbage the badger opens his door. “In. Quick.”',
-  'Primula sees her fixed gate and her mended scarf. It was him!',
-  'The pups sniff at the door. {name} has an idea: a stinky slipper!',
-  '{name} throws it far. FETCH! Off the pups galumph. Phew!',
-  '“You’re a TRUE friend,” says Primula. “Hmph,” says Mr. Grubbage, smiling.',
+  'Hi, {name}! This is Primula. She’s a hare. She says she has a hundred best friends! But not grumpy Mr. Grubbage next door.',
+  'Primula helps everyone. She does their hair, and she pushes their carts. “We’ll be best friends forever!” they all say.',
+  'Uh-oh! Here come four huge puppies! They want to chase her and lick her. SLURP! Her heart goes thump-thump.',
+  'She runs to the horse. “Can you carry me away?” “Sorry, no,” says the horse. “You’ll mess up my hair. Ask the bull.”',
+  '“Bull, can you help me?” “I’m too busy,” he says. “I’m having a nap. Ask the goat.” Thump-thump.',
+  '“Goat, can you help me?” “My knees hurt today,” says the goat. “Ask the ram.” The puppies are getting closer!',
+  '“Ram, can you help me?” “No. Dogs make my wool all messy,” says the ram. “Ask the calf.”',
+  '“Calf, can you help me?” “I’m just a baby cow!” he says. “I’m too little. Ask a grown-up!” SLURP! Here they come!',
+  'She has a hundred friends, but nobody will help. Primula sits down. She’s all alone, and she’s scared. Thump-thump.',
+  'Creak! A door opens. It’s grumpy Mr. Grubbage, the badger from next door! “Come in,” he says. “Quick!”',
+  'She goes in. There’s her lost scarf! He fixed it for her. He fixed her gate too! He was helping her the whole time.',
+  'Sniff, sniff! The puppies are at the door. {name} has an idea. Dogs love stinky things. And Mr. Grubbage has a very stinky slipper!',
+  '{name} throws it far, far away. FETCH! All four puppies run after it. They’re gone. Phew!',
+  '“You helped me when it was hard,” says Primula. “You’re a TRUE friend.” “Hmph,” says Mr. Grubbage. But he’s smiling!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

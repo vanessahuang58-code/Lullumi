@@ -22,22 +22,22 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name} helps Imelda the eagle plan a picnic on top of the cliff.',
-  'Rafferty the kite swoops in. “I can carry the cake!” He floats up.',
-  '“I can carry the cake and the kettle!” He floats higher.',
-  '“The cake, the kettle and the cushions!” Higher still!',
-  '“The cake, the kettle, the cushions and the telescope!”',
-  '“The cake, the kettle, the cushions, the telescope and the tuba!”',
-  '“And a hippo in a hammock! And the MOON!” Imelda says, “Hired!”',
-  'Rafferty piles it all up: the cake, the kettle, the cushions…',
-  '…the telescope, the tuba and the hippo! Wobble, wobble…',
-  'TOPPLE! Everything splashes into the pond. The hippo loves it.',
-  '“I could carry the moon!” says Rafferty. “Really?” asks {name}.',
-  '“Just one blueberry,” he whispers. And down he floats, at last.',
-  '{name} has a plan. Everyone carries one true thing.',
-  'Up they go: a blueberry, a cake, a kettle, cushions, a telescope, a tuba!',
-  'At the top, the blueberry goes on the cake. Shooting stars!',
-  '“Next year, TWO blueberries!” says Rafferty. Up he floats, a tiny bit.',
+  '{name} and Imelda the eagle are planning a picnic. It’s at the top of a cliff. But all the things are down at the bottom!',
+  'Rafferty flies in. He’s a bird who likes to brag. “I can carry the cake!” And when he brags, he floats up!',
+  '“I can carry the cake AND the kettle!” he says. Now he floats a little higher.',
+  '“I can carry the cake, the kettle AND the cushions!” Now he’s even higher!',
+  '“I can carry the cake, the kettle, the cushions AND the telescope!” He’s so high now!',
+  '“I can carry the cake, the kettle, the cushions, the telescope AND the tuba!” Up, up, up!',
+  '“I can carry a hippo too! And the MOON!” Now he looks so tiny. “You can do it!” says Imelda. {name} isn’t so sure.',
+  'He comes down, and he puts it all in a big pile. There’s the cake, the kettle and the cushions…',
+  '…the telescope and the tuba! Then the hippo gets on top. That’s too much! Wobble, wobble…',
+  'CRASH! It all falls into the pond. Splash! The hippo loves it.',
+  '“I could still carry the moon!” says Rafferty. He floats up a little. “Really?” asks {name}.',
+  'Rafferty is quiet. “No,” he whispers. “I can carry one blueberry.” That’s the truth! So he floats back down.',
+  '{name} has a plan. “We’ll each carry something we really CAN carry!” Imelda takes the kettle. The hippo takes the cushions and the tuba.',
+  'Up they all go, with the cake and everything else. And Rafferty carries one blueberry!',
+  'At the top, he puts his blueberry on the cake. It’s just what it needed! Look, shooting stars!',
+  '“Next year, I’ll carry TWO blueberries!” says Rafferty. And he floats up, just a tiny bit.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

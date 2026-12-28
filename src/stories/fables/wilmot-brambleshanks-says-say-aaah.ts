@@ -21,21 +21,21 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Wilmot the wolf plants a marrow seed. “Now I’ll be a doctor!”',
-  'On Monday, one hen has hiccups. Wilmot plants her in a pot!',
-  'On Tuesday, two geese have sore throats. “Stand in the sun!”',
-  'On Wednesday, three pigs have tummy aches. “Roll in compost!”',
-  'On Thursday, four sheep are itchy. Snip, snip! Hedge shapes!',
-  'On Friday, Matilda the donkey and {name} see Wilmot coming.',
-  'He wants her turnovers! Matilda limps. “Ow! A thorn!”',
-  'Wilmot looks for the thorn. Tickle, tickle! Matilda’s hoof flicks!',
-  'SPLOOSH! Wilmot lands in the duck pond.',
-  '“No thorn,” he drips. “I’m a gardener, not a doctor.”',
-  'On Saturday, {name} finds Wilmot’s marrow. It is HUGE!',
-  'Wilmot says sorry. Out of the pot comes the hen.',
-  'On Sunday, everybody pushes the marrow to the fair.',
-  'Biggest marrow on the moon! Matilda shares a turnover.',
-  'Seven days. And on Monday, Wilmot is a gardener again.',
+  'Wilmot is a wolf who grows plants. He puts a big seed in the ground. Then he says, “Now I’ll be a doctor!”',
+  'On Monday, a hen comes. She has the hiccups. “I’ll plant you in a pot!” says Wilmot. That’s for plants, not hens!',
+  'On Tuesday, two geese come. It hurts when they talk. “Stand in the sun and grow!” says Wilmot.',
+  'On Wednesday, three pigs come. Their tummies hurt. “Roll in the dirt!” says Wilmot. That doesn’t help.',
+  'On Thursday, four sheep come. They’re itchy. Snip, snip! Wilmot cuts their wool into funny shapes, like he does with a bush.',
+  'On Friday, here come {name} and Matilda the donkey. They have five apple pies to sell. And here comes Wilmot!',
+  '“He’ll want my pies!” Matilda whispers. So she plays a trick. “Ow! There’s something sharp in my foot!”',
+  'Wilmot looks for it with a feather. Tickle, tickle! It tickles so much that Matilda kicks!',
+  'SPLOOSH! Wilmot lands in the pond. Now there’s a big leaf on his head!',
+  '“There was nothing in your foot!” he says. “No,” says Matilda. “I’m sorry,” he says. “I’m not a doctor. I just grow plants.”',
+  'On Saturday, {name} finds the plant from Wilmot’s seed. It’s a marrow. That’s a big green vegetable. It’s HUGE!',
+  'Wilmot says sorry to everyone. He helps the hen get out of the pot. He gives them all a vegetable.',
+  'On Sunday, there’s a fair. Everyone helps to get the big marrow there. Push, push!',
+  'It wins! It’s the biggest marrow on the moon! Matilda gives Wilmot a pie after all.',
+  'And on Monday? Now Wilmot just grows plants. That’s what he’s best at!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

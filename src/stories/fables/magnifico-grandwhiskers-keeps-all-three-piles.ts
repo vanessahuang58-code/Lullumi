@@ -20,25 +20,25 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '“Hello, {name}. I’m Magnifico the lion. This is MY book.”',
-  '“That’s Wanda, a wild donkey. She says ‘After you’ to everybody.”',
-  '“Sunfigs grow on that cactus. We’re partners!” “After you.”',
-  '“Watch me climb up. Ow! Ow! Don’t look!”',
-  'THWUMP! Wanda kicks the cactus. Figs rain down!',
-  '“Mine, I’m king. Mine, I’m partner. Mine, because ROAR.”',
-  '“That’s fair, {name}. Nod your head. Go on!”',
-  '“Did you say NO? La la la, I can’t hear you!”',
-  'Wanda takes a big breath. “Before you, actually.”',
-  '“I kicked the cactus. Look at the pictures, {name}!”',
-  '“Who drew these pictures? A lion would draw them better!”',
-  'The lion sits down. SQUELCH! Right on the figs!',
-  '{name} counts. “One for you, one for me.” Fair!',
-  '“After you!” “No, after YOU!” A lizard takes a fig.',
+  '“Hello, {name}. I’m Magnifico. I’m a lion, and I’m the king of the desert. Look at my rosettes, my pretty ribbons! This book is all about ME!”',
+  '“That’s Wanda. She’s a wild donkey. She’s so polite! She says ‘After you’ to everybody. She even says it to a cactus.”',
+  '“Sweet figs grow on top of this big cactus. Wanda and I will get them together. We’re partners!” “After you,” says Wanda.',
+  '“I’ll climb up and get them. Watch me! Ow! Ow! It’s so prickly! Don’t look, {name}. Look at the sky!”',
+  'THWUMP! Wanda kicks the cactus very hard. All the figs fall down! “I did that!” says Magnifico. (He didn’t.)',
+  'He makes three piles. “This one is mine, because I’m the king. This one is mine too. And so is this one, because… ROAR!”',
+  '“That’s fair, {name}. Say yes!” Wanda got no figs at all. She looks so sad. “After you,” she whispers.',
+  '“What? Did you say NO to a king?” asks Magnifico. “La la la! I can’t hear you!”',
+  '“Don’t say ‘after you’ this time,” {name} tells Wanda. So Wanda takes a big breath. “No!” she says. “I kicked the cactus!”',
+  '“It’s true!” she says. “Look back at the picture, {name}. The lion didn’t get the figs down. I did!”',
+  '“Who drew these pictures?” says Magnifico. “If a lion drew them, you would see ME kick the cactus!”',
+  'He’s so mad that he sits down hard. SQUELCH! He sat on the figs! Now he’s all sticky.',
+  '{name} makes two new piles. “One for you, one for you.” Now they each have the same. “That IS fair,” says Magnifico.',
+  '“After you,” says Magnifico. “No, after YOU!” says Wanda. And a little lizard runs off with a fig!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
 const step3: PageTexts = [
-  '“Ahem. Hello, {name}. I am Magnifico Grandwhiskers, King of the Two-Sun Desert. This is MY book. Admire my rosettes. Naturally.”',
+  '“Ahem. Hello, {name}. I am Magnifico Grandwhiskers, King of the Two-Sun Desert. This is MY book. Admire my rosettes. I gave them all to myself. Naturally.”',
   '“That is Wanda Kickwhistle, a wild donkey with stripy legs. She says ‘After you’ to everybody. Even to cactuses.”',
   '“Today we are partners. The sweetest sunfigs grow on top of the Great Prickle Cactus. Shake, partner!” “After you,” says Wanda.',
   '“Watch me climb up and pick them myself, {name}. Ow! Ow! Prickles! Don’t look. Look at the lovely sky instead.”',

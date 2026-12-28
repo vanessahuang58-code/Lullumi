@@ -21,21 +21,21 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Moxley the bison has seven gold coins in a tin.',
-  'Monday: Moxley counts one, two… seven! Sledging? “Not today!”',
-  'Tuesday: seven coins. Hot cocoa for the whole hill? “Not today!”',
-  'Wednesday: seven coins. His boot is soggy. Squelch. ACHOO!',
-  'Thursday: seven coins. A little stoat is watching from the snow.',
-  'Friday: the tin is empty. Zero coins! “ZERO!” shouts Moxley.',
-  '“What did you buy with them?” “Nothing! I counted them!”',
-  'Mrs Fluffage says, “Then count a pebble. It’s just as good.”',
-  'Saturday: one pebble. Then {name} sees tiny tracks in the snow.',
-  'The tracks lead to Snickett the stoat, holding a coin.',
-  '“Sorry,” says Snickett. He gives back all seven coins.',
-  '{name} asks, “Moxley, what are the coins really FOR?”',
-  'Sunday: “TODAY!” New boots, no squelch. Cocoa for everyone!',
-  'A long sledge. Some wool. A new roof. A broom for Snickett!',
-  'One pebble for counting. Wheee, down the hill with {name}!',
+  'Moxley is a very big bison. He has seven gold coins in a can. He has a hole in his boot too.',
+  'It’s Monday. He counts his coins. One, two… seven! “Do you want to go sledding?” “Not today!”',
+  'It’s Tuesday. Seven coins. He could buy hot cocoa for everyone. “Not today!”',
+  'It’s Wednesday. Seven coins. His foot is wet and cold. He could buy new boots. “Not today!” ACHOO!',
+  'It’s Thursday. Seven coins. Snickett is watching him from the snow. He’s a small animal called a stoat.',
+  'It’s Friday. Moxley opens the can. There are no coins in it! “ZERO!” he yells.',
+  '“What did you buy with them?” asks Mrs Fluffage the alpaca. “Nothing!” says Moxley. “I just counted them!”',
+  'She puts a stone in his can. “Then count this,” she says. “If you never use it, it’s just as good.”',
+  'It’s Saturday. He counts the stone. One. Then {name} sees tiny tracks in the snow. Someone walked there!',
+  'They go to the place that sells cocoa. There’s Snickett, with the coins! “Seven cocoas, please!”',
+  '“I’m sorry,” says Snickett. “I took them, because you never used them.” He gives all seven back.',
+  'Moxley wants to hide them again. “Moxley,” asks {name}, “what are the coins FOR?” Moxley thinks and thinks.',
+  'It’s Sunday. “TODAY!” says Moxley. He buys new boots. His feet are dry! He buys cocoa for everyone.',
+  'He buys a long sled too, and a new roof. And he buys a broom for Snickett.',
+  'Now he has a stone to count. And everyone goes sledding! Wheee! Down the hill they go with {name}!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

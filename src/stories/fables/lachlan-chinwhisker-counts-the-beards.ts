@@ -21,21 +21,21 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name} visits Crumplecrag at bedtime. Lachlan the goat has a beard.',
-  'Every night he combs it. “One, two… one hundred!” Jingle!',
-  'The nanny goats shiver. Their chins are cold. Brrr.',
-  'Monday. Ishbel visits the Night Barber. Snip! One beard!',
-  'Tuesday. Two beards! “Hmph,” says Lachlan. “Beards are MINE.”',
-  'Wednesday. Three beards! Lachlan counts his combing very loudly and crossly.',
-  'Thursday. Four beards! Lachlan stomps up. “Make them stop!”',
-  '“A beard is just a beard,” says the heron kindly.',
-  'Friday. Five beards! Lachlan adds three bells. He tips over!',
-  'Saturday. Six beards. The wind howls. The kids can’t sleep.',
-  'Lachlan combs and counts softly. “One… two… three…” Eyes close.',
-  '{name} says, “They sleep when you count. Only you can!”',
-  'Sunday. Seven beards! “Cosy,” says Lachlan. “And mine is still mine.”',
-  'The heron wants a beard too. “Beards are for everybody!”',
-  '“Ten… nine… eight…” counts Lachlan. Goodnight, goats. Goodnight, {name}.',
+  '{name} goes to see some goats on a mountain. Only one goat has a beard. That’s Lachlan. He’s so proud of it!',
+  'Every night, he combs it. He counts out loud. “One, two… one hundred!” Then his bell goes jingle!',
+  'Ishbel and the other goats are girls. They have no beards, so their chins are cold. Brrr! They want warm beards too.',
+  'It’s Monday. Ishbel goes to see a heron who makes beards. Snip, snip! Now Ishbel has a beard!',
+  'It’s Tuesday. Now two girls have beards! “Hmph!” says Lachlan. “Only I can have a beard!”',
+  'It’s Wednesday. Now there are three beards! Lachlan is mad. He counts very, very loudly.',
+  'It’s Thursday. Four beards! Lachlan stomps up to the heron. “Stop it! My beard won’t be special anymore!”',
+  '“It’s just a beard,” says the heron. She’s kind. “It’s not what makes you special.” “Hmph!” says Lachlan.',
+  'It’s Friday. Five beards! So Lachlan puts lots of bells on his. Now it’s so heavy that he falls over!',
+  'It’s Saturday. Six beards! The wind is so loud tonight. The baby goats can’t sleep.',
+  'Lachlan is tired. So he combs his beard, and he counts softly. “One… two… three…” The babies close their eyes!',
+  '“You helped them fall asleep!” says {name}. “Nobody else can do that. That’s what makes you special!” Lachlan smiles.',
+  'It’s Sunday. Seven beards! “They do look warm,” says Lachlan. “And I still have mine.” He’s not mad now.',
+  '“Can I have a beard too?” asks the heron. “Yes!” says Lachlan. “Beards are for everybody!”',
+  'Now Lachlan counts for everyone at bedtime. “Three… two… one…” Goodnight, goats. Goodnight, {name}.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

@@ -22,22 +22,22 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Monday. Hopwell the grasshopper plays one LOUD song for {name}.',
-  'Up in the tree, Dame Hootalia the owl is sleeping. “Ahem!”',
-  'Tuesday. Two songs, with cymbals! The owl hides under a tea cosy.',
-  'Wednesday. Three songs! “Play softly,” says {name}. Hopwell can’t. Too loud!',
-  'Thursday. The owl smiles. “What a voice! Go to the Golden Hall!”',
-  'The Golden Hall is an old teapot. Nobody is there.',
-  '“Her words were too sweet,” says {name}. Hopwell feels silly.',
-  'Friday. “I’ll only play at night!” Now everyone wakes up.',
-  'A little bat hangs upside down. “Why play at night?”',
-  '“Be careful BEFORE, not after,” says the bat. “Now everyone’s awake.”',
-  'Saturday. Day is wrong. Night is wrong. Hopwell sighs.',
-  'At sunset, {name} sees the rabbits yawn and the owl wake up.',
-  'The owl says sorry. She knits him soft quiet mittens.',
-  'Sunday sunset. One soft song. One, two, three, four.',
-  'The day animals sleep. The night animals wake. Both smile.',
-  'One, two, three… {name} is asleep before four.',
+  'It’s Monday. Hopwell is a grasshopper. He has a drum, and he plays one LOUD song. {name} claps!',
+  'An owl is trying to sleep up in the tree. Owls sleep in the day. “Stop that noise!” she says.',
+  'It’s Tuesday. He plays two loud songs. He even has cymbals on his knees! CRASH! The owl pulls a hat down over her ears.',
+  'It’s Wednesday. He plays three loud songs! “Can you play softly?” asks {name}. He tries. But it’s still too LOUD.',
+  'It’s Thursday. The owl smiles at him. “You’re so good! Go and play at the Grand Golden Hall. It’s far away.”',
+  'Hopwell goes there. But it’s not a hall at all. It’s just an old teapot! Nobody is there. The owl tricked him!',
+  '“She was too nice,” says {name}. “She just wanted you to go away.” Hopwell feels silly.',
+  'It’s Friday. “Now I’ll only play at night!” says Hopwell. “Nobody can trick me then!” But he wakes everyone up!',
+  'A little bat hangs upside down. “Why are you playing at night?” she asks. “So nobody can trick me,” he says.',
+  '“You should think BEFORE someone tricks you,” says the bat. “It’s too late now. And you woke everyone up!”',
+  'It’s Saturday. He can’t play in the day, because the owl is asleep. He can’t play at night, because the rabbits are asleep. Hmm.',
+  'The sun goes down. {name} sees the rabbits get sleepy. And the owl is just waking up! “This is a good time to play!”',
+  '“I’m sorry I tricked you,” says the owl. She made him some soft mittens. They will make his drum quiet!',
+  'It’s Sunday. The sun goes down. Hopwell plays one soft song. One, two, three, four.',
+  'The rabbits fall asleep to the song. The owl wakes up to it. They both like it!',
+  '“One, two, three…” counts {name}. But {name} falls asleep before four!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

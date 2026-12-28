@@ -22,22 +22,22 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Hi, {name}! I’m Ringwald the raccoon. This is my how-to book.',
-  'Step 1: Have a hundred tricks. Mine are on my belt!',
-  'Step 2: Have a hundred friends. My Friend Book is full!',
-  'Pomona the cat has ONE trick. She says one word: “Climb.”',
-  'HONK! The Sudsington geese scrub anyone grubby. I am VERY grubby.',
-  'Step 3: Pick a trick. Pomona climbs. I can’t choose!',
-  'My fake bush gets scrubbed. My pogo stick goes SPLAT in a puddle.',
-  'Step 4: Call a friend! Sniffy the hedgehog says, “Sorry! Sneezing practice!”',
-  'Lady Reedalina the heron says, “Hide behind my leg!” It’s very thin.',
-  'Old Ponderby the tortoise says, “Come in my shell!” It’s too small.',
-  'Bubbles everywhere! A hundred tricks, a hundred friends, and no help!',
-  '{name} spots Pomona’s bendy tail, hanging down like a hook.',
-  'I grab it. Climb! Up I go. Safe!',
-  '“You’re not in my Friend Book,” I say. “Friend,” says Pomona.',
-  'The geese only wanted clean paws. Splish! Paws only. It’s nice!',
-  'New steps: one good trick, one true friend. And a picnic for three!',
+  'Hi, {name}! I’m Ringwald the raccoon. I made this book for you. It tells you how to get away from a bath!',
+  'Step 1: Have a hundred tricks. Mine are all on my belt! I have a pogo stick, a fake bush and a rubber duck.',
+  'Step 2: Have a hundred friends. I put them all in my Friend Book. If I need help, one of them will help me!',
+  'This is Pomona the cat. She lives next door. She has just ONE trick. She only ever says one word. “Climb.”',
+  'HONK! Here come three big geese with brushes. They wash anyone who’s dirty. And I’m VERY dirty!',
+  'Step 3: Pick a trick. “Climb,” says Pomona. She runs up a tree. But which trick will I pick? I have a fake bush, a pogo stick and lots more!',
+  'I hide in my fake bush. The geese wash the bush! I jump on my pogo stick. SPLAT! I fall in the mud.',
+  'Step 4: Ask a friend! “Can I hide here?” I ask the hedgehog. “Sorry!” he says. “I’m busy. I’m practicing my sneeze!”',
+  '“Hide behind my leg!” says a tall bird. But her leg is as thin as a straw! They can still see me.',
+  '“Hide in my shell!” says the tortoise. But only my head fits in there! There’s no room for the rest of me.',
+  'Step 5: Oh no, oh no! The geese are all around me! I have a hundred tricks and a hundred friends. But nothing helped!',
+  'Then {name} looks up at Pomona in the tree. Her long tail hangs down. “Ringwald! Grab the tail!”',
+  '“Climb,” says Pomona. I grab her tail, and I climb up. I’m safe! Her one good trick is better than all of mine.',
+  '“But you’re not even in my Friend Book,” I tell her. “Friend,” says Pomona. She’s the one who helped me!',
+  'The geese are sad. “We just wanted you to have clean paws for our picnic!” Oh! So I wash my paws. Splish! It’s nice!',
+  'Here are my new steps. Have one good trick. Have one good friend. Wash your paws. Now we can have a picnic!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

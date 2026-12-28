@@ -19,19 +19,19 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '“Today will be lucky!” says Murgatroyd. “Look where you’re going,” says Peeksie.',
-  'BONK! “Bad luck!” “That was a signpost, Murgatroyd.”',
-  'SPLOSH! “Bad luck again!” “Puddle. Your map is upside down.”',
-  '“OW! Luck, why do you hate me?” “I’m right HERE!”',
-  '“You’re the worst luck ever!” Peeksie’s spots droop. “Hmph.”',
-  '“I need a nap.” He lies by an old well. “Not THERE!”',
-  'He rolls closer in his sleep. “{name}, help! Wake him!”',
-  'The wombat wakes and sees the well. “EEK!”',
-  '“If you fell in, who would you blame?” “…You.” “Exactly.”',
-  'Now Murgatroyd tiptoes everywhere. “Is THAT a well?” “Daisy.”',
-  'PUFF! Peeksie flies into a dandelion. “Bad lu—” “Ha!”',
-  '{name} turns the map the right way up. The top!',
-  'The Teatime Comet! “Lucky!” “That one was a bit me.”',
+  'Murgatroyd is a wombat. Peeksie is a ladybug. They climb a hill with {name}. “I’ll be lucky today!” says Murgatroyd.',
+  'BONK! He looks at his big map, and he walks into a sign. “Bad luck!” “That’s not luck,” says Peeksie. “That’s a sign.”',
+  'SPLOSH! “Bad luck again!” “That’s a puddle,” says Peeksie. “And you’re holding your map upside down.”',
+  'He sits on some thorns. “OW! Why is my luck so bad?” “You didn’t look!” she says.',
+  '“It’s all because of you!” he yells. “You’re my bad luck!” Peeksie looks so sad. Hmph.',
+  '“I need a nap,” he says. He lies down by a deep, deep well. “Not THERE!” says Peeksie. Zzz.',
+  'He rolls over in his sleep. Now he might fall in! Peeksie is too small to stop him. “{name}, help!”',
+  'He wakes up, and he looks down into the well. It’s so deep! “EEK!”',
+  '“If you fell in, who would you be mad at?” asks Peeksie. “You,” he says. “Oh. But you just saved me! I’m sorry.”',
+  'Now he’s so careful! “Is that a well?” “No, that’s a flower.” “Is THAT a well?” “No, that’s my foot.”',
+  'Peeksie laughs. She’s not looking. PUFF! She flies right into a flower! “Bad lu…” “That’s not luck!” laughs Murgatroyd.',
+  '{name} turns the map the right way up. Now they know the way! They get to the top with no more bonks.',
+  'A shooting star flies by! “Lucky!” says Murgatroyd. Peeksie smiles. “That one was a little bit me,” she says.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

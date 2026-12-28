@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name} bakes glowing moon-buns at the night bakery.',
-  'Marjoram the cat must keep the mice away. She wants a nap!',
-  'She hangs on a peg like an apron. Little mice, what do you see?',
-  '“A twitchy tail!” She hides in a flour sack. Little mice, what do you see?',
-  '“A twitchy tail!” She curls up like a bun. Little mice, what do you see?',
-  '“A twitchy tail!” Marjoram flops down. Hmph!',
-  '“You fooled us once,” says Granny Crumbsy. “Not twice!”',
-  'GRRRUMBLE! A tummy! {name} asks, “Are you hungry?”',
-  '{name} puts a plate of crumbs by the mouse hole.',
-  'Marjoram curls up by the oven. Little mice, what do you see?',
-  '“A still tail! She is really asleep!” Nibble, nibble.',
-  'Purr, snore, shh. Goodnight, bakery. Goodnight, {name}.',
+  'It’s night. {name} helps to make buns at the bakery. They glow like the moon!',
+  'Marjoram the cat has to keep the mice away from the buns. The mice hide from her. So she wants to trick them.',
+  'She hangs on the wall like an apron! Little mice, what do you see?',
+  '“We see your tail move!” So she hides in a bag of flour. Little mice, what do you see?',
+  '“We see your tail move!” So she curls up like a big bun! Little mice, what do you see?',
+  '“We see your tail move!” Marjoram flops down. Hmph! She can’t trick them.',
+  '“You did trick us one time,” says Granny Mouse. “But now we always look for your tail!”',
+  'GRRRUMBLE! That’s a little mouse’s tummy. “Is that why you want the buns?” asks {name}. “Are you hungry?”',
+  '“Yes!” say the mice. So {name} puts some crumbs on a plate for them.',
+  'Marjoram is so tired. She curls up where it’s warm. Little mice, what do you see?',
+  '“Her tail is still! She’s really asleep!” So they come out and eat their crumbs. Nibble, nibble!',
+  'The mice are full, and the buns are safe. Purr, snore, shh. Goodnight, {name}.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
