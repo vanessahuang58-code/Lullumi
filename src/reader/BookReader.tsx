@@ -184,13 +184,11 @@ function BookFlow({
   const [metSteps, setMetSteps] = useState<ReadonlySet<number>>(() => new Set());
   /** Night: steps whose page the narrator has finished reading, pause included. */
   const [heardSteps, setHeardSteps] = useState<ReadonlySet<number>>(() => new Set());
-  /** Times the child asked to hear the page again. */
+  /** Night: times the child asked to hear the page again. */
   const [replay, setReplay] = useState(0);
 
   /** By day: 🔊 was tapped, so this page and each one after it is read until it's tapped off. */
   const [readingAlong, setReadingAlong] = useState(false);
-  /** By day: whether the page showing has been read to its end, or a tapped word cut it off. */
-  const [pageRead, setPageRead] = useState(false);
 
   const questions = night ? nightQuestions[modes.nightInteraction] : Infinity;
   const steps = bookSteps(story, { rest: night, questions });
@@ -229,7 +227,6 @@ function BookFlow({
 
   /** Shows a step; reaching the end finishes the book. */
   function goTo(step: number) {
-    setPageRead(false);
     setPlace({ at: 'step', step });
     if (steps[step]?.kind === 'end') finishBook();
   }
@@ -257,7 +254,6 @@ function BookFlow({
     const picks = [...progress.picks];
     picks[choice] = option;
     setProgress({ ...progress, picks });
-    setPageRead(false);
     setPlace({ at: 'step', step: at + 1 });
   }
 
@@ -364,7 +360,6 @@ function BookFlow({
 
   /** The narrator finished a page: the next one opens, and in Just-listen nights turns by itself. */
   function heard(at: number) {
-    setPageRead(true);
     if (!night) return;
     setHeardSteps(new Set(heardSteps).add(at));
     if (!listening || at + 1 >= shown.length) return;
@@ -413,12 +408,12 @@ function BookFlow({
   const inTheDark = lightsOffHere && (current === lastPageAt || (current > lastPageAt && finished));
   // At night the narrator reads every page aloud, except the one heard in the dark. By day it
   // starts with 🔊, and lets the child take a turn at reading.
-  const reads = night ? !inTheDark : readingAlong && !turning;
+  const along = readingAlong && !night;
+  const reads = night ? !inTheDark : along && !turning;
   const narration = reads ? currentText : undefined;
   // At night the next page waits until it has.
   const hearing =
     night && narration !== undefined && next !== undefined && !heardSteps.has(current);
-  const canStop = !night && narration !== undefined && !pageRead;
 
   // The page showing and the one after it, with `{name}` still in place.
   const soon = shown
@@ -472,7 +467,8 @@ function BookFlow({
             picture={book.pictures[moment.afterPage - 1]!}
             night={night}
             language={language}
-            readAlong={readingAlong && !night}
+            readAlong={along}
+            onStop={() => setReadingAlong(false)}
           />
         );
       }
@@ -556,16 +552,17 @@ function BookFlow({
           variant="ghost"
           tone="neutral"
           size="lg"
-          accessibilityLabel={canStop ? copy.stopReading : copy.readThisPage}
+          accessibilityLabel={
+            currentText !== undefined && along ? copy.stopReading : copy.readThisPage
+          }
           disabled={currentText === undefined}
           onPress={() => {
-            if (!night) setReadingAlong(!canStop);
-            setPageRead(false);
-            // Asked for again, the page starts over. At night it still waits for the narrator.
-            if (narration !== undefined && !canStop) setReplay(replay + 1);
+            // At night the narrator starts over, so the page still waits for it.
+            if (night) setReplay(replay + 1);
+            else setReadingAlong(!readingAlong);
           }}
         >
-          {canStop ? '⏹️' : '🔊'}
+          {currentText !== undefined && along ? '⏹️' : '🔊'}
         </Button>
         <Button
           variant={locked || hearing ? 'outline' : 'soft'}
@@ -634,7 +631,7 @@ function BookFlow({
 /**
  * Reads the page aloud whenever the page changes, settling as the time of day
  * and how far into the book it is call for.
- * Once it has finished, and after the settling pause, `onRead` runs; at once for a page cut off.
+ * Once it has finished, and after the settling pause, `onRead` runs.
  */
 function Narrator({
   time,
@@ -680,8 +677,7 @@ function Narrator({
         onDone: (how) => {
           if (!live) return;
           if (how === 'cut' && resumes) resumeWhenQuiet(1);
-          else if (how === 'cut') read();
-          else pause = setTimeout(() => live && read(), heardPauseMs);
+          else if (how === 'said') pause = setTimeout(() => live && read(), heardPauseMs);
         },
       });
     // A tapped word cut in: read the page again once the voice is quiet, or

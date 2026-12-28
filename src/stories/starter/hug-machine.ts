@@ -16,27 +16,27 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name} and Grandma build a robot called Bolt.',
-  'Dream’s kite is broken. Dream is sad.',
-  'Bolt tries a tickle attack. Dream is still sad.',
-  'Bolt fires a hundred balloons. Pop, pop!',
-  'Bolt tells a joke. Nobody laughs.',
-  'Bolt gives a mega hug. Too tight! Squish!',
-  'Dream cries harder. Bolt’s lights go dim.',
-  '{name} says, “Ask what she needs.”',
-  'Dream says, “Just sit with me.” So they do.',
-  'Bolt asks the cat. The cat says, “Tuna!”',
+  '{name} and Grandma build a robot called Bolt. Bolt wants to help everyone feel happy.',
+  'Dream’s kite is torn, and Dream is crying. “Beep!” says Bolt. “I will fix sad!”',
+  'Bolt has a plan. Plan A is to tickle Dream with ten wiggly arms! But Dream doesn’t want to be tickled. She is still sad.',
+  'So Bolt tries Plan B. A hundred balloons shoot out! Pop, pop! It is too loud! Dream covers her ears.',
+  'Plan C is to tell a joke. Nobody laughs. Dream is still sad.',
+  'Plan D is a giant hug! But the hug is too tight! Squish! “Ow!” says Dream.',
+  'Now Dream cries even more. Bolt’s lights go dim. “Beep… I made it worse,” says Bolt.',
+  '“You tried so hard,” says {name}. “But you didn’t ask Dream. Ask her what she needs.”',
+  'So Bolt asks. “Just sit with me,” says Dream. So they all sit with her, and she feels better. Then they fix the kite together.',
+  'Now Bolt always asks, “What do you need?” Bolt even asks the cat. The cat says, “Tuna!”',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
 const step3: PageTexts = [
   '{name} and Grandma build a little robot called Bolt. Bolt has blinky lights and wants to help everyone.',
   'In the garden, Dream the bunny is crying. Her favorite kite is torn. “Beep!” says Bolt. “I will fix sad!”',
-  'Bolt tries Plan A: a tickle attack! Ten wiggly arms tickle Dream. But she just cries harder.',
-  'Plan B: a balloon blast! A hundred balloons burst out of Bolt. Pop, pop, pop! Dream hides her ears.',
+  'Bolt tries Plan A: a tickle attack! Ten wiggly arms tickle Dream. But she doesn’t want to be tickled. She just cries harder.',
+  'Plan B: a balloon blast! A hundred balloons burst out of Bolt. Pop, pop, pop! It’s much too loud, so Dream covers her ears.',
   'Plan C: the joke machine! “Why did the robot cross the road?” Nobody laughs. Dream is still sad.',
   'Plan D: the MEGA HUG! Bolt squeezes Dream much too tight. Squish! “Ow!” says Dream.',
-  'Now Dream is sadder than ever. Bolt’s lights go dim. “Beep… I made it worse,” says Bolt.',
+  'Now Dream is sadder than ever. Bolt’s lights go dim. “Beep… I tried everything, and I made it worse,” says Bolt.',
   '{name} notices Dream keeps looking at her kite. “Bolt, before fixing, try asking what she needs.”',
   'Bolt asks. “I just want someone to sit with me,” says Dream. So they sit. Later, they fix the kite together.',
   'Now Bolt asks everyone, “What do you need?” Bolt even asks the cat. The cat says, “Tuna.”',

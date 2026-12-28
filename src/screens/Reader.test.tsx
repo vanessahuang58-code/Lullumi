@@ -431,27 +431,26 @@ describe('Reader', () => {
     expect(lastSaid()).not.toBe(first);
     next();
     expect(lastSaid()).toMatch(/\?$/);
-    fireEvent.click(screen.getByRole('radio', { name: /An umbrella/ }));
+    // Tapping the question's voice off ends it for the pages after too.
     fireEvent.click(screen.getByRole('button', { name: 'Stop reading' }));
     jest.mocked(Speech.speak).mockClear();
-    next();
+    fireEvent.click(screen.getByRole('radio', { name: /An umbrella/ }));
     expect(Speech.speak).not.toHaveBeenCalled();
   });
 
-  it('reads a page again by day, and leaves it when a tapped word cuts in', async () => {
+  it('can be tapped off by day after a page is read, and leaves a page a tapped word cut', async () => {
     jest.useFakeTimers();
     renderReader('collected-clouds');
     await openAs('Arya');
     fireEvent.click(screen.getByRole('button', { name: 'Read this page to me' }));
-    const page = lastSaid();
-    hearPage();
-    fireEvent.click(screen.getByRole('button', { name: 'Read this page to me' }));
-    expect(Speech.speak).toHaveBeenCalledTimes(2);
-    expect(lastSaid()).toBe(page);
     fireEvent.click(screen.getAllByRole('button', { name: /^Hear the word / })[0]!);
     act(() => jest.advanceTimersByTime(10_000));
+    expect(Speech.speak).toHaveBeenCalledTimes(2);
+    next();
+    hearPage();
+    fireEvent.click(screen.getByRole('button', { name: 'Stop reading' }));
+    next();
     expect(Speech.speak).toHaveBeenCalledTimes(3);
-    expect(screen.getByRole('button', { name: 'Read this page to me' })).toBeTruthy();
   });
 
   // Turns many pages, each a run of tappable words, so it needs longer than the default on CI.
@@ -473,7 +472,7 @@ describe('Reader', () => {
     cleanup();
     renderReader('night-the-stars-fell-down');
     fireEvent.click(await screen.findByRole('button', { name: /Keep reading/ }));
-    expect(await screen.findByText(words(/The giant smiles/))).toBeTruthy();
+    expect(await screen.findByText(words(/It was keeping my toes warm/))).toBeTruthy();
   }, 20_000);
 
   it('says a tapped word and shows its sound parts and meaning', async () => {

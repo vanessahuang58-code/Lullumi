@@ -46,6 +46,7 @@ export function Question({
   night,
   language,
   readAlong,
+  onStop,
 }: {
   readonly ask: string;
   readonly answers: readonly Answer[];
@@ -62,6 +63,8 @@ export function Question({
   readonly language: Language;
   /** Whether it is read aloud as soon as it shows, as the pages before it were. */
   readonly readAlong: boolean;
+  /** Its reading was tapped off. */
+  readonly onStop: () => void;
 }) {
   const copy = readerWords[language];
   const shown = usePagerIsActive();
@@ -86,7 +89,14 @@ export function Question({
         </View>
       ) : null}
       <View style={styles.askRow}>
-        <ReadAloudButton copy={copy} reading={reader.part !== undefined} onPress={reader.toggle} />
+        <ReadAloudButton
+          copy={copy}
+          reading={reader.part !== undefined}
+          onPress={() => {
+            if (reader.part !== undefined) onStop();
+            reader.toggle();
+          }}
+        />
         <Text role="body" accessibilityRole="header" aria-level={2} style={styles.ask}>
           {ask}
         </Text>

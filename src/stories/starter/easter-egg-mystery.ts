@@ -54,13 +54,13 @@ export default {
     },
     '4-5': {
       simple: [
-        "It's Easter morning in the magical meadow. {name} and Rosie Rabbit look around. Every single egg is gone!",
-        "{name} finds tiny chocolate footprints in the grass. “A clue!” says Rosie. “Let's follow them!”",
-        'Three baby chicks and a sleepy hedgehog come along. The hedgehog yawns and points. “That way.”',
+        "It's Easter morning in the magical meadow. {name} and Rosie Rabbit look for the Easter eggs. But every single egg is gone!",
+        "{name} finds tiny footprints in the grass. They are made of chocolate! “Easter eggs are chocolate,” says Rosie. “That's a clue! Let's follow them!”",
+        'Three baby chicks come to help. They ask a sleepy hedgehog, “Did you see who took the eggs?” The hedgehog yawns and points to the forest. “They went that way.”',
         'A squirrel is hiding something behind its back. Is it the eggs? No, just acorns! Everyone giggles.',
         'The chocolate footprints lead to a giant treehouse in an old oak tree. Up the ladder they climb!',
-        'Inside are three baby dragons, sitting on the eggs. “We found dragon eggs!” they say proudly.',
-        '“Those are Easter eggs,” says {name} kindly. The baby dragons help carry them all back.',
+        'Inside are three baby dragons, sitting on the eggs to keep them warm. “We found dragon eggs!” they say proudly.',
+        "“Those aren't dragon eggs. They are Easter eggs,” says {name} kindly. “Oops!” giggle the baby dragons. They help carry them all back.",
         'The Easter party begins! Everyone hunts for eggs, and the baby dragons wear bunny ears. Happy Easter!',
       ],
       harder: [

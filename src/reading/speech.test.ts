@@ -114,6 +114,11 @@ describe('say', () => {
     expect(onDone.mock.calls).toEqual([['said']]);
   });
 
+  it('has the device say a part of a word as it is written, not as it is listed', () => {
+    say('dow', { slow: true, recorded: 'win[dow]' });
+    expect(speak.mock.lastCall?.[0]).toBe('dow');
+  });
+
   it('gives slow words twice as long', () => {
     const onDone = jest.fn();
     say('cat', { slow: true, onDone });

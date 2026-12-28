@@ -63,14 +63,14 @@ export default {
     '4-5': {
       simple: [
         'At the end of Pumpkin Street stands a crooked old house with squeaky doors. Everyone says it’s haunted!',
-        'But inside live the silliest monsters ever. Frankie is shy and hiccups sparks. Boo-Boo is a fluffy ghost who is afraid of the dark.',
+        'But inside live the silliest monsters ever. Frankie is shy. When he hiccups, sparks pop out! Boo-Boo is a fluffy ghost who is afraid of the dark.',
         'Count Wiggly drinks strawberry juice. Mummy Mimi gets tangled in her bandages. Witchy Winnie’s spells never work right!',
-        'On Halloween night, a big storm blows out the magic pumpkin lantern. Without it, the house goes dark.',
+        'On Halloween night, a big storm blows out the magic pumpkin lantern. It is the only light in the house. Now it is dark!',
         'Knock, knock! {name} walks in, trick-or-treating. The monsters squeal and hide behind the sofa!',
-        '“Don’t be scared,” says {name}. “I love your house! Can I help you?”',
-        'The lantern needs a spark. {name} tells a funny joke, and Frankie laughs so hard he hiccups a spark right into it!',
-        'It needs a moonbeam too. Count Wiggly flies up with Mimi’s bandage, and Winnie catches a moonbeam with her mirror.',
-        'Last, it needs a happy giggle. {name} holds Boo-Boo’s hand in the dark, Boo-Boo giggles, and the lantern glows!',
+        '“Don’t be scared,” says {name}. “I love your house! Can I help you?” The monsters say, “We need three things to light our lantern.”',
+        'First, it needs a spark. {name} tells a funny joke, and Frankie laughs so hard he hiccups. Out pops a spark, right into the lantern!',
+        'Next, it needs a moonbeam. Count Wiggly flies up high, holding on to Mimi’s long bandage. Winnie holds up her mirror, and a moonbeam shines into it. Got it!',
+        'Last, it needs a happy giggle. Boo-Boo is too scared of the dark to giggle. So {name} holds Boo-Boo’s hand. Now Boo-Boo giggles, and the lantern glows!',
         'The monsters throw a party with pumpkin cookies. “Come back every Halloween, {name}!” they cheer.',
       ],
       harder: [

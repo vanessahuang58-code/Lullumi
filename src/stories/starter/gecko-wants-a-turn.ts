@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Psst. Hey. You! Yes, you. I’m Fig. See that tire swing?',
-  'Dotty the duckling is on it. Can I have a turn? Now?',
-  'Hmm. How about a deal? I’ll give you my sticky mango snack!',
-  'I’ll be good forever! I’ll even wash my tail!',
-  'Nobody lets a gecko swing. EVER. Flop. This is my big sad flop.',
-  'What’s that, {name}? A sand timer? For ME? Lick. (Geckos lick their eyes.)',
-  'When the sand runs out, it’s my turn? That’s FOREVER!',
-  'Okay. Big breath in, slow breath out. Let’s count to ten.',
-  'Look at my waiting tricks! Dotty is laughing. Waiting is… funny?',
-  'The sand is all down! MY TURN! Wheeeee!',
-  'Oh. Tuppy the kiwi is doing a big sad flop. That’s MY flop!',
-  'Tuppy, you go next. {name}, I’m a waiting expert now!',
+  'Psst. Hey. You! Yes, you. I’m Fig. I’m a gecko, a little lizard. See that tire swing? I want to swing on it.',
+  'But Dotty the duckling is on it now. She swings so slowly. Can I have a turn? Now?',
+  'Hmm. How about a deal? If I get a turn, I’ll give you my sticky mango snack!',
+  'No? Then I’ll be good forever! I’ll even wash my tail! Please?',
+  'Nobody ever lets a gecko swing. EVER. Flop. I’m lying down on the grass. This is my big sad flop.',
+  'Oh! What’s that in your hand, {name}? A sand timer? For ME? Lick. I’m licking my eyes to see it better. (Geckos do that.)',
+  'The sand falls down, bit by bit. When it is all at the bottom, it’s my turn? That will take FOREVER!',
+  'Okay. I can wait. Big breath in, slow breath out. Let’s count to ten. It helps!',
+  'Look at the tricks I can do while I wait! Dotty is laughing. Waiting is… kind of fun?',
+  'All the sand is at the bottom! That means it’s MY TURN! Wheeeee!',
+  'Oh. Who is that? Tuppy the kiwi bird wants a turn too. Tuppy is doing a big sad flop. That’s MY flop!',
+  'Tuppy, you can go next. Here is the timer. I’ll show you how to wait. I’m good at waiting now, {name}!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
@@ -39,7 +39,7 @@ const step3: PageTexts = [
   'Hmm. Okay. How about a deal? I will give you my sticky mango snack. It’s only been licked once.',
   'Or I’ll be good forever! I’ll tidy my rock! I’ll wash behind my tail! Just one tiny swing!',
   'Nobody EVER lets a gecko have a turn. Not in the whole history of swings. FLOP. This is my best sad flop.',
-  'What’s that, {name}? A sand timer? For ME? Lick. Sorry. Geckos clean their eyes with their tongues. It’s normal.',
+  'Oh! What’s that in your hand, {name}? A sand timer? For ME? Lick. Sorry. Geckos clean their eyes with their tongues. It’s normal.',
   'So when all the sand runs to the bottom, it’s my turn? But that will take FOREVER! Go faster, sand!',
   'Okay. Okay. Breathe in like smelling a flower. Breathe out like cooling soup. Count with me! One… two… all the way to ten!',
   'Look at my waiting tricks! And my sad-flop face at the sand! Dotty is laughing so hard. Waiting is kind of… funny?',

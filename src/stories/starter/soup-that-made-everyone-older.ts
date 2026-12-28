@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'It’s Seollal, New Year in Korea!',
-  'Min-jun bows low to Grandma and Grandpa.',
-  '“Eat this soup and you’re a year older!”',
-  'Min-jun wants to be big. “More soup!”',
-  'Slurp! Lumi has another bowl too.',
-  '“Five bowls! I’m ten now!” says Min-jun.',
-  'Oh dear. Two tummies are much too full!',
-  '{name} sees little cousin toss the sticks.',
-  'Everyone can play! Min-jun tosses. Mo!',
-  'Grandma hugs him. “You grow by being kind.”',
-  'Then everyone flies kites on the hill.',
-  '“Just half a bowl, please!” says Min-jun.',
+  '{name} and Lumi are in Korea with Min-jun. Today is Seollal, the first day of the new year!',
+  'The children bow low to Grandma and Grandpa. That is how they say, “Happy New Year! We wish you good luck!”',
+  'Then they eat soup with rice cakes in it. “On New Year’s Day, you eat this soup and you turn one year older!” says Grandma.',
+  'Min-jun wants to be big like his cousins. If one bowl makes him one year older, what will two bowls do? “More soup, please!”',
+  'Slurp! Min-jun eats bowl two. Slurp! He eats bowl three. Lumi has more soup too!',
+  '“I had five bowls!” says Min-jun. “I was five, so now I’m ten!” His big cousin laughs. “Ten-year-olds have to wash the dishes!”',
+  'Oh dear. Min-jun’s tummy is much too full. So is Lumi’s!',
+  'The big cousins are playing a game with sticks. Min-jun thinks he is too little to play. But {name} sees his cousin Ha-eun. She is only three, and she is playing!',
+  '“You don’t have to be big,” says Grandpa. “Everyone can play!” So Min-jun throws the sticks. It’s the best throw of all! Hooray!',
+  'Grandma hugs him. “Soup is yummy,” she says. “But you grow up by being kind and brave.”',
+  'Then they all fly kites on a hill. Min-jun helps little Ha-eun hold her string. That is very kind!',
+  'At dinner, there is more soup. “Just half a bowl, please!” says Min-jun. His tummy is still full!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
@@ -37,15 +37,15 @@ const step3: PageTexts = [
   'It’s Seollal, the Lunar New Year in Korea! Min-jun’s family wears bright, beautiful clothes called hanbok.',
   'The children bow low to Grandma and Grandpa and wish them lots of luck. This bow is called sebae.',
   'Then it’s time for rice cake soup. “Eat a bowl on New Year,” says Grandma, “and you’re one year older!”',
-  'Min-jun’s eyes go wide. The big cousins say he’s too little for their stick game. “More soup, please!”',
+  'Min-jun’s eyes go wide. The big cousins say he’s too little for their stick game. If one bowl makes him one year older, what will more bowls do? “More soup, please!”',
   'He eats a second bowl, then a third. Slurp, slurp! Lumi has another bowl too.',
-  '“Five bowls!” says Min-jun. “Now I’m ten!” His cousin laughs. “Ten-year-olds wash the dishes!”',
-  'Uh-oh. Min-jun’s tummy is as round as a drum, and so is Lumi’s. Nobody can eat one more bite.',
-  'Then {name} notices something. Little cousin Ha-eun is only three, and she is tossing the game sticks!',
-  '“Yut is for everyone!” says Grandpa. Min-jun tosses the four sticks. Mo! The best throw of all!',
+  '“Five bowls!” says Min-jun. “I was five, so now I’m ten!” His cousin laughs. “Ten-year-olds wash the dishes!”',
+  'Uh-oh. Min-jun’s tummy is as round as a drum, and so is Lumi’s. Nobody can eat one more bite. That’s a lot of soup!',
+  'The cousins start the stick game. Then {name} notices something. Little cousin Ha-eun is only three, and she is tossing the sticks too!',
+  '“The game is called yut, and yut is for everyone!” says Grandpa. Min-jun tosses the four sticks. Mo! The best throw of all!',
   'Grandma smiles. “Soup makes the number bigger. Being kind and brave is how you really grow.”',
   'In the afternoon, everyone flies kites on the hill. Min-jun helps Ha-eun hold her string.',
-  'At dinner, Grandma offers more soup. “Just half a bowl,” says Min-jun. “I’ll be six and a half!” Happy New Year, {name}!',
+  'At dinner, Grandma offers more soup. Min-jun’s tummy is still full. “Just half a bowl,” he says. “I’ll be six and a half!” Happy New Year, {name}!',
 ];
 
 /** Ages 4-5 challenging, ages 6-7 harder and ages 8-9 simple. */
