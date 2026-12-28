@@ -144,6 +144,7 @@ import boyStrapWizardStudent from '@/assets/avatar/kids/boy/strap-wizard-student
 import holdingJson from './holding.json';
 import { kidSheets } from './kid-sheets';
 import { type Box, type Kid, kidLayers } from './options';
+import { prizeArt } from './prizeArt';
 
 /**
  * Every top again without its open hand, and hands out of their pockets, in the
@@ -308,9 +309,9 @@ export function strapOver(kid: Kid, outfit: number) {
   return { source: straps[kid][outfit]!, box: boxes.straps[kid][name]! };
 }
 
-/** A held thing's sheet, and where it sits on the kid. */
-export function heldThing(kid: Kid, name: string) {
-  const source = held[kid][name];
-  const box = boxes.held[kid][name];
+/** A held thing's sheet, and where it sits on the kid. Another colour of it ("purse:Mint") sits the same way. */
+export function heldThing(kid: Kid, frame: string) {
+  const source = held[kid][frame] ?? prizeArt[frame]?.[kid];
+  const box = boxes.held[kid][frame.split(':')[0]!];
   return source && box ? { source, box } : undefined;
 }

@@ -21,6 +21,7 @@ from witch_hat import shape
 
 root = Path(__file__).resolve().parents[2]
 pieces = root / "assets/avatar/pieces"
+kids = root / "assets/avatar/kids"
 out = root / "assets/avatar/prizes"
 recipes = json.loads((Path(__file__).parent / "prize-colors.json").read_text())
 
@@ -89,6 +90,19 @@ def cover(rgb, recipe):
         pink = smooth(np.minimum((hue + 40) % 360, 70 - (hue + 40) % 360), 0, 10)
         part = part * (1 - pink * smooth(saturation, 0.16, 0.3) * smooth(value, 0.55, 0.7))
     return part
+
+
+def dye_held(sheet, recipe, color):
+    """A thing in a hand: only the last of its four frames shows it, with the hand's shade."""
+    height = sheet.height // 4
+    skin, thing = (
+        sheet.crop((0, i * height, sheet.width, (i + 1) * height)) for i in (2, 3)
+    )
+    dyed = dye(thing, recipe, color)
+    dyed.paste(thing, (0, 0), skin.getchannel("A"))
+    sheet = sheet.copy()
+    sheet.paste(dyed, (0, 3 * height))
+    return sheet
 
 
 def dye(image, recipe, color):
@@ -190,7 +204,7 @@ def paint(job):
         return
     if "-witch-" in file.name:
         image, _ = shape(kid, image)
-    dye(image, recipe, color).save(file, quality=88, method=4)
+    (dye_held if source.stem.startswith("held-") else dye)(image, recipe, color).save(file, quality=88, method=4)
 
 
 def slug(name):
@@ -211,6 +225,9 @@ def main():
                     for kid in ("girl", "boy")
                     if (pieces / f"{kid}-{painted}.webp").exists()
                 } or {"both": pieces / f"{piece}.webp"}
+                # The boy's bags hang from his closed fist, painted into the sheet.
+                if (fist := kids / "boy" / f"held-{frame}.webp").exists():
+                    sources = {"girl": pieces / f"{piece}.webp", "boy": fist}
                 for kid, source in sources.items():
                     file = f"{kid}-{piece}-{slug(name)}.webp"
                     jobs.append((source, kid, recipe, color, out / file))
