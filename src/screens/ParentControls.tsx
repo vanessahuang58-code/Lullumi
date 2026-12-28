@@ -1,152 +1,194 @@
 import { useSuspense } from '@data-client/react';
 import {
-  a11yState,
   Button,
   Card,
   Inline,
   Pressable,
+  Slider,
   Stack,
+  Switch,
   Text,
   useTheme,
 } from '@reactive/silk-native';
+import { Image } from 'expo-image';
 import { useState } from 'react';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
 
-import { MyHero } from '@/avatar/MyHero';
+import picture from '@/assets/books/super-sneeze/page-01.webp';
 import { getReaderSettings } from '@/reader/settings';
-import { GlowHeading } from '@/ui/GlowHeading';
+import { storyPages, storyVersion } from '@/stories/starter/reading';
+import sample from '@/stories/starter/super-sneeze';
+import { schoolGrades } from '@/words/grades';
 
-const modes = [
-  {
-    id: 'fun',
-    icon: '🎈',
-    name: 'Just for fun',
-    note: 'We read the stories. Your child just enjoys them.',
-  },
-  {
-    id: 'little',
-    icon: '🌱',
-    name: 'A little learning',
-    note: 'Tap words to learn them, and read a page out loud sometimes.',
-    ours: true,
-  },
-  {
-    id: 'learn',
-    icon: '🎓',
-    name: 'Learning',
-    note: 'Your child reads every page out loud and practices new words.',
-  },
-] as const satisfies readonly {
-  readonly id: string;
+/** The sample page's harder words, dotted as in a book. */
+const hardWords = /(sparkly|cinnamon|comet)/;
+
+const bookCounts = ['1', '2', '3', '4', '5', '6'];
+const gradeMarks = ['Pre', 'K', '1st', '2nd', '3rd', '4th', '5th'];
+
+/** One question with a slider: the answers sit under it, the picked one in color. */
+function Gauge({
+  question,
+  marks,
+  value,
+  onChange,
+  aside,
+}: {
+  readonly question: string;
+  readonly marks: readonly string[];
+  readonly value: number;
+  readonly onChange: (value: number) => void;
+  readonly aside?: string;
+}) {
+  const { accent } = useTheme().theme.semantic.color.tones;
+  return (
+    <Card padding="4" radius="lg">
+      <Stack gap="2">
+        <Text role="headingSm">{question}</Text>
+        <View style={{ paddingHorizontal: `${50 / marks.length}%` }}>
+          <Slider
+            accessibilityLabel={question}
+            min={0}
+            max={marks.length - 1}
+            step={1}
+            value={[value]}
+            onValueChange={([next]) => onChange(next ?? 0)}
+          />
+        </View>
+        <View style={styles.marks}>
+          {marks.map((mark, i) => (
+            <Pressable key={mark} onPress={() => onChange(i)} style={styles.mark}>
+              <Text
+                role="body"
+                tone={i === value ? undefined : 'secondary'}
+                style={[styles.center, i === value && { color: accent.text, fontWeight: '800' }]}
+              >
+                {mark}
+              </Text>
+            </Pressable>
+          ))}
+        </View>
+        {aside ? <Text role="body">{aside}</Text> : null}
+      </Stack>
+    </Card>
+  );
+}
+
+/** One thing a book can ask the child to do, on or off. */
+function OnOff({
+  icon,
+  title,
+  note,
+  on,
+  onChange,
+}: {
   readonly icon: string;
-  readonly name: string;
+  readonly title: string;
   readonly note: string;
-  readonly ours?: boolean;
-}[];
+  readonly on: boolean;
+  readonly onChange: (on: boolean) => void;
+}) {
+  return (
+    <Card padding="4" radius="lg">
+      <Inline gap="3" align="center" wrap="nowrap">
+        <Text style={styles.icon}>{icon}</Text>
+        <View style={styles.words}>
+          <Text role="headingSm">{title}</Text>
+          <Text role="body">{note}</Text>
+        </View>
+        <Text role="headingSm">{on ? 'On' : 'Off'}</Text>
+        <Switch accessibilityLabel={title} checked={on} onCheckedChange={onChange} />
+      </Inline>
+    </Card>
+  );
+}
 
-/** The few choices a parent sees: a mode, Autopilot and bedtime. */
+/** What a parent sets, beside a book page that changes with it. */
 export function ParentControls() {
   const { name } = useSuspense(getReaderSettings);
-  const [mode, setMode] = useState<string>('little');
-  const [books, setBooks] = useState(3);
+  const [aloud, setAloud] = useState(false);
+  const [repeat, setRepeat] = useState(true);
+  const [grade, setGrade] = useState(2);
+  const [books, setBooks] = useState(2);
   const phone = useWindowDimensions().width < 640;
-  const { accent, neutral } = useTheme().theme.semantic.color.tones;
+  const { accent } = useTheme().theme.semantic.color.tones;
+  const words = storyPages(sample, storyVersion(schoolGrades[grade]!, 'right'), name)[0]!;
   return (
-    <Stack gap="5">
-      <Inline gap="4" align="center" wrap="nowrap">
-        <MyHero show="face" size={72} />
-        <GlowHeading level="2" size="md">
-          How should {name} read?
-        </GlowHeading>
-      </Inline>
-
-      <Inline gap="3" wrap="wrap" align="stretch" accessibilityRole="radiogroup">
-        {modes.map((each) => {
-          const { id, icon, name: title, note } = each;
-          const picked = id === mode;
-          return (
-            <Pressable
-              key={id}
-              accessibilityRole="radio"
-              {...a11yState({ checked: picked })}
-              onPress={() => setMode(id)}
-              style={[
-                styles.mode,
-                phone && styles.row,
-                { borderColor: picked ? accent.solid : neutral.border },
-                picked && { backgroundColor: accent.subtle },
-              ]}
-            >
-              <Text style={styles.icon}>{icon}</Text>
-              <View style={phone ? styles.rowWords : styles.cardWords}>
-                <Text role="headingSm" style={!phone && styles.center}>
-                  {title}
-                </Text>
-                <Text role="body" tone="secondary" style={!phone && styles.center}>
-                  {note}
-                </Text>
-                {'ours' in each ? (
-                  <Text role="label" style={styles.ours}>
-                    ⭐ Our pick
-                  </Text>
-                ) : null}
-              </View>
-              {picked ? <Text style={styles.check}>✅</Text> : null}
-            </Pressable>
-          );
-        })}
-      </Inline>
-
-      <Card padding="4" radius="lg">
-        <Stack gap="1">
-          <Text role="headingSm">✨ Autopilot is on</Text>
-          <Text role="body">
-            {name} reads 1st grade words now. The words grow as {name} does.
+    <Stack gap="4">
+      <View style={phone ? styles.stacked : styles.beside}>
+        <View style={[styles.page, !phone && styles.half]}>
+          <Text role="label" style={styles.sampleTitle}>
+            What {name} will see
           </Text>
-        </Stack>
-      </Card>
-
-      <Card padding="4" radius="lg">
-        <Stack gap="3">
-          <Text role="headingSm">🌙 Bedtime</Text>
-          <Inline justify="between" align="center" gap="3" wrap="nowrap">
-            <Text role="body" style={styles.words}>
-              Night starts at
-            </Text>
-            <Button tone="accent" variant="outline">
-              7 pm
-            </Button>
-          </Inline>
-          <Inline justify="between" align="center" gap="3" wrap="nowrap">
-            <Text role="body" style={styles.words}>
-              Day starts at
-            </Text>
-            <Button tone="accent" variant="outline">
-              6 am
-            </Button>
-          </Inline>
-          <Inline justify="between" align="center" gap="3" wrap="nowrap">
-            <Text role="body" style={styles.words}>
-              Books each night
-            </Text>
-            <Inline gap="2" align="center" wrap="nowrap">
-              <Button tone="accent" variant="outline" onPress={() => setBooks(books - 1)}>
-                −
-              </Button>
-              <Text role="headingLg" style={styles.count}>
-                {String(books)}
+          <View>
+            <Image
+              source={picture}
+              contentFit="cover"
+              contentPosition="bottom"
+              style={phone ? styles.wide : styles.tall}
+            />
+            <Text style={styles.sound}>🔊</Text>
+          </View>
+          <Text role="body" style={styles.story}>
+            {words.split(hardWords).map((part, i) =>
+              i % 2 ? (
+                <Text key={i} style={[styles.story, styles.hard]}>
+                  {part}
+                </Text>
+              ) : (
+                part
+              ),
+            )}
+          </Text>
+          {repeat ? (
+            <View style={[styles.badge, { backgroundColor: accent.solid }]}>
+              <Text role="label" style={styles.onBadge}>
+                🔁 Repeat after me
               </Text>
-              <Button tone="accent" variant="outline" onPress={() => setBooks(books + 1)}>
-                +
-              </Button>
-            </Inline>
-          </Inline>
-        </Stack>
-      </Card>
-
+            </View>
+          ) : null}
+          {aloud ? (
+            <View style={[styles.badge, { backgroundColor: accent.solid }]}>
+              <Text role="label" style={styles.onBadge}>
+                🗣️ Your turn to read!
+              </Text>
+            </View>
+          ) : null}
+        </View>
+        <View style={[styles.gauges, !phone && styles.half]}>
+          <OnOff
+            icon="🔁"
+            title="Repeat after me"
+            note={`We say a few words, and ${name} says them back.`}
+            on={repeat}
+            onChange={setRepeat}
+          />
+          <OnOff
+            icon="🗣️"
+            title="Read out loud"
+            note={`${name} reads some pages out loud.`}
+            on={aloud}
+            onChange={setAloud}
+          />
+          <Gauge
+            question="How hard are the words?"
+            marks={gradeMarks}
+            value={grade}
+            onChange={setGrade}
+            aside={`✨ Autopilot is on. It moves this for you as ${name} grows.`}
+          />
+          <Gauge
+            question="How many books at bedtime?"
+            marks={bookCounts}
+            value={books}
+            onChange={setBooks}
+            aside="🌙 Bedtime is 7 pm to 6 am."
+          />
+        </View>
+      </View>
       <Inline justify="center">
         <Button variant="ghost" tone="neutral">
-          Change the details
+          More choices
         </Button>
       </Inline>
     </Stack>
@@ -154,24 +196,32 @@ export function ParentControls() {
 }
 
 const styles = StyleSheet.create({
-  mode: {
-    flexGrow: 1,
-    flexShrink: 1,
-    flexBasis: 180,
-    alignItems: 'center',
-    gap: 6,
-    paddingVertical: 16,
-    paddingHorizontal: 8,
-    borderWidth: 2,
-    borderRadius: 20,
+  stacked: { gap: 16 },
+  beside: { flexDirection: 'row', gap: 20, alignItems: 'stretch' },
+  half: { flex: 1 },
+  gauges: { gap: 14 },
+  page: { borderRadius: 20, padding: 14, gap: 12, backgroundColor: '#fff8e7' },
+  sampleTitle: { color: '#6b4f2a', textAlign: 'center' },
+  wide: { width: '100%', aspectRatio: 1.9, borderRadius: 12 },
+  tall: { width: '100%', aspectRatio: 1.15, borderRadius: 12 },
+  sound: {
+    position: 'absolute',
+    right: 10,
+    bottom: 10,
+    fontSize: 24,
+    lineHeight: 48,
+    width: 48,
+    borderRadius: 24,
+    textAlign: 'center',
+    backgroundColor: '#fff8e7',
   },
-  row: { flexDirection: 'row', flexBasis: '100%', gap: 14, paddingHorizontal: 16 },
-  rowWords: { flexShrink: 1, flexGrow: 1, gap: 2, paddingRight: 20 },
-  cardWords: { flexGrow: 1, alignItems: 'center', gap: 6 },
-  check: { position: 'absolute', top: 10, right: 12, fontSize: 18 },
-  icon: { fontSize: 36, lineHeight: 46 },
-  ours: { marginTop: 'auto', paddingTop: 6 },
+  icon: { fontSize: 28, lineHeight: 38 },
+  words: { flex: 1, gap: 2 },
+  onBadge: { color: '#ffffff' },
+  badge: { alignSelf: 'center', borderRadius: 999, paddingVertical: 6, paddingHorizontal: 14 },
+  story: { color: '#2b2140', fontSize: 19, lineHeight: 29 },
+  hard: { textDecorationLine: 'underline', textDecorationStyle: 'dotted', fontWeight: '700' },
+  marks: { flexDirection: 'row' },
+  mark: { flex: 1, alignItems: 'center', paddingVertical: 4 },
   center: { textAlign: 'center' },
-  words: { flexGrow: 1, flexShrink: 1 },
-  count: { minWidth: 32, textAlign: 'center' },
 });

@@ -70,7 +70,7 @@ export function GrownUps() {
   const hydrated = useHydrated();
   const [open, setOpen] = useState(false);
   return (
-    <SkyPage>
+    <SkyPage wide>
       <Screen.Screen options={{ title: 'Settings' }} />
       <Glass>
         <Stack gap="5">
