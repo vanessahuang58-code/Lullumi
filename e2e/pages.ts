@@ -4,7 +4,6 @@ export const pages = [
   'welcome',
   'dashboard',
   'stories',
-  'my-library',
   'avatar',
   'avatar?kid=girl',
   'avatar?kid=boy',

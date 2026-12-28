@@ -22,13 +22,11 @@ export const meterOverCorners = (width: number) => width < 640;
 
 /** A tall window's places, from the lowest on the left, over the top, to the lowest on the right. */
 const columns = [
-  [0.21, 0.52],
-  [0.21, 0.4],
-  [0.23, 0.285],
-  [0.5, 0.155],
-  [0.77, 0.285],
-  [0.79, 0.4],
-  [0.78, 0.52],
+  [0.23, 0.475],
+  [0.23, 0.315],
+  [0.5, 0.17],
+  [0.77, 0.315],
+  [0.77, 0.475],
 ] as const;
 
 /** The child on a planet with the places in an arch over them, the way Vanessa picked it (12-28). */

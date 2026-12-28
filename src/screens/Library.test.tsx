@@ -42,6 +42,7 @@ describe('Library', () => {
   beforeEach(() => {
     save('mode-settings', { choice: 'day' });
     mockSignedIn = false;
+    mockSetParams.mockClear();
   });
 
   it('shows every story on the shelf', () => {
@@ -136,18 +137,37 @@ describe('Library', () => {
   });
 
   it.each([
-    ['night', 'bedtime', 'daytime'],
-    ['day', 'daytime', 'bedtime'],
-  ] as const)('gives a signed-in family only the books of the %s', async (choice, mood, asked) => {
-    save('mode-settings', { choice });
+    ['night', 'bedtime', 'daytime', /Nighttime/, /Daytime · Zzz… until 6 am/],
+    ['day', 'daytime', 'bedtime', /Daytime/, /Nighttime · Zzz… until 6 pm/],
+  ] as const)(
+    'gives a signed-in family only the books of the %s',
+    async (choice, mood, asked, awakeTab, asleepTab) => {
+      save('mode-settings', { choice });
+      mockSignedIn = true;
+      renderLibrary(asked);
+      const awake = stories.filter((s) => s.mood === mood);
+      await act(async () => {});
+      await waitFor(() => {
+        expect(screen.getAllByRole('img', { name: /^Cover of / })).toHaveLength(awake.length);
+      });
+      expect(screen.getByRole('radio', { name: awakeTab }).getAttribute('aria-checked')).toBe(
+        'true',
+      );
+      fireEvent.click(screen.getByRole('radio', { name: asleepTab }));
+      expect(mockSetParams).not.toHaveBeenCalled();
+    },
+  );
+
+  it('puts books given a heart first, for their own time of day', async () => {
+    const [day, night] = (['daytime', 'bedtime'] as const).map((mood) =>
+      stories.find((s) => s.mood === mood)!,
+    );
+    save('favorites', { books: [day!.id, night!.id] });
     mockSignedIn = true;
-    renderLibrary(asked);
-    const awake = stories.filter((s) => s.mood === mood);
-    await act(async () => {});
-    await waitFor(() => {
-      expect(screen.getAllByRole('img', { name: /^Cover of / })).toHaveLength(awake.length);
-      expect(screen.queryByRole('radio')).toBeNull();
-    });
+    renderLibrary();
+    const row = await screen.findByLabelText('💜 My Favorites, 1 story');
+    expect(within(row).getByRole('link', { name: `Open ${day!.title}` })).toBeTruthy();
+    forget('favorites');
   });
 
   it('puts the chosen kind in the address', () => {

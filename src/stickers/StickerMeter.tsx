@@ -1,45 +1,82 @@
 import { useCache, useFetch } from '@data-client/react';
-import { Pressable, Text } from '@reactive/silk-native';
+import { Pressable } from '@reactive/silk-native';
 import { Link } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
 
 import { useSignedIn } from '@/account/useSignedIn';
-import { brand, playful, reward } from '@/theme/palette';
+import { brand, reward } from '@/theme/palette';
+import { Image } from '@/ui/Image';
 import { StarIcon } from '@/ui/StarIcon';
 import { fluid } from '@/ui/wide';
 
+import { stickerArt, stickerFriends } from './art';
 import { getStickers, pageStars, stickersPerPage } from './stickers';
 
 /**
  * The little meter at the top of a page: it fills with each sticker until ten
  * make a star, and opens the child's sticker page. Only for a family with an
- * account, as a visitor's stickers have no child to belong to. `big` also says
- * the count, for a page where it has room.
+ * account, as a visitor's stickers have no child to belong to.
  */
-export function StickerMeter({ big = false }: { readonly big?: boolean }) {
-  return useSignedIn() ? <Meter big={big} /> : null;
+export function StickerMeter() {
+  return useSignedIn() ? <Meter /> : null;
 }
 
-function Meter({ big }: { readonly big: boolean }) {
-  useFetch(getStickers);
-  const stickers = useCache(getStickers)?.stickers ?? [];
-  // It stays full until the tenth sticker is put on its page and wins the star.
-  const count = Math.min(stickersPerPage, stickers.length - pageStars(stickers) * stickersPerPage);
+function Meter() {
+  const { page, label } = useThisPage();
   return (
     <Link href="/stickers" asChild>
-      <Pressable
-        accessibilityRole="link"
-        accessibilityLabel={`${count} of ${stickersPerPage} stickers until your next star. Open my stickers`}
-        style={big ? { ...styles.meter, ...styles.bigMeter } : styles.meter}
-      >
-        <View style={[styles.track, big && styles.bigTrack]}>
-          <View style={[styles.fill, { width: `${(count / stickersPerPage) * 100}%` }]} />
+      <Pressable accessibilityRole="link" accessibilityLabel={label} style={styles.meter}>
+        <View style={styles.track}>
+          <View style={[styles.fill, { width: `${(page.length / stickersPerPage) * 100}%` }]} />
         </View>
-        {big && <Text style={styles.count}>{`${count} of ${stickersPerPage}`}</Text>}
         <StarIcon size={28} />
       </Pressable>
     </Link>
   );
+}
+
+/**
+ * The page being filled as ten stickers (Vanessa, 12-28): the ones won in
+ * color, the ones to come dim. It opens the sticker page.
+ */
+export function StickerRow() {
+  const { page, next, label } = useThisPage();
+  return (
+    <Link href="/stickers" asChild>
+      <Pressable
+        accessibilityRole="link"
+        accessibilityLabel={label}
+        style={{ ...styles.meter, ...styles.row }}
+      >
+        {Array.from({ length: stickersPerPage }, (_, i) => {
+          const { friend, gold } = page[i] ?? {
+            friend: stickerFriends[(next + i - page.length) % stickerFriends.length]!,
+            gold: false,
+          };
+          return (
+            <Image
+              key={i}
+              source={stickerArt[friend][gold ? 1 : 0]}
+              contentFit="contain"
+              accessible={false}
+              style={[styles.sticker, i >= page.length && styles.toCome]}
+            />
+          );
+        })}
+      </Pressable>
+    </Link>
+  );
+}
+
+/** The stickers on the page being filled, and how many the child has won in all. */
+function useThisPage() {
+  useFetch(getStickers);
+  const stickers = useCache(getStickers)?.stickers ?? [];
+  // It stays full until the tenth sticker is put on its page and wins the star.
+  const from = pageStars(stickers) * stickersPerPage;
+  const page = stickers.slice(from, from + stickersPerPage);
+  const label = `${page.length} of ${stickersPerPage} stickers until your next star. Open my stickers`;
+  return { page, next: stickers.length, label };
 }
 
 const styles = StyleSheet.create({
@@ -67,8 +104,9 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
     backgroundColor: reward.meterTrack,
   },
-  bigMeter: { height: 48, borderRadius: 24, gap: 10 },
-  bigTrack: { width: fluid(120, 16, 240) },
-  count: { fontFamily: playful, fontSize: 17, lineHeight: 22, color: brand.moonlight },
+  row: { height: 54, borderRadius: 27, gap: fluid(3, 0.8, 7), paddingLeft: 14, paddingRight: 14 },
+  sticker: { width: fluid(21, 7.2, 38), height: 38 },
+  // Dimmed without a CSS filter, which Safari draws badly.
+  toCome: { opacity: 0.28 },
   fill: { height: '100%', borderRadius: 7, backgroundColor: reward.star },
 });

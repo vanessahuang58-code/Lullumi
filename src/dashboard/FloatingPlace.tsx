@@ -19,7 +19,7 @@ const cloud = { width: 1.28, height: 0.92, middle: 0.47 };
 
 /**
  * One place to go: a turning galaxy at night and a cloud by day, with its name
- * glowing in the middle. A sleeping one is pale and says when it wakes.
+ * glowing in the middle.
  */
 export function FloatingPlace({
   place,
@@ -27,27 +27,20 @@ export function FloatingPlace({
   index,
   at,
   width,
-  wakes,
-  onAsleep,
 }: {
   readonly place: Floating;
   readonly time: TimeOfDay;
   readonly index: number;
   readonly at: Place;
   readonly width: number;
-  /** Only for a sleeping place: when it wakes, such as "7 pm". */
-  readonly wakes?: string;
-  readonly onAsleep: () => void;
 }) {
   const router = useRouter();
   const still = useReducedMotion();
-  const asleep = wakes !== undefined;
   const night = time === 'night';
   const letters = Math.max(17, width * 0.12);
   const symbol = letters * 1.75;
-  const small = Math.max(13, letters * 0.56);
   const height = width * 0.72;
-  const tilt = -14 + (index - 3) * 5;
+  const tilt = -14 + (index - 2) * 7;
   return (
     <Animated.View
       style={[
@@ -60,9 +53,9 @@ export function FloatingPlace({
     >
       <Animated.View style={[StyleSheet.absoluteFill, !still && up[index % up.length]]}>
         <Pressable
-          accessibilityRole={asleep ? 'button' : 'link'}
-          accessibilityLabel={asleep ? `${place.title}, asleep until ${wakes}` : place.title}
-          onPress={asleep ? onAsleep : () => router.push(place.href)}
+          accessibilityRole="link"
+          accessibilityLabel={place.title}
+          onPress={() => router.push(place.href)}
           style={styles.button}
         >
           {night ? (
@@ -104,7 +97,6 @@ export function FloatingPlace({
                   height: width * cloud.height,
                   top: height / 2 - width * cloud.height * cloud.middle,
                 },
-                asleep && styles.pale,
               ]}
             />
           )}
@@ -112,32 +104,17 @@ export function FloatingPlace({
             <Image
               source={place.icon[time]}
               accessible={false}
-              style={[
-                { width: symbol, height: symbol, marginBottom: letters * -0.22 },
-                asleep && styles.dim,
-              ]}
+              style={[{ width: symbol, height: symbol, marginBottom: letters * -0.22 }]}
             />
             <Text
               style={[
                 styles.name,
                 { fontSize: letters, lineHeight: letters * 1.24 },
                 lettering(time, letters, place.glow),
-                asleep && styles.dim,
               ]}
             >
               {place.title}
             </Text>
-            {asleep && (
-              <Text
-                style={[
-                  styles.name,
-                  { fontSize: small, lineHeight: letters * 0.8 },
-                  lettering(time, small, place.glow),
-                ]}
-              >
-                {`Zzz… ${wakes}`}
-              </Text>
-            )}
           </View>
         </Pressable>
       </Animated.View>
@@ -180,11 +157,9 @@ const styles = StyleSheet.create({
   arms: { flex: 1 },
   middle: { flex: 1, transform: [{ scale: 0.6 }], opacity: 0.75 },
   button: { flex: 1, alignItems: 'center', justifyContent: 'center' },
-  // Room for the light round the letters.
-  words: { alignItems: 'center', width: '130%' },
+  // A long name takes two lines, so it stays on its cloud.
+  words: { alignItems: 'center', width: '92%' },
   name: { fontFamily: playful, fontWeight: 700, textAlign: 'center' },
-  dim: { opacity: 0.78 },
-  pale: { opacity: 0.6 },
 });
 
 const turn = css.keyframes({
