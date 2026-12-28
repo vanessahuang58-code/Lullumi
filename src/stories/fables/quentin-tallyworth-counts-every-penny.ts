@@ -32,7 +32,7 @@ const step2: PageTexts = [
   'It’s Friday. “You can stay home tomorrow, Marlowe,” says Quentin. “Why?” asks Marlowe. Quentin won’t say.',
   'It’s Saturday. Quentin goes out all alone. He finds the biggest melon ever! There’s a sticky net on it.',
   'He pushes and pushes. The melon rolls back on his tail! Now he’s stuck in the sticky net.',
-  '{name} finds him there. He can’t get out! “Um,” says Quentin. “Can you help me, please?”',
+  '{name} finds Quentin there. He can’t get out! “Um,” says Quentin. “Can you help me, please?”',
   'Here comes Marlowe. The flowers tickle his nose. AAH-HUMPH-CHOO! His sneeze blows the net away!',
   '“I’m sorry,” says Quentin. “I wanted more pennies than you.” Marlowe gets out his secret jar.',
   'It’s Sunday, and it’s Quentin’s birthday! Marlowe used his pennies to buy him a present. It’s big, heavy boots!',

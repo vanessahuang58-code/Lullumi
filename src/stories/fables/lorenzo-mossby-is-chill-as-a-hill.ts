@@ -26,7 +26,7 @@ const step2: PageTexts = [
   'Then two geese come to talk to him. Honk, honk! They eat his clover too. Munch, munch. There’s not much left now!',
   'Nurse Purrkins the cat comes to look at his foot. She eats up all his clover cakes! “Chill as… a hill,” says Lorenzo.',
   'Now the clover is all gone. There’s nothing left for Lorenzo to eat! His tummy goes GRRRUMBLE!',
-  '{name} sees it. They all came to eat his food! Only Dibs the mole helped. She’s tiny, and she brings him water.',
+  '{name} sees it. They all came to eat Lorenzo’s food! Only Dibs the mole helped. She’s tiny, and she brings him water.',
   '“Do you feel better?” asks the cat. Lorenzo is still calm. “I’ll feel better when you all stop eating my food,” he says.',
   '“Oops!” they say. “You never told us that you minded! We’re sorry.” “I’m not mad,” says Lorenzo. “But I’m so hungry.”',
   'They all run home. Then they come back with carrots for him, and with seeds. They plant them, so his clover will grow again!',

@@ -36,7 +36,7 @@ const step2: PageTexts = [
   'Now it’s bedtime. But the party was so loud that the babies can’t sleep. They’re wide awake!',
   'Zibba dances for them. Jingle, jingle! But the babies get up and dance too. Now they’re even more awake!',
   'One baby mouse is asleep. She’s up on Hushford’s back! She slept all through his dance. {name} has an idea.',
-  '{name} goes to find him. “Hushford, can you walk?” “Walking is not dancing,” he says. “I know,” says {name}. “Just walk.”',
+  '{name} goes to find Hushford. “Can you walk?” “Walking is not dancing,” he says. “I know,” says {name}. “Just walk.”',
   'The babies climb up on his back. Hushford walks. Sway, sway. It’s like a cradle! One baby is asleep. Then two. Then three.',
   'Zibba climbs up to see. Now she’s asleep too. The old tortoise climbs up, very slowly. She falls asleep too.',
   '“I could do that,” says Hushford softly. And he could! Goodnight, {name}.',

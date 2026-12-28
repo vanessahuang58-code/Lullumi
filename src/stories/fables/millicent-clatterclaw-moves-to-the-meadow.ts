@@ -29,7 +29,7 @@ const step2: PageTexts = [
   'It’s Thursday. She picks lots of strawberries, and she makes a big red heart. She’s red too! She sits down right in it.',
   'That night, Grimsby comes. He’s an old fox who can’t see well. He picks up a big strawberry. NIP! It’s Millicent!',
   '“You should live by the sea,” says Grimsby. It’s Friday. Millicent is sad. “What do you miss?” asks {name}.',
-  'That night, {name} brings her a big shell. It sounds just like the waves. Hush, hush. Now she misses home even more.',
+  'That night, {name} brings Millicent a big shell. It sounds just like the waves. Hush, hush. Now she misses home even more.',
   'It’s Saturday. “I want to go home,” says Millicent. So Grimsby carries her in his basket. {name} shows the way.',
   'And look! The sun is going down. The sand is pink, and the waves are gold. It’s not all one color! It never was.',
   '“I never really looked at it,” says Millicent. That night, she misses nothing at all! Hush, hush go the waves.',

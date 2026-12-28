@@ -27,7 +27,7 @@ const step2: PageTexts = [
   'It’s Thursday. He writes and writes. He doesn’t see that his foot is on the ants’ door! So one tiny ant bites his toe. “OUCH!”',
   'He’s so mad! Swish! He hits the anthill with his big tail. Now it’s flat. The ants have no home!',
   'It’s Friday. Now HE gets a letter. It’s from the ants! “Just ONE ant bit you. Why did we ALL lose our home?”',
-  '{name} looks at his letter and their letter. “Professor, they say the same thing!” Oh no. He wasn’t fair to the ants!',
+  '{name} looks at the Professor’s letter and the ants’ letter. “They say the same thing!” Oh no. He wasn’t fair to the ants!',
   'It’s Saturday. The Professor helps the ants make a new home. They do it one little bit at a time.',
   'He says sorry to the ant who bit him. The ant says sorry too. Then he writes one more letter. “How can I help?”',
   'It’s Sunday. The parade needs new lanterns. So they fold up all his mad letters, and they make lanterns out of them!',

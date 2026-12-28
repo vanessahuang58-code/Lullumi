@@ -31,7 +31,7 @@ const step2: PageTexts = [
   '“They come because you made it so nice here!” says the snail. “If you want them to go away, you have to be prickly.”',
   'So he tries to be prickly. He grows one prickle. But it’s tiny, and it’s soft! A squirrel hangs a hat on it.',
   'Now it’s night. They all fall asleep in his branches. “It’s my own fault,” says Thaddeus. But he’s not mad about it.',
-  'He grows one more leaf, to keep {name} warm. He says it’s just for him. Goodnight, Thaddeus. “No visitors,” he whispers.',
+  'He grows one more leaf, to keep {name} warm. He says he grew it for himself. Goodnight, Thaddeus. “No visitors,” he whispers.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

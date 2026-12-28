@@ -36,7 +36,7 @@ const step2: PageTexts = [
   'Hobnella looks all around her room. She looks very, very slowly. Something is wrong.',
   '“I’m NOT all better!” she says. “Before, I could see six things in here. Now I can’t see any!”',
   '“But they’re all in my b—” says the doctor. Oops! He was going to say BAG!',
-  '{name} counts the buttons. There are six. And six things are gone! He took them all.',
+  '{name} counts the buttons. There are six. And six things are gone! The doctor took them all.',
   'It all comes out of the bag. There’s a tuba and a boat in there too! He took those from other people.',
   '“You left a button and took my things,” says Hobnella. “But I never said yes!” The doctor says sorry.',
   'Now the doctor asks first. “May I?” he says. “Morning, my clock! Morning, Doctor! Morning, {name}!”',

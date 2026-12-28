@@ -31,7 +31,7 @@ const step2: PageTexts = [
   'The next week, Haldor says, “Next week.” So she holds flowers under her nose all day long.',
   'Two more weeks go by. She doesn’t spray so much now. She’s getting used to my smell! “Cheese. Hmph.”',
   'The next week, she comes over to say that it stinks. But she stays to have tea with Haldor!',
-  '“Can you still smell Rindsworth?” asks {name}. Sniff, sniff. “Smell what?” she says. She can’t smell me anymore!',
+  '“Can you still smell Rindsworth?” asks {name}. Sniff, sniff. “Smell what?” says Lady Nosegay. She can’t smell me anymore!',
   'Smell WHAT? I’m Rindsworth! They can smell me from the moon! Now I’m mad.',
   'Then the cheese is done. So Haldor keeps his promise. We move away, up the hill.',
   'That night, there’s no cheese smell on her street. It smells like nothing at all! Lady Nosegay can’t sleep.',

@@ -27,7 +27,7 @@ const step2: PageTexts = [
   'Zeb doesn’t know. He just walks up the hill. “I’m the BIGGEST!” he says.',
   '“Come out!” he roars. SPLOOOOSH! A huge splash hits him! He slides back down the hill.',
   '“Who did it?” asks Quizzle. “I didn’t see,” says Zeb. “But if the splash is BIG, then they’re BIG!”',
-  'Zeb counts his stripes. Did they wash off? No! Forty-two. Phew! {name} gives him a towel.',
+  'Zeb counts his stripes. Did they wash off? No! Forty-two. Phew! {name} gives Zeb a towel.',
   'Zizzy is a bug who can fly. “Zizzy, please fly up and look,” says Quizzle.',
   'But Zizzy doesn’t want to get wet. So she sends a leaf up first. SPLOOSH! “No, thank you!”',
   '{name} looks at the wet leaf. It has seeds on it! “Someone has a garden up there! Let’s say hello.”',

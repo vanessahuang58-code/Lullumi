@@ -30,7 +30,7 @@ const step2: PageTexts = [
   'But Pimbly does! He runs up Mr Clatterpan’s sock, and he tickles his leg. “Hee! Hoo! Ha!” He hops on one foot.',
   'So the net misses the dove! She flies up to the roof. “You helped me, and now I helped you!” calls Pimbly.',
   '“Why are you so mad?” {name} asks Mr Clatterpan. “She eats all the cherries,” he says. “I never get to make a pie.”',
-  '{name} has an idea. The dove can have the ones at the top. He can have the ones down low. So they share!',
+  '{name} has an idea. The dove can have the cherries at the top. Mr Clatterpan can have the ones down low. So they share!',
   'Now there’s cherry pie for everyone! And here comes Pimbly. He’s carrying a whole cherry! He won’t put it down.',
 ];
 

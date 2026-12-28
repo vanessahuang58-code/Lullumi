@@ -26,7 +26,7 @@ const step2: PageTexts = [
   'They look for clues. {name} has a measuring tape. First, they find a footprint. It’s very, very big!',
   'Glorbetta is the mama frog. She wants to be the biggest. So she fills up with air! “Is it THIS big?” “Bigger!” say the little frogs.',
   'Next, they find some brown hair. Then they hear a sound. CLONK, CLONK! What is it?',
-  '“It’s a goat with a bell!” says the Inspector. “No, it’s bigger!” So Glorbetta fills up with more air. GULP!',
+  '“It’s a goat with a bell!” says the Inspector. “No, it’s bigger!” say the frogs. So Glorbetta fills up with more air. GULP!',
   'They look in the field. There’s the monster! It’s not a monster. It’s a big ox with a bell. CLONK!',
   '“I’m sorry I splashed you,” says Oxbert the ox. “I can be as big as YOU!” says Glorbetta.',
   'GULP! GULP! Glorbetta takes in so much air that she floats up like a balloon!',

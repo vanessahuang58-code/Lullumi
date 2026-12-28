@@ -31,7 +31,7 @@ const step2: PageTexts = [
   'Now he has to pull a heavy cart. He has to pull a plough, to dig up the field. He’s so tired.',
   '“Grunwald just made a little mud,” says Sundance. “I got so mad about it. And now I’m not free.”',
   '{name} finds Grunwald. His mud is all dried up. “I’m sorry,” he says. “I didn’t know you drink from that pool.”',
-  'So {name} helps him make a new mud bath. Then Grunwald digs up the whole field with his nose! He loves to dig.',
+  'So {name} helps Grunwald make a new mud bath. Then Grunwald digs up the whole field with his nose! He loves to dig.',
   '“Now I have a boar who loves to dig!” says the farmer. So she takes everything off Sundance. Buckle, buckle! He’s free!',
   'Now Grunwald has his own mud bath. Sometimes a little mud lands on Sundance. He just sings, “Swish your tail, no big deal!”',
 ];

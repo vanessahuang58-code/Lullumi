@@ -24,7 +24,7 @@ const step2: PageTexts = [
   'NIP! He bites Glumm. “ITCH-A-MA-ZITCH!” yells he. He jumps up so fast that he spills all his tea!',
   'NIP! He does it again! Glumm hops all about. His glasses fall into his beard. Now he can’t see out!',
   'NIP! Glumm bumps into things. Something falls on his head. It’s his pudding! “My beautiful pudding!” he said.',
-  'Knock, knock! It’s {name}, who’s come for some tea, and who sees a small hat in his beard. It’s a flea!',
+  'Knock, knock! It’s {name}, who’s come for some tea, and who sees a small hat in Glumm’s beard. It’s a flea!',
   'Clink! Now the flea’s in a thimble. “Let me go!” says he. “I just bit you a smidge! That’s so small! Look at me!”',
   '“A small bite still hurts,” says Glumm. “Now, look and see. You made me spill all of my pudding and tea!”',
   'So Zippity looks. What a mess, on the floor! “Oh dear. I’m so sorry. I won’t anymore.”',

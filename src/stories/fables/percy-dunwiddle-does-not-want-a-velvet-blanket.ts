@@ -32,7 +32,7 @@ const step2: PageTexts = [
   'Then it rains. Velveteen has to walk around the castle forty times! He’s all wet.',
   'Where’s Percy? He’s in the barn, on his dry straw. He hears the rain on the roof. It’s nice here!',
   'Velveteen comes back very late. He’s wet and cold, and he’s limping.',
-  '{name} takes the heavy suit off him. There’s a little stone stuck in his foot. {name} gets that out too. Percy holds the towel.',
+  '{name} takes the heavy suit off Velveteen. There’s a little stone stuck in his foot. {name} gets that out too. Percy holds the towel.',
   '“You’re so lucky, Percy,” says Velveteen. “You don’t have to walk in the rain.” Percy never thought about that. “Hmph,” he says.',
   'Percy goes back to his wall. He has more nice things than he thought! Warm straw. Quiet nights. And {name}.',
   'He gives Velveteen a thistle. Velveteen tries it. “Yuck!” “Then there’s more for me,” says Percy.',

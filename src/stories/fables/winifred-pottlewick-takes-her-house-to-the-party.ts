@@ -32,7 +32,7 @@ const step2: PageTexts = [
   'Now it’s time for the party. All the animals walk up the cloud stairs. (March, march!)',
   '“Bye, kettle! Bye, chair!” says Winifred. But then the chrysalis wiggles! She said she’d be here. So she stays home.',
   'The Cloud Moose counts his guests. (Count too!) Someone’s not here! It’s Winifred.',
-  '{name} gives him Winifred’s card. It says, “Sorry! There’s no place like home.” Now the Moose is mad. RUMBLE!',
+  '{name} gives the Moose Winifred’s card. It says, “Sorry! There’s no place like home.” Now the Moose is mad. RUMBLE!',
   'He goes down the cloud stairs to her house. {name} runs after him. (Stomp, stomp!)',
   'Knock, knock! Winifred opens the door. “SHH!” she says. “Look!” (Everybody… FREEZE!)',
   'Crack. Crack. The chrysalis is opening! They all stand very still, so it won’t be scared.',

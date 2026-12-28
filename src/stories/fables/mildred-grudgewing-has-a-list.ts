@@ -26,7 +26,7 @@ const step1: PageTexts = [
 const step2: PageTexts = [
   'Hi, {name}! I’m Mildred the bee. I make the best honey in the field!',
   'I have a list. I write down everyone who makes me mad. It’s a very long list.',
-  'The Snoozington brothers are first on it. They nap on my honey, and they say it’s theirs! I’ll tell the Cloud Keeper. She lives in the sky, and she can grant wishes!',
+  'The Snoozington brothers are first on it. They nap on my honeycomb! That’s where bees keep honey. They say it’s theirs! I’ll tell the Cloud Keeper. She lives in the sky, and she can grant wishes!',
   'So {name} and I go up to the sky with my best honey.',
   'The Cloud Keeper is a very big cloud. She eats all my honey. “Yum! What do you wish for?”',
   '“I want a huge sting!” I say. “Then nobody will touch my honey!”',
@@ -36,7 +36,7 @@ const step2: PageTexts = [
   '“Get off!” he yells. “I can’t!” I yell. He flies all around the field, and I have to go with him.',
   'Here comes Judge Vespera. She’s a wasp. Bang! “What’s this all about?” “It’s MY honey!” “No, it’s OURS!”',
   '“That’s easy,” says the judge. “Both of you, build a honeycomb. Then we’ll see who really made this one.”',
-  'A honeycomb is where bees keep honey. The brothers try to make one. It’s just a big lump! “It’s a pillow,” they say.',
+  'The brothers try to make a honeycomb. It’s just a big lump! “It’s a pillow,” they say.',
   'We bees make ours just right, with lots of little rooms. “The honey is Mildred’s!” says the judge. Bang!',
   'But I’m still stuck! Then {name} remembers what the cloud said. “You’re stuck until you stop being mad!”',
   '“I’m sorry, Mildred,” says Bonzo. I look at my list. I cross it all out. POP! I’m free!',

@@ -29,7 +29,7 @@ const step2: PageTexts = [
   'It’s Thursday. The owl smiles at him. “You’re so good! Go and play at the Grand Golden Hall. It’s far away.”',
   'Hopwell goes there. But it’s not a hall at all. It’s just an old teapot! Nobody is there. The owl tricked him!',
   '“She was too nice,” says {name}. “She just wanted you to go away.” Hopwell feels silly.',
-  'It’s Friday. “Now I’ll only play at night!” says Hopwell. “Nobody can trick me then!” But he wakes everyone up!',
+  'It’s Friday. “Now I’ll only play at night!” says Hopwell. “Nobody can trick me then!” But he wakes up all the rabbits!',
   'A little bat hangs upside down. “Why are you playing at night?” she asks. “So nobody can trick me,” he says.',
   '“You should think BEFORE someone tricks you,” says the bat. “It’s too late now. And you woke everyone up!”',
   'It’s Saturday. Hopwell can’t play in the day, because the owl is asleep. He can’t play at night, because the rabbits are asleep. Hmm.',

@@ -28,7 +28,7 @@ const step2: PageTexts = [
   'His bike has a shiny bell. He rings it all the time. Ding, ding!',
   'Today there’s a big picnic. It’s up a steep hill. He needs two to pedal up there!',
   'But nobody is on the back seat. “I don’t mind,” says Thornton. But he does mind. Ding.',
-  '{name} sees him. “Do you need someone to ride with you?” “No,” says Thornton. But he does!',
+  '{name} sees Thornton. “Do you need someone to ride with you?” “No,” says Thornton. But he does!',
   'A hare is asleep under a cactus. Look at her legs! She’s pedaling in her sleep!',
   '“She has good legs,” says Thornton. “She can help me pedal!” He gets ready to ask her.',
   'Then a gazelle runs by. That’s an animal with long legs. She’s so fast!',

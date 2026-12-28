@@ -40,7 +40,7 @@ const step2: PageTexts = [
 const step3: PageTexts = [
   'On Sunspot Rock, King Cassius sneezes. HROOSH-CHOO! His tissue-stuffed mane flaps about in the breezes.',
   'Up come the animals, bringing good cheer, and {name} brings a card: “Get well soon, King dear!”',
-  'But Rennick the wolf, with his notebook and bell, counts every visitor. “Ding-a-ling-a-ling! I’m going to TELL!” He tells on them all, and he does it so well!',
+  'But Rennick the wolf, with his notebook and bell, counts every visitor. “Ding-a-ling-a-ling! I’m going to TELL!” He tells on them all, and he thinks he does well!',
   '“That fox didn’t come! Fizzgig doesn’t care!” “NOT COME?” sniffs the King. HROOSH-CHOO! Tissues fly through the air.',
   '“The leaves are too crunchy! The song is too loud! Ding-a-ling-a-ling! I’m going to TELL!” he rings at the crowd. He tells on the leaves and the song as well!',
   '“I’ll find her!” says {name}, and runs through the grass, past snoozy old hippos who wave as they pass.',

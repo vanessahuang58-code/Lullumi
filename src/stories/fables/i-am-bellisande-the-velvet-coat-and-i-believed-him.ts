@@ -30,7 +30,7 @@ const step2: PageTexts = [
   'Then a thin stoat comes in. His coat is full of holes. “What a beautiful coat you have!” he says. I like him!',
   'He sits by the fire, next to Mr Ganderly. Then he opens his mouth, and he yawns. HAAA-WOOO!',
   '“Oh no!” says the stoat. “When I yawn three times, I turn into a Tickle-Wolf! Then I tickle everyone!”',
-  'HAAA-WOOO! That’s two yawns! But {name} sees something. When he yawns, he looks to see if we believe him. Hmm.',
+  'HAAA-WOOO! That’s two yawns! But {name} sees something. When the stoat yawns, he looks to see if we believe him. Hmm.',
   '“Don’t leave me!” says the stoat. He grabs my sleeve. Mr Ganderly is so scared that he slips out of me and runs!',
   'But the stoat doesn’t yawn again. It was a trick to get me! He picks me up, and he runs off into the night.',
   '“It was a trick!” says {name}. “He was looking at us when he yawned. Nobody does that in a real yawn!”',

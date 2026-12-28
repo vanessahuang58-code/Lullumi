@@ -26,7 +26,7 @@ const step2: PageTexts = [
   'TWEET! Ludovica writes that down too. Swish goes her tail! A pie flies into her basket. She doesn’t see it.',
   'TWEET! She turns to point at someone. Her tail hits the lemonade table. SPLOSH! It all spills!',
   '“Who did that?” she shouts. They all look at her. “Don’t look at me!” she says. “I do everything right!”',
-  '{name} sees some crumbs behind her. “Ludovica, what’s in the basket on your back?”',
+  '{name} sees some crumbs behind Ludovica. “What’s in the basket on your back?”',
   'She turns around to look. But the basket is on her back, so it turns too! Around and around she goes!',
   'Now the basket is off. Out come a muffin, a pie and a ball! “Oh no,” says Ludovica. “My tail did that!”',
   'She reads her notes. “Not careful. Messy. Not looking.” Oh! “It’s all about me!” she says.',

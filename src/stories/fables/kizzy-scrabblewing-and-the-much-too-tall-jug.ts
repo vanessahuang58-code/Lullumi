@@ -19,7 +19,7 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'It’s SO hot today! Kizzy the crow needs a drink. {name} waves a leaf to keep her cool.',
+  'It’s SO hot today! Kizzy the crow needs a drink. {name} waves a leaf to keep Kizzy cool.',
   'Bertil the hippo is asleep. Zzz! Next to him is a tall jug. Kizzy looks in. There’s a little lemonade at the bottom!',
   'She puts her beak in. Peck, peck! But the jug is too tall, and her beak is too short. Hmph!',
   'She tries to push the jug over. Heave! It’s too heavy. It wobbles back. CLONK! Bertil just snores.',
