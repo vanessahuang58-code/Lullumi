@@ -18,7 +18,7 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'It’s Juneteenth, a special day in June! There’s a parade in the street and a big picnic in the park. Jada is going to pull a wagon in the parade.',
+  'It’s Juneteenth, a special day in June! {name} and Lumi go to a parade in the street and a big picnic in the park. Jada is going to pull a wagon in the parade.',
   'Long ago, some Black people were not free. That was very wrong. On this day in Texas, many of them heard the news: they were free! So we celebrate.',
   'Here comes Jada with her wagon! It has a flag and a big red cake in it.',
   'But the wheel on her wagon makes a noise when it turns. Squeak, squeak, squeak!',

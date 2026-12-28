@@ -29,7 +29,7 @@ const step2: PageTexts = [
   'Bob, bob! It comes closer and closer. And it looks smaller and smaller! It’s round, and it’s red. What can it be?',
   'Bump! It stops at {name}’s feet. It’s just a little red bucket! And a starfish is asleep on top.',
   'They all laugh. “It looked so big when it was far away!” says Albertine. “Maybe my worries are like that,” says Whelkins. “They look big. But they’re really small.”',
-  'The starfish lives in a little pool in the rocks. They find it and put the starfish back in bed.',
+  'The starfish lives in a little pool in the rocks. They find the pool and put the starfish back in bed.',
   'Now Albertine writes a card. It says, “Today I met a bucket!” And Whelkins takes “sea monster” off his list.',
   'Now there’s a big round light, far away. What can it be? This time, they aren’t scared. They wait and see. It’s the moon!',
   'They all walk back to their little beach house. Bob, bob, goes the sleepy sea.',

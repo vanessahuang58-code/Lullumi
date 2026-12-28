@@ -25,7 +25,7 @@ const step2: PageTexts = [
   'Lumi waves a fluffy tail to make some wind. Flop! The fish falls on Lumi’s head!',
   'Grandma brings sweet rice cakes. They are wrapped in leaves. Yum! But Haruto is still sad.',
   '“A fish has to swim!” says Haruto.',
-  '{name} runs to get a ball. Whoosh! {name}’s sleeves flap. When you run, you make your own wind!',
+  '{name} runs after a ball. Whoosh! {name}’s sleeves flap. When you run, you make your own wind!',
   'So they hold up the little fish and run by the river. The air goes in, and it swims!',
   'Other kids run with their fish kites too. Now lots of fish swim over the river!',
   'They go home. And now the wind comes! All the fish on the pole swim in the sky.',

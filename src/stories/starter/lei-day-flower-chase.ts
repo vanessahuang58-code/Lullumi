@@ -27,7 +27,7 @@ const step2: PageTexts = [
   '“My lei is ruined,” says Leilani. She is sad.',
   '{name} looks at the string. There’s no knot at the end! That’s why the flowers slid off!',
   'So they tie a big knot. Then they walk back and pick up all the flowers.',
-  'Now the lei is full of flowers again. Leilani puts it on Tūtū. “Aloha!” That means “I love you.”',
+  'Now the lei is full of flowers again. Leilani puts it on Tūtū. “Aloha!” That can mean hello. It can mean “I love you,” too.',
   'Tūtū gives her a big hug. Then they dance together.',
   'And the little boy gives his flower to Lumi. Lumi wears it all day!',
 ];

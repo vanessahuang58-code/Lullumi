@@ -24,10 +24,10 @@ const step2: PageTexts = [
   'So {name} puts in more dirt. Now the pie stands up! But Wilbur pats it hard. Pat, pat! It cracks!',
   '{name} is SO mad. Stomp, stomp! “Wilbur! You ruined it! Now it’s NOT perfect!”',
   '“You are very mad,” says Dad. “That’s okay. Do you want to take a walk with me?”',
-  'They walk around the garden. They take ten slow steps. Dad picks up little nuts and puts them in his pocket.',
+  'They walk around the garden. They take ten slow steps. Dad picks up acorn caps, the little hats that acorns wear. He puts them in his pocket.',
   '{name} breathes in and out. The mad feeling gets smaller. Now it’s very small.',
   '{name} looks at the pie from far away. The cracks look like the lines on a real pie!',
-  '“Dad, can I have your nuts?” {name} puts them on the pie, and Wilbur pats them in. Now he’s helping!',
+  '“Dad, can I have the acorn caps?” {name} puts them on the pie, and Wilbur pats them in. Now he’s helping!',
   '“Wow!” says Dad. “It’s not perfect. It’s even better!”',
   'Then Wilbur pats Dad on the head. Pat, pat! {name} laughs. It’s the best bakery ever!',
 ];

@@ -18,7 +18,7 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name} and Lumi visit Diego in Mexico. It’s almost Christmas. At night, the neighbors walk down the street with candles and sing.',
+  '{name} and Lumi visit Diego in Mexico. It’s almost Christmas. At night, the neighbors walk down the street with candles and sing. It’s called a procession.',
   'They knock on doors and ask to come in. It’s part of the song! At the last house, Diego’s grandma opens the door. “Come in!”',
   'There’s a big paper star in the yard. It’s a piñata, and it’s full of candy! You hit it with a stick to get the candy out.',
   'Diego hits it. Bonk! It swings up high. But no candy comes out.',

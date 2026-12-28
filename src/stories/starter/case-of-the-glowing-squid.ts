@@ -23,7 +23,7 @@ const step2: PageTexts = [
   'They look for clues. Here’s the first one. There are tiny blue lights all over the water!',
   '“I know!” says Nova. “The stars fell in the sea!” {name} looks up. No, the stars are all still in the sky.',
   'Here’s another clue. The lights are swimming! They’re animals! Some sea animals can make their own light.',
-  'Here’s one more clue. A line of light goes down, down, down into the dark water. They follow it.',
+  'Here’s one more clue. A trail of light goes down, down, down into the dark water. They follow it.',
   'Nova can’t swim, but she can clean! She rubs the window with her fluffy tail. Squeak, squeak! Now they can see very well.',
   '{name} looks out the clean window. There’s a little squid! Her light goes on and off. Blink, blink… blink, blink.',
   '“She does it the same way each time!” says {name}. “She’s trying to say something!” But who is she talking to?',

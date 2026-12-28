@@ -31,7 +31,7 @@ const step2: PageTexts = [
   'On Wednesday, he holds THREE balloons. Up he goes! PING! One balloon slips away. SPLASH! He falls in the pond.',
   '“Do you need some help?” asks Velma. “No!” says Crispley. “I’m just taking a bath.”',
   'On Thursday, he climbs on FOUR ladders. They wobble and wobble. PING! He falls down in the hay.',
-  'On Friday, he ties FIVE spoons together to make a long arm. It touches a grape! PING! Then the spoons bend. So close!',
+  'On Friday, he makes a machine with a long arm. The arm is FIVE spoons! It touches a grape! PING! Then the spoons bend. So close!',
   '“I don’t want them,” says Crispley. “I bet they’re sour!” But {name} looks up. They look very sweet.',
   'On Saturday, he makes a big jumping machine. It has SIX rubber ducks on it! BOING! PING! He lands on Velma’s head!',
   '“Those grapes are yucky!” says Crispley. “I never wanted them!” But there are grapes on his pillow. There are grapes on his slippers too!',

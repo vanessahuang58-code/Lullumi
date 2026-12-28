@@ -24,12 +24,12 @@ const step2: PageTexts = [
   'Breakfast was called bedtime. So everyone ate breakfast in pajamas.',
   '“Lovely night! Lovely night!” said the mayor. Lumi’s eyes were under a shoe. Bump! Lumi walked into the mayor.',
   '{name} said, “Good morning!” Oh! Everyone stopped and looked at {name}. Those were the wrong words here!',
-  'So {name} put a shoe on top and said, “Good night!” Everyone smiled. Those were the right words.',
+  'Now {name} had a shoe on top, just like everyone else. “Good night!” said {name}. Everyone smiled. Those were the right words.',
   'Then the sun went down, and it got dark. “Good day!” said everyone. And nobody went to bed. They called it day!',
   'So nobody got any sleep. Everyone was very, very tired. Even the mayor yawned and yawned.',
   '{name} thought hard. “Here, breakfast is called bedtime. So maybe bedtime is called… breakfast!”',
   '“BREAKFAST TIME!” said {name}. It worked! Everyone went right to bed. Now they could sleep.',
-  'Then {name} went home. The next day, {name} wore a shoe on top at breakfast. “Good night!” said {name}. So Grandpa put on a shoe too!',
+  'Then {name} went home. The next day, {name} wore a shoe like a hat at breakfast. “Good night!” said {name}. So Grandpa put a shoe on his head too!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
